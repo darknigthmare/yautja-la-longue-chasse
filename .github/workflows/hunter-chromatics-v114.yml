@@ -203,6 +203,7 @@ jobs:
             /eslint.config.mjs
             /next-env.d.ts
             /tests/save-storage-status.test.mjs
+            /public/game/companions/actors-v1/manifest.json
             /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
             /public/game/assets/v17/enemy-trophies/manifest.json
             /public/game/assets/v16/franchise-trophies/manifest.json

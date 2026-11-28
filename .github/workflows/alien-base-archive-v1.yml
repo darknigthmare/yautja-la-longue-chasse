@@ -34,6 +34,9 @@ jobs:
             /*.ts
             /app/
             /tests/
+            /content/the-pit/les-masques-brises/
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
             /scripts/
             /desktop/
             /types/
