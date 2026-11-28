@@ -1,0 +1,33 @@
+name: Wristblade riposte candidate qualification
+on:
+  push:
+    branches: [codex/verify-wristblades-riposte-20261128]
+permissions:
+  contents: read
+jobs:
+  melee:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the exact product candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '3d8f2e88220841913be22c8b5f64abc2390ed974'
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the unchanged lockfile
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run scripted melee and checkpoint regression tests
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/hunt-melee-combat.test.mjs tests/hunt-input-runtime.test.mjs tests/active-hunt-save.test.mjs
