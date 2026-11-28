@@ -42,6 +42,7 @@ export const CONTROL_ACTION_DEFINITIONS = [
   { id: "hunt.aim", context: "hunt", behavior: "hold", label: "Viser / courir dans la cité" },
   { id: "hunt.toggleMask", context: "hunt", behavior: "press", label: "Activer le biomask" },
   { id: "hunt.scan", context: "hunt", behavior: "press", label: "Scanner" },
+  { id: "hunt.wristcompTrack", context: "hunt", behavior: "press", label: "Relever une piste au Wristcomp" },
   { id: "hunt.toggleCloak", context: "hunt", behavior: "press", label: "Activer le camouflage" },
   { id: "hunt.heal", context: "hunt", behavior: "press", label: "Utiliser le medicomp" },
   { id: "hunt.useGearOne", context: "hunt", behavior: "press", label: "Utiliser l’équipement 1" },
@@ -296,6 +297,7 @@ const OPTIONAL_KEYBOARD_MIGRATIONS: readonly (readonly [ControlActionId, string,
   ["hunt.podSelfDestruct", "KeyX", "L’autodestruction des capsules"],
   // V147: the hunting hound's order also has an on-screen button.
   ["hunt.houndOrder", "KeyT", "L’ordre au chien de chasse"],
+  ["hunt.wristcompTrack", "KeyG", "Le relevé de piste au Wristcomp"],
 ];
 const OPTIONAL_KEYBOARD_ACTIONS: ReadonlySet<ControlActionId> = new Set(OPTIONAL_KEYBOARD_MIGRATIONS.map(([id]) => id));
 
@@ -323,6 +325,7 @@ export const DEFAULT_CONTROL_BINDINGS = freezeBindings({
   "hunt.aim": ["ShiftLeft", "ShiftRight"],
   "hunt.toggleMask": ["KeyM"],
   "hunt.scan": ["KeyV"],
+  "hunt.wristcompTrack": ["KeyG"],
   "hunt.toggleCloak": ["KeyC"],
   "hunt.heal": ["KeyH"],
   "hunt.useGearOne": ["Digit3", "Numpad3"],
