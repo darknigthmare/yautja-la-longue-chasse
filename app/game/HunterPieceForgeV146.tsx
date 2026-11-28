@@ -27,10 +27,10 @@ import { normalizeHunterAppearanceV146 } from "./save";
 import { fieldToolWearPerUseV112, harvestInventoryForV112 } from "./systems/harvestInventoryV112";
 import {
   applyHunterForgeArmorUpgradeV146, applyHunterForgeRepairV146, forgeArmorRecipeV146,
-  applyHunterForgeToolReinforcementV146, FORGE_FIELD_TOOL_BONE_COST_V146, forgeMaterialKeyV146,
+  applyHunterForgeToolReinforcementV146, FORGE_COMBINED_LOTS_V146, FORGE_FIELD_TOOL_BONE_COST_V146, forgeMaterialKeyV146,
   planForgeArmorMaterialsV146, planForgeRepairMaterialsV146, planForgeToolReinforcementV146,
   applyHunterForgeWeaponUpgradeV146, equippedForgeWeaponsV146, forgeWeaponRecipeV146, planForgeWeaponMaterialsV146,
-  type ForgeWeaponIdV146,
+  type ForgeRepairQuoteV146, type ForgeWeaponIdV146,
 } from "./systems/hunterCustomizationPersistenceV146";
 import styles from "./HunterPieceForgeV146.module.css";
 
@@ -347,7 +347,8 @@ export default function HunterPieceForgeV146({
       {onToolUpgrade && <FieldToolForgeV112 save={save} disabled={disabled} onUpgrade={(apply, confirmation) => {
         setMessage(onToolUpgrade(apply, confirmation) ? confirmation : "Renfort non enregistré. Vérifie la réserve et la chasse en cours.");
       }} />}
-      <p className={styles.note}>Prépare puis archive les prises de chasse pour remplir la réserve de la forge.</p>
+      <p className={styles.note}>Prépare puis archive les prises de chasse pour remplir la réserve de la forge.
+        Pour une recette, la répartition automatique puise dans les lots les plus fournis de la matière demandée.</p>
     </div>}
 
     <footer className={styles.footer}>
@@ -361,9 +362,25 @@ export default function HunterPieceForgeV146({
 
 type ArchiveMaterialV146 = ReturnType<typeof harvestInventoryForV112>["archive"][number];
 
+function forgeMaterialSpeciesV146(entry: ArchiveMaterialV146): string {
+  return ecologyV8EnemyForId(entry.speciesId)?.name ?? entry.speciesId;
+}
+
 function forgeMaterialLabelV146(entry: ArchiveMaterialV146): string {
-  const species = ecologyV8EnemyForId(entry.speciesId)?.name ?? entry.speciesId;
-  return `${entry.label} · ${species} · ${entry.count} · qualité ${Math.round(entry.qualityTotal / entry.count)}`;
+  return `${entry.label} · ${forgeMaterialSpeciesV146(entry)} · ${entry.count} · qualité ${Math.round(entry.qualityTotal / entry.count)}`;
+}
+
+function ForgeCombinedLotsOptionV146({ lots, cost }: { lots: readonly ArchiveMaterialV146[]; cost: number }) {
+  const available = lots.reduce((total, lot) => total + lot.count, 0);
+  return <option value={FORGE_COMBINED_LOTS_V146} disabled={available < cost}>
+    Répartition automatique · {available} en réserve
+  </option>;
+}
+
+function forgeMaterialDebitV146(quote: { units: ForgeRepairQuoteV146["units"] }, combined: boolean): string {
+  return quote.units.map(entry =>
+    `${entry.consumed} × ${entry.label}${combined ? ` (${forgeMaterialSpeciesV146(entry)})` : ""}`,
+  ).join(" · ");
 }
 
 function ArmorForgeMaterialsV146({ save, disabled, onCommit }: {
@@ -400,8 +417,10 @@ function ArmorForgeMaterialsV146({ save, disabled, onCommit }: {
         {source.label} · {source.amount} unité(s)
         <select data-forge-armor-material={source.partId} value={source.value} disabled={disabled || !options.length}
           onChange={event => source.change(event.target.value)}>
-          <option value="">Choisir un lot</option>
-          {source.value && !options.some(entry => forgeMaterialKeyV146(entry) === source.value) &&
+          <option value="">Choisir les lots</option>
+          <ForgeCombinedLotsOptionV146 lots={options} cost={source.amount} />
+          {source.value && source.value !== FORGE_COMBINED_LOTS_V146 &&
+            !options.some(entry => forgeMaterialKeyV146(entry) === source.value) &&
             <option value={source.value} disabled>Lot épuisé</option>}
           {options.map(entry => <option key={forgeMaterialKeyV146(entry)} value={forgeMaterialKeyV146(entry)}
             disabled={entry.count < source.amount}>
@@ -411,8 +430,8 @@ function ArmorForgeMaterialsV146({ save, disabled, onCommit }: {
       </label>;
     })}
     <small className={styles.note} aria-live="polite" data-forge-armor-quote>
-      {payment ? payment.quote.units.map(entry => entry.consumed + " × " + entry.label).join(" · ")
-        : "Choisis un lot suffisant de chaque matière."}
+      {payment ? forgeMaterialDebitV146(payment.quote, bone === FORGE_COMBINED_LOTS_V146 || hide === FORGE_COMBINED_LOTS_V146)
+        : "Choisis la répartition ou un lot suffisant pour chaque matière."}
     </small>
     <button type="button" data-forge-armor-apply disabled={disabled || !payment}
       onClick={() => payment && onCommit(current => applyHunterForgeArmorUpgradeV146(current, payment.quote),
@@ -484,8 +503,10 @@ function WeaponForgeMaterialsV146({ save, disabled, huntBlocksUpgrade, onUpgrade
             {source.label} · {amount} unité(s)
             <select data-forge-weapon-material={source.partId} value={source.value} disabled={disabled || !options.length}
               onChange={event => source.change(event.target.value)}>
-              <option value="">Choisir un lot</option>
-              {source.value && !options.some(entry => forgeMaterialKeyV146(entry) === source.value) &&
+              <option value="">Choisir les lots</option>
+              <ForgeCombinedLotsOptionV146 lots={options} cost={amount} />
+              {source.value && source.value !== FORGE_COMBINED_LOTS_V146 &&
+                !options.some(entry => forgeMaterialKeyV146(entry) === source.value) &&
                 <option value={source.value} disabled>Lot épuisé</option>}
               {options.map(entry => <option key={forgeMaterialKeyV146(entry)} value={forgeMaterialKeyV146(entry)}
                 disabled={entry.count < amount}>{forgeMaterialLabelV146(entry)}</option>)}
@@ -494,8 +515,8 @@ function WeaponForgeMaterialsV146({ save, disabled, huntBlocksUpgrade, onUpgrade
         })}
         <small className={styles.note} aria-live="polite" data-forge-weapon-quote>
           {huntBlocksUpgrade ? "Termine la chasse en cours pour forger une arme."
-            : payment ? payment.quote.units.map(entry => entry.consumed + " × " + entry.label).join(" · ")
-              : "Choisis un lot suffisant de chaque matière."}
+            : payment ? forgeMaterialDebitV146(payment.quote, bone === FORGE_COMBINED_LOTS_V146 || tissue === FORGE_COMBINED_LOTS_V146)
+              : "Choisis la répartition ou un lot suffisant pour chaque matière."}
         </small>
         <button type="button" data-forge-weapon-apply disabled={disabled || huntBlocksUpgrade || !payment}
           onClick={() => payment && onUpgrade(current => applyHunterForgeWeaponUpgradeV146(current, payment.quote),
@@ -527,8 +548,10 @@ function FieldToolForgeV112({ save, disabled, onUpgrade }: {
       Os secondaire · {FORGE_FIELD_TOOL_BONE_COST_V146} unités
       <select data-forge-tool-material value={material} disabled={disabled || !stock.length}
         onChange={event => setMaterial(event.target.value)}>
-        <option value="">Choisir un lot</option>
-        {material && !stock.some(entry => forgeMaterialKeyV146(entry) === material) &&
+        <option value="">Choisir les lots</option>
+        <ForgeCombinedLotsOptionV146 lots={stock} cost={FORGE_FIELD_TOOL_BONE_COST_V146} />
+        {material && material !== FORGE_COMBINED_LOTS_V146 &&
+          !stock.some(entry => forgeMaterialKeyV146(entry) === material) &&
           <option value={material} disabled>Lot épuisé</option>}
         {stock.map(entry => <option key={forgeMaterialKeyV146(entry)} value={forgeMaterialKeyV146(entry)}
           disabled={entry.count < FORGE_FIELD_TOOL_BONE_COST_V146}>
@@ -537,8 +560,8 @@ function FieldToolForgeV112({ save, disabled, onUpgrade }: {
       </select>
     </label>
     <small className={styles.note} aria-live="polite" data-forge-tool-quote>
-      {payment ? payment.quote.units.map(entry => entry.consumed + " × " + entry.label).join(" · ")
-        : "Choisis un lot contenant assez d’os."}
+      {payment ? forgeMaterialDebitV146(payment.quote, material === FORGE_COMBINED_LOTS_V146)
+        : "Choisis la répartition ou un lot contenant assez d’os."}
     </small>
     <button type="button" data-forge-tool-apply disabled={disabled || !payment}
       onClick={() => payment && onUpgrade(current => applyHunterForgeToolReinforcementV146(current, payment.quote), "Outil de dépeçage renforcé.")}>

@@ -42,6 +42,9 @@ const weaponCosts = new Map([
 assert(weaponCosts, 'Unknown forge weapon: ' + forgeTarget);
 const forgeBow = forgeTarget === 'yautja-bow';
 const forgePlasma = forgeTarget === 'plasma-caster';
+const forgeCombined = process.env.HUNTER_FORGE_QA_COMBINED === '1';
+assert(!forgeCombined || (forgeWeapon && forgePlasma), 'The combined-lot fixture targets the Plasma Caster');
+const combinedLots = qa.load('app/game/systems/hunterCustomizationPersistenceV146.ts').FORGE_COMBINED_LOTS_V146;
 const forgeDisc = forgeTarget === 'smart-disc';
 const forgeTool = !forgeWeapon && process.env.HUNTER_FORGE_QA_TOOL === '1';
 const forgeArmor = !forgeWeapon && !forgeTool && process.env.HUNTER_FORGE_QA_ARMOR === '1';
@@ -67,17 +70,19 @@ function fixture() {
   const runId = mission.id + ':' + encounter;
   const corpses = ['forge-fixture-01', 'forge-fixture-02', 'forge-fixture-03'];
   const plan = corpses.map(id => ({ id, species, action: 'harvest-bone' }));
-  const hides = forgeArmor ? 3 : 2;
+  const hides = forgeArmor || forgeCombined ? 3 : 2;
   if (selectMaterial) plan.push(...Array.from({ length: hides }, (_, i) => ({
     id: 'forge-hide-0' + (i + 1), species: hideSpecies, action: 'harvest-hide',
   })));
   if (forgeWeapon) {
     const [first, second] = weaponCosts;
-    plan.push(...Array.from({ length: first[0] + second[0] }, (_, i) => ({
+    const bones = first[0] + second[0] - (forgeCombined ? corpses.length : 0);
+    plan.push(...Array.from({ length: bones }, (_, i) => ({
       id: 'forge-weapon-bone-' + i, species: weaponBoneSpecies, action: 'harvest-bone',
     })));
     plan.push(...Array.from({ length: first[1] + second[1] }, (_, i) => ({
-      id: 'forge-weapon-tissue-' + i, species: weaponTissueSpecies, action: 'harvest-tissue',
+      id: 'forge-weapon-tissue-' + i,
+      species: forgeCombined && i >= first[1] ? hideSpecies : weaponTissueSpecies, action: 'harvest-tissue',
     })));
   }
   const specimens = plan.map(item => anatomies.makeAnatomySpecimenV112(runId, item.id, item.species, item.action, 82, true));
@@ -149,7 +154,7 @@ function fixture() {
   const depot = admitted.save.inventory.harvestV112;
   assert.equal(depot.specimens.length, 0);
   assert.equal(depot.jobs.length, 0);
-  assert.equal(depot.archive.length, forgeWeapon ? 4 : selectMaterial ? 2 : 1);
+  assert.equal(depot.archive.length, forgeCombined ? 5 : forgeWeapon ? 4 : selectMaterial ? 2 : 1);
   assert.equal(depot.archive[0].count, 3);
   assert.equal(depot.archive[0].qualityTotal, 270);
   return admitted.save;
@@ -164,10 +169,11 @@ try {
   const seed = fixture();
   const start = seed.inventory.harvestV112.archive[0];
   const chosen = selectMaterial ? seed.inventory.harvestV112.archive.find(row => row.speciesId === hideSpecies) : null;
-  if (selectMaterial) assert.equal(chosen?.count, forgeArmor ? 3 : 2);
+  if (selectMaterial) assert.equal(chosen?.count, forgeArmor || forgeCombined ? 3 : 2);
   if (forgeArmor) report.admission += ' Le même navigateur forge ensuite le premier niveau avec le reste des lots archivés.';
   if (forgeTool) report.admission += ' Le même navigateur installe ensuite le renfort avec les os archivés par les réducteurs.';
-  if (forgeWeapon) report.admission += ' Le même navigateur choisit deux lots de réserve et forge les deux niveaux de ' + forgeTarget + '.';
+  if (forgeWeapon) report.admission += ' Le même navigateur forge les deux niveaux de ' + forgeTarget + '.';
+  if (forgeCombined) report.admission += ' Au deuxième niveau, aucune espèce ne fournit seule assez de matière.';
   if (forgeBow) report.admission += ' Le résultat de la première chasse a débloqué l’arc avec l’honneur requis préparé dans la sauvegarde.';
   if (forgeDisc) report.admission += ' Le résultat Cryostalker déclaré en amont admet le Smart Disc via le vrai réducteur avec l’honneur requis.';
   report.initial = { wear: seed.customizationV146.heavyWear, stock: start, chosen, marks: seed.profile.clanMarks };
@@ -295,9 +301,10 @@ try {
   assert.equal(await confirm().count(), 0);
   const repaired = await disk();
   const afterRepair = [selectMaterial ? start : { ...start, count: 1, qualityTotal: 90 }];
-  if (forgeArmor) afterRepair.push({ ...chosen, count: 1, qualityTotal: Math.round(chosen.qualityTotal / 3) });
+  if (forgeArmor || forgeCombined) afterRepair.push({ ...chosen, count: 1, qualityTotal: Math.round(chosen.qualityTotal / 3) });
   if (forgeWeapon) afterRepair.push(...seed.inventory.harvestV112.archive.filter(row =>
-    row.speciesId === weaponBoneSpecies || row.speciesId === weaponTissueSpecies));
+    row.speciesId === weaponBoneSpecies || row.speciesId === weaponTissueSpecies ||
+    (forgeCombined && row.speciesId === hideSpecies && row.partId === 'tissue')));
   assert.deepEqual(repaired.inventory.harvestV112.archive, afterRepair);
   assert.equal(repaired.profile.clanMarks, seed.profile.clanMarks);
   assert.deepEqual(repaired.customizationV146.heavyWear, {});
@@ -412,16 +419,29 @@ try {
     const arsenal = qa.load('app/game/systems/arsenal.ts');
     const bone = received.inventory.harvestV112.archive.find(row => row.speciesId === weaponBoneSpecies);
     const tissue = received.inventory.harvestV112.archive.find(row => row.speciesId === weaponTissueSpecies);
+    const otherTissue = received.inventory.harvestV112.archive.find(row => row.speciesId === hideSpecies && row.partId === 'tissue');
+    const speciesName = qa.load('app/game/ecologyV8.ts').ecologyV8EnemyForId;
     assert(bone && tissue);
+    if (forgeCombined) assert(otherTissue);
     assert.equal(received.inventory.weaponUpgrades[weaponId], 0);
 
     const upgrade = forge.locator('[data-forge-weapon-apply]');
     const weaponPick = forge.locator('[data-forge-weapon-select]');
     const weaponQuote = forge.locator('[data-forge-weapon-quote]');
-    const chooseMaterials = async () => {
-      await forge.locator('[data-forge-weapon-material="bone"]').selectOption(JSON.stringify([bone.speciesId, bone.partId]));
-      await forge.locator('[data-forge-weapon-material="tissue"]').selectOption(JSON.stringify([tissue.speciesId, tissue.partId]));
+    const chooseMaterials = async level => {
+      const bonePicker = forge.locator('[data-forge-weapon-material="bone"]');
+      const tissuePicker = forge.locator('[data-forge-weapon-material="tissue"]');
+      if (forgeCombined && level === 2) {
+        for (const picker of [bonePicker, tissuePicker]) {
+          const options = await picker.locator('option').evaluateAll(items =>
+            items.filter(item => item.value.startsWith('[')).map(item => item.disabled));
+          assert.deepEqual(options, [true, true], 'Neither lot is sufficient on its own');
+        }
+      }
+      await bonePicker.selectOption(forgeCombined ? combinedLots : JSON.stringify([bone.speciesId, bone.partId]));
+      await tissuePicker.selectOption(forgeCombined ? combinedLots : JSON.stringify([tissue.speciesId, tissue.partId]));
     };
+    let previousStock = received.inventory.harvestV112.archive;
     const rounds = [];
     const future = JSON.stringify({ version: activeHunt.ACTIVE_HUNT_SAVE_VERSION + 1 });
     await forge.getByRole('tab', { name: 'Réparations', exact: true }).click();
@@ -430,10 +450,16 @@ try {
     await weaponPick.selectOption(weaponId);
     for (const level of [1, 2]) {
       assert.equal(await upgrade.isEnabled(), false);
-      await chooseMaterials();
+      await chooseMaterials(level);
       const [boneSpent, tissueSpent] = weaponCosts[level - 1];
-      const quote = boneSpent + ' × ' + bone.label + ' · ' + tissueSpent + ' × ' + tissue.label;
+      const debits = !forgeCombined ? [[bone, boneSpent], [tissue, tissueSpent]]
+        : level === 1 ? [[start, 2], [otherTissue, 2]]
+          : [[start, 1], [bone, 2], [tissue, 2], [otherTissue, 1]];
+      const quote = debits.map(([row, count]) =>
+        count + ' × ' + row.label + (forgeCombined ? ' (' + (speciesName(row.speciesId)?.name ?? row.speciesId) + ')' : '')
+      ).join(' · ');
       assert.equal(await weaponQuote.innerText(), quote);
+      assert.deepEqual((await disk()).inventory.harvestV112.archive, previousStock, 'A quote must not debit the reserve');
       const previous = arsenal.effectiveWeaponStats(weaponId, level - 1);
       const projected = arsenal.effectiveWeaponStats(weaponId, level);
       const preview = await forge.locator('[data-forge-weapon-stats]').innerText();
@@ -471,12 +497,13 @@ try {
       assert.deepEqual(mounted.loadout, received.loadout);
       assert.equal(mounted.profile.clanMarks, received.profile.clanMarks);
       assert.equal(mounted.profile.honor, received.profile.honor);
-      const expected = level === 1
-        ? [start, ...[[bone, boneSpent], [tissue, tissueSpent]].map(([row, countSpent]) => ({
-          ...row, count: row.count - countSpent, qualityTotal: Math.round(row.qualityTotal * (row.count - countSpent) / row.count),
-        }))]
-        : [start];
+      const expected = previousStock.flatMap(row => {
+        const countSpent = debits.find(([lot]) => lot.speciesId === row.speciesId && lot.partId === row.partId)?.[1] ?? 0;
+        const count = row.count - countSpent;
+        return count ? [{ ...row, count, qualityTotal: Math.round(row.qualityTotal * count / row.count) }] : [];
+      });
       assert.deepEqual(mounted.inventory.harvestV112.archive, expected);
+      previousStock = expected;
 
       await page.reload({ waitUntil: 'domcontentloaded' });
       await openForge();
@@ -493,7 +520,7 @@ try {
       });
     }
     assert.equal(await upgrade.count(), 0);
-    report.weaponForge = { weaponId, rounds, rejectedIncompatibleSidecar: true };
+    report.weaponForge = { weaponId, rounds, combinedLots: forgeCombined, rejectedIncompatibleSidecar: true };
   }
 
   assert.deepEqual(report.errors, []);
