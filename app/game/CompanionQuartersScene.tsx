@@ -10,6 +10,8 @@ import { HUNTER_RIG_CANVAS } from './hunterRig';
 import { CLAN_SHIP_CREW_ART_ROLES, clanShipCrewArtIdentity } from './clanShipCrew';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { COMPANION_PILOT_ART } from './companionPilotArt';
+import residentHoundArt from './data/residentHoundArtV147.json';
+import { isResidentHoundIdV147 } from './systems/huntingHoundsV147';
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
 import type { ClanShipNpcId } from './systems/clanShipOperations';
 import { projectShipInterior25d } from './systems/shipInterior25d';
@@ -24,7 +26,10 @@ interface NativeArt {
   pivot?: { x: number; y: number };
 }
 const quarterArt: Partial<Record<string, NativeArt>> = COMPANION_QUARTER_ART;
-const pilotArt: Partial<Record<CompanionPilotId, NativeArt>> = COMPANION_PILOT_ART;
+const pilotArt: Partial<Record<CompanionPilotId, NativeArt>> = {
+  ...COMPANION_PILOT_ART,
+  ...Object.fromEntries(residentHoundArt.assets.map(asset => [asset.key, asset])),
+};
 
 /** Rear galleries are outside the authored walkable floor. They add no hidden
  * obstacle, replace no base service, and are absent until a refit is completed. */
@@ -95,6 +100,7 @@ function ResidentActor({ entry, site }: { entry: CompanionPresence; site: Compan
       {...expeditionMemberLoadout(definition.id as ExpeditionMemberId)} size={width} pose="idle" phase={0} speed={0} facing={1}
       label={definition.name} style={{ position: 'absolute', left: -width / 2, top: -width * HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width }} />}
     {definition.source === 'clan' && <HomeworldNpcSpriteV84 npcId={clanShipCrewArtIdentity(definition.id as ClanShipNpcId)} role={CLAN_SHIP_CREW_ART_ROLES[definition.id as ClanShipNpcId]} height={height} facing={-1} />}
-    {art && <NativeBitmap asset={art} width={definition.id === 'breche' ? 160 : 125} height={definition.id === 'breche' ? 108 : height} />}
+    {art && <NativeBitmap asset={art} width={definition.id === 'rhazor' ? 184 : isResidentHoundIdV147(definition.id) ? 160 : 125}
+      height={isResidentHoundIdV147(definition.id) ? 108 : height} />}
   </div>;
 }

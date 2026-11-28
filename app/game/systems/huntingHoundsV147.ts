@@ -32,6 +32,13 @@ export const HOUND_SESSION_GAIN_CAP_V147 = 5;
 export const HOUND_KENNEL_LOCATION_V147 = "CITY-28";
 export const HOUND_KENNEL_NAME_V147 = "Chenil des Pisteurs";
 
+export const RESIDENT_HOUND_IDS_V147 = ["breche", "silex", "rhazor"] as const;
+export type ResidentHoundIdV147 = (typeof RESIDENT_HOUND_IDS_V147)[number];
+
+export function isResidentHoundIdV147(id: unknown): id is ResidentHoundIdV147 {
+  return typeof id === "string" && (RESIDENT_HOUND_IDS_V147 as readonly string[]).includes(id);
+}
+
 export const HOUND_ORDER_IDS_V147 = ["recall", "track", "drive", "attack", "signature"] as const;
 export type HoundOrderIdV147 = (typeof HOUND_ORDER_IDS_V147)[number];
 
@@ -89,6 +96,8 @@ const CATALOGUE_APTITUDES: Readonly<Partial<Record<string, HoundAptitudeV147>>> 
   "original-companion-10": "driver",
   "user-preddog-2018": "guard",
   breche: "tracker",
+  silex: "guard",
+  rhazor: "driver",
 };
 
 export function houndAptitudeV147(catalogueId: string | null | undefined): HoundAptitudeV147 | undefined {

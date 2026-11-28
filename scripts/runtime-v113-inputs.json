@@ -409,6 +409,8 @@
     "tests/mount-expeditions-v153.test.mjs",
     "tests/companion-residence.test.mjs",
     "tests/helpers/origin-continuation-o6.mjs",
-    "tests/origin-endings-v170.test.mjs"
+    "tests/origin-endings-v170.test.mjs",
+    "public/game/companions/actors-v1/silex.png",
+    "public/game/companions/actors-v1/rhazor.png"
   ]
 }

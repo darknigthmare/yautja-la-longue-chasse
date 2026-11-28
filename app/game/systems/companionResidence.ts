@@ -1,5 +1,6 @@
 import { isShipId, shipForId, type ShipId } from '../shipCatalogue';
 import type { MissionId, SaveGame } from '../types';
+import { isResidentHoundIdV147 } from './huntingHoundsV147';
 import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
 import { CLAN_SHIP_INTERIOR_METRICS, CLAN_SHIP_INTERIOR_ROOMS } from './clanShipInterior';
 import { isClanShipRoomId, type ClanShipRoomId } from './clanShipDocking';
@@ -11,7 +12,7 @@ import { TRIO_MEMBERS, assignExpeditionMember, expeditionMemberIds, inspectExped
  * triad and the clan circle. This ledger owns their refits, never a second copy
  * of the person. New contacts require a fresh, bound campaign hunt. */
 export const COMPANION_RESIDENCE_VERSION = 1 as const;
-export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale'] as const;
+export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale', 'silex', 'rhazor'] as const;
 export type CompanionPilotId = typeof COMPANION_PILOT_IDS[number];
 export type CompanionResidentId = ExpeditionMemberId | ClanShipNpcId | CompanionPilotId;
 export type CompanionQuarterKey = 'hunterAlcove' | 'humanCabin' | 'syntheticBay' | 'arborealPerch' |
@@ -21,7 +22,7 @@ export type CompanionAvailability = 'ready' | 'recovering' | 'missing' | 'suspen
 export interface CompanionResidenceDefinition {
   id: CompanionResidentId; name: string; role: string; source: 'triad' | 'clan' | 'pilot';
   module: CompanionQuarterKey; moduleLabel: string; installationCost: number;
-  /** Only the two actors actually supported by HuntCanvas can deploy. */
+  /** Members of the expedition roster deploy here. The kennel owns the animal departure. */
   fieldReady: boolean;
 }
 
@@ -32,6 +33,10 @@ export const COMPANION_RESIDENCE_DEFINITIONS: readonly CompanionResidenceDefinit
     module: 'hunterAlcove' as const, moduleLabel: 'Alcôve de chasseur', installationCost: 20, fieldReady: isExpeditionCrewId(member.id) })),
   { id: 'breche', name: 'Brèche', role: 'Hell-Hound recueilli', source: 'pilot', module: 'armoredKennel',
     moduleLabel: 'Habitat blindé', installationCost: 45, fieldReady: false },
+  { id: 'silex', name: 'Silex', role: 'Gardien de coursive', source: 'pilot', module: 'armoredKennel',
+    moduleLabel: 'Habitat de réhabilitation', installationCost: 45, fieldReady: false },
+  { id: 'rhazor', name: 'Rhazor', role: 'Matriarche d’Épines', source: 'pilot', module: 'armoredKennel',
+    moduleLabel: 'Grand habitat blindé', installationCost: 45, fieldReady: false },
   { id: 'eclisse', name: 'Éclisse', role: 'Mécanicien multipode', source: 'pilot', module: 'syntheticBay',
     moduleLabel: 'Baie de maintenance', installationCost: 30, fieldReady: false },
   { id: 'lance-fendue', name: 'Lance-Fendue', role: 'Vétéran instructeur', source: 'pilot', module: 'hunterAlcove',
@@ -65,6 +70,36 @@ export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = 
       { id: 'recall', title: 'Convenir d’un essai sans proie', description: '« Quand il partira, il faudra le faire revenir. Pour le premier essai, je veux savoir à quel moment tu arrêtes, pas ce que tu espères lui faire abattre. »', personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
         { id: 'recall-stop', label: 'Rappel, arrêt de l’essai, retour au refuge', accepted: true, response: '« Nous essaierons le rappel, puis nous rentrerons. S’il s’agite, l’essai s’arrête là. La chasse viendra après. »' },
         { id: 'live-bait', label: 'Utiliser une cible vivante pour accélérer', accepted: false, response: '« Avec une proie devant lui, tu verras s’il sait poursuivre. Ce n’est pas ce que je te demande. Montre-moi d’abord comment tu le rappelleras. »' },
+      ] },
+    ] },
+  { id: 'silex', rumour: 'Un chien attend derrière les balises du Paria', missionId: 'volcano-bad-blood', world: 'Cinder-12', minimumScans: 2, minimumScore: 45,
+    briefing: 'Le réseau du Paria a servi à retenir un chien d’arène. Retourne dans le sanctuaire, relève les marques du réseau et neutralise les balises de la chasse. Reviens présenter le rapport avant d’approcher Silex au refuge.',
+    consent: 'La soigneuse confie Silex au refuge le temps des travaux. Une fois son habitat installé, le Chenil des Pisteurs pourra inscrire son accord au registre.',
+    steps: [
+      { id: 'rehabilitation', title: 'Préparer les soins de Silex', description: 'La soigneuse pose le collier de l’arène sur la table. Silex recule dès qu’il entend son cliquetis. Elle attend ton premier geste.', personalRoom: 'medical-bay', clanRoom: 'soins', choices: [
+        { id: 'quiet-exam', label: 'Mettre le collier de côté et préparer un examen calme', accepted: true, response: 'La soigneuse dépose le collier loin de la litière. Silex cesse de reculer et laisse une patte sur le tapis de soins.' },
+        { id: 'arena-collar', label: 'Reprendre le collier pour le maintenir', accepted: false, response: 'La soigneuse retire le collier de ta main. La séance reprend lorsque le refuge est calme.' },
+      ] },
+      { id: 'passage', title: 'Préparer son poste près du sas', description: 'Le maître de coursive réserve un passage. Il te demande où le chien se retirera si les portes et les armes l’agitent.', personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
+        { id: 'clear-exit', label: 'Libérer le passage et convenir d’un retour au tapis', accepted: true, response: 'Silex observe la coursive depuis le seuil et retrouve son tapis au rappel. Le passage restera ouvert.' },
+        { id: 'block-hatch', label: 'Fermer le passage pour en faire un poste fixe', accepted: false, response: 'Le maître de coursive garde le passage libre. Silex doit pouvoir rejoindre le refuge.' },
+      ] },
+    ] },
+  { id: 'rhazor', rumour: 'Des jeunes Hell-Hounds longent les tunnels sous la glace', missionId: 'ice-cryostalker', world: 'Nivalis-K', minimumScans: 2, minimumScore: 55,
+    briefing: 'Une meute de Hell-Hounds s’est rapprochée de tunnels où chasse le Cryostalker. Repars sur la banquise, relève la piste et libère la route. Rhazor gardera les jeunes à l’écart tant que le passage restera dangereux.',
+    consent: 'Rhazor accompagne le gardien jusqu’au refuge puis retourne vérifier sa meute. Elle pourra venir avec toi lorsque le grand habitat sera prêt. Les jeunes restent dans leur refuge.',
+    steps: [
+      { id: 'pack-signs', title: 'Reconnaître les traces de la meute', description: 'Sur la table des archives, une piste de grandes empreintes précède plusieurs traces jeunes. Le gardien te demande quel chemin indiquer aux autres chasseurs.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'leave-corridor', label: 'Baliser un passage calme en gardant les jeunes à l’écart', accepted: true, response: 'Le gardien consigne le détour. La meute garde un passage vers son refuge.' },
+        { id: 'take-young', label: 'Faire enlever les jeunes pour attirer Rhazor', accepted: false, response: 'Le gardien referme la carte. Rhazor rejoint sa meute, elle ne l’échange pas.' },
+      ] },
+      { id: 'pack-care', title: 'Choisir les soins des jeunes', description: 'Des entraves récupérées et les outils de soin attendent près de l’abri. Le gardien te demande de préparer le retour des jeunes vers leur meute.', personalRoom: 'medical-bay', clanRoom: 'soins', choices: [
+        { id: 'release-care', label: 'Écarter les entraves et préparer les soins à proximité du refuge', accepted: true, response: 'Le gardien réunit les soins près de la sortie du refuge. Rhazor reste entre toi et les jeunes jusqu’à ce qu’ils repartent.' },
+        { id: 'move-pack', label: 'Réserver d’emblée des places de bord pour la meute', accepted: false, response: 'Le gardien libère le passage vers la banquise. Le refuge reste le lieu de retour de la meute.' },
+      ] },
+      { id: 'pack-recall', title: 'Préparer l’arrêt de la poursuite', description: 'Le gardien présente deux traces. La plus fraîche traverse un passage étroit. Un partenaire blessé doit emprunter l’autre chemin.', personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
+        { id: 'protected-retreat', label: 'Rappeler Rhazor et protéger la voie de repli', accepted: true, response: 'Le gardien note le signal d’arrêt convenu. Rhazor peut interrompre une poursuite pour rester près du partenaire en repli.' },
+        { id: 'continue-pursuit', label: 'Prolonger le rabattage au-delà du point de retour', accepted: false, response: 'Le gardien efface la seconde flèche. Sans retour commun, il n’y aura pas de sortie d’essai.' },
       ] },
     ] },
   { id: 'eclisse', rumour: 'Une unité de commande répond encore', missionId: 'ruins-ancient-guardian', world: 'Acheron-Sigma', minimumScans: 2, minimumScore: 40,
@@ -159,7 +194,11 @@ export function companionBerthCapacity(target: CompanionHost, state: CompanionRe
 const personalBerthCapacity = (shipId: ShipId) => ['escape-pod', 'fighter', 'glider', 'fleet'].includes(shipForId(shipId).role) ? 0 : PERSONAL_ROOMS.length;
 function compatibleBerth(definition: CompanionResidenceDefinition, target: CompanionHost, berth: number): boolean {
   const room = companionBerthRoom(target, berth);
-  if (definition.module === 'armoredKennel') return room === 'launch-airlock' || room === 'hangar';
+  if (definition.module === 'armoredKennel') {
+    if (definition.id === 'rhazor' && target.kind === 'personal' &&
+        !['carrier', 'mothership'].includes(shipForId(target.shipId).role)) return false;
+    return room === 'launch-airlock' || room === 'hangar';
+  }
   if (definition.module === 'syntheticBay') return ['clan-archives', 'appearance-forge', 'archives', 'armurerie'].includes(room);
   return true;
 }
@@ -382,7 +421,7 @@ export function companionAtRefit(context: CompanionResidenceContext): boolean {
     docking?.ownerCreatedAt === context.save.createdAt && ['docked', 'aboard'].includes(docking.status) && docking.personalShipId === context.selectedShipId;
 }
 export function companionResidenceAvailability(save: CompanionCampaign, member: CompanionResident): CompanionAvailability {
-  const kennelRecord = member.id === 'breche' ? save.houndsV147?.hounds.find(hound => hound.catalogueId === member.id) : undefined;
+  const kennelRecord = isResidentHoundIdV147(member.id) ? save.houndsV147?.hounds.find(hound => hound.catalogueId === member.id) : undefined;
   if (kennelRecord?.condition === 'dead') return 'dead';
   if (member.relation === 'suspended') return 'suspended';
   if (kennelRecord?.condition === 'wounded') return 'recovering';
@@ -507,8 +546,8 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   let member = next.members.find(entry => entry.id === id);
   if (!member) { member = blankMember(id, definition.source === 'clan'); next.members.push(member); }
   const availability = companionResidenceAvailability(save, member);
-  if (id === 'breche' && availability === 'dead' && action.type !== 'cancel-refit' && action.type !== 'reserve')
-    return refuse('Brèche est tombé. Son accord reste au registre, sans nouvel aménagement.');
+  if (isResidentHoundIdV147(id) && availability === 'dead' && action.type !== 'cancel-refit' && action.type !== 'reserve')
+    return refuse(`${definition.name} figure au registre des chiens tombés. Aucun nouvel aménagement n’est possible.`);
   const rosterInspection = inspectExpeditionRoster(save.expeditionRoster, save.createdAt);
   if (definition.fieldReady && !['valid', 'absent'].includes(rosterInspection.status))
     return refuse('Le registre de terrain doit être récupéré avant toute affectation.');
@@ -606,7 +645,7 @@ export function companionResidencePresence(save: CompanionCampaign, target: Comp
     const quarterVisible = location !== 'closed';
     return [{ id: member.id, definition, assignment: member.assignment, installation: member.installation,
       quarterVisible, avatarVisible: quarterVisible && ['aboard', 'medical'].includes(location), serviceAvailable: location === 'aboard' && availability === 'ready',
-      availability, location, roomId, avatarRoomId: location === 'medical' && member.id !== 'breche'
+      availability, location, roomId, avatarRoomId: location === 'medical' && !isResidentHoundIdV147(member.id)
         ? target.kind === 'personal' ? 'medical-bay' : 'soins' : roomId } as CompanionPresence];
   });
 }

@@ -135,7 +135,7 @@ import {HOMEWORLD_CARTOGRAPHY_V104} from './systems/homeworldCartographyDefiniti
 import {defaultHomeworldCartographyV104,normalizeHomeworldCartographyV104} from './systems/homeworldCartographyLedgerV104';
 import {createCartographyTransactionV104,cartographyPostReachedV104,sampleCartographyWalkV104,type CartographyActionV104} from './systems/homeworldCartographyV104';
 import {homeworldStreetContactReachedV100,nearestHomeworldStreetContactV100,homeworldStreetPlacesV100} from './systems/homeworldStreetContactsV100';
-import {brecheAdmittedV147,isHoundKennelContactV147} from './systems/houndKennelV147';
+import {isHoundKennelContactV147,residentKennelAdmissionsV147} from './systems/houndKennelV147';
 import HoundKennelPanelV147, {type HoundKennelActionV147} from './HoundKennelPanelV147';
 import HomeworldModularHunter from "./HomeworldModularHunter";
 import HomeworldInteriorSurface from "./HomeworldInteriorSurface";
@@ -2270,7 +2270,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
             <>
               {kennelLockedByHunt && <p role="status" data-hound-kennel-locked>Les choix et les soins attendent la fin de la chasse suspendue.</p>}
               <HoundKennelPanelV147 hounds={save.houndsV147} clanMarks={save.profile.clanMarks}
-                brecheAdmitted={brecheAdmittedV147(save, selectedShipId)}
+                residentAdmissions={residentKennelAdmissionsV147(save, selectedShipId)}
                 disabled={kennelLockedByHunt || cargoMigrationPendingV108 || suspended || paused || inactive}
                 onAction={handleKennelActionV147} />
             </>}
