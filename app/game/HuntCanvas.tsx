@@ -285,6 +285,9 @@ import {
   ACHERON_SIGNAL_LABELS,
   ACHERON_VACUUM_MISSION,
   acheronReceivedSignal,
+  applyGuardianArenaCollapse,
+  guardianArenaView,
+  GUARDIAN_ARENA_MAX_SECONDS,
   type AcheronSignal,
   type AcheronSignalKind,
 } from "./systems/acheronVacuum";
@@ -923,6 +926,7 @@ interface GameState {
 
 interface UiSnapshot {
   acheronSignal: AcheronSignalKind | null;
+  guardianArena: { removed: number; warning: string | null } | null;
   canopyNavigationV112: CanopyNavigationV112 | null;
   houndV147: HoundUiV147 | null;
   podRecovery: (HuntPodSafety & { phase: 'ready' | 'countdown' | 'destroyed'; remainingSeconds: number; count: number }) | null;
@@ -1043,6 +1047,7 @@ const DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112 = normalizeHuntAccessibilityV112(un
 
 const EMPTY_UI: UiSnapshot = {
   acheronSignal: null,
+  guardianArena: null,
   canopyNavigationV112: null,
   houndV147: null,
   podRecovery: null,
@@ -2426,6 +2431,12 @@ function deserializeActiveHuntCheckpoint(
           "energyUses", "observationSeconds", "warningSeconds", "fieldSeconds",
         ]))) ||
     !isValidSerializedHuntActor(checkpoint.boss) ||
+    (checkpoint.bossMechanics.guardianArenaSeconds !== undefined &&
+      (checkpoint.bossMechanics.missionId !== ACHERON_VACUUM_MISSION ||
+        !isFiniteJsonNumber(checkpoint.bossMechanics.guardianArenaSeconds) ||
+        (checkpoint.bossMechanics.guardianArenaSeconds as number) < 0 ||
+        (checkpoint.bossMechanics.guardianArenaSeconds as number) > GUARDIAN_ARENA_MAX_SECONDS ||
+        (checkpoint.boss.health as number) > (checkpoint.boss.maxHealth as number) * 0.25)) ||
     !hasFiniteFields(checkpoint, [
       "elapsed",
       "ecologySpawnIndex",
@@ -2560,8 +2571,13 @@ function restoreCheckpoint(
   checkpoint: MissionCheckpointPayload,
   mode: "retry" | "resume" = "retry",
 ): GameState {
-  const restoredWorldV112=applyExplorationWorld(worldBlueprintFor(state.world.missionId),
-    mergeExplorationProgress(state.exploration,explorationForMission(state.world.missionId,checkpoint.exploration)));
+  const exploration = mergeExplorationProgress(state.exploration,
+    explorationForMission(state.world.missionId, checkpoint.exploration));
+  const worldBeforeCollapse = applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
+  const arenaSeconds = checkpoint.bossMechanics.missionId === "ruins-ancient-guardian"
+    ? checkpoint.bossMechanics.guardianArenaSeconds : undefined;
+  const restoredWorldV112 = arenaSeconds === undefined
+    ? worldBeforeCollapse : applyGuardianArenaCollapse(worldBeforeCollapse, arenaSeconds);
   const restoredInsertion = state.insertion ? restoreHuntInsertion(checkpoint.insertion, state.insertion.runId, restoredWorldV112) : undefined;
   if (state.insertion && (!restoredInsertion || !samePlanetInsertion(restoredInsertion.plan, state.insertion.plan) ||
     !insertionCheckpointConsistent(checkpoint, restoredInsertion, restoredWorldV112))) return { ...state, paused: true,
@@ -2577,9 +2593,7 @@ function restoreCheckpoint(
   const player = clonePlayerState(checkpoint.player);
   // Permanent discoveries survive a retry and are merged with the current
   // campaign on resume. Recompute the bonus from its identity, never stack it.
-  const exploration = mergeExplorationProgress(state.exploration,
-    explorationForMission(state.world.missionId, checkpoint.exploration));
-  const world = applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
+  const world = restoredWorldV112;
   player.maxEnergy = state.player.maxEnergy - explorationBonuses(state.exploration).maxEnergy + explorationBonuses(exploration).maxEnergy;
   player.energy = Math.min(player.energy, player.maxEnergy);
   player.aerialBoostUsed = typeof player.aerialBoostUsed === "boolean" ? player.aerialBoostUsed : !player.grounded;
@@ -3252,8 +3266,10 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   const fieldItems=carriedFieldSpecimensV112(state.huntRites);
   const actorAt={x:state.player.x+state.player.width/2,y:state.player.y+state.player.height/2};
   const icePrompt = mission.id === ICE_MISSION_ID ? iceExplorationHint(state.exploration, state.player) : null;
+  const arena = mission.id === "ruins-ancient-guardian" ? currentGuardianArena(state) : null;
   return {
     acheronSignal: acheronCues.get(state)?.detected?.kind ?? null,
+    guardianArena: arena ? { removed: arena.removed, warning: arena.warning?.label ?? null } : null,
     canopyNavigationV112: currentCanopyNavigationV112(state),
     houndV147: houndUiV147(state),
     podRecovery: state.insertion?.podRecovery ? {
@@ -5535,6 +5551,7 @@ function renderGame(
     assets.platformExpedition,
   ] as const;
   const junglePlatformSurfaceRatios = [0.2, 0.22, 0.38, 0.42] as const;
+  const guardianWarning = currentGuardianArena(state)?.warning;
   for (let index = 0; index < state.world.platforms.length; index += 1) {
     const platform = state.world.platforms[index];
     if (platform.id.startsWith("ice-region-") || platform.id === "ice-mine-relay" || platform.id === "ice-return-hatch") {
@@ -5597,6 +5614,19 @@ function renderGame(
         platform.width - 36,
         8,
       );
+    }
+    if (guardianWarning?.id === platform.id) {
+      context.save();
+      context.strokeStyle = palette.danger;
+      context.fillStyle = palette.danger;
+      context.lineWidth = 3;
+      context.globalAlpha = reducedMotion ? 0.92 : 0.75 + 0.2 * Math.sin(state.elapsed * 14);
+      context.setLineDash([7, 5]);
+      context.strokeRect(platform.x, platform.y, platform.width, platform.height);
+      context.font = "700 13px system-ui, sans-serif";
+      context.textAlign = "center";
+      context.fillText("APPUI INSTABLE", platform.x + platform.width / 2, platform.y - 10);
+      context.restore();
     }
     drawCanopyRestSurfaceV112(context, platform, state.player.grounded &&
       Math.abs(state.player.y + state.player.height - platform.y) <= 2 &&
@@ -9996,6 +10026,29 @@ function drawGuardianAdaptiveField(
   context.restore();
 }
 
+function currentGuardianArena(state: GameState) {
+  if (state.bossMechanics.missionId !== ACHERON_VACUUM_MISSION ||
+    state.bossMechanics.guardianArenaSeconds === undefined) return null;
+  const arena = guardianArenaView(state.bossMechanics.guardianArenaSeconds);
+  return state.boss.alive ? arena : { ...arena, warning: null };
+}
+
+function updateGuardianArena(state: GameState, delta: number): void {
+  const mechanics = state.bossMechanics;
+  if (mechanics.missionId !== ACHERON_VACUUM_MISSION || !state.boss.active ||
+    !state.boss.alive || state.boss.health > state.boss.maxHealth * 0.25) return;
+  const previous = mechanics.guardianArenaSeconds;
+  if (previous === GUARDIAN_ARENA_MAX_SECONDS) return;
+  const elapsed = Math.min(GUARDIAN_ARENA_MAX_SECONDS, (previous ?? 0) + delta);
+  mechanics.guardianArenaSeconds = elapsed;
+  if (previous === undefined) {
+    announce(state, "Effacement de la cité. Quitte les appuis qui clignotent.", 3, "tactical");
+  }
+  if (guardianArenaView(elapsed).removed !== guardianArenaView(previous ?? 0).removed) {
+    state.world = applyGuardianArenaCollapse(state.world, elapsed);
+  }
+}
+
 const BOSS_EFFECTS_PRESERVED_DURING_HIT_STUN = new Set<BossEffectKind>([
   "purge-started",
   "purge-console-disabled",
@@ -11344,6 +11397,7 @@ function stepGame(
   input.houndDirectOrderV147 = null;
   updateHoundV147(state, mission, playerInput, delta, directHoundOrder);
   updateBoss(state, mission, difficulty, delta);
+  if (mission.id === "ruins-ancient-guardian") updateGuardianArena(state, delta);
   state.playerUsedRangedWeapon = false;
   state.playerUsedEnergyWeapon = false;
   updateProjectiles(state, mission, delta);
@@ -12894,6 +12948,12 @@ export default function HuntCanvas({
             <span style={styles.objectiveDetail} data-acheron-signal={ui.acheronSignal ?? "clear"}>
               {ui.acheronSignal ? ACHERON_SIGNAL_LABELS[ui.acheronSignal]
                 : "Vide d’Achéron · le sol transmet les appuis ; le scan et le plasma révèlent ta signature."}
+            </span>
+          )}
+          {ui.guardianArena && (
+            <span style={styles.objectiveDetail} data-acheron-erased={ui.guardianArena.removed}>
+              {ui.guardianArena.warning ? ui.guardianArena.warning + " instable · regagne un appui bas."
+                : "Effacement · " + ui.guardianArena.removed + "/2 appuis perdus. Le sol mène toujours à l’extraction."}
             </span>
           )}
           {ui.pilotHint && <span style={{ ...styles.objectiveDetail, color: "#d9f1ad" }}>

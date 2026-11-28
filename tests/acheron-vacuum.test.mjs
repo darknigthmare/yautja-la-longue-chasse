@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   ACHERON_VACUUM_MISSION,
   acheronReceivedSignal,
+  applyGuardianArenaCollapse,
+  guardianArenaView,
 } from "../app/game/systems/acheronVacuum.ts";
 import { createBossMechanicState, stepBossMechanics } from "../app/game/systems/huntSystems.ts";
 
@@ -101,4 +103,34 @@ test("the Guardian preserves its attack cadence across signal loss and immediate
   assert.equal(impatient.decision.attackId, null);
   const otherApex = stepBossMechanics(createBossMechanicState("swamp-hydra"), contact);
   assert.ok(otherApex.decision.attackId);
+});
+
+test("the two disintegrating rows keep their ordered warning window and a permanent floor route", () => {
+  const bridge = { id: "rn-arena-bridge" };
+  const tier = { id: "rn-arena-tier" };
+  const dais = { id: "rn-arena-dais" };
+  const chain = { id: "rn-chain-arena" };
+  const world = {
+    missionId: ACHERON_VACUUM_MISSION, floorY: 624, extraction: { x: 5100, y: 624 },
+    platforms: [dais, tier, bridge], climbables: [chain],
+    routes: [{ waypointIds: [dais.id, tier.id, bridge.id, chain.id] }],
+  };
+  assert.equal(guardianArenaView(3.99).warning, null);
+  assert.equal(guardianArenaView(4).warning.id, bridge.id);
+  assert.equal(guardianArenaView(6).warning, null);
+  assert.equal(guardianArenaView(10).warning.id, tier.id);
+  assert.equal(guardianArenaView(12).warning, null);
+  assert.equal(applyGuardianArenaCollapse(world, 5.99), world);
+  const first = applyGuardianArenaCollapse(world, 6);
+  assert.deepEqual(first.platforms, [dais, tier]);
+  assert.deepEqual(first.climbables, []);
+  assert.deepEqual(first.routes[0].waypointIds, [dais.id, tier.id]);
+  const second = applyGuardianArenaCollapse(first, 12);
+  assert.deepEqual(second.platforms, [dais]);
+  assert.deepEqual(second.routes[0].waypointIds, [dais.id]);
+  assert.equal(second.floorY, world.floorY);
+  assert.equal(second.extraction, world.extraction);
+  assert.equal(applyGuardianArenaCollapse(second, 12), second);
+  const unrelated = { ...world, missionId: "jungle-vey" };
+  assert.equal(applyGuardianArenaCollapse(unrelated, 12), unrelated);
 });
