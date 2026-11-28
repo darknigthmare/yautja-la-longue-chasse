@@ -9,6 +9,8 @@ export interface OwnedMobility {
 export interface MobilityRun { id: number; modelId: string; loaned: boolean; course: MobilityCourseState; route?: MobilityRoute }
 export const FORGE_DELIVERY_MODEL = 'clan_hoverbike';
 export const FORGE_DELIVERY_MARKS = 30;
+export const TROPHY_HALL_REFIT_MARKS = 120;
+interface TrophyHallRefitReceipt { trophyId: string; marks: typeof TROPHY_HALL_REFIT_MARKS }
 interface ForgeDeliveryReceipt { runId: number; marks: typeof FORGE_DELIVERY_MARKS }
 interface SandSkimmerReceipt { trophyId: string; claimedAt: string }
 export interface MobilityReport { runId: number; modelId: string; result: 'passed'|'returned'|'recovered'; distance: number; impacts: number; ticks: number }
@@ -23,10 +25,13 @@ export interface MobilityLedger {
   trainingReward: MobilityTrainingReward | null;
   forgeDelivery?: ForgeDeliveryReceipt;
   sandSkimmer?: SandSkimmerReceipt;
+  trophyHallRefit?: TrophyHallRefitReceipt;
 }
+export const mobilityTrophyHallSlots = (ledger?: MobilityLedger | null): 4|6 => ledger?.trophyHallRefit ? 6 : 4;
 export type MobilityOrder =
   | { type:'claim-training'; rewardRunId:number }
   | { type:'claim-sand-skimmer'; trophyId:string }
+  | { type:'refit-trophy-hall'; trophyId:string; expectedCost:number }
   | { type:'settle-recovery'; expectedCost:number }
   | { type:'buy'; modelId:string; expectedCost:number }
   | { type:'upgrade'; modelId:string; module:MobilityModule; expectedCost:number }
@@ -55,7 +60,8 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   if(!record(raw))return bad;
   if(record(raw.trainingReward)&&typeof raw.trainingReward.version==='number'&&raw.trainingReward.version>1)return {status:'future-version',state:null};
   if(raw.version!==1||raw.ownerCreatedAt!==owner||!Number.isFinite(Date.parse(owner))||!keys(raw,['version','ownerCreatedAt','revision','circulationPermit','owned','active','nextRunId','lastReport','spentMarks','repairCount','recoveryDebt','recoveryCount','trainingReward',
-       ...(Object.hasOwn(raw,'forgeDelivery')?['forgeDelivery']:[]),...(Object.hasOwn(raw,'sandSkimmer')?['sandSkimmer']:[])])||
+       ...(Object.hasOwn(raw,'forgeDelivery')?['forgeDelivery']:[]),...(Object.hasOwn(raw,'sandSkimmer')?['sandSkimmer']:[]),
+       ...(Object.hasOwn(raw,'trophyHallRefit')?['trophyHallRefit']:[])])||
      !integer(raw.revision)||typeof raw.circulationPermit!=='boolean'||!Array.isArray(raw.owned)||raw.owned.length>50||!integer(raw.nextRunId,1)||!integer(raw.spentMarks)||!integer(raw.repairCount)||!integer(raw.recoveryDebt)||!integer(raw.recoveryCount))return bad;
   const reward=raw.trainingReward;
   if(reward!==null&&(!record(reward)||!keys(reward,['version','runId','status','course'])||reward.version!==1||
@@ -84,6 +90,11 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
      typeof skimmer.trophyId!=='string'||skimmer.trophyId.length===0||skimmer.trophyId.length>300||
      typeof skimmer.claimedAt!=='string'||!Number.isFinite(Date.parse(skimmer.claimedAt))||
      !ids.has(SAND_SKIMMER_MODEL)||!raw.circulationPermit))return bad;
+  const hall=raw.trophyHallRefit;
+  if(Object.hasOwn(raw,'trophyHallRefit')&&(!record(hall)||!keys(hall,['trophyId','marks'])||
+     typeof hall.trophyId!=='string'||hall.trophyId.length===0||hall.trophyId.length>300||
+     hall.marks!==TROPHY_HALL_REFIT_MARKS||raw.spentMarks<TROPHY_HALL_REFIT_MARKS||
+     !raw.circulationPermit||!ids.has(TROPHY_CARRIER_MODEL)))return bad;
   if(raw.active!==null){
     const a=raw.active;
     if(!record(a)||!keys(a,['id','modelId','loaned','course',...(Object.hasOwn(a,'route')?['route']:[])])||
@@ -94,12 +105,13 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     if(route===undefined&&Object.hasOwn(a,'route'))return bad;
     if(!validMobilityCourse(a.course,route))return bad;
     if(a.loaned ? !(a.modelId==='scout_grav_sled'&&route===undefined||a.modelId===TROPHY_CARRIER_MODEL&&route==='trophy-convoy')
-      : !ids.has(a.modelId)||a.modelId===TROPHY_CARRIER_MODEL)return bad;
+      : !ids.has(a.modelId))return bad;
     if(a.modelId===SAND_SKIMMER_MODEL&&route!=='dunes-crossing')return bad;
     if(route&&(!raw.circulationPermit||a.course.cargoDelivered&&a.course.checkpoint!==3))return bad;
     if(route==='forge-delivery'&&(a.loaned||a.modelId!==FORGE_DELIVERY_MODEL||!boughtForgeBike||delivery!==undefined))return bad;
     if(route==='dunes-crossing'&&(a.loaned||a.modelId!==SAND_SKIMMER_MODEL||!skimmer))return bad;
-    if(route==='trophy-convoy'&&(!a.loaned||a.modelId!==TROPHY_CARRIER_MODEL))return bad;
+    if((route==='trophy-convoy'||a.modelId===TROPHY_CARRIER_MODEL)&&
+      (route!=='trophy-convoy'||a.modelId!==TROPHY_CARRIER_MODEL||!a.loaned&&!hall))return bad;
     if(!a.loaned){
       const owned=raw.owned.find(v=>v.id===a.modelId);
       if(owned.condition!==a.course.condition||owned.energy!==a.course.energy)return bad;
@@ -134,15 +146,35 @@ export function mobilitySandSkimmerProof(campaign:MobilityCampaignEvidence, trop
   return trophy?{trophyId:trophy.id,claimedAt:trophy.claimedAt}:null;
 }
 
-export function mobilityTrophyConvoyAvailable(campaign:MobilityCampaignEvidence):boolean {
+function exhibitedTrophyId(campaign:MobilityCampaignEvidence, expectedId?:string):string|null {
   const assignments=campaign.trophyUsagesV147?.assignments;
-  return !!assignments&&!!campaign.trophies?.some(trophy=>{
-    const entry=assignments[trophy.id];
+  return campaign.trophies?.find(trophy=>{
+    if(expectedId!==undefined&&trophy.id!==expectedId)return false;
+    const entry=assignments?.[trophy.id];
     return entry?.usage==='displayed'&&entry.site==='ship';
-  });
+  })?.id??null;
 }
 
-export function actMobility(campaign:Pick<SaveGame,'createdAt'|'profile'|'prologue'|'mobilityV1'> & MobilityCampaignEvidence, command:MobilityCommand):MobilityResult {
+export function mobilityTrophyConvoyAvailable(campaign:MobilityCampaignEvidence):boolean {
+  return exhibitedTrophyId(campaign)!==null;
+}
+
+type MobilityCampaign = Pick<SaveGame,'createdAt'|'profile'|'prologue'|'mobilityV1'> & MobilityCampaignEvidence;
+export function mobilityTrophyHallOffer(campaign:MobilityCampaign, state=campaign.mobilityV1, expectedId?:string):
+  {trophyId:string; reason:null}|{trophyId:null; reason:string} {
+  const denied=(reason:string)=>({trophyId:null,reason});
+  if(state?.trophyHallRefit)return denied('Les deux alcôves supplémentaires sont déjà installées.');
+  if(state?.active||state?.recoveryDebt)return denied('Remise l’engin et règle la récupération avant l’agrandissement.');
+  if(!state?.circulationPermit||!mobilityCampaignEligible(campaign)||
+    mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('blooded'))
+    return denied('Fais reconnaître le rang Blooded et passe le permis aux Forges.');
+  const trophyId=exhibitedTrophyId(campaign,expectedId);
+  if(!trophyId)return denied('Expose d’abord un trophée préparé dans cette salle.');
+  if(campaign.profile.clanMarks<TROPHY_HALL_REFIT_MARKS)return denied('Il manque des Marques pour l’agrandissement.');
+  return {trophyId,reason:null};
+}
+
+export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, station?:{atPersonalTrophyHall:boolean}):MobilityResult {
   const refuse=(message:string):MobilityResult=>({accepted:false,message,state:null,clanMarks:campaign.profile.clanMarks});
   if(!record(command)||command.ownerCreatedAt!==campaign.createdAt)return refuse('Le propriétaire de la campagne a changé.');
   const inspected=inspectMobilityLedger(campaign.mobilityV1,campaign.createdAt);
@@ -174,6 +206,19 @@ export function actMobility(campaign:Pick<SaveGame,'createdAt'|'profile'|'prolog
       state.owned.push({id:SAND_SKIMMER_MODEL,acquiredBy:'quest',condition:100,energy:100,bond:0,upgrades:emptyMobilityLevels(),distance:0});
     state.sandSkimmer=proof;
     message='Le Skimmer des dunes est inscrit. Les mandibules restent dans ta collection.';
+  }else if(command.type==='refit-trophy-hall'){
+    if(!station?.atPersonalTrophyHall)return refuse('Rejoins le poste de la Salle des trophées du vaisseau personnel.');
+    if(typeof command.trophyId!=='string'||!command.trophyId||command.trophyId.length>300)
+      return refuse('Le reçu d’exposition est manquant.');
+    const offer=mobilityTrophyHallOffer(campaign,state,command.trophyId);
+    if(offer.trophyId===null)return refuse(offer.reason);
+    if(command.expectedCost!==TROPHY_HALL_REFIT_MARKS||!pay(TROPHY_HALL_REFIT_MARKS))
+      return refuse('Le devis de la salle a changé ou le solde est insuffisant.');
+    // Preserve an imported chassis until its service has been completed.
+    if(!state.owned.some(v=>v.id===TROPHY_CARRIER_MODEL))
+      state.owned.push({id:TROPHY_CARRIER_MODEL,acquiredBy:'quest',condition:100,energy:100,bond:0,upgrades:emptyMobilityLevels(),distance:0});
+    state.trophyHallRefit={trophyId:offer.trophyId,marks:TROPHY_HALL_REFIT_MARKS};
+    message='Salle agrandie. Le porteur personnel est inscrit au garage des Forges.';
   }else if(command.type==='settle-recovery'){
     if(state.active||state.recoveryDebt===0||command.expectedCost!==state.recoveryDebt||!pay(state.recoveryDebt))return refuse('Dette absente, devis périmé ou marques insuffisantes.');
     state.recoveryDebt=0;message='Remorquage réglé ; le registre de sortie est de nouveau disponible.';
@@ -188,8 +233,11 @@ export function actMobility(campaign:Pick<SaveGame,'createdAt'|'profile'|'prolog
       return refuse('Permis, rang du modèle et récupérations réglées sont requis pour cette sortie.');
     const owned=state.owned.find(v=>v.id===model.id);
     if(route==='trophy-convoy'){
-      if(!command.loaned||model.id!==TROPHY_CARRIER_MODEL||!mobilityTrophyConvoyAvailable(campaign))
+      if(model.id!==TROPHY_CARRIER_MODEL)return refuse('Le convoi de trophées demande un porteur.');
+      if(command.loaned&&!mobilityTrophyConvoyAvailable(campaign))
         return refuse('Expose une prise dans la Salle des trophées de ton vaisseau pour emprunter le porteur du clan.');
+      if(!command.loaned&&(!owned||!state.trophyHallRefit))
+        return refuse('L’agrandissement de la Salle des trophées remet le porteur personnel.');
     }else if(!training&&(command.loaned||!owned||model.id===TROPHY_CARRIER_MODEL))
       return refuse('Modèle non possédé ou prêt incompatible.');
     if(route==='forge-delivery'&&(model.id!==FORGE_DELIVERY_MODEL||owned?.acquiredBy!=='purchase'||state.forgeDelivery))
@@ -203,7 +251,7 @@ export function actMobility(campaign:Pick<SaveGame,'createdAt'|'profile'|'prolog
     state.active={id:state.nextRunId++,modelId:command.modelId,loaned:command.loaned,
       course:createMobilityCourse(command.loaned?100:owned!.energy,command.loaned?100:owned!.condition),
       ...(route?{route}:{})};
-    message=route==='trophy-convoy'?'Porteur prêté par le clan. Rapporte le coffre de 75 kg au sas.':
+    message=route==='trophy-convoy'?(command.loaned?'Porteur prêté par le clan.':'Porteur personnel sorti.')+' Rapporte le coffre de 75 kg au sas.':
       route==='dunes-crossing'?'Piste des dunes ouverte. Surveille la dérive latérale et les portions rocheuses.':
       route==='forge-delivery'?'Contrat ouvert. Rejoins le quai nord-ouest et rapporte la caisse au sas.':
       training?'Prêt de formation ouvert, sans propriété ni récompense de rang.':'Engin sorti sur l’aire des convois.';
@@ -241,7 +289,9 @@ export function actMobility(campaign:Pick<SaveGame,'createdAt'|'profile'|'prolog
     }else if(active.route==='forge-delivery'&&command.type==='return'){
       message='Moto remisée. Livraison incomplète, contrat à reprendre au comptoir.';
     }else if(active.route==='trophy-convoy'&&command.type==='return'){
-      message=passed?'Convoi consigné. Le porteur revient au clan.':'Porteur remis au clan. Itinéraire incomplet.';
+      message=active.loaned
+        ? passed?'Convoi consigné. Le porteur revient au clan.':'Porteur remis au clan. Itinéraire incomplet.'
+        : passed?'Convoi consigné. Ton porteur est remisé.':'Porteur personnel remisé. Itinéraire incomplet.';
     }else message=passed&&active.loaned?'Permis de circulation confirmé. La remise éventuelle du Grav-Sled se confirme séparément aux Forges ; aucun rang ni honneur accordé.':command.type==='recover'?'Retour de sécurité du clan. Usure et énergie consommée conservées.':'Engin remisé ; état conservé.';
   }else{
     if(state.active)return refuse('Remise au garage requise avant toute transaction.');

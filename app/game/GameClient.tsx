@@ -35,7 +35,7 @@ import type { HorizonsRecordO6 } from "./systems/originHorizonsO6";
 import { applyPathMissionActionV158, applySceneActionWithStockV158, buyMaterialV158, emptyPathObjectsV158, heldPathOriginalIdsV158, isFuturePathObjectsV158, normalizePathObjectsV158, trophyChooseWithOriginalsV158, type PathMissionActionV158, type PathPlaceContextV158 } from "./systems/pathObjectsV158";
 import { houseTransitionChooseV151, houseTransitionStepV151, isFutureOriginV151, originOfSaveV151 } from "./systems/originsV151";
 import { emptyResidenceLifeV150, guestsInSceneV150, inspectThresholdMarkV150, inviteGuestV150, isFutureResidenceLifeV150, normalizeResidenceLifeV150, readReminderV150, settleResidenceLifeV150 } from "./systems/residenceLifeV150";
-import { actMobility, type MobilityCommand } from "./systems/mobility/ledger";
+import { actMobility, mobilityTrophyHallSlots, type MobilityCommand } from "./systems/mobility/ledger";
 import { moveHeritageWeaponV152, sealHeritageTestamentV152 } from "./systems/heritageV152";
 import HeritagePanelV152, { type HeritageActionV152 } from "./HeritagePanelV152";
 import { closeHardcoreChronicleV155, hardcoreStatusV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
@@ -79,7 +79,7 @@ import { ClanPaletteContextV146 } from "./clanPaletteContextV146";
 import { normalizeHunterChromaticsV113, maskOriginForCustomizationV135, type HunterChromaticsV113, type ChromaticFacilityV115 } from "./hunterChromaticsV113";
 import { commitHunterChromaticsV116 } from "./systems/hunterChromaticPersistenceV116";
 import { commitHunterCustomizationV146 } from "./systems/hunterCustomizationPersistenceV146";
-import { TrophyUsageControlsV147, TrophyUsageSummaryV147 } from "./TrophyUsagesV147";
+import { TrophyHallRefitPanel, TrophyUsageControlsV147, TrophyUsageSummaryV147 } from "./TrophyUsagesV147";
 import { applyTrophyUsageV147, isPersonalShipTrophyDisplayV147, type TrophyUsageActionV147 } from "./systems/trophyUsagesV147";
 import CloudAccountV71, { openCloudAccountV71 } from "./CloudAccountV71";
 import HomeworldModularHunter from "./HomeworldModularHunter";
@@ -4854,6 +4854,27 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
       entry.ownerCreatedAt, playSound, atPersonalTrophyHall]);
 
+  const refitTrophyHall = useCallback((command: Extract<MobilityCommand, { type: "refit-trophy-hall" }>) => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "trophies" ||
+      !atPersonalTrophyHall || !gameFocusedV89 || settingsOpen || trophyWorkshop || campaignSaveBusy ||
+      archiveTransferBusy || archiveRecoveryIssue || resumableHunt || activeHuntSessionRef.current ||
+      current.mountRidesV156?.active || pendingTrophyCommitRef.current || pendingTerminalRunRef.current) return;
+    // Repeating the same action lets persistSocialProgress reconcile an uncertain write.
+    const result = actMobility(current, command, { atPersonalTrophyHall });
+    if (!result.accepted || !result.state) {
+      setToast(result.message);
+      return;
+    }
+    if (!persistSocialProgress({ mobilityV1: result.state, profile: { ...current.profile, clanMarks: result.clanMarks } })) {
+      setToast("Écriture non confirmée. Vérifie le devis et reprends la confirmation.");
+      return;
+    }
+    setToast(result.message);
+    void playSound("select");
+  }, [entry.ownerCreatedAt, screen, atPersonalTrophyHall, gameFocusedV89, settingsOpen, trophyWorkshop,
+    campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue, resumableHunt, persistSocialProgress, playSound]);
+
   const applyShipLoadout = useCallback(
     (loadout: Loadout, appearance: HunterAppearance) => {
       setSelectedCatalogueEntryId(null);
@@ -6113,6 +6134,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 loadout={save.loadout}
                 cradleReturn={{ save, selectedShipId, onAction: commitCradleReturn }}
                 trophyDisplays={deckTrophyDisplays}
+                trophyHallSlots={mobilityTrophyHallSlots(save.mobilityV1)}
                 rankLabel={RANK_LABELS[save.profile.rankId]}
                 selectedDestination={selectedMission?.planetName}
                 companions={{ save, selectedShipId, ownedShipIds: loadShipProgression(save).unlockedShipIds, onAction: commitCompanionResidence }}
@@ -7281,6 +7303,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               gamepadButtons={conservationPadButtonsV112} onClose={menuBack}
               disabled={settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy} onAction={performConservationActionV112}/>
             <TrophyUsageSummaryV147 save={save} />
+            {atPersonalTrophyHall && !trophyWorkshop && <TrophyHallRefitPanel save={save}
+              disabled={!gameFocusedV89 || settingsOpen || campaignSaveBusy || archiveTransferBusy ||
+                !!archiveRecoveryIssue || !!pendingTrophyCommit || !!resumableHunt || !!save.mountRidesV156?.active}
+              onRefit={refitTrophyHall} />}
             {trophyRecords.length > 0 && !atPersonalTrophyHall && (
               <p>Pour déposer ou reprendre une prise à bord, rejoins le poste de la Salle des trophées du vaisseau personnel.</p>
             )}
