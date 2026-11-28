@@ -366,19 +366,20 @@ export interface IslesVehicleReactionRulesV1 {
   maxSeconds: number;
 }
 
-/** Advances the delays of the vehicles by `dt` seconds. `reactions` says, by vehicle id, what its driver makes it do this step:
- * "stop" holds it where it is (a driver who fights or lies dead at the wheel), "flee" speeds it along its line; a vehicle
- * whose driver is calm catches up with its timetable, and its delay is forgotten once it is back on time. Pure. */
-export function islesVehicleDelaysStepV1(delays: Record<string, IslesVehicleDelayV1>, reactions: Record<string, "flee" | "stop">,
+/** Advances the delays of the vehicles by `dt` seconds. `reactions` says, by vehicle id, what holds it this step:
+ * "stop" holds it where it is (a driver who fights or lies dead at the wheel), up to `maxSeconds` late; "hold" keeps it at
+ * the stop where it waits for as long as the weather lasts, without limit; "flee" speeds it along its line. A vehicle that
+ * nothing holds catches up with its timetable, and its delay is forgotten once it is back on time. Pure. */
+export function islesVehicleDelaysStepV1(delays: Record<string, IslesVehicleDelayV1>, reactions: Record<string, "flee" | "stop" | "hold">,
   rules: IslesVehicleReactionRulesV1, dt: number): Record<string, IslesVehicleDelayV1> {
   const out: Record<string, IslesVehicleDelayV1> = {}, step = Math.max(0, dt);
   for (const id of new Set([...Object.keys(delays), ...Object.keys(reactions)])) {
     const seconds = delays[id]?.seconds ?? 0, reaction = reactions[id];
-    let rate = reaction === "stop" ? 1 : reaction === "flee" ? -rules.fleeFactor : -Math.sign(seconds) * rules.recoverFactor;
+    let rate = reaction === "stop" || reaction === "hold" ? 1 : reaction === "flee" ? -rules.fleeFactor : -Math.sign(seconds) * rules.recoverFactor;
     // Catching up: never past the timetable.
     if (!reaction && Math.abs(seconds) <= rules.recoverFactor * step) continue;
     let next = seconds + rate * step;
-    if (Math.abs(next) >= rules.maxSeconds) { next = Math.sign(next) * rules.maxSeconds; rate = 0; }
+    if (reaction !== "hold" && Math.abs(next) >= rules.maxSeconds && Math.sign(rate) === Math.sign(next)) { next = Math.sign(next) * Math.max(rules.maxSeconds, Math.abs(seconds)); rate = 0; }
     out[id] = {seconds: next, rate};
   }
   return out;

@@ -140,6 +140,7 @@ Le détenu, lui, n’a pas d’arme : il reste toujours interdit. Le **détenu m
 - **L’alerte.** Le chien aboie : au bout de 3 s, il donne l’alerte comme un témoin.
 - **La morsure.** Il court vers le chasseur (6,5 m/s, le plus rapide des humains et de leurs bêtes) et mord au contact : 8 points, à 1,8 m.
 - **Où.** Un chien avec le berger, à la ferme et au ranch, de jour comme de nuit ; deux chiens avec la police au niveau 2 et avec l’armée au niveau 3.
+- **Son maître** (`follows`, `followRadius`, `followMeters`). Le chien suit la personne la plus proche, à pied et à moins de 60 m, d’un des types qu’il sert : berger, fermier, policier, soldat, agent d’ARGOS, garde forestier, chasseur. Au calme, il reste à 4 m de lui et court le rejoindre s’il s’éloigne. Quand son maître cherche le chasseur, le surveille ou se bat, le chien court à l’endroit où le maître l’a vu pour la dernière fois. Sans maître à portée, il garde sa place.
 
 | Nom | Clé | Vie | Dégâts | Portée | Cadence (s) | Précision | Vitesse | Flair | Honneur |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -686,7 +687,7 @@ Les anciennes fiches donnaient les catégories d’humains, leur statut au code,
 - **Fait ensuite** : trophées des adversaires armés (jamais des civils), rapportés vivants à un repaire (`islesTrophyV1.ts`) ; le scintillement du camouflage sous la pluie et le contraste thermique jouent sur la vue des humains.
 - **Fait ensuite** : fermier, berger et bûcheron qui gardent une arme (section 3.3) ; bikers, milice, détenus et mutins ; gens à bord des transports, qui voient, paniquent, signalent ou tirent depuis leur siège (section 5.5). Preuves : `tests/isles-crews-v1.test.mjs` (6 tests) ; captures 39 et 40.
 - **Fait ensuite** : les chiens du berger, des fermes, du ranch et des renforts (section 3.4) ; le véhicule qui file quand son conducteur a peur, qui s’arrête quand il se bat ou meurt, puis rattrape son horaire (section 5.5). Preuves : `tests/isles-crews-v1.test.mjs` (8 tests) ; recette navigateur, étapes du bus et de la ferme.
-- **Pas fait** : les modèles 3D propres au fermier, au bûcheron, au biker et au détenu (ils prennent le modèle du braconnier ou un volume simple) ; le chien qui suit son maître au lieu d’avoir sa propre place.
+- **Pas fait** : les modèles 3D propres au fermier, au bûcheron, au biker et au détenu (ils prennent le modèle du braconnier ou un volume simple) .
 - **Limite visible** : au pied des tours de Midtown, la vue rapprochée ne montre presque plus la rue ni les passants ; il faudra une coupe plus large ou une vue plus haute en ville.
 - **Effectifs** : les nombres des tables sont des proportions par cellule peuplée, pas l’effectif exact d’une zone (une zone de ville compte des dizaines de personnes).
 - **Preuves** : `tests/isles-people-v1.test.mjs` (12 tests) ; recette navigateur, captures 28 à 30 dans `production/qa/evidence/isles-archipel-v1-20261128/`.

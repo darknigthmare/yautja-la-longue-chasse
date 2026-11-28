@@ -257,6 +257,12 @@ test('drivers move their vehicles: a frightened one speeds away, one who fights 
   let long = {};
   for (let i = 0; i < 20; i++) long = F.islesVehicleDelaysStepV1(long, {'B1#1': 'stop'}, R, R.maxSeconds / 10);
   assert.equal(long['B1#1'].seconds, R.maxSeconds);
+  // The weather holds a vehicle at its stop for as long as it lasts, beyond that limit, and it catches up afterwards.
+  let storm = {};
+  for (let i = 0; i < 20; i++) storm = F.islesVehicleDelaysStepV1(storm, {'F1#1': 'hold'}, R, R.maxSeconds / 5);
+  assert.equal(storm['F1#1'].seconds, 4 * R.maxSeconds);
+  const after = F.islesVehicleDelaysStepV1(storm, {}, R, 10);
+  assert.ok(after['F1#1'].seconds < storm['F1#1'].seconds && after['F1#1'].rate === -R.recoverFactor);
 
   // On the network: a vehicle held for 60 s is where it was 60 s earlier, and stands still; one fleeing goes further than on time.
   const network = F.createIslesTransportNetworkV1(living, source);
@@ -268,6 +274,14 @@ test('drivers move their vehicles: a frightened one speeds away, one who fights 
   const onTime = at(T0 + 60, {}), ahead = at(T0 + 60, {'B1#1': {seconds: -30, rate: -1}}), timetable = at(T0 + 90, {});
   assert.ok(Math.abs(ahead.x - timetable.x) < 1e-9 && Math.abs(ahead.z - timetable.z) < 1e-9 && ahead.speed === 2 * timetable.speed);
   assert.ok(onTime.id === 'B1#1');
+  // A vehicle held at a stop does not move while the hold lasts: no jump, whatever the time.
+  let stopTime = T0;
+  while (!at(stopTime, {}).stopped || !at(stopTime, {}).stopId) stopTime += 1;
+  const quay = at(stopTime, {});
+  for (const later of [60, 600, 3600]) {
+    const held = at(stopTime + later, {'B1#1': {seconds: later, rate: 1}});
+    assert.ok(Math.hypot(held.x - quay.x, held.z - quay.z) < 1e-6 && held.stopped && held.stopId === quay.stopId);
+  }
 });
 
 test('review: a blade or a bite needs the hunter within reach in height; struck first wins over a body found; an open deck carries its crew on top', () => {
@@ -304,4 +318,33 @@ test('review: a blade or a bite needs the hunter within reach in height; struck 
   const armed = after.events.find(event => event.type === 'armed' && event.by === 'v:F#1:d:0');
   assert.ok(armed); assert.equal(armed.provoked, 'struck');
   assert.equal(F.damageIslesPeopleV1(after.state, farm, 'v:F#1:d:0', 500).honor, rules.code.provokedStruckHonor);
+});
+
+test('a dog follows its master: it keeps close, runs after him, and goes where he last saw the hunter', () => {
+  const ground = openGround('2.7');
+  // A farmer and a dog taken off a pick-up, set on foot 30 m apart.
+  const farm = {...alone, crews: {...CREWS, kinds: {...CREWS.kinds, pickup: {driver: 'fermier', open: true}}}};
+  const kennel = {...alone, crews: {...CREWS, kinds: {...CREWS.kinds, pickup: {driver: 'chien', open: true}}}};
+  const truck = vehicle({id: 'F#1', lineId: 'ferme', kind: 'pickup', x: ground.x, y: ground.y, z: ground.z, yaw: 0, length: 5.5, width: 2, height: 1.9});
+  const hidden = () => ({x: ground.x + 60, y: ground.y, z: ground.z + 60, cloaked: true, moving: false});
+  const farmer = run(F.createIslesPeopleV1(SEED), farm, 0.2, hidden, () => [truck]).state.people.find(p => p.type === 'fermier');
+  const dog = run(F.createIslesPeopleV1(SEED + 1), kennel, 0.2, hidden, () => [truck]).state.people.find(p => p.type === 'chien');
+  const onFoot = (p, x, z, id) => ({...p, id, group: id, aboard: null, aboardOpen: false, driver: false, x, z, y: ground.y, homeX: x, homeZ: z, goalX: x, goalZ: z, state: 'idle', timer: 0});
+  let state = {...F.createIslesPeopleV1(SEED), scanTimer: 1e9, people: [onFoot(farmer, ground.x, ground.z, 'm'), onFoot(dog, ground.x + 30, ground.z, 'd')]};
+  const at = (s, id) => s.people.find(p => p.id === id);
+  const gap = s => Math.hypot(at(s, 'm').x - at(s, 'd').x, at(s, 'm').z - at(s, 'd').z);
+  const T = rules.types.chien;
+  state = run(state, alone, 10, hidden, () => []).state;
+  assert.ok(gap(state) <= 2 * T.followMeters + 1, 'le chien a rejoint son maître : ' + gap(state).toFixed(1));
+  // Calm, it stays near him.
+  const calm = run(state, alone, 30, hidden, () => []).state;
+  assert.ok(gap(calm) <= 2 * T.followMeters + 1);
+  // Out of reach of any master, it keeps to its own place.
+  const lone = {...calm, people: [{...at(calm, 'd'), x: ground.x + 100, homeX: ground.x + 100}, at(calm, 'm')]};
+  assert.equal(at(run(lone, alone, 2, hidden, () => []).state, 'd').state === 'search', false);
+  // The master searches: the dog runs to where he last saw the hunter.
+  // (The dog thinks first in this step, while the master is still searching.)
+  const alarm = {...calm, people: [at(calm, 'd'), {...at(calm, 'm'), state: 'search', lastX: ground.x + 20, lastZ: ground.z + 20, mind: 99, timer: 99}]};
+  const chased = run(alarm, alone, STEP, hidden, () => []).state;
+  assert.deepEqual([at(chased, 'd').state, at(chased, 'd').lastX, at(chased, 'd').lastZ], ['search', ground.x + 20, ground.z + 20]);
 });

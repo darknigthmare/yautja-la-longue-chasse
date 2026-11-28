@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 2876,
-  "bytes": 1276833467,
+  "bytes": 1276839547,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1765,8 +1765,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 68406,
-      "sha256": "a3dcaf71fc65975a9dde59196bd2a1bfe9a76da49b67f8c284233a1d4ef9e2eb"
+      "bytes": 69151,
+      "sha256": "faa140b71fd88b683577096a75fc613f4ab17fc8f2aa561c2599b75b7d154cd8"
     },
     {
       "path": "app/game/JungleHunterLayeredV134.module.css",
@@ -3130,8 +3130,8 @@
     },
     {
       "path": "app/game/data/islesArchipelagoV1.json",
-      "bytes": 20382,
-      "sha256": "fd0d506dcc39dabf8bc078b3b2c0879c6b4f314fe814863a63f37bb5fde92d97"
+      "bytes": 20499,
+      "sha256": "061580ca6887be09ace6cf37ed6e80ab0c85853d66dcf6dee72400199c932cfb"
     },
     {
       "path": "app/game/data/islesFreeHuntV1.json",
@@ -3140,8 +3140,8 @@
     },
     {
       "path": "app/game/data/islesLivingWorldV1.json",
-      "bytes": 71350,
-      "sha256": "f31771bfadbbb280c661646803608e50d9c6e3427547e0849422c238f4e85fe1"
+      "bytes": 72907,
+      "sha256": "5adbb5dfcb171ca36680e52a21e376ea862d65a885cb0e1f567353b4307a88d1"
     },
     {
       "path": "app/game/data/islesMapTestV1.json",
@@ -3785,8 +3785,8 @@
     },
     {
       "path": "app/game/isles/islesArchipelagoGenV1.ts",
-      "bytes": 43730,
-      "sha256": "097be0a6391afccd6dad22b023c5c30373e98acf16c0a4e122d262b0407503b5"
+      "bytes": 45436,
+      "sha256": "2982905ad25abb138c8cfeb1009cae173af81846e041533ff1390da4e6d96d82"
     },
     {
       "path": "app/game/isles/islesCameraV1.ts",
@@ -3825,8 +3825,8 @@
     },
     {
       "path": "app/game/isles/islesPeopleV1.ts",
-      "bytes": 62347,
-      "sha256": "10ea70eef1a13500db87adfc9a7d47936c388ada55385525aeb59d6956b92640"
+      "bytes": 64075,
+      "sha256": "d47acc578590919e17c5acc336c4dd4c4880f34cb79bc03937d1cab8757e43b5"
     },
     {
       "path": "app/game/isles/islesPropsV1.ts",
@@ -3855,8 +3855,8 @@
     },
     {
       "path": "app/game/isles/islesTransportV1.ts",
-      "bytes": 28646,
-      "sha256": "86cf8e25e26c855e3f02af4973916b64f4f4c534a54930c8e018c87e20976fb6"
+      "bytes": 28873,
+      "sha256": "08bc0d1569ca24b55e22a730cbd80399824ea0c68a516b96c56e487ed08c4746"
     },
     {
       "path": "app/game/isles/islesTrophyV1.ts",

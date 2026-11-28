@@ -183,6 +183,8 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
       let network = createIslesTransportNetworkV1(livingJson as unknown as IslesLivingTransportV1, archipelagoJson as unknown as IslesArchipelagoSourceV1, ground);
       // Boats, ferries and the cargo ship follow their sea routes, from quay to quay (scripts/build-isles-sea-routes-v1.mjs).
       for (const [lineId, points] of Object.entries(livingJson.seaRoutes.lines as unknown as Record<string, [number, number][]>)) network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => ({x, z, y: 0})));
+      // Planes and helicopters follow their air corridors, round the ground higher than their cruise (scripts/build-isles-air-routes-v1.mjs).
+      for (const [lineId, points] of Object.entries(livingJson.airRoutes.lines as unknown as Record<string, [number, number][]>)) network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => ({x, z})));
       for (const [lineId, points] of Object.entries(archipelago.linePaths)) {
         // A terminus inside a building keeps the level of the street that leads to it.
         let level = 0;
@@ -272,16 +274,19 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
         const w = living.weather;
         const before = living.vehicles;
         // Drivers who saw the hunter: a frightened one speeds away, one who fights or lies dead at the wheel stops (an aircraft flies on).
-        const reactions = islesDriverReactionsV1(living.people);
+        const reactions: Record<string, "flee" | "stop" | "hold"> = islesDriverReactionsV1(living.people);
         for (const v of before) if (v.cls === "air" && reactions[v.id] === "stop") delete reactions[v.id];
+        // Weather: a boat or an aircraft under way goes on to its next stop, then waits there until it clears (it never jumps).
+        for (const v of before) if (islesWeatherStopsV1(w, v.kind) && v.stopped && v.stopId) reactions[v.id] = "hold";
         for (const [id, reaction] of Object.entries(reactions)) if (living.reacting[id] !== reaction) {
           const v = before.find(item => item.id === id), name = v ? livingJson.transports[v.kind as keyof typeof livingJson.transports]?.label ?? v.kind : "véhicule";
-          living.log.push(reaction === "flee" ? "Le conducteur du " + name + " prend peur et accélère." : "Le " + name + " s’arrête.");
+          if (reaction === "hold" && id !== living.riding) continue;
+          living.log.push(reaction === "flee" ? "Le conducteur du " + name + " prend peur et accélère." : reaction === "hold" ? "Le " + name + " attend à quai la fin du mauvais temps." : "Le " + name + " s’arrête.");
           if (living.log.length > 4) living.log.shift();
         }
         living.reacting = reactions;
         if (peopleRules.crews?.reactions) living.delays = islesVehicleDelaysStepV1(living.delays, reactions, peopleRules.crews.reactions, dt);
-        living.vehicles = islesVehiclesAtV1(living.network, seconds + dt, {x: actor.x, z: actor.z, radius: 420}, {stopped: kindOf => islesWeatherStopsV1(w, kindOf), delays: living.delays})
+        living.vehicles = islesVehiclesAtV1(living.network, seconds + dt, {x: actor.x, z: actor.z, radius: 420}, {delays: living.delays})
           // Aircraft keep clear of the relief between two stops, whatever their cruise altitude.
           .map(v => v.cls === "air" && !v.stopped ? {...v, y: Math.max(v.y, Math.min(v.y + AIR_CLEARANCE, archipelago.tileAt(Math.floor(v.x / map.tileMeters), Math.floor(v.z / map.tileMeters)).height + AIR_CLEARANCE * Math.min(1, v.speed / 20)))} : v);
         const mine = living.riding ? living.vehicles.find(v => v.id === living.riding) : undefined;

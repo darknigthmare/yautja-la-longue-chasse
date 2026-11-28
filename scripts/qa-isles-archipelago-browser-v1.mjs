@@ -399,6 +399,43 @@ try {
     ['13.2', 'Frost Isle', '34-frost-station-polaire'], ['12.2', 'Saltmarsh', '35-saltmarsh-pilotis'], ['10.3', 'The Shallows', '36-shallows-epave'], ['14.3', 'Tallgrass', '37-tallgrass-ranch']];
   for (const [id, name, file] of places) { await go(id, name); await shot(file); }
   step('lieux nommés des autres îles : mur, base, lycée, station polaire, pilotis, épave, ranch', {places: places.map(item => item[0])});
+
+  // --- The observatory on the flank of the Ember, and the wall of Grayhaven far from its gate, on the slope.
+  await go('3.4', 'Ember');
+  await shot('41-ember-observatoire');
+  const gate = size.sites.find(item => item.id === '1N.2');
+  // 2 km north of the gate, 30 m east of the concrete, the hunter looks west at the wall running over the hills.
+  await go('1N.2', 'Grayhaven');
+  // On the patrol road, 10 m east of the concrete; the camera pulled back to show the wall climbing the hills.
+  await hook((isles, at) => { isles.place(at.x + 10, at.z - 2000); isles.calm(); }, {x: gate.x, z: gate.z});
+  await page.waitForTimeout(4500);
+  await hook(isles => { isles.actor().facing = -Math.PI / 2; isles.advance(0.2); });
+  await page.mouse.move(640, 360);
+  for (let notch = 0; notch < 4; notch++) { await page.mouse.wheel(0, 400); await page.waitForTimeout(150); }
+  const wallAhead = await hook(isles => { const a = isles.actor(); return a ? {x: a.x, z: a.z, y: a.y} : null; });
+  assert.ok(Math.abs(wallAhead.z - (gate.z - 2000)) < 50, 'le chasseur est à 2 km de la porte : ' + JSON.stringify(wallAhead));
+  await page.waitForTimeout(800);
+  await shot('42-grayhaven-mur-sur-le-relief');
+  for (let notch = 0; notch < 4; notch++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(100); }
+  step('observatoire de l’Ember (3.4) ; mur de Grayhaven sur le relief, à 2 km de la porte', {observatory: '3.4', wall: wallAhead});
+
+  // --- A dog keeps to its master: on a farm, the dog stays within a few metres of a farmer.
+  await go('2.7', 'Hollowpine');
+  await hook(isles => { isles.calm(); isles.clock(60 * 10); isles.advance(6); });
+  let pair = null;
+  for (let tries = 0; tries < 8 && !pair; tries++) {
+    pair = await hook(isles => {
+      const people = isles.people().filter(p => !p.dead && !p.aboard);
+      for (const dog of people.filter(p => p.type === 'chien')) {
+        const master = people.filter(p => p.type === 'fermier').sort((a, b) => Math.hypot(a.x - dog.x, a.z - dog.z) - Math.hypot(b.x - dog.x, b.z - dog.z))[0];
+        if (master && Math.hypot(master.x - dog.x, master.z - dog.z) < 12) return {dog: dog.id, master: master.id, gap: Math.hypot(master.x - dog.x, master.z - dog.z)};
+      }
+      return null;
+    });
+    if (!pair) await hook(isles => isles.advance(4));
+  }
+  assert.ok(pair, 'un chien près de son fermier à Harvest Flats');
+  step('chien : il reste près de son maître', pair);
   await hook(isles => isles.clock(60 * 12));
   const before5 = await hook(isles => isles.alert().level);
   await go('I.1', 'Ironhook');

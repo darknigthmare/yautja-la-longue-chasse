@@ -6,7 +6,8 @@ import {build} from 'esbuild';
 const bundled = await build({stdin: {contents: `export * from "./app/game/isles/islesArchipelagoGenV1";
 export * from "./app/game/isles/islesMapV1";
 export * from "./app/game/isles/islesPathV1";
-export * from "./app/game/isles/islesMovementV1";`, resolveDir: process.cwd(), loader: 'ts'},
+export * from "./app/game/isles/islesMovementV1";
+export * from "./app/game/isles/islesTransportV1";`, resolveDir: process.cwd(), loader: 'ts'},
 bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent'});
 const A = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const source = JSON.parse(await readFile('app/game/data/islesArchipelagoV1.json', 'utf8'));
@@ -331,6 +332,47 @@ test('named places of the eleven other islands and Ironhook stand in the world, 
   assert.ok(Math.max(...around('9.1', 60, 1).map(t => t.height)) >= 18 + world.siteAltitude('9.1'), 'pyramide à degrés de 18 m');
 });
 
+test('air corridors keep clear of the ground at cruise altitude, except near the stops, and pass by every stop', () => {
+  const routes = living.airRoutes.lines, rules = living.airCorridors, TILE = source.tileMeters;
+  const air = living.lines.filter(line => living.transports[line.kind].class === 'air');
+  assert.deepEqual(Object.keys(routes).sort(), air.map(line => line.id).sort(), 'un couloir par ligne aérienne');
+  let detours = 0;
+  for (const line of air) {
+    const points = routes[line.id], ceiling = living.transports[line.kind].cruiseAltitude - rules.clearance;
+    const stops = living.airRoutes.stops[line.id];
+    assert.equal(stops.length, line.stops.length);
+    // The corridor passes through every stop, in order.
+    let from = 0;
+    for (const [sx, sz] of stops) { const at = points.findIndex(([px, pz], i) => i >= from && px === sx && pz === sz); assert.ok(at >= 0 || (line.loop && sx === points[0][0]), line.id + ' passe par chaque arrêt'); from = Math.max(from, at); }
+    if (points.length > line.stops.length) detours++;
+    for (let i = 1; i < points.length; i++) {
+      const [ax, az] = points[i - 1], [bx, bz] = points[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / rules.sampleMeters));
+      for (let k = 0; k <= n; k++) {
+        const x = ax + (bx - ax) * k / n, z = az + (bz - az) * k / n;
+        // Near a stop the aircraft climbs or lands.
+        const t = world.tileAt(Math.floor(x / TILE), Math.floor(z / TILE));
+        if (t.height > ceiling) {
+          const stopNear = stops.some(([px, pz]) => Math.hypot(px - x, pz - z) <= rules.stopMeters);
+          assert.ok(stopNear, line.id + ' : sol de ' + t.height + ' m sous le plafond de ' + ceiling + ' m en ' + Math.round(x) + ',' + Math.round(z));
+        }
+      }
+    }
+  }
+  // The helicopter of Ironhook goes round the ridges a straight line would cross.
+  assert.ok(detours >= 1, 'au moins un couloir contourne le relief');
+  // On the network, an aircraft in cruise flies along its corridor: never further from it than a few metres.
+  const ground = (x, z) => world.tileAt(Math.floor(x / TILE), Math.floor(z / TILE));
+  let network = A.createIslesTransportNetworkV1(living, source, ground);
+  for (const [id, points] of Object.entries(routes)) network = A.withIslesLinePathV1(network, id, points.map(([x, z]) => ({x, z})));
+  const segment = (x, z, [ax, az], [bx, bz]) => { const l = Math.hypot(bx - ax, bz - az) || 1, u = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / (l * l))); return Math.hypot(ax + (bx - ax) * u - x, az + (bz - az) * u - z); };
+  for (let time = 0; time < 7200; time += 97) for (const v of A.islesVehiclesAtV1(network, time).filter(item => item.cls === 'air' && !item.stopped)) {
+    const points = routes[v.lineId], loop = living.lines.find(line => line.id === v.lineId).loop;
+    const pairs = points.map((p, i) => [p, points[i + 1] ?? (loop ? points[0] : null)]).filter(([, q]) => q);
+    const off = Math.min(...pairs.map(([p, q]) => segment(v.x, v.z, p, q)));
+    assert.ok(off < 5, v.id + ' à ' + off.toFixed(1) + ' m de son couloir');
+  }
+});
+
 test('sea routes stay on the water from quay to quay, and each quay is near its stop', () => {
   const routes = living.seaRoutes.lines, metres = source.scale * 1000;
   const places = new Map([...source.islands.flatMap(i => i.zones), ...source.chain.zones, ...source.islets.flatMap(i => i.zones ?? [])].map(zone => [zone.id, zone.at]));
@@ -353,4 +395,49 @@ test('sea routes stay on the water from quay to quay, and each quay is near its 
       assert.ok(nearest <= 6000, line.id + ' : quai à ' + Math.round(nearest) + ' m de ' + id);
     }
   }
+});
+
+test('the quarantine wall of Grayhaven runs from shore to shore: concrete, towers, and a checkpoint on every road', () => {
+  const site = world.sites.find(s => s.id === '1N.2'), TILE = source.tileMeters;
+  const tx = Math.floor(site.x / TILE), tz = Math.floor(site.z / TILE);
+  let land = 0, wall = 0, crossings = 0;
+  const gaps = [];
+  // The wall runs north–south through the anchor (angle 90): its concrete is on the anchor's column, on Grayhaven only.
+  for (let dz = -12000; dz <= 12000; dz++) {
+    const t = world.tileAt(tx, tz + dz);
+    if (t.kind === 'water' || t.kind === 'ford' || world.placeAt((tx + 0.5) * TILE, (tz + dz + 0.5) * TILE)?.islandId !== 'grayhaven') continue;
+    land++;
+    if (t.kind === 'wall' || t.kind === 'pillar') wall++;
+    // Roads, rails and tracks (their surface is mud) cross it at a checkpoint.
+    else if (t.kind === 'road' || t.kind === 'rail' || t.kind === 'mud') crossings++;
+    else gaps.push(dz + ':' + t.kind);
+  }
+  assert.ok(land * TILE > 8000, 'la ligne du mur traverse Grayhaven : ' + land * TILE + ' m de terre');
+  assert.deepEqual(gaps.slice(0, 5), [], 'aucune brèche hors des routes');
+  assert.ok(wall >= 0.98 * land, 'mur de ' + wall * TILE + ' m sur ' + land * TILE + ' m');
+  assert.ok(crossings > 0 && crossings * TILE < 200, 'les routes passent par des postes de contrôle : ' + crossings * TILE + ' m');
+  // Beyond the stamp the wall follows the ground: 6 m of concrete above the slope all along.
+  const far = [];
+  for (let dz = -12000; dz <= 12000; dz += 50) {
+    const t = world.tileAt(tx, tz + dz), beside = world.tileAt(tx - 1, tz + dz);
+    if (t.kind === 'wall' && Math.abs(dz) > 450 && ['grass', 'mud', 'bush', 'tree', 'deadtree', 'rock'].includes(beside.kind)) far.push(t.height - beside.base);
+  }
+  assert.ok(far.length > 50 && far.every(h => h >= 5 && h <= 10), 'le mur domine le sol de 6 m : ' + Math.min(...far).toFixed(1) + ' à ' + Math.max(...far).toFixed(1));
+});
+
+test('the observatory of the Ember stands on the flank of the cone, its dome whole: the road ends at its door', () => {
+  const site = world.sites.find(s => s.id === '3.4'), TILE = source.tileMeters, alt = world.siteAltitude('3.4');
+  assert.ok(alt > 1000 && alt < 1400, 'sur le flanc, à ' + alt + ' m');
+  const tx = Math.floor(site.x / TILE), tz = Math.floor(site.z / TILE);
+  let dome = 0, road = 0;
+  for (let dz = -13; dz <= 13; dz++) for (let dx = -13; dx <= 13; dx++) {
+    if (Math.hypot(dx, dz) >= 13) continue;
+    const t = world.tileAt(tx + dx, tz + dz);
+    if (t.kind === 'building' && Math.abs(t.height - (alt + 9)) < 1e-6) dome++;
+    if (t.kind === 'road') road++;
+  }
+  assert.equal(road, 0, 'aucune route ne traverse la coupole');
+  assert.ok(dome > 450, 'coupole de 9 m entière : ' + dome + ' tuiles');
+  // The summit of 3.1 stays free.
+  assert.equal(world.sites.find(s => s.id === '3.1').stamp, 'none');
 });

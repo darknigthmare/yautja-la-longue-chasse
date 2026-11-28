@@ -35,6 +35,10 @@ export interface IslesPeopleTypeV1 {
   dog?: boolean;
   /** Metres within which it scents the hunter, cloaked or not, through cover; rain and wind (`noiseCover`) take up to half of it. */
   scent?: number;
+  /** A dog's masters: the nearest living person of these types within `followRadius` metres. Calm, the dog keeps within
+   * `followMeters` of the master and runs after one who walks away; when the master fights or searches, it runs to where
+   * the master last saw the hunter. Without a master, it keeps to its own place. */
+  follows?: string[]; followRadius?: number; followMeters?: number;
 }
 
 /** Who rides one kind of transport (or one line): the driver, and the most passengers of each type by half of the day. */
@@ -443,6 +447,20 @@ interface StepContext {
   bodies: IslesPersonV1[];
   /** Civilians who started to run during this step. */
   panic: number;
+  /** The living people of the step (a dog looks for its master among them). */
+  living: IslesPersonV1[];
+}
+
+/** The master a dog follows, if one is in reach: the nearest living person of a type it follows, on foot. */
+function masterOf(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1): IslesPersonV1 | null {
+  if (!kind.follows?.length) return null;
+  let best: IslesPersonV1 | null = null, bestD = kind.followRadius ?? 0;
+  for (const q of c.living) {
+    if (q === p || q.dead || q.aboard || !kind.follows.includes(q.type)) continue;
+    const d = Math.hypot(q.x - p.x, q.z - p.z);
+    if (d <= bestD) { best = q; bestD = d; }
+  }
+  return best;
 }
 
 /** A new person of a type at a place. */
@@ -628,6 +646,17 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
   else if (c.heard > 0 && d <= c.heard) seek(c, p, player.x, player.z);
   else if (body) seek(c, p, body.x, body.z);
   else if (p.responder && c.alert.level > 0 && p.state !== "search") seek(c, p, c.alert.x, c.alert.z);
+  else if (kind.dog && !p.aboard) {
+    const master = masterOf(c, p, kind), keep = kind.followMeters ?? 4;
+    if (master && (master.state === "combat" || master.state === "search" || master.state === "alert")) { seek(c, p, master.lastX, master.lastZ); }
+    else if (master) {
+      p.homeX = master.x; p.homeZ = master.z;
+      const gx = master.x - p.x, gz = master.z - p.z;
+      if (Math.hypot(gx, gz) > 2 * keep) { p.state = "walk"; p.goalX = master.x; p.goalZ = master.z; walk(c, p, gx, gz, kind.speed * t.runFactor * 0.5); return; }
+      stroll(c, p, keep, kind.speed * t.walkFactor);
+      return;
+    }
+  }
   if (p.state === "search") searching(c, p, kind.speed);
   else stroll(c, p, t.patrolMeters, kind.speed * t.walkFactor);
 }
@@ -831,7 +860,7 @@ export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleR
   const holder = {rng: next.rng}, events: IslesPeopleEventV1[] = [], alert = next.alert;
   const heard = Math.min(Math.max(0, player.noise ?? 0), rules.perception.hearPlasma) * (1 - Math.min(1, Math.max(0, weather.noiseCover)));
   const context: StepContext = {t, rules, map: world.map, player, weather, dt: seconds, day: islesPeopleDayV1(clock.hour, t), heard, random: () => draw(holder), events, alert,
-    bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0};
+    bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0, living: next.people.filter(person => !person.dead)};
   alert.hold = Math.max(0, alert.hold - seconds);
   let watched = false;
   for (const person of next.people) {
