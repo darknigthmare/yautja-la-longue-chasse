@@ -56,6 +56,7 @@ function pass(name,detail){checks.push({name,status:"PASS",detail});}
 async function installDrawAudit(page){
  await page.addInitScript(()=>{
    window.__drawnGauntletsV142=[];
+   window.__drawnCustomGauntlets=new Set();
    const original=CanvasRenderingContext2D.prototype.drawImage;
    CanvasRenderingContext2D.prototype.drawImage=function(...args){
      const element=args[0];
@@ -63,6 +64,7 @@ async function installDrawAudit(page){
      if(typeof src==="string"&&(/\/rig-gauntlets\//.test(src)||/\/equipment\/registered\/gauntlet-/.test(src))){
        if(window.__drawnGauntletsV142.length<12000)window.__drawnGauntletsV142.push(src);
      }
+     if(typeof src==="string" && src.endsWith("#ylc-gauntlet-rig-v139")) window.__drawnCustomGauntlets.add(src);
      return original.apply(this,args);
    };
  });
@@ -153,6 +155,45 @@ try{
  });
  await isolated.close();
 
+ const customization = await browser.newContext({viewport:{width:1280,height:900},locale:"fr-FR"});
+ const artist = await customization.newPage();
+ await installDrawAudit(artist);
+ await artist.goto(origin+"?forge",{waitUntil:"domcontentloaded"});
+ await artist.getByRole("button",{name:"Ordinateur de poignet"}).click();
+ const workshopColors = artist.locator('[data-hunter-pieces-v146] input[type=color]');
+ const palette = ["#55ff22","#216ef9","#c13df2","#40ffd1"];
+ for(let index=0;index<palette.length;index++) await workshopColors.nth(index).fill(palette[index]);
+ const portrait = artist.locator('#portrait img[data-rig-slot="gauntlet-base"]');
+ const worn = artist.locator('#worn img[data-gauntlet-part="base"]');
+ const assertPigments = async (locator, part, paints) => {
+   const result = await locator.evaluate(async image=>{
+     await image.decode();
+     return {source:decodeURIComponent(image.src),size:[image.naturalWidth,image.naturalHeight]};
+   });
+   assert.ok(result.source.includes("character:jungle-hunter theme:classic part:"+part));
+   for(const paint of paints) assert.ok(result.source.includes(paint),paint+" missing from "+part);
+   assert.deepEqual(result.size,[256,384]);
+ };
+ await assertPigments(portrait,"base",[palette[0],palette[2],palette[3]]);
+ await assertPigments(artist.locator('#portrait img[data-rig-slot="gauntlet-lid"]'),"lid",[palette[1],palette[2],palette[3]]);
+ assert.ok(!(await worn.getAttribute("src")).startsWith("data:"),"Draft only affects the preview");
+ await artist.getByRole("button",{name:"Confirmer les couleurs"}).click();
+ await artist.getByText("Couleurs enregistrées dans la campagne.").waitFor();
+ await assertPigments(worn,"base",[palette[0],palette[2],palette[3]]);
+ await artist.locator("#portrait").screenshot({path:resolve(output,"04-forge-confirmed-wrist-colours.png")});
+ await artist.reload({waitUntil:"domcontentloaded"});
+ await assertPigments(worn,"base",[palette[0],palette[2],palette[3]]);
+ await artist.getByRole("button",{name:"Partir en chasse"}).click();
+ await artist.getByRole("button",{name:"Commencer la chasse"}).click({timeout:45000});
+ await artist.waitForFunction(palette=>{
+   const painted = [...window.__drawnCustomGauntlets].map(uri=>decodeURIComponent(uri));
+   return painted.some(src=>src.includes("part:base") && src.includes(palette[0]) && src.includes(palette[3])) &&
+     painted.some(src=>src.includes("part:lid") && src.includes(palette[1]) && src.includes(palette[2]));
+ },palette,{timeout:20000});
+ await artist.screenshot({path:resolve(output,"05-custom-wrist-in-real-hunt.png"),fullPage:false});
+ pass("Real forge preview, confirmation, campaign reload and HuntCanvas share the same authored wrist colours",{palette});
+ await customization.close();
+
  const v139hits=Object.entries(Object.fromEntries(served)).filter(([path])=>path.includes("/rig-gauntlets/"));
  const nonArt=bad.filter(x=>!x.includes("/rig-gauntlets/"));
  const report={
@@ -163,7 +204,7 @@ try{
  };
  await writeFile(resolve(output,"v142-real-hunt-browser-evidence.json"),JSON.stringify(report,null,2)+"\n");
  assert.equal(errors.length,0,JSON.stringify(errors));
- assert.equal(checks.length,4);
+ assert.equal(checks.length,5);
  console.log(JSON.stringify(report,null,2));
 }finally{
  await browser?.close();

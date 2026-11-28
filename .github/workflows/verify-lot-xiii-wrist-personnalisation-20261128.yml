@@ -1,0 +1,106 @@
+name: Lot XIII paired wrist customisation proof
+on:
+  push:
+    branches: [codex/verify-lot-xiii-personnalisation-20261128]
+permissions:
+  contents: read
+jobs:
+  production:
+    name: Production source, exact original artwork and native browser proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      AUDIT_CHROME_CHANNEL: chrome
+    steps:
+      - name: Checkout qualification-only fixture and exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /content/
+            /tests/
+            /types/
+            /scripts/
+            /desktop/
+            /db/
+            /drizzle/
+            /worker/
+            /build/
+            /.openai/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v139/rig-gauntlets/
+            /docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+      - name: Bind progress and media proofs to the exact production source
+        run: |
+          test "$(git rev-parse HEAD^)" = "2a41c9cb502272c8dc90990118e75e9027441619"
+          git diff --exit-code HEAD^ HEAD -- app public package.json package-lock.json
+      - name: Node 22 (locked packages)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Independently inspect the source workbook
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          from xml.etree import ElementTree as ET
+          workbook = 'docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx'
+          ns = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+          hits = []
+          with ZipFile(workbook) as archive:
+              names = [el.get('name') for el in ET.fromstring(archive.read('xl/workbook.xml')).findall('.//m:sheet', ns)]
+              try:
+                  strings = [''.join(el.itertext()) for el in ET.fromstring(archive.read('xl/sharedStrings.xml'))]
+              except KeyError:
+                  strings = []
+              for n, name in enumerate(names, start=1):
+                  sheet = ET.fromstring(archive.read(f'xl/worksheets/sheet{n}.xml'))
+                  for row in sheet.findall('.//m:row', ns):
+                      labels = []
+                      for cell in row.findall('m:c', ns):
+                          val = cell.find('m:v', ns)
+                          if cell.get('t') == 's' and val is not None:
+                              labels.append(strings[int(val.text)])
+                          elif cell.get('t') == 'inlineStr':
+                              labels.append(''.join(t.text or '' for t in cell.findall('.//m:t', ns)))
+                          elif val is not None:
+                              labels.append(val.text or '')
+                      if any('gauntlet' in label.lower() or 'brassard' in label.lower() for label in labels):
+                          hits.append((name, row.get('r'), [label for label in labels if label]))
+          print('Worksheets', names)
+          for row in hits[:12]:
+              print(row)
+          assert hits, 'Missing original workbook wrist rows'
+          PY
+      - name: Unit tests, 54 shapes and 720 native hinge states
+        run: |
+          node --test --test-reporter=spec tests/gauntlet-customization-v139.test.mjs tests/gauntlet-actor-rig-v139.test.mjs tests/gauntlet-mission-v141.test.mjs tests/gauntlet-poses-v140.test.mjs
+          node scripts/build-gauntlet-rig-v139.mjs --check
+      - name: TypeScript across the production import graph and attached fixture
+        run: npm run typecheck
+      - name: Real Chrome forge, campaign save and HuntCanvas including V3 fallback
+        run: node scripts/qa-gauntlet-real-hunt-v142.mjs
+      - name: Store actual browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wrist-model-colour-forge-campaign-hunt
+          path: outputs/gauntlet-real-hunt-v142/
+          if-no-files-found: warn
