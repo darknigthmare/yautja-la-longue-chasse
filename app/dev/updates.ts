@@ -7,6 +7,12 @@ export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
   {
+    id: "dev-isles-world", category: "exercises", kind: "isles",
+    label: "The Isles · Carte, transports et trophées",
+    description: "Lance l’archipel ou Verdant dans une session temporaire. La graine de départ reste la même à chaque reprise de cet essai.",
+    walkthrough: ["Explore l’archipel et ouvre sa carte avec M. Rejoins un arrêt, observe un véhicule et utilise G depuis son point d’accès.", "Compare le toit d’un bus et le pont d’un ferry. Observe les réactions du conducteur, puis rapporte une prise au repaire. Recommencer redonne un profil des Îles vierge dans l’essai."],
+  },
+  {
     id: "dev-vehicles", category: "exercises", kind: "exercise", exercise: "mobility",
     label: "Véhicules · formation et achat",
     description: "Le vrai garage des convois. Une réserve de 500 marques et un permis de test permettent de prendre le prêt ou d’acheter la moto du clan.",

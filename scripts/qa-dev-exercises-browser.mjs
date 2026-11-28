@@ -33,11 +33,14 @@ async function ready() {
 try {
   await ready();
   browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM_EXECUTABLE, args: ["--no-sandbox", "--disable-dev-shm-usage"],
+    executablePath: process.env.CHROMIUM_EXECUTABLE, args: ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
   });
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce",
-    storageState: { cookies: [], origins: [{ origin: origin.origin, localStorage: [{ name: "qa.campagne-existante", value: "à conserver" }] }] },
+    storageState: { cookies: [], origins: [{ origin: origin.origin, localStorage: [
+      { name: "qa.campagne-existante", value: "à conserver" },
+      { name: "yautja.isles.profile.v1", value: "profil des Îles existant" },
+    ] }] },
   });
   await context.exposeBinding("observeDevStorage", (_source, change) => { report.storageWrites.push(change); });
   await context.addInitScript(() => {
@@ -82,7 +85,7 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.equal(await page.locator("[data-dev-card]").count(), 14);
+    assert.equal(await page.locator("[data-dev-card]").count(), 15);
     await page.locator("[data-dev-search]").fill("Smart Disc");
     assert.equal(await page.locator("[data-dev-card]").count(), 2);
     await page.locator('[data-dev-launch="dev-forge"]').click();
@@ -268,9 +271,38 @@ try {
     await page.locator('[data-hound-field-order="recall"]').click();
     await page.locator('[data-hound-current-order="recall"]').waitFor();
   });
+  await run("archipel-natif-en-memoire", async () => {
+    await page.goto(new URL("/dev?lieu=dev-isles-world", origin).href);
+    const scene = page.locator('[data-dev-native-mode="isles"]');
+    const hub = scene.locator("[data-isles-hub-v1]");
+    await hub.waitFor();
+    await page.locator("[data-dev-walkthrough] summary").click();
+    await page.locator("[data-dev-walkthrough] li").first().waitFor();
+    await hub.locator("[data-isles-profile]").filter({ hasText: /Réputation|réputation/ }).waitFor();
+    assert.equal(await hub.getByRole("spinbutton", { name: "Graine de la partie" }).inputValue(), "61330");
+    await hub.locator('[data-isles-start="world"]').click();
+    const world = scene.locator('[data-isles-play-v1="world"]');
+    await world.locator("[data-isles-place]").waitFor({ timeout: 100000 });
+    await world.locator("canvas").first().focus();
+    await page.keyboard.press("KeyM");
+    await world.getByRole("dialog", { name: "Carte de l’archipel" }).waitFor();
+    await page.keyboard.press("KeyM");
+    await world.getByRole("button", { name: "Quitter", exact: true }).click();
+    await hub.locator('[data-isles-start="free"]').click();
+    const verdant = scene.locator('[data-isles-play-v1="free"]');
+    await verdant.locator("[data-isles-clock]").waitFor({ timeout: 100000 });
+    await page.locator("[data-dev-reset]").click();
+    await hub.waitFor();
+    assert.equal(await hub.getByRole("spinbutton", { name: "Graine de la partie" }).inputValue(), "61330");
+    await page.keyboard.press("F8");
+    await page.locator("[data-dev-catalogue]").waitFor();
+  });
   await run("campagne-et-stockage-preserves", async () => {
-    const data = await page.evaluate(() => ({ saved: localStorage.getItem("qa.campagne-existante"), local: localStorage.length, session: sessionStorage.length }));
-    assert.deepEqual(data, { saved: "à conserver", local: 1, session: 0 });
+    const data = await page.evaluate(() => ({
+      saved: localStorage.getItem("qa.campagne-existante"), isles: localStorage.getItem("yautja.isles.profile.v1"),
+      local: localStorage.length, session: sessionStorage.length,
+    }));
+    assert.deepEqual(data, { saved: "à conserver", isles: "profil des Îles existant", local: 2, session: 0 });
     assert.deepEqual(report.storageWrites, []);
     assert.deepEqual(report.errors, []);
   });

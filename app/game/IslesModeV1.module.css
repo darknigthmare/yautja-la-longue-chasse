@@ -87,3 +87,13 @@
 @keyframes islesRain { to { background-position: -60px 220px; } }
 @keyframes islesSnow { to { background-position: 20px 46px; } }
 @media (prefers-reduced-motion: reduce) { .weather { animation: none !important; } }
+
+.embeddedHub,
+.embeddedPlay {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+}
+.embeddedPlay {
+  height: clamp(560px, 78svh, 960px);
+}
