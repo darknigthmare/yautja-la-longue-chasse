@@ -49,7 +49,7 @@ jobs:
           inputs += ["/" + e["path"] for e in json.loads(previous.read_text())["entries"]]
           declaration = Path("scripts/runtime-v113-inputs.json")
           inputs += ["/" + p for p in json.loads(declaration.read_text())["sourceInputs"]]
-          inputs += ["/" + p for p in native_paths if "/v112/" in p]
+          inputs += ["/" + p for p in native_paths if "/v112/" in p or p.endswith("/manifest.json")]
           print("\n".join(sorted(set(inputs))))
           PY
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/sparse-qa-isles-217"
