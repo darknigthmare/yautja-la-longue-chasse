@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
@@ -692,6 +693,7 @@ test('Lance-Fendue joins the real triad after the Oseris agreement and a paid pe
   const portable = saves.parseSaveImport(JSON.stringify(save));
   assert.ok(portable.save, portable.failure);
   assert.equal(residence.expeditionBoardingIssue(portable.save, id, SHIP), null);
+  writeFileSync('outputs/qa-compagnons-chasse-seed.json', JSON.stringify(portable.save));
   const accepted = residence.bindCompanionResidenceMission(portable.save, blocked);
   assert.equal(accepted.accepted, true, accepted.message);
   assert.equal(member({ companionResidence: accepted.state }, id).deployment.shipId, SHIP);
