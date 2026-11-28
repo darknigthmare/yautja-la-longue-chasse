@@ -184,12 +184,13 @@ import {
   requestHuntMeleeAttack,
   requestHuntMeleeDodge,
   requestHuntMeleeParry,
+  requestHuntMeleeRiposte,
   requestHuntMeleeTechniqueAttack,
   resolveHuntMeleeHitbox,
   stepHuntMeleeCombat,
   stepHuntMeleeVerticalReaction,
-  type HuntMeleeActionKind,
   type HuntMeleeState,
+  type HuntMeleeTechniqueKind,
 } from "./systems/huntMeleeCombat";
 import {
   createDropShipArrival,
@@ -6333,9 +6334,12 @@ function renderGame(
       state.player.melee.facing *
         Math.min(84, (meleeAttack?.reachPx ?? 108) * 0.48);
     const centerY = state.player.y + state.player.height * 0.48;
+    const isRiposte = meleeAttack?.kind === "riposte";
+    const riposteReady = state.player.melee.riposte !== null;
     context.save();
     if (state.player.melee.phase === "active") {
       context.strokeStyle =
+        isRiposte ? "#81fbd0" :
         state.player.melee.comboIndex === 2 ? "#ffe29a" : "#e4fff5";
       context.lineWidth = state.player.melee.comboIndex === 2 ? 7 : 5;
       context.beginPath();
@@ -6349,7 +6353,8 @@ function renderGame(
       context.stroke();
     }
     context.fillStyle =
-      state.player.melee.phase === "active" ? "#f4fff9" : "#a7c8bb";
+      riposteReady ? "#81fbd0" :
+        state.player.melee.phase === "active" ? "#f4fff9" : "#a7c8bb";
     context.font = "800 10px system-ui, sans-serif";
     context.textAlign = "center";
     const comboSuffix =
@@ -7505,8 +7510,18 @@ function playerMelee(
     meleeWeaponId,
     meleeStats,
   );
+  const riposteTargetId = player.grounded && meleeWeaponId === "wristblades"
+    ? player.melee.riposte?.targetId
+    : undefined;
+  const riposteTarget = riposteTargetId === undefined
+    ? null
+    : [state.boss, ...state.enemies].find((enemy) =>
+      enemy.id === riposteTargetId && enemy.alive && enemy.active,
+    ) ?? null;
+  const staminaCost = meleeAttack.staminaCost *
+    huntMeleeStaminaMultiplier(riposteTarget ? "riposte" : "light");
   if (
-    player.stamina < meleeAttack.staminaCost ||
+    player.stamina < staminaCost ||
     state.phase === "dead" ||
     state.phase === "finished"
   ) {
@@ -7516,23 +7531,29 @@ function playerMelee(
     loadout.armorId,
     inventory.armorUpgrades[loadout.armorId],
   );
-  const request = requestHuntMeleeAttack(
-    normalizeHuntMeleeState(player.melee),
-    {
-      weaponId: meleeWeaponId,
-      damage: meleeAttack.damage * armor.meleeDamageMultiplier,
-      cooldownSeconds: meleeAttack.cooldownSeconds,
-      reachPx: meleeAttack.meleeReachPx,
-      maxTargetHits: meleeAttack.maxTargetHits,
-      noiseLoudness: meleeAttack.noiseLoudness,
-      noiseRadius: meleeAttack.noiseRadius,
-    },
-    player.facing,
-  );
+  const attackProfile = {
+    weaponId: meleeWeaponId,
+    damage: meleeAttack.damage * armor.meleeDamageMultiplier,
+    cooldownSeconds: meleeAttack.cooldownSeconds,
+    reachPx: meleeAttack.meleeReachPx,
+    maxTargetHits: meleeAttack.maxTargetHits,
+    noiseLoudness: meleeAttack.noiseLoudness,
+    noiseRadius: meleeAttack.noiseRadius,
+  };
+  let facing = player.facing;
+  if (riposteTarget) {
+    const playerCenterX = player.x + player.width / 2;
+    const targetCenterX = riposteTarget.x + riposteTarget.width / 2;
+    facing = targetCenterX < playerCenterX ? -1 : 1;
+  }
+  const request = riposteTarget
+    ? requestHuntMeleeRiposte(player.melee, attackProfile, facing, riposteTarget.id)
+    : requestHuntMeleeAttack(player.melee, attackProfile, facing);
   if (!request.accepted) return;
 
   forceDecloak(state);
-  player.stamina = Math.max(0, player.stamina - meleeAttack.staminaCost);
+  player.stamina = Math.max(0, player.stamina - staminaCost);
+  if (riposteTarget) player.facing = facing;
   player.melee = request.state;
   player.meleeCooldown = request.state.phaseRemainingSeconds;
 }
@@ -7592,7 +7613,7 @@ function playerMeleeTechnique(
   state: GameState,
   loadout: Loadout,
   inventory: PlayerInventory,
-  actionKind: Exclude<HuntMeleeActionKind, "light">,
+  actionKind: HuntMeleeTechniqueKind,
   target: EnemyState | null,
 ): void {
   const player = state.player;
@@ -7665,7 +7686,7 @@ function playerMeleeTechnique(
     player.climbZoneId = null;
     player.velocityY = Math.max(player.velocityY, 90);
   }
-  const labels: Readonly<Record<Exclude<HuntMeleeActionKind, "light">, string>> = {
+  const labels: Readonly<Record<HuntMeleeTechniqueKind, string>> = {
     heavy: "Attaque lourde armée.",
     aerial: "Frappe aérienne engagée.",
     "guard-break": "Garde adverse brisée.",
@@ -7718,7 +7739,7 @@ function resolvePlayerMeleeParry(
   attacker: EnemyState,
 ): boolean {
   if (!canHuntMeleeParry(state.player.melee)) return false;
-  state.player.melee = consumeHuntMeleeParry(state.player.melee);
+  state.player.melee = consumeHuntMeleeParry(state.player.melee, attacker.id);
   const playerCenterX = state.player.x + state.player.width / 2;
   const attackerCenterX = attacker.x + attacker.width / 2;
   const pushDirection: -1 | 1 = attackerCenterX >= playerCenterX ? 1 : -1;
@@ -7735,7 +7756,8 @@ function resolvePlayerMeleeParry(
   attacker.attackCooldown = Math.max(attacker.attackCooldown, 0.65);
   queueSound(state, "slash");
   if (state.screenShakeEnabled) state.screenShake = Math.max(state.screenShake, 5);
-  announce(state, attacker.boss ? "Parade Apex réussie." : "Parade parfaite.", 1.2, "routine");
+  const result = attacker.boss ? "Parade Apex réussie." : "Parade parfaite.";
+  announce(state, `${result} Relâche la visée et frappe avec les lames.`, 1.2, "routine");
   return true;
 }
 
@@ -7860,6 +7882,8 @@ function updatePlayerMeleeCombat(
   }
   if (connected && attack.isExecution) {
     announce(state, "Exécution accomplie : prise honorable confirmée.", 1.8);
+  } else if (connected && attack.kind === "riposte") {
+    announce(state, "Riposte des lames réussie.", 1.2, "routine");
   }
   if (connected && state.screenShakeEnabled) {
     const impactShake =
@@ -7867,7 +7891,7 @@ function updatePlayerMeleeCombat(
         ? 12
         : attack.kind === "heavy" || attack.breaksGuard
           ? 9
-          : player.melee.comboIndex === 2
+          : attack.kind === "riposte" || player.melee.comboIndex === 2
             ? 8
             : 5;
     state.screenShake = Math.max(state.screenShake, impactShake);
@@ -13420,6 +13444,7 @@ export default function HuntCanvas({
         <span>{controlActionShortcut("hunt.moveDown", activeBindings)} + {controlActionShortcut("hunt.melee", activeBindings)} · lourde, brise-garde ou exécution contextuelle</span>
         <span>{controlActionShortcut("hunt.moveUp", activeBindings)} + {controlActionShortcut("hunt.melee", activeBindings)} · projection rapprochée</span>
         <span>{controlActionShortcut("hunt.aim", activeBindings)} + {controlActionShortcut("hunt.melee", activeBindings)} · parade</span>
+        <span>{controlActionShortcut("hunt.melee", activeBindings)} · riposter avec les lames après une parade réussie, visée relâchée</span>
         <span>{controlActionShortcut("hunt.moveDown", activeBindings)} + {controlActionShortcut("hunt.jump", activeBindings)} · esquive</span>
         <span>{controlActionShortcut("hunt.aim", activeBindings)}/clic droit/LT · viser</span>
         <span>{controlActionShortcut("hunt.selectWeaponOne", activeBindings)}/{controlActionShortcut("hunt.selectWeaponTwo", activeBindings)} · sélectionner l’arme</span>
