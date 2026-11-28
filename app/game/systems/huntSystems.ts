@@ -48,6 +48,7 @@ export type NoiseKind =
   | "weapon"
   | "vocalization"
   | "trap"
+  | "medicomp"
   | "hazard";
 
 export interface NoiseEvent extends WorldPoint {

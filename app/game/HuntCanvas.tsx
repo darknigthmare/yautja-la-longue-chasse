@@ -446,6 +446,18 @@ const CLIMB_TRAVERSAL = {
   flexibleLaunchSpeed: 420,
 } as const;
 
+const MEDICOMP_PHASE_SECONDS = { preparation: 0.65, application: 1.25 } as const;
+const MEDICOMP_INTERRUPTING_ACTIONS: readonly Action[] = [
+  "left", "right", "up", "down", "jump", "melee", "weapon", "weaponOne", "weaponTwo",
+  "weaponNext", "mask", "scan", "cloak", "gearOne", "gearTwo", "interact", "podSelfDestruct",
+];
+
+interface MedicompTreatment {
+  phase: keyof typeof MEDICOMP_PHASE_SECONDS;
+  remainingSeconds: number;
+  interrupted: boolean;
+}
+
 interface PlayerState extends Vec2 {
   previousY: number;
   width: number;
@@ -489,6 +501,7 @@ interface PlayerState extends Vec2 {
   weaponChargeSeconds: number;
   scanCooldown: number;
   healCooldown: number;
+  medicompTreatment?: MedicompTreatment;
 }
 
 interface EnemyState extends Vec2 {
@@ -964,6 +977,7 @@ interface UiSnapshot {
   energy: number;
   maxEnergy: number;
   medicomps: number;
+  medicompTreatment: MedicompTreatment | null;
   ammo: number;
   activeWeaponSlot: 0 | 1;
   cloaked: boolean;
@@ -1074,6 +1088,7 @@ const EMPTY_UI: UiSnapshot = {
   energy: 1,
   maxEnergy: 1,
   medicomps: 0,
+  medicompTreatment: null,
   ammo: -1,
   activeWeaponSlot: 1,
   cloaked: false,
@@ -1992,6 +2007,7 @@ function clonePlayerState(player: PlayerState): PlayerState {
     ...player,
     aimPoint: { ...player.aimPoint },
     canopySwing: player.canopySwing ? { ...player.canopySwing } : null,
+    ...(player.medicompTreatment ? { medicompTreatment: { ...player.medicompTreatment } } : {}),
     weaponAmmo: [...player.weaponAmmo] as [number, number],
     dreadAngles: [...player.dreadAngles],
     dreadVelocities: [...player.dreadVelocities],
@@ -2326,6 +2342,15 @@ function isValidSerializedBossAudioDecoy(value: unknown): boolean {
         value.heardDeviceIds.length > 0));
 }
 
+function isValidMedicompTreatment(value: unknown): value is MedicompTreatment {
+  return isJsonObject(value) &&
+    (value.phase === "preparation" || value.phase === "application") &&
+    isFiniteJsonNumber(value.remainingSeconds) &&
+    value.remainingSeconds > 0 &&
+    value.remainingSeconds <= MEDICOMP_PHASE_SECONDS[value.phase] &&
+    typeof value.interrupted === "boolean";
+}
+
 function deserializeActiveHuntCheckpoint(
   snapshot: JsonObject | null | undefined,
 ): RestoredActiveHuntSnapshot | null {
@@ -2385,6 +2410,8 @@ function deserializeActiveHuntCheckpoint(
       "healCooldown",
     ]) ||
     !isValidSerializedHuntActor(checkpoint.player) ||
+    (checkpoint.player.medicompTreatment !== undefined &&
+      !isValidMedicompTreatment(checkpoint.player.medicompTreatment)) ||
     (checkpoint.player.health as number) <= 0 ||
     (checkpoint.player.stamina as number) < 0 ||
     (checkpoint.player.stamina as number) > (checkpoint.player.maxStamina as number) ||
@@ -2591,6 +2618,7 @@ function restoreCheckpoint(
     restoredRites?.corpses??[],discoveryActorsV112(checkpoint.enemies),checkpoint.elapsed);
   if(!restoredEcosystem)return {...state,paused:true,message:"Les événements de découverte ne correspondent pas aux proies et témoins ; reprise refusée.",messageTimer:5};
   const player = clonePlayerState(checkpoint.player);
+  if (player.medicompTreatment) player.medicompTreatment.interrupted = true;
   // Permanent discoveries survive a retry and are merged with the current
   // campaign on resume. Recompute the bonus from its identity, never stack it.
   const world = restoredWorldV112;
@@ -3329,6 +3357,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     energy: state.player.energy,
     maxEnergy: state.player.maxEnergy,
     medicomps: state.player.medicomps,
+    medicompTreatment: state.player.medicompTreatment ? { ...state.player.medicompTreatment } : null,
     ammo: state.player.weaponAmmo[state.player.activeWeaponSlot],
     activeWeaponSlot: state.player.activeWeaponSlot,
     cloaked: state.player.cloaked,
@@ -7055,6 +7084,7 @@ function hurtPlayer(
   }
   announce(state, `Impact subi : -${Math.round(amount)} intégrité`, 1.4);
   queueSound(state, "hit");
+  if (player.medicompTreatment) interruptPlayerMedicomp(state);
 
   if (player.health > 0) return;
   if (!state.secondWindUsed && player.medicomps > 0) {
@@ -7075,6 +7105,7 @@ function hurtPlayer(
   }
 
   player.health = 0;
+  delete player.medicompTreatment;
   state.phase = "dead";
   state.paused = true;
   forceDecloak(state);
@@ -8134,29 +8165,97 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
   );
 }
 
-function playerHeal(state: GameState): void {
+function canTreatWithMedicomp(state: GameState): boolean {
   const player = state.player;
-  if (
-    player.healCooldown > 0 ||
-    player.medicomps <= 0 ||
-    player.health >= player.maxHealth
-  ) {
-    announce(
-      state,
-      player.medicomps <= 0
-        ? "Aucune charge de Medicomp."
-        : "Le Medicomp n’est pas nécessaire.",
-      1.5,
-      player.medicomps <= 0 ? "tactical" : "routine",
-    );
+  return player.health > 0 && player.grounded && !player.climbing &&
+    player.melee.phase === "idle" && player.melee.defensePhase === "neutral" &&
+    state.phase !== "dead" && state.phase !== "finished" &&
+    !state.trophyExtracting && (!state.trophyVictory || state.trophyVictory.complete) &&
+    !state.huntRites?.operation && !state.huntRites?.carryingCorpseId && !state.riteMenuCorpseId &&
+    state.dropShip?.phase !== "boarding" && state.dropShip?.phase !== "departure";
+}
+
+function interruptPlayerMedicomp(state: GameState): void {
+  const treatment = state.player.medicompTreatment;
+  if (!treatment || treatment.interrupted) return;
+  treatment.interrupted = true;
+  announce(state, treatment.phase === "application"
+    ? "Soin interrompu. Dose engagée, reprise possible."
+    : "Préparation interrompue. Charge intacte.", 2.6, "tactical");
+}
+
+function playerHeal(state: GameState, busy: boolean): void {
+  const player = state.player;
+  const treatment = player.medicompTreatment;
+  if (busy || !canTreatWithMedicomp(state)) {
+    announce(state, "Medicomp indisponible. Immobilise-toi sur un appui dégagé.", 2, "tactical");
     return;
   }
-  player.medicomps -= 1;
+  if (treatment && !treatment.interrupted) {
+    interruptPlayerMedicomp(state);
+    return;
+  }
+  if (treatment?.phase !== "application") {
+    if (player.health >= player.maxHealth) {
+      delete player.medicompTreatment;
+      announce(state, "Intégrité maximale.", 1.5, "routine");
+      return;
+    }
+    if (player.medicomps <= 0) {
+      delete player.medicompTreatment;
+      announce(state, "Aucune charge de Medicomp.", 1.5, "tactical");
+      return;
+    }
+    if (player.healCooldown > 0) {
+      announce(state, "Le Medicomp se réinitialise.", 1.5, "routine");
+      return;
+    }
+  }
+  if (treatment) treatment.interrupted = false;
+  else player.medicompTreatment = {
+    phase: "preparation",
+    remainingSeconds: MEDICOMP_PHASE_SECONDS.preparation,
+    interrupted: false,
+  };
+  player.aiming = false;
+  forceDecloak(state);
+}
+
+function stepPlayerMedicomp(state: GameState, delta: number): void {
+  const player = state.player;
+  const treatment = player.medicompTreatment;
+  if (!treatment || treatment.interrupted) return;
+  if (!canTreatWithMedicomp(state)) {
+    interruptPlayerMedicomp(state);
+    return;
+  }
+  player.aiming = false;
+  const remaining = treatment.remainingSeconds - delta;
+  if (remaining > 0) {
+    treatment.remainingSeconds = remaining;
+    return;
+  }
+  if (treatment.phase === "preparation") {
+    if (player.medicomps <= 0 || player.health >= player.maxHealth) {
+      delete player.medicompTreatment;
+      announce(state, player.medicomps <= 0 ? "Aucune charge de Medicomp." : "Intégrité maximale.", 1.7);
+      return;
+    }
+    player.medicomps -= 1;
+    player.medicompTreatment = { phase: "application", remainingSeconds: MEDICOMP_PHASE_SECONDS.application, interrupted: false };
+    queueSound(state, "medicomp");
+    emitNoise(state, "medicomp", 0.38, 270, { x: player.x + player.width / 2, y: player.y + player.height / 2 });
+    return;
+  }
+  delete player.medicompTreatment;
   player.health = Math.min(player.maxHealth, player.health + player.maxHealth * 0.46);
   player.healCooldown = 2;
-  forceDecloak(state);
-  queueSound(state, "medicomp");
-  announce(state, "Medicomp appliqué. Position révélée.", 2.5);
+  announce(state, "Soin terminé. Intégrité restaurée.", 2.5);
+}
+
+function medicompPersistenceKey(player: PlayerState): string {
+  const treatment = player.medicompTreatment;
+  return treatment ? `${treatment.phase}:${treatment.interrupted}` : "idle";
 }
 
 function uniqueTrophyClaimId(
@@ -8776,6 +8875,10 @@ function updatePlayer(
     (isHeld(input, "right") ? 1 : 0) - (isHeld(input, "left") ? 1 : 0);
   const climbAxis =
     (isHeld(input, "down") ? 1 : 0) - (isHeld(input, "up") ? 1 : 0);
+  const medicompBusy = (player.medicompTreatment !== undefined || input.pressed.has("heal")) &&
+    (moveAxis !== 0 || climbAxis !== 0 || input.keyboardHeld.has("aim") || input.touchHeld.has("aim") ||
+      input.gamepadHeld.has("aim") || MEDICOMP_INTERRUPTING_ACTIONS.some(action => input.pressed.has(action)));
+  if (medicompBusy && player.medicompTreatment) interruptPlayerMedicomp(state);
   // Preparing a body occupies the hunter until they deliberately act again.
   // Preserve the input edge: its normal handler must still pay its cost once.
   if (state.huntRites?.operation && (state.huntRites.operation.action === "flay" || state.huntRites.operation.action === "hang" || state.huntRites.operation.action.startsWith("harvest-"))) {
@@ -9175,7 +9278,7 @@ function updatePlayer(
     playerWeapon(state, mission, loadout, inventory);
   }
   if (consume(input, "scan") && !actionLocked) playerScan(state, mission);
-  if (consume(input, "heal") && !actionLocked) playerHeal(state);
+  if (consume(input, "heal") && !actionLocked) playerHeal(state, medicompBusy);
   if (consume(input, "gearOne") && !actionLocked) {
     activateGearSlot(state, 0);
   }
@@ -11404,6 +11507,7 @@ function stepGame(
   updateGoreParticles(state, delta);
   if(state.huntRites)updateHuntRitesV77(state, delta);
   updateObjectiveFlow(state, mission, difficulty);
+  if (state.player.medicompTreatment && state.player.health > 0) stepPlayerMedicomp(state, delta);
 
   const currentWorldScreen = getWorldScreenAtX(
     mission.id,
@@ -11753,6 +11857,7 @@ export default function HuntCanvas({
     let lastPersistedElapsed = game.elapsed;
     let lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
     let lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
+    let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     const assets: AssetBank = {
       background: null,
@@ -12335,6 +12440,7 @@ export default function HuntCanvas({
       handler?.(payload);
       lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
       lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
+      lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
       lastPersistedElapsed = game.elapsed;
       lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     };
@@ -12611,6 +12717,7 @@ export default function HuntCanvas({
       } else if (
         ritePersistenceKeyV77(game.huntRites) !== lastRitePersistenceKey ||
         huntPodRecoveryPersistenceKey(game.insertion.podRecovery) !== lastPodPersistenceKey ||
+        medicompPersistenceKey(game.player) !== lastMedicompPersistenceKey ||
         game.nextCheckpointIndex !== lastPersistedCheckpointIndex ||
         game.elapsed - lastPersistedElapsed >= 15
       ) {
@@ -12807,6 +12914,9 @@ export default function HuntCanvas({
     </div>
   ) : null;
 
+
+  const treatment = ui.medicompTreatment;
+  const medicompLabel = treatment?.interrupted ? "Reprendre le soin" : treatment ? "Interrompre le soin" : "Medicomp";
   const phaseLabel =
     ui.phase === "tracking"
       ? "TRAQUE"
@@ -12892,6 +13002,21 @@ export default function HuntCanvas({
           {ui.paused ? "▶" : "Ⅱ"}
         </button>
       </header>
+
+      {treatment && <section aria-label="Backpack Medicomp" data-hunt-medicomp-phase={treatment.phase}
+        data-hunt-medicomp-interrupted={treatment.interrupted} data-hunt-medicomp-charges={ui.medicomps}
+        className={presentationStyles.fieldLoadV112}>
+        <div role="status" aria-atomic="true">
+          <strong>{treatment.interrupted ? "Soin interrompu" : treatment.phase === "preparation" ? "Préparation du Medicomp" : "Application du Medicomp"}</strong>
+          {" · "}{treatment.phase === "preparation" ? "Charge intacte" : "Dose engagée"}
+          {" · "}{ui.medicomps} {ui.medicomps === 1 ? "charge restante" : "charges restantes"}
+        </div>
+        <progress aria-label={treatment.phase === "preparation" ? "Progression de la préparation" : "Progression de l’application"}
+          max={MEDICOMP_PHASE_SECONDS[treatment.phase]} value={MEDICOMP_PHASE_SECONDS[treatment.phase] - treatment.remainingSeconds} />
+        {!huntDialogOpen && <button type="button" style={styles.ghostButton} onClick={() => pressAction("heal")}>
+          {medicompLabel} <kbd style={styles.kbd}>{controlActionShortcut("hunt.heal", activeBindings)}</kbd>
+        </button>}
+      </section>}
 
       {(ui.insertion.members.length > 0 || ui.insertion.method === 'ship' || ui.podRecovery) && <details className={presentationStyles.fieldLoadV112}
         open={ui.phase === 'extraction' || ui.podRecovery?.phase === 'countdown' ? true : undefined}>
@@ -13378,7 +13503,7 @@ export default function HuntCanvas({
             );
           })}
           <ActionButton
-            label="Medicomp"
+            label={medicompLabel}
             shortcut={controlActionShortcut("hunt.heal", activeBindings)}
             onPress={() => pressAction("heal")}
           />
@@ -13405,7 +13530,7 @@ export default function HuntCanvas({
         <span>{controlActionShortcut("hunt.scan", activeBindings)} · scan</span>
         <span>{controlActionShortcut("hunt.toggleCloak", activeBindings)} · camouflage</span>
         <span>{controlActionShortcut("hunt.useGearOne", activeBindings)}/{controlActionShortcut("hunt.useGearTwo", activeBindings)} · équipements</span>
-        <span>{controlActionShortcut("hunt.heal", activeBindings)} · soin ({ui.medicomps})</span>
+        <span>{controlActionShortcut("hunt.heal", activeBindings)} · Medicomp ({ui.medicomps} charges). S’immobiliser sur un appui pour appliquer le soin.</span>
         {ui.houndV147 && <span>{controlActionShortcut("hunt.houndOrder", activeBindings)} · ordre suivant au chien</span>}
         <span>{controlActionShortcut("hunt.interact", activeBindings)} · interaction</span>
         <span>{controlActionShortcut("hunt.pause", activeBindings)} · pause</span>
