@@ -26,7 +26,37 @@ export interface IslesPeopleTypeV1 {
   calls?: string;
   /** Model drawn for the type; its id when absent. */
   model?: string;
+  /** Keeps a weapon without using it (farmer, shepherd, lumberjack): a civilian the code protects until it threatens the hunter,
+   * then an armed adversary with the weapon values of its type (section 2 of ISLES_HUMAINS_20261128.md). */
+  provoked?: boolean;
+  /** Its weapon is a blade or an axe: `range` is the reach of the blow. */
+  melee?: boolean;
+  /** A dog: neither worthy prey nor forbidden (`code.dogHonor`), it chases and bites with the values of its type and barks the alarm. */
+  dog?: boolean;
+  /** Metres within which it scents the hunter, cloaked or not, through cover; rain and wind (`noiseCover`) take up to half of it. */
+  scent?: number;
+  /** A dog's masters: the nearest living person of these types within `followRadius` metres. Calm, the dog keeps within
+   * `followMeters` of the master and runs after one who walks away; when the master fights or searches, it runs to where
+   * the master last saw the hunter. Without a master, it keeps to its own place. */
+  follows?: string[]; followRadius?: number; followMeters?: number;
 }
+
+/** Who rides one kind of transport (or one line): the driver, and the most passengers of each type by half of the day. */
+export interface IslesPeopleCrewV1 { driver?: string | null; open?: boolean; day?: IslesPeopleCountsV1; night?: IslesPeopleCountsV1 }
+
+/** The `crews` section of the people: kinds of transport, and the lines that differ. */
+export interface IslesPeopleCrewsV1 { radiusMeters: number; maxAboard: number; kinds: Record<string, IslesPeopleCrewV1>; lines?: Record<string, IslesPeopleCrewV1>;
+  /** How a vehicle answers its driver: read by islesVehicleDelaysStepV1 (islesTransportV1.ts). */
+  reactions?: {fleeFactor: number; recoverFactor: number; maxSeconds: number} }
+
+/** What the driver of a vehicle makes it do: speed away in fear, or stop (fighting, or killed at the wheel). */
+export type IslesDriverReactionV1 = "flee" | "stop";
+
+/** A vehicle as the people need it; IslesVehicleV1 fits as it is. `(x, y, z)` is the centre of its floor. */
+export interface IslesPeopleVehicleV1 { id: string; lineId: string; kind: string; x: number; y: number; z: number; yaw: number; length: number; width: number; height: number }
+
+/** One seat of a vehicle: the type of who sits there and its place in the frame of the vehicle (`along` forwards, `across` to the right). */
+export interface IslesCrewSeatV1 { index: number; type: string; driver: boolean; along: number; across: number }
 
 /** Head counts by type for one half of the day. */
 export type IslesPeopleCountsV1 = Record<string, number>;
@@ -81,6 +111,8 @@ export interface IslesPeopleTuningV1 {
   defaultRange: number; defaultFireSeconds: number; defaultAccuracy: number; drawFactor: number;
   /** Aim: factor on a cloaked hunter, share of the accuracy lost at full range, and the share of the range beyond which the shooter closes in. */
   cloakedAimFactor: number; farAimFactor: number; keepFactor: number;
+  /** Highest the hunter may stand above or below a blade, an axe or a dog's jaws and still be struck (m). */
+  meleeReachUp: number;
   /** Radians per second a person turns when looking around. */
   scanTurn: number;
   /** Honour factors of a kill with the blade and of a kill nobody saw. */
@@ -100,7 +132,7 @@ export const ISLES_PEOPLE_TUNING_V1: IslesPeopleTuningV1 = {
   walkFactor: 0.4, runFactor: 1.3, chaseFactor: 1.2, searchFactor: 1, stepMeters: 1, wanderMeters: 8, patrolMeters: 22,
   fleeMeters: 60, fleeSeconds: 20, heedSeconds: 2, reportAgainSeconds: 20, raiseSeconds: 8, reportNeedsCalls: false,
   loseSeconds: 8, searchSeconds: 20, searchMeters: 18, searchLegSeconds: 8, approachSeconds: 40, responderSearchShare: 0.5,
-  defaultRange: 20, defaultFireSeconds: 1.2, defaultAccuracy: 0.4, drawFactor: 0.5, cloakedAimFactor: 0.35, farAimFactor: 0.5, keepFactor: 0.8,
+  defaultRange: 20, defaultFireSeconds: 1.2, defaultAccuracy: 0.4, drawFactor: 0.5, cloakedAimFactor: 0.35, farAimFactor: 0.5, keepFactor: 0.8, meleeReachUp: 2.5,
   scanTurn: 1.2, bladeFactor: 1.25, unseenFactor: 1.2, responderMin: 60, responderMax: 90, responderTries: 16, standDownMeters: 60,
 };
 
@@ -108,7 +140,11 @@ export const ISLES_PEOPLE_TUNING_V1: IslesPeopleTuningV1 = {
 export interface IslesPeopleRulesV1 {
   types: Record<string, IslesPeopleTypeV1>;
   /** Killing an unarmed person is a grave fault: this honour, and this many alert levels at once. */
-  code: {faultHonor: number; faultAlert: number};
+  code: {faultHonor: number; faultAlert: number;
+    /** Honour of a `provoked` person who took up the weapon because the hunter struck first. */
+    provokedStruckHonor?: number;
+    /** Honour of a dog. */
+    dogHonor?: number};
   perception: {dayRange: number; nightRange: number; cloakedStill: number; cloakedMoving: number; coneDot: number; reportSeconds: number;
     hearPlasma: number; thermalCloaked: number; civilianPanicRange: number};
   /** `responders[service][level]` = head count by type; `searchRadius[level]` in metres. */
@@ -122,6 +158,8 @@ export interface IslesPeopleRulesV1 {
   stamps: Record<string, {day?: IslesPeopleCountsV1; night?: IslesPeopleCountsV1; perCell: number}>;
   /** Per island or islet: the service that answers an alert, and what is added in a given zone. */
   islands: Record<string, {responder: string; factions?: string[]; zones: Record<string, {day?: IslesPeopleCountsV1; night?: IslesPeopleCountsV1}>}>;
+  /** People on board the transports; none when absent. */
+  crews?: IslesPeopleCrewsV1;
   tuning?: Partial<IslesPeopleTuningV1>;
 }
 
@@ -142,7 +180,9 @@ export interface IslesPeopleClockV1 { hour: number; day?: number }
 export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number; thermalContrast?: number }
 /** The hunter as people perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot);
  * `thermalVisible: false` hides the heat of a cloaked hunter from thermal sights (true when absent). */
-export interface IslesPeoplePlayerV1 { x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; thermalVisible?: boolean }
+export interface IslesPeoplePlayerV1 { x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; thermalVisible?: boolean;
+  /** Id of the vehicle the hunter stands on: from inside a closed vehicle nobody sees its roof. */
+  riding?: string | null }
 
 export type IslesPeopleRoleV1 = "civil" | "armed";
 export type IslesPeoplePeriodV1 = "day" | "night";
@@ -196,6 +236,12 @@ export interface IslesPersonV1 {
   fireTimer: number; reportTimer: number; lookTimer: number;
   /** Side tried first when the way is blocked. */
   turn: number;
+  /** Vehicle the person rides, its seat in the frame of the vehicle, and whether its roof or deck can be seen from inside. */
+  aboard: string | null; seatAlong: number; seatAcross: number; aboardOpen: boolean;
+  /** At the wheel of the vehicle it rides. */
+  driver: boolean;
+  /** Why a `provoked` person took up the weapon: it saw the hunter or a body ("threat"), or it was struck first ("struck"). */
+  provoked: "threat" | "struck" | null;
 }
 
 /** The alert of the humans. `quiet`: seconds toward the next step down; `hold`: seconds before a report may raise it again;
@@ -234,6 +280,8 @@ export type IslesPeopleEventV1 =
   /** Civilians who started to run during this step. */
   | {type: "panic"; count: number}
   | {type: "reinforcements"; service: string; level: number; count: number}
+  /** A person who kept a weapon without using it takes it up: from now on it is an armed adversary. */
+  | {type: "armed"; by: string; provoked: "threat" | "struck"}
   /** The alert fell back to 0. */
   | {type: "lost"};
 
@@ -242,6 +290,8 @@ export interface IslesPeopleViewV1 {
   id: string; type: string; label: string; model: string; armed: boolean;
   x: number; y: number; z: number; yaw: number;
   state: IslesPeopleMoodV1; dead: boolean; health01: number; seeing: boolean;
+  /** Vehicle the person rides, or null. */
+  aboard: string | null;
 }
 
 const RING: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -397,6 +447,20 @@ interface StepContext {
   bodies: IslesPersonV1[];
   /** Civilians who started to run during this step. */
   panic: number;
+  /** The living people of the step (a dog looks for its master among them). */
+  living: IslesPersonV1[];
+}
+
+/** The master a dog follows, if one is in reach: the nearest living person of a type it follows, on foot. */
+function masterOf(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1): IslesPersonV1 | null {
+  if (!kind.follows?.length) return null;
+  let best: IslesPersonV1 | null = null, bestD = kind.followRadius ?? 0;
+  for (const q of c.living) {
+    if (q === p || q.dead || q.aboard || !kind.follows.includes(q.type)) continue;
+    const d = Math.hypot(q.x - p.x, q.z - p.z);
+    if (d <= bestD) { best = q; bestD = d; }
+  }
+  return best;
 }
 
 /** A new person of a type at a place. */
@@ -405,7 +469,8 @@ function makePerson(rules: IslesPeopleRulesV1, id: string, group: string, type: 
   const kind = rules.types[type];
   return {id, group, type, label: kind.label, model: kind.model ?? type, role: kind.armed ? "armed" : "civil", armed: kind.armed, responder: false, period: null,
     x: at.x, y: at.y, z: at.z, yaw, homeX: at.x, homeZ: at.z, goalX: at.x, goalZ: at.z, lastX: at.x, lastZ: at.z, health: kind.health, maxHealth: kind.health,
-    state: "idle", dead: false, serial: 0, bodySeen: 0, struck: false, seeing: false, seen: 0, unseen: 0, timer: 0, mind: 0, fireTimer: 0, reportTimer: 0, lookTimer: 0, turn, ...more};
+    state: "idle", dead: false, serial: 0, bodySeen: 0, struck: false, seeing: false, seen: 0, unseen: 0, timer: 0, mind: 0, fireTimer: 0, reportTimer: 0, lookTimer: 0, turn,
+    aboard: null, seatAlong: 0, seatAcross: 0, aboardOpen: false, driver: false, provoked: null, ...more};
 }
 
 /** Whether a person can pass from one tile to a neighbour: ground one can stand on, a step of 1 m at most. */
@@ -417,6 +482,8 @@ function passable(c: StepContext, fromX: number, fromZ: number, toX: number, toZ
 /** Moves toward a direction, turning aside when the way is blocked. Returns false when nothing was possible. */
 function walk(c: StepContext, p: IslesPersonV1, dirX: number, dirZ: number, speed: number): boolean {
   const length = Math.hypot(dirX, dirZ), distance = speed * c.dt;
+  // On board, the vehicle carries the person: it turns toward where it would go, and stays in its seat.
+  if (p.aboard) { if (length >= 1e-6) p.yaw = Math.atan2(dirX, dirZ); return false; }
   if (length < 1e-6 || distance <= 0) return false;
   const tile = c.map.tileMeters, steps = Math.max(1, Math.ceil(distance / (tile / 2))), hop = distance / steps, heading = Math.atan2(dirX, dirZ);
   let moved = false;
@@ -458,6 +525,8 @@ function stroll(c: StepContext, p: IslesPersonV1, reach: number, speed: number):
 function perceives(c: StepContext, p: IslesPersonV1, range: number, dx: number, dz: number, d: number): boolean {
   const {t, player} = c;
   if (d > range) return false;
+  // From inside a closed vehicle, its own roof is out of sight.
+  if (p.aboard && !p.aboardOpen && player.riding === p.aboard) return false;
   const wary = p.state === "flee" || p.state === "alert" || p.state === "combat";
   if (d > t.nearMeters && !wary && (Math.sin(p.yaw) * dx + Math.cos(p.yaw) * dz) / d < c.rules.perception.coneDot) return false;
   return clearView(c.map, t.shrubCover, p.x, p.y + t.eyeHeight, p.z, player.x, player.y + t.targetHeight, player.z);
@@ -555,7 +624,9 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
   if (p.state === "combat") {
     if (sees || p.unseen < t.loseSeconds) {
       const range = kind.range ?? t.defaultRange;
-      if (sees && d <= range) {
+      // A blow or a bite needs the hunter within reach in height too: a hunter on a roof or up a tree is out of it.
+      const reach = !(kind.melee || kind.dog) || Math.abs(player.y - p.y) <= t.meleeReachUp;
+      if (sees && d <= range && reach) {
         if (d > 0.01) p.yaw = Math.atan2(dx, dz);
         if (p.fireTimer <= 0) {
           p.fireTimer = kind.fireSeconds ?? t.defaultFireSeconds;
@@ -575,6 +646,17 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
   else if (c.heard > 0 && d <= c.heard) seek(c, p, player.x, player.z);
   else if (body) seek(c, p, body.x, body.z);
   else if (p.responder && c.alert.level > 0 && p.state !== "search") seek(c, p, c.alert.x, c.alert.z);
+  else if (kind.dog && !p.aboard) {
+    const master = masterOf(c, p, kind), keep = kind.followMeters ?? 4;
+    if (master && (master.state === "combat" || master.state === "search" || master.state === "alert")) { seek(c, p, master.lastX, master.lastZ); }
+    else if (master) {
+      p.homeX = master.x; p.homeZ = master.z;
+      const gx = master.x - p.x, gz = master.z - p.z;
+      if (Math.hypot(gx, gz) > 2 * keep) { p.state = "walk"; p.goalX = master.x; p.goalZ = master.z; walk(c, p, gx, gz, kind.speed * t.runFactor * 0.5); return; }
+      stroll(c, p, keep, kind.speed * t.walkFactor);
+      return;
+    }
+  }
   if (p.state === "search") searching(c, p, kind.speed);
   else stroll(c, p, t.patrolMeters, kind.speed * t.walkFactor);
 }
@@ -584,16 +666,24 @@ function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range:
   const {t, player} = c, dx = player.x - p.x, dz = player.z - p.z, d = Math.hypot(dx, dz);
   p.fireTimer = Math.max(0, p.fireTimer - c.dt);
   p.reportTimer = Math.max(0, p.reportTimer - c.dt);
-  const struck = p.struck, sees = perceives(c, p, range, dx, dz, d);
+  const scent = kind.scent ? kind.scent * (1 - 0.5 * Math.min(1, Math.max(0, c.weather.noiseCover))) : 0;
+  const struck = p.struck, sees = perceives(c, p, range, dx, dz, d) || (d <= scent && !(p.aboard && !p.aboardOpen && player.riding === p.aboard));
   p.struck = false; p.seeing = sees;
   if (sees) { p.seen = Math.min(c.rules.perception.reportSeconds, p.seen + c.dt); p.unseen = 0; p.lastX = player.x; p.lastZ = player.z; }
   else { p.seen = Math.max(0, p.seen - c.dt * t.forgetFactor); p.unseen += c.dt; }
+  const watchedLong = p.seen >= c.rules.perception.reportSeconds - EPSILON;
   // A blow tells where it came from, and is reason enough to give the alarm.
   if (struck) { p.lastX = player.x; p.lastZ = player.z; p.seen = c.rules.perception.reportSeconds; p.unseen = 0; p.reportTimer = 0; }
   let body: IslesPersonV1 | null = null;
   p.lookTimer -= c.dt;
   if (p.lookTimer <= 0 && c.bodies.length) { p.lookTimer = t.lookSeconds; body = bodyInSight(c, p); }
-  if (p.armed) gunman(c, p, kind, dx, dz, d, sees, struck, body); else civilian(c, p, kind, dx, dz, d, sees, struck, body);
+  // A person who keeps a weapon takes it up when it has watched the hunter long enough, finds a body, or is struck.
+  if (kind.provoked && !p.armed && (watchedLong || body || struck)) {
+    p.armed = true; p.role = "armed"; p.provoked = struck ? "struck" : "threat";
+    if (body && !watchedLong && !struck) { p.lastX = body.x; p.lastZ = body.z; }
+    c.events.push({type: "armed", by: p.id, provoked: p.provoked});
+  }
+  if (p.armed || kind.dog) gunman(c, p, kind, dx, dz, d, sees, struck, body); else civilian(c, p, kind, dx, dz, d, sees, struck, body);
 }
 
 /** Loads the people of the cells within reach (the nearest first, a few per call), drops who is far or belongs to the other half
@@ -631,8 +721,9 @@ function populate(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, world: I
     wanted.push({id, d, group, index});
   });
   wanted.sort((a, b) => a.d - b.d || (a.id < b.id ? -1 : 1));
+  let living = state.people.filter(p => !p.aboard).length;
   for (const {id, group, index} of wanted) {
-    if (state.people.length >= pop.maxActive) break;
+    if (living++ >= pop.maxActive) break;
     state.people.push(makePerson(rules, id, group.key, group.type, group.members[index], hashInt(group.cellX, group.cellZ, group.index * 2 + (group.period === "day" ? 0 : 1), index) / 4294967296 * Math.PI * 2,
       index % 2 ? 1 : -1, {period: group.period}));
   }
@@ -665,10 +756,10 @@ function reinforce(c: StepContext, state: IslesPeopleStateV1, world: IslesPeople
         if (d > best) { best = d; spot = at; }
       }
       if (!spot) continue;
-      if (state.people.length >= rules.population.maxActive) {
+      if (state.people.filter(p => !p.aboard).length >= rules.population.maxActive) {
         // The crowd makes room: the person of a cell furthest from the hunter goes.
         let out = -1, outD = -1;
-        state.people.forEach((p, index) => { const d = Math.hypot(p.x - player.x, p.z - player.z); if (!p.responder && d > outD) { out = index; outD = d; } });
+        state.people.forEach((p, index) => { const d = Math.hypot(p.x - player.x, p.z - player.z); if (!p.responder && !p.aboard && d > outD) { out = index; outD = d; } });
         if (out < 0) continue;
         state.people.splice(out, 1);
       }
@@ -682,13 +773,76 @@ function reinforce(c: StepContext, state: IslesPeopleStateV1, world: IslesPeople
   if (count > 0) c.events.push({type: "reinforcements", service, level, count});
 }
 
+/** Seats of a vehicle for one half of the day: the driver at the front (none on a cable car), then passengers in rows of two
+ * toward the back. The line may change the driver and the passengers of its kind. Each type of the table gives 0 to its number of
+ * passengers, drawn from the id of the vehicle, the seed and the half of the day. Pure and deterministic. */
+export function islesCrewOfV1(rules: IslesPeopleRulesV1, vehicle: IslesPeopleVehicleV1, seed: number, period: IslesPeoplePeriodV1): IslesCrewSeatV1[] {
+  const kind = rules.crews?.kinds[vehicle.kind], line = rules.crews?.lines?.[vehicle.lineId];
+  if (!kind && !line) return [];
+  const driver = line && line.driver !== undefined ? line.driver : kind?.driver ?? null;
+  const table = (line?.[period] ?? kind?.[period]) ?? {};
+  let code = 0;
+  for (let i = 0; i < vehicle.id.length; i++) code = Math.imul(code, 31) + vehicle.id.charCodeAt(i) | 0;
+  const types: string[] = [];
+  Object.keys(table).sort().forEach((type, k) => {
+    if (!rules.types[type]) return;
+    const n = Math.floor(hashInt(code, seed, k * 2 + (period === "day" ? 0 : 1), 977) / 4294967296 * (table[type] + 1));
+    for (let i = 0; i < n; i++) types.push(type);
+  });
+  const half = vehicle.length / 2, side = vehicle.width / 4, room = Math.max(0.5, vehicle.length - 2.5), seats: IslesCrewSeatV1[] = [];
+  if (driver && rules.types[driver]) seats.push({index: 0, type: driver, driver: true, along: Math.max(0, half - 1.2), across: -side});
+  types.forEach((type, i) => {
+    const row = Math.floor(i / 2);
+    seats.push({index: seats.length, type, driver: false, along: half - 2.2 - (row * 1.2) % room, across: i % 2 ? side : -side});
+  });
+  return seats;
+}
+
+/** Puts on board the crews of the vehicles near the hunter, keeps those on board in their seats, and lets those whose vehicle
+ * went away go. A person killed on board comes back with the vehicle after `respawnMinutes`, like the people of a cell. */
+function board(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, vehicles: IslesPeopleVehicleV1[], player: IslesPeoplePlayerV1, period: IslesPeoplePeriodV1): void {
+  const crews = rules.crews;
+  if (!crews) return;
+  const near = new Map<string, IslesPeopleVehicleV1>();
+  for (const v of vehicles) if (Math.hypot(v.x - player.x, v.z - player.z) <= crews.radiusMeters) near.set(v.id, v);
+  const place = (p: IslesPersonV1, v: IslesPeopleVehicleV1) => {
+    const sin = Math.sin(v.yaw), cos = Math.cos(v.yaw);
+    // Inside a closed vehicle, on its floor; on an open one, on the deck the hunter walks on (islesVehicleDeckV1).
+    p.x = v.x + p.seatAlong * sin + p.seatAcross * cos; p.z = v.z + p.seatAlong * cos - p.seatAcross * sin; p.y = p.aboardOpen ? v.y + v.height : v.y;
+    p.homeX = p.x; p.homeZ = p.z;
+    // Calm, a person looks the way the vehicle goes; on its guard, where it last saw the hunter.
+    if (p.state === "idle" || p.state === "walk") p.yaw = v.yaw;
+  };
+  state.people = state.people.filter(p => {
+    if (!p.aboard) return true;
+    const v = near.get(p.aboard);
+    if (!v || !p.id.startsWith("v:" + v.id + ":" + period[0] + ":")) return false;
+    place(p, v);
+    return true;
+  });
+  const present = new Set(state.people.map(p => p.id));
+  let aboard = state.people.filter(p => p.aboard).length;
+  const expired = (id: string) => state.minutes - (state.killed[id] ?? -Infinity) >= rules.population.respawnMinutes;
+  const order = [...near.values()].sort((a, b) => Math.hypot(a.x - player.x, a.z - player.z) - Math.hypot(b.x - player.x, b.z - player.z) || (a.id < b.id ? -1 : 1));
+  for (const v of order) for (const seat of islesCrewOfV1(rules, v, state.seed, period)) {
+    const id = "v:" + v.id + ":" + period[0] + ":" + seat.index;
+    if (present.has(id) || (id in state.killed && !expired(id))) continue;
+    if (aboard >= crews.maxAboard) return;
+    const person = makePerson(rules, id, "v:" + v.id, seat.type, {x: v.x, y: v.y, z: v.z}, v.yaw, seat.index % 2 ? 1 : -1,
+      {aboard: v.id, seatAlong: seat.along, seatAcross: seat.across, driver: seat.driver, aboardOpen: !!(rules.crews?.lines?.[v.lineId]?.open ?? rules.crews?.kinds[v.kind]?.open)});
+    place(person, v);
+    state.people.push(person);
+    aboard++;
+  }
+}
+
 /** One step of the people around the hunter. The cells within 150 m are peopled (the nearest first, 36 people at most),
  * who is beyond 220 m is forgotten; civilians stroll, panic and give the alarm, armed people patrol, report, fire, pursue and search;
  * the alert rises on reports and faults, brings the reinforcements of the island's service at each level, and falls back
  * one level every `decaySeconds` while nobody sees the hunter and it is outside the search radius, or cloaked and still.
  * The given state is left untouched. */
 export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, world: IslesPeopleWorldV1, player: IslesPeoplePlayerV1,
-  clock: IslesPeopleClockV1, weather: IslesPeopleWeatherV1, dt: number): {state: IslesPeopleStateV1; events: IslesPeopleEventV1[]} {
+  clock: IslesPeopleClockV1, weather: IslesPeopleWeatherV1, dt: number, vehicles?: IslesPeopleVehicleV1[]): {state: IslesPeopleStateV1; events: IslesPeopleEventV1[]} {
   const t = tuningOf(rules), pop = rules.population, seconds = Math.min(0.25, Math.max(0, Number.isFinite(dt) ? dt : 0));
   const next: IslesPeopleStateV1 = {...state, alert: {...state.alert}, people: state.people.map(person => ({...person}))};
   // Game time: the clock may come without a day, so a step back is read as midnight passing.
@@ -700,11 +854,13 @@ export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleR
   const size = pop.cellMeters, cell = Math.floor(player.x / size) + ":" + Math.floor(player.z / size);
   next.scanTimer -= seconds;
   if (next.scanTimer <= 0 || cell !== next.scanCell) { next.scanCell = cell; next.scanTimer = populate(next, rules, world, player, clock, t) ? 0 : t.scanSeconds; }
+  // The crews follow their vehicles at every step (the vehicles move faster than the cells are looked at).
+  if (vehicles) board(next, rules, vehicles, player, islesPeopleDayV1(clock.hour, t) ? "day" : "night");
 
   const holder = {rng: next.rng}, events: IslesPeopleEventV1[] = [], alert = next.alert;
   const heard = Math.min(Math.max(0, player.noise ?? 0), rules.perception.hearPlasma) * (1 - Math.min(1, Math.max(0, weather.noiseCover)));
   const context: StepContext = {t, rules, map: world.map, player, weather, dt: seconds, day: islesPeopleDayV1(clock.hour, t), heard, random: () => draw(holder), events, alert,
-    bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0};
+    bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0, living: next.people.filter(person => !person.dead)};
   alert.hold = Math.max(0, alert.hold - seconds);
   let watched = false;
   for (const person of next.people) {
@@ -751,20 +907,37 @@ export function damageIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopl
   const body: IslesPersonV1 = {...target, health, dead: true, state: "dead", seeing: false, struck: false, serial: state.deaths + 1};
   const next: IslesPeopleStateV1 = {...state, deaths: state.deaths + 1, people: state.people.map(person => person === target ? body : person),
     killed: target.responder ? state.killed : {...state.killed, [personId]: state.minutes}};
+  if (rules.types[target.type]?.dog) return {state: next, killed, honor: rules.code.dogHonor ?? 0, fault: false, type: target.type, label: target.label};
   if (!target.armed) {
     const alert = {...state.alert, x: target.x, z: target.z, quiet: 0, hold: t.raiseSeconds};
     setLevel(rules, alert, alert.level + rules.code.faultAlert);
     return {state: {...next, alert}, killed, honor: rules.code.faultHonor, fault: true, type: target.type, label: target.label};
   }
   const unseen = context.unseen ?? !state.people.some(person => person !== target && !person.dead && person.seeing);
-  const honor = Math.round((rules.types[target.type]?.honor ?? 0) * (context.blade ? t.bladeFactor : 1) * (unseen ? t.unseenFactor : 1) + EPSILON);
+  // Struck first by the hunter, a person who only kept a weapon took it up in defence: no honour in that kill.
+  const base = target.provoked === "struck" ? rules.code.provokedStruckHonor ?? 0 : rules.types[target.type]?.honor ?? 0;
+  const honor = Math.round(base * (context.blade ? t.bladeFactor : 1) * (unseen ? t.unseenFactor : 1) + EPSILON);
   return {state: next, killed, honor, fault: false, type: target.type, label: target.label};
+}
+
+/** What the drivers on board make their vehicles do during this step, by vehicle id. A frightened driver (`flee`) speeds away;
+ * a driver who fights, searches or watches the hunter (`combat`, `search`, `alert`) or lies dead at the wheel stops the vehicle.
+ * A calm driver, and a vehicle without a driver, follow the timetable. */
+export function islesDriverReactionsV1(state: IslesPeopleStateV1): Record<string, IslesDriverReactionV1> {
+  const out: Record<string, IslesDriverReactionV1> = {};
+  for (const p of state.people) {
+    if (!p.aboard || !p.driver) continue;
+    if (p.dead) out[p.aboard] = "stop";
+    else if (p.state === "flee") out[p.aboard] = "flee";
+    else if (p.state === "combat" || p.state === "search" || p.state === "alert") out[p.aboard] = "stop";
+  }
+  return out;
 }
 
 /** People for the renderer, the map and the thermal view. */
 export function islesPeopleViewV1(state: IslesPeopleStateV1): IslesPeopleViewV1[] {
   return state.people.map(p => ({id: p.id, type: p.type, label: p.label, model: p.model, armed: p.armed, x: p.x, y: p.y, z: p.z, yaw: p.yaw,
-    state: p.state, dead: p.dead, health01: p.maxHealth > 0 ? Math.max(0, Math.min(1, p.health / p.maxHealth)) : 0, seeing: p.seeing}));
+    state: p.state, dead: p.dead, health01: p.maxHealth > 0 ? Math.max(0, Math.min(1, p.health / p.maxHealth)) : 0, seeing: p.seeing, aboard: p.aboard}));
 }
 
 /** The alert for the HUD and the map: its level, the last known point of the hunter and the radius searched around it. */

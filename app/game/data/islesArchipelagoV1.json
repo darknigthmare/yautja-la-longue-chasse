@@ -65,6 +65,7 @@
    "zones": [
     {"id": "3.1", "name": "Le volcan", "at": [6.784, 8.53], "stamp": "none"},
     {"id": "3.2", "name": "Sulfur Springs et la géothermie", "at": [7.321, 8.92], "stamp": "geothermal"},
+    {"id": "3.4", "name": "L’observatoire du volcan", "at": [6.905, 8.618], "stamp": "observatory", "angle": 216},
     {"id": "3.3", "name": "Le Vieux Port", "at": [7.132, 8.036], "stamp": "harbor", "angle": 180}
    ],
    "climate": "tropical d’altitude"

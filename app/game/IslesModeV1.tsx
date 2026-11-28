@@ -17,9 +17,9 @@ import livingJson from "./data/islesLivingWorldV1.json";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, recordIslesKillV1, stepIslesTrophyV1} from "./isles/islesTrophyV1";
 import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaRulesV1} from "./isles/islesFaunaV1";
-import {createIslesPeopleV1, damageIslesPeopleV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
-import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehiclesAtV1, withIslesLinePathV1,
-  type IslesLivingTransportV1, type IslesVehicleV1} from "./isles/islesTransportV1";
+import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
+  type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
 import {screenToWorldMoveV1, stepCameraLeadV1, viewBasisV1, type IslesCameraTuningV1} from "./isles/islesCameraV1";
 import {kindAtV1, markerV1, parseIslesMapV1, tileAtV1, tileCenterV1, type IslesMapSourceV1, type IslesMapV1} from "./isles/islesMapV1";
@@ -183,12 +183,14 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
       let network = createIslesTransportNetworkV1(livingJson as unknown as IslesLivingTransportV1, archipelagoJson as unknown as IslesArchipelagoSourceV1, ground);
       // Boats, ferries and the cargo ship follow their sea routes, from quay to quay (scripts/build-isles-sea-routes-v1.mjs).
       for (const [lineId, points] of Object.entries(livingJson.seaRoutes.lines as unknown as Record<string, [number, number][]>)) network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => ({x, z, y: 0})));
+      // Planes and helicopters follow their air corridors, round the ground higher than their cruise (scripts/build-isles-air-routes-v1.mjs).
+      for (const [lineId, points] of Object.entries(livingJson.airRoutes.lines as unknown as Record<string, [number, number][]>)) network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => ({x, z})));
       for (const [lineId, points] of Object.entries(archipelago.linePaths)) {
         // A terminus inside a building keeps the level of the street that leads to it.
         let level = 0;
         network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => { const t = ground(x, z); if (t.kind !== "building") level = Math.max(0, t.height); return {x, z, y: level}; }));
       }
-      return {network, vehicles: [] as IslesVehicleV1[], riding: null as string | null, weather: null as IslesWeatherV1 | null,
+      return {network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
         fauna: createIslesFaunaV1(seed), people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: livingJson.hunter.health, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
     })() : null;
     const match = kind === "reverse" ? createReverseHuntV1(map, rules, {movement, cloak}, seed) : null;
@@ -271,7 +273,20 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
           {altitude: actor.y, snowLine: livingJson.relief.islands[islandId as keyof typeof livingJson.relief.islands]?.snowLine});
         const w = living.weather;
         const before = living.vehicles;
-        living.vehicles = islesVehiclesAtV1(living.network, seconds + dt, {x: actor.x, z: actor.z, radius: 420}, {stopped: kindOf => islesWeatherStopsV1(w, kindOf)})
+        // Drivers who saw the hunter: a frightened one speeds away, one who fights or lies dead at the wheel stops (an aircraft flies on).
+        const reactions: Record<string, "flee" | "stop" | "hold"> = islesDriverReactionsV1(living.people);
+        for (const v of before) if (v.cls === "air" && reactions[v.id] === "stop") delete reactions[v.id];
+        // Weather: a boat or an aircraft under way goes on to its next stop, then waits there until it clears (it never jumps).
+        for (const v of before) if (islesWeatherStopsV1(w, v.kind) && v.stopped && v.stopId) reactions[v.id] = "hold";
+        for (const [id, reaction] of Object.entries(reactions)) if (living.reacting[id] !== reaction) {
+          const v = before.find(item => item.id === id), name = v ? livingJson.transports[v.kind as keyof typeof livingJson.transports]?.label ?? v.kind : "véhicule";
+          if (reaction === "hold" && id !== living.riding) continue;
+          living.log.push(reaction === "flee" ? "Le conducteur du " + name + " prend peur et accélère." : reaction === "hold" ? "Le " + name + " attend à quai la fin du mauvais temps." : "Le " + name + " s’arrête.");
+          if (living.log.length > 4) living.log.shift();
+        }
+        living.reacting = reactions;
+        if (peopleRules.crews?.reactions) living.delays = islesVehicleDelaysStepV1(living.delays, reactions, peopleRules.crews.reactions, dt);
+        living.vehicles = islesVehiclesAtV1(living.network, seconds + dt, {x: actor.x, z: actor.z, radius: 420}, {delays: living.delays})
           // Aircraft keep clear of the relief between two stops, whatever their cruise altitude.
           .map(v => v.cls === "air" && !v.stopped ? {...v, y: Math.max(v.y, Math.min(v.y + AIR_CLEARANCE, archipelago.tileAt(Math.floor(v.x / map.tileMeters), Math.floor(v.z / map.tileMeters)).height + AIR_CLEARANCE * Math.min(1, v.speed / 20)))} : v);
         const mine = living.riding ? living.vehicles.find(v => v.id === living.riding) : undefined;
@@ -318,13 +333,18 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
         }
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
         const lived = stepIslesPeopleV1(living.people, peopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
-          noise: fired ? h.plasmaNoise : undefined}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast}, dt);
+          noise: fired ? h.plasmaNoise : undefined, riding: living.riding}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast}, dt,
+          living.vehicles);
         living.people = lived.state;
         for (const event of lived.events) {
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { living.health -= event.damage; living.hurtAt = seconds; }
           if (event.type === "report") note("Signalé : alerte " + event.level);
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
           if (event.type === "lost") note("Ils ont perdu votre trace.");
+          if (event.type === "armed") {
+            const who = living.people.people.find(person => person.id === event.by);
+            note((who?.label ?? "Quelqu’un") + (who?.aboard ? " (à bord)" : "") + " prend son arme" + (event.provoked === "struck" ? " pour se défendre" : " : c’est une proie"));
+          }
         }
         // Restricted zones raise the alert at once, the first time the hunter crosses into them.
         const restricted = living.deadFor <= 0 ? restrictedSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.restricted.radiusMeters) : undefined;
@@ -374,13 +394,15 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
             living.people = hit.state;
             if (hit.killed) {
               living.honor += hit.honor;
-              if (!hit.fault) living.trophies = recordIslesKillV1(living.trophies, human.id, {kind: hit.type ?? "humain", label: hit.label ?? "adversaire", honor: hit.honor, place: placeLabel()});
+              if (!hit.fault && hit.honor > 0) living.trophies = recordIslesKillV1(living.trophies, human.id, {kind: hit.type ?? "humain", label: hit.label ?? "adversaire", honor: hit.honor, place: placeLabel()});
               if (worldProfile) {
                 worldProfile.honor = Math.max(0, worldProfile.honor + hit.honor);
                 if (hit.fault) { worldProfile.faults += 1; worldProfile.reputationPenalty += 1; }
                 worldDirty = true;
               }
-              note(hit.fault ? "Faute grave : " + hit.label + " n’était pas armé · honneur " + hit.honor : hit.label + " abattu · honneur + " + hit.honor);
+              note(hit.fault ? "Faute grave : " + hit.label + " n’était pas armé · honneur " + hit.honor
+                : hit.honor > 0 ? hit.label + " abattu · honneur + " + hit.honor
+                : peopleRules.types[hit.type ?? ""]?.dog ? hit.label + " abattu · ni honneur ni faute" : hit.label + " abattu : il se défendait, aucun honneur");
             } else note(hit.label + " touché");
           }
         }

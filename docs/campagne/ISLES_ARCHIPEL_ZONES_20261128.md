@@ -400,7 +400,8 @@ Note d'origine : « Old farwest town ».
 | Cratère | lac de lave, fumerolles, radar du cordon | gardes du radar | lèvre du cratère (point de vue) | sabotage du radar (I-MP-06) | notes, Bible |
 | Coulées | champs de lave figée, cheminées chaudes | pilleurs d'obsidienne | — | le sol chaud brouille le thermique | Bible |
 | Grottes et tunnels de lave | tunnels aménagés pour touristes, tunnels sauvages | guides et touristes (civils), chauves-souris | réseau souterrain | **repaire** ; passage sous l'île | Bible |
-| Observatoire sismique | coupole, salle des instruments | volcanologues (civils), gardes | coupole | prévoir l'éruption de la session | Bible |
+
+L'observatoire sismique a sa propre zone, sur le flanc sud-est : section 3.4.
 
 ### 3.2 Sulfur Springs et la géothermie
 
@@ -417,6 +418,14 @@ Note d'origine : « Old farwest town ».
 | Port scandinave | maisons de bois peintes sur pilotis, séchoirs à poisson, ponton | pêcheurs (civils) | toits pentus, pilotis | sous les pontons : passage sans témoin | notes |
 | Prison du port | ancienne prison de pierre face à la mer, cour, coursives | gardiens armés, détenus (interdits) | remparts, tour | cible retenue ; l'évasion lâche des prisonniers dans le port | notes (« prison ») |
 | Intérieur de la prison | cellules, réfectoire, parloir, mitard | — | galeries d'étage | combat en coursives | notes (« prison interior ») |
+
+### 3.4 L’observatoire du volcan
+
+Zone ajoutée le 28 novembre : sur le flanc sud-est du cône, à 1 180 m, à 600 m du sommet, sur la piste qui monte de Sulfur Springs. Le sommet (3.1) reste libre.
+
+| Sous-zone | Contenu | Qui y est | Hauteurs et dessous | Jeu | Origine |
+| --- | --- | --- | --- | --- | --- |
+| Observatoire sismique | coupole de 9 m, annexe des instruments, mât sismique de 15 m, plate-forme de pierre | volcanologues (civils) | coupole, mât | prévoir l'éruption de la session | Bible |
 
 ---
 

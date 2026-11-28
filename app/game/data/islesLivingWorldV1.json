@@ -397,7 +397,7 @@
  "coherence": ["pas de métro en service hors de Calder, de ses Jumelles et du terminus d’Eastbank ; le métro noyé d’Ashgrove est une ruine sans rame", "pas de voie ferrée sur les îles sans ville ni industrie (Frost Isle, Highland Isle, Tallgrass, Verdant, Halcyon Cay, The Shallows, Saltmarsh, Ember)", "pas de voie rapide hors de Calder, d’Eastbank et de Steelwater", "avions de ligne seulement entre de vraies pistes ; avions de brousse sur les pistes en terre", "pas de palmier au nord, pas de pin dans la jungle, pas de cactus hors de Redmesa", "un apex par île sauvage, celui du canon : ours polaire, ours brun, puma, jaguar, lion, alligator, crocodile marin ; aucun grand prédateur en liberté dans les villes", "neige seulement au-dessus de la limite des neiges, sauf sur Frost Isle", "les transports de mer et d’air s’arrêtent pendant une tempête tropicale", "pas de police sur les îles sans ville : personne ne répond à une alerte sur Frost Isle, Highland Isle, Ember, Tallgrass, Saltmarsh, Verdant, Halcyon Cay ou The Shallows, sauf ceux qui sont déjà sur place"],
  "people": {
   "source": "MODE_THE_ISLES_20261121.md, sections 5 (code d’honneur), 9 et 11 ; ISLES_ARCHIPEL_ZONES_20261128.md, colonnes « Qui y est »",
-  "code": {"faultHonor": -100, "faultAlert": 2, "note": "tuer une personne non armée est une faute grave : honneur − 100 et alerte ; une personne qui se rend ou fuit sans arme reste interdite"},
+  "code": {"faultHonor": -100, "faultAlert": 2, "provokedStruckHonor": 0, "dogHonor": 0, "note": "un chien n’est ni une proie digne ni un interdit : l’abattre ne coûte rien et ne rapporte rien (`dogHonor`), comme dans la chasse libre de Verdant ; tuer une personne non armée est une faute grave : honneur − 100 et alerte ; une personne qui se rend ou fuit sans arme reste interdite ; une personne qui garde une arme sans s’en servir (`provoked`) est interdite tant qu’elle ne menace pas, proie dès qu’elle épaule ; frappée la première par le chasseur, elle épaule mais ne rapporte rien (`provokedStruckHonor`)"},
   "types": {
    "citadin": {"label": "citadin", "armed": false, "health": 60, "speed": 3.4},
    "touriste": {"label": "touriste", "armed": false, "health": 60, "speed": 3.4},
@@ -405,7 +405,12 @@
    "ouvrier": {"label": "ouvrier", "armed": false, "health": 60, "speed": 3.4},
    "docker": {"label": "docker", "armed": false, "health": 60, "speed": 3.4},
    "pecheur": {"label": "pêcheur", "armed": false, "health": 60, "speed": 3.4},
-   "fermier": {"label": "fermier", "armed": false, "health": 60, "speed": 3.4},
+   "fermier": {"label": "fermier", "armed": false, "provoked": true, "health": 70, "damage": 12, "range": 26, "fireSeconds": 1.6, "accuracy": 0.4, "speed": 3.4, "honor": 10, "model": "braconnier"},
+   "berger": {"label": "berger", "armed": false, "provoked": true, "health": 70, "damage": 12, "range": 28, "fireSeconds": 1.7, "accuracy": 0.45, "speed": 3.5, "honor": 10, "model": "braconnier"},
+   "bucheron": {"label": "bûcheron", "armed": false, "provoked": true, "health": 90, "damage": 18, "range": 2.5, "fireSeconds": 1.5, "accuracy": 0.7, "speed": 3.5, "honor": 10, "melee": true},
+   "detenu": {"label": "détenu", "armed": false, "health": 60, "speed": 3.2},
+   "conducteur": {"label": "conducteur", "armed": false, "health": 60, "speed": 3.4},
+   "marin": {"label": "marin", "armed": false, "health": 60, "speed": 3.4},
    "villageois": {"label": "villageois", "armed": false, "health": 60, "speed": 3.4},
    "chercheur": {"label": "chercheur", "armed": false, "health": 60, "speed": 3.4},
    "lyceen": {"label": "lycéen", "armed": false, "health": 60, "speed": 3.8},
@@ -430,7 +435,11 @@
    "contrebandier": {"label": "contrebandier", "armed": true, "health": 90, "damage": 10, "range": 20, "fireSeconds": 1.3, "accuracy": 0.4, "speed": 3.4, "honor": 15},
    "charognard": {"label": "charognard de la quarantaine", "armed": true, "health": 80, "damage": 9, "range": 18, "fireSeconds": 1.4, "accuracy": 0.35, "speed": 3.4, "honor": 10},
    "gardien-prison": {"label": "gardien de prison", "armed": true, "health": 110, "damage": 11, "range": 24, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.5, "honor": 15, "calls": "armee"},
-   "douanier": {"label": "douanier", "armed": true, "health": 100, "damage": 10, "range": 22, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.5, "honor": 15, "calls": "police"}
+   "douanier": {"label": "douanier", "armed": true, "health": 100, "damage": 10, "range": 22, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.5, "honor": 15, "calls": "police"},
+   "biker": {"label": "biker", "armed": true, "health": 110, "damage": 11, "range": 20, "fireSeconds": 1.1, "accuracy": 0.4, "speed": 3.5, "honor": 15},
+   "milice": {"label": "milicien de la mine", "armed": true, "health": 110, "damage": 12, "range": 26, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.6, "honor": 15},
+   "chien": {"label": "chien", "armed": false, "dog": true, "scent": 14, "health": 50, "damage": 8, "range": 1.8, "fireSeconds": 1.2, "accuracy": 0.6, "speed": 6.5, "model": "chien", "follows": ["berger", "fermier", "policier", "militaire", "argos", "garde-forestier", "chasseur"], "followRadius": 60, "followMeters": 4},
+   "mutin": {"label": "détenu mutin", "armed": true, "health": 80, "damage": 9, "range": 16, "fireSeconds": 1.5, "accuracy": 0.3, "speed": 3.4, "honor": 10}
   },
   "perception": {"dayRange": 24, "nightRange": 12, "cloakedStill": 5, "cloakedMoving": 9, "coneDot": 0.3, "reportSeconds": 3, "hearPlasma": 40, "thermalCloaked": 14, "civilianPanicRange": 14},
   "alert": {
@@ -440,7 +449,7 @@
    "responders": {
     "police": {
      "1": {"policier": 2},
-     "2": {"policier": 4},
+     "2": {"policier": 4, "chien": 2},
      "3": {"swat": 4},
      "4": {"militaire": 5},
      "5": {"argos": 4}
@@ -448,7 +457,7 @@
     "armee": {
      "1": {"militaire": 3},
      "2": {"militaire": 5},
-     "3": {"argos": 2, "militaire": 2},
+     "3": {"argos": 2, "militaire": 2, "chien": 2},
      "4": {"militaire": 6},
      "5": {"argos": 5}
     },
@@ -582,7 +591,7 @@
     "perCell": 0.5
    },
    "prison": {
-    "day": {"gardien-prison": 4},
+    "day": {"gardien-prison": 4, "detenu": 3},
     "night": {"gardien-prison": 4},
     "perCell": 0.4
    },
@@ -617,8 +626,8 @@
     "perCell": 0.5
    },
    "mine": {
-    "day": {"ouvrier": 4, "vigile": 1},
-    "night": {"vigile": 1},
+    "day": {"ouvrier": 4, "milice": 2},
+    "night": {"milice": 2},
     "perCell": 0.5
    },
    "military-base": {
@@ -637,12 +646,12 @@
     "perCell": 0.4
    },
    "farm": {
-    "day": {"fermier": 3},
-    "night": {"fermier": 1},
+    "day": {"fermier": 3, "chien": 1},
+    "night": {"fermier": 1, "chien": 1},
     "perCell": 0.4
    },
    "sawmill": {
-    "day": {"ouvrier": 3},
+    "day": {"bucheron": 3, "ouvrier": 1},
     "night": {},
     "perCell": 0.5
    },
@@ -667,8 +676,8 @@
     "perCell": 0.3
    },
    "croft": {
-    "day": {"fermier": 1},
-    "night": {"fermier": 1},
+    "day": {"berger": 1, "chien": 1},
+    "night": {"berger": 1},
     "perCell": 0.3
    },
    "manor": {
@@ -707,8 +716,8 @@
     "perCell": 0.3
    },
    "ranch": {
-    "day": {"fermier": 2, "touriste": 1},
-    "night": {"fermier": 1},
+    "day": {"fermier": 2, "touriste": 1, "chien": 1},
+    "night": {"fermier": 1, "chien": 1},
     "perCell": 0.5
    },
    "wreck": {
@@ -837,14 +846,18 @@
    },
    "redmesa": {
     "responder": "police",
-    "factions": ["policier", "militaire", "argos"],
+    "factions": ["policier", "militaire", "argos", "biker", "milice"],
     "zones": {
      "1S.2": {
-      "day": {"routier": 2}
+      "day": {"routier": 2},
+      "night": {"biker": 2}
+     },
+     "1S.3": {
+      "night": {"biker": 3}
      },
      "1S.4": {
-      "day": {"ouvrier": 3, "vigile": 1},
-      "night": {"vigile": 1}
+      "day": {"ouvrier": 3, "milice": 1},
+      "night": {"milice": 1}
      },
      "1S.5": {
       "day": {"militaire": 4, "argos": 1},
@@ -895,7 +908,7 @@
     "factions": ["contrebandier"],
     "zones": {
      "7.1": {
-      "day": {"fermier": 1}
+      "day": {"berger": 1}
      },
      "7.2": {
       "night": {"contrebandier": 2}
@@ -1024,8 +1037,12 @@
    },
    "blackrock": {
     "responder": "armee",
-    "factions": ["gardien-prison"],
-    "zones": {}
+    "factions": ["gardien-prison", "mutin"],
+    "zones": {
+     "B.1": {
+      "day": {"detenu": 2, "mutin": 1}
+     }
+    }
    },
    "ironhook": {
     "responder": "armee",
@@ -1078,6 +1095,43 @@
    "note": "entrer dans ces zones met l’alerte au moins à ce niveau, même sans témoin (mode, section 12 : Ironhook à 3)",
    "radiusMeters": 180,
    "zones": {"1N.2": 3, "1S.5": 2, "I.1": 3, "I.2": 3, "I.3": 3, "I.4": 3, "B.1": 2}
+  },
+  "crews": {
+   "note": "gens à bord des transports : un conducteur et des passagers par véhicule proche du chasseur, tirés du numéro du véhicule et de la moitié du jour (islesPeopleV1.ts). Les nombres sont des plafonds par type ; un véhicule `open` (benne, pont, plate-forme) laisse voir son toit, un véhicule fermé non",
+   "radiusMeters": 150,
+   "maxAboard": 24,
+   "reactions": {"note": "un conducteur qui a peur fait filer son véhicule plus vite que l’horaire ; un conducteur qui se bat ou qui est tué l’arrête ; sans cause, le véhicule rattrape peu à peu son horaire (islesTransportV1.ts, islesVehicleDelaysStepV1)", "fleeFactor": 1, "recoverFactor": 0.25, "maxSeconds": 900},
+   "kinds": {
+    "metro": {"driver": "conducteur", "day": {"citadin": 5, "employe": 3, "lyceen": 1}, "night": {"citadin": 2, "sans-abri": 1}},
+    "train": {"driver": "conducteur", "day": {"citadin": 4, "touriste": 2, "employe": 2}, "night": {"citadin": 2}},
+    "train-fret": {"driver": "conducteur"},
+    "bus": {"driver": "conducteur", "day": {"citadin": 4, "lyceen": 2}, "night": {"citadin": 1, "sans-abri": 1}},
+    "camion": {"driver": "routier"},
+    "pickup": {"driver": "routier", "open": true},
+    "ferry": {"driver": "marin", "open": true, "day": {"touriste": 4, "citadin": 3, "pecheur": 1}, "night": {"citadin": 1}},
+    "bateau": {"driver": "marin", "open": true, "day": {"touriste": 2}},
+    "cargo": {"driver": "marin", "open": true, "day": {"marin": 2}, "night": {"marin": 1}},
+    "barge": {"driver": "pecheur", "open": true, "day": {"touriste": 2}},
+    "avion": {"driver": "pilote", "day": {"touriste": 5, "employe": 3}, "night": {"employe": 2}},
+    "avion-brousse": {"driver": "pilote", "day": {"touriste": 1}},
+    "helicoptere": {"driver": "pilote"},
+    "telepherique": {"driver": null, "day": {"touriste": 4, "randonneur": 2}},
+    "motoneige": {"driver": "chercheur", "open": true}
+   },
+   "lines": {
+    "T4": {"day": {"milice": 1}, "night": {"milice": 1}},
+    "C2": {"driver": "contrebandier", "day": {"contrebandier": 1}, "night": {"contrebandier": 1}},
+    "P1": {"driver": "braconnier", "day": {"braconnier": 2}, "night": {"braconnier": 2}},
+    "P2": {"driver": "chasseur", "day": {"touriste": 3}},
+    "P3": {"driver": "militaire", "day": {"militaire": 2}, "night": {"militaire": 2}},
+    "B6": {"day": {"routier": 1, "touriste": 2}, "night": {"routier": 1}},
+    "S1": {"driver": "garde-prive", "day": {"touriste": 2, "garde-prive": 1}, "night": {"garde-prive": 1}},
+    "S2": {"driver": "contrebandier", "day": {"contrebandier": 2}, "night": {"contrebandier": 3}},
+    "S3": {"driver": "pecheur", "day": {"pecheur": 2}, "night": {"pecheur": 1}},
+    "S4": {"night": {"contrebandier": 2}},
+    "H1": {"day": {"ouvrier": 3}, "night": {"ouvrier": 1}},
+    "H2": {"day": {"argos": 2}, "night": {"argos": 2}}
+   }
   }
  },
  "props": {
@@ -1127,5 +1181,7 @@
    "ironhook": {"zone": ["container", "barrel", "car"], "road": ["car", "container"]}
   }
  },
- "seaRoutes": {"note":"quais et trajets par la mer des lignes de bateaux, de ferries et du porte-conteneurs, en mètres ; calculés sur le monde par scripts/build-isles-sea-routes-v1.mjs","lines":{"F1":[[21452,17062],[21968,17137],[23968,17237],[24068,17337],[25118,17637],[26718,18037],[26818,18037],[27068,17987],[28318,17637],[28718,17637],[28968,17537],[29268,17537],[29568,17387],[32118,14787],[32768,14637],[33568,14037],[33768,13937],[34018,13537],[34368,11237],[34218,10237],[34218,9237],[34168,9187],[33068,8937],[30368,8437],[20668,4237],[20668,4137],[20618,4087],[20568,4087],[20568,3937]],"F2":[[36522,29820],[37422,30317],[38022,30417],[38322,30317],[38672,30217],[40072,29267],[40272,29067],[41172,27267],[44772,17467],[44722,14767],[42622,8417],[42072,6917],[42022,6667],[40756,6117],[40018,5837],[21118,4237],[20668,4237],[20668,4137],[20618,4087],[20568,4087],[20568,3937]],"F3":[[22971,32926],[25321,32114],[26121,31714],[26671,31564],[27371,31514],[27971,31764],[28221,31914],[28271,31914],[28371,31964],[28421,31964],[28453,32014]],"F4":[[20440,18580],[21090,18530],[24390,18330],[24890,17880],[25090,17680],[26940,18080],[27790,18080],[28190,17930],[28540,18030],[28740,18230],[29040,18930],[29040,19430],[29090,19480],[29090,19680],[29040,19730],[28790,22130],[28528,22741]],"S1":[[22792,39175],[22842,39175],[23142,39475],[23792,39525],[24292,39925],[24792,40125],[25142,40175],[25292,40325],[25742,40625],[26442,40875],[30992,41175],[31142,41275],[31942,41525],[32192,41375],[32395,41366]],"S2":[[28091,46254],[28041,46266],[27941,46066],[28191,45716],[28541,45266],[28541,44666],[27691,43816],[27291,43316],[27741,41966],[28041,41666],[28791,41466],[29691,41466],[29891,41666],[30691,41516],[30891,41416],[31291,41366],[31541,41366],[31691,41466],[31991,41516],[32191,41366],[32395,41366],[33545,42066],[34545,42766],[34695,42766],[37645,45566],[39285,46331]],"S3":[[20568,3937],[20568,4087],[20618,4087],[20668,4187],[20668,4237],[39818,5687],[40756,6117],[40018,5837],[21118,4237],[20668,4237],[20668,4137],[20618,4087],[20568,4087],[20568,3937]],"S4":[[22516,32772],[22483,32822],[22383,32872],[22233,32922],[22183,33122],[22433,33372],[22383,33622],[22283,33822],[22283,34222],[22433,34372],[22383,34722],[22233,35072],[21933,35372],[21883,35472],[21583,35672],[21383,35572],[21083,35122],[20883,35372],[20633,35522],[20533,35472],[20333,35472],[20233,35622],[19833,35672],[19683,35672],[19633,35622],[19683,35623],[19633,35625],[19733,35675],[19933,35675],[20083,35625],[20183,35675],[20333,35475],[20533,35425],[20633,35525],[20983,35275],[21083,35125],[21333,35475],[21533,35675],[21833,35525],[22033,35225],[22183,35125],[22283,35025],[22433,34425],[22283,34125],[22283,33725],[22433,33575],[22383,33325],[22183,33075],[22283,32875],[22833,32875],[22933,32775],[22983,32825],[23033,33225],[23133,33775],[23133,34275],[22733,35525],[22583,35725],[22283,35875],[22233,35875],[22283,35725],[22433,35675],[22533,35575],[22530,35525]],"S5":[[39186,44230],[39586,44570],[40336,45320],[41836,46720],[41886,46870],[42136,47020],[42836,47070],[43036,46920],[46986,40370],[46970,40320]]}}
+ "airCorridors": {"note": "les avions et les hélicoptères gardent `clearance` mètres au-dessus du sol (bâtiments compris) à leur altitude de croisière, sauf à moins de `stopMeters` d’un arrêt, où ils montent ou descendent ; couloirs calculés par scripts/build-isles-air-routes-v1.mjs sur une grille de `grid` mètres, fenêtre élargie par `margins`", "clearance": 150, "stopMeters": 2500, "grid": 200, "sampleMeters": 40, "margins": [5000, 20000, 60000]},
+ "airRoutes": {"note":"couloirs des avions et des hélicoptères, en mètres : ils gardent airCorridors.clearance mètres au-dessus du sol à leur altitude de croisière ; calculés sur le monde par scripts/build-isles-air-routes-v1.mjs ; `stops` : les arrêts de chaque ligne","lines":{"A1":[[33220,30836],[36864,43232],[37948,36852],[9600,17600],[12176,21668],[4812,37612]],"A2":[[17416,37500],[29696,43084],[23964,1672],[37948,36852]],"H1":[[41076,41284],[46920,40320],[46880,43480],[45360,46640]],"H2":[[43280,16760],[35204,21956],[26048,25356],[22848,26156],[3848,23544],[15448,23160],[18848,19760],[21048,19360],[31248,19560],[32048,20360],[36848,19760],[38848,18560]]},"stops":{"A1":[[33220,30836],[36864,43232],[37948,36852],[9600,17600],[12176,21668],[4812,37612]],"A2":[[17416,37500],[29696,43084],[23964,1672],[37948,36852]],"H1":[[41076,41284],[46920,40320],[46880,43480],[45360,46640]],"H2":[[43280,16760],[35204,21956],[3848,23544]]}},
+ "seaRoutes": {"note":"quais et trajets par la mer des lignes de bateaux, de ferries et du porte-conteneurs, en mètres ; calculés sur le monde par scripts/build-isles-sea-routes-v1.mjs","lines":{"F1":[[21452,17062],[21968,17137],[23968,17237],[24068,17337],[25118,17637],[26718,18037],[26818,18037],[27068,17987],[28318,17637],[28718,17637],[28968,17537],[29268,17537],[29568,17387],[32118,14787],[32768,14637],[33568,14037],[33768,13937],[34018,13537],[34368,11237],[34218,10237],[34218,9237],[34168,9187],[33068,8937],[30368,8437],[20668,4237],[20668,4137],[20618,4087],[20568,4087],[20568,3937]],"F2":[[36522,29820],[37422,30317],[38022,30417],[38322,30317],[38672,30217],[40072,29267],[40272,29067],[41172,27267],[44772,17467],[44722,14767],[42622,8417],[42072,6917],[42022,6667],[40756,6117],[40018,5837],[21118,4237],[20668,4237],[20668,4137],[20618,4087],[20568,4087],[20568,3937]],"F3":[[22971,32926],[25321,32114],[26121,31714],[26671,31564],[27371,31514],[27971,31764],[28221,31914],[28271,31914],[28371,31964],[28421,31964],[28453,32014]],"F4":[[20440,18580],[21090,18530],[24390,18330],[24890,17880],[25090,17680],[26940,18080],[27790,18080],[28190,17930],[28540,18030],[28740,18230],[29040,18930],[29040,19430],[29090,19480],[29090,19680],[29040,19730],[28790,22130],[28528,22741]],"S1":[[22792,39175],[22842,39175],[23142,39475],[23792,39525],[24292,39925],[24792,40125],[25142,40175],[25292,40325],[25742,40625],[26442,40875],[30992,41175],[31142,41275],[31942,41525],[32192,41375],[32395,41366]],"S2":[[28091,46254],[28041,46266],[27941,46066],[28191,45716],[28541,45266],[28541,44666],[27691,43816],[27291,43316],[27741,41966],[28041,41666],[28791,41466],[29691,41466],[29891,41666],[30691,41516],[30891,41416],[31291,41366],[31541,41366],[31691,41466],[31991,41516],[32191,41366],[32395,41366],[33545,42066],[34545,42766],[34695,42766],[37645,45566],[39285,46331]],"S3":[[20568,3937],[20568,4087],[20618,4087],[20668,4187],[20668,4237],[39818,5687],[40756,6117],[40018,5837],[21118,4237],[20668,4237],[20668,4137],[20618,4087],[20568,4087],[20568,3937]],"S4":[[22516,32772],[22483,32822],[22383,32872],[22233,32922],[22183,33122],[22433,33372],[22383,33622],[22283,33822],[22283,34222],[22433,34372],[22383,34722],[22233,35072],[21933,35372],[21883,35472],[21583,35672],[21383,35572],[21083,35122],[20883,35372],[20633,35522],[20533,35472],[20333,35472],[20233,35622],[19833,35672],[19683,35672],[19633,35622],[19683,35623],[19633,35625],[19733,35675],[19933,35675],[20083,35625],[20233,35625],[20333,35475],[20533,35425],[20633,35525],[20983,35275],[21083,35125],[21333,35475],[21533,35675],[21833,35525],[22033,35225],[22183,35125],[22283,35025],[22433,34425],[22283,34125],[22283,33725],[22433,33575],[22383,33325],[22183,33075],[22283,32875],[22833,32875],[22933,32775],[22983,32825],[23033,33225],[23133,33775],[23133,34275],[22733,35525],[22583,35725],[22283,35875],[22233,35875],[22283,35725],[22433,35675],[22533,35575],[22530,35525]],"S5":[[39186,44230],[39586,44570],[40336,45320],[41836,46720],[41886,46870],[42136,47020],[42836,47070],[43036,46920],[46986,40370],[46970,40320]]}}
 }

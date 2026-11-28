@@ -78,6 +78,8 @@ const SEA_LEVEL_STAMPS = new Set<string>(["city", "marina", "pier", "beach", "po
 const MAJOR_STAMPS = new Set<string>(["city", "mall", "port", "industrial", "airport", "refinery", "parking", "stadium"]);
 const LEGACY_PEAK = 100;
 const BUILT_KINDS = new Set<IslesTileKindV1>(["building", "pillar", "wall", "roof", "crate"]);
+/** Named places whose buildings stop the road that serves them (it ends at their door): a dome cannot be crossed. */
+const ROAD_ENDS_AT = new Set<string>(["observatory"]);
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
 type TreeKind = "tree" | "pine" | "palm" | "cactus" | "deadtree";
 
@@ -163,7 +165,9 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const known = roadKeys.get(key) ?? roadKeys.get(back);
     if (known) return known;
     const {halfWidth, surface} = typeOf(type), amp = straight ? 0 : Math.min(90, len * 0.08), pad = amp + halfWidth + ROAD_SHOULDER + 2;
-    const road: Road = {a, b, len, amp, half: halfWidth, surface: (surface === "rail" ? "rail" : surface === "mud" || surface === "ford" ? "mud" : "road"), ford: type === "ford", phase: roads.length * 7.31,
+    const road: Road = {a, b, len, amp, half: halfWidth, surface: (surface === "rail" ? "rail" : surface === "mud" || surface === "ford" ? "mud" : "road"), ford: type === "ford",
+      // The bend comes from the two ends alone: a zone added on one island does not move the roads of the others.
+      phase: (hash2(Math.round(a.x) + Math.round(b.x), Math.round(a.z) + Math.round(b.z), seed + 263) * 1000 + Math.abs(Math.round(a.x - b.x)) * 0.013) % 1000,
       minX: Math.min(a.x, b.x) - pad, minZ: Math.min(a.z, b.z) - pad, maxX: Math.max(a.x, b.x) + pad, maxZ: Math.max(a.z, b.z) + pad};
     roads.push(road); roadKeys.set(key, road);
     return road;
@@ -342,6 +346,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     return anchor.alt = height < 12 ? 0 : height;
   }
 
+  /** Kind of the named place `feature` found last. */
+  let featureKind = "";
   /** Named place of the plans (airport, stadium, marina…) at a tile, if any. */
   function feature(shape: Shape, x: number, z: number, onLand: boolean): IslesWorldTileV1 | null {
     for (const anchor of shape.anchors) {
@@ -350,7 +356,23 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       const dx = x - anchor.x, dz = z - anchor.z;
       if (Math.abs(dx) > anchor.r || Math.abs(dz) > anchor.r) continue;
       const built = islesFeatureTileV1(kind, dx * anchor.cos + dz * anchor.sin, -dx * anchor.sin + dz * anchor.cos, seed + Math.round(anchor.x), onLand);
-      if (built) return lift(built, onLand ? altitudeOf(anchor) : 0);
+      if (built) { featureKind = kind; return lift(built, onLand ? altitudeOf(anchor) : 0); }
+    }
+    return null;
+  }
+
+  /** Grayhaven's quarantine wall beyond its stamp: the same section (wire to the west, 6 m of concrete, towers, patrol
+   * road to the east) runs on along its line from shore to shore, on the natural ground at `base`. Roads cross it at a
+   * checkpoint: the caller keeps them. */
+  function wallBeyond(shape: Shape, x: number, z: number, base: number): IslesWorldTileV1 | null {
+    for (const anchor of shape.anchors) {
+      if (anchor.zone.stamp !== "quarantine-wall") continue;
+      const dx = x - anchor.x, dz = z - anchor.z, u = dx * anchor.cos + dz * anchor.sin, v = -dx * anchor.sin + dz * anchor.cos;
+      if (Math.abs(u) <= anchor.r || v < -10 || v > 5) continue;
+      // The section repeats every 60 tiles (a tower each time): it is read inside the stamp, away from the gate.
+      const section = Math.sign(u) * (300 + (((Math.round(Math.abs(u)) % 60) + 60) % 60));
+      const built = islesFeatureTileV1("quarantine-wall", section, v, seed + Math.round(anchor.x), true);
+      if (built) return lift(built, base);
     }
     return null;
   }
@@ -453,7 +475,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     last.edge = edge;
     // A named place keeps its ground, but a road or a track that serves it runs through its buildings: the station is inside.
     const named = feature(shape, tx, tz, true);
-    if (named && !(road && BUILT_KINDS.has(named.kind))) return named;
+    if (named && !(road && BUILT_KINDS.has(named.kind) && !ROAD_ENDS_AT.has(featureKind))) return named;
     // Roads and rails keep their way through the city: avenues cut the blocks, buses stay at street level.
     if (biome === "métropole" && !road) {
       const built = city(shape, tx, tz, dM);
@@ -543,6 +565,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     // Roads are graded: the ground is cut or filled down to them and joins the slope again over about 120 m.
     if (edge < ROAD_SHOULDER) relief = roadHeight + (relief - roadHeight) * smooth(edge, 1, ROAD_SHOULDER);
     if (road) return ground(roadSurface, roadHeight);
+    const wall = wallBeyond(shape, tx, tz, terrace(relief));
+    if (wall) return wall;
     const built = stamp(shape, tx, tz, land);
     if (built) return built;
     if (dM < 14 && relief < 3 && biome !== "lande") return ground(beach);

@@ -223,7 +223,7 @@ test('120 s around Midtown: at most 36 people, all of them on ground they can wa
   const view = F.islesPeopleViewV1(first.state);
   assert.equal(view.length, first.state.people.length);
   for (const item of view) {
-    assert.deepEqual(Object.keys(item).sort(), ['armed', 'dead', 'health01', 'id', 'label', 'model', 'seeing', 'state', 'type', 'x', 'y', 'yaw', 'z']);
+    assert.deepEqual(Object.keys(item).sort(), ['aboard', 'armed', 'dead', 'health01', 'id', 'label', 'model', 'seeing', 'state', 'type', 'x', 'y', 'yaw', 'z']);
     assert.equal(item.label, rules.types[item.type].label); assert.equal(item.model, rules.types[item.type].model ?? item.type);
     assert.equal(item.armed, rules.types[item.type].armed); assert.equal(item.health01, 1); assert.equal(typeof item.seeing, 'boolean');
     assert.ok(['idle', 'walk', 'flee', 'alert', 'combat', 'search'].includes(item.state), item.state);
@@ -411,7 +411,8 @@ test('the code: killing a civilian is a fault (honour − 100, alert + 2), killi
   // The reinforcements of both levels come with the next step.
   const answer = F.stepIslesPeopleV1(kill.state, rules, world, watch, NOON, CLEAR, STEP);
   assert.deepEqual(answer.events.filter(event => event.type === 'reinforcements').map(({service, level, count}) => [service, level, count]),
-    [['police', 1, rules.alert.responders.police['1'].policier], ['police', 2, rules.alert.responders.police['2'].policier]]);
+    // Every head of the table of the level comes: officers, and the dogs of level 2.
+    [1, 2].map(level => ['police', level, Object.values(rules.alert.responders.police[String(level)]).reduce((sum, n) => sum + n, 0)]));
   assert.ok(answer.state.people.length <= POP.maxActive);
 
   // An armed person: plain honour seen and shot, × 1.25 by the blade, × 1.2 unseen.

@@ -220,7 +220,7 @@ The Shallows n'a pas encore de climat dans les données. La fiche propose le cli
 | Pas de hasard de la machine | le temps dépend du climat de l'île, de l'heure et de la graine du monde. La même graine donne toujours le même temps à la même heure : deux joueurs voient la même pluie |
 | Altitude | au-dessus de 1 300 m, la pluie devient neige et l'orage devient blizzard. C'est le cas du haut du mont Hollow. L'Ember dépasse aussi 1 300 m, mais n'a pas de limite des neiges : point à trancher (section 11.2) |
 | Neige | seulement au-dessus de la limite des neiges, sauf sur Frost Isle où elle descend jusqu'à la mer |
-| Tempête tropicale | elle arrête le ferry, le bateau de pêche ou de plaisance, l'avion de ligne et l'hélicoptère. Ils restent à quai ou au sol jusqu'à la fin du bloc |
+| Tempête tropicale | elle arrête le ferry, le bateau de pêche ou de plaisance, l'avion de ligne et l'hélicoptère. Ils restent à quai ou au sol jusqu'à la fin du bloc. Un véhicule déjà en route finit son trajet jusqu'à l'arrêt suivant et y attend, sans jamais sauter ailleurs ; une fois le ciel dégagé, il rattrape son horaire en roulant un quart plus vite |
 
 ### 5.4 La note de météo de chaque île
 
@@ -583,9 +583,10 @@ Climat tropical d'altitude. Le volcan, visible de tout l'archipel. Un cône de 1
 
 | Zone | Routes | Bâtiments | Props | Transports et arrêts de ligne | Faune | Flore | Relief et verticalité |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 3.1 Le volcan | piste, sentier | observatoire du volcan | capteurs sismiques, panneaux de danger, blocs de lave, fumerolles | trafic libre : hélicoptère de l'observatoire, pick-up | chèvres sauvages, lézards des laves | buissons jusqu'à 500 m, arbres brûlés sur les coulées | l'Ember (1 480 m) : stratovolcan, cratère et lac de lave, coulées ; tunnels de lave dessous |
+| 3.1 Le volcan | piste, sentier | aucun : le sommet reste libre | capteurs sismiques, panneaux de danger, blocs de lave, fumerolles | trafic libre : hélicoptère de l'observatoire, pick-up | chèvres sauvages, lézards des laves | buissons jusqu'à 500 m, arbres brûlés sur les coulées | l'Ember (1 480 m) : stratovolcan, cratère et lac de lave, coulées ; tunnels de lave dessous |
 | 3.2 Sulfur Springs et la géothermie | route | bains de Sulfur Springs, centrale géothermique | conduites de vapeur, panneaux de danger, fumerolles | trafic libre : pick-up | lézards des laves | palmiers, buissons | pied du cône ; tours de vapeur et conduites à escalader |
 | 3.3 Le Vieux Port | route | entrepôts du Vieux Port, phare de basalte | barques, blocs de lave | F3 (terminus) ; trafic libre : bateaux | oiseaux de mer | palmiers | côte de basalte ; phare, toits des entrepôts |
+| 3.4 L’observatoire du volcan | piste | coupole de l'observatoire sismique, annexe, mât de 15 m | capteurs sismiques, panneaux de danger | trafic libre : hélicoptère de l'observatoire, pick-up | chèvres sauvages | buissons | flanc sud-est du cône à 1 180 m ; coupole et mât à escalader |
 
 ### 9.9 Île 6 — Eastbank
 
@@ -710,7 +711,7 @@ Les îlots n'ont pas encore d'entrée dans les données du monde vivant. Deux li
 | Temps par climat, blocs de 3 heures, altitude | oui, sections 5.2 et 5.3 | oui, `weatherRules` | **fait** : tirage par climat, blocs de 3 heures, transition de 20 minutes, neige en altitude, horloge jour et nuit |
 | Véhicules | oui, section 6.1 | oui, `transports` | **fait** : 71 véhicules circulent sur 33 lignes ; volumes simples, et modèles 3D pour douze d'entre eux |
 | Lignes et arrêts | oui, section 6.2 | oui, `lines` | **fait** (`islesTransportV1.ts`) : horaires sans état, arrêts, prochain passage affiché ; trains, métros, bus et camions suivent leur voie réelle ; ferries, bateaux et porte-conteneurs suivent une route par la mer de quai en quai, précalculée sur le monde (`scripts/build-isles-sea-routes-v1.mjs`, clé `seaRoutes`) ; avions et hélicoptères vont en ligne droite en gardant 60 m au-dessus du relief |
-| Monter sur un véhicule, descendre, être vu | oui, section 6.3 (proposé) | non | **fait en partie** : touche G pour monter sur le toit ou le pont et pour descendre ; le chasseur marche sur le véhicule en mouvement sans en tomber ; le camouflage s'use et se recharge à bord ; personne à bord ne réagit encore |
+| Monter sur un véhicule, descendre, être vu | oui, section 6.3 (proposé) | non | **fait en partie** : touche G pour monter sur le toit ou le pont et pour descendre ; le chasseur marche sur le véhicule en mouvement sans en tomber ; le camouflage s'use et se recharge à bord ; conducteurs et passagers à bord voient, paniquent, signalent ou tirent depuis leur siège, mais personne ne voit le toit d'un véhicule fermé (`people.crews`, [fiche des humains](ISLES_HUMAINS_20261128.md), section 5.5) |
 | Espèces | oui, section 7 | oui, `species` et `islands.*.fauna` | **fait** (`islesFaunaV1.ts`) : 53 espèces réparties par île et par habitat, activité selon l'heure, fuite, charge, traque, meute, embuscade ; lames et plasma, honneur par espèce ; trophées (`islesTrophyV1.ts`) : T maintenu 4 s près d'un animal ou d'un adversaire armé abattu, rapporté vivant à un repaire pour + 20 % d'honneur et gardé dans le profil des Îles, perdu sur place à la mort et repris au contact |
 | Flore et couvert | oui, section 8 | oui, `flora` et `islands.*.flora` | **fait en partie** : pins, feuillus, palmiers, cactus, arbres brûlés, roseaux, cultures, hautes herbes, géants de la canopée ; palétuviers, cyprès, oliviers et acacias n'ont pas encore de forme propre |
 | Bâtiments et props par île | oui, section 9 | oui, `islands.*.buildings` et `islands.*.props` | **fait** : chaque île a ses lieux nommés (voir ci-dessous) et ses props en volumes simples (`islesPropsV1.ts`, clé `props`) : voitures, lampadaires, barils, tentes, barques, bottes de foin, conteneurs, épaves, termitières… ; un prop ne bloque jamais le passage et n'est jamais posé sur une voie de transport |
@@ -725,7 +726,7 @@ Les îlots n'ont pas encore d'entrée dans les données du monde vivant. Deux li
 | Grayhaven | 1N.2 mur de quarantaine (nord-sud, barbelés côté ouest, une porte gardée) ; 1N.3 camp d'ARGOS autour du cratère |
 | Redmesa | 1S.2 motel, diner et station-service de la Route 9 ; 1S.4 mine à chevalement et fosse en gradins ; 1S.5 base militaire |
 | Hollowpine | 2.1 scierie ; 2.2 refuge et tour de guet ; 2.5 lycée ; 2.7 ferme, grange et silos |
-| Ember | 3.2 centrale géothermique et bains ; 3.3 port de pêche (quais au nord) ; le cratère de 3.1 reste libre |
+| Ember | 3.2 centrale géothermique et bains ; 3.3 port de pêche (quais au nord) ; 3.4 observatoire sismique sur le flanc sud-est ; le sommet de 3.1 reste libre |
 | Highland Isle | 7.1 cottage, bergerie et murets ; 7.3 église, clocher et cimetière |
 | Halcyon Cay | 8.1 manoir, piscine, héliport, jardins, portail vers l'embarcadère |
 | Verdant | 9.1 pyramide à degrés de l'autel ; 9.5 fouilles |
@@ -736,7 +737,9 @@ Les îlots n'ont pas encore d'entrée dans les données du monde vivant. Deux li
 | Tallgrass | 14.2 lodge ; 14.3 ranch et safari-camp |
 | Ironhook | I.1 base militaire (porte vers Calder) ; I.2 chantier naval ; I.3 laboratoire d'ARGOS ; I.4 piste |
 
-Limite : le mur de Grayhaven fait 1,7 km et ne coupe pas toute l'île.
+Le mur de Grayhaven coupe l'île d'une côte à l'autre (environ 8 km), du nord au sud. Hors de la zone 1N.2, il suit le relief : 6 m de béton, une tour tous les 120 m, les barbelés à l'ouest et la route de ronde à l'est. Chaque route et chaque piste qui le croise passe par un poste de contrôle ; la seule porte gardée reste celle de 1N.2.
+
+**Couloirs aériens.** Les avions et les hélicoptères ne volent plus en ligne droite : chaque ligne suit un couloir qui garde 150 m de sol sous son altitude de croisière, bâtiments compris, sauf à moins de 2,5 km d'un arrêt, où l'appareil monte ou descend. Le script `scripts/build-isles-air-routes-v1.mjs` calcule ces couloirs (clé `airRoutes`, règles `airCorridors`). L'hélicoptère d'ARGOS (H2), qui vole à 400 m, contourne ainsi deux crêtes entre Ironhook, Calder et Grayhaven.
 
 **Humains.** Civils, factions armées, police, alerte et code d'honneur sont dans l'archipel entier depuis la fiche [des humains](ISLES_HUMAINS_20261128.md), qui en donne le bilan.
 
