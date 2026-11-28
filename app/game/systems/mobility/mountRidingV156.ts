@@ -38,7 +38,7 @@
  * Tout chiffre non fixé par ces sources est marqué « proposé ».
  * Module pur : aucune écriture de sauvegarde, aucun accès navigateur.
  */
-import { emptyMobilityLevels, mobilityStats } from './catalogue.ts';
+import { emptyMobilityLevels, mobilityDefinition, mobilityRankIndex, mobilityStats } from './catalogue.ts';
 import {
   COURSE_MAX_TICKS, COURSE_STEP, MOBILITY_YARD, courseCollision, mobilityYardNpcs, validMobilityInput, type MobilityInput,
 } from './course.ts';
@@ -50,13 +50,17 @@ import {
 } from './mountsV153.ts';
 import type { SaveGame } from '../../types';
 import { MOUNT_EXPEDITION_IDS_V153 } from './mountExpeditionsV153.ts';
+import {
+  MOUNT_TOURNAMENT_BOND_V156, MOUNT_TOURNAMENT_CHARGE_GATE_V156, MOUNT_TOURNAMENT_MAX_SECONDS_V156,
+  WAR_KHA_RHA_ID_V156, WAR_KHA_RHA_PARENT_V156, mountTournamentScoreV156,
+} from './mountTournamentV156.ts';
 
 // ---------------------------------------------------------------------------
 // Constantes
 // ---------------------------------------------------------------------------
 
 /** L’aire admet les espèces dont le recrutement et les commandes sont jouables. */
-export const MOUNT_RIDE_MODELS_V156: readonly string[] = ['kha_rha', ...MOUNT_EXPEDITION_IDS_V153];
+export const MOUNT_RIDE_MODELS_V156: readonly string[] = [WAR_KHA_RHA_PARENT_V156, ...MOUNT_EXPEDITION_IDS_V153, WAR_KHA_RHA_ID_V156];
 /** V6 MOUNT-xx « Seuil monte » 50 (transposé au kha_rha : proposé). */
 export const MOUNT_RIDE_MIN_BOND_V156 = 50;
 /** Proposé : fatigue gagnée par seconde d'effort au pas ou au galop. */
@@ -82,6 +86,12 @@ export interface MountRideArenaV156 { id: string; label: string; hazards: readon
  * une aire qui déclarerait une zone (MOB-010).
  */
 export const MOUNT_RIDE_YARD_V156: MountRideArenaV156 = Object.freeze({ id: 'convoy-yard', label: 'Aire des convois', hazards: Object.freeze([]) as readonly MountRideHazardV156[] });
+export const MOUNT_RIDE_TOURNAMENT_V156: MountRideArenaV156 = Object.freeze({
+  ...MOUNT_RIDE_YARD_V156, id: 'war-beasts', label: 'Tournoi des Bêtes',
+});
+
+const mountRideArenaV156 = (arena?: 'war-beasts'): MountRideArenaV156 =>
+  arena === 'war-beasts' ? MOUNT_RIDE_TOURNAMENT_V156 : MOUNT_RIDE_YARD_V156;
 
 // ---------------------------------------------------------------------------
 // Course
@@ -122,8 +132,9 @@ export const mountRideHaltedV156 = (s: Pick<MountRideCourseV156, 'injury' | 'pan
   s.panicked || s.injury >= MOUNT_INJURY_REFUSAL_V153;
 
 /** Circuit monté réussi : trois balises dans l'ordre, retour au sas à l'arrêt, sans panique ni blessure au seuil. Pas de caisse (proposé). */
-export function mountRidePassedV156(s: MountRideCourseV156): boolean {
-  return s.checkpoint === 3 && s.tick >= 600 && !mountRideHaltedV156(s) && mountRideAtDepotV156(s);
+export function mountRidePassedV156(s: MountRideCourseV156, arena?: 'war-beasts'): boolean {
+  return s.checkpoint === 3 && s.tick >= 600 && !mountRideHaltedV156(s) && mountRideAtDepotV156(s) &&
+    (arena !== 'war-beasts' || mountTournamentScoreV156(s.tick, s.impacts));
 }
 
 /** Réaction de la monture à une zone de danger de l'aire (réactions V153 du profil). */
@@ -181,7 +192,9 @@ export function stepMountRideV156(previous: MountRideCourseV156, input: Mobility
   // « Fatigue réelle » : elle ne fait que monter pendant la course ; le repos relève des soins.
   if (Math.abs(s.speed) > 1) s.fatigue = bounded(s.fatigue + MOUNT_RIDE_FATIGUE_PER_SECOND_V156 * (sprint ? MOUNT_RIDE_SPRINT_FATIGUE_V156 : 1) * dt, 0, 100);
   const gate = MOBILITY_YARD.checkpoints[s.checkpoint];
-  if (gate && Math.hypot(s.x - gate.x, s.y - gate.y) < 55) s.checkpoint++;
+  const chargeGate = arena.id === 'war-beasts' && s.checkpoint === MOUNT_TOURNAMENT_CHARGE_GATE_V156;
+  if (gate && Math.hypot(s.x - gate.x, s.y - gate.y) < 55 &&
+      (!chargeGate || (sprint && s.speed >= stats.speed * .75))) s.checkpoint++;
   s.tick++;
   return s;
 }
@@ -191,13 +204,13 @@ export function stepMountRideV156(previous: MountRideCourseV156, input: Mobility
 // ---------------------------------------------------------------------------
 
 export interface MountRideV156 {
-  id: number; mountId: string;
+  id: number; mountId: string; arena?: 'war-beasts';
   /** BOND, fatigue et blessure du registre V153 au départ (inchangés pendant la sortie). */
   bond: number; startFatigue: number; startInjury: number;
   course: MountRideCourseV156;
 }
 export interface MountRideReportV156 {
-  rideId: number; mountId: string; result: 'passed' | 'returned' | 'recovered';
+  rideId: number; mountId: string; arena?: 'war-beasts'; result: 'passed' | 'returned' | 'recovered';
   distance: number; impacts: number; ticks: number; fatigue: number; injury: number;
   bondGain: number; sessionId: string | null;
 }
@@ -206,7 +219,7 @@ export interface MountRidesV156 {
   active: MountRideV156 | null; nextRideId: number; lastReport: MountRideReportV156 | null;
 }
 export type MountRideOrderV156 =
-  | { type: 'mount'; mountId: string }
+  | { type: 'mount'; mountId: string; arena?: 'war-beasts' }
   | { type: 'ride'; rideId: number; inputs: MobilityInput[] }
   | { type: 'return'; rideId: number }
   | { type: 'dismount'; rideId: number };
@@ -233,25 +246,33 @@ export const createMountRidesV156 = (ownerCreatedAt: string): MountRidesV156 =>
  */
 export function inspectMountRidesV156(raw: unknown, owner: string, mounts: MountsV153 | null | undefined): { status: 'absent' | 'valid' | 'future-version' | 'invalid-save'; state: MountRidesV156 | null } {
   const bad = { status: 'invalid-save' as const, state: null };
-  if (raw === undefined || raw === null) return { status: 'absent', state: null };
+  const champion = mounts?.mounts.find(m => m.id === WAR_KHA_RHA_ID_V156);
+  const tournamentProof = champion?.proof.kind === 'tournament' ? champion.proof : null;
+  if (raw === undefined || raw === null) return tournamentProof ? bad : { status: 'absent', state: null };
   if (!record(raw)) return bad;
   if (typeof raw.version === 'number' && raw.version > 1) return { status: 'future-version', state: null };
   if (raw.version !== 1 || raw.ownerCreatedAt !== owner || !Number.isFinite(Date.parse(owner)) ||
       !keys(raw, ['version', 'ownerCreatedAt', 'revision', 'active', 'nextRideId', 'lastReport']) ||
-      !integer(raw.revision) || !integer(raw.nextRideId, 1)) return bad;
+      !integer(raw.revision) || !integer(raw.nextRideId, 1) ||
+      (tournamentProof && tournamentProof.rideId >= raw.nextRideId)) return bad;
   const a = raw.active;
   if (a !== null) {
-    if (!record(a) || !keys(a, ['id', 'mountId', 'bond', 'startFatigue', 'startInjury', 'course']) || !integer(a.id, 1) ||
+    if (!record(a) ||
+        !keys(a, ['id', 'mountId', 'bond', 'startFatigue', 'startInjury', 'course', ...(Object.hasOwn(a, 'arena') ? ['arena'] : [])]) || !integer(a.id, 1) ||
         a.id >= (raw.nextRideId as number) || typeof a.mountId !== 'string' || !MOUNT_RIDE_MODELS_V156.includes(a.mountId) ||
         !integer(a.bond, MOUNT_RIDE_MIN_BOND_V156, MOUNT_BOND_MAX_V153) || !integer(a.startFatigue, 0, MOUNT_FATIGUE_REFUSAL_V153 - 1) ||
         !integer(a.startInjury, 0, MOUNT_INJURY_REFUSAL_V153 - 1) || !validMountRideCourseV156(a.course) ||
         a.course.fatigue < a.startFatigue || a.course.injury < a.startInjury) return bad;
+    if (Object.hasOwn(a, 'arena') && (a.arena !== 'war-beasts' || a.mountId !== WAR_KHA_RHA_PARENT_V156 ||
+        a.bond < MOUNT_TOURNAMENT_BOND_V156 || champion)) return bad;
     const m = mounts?.mounts.find(v => v.id === a.mountId);
     if (!mounts || mounts.session !== null || !m || m.bond !== a.bond || m.fatigue !== a.startFatigue || m.injury !== a.startInjury) return bad;
   }
   const r = raw.lastReport;
   if (r !== null) {
-    if (!record(r) || !keys(r, ['rideId', 'mountId', 'result', 'distance', 'impacts', 'ticks', 'fatigue', 'injury', 'bondGain', 'sessionId']) ||
+    if (!record(r) ||
+        !keys(r, ['rideId', 'mountId', 'result', 'distance', 'impacts', 'ticks', 'fatigue', 'injury', 'bondGain', 'sessionId',
+          ...(Object.hasOwn(r, 'arena') ? ['arena'] : [])]) ||
         !integer(r.rideId, 1) || r.rideId >= (raw.nextRideId as number) || typeof r.mountId !== 'string' ||
         !MOUNT_RIDE_MODELS_V156.includes(r.mountId) || !['passed', 'returned', 'recovered'].includes(String(r.result)) ||
         !finite(r.distance, 0, 300000) || !integer(r.impacts, 0, COURSE_MAX_TICKS) || !integer(r.ticks, 0, COURSE_MAX_TICKS) ||
@@ -259,6 +280,12 @@ export function inspectMountRidesV156(raw: unknown, owner: string, mounts: Mount
         (r.result === 'passed') !== (typeof r.sessionId === 'string') ||
         (r.sessionId !== null && (typeof r.sessionId !== 'string' || !SESSION_ID.test(r.sessionId))) ||
         (r.sessionId === null && r.bondGain !== 0)) return bad;
+    if (Object.hasOwn(r, 'arena')) {
+      if (r.arena !== 'war-beasts' || r.mountId !== WAR_KHA_RHA_PARENT_V156) return bad;
+      if (r.result === 'passed' && (!tournamentProof || tournamentProof.rideId !== r.rideId ||
+          tournamentProof.ticks !== r.ticks || tournamentProof.impacts !== r.impacts)) return bad;
+    }
+    if (tournamentProof?.rideId === r.rideId && (r.arena !== 'war-beasts' || r.result !== 'passed')) return bad;
     if (a !== null && record(a) && (a.id as number) <= (r.rideId as number)) return bad;
   }
   return { status: 'valid', state: structuredClone(raw) as unknown as MountRidesV156 };
@@ -273,6 +300,18 @@ export function mountRideRefusalV156(mounts: MountsV153, mountId: string): strin
   if (m.fatigue >= MOUNT_FATIGUE_REFUSAL_V153) return 'Épuisé, il refuse d’être monté : repos et soins nécessaires. Le lien ne remplace pas le repos.';
   if (m.bond < MOUNT_RIDE_MIN_BOND_V156) return `Lien insuffisant : BOND ${MOUNT_RIDE_MIN_BOND_V156} requis pour monter (actuel ${m.bond}).`;
   return null;
+}
+
+export function mountTournamentRefusalV156(mounts: MountsV153, rankId: SaveGame['profile']['rankId']): string | null {
+  if (mounts.mounts.some(m => m.id === WAR_KHA_RHA_ID_V156)) return 'Victoire déjà inscrite au registre.';
+  if (mobilityRankIndex(rankId) < mobilityRankIndex(mobilityDefinition(WAR_KHA_RHA_ID_V156)!.minimumRank)) {
+    return 'Le Tournoi des Bêtes s’ouvre au rang Elite.';
+  }
+  const parent = mounts.mounts.find(m => m.id === WAR_KHA_RHA_PARENT_V156);
+  if (!parent || parent.bond < MOUNT_TOURNAMENT_BOND_V156) {
+    return `Kha’Rha recruté et BOND ${MOUNT_TOURNAMENT_BOND_V156} requis (actuel ${parent?.bond ?? 0}).`;
+  }
+  return mountRideRefusalV156(mounts, parent.id);
 }
 
 type Campaign = Pick<SaveGame, 'createdAt' | 'profile' | 'prologue'> & {
@@ -299,18 +338,26 @@ export function actMountRideV156(campaign: Campaign, command: MountRideCommandV1
   if (command.type === 'mount') {
     if (rides.active) return refuse('Une chevauchée est déjà en cours.');
     if (mobility.state?.active) return refuse('Aire des convois occupée par un engin : remise-le d’abord.');
-    const refusal = mountRideRefusalV156(mounts, command.mountId);
+    if (command.arena !== undefined && (command.arena !== 'war-beasts' || command.mountId !== WAR_KHA_RHA_PARENT_V156)) {
+      return refuse('Le Tournoi des Bêtes exige le Kha’Rha du registre.');
+    }
+    const refusal = command.arena === 'war-beasts'
+      ? mountTournamentRefusalV156(mounts, campaign.profile.rankId)
+      : mountRideRefusalV156(mounts, command.mountId);
     if (refusal) return refuse(refusal);
     if (rides.nextRideId >= 1e9) return refuse('Limite du registre atteinte.');
     const m = mounts.mounts.find(v => v.id === command.mountId)!;
     rides.active = { id: rides.nextRideId++, mountId: m.id, bond: m.bond, startFatigue: m.fatigue, startInjury: m.injury,
-      course: createMountRideCourseV156(m.fatigue, m.injury) };
-    message = 'En selle au sas. Trois balises dans l’ordre, puis retour au sas à l’arrêt. La fatigue monte à chaque foulée.';
+      course: createMountRideCourseV156(m.fatigue, m.injury), ...(command.arena ? { arena: command.arena } : {}) };
+    message = command.arena === 'war-beasts'
+      ? `Tournoi ouvert. Charge à la deuxième balise et reviens au sas à l’arrêt en ${MOUNT_TOURNAMENT_MAX_SECONDS_V156} secondes de course.`
+      : 'En selle au sas. Trois balises dans l’ordre, puis retour au sas à l’arrêt. La fatigue monte à chaque foulée.';
   } else if (command.type === 'ride') {
     const active = rides.active;
     if (!active || active.id !== command.rideId || !Array.isArray(command.inputs) || command.inputs.length < 1 || command.inputs.length > 60 ||
         !command.inputs.every(validMobilityInput)) return refuse('Séquence de chevauchée invalide ou périmée.');
-    for (const input of command.inputs) active.course = stepMountRideV156(active.course, input, active.mountId, active.bond);
+    const arena = mountRideArenaV156(active.arena);
+    for (const input of command.inputs) active.course = stepMountRideV156(active.course, input, active.mountId, active.bond, arena);
     message = 'Chevauchée sauvegardée.';
   } else if (command.type === 'return' || command.type === 'dismount') {
     const active = rides.active;
@@ -321,7 +368,8 @@ export function actMountRideV156(campaign: Campaign, command: MountRideCommandV1
     // Valeurs entières du registre V153 : toute hausse entamée compte.
     m.fatigue = Math.min(100, Math.max(m.fatigue, Math.ceil(active.course.fatigue - 1e-9)));
     m.injury = Math.min(100, Math.max(m.injury, Math.ceil(active.course.injury - 1e-9)));
-    const passed = command.type === 'return' && mountRidePassedV156(active.course);
+    const passed = command.type === 'return' && mountRidePassedV156(active.course, active.arena);
+    const tournament = active.arena === 'war-beasts';
     let gain = 0, sessionId: string | null = null;
     if (passed) {
       // La sortie réussie compte comme UNE séance de lien : identifiant de séance V153 unique,
@@ -334,10 +382,21 @@ export function actMountRideV156(campaign: Campaign, command: MountRideCommandV1
       gain = Math.max(0, Math.min(MOUNT_RIDE_BOND_GAIN_V156, MOUNT_SESSION_GAIN_CAP_V153, MOUNT_BOND_MAX_V153 - m.bond));
       m.bond += gain; m.sessions++;
       mounts.lastSession = { id: sessionId, mountId: m.id, gain, outcome: 'closed' };
+      if (tournament) {
+        mounts.mounts.push({
+          id: WAR_KHA_RHA_ID_V156, recruitedRevision: mounts.revision + 1,
+          proof: {
+            kind: 'tournament', trialId: m.proof.trialId, eventIds: [...m.proof.eventIds], rideId: active.id,
+            ticks: active.course.tick, impacts: active.course.impacts,
+          },
+          bond: 0, fatigue: 0, injury: 0, sessions: 0,
+        });
+      }
     }
     mounts.revision++;
     rides.lastReport = { rideId: active.id, mountId: active.mountId, result: command.type === 'dismount' ? 'recovered' : passed ? 'passed' : 'returned',
-      distance: active.course.distance, impacts: active.course.impacts, ticks: active.course.tick, fatigue: m.fatigue, injury: m.injury, bondGain: gain, sessionId };
+      distance: active.course.distance, impacts: active.course.impacts, ticks: active.course.tick, fatigue: m.fatigue, injury: m.injury, bondGain: gain, sessionId,
+      ...(active.arena ? { arena: active.arena } : {}) };
     rides.active = null;
     if (inspectMountsV153(mounts, campaign.createdAt).status !== 'valid') return refuse('Résultat incompatible ; aucune modification appliquée.');
     message = passed
@@ -345,6 +404,9 @@ export function actMountRideV156(campaign: Campaign, command: MountRideCommandV1
       : command.type === 'dismount'
         ? `Pied à terre : ${mountProfileV153(m.id)!.name} est ramené en main au sas. Aucun BOND ; fatigue ${m.fatigue} et blessures ${m.injury} conservées.`
         : `Retour au sas sans circuit complet : aucun BOND. Fatigue ${m.fatigue}, blessures ${m.injury}.`;
+    if (tournament) message = passed
+      ? `Victoire au Tournoi des Bêtes. Le Kha’Rha de guerre rejoint le registre à BOND 0. ${message}`
+      : `Tournoi sans victoire. ${message}`;
   } else {
     return refuse('Ordre inconnu pour une chevauchée.');
   }
@@ -371,7 +433,7 @@ export class MountRideControllerV156 {
   step(input: MobilityInput): boolean {
     const active = this.confirmed.active;
     if (this.blocked || this.pending.length >= 30 || !active) return false;
-    this.predicted = stepMountRideV156(this.predicted, input, active.mountId, active.bond);
+    this.predicted = stepMountRideV156(this.predicted, input, active.mountId, active.bond, mountRideArenaV156(active.arena));
     this.pending.push({ ...input }); return true;
   }
   flush(write: MountRideWriterV156): boolean {
@@ -385,7 +447,8 @@ export class MountRideControllerV156 {
     this.message = result.message;
     const state = result.state;
     if (!result.accepted || !state?.active || state.ownerCreatedAt !== this.confirmed.ownerCreatedAt || state.revision !== this.confirmed.revision + 1 ||
-        state.active.id !== active.id || state.active.mountId !== active.mountId || JSON.stringify(state.active.course) !== JSON.stringify(this.predicted)) {
+        state.active.id !== active.id || state.active.mountId !== active.mountId || state.active.arena !== active.arena ||
+        JSON.stringify(state.active.course) !== JSON.stringify(this.predicted)) {
       this.blocked = true;
       if (result.accepted) this.message = 'Accusé de sauvegarde incohérent ; séquence conservée sans avance de simulation.';
       return false;

@@ -182,13 +182,16 @@ test('sauvegarde : aller-retour, ancienne sauvegarde intacte, version future ref
  assert.equal(mt.inspectMountsV153({version:3},OWNER).status,'future-version');
 });
 
-test('garage SSR : panneau monture, voie Kha’Rha marquée proposée, autres montures sans voie',()=>{
+test('garage SSR : recrutement ordinaire, tournoi verrouillé et monture sans voie',()=>{
  const k=qa.render('app/game/MobilityGarage.tsx',{save:seed(),onCommand:()=>{},onMountCommand:()=>({accepted:false,message:'',state:null}),onClose:()=>{}});
  assert(k.includes('Registre de mobilité'));
  const panel=qa.render('app/game/MobilityMountsV153.tsx',{save:seed(),mountId:'kha_rha',allowed:true,onCommand:()=>{},onMessage:()=>{}});
  assert(panel.includes('data-mount-recruitment="trust-exercises"'));assert(panel.includes('Premier lien'));assert(panel.includes('Proposé'));assert(panel.includes('Approcher un jeune adulte'));
- const other=qa.render('app/game/MobilityMountsV153.tsx',{save:seed(),mountId:'war_kha_rha',allowed:true,onCommand:()=>{},onMessage:()=>{}});
- assert(other.includes('data-mount-recruitment="unavailable"'));assert(!other.includes('Approcher un jeune adulte'));
+ const war=qa.render('app/game/MobilityMountsV153.tsx',{save:seed(),mountId:'war_kha_rha',allowed:true,onCommand:()=>{},onRideCommand:()=>{},onMessage:()=>{}});
+ assert(war.includes('data-mount-tournament'));assert(war.includes('data-mount-tournament-refusal'));
+ assert(war.includes('Tournoi des Bêtes'));assert(!war.includes('Approcher un jeune adulte'));
+ const other=qa.render('app/game/MobilityMountsV153.tsx',{save:seed(),mountId:'elder_great_beast',allowed:true,onCommand:()=>{},onMessage:()=>{}});
+ assert(other.includes('data-mount-recruitment="unavailable"'));
  const owned=qa.render('app/game/MobilityMountsV153.tsx',{save:withSession(),mountId:'kha_rha',allowed:true,onCommand:()=>{},onMessage:()=>{}});
  assert(owned.includes('data-mount-bond="0"'));assert(owned.includes('data-mount-session="S1"'));assert(owned.includes('BOND 25 requis'));
 });
