@@ -1,3 +1,5 @@
+import type { WorldBlueprint } from "./worldBlueprints";
+
 export const ACHERON_VACUUM_MISSION = "ruins-ancient-guardian";
 
 interface Point {
@@ -81,4 +83,40 @@ export function acheronReceivedSignal(input: VacuumSignalInput): AcheronSignal |
   if (energy >= 0.16 && energy > vibration) return { kind: "energy", strength: energy };
   if (vibration >= 0.16) return { kind: "vibration", strength: vibration };
   return null;
+}
+
+const GUARDIAN_ARENA_ROWS = [
+  { id: "rn-arena-bridge", label: "Pont d’obsidienne", climbable: "rn-chain-arena" },
+  { id: "rn-arena-tier", label: "Gradin du noyau", climbable: null },
+] as const;
+const GUARDIAN_ARENA_ROW_SECONDS = 6;
+const GUARDIAN_ARENA_WARNING_SECONDS = 2;
+export const GUARDIAN_ARENA_MAX_SECONDS = GUARDIAN_ARENA_ROWS.length * GUARDIAN_ARENA_ROW_SECONDS;
+
+export function guardianArenaView(seconds: number) {
+  const removed = Math.floor(seconds / GUARDIAN_ARENA_ROW_SECONDS);
+  const next = GUARDIAN_ARENA_ROWS[removed];
+  const remaining = (removed + 1) * GUARDIAN_ARENA_ROW_SECONDS - seconds;
+  return {
+    removed,
+    warning: next && remaining <= GUARDIAN_ARENA_WARNING_SECONDS ? { ...next, remaining } : null,
+  };
+}
+
+/** Only the two upper rows collapse. The floor and the arena dais support the exit. */
+export function applyGuardianArenaCollapse(world: WorldBlueprint, seconds: number): WorldBlueprint {
+  if (world.missionId !== ACHERON_VACUUM_MISSION) return world;
+  const removed = GUARDIAN_ARENA_ROWS.slice(0, guardianArenaView(seconds).removed);
+  if (!removed.some(row => world.platforms.some(platform => platform.id === row.id))) return world;
+  const platformPresent = (id: string) => !removed.some(row => row.id === id);
+  const waypointPresent = (id: string) => platformPresent(id) && !removed.some(row => row.climbable === id);
+  return {
+    ...world,
+    platforms: world.platforms.filter(platform => platformPresent(platform.id)),
+    climbables: world.climbables.filter(climbable => waypointPresent(climbable.id)),
+    routes: world.routes.map(route => ({
+      ...route,
+      waypointIds: route.waypointIds.filter(waypointPresent),
+    })),
+  };
 }
