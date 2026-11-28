@@ -1,0 +1,145 @@
+name: Préqualifier le candidat campagne et Isles
+on:
+  push:
+    branches: [codex/qa-reprise-isles-217-20261128]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    name: Manifeste officiel, production et parcours des Isles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE_COMMIT: 'ceed8f86d204276cc2d633b034c3c81a642de0fe'
+      SOURCE_TREE: '74839eaefdfed2e9325a4da2b6f1150168b98969'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Extraire la source exacte et l'inventaire précédent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'ceed8f86d204276cc2d633b034c3c81a642de0fe'
+          filter: blob:none
+          persist-credentials: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/qa/current-integration-20261103/runtime-inputs.json
+            /docs/v111-runtime-freeze.json
+      - name: Charger les entrées suivies du manifeste et les assets Isles
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          python3 - <<'PY' > "$RUNNER_TEMP/sparse-qa-isles-217"
+          import json
+          import subprocess
+          from pathlib import Path
+          inputs = [
+            "/package.json", "/package-lock.json", "/app/", "/lib/", "/tests/", "/scripts/",
+            "/types/", "/desktop/", "/db/", "/drizzle/", "/worker/", "/build/", "/.openai/",
+            "/next.config.ts", "/next-env.d.ts", "/drizzle.config.ts", "/tsconfig.json", "/proxy.ts",
+            "/vite.config.ts", "/postcss.config.mjs", "/eslint.config.mjs",
+            "/docs/qa/current-integration-20261103/runtime-inputs.json",
+            "/docs/v111-runtime-freeze.json", "/content/the-pit/les-masques-brises/",
+            "/public/game/isles/", "/public/audio/",
+          ]
+          previous = Path("docs/qa/current-integration-20261103/runtime-inputs.json")
+          native_paths = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--name-only", "HEAD", "public/game"]).decode().split("\0")
+          inputs += ["/" + e["path"] for e in json.loads(previous.read_text())["entries"]]
+          inputs += ["/" + p for p in native_paths if "/v112/" in p]
+          print("\n".join(sorted(set(inputs))))
+          PY
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/sparse-qa-isles-217"
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          test -z "$(git status --porcelain)"
+      - name: Installer Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Installer les dépendances épinglées
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Régénérer le manifeste officiel et contrôler les fichiers GLB
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/reprise-isles"
+          manifest=docs/qa/current-integration-20261103/runtime-inputs.json
+          node scripts/snapshot-runtime-v113.mjs --write "$manifest" | tee "$RUNNER_TEMP/reprise-isles/manifest-write.json"
+          node scripts/snapshot-runtime-v113.mjs --check "$manifest" | tee "$RUNNER_TEMP/reprise-isles/manifest-check.json"
+          git add -- "$manifest"
+          test "$(git diff --cached --name-only)" = "$manifest"
+          cp "$manifest" "$RUNNER_TEMP/reprise-isles/runtime-inputs.json"
+          printf 'source=%s\nsource_tree=%s\nqualified_tree=%s\n' "$SOURCE_COMMIT" "$SOURCE_TREE" "$(git write-tree)" > "$RUNNER_TEMP/reprise-isles/revisions.txt"
+          node --input-type=module <<'NODE' | tee "$RUNNER_TEMP/reprise-isles/models.json"
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {readFileSync} from 'node:fs';
+          const root = 'public/game/isles/models/';
+          const manifest = JSON.parse(readFileSync(root + 'manifest.json', 'utf8'));
+          for (const [file, row] of Object.entries(manifest.models)) {
+            const data = readFileSync(root + file);
+            assert.equal(data.length, row.bytes, file);
+            assert.equal(createHash('sha256').update(data).digest('hex'), row.sha256, file);
+          }
+          console.log(JSON.stringify({ verified: Object.keys(manifest.models).length }));
+          NODE
+          git -c user.name='Codex QA' -c user.email='codex-qa@users.noreply.github.com' commit -m 'Inventaire runtime du candidat combiné'
+      - name: Tests Isles et typage complet
+        shell: bash
+        run: |
+          node --test tests/isles-*.test.mjs | tee "$RUNNER_TEMP/reprise-isles/isles-tests.log"
+          npm run typecheck | tee "$RUNNER_TEMP/reprise-isles/typecheck.log"
+      - name: Build de production Next
+        shell: bash
+        run: npm run build:production 2>&1 | tee "$RUNNER_TEMP/reprise-isles/build.log"
+      - name: Installer Chromium
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Tester le monde des Isles sur le site construit
+        shell: bash
+        run: |
+          npm run start:production -- --hostname 127.0.0.1 --port 4188 > "$RUNNER_TEMP/reprise-isles/serve.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --output /dev/null http://127.0.0.1:4188/; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          node --input-type=module <<'NODE' | tee "$RUNNER_TEMP/reprise-isles/production-browser.log"
+          import assert from 'node:assert/strict';
+          import {join} from 'node:path';
+          import { chromium } from 'playwright-core';
+          const browser = await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+          try {
+            const page = await browser.newPage({viewport:{width:1280,height:720}});
+            page.setDefaultTimeout(60000);
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.goto('http://127.0.0.1:4188/', {waitUntil:'domcontentloaded'});
+            await page.locator('[data-menu-section=modes]').click();
+            await page.locator('[data-menu-action=the-isles]').click();
+            await page.locator('[data-isles-start=world]').click();
+            const place = page.locator('[data-isles-place]');
+            await place.waitFor();
+            assert.match(await place.innerText(), /Verdant/);
+            assert.match(await page.locator('[data-isles-position]').innerText(), /48 × 49 km/);
+            await page.keyboard.press('KeyM');
+            await page.locator('[data-isles-map=open]').waitFor();
+            await page.screenshot({path:join(process.env.RUNNER_TEMP,'reprise-isles','next-isles-map.png')});
+            assert.deepEqual(errors, []);
+            console.log('Verdant et carte de l’archipel ouverts depuis le build Next.');
+          } finally { await browser.close(); }
+          NODE
+      - name: Exécuter la recette complète de l’archipel
+        shell: bash
+        run: |
+          chromium="$(node -e 'process.stdout.write(require("playwright-core").chromium.executablePath())')"
+          node scripts/qa-isles-archipelago-browser-v1.mjs --chromium "$chromium" --output "$RUNNER_TEMP/reprise-isles/archipel" | tee "$RUNNER_TEMP/reprise-isles/archipel.log"
+      - name: Conserver le manifeste exact et les preuves
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-reprise-isles-217
+          path: ${{ runner.temp }}/reprise-isles/
+          if-no-files-found: warn
+          retention-days: 7
