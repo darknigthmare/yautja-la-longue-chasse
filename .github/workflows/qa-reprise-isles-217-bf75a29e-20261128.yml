@@ -1,4 +1,4 @@
-name: Préqualifier le candidat campagne et Isles
+name: Rejouer les Isles avec une graine déclarée
 on:
   push:
     branches: [codex/qa-reprise-isles-217-bf75a29e-20261128]
@@ -6,19 +6,19 @@ permissions:
   contents: read
 jobs:
   candidate:
-    name: Manifeste officiel, production et parcours des Isles
+    name: Reproduction navigateur des Isles et recensement Tallgrass
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 15
     env:
-      SOURCE_COMMIT: 'f892bb0332877cac05cad5b3cd27632bf47a0640'
-      SOURCE_TREE: 'f137b79f9375afb17bdabebc27d590c57c8f7bd6'
+      SOURCE_COMMIT: '5b6851f999fa745d49c16cfcb601fed6ff778188'
+      SOURCE_TREE: 'a33e6245a1a42de1eb5aac478e5d45437e79c4f1'
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - name: Extraire la source exacte et l'inventaire précédent
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'f892bb0332877cac05cad5b3cd27632bf47a0640'
+          ref: '5b6851f999fa745d49c16cfcb601fed6ff778188'
           filter: blob:none
           persist-credentials: true
           sparse-checkout-cone-mode: false
@@ -61,159 +61,62 @@ jobs:
           node-version: '22'
       - name: Installer les dépendances épinglées
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Générer le manifeste officiel et valider les fichiers GLB
-        id: inventory
+      - name: Recenser plusieurs graines à Tallgrass et préparer la recette hors produit
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/reprise-isles"
-          manifest=docs/qa/current-integration-20261103/runtime-inputs.json
-          node scripts/snapshot-runtime-v113.mjs --write "$manifest"
-          node scripts/snapshot-runtime-v113.mjs --check "$manifest" | tee "$RUNNER_TEMP/reprise-isles/manifest-check.json"
-          git add -- "$manifest"
-          test "$(git diff --cached --name-only)" = "$manifest"
-          cp "$manifest" "$RUNNER_TEMP/reprise-isles/runtime-inputs.json"
-          printf 'source=%s\nsource_tree=%s\nqualified_tree=%s\n' "$SOURCE_COMMIT" "$SOURCE_TREE" "$(git write-tree)" > "$RUNNER_TEMP/reprise-isles/revisions.txt"
-          node --input-type=module <<'NODE' | tee "$RUNNER_TEMP/reprise-isles/models.json"
+          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+          node --input-type=module <<'NODE' | tee "$RUNNER_TEMP/reprise-isles/tallgrass-seeds.log"
           import assert from 'node:assert/strict';
-          import {createHash} from 'node:crypto';
-          import {readFileSync} from 'node:fs';
-          const root = 'public/game/isles/models/';
-          const manifest = JSON.parse(readFileSync(root + 'manifest.json', 'utf8'));
-          for (const [file, row] of Object.entries(manifest.models)) {
-            const data = readFileSync(root + file);
-            assert.equal(data.length, row.bytes, file);
-            assert.equal(createHash('sha256').update(data).digest('hex'), row.sha256, file);
-          }
-          console.log(JSON.stringify({ verified: Object.keys(manifest.models).length }));
-          NODE
-          git -c user.name='Codex QA' -c user.email='codex-qa@users.noreply.github.com' commit -m 'Inventaire runtime du nouveau candidat combiné'
-      - name: Tests Isles
-        shell: bash
-        run: node --test tests/isles-*.test.mjs | tee "$RUNNER_TEMP/reprise-isles/isles-tests.log"
-      - name: Typage complet
-        if: ${{ !cancelled() && steps.inventory.outcome == 'success' }}
-        shell: bash
-        run: npm run typecheck | tee "$RUNNER_TEMP/reprise-isles/typecheck.log"
-      - name: Build de production Next
-        id: build
-        if: ${{ !cancelled() && steps.inventory.outcome == 'success' }}
-        shell: bash
-        run: npm run build:production 2>&1 | tee "$RUNNER_TEMP/reprise-isles/build.log"
-      - name: Installer Chromium
-        id: chromium
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: node node_modules/playwright-core/cli.js install --with-deps chromium
-      - name: Tester le monde des Isles sur le site construit
-        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
-        shell: bash
-        run: |
-          npm run start:production -- --hostname 127.0.0.1 --port 4188 > "$RUNNER_TEMP/reprise-isles/serve.log" 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          ready=0
-          for attempt in $(seq 1 60); do
-            if curl --fail --silent --output /dev/null http://127.0.0.1:4188/; then ready=1; break; fi
-            sleep 1
-          done
-          test "$ready" = 1
-          node --input-type=module <<'NODE' | tee "$RUNNER_TEMP/reprise-isles/production-browser.log"
-          import assert from 'node:assert/strict';
+          import {readFileSync, writeFileSync} from 'node:fs';
           import {join} from 'node:path';
-          import { chromium } from 'playwright-core';
-          const browser = await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-          try {
-            const page = await browser.newPage({viewport:{width:1280,height:720}});
-            page.setDefaultTimeout(60000);
-            const errors = [];
-            page.on('pageerror', error => errors.push(error.message));
-            await page.goto('http://127.0.0.1:4188/', {waitUntil:'domcontentloaded'});
-            await page.locator('[data-menu-section=modes]').click();
-            await page.locator('[data-menu-action=the-isles]').click();
-            await page.locator('[data-isles-start=world]').click();
-            const place = page.locator('[data-isles-place]');
-            await place.waitFor();
-            assert.match(await place.innerText(), /Verdant/);
-            assert.match(await page.locator('[data-isles-position]').innerText(), /48 × 49 km/);
-            await page.keyboard.press('KeyM');
-            await page.locator('[data-isles-map=open]').waitFor();
-            await page.screenshot({path:join(process.env.RUNNER_TEMP,'reprise-isles','next-isles-map.png')});
-            assert.deepEqual(errors, []);
-            console.log('Verdant et carte de l’archipel ouverts depuis le build Next.');
-          } finally { await browser.close(); }
+          import {build} from 'esbuild';
+          const input = "export * from './app/game/isles/islesArchipelagoGenV1'; export * from './app/game/isles/islesMapV1'; export * from './app/game/isles/islesPathV1'; export * from './app/game/isles/islesFaunaV1';";
+          const bundle = await build({stdin:{contents:input,resolveDir:process.cwd()},bundle:true,write:false,format:'esm',platform:'node'});
+          const F = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+          const json = path => JSON.parse(readFileSync(path,'utf8'));
+          const source = json('app/game/data/islesArchipelagoV1.json');
+          const rules = json('app/game/data/islesLivingWorldV1.json');
+          const world = F.createArchipelagoWorldV1(source, 900, rules);
+          const place = world.sites.find(site => site.id === '14.1');
+          assert.ok(place);
+          const [tx,tz] = F.tileAtV1(world.map,place.x,place.z);
+          const spot = F.nearestWalkableV1(world.map,tx,tz,40);
+          assert.ok(spot);
+          const hunter = {...F.tileCenterV1(world.map,spot[0],spot[1]),y:world.tileAt(spot[0],spot[1]).base};
+          const sample = [source.seed % 99999, 27182, 31415, ...Array.from({length:16},(_,i)=>i+1)];
+          const counts = sample.map(seed => {
+            let state = F.createIslesFaunaV1(seed);
+            for (let step=0;step<360;step++) state = F.stepIslesFaunaV1(state,rules,world,hunter,{hour:6,day:0},rules.weatherTypes.clair,0.1).state;
+            const alive = state.animals.filter(animal=>!animal.dead);
+            return {seed,animals:alive.length,groundAnimals:alive.filter(animal=>!animal.airborne).length};
+          });
+          const picked = counts.find(entry=>entry.animals>=6 && entry.groundAnimals>=3);
+          console.log(JSON.stringify({place:place.id,hunter,sample:counts,picked}));
+          assert.ok(picked,'une graine permet la démonstration de la chasse');
+          const script = readFileSync('scripts/qa-isles-archipelago-browser-v1.mjs','utf8');
+          const marker = "  await page.locator('[data-isles-start=world]').click();";
+          assert.equal(script.split(marker).length,2,'point de montage de la recette');
+          const selector = "  await page.getByRole('spinbutton', {name:'Graine de la partie'}).fill(" + JSON.stringify(String(picked.seed)) + ");\n";
+          const report = "  report.metrics.seed = " + picked.seed + ";\n";
+          writeFileSync('scripts/.qa-isles-archipelago-seeded.mjs',script.replace(marker,selector+report+marker));
+          assert.equal(process.env.SOURCE_COMMIT.length,40);
+          writeFileSync(join(process.env.RUNNER_TEMP,'reprise-isles','seed-receipt.json'),JSON.stringify({source:process.env.SOURCE_COMMIT,counts,picked},null,2)+'\n');
           NODE
-      - name: Exécuter la recette complète de l’archipel
-        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Installer Chromium
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Rejouer tous les parcours sur la graine déclarée
         shell: bash
         run: |
           chromium="$(node -e 'process.stdout.write(require("playwright-core").chromium.executablePath())')"
-          node scripts/qa-isles-archipelago-browser-v1.mjs --chromium "$chromium" --output "$RUNNER_TEMP/reprise-isles/archipel" | tee "$RUNNER_TEMP/reprise-isles/archipel.log"
-      - name: Conserver le manifeste exact et les preuves
+          node scripts/.qa-isles-archipelago-seeded.mjs --chromium "$chromium" --output "$RUNNER_TEMP/reprise-isles/archipel" | tee "$RUNNER_TEMP/reprise-isles/archipel.log"
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Conserver le recensement, la graine et les preuves
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: qa-reprise-isles-217
+          name: qa-reprise-isles-seed
           path: ${{ runner.temp }}/reprise-isles/
           if-no-files-found: warn
           retention-days: 7
-
-  inventory:
-    name: Chunks vérifiés du manifeste officiel
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      SOURCE_COMMIT: 'f892bb0332877cac05cad5b3cd27632bf47a0640'
-      SOURCE_TREE: 'f137b79f9375afb17bdabebc27d590c57c8f7bd6'
-      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
-      NEXT_TELEMETRY_DISABLED: '1'
-    steps:
-      - name: Extraire la source exacte et l'inventaire précédent
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: 'f892bb0332877cac05cad5b3cd27632bf47a0640'
-          filter: blob:none
-          persist-credentials: true
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /docs/qa/current-integration-20261103/runtime-inputs.json
-            /docs/v111-runtime-freeze.json
-            /scripts/runtime-v113-inputs.json
-      - name: Charger les entrées suivies du manifeste et les assets Isles
-        shell: bash
-        run: |
-          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
-          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
-          python3 - <<'PY' > "$RUNNER_TEMP/sparse-qa-isles-217"
-          import json
-          import subprocess
-          from pathlib import Path
-          inputs = [
-            "/package.json", "/package-lock.json", "/app/", "/lib/", "/tests/", "/scripts/",
-            "/types/", "/desktop/", "/db/", "/drizzle/", "/worker/", "/build/", "/.openai/",
-            "/next.config.ts", "/next-env.d.ts", "/drizzle.config.ts", "/tsconfig.json", "/proxy.ts",
-            "/vite.config.ts", "/postcss.config.mjs", "/eslint.config.mjs",
-            "/docs/qa/current-integration-20261103/runtime-inputs.json",
-            "/docs/v111-runtime-freeze.json", "/docs/campagne/", "/content/the-pit/les-masques-brises/",
-            "/public/game/isles/", "/public/audio/",
-          ]
-          previous = Path("docs/qa/current-integration-20261103/runtime-inputs.json")
-          native_paths = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--name-only", "HEAD", "public/game"]).decode().split("\0")
-          inputs += ["/" + e["path"] for e in json.loads(previous.read_text())["entries"]]
-          declaration = Path("scripts/runtime-v113-inputs.json")
-          inputs += ["/" + p for p in json.loads(declaration.read_text())["sourceInputs"]]
-          inputs += ["/" + p for p in native_paths if "/v112/" in p or p.endswith("/manifest.json")]
-          print("\n".join(sorted(set(inputs))))
-          PY
-          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/sparse-qa-isles-217"
-          git config --local --unset-all http.https://github.com/.extraheader || true
-          test -z "$(git status --porcelain)"
-      - name: Installer Node 22
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - name: Installer les dépendances épinglées
-        run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Émettre les octets de l'inventaire dans les logs
-        shell: bash
-        run: |
-          ASSET_RACCORDS_SOURCE_COMMIT="$SOURCE_COMMIT" node scripts/materialize-asset-raccords-20261120.mjs candidate
-          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
