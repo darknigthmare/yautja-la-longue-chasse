@@ -352,16 +352,54 @@ function vehicleOnLine(tuning: IslesTransportTuningV1, line: IslesTransportLineV
     length: spec.length, width: spec.width, height: spec.height, reverse: leg.reverse && moving};
 }
 
+/** How late a vehicle runs on its timetable (`seconds`, negative when early), and how fast that changes (`rate`, seconds of delay
+ * gained per second: 1 is a vehicle standing still, −1 one running twice as fast). */
+export interface IslesVehicleDelayV1 { seconds: number; rate: number }
+
+/** How a vehicle answers its driver (`people.crews.reactions` of the living-world data). */
+export interface IslesVehicleReactionRulesV1 {
+  /** Extra share of speed of a vehicle whose driver is frightened (1: twice as fast as the timetable). */
+  fleeFactor: number;
+  /** Share of speed gained (or lost) to catch up with the timetable once nothing troubles the driver. */
+  recoverFactor: number;
+  /** Most seconds a vehicle may run late or early: beyond, it goes on with its timetable. */
+  maxSeconds: number;
+}
+
+/** Advances the delays of the vehicles by `dt` seconds. `reactions` says, by vehicle id, what its driver makes it do this step:
+ * "stop" holds it where it is (a driver who fights or lies dead at the wheel), "flee" speeds it along its line; a vehicle
+ * whose driver is calm catches up with its timetable, and its delay is forgotten once it is back on time. Pure. */
+export function islesVehicleDelaysStepV1(delays: Record<string, IslesVehicleDelayV1>, reactions: Record<string, "flee" | "stop">,
+  rules: IslesVehicleReactionRulesV1, dt: number): Record<string, IslesVehicleDelayV1> {
+  const out: Record<string, IslesVehicleDelayV1> = {}, step = Math.max(0, dt);
+  for (const id of new Set([...Object.keys(delays), ...Object.keys(reactions)])) {
+    const seconds = delays[id]?.seconds ?? 0, reaction = reactions[id];
+    let rate = reaction === "stop" ? 1 : reaction === "flee" ? -rules.fleeFactor : -Math.sign(seconds) * rules.recoverFactor;
+    // Catching up: never past the timetable.
+    if (!reaction && Math.abs(seconds) <= rules.recoverFactor * step) continue;
+    let next = seconds + rate * step;
+    if (Math.abs(next) >= rules.maxSeconds) { next = Math.sign(next) * rules.maxSeconds; rate = 0; }
+    out[id] = {seconds: next, rate};
+  }
+  return out;
+}
+
 /** Every vehicle in service at a game time (seconds), or only those whose centre is within `around.radius` metres.
  * `options.stopped(kind)` holds a transport type because of the weather: its vehicles stay at the last stop they
- * reached, without vanishing, and start again from the timetable when it clears. */
+ * reached, without vanishing, and start again from the timetable when it clears. `options.delays` shifts a vehicle
+ * on its timetable (islesVehicleDelaysStepV1): its speed follows the rate of the delay, and a vehicle held by its driver is stopped. */
 export function islesVehiclesAtV1(network: IslesTransportNetworkV1, timeSeconds: number, around?: {x: number; z: number; radius: number},
-  options?: {stopped?: (kind: string) => boolean}): IslesVehicleV1[] {
+  options?: {stopped?: (kind: string) => boolean; delays?: Record<string, IslesVehicleDelayV1>}): IslesVehicleV1[] {
   const found: IslesVehicleV1[] = [];
   for (const line of network.lines) {
     const halted = options?.stopped?.(line.kind) ?? false;
     for (let number = 0; number < line.vehicles; number++) {
-      const vehicle = vehicleOnLine(network.tuning, line, number, timeSeconds - number * line.headwaySeconds, halted);
+      const delay = halted ? undefined : options?.delays?.[line.id + "#" + (number + 1)];
+      let vehicle = vehicleOnLine(network.tuning, line, number, timeSeconds - number * line.headwaySeconds - (delay?.seconds ?? 0), halted);
+      if (delay) {
+        const factor = Math.max(0, 1 - delay.rate);
+        vehicle = {...vehicle, speed: vehicle.speed * factor, stopped: vehicle.stopped || factor === 0};
+      }
       if (!around || Math.hypot(vehicle.x - around.x, vehicle.z - around.z) <= around.radius) found.push(vehicle);
     }
   }

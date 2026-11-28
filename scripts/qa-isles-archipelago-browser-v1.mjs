@@ -347,10 +347,17 @@ try {
     if (!aboardSeen.length) await hook(isles => isles.advance(12));
   }
   assert.ok(aboardSeen.length, 'devant le bus, des gens à bord voient le chasseur');
+  // The driver who saw the hunter does not wait at the stop: the bus speeds off (or stops, if he fights or lies dead).
+  let driven = null;
+  for (let tries = 0; tries < 8 && !driven; tries++) {
+    await hook(isles => isles.advance(0.5));
+    driven = (await hook(isles => isles.living().log)).find(line => line.includes('prend peur') || line.includes('s’arrête')) ?? null;
+  }
+  assert.ok(driven, 'le conducteur réagit : ' + JSON.stringify(await hook(isles => isles.living().log)));
   await page.waitForTimeout(800);
   await shot('39-passagers-du-bus');
   step('gens à bord : depuis le bus, personne ne voit le toit ; devant le bus, le conducteur et les passagers voient le chasseur',
-    {roof: bus.id, crew: inside.crew.map(p => p.type), front: seenBus.id, seeing: aboardSeen.map(p => p.type + ' · ' + p.state)});
+    {roof: bus.id, crew: inside.crew.map(p => p.type), front: seenBus.id, seeing: aboardSeen.map(p => p.type + ' · ' + p.state), driver: driven});
 
   // --- A farmer of Harvest Flats keeps his rifle: forbidden while calm, he takes it up when he has watched the hunter.
   await hook(isles => isles.calm());
@@ -375,7 +382,9 @@ try {
   assert.ok(armedFarmer && farmLog.some(line => line.includes('prend son arme')), 'le fermier prend son arme : ' + JSON.stringify(farmLog.slice(-4)));
   await page.waitForTimeout(800);
   await shot('40-fermier-prend-son-arme');
-  step('fermier : interdit au calme, il prend son arme quand il voit le chasseur', {farmer: farmer.id, log: farmLog.slice(-3)});
+  const dogs = await hook(isles => isles.people().filter(p => p.type === 'chien').map(p => ({id: p.id, state: p.state, dead: p.dead})));
+  assert.ok(dogs.length, 'des chiens à la ferme ou avec les renforts : ' + JSON.stringify(dogs));
+  step('fermier : interdit au calme, il prend son arme quand il voit le chasseur ; les chiens de la ferme', {farmer: farmer.id, log: farmLog.slice(-3), dogs});
   await hook(isles => isles.calm());
 
   // --- Named places of the other islands, and the restricted islet of Ironhook.

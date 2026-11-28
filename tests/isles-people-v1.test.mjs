@@ -411,7 +411,8 @@ test('the code: killing a civilian is a fault (honour − 100, alert + 2), killi
   // The reinforcements of both levels come with the next step.
   const answer = F.stepIslesPeopleV1(kill.state, rules, world, watch, NOON, CLEAR, STEP);
   assert.deepEqual(answer.events.filter(event => event.type === 'reinforcements').map(({service, level, count}) => [service, level, count]),
-    [['police', 1, rules.alert.responders.police['1'].policier], ['police', 2, rules.alert.responders.police['2'].policier]]);
+    // Every head of the table of the level comes: officers, and the dogs of level 2.
+    [1, 2].map(level => ['police', level, Object.values(rules.alert.responders.police[String(level)]).reduce((sum, n) => sum + n, 0)]));
   assert.ok(answer.state.people.length <= POP.maxActive);
 
   // An armed person: plain honour seen and shot, × 1.25 by the blade, × 1.2 unseen.

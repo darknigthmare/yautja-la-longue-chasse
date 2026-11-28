@@ -50,7 +50,7 @@ Pour comparer : une faute coûte autant que dix vigiles abattus (10 d’honneur 
 
 ## 3. Les types d’humains
 
-Les données comptent quarante types : vingt et un sans arme (dont trois qui gardent une arme, section 3.3) et dix-neuf armés. Le nom est le `label` des données. La clé est l’identifiant du type.
+Les données comptent quarante et un types : vingt et un sans arme (dont trois qui gardent une arme, section 3.3), dix-neuf armés et le chien (section 3.4). Le nom est le `label` des données. La clé est l’identifiant du type.
 
 Unités. Vie et dégâts sont en points. Pour comparer, le chasseur a 240 points de vie (`hunter.health`). La portée est en mètres. La cadence est le nombre de secondes entre deux tirs : plus le nombre est petit, plus le tir est rapide. La vitesse est lue en mètres par seconde (lecture proposée).
 
@@ -131,6 +131,19 @@ Tous sont armés. « Appelle » reprend le champ `calls` : le service que ce typ
 
 Le détenu, lui, n’a pas d’arme : il reste toujours interdit. Le **détenu mutin** est un autre type, armé dès le départ (section 3.2).
 
+### 3.4 Les chiens
+
+**Décision du 28 novembre.** Le chien (`chien`, modèle 3D `chien`) n’est ni une proie digne ni un interdit : l’abattre ne coûte rien et ne rapporte rien (`code.dogHonor` : 0), sans trophée. C’est la règle de la chasse libre de Verdant, où le chien de pistage vaut 0 d’honneur.
+
+- **Le flair.** Un chien sent le chasseur à 14 m (`scent`), camouflé ou non, à travers les buissons et les murets. La pluie, le vent et l’orage lui en retirent jusqu’à la moitié (`noiseCover`).
+- **L’alerte.** Le chien aboie : au bout de 3 s, il donne l’alerte comme un témoin.
+- **La morsure.** Il court vers le chasseur (6,5 m/s, le plus rapide des humains et de leurs bêtes) et mord au contact : 8 points, à 1,8 m.
+- **Où.** Un chien avec le berger, à la ferme et au ranch, de jour comme de nuit ; deux chiens avec la police au niveau 2 et avec l’armée au niveau 3.
+
+| Nom | Clé | Vie | Dégâts | Portée | Cadence (s) | Précision | Vitesse | Flair | Honneur |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| chien | `chien` | 50 | 8 | 1,8 | 1,2 | 60 % | 6,5 | 14 m | 0, sans faute |
+
 ---
 
 ## 4. Perception
@@ -192,8 +205,8 @@ Chaque île a un service qui répond (`responder`). Le service envoie des renfor
 
 | Service | Niveau 1 | Niveau 2 | Niveau 3 | Niveau 4 | Niveau 5 | Îles |
 | --- | --- | --- | --- | --- | --- | --- |
-| police (`police`) | 2 policiers | 4 policiers | 4 unités tactiques | 5 soldats | 4 agents d’ARGOS | Calder, Eastbank, Steelwater, Hollowpine, Redmesa, Solana |
-| armée (`armee`) | 3 soldats | 5 soldats | 2 agents d’ARGOS et 2 soldats | 6 soldats | 5 agents d’ARGOS | Grayhaven, Blackrock, Ironhook |
+| police (`police`) | 2 policiers | 4 policiers, 2 chiens | 4 unités tactiques | 5 soldats | 4 agents d’ARGOS | Calder, Eastbank, Steelwater, Hollowpine, Redmesa, Solana |
+| armée (`armee`) | 3 soldats | 5 soldats | 2 agents d’ARGOS, 2 soldats et 2 chiens | 6 soldats | 5 agents d’ARGOS | Grayhaven, Blackrock, Ironhook |
 | aucun (`aucun`) | personne | personne | personne | personne | personne | Frost Isle, Highland Isle, Ember, Tallgrass, Saltmarsh, Halcyon Cay, Verdant, The Shallows |
 
 ### 5.4 La règle « pas de police sur les îles sans ville »
@@ -215,7 +228,8 @@ Les données donnent aussi le service « aucun » à **Ember** et à **Saltmarsh
 - **Qui est à bord.** La table `crews.kinds` donne, par type de transport, le conducteur et le plafond de chaque type de passager, de jour et de nuit. La table `crews.lines` change l’équipage d’une ligne. Le nombre exact de chaque type est tiré du numéro du véhicule : le même bus a toujours les mêmes passagers à la même heure.
 - **Où.** Le conducteur est à l’avant, à gauche ; les passagers sont assis par rangées de deux vers l’arrière. Ils bougent, tournent et montent avec le véhicule.
 - **Ce qu’ils voient.** Depuis un véhicule fermé (métro, train, bus, cabine de camion, avion, hélicoptère, téléphérique), personne ne voit le toit : le chasseur peut y voyager à découvert. Un véhicule ouvert (`open` : pick-up, ferry, bateau, porte-conteneurs, hydroglisseur, motoneige) laisse voir sa benne ou son pont.
-- **Ce qu’ils font.** Un civil à bord qui voit le chasseur panique sur place et signale. Un armé à bord tire depuis son siège. Personne ne descend : le véhicule garde son horaire et l’emmène au prochain arrêt.
+- **Ce qu’ils font.** Un civil à bord qui voit le chasseur panique sur place et signale. Un armé à bord tire depuis son siège. Personne ne descend.
+- **Le conducteur mène le véhicule** (`crews.reactions`). S’il a peur, le véhicule file deux fois plus vite que l’horaire (`fleeFactor` : 1). S’il se bat, cherche le chasseur ou le surveille, ou s’il est tué au volant, le véhicule s’arrête où il est. Un avion ou un hélicoptère ne s’arrête pas en vol : il continue sa route. Une fois le conducteur calmé, le véhicule rattrape son horaire en roulant un quart plus vite, ou plus lentement s’il est en avance (`recoverFactor` : 0,25). Un véhicule ne prend jamais plus de 15 minutes de retard ou d’avance (`maxSeconds`).
 - **Tués à bord.** Le corps reste dans le véhicule. L’équipage revient au bout de 20 minutes de jeu, comme les gens d’une cellule. Les gens à bord ne comptent pas dans les 36 personnes de la section 6 : ils ont leur propre plafond de 24 (`crews.maxAboard`).
 
 | Transport | Conducteur | Passagers de jour (plafonds) | Passagers de nuit | Ouvert |
@@ -341,7 +355,7 @@ Les quinze îles et Blackrock comptent 97 zones. Ironhook n’a pas de zone dans
 
 | Zone | Type de zone | De jour | De nuit | Ce que ça change pour la chasse |
 | --- | --- | --- | --- | --- |
-| 7.1 La lande | `croft` | 1 berger ; + 1 berger | 1 berger | Un seul témoin sur tout le plateau. Il garde un fusil : interdit au calme, proie dès qu’il épaule (section 3.3). |
+| 7.1 La lande | `croft` | 1 berger, 1 chien ; + 1 berger | 1 berger | Un seul témoin sur tout le plateau. Il garde un fusil : interdit au calme, proie dès qu’il épaule (section 3.3). |
 | 7.2 Les falaises | `none` | personne | 2 contrebandiers | Les seules proies de l’île, de nuit seulement, au bord du vide. |
 | 7.3 L’église et le cimetière | `ruins` | personne | personne | Vide : le repaire de la crypte est sûr. L’échange nocturne de la fiche des zones n’est pas encore dans les données. |
 | 7.4 Le phare | `camp` | 1 pêcheur | 1 pêcheur | Le gardien est un civil, de jour comme de nuit : monter au point de vue sans être vu. |
@@ -359,7 +373,7 @@ Les quinze îles et Blackrock comptent 97 zones. Ironhook n’a pas de zone dans
 | 2.4 Petite ville de Maple Hollow | `town` | 4 citadins, 2 villageois, 1 policier | 1 citadin, 1 policier | Un seul policier, entouré de civils le jour. La nuit, il n’a plus qu’un témoin. |
 | 2.5 Zone du lycée | `village` | 4 villageois ; + 6 lycéens | 1 villageois | Dix civils et aucune proie le jour : zone interdite au combat de jour. |
 | 2.6 Parc de Maple Hollow | `none` | 3 randonneurs | personne | Trois témoins le jour, personne la nuit. Les dealers de nuit de la fiche des zones ne sont pas encore dans les données. |
-| 2.7 Harvest Flats, zone agricole | `farm` | 3 fermiers ; + 4 fermiers | 1 fermier ; + 1 fermier | Les fermiers gardent un fusil : interdits au calme, ils font la battue dès qu’ils ont vu le chasseur (section 3.3). |
+| 2.7 Harvest Flats, zone agricole | `farm` | 3 fermiers, 1 chien ; + 4 fermiers | 1 fermier, 1 chien ; + 1 fermier | Les fermiers gardent un fusil : interdits au calme, ils font la battue dès qu’ils ont vu le chasseur (section 3.3). |
 
 ### 7.4 Île 4 — Calder
 
@@ -625,7 +639,7 @@ Les anciennes fiches donnaient les catégories d’humains, leur statut au code,
 | 12 | Gardiens de phare | les gardiens de phare sont des civils (7.4, 5.9, 10.5) | pas de type « gardien de phare » : c’est un pêcheur | garder le pêcheur ; ou ajouter un type |
 | 13 | Fermiers et bergers armés | la fiche des zones parle d’un berger armé (7.1) et de fermiers armés pour la battue (2.7) | le fermier est sans arme, donc toujours interdit | **tranché le 28 novembre** : fermier, berger et bûcheron gardent une arme ; interdits au calme, proies dès qu’ils épaulent (section 3.3) |
 | 14 | Renforts à Verdant | la chasse libre de Verdant (carte à part) envoie gardes forestiers, hélicoptère, unité tactique et chiens | dans l’archipel, personne ne répond à Verdant | dire laquelle des deux règles vaut pour l’archipel |
-| 15 | Gens des anciennes fiches sans type | bikers et milice de la mine (Redmesa), bûcherons (Hollowpine), détenus et prisonniers (Blackrock), chiens | aucun type pour eux | **tranché le 28 novembre** : types `biker`, `milice`, `bucheron`, `detenu`, `mutin` ; les chiens restent à faire |
+| 15 | Gens des anciennes fiches sans type | bikers et milice de la mine (Redmesa), bûcherons (Hollowpine), détenus et prisonniers (Blackrock), chiens | aucun type pour eux | **tranché le 28 novembre** : types `biker`, `milice`, `bucheron`, `detenu`, `mutin` et `chien` (section 3.4) |
 | 16 | Entrées qui déclenchent l’alerte | être vu au mur (1N.2) met l’alerte à 3 ; entrer dans la zone militaire (1S.5) la met à 2 | rien dans `people` | **tranché** : `people.restricted` (section 7.18) |
 | 17 | Heures du jour et de la nuit | — | les données ne disent pas à quelle heure on passe de « jour » à « nuit » | reprendre l’horloge du monde vivant ; heure à fixer |
 
@@ -669,7 +683,8 @@ Les anciennes fiches donnaient les catégories d’humains, leur statut au code,
 - **Fait ensuite** : entrées interdites qui déclenchent l’alerte (section 7.18) ; zones et garnison d’Ironhook (section 7.17).
 - **Fait ensuite** : trophées des adversaires armés (jamais des civils), rapportés vivants à un repaire (`islesTrophyV1.ts`) ; le scintillement du camouflage sous la pluie et le contraste thermique jouent sur la vue des humains.
 - **Fait ensuite** : fermier, berger et bûcheron qui gardent une arme (section 3.3) ; bikers, milice, détenus et mutins ; gens à bord des transports, qui voient, paniquent, signalent ou tirent depuis leur siège (section 5.5). Preuves : `tests/isles-crews-v1.test.mjs` (6 tests) ; captures 39 et 40.
-- **Pas fait** : les chiens du berger et des renforts ; le véhicule qui s’arrête ou fuit quand son conducteur voit le chasseur (il garde son horaire) ; les modèles 3D propres au fermier, au bûcheron, au biker et au détenu (ils prennent le modèle du braconnier ou un volume simple).
+- **Fait ensuite** : les chiens du berger, des fermes, du ranch et des renforts (section 3.4) ; le véhicule qui file quand son conducteur a peur, qui s’arrête quand il se bat ou meurt, puis rattrape son horaire (section 5.5). Preuves : `tests/isles-crews-v1.test.mjs` (8 tests) ; recette navigateur, étapes du bus et de la ferme.
+- **Pas fait** : les modèles 3D propres au fermier, au bûcheron, au biker et au détenu (ils prennent le modèle du braconnier ou un volume simple) ; le chien qui suit son maître au lieu d’avoir sa propre place.
 - **Limite visible** : au pied des tours de Midtown, la vue rapprochée ne montre presque plus la rue ni les passants ; il faudra une coupe plus large ou une vue plus haute en ville.
 - **Effectifs** : les nombres des tables sont des proportions par cellule peuplée, pas l’effectif exact d’une zone (une zone de ville compte des dizaines de personnes).
 - **Preuves** : `tests/isles-people-v1.test.mjs` (12 tests) ; recette navigateur, captures 28 à 30 dans `production/qa/evidence/isles-archipel-v1-20261128/`.

@@ -192,3 +192,80 @@ test('a lumberjack fights with his axe: he only strikes within reach of the blow
   const near = run(watched.state, camp, 3, () => ({x: ground.x, y: ground.y, z: ground.z + 3.5, cloaked: false, moving: false}), () => [truck]);
   assert.ok(near.events.some(event => event.type === 'shot'), 'un coup de hache à portée');
 });
+
+test('a dog scents the cloaked hunter through cover, barks the alarm and bites; killing it is neither honour nor fault', () => {
+  const ground = openGround('2.7');
+  const kennel = {...alone, crews: {...CREWS, kinds: {...CREWS.kinds, pickup: {driver: 'chien', open: true}}}};
+  // A dog in the bed of a parked pick-up, the hunter cloaked and still behind it, within its scent.
+  const truck = vehicle({id: 'D#1', lineId: 'chenil', kind: 'pickup', x: ground.x, y: ground.y, z: ground.z, yaw: 0, length: 5.5, width: 2, height: 1.9});
+  const dog = 'v:D#1:d:0', behind = {x: ground.x, y: ground.y, z: ground.z - rules.types.chien.scent + 3, cloaked: true, moving: false};
+  const scented = run(F.createIslesPeopleV1(SEED), kennel, PER.reportSeconds + 1, () => behind, () => [truck]);
+  assert.ok(scented.events.some(event => event.type === 'report' && event.by === dog), 'le chien aboie : alerte');
+  // A civilian would not see a cloaked hunter standing still behind him at that distance.
+  const farm = {...alone, crews: {...CREWS, kinds: {...CREWS.kinds, pickup: {driver: 'citadin', open: true}}}};
+  const blind = run(F.createIslesPeopleV1(SEED), farm, PER.reportSeconds + 1, () => behind, () => [truck]);
+  assert.equal(blind.events.filter(event => event.type === 'report').length, 0);
+  // Out of scent, the dog sleeps on; rain takes half of the scent.
+  const far = run(F.createIslesPeopleV1(SEED), kennel, PER.reportSeconds + 1, () => ({...behind, z: ground.z - rules.types.chien.scent - 2}), () => [truck]);
+  assert.equal(far.events.filter(event => event.type === 'report').length, 0);
+  const wet = [];
+  let state = F.createIslesPeopleV1(SEED);
+  for (let i = 0; i < (PER.reportSeconds + 1) / STEP; i++) {
+    const out = F.stepIslesPeopleV1(state, kennel, world, behind, NOON, {...CLEAR, noiseCover: 1}, STEP, [truck]);
+    state = out.state; wet.push(...out.events);
+  }
+  assert.equal(wet.filter(event => event.type === 'report').length, 0, 'sous la pluie, le chien ne sent pas le chasseur à cette distance');
+  // Close by, it bites.
+  const at = scented.state.people.find(person => person.id === dog);
+  const bite = run(scented.state, kennel, 3, () => ({...behind, x: at.x, z: at.z - 1.2}), () => [truck]);
+  assert.ok(bite.events.some(event => event.type === 'shot' && event.by === dog));
+  const killed = F.damageIslesPeopleV1(bite.state, kennel, dog, 500);
+  assert.deepEqual([killed.killed, killed.fault, killed.honor], [true, false, rules.code.dogHonor]);
+  // Dogs live with the shepherd, the farmers and the ranchers, and come with the police at level 2.
+  assert.ok(rules.stamps.croft.day.chien && rules.stamps.farm.day.chien && rules.stamps.ranch.day.chien);
+  assert.ok(rules.alert.responders.police['2'].chien && rules.alert.responders.armee['3'].chien);
+});
+
+test('drivers move their vehicles: a frightened one speeds away, one who fights or dies at the wheel stops it, a calm one catches up', () => {
+  const ground = openGround('2.7');
+  const bus = vehicle({x: ground.x, y: ground.y, z: ground.z, yaw: 0});
+  // The hunter in front of the bus: the driver panics.
+  const seen = run(F.createIslesPeopleV1(SEED), alone, 2, () => ({x: ground.x, y: ground.y, z: ground.z + 10, cloaked: false, moving: false}), () => [bus]);
+  assert.deepEqual(F.islesDriverReactionsV1(seen.state), {'B1#1': 'flee'});
+  // Killed at the wheel: the bus stops. The driver of the poachers' pick-up fights: it stops too.
+  const dead = F.damageIslesPeopleV1(seen.state, alone, 'v:B1#1:d:0', 500).state;
+  assert.deepEqual(F.islesDriverReactionsV1(dead), {'B1#1': 'stop'});
+  const pickup = vehicle({id: 'P1#1', lineId: 'P1', kind: 'pickup', x: ground.x, y: ground.y, z: ground.z, length: 5.5, width: 2, height: 1.9});
+  const fight = run(F.createIslesPeopleV1(SEED), alone, PER.reportSeconds + 1, () => ({x: ground.x, y: ground.y, z: ground.z + 10, cloaked: false, moving: false}), () => [pickup], MIDNIGHT);
+  assert.equal(F.islesDriverReactionsV1(fight.state)['P1#1'], 'stop');
+  // Unseen: no reaction.
+  const calm = run(F.createIslesPeopleV1(SEED), alone, 1, () => ({x: ground.x, y: ground.y, z: ground.z - 80, cloaked: true, moving: false}), () => [bus]);
+  assert.deepEqual(F.islesDriverReactionsV1(calm.state), {});
+
+  // The delays: a held vehicle stays where it is while the timetable runs on, then catches up; a fleeing one runs ahead.
+  const R = CREWS.reactions;
+  let delays = {};
+  for (let i = 0; i < 100; i++) delays = F.islesVehicleDelaysStepV1(delays, {'B1#1': 'stop'}, R, 0.1);
+  assert.ok(Math.abs(delays['B1#1'].seconds - 10) < 1e-9 && delays['B1#1'].rate === 1);
+  for (let i = 0; i < 100; i++) delays = F.islesVehicleDelaysStepV1(delays, {}, R, 0.1);
+  assert.ok(Math.abs(delays['B1#1'].seconds - (10 - 10 * R.recoverFactor)) < 1e-9 && delays['B1#1'].rate === -R.recoverFactor);
+  for (let i = 0; i < 1000 && delays['B1#1']; i++) delays = F.islesVehicleDelaysStepV1(delays, {}, R, 0.1);
+  assert.deepEqual(delays, {}, 'revenu à l’heure, le retard est oublié');
+  for (let i = 0; i < 50; i++) delays = F.islesVehicleDelaysStepV1(delays, {'B1#1': 'flee'}, R, 0.1);
+  assert.ok(delays['B1#1'].seconds < 0 && delays['B1#1'].rate === -R.fleeFactor);
+  // Never beyond the most a timetable may slip.
+  let long = {};
+  for (let i = 0; i < 20; i++) long = F.islesVehicleDelaysStepV1(long, {'B1#1': 'stop'}, R, R.maxSeconds / 10);
+  assert.equal(long['B1#1'].seconds, R.maxSeconds);
+
+  // On the network: a vehicle held for 60 s is where it was 60 s earlier, and stands still; one fleeing goes further than on time.
+  const network = F.createIslesTransportNetworkV1(living, source);
+  const at = (time, delays) => F.islesVehiclesAtV1(network, time, undefined, {delays}).find(v => v.id === 'B1#1');
+  const T0 = 4000;
+  const held = at(T0 + 60, {'B1#1': {seconds: 60, rate: 1}}), before = at(T0);
+  assert.ok(Math.abs(held.x - before.x) < 1e-9 && Math.abs(held.z - before.z) < 1e-9);
+  assert.equal(held.speed, 0); assert.equal(held.stopped, true);
+  const onTime = at(T0 + 60, {}), ahead = at(T0 + 60, {'B1#1': {seconds: -30, rate: -1}}), timetable = at(T0 + 90, {});
+  assert.ok(Math.abs(ahead.x - timetable.x) < 1e-9 && Math.abs(ahead.z - timetable.z) < 1e-9 && ahead.speed === 2 * timetable.speed);
+  assert.ok(onTime.id === 'B1#1');
+});

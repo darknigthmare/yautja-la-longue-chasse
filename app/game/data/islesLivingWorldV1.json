@@ -397,7 +397,7 @@
  "coherence": ["pas de métro en service hors de Calder, de ses Jumelles et du terminus d’Eastbank ; le métro noyé d’Ashgrove est une ruine sans rame", "pas de voie ferrée sur les îles sans ville ni industrie (Frost Isle, Highland Isle, Tallgrass, Verdant, Halcyon Cay, The Shallows, Saltmarsh, Ember)", "pas de voie rapide hors de Calder, d’Eastbank et de Steelwater", "avions de ligne seulement entre de vraies pistes ; avions de brousse sur les pistes en terre", "pas de palmier au nord, pas de pin dans la jungle, pas de cactus hors de Redmesa", "un apex par île sauvage, celui du canon : ours polaire, ours brun, puma, jaguar, lion, alligator, crocodile marin ; aucun grand prédateur en liberté dans les villes", "neige seulement au-dessus de la limite des neiges, sauf sur Frost Isle", "les transports de mer et d’air s’arrêtent pendant une tempête tropicale", "pas de police sur les îles sans ville : personne ne répond à une alerte sur Frost Isle, Highland Isle, Ember, Tallgrass, Saltmarsh, Verdant, Halcyon Cay ou The Shallows, sauf ceux qui sont déjà sur place"],
  "people": {
   "source": "MODE_THE_ISLES_20261121.md, sections 5 (code d’honneur), 9 et 11 ; ISLES_ARCHIPEL_ZONES_20261128.md, colonnes « Qui y est »",
-  "code": {"faultHonor": -100, "faultAlert": 2, "provokedStruckHonor": 0, "note": "tuer une personne non armée est une faute grave : honneur − 100 et alerte ; une personne qui se rend ou fuit sans arme reste interdite ; une personne qui garde une arme sans s’en servir (`provoked`) est interdite tant qu’elle ne menace pas, proie dès qu’elle épaule ; frappée la première par le chasseur, elle épaule mais ne rapporte rien (`provokedStruckHonor`)"},
+  "code": {"faultHonor": -100, "faultAlert": 2, "provokedStruckHonor": 0, "dogHonor": 0, "note": "un chien n’est ni une proie digne ni un interdit : l’abattre ne coûte rien et ne rapporte rien (`dogHonor`), comme dans la chasse libre de Verdant ; tuer une personne non armée est une faute grave : honneur − 100 et alerte ; une personne qui se rend ou fuit sans arme reste interdite ; une personne qui garde une arme sans s’en servir (`provoked`) est interdite tant qu’elle ne menace pas, proie dès qu’elle épaule ; frappée la première par le chasseur, elle épaule mais ne rapporte rien (`provokedStruckHonor`)"},
   "types": {
    "citadin": {"label": "citadin", "armed": false, "health": 60, "speed": 3.4},
    "touriste": {"label": "touriste", "armed": false, "health": 60, "speed": 3.4},
@@ -438,6 +438,7 @@
    "douanier": {"label": "douanier", "armed": true, "health": 100, "damage": 10, "range": 22, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.5, "honor": 15, "calls": "police"},
    "biker": {"label": "biker", "armed": true, "health": 110, "damage": 11, "range": 20, "fireSeconds": 1.1, "accuracy": 0.4, "speed": 3.5, "honor": 15},
    "milice": {"label": "milicien de la mine", "armed": true, "health": 110, "damage": 12, "range": 26, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.6, "honor": 15},
+   "chien": {"label": "chien", "armed": false, "dog": true, "scent": 14, "health": 50, "damage": 8, "range": 1.8, "fireSeconds": 1.2, "accuracy": 0.6, "speed": 6.5, "model": "chien"},
    "mutin": {"label": "détenu mutin", "armed": true, "health": 80, "damage": 9, "range": 16, "fireSeconds": 1.5, "accuracy": 0.3, "speed": 3.4, "honor": 10}
   },
   "perception": {"dayRange": 24, "nightRange": 12, "cloakedStill": 5, "cloakedMoving": 9, "coneDot": 0.3, "reportSeconds": 3, "hearPlasma": 40, "thermalCloaked": 14, "civilianPanicRange": 14},
@@ -448,7 +449,7 @@
    "responders": {
     "police": {
      "1": {"policier": 2},
-     "2": {"policier": 4},
+     "2": {"policier": 4, "chien": 2},
      "3": {"swat": 4},
      "4": {"militaire": 5},
      "5": {"argos": 4}
@@ -456,7 +457,7 @@
     "armee": {
      "1": {"militaire": 3},
      "2": {"militaire": 5},
-     "3": {"argos": 2, "militaire": 2},
+     "3": {"argos": 2, "militaire": 2, "chien": 2},
      "4": {"militaire": 6},
      "5": {"argos": 5}
     },
@@ -645,8 +646,8 @@
     "perCell": 0.4
    },
    "farm": {
-    "day": {"fermier": 3},
-    "night": {"fermier": 1},
+    "day": {"fermier": 3, "chien": 1},
+    "night": {"fermier": 1, "chien": 1},
     "perCell": 0.4
    },
    "sawmill": {
@@ -675,7 +676,7 @@
     "perCell": 0.3
    },
    "croft": {
-    "day": {"berger": 1},
+    "day": {"berger": 1, "chien": 1},
     "night": {"berger": 1},
     "perCell": 0.3
    },
@@ -715,8 +716,8 @@
     "perCell": 0.3
    },
    "ranch": {
-    "day": {"fermier": 2, "touriste": 1},
-    "night": {"fermier": 1},
+    "day": {"fermier": 2, "touriste": 1, "chien": 1},
+    "night": {"fermier": 1, "chien": 1},
     "perCell": 0.5
    },
    "wreck": {
@@ -1099,6 +1100,7 @@
    "note": "gens à bord des transports : un conducteur et des passagers par véhicule proche du chasseur, tirés du numéro du véhicule et de la moitié du jour (islesPeopleV1.ts). Les nombres sont des plafonds par type ; un véhicule `open` (benne, pont, plate-forme) laisse voir son toit, un véhicule fermé non",
    "radiusMeters": 150,
    "maxAboard": 24,
+   "reactions": {"note": "un conducteur qui a peur fait filer son véhicule plus vite que l’horaire ; un conducteur qui se bat ou qui est tué l’arrête ; sans cause, le véhicule rattrape peu à peu son horaire (islesTransportV1.ts, islesVehicleDelaysStepV1)", "fleeFactor": 1, "recoverFactor": 0.25, "maxSeconds": 900},
    "kinds": {
     "metro": {"driver": "conducteur", "day": {"citadin": 5, "employe": 3, "lyceen": 1}, "night": {"citadin": 2, "sans-abri": 1}},
     "train": {"driver": "conducteur", "day": {"citadin": 4, "touriste": 2, "employe": 2}, "night": {"citadin": 2}},
