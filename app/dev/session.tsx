@@ -2,6 +2,8 @@
 
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MISSION_BY_ID } from "../game/data";
+import { trophyWallVisualForDefinitionId } from "../game/trophyVisualRegistry";
+import { mobilityTrophyHallSlots } from "../game/systems/mobility/ledger";
 import { DEFAULT_SHIP_ID, isShipId } from "../game/shipCatalogue";
 import { GameAudio, type GameMusicContext, type GameSfxId } from "../game/sound";
 import type { SoloV68RecognitionAudio } from "../game/FirstHuntSoloV68";
@@ -74,6 +76,12 @@ const DevExerciseScene = lazy(() => import("./exercise"));
 export default function DevTravelSession({ destination, onTravel, onExit }: DevTravelSessionProps) {
   const [save, setSave] = useState(() => prepareDevExercise(createDevSave(destination), destination.id));
   const saveRef = useRef(save);
+  const [trophyGarage, setTrophyGarage] = useState(false);
+  const trophyHallExercise = destination.id === "dev-trophy-hall";
+  const exhibition = trophyHallExercise ? save.trophies.flatMap(trophy => {
+    const visual = trophyWallVisualForDefinitionId(trophy.definitionId);
+    return visual ? [{ id: trophy.id, label: visual.name, image: visual.runtimeUrl }] : [];
+  }) : undefined;
   const readSave = useCallback(() => saveRef.current, []);
   const ownerRef = useRef(save.createdAt);
   const sessionAliveRef = useRef(false);
@@ -454,19 +462,28 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
               onExtract={progress => { setCradleProgress(structuredClone(progress)); setNotice(progress.crownClaimed ? 'Essai : crête extraite.' : 'Essai : repli sans crête.'); return true; }}
               onExit={exitSession} onSound={sound => audioRef.current?.playSfx(sound)} />}
             {destination.kind === "warp" && <WarpModuleBay save={save} onExit={exitSession} suspended={service !== null} />}
-            {destination.kind === "exercise" && !exerciseHunt && <DevExerciseScene exercise={destination.exercise} save={save} readSave={readSave}
+            {(destination.kind === "exercise" || trophyGarage) && !exerciseHunt && <DevExerciseScene
+              exercise={destination.kind === "exercise" ? destination.exercise : "mobility"} save={save} readSave={readSave}
               replaceSave={replaceSave} suspended={nativeSceneSuspended}
               ensureAudio={ensureAudio} createSceneAudio={createSceneAudio} onSound={playSound}
-              onRecognitionAudio={receiveRecognitionAudio} onNotify={setNotice} onClose={exitSession}
+              onRecognitionAudio={receiveRecognitionAudio} onNotify={setNotice} onClose={trophyGarage ? () => {
+                if (readSave().mobilityV1?.active || readSave().mountRidesV156?.active) {
+                  setNotice("Remise le véhicule ou la monture au sas avant de revenir à bord.");
+                  return;
+                }
+                setTrophyGarage(false);
+              } : exitSession}
               onOpenSettings={() => openService("settings")} onOpenCradle={() => leaveSession("cradle-entry")} />}
-            {destination.kind === "ship" && <ShipInterior25D
+            {destination.kind === "ship" && !trophyGarage && <ShipInterior25D
               appearance={save.appearance}
               loadout={save.loadout}
+              trophyDisplays={exhibition}
+              trophyHallSlots={mobilityTrophyHallSlots(save.mobilityV1)}
               rankLabel="Chasseur de test"
               selectedDestination="Accès direct aux lieux et aux chasses"
               suspended={service !== null}
               controlBindings={save.settings.controlBindings}
-              showShortcuts
+              showShortcuts={!trophyHallExercise}
               onOpenMap={() => openService("map")}
               onOpenArmory={() => openService("armory")}
               onOpenTrophies={() => openService("trophies")}
@@ -603,6 +620,7 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
           onClose={closeService}
           onService={openService}
           onTravel={onTravel}
+          onTrophyGarage={trophyHallExercise ? () => { setTrophyGarage(true); closeService(); } : undefined}
         />}
       </div>
     </section>

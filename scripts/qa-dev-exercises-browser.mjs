@@ -85,7 +85,7 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.equal(await page.locator("[data-dev-card]").count(), 15);
+    assert.equal(await page.locator("[data-dev-card]").count(), 17);
     await page.locator("[data-dev-search]").fill("Smart Disc");
     assert.equal(await page.locator("[data-dev-card]").count(), 2);
     await page.locator('[data-dev-launch="dev-forge"]').click();
@@ -270,6 +270,37 @@ try {
     await page.locator("[data-hound-current-order]").waitFor();
     await page.locator('[data-hound-field-order="recall"]').click();
     await page.locator('[data-hound-current-order="recall"]').waitFor();
+  });
+  await run("tournoi-et-porte-personnel", async () => {
+    await open("dev-mount-tournament");
+    await page.locator("#mobility-filter").selectOption("mount");
+    await page.locator('[data-mobility-model="war_kha_rha"]').click();
+    await page.locator("[data-mount-tournament-start]").click();
+    await page.locator('[data-mount-ride-arena="war-beasts"]').waitFor();
+    await page.keyboard.press("F8");
+    await page.locator("[data-dev-catalogue]").waitFor();
+    await open("dev-trophy-hall");
+    const ship = page.locator('[data-ship-interior="2.5d"]');
+    await ship.locator("[data-ship-plan-toggle]").click();
+    await ship.locator('[data-ship-guide="trophy-hall"]').click();
+    await ship.locator('[data-door-ready="true"]').filter({ has: page.locator('[data-ship-door-target="trophy-hall"]') }).waitFor();
+    await ship.focus();
+    await page.keyboard.press("KeyE");
+    const hall = page.locator('[data-ship-room="trophy-hall"][data-trophy-hall-slots="4"]');
+    await hall.locator('[data-ship-service-target="trophy-hall"][data-service-ready="true"]').waitFor();
+    await hall.focus();
+    await page.keyboard.press("KeyE");
+    await page.locator('[data-trophy-hall-refit="available"]').getByRole("button", { name: "Agrandir la salle · 120 Marques" }).click();
+    await page.locator('[data-trophy-hall-refit="installed"]').waitFor();
+    await page.getByRole("button", { name: "Revenir dans le lieu", exact: true }).click();
+    const enlarged = page.locator('[data-ship-room="trophy-hall"][data-trophy-hall-slots="6"]');
+    await enlarged.waitFor();
+    await enlarged.focus();
+    await page.keyboard.press("KeyE");
+    await page.getByRole("button", { name: "Ouvrir le garage de l’essai", exact: true }).click();
+    await page.locator('[data-mobility-model="trophy_carrier"]').click();
+    await page.getByRole("button", { name: "Piloter le porteur personnel", exact: true }).click();
+    await page.locator('[data-mobility-yard][data-route="trophy-convoy"]').waitFor();
   });
   await run("archipel-natif-en-memoire", async () => {
     await page.goto(new URL("/dev?lieu=dev-isles-world", origin).href);

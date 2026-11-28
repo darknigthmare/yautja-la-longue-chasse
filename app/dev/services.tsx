@@ -4,6 +4,8 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 import { ARMORS, CODEX_ENTRIES, DIFFICULTIES, GEAR, WEAPONS } from "../game/data";
 import { HUNTER_PRESETS, appearanceForPreset } from "../game/hunterLore";
 import { normalizeSave, recordInfractionOnSaveV147 } from "../game/save";
+import { TrophyHallRefitPanel, TrophyUsageSummaryV147 } from "../game/TrophyUsagesV147";
+import { actMobility } from "../game/systems/mobility/ledger";
 import { INFRACTIONS_V147 } from "../game/systems/honorTribunalV147";
 import type { ShipProgressionState } from "../game/systems/progression";
 import type { SaveGame } from "../game/types";
@@ -46,6 +48,7 @@ interface DevServicesProps {
   onClose: () => void;
   onService: (service: DevService) => void;
   onTravel: (destinationId: string) => void;
+  onTrophyGarage?: () => void;
 }
 
 const TITLES: Record<DevService, string> = {
@@ -58,7 +61,7 @@ const TITLES: Record<DevService, string> = {
 
 /** Small test controls where the campaign's UI is embedded inside GameClient.
  * Existing standalone medbay/training panels retain their real rules. */
-export default function DevServices({ service, save, progression, host, onSave, onProgressionChange, onNotify, onClose, onService, onTravel }: DevServicesProps) {
+export default function DevServices({ service, save, progression, host, onSave, onProgressionChange, onNotify, onClose, onService, onTravel, onTrophyGarage }: DevServicesProps) {
   const backRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { backRef.current?.focus({ preventScroll: true }); }, []);
   const visitable = service === "map"
@@ -126,7 +129,18 @@ export default function DevServices({ service, save, progression, host, onSave, 
       {CODEX_ENTRIES.map(entry => <details key={entry.id}><summary>{entry.title}</summary><p>{entry.text}</p></details>)}
     </div>}
 
-    {service === "trophies" && <div className={styles.empty}>
+    {service === "trophies" && onTrophyGarage && <div className={styles.empty}>
+      <TrophyUsageSummaryV147 save={save} />
+      <TrophyHallRefitPanel save={save} disabled={false} onRefit={command => {
+        const result = actMobility(save, command, { atPersonalTrophyHall: true });
+        if (result.accepted && result.state) onSave({
+          ...save, mobilityV1: result.state, profile: { ...save.profile, clanMarks: result.clanMarks },
+        });
+        onNotify(result.message);
+      }} />
+      {save.mobilityV1?.trophyHallRefit && <button type="button" onClick={onTrophyGarage}>Ouvrir le garage de l’essai</button>}
+    </div>}
+    {service === "trophies" && !onTrophyGarage && <div className={styles.empty}>
       <h3>Un chasseur de test sans trophée de campagne</h3>
       <p>La salle reste parcourable. Cet essai n’importe pas ta collection et n’attribue pas de trophées à ta partie.</p>
       <button type="button" onClick={() => onService("map")}>Tester une chasse</button>

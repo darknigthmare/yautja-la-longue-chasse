@@ -60,7 +60,7 @@ export default function NativePaths({ onSelect }: { onSelect: (id: string) => vo
       </NativePath>
 
       <NativePath label="Campagne · Skimmer des dunes et Porteur de trophées"
-        description="Sur Serekh‑9, extrais les mandibules de la Sandmaw et présente-les au comptoir des Forges. Pour le Porteur, expose un trophée à bord avant de demander le prêt.">
+        description="Extrais les mandibules de la Sandmaw pour le Skimmer. Après avoir exposé un trophée à bord, prends le Porteur en prêt ou agrandis la salle pour obtenir le tien.">
         <Link href="/" prefetch={false}>Reprendre une campagne pour les véhicules</Link>
       </NativePath>
       <NativePath label="Campagne · Équipiers de la triade et Brèche"
