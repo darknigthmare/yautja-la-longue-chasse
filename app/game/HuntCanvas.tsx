@@ -1,6 +1,7 @@
 "use client";
 
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
+import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
 import { gauntletFrontArmMatrixV145, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 import { createCorpseDiscoveryV112, stepCorpseDiscoveryV112, restoreCorpseDiscoveryV112,
@@ -832,6 +833,8 @@ interface GameState {
   heavyWearHitsV146?: HunterPieceIdV146[];
   /** V146: recoloured plasma (cosmetic only), undefined = authored colour. */
   plasmaColorV146?: string;
+  /** Transient biomask lock, reacquired after resuming a hunt. */
+  plasmaLock: HuntPlasmaLock | null;
   ecosystem: CorpseDiscoveryStateV112;
   huntAccessibility?: HuntAccessibilityV112;
   ritualAssistV112?: RitualAssistStateV112;
@@ -972,6 +975,10 @@ interface UiSnapshot {
   climbing: boolean;
   gearSlots: [GearSlotSnapshot, GearSlotSnapshot];
   checkpointLabel: string;
+  plasmaLock: HuntPlasmaLock | null;
+  plasmaChargeSeconds: number;
+  plasmaJammed: boolean;
+  plasmaCooldownSeconds: number;
   trophyExtraction: number;
   trophyCue: TrophyRitualAction | null;
   trophyCueIndex: number;
@@ -1097,6 +1104,10 @@ const EMPTY_UI: UiSnapshot = {
     },
   ],
   checkpointLabel: "Insertion",
+  plasmaLock: null,
+  plasmaChargeSeconds: 0,
+  plasmaJammed: false,
+  plasmaCooldownSeconds: 0,
   trophyExtraction: 0,
   trophyCue: null,
   trophyCueIndex: 0,
@@ -1584,6 +1595,7 @@ function makeGameState(
     camouflageV146,
     heavyWearHitsV146: [],
     plasmaColorV146: lightColorV146(appearance, "plasma", "") || undefined,
+    plasmaLock: null,
     ecosystem: createCorpseDiscoveryV112(huntRitesRunIdV77(mission.id, ecologyRunSeed)),
     flayingToolOwned: ownsFieldToolV111(inventory, "flaying-tool"),
     harvestArmorIdV112: loadout.armorId,
@@ -2655,6 +2667,7 @@ function restoreCheckpoint(
   return {
     ...state,
     insertion: restoredInsertion ?? state.insertion,
+    plasmaLock: null,
     ecosystem: restoredEcosystem,
     huntRites: restoredRites ?? state.huntRites,
     houndFieldV147: houndField,
@@ -3334,6 +3347,10 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     cloaked: state.player.cloaked,
     maskOn: state.player.maskOn,
     aiming: state.player.aiming,
+    plasmaLock: state.plasmaLock,
+    plasmaChargeSeconds: state.energyWeaponsLocked ? 0 : state.player.weaponChargeSeconds,
+    plasmaJammed: state.energyWeaponsLocked,
+    plasmaCooldownSeconds: state.player.weaponCooldown,
     climbing: state.player.climbing,
     gearSlots: state.arsenal.slots.map((slot) => ({
       gearId: slot.gearId,
@@ -4584,7 +4601,8 @@ function drawHunterLayered(
       "casterMuzzle",
       { pieceTint: { appearance, piece: "caster" } },
     );
-    if (player.aiming && player.maskOn && appearance.biomaskId) {
+    if (player.aiming && player.maskOn && appearance.biomaskId && !state.energyWeaponsLocked &&
+      equippedWeapon(loadout, player.activeWeaponSlot).id === "plasma-caster") {
       drawRegisteredLayer(
         context,
         assets.hunterPlasma.laser,
@@ -4665,6 +4683,9 @@ function drawAimAssist(
   const player = state.player;
   if (!player.aiming) return;
   const target = player.aimPoint;
+  const activeWeaponId = equippedWeapon(loadout, player.activeWeaponSlot).id;
+  const plasma = activeWeaponId === "plasma-caster";
+  const activeLock = plasma && !state.energyWeaponsLocked ? state.plasmaLock : null;
   const handWeaponId = selectedHandWeapon(
     loadout,
     player.activeWeaponSlot,
@@ -4679,7 +4700,7 @@ function drawAimAssist(
     : frame.anchors.muzzle;
   const color = lightColorV146(appearance, "laser", LASER_COLOR_HEX[appearance.laserColorId ?? "crimson"] ?? mission.palette.accent);
   context.save();
-  if (player.maskOn && appearance.biomaskId) {
+  if (player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
     context.strokeStyle = `${color}c8`;
     context.lineWidth = 1.25;
     context.globalAlpha = 0.76;
@@ -4704,13 +4725,24 @@ function drawAimAssist(
   context.moveTo(target.x, target.y + 9);
   context.lineTo(target.x, target.y + 29);
   context.stroke();
-  const activeWeaponId = equippedWeapon(
-    loadout,
-    player.activeWeaponSlot,
-  ).id;
+  if (activeLock) {
+    const { x, y } = activeLock.point;
+    const size = 44 - activeLock.progress * 9;
+    context.strokeStyle = activeLock.progress === 1 ? "#e7ffe7" : "#ffd689";
+    context.lineWidth = 2.4;
+    if (activeLock.progress < 1) context.setLineDash([6, 5]);
+    context.beginPath();
+    context.moveTo(x, y - size);
+    context.lineTo(x + size * 0.88, y + size * 0.52);
+    context.lineTo(x - size * 0.88, y + size * 0.52);
+    context.closePath();
+    context.stroke();
+    context.setLineDash([]);
+    context.strokeStyle = color;
+  }
   const chargeRatio = hunterWeaponChargeRatio(
     activeWeaponId,
-    player.weaponChargeSeconds,
+    plasma && state.energyWeaponsLocked ? 0 : player.weaponChargeSeconds,
   );
   if (chargeRatio > 0) {
     context.globalAlpha = 0.98;
@@ -7989,7 +8021,6 @@ function playerWeapon(
   player.stamina = Math.max(0, player.stamina - attack.staminaCost);
   if (attack.ammoCost > 0) player.weaponAmmo[slotIndex] -= 1;
   const speed = Math.max(420, attack.projectileSpeedPx);
-  const angle = player.aimAngle;
   const rigFrame = solvePlayerRigFrame(
     state,
     player,
@@ -7999,6 +8030,12 @@ function playerWeapon(
     weapon.id === "plasma-caster"
       ? rigFrame.anchors.muzzle
       : rigFrame.anchors.handGrip;
+  const plasmaLock = weapon.id === "plasma-caster" && player.aiming && player.maskOn
+    ? state.plasmaLock
+    : null;
+  const angle = plasmaLock?.progress === 1
+    ? Math.atan2(plasmaLock.point.y - projectileOrigin.y, plasmaLock.point.x - projectileOrigin.x)
+    : player.aimAngle;
   state.projectiles.push({
     id: state.nextProjectileId++,
     x: projectileOrigin.x,
@@ -8574,6 +8611,7 @@ function selectWeaponSlot(
   slotIndex: 0 | 1,
 ): void {
   if (state.player.activeWeaponSlot === slotIndex) return;
+  state.plasmaLock = null;
   state.player.activeWeaponSlot = slotIndex;
   state.player.weaponChargeSeconds = 0;
   const weapon = equippedWeapon(loadout, slotIndex);
@@ -8586,6 +8624,8 @@ function updateAimState(
   input: InputHub,
   loadout: Loadout,
   delta: number,
+  inventory: PlayerInventory,
+  appearance: HunterAppearance,
 ): void {
   const player = state.player;
   player.aiming = isHeld(input, "aim");
@@ -8593,8 +8633,10 @@ function updateAimState(
     loadout,
     player.activeWeaponSlot,
   ).id;
+  const plasmaAiming = player.aiming && activeWeaponId === "plasma-caster";
   if (
     player.aiming &&
+    !(plasmaAiming && state.energyWeaponsLocked) &&
     player.weaponCooldown <= 0 &&
     (activeWeaponId === "plasma-caster" || activeWeaponId === "yautja-bow")
   ) {
@@ -8623,39 +8665,56 @@ function updateAimState(
     ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
     ...(state.boss.active && state.boss.alive ? [state.boss] : []),
   ];
-  const nearest = targets
-    .map((enemy) => ({
-      enemy,
-      range: distance(origin, {
-        x: enemy.x + enemy.width / 2,
-        y: enemy.y + enemy.height / 2,
-      }),
-    }))
-    .filter((entry) => entry.range <= 920)
-    .sort((a, b) => a.range - b.range)[0]?.enemy;
-
-  // Controller assistance must not keep targeting the last mouse position.
-  if (player.aiming && input.pointerScreen && !input.gamepadHeld.has("aim")) {
-    player.aimPoint.x = clamp(
-      input.pointerScreen.x + state.cameraX,
-      0,
-      state.world.width,
-    );
+  // The latched gamepad aim still owns targeting after the trigger is released.
+  const usingGamepadAim = input.gamepadHeld.has("aim") ||
+    (input.accessibility?.aimInput === "toggle" && input.gamepadAimToggleV112 === true);
+  const pointer = player.aiming && !usingGamepadAim ? input.pointerScreen : null;
+  let aimPoint: Vec2 | null = null;
+  if (pointer) {
     const minimumAimY = state.world.missionId === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.minY
       : 18;
-    player.aimPoint.y = clamp(
-      input.pointerScreen.y + (state.cameraY ?? 0),
-      minimumAimY,
-      state.world.floorY - 18,
-    );
-  } else if (nearest) {
-    player.aimPoint.x = nearest.x + nearest.width / 2;
-    player.aimPoint.y = nearest.y + nearest.height * 0.42;
-  } else {
-    player.aimPoint.x = origin.x + player.facing * 780;
-    player.aimPoint.y = origin.y;
+    aimPoint = {
+      x: clamp(pointer.x + state.cameraX, 0, state.world.width),
+      y: clamp(pointer.y + (state.cameraY ?? 0), minimumAimY, state.world.floorY - 18),
+    };
   }
+
+  if (plasmaAiming) {
+    const weapon = effectiveWeaponStats("plasma-caster", inventory.weaponUpgrades["plasma-caster"]);
+    state.plasmaLock = player.maskOn && appearance.biomaskId && !state.energyWeaponsLocked
+      ? stepHuntPlasmaLock(state.plasmaLock, {
+          origin,
+          aimPoint,
+          maximumRange: weapon.rangePx,
+          targets: state.bossThermalVisibility >= 0.3 ? targets : targets.filter(enemy => !enemy.boss),
+          deltaSeconds: delta,
+          isBlocked: (from, to) => huntStructuralBarrierV94(from, to, state.world.platforms) ||
+            state.world.covers.some(cover => !state.brokenPillarIds.has(cover.id) &&
+              sweptProjectileImpactTime(from, to, 0, cover) !== null),
+        })
+      : null;
+    if (state.plasmaLock && (!aimPoint || state.plasmaLock.progress === 1)) {
+      aimPoint = state.plasmaLock.point;
+    }
+  } else {
+    state.plasmaLock = null;
+    if (!aimPoint) {
+      const nearest = targets
+        .map((enemy) => ({
+          enemy,
+          range: distance(origin, {
+            x: enemy.x + enemy.width / 2,
+            y: enemy.y + enemy.height / 2,
+          }),
+        }))
+        .filter((entry) => entry.range <= 920)
+        .sort((a, b) => a.range - b.range)[0]?.enemy;
+      if (nearest) aimPoint = { x: nearest.x + nearest.width / 2, y: nearest.y + nearest.height * 0.42 };
+    }
+  }
+  player.aimPoint.x = aimPoint?.x ?? origin.x + player.facing * 780;
+  player.aimPoint.y = aimPoint?.y ?? origin.y;
 
   const dx = player.aimPoint.x - origin.x;
   const dy = player.aimPoint.y - origin.y;
@@ -8816,8 +8875,6 @@ function updatePlayer(
       player.activeWeaponSlot === 0 ? 1 : 0,
     );
   }
-  updateAimState(state, input, loadout, delta);
-
   if (consume(input, "mask")) {
     if (!appearance.biomaskId) {
       announce(state, "Aucun biomask dans cette apparence.", 1.8, "routine");
@@ -8832,6 +8889,7 @@ function updatePlayer(
       queueSound(state, player.maskOn ? "mask-on" : "mask-off");
     }
   }
+  updateAimState(state, input, loadout, delta, inventory, appearance);
 
   syncSecondaryTrophyAnchorsV111(state);
   if (state.trophyExtracting && state.trophyRitual && !canContinueTrophyHarvestV111(state)) {
@@ -11341,6 +11399,7 @@ function stepGame(
   if (interruption) {
     state.paused = true;
     state.canopyTransfer = undefined;
+    state.plasmaLock = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
     input.pressed.clear();
     if (!wasPaused) announce(state, interruption === "gamepad-disconnected"
@@ -11354,6 +11413,7 @@ function stepGame(
   }
   if (state.paused) {
     state.canopyTransfer = undefined;
+    state.plasmaLock = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
     input.pressed.clear();
     if(input.gamepadRiteActionsV112)input.gamepadRiteActionsV112.length=0;
@@ -12346,6 +12406,7 @@ export default function HuntCanvas({
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
       game.paused = !game.paused;
+      game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastObservedPaused = game.paused;
       setUi(snapshot(game, mission));
@@ -12497,6 +12558,7 @@ export default function HuntCanvas({
       }
     };
     const onBlur = () => {
+      game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       input.gamepadDialogActions = [];
       input.previousGamepadButtons = [];
@@ -12758,6 +12820,20 @@ export default function HuntCanvas({
   );
 
   const weapon = equippedWeapon(loadout, ui.activeWeaponSlot);
+  const plasmaShot = weapon.id === "plasma-caster" && ui.aiming && !ui.paused
+    ? resolveHunterWeaponAttack(weapon.id, effectiveWeaponStats(weapon.id, inventory.weaponUpgrades[weapon.id]), ui.plasmaChargeSeconds)
+    : null;
+  const plasmaTargeting = ui.plasmaJammed ? "jammed"
+    : !ui.maskOn || !appearance.biomaskId ? "manual"
+      : ui.plasmaLock?.progress === 1 ? "locked"
+        : ui.plasmaLock ? "acquiring" : "searching";
+  const plasmaTargetingLabel = {
+    jammed: "Brouillage énergétique",
+    manual: "Visée libre · biomask retiré",
+    locked: "Cible verrouillée",
+    acquiring: "Acquisition de la cible",
+    searching: "Recherche de cible",
+  }[plasmaTargeting];
   const opening = missionOpeningV78(mission);
   const viewportDialogStyle = {
     "--hunt-accent": mission.palette.accent,
@@ -13231,6 +13307,25 @@ export default function HuntCanvas({
         ) : null}
       </div>
 
+      {assetsReady && plasmaShot && !huntDialogOpen && !missionOpeningOpen &&
+        ui.phase !== "dead" && ui.phase !== "finished" && (
+          <div style={styles.plasmaReadout} role="group" aria-label="Visée du Plasmacaster"
+            data-plasma-targeting={plasmaTargeting} data-plasma-target={ui.plasmaJammed ? undefined : ui.plasmaLock?.targetId}>
+            <strong role="status">{plasmaTargetingLabel}</strong>
+            {!ui.plasmaJammed && <>
+              <label>
+                Charge {Math.round(plasmaShot.chargeRatio * 100)} %
+                <meter min={0} max={1} value={plasmaShot.chargeRatio}
+                  style={styles.meter} aria-label="Charge du Plasmacaster" />
+              </label>
+              <span>
+                {ui.plasmaCooldownSeconds > 0 ? "Récupération · " : ""}
+                Tir suivant {Math.ceil(plasmaShot.energyCost)} énergie
+                {ui.energy < plasmaShot.energyCost ? " · énergie insuffisante" : ""}
+              </span>
+            </>}
+          </div>
+        )}
       {assetsReady && ui.canopyNavigationV112 && !huntDialogOpen && !missionOpeningOpen &&
         ui.phase !== "dead" && ui.phase !== "finished" && <HuntCanopyHudV112
           navigation={ui.canopyNavigationV112} bindings={activeBindings}
@@ -13587,6 +13682,16 @@ const styles: Record<string, CSSProperties> = {
     color: "#a7bbb4",
     fontSize: 12,
     letterSpacing: "0.1em",
+  },
+  plasmaReadout: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "6px 18px",
+    padding: "8px 14px",
+    fontSize: 13,
+    background: "#0b1717",
+    borderInline: "1px solid #7ab79e44",
   },
   resourceGrid: {
     display: "grid",
