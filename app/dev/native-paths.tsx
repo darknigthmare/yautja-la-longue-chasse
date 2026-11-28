@@ -5,6 +5,11 @@ import styles from "./dev-travel.module.css";
 
 const LOCAL_PATHS = [
   {
+    id: "dev-isles-world",
+    label: "The Isles · Archipel et Verdant",
+    description: "Ouvre l’archipel, la chasse libre ou la chasse inversée dans le vrai mode des Îles.",
+  },
+  {
     id: "mission-jungle-vey",
     label: "Oseris‑IV · Canopée, dépeçage et trophée",
     description: "Pars en chasse, grimpe par les appuis, utilise l’outil de dépeçage et termine l’extraction avec le trophée.",
@@ -48,10 +53,6 @@ export default function NativePaths({ onSelect }: { onSelect: (id: string) => vo
       <NativePath label="Voie O6 · Enfance, piste et départ"
         description="Dans la campagne O6, vérifie la cohorte, la piste de Saar, puis les choix du mentor et leur reprise depuis un jalon de cette voie.">
         <Link href="/" prefetch={false}>Ouvrir le menu Campagne</Link>
-      </NativePath>
-      <NativePath label="The Isles · Île de test et chasse inversée"
-        description="Choisis Modes de jeu, puis The Isles. Essaie la navigation sur l’île, puis la variante sur Verdant.">
-        <Link href="/" prefetch={false}>Ouvrir le menu des modes</Link>
       </NativePath>
       <NativePath label="Chroniques · Mausolée des Grandes Chasses"
         description="Dans Archives &amp; chroniques, ouvre DLC / Chroniques de chasse pour examiner les trophées et les traces de campagne disponibles.">
