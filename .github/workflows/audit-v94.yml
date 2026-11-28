@@ -493,6 +493,8 @@ jobs:
             /production/p0p1-20261109/qa/root/test-selection-current.json
             /production/clan-war-command-20261109/qa/ci/test-selection.json
             /production/clan-war-command-20261109/qa/ci/runtime-file-inputs.json
+            /content/the-pit/les-masques-brises/
+            /public/game/p0-sprites-20261113/warp/
             /public/game/warp-universe/20261109/199_module_baie_warp_fond.png
             /public/game/warp-universe/20261109/200_module_salle_avatar_fond.png
             /public/game/warp-universe/20261109/201_module_archiviste_yautja.png

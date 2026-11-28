@@ -1,0 +1,788 @@
+/** The Isles V1 · humans of the whole archipelago (`people` section of app/game/data/islesLivingWorldV1.json).
+ * Civilians the code forbids to hunt, armed factions, police and reinforcements, and the alert they raise.
+ * Like the fauna, the 48 × 49 km world keeps no list of its people: it is cut into cells of 64 m, and the people
+ * of a cell are a pure function of the cell, the seed, the world and the half of the day. Only the cells around
+ * the hunter come alive; who was killed is remembered for twenty game minutes, everything else is forgotten.
+ * Pure and deterministic: no engine, no clock of the machine, no Math.random. Same state, same input, same result. */
+import {heightAtV1, isShrubKindV1, isWalkableV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
+
+/** One type of person, as written in the data. `armed` decides the role: an unarmed person is a civilian the code protects. */
+export interface IslesPeopleTypeV1 {
+  label: string; armed: boolean; health: number;
+  /** Metres per second at a walk of full stride; running multiplies it. */
+  speed: number;
+  damage?: number;
+  /** Metres within which the weapon is fired. */
+  range?: number;
+  fireSeconds?: number;
+  /** Chance of a hit at point-blank range on a visible hunter. */
+  accuracy?: number;
+  /** Honour of a kill (armed types only). */
+  honor?: number;
+  specialist?: boolean;
+  /** Sees a cloaked hunter by its heat. */
+  thermal?: boolean;
+  /** Service the type belongs to ("police" | "armee"); only read when `tuning.reportNeedsCalls` is set. */
+  calls?: string;
+  /** Model drawn for the type; its id when absent. */
+  model?: string;
+}
+
+/** Head counts by type for one half of the day. */
+export type IslesPeopleCountsV1 = Record<string, number>;
+
+/** Every number of the module that the data does not already carry. The defaults are ISLES_PEOPLE_TUNING_V1; data may override any of them (`rules.tuning`). */
+export interface IslesPeopleTuningV1 {
+  /** Day is `dayFrom` ≤ hour < `dayTo`; the rest is night. */
+  dayFrom: number; dayTo: number;
+  /** A cell belongs to the nearest zone when its centre is within this distance of the anchor; `smallStamps` reach less far. */
+  zoneMeters: number; smallZoneMeters: number; smallStamps: string[];
+  /** Mean number of people in a peopled cell per head of the zone table, and the most a cell holds. Under one person of mean, fewer cells are peopled. */
+  cellShare: number; cellMost: number;
+  /** `perCell` of a zone whose stamp has no table of its own. */
+  defaultPerCell: number;
+  /** Outside the zones: this type passes by day, in this share of the cells, on the islands that list it in one of their zones. */
+  wildType: string; wildShare: number;
+  /** Tiles tried in a cell before a type gives up its place, and how many tiles the people of one group stand apart. */
+  spawnTries: number; groupSpread: number;
+  /** Seconds between two looks at the cells around the hunter, and how many new cells one look may compute. */
+  scanSeconds: number; cellsPerScan: number;
+  /** Once the surroundings are loaded, nobody appears nearer than `spawnClearMeters`; a killed person returns no nearer than `respawnClearMeters`. */
+  spawnClearMeters: number; respawnClearMeters: number;
+  /** Beyond this distance a person is not animated. */
+  liveRadius: number;
+  /** Eyes above the feet, the point of the hunter that is looked at, and what a bush, reeds or crops hide above their ground. */
+  eyeHeight: number; targetHeight: number; shrubCover: number;
+  /** Within `nearMeters` the vision cone does not matter. */
+  nearMeters: number;
+  /** A body is noticed within this distance, looked for every `lookSeconds`. */
+  corpseMeters: number; lookSeconds: number;
+  /** Share of a second of attention lost per second without seeing the hunter. */
+  forgetFactor: number;
+  /** Speed factors: quiet walk, civilian in flight, armed pursuit, search. */
+  walkFactor: number; runFactor: number; chaseFactor: number; searchFactor: number;
+  /** Highest step between two neighbouring tiles. */
+  stepMeters: number;
+  /** How far a civilian strolls and an armed person patrols from their place. */
+  wanderMeters: number; patrolMeters: number;
+  /** A fleeing civilian calms down this far from what frightened them, or after `fleeSeconds` out of sight. */
+  fleeMeters: number; fleeSeconds: number;
+  /** Seconds a person turns toward a noise. */
+  heedSeconds: number;
+  /** Seconds before the same person reports again, and before a new report may raise the alert one more level. */
+  reportAgainSeconds: number; raiseSeconds: number;
+  /** When true, only civilians and the armed types with `calls` raise the alert (gangs and poachers fight without calling anyone). */
+  reportNeedsCalls: boolean;
+  /** Seconds without seeing the hunter after which the trail is lost, then how long, how wide and by which legs the search goes. */
+  loseSeconds: number; searchSeconds: number; searchMeters: number; searchLegSeconds: number; approachSeconds: number;
+  /** Share of the search radius of the alert the reinforcements comb. */
+  responderSearchShare: number;
+  /** Weapon defaults for a type that lacks them, and the share of `fireSeconds` waited before the first shot. */
+  defaultRange: number; defaultFireSeconds: number; defaultAccuracy: number; drawFactor: number;
+  /** Aim: factor on a cloaked hunter, share of the accuracy lost at full range, and the share of the range beyond which the shooter closes in. */
+  cloakedAimFactor: number; farAimFactor: number; keepFactor: number;
+  /** Radians per second a person turns when looking around. */
+  scanTurn: number;
+  /** Honour factors of a kill with the blade and of a kill nobody saw. */
+  bladeFactor: number; unseenFactor: number;
+  /** Reinforcements appear between these distances of the last known point, on a tile the hunter cannot see when one is found in `responderTries` draws. */
+  responderMin: number; responderMax: number; responderTries: number;
+  /** Once the alert is over, reinforcements further than this are gone. */
+  standDownMeters: number;
+}
+
+/** Default numbers (design request of 28 November 2026). */
+export const ISLES_PEOPLE_TUNING_V1: IslesPeopleTuningV1 = {
+  dayFrom: 6, dayTo: 20, zoneMeters: 420, smallZoneMeters: 240, smallStamps: ["none", "camp", "ruins", "lighthouse"],
+  cellShare: 0.25, cellMost: 3, defaultPerCell: 0.5, wildType: "randonneur", wildShare: 0.02, spawnTries: 12, groupSpread: 2,
+  scanSeconds: 1, cellsPerScan: 6, spawnClearMeters: 40, respawnClearMeters: 60, liveRadius: 180,
+  eyeHeight: 1.6, targetHeight: 1.2, shrubCover: 1.1, nearMeters: 3, corpseMeters: 22, lookSeconds: 0.4, forgetFactor: 0.5,
+  walkFactor: 0.4, runFactor: 1.3, chaseFactor: 1.2, searchFactor: 1, stepMeters: 1, wanderMeters: 8, patrolMeters: 22,
+  fleeMeters: 60, fleeSeconds: 20, heedSeconds: 2, reportAgainSeconds: 20, raiseSeconds: 8, reportNeedsCalls: false,
+  loseSeconds: 8, searchSeconds: 20, searchMeters: 18, searchLegSeconds: 8, approachSeconds: 40, responderSearchShare: 0.5,
+  defaultRange: 20, defaultFireSeconds: 1.2, defaultAccuracy: 0.4, drawFactor: 0.5, cloakedAimFactor: 0.35, farAimFactor: 0.5, keepFactor: 0.8,
+  scanTurn: 1.2, bladeFactor: 1.25, unseenFactor: 1.2, responderMin: 60, responderMax: 90, responderTries: 16, standDownMeters: 60,
+};
+
+/** The `people` section of the living-world data (pass `living.people`), plus optional overrides of the tuning. */
+export interface IslesPeopleRulesV1 {
+  types: Record<string, IslesPeopleTypeV1>;
+  /** Killing an unarmed person is a grave fault: this honour, and this many alert levels at once. */
+  code: {faultHonor: number; faultAlert: number};
+  perception: {dayRange: number; nightRange: number; cloakedStill: number; cloakedMoving: number; coneDot: number; reportSeconds: number;
+    hearPlasma: number; thermalCloaked: number; civilianPanicRange: number};
+  /** `responders[service][level]` = head count by type; `searchRadius[level]` in metres. */
+  alert: {max: number; decaySeconds: number; searchRadius: number[]; responders: Record<string, Record<string, IslesPeopleCountsV1>>;
+    /** From this level on, the alert never falls by itself: only a return to a lair clears it. */
+    sticky?: number;
+    /** A death at `from` or above brings the hunter back at level `to`. */
+    respawn?: {from: number; to: number}};
+  population: {cellMeters: number; activeRadius: number; despawnRadius: number; maxActive: number; respawnMinutes: number};
+  /** Who is in a zone of this stamp by day and by night, and the chance that one of its cells is peopled. */
+  stamps: Record<string, {day?: IslesPeopleCountsV1; night?: IslesPeopleCountsV1; perCell: number}>;
+  /** Per island or islet: the service that answers an alert, and what is added in a given zone. */
+  islands: Record<string, {responder: string; factions?: string[]; zones: Record<string, {day?: IslesPeopleCountsV1; night?: IslesPeopleCountsV1}>}>;
+  tuning?: Partial<IslesPeopleTuningV1>;
+}
+
+/** What the module asks of the world; the result of createArchipelagoWorldV1 fits as it is. */
+export interface IslesPeopleWorldV1 {
+  map: IslesMapV1;
+  /** Anchor of every zone, in metres. `island` is the name of the land it stands on, as `placeAt` gives it. */
+  sites: {id: string; x: number; z: number; island: string; stamp: string}[];
+  /** `zone` is "<id> <name>" of the nearest zone on the same land. */
+  placeAt(x: number, z: number): {islandId: string; island: string; zone: string | null} | null;
+}
+
+/** Game time: `hour` in 0..24; `day` lets the twenty minutes of a kill span midnight and long skips. */
+export interface IslesPeopleClockV1 { hour: number; day?: number }
+/** `humanSight` scales how far eyes carry; `noiseCover` (0..1) is the share of a noise the weather drowns. */
+export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number }
+/** The hunter as people perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot);
+ * `thermalVisible: false` hides the heat of a cloaked hunter from thermal sights (true when absent). */
+export interface IslesPeoplePlayerV1 { x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; thermalVisible?: boolean }
+
+export type IslesPeopleRoleV1 = "civil" | "armed";
+export type IslesPeoplePeriodV1 = "day" | "night";
+
+/** People of one type in a cell, at their starting places. */
+export interface IslesPeopleGroupV1 {
+  /** `cellX:cellZ:d|n:index`: the people of the day and of the night are not the same. */
+  key: string;
+  cellX: number; cellZ: number; index: number;
+  type: string; role: IslesPeopleRoleV1; period: IslesPeoplePeriodV1;
+  islandId: string;
+  /** Id and stamp of the zone the cell belongs to; null for a passer-by outside every zone. */
+  zone: string | null; stamp: string | null;
+  /** Starting position of each member, in metres (y is the ground). */
+  members: {x: number; y: number; z: number}[];
+}
+
+/** What a person is doing. `alert`: has noticed something and watches it; `search`: looks for the hunter around a point. */
+export type IslesPeopleMoodV1 = "idle" | "walk" | "flee" | "alert" | "combat" | "search" | "dead";
+
+/** A living (or freshly killed) person near the hunter. Position is the feet, in metres; y is up. */
+export interface IslesPersonV1 {
+  /** `cellX:cellZ:d|n:groupIndex:memberIndex` for the people of a cell, `r<n>` for reinforcements. */
+  id: string;
+  group: string;
+  type: string; label: string; model: string;
+  role: IslesPeopleRoleV1; armed: boolean;
+  /** Sent by a service during an alert: belongs to no cell and leaves when the alert is over. */
+  responder: boolean;
+  /** Half of the day the person belongs to; null for reinforcements. */
+  period: IslesPeoplePeriodV1 | null;
+  x: number; y: number; z: number; yaw: number;
+  homeX: number; homeZ: number; goalX: number; goalZ: number;
+  /** Last place the person knows the hunter (or what frightened or intrigued them) to be. */
+  lastX: number; lastZ: number;
+  health: number; maxHealth: number;
+  state: IslesPeopleMoodV1;
+  dead: boolean;
+  /** Order of the death among the bodies of this state (0 while alive). */
+  serial: number;
+  /** Highest `serial` of the bodies this person already reacted to. */
+  bodySeen: number;
+  /** Set by damageIslesPeopleV1, read by the next step. */
+  struck: boolean;
+  /** Sees the hunter during this step. */
+  seeing: boolean;
+  /** Seconds of attention given to the hunter (up to `reportSeconds`), and seconds since it was last seen. */
+  seen: number; unseen: number;
+  /** Seconds left in the current pause or leg, and in the current search. */
+  timer: number; mind: number;
+  fireTimer: number; reportTimer: number; lookTimer: number;
+  /** Side tried first when the way is blocked. */
+  turn: number;
+}
+
+/** The alert of the humans. `quiet`: seconds toward the next step down; `hold`: seconds before a report may raise it again;
+ * `reinforced`: highest level whose reinforcements were sent; `searchRadius`: metres searched around (x, z) at this level. */
+export interface IslesPeopleAlertStateV1 { level: number; x: number; z: number; quiet: number; hold: number; reinforced: number; searchRadius: number }
+
+/** Everything the module remembers. Plain data: it can be saved or sent as it is. */
+export interface IslesPeopleStateV1 {
+  seed: number;
+  /** Seeded generator of the live behaviour (strolls, shots, where reinforcements appear). */
+  rng: number;
+  /** Game minutes elapsed since the first step. */
+  minutes: number;
+  lastClock: number | null;
+  scanTimer: number;
+  scanCell: string;
+  /** Half of the day the loaded cells were computed for. */
+  period: IslesPeoplePeriodV1 | null;
+  /** True once the cells around the hunter were all loaded a first time. */
+  settled: boolean;
+  /** Groups of the cells around the hunter, kept only while they are near. */
+  cells: Record<string, IslesPeopleGroupV1[]>;
+  /** Person id → game minute of the death. */
+  killed: Record<string, number>;
+  /** Number of deaths so far, and of reinforcements sent. */
+  deaths: number; nextId: number;
+  alert: IslesPeopleAlertStateV1;
+  people: IslesPersonV1[];
+}
+
+export type IslesPeopleEventV1 =
+  /** A person gave the alarm; `level` is the alert after it. */
+  | {type: "report"; by: string; level: number}
+  /** A shot at the hunter; `damage` is 0 when it missed. */
+  | {type: "shot"; by: string; hit: boolean; damage: number}
+  /** Civilians who started to run during this step. */
+  | {type: "panic"; count: number}
+  | {type: "reinforcements"; service: string; level: number; count: number}
+  /** The alert fell back to 0. */
+  | {type: "lost"};
+
+/** One person as the renderer needs it. */
+export interface IslesPeopleViewV1 {
+  id: string; type: string; label: string; model: string; armed: boolean;
+  x: number; y: number; z: number; yaw: number;
+  state: IslesPeopleMoodV1; dead: boolean; health01: number; seeing: boolean;
+}
+
+const RING: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+/** Points of a cell (shares of its side) looked at when its centre is at sea: a quay or a pier may still stand in it. */
+const QUARTERS: [number, number][] = [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]];
+/** Rounding guard for sums of time steps. */
+const EPSILON = 1e-6;
+
+function hashInt(a: number, b: number, c: number, d: number): number {
+  let h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263) ^ Math.imul(c | 0, 2246822519) ^ Math.imul(d | 0, 3266489917);
+  h = Math.imul(h ^ (h >>> 15), 2246822519);
+  h = Math.imul(h ^ (h >>> 13), 3266489917);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+/** Next value in [0, 1) of the generator kept in `holder.rng` (mulberry32). */
+function draw(holder: {rng: number}): number {
+  holder.rng = (holder.rng + 0x6D2B79F5) | 0;
+  let v = Math.imul(holder.rng ^ (holder.rng >>> 15), 1 | holder.rng);
+  v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v;
+  return ((v ^ (v >>> 14)) >>> 0) / 4294967296;
+}
+
+const tuningOf = (rules: IslesPeopleRulesV1): IslesPeopleTuningV1 => rules.tuning ? {...ISLES_PEOPLE_TUNING_V1, ...rules.tuning} : ISLES_PEOPLE_TUNING_V1;
+const radiusOf = (rules: IslesPeopleRulesV1, level: number): number => rules.alert.searchRadius[level] ?? 0;
+
+/** Whether it is day for the people: 6 h to 20 h. */
+export function islesPeopleDayV1(hour: number, tuning: IslesPeopleTuningV1 = ISLES_PEOPLE_TUNING_V1): boolean {
+  const h = ((hour % 24) + 24) % 24;
+  return h >= tuning.dayFrom && h < tuning.dayTo;
+}
+
+/** Distance in metres at which a person of this type can see the hunter: the day or night range of the data, or the cloaked
+ * ranges (still, moving), scaled by the weather; a thermal sight keeps a cloaked hunter in view up to `thermalCloaked`. */
+export function islesPeopleSightV1(rules: IslesPeopleRulesV1, type: {thermal?: boolean} | undefined, clock: IslesPeopleClockV1, weather: IslesPeopleWeatherV1,
+  player: {cloaked: boolean; moving: boolean; thermalVisible?: boolean}): number {
+  const per = rules.perception, day = islesPeopleDayV1(clock.hour, tuningOf(rules));
+  let range = (player.cloaked ? (player.moving ? per.cloakedMoving : per.cloakedStill) : day ? per.dayRange : per.nightRange) * weather.humanSight;
+  if (player.cloaked && type?.thermal && player.thermalVisible !== false) range = Math.max(range, per.thermalCloaked);
+  return range;
+}
+
+/** Whether a person can stand on a tile: walkable ground, neither water (a ford included) nor lava, never a building or a tree. */
+function stands(map: IslesMapV1, tx: number, tz: number): boolean {
+  const kind = kindAtV1(map, tx, tz);
+  return kind !== "ford" && kind !== "lava" && isWalkableV1(map, tx, tz);
+}
+
+/** Line of sight over the tile columns of a world with relief (the same idea as lineOfSightFreeV1, whose bush cover is an absolute height):
+ * the ray must pass above every column between the two ends; bushes, reeds and crops hide `cover` metres above their ground. */
+function clearView(map: IslesMapV1, cover: number, fx: number, fy: number, fz: number, tx: number, ty: number, tz: number): boolean {
+  const tile = map.tileMeters, steps = Math.max(1, Math.ceil(Math.hypot(tx - fx, tz - fz) / (tile / 2)));
+  const ax = Math.floor(fx / tile), az = Math.floor(fz / tile), bx = Math.floor(tx / tile), bz = Math.floor(tz / tile);
+  for (let i = 1; i < steps; i++) {
+    const k = i / steps, cx = Math.floor((fx + (tx - fx) * k) / tile), cz = Math.floor((fz + (tz - fz) * k) / tile);
+    if ((cx === ax && cz === az) || (cx === bx && cz === bz)) continue;
+    if (fy + (ty - fy) * k < heightAtV1(map, cx, cz) + (isShrubKindV1(kindAtV1(map, cx, cz)) ? cover : 0)) return false;
+  }
+  return true;
+}
+
+/** People of one cell of 64 m. The cell belongs to the zone whose anchor is the nearest on its land, within 420 m of it
+ * (240 m for the stamps of `smallStamps`); the table of the stamp for the half of the day, plus what the island adds to that zone,
+ * gives the proportions. A cell is peopled with the chance `perCell` and then holds 1 to 3 people; the mean follows the size of the
+ * table (a quarter of a person per head, so a zone is emptier at night), and under one person of mean fewer cells are peopled.
+ * Outside the zones nobody lives, except a rare hiker by day on the islands that have hikers.
+ * Everybody starts on a walkable tile, never in water nor on a building. Deterministic and without memory. */
+export function islesPeopleCellV1(rules: IslesPeopleRulesV1, world: IslesPeopleWorldV1, cellX: number, cellZ: number, seed: number, clock: IslesPeopleClockV1): IslesPeopleGroupV1[] {
+  const t = tuningOf(rules), map = world.map, tile = map.tileMeters, span = Math.max(1, Math.round(rules.population.cellMeters / tile)), x0 = cellX * span, z0 = cellZ * span;
+  const centerX = (x0 + span / 2) * tile, centerZ = (z0 + span / 2) * tile;
+  let place = world.placeAt(centerX, centerZ);
+  for (const [fx, fz] of QUARTERS) { if (place) break; place = world.placeAt((x0 + span * fx) * tile, (z0 + span * fz) * tile); }
+  const island = place ? rules.islands[place.islandId] : undefined;
+  if (!place || !island) return [];
+  const day = islesPeopleDayV1(clock.hour, t), period: IslesPeoplePeriodV1 = day ? "day" : "night";
+  const zoneId = place.zone === null ? null : place.zone.split(" ")[0], site = zoneId === null ? undefined : world.sites.find(item => item.id === zoneId);
+  const table: IslesPeopleCountsV1 = {};
+  let chance = 0, zone: string | null = null, stamp: string | null = null;
+  if (site && Math.hypot(site.x - centerX, site.z - centerZ) <= (t.smallStamps.includes(site.stamp) ? t.smallZoneMeters : t.zoneMeters)) {
+    const base = rules.stamps[site.stamp];
+    // A zone marked `replace` ignores the table of its stamp: an evacuated town has no townspeople.
+    const own = island.zones[site.id] as (typeof island.zones)[string] & {replace?: boolean} | undefined;
+    for (const counts of [own?.replace ? undefined : base?.[period], own?.[period]]) for (const [type, n] of Object.entries(counts ?? {})) {
+      if (rules.types[type] && n > 0) table[type] = (table[type] ?? 0) + n;
+    }
+    chance = base?.perCell ?? t.defaultPerCell; zone = site.id; stamp = site.stamp;
+  } else if (day && rules.types[t.wildType]) {
+    const landName = place.island;
+    const listed = (counts?: IslesPeopleCountsV1) => (counts?.[t.wildType] ?? 0) > 0;
+    const hikers = Object.values(island.zones).some(extra => listed(extra.day) || listed(extra.night))
+      || world.sites.some(item => item.island === landName && (listed(rules.stamps[item.stamp]?.day) || listed(rules.stamps[item.stamp]?.night)));
+    if (hikers) { table[t.wildType] = 1; chance = t.wildShare; }
+  }
+  const types = Object.keys(table), total = types.reduce((sum, type) => sum + table[type], 0);
+  if (!types.length || chance <= 0) return [];
+  let mean = Math.min(t.cellMost, total * t.cellShare);
+  if (zone === null) mean = 1;
+  else if (mean < 1) { chance *= mean; mean = 1; }
+  const holder = {rng: hashInt(cellX, cellZ, seed, day ? 1301 : 1303)}, random = () => draw(holder);
+  if (random() >= chance) return [];
+  let count = 1;
+  for (let extra = 1; extra < t.cellMost; extra++) if (random() < (mean - 1) / Math.max(1, t.cellMost - 1)) count++;
+  // Who they are: one weighted draw per person; people of the same type stand together.
+  const heads = new Map<string, number>();
+  for (let i = 0; i < count; i++) {
+    let roll = random() * total, pick = 0;
+    while (pick < types.length - 1 && (roll -= table[types[pick]]) >= 0) pick++;
+    heads.set(types[pick], (heads.get(types[pick]) ?? 0) + 1);
+  }
+  /** A tile to start on: one can stand there and walk to a neighbour. */
+  const suits = (tx: number, tz: number) => stands(map, tx, tz)
+    && RING.some(([dx, dz]) => stands(map, tx + dx, tz + dz) && Math.abs(heightAtV1(map, tx + dx, tz + dz) - heightAtV1(map, tx, tz)) <= t.stepMeters);
+  const groups: IslesPeopleGroupV1[] = [];
+  for (const [type, size] of heads) {
+    let anchor: [number, number] | null = null;
+    for (let tries = 0; tries < t.spawnTries && !anchor; tries++) {
+      const tx = x0 + Math.floor(random() * span), tz = z0 + Math.floor(random() * span);
+      if (suits(tx, tz)) anchor = [tx, tz];
+    }
+    if (!anchor) continue;
+    const members: IslesPeopleGroupV1["members"] = [];
+    for (let m = 0; m < size; m++) {
+      let [tx, tz] = anchor;
+      for (let tries = 0; m > 0 && tries < 6; tries++) {
+        const nx = anchor[0] + Math.round((random() * 2 - 1) * t.groupSpread), nz = anchor[1] + Math.round((random() * 2 - 1) * t.groupSpread);
+        if (suits(nx, nz)) { tx = nx; tz = nz; break; }
+      }
+      members.push({x: (tx + 0.2 + random() * 0.6) * tile, y: heightAtV1(map, tx, tz), z: (tz + 0.2 + random() * 0.6) * tile});
+    }
+    const index = groups.length;
+    groups.push({key: cellX + ":" + cellZ + ":" + (day ? "d" : "n") + ":" + index, cellX, cellZ, index, type, role: rules.types[type].armed ? "armed" : "civil", period,
+      islandId: place.islandId, zone, stamp, members});
+  }
+  return groups;
+}
+
+/** Nobody yet, no alert: the first steps fill the surroundings of the hunter. */
+export function createIslesPeopleV1(seed: number): IslesPeopleStateV1 {
+  return {seed, rng: hashInt(seed, 53, 11, 2026), minutes: 0, lastClock: null, scanTimer: 0, scanCell: "", period: null, settled: false, cells: {}, killed: {},
+    deaths: 0, nextId: 1, alert: {level: 0, x: 0, z: 0, quiet: 0, hold: 0, reinforced: 0, searchRadius: 0}, people: []};
+}
+
+interface StepContext {
+  t: IslesPeopleTuningV1; rules: IslesPeopleRulesV1; map: IslesMapV1; player: IslesPeoplePlayerV1; weather: IslesPeopleWeatherV1; dt: number;
+  day: boolean;
+  /** Reach in metres of the noise of this step, once the weather has covered its share. */
+  heard: number;
+  random: () => number; events: IslesPeopleEventV1[];
+  alert: IslesPeopleAlertStateV1;
+  /** Bodies lying around, in the order of the deaths. */
+  bodies: IslesPersonV1[];
+  /** Civilians who started to run during this step. */
+  panic: number;
+}
+
+/** A new person of a type at a place. */
+function makePerson(rules: IslesPeopleRulesV1, id: string, group: string, type: string, at: {x: number; y: number; z: number}, yaw: number, turn: number,
+  more: Partial<IslesPersonV1> = {}): IslesPersonV1 {
+  const kind = rules.types[type];
+  return {id, group, type, label: kind.label, model: kind.model ?? type, role: kind.armed ? "armed" : "civil", armed: kind.armed, responder: false, period: null,
+    x: at.x, y: at.y, z: at.z, yaw, homeX: at.x, homeZ: at.z, goalX: at.x, goalZ: at.z, lastX: at.x, lastZ: at.z, health: kind.health, maxHealth: kind.health,
+    state: "idle", dead: false, serial: 0, bodySeen: 0, struck: false, seeing: false, seen: 0, unseen: 0, timer: 0, mind: 0, fireTimer: 0, reportTimer: 0, lookTimer: 0, turn, ...more};
+}
+
+/** Whether a person can pass from one tile to a neighbour: ground one can stand on, a step of 1 m at most. */
+function passable(c: StepContext, fromX: number, fromZ: number, toX: number, toZ: number): boolean {
+  if (fromX === toX && fromZ === toZ) return true;
+  return stands(c.map, toX, toZ) && Math.abs(heightAtV1(c.map, toX, toZ) - heightAtV1(c.map, fromX, fromZ)) <= c.t.stepMeters;
+}
+
+/** Moves toward a direction, turning aside when the way is blocked. Returns false when nothing was possible. */
+function walk(c: StepContext, p: IslesPersonV1, dirX: number, dirZ: number, speed: number): boolean {
+  const length = Math.hypot(dirX, dirZ), distance = speed * c.dt;
+  if (length < 1e-6 || distance <= 0) return false;
+  const tile = c.map.tileMeters, steps = Math.max(1, Math.ceil(distance / (tile / 2))), hop = distance / steps, heading = Math.atan2(dirX, dirZ);
+  let moved = false;
+  for (let s = 0; s < steps; s++) {
+    const fromX = Math.floor(p.x / tile), fromZ = Math.floor(p.z / tile);
+    let done = false;
+    for (const offset of [0, 0.7 * p.turn, -0.7 * p.turn, 1.4 * p.turn, -1.4 * p.turn]) {
+      const yaw = heading + offset, nx = p.x + Math.sin(yaw) * hop, nz = p.z + Math.cos(yaw) * hop;
+      if (!passable(c, fromX, fromZ, Math.floor(nx / tile), Math.floor(nz / tile))) continue;
+      p.x = nx; p.z = nz; p.yaw = yaw;
+      if (offset !== 0) p.turn = Math.sign(offset);
+      done = moved = true;
+      break;
+    }
+    if (!done) { p.turn = -p.turn; break; }
+  }
+  p.y = heightAtV1(c.map, Math.floor(p.x / tile), Math.floor(p.z / tile));
+  return moved;
+}
+
+/** Quiet life: pauses and short walks around one's place (a patrol is the same, wider). */
+function stroll(c: StepContext, p: IslesPersonV1, reach: number, speed: number): void {
+  if (p.state === "walk") {
+    const gx = p.goalX - p.x, gz = p.goalZ - p.z;
+    p.timer -= c.dt;
+    if (Math.hypot(gx, gz) < 1 || p.timer <= 0 || !walk(c, p, gx, gz, speed)) { p.state = "idle"; p.timer = 2 + c.random() * 5; }
+    return;
+  }
+  if (p.state !== "idle") { p.state = "idle"; p.timer = 1 + c.random() * 4; }
+  p.timer -= c.dt;
+  if (p.timer > 0) return;
+  const angle = c.random() * Math.PI * 2, far = (0.3 + 0.7 * c.random()) * reach;
+  p.goalX = p.homeX + Math.sin(angle) * far; p.goalZ = p.homeZ + Math.cos(angle) * far;
+  p.state = "walk"; p.timer = 6 + reach / Math.max(0.1, speed);
+}
+
+/** Whether the person sees the hunter: within the range of the light, the cloak and the weather, inside the vision cone
+ * (somebody on their guard looks all around), and with a clear line between the eyes and the body. */
+function perceives(c: StepContext, p: IslesPersonV1, range: number, dx: number, dz: number, d: number): boolean {
+  const {t, player} = c;
+  if (d > range) return false;
+  const wary = p.state === "flee" || p.state === "alert" || p.state === "combat";
+  if (d > t.nearMeters && !wary && (Math.sin(p.yaw) * dx + Math.cos(p.yaw) * dz) / d < c.rules.perception.coneDot) return false;
+  return clearView(c.map, t.shrubCover, p.x, p.y + t.eyeHeight, p.z, player.x, player.y + t.targetHeight, player.z);
+}
+
+/** First body the person has not reacted to yet and can see from where they stand. */
+function bodyInSight(c: StepContext, p: IslesPersonV1): IslesPersonV1 | null {
+  const {t} = c, per = c.rules.perception, range = Math.min(t.corpseMeters, (c.day ? per.dayRange : per.nightRange) * c.weather.humanSight);
+  let found: IslesPersonV1 | null = null;
+  for (const body of c.bodies) {
+    if (body.serial <= p.bodySeen || body === p) continue;
+    const dx = body.x - p.x, dz = body.z - p.z, d = Math.hypot(dx, dz);
+    if (d > range || (d > t.nearMeters && (Math.sin(p.yaw) * dx + Math.cos(p.yaw) * dz) / d < per.coneDot)) continue;
+    if (!clearView(c.map, t.shrubCover, p.x, p.y + t.eyeHeight, p.z, body.x, body.y + 0.4, body.z)) continue;
+    found ??= body;
+    p.bodySeen = Math.max(p.bodySeen, body.serial);
+  }
+  return found;
+}
+
+/** Sets the alert to a level and to the radius searched at that level. */
+function setLevel(rules: IslesPeopleRulesV1, alert: IslesPeopleAlertStateV1, level: number): void {
+  alert.level = Math.max(0, Math.min(rules.alert.max, level));
+  alert.searchRadius = radiusOf(rules, alert.level);
+  alert.reinforced = Math.min(alert.reinforced, alert.level);
+}
+
+/** The person gives the alarm: the alert moves to where they know the hunter to be, and rises one level
+ * unless it already rose during the last 8 s. */
+function report(c: StepContext, p: IslesPersonV1): void {
+  const {t, alert} = c;
+  p.reportTimer = t.reportAgainSeconds;
+  if (t.reportNeedsCalls && p.armed && !c.rules.types[p.type].calls) return;
+  alert.x = p.lastX; alert.z = p.lastZ; alert.quiet = 0;
+  if (alert.hold <= 0 && alert.level < c.rules.alert.max) { setLevel(c.rules, alert, alert.level + 1); alert.hold = t.raiseSeconds; }
+  c.events.push({type: "report", by: p.id, level: alert.level});
+}
+
+/** Starts looking for the hunter around a point. */
+function seek(c: StepContext, p: IslesPersonV1, x: number, z: number): void {
+  p.state = "search"; p.lastX = x; p.lastZ = z; p.goalX = x; p.goalZ = z; p.mind = c.t.searchSeconds; p.timer = c.t.approachSeconds;
+}
+
+/** Search: go to the point, then comb its surroundings by short legs. Reinforcements comb the search radius of the alert while it lasts. */
+function searching(c: StepContext, p: IslesPersonV1, speed: number): void {
+  const {t, alert} = c, called = p.responder && alert.level > 0;
+  p.mind -= c.dt;
+  if (p.mind <= 0 && !called) {
+    p.state = "idle"; p.timer = 1 + c.random() * 3;
+    if (!p.responder) { p.homeX = p.x; p.homeZ = p.z; }
+    return;
+  }
+  const gx = p.goalX - p.x, gz = p.goalZ - p.z;
+  p.timer -= c.dt;
+  if (Math.hypot(gx, gz) >= 1.5 && p.timer > 0 && walk(c, p, gx, gz, speed * t.searchFactor)) return;
+  const centerX = called ? alert.x : p.lastX, centerZ = called ? alert.z : p.lastZ;
+  const angle = c.random() * Math.PI * 2, far = Math.sqrt(c.random()) * (called ? Math.max(t.searchMeters, alert.searchRadius * t.responderSearchShare) : t.searchMeters);
+  p.goalX = centerX + Math.sin(angle) * far; p.goalZ = centerZ + Math.cos(angle) * far; p.timer = t.searchLegSeconds;
+}
+
+/** A civilian: strolls, stops to watch a hunter seen from afar, runs from one seen up close, from a blow or from a body,
+ * and gives the alarm after `reportSeconds` of looking at the hunter. */
+function civilian(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number, d: number, sees: boolean, struck: boolean, body: IslesPersonV1 | null): void {
+  const {t} = c, per = c.rules.perception;
+  if (p.state !== "flee" && (struck || (sees && d <= per.civilianPanicRange) || body)) {
+    if (body && !struck && !sees) { p.lastX = body.x; p.lastZ = body.z; }
+    p.state = "flee"; p.timer = t.fleeSeconds; c.panic++;
+  }
+  if (p.seen >= per.reportSeconds - EPSILON && p.reportTimer <= 0) report(c, p);
+  if (p.state === "flee") {
+    const awayX = p.x - p.lastX, awayZ = p.z - p.lastZ, away = Math.hypot(awayX, awayZ);
+    p.timer -= c.dt;
+    if (!sees && (away >= t.fleeMeters || p.timer <= 0)) { p.state = "idle"; p.timer = 2 + c.random() * 4; p.homeX = p.x; p.homeZ = p.z; return; }
+    if (away > 0.01) walk(c, p, awayX, awayZ, kind.speed * t.runFactor); else walk(c, p, Math.sin(p.yaw), Math.cos(p.yaw), kind.speed * t.runFactor);
+    return;
+  }
+  if (sees || (c.heard > 0 && d <= c.heard)) {
+    p.state = "alert"; p.timer = t.heedSeconds;
+    if (d > 0.01) p.yaw = Math.atan2(dx, dz);
+    return;
+  }
+  if (p.state === "alert") { p.timer -= c.dt; if (p.timer > 0) return; }
+  stroll(c, p, t.wanderMeters, kind.speed * t.walkFactor);
+}
+
+/** An armed person: patrols; watches a hunter just seen, then reports and engages (fires within range, closes in otherwise);
+ * loses the trail after 8 s without seeing it and searches around the last known point; goes to look at a noise or a body. */
+function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number, d: number, sees: boolean, struck: boolean, body: IslesPersonV1 | null): void {
+  const {t, player} = c, per = c.rules.perception;
+  if (p.state !== "combat" && (struck || sees)) {
+    if (struck || p.seen >= per.reportSeconds - EPSILON) { p.state = "combat"; p.fireTimer = Math.max(p.fireTimer, (kind.fireSeconds ?? t.defaultFireSeconds) * t.drawFactor); }
+    else { p.state = "alert"; if (d > 0.01) p.yaw = Math.atan2(dx, dz); return; }
+  }
+  if (p.seen >= per.reportSeconds - EPSILON && p.reportTimer <= 0) report(c, p);
+  if (p.state === "combat") {
+    if (sees || p.unseen < t.loseSeconds) {
+      const range = kind.range ?? t.defaultRange;
+      if (sees && d <= range) {
+        if (d > 0.01) p.yaw = Math.atan2(dx, dz);
+        if (p.fireTimer <= 0) {
+          p.fireTimer = kind.fireSeconds ?? t.defaultFireSeconds;
+          const chance = (kind.accuracy ?? t.defaultAccuracy) * (player.cloaked ? t.cloakedAimFactor : 1) * (1 - t.farAimFactor * d / range);
+          const hit = c.random() < chance;
+          c.events.push({type: "shot", by: p.id, hit, damage: hit ? kind.damage ?? 0 : 0});
+        } else if (d > range * t.keepFactor) walk(c, p, dx, dz, kind.speed * t.chaseFactor);
+        return;
+      }
+      // Out of range or out of sight: run to the hunter, or to where it was last seen, and look around there.
+      const gx = sees ? dx : p.lastX - p.x, gz = sees ? dz : p.lastZ - p.z;
+      if (Math.hypot(gx, gz) > 1.5) walk(c, p, gx, gz, kind.speed * t.chaseFactor); else p.yaw += t.scanTurn * c.dt;
+      return;
+    }
+    seek(c, p, p.lastX, p.lastZ);
+  } else if (p.state === "alert") seek(c, p, p.lastX, p.lastZ);
+  else if (c.heard > 0 && d <= c.heard) seek(c, p, player.x, player.z);
+  else if (body) seek(c, p, body.x, body.z);
+  else if (p.responder && c.alert.level > 0 && p.state !== "search") seek(c, p, c.alert.x, c.alert.z);
+  if (p.state === "search") searching(c, p, kind.speed);
+  else stroll(c, p, t.patrolMeters, kind.speed * t.walkFactor);
+}
+
+/** One person, one step: eyes, ears, then the behaviour of the role. */
+function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range: number): void {
+  const {t, player} = c, dx = player.x - p.x, dz = player.z - p.z, d = Math.hypot(dx, dz);
+  p.fireTimer = Math.max(0, p.fireTimer - c.dt);
+  p.reportTimer = Math.max(0, p.reportTimer - c.dt);
+  const struck = p.struck, sees = perceives(c, p, range, dx, dz, d);
+  p.struck = false; p.seeing = sees;
+  if (sees) { p.seen = Math.min(c.rules.perception.reportSeconds, p.seen + c.dt); p.unseen = 0; p.lastX = player.x; p.lastZ = player.z; }
+  else { p.seen = Math.max(0, p.seen - c.dt * t.forgetFactor); p.unseen += c.dt; }
+  // A blow tells where it came from, and is reason enough to give the alarm.
+  if (struck) { p.lastX = player.x; p.lastZ = player.z; p.seen = c.rules.perception.reportSeconds; p.unseen = 0; p.reportTimer = 0; }
+  let body: IslesPersonV1 | null = null;
+  p.lookTimer -= c.dt;
+  if (p.lookTimer <= 0 && c.bodies.length) { p.lookTimer = t.lookSeconds; body = bodyInSight(c, p); }
+  if (p.armed) gunman(c, p, kind, dx, dz, d, sees, struck, body); else civilian(c, p, kind, dx, dz, d, sees, struck, body);
+}
+
+/** Loads the people of the cells within reach (the nearest first, a few per call), drops who is far or belongs to the other half
+ * of the day, and lets the nearest missing people appear. Returns true while cells are still waiting to be computed. */
+function populate(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, world: IslesPeopleWorldV1, player: IslesPeoplePlayerV1, clock: IslesPeopleClockV1, t: IslesPeopleTuningV1): boolean {
+  const pop = rules.population, size = pop.cellMeters, reach = Math.ceil(pop.activeRadius / size), pcx = Math.floor(player.x / size), pcz = Math.floor(player.z / size);
+  const period: IslesPeoplePeriodV1 = islesPeopleDayV1(clock.hour, t) ? "day" : "night";
+  if (state.period !== period) { state.period = period; state.cells = {}; }
+  const cells: Record<string, IslesPeopleGroupV1[]> = {}, missing: {key: string; cx: number; cz: number; gap: number}[] = [];
+  for (let cz = pcz - reach; cz <= pcz + reach; cz++) for (let cx = pcx - reach; cx <= pcx + reach; cx++) {
+    const gapX = Math.max(cx * size - player.x, 0, player.x - (cx + 1) * size), gapZ = Math.max(cz * size - player.z, 0, player.z - (cz + 1) * size);
+    const gap = Math.hypot(gapX, gapZ), key = cx + ":" + cz;
+    if (gap > pop.activeRadius) continue;
+    if (state.cells[key]) cells[key] = state.cells[key]; else missing.push({key, cx, cz, gap});
+  }
+  missing.sort((a, b) => a.gap - b.gap || (a.key < b.key ? -1 : 1));
+  for (const {key, cx, cz} of missing.slice(0, Math.max(1, t.cellsPerScan))) cells[key] = islesPeopleCellV1(rules, world, cx, cz, state.seed, clock);
+  state.cells = cells;
+  const expired = (id: string) => state.minutes - (state.killed[id] ?? -Infinity) >= pop.respawnMinutes;
+  const busy = (p: IslesPersonV1) => p.state === "alert" || p.state === "combat" || p.state === "flee" || p.state === "search";
+  state.people = state.people.filter(p => {
+    const d = Math.hypot(p.x - player.x, p.z - player.z);
+    if (d > pop.despawnRadius || (p.dead && !p.responder && expired(p.id))) return false;
+    // The day shift leaves at nightfall (and the night shift at dawn) once the hunter is not close.
+    return !(p.period !== null && p.period !== period && !p.dead && !busy(p) && d > t.spawnClearMeters);
+  });
+  const present = new Set(state.people.map(p => p.id)), held = new Set<string>();
+  const wanted: {id: string; d: number; group: IslesPeopleGroupV1; index: number}[] = [];
+  for (const groups of Object.values(cells)) for (const group of groups) group.members.forEach((member, index) => {
+    const id = group.key + ":" + index, d = Math.hypot(member.x - player.x, member.z - player.z);
+    if (present.has(id) || d > pop.activeRadius) return;
+    // A killed person is replaced after twenty minutes, and never under the eyes of the hunter.
+    if (id in state.killed && (!expired(id) || d < t.respawnClearMeters)) { held.add(id); return; }
+    if (state.settled && d < t.spawnClearMeters) return;
+    wanted.push({id, d, group, index});
+  });
+  wanted.sort((a, b) => a.d - b.d || (a.id < b.id ? -1 : 1));
+  for (const {id, group, index} of wanted) {
+    if (state.people.length >= pop.maxActive) break;
+    state.people.push(makePerson(rules, id, group.key, group.type, group.members[index], hashInt(group.cellX, group.cellZ, group.index * 2 + (group.period === "day" ? 0 : 1), index) / 4294967296 * Math.PI * 2,
+      index % 2 ? 1 : -1, {period: group.period}));
+  }
+  const killed: Record<string, number> = {};
+  for (const [id, at] of Object.entries(state.killed)) if (!expired(id) || held.has(id) || present.has(id)) killed[id] = at;
+  state.killed = killed;
+  const more = missing.length > Math.max(1, t.cellsPerScan);
+  if (!more) state.settled = true;
+  return more;
+}
+
+/** Sends the reinforcements of one alert level: the service is the one of the island the alert is on (none at sea or for "aucun").
+ * They appear 60 to 90 m from the last known point, out of the hunter's sight when such a tile is found, and converge on it. */
+function reinforce(c: StepContext, state: IslesPeopleStateV1, world: IslesPeopleWorldV1, level: number): void {
+  const {t, rules, player, alert} = c, tile = c.map.tileMeters;
+  const place = world.placeAt(alert.x, alert.z) ?? world.placeAt(player.x, player.z);
+  const service = place ? rules.islands[place.islandId]?.responder ?? "" : "";
+  let count = 0;
+  for (const [type, n] of Object.entries(rules.alert.responders[service]?.[String(level)] ?? {})) {
+    if (!rules.types[type]) continue;
+    for (let i = 0; i < n; i++) {
+      let spot: {x: number; y: number; z: number} | null = null, best = -1;
+      for (let tries = 0; tries < t.responderTries; tries++) {
+        const angle = c.random() * Math.PI * 2, far = t.responderMin + c.random() * (t.responderMax - t.responderMin);
+        const tx = Math.floor((alert.x + Math.sin(angle) * far) / tile), tz = Math.floor((alert.z + Math.cos(angle) * far) / tile);
+        if (!stands(c.map, tx, tz)) continue;
+        const at = {x: (tx + 0.5) * tile, y: heightAtV1(c.map, tx, tz), z: (tz + 0.5) * tile}, d = Math.hypot(at.x - player.x, at.z - player.z);
+        if (!clearView(c.map, t.shrubCover, player.x, player.y + t.eyeHeight, player.z, at.x, at.y + t.targetHeight, at.z)) { spot = at; break; }
+        // No hidden tile yet: keep the one furthest from the hunter.
+        if (d > best) { best = d; spot = at; }
+      }
+      if (!spot) continue;
+      if (state.people.length >= rules.population.maxActive) {
+        // The crowd makes room: the person of a cell furthest from the hunter goes.
+        let out = -1, outD = -1;
+        state.people.forEach((p, index) => { const d = Math.hypot(p.x - player.x, p.z - player.z); if (!p.responder && d > outD) { out = index; outD = d; } });
+        if (out < 0) continue;
+        state.people.splice(out, 1);
+      }
+      const id = "r" + state.nextId++;
+      const person = makePerson(rules, id, "r" + level, type, spot, Math.atan2(alert.x - spot.x, alert.z - spot.z), state.nextId % 2 ? 1 : -1, {responder: true});
+      seek(c, person, alert.x, alert.z);
+      state.people.push(person);
+      count++;
+    }
+  }
+  if (count > 0) c.events.push({type: "reinforcements", service, level, count});
+}
+
+/** One step of the people around the hunter. The cells within 150 m are peopled (the nearest first, 36 people at most),
+ * who is beyond 220 m is forgotten; civilians stroll, panic and give the alarm, armed people patrol, report, fire, pursue and search;
+ * the alert rises on reports and faults, brings the reinforcements of the island's service at each level, and falls back
+ * one level every `decaySeconds` while nobody sees the hunter and it is outside the search radius, or cloaked and still.
+ * The given state is left untouched. */
+export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, world: IslesPeopleWorldV1, player: IslesPeoplePlayerV1,
+  clock: IslesPeopleClockV1, weather: IslesPeopleWeatherV1, dt: number): {state: IslesPeopleStateV1; events: IslesPeopleEventV1[]} {
+  const t = tuningOf(rules), pop = rules.population, seconds = Math.min(0.25, Math.max(0, Number.isFinite(dt) ? dt : 0));
+  const next: IslesPeopleStateV1 = {...state, alert: {...state.alert}, people: state.people.map(person => ({...person}))};
+  // Game time: the clock may come without a day, so a step back is read as midnight passing.
+  const now = ((clock.day ?? 0) * 24 + clock.hour) * 60;
+  let elapsed = next.lastClock === null ? 0 : now - next.lastClock;
+  if (elapsed < 0) elapsed += 1440 * Math.ceil(-elapsed / 1440);
+  next.minutes += elapsed; next.lastClock = now;
+
+  const size = pop.cellMeters, cell = Math.floor(player.x / size) + ":" + Math.floor(player.z / size);
+  next.scanTimer -= seconds;
+  if (next.scanTimer <= 0 || cell !== next.scanCell) { next.scanCell = cell; next.scanTimer = populate(next, rules, world, player, clock, t) ? 0 : t.scanSeconds; }
+
+  const holder = {rng: next.rng}, events: IslesPeopleEventV1[] = [], alert = next.alert;
+  const heard = Math.min(Math.max(0, player.noise ?? 0), rules.perception.hearPlasma) * (1 - Math.min(1, Math.max(0, weather.noiseCover)));
+  const context: StepContext = {t, rules, map: world.map, player, weather, dt: seconds, day: islesPeopleDayV1(clock.hour, t), heard, random: () => draw(holder), events, alert,
+    bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0};
+  alert.hold = Math.max(0, alert.hold - seconds);
+  let watched = false;
+  for (const person of next.people) {
+    if (person.dead) continue;
+    const kind = rules.types[person.type];
+    if (!kind || Math.hypot(person.x - player.x, person.z - player.z) > t.liveRadius) { person.seeing = false; continue; }
+    think(context, person, kind, islesPeopleSightV1(rules, kind, clock, weather, player));
+    if (person.seeing) watched = true;
+  }
+  if (context.panic > 0) events.push({type: "panic", count: context.panic});
+
+  // Reinforcements of every level reached since the last step (a fault raises the alert between two steps).
+  while (alert.reinforced < alert.level) { alert.reinforced++; reinforce(context, next, world, alert.reinforced); }
+  if (alert.level > 0) {
+    if (watched) alert.quiet = 0;
+    else if (alert.level >= (rules.alert.sticky ?? Infinity)) alert.quiet = 0;
+    else if (Math.hypot(player.x - alert.x, player.z - alert.z) > alert.searchRadius || (player.cloaked && !player.moving)) {
+      alert.quiet += seconds;
+      if (alert.quiet >= rules.alert.decaySeconds - EPSILON) {
+        setLevel(rules, alert, alert.level - 1); alert.quiet = 0;
+        if (alert.level === 0) events.push({type: "lost"});
+      }
+    }
+  }
+  // The alert is over: the reinforcements walk back and are gone once far enough.
+  if (alert.level === 0) next.people = next.people.filter(person => !(person.responder && !person.dead && Math.hypot(person.x - player.x, person.z - player.z) > t.standDownMeters));
+  next.rng = holder.rng;
+  return {state: next, events};
+}
+
+/** Wounds a person. Killing an armed one gives the honour of its type (× 1.25 with the blade, × 1.2 when nobody saw the hunter,
+ * rounded to the nearest whole); killing an unarmed one is a fault: `honor` is `code.faultHonor` and the alert rises by `code.faultAlert`
+ * (its reinforcements come with the next step). A wounded civilian flees and gives the alarm, a wounded armed person engages.
+ * `context.unseen` defaults to "no living person other than the victim sees the hunter". Unknown or already dead: nothing changes. */
+export function damageIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, personId: string, amount: number, context: {unseen?: boolean; blade?: boolean} = {}):
+  {state: IslesPeopleStateV1; killed: boolean; honor: number; fault: boolean; type: string | null; label: string | null} {
+  const target = state.people.find(person => person.id === personId);
+  if (!target || target.dead) return {state, killed: false, honor: 0, fault: false, type: target?.type ?? null, label: target?.label ?? null};
+  const t = tuningOf(rules), health = Math.max(0, target.health - Math.max(0, amount)), killed = health <= 0;
+  if (!killed) {
+    const hit: IslesPersonV1 = {...target, health, struck: true};
+    return {state: {...state, people: state.people.map(person => person === target ? hit : person)}, killed, honor: 0, fault: false, type: target.type, label: target.label};
+  }
+  const body: IslesPersonV1 = {...target, health, dead: true, state: "dead", seeing: false, struck: false, serial: state.deaths + 1};
+  const next: IslesPeopleStateV1 = {...state, deaths: state.deaths + 1, people: state.people.map(person => person === target ? body : person),
+    killed: target.responder ? state.killed : {...state.killed, [personId]: state.minutes}};
+  if (!target.armed) {
+    const alert = {...state.alert, x: target.x, z: target.z, quiet: 0, hold: t.raiseSeconds};
+    setLevel(rules, alert, alert.level + rules.code.faultAlert);
+    return {state: {...next, alert}, killed, honor: rules.code.faultHonor, fault: true, type: target.type, label: target.label};
+  }
+  const unseen = context.unseen ?? !state.people.some(person => person !== target && !person.dead && person.seeing);
+  const honor = Math.round((rules.types[target.type]?.honor ?? 0) * (context.blade ? t.bladeFactor : 1) * (unseen ? t.unseenFactor : 1) + EPSILON);
+  return {state: next, killed, honor, fault: false, type: target.type, label: target.label};
+}
+
+/** People for the renderer, the map and the thermal view. */
+export function islesPeopleViewV1(state: IslesPeopleStateV1): IslesPeopleViewV1[] {
+  return state.people.map(p => ({id: p.id, type: p.type, label: p.label, model: p.model, armed: p.armed, x: p.x, y: p.y, z: p.z, yaw: p.yaw,
+    state: p.state, dead: p.dead, health01: p.maxHealth > 0 ? Math.max(0, Math.min(1, p.health / p.maxHealth)) : 0, seeing: p.seeing}));
+}
+
+/** The alert for the HUD and the map: its level, the last known point of the hunter and the radius searched around it. */
+export function islesPeopleAlertV1(state: IslesPeopleStateV1): {level: number; x: number; z: number; searchRadius: number} {
+  const {level, x, z, searchRadius} = state.alert;
+  return {level, x, z, searchRadius};
+}
+
+/** The hunter is back alive at a lair: every mark of the alert is cleared, level 5 included. */
+export function islesPeopleClearAlertV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1): IslesPeopleStateV1 {
+  const alert = {...state.alert, quiet: 0, hold: 0};
+  setLevel(rules, alert, 0);
+  alert.reinforced = 0;
+  return {...state, alert};
+}
+
+/** The hunter died: the alert falls to 0, except from the level of `respawn.from` on, where it comes back at `respawn.to`. */
+export function islesPeopleAfterDeathV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1): IslesPeopleStateV1 {
+  const back = rules.alert.respawn && state.alert.level >= rules.alert.respawn.from ? rules.alert.respawn.to : 0;
+  const alert = {...state.alert, quiet: 0, hold: 0};
+  setLevel(rules, alert, back);
+  alert.reinforced = Math.min(alert.reinforced, back);
+  return {...state, alert};
+}
+

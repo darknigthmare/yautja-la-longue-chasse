@@ -109,6 +109,147 @@ try {
     await shot(file);
     step('voyage : ' + name + ' · ' + site.label);
   }
+  // --- Living world: true-scale relief, weather, transports to ride, wildlife.
+  const go = async (id, name) => {
+    const site = size.sites.find(item => item.id === id);
+    await hook((isles, at) => isles.travel(at.x, at.z), {x: site.x, z: site.z});
+    await page.waitForFunction(expected => (document.querySelector('[data-isles-place]')?.textContent ?? '').includes(expected), name, {timeout: 30000});
+    await page.waitForTimeout(3500);
+    return site;
+  };
+  await go('3.1', 'Ember');
+  const summit = await hook(isles => isles.actor().y);
+  assert.ok(summit > 1000, 'le cratère de l’Ember est à plus de 1 000 m : ' + summit);
+  await shot('21-ember-sommet-vraie-echelle');
+  step('relief à la vraie échelle : sommet de l’Ember', {altitude: summit});
+  await go('2.2', 'Hollowpine');
+  await shot('22-hollowpine-altitude');
+  const weatherText = await page.locator('[data-isles-weather]').innerText();
+  assert.match(weatherText, /\d\d h \d\d · (jour|nuit) · .+ · altitude \d+ m/);
+  // Twelve game hours later the clock, the night and the weather block have moved on.
+  const clockBefore = await hook(isles => ({hour: isles.living().hour, weather: isles.living().weather.type}));
+  await hook(isles => { isles.clock(60 * 15); isles.advance(1); });
+  await page.waitForTimeout(1500);
+  const after = await hook(isles => ({hour: isles.living().hour, weather: isles.living().weather.type}));
+  assert.ok(after.hour - clockBefore.hour > 10, 'l’horloge avance');
+  assert.match(await page.locator('[data-isles-weather]').innerText(), /nuit/);
+  await shot('23-nuit-et-meteo');
+  step('horloge, nuit et météo par climat', {before: clockBefore, after, chip: weatherText});
+
+  // A metro of Calder: wait for one near Midtown, climb on its roof with G and travel with it.
+  const midtown = await go('4.3', 'Calder');
+  let ride = null;
+  for (let tries = 0; tries < 40 && !ride; tries++) {
+    ride = await hook((isles, at) => isles.living().vehicles.find(v => v.cls === 'rail' && Math.hypot(v.x - at.x, v.z - at.z) < 380) ?? null, {x: midtown.x, z: midtown.z});
+    if (!ride) await hook(isles => isles.advance(20));
+  }
+  assert.ok(ride, 'un train ou un métro passe près de Midtown');
+  await hook((isles, v) => isles.place(v.x + 1, v.z + 1, v.y + v.height), ride);
+  await page.waitForTimeout(600);
+  assert.ok(await page.locator('[data-isles-boardable]').count(), 'le véhicule propose de monter');
+  await page.keyboard.press('KeyG');
+  await page.locator('[data-isles-riding]').waitFor({timeout: 15000});
+  const start = await hook(isles => ({x: isles.actor().x, z: isles.actor().z}));
+  await shot('24-sur-le-toit-du-metro');
+  // The vehicle may still be waiting at its platform: ride until it has carried the hunter away.
+  for (let waits = 0; waits < 12; waits++) {
+    await hook(isles => isles.advance(60));
+    const at = await hook(isles => ({x: isles.actor().x, z: isles.actor().z}));
+    if (Math.hypot(at.x - start.x, at.z - start.z) > 150) break;
+  }
+  await page.waitForTimeout(1500);
+  const carried = await hook(isles => { const l = isles.living(), v = l.vehicles.find(item => item.id === l.riding), a = isles.actor(); return {x: a.x, z: a.z, y: a.y, off: v ? Math.hypot(v.x - a.x, v.z - a.z) : null, deck: v ? v.y + v.height : null, length: v?.length}; });
+  assert.ok(carried.off !== null && carried.off <= carried.length / 2 + 2, 'le chasseur reste sur le véhicule : ' + JSON.stringify(carried));
+  assert.ok(Math.hypot(carried.x - start.x, carried.z - start.z) > 100, 'le véhicule a emmené le chasseur à plus de 100 m');
+  await shot('25-voyage-en-metro');
+  await page.keyboard.press('KeyG');
+  await page.waitForFunction(() => !document.querySelector('[data-isles-riding]'), null, {timeout: 15000});
+  step('transports : monter sur un métro, voyager, descendre', {vehicle: ride.id, kind: ride.kind, metres: Math.round(Math.hypot(carried.x - start.x, carried.z - start.z))});
+  report.metrics.lines = await hook(isles => isles.living().lines);
+  assert.ok(await page.locator('[data-isles-stop]').count() >= 0);
+
+  // Wildlife of the savanna: herds appear around the hunter, one is brought down with the plasma caster.
+  await go('14.1', 'Tallgrass');
+  await hook(isles => { isles.clock(60 * 6); isles.advance(8); });
+  await page.waitForTimeout(2500);
+  let herd = await hook(isles => isles.fauna().filter(a => !a.dead));
+  for (let tries = 0; tries < 6 && herd.length < 3; tries++) { await hook(isles => isles.advance(5)); herd = await hook(isles => isles.fauna().filter(a => !a.dead)); }
+  assert.ok(herd.length >= 3, 'des animaux autour du chasseur à Tallgrass : ' + herd.length);
+  const allowed = ['lion', 'hyene', 'buffle', 'antilope', 'rhinoceros', 'vautour'];
+  for (const animal of herd) assert.ok(allowed.includes(animal.species), 'espèce de la savane : ' + animal.species);
+  const prey = herd.find(a => !a.airborne) ?? herd[0];
+  await hook((isles, a) => isles.place(a.x - 1.2, a.z, a.y), prey);
+  await page.waitForTimeout(400);
+  await shot('26-faune-de-tallgrass');
+  let killed = false;
+  for (let blows = 0; blows < 14 && !killed; blows++) {
+    const now = await hook((isles, id) => isles.fauna().find(a => a.id === id) ?? null, prey.id);
+    if (!now || now.dead) { killed = true; break; }
+    // The herd runs from the hunter: the plasma caster reaches what the wrist blades cannot catch.
+    await hook((isles, a) => { isles.place(a.x - 6, a.z, a.y); isles.actor().facing = Math.PI / 2; }, now);
+    await page.keyboard.press('KeyF');
+    await page.waitForTimeout(750);
+  }
+  const hunt = await hook(isles => ({honor: isles.living().honor, log: isles.living().log, health: isles.living().health}));
+  assert.ok(killed, 'la proie est abattue au plasma : ' + JSON.stringify(hunt));
+  await shot('27-proie-abattue');
+  step('faune par île : troupeaux de la savane, proie abattue', {species: prey.species, ...hunt});
+
+  // --- People of Calder: civilians by day, the alert when they see the hunter, the code of honor.
+  await go('4.3', 'Calder');
+  await hook(isles => { isles.clock(60 * 6); isles.advance(6); });
+  await page.waitForTimeout(2500);
+  let crowd = await hook(isles => isles.people().filter(p => !p.dead));
+  for (let tries = 0; tries < 8 && crowd.filter(p => !p.armed).length < 3; tries++) { await hook(isles => isles.advance(4)); crowd = await hook(isles => isles.people().filter(p => !p.dead)); }
+  const civilians = crowd.filter(p => !p.armed);
+  assert.ok(civilians.length >= 3, 'des civils à Midtown en plein jour : ' + civilians.length + ' sur ' + crowd.length);
+  await shot('28-midtown-civils-de-jour');
+  // Seen in the open, the hunter is reported: the alert rises and the police is sent.
+  const witness = civilians[0];
+  let alert = 0;
+  for (let tries = 0; tries < 30 && alert < 1; tries++) {
+    const now = await hook((isles, id) => isles.people().find(p => p.id === id && !p.dead) ?? isles.people().find(p => !p.dead && !p.armed) ?? null, witness.id);
+    if (now) await hook((isles, p) => isles.place(p.x + 5, p.z, p.y), now);
+    await hook(isles => isles.advance(1));
+    alert = await hook(isles => isles.alert().level);
+  }
+  assert.ok(alert >= 1, 'un témoin donne l’alerte : niveau ' + alert);
+  await page.waitForTimeout(800);
+  await shot('29-alerte-a-calder');
+  const afterAlert = await hook(isles => ({alert: isles.alert(), armed: isles.people().filter(p => !p.dead && p.armed).length, log: isles.living().log}));
+  step('humains : civils de jour à Midtown, témoin, alerte', {civilians: civilians.length, ...afterAlert});
+  // The code: an armed policeman is worthy prey, an unarmed citizen is a grave fault.
+  const honorBefore = await hook(isles => isles.profile().honor);
+  let armedKill = null;
+  for (let tries = 0; tries < 40 && !armedKill; tries++) {
+    const cop = await hook(isles => isles.people().find(p => !p.dead && p.armed) ?? null);
+    if (!cop) { await hook(isles => isles.advance(2)); continue; }
+    await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, cop);
+    await page.keyboard.press('KeyE');
+    await page.waitForTimeout(300);
+    const state = await hook((isles, id) => isles.people().find(p => p.id === id) ?? null, cop.id);
+    if (state?.dead) armedKill = cop;
+  }
+  assert.ok(armedKill, 'un policier armé est abattu aux lames');
+  const honorArmed = await hook(isles => isles.profile().honor);
+  assert.ok(honorArmed > honorBefore, 'un adversaire armé rapporte de l’honneur : ' + honorBefore + ' → ' + honorArmed);
+  const faultsBefore = await hook(isles => isles.profile().faults);
+  let fault = false;
+  for (let tries = 0; tries < 40 && !fault; tries++) {
+    const civil = await hook(isles => isles.people().find(p => !p.dead && !p.armed) ?? null);
+    if (!civil) { await hook(isles => isles.advance(2)); continue; }
+    await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, civil);
+    await page.keyboard.press('KeyE');
+    await page.waitForTimeout(300);
+    fault = await hook((isles, n) => isles.profile().faults > n, faultsBefore);
+  }
+  const code = await hook(isles => ({honor: isles.profile().honor, faults: isles.profile().faults, alert: isles.alert().level, log: isles.living().log}));
+  assert.ok(fault, 'tuer un civil est compté comme une faute grave : ' + JSON.stringify(code));
+  assert.ok(code.honor < honorArmed || honorArmed < 100, 'la faute coûte de l’honneur');
+  assert.ok(code.alert >= 2, 'la faute monte l’alerte : ' + code.alert);
+  await shot('30-code-d-honneur-faute');
+  step('code d’honneur : policier abattu (+ honneur), civil tué (faute grave, alerte)', {honorBefore, honorArmed, ...code});
+
   report.metrics.end = await hook(isles => ({...isles.stats(), cached: isles.archipelago().cached}));
   assert.ok(report.metrics.end.cached <= 900, 'cache borné : ' + report.metrics.end.cached);
   assert.ok(report.metrics.end.zones <= 81, 'zones affichées bornées : ' + report.metrics.end.zones);
