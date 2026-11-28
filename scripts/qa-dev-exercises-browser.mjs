@@ -85,9 +85,9 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.equal(await page.locator("[data-dev-card]").count(), 17);
+    assert.equal(await page.locator("[data-dev-card]").count(), 19);
     await page.locator("[data-dev-search]").fill("Smart Disc");
-    assert.equal(await page.locator("[data-dev-card]").count(), 2);
+    assert.equal(await page.locator("[data-dev-card]").count(), 3);
     await page.locator('[data-dev-launch="dev-forge"]').click();
     await page.locator("[data-dev-walkthrough] summary").click();
     assert.equal(await page.locator("[data-dev-walkthrough] li").count(), 2);
@@ -328,6 +328,25 @@ try {
     assert.equal(await hub.getByRole("spinbutton", { name: "Graine de la partie" }).inputValue(), "61330");
     await page.keyboard.press("F8");
     await page.locator("[data-dev-catalogue]").waitFor();
+  });
+  await run("smart-disc-et-equipement-de-terrain", async () => {
+    await open("dev-weapon-range");
+    const hunt = page.locator('[data-dev-session="dev-weapon-range"]');
+    await hunt.locator('canvas').first().waitFor({ timeout: 80000 });
+    await page.keyboard.press("KeyR");
+    const fullDisc = hunt.getByRole("button", { name: /Disque · 1/ });
+    await fullDisc.waitFor();
+    await page.keyboard.press("KeyK");
+    await hunt.locator('[data-smart-disc-flight="outbound"]').waitFor();
+    await page.keyboard.press("KeyK");
+    await fullDisc.waitFor();
+    assert.equal(await hunt.locator("[data-smart-disc-flight]").count(), 0);
+
+    await open("dev-field-support");
+    const support = page.locator('[data-dev-session="dev-field-support"]');
+    await support.locator('canvas').first().waitFor({ timeout: 80000 });
+    await support.getByRole("button", { name: "Lames", exact: false }).first().waitFor();
+    await support.getByRole("button", { name: "Scan", exact: false }).first().waitFor();
   });
   await run("campagne-et-stockage-preserves", async () => {
     const data = await page.evaluate(() => ({

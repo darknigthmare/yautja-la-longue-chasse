@@ -978,6 +978,7 @@ interface UiSnapshot {
   trophyCueCount: number;
   trophyCueTiming: number;
   trophyMistakes: number;
+  smartDiscFlight: "outbound" | "returning" | null;
   dropShipPhase: DropShipState["phase"] | null;
   objective: string;
   objectiveDetail: string;
@@ -3267,7 +3268,12 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   const actorAt={x:state.player.x+state.player.width/2,y:state.player.y+state.player.height/2};
   const icePrompt = mission.id === ICE_MISSION_ID ? iceExplorationHint(state.exploration, state.player) : null;
   const arena = mission.id === "ruins-ancient-guardian" ? currentGuardianArena(state) : null;
+  const disc = state.projectiles.find(projectile =>
+    !projectile.hostile && projectile.weaponId === "smart-disc" &&
+    projectile.recovery === "return" && projectile.weaponSlotIndex === state.player.activeWeaponSlot,
+  );
   return {
+    smartDiscFlight: disc ? (disc.returning ? "returning" : "outbound") : null,
     acheronSignal: acheronCues.get(state)?.detected?.kind ?? null,
     guardianArena: arena ? { removed: arena.removed, warning: arena.warning?.label ?? null } : null,
     canopyNavigationV112: currentCanopyNavigationV112(state),
@@ -7943,13 +7949,22 @@ function playerWeapon(
     weaponDefinition.id,
     inventory.weaponUpgrades[weaponDefinition.id],
   );
-  if (
-    player.weaponCooldown > 0 ||
-    state.phase === "dead" ||
-    state.phase === "finished"
-  ) {
-    return;
+  if (state.phase === "dead" || state.phase === "finished") return;
+  if (weaponDefinition.id === "smart-disc") {
+    const disc = state.projectiles.find(projectile =>
+      !projectile.hostile && projectile.weaponId === "smart-disc" &&
+      projectile.recovery === "return" && projectile.weaponSlotIndex === slotIndex,
+    );
+    if (disc) {
+      if (!disc.returning) {
+        disc.returning = true;
+        disc.outboundSeconds = 0;
+        announce(state, "Rappel du Smart Disc.", 1.2, "routine");
+      }
+      return;
+    }
   }
+  if (player.weaponCooldown > 0) return;
   if (weaponDefinition.attackType === "melee") {
     playerMelee(state, mission, loadout, inventory);
     return;
@@ -10695,6 +10710,10 @@ function updateProjectiles(
             projectile.flightSpeed ??
             Math.hypot(projectile.velocityX, projectile.velocityY),
           catchRadius: state.player.width * 0.42,
+          steeringAngle: !projectile.hostile && projectile.weaponSlotIndex === state.player.activeWeaponSlot &&
+            state.player.aiming && !state.energyWeaponsLocked
+            ? state.player.aimAngle
+            : undefined,
         },
       );
       projectile.x = flight.state.x;
@@ -13287,6 +13306,9 @@ export default function HuntCanvas({
         </div>
 
         <div className={presentationStyles.actionControls} role="group" aria-label="Actions tactiles">
+          {weapon.id === "smart-disc" && ui.smartDiscFlight && <small data-smart-disc-flight={ui.smartDiscFlight}>
+            {ui.smartDiscFlight === "returning" ? "Disque en retour" : "Disque en vol · maintenir la visée pour le diriger"}
+          </small>}
           <div className={presentationStyles.quickControls}>
           <ActionButton
             label="Lames"
@@ -13294,7 +13316,8 @@ export default function HuntCanvas({
             onPress={() => pressAction("melee")}
           />
           <ActionButton
-            label={`${weapon.shortName}${ui.ammo >= 0 ? ` · ${ui.ammo}` : ""}`}
+            label={weapon.id === "smart-disc" && ui.smartDiscFlight === "outbound"
+              ? "Rappeler le disque" : `${weapon.shortName}${ui.ammo >= 0 ? ` · ${ui.ammo}` : ""}`}
             shortcut={controlActionShortcut("hunt.weaponPrimary", activeBindings)}
             onPress={() => pressAction("weapon")}
           />

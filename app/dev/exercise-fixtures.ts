@@ -161,8 +161,11 @@ export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
       audience: "restricted", witnessed: true, prepared: true, recognized: true, trials: preparedEliteTrials(),
     };
   }
-  if (id === "dev-acheron-field" || id === "dev-forge") {
+  if (id === "dev-acheron-field" || id === "dev-forge" || id === "dev-weapon-range") {
     save.loadout = { ...save.loadout, weaponIds: ["plasma-caster", "smart-disc"] };
+  }
+  if (id === "dev-field-support") {
+    save.loadout = { ...save.loadout, weaponIds: ["wristblades", "combistick"] };
   }
   if (id === "dev-forge") {
     const sources = ["oseris-iv--thunder-macaque", "oseris-iv--vineback-grazer"];

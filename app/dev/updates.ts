@@ -80,6 +80,18 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     walkthrough: ["Ouvre Réparations, choisis les lots d’os et de tissu pour une arme et confirme le palier.", "Vérifie le stock, répète au deuxième palier et essaye la seconde arme. Essaie les armes améliorées en chasse ou utilise les onglets de parures, marques et tenues."],
   },
   {
+    id: "dev-weapon-range", category: "exercises", kind: "mission", missionId: "jungle-vey",
+    label: "Armes · Plasmacaster et Smart Disc",
+    description: "Chasse native d’Oseris-IV avec les deux armes à distance équipées pour essayer la visée et les tirs.",
+    walkthrough: ["Approche une cible visible avec le Plasmacaster. Essaie une charge et déplace-toi derrière un couvert.", "Passe au Smart Disc. Lance-le, maintiens la visée pour incurver sa trajectoire et presse de nouveau l’action Arme pour le rappeler."],
+  },
+  {
+    id: "dev-field-support", category: "exercises", kind: "mission", missionId: "jungle-vey",
+    label: "Terrain · Lames, Wristcomp et Medicomp",
+    description: "Chasse native d’Oseris-IV avec les lames équipées et le matériel personnel disponible.",
+    walkthrough: ["Observe une attaque annoncée. Maintiens la visée et utilise les lames au bon moment, puis relâche la visée pour attaquer.", "Scanne les traces et utilise le matériel personnel après avoir perdu de la vie. Suspends la chasse pour vérifier l’état repris dans cet essai."],
+  },
+  {
     id: "dev-coop-relief", category: "exercises", kind: "exercise", exercise: "coop",
     label: "Relève de balise · Trio",
     description: "Les trois postes, les neuf gestes et les refus passent par le panneau et le registre natifs, avec trois identités temporaires dans cet onglet.",

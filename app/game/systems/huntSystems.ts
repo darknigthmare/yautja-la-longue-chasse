@@ -313,6 +313,7 @@ export interface SmartDiscFlightInput {
   hunterPosition: WorldPoint;
   speedPxPerSecond: number;
   catchRadius: number;
+  steeringAngle?: number;
 }
 
 export interface SmartDiscFlightStep {
@@ -819,6 +820,8 @@ export function resolveHunterSplashDamage(
   return stableWeaponValue(damage * multiplier * (1 - occlusion * 0.95));
 }
 
+const SMART_DISC_STEERING_RADIANS_PER_SECOND = Math.PI;
+
 /** Deterministic outbound/return guidance for the Smart Disc. */
 export function stepSmartDiscFlight(
   previous: SmartDiscFlightState,
@@ -861,6 +864,16 @@ export function stepSmartDiscFlight(
       y += velocityY * deltaSeconds;
     }
   } else {
+    const desiredAngle = input.steeringAngle;
+    if (deltaSeconds > 0 && desiredAngle !== undefined && Number.isFinite(desiredAngle)) {
+      const heading = Math.atan2(velocityY, velocityX);
+      const offset = desiredAngle - heading;
+      const nearestTurn = Math.atan2(Math.sin(offset), Math.cos(offset));
+      const maxTurn = SMART_DISC_STEERING_RADIANS_PER_SECOND * deltaSeconds;
+      const nextHeading = heading + clamp(nearestTurn, -maxTurn, maxTurn);
+      velocityX = Math.cos(nextHeading) * speed;
+      velocityY = Math.sin(nextHeading) * speed;
+    }
     x += velocityX * deltaSeconds;
     y += velocityY * deltaSeconds;
   }

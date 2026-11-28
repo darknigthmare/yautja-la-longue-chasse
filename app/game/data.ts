@@ -110,9 +110,9 @@ export const WEAPONS: readonly WeaponDefinition[] = [
     name: "Smart Disc",
     shortName: "Disque",
     description:
-      "Disque guidé pouvant traverser plusieurs cibles avant de revenir au chasseur.",
+      "Disque à traversée multiple. Maintiens la visée pour le diriger pendant le vol. Utilise l’arme une seconde fois pour le rappeler.",
     attackType: "hybrid",
-    role: "Ricochet, pénétration et retour automatique",
+    role: "Guidage, pénétration et rappel",
     weight: 2,
     honorPower: 2,
     damage: 70,
