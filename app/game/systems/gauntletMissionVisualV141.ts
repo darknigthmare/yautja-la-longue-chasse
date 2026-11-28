@@ -1,3 +1,4 @@
+import type { PieceColorsV146 } from "../hunterPiecesV146.ts";
 import {gauntletRigSpriteV139,type GauntletRigPartV139} from "./gauntletRigSpritesV139.ts";
 
 /** V141: cosmetic-only mission asset resolver. Loads the chosen model's real
@@ -8,9 +9,18 @@ export async function loadGauntletRigPartV141<T>(
   part:GauntletRigPartV139,
   load:(url:string)=>Promise<T|null>,
   legacyPath:string,
+  livery?:PieceColorsV146,
 ):Promise<T|null>{
+  const factory = gauntletRigSpriteV139(modelId, part);
+  const custom = gauntletRigSpriteV139(modelId, part, livery);
+  if (custom !== factory) {
+    try {
+      const image = await load(custom);
+      if (image !== null) return image;
+    } catch { /* Keep the worn model if a custom sprite cannot load. */ }
+  }
   try{
-    const preferred=await load(gauntletRigSpriteV139(modelId,part));
+    const preferred=await load(factory);
     if(preferred!==null) return preferred;
   }catch { /* Missing optional art should not abort the hunt. */ }
   try{return await load(legacyPath);}catch{return null;}

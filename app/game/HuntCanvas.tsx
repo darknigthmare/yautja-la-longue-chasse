@@ -2,7 +2,7 @@
 
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
-import { gauntletFrontArmMatrixV145, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
+import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 import { createCorpseDiscoveryV112, stepCorpseDiscoveryV112, restoreCorpseDiscoveryV112,
   corpseDiscoveryReactionV112, corpseZoneFearV112, animalCorpseResponseV112,
   type CorpseDiscoveryStateV112, type DiscoveryActorV112 } from "./systems/corpseDiscoveryV112";
@@ -4531,10 +4531,13 @@ function drawHunterLayered(
 
   // Gantelet (V145) : l'ordinateur passe sur l'avant-bras AVANT, les lames
   // sur l'avant-bras arrière ; le lid pivote toujours sur sa charnière source.
-  const gauntletPlacement = (image: HTMLImageElement | null): RegisteredLayerOptions => ({
-    registration: gauntletFrontArmMatrixV145(appearance.bodyMorphId, !!image && isGauntletRigSpriteV139(image.src)),
-    pieceTint: { appearance, piece: "gauntlet" },
-  });
+  const gauntletPlacement = (image: HTMLImageElement | null): RegisteredLayerOptions => {
+    const registered = !!image && isGauntletRigSpriteV139(image.src);
+    return {
+      registration: gauntletFrontArmMatrixV145(appearance.bodyMorphId, registered),
+      pieceTint: registered ? undefined : { appearance, piece: "gauntlet" },
+    };
+  };
   drawRegisteredLayer(
     context,
     assets.hunterGauntlet.base,
@@ -12043,13 +12046,14 @@ export default function HuntCanvas({
         assets.hunterPlasma[moduleId] = image;
       });
     }
+    const gauntletColors = gauntletRigColorsV139(appearance);
     for (const [moduleId, legacyPath] of Object.entries(
       HUNTER_EQUIPMENT_V3.gauntlet,
     ) as Array<[HunterGauntletAssetId, string]>) {
       // Draws the same registered source as HunterRigPreview. Only a missing
       // image falls back to the V3 generic; never mutate PlayerState / stats.
       loadTasks.push(
-        loadGauntletRigPartV141(gauntletVisualId,moduleId,loadImage,legacyPath)
+        loadGauntletRigPartV141(gauntletVisualId,moduleId,loadImage,legacyPath,gauntletColors)
           .then(image=>{if(alive) assets.hunterGauntlet[moduleId]=image;}),
       );
     }

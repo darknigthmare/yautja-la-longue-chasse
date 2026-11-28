@@ -139,7 +139,8 @@ export default function HunterPieceForgeV146({
       earned: earnedForSave(current) }) });
 
   const zoneInput = (zone: keyof PieceColorsV146, label: string) => {
-    const fallback = zone === "primary" ? effectivePrimaryV146(draft, pieceId) : null;
+    const fallback = zone === "primary" ? effectivePrimaryV146(draft, pieceId)
+      : zone === "light" && pieceId === "gauntlet" ? draft.lightsV146?.display : null;
     const value = colors[zone] ?? fallback ?? "#808080";
     return <label key={zone} className={styles.zone}>
       <span>{label}</span>
@@ -196,7 +197,9 @@ export default function HunterPieceForgeV146({
               style={{ background: item.hex }} onClick={() => setPieceColor("primary", item.hex)}>
               <span className={styles.visuallyHidden}>{item.label}</span></button>)}
         </div>}
-        <p className={styles.note}>{piece.light
+        <p className={styles.note}>{pieceId === "gauntlet"
+          ? "L’aperçu et le brassard porté reprennent le boîtier, le couvercle, les rivets et les éléments lumineux de ce modèle. Sans teinte de lumière locale, le brassard reprend la couleur d’écran réglée dans Lumières."
+          : piece.light
           ? "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées. La couleur de lumière s'affichera avec ces planches."
           : "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées."}</p>
       </div>
@@ -210,7 +213,7 @@ export default function HunterPieceForgeV146({
         <button type="button" className={styles.link} disabled={disabled || !draft.lightsV146?.[id]}
           onClick={() => setLight(id, null)}>Par défaut</button>
       </label>)}
-      <p className={styles.note}>Le laser se voit déjà en jeu et dans l&apos;aperçu. Le sang reste vert (canon).</p>
+      <p className={styles.note}>Le laser et l’écran du brassard reprennent ces teintes en jeu et dans l’aperçu. Le sang reste vert.</p>
     </div>}
 
     {tab === "body" && <div className={styles.panel}>

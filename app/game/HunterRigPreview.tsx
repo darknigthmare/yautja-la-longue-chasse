@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
-import type { CSSProperties } from "react";
+import { useMemo, type CSSProperties } from "react";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 import HunterArmorWearLayerV172 from "./HunterArmorWearLayerV172";
 import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
@@ -15,7 +15,7 @@ import DecalSurfaceV133 from "./DecalSurfaceV133";
 import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from "./hunterPaletteFiltersV114";
 import { gauntletByIdV132 } from "./systems/clanWarGauntletCatalogV132";
-import { gauntletFrontArmMatrixV145, gauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
+import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 
 import type {
   ArmorId,
@@ -366,7 +366,6 @@ export function HunterRigPreview({
     const base = registeredLayerBase(path, matrix, zIndex, slot, filter, opacity, placement, clipPath);
     const piece: HunterPieceIdV146 | null = slot.startsWith("caster-") && !slot.includes("laser") ? "caster"
       : slot === "blade-housing" || slot === "wristblades" ? "wristblades"
-      : slot.startsWith("gauntlet-") ? "gauntlet"
       : slot.startsWith("weapon-") ? "weapons"
       : slot.startsWith("trophy-") && !trophyCarried ? "trophies" : null;
     const colors = piece ? pieceZoneColorsV148(appearance, piece) : null;
@@ -451,6 +450,14 @@ export function HunterRigPreview({
   const armorFilter = `${HUNTER_ARMOR_FILTERS_V114[appearance.armorTintId]} drop-shadow(0 1px 1px rgb(0 0 0 / .6))`;
   const selectedGauntlet = gauntletByIdV132(gauntletVariantId ?? "jungle-hunter") ?? gauntletByIdV132("jungle-hunter");
   const rigGauntletId = selectedGauntlet?.id ?? "jungle-hunter";
+  const { piecesV146, lightsV146 } = appearance;
+  const gauntletSprites = useMemo(() => {
+    const livery = gauntletRigColorsV139({ piecesV146, lightsV146 });
+    return {
+      base: gauntletRigSpriteV139(rigGauntletId, "base", livery),
+      lid: gauntletRigSpriteV139(rigGauntletId, "lid", livery),
+    };
+  }, [rigGauntletId, piecesV146, lightsV146]);
   const netOpacity =
     appearance.armorStyleId === "feral"
       ? 0.28
@@ -828,13 +835,13 @@ export function HunterRigPreview({
       )}
 
       {registeredLayer(
-        gauntletRigSpriteV139(rigGauntletId, "base"),
+        gauntletSprites.base,
         gauntletMatrix,
         47,
         "gauntlet-base",
       )}
       {registeredLayer(
-        gauntletRigSpriteV139(rigGauntletId, "lid"),
+        gauntletSprites.lid,
         lidMatrix,
         47,
         "gauntlet-lid",
