@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 2876,
-  "bytes": 1276839547,
+  "files": 2887,
+  "bytes": 1281169085,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -2469,6 +2469,11 @@
       "sha256": "10c1509fc9c7fa27f8f55c394b7c76049854f3f1e96fd818e5c6a0c5213c3593"
     },
     {
+      "path": "app/game/WarpCliffScene.tsx",
+      "bytes": 5932,
+      "sha256": "a3c8ac8706e9076e8af8b7715603dcb099592242f8f1e96a33acc83024f13a0f"
+    },
+    {
       "path": "app/game/WarpCommonSceneR2.module.css",
       "bytes": 1340,
       "sha256": "4c7219d3d00d733d02c95d8d8b0b391ba3af703e2125171325e66038c2847b77"
@@ -2485,13 +2490,13 @@
     },
     {
       "path": "app/game/WarpEpochsPanelV165.tsx",
-      "bytes": 17351,
-      "sha256": "99f94121ab07b8ef183465aeb0ed51c94f3b43ed46ccf95e3a238593d3ba195e"
+      "bytes": 18101,
+      "sha256": "b9fb78e572245154e3f5028ea4e2e79b8ffe9eaab6573b7c8948cbbc6400cf5a"
     },
     {
       "path": "app/game/WarpFjordScene.module.css",
-      "bytes": 1601,
-      "sha256": "d38dcf0e87f77fca5d8b2bfaa24575b9a5fbadae94b9eaaefcb1995ba76f4c71"
+      "bytes": 3318,
+      "sha256": "1dad13c3ba55414dbd91f97f00c14c9588c53e9a6e6a32108a10a3786d1a0896"
     },
     {
       "path": "app/game/WarpFjordScene.tsx",
@@ -7624,14 +7629,19 @@
       "sha256": "44819225470b9ad4f0a685d37b83100ffbf17c0c64bb6458a5409014926f443a"
     },
     {
+      "path": "app/game/systems/warpCliffW01.ts",
+      "bytes": 5435,
+      "sha256": "306bb06ff6dbe1fb479b415bac7c9dbca08d93f50e9860aea7ca290744332153"
+    },
+    {
       "path": "app/game/systems/warpCommonRouteR2.ts",
       "bytes": 9961,
       "sha256": "db37e31e706829315dbdfe4ec147915e5def434424502c6ab6059ea31d5d08cd"
     },
     {
       "path": "app/game/systems/warpEpochsV165.ts",
-      "bytes": 61311,
-      "sha256": "801477c1e75c61b4ec3a22ef81cf067e3383fd0e9c7b367ddd4a41e18694be51"
+      "bytes": 67002,
+      "sha256": "46faead9264e5b3617b2e7391097dc32e986e68ce21ce49b186a811c1e7f9ac2"
     },
     {
       "path": "app/game/systems/warpFjordW01.ts",
@@ -8162,6 +8172,16 @@
       "path": "art-source/v19/biome-decor/batches/2026-08-31-volcano-01/manifest.json",
       "bytes": 38478,
       "sha256": "907b3d8ada65d75ef3eb98afae349cc3e44f498bda28b8c5da76e0714f273ef0"
+    },
+    {
+      "path": "art-source/warp-w01-guet/champion-source.png",
+      "bytes": 1257917,
+      "sha256": "7166e4e1771231d3ef4d0861e664fe96e703ef51d4a53902597fece8fe31da6b"
+    },
+    {
+      "path": "art-source/warp-w01-guet/tour-source.png",
+      "bytes": 2685013,
+      "sha256": "9d769d643422f6de90a5500e70c3d21aed054053219107fa5b7a9450e32e182a"
     },
     {
       "path": "content/the-pit/les-masques-brises/art-index.v1.json",
@@ -12434,6 +12454,36 @@
       "sha256": "92d88a4ac0288a45263e669d9fd716e4826f39bc24acb2e7c736cac8e043891b"
     },
     {
+      "path": "public/game/warp/w01/champion-guard.webp",
+      "bytes": 39642,
+      "sha256": "252ccab8e93062ea1a8f86bca2e842be4d305f7611a40a080610080a89b367da"
+    },
+    {
+      "path": "public/game/warp/w01/champion-lunge.webp",
+      "bytes": 42648,
+      "sha256": "caa4eec16dcf9e5c8b68b49fa254149abc3f12ccdc517b9b6861accf5b47f215"
+    },
+    {
+      "path": "public/game/warp/w01/champion-off-balance.webp",
+      "bytes": 43878,
+      "sha256": "9472e393551f517f9d524448f693460d74c20f20acb5017297f2f9b1be7e2019"
+    },
+    {
+      "path": "public/game/warp/w01/champion-ready.webp",
+      "bytes": 40180,
+      "sha256": "3fd02aaa95675baf9fc20969c212c19c72082cf81d4e493b7d5c714a8230aa4c"
+    },
+    {
+      "path": "public/game/warp/w01/manifest.json",
+      "bytes": 2172,
+      "sha256": "f6e5602455a8d8116f5e067956893f8d50b98eaf17334e85df9a34124d6c0a19"
+    },
+    {
+      "path": "public/game/warp/w01/tour.webp",
+      "bytes": 183730,
+      "sha256": "543d2cb9fd4661f92a66437b6b752c3474322b7cc7da71f46b72b567386a0640"
+    },
+    {
       "path": "public/game/warp/w02/cedar-pass-1629.webp",
       "bytes": 248416,
       "sha256": "45aa9c38a40fb0f5c209e10b2c8bbe302ed6b7f560c536b11592d6cdf2e77136"
@@ -12602,6 +12652,11 @@
       "path": "scripts/build-runtime-public-inputs-v112.mjs",
       "bytes": 4476,
       "sha256": "5cc71c11607cc3e6fb09084e2d953c3af8759f3f483c3f4ea7052b4024aa6e9a"
+    },
+    {
+      "path": "scripts/build-warp-w01-cliff-art.mjs",
+      "bytes": 5503,
+      "sha256": "c5fe19cc8c85b646ae6f118ea86b08ce7fcff88bc9c669c2d1ffdbe88a5ec3ac"
     },
     {
       "path": "scripts/campaign-browser-helpers.mjs",
@@ -13195,8 +13250,8 @@
     },
     {
       "path": "scripts/qa-warp-fortress-w01.mjs",
-      "bytes": 9560,
-      "sha256": "5b4abb68b4cab7cf5feb6c8ad2520ffcdb48b442a883f43cacf29e645d18d01d"
+      "bytes": 14884,
+      "sha256": "ec49a71c95bc0aa9adcef76c4d4d5194af455bc74b02e4bfa2a0026923e659fd"
     },
     {
       "path": "scripts/qa-warp-module-p0p1-20261109.mjs",
@@ -13220,8 +13275,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 22239,
-      "sha256": "1f39f0e527dad1979b9d00880eaabaee6baa87a01bde3f88abbc7becbac727de"
+      "bytes": 22661,
+      "sha256": "a3fd77842c7e394581cbb0d353a3c787321e1bb5ae27899aa2cb3d71738b24a4"
     },
     {
       "path": "scripts/snapshot-runtime-v107.mjs",
@@ -14350,8 +14405,8 @@
     },
     {
       "path": "tests/warp-fortress-w01.test.mjs",
-      "bytes": 5493,
-      "sha256": "52e7c8535e1932bf8d9157282bdbea5b97278260fb9ddf2ebaafcc06618e6c1c"
+      "bytes": 9077,
+      "sha256": "676c485f3abf99e11883a7164c130dc6dc14d57179848950656b8cc91451739f"
     },
     {
       "path": "tests/warp-module-bay.test.mjs",
