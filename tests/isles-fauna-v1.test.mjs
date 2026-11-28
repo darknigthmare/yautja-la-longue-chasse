@@ -367,3 +367,12 @@ test('disturbed birds take off, send a "flushed" signal, and land further away',
     assert.ok(Math.abs(bird.y - groundAt(bird.x, bird.z)) < 1e-6, 'au sol ou perché');
   }
 });
+
+test('weather: animals also see a shimmering cloak from further away, never further than the hunter in the open', () => {
+  const factor = rules.weatherRules.cloakFlickerSight, clock = {hour: 12}, animal = {active: 'jour', temper: 'flee'};
+  const still = {cloaked: true, moving: false};
+  const dry = F.islesFaunaSightV1(animal, clock, {humanSight: 1, noiseCover: 0}, still, false);
+  const wet = F.islesFaunaSightV1(animal, clock, {humanSight: 1, noiseCover: 0, cloakSight: factor}, still, false);
+  const open = F.islesFaunaSightV1(animal, clock, {humanSight: 1, noiseCover: 0}, {cloaked: false, moving: false}, false);
+  assert.ok(wet > dry && wet <= open, dry + ' → ' + wet + ' m (à découvert ' + open + ' m)');
+});

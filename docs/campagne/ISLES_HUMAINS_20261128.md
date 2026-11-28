@@ -601,7 +601,8 @@ Les anciennes fiches donnaient les catégories d’humains, leur statut au code,
 - **Tableaux à remettre à jour** : les sections 6.2 et 7 ont été écrites avant ces corrections. Les données font foi pour les zones 1N.4, 1N.5, 1N.6, 12.2, 12.3 et 9.7, et pour la part de cellules peuplées de quatre types de zone (ville 60 %, centre commercial 60 %, prison 40 %, camp 35 %).
 - **Fait ensuite** : alerte à cinq niveaux (décision du propriétaire), niveau 5 qui ne retombe pas seul, repaires qui effacent les marques, mort au niveau 5 qui ramène au niveau 3 (écart 1 tranché).
 - **Fait ensuite** : entrées interdites qui déclenchent l’alerte (section 7.18) ; zones et garnison d’Ironhook (section 7.17).
-- **Pas fait** : trophées humains ; berger et fermiers armés ; bikers, milice, bûcherons, détenus ; réaction des gens à bord des transports.
+- **Fait ensuite** : trophées des adversaires armés (jamais des civils), rapportés vivants à un repaire (`islesTrophyV1.ts`) ; le scintillement du camouflage sous la pluie et le contraste thermique jouent sur la vue des humains.
+- **Pas fait** : berger et fermiers armés ; bikers, milice, bûcherons, détenus ; réaction des gens à bord des transports.
 - **Limite visible** : au pied des tours de Midtown, la vue rapprochée ne montre presque plus la rue ni les passants ; il faudra une coupe plus large ou une vue plus haute en ville.
 - **Effectifs** : les nombres des tables sont des proportions par cellule peuplée, pas l’effectif exact d’une zone (une zone de ville compte des dizaines de personnes).
 - **Preuves** : `tests/isles-people-v1.test.mjs` (12 tests) ; recette navigateur, captures 28 à 30 dans `production/qa/evidence/isles-archipel-v1-20261128/`.

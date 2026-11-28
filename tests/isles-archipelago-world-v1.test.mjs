@@ -330,3 +330,27 @@ test('named places of the eleven other islands and Ironhook stand in the world, 
   // The pyramid of the altar is climbed by its steps.
   assert.ok(Math.max(...around('9.1', 60, 1).map(t => t.height)) >= 18 + world.siteAltitude('9.1'), 'pyramide à degrés de 18 m');
 });
+
+test('sea routes stay on the water from quay to quay, and each quay is near its stop', () => {
+  const routes = living.seaRoutes.lines, metres = source.scale * 1000;
+  const places = new Map([...source.islands.flatMap(i => i.zones), ...source.chain.zones, ...source.islets.flatMap(i => i.zones ?? [])].map(zone => [zone.id, zone.at]));
+  for (const rig of source.seaZone.rigs) places.set('sea:' + rig.id, rig.center);
+  const sea = living.lines.filter(line => living.transports[line.kind].class === 'mer');
+  assert.deepEqual(Object.keys(routes).sort(), sea.map(line => line.id).sort(), 'une route par ligne de mer');
+  for (const line of sea) {
+    const points = routes[line.id], shallow = line.kind === 'barge';
+    for (let i = 1; i < points.length; i++) {
+      const [ax, az] = points[i - 1], [bx, bz] = points[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 2));
+      for (let k = 0; k <= n; k++) {
+        const t = world.tileAt(Math.floor((ax + (bx - ax) * k / n) / 2), Math.floor((az + (bz - az) * k / n) / 2));
+        assert.ok(t.kind === 'water' || (t.kind === 'road' && t.height === 0.5) || (shallow && (['ford', 'mud', 'reed'].includes(t.kind) || (t.kind === 'road' && t.height <= 0.5))), line.id + ' passe sur ' + t.kind + ' en ' + ax + ',' + az);
+      }
+    }
+    for (const id of line.stops) {
+      const [px, pz] = places.get(id), x = px * metres, z = pz * metres;
+      const nearest = Math.min(...points.map(([qx, qz]) => Math.hypot(qx - x, qz - z)));
+      // A ferry quay is open water: from an inland stop (Bayou Cross) it lies on the coast, up to 6 km away.
+      assert.ok(nearest <= 6000, line.id + ' : quai à ' + Math.round(nearest) + ' m de ' + id);
+    }
+  }
+});

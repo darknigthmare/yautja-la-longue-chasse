@@ -151,6 +151,13 @@ try {
   await page.locator('[data-isles-riding]').waitFor({timeout: 15000});
   const start = await hook(isles => ({x: isles.actor().x, z: isles.actor().z}));
   await shot('24-sur-le-toit-du-metro');
+  // Walking on the roof: the hunter moves along the vehicle and stays on it.
+  const relative = () => hook(isles => { const l = isles.living(), v = l.vehicles.find(item => item.id === l.riding), a = isles.actor();
+    return v ? {along: (a.x - v.x) * Math.sin(v.yaw) + (a.z - v.z) * Math.cos(v.yaw), across: (a.x - v.x) * Math.cos(v.yaw) - (a.z - v.z) * Math.sin(v.yaw), riding: l.riding} : null; });
+  const onRoof0 = await relative();
+  await page.keyboard.down('KeyW'); await page.waitForTimeout(2500); await page.keyboard.up('KeyW');
+  const onRoof1 = await relative();
+  assert.ok(onRoof1 && onRoof1.riding && Math.hypot(onRoof1.along - onRoof0.along, onRoof1.across - onRoof0.across) > 1, 'le chasseur marche sur le toit : ' + JSON.stringify([onRoof0, onRoof1]));
   // The vehicle may still be waiting at its platform: ride until it has carried the hunter away.
   for (let waits = 0; waits < 12; waits++) {
     await hook(isles => isles.advance(60));
@@ -165,6 +172,31 @@ try {
   await page.keyboard.press('KeyG');
   await page.waitForFunction(() => !document.querySelector('[data-isles-riding]'), null, {timeout: 15000});
   step('transports : monter sur un métro, voyager, descendre', {vehicle: ride.id, kind: ride.kind, metres: Math.round(Math.hypot(carried.x - start.x, carried.z - start.z))});
+
+  // A ferry from its quay: Northwick (13.1) is served by two ferry lines; the hunter boards one at sea level.
+  await go('13.1', 'Frost Isle');
+  await hook(isles => isles.clock(60 * 12));
+  let ferry = null;
+  for (let tries = 0; tries < 60 && !ferry; tries++) {
+    ferry = await hook(isles => isles.living().vehicles.find(v => v.kind === 'ferry' && v.stopped && Math.abs(v.y) < 0.01) ?? null);
+    if (!ferry) await hook(isles => isles.advance(30));
+  }
+  assert.ok(ferry, 'un ferry à quai près de Northwick');
+  await hook((isles, v) => isles.place(v.x, v.z, v.y + v.height), ferry);
+  await page.waitForTimeout(600);
+  await page.keyboard.press('KeyG');
+  await page.locator('[data-isles-riding]').waitFor({timeout: 15000});
+  const quayAt = await hook(isles => ({x: isles.actor().x, z: isles.actor().z}));
+  for (let waits = 0; waits < 20; waits++) {
+    await hook(isles => isles.advance(60));
+    const now = await hook(isles => ({x: isles.actor().x, z: isles.actor().z}));
+    if (Math.hypot(now.x - quayAt.x, now.z - quayAt.z) > 400) break;
+  }
+  const sailing = await hook(isles => { const l = isles.living(), v = l.vehicles.find(item => item.id === l.riding), a = isles.actor(); return {riding: l.riding, y: v?.y, kind: v?.kind, x: a.x, z: a.z}; });
+  assert.ok(sailing.riding && sailing.y === 0 && Math.hypot(sailing.x - quayAt.x, sailing.z - quayAt.z) > 400, 'le ferry emmène le chasseur en mer : ' + JSON.stringify(sailing));
+  await shot('25b-en-ferry');
+  await page.keyboard.press('KeyG');
+  step('ferry : embarquer à quai, traverser par la mer', {ferry: ferry.id, line: ferry.lineId});
   report.metrics.lines = await hook(isles => isles.living().lines);
   assert.ok(await page.locator('[data-isles-stop]').count() >= 0);
 
@@ -175,16 +207,21 @@ try {
   let herd = await hook(isles => isles.fauna().filter(a => !a.dead));
   for (let tries = 0; tries < 6 && herd.length < 3; tries++) { await hook(isles => isles.advance(5)); herd = await hook(isles => isles.fauna().filter(a => !a.dead)); }
   assert.ok(herd.length >= 3, 'des animaux autour du chasseur à Tallgrass : ' + herd.length);
-  const allowed = ['lion', 'hyene', 'buffle', 'antilope', 'rhinoceros', 'vautour'];
+  // The species of the savanna, as the living-world data lists them.
+  const allowed = JSON.parse(await readFile(path.join(root, 'app/game/data/islesLivingWorldV1.json'), 'utf8')).islands.tallgrass.fauna;
   for (const animal of herd) assert.ok(allowed.includes(animal.species), 'espèce de la savane : ' + animal.species);
   const prey = herd.find(a => !a.airborne) ?? herd[0];
   await hook((isles, a) => isles.place(a.x - 1.2, a.z, a.y), prey);
   await page.waitForTimeout(400);
   await shot('26-faune-de-tallgrass');
-  let killed = false;
+  // The shot takes the nearest animal in front: in a pack it may be another one than the one aimed at. Any kill counts.
+  const deadBefore = new Set(await hook(isles => isles.fauna().filter(a => a.dead).map(a => a.id)));
+  let killed = null;
   for (let blows = 0; blows < 14 && !killed; blows++) {
-    const now = await hook((isles, id) => isles.fauna().find(a => a.id === id) ?? null, prey.id);
-    if (!now || now.dead) { killed = true; break; }
+    killed = await hook((isles, before) => isles.fauna().find(a => a.dead && !before.includes(a.id)) ?? null, [...deadBefore]);
+    if (killed) break;
+    const now = await hook((isles, id) => isles.fauna().find(a => a.id === id && !a.dead) ?? isles.fauna().find(a => !a.dead && !a.airborne) ?? null, prey.id);
+    if (!now) break;
     // The herd runs from the hunter: the plasma caster reaches what the wrist blades cannot catch.
     await hook((isles, a) => { isles.place(a.x - 6, a.z, a.y); isles.actor().facing = Math.PI / 2; }, now);
     await page.keyboard.press('KeyF');
@@ -193,7 +230,24 @@ try {
   const hunt = await hook(isles => ({honor: isles.living().honor, log: isles.living().log, health: isles.living().health}));
   assert.ok(killed, 'la proie est abattue au plasma : ' + JSON.stringify(hunt));
   await shot('27-proie-abattue');
-  step('faune par île : troupeaux de la savane, proie abattue', {species: prey.species, ...hunt});
+  step('faune par île : troupeaux de la savane, proie abattue', {species: killed.species, ...hunt});
+
+  // Trophy: T held beside the body for the time of the rules, then brought back alive to the lair of the island.
+  const kept0 = await hook(isles => isles.profile().trophies.length);
+  const carcass = await hook((isles, id) => isles.fauna().find(a => a.id === id), killed.id);
+  await hook((isles, a) => isles.place(a.x - 1, a.z, a.y), carcass);
+  await page.waitForTimeout(500);
+  await page.keyboard.down('KeyT');
+  await page.waitForFunction(() => (window.__islesV1?.trophies()?.carried.length ?? 0) > 0, null, {timeout: 60000});
+  await page.keyboard.up('KeyT');
+  await shot('27b-trophee-pris');
+  await go('14.2', 'Tallgrass');
+  await hook(isles => isles.advance(1));
+  await page.waitForTimeout(800);
+  const delivered = await hook(isles => ({carried: isles.trophies().carried.length, kept: isles.profile().trophies.length, log: isles.living().log}));
+  assert.equal(delivered.carried, 0, 'le trophée est déposé au repaire');
+  assert.equal(delivered.kept, kept0 + 1, 'le trophée est gardé dans le profil des Îles');
+  step('trophée pris à la proie, rapporté au repaire du lodge', delivered);
 
   // --- People of Calder: civilians by day, the alert when they see the hunter, the code of honor.
   await go('4.3', 'Calder');
@@ -233,6 +287,8 @@ try {
   assert.ok(armedKill, 'un policier armé est abattu aux lames');
   const honorArmed = await hook(isles => isles.profile().honor);
   assert.ok(honorArmed > honorBefore, 'un adversaire armé rapporte de l’honneur : ' + honorBefore + ' → ' + honorArmed);
+  // The armed kill raised the alert (up to 5, soldiers and ARGOS): the test of the code starts again from a calm street.
+  await hook(isles => { isles.calm(); isles.advance(1); });
   const faultsBefore = await hook(isles => isles.profile().faults);
   let fault = false;
   for (let tries = 0; tries < 40 && !fault; tries++) {

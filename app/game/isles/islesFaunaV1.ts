@@ -97,7 +97,8 @@ export interface IslesFaunaWorldV1 {
 /** Game time: `hour` in 0..24; `day` lets the twenty minutes of a kill span midnight and long skips. */
 export interface IslesFaunaClockV1 { hour: number; day?: number }
 /** `humanSight` scales how far eyes carry (animals included); `noiseCover` (0..1) is the share of a noise the weather drowns. */
-export interface IslesFaunaWeatherV1 { humanSight: number; noiseCover: number }
+/** `cloakSight` multiplies the distance a cloaked hunter is seen from when the rain makes the cloak shimmer (default 1). */
+export interface IslesFaunaWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number }
 /** The hunter as the animals perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot). */
 export interface IslesFaunaPlayerV1 { x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number }
 
@@ -249,7 +250,7 @@ export function islesFaunaSightV1(animal: {active: string; temper: string}, cloc
   player: {cloaked: boolean; moving: boolean}, resting: boolean, tuning: IslesFaunaTuningV1 = ISLES_FAUNA_TUNING_V1): number {
   const ownLight = isNight(clock.hour) === (animal.active === "nuit");
   let range = (ownLight ? tuning.sightDay : tuning.sightNight) * weather.humanSight;
-  if (player.cloaked) range *= player.moving ? tuning.cloakMovingFactor : tuning.cloakStillFactor;
+  if (player.cloaked) range *= Math.min(1, (player.moving ? tuning.cloakMovingFactor : tuning.cloakStillFactor) * (weather.cloakSight ?? 1));
   if (resting) range *= tuning.restSightFactor;
   else if (animal.temper === "tracker" && player.cloaked) range = Math.max(range, tuning.trackerCloakMeters);
   return range;

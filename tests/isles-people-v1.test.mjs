@@ -551,3 +551,19 @@ test('restricted zones raise the alert at once, without a witness; Ironhook hold
   for (const type of types) assert.ok(['militaire', 'argos', 'ouvrier', 'chercheur', 'pilote'].includes(type), type + ' à Ironhook');
   assert.equal(rules.islands.ironhook.responder, 'armee');
 });
+
+test('weather: a shimmering cloak is seen from further away (never further than in the open), and the thermal contrast scales thermal sights', () => {
+  const rain = living.weatherTypes.pluie, factor = living.weatherRules.cloakFlickerSight;
+  assert.equal(rain.cloakFlicker, true);
+  const still = {cloaked: true, moving: false}, police = rules.types.policier, swat = rules.types.swat;
+  const dry = F.islesPeopleSightV1(rules, police, NOON, {humanSight: rain.humanSight, noiseCover: 0}, still);
+  const wet = F.islesPeopleSightV1(rules, police, NOON, {humanSight: rain.humanSight, noiseCover: 0, cloakSight: factor}, still);
+  assert.ok(Math.abs(wet - dry * factor) < 1e-9, 'camouflage vu ' + factor + ' fois plus loin');
+  const open = F.islesPeopleSightV1(rules, police, NOON, {humanSight: rain.humanSight, noiseCover: 0}, {cloaked: false, moving: false});
+  assert.ok(F.islesPeopleSightV1(rules, police, NOON, {humanSight: 1, noiseCover: 0, cloakSight: 99}, still) <= open / rain.humanSight + 1e-9, 'jamais plus loin qu’à découvert');
+  // Cold sharpens a warm body for thermal sights, heat blurs it.
+  const snow = living.weatherTypes.neige.thermalContrast, heat = living.weatherTypes.canicule.thermalContrast;
+  const cold = F.islesPeopleSightV1(rules, swat, MIDNIGHT, {humanSight: 1, noiseCover: 0, thermalContrast: snow}, still);
+  const hot = F.islesPeopleSightV1(rules, swat, MIDNIGHT, {humanSight: 1, noiseCover: 0, thermalContrast: heat}, still);
+  assert.ok(Math.abs(cold - PER.thermalCloaked * snow) < 1e-9 && cold > hot, 'thermique : ' + cold + ' m par la neige, ' + hot + ' m par la canicule');
+});

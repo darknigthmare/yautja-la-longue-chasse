@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 2859,
-  "bytes": 1260928840,
+  "files": 2860,
+  "bytes": 1260944466,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1765,8 +1765,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 61416,
-      "sha256": "f7d6fe5a4987f3e2e82b91cc423570307c9beb02e20c43c5a76c4c7425d45a06"
+      "bytes": 66661,
+      "sha256": "4be9cafdab76cfa3aeeb73dbf5f8b02fd10b3fb656d89693244c0e701f629a50"
     },
     {
       "path": "app/game/JungleHunterLayeredV134.module.css",
@@ -3130,8 +3130,8 @@
     },
     {
       "path": "app/game/data/islesLivingWorldV1.json",
-      "bytes": 62953,
-      "sha256": "e8cc578a8264dd8d5ba053059008ba8f1b0580923bca48585bd0cd416a9b061f"
+      "bytes": 66364,
+      "sha256": "20b129540fa4a827507814dbed3dbdab69ff1c3d2d9892a49e89ee3a73ee9985"
     },
     {
       "path": "app/game/data/islesMapTestV1.json",
@@ -3785,8 +3785,8 @@
     },
     {
       "path": "app/game/isles/islesFaunaV1.ts",
-      "bytes": 38748,
-      "sha256": "f1788573f329f6922cff01c4b0b386f310c1ea67d5f9ef74a61c8c2063c69d19"
+      "bytes": 38937,
+      "sha256": "1ded025d981aee7526e0c5d9eb9deb0301cf4a8f16443cf8b381b578d3d7c108"
     },
     {
       "path": "app/game/isles/islesFreeHuntV1.ts",
@@ -3815,8 +3815,8 @@
     },
     {
       "path": "app/game/isles/islesPeopleV1.ts",
-      "bytes": 51498,
-      "sha256": "610dfcc48965308e29417814393e795303ed1e522512b37ec69dd19119685238"
+      "bytes": 51989,
+      "sha256": "6d2e9fb8ad223f1c8f2cc6878f638919e64e9f22177ef81f27eb11a035f6a711"
     },
     {
       "path": "app/game/isles/islesPropsV1.ts",
@@ -3847,6 +3847,11 @@
       "path": "app/game/isles/islesTransportV1.ts",
       "bytes": 26055,
       "sha256": "b7acf85ddc4aad20ed497fe58186fbf724e76cefe70ddd0014bcb26ac92de157"
+    },
+    {
+      "path": "app/game/isles/islesTrophyV1.ts",
+      "bytes": 6290,
+      "sha256": "30af59cfa3f6a49c955d39bdec3250730128818b0b41bf967843c8ebd7e2e9e0"
     },
     {
       "path": "app/game/isles/islesWeatherV1.ts",

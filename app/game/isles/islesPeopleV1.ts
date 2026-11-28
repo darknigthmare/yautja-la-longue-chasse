@@ -137,7 +137,9 @@ export interface IslesPeopleWorldV1 {
 /** Game time: `hour` in 0..24; `day` lets the twenty minutes of a kill span midnight and long skips. */
 export interface IslesPeopleClockV1 { hour: number; day?: number }
 /** `humanSight` scales how far eyes carry; `noiseCover` (0..1) is the share of a noise the weather drowns. */
-export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number }
+/** `cloakSight` multiplies the distance a cloaked hunter is seen from (rain makes the cloak shimmer); `thermalContrast`
+ * multiplies the reach of thermal sights (cold sharpens a body, heat or ash blurs it). Both default to 1. */
+export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number; thermalContrast?: number }
 /** The hunter as people perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot);
  * `thermalVisible: false` hides the heat of a cloaked hunter from thermal sights (true when absent). */
 export interface IslesPeoplePlayerV1 { x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; thermalVisible?: boolean }
@@ -277,8 +279,10 @@ export function islesPeopleDayV1(hour: number, tuning: IslesPeopleTuningV1 = ISL
 export function islesPeopleSightV1(rules: IslesPeopleRulesV1, type: {thermal?: boolean} | undefined, clock: IslesPeopleClockV1, weather: IslesPeopleWeatherV1,
   player: {cloaked: boolean; moving: boolean; thermalVisible?: boolean}): number {
   const per = rules.perception, day = islesPeopleDayV1(clock.hour, tuningOf(rules));
-  let range = (player.cloaked ? (player.moving ? per.cloakedMoving : per.cloakedStill) : day ? per.dayRange : per.nightRange) * weather.humanSight;
-  if (player.cloaked && type?.thermal && player.thermalVisible !== false) range = Math.max(range, per.thermalCloaked);
+  const open = (day ? per.dayRange : per.nightRange) * weather.humanSight;
+  // A shimmering cloak is seen from further away, never further than the hunter in the open.
+  let range = player.cloaked ? Math.min(open, (player.moving ? per.cloakedMoving : per.cloakedStill) * weather.humanSight * (weather.cloakSight ?? 1)) : open;
+  if (player.cloaked && type?.thermal && player.thermalVisible !== false) range = Math.max(range, per.thermalCloaked * (weather.thermalContrast ?? 1));
   return range;
 }
 
