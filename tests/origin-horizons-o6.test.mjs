@@ -79,8 +79,8 @@ test("un projet réduit reste réalisable et résiste à la substitution de ses 
 test("le rite Elite conduit à la terrasse avant le choix de M29, avec reprise des anciennes visites", () => {
   const admitted = horizonsAdmissionO6(false);
   const endings = qa.load("app/game/systems/originEndingsV170.ts");
-  const recognition = qa.load("app/game/EliteRecognition.tsx").default;
-  const panel = qa.load("app/game/OriginEndingPanelV170.tsx").default;
+  const recognition = "app/game/EliteRecognition.tsx";
+  const panel = "app/game/OriginEndingPanelV170.tsx";
   const workshop = { rankId: "elite", atWorkshop: true };
   const service = save => qa.render(panel, { ...workshop, origin: save.originV151, disabled: false });
   assert.match(qa.render(recognition, { save: admitted }), /data-o6-m27-handoff/);
