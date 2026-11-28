@@ -75,6 +75,22 @@ test("old profiles get the hound order on T, or on a free key when T is already 
   assert.deepEqual(controls.findControlBindingConflicts(moved.bindings), []);
 });
 
+test("old profiles migrate the Wristcomp shortcut without changing scan or pod inputs", () => {
+  const legacy = mutableDefaults();
+  delete legacy["hunt.wristcompTrack"];
+  const unchanged = controls.deserializeControlBindings({ version: 3, bindings: legacy });
+  assert.equal(unchanged.restored, true);
+  assert.deepEqual(controls.matchingControlActions("hunt", "KeyG", unchanged.bindings), ["hunt.wristcompTrack"]);
+  legacy["hunt.toggleCloak"] = ["KeyG"];
+  const migrated = controls.deserializeControlBindings({ version: 3, bindings: legacy });
+  assert.equal(migrated.restored, true);
+  assert.deepEqual(controls.matchingControlActions("hunt", "KeyG", migrated.bindings), ["hunt.toggleCloak"]);
+  assert.deepEqual(controls.matchingControlActions("hunt", "KeyV", migrated.bindings), ["hunt.scan"]);
+  assert.deepEqual(controls.matchingControlActions("hunt", "KeyX", migrated.bindings), ["hunt.podSelfDestruct"]);
+  assert.equal(migrated.bindings["hunt.wristcompTrack"].length, 1);
+  assert.deepEqual(controls.findControlBindingConflicts(migrated.bindings), []);
+});
+
 test("a fully occupied old keyboard keeps its controls and leaves only the new pod shortcut unassigned", () => {
   const legacy = mutableDefaults();
   delete legacy["hunt.podSelfDestruct"];
@@ -118,7 +134,7 @@ test("reclaiming a pod shortcut preserves cloak input and allows a later keyboar
 });
 
 test("the AZERTY defaults cover every stable action without contextual conflicts", () => {
-  assert.equal(controls.CONTROL_ACTION_IDS.length, 75);
+  assert.equal(controls.CONTROL_ACTION_IDS.length, 76);
   assert.deepEqual(
     Object.keys(controls.DEFAULT_CONTROL_BINDINGS),
     controls.CONTROL_ACTION_IDS,
@@ -306,6 +322,7 @@ test("conflicts are errors only when actions can be active in the same context",
     },
   ]);
 
+  input["hunt.wristcompTrack"] = ["KeyP"];
   input["hunt.melee"] = ["KeyG"];
   assert.equal(controls.validateControlBindings(input).valid, true);
   assert.equal(
@@ -381,7 +398,7 @@ test("matching helpers prefer physical codes and provide a key-only fallback", (
 test("v1 and v2 binding envelopes migrate without losing existing remaps", () => {
   const legacyBindings = Object.fromEntries(
     Object.entries(mutableDefaults()).filter(([actionId]) => (
-      !actionId.startsWith("pit.") && actionId !== "hunt.podSelfDestruct" && actionId !== "hunt.houndOrder"
+      !actionId.startsWith("pit.") && actionId !== "hunt.podSelfDestruct" && actionId !== "hunt.houndOrder" && actionId !== "hunt.wristcompTrack"
     )),
   );
   assert.equal(Object.keys(legacyBindings).length, 48);
@@ -399,13 +416,13 @@ test("v1 and v2 binding envelopes migrate without losing existing remaps", () =>
   assert.deepEqual(migrated.bindings["pit.p2AttackLight"], ["Numpad1"]);
   assert.equal(
     migrated.issues.filter((entry) => entry.code === "missing-action").length,
-    27,
+    28,
   );
   assert.deepEqual(controls.findControlBindingConflicts(migrated.bindings), []);
 
   const serialized = controls.serializeControlBindings(migrated.bindings);
   assert.equal(serialized.version, 3);
-  assert.equal(Object.keys(serialized.bindings).length, 75);
+  assert.equal(Object.keys(serialized.bindings).length, 76);
 
   const versionTwoBindings = mutableDefaults();
   delete versionTwoBindings["pit.p1Resource"];
