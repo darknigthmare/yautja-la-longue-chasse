@@ -12,7 +12,7 @@ jobs:
       - name: Checkout the exact product candidate
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '3d8f2e88220841913be22c8b5f64abc2390ed974'
+          ref: '8237483c65d23a9c1547142c699a4784e4fb32fd'
           persist-credentials: false
           filter: blob:none
           sparse-checkout-cone-mode: false

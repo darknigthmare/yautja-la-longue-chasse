@@ -246,9 +246,13 @@ test("HuntCanvas consumes the pure melee phases and applies real hit reactions",
     /\.filter\(\(entry\) => entry\.separation <= meleeAttack\.meleeReachPx\)/,
   );
 
-  const meleeRequestGate = source.indexOf("if (!request.accepted) return;");
-  const staminaPayment = source.indexOf(
-    "player.stamina = Math.max(0, player.stamina - meleeAttack.staminaCost);",
+  const lightMeleeSource = source.slice(
+    source.indexOf("function playerMelee("),
+    source.indexOf("function nearestHuntMeleeTarget("),
+  );
+  const meleeRequestGate = lightMeleeSource.indexOf("if (!request.accepted) return;");
+  const staminaPayment = lightMeleeSource.indexOf(
+    "player.stamina = Math.max(0, player.stamina - staminaCost);",
     meleeRequestGate,
   );
   assert.ok(
@@ -716,6 +720,10 @@ test("the native hunt routes a successful parry through normal melee collision a
   assert.equal(state.player.stamina, 100 - 8 * melee.huntMeleeStaminaMultiplier("riposte"));
   assert.equal(state.player.cloaked, false);
   assert.deepEqual(hits, [], "starting a riposte must never damage immediately");
+  const paidStamina = state.player.stamina;
+  compiled.exports.playerMelee(state, mission, loadout, inventory);
+  assert.equal(state.player.stamina, paidStamina, "a rejected follow-up spends no stamina");
+  assert.equal(state.player.melee.actionKind, "riposte");
 
   barrier = true;
   compiled.exports.updatePlayerMeleeCombat(state, mission, state.player.melee.phaseRemainingSeconds, false);
