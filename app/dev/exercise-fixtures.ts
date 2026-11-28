@@ -161,17 +161,21 @@ export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
       audience: "restricted", witnessed: true, prepared: true, recognized: true, trials: preparedEliteTrials(),
     };
   }
-  if (id === "dev-acheron-field" || id === "dev-forge" || id === "dev-weapon-range") {
+  if (id === "dev-acheron-field" || id === "dev-forge" || id === "dev-forge-lots" || id === "dev-weapon-range") {
     save.loadout = { ...save.loadout, weaponIds: ["plasma-caster", "smart-disc"] };
   }
   if (id === "dev-field-support") {
     save.loadout = { ...save.loadout, weaponIds: ["wristblades", "combistick"] };
   }
-  if (id === "dev-forge") {
+  if (id === "dev-forge" || id === "dev-forge-lots") {
+    const split = id === "dev-forge-lots";
     const sources = ["oseris-iv--thunder-macaque", "oseris-iv--vineback-grazer"];
-    const archive = sources.flatMap(speciesId => anatomyPartsV112(speciesId).map(part => ({
-      speciesId, partId: part.partId, label: part.label, count: 20, qualityTotal: 1500,
-    })));
+    const archive = sources.flatMap((speciesId, index) => {
+      const count = split ? 3 - index : 20;
+      return anatomyPartsV112(speciesId).filter(part => !split || part.partId === "bone" || part.partId === "tissue").map(part => ({
+        speciesId, partId: part.partId, label: part.label, count, qualityTotal: count * 75,
+      }));
+    });
     save.inventory.harvestV112 = { ...emptyHarvestInventoryV112(), archive };
   }
   if (id === "dev-kennel") {

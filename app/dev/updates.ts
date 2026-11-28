@@ -80,6 +80,12 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     walkthrough: ["Ouvre Réparations, choisis les lots d’os et de tissu pour une arme et confirme le palier.", "Vérifie le stock, répète au deuxième palier et essaye la seconde arme. Essaie les armes améliorées en chasse ou utilise les onglets de parures, marques et tenues."],
   },
   {
+    id: "dev-forge-lots", category: "exercises", kind: "exercise", exercise: "forge",
+    label: "Forge · Répartition des matériaux",
+    description: "Une réserve temporaire de cinq unités d’os et cinq tissus est répartie entre deux espèces.",
+    walkthrough: ["Dans Réparations, garde le Plasmacaster sélectionné et choisis Répartition automatique pour les deux matières.", "Forge les deux paliers. Lis les lots et unités débités, puis recommence l’essai pour retrouver le stock de départ."],
+  },
+  {
     id: "dev-weapon-range", category: "exercises", kind: "mission", missionId: "jungle-vey",
     label: "Armes · Plasmacaster et Smart Disc",
     description: "Chasse native d’Oseris-IV avec les deux armes à distance équipées pour essayer la visée et les tirs.",
@@ -89,7 +95,7 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     id: "dev-field-support", category: "exercises", kind: "mission", missionId: "jungle-vey",
     label: "Terrain · Lames, Wristcomp et Medicomp",
     description: "Chasse native d’Oseris-IV avec les lames équipées et le matériel personnel disponible.",
-    walkthrough: ["Observe une attaque annoncée. Maintiens la visée et utilise les lames au bon moment, puis relâche la visée pour attaquer.", "Scanne les traces et utilise le matériel personnel après avoir perdu de la vie. Suspends la chasse pour vérifier l’état repris dans cet essai."],
+    walkthrough: ["Maintiens la visée et utilise Mêlée pendant l’attaque annoncée. Lorsque Riposte prête s’affiche, relâche la visée et utilise à nouveau Mêlée.", "Ouvre le Wristcomp pour lire les signatures, faire un relevé et poser un repère. Après avoir perdu de la vie, engage le Medicomp. Essaie l’interruption puis la reprise."],
   },
   {
     id: "dev-coop-relief", category: "exercises", kind: "exercise", exercise: "coop",
