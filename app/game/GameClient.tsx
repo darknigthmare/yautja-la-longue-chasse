@@ -4859,15 +4859,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "trophies" ||
       !atPersonalTrophyHall || !gameFocusedV89 || settingsOpen || trophyWorkshop || campaignSaveBusy ||
       archiveTransferBusy || archiveRecoveryIssue || resumableHunt || activeHuntSessionRef.current ||
-      current.mountRidesV156?.active || pendingTrophyCommitRef.current || pendingSocialWriteRef.current ||
-      pendingTerminalRunRef.current) return;
+      current.mountRidesV156?.active || pendingTrophyCommitRef.current || pendingTerminalRunRef.current) return;
+    // Repeating the same action lets persistSocialProgress reconcile an uncertain write.
     const result = actMobility(current, command, { atPersonalTrophyHall });
     if (!result.accepted || !result.state) {
       setToast(result.message);
       return;
     }
     if (!persistSocialProgress({ mobilityV1: result.state, profile: { ...current.profile, clanMarks: result.clanMarks } })) {
-      setToast("Écriture non confirmée : le devis du chantier doit être relu.");
+      setToast("Écriture non confirmée. Vérifie le devis et reprends la confirmation.");
       return;
     }
     setToast(result.message);
