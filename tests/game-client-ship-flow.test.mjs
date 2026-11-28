@@ -20,7 +20,7 @@ const dependencies = await build({
     'export { MISSIONS } from "./app/game/data.ts";',
     'export { loadShipProgression } from "./app/game/systems/progression.ts";',
     'export { isShipId } from "./app/game/shipCatalogue.ts";',
-    'export { TRIO_MEMBERS, assignExpeditionMember, recruitExpeditionMember, reserveExpeditionMember, expeditionTrioReady, normalizePlanetInsertionPlan, samePlanetInsertion, settleExpeditionOutcome, shipSupportsSurfaceInsertion } from "./app/game/systems/planetInsertion.ts";',
+    'export { TRIO_MEMBERS, assignExpeditionMember, recruitExpeditionMember, reserveExpeditionMember, expeditionTrioReady, expeditionMember, expeditionMemberIds, isExpeditionCrewId, normalizePlanetInsertionPlan, samePlanetInsertion, settleExpeditionOutcome, shipSupportsSurfaceInsertion } from "./app/game/systems/planetInsertion.ts";',
     'export { SHIP_INSERTION_ENERGY, debitShipInsertionCloak, hasShipInsertionDebit, shipInsertionCharge, rechargeShipInsertionEnergy } from "./app/game/systems/shipInsertionEnergy.ts";',
     'export { createHuntInsertion, hurtHuntCompanion, beginHuntCompanionBoarding, completeHuntCompanionBoarding, huntInsertionOutcome } from "./app/game/systems/huntInsertion.ts";',
     'export { worldBlueprintFor } from "./app/game/systems/worldBlueprints.ts";',
@@ -32,7 +32,7 @@ const dependencies = await build({
     'export { captureHuntGauntletV142, resumeHuntGauntletV142 } from "./app/game/systems/huntGauntletIdentityV142.ts";',
     'export { normalizeHuntAccessibilityV112 } from "./app/game/systems/huntAccessibilityV112.ts";',
     'export { actClanShipOperations, bindClanShipMission, clanShipContract, createClanShipOperations, evaluateClanShipAccess, inspectClanShipOperations, releaseClanShipMissionBinding, settleClanShipMission, CLAN_SHIP_ONBOARDING_STEPS } from "./app/game/systems/clanShipOperations.ts";',
-    'export { actCompanionResidence, bindCompanionResidenceMission, settleCompanionResidenceMission, releaseCompanionResidenceMission, registerCompanionResidenceRecruitment, availableClanResidenceCrew, inspectCompanionResidence } from "./app/game/systems/companionResidence.ts";',
+    'export { actCompanionResidence, bindCompanionResidenceMission, settleCompanionResidenceMission, releaseCompanionResidenceMission, registerCompanionResidenceRecruitment, registerInstalledExpeditionCrew, expeditionCrewMatchesCabins, expeditionBoardingIssue, availableClanResidenceCrew, inspectCompanionResidence } from "./app/game/systems/companionResidence.ts";',
     'export { applyMissionResult as applyRealMissionResult } from "./app/game/save.ts";',
     'export { blackGodStatusV162 } from "./app/game/systems/blackGodV162.ts";',
     'export { tribunalBlocksChroniclePromotionV147 } from "./app/game/systems/honorTribunalV147.ts";',
@@ -677,11 +677,11 @@ test('all four insertion choices freeze the accepted plan and hull through arriv
 });
 
 test('the real departure refuses an absent, incomplete, reassigned or recovering triad before any write', () => {
-  for (const change of [
-    'save.expeditionRoster = null;',
-    'save.expeditionRoster.members.pop();',
-    "save.expeditionRoster = assignExpeditionMember(save.expeditionRoster, save.createdAt, 'wolf-ship', 'saketh');",
-    "save.expeditionRoster.members[0].availability = 'recovering';",
+  for (const [change, partner, reason] of [
+    ['save.expeditionRoster = null;', 'karhek', 'Affectation à cette coque requise.'],
+    ['save.expeditionRoster.members.pop();', 'saketh', 'Affectation à cette coque requise.'],
+    ["save.expeditionRoster = assignExpeditionMember(save.expeditionRoster, save.createdAt, 'wolf-ship', 'saketh');", 'saketh', 'Affectation à cette coque requise.'],
+    ["save.expeditionRoster.members[0].availability = 'recovering';", 'karhek', 'Des soins du clan sont nécessaires.'],
   ]) {
     const { environment, observations, depart } = insertionFixture();
     runInNewContext(change, environment);
@@ -691,7 +691,7 @@ test('the real departure refuses an absent, incomplete, reassigned or recovering
     assert.equal(observations.clears, 0, change);
     assert.equal(environment.activeHuntSessionRef.current, null);
     assert.equal(observations.screen, 'deck');
-    assert.match(observations.toast, /aptes et affectés/);
+    assert.equal(observations.toast, `${environment.expeditionMember(partner).name} · ${reason}`);
     assert.equal(JSON.stringify(environment.save), before);
   }
 });

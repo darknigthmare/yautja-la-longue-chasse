@@ -3364,3 +3364,7 @@ Les recettes et les critères encore ouverts sont repris dans le lot XI. [Classe
 - **The Isles · Verdant et archipel** · La PR #215 ajoute la chasse libre de Verdant et un archipel exploratoire de 48 × 49 km avec Calder, Eastbank et Steelwater détaillées d’après les plans. Le build et l’inventaire officiels ont passé leurs contrôles. Le peuplement de l’archipel, ses transports et la mesure de performance sur matériel réel restent ouverts. [Recette 1](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46155519488) [Recette 2](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46155519410)
 
 - **Voie O6 · Reconnaissance, terrasse et atelier** · La reconnaissance Elite dirige O6 vers Saar à la terrasse. L’atelier M29 s’ouvre après les préparatifs de M28 et la confirmation du projet. Les visites déjà acquises restent valables. Les autres jalons de milieu de voie gardent leur suivi. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46165576457)
+
+### The Isles après la fusion de la PR #217
+
+Le lot de jeu reprend la carte de l’archipel fusionnée sur `main`. La PR #217 ajoute les transports, les lieux détaillés, les populations et leurs alertes, ainsi que des trophées à rapporter. L’inventaire du lot XI conserve sa photographie de suivi à la PR #216. Les recettes de l’archipel et les sujets encore ouverts sont suivis dans la Bible dédiée. [Bible de l’archipel](ISLES_MONDE_VIVANT_20261128.md) · [PR #217](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/217)
