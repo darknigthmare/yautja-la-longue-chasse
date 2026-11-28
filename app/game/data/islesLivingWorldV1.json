@@ -397,7 +397,7 @@
  "coherence": ["pas de métro en service hors de Calder, de ses Jumelles et du terminus d’Eastbank ; le métro noyé d’Ashgrove est une ruine sans rame", "pas de voie ferrée sur les îles sans ville ni industrie (Frost Isle, Highland Isle, Tallgrass, Verdant, Halcyon Cay, The Shallows, Saltmarsh, Ember)", "pas de voie rapide hors de Calder, d’Eastbank et de Steelwater", "avions de ligne seulement entre de vraies pistes ; avions de brousse sur les pistes en terre", "pas de palmier au nord, pas de pin dans la jungle, pas de cactus hors de Redmesa", "un apex par île sauvage, celui du canon : ours polaire, ours brun, puma, jaguar, lion, alligator, crocodile marin ; aucun grand prédateur en liberté dans les villes", "neige seulement au-dessus de la limite des neiges, sauf sur Frost Isle", "les transports de mer et d’air s’arrêtent pendant une tempête tropicale", "pas de police sur les îles sans ville : personne ne répond à une alerte sur Frost Isle, Highland Isle, Ember, Tallgrass, Saltmarsh, Verdant, Halcyon Cay ou The Shallows, sauf ceux qui sont déjà sur place"],
  "people": {
   "source": "MODE_THE_ISLES_20261121.md, sections 5 (code d’honneur), 9 et 11 ; ISLES_ARCHIPEL_ZONES_20261128.md, colonnes « Qui y est »",
-  "code": {"faultHonor": -100, "faultAlert": 2, "note": "tuer une personne non armée est une faute grave : honneur − 100 et alerte ; une personne qui se rend ou fuit sans arme reste interdite"},
+  "code": {"faultHonor": -100, "faultAlert": 2, "provokedStruckHonor": 0, "note": "tuer une personne non armée est une faute grave : honneur − 100 et alerte ; une personne qui se rend ou fuit sans arme reste interdite ; une personne qui garde une arme sans s’en servir (`provoked`) est interdite tant qu’elle ne menace pas, proie dès qu’elle épaule ; frappée la première par le chasseur, elle épaule mais ne rapporte rien (`provokedStruckHonor`)"},
   "types": {
    "citadin": {"label": "citadin", "armed": false, "health": 60, "speed": 3.4},
    "touriste": {"label": "touriste", "armed": false, "health": 60, "speed": 3.4},
@@ -405,7 +405,12 @@
    "ouvrier": {"label": "ouvrier", "armed": false, "health": 60, "speed": 3.4},
    "docker": {"label": "docker", "armed": false, "health": 60, "speed": 3.4},
    "pecheur": {"label": "pêcheur", "armed": false, "health": 60, "speed": 3.4},
-   "fermier": {"label": "fermier", "armed": false, "health": 60, "speed": 3.4},
+   "fermier": {"label": "fermier", "armed": false, "provoked": true, "health": 70, "damage": 12, "range": 26, "fireSeconds": 1.6, "accuracy": 0.4, "speed": 3.4, "honor": 10, "model": "braconnier"},
+   "berger": {"label": "berger", "armed": false, "provoked": true, "health": 70, "damage": 12, "range": 28, "fireSeconds": 1.7, "accuracy": 0.45, "speed": 3.5, "honor": 10, "model": "braconnier"},
+   "bucheron": {"label": "bûcheron", "armed": false, "provoked": true, "health": 90, "damage": 18, "range": 2.5, "fireSeconds": 1.5, "accuracy": 0.7, "speed": 3.5, "honor": 10, "melee": true},
+   "detenu": {"label": "détenu", "armed": false, "health": 60, "speed": 3.2},
+   "conducteur": {"label": "conducteur", "armed": false, "health": 60, "speed": 3.4},
+   "marin": {"label": "marin", "armed": false, "health": 60, "speed": 3.4},
    "villageois": {"label": "villageois", "armed": false, "health": 60, "speed": 3.4},
    "chercheur": {"label": "chercheur", "armed": false, "health": 60, "speed": 3.4},
    "lyceen": {"label": "lycéen", "armed": false, "health": 60, "speed": 3.8},
@@ -430,7 +435,10 @@
    "contrebandier": {"label": "contrebandier", "armed": true, "health": 90, "damage": 10, "range": 20, "fireSeconds": 1.3, "accuracy": 0.4, "speed": 3.4, "honor": 15},
    "charognard": {"label": "charognard de la quarantaine", "armed": true, "health": 80, "damage": 9, "range": 18, "fireSeconds": 1.4, "accuracy": 0.35, "speed": 3.4, "honor": 10},
    "gardien-prison": {"label": "gardien de prison", "armed": true, "health": 110, "damage": 11, "range": 24, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.5, "honor": 15, "calls": "armee"},
-   "douanier": {"label": "douanier", "armed": true, "health": 100, "damage": 10, "range": 22, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.5, "honor": 15, "calls": "police"}
+   "douanier": {"label": "douanier", "armed": true, "health": 100, "damage": 10, "range": 22, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.5, "honor": 15, "calls": "police"},
+   "biker": {"label": "biker", "armed": true, "health": 110, "damage": 11, "range": 20, "fireSeconds": 1.1, "accuracy": 0.4, "speed": 3.5, "honor": 15},
+   "milice": {"label": "milicien de la mine", "armed": true, "health": 110, "damage": 12, "range": 26, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.6, "honor": 15},
+   "mutin": {"label": "détenu mutin", "armed": true, "health": 80, "damage": 9, "range": 16, "fireSeconds": 1.5, "accuracy": 0.3, "speed": 3.4, "honor": 10}
   },
   "perception": {"dayRange": 24, "nightRange": 12, "cloakedStill": 5, "cloakedMoving": 9, "coneDot": 0.3, "reportSeconds": 3, "hearPlasma": 40, "thermalCloaked": 14, "civilianPanicRange": 14},
   "alert": {
@@ -582,7 +590,7 @@
     "perCell": 0.5
    },
    "prison": {
-    "day": {"gardien-prison": 4},
+    "day": {"gardien-prison": 4, "detenu": 3},
     "night": {"gardien-prison": 4},
     "perCell": 0.4
    },
@@ -617,8 +625,8 @@
     "perCell": 0.5
    },
    "mine": {
-    "day": {"ouvrier": 4, "vigile": 1},
-    "night": {"vigile": 1},
+    "day": {"ouvrier": 4, "milice": 2},
+    "night": {"milice": 2},
     "perCell": 0.5
    },
    "military-base": {
@@ -642,7 +650,7 @@
     "perCell": 0.4
    },
    "sawmill": {
-    "day": {"ouvrier": 3},
+    "day": {"bucheron": 3, "ouvrier": 1},
     "night": {},
     "perCell": 0.5
    },
@@ -667,8 +675,8 @@
     "perCell": 0.3
    },
    "croft": {
-    "day": {"fermier": 1},
-    "night": {"fermier": 1},
+    "day": {"berger": 1},
+    "night": {"berger": 1},
     "perCell": 0.3
    },
    "manor": {
@@ -837,14 +845,18 @@
    },
    "redmesa": {
     "responder": "police",
-    "factions": ["policier", "militaire", "argos"],
+    "factions": ["policier", "militaire", "argos", "biker", "milice"],
     "zones": {
      "1S.2": {
-      "day": {"routier": 2}
+      "day": {"routier": 2},
+      "night": {"biker": 2}
+     },
+     "1S.3": {
+      "night": {"biker": 3}
      },
      "1S.4": {
-      "day": {"ouvrier": 3, "vigile": 1},
-      "night": {"vigile": 1}
+      "day": {"ouvrier": 3, "milice": 1},
+      "night": {"milice": 1}
      },
      "1S.5": {
       "day": {"militaire": 4, "argos": 1},
@@ -895,7 +907,7 @@
     "factions": ["contrebandier"],
     "zones": {
      "7.1": {
-      "day": {"fermier": 1}
+      "day": {"berger": 1}
      },
      "7.2": {
       "night": {"contrebandier": 2}
@@ -1024,8 +1036,12 @@
    },
    "blackrock": {
     "responder": "armee",
-    "factions": ["gardien-prison"],
-    "zones": {}
+    "factions": ["gardien-prison", "mutin"],
+    "zones": {
+     "B.1": {
+      "day": {"detenu": 2, "mutin": 1}
+     }
+    }
    },
    "ironhook": {
     "responder": "armee",
@@ -1078,6 +1094,42 @@
    "note": "entrer dans ces zones met l’alerte au moins à ce niveau, même sans témoin (mode, section 12 : Ironhook à 3)",
    "radiusMeters": 180,
    "zones": {"1N.2": 3, "1S.5": 2, "I.1": 3, "I.2": 3, "I.3": 3, "I.4": 3, "B.1": 2}
+  },
+  "crews": {
+   "note": "gens à bord des transports : un conducteur et des passagers par véhicule proche du chasseur, tirés du numéro du véhicule et de la moitié du jour (islesPeopleV1.ts). Les nombres sont des plafonds par type ; un véhicule `open` (benne, pont, plate-forme) laisse voir son toit, un véhicule fermé non",
+   "radiusMeters": 150,
+   "maxAboard": 24,
+   "kinds": {
+    "metro": {"driver": "conducteur", "day": {"citadin": 5, "employe": 3, "lyceen": 1}, "night": {"citadin": 2, "sans-abri": 1}},
+    "train": {"driver": "conducteur", "day": {"citadin": 4, "touriste": 2, "employe": 2}, "night": {"citadin": 2}},
+    "train-fret": {"driver": "conducteur"},
+    "bus": {"driver": "conducteur", "day": {"citadin": 4, "lyceen": 2}, "night": {"citadin": 1, "sans-abri": 1}},
+    "camion": {"driver": "routier"},
+    "pickup": {"driver": "routier", "open": true},
+    "ferry": {"driver": "marin", "open": true, "day": {"touriste": 4, "citadin": 3, "pecheur": 1}, "night": {"citadin": 1}},
+    "bateau": {"driver": "marin", "open": true, "day": {"touriste": 2}},
+    "cargo": {"driver": "marin", "open": true, "day": {"marin": 2}, "night": {"marin": 1}},
+    "barge": {"driver": "pecheur", "open": true, "day": {"touriste": 2}},
+    "avion": {"driver": "pilote", "day": {"touriste": 5, "employe": 3}, "night": {"employe": 2}},
+    "avion-brousse": {"driver": "pilote", "day": {"touriste": 1}},
+    "helicoptere": {"driver": "pilote"},
+    "telepherique": {"driver": null, "day": {"touriste": 4, "randonneur": 2}},
+    "motoneige": {"driver": "chercheur", "open": true}
+   },
+   "lines": {
+    "T4": {"day": {"milice": 1}, "night": {"milice": 1}},
+    "C2": {"driver": "contrebandier", "day": {"contrebandier": 1}, "night": {"contrebandier": 1}},
+    "P1": {"driver": "braconnier", "day": {"braconnier": 2}, "night": {"braconnier": 2}},
+    "P2": {"driver": "chasseur", "day": {"touriste": 3}},
+    "P3": {"driver": "militaire", "day": {"militaire": 2}, "night": {"militaire": 2}},
+    "B6": {"day": {"routier": 1, "touriste": 2}, "night": {"routier": 1}},
+    "S1": {"driver": "garde-prive", "day": {"touriste": 2, "garde-prive": 1}, "night": {"garde-prive": 1}},
+    "S2": {"driver": "contrebandier", "day": {"contrebandier": 2}, "night": {"contrebandier": 3}},
+    "S3": {"driver": "pecheur", "day": {"pecheur": 2}, "night": {"pecheur": 1}},
+    "S4": {"night": {"contrebandier": 2}},
+    "H1": {"day": {"ouvrier": 3}, "night": {"ouvrier": 1}},
+    "H2": {"day": {"argos": 2}, "night": {"argos": 2}}
+   }
   }
  },
  "props": {

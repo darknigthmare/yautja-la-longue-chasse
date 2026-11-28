@@ -318,13 +318,18 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
         }
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
         const lived = stepIslesPeopleV1(living.people, peopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
-          noise: fired ? h.plasmaNoise : undefined}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast}, dt);
+          noise: fired ? h.plasmaNoise : undefined, riding: living.riding}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast}, dt,
+          living.vehicles);
         living.people = lived.state;
         for (const event of lived.events) {
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { living.health -= event.damage; living.hurtAt = seconds; }
           if (event.type === "report") note("Signalé : alerte " + event.level);
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
           if (event.type === "lost") note("Ils ont perdu votre trace.");
+          if (event.type === "armed") {
+            const who = living.people.people.find(person => person.id === event.by);
+            note((who?.label ?? "Quelqu’un") + (who?.aboard ? " (à bord)" : "") + " prend son arme" + (event.provoked === "struck" ? " pour se défendre" : " : c’est une proie"));
+          }
         }
         // Restricted zones raise the alert at once, the first time the hunter crosses into them.
         const restricted = living.deadFor <= 0 ? restrictedSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.restricted.radiusMeters) : undefined;
@@ -374,13 +379,14 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
             living.people = hit.state;
             if (hit.killed) {
               living.honor += hit.honor;
-              if (!hit.fault) living.trophies = recordIslesKillV1(living.trophies, human.id, {kind: hit.type ?? "humain", label: hit.label ?? "adversaire", honor: hit.honor, place: placeLabel()});
+              if (!hit.fault && hit.honor > 0) living.trophies = recordIslesKillV1(living.trophies, human.id, {kind: hit.type ?? "humain", label: hit.label ?? "adversaire", honor: hit.honor, place: placeLabel()});
               if (worldProfile) {
                 worldProfile.honor = Math.max(0, worldProfile.honor + hit.honor);
                 if (hit.fault) { worldProfile.faults += 1; worldProfile.reputationPenalty += 1; }
                 worldDirty = true;
               }
-              note(hit.fault ? "Faute grave : " + hit.label + " n’était pas armé · honneur " + hit.honor : hit.label + " abattu · honneur + " + hit.honor);
+              note(hit.fault ? "Faute grave : " + hit.label + " n’était pas armé · honneur " + hit.honor
+                : hit.honor > 0 ? hit.label + " abattu · honneur + " + hit.honor : hit.label + " abattu : il se défendait, aucun honneur");
             } else note(hit.label + " touché");
           }
         }

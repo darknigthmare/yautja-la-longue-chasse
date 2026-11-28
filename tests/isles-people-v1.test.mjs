@@ -223,7 +223,7 @@ test('120 s around Midtown: at most 36 people, all of them on ground they can wa
   const view = F.islesPeopleViewV1(first.state);
   assert.equal(view.length, first.state.people.length);
   for (const item of view) {
-    assert.deepEqual(Object.keys(item).sort(), ['armed', 'dead', 'health01', 'id', 'label', 'model', 'seeing', 'state', 'type', 'x', 'y', 'yaw', 'z']);
+    assert.deepEqual(Object.keys(item).sort(), ['aboard', 'armed', 'dead', 'health01', 'id', 'label', 'model', 'seeing', 'state', 'type', 'x', 'y', 'yaw', 'z']);
     assert.equal(item.label, rules.types[item.type].label); assert.equal(item.model, rules.types[item.type].model ?? item.type);
     assert.equal(item.armed, rules.types[item.type].armed); assert.equal(item.health01, 1); assert.equal(typeof item.seeing, 'boolean');
     assert.ok(['idle', 'walk', 'flee', 'alert', 'combat', 'search'].includes(item.state), item.state);

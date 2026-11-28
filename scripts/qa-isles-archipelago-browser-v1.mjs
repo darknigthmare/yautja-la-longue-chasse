@@ -274,17 +274,20 @@ try {
   step('humains : civils de jour à Midtown, témoin, alerte', {civilians: civilians.length, ...afterAlert});
   // The code: an armed policeman is worthy prey, an unarmed citizen is a grave fault.
   const honorBefore = await hook(isles => isles.profile().honor);
-  let armedKill = null;
+  let armedKill = null, lastCop = null;
   for (let tries = 0; tries < 40 && !armedKill; tries++) {
-    const cop = await hook(isles => isles.people().find(p => !p.dead && p.armed) ?? null);
-    if (!cop) { await hook(isles => isles.advance(2)); continue; }
+    // The armed people on foot, nearest first; a few blows on one, then the next if it cannot be reached.
+    const cops = await hook(isles => { const a = isles.actor(); return isles.people().filter(p => !p.dead && p.armed && !p.aboard).sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z)); });
+    if (!cops.length) { await hook(isles => isles.advance(2)); continue; }
+    const cop = cops[Math.floor(tries / 4) % cops.length];
     await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, cop);
     await page.keyboard.press('KeyE');
     await page.waitForTimeout(300);
     const state = await hook((isles, id) => isles.people().find(p => p.id === id) ?? null, cop.id);
+    lastCop = {cop: state, actor: await hook(isles => ({x: isles.actor().x, y: isles.actor().y, z: isles.actor().z})), log: await hook(isles => isles.living().log)};
     if (state?.dead) armedKill = cop;
   }
-  assert.ok(armedKill, 'un policier armé est abattu aux lames');
+  assert.ok(armedKill, 'un policier armé est abattu aux lames : ' + JSON.stringify(lastCop));
   const honorArmed = await hook(isles => isles.profile().honor);
   assert.ok(honorArmed > honorBefore, 'un adversaire armé rapporte de l’honneur : ' + honorBefore + ' → ' + honorArmed);
   // The armed kill raised the alert (up to 5, soldiers and ARGOS): the test of the code starts again from a calm street.
@@ -292,7 +295,7 @@ try {
   const faultsBefore = await hook(isles => isles.profile().faults);
   let fault = false;
   for (let tries = 0; tries < 40 && !fault; tries++) {
-    const civil = await hook(isles => isles.people().find(p => !p.dead && !p.armed) ?? null);
+    const civil = await hook(isles => isles.people().find(p => !p.dead && !p.armed && !p.aboard) ?? null);
     if (!civil) { await hook(isles => isles.advance(2)); continue; }
     await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, civil);
     await page.keyboard.press('KeyE');
@@ -305,6 +308,75 @@ try {
   assert.ok(code.alert >= 2, 'la faute monte l’alerte : ' + code.alert);
   await shot('30-code-d-honneur-faute');
   step('code d’honneur : policier abattu (+ honneur), civil tué (faute grave, alerte)', {honorBefore, honorArmed, ...code});
+
+  // --- People on board: a bus of Maple Hollow at its stop. From inside, nobody sees its roof; in front of it, the passengers see the hunter.
+  await hook(isles => isles.calm());
+  await go('2.4', 'Hollowpine');
+  await hook(isles => isles.clock(60 * 12));
+  const nearestBus = () => hook(isles => { const a = isles.actor(); return isles.living().vehicles.filter(v => v.kind === 'bus' && v.stopped && Math.hypot(v.x - a.x, v.z - a.z) < 400)
+    .sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0] ?? null; });
+  let bus = null;
+  for (let tries = 0; tries < 60 && !bus; tries++) { bus = await nearestBus(); if (!bus) await hook(isles => isles.advance(15)); }
+  assert.ok(bus, 'un bus à l’arrêt à Maple Hollow');
+  await hook((isles, v) => isles.place(v.x, v.z, v.y + v.height), bus);
+  await page.waitForTimeout(600);
+  await page.keyboard.press('KeyG');
+  await page.locator('[data-isles-riding]').waitFor({timeout: 15000});
+  if (await hook(isles => isles.actor().cloaked)) await page.keyboard.press('KeyC');
+  // Uncloaked on the roof for 25 s (longer than a fright lasts): nobody inside sees it.
+  await hook(isles => isles.advance(25));
+  const inside = await hook((isles, id) => ({cloaked: isles.actor().cloaked, riding: isles.living().riding, crew: isles.people().filter(p => p.aboard === id && !p.dead)}), bus.id);
+  assert.ok(!inside.cloaked && inside.riding === bus.id && inside.crew.length >= 2, 'à découvert sur le toit d’un bus avec ses passagers : ' + JSON.stringify({...inside, crew: inside.crew.length}));
+  assert.ok(inside.crew.every(p => !p.seeing), 'depuis l’intérieur, personne ne voit le toit : ' + JSON.stringify(inside.crew.map(p => [p.type, p.state, p.seeing])));
+  await page.keyboard.press('KeyG');
+  await page.waitForFunction(() => !document.querySelector('[data-isles-riding]'), null, {timeout: 15000});
+  // On the ground in front of a stopped bus: the driver and the passengers facing the road see the hunter.
+  let aboardSeen = [], seenBus = null;
+  for (let tries = 0; tries < 30 && !aboardSeen.length; tries++) {
+    seenBus = await nearestBus();
+    if (seenBus) {
+      for (const side of [1, -1]) {
+        const ahead = seenBus.length / 2 + 6;
+        await hook((isles, at) => isles.place(at.x, at.z, at.y), {x: seenBus.x + Math.sin(seenBus.yaw) * ahead * side, z: seenBus.z + Math.cos(seenBus.yaw) * ahead * side, y: seenBus.y});
+        await hook(isles => isles.advance(1));
+        const level = await hook((isles, y) => Math.abs(isles.actor().y - y) < 2, seenBus.y);
+        aboardSeen = level ? await hook((isles, id) => isles.people().filter(p => p.aboard === id && p.seeing), seenBus.id) : [];
+        if (aboardSeen.length) break;
+      }
+    }
+    if (!aboardSeen.length) await hook(isles => isles.advance(12));
+  }
+  assert.ok(aboardSeen.length, 'devant le bus, des gens à bord voient le chasseur');
+  await page.waitForTimeout(800);
+  await shot('39-passagers-du-bus');
+  step('gens à bord : depuis le bus, personne ne voit le toit ; devant le bus, le conducteur et les passagers voient le chasseur',
+    {roof: bus.id, crew: inside.crew.map(p => p.type), front: seenBus.id, seeing: aboardSeen.map(p => p.type + ' · ' + p.state)});
+
+  // --- A farmer of Harvest Flats keeps his rifle: forbidden while calm, he takes it up when he has watched the hunter.
+  await hook(isles => isles.calm());
+  await go('2.7', 'Hollowpine');
+  await hook(isles => { isles.clock(60 * 11); isles.advance(4); });
+  let farmer = null;
+  for (let tries = 0; tries < 10 && !farmer; tries++) {
+    farmer = await hook(isles => isles.people().find(p => p.type === 'fermier' && !p.dead && !p.armed) ?? null);
+    if (!farmer) { const site = size.sites.find(item => item.id === '2.7'); await hook((isles, at) => { isles.place(at.x + 60 * Math.sin(at.k), at.z + 60 * Math.cos(at.k)); isles.advance(3); }, {x: site.x, z: site.z, k: tries}); }
+  }
+  assert.ok(farmer, 'un fermier à Harvest Flats en plein jour');
+  let armedFarmer = null;
+  const farmLog = [];
+  for (let tries = 0; tries < 12 && !armedFarmer; tries++) {
+    const now = await hook((isles, id) => isles.people().find(p => p.id === id) ?? null, farmer.id);
+    if (!now || now.dead) break;
+    await hook((isles, p) => isles.place(p.x + Math.sin(p.yaw) * 7, p.z + Math.cos(p.yaw) * 7, p.y), now);
+    await hook(isles => isles.advance(1));
+    armedFarmer = await hook((isles, id) => isles.people().find(p => p.id === id && p.armed) ?? null, farmer.id);
+    for (const line of await hook(isles => isles.living().log)) if (!farmLog.includes(line)) farmLog.push(line);
+  }
+  assert.ok(armedFarmer && farmLog.some(line => line.includes('prend son arme')), 'le fermier prend son arme : ' + JSON.stringify(farmLog.slice(-4)));
+  await page.waitForTimeout(800);
+  await shot('40-fermier-prend-son-arme');
+  step('fermier : interdit au calme, il prend son arme quand il voit le chasseur', {farmer: farmer.id, log: farmLog.slice(-3)});
+  await hook(isles => isles.calm());
 
   // --- Named places of the other islands, and the restricted islet of Ironhook.
   const places = [['1N.2', 'Grayhaven', '31-grayhaven-mur-de-quarantaine'], ['1S.5', 'Redmesa', '32-redmesa-base-militaire'], ['2.5', 'Hollowpine', '33-hollowpine-lycee'],
