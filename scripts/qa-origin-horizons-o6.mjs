@@ -97,6 +97,7 @@ async function playRoute(full) {
     await page.goto(host);
     await enter();
     assert.equal(await nav.floor(), "0");
+    assert.equal(await hud.getAttribute("data-o6-horizon-stage"), "approach");
     await act("saar", "listen");
     assert.ok(nav.routes.some(item => item.kind === "physical-connector" && item.from.levelId === "0" && item.to.levelId === "+1"));
     assert.equal(await city.locator("[data-o6-horizon-post]").count(), 4);
@@ -115,6 +116,8 @@ async function playRoute(full) {
     const chosen = await act("saar", "choose", choice);
     await restart(chosen);
     assert.equal(await hud.locator("[data-o6-horizon-choice]").count(), 0);
+    assert.equal(await hud.getAttribute("data-o6-horizon-stage"), "workshop");
+    assert.match(await hud.locator("[data-o6-horizon-next]").innerText(), /atelier des trophées/);
     assert.equal((await disk()).originV151.ending, seed.originV151.ending);
     assert.deepEqual((await disk()).prologue.chronicle, seed.prologue.chronicle);
     assert.equal(terrain.parseSaveImport(JSON.stringify(await disk())).failure, null);

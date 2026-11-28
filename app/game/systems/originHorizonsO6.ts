@@ -68,8 +68,22 @@ function horizonSites(journal: readonly HorizonEventO6[]): HorizonSiteO6[] {
   return pending.length ? pending : ["saar"];
 }
 
+export function horizonRecommendationO6(record?: HorizonsRecordO6) {
+  const resolution = record?.journal.at(-1);
+  return resolution?.kind === "choose" ? resolution.horizon : undefined;
+}
+
+export function horizonMissionStageO6(save: SaveGame): "approach" | "preparations" | "workshop" | null {
+  const origin = save.originV151;
+  if (!hasHorizonWitnessO6(save) || !origin || origin.ending?.endingChoiceConfirmed) return null;
+  if (horizonRecommendationO6(origin.horizonsO6)) return "workshop";
+  if (origin.ending?.selectionVisited && origin.consumed.includes("O6-M29:visited")) return null;
+  return origin.horizonsO6 ? "preparations" : "approach";
+}
+
 export function horizonSitesO6(save: SaveGame): HorizonSiteO6[] {
-  if (!hasHorizonWitnessO6(save) || save.originV151?.ending?.endingChoiceConfirmed) return [];
+  const stage = horizonMissionStageO6(save);
+  if (stage !== "approach" && stage !== "preparations") return [];
   return horizonSites(save.originV151?.horizonsO6?.journal ?? []);
 }
 

@@ -12,6 +12,7 @@ import {
   endingRealizationV170, endingSelectionRefusalV170, endingSelectionV170, originEndingIdV170, originEndingV170,
   originEndingsV170, transmissionStatusV170, type OriginDepartureStatusV170,
 } from "./systems/originEndingsV170";
+import { HORIZON_LABELS_O6, horizonRecommendationO6 } from "./systems/originHorizonsO6";
 import styles from "./ResidencePanelV149.module.css";
 
 export type OriginEndingActionV170 =
@@ -77,10 +78,12 @@ export default function OriginEndingPanelV170({ origin, rankId, departure, atWor
     if (action.kind === "examine" && result.ok) setExamined(action.endingId);
   };
   const pending = examined ? originEndingV170(examined) : null;
+  const recommendation = state.originId === "O6" ? horizonRecommendationO6(state.horizonsO6) : undefined;
   return (
     <section className={styles.panel} data-origin-ending-v170="open" data-origin-v151={state.originId}>
       {header}
       <p>{selection.scene}</p>
+      {recommendation && <p data-o6-ending-horizon={recommendation}>La terrasse a retenu « {HORIZON_LABELS_O6[recommendation]} ». Examine les trois fins avant ton choix définitif.</p>}
       {pending ? <div className={styles.block} data-origin-ending-examined={pending.id}>
         <p><b>{pending.title}</b></p>
         <p>{pending.condition}</p>
