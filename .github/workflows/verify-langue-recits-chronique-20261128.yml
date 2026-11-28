@@ -1,0 +1,94 @@
+name: Yautja vocabulary on native Clan Ship reports and campaign chronicle
+on:
+  push:
+    branches: [codex/verify-langue-recits-chronique-20261128]
+permissions:
+  contents: read
+jobs:
+  dialogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4e492ad48ca8a88b69e9ff20e186bda56bfebc1b
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /docs/
+            /content/the-pit/les-masques-brises/
+            /desktop/
+            /build/
+            /.openai/hosting.json
+            /public/**/manifest.json
+      - name: Restore original declared assets without modifying their contents
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          root=pathlib.Path.cwd()
+          files={x['path'] for x in json.loads((root/'docs/qa/current-integration-20261103/runtime-inputs.json').read_text())['entries']}
+          files.update(json.loads((root/'tests/fixtures/clan-ship-browser-assets.json').read_text())['paths'])
+          files.update('public'+x['src'] for x in json.loads((root/'app/game/data/buriedCradleArt.json').read_text())['assets'].values())
+          files.update(['public/game/prologue/v47/village.png','public/game/prologue/v47/arena.png','public/game/ships/v14/avp-predator-mothership.webp','public/game/ships/v12/classic-predator-spaceship.webp','public/game/ships/v13/classic-predator-spaceship-top.webp','public/game/backgrounds/ship-hub-v4.webp'])
+          for name in files:
+            path=pathlib.PurePosixPath(name);assert not path.is_absolute() and '..' not in path.parts
+          subprocess.run(['git','sparse-checkout','add','--stdin'],input='\n'.join('/'+p for p in sorted(files))+'\n',text=True,check=True)
+          assert all((root/p).is_file() for p in files)
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check exact feature SHA
+        run: test "$(git rev-parse HEAD)" = "4e492ad48ca8a88b69e9ff20e186bda56bfebc1b"
+      - name: Full TypeScript
+        run: npm run typecheck
+      - name: Strict lint of the affected components and targeted regression
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/ClanShipCrewDialogue.tsx app/game/ClanShipHuntConversation.tsx
+          app/game/NurseryPrologueScreen.tsx app/game/ClanChroniclePanel.tsx
+          scripts/qa-clan-hunt-dialogue-browser-20261109.mjs tests/nursery-continuity-v72.test.mjs
+      - name: Play nursery progression and check report availability and persistence
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/nursery-continuity-v72.test.mjs tests/clan-ship-hunt-dialogue.test.mjs
+          tests/clan-ship-dialogue.test.mjs tests/clan-ship-crew-dialogue-ui.test.mjs
+      - name: Assert sourced honor on the actual campaign chronicle
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { homeworldSceneSsrV78 } from './tests/helpers/homeworld-scene-ssr-v78.mjs';
+          const qa = homeworldSceneSsrV78();
+          const saves = qa.load('app/game/save.ts');
+          const save = saves.defaultSave('2026-11-28T00:00:00.000Z');
+          save.profile.honor = 900;
+          const original = JSON.stringify(save);
+          const html = qa.render('app/game/ClanChroniclePanel.tsx', { save, onClose() {} });
+          assert.match(html, /<span lang="fr">Honneur pris en compte pour les seuils · 900<\/span>/);
+          assert.match(html, /data-yautja-term="yin-tekai" data-yautja-evidence="classic-reference"/);
+          assert.equal(JSON.stringify(save), original);
+          console.log('Actual Chronicle renders French honor and its sourced classic note without changing the save.');
+          NODE
+      - name: Install pinned Chromium
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Play native archived reports with their lexical notes and reload
+        run: node scripts/qa-clan-hunt-dialogue-browser-20261109.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: langue-yautja-recits-4e492ad48ca8a88b69e9ff20e186bda56bfebc1b
+          path: outputs/qa-clan-hunt-dialogue-20261109/
+          retention-days: 14
+          if-no-files-found: warn
