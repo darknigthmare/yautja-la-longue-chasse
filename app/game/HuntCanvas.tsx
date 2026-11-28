@@ -1081,6 +1081,7 @@ function isHeldKeyboardAction(action: Action): boolean {
 const DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112 = normalizeHuntAccessibilityV112(undefined);
 
 const EMPTY_UI: UiSnapshot = {
+  smartDiscFlight: null,
   wristcomp: EMPTY_WRISTCOMP,
   acheronSignal: null,
   guardianArena: null,
@@ -3328,7 +3329,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   const icePrompt = mission.id === ICE_MISSION_ID ? iceExplorationHint(state.exploration, state.player) : null;
   const arena = mission.id === "ruins-ancient-guardian" ? currentGuardianArena(state) : null;
   const disc = state.projectiles.find(projectile =>
-    !projectile.hostile && projectile.weaponId === "smart-disc" &&
+    !projectile.hostile && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
     projectile.recovery === "return" && projectile.weaponSlotIndex === state.player.activeWeaponSlot,
   );
   return {
@@ -8100,7 +8101,7 @@ function playerWeapon(
   if (state.phase === "dead" || state.phase === "finished") return;
   if (weaponDefinition.id === "smart-disc") {
     const disc = state.projectiles.find(projectile =>
-      !projectile.hostile && projectile.weaponId === "smart-disc" &&
+      !projectile.hostile && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
       projectile.recovery === "return" && projectile.weaponSlotIndex === slotIndex,
     );
     if (disc) {
