@@ -15,11 +15,12 @@ const frameWidth = 400;
 const frameHeight = 304;
 const floorY = 296;
 const scale = 0.43;
+const alphaThreshold = 32;
 const poses = [
-  { name: "ready", column: 0, row: 0, pivotX: 326 },
-  { name: "guard", column: 1, row: 0, pivotX: 303 },
-  { name: "lunge", column: 0, row: 1, pivotX: 422 },
-  { name: "off-balance", column: 1, row: 1, pivotX: 410 },
+  { name: "ready", column: 0, row: 0, pivotX: 322 },
+  { name: "guard", column: 1, row: 0, pivotX: 928 },
+  { name: "lunge", column: 0, row: 1, pivotX: 410 },
+  { name: "off-balance", column: 1, row: 1, pivotX: 1024 },
 ];
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 
@@ -27,7 +28,7 @@ function opaqueBounds(pixels, width, height, channels) {
   let left = width, top = height, right = 0, bottom = 0, visible = 0;
   assert.equal(channels, 4);
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    if (pixels[(y * width + x) * channels + 3] < 32) continue;
+    if (pixels[(y * width + x) * channels + 3] < alphaThreshold) continue;
     left = Math.min(left, x);
     top = Math.min(top, y);
     right = Math.max(right, x + 1);
@@ -39,22 +40,48 @@ function opaqueBounds(pixels, width, height, channels) {
   return { left, top, width: right - left, height: bottom - top };
 }
 
+function transparentCut(pixels, width, height, vertical) {
+  const size = vertical ? width : height;
+  const other = vertical ? height : width;
+  const middle = Math.floor(size / 2);
+  for (let offset = 0; offset <= Math.ceil(size / 20); offset++) {
+    for (const line of new Set([middle + offset, middle - offset])) {
+      let occupied = false;
+      for (let step = 0; step < other; step++) {
+        const x = vertical ? line : step, y = vertical ? step : line;
+        if (pixels[(y * width + x) * 4 + 3] >= alphaThreshold) {
+          occupied = true;
+          break;
+        }
+      }
+      if (!occupied) return line;
+    }
+  }
+  throw Error("No transparent central gutter in the original champion sheet");
+}
+
 const [sheet, tower] = await Promise.all([readFile(original(sourceSheet)), readFile(original(sourceTower))]);
 const [sheetInfo, towerInfo] = await Promise.all([sharp(sheet).metadata(), sharp(tower).metadata()]);
-assert.equal(sheetInfo.width, 1280);
-assert.equal(sheetInfo.height, 1280);
+assert.equal(sheetInfo.width, 1254);
+assert.equal(sheetInfo.height, 1254);
 assert.equal(sheetInfo.hasAlpha, true);
 assert.equal(towerInfo.width, 1536);
 assert.equal(towerInfo.height, 1024);
 await mkdir(destination("."), { recursive: true });
 
+const pixels = await sharp(sheet).ensureAlpha().raw().toBuffer();
+const columns = [0, transparentCut(pixels, sheetInfo.width, sheetInfo.height, true), sheetInfo.width];
+const rows = [0, transparentCut(pixels, sheetInfo.width, sheetInfo.height, false), sheetInfo.height];
 const assets = [];
 for (const { name, column, row, pivotX } of poses) {
-  const cell = await sharp(sheet).extract({ left: column * 640, top: row * 640, width: 640, height: 640 }).png().toBuffer();
+  const cell = await sharp(sheet).extract({
+    left: columns[column], top: rows[row],
+    width: columns[column + 1] - columns[column], height: rows[row + 1] - rows[row],
+  }).png().toBuffer();
   const { data, info } = await sharp(cell).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const bounds = opaqueBounds(data, info.width, info.height, info.channels);
   const width = Math.round(bounds.width * scale), height = Math.round(bounds.height * scale);
-  const left = Math.round(frameWidth / 2 + (bounds.left - pivotX) * scale);
+  const left = Math.round(frameWidth / 2 + (columns[column] + bounds.left - pivotX) * scale);
   const top = floorY - height;
   assert.ok(left > 0 && top > 0 && left + width < frameWidth && top + height < frameHeight, name);
   const ink = await sharp(cell).extract(bounds).resize(width, height, { fit: "fill" }).png().toBuffer();
