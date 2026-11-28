@@ -432,27 +432,35 @@
   },
   "perception": {"dayRange": 24, "nightRange": 12, "cloakedStill": 5, "cloakedMoving": 9, "coneDot": 0.3, "reportSeconds": 3, "hearPlasma": 40, "thermalCloaked": 14, "civilianPanicRange": 14},
   "alert": {
-   "max": 3,
+   "max": 5,
    "decaySeconds": 25,
-   "searchRadius": [0, 80, 140, 200],
+   "searchRadius": [0, 80, 140, 200, 320, 480],
    "responders": {
     "police": {
      "1": {"policier": 2},
      "2": {"policier": 4},
-     "3": {"swat": 4}
+     "3": {"swat": 4},
+     "4": {"militaire": 5},
+     "5": {"argos": 4}
     },
     "armee": {
      "1": {"militaire": 3},
      "2": {"militaire": 5},
-     "3": {"argos": 4}
+     "3": {"argos": 2, "militaire": 2},
+     "4": {"militaire": 6},
+     "5": {"argos": 5}
     },
     "aucun": {
      "1": {},
      "2": {},
-     "3": {}
+     "3": {},
+     "4": {},
+     "5": {}
     }
    },
-   "note": "niveau 1 : on cherche ; niveau 2 : renforts ; niveau 3 : spécialistes à vue thermique. Les marques retombent quand le chasseur reste hors de vue."
+   "note": "cinq niveaux, comme le mode (section 12) : 1 recherche, 2 renforts, 3 unité tactique, 4 armée, 5 ARGOS. Les niveaux 1 à 4 retombent hors de la zone de recherche ; le niveau 5 ne s’efface qu’en rentrant vivant à un repaire ; une mort au niveau 5 ramène au niveau 3. Les îles sans service ne reçoivent aucun renfort, à aucun niveau.",
+   "sticky": 5,
+   "respawn": {"from": 5, "to": 3}
   },
   "population": {"cellMeters": 64, "activeRadius": 150, "despawnRadius": 220, "maxActive": 36, "respawnMinutes": 20, "note": "les nombres des tables sont des proportions et un ordre de grandeur par cellule peuplée, pas l’effectif exact d’une zone"},
   "stamps": {
@@ -907,6 +915,26 @@
     "factions": ["militaire", "argos"],
     "zones": {},
     "note": "aucune zone n’est encore tracée sur Ironhook : sa garnison viendra avec ses lieux"
+   }
+  },
+  "lairs": {
+   "note": "un repaire par île, d’après ISLES_ARCHIPEL_ZONES_20261128.md ; y rentrer vivant efface toutes les marques",
+   "radiusMeters": 60,
+   "zones": {
+    "1N.5": "la cave d’une station-service de la banlieue figée",
+    "1S.1": "une grotte cachée dans un canyon",
+    "2.2": "une galerie de la vieille mine",
+    "3.1": "un tunnel de lave fermé au public",
+    "4.6": "un toit-refuge de The Heights",
+    "5.2": "une cale sèche désaffectée du port",
+    "6.4": "le local technique de la grande roue",
+    "7.3": "la crypte de la vieille église",
+    "9.2": "la grotte derrière les chutes",
+    "10.3": "la cabine du commandant, dans l’épave",
+    "11.4": "une citerne antique sous les ruines",
+    "12.1": "une cabane de chasse sur pilotis",
+    "13.1": "la baleinière échouée",
+    "14.2": "la cave du lodge"
    }
   }
  }

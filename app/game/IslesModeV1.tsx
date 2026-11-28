@@ -16,7 +16,7 @@ import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchi
 import livingJson from "./data/islesLivingWorldV1.json";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaRulesV1} from "./isles/islesFaunaV1";
-import {createIslesPeopleV1, damageIslesPeopleV1, islesPeopleAlertV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesPeopleV1, damageIslesPeopleV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehiclesAtV1, withIslesLinePathV1,
   type IslesLivingTransportV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
@@ -162,7 +162,11 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
     const weatherRules = livingJson as unknown as IslesWeatherRulesV1;
     const climates = new Map<string, string>(archipelagoJson.islands.map(island => [island.id, island.climate]));
     const faunaRules = livingJson as unknown as IslesFaunaRulesV1;
-    const peopleRules = livingJson.people as unknown as IslesPeopleRulesV1;
+    const peopleRules = livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>}};
+    const lairSites = archipelago ? Object.entries(peopleRules.lairs.zones).flatMap(([id, text]) => {
+      const site = archipelago.sites.find(item => item.id === id);
+      return site ? [{...landing(site.x, site.z), text}] : [];
+    }) : [];
     const worldHour = () => freeRules.clock.startHour + seconds / freeRules.clock.realSecondsPerHour;
     const living = archipelago ? (() => {
       const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
@@ -303,6 +307,11 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
           if (event.type === "lost") note("Ils ont perdu votre trace.");
         }
+        // Back alive at a lair: every mark of the alert is cleared, level 5 included.
+        if (living.deadFor <= 0 && islesPeopleAlertV1(living.people).level > 0) {
+          const lair = lairSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.lairs.radiusMeters);
+          if (lair) { living.people = islesPeopleClearAlertV1(living.people, peopleRules); note("Rentré vivant au repaire : " + lair.text + ". Les marques s’effacent."); }
+        }
         const strike = first && once("KeyE") && living.deadFor <= 0;
         if (strike || fired) {
           const reachP = strike ? h.strikeRange : h.plasmaRange, px = Math.sin(actor.facing), pz = Math.cos(actor.facing);
@@ -350,7 +359,10 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
         if (living.deadFor > 0) {
           living.deadFor -= dt;
           if (living.deadFor <= 0) { const to = landing(actor.x, actor.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.health = h.health; }
-        } else if (living.health <= 0) { living.deadFor = h.respawnSeconds; note("Le chasseur tombe. Il se relève plus loin."); }
+        } else if (living.health <= 0) {
+          living.deadFor = h.respawnSeconds; living.people = islesPeopleAfterDeathV1(living.people, peopleRules);
+          note("Le chasseur tombe. Il se relève plus loin" + (islesPeopleAlertV1(living.people).level ? " ; ARGOS se souvient de lui." : "."));
+        }
         else if (seconds - living.hurtAt > h.regenDelay) living.health = Math.min(h.health, living.health + h.regenPerSecond * dt);
       } else {
         actor = stepIslesActorV1(actor, input, map, movement, cloak, dt).actor;

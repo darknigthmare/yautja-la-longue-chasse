@@ -112,7 +112,11 @@ export interface IslesPeopleRulesV1 {
   perception: {dayRange: number; nightRange: number; cloakedStill: number; cloakedMoving: number; coneDot: number; reportSeconds: number;
     hearPlasma: number; thermalCloaked: number; civilianPanicRange: number};
   /** `responders[service][level]` = head count by type; `searchRadius[level]` in metres. */
-  alert: {max: number; decaySeconds: number; searchRadius: number[]; responders: Record<string, Record<string, IslesPeopleCountsV1>>};
+  alert: {max: number; decaySeconds: number; searchRadius: number[]; responders: Record<string, Record<string, IslesPeopleCountsV1>>;
+    /** From this level on, the alert never falls by itself: only a return to a lair clears it. */
+    sticky?: number;
+    /** A death at `from` or above brings the hunter back at level `to`. */
+    respawn?: {from: number; to: number}};
   population: {cellMeters: number; activeRadius: number; despawnRadius: number; maxActive: number; respawnMinutes: number};
   /** Who is in a zone of this stamp by day and by night, and the chance that one of its cells is peopled. */
   stamps: Record<string, {day?: IslesPeopleCountsV1; night?: IslesPeopleCountsV1; perCell: number}>;
@@ -712,6 +716,7 @@ export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleR
   while (alert.reinforced < alert.level) { alert.reinforced++; reinforce(context, next, world, alert.reinforced); }
   if (alert.level > 0) {
     if (watched) alert.quiet = 0;
+    else if (alert.level >= (rules.alert.sticky ?? Infinity)) alert.quiet = 0;
     else if (Math.hypot(player.x - alert.x, player.z - alert.z) > alert.searchRadius || (player.cloaked && !player.moving)) {
       alert.quiet += seconds;
       if (alert.quiet >= rules.alert.decaySeconds - EPSILON) {
@@ -763,3 +768,21 @@ export function islesPeopleAlertV1(state: IslesPeopleStateV1): {level: number; x
   const {level, x, z, searchRadius} = state.alert;
   return {level, x, z, searchRadius};
 }
+
+/** The hunter is back alive at a lair: every mark of the alert is cleared, level 5 included. */
+export function islesPeopleClearAlertV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1): IslesPeopleStateV1 {
+  const alert = {...state.alert, quiet: 0, hold: 0};
+  setLevel(rules, alert, 0);
+  alert.reinforced = 0;
+  return {...state, alert};
+}
+
+/** The hunter died: the alert falls to 0, except from the level of `respawn.from` on, where it comes back at `respawn.to`. */
+export function islesPeopleAfterDeathV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1): IslesPeopleStateV1 {
+  const back = rules.alert.respawn && state.alert.level >= rules.alert.respawn.from ? rules.alert.respawn.to : 0;
+  const alert = {...state.alert, quiet: 0, hold: 0};
+  setLevel(rules, alert, back);
+  alert.reinforced = Math.min(alert.reinforced, back);
+  return {...state, alert};
+}
+

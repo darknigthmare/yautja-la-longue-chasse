@@ -140,32 +140,36 @@ Lecture. Le sens exact de `coneDot`, de `reportSeconds` et de `thermalCloaked` e
 
 ## 5. Alerte
 
-### 5.1 Les trois niveaux
+### 5.1 Les cinq niveaux
 
-Les données fixent un maximum de 3 (`alert.max`). La note des données dit : « niveau 1 : on cherche ; niveau 2 : renforts ; niveau 3 : spécialistes à vue thermique. Les marques retombent quand le chasseur reste hors de vue. »
+**Décision du propriétaire du 28 novembre : cinq niveaux, comme le [mode](MODE_THE_ISLES_20261121.md), section 12.** Les données fixent `alert.max` à 5.
 
 | Niveau | Ce qui se passe | Rayon de recherche (`searchRadius`) |
 | --- | --- | --- |
 | 0 | monde normal | 0 m |
-| 1 | on cherche le chasseur | 80 m |
-| 2 | des renforts arrivent | 140 m |
-| 3 | les spécialistes à vue thermique arrivent | 200 m |
-
-Le mode The Isles décrit cinq marques d’alerte. Les données en ont trois. Voir la section 8.2, écart 1.
+| 1 | police locale ou gardes : on cherche le chasseur | 80 m |
+| 2 | renforts | 140 m |
+| 3 | unité tactique : vue thermique | 200 m |
+| 4 | armée | 320 m |
+| 5 | ARGOS : chasse au chasseur sur tout l’archipel | 480 m |
 
 ### 5.2 La retombée
 
-`decaySeconds` vaut 25. Lecture proposée, reprise de la chasse libre de Verdant : quand le chasseur est sorti du rayon de recherche et reste hors de vue pendant 25 secondes, l’alerte baisse d’un niveau. Depuis le niveau 3, il faut donc trois fois 25 secondes, soit 75 secondes, pour revenir à 0.
+`decaySeconds` vaut 25. Quand le chasseur est sorti du rayon de recherche, ou camouflé et immobile, et que personne ne le voit pendant 25 secondes, l’alerte baisse d’un niveau. Depuis le niveau 4, il faut donc quatre fois 25 secondes, soit 100 secondes, pour revenir à 0.
+
+- **Le niveau 5 ne retombe jamais seul** (`alert.sticky`). Seul un retour vivant à un repaire efface toutes les marques, niveau 5 compris.
+- **Rentrer vivant à un repaire** efface toutes les marques, à n’importe quel niveau. Chaque île a son repaire (`lairs`, rayon de 60 m), repris de la [fiche des zones](ISLES_ARCHIPEL_ZONES_20261128.md) : cave de la banlieue figée (1N.5), grotte du canyon (1S.1), galerie de la vieille mine (2.2), tunnel de lave (3.1), toit-refuge de The Heights (4.6), cale sèche du port (5.2), local de la grande roue (6.4), crypte de la vieille église (7.3), grotte derrière les chutes (9.2), cabine de l’épave (10.3), citerne sous les ruines (11.4), cabane de chasse sur pilotis (12.1), baleinière échouée (13.1), cave du lodge (14.2). Halcyon Cay n’en a pas.
+- **Une mort au niveau 5 ramène au niveau 3** (`alert.respawn`) : ARGOS se souvient du chasseur pendant la session. Une mort à un niveau plus bas remet l’alerte à 0.
 
 ### 5.3 Les renforts par service
 
-Chaque île a un service qui répond (`responder`). Le service envoie des renforts selon le niveau (`alert.responders`).
+Chaque île a un service qui répond (`responder`). Le service envoie des renforts à chaque niveau atteint (`alert.responders`).
 
-| Service | Niveau 1 | Niveau 2 | Niveau 3 | Îles |
-| --- | --- | --- | --- | --- |
-| police (`police`) | 2 policiers | 4 policiers | 4 unités tactiques | Calder, Eastbank, Steelwater, Hollowpine, Redmesa, Solana |
-| armée (`armee`) | 3 soldats | 5 soldats | 4 agents d’ARGOS | Grayhaven, Blackrock, Ironhook |
-| aucun (`aucun`) | personne | personne | personne | Frost Isle, Highland Isle, Ember, Tallgrass, Saltmarsh, Halcyon Cay, Verdant, The Shallows |
+| Service | Niveau 1 | Niveau 2 | Niveau 3 | Niveau 4 | Niveau 5 | Îles |
+| --- | --- | --- | --- | --- | --- | --- |
+| police (`police`) | 2 policiers | 4 policiers | 4 unités tactiques | 5 soldats | 4 agents d’ARGOS | Calder, Eastbank, Steelwater, Hollowpine, Redmesa, Solana |
+| armée (`armee`) | 3 soldats | 5 soldats | 2 agents d’ARGOS et 2 soldats | 6 soldats | 5 agents d’ARGOS | Grayhaven, Blackrock, Ironhook |
+| aucun (`aucun`) | personne | personne | personne | personne | personne | Frost Isle, Highland Isle, Ember, Tallgrass, Saltmarsh, Halcyon Cay, Verdant, The Shallows |
 
 ### 5.4 La règle « pas de police sur les îles sans ville »
 
@@ -510,7 +514,7 @@ Les anciennes fiches donnaient les catégories d’humains, leur statut au code,
 | 5 | Qui appelle qui | six types préviennent un service ; les autres ne préviennent personne |
 | 6 | Perception | les neuf valeurs de la section 4 |
 | 7 | Alerte | trois niveaux, rayons de 80, 140 et 200 m, retombée en 25 secondes |
-| 8 | Renforts par service | 2 policiers, 4 policiers, 4 unités tactiques ; 3 soldats, 5 soldats, 4 agents d’ARGOS |
+| 8 | Renforts par service | police : 2 policiers, 4 policiers, 4 unités tactiques, 5 soldats, 4 agents d’ARGOS ; armée : 3 soldats, 5 soldats, 2 agents d’ARGOS et 2 soldats, 6 soldats, 5 agents d’ARGOS ; service de chaque île |
 | 9 | Service de renfort par île | police sur six îles, armée sur Grayhaven, Blackrock et Ironhook, aucun sur huit îles |
 | 10 | Règles de peuplement | cellule de 64 m, rayons de 150 et 220 m, 36 humains au plus, repopulation en 20 minutes |
 | 11 | Effectifs par type de zone | les vingt-sept lignes de la section 6.2 et leurs pourcentages |
@@ -522,17 +526,17 @@ Les anciennes fiches donnaient les catégories d’humains, leur statut au code,
 
 | N° | Écart | Ce qui est établi | Ce que disent les données `people` | Choix possibles |
 | --- | --- | --- | --- | --- |
-| 1 | Nombre de niveaux d’alerte | le mode décrit cinq marques : unité tactique à 3, armée à 4, ARGOS à 5 | trois niveaux ; l’armée et ARGOS sont un service à part, par île | garder trois niveaux pour cette étape et le dire dans le mode ; ou ajouter les niveaux 4 et 5 aux données |
-| 2 | Îles sans police | la règle de cohérence cite six îles | huit îles ont le service « aucun » : les six, plus Ember et Saltmarsh | ajouter Ember et Saltmarsh à la règle ; ou leur donner un service |
-| 3 | Civils dans la quarantaine | Grayhaven est une zone évacuée depuis 2003 : charognards, garnison, ARGOS | le type `town` met des citadins, des villageois et un policier à 1N.4 et à 1N.6 ; le type `village` met des villageois à 1N.5 | changer le type de ces trois zones (`ruins`) ; ou créer un type « ville abandonnée » vide |
-| 4 | Sens de `faultAlert` | le mode dit qu’un non-combattant tué fait monter l’alerte | la valeur est 2, sans dire si l’alerte monte de 2 ou passe au niveau 2 | à définir par le game-designer |
+| 1 | Nombre de niveaux d’alerte | le mode décrit cinq marques : unité tactique à 3, armée à 4, ARGOS à 5 | trois niveaux ; l’armée et ARGOS sont un service à part, par île | **tranché le 28 novembre : cinq niveaux** (section 5.1) |
+| 2 | Îles sans police | la règle de cohérence cite six îles | huit îles ont le service « aucun » : les six, plus Ember et Saltmarsh | **tranché** : la règle cite maintenant les huit îles |
+| 3 | Civils dans la quarantaine | Grayhaven est une zone évacuée depuis 2003 : charognards, garnison, ARGOS | le type `town` met des citadins, des villageois et un policier à 1N.4 et à 1N.6 ; le type `village` met des villageois à 1N.5 | **tranché** : 1N.4, 1N.5 et 1N.6 remplacent la table de leur type (`replace`) ; charognards, soldats et contrebandiers seulement |
+| 4 | Sens de `faultAlert` | le mode dit qu’un non-combattant tué fait monter l’alerte | la valeur est 2, sans dire si l’alerte monte de 2 ou passe au niveau 2 | **tranché par le code** : l’alerte monte de 2 niveaux |
 | 5 | Vue thermique et nuit | le camouflage doit toujours aider | un spécialiste voit le chasseur camouflé à 14 m, mais un chasseur sans camouflage, de nuit, à 12 m seulement | donner aussi 14 m ou plus au spécialiste contre un chasseur sans camouflage ; ou accepter l’écart |
 | 6 | Panique de nuit | un civil panique quand il voit le chasseur | distance de panique 14 m, vue de nuit 12 m | dire que la panique vient aussi du bruit ; ou ramener la panique à la vue |
 | 7 | Champ `calls` et service de l’île | — | des types qui préviennent la police vivent sur des îles sans service (garde forestier à 14.4, vigiles à 13.2 et à 12.3) ; les soldats de 1S.5 préviennent l’armée alors que Redmesa répond par la police | dire lequel des deux commande : le type ou l’île |
-| 8 | Factions sans place, et l’inverse | la liste `factions` devrait dire qui tient l’île | policier cité à Eastbank et à Solana mais placé nulle part ; garde forestier cité à Verdant mais placé nulle part ; agent d’ARGOS placé à 5.10, hommes des Docks à 6.3, contrebandiers sur plusieurs îles, sans être cités | compléter les listes ou les placements |
+| 8 | Factions sans place, et l’inverse | la liste `factions` devrait dire qui tient l’île | policier cité à Eastbank et à Solana mais placé nulle part ; garde forestier cité à Verdant mais placé nulle part ; agent d’ARGOS placé à 5.10, hommes des Docks à 6.3, contrebandiers sur plusieurs îles, sans être cités | **tranché** : les listes `factions` suivent maintenant les zones |
 | 9 | Ironhook vide | base de la garnison et d’ARGOS, sommet du mode ; y entrer met l’alerte à 3 | aucune zone, aucun habitant | créer la zone et son peuplement |
-| 10 | Villageois comptés deux fois | la chasse libre de Verdant met 4 villageois le jour et 1 la nuit à Port-Tahren | 9.7 : 4 + 4 le jour, 1 + 1 la nuit ; même chose à 12.2 (4 + 3, 1 + 1) | voulu (villages plus gros) ou double compte à retirer |
-| 11 | Raffinerie de Saltmarsh | la fiche des zones dit : raffinerie abandonnée, tenue par des contrebandiers | 12.3 : sept ouvriers, un vigile et deux gardes le jour | changer le type de zone ; ou dire que la raffinerie a rouvert |
+| 10 | Villageois comptés deux fois | la chasse libre de Verdant met 4 villageois le jour et 1 la nuit à Port-Tahren | 9.7 : 4 + 4 le jour, 1 + 1 la nuit ; même chose à 12.2 (4 + 3, 1 + 1) | **tranché** : les ajouts de 9.7 et de 12.2 sont retirés, il ne reste que la table du village |
+| 11 | Raffinerie de Saltmarsh | la fiche des zones dit : raffinerie abandonnée, tenue par des contrebandiers | 12.3 : sept ouvriers, un vigile et deux gardes le jour | **tranché** : 12.3 est tenue par des contrebandiers (3 le jour, 4 la nuit) et remplace la table industrielle |
 | 12 | Gardiens de phare | les gardiens de phare sont des civils (7.4, 5.9, 10.5) | pas de type « gardien de phare » : c’est un pêcheur | garder le pêcheur ; ou ajouter un type |
 | 13 | Fermiers et bergers armés | la fiche des zones parle d’un berger armé (7.1) et de fermiers armés pour la battue (2.7) | le fermier est sans arme, donc toujours interdit | garder le fermier civil ; ou créer un type armé |
 | 14 | Renforts à Verdant | la chasse libre de Verdant (carte à part) envoie gardes forestiers, hélicoptère, unité tactique et chiens | dans l’archipel, personne ne répond à Verdant | dire laquelle des deux règles vaut pour l’archipel |
@@ -576,7 +580,8 @@ Les anciennes fiches donnaient les catégories d’humains, leur statut au code,
 - **Fait** : peuplement par cellules de 64 m selon le type de zone, l’heure et les ajouts de l’île ; civils qui vaquent, paniquent, fuient et signalent ; armés qui patrouillent, signalent, tirent, poursuivent et perdent la piste ; ligne de vue sur le relief et les bâtiments ; alerte à trois niveaux, rayons de recherche, retombée ; renforts du service de l’île ; faute grave pour une personne non armée (honneur − 100, alerte, réputation) ; honneur d’un adversaire armé, majoré à la lame et sans témoin ; honneur, fautes et réputation gardés dans le profil des Îles.
 - **Fait après relecture de cette fiche** : Grayhaven n’a plus ni citadins ni policier (zones 1N.4, 1N.5 et 1N.6 marquées `replace`) ; la raffinerie de Saltmarsh est tenue par des contrebandiers ; les doubles comptes de Port-Tahren et de Bayou Cross sont retirés ; la règle des îles sans police cite huit îles ; les listes de factions suivent les zones.
 - **Tableaux à remettre à jour** : les sections 6.2 et 7 ont été écrites avant ces corrections. Les données font foi pour les zones 1N.4, 1N.5, 1N.6, 12.2, 12.3 et 9.7, et pour la part de cellules peuplées de quatre types de zone (ville 60 %, centre commercial 60 %, prison 40 %, camp 35 %).
-- **Pas fait** : trophées humains ; entrée interdite qui déclenche l’alerte (mur, zone militaire, Ironhook) ; garnison d’Ironhook, faute de zones tracées ; berger et fermiers armés ; bikers, milice, bûcherons, détenus ; réaction des gens à bord des transports ; les niveaux 4 et 5 du mode (armée, ARGOS) restent à trancher (écart 1).
+- **Fait ensuite** : alerte à cinq niveaux (décision du propriétaire), niveau 5 qui ne retombe pas seul, repaires qui effacent les marques, mort au niveau 5 qui ramène au niveau 3 (écart 1 tranché).
+- **Pas fait** : trophées humains ; entrée interdite qui déclenche l’alerte (mur, zone militaire, Ironhook) ; garnison d’Ironhook, faute de zones tracées ; berger et fermiers armés ; bikers, milice, bûcherons, détenus ; réaction des gens à bord des transports.
 - **Limite visible** : au pied des tours de Midtown, la vue rapprochée ne montre presque plus la rue ni les passants ; il faudra une coupe plus large ou une vue plus haute en ville.
 - **Effectifs** : les nombres des tables sont des proportions par cellule peuplée, pas l’effectif exact d’une zone (une zone de ville compte des dizaines de personnes).
 - **Preuves** : `tests/isles-people-v1.test.mjs` (12 tests) ; recette navigateur, captures 28 à 30 dans `production/qa/evidence/isles-archipel-v1-20261128/`.

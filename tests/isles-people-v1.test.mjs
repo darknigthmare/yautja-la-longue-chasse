@@ -487,3 +487,47 @@ test('a killed poacher does not come back before 20 game minutes', () => {
   assert.deepEqual(state.killed, {});
   assert.equal(POP.respawnMinutes, 20);
 });
+
+test('five levels as in the mode: the army at 4, ARGOS at 5; level 5 never falls by itself, a lair clears it, a death brings it back to 3', () => {
+  assert.equal(rules.alert.max, 5);
+  assert.equal(rules.alert.searchRadius.length, rules.alert.max + 1);
+  for (const service of ['police', 'armee']) {
+    assert.ok(Object.keys(rules.alert.responders[service]['4']).every(type => type === 'militaire'), service + ' : l’armée au niveau 4');
+    assert.ok(Object.keys(rules.alert.responders[service]['5']).includes('argos'), service + ' : ARGOS au niveau 5');
+  }
+  for (const level of ['1', '2', '3', '4', '5']) assert.deepEqual(rules.alert.responders.aucun[level], {}, 'aucun renfort sur les îles sans service');
+  // Calder answers through the police: three faults in a row climb to 5 and bring the soldiers, then ARGOS.
+  const found = pairAt(['4.3', '4.5', '4.7'], 'policier');
+  assert.ok(found, 'des civils et un policier à Calder');
+  let state = found.state;
+  const civilians = state.people.filter(item => !item.armed && !item.dead);
+  for (const victim of civilians.slice(0, 3)) state = F.damageIslesPeopleV1(state, rules, victim.id, 9999, {}).state;
+  assert.equal(state.alert.level, 5);
+  const called = run(state, 2, () => found.watch);
+  const sent = called.events.filter(event => event.type === 'reinforcements');
+  assert.deepEqual(sent.map(event => event.level), [1, 2, 3, 4, 5]);
+  const responders = called.state.people.filter(item => item.responder).map(item => item.type);
+  assert.ok(responders.includes('militaire') && responders.includes('argos'), 'soldats et ARGOS arrivés : ' + [...new Set(responders)].join(', '));
+  // Hidden far away, far longer than the decay: level 5 stays.
+  const refuge = wildCells('calder', T.zoneMeters + POP.activeRadius + 2 * CELL, 1)[0];
+  assert.ok(refuge, 'un coin sans personne sur Calder');
+  const held = run(called.state, rules.alert.decaySeconds * 3, () => hidden(refuge.x, refuge.z));
+  assert.equal(held.state.alert.level, 5);
+  assert.ok(held.events.every(event => event.type !== 'lost'));
+  // A lair clears every mark; a death at 5 comes back at 3, a death below 5 at 0.
+  assert.equal(F.islesPeopleClearAlertV1(held.state, rules).alert.level, 0);
+  assert.equal(F.islesPeopleAfterDeathV1(held.state, rules).alert.level, rules.alert.respawn.to);
+  const four = {...held.state, alert: {...held.state.alert, level: 4}};
+  assert.equal(F.islesPeopleAfterDeathV1(four, rules).alert.level, 0);
+  // Level 4 still falls once the hunter is out of the search zone.
+  const falls = run(F.islesPeopleAfterDeathV1(held.state, rules), rules.alert.decaySeconds * 3 + 5, () => hidden(refuge.x, refuge.z));
+  assert.equal(falls.state.alert.level, 0);
+});
+
+test('every island but the islets has a lair, and each lair is a zone of its island', () => {
+  const islandOf = new Map(world.sites.map(site => [site.id, site.island]));
+  const lairs = Object.keys(rules.lairs.zones);
+  for (const id of lairs) assert.ok(islandOf.has(id), 'le repaire ' + id + ' est une zone');
+  const withLair = new Set(lairs.map(id => islandOf.get(id)));
+  for (const island of source.islands.filter(item => !['halcyon-cay'].includes(item.id))) assert.ok(withLair.has(island.name), island.name + ' a un repaire');
+});
