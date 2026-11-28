@@ -271,7 +271,7 @@ try {
     await page.locator('[data-hound-field-order="recall"]').click();
     await page.locator('[data-hound-current-order="recall"]').waitFor();
   });
-  await run("tournoi-et-porte-personnel", async () => {
+  await run("tournoi-et-porteur-personnel", async () => {
     await open("dev-mount-tournament");
     await page.locator("#mobility-filter").selectOption("mount");
     await page.locator('[data-mobility-model="war_kha_rha"]').click();

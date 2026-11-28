@@ -67,6 +67,14 @@ export default function NativePaths({ onSelect }: { onSelect: (id: string) => vo
         description="Recrute l’équipage du vaisseau de clan, équipe ses quartiers et compose la triade au briefing. Pour Brèche, retrouve son habitat à bord et sélectionne-le au chenil.">
         <Link href="/" prefetch={false}>Reprendre une campagne pour les compagnons</Link>
       </NativePath>
+      <NativePath label="Campagne · Silex et Rhazor"
+        description="Aux Archives à bord, révèle et accepte leur appel, puis rejoue Cinder‑12 pour Silex ou Nivalis‑K pour Rhazor. Termine leurs préparatifs à bord et installe l’habitat avant l’inscription au chenil. Pour Rhazor, choisis une coque personnelle compatible.">
+        <Link href="/" prefetch={false}>Reprendre les accords de chasse</Link>
+      </NativePath>
+      <NativePath label="Langue yautja · Récits du clan et Chronique"
+        description="Dans une campagne prête, ouvre les récits du Bad Blood et du Berceau à bord du Clan Ship. Depuis le vaisseau personnel, relis ensuite les seuils d’honneur de la Chronique. Les termes portent leur source.">
+        <Link href="/" prefetch={false}>Ouvrir les récits en campagne</Link>
+      </NativePath>
       <NativePath label="The Pit · Atelier d’animation"
         description="Contrôle les animations et les poses des Masques brisés dans l’atelier. Le menu du jeu donne accès au scénario jouable selon ta progression.">
         <Link href="/pit-lab" prefetch={false}>Ouvrir l’atelier The Pit</Link>

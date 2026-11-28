@@ -38,9 +38,9 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-warp", category: "exercises", kind: "exercise", exercise: "warp",
-    label: "Warp · Fjord et forteresse W‑01",
+    label: "Warp · Fjord, forteresse et guet W‑01",
     description: "Le module est préparé dans l’essai. La première reconnaissance et le second voyage utilisent les conditions et les commandes natives.",
-    walkthrough: ["Engage W‑01, relève le fjord, puis utilise le retour réservé.", "Repars vers W‑01 et joue la forteresse des marées jusqu’au retour."],
+    walkthrough: ["Engage W‑01, relève le fjord, puis utilise le retour réservé.", "Repars pour la forteresse des marées, puis engage le troisième voyage. Choisis l’abri, lis les signaux du champion et regagne l’ancre avec l’agrafe."],
   },
   {
     id: "dev-warp-w02", category: "exercises", kind: "exercise", exercise: "warp",
@@ -93,7 +93,7 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-acheron-field", category: "exercises", kind: "mission", missionId: "ruins-ancient-guardian",
-    label: "Achéron · Champ du Gardien",
+    label: "Achéron · Champ et effacement du Gardien",
     description: "Chasse native avec Plasmacaster et Smart Disc. Atteins le Gardien pour éprouver le rendu du champ et le son.",
     walkthrough: ["Repère la réfraction, le bleu du champ et les alertes de la combinaison.", "À 25 % de vie du Gardien, observe l’avertissement et quitte les deux appuis hauts avant leur effacement. Vérifie que le socle bas et la sortie restent accessibles."],
   },
