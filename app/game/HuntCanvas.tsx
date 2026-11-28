@@ -328,6 +328,11 @@ import {
 } from "./systems/huntingHoundsV147";
 import { BRECHE_HOUND_ID_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
 import { pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { HuntWristcomp } from "./HuntWristcomp";
+import {
+  EMPTY_WRISTCOMP, WRISTCOMP_SCAN, changeWristcompPin, isWristcompState, recordWristcompReading,
+  surveyWristcompTrack, type WristcompEntry, type WristcompState,
+} from "./systems/huntWristcomp";
 import type {
   DifficultyId,
   ExplorationProgress,
@@ -413,6 +418,7 @@ type Action =
   | "aim"
   | "mask"
   | "scan"
+  | "wristcompTrack"
   | "cloak"
   | "heal"
   | "gearOne"
@@ -622,6 +628,7 @@ interface GearSlotSnapshot {
 }
 
 interface MissionCheckpointPayload {
+  wristcomp?: WristcompState;
   /** V147: written only when a hound joined the hunt. */
   houndFieldV147?: HoundFieldSnapshotV147;
   houndMarkV147?: HoundMarkV147;
@@ -922,6 +929,8 @@ interface GameState {
   trophyVictory: TrophyVictoryState | null;
   dropShip: DropShipState | null;
   scanPulse: number;
+  wristcomp?: WristcompState;
+  wristcompTrackPulse?: number;
   message: string;
   messageTimer: number;
   screenShake: number;
@@ -942,6 +951,8 @@ interface GameState {
 }
 
 interface UiSnapshot {
+  wristcomp: WristcompState;
+  wristcompTrackUnavailable?: string;
   acheronSignal: AcheronSignalKind | null;
   guardianArena: { removed: number; warning: string | null } | null;
   canopyNavigationV112: CanopyNavigationV112 | null;
@@ -1045,6 +1056,7 @@ const HUNT_CONTROL_ACTIONS: Readonly<
   "hunt.aim": "aim",
   "hunt.toggleMask": "mask",
   "hunt.scan": "scan",
+  "hunt.wristcompTrack": "wristcompTrack",
   "hunt.toggleCloak": "cloak",
   "hunt.heal": "heal",
   "hunt.useGearOne": "gearOne",
@@ -1069,6 +1081,7 @@ function isHeldKeyboardAction(action: Action): boolean {
 const DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112 = normalizeHuntAccessibilityV112(undefined);
 
 const EMPTY_UI: UiSnapshot = {
+  wristcomp: EMPTY_WRISTCOMP,
   acheronSignal: null,
   guardianArena: null,
   canopyNavigationV112: null,
@@ -2159,6 +2172,7 @@ function captureCheckpoint(
     enemies: state.enemies.map(cloneEnemyState),
     aiBrains: cloneAiBrains(state.aiBrains),
     scanNodes: state.scanNodes.map((node) => ({ ...node })),
+    ...(state.wristcomp ? { wristcomp: state.wristcomp } : {}),
     recoveryNodes: state.recoveryNodes.map((node) => ({ ...node })),
     purgeConsoleNodes: state.purgeConsoleNodes.map((node) => ({ ...node })),
     regularTrophyDrops: state.regularTrophyDrops.map((drop) => ({
@@ -2541,6 +2555,7 @@ function deserializeActiveHuntCheckpoint(
     !(checkpoint.projectiles as JsonObject[]).every(isValidSerializedHuntProjectile)
   ) return null;
 
+  if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
   if (checkpoint.huntRites !== undefined) {
     const raw = checkpoint.huntRites;
     if (!isJsonObject(raw) || typeof raw.runId !== 'string' || typeof raw.missionId !== 'string' ||
@@ -2756,6 +2771,8 @@ function restoreCheckpoint(
         ? checkpoint.tracks.map((track) => ({ ...track }))
         : [],
     scanNodes: checkpoint.scanNodes.map((node) => ({ ...node })),
+    wristcomp: checkpoint.wristcomp,
+    wristcompTrackPulse: 0,
     recoveryNodes: checkpoint.recoveryNodes.map((node) => ({ ...node })),
     purgeConsoleNodes: checkpoint.purgeConsoleNodes.map((node) => ({
       ...node,
@@ -3316,6 +3333,12 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   );
   return {
     smartDiscFlight: disc ? (disc.returning ? "returning" : "outbound") : null,
+    wristcomp: state.wristcomp ?? EMPTY_WRISTCOMP,
+    wristcompTrackUnavailable: state.trophyExtracting || (state.trophyVictory && !state.trophyVictory.complete) ||
+      state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure"
+      ? "Relève le terrain après l’action en cours."
+      : state.player.scanCooldown > 0 ? "Capteurs en récupération."
+        : state.player.energy < WRISTCOMP_SCAN.tracks.cost ? "Énergie insuffisante." : undefined,
     acheronSignal: acheronCues.get(state)?.detected?.kind ?? null,
     guardianArena: arena ? { removed: arena.removed, warning: arena.warning?.label ?? null } : null,
     canopyNavigationV112: currentCanopyNavigationV112(state),
@@ -6449,6 +6472,19 @@ function renderGame(
     );
     context.stroke();
   }
+  if (state.wristcompTrackPulse) {
+    const survey = WRISTCOMP_SCAN.tracks;
+    const radius = reducedMotion ? survey.range : (1 - state.wristcompTrackPulse / survey.pulseSeconds) * survey.range;
+    context.save();
+    context.strokeStyle = "#a4fce4";
+    context.globalAlpha = 0.8 * (state.wristcompTrackPulse / survey.pulseSeconds);
+    context.lineWidth = 2;
+    context.setLineDash([5, 6]);
+    context.beginPath();
+    context.arc(state.player.x + state.player.width / 2, state.player.y + state.player.height / 2, radius, 0, 2 * Math.PI);
+    context.stroke();
+    context.restore();
+  }
   drawHuntPods(context, state, assets, cameraX, 'effect');
   drawEnvironmentDecorPass(
     context,
@@ -6489,6 +6525,28 @@ function renderGame(
     context.restore();
   }
   context.restore();
+
+  const fieldPin = state.wristcomp?.pin;
+  if (fieldPin) {
+    const x = fieldPin.x - cameraX;
+    const y = fieldPin.y - cameraY - 28;
+    if (x >= 0 && x <= VIEW_WIDTH && y >= 0 && y <= VIEW_HEIGHT) {
+      context.save();
+      context.translate(x, y);
+      context.beginPath();
+      context.moveTo(0, -11);
+      context.lineTo(9, 0);
+      context.lineTo(0, 11);
+      context.lineTo(-9, 0);
+      context.closePath();
+      context.fillStyle = "#10201e";
+      context.fill();
+      context.lineWidth = 3;
+      context.strokeStyle = "#a4fce4";
+      context.stroke();
+      context.restore();
+    }
+  }
 
   // Canvas-only atmospheric overlays; actionable UI remains semantic DOM.
   if (state.player.cloaked) {
@@ -6578,7 +6636,7 @@ function detectAcheronHunter(
   const cues = activeAcheronCues(state);
   const player = state.player;
   const plasmaEmission = Math.max(0, (cues.plasmaUntil - state.elapsed) / 2);
-  const scanEmission = state.scanPulse > 0 ? 0.86 : 0;
+  const scanEmission = state.scanPulse > 0 ? 0.86 : state.wristcompTrackPulse ? 0.28 : 0;
   const signal = acheronReceivedSignal({
     receiver,
     hunter: player,
@@ -8173,19 +8231,26 @@ function playerWeapon(
 
 function playerScan(state: GameState, mission: MissionDefinition): void {
   const player = state.player;
-  if (player.scanCooldown > 0 || player.energy < 8) return;
-  player.scanCooldown = 0.7;
-  player.energy -= 8;
+  const scan = WRISTCOMP_SCAN.signatures;
+  if (player.scanCooldown > 0 || player.energy < scan.cost) return;
+  player.scanCooldown = scan.recoverySeconds;
+  player.energy -= scan.cost;
   state.scanPulse = 0.55;
   queueSound(state, "scan");
   let discovered = 0;
+  const observations: WristcompEntry[] = [];
   const center = {
     x: player.x + player.width / 2,
     y: player.y + player.height / 2,
   };
 
-  for (const node of state.scanNodes) {
-    if (!node.scanned && distance(center, node) <= 430) {
+  for (const [index, node] of state.scanNodes.entries()) {
+    if (distance(center, node) > scan.traceRange) continue;
+    observations.push({
+      id: `signature:${node.id}`, kind: "signature", label: `Signature ${index + 1}`,
+      x: node.x, y: node.y, observedAt: state.elapsed,
+    });
+    if (!node.scanned) {
       node.scanned = true;
       state.scans += 1;
       discovered += 1;
@@ -8202,15 +8267,13 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
     ...state.enemies,
     ...(state.boss.active ? [state.boss] : []),
   ]) {
-    if (
-      enemy.alive &&
-      enemy.active &&
-      !enemy.scanned &&
-      distance(center, {
-        x: enemy.x + enemy.width / 2,
-        y: enemy.y + enemy.height / 2,
-      }) <= 470
-    ) {
+    const contact = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+    if (!enemy.alive || !enemy.active || distance(center, contact) > scan.contactRange) continue;
+    const label = enemy.boss ? mission.targetName : riteSourceLabelV77(enemy.archetype);
+    observations.push({
+      ...contact, id: `contact:${enemy.id}`, kind: "contact", label, observedAt: state.elapsed,
+    });
+    if (!enemy.scanned) {
       enemy.scanned = true;
       state.scans += 1;
       discovered += 1;
@@ -8228,8 +8291,8 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
       }
     }
   }
-  const analyzedBoss = state.boss.active && state.boss.alive &&
-    distance(center, { x: state.boss.x + state.boss.width / 2, y: state.boss.y + state.boss.height / 2 }) <= 470;
+  state.wristcomp = recordWristcompReading(state.wristcomp ?? EMPTY_WRISTCOMP, "signatures", observations);
+  const analyzedBoss = observations.some(entry => entry.id === `contact:${state.boss.id}`);
   announce(
     state,
     analyzedBoss
@@ -8242,6 +8305,21 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
     analyzedBoss ? 3.5 : 2,
     analyzedBoss ? "tactical" : "routine",
   );
+}
+
+function playerTrackSurvey(state: GameState): void {
+  const player = state.player;
+  const scan = WRISTCOMP_SCAN.tracks;
+  if (player.scanCooldown > 0 || player.energy < scan.cost) return;
+  player.energy -= scan.cost;
+  player.scanCooldown = scan.recoverySeconds;
+  state.wristcompTrackPulse = scan.pulseSeconds;
+  const center = { x: player.x + player.width / 2, y: player.y + player.height / 2 };
+  const result = surveyWristcompTrack(state.tracks, center, state.elapsed,
+    point => Boolean(huntStructuralBarrierV94(center, { x: point.x, y: point.y - 5 }, state.world.platforms)));
+  state.wristcomp = recordWristcompReading(state.wristcomp ?? EMPTY_WRISTCOMP, "tracks", result ? [result] : []);
+  queueSound(state, "scan");
+  announce(state, result ? `Piste de ${result.label} enregistrée.` : "Aucune piste exploitable à proximité.", 2.2, "routine");
 }
 
 function canTreatWithMedicomp(state: GameState): boolean {
@@ -8869,8 +8947,8 @@ function updateAimState(
   player.aimAngle = Math.atan2(dy, dx);
 }
 
-function updateHunterRig(player: PlayerState, delta: number, extracting: boolean): void {
-  const gauntletTarget = extracting ? 1 : 0;
+function updateHunterRig(player: PlayerState, delta: number, extracting: boolean, scanning = false): void {
+  const gauntletTarget = extracting || scanning ? 1 : 0;
   const bladesTarget =
     extracting ||
     player.attackFlash > 0 ||
@@ -9378,6 +9456,7 @@ function updatePlayer(
     playerWeapon(state, mission, loadout, inventory);
   }
   if (consume(input, "scan") && !actionLocked) playerScan(state, mission);
+  if (consume(input, "wristcompTrack") && !actionLocked) playerTrackSurvey(state);
   if (consume(input, "heal") && !actionLocked) playerHeal(state, medicompBusy);
   if (consume(input, "gearOne") && !actionLocked) {
     activateGearSlot(state, 0);
@@ -9526,7 +9605,7 @@ function updatePlayer(
     if (previousClimbSupport) queueSound(state, "canopy-release");
     if (currentClimbSupport) queueSound(state, "canopy-grab");
   }
-  updateHunterRig(player, delta, state.trophyExtracting);
+  updateHunterRig(player, delta, state.trophyExtracting, state.scanPulse > 0 || Boolean(state.wristcompTrackPulse));
 
   player.invulnerability = Math.max(0, player.invulnerability - delta);
   player.weaponCooldown = Math.max(0, player.weaponCooldown - delta);
@@ -11577,6 +11656,7 @@ function stepGame(
   state.elapsed += delta;
   state.messageTimer = Math.max(0, state.messageTimer - delta);
   state.scanPulse = Math.max(0, state.scanPulse - delta);
+  if (state.wristcompTrackPulse) state.wristcompTrackPulse = Math.max(0, state.wristcompTrackPulse - delta);
   state.screenShake = Math.max(0, state.screenShake - delta * 30);
   state.arsenal = tickArsenalRuntime(state.arsenal, delta);
   updateRevealEffects(state);
@@ -11728,6 +11808,7 @@ export default function HuntCanvas({
   const fieldPackActionRefV112=useRef<(action:"drop"|"take",id:string)=>void>(()=>undefined);
   const companionCommandRef = useRef<(id: ExpeditionMemberId, command: HuntCompanionCommand) => void>(() => undefined);
   const podCommandRef = useRef<() => void>(() => undefined);
+  const wristcompPinRef = useRef<(id: string | null) => void>(() => undefined);
   const riteMenuActionRef = useRef<(action:HuntRiteActionV77|'open'|'close'|'next-corpse')=>void>(()=>undefined);
   const dismissMissionOpeningRef = useRef<() => void>(() => undefined);
   const missionOpeningActiveRef = useRef(false);
@@ -11962,6 +12043,7 @@ export default function HuntCanvas({
     };
     let lastPersistedElapsed = game.elapsed;
     let lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
+    let lastPersistedWristcomp = game.wristcomp;
     let lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
     let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
@@ -12546,6 +12628,7 @@ export default function HuntCanvas({
       if (!payload) return;
       handler?.(payload);
       lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
+      lastPersistedWristcomp = game.wristcomp;
       lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
       lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
       lastPersistedElapsed = game.elapsed;
@@ -12593,6 +12676,14 @@ export default function HuntCanvas({
     companionCommandRef.current = (id, command) => {
       if (openingActive || !commandHuntCompanion(game, id, command)) return;
       input.pressed.clear();
+      setUi(snapshot(game, mission));
+      emitPersistence(persistHuntRef.current);
+    };
+    wristcompPinRef.current = id => {
+      if (openingActive || game.phase === "dead" || game.phase === "finished" || !game.wristcomp) return;
+      const next = changeWristcompPin(game.wristcomp, id);
+      if (next === game.wristcomp) return;
+      game.wristcomp = next;
       setUi(snapshot(game, mission));
       emitPersistence(persistHuntRef.current);
     };
@@ -12676,7 +12767,10 @@ export default function HuntCanvas({
       }
       if (
         isInteractiveControl(event.target) &&
-        !(event.target instanceof Element && event.target.closest("[data-hunt-rites-v77], [data-hound-current-order]")) &&
+        !(event.target instanceof Element && (
+          event.target.closest("[data-hunt-rites-v77], [data-hound-current-order]") ||
+          (event.target.closest("[data-hunt-wristcomp]") && (actions.includes("scan") || actions.includes("wristcompTrack")))
+        )) &&
         !actions.includes("pause")
       ) {
         return;
@@ -12827,6 +12921,7 @@ export default function HuntCanvas({
         ritePersistenceKeyV77(game.huntRites) !== lastRitePersistenceKey ||
         huntPodRecoveryPersistenceKey(game.insertion.podRecovery) !== lastPodPersistenceKey ||
         medicompPersistenceKey(game.player) !== lastMedicompPersistenceKey ||
+        game.wristcomp !== lastPersistedWristcomp ||
         game.nextCheckpointIndex !== lastPersistedCheckpointIndex ||
         game.elapsed - lastPersistedElapsed >= 15
       ) {
@@ -12883,6 +12978,7 @@ export default function HuntCanvas({
       requestSuspendRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
       podCommandRef.current = () => undefined;
+      wristcompPinRef.current = () => undefined;
     };
   }, [
     firstHuntGuideEnabled,
@@ -13178,6 +13274,12 @@ export default function HuntCanvas({
           {" · "}Bruit des pas et réceptions +{Math.round((ui.fieldLoadV112.noiseMultiplier - 1) * 100)} %.
           {" "}Les carcasses se déplacent au sol et sont déposées avant un saut, une prise ou le combat.</p>
       </details>
+      {!huntDialogOpen && ui.phase !== "finished" && <HuntWristcomp
+        state={ui.wristcomp} elapsed={ui.elapsed} playerX={ui.playerX} playerY={ui.playerY}
+        trackShortcut={controlActionShortcut("hunt.wristcompTrack", activeBindings)}
+        trackUnavailable={ui.wristcompTrackUnavailable}
+        onSurvey={() => pressAction("wristcompTrack")} onPin={id => wristcompPinRef.current(id)}
+      />}
       {activeAccessibility.fieldGuide && <HuntFieldGuideV112 bindings={activeBindings} gamepadButtons={activeAccessibility.gamepadButtons}
         phase={ui.phase} climbing={ui.climbing} grounded={ui.grounded} stamina={ui.stamina} corpseNearby={!!ui.huntRiteMenu}
         gripExhausted={ui.gripExhaustedV112} toolOwned={ownsFieldToolV111(inventory,"flaying-tool")}
@@ -13380,6 +13482,10 @@ export default function HuntCanvas({
                   Abandonner la chasse
                 </button>
               </div>
+              <HuntWristcomp
+                expanded state={ui.wristcomp} elapsed={ui.elapsed} playerX={ui.playerX} playerY={ui.playerY}
+                onPin={id => wristcompPinRef.current(id)}
+              />
               {hasLocalMap && <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="local">
                 <strong>Plan local · salles, étages et passages</strong>
                 <p>Cette vue détaille les connexions et la hauteur des salles autour de toi. Plusieurs salles ou étages peuvent appartenir au même secteur de chasse.</p>
@@ -13408,6 +13514,7 @@ export default function HuntCanvas({
                 playerX={ui.playerX}
                 visitedScreenIds={ui.visitedScreenIds}
                 objectiveLabel={ui.objective}
+                fieldPin={ui.wristcomp.pin}
               />
             </div>
           </div>
@@ -13674,7 +13781,8 @@ export default function HuntCanvas({
         <span>{controlActionShortcut("hunt.selectWeaponOne", activeBindings)}/{controlActionShortcut("hunt.selectWeaponTwo", activeBindings)} · sélectionner l’arme</span>
         <span>{controlActionShortcut("hunt.weaponPrimary", activeBindings)}/RT · utiliser {weapon.name}</span>
         <span>{controlActionShortcut("hunt.toggleMask", activeBindings)} · biomask</span>
-        <span>{controlActionShortcut("hunt.scan", activeBindings)} · scan</span>
+        <span>{controlActionShortcut("hunt.scan", activeBindings)}/LB · scan ({WRISTCOMP_SCAN.signatures.cost} énergie)</span>
+        <span>{controlActionShortcut("hunt.wristcompTrack", activeBindings)} · relevé de piste ({WRISTCOMP_SCAN.tracks.cost} énergie)</span>
         <span>{controlActionShortcut("hunt.toggleCloak", activeBindings)} · camouflage</span>
         <span>{controlActionShortcut("hunt.useGearOne", activeBindings)}/{controlActionShortcut("hunt.useGearTwo", activeBindings)} · équipements</span>
         <span>{controlActionShortcut("hunt.heal", activeBindings)} · Medicomp ({ui.medicomps} charges). S’immobiliser sur un appui pour appliquer le soin.</span>
