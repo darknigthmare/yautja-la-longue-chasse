@@ -1,0 +1,58 @@
+name: Vérifier l’alpha décodé des sprites W-01
+on:
+  push:
+    branches: ['codex/verify-alpha-w01-champion-20261128']
+permissions:
+  contents: read
+jobs:
+  pixels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b7eb124b9984af645726ac227f5286a958e711b4'
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /public/game/warp/w01/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Mesurer les pixels visibles des quatre dérivés
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFile } from "node:fs/promises";
+          import sharp from "sharp";
+          const root = "public/game/warp/w01/";
+          const manifest = JSON.parse(await readFile(root + "manifest.json", "utf8"));
+          for (const asset of manifest.assets) {
+            const image = sharp("public" + asset.path);
+            const meta = await image.metadata();
+            assert.equal(meta.hasAlpha, asset.alpha, asset.id);
+            assert.deepEqual([meta.width, meta.height], [asset.width, asset.height], asset.id);
+            if (!asset.alpha) continue;
+            const { data, info } = await image.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+            let visible = 0, exposed = 0, maxX = 0, maxY = 0, minX = info.width, minY = info.height;
+            for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
+              const alpha = data[(y * info.width + x) * info.channels + 3];
+              if (alpha > 0 && (y >= 296 || x >= 360 || y === 0 || x === 0)) exposed++;
+              if (alpha < 32) continue;
+              visible++;
+              minX = Math.min(x, minX);
+              maxX = Math.max(x, maxX);
+              minY = Math.min(y, minY);
+              maxY = Math.max(y, maxY);
+            }
+            assert.equal(exposed, 0, asset.id + " has a visible cell edge");
+            assert.ok(visible > 6_000 && maxY <= 295 && maxY >= 289 && minX < maxX && minY < maxY, asset.id);
+            console.log(JSON.stringify({ pose: asset.id, visible, bounds: [minX, minY, maxX, maxY], exposed }));
+          }
+          NODE
