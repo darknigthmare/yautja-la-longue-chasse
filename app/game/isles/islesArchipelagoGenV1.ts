@@ -74,6 +74,7 @@ const ROAD_SHOULDER = 60, ZONE_BLEND = 260, CITY_REACH = 560;
 const SEA_LEVEL_STAMPS = new Set<string>(["city", "marina", "pier", "beach", "port", "airport", "lighthouse"]);
 const MAJOR_STAMPS = new Set<string>(["city", "mall", "port", "industrial", "airport", "refinery", "parking", "stadium"]);
 const LEGACY_PEAK = 100;
+const BUILT_KINDS = new Set<IslesTileKindV1>(["building", "pillar", "wall", "roof", "crate"]);
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
 type TreeKind = "tree" | "pine" | "palm" | "cactus" | "deadtree";
 
@@ -423,10 +424,12 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const rr = Math.hypot(tx - shape.cx, tz - shape.cz) / Math.max(1, shape.radius);
     const beach: IslesTileKindV1 = biome === "toundra" ? "snow" : biome === "lande" || biome === "volcan" || biome === "rocher" ? "rock" : "sand";
 
-    const named = feature(shape, tx, tz, true);
-    if (named) return named;
     const edge = roadNear(tx, tz), road = edge <= 0, roadHeight = near.height, roadSurface = near.surface;
-    if (biome === "métropole" && !(road && roadSurface === "rail")) {
+    // A named place keeps its ground, but a road or a track that serves it runs through its buildings: the station is inside.
+    const named = feature(shape, tx, tz, true);
+    if (named && !(road && BUILT_KINDS.has(named.kind))) return named;
+    // Roads and rails keep their way through the city: avenues cut the blocks, buses stay at street level.
+    if (biome === "métropole" && !road) {
       const built = city(shape, tx, tz, dM);
       if (built) return built;
     }

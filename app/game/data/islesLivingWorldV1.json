@@ -17,119 +17,23 @@
   "unit": "mètres au-dessus de la mer ; vraie échelle",
   "terraceMeters": 3,
   "islands": {
-   "hollowpine": {
-    "peak": 1850,
-    "name": "mont Hollow",
-    "snowLine": 1300,
-    "treeLine": 1000,
-    "forms": "chaîne au nord, lac d’altitude, vallées glaciaires, piémont et plaine agricole au sud"
-   },
-   "ember": {
-    "peak": 1480,
-    "name": "l’Ember",
-    "snowLine": null,
-    "treeLine": 500,
-    "forms": "stratovolcan, cratère et lac de lave, coulées, fumerolles, côte de basalte"
-   },
-   "calder": {
-    "peak": 920,
-    "name": "mont Calder",
-    "snowLine": null,
-    "treeLine": 800,
-    "forms": "montagne au nord autour du lac de retenue, collines de l’est (jusqu’à 400 m), plaine urbaine au sud"
-   },
-   "solana": {
-    "peak": 760,
-    "name": "monte Solana",
-    "snowLine": null,
-    "treeLine": 650,
-    "forms": "crête calcaire, terrasses de culture, calanques"
-   },
-   "frost-isle": {
-    "peak": 680,
-    "name": "dôme du glacier",
-    "snowLine": 0,
-    "treeLine": 0,
-    "forms": "calotte, crevasses, moraines, grève basse"
-   },
-   "grayhaven": {
-    "peak": 540,
-    "name": "les Hauts",
-    "snowLine": null,
-    "treeLine": 500,
-    "forms": "plateau boisé au nord, cuvette de l’incident, plaine d’Ashgrove"
-   },
-   "redmesa": {
-    "peak": 420,
-    "name": "la Table rouge",
-    "snowLine": null,
-    "treeLine": 0,
-    "forms": "mesas à sommet plat, canyons de 80 à 150 m, dunes, lit de rivière à sec"
-   },
-   "verdant": {
-    "peak": 380,
-    "name": "la Sœur de pierre",
-    "snowLine": null,
-    "treeLine": 380,
-    "forms": "piton rocheux, gorge du fleuve, chutes, collines couvertes de jungle"
-   },
-   "highland": {
-    "peak": 310,
-    "name": "le Ben",
-    "snowLine": null,
-    "treeLine": 150,
-    "forms": "plateau de lande, falaises de 80 à 120 m, aiguilles en mer"
-   },
-   "eastbank": {
-    "peak": 180,
-    "name": "les hauteurs",
-    "snowLine": null,
-    "treeLine": 180,
-    "forms": "crêtes au nord et à l’est, cuvette commerciale"
-   },
-   "tallgrass": {
-    "peak": 140,
-    "name": "kopje du lodge",
-    "snowLine": null,
-    "treeLine": 140,
-    "forms": "plaine d’herbes, kopjes de granit, lit du point d’eau"
-   },
-   "halcyon-cay": {
-    "peak": 90,
-    "name": "la butte du manoir",
-    "snowLine": null,
-    "treeLine": 90,
-    "forms": "butte centrale, plages, récif"
-   },
-   "steelwater": {
-    "peak": 25,
-    "name": "terril de la carrière",
-    "snowLine": null,
-    "treeLine": 25,
-    "forms": "terre-pleins plats, quais, carrière en creux"
-   },
-   "saltmarsh": {
-    "peak": 6,
-    "name": "levée de Bayou Cross",
-    "snowLine": null,
-    "treeLine": 6,
-    "forms": "levées, chenaux, bancs de vase"
-   },
-   "shallows": {
-    "peak": 4,
-    "name": "dune de Coral Key",
-    "snowLine": null,
-    "treeLine": 4,
-    "forms": "cayes plates, lagons, récif"
-   }
+   "hollowpine": {"peak": 1850, "name": "mont Hollow", "snowLine": 1300, "treeLine": 1000, "forms": "chaîne au nord, lac d’altitude, vallées glaciaires, piémont et plaine agricole au sud"},
+   "ember": {"peak": 1480, "name": "l’Ember", "snowLine": null, "treeLine": 500, "forms": "stratovolcan, cratère et lac de lave, coulées, fumerolles, côte de basalte"},
+   "calder": {"peak": 920, "name": "mont Calder", "snowLine": null, "treeLine": 800, "forms": "montagne au nord autour du lac de retenue, collines de l’est (jusqu’à 400 m), plaine urbaine au sud"},
+   "solana": {"peak": 760, "name": "monte Solana", "snowLine": null, "treeLine": 650, "forms": "crête calcaire, terrasses de culture, calanques"},
+   "frost-isle": {"peak": 680, "name": "dôme du glacier", "snowLine": 0, "treeLine": 0, "forms": "calotte, crevasses, moraines, grève basse"},
+   "grayhaven": {"peak": 540, "name": "les Hauts", "snowLine": null, "treeLine": 500, "forms": "plateau boisé au nord, cuvette de l’incident, plaine d’Ashgrove"},
+   "redmesa": {"peak": 420, "name": "la Table rouge", "snowLine": null, "treeLine": 0, "forms": "mesas à sommet plat, canyons de 80 à 150 m, dunes, lit de rivière à sec"},
+   "verdant": {"peak": 380, "name": "la Sœur de pierre", "snowLine": null, "treeLine": 380, "forms": "piton rocheux, gorge du fleuve, chutes, collines couvertes de jungle"},
+   "highland": {"peak": 310, "name": "le Ben", "snowLine": null, "treeLine": 150, "forms": "plateau de lande, falaises de 80 à 120 m, aiguilles en mer"},
+   "eastbank": {"peak": 180, "name": "les hauteurs", "snowLine": null, "treeLine": 180, "forms": "crêtes au nord et à l’est, cuvette commerciale"},
+   "tallgrass": {"peak": 140, "name": "kopje du lodge", "snowLine": null, "treeLine": 140, "forms": "plaine d’herbes, kopjes de granit, lit du point d’eau"},
+   "halcyon-cay": {"peak": 90, "name": "la butte du manoir", "snowLine": null, "treeLine": 90, "forms": "butte centrale, plages, récif"},
+   "steelwater": {"peak": 25, "name": "terril de la carrière", "snowLine": null, "treeLine": 25, "forms": "terre-pleins plats, quais, carrière en creux"},
+   "saltmarsh": {"peak": 6, "name": "levée de Bayou Cross", "snowLine": null, "treeLine": 6, "forms": "levées, chenaux, bancs de vase"},
+   "shallows": {"peak": 4, "name": "dune de Coral Key", "snowLine": null, "treeLine": 4, "forms": "cayes plates, lagons, récif"}
   },
-  "built": {
-   "calderTowerMax": 310,
-   "calderTowerTypical": [40, 180],
-   "steelwaterStack": 120,
-   "lighthouse": 33,
-   "riskNote": "les tours restent sous les sommets : 310 m contre 920 m pour le mont Calder"
-  }
+  "built": {"calderTowerMax": 310, "calderTowerTypical": [40, 180], "steelwaterStack": 120, "lighthouse": 33, "riskNote": "les tours restent sous les sommets : 310 m contre 920 m pour le mont Calder"}
  },
  "weatherTypes": {
   "clair": {"label": "temps clair", "cloakDrain": 1, "humanSight": 1, "thermalContrast": 1, "noiseCover": 0, "moveFactor": 1, "fog": 0},
@@ -141,93 +45,36 @@
   "tempete-de-sable": {"label": "tempête de sable", "cloakDrain": 1.8, "cloakFlicker": true, "humanSight": 0.3, "thermalContrast": 0.7, "noiseCover": 0.8, "moveFactor": 0.8, "fog": 0.85},
   "canicule": {"label": "canicule", "cloakDrain": 1, "humanSight": 0.9, "thermalContrast": 0.45, "noiseCover": 0, "moveFactor": 1, "fog": 0.1},
   "cendres": {"label": "pluie de cendres", "cloakDrain": 1.7, "cloakFlicker": true, "humanSight": 0.6, "thermalContrast": 0.6, "noiseCover": 0.2, "moveFactor": 0.95, "fog": 0.6},
-  "tempete": {"label": "tempête tropicale", "cloakDrain": 2.4, "cloakFlicker": true, "humanSight": 0.5, "thermalContrast": 1.2, "noiseCover": 0.9, "moveFactor": 0.85, "fog": 0.55, "lightning": true, "stopsTransports": [ "ferry", "bateau", "barge", "cargo", "avion", "avion-brousse", "helicoptere" ]}
+  "tempete": {
+   "label": "tempête tropicale",
+   "cloakDrain": 2.4,
+   "cloakFlicker": true,
+   "humanSight": 0.5,
+   "thermalContrast": 1.2,
+   "noiseCover": 0.9,
+   "moveFactor": 0.85,
+   "fog": 0.55,
+   "lightning": true,
+   "stopsTransports": ["ferry", "bateau", "barge", "cargo", "avion", "avion-brousse", "helicoptere"]
+  }
  },
  "weatherRules": {
   "blockHours": 3,
   "note": "le temps change par blocs de trois heures de jeu ; il dépend du climat de l’île, de l’heure et de la graine, jamais du hasard de la machine",
-  "altitude": {
-   "coldAbove": 1300,
-   "effect": "au-dessus de la limite des neiges, la pluie devient neige et l’orage blizzard"
-  },
+  "altitude": {"coldAbove": 1300, "effect": "au-dessus de la limite des neiges, la pluie devient neige et l’orage blizzard"},
   "climates": {
-   "polaire": {
-    "clair": 30,
-    "neige": 40,
-    "blizzard": 20,
-    "brouillard": 10
-   },
-   "tempéré froid": {
-    "clair": 40,
-    "pluie": 30,
-    "brouillard": 18,
-    "orage": 6,
-    "neige": 6
-   },
-   "océanique frais": {
-    "clair": 28,
-    "pluie": 34,
-    "brouillard": 30,
-    "orage": 8
-   },
-   "tempéré": {
-    "clair": 50,
-    "pluie": 28,
-    "brouillard": 12,
-    "orage": 10
-   },
-   "tempéré chaud": {
-    "clair": 58,
-    "pluie": 22,
-    "brouillard": 8,
-    "orage": 12
-   },
-   "méditerranéen": {
-    "clair": 70,
-    "canicule": 14,
-    "pluie": 10,
-    "orage": 6
-   },
-   "aride": {
-    "clair": 52,
-    "canicule": 30,
-    "tempete-de-sable": 15,
-    "orage": 3
-   },
-   "tropical sec": {
-    "clair": 55,
-    "canicule": 25,
-    "orage": 12,
-    "pluie": 8
-   },
-   "subtropical": {
-    "clair": 48,
-    "pluie": 26,
-    "orage": 14,
-    "brouillard": 8,
-    "tempete": 4
-   },
-   "subtropical humide": {
-    "clair": 34,
-    "pluie": 30,
-    "brouillard": 20,
-    "orage": 12,
-    "tempete": 4
-   },
-   "tropical humide": {
-    "clair": 36,
-    "pluie": 34,
-    "orage": 18,
-    "brouillard": 6,
-    "tempete": 6
-   },
-   "tropical d’altitude": {
-    "clair": 38,
-    "pluie": 24,
-    "cendres": 18,
-    "orage": 12,
-    "brouillard": 8
-   }
+   "polaire": {"clair": 30, "neige": 40, "blizzard": 20, "brouillard": 10},
+   "tempéré froid": {"clair": 40, "pluie": 30, "brouillard": 18, "orage": 6, "neige": 6},
+   "océanique frais": {"clair": 28, "pluie": 34, "brouillard": 30, "orage": 8},
+   "tempéré": {"clair": 50, "pluie": 28, "brouillard": 12, "orage": 10},
+   "tempéré chaud": {"clair": 58, "pluie": 22, "brouillard": 8, "orage": 12},
+   "méditerranéen": {"clair": 70, "canicule": 14, "pluie": 10, "orage": 6},
+   "aride": {"clair": 52, "canicule": 30, "tempete-de-sable": 15, "orage": 3},
+   "tropical sec": {"clair": 55, "canicule": 25, "orage": 12, "pluie": 8},
+   "subtropical": {"clair": 48, "pluie": 26, "orage": 14, "brouillard": 8, "tempete": 4},
+   "subtropical humide": {"clair": 34, "pluie": 30, "brouillard": 20, "orage": 12, "tempete": 4},
+   "tropical humide": {"clair": 36, "pluie": 34, "orage": 18, "brouillard": 6, "tempete": 6},
+   "tropical d’altitude": {"clair": 38, "pluie": 24, "cendres": 18, "orage": 12, "brouillard": 8}
   }
  },
  "transports": {
@@ -248,343 +95,123 @@
   "motoneige": {"label": "motoneige et traîneau", "class": "route", "speed": 12, "length": 3, "width": 1.2, "height": 1.4, "rideOn": "traîneau", "stopSeconds": 60, "model": "pickup"}
  },
  "lines": [
-  {
-   "id": "M1",
-   "kind": "metro",
-   "name": "métro de Calder, ligne 1",
-   "loop": true,
-   "everyMinutes": 6,
-   "stops": ["4.1", "4.3", "4.5", "4.7", "4.8", "4.2", "4.6"]
-  },
-  {
-   "id": "M2",
-   "kind": "metro",
-   "name": "métro, ligne des stades",
-   "loop": false,
-   "everyMinutes": 10,
-   "stops": ["4.3", "4.8", "4.17", "6.6"]
-  },
-  {
-   "id": "T1",
-   "kind": "train",
-   "name": "train côtier Calder – Eastbank – Steelwater",
-   "loop": false,
-   "everyMinutes": 20,
-   "stops": ["4.2", "4.17", "6.6", "6.1", "5.1", "5.3"]
-  },
-  {
-   "id": "T2",
-   "kind": "train-fret",
-   "name": "fret du port",
-   "loop": true,
-   "everyMinutes": 30,
-   "stops": ["5.7", "5.2", "5.4", "5.8", "5.3", "5.1"]
-  },
-  {
-   "id": "T3",
-   "kind": "train",
-   "name": "train de Maple Hollow",
-   "loop": false,
-   "everyMinutes": 30,
-   "stops": ["2.4", "2.5", "2.7"]
-  },
-  {
-   "id": "T4",
-   "kind": "train-fret",
-   "name": "train de la mine",
-   "loop": false,
-   "everyMinutes": 40,
-   "stops": ["1S.4", "1S.3"]
-  },
-  {
-   "id": "B1",
-   "kind": "bus",
-   "name": "bus du centre de Calder",
-   "loop": true,
-   "everyMinutes": 8,
-   "stops": ["4.1", "4.11", "4.13", "4.7", "4.5", "4.3"]
-  },
-  {
-   "id": "B2",
-   "kind": "bus",
-   "name": "bus des collines et du circuit",
-   "loop": false,
-   "everyMinutes": 20,
-   "stops": ["4.1", "4.15", "4.9", "4.14"]
-  },
-  {
-   "id": "B3",
-   "kind": "bus",
-   "name": "navette d’Eastbank",
-   "loop": true,
-   "everyMinutes": 10,
-   "stops": ["6.4", "6.6", "6.1", "6.3", "6.5", "6.2"]
-  },
-  {
-   "id": "B4",
-   "kind": "bus",
-   "name": "bus de Maple Hollow",
-   "loop": true,
-   "everyMinutes": 15,
-   "stops": ["2.4", "2.3", "2.5", "2.6", "2.7"]
-  },
-  {
-   "id": "B5",
-   "kind": "bus",
-   "name": "car de Solana",
-   "loop": false,
-   "everyMinutes": 30,
-   "stops": ["11.1", "11.5", "11.2", "11.3", "11.4"]
-  },
-  {
-   "id": "B6",
-   "kind": "bus",
-   "name": "car de la Route 9",
-   "loop": false,
-   "everyMinutes": 45,
-   "stops": ["1S.3", "1S.2", "1S.4"]
-  },
-  {
-   "id": "C1",
-   "kind": "camion",
-   "name": "camions de Steelwater",
-   "loop": true,
-   "everyMinutes": 12,
-   "stops": ["5.1", "5.7", "5.2", "5.4", "5.8", "5.3"]
-  },
-  {
-   "id": "C2",
-   "kind": "camion",
-   "name": "camions de la raffinerie de Saltmarsh",
-   "loop": false,
-   "everyMinutes": 40,
-   "stops": ["12.3", "12.2"]
-  },
-  {
-   "id": "P1",
-   "kind": "pickup",
-   "name": "pick-up des braconniers",
-   "loop": false,
-   "everyMinutes": 25,
-   "stops": ["9.4", "9.6", "9.7"]
-  },
-  {
-   "id": "P2",
-   "kind": "pickup",
-   "name": "4×4 de safari",
-   "loop": true,
-   "everyMinutes": 20,
-   "stops": ["14.3", "14.4", "14.1", "14.2", "14.5"]
-  },
-  {
-   "id": "P3",
-   "kind": "pickup",
-   "name": "patrouille de la quarantaine",
-   "loop": true,
-   "everyMinutes": 15,
-   "stops": ["1N.2", "1N.1", "1N.6", "1N.4"]
-  },
-  {
-   "id": "P4",
-   "kind": "motoneige",
-   "name": "motoneiges de la station",
-   "loop": false,
-   "everyMinutes": 30,
-   "stops": ["13.1", "13.2", "13.3"]
-  },
-  {
-   "id": "F1",
-   "kind": "ferry",
-   "name": "ferry du nord",
-   "loop": false,
-   "everyMinutes": 40,
-   "stops": ["2.4", "13.1"]
-  },
-  {
-   "id": "F2",
-   "kind": "ferry",
-   "name": "ferry de Highland",
-   "loop": false,
-   "everyMinutes": 40,
-   "stops": ["4.2", "7.4", "13.1"]
-  },
-  {
-   "id": "F3",
-   "kind": "ferry",
-   "name": "ferry d’Ember",
-   "loop": false,
-   "everyMinutes": 30,
-   "stops": ["12.2", "3.3"]
-  },
-  {
-   "id": "F4",
-   "kind": "ferry",
-   "name": "ferry de Solana",
-   "loop": false,
-   "everyMinutes": 30,
-   "stops": ["11.1", "4.12"]
-  },
-  {
-   "id": "S1",
-   "kind": "bateau",
-   "name": "bateau privé de Halcyon",
-   "loop": false,
-   "everyMinutes": 60,
-   "stops": ["8.4", "9.7"]
-  },
-  {
-   "id": "S2",
-   "kind": "bateau",
-   "name": "vedette des trafiquants",
-   "loop": false,
-   "everyMinutes": 45,
-   "stops": ["10.4", "9.7", "5.6"]
-  },
-  {
-   "id": "S3",
-   "kind": "bateau",
-   "name": "bateaux de pêche de Northwick",
-   "loop": true,
-   "everyMinutes": 50,
-   "stops": ["13.1", "7.4"]
-  },
-  {
-   "id": "S4",
-   "kind": "barge",
-   "name": "hydroglisseur des bayous",
-   "loop": true,
-   "everyMinutes": 20,
-   "stops": ["12.2", "12.1", "12.4"]
-  },
-  {
-   "id": "S5",
-   "kind": "cargo",
-   "name": "porte-conteneurs du large",
-   "loop": false,
-   "everyMinutes": 120,
-   "stops": ["5.2", "sea:sable-7"]
-  },
-  {
-   "id": "A1",
-   "kind": "avion",
-   "name": "ligne des notes : Calder ⇒ Steelwater ⇒ Eastbank ⇒ Maple Hollow ⇒ Ashgrove ⇒ Redmesa",
-   "loop": true,
-   "everyMinutes": 60,
-   "stops": ["4.16", "5.5", "6.7", "2.7", "1N.6", "1S.5"]
-  },
-  {
-   "id": "A2",
-   "kind": "avion-brousse",
-   "name": "avion de brousse",
-   "loop": true,
-   "everyMinutes": 45,
-   "stops": ["14.5", "9.6", "13.2", "6.7"]
-  },
-  {
-   "id": "H1",
-   "kind": "helicoptere",
-   "name": "navette des plateformes",
-   "loop": true,
-   "everyMinutes": 30,
-   "stops": ["5.3", "sea:sable-7", "sea:sable-9", "sea:sable-4"]
-  },
-  {
-   "id": "H2",
-   "kind": "helicoptere",
-   "name": "hélicoptère d’ARGOS",
-   "loop": true,
-   "everyMinutes": 40,
-   "stops": ["islet:ironhook", "4.1", "1N.3"]
-  },
-  {
-   "id": "K1",
-   "kind": "telepherique",
-   "name": "téléphérique du mont Hollow",
-   "loop": false,
-   "everyMinutes": 10,
-   "stops": ["2.6", "2.2"]
-  },
-  {
-   "id": "K2",
-   "kind": "telepherique",
-   "name": "téléphérique du mont Calder",
-   "loop": false,
-   "everyMinutes": 10,
-   "stops": ["4.15", "4.9"]
-  }
+  {"id": "M1", "kind": "metro", "name": "métro de Calder, ligne 1", "loop": true, "everyMinutes": 6, "stops": ["4.1", "4.3", "4.5", "4.7", "4.8", "4.2", "4.6"]},
+  {"id": "M2", "kind": "metro", "name": "métro, ligne des stades", "loop": false, "everyMinutes": 10, "stops": ["4.3", "4.8", "4.17", "6.6"]},
+  {"id": "T1", "kind": "train", "name": "train côtier Calder – Eastbank – Steelwater", "loop": false, "everyMinutes": 20, "stops": ["4.2", "4.17", "6.6", "6.1", "5.1", "5.3"]},
+  {"id": "T2", "kind": "train-fret", "name": "fret du port", "loop": true, "everyMinutes": 30, "stops": ["5.7", "5.2", "5.4", "5.8", "5.3", "5.1"]},
+  {"id": "T3", "kind": "train", "name": "train de Maple Hollow", "loop": false, "everyMinutes": 30, "stops": ["2.4", "2.5", "2.7"]},
+  {"id": "T4", "kind": "train-fret", "name": "train de la mine", "loop": false, "everyMinutes": 40, "stops": ["1S.4", "1S.3"]},
+  {"id": "B1", "kind": "bus", "name": "bus du centre de Calder", "loop": true, "everyMinutes": 8, "stops": ["4.1", "4.11", "4.13", "4.7", "4.5", "4.3"]},
+  {"id": "B2", "kind": "bus", "name": "bus des collines et du circuit", "loop": false, "everyMinutes": 20, "stops": ["4.1", "4.15", "4.9", "4.14"]},
+  {"id": "B3", "kind": "bus", "name": "navette d’Eastbank", "loop": true, "everyMinutes": 10, "stops": ["6.4", "6.6", "6.1", "6.3", "6.5", "6.2"]},
+  {"id": "B4", "kind": "bus", "name": "bus de Maple Hollow", "loop": true, "everyMinutes": 15, "stops": ["2.4", "2.3", "2.5", "2.6", "2.7"]},
+  {"id": "B5", "kind": "bus", "name": "car de Solana", "loop": false, "everyMinutes": 30, "stops": ["11.1", "11.5", "11.2", "11.3", "11.4"]},
+  {"id": "B6", "kind": "bus", "name": "car de la Route 9", "loop": false, "everyMinutes": 45, "stops": ["1S.3", "1S.2", "1S.4"]},
+  {"id": "C1", "kind": "camion", "name": "camions de Steelwater", "loop": true, "everyMinutes": 12, "stops": ["5.1", "5.7", "5.2", "5.4", "5.8", "5.3"]},
+  {"id": "C2", "kind": "camion", "name": "camions de la raffinerie de Saltmarsh", "loop": false, "everyMinutes": 40, "stops": ["12.3", "12.2"]},
+  {"id": "P1", "kind": "pickup", "name": "pick-up des braconniers", "loop": false, "everyMinutes": 25, "stops": ["9.4", "9.6", "9.7"]},
+  {"id": "P2", "kind": "pickup", "name": "4×4 de safari", "loop": true, "everyMinutes": 20, "stops": ["14.3", "14.4", "14.1", "14.2", "14.5"]},
+  {"id": "P3", "kind": "pickup", "name": "patrouille de la quarantaine", "loop": true, "everyMinutes": 15, "stops": ["1N.2", "1N.1", "1N.6", "1N.4"]},
+  {"id": "P4", "kind": "motoneige", "name": "motoneiges de la station", "loop": false, "everyMinutes": 30, "stops": ["13.1", "13.2", "13.3"]},
+  {"id": "F1", "kind": "ferry", "name": "ferry du nord", "loop": false, "everyMinutes": 40, "stops": ["2.4", "13.1"]},
+  {"id": "F2", "kind": "ferry", "name": "ferry de Highland", "loop": false, "everyMinutes": 40, "stops": ["4.2", "7.4", "13.1"]},
+  {"id": "F3", "kind": "ferry", "name": "ferry d’Ember", "loop": false, "everyMinutes": 30, "stops": ["12.2", "3.3"]},
+  {"id": "F4", "kind": "ferry", "name": "ferry de Solana", "loop": false, "everyMinutes": 30, "stops": ["11.1", "4.12"]},
+  {"id": "S1", "kind": "bateau", "name": "bateau privé de Halcyon", "loop": false, "everyMinutes": 60, "stops": ["8.4", "9.7"]},
+  {"id": "S2", "kind": "bateau", "name": "vedette des trafiquants", "loop": false, "everyMinutes": 45, "stops": ["10.4", "9.7", "5.6"]},
+  {"id": "S3", "kind": "bateau", "name": "bateaux de pêche de Northwick", "loop": true, "everyMinutes": 50, "stops": ["13.1", "7.4"]},
+  {"id": "S4", "kind": "barge", "name": "hydroglisseur des bayous", "loop": true, "everyMinutes": 20, "stops": ["12.2", "12.1", "12.4"]},
+  {"id": "S5", "kind": "cargo", "name": "porte-conteneurs du large", "loop": false, "everyMinutes": 120, "stops": ["5.2", "sea:sable-7"]},
+  {"id": "A1", "kind": "avion", "name": "ligne des notes : Calder ⇒ Steelwater ⇒ Eastbank ⇒ Maple Hollow ⇒ Ashgrove ⇒ Redmesa", "loop": true, "everyMinutes": 60, "stops": ["4.16", "5.5", "6.7", "2.7", "1N.6", "1S.5"]},
+  {"id": "A2", "kind": "avion-brousse", "name": "avion de brousse", "loop": true, "everyMinutes": 45, "stops": ["14.5", "9.6", "13.2", "6.7"]},
+  {"id": "H1", "kind": "helicoptere", "name": "navette des plateformes", "loop": true, "everyMinutes": 30, "stops": ["5.3", "sea:sable-7", "sea:sable-9", "sea:sable-4"]},
+  {"id": "H2", "kind": "helicoptere", "name": "hélicoptère d’ARGOS", "loop": true, "everyMinutes": 40, "stops": ["islet:ironhook", "4.1", "1N.3"]},
+  {"id": "K1", "kind": "telepherique", "name": "téléphérique du mont Hollow", "loop": false, "everyMinutes": 10, "stops": ["2.6", "2.2"]},
+  {"id": "K2", "kind": "telepherique", "name": "téléphérique du mont Calder", "loop": false, "everyMinutes": 10, "stops": ["4.15", "4.9"]}
  ],
  "species": {
-  "ours-polaire": {"label": "ours polaire", "class": "apex", "honor": 30, "health": 220, "damage": 28, "speed": 6, "temper": "hunter", "group": [ 1, 1 ], "active": "jour et nuit"},
-  "loup-arctique": {"label": "loup arctique", "class": "prédateur", "honor": 12, "health": 70, "damage": 12, "speed": 7, "temper": "pack", "group": [ 3, 5 ], "active": "nuit"},
-  "morse": {"label": "morse", "class": "gros gibier", "honor": 10, "health": 180, "damage": 18, "speed": 2, "temper": "charge-when-hurt", "group": [ 3, 8 ], "active": "jour"},
-  "phoque": {"label": "phoque", "class": "petit gibier", "honor": 0, "health": 40, "damage": 0, "speed": 3, "temper": "flee", "group": [ 2, 6 ], "active": "jour"},
-  "ours-brun": {"label": "ours brun", "class": "apex", "honor": 25, "health": 200, "damage": 24, "speed": 6.5, "temper": "hunter", "group": [ 1, 1 ], "active": "aube et crépuscule"},
-  "loup": {"label": "loup", "class": "prédateur", "honor": 12, "health": 65, "damage": 11, "speed": 7.2, "temper": "pack", "group": [ 3, 6 ], "active": "nuit"},
-  "cerf": {"label": "cerf", "class": "gros gibier", "honor": 5, "health": 70, "damage": 6, "speed": 8, "temper": "flee", "group": [ 2, 5 ], "active": "aube et crépuscule"},
-  "puma": {"label": "puma", "class": "prédateur", "honor": 18, "health": 95, "damage": 15, "speed": 7.5, "temper": "ambush", "group": [ 1, 1 ], "active": "nuit"},
-  "aigle": {"label": "aigle", "class": "oiseau", "honor": 0, "health": 20, "damage": 0, "speed": 12, "temper": "flee", "group": [ 1, 2 ], "active": "jour"},
-  "cerf-des-landes": {"label": "cerf des landes", "class": "gros gibier", "honor": 6, "health": 80, "damage": 8, "speed": 8, "temper": "flee", "group": [ 3, 8 ], "active": "jour"},
-  "mouton": {"label": "mouton", "class": "bétail", "honor": 0, "health": 35, "damage": 0, "speed": 4, "temper": "flee", "group": [ 5, 12 ], "active": "jour"},
-  "oiseau-de-mer": {"label": "oiseaux de mer", "class": "oiseau", "honor": 0, "health": 10, "damage": 0, "speed": 10, "temper": "flee", "group": [ 6, 20 ], "active": "jour"},
-  "chien-errant": {"label": "meute de chiens errants", "class": "prédateur", "honor": 6, "health": 45, "damage": 8, "speed": 6.5, "temper": "pack", "group": [ 3, 6 ], "active": "nuit"},
-  "corbeau": {"label": "corbeaux", "class": "oiseau", "honor": 0, "health": 8, "damage": 0, "speed": 9, "temper": "flee", "group": [ 4, 12 ], "active": "jour", "note": "s’envolent et trahissent une présence"},
-  "mutant": {"label": "bête de la quarantaine", "class": "apex", "honor": 35, "health": 240, "damage": 26, "speed": 6.8, "temper": "hunter", "group": [ 1, 2 ], "active": "nuit", "note": "animal altéré par l’incident ; proposé"},
-  "coyote": {"label": "coyote", "class": "prédateur", "honor": 6, "health": 45, "damage": 8, "speed": 7.5, "temper": "pack", "group": [ 2, 4 ], "active": "nuit"},
-  "serpent-a-sonnette": {"label": "serpent à sonnette", "class": "venimeux", "honor": 4, "health": 15, "damage": 14, "speed": 2, "temper": "ambush", "group": [ 1, 1 ], "active": "jour", "note": "venin : dégâts dans la durée"},
-  "vautour": {"label": "vautours", "class": "oiseau", "honor": 0, "health": 15, "damage": 0, "speed": 9, "temper": "flee", "group": [ 3, 7 ], "active": "jour", "note": "tournent au-dessus des cadavres : ils signalent une chasse"},
-  "mouflon": {"label": "mouflon", "class": "gros gibier", "honor": 6, "health": 70, "damage": 9, "speed": 7.5, "temper": "charge-when-hurt", "group": [ 2, 6 ], "active": "jour"},
-  "sanglier": {"label": "sanglier", "class": "gros gibier", "honor": 5, "health": 70, "damage": 10, "speed": 4.6, "temper": "charge-when-hurt", "group": [ 1, 4 ], "active": "aube et crépuscule"},
-  "jaguar": {"label": "jaguar", "class": "apex", "honor": 20, "health": 110, "damage": 16, "speed": 6.2, "temper": "hunter", "group": [ 1, 1 ], "active": "nuit"},
-  "crocodile": {"label": "crocodile", "class": "prédateur", "honor": 10, "health": 140, "damage": 22, "speed": 2.4, "temper": "ambush", "group": [ 1, 3 ], "active": "jour et nuit"},
-  "singe": {"label": "singes hurleurs", "class": "petit gibier", "honor": 0, "health": 20, "damage": 0, "speed": 6, "temper": "flee", "group": [ 4, 10 ], "active": "jour", "note": "donnent l’alerte par leurs cris"},
-  "perroquet": {"label": "perroquets", "class": "oiseau", "honor": 0, "health": 8, "damage": 0, "speed": 10, "temper": "flee", "group": [ 4, 12 ], "active": "jour"},
-  "anaconda": {"label": "anaconda", "class": "prédateur", "honor": 15, "health": 120, "damage": 18, "speed": 2.2, "temper": "ambush", "group": [ 1, 1 ], "active": "nuit"},
-  "alligator": {"label": "alligator", "class": "apex", "honor": 18, "health": 160, "damage": 24, "speed": 2.6, "temper": "ambush", "group": [ 1, 3 ], "active": "jour et nuit"},
-  "heron": {"label": "hérons et aigrettes", "class": "oiseau", "honor": 0, "health": 10, "damage": 0, "speed": 9, "temper": "flee", "group": [ 2, 8 ], "active": "jour"},
-  "lion": {"label": "lion", "class": "apex", "honor": 28, "health": 170, "damage": 22, "speed": 7.5, "temper": "pack", "group": [ 2, 5 ], "active": "nuit"},
-  "hyene": {"label": "hyène", "class": "prédateur", "honor": 10, "health": 75, "damage": 13, "speed": 7, "temper": "pack", "group": [ 3, 6 ], "active": "nuit"},
-  "buffle": {"label": "buffle", "class": "gros gibier", "honor": 14, "health": 210, "damage": 22, "speed": 6.5, "temper": "charge-when-hurt", "group": [ 6, 14 ], "active": "jour"},
-  "antilope": {"label": "antilope", "class": "gros gibier", "honor": 4, "health": 55, "damage": 0, "speed": 9.5, "temper": "flee", "group": [ 5, 15 ], "active": "jour"},
-  "rhinoceros": {"label": "rhinocéros", "class": "apex", "honor": 30, "health": 320, "damage": 30, "speed": 6, "temper": "charge-when-hurt", "group": [ 1, 2 ], "active": "jour"},
-  "requin": {"label": "requin de récif", "class": "apex", "honor": 22, "health": 150, "damage": 24, "speed": 6, "temper": "hunter", "group": [ 1, 2 ], "active": "jour et nuit", "note": "dans l’eau seulement"},
-  "tortue": {"label": "tortue marine", "class": "petit gibier", "honor": 0, "health": 60, "damage": 0, "speed": 2, "temper": "flee", "group": [ 1, 3 ], "active": "nuit", "note": "espèce protégée : la tuer n’apporte rien"},
-  "chevre": {"label": "chèvres", "class": "bétail", "honor": 0, "health": 30, "damage": 0, "speed": 5, "temper": "flee", "group": [ 4, 10 ], "active": "jour"},
-  "vipere": {"label": "vipère", "class": "venimeux", "honor": 3, "health": 12, "damage": 10, "speed": 2, "temper": "ambush", "group": [ 1, 1 ], "active": "jour"},
-  "rat": {"label": "rats", "class": "nuisible", "honor": 0, "health": 5, "damage": 0, "speed": 5, "temper": "flee", "group": [ 3, 10 ], "active": "nuit"},
-  "pigeon": {"label": "pigeons", "class": "oiseau", "honor": 0, "health": 5, "damage": 0, "speed": 9, "temper": "flee", "group": [ 5, 20 ], "active": "jour", "note": "s’envolent quand on les approche : attention aux toits"},
-  "chien-de-garde": {"label": "chien de garde", "class": "dressé", "honor": 0, "health": 50, "damage": 9, "speed": 6.5, "temper": "tracker", "group": [ 1, 2 ], "active": "nuit"},
-  "mouette": {"label": "mouettes", "class": "oiseau", "honor": 0, "health": 6, "damage": 0, "speed": 10, "temper": "flee", "group": [ 5, 20 ], "active": "jour"},
-  "fauve-du-zoo": {"label": "fauve échappé du zoo", "class": "apex", "honor": 25, "health": 160, "damage": 22, "speed": 7.5, "temper": "hunter", "group": [ 1, 1 ], "active": "nuit", "note": "seulement si un enclos a été ouvert"},
-  "salamandre": {"label": "lézard des laves", "class": "petit gibier", "honor": 2, "health": 25, "damage": 4, "speed": 5, "temper": "flee", "group": [ 1, 4 ], "active": "jour"},
-  "chevre-sauvage": {"label": "chèvre sauvage", "class": "gros gibier", "honor": 4, "health": 45, "damage": 6, "speed": 7.5, "temper": "flee", "group": [ 3, 7 ], "active": "jour"},
-  "guepard": {"label": "guépard", "class": "prédateur", "honor": 16, "health": 80, "damage": 14, "speed": 11, "temper": "hunter", "group": [ 1, 2 ], "active": "jour", "note": "le plus rapide de l’archipel ; canon du mode, section 9.2"},
-  "python": {"label": "python", "class": "prédateur", "honor": 12, "health": 100, "damage": 16, "speed": 2, "temper": "ambush", "group": [ 1, 1 ], "active": "nuit", "note": "canon du mode, section 9.2"},
-  "panthere": {"label": "panthère des marais", "class": "prédateur", "honor": 18, "health": 100, "damage": 16, "speed": 7, "temper": "ambush", "group": [ 1, 1 ], "active": "nuit", "note": "canon du mode, section 9.2"},
-  "elan": {"label": "élan", "class": "gros gibier", "honor": 8, "health": 160, "damage": 16, "speed": 7, "temper": "charge-when-hurt", "group": [ 1, 3 ], "active": "aube et crépuscule", "note": "canon du mode, section 9.2"},
-  "crocodile-marin": {"label": "crocodile marin", "class": "apex", "honor": 24, "health": 200, "damage": 28, "speed": 2.8, "temper": "ambush", "group": [ 1, 2 ], "active": "jour et nuit", "note": "apex de The Shallows ; canon du mode, section 9.2"},
-  "raie": {"label": "raie", "class": "petit gibier", "honor": 2, "health": 30, "damage": 8, "speed": 4, "temper": "flee", "group": [ 1, 4 ], "active": "jour", "note": "dans l’eau peu profonde ; son dard blesse si on marche dessus"},
-  "barracuda": {"label": "barracudas", "class": "prédateur", "honor": 6, "health": 35, "damage": 10, "speed": 8, "temper": "pack", "group": [ 4, 9 ], "active": "jour", "note": "dans l’eau seulement ; autour de l’avion échoué"},
-  "harpie": {"label": "harpie féroce", "class": "oiseau", "honor": 4, "health": 25, "damage": 6, "speed": 12, "temper": "flee", "group": [ 1, 1 ], "active": "jour", "note": "rapace de la canopée de Verdant"},
-  "cheval-sauvage": {"label": "chevaux sauvages", "class": "gros gibier", "honor": 0, "health": 120, "damage": 8, "speed": 10, "temper": "flee", "group": [ 4, 9 ], "active": "jour", "note": "dans les canyons de Redmesa ; leur fuite soulève la poussière et se voit de loin"},
-  "renard": {"label": "renard", "class": "petit gibier", "honor": 1, "health": 20, "damage": 0, "speed": 7, "temper": "flee", "group": [ 1, 2 ], "active": "nuit", "note": "faune revenue sur le plateau de Grayhaven"}
+  "ours-polaire": {"label": "ours polaire", "class": "apex", "honor": 30, "health": 220, "damage": 28, "speed": 6, "temper": "hunter", "group": [1, 1], "active": "jour et nuit"},
+  "loup-arctique": {"label": "loup arctique", "class": "prédateur", "honor": 12, "health": 70, "damage": 12, "speed": 7, "temper": "pack", "group": [3, 5], "active": "nuit"},
+  "morse": {"label": "morse", "class": "gros gibier", "honor": 10, "health": 180, "damage": 18, "speed": 2, "temper": "charge-when-hurt", "group": [3, 8], "active": "jour"},
+  "phoque": {"label": "phoque", "class": "petit gibier", "honor": 0, "health": 40, "damage": 0, "speed": 3, "temper": "flee", "group": [2, 6], "active": "jour"},
+  "ours-brun": {"label": "ours brun", "class": "apex", "honor": 25, "health": 200, "damage": 24, "speed": 6.5, "temper": "hunter", "group": [1, 1], "active": "aube et crépuscule"},
+  "loup": {"label": "loup", "class": "prédateur", "honor": 12, "health": 65, "damage": 11, "speed": 7.2, "temper": "pack", "group": [3, 6], "active": "nuit"},
+  "cerf": {"label": "cerf", "class": "gros gibier", "honor": 5, "health": 70, "damage": 6, "speed": 8, "temper": "flee", "group": [2, 5], "active": "aube et crépuscule"},
+  "puma": {"label": "puma", "class": "prédateur", "honor": 18, "health": 95, "damage": 15, "speed": 7.5, "temper": "ambush", "group": [1, 1], "active": "nuit"},
+  "aigle": {"label": "aigle", "class": "oiseau", "honor": 0, "health": 20, "damage": 0, "speed": 12, "temper": "flee", "group": [1, 2], "active": "jour"},
+  "cerf-des-landes": {"label": "cerf des landes", "class": "gros gibier", "honor": 6, "health": 80, "damage": 8, "speed": 8, "temper": "flee", "group": [3, 8], "active": "jour"},
+  "mouton": {"label": "mouton", "class": "bétail", "honor": 0, "health": 35, "damage": 0, "speed": 4, "temper": "flee", "group": [5, 12], "active": "jour"},
+  "oiseau-de-mer": {"label": "oiseaux de mer", "class": "oiseau", "honor": 0, "health": 10, "damage": 0, "speed": 10, "temper": "flee", "group": [6, 20], "active": "jour"},
+  "chien-errant": {"label": "meute de chiens errants", "class": "prédateur", "honor": 6, "health": 45, "damage": 8, "speed": 6.5, "temper": "pack", "group": [3, 6], "active": "nuit"},
+  "corbeau": {"label": "corbeaux", "class": "oiseau", "honor": 0, "health": 8, "damage": 0, "speed": 9, "temper": "flee", "group": [4, 12], "active": "jour", "note": "s’envolent et trahissent une présence"},
+  "mutant": {"label": "bête de la quarantaine", "class": "apex", "honor": 35, "health": 240, "damage": 26, "speed": 6.8, "temper": "hunter", "group": [1, 2], "active": "nuit", "note": "animal altéré par l’incident ; proposé"},
+  "coyote": {"label": "coyote", "class": "prédateur", "honor": 6, "health": 45, "damage": 8, "speed": 7.5, "temper": "pack", "group": [2, 4], "active": "nuit"},
+  "serpent-a-sonnette": {"label": "serpent à sonnette", "class": "venimeux", "honor": 4, "health": 15, "damage": 14, "speed": 2, "temper": "ambush", "group": [1, 1], "active": "jour", "note": "venin : dégâts dans la durée"},
+  "vautour": {"label": "vautours", "class": "oiseau", "honor": 0, "health": 15, "damage": 0, "speed": 9, "temper": "flee", "group": [3, 7], "active": "jour", "note": "tournent au-dessus des cadavres : ils signalent une chasse"},
+  "mouflon": {"label": "mouflon", "class": "gros gibier", "honor": 6, "health": 70, "damage": 9, "speed": 7.5, "temper": "charge-when-hurt", "group": [2, 6], "active": "jour"},
+  "sanglier": {"label": "sanglier", "class": "gros gibier", "honor": 5, "health": 70, "damage": 10, "speed": 4.6, "temper": "charge-when-hurt", "group": [1, 4], "active": "aube et crépuscule"},
+  "jaguar": {"label": "jaguar", "class": "apex", "honor": 20, "health": 110, "damage": 16, "speed": 6.2, "temper": "hunter", "group": [1, 1], "active": "nuit"},
+  "crocodile": {"label": "crocodile", "class": "prédateur", "honor": 10, "health": 140, "damage": 22, "speed": 2.4, "temper": "ambush", "group": [1, 3], "active": "jour et nuit"},
+  "singe": {"label": "singes hurleurs", "class": "petit gibier", "honor": 0, "health": 20, "damage": 0, "speed": 6, "temper": "flee", "group": [4, 10], "active": "jour", "note": "donnent l’alerte par leurs cris"},
+  "perroquet": {"label": "perroquets", "class": "oiseau", "honor": 0, "health": 8, "damage": 0, "speed": 10, "temper": "flee", "group": [4, 12], "active": "jour"},
+  "anaconda": {"label": "anaconda", "class": "prédateur", "honor": 15, "health": 120, "damage": 18, "speed": 2.2, "temper": "ambush", "group": [1, 1], "active": "nuit"},
+  "alligator": {"label": "alligator", "class": "apex", "honor": 18, "health": 160, "damage": 24, "speed": 2.6, "temper": "ambush", "group": [1, 3], "active": "jour et nuit"},
+  "heron": {"label": "hérons et aigrettes", "class": "oiseau", "honor": 0, "health": 10, "damage": 0, "speed": 9, "temper": "flee", "group": [2, 8], "active": "jour"},
+  "lion": {"label": "lion", "class": "apex", "honor": 28, "health": 170, "damage": 22, "speed": 7.5, "temper": "pack", "group": [2, 5], "active": "nuit"},
+  "hyene": {"label": "hyène", "class": "prédateur", "honor": 10, "health": 75, "damage": 13, "speed": 7, "temper": "pack", "group": [3, 6], "active": "nuit"},
+  "buffle": {"label": "buffle", "class": "gros gibier", "honor": 14, "health": 210, "damage": 22, "speed": 6.5, "temper": "charge-when-hurt", "group": [6, 14], "active": "jour"},
+  "antilope": {"label": "antilope", "class": "gros gibier", "honor": 4, "health": 55, "damage": 0, "speed": 9.5, "temper": "flee", "group": [5, 15], "active": "jour"},
+  "rhinoceros": {"label": "rhinocéros", "class": "apex", "honor": 30, "health": 320, "damage": 30, "speed": 6, "temper": "charge-when-hurt", "group": [1, 2], "active": "jour"},
+  "requin": {"label": "requin de récif", "class": "apex", "honor": 22, "health": 150, "damage": 24, "speed": 6, "temper": "hunter", "group": [1, 2], "active": "jour et nuit", "note": "dans l’eau seulement"},
+  "tortue": {"label": "tortue marine", "class": "petit gibier", "honor": 0, "health": 60, "damage": 0, "speed": 2, "temper": "flee", "group": [1, 3], "active": "nuit", "note": "espèce protégée : la tuer n’apporte rien"},
+  "chevre": {"label": "chèvres", "class": "bétail", "honor": 0, "health": 30, "damage": 0, "speed": 5, "temper": "flee", "group": [4, 10], "active": "jour"},
+  "vipere": {"label": "vipère", "class": "venimeux", "honor": 3, "health": 12, "damage": 10, "speed": 2, "temper": "ambush", "group": [1, 1], "active": "jour"},
+  "rat": {"label": "rats", "class": "nuisible", "honor": 0, "health": 5, "damage": 0, "speed": 5, "temper": "flee", "group": [3, 10], "active": "nuit"},
+  "pigeon": {"label": "pigeons", "class": "oiseau", "honor": 0, "health": 5, "damage": 0, "speed": 9, "temper": "flee", "group": [5, 20], "active": "jour", "note": "s’envolent quand on les approche : attention aux toits"},
+  "chien-de-garde": {"label": "chien de garde", "class": "dressé", "honor": 0, "health": 50, "damage": 9, "speed": 6.5, "temper": "tracker", "group": [1, 2], "active": "nuit"},
+  "mouette": {"label": "mouettes", "class": "oiseau", "honor": 0, "health": 6, "damage": 0, "speed": 10, "temper": "flee", "group": [5, 20], "active": "jour"},
+  "fauve-du-zoo": {"label": "fauve échappé du zoo", "class": "apex", "honor": 25, "health": 160, "damage": 22, "speed": 7.5, "temper": "hunter", "group": [1, 1], "active": "nuit", "note": "seulement si un enclos a été ouvert"},
+  "salamandre": {"label": "lézard des laves", "class": "petit gibier", "honor": 2, "health": 25, "damage": 4, "speed": 5, "temper": "flee", "group": [1, 4], "active": "jour"},
+  "chevre-sauvage": {"label": "chèvre sauvage", "class": "gros gibier", "honor": 4, "health": 45, "damage": 6, "speed": 7.5, "temper": "flee", "group": [3, 7], "active": "jour"},
+  "guepard": {"label": "guépard", "class": "prédateur", "honor": 16, "health": 80, "damage": 14, "speed": 11, "temper": "hunter", "group": [1, 2], "active": "jour", "note": "le plus rapide de l’archipel ; canon du mode, section 9.2"},
+  "python": {"label": "python", "class": "prédateur", "honor": 12, "health": 100, "damage": 16, "speed": 2, "temper": "ambush", "group": [1, 1], "active": "nuit", "note": "canon du mode, section 9.2"},
+  "panthere": {"label": "panthère des marais", "class": "prédateur", "honor": 18, "health": 100, "damage": 16, "speed": 7, "temper": "ambush", "group": [1, 1], "active": "nuit", "note": "canon du mode, section 9.2"},
+  "elan": {"label": "élan", "class": "gros gibier", "honor": 8, "health": 160, "damage": 16, "speed": 7, "temper": "charge-when-hurt", "group": [1, 3], "active": "aube et crépuscule", "note": "canon du mode, section 9.2"},
+  "crocodile-marin": {"label": "crocodile marin", "class": "apex", "honor": 24, "health": 200, "damage": 28, "speed": 2.8, "temper": "ambush", "group": [1, 2], "active": "jour et nuit", "note": "apex de The Shallows ; canon du mode, section 9.2"},
+  "raie": {"label": "raie", "class": "petit gibier", "honor": 2, "health": 30, "damage": 8, "speed": 4, "temper": "flee", "group": [1, 4], "active": "jour", "note": "dans l’eau peu profonde ; son dard blesse si on marche dessus"},
+  "barracuda": {"label": "barracudas", "class": "prédateur", "honor": 6, "health": 35, "damage": 10, "speed": 8, "temper": "pack", "group": [4, 9], "active": "jour", "note": "dans l’eau seulement ; autour de l’avion échoué"},
+  "harpie": {"label": "harpie féroce", "class": "oiseau", "honor": 4, "health": 25, "damage": 6, "speed": 12, "temper": "flee", "group": [1, 1], "active": "jour", "note": "rapace de la canopée de Verdant"},
+  "cheval-sauvage": {
+   "label": "chevaux sauvages",
+   "class": "gros gibier",
+   "honor": 0,
+   "health": 120,
+   "damage": 8,
+   "speed": 10,
+   "temper": "flee",
+   "group": [4, 9],
+   "active": "jour",
+   "note": "dans les canyons de Redmesa ; leur fuite soulève la poussière et se voit de loin"
+  },
+  "renard": {"label": "renard", "class": "petit gibier", "honor": 1, "health": 20, "damage": 0, "speed": 7, "temper": "flee", "group": [1, 2], "active": "nuit", "note": "faune revenue sur le plateau de Grayhaven"}
  },
  "flora": {
-  "pine": {"label": "pin et sapin", "tile": "pine", "height": [ 9, 24 ], "cover": "tronc"},
-  "tree": {"label": "feuillu (chêne, érable, hêtre)", "tile": "tree", "height": [ 7, 18 ], "cover": "tronc et canopée"},
-  "palm": {"label": "palmier et cocotier", "tile": "palm", "height": [ 6, 14 ], "cover": "tronc"},
-  "jungle-giant": {"label": "géant de la canopée (fromager)", "tile": "tree", "height": [ 28, 45 ], "cover": "canopée praticable"},
-  "mangrove": {"label": "palétuvier", "tile": "tree", "height": [ 4, 8 ], "cover": "racines dans l’eau"},
-  "cypress": {"label": "cyprès chauve et mousse espagnole", "tile": "tree", "height": [ 10, 22 ], "cover": "tronc dans l’eau"},
-  "olive": {"label": "olivier, chêne vert, cyprès de Provence", "tile": "tree", "height": [ 4, 12 ], "cover": "tronc"},
-  "acacia": {"label": "acacia parasol et baobab", "tile": "tree", "height": [ 6, 16 ], "cover": "ombre large"},
-  "dead-tree": {"label": "arbre brûlé", "tile": "deadtree", "height": [ 5, 14 ], "cover": "tronc nu"},
-  "cactus": {"label": "cactus saguaro et yucca", "tile": "cactus", "height": [ 2, 7 ], "cover": "faible ; blesse au contact"},
-  "bush": {"label": "buisson, fougère, bruyère", "tile": "bush", "height": [ 1, 1.6 ], "cover": "cache un corps accroupi"},
-  "tall-grass": {"label": "hautes herbes", "tile": "bush", "height": [ 1.2, 1.8 ], "cover": "cache un corps debout immobile"},
-  "reed": {"label": "roseaux", "tile": "reed", "height": [ 1.5, 2.5 ], "cover": "cache un corps dans l’eau"},
-  "crop": {"label": "cultures (maïs, blé, vigne)", "tile": "crop", "height": [ 1, 2.4 ], "cover": "cache un corps debout ; rangs droits"},
-  "lichen": {"label": "lichen et mousse de toundra", "tile": "snow", "height": [ 0, 0 ], "cover": "aucune"},
-  "kelp": {"label": "corail et herbier", "tile": "ford", "height": [ 0, 0 ], "cover": "aucune ; eau peu profonde"}
+  "pine": {"label": "pin et sapin", "tile": "pine", "height": [9, 24], "cover": "tronc"},
+  "tree": {"label": "feuillu (chêne, érable, hêtre)", "tile": "tree", "height": [7, 18], "cover": "tronc et canopée"},
+  "palm": {"label": "palmier et cocotier", "tile": "palm", "height": [6, 14], "cover": "tronc"},
+  "jungle-giant": {"label": "géant de la canopée (fromager)", "tile": "tree", "height": [28, 45], "cover": "canopée praticable"},
+  "mangrove": {"label": "palétuvier", "tile": "tree", "height": [4, 8], "cover": "racines dans l’eau"},
+  "cypress": {"label": "cyprès chauve et mousse espagnole", "tile": "tree", "height": [10, 22], "cover": "tronc dans l’eau"},
+  "olive": {"label": "olivier, chêne vert, cyprès de Provence", "tile": "tree", "height": [4, 12], "cover": "tronc"},
+  "acacia": {"label": "acacia parasol et baobab", "tile": "tree", "height": [6, 16], "cover": "ombre large"},
+  "dead-tree": {"label": "arbre brûlé", "tile": "deadtree", "height": [5, 14], "cover": "tronc nu"},
+  "cactus": {"label": "cactus saguaro et yucca", "tile": "cactus", "height": [2, 7], "cover": "faible ; blesse au contact"},
+  "bush": {"label": "buisson, fougère, bruyère", "tile": "bush", "height": [1, 1.6], "cover": "cache un corps accroupi"},
+  "tall-grass": {"label": "hautes herbes", "tile": "bush", "height": [1.2, 1.8], "cover": "cache un corps debout immobile"},
+  "reed": {"label": "roseaux", "tile": "reed", "height": [1.5, 2.5], "cover": "cache un corps dans l’eau"},
+  "crop": {"label": "cultures (maïs, blé, vigne)", "tile": "crop", "height": [1, 2.4], "cover": "cache un corps debout ; rangs droits"},
+  "lichen": {"label": "lichen et mousse de toundra", "tile": "snow", "height": [0, 0], "cover": "aucune"},
+  "kelp": {"label": "corail et herbier", "tile": "ford", "height": [0, 0], "cover": "aucune ; eau peu profonde"}
  },
  "islands": {
   "frost-isle": {
@@ -762,26 +389,525 @@
    "barracuda": "requin",
    "cheval-sauvage": "cerf"
   },
-  "tints": {
-   "ours-polaire": "#f2f2ee",
-   "loup-arctique": "#e6e6e2",
-   "mutant": "#5a3a4a",
-   "morse": "#8a6a55",
-   "rhinoceros": "#8d8d88",
-   "mouton": "#e9e4d6"
+  "tints": {"ours-polaire": "#f2f2ee", "loup-arctique": "#e6e6e2", "mutant": "#5a3a4a", "morse": "#8a6a55", "rhinoceros": "#8d8d88", "mouton": "#e9e4d6"}
+ },
+ "hunter": {"health": 240, "regenPerSecond": 2, "regenDelay": 8, "strikeDamage": 45, "strikeRange": 2.6, "plasmaDamage": 55, "plasmaRange": 34, "plasmaNoise": 40, "plasmaSeconds": 0.6, "respawnSeconds": 3},
+ "coherence": ["pas de métro en service hors de Calder, de ses Jumelles et du terminus d’Eastbank ; le métro noyé d’Ashgrove est une ruine sans rame", "pas de voie ferrée sur les îles sans ville ni industrie (Frost Isle, Highland Isle, Tallgrass, Verdant, Halcyon Cay, The Shallows, Saltmarsh, Ember)", "pas de voie rapide hors de Calder, d’Eastbank et de Steelwater", "avions de ligne seulement entre de vraies pistes ; avions de brousse sur les pistes en terre", "pas de palmier au nord, pas de pin dans la jungle, pas de cactus hors de Redmesa", "un apex par île sauvage, celui du canon : ours polaire, ours brun, puma, jaguar, lion, alligator, crocodile marin ; aucun grand prédateur en liberté dans les villes", "neige seulement au-dessus de la limite des neiges, sauf sur Frost Isle", "les transports de mer et d’air s’arrêtent pendant une tempête tropicale", "pas de police sur les îles sans ville : personne ne répond à une alerte sur Frost Isle, Highland Isle, Ember, Tallgrass, Saltmarsh, Verdant, Halcyon Cay ou The Shallows, sauf ceux qui sont déjà sur place"],
+ "people": {
+  "source": "MODE_THE_ISLES_20261121.md, sections 5 (code d’honneur), 9 et 11 ; ISLES_ARCHIPEL_ZONES_20261128.md, colonnes « Qui y est »",
+  "code": {"faultHonor": -100, "faultAlert": 2, "note": "tuer une personne non armée est une faute grave : honneur − 100 et alerte ; une personne qui se rend ou fuit sans arme reste interdite"},
+  "types": {
+   "citadin": {"label": "citadin", "armed": false, "health": 60, "speed": 3.4},
+   "touriste": {"label": "touriste", "armed": false, "health": 60, "speed": 3.4},
+   "employe": {"label": "employé de bureau", "armed": false, "health": 60, "speed": 3.4},
+   "ouvrier": {"label": "ouvrier", "armed": false, "health": 60, "speed": 3.4},
+   "docker": {"label": "docker", "armed": false, "health": 60, "speed": 3.4},
+   "pecheur": {"label": "pêcheur", "armed": false, "health": 60, "speed": 3.4},
+   "fermier": {"label": "fermier", "armed": false, "health": 60, "speed": 3.4},
+   "villageois": {"label": "villageois", "armed": false, "health": 60, "speed": 3.4},
+   "chercheur": {"label": "chercheur", "armed": false, "health": 60, "speed": 3.4},
+   "lyceen": {"label": "lycéen", "armed": false, "health": 60, "speed": 3.8},
+   "forain": {"label": "forain", "armed": false, "health": 60, "speed": 3.4},
+   "randonneur": {"label": "randonneur", "armed": false, "health": 60, "speed": 3.4},
+   "sans-abri": {"label": "sans-abri", "armed": false, "health": 60, "speed": 3},
+   "routier": {"label": "routier", "armed": false, "health": 60, "speed": 3.4},
+   "pilote": {"label": "pilote", "armed": false, "health": 60, "speed": 3.4},
+   "archeologue": {"label": "archéologue", "armed": false, "health": 60, "speed": 3.4, "model": "archeologue"},
+   "policier": {"label": "policier", "armed": true, "health": 100, "damage": 10, "range": 24, "fireSeconds": 1.0, "accuracy": 0.45, "speed": 3.6, "honor": 15, "calls": "police"},
+   "swat": {"label": "unité tactique", "armed": true, "health": 150, "damage": 14, "range": 30, "fireSeconds": 0.8, "accuracy": 0.5, "speed": 3.8, "honor": 30, "specialist": true, "thermal": true, "model": "unite-tactique"},
+   "vigile": {"label": "vigile", "armed": true, "health": 90, "damage": 8, "range": 18, "fireSeconds": 1.3, "accuracy": 0.35, "speed": 3.3, "honor": 10, "calls": "police"},
+   "garde-prive": {"label": "garde de sécurité privée", "armed": true, "health": 110, "damage": 11, "range": 24, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.5, "honor": 15},
+   "gangster-docks": {"label": "homme des Docks", "armed": true, "health": 90, "damage": 10, "range": 20, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.5, "honor": 15},
+   "gangster-hauteurs": {"label": "homme des Hauteurs", "armed": true, "health": 90, "damage": 10, "range": 20, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.6, "honor": 15},
+   "cartel": {"label": "homme du cartel", "armed": true, "health": 110, "damage": 12, "range": 24, "fireSeconds": 1.0, "accuracy": 0.45, "speed": 3.5, "honor": 20},
+   "militaire": {"label": "soldat", "armed": true, "health": 130, "damage": 13, "range": 30, "fireSeconds": 0.9, "accuracy": 0.5, "speed": 3.7, "honor": 20, "calls": "armee"},
+   "argos": {"label": "agent d’ARGOS", "armed": true, "health": 140, "damage": 14, "range": 30, "fireSeconds": 0.8, "accuracy": 0.5, "speed": 3.8, "honor": 30, "specialist": true, "thermal": true, "model": "unite-tactique"},
+   "braconnier": {"label": "braconnier", "armed": true, "health": 100, "damage": 11, "range": 24, "fireSeconds": 1.4, "accuracy": 0.45, "speed": 3.2, "honor": 15, "model": "braconnier"},
+   "garde-forestier": {"label": "garde forestier", "armed": true, "health": 110, "damage": 12, "range": 26, "fireSeconds": 1.3, "accuracy": 0.45, "speed": 3.6, "honor": 15, "model": "braconnier", "calls": "police"},
+   "chasseur": {"label": "chasseur de gros gibier", "armed": true, "health": 100, "damage": 14, "range": 34, "fireSeconds": 1.8, "accuracy": 0.55, "speed": 3.3, "honor": 20, "model": "braconnier"},
+   "contrebandier": {"label": "contrebandier", "armed": true, "health": 90, "damage": 10, "range": 20, "fireSeconds": 1.3, "accuracy": 0.4, "speed": 3.4, "honor": 15},
+   "charognard": {"label": "charognard de la quarantaine", "armed": true, "health": 80, "damage": 9, "range": 18, "fireSeconds": 1.4, "accuracy": 0.35, "speed": 3.4, "honor": 10},
+   "gardien-prison": {"label": "gardien de prison", "armed": true, "health": 110, "damage": 11, "range": 24, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.5, "honor": 15, "calls": "armee"},
+   "douanier": {"label": "douanier", "armed": true, "health": 100, "damage": 10, "range": 22, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.5, "honor": 15, "calls": "police"}
+  },
+  "perception": {"dayRange": 24, "nightRange": 12, "cloakedStill": 5, "cloakedMoving": 9, "coneDot": 0.3, "reportSeconds": 3, "hearPlasma": 40, "thermalCloaked": 14, "civilianPanicRange": 14},
+  "alert": {
+   "max": 3,
+   "decaySeconds": 25,
+   "searchRadius": [0, 80, 140, 200],
+   "responders": {
+    "police": {
+     "1": {"policier": 2},
+     "2": {"policier": 4},
+     "3": {"swat": 4}
+    },
+    "armee": {
+     "1": {"militaire": 3},
+     "2": {"militaire": 5},
+     "3": {"argos": 4}
+    },
+    "aucun": {
+     "1": {},
+     "2": {},
+     "3": {}
+    }
+   },
+   "note": "niveau 1 : on cherche ; niveau 2 : renforts ; niveau 3 : spécialistes à vue thermique. Les marques retombent quand le chasseur reste hors de vue."
+  },
+  "population": {"cellMeters": 64, "activeRadius": 150, "despawnRadius": 220, "maxActive": 36, "respawnMinutes": 20, "note": "les nombres des tables sont des proportions et un ordre de grandeur par cellule peuplée, pas l’effectif exact d’une zone"},
+  "stamps": {
+   "city": {
+    "day": {"citadin": 5, "employe": 3, "touriste": 1, "policier": 1},
+    "night": {"citadin": 2, "sans-abri": 1, "policier": 1},
+    "perCell": 0.6
+   },
+   "town": {
+    "day": {"citadin": 4, "villageois": 2, "policier": 1},
+    "night": {"citadin": 1, "policier": 1},
+    "perCell": 0.7
+   },
+   "village": {
+    "day": {"villageois": 4},
+    "night": {"villageois": 1},
+    "perCell": 0.6
+   },
+   "suburb": {
+    "day": {"citadin": 3, "garde-prive": 1},
+    "night": {"garde-prive": 2},
+    "perCell": 0.5
+   },
+   "industrial": {
+    "day": {"ouvrier": 4, "vigile": 1},
+    "night": {"vigile": 2},
+    "perCell": 0.5
+   },
+   "port": {
+    "day": {"docker": 4, "douanier": 1},
+    "night": {"vigile": 1, "douanier": 1},
+    "perCell": 0.6
+   },
+   "refinery": {
+    "day": {"ouvrier": 3, "garde-prive": 2},
+    "night": {"garde-prive": 3},
+    "perCell": 0.5
+   },
+   "mall": {
+    "day": {"citadin": 6, "vigile": 2},
+    "night": {"vigile": 2},
+    "perCell": 0.6
+   },
+   "parking": {
+    "day": {"citadin": 3, "vigile": 1},
+    "night": {"vigile": 1},
+    "perCell": 0.5
+   },
+   "fair": {
+    "day": {"touriste": 5, "forain": 2, "vigile": 1},
+    "night": {"vigile": 1},
+    "perCell": 0.8
+   },
+   "waterpark": {
+    "day": {"touriste": 5, "vigile": 1},
+    "night": {"vigile": 1},
+    "perCell": 0.7
+   },
+   "zoo": {
+    "day": {"touriste": 4, "employe": 1, "vigile": 1},
+    "night": {"vigile": 1},
+    "perCell": 0.6
+   },
+   "stadium": {
+    "day": {"citadin": 2, "vigile": 2},
+    "night": {"vigile": 1},
+    "perCell": 0.4
+   },
+   "racetrack": {
+    "day": {"touriste": 3, "vigile": 1},
+    "night": {"vigile": 1},
+    "perCell": 0.4
+   },
+   "airport": {
+    "day": {"touriste": 4, "pilote": 1, "policier": 2},
+    "night": {"policier": 2},
+    "perCell": 0.6
+   },
+   "airfield": {
+    "day": {"pilote": 2, "vigile": 1},
+    "night": {"vigile": 1},
+    "perCell": 0.4
+   },
+   "marina": {
+    "day": {"touriste": 3, "pecheur": 1, "garde-prive": 1},
+    "night": {"garde-prive": 1},
+    "perCell": 0.6
+   },
+   "pier": {
+    "day": {"touriste": 4, "forain": 1},
+    "night": {"vigile": 1},
+    "perCell": 0.7
+   },
+   "beach": {
+    "day": {"touriste": 5, "policier": 1},
+    "night": {},
+    "perCell": 0.7
+   },
+   "park": {
+    "day": {"citadin": 3, "policier": 1},
+    "night": {"sans-abri": 1},
+    "perCell": 0.5
+   },
+   "lake": {
+    "day": {"randonneur": 2, "employe": 1},
+    "night": {"garde-prive": 1},
+    "perCell": 0.3
+   },
+   "construction": {
+    "day": {"ouvrier": 4},
+    "night": {"vigile": 1},
+    "perCell": 0.5
+   },
+   "lighthouse": {
+    "day": {"pecheur": 1},
+    "night": {"pecheur": 1},
+    "perCell": 0.5
+   },
+   "prison": {
+    "day": {"gardien-prison": 4},
+    "night": {"gardien-prison": 4},
+    "perCell": 0.4
+   },
+   "camp": {
+    "day": {},
+    "night": {},
+    "perCell": 0.35
+   },
+   "ruins": {
+    "day": {},
+    "night": {},
+    "perCell": 0.4
+   },
+   "none": {
+    "day": {},
+    "night": {},
+    "perCell": 0.15
+   }
+  },
+  "islands": {
+   "calder": {
+    "responder": "police",
+    "factions": ["policier", "garde-prive", "gangster-docks", "gangster-hauteurs", "cartel", "contrebandier"],
+    "zones": {
+     "4.2": {
+      "night": {"gangster-docks": 4}
+     },
+     "4.6": {
+      "night": {"gangster-hauteurs": 4}
+     },
+     "4.7": {
+      "day": {"cartel": 2},
+      "night": {"cartel": 4}
+     },
+     "4.8": {
+      "night": {"gangster-docks": 2, "gangster-hauteurs": 2}
+     },
+     "4.1": {
+      "day": {"garde-prive": 2}
+     },
+     "4.10": {
+      "day": {"sans-abri": 2},
+      "night": {"contrebandier": 2}
+     },
+     "4.15": {
+      "night": {"gangster-hauteurs": 3}
+     }
+    }
+   },
+   "eastbank": {
+    "responder": "police",
+    "factions": ["vigile", "gangster-docks", "contrebandier"],
+    "zones": {
+     "6.3": {
+      "night": {"gangster-docks": 3}
+     },
+     "6.9": {
+      "night": {"contrebandier": 2}
+     },
+     "6.8": {
+      "day": {"randonneur": 2}
+     }
+    }
+   },
+   "steelwater": {
+    "responder": "police",
+    "factions": ["vigile", "garde-prive", "gangster-docks", "douanier", "argos", "contrebandier"],
+    "zones": {
+     "5.2": {
+      "night": {"gangster-docks": 3}
+     },
+     "5.7": {
+      "night": {"gangster-docks": 3}
+     },
+     "5.10": {
+      "day": {"argos": 2, "garde-prive": 2},
+      "night": {"argos": 3}
+     },
+     "5.6": {
+      "night": {"contrebandier": 3}
+     }
+    }
+   },
+   "hollowpine": {
+    "responder": "police",
+    "factions": ["policier", "garde-forestier"],
+    "zones": {
+     "2.1": {
+      "day": {"garde-forestier": 1, "randonneur": 2}
+     },
+     "2.2": {
+      "day": {"randonneur": 2, "garde-forestier": 1}
+     },
+     "2.5": {
+      "day": {"lyceen": 6}
+     },
+     "2.7": {
+      "day": {"fermier": 4},
+      "night": {"fermier": 1}
+     },
+     "2.6": {
+      "day": {"randonneur": 3}
+     }
+    }
+   },
+   "grayhaven": {
+    "responder": "armee",
+    "factions": ["militaire", "argos", "charognard", "contrebandier"],
+    "zones": {
+     "1N.2": {
+      "day": {"militaire": 4},
+      "night": {"militaire": 4}
+     },
+     "1N.3": {
+      "day": {"argos": 3, "chercheur": 2},
+      "night": {"argos": 3}
+     },
+     "1N.4": {
+      "replace": true,
+      "day": {"charognard": 3},
+      "night": {"charognard": 4}
+     },
+     "1N.5": {
+      "replace": true,
+      "day": {},
+      "night": {"charognard": 2}
+     },
+     "1N.6": {
+      "replace": true,
+      "day": {"militaire": 2},
+      "night": {"contrebandier": 2}
+     },
+     "1N.1": {
+      "day": {"militaire": 1}
+     }
+    }
+   },
+   "redmesa": {
+    "responder": "police",
+    "factions": ["policier", "militaire", "argos"],
+    "zones": {
+     "1S.2": {
+      "day": {"routier": 2}
+     },
+     "1S.4": {
+      "day": {"ouvrier": 3, "vigile": 1},
+      "night": {"vigile": 1}
+     },
+     "1S.5": {
+      "day": {"militaire": 4, "argos": 1},
+      "night": {"militaire": 4, "argos": 1}
+     },
+     "1S.1": {
+      "day": {"randonneur": 1}
+     }
+    }
+   },
+   "solana": {
+    "responder": "police",
+    "factions": ["contrebandier"],
+    "zones": {
+     "11.5": {
+      "night": {"contrebandier": 3}
+     },
+     "11.2": {
+      "day": {"fermier": 3}
+     },
+     "11.4": {
+      "day": {"touriste": 3, "archeologue": 1}
+     },
+     "11.3": {
+      "day": {"randonneur": 1}
+     }
+    }
+   },
+   "frost-isle": {
+    "responder": "aucun",
+    "factions": ["garde-prive", "chasseur"],
+    "zones": {
+     "13.1": {
+      "day": {"pecheur": 3},
+      "night": {"pecheur": 1}
+     },
+     "13.2": {
+      "day": {"chercheur": 3, "garde-prive": 1},
+      "night": {"garde-prive": 1}
+     },
+     "13.3": {
+      "day": {"chasseur": 2}
+     }
+    }
+   },
+   "highland": {
+    "responder": "aucun",
+    "factions": ["contrebandier"],
+    "zones": {
+     "7.1": {
+      "day": {"fermier": 1}
+     },
+     "7.2": {
+      "night": {"contrebandier": 2}
+     },
+     "7.4": {
+      "day": {"pecheur": 1},
+      "night": {"pecheur": 1}
+     }
+    }
+   },
+   "ember": {
+    "responder": "aucun",
+    "factions": ["garde-prive", "argos", "contrebandier"],
+    "zones": {
+     "3.1": {
+      "day": {"chercheur": 2, "argos": 1}
+     },
+     "3.2": {
+      "day": {"touriste": 3, "ouvrier": 2},
+      "night": {"garde-prive": 1}
+     },
+     "3.3": {
+      "day": {"pecheur": 2},
+      "night": {"contrebandier": 2}
+     }
+    }
+   },
+   "tallgrass": {
+    "responder": "aucun",
+    "factions": ["chasseur", "braconnier", "garde-forestier"],
+    "zones": {
+     "14.1": {
+      "day": {"chasseur": 1}
+     },
+     "14.3": {
+      "day": {"chasseur": 3, "touriste": 2},
+      "night": {"chasseur": 2}
+     },
+     "14.2": {
+      "night": {"braconnier": 3}
+     },
+     "14.4": {
+      "day": {"garde-forestier": 1}
+     },
+     "14.5": {
+      "day": {"pilote": 1}
+     }
+    }
+   },
+   "saltmarsh": {
+    "responder": "aucun",
+    "factions": ["contrebandier", "garde-prive"],
+    "zones": {
+     "12.1": {
+      "day": {"pecheur": 1},
+      "night": {"contrebandier": 2}
+     },
+     "12.2": {},
+     "12.3": {
+      "replace": true,
+      "day": {"contrebandier": 3},
+      "night": {"contrebandier": 4}
+     },
+     "12.4": {
+      "night": {"contrebandier": 3}
+     }
+    }
+   },
+   "halcyon-cay": {
+    "responder": "aucun",
+    "factions": ["garde-prive"],
+    "zones": {
+     "8.1": {
+      "day": {"garde-prive": 3, "employe": 2},
+      "night": {"garde-prive": 4}
+     },
+     "8.2": {
+      "day": {"touriste": 2, "garde-prive": 1}
+     },
+     "8.3": {
+      "day": {"garde-prive": 1}
+     },
+     "8.4": {
+      "day": {"garde-prive": 2},
+      "night": {"garde-prive": 2}
+     }
+    }
+   },
+   "verdant": {
+    "responder": "aucun",
+    "factions": ["braconnier", "garde-prive"],
+    "zones": {
+     "9.4": {
+      "day": {"braconnier": 4},
+      "night": {"braconnier": 4}
+     },
+     "9.5": {
+      "day": {"archeologue": 2, "garde-prive": 2},
+      "night": {"garde-prive": 2}
+     },
+     "9.6": {
+      "day": {"braconnier": 2, "pilote": 1},
+      "night": {"braconnier": 2}
+     },
+     "9.7": {},
+     "9.3": {
+      "day": {"pecheur": 1}
+     }
+    }
+   },
+   "shallows": {
+    "responder": "aucun",
+    "factions": ["contrebandier"],
+    "zones": {
+     "10.1": {
+      "day": {"pecheur": 2}
+     },
+     "10.4": {
+      "day": {"contrebandier": 3},
+      "night": {"contrebandier": 4}
+     },
+     "10.5": {
+      "day": {"pecheur": 1}
+     }
+    }
+   },
+   "blackrock": {
+    "responder": "armee",
+    "factions": ["gardien-prison"],
+    "zones": {}
+   },
+   "ironhook": {
+    "responder": "armee",
+    "factions": ["militaire", "argos"],
+    "zones": {},
+    "note": "aucune zone n’est encore tracée sur Ironhook : sa garnison viendra avec ses lieux"
+   }
   }
- },
- "hunter": {
-  "health": 240,
-  "regenPerSecond": 2,
-  "regenDelay": 8,
-  "strikeDamage": 45,
-  "strikeRange": 2.6,
-  "plasmaDamage": 55,
-  "plasmaRange": 34,
-  "plasmaNoise": 40,
-  "plasmaSeconds": 0.6,
-  "respawnSeconds": 3
- },
- "coherence": ["pas de métro en service hors de Calder, de ses Jumelles et du terminus d’Eastbank ; le métro noyé d’Ashgrove est une ruine sans rame", "pas de voie ferrée sur les îles sans ville ni industrie (Frost Isle, Highland Isle, Tallgrass, Verdant, Halcyon Cay, The Shallows, Saltmarsh, Ember)", "pas de voie rapide hors de Calder, d’Eastbank et de Steelwater", "avions de ligne seulement entre de vraies pistes ; avions de brousse sur les pistes en terre", "pas de palmier au nord, pas de pin dans la jungle, pas de cactus hors de Redmesa", "un apex par île sauvage, celui du canon : ours polaire, ours brun, puma, jaguar, lion, alligator, crocodile marin ; aucun grand prédateur en liberté dans les villes", "neige seulement au-dessus de la limite des neiges, sauf sur Frost Isle", "les transports de mer et d’air s’arrêtent pendant une tempête tropicale"]
+ }
 }

@@ -275,27 +275,27 @@ test('a rider carried for 60 s stays where it stood on the roof, through braking
   }
 });
 
-test('weather holds a transport type at the last stop reached, without removing it', () => {
+test('weather holds a transport type at the first stop of its line, without removing it and without any jump', () => {
   const stopped = kind => kind === 'ferry';
   let held = 0;
-  for (let time = 0; time <= TWO_HOURS; time += 97) {
+  const berth = new Map();
+  // Sampled finely across timetable boundaries: a halted ferry never moves, whatever the schedule says.
+  for (let time = 0; time <= TWO_HOURS; time += 7) {
     const free = T.islesVehiclesAtV1(network, time), stormy = T.islesVehiclesAtV1(network, time, undefined, {stopped});
     assert.equal(stormy.length, free.length);
     stormy.forEach((vehicle, index) => {
       if (vehicle.kind !== 'ferry') return assert.deepEqual(vehicle, free[index]);
-      const line = lineOf(vehicle.lineId), stop = stopOf(vehicle.stopId), normal = free[index];
+      const line = lineOf(vehicle.lineId), stop = stopOf(vehicle.stopId);
       assert.ok(vehicle.stopped && vehicle.speed === 0 && stop, vehicle.id + ' est à quai');
+      assert.equal(vehicle.stopId, line.stopIds[0], vehicle.id + ' attend au premier arrêt de sa ligne');
       assert.ok(flat(vehicle, stop) < 0.01 && vehicle.y === 0, vehicle.id + ' est à ' + flat(vehicle, stop).toFixed(1) + ' m de ' + stop.id);
-      if (normal.stopped) return assert.deepEqual(vehicle, normal);
-      held++;
-      // Held at the stop it left: the one before the stop it was sailing to.
-      assert.equal(vehicle.nextStopId, normal.nextStopId);
-      assert.ok(line.legs.some(leg => line.stopIds[leg.from] === vehicle.stopId && line.stopIds[leg.to] === normal.nextStopId));
-      const later = T.islesVehiclesAtV1(network, time + 5, undefined, {stopped}).find(item => item.id === vehicle.id);
-      if (!later.stopped || later.stopId === vehicle.stopId) assert.ok(flat(later, vehicle) < 0.01, vehicle.id + ' ne bouge pas');
+      const before = berth.get(vehicle.id);
+      if (before) assert.ok(flat(vehicle, before) < 0.01, vehicle.id + ' ne bouge pas tant que le temps dure');
+      berth.set(vehicle.id, {x: vehicle.x, z: vehicle.z});
+      if (!free[index].stopped) held++;
     });
   }
-  assert.ok(held > 20, 'des ferries étaient en mer : ' + held);
+  assert.ok(held > 20, 'des ferries auraient été en mer : ' + held);
 });
 
 test('the around filter keeps exactly the vehicles within the radius', () => {

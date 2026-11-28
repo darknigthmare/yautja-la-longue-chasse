@@ -17,6 +17,8 @@ Cette fiche dit **tout ce que le monde doit contenir**, île par île et zone pa
 
 **Règle de lecture.** Ce qui est chiffré vient des données. Ce qui répartit les éléments d'une île entre ses zones est **proposé** par cette fiche : les données rangent routes, bâtiments, props, faune et flore par île, pas encore par zone. La section 11 liste tout ce qui reste à valider.
 
+**Fiche liée.** Les humains de l'archipel (qui vit où, quand, et comment ils réagissent au chasseur) sont dans [Les humains de l'archipel](ISLES_HUMAINS_20261128.md).
+
 ---
 
 ## 1. Ce que la fiche couvre
@@ -38,7 +40,7 @@ Cette fiche dit **tout ce que le monde doit contenir**, île par île et zone pa
 
 ## 2. Règles de cohérence
 
-Le monde doit rester logique. Un joueur doit pouvoir deviner où il est rien qu'en regardant la route, les arbres et les bêtes. Les huit règles ci-dessous sont celles de la liste `coherence` des données.
+Le monde doit rester logique. Un joueur doit pouvoir deviner où il est rien qu'en regardant la route, les arbres et les bêtes. Les neuf règles ci-dessous sont celles de la liste `coherence` des données.
 
 | N° | Règle des données | Explication |
 | --- | --- | --- |
@@ -716,7 +718,7 @@ Les îlots n'ont pas encore d'entrée dans les données du monde vivant. Deux li
 | Îlots et plateformes | en partie, section 9.16 | non | **fait en partie** : plateformes sur pilotis, prison de Blackrock, hélicoptères qui s'y posent |
 | Modèles 3D pour l'essentiel | oui, ci-contre | oui, champ `model` des véhicules, `speciesModels` et `app/game/data/islesModelsV1.json` | **fait** : 18 modèles (12 véhicules, 6 animaux) dans `art-source/isles-meshy-20261128b/`, 600 crédits ; les autres espèces empruntent le modèle le plus proche (`speciesModels`), le reste est en volumes |
 
-**Humains.** Civils, factions, police et alerte ne sont pas encore dans l'archipel entier : ils n'existent que dans la chasse libre de Verdant (carte à part). C'est la prochaine étape.
+**Humains.** Civils, factions armées, police, alerte et code d'honneur sont dans l'archipel entier depuis la fiche [des humains](ISLES_HUMAINS_20261128.md), qui en donne le bilan.
 
 **Preuves.** Recette navigateur `scripts/qa-isles-archipelago-browser-v1.mjs` (sommet de l'Ember, horloge et météo, voyage sur le toit d'un métro, proie abattue à Tallgrass), captures 21 à 27 dans `production/qa/evidence/isles-archipel-v1-20261128/`. Les performances n'ont pas été mesurées sur une vraie carte graphique.
 

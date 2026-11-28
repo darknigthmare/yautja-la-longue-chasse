@@ -195,6 +195,61 @@ try {
   await shot('27-proie-abattue');
   step('faune par île : troupeaux de la savane, proie abattue', {species: prey.species, ...hunt});
 
+  // --- People of Calder: civilians by day, the alert when they see the hunter, the code of honor.
+  await go('4.3', 'Calder');
+  await hook(isles => { isles.clock(60 * 6); isles.advance(6); });
+  await page.waitForTimeout(2500);
+  let crowd = await hook(isles => isles.people().filter(p => !p.dead));
+  for (let tries = 0; tries < 8 && crowd.filter(p => !p.armed).length < 3; tries++) { await hook(isles => isles.advance(4)); crowd = await hook(isles => isles.people().filter(p => !p.dead)); }
+  const civilians = crowd.filter(p => !p.armed);
+  assert.ok(civilians.length >= 3, 'des civils à Midtown en plein jour : ' + civilians.length + ' sur ' + crowd.length);
+  await shot('28-midtown-civils-de-jour');
+  // Seen in the open, the hunter is reported: the alert rises and the police is sent.
+  const witness = civilians[0];
+  let alert = 0;
+  for (let tries = 0; tries < 30 && alert < 1; tries++) {
+    const now = await hook((isles, id) => isles.people().find(p => p.id === id && !p.dead) ?? isles.people().find(p => !p.dead && !p.armed) ?? null, witness.id);
+    if (now) await hook((isles, p) => isles.place(p.x + 5, p.z, p.y), now);
+    await hook(isles => isles.advance(1));
+    alert = await hook(isles => isles.alert().level);
+  }
+  assert.ok(alert >= 1, 'un témoin donne l’alerte : niveau ' + alert);
+  await page.waitForTimeout(800);
+  await shot('29-alerte-a-calder');
+  const afterAlert = await hook(isles => ({alert: isles.alert(), armed: isles.people().filter(p => !p.dead && p.armed).length, log: isles.living().log}));
+  step('humains : civils de jour à Midtown, témoin, alerte', {civilians: civilians.length, ...afterAlert});
+  // The code: an armed policeman is worthy prey, an unarmed citizen is a grave fault.
+  const honorBefore = await hook(isles => isles.profile().honor);
+  let armedKill = null;
+  for (let tries = 0; tries < 40 && !armedKill; tries++) {
+    const cop = await hook(isles => isles.people().find(p => !p.dead && p.armed) ?? null);
+    if (!cop) { await hook(isles => isles.advance(2)); continue; }
+    await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, cop);
+    await page.keyboard.press('KeyE');
+    await page.waitForTimeout(300);
+    const state = await hook((isles, id) => isles.people().find(p => p.id === id) ?? null, cop.id);
+    if (state?.dead) armedKill = cop;
+  }
+  assert.ok(armedKill, 'un policier armé est abattu aux lames');
+  const honorArmed = await hook(isles => isles.profile().honor);
+  assert.ok(honorArmed > honorBefore, 'un adversaire armé rapporte de l’honneur : ' + honorBefore + ' → ' + honorArmed);
+  const faultsBefore = await hook(isles => isles.profile().faults);
+  let fault = false;
+  for (let tries = 0; tries < 40 && !fault; tries++) {
+    const civil = await hook(isles => isles.people().find(p => !p.dead && !p.armed) ?? null);
+    if (!civil) { await hook(isles => isles.advance(2)); continue; }
+    await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, civil);
+    await page.keyboard.press('KeyE');
+    await page.waitForTimeout(300);
+    fault = await hook((isles, n) => isles.profile().faults > n, faultsBefore);
+  }
+  const code = await hook(isles => ({honor: isles.profile().honor, faults: isles.profile().faults, alert: isles.alert().level, log: isles.living().log}));
+  assert.ok(fault, 'tuer un civil est compté comme une faute grave : ' + JSON.stringify(code));
+  assert.ok(code.honor < honorArmed || honorArmed < 100, 'la faute coûte de l’honneur');
+  assert.ok(code.alert >= 2, 'la faute monte l’alerte : ' + code.alert);
+  await shot('30-code-d-honneur-faute');
+  step('code d’honneur : policier abattu (+ honneur), civil tué (faute grave, alerte)', {honorBefore, honorArmed, ...code});
+
   report.metrics.end = await hook(isles => ({...isles.stats(), cached: isles.archipelago().cached}));
   assert.ok(report.metrics.end.cached <= 900, 'cache borné : ' + report.metrics.end.cached);
   assert.ok(report.metrics.end.zones <= 81, 'zones affichées bornées : ' + report.metrics.end.zones);

@@ -322,10 +322,12 @@ function vehicleOnLine(tuning: IslesTransportTuningV1, line: IslesTransportLineV
   const local = mod(seconds, line.roundSeconds);
   let index = legs.length - 1;
   while (index > 0 && legs[index].depart > local) index--;
+  // Weather: a halted vehicle waits at the first stop of its line for as long as the weather lasts. The timetable
+  // keeps running without it, so no boundary of the schedule can move it while it is held.
+  if (halted) index = 0;
   const leg = legs[index], next = legs[(index + 1) % legs.length];
-  // Weather: a vehicle on the move is held at the stop it left, as it was at the second of leaving.
-  const elapsed = halted ? Math.max(local - leg.depart, leg.travel) : local - leg.depart;
-  const held = halted && local - leg.depart < leg.travel;
+  const elapsed = halted ? 0 : local - leg.depart;
+  const held = halted;
   const distance = Math.abs(leg.s1 - leg.s0), sign = leg.s1 >= leg.s0 ? 1 : -1;
   let done = held ? 0 : distance, speed = 0, yaw: number;
   const moving = !held && elapsed < leg.travel;

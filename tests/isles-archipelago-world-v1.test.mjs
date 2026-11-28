@@ -253,6 +253,9 @@ test('roads have a type per island, rails stay where the bible allows them, zone
     let on = 0;
     for (const [x, z] of path) { const k = world.tileAt(Math.floor(x / 2), Math.floor(z / 2)).kind; if (k === (cls === 'rail' ? 'rail' : 'road') || k === 'mud' || k === 'rail' || k === 'road') on++; }
     assert.ok(on / path.length > 0.6, line.id + ' suit sa voie : ' + (on / path.length).toFixed(2));
+    // Review: no line climbs a building; buses stay at street level through the blocks of Calder (a terminus may be inside one).
+    const onRoofs = path.slice(1, -1).filter(([x, z]) => world.tileAt(Math.floor(x / 2), Math.floor(z / 2)).kind === 'building').length;
+    assert.equal(onRoofs, 0, line.id + ' passe sur ' + onRoofs + ' immeubles');
   }
 });
 

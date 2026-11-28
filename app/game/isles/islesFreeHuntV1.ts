@@ -299,7 +299,7 @@ export function lineOfSightFreeV1(map: IslesMapV1, from: {x: number; y: number; 
   for (let i = 1; i < steps; i++) {
     const k = i / steps, x = from.x + (to.x - from.x) * k, y = from.y + (to.y - from.y) * k, z = from.z + (to.z - from.z) * k;
     const [tx, tz] = tileAtV1(map, x, z);
-    const top = kindAtV1(map, tx, tz) === "bush" ? bushCover : heightAtV1(map, tx, tz);
+    const top = kindAtV1(map, tx, tz) === "bush" ? heightAtV1(map, tx, tz) + bushCover : heightAtV1(map, tx, tz);
     if (y < top) return false;
   }
   return true;
