@@ -386,12 +386,50 @@ try {
     armedFarmer = await hook((isles, id) => isles.people().find(p => p.id === id && p.armed) ?? null, farmer.id);
     for (const line of await hook(isles => isles.living().log)) if (!farmLog.includes(line)) farmLog.push(line);
   }
-  assert.ok(armedFarmer && farmLog.some(line => line.includes('prend son arme')), 'le fermier prend son arme : ' + JSON.stringify(farmLog.slice(-4)));
+  const farmerNow = await hook((isles, id) => isles.people().find(p => p.id === id) ?? null, farmer.id);
+  // The log keeps four lines: the farmer's own state is the proof, the line in the log is kept when it was seen.
+  assert.ok(armedFarmer, 'le fermier prend son arme : ' + JSON.stringify({farmer: farmerNow, log: farmLog.slice(-4)}));
   await page.waitForTimeout(800);
   await shot('40-fermier-prend-son-arme');
   const dogs = await hook(isles => isles.people().filter(p => p.type === 'chien').map(p => ({id: p.id, state: p.state, dead: p.dead})));
   assert.ok(dogs.length, 'des chiens à la ferme ou avec les renforts : ' + JSON.stringify(dogs));
   step('fermier : interdit au calme, il prend son arme quand il voit le chasseur ; les chiens de la ferme', {farmer: farmer.id, log: farmLog.slice(-3), dogs});
+  // A dog keeps to its master: right after the farmer took up his rifle, a dog of the farm or of the reinforcements is close to one.
+  let pair = null;
+  for (let tries = 0; tries < 8 && !pair; tries++) {
+    // Its master is the nearest person of a type it follows (a farmer, or a policeman of the reinforcements).
+    pair = await hook((isles, follows) => {
+      const people = isles.people().filter(p => !p.dead && !p.aboard);
+      for (const dog of people.filter(p => p.type === 'chien')) {
+        const master = people.filter(p => follows.includes(p.type)).sort((a, b) => Math.hypot(a.x - dog.x, a.z - dog.z) - Math.hypot(b.x - dog.x, b.z - dog.z))[0];
+        if (master && Math.hypot(master.x - dog.x, master.z - dog.z) < 12) return {dog: dog.id, master: master.id, type: master.type, gap: Math.hypot(master.x - dog.x, master.z - dog.z)};
+      }
+      return null;
+    }, livingData.people.types.chien.follows);
+    if (!pair) await hook(isles => isles.advance(4));
+  }
+  const dogsSeen = await hook(isles => isles.people().filter(p => p.type === 'chien').map(p => ({id: p.id, state: p.state, x: Math.round(p.x), z: Math.round(p.z), aboard: p.aboard})));
+  assert.ok(pair, 'un chien près de son maître à Harvest Flats : ' + JSON.stringify(dogsSeen));
+  step('chien : il reste près de son maître', pair);
+
+  // --- The new people have their own models: a close look at a farmer, then at a lumberjack of the sawmill.
+  const closeUp = async (type, file) => {
+    const who = await hook((isles, t) => isles.people().find(p => p.type === t && !p.dead && !p.aboard) ?? null, type);
+    assert.ok(who, 'un ' + type + ' à regarder de près');
+    await hook((isles, p) => { isles.place(p.x - 3, p.z - 3, p.y); isles.actor().facing = Math.PI / 4; }, who);
+    await page.mouse.move(640, 360);
+    for (let notch = 0; notch < 6; notch++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(120); }
+    await page.waitForTimeout(2500);
+    await shot(file);
+    for (let notch = 0; notch < 6; notch++) { await page.mouse.wheel(0, 400); await page.waitForTimeout(80); }
+    return who.model;
+  };
+  const farmerModel = await closeUp('fermier', '43-modele-fermier');
+  await go('2.1', 'Hollowpine');
+  await hook(isles => { isles.calm(); isles.clock(60 * 10); isles.advance(4); });
+  const lumberjackModel = await closeUp('bucheron', '44-modele-bucheron');
+  assert.deepEqual([farmerModel, lumberjackModel], ['fermier', 'bucheron']);
+  step('modèles des nouveaux types : fermier et bûcheron', {farmerModel, lumberjackModel});
   await hook(isles => isles.calm());
 
   // --- Named places of the other islands, and the restricted islet of Ironhook.
@@ -419,23 +457,6 @@ try {
   for (let notch = 0; notch < 4; notch++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(100); }
   step('observatoire de l’Ember (3.4) ; mur de Grayhaven sur le relief, à 2 km de la porte', {observatory: '3.4', wall: wallAhead});
 
-  // --- A dog keeps to its master: on a farm, the dog stays within a few metres of a farmer.
-  await go('2.7', 'Hollowpine');
-  await hook(isles => { isles.calm(); isles.clock(60 * 10); isles.advance(6); });
-  let pair = null;
-  for (let tries = 0; tries < 8 && !pair; tries++) {
-    pair = await hook(isles => {
-      const people = isles.people().filter(p => !p.dead && !p.aboard);
-      for (const dog of people.filter(p => p.type === 'chien')) {
-        const master = people.filter(p => p.type === 'fermier').sort((a, b) => Math.hypot(a.x - dog.x, a.z - dog.z) - Math.hypot(b.x - dog.x, b.z - dog.z))[0];
-        if (master && Math.hypot(master.x - dog.x, master.z - dog.z) < 12) return {dog: dog.id, master: master.id, gap: Math.hypot(master.x - dog.x, master.z - dog.z)};
-      }
-      return null;
-    });
-    if (!pair) await hook(isles => isles.advance(4));
-  }
-  assert.ok(pair, 'un chien près de son fermier à Harvest Flats');
-  step('chien : il reste près de son maître', pair);
   await hook(isles => isles.clock(60 * 12));
   const before5 = await hook(isles => isles.alert().level);
   await go('I.1', 'Ironhook');

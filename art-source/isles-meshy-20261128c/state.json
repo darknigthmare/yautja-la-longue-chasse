@@ -1,0 +1,26 @@
+{
+ "fermier": {
+  "preview": "01a22461-2496-7448-bcaa-faf316c7ba79",
+  "refine": "01a22461-ec4d-75d8-b17c-b6505066d1ac",
+  "rig": "01a22462-6afb-739e-a14c-1cb3242f2203",
+  "project": "20261128_225800_fermier_01a22461"
+ },
+ "bucheron": {
+  "preview": "01a22461-2e29-7491-a5eb-d624d8bba8de",
+  "refine": "01a22461-edc9-7301-a30e-3f620c593b11",
+  "rig": "01a22462-7bc4-703a-82d3-893341d414f6",
+  "project": "20261128_225800_bucheron_01a22461"
+ },
+ "biker": {
+  "preview": "01a22461-3828-77c4-812c-ef89b67e09df",
+  "refine": "01a22461-ef5d-758b-a4f6-0c602c291d96",
+  "rig": "01a22462-8c71-72fe-806d-bb85d955edb9",
+  "project": "20261128_225800_biker_01a22461"
+ },
+ "detenu": {
+  "preview": "01a22461-424a-7527-ae97-a01c9e0cd663",
+  "refine": "01a22461-f103-764b-bb6b-8b05dd62076d",
+  "rig": "01a22462-9dca-7691-9bf0-8741b30499ad",
+  "project": "20261128_225800_detenu_01a22461"
+ }
+}

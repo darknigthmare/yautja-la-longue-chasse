@@ -348,3 +348,13 @@ test('a dog follows its master: it keeps close, runs after him, and goes where h
   const chased = run(alarm, alone, STEP, hidden, () => []).state;
   assert.deepEqual([at(chased, 'd').state, at(chased, 'd').lastX, at(chased, 'd').lastZ], ['search', ground.x + 20, ground.z + 20]);
 });
+
+test('every type of person names a model of the registry, and the new types have their own rigged model', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const registry = JSON.parse(await readFile('app/game/data/islesModelsV1.json', 'utf8')).models;
+  for (const [type, kind] of Object.entries(rules.types)) if (kind.model) assert.ok(registry[kind.model], type + ' : modèle ' + kind.model + ' absent du registre');
+  for (const [type, model] of [['fermier', 'fermier'], ['berger', 'fermier'], ['bucheron', 'bucheron'], ['biker', 'biker'], ['detenu', 'detenu'], ['mutin', 'detenu']]) {
+    assert.equal(rules.types[type].model, model);
+    assert.ok(registry[model].runUrl, model + ' : clip de course');
+  }
+});

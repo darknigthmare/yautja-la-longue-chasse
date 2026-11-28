@@ -3,7 +3,8 @@
   "source": "art-source/isles-meshy-20261128",
   "sources": [
     "art-source/isles-meshy-20261128",
-    "art-source/isles-meshy-20261128b"
+    "art-source/isles-meshy-20261128b",
+    "art-source/isles-meshy-20261128c"
   ],
   "generator": "Meshy text-to-3d (preview + refine), rigging for humans",
   "models": {
@@ -220,6 +221,70 @@
       "bytes": 502292,
       "sha256": "efbf4a90e694d3df0116180eeb817032ffe4dacca711c4527116865b2749101d",
       "sourceSha256": "8d3678ad02ce6ba42f691accadbfc214c20df51f9a8e033ea14aefe230214b1d"
+    },
+    "fermier.glb": {
+      "id": "fermier",
+      "source": "art-source/isles-meshy-20261128c",
+      "from": "20261128_225800_fermier_01a22461/walking_glb.glb",
+      "bytes": 1116832,
+      "sha256": "46c2eb4b0664dd9632a5737e6e22eab418245a7181134d7533e6597721f2ef9e",
+      "sourceSha256": "84aca000ef395838024bbd38acb59e105d94f840449eb076a7b579ca1c8b5efc"
+    },
+    "fermier-course.glb": {
+      "id": "fermier",
+      "source": "art-source/isles-meshy-20261128c",
+      "from": "20261128_225800_fermier_01a22461/running_armature_glb.glb",
+      "bytes": 78540,
+      "sha256": "cab38141c0aa8730acff6f20d54c8bd9b93fe5a5c6ead745ddb17ba9f1f77ee6",
+      "sourceSha256": "82cb9833559fcf965b06cbb10b531ef4e67a9c4145118ab3debaa37e48bf2e39"
+    },
+    "bucheron.glb": {
+      "id": "bucheron",
+      "source": "art-source/isles-meshy-20261128c",
+      "from": "20261128_225800_bucheron_01a22461/walking_glb.glb",
+      "bytes": 1161408,
+      "sha256": "a5ea9ed8018b8b214964a13d0840c9435f92b6f205ea1f665b8b1ebacfc52894",
+      "sourceSha256": "5c4e4f7a4f5664a4c98006111c767271ae6da34edc8f6f36700be92c1fcc0cfd"
+    },
+    "bucheron-course.glb": {
+      "id": "bucheron",
+      "source": "art-source/isles-meshy-20261128c",
+      "from": "20261128_225800_bucheron_01a22461/running_armature_glb.glb",
+      "bytes": 79484,
+      "sha256": "51129bca925a45220105938e6fd26922fd906f14ce88ba39b199b8ff8070a6ff",
+      "sourceSha256": "178b34527fdb7c637998fac29a214246f443c23d052cac0b297f3e2641ee83a9"
+    },
+    "biker.glb": {
+      "id": "biker",
+      "source": "art-source/isles-meshy-20261128c",
+      "from": "20261128_225800_biker_01a22461/walking_glb.glb",
+      "bytes": 1159404,
+      "sha256": "034e7f4eb2cc8a5a49ca370c69900d39d6018938505c84438d68943a6a4c299e",
+      "sourceSha256": "14bca5e07a3a57c1308ecf1d520237d2920067ba646599a0eb41e1c808a1c896"
+    },
+    "biker-course.glb": {
+      "id": "biker",
+      "source": "art-source/isles-meshy-20261128c",
+      "from": "20261128_225800_biker_01a22461/running_armature_glb.glb",
+      "bytes": 79432,
+      "sha256": "14e72b45d25869e03cae9aacc6133d817bffa94987417e9bfd913a139fecf9cf",
+      "sourceSha256": "6964c72bf256ca5b82ac787f19cf2e1829a560d19ffa4cc9e31507fad2fc6084"
+    },
+    "detenu.glb": {
+      "id": "detenu",
+      "source": "art-source/isles-meshy-20261128c",
+      "from": "20261128_225800_detenu_01a22461/walking_glb.glb",
+      "bytes": 983160,
+      "sha256": "169fb8ae48094989ceefab97dc64f951b4299ef019592f41646ded7108bc940e",
+      "sourceSha256": "41d9528f7129f835c0ad62253aee7dfa58a1ef2ecbb1c27c09f292714a91a77d"
+    },
+    "detenu-course.glb": {
+      "id": "detenu",
+      "source": "art-source/isles-meshy-20261128c",
+      "from": "20261128_225800_detenu_01a22461/running_armature_glb.glb",
+      "bytes": 79624,
+      "sha256": "208ec7c1170c2de8b1631b280f3cacdfd87424e80db37c0fd29453352556611b",
+      "sourceSha256": "209aa95f7f6abaec1991ea4af1f2c0d5e9898983f7dbc2bf164874d675e338ff"
     }
   }
 }

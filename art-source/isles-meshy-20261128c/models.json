@@ -1,0 +1,6 @@
+[
+ {"id": "fermier", "rig": true, "height": 1.78, "prompt": "Low-poly stylized-realistic game character, farmer man in his fifties, faded denim overalls over a plaid flannel shirt, worn straw hat, rubber boots, empty hands, A-pose, full body, original design, no logos, no text"},
+ {"id": "bucheron", "rig": true, "height": 1.85, "prompt": "Low-poly stylized-realistic game character, lumberjack man in his thirties, thick red and black checked wool jacket, suspenders, dark canvas work trousers, knit beanie, full beard, leather work boots, empty hands, A-pose, full body, original design, no logos, no text"},
+ {"id": "biker", "rig": true, "height": 1.8, "prompt": "Low-poly stylized-realistic game character, biker man in his forties, worn plain black leather jacket, faded jeans, bandana on the head, fingerless gloves, heavy black boots, empty hands, A-pose, full body, original design, no logos, no text, no patches"},
+ {"id": "detenu", "rig": true, "height": 1.76, "prompt": "Low-poly stylized-realistic game character, prison inmate man in his thirties, plain orange jumpsuit, white undershirt, short cropped hair, canvas slip-on shoes, empty hands, A-pose, full body, original design, no logos, no text, no numbers"}
+]

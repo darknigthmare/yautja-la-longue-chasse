@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** The Isles V1 · runtime models from the Meshy sources in art-source/isles-meshy-20261128
- * (humans, first animals, altar) and art-source/isles-meshy-20261128b (vehicles, more animals).
+ * (humans, first animals, altar), art-source/isles-meshy-20261128b (vehicles, more animals) and
+ * art-source/isles-meshy-20261128c (farmer, lumberjack, biker, inmate).
  * Each GLB keeps its geometry, skin and animations; embedded textures are resized to 1024 px
  * JPEG so the whole set stays light for the browser. Writes public/game/isles/models/*.glb and
  * a manifest with sizes and SHA-256. `--check` verifies the outputs without writing. */
@@ -28,10 +29,14 @@ const PLAN = [
 const PLAN_B = ['metro', 'train', 'train-fret', 'bus', 'camion', 'pickup', 'ferry', 'bateau', 'avion', 'avion-brousse', 'helicoptere', 'telepherique',
   'ours-brun', 'loup', 'cerf', 'lion', 'buffle', 'requin'].map(id => [id, 'model.glb', id + '.glb']);
 
+/** Third set: the people of the archipelago who had no model (rigged, walk and run). */
+const PLAN_C = ['fermier', 'bucheron', 'biker', 'detenu'].flatMap(id => [[id, 'walking_glb.glb', id + '.glb'], [id, 'running_armature_glb.glb', id + '-course.glb']]);
+
 /** Source sets in publication order. `maxBytes` is the per-file budget of a set (the first set predates it). */
 const SETS = [
   {dir: 'art-source/isles-meshy-20261128', plan: PLAN},
   {dir: 'art-source/isles-meshy-20261128b', plan: PLAN_B, maxBytes: 1_200_000},
+  {dir: 'art-source/isles-meshy-20261128c', plan: PLAN_C, maxBytes: 1_400_000},
 ];
 
 function readGlb(bytes) {

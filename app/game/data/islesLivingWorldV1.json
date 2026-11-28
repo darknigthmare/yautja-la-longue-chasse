@@ -405,10 +405,10 @@
    "ouvrier": {"label": "ouvrier", "armed": false, "health": 60, "speed": 3.4},
    "docker": {"label": "docker", "armed": false, "health": 60, "speed": 3.4},
    "pecheur": {"label": "pêcheur", "armed": false, "health": 60, "speed": 3.4},
-   "fermier": {"label": "fermier", "armed": false, "provoked": true, "health": 70, "damage": 12, "range": 26, "fireSeconds": 1.6, "accuracy": 0.4, "speed": 3.4, "honor": 10, "model": "braconnier"},
-   "berger": {"label": "berger", "armed": false, "provoked": true, "health": 70, "damage": 12, "range": 28, "fireSeconds": 1.7, "accuracy": 0.45, "speed": 3.5, "honor": 10, "model": "braconnier"},
-   "bucheron": {"label": "bûcheron", "armed": false, "provoked": true, "health": 90, "damage": 18, "range": 2.5, "fireSeconds": 1.5, "accuracy": 0.7, "speed": 3.5, "honor": 10, "melee": true},
-   "detenu": {"label": "détenu", "armed": false, "health": 60, "speed": 3.2},
+   "fermier": {"label": "fermier", "armed": false, "provoked": true, "health": 70, "damage": 12, "range": 26, "fireSeconds": 1.6, "accuracy": 0.4, "speed": 3.4, "honor": 10, "model": "fermier"},
+   "berger": {"label": "berger", "armed": false, "provoked": true, "health": 70, "damage": 12, "range": 28, "fireSeconds": 1.7, "accuracy": 0.45, "speed": 3.5, "honor": 10, "model": "fermier"},
+   "bucheron": {"label": "bûcheron", "armed": false, "provoked": true, "health": 90, "damage": 18, "range": 2.5, "fireSeconds": 1.5, "accuracy": 0.7, "speed": 3.5, "honor": 10, "melee": true, "model": "bucheron"},
+   "detenu": {"label": "détenu", "armed": false, "health": 60, "speed": 3.2, "model": "detenu"},
    "conducteur": {"label": "conducteur", "armed": false, "health": 60, "speed": 3.4},
    "marin": {"label": "marin", "armed": false, "health": 60, "speed": 3.4},
    "villageois": {"label": "villageois", "armed": false, "health": 60, "speed": 3.4},
@@ -436,10 +436,10 @@
    "charognard": {"label": "charognard de la quarantaine", "armed": true, "health": 80, "damage": 9, "range": 18, "fireSeconds": 1.4, "accuracy": 0.35, "speed": 3.4, "honor": 10},
    "gardien-prison": {"label": "gardien de prison", "armed": true, "health": 110, "damage": 11, "range": 24, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.5, "honor": 15, "calls": "armee"},
    "douanier": {"label": "douanier", "armed": true, "health": 100, "damage": 10, "range": 22, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.5, "honor": 15, "calls": "police"},
-   "biker": {"label": "biker", "armed": true, "health": 110, "damage": 11, "range": 20, "fireSeconds": 1.1, "accuracy": 0.4, "speed": 3.5, "honor": 15},
+   "biker": {"label": "biker", "armed": true, "health": 110, "damage": 11, "range": 20, "fireSeconds": 1.1, "accuracy": 0.4, "speed": 3.5, "honor": 15, "model": "biker"},
    "milice": {"label": "milicien de la mine", "armed": true, "health": 110, "damage": 12, "range": 26, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.6, "honor": 15},
    "chien": {"label": "chien", "armed": false, "dog": true, "scent": 14, "health": 50, "damage": 8, "range": 1.8, "fireSeconds": 1.2, "accuracy": 0.6, "speed": 6.5, "model": "chien", "follows": ["berger", "fermier", "policier", "militaire", "argos", "garde-forestier", "chasseur"], "followRadius": 60, "followMeters": 4},
-   "mutin": {"label": "détenu mutin", "armed": true, "health": 80, "damage": 9, "range": 16, "fireSeconds": 1.5, "accuracy": 0.3, "speed": 3.4, "honor": 10}
+   "mutin": {"label": "détenu mutin", "armed": true, "health": 80, "damage": 9, "range": 16, "fireSeconds": 1.5, "accuracy": 0.3, "speed": 3.4, "honor": 10, "model": "detenu"}
   },
   "perception": {"dayRange": 24, "nightRange": 12, "cloakedStill": 5, "cloakedMoving": 9, "coneDot": 0.3, "reportSeconds": 3, "hearPlasma": 40, "thermalCloaked": 14, "civilianPanicRange": 14},
   "alert": {

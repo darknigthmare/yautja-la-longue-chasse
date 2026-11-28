@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 2876,
-  "bytes": 1276839547,
+  "bytes": 1276840111,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -3140,8 +3140,8 @@
     },
     {
       "path": "app/game/data/islesLivingWorldV1.json",
-      "bytes": 72907,
-      "sha256": "5adbb5dfcb171ca36680e52a21e376ea862d65a885cb0e1f567353b4307a88d1"
+      "bytes": 72978,
+      "sha256": "fe35172823b89e9ca341e7c6fca0ae582baf4e762930d11eb591ca1e1a2f5fb4"
     },
     {
       "path": "app/game/data/islesMapTestV1.json",
@@ -3155,8 +3155,8 @@
     },
     {
       "path": "app/game/data/islesModelsV1.json",
-      "bytes": 2569,
-      "sha256": "f553fca9fbf2a644c969e18edf63e59182b9a0049a36d6ce4f97f0dba56fcbdc"
+      "bytes": 3062,
+      "sha256": "90f67a88819a5bdaa74fba3221d2a9a858001a7f90a6219b88b3897772306911"
     },
     {
       "path": "app/game/data/islesNetConfigV1.json",
