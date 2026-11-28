@@ -1,0 +1,63 @@
+name: Real browser Wristblade strike
+on:
+  push:
+    branches: [codex/verify-wristblades-browser-20261128]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      ASSET_RACCORDS_SOURCE_COMMIT: '8237483c65d23a9c1547142c699a4784e4fb32fd'
+    steps:
+      - name: Checkout the exact product candidate and bounded inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '8237483c65d23a9c1547142c699a4784e4fb32fd'
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /worker/
+            /types/
+            /build/
+            /content/
+            /.openai/
+            /docs/qa/
+            /public/**/manifest.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Materialize official inputs
+        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
+      - name: Install the unchanged lockfile
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Bring in the disposable browser operator
+        env:
+          WITNESS_REF: ${{ github.sha }}
+        run: |
+          git fetch --no-tags --filter=blob:none --depth=1 origin "$WITNESS_REF"
+          git show "$WITNESS_REF:scripts/qa-wristblades-riposte-browser-overlay.mjs" > scripts/qa-wristblades-riposte-browser-overlay.mjs
+      - name: Block and strike through the normal campaign controls
+        run: >
+          node scripts/qa-wristblades-riposte-browser-overlay.mjs
+          --chromium "$(command -v google-chrome)"
+          --campaign-source docs/qa/v112-ground-campaign/campaign-origin-save.json
+          --missions ice-cryostalker --replay-completed --skip-harvest
+          --output outputs/qa-wristblades-riposte
+      - name: Preserve the Chromium screenshots and observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wristblades-browser-8237483c65d23a9c1547142c699a4784e4fb32fd
+          path: outputs/qa-wristblades-riposte/
+          retention-days: 14
