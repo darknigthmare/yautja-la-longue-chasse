@@ -1,0 +1,105 @@
+name: Reproduire les deux classeurs du lot XI
+on:
+  push:
+    branches: [codex/recette-classeurs-lot-xi-20261128]
+permissions:
+  contents: write
+jobs:
+  classeurs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/campagne/BIBLE_DE_CAMPAGNE.md
+            /scripts/stage-lot-xi-20261128.mjs
+            /scripts/build-bible-inventory-workbook-20261122.mjs
+            /scripts/build-priority-lots-workbook-20261121.mjs
+            /scripts/lib/workbook-ooxml.mjs
+            /production/INVENTAIRE_BIBLE_20261122.*
+            /production/INVENTAIRE_BIBLE_20261127.*
+            /production/YAUTJA_LOTS_P0_P3*.json
+            /production/YAUTJA_LOTS_P0_P3*.xlsx
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Rejouer les générateurs et inspecter les deux archives OOXML
+        run: |
+          set -euo pipefail
+          cp scripts/stage-lot-xi-20261128.mjs "$RUNNER_TEMP/stage-lot-xi.mjs"
+          git switch --detach '6c463e92e71d702d5d2095d0b6a878d86fc24cf4'
+          node "$RUNNER_TEMP/stage-lot-xi.mjs"
+          node scripts/build-bible-inventory-workbook-20261122.mjs --date=20261127
+          node scripts/build-priority-lots-workbook-20261121.mjs --lot-11
+          node scripts/build-bible-inventory-workbook-20261122.mjs --date=20261127 --check
+          node scripts/build-bible-inventory-workbook-20261122.mjs --check
+          node scripts/build-priority-lots-workbook-20261121.mjs --check
+          for lot in {2..11}; do node scripts/build-priority-lots-workbook-20261121.mjs "--lot-$lot" --check; done
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from collections import Counter
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          from zipfile import ZipFile
+          catalogue = Path('production/INVENTAIRE_BIBLE_20261127')
+          lotus = Path('production/YAUTJA_LOTS_P0_P3_LOT11_20261121')
+          former = Path('production/YAUTJA_LOTS_P0_P3_LOT10_20261121.json')
+          inventory = json.loads(catalogue.with_suffix('.json').read_text(encoding='utf8'))
+          lot = json.loads(lotus.with_suffix('.json').read_text(encoding='utf8'))
+          prev = json.loads(former.read_text(encoding='utf8'))
+          assert len(inventory['missions']) == 68 and len(inventory['transverses']) == 36
+          assert Counter(item['etatSurMain'] for item in inventory['missions']) == Counter({'RACCORDE': 67, 'PARTIEL_MISSION': 1})
+          assert [len(entry['entries']) for entry in lot['lots']] == [8, 7, 9, 2]
+          assert len(lot['deliveries']) == 8
+          def requirements(data):
+              return [(group['priority'], row['id'], row['criterion'], row['status'])
+                      for group in data['lots'] for row in group['entries']]
+          assert requirements(lot) == requirements(prev)
+          assert all(item['status'].lower() == 'partiel' for group in lot['lots'] for item in group['entries'] if item['id'] in ('R2-M017','W3-S10'))
+          bible_source = inventory['sourceDocument']
+          assert bible_source['commit'] == '6c463e92e71d702d5d2095d0b6a878d86fc24cf4'
+          binary = Path(bible_source['path']).read_bytes()
+          assert hashlib.sha1(b'blob '+str(len(binary)).encode()+bytes([0])+binary).hexdigest() == bible_source['blob']
+          lines = binary.decode('utf8').splitlines()
+          for item in inventory['missions']:
+              assert lines[item['table']['ligne']-1].startswith(f"| {item['ordre']} | {item['id']} | ")
+              anchor = '## Acte V — La Longue Chasse' if item['id']=='R2-M024' else f"### {item['id']} — "
+              assert lines[item['fiche']-1].startswith(anchor)
+          status = {p['pr']:p['fusionnee'] for p in inventory['aventants']}
+          assert all(status[n] for n in (213,214,215)) and status[216] is False and 217 not in status
+          for path, expected in [(catalogue,['Synthèse','Campagne','Transverses','Avenants','Preuves']),
+                                 (lotus,['Synthèse','P0','P1','P2','P3','Livraisons'])]:
+              with ZipFile(path.with_suffix('.xlsx')) as archive:
+                  assert archive.testzip() is None and len(set(archive.namelist())) == len(archive.namelist())
+                  for name in archive.namelist():
+                      if name.endswith(('.xml','.rels')):
+                          ET.fromstring(archive.read(name))
+                  sheets = [s.attrib['name'] for s in ET.fromstring(archive.read('xl/workbook.xml')).findall('.//{*}sheet')]
+                  assert sheets == expected
+              print('OOXML VALID', path.name, expected)
+          PY
+      - name: Committer les quatre artefacts sur la branche de travail
+        run: |
+          set -euo pipefail
+          git add production/INVENTAIRE_BIBLE_20261127.json production/INVENTAIRE_BIBLE_20261127.xlsx production/YAUTJA_LOTS_P0_P3_LOT11_20261121.json production/YAUTJA_LOTS_P0_P3_LOT11_20261121.xlsx
+          test "$(git diff --cached --name-only | wc -l)" -eq 4
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Actualiser l’inventaire Excel et livrer le lot XI"
+          git push origin "HEAD:refs/heads/codex/classeurs-lot-xi-20261128"
+          git rev-parse HEAD
+          git ls-tree HEAD production/INVENTAIRE_BIBLE_20261127.json production/INVENTAIRE_BIBLE_20261127.xlsx production/YAUTJA_LOTS_P0_P3_LOT11_20261121.json production/YAUTJA_LOTS_P0_P3_LOT11_20261121.xlsx
+      - name: Conserver les quatre artefacts du lot XI
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: classeurs-lot-xi
+          path: |
+            production/INVENTAIRE_BIBLE_20261127.json
+            production/INVENTAIRE_BIBLE_20261127.xlsx
+            production/YAUTJA_LOTS_P0_P3_LOT11_20261121.json
+            production/YAUTJA_LOTS_P0_P3_LOT11_20261121.xlsx
+          if-no-files-found: ignore
