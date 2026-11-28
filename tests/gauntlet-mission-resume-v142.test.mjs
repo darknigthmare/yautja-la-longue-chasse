@@ -125,7 +125,12 @@ test("GameClient writes launch-time visual identity, preserves it across writes,
   assert.match(client,/resumed\.configuration,/);
   assert.match(client,/gauntletVariantId=\{huntResumePayload\?\.gauntletVariantId \?\? hunterGauntlet\.equippedId\}/);
   assert.match(runtime,/const \[gauntletVisualId\]=useState\(\(\)=>gauntletVariantId \?\? "jungle-hunter"\)/);
-  assert.match(runtime,/loadGauntletRigPartV141\(gauntletVisualId,moduleId,loadImage,legacyPath\)/);
+  const runtimeAst=ts.createSourceFile("HuntCanvas.tsx",runtime,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+  const loads=matching(runtimeAst,node=>ts.isCallExpression(node)&&
+    ts.isIdentifier(node.expression)&&node.expression.text==="loadGauntletRigPartV141");
+  assert.equal(loads.length,1,"The worn gauntlet must be loaded by exactly one call in the hunt.");
+  assert.deepEqual(loads[0].arguments.map(node=>node.getText(runtimeAst)),
+    ["gauntletVisualId","moduleId","loadImage","legacyPath","gauntletColors"]);
   assert.ok(!read("app/game/systems/huntGauntletIdentityV142.ts").includes("damage"));
   assert.ok(!read("app/game/systems/huntGauntletIdentityV142.ts").includes("rewards"));
   assert.ok(!client.includes("setHuntResumePayload({snapshot: resumed.snapshot, retryCheckpoint: resumed.retryCheckpoint})"));
