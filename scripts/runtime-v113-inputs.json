@@ -407,6 +407,15 @@
     "tests/mount-expeditions-v153.test.mjs",
     "tests/companion-residence.test.mjs",
     "tests/helpers/origin-continuation-o6.mjs",
-    "tests/origin-endings-v170.test.mjs"
+    "tests/origin-endings-v170.test.mjs",
+    "public/game/warp/w01/tour.webp",
+    "public/game/warp/w01/champion-ready.webp",
+    "public/game/warp/w01/champion-guard.webp",
+    "public/game/warp/w01/champion-lunge.webp",
+    "public/game/warp/w01/champion-off-balance.webp",
+    "public/game/warp/w01/manifest.json",
+    "scripts/build-warp-w01-cliff-art.mjs",
+    "art-source/warp-w01-guet/champion-source.png",
+    "art-source/warp-w01-guet/tour-source.png"
   ]
 }

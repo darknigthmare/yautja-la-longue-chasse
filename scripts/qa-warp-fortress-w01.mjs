@@ -19,6 +19,7 @@ const warp = source.load("app/game/systems/warpEpochsV165.ts");
 const { W01_FJORD_ART, W01_FJORD_ROUTES } = source.load("app/game/systems/warpFjordW01.ts");
 const { W01_FORTRESS_APPROACH, W01_FORTRESS_HALL_ART, W01_FORTRESS_TABLE, W01_FORTRESS_TIDE_POST } =
   source.load("app/game/systems/warpFortressW01.ts");
+const cliff = source.load("app/game/systems/warpCliffW01.ts");
 const saves = source.load("app/game/save.ts");
 const archive = saves.parseSaveImport(saves.exportSave(fixture.save));
 assert.ok(archive.save, archive.failure);
@@ -29,10 +30,14 @@ assert.equal(archive.save.warpEpochsV165.activeWarpTripId, null);
 
 const report = {
   commit, finished: false,
-  fixture: "Le rang, la coque personnelle, Adjutant et le module Warp sont admis par les réducteurs de campagne. Chromium engage les deux voyages, joue les deux relevés et reprend la seconde visite à froid.",
+  fixture: "Le rang, la coque personnelle, Adjutant et le module Warp sont admis par les réducteurs de campagne. Chromium joue les trois visites, reprend les deux scènes à froid et rapporte l’agrafe ou rejoint le repli.",
   assets: {}, runs: [],
 };
+const cliffManifest = JSON.parse(await readFile("public/game/warp/w01/manifest.json", "utf8"));
+const cliffArt = cliffManifest.assets.map(asset => [asset.path, asset.sha256]);
+assert.deepEqual(cliffArt.map(([path]) => path).sort(), Object.values(cliff.W01_CLIFF_ART).sort());
 const assets = [
+  ...cliffArt,
   [W01_FJORD_ART.shore, "4f609e1a0d735adc432bde47ca8301e67935b86efcf8d03c16edba54d7f2c306"],
   [W01_FJORD_ART.winch, "fb177940461c567d2e94f641eaa3b8696e39630e59a737d9752a32986b28edd1"],
   [W01_FORTRESS_HALL_ART, "1ff5eaa3635ea059dde6bdc75025174e179c1306e246aefd29530df20382fb44"],
@@ -54,7 +59,7 @@ try {
 
   for (const [route, width] of [["quai", 390], ["falaise", 1440]]) {
     const context = await browser.newContext({
-      viewport: { width, height: 940 }, reducedMotion: "reduce",
+      viewport: { width, height: 940 }, reducedMotion: route === "quai" ? "reduce" : "no-preference",
       storageState: { cookies: [], origins: [{ origin, localStorage: [{ name: fixture.key, value: JSON.stringify(archive.save) }] }] },
     });
     page = await context.newPage();
@@ -162,6 +167,99 @@ try {
     assert.deepEqual(disk.inventory, archive.save.inventory);
     assert.deepEqual(errors, []);
     report.runs.push({ route, width, tripId: visit.fortressW01.tripId, durableReload: true, controls: route === "falaise" ? "keyboard" : "buttons" });
+    const duel = panel.locator("[data-warp-cliff]");
+    const cliffAct = kind => duel.locator('[data-cliff-act="' + kind + '"]');
+    const response = choice => duel.locator('[data-cliff-response="' + choice + '"]').click();
+    const poses = { cover: "guard", step: "lunge", strike: "off-balance" };
+    const checkedPoses = new Set();
+    async function verifyChampion(pose) {
+      const frame = duel.locator("[data-cliff-champion]");
+      assert.equal(await frame.getAttribute("data-cliff-champion"), pose);
+      const paint = await frame.evaluate(node => {
+        const style = getComputedStyle(node);
+        return { background: style.backgroundImage, animation: style.animationName };
+      });
+      assert.ok(paint.background.includes(cliff.W01_CLIFF_ART[pose]), pose);
+      if (route === "quai") assert.equal(paint.animation, "none");
+      else assert.notEqual(paint.animation, "none");
+      checkedPoses.add(pose);
+    }
+    await depart();
+    await duel.waitFor();
+    assert.equal(await panel.getAttribute("data-warp-trip"), "warp-trip-3");
+    assert.ok(await cliffAct("tracks").isDisabled());
+    const towerPaint = await duel.locator("[data-cliff-tower]").evaluate(node => getComputedStyle(node).backgroundImage);
+    assert.ok(towerPaint.includes(cliff.W01_CLIFF_ART.tour));
+    await page.evaluate(async entries => {
+      await Promise.all(entries.map(async asset => {
+        const image = new Image();
+        image.src = asset.path;
+        await image.decode();
+        if (image.naturalWidth !== asset.width || image.naturalHeight !== asset.height) throw new Error(asset.path);
+      }));
+    }, cliffManifest.assets);
+    await verifyChampion("ready");
+    await walk(duel, "cliff", cliff.W01_CLIFF.tracks);
+    await cliffAct("tracks").click();
+    const shelter = route === "falaise" ? "ridge" : "wall";
+    await walk(duel, "cliff", cliff.W01_CLIFF[shelter]);
+    await duel.locator('[data-cliff-shelter="' + shelter + '"]').click();
+    await walk(duel, "cliff", cliff.W01_CLIFF.duel);
+    await cliffAct("duel").click();
+    await verifyChampion(route === "quai" ? "guard" : "lunge");
+    await response("strike");
+    await page.reload();
+    await open();
+    assert.equal(await duel.getAttribute("data-cliff-errors"), "1");
+    assert.equal(Number(await duel.getAttribute("data-cliff-position")), cliff.W01_CLIFF.duel);
+    await verifyChampion(route === "quai" ? "guard" : "lunge");
+    await capture("contre-chasse", duel);
+    if (route === "quai") {
+      for (const choice of ["cover", "strike", "step", "strike", "cover", "strike"]) {
+        const needsCapture = !checkedPoses.has(poses[choice]);
+        await verifyChampion(poses[choice]);
+        if (needsCapture) await capture("champion-" + poses[choice], duel);
+        await response(choice);
+      }
+      await verifyChampion("ready");
+      assert.deepEqual([...checkedPoses].sort(), Object.values(poses).concat("ready").sort());
+      await walk(duel, "cliff", cliff.W01_CLIFF.clasp);
+      await cliffAct("clasp").click();
+      assert.equal((await saved()).warpEpochsV165.branchVisitState["W-01"].trophy, null);
+      await walk(duel, "cliff", 0);
+      await cliffAct("return").click();
+      const record = panel.locator("[data-warp-cliff-register]");
+      await record.waitFor();
+      await page.reload();
+      await open();
+      await record.waitFor();
+      await capture("agrafe", record);
+      const end = await saved();
+      assert.equal(end.warpEpochsV165.branchVisitState["W-01"].trophy?.id, cliff.W01_CLASP_TROPHY);
+      assert.equal(end.warpEpochsV165.branchVisitState["W-01"].deadIds.length, 0);
+      assert.deepEqual(end.profile, archive.save.profile);
+      assert.deepEqual(end.trophies, archive.save.trophies);
+      assert.ok(saves.parseSaveImport(saves.exportSave(end)).save);
+      report.runs.at(-1).cliff = { result: "trophy", checkpointReload: true, poses: [...checkedPoses], reducedMotion: true };
+    } else {
+      await response("strike");
+      await response("strike");
+      assert.equal(await duel.getAttribute("data-cliff-phase"), "retreat");
+      assert.ok(await cliffAct("retreat").isDisabled());
+      await walk(duel, "cliff", 0);
+      await cliffAct("retreat").click();
+      await duel.waitFor({ state: "hidden" });
+      const end = await saved();
+      assert.equal(end.warpEpochsV165.branchVisitState["W-01"].trophy, null);
+      assert.deepEqual(end.warpEpochsV165.branchVisitState["W-01"].fortressW01, visit.fortressW01);
+      await depart();
+      await duel.waitFor();
+      assert.equal(await panel.getAttribute("data-warp-trip"), "warp-trip-4");
+      assert.equal(await duel.getAttribute("data-cliff-phase"), "tracks");
+      await verifyChampion("ready");
+      report.runs.at(-1).cliff = { result: "retreat", checkpointReload: true, retryAvailable: true, poses: [...checkedPoses], reducedMotion: false };
+    }
+    assert.deepEqual(errors, []);
     await context.close();
     page = undefined;
   }
