@@ -14,7 +14,7 @@ const modules = [
   "export {migrateLegacyCampaignSlot, saveCampaignCheckpoint, loadCampaignSlots} from './app/game/systems/campaignSlots.ts';",
   "export {MISSION_BY_ID} from './app/game/data.ts';",
   "export {applyTrophyUsageV147} from './app/game/systems/trophyUsagesV147.ts';",
-  "export {createMobilityLedger} from './app/game/systems/mobility/ledger.ts';",
+  "export {createMobilityLedger, TROPHY_HALL_REFIT_MARKS} from './app/game/systems/mobility/ledger.ts';",
   "export {atMobilityForge} from './app/game/systems/mobility/access.ts';",
   "export {HOMEWORLD_BUILDINGS_V77} from './app/game/systems/homeworldWorldV77.ts';",
   "export {homeworldBuildingDoorwayV64} from './app/game/systems/homeworldGeometryV64.ts';",
@@ -97,7 +97,7 @@ const seed = initialCampaign();
 const storageKey = domain.SAVE_STORAGE_KEY;
 const report = {
   passed: false,
-  fixture: 'Licensed Blooded, living trophy prepared/displayed and successful Serekh result recorded by the real reducers. The save starts outside the Forge with no vehicle or mobility reward. The recipe walks through the native door to the real counter. All pilot controls are real keyboard input.',
+  fixture: 'Licensed Blooded with a prepared, displayed trophy and the Serekh result recorded by the real reducers. Native paths visit the Forge and walk through a lift to the trophy hall before the refit; the three vehicles use keyboard input.',
   build: process.env.YAUTJA_QA_RUNTIME_COMMIT ?? null,
   runs: [],
   errors: [],
@@ -156,6 +156,9 @@ try {
     if (await section.isVisible()) await section.click();
     await page.locator('[data-menu-action="continue"]').click();
     await page.bringToFront();
+    await openForge();
+  }
+  async function openForge() {
     const hub = page.locator('[data-homeworld-hub][data-homeworld-motion-ready="true"]');
     await hub.waitFor({ timeout: 90000 });
     if (await hub.getAttribute('data-homeworld-interior-id') === null) {
@@ -171,9 +174,42 @@ try {
     await page.locator('[data-mobility-garage]').waitFor();
     assert(domain.atMobilityForge(await read()));
   }
+  async function refitHall() {
+    await click('Retour au comptoir des Forges');
+    await click('Rejoindre le vaisseau');
+    const ship = page.locator('[data-ship-interior="2.5d"]:visible');
+    await ship.waitFor();
+    await ship.locator('[data-ship-plan-toggle]').click();
+    await ship.locator('[data-ship-guide="trophy-hall"]').click();
+    const lift = ship.locator('[data-door-ready="true"]').filter({ has: page.locator('[data-ship-door-target="trophy-hall"]') });
+    await lift.waitFor();
+    await ship.focus();
+    await page.keyboard.press(seed.settings.controlBindings['hunt.interact'][0]);
+    const hall = page.locator('[data-ship-interior="2.5d"][data-ship-room="trophy-hall"]:visible');
+    await hall.waitFor();
+    await hall.locator('[data-ship-service-target="trophy-hall"][data-service-ready="true"]').waitFor();
+    assert.equal(await hall.getAttribute('data-trophy-hall-slots'), '4');
+    await hall.focus();
+    await page.keyboard.press(seed.settings.controlBindings['hunt.interact'][0]);
+    await page.locator('[data-trophy-hall-refit="available"]').waitFor();
+    await click('Agrandir la salle · ' + domain.TROPHY_HALL_REFIT_MARKS + ' Marques');
+    await page.locator('[data-trophy-hall-refit="installed"]').waitFor();
+    const updated = await read();
+    assert.equal(updated.mobilityV1.trophyHallRefit.trophyId, trophyId);
+    assert.equal(updated.mobilityV1.owned.filter(item => item.id === 'trophy_carrier').length, 1);
+    report.trophyHallRefit = updated.mobilityV1.trophyHallRefit;
+    await page.screenshot({ path: join(output, 'salle-trophees-agrandie.png') });
+    await page.keyboard.press('Escape');
+    await hall.waitFor();
+    assert.equal(await hall.getAttribute('data-trophy-hall-slots'), '6');
+    await click('Yautja Prime · monde natal');
+    await openForge();
+  }
+
   const models = [
     { id: 'sand_skimmer', route: 'dunes-crossing', action: 'Rejoindre la piste des dunes', mass: 25 },
-    { id: 'trophy_carrier', route: 'trophy-convoy', action: 'Emprunter le porteur du clan', mass: 75 },
+    { id: 'trophy_carrier', route: 'trophy-convoy', action: 'Emprunter le porteur du clan', mass: 75, loaned: true },
+    { id: 'trophy_carrier', route: 'trophy-convoy', action: 'Piloter le porteur personnel', mass: 75, refit: true },
   ];
   const [advance, left, right, brake, interact] =
     ['hunt.moveUp', 'hunt.moveLeft', 'hunt.moveRight', 'hunt.jump', 'hunt.interact'].map(id => seed.settings.controlBindings[id][0]);
@@ -183,6 +219,7 @@ try {
   assert.equal(before.mobilityV1.owned.length, 0);
 
   for (const model of models) {
+    if (model.refit) await refitHall();
     await page.locator('[data-mobility-model="' + model.id + '"]').click();
     const preview = await page.locator('[aria-label][class] img[src*="mobility/v1"]').first().getAttribute('src');
     if (model.id === 'sand_skimmer') {
@@ -195,6 +232,7 @@ try {
     await click(model.action);
     const yard = page.locator('[data-mobility-yard][data-route="' + model.route + '"]');
     await yard.waitFor();
+    assert.equal(await yard.getAttribute('data-loaned'), String(!!model.loaned));
     assert.equal(await yard.getAttribute('data-paused'), 'true');
     await click('Reprendre la conduite');
     let stage = 0, reloaded = false, held = new Set();
@@ -209,7 +247,7 @@ try {
           await click('Pause et enregistrer');
           const active = (await read()).mobilityV1.active;
           assert.equal(active.course.cargoKg, model.mass);
-          await page.screenshot({ path: join(output, model.route + '-charge.png') });
+          await page.screenshot({ path: join(output, model.route + (model.refit ? '-personnel' : '') + '-charge.png') });
           await page.reload({ waitUntil: 'networkidle' });
           await openFromMenu();
           await yard.waitFor();
@@ -250,10 +288,15 @@ try {
     const after = await read();
     assert.equal(after.mobilityV1.lastReport.result, 'passed');
     assert.equal(after.mobilityV1.lastReport.modelId, model.id);
-    assert.deepEqual(after.mobilityV1.owned.map(item => item.id), ['sand_skimmer']);
+    assert.deepEqual(after.mobilityV1.owned.map(item => item.id), model.refit ? ['sand_skimmer', 'trophy_carrier'] : ['sand_skimmer']);
+    if (model.refit) {
+      const personal = after.mobilityV1.owned.find(item => item.id === model.id);
+      assert(personal.distance > 1500 && personal.energy < 100);
+    }
     assert.equal(after.mobilityV1.trainingReward, null);
     assert.equal(after.mobilityV1.forgeDelivery, undefined);
-    assert.deepEqual(after.profile, before.profile);
+    assert.deepEqual(after.profile, { ...before.profile,
+      clanMarks: before.profile.clanMarks - (model.refit ? domain.TROPHY_HALL_REFIT_MARKS : 0) });
     assert.deepEqual(after.trophyUsagesV147, before.trophyUsagesV147);
     assert.deepEqual(after.trophies, before.trophies);
     assert.equal(domain.parseSaveImport(JSON.stringify(after)).failure, null);
