@@ -147,11 +147,17 @@ test("only the selected hunter disc follows its aimed direction, with capped cur
   assert(a.projectile.velocityY > 0 && a.projectile.velocityY < 44);
   assert(Math.abs(Math.hypot(a.projectile.velocityX, a.projectile.velocityY) - 820) < 0.01);
 
-  for (const restriction of [{ slot:0 }, { hostile:true }, { blocked:true }]) {
+  const jammed = fixture({ weaponId:"smart-disc", recovery:"return", weaponSlotIndex:1,
+    outboundSeconds:0.5, flightSpeed:820, velocityX:820 });
+  jammed.state.player = { ...jammed.state.player, activeWeaponSlot:1, aiming:true, aimAngle:Math.PI / 2 };
+  jammed.state.energyWeaponsLocked = true;
+  jammed.step();
+  assert.equal(jammed.projectile.velocityY, a.projectile.velocityY, "the Guardian field leaves kinetic guidance available");
+
+  for (const restriction of [{ slot:0 }, { hostile:true }, { aim:false }]) {
     const b = fixture({weaponId:"smart-disc", recovery:"return", weaponSlotIndex:1, hostile:!!restriction.hostile,
       outboundSeconds:0.5, flightSpeed:820, velocityX:820});
-    b.state.player = {...b.state.player, activeWeaponSlot:restriction.slot ?? 1, aiming:true, aimAngle:Math.PI / 2};
-    b.state.energyWeaponsLocked = restriction.blocked;
+    b.state.player = {...b.state.player, activeWeaponSlot:restriction.slot ?? 1, aiming:restriction.aim ?? true, aimAngle:Math.PI / 2};
     b.step();
     assert.equal(b.projectile.y, 50);
     assert.equal(b.projectile.velocityY, 0);

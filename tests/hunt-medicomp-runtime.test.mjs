@@ -14,6 +14,7 @@ export { makeGameState, stepGame, hurtPlayer, snapshot, captureCheckpoint, resto
   serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint };
 export { defaultSave } from "./save";
 export { MISSION_BY_ID } from "./data";
+export { DEFAULT_HUNT_ACCESSIBILITY_V112 } from "./systems/huntAccessibilityV112";
 export const decodeStoredCheckpoint = serialized => deserializeActiveHuntCheckpoint(JSON.parse(serialized));`,
     resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)),
     loader: "tsx",
@@ -164,4 +165,51 @@ test("legacy checkpoints load without a treatment and an invalid treatment is re
     assert.ok(encoded);
     assert.equal(runtime.decodeStoredCheckpoint(JSON.stringify(encoded)), null);
   }
+});
+
+
+test("latched aim interrupts treatment exactly like physical aim", () => {
+  const f = fixture();
+  const { player } = f.state;
+  f.input.accessibility = { ...runtime.DEFAULT_HUNT_ACCESSIBILITY_V112, aimInput: "toggle" };
+  const toggleAim = () => {
+    f.input.keyboardHeld.add("aim");
+    f.tick();
+    f.input.keyboardHeld.delete("aim");
+    f.tick();
+  };
+
+  toggleAim();
+  assert.equal(f.input.holdTogglesV112.aimLatched, true);
+  f.press("heal");
+  assert.equal(player.medicompTreatment, undefined);
+  assert.equal(player.medicomps, 1);
+
+  toggleAim();
+  f.press("heal");
+  f.tick(16);
+  assert.equal(player.weaponChargeSeconds, 0);
+  const remaining = player.medicompTreatment.remainingSeconds;
+  toggleAim();
+  assert.equal(player.medicompTreatment.interrupted, true);
+  assert.equal(player.medicompTreatment.remainingSeconds, remaining);
+  assert.equal(player.medicomps, 1);
+});
+
+test("a Wristcomp field survey interrupts a paid treatment without losing the dose", () => {
+  const f = fixture();
+  const { player } = f.state;
+  f.press("heal");
+  f.tick(45);
+  assert.equal(player.medicompTreatment.phase, "application");
+  const remaining = player.medicompTreatment.remainingSeconds;
+  f.press("wristcompTrack");
+  assert.equal(f.state.wristcomp.reading.mode, "tracks");
+  assert.equal(player.medicompTreatment.interrupted, true);
+  assert.equal(player.medicompTreatment.remainingSeconds, remaining);
+  assert.equal(player.medicomps, 0);
+  f.press("heal");
+  f.tick(80);
+  assert.equal(player.medicompTreatment, undefined);
+  assert.equal(player.medicomps, 0);
 });

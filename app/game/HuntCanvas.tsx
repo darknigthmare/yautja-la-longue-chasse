@@ -457,7 +457,7 @@ const CLIMB_TRAVERSAL = {
 const MEDICOMP_PHASE_SECONDS = { preparation: 0.65, application: 1.25 } as const;
 const MEDICOMP_INTERRUPTING_ACTIONS: readonly Action[] = [
   "left", "right", "up", "down", "jump", "melee", "weapon", "weaponOne", "weaponTwo",
-  "weaponNext", "mask", "scan", "cloak", "gearOne", "gearTwo", "interact", "podSelfDestruct",
+  "weaponNext", "mask", "scan", "wristcompTrack", "cloak", "gearOne", "gearTwo", "interact", "podSelfDestruct",
 ];
 
 interface MedicompTreatment {
@@ -7832,6 +7832,7 @@ function playerMeleeParry(state: GameState): void {
   forceDecloak(state);
   state.player.stamina -= staminaCost;
   state.player.weaponChargeSeconds = 0;
+  state.plasmaLock = null;
   state.player.melee = request.state;
   announce(state, "Parade armée : réponds pendant l'impact.", 1.1, "routine");
 }
@@ -7849,6 +7850,8 @@ function playerMeleeDodge(
   if (!request.accepted) return;
   forceDecloak(state);
   state.player.stamina -= staminaCost;
+  state.player.weaponChargeSeconds = 0;
+  state.plasmaLock = null;
   state.player.melee = request.state;
   state.player.invulnerability = Math.max(
     state.player.invulnerability,
@@ -8853,10 +8856,17 @@ function updateAimState(
     loadout,
     player.activeWeaponSlot,
   ).id;
-  const plasmaAiming = player.aiming && activeWeaponId === "plasma-caster";
+  const plasmaSelected = activeWeaponId === "plasma-caster";
+  const plasmaBlocked = state.trophyExtracting ||
+    Boolean(state.trophyVictory && !state.trophyVictory.complete) ||
+    state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure" ||
+    (player.melee?.phase ?? "idle") !== "idle" ||
+    (player.melee?.defensePhase ?? "neutral") !== "neutral" ||
+    Boolean(player.medicompTreatment && !player.medicompTreatment.interrupted);
+  const plasmaAiming = player.aiming && plasmaSelected && !plasmaBlocked;
   if (
     player.aiming &&
-    !(plasmaAiming && state.energyWeaponsLocked) &&
+    (!plasmaSelected || (plasmaAiming && !state.energyWeaponsLocked)) &&
     player.weaponCooldown <= 0 &&
     (activeWeaponId === "plasma-caster" || activeWeaponId === "yautja-bow")
   ) {
@@ -9056,8 +9066,8 @@ function updatePlayer(
   const climbAxis =
     (isHeld(input, "down") ? 1 : 0) - (isHeld(input, "up") ? 1 : 0);
   const medicompBusy = (player.medicompTreatment !== undefined || input.pressed.has("heal")) &&
-    (moveAxis !== 0 || climbAxis !== 0 || input.keyboardHeld.has("aim") || input.touchHeld.has("aim") ||
-      input.gamepadHeld.has("aim") || MEDICOMP_INTERRUPTING_ACTIONS.some(action => input.pressed.has(action)));
+    (moveAxis !== 0 || climbAxis !== 0 || isHeld(input, "aim") ||
+      MEDICOMP_INTERRUPTING_ACTIONS.some(action => input.pressed.has(action)));
   if (medicompBusy && player.medicompTreatment) interruptPlayerMedicomp(state);
   // Preparing a body occupies the hunter until they deliberately act again.
   // Preserve the input edge: its normal handler must still pay its cost once.
@@ -10979,7 +10989,7 @@ function updateProjectiles(
             Math.hypot(projectile.velocityX, projectile.velocityY),
           catchRadius: state.player.width * 0.42,
           steeringAngle: !projectile.hostile && projectile.weaponSlotIndex === state.player.activeWeaponSlot &&
-            state.player.aiming && !state.energyWeaponsLocked
+            state.player.aiming
             ? state.player.aimAngle
             : undefined,
         },
