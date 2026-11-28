@@ -49,7 +49,7 @@ import { TWILIGHT_AMBITIONS_O6, TWILIGHT_CHOICES_O6, TWILIGHT_LABELS_O6, recordT
 import HomeworldTwilightReturnO6 from "./HomeworldTwilightReturnO6";
 import HomeworldHorizonsO6 from "./HomeworldHorizonsO6";
 import { HORIZON_IDS_O6, HORIZON_LABELS_O6, horizonActionLabelO6, horizonIdO6, horizonInteractionO6,
-  horizonSiteO6, horizonSitesO6, horizonSummaryO6, recordHorizonsO6, type HorizonsRecordO6 } from "./systems/originHorizonsO6";
+  horizonMissionStageO6, horizonSiteO6, horizonSitesO6, horizonSummaryO6, recordHorizonsO6, type HorizonsRecordO6 } from "./systems/originHorizonsO6";
 import { atRivalWorkshopO6, RIVAL_WORKSHOP_O6 } from "./systems/originRivalRacePlaceO6";
 import { recordTownBellOrderO6, townBellActionsO6, type TownBellActionO6, type TownBellRecordO6 } from "./systems/originTownBellO6";
 import { townBellActionAtO6, townBellAtSiteO6, townBellReplyO6, townBellSiteO6,
@@ -1832,6 +1832,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
   const twilightFirst = twilightActions[0];
   const twilightAction = !transitV77 && !skiffV77 ? twilightInteractionO6(save, levelIdV77, actor, interiorId) : undefined;
   const horizonRecord = save.originV151?.horizonsO6;
+  const horizonMissionStage = horizonMissionStageO6(save);
   const horizonSites = horizonSitesO6(save);
   const horizonAction = !transitV77 && !skiffV77 ? horizonInteractionO6(save, levelIdV77, actor, interiorId) : undefined;
   const horizonChoiceReady = horizonAction === "saar" && horizonRecord?.journal.length === 4;
@@ -2011,11 +2012,14 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
         <button type="button" key={choice} data-o6-twilight-choice={choice} disabled={blocked}
           onClick={chooseTwilightReturnO6}>{TWILIGHT_CHOICES_O6[choice]}</button>)}
     </section>}
-    {!dialog && (horizonSites.length > 0 || (horizonTerrain && horizonChoice?.kind === "choose")) &&
+    {!dialog && horizonMissionStage !== null &&
       <section className={styles.youthHudV64} aria-label="Les trois horizons de la terrasse"
-        data-o6-horizons={horizonRecord?.journal.length ?? 0}>
+        data-o6-horizons={horizonRecord?.journal.length ?? 0} data-o6-horizon-stage={horizonMissionStage}>
         <strong>Trois horizons depuis la terrasse</strong>
-        {horizonChoice?.kind === "choose" ? <p>Projet retenu · {HORIZON_LABELS_O6[horizonChoice.horizon]}</p>
+        {horizonChoice?.kind === "choose" ? <>
+          <p>Projet retenu · {HORIZON_LABELS_O6[horizonChoice.horizon]}</p>
+          <p data-o6-horizon-next>Rejoins l’atelier des trophées pour examiner les fins de ta voie.</p>
+        </>
           : <p>{horizonTerrain ? horizonSites.map(site => horizonActionLabelO6(site, horizonRecord?.journal.length === 4)).join(" · ")
             : "Rejoins Saar sur la terrasse du Conseil."}</p>}
         {horizonRecord?.journal.filter(event => event.kind === "prepare").map(event =>
