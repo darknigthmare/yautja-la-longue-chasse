@@ -1590,6 +1590,24 @@ jobs:
       - name: Preserve both V113 production certificates and their exact historical freeze
         if: ${{ matrix.audit_group == 'history' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/v113-production-history.test.mjs
+      - name: Materialize every canonical runtime input before the inventory check
+        # The partial checkout leaves artwork out; the inventory check reads every file it lists (same step as ship-interior-25d.yml).
+        if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { existsSync, readFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const { entries, files } = JSON.parse(readFileSync('docs/qa/current-integration-20261103/runtime-inputs.json', 'utf8'));
+          const paths = entries.map(entry => entry.path);
+          assert.equal(paths.length, files, 'The canonical runtime count must match its entries');
+          for (const file of paths) {
+            assert.match(file, /^[A-Za-z0-9._/-]+$/);
+            assert.ok(file.split('/').every(part => part && part !== '.' && part !== '..'));
+          }
+          execFileSync('git', ['sparse-checkout', 'add', '--stdin'], {input: paths.map(file => '/' + file).join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit']});
+          assert.deepEqual(paths.filter(file => !existsSync(file)), [], 'Every canonical runtime input must exist in this exact commit');
+          NODE
       - name: Verify the consolidated runtime inventory and every current V113 model
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: |
