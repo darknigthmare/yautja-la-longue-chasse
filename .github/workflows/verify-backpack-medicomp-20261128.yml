@@ -11,12 +11,12 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: '7fb1afcdd64cdb52baffd859834131704e4a002c'
+      ASSET_RACCORDS_SOURCE_COMMIT: '8d5d27046eb1a886f4c7648ffa51cbaef30bb5b3'
     steps:
       - name: Checkout Medicomp candidate
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '7fb1afcdd64cdb52baffd859834131704e4a002c'
+          ref: '8d5d27046eb1a886f4c7648ffa51cbaef30bb5b3'
           persist-credentials: false
           fetch-depth: 12
           filter: blob:none
