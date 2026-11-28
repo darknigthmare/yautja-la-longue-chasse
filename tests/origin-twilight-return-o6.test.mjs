@@ -81,8 +81,12 @@ test("A wrong site, altered evidence, or stale write cannot advance the receipt;
   assert.equal(twilight.keepsTwilightReturnO6(active, full), false);
   const profile = { ...full.profile, rankId: "elite", acquiredRankIdV166: "elite" };
   const workshop = { rankId: profile.rankId, atWorkshop: true };
-  const seen = trail.examineEndingV170(full.originV151, "O6-E1", workshop);
-  assert.ok(seen.ok);
+  // A prior workshop visit saved before the O6-M28 admission was enforced.
+  const visitedBeforeM28 = { ...full.originV151,
+    consumed: [...full.originV151.consumed, "O6-M29:visited"],
+    ending: { version: 1, selectionVisited: true, originEndingId: null, endingChoiceConfirmed: false, endingRealized: false } };
+  const seen = trail.examineEndingV170(visitedBeforeM28, "O6-E1", workshop);
+  assert.ok(seen.ok, seen.reason);
   const chosen = trail.confirmEndingV170(seen.state, "O6-E1", "O6-E1", workshop);
   assert.ok(chosen.ok);
   const late = { ...full, profile, originV151: chosen.state };
