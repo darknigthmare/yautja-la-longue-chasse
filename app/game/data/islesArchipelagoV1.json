@@ -12,8 +12,8 @@
    "outline": [[0.41, 5.37], [0.62, 5.25], [3.2, 5.29], [3.66, 6.09], [3.3, 6.92], [1.86, 7.48], [0.82, 7.62], [0.41, 6.81], [0.33, 5.89]],
    "zones": [
     {"id": "1N.1", "name": "Les Hauts", "at": [1.865, 6.99], "stamp": "none"},
-    {"id": "1N.2", "name": "Le mur", "at": [2.46, 6.175], "stamp": "ruins"},
-    {"id": "1N.3", "name": "Site de l’incident", "at": [0.962, 5.886], "stamp": "ruins"},
+    {"id": "1N.2", "name": "Le mur", "at": [2.46, 6.175], "stamp": "quarantine-wall", "angle": 90},
+    {"id": "1N.3", "name": "Site de l’incident", "at": [0.962, 5.886], "stamp": "argos-camp"},
     {"id": "1N.4", "name": "Ashgrove, ville abandonnée", "at": [0.855, 7.023], "stamp": "town"},
     {"id": "1N.5", "name": "Banlieue figée", "at": [1.797, 5.527], "stamp": "village"},
     {"id": "1N.6", "name": "Port d’Ashgrove", "at": [3.044, 5.417], "stamp": "town"}
@@ -29,10 +29,10 @@
    "outline": [[0.46, 7.72], [1.86, 7.62], [3.22, 7.06], [3.59, 7.95], [3.56, 9.7], [2.63, 10.53], [2.58, 10.99], [2.06, 11.33], [1.39, 11.23], [0.62, 10.27], [0.41, 8.98]],
    "zones": [
     {"id": "1S.1", "name": "Désert ouvert et canyons", "at": [1.444, 8.049], "stamp": "none"},
-    {"id": "1S.2", "name": "La Route 9", "at": [2.285, 10.199], "stamp": "none"},
+    {"id": "1S.2", "name": "La Route 9", "at": [2.285, 10.199], "stamp": "motel", "angle": 90},
     {"id": "1S.3", "name": "Dustwater", "at": [2.255, 8.81], "stamp": "town"},
-    {"id": "1S.4", "name": "Mine et Speedway", "at": [2.935, 7.815], "stamp": "industrial"},
-    {"id": "1S.5", "name": "Zone militaire cachée", "at": [1.203, 9.403], "stamp": "industrial"},
+    {"id": "1S.4", "name": "Mine et Speedway", "at": [2.935, 7.815], "stamp": "mine"},
+    {"id": "1S.5", "name": "Zone militaire cachée", "at": [1.203, 9.403], "stamp": "military-base"},
     {"id": "1S.6", "name": "Sous-sols du désert", "at": [1.79, 11.067], "stamp": "none"}
    ],
    "climate": "aride"
@@ -45,13 +45,13 @@
    "biome": "forêt de pins",
    "outline": [[0.05, 2.48], [0.52, 1.76], [1.44, 1.35], [3.09, 1.81], [5.05, 1.76], [8.2, 1.78], [8.04, 2.9], [7.58, 4.13], [6.91, 4.49], [4.02, 4.39], [3.87, 5.22], [0.31, 5.19], [0.31, 4.03], [0.05, 3.57]],
    "zones": [
-    {"id": "2.1", "name": "Forêt de pins", "at": [2.2, 2.0], "stamp": "none"},
-    {"id": "2.2", "name": "Montagne et lac", "at": [5.4, 2.1], "stamp": "none"},
+    {"id": "2.1", "name": "Forêt de pins", "at": [2.2, 2.0], "stamp": "sawmill"},
+    {"id": "2.2", "name": "Montagne et lac", "at": [5.4, 2.1], "stamp": "fire-tower"},
     {"id": "2.3", "name": "Maple Hollow, zone résidentielle", "at": [4.3, 4.3], "stamp": "village"},
     {"id": "2.4", "name": "Petite ville de Maple Hollow", "at": [5.3, 4.25], "stamp": "town"},
-    {"id": "2.5", "name": "Zone du lycée", "at": [4.8, 3.85], "stamp": "village"},
+    {"id": "2.5", "name": "Zone du lycée", "at": [4.8, 3.85], "stamp": "school"},
     {"id": "2.6", "name": "Parc de Maple Hollow", "at": [4.75, 4.55], "stamp": "none"},
-    {"id": "2.7", "name": "Harvest Flats, zone agricole", "at": [2.4, 4.4], "stamp": "village"}
+    {"id": "2.7", "name": "Harvest Flats, zone agricole", "at": [2.4, 4.4], "stamp": "farm"}
    ],
    "climate": "tempéré froid"
   },
@@ -64,8 +64,8 @@
    "outline": [[5.98, 8.46], [6.24, 8.0], [6.7, 7.79], [7.32, 8.05], [7.58, 8.57], [7.56, 9.13], [6.7, 9.21], [6.19, 9.03]],
    "zones": [
     {"id": "3.1", "name": "Le volcan", "at": [6.784, 8.53], "stamp": "none"},
-    {"id": "3.2", "name": "Sulfur Springs et la géothermie", "at": [7.321, 8.92], "stamp": "village"},
-    {"id": "3.3", "name": "Le Vieux Port", "at": [7.132, 8.036], "stamp": "none"}
+    {"id": "3.2", "name": "Sulfur Springs et la géothermie", "at": [7.321, 8.92], "stamp": "geothermal"},
+    {"id": "3.3", "name": "Le Vieux Port", "at": [7.132, 8.036], "stamp": "harbor", "angle": 180}
    ],
    "climate": "tropical d’altitude"
   },
@@ -178,9 +178,9 @@
    "biome": "lande",
    "outline": [[9.3, 1.75], [9.9, 1.6], [10.5, 1.75], [10.7, 2.2], [10.3, 2.6], [9.6, 2.65], [9.2, 2.25]],
    "zones": [
-    {"id": "7.1", "name": "La lande", "at": [9.487, 2.061], "stamp": "none"},
+    {"id": "7.1", "name": "La lande", "at": [9.487, 2.061], "stamp": "croft"},
     {"id": "7.2", "name": "Les falaises", "at": [10.554, 2.214], "stamp": "none"},
-    {"id": "7.3", "name": "L’église et le cimetière", "at": [9.983, 2.398], "stamp": "ruins"},
+    {"id": "7.3", "name": "L’église et le cimetière", "at": [9.983, 2.398], "stamp": "church"},
     {"id": "7.4", "name": "Le phare", "at": [10.084, 1.711], "stamp": "camp"}
    ],
    "climate": "océanique frais"
@@ -193,7 +193,7 @@
    "biome": "tropical",
    "outline": [[5.75, 9.75], [5.98, 9.55], [6.34, 9.55], [6.96, 9.91], [6.8, 10.06], [6.08, 10.08], [5.77, 9.96]],
    "zones": [
-    {"id": "8.1", "name": "Le manoir", "at": [6.194, 9.838], "stamp": "village"},
+    {"id": "8.1", "name": "Le manoir", "at": [6.194, 9.838], "stamp": "manor", "angle": 90},
     {"id": "8.2", "name": "Les jardins et la plage", "at": [6.864, 9.92], "stamp": "none"},
     {"id": "8.3", "name": "La jungle privée", "at": [6.388, 9.843], "stamp": "none"},
     {"id": "8.4", "name": "L’embarcadère", "at": [5.812, 9.778], "stamp": "none"}
@@ -208,11 +208,11 @@
    "biome": "jungle",
    "outline": [[6.89, 10.47], [7.32, 10.3], [8.25, 10.34], [8.61, 10.73], [8.35, 11.09], [7.63, 11.11], [7.01, 10.83]],
    "zones": [
-    {"id": "9.1", "name": "L’autel yautja", "at": [8.013, 10.804], "stamp": "camp"},
+    {"id": "9.1", "name": "L’autel yautja", "at": [8.013, 10.804], "stamp": "pyramid"},
     {"id": "9.2", "name": "Les chutes et le repaire", "at": [7.187, 10.594], "stamp": "camp"},
     {"id": "9.3", "name": "Le fleuve", "at": [7.632, 10.555], "stamp": "none"},
     {"id": "9.4", "name": "Camp des braconniers", "at": [7.694, 10.883], "stamp": "camp"},
-    {"id": "9.5", "name": "Fouilles archéologiques", "at": [8.3, 10.737], "stamp": "camp"},
+    {"id": "9.5", "name": "Fouilles archéologiques", "at": [8.3, 10.737], "stamp": "dig"},
     {"id": "9.6", "name": "Piste cachée", "at": [7.424, 10.771], "stamp": "camp"},
     {"id": "9.7", "name": "Port-Tahren", "at": [8.047, 10.385], "stamp": "village"},
     {"id": "9.8", "name": "La canopée", "at": [7.885, 10.584], "stamp": "none"}
@@ -230,7 +230,7 @@
     {"id": "11.1", "name": "Porto Solana", "at": [5.168, 4.818], "stamp": "village"},
     {"id": "11.2", "name": "Les terrasses", "at": [6.7, 5.9], "stamp": "none"},
     {"id": "11.3", "name": "La garrigue", "at": [6.526, 6.191], "stamp": "none"},
-    {"id": "11.4", "name": "Les ruines antiques", "at": [5.218, 5.991], "stamp": "ruins"},
+    {"id": "11.4", "name": "Les ruines antiques", "at": [5.218, 5.991], "stamp": "amphitheatre"},
     {"id": "11.5", "name": "Les calanques", "at": [6.4, 4.781], "stamp": "none"}
    ],
    "climate": "méditerranéen"
@@ -244,7 +244,7 @@
    "outline": [[4.54, 8.15], [4.95, 7.95], [5.69, 7.9], [5.72, 8.88], [5.36, 9.31], [4.95, 9.29], [4.64, 8.67]],
    "zones": [
     {"id": "12.1", "name": "Les bayous", "at": [4.884, 8.898], "stamp": "none"},
-    {"id": "12.2", "name": "Bayou Cross", "at": [5.629, 8.193], "stamp": "village"},
+    {"id": "12.2", "name": "Bayou Cross", "at": [5.629, 8.193], "stamp": "stilt-village"},
     {"id": "12.3", "name": "La raffinerie", "at": [4.835, 8.092], "stamp": "industrial"},
     {"id": "12.4", "name": "Le delta", "at": [5.621, 8.917], "stamp": "none"}
    ],
@@ -258,8 +258,8 @@
    "biome": "toundra",
    "outline": [[3.9, 0.25], [4.8, 0.08], [5.9, 0.12], [6.7, 0.35], [6.9, 0.75], [6.2, 1.05], [5.1, 1.12], [4.2, 0.95], [3.7, 0.6]],
    "zones": [
-    {"id": "13.1", "name": "Northwick", "at": [5.176, 0.992], "stamp": "village"},
-    {"id": "13.2", "name": "La station polaire", "at": [5.991, 0.418], "stamp": "industrial"},
+    {"id": "13.1", "name": "Northwick", "at": [5.176, 0.992], "stamp": "harbor", "angle": 0},
+    {"id": "13.2", "name": "La station polaire", "at": [5.991, 0.418], "stamp": "polar-station"},
     {"id": "13.3", "name": "Le glacier", "at": [4.173, 0.506], "stamp": "none"}
    ],
    "climate": "polaire"
@@ -273,8 +273,8 @@
    "outline": [[4.02, 8.41], [4.48, 9.08], [4.79, 9.91], [4.74, 10.27], [3.87, 10.42], [3.51, 10.99], [3.3, 11.3], [3.04, 10.53], [3.3, 9.7], [3.76, 8.51]],
    "zones": [
     {"id": "14.1", "name": "La savane", "at": [4.26, 9.968], "stamp": "none"},
-    {"id": "14.2", "name": "Le lodge Halcyon", "at": [3.777, 9.192], "stamp": "ruins"},
-    {"id": "14.3", "name": "Le ranch et le safari-camp", "at": [3.352, 10.541], "stamp": "camp"},
+    {"id": "14.2", "name": "Le lodge Halcyon", "at": [3.777, 9.192], "stamp": "lodge"},
+    {"id": "14.3", "name": "Le ranch et le safari-camp", "at": [3.352, 10.541], "stamp": "ranch"},
     {"id": "14.4", "name": "Le point d’eau", "at": [3.549, 9.855], "stamp": "none"},
     {"id": "14.5", "name": "L’aérodrome de brousse", "at": [4.354, 9.375], "stamp": "camp"}
    ],
@@ -322,7 +322,7 @@
   "zones": [
    {"id": "10.1", "name": "Coral Key", "at": [4.38, 10.99], "stamp": "village"},
    {"id": "10.2", "name": "Les mangroves et les passes", "at": [5.15, 10.89], "stamp": "none"},
-   {"id": "10.3", "name": "L’épave du Meridian", "at": [5.98, 11.25], "stamp": "ruins"},
+   {"id": "10.3", "name": "L’épave du Meridian", "at": [5.98, 11.25], "stamp": "wreck"},
    {"id": "10.4", "name": "Le ponton des trafiquants", "at": [6.8, 11.45], "stamp": "camp"},
    {"id": "10.5", "name": "Le phare des Shallows", "at": [7.63, 11.56], "stamp": "camp"}
   ]
@@ -333,7 +333,13 @@
    "name": "Ironhook",
    "center": [10.82, 4.19],
    "radiusKm": 0.42,
-   "note": "base militaire et ARGOS, au nord-est de Calder"
+   "note": "base militaire et ARGOS, au nord-est de Calder ; entrer met l’alerte à 3",
+   "zones": [
+    {"id": "I.1", "name": "Base d’Ironhook", "at": [10.74, 4.14], "stamp": "military-base", "angle": 55},
+    {"id": "I.2", "name": "Chantier naval et abri de sous-marins", "at": [11.02, 4.41], "stamp": "port", "angle": 45},
+    {"id": "I.3", "name": "Laboratoire d’ARGOS", "at": [11.0, 3.99], "stamp": "industrial"},
+    {"id": "I.4", "name": "Piste d’Ironhook", "at": [10.64, 4.37], "stamp": "airfield", "angle": -30}
+   ]
   },
   {
    "id": "blackrock",
@@ -341,7 +347,9 @@
    "center": [10.2, 7.92],
    "radiusKm": 0.3,
    "note": "prison fédérale, sur l’île « ? » du plan de la zone commerciale",
-   "zones": [{"id": "B.1", "name": "Prison fédérale de Blackrock", "at": [10.2, 7.92], "stamp": "prison"}]
+   "zones": [
+    {"id": "B.1", "name": "Prison fédérale de Blackrock", "at": [10.2, 7.92], "stamp": "prison"}
+   ]
   },
   {
    "id": "navigator",
