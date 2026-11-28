@@ -208,9 +208,13 @@ try {
   for (let tries = 0; tries < 6 && herd.length < 3; tries++) { await hook(isles => isles.advance(5)); herd = await hook(isles => isles.fauna().filter(a => !a.dead)); }
   assert.ok(herd.length >= 3, 'des animaux autour du chasseur à Tallgrass : ' + herd.length);
   // The species of the savanna, as the living-world data lists them.
-  const allowed = JSON.parse(await readFile(path.join(root, 'app/game/data/islesLivingWorldV1.json'), 'utf8')).islands.tallgrass.fauna;
+  const livingData = JSON.parse(await readFile(path.join(root, 'app/game/data/islesLivingWorldV1.json'), 'utf8'));
+  const allowed = livingData.islands.tallgrass.fauna;
   for (const animal of herd) assert.ok(allowed.includes(animal.species), 'espèce de la savane : ' + animal.species);
-  const prey = herd.find(a => !a.airborne) ?? herd[0];
+  // The weakest animal on the ground: a rhinoceros (320) can outlast the blows of the step.
+  const toughness = a => livingData.species[a.species]?.health ?? 999;
+  const weakest = list => list.filter(a => !a.dead && !a.airborne).sort((a, b) => toughness(a) - toughness(b))[0] ?? null;
+  const prey = weakest(herd) ?? herd[0];
   await hook((isles, a) => isles.place(a.x - 1.2, a.z, a.y), prey);
   await page.waitForTimeout(400);
   await shot('26-faune-de-tallgrass');
@@ -220,10 +224,11 @@ try {
   for (let blows = 0; blows < 14 && !killed; blows++) {
     killed = await hook((isles, before) => isles.fauna().find(a => a.dead && !before.includes(a.id)) ?? null, [...deadBefore]);
     if (killed) break;
-    const now = await hook((isles, id) => isles.fauna().find(a => a.id === id && !a.dead) ?? isles.fauna().find(a => !a.dead && !a.airborne) ?? null, prey.id);
+    const now = await hook((isles, id) => isles.fauna().find(a => a.id === id && !a.dead) ?? null, prey.id) ?? weakest(await hook(isles => isles.fauna()));
     if (!now) break;
-    // The herd runs from the hunter: the plasma caster reaches what the wrist blades cannot catch.
-    await hook((isles, a) => { isles.place(a.x - 6, a.z, a.y); isles.actor().facing = Math.PI / 2; }, now);
+    // The herd runs from the hunter: the plasma caster reaches what the wrist blades cannot catch. Close, so that
+    // nobody else (a big-game hunter of the savanna) stands between the caster and the prey.
+    await hook((isles, a) => { isles.place(a.x - 3, a.z, a.y); isles.actor().facing = Math.PI / 2; }, now);
     await page.keyboard.press('KeyF');
     await page.waitForTimeout(750);
   }
@@ -295,7 +300,9 @@ try {
   const faultsBefore = await hook(isles => isles.profile().faults);
   let fault = false;
   for (let tries = 0; tries < 40 && !fault; tries++) {
-    const civil = await hook(isles => isles.people().find(p => !p.dead && !p.armed && !p.aboard) ?? null);
+    // A civilian: unarmed, on foot, and not a dog (the dogs of the reinforcements are neither honour nor fault).
+    const dogs = Object.keys(livingData.people.types).filter(type => livingData.people.types[type].dog);
+    const civil = await hook((isles, skip) => isles.people().find(p => !p.dead && !p.armed && !p.aboard && !skip.includes(p.type)) ?? null, dogs);
     if (!civil) { await hook(isles => isles.advance(2)); continue; }
     await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, civil);
     await page.keyboard.press('KeyE');

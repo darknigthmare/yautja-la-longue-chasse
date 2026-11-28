@@ -269,3 +269,39 @@ test('drivers move their vehicles: a frightened one speeds away, one who fights 
   assert.ok(Math.abs(ahead.x - timetable.x) < 1e-9 && Math.abs(ahead.z - timetable.z) < 1e-9 && ahead.speed === 2 * timetable.speed);
   assert.ok(onTime.id === 'B1#1');
 });
+
+test('review: a blade or a bite needs the hunter within reach in height; struck first wins over a body found; an open deck carries its crew on top', () => {
+  const ground = openGround('2.7');
+  const camp = {...alone, crews: {...CREWS, kinds: {...CREWS.kinds, pickup: {driver: 'bucheron', open: true}}}};
+  const truck = vehicle({id: 'L#1', lineId: 'scierie', kind: 'pickup', x: ground.x, y: ground.y, z: ground.z, yaw: 0, length: 5.5, width: 2, height: 1.9});
+  const deck = ground.y + truck.height;
+  // The hunter 20 m above the lumberjack (a roof, a tree): seen, but never struck.
+  const above = run(F.createIslesPeopleV1(SEED), camp, PER.reportSeconds + 4, () => ({x: ground.x, y: deck + 20, z: ground.z + 2, cloaked: false, moving: false}), () => [truck]);
+  assert.ok(above.events.some(event => event.type === 'armed'));
+  assert.equal(above.events.filter(event => event.type === 'shot').length, 0, 'pas de coup de hache à 20 m de haut');
+  const level = run(above.state, camp, 3, () => ({x: ground.x, y: deck, z: ground.z + 2, cloaked: false, moving: false}), () => [truck]);
+  assert.ok(level.events.some(event => event.type === 'shot'), 'à hauteur, le coup part');
+
+  // An open deck: the crew stands on it, where the hunter walks (the deck of islesVehicleDeckV1).
+  const person = level.state.people.find(p => p.id === 'v:L#1:d:0');
+  assert.equal(person.y, deck);
+  const bus = vehicle({x: ground.x + 40, y: ground.y, z: ground.z, yaw: 0});
+  const closed = run(F.createIslesPeopleV1(SEED), alone, 0.2, () => ({x: ground.x + 40, y: ground.y, z: ground.z - 80, cloaked: true, moving: false}), () => [bus]);
+  assert.ok(closed.state.people.filter(p => p.aboard === bus.id).every(p => p.y === bus.y), 'dans un véhicule fermé, au plancher');
+
+  // A farmer struck first who also finds a body in the same step defends himself: no honour.
+  const farm = {...alone, crews: {...CREWS, kinds: {...CREWS.kinds, pickup: {driver: 'fermier', open: true}, taxi: {driver: 'citadin', open: true}}}};
+  const mine = vehicle({id: 'F#1', lineId: 'ferme', kind: 'pickup', x: ground.x, y: ground.y, z: ground.z, yaw: 0, length: 5.5, width: 2, height: 1.9});
+  // The other vehicle right ahead of the farmer, within the cone of his eyes.
+  const other = vehicle({id: 'C#1', lineId: 'ville', kind: 'taxi', x: ground.x, y: ground.y, z: ground.z + 8, yaw: 0, length: 4.5, width: 1.8, height: 1.5});
+  const hidden = () => ({x: ground.x, y: ground.y, z: ground.z - 60, cloaked: true, moving: false});
+  let state = run(F.createIslesPeopleV1(SEED), farm, 0.2, hidden, () => [mine, other]).state;
+  state = F.damageIslesPeopleV1(state, farm, 'v:C#1:d:0', 500).state;
+  state = F.damageIslesPeopleV1(state, farm, 'v:F#1:d:0', 5).state;
+  // He looks around in this very step: the blow and the body come together.
+  state = {...state, people: state.people.map(p => p.id === 'v:F#1:d:0' ? {...p, lookTimer: 0} : p)};
+  const after = run(state, farm, 1, hidden, () => [mine, other]);
+  const armed = after.events.find(event => event.type === 'armed' && event.by === 'v:F#1:d:0');
+  assert.ok(armed); assert.equal(armed.provoked, 'struck');
+  assert.equal(F.damageIslesPeopleV1(after.state, farm, 'v:F#1:d:0', 500).honor, rules.code.provokedStruckHonor);
+});

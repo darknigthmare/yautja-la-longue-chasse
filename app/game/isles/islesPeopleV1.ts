@@ -107,6 +107,8 @@ export interface IslesPeopleTuningV1 {
   defaultRange: number; defaultFireSeconds: number; defaultAccuracy: number; drawFactor: number;
   /** Aim: factor on a cloaked hunter, share of the accuracy lost at full range, and the share of the range beyond which the shooter closes in. */
   cloakedAimFactor: number; farAimFactor: number; keepFactor: number;
+  /** Highest the hunter may stand above or below a blade, an axe or a dog's jaws and still be struck (m). */
+  meleeReachUp: number;
   /** Radians per second a person turns when looking around. */
   scanTurn: number;
   /** Honour factors of a kill with the blade and of a kill nobody saw. */
@@ -126,7 +128,7 @@ export const ISLES_PEOPLE_TUNING_V1: IslesPeopleTuningV1 = {
   walkFactor: 0.4, runFactor: 1.3, chaseFactor: 1.2, searchFactor: 1, stepMeters: 1, wanderMeters: 8, patrolMeters: 22,
   fleeMeters: 60, fleeSeconds: 20, heedSeconds: 2, reportAgainSeconds: 20, raiseSeconds: 8, reportNeedsCalls: false,
   loseSeconds: 8, searchSeconds: 20, searchMeters: 18, searchLegSeconds: 8, approachSeconds: 40, responderSearchShare: 0.5,
-  defaultRange: 20, defaultFireSeconds: 1.2, defaultAccuracy: 0.4, drawFactor: 0.5, cloakedAimFactor: 0.35, farAimFactor: 0.5, keepFactor: 0.8,
+  defaultRange: 20, defaultFireSeconds: 1.2, defaultAccuracy: 0.4, drawFactor: 0.5, cloakedAimFactor: 0.35, farAimFactor: 0.5, keepFactor: 0.8, meleeReachUp: 2.5,
   scanTurn: 1.2, bladeFactor: 1.25, unseenFactor: 1.2, responderMin: 60, responderMax: 90, responderTries: 16, standDownMeters: 60,
 };
 
@@ -604,7 +606,9 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
   if (p.state === "combat") {
     if (sees || p.unseen < t.loseSeconds) {
       const range = kind.range ?? t.defaultRange;
-      if (sees && d <= range) {
+      // A blow or a bite needs the hunter within reach in height too: a hunter on a roof or up a tree is out of it.
+      const reach = !(kind.melee || kind.dog) || Math.abs(player.y - p.y) <= t.meleeReachUp;
+      if (sees && d <= range && reach) {
         if (d > 0.01) p.yaw = Math.atan2(dx, dz);
         if (p.fireTimer <= 0) {
           p.fireTimer = kind.fireSeconds ?? t.defaultFireSeconds;
@@ -646,7 +650,7 @@ function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range:
   if (p.lookTimer <= 0 && c.bodies.length) { p.lookTimer = t.lookSeconds; body = bodyInSight(c, p); }
   // A person who keeps a weapon takes it up when it has watched the hunter long enough, finds a body, or is struck.
   if (kind.provoked && !p.armed && (watchedLong || body || struck)) {
-    p.armed = true; p.role = "armed"; p.provoked = watchedLong || body ? "threat" : "struck";
+    p.armed = true; p.role = "armed"; p.provoked = struck ? "struck" : "threat";
     if (body && !watchedLong && !struck) { p.lastX = body.x; p.lastZ = body.z; }
     c.events.push({type: "armed", by: p.id, provoked: p.provoked});
   }
@@ -774,7 +778,8 @@ function board(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, vehicles: I
   for (const v of vehicles) if (Math.hypot(v.x - player.x, v.z - player.z) <= crews.radiusMeters) near.set(v.id, v);
   const place = (p: IslesPersonV1, v: IslesPeopleVehicleV1) => {
     const sin = Math.sin(v.yaw), cos = Math.cos(v.yaw);
-    p.x = v.x + p.seatAlong * sin + p.seatAcross * cos; p.z = v.z + p.seatAlong * cos - p.seatAcross * sin; p.y = v.y;
+    // Inside a closed vehicle, on its floor; on an open one, on the deck the hunter walks on (islesVehicleDeckV1).
+    p.x = v.x + p.seatAlong * sin + p.seatAcross * cos; p.z = v.z + p.seatAlong * cos - p.seatAcross * sin; p.y = p.aboardOpen ? v.y + v.height : v.y;
     p.homeX = p.x; p.homeZ = p.z;
     // Calm, a person looks the way the vehicle goes; on its guard, where it last saw the hunter.
     if (p.state === "idle" || p.state === "walk") p.yaw = v.yaw;

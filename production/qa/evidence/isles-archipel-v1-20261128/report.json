@@ -79,20 +79,20 @@
     {
       "step": "horloge, nuit et météo par climat",
       "before": {
-        "hour": 7.931111111111023,
+        "hour": 7.994999999999909,
         "weather": "clair"
       },
       "after": {
-        "hour": 21.037499999999966,
-        "weather": "clair"
+        "hour": 21.033333333333303,
+        "weather": "orage"
       },
-      "chip": "07 h 55 · jour · temps clair · altitude 264 m"
+      "chip": "07 h 59 · jour · temps clair · altitude 264 m"
     },
     {
       "step": "transports : monter sur un métro, voyager, descendre",
       "vehicle": "M2#3",
       "kind": "metro",
-      "metres": 1127
+      "metres": 241
     },
     {
       "step": "ferry : embarquer à quai, traverser par la mer",
@@ -101,54 +101,54 @@
     },
     {
       "step": "faune par île : troupeaux de la savane, proie abattue",
-      "species": "rhinoceros",
-      "honor": 30,
+      "species": "antilope",
+      "honor": 4,
       "log": [
-        "rhinocéros touché",
-        "rhinocéros touché",
-        "rhinocéros touché",
-        "rhinocéros abattu · honneur + 30"
+        "Signalé : alerte 4",
+        "Signalé : alerte 4",
+        "Signalé : alerte 4",
+        "antilope abattu · honneur + 4"
       ],
-      "health": 180
+      "health": 240
     },
     {
       "step": "trophée pris à la proie, rapporté au repaire du lodge",
       "carried": 0,
       "kept": 1,
       "log": [
-        "rhinocéros touché",
-        "rhinocéros abattu · honneur + 30",
-        "Trophée pris : rhinocéros. Rapportez-le à un repaire pour le garder.",
-        "Trophées rapportés au repaire : 1 · honneur + 6."
+        "antilope abattu · honneur + 4",
+        "Trophée pris : antilope. Rapportez-le à un repaire pour le garder.",
+        "Rentré vivant au repaire : la cave du lodge. Les marques s’effacent.",
+        "Trophées rapportés au repaire : 1 · honneur + 1."
       ]
     },
     {
       "step": "humains : civils de jour à Midtown, témoin, alerte",
-      "civilians": 23,
+      "civilians": 33,
       "alert": {
         "level": 1,
-        "x": 35096.49165585437,
-        "z": 25588.724024678653,
+        "x": 35145.5778955915,
+        "z": 25597.57626388842,
         "searchRadius": 80
       },
-      "armed": 7,
+      "armed": 4,
       "log": [
-        "Trophée pris : rhinocéros. Rapportez-le à un repaire pour le garder.",
-        "Trophées rapportés au repaire : 1 · honneur + 6.",
+        "Rentré vivant au repaire : la cave du lodge. Les marques s’effacent.",
+        "Trophées rapportés au repaire : 1 · honneur + 1.",
         "Signalé : alerte 1",
         "Renforts : 2 (police)"
       ]
     },
     {
       "step": "code d’honneur : policier abattu (+ honneur), civil tué (faute grave, alerte)",
-      "honorBefore": 36,
-      "honorArmed": 55,
+      "honorBefore": 5,
+      "honorArmed": 24,
       "honor": 0,
       "faults": 1,
       "alert": 3,
       "log": [
-        "Renforts : 2 (police)",
-        "Faute grave : citadin n’était pas armé · honneur -100",
+        "Signalé : alerte 1",
+        "Faute grave : employé de bureau n’était pas armé · honneur -100",
         "Renforts : 6 (police)",
         "Renforts : 4 (police)"
       ]
@@ -159,21 +159,19 @@
       "crew": [
         "conducteur",
         "citadin",
-        "lyceen",
         "lyceen"
       ],
       "front": "B4#2",
       "seeing": [
         "conducteur · flee",
         "citadin · flee",
-        "lyceen · flee",
         "lyceen · flee"
       ],
       "driver": "Le conducteur du bus prend peur et accélère."
     },
     {
       "step": "fermier : interdit au calme, il prend son arme quand il voit le chasseur ; les chiens de la ferme",
-      "farmer": "149:275:d:0:0",
+      "farmer": "150:275:d:0:1",
       "log": [
         "Signalé : alerte 1",
         "fermier prend son arme : c’est une proie",
@@ -181,13 +179,13 @@
       ],
       "dogs": [
         {
-          "id": "149:276:d:1:0",
-          "state": "walk",
+          "id": "151:276:d:0:1",
+          "state": "idle",
           "dead": false
         },
         {
-          "id": "147:277:d:0:0",
-          "state": "idle",
+          "id": "151:276:d:0:0",
+          "state": "walk",
           "dead": false
         }
       ]
@@ -225,8 +223,8 @@
       "zones": 49,
       "terrainTriangles": 125552,
       "instances": 2052,
-      "drawCalls": 125,
-      "modelsReady": 169,
+      "drawCalls": 117,
+      "modelsReady": 133,
       "cached": 900
     }
   ],
@@ -415,179 +413,179 @@
       "zones": 49,
       "terrainTriangles": 125552,
       "instances": 2052,
-      "drawCalls": 125,
-      "modelsReady": 169,
+      "drawCalls": 117,
+      "modelsReady": 133,
       "cached": 900
     }
   },
   "captures": [
     {
       "file": "01-verdant-autel.png",
-      "sha256": "3d45306e7a3063c6ec19836c30f0b2e20952d257ab390674d99f1c0f9219c2e4"
+      "sha256": "24294de513124eaeb7f60be277f57aad09e3d7ec12296723eef36da15e8b1738"
     },
     {
       "file": "02-carte-de-l-archipel.png",
-      "sha256": "93e9029a1d72232e0538c90f9737c95aa105fcf2ff08e4ac40dbca46ab3e0207"
+      "sha256": "c2e0b8258d4e915886d3bd19544715cd623aa8263f601f2009f89ec9417f900a"
     },
     {
       "file": "03-calder-downtown.png",
-      "sha256": "d1bd90f1d960d83b177185af551934ce8b2c2f5564dea054b596f0b9f58387b1"
+      "sha256": "ee013f4093c3f2c8a84d7141cb510b7b0a09d25cfb4ebb5f7646e0720c44b605"
     },
     {
       "file": "04-frost-isle-glacier.png",
-      "sha256": "9e342c58f6ced37cc99dea98f5c92b8fce4760555ac2df7effa503710d306662"
+      "sha256": "f73b2f2c0b5fd89adcb7d08504d00c2bb3ff4fda530dcb39dc1b8fe039f0dd96"
     },
     {
       "file": "05-ember-volcan.png",
-      "sha256": "b9a728dafe31f9a2064531c8418a02236494c97566f3870633d5c7d23ae55c1e"
+      "sha256": "afe38d5102826ad2516b12754d5614fb7fd51ddde0ee6b85a6f5a0cbbf9714b8"
     },
     {
       "file": "06-redmesa-desert.png",
-      "sha256": "861306fd6fc01b5c9b0b6a1742baa139fbe9b751d2123528595933aadf2a5098"
+      "sha256": "35e18d51f4adfbf02df4529a64383f94650c4151e6643cc3d071c97f89d49c01"
     },
     {
       "file": "07-shallows-atoll.png",
-      "sha256": "ab89735a40623e9af2157989089c08b622d05dd59127771787670d024625ba8a"
+      "sha256": "0d6476ef3e4342dc933f681ec1ea12a80820d1995c4812b880e0f1bed2a1d809"
     },
     {
       "file": "08-hollowpine-montagne.png",
-      "sha256": "e4099a1844633ee87c83f3e72142f7bcb6a54f5acc18e2edce7aac118b055162"
+      "sha256": "d48c400dd9b37ed77c39c18e519894d08644793e2259d8e9bdbffcb7fc42daaa"
     },
     {
       "file": "09-saltmarsh-bayous.png",
-      "sha256": "f8104343d57efc01a47350b5d4f5d1414c07233477f00323fdd82f0ead02516d"
+      "sha256": "8360e8a33c7658bb76cc14badea2c79badbfe13a2a22a8faeb296304b6bf077b"
     },
     {
       "file": "10-calder-aeroport.png",
-      "sha256": "2473f811713b5005bd2de6d4bf54dd4a5e96fcb25adf82ed7687e7e0da3195ed"
+      "sha256": "7b6d2c23f1a0e90a3492a3533968b523138d4fbcefa26b7558d40f8ca734be50"
     },
     {
       "file": "11-calder-complexe-sportif.png",
-      "sha256": "1c11cea75f187e2f2608d2aed16b8325c136a1ffad332170a7ab8b1671f0fcbd"
+      "sha256": "e60ce4cd8122152d861db2bb031dcdeeec81d376778914ab535e5b75ba224fa2"
     },
     {
       "file": "12-calder-big-ball-circuit.png",
-      "sha256": "f0e57cc67f2d7e9d3c1c3efb95379b86500fcfe5e817a765385e5fb12a127d9c"
+      "sha256": "9966b1381838b2f23a164b266db0a70566fc92616ab27ab51f9d584dcfe308cc"
     },
     {
       "file": "13-calder-marina-richou.png",
-      "sha256": "ee8a16d1ad9575790bfe4187818503a570d83f8268f51fa611643b1cec9a9b0a"
+      "sha256": "82e4348acda83e0d31a8bd04b1902712a37f44af90fa71afe8261395bc87ab6b"
     },
     {
       "file": "14-calder-beach.png",
-      "sha256": "f8d8fcd71d84f20331bfa0b3a9a49141184a01a2db040448ab9e8ac7ace8c976"
+      "sha256": "1e5aa6de4277557b46d581227d151585d52f41a627f16c4f1dfb5892b0a3229d"
     },
     {
       "file": "15-eastbank-gull-pier.png",
-      "sha256": "1b3b06cd230c3ad77431c2ba11885a96b23574e6de6a323c003ac6dfb4f12bd9"
+      "sha256": "0312097969502405ef98fa82aa2909d94ffb4a9c7e1cce91b11bd3158dff8565"
     },
     {
       "file": "16-eastbank-parc-attractions.png",
-      "sha256": "203f12d93aa490359c1b6225af9ed7e2c175f50382bd1d5fadd0189a62f2a44f"
+      "sha256": "da1fdbc6f729471cdd41550d1f34b5c751821f2e807bbe2a22a50058211eba73"
     },
     {
       "file": "17-eastbank-zoo.png",
-      "sha256": "2873e18d329124e62151289af6a98240767569256274f3ba61c360841fce09d8"
+      "sha256": "4be7bf6ad5955b96e531926cf712ad391bc94d373da2d96c3ae23bfa37069b77"
     },
     {
       "file": "18-steelwater-raffinerie.png",
-      "sha256": "3e548ed1fb9bb392b3b29a24e77d136c4343ccdacfaa71aba140a4c61eef2fb9"
+      "sha256": "0466e868cd0eb40e8edcc3bc3370cfb9c99d72a5219687c85ec8cf98551f8938"
     },
     {
       "file": "19-steelwater-conteneurs.png",
-      "sha256": "549aaee962fc02d533c9840fe56cf3bc6c64b1661734d7ded79c8ef16f8f981a"
+      "sha256": "f5e7e12aa36af8f5485157dfd900ac77f8541e94a58ca88c45c9a951c02e7d64"
     },
     {
       "file": "20-blackrock-prison.png",
-      "sha256": "ea7214639ecee0f7f35a05c57ba0413b472dc75f8f5204e602269e89324c11f2"
+      "sha256": "953d830920c5d9c2c6f5770dec1991f29a7c2969d1014bd5e0ebbeb079575758"
     },
     {
       "file": "21-ember-sommet-vraie-echelle.png",
-      "sha256": "585afcc85b9fed9b60b2ebabd0d9f79f76d4b1625f84873c4e95985792eb6b91"
+      "sha256": "2fc550ee5e85905c48d4366da9a39b8158d41ec86679563fc8eb4cf34c0d353f"
     },
     {
       "file": "22-hollowpine-altitude.png",
-      "sha256": "d2537ebe46ae18073e62d8d856701c97a1d32de445156ff09c68c21ec63e6e3c"
+      "sha256": "63764252e1c61fd688baabd7f9de88b9a5edad01e4249947510648a37ed6cb3c"
     },
     {
       "file": "23-nuit-et-meteo.png",
-      "sha256": "8965f2cb6069f70e025bd43514e088abda787a75c5276a96f5ac9a99615fd260"
+      "sha256": "da12a1ab0a51303bb6208016667f65fd809935793e47a03bd2e6291539a6568d"
     },
     {
       "file": "24-sur-le-toit-du-metro.png",
-      "sha256": "e309f04d9fd19dfc607ec96d9724b6e4cd37ca06b083cb6014d98d279a96c47f"
+      "sha256": "707bbb89055ea9380a46eafb7ebd98aeb6dd81c9bb823332f78382b939d09e87"
     },
     {
       "file": "25-voyage-en-metro.png",
-      "sha256": "a0d30a3d007a09ea4e3e91b4a810d3c9f97a71451c1cd3c818471424febb6057"
+      "sha256": "aeb4f34bddbdc443f69c4f25855d44d5ad0668fe5b75dfd757295ad3a22fec76"
     },
     {
       "file": "25b-en-ferry.png",
-      "sha256": "ca8837850fe37349580b76b0949b99771e9db2c6b2bf4a8bb0e18edf3a790031"
+      "sha256": "b787f49d4b80bec8b9e94b7d9c8d7da005903c2481a6c4cd2132d5978e01863c"
     },
     {
       "file": "26-faune-de-tallgrass.png",
-      "sha256": "e302b1bb463dd959e4e6d85afbc085ad702eade09d304afb9dfddb1141d55111"
+      "sha256": "f3ed26048254fafd5dae3292da196554d6ac19429869b78d4b44ce6d39033b3d"
     },
     {
       "file": "27-proie-abattue.png",
-      "sha256": "43c4298c9159aea5d27589f676b4c1d3460dbe9633a6212e0bac5d6ba4e45819"
+      "sha256": "044e251c94e259e492aef1c15ef311c6cdfb0b800dcbd8ce994edb7855bcc457"
     },
     {
       "file": "27b-trophee-pris.png",
-      "sha256": "2a1fc79e10a291d005e368e56574c4609bda053fbd808d53bbefa08792cdb546"
+      "sha256": "86d2e8b9cc0b1fd573ab99973ddd392040c9589287530bd480e87a1c8e32868e"
     },
     {
       "file": "28-midtown-civils-de-jour.png",
-      "sha256": "70206daebb53fe169748c8d68f657cdda028b6b74b4ab4d5add93e36b807fe67"
+      "sha256": "f76f831fe31fe9613c1a1f1dc0f86c10940ab200ba32c2387f1bc4861f003559"
     },
     {
       "file": "29-alerte-a-calder.png",
-      "sha256": "bbcda90b462671a1a256cb25ed520da15c6f68ae7e4d4b13ce8fabba972eb43d"
+      "sha256": "a281afd40054701364e25b1cba5b4a0f93772a775614f610929b57f4739bfc4e"
     },
     {
       "file": "30-code-d-honneur-faute.png",
-      "sha256": "d87ab7cdd555d176b8c23d865e0afe832c1a43bfb7c14f88d7527ee58ee082f8"
+      "sha256": "2ee794bd851a94b2be46560edefdfa87002aeca2e600f66810ac399360242462"
     },
     {
       "file": "39-passagers-du-bus.png",
-      "sha256": "6ab625e79e4fbb9bdaf4cc1ae6847eae1511f7918fdae6a55b14ff2fb0318090"
+      "sha256": "367550109c810a3e8aa039fb79d858bed61c3decb957fdcbd5b7376aedcc296a"
     },
     {
       "file": "40-fermier-prend-son-arme.png",
-      "sha256": "2d5ebdd16d62a02ff03e0d6476e829a1b52af787ad5c0e566919abacb17072d5"
+      "sha256": "b17b2242246c15548005c6beed81a2559dfc374745bb9f274bc3fd6aa0762cba"
     },
     {
       "file": "31-grayhaven-mur-de-quarantaine.png",
-      "sha256": "62f3747b688612fd715b929d67705310ce1a2ca9362595b691978e60aee1951c"
+      "sha256": "fb75970f2bda30b71cecb2b55f0e0b6edb9d9bfe37be0faa6f0e540db01bd13f"
     },
     {
       "file": "32-redmesa-base-militaire.png",
-      "sha256": "b14ca39a81cf9d6921d9617a5865fc643952a392f97efba3c0cec5771af72e40"
+      "sha256": "c9930c1e854547abd33a8585ba1a6f24d888dcc2ccbcc63a15ad33388bd659dc"
     },
     {
       "file": "33-hollowpine-lycee.png",
-      "sha256": "25136c87249520b49b7e9bf94793072731b2e119177e8eec5680209ebc1ab352"
+      "sha256": "a5e2553bca4dda4f99006e73eda843ceeba041de1105a487ac29bd6e607ee3e5"
     },
     {
       "file": "34-frost-station-polaire.png",
-      "sha256": "a0a0b7c2a72ce21a3f7aa0a19283a7cd8821d8c3d27d6d0ee4c732f0fe520e75"
+      "sha256": "412effab0ce630cd5153268cbeb294c957ae539f3a7d970d12b13ea75cb597bb"
     },
     {
       "file": "35-saltmarsh-pilotis.png",
-      "sha256": "f4d7bf0b2f412c4b8599bd03c15fc6ab19a394d872127abe39c44f40a38a9d68"
+      "sha256": "b6467610342857370a01d78b3ce8f9f6afcc0ee65f4ff277e3d20c9c56c0671a"
     },
     {
       "file": "36-shallows-epave.png",
-      "sha256": "5b8ed5687887ec4d04f7b58bf0f3cb4a6e1a69f1d9ac56499f064ed9ab96944f"
+      "sha256": "8a87d5a7acee220380d9ca29afbe41ed1a4cc9a85da7ca9ef2ae0e7f248313d7"
     },
     {
       "file": "37-tallgrass-ranch.png",
-      "sha256": "28c55540515c0418944d27d7a262d251174d84d6a754f1c7ebda400eacd51114"
+      "sha256": "d4e41e484ca507830a1bd0932c4e4167d660b2d28ae43f6450bdd47edebe7d12"
     },
     {
       "file": "38-ironhook-zone-interdite.png",
-      "sha256": "c8e00e85786ad8f322bf0ecec8a915f7d736e3ca1bb31eca39aa52dc9dd9bb1d"
+      "sha256": "54a8a130e7b3842e6f49d8fcd6adfd5c6091c782fdbd707d7ce76c74fcfcf63e"
     }
   ],
   "errors": []

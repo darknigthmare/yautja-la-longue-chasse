@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 2860,
-  "bytes": 1260963639,
+  "bytes": 1260964146,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -3815,8 +3815,8 @@
     },
     {
       "path": "app/game/isles/islesPeopleV1.ts",
-      "bytes": 61840,
-      "sha256": "330832bd42eda74ad28a357f2b875301c9680fbe6a0887c6d7f75af186b47c81"
+      "bytes": 62347,
+      "sha256": "10ea70eef1a13500db87adfc9a7d47936c388ada55385525aeb59d6956b92640"
     },
     {
       "path": "app/game/isles/islesPropsV1.ts",

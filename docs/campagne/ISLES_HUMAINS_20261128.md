@@ -120,7 +120,8 @@ Tous sont armés. « Appelle » reprend le champ `calls` : le service que ce typ
 
 - **Au calme, ils sont interdits.** Ils comptent comme des civils : les tuer est une faute grave (honneur − 100, alerte + 2).
 - **Ils prennent leur arme** dès qu’ils ont regardé le chasseur le temps de le signaler (`reportSeconds`, 3 s), ou qu’ils trouvent un corps. À partir de là, ce sont des proies dignes, avec les valeurs de combat ci-dessous. Le jeu l’écrit : « le fermier prend son arme : c’est une proie ».
-- **Frappés les premiers**, ils prennent leur arme pour se défendre. Les abattre ensuite n’est pas une faute, mais ne rapporte rien (`code.provokedStruckHonor` : 0) et ne donne pas de trophée. Un premier coup qui tue reste une faute.
+- **Frappés les premiers**, ils prennent leur arme pour se défendre. Les abattre ensuite n’est pas une faute, mais ne rapporte rien (`code.provokedStruckHonor` : 0) et ne donne pas de trophée. Un premier coup qui tue reste une faute. Le coup prime : un fermier frappé qui découvre au même instant un corps se défend, et ne rapporte toujours rien.
+- **À hauteur.** Un coup de hache, de lame ou une morsure exige un écart de hauteur de 2,5 m au plus (`meleeReachUp`) : un chasseur sur un toit ou dans un arbre est hors d’atteinte.
 - Une fois l’arme prise, ils la gardent tant qu’ils sont dans la zone du chasseur : ils font la battue.
 
 | Nom | Clé | Vie | Dégâts | Portée | Cadence (s) | Précision | Vitesse | Honneur | Arme |
@@ -228,6 +229,7 @@ Les données donnent aussi le service « aucun » à **Ember** et à **Saltmarsh
 - **Qui est à bord.** La table `crews.kinds` donne, par type de transport, le conducteur et le plafond de chaque type de passager, de jour et de nuit. La table `crews.lines` change l’équipage d’une ligne. Le nombre exact de chaque type est tiré du numéro du véhicule : le même bus a toujours les mêmes passagers à la même heure.
 - **Où.** Le conducteur est à l’avant, à gauche ; les passagers sont assis par rangées de deux vers l’arrière. Ils bougent, tournent et montent avec le véhicule.
 - **Ce qu’ils voient.** Depuis un véhicule fermé (métro, train, bus, cabine de camion, avion, hélicoptère, téléphérique), personne ne voit le toit : le chasseur peut y voyager à découvert. Un véhicule ouvert (`open` : pick-up, ferry, bateau, porte-conteneurs, hydroglisseur, motoneige) laisse voir sa benne ou son pont.
+- **Où ils se tiennent.** Dans un véhicule fermé, au plancher ; sur un véhicule ouvert (benne, pont d’un ferry ou d’un cargo), debout sur le pont, là où marche le chasseur.
 - **Ce qu’ils font.** Un civil à bord qui voit le chasseur panique sur place et signale. Un armé à bord tire depuis son siège. Personne ne descend.
 - **Le conducteur mène le véhicule** (`crews.reactions`). S’il a peur, le véhicule file deux fois plus vite que l’horaire (`fleeFactor` : 1). S’il se bat, cherche le chasseur ou le surveille, ou s’il est tué au volant, le véhicule s’arrête où il est. Un avion ou un hélicoptère ne s’arrête pas en vol : il continue sa route. Une fois le conducteur calmé, le véhicule rattrape son horaire en roulant un quart plus vite, ou plus lentement s’il est en avance (`recoverFactor` : 0,25). Un véhicule ne prend jamais plus de 15 minutes de retard ou d’avance (`maxSeconds`).
 - **Tués à bord.** Le corps reste dans le véhicule. L’équipage revient au bout de 20 minutes de jeu, comme les gens d’une cellule. Les gens à bord ne comptent pas dans les 36 personnes de la section 6 : ils ont leur propre plafond de 24 (`crews.maxAboard`).
