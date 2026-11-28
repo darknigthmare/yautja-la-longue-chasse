@@ -4,6 +4,9 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { build } from "esbuild";
+import { stepHuntPlasmaLock } from "../app/game/systems/huntPlasmaTargeting.ts";
+import { huntStructuralBarrierV94 } from "../app/game/systems/huntStructuralBarrierV94.ts";
+import { sweptProjectileImpactTime } from "../app/game/systems/huntSystems.ts";
 
 const jumpBundle = await build({ stdin: { contents: 'export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
 const jumpModule = { exports: {} };
@@ -140,21 +143,65 @@ test("controller aim ignores a stale mouse position while pointer aim remains pr
     distance: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
     clamp: (n, min, max) => Math.max(min, Math.min(max, n)), VIEW_HEIGHT: 720,
     PILOT_MISSION_ID, OSERIS_VERTICAL_BOUNDS,
+    effectiveWeaponStats: () => ({ rangePx: 820 }),
+    stepHuntPlasmaLock, huntStructuralBarrierV94, sweptProjectileImpactTime,
   });
   const input = { keyboardHeld: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: { x: 100, y: 100 } };
-  const state = { player: { aiming: false, activeWeaponSlot: 1, weaponCooldown: 0, weaponChargeSeconds: 0, aimPoint: { x: 0, y: 0 }, facing: 1 }, cameraX: 0, cameraY: 0, world: { width: 8400, floorY: 624, missionId: "ice-cryostalker" }, boss: { active: false }, enemies: [{ x: 600, y: 30, width: 40, height: 40, alive: true, active: true }] };
-  updateAim(state, input, {}, 1 / 60);
+  const state = { player: { aiming: false, maskOn: true, activeWeaponSlot: 1, weaponCooldown: 0, weaponChargeSeconds: 0, aimPoint: { x: 0, y: 0 }, facing: 1 }, cameraX: 0, cameraY: 0, world: { width: 8400, floorY: 624, missionId: "ice-cryostalker", platforms: [], covers: [] }, boss: { active: false }, enemies: [{ id: "active-prey", x: 600, y: 30, width: 40, height: 40, alive: true, active: true }] };
+  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.deepEqual(state.player.aimPoint, { x: 100, y: 100 });
   input.keyboardHeld.clear(); input.gamepadHeld.add("aim");
-  updateAim(state, input, {}, 1 / 60);
+  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.deepEqual(state.player.aimPoint, { x: 620, y: 46.8 });
 
-  input.gamepadHeld.clear(); input.keyboardHeld.add("aim");
+  assert.equal(state.plasmaLock.targetId, "active-prey");
+
+  input.gamepadHeld.clear();
+  input.accessibility = { aimInput: "toggle" };
+  input.gamepadAimToggleV112 = true;
+  input.keyboardHeld.add("aim");
+  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  assert.deepEqual(state.player.aimPoint, { x: 620, y: 46.8 }, "latched gamepad aim remains independent of the pointer");
+  input.gamepadAimToggleV112 = false;
   state.world.missionId = PILOT_MISSION_ID; state.cameraY = -560;
   input.pointerScreen = { x: 100, y: 140 };
-  updateAim(state, input, {}, 1 / 60);
+  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.deepEqual(state.player.aimPoint, { x: 100, y: -420 }, "pointer screen coordinates follow the vertical world camera");
   input.pointerScreen.y = -400;
-  updateAim(state, input, {}, 1 / 60);
+  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.equal(state.player.aimPoint.y, OSERIS_VERTICAL_BOUNDS.minY, "pointer aim remains inside the authored Oseris ceiling");
+
+  input.gamepadHeld.add("aim");
+  for (let frame = 0; frame < 24; frame += 1) {
+    updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  }
+  assert.equal(state.plasmaLock.progress, 1);
+
+  for (const blocked of [
+    { trophyExtracting: true },
+    { trophyVictory: { complete: false } },
+    { dropShip: { phase: "boarding" } },
+    { player: { ...state.player, melee: { phase: "active", defensePhase: "neutral" } } },
+    { player: { ...state.player, melee: { phase: "idle", defensePhase: "parry" } } },
+    { player: { ...state.player, melee: { phase: "idle", defensePhase: "dodge" } } },
+    { player: { ...state.player, medicompTreatment: { interrupted: false } } },
+  ]) {
+    const restricted = { ...state, player: { ...state.player }, ...blocked };
+    restricted.player.aimPoint = { ...state.player.aimPoint };
+    updateAim(restricted, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+    assert.equal(restricted.player.aiming, true, "the aim command remains available to the parry handler");
+    assert.equal(restricted.plasmaLock, null);
+    assert.equal(restricted.player.weaponChargeSeconds, 0);
+  }
+
+  state.energyWeaponsLocked = true;
+  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  assert.equal(state.plasmaLock, null);
+  assert.equal(state.player.weaponChargeSeconds, 0);
+
+  state.energyWeaponsLocked = false;
+  state.player.maskOn = false;
+  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  assert.equal(state.plasmaLock, null);
+  assert.ok(state.player.weaponChargeSeconds > 0, "a manual shot can still charge with the biomask removed");
 });

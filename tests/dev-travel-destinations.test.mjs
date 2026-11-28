@@ -116,6 +116,7 @@ test('mission choices come from the real catalogue and ordinary village fixtures
   const regularMissions = missions.filter(destination => destination.category === 'missions');
   assert.deepEqual(regularMissions.map(destination => destination.missionId).sort(), api.MISSIONS.map(mission => mission.id).sort());
   assert.deepEqual(missions.filter(destination => destination.category !== 'missions').map(({ id, missionId }) => [id, missionId]), [
+    ['dev-weapon-range', 'jungle-vey'], ['dev-field-support', 'jungle-vey'],
     ['dev-acheron-field', 'ruins-ancient-guardian'], ['dev-mycora-canopy', 'fungal-hivemind'],
   ]);
   assert(missions.every(destination => api.MISSIONS.some(mission => mission.id === destination.missionId)));

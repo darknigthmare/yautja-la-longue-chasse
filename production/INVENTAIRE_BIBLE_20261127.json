@@ -1,8 +1,8 @@
 {
   "date": "2026-11-27",
   "depot": "darknigthmare/yautja-la-longue-chasse",
-  "refMain": "a157b60123d459c60d3de3cb015cba45de61f773",
-  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a157b60123d459c60d3de3cb015cba45de61f773/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+  "refMain": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
+  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a81e9fef0c9670696db0e026a7b1283ba197ff6c/docs/campagne/BIBLE_DE_CAMPAGNE.md",
   "methode": "Comparaison de main 4aa6ef9 avec le lot XI. Les états suivent les recettes et conservent le périmètre des critères encore ouverts.",
   "statuts": {
     "RACCORDE": "Boucle de la fiche jouée et persistée, ou chapitre que la Bible accepte expressément comme équivalent. Les écarts signalés restent ouverts.",
@@ -2813,10 +2813,10 @@
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/218",
       "titre": "Warp W‑01 · Troisième voyage et guet de la falaise",
       "commit": "6efc68cddc3397bfda4fe2d253838d0d79d49e5c",
-      "etat": "open",
-      "fusionnee": false,
+      "etat": "closed",
+      "fusionnee": true,
       "fusionGitPossible": true,
-      "observation": "État lors de la préparation de ce lot.",
+      "observation": "Fusion 1963738.",
       "controles": []
     },
     {
@@ -2834,7 +2834,18 @@
       "pr": 220,
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/220",
       "titre": "Lot XII · Récits yautja, montures, chenil et chantiers de campagne",
-      "commit": "a157b60123d459c60d3de3cb015cba45de61f773",
+      "commit": "60cb14905358a94861de7a80ea1d59b94dbb5ca6",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion e2d62b0.",
+      "controles": []
+    },
+    {
+      "pr": 221,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/221",
+      "titre": "Lot XIII · Forge, brassard et gameplay des armes",
+      "commit": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
       "etat": "open",
       "fusionnee": false,
       "fusionGitPossible": true,
@@ -3135,7 +3146,7 @@
     {
       "id": "FORGE_CARTE_RECOLTE_CANOPEE",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le Plasma Caster et le Smart Disc ont chacun deux niveaux de forge en os et tissus. Chromium a joué les paiements et les reprises à froid. Les cinq familles d’armes disposent désormais d’une recette de matières et les tirs réutilisent les statistiques du niveau acquis. Sur Mycora‑V, une récolte de 0,4 kg a passé arbres et liane avec reprise.",
+      "observation": "Le Plasma Caster et le Smart Disc ont chacun deux niveaux de forge en os et tissus. Chromium a joué les paiements et les reprises à froid. Les cinq familles d’armes disposent désormais d’une recette de matières et les tirs réutilisent les statistiques du niveau acquis. Sur Mycora‑V, une récolte de 0,4 kg a passé arbres et liane avec reprise.\nLot XIII · Le devis détaille les espèces et quantités. Les deux paliers du Plasmacaster et du Smart Disc sont joués dans le vaisseau. Les tests couvrent aussi l’armure et le renfort de l’outil.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/hunterArmorWearV172.ts",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/spaceRoutesV159.ts#L495-L515",
@@ -3184,10 +3195,12 @@
         "actions/runs/46077799888",
         "actions/runs/46077799888/artifacts/15235903169",
         "actions/runs/46134241412",
-        "pull/212"
+        "pull/212",
+        "actions/runs/46202325276",
+        "pull/221"
       ],
-      "etatDeLivraison": "Sous-parcours vérifié dans la recette de #212",
-      "reste": "Les autres parcours chargés, les essais sur appareils physiques et certains habillages restent ouverts."
+      "etatDeLivraison": "Répartir les matériaux de forge",
+      "reste": "Les autres parcours chargés, les essais sur appareils physiques et certains habillages restent ouverts. Les recettes au navigateur avec lots répartis portent sur le Plasmacaster. Les autres parcours chargés et appareils physiques restent ouverts."
     },
     {
       "id": "PIT_MASQUES_BRISES",
@@ -3349,15 +3362,19 @@
     {
       "id": "BANC_DEVELOPPEUR_20261128",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants.",
-      "etatDeLivraison": "Banc /dev · The Isles, Tournoi et Porteur",
-      "reste": "Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne.",
+      "observation": "Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants.\nLot XIII · Le banc inclut la forge à quatre espèces, le duo d’armes à distance et le parcours lames, Wristcomp et Medicomp. L’atelier montre le brassard ouvert avant confirmation.",
+      "etatDeLivraison": "Essayer l’équipement dans le banc développeur",
+      "reste": "Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. Les guides permettent également les manipulations manuelles, dont la riposte et le soin en chasse.",
       "preuvesLivraison": [
         "actions/runs/46142491764",
         "pull/213",
         "actions/runs/46200506300",
         "actions/runs/46198194763",
-        "pull/220"
+        "pull/220",
+        "actions/runs/46203439717",
+        "actions/runs/46202751779",
+        "actions/runs/46202325276",
+        "pull/221"
       ]
     },
     {
@@ -3543,6 +3560,82 @@
         "actions/runs/46198901684",
         "pull/220"
       ]
+    },
+    {
+      "id": "PERSONNALISATION_BRASSARD_V139_20261128",
+      "etat": "RACCORDE",
+      "observation": "Les quatre couleurs sont visibles dans l’atelier, sur le chasseur dans le vaisseau et en chasse après rechargement. Les 54 modèles V139 et les 108 SVG d’usine sont conservés.",
+      "reste": "La qualification visuelle porte sur les modèles originaux du projet. Les autres pièces de tenue conservent leurs propres critères.",
+      "etatDeLivraison": "Personnaliser le brassard",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202751779",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "PLASMACASTER_VERROU_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le biomask acquiert la cible en 0,38 s. Le viseur indique le verrou, la charge et le coût du prochain tir. Les actions bloquantes libèrent la charge et le verrou.",
+      "reste": "Les essais d’équilibrage sur plusieurs missions restent à étendre.",
+      "etatDeLivraison": "Viser et verrouiller au Plasmacaster",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202735856",
+        "actions/runs/46203312478",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "LAMES_POIGNET_RIPOSTE_20261128",
+      "etat": "RACCORDE",
+      "observation": "Une parade ouvre 0,45 s pour une riposte manuelle contre l’assaillant initial. Les tests de combat vérifient la collision, l’obstacle et l’absence de double impact.",
+      "reste": "La couverture de ce geste repose sur les tests d’exécution du moteur.",
+      "etatDeLivraison": "Parer et riposter avec les lames de poignet",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202529261",
+        "actions/runs/46203312478",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "SMART_DISC_GUIDAGE_RAPPEL_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le disque peut être dirigé en vol, y compris sous le champ du Gardien. Une seconde action Arme déclenche son retour et la récupération à la main restaure la munition.",
+      "reste": "Les tests couvrent le guidage avec obstacles et le champ. Les essais d’équilibrage restent à étendre.",
+      "etatDeLivraison": "Diriger et rappeler le Smart Disc",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46203312478",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "WRISTCOMP_RELEVE_PISTE_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le relevé consomme 4 points d’énergie. Le journal et son repère se retrouvent en reprise et sur la carte. Le scan d’objectif et l’appel de capsule conservent chacun leur commande.",
+      "reste": "Le journal et ses repères sont des mécaniques propres au jeu. La recette inclut la migration des anciennes commandes.",
+      "etatDeLivraison": "Relever une piste avec le Wristcomp",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202928585",
+        "actions/runs/46203312478",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "BACKPACK_MEDICOMP_CHASSE_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le soin affiche ses deux phases, engage une seule dose et garde en sauvegarde sa progression. Le mouvement, les dégâts et les actions de visée ou relevé peuvent interrompre l’application.",
+      "reste": "Les tests valident la logique de bruit, y compris sous vide. La recette audio et la reprise au navigateur en chasse restent à couvrir.",
+      "etatDeLivraison": "Utiliser le Backpack Medicomp en chasse",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202706554",
+        "actions/runs/46203312478",
+        "pull/221"
+      ]
     }
   ],
   "limites": [
@@ -3566,18 +3659,14 @@
     "fichesNonCommenceesObservees": [],
     "chantiersVérifiés": [],
     "transversesVerifies": [
-      "ACHERON_VIDE",
-      "WARP_AUTRES_EPOQUES_ET_PROTOTYPE",
-      "TERRE_ISLES",
+      "FORGE_CARTE_RECOLTE_CANOPEE",
       "BANC_DEVELOPPEUR_20261128",
-      "CHENIL_COMPAGNONS_ADOPTION",
-      "LANGUE_YAUTJA_ATTESTEE_20261128",
-      "MOBILITE_SKIMMER_PORTEUR_20261128",
-      "MOBILITE_QUATRE_MONTURES_20261128",
-      "EQUIPIERS_TRIADE_YAUTJA_20261128",
-      "ISLES_VERDANT_ARCHIPEL_20261128",
-      "CHENIL_SILEX_RHAZOR_20261128",
-      "WARP_W01_GUET_20261128"
+      "PERSONNALISATION_BRASSARD_V139_20261128",
+      "PLASMACASTER_VERROU_20261128",
+      "LAMES_POIGNET_RIPOSTE_20261128",
+      "SMART_DISC_GUIDAGE_RAPPEL_20261128",
+      "WRISTCOMP_RELEVE_PISTE_20261128",
+      "BACKPACK_MEDICOMP_CHASSE_20261128"
     ],
     "projectionDuCandidat": {
       "RACCORDE": 67,
@@ -3591,12 +3680,12 @@
       "VOISIN": 0,
       "NON_COMMENCE_OBSERVE": 0
     },
-    "refComposition": "a157b60123d459c60d3de3cb015cba45de61f773",
-    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/220",
+    "refComposition": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
+    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/221",
     "controlesGroupes": {
-      "ref": "b78939c65dc27fe252d6736bdb987ba26d68299a",
-      "tests": "actions/runs/46200506300",
-      "build": "actions/runs/46200506300"
+      "ref": "f7e8a04591f5704a5984a1bdb0a2cb75f905a6fe",
+      "tests": "actions/runs/46203439717",
+      "build": "actions/runs/46203439717"
     }
   },
   "refHistorique": "451d5c2208430f38901b9310a548d06a5922c688",
@@ -3669,8 +3758,8 @@
   },
   "sourceDocument": {
     "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
-    "commit": "a157b60123d459c60d3de3cb015cba45de61f773",
-    "blob": "4d89ca2f4162551ecaf5bba621be8f4fb3a9e5df"
+    "commit": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
+    "blob": "9ab2fd198f7fe477dfee814a97d56d1347cf3308"
   },
   "historiqueLot197": {
     "refMain": "9a98912989dbd6477ca2b9b87a1b3f1b3c5d3404",

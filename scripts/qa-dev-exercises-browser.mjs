@@ -85,9 +85,9 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.equal(await page.locator("[data-dev-card]").count(), 17);
+    assert.equal(await page.locator("[data-dev-card]").count(), 20);
     await page.locator("[data-dev-search]").fill("Smart Disc");
-    assert.equal(await page.locator("[data-dev-card]").count(), 2);
+    assert.equal(await page.locator("[data-dev-card]").count(), 3);
     await page.locator('[data-dev-launch="dev-forge"]').click();
     await page.locator("[data-dev-walkthrough] summary").click();
     assert.equal(await page.locator("[data-dev-walkthrough] li").count(), 2);
@@ -134,7 +134,10 @@ try {
       await page.locator("[data-forge-weapon-select]").selectOption(id);
       for (let level = 1; level <= 2; level++) {
         for (const part of ["bone", "tissue"]) {
-          await page.locator('[data-forge-weapon-material="' + part + '"]').selectOption({ index: 1 });
+          const material = page.locator('[data-forge-weapon-material="' + part + '"]');
+          const individual = await material.locator('option[value]:not([value=""]):not([value="combined-lots"]):not([disabled])').first().getAttribute("value");
+          assert(individual);
+          await material.selectOption(individual);
         }
         await page.locator("[data-forge-weapon-apply]").click();
         await page.locator('[data-forge-weapon-level="' + level + '"][data-forge-weapon-id="' + id + '"]').waitFor();
@@ -147,6 +150,22 @@ try {
     await page.locator("[data-dev-reset]").click();
     await page.getByRole("tab", { name: "Réparations", exact: true }).click();
     assert.equal(Number(await stock.getAttribute("data-forge-repair-stock")), started);
+  });
+  await run("forge-repartie-entre-quatre-especes", async () => {
+    await open("dev-forge-lots");
+    await page.locator('[data-dev-forge-preview] [data-rig-version="3"]').waitFor();
+    await page.getByRole("tab", { name: "Réparations", exact: true }).click();
+    const stock = page.locator("[data-forge-repair-stock]");
+    assert.equal(Number(await stock.getAttribute("data-forge-repair-stock")), 10);
+    await page.locator("[data-forge-weapon-select]").selectOption("plasma-caster");
+    for (let level = 1; level <= 2; level++) {
+      for (const part of ["bone", "tissue"]) {
+        await page.locator('[data-forge-weapon-material="' + part + '"]').selectOption("combined-lots");
+      }
+      await page.locator("[data-forge-weapon-apply]").click();
+      await page.locator('[data-forge-weapon-level="' + level + '"][data-forge-weapon-id="plasma-caster"]').waitFor();
+    }
+    assert.equal(Number(await stock.getAttribute("data-forge-repair-stock")), 0);
   });
   await run("fjord-et-second-voyage-forteresse", async () => {
     await open("dev-warp");
@@ -328,6 +347,40 @@ try {
     assert.equal(await hub.getByRole("spinbutton", { name: "Graine de la partie" }).inputValue(), "61330");
     await page.keyboard.press("F8");
     await page.locator("[data-dev-catalogue]").waitFor();
+  });
+  await run("smart-disc-et-equipement-de-terrain", async () => {
+    await open("dev-weapon-range");
+    const hunt = page.locator('[data-dev-session="dev-weapon-range"]');
+    await hunt.locator('canvas').first().waitFor({ timeout: 80000 });
+    await page.getByRole("button", { name: "Commencer la chasse", exact: true }).click();
+    await page.keyboard.press("Digit1");
+    await page.keyboard.down("Shift");
+    try {
+      const targeting = hunt.locator("[data-plasma-targeting]");
+      await targeting.waitFor();
+      const charge = targeting.getByRole("meter", { name: "Charge du Plasmacaster" });
+      await charge.waitFor();
+      await page.waitForFunction(() => document.querySelector("[data-plasma-targeting] meter")?.value > 0);
+    } finally {
+      await page.keyboard.up("Shift");
+    }
+    await page.keyboard.press("Digit2");
+    const fullDisc = hunt.getByRole("button", { name: /Disque · 1/ });
+    await fullDisc.waitFor();
+    await page.keyboard.press("KeyK");
+    await hunt.locator('[data-smart-disc-flight="outbound"]').waitFor();
+    await page.keyboard.press("KeyK");
+    await fullDisc.waitFor();
+    assert.equal(await hunt.locator("[data-smart-disc-flight]").count(), 0);
+
+    await open("dev-field-support");
+    const support = page.locator('[data-dev-session="dev-field-support"]');
+    await support.locator('canvas').first().waitFor({ timeout: 80000 });
+    await page.getByRole("button", { name: "Commencer la chasse", exact: true }).click();
+    await support.locator("[data-hunt-wristcomp]").waitFor({ state: "attached" });
+    await page.keyboard.press("Digit1");
+    await support.getByRole("button", { name: "Lames", exact: false }).first().waitFor();
+    await support.getByRole("button", { name: "Scan", exact: false }).first().waitFor();
   });
   await run("campagne-et-stockage-preserves", async () => {
     const data = await page.evaluate(() => ({

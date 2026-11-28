@@ -17,7 +17,7 @@ const canvasAst = ts.createSourceFile("HuntCanvas.tsx", canvasSource, ts.ScriptT
 // insertion, geometry and clone helpers must not be replaced with test stubs.
 const nativeBundle = await build({ stdin: {
   contents: `${canvasSource.replace("export default function HuntCanvas", "function HuntCanvas")}
-export { makeGameState, captureCheckpoint, restoreCheckpoint };
+export { makeGameState, captureCheckpoint, restoreCheckpoint, playerWeapon, updateBoss };
 export { defaultSave } from "./save";
 export { MISSION_BY_ID } from "./data";
 `, resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), loader: "tsx",
@@ -54,8 +54,6 @@ function warning() {
 function field() {
   return advance(warning(), { deltaSeconds: hunt.GUARDIAN_ADAPTATION.warningSeconds }).state;
 }
-const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 
 test("three observed energy discharges start a warning before any field or resource lock", () => {
   let state = fresh();
@@ -172,29 +170,44 @@ test("restoring an old dead-boss checkpoint releases its stale energy lock", () 
     "an actual living-boss field survives restoration until the next decision");
 });
 
-function weaponRuntime(energyCost = 12) {
-  const weaponId = energyCost > 0 ? "plasma-caster" : "yautja-bow";
-  const fire = canvasFunction("playerWeapon", {
-    equippedWeapon: () => ({ id: weaponId, attackType: "ranged", color: "#fff" }),
-    effectiveWeaponStats: () => ({ id: weaponId, ammo: 12 }),
-    resolveHunterWeaponAttack: () => ({
-      energyCost, staminaCost: 0, ammoCost: energyCost > 0 ? 0 : 1,
-      cooldownSeconds: 0.5, projectileSpeedPx: 650, projectileRadius: 5,
-      damage: 20, recovery: "none", rangePx: 800, maxTargetHits: 1,
-      chargeRatio: 0, noiseLoudness: 1, noiseRadius: 600,
-    }),
-    solvePlayerRigFrame: () => ({ anchors: { muzzle: { x: 0, y: 0 }, handGrip: { x: 0, y: 0 } } }),
-    forceDecloak: (state) => { state.player.cloaked = false; },
-    queueSound() {}, emitNoise() {}, announce() {},
-  });
-  const state = {
-    phase: "target", energyWeaponsLocked: false, nextProjectileId: 1, projectiles: [],
-    playerUsedEnergyWeapon: false, playerUsedRangedWeapon: false,
-    player: { activeWeaponSlot: 0, weaponCooldown: 0, weaponChargeSeconds: 0,
-      energy: 100, stamina: 100, weaponAmmo: [12, 12], aimAngle: 0 },
+function weaponRuntime(weaponId = "plasma-caster") {
+  const save = native.defaultSave("2026-11-05T00:00:00.000Z");
+  const mission = native.MISSION_BY_ID["ruins-ancient-guardian"];
+  const loadout = { ...save.loadout, weaponIds: [weaponId, "wristblades"] };
+  const state = native.makeGameState(mission, loadout, save.inventory, "hunter", save.appearance,
+    false, false, "guardian-weapon-runtime", save.exploration);
+  state.phase = "target";
+  state.player.activeWeaponSlot = 0;
+  state.player.energy = 100;
+  return {
+    mission,
+    state,
+    fire: () => native.playerWeapon(state, mission, loadout, save.inventory),
   };
-  return { state, fire: () => fire(state, { id: "ruins-ancient-guardian" }, {}, { weaponUpgrades: {} }) };
 }
+
+test("a locked charged shot leaves the real muzzle, pays once and follows the target point", () => {
+  const runtime = weaponRuntime();
+  const { state } = runtime;
+  state.player.aiming = true;
+  state.player.maskOn = true;
+  state.player.aimAngle = 0;
+  state.player.weaponChargeSeconds = 1.1;
+  const point = { x: state.player.x + 200, y: state.player.y - 90 };
+  state.plasmaLock = { targetId: "test-prey", point, progress: 1 };
+
+  runtime.fire();
+  assert.equal(state.projectiles.length, 1);
+  const shot = state.projectiles[0];
+  const correction = Math.atan2(point.y - shot.y, point.x - shot.x);
+  assert.ok(Math.abs(Math.atan2(shot.velocityY, shot.velocityX) - correction) < 0.00001);
+  assert.equal(shot.damage, 95);
+  assert.ok(Math.abs(state.player.energy - 63.7) < 0.00001);
+  assert.equal(state.player.weaponChargeSeconds, 0);
+  runtime.fire();
+  assert.equal(state.projectiles.length, 1, "cooldown prevents another charge or projectile");
+  assert.ok(Math.abs(state.player.energy - 63.7) < 0.00001);
+});
 
 test("actual accepted Canvas energy shots drive the counter while blocked attempts consume nothing", () => {
   const runtime = weaponRuntime();
@@ -220,7 +233,7 @@ test("actual accepted Canvas energy shots drive the counter while blocked attemp
   assert.equal(runtime.state.player.energy, energy);
   assert.equal(runtime.state.projectiles.length, 3);
   assert.equal(runtime.state.playerUsedEnergyWeapon, false);
-  const kinetic = weaponRuntime(0);
+  const kinetic = weaponRuntime("yautja-bow");
   kinetic.state.energyWeaponsLocked = true;
   kinetic.fire();
   assert.equal(kinetic.state.projectiles.length, 1, "kinetic fire remains available under the lock");
@@ -228,39 +241,48 @@ test("actual accepted Canvas energy shots drive the counter while blocked attemp
 });
 
 test("Canvas keeps the timed lock and only neutralizes exposed nearby plasma", () => {
-  const messages = [];
-  const update = canvasFunction("updateBoss", {
-    DIFFICULTY_BY_ID: { hunter: { enemyDamageMultiplier: 1 } },
-    GUARDIAN_ADAPTATION: hunt.GUARDIAN_ADAPTATION,
-    stepBossMechanics: hunt.stepBossMechanics,
-    calculateLineOfSightOcclusion: hunt.calculateLineOfSightOcclusion,
-    distance, clamp, announce: (_state, message) => messages.push(message),
-    emitEnemyFootprint() {},
+  const runtime = weaponRuntime();
+  const { mission, state } = runtime;
+  state.elapsed = 10;
+  state.world = { ...state.world, covers: [], platforms: [] };
+  state.bossMechanics = { ...warning(), guardianAdaptation: { ...warning().guardianAdaptation, warningSeconds: 0.1 } };
+  Object.assign(state.boss, {
+    active: true,
+    alive: true,
+    health: state.boss.maxHealth * 0.9,
+    x: 40,
+    y: state.world.floorY - state.boss.height,
+    knockbackRestY: state.world.floorY - state.boss.height,
+    patrolLeft: 40,
   });
-  const state = {
-    elapsed: 10, playerUsedRangedWeapon: false, playerUsedEnergyWeapon: false,
-    bossMechanics: { ...warning(), guardianAdaptation: { ...warning().guardianAdaptation, warningSeconds: 0.1 } },
-    boss: { active: true, alive: true, health: 90, maxHealth: 100, restrainedUntil: 0,
-      x: 0, y: 100, width: 80, height: 100, velocityX: 0, telegraph: 0,
-      pendingAttackId: null, hitFlash: 0, moveSpeed: 100, patrolLeft: 0, patrolRight: 2000 },
-    player: { x: 300, y: 100, width: 72, height: 116, cloaked: false, energy: 100, weaponCooldown: 0 },
-    enemies: [], brokenPillarIds: new Set(), world: { covers: [], floorY: 216 },
-    projectiles: [
-      { id: "plasma", weaponId: "plasma-caster", hostile: false, x: 120, y: 130 },
-      { id: "far-plasma", weaponId: "plasma-caster", hostile: false, x: 1500, y: 130 },
-      { id: "arrow", weaponId: "yautja-bow", hostile: false, x: 120, y: 130 },
-      { id: "disc", weaponId: "smart-disc", hostile: false, x: 120, y: 130 },
-      { id: "hostile", hostile: true, x: 120, y: 130 },
-    ],
-  };
-  const mission = { id: "ruins-ancient-guardian", boss: { attacks: [] } };
-  update(state, mission, "hunter", 0.1);
+  Object.assign(state.player, {
+    x: 300,
+    y: state.world.floorY - state.player.height,
+    grounded: true,
+  });
+  runtime.fire();
+  const projectile = state.projectiles[0];
+  state.player.energy = 100;
+  state.player.weaponCooldown = 0;
+  state.playerUsedRangedWeapon = false;
+  state.playerUsedEnergyWeapon = false;
+  const projectileY = state.boss.y + state.boss.height * 0.5;
+  state.projectiles = [
+    { ...projectile, id: "plasma", x: 120, y: projectileY },
+    { ...projectile, id: "far-plasma", x: 1500, y: projectileY },
+    { ...projectile, id: "arrow", weaponId: "yautja-bow", x: 120, y: projectileY },
+    { ...projectile, id: "disc", weaponId: "smart-disc", x: 120, y: projectileY },
+    { ...projectile, id: "hostile", hostile: true, x: 120, y: projectileY },
+  ];
+
+  native.updateBoss(state, mission, "hunter", 0.1);
   assert.equal(state.energyWeaponsLocked, true);
-  assert.deepEqual(state.projectiles.map(({ id }) => id), ["far-plasma", "arrow", "disc", "hostile"]);
+  assert.equal(Array.from(state.projectiles, ({ id }) => id).join(","), "far-plasma,arrow,disc,hostile");
   assert.equal(state.player.energy, 76);
   assert.equal(state.player.weaponCooldown, 0, "field does not also lock kinetic attacks");
-  update(state, mission, "hunter", 0.1);
+
+  native.updateBoss(state, mission, "hunter", 0.1);
   assert.equal(state.energyWeaponsLocked, true);
   assert.equal(state.player.energy, 76, "activation drain occurs only once");
-  assert.match(messages[0], /armes cinétiques/);
+  assert.match(state.message, /armes cinétiques/);
 });

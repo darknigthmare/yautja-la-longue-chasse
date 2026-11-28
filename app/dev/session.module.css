@@ -53,3 +53,9 @@
 .recognitionControls button:disabled { opacity: .6; cursor: default; }
 .recognitionStage { flex: 1; min-height: 0; }
 .recognitionStage > [data-solo-v68] { position: relative; inset: auto; height: 100%; z-index: auto; }
+.forgeLab { display: grid; align-items: start; gap: 16px; padding: 16px; }
+.forgePreview { display: grid; place-items: center; overflow: hidden; border: 1px solid #33463d; background: #0c1512; }
+@media (min-width: 880px) {
+  .forgeLab { grid-template-columns: 290px minmax(0, 1fr); }
+  .forgePreview { position: sticky; top: 16px; }
+}

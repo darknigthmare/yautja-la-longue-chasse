@@ -137,3 +137,55 @@ test("solid gallery floor blocks an ascending hostile shot but one-way ledges re
     assert.equal(f.state.brokenPillarIds.size, 0, "structural walls cannot be destroyed by projectiles");
   }
 });
+
+test("only the selected hunter disc follows its aimed direction, with capped curvature", () => {
+  const a = fixture({weaponId:"smart-disc", recovery:"return", weaponSlotIndex:1,
+    outboundSeconds:0.5, flightSpeed:820, velocityX:820});
+  a.state.player = {...a.state.player, activeWeaponSlot:1, aiming:true, aimAngle:Math.PI / 2};
+  a.step();
+  assert(a.projectile.y > 50 && a.projectile.y < 52);
+  assert(a.projectile.velocityY > 0 && a.projectile.velocityY < 44);
+  assert(Math.abs(Math.hypot(a.projectile.velocityX, a.projectile.velocityY) - 820) < 0.01);
+
+  const jammed = fixture({ weaponId:"smart-disc", recovery:"return", weaponSlotIndex:1,
+    outboundSeconds:0.5, flightSpeed:820, velocityX:820 });
+  jammed.state.player = { ...jammed.state.player, activeWeaponSlot:1, aiming:true, aimAngle:Math.PI / 2 };
+  jammed.state.energyWeaponsLocked = true;
+  jammed.step();
+  assert.equal(jammed.projectile.velocityY, a.projectile.velocityY, "the Guardian field leaves kinetic guidance available");
+
+  for (const restriction of [{ slot:0 }, { hostile:true }, { aim:false }]) {
+    const b = fixture({weaponId:"smart-disc", recovery:"return", weaponSlotIndex:1, hostile:!!restriction.hostile,
+      outboundSeconds:0.5, flightSpeed:820, velocityX:820});
+    b.state.player = {...b.state.player, activeWeaponSlot:restriction.slot ?? 1, aiming:restriction.aim ?? true, aimAngle:Math.PI / 2};
+    b.step();
+    assert.equal(b.projectile.y, 50);
+    assert.equal(b.projectile.velocityY, 0);
+  }
+});
+
+test("recalling a live selected disc during recharge keeps its single projectile and resource charge", () => {
+  const f = fixture({weaponId:"smart-disc", recovery:"return", weaponSlotIndex:1, outboundSeconds:0.5});
+  f.state.phase = "target";
+  Object.assign(f.state.player, {activeWeaponSlot:1, weaponCooldown:4, energy:16, weaponAmmo:[0,0]});
+  const irrelevant = { ...f.projectile, hostile:true };
+  const otherSlot = { ...f.projectile, weaponSlotIndex:0 };
+  f.state.projectiles.push(irrelevant, otherSlot);
+  const signals = [];
+  const action = runtimeFunction("playerWeapon", {
+    equippedWeapon:() => ({id:"smart-disc", attackType:"hybrid"}),
+    effectiveWeaponStats:() => ({id:"smart-disc"}),
+    announce:(_state, text) => signals.push(text),
+  });
+  action(f.state, {}, {}, {weaponUpgrades:{}});
+  action(f.state, {}, {}, {weaponUpgrades:{}});
+  assert.equal(f.projectile.returning, true);
+  assert.equal(f.projectile.outboundSeconds, 0);
+  assert.equal(irrelevant.returning, undefined);
+  assert.equal(otherSlot.returning, undefined);
+  assert.equal(f.state.projectiles.length, 3);
+  assert.equal(f.state.player.energy, 16);
+  assert.deepEqual(f.state.player.weaponAmmo, [0,0]);
+  assert.equal(f.state.player.weaponCooldown, 4);
+  assert.deepEqual(signals, ["Rappel du Smart Disc."]);
+});

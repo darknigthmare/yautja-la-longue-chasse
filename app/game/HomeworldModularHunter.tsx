@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- registered transparent layers share the canonical V3 canvas */
-import { useContext, type CSSProperties } from "react";
+import { useContext, useMemo, type CSSProperties } from "react";
 import { ClanPaletteContextV146 } from "./clanPaletteContextV146";
 import { clanNpcPiecesV146 } from "./systems/hunterCustomizationV146";
 import ChromaticSurfaceV113 from "./ChromaticSurfaceV113";
@@ -14,7 +14,7 @@ import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTE
 import type { HunterBodyMorphId, DreadStyleId, HunterAppearance, ArmorId } from "./types";
 import type { HunterBodyPartId } from "./hunterVisuals";
 import { hunterBodyFullPath, hunterBodyPartPath, hunterBodyPartPlacement, hunterDreadPath, hunterArmorPath, hunterMaskRigPath, hunterMaskRigPlacement, HUNTER_ASSET_ROOT_V3, HUNTER_BODY_PART_IDS, HUNTER_ARMOR_MODULES, HUNTER_EQUIPMENT_V3, hunterWristbladeRegistrationMatrix, hunterShoulderPlateMatrixV145, hunterGreaveMatrixV145, HUNTER_ARMOR_KEEP_CLIP_V145 } from "./hunterVisuals";
-import { gauntletFrontArmMatrixV145, gauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
+import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 import { hunterBodyPartColorV62, hunterBodyPartClipCssV62 } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
 import { solveHunterRig } from "./hunterRig";
@@ -84,7 +84,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
   /** Wrist computer identity worn on the back (left) forearm; same V139 shells as the rig. */
   gauntletVariantId?: string;
   appearance?: Pick<HunterAppearance, "skinId" | "dreadTintId" | "headStyleId"> &
-    Partial<Pick<HunterAppearance, "armorStyleId" | "armorTintId" | "chromaticsV113" | "presetId" | "biomaskId" | "piecesV146" | "skinPatternIdV146">>;
+    Partial<Pick<HunterAppearance, "armorStyleId" | "armorTintId" | "chromaticsV113" | "presetId" | "biomaskId" | "piecesV146" | "lightsV146" | "skinPatternIdV146">>;
   /** V146: a member of the player's clan; wears the clan palette with a small personal variation. */
   clanNpcId?: string;
 }) {
@@ -95,7 +95,15 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
   const dreadPath = hunterDreadPath(dreadStyleId);
   const dreadFilter = HUNTER_DREAD_FILTERS_V114[appearance?.dreadTintId ?? "obsidian"];
   const netPath = `${HUNTER_ASSET_ROOT_V3}/body/${morphId}/net/full.webp`;
-  const gauntletColors = pieceZoneColorsV148(appearance, "gauntlet");
+  const { piecesV146, lightsV146 } = appearanceProp ?? {};
+  const gauntletSprites = useMemo(() => {
+    if (!showArmor) return null;
+    const livery = gauntletRigColorsV139({ piecesV146, lightsV146 });
+    return {
+      base: gauntletRigSpriteV139(gauntletVariantId, "base", livery),
+      lid: gauntletRigSpriteV139(gauntletVariantId, "lid", livery),
+    };
+  }, [showArmor, gauntletVariantId, piecesV146, lightsV146]);
   const bladeColors = pieceZoneColorsV148(appearance, "wristblades");
   return <span className={className} style={style} data-modular-homeworld-character data-body-morph={morphId} data-modular-status="static-bitmap-composition" aria-hidden="true">
     <span style={{ position: "absolute", height: "100%", aspectRatio: "2 / 3", left: "50%", bottom: 0, transform: "translateX(-50%)", isolation: "isolate" }}>
@@ -195,17 +203,17 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
         </span>)}
       {/* Worn kit at rest, with the same forearm fits as HunterRigPreview (V145):
           wrist computer on the front forearm, blade housing on the back one. */}
-      {showArmor && (() => {
+      {gauntletSprites && (() => {
         const gauntlet = restMatrixCss(gauntletFrontArmMatrixV145(morphId, true));
         const bladePath = HUNTER_EQUIPMENT_V3.wristblades.housing;
         const bladeStyle: CSSProperties = { ...imageStyle, zIndex: 26, transformOrigin: "0 0",
           transform: restMatrixCss(hunterWristbladeRegistrationMatrix(morphId)) };
         return <>
           {(["base", "lid"] as const).map((part, index) => {
-            const path = gauntletRigSpriteV139(gauntletVariantId, part);
+            const path = gauntletSprites[part];
             const layerStyle: CSSProperties = { ...imageStyle, zIndex: 24 + index, transformOrigin: "0 0", transform: gauntlet };
-            return <PieceZoneLayerV148 key={part} piece="gauntlet" src={path} colors={gauntletColors} style={layerStyle}
-              base={<img alt="" draggable={false} data-homeworld-layer="gauntlet" data-gauntlet-part={part} src={path} style={layerStyle} />} />;
+            return <img key={part} alt="" draggable={false} data-homeworld-layer="gauntlet" data-gauntlet-part={part}
+              src={path} style={layerStyle} />;
           })}
           {hasWristblades && <PieceZoneLayerV148 piece="wristblades" src={bladePath} colors={bladeColors} style={bladeStyle}
             base={<img alt="" draggable={false} data-homeworld-layer="blade-housing" src={bladePath} style={bladeStyle} />} />}

@@ -77,7 +77,25 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     id: "dev-forge", category: "exercises", kind: "exercise", exercise: "forge",
     label: "Forge · Plasmacaster et Smart Disc",
     description: "Les deux armes sont équipées au niveau de départ. Des lots de matériaux issus du catalogue d’anatomie sont préparés pour les deux paliers.",
-    walkthrough: ["Ouvre Réparations, choisis les lots d’os et de tissu pour une arme et confirme le palier.", "Vérifie le stock, répète au deuxième palier et essaye la seconde arme. Essaie les armes améliorées en chasse ou utilise les onglets de parures, marques et tenues."],
+    walkthrough: ["Ouvre Réparations, choisis les lots d’os et de tissu pour une arme et confirme le palier.", "Vérifie le stock, répète au deuxième palier et essaye la seconde arme. Essaie les armes améliorées en chasse. Dans Pièces, sélectionne le brassard et compare les couleurs dans l’aperçu ouvert avant d’appliquer."],
+  },
+  {
+    id: "dev-forge-lots", category: "exercises", kind: "exercise", exercise: "forge",
+    label: "Forge · Répartition des matériaux",
+    description: "Une réserve temporaire de cinq unités d’os et cinq tissus est répartie entre quatre espèces.",
+    walkthrough: ["Dans Réparations, garde le Plasmacaster sélectionné et choisis Répartition automatique pour les deux matières.", "Forge les deux paliers. Lis les lots et unités débités, puis recommence l’essai pour retrouver le stock de départ."],
+  },
+  {
+    id: "dev-weapon-range", category: "exercises", kind: "mission", missionId: "jungle-vey",
+    label: "Armes · Plasmacaster et Smart Disc",
+    description: "Chasse native d’Oseris-IV avec les deux armes à distance équipées pour essayer la visée et les tirs.",
+    walkthrough: ["Sélectionne l’emplacement 1 pour équiper le Plasmacaster, puis approche une cible visible. Essaie une charge et déplace-toi derrière un couvert.", "Sélectionne l’emplacement 2 pour équiper le Smart Disc. Lance-le, maintiens la visée pour incurver sa trajectoire et presse de nouveau l’action Arme pour le rappeler."],
+  },
+  {
+    id: "dev-field-support", category: "exercises", kind: "mission", missionId: "jungle-vey",
+    label: "Terrain · Lames, Wristcomp et Medicomp",
+    description: "Chasse native d’Oseris-IV avec les lames équipées et le matériel personnel disponible.",
+    walkthrough: ["Équipe les lames avec l’emplacement 1. Maintiens la visée et utilise Mêlée pendant l’attaque annoncée. Lorsque Riposte prête s’affiche, relâche la visée et utilise à nouveau Mêlée.", "Ouvre le Wristcomp pour lire les signatures, faire un relevé et poser un repère. Après avoir perdu de la vie, engage le Medicomp. Essaie l’interruption puis la reprise."],
   },
   {
     id: "dev-coop-relief", category: "exercises", kind: "exercise", exercise: "coop",
