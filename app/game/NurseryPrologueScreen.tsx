@@ -53,7 +53,6 @@ const TOUCH_ACTIONS = [
   ["light", "Poing", "Donner un coup de poing"], ["blade", "Lame", "Attaquer avec la lame ramassée"],
   ["dodge", "Esquive", "Esquiver"], ["throw", "Projection", "Projeter l’adversaire proche"], ["pickup", "Ramasser", "Ramasser la lame au sol"],
 ] as const;
-const SPOKEN_STORY_CARDS = new Set(["mentor-briefing", "rival-oath", "duel-consent", "master-stop", "rival-recovery", "clan-code", "clan-mentor", "city-exit"]);
 
 /** The scene owns presentation/input only. Campaign proof and storage belong to the parent. */
 export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps) {
@@ -328,8 +327,8 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       {(!bank || phase === "loading") && <div className={styles.prompt} role="status"><p>{artError ? "Le prologue attend ses images." : "Chargement de la nurserie et de l'accueil du clan…"}</p>{artError && <><p className={styles.error}>{artError}</p><button type="button" onClick={() => setLoadAttempt(value => value + 1)}>Réessayer le chargement</button><button type="button" onClick={() => void exit()}>Retour au menu</button></>}</div>}
       {storyCard && bank && <div className={styles.story} hidden={effectivePaused} data-nursery-story-card={storyCard.id}>
         <p className={styles.storyChapter}>{storyCard.chapter}</p><h2>{storyCard.title}</h2>
-        <p className={styles.storySpeaker}>{storyCard.speaker}</p><p className={styles.storyText}>{SPOKEN_STORY_CARDS.has(storyCard.id) ?
-          <YautjaTranslationV67 text={storyCard.text} paused={effectivePaused} reducedMotion={reducedMotion} /> : storyCard.text}</p>
+        <p className={styles.storySpeaker}>{storyCard.speaker}</p>
+        <p className={styles.storyText}><YautjaTranslationV67 text={storyCard.text} paused={effectivePaused} /></p>
         <p className={styles.storyObjective}>{storyCard.objective}</p>
         <div className={styles.storyActions}><button type="button" data-nursery-confirm data-nursery-story-continue
           disabled={!storyReady || storyCard.id === "city-exit" && !props.nextChapterReady} onClick={() => pulseTouch("confirm")}>{storyCard.button}</button>
