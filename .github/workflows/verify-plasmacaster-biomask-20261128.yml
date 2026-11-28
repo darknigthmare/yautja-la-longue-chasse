@@ -15,9 +15,9 @@ jobs:
       - name: Check out exact source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'f619c64d1ff177123615b282a69efac3ea8f5af7'
+          ref: '67c95430622f5fe52c4fd838425a6cb630dd1dbe'
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -38,10 +38,10 @@ jobs:
       - name: Run native hunt and Plasmacaster regressions
         run: |
           git rev-parse HEAD
-          git diff --check HEAD^ HEAD
+          git diff --check f619c64d1ff177123615b282a69efac3ea8f5af7^ HEAD
           node --experimental-strip-types --test --test-concurrency=1 tests/hunt-plasmacaster-targeting.test.mjs tests/hunt-input-runtime.test.mjs tests/hunt-projectile-runtime.test.mjs tests/guardian-adaptation.test.mjs tests/hunt-systems.test.mjs tests/hunt-melee-combat.test.mjs tests/hunt-exploration-save-runtime.test.mjs
-      - name: Check touched gameplay files
-        run: >-
-          node node_modules/eslint/bin/eslint.js
-          app/game/HuntCanvas.tsx app/game/systems/huntPlasmaTargeting.ts
-          tests/hunt-plasmacaster-targeting.test.mjs tests/hunt-input-runtime.test.mjs
+      - name: Check targeting types and lint touched gameplay files
+        if: ${{ !cancelled() }}
+        run: |
+          node node_modules/typescript/bin/tsc --strict --noEmit --skipLibCheck app/game/systems/huntPlasmaTargeting.ts
+          node node_modules/eslint/bin/eslint.js app/game/HuntCanvas.tsx app/game/systems/huntPlasmaTargeting.ts tests/hunt-plasmacaster-targeting.test.mjs tests/hunt-input-runtime.test.mjs tests/guardian-adaptation.test.mjs
