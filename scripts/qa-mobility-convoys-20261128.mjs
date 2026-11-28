@@ -116,7 +116,7 @@ try {
     const migrated = await api.migrateLegacyCampaignSlot();
     if (!migrated.ok) throw Error(migrated.message);
     const checkpoint = await api.saveCampaignCheckpoint(1, {
-      kind: 'manual', index: 1, location: 'homeworld', expectedRevision: api.loadCampaignSlots().slots[0].revision,
+      kind: 'manual', index: 1, location: 'deck', expectedRevision: api.loadCampaignSlots().slots[0].revision,
     });
     if (!checkpoint.ok) throw Error(checkpoint.message);
   }, { seed, storageKey });
@@ -156,10 +156,12 @@ try {
     if (await section.isVisible()) await section.click();
     await page.locator('[data-menu-action="continue"]').click();
     await page.bringToFront();
-    await openForge();
   }
   async function openForge() {
-    const hub = page.locator('[data-homeworld-hub][data-homeworld-motion-ready="true"]');
+    const hub = page.locator('[data-homeworld-hub][data-homeworld-motion-ready="true"]:visible');
+    const returnToCity = page.getByRole('button', { name: 'Yautja Prime · monde natal', exact: true });
+    await hub.or(returnToCity).first().waitFor({ timeout: 90000 });
+    if (await returnToCity.isVisible()) await returnToCity.click();
     await hub.waitFor({ timeout: 90000 });
     if (await hub.getAttribute('data-homeworld-interior-id') === null) {
       await walk(door.approach);
@@ -175,8 +177,6 @@ try {
     assert(domain.atMobilityForge(await read()));
   }
   async function refitHall() {
-    await click('Retour au comptoir des Forges');
-    await click('Rejoindre le vaisseau');
     const ship = page.locator('[data-ship-interior="2.5d"]:visible');
     await ship.waitFor();
     await ship.locator('[data-ship-plan-toggle]').click();
@@ -202,7 +202,6 @@ try {
     await page.keyboard.press('Escape');
     await hall.waitFor();
     assert.equal(await hall.getAttribute('data-trophy-hall-slots'), '6');
-    await click('Yautja Prime · monde natal');
     await openForge();
   }
 
@@ -217,18 +216,20 @@ try {
   await openFromMenu();
   const before = await read();
   assert.equal(before.mobilityV1.owned.length, 0);
+  // Start at the physical deck checkpoint, then use the campaign's return to Yautja Prime.
+  await refitHall();
 
   for (const model of models) {
-    if (model.refit) await refitHall();
     await page.locator('[data-mobility-model="' + model.id + '"]').click();
     const preview = await page.locator('[aria-label][class] img[src*="mobility/v1"]').first().getAttribute('src');
     if (model.id === 'sand_skimmer') {
       assert(preview?.includes(model.id));
       assert((await page.request.get(new URL(preview, url).href)).ok(), 'The exact Skimmer PNG is served.');
       await click('Recevoir le Skimmer des dunes');
-      await page.locator('[data-mobility-owned-count="1"]').waitFor();
+      await page.locator('[data-mobility-owned-count="2"]').waitFor();
       assert.deepEqual((await read()).mobilityV1.sandSkimmer, { trophyId, claimedAt: completedAt });
     }
+    const beforeRun = await read();
     await click(model.action);
     const yard = page.locator('[data-mobility-yard][data-route="' + model.route + '"]');
     await yard.waitFor();
@@ -250,6 +251,7 @@ try {
           await page.screenshot({ path: join(output, model.route + (model.refit ? '-personnel' : '') + '-charge.png') });
           await page.reload({ waitUntil: 'networkidle' });
           await openFromMenu();
+          await openForge();
           await yard.waitFor();
           assert.equal(await yard.getAttribute('data-paused'), 'true');
           assert.deepEqual((await read()).mobilityV1.active, active);
@@ -288,7 +290,11 @@ try {
     const after = await read();
     assert.equal(after.mobilityV1.lastReport.result, 'passed');
     assert.equal(after.mobilityV1.lastReport.modelId, model.id);
-    assert.deepEqual(after.mobilityV1.owned.map(item => item.id), model.refit ? ['sand_skimmer', 'trophy_carrier'] : ['sand_skimmer']);
+    assert.deepEqual(after.mobilityV1.owned.map(item => item.id), ['trophy_carrier', 'sand_skimmer']);
+    if (model.loaned) assert.deepEqual(
+      after.mobilityV1.owned.find(item => item.id === model.id),
+      beforeRun.mobilityV1.owned.find(item => item.id === model.id),
+    );
     if (model.refit) {
       const personal = after.mobilityV1.owned.find(item => item.id === model.id);
       assert(personal.distance > 1500 && personal.energy < 100);
@@ -296,7 +302,7 @@ try {
     assert.equal(after.mobilityV1.trainingReward, null);
     assert.equal(after.mobilityV1.forgeDelivery, undefined);
     assert.deepEqual(after.profile, { ...before.profile,
-      clanMarks: before.profile.clanMarks - (model.refit ? domain.TROPHY_HALL_REFIT_MARKS : 0) });
+      clanMarks: before.profile.clanMarks - domain.TROPHY_HALL_REFIT_MARKS });
     assert.deepEqual(after.trophyUsagesV147, before.trophyUsagesV147);
     assert.deepEqual(after.trophies, before.trophies);
     assert.equal(domain.parseSaveImport(JSON.stringify(after)).failure, null);
