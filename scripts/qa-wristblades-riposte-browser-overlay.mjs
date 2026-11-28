@@ -92,9 +92,12 @@ const bundle=await build({stdin:{contents:entry,resolveDir:root,loader:'tsx'},bu
       player: { x: game.player.x, y: game.player.y, width: game.player.width,
         height: game.player.height, health: game.player.health, grounded: game.player.grounded,
         aiming: game.player.aiming, melee: game.player.melee },
-      enemies: game.enemies.map(enemy => ({ id: enemy.id, x: enemy.x,
+      enemies: game.enemies.map(enemy => ({ id: enemy.id, kind: enemy.kind, x: enemy.x,
         y: enemy.y, width: enemy.width, height: enemy.height, health: enemy.health,
-        active: enemy.active, alive: enemy.alive, telegraph: enemy.telegraph, attack: enemy.pendingAttackId })),
+        active: enemy.active, alive: enemy.alive, telegraph: enemy.telegraph, attack: enemy.pendingAttackId,
+        mode: game.aiBrains[enemy.id]?.mode,
+        blocked: huntStructuralBarrierV94({ x: game.player.x + game.player.width / 2, y: game.player.y + game.player.height / 2 },
+          { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }, game.world.platforms) })),
     });
     window.__observeCanonicalHuntV112 = (slim = false) => {
       const target = game.phase === "trophy" && !game.trophyExtracting && !game.regularTrophyDropId
@@ -386,7 +389,8 @@ try{
       await page.keyboard.press('Digit2');
       await page.keyboard.down('ArrowRight');
       let moving=true, aiming=false, armedAttempts=0, lastArmedAt=-1, ready;
-      const wallDeadline=Date.now()+85000;
+      let lastJumpAt=-2, lastScanAt=-5, previousX=-1, lastMovementAt=0, observedTelegraphs=0;
+      const wallDeadline=Date.now()+110000;
       try {
         while(Date.now()<wallDeadline){
           const frame=await observe();
@@ -394,25 +398,35 @@ try{
           assert.notEqual(frame.phase,'dead','the operator must stay alive until a successful parry');
           const center=frame.player.x+frame.player.width/2;
           const height=frame.player.y+frame.player.height/2;
-          const enemies=frame.enemies.filter(enemy=>enemy.active&&enemy.alive)
-            .filter(enemy=>Math.abs(enemy.y+enemy.height/2-height)<120)
-            .sort((a,b)=>Math.abs(a.x+a.width/2-center)-Math.abs(b.x+b.width/2-center));
+          if(Math.abs(center-previousX)>2){lastMovementAt=frame.elapsed;previousX=center;}
+          const enemies=frame.enemies.filter(enemy=>enemy.active&&enemy.alive&&enemy.kind!=='human')
+            .map(enemy=>({...enemy,gap:Math.hypot(enemy.x+enemy.width/2-center,enemy.y+enemy.height/2-height)}))
+            .sort((a,b)=>a.gap-b.gap);
           const closest=enemies[0];
-          const gap=closest?Math.abs(closest.x+closest.width/2-center):Infinity;
-          if(gap<146&&moving){await page.keyboard.up('ArrowRight');moving=false;}
-          if(gap>174&&!moving){await page.keyboard.down('ArrowRight');moving=true;}
-          if(gap<146&&!aiming){await page.keyboard.down('ShiftLeft');aiming=true;}
-          if(gap>174&&aiming){await page.keyboard.up('ShiftLeft');aiming=false;}
-          const threat=enemies.find(enemy=>enemy.attack==='regular-melee'&&enemy.telegraph>0&&enemy.telegraph<=0.105&&
-            Math.abs(enemy.x+enemy.width/2-center)<enemy.width*0.8+frame.player.width*0.55+52);
-          if(threat&&frame.player.aiming&&frame.player.grounded&&frame.player.melee.defensePhase==='neutral'&&
+          const accessible=enemies.find(enemy=>!enemy.blocked&&enemy.gap<107);
+          const threat=enemies.find(enemy=>!enemy.blocked&&enemy.attack==='regular-melee'&&enemy.telegraph>0&&
+            enemy.gap<enemy.width*0.8+frame.player.width*0.55+52);
+          if(threat)observedTelegraphs++;
+          const canWait=(accessible||threat)&&frame.player.grounded;
+          if(canWait&&moving){await page.keyboard.up('ArrowRight');moving=false;}
+          if(!canWait&&!moving){await page.keyboard.down('ArrowRight');moving=true;}
+          if(canWait&&!aiming){await page.keyboard.down('ShiftLeft');aiming=true;}
+          if(!canWait&&aiming){await page.keyboard.up('ShiftLeft');aiming=false;}
+          if(moving&&frame.player.grounded&&frame.elapsed-lastMovementAt>0.25&&frame.elapsed-lastJumpAt>1.15){
+            lastJumpAt=frame.elapsed;await page.keyboard.press('Space',{delay:100});
+          }
+          if(!threat&&closest?.gap<285&&frame.elapsed-lastScanAt>3){
+            lastScanAt=frame.elapsed;await page.keyboard.press('KeyV');
+          }
+          if(threat&&threat.telegraph<=0.11&&frame.player.aiming&&frame.player.grounded&&frame.player.melee.defensePhase==='neutral'&&
             frame.player.melee.defenseCooldownSeconds<0.017&&frame.elapsed-lastArmedAt>0.52){
             armedAttempts++;lastArmedAt=frame.elapsed;
             await page.keyboard.press('KeyJ');
           }
-          report.riposteProgress={elapsed:frame.elapsed, hunterX:center, gap, threat, armedAttempts, health:frame.player.health};
-          if(frame.elapsed>48)break;
-          await page.waitForTimeout(12);
+          report.riposteProgress={elapsed:frame.elapsed,hunterX:center,hunterY:height,grounded:frame.player.grounded,
+            aiming:frame.player.aiming,closest,threat,observedTelegraphs,armedAttempts,health:frame.player.health};
+          if(frame.elapsed>50)break;
+          await page.waitForTimeout(10);
         }
       }finally{
         await page.keyboard.up('ArrowRight');
