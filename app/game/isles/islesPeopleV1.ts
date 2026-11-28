@@ -786,3 +786,12 @@ export function islesPeopleAfterDeathV1(state: IslesPeopleStateV1, rules: IslesP
   return {...state, alert};
 }
 
+/** The hunter entered a restricted zone (the quarantine wall, a military zone, Ironhook): the alert rises at once
+ * to at least its level, centred where he crossed, even without a witness. */
+export function islesPeopleTrespassV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, level: number, x: number, z: number): IslesPeopleStateV1 {
+  if (state.alert.level >= level) return state;
+  const alert = {...state.alert, x, z, quiet: 0};
+  setLevel(rules, alert, level);
+  return {...state, alert};
+}
+

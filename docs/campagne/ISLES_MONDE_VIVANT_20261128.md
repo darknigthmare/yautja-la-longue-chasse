@@ -713,10 +713,30 @@ Les îlots n'ont pas encore d'entrée dans les données du monde vivant. Deux li
 | Monter sur un véhicule, descendre, être vu | oui, section 6.3 (proposé) | non | **fait en partie** : touche G pour monter sur le toit ou le pont et pour descendre, le chasseur est porté par le véhicule ; on ne marche pas encore sur le toit, et personne à bord ne réagit |
 | Espèces | oui, section 7 | oui, `species` et `islands.*.fauna` | **fait** (`islesFaunaV1.ts`) : 43 espèces réparties par île et par habitat, activité selon l'heure, fuite, charge, traque, meute, embuscade ; lames et plasma, honneur par espèce. Pas encore de trophée ni de sauvegarde dans ce mode |
 | Flore et couvert | oui, section 8 | oui, `flora` et `islands.*.flora` | **fait en partie** : pins, feuillus, palmiers, cactus, arbres brûlés, roseaux, cultures, hautes herbes, géants de la canopée ; palétuviers, cyprès, oliviers et acacias n'ont pas encore de forme propre |
-| Bâtiments et props par île | oui, section 9 | oui, `islands.*.buildings` et `islands.*.props` | **à faire** hors de Calder, d'Eastbank, de Steelwater et de Blackrock : les autres îles gardent des gabarits par type de zone ; les props ne sont pas posés |
+| Bâtiments et props par île | oui, section 9 | oui, `islands.*.buildings` et `islands.*.props` | **fait** : chaque île a ses lieux nommés (voir ci-dessous) et ses props en volumes simples (`islesPropsV1.ts`, clé `props`) : voitures, lampadaires, barils, tentes, barques, bottes de foin, conteneurs, épaves, termitières… ; un prop ne bloque jamais le passage et n'est jamais posé sur une voie de transport |
 | Répartition par zone | oui, section 9 (proposé) | non : les données sont par île | **à faire** : le code place la faune par île et par habitat, pas par zone |
-| Îlots et plateformes | en partie, section 9.16 | non | **fait en partie** : plateformes sur pilotis, prison de Blackrock, hélicoptères qui s'y posent |
+| Îlots et plateformes | en partie, section 9.16 | non | **fait** : plateformes sur pilotis, prison de Blackrock, Ironhook (base, chantier naval, laboratoire d'ARGOS, piste) |
 | Modèles 3D pour l'essentiel | oui, ci-contre | oui, champ `model` des véhicules, `speciesModels` et `app/game/data/islesModelsV1.json` | **fait** : 18 modèles (12 véhicules, 6 animaux) dans `art-source/isles-meshy-20261128b/`, 600 crédits ; les autres espèces empruntent le modèle le plus proche (`speciesModels`), le reste est en volumes |
+
+**Lieux nommés des autres îles** (`islesArchipelagoFeaturesV1.ts`, 43 types de lieux en tout, chacun testé : accessible à pied, dans son rayon, posé sur la terrasse de sa zone).
+
+| Île | Zone → lieu |
+| --- | --- |
+| Grayhaven | 1N.2 mur de quarantaine (nord-sud, barbelés côté ouest, une porte gardée) ; 1N.3 camp d'ARGOS autour du cratère |
+| Redmesa | 1S.2 motel, diner et station-service de la Route 9 ; 1S.4 mine à chevalement et fosse en gradins ; 1S.5 base militaire |
+| Hollowpine | 2.1 scierie ; 2.2 refuge et tour de guet ; 2.5 lycée ; 2.7 ferme, grange et silos |
+| Ember | 3.2 centrale géothermique et bains ; 3.3 port de pêche (quais au nord) ; le cratère de 3.1 reste libre |
+| Highland Isle | 7.1 cottage, bergerie et murets ; 7.3 église, clocher et cimetière |
+| Halcyon Cay | 8.1 manoir, piscine, héliport, jardins, portail vers l'embarcadère |
+| Verdant | 9.1 pyramide à degrés de l'autel ; 9.5 fouilles |
+| The Shallows | 10.3 épave du Meridian sur le récif |
+| Solana | 11.4 théâtre antique et colonnes |
+| Saltmarsh | 12.2 Bayou Cross sur pilotis |
+| Frost Isle | 13.1 port de Northwick (quais au sud) ; 13.2 station polaire |
+| Tallgrass | 14.2 lodge ; 14.3 ranch et safari-camp |
+| Ironhook | I.1 base militaire (porte vers Calder) ; I.2 chantier naval ; I.3 laboratoire d'ARGOS ; I.4 piste |
+
+Limite : le mur de Grayhaven fait 1,7 km et ne coupe pas toute l'île.
 
 **Humains.** Civils, factions armées, police, alerte et code d'honneur sont dans l'archipel entier depuis la fiche [des humains](ISLES_HUMAINS_20261128.md), qui en donne le bilan.
 

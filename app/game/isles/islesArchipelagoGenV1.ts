@@ -7,6 +7,7 @@ import {valueNoiseV1, type IslesWorldSiteV1} from "./islesWorldGenV1";
 import {ISLES_FEATURE_HOLD_V1, ISLES_FEATURE_OVER_WATER_V1, ISLES_FEATURE_RADIUS_V1, isIslesFeatureV1, islesFeatureTileV1,
   type IslesFeatureKindV1, type IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 export type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
+import {ISLES_PROP_GROUND_V1, ISLES_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 
 type Point = [number, number];
 /** Generic settlements, or a named feature of islesArchipelagoFeaturesV1.ts. */
@@ -36,6 +37,8 @@ export interface IslesLivingSourceV1 {
   islands: Record<string, {roads: string[]}>;
   transports: Record<string, {class: string}>;
   lines: {id: string; kind: string; loop: boolean; stops: string[]}[];
+  /** Small props on open ground (islesPropsV1.ts). */
+  props?: IslesPropRulesV1;
 }
 
 export interface IslesArchipelagoWorldV1 {
@@ -47,8 +50,8 @@ export interface IslesArchipelagoWorldV1 {
   sites: (IslesWorldSiteV1 & {island: string; stamp: IslesStampV1})[];
   /** Island and nearest zone at a world position (metres), or null at sea. */
   placeAt(x: number, z: number): {islandId: string; island: string; biome: string; zone: string | null} | null;
-  /** One tile without touching the cache (maps, tests). */
-  tileAt(tx: number, tz: number): IslesWorldTileV1;
+  /** One tile without touching the cache (maps, tests); `prop` names the small object standing on it, if any. */
+  tileAt(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1};
   cachedZones(): number;
 }
 
@@ -401,6 +404,27 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     return ground("building", tall);
   }
 
+  // What compute() learnt about the last tile, for the prop that stands on it.
+  const last: {shape: Shape | null; edge: number} = {shape: null, edge: 99};
+  /** Kind of zone a tile of a shape belongs to: the nearest anchor that reaches it, or null in the wild. */
+  const zoneStampAt = (shape: Shape, tx: number, tz: number): string | null => {
+    let best: string | null = null, nearest = Infinity;
+    for (const anchor of shape.anchors) {
+      const d = Math.hypot(tx - anchor.x, tz - anchor.z), reach = anchor.zone.stamp === "city" ? CITY_REACH : anchor.zone.stamp === "none" ? 0 : anchor.r;
+      if (d <= reach && d < nearest) { nearest = d; best = anchor.zone.stamp; }
+    }
+    return best;
+  };
+  /** A tile and the prop on it. Props stand only on open, flat ground: never on a road, in water or on a building. */
+  function computeTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1} {
+    last.shape = null; last.edge = 99;
+    const t = compute(tx, tz);
+    const shape = last.shape as Shape | null;
+    if (!living?.props || !shape || !ISLES_PROP_GROUND_V1.has(t.kind) || t.height !== t.base) return t;
+    const prop = islesPropAtV1(living.props, {tx, tz, seed, islandId: baseId(shape.id), stamp: zoneStampAt(shape, tx, tz), roadEdge: last.edge, street: t.kind === "road"});
+    return prop ? {...t, prop} : t;
+  }
+
   function compute(tx: number, tz: number): IslesWorldTileV1 {
     if (tx < 0 || tz < 0 || tx >= width || tz >= depth) return water;
     const own = owner(tx, tz);
@@ -420,11 +444,13 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     }
     if (own.reef) return shallow(0);
     const {shape, d} = own, dM = d * tile, biome = shape.biome;
+    last.shape = shape;
     const {ridge, detail} = noiseAt(tx, tz), r = hash2(tx, tz, seed + 7);
     const rr = Math.hypot(tx - shape.cx, tz - shape.cz) / Math.max(1, shape.radius);
     const beach: IslesTileKindV1 = biome === "toundra" ? "snow" : biome === "lande" || biome === "volcan" || biome === "rocher" ? "rock" : "sand";
 
     const edge = roadNear(tx, tz), road = edge <= 0, roadHeight = near.height, roadSurface = near.surface;
+    last.edge = edge;
     // A named place keeps its ground, but a road or a track that serves it runs through its buildings: the station is inside.
     const named = feature(shape, tx, tz, true);
     if (named && !(road && BUILT_KINDS.has(named.kind))) return named;
@@ -539,7 +565,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   const KIND_LIST: IslesTileKindV1[] = ["water", "ford", "sand", "grass", "jungle", "mud", "road", "bush", "crate", "rock", "tree", "wall", "roof", "pillar", "ruin",
     "snow", "lava", "savanna", "pine", "palm", "building", "rail", "cactus", "deadtree", "reed", "crop"];
   const KIND_INDEX = new Map(KIND_LIST.map((kind, i) => [kind, i]));
-  interface Chunk { kinds: Uint8Array; grounds: Uint8Array; heights: Float32Array; bases: Float32Array }
+  interface Chunk { kinds: Uint8Array; grounds: Uint8Array; heights: Float32Array; bases: Float32Array; props: Uint8Array }
   const cache = new Map<number, Chunk>();
   let lastKey = -1, lastChunk: Chunk | null = null;
   const zonesX = Math.ceil(width / ZONE);
@@ -548,11 +574,13 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     if (key === lastKey && lastChunk) return lastChunk;
     let chunk = cache.get(key);
     if (chunk) { cache.delete(key); cache.set(key, chunk); } else {
-      chunk = {kinds: new Uint8Array(ZONE * ZONE), grounds: new Uint8Array(ZONE * ZONE), heights: new Float32Array(ZONE * ZONE), bases: new Float32Array(ZONE * ZONE)};
+      chunk = {kinds: new Uint8Array(ZONE * ZONE), grounds: new Uint8Array(ZONE * ZONE), heights: new Float32Array(ZONE * ZONE), bases: new Float32Array(ZONE * ZONE),
+        props: new Uint8Array(ZONE * ZONE)};
       const x0 = Math.floor(tx / ZONE) * ZONE, z0 = Math.floor(tz / ZONE) * ZONE;
       for (let z = 0; z < ZONE; z++) for (let x = 0; x < ZONE; x++) {
-        const t = compute(x0 + x, z0 + z), i = z * ZONE + x;
+        const t = computeTile(x0 + x, z0 + z), i = z * ZONE + x;
         chunk.kinds[i] = KIND_INDEX.get(t.kind)!; chunk.grounds[i] = KIND_INDEX.get(t.ground)!; chunk.heights[i] = t.height; chunk.bases[i] = t.base;
+        chunk.props[i] = islesPropIndexV1(t.prop ?? null);
       }
       cache.set(key, chunk);
       if (cache.size > cacheZones) cache.delete(cache.keys().next().value as number);
@@ -563,7 +591,9 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   const sample = (tx: number, tz: number): IslesWorldTileV1 => {
     if (tx < 0 || tz < 0 || tx >= width || tz >= depth) return water;
     const chunk = chunkAt(tx, tz), i = (tz % ZONE) * ZONE + (tx % ZONE);
-    return {kind: KIND_LIST[chunk.kinds[i]], height: chunk.heights[i], base: chunk.bases[i], ground: KIND_LIST[chunk.grounds[i]]};
+    const tileOut: IslesWorldTileV1 & {prop?: IslesPropKindV1} = {kind: KIND_LIST[chunk.kinds[i]], height: chunk.heights[i], base: chunk.bases[i], ground: KIND_LIST[chunk.grounds[i]]};
+    if (chunk.props[i]) tileOut.prop = ISLES_PROP_KINDS_V1[chunk.props[i] - 1];
+    return tileOut;
   };
 
   const markers: Record<string, [number, number][]> = {};
@@ -580,7 +610,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   return {
     map, sites, linePaths,
     siteAltitude: id => { const anchor = siteAnchors.get(id); return anchor ? altitudeOf(anchor) : 0; },
-    tileAt: compute,
+    tileAt: computeTile,
     cachedZones: () => cache.size,
     placeAt(x, z) {
       const own = owner(x / tile, z / tile);

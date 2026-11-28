@@ -63,6 +63,31 @@ export interface IslesSceneV1 {
   dispose(): void;
 }
 
+/** Simple volume of each prop of the streamed world: shape, size in metres (width, height, length), colours. */
+interface PropShapeV1 { shape: "box" | "cylinder" | "cone" | "rock"; size: [number, number, number]; colors: string[]; align?: boolean; lift?: number }
+const PROP_SHAPES: Record<string, PropShapeV1> = {
+  car: {shape: "box", size: [1.9, 1.5, 4.3], colors: ["#8c2f2f", "#2f4f7c", "#c9c2b0", "#3a3a3a", "#6b7b3a", "#d6d0c4"], align: true},
+  "wreck-car": {shape: "box", size: [1.9, 1.3, 4.2], colors: ["#6b3d22", "#5a4a3a", "#4a3a30"]},
+  barrel: {shape: "cylinder", size: [0.6, 0.9, 0.6], colors: ["#2f5f8a", "#7a2f22", "#5f6b2f", "#3a3a3a"]},
+  lamp: {shape: "cylinder", size: [0.18, 6, 0.18], colors: ["#3a3d40"]},
+  bench: {shape: "box", size: [0.6, 0.5, 1.8], colors: ["#6b4a2f", "#3d4a3a"], align: true},
+  sign: {shape: "box", size: [0.15, 2.4, 1.2], colors: ["#d8c04a", "#2f6b3a", "#c9c9c9"], align: true},
+  tent: {shape: "cone", size: [3, 2.2, 3], colors: ["#7a6b4a", "#4f5f3a", "#c9b48a", "#2f4f5f"]},
+  boat: {shape: "box", size: [1.6, 0.8, 4.8], colors: ["#e6e2d6", "#2f5f7a", "#8c3a2f"]},
+  logs: {shape: "box", size: [2.4, 1.2, 4], colors: ["#6b4a2f", "#7a5a3a"], align: true},
+  hay: {shape: "cylinder", size: [1.6, 1.2, 1.6], colors: ["#c9a85a", "#b8994a"]},
+  fence: {shape: "box", size: [0.12, 1.1, 2], colors: ["#7a6b5a", "#8a8a8a"], align: true},
+  "rock-pile": {shape: "rock", size: [1.8, 1.1, 1.6], colors: ["#8a8578", "#6f6a60"]},
+  termite: {shape: "cone", size: [1.2, 2.4, 1.2], colors: ["#a8683a", "#9a5f35"]},
+  grave: {shape: "box", size: [0.2, 0.9, 0.6], colors: ["#9a9a92"], align: true},
+  bin: {shape: "cylinder", size: [0.6, 1, 0.6], colors: ["#3a4a3a", "#4a4a52"]},
+  container: {shape: "box", size: [2.4, 2.6, 6], colors: ["#a83a2f", "#2f5f8a", "#d6a83a", "#3a6b4a"], align: true},
+  pallet: {shape: "box", size: [1.2, 0.9, 1.2], colors: ["#a8875a", "#8a6b3a"], align: true},
+  trap: {shape: "box", size: [0.8, 0.5, 0.8], colors: ["#5a5a52", "#7a6b4a"]},
+  umbrella: {shape: "cone", size: [2.4, 0.5, 2.4], colors: ["#d63a3a", "#3a8ad6", "#e6c84a", "#f2f2f2"], lift: 2},
+  post: {shape: "cylinder", size: [0.2, 8, 0.2], colors: ["#8a8a8a"]},
+};
+
 const KIND_COLORS: Record<IslesTileKindV1, string> = {
   water: "#3a5a52", ford: "#5d7a5e", sand: "#d8c48a", grass: "#6f9a4a", jungle: "#3f6b34", mud: "#7a6345",
   road: "#8b8072", bush: "#3f6b34", crate: "#8a6a3a", rock: "#8c8a80", tree: "#3f6b34", wall: "#b9ad97",
@@ -301,6 +326,8 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const pineColors = [new Color("#1f4a3a"), new Color("#28584a")], palmColor = new Color("#5f9a52");
   const cactusColor = new Color("#4f7f4a"), burntColor = new Color("#2a2420"), reedColor = new Color("#9aa35a"), cropColor = new Color("#c2b04e");
   const crownColors = [new Color("#2f5d2a"), new Color("#3b6e30"), new Color("#28502a")], bushColors = [new Color("#4c7a37"), new Color("#3e6a30")];
+  const unitBox = new BoxGeometry(1, 1, 1), unitCylinder = new CylinderGeometry(0.5, 0.5, 1, 8), unitCone = new ConeGeometry(0.5, 1, 6), unitRock = new DodecahedronGeometry(0.5, 0);
+  const propMaterial = lambert("#ffffff", uniforms);
   interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number }
   const loaded = new Map<string, ZoneV1>();
   const zoneCountX = Math.ceil(map.width / ISLES_ZONE_TILES_V1), zoneCountZ = Math.ceil(map.depth / ISLES_ZONE_TILES_V1);
@@ -346,6 +373,23 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     instance(bushGeometry, leafMaterial, cells.bush, (tx, tz) => [(tx + .5) * t, base(tx, tz) + 0.35, (tz + .5) * t, 1.3, 0.8, 1.3, hash(tx, tz) * 6],
       (tx, tz) => { const kind = kindAtV1(map, tx, tz); return kind === "reed" ? reedColor : kind === "crop" ? cropColor : bushColors[Math.floor(hash(tz, tx) * 2)]; });
     instance(crateGeometry, crateMaterial, cells.crate, (tx, tz) => [(tx + .5) * t, base(tx, tz) + 0.5, (tz + .5) * t, 1, 1, 1, hash(tx, tz) * 0.6]);
+    // Small props of the streamed world (islesPropsV1.ts): one instanced volume per kind and per zone.
+    if (map.sample) {
+      const props = new Map<string, [number, number][]>();
+      for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
+        const prop = (map.sample(tx, tz) as {prop?: string}).prop;
+        if (prop && PROP_SHAPES[prop]) { const list = props.get(prop) ?? []; list.push([tx, tz]); props.set(prop, list); }
+      }
+      for (const [prop, list] of props) {
+        const shape = PROP_SHAPES[prop], geometry = shape.shape === "box" ? unitBox : shape.shape === "cylinder" ? unitCylinder : shape.shape === "cone" ? unitCone : unitRock;
+        const [sx, sy, sz] = shape.size, colors = shape.colors.map(c => new Color(c));
+        instance(geometry, propMaterial, list, (tx, tz) => {
+          // Cars, benches, containers line up with the streets; barrels, rocks and tents turn freely.
+          const angle = shape.align ? Math.round(hash(tx, tz) * 2) * Math.PI / 2 : hash(tx, tz) * Math.PI * 2;
+          return [(tx + .5) * t, base(tx, tz) + sy / 2 + (shape.lift ?? 0), (tz + .5) * t, sx, sy, sz, angle];
+        }, (tx, tz) => colors[Math.floor(hash(tz, tx) * colors.length)]);
+      }
+    }
     for (const object of zone.objects) scene.add(object);
     return zone;
   }

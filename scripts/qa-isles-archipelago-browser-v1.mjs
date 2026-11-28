@@ -250,10 +250,25 @@ try {
   await shot('30-code-d-honneur-faute');
   step('code d’honneur : policier abattu (+ honneur), civil tué (faute grave, alerte)', {honorBefore, honorArmed, ...code});
 
+  // --- Named places of the other islands, and the restricted islet of Ironhook.
+  const places = [['1N.2', 'Grayhaven', '31-grayhaven-mur-de-quarantaine'], ['1S.5', 'Redmesa', '32-redmesa-base-militaire'], ['2.5', 'Hollowpine', '33-hollowpine-lycee'],
+    ['13.2', 'Frost Isle', '34-frost-station-polaire'], ['12.2', 'Saltmarsh', '35-saltmarsh-pilotis'], ['10.3', 'The Shallows', '36-shallows-epave'], ['14.3', 'Tallgrass', '37-tallgrass-ranch']];
+  for (const [id, name, file] of places) { await go(id, name); await shot(file); }
+  step('lieux nommés des autres îles : mur, base, lycée, station polaire, pilotis, épave, ranch', {places: places.map(item => item[0])});
+  await hook(isles => isles.clock(60 * 12));
+  const before5 = await hook(isles => isles.alert().level);
+  await go('I.1', 'Ironhook');
+  await hook(isles => isles.advance(1));
+  await page.waitForTimeout(800);
+  const fort = await hook(isles => ({alert: isles.alert().level, people: isles.people().filter(p => !p.dead).map(p => p.type), log: isles.living().log}));
+  assert.ok(fort.alert >= 3, 'entrer à Ironhook met l’alerte à 3 : ' + JSON.stringify(fort));
+  await shot('38-ironhook-zone-interdite');
+  step('Ironhook : zone interdite, alerte immédiate', {before: before5, ...fort, people: [...new Set(fort.people)]});
+
   report.metrics.end = await hook(isles => ({...isles.stats(), cached: isles.archipelago().cached}));
   assert.ok(report.metrics.end.cached <= 900, 'cache borné : ' + report.metrics.end.cached);
   assert.ok(report.metrics.end.zones <= 81, 'zones affichées bornées : ' + report.metrics.end.zones);
-  step('après ' + (visits.length + 1) + ' voyages, le monde en mémoire reste borné', report.metrics.end);
+  step('après tous les voyages, le monde en mémoire reste borné', report.metrics.end);
   assert.deepEqual(errors, []);
 } finally {
   report.errors = errors;

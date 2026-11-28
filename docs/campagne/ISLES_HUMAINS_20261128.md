@@ -494,8 +494,27 @@ Les données ne donnent aucun ajout pour Blackrock : la population est celle du 
 
 - **Service qui répond à l’alerte :** armée.
 - **Factions :** soldat, agent d’ARGOS.
+- **Entrée :** interdite. Entrer dans un rayon de 180 m d’une zone met l’alerte au moins à 3, même sans témoin (mode, section 12).
 
-Ironhook n’a aucune zone dans `islesArchipelagoV1.json` et aucun ajout dans `people.islands`. Les données ne placent donc **personne** sur l’îlot. Elles disent seulement qui le tient (soldats et agents d’ARGOS) et qui répond (l’armée : 3 soldats, puis 5 soldats, puis 4 agents d’ARGOS). La fiche des zones y prévoit la garnison, ARGOS et le siège d’Ironhook, sommet du mode. Le peuplement reste à écrire : voir la section 8.2, écart 9.
+Depuis le 28 novembre, l’îlot a quatre zones (`islesArchipelagoV1.json`) et sa garnison (`people.islands.ironhook`). Chaque zone remplace la table de son type (`replace`) : aucun civil n’y vit.
+
+| Zone | Type de zone | De jour | De nuit | Ce que ça change pour la chasse |
+| --- | --- | --- | --- | --- |
+| I.1 Base d’Ironhook | base militaire | 6 soldats | 5 soldats | le cœur du siège d’Ironhook : une seule porte gardée |
+| I.2 Chantier naval et abri de sous-marins | port | 3 soldats, 2 ouvriers | 3 soldats | entrée possible par l’eau, sous les quais |
+| I.3 Laboratoire d’ARGOS | industrie | 4 agents d’ARGOS, 2 chercheurs | 4 agents d’ARGOS | vue thermique : le camouflage ne protège qu’à distance |
+| I.4 Piste d’Ironhook | aérodrome | 3 soldats, 1 pilote | 2 soldats | la piste est à découvert ; les hangars cachent |
+
+### 7.18 Entrées interdites
+
+Entrer dans ces zones met l’alerte au moins à ce niveau, sans témoin (`people.restricted`, rayon 180 m autour de l’ancre ; une alerte plus haute n’est jamais baissée).
+
+| Zone | Niveau |
+| --- | --- |
+| 1N.2 Le mur | 3 |
+| 1S.5 Zone militaire cachée | 2 |
+| B.1 Prison fédérale de Blackrock | 2 |
+| I.1 à I.4 Ironhook | 3 |
 
 ---
 
@@ -534,14 +553,14 @@ Les anciennes fiches donnaient les catégories d’humains, leur statut au code,
 | 6 | Panique de nuit | un civil panique quand il voit le chasseur | distance de panique 14 m, vue de nuit 12 m | dire que la panique vient aussi du bruit ; ou ramener la panique à la vue |
 | 7 | Champ `calls` et service de l’île | — | des types qui préviennent la police vivent sur des îles sans service (garde forestier à 14.4, vigiles à 13.2 et à 12.3) ; les soldats de 1S.5 préviennent l’armée alors que Redmesa répond par la police | dire lequel des deux commande : le type ou l’île |
 | 8 | Factions sans place, et l’inverse | la liste `factions` devrait dire qui tient l’île | policier cité à Eastbank et à Solana mais placé nulle part ; garde forestier cité à Verdant mais placé nulle part ; agent d’ARGOS placé à 5.10, hommes des Docks à 6.3, contrebandiers sur plusieurs îles, sans être cités | **tranché** : les listes `factions` suivent maintenant les zones |
-| 9 | Ironhook vide | base de la garnison et d’ARGOS, sommet du mode ; y entrer met l’alerte à 3 | aucune zone, aucun habitant | créer la zone et son peuplement |
+| 9 | Ironhook vide | base de la garnison et d’ARGOS, sommet du mode ; y entrer met l’alerte à 3 | aucune zone, aucun habitant | **tranché** : quatre zones et leur garnison (section 7.17) |
 | 10 | Villageois comptés deux fois | la chasse libre de Verdant met 4 villageois le jour et 1 la nuit à Port-Tahren | 9.7 : 4 + 4 le jour, 1 + 1 la nuit ; même chose à 12.2 (4 + 3, 1 + 1) | **tranché** : les ajouts de 9.7 et de 12.2 sont retirés, il ne reste que la table du village |
 | 11 | Raffinerie de Saltmarsh | la fiche des zones dit : raffinerie abandonnée, tenue par des contrebandiers | 12.3 : sept ouvriers, un vigile et deux gardes le jour | **tranché** : 12.3 est tenue par des contrebandiers (3 le jour, 4 la nuit) et remplace la table industrielle |
 | 12 | Gardiens de phare | les gardiens de phare sont des civils (7.4, 5.9, 10.5) | pas de type « gardien de phare » : c’est un pêcheur | garder le pêcheur ; ou ajouter un type |
 | 13 | Fermiers et bergers armés | la fiche des zones parle d’un berger armé (7.1) et de fermiers armés pour la battue (2.7) | le fermier est sans arme, donc toujours interdit | garder le fermier civil ; ou créer un type armé |
 | 14 | Renforts à Verdant | la chasse libre de Verdant (carte à part) envoie gardes forestiers, hélicoptère, unité tactique et chiens | dans l’archipel, personne ne répond à Verdant | dire laquelle des deux règles vaut pour l’archipel |
 | 15 | Gens des anciennes fiches sans type | bikers et milice de la mine (Redmesa), bûcherons (Hollowpine), détenus et prisonniers (Blackrock), chiens | aucun type pour eux | les ajouter plus tard ; ou les rattacher à un type existant |
-| 16 | Entrées qui déclenchent l’alerte | être vu au mur (1N.2) met l’alerte à 3 ; entrer dans la zone militaire (1S.5) la met à 2 | rien dans `people` | à ajouter aux données quand la règle sera définie |
+| 16 | Entrées qui déclenchent l’alerte | être vu au mur (1N.2) met l’alerte à 3 ; entrer dans la zone militaire (1S.5) la met à 2 | rien dans `people` | **tranché** : `people.restricted` (section 7.18) |
 | 17 | Heures du jour et de la nuit | — | les données ne disent pas à quelle heure on passe de « jour » à « nuit » | reprendre l’horloge du monde vivant ; heure à fixer |
 
 ### 8.3 À transmettre
@@ -581,7 +600,8 @@ Les anciennes fiches donnaient les catégories d’humains, leur statut au code,
 - **Fait après relecture de cette fiche** : Grayhaven n’a plus ni citadins ni policier (zones 1N.4, 1N.5 et 1N.6 marquées `replace`) ; la raffinerie de Saltmarsh est tenue par des contrebandiers ; les doubles comptes de Port-Tahren et de Bayou Cross sont retirés ; la règle des îles sans police cite huit îles ; les listes de factions suivent les zones.
 - **Tableaux à remettre à jour** : les sections 6.2 et 7 ont été écrites avant ces corrections. Les données font foi pour les zones 1N.4, 1N.5, 1N.6, 12.2, 12.3 et 9.7, et pour la part de cellules peuplées de quatre types de zone (ville 60 %, centre commercial 60 %, prison 40 %, camp 35 %).
 - **Fait ensuite** : alerte à cinq niveaux (décision du propriétaire), niveau 5 qui ne retombe pas seul, repaires qui effacent les marques, mort au niveau 5 qui ramène au niveau 3 (écart 1 tranché).
-- **Pas fait** : trophées humains ; entrée interdite qui déclenche l’alerte (mur, zone militaire, Ironhook) ; garnison d’Ironhook, faute de zones tracées ; berger et fermiers armés ; bikers, milice, bûcherons, détenus ; réaction des gens à bord des transports.
+- **Fait ensuite** : entrées interdites qui déclenchent l’alerte (section 7.18) ; zones et garnison d’Ironhook (section 7.17).
+- **Pas fait** : trophées humains ; berger et fermiers armés ; bikers, milice, bûcherons, détenus ; réaction des gens à bord des transports.
 - **Limite visible** : au pied des tours de Midtown, la vue rapprochée ne montre presque plus la rue ni les passants ; il faudra une coupe plus large ou une vue plus haute en ville.
 - **Effectifs** : les nombres des tables sont des proportions par cellule peuplée, pas l’effectif exact d’une zone (une zone de ville compte des dizaines de personnes).
 - **Preuves** : `tests/isles-people-v1.test.mjs` (12 tests) ; recette navigateur, captures 28 à 30 dans `production/qa/evidence/isles-archipel-v1-20261128/`.

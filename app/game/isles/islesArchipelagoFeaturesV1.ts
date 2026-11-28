@@ -8,16 +8,26 @@ import type {IslesLegendEntryV1, IslesTileKindV1} from "./islesMapV1";
 export interface IslesWorldTileV1 extends IslesLegendEntryV1 { base: number; ground: IslesTileKindV1 }
 
 export type IslesFeatureKindV1 = "airport" | "airfield" | "stadium" | "racetrack" | "lake" | "park" | "suburb" | "marina" | "pier" | "port"
-  | "refinery" | "zoo" | "fair" | "waterpark" | "parking" | "mall" | "lighthouse" | "prison" | "beach" | "construction";
+  | "refinery" | "zoo" | "fair" | "waterpark" | "parking" | "mall" | "lighthouse" | "prison" | "beach" | "construction"
+  // Places of the other islands (sections 3 to 18 of the plan).
+  | "quarantine-wall" | "argos-camp" | "motel" | "mine" | "military-base" | "school" | "fire-tower" | "farm" | "sawmill" | "observatory"
+  | "geothermal" | "harbor" | "church" | "croft" | "manor" | "dig" | "pyramid" | "amphitheatre" | "stilt-village" | "polar-station"
+  | "lodge" | "ranch" | "wreck";
 
 /** Radius of each feature, in tiles. */
 export const ISLES_FEATURE_RADIUS_V1: Record<IslesFeatureKindV1, number> = {airport: 400, airfield: 190, stadium: 260, racetrack: 300, lake: 370, park: 220,
   suburb: 330, marina: 170, pier: 320, port: 260, refinery: 300, zoo: 210, fair: 200, waterpark: 170, parking: 150, mall: 280, lighthouse: 60, prison: 120,
-  beach: 320, construction: 200};
+  beach: 320, construction: 200,
+  "quarantine-wall": 420, "argos-camp": 180, motel: 140, mine: 260, "military-base": 300, school: 220, "fire-tower": 90, farm: 260, sawmill: 160,
+  observatory: 90, geothermal: 220, harbor: 220, church: 120, croft: 140, manor: 260, dig: 160, pyramid: 120, amphitheatre: 200, "stilt-village": 200,
+  "polar-station": 200, lodge: 160, ranch: 220, wreck: 140};
 /** Share of the radius kept as land around the anchor (a beach or a pier must stay on the shore). */
-export const ISLES_FEATURE_HOLD_V1: Partial<Record<IslesFeatureKindV1, number>> = {airport: 0.95, airfield: 0.95, marina: 0.2, pier: 0.08, beach: 0.1, port: 0.4, lighthouse: 0.5};
+export const ISLES_FEATURE_HOLD_V1: Partial<Record<IslesFeatureKindV1, number>> = {airport: 0.95, airfield: 0.95, marina: 0.2, pier: 0.08, beach: 0.1, port: 0.4, lighthouse: 0.5,
+  "quarantine-wall": 0.6, "argos-camp": 0.8, motel: 0.7, mine: 0.8, "military-base": 0.85, school: 0.8, "fire-tower": 0.7, farm: 0.8, sawmill: 0.7,
+  observatory: 0.7, geothermal: 0.7, harbor: 0.3, church: 0.7, croft: 0.6, manor: 0.8, dig: 0.7, pyramid: 0.8, amphitheatre: 0.8, "stilt-village": 0.3,
+  "polar-station": 0.8, lodge: 0.7, ranch: 0.8, wreck: 0.2};
 /** Features that also build over the sea. */
-export const ISLES_FEATURE_OVER_WATER_V1 = new Set<IslesFeatureKindV1>(["marina", "pier"]);
+export const ISLES_FEATURE_OVER_WATER_V1 = new Set<IslesFeatureKindV1>(["marina", "pier", "harbor", "stilt-village", "wreck"]);
 
 /** True when a stamp name is a named feature rather than a generic settlement. */
 export function isIslesFeatureV1(kind: string): kind is IslesFeatureKindV1 { return kind in ISLES_FEATURE_RADIUS_V1; }
@@ -36,6 +46,25 @@ function lot(u: number, v: number, seed: number): IslesWorldTileV1 {
   if (mod(v, 9) < 4 || mod(u, 40) < 4) return g("road");
   return mod(u, 3) === 0 && hash(u, v, seed) < 0.35 ? g("crate", 1.5) : g("road");
 }
+/** True inside the rectangle [u0, u1] × [v0, v1], bounds included. */
+const box = (u: number, v: number, u0: number, u1: number, v0: number, v1: number) => u >= u0 && u <= u1 && v >= v0 && v <= v1;
+/** Shallow water: a pool, a trough, the marsh under the stilts. */
+const wet = (): IslesWorldTileV1 => ({kind: "ford", height: -0.35, base: -0.35, ground: "ford"});
+/** Corral of dry-stone or rail fence with a gate in the middle of its east side, a trough inside. */
+function corral(u: number, v: number, u0: number, u1: number, v0: number, v1: number): IslesWorldTileV1 | null {
+  if (!box(u, v, u0, u1, v0, v1)) return null;
+  if (u === u0 || u === u1 || v === v0 || v === v1) return u === u1 && Math.abs(v - (v0 + v1) / 2) < 3 ? g("mud") : g("wall", 1.5);
+  return box(u, v, u0 + 20, u0 + 26, v0 + 20, v0 + 22) ? wet() : g("mud");
+}
+/** Bungalows of the lodge, in an arc in front of it. */
+const LODGE_BUNGALOWS: [number, number][] = Array.from({length: 8}, (_, i) => {
+  const a = (20 + i * 20) * Math.PI / 180;
+  return [Math.round(95 * Math.cos(a)), Math.round(95 * Math.sin(a))];
+});
+/** Centres (along `u`) of the modules of the polar station. */
+const POLAR_MODULES = [-60, 0, 60];
+/** The wreck lies askew, 25° off the axis of its place. */
+const WRECK_COS = Math.cos(25 * Math.PI / 180), WRECK_SIN = Math.sin(25 * Math.PI / 180);
 
 /** Tile of a feature at local coordinates, or null where the natural ground stays. `onLand` is false over the sea. */
 export function islesFeatureTileV1(kind: IslesFeatureKindV1, uf: number, vf: number, seed: number, onLand: boolean): IslesWorldTileV1 | null {
@@ -153,7 +182,8 @@ export function islesFeatureTileV1(kind: IslesFeatureKindV1, uf: number, vf: num
     }
     case "fair": {
       const angle = Math.atan2(v, u), e = Math.hypot(u / 140, v / 92) / (1 + 0.14 * Math.sin(4 * angle));
-      if (Math.abs(e - 1) < 0.03) return g("pillar", step3(9 + (1 + Math.sin(5 * angle)) * 7.5));
+      // The roller coaster rides on pylons: one every few metres, so that visitors walk under its track.
+      if (Math.abs(e - 1) < 0.03) return mod(u + v, 5) < 2 ? g("pillar", step3(9 + (1 + Math.sin(5 * angle)) * 7.5)) : g("road");
       if (Math.hypot(u + 40, v - 10) < 12) return g("roof", 3.5);
       if (Math.abs(u - 50) < 1 && Math.abs(v + 20) < 16) return g("pillar", 33);
       if (e < 0.8 && mod(u, 16) > 4 && mod(v, 20) > 12 && hash(Math.floor(u / 16), Math.floor(v / 20), seed) < 0.6) return g("roof", 3.5);
@@ -204,6 +234,287 @@ export function islesFeatureTileV1(kind: IslesFeatureKindV1, uf: number, vf: num
       }
       if (pick < 0.78 && lu > 8 && lv > 8 && lu < 34 && lv < 32) return hash(u, v, seed + 3) < 0.2 ? g("mud") : g("ruin", pick < 0.6 ? 6.5 : 4);
       return g("mud");
+    }
+    case "quarantine-wall": {
+      // Grayhaven's quarantine wall (1N.2): 6 m of concrete along `u`, watchtowers, one guarded gate, wire in front (v > 0), patrol road behind.
+      const gate = u >= -3 && u < 3;
+      if ((u === -5 || u === -4 || u === 3 || u === 4) && v >= -3 && v <= 2) return g("pillar", 9);
+      if (mod(u + 30, 60) < 3 && v >= -2 && v <= 1) return g("pillar", 15);
+      if (v === -1 || v === 0) return gate ? g("road") : g("wall", 6);
+      if (gate && Math.abs(v) <= 60) return g("road");
+      if (v >= 2 && v <= 5) return g("bush");
+      if (v >= -10 && v <= -3) return g("road");
+      // Guard booths and the decontamination lock behind the gate.
+      if (box(u, v, 7, 14, -18, -12) || box(u, v, -22, -8, -20, -12)) return g("building", 3);
+      return null;
+    }
+    case "argos-camp": {
+      // ARGOS research camp at the incident site (1N.3): tents and containers ringing the burnt crater, a fence with one entrance, antennas.
+      if (d < 34) return g("rock");
+      if (Math.abs(d - 150) < 1) return Math.abs(u) < 4 && v > 0 ? g("road") : g("wall", 3);
+      if (d > 151) return null;
+      if (Math.abs(u) < 3 && v > 30) return g("road");
+      if ((Math.abs(u - 100) < 2 || Math.abs(u + 90) < 2) && Math.abs(v + 60) < 2) return g("pillar", 12);
+      const s = (Math.atan2(v, u) + Math.PI) / (Math.PI * 2) * 24, f = s - Math.floor(s);
+      if (d >= 56 && d < 72 && f > 0.15 && f < 0.85) return hash(Math.floor(s), 7, seed) < 0.5 ? g("roof", 3.5) : g("building", 3);
+      if (d > 90 && hash(u, v, seed) < 0.02) return {kind: "deadtree", height: 6, base: 0, ground: "mud"};
+      return g("mud");
+    }
+    case "motel": {
+      // Route 9 motel (1S.2): an L of rooms facing its car park, a diner, a gas station under its canopy, a tall sign by the highway.
+      if (v >= 40 && v <= 52) return g("road");
+      if (box(u, v, -60, 20, -42, -30) || box(u, v, -60, -48, -30, 10)) return g("roof", 3.5);
+      if (box(u, v, -46, 20, -28, 12)) return lot(u, v, seed);
+      if (box(u, v, 30, 54, -32, -14)) return g("building", 6);
+      if (box(u, v, 0, 1, 56, 57)) return g("pillar", 9);
+      if ((u === 32 || u === 33 || u === 52 || u === 53) && (v === 20 || v === 21 || v === 34 || v === 35)) return g("pillar", 6);
+      if (box(u, v, 38, 46, 26, 27) || box(u, v, 38, 46, 30, 31)) return g("crate", 1.2);
+      if (box(u, v, 60, 72, 18, 34)) return g("building", 3);
+      if (box(u, v, 24, 78, 12, 39) || box(u, v, -46, 20, 13, 39) || box(u, v, 24, 60, -12, 11)) return g("road");
+      return null;
+    }
+    case "mine": {
+      // Redmesa mine (1S.4): headframe, surface buildings, an open pit in 3 m terraces (an amphitheatre open to the front), spoil heaps, a wagon line.
+      const pd = Math.hypot(u, v + 40), heapA = Math.hypot(u + 150, v - 40), heapB = Math.hypot(u + 120, v - 120);
+      if ((v === 8 || v === 9) && u > -170 && u < 90) return g("rail");
+      if (pd < 75) return pd < 30 || v + 40 >= 0 ? g("mud") : g("rock", 3 * Math.min(3, 1 + Math.floor((pd - 30) / 15)));
+      if (box(u, v, 80, 83, 20, 23)) return g("pillar", 30);
+      if (box(u, v, 90, 130, 30, 60)) return g("building", 9);
+      if (box(u, v, 56, 84, 40, 70)) return g("building", 12);
+      if (heapA < 26) return g("rock", step3(12 * (1 - heapA / 26)));
+      if (heapB < 20) return g("rock", step3(9 * (1 - heapB / 20)));
+      if (box(u, v, 50, 140, 10, 80)) return g("mud");
+      return null;
+    }
+    case "military-base": {
+      // Hidden military base (1S.5, Ironhook): a 6 m enclosure with one guarded gate, hangars, bunkers, a radar, a short strip, parked vehicles.
+      const au = Math.abs(u), av = Math.abs(v), gate = u >= -3 && u < 3;
+      if (au > 240 || av > 160) return gate && v > 0 ? g("road") : null;
+      if (au >= 236 && av >= 156) return g("pillar", 12);
+      if (au >= 238 || av >= 158) {
+        if (gate && v > 0) return g("road");
+        return (u === -5 || u === -4 || u === 3 || u === 4) && v > 0 ? g("pillar", 9) : g("wall", 6);
+      }
+      if (box(u, v, 6, 12, 146, 154)) return g("building", 3);
+      if (gate && v > -20) return g("road");
+      if (box(u, v, -220, 220, -40, -20)) return g("road");
+      if (v >= 60 && v <= 120 && (box(u, v, -210, -160, 60, 120) || box(u, v, -140, -90, 60, 120) || box(u, v, -70, -20, 60, 120))) return g("building", 12);
+      if (box(u, v, 30, 220, -150, -60) && mod(u - 30, 48) < 20 && mod(v + 150, 45) < 16) return g("building", 6);
+      if (box(u, v, -151, -149, -101, -99)) return g("pillar", 21);
+      if (box(u, v, 30, 210, 40, 130)) return mod(u, 9) < 5 && mod(v, 8) < 3 ? g("crate", 2.6) : g("road");
+      return null;
+    }
+    case "school": {
+      // Maple Hollow high school (2.5): a U of classrooms round a courtyard, the gym, a sports field inside its track, the bus park.
+      if (box(u, v, -80, 80, -70, -50) || box(u, v, -80, -60, -50, 10) || box(u, v, 60, 80, -50, 10)) return g("building", 9);
+      if (box(u, v, 100, 160, -70, -20)) return g("building", 12);
+      if (box(u, v, -59, 59, -49, 10)) return mod(u, 20) < 2 || mod(v, 20) < 2 ? g("road") : g("grass");
+      const e = Math.hypot(u / 90, (v - 95) / 45);
+      if (Math.abs(e - 1) < 0.1) return g("road");
+      if (e < 1) return g("grass");
+      if (box(u, v, -180, -110, -60, 40)) return lot(u, v, seed);
+      if (Math.abs(u) < 4 && v > 10) return g("road");
+      return null;
+    }
+    case "fire-tower": {
+      // Mountain fire lookout (2.2): the watchtower, a refuge hut, a bivouac clearing with its tents, the trail up.
+      if (Math.abs(u) < 2 && Math.abs(v) < 2) return g("pillar", 21);
+      if (box(u, v, 6, 20, -10, 3)) return g("roof", 6);
+      if (box(u, v, -30, -24, 14, 18) || box(u, v, -16, -10, 22, 26) || box(u, v, -30, -24, 28, 32)) return g("roof", 3.5);
+      if (Math.hypot(u + 20, v - 24) < 3) return g("rock", 0.5);
+      if (d < 8 || Math.hypot(u + 20, v - 24) < 16) return g("mud");
+      if (v > 4 && Math.abs(u - Math.round(8 * Math.sin(v / 12))) < 2) return g("mud");
+      return null;
+    }
+    case "farm": {
+      // Harvest Flats farm (2.7): farmhouse, barn, two silos, a walled pen, and fields in rows all around.
+      if (box(u, v, -34, -12, -16, 4)) return g("roof", 6);
+      if (box(u, v, 10, 40, -34, -4)) return g("roof", 9);
+      if (Math.hypot(u - 54, v + 28) < 5 || Math.hypot(u - 54, v + 12) < 5) return g("pillar", 15);
+      if (box(u, v, -30, 10, 20, 50)) {
+        const edge = u === -30 || u === 10 || v === 20 || v === 50;
+        return edge && !(v === 20 && u >= -13 && u <= -9) ? g("wall", 3) : g("mud");
+      }
+      if (box(u, v, -70, 80, -60, 60) || mod(u, 80) < 3 || mod(v, 120) < 3) return g("mud");
+      return mod(v, 4) < 3 ? g("crop") : g("grass");
+    }
+    case "sawmill": {
+      // Hollowpine sawmill (2.1): the mill shed and its office, stacks of logs in a muddy yard, the loading line.
+      if (box(u, v, -50, 30, -44, -12)) return g("building", 9);
+      if (box(u, v, 46, 66, -40, -26)) return g("roof", 3.5);
+      if (v === 62 || v === 63) return Math.abs(u) <= 140 ? g("rail") : null;
+      if (box(u, v, -90, 90, -70, 61)) {
+        if (box(u, v, -70, 70, 2, 50) && mod(u, 14) < 10 && mod(v, 12) < 5 && hash(Math.floor(u / 14), Math.floor(v / 12), seed) < 0.75) return g("crate", 2.6);
+        return g("mud");
+      }
+      return null;
+    }
+    case "observatory": {
+      // Ember volcano observatory (3.1): the round dome, the seismic mast, a small annex on a stone platform, the path up.
+      if (d < 14) return g("building", 9);
+      if (Math.hypot(u - 24, v + 4) < 2) return g("pillar", 15);
+      if (box(u, v, -32, -20, -6, 6)) return g("building", 3);
+      if (d < 34) return g("rock", 0.5);
+      if (v > 0 && Math.abs(u - Math.round(6 * Math.sin(v / 10))) < 2) return g("mud");
+      return null;
+    }
+    case "geothermal": {
+      // Sulfur Springs (3.2): the geothermal plant, round cooling towers, pipe runs with crossings, bath pools and the spa village.
+      if (box(u, v, -60, 0, -84, -44)) return g("building", 15);
+      if (Math.hypot(u - 40, v + 70) < 10 || Math.hypot(u - 70, v + 70) < 10) return g("pillar", 24);
+      if (box(u, v, -80, 90, -100, -36)) return g("road");
+      if (v === -30 && Math.abs(u) <= 140 && mod(u, 30) >= 4) return g("wall", 3);
+      if (u === -100 && v >= -130 && v <= 40 && mod(v, 30) >= 4) return g("wall", 3);
+      if (Math.hypot(u + 70, v - 70) < 18 || Math.hypot(u + 30, v - 96) < 11) return wet();
+      if (Math.hypot(u + 70, v - 70) < 22 || Math.hypot(u + 30, v - 96) < 14) return g("road");
+      if (box(u, v, 20, 140, 20, 130)) {
+        const lu = mod(u - 20, 18), lv = mod(v - 20, 18);
+        return lu < 3 || lv < 3 ? g("road") : lu >= 5 && lu < 15 && lv >= 5 && lv < 15 ? g("roof", 3.5) : null;
+      }
+      return null;
+    }
+    case "harbor": {
+      // A working harbour (3.3, 13.1): quay and finger docks over the water, cranes, warehouses, boats at the berths, the harbour street behind.
+      if (v >= 0) {
+        if (Math.abs(u) > 180 || v > 130) return null;
+        if (v < 10 || (mod(u, 60) < 5 && v < 120)) return g("road", onLand ? 0 : 0.5);
+        const berth = mod(u, 60) >= 9 && mod(u, 60) < 19 && v >= 14 && v < 112 && mod(v, 32) < 24;
+        return !onLand && berth && hash(Math.floor(u / 60), Math.floor(v / 32), seed) < 0.7 ? g("crate", 1.2) : null;
+      }
+      if (!onLand) return null;
+      if (mod(u, 50) < 3 && v >= -8 && v <= -5 && Math.abs(u) <= 180) return g("pillar", 18);
+      if (v > -20) return Math.abs(u) <= 200 ? g("road") : null;
+      if (v >= -64 && Math.abs(u) <= 180) return mod(u, 48) < 38 ? g("building", 9) : g("road");
+      if (v >= -72) return Math.abs(u) <= 180 ? g("road") : null;
+      if (v >= -150 && Math.abs(u) <= 150) {
+        const lu = mod(u, 24), lv = mod(v, 20);
+        if (lu < 3 || lv < 3) return g("road");
+        return lu >= 5 && lu < 21 && lv >= 5 && lv < 18 && hash(Math.floor(u / 24), Math.floor(v / 20), seed) < 0.85 ? g("roof", 3.5) : null;
+      }
+      return null;
+    }
+    case "church": {
+      // Highland church (7.3): the nave and its bell tower, a walled graveyard with a gate and rows of graves, the ruined presbytery.
+      if (box(u, v, -3, 3, -12, -6)) return g("pillar", 24);
+      if (box(u, v, -9, 9, -52, -13)) return g("building", 12);
+      if (box(u, v, 22, 80, -52, 20)) {
+        if (u === 22 || u === 80 || v === -52 || v === 20) return u === 22 && v >= -18 && v <= -14 ? g("mud") : g("wall", 3);
+        return mod(u - 22, 6) === 3 && mod(v, 5) < 2 ? g("crate", 1) : g("grass");
+      }
+      if (box(u, v, -72, -40, -44, -16)) return hash(u, v, seed) < 0.3 ? g("mud") : g("ruin", 4);
+      if ((Math.abs(u) < 3 && v > -6) || box(u, v, -30, 21, -24, -8)) return g("mud");
+      return null;
+    }
+    case "croft": {
+      // Highland croft (7.1): a stone cottage, the sheepfold, broken dry-stone walls between the fields, the lane.
+      if (box(u, v, -12, 8, -8, 4)) return g("roof", 3.5);
+      if (box(u, v, 18, 36, -18, -6)) return g("roof", 3.5);
+      if (d < 26 || (Math.abs(u - 3) < 2 && v > 0)) return g("mud");
+      if ((mod(u, 50) === 0 && mod(v, 25) >= 5) || (mod(v, 44) === 0 && mod(u, 25) >= 5)) return g("wall", 1.5);
+      return null;
+    }
+    case "manor": {
+      // Halcyon Cay manor (8.1): the H-shaped house and its wings, the pool, the helipad, formal gardens, the walled park and its gate.
+      const gate = u >= -3 && u < 3, park = box(u, v, -160, 160, -130, 195);
+      if (!park) return gate && v > 0 ? g("road") : null;
+      if (Math.abs(u) >= 159 || v <= -129 || v >= 194) {
+        if (gate && v > 0) return g("road");
+        return (u === -5 || u === -4 || u === 3 || u === 4) && v > 0 ? g("pillar", 6) : g("wall", 3);
+      }
+      if (box(u, v, -50, -30, -40, 40) || box(u, v, 30, 50, -40, 40) || box(u, v, -29, 29, -8, 8)) return g("building", 12);
+      if (box(u, v, -90, -51, -40, -20) || box(u, v, 51, 90, -40, -20)) return g("building", 9);
+      if (box(u, v, -20, 20, 18, 36)) return wet();
+      if (box(u, v, -24, 24, 14, 40)) return g("sand");
+      if (box(u, v, 100, 140, -110, -70)) return g("road");
+      if (gate && v > 40) return g("road");
+      if (box(u, v, -150, 150, 60, 185)) return mod(u, 24) < 4 || mod(v - 60, 24) < 4 ? g("sand") : g("bush");
+      return null;
+    }
+    case "dig": {
+      // Verdant dig (9.5): excavation squares inside rope cordons, the team's tents, scaffolding round a temple fragment.
+      if (box(u, v, 90, 120, 40, 80)) return hash(u, v, seed) < 0.15 ? g("mud") : g("ruin", 6);
+      if (((u === 87 || u === 123) && v >= 37 && v <= 83 && mod(v, 4) === 1) || ((v === 37 || v === 83) && u >= 87 && u <= 123 && mod(u, 4) === 1)) return g("pillar", 6);
+      if (box(u, v, -100, 80, -40, 62)) {
+        const lu = mod(u, 24), lv = mod(v, 24);
+        if (lu < 2 || lv < 2) return g("sand");
+        if (hash(Math.floor(u / 24), Math.floor(v / 24), seed) > 0.75) return g("sand");
+        if ((lu === 2 || lu === 23 || lv === 2 || lv === 23) && !(lv === 23 && lu >= 10 && lu <= 13)) return g("wall", 1);
+        return g("mud");
+      }
+      if (box(u, v, -100, 100, -84, -64) && mod(u, 30) < 18) return g("roof", 3.5);
+      if (box(u, v, -110, 130, -95, 90)) return g("sand");
+      return null;
+    }
+    case "pyramid": {
+      // Verdant step pyramid (9.1): six 3 m tiers up to 18 m, a central stair on its front, the stone forecourt.
+      const m = Math.max(Math.abs(u), Math.abs(v));
+      if (m < 60) {
+        const h = 3 * (6 - Math.floor(m / 10));
+        return Math.abs(u) < 4 && v > 0 ? g("rock", h) : g("ruin", h);
+      }
+      return m < 80 ? g("rock") : null;
+    }
+    case "amphitheatre": {
+      // Solana ancient theatre (11.4): a half-circle of stone tiers from 1.5 to 9 m facing the stage, lone columns, a ruined temple, the paved way.
+      if (v <= 0 && d >= 30 && d < 102) {
+        if (Math.abs(u) < 3 || Math.abs(u + v) < 3 || Math.abs(u - v) < 3) return g("mud");
+        return g("ruin", 1.5 * (1 + Math.floor((d - 30) / 12)));
+      }
+      if (d < 30 && v <= 11) return g("sand");
+      if (box(u, v, -40, 40, 12, 20)) return Math.abs(u) < 4 || Math.abs(Math.abs(u) - 24) < 3 ? g("mud") : g("ruin", 3);
+      if (Math.abs(u) <= 150 && mod(u, 30) < 2 && (v === 58 || v === 59)) return g("pillar", 9);
+      if (box(u, v, -150, -110, 80, 120)) return hash(u, v, seed) < 0.2 ? g("rock") : g("ruin", 6);
+      if (box(u, v, -170, 170, 40, 44)) return g("mud");
+      return null;
+    }
+    case "stilt-village": {
+      // Bayou Cross on stilts (12.2): houses on piles linked by walkways above the shallow water, a few skiffs.
+      if (d > R * 0.8) return null;
+      const lu = mod(u, 30), lv = mod(v, 30), pick = hash(Math.floor(u / 30), Math.floor(v / 30), seed);
+      if (pick < 0.72 && lu >= 6 && lu < 18 && lv >= 6 && lv < 18) return g("roof", 3.5);
+      if (lu < 2 || lv < 2 || (pick < 0.72 && lu >= 10 && lu < 13 && lv >= 18)) return g("road", onLand ? 0 : 0.5);
+      if (!onLand) return pick > 0.85 && lu >= 20 && lu < 26 && lv >= 4 && lv < 9 ? g("crate", 1.2) : null;
+      return wet();
+    }
+    case "polar-station": {
+      // Frost Isle polar station (13.2): modules linked by corridors, the radar dome, the mast, the garage, the snowmobile track.
+      if (POLAR_MODULES.some(c => box(u, v, c - 12, c + 12, -48, -32))) return g("building", 6);
+      if (box(u, v, -48, 48, -42, -38)) return g("building", 3);
+      if (Math.hypot(u, v - 60) < 16) return g("building", 12);
+      if (box(u, v, 89, 91, 39, 41)) return g("pillar", 30);
+      if (box(u, v, -112, -72, 20, 50)) return g("building", 6);
+      if (Math.abs(Math.hypot(u / 150, v / 110) - 1) < 0.035 || box(u, v, -96, -88, 51, 90)) return g("road");
+      return null;
+    }
+    case "lodge": {
+      // Halcyon lodge (14.2): the great lodge and its veranda, bungalows in an arc, the empty pool, a watchtower.
+      if (box(u, v, -40, 40, -40, -10)) return g("roof", 9);
+      if (box(u, v, -44, 44, -44, -6)) return g("road", 0.5);
+      if (box(u, v, -20, 20, 6, 26)) return u === -20 || u === 20 || v === 6 || v === 26 ? g("rock", 0.5) : g("mud");
+      for (const [cu, cv] of LODGE_BUNGALOWS) if (Math.abs(u - cu) < 7 && Math.abs(v - cv) < 6) return g("roof", 3.5);
+      if (box(u, v, 109, 111, -81, -79)) return g("pillar", 12);
+      if (v > 0 && Math.abs(d - 82) < 2) return g("sand");
+      return null;
+    }
+    case "ranch": {
+      // Tallgrass ranch and safari camp (14.3): ranch house, barn, corrals with troughs, the wind pump, the safari tents.
+      if (box(u, v, -30, 0, -24, -2)) return g("roof", 6);
+      if (box(u, v, 20, 56, -44, -12)) return g("roof", 9);
+      const pen = corral(u, v, -100, -50, -60, -10) ?? corral(u, v, -100, -50, 0, 50);
+      if (pen) return pen;
+      if (box(u, v, 69, 70, 29, 30)) return g("pillar", 12);
+      if (box(u, v, 73, 78, 28, 31)) return wet();
+      if (box(u, v, 60, 160, 60, 140)) return mod(u - 60, 24) < 10 && mod(v - 60, 24) < 8 ? g("roof", 3.5) : g("sand");
+      if (box(u, v, -50, 90, -60, 58) || (Math.abs(u) < 3 && v > 58)) return g("mud");
+      return null;
+    }
+    case "wreck": {
+      // Wreck of the Meridian (10.3): a cargo hull 140 tiles long lying askew on the reef, its stern castle standing higher.
+      const p = u * WRECK_COS + v * WRECK_SIN, q = -u * WRECK_SIN + v * WRECK_COS, half = p > 40 ? 11 * (70 - p) / 30 : 11;
+      if (p > -70 && p < 70 && Math.abs(q) < half) return p < -44 && Math.abs(q) < 9 ? g("building", 15) : g("building", 9);
+      if (d < 60 && hash(u, v, seed + 5) < 0.01) return g("crate", 1.2);
+      if (Math.hypot(p / 90, q / 26) < 1) return hash(u, v, seed) < 0.7 ? g("rock", 0.5) : onLand ? g("sand") : null;
+      return null;
     }
   }
 }

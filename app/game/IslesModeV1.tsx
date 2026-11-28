@@ -16,7 +16,7 @@ import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchi
 import livingJson from "./data/islesLivingWorldV1.json";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaRulesV1} from "./isles/islesFaunaV1";
-import {createIslesPeopleV1, damageIslesPeopleV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesPeopleV1, damageIslesPeopleV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehiclesAtV1, withIslesLinePathV1,
   type IslesLivingTransportV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
@@ -162,7 +162,13 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
     const weatherRules = livingJson as unknown as IslesWeatherRulesV1;
     const climates = new Map<string, string>(archipelagoJson.islands.map(island => [island.id, island.climate]));
     const faunaRules = livingJson as unknown as IslesFaunaRulesV1;
-    const peopleRules = livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>}};
+    const peopleRules = livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>};
+      restricted: {radiusMeters: number; zones: Record<string, number>}};
+    const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
+      const site = archipelago.sites.find(item => item.id === id);
+      return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
+    }) : [];
+    let trespassing: string | null = null;
     const lairSites = archipelago ? Object.entries(peopleRules.lairs.zones).flatMap(([id, text]) => {
       const site = archipelago.sites.find(item => item.id === id);
       return site ? [{...landing(site.x, site.z), text}] : [];
@@ -307,6 +313,13 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
           if (event.type === "lost") note("Ils ont perdu votre trace.");
         }
+        // Restricted zones raise the alert at once, the first time the hunter crosses into them.
+        const restricted = living.deadFor <= 0 ? restrictedSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.restricted.radiusMeters) : undefined;
+        if (restricted && trespassing !== restricted.id) {
+          living.people = islesPeopleTrespassV1(living.people, peopleRules, restricted.level, actor.x, actor.z);
+          note("Zone interdite : " + restricted.label + " · alerte " + islesPeopleAlertV1(living.people).level);
+        }
+        trespassing = restricted?.id ?? null;
         // Back alive at a lair: every mark of the alert is cleared, level 5 included.
         if (living.deadFor <= 0 && islesPeopleAlertV1(living.people).level > 0) {
           const lair = lairSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.lairs.radiusMeters);

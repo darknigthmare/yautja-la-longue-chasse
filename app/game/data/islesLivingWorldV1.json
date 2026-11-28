@@ -598,6 +598,121 @@
     "day": {},
     "night": {},
     "perCell": 0.15
+   },
+   "quarantine-wall": {
+    "day": {"militaire": 3},
+    "night": {"militaire": 3},
+    "perCell": 0.5
+   },
+   "argos-camp": {
+    "day": {"argos": 2, "chercheur": 2},
+    "night": {"argos": 2},
+    "perCell": 0.6
+   },
+   "motel": {
+    "day": {"routier": 2, "citadin": 1},
+    "night": {"routier": 1},
+    "perCell": 0.5
+   },
+   "mine": {
+    "day": {"ouvrier": 4, "vigile": 1},
+    "night": {"vigile": 1},
+    "perCell": 0.5
+   },
+   "military-base": {
+    "day": {"militaire": 5},
+    "night": {"militaire": 4},
+    "perCell": 0.6
+   },
+   "school": {
+    "day": {"lyceen": 6, "employe": 1},
+    "night": {"vigile": 1},
+    "perCell": 0.6
+   },
+   "fire-tower": {
+    "day": {"garde-forestier": 1, "randonneur": 1},
+    "night": {},
+    "perCell": 0.4
+   },
+   "farm": {
+    "day": {"fermier": 3},
+    "night": {"fermier": 1},
+    "perCell": 0.4
+   },
+   "sawmill": {
+    "day": {"ouvrier": 3},
+    "night": {},
+    "perCell": 0.5
+   },
+   "observatory": {
+    "day": {"chercheur": 2},
+    "night": {"chercheur": 1},
+    "perCell": 0.4
+   },
+   "geothermal": {
+    "day": {"ouvrier": 2, "touriste": 3},
+    "night": {"garde-prive": 1},
+    "perCell": 0.5
+   },
+   "harbor": {
+    "day": {"pecheur": 3, "docker": 1},
+    "night": {"pecheur": 1},
+    "perCell": 0.5
+   },
+   "church": {
+    "day": {"villageois": 1},
+    "night": {},
+    "perCell": 0.3
+   },
+   "croft": {
+    "day": {"fermier": 1},
+    "night": {"fermier": 1},
+    "perCell": 0.3
+   },
+   "manor": {
+    "day": {"garde-prive": 2, "employe": 2},
+    "night": {"garde-prive": 3},
+    "perCell": 0.6
+   },
+   "dig": {
+    "day": {"archeologue": 2, "garde-prive": 1},
+    "night": {"garde-prive": 1},
+    "perCell": 0.5
+   },
+   "pyramid": {
+    "day": {},
+    "night": {},
+    "perCell": 0.2
+   },
+   "amphitheatre": {
+    "day": {"touriste": 3},
+    "night": {},
+    "perCell": 0.4
+   },
+   "stilt-village": {
+    "day": {"villageois": 4},
+    "night": {"villageois": 1},
+    "perCell": 0.6
+   },
+   "polar-station": {
+    "day": {"chercheur": 3, "garde-prive": 1},
+    "night": {"garde-prive": 1},
+    "perCell": 0.5
+   },
+   "lodge": {
+    "day": {},
+    "night": {},
+    "perCell": 0.3
+   },
+   "ranch": {
+    "day": {"fermier": 2, "touriste": 1},
+    "night": {"fermier": 1},
+    "perCell": 0.5
+   },
+   "wreck": {
+    "day": {},
+    "night": {},
+    "perCell": 0.2
    }
   },
   "islands": {
@@ -913,8 +1028,28 @@
    "ironhook": {
     "responder": "armee",
     "factions": ["militaire", "argos"],
-    "zones": {},
-    "note": "aucune zone n’est encore tracée sur Ironhook : sa garnison viendra avec ses lieux"
+    "zones": {
+     "I.1": {
+      "replace": true,
+      "day": {"militaire": 6},
+      "night": {"militaire": 5}
+     },
+     "I.2": {
+      "replace": true,
+      "day": {"militaire": 3, "ouvrier": 2},
+      "night": {"militaire": 3}
+     },
+     "I.3": {
+      "replace": true,
+      "day": {"argos": 4, "chercheur": 2},
+      "night": {"argos": 4}
+     },
+     "I.4": {
+      "replace": true,
+      "day": {"militaire": 3, "pilote": 1},
+      "night": {"militaire": 2}
+     }
+    }
    }
   },
   "lairs": {
@@ -936,6 +1071,58 @@
     "13.1": "la baleinière échouée",
     "14.2": "la cave du lodge"
    }
+  },
+  "restricted": {
+   "note": "entrer dans ces zones met l’alerte au moins à ce niveau, même sans témoin (mode, section 12 : Ironhook à 3)",
+   "radiusMeters": 180,
+   "zones": {"1N.2": 3, "1S.5": 2, "I.1": 3, "I.2": 3, "I.3": 3, "I.4": 3, "B.1": 2}
+  }
+ },
+ "props": {
+  "note": "petits objets posés sur le sol ouvert, sans bloquer le passage ; choisis par île, type de zone et bord de route (islesPropsV1.ts). Les listes reprennent les props de chaque île (clé islands.*.props) en volumes simples.",
+  "zoneDensity": {
+   "city": 0.02,
+   "town": 0.04,
+   "village": 0.05,
+   "camp": 0.08,
+   "industrial": 0.05,
+   "ruins": 0.03,
+   "port": 0.04,
+   "suburb": 0.03,
+   "marina": 0.05,
+   "beach": 0.03,
+   "park": 0.02,
+   "default": 0.03,
+   "farm": 0.05,
+   "ranch": 0.06,
+   "harbor": 0.05,
+   "stilt-village": 0.05,
+   "dig": 0.06,
+   "military-base": 0.03,
+   "mine": 0.04,
+   "sawmill": 0.06
+  },
+  "roadDensity": {"city": 0.25, "town": 0.15, "suburb": 0.12, "industrial": 0.12, "port": 0.1, "village": 0.06, "mall": 0.3, "parking": 0.4, "default": 0.05},
+  "lampEvery": 14,
+  "litStamps": ["city", "town", "suburb", "mall", "parking", "port", "airport", "stadium", "pier", "beach", "fair", "marina", "school", "harbor", "military-base", "polar-station", "geothermal", "motel"],
+  "islands": {
+   "frost-isle": {"zone": ["barrel", "trap", "boat", "sign", "post"], "road": ["barrel", "sign"], "wild": ["barrel", "post"], "wildDensity": 0.0008},
+   "hollowpine": {"zone": ["hay", "logs", "bench", "bin", "sign", "car"], "road": ["car", "bin", "sign"], "wild": ["logs", "sign"], "wildDensity": 0.0006},
+   "highland": {"zone": ["fence", "boat", "trap", "rock-pile"], "road": ["sign"], "wild": ["fence", "rock-pile"], "wildDensity": 0.002},
+   "grayhaven": {"zone": ["wreck-car", "barrel", "fence", "tent", "sign"], "road": ["wreck-car", "fence"], "wild": ["wreck-car", "fence", "barrel"], "wildDensity": 0.0012},
+   "solana": {"zone": ["umbrella", "boat", "bench", "rock-pile"], "road": ["car", "sign"], "wild": ["rock-pile"], "wildDensity": 0.0008},
+   "calder": {"zone": ["bench", "bin", "car", "sign"], "road": ["car", "car", "bin", "bench", "sign"], "wild": ["sign"], "wildDensity": 0.0002},
+   "eastbank": {"zone": ["bench", "umbrella", "bin", "car"], "road": ["car", "car", "bin", "sign"]},
+   "redmesa": {"zone": ["wreck-car", "barrel", "sign", "car"], "road": ["car", "sign", "wreck-car"], "wild": ["wreck-car", "rock-pile", "sign"], "wildDensity": 0.0007},
+   "tallgrass": {"zone": ["tent", "fence", "barrel", "car"], "road": ["car", "sign"], "wild": ["termite", "rock-pile", "termite"], "wildDensity": 0.003},
+   "saltmarsh": {"zone": ["boat", "trap", "barrel"], "road": ["barrel", "sign"], "wild": ["boat", "trap"], "wildDensity": 0.0015},
+   "ember": {"zone": ["barrel", "sign", "boat", "rock-pile"], "road": ["sign"], "wild": ["rock-pile", "sign"], "wildDensity": 0.0008},
+   "steelwater": {"zone": ["container", "pallet", "barrel", "car"], "road": ["car", "container", "pallet"]},
+   "halcyon-cay": {"zone": ["umbrella", "bench", "boat"], "road": ["sign"]},
+   "verdant": {"zone": ["tent", "barrel", "boat", "pallet"], "road": ["barrel"], "wild": ["rock-pile"], "wildDensity": 0.0004},
+   "shallows": {"zone": ["boat", "trap", "barrel"], "wild": ["boat"], "wildDensity": 0.0008},
+   "blackrock": {"zone": ["fence", "barrel"]},
+   "ironhook": {"zone": ["container", "barrel", "car"], "road": ["car", "container"]}
   }
  }
 }

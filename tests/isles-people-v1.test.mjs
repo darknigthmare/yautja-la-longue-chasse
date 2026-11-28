@@ -531,3 +531,23 @@ test('every island but the islets has a lair, and each lair is a zone of its isl
   const withLair = new Set(lairs.map(id => islandOf.get(id)));
   for (const island of source.islands.filter(item => !['halcyon-cay'].includes(item.id))) assert.ok(withLair.has(island.name), island.name + ' a un repaire');
 });
+
+test('restricted zones raise the alert at once, without a witness; Ironhook holds a garrison and ARGOS', () => {
+  const restricted = rules.restricted.zones;
+  for (const id of Object.keys(restricted)) siteOf(id);
+  assert.equal(restricted['I.1'], 3, 'entrer à Ironhook met l’alerte à 3');
+  const quiet = F.createIslesPeopleV1(SEED);
+  const base = siteOf('I.1');
+  const raised = F.islesPeopleTrespassV1(quiet, rules, restricted['I.1'], base.x, base.z);
+  assert.equal(raised.alert.level, 3);
+  assert.equal(raised.alert.x, base.x);
+  // Never lowers a higher alert.
+  const five = F.islesPeopleTrespassV1({...raised, alert: {...raised.alert, level: 5}}, rules, 3, base.x, base.z);
+  assert.equal(five.alert.level, 5);
+  // The islet is held by soldiers by day and ARGOS at its laboratory; no civilian lives there.
+  const people = ['I.1', 'I.2', 'I.3', 'I.4'].flatMap(id => groupsAround(siteOf(id), 120));
+  const types = new Set(people.map(group => group.type));
+  assert.ok(types.has('militaire') && types.has('argos'), 'garnison d’Ironhook : ' + [...types].join(', '));
+  for (const type of types) assert.ok(['militaire', 'argos', 'ouvrier', 'chercheur', 'pilote'].includes(type), type + ' à Ironhook');
+  assert.equal(rules.islands.ironhook.responder, 'armee');
+});
