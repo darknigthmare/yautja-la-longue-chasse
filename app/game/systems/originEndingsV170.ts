@@ -48,6 +48,7 @@
  */
 import source from "../data/originEndingsV170.json" with { type: "json" };
 import { rankAtLeastV149 } from "./residenceV149";
+import { horizonRecommendationO6, normalizeHorizonsO6 } from "./originHorizonsO6";
 import {
   isOriginEndingIdV151, type OriginEndingStateV151, type OriginIdV151, type OriginStateV151,
 } from "./originsV151";
@@ -105,6 +106,12 @@ export function endingSelectionRefusalV170(state: OriginStateV151, context: Endi
   // The common rank unlocks the selection; each playable ending validates its own prerequisites.
   if (!rankAtLeastV149(context.rankId, "elite")) return "Rang minimal : Elite. La fin de voie se choisit après la reconnaissance d’Elite.";
   if (!context.atWorkshop) return "La sélection se tient à l’atelier de trophées.";
+  const previousVisit = state.ending?.selectionVisited && state.consumed.includes("O6-M29:visited");
+  if (state.originId === "O6" && state.source === "creation" && !previousVisit) {
+    const preparations = normalizeHorizonsO6(state.horizonsO6);
+    if (!preparations || !horizonRecommendationO6(preparations))
+      return "O6-M28 reste ouverte. Rejoins Saar sur la terrasse du Conseil et consigne le projet préparé avant de choisir ta fin.";
+  }
   return null;
 }
 

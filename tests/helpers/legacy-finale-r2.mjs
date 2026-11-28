@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { homeworldSceneSsrV78 } from "./homeworld-scene-ssr-v78.mjs";
 import { trainingYardAdmissionO6, withResidenceO6, HOUSE, yard } from "./origin-training-yard-o6.mjs";
-import { continuation, continuationAdmissionO6, regionContextO6, walkO6 } from "./origin-continuation-o6.mjs";
+import { continuation, continuationAdmissionO6, playHorizonSelectionsO6, regionContextO6, walkO6 } from "./origin-continuation-o6.mjs";
 import { narrativeLongMemoryAdmission } from "./senior-rite-campaign.mjs";
 import { playShipAcquisitionV161 } from "./ship-receipt-v161.mjs";
 
@@ -24,6 +24,7 @@ function playYardO6(save) {
 }
 
 function chooseLegacyO6Ending(save) {
+  save = playHorizonSelectionsO6(save);
   const place = { rankId: save.profile.rankId, atWorkshop: true };
   const shown = endings.examineEndingV170(save.originV151, "O6-E1", place);
   assert.ok(shown.ok, shown.reason);

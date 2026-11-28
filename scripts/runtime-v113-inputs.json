@@ -405,6 +405,8 @@
     "scripts/qa-mobility-convoys-20261128.mjs",
     "tests/mobility-convoys-20261128.test.mjs",
     "tests/mount-expeditions-v153.test.mjs",
-    "tests/companion-residence.test.mjs"
+    "tests/companion-residence.test.mjs",
+    "tests/helpers/origin-continuation-o6.mjs",
+    "tests/origin-endings-v170.test.mjs"
   ]
 }

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { continuationAdmissionO6, playHorizonSelectionsO6 } from "./helpers/origin-continuation-o6.mjs";
 
 const source = homeworldSceneSsrV78();
 const O = source.load("app/game/systems/originsV151.ts");
@@ -9,7 +10,8 @@ const E = source.load("app/game/systems/originEndingsV170.ts");
 const ctx = (rankId = "elite", atWorkshop = true) => ({ rankId, atWorkshop });
 const ok = r => { assert.equal(r.ok, true, r.ok ? "" : r.reason); return r.state; };
 const choose = (originId, endingId, rankId = "elite") => {
-  let state = O.createOriginV151(originId);
+  let state = originId === "O6" ? playHorizonSelectionsO6(continuationAdmissionO6("review", null)).originV151
+    : O.createOriginV151(originId);
   state = ok(E.examineEndingV170(state, endingId, ctx(rankId)));
   return ok(E.confirmEndingV170(state, endingId, endingId, ctx(rankId)));
 };
