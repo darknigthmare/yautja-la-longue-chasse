@@ -6,6 +6,8 @@ export { HOUSE, regions, saves };
 export const continuation = qa.load('app/game/systems/originContinuationO6.ts');
 export const practice = qa.load('app/game/systems/originPracticeO6.ts');
 const endings = qa.load('app/game/systems/originEndingsV170.ts');
+const horizonRules = qa.load('app/game/systems/originHorizonsO6.ts');
+const { createHomeworldCheckpointV77 } = qa.load('app/game/systems/homeworldLocationV77.ts');
 const clan = qa.load('app/game/systems/clanChronicle.ts');
 const ceremony = qa.load('app/game/systems/eliteRecognitionV174.ts');
 const trialRules = qa.load('app/game/systems/eliteClanRitesV175.ts');
@@ -99,6 +101,19 @@ export function walkO6(save, target) {
   return { ...save, homeworldRegionV68: next };
 }
 
+export function playHorizonSelectionsO6(save, recommendation = 'teaching') {
+  const orders = [{ kind: 'listen' }, ...horizonRules.HORIZON_IDS_O6.map(horizon => ({ kind: 'prepare', horizon })),
+    { kind: 'choose', horizon: recommendation }];
+  for (const order of orders) {
+    const { levelId, point } = horizonRules.horizonSiteO6(order.kind === 'prepare' ? order.horizon : 'saar');
+    const at = createHomeworldCheckpointV77(save.createdAt, levelId, point, null, point);
+    const receipt = horizonRules.recordHorizonsO6(save, order, at);
+    assert.ok(receipt, JSON.stringify(order));
+    save = { ...save, originV151: { ...save.originV151, horizonsO6: receipt } };
+  }
+  return save;
+}
+
 export function continuationAdmissionO6(choice = 'help', endingId = 'O6-E1') {
   let save = playedElite();
   // Compose an actually played nursery result with the already completed rank itinerary.
@@ -111,6 +126,7 @@ export function continuationAdmissionO6(choice = 'help', endingId = 'O6-E1') {
     save.originV151 = changed;
   }
   if (endingId) {
+    save = playHorizonSelectionsO6(save);
     const selection = { rankId: clan.getChronicleRank(save.prologue.chronicle), atWorkshop: true };
     const inspected = endings.examineEndingV170(save.originV151, endingId, selection);
     assert.ok(inspected.ok, inspected.reason);

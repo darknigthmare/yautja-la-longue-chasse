@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { qa } from "./helpers/elite-recognition-played-v175.mjs";
 import { applyHorizonO6, horizonCheckpointO6, horizons, horizonsAdmissionO6, terrain } from "./helpers/origin-horizons-o6.mjs";
 
 const copy = value => structuredClone(value);
@@ -73,4 +74,43 @@ test("un projet réduit reste réalisable et résiste à la substitution de ses 
   save = applyHorizonO6(save, choose("teaching"));
   assert.equal(terrain.parseSaveImport(terrain.exportSave(save)).failure, null);
   assert.equal(receipt(save).journal.at(-1).horizon, "teaching");
+});
+
+test("le rite Elite conduit à la terrasse avant le choix de M29, avec reprise des anciennes visites", () => {
+  const admitted = horizonsAdmissionO6(false);
+  const endings = qa.load("app/game/systems/originEndingsV170.ts");
+  const recognition = "app/game/EliteRecognition.tsx";
+  const panel = "app/game/OriginEndingPanelV170.tsx";
+  const workshop = { rankId: "elite", atWorkshop: true };
+  const service = save => qa.render(panel, { ...workshop, origin: save.originV151, disabled: false });
+  assert.match(qa.render(recognition, { save: admitted }), /data-o6-m27-handoff/);
+  assert.equal(horizons.horizonMissionStageO6(admitted), "approach");
+  assert.match(service(admitted), /O6-M28 reste ouverte/);
+  assert.equal(endings.examineEndingV170(admitted.originV151, "O6-E1", workshop).ok, false);
+  let save = applyHorizonO6(admitted, listen);
+  assert.equal(horizons.horizonMissionStageO6(save), "preparations");
+  for (const horizon of ["circle", "exploration", "teaching"]) save = applyHorizonO6(save, prepare(horizon));
+  assert.equal(endings.examineEndingV170(save.originV151, "O6-E1", workshop).ok, false);
+  const forged = structuredClone(save);
+  forged.originV151.horizonsO6.journal = [{ kind: "choose", horizon: "teaching", at: horizonCheckpointO6(save, "saar") }];
+  assert.equal(endings.examineEndingV170(forged.originV151, "O6-E1", workshop).ok, false);
+
+  save = applyHorizonO6(save, choose("teaching"));
+  assert.equal(horizons.horizonMissionStageO6(save), "workshop");
+  assert.match(service(save), /data-o6-ending-horizon="teaching"/);
+  const examined = endings.examineEndingV170(save.originV151, "O6-E3", workshop);
+  assert.ok(examined.ok, examined.reason);
+  assert.equal(examined.state.ending.originEndingId, null);
+  const restored = terrain.parseSaveImport(terrain.exportSave({ ...save, originV151: examined.state })).save;
+  const selected = endings.confirmEndingV170(restored.originV151, "O6-E3", "O6-E3", workshop);
+  assert.ok(selected.ok, selected.reason);
+  assert.equal(selected.state.ending.originEndingId, "O6-E3");
+  assert.deepEqual(selected.state.horizonsO6, save.originV151.horizonsO6);
+  assert.equal(horizons.horizonMissionStageO6({ ...save, originV151: selected.state }), null);
+
+  const previous = { ...admitted.originV151, ending: examined.state.ending,
+    consumed: [...admitted.originV151.consumed, "O6-M29:visited"] };
+  const previousArchive = terrain.parseSaveImport(terrain.exportSave({ ...admitted, originV151: previous })).save;
+  assert.ok(previousArchive);
+  assert.ok(endings.confirmEndingV170(previousArchive.originV151, "O6-E1", "O6-E1", workshop).ok);
 });

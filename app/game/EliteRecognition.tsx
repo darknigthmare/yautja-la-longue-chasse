@@ -9,6 +9,7 @@ import {
 } from "./systems/eliteRecognitionV174";
 import { canEnterEliteClanRites, completedEliteClanRites } from "./systems/eliteClanRitesV175";
 import { MASTERY_LABELS } from "./systems/eliteMasteryV170";
+import { horizonMissionStageO6 } from "./systems/originHorizonsO6";
 import styles from "./EliteRecognition.module.css";
 
 const DIRECTIONS = [
@@ -53,6 +54,9 @@ export default function EliteRecognition({ save, onCommand, onClose, onOpenTrial
       <button type="button" onClick={onClose}>Fermer la salle</button>
     </header>
     {state?.prepared && <p data-elite-recognition-receipt>Le retour devant {state.audience === "public" ? "la cohorte" : "l’assemblée restreinte"} a été consigné. {state.recognized ? "Le rang Elite figure dans ta chronique." : canRecognize ? "Le chef et les témoins t’attendent au socle." : "Le registre conserve ta présentation."}</p>}
+    {state?.recognized && horizonMissionStageO6(save) === "approach" && <p data-o6-m27-handoff>
+      Saar t’attend sur la terrasse du Conseil, sur Yautja Prime. Rejoins les trois horizons avant l’atelier des trophées.
+    </p>}
     {state?.prepared && !completedEliteClanRites(state.trials) && canEnterEliteClanRites(save) && onOpenTrials &&
       <button type="button" onClick={onOpenTrials}>Rejoindre les épreuves du clan</button>}
     {(!state?.prepared || canRecognize) &&
