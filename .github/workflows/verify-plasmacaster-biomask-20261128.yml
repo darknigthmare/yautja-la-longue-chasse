@@ -1,0 +1,47 @@
+name: Plasmacaster exact runtime verification
+on:
+  push:
+    branches: [codex/verify-plasmacaster-biomask-20261128]
+permissions:
+  contents: read
+jobs:
+  hunt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'f619c64d1ff177123615b282a69efac3ea8f5af7'
+          persist-credentials: false
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /docs/
+            /public/**/manifest.json
+            /scripts/
+            /tests/
+            /types/
+      - name: Prepare Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run native hunt and Plasmacaster regressions
+        run: |
+          git rev-parse HEAD
+          git diff --check HEAD^ HEAD
+          node --experimental-strip-types --test --test-concurrency=1 tests/hunt-plasmacaster-targeting.test.mjs tests/hunt-input-runtime.test.mjs tests/hunt-projectile-runtime.test.mjs tests/guardian-adaptation.test.mjs tests/hunt-systems.test.mjs tests/hunt-melee-combat.test.mjs tests/hunt-exploration-save-runtime.test.mjs
+      - name: Check touched gameplay files
+        run: >-
+          node node_modules/eslint/bin/eslint.js
+          app/game/HuntCanvas.tsx app/game/systems/huntPlasmaTargeting.ts
+          tests/hunt-plasmacaster-targeting.test.mjs tests/hunt-input-runtime.test.mjs
