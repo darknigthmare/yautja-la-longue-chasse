@@ -19,6 +19,7 @@ const warp = source.load("app/game/systems/warpEpochsV165.ts");
 const { W01_FJORD_ART, W01_FJORD_ROUTES } = source.load("app/game/systems/warpFjordW01.ts");
 const { W01_FORTRESS_APPROACH, W01_FORTRESS_HALL_ART, W01_FORTRESS_TABLE, W01_FORTRESS_TIDE_POST } =
   source.load("app/game/systems/warpFortressW01.ts");
+const cliff = source.load("app/game/systems/warpCliffW01.ts");
 const saves = source.load("app/game/save.ts");
 const archive = saves.parseSaveImport(saves.exportSave(fixture.save));
 assert.ok(archive.save, archive.failure);
@@ -29,7 +30,7 @@ assert.equal(archive.save.warpEpochsV165.activeWarpTripId, null);
 
 const report = {
   commit, finished: false,
-  fixture: "Le rang, la coque personnelle, Adjutant et le module Warp sont admis par les réducteurs de campagne. Chromium engage les deux voyages, joue les deux relevés et reprend la seconde visite à froid.",
+  fixture: "Le rang, la coque personnelle, Adjutant et le module Warp sont admis par les réducteurs de campagne. Chromium joue les trois visites, reprend les deux scènes à froid et rapporte l’agrafe ou rejoint le repli.",
   assets: {}, runs: [],
 };
 const assets = [
@@ -162,6 +163,64 @@ try {
     assert.deepEqual(disk.inventory, archive.save.inventory);
     assert.deepEqual(errors, []);
     report.runs.push({ route, width, tripId: visit.fortressW01.tripId, durableReload: true, controls: route === "falaise" ? "keyboard" : "buttons" });
+    const duel = panel.locator("[data-warp-cliff]");
+    const cliffAct = kind => duel.locator('[data-cliff-act="' + kind + '"]');
+    const response = choice => duel.locator('[data-cliff-response="' + choice + '"]').click();
+    await depart();
+    await duel.waitFor();
+    assert.equal(await panel.getAttribute("data-warp-trip"), "warp-trip-3");
+    assert.ok(await cliffAct("tracks").isDisabled());
+    await walk(duel, "cliff", cliff.W01_CLIFF.tracks);
+    await cliffAct("tracks").click();
+    const shelter = route === "falaise" ? "ridge" : "wall";
+    await walk(duel, "cliff", cliff.W01_CLIFF[shelter]);
+    await duel.locator('[data-cliff-shelter="' + shelter + '"]').click();
+    await walk(duel, "cliff", cliff.W01_CLIFF.duel);
+    await cliffAct("duel").click();
+    await response("strike");
+    await page.reload();
+    await open();
+    assert.equal(await duel.getAttribute("data-cliff-errors"), "1");
+    assert.equal(Number(await duel.getAttribute("data-cliff-position")), cliff.W01_CLIFF.duel);
+    await capture("contre-chasse", duel);
+    if (route === "quai") {
+      for (const choice of ["cover", "strike", "step", "strike", "cover", "strike"]) await response(choice);
+      await walk(duel, "cliff", cliff.W01_CLIFF.clasp);
+      await cliffAct("clasp").click();
+      assert.equal((await saved()).warpEpochsV165.branchVisitState["W-01"].trophy, null);
+      await walk(duel, "cliff", 0);
+      await cliffAct("return").click();
+      const record = panel.locator("[data-warp-cliff-register]");
+      await record.waitFor();
+      await page.reload();
+      await open();
+      await record.waitFor();
+      await capture("agrafe", record);
+      const end = await saved();
+      assert.equal(end.warpEpochsV165.branchVisitState["W-01"].trophy?.id, cliff.W01_CLASP_TROPHY);
+      assert.equal(end.warpEpochsV165.branchVisitState["W-01"].deadIds.length, 0);
+      assert.deepEqual(end.profile, archive.save.profile);
+      assert.deepEqual(end.trophies, archive.save.trophies);
+      assert.ok(saves.parseSaveImport(saves.exportSave(end)).save);
+      report.runs.at(-1).cliff = { result: "trophy", checkpointReload: true };
+    } else {
+      await response("strike");
+      await response("strike");
+      assert.equal(await duel.getAttribute("data-cliff-phase"), "retreat");
+      assert.ok(await cliffAct("retreat").isDisabled());
+      await walk(duel, "cliff", 0);
+      await cliffAct("retreat").click();
+      await duel.waitFor({ state: "hidden" });
+      const end = await saved();
+      assert.equal(end.warpEpochsV165.branchVisitState["W-01"].trophy, null);
+      assert.deepEqual(end.warpEpochsV165.branchVisitState["W-01"].fortressW01, visit.fortressW01);
+      await depart();
+      await duel.waitFor();
+      assert.equal(await panel.getAttribute("data-warp-trip"), "warp-trip-4");
+      assert.equal(await duel.getAttribute("data-cliff-phase"), "tracks");
+      report.runs.at(-1).cliff = { result: "retreat", checkpointReload: true, retryAvailable: true };
+    }
+    assert.deepEqual(errors, []);
     await context.close();
     page = undefined;
   }
