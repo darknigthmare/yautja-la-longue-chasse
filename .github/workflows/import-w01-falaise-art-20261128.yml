@@ -1,0 +1,90 @@
+name: Importer les illustrations originales du guet W-01
+
+on:
+  push:
+    branches: ['codex/w01-falaise-art-import-20261128']
+
+permissions:
+  contents: write
+
+jobs:
+  normalize-w01:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TARGET_BRANCH: 'codex/w01-guet-candidate-20261128'
+      TARGET_COMMIT: '1963738efe2e64de3280867a91dc96368f5bdf4b'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - name: Checkout les octets sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: sources
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /art-source/warp-w01-guet/import-temp/
+      - name: Checkout la branche de travail
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          ref: ${{ env.TARGET_BRANCH }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /art-source/warp-w01-guet/
+            /public/game/warp/w01/
+            /scripts/build-warp-w01-cliff-art.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Reconstituer les deux PNG sources
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { createHash } from "node:crypto";
+          import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+          import { resolve } from "node:path";
+          const source = resolve("sources/art-source/warp-w01-guet/import-temp");
+          const destination = resolve("candidate/art-source/warp-w01-guet");
+          await mkdir(destination, { recursive: true });
+          const files = await readdir(source);
+          const prompts = [];
+          for (const [kind, output, count] of [["champion", "champion-source.png", 11], ["tower", "tour-source.png", 21]]) {
+            const chunks = files.filter(name => name.startsWith(kind + "-") && name.endsWith(".b64")).sort();
+            assert.equal(chunks.length, count);
+            const data = (await Promise.all(chunks.map(async name => (await readFile(resolve(source, name), "utf8")).trim()))).join("");
+            assert.match(data, /^[A-Za-z0-9+/]+=*$/);
+            const bytes = Buffer.from(data, "base64");
+            assert.equal(bytes.toString("base64"), data);
+            assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+            await writeFile(resolve(destination, output), bytes);
+            prompts.push({ file: output, text: (await readFile(resolve(source, kind + "-prompt.txt"), "utf8")).trim() });
+            console.log(output, bytes.length, createHash("sha256").update(bytes).digest("hex"));
+          }
+          await writeFile(resolve(destination, "prompts.json"), JSON.stringify({ tool: "ImageGen", date: "2026-11-28", prompts }, null, 2) + "\n");
+          NODE
+      - name: Produire la planche animée et le décor d’exécution
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$TARGET_COMMIT"
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build-warp-w01-cliff-art.mjs
+          cat public/game/warp/w01/manifest.json
+      - name: Conserver les originaux et pousser les dérivés sur la branche de travail
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$TARGET_COMMIT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add art-source/warp-w01-guet/champion-source.png art-source/warp-w01-guet/tour-source.png art-source/warp-w01-guet/prompts.json public/game/warp/w01
+          test "$(git diff --cached --name-only | wc -l)" -eq 9
+          git diff --cached --check
+          git commit -m 'Ajouter les illustrations originales de la tour et des quatre poses de W-01'
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
