@@ -15,6 +15,7 @@ import {
   type TrophyExchangeClanIdV147, type TrophyUsageActionV147, type TrophyUsageStationV147,
 } from "./systems/trophyUsagesV147";
 import { houseV149 } from "./systems/residenceV149";
+import { mobilityTrophyHallOffer, mobilityTrophyHallSlots, TROPHY_HALL_REFIT_MARKS, type MobilityCommand } from "./systems/mobility/ledger";
 import {
   trophyIntroductionChoices, trophyIntroductionMission, trophyIntroductionResidence,
   type TrophyIntroductionActionR2M038,
@@ -80,6 +81,34 @@ export function TrophyUsageSummaryV147({ save }: { save: SaveGame }) {
           : <p className={styles.note}>
             Registre : {REVELATION_LEADS_V147.length} pistes nommées par la bible, aucune encore reliée à un trophée.
           </p>}
+      </div>
+    </section>
+  );
+}
+
+export function TrophyHallRefitPanel({ save, disabled, onRefit }: {
+  save: SaveGame;
+  disabled: boolean;
+  onRefit: (command: Extract<MobilityCommand, { type: 'refit-trophy-hall' }>) => void;
+}) {
+  const offer = mobilityTrophyHallOffer(save);
+  const refitted = Boolean(save.mobilityV1?.trophyHallRefit);
+  return (
+    <section className={styles.summary} aria-labelledby="trophy-hall-refit-title"
+      data-trophy-hall-refit={refitted ? "installed" : offer.trophyId ? "available" : "locked"}>
+      <div>
+        <h3 id="trophy-hall-refit-title">Agrandissement de la Salle des trophées</h3>
+        <p>{mobilityTrophyHallSlots(save.mobilityV1)} places d’exposition à bord.</p>
+        {refitted ? <p>Les deux nouvelles alcôves sont installées. Ton porteur personnel est au garage des Forges.</p> : <>
+          <p>Ajoute deux places d’exposition et reçois un porteur personnel. {TROPHY_HALL_REFIT_MARKS} Marques.</p>
+          {offer.reason && <p>{offer.reason}</p>}
+          <button type="button" disabled={disabled || offer.trophyId === null} onClick={() => {
+            if (offer.trophyId === null) return;
+            onRefit({ type: "refit-trophy-hall", trophyId: offer.trophyId,
+              expectedCost: TROPHY_HALL_REFIT_MARKS, ownerCreatedAt: save.createdAt,
+              expectedRevision: save.mobilityV1?.revision ?? 0 });
+          }}>Agrandir la salle · {TROPHY_HALL_REFIT_MARKS} Marques</button>
+        </>}
       </div>
     </section>
   );
