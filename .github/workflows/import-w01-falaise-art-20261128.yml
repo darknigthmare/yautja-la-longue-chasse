@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 10
     env:
       TARGET_BRANCH: 'codex/w01-guet-candidate-20261128'
-      TARGET_COMMIT: '1963738efe2e64de3280867a91dc96368f5bdf4b'
+      TARGET_COMMIT: '18587571211f991cf52ac9418fd40e0415cadc17'
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
     steps:
       - name: Checkout les octets sources
