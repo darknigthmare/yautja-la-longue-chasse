@@ -1,0 +1,82 @@
+name: Reproduce and preserve both Lot XII workbooks
+on:
+  push:
+    branches: [codex/verify-excel-lot-xii-source-finale-20261128]
+permissions:
+  contents: write
+jobs:
+  workbooks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'codex/classeurs-lot-xii-source-finale-20261128'
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/build-bible-inventory-workbook-20261122.mjs
+            /scripts/build-priority-lots-workbook-20261121.mjs
+            /scripts/lib/workbook-ooxml.mjs
+            /docs/campagne/BIBLE_DE_CAMPAGNE.md
+            /production/INVENTAIRE_BIBLE_20261127.json
+            /production/INVENTAIRE_BIBLE_20261127.xlsx
+            /production/YAUTJA_LOTS_P0_P3_LOT12_20261121.json
+            /production/YAUTJA_LOTS_P0_P3_LOT12_20261121.xlsx
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Rejouer les générateurs et vérifier les données
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "7a603abf893b9029597bc4f8fce3820d697efdc8"
+          node scripts/build-bible-inventory-workbook-20261122.mjs --date=20261127
+          node scripts/build-priority-lots-workbook-20261121.mjs --lot-12
+          node scripts/build-bible-inventory-workbook-20261122.mjs --date=20261127 --check
+          node scripts/build-priority-lots-workbook-20261121.mjs --lot-12 --check
+          python - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          from xml.etree import ElementTree
+          inventory = json.loads(Path('production/INVENTAIRE_BIBLE_20261127.json').read_text())
+          priority = json.loads(Path('production/YAUTJA_LOTS_P0_P3_LOT12_20261121.json').read_text())
+          bible = Path('docs/campagne/BIBLE_DE_CAMPAGNE.md').read_text().splitlines()
+          assert inventory['sourceDocument']['commit'] == 'a157b60123d459c60d3de3cb015cba45de61f773'
+          assert inventory['sourceDocument']['blob'] == '4d89ca2f4162551ecaf5bba621be8f4fb3a9e5df'
+          assert len(inventory['missions']) == 68
+          assert len(inventory['transverses']) == 38
+          for row in inventory['missions']:
+              assert row['id'] in bible[row['table']['ligne'] - 1]
+              assert row['id'] in bible[row['fiche'] - 1] or row['id'] == 'R2-M024'
+          assert [len(group['entries']) for group in priority['lots']] == [8, 7, 9, 2]
+          assert len(priority['deliveries']) == 9
+          for workbook in ['production/INVENTAIRE_BIBLE_20261127.xlsx', 'production/YAUTJA_LOTS_P0_P3_LOT12_20261121.xlsx']:
+              with zipfile.ZipFile(workbook) as archive:
+                  assert archive.testzip() is None
+                  assert len([part for part in archive.namelist() if part.startswith('xl/worksheets/sheet') and part.endswith('.xml')]) >= 4
+                  for part in archive.namelist():
+                      if part.endswith(('.xml', '.rels')):
+                          ElementTree.fromstring(archive.read(part))
+          print('68 fiches, 26 critères et 9 réalisations vérifiés')
+          PY
+          sha256sum production/INVENTAIRE_BIBLE_20261127.xlsx production/YAUTJA_LOTS_P0_P3_LOT12_20261121.xlsx
+      - name: Conserver le rendu sur la seule branche des classeurs
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- production/INVENTAIRE_BIBLE_20261127.xlsx production/YAUTJA_LOTS_P0_P3_LOT12_20261121.xlsx
+          git diff --cached --name-only
+          git commit -m "Générer et vérifier les deux classeurs du lot XII"
+          git push origin HEAD:refs/heads/codex/classeurs-lot-xii-source-finale-20261128
+      - name: Conserver les sources et les classeurs
+        uses: actions/upload-artifact@v4
+        with:
+          name: bible-et-lot-xii
+          path: |
+            production/INVENTAIRE_BIBLE_20261127.json
+            production/INVENTAIRE_BIBLE_20261127.xlsx
+            production/YAUTJA_LOTS_P0_P3_LOT12_20261121.json
+            production/YAUTJA_LOTS_P0_P3_LOT12_20261121.xlsx
+          if-no-files-found: error
