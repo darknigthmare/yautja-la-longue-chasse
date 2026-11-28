@@ -2758,7 +2758,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         activeHuntSessionRef.current || resumableHunt || current.planetArrival || !evaluateClanShipAccess(current).allowed) return;
     if (isExpeditionCrewId(id)) {
       const roster = registerInstalledExpeditionCrew(current, id, loadShipProgression(current).selectedShipId);
-      if (!roster) { setToast('Recrute ce membre du clan et confirme son alcôve sur cette coque au quai.'); return; }
+      if (!roster) { setToast('Confirme l’accord du compagnon et son alcôve sur cette coque au quai.'); return; }
       if (persistSocialProgress({ expeditionRoster: roster })) setToast(`${expeditionMember(id)?.name} : place de terrain confirmée.`);
       return;
     }

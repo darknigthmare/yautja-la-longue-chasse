@@ -40,7 +40,7 @@ export const COMPANION_RESIDENCE_DEFINITIONS: readonly CompanionResidenceDefinit
   { id: 'eclisse', name: 'Éclisse', role: 'Mécanicien multipode', source: 'pilot', module: 'syntheticBay',
     moduleLabel: 'Baie de maintenance', installationCost: 30, fieldReady: false },
   { id: 'lance-fendue', name: 'Lance-Fendue', role: 'Vétéran instructeur', source: 'pilot', module: 'hunterAlcove',
-    moduleLabel: 'Alcôve du vétéran', installationCost: 20, fieldReady: false },
+    moduleLabel: 'Alcôve du vétéran', installationCost: 20, fieldReady: true },
   { id: 'opale', name: 'Opale', role: 'Synthétique d’expédition', source: 'pilot', module: 'syntheticBay',
     moduleLabel: 'Baie de repos et diagnostic', installationCost: 30, fieldReady: false },
 ];
@@ -302,17 +302,22 @@ export function companionHasRecruitment(save: CompanionCampaign, id: CompanionRe
   return !!inspectCompanionResidence(save.companionResidence, save.createdAt).state?.contacts.some(contact => contact.id === id && contact.stage === 'recruited');
 }
 
-/** The field roster cannot grant a clan recruit or a berth by itself. */
+/** The field roster cannot grant an agreement or a berth by itself. */
 export function expeditionCrewMatchesCabins(save: CompanionCampaign): boolean {
   const roster = inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state;
   const fieldCrew = roster?.members.filter(member => isExpeditionCrewId(member.id)) ?? [];
   if (fieldCrew.length === 0) return true;
   const clan = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt).state;
-  return !!clan && !!residence && fieldCrew.every(entry => {
-    const member = residence.members.find(member => member.id === entry.id);
+  return !!residence && fieldCrew.every(entry => {
+    const id = entry.id;
+    if (!isExpeditionCrewId(id)) return false;
+    const agreed = id === 'lance-fendue'
+      ? residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')
+      : clan?.recruitedNpcIds.includes(id);
+    const member = residence.members.find(member => member.id === id);
     const cabin = member?.assignment?.kind === 'personal' ? member.assignment.shipId : null;
-    return isExpeditionCrewId(entry.id) && clan.recruitedNpcIds.includes(entry.id) && !!member && entry.assignedShipId === cabin;
+    return agreed && !!member && entry.assignedShipId === cabin;
   });
 }
 
@@ -324,10 +329,13 @@ export function registerInstalledExpeditionCrew(save: CompanionCampaign, id: Com
   const member = residence?.members.find(entry => entry.id === id);
   const owner = save.createdAt;
   const old = inspectExpeditionRoster(save.expeditionRoster, owner);
-  if (!clan?.recruitedNpcIds.includes(id) || !member?.installation || member.assignment?.kind !== 'personal' ||
+  const agreed = id === 'lance-fendue'
+    ? !!residence && evaluateCompanionResidenceCampaign(residence, save).allowed && companionHasRecruitment(save, id)
+    : clan?.recruitedNpcIds.includes(id);
+  if (!agreed || !member?.installation || member.assignment?.kind !== 'personal' ||
       member.assignment.shipId !== shipId || member.refit || member.relation !== 'active' || member.deployment ||
       !['valid', 'absent'].includes(old.status) || !expeditionCrewMatchesCabins(save)) return null;
-  return assignExpeditionMember(recruitExpeditionMember(old.state, owner, id, clan), owner, shipId, id);
+  return assignExpeditionMember(recruitExpeditionMember(old.state, owner, id, clan, residence), owner, shipId, id);
 }
 
 /** A departure and its briefing offer the same availability for each place. */
@@ -343,7 +351,8 @@ export function expeditionBoardingIssue(save: CompanionCampaign, id: ExpeditionM
   if (!member && !isExpeditionCrewId(id)) return null;
   const host = { kind: 'personal' as const, shipId };
   if (isExpeditionCrewId(id) && (!member?.installation || !sameCompanionHost(member.assignment, host) || !companionHasRecruitment(save, id)))
-    return 'Recrutement du clan et alcôve équipée sur cette coque requis.';
+    return id === 'lance-fendue' ? 'Accord de terrain du vétéran et alcôve équipée sur cette coque requis.'
+      : 'Recrutement du clan et alcôve équipée sur cette coque requis.';
   if (!member) return 'Dossier du compagnon indisponible.';
   if (member.relation !== 'active') return 'Accord de chasse suspendu.';
   if (member.refit) return 'Réaménagement en cours. Confirme ou annule les travaux.';
@@ -555,7 +564,7 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   const rosterWith = (target: CompanionHost | null): ExpeditionRoster | undefined => {
     if (!definition.fieldReady) return undefined;
     if (isExpeditionCrewId(id) && target?.kind === 'personal') {
-      const roster = recruitExpeditionMember(oldRoster, save.createdAt, id, save.clanShipOperations);
+      const roster = recruitExpeditionMember(oldRoster, save.createdAt, id, save.clanShipOperations, state);
       return assignExpeditionMember(roster, save.createdAt, target.shipId, id);
     }
     if (!oldRoster?.members.some(entry => entry.id === id)) return undefined;
