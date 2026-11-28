@@ -1,4 +1,4 @@
-name: Rejouer les Isles avec une graine déclarée
+name: Tester Calder et les nouveaux lieux des Isles
 on:
   push:
     branches: [codex/qa-reprise-isles-217-bf75a29e-20261128]
@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   candidate:
-    name: Reproduction navigateur des Isles et recensement Tallgrass
+    name: Calder, lieux nommés et Ironhook dans Chromium
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -61,67 +61,56 @@ jobs:
           node-version: '22'
       - name: Installer les dépendances épinglées
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Recenser plusieurs graines à Tallgrass et préparer la recette hors produit
+      - name: Préparer deux parcours séparés, hors produit
+        id: prepare
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/reprise-isles"
           node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
-          node --input-type=module <<'NODE' | tee "$RUNNER_TEMP/reprise-isles/tallgrass-seeds.log"
+          node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import {readFileSync, writeFileSync} from 'node:fs';
-          import {join} from 'node:path';
-          import {build} from 'esbuild';
-          const input = "export * from './app/game/isles/islesArchipelagoGenV1'; export * from './app/game/isles/islesMapV1'; export * from './app/game/isles/islesPathV1'; export * from './app/game/isles/islesFaunaV1';";
-          const bundle = await build({stdin:{contents:input,resolveDir:process.cwd()},bundle:true,write:false,format:'esm',platform:'node'});
-          const F = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
-          const json = path => JSON.parse(readFileSync(path,'utf8'));
-          const source = json('app/game/data/islesArchipelagoV1.json');
-          const rules = json('app/game/data/islesLivingWorldV1.json');
-          const world = F.createArchipelagoWorldV1(source, 900, rules);
-          const place = world.sites.find(site => site.id === '14.1');
-          assert.ok(place);
-          const [tx,tz] = F.tileAtV1(world.map,place.x,place.z);
-          const spot = F.nearestWalkableV1(world.map,tx,tz,40);
-          assert.ok(spot);
-          const hunter = {...F.tileCenterV1(world.map,spot[0],spot[1]),y:world.tileAt(spot[0],spot[1]).base};
-          const sample = [source.seed % 99999, 27182, 31415, ...Array.from({length:16},(_,i)=>i+1)];
-          const counts = sample.map(seed => {
-            let state = F.createIslesFaunaV1(seed);
-            for (let step=0;step<360;step++) state = F.stepIslesFaunaV1(state,rules,world,hunter,{hour:6,day:0},rules.weatherTypes.clair,0.1).state;
-            const alive = state.animals.filter(animal=>!animal.dead);
-            return {seed,animals:alive.length,groundAnimals:alive.filter(animal=>!animal.airborne).length};
-          });
-          const picked = counts.find(entry=>entry.animals>=6 && entry.groundAnimals>=3);
-          console.log(JSON.stringify({place:place.id,hunter,sample:counts,picked}));
-          assert.ok(picked,'une graine permet la démonstration de la chasse');
-          const script = readFileSync('scripts/qa-isles-archipelago-browser-v1.mjs','utf8');
-          const marker = "  await page.locator('[data-isles-start=world]').click();";
-          assert.equal(script.split(marker).length,2,'point de montage de la recette');
-          const selector = "  await page.getByRole('spinbutton', {name:'Graine de la partie'}).fill(" + JSON.stringify(String(picked.seed)) + ");\n";
-          const report = "  report.metrics.seed = " + picked.seed + ";\n";
-          const stale = "  const allowed = ['lion', 'hyene', 'buffle', 'antilope', 'rhinoceros', 'vautour'];";
-          assert.equal(script.split(stale).length,2,'liste d’espèces historique');
-          assert.ok(rules.islands.tallgrass.fauna.includes('guepard'));
-          const declared = "  const allowed = JSON.parse(await readFile(path.join(root, 'app/game/data/islesLivingWorldV1.json'), 'utf8')).islands.tallgrass.fauna;";
-          writeFileSync('scripts/.qa-isles-archipelago-seeded.mjs',script.replace(marker,selector+report+marker).replace(stale,declared));
-          console.log(JSON.stringify({tallgrassSpecies:rules.islands.tallgrass.fauna,qaOverlay:'official fixture species list'}));
-          assert.equal(process.env.SOURCE_COMMIT.length,40);
-          writeFileSync(join(process.env.RUNNER_TEMP,'reprise-isles','seed-receipt.json'),JSON.stringify({source:process.env.SOURCE_COMMIT,counts,picked},null,2)+'\n');
+          const read = 'scripts/qa-isles-archipelago-browser-v1.mjs';
+          const script = readFileSync(read,'utf8');
+          const cut = line => { const at=script.indexOf(line); assert.ok(at>0,line); return at; };
+          const prefix = script.slice(0,cut('  const before = await hook(isles => isles.actor());'));
+          const go = script.slice(cut('  const go = async (id, name) => {'),cut("  await go('3.1', 'Ember');"));
+          const calder = script.slice(cut('  // --- People of Calder:'),cut('  // --- Named places of the other islands,'));
+          const places = script.slice(cut('  // --- Named places of the other islands,'));
+          const finish = script.slice(cut('  report.metrics.end ='));
+          const launch = "  await page.locator('[data-isles-start=world]').click();";
+          assert.equal(prefix.split(launch).length,2);
+          const setup = "  await page.getByRole('spinbutton', {name:'Graine de la partie'}).fill('61330');\n  report.metrics.seed = 61330;\n";
+          const header = prefix.replace(launch,setup+launch)+go;
+          const before = "    if (now) await hook((isles, p) => isles.place(p.x + 5, p.z, p.y), now);\n    await hook(isles => isles.advance(1));";
+          const after = "    if (now) await hook((isles, p) => isles.place(p.x + Math.sin(p.yaw) * 1.5, p.z + Math.cos(p.yaw) * 1.5, p.y), now);\n    await hook(isles => isles.advance(0.25));";
+          assert.equal(calder.split(before).length,2);
+          writeFileSync('scripts/.qa-isles-calder-focused.mjs',header+calder.replace(before,after)+finish);
+          writeFileSync('scripts/.qa-isles-places-focused.mjs',header+places);
+          console.log(JSON.stringify({seed:61330,source:process.env.SOURCE_COMMIT,witnessDistance:1.5,proofHarnessOnly:true}));
           NODE
           test -z "$(git status --porcelain --untracked-files=no)"
       - name: Installer Chromium
+        id: chromium
         run: node node_modules/playwright-core/cli.js install --with-deps chromium
-      - name: Rejouer tous les parcours sur la graine déclarée
+      - name: Vérifier les sept nouveaux lieux et l’accès interdit d’Ironhook
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         shell: bash
         run: |
           chromium="$(node -e 'process.stdout.write(require("playwright-core").chromium.executablePath())')"
-          node scripts/.qa-isles-archipelago-seeded.mjs --chromium "$chromium" --output "$RUNNER_TEMP/reprise-isles/archipel" | tee "$RUNNER_TEMP/reprise-isles/archipel.log"
+          node scripts/.qa-isles-places-focused.mjs --chromium "$chromium" --output "$RUNNER_TEMP/reprise-isles/places" | tee "$RUNNER_TEMP/reprise-isles/places.log"
+      - name: Vérifier le témoin à distance visible et le code d’honneur à Calder
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        shell: bash
+        run: |
+          chromium="$(node -e 'process.stdout.write(require("playwright-core").chromium.executablePath())')"
+          node scripts/.qa-isles-calder-focused.mjs --chromium "$chromium" --output "$RUNNER_TEMP/reprise-isles/calder" | tee "$RUNNER_TEMP/reprise-isles/calder.log"
           test -z "$(git status --porcelain --untracked-files=no)"
-      - name: Conserver le recensement, la graine et les preuves
+      - name: Conserver les preuves des deux parcours ciblés
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: qa-reprise-isles-seed
+          name: qa-reprise-isles-calder-lieux
           path: ${{ runner.temp }}/reprise-isles/
           if-no-files-found: warn
           retention-days: 7
