@@ -43,8 +43,8 @@ test("unknown or malicious model path falls back to a registered Jungle Hunter s
 });
 test("live actor rig uses 54 authored sprites for left gauntlet and preserves wristblades on the opposite arm",()=>{
   const rig=read("app/game/HunterRigPreview.tsx");
-  assert.match(rig,/gauntletRigSpriteV139\(rigGauntletId, "base"\)/);
-  assert.match(rig,/gauntletRigSpriteV139\(rigGauntletId, "lid"\)/);
+  assert.match(rig,/gauntletRigSpriteV139\(rigGauntletId, "base", livery\)/);
+  assert.match(rig,/gauntletRigSpriteV139\(rigGauntletId, "lid", livery\)/);
   assert.match(rig,/boneMatrix\("armBackLower"\)/);
   assert.match(rig,/boneMatrix\("armFrontLower"\)/);
   assert.match(rig,/HUNTER_GAUNTLET_HINGE\.x/);
