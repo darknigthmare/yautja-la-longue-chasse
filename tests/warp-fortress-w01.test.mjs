@@ -99,3 +99,68 @@ test("le repli efface la tentative sans effacer le premier relevé ni fabriquer 
   assert.equal(visit(resume).fortressW01.tripId, "warp-trip-3");
   assert.ok(warp.normalizeWarpEpochsV165(resume, owner));
 });
+
+const cliff = source.load("app/game/systems/warpCliffW01.ts");
+
+function atCliff(route, shelter) {
+  let state = depart(firstReport(route));
+  for (const [kind, at] of [
+    ["sounded", W01_FORTRESS_TIDE_POST], ["entered", W01_FORTRESS_APPROACH[route].gate],
+    ["copied", W01_FORTRESS_TABLE], ["returned", 0],
+  ]) state = accept(act(state, kind, at));
+  assert.equal(warp.advanceWarpCliffW01(state, { kind: "tracks", at: 4 }).accepted, false);
+  state = depart(state);
+  for (const command of [{ kind: "tracks", at: 4 }, { kind: "shelter", at: cliff.W01_CLIFF[shelter], cover: shelter }, { kind: "duel", at: 10 }])
+    state = accept(warp.advanceWarpCliffW01(state, command));
+  return state;
+}
+
+test("W-01·01 rapporte l’agrafe après les trois échanges et le retour, dans le seul Warp", () => {
+  let state = atCliff("quai", "wall");
+  const store = disk();
+  let save = { ...defaultSave(owner), warpEpochsV165: state };
+  const { profile, inventory, trophies } = save;
+  assert.ok(writeSaveWithStatus(save, store).persisted);
+  const persist = command => {
+    state = accept(warp.advanceWarpCliffW01(state, command));
+    const result = writeSaveWithStatus({ ...save, warpEpochsV165: state }, store);
+    assert.ok(result.persisted, result.failure);
+    save = loadSave(store);
+    state = save.warpEpochsV165;
+  };
+  assert.equal(warp.advanceWarpCliffW01(state, { kind: "exchange", at: 9, response: "cover" }).accepted, false);
+  persist({ kind: "exchange", at: 10, response: "strike" });
+  assert.equal(cliff.cliffView(visit(state).cliffW01).errors, 1);
+  for (const response of ["cover", "strike", "step", "strike", "cover", "strike"])
+    persist({ kind: "exchange", at: 10, response });
+  persist({ kind: "clasp", at: 11 });
+  assert.equal(visit(state).trophy, null);
+  persist({ kind: "return", at: 0 });
+  assert.deepEqual(visit(state).takenObjectIds, [cliff.W01_CLASP_ID]);
+  assert.equal(visit(state).trophy.id, cliff.W01_CLASP_TROPHY);
+  assert.deepEqual(visit(state).deadIds, []);
+  assert.equal(state.activeWarpTripId, null);
+  assert.deepEqual({ profile: save.profile, inventory: save.inventory, trophies: save.trophies }, { profile, inventory, trophies });
+  assert.ok(parseSaveImport(exportSave(save)).save);
+  assert.equal(warp.advanceWarpCliffW01(depart(state), { kind: "tracks", at: 4 }).accepted, false);
+  const altered = structuredClone(state);
+  visit(altered).cliffW01.journal[3].response = "cover";
+  assert.equal(warp.normalizeWarpEpochsV165(altered, owner), null);
+});
+
+test("W-01·02 quitte la falaise sans récompense et la visite suivante conserve les deux relevés", () => {
+  let state = atCliff("falaise", "ridge");
+  assert.equal(cliff.cliffView(visit(state).cliffW01).threat, "step");
+  for (let turn = 0; turn < 3; turn++)
+    state = accept(warp.advanceWarpCliffW01(state, { kind: "exchange", at: 10, response: "strike" }));
+  assert.equal(cliff.cliffView(visit(state).cliffW01).phase, "retreat");
+  assert.equal(warp.advanceWarpCliffW01(state, { kind: "retreat", at: 1 }).accepted, false);
+  const returned = accept(warp.advanceWarpCliffW01(state, { kind: "retreat", at: 0 }));
+  assert.ok(warp.isWarpFjordSuccessorW01(state, returned));
+  const retry = accept(warp.advanceWarpCliffW01(depart(returned), { kind: "tracks", at: 4 }));
+  assert.equal(visit(retry).cliffW01.tripId, "warp-trip-4");
+  assert.deepEqual(visit(retry).fortressW01, visit(state).fortressW01);
+  assert.deepEqual(visit(retry).fjordW01, visit(state).fjordW01);
+  assert.equal(visit(retry).trophy, null);
+  assert.ok(warp.normalizeWarpEpochsV165(retry, owner));
+});
