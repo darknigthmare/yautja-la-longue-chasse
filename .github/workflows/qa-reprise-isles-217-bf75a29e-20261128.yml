@@ -99,7 +99,12 @@ jobs:
           assert.equal(script.split(marker).length,2,'point de montage de la recette');
           const selector = "  await page.getByRole('spinbutton', {name:'Graine de la partie'}).fill(" + JSON.stringify(String(picked.seed)) + ");\n";
           const report = "  report.metrics.seed = " + picked.seed + ";\n";
-          writeFileSync('scripts/.qa-isles-archipelago-seeded.mjs',script.replace(marker,selector+report+marker));
+          const stale = "  const allowed = ['lion', 'hyene', 'buffle', 'antilope', 'rhinoceros', 'vautour'];";
+          assert.equal(script.split(stale).length,2,'liste d’espèces historique');
+          assert.ok(rules.islands.tallgrass.fauna.includes('guepard'));
+          const declared = "  const allowed = JSON.parse(await readFile(path.join(root, 'app/game/data/islesLivingWorldV1.json'), 'utf8')).islands.tallgrass.fauna;";
+          writeFileSync('scripts/.qa-isles-archipelago-seeded.mjs',script.replace(marker,selector+report+marker).replace(stale,declared));
+          console.log(JSON.stringify({tallgrassSpecies:rules.islands.tallgrass.fauna,qaOverlay:'official fixture species list'}));
           assert.equal(process.env.SOURCE_COMMIT.length,40);
           writeFileSync(join(process.env.RUNNER_TEMP,'reprise-isles','seed-receipt.json'),JSON.stringify({source:process.env.SOURCE_COMMIT,counts,picked},null,2)+'\n');
           NODE
