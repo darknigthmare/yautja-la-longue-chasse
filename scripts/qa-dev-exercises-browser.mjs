@@ -153,6 +153,7 @@ try {
   });
   await run("forge-repartie-entre-deux-especes", async () => {
     await open("dev-forge-lots");
+    await page.locator('[data-dev-forge-preview] [data-rig-version="3"]').waitFor();
     await page.getByRole("tab", { name: "Réparations", exact: true }).click();
     const stock = page.locator("[data-forge-repair-stock]");
     assert.equal(Number(await stock.getAttribute("data-forge-repair-stock")), 10);
@@ -352,8 +353,18 @@ try {
     const hunt = page.locator('[data-dev-session="dev-weapon-range"]');
     await hunt.locator('canvas').first().waitFor({ timeout: 80000 });
     await page.getByRole("button", { name: "Commencer la chasse", exact: true }).click();
-    await hunt.locator("[data-plasma-targeting]").waitFor({ state: "attached" });
-    await page.keyboard.press("KeyR");
+    await page.keyboard.press("Digit1");
+    await page.keyboard.down("Shift");
+    try {
+      const targeting = hunt.locator("[data-plasma-targeting]");
+      await targeting.waitFor();
+      const charge = targeting.getByRole("meter", { name: "Charge du Plasmacaster" });
+      await charge.waitFor();
+      await page.waitForFunction(() => document.querySelector("[data-plasma-targeting] meter")?.value > 0);
+    } finally {
+      await page.keyboard.up("Shift");
+    }
+    await page.keyboard.press("Digit2");
     const fullDisc = hunt.getByRole("button", { name: /Disque · 1/ });
     await fullDisc.waitFor();
     await page.keyboard.press("KeyK");
@@ -367,6 +378,7 @@ try {
     await support.locator('canvas').first().waitFor({ timeout: 80000 });
     await page.getByRole("button", { name: "Commencer la chasse", exact: true }).click();
     await support.locator("[data-hunt-wristcomp]").waitFor({ state: "attached" });
+    await page.keyboard.press("Digit1");
     await support.getByRole("button", { name: "Lames", exact: false }).first().waitFor();
     await support.getByRole("button", { name: "Scan", exact: false }).first().waitFor();
   });

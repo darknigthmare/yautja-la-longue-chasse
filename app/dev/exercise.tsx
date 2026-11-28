@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useCallback, useRef, useState } from "react";
-import type { SaveGame } from "../game/types";
+import type { HunterAppearance, SaveGame } from "../game/types";
 import type { GameAudio, GameSfxId } from "../game/sound";
 import type { SceneAudioPort } from "../game/systems/sceneAudio";
 import { advanceCampaignCoopLobby, type CampaignCoopLobby, type CampaignCoopLobbyCommand } from "../game/systems/campaignCoopLobby";
@@ -21,6 +21,7 @@ const EliteClanRites = lazy(() => import("../game/EliteClanRites"));
 const FirstHuntSoloV68 = lazy(() => import("../game/FirstHuntSoloV68"));
 const FirstHuntSoloV70 = lazy(() => import("../game/FirstHuntSoloV70"));
 const HunterPieceForgeV146 = lazy(() => import("../game/HunterPieceForgeV146"));
+const HunterRigPreview = lazy(() => import("../game/HunterRigPreview"));
 const MobilityGarage = lazy(() => import("../game/MobilityGarage"));
 const WarpEpochsPanelV165 = lazy(() => import("../game/WarpEpochsPanelV165"));
 
@@ -103,6 +104,7 @@ export default function DevExerciseScene({
     checkpoint: exercise === "recognition" ? createDevRecognitionCheckpoint() : null,
   }));
   const lastRecognitionRef = useRef(recognition.checkpoint);
+  const [draftAppearance, setDraftAppearance] = useState<HunterAppearance | null>(null);
   const [temple] = useState(() => exercise === "temple" ? createSoloV70State(15) : null);
   const enableSound = useCallback(() => { void ensureAudio()?.unlock(); }, [ensureAudio]);
   const commitForge = (apply: CustomizationApplyV146, confirmation: string) => {
@@ -187,8 +189,14 @@ export default function DevExerciseScene({
         masterVolume={save.settings.masterVolume} effectsVolume={save.settings.effectsVolume}
         onOpenSettings={onOpenSettings} onCheckpoint={() => true} onProgress={async () => true}
         onExit={onClose} onReturnToCity={async () => { onClose(); return true; }} />}
-      {exercise === "forge" && <HunterPieceForgeV146 save={save} disabled={suspended}
-        allowEquipmentUpgrades onCommit={commitForge} onToolUpgrade={commitForge} />}
+      {exercise === "forge" && <div className={styles.forgeLab}>
+        <div className={styles.forgePreview} data-dev-forge-preview>
+          <HunterRigPreview appearance={draftAppearance ?? save.appearance} armorId={save.loadout.armorId}
+            weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletOpen size={280} />
+        </div>
+        <HunterPieceForgeV146 save={save} disabled={suspended} allowEquipmentUpgrades
+          onPreview={setDraftAppearance} onCommit={commitForge} onToolUpgrade={commitForge} />
+      </div>}
       {exercise === "coop" && <CoopExercise suspended={suspended} />}
     </Suspense>
   </section>;
