@@ -182,12 +182,12 @@ try {
     await ship.locator('[data-ship-plan-toggle]').click();
     await ship.locator('[data-ship-guide="trophy-hall"]').click();
     const lift = ship.locator('[data-door-ready="true"]').filter({ has: page.locator('[data-ship-door-target="trophy-hall"]') });
-    await lift.waitFor();
+    await lift.waitFor({ state: 'attached' });
     await ship.focus();
     await page.keyboard.press(seed.settings.controlBindings['hunt.interact'][0]);
     const hall = page.locator('[data-ship-interior="2.5d"][data-ship-room="trophy-hall"]:visible');
     await hall.waitFor();
-    await hall.locator('[data-ship-service-target="trophy-hall"][data-service-ready="true"]').waitFor();
+    await hall.locator('[data-ship-service-target="trophy-hall"][data-service-ready="true"]').waitFor({ state: 'attached' });
     assert.equal(await hall.getAttribute('data-trophy-hall-slots'), '4');
     await hall.focus();
     await page.keyboard.press(seed.settings.controlBindings['hunt.interact'][0]);
