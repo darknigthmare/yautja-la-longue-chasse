@@ -82,7 +82,7 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-forge-lots", category: "exercises", kind: "exercise", exercise: "forge",
     label: "Forge · Répartition des matériaux",
-    description: "Une réserve temporaire de cinq unités d’os et cinq tissus est répartie entre deux espèces.",
+    description: "Une réserve temporaire de cinq unités d’os et cinq tissus est répartie entre quatre espèces.",
     walkthrough: ["Dans Réparations, garde le Plasmacaster sélectionné et choisis Répartition automatique pour les deux matières.", "Forge les deux paliers. Lis les lots et unités débités, puis recommence l’essai pour retrouver le stock de départ."],
   },
   {

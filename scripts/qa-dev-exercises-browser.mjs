@@ -151,7 +151,7 @@ try {
     await page.getByRole("tab", { name: "Réparations", exact: true }).click();
     assert.equal(Number(await stock.getAttribute("data-forge-repair-stock")), started);
   });
-  await run("forge-repartie-entre-deux-especes", async () => {
+  await run("forge-repartie-entre-quatre-especes", async () => {
     await open("dev-forge-lots");
     await page.locator('[data-dev-forge-preview] [data-rig-version="3"]').waitFor();
     await page.getByRole("tab", { name: "Réparations", exact: true }).click();

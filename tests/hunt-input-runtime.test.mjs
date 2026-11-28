@@ -176,6 +176,24 @@ test("controller aim ignores a stale mouse position while pointer aim remains pr
     updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   }
   assert.equal(state.plasmaLock.progress, 1);
+
+  for (const blocked of [
+    { trophyExtracting: true },
+    { trophyVictory: { complete: false } },
+    { dropShip: { phase: "boarding" } },
+    { player: { ...state.player, melee: { phase: "active", defensePhase: "neutral" } } },
+    { player: { ...state.player, melee: { phase: "idle", defensePhase: "parry" } } },
+    { player: { ...state.player, melee: { phase: "idle", defensePhase: "dodge" } } },
+    { player: { ...state.player, medicompTreatment: { interrupted: false } } },
+  ]) {
+    const restricted = { ...state, player: { ...state.player }, ...blocked };
+    restricted.player.aimPoint = { ...state.player.aimPoint };
+    updateAim(restricted, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+    assert.equal(restricted.player.aiming, true, "the aim command remains available to the parry handler");
+    assert.equal(restricted.plasmaLock, null);
+    assert.equal(restricted.player.weaponChargeSeconds, 0);
+  }
+
   state.energyWeaponsLocked = true;
   updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.equal(state.plasmaLock, null);

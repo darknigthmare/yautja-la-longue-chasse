@@ -169,9 +169,12 @@ export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
   }
   if (id === "dev-forge" || id === "dev-forge-lots") {
     const split = id === "dev-forge-lots";
-    const sources = ["oseris-iv--thunder-macaque", "oseris-iv--vineback-grazer"];
+    const sources = split ? [
+      "oseris-iv--thunder-macaque", "oseris-iv--vineback-grazer",
+      "nivalis-k--glacier-ram", "oseris-iv--mist-pouncer",
+    ] : ["oseris-iv--thunder-macaque", "oseris-iv--vineback-grazer"];
     const archive = sources.flatMap((speciesId, index) => {
-      const count = split ? 3 - index : 20;
+      const count = split ? (index < 2 ? 3 : 2) : 20;
       return anatomyPartsV112(speciesId).filter(part => !split || part.partId === "bone" || part.partId === "tissue").map(part => ({
         speciesId, partId: part.partId, label: part.label, count, qualityTotal: count * 75,
       }));
