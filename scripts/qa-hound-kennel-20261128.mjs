@@ -78,11 +78,12 @@ function preparedResident(id, shipId) {
     assert.equal(result.accepted, true, result.message);
     dock = result.state;
   }
-  const progression = api.loadShipProgression(save);
-  save = { ...save, clanShipDocking: dock, shipProgression: api.selectShip({
-    ...progression, unlockedShipIds: [...new Set([...progression.unlockedShipIds, shipId])],
-  }, shipId) };
-  assert.equal(api.loadShipProgression(save).selectedShipId, shipId);
+  const legacyProgression = api.loadShipProgression(save);
+  const progression = api.normalizeShipProgression(api.selectShip({
+    ...legacyProgression, unlockedShipIds: [...new Set([...legacyProgression.unlockedShipIds, shipId])],
+  }, shipId), save);
+  assert.equal(progression.selectedShipId, shipId);
+  save = { ...save, clanShipDocking: dock };
   const at = (action, roomId = "clan-archives") => {
     const result = api.actCompanionResidence({ ...action, ownerCreatedAt: owner, expectedRevision: save.companionResidence?.revision ?? 0 }, {
       save, selectedShipId: shipId, ownedShipIds: [shipId], active: true, site: "personal",
@@ -112,7 +113,7 @@ function preparedResident(id, shipId) {
   at({ type: "complete-refit", id }, "launch-airlock");
   save.homeworld.locationV77 = seed.homeworld.locationV77;
   assert.deepEqual(api.residentKennelAdmissionsV147(save, shipId), [id]);
-  return save;
+  return { save, progression };
 }
 
 
@@ -274,7 +275,7 @@ try {
     ["silex", "Silex", "classic-predator-spaceship", "guard", "Charge courte"],
     ["rhazor", "Rhazor", "lost-tribe-spaceship", "driver", "Rabattage serré"],
   ]) {
-    const initial = preparedResident(id, shipId);
+    const { save: initial, progression } = preparedResident(id, shipId);
     const residentContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
     const residentPage = await residentContext.newPage();
     residentPage.setDefaultTimeout(40_000);
@@ -296,15 +297,16 @@ try {
     try {
       await residentPage.goto(url, { waitUntil: "networkidle" });
       await residentPage.addScriptTag({ content: campaignSetup.outputFiles[0].text });
-      await residentPage.evaluate(async ({ key, initial }) => {
+      await residentPage.evaluate(async ({ key, initial, progression, shipKey }) => {
         const setup = window.__houndProofCampaign;
         localStorage.setItem(key, JSON.stringify(initial));
+        localStorage.setItem(shipKey, JSON.stringify(progression));
         const migration = await setup.migrateLegacyCampaignSlot();
         if (!migration.ok) throw new Error(migration.message);
         const slot = setup.loadCampaignSlots().slots.find(entry => entry.id === migration.slotId);
         const checkpoint = await setup.saveCampaignCheckpoint(slot.id, { kind: "manual", index: 1, location: "homeworld", expectedRevision: slot.revision });
         if (!checkpoint.ok) throw new Error(checkpoint.message);
-      }, { key: campaignKey, initial });
+      }, { key: campaignKey, initial, progression, shipKey: api.SHIP_PROGRESSION_STORAGE_KEY });
       await residentPage.reload();
       await open();
       await expected.click();
@@ -335,6 +337,10 @@ try {
       const residentCheckpoint = await residentPage.evaluate(key => JSON.parse(sessionStorage.getItem(key)), statusKey);
       assert.equal(residentCheckpoint.snapshot.checkpoint.houndFieldV147.houndId, houndId);
       report.checks.push(name + " : accord et habitat préparés par les règles, inscription sans second débit au vrai chenil, portrait original décodé, chien repris et rappel exécuté dans HuntCanvas.");
+    } catch (error) {
+      report.residentScreen = (await residentPage.locator("body").innerText().catch(() => "")).slice(0, 2400);
+      await residentPage.screenshot({ path: join(output, "failure-" + id + ".png") }).catch(() => {});
+      throw error;
     } finally {
       await residentContext.close();
     }
