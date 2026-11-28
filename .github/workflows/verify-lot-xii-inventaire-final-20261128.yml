@@ -1,0 +1,79 @@
+name: Reproduce the official inventory on the last Lot XII candidate
+
+on:
+  push:
+    branches: [codex/verify-lot-xii-inventaire-final-20261128]
+permissions:
+  contents: read
+
+concurrency:
+  group: assets-raccords-20261120-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: 74af3fa404d7a1748ea264b42a32324ae66a03ac
+
+jobs:
+  runtime-candidate:
+    name: Official current runtime candidate and required inventory check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout the exact source head and bounded current inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 74af3fa404d7a1748ea264b42a32324ae66a03ac
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /public/game/mobility/mounts/35_kha_rha__3q_left.png
+            /public/game/mobility/mounts/36_war_kha_rha__3q_left.png
+            /public/game/companions/actors-v1/silex.png
+            /public/game/companions/actors-v1/rhazor.png
+            /public/game/warp/w01/tour.webp
+            /public/game/warp/w01/champion-ready.webp
+            /public/game/warp/w01/champion-guard.webp
+            /public/game/warp/w01/champion-lunge.webp
+            /public/game/warp/w01/champion-off-balance.webp
+            /public/game/warp/w01/manifest.json
+            /art-source/warp-w01-guet/champion-source.png
+            /art-source/warp-w01-guet/tour-source.png
+            /tests/
+            /scripts/
+            /build/
+            /worker/
+            /.openai/
+            /.github/workflows/
+            /docs/
+            /public/**/manifest.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Materialize exact official paths and preserve historical public bytes
+        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
+      - name: Install the unchanged dependency lock without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate the candidate only through the official V113 program
+        id: candidate
+        run: node scripts/materialize-asset-raccords-20261120.mjs candidate
+      - name: Reproduce the candidate and fingerprint the exact current source
+        run: |
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
+          node scripts/check-hunt-integration-source-v112.mjs --current
+          git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json
+      - name: Preserve the official bytes, generator receipt and materialization pins
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: asset-raccords-runtime-74af3fa404d7a1748ea264b42a32324ae66a03ac
+          path: outputs/qa-asset-raccords-20261120/
+          if-no-files-found: error
+          retention-days: 30
