@@ -1,0 +1,153 @@
+name: Native nursery and Chronicle vocabulary
+on:
+  push:
+    branches: [codex/verify-langue-nurserie-chronique-native-20261128]
+permissions:
+  contents: read
+jobs:
+  dialogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4e492ad48ca8a88b69e9ff20e186bda56bfebc1b
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /docs/
+            /content/the-pit/les-masques-brises/
+            /desktop/
+            /build/
+            /.openai/hosting.json
+            /public/**/manifest.json
+      - name: Restore original declared assets without modifying their contents
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          root=pathlib.Path.cwd()
+          files={x['path'] for x in json.loads((root/'docs/qa/current-integration-20261103/runtime-inputs.json').read_text())['entries']}
+          files.update(json.loads((root/'tests/fixtures/clan-ship-browser-assets.json').read_text())['paths'])
+          files.update('public'+x['src'] for x in json.loads((root/'app/game/data/buriedCradleArt.json').read_text())['assets'].values())
+          files.update(['public/game/prologue/v47/village.png','public/game/prologue/v47/arena.png','public/game/ships/v14/avp-predator-mothership.webp','public/game/ships/v12/classic-predator-spaceship.webp','public/game/ships/v13/classic-predator-spaceship-top.webp','public/game/backgrounds/ship-hub-v4.webp'])
+          for name in files:
+            path=pathlib.PurePosixPath(name);assert not path.is_absolute() and '..' not in path.parts
+          subprocess.run(['git','sparse-checkout','add','--stdin'],input='\n'.join('/'+p for p in sorted(files))+'\n',text=True,check=True)
+          assert all((root/p).is_file() for p in files)
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Play the native reading surfaces
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { existsSync } from 'node:fs';
+          import { mkdir } from 'node:fs/promises';
+          import { build } from 'esbuild';
+          import { chromium } from 'playwright-core';
+          import { createServer } from 'vite';
+          import { firstShock as nursery } from './tests/helpers/origin-first-shock-o6.mjs';
+          import { enterCampaignDeck } from './scripts/campaign-browser-helpers.mjs';
+          
+          const bundle = await build({ stdin: {
+            contents: "export { nurseryArtSources, nurseryContinuityArtSourcesV72 } from './app/game/nurseryRendering'; export { NURSERY_ART_MANIFEST } from './app/game/nurseryArtManifest';",
+            resolveDir: process.cwd(),
+          }, bundle: true, format: 'esm', platform: 'node', write: false, logLevel: 'silent' });
+          const art = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+          const paths = [...new Set([...art.nurseryArtSources(art.NURSERY_ART_MANIFEST), ...art.nurseryContinuityArtSourcesV72()].map(url => '/public' + url))];
+          execFileSync('git', ['sparse-checkout', 'add', '--stdin'], { input: paths.join('\n') + '\n' });
+          for (const path of paths) assert(existsSync(path.slice(1)), path);
+          
+          const owner = '2026-11-28T06:00:00.000Z';
+          const env = { assetsReady: true, pageVisible: true, paused: false, nextChapterReady: true };
+          let state = nursery.enableNurseryContinuityV72(nursery.createNurseryPrologue({ readyMode: 'press' }));
+          for (let tick = 0; tick < 7000 && nursery.nurseryStoryCardV72(state)?.id !== 'training-ellipse'; tick++) {
+            const distance = Math.abs(state.player.x - state.rival.x);
+            const input = !state.inputArmed ? {} : nursery.nurseryStoryCardV72(state) || state.phase === 'prompt'
+              ? { confirm: tick % 32 === 0 }
+              : state.phase === 'ready' ? { ready: tick % 32 === 0 }
+                : state.phase === 'duel' ? { move: distance > 44 ? Math.sign(state.rival.x - state.player.x) : 0, light: tick % 30 === 0 } : {};
+            state = nursery.stepNurseryPrologue(state, input, env).state;
+          }
+          const card = nursery.nurseryStoryCardV72(state);
+          assert.equal(card?.id, 'training-ellipse');
+          const raw = nursery.withNurseryCheckpoint({ ...nursery.defaultSave(owner), prologue: nursery.createNurseryCampaign() }, state);
+          assert.ok(raw);
+          const save = nursery.parseSaveImport(nursery.exportSave(raw)).save;
+          assert.ok(save);
+          assert.equal(save.prologue.checkpoint.phase, 'journey');
+          
+          const output = 'outputs/qa-langue-nurserie-chronique';
+          await mkdir(output, { recursive: true });
+          const server = await createServer({ configFile: 'desktop/vite.config.ts', server: { host: '127.0.0.1', port: 4199, strictPort: true } });
+          const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+          const errors = [];
+          try {
+            await server.listen();
+            const url = 'http://127.0.0.1:4199';
+            const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
+            const page = await mobile.newPage();
+            page.on('pageerror', error => errors.push(error.message));
+            await page.addInitScript(({ key, resume }) => {
+              if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(resume));
+            }, { key: nursery.SAVE_STORAGE_KEY, resume: save });
+            await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
+            await page.getByRole('button', { name: /^Continuer/ }).click();
+            const ellipse = page.locator('[data-nursery-story-card="training-ellipse"]');
+            const translation = ellipse.locator('[data-yautja-translation-v67]');
+            await translation.waitFor({ timeout: 120000 });
+            assert.equal(await translation.locator('[lang="fr"]').textContent(), card.text);
+            assert.equal(await translation.getAttribute('data-translation-complete'), 'true');
+            assert.equal(await ellipse.locator('[data-yautja-term="thwei"]').textContent(), 'Thwei');
+            assert.equal(await ellipse.locator('[data-yautja-term="thwei"]').getAttribute('data-yautja-evidence'), 'classic-reference');
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+            await page.screenshot({ path: output + '/ellipse-mobile.png' });
+            const next = ellipse.locator('[data-nursery-story-continue]');
+            await next.tap();
+            const journey = page.locator('[data-nursery-story-card="city-journey"]');
+            await journey.locator('[lang="fr"]').waitFor({ timeout: 120000 });
+            assert.equal(await journey.locator('[data-yautja-term]').count(), 0);
+            await mobile.close();
+            console.log('PASS actual nursery from an engine-played journey checkpoint, French, sourced Thwei, touch confirmation and next French card at 390 px.');
+          
+            const desktop = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+            const bookPage = await desktop.newPage();
+            bookPage.on('pageerror', error => errors.push(error.message));
+            await enterCampaignDeck(bookPage, { url });
+            await bookPage.getByRole('button', { name: 'Dossier de campagne', exact: true }).click();
+            const chronicle = bookPage.locator('[data-campaign-rank-rites-v168]');
+            const honor = chronicle.locator('[data-yautja-term="yin-tekai"]');
+            await honor.waitFor();
+            assert.equal(await honor.textContent(), "Yin'tekai");
+            assert.equal(await honor.getAttribute('data-yautja-evidence'), 'classic-reference');
+            assert.match(await chronicle.locator('[lang="fr"]').textContent(), /^Honneur pris en compte pour les seuils/);
+            await bookPage.screenshot({ path: output + '/honneur-chronique.png' });
+            await desktop.close();
+            console.log('PASS actual deck-to-Chronicle UI with French honor and sourced Yin\'tekai.');
+            assert.deepEqual(errors, []);
+          } finally {
+            await browser.close();
+            await server.close();
+          }
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: langue-yautja-nurserie-chronique-4e492ad48ca8a88b69e9ff20e186bda56bfebc1b
+          path: outputs/qa-langue-nurserie-chronique/
+          retention-days: 14
+          if-no-files-found: warn
