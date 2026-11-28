@@ -147,7 +147,7 @@ export default function InsertionPlanPanel({ plan, missionId, shipId, ownerCreat
         </article>;
       })}
       {plan.team === 'triad' && !ready && <p className={styles.notice}>Choisis deux partenaires disponibles pour cette coque.</p>}
-      <p className={styles.care}>Le pisteur et le vétéran utilisent leur alcôve aménagée au quai. Les deux compagnons de départ s’affectent depuis ce briefing.
+      <p className={styles.care}>Les équipiers qui disposent d’une alcôve s’affectent au quai. Les compagnons du premier trio s’affectent depuis ce briefing.
         {' '}En chasse, donne les ordres de suivi ou d’attente et stabilise un allié avec une charge de médicomp. Rassemble les trois chasseurs au point d’extraction. Solde : {clanMarks} marques.</p>
     </div>}
   </section>;

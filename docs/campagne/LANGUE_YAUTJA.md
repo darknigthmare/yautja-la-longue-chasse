@@ -2,6 +2,8 @@
 
 Les dialogues conservent leur français dès l’affichage. Les formes documentées apparaissent en caractères latins, comme repères à côté du texte. Le même lecteur sert au monde natal, aux dialogues et missions de la cité, à la formation et à la répétition des archives. Le bestiaire, le rite de la pyramide, l’arène des rites et le tribunal reprennent le vocabulaire de leur scène. [Lecteur et lexique](../../app/game/systems/yautjaTranslationV67.ts)
 
+La nurserie affiche aussi les repères du narrateur de la chronique, dont le mot classique *Thwei* pour « Sang » dans l’ellipse de formation. L’honneur de carrière se lit avec *Yin'tekai* dans le dossier de campagne. À bord, les termes *Ic'jit* et *Kainde Amedha* accompagnent les récits archivés du Bad Blood et du Berceau. Une analyse gardée à l’atelier reste privée. Chaque récit conserve les répliques françaises et ses règles d’accès. [Nurserie](../../app/game/NurseryPrologueScreen.tsx) · [Chronique](../../app/game/ClanChroniclePanel.tsx) · [Récits du clan](../../app/game/ClanShipHuntConversation.tsx)
+
 ## Provenance des formes
 
 | Ensemble | Formes retenues | Usage |

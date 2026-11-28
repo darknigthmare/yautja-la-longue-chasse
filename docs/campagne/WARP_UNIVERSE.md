@@ -146,7 +146,9 @@ Les adversaires réagissent avec des moyens plausibles pour leur époque : bruit
 
 **W‑01 · Une voile dans la brume.** Le départ est accessible depuis le pont, la carte ou le dossier de campagne. Le fjord de 841 propose le passage du quai et du treuil, ou la corniche. Le relevé n’est consigné qu’au retour à pied. [Recette native](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46126806126).
 
-**W‑01 · La forteresse des marées.** Après le premier rapport archivé, le voyage suivant ouvre la route de la forteresse. Les marques de marée conduisent à la halle et au registre du guet. Le rapport d’étape attend le retour physique au portail. La chasse du champion de la falaise reste ouverte. [Recette native](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46134243211).
+**W‑01 · La forteresse des marées.** Après le premier rapport archivé, le voyage suivant ouvre la route de la forteresse. Les marques de marée conduisent à la halle et au registre du guet. Le rapport d’étape attend le retour physique au portail. Le voyage suivant ouvre le guet de la falaise. [Recette native](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46134243211).
+
+**W‑01 · Le champion de la falaise.** Le troisième voyage mène au pied de la tour. Après les traces, le joueur choisit le mur ou la crête. Le champion montre sa garde, sa charge et son déséquilibre avant chaque réponse. Le texte accompagne chaque pose et le réglage de mouvement réduit conserve les signaux visuels. L’agrafe rejoint le registre du Warp après le retour à pied. Un repli ramène à l’ancre et ouvre une nouvelle tentative. Le décor et la planche du champion sont des créations originales pour l’expédition. La validation artistique humaine reste à faire. [Manifeste de scène](../../public/game/warp/w01/manifest.json) · [Recette des trois voyages](../../scripts/qa-warp-fortress-w01.mjs)
 
 ## 6. Module à bord, portail et boucle de mission
 

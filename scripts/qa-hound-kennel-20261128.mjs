@@ -13,6 +13,7 @@ const sources = [
   "save.ts", "systems/homeworldStreetContactsV100.ts",
   "systems/homeworldResidentContactsV110.ts", "systems/homeworldWorldV77.ts",
   "systems/homeworldLocationV77.ts", "systems/houndKennelV147.ts", "systems/huntingHoundsV147.ts",
+  "systems/companionResidence.ts", "systems/clanShipDocking.ts", "systems/shipInterior25d.ts", "systems/progression.ts", "data.ts",
 ];
 const fixture = await build({
   stdin: { contents: sources.map(file => 'export * from "./app/game/' + file + '";').join("\n"), resolveDir: root },
@@ -57,6 +58,74 @@ console.log("HOUND_KENNEL_START", JSON.stringify(start));
 const actor = { ...api.createHomeworldWorldActorV77(), ...start };
 seed.homeworld.locationV77 = api.createHomeworldCheckpointV77(owner, start.levelId, actor, null, actor);
 const campaignKey = api.SAVE_STORAGE_KEY;
+
+function preparedResident(id, shipId) {
+  let save = structuredClone(seed);
+  const proof = (missionId, hour) => {
+    const mission = api.MISSION_BY_ID[missionId];
+    return { missionId, difficultyId: "hunter", outcome: "success", score: 80, scans: 3, elapsedSeconds: 240,
+      completedObjectiveIds: mission.objectives.filter(item => item.required || item.kind === "extract").map(item => item.id),
+      honorEvents: [], trophyQuality: "elite", trophyClaims: [{ id: missionId + "-resident-proof", definitionId: mission.trophy.id,
+        targetName: mission.targetName, targetKind: mission.targetKind, partId: mission.trophy.partId, condition: "pristine", quality: "elite" }],
+      kills: 3, secondWindUsed: false, completedAt: "2026-11-28T" + hour + ":00:00.000Z" };
+  };
+  for (const [mission, hour] of [["jungle-vey", "11"], ["ice-cryostalker", "12"], ["volcano-bad-blood", "13"]]) {
+    save = api.applyMissionResult(save, proof(mission, hour));
+  }
+  let dock = api.createClanShipDockingState(owner, shipId);
+  for (const type of ["approach", "dock"]) {
+    const result = api.actClanShipDocking(dock, { type }, { ownerCreatedAt: owner, personalShipId: shipId });
+    assert.equal(result.accepted, true, result.message);
+    dock = result.state;
+  }
+  save = { ...save, clanShipDocking: dock };
+  const at = (action, roomId = "clan-archives") => {
+    const result = api.actCompanionResidence({ ...action, ownerCreatedAt: owner, expectedRevision: save.companionResidence?.revision ?? 0 }, {
+      save, selectedShipId: shipId, ownedShipIds: [shipId], active: true, site: "personal",
+      observation: { site: "personal", roomId, ...api.SHIP_INTERIOR_25D_ROOMS[roomId].station.approach },
+    });
+    assert.equal(result.accepted, true, result.message);
+    save = { ...save, companionResidence: result.state, profile: { ...save.profile, clanMarks: result.clanMarks } };
+  };
+  const { missionId, steps } = api.companionRecruitmentDefinition(id);
+  at({ type: "discover" });
+  at({ type: "accept-contact", id });
+  const encounterRun = save.missionProgress[missionId].attempts;
+  const bound = api.bindCompanionResidenceMission(save, { ownerCreatedAt: owner, missionId, encounterRun, shipId,
+    insertion: { version: 1, method: "ship", team: "solo" } });
+  assert.equal(bound.accepted, true, bound.message);
+  save = { ...save, companionResidence: bound.state };
+  const result = proof(missionId, "14"), progressed = api.applyMissionResult(save, result);
+  const returned = api.settleCompanionResidenceMission(save, progressed, result, { ownerSaveCreatedAt: owner, missionId, encounterRun });
+  assert.equal(returned.accepted, true, returned.message);
+  save = { ...progressed, companionResidence: returned.state };
+  for (const step of steps) {
+    at({ type: "prepare-contact", id, stepId: step.id, choiceId: step.choices.find(choice => choice.accepted).id }, step.personalRoom);
+  }
+  at({ type: "recruit", id });
+  at({ type: "plan-refit", id, host: { kind: "personal", shipId } });
+  at({ type: "fund-refit", id }, "launch-airlock");
+  at({ type: "complete-refit", id }, "launch-airlock");
+  save.homeworld.locationV77 = seed.homeworld.locationV77;
+  const parsed = api.parseSaveImport(JSON.stringify(save));
+  assert(parsed.save && !parsed.failure, "resident campaign export: " + parsed.failure);
+  save = parsed.save;
+  assert.deepEqual(api.residentKennelAdmissionsV147(save, shipId), [id]);
+  // The original hull needs no sidecar. The carrier fixture writes a canonical
+  // one against the final campaign, after the return adds its trophy.
+  if (shipId === "classic-predator-spaceship") return { save, progression: null };
+  const state = api.createDefaultShipProgression(save);
+  const choice = api.selectShip({ ...state, unlockedShipIds: [...new Set([...state.unlockedShipIds, shipId])] }, shipId);
+  const keys = new Map([[api.SAVE_STORAGE_KEY, JSON.stringify(save)]]);
+  const storage = { getItem: key => keys.get(key) ?? null, setItem: (key, value) => keys.set(key, value) };
+  const written = api.writeShipProgressionWithStatus(choice, save, storage);
+  assert(written.persisted, "carrier sidecar: " + written.failure);
+  const progression = JSON.parse(keys.get(api.SHIP_PROGRESSION_STORAGE_KEY));
+  assert(api.validateCanonicalShipProgression(progression, save), "carrier sidecar must match the final receipt");
+  assert.equal(api.loadShipProgression(save, storage).selectedShipId, shipId);
+  return { save, progression };
+}
+
 
 const harnessPath = "/__hound-proof";
 const harnessId = "virtual:hound-proof";
@@ -211,6 +280,81 @@ try {
   assert.equal(await page.locator('[data-hound-proof-resume="failed"]').count(), 0);
   assert.match(await signature.innerText(), /Charge courte/);
   report.checks.push("Le chien adopté rejoint HuntCanvas. Le bouton de rappel exécute l’ordre, le pistage attend le lien requis et le rappel revient après rechargement du checkpoint.");
+
+  for (const [id, name, shipId, role, order] of [
+    ["silex", "Silex", "classic-predator-spaceship", "guard", "Charge courte"],
+    ["rhazor", "Rhazor", "lost-tribe-spaceship", "driver", "Rabattage serré"],
+  ]) {
+    const { save: initial, progression } = preparedResident(id, shipId);
+    const residentContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
+    const residentPage = await residentContext.newPage();
+    residentPage.setDefaultTimeout(40_000);
+    residentPage.on("pageerror", error => report.errors.push(error.message));
+    const residentKennel = residentPage.locator('[data-hound-kennel-v147="CITY-28"]');
+    const expected = residentKennel.locator('[data-hound-kennel-candidate="' + id + '"]');
+    const disk = () => residentPage.evaluate(key => JSON.parse(localStorage.getItem(key)), campaignKey);
+    const open = async () => {
+      await residentPage.locator("[data-campaign-menu]").waitFor({ timeout: 90_000 });
+      const campaign = residentPage.locator('[data-menu-section="campaign"]');
+      if (await campaign.isVisible()) await campaign.click();
+      await residentPage.locator('[data-menu-action="continue"]').click();
+      const world = residentPage.locator('[data-homeworld-hub][data-homeworld-motion-ready="true"]');
+      await world.waitFor({ timeout: 90_000 });
+      await world.locator("[data-homeworld-viewport]").focus();
+      await residentPage.keyboard.press("KeyE");
+      await residentKennel.waitFor();
+    };
+    try {
+      await residentPage.goto(url, { waitUntil: "networkidle" });
+      await residentPage.addScriptTag({ content: campaignSetup.outputFiles[0].text });
+      await residentPage.evaluate(async ({ key, initial, progression, shipKey }) => {
+        const setup = window.__houndProofCampaign;
+        localStorage.setItem(key, JSON.stringify(initial));
+        if (progression) localStorage.setItem(shipKey, JSON.stringify(progression));
+        const migration = await setup.migrateLegacyCampaignSlot();
+        if (!migration.ok) throw new Error(migration.message);
+        const slot = setup.loadCampaignSlots().slots.find(entry => entry.id === migration.slotId);
+        const checkpoint = await setup.saveCampaignCheckpoint(slot.id, { kind: "manual", index: 1, location: "homeworld", expectedRevision: slot.revision });
+        if (!checkpoint.ok) throw new Error(checkpoint.message);
+      }, { key: campaignKey, initial, progression, shipKey: api.SHIP_PROGRESSION_STORAGE_KEY });
+      await residentPage.reload();
+      await open();
+      await expected.click();
+      await residentKennel.locator('[data-hound-kennel-aptitude="' + role + '"]').waitFor();
+      const residentPortrait = residentKennel.locator("figure img");
+      assert.equal(await residentPortrait.getAttribute("src"), "/game/companions/actors-v1/" + id + ".png");
+      await residentPortrait.evaluate(image => image.decode());
+      assert.equal(await residentKennel.locator("input").count(), 0);
+      await residentPage.screenshot({ path: join(output, "04-portrait-" + id + ".png"), animations: "disabled" });
+      await residentKennel.locator('[data-hound-kennel-action="recruit"]').click();
+      const houndId = "resident-" + id;
+      await residentKennel.locator('[data-hound-id="' + houndId + '"][data-chosen="true"]').waitFor();
+      assert.equal((await disk()).profile.clanMarks, initial.profile.clanMarks);
+      await residentPage.reload();
+      await open();
+      assert.equal(await expected.count(), 0);
+      const saved = await disk();
+      assert.equal(saved.houndsV147.activeHoundId, houndId);
+      assert.equal(saved.houndsV147.hounds.find(hound => hound.id === houndId).name, name);
+      await residentPage.goto(url + harnessPath);
+      await residentPage.getByRole("button", { name: "Commencer la chasse", exact: true }).click();
+      const animal = residentPage.locator("[data-hound-current-order]");
+      await animal.waitFor();
+      assert.match(await animal.locator('[data-hound-field-order="signature"]').innerText(), new RegExp(order));
+      await animal.locator('[data-hound-field-order="recall"]').click();
+      await residentPage.locator('[data-hound-current-order="recall"][data-hound-orders-completed="1"]').waitFor();
+      await residentPage.getByRole("button", { name: "Mettre en pause, consulter la carte et le sac", exact: true }).click();
+      const residentCheckpoint = await residentPage.evaluate(key => JSON.parse(sessionStorage.getItem(key)), statusKey);
+      assert.equal(residentCheckpoint.snapshot.checkpoint.houndFieldV147.houndId, houndId);
+      report.checks.push(name + " : accord et habitat préparés par les règles, inscription sans second débit au vrai chenil, portrait original décodé, chien repris et rappel exécuté dans HuntCanvas.");
+    } catch (error) {
+      report.residentScreen = (await residentPage.locator("body").innerText().catch(() => "")).slice(0, 2400);
+      await residentPage.screenshot({ path: join(output, "failure-" + id + ".png") }).catch(() => {});
+      throw error;
+    } finally {
+      await residentContext.close();
+    }
+  }
   assert.deepEqual(report.errors, []);
   report.passed = true;
 } finally {

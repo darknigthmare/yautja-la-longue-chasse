@@ -5,6 +5,11 @@ import styles from "./dev-travel.module.css";
 
 const LOCAL_PATHS = [
   {
+    id: "dev-isles-world",
+    label: "The Isles · Archipel et Verdant",
+    description: "Ouvre l’archipel, la chasse libre ou la chasse inversée dans le vrai mode des Îles.",
+  },
+  {
     id: "mission-jungle-vey",
     label: "Oseris‑IV · Canopée, dépeçage et trophée",
     description: "Pars en chasse, grimpe par les appuis, utilise l’outil de dépeçage et termine l’extraction avec le trophée.",
@@ -49,22 +54,26 @@ export default function NativePaths({ onSelect }: { onSelect: (id: string) => vo
         description="Dans la campagne O6, vérifie la cohorte, la piste de Saar, puis les choix du mentor et leur reprise depuis un jalon de cette voie.">
         <Link href="/" prefetch={false}>Ouvrir le menu Campagne</Link>
       </NativePath>
-      <NativePath label="The Isles · Île de test et chasse inversée"
-        description="Choisis Modes de jeu, puis The Isles. Essaie la navigation sur l’île, puis la variante sur Verdant.">
-        <Link href="/" prefetch={false}>Ouvrir le menu des modes</Link>
-      </NativePath>
       <NativePath label="Chroniques · Mausolée des Grandes Chasses"
         description="Dans Archives &amp; chroniques, ouvre DLC / Chroniques de chasse pour examiner les trophées et les traces de campagne disponibles.">
         <Link href="/" prefetch={false}>Ouvrir le menu des chroniques</Link>
       </NativePath>
 
       <NativePath label="Campagne · Skimmer des dunes et Porteur de trophées"
-        description="Sur Serekh‑9, extrais les mandibules de la Sandmaw et présente-les au comptoir des Forges. Pour le Porteur, expose un trophée à bord avant de demander le prêt.">
+        description="Extrais les mandibules de la Sandmaw pour le Skimmer. Après avoir exposé un trophée à bord, prends le Porteur en prêt ou agrandis la salle pour obtenir le tien.">
         <Link href="/" prefetch={false}>Reprendre une campagne pour les véhicules</Link>
       </NativePath>
       <NativePath label="Campagne · Équipiers de la triade et Brèche"
         description="Recrute l’équipage du vaisseau de clan, équipe ses quartiers et compose la triade au briefing. Pour Brèche, retrouve son habitat à bord et sélectionne-le au chenil.">
         <Link href="/" prefetch={false}>Reprendre une campagne pour les compagnons</Link>
+      </NativePath>
+      <NativePath label="Campagne · Silex et Rhazor"
+        description="Aux Archives à bord, révèle et accepte leur appel, puis rejoue Cinder‑12 pour Silex ou Nivalis‑K pour Rhazor. Termine leurs préparatifs à bord et installe l’habitat avant l’inscription au chenil. Pour Rhazor, choisis une coque personnelle compatible.">
+        <Link href="/" prefetch={false}>Reprendre les accords de chasse</Link>
+      </NativePath>
+      <NativePath label="Langue yautja · Récits du clan et Chronique"
+        description="Dans une campagne prête, ouvre les récits du Bad Blood et du Berceau à bord du Clan Ship. Depuis le vaisseau personnel, relis ensuite les seuils d’honneur de la Chronique. Les termes portent leur source.">
+        <Link href="/" prefetch={false}>Ouvrir les récits en campagne</Link>
       </NativePath>
       <NativePath label="The Pit · Atelier d’animation"
         description="Contrôle les animations et les poses des Masques brisés dans l’atelier. Le menu du jeu donne accès au scénario jouable selon ta progression.">

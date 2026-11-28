@@ -14,7 +14,7 @@ assert.equal(source.split(assetAnchor).length, 2);
 assert.equal(source.split(lensImport).length, 2);
 const defaults = source.split(assetAnchor)[1].split("\n    };")[0];
 const native = source.replace(lensImport, 'import { drawAcheronRefraction as refract } from "./acheronRefraction";') + [
-  "\nexport { makeGameState, renderGame, updateBoss, VIEW_WIDTH, VIEW_HEIGHT };",
+  "\nexport { makeGameState, renderGame, updateBoss, stepGame, damageEnemy, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint, VIEW_WIDTH, VIEW_HEIGHT };",
   "\nexport function nativeAssets(): AssetBank { return {" + defaults + "\n}; }",
   '\nfunction drawAcheronRefraction(...args: Parameters<typeof refract>): void {',
   '  if (!Reflect.get(globalThis, "hideLensForComparison")) refract(...args);',
@@ -22,7 +22,7 @@ const native = source.replace(lensImport, 'import { drawAcheronRefraction as ref
 ].join("");
 const bundle = await build({
   stdin: { contents: [
-    'export {makeGameState, renderGame, updateBoss, VIEW_WIDTH, VIEW_HEIGHT, nativeAssets} from "./app/game/HuntCanvas";',
+    'export {makeGameState, renderGame, updateBoss, stepGame, damageEnemy, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint, isRestorableHuntArchive, VIEW_WIDTH, VIEW_HEIGHT, nativeAssets} from "./app/game/HuntCanvas";',
     'export {MISSION_BY_ID} from "./app/game/data";',
     'export {GUARDIAN_ADAPTATION} from "./app/game/systems/huntSystems";',
     'export {defaultSave} from "./app/game/save";',
@@ -48,7 +48,7 @@ const browser = await chromium.launch({
 const report = {
   revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   browser: browser.version(), errors: [], passed: false,
-  scope: "Native Guardian decision, HuntCanvas framebuffer and Web Audio. Deliberate nearby battle setup with native weapon-signal inputs and fallback visuals, not a complete hunt.",
+  scope: "Native Guardian decision, simulation, HuntCanvas framebuffer, Web Audio and save decoder from prepared boss encounters. Full earlier mission and extraction are outside this recipe.",
 };
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 780 } });
@@ -172,6 +172,107 @@ try {
   assert.deepEqual(report.checks.counts.map(([, count]) => count), [2, 2, 2, 0]);
   assert.deepEqual(report.errors, []);
   await page.locator("canvas").screenshot({ path: path.join(output, "champ-actif.png") });
+  report.arena = await page.evaluate(() => {
+    const r = window.acheronProof;
+    const save = r.defaultSave("2026-11-28T00:00:00.000Z");
+    const mission = r.MISSION_BY_ID["ruins-ancient-guardian"];
+    const start = () => r.makeGameState(mission, save.loadout, save.inventory, "hunter", save.appearance,
+      true, false, "acheron-arena-proof", save.exploration);
+    let state = start();
+    state.phase = "target";
+    state.boss.active = true;
+    state.boss.scanned = true;
+    state.boss.health = state.boss.maxHealth * 0.27;
+    const bridge = state.world.platforms.find(platform => platform.id === "rn-arena-bridge");
+    const floorY = state.world.floorY;
+    const exit = { ...state.world.extraction };
+    const bridgeFoot = bridge.y - state.player.height;
+    Object.assign(state.player, { x: bridge.x + 70, y: bridgeFoot, previousY: bridgeFoot,
+      grounded: true, velocityX: 0, velocityY: 0 });
+    const input = { keyboardHeld: new Set(), touchHeld: new Set(), gamepadHeld: new Set(),
+      pressed: new Set(), previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: false,
+      gamepadDialogActions: [], pointerScreen: null };
+    const tick = count => {
+      for (let i = 0; i < count; i++) {
+        r.stepGame(state, mission, save.loadout, save.inventory, save.appearance, "hunter", input, 0.02,
+          () => { throw Error("Unexpected mission settlement during the arena test"); });
+      }
+    };
+    const has = id => state.world.platforms.some(platform => platform.id === id);
+    const canvas = document.querySelector("canvas");
+    const context = canvas.getContext("2d");
+    const paint = reduced => {
+      state.cameraX = bridge.x - 250;
+      state.cameraY = 0;
+      r.renderGame(context, state, mission, save.loadout, save.appearance, r.nativeAssets(), 0, 1, reduced);
+      return context.getImageData(240, Math.max(0, bridge.y - 18), Math.min(440, bridge.width + 20), bridge.height + 26).data;
+    };
+    const clock = () => state.bossMechanics.guardianArenaSeconds;
+    tick(1);
+    const beforeThreshold = clock() === undefined && has("rn-arena-bridge");
+    r.damageEnemy(state, mission, state.boss, state.boss.maxHealth * 0.03, "melee");
+    tick(240);
+    const warnAt = clock();
+    const bridgeBeforeFall = has("rn-arena-bridge") && state.player.grounded;
+    const outline = paint(true);
+    state.bossMechanics.guardianArenaSeconds = 3.75;
+    const quiet = paint(true);
+    state.bossMechanics.guardianArenaSeconds = warnAt;
+    let warningPixels = 0;
+    for (let i = 0; i < outline.length; i += 4) {
+      if (outline[i] !== quiet[i] || outline[i + 1] !== quiet[i + 1] || outline[i + 2] !== quiet[i + 2]) warningPixels++;
+    }
+    paint(true);
+    const resumeData = () => {
+      const checkpoint = r.captureCheckpoint(state, "resume");
+      const serialized = r.serializeActiveHuntCheckpoint(checkpoint, state.nextCheckpointIndex);
+      const archive = JSON.parse(JSON.stringify(serialized));
+      if (!r.isRestorableHuntArchive(archive, null)) throw Error("The registered archive decoder rejected the runtime state");
+      const decoded = r.deserializeActiveHuntCheckpoint(archive);
+      state = r.restoreCheckpoint(start(), decoded.checkpoint, "resume");
+      return state.paused;
+    };
+    const finish = () => {
+      input.pressed.add("pause");
+      tick(30);
+      const pauseKeepsClock = warnAt === clock();
+      input.pressed.add("pause");
+      tick(80);
+      const dropped = state.player.y > bridgeFoot + 8;
+      const first = !has("rn-arena-bridge") && has("rn-arena-tier") &&
+        !state.world.climbables.some(climbable => climbable.id === "rn-chain-arena");
+      const savedClock = clock();
+      const resumedPaused = resumeData();
+      const rewindFree = savedClock === clock() && !has("rn-arena-bridge") && has("rn-arena-tier");
+      input.pressed.add("pause");
+      tick(290);
+      const second = !has("rn-arena-bridge") && !has("rn-arena-tier") && has("rn-arena-dais") &&
+        state.world.floorY === floorY && JSON.stringify(state.world.extraction) === JSON.stringify(exit);
+      const checkpoint = r.captureCheckpoint(state, "resume");
+      delete checkpoint.bossMechanics.guardianArenaSeconds;
+      const legacy = r.deserializeActiveHuntCheckpoint(r.serializeActiveHuntCheckpoint(checkpoint, state.nextCheckpointIndex));
+      const legacyWorld = r.restoreCheckpoint(start(), legacy.checkpoint, "resume").world;
+      const legacyKeepsLayout = legacyWorld.platforms.some(platform => platform.id === "rn-arena-bridge") &&
+        legacyWorld.platforms.some(platform => platform.id === "rn-arena-tier");
+      checkpoint.bossMechanics.guardianArenaSeconds = 12.5;
+      const rejectedOutOfRange = r.deserializeActiveHuntCheckpoint(
+        r.serializeActiveHuntCheckpoint(checkpoint, state.nextCheckpointIndex)) === null;
+      paint(true);
+      return { pauseKeepsClock, dropped, first, resumedPaused, rewindFree, second, legacyKeepsLayout, rejectedOutOfRange };
+    };
+    window.finishGuardianArenaProof = finish;
+    return { beforeThreshold, warnAt, bridgeBeforeFall, warningPixels };
+  });
+  assert.equal(report.arena.beforeThreshold, true);
+  assert.equal(report.arena.bridgeBeforeFall, true);
+  assert.ok(report.arena.warnAt > 4 && report.arena.warnAt < 6, JSON.stringify(report.arena));
+  assert.ok(report.arena.warningPixels > 100, JSON.stringify(report.arena));
+  await page.locator("canvas").screenshot({ path: path.join(output, "appui-instabilite.png") });
+  report.arena.resume = await page.evaluate(() => window.finishGuardianArenaProof());
+  for (const [check, result] of Object.entries(report.arena.resume)) {
+    assert.equal(result, true, check + " " + JSON.stringify(report.arena));
+  }
+  await page.locator("canvas").screenshot({ path: path.join(output, "appuis-effaces.png") });
   report.passed = true;
 } catch (error) {
   report.failure = String(error);

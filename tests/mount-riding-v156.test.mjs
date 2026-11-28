@@ -10,6 +10,7 @@ const mt=qa.load('app/game/systems/mobility/mountsV153.ts');
 const m=qa.load('app/game/systems/mobility/ledger.ts');
 const course=qa.load('app/game/systems/mobility/course.ts');
 const saves=qa.load('app/game/save.ts');
+const tournament=qa.load('app/game/systems/mobility/mountTournamentV156.ts');
 const OWNER='2026-11-08T10:00:00.000Z';
 const TRIAL='trial-kha-rha';
 const GOOD={'approach-without-fire':'no-fire','shared-scent':'scent-first','short-circuit':'stop-return'};
@@ -35,11 +36,16 @@ function act(s,cmd,ok=true){
 }
 const mount=s=>s.mountsV153.mounts.find(v=>v.id==='kha_rha');
 /** Rejoue la course par paquets de 60 commandes au travers de la transaction. */
-function rideTo(s,stop,max=6000){
+function rideTo(s,stop,max=6000,allowCharge=true){
  const st={i:0};let c=s.mountRidesV156.active.course;
+ const arena=s.mountRidesV156.active.arena==='war-beasts'?rv.MOUNT_RIDE_TOURNAMENT_V156:undefined;
  while(c.tick<max&&!stop(c)){
   const inputs=[];let p=c;
-  for(let i=0;i<60&&p.tick<max&&!stop(p);i++){const input=mountRideAutopilotV156(p,undefined,st);inputs.push(input);p=rv.stepMountRideV156(p,input,'kha_rha',s.mountRidesV156.active.bond);}
+  for(let i=0;i<60&&p.tick<max&&!stop(p);i++){
+   const input=mountRideAutopilotV156(p,undefined,st);
+   if(allowCharge&&arena&&p.checkpoint===1&&p.y<310&&p.y>139&&Math.abs(p.heading+Math.PI/2)<.3&&!input.brake)input.boost=true;
+   inputs.push(input);p=rv.stepMountRideV156(p,input,'kha_rha',s.mountRidesV156.active.bond,arena);
+  }
   s=act(s,{type:'ride',rideId:s.mountRidesV156.active.id,inputs}).save;c=s.mountRidesV156.active.course;
   assert.deepEqual(c,p,'prédiction = transaction');
  }
@@ -263,4 +269,78 @@ test('adoption, progression réelle du lien, monte et reprise sans modifier le r
  assert.equal(save.mountRidesV156.lastReport.result, 'recovered');
  assert.equal(save.mountRidesV156.lastReport.bondGain, 0);
  assert.equal(mount(save).proof.adoptionMarks, cost);
+});
+
+
+const entry={type:'mount',mountId:'kha_rha',arena:'war-beasts'};
+const elite=s=>({...s,profile:{...s.profile,rankId:'elite',acquiredRankIdV166:'elite'}});
+const wins=c=>rv.mountRidePassedV156(c,'war-beasts');
+
+test('Tournoi des Bêtes : Elite, Kha’Rha inscrit, 80 de lien, repos et propriétaire',()=>{
+ assert.match(act(recruited({bond:80}),entry,false).r.message,/Elite/);
+ assert.match(act(elite(recruited({bond:79})),entry,false).r.message,/80/);
+ act(elite(seed()),entry,false);
+ act(elite(recruited({bond:80,fatigue:80})),entry,false);
+ act(elite(recruited({bond:80,injury:50})),entry,false);
+ act(elite(recruited({bond:80})),{...entry,mountId:'war_kha_rha'},false);
+ act(elite(recruited({bond:80})),{...entry,ownerCreatedAt:'2027-01-01T00:00:00.000Z'},false);
+ assert.equal(act(elite(recruited({bond:80})),entry).save.mountRidesV156.active.arena,'war-beasts');
+});
+
+test('Tournoi des Bêtes : la charge et le retour engagent une victoire unique et durable',()=>{
+ let s=act(elite(recruited({bond:80})),entry).save;
+ const noCharge=rideTo(structuredClone(s),()=>false,1600,false);
+ assert.equal(noCharge.mountRidesV156.active.course.checkpoint,1,'la balise de charge refuse le passage au pas');
+ assert.equal(wins(noCharge.mountRidesV156.active.course),false);
+ const abandoned=act(noCharge,{type:'dismount',rideId:noCharge.mountRidesV156.active.id}).save;
+ assert.equal(abandoned.mountsV153.mounts.length,1);
+ assert.equal(mount(abandoned).bond,80);
+ assert.ok(mount(abandoned).fatigue>0);
+ s=act(s,{type:'ride',rideId:s.mountRidesV156.active.id,inputs:Array.from({length:60},()=>GO)}).save;
+ const restored=saves.parseSaveImport(saves.exportSave(s)).save;
+ assert.deepEqual(restored.mountRidesV156.active,s.mountRidesV156.active);
+ assert.equal(mt.actMountsV153(restored,{type:'open-session',mountId:'kha_rha',ownerCreatedAt:OWNER,expectedRevision:s.mountsV153.revision}).accepted,false);
+ const wrongArena=structuredClone(restored.mountRidesV156);
+ wrongArena.active.arena='yard';
+ assert.equal(rv.inspectMountRidesV156(wrongArena,OWNER,restored.mountsV153).status,'invalid-save');
+ // Le pilote du circuit repart à chaud, avec exactement le même registre et la même course.
+ const complete=rideTo(restored,wins,tournament.MOUNT_TOURNAMENT_MAX_TICKS_V156);
+ const active=complete.mountRidesV156.active;
+ assert.ok(wins(active.course),JSON.stringify(active.course));
+ assert.ok(active.course.impacts<=tournament.MOUNT_TOURNAMENT_MAX_IMPACTS_V156);
+ const result=act(complete,{type:'return',rideId:active.id});
+ const won=result.save,mounts=won.mountsV153.mounts;
+ assert.match(result.r.message,/Victoire/);
+ assert.deepEqual(mounts.map(m=>m.id),['kha_rha','war_kha_rha']);
+ assert.equal(mounts[1].bond,0);
+ assert.equal(mounts[1].proof.kind,'tournament');
+ assert.deepEqual(mounts[1].proof.eventIds,mounts[0].proof.eventIds);
+ assert.equal(mounts[1].proof.rideId,active.id);
+ assert.equal(won.profile.clanMarks,complete.profile.clanMarks);
+ assert.deepEqual(saves.parseSaveImport(saves.exportSave(won)).save.mountsV153,won.mountsV153);
+ act(won,entry,false);
+ act(won,{type:'return',rideId:active.id},false);
+ act(won,{type:'mount',mountId:'war_kha_rha'},false);
+ const tampered=structuredClone(won.mountsV153);
+ tampered.mounts[1].proof.ticks=tournament.MOUNT_TOURNAMENT_MAX_TICKS_V156+1;
+ assert.equal(mt.inspectMountsV153(tampered,OWNER).status,'invalid-save');
+ const ordinary=act(won,{type:'mount',mountId:'kha_rha'}).save;
+ const returned=act(ordinary,{type:'return',rideId:ordinary.mountRidesV156.active.id}).save;
+ assert.deepEqual(saves.parseSaveImport(saves.exportSave(returned)).save.mountsV153.mounts[1],mounts[1]);
+});
+
+test('Tournoi des Bêtes : une course trop longue ou heurtée ne remporte pas la monture',()=>{
+ let s=act(elite(recruited({bond:80})),entry).save;
+ s=rideTo(s,wins,tournament.MOUNT_TOURNAMENT_MAX_TICKS_V156);
+ const good=s.mountRidesV156.active.course;
+ assert.ok(wins(good));
+ assert.equal(wins({...good,impacts:tournament.MOUNT_TOURNAMENT_MAX_IMPACTS_V156+1}),false);
+ while(s.mountRidesV156.active.course.tick<=tournament.MOUNT_TOURNAMENT_MAX_TICKS_V156){
+  s=act(s,{type:'ride',rideId:s.mountRidesV156.active.id,inputs:Array.from({length:60},()=>IDLE)}).save;
+ }
+ const failed=act(s,{type:'return',rideId:s.mountRidesV156.active.id}).save;
+ assert.equal(failed.mountRidesV156.lastReport.result,'returned');
+ assert.equal(failed.mountRidesV156.lastReport.arena,'war-beasts');
+ assert.equal(failed.mountsV153.mounts.length,1);
+ assert.equal(mount(failed).bond,80);
 });

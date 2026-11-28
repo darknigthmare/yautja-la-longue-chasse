@@ -45,6 +45,7 @@ export type DevDestination = DevDestinationDetails & (
   | { readonly kind: 'exercise'; readonly exercise: DevExercise }
   | { readonly kind: 'ship' }
   | { readonly kind: 'warp' }
+  | { readonly kind: 'isles' }
   | { readonly kind: 'cradle'; readonly checkpointId: CradleCheckpointId }
   | { readonly kind: 'clan'; readonly roomId: ClanShipRoomId; readonly status: 'free-flight' | 'aboard' }
   | { readonly kind: 'homeworld'; readonly levelId: HomeworldLevelV77; readonly point: { readonly x: number; readonly y: number } }

@@ -630,6 +630,8 @@ export interface ExpansionBossState extends BossCommonState {
   >;
   /** Additive checkpoint field: absent in saves made before the adaptive field. */
   guardianAdaptation?: GuardianAdaptationState;
+  /** Simulation time in the disintegrating arena. Legacy checkpoints omit it. */
+  guardianArenaSeconds?: number;
 }
 
 type ExpansionMissionId = ExpansionBossState["missionId"];

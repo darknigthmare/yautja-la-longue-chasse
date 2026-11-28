@@ -164,7 +164,8 @@ test('SSR retains a paused story controller hidden and inert without an enabled 
 test('four recruitment rewrites preserve every non-prose value, branch, location, and numeric threshold', () => {
   const frozen=JSON.parse(fs.readFileSync('tests/fixtures/companion-recruitment-mechanics-19317af4.json','utf8'));
   const omit=(o,keys)=>Object.fromEntries(Object.entries(o).filter(([k])=>!keys.includes(k)));
-  const mechanics=residence.COMPANION_RECRUITMENT.map(d=>({...omit(d,['briefing','consent','steps']),steps:d.steps.map(s=>({...omit(s,['description','choices']),choices:s.choices.map(c=>omit(c,['response']))}))}));
+  const frozenIds = new Set(frozen.map(definition => definition.id));
+  const mechanics=residence.COMPANION_RECRUITMENT.filter(definition => frozenIds.has(definition.id)).map(d=>({...omit(d,['briefing','consent','steps']),steps:d.steps.map(s=>({...omit(s,['description','choices']),choices:s.choices.map(c=>omit(c,['response']))}))}));
   assert.deepEqual(mechanics,frozen);
   assert.equal(residence.COMPANION_RESIDENCE_VERSION,1);
 });

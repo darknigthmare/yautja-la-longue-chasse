@@ -17,6 +17,9 @@ const COMPLETED = '2026-11-28T10:30:00.000Z';
 const SAND_START = { type: 'start', modelId: catalogue.SAND_SKIMMER_MODEL, loaned: false, route: 'dunes-crossing' };
 const CARRIER_START = { type: 'start', modelId: catalogue.TROPHY_CARRIER_MODEL, loaned: true, route: 'trophy-convoy' };
 const CLAIM = { type: 'claim-sand-skimmer', trophyId: TROPHY_ID };
+const REFIT = { type: 'refit-trophy-hall', trophyId: TROPHY_ID, expectedCost: ledger.TROPHY_HALL_REFIT_MARKS };
+const HALL = { atPersonalTrophyHall: true };
+const PERSONAL_CARRIER = { ...CARRIER_START, loaned: false };
 
 function base() {
   const save = saves.defaultSave(OWNER);
@@ -65,15 +68,16 @@ function displayed() {
   return result;
 }
 
-function order(save, command, allowed = true) {
+function order(save, command, allowed = true, station) {
   const before = JSON.stringify(save);
   const result = ledger.actMobility(save, {
     ...command, ownerCreatedAt: save.createdAt, expectedRevision: command.expectedRevision ?? save.mobilityV1.revision,
-  });
+  }, station);
   assert.equal(result.accepted, allowed, result.message);
   assert.equal(JSON.stringify(save), before);
-  assert.equal(result.clanMarks, save.profile.clanMarks);
-  return allowed ? { ...save, mobilityV1: result.state } : save;
+  const due = allowed && command.type === REFIT.type ? ledger.TROPHY_HALL_REFIT_MARKS : 0;
+  assert.equal(result.clanMarks, save.profile.clanMarks - due);
+  return allowed ? { ...save, mobilityV1: result.state, profile: { ...save.profile, clanMarks: result.clanMarks } } : save;
 }
 
 test('the personal skimmer needs the actual settled Apex claim and stays off the sales list', () => {
@@ -114,12 +118,60 @@ test('the carrier borrows a real displayed trophy route without granting owned p
   assert.equal(recovered.trophyUsagesV147, display.trophyUsagesV147);
 });
 
+test('the physical trophy hall refit pays once, grants a personal chassis and keeps the clan loan separate', () => {
+  const save = displayed();
+  assert.equal(ledger.mobilityTrophyHallSlots(save.mobilityV1), 4);
+  assert.equal(ledger.mobilityTrophyHallOffer(save).trophyId, TROPHY_ID);
+  order(save, REFIT, false);
+  order(hunted(), REFIT, false, HALL);
+  order(save, { ...REFIT, trophyId: 'unrelated' }, false, HALL);
+  order(save, { ...REFIT, expectedCost: 0 }, false, HALL);
+  order(save, { ...REFIT, expectedRevision: 19 }, false, HALL);
+  order({ ...save, profile: { ...save.profile, clanMarks: 119 } }, REFIT, false, HALL);
+  const upgraded = order(save, REFIT, true, HALL);
+  assert.equal(ledger.mobilityTrophyHallSlots(upgraded.mobilityV1), 6);
+  assert.deepEqual(upgraded.mobilityV1.trophyHallRefit, { trophyId: TROPHY_ID, marks: 120 });
+  assert.equal(upgraded.mobilityV1.spentMarks, 120);
+  assert.equal(upgraded.mobilityV1.owned.find(item => item.id === CARRIER_START.modelId).acquiredBy, 'quest');
+  assert.deepEqual(upgraded.trophyUsagesV147, save.trophyUsagesV147);
+  order(upgraded, REFIT, false, HALL);
+  order(upgraded, { ...PERSONAL_CARRIER, route: undefined }, false);
+  const loan = order(upgraded, CARRIER_START);
+  const recovered = order(loan, { type: 'recover', runId: loan.mobilityV1.active.id });
+  assert.deepEqual(recovered.mobilityV1.owned, upgraded.mobilityV1.owned);
+  assert.equal(recovered.mobilityV1.recoveryDebt, 0);
+  const stored = { ...recovered, trophyUsagesV147: { ...recovered.trophyUsagesV147, assignments: {} } };
+  const personal = order(stored, PERSONAL_CARRIER);
+  assert.equal(personal.mobilityV1.active.loaned, false);
+  const restored = saves.parseSaveImport(JSON.stringify(personal));
+  assert.equal(restored.failure, null);
+  assert.deepEqual(restored.save.mobilityV1, personal.mobilityV1);
+  const towed = order(personal, { type: 'recover', runId: personal.mobilityV1.active.id });
+  assert.equal(towed.mobilityV1.recoveryDebt, 20);
+  assert.equal(ledger.inspectMobilityLedger({ ...personal.mobilityV1, trophyHallRefit: undefined }, OWNER).status, 'invalid-save');
+  assert.equal(ledger.inspectMobilityLedger({ ...upgraded.mobilityV1, spentMarks: 0 }, OWNER).status, 'invalid-save');
+});
+
+test('a legacy personal chassis survives the refit without a duplicate or repaired wear', () => {
+  const save = displayed();
+  const chassis = { id: CARRIER_START.modelId, acquiredBy: 'quest', condition: 43, energy: 21,
+    bond: 0, upgrades: { drive: 1, armor: 1, cargo: 0, cooling: 0 }, distance: 149 };
+  save.mobilityV1.owned = [chassis];
+  order(save, PERSONAL_CARRIER, false);
+  const upgraded = order(save, REFIT, true, HALL);
+  assert.deepEqual(upgraded.mobilityV1.owned, [chassis]);
+  const active = order(upgraded, PERSONAL_CARRIER);
+  assert.equal(active.mobilityV1.active.course.condition, chassis.condition);
+  assert.equal(active.mobilityV1.active.course.energy, chassis.energy);
+});
+
 for (const scenario of [
   { start: SAND_START, initial: () => order(hunted(), CLAIM), mass: 25 },
   { start: CARRIER_START, initial: displayed, mass: 75 },
+  { start: PERSONAL_CARRIER, initial: () => order(displayed(), REFIT, true, HALL), mass: 75 },
 ]) {
   const { start, initial, mass } = scenario;
-  test(`${start.route} visits the three beacons, restores the loaded vehicle and finishes at the depot`, () => {
+  test(`${start.route} ${start.loaned ? 'loan' : 'personal'} visits three beacons, restores its cargo and finishes at the depot`, () => {
     let save = order(initial(), start);
     const runId = save.mobilityV1.active.id;
     let controller = new MobilityDriveController(save.mobilityV1);

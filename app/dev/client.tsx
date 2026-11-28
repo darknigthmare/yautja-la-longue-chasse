@@ -8,6 +8,7 @@ import styles from "./dev-travel.module.css";
 import NativePaths from "./native-paths";
 
 const DevTravelSession = lazy(() => import("./session"));
+const IslesDevSession = lazy(() => import("./isles-session"));
 
 const CATEGORIES = [
   { id: "all", label: "Tous les lieux" },
@@ -150,7 +151,8 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
       <div className={styles.scene}>
         <SceneBoundary key={`${destination.id}:${epoch}`} onExit={back}>
           <Suspense fallback={<section className={styles.loading} role="status"><span className={styles.loadingMark} aria-hidden="true">Ⅲ</span><h2>Ouverture du lieu…</h2><p>{destination.label}</p></section>}>
-            <DevTravelSession destination={destination} onTravel={launch} onExit={back} />
+            {destination.kind === "isles" ? <IslesDevSession onExit={back} /> :
+              <DevTravelSession destination={destination} onTravel={launch} onExit={back} />}
           </Suspense>
         </SceneBoundary>
       </div>

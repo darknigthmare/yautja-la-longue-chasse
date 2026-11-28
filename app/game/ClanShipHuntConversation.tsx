@@ -5,7 +5,14 @@ import type { SaveGame } from './types';
 import type { ClanShipNpcId } from './systems/clanShipOperations';
 import type { ClanShipRoomId } from './systems/clanShipDocking';
 import { clanShipHuntDialogue, type ClanHuntReportId } from './systems/clanShipHuntDialogue';
+import type { YautjaLexemeV67 } from './systems/yautjaTranslationV67';
+import YautjaTranslationV67, { YautjaTermV67 } from './YautjaTranslationV67';
 import styles from './ClanShipOperationsPanel.module.css';
+
+const REPORT_TERMS: Partial<Record<ClanHuntReportId, YautjaLexemeV67>> = {
+  'field-bad-blood': 'ic-jit',
+  'buried-cradle': 'kainde-amedha',
+};
 
 /** Local disclosure UI, never an operation or a second persistence system. */
 export default function ClanShipHuntConversation({ save, npcId, roomId, suspended }: {
@@ -16,6 +23,7 @@ export default function ClanShipHuntConversation({ save, npcId, roomId, suspende
   const regionId = useId();
   const view = clanShipHuntDialogue(save, npcId, roomId, selected, true);
   if (!view) return null;
+  const reportTerm = view.selected && REPORT_TERMS[view.selected.id];
   return <div data-clan-hunt-conversation={npcId} hidden={suspended} inert={suspended}
     aria-live={suspended ? 'off' : undefined}>
     <div className={styles.conversationTopics}>
@@ -35,8 +43,11 @@ export default function ClanShipHuntConversation({ save, npcId, roomId, suspende
         </div>
         <div aria-live={suspended ? 'off' : 'polite'} aria-atomic="true">
           {view.selected ? <>
-            <blockquote data-clan-hunt-line={view.selected.id}>{view.selected.line}</blockquote>
+            <blockquote data-clan-hunt-line={view.selected.id}>
+              <YautjaTranslationV67 text={view.selected.line} paused={suspended} />
+            </blockquote>
             <p className={styles.detail}>{view.selected.detail}</p>
+            {reportTerm && <p className={styles.detail} data-clan-hunt-term>Lexique yautja · <YautjaTermV67 term={reportTerm} /></p>}
           </> : <p className={styles.detail}>{view.message}</p>}
         </div>
       </>}

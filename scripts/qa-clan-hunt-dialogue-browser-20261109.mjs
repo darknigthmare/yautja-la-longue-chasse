@@ -17,6 +17,7 @@ const sha256 = value => createHash('sha256').update(value).digest('hex');
 const model = qa.load('app/game/systems/clanShipHuntDialogue.ts');
 const sourceFiles = ['app/game/ClanShipHuntConversation.tsx', 'app/game/ClanShipCrewDialogue.tsx',
   'app/game/ClanShipOperationsPanel.tsx', 'app/game/ClanShipOperationsPanel.module.css',
+  'app/game/YautjaTranslationV67.tsx', 'app/game/YautjaTranslationV67.module.css', 'app/game/systems/yautjaTranslationV67.ts',
   'app/game/systems/clanShipHuntDialogue.ts', 'app/game/systems/clanShipDialogue.ts',
   'app/game/systems/clanShipOperations.ts', 'app/game/systems/companionResidence.ts',
   'app/game/systems/clanShipDocking.ts', 'app/game/systems/buriedCradleCampaign.ts', 'app/game/systems/buriedCradleReturn.ts',
@@ -53,7 +54,7 @@ const { chromium } = await import('playwright-core');
 const { createServer } = await import('vite');
 const report = { startedAt: new Date().toISOString(),
   checkoutCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
-  scope: 'Actual GameClient walking, optional archived hunt conversations, private disclosure and localStorage reload. Synthetic prerequisite hunts are NOT browser-played.',
+  scope: 'Actual GameClient walking, sourced vocabulary in archived hunt conversations, private disclosure and localStorage reload. Prerequisite hunts use production reducer fixtures.',
   fixtures: disclosures, sourceSha256: Object.fromEntries(await Promise.all(sourceFiles.map(async file => [file, sha256(await fs.readFile(path.join(root, file)))]))),
   browserExecuted: false, passed: false, checks: [], screenshots: [], errors: [], missingAssets: [], contexts: [], framingAdjustments: [] };
 let browser, server;
@@ -129,9 +130,18 @@ try {
       for (const option of expected.options) {
         await activate(view.locator(`[data-clan-hunt-report="${option.id}"]`));
         const line = view.locator(`[data-clan-hunt-line="${option.id}"]`); await line.waitFor();
-        assert.equal(await line.textContent(), option.line);
+        assert.equal(await line.locator('[lang="fr"]').textContent(), option.line);
+        const notes = view.locator('[data-clan-hunt-term] [data-yautja-term]');
+        const term = { 'field-bad-blood': ["ic-jit", "Ic'jit"], 'buried-cradle': ['kainde-amedha', 'Kainde Amedha'] }[option.id];
+        assert.equal(await notes.count(), term ? 1 : 0);
+        if (term) {
+          assert.equal(await notes.textContent(), term[1]);
+          assert.equal(await notes.getAttribute('data-yautja-term'), term[0]);
+          assert.equal(await notes.getAttribute('data-yautja-evidence'), 'classic-reference');
+        }
         assert.deepEqual(protectedState(await read()), before);
-        check('Selected native line matches its archived proof without changing progression', { npc: npc.id, reportId: option.id, source: option.source });
+        check('Selected native French line and lexical note match their archived proof without changing progression',
+          { npc: npc.id, reportId: option.id, source: option.source, term: term?.[0] ?? null });
       }
       if (id === 'private-crown') {
         assert.equal(await view.locator('[data-clan-hunt-report="buried-cradle"]').count(), 0);
@@ -183,7 +193,8 @@ try {
     assert.deepEqual(protectedState(await read()), saved);
     assert.equal(await view.locator('[data-clan-hunt-report="buried-cradle"]').count(), id === 'private-crown' ? 0 : 1);
     await activate(view.locator('[data-clan-hunt-report="field-jungle-survey"]'));
-    assert.equal(await view.locator('[data-clan-hunt-line="field-jungle-survey"]').textContent(), model.CLAN_FIELD_STORIES['field-jungle-survey']['iron-claw']);
+    assert.equal(await view.locator('[data-clan-hunt-line="field-jungle-survey"] [lang="fr"]').textContent(), model.CLAN_FIELD_STORIES['field-jungle-survey']['iron-claw']);
+    assert.equal(await view.locator('[data-clan-hunt-term]').count(), 0);
     assert.deepEqual(protectedState(await read()), saved);
     check('Reload preserves source reports, privacy and all progression values');
     report.contexts.push({ name, completed: true, checks: report.checks.filter(entry => entry.context === name).length });
