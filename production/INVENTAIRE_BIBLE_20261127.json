@@ -1,9 +1,9 @@
 {
   "date": "2026-11-27",
   "depot": "darknigthmare/yautja-la-longue-chasse",
-  "refMain": "740062e07c399c64f9c6114cfe1a04ee9df8504b",
-  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/740062e07c399c64f9c6114cfe1a04ee9df8504b/docs/campagne/BIBLE_DE_CAMPAGNE.md",
-  "methode": "Comparaison des chantiers avec main 8112718. Les critères et limites restent liés aux recettes citées.",
+  "refMain": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
+  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+  "methode": "Comparaison de main 4aa6ef9 avec le lot XI. Les états suivent les recettes et conservent le périmètre des critères encore ouverts.",
   "statuts": {
     "RACCORDE": "Boucle de la fiche jouée et persistée, ou chapitre que la Bible accepte expressément comme équivalent. Les écarts signalés restent ouverts.",
     "PARTIEL_MISSION": "Une partie propre à la fiche a un déclenchement ou une preuve jouable. Des étapes spécifiées restent ouvertes.",
@@ -27,7 +27,7 @@
         "etat": "Ouverture jouable",
         "lien": "Outil, proie échappée, mise à l’abri et filet"
       },
-      "fiche": 1954,
+      "fiche": 1958,
       "etatSurMain": "RACCORDE",
       "observation": "Dans la nouvelle partie, le loquet cède et la proie d’exercice atteint la cour. Le joueur récupère l’outil, protège Tov, reprend après rechargement, place l’appât, repousse la proie trois fois avec Saar et termine au filet avant le duel. Chrome et 50 simulations valident le parcours du candidat.",
       "preuves": [
@@ -53,7 +53,7 @@
         "etat": "Cour de la nurserie raccordée",
         "lien": "Duel, outil, barrière et choix de cohorte"
       },
-      "fiche": 1964,
+      "fiche": 1968,
       "etatSurMain": "RACCORDE",
       "observation": "Sur 65361bb · La boucle d’après-duel concernant barrière, filet et trois camarades reste à produire.\nRecette · Le Canvas natif de la cour valide le déplacement, la barrière et les gestes de Harek, Yena, Tov et Saar. La progression reprend au deuxième geste après rechargement. L’aide à Yena, le retour de l’outil et la sortie sont confirmés.\nCorrectif de composition · Le lint et 47 tests passent. Après une première exécution interrompue par le délai du harnais, la relance confirme Chrome et le contrôle TypeScript ciblé.",
       "preuves": [
@@ -84,7 +84,7 @@
         "etat": "Parvis, rencontres et foyer jouables",
         "lien": "Détour du chariot, rendez-vous selon le choix et visite de la table du foyer"
       },
-      "fiche": 1974,
+      "fiche": 1978,
       "etatSurMain": "RACCORDE",
       "observation": "Saar accompagne deux haltes physiques dans la rue des ateliers et sur la place du Marché. Les signes et Yena au croisement ramènent le joueur à pied. Les deux choix, les repères, les haltes et la pièce de forge sont conservés.",
       "preuves": [
@@ -131,7 +131,7 @@
         "etat": "Exercices en salle raccordés",
         "lien": "Anneau, poutre et cible dans l’ordre choisi"
       },
-      "fiche": 1984,
+      "fiche": 1988,
       "etatSurMain": "RACCORDE",
       "observation": "L’épreuve de la Salle des maîtres fait saisir l’anneau, franchir la poutre et atteindre la cible ouverte. Le choix de l’ordre donne un compagnon et les échecs n’effacent pas les ateliers confirmés.",
       "preuves": [
@@ -158,7 +158,7 @@
         "etat": "Piste et rapport raccordés",
         "lien": "Indices, perchoir et retour par une autre voie"
       },
-      "fiche": 1994,
+      "fiche": 1998,
       "etatSurMain": "RACCORDE",
       "observation": "La piste propre à la fiche s’ouvre après la Salle des maîtres. Le joueur vérifie trois indices, revient d’une fausse piste, observe depuis le point haut et accomplit le retour. Chrome suit la carte et son rechargement. Le moteur vérifie aussi l’autre remise.",
       "preuves": [
@@ -186,7 +186,7 @@
         "etat": "Passation, démonstrations et premier atelier",
         "lien": "L’appui, les trois camarades, le coffre et le râtelier transmettent le choix au dojo"
       },
-      "fiche": 2004,
+      "fiche": 2008,
       "etatSurMain": "RACCORDE",
       "observation": "Un brasero sonore et une composition originale de 1 min 45 accompagnent la passation visible. La musique et l’ambiance respectent la suspension et la sortie. Les trois réponses jouées lors du dépôt des outils sont conservées.",
       "preuves": [
@@ -241,7 +241,7 @@
         "etat": "Atelier Unblooded jouable",
         "lien": "Calibrer et remettre le profil de masque"
       },
-      "fiche": 2020,
+      "fiche": 2024,
       "etatSurMain": "RACCORDE",
       "observation": "L’élève règle le masque, calibre les cibles, lit quatre surfaces et distingue une signature d’une identité avant de déposer son rapport. Le parcours a été joué jusqu’à la remise dans le banc Chrome. La simulation et le contrôle de types du candidat d’atelier passent.",
       "preuves": [
@@ -269,7 +269,7 @@
         "etat": "Atelier Unblooded jouable",
         "lien": "Comparer la portée et remettre le rapport de lames"
       },
-      "fiche": 2030,
+      "fiche": 2034,
       "etatSurMain": "RACCORDE",
       "observation": "Dans l’aire, le joueur déploie les lames, règle sa portée, répond au bras mécanique en reculant ou en esquivant, puis range les lames avant le passage étroit et remet le rapport. Le parcours et sa reprise sont contrôlés en simulation.",
       "preuves": [
@@ -295,7 +295,7 @@
         "etat": "Atelier Unblooded jouable",
         "lien": "Lire les traces et franchir la salle de camouflage"
       },
-      "fiche": 2040,
+      "fiche": 2044,
       "etatSurMain": "RACCORDE",
       "observation": "Dans le banc Chrome, l’eau révèle le joueur, la reprise se fait au couvert, l’élève consulte sa trace à l’écran puis attend le signal et franchit la zone discrètement. Le rapport survit au rechargement. Le détour vertical et les six ateliers sont couverts par la simulation.",
       "preuves": [
@@ -323,7 +323,7 @@
         "etat": "Atelier Unblooded jouable",
         "lien": "Lancer, retrouver et restituer le combistick d’exercice"
       },
-      "fiche": 2050,
+      "fiche": 2054,
       "etatSurMain": "RACCORDE",
       "observation": "Le joueur ajuste la portée du combistick, le lance sur la cible mobile, franchit la traverse et récupère l’original au sol avant de rendre compte. Les chemins de réussite et de reprise sont joués en simulation.",
       "preuves": [
@@ -349,7 +349,7 @@
         "etat": "Atelier Unblooded jouable",
         "lien": "Tirer au speargun et rendre le rapport"
       },
-      "fiche": 2060,
+      "fiche": 2064,
       "etatSurMain": "RACCORDE",
       "observation": "Le harpon rencontre la couverture, la récupération est physique et le niveau de la dernière cible varie. Le joueur ajuste sa ligne avant de récupérer l’équipement et déposer le rapport. Le parcours est contrôlé en simulation.",
       "preuves": [
@@ -375,7 +375,7 @@
         "etat": "Atelier Unblooded jouable",
         "lien": "Poser et récupérer une mine d’exercice"
       },
-      "fiche": 2070,
+      "fiche": 2074,
       "etatSurMain": "RACCORDE",
       "observation": "L’élève place la mine d’exercice, préserve le corridor de l’allié, fait passer la cible et récupère le dispositif. Le contrôle de la tentative et de la remise est joué en simulation.",
       "preuves": [
@@ -401,7 +401,7 @@
         "etat": "Atelier de soin raccordé",
         "lien": "Kit, écran, alerte, dépense et repos"
       },
-      "fiche": 2080,
+      "fiche": 2084,
       "etatSurMain": "RACCORDE",
       "observation": "Sur 65361bb · La cohorte V68 récupère et emploie un medicomp. L’exercice propre avec écran de protection, interruption et reprise reste ouvert.\nRecette · Les deux ordres de soin maintiennent la dose unique et la reprise après interruption. Chrome a rejoué la voie réactive dans les baraquements, de l’atelier et de l’écran à l’alerte, au rechargement, au soin puis au repos.",
       "preuves": [
@@ -429,7 +429,7 @@
         "etat": "Circuit supervisé raccordé",
         "lien": "Désert, jungle et bordure avec retour au Maître"
       },
-      "fiche": 2090,
+      "fiche": 2094,
       "etatSurMain": "RACCORDE",
       "observation": "Après les six rapports d’atelier et le soin M013, le Maître confie une bourse. Le jeune traverse Désert de Verre, Jungle des Piliers et Bordure. Chaque zone possède deux routes, un appui, une observation et un repli. La boucle finit par la remise des trois rapports et de la bourse au Maître.",
       "preuves": [
@@ -456,7 +456,7 @@
         "etat": "Partiel",
         "lien": "V68 accorde Young Blood"
       },
-      "fiche": 2100,
+      "fiche": 2104,
       "etatSurMain": "RACCORDE",
       "observation": "La reconnaissance V68 produit réellement le rite Young Blood aux côtés de la cohorte. La Bible l’accepte pour M015 dans sa fusion. Position de la cérémonie L-03 encore à harmoniser.",
       "preuves": [
@@ -474,7 +474,7 @@
         "etat": "Rencontres et postes jouables dans V90",
         "lien": "Observer Saar au verrou et Vek aux traces avant la répartition"
       },
-      "fiche": 2114,
+      "fiche": 2118,
       "etatSurMain": "RACCORDE",
       "observation": "Le guide relie la forge et les terrasses à pied. Le joueur rencontre Saar et Vek, quitte la forge par le seuil, reprend sa position après rechargement puis rejoint les terrasses et la préparation de la triade. Dans l’ordre historique, les rencontres de Yena et Tov ouvrent leur vrai recrutement et leur présence en galerie. Le refus, le changement de rôle et la reprise ont été joués dans Chromium.",
       "preuves": [
@@ -519,16 +519,16 @@
         "etat": "Nef des Anneaux et Belvédère jouables",
         "lien": "Glyphe annonciateur, passerelles et route basse du Belvédère"
       },
-      "fiche": 2125,
+      "fiche": 2129,
       "etatSurMain": "PARTIEL_MISSION",
-      "observation": "Le portage de Saar et la relève par Vek restent raccordés. Une recette Chromium tactile 393 × 852 joue l’entrée du Temple, les trois émetteurs, la reprise et le franchissement du seuil par la même triade.",
+      "observation": "Le rapport du vétéran restitue les secteurs joués, la loge isolée, le portage de Saar au refuge, la purge et le seuil. La triade a franchi le seuil sur Chromium tactile émulé. Le téléphone physique et les chasses qualifiantes du rite restent ouverts.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/campaignSoloV70.ts#L22-L57",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L1998-L2005",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L2989-L2994"
       ],
-      "etatDeLivraison": "Sous-parcours vérifié dans la recette de #213",
-      "reste": "La recette sur un appareil tactile physique et les chasses qualifiantes du rite restent ouvertes.",
+      "etatDeLivraison": "Rapport du Temple et parcours tactile émulé vérifiés",
+      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider.",
       "preuvesLivraison": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/bd2b27729c030b2403faa3b3079d08bc97e221f2",
         "actions/runs/45999084802",
@@ -581,7 +581,9 @@
         "actions/runs/46127377452",
         "pull/211",
         "actions/runs/46140777745",
-        "pull/213"
+        "pull/213",
+        "actions/runs/46156742464",
+        "pull/216"
       ],
       "raccordProjete": "PARTIEL_MISSION"
     },
@@ -595,7 +597,7 @@
         "etat": "Texte seul",
         "lien": "V90 = entraînement, pas le rite"
       },
-      "fiche": 2136,
+      "fiche": 2140,
       "etatSurMain": "RACCORDE",
       "observation": "Combat natif triade après V90 avec Saar et Vek, équipement, vraies ouvertures et preuves rejouables. L-02 révisée impose le Homeworld. Le Temple Blooded L-04 demeure un chantier séparé.",
       "preuves": [
@@ -616,7 +618,7 @@
         "etat": "Texte seul",
         "lien": "—"
       },
-      "fiche": 2146,
+      "fiche": 2150,
       "etatSurMain": "RACCORDE",
       "observation": "La triade vainc le Quatza‑Rij, ramène le blessé et présente la peau puis le crâne au gardien des rites. Les deux objets portent le même identifiant de chasse et restent liés à la triade après reprise et export.",
       "preuves": [
@@ -641,7 +643,7 @@
         "etat": "Rite et rang raccordés",
         "lien": "Pyramide, purge, marque sur le masque et le front"
       },
-      "fiche": 2156,
+      "fiche": 2160,
       "etatSurMain": "RACCORDE",
       "observation": "Le même trio a présenté le Quatza‑Rij, joué le rite Blooded puis ouvert le chantier naval. Après restitution des outils, la célébration de cohorte et la visite calme sont jouables et se reprennent avant le salut au témoin.",
       "preuves": [
@@ -675,7 +677,7 @@
         "etat": "Partiel",
         "lien": "V87 → V89 vaisseau"
       },
-      "fiche": 2170,
+      "fiche": 2174,
       "etatSurMain": "RACCORDE",
       "observation": "Reçu nominatif produit après inspection, panne, remise en état, droits et entrée physique attestée. V161 et les routes consomment ce reçu.",
       "preuves": [
@@ -695,7 +697,7 @@
         "etat": "Partiel",
         "lien": "V88 préparation"
       },
-      "fiche": 2181,
+      "fiche": 2185,
       "etatSurMain": "RACCORDE",
       "observation": "Prévol physique V88, huit postes utiles, observations liées à la salle et à la coque, persistance. Le choix narratif court/escale reste à vérifier séparément.",
       "preuves": [
@@ -714,7 +716,7 @@
         "etat": "Quai interstellaire raccordé",
         "lien": "Coque V161, sas, trois balises, amarrage et quai"
       },
-      "fiche": 2192,
+      "fiche": 2196,
       "etatSurMain": "RACCORDE",
       "observation": "V173 relie les droits de coque V161, les huit contrôles du prévol V88, les balises, l’amarrage et le quai avant réembarquement. La recette Chrome vérifie la conservation du reçu. La reconnaissance Blooded de la campagne jeunesse est depuis jouable en M020.",
       "preuves": [
@@ -746,7 +748,7 @@
         "etat": "Jouable",
         "lien": "réalisée par les 8 chasses"
       },
-      "fiche": 2202,
+      "fiche": 2206,
       "etatSurMain": "RACCORDE",
       "observation": "Première des huit chasses, chaîne d’objectifs et extraction commune. Les variantes art, acoustique, boss et objectifs spécifiques sont suivies séparément.",
       "preuves": [
@@ -765,7 +767,7 @@
         "etat": "Jouable",
         "lien": "`jungle-vey`"
       },
-      "fiche": 2210,
+      "fiche": 2214,
       "etatSurMain": "RACCORDE",
       "observation": "Chasse native jungle-vey. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment.",
       "preuves": [
@@ -783,7 +785,7 @@
         "etat": "Jouable",
         "lien": "`ice-cryostalker`"
       },
-      "fiche": 2240,
+      "fiche": 2244,
       "etatSurMain": "RACCORDE",
       "observation": "Chasse native ice-cryostalker. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment.",
       "preuves": [
@@ -801,7 +803,7 @@
         "etat": "Jouable",
         "lien": "`volcano-bad-blood`"
       },
-      "fiche": 2269,
+      "fiche": 2273,
       "etatSurMain": "RACCORDE",
       "observation": "Chasse native volcano-bad-blood. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment.",
       "preuves": [
@@ -819,7 +821,7 @@
         "etat": "Jouable",
         "lien": "`swamp-hydra`"
       },
-      "fiche": 2300,
+      "fiche": 2304,
       "etatSurMain": "RACCORDE",
       "observation": "Chasse native swamp-hydra. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment.",
       "preuves": [
@@ -837,7 +839,7 @@
         "etat": "Jouable",
         "lien": "`desert-sandmaw`"
       },
-      "fiche": 2324,
+      "fiche": 2328,
       "etatSurMain": "RACCORDE",
       "observation": "Chasse native desert-sandmaw. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment.",
       "preuves": [
@@ -855,7 +857,7 @@
         "etat": "Jouable",
         "lien": "`ocean-leviathan`"
       },
-      "fiche": 2348,
+      "fiche": 2352,
       "etatSurMain": "RACCORDE",
       "observation": "Chasse native ocean-leviathan. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment.",
       "preuves": [
@@ -873,7 +875,7 @@
         "etat": "Jouable",
         "lien": "`fungal-hivemind`"
       },
-      "fiche": 2372,
+      "fiche": 2376,
       "etatSurMain": "RACCORDE",
       "observation": "Chasse native fungal-hivemind. Les besoins de variantes d’objectifs, de boss et les médias s’évaluent indépendamment.",
       "preuves": [
@@ -891,7 +893,7 @@
         "etat": "Jouable",
         "lien": "`ruins-ancient-guardian`"
       },
-      "fiche": 2395,
+      "fiche": 2399,
       "etatSurMain": "RACCORDE",
       "observation": "La chasse ruins-ancient-guardian garde ses objectifs et ses assets. Le Gardien perçoit désormais une vibration sur un support partagé et une émission énergétique dégagée. Le biomask affiche le signal.",
       "preuves": [
@@ -918,7 +920,7 @@
         "etat": "Texte seul",
         "lien": "—"
       },
-      "fiche": 2422,
+      "fiche": 2426,
       "etatSurMain": "RACCORDE",
       "observation": "Approche Xeno Prime réelle, repères de trajet, test et preuve des préparatifs. Le choix supplémentaire de reconnaissance en variante et l’habillage restent à valider.",
       "preuves": [
@@ -938,7 +940,7 @@
         "etat": "Texte seul",
         "lien": "—"
       },
-      "fiche": 2430,
+      "fiche": 2434,
       "etatSurMain": "RACCORDE",
       "observation": "Scène de combat Matriarche du Berceau, progression et état physique, repli/extraction, preuve de victoire ou absence de prise. Le mode Réserve V163 est distinct et reprend le résultat.",
       "preuves": [
@@ -957,7 +959,7 @@
         "etat": "Texte seul",
         "lien": "—"
       },
-      "fiche": 2438,
+      "fiche": 2442,
       "etatSurMain": "RACCORDE",
       "observation": "Retour physique à la coque de départ, soin, examen auprès du mentor et choix clan/atelier avec couronne ou preuve de retour persistée.",
       "preuves": [
@@ -978,7 +980,7 @@
         "etat": "Essai à deux équipes raccordé",
         "lien": "Ordres au quai, verrou à l’atelier et reprise"
       },
-      "fiche": 2444,
+      "fiche": 2448,
       "etatSurMain": "RACCORDE",
       "observation": "Sur 65361bb · Les opérations collectives utilisent rôles et postes. Les Guerres fournissent ordres et terrain. Aucun raccord observé pour la récupération Adjutant à deux équipes et la résolution du blocage au sol.\nRecette · L’épreuve s’ouvre après le débrief du Berceau. Les tests valident les deux équipes, le choix terrain ou délégation, le verrou bloqué, le signal prématuré et la reprise locale jusqu’à la remise de la caisse.\nRecette Chrome · Le joueur confie le terrain, envoie le signal trop tôt, reprend l’exercice et rejoint physiquement l’atelier pour repérer le verrou. Il recharge sur place puis retourne donner l’ordre et le signal. Les deux équipes ramènent la caisse et le reçu survit au rechargement final.",
       "preuves": [
@@ -1009,7 +1011,7 @@
         "etat": "Parcours et fonction raccordés",
         "lien": "Retour des élèves, service du quai et audience du Leader"
       },
-      "fiche": 2450,
+      "fiche": 2454,
       "etatSurMain": "RACCORDE",
       "observation": "Le quai et la nomination sont raccordés. Après le retour des douze jeunes, le chasseur remplit le service du quai et peut différer ou accepter la fonction devant le Leader. Le contrôle sur la production retrouve le dossier et l’unique attribution d’honneur après rechargement.",
       "preuves": [
@@ -1043,7 +1045,7 @@
         "etat": "Observatoire jouable",
         "lien": "Trois anomalies et choix au dispositif dormant"
       },
-      "fiche": 2456,
+      "fiche": 2460,
       "etatSurMain": "RACCORDE",
       "observation": "Le joueur suit trois balises d’anomalie et rejoint le dispositif de l’Observatoire. La décision de privilégier la stabilité ou l’énergie entre au registre de quête.",
       "preuves": [
@@ -1070,7 +1072,7 @@
         "etat": "Essais et transport raccordés",
         "lien": "Diagnostics, réglages et chariot des trois pièces"
       },
-      "fiche": 2462,
+      "fiche": 2466,
       "etatSurMain": "RACCORDE",
       "observation": "Les trois composants passent par leurs établis. Les contrôles refusés ramènent la pièce à l’établi et la progression reprend. Le chariot transporte les composants retestés.",
       "preuves": [
@@ -1097,7 +1099,7 @@
         "etat": "Installation et preuve raccordées",
         "lien": "Supports, câbles et retour à vide"
       },
-      "fiche": 2468,
+      "fiche": 2472,
       "etatSurMain": "RACCORDE",
       "observation": "Le chasseur règle les supports, relie les câbles et effectue le test de retour à vide. Le module et la preuve de chronique s’inscrivent dans la même sauvegarde.",
       "preuves": [
@@ -1124,7 +1126,7 @@
         "etat": "Reconnaissance W-02 raccordée",
         "lien": "Repère physique et retour par la fenêtre réservée"
       },
-      "fiche": 2474,
+      "fiche": 2478,
       "etatSurMain": "RACCORDE",
       "observation": "Le premier aller-retour joue la reconnaissance physique W‑02, son repère, une alcôve facultative et la remise d’un rapport. Ce trajet garde sa preuve propre de campagne.",
       "preuves": [
@@ -1151,7 +1153,7 @@
         "etat": "Choix et préparation raccordés",
         "lien": "Officier du quai, route V159 et sas orbital"
       },
-      "fiche": 2480,
+      "fiche": 2484,
       "etatSurMain": "RACCORDE",
       "observation": "Depuis le quai du Homeworld, le joueur compare chasse, exploration et service, choisit l’exploration à Kaail-Prime, rejoint le sas à pied et confirme le manifeste. Chrome vérifie sa reprise en jeu. Aucun Warp ni arrivée simulée. Les autres options sont couvertes par les règles de comparaison et de transfert.",
       "preuves": [
@@ -1179,7 +1181,7 @@
         "etat": "Introduction de campagne jouable",
         "lien": "Mandat du Conseil, choix d’alliance et passage du canyon"
       },
-      "fiche": 2486,
+      "fiche": 2490,
       "etatSurMain": "RACCORDE",
       "observation": "Depuis le vrai Conseil, le joueur déclenche le secours, rejoint le passage, couvre l’éclaireur blessé, organise l’extraction puis revient à la balise dans le site transformé. Chrome valide le parcours et le rechargement. Le moteur couvre aussi l’autre choix et le retrait si l’escorte est exposée.",
       "preuves": [
@@ -1206,7 +1208,7 @@
         "etat": "Introduction RTS jouable",
         "lien": "Conseil, trois équipes et sortie sur W3-MAP01"
       },
-      "fiche": 2492,
+      "fiche": 2496,
       "etatSurMain": "RACCORDE",
       "observation": "Le candidat utilise trois formations RTS W3. Le joueur déploie, couvre, déplace et replie, puis descend sur la carte jouable pour ravitailler ou contourner. Chrome valide les deux choix, le repli des trois survivants, le rechargement au sol et le reçu final. Vingt et un tests passent.",
       "preuves": [
@@ -1234,7 +1236,7 @@
         "etat": "Introduction de conquête raccordée",
         "lien": "Mandat Blooded, convoi, traversée et choix au poste"
       },
-      "fiche": 2498,
+      "fiche": 2502,
       "etatSurMain": "RACCORDE",
       "observation": "La campagne ouvre Korthas depuis le pont ou la carte avec Blooded, la coque V161 et le retour du trajet V173. Le joueur tient le passage avec une garde, y livre le convoi, examine les deux niveaux du canyon et rejoint le débouché choisi. La remise du rapport persiste avec ce front de campagne.",
       "preuves": [
@@ -1267,7 +1269,7 @@
         "etat": "Atelier et placement raccordés",
         "lien": "Provenance, préparation et emplacement de la prise"
       },
-      "fiche": 2504,
+      "fiche": 2508,
       "etatSurMain": "RACCORDE",
       "observation": "Le parcours passe par l’inspection du trophée d’origine, le support, le rapport de mission et son étiquette avant l’installation. Chrome vérifie la destination vaisseau, l’unicité de l’original, la chronologie et le reçu après rechargement. La destination résidence est couverte par le scénario métier avec le même trophée. 78 tests et le contrôle TypeScript passent.",
       "preuves": [
@@ -1294,7 +1296,7 @@
         "etat": "Retour civique raccordé",
         "lien": "Quai, atelier, relais et témoin"
       },
-      "fiche": 2510,
+      "fiche": 2514,
       "etatSurMain": "RACCORDE",
       "observation": "Sur 65361bb · Les rues, missions et conversations des activités locales existent. Le retour dédié dont les réactions se fondent sur les chasses effectivement faites reste à raccorder.\nRecette · Le retour rattache les conversations aux chasses terminées. Les tests couvrent les deux contacts natifs, la réparation du même relais et le rapport persistant. Le signal du relais est rendu dans la scène d’origine.\nRecette Chrome · Le trajet de la ville, l’intervention au quai et la reprise après rechargement ont été joués dans Homeworld.",
       "preuves": [
@@ -1324,7 +1326,7 @@
         "etat": "Jouable dans le dossier",
         "lien": "Quatre exercices et profil enregistré"
       },
-      "fiche": 2516,
+      "fiche": 2520,
       "etatSurMain": "RACCORDE",
       "observation": "Terrain de maîtrise quatre disciplines et profil d’une ou deux disciplines démontrées, sauvegardé depuis le dossier.",
       "preuves": [
@@ -1344,7 +1346,7 @@
         "etat": "Préparation raccordée au dossier du clan",
         "lien": "`quatzaRij.expeditions.solo`"
       },
-      "fiche": 2524,
+      "fiche": 2528,
       "etatSurMain": "RACCORDE",
       "observation": "Râtelier, plan, marge choisie et départ du solo. Le registre du Quatza lie les étapes et la coque réellement possédée.",
       "preuves": [
@@ -1364,7 +1366,7 @@
         "etat": "Combat, prélèvement et retour raccordés",
         "lien": "`quatzaRij.expeditions.solo`"
       },
-      "fiche": 2530,
+      "fiche": 2534,
       "etatSurMain": "RACCORDE",
       "observation": "Depuis la coque personnelle, le chasseur se replie, reprend le dossier au pont puis gagne la seconde tentative. La recette interrompt le combat, le reprend dans le même état et remet la peau et le crâne au retour.",
       "preuves": [
@@ -1390,7 +1392,7 @@
         "etat": "Reconnaissance Elite raccordée",
         "lien": "Lames, plasma, chasse L-06 et remise au socle"
       },
-      "fiche": 2538,
+      "fiche": 2542,
       "etatSurMain": "RACCORDE",
       "observation": "Le joueur rejoint à pied le vétéran pour les lames et le plasma, puis le chef pour la simulation. Les trois épreuves débouchent sur un mandat unique, repris à froid, qui ouvre le dossier réel du Berceau. Les deux cérémonies Elite déjà jouables restent accessibles.",
       "preuves": [
@@ -1430,7 +1432,7 @@
         "etat": "Inspection extérieure raccordée",
         "lien": "Passerelle, deux ponts scellés, relevé rendu au sas"
       },
-      "fiche": 2548,
+      "fiche": 2552,
       "etatSurMain": "RACCORDE",
       "observation": "Après la visite de la cale et le rapport sur les deux scellés, le chasseur rencontre le Garde du Seuil au hangar puis la Veille des Astres au conseil. Le choix personnel ouvre les contrats et se relit avec la même coque après rechargement.",
       "preuves": [
@@ -1460,7 +1462,7 @@
         "etat": "Transfert entre seuils raccordé",
         "lien": "`residenceV149.lastChoice`"
       },
-      "fiche": 2556,
+      "fiche": 2560,
       "etatSurMain": "RACCORDE",
       "observation": "Un même objet, décroché et emballé, traverse deux vrais seuils. La décision rester ou déménager se sauvegarde.",
       "preuves": [
@@ -1480,7 +1482,7 @@
         "etat": "Escorte raccordée",
         "lien": "`clanShipOperations`"
       },
-      "fiche": 2564,
+      "fiche": 2568,
       "etatSurMain": "RACCORDE",
       "observation": "Deux rôles et postes vérifiés, escorte jouée jusqu’à la victoire et reçu relu après reprise. Les preuves navigateur fournies ouvrent sur la capacité de 7 personnes.",
       "preuves": [
@@ -1500,7 +1502,7 @@
         "etat": "Retour de la Veille Partagée raccordé",
         "lien": "Passe des Cendres et deux interventions"
       },
-      "fiche": 2572,
+      "fiche": 2576,
       "etatSurMain": "RACCORDE",
       "observation": "Les deux parcours de la Passe des Cendres sont vérifiés sur la base actuelle. Le joueur retrouve la vétérane, observe le pont détruit, rouvre ce passage ou accompagne les blessés, puis remet le rapport au retour.",
       "preuves": [
@@ -1531,7 +1533,7 @@
         "etat": "Hameau W‑02 raccordé",
         "lien": "Crue, rassemblement et choix d’intervention"
       },
-      "fiche": 2578,
+      "fiche": 2582,
       "etatSurMain": "RACCORDE",
       "observation": "Sur 65361bb · W-02 a trois étapes en branche distincte, dont observation ou duel réel et restituer/recevoir un objet. La mission d’aide à un groupe local de M048, son choix et son reçu restent ouverts.\nRecette · Le Hameau des Cèdres dans W‑02 valide aide limitée et observation. Les choix restent dans la branche et le départ de retour utilise la fenêtre réservée.",
       "preuves": [
@@ -1559,7 +1561,7 @@
         "etat": "Jouable dans le dossier adulte",
         "lien": "Terrain, appuis et reçu de mentorat"
       },
-      "fiche": 2584,
+      "fiche": 2588,
       "etatSurMain": "RACCORDE",
       "observation": "Terrain du novice, soutien et décision observés par le mentor et conservés. Accès Elite et honneur de carrière.",
       "preuves": [
@@ -1579,7 +1581,7 @@
         "etat": "Jouable dans le dossier adulte",
         "lien": "Traces, horaires ou passerelle et témoin"
       },
-      "fiche": 2592,
+      "fiche": 2596,
       "etatSurMain": "RACCORDE",
       "observation": "Le décor enregistre les observations et les deux solutions, puis le témoin enregistre la décision.",
       "preuves": [
@@ -1598,7 +1600,7 @@
         "etat": "Relève Elder narrative raccordée",
         "lien": "Dépositions, engagement et remise au conseil"
       },
-      "fiche": 2600,
+      "fiche": 2604,
       "etatSurMain": "RACCORDE",
       "observation": "Le conseil lit les actes d’Elite, de mentorat et du jugement du passage. Le joueur joue sa relève puis son engagement. Le rang Elder et le reçu du conseil sont sauvegardés avec le parcours narratif.",
       "preuves": [
@@ -1623,7 +1625,7 @@
         "etat": "Établi Elder raccordé",
         "lien": "Armurerie et remise à Griffe de Fer"
       },
-      "fiche": 2612,
+      "fiche": 2616,
       "etatSurMain": "RACCORDE",
       "observation": "Sur 65361bb · Atelier déjà mené par un PNJ, aide bornée, conduite rendue et reçu absents du périmètre observé.\nRecette · Depuis l’armurerie du Clan Ship, Chrome a joué les deux choix de Griffe de Fer, réparation au guide ou montage à froid. Les alignements survivent à un rechargement. La pose puis la remise de l’atelier terminent le reçu, exporté et relu.",
       "preuves": [
@@ -1652,7 +1654,7 @@
         "etat": "Retour à Oseris-IV raccordé",
         "lien": "Ancien relevé, rive ou canopée"
       },
-      "fiche": 2618,
+      "fiche": 2622,
       "etatSurMain": "RACCORDE",
       "observation": "Sur 65361bb · Environnement et activités de retour existent. Aucun rapprochement jouable des anciens relevés du même terrain et des changements actuels attestés.\nRecette · L’entrée Elder franchit le contrôle de l’assemblée et vérifie la première chasse d’Oseris. Le terrain compare l’ancien relevé à la tranchée transformée. Les traversées rive entretenue et canopée adoptée, la reprise et le rapport sont validés dans GameClient.",
       "preuves": [
@@ -1680,7 +1682,7 @@
         "etat": "Parcours du successeur jouable",
         "lien": "Oseris-IV, postes, danger et retour"
       },
-      "fiche": 2624,
+      "fiche": 2628,
       "etatSurMain": "RACCORDE",
       "observation": "Dans le parcours du successeur, la relève organise les postes, l’approche et l’extraction. Les trois issues déléguer, conseiller et intervenir face au danger sont jouées et reprises après rechargement. La preuve propre de cette épreuve reste distincte des rites Ancient.",
       "preuves": [
@@ -1706,7 +1708,7 @@
         "etat": "Épreuve de mémoire jouable",
         "lien": "Archives, hangar, armurerie et transmission"
       },
-      "fiche": 2630,
+      "fiche": 2634,
       "etatSurMain": "RACCORDE",
       "observation": "Le parcours de longue mémoire rassemble trois traces du parcours réellement accompli, confronte ancien souvenir et état présent, puis conserve le choix transmis. Les issues chasse, lieu collectif et enseignement passent dans Chrome avec rechargement.",
       "preuves": [
@@ -1731,7 +1733,7 @@
         "etat": "Rite Ancient raccordé",
         "lien": "Dette d’Oseris, trois relèves et audience locale ou intime"
       },
-      "fiche": 2636,
+      "fiche": 2640,
       "etatSurMain": "RACCORDE",
       "observation": "La dette d’Oseris passe par les postes du navire. Trois relèves totalisant 325 ans transmettent le passage. L’audience retenue reconnaît Ancient et la reconnaissance reprend à froid.",
       "preuves": [
@@ -1762,7 +1764,7 @@
         "etat": "Visite au Mur et casier jouables",
         "lien": "Piédestaux, statuts des titres et trace de visite par alcôve"
       },
-      "fiche": 2642,
+      "fiche": 2646,
       "etatSurMain": "RACCORDE",
       "observation": "Au mausolée, le joueur rejoint physiquement le Mur des Chasses. La lecture du statut réel d’une alcôve enregistre une visite qui reprend à froid. Les masques et le casier gardent leurs actions propres.",
       "preuves": [
@@ -1794,7 +1796,7 @@
         "etat": "Première chronique originale jouable",
         "lien": "Crâne du Ravin au socle, secours ou variante du sas fermé"
       },
-      "fiche": 2648,
+      "fiche": 2652,
       "etatSurMain": "RACCORDE",
       "observation": "Au rang Ancient, le joueur prend le masque au mausolée et le pose sur le socle. La Relève des Passes et la Veille de la corniche se jouent avec deux sauvegardes locales indépendantes. Chrome couvre les composants dans le harnais dédié.",
       "preuves": [
@@ -1819,7 +1821,7 @@
         "etat": "Séquence jouée en recette · accès en attente",
         "lien": "Support à deux pieds, écoute de quatre jeunes ou retour au seuil"
       },
-      "fiche": 2654,
+      "fiche": 2658,
       "etatSurMain": "RACCORDE",
       "observation": "Après la première leçon d’O6-E1 et la reconnaissance Ancient, le joueur ouvre la demeure, installe le support et écoute les quatre jeunes. Le registre conserve le choix et les observations après rechargement.",
       "preuves": [
@@ -1865,7 +1867,7 @@
         "etat": "Épilogue joué en recette · accès en attente",
         "lien": "Objets, liens et geste final au foyer ou au vaisseau"
       },
-      "fiche": 2662,
+      "fiche": 2666,
       "etatSurMain": "RACCORDE",
       "observation": "Le reçu joué ouvre l’épilogue E1. Le joueur retrouve ses liens au foyer et peut y transmettre un témoignage. Les parcours de la halte et des archives du vaisseau relisent également les justificatifs de la partie.",
       "preuves": [
@@ -2642,10 +2644,10 @@
       "titre": "Banc développeur, acquisitions de mobilité et noms yautja",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/213",
       "commit": "740062e07c399c64f9c6114cfe1a04ee9df8504b",
-      "etat": "open",
-      "fusionnee": false,
+      "etat": "closed",
+      "fusionnee": true,
       "fusionGitPossible": true,
-      "observation": "L’instantané conserve les parcours joués, les conditions d’acquisition et les limites des recettes.",
+      "observation": "Fusionnée dans main au commit 0044c46. L’instantané conserve les parcours joués, les conditions d’acquisition et les limites des recettes.",
       "controles": [
         {
           "nom": "TypeScript, ESLint, tests intégrés et production servie",
@@ -2696,6 +2698,102 @@
           "nom": "M017 · Commandes tactiles du Temple",
           "lien": "actions/runs/46140777745",
           "conclusion": "réussite"
+        }
+      ]
+    },
+    {
+      "pr": 214,
+      "titre": "Recettes historiques du banc développeur et des noms d’équipage",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/214",
+      "commit": "49d2b16d27f8275f4b43aade35a20421bfd2b786",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Contrôles historiques du banc temporaire et des identités d’équipage. Le redéploiement Vercel associé était limité par le quota journalier.",
+      "controles": [
+        {
+          "nom": "Recette intégrée, build et onze séquences Chromium",
+          "lien": "actions/runs/46144116312",
+          "conclusion": "réussite"
+        }
+      ]
+    },
+    {
+      "pr": 215,
+      "titre": "feat(isles): Verdant en chasse libre, archipel entier à taille réelle et trois îles d'après les plans",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/215",
+      "commit": "4aa6ef902bc4b2755771333141c5fdde04a871ed",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Chasse libre sur Verdant et archipel exploratoire de 48 × 49 km. Calder, Eastbank et Steelwater disposent de lieux et de parcours détaillés.",
+      "controles": [
+        {
+          "nom": "Build et contrôles officiels de l’archipel",
+          "lien": "actions/runs/46155519488",
+          "conclusion": "réussite"
+        }
+      ]
+    },
+    {
+      "pr": 216,
+      "titre": "Langue yautja attestée, mobilité et compagnons de chasse",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/216",
+      "commit": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
+      "etat": "open",
+      "fusionnee": false,
+      "fusionGitPossible": true,
+      "observation": "Huit réalisations du lot XI. Les états reflètent le périmètre exercé par chaque recette.",
+      "controles": [
+        {
+          "nom": "Langue yautja dans les dialogues et le codex",
+          "lien": "actions/runs/46157575966",
+          "conclusion": "périmètre annoncé vérifié"
+        },
+        {
+          "nom": "Skimmer des dunes et Porteur de trophées",
+          "lien": "actions/runs/46159090445",
+          "conclusion": "périmètre annoncé vérifié"
+        },
+        {
+          "nom": "Montures supplémentaires aux Forges",
+          "lien": "actions/runs/46157600360",
+          "conclusion": "périmètre annoncé vérifié"
+        },
+        {
+          "nom": "Spécialités du chenil et Brèche",
+          "lien": "actions/runs/46158698309",
+          "conclusion": "périmètre annoncé vérifié"
+        },
+        {
+          "nom": "Recrues yautja du vaisseau en chasse",
+          "lien": "actions/runs/46158946970",
+          "conclusion": "périmètre annoncé vérifié"
+        },
+        {
+          "nom": "Recrues yautja du vaisseau en chasse",
+          "lien": "actions/runs/46159367310",
+          "conclusion": "périmètre annoncé vérifié"
+        },
+        {
+          "nom": "M017 · Rapport du Temple et commandes tactiles",
+          "lien": "actions/runs/46156742464",
+          "conclusion": "sous-parcours qualifié"
+        },
+        {
+          "nom": "The Isles · Verdant et archipel",
+          "lien": "actions/runs/46155519488",
+          "conclusion": "sous-parcours qualifié"
+        },
+        {
+          "nom": "The Isles · Verdant et archipel",
+          "lien": "actions/runs/46155519410",
+          "conclusion": "sous-parcours qualifié"
+        },
+        {
+          "nom": "Voie O6 · Reconnaissance, terrasse et atelier",
+          "lien": "actions/runs/46165576457",
+          "conclusion": "Chromium réussi"
         }
       ]
     }
@@ -3252,6 +3350,104 @@
         "actions/runs/46141606902",
         "pull/213"
       ]
+    },
+    {
+      "id": "LANGUE_YAUTJA_ATTESTEE_20261128",
+      "etat": "RACCORDE",
+      "observation": "Les dialogues du lecteur commun se lisent immédiatement en français. Le codex donne cinq formes confirmées par Britton Watkins, conserve séparément les formes classiques des romans et les répliques du film dont la romanisation est recensée. Des repères alimentent aussi le bestiaire, les rites et le tribunal. Les phrases sans équivalent documenté restent en français. Les noms d’auteur gardent leur provenance.",
+      "etatDeLivraison": "Sous-parcours vérifié dans le lot XI",
+      "reste": "La couverture dépend des sources publiées. Le texte français reste lisible quand l’équivalent manque.",
+      "preuvesLivraison": [
+        "actions/runs/46157575966",
+        "pull/216",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3352"
+      ]
+    },
+    {
+      "id": "MOBILITE_SKIMMER_PORTEUR_20261128",
+      "etat": "RACCORDE",
+      "observation": "Les mandibules de la Sandmaw extraites sur Serekh‑9 ouvrent la remise du Skimmer des dunes. Un trophée exposé à bord ouvre le prêt du Porteur de trophées, avec son convoi de 75 kg. Les deux modèles roulent sur leurs trajets et reprennent avec leur état. Les acquisitions des autres modèles restent liées à leurs quêtes, ateliers ou factions dans le catalogue. Le skiff de campagne garde son scénario W3‑S09.",
+      "etatDeLivraison": "Sous-parcours vérifié dans le lot XI",
+      "reste": "Les autres modèles gardent leurs prérequis. Le skiff de campagne relève de W3‑S09.",
+      "preuvesLivraison": [
+        "actions/runs/46159090445",
+        "pull/216",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3354"
+      ]
+    },
+    {
+      "id": "MOBILITE_QUATRE_MONTURES_20261128",
+      "etat": "RACCORDE",
+      "observation": "Forest Stalker, Sand Mauler, Ice Fang et Stoneback possèdent chacun un parcours d’obtention. Les montures rejoignent le registre à l’issue des étapes requises et se montent à 50 de lien. Le sauvetage de Stoneback demande le rang Elite. Les parcours des autres espèces, le tournoi du Kha’Rha de guerre et le déploiement militaire restent ouverts.",
+      "etatDeLivraison": "Sous-parcours vérifié dans le lot XI",
+      "reste": "Les autres espèces, la monte hors de l’aire, le tournoi du Kha’Rha de guerre et le déploiement militaire restent ouverts.",
+      "preuvesLivraison": [
+        "actions/runs/46157600360",
+        "pull/216",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3356"
+      ]
+    },
+    {
+      "id": "CHENIL_APTITUDES_BRECHE_20261128",
+      "etat": "RACCORDE",
+      "observation": "Les onze compagnons du chenil se répartissent entre trois aptitudes avec une action de spécialité au lien maximal. Brèche rejoint les choix du chenil après sa rencontre sur Oseris et l’installation de son habitat personnel. Ses soins et ses blessures utilisent le même registre. Un repère de piste actif conserve son échéance de simulation à la reprise. Les parcours d’obtention de Silex et Rhazor et la validation de nouvelles poses restent ouverts.",
+      "etatDeLivraison": "Sous-parcours vérifié dans le lot XI",
+      "reste": "Les parcours de Silex et de Rhazor et la validation des nouvelles poses restent ouverts.",
+      "preuvesLivraison": [
+        "actions/runs/46158698309",
+        "pull/216",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3358"
+      ]
+    },
+    {
+      "id": "EQUIPIERS_TRIADE_YAUTJA_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le relevé d’Oseris‑IV et le circuit d’entraînement du vaisseau ouvrent respectivement Trace Froide et Balafre de Cendre. L’alcôve coûte 20 Marques par recrue. Deux chasseurs équipés sont choisis au briefing et gardent leur identité à l’insertion et au règlement. Les deux acteurs ont été retrouvés dans le vrai HuntCanvas et leurs ordres sont accessibles. Les équipiers suspendus ou en réaménagement sont désactivés dès le briefing. Les autres membres d’équipage et leurs affectations de chasse gardent leurs parcours propres.",
+      "etatDeLivraison": "Sous-parcours vérifié dans le lot XI",
+      "reste": "Les autres membres d’équipage et leurs affectations de chasse gardent leurs parcours propres.",
+      "preuvesLivraison": [
+        "actions/runs/46158946970",
+        "actions/runs/46159367310",
+        "pull/216",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3360"
+      ]
+    },
+    {
+      "id": "TEMPLE_RAPPORT_M017_20261128",
+      "etat": "PARTIEL_MISSION",
+      "observation": "Le vétéran reçoit un relevé des secteurs effectivement parcourus et des preuves acquises. La route de quinze secteurs restitue la loge isolée, Saar au refuge, la purge et le seuil. Le parcours tactile émulé reste jouable avec la triade. Le téléphone physique reste à qualifier. Les chasses qualifiantes du rite gardent leur suivi après le seuil.",
+      "etatDeLivraison": "Sous-parcours vérifié · qualification partielle",
+      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider.",
+      "preuvesLivraison": [
+        "actions/runs/46156742464",
+        "pull/216",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3362"
+      ]
+    },
+    {
+      "id": "ISLES_VERDANT_ARCHIPEL_20261128",
+      "etat": "PARTIEL_MISSION",
+      "observation": "La PR #215 ajoute la chasse libre de Verdant et un archipel exploratoire de 48 × 49 km avec Calder, Eastbank et Steelwater détaillées d’après les plans. Le build et l’inventaire officiels ont passé leurs contrôles. Le peuplement de l’archipel, ses transports et la mesure de performance sur matériel réel restent ouverts.",
+      "etatDeLivraison": "Sous-parcours vérifié · qualification partielle",
+      "reste": "Le peuplement, les transports et les mesures de performance sur matériel réel restent ouverts.",
+      "preuvesLivraison": [
+        "actions/runs/46155519488",
+        "actions/runs/46155519410",
+        "pull/216",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3364"
+      ]
+    },
+    {
+      "id": "O6_ELITE_ATELIER_M29_20261128",
+      "etat": "PARTIEL_MISSION",
+      "observation": "La reconnaissance Elite dirige O6 vers Saar à la terrasse. L’atelier M29 s’ouvre après les préparatifs de M28 et la confirmation du projet. Les visites déjà acquises restent valables. Les autres jalons de milieu de voie gardent leur suivi.",
+      "etatDeLivraison": "Recette Chromium réussie",
+      "reste": "La preuve citée porte sur la recette Chromium réussie. Les autres jalons de milieu de voie gardent leur suivi.",
+      "preuvesLivraison": [
+        "actions/runs/46165576457",
+        "pull/216",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3366"
+      ]
     }
   ],
   "limites": [
@@ -3277,11 +3473,14 @@
       "R2-M017"
     ],
     "transversesVerifies": [
-      "BANC_DEVELOPPEUR_20261128",
-      "MOBILITE_MOTO_LIVRAISON_FORGES",
-      "MOBILITE_ADOPTION_KHA_RHA",
-      "CHENIL_COMPAGNONS_ADOPTION",
-      "NOMS_YAUTJA_20261128"
+      "LANGUE_YAUTJA_ATTESTEE_20261128",
+      "MOBILITE_SKIMMER_PORTEUR_20261128",
+      "MOBILITE_QUATRE_MONTURES_20261128",
+      "CHENIL_APTITUDES_BRECHE_20261128",
+      "EQUIPIERS_TRIADE_YAUTJA_20261128",
+      "TEMPLE_RAPPORT_M017_20261128",
+      "ISLES_VERDANT_ARCHIPEL_20261128",
+      "O6_ELITE_ATELIER_M29_20261128"
     ],
     "projectionDuCandidat": {
       "RACCORDE": 67,
@@ -3295,12 +3494,22 @@
       "VOISIN": 0,
       "NON_COMMENCE_OBSERVE": 0
     },
-    "refComposition": "740062e07c399c64f9c6114cfe1a04ee9df8504b",
-    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/213",
+    "refComposition": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
+    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/216",
     "controlesGroupes": {
-      "ref": "b067330b49091808121ef41ced6e184cc0349e9c",
-      "tests": "actions/runs/46142491764",
-      "build": "actions/runs/46142491764"
+      "ref": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
+      "recettes": [
+        "actions/runs/46157575966",
+        "actions/runs/46159090445",
+        "actions/runs/46157600360",
+        "actions/runs/46158698309",
+        "actions/runs/46158946970",
+        "actions/runs/46159367310",
+        "actions/runs/46156742464",
+        "actions/runs/46155519488",
+        "actions/runs/46155519410",
+        "actions/runs/46165576457"
+      ]
     }
   },
   "refHistorique": "451d5c2208430f38901b9310a548d06a5922c688",
@@ -3358,7 +3567,7 @@
   },
   "lignesSource": {
     "table": 149,
-    "transverses": 2670
+    "transverses": 2674
   },
   "historiqueLot196": {
     "refMain": "2769b094862aea97f10fc0e5c4f1154489a8a8bc",
@@ -3373,8 +3582,8 @@
   },
   "sourceDocument": {
     "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
-    "commit": "740062e07c399c64f9c6114cfe1a04ee9df8504b",
-    "blob": "840667ff3dd11ddcc890b2a6295024c020deddc1"
+    "commit": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
+    "blob": "eca8bf99c416fd0d08de8c2019d45a758fbb9d6e"
   },
   "historiqueLot197": {
     "refMain": "9a98912989dbd6477ca2b9b87a1b3f1b3c5d3404",
