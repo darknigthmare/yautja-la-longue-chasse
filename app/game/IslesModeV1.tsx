@@ -119,7 +119,13 @@ function drawIslandMap(canvas: HTMLCanvasElement, map: IslesMapV1, step: number,
   ctx.putImageData(image, 0, 0);
 }
 
-function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit: () => void}) {
+function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
+  kind: PlayKind;
+  seed: number;
+  onQuit: () => void;
+  readProfileStorage: () => IslesStorageV1 | null;
+  embedded: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const labelsRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLCanvasElement>(null);
@@ -193,7 +199,7 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
     })() : null;
     const match = kind === "reverse" ? createReverseHuntV1(map, rules, {movement, cloak}, seed) : null;
     if (match) actor = match.yautja.actor;
-    const loaded = kind === "free" || kind === "world" ? loadIslesProfileV1(storage()) : null;
+    const loaded = kind === "free" || kind === "world" ? loadIslesProfileV1(readProfileStorage()) : null;
     const free: FreeHuntStateV1 | null = world && loaded ? createFreeHuntV1(world, freeRules, {movement, cloak}, loaded.profile, seed) : null;
     if (free) actor = free.player.actor;
     let saveNote = loaded?.warning ?? "";
@@ -202,9 +208,9 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
     const worldProfile = archipelago && loaded ? loaded.profile : null;
     let worldDirty = false;
     const persist = () => {
-      if (worldProfile) { const kept = saveIslesProfileV1(storage(), worldProfile); saveNote = kept ? "" : "Progression non enregistrée (stockage local indisponible)."; worldDirty = false; lastSave = performance.now(); return; }
+      if (worldProfile) { const kept = saveIslesProfileV1(readProfileStorage(), worldProfile); saveNote = kept ? "" : "Progression non enregistrée (stockage local indisponible)."; worldDirty = false; lastSave = performance.now(); return; }
       if (!free) return;
-      const ok = saveIslesProfileV1(storage(), free.profile);
+      const ok = saveIslesProfileV1(readProfileStorage(), free.profile);
       saveNote = ok ? "" : "Progression non enregistrée (stockage local indisponible).";
       free.dirty = false; lastSave = performance.now();
     };
@@ -656,11 +662,11 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
       scene.dispose();
       delete window.__islesV1;
     };
-  }, [kind, seed, restart]);
+  }, [kind, seed, restart, readProfileStorage]);
 
   const r = hud?.reverse, f = hud?.free, w = hud?.world;
   const ariaLabel = kind === "reverse" ? "Verdant, vue isométrique de la Chasse inversée" : kind === "free" ? "Verdant en chasse libre, vue isométrique" : kind === "world" ? "Archipel entier, vue isométrique" : "Île de test, vue isométrique";
-  return <div className={styles.play} data-isles-play-v1={kind} data-isles-thermal={hud?.thermal ? "on" : "off"}>
+  return <div className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-thermal={hud?.thermal ? "on" : "off"}>
     <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel} />
     {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
       style={{"--isles-fog": String(hud.world.fog)} as CSSProperties} /> : null}
@@ -766,23 +772,36 @@ function profileSummary(profile: IslesProfileV1): string {
     profile.fragments.length + "/" + freeRules.fragments.length + " fragments" + (profile.missions["I-MP-01"] ? " · L’appât réussie" : "");
 }
 
+interface IslesModeProps {
+  onExit: () => void;
+  readProfileStorage?: () => IslesStorageV1 | null;
+  embedded?: boolean;
+  initialSeed?: number;
+}
+
+const randomSeed = () => 1 + Math.floor(Math.random() * 99999);
+
 /** Hub of the mode, then the chosen prototype. */
-export default function IslesModeV1({onExit}: {onExit: () => void}) {
+export default function IslesModeV1({onExit, readProfileStorage = storage, embedded = false, initialSeed}: IslesModeProps) {
   const [play, setPlay] = useState<{kind: PlayKind; seed: number} | null>(null);
-  const [seed, setSeed] = useState(() => 1 + Math.floor(Math.random() * 99999));
+  const [seed, setSeed] = useState(() => initialSeed ?? randomSeed());
   const [summary, setSummary] = useState("");
   useEffect(() => {
     if (play) return;
-    const {profile, warning} = loadIslesProfileV1(storage());
+    const {profile, warning} = loadIslesProfileV1(readProfileStorage());
     queueMicrotask(() => setSummary(warning ?? profileSummary(profile)));
-  }, [play]);
-  if (play) return <IslesPlayV1 {...play} onQuit={() => { setPlay(null); setSeed(1 + Math.floor(Math.random() * 99999)); }} />;
-  return <section className={styles.hub} aria-labelledby="isles-title" data-isles-hub-v1="true">
+  }, [play, readProfileStorage]);
+  if (play) return <IslesPlayV1 {...play} readProfileStorage={readProfileStorage} embedded={embedded} onQuit={() => {
+    setPlay(null);
+    if (initialSeed === undefined) setSeed(randomSeed());
+  }} />;
+  return <section className={embedded ? `${styles.hub} ${styles.embeddedHub}` : styles.hub}
+    aria-labelledby="isles-title" data-isles-hub-v1="true">
     <header>
       <p className={styles.eyebrow}>Mode de jeu · prototype</p>
       <h2 id="isles-title">The Isles</h2>
       <p>Un archipel du présent, en vue isométrique. Ce mode n’a aucun effet sur la campagne.</p>
-      <button type="button" className={styles.back} onClick={onExit}>Retour au menu</button>
+      <button type="button" className={styles.back} onClick={onExit}>{embedded ? "Retour aux essais" : "Retour au menu"}</button>
     </header>
     <div className={styles.cards}>
       <article>
