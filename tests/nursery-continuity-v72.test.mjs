@@ -6,6 +6,7 @@ import { build } from "esbuild";
 const bundle = await build({ stdin: { contents: `
 export * from "./app/game/systems/nurseryPrologue";
 export * from "./app/game/systems/nurseryContinuityV72";
+export { readYautjaV67 } from "./app/game/systems/yautjaTranslationV67";
 export * from "./app/game/systems/nurseryCampaign";
 export * from "./app/game/save";
 export * from "./app/game/nurseryRendering";
@@ -37,6 +38,10 @@ test("fresh narrative requires the five establishing pages, real duel, debrief, 
   assert.deepEqual([...new Set(ending.snapshots.map(s => s.phase))], ["prompt", "arrival", "ready", "duel", "ko", "village-reveal", "moon-title", "debrief", "walkout", "journey", "reception", "clan-entry", "clan-departure", "complete"]);
   assert.equal(ending.receipts.length, 1); assert.equal(ending.state.winner, "player");
   assert.equal(ending.snapshots.filter(s => s.phase === "complete").length, 1);
+  const ellipse = ending.snapshots.map(state => p.nurseryStoryCardV72(state)).find(card => card?.id === "training-ellipse");
+  assert.ok(ellipse);
+  assert.match(ellipse.text, /Premier Sang/);
+  assert.deepEqual(p.readYautjaV67(ellipse.text), { kind: "terms", ids: ["thwei"] });
 });
 test("skipping optional context stops at explicit consent and cannot fabricate victory or completion", () => {
   let state = p.enableNurseryContinuityV72(p.createNurseryPrologue());
