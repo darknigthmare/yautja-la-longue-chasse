@@ -180,7 +180,7 @@ test('each pilot requires a fresh bound hunt, station preparations and explicit 
     assert.equal(member(save, id).installation, null);
     assert.deepEqual(presence(save), []);
     refused(save, { type: 'recruit', id });
-    assert.equal(residence.companionResidenceDefinition(id).fieldReady, false, 'no unsupported field actor is advertised');
+    assert.equal(residence.companionResidenceDefinition(id).fieldReady, id === 'lance-fendue', 'the authored hunting agreement enables the veteran only');
   }
 });
 
@@ -642,4 +642,76 @@ test('recruited clan hunter and tracker share a real refit, insertion and extrac
   assert.equal(triad.expeditionTrioReady(roster, OWNER, SHIP, planet), false);
   const medicine = triad.careForExpeditionMember(roster, OWNER, 'cold-trace', save.profile.clanMarks, 'recovering');
   assert.equal(triad.expeditionTrioReady(medicine.roster, OWNER, SHIP, planet), true);
+});
+
+test('Lance-Fendue joins the real triad after the Oseris agreement and a paid personal alcove', () => {
+  const hunt = qa.load('app/game/systems/huntInsertion.ts');
+  const world = qa.load('app/game/systems/worldBlueprints.ts').worldBlueprintFor('jungle-vey');
+  const plan = { version: 1, method: 'pod', team: 'triad', memberIds: ['lance-fendue', 'karhek'] };
+  const id = 'lance-fendue', missionId = 'jungle-vey';
+  let save = recruitTriad(saves.applyMissionResult(fresh(), rawResult()));
+  save = { ...save, expeditionRoster: triad.assignExpeditionMember(save.expeditionRoster, OWNER, SHIP, 'karhek') };
+  assert.throws(() => triad.recruitExpeditionMember(save.expeditionRoster, OWNER, id, save.clanShipOperations), TypeError);
+  assert.equal(residence.registerInstalledExpeditionCrew(save, id, SHIP), null);
+  const before = qa.render('app/game/InsertionPlanPanel.tsx', {
+    plan, missionId, ownerCreatedAt: OWNER, shipId: SHIP, roster: save.expeditionRoster,
+    clanMarks: save.profile.clanMarks, campaignAccess: { allowed: true, reason: '' }, busy: false,
+    boardingIssue: candidate => residence.expeditionBoardingIssue(save, candidate, SHIP),
+  });
+  assert.match(before, /<option(?=[^>]*value="lance-fendue")(?=[^>]*disabled)/);
+  assert.match(before, /Rapporte un relevé récent d’Oseris-IV/);
+
+  save = pilot(save, id);
+  assert.ok(save.clanShipOperations == null, 'the veteran has a separate, completed personal agreement');
+  assert.equal(residence.registerInstalledExpeditionCrew(save, id, SHIP), null);
+  const balance = save.profile.clanMarks;
+  save = refit(save, id);
+  assert.equal(save.profile.clanMarks, balance - 20);
+  assert.equal(residence.expeditionCrewMatchesCabins(save), true);
+  assert.equal(residence.expeditionBoardingIssue(save, id, OTHER_SHIP), 'Affectation à cette coque requise.');
+  assert.equal(residence.expeditionBoardingIssue(save, id, SHIP), null);
+  assert.equal(triad.expeditionTrioReady(save.expeditionRoster, OWNER, SHIP, plan), true);
+
+  const oldCabin = { ...save, expeditionRoster: { ...save.expeditionRoster,
+    members: save.expeditionRoster.members.filter(entry => entry.id !== id) } };
+  assert.deepEqual(residence.registerInstalledExpeditionCrew(oldCabin, id, SHIP), save.expeditionRoster);
+  assert.equal(oldCabin.profile.clanMarks, balance - 20);
+  const noAgreement = clone(save);
+  noAgreement.companionResidence.contacts = noAgreement.companionResidence.contacts.filter(contact => contact.id !== id);
+  assert.equal(residence.expeditionCrewMatchesCabins(noAgreement), false);
+  assert.equal(saves.parseSaveImport(JSON.stringify(noAgreement)).failure, 'invalid-save');
+
+  const suspended = perform(save, { type: 'suspend', id }, 'launch-airlock');
+  const blocked = { ownerCreatedAt: OWNER, missionId, encounterRun: save.missionProgress[missionId].attempts, shipId: SHIP, insertion: plan };
+  assert.match(residence.expeditionBoardingIssue(suspended, id, SHIP), /suspendu/);
+  assert.equal(residence.bindCompanionResidenceMission(suspended, blocked).accepted, false);
+  const pending = perform(save, { type: 'plan-refit', id, host: { kind: 'personal', shipId: OTHER_SHIP } });
+  assert.match(residence.expeditionBoardingIssue(pending, id, SHIP), /Réaménagement en cours/);
+
+  save = { ...save, clanShipDocking: null };
+  const portable = saves.parseSaveImport(JSON.stringify(save));
+  assert.ok(portable.save, portable.failure);
+  assert.equal(residence.expeditionBoardingIssue(portable.save, id, SHIP), null);
+  const accepted = residence.bindCompanionResidenceMission(portable.save, blocked);
+  assert.equal(accepted.accepted, true, accepted.message);
+  assert.equal(member({ companionResidence: accepted.state }, id).deployment.shipId, SHIP);
+
+  const runId = 'lance-fendue-bound-hunt';
+  const field = hunt.createHuntInsertion(plan, runId, world);
+  const restored = hunt.restoreHuntInsertion(clone(field), runId, world);
+  assert.deepEqual(restored.companions.map(entry => entry.id), plan.memberIds);
+  const veteran = restored.companions[0];
+  assert.equal(veteran.maxHealth, triad.EXPEDITION_MEMBER_HEALTH[id]);
+  assert.equal(hunt.hurtHuntCompanion(veteran, 13), true);
+  for (const [index, ally] of restored.companions.entries()) {
+    ally.x = world.extraction.x - ally.width / 2 + (index ? 45 : -45);
+  }
+  assert.equal(hunt.beginHuntCompanionBoarding(restored, world), true);
+  hunt.completeHuntCompanionBoarding(restored);
+  const receipt = hunt.huntInsertionOutcome(restored);
+  assert.deepEqual(receipt.extracted, plan.memberIds);
+  assert.deepEqual(receipt.injured, [id]);
+  const settled = triad.settleExpeditionOutcome(save.expeditionRoster, OWNER, runId, plan, SHIP, receipt);
+  assert.equal(settled.members.find(entry => entry.id === id).availability, 'recovering');
+  assert.match(residence.expeditionBoardingIssue({ ...save, expeditionRoster: settled }, id, SHIP), /soins du clan/);
 });
