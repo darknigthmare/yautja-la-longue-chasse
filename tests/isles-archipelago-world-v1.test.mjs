@@ -11,7 +11,8 @@ bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent'}
 const A = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const source = JSON.parse(await readFile('app/game/data/islesArchipelagoV1.json', 'utf8'));
 const tuning = JSON.parse(await readFile('app/game/data/islesTuningV1.json', 'utf8'));
-const world = A.createArchipelagoWorldV1(source);
+const living = JSON.parse(await readFile('app/game/data/islesLivingWorldV1.json', 'utf8'));
+const world = A.createArchipelagoWorldV1(source, 900, living);
 const {map} = world;
 const perKm = source.scale * 1000 / source.tileMeters;
 const island = id => source.islands.find(item => item.id === id);
@@ -33,7 +34,7 @@ test('the archipelago is at real scale and nothing of it is stored', () => {
 });
 
 test('the world is deterministic, and zones join without a seam', () => {
-  const again = A.createArchipelagoWorldV1(source);
+  const again = A.createArchipelagoWorldV1(source, 900, living);
   const [cx, cz] = centre('verdant');
   for (let i = 0; i < 400; i++) {
     const x = cx - 200 + i * 7 % 400, z = cz - 200 + i * 13 % 400;
@@ -48,7 +49,7 @@ test('the world is deterministic, and zones join without a seam', () => {
 });
 
 test('the cache of computed zones stays bounded while travelling across the map', () => {
-  const small = A.createArchipelagoWorldV1(source, 200);
+  const small = A.createArchipelagoWorldV1(source, 200, living);
   for (let i = 0; i < 1500; i++) small.map.sample(i * 16 % small.map.width, (i * 37 * 16) % small.map.depth);
   assert.ok(small.cachedZones() <= 200, small.cachedZones() + ' zones');
 });
@@ -111,14 +112,15 @@ test('climates are placed as on Earth: cold in the north, deserts mid-way, tropi
 
 test('landmarks: Ember rises to a lava crater, Calder to towers of more than 80 m on a street grid', () => {
   const [ex, ez] = centre('ember');
-  assert.equal(world.tileAt(ex, ez).kind, 'lava');
-  let rim = 0;
-  for (let r = 100; r < 600; r += 20) rim = Math.max(rim, world.tileAt(ex + r, ez).height);
-  assert.ok(rim >= 45, 'cône de ' + rim + ' m');
+  let lava = 0, rim = 0;
+  for (let z = ez - 60; z <= ez + 60; z += 4) for (let x = ex - 60; x <= ex + 60; x += 4) if (world.tileAt(x, z).kind === 'lava') lava++;
+  assert.ok(lava > 100, 'lac de lave du cratère : ' + lava);
+  for (let r = 100; r < 600; r += 20) rim = Math.max(rim, world.tileAt(ex + r, ez).base);
+  assert.ok(rim >= living.relief.islands.ember.peak * 0.8 && rim <= living.relief.islands.ember.peak, 'cône de ' + rim + ' m');
   const downtown = world.sites.find(site => site.id === '4.1'), [dx, dz] = A.tileAtV1(map, downtown.x, downtown.z);
   let tallest = 0, roads = 0, n = 0;
   for (let z = dz - 150; z <= dz + 150; z += 3) for (let x = dx - 150; x <= dx + 150; x += 3) { const t = world.tileAt(x, z); n++; if (t.kind === 'building') tallest = Math.max(tallest, t.height); if (t.kind === 'road') roads++; }
-  assert.ok(tallest >= 80, 'tour de ' + tallest + ' m');
+  assert.ok(tallest >= 200 && tallest <= living.relief.built.calderTowerMax, 'tour de ' + tallest + ' m');
   assert.ok(roads / n > 0.15 && roads / n < 0.6, 'rues : ' + (roads / n).toFixed(2));
 });
 
@@ -160,7 +162,9 @@ test('named places of the plans are built: runway, stadium, reservoir and dam, r
   const stadium = around('4.17', 130, 3);
   assert.ok(stadium.some(t => t.kind === 'building' && t.height >= 24) && share(stadium, t => t.kind === 'grass') > 0.05, 'gradins et pelouses');
   const lake = around('4.9', 130, 3);
-  assert.ok(share(lake, t => t.kind === 'water') > 0.2 && around('4.9', 260, 2).some(t => t.kind === 'wall' && t.height === 18), 'lac de retenue et barrage');
+  const dam = world.siteAltitude('4.9');
+  assert.ok(dam >= 30, 'le lac de retenue est en altitude : ' + dam + ' m');
+  assert.ok(share(lake, t => t.kind === 'ford' && t.base > dam - 1) > 0.2 && around('4.9', 260, 2).some(t => t.kind === 'wall' && t.height === dam + 18), 'lac de retenue et barrage');
   assert.ok(around('4.14', 60, 2).some(t => t.kind === 'building' && t.height >= 33), 'le Big Ball');
   const refinery = around('5.8', 150, 3);
   assert.ok(refinery.some(t => t.kind === 'pillar' && t.height >= 24) && share(refinery, t => t.kind === 'building') > 0.05, 'cuves et colonnes de la raffinerie');
@@ -205,4 +209,148 @@ test('roads join the zones of an island, and bridges cross to the next one on fo
     if (world.tileAt(Math.round(a[0] + (b[0] - a[0]) * k / span + (b[1] - a[1]) / span * side), Math.round(a[1] + (b[1] - a[1]) * k / span - (b[0] - a[0]) / span * side)).kind === 'ford') ford++;
   }
   assert.ok(ford > 20, 'gué entre Redmesa et Tallgrass : ' + ford);
+});
+
+test('relief is at true scale: every island reaches the peak of the data, snow above the snow line', () => {
+  for (const id of ['hollowpine', 'ember', 'calder', 'solana', 'frost-isle', 'redmesa', 'verdant']) {
+    const o = island(id).outline.map(pt => [pt[0] * perKm, pt[1] * perKm]), xs = o.map(pt => pt[0]), zs = o.map(pt => pt[1]), peak = living.relief.islands[id].peak;
+    let top = 0, snowBelow = 0, bareAbove = 0;
+    for (let z = Math.min(...zs); z < Math.max(...zs); z += 24) for (let x = Math.min(...xs); x < Math.max(...xs); x += 24) {
+      const t = world.tileAt(Math.round(x), Math.round(z)), place = world.placeAt(x * 2, z * 2);
+      if (!place || place.islandId !== id || t.kind === 'building' || t.kind === 'pillar' || t.kind === 'wall') continue;
+      top = Math.max(top, t.base);
+      const line = living.relief.islands[id].snowLine;
+      if (line !== null && line > 0) { if (t.ground === 'snow' && t.base < line) snowBelow++; if (t.base >= line + 3 && t.ground !== 'snow' && t.kind !== 'road' && t.kind !== 'mud') bareAbove++; }
+    }
+    assert.ok(top >= peak * 0.9 && top <= peak, id + ' culmine à ' + top + ' m pour ' + peak + ' m');
+    assert.equal(snowBelow, 0, id + ' : pas de neige sous la limite');
+    assert.equal(bareAbove, 0, id + ' : neige au-dessus de la limite');
+  }
+  assert.ok(living.relief.built.calderTowerMax < living.relief.islands.calder.peak);
+});
+
+test('roads have a type per island, rails stay where the bible allows them, zones stand on terraces', () => {
+  const kindsNear = (id, half) => new Set(around(id, half, 3).map(t => t.kind));
+  assert.ok(kindsNear('4.3', 200).has('rail'), 'voie ferrée et métro dans Midtown');
+  assert.ok(kindsNear('5.2', 260).has('rail'), 'fret du port de Steelwater');
+  for (const id of ['14.1', '9.4', '13.3', '7.1']) assert.ok(!kindsNear(id, 300).has('rail'), 'aucune voie ferrée près de ' + id);
+  // A wild island has dirt tracks, not asphalt: the way out of the poachers' camp is mud.
+  const camp = world.sites.find(site => site.id === '9.4'), [cx, cz] = A.tileAtV1(map, camp.x, camp.z);
+  let mud = 0, asphalt = 0;
+  for (let z = cz - 300; z <= cz + 300; z += 3) for (let x = cx - 300; x <= cx + 300; x += 3) { const t = world.tileAt(x, z); if (Math.hypot(x - cx, z - cz) > 80) { if (t.kind === 'mud') mud++; if (t.kind === 'road') asphalt++; } }
+  assert.ok(mud > 50 && asphalt === 0, 'pistes de terre sur Verdant : ' + mud + ' / ' + asphalt);
+  // Every built zone is level at the altitude of its anchor.
+  for (const site of world.sites.filter(item => ['village', 'town', 'industrial', 'camp'].includes(item.stamp))) {
+    const alt = world.siteAltitude(site.id), [sx, sz] = A.tileAtV1(map, site.x, site.z);
+    for (const [dx, dz] of [[6, 0], [-6, 0], [0, 6], [0, -6]]) { const t = world.tileAt(sx + dx, sz + dz); if (t.kind !== 'water' && t.kind !== 'ford') assert.ok(t.base >= alt - 1 && t.base <= alt + 16, site.id + ' : ' + t.base + ' pour une terrasse à ' + alt); }
+  }
+  // Transport lines on the ground have a course that follows their road or their rails.
+  for (const line of living.lines) {
+    const cls = living.transports[line.kind].class;
+    if (cls !== 'rail' && cls !== 'route') continue;
+    const path = world.linePaths[line.id];
+    assert.ok(path && path.length > 2, 'tracé de la ligne ' + line.id);
+    let on = 0;
+    for (const [x, z] of path) { const k = world.tileAt(Math.floor(x / 2), Math.floor(z / 2)).kind; if (k === (cls === 'rail' ? 'rail' : 'road') || k === 'mud' || k === 'rail' || k === 'road') on++; }
+    assert.ok(on / path.length > 0.6, line.id + ' suit sa voie : ' + (on / path.length).toFixed(2));
+    // Review: no line climbs a building; buses stay at street level through the blocks of Calder (a terminus may be inside one).
+    const onRoofs = path.slice(1, -1).filter(([x, z]) => world.tileAt(Math.floor(x / 2), Math.floor(z / 2)).kind === 'building').length;
+    assert.equal(onRoofs, 0, line.id + ' passe sur ' + onRoofs + ' immeubles');
+  }
+});
+
+test('flora follows the climate: cactus only in the desert, burnt trees in the quarantine, reeds in the marsh, crops on the farm', () => {
+  const count = (id, half) => { const c = {}; for (const t of around(id, half, 3)) c[t.kind] = (c[t.kind] ?? 0) + 1; return c; };
+  assert.ok((count('1S.1', 300).cactus ?? 0) > 5, 'cactus à Redmesa');
+  assert.ok((count('1N.3', 300).deadtree ?? 0) > 20, 'arbres brûlés autour du site de l’incident');
+  assert.ok((count('12.1', 300).reed ?? 0) > 20, 'roseaux des bayous');
+  assert.ok((count('2.7', 400).crop ?? 0) > 200, 'cultures de Harvest Flats');
+  for (const id of ['13.3', '2.1', '9.8', '14.1']) assert.equal(count(id, 300).cactus ?? 0, 0, 'aucun cactus près de ' + id);
+  for (const id of ['13.3', '2.1', '7.1']) assert.equal(count(id, 300).palm ?? 0, 0, 'aucun palmier près de ' + id);
+  // Giants of the canopy stand above the jungle of Verdant.
+  assert.ok(around('9.8', 300, 2).some(t => t.kind === 'tree' && t.height - t.base >= 30), 'géants de la canopée');
+});
+
+test('props: each island draws from its own set, on open flat ground or a street, never on a transport way, in water or on a building', () => {
+  // Tiles under the centre line of the ground transport lines.
+  const lineTiles = new Set();
+  for (const path of Object.values(world.linePaths)) for (let i = 1; i < path.length; i++) {
+    const [ax, az] = path[i - 1], [bx, bz] = path[i], steps = Math.ceil(Math.hypot(bx - ax, bz - az));
+    for (let k = 0; k <= steps; k++) { const x = Math.floor((ax + (bx - ax) * k / steps) / 2), z = Math.floor((az + (bz - az) * k / steps) / 2); lineTiles.add(x + ':' + z); }
+  }
+  const allowed = id => { const set = living.props.islands[id]; assert.ok(set, 'jeu de props pour ' + id); return new Set([...set.zone, ...(set.road ?? []), ...(set.wild ?? []), 'lamp']); };
+  const seen = {};
+  for (const id of ['4.3', '2.4', '1N.4', '14.3', '14.1', '1S.3', '5.1', '12.2', '9.4', '13.1']) {
+    const site = world.sites.find(item => item.id === id), [cx, cz] = A.tileAtV1(map, site.x, site.z), islandId = world.placeAt(site.x, site.z).islandId;
+    let count = 0, tiles = 0;
+    for (let z = cz - 120; z <= cz + 120; z += 2) for (let x = cx - 120; x <= cx + 120; x += 2) {
+      const t = world.tileAt(x, z), cached = map.sample(x, z);
+      tiles++;
+      assert.equal(cached.prop, t.prop, 'cache et calcul direct donnent le même prop');
+      if (!t.prop) continue;
+      count++;
+      const here = world.placeAt(x * 2, z * 2)?.islandId;
+      assert.ok(allowed(here).has(t.prop), t.prop + ' n’appartient pas à ' + here);
+      // Parked cars and street furniture may stand on the streets of a town grid, never on a way a transport line runs on.
+      assert.ok(!['water', 'ford', 'building', 'roof', 'wall', 'pillar', 'crate', 'rail'].includes(t.kind), t.prop + ' sur ' + t.kind);
+      assert.ok(t.kind !== 'road' || t.prop === 'lamp' || (living.props.islands[here].road ?? []).includes(t.prop), t.prop + ' sur une rue');
+      assert.ok(!lineTiles.has(x + ':' + z), t.prop + ' sur le trajet d’une ligne en ' + x + ',' + z);
+      assert.equal(t.height, t.base, t.prop + ' sur un arbre ou un buisson');
+      seen[islandId] = (seen[islandId] ?? new Set()).add(t.prop);
+    }
+    // The open savanna has few props: termite mounds and rocks only.
+    assert.ok(count > (id === '14.1' ? 2 : 10) && count / tiles < 0.12, id + ' : ' + count + ' props sur ' + tiles + ' tuiles');
+  }
+  // Coherence: lamp posts light the towns, termite mounds stay in the savanna, containers on the docks.
+  assert.ok(seen.calder.has('lamp') && seen.calder.has('car'));
+  assert.ok(seen.tallgrass.has('termite') && !seen.calder.has('termite'));
+  assert.ok(seen.steelwater.has('container') && !seen.hollowpine.has('container'));
+  assert.ok(seen.grayhaven.has('wreck-car') && !seen.grayhaven.has('car'), 'Grayhaven n’a que des épaves');
+});
+
+test('named places of the eleven other islands and Ironhook stand in the world, at the altitude of their zone', () => {
+  const built = new Set(['building', 'roof', 'pillar', 'wall', 'ruin', 'crate']);
+  const expect = {'1N.2': 'wall', '1N.3': 'roof', '1S.2': 'roof', '1S.4': 'pillar', '1S.5': 'wall', '2.1': 'building', '2.2': 'pillar', '2.5': 'building', '2.7': 'pillar',
+    '3.2': 'pillar', '7.1': 'roof', '7.3': 'building', '8.1': 'building', '9.1': 'rock', '9.5': 'roof', '11.4': 'pillar', '13.2': 'building', '14.2': 'roof', '14.3': 'roof', 'I.1': 'wall'};
+  for (const [id, kind] of Object.entries(expect)) {
+    const site = world.sites.find(item => item.id === id), stamp = site.stamp, alt = world.siteAltitude(id);
+    // Small landmarks (a watch tower is 4 tiles) are searched tile by tile near the anchor; enclosures up to 260 tiles out.
+    const tiles = around(id, 260, 2), have = [...around(id, 100, 1), ...tiles].filter(t => t.kind === kind);
+    assert.ok(have.length > 0, id + ' (' + stamp + ') : aucune tuile ' + kind);
+    assert.ok(tiles.filter(t => built.has(t.kind)).length > 20, id + ' (' + stamp + ') est bâti');
+    assert.ok(have.every(t => t.base >= alt - 1), id + ' est posé sur la terrasse de sa zone (' + alt + ' m)');
+  }
+  // Harbours and the stilt village are built over the water: decks just above the sea.
+  for (const id of ['3.3', '13.1']) assert.ok(around(id, 220, 2).some(t => t.kind === 'road' && t.height === 0.5), id + ' a des pontons sur l’eau');
+  // Bayou Cross stands inland on stilts: houses and walkways among shallow water.
+  const bayou = around('12.2', 160, 2);
+  assert.ok(bayou.some(t => t.kind === 'roof') && bayou.filter(t => t.kind === 'ford').length > 100 && bayou.some(t => t.kind === 'road'), 'maisons sur pilotis dans le bayou');
+  // The wreck of the Meridian lies on the reef of The Shallows.
+  assert.ok(around('10.3', 140, 2).some(t => t.kind === 'building' && t.height >= 9), 'coque de l’épave');
+  // The pyramid of the altar is climbed by its steps.
+  assert.ok(Math.max(...around('9.1', 60, 1).map(t => t.height)) >= 18 + world.siteAltitude('9.1'), 'pyramide à degrés de 18 m');
+});
+
+test('sea routes stay on the water from quay to quay, and each quay is near its stop', () => {
+  const routes = living.seaRoutes.lines, metres = source.scale * 1000;
+  const places = new Map([...source.islands.flatMap(i => i.zones), ...source.chain.zones, ...source.islets.flatMap(i => i.zones ?? [])].map(zone => [zone.id, zone.at]));
+  for (const rig of source.seaZone.rigs) places.set('sea:' + rig.id, rig.center);
+  const sea = living.lines.filter(line => living.transports[line.kind].class === 'mer');
+  assert.deepEqual(Object.keys(routes).sort(), sea.map(line => line.id).sort(), 'une route par ligne de mer');
+  for (const line of sea) {
+    const points = routes[line.id], shallow = line.kind === 'barge';
+    for (let i = 1; i < points.length; i++) {
+      const [ax, az] = points[i - 1], [bx, bz] = points[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 2));
+      for (let k = 0; k <= n; k++) {
+        const t = world.tileAt(Math.floor((ax + (bx - ax) * k / n) / 2), Math.floor((az + (bz - az) * k / n) / 2));
+        assert.ok(t.kind === 'water' || (t.kind === 'road' && t.height === 0.5) || (shallow && (['ford', 'mud', 'reed'].includes(t.kind) || (t.kind === 'road' && t.height <= 0.5))), line.id + ' passe sur ' + t.kind + ' en ' + ax + ',' + az);
+      }
+    }
+    for (const id of line.stops) {
+      const [px, pz] = places.get(id), x = px * metres, z = pz * metres;
+      const nearest = Math.min(...points.map(([qx, qz]) => Math.hypot(qx - x, qz - z)));
+      // A ferry quay is open water: from an inland stop (Bayou Cross) it lies on the coast, up to 6 km away.
+      assert.ok(nearest <= 6000, line.id + ' : quai à ' + Math.round(nearest) + ' m de ' + id);
+    }
+  }
 });
