@@ -11,12 +11,12 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: '941e1c102ea5d32f857163d9f5076aeb526c4a2f'
-      WRISTCOMP_CANDIDATE: '941e1c102ea5d32f857163d9f5076aeb526c4a2f'
+      ASSET_RACCORDS_SOURCE_COMMIT: '2e246acb670e03527fe869b0257590e4668db10c'
+      WRISTCOMP_CANDIDATE: '2e246acb670e03527fe869b0257590e4668db10c'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '941e1c102ea5d32f857163d9f5076aeb526c4a2f'
+          ref: '2e246acb670e03527fe869b0257590e4668db10c'
           persist-credentials: false
           fetch-depth: 4
           filter: blob:none
@@ -33,6 +33,12 @@ jobs:
             /build/
             /.openai/
             /tests/
+            /public/game/clan-ship/props/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
             /public/game/assets/v139/rig-gauntlets/wolf/
             /public/game/assets/v3/actors/yautja/hunter/
             /docs/qa/current-integration-20261103/
@@ -48,11 +54,11 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
       - name: Focused gameplay, active hunt, and control contracts
         run: |
-          node --experimental-strip-types --test --test-concurrency=2 tests/hunt-wristcomp.test.mjs tests/active-hunt-save.test.mjs tests/hunt-input-runtime.test.mjs tests/hunt-exploration-save-runtime.test.mjs
+          node --experimental-strip-types --test --test-concurrency=2 tests/hunt-wristcomp.test.mjs tests/control-bindings.test.mjs tests/control-bindings-runtime-wiring.test.mjs tests/active-hunt-save.test.mjs tests/hunt-input-runtime.test.mjs tests/hunt-exploration-save-runtime.test.mjs
       - name: Lint the wristcomp component and runtime
         if: ${{ !cancelled() }}
         run: |
-          node node_modules/eslint/bin/eslint.js app/game/HuntWristcomp.tsx app/game/HuntCanvas.tsx app/game/systems/huntWristcomp.ts app/game/systems/controlBindings.ts app/game/ExplorationMap.tsx tests/hunt-wristcomp.test.mjs
+          node node_modules/eslint/bin/eslint.js app/game/HuntWristcomp.tsx app/game/HuntCanvas.tsx app/game/systems/huntWristcomp.ts app/game/systems/controlBindings.ts app/game/ExplorationMap.tsx tests/hunt-wristcomp.test.mjs tests/control-bindings.test.mjs
       - name: Generate and check Next types
         if: ${{ !cancelled() }}
         run: |
