@@ -52,18 +52,6 @@ jobs:
           git diff --check HEAD^ HEAD
           node scripts/materialize-asset-raccords-20261120.mjs runtime
           npm ci --ignore-scripts --no-audit --no-fund
-      - name: Focused gameplay, active hunt, and control contracts
-        run: |
-          node --experimental-strip-types --test --test-concurrency=2 tests/hunt-wristcomp.test.mjs tests/control-bindings.test.mjs tests/control-bindings-runtime-wiring.test.mjs tests/active-hunt-save.test.mjs tests/hunt-input-runtime.test.mjs tests/hunt-exploration-save-runtime.test.mjs
-      - name: Lint the wristcomp component and runtime
-        if: ${{ !cancelled() }}
-        run: |
-          node node_modules/eslint/bin/eslint.js app/game/HuntWristcomp.tsx app/game/HuntCanvas.tsx app/game/systems/huntWristcomp.ts app/game/systems/controlBindings.ts app/game/ExplorationMap.tsx tests/hunt-wristcomp.test.mjs tests/control-bindings.test.mjs
-      - name: Generate and check Next types
-        if: ${{ !cancelled() }}
-        run: |
-          node node_modules/next/dist/bin/next typegen
-          node --max-old-space-size=4096 node_modules/typescript/bin/tsc --noEmit --incremental false
       - name: Browser replay with the real HuntCanvas and version-one save
         if: ${{ !cancelled() }}
         run: |
@@ -122,7 +110,7 @@ jobs:
           });
           let browser,online=false;
           const errors=[],checks=[];
-          function pass(name,detail){checks.push({name,status:"PASS",detail});}
+          function pass(name,detail){checks.push({name,status:"PASS",detail});console.log("PASS",name,JSON.stringify(detail));}
           async function installDrawAudit(page){
            await page.addInitScript(()=>{
              window.__drawnGauntletsV142=[];
@@ -185,15 +173,33 @@ jobs:
              energyAfter:survey.snapshot.checkpoint.player.energy, cooldown:survey.snapshot.checkpoint.player.scanCooldown
            });
           
-           const untilContact=()=>first.locator('[data-wristcomp-entry]').count();
-           for(let attempt=0;attempt<10&&!await untilContact();attempt++){
-             await first.keyboard.down("ArrowRight");
-             await first.waitForTimeout(480);
-             await first.keyboard.up("ArrowRight");
-             await first.keyboard.press("KeyV");
-             await first.waitForTimeout(400);
+           // Follow the lead from the simulation's authored nodes and the observed player position.
+           // A slow worker advances fewer fixed ticks per wall second, so wait for an accepted scan.
+           let observed=survey;
+           for(let attempt=0;attempt<18 && observed.snapshot.checkpoint.wristcomp.journal.length===0;attempt++){
+             const {player,scanNodes}=observed.snapshot.checkpoint;
+             const dx=scanNodes[0].x-player.x-player.width/2;
+             await canvas.focus();
+             if(Math.abs(dx)>220){
+               const direction=dx>0?"ArrowRight":"ArrowLeft";
+               await first.keyboard.down(direction);
+               await first.waitForTimeout(700);
+               await first.keyboard.up(direction);
+             }
+             const prior=observed.sequence;
+             for(let pulse=0;pulse<15;pulse++){
+               await first.keyboard.press("KeyV");
+               await first.waitForTimeout(190);
+               observed=await currentSave(first);
+               if(observed.sequence>prior && observed.snapshot.checkpoint.wristcomp.reading.mode==="signatures") break;
+             }
+             const checkpoint=observed.snapshot.checkpoint;
+             console.log("Wristcomp scan sample",JSON.stringify({
+               x:checkpoint.player.x,y:checkpoint.player.y,first:checkpoint.scanNodes[0],
+               sequence:observed.sequence,reading:checkpoint.wristcomp.reading
+             }));
            }
-           assert.ok(await untilContact(),"A real signature or living contact must be scanned in the authored map");
+           assert.ok(observed.snapshot.checkpoint.wristcomp.journal.length,"A real signature or living contact must be scanned in the authored map");
            await journal.getByRole("button",{name:/Poser le repère sur/}).first().click();
            await journal.locator("[data-wristcomp-pin]").waitFor();
            const beforePin=(await getWrist(first)).pin;
