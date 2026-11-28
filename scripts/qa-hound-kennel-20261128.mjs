@@ -78,11 +78,6 @@ function preparedResident(id, shipId) {
     assert.equal(result.accepted, true, result.message);
     dock = result.state;
   }
-  const legacyProgression = api.loadShipProgression(save);
-  const progression = api.normalizeShipProgression(api.selectShip({
-    ...legacyProgression, unlockedShipIds: [...new Set([...legacyProgression.unlockedShipIds, shipId])],
-  }, shipId), save);
-  assert.equal(progression.selectedShipId, shipId);
   save = { ...save, clanShipDocking: dock };
   const at = (action, roomId = "clan-archives") => {
     const result = api.actCompanionResidence({ ...action, ownerCreatedAt: owner, expectedRevision: save.companionResidence?.revision ?? 0 }, {
@@ -112,7 +107,22 @@ function preparedResident(id, shipId) {
   at({ type: "fund-refit", id }, "launch-airlock");
   at({ type: "complete-refit", id }, "launch-airlock");
   save.homeworld.locationV77 = seed.homeworld.locationV77;
+  const parsed = api.parseSaveImport(JSON.stringify(save));
+  assert(parsed.save && !parsed.failure, "resident campaign export: " + parsed.failure);
+  save = parsed.save;
   assert.deepEqual(api.residentKennelAdmissionsV147(save, shipId), [id]);
+  // The original hull needs no sidecar. The carrier fixture writes a canonical
+  // one against the final campaign, after the return adds its trophy.
+  if (shipId === "classic-predator-spaceship") return { save, progression: null };
+  const state = api.createDefaultShipProgression(save);
+  const choice = api.selectShip({ ...state, unlockedShipIds: [...new Set([...state.unlockedShipIds, shipId])] }, shipId);
+  const keys = new Map([[api.SAVE_STORAGE_KEY, JSON.stringify(save)]]);
+  const storage = { getItem: key => keys.get(key) ?? null, setItem: (key, value) => keys.set(key, value) };
+  const written = api.writeShipProgressionWithStatus(choice, save, storage);
+  assert(written.persisted, "carrier sidecar: " + written.failure);
+  const progression = JSON.parse(keys.get(api.SHIP_PROGRESSION_STORAGE_KEY));
+  assert(api.validateCanonicalShipProgression(progression, save), "carrier sidecar must match the final receipt");
+  assert.equal(api.loadShipProgression(save, storage).selectedShipId, shipId);
   return { save, progression };
 }
 
@@ -300,7 +310,7 @@ try {
       await residentPage.evaluate(async ({ key, initial, progression, shipKey }) => {
         const setup = window.__houndProofCampaign;
         localStorage.setItem(key, JSON.stringify(initial));
-        localStorage.setItem(shipKey, JSON.stringify(progression));
+        if (progression) localStorage.setItem(shipKey, JSON.stringify(progression));
         const migration = await setup.migrateLegacyCampaignSlot();
         if (!migration.ok) throw new Error(migration.message);
         const slot = setup.loadCampaignSlots().slots.find(entry => entry.id === migration.slotId);
