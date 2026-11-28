@@ -1,0 +1,70 @@
+name: Émettre le manifeste exact campagne et Isles
+on:
+  push:
+    branches: [codex/qa-reprise-isles-217-manifeste-20261128]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    name: Archive textuelle du manifeste officiel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SOURCE_COMMIT: 'ceed8f86d204276cc2d633b034c3c81a642de0fe'
+      SOURCE_TREE: '74839eaefdfed2e9325a4da2b6f1150168b98969'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Extraire la source exacte et l'inventaire précédent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'ceed8f86d204276cc2d633b034c3c81a642de0fe'
+          filter: blob:none
+          persist-credentials: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/qa/current-integration-20261103/runtime-inputs.json
+            /docs/v111-runtime-freeze.json
+            /scripts/runtime-v113-inputs.json
+      - name: Charger les entrées suivies du manifeste et les assets Isles
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          python3 - <<'PY' > "$RUNNER_TEMP/sparse-qa-isles-217"
+          import json
+          import subprocess
+          from pathlib import Path
+          inputs = [
+            "/package.json", "/package-lock.json", "/app/", "/lib/", "/tests/", "/scripts/",
+            "/types/", "/desktop/", "/db/", "/drizzle/", "/worker/", "/build/", "/.openai/",
+            "/next.config.ts", "/next-env.d.ts", "/drizzle.config.ts", "/tsconfig.json", "/proxy.ts",
+            "/vite.config.ts", "/postcss.config.mjs", "/eslint.config.mjs",
+            "/docs/qa/current-integration-20261103/runtime-inputs.json",
+            "/docs/v111-runtime-freeze.json", "/content/the-pit/les-masques-brises/",
+            "/public/game/isles/", "/public/audio/",
+          ]
+          previous = Path("docs/qa/current-integration-20261103/runtime-inputs.json")
+          native_paths = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--name-only", "HEAD", "public/game"]).decode().split("\0")
+          inputs += ["/" + e["path"] for e in json.loads(previous.read_text())["entries"]]
+          declaration = Path("scripts/runtime-v113-inputs.json")
+          inputs += ["/" + p for p in json.loads(declaration.read_text())["sourceInputs"]]
+          inputs += ["/" + p for p in native_paths if "/v112/" in p]
+          print("\n".join(sorted(set(inputs))))
+          PY
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/sparse-qa-isles-217"
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          test -z "$(git status --porcelain)"
+      - name: Installer Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Installer les dépendances épinglées
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Émettre le manifeste officiel sans toucher à l'inventaire stocké
+        shell: bash
+        run: |
+          export ASSET_RACCORDS_SOURCE_COMMIT="$SOURCE_COMMIT"
+          node scripts/materialize-asset-raccords-20261120.mjs candidate
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
+          test -z "$(git status --porcelain --untracked-files=no)"
