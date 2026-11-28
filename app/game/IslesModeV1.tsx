@@ -254,7 +254,12 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
       return {moveX: move.x, moveZ: move.z, run: held("ShiftLeft", "ShiftRight"), jump: once("Space"), cloak: once("KeyC")};
     };
 
+    // Milliseconds spent per part of the frame since the last QA reset (scripts/perf-isles-archipelago-v1.mjs).
+    const timing: Record<string, number> = {};
+    const nowMs = () => performance.now();
+    const spent = (part: string, since: number) => { timing[part] = (timing[part] ?? 0) + nowMs() - since; };
     const simulate = (dt: number, first: boolean) => {
+      const simulateFrom = nowMs();
       const input = moveInput();
       if (!first) { input.jump = false; input.cloak = false; }
       if (match) {
@@ -286,9 +291,11 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
         }
         living.reacting = reactions;
         if (peopleRules.crews?.reactions) living.delays = islesVehicleDelaysStepV1(living.delays, reactions, peopleRules.crews.reactions, dt);
+        const vehiclesFrom = nowMs();
         living.vehicles = islesVehiclesAtV1(living.network, seconds + dt, {x: actor.x, z: actor.z, radius: 420}, {delays: living.delays})
           // Aircraft keep clear of the relief between two stops, whatever their cruise altitude.
           .map(v => v.cls === "air" && !v.stopped ? {...v, y: Math.max(v.y, Math.min(v.y + AIR_CLEARANCE, archipelago.tileAt(Math.floor(v.x / map.tileMeters), Math.floor(v.z / map.tileMeters)).height + AIR_CLEARANCE * Math.min(1, v.speed / 20)))} : v);
+        spent("vehicles", vehiclesFrom);
         const mine = living.riding ? living.vehicles.find(v => v.id === living.riding) : undefined;
         const was = living.riding ? before.find(v => v.id === living.riding) : undefined;
         if (first && once("KeyG")) {
@@ -324,9 +331,12 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
         const h = livingJson.hunter, note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
         const fired = first && once("KeyF") && seconds - living.plasmaAt >= h.plasmaSeconds && living.deadFor <= 0;
         if (fired) living.plasmaAt = seconds;
+        const faunaFrom = nowMs();
         const stepped = stepIslesFaunaV1(living.fauna, faunaRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
           noise: fired ? h.plasmaNoise : undefined}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight}, dt);
         living.fauna = stepped.state;
+        spent("fauna", faunaFrom);
+        const peopleFrom = nowMs();
         for (const event of stepped.events) {
           if (event.type === "attack" && living.deadFor <= 0 && !living.riding) { living.health -= event.damage; living.hurtAt = seconds; }
           if (event.type === "flushed") note("Envol : " + (livingJson.species[event.species as keyof typeof livingJson.species]?.label ?? event.species));
@@ -336,6 +346,7 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
           noise: fired ? h.plasmaNoise : undefined, riding: living.riding}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast}, dt,
           living.vehicles);
         living.people = lived.state;
+        spent("people", peopleFrom);
         for (const event of lived.events) {
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { living.health -= event.damage; living.hurtAt = seconds; }
           if (event.type === "report") note("Signalé : alerte " + event.level);
@@ -440,6 +451,8 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
         actor = stepIslesActorV1(actor, input, map, movement, cloak, dt).actor;
       }
       seconds += dt;
+      spent("simulate", simulateFrom);
+      timing.steps = (timing.steps ?? 0) + 1;
     };
 
     // Fixed scenery of the free hunt: the altar on the pyramid and Sœur-de-Pierre.
@@ -627,11 +640,13 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
       let turn = wantYaw - yaw; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
       yaw += turn * Math.min(1, dt * 10);
       zoomShown += (cameraTuning.zoomHalfHeights[zoom] - zoomShown) * Math.min(1, dt * 8);
+      const renderFrom = nowMs();
       const list = entities();
       const hourNow = worldHour() % 24;
       const night = match?.night ?? (free ? freeHuntClockV1(free, freeRules).night : archipelago ? hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo : undefined);
       scene.render({target: {x: actor.x + lead.x, y: archipelago ? actor.y : Math.max(0, actor.y) * 0.85, z: actor.z + lead.z}, feet: {x: actor.x, y: actor.y, z: actor.z},
         yaw, zoomHalfHeight: zoomShown, entities: list, thermal, night, seconds});
+      spent("render", renderFrom);
       labels();
       frames++;
       if (now - fpsAt >= 1000) { fps = Math.round(frames * 1000 / (now - fpsAt)); frames = 0; fpsAt = now; }
@@ -643,7 +658,8 @@ function IslesPlayV1({kind, seed, onQuit}: {kind: PlayKind; seed: number; onQuit
     if (process.env.NEXT_PUBLIC_ISLES_V1_QA === "1" && navigator.webdriver) {
       // Browser QA hooks (scripts/qa-isles-browser-v1.mjs); absent for players.
       window.__islesV1 = {
-        kind, actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(), rotation: () => rotation,
+        kind, actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(),
+        timing: (reset = false) => { const copy = {...timing}; if (reset) for (const key of Object.keys(timing)) delete timing[key]; return copy; }, rotation: () => rotation,
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: map.depth},
         travel: (x: number, z: number) => travelRef.current(x, z),
         fauna: () => living ? islesFaunaViewV1(living.fauna) : [],

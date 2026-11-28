@@ -741,6 +741,20 @@ Le mur de Grayhaven coupe l'île d'une côte à l'autre (environ 8 km), du nord 
 
 **Couloirs aériens.** Les avions et les hélicoptères ne volent plus en ligne droite : chaque ligne suit un couloir qui garde 150 m de sol sous son altitude de croisière, bâtiments compris, sauf à moins de 2,5 km d'un arrêt, où l'appareil monte ou descend. Le script `scripts/build-isles-air-routes-v1.mjs` calcule ces couloirs (clé `airRoutes`, règles `airCorridors`). L'hélicoptère d'ARGOS (H2), qui vole à 400 m, contourne ainsi deux crêtes entre Ironhook, Calder et Grayhaven.
 
+**Performances mesurées (28 novembre).** Le script `scripts/perf-isles-archipelago-v1.mjs` relève, dans six lieux, les images par seconde, le temps de chaque partie de l'image et le coût d'une minute simulée sans rendu (`production/qa/evidence/isles-performance-v1-20261128/`). Le navigateur du conteneur dessine en logiciel (SwiftShader) : ses images par seconde ne sont pas celles d'un joueur, mais les coûts du code du jeu sont réels.
+
+| Lieu | Images/s (logiciel) | Rendu, côté processeur (ms/image) | Simulation (ms/image) | Pas simulé (ms) | Triangles | Appels de dessin |
+| --- | --- | --- | --- | --- | --- | --- |
+| Verdant | 4,6 | 1,8 | 0,5 | 0,024 | 208 158 | 63 |
+| Calder Midtown | 4,1 | 2,5 | 1,2 | 0,032 | 178 134 | 119 |
+| Calder Downtown | 3,3 | 2,4 | 2,1 | 0,087 | 174 608 | 195 |
+| Hollowpine, forêt | 6,1 | 2,6 | 0,4 | 0,023 | 204 964 | 155 |
+| Tallgrass, savane | 5,3 | 1,6 | 0,3 | 0,013 | 172 034 | 98 |
+| The Shallows, en mer | 7,7 | 0,8 | 0,8 | 0,021 | 101 814 | 42 |
+
+- **Ce que la mesure a corrigé.** Les véhicules prenaient jusqu'aux deux tiers du pas simulé, même en pleine mer : chaque pas plaçait tous les véhicules de l'archipel avant de garder les proches. Une ligne dont le tracé reste loin du chasseur est maintenant sautée ; le coût des véhicules a été divisé par 4 à 25 selon le lieu, et le résultat est identique (test `tests/isles-crews-v1.test.mjs`).
+- **Ce qui reste.** Presque tout le temps d'une image (130 à 300 ms ici) est le tracé des triangles par le processeur ; le code du jeu en prend moins de 5 ms. Sur une vraie carte graphique, 100 000 à 210 000 triangles et moins de 200 appels de dessin sont un budget modeste, mais il faut une mesure sur un vrai poste pour le confirmer.
+
 **Humains.** Civils, factions armées, police, alerte et code d'honneur sont dans l'archipel entier depuis la fiche [des humains](ISLES_HUMAINS_20261128.md), qui en donne le bilan.
 
 **Preuves.** Recette navigateur `scripts/qa-isles-archipelago-browser-v1.mjs` (sommet de l'Ember, horloge et météo, voyage sur le toit d'un métro, proie abattue à Tallgrass), captures 21 à 27 dans `production/qa/evidence/isles-archipel-v1-20261128/`. Les performances n'ont pas été mesurées sur une vraie carte graphique.

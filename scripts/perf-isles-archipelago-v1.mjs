@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+/** The Isles V1 · performance of the archipelago in Chromium, place by place: frames per second, milliseconds per
+ * part of the frame (render, people, wildlife, vehicles, the whole simulation), the cost of one simulated second,
+ * triangles, draw calls, instanced objects and JavaScript memory. Writes performance.json and a summary in the
+ * output folder. WebGL runs on SwiftShader (software): the render costs are those of a CPU rasteriser, not a
+ * player's graphics card; the simulation costs are those of the game code itself. */
+import {createHash} from 'node:crypto';
+import {once} from 'node:events';
+import {createServer} from 'node:http';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+import {chromium} from 'playwright-core';
+import postcss from 'postcss';
+import tailwind from '@tailwindcss/postcss';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const argv = process.argv.slice(2);
+const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
+const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-performance-v1-20261128'));
+const publicRoots = [path.join(root, 'public'), ...(option('--public', '') ? [path.resolve(option('--public'))] : [])];
+await mkdir(out, {recursive: true});
+const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
+createRoot(document.getElementById("root")).render(<CampaignFrontEnd SessionComponent={() => null}/>);`;
+const bundle = await build({stdin: {contents: entry, resolveDir: root, loader: 'tsx'}, bundle: true, write: false, format: 'esm',
+  platform: 'browser', jsx: 'automatic', outfile: 'isles.js', logLevel: 'silent', external: ['/game/*'], loader: {'.module.css': 'local-css'},
+  define: {'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_ISLES_V1_QA': '"1"'}, plugins: [{name: 'globals', setup(builder) {
+    builder.onLoad({filter: /\/app\/globals\.css$/}, async args => ({loader: 'css', resolveDir: path.dirname(args.path),
+      contents: (await postcss([tailwind({base: root})]).process(await readFile(args.path, 'utf8'), {from: args.path})).css}));
+  }}]});
+const js = bundle.outputFiles.find(file => file.path.endsWith('.js')).contents;
+const css = bundle.outputFiles.find(file => file.path.endsWith('.css')).contents;
+const server = createServer(async (request, response) => {
+  const url = new URL(request.url, 'http://x');
+  if (url.pathname === '/') { response.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'}); response.end('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yautja</title><link rel="stylesheet" href="/isles.css"><body><div id="root"></div><script type="module" src="/isles.js"></script>'); return; }
+  if (url.pathname === '/isles.js') { response.writeHead(200, {'Content-Type': 'text/javascript'}); response.end(js); return; }
+  if (url.pathname === '/isles.css') { response.writeHead(200, {'Content-Type': 'text/css'}); response.end(css); return; }
+  for (const base of publicRoots) {
+    const file = path.join(base, path.normalize(decodeURIComponent(url.pathname)));
+    if (!file.startsWith(base)) break;
+    try { const bytes = await readFile(file); response.writeHead(200); response.end(bytes); return; } catch { /* next root */ }
+  }
+  response.writeHead(404); response.end();
+});
+server.listen(0, '127.0.0.1'); await once(server, 'listening');
+const base = 'http://127.0.0.1:' + server.address().port;
+const report = {schema: 1, date: '2026-11-28', renderer: 'Chromium headless, WebGL2 via SwiftShader (software)', viewport: '1280 × 720', places: [], captures: []};
+const browser = await chromium.launch({executablePath: option('--chromium', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'),
+  args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const page = await (await browser.newContext({viewport: {width: 1280, height: 720}})).newPage();
+const errors = [];
+page.on('pageerror', error => errors.push(String(error)));
+page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) errors.push(message.text()); });
+const shot = async name => { const buffer = await page.screenshot(); await writeFile(path.join(out, name + '.png'), buffer);
+  report.captures.push({file: name + '.png', sha256: createHash('sha256').update(buffer).digest('hex')}); };
+const hook = (body, arg) => page.evaluate(([source, value]) => new Function('isles', 'arg', 'return (' + source + ')(isles, arg)')(window.__islesV1, value), [body.toString(), arg]);
+
+
+/** Measures one place: `seconds` of real frames, then one simulated minute run as fast as the browser can. */
+async function measure(id, label, setup) {
+  const site = size.sites.find(item => item.id === id);
+  await hook((isles, at) => isles.travel(at.x, at.z), {x: site.x, z: site.z});
+  if (setup) await setup(site);
+  await page.waitForTimeout(6000);
+  await hook(isles => isles.timing(true));
+  const frames = await page.evaluate(seconds => new Promise(resolve => {
+    const times = []; const start = performance.now();
+    const tick = now => { times.push(now); if (now - start < seconds * 1000) requestAnimationFrame(tick); else resolve(times); };
+    requestAnimationFrame(tick);
+  }), 10);
+  const live = await hook(isles => isles.timing(true));
+  const gaps = frames.slice(1).map((t, i) => t - frames[i]).sort((a, b) => a - b);
+  const count = gaps.length || 1;
+  const perFrame = part => Math.round((live[part] ?? 0) / count * 100) / 100;
+  // One simulated minute without rendering: the cost of the game logic alone.
+  const wall = await hook(isles => { const t0 = performance.now(); isles.advance(60); return performance.now() - t0; });
+  const sim = await hook(isles => isles.timing(true));
+  const stats = await hook(isles => isles.stats());
+  const living = await hook(isles => ({people: isles.people().length, animals: isles.fauna().length, vehicles: isles.living().vehicles.length}));
+  const memory = await page.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null);
+  await shot(id.replace(/[^\w.]/g, '_') + '-' + label.toLowerCase().replace(/[^a-z]+/g, '-'));
+  const place = {id, label, fps: Math.round(count / 10 * 10) / 10, frameMs: {median: Math.round(gaps[Math.floor(count / 2)] ?? 0), p95: Math.round(gaps[Math.floor(count * 0.95)] ?? 0)},
+    perFrameMs: {render: perFrame('render'), simulate: perFrame('simulate'), people: perFrame('people'), fauna: perFrame('fauna'), vehicles: perFrame('vehicles')},
+    simulatedMinute: {wallMs: Math.round(wall), perStepMs: Math.round(wall / (sim.steps || 1) * 1000) / 1000,
+      shares: Object.fromEntries(['people', 'fauna', 'vehicles'].map(part => [part, Math.round((sim[part] ?? 0) / (sim.simulate || 1) * 100) + ' %']))},
+    scene: stats, living, heapMb: memory};
+  report.places.push(place);
+  process.stdout.write(label + ' · ' + JSON.stringify(place) + '\n');
+}
+
+let size = null;
+try {
+  await page.goto(base + '/');
+  await page.locator('[data-menu-section=modes]').click();
+  await page.locator('[data-menu-action=the-isles]').click();
+  await page.locator('[data-isles-start=world]').click();
+  await page.waitForFunction(() => window.__islesV1?.kind === 'world', null, {timeout: 60000});
+  await page.locator('[data-isles-place]').waitFor({timeout: 60000});
+  await page.waitForTimeout(2500);
+  size = await hook(isles => isles.archipelago());
+  await hook(isles => isles.clock(60 * 12));
+  await measure('9.1', 'Verdant');
+  await measure('4.3', 'Calder Midtown');
+  await measure('4.1', 'Calder Downtown');
+  await measure('2.1', 'Hollowpine foret');
+  await measure('14.1', 'Tallgrass savane');
+  await measure('10.2', 'Shallows mer', async site => { await hook((isles, at) => isles.place(at.x + 1500, at.z + 1500, 0), site); });
+  report.errors = errors;
+  await writeFile(path.join(out, 'performance.json'), JSON.stringify(report, null, 2) + '\n');
+  const lines = ['| Lieu | Images/s | Image médiane / 95e (ms) | Rendu (ms/image) | Simulation (ms/image) | Personnes | Faune | Véhicules | Pas simulé (ms) | Triangles | Appels | Instances | Tas JS (Mo) |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...report.places.map(p => '| ' + [p.label, p.fps, p.frameMs.median + ' / ' + p.frameMs.p95, p.perFrameMs.render, p.perFrameMs.simulate, p.perFrameMs.people, p.perFrameMs.fauna, p.perFrameMs.vehicles,
+      p.simulatedMinute.perStepMs, p.scene.terrainTriangles, p.scene.drawCalls, p.scene.instances, p.heapMb].join(' | ') + ' |')];
+  await writeFile(path.join(out, 'summary.md'), lines.join('\n') + '\n');
+  process.stdout.write(lines.join('\n') + '\n');
+} finally {
+  await browser.close();
+  server.close();
+}
