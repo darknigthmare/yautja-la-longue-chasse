@@ -236,7 +236,8 @@ jobs:
            assert.equal(resumed.configuration.gauntletVariantId,"wolf");
            assert.ok(resumed.sequence>=beforeSequence);
            assert.deepEqual(resumed.snapshot.checkpoint.wristcomp.pin,beforePin);
-           await first.getByRole("button",{name:/Mettre en pause/}).click();
+           const resumePause=first.getByRole("dialog",{name:/Chasse en pause/});
+           if(!await resumePause.isVisible()) await first.getByRole("button",{name:/Mettre en pause/}).click();
            await first.locator("[data-map-wristcomp-pin]").waitFor();
            await first.locator("[data-wristcomp-pin]").getByRole("button",{name:"Retirer le repère"}).click();
            assert.equal((await getWrist(first)).pin,null);
