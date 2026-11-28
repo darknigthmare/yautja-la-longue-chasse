@@ -1,0 +1,52 @@
+name: Preserve verified original kennel portraits
+
+on:
+  push:
+    branches: [codex/chenil-portraits-inputs-20261128]
+
+permissions:
+  contents: write
+
+jobs:
+  original-art:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /.github/qa-inputs/chenil-portraits/
+            /app/game/data/residentHoundArtV147.json
+            /public/game/companions/actors-v1/silex.png
+            /public/game/companions/actors-v1/rhazor.png
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Validate the unmodified transparent PNGs and measured geometry
+        run: |
+          ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci --ignore-scripts --no-audit --no-fund
+          node .github/qa-inputs/chenil-portraits/assemble.mjs "$RUNNER_TEMP/chenil-portraits"
+      - name: Preserve the images and metadata even if ref publication is refused
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chenil-portraits-originaux
+          path: ${{ runner.temp }}/chenil-portraits
+          if-no-files-found: error
+      - name: Commit only the validated images and their measured registry
+        env:
+          OUTPUT_REF: codex/chenil-portraits-runtime-20261128
+          BASE_REF: 1f154bf0cd8c692cc3e3c3c75d6e2a359765f3fa
+        run: |
+          git fetch --no-tags origin "refs/heads/$OUTPUT_REF"
+          test "$(git rev-parse FETCH_HEAD)" = "$BASE_REF"
+          git switch --detach FETCH_HEAD
+          cp -r "$RUNNER_TEMP/chenil-portraits/." .
+          git add -- app/game/data/residentHoundArtV147.json public/game/companions/actors-v1/silex.png public/game/companions/actors-v1/rhazor.png
+          test "$(git diff --cached --name-only | wc -l)" = 3
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Add measured original sprites for Silex and Rhazor"
+          git push origin "HEAD:refs/heads/$OUTPUT_REF"
