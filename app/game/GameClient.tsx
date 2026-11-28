@@ -69,7 +69,7 @@ import React, {
 import HunterRigPreview from "./HunterRigPreview";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import { HOUND_KENNEL_LOCATION_V147 } from "./systems/huntingHoundsV147";
-import { activeKennelHoundV147, applyKennelActionV147, brecheAdmittedV147, kennelRefusalTextV147 } from "./systems/houndKennelV147";
+import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
 import { emptyCustomizationV146, outfitForModeV146 } from "./systems/hunterCustomizationV146";
 import { appearanceForModeV147 } from "./systems/hunterModeAppearanceV147";
@@ -5760,8 +5760,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     return false;
                   }
                   const current = saveRef.current;
-                  const admitted = brecheAdmittedV147(current, loadShipProgression(current).selectedShipId);
-                  const change = applyKennelActionV147(current, action, HOUND_KENNEL_LOCATION_V147, admitted);
+                  const admissions = residentKennelAdmissionsV147(current, loadShipProgression(current).selectedShipId);
+                  const change = applyKennelActionV147(current, action, HOUND_KENNEL_LOCATION_V147, admissions);
                   if (!change.ok) { setToast(kennelRefusalTextV147(change.reason)); return false; }
                   const persisted = persistSocialProgress({
                     houndsV147: change.houndsV147,
