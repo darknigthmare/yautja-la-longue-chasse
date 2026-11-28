@@ -5,6 +5,10 @@ import test from 'node:test';
 import ts from 'typescript';
 
 const source = fs.readFileSync('app/game/CampaignMainMenu.tsx', 'utf8');
+const origins = {
+  ORIGINS_V151: JSON.parse(fs.readFileSync('app/game/data/originsV151.json', 'utf8')).origins,
+  LEGACY_DEFAULT_ORIGIN_V151: /LEGACY_DEFAULT_ORIGIN_V151[^=]*=\s*"([^"]+)"/.exec(fs.readFileSync('app/game/systems/originsV151.ts', 'utf8'))[1],
+};
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
 const walk = node => Array.isArray(node) ? node.flatMap(walk) : !node || typeof node !== 'object' ? [] : [node, ...walk(node.props?.children)];
 const label = node => Array.isArray(node) ? node.map(label).join('') : node && typeof node === 'object' ? label(node.props?.children) : String(node ?? '');
@@ -24,6 +28,8 @@ function harness(catalog) {
     };
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx };
     if (name.includes('useMenuGamepad')) return { useMenuGamepad() {} };
+    // The origins of V151 are real data: the creation form lists them (the module itself pulls the whole origin chain).
+    if (name.includes('originsV151')) return origins;
     return { default: {} };
   } });
   const props = { catalog, busy: false, message: null, onRefresh() {}, onCreate: (...args) => calls.push(['create', ...args]), onContinue: (...args) => calls.push(['continue', ...args]), onLoad: (...args) => calls.push(['load', ...args]), onRecover: (...args) => calls.push(['recover', ...args]), onReplace: (...args) => calls.push(['replace', ...args]), onWorkspaceRecover: (...args) => calls.push(['recover-workspace', ...args]) };
@@ -55,7 +61,8 @@ test('new campaign selects the first empty owner slot and submits the trimmed op
   walk(tree).find(node => node.type === 'input').props.onChange({ target: { value: '  Kaail  ' } });
   tree = ui.render();
   walk(tree).find(node => node.type === 'form').props.onSubmit({ preventDefault() {} });
-  assert.deepEqual(ui.calls, [['create', 2, 'Kaail']]);
+  // A new campaign also carries its origin (V151), the legacy default unless another is chosen.
+  assert.deepEqual(ui.calls, [['create', 2, 'Kaail', origins.LEGACY_DEFAULT_ORIGIN_V151]]);
 });
 
 test('occupied campaigns require a pinned replacement confirmation; protected slots never offer it', () => {
@@ -72,7 +79,7 @@ test('occupied campaigns require a pinned replacement confirmation; protected sl
   tree=ui.render();assert.match(label(tree),/Chasseur 1/);assert.deepEqual(ui.calls,[]);
   ui.props.catalog=catalog([{...slots[0],revision:9,ownerCreatedAt:'other-owner'},...slots.slice(1)]);
   ui.button(ui.render(),'Confirmer le remplacement de la partie').props.onClick();
-  assert.deepEqual(ui.calls,[['replace',1,'',7,'owner-1']]);
+  assert.deepEqual(ui.calls,[['replace',1,'',7,'owner-1',origins.LEGACY_DEFAULT_ORIGIN_V151]]);
 });
 
 test('full archive catalog and pending transactions never offer destructive creation', () => {
@@ -82,7 +89,9 @@ test('full archive catalog and pending transactions never offer destructive crea
   ui.button(ui.render(), 'Nouvelle partie').props.onClick();
   ui.props.busy = true;
   const tree = ui.render();
-  assert.equal(walk(tree).filter(node => node.type === 'button' || node.type === 'input').every(node => node.props.disabled), true);
+  // A control is disabled by itself or by the fieldset that holds it (the origin choice is one disabled fieldset).
+  const insideDisabled = new Set(walk(tree).filter(node => node.type === 'fieldset' && node.props.disabled).flatMap(node => walk(node.props.children)));
+  assert.equal(walk(tree).filter(node => node.type === 'button' || node.type === 'input').every(node => node.props.disabled || insideDisabled.has(node)), true);
   walk(tree).find(node => node.type === 'form').props.onSubmit({ preventDefault() {} });
   assert.deepEqual(ui.calls, []);
 });
