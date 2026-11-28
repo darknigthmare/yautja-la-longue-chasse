@@ -13,7 +13,8 @@ const bundle = await build({
 export { makeGameState, stepGame, hurtPlayer, snapshot, captureCheckpoint, restoreCheckpoint,
   serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint };
 export { defaultSave } from "./save";
-export { MISSION_BY_ID } from "./data";`,
+export { MISSION_BY_ID } from "./data";
+export const decodeStoredCheckpoint = serialized => deserializeActiveHuntCheckpoint(JSON.parse(serialized));`,
     resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)),
     loader: "tsx",
   },
@@ -27,7 +28,6 @@ runInNewContext(bundle.outputFiles[0].text, {
   navigator: { getGamepads: () => [] },
 });
 const runtime = compiled.exports;
-const plain = value => JSON.parse(JSON.stringify(value));
 
 function fixture() {
   const save = runtime.defaultSave("2026-11-28T00:00:00.000Z");
@@ -36,6 +36,8 @@ function fixture() {
     false, false, 0, save.exploration);
   state.world = { ...state.world, platforms: [], covers: [], hazards: [], climbables: [] };
   state.enemies = [];
+  state.insertion.patrolIds = [];
+  state.insertion.alertedIds = [];
   state.player.health = state.player.maxHealth * 0.35;
   state.player.medicomps = 1;
   const input = {
@@ -99,8 +101,8 @@ test("a hit interrupts the paid application and a reload preserves its exact pro
   assert.equal(player.health, damagedHealth);
   assert.equal(player.medicomps, 0);
   assert.equal(player.medicompTreatment.remainingSeconds, remaining);
-  const checkpoint = plain(runtime.serializeActiveHuntCheckpoint(runtime.captureCheckpoint(f.state, "resume"), 0));
-  const decoded = runtime.deserializeActiveHuntCheckpoint(checkpoint);
+  const checkpoint = runtime.serializeActiveHuntCheckpoint(runtime.captureCheckpoint(f.state, "resume"), 0);
+  const decoded = runtime.decodeStoredCheckpoint(JSON.stringify(checkpoint));
   assert.ok(decoded);
   const restored = fixture();
   restored.state = runtime.restoreCheckpoint(restored.state, decoded.checkpoint, "resume");
@@ -141,14 +143,16 @@ test("pause freezes a treatment, and Second Wind still spends a separate availab
   f.tick(90);
   assert.equal(player.medicomps, 0);
   assert.equal(player.medicompTreatment, undefined);
-  assert.equal(player.health, player.maxHealth * (0.3 + 0.46));
+  assert.ok(Math.abs(player.health - player.maxHealth * 0.76) < 1e-8);
 });
 
 test("legacy checkpoints load without a treatment and an invalid treatment is rejected", () => {
   const f = fixture();
   const checkpoint = runtime.captureCheckpoint(f.state, "resume");
-  const legacy = plain(runtime.serializeActiveHuntCheckpoint(checkpoint, 0));
-  assert.equal(runtime.deserializeActiveHuntCheckpoint(legacy).checkpoint.player.medicompTreatment, undefined);
+  const legacy = runtime.serializeActiveHuntCheckpoint(checkpoint, 0);
+  const decoded = runtime.decodeStoredCheckpoint(JSON.stringify(legacy));
+  assert.ok(decoded);
+  assert.equal(decoded.checkpoint.player.medicompTreatment, undefined);
   for (const treatment of [
     { phase: "rest", remainingSeconds: 0.3, interrupted: true },
     { phase: "application", remainingSeconds: -1, interrupted: true },
@@ -156,7 +160,8 @@ test("legacy checkpoints load without a treatment and an invalid treatment is re
     { phase: "application", remainingSeconds: 0.4, interrupted: "true" },
   ]) {
     const corrupt = { ...checkpoint, player: { ...checkpoint.player, medicompTreatment: treatment } };
-    const encoded = plain(runtime.serializeActiveHuntCheckpoint(corrupt, 0));
-    assert.equal(runtime.deserializeActiveHuntCheckpoint(encoded), null);
+    const encoded = runtime.serializeActiveHuntCheckpoint(corrupt, 0);
+    assert.ok(encoded);
+    assert.equal(runtime.decodeStoredCheckpoint(JSON.stringify(encoded)), null);
   }
 });
