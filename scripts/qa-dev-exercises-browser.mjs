@@ -283,11 +283,11 @@ try {
     const ship = page.locator('[data-ship-interior="2.5d"]');
     await ship.locator("[data-ship-plan-toggle]").click();
     await ship.locator('[data-ship-guide="trophy-hall"]').click();
-    await ship.locator('[data-door-ready="true"]').filter({ has: page.locator('[data-ship-door-target="trophy-hall"]') }).waitFor();
+    await ship.locator('[data-door-ready="true"]').filter({ has: page.locator('[data-ship-door-target="trophy-hall"]') }).waitFor({ state: 'attached' });
     await ship.focus();
     await page.keyboard.press("KeyE");
     const hall = page.locator('[data-ship-room="trophy-hall"][data-trophy-hall-slots="4"]');
-    await hall.locator('[data-ship-service-target="trophy-hall"][data-service-ready="true"]').waitFor();
+    await hall.locator('[data-ship-service-target="trophy-hall"][data-service-ready="true"]').waitFor({ state: 'attached' });
     await hall.focus();
     await page.keyboard.press("KeyE");
     await page.locator('[data-trophy-hall-refit="available"]').getByRole("button", { name: "Agrandir la salle · 120 Marques" }).click();
