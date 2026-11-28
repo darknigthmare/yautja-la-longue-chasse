@@ -597,6 +597,136 @@ test("parry has one early active window and a deterministic cooldown", async () 
   assert.equal(melee.requestHuntMeleeParry(cooled).accepted, true);
 });
 
+test("a Wristblade riposte requires a live parry window and cannot strike another target", async () => {
+  const melee = await meleePromise;
+  const idle = melee.createHuntMeleeState();
+  const parry = melee.requestHuntMeleeParry(idle).state;
+  const start = (state, weapon = profile, targetId = "prey-a") =>
+    melee.requestHuntMeleeRiposte(state, weapon, -1, targetId);
+  assert.equal(start(idle).accepted, false);
+  assert.equal(start(parry).accepted, false);
+  assert.equal(melee.huntMeleePhaseLabel(parry), "PARADE");
+
+  const missed = melee.stepHuntMeleeCombat(
+    parry,
+    melee.HUNT_MELEE_PARRY_ACTIVE_SECONDS + 0.01,
+  ).state;
+  assert.equal(start(melee.consumeHuntMeleeParry(missed, "prey-a")).accepted, false);
+
+  const ready = melee.consumeHuntMeleeParry(parry, "prey-a");
+  assert.equal(melee.huntMeleePhaseLabel(ready), "RIPOSTE PRÊTE");
+  assert.equal(melee.consumeHuntMeleeParry(ready, "prey-b").riposte.targetId, "prey-a");
+  assert.equal(start(ready, { ...profile, weaponId: "combistick" }).accepted, false);
+  assert.equal(start(ready, profile, "prey-b").accepted, false);
+  assert.equal(start(melee.cancelHuntMeleeAttack(ready)).accepted, false);
+  assert.equal(
+    start(melee.stepHuntMeleeCombat(ready, melee.HUNT_MELEE_RIPOSTE_WINDOW_SECONDS).state).accepted,
+    false,
+  );
+
+  const restoredReady = melee.normalizeHuntMeleeState(JSON.parse(JSON.stringify(ready)));
+  const request = start(restoredReady);
+  assert.equal(request.started, true);
+  assert.equal(request.state.riposte, null);
+  assert.equal(request.state.facing, -1);
+  assert.equal(request.state.lockedTargetId, "prey-a");
+  assert.equal(melee.currentHuntMeleeAttack(request.state).damage, profile.damage * 1.5);
+  assert.equal(melee.currentHuntMeleeAttack(request.state).isExecution, false);
+
+  const active = advanceToActive(melee, request.state);
+  assert.equal(melee.canHuntMeleeHitTarget(active, "prey-a"), true);
+  assert.equal(melee.canHuntMeleeHitTarget(active, "prey-b"), false);
+  assert.equal(melee.isHuntMeleeDodgeInvulnerable(active), false);
+  const registered = melee.registerHuntMeleeTargetHit(active, "prey-a");
+  const restoredHit = melee.normalizeHuntMeleeState(JSON.parse(JSON.stringify(registered)));
+  assert.equal(melee.canHuntMeleeHitTarget(restoredHit, "prey-a"), false);
+  assert.equal(melee.canHuntMeleeHitTarget(restoredHit, "prey-b"), false);
+  assert.equal(start(restoredHit).accepted, false);
+
+  const { riposte, ...legacyIdle } = ready;
+  assert.equal(melee.normalizeHuntMeleeState(legacyIdle).riposte, null);
+  assert.equal(melee.normalizeHuntMeleeState({ ...ready, riposte: { ...riposte, remainingSeconds: 0 } }).riposte, null);
+});
+
+test("the native hunt routes a successful parry through normal melee collision and hit registration", async () => {
+  const melee = await meleePromise;
+  const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
+  const sourceFile = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const names = ["resolvePlayerMeleeParry", "playerMelee", "updatePlayerMeleeCombat"];
+  const declarations = names.map((name) => {
+    const declaration = sourceFile.statements.find(
+      (statement) => ts.isFunctionDeclaration(statement) && statement.name?.text === name,
+    );
+    assert.ok(declaration, name);
+    return declaration.getText(sourceFile);
+  });
+  const transpiled = ts.transpileModule(
+    `${declarations.join("\n")}\nexport { ${names.join(", ")} };`,
+    { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } },
+  );
+  const compiled = { exports: {} };
+  const messages = [];
+  const hits = [];
+  let barrier = false;
+  runInNewContext(transpiled.outputText, {
+    ...melee,
+    module: compiled,
+    exports: compiled.exports,
+    ACHERON_VACUUM_MISSION: "special",
+    equippedWeapon: () => ({ id: "wristblades" }),
+    effectiveWeaponStats: () => ({}),
+    effectiveArmorStats: () => ({ meleeDamageMultiplier: 1 }),
+    resolveHunterWeaponAttack: () => ({ ...profile, meleeReachPx: profile.reachPx, staminaCost: 8 }),
+    forceDecloak: (state) => { state.player.cloaked = false; },
+    huntStructuralBarrierV94: () => barrier,
+    damageEnemy: (_state, _mission, enemy, damage, sourceKind) => {
+      hits.push({ id: enemy.id, damage, sourceKind });
+    },
+    queueSound: () => undefined,
+    emitNoise: () => undefined,
+    announce: (_state, message) => { messages.push(message); },
+  });
+
+  const loadout = { armorId: "test" };
+  const inventory = { weaponUpgrades: { wristblades: 1 }, armorUpgrades: { test: 0 } };
+  const mission = { id: "ordinary" };
+  const attacker = {
+    id: "attacker", x: 278, y: 300, width: 36, height: 68, alive: true,
+    active: true, hitStunSeconds: 0, hitFlash: 0, attackCooldown: 0,
+  };
+  const state = {
+    phase: "active",
+    boss: { active: false, alive: false },
+    enemies: [{ ...attacker, id: "bystander" }, attacker],
+    world: { platforms: [] },
+    player: {
+      x: 200, y: 280, width: 72, height: 116, stamina: 100, facing: -1,
+      grounded: true, cloaked: true, activeWeaponSlot: 0, weaponAmmo: [-1, -1],
+      melee: melee.requestHuntMeleeParry(melee.createHuntMeleeState()).state,
+    },
+  };
+
+  assert.equal(compiled.exports.resolvePlayerMeleeParry(state, attacker), true);
+  assert.equal(state.player.melee.riposte.targetId, attacker.id);
+  assert.equal(compiled.exports.resolvePlayerMeleeParry(state, state.enemies[0]), false);
+  assert.deepEqual(hits, []);
+  compiled.exports.playerMelee(state, mission, loadout, inventory);
+  assert.equal(state.player.melee.actionKind, "riposte");
+  assert.equal(state.player.facing, 1);
+  assert.equal(state.player.stamina, 100 - 8 * melee.huntMeleeStaminaMultiplier("riposte"));
+  assert.equal(state.player.cloaked, false);
+  assert.deepEqual(hits, [], "starting a riposte must never damage immediately");
+
+  barrier = true;
+  compiled.exports.updatePlayerMeleeCombat(state, mission, state.player.melee.phaseRemainingSeconds, false);
+  assert.deepEqual(hits, [], "an obstruction blocks the attack even after a successful parry");
+  barrier = false;
+  compiled.exports.updatePlayerMeleeCombat(state, mission, 0.01, false);
+  compiled.exports.updatePlayerMeleeCombat(state, mission, 0.01, false);
+  assert.deepEqual(hits, [{ id: "attacker", damage: profile.damage * 1.5, sourceKind: "melee" }]);
+  assert.ok(messages.includes("Riposte des lames réussie."));
+});
+
 test("dodge exposes only an opening invulnerability window and directional movement", async () => {
   const melee = await meleePromise;
   const requested = melee.requestHuntMeleeDodge(melee.createHuntMeleeState(), -1);
