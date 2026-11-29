@@ -29,6 +29,9 @@ jobs:
             /public/**/*.json
             /public/**/*.geojson
             /docs/
+            /content/the-pit/
+            /.openai/
+            /build/
             /public/game/ships/
             /public/game/ship-interior/
             /public/game/assets/v3/actors/yautja/hunter/
