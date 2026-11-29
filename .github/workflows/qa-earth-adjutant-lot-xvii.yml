@@ -1,0 +1,31 @@
+name: Terre Adjutant · Contrats et rejeu
+on:
+  push:
+    branches: ['codex/verify-terre-adjutant-xvii-20261129']
+permissions:
+  contents: read
+jobs:
+  contrats:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'a09354910f8998e131426aff6e84db71bf260361'
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/game/systems/earthFieldContracts.ts
+            /app/game/systems/earthFieldAdjutant.ts
+            /tests/helpers/earth-field-route.mjs
+            /tests/earth-field-adjutant.test.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Résoudre les 18 trajets et rejouer le journal d'ordres
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a09354910f8998e131426aff6e84db71bf260361"
+          node --experimental-strip-types --test --test-concurrency=1 tests/earth-field-adjutant.test.mjs
