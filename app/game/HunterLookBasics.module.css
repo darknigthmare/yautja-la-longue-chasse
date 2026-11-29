@@ -88,3 +88,12 @@
   font: inherit;
   cursor: pointer;
 }
+
+.note {
+  margin: .3rem 0 1rem;
+  padding: .65rem .8rem;
+  border-left: 2px solid rgb(175 217 197 / .35);
+  color: #d3e3da;
+  font-size: .92rem;
+  line-height: 1.55;
+}
