@@ -16,7 +16,7 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: 'c7ae0ff62db394a0063d4e6adc1d517bb232e7ec'
+      ASSET_RACCORDS_SOURCE_COMMIT: '45eabd049832c0485b99e7923a4ad2d4157f7416'
       CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
       PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
       AUDIT_CHROME_CHANNEL: chrome
@@ -24,12 +24,12 @@ jobs:
       YAUTJA_QA_BASE_URL: http://127.0.0.1:3121
       YAUTJA_QA_MODE: compiled-app
       AUDIT_CHROME_EXECUTABLE: /usr/bin/google-chrome
-      YAUTJA_QA_RUNTIME_COMMIT: 'c7ae0ff62db394a0063d4e6adc1d517bb232e7ec'
+      YAUTJA_QA_RUNTIME_COMMIT: '45eabd049832c0485b99e7923a4ad2d4157f7416'
     steps:
       - name: Checkout the exact candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'c7ae0ff62db394a0063d4e6adc1d517bb232e7ec'
+          ref: '45eabd049832c0485b99e7923a4ad2d4157f7416'
           persist-credentials: false
           fetch-depth: 3
           filter: blob:none
@@ -315,7 +315,7 @@ jobs:
       - name: Jouer le choix indépendant des plaques et retrouver les couleurs en chasse
         if: ${{ !cancelled() && steps.server.conclusion == 'success' }}
         env:
-          ARMOR_QA_COMMIT: 'c7ae0ff62db394a0063d4e6adc1d517bb232e7ec'
+          ARMOR_QA_COMMIT: '45eabd049832c0485b99e7923a4ad2d4157f7416'
         run: |
           node scripts/qa-hunter-armor-plates.mjs
       - name: Preserve the compiled browser evidence
