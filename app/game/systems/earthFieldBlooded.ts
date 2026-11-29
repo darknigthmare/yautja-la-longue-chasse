@@ -75,7 +75,7 @@ export const BLOODED_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     goals: [
       goal("caimans", 2, 1, "Rive des caïmans", "Suivre les remous", "Les caïmans délaissent la branche qui avance sur l’eau.", { mode: "movement" }),
       goal("branch", 5, 2, "Sous la branche", "Déjouer le bond", "Nuit-Ronde retombe dans l’eau et se découvre un instant.", { mode: "movement", crouched: true, window: night }),
-      goal("strike", 8, 2, "Fenêtre à faible profondeur", "Engager à la mêlée", "L’échange de mêlée met fin à la traque de Nuit-Ronde.", { mode: "normal", window: night }),
+      goal("strike", 8, 2, "Fenêtre à faible profondeur", "Repérer la fenêtre de mêlée", "Nuit-Ronde regagne sa branche. Le recul du jaguar indique où reprendre la chasse.", { mode: "normal", window: night }),
     ],
     hazards: [hazard("Bond de Nuit-Ronde au ras de l’eau", [point(5, 2), point(6, 2), point(7, 2), point(8, 2)], 5, [1, 2], { cover: true, until: "strike" })],
   },
