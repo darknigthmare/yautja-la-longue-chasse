@@ -3446,3 +3446,29 @@ L’inventaire compte 67 missions raccordées, une mission partielle et aucune m
 - **REM112-07 · Classeur et compatibilité Excel** · Le contrôle OOXML et la reproduction des octets passent. Sur copie, le test LibreOffice de la métadonnée de filtre conserve les 22 plages avec l’option activée. Le nouveau classeur du lot utilise cette option. Une session Microsoft Excel Desktop disponible reste nécessaire pour la clôture. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244406274)
 
 - **REM112-08 · Repli terrestre chargé dans les marais** · Le moteur a joué 900 pixels sous la seconde route de Naraka avec 2,4 kg. La pause, le dépôt, la reprise et le décodage du point de chasse conservent la même pièce. Les parcours complets jusqu’à l’extraction demeurent à qualifier dans la matrice des armures et des charges. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244085856)
+
+## Lot XVI · Premiers parcours des chapitres encore vierges
+
+Le périmètre des 68 fiches de campagne reste à 67 raccordées et une partielle. Les chapitres ci-dessous ont leurs propres entrées. Le classeur distingue une première boucle jouable des étapes encore à produire.
+
+- **Queen Hunt · Descente** · La Descente jouable alterne passages, garde et attaque à l’ouverture. Une reine garde chaque cinquième palier. La remontée archive la chitine et les fragments royaux dans le registre local. Reste à faire · Classement en ligne, variantes de ruches et récompenses hors registre. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251375851)
+
+- **T‑CT‑02A · Les peaux** · Trois strates de déplacement, marée alternée et témoin civil. Le relevé se conserve et s’archive au retour à bord. Reste à faire · Traque de Viktor Sahl, fuite en bateau, jugement, trophée et contrats T‑CT‑02B/C. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251690842/job/141311124416)
+
+- **Planète réserve · Roche‑Voilée** · La prospection Elite permet de jouer les deux secteurs et reprend au pied d’une balise. Le retour archive le dossier de réserve. Reste à faire · Cession au rang Clan Leader, transfert ou relâche de proies, arènes et attaques. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251750104)
+
+- **Chenil · Apparat du chien** · Le chenil et le compagnon en chasse reprennent les mêmes pigments et la géométrie du sprite d’origine. Reste à faire · Exemples et planches d’apparence propres aux autres espèces de compagnon. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252114684/job/141312457332)
+
+- **Montures · Peau, motif et harnais** · L’atelier des montures utilise une finition par animal et le même rendu en chevauchée. Reste à faire · Dix recrutements de montures documentés restent à ouvrir. La monte hors de l’aire des convois suit ses propres parcours. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252114684/job/141312457332)
+
+- **Vaisseau · Coque, bannière et lumière** · Les couleurs suivent la coque personnelle active. L’habillage s’applique au sprite en vol, à la bannière sur le pont et à la lumière de la salle. Reste à faire · Livrées du navire de clan et pièces propres à l’Ancrage. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252269963)
+
+- **Trophées exposés · Patine, support et spot** · Patine, support et éclairage sont distincts et persistants dans la galerie personnelle. Le démontage termine l’installation. Reste à faire · Surfaces des expositions à domicile et dans les salles de l’Ancrage. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251845530)
+
+- **T‑CT‑03A · Les incendiaires** · Le front de feu change les trajets possibles. Le joueur suit les repères et choisit son dépôt de retour si la forêt est coupée. Reste à faire · Chasse de Rourke, résultat de l’affrontement, trophée et sorties T‑CT‑03B/C. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252495752/job/141313691977)
+
+- **Ancrage · Mise en service** · Le premier accostage rend l’atelier, la galerie et le chenil visitables. Le registre mémorise le parcours et les contrôles confirmés. Reste à faire · Services complets, aménagement et rattachement au navire de clan. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252597812)
+
+Les 60 contrats territoriaux et issues Elder figurent séparément dans l’inventaire. Quatre ont leur reconnaissance jouable et les 56 autres restent au stade de la fiche de mission. Les dix montures dont le recrutement reste à créer gardent également une entrée par espèce.
+
+[Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Suivi du lot XVI](../../production/YAUTJA_LOTS_P0_P3_LOT16_20261121.xlsx)

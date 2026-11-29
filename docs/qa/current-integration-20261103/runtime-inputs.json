@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 2917,
-  "bytes": 1292708420,
+  "files": 2943,
+  "bytes": 1293221293,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -75,13 +75,13 @@
     },
     {
       "path": "app/dev/exercise-fixtures.ts",
-      "bytes": 10551,
-      "sha256": "e76a2c285648c84cb9dafacd2454c305acb164232e6138bcce948e5292c04794"
+      "bytes": 10752,
+      "sha256": "6d647838e5072958a1ca99c5eb5c991a32da2408be4d140bbc063ce9bb6fb459"
     },
     {
       "path": "app/dev/exercise.tsx",
-      "bytes": 11421,
-      "sha256": "093ebf0b068cd8eeabaa71e720d41011ffe5f745258685f698ddc67eb60d949f"
+      "bytes": 12074,
+      "sha256": "6d093aa6edddaaeec95eecbc989f17a1060090f7fd47271cce67996b5da383dc"
     },
     {
       "path": "app/dev/isles-session.tsx",
@@ -115,8 +115,8 @@
     },
     {
       "path": "app/dev/updates.ts",
-      "bytes": 12032,
-      "sha256": "15fcc2aa390eda7b20e2d8abadc1fe8c62566fb2dc48b05f4add1adf25785012"
+      "bytes": 12547,
+      "sha256": "ff946ed80a8bfd477f0fdcc2937024c632a2d25dbb19699ec27f7b0b215e93c1"
     },
     {
       "path": "app/dialogues/page.tsx",
@@ -142,6 +142,16 @@
       "path": "app/game/AncientHearingR2M056Panel.tsx",
       "bytes": 6371,
       "sha256": "b0e24abff7dcbb52ed14c72df9c4a508a4c34cbceea2dde2e9e3f9d625b90c25"
+    },
+    {
+      "path": "app/game/AnimalAppearanceEditor.module.css",
+      "bytes": 999,
+      "sha256": "ea36ffe3e9047dc1ed45f03c82a059f38499d3a39dd298dc6d505f8bf9264572"
+    },
+    {
+      "path": "app/game/AnimalAppearanceEditor.tsx",
+      "bytes": 4322,
+      "sha256": "e08eb8707819c214b17b6a62d91f6f95a2e02f8c78333bd6463f11e843f7d7c8"
     },
     {
       "path": "app/game/BibleSceneCulturalV86.module.css",
@@ -245,8 +255,8 @@
     },
     {
       "path": "app/game/ClanChroniclePanel.tsx",
-      "bytes": 25966,
-      "sha256": "ecfa2b2507331636e8ae236a689686596d1a9653f627dd76dce740f837bae6bf"
+      "bytes": 26063,
+      "sha256": "15abd91972ff17f926e37e877b0fa538aaff6714a9bbdcf13a5a596f3ef2e50b"
     },
     {
       "path": "app/game/ClanHullExteriorV172.module.css",
@@ -710,13 +720,13 @@
     },
     {
       "path": "app/game/EarthOkavangoV171.module.css",
-      "bytes": 4361,
-      "sha256": "4404694c5fdcca542379a3d6f865cc810d5fc2413c56d318614954dbb52ce75b"
+      "bytes": 5953,
+      "sha256": "dae8916775e2bedd27034dc64927f3654a10ff023a610c079e88daca87b9dd40"
     },
     {
       "path": "app/game/EarthOkavangoV171.tsx",
-      "bytes": 25331,
-      "sha256": "ba5de75c52dddf81d7d6273b9e56287a8144d86e65cfa5ee26b803e56567ac78"
+      "bytes": 41735,
+      "sha256": "7fa7cf4aa17af5acfd860cfde0bcd5f63bcab3ba4157e05cd6d4f51bb09c6f90"
     },
     {
       "path": "app/game/EarthPlanetMapV126.module.css",
@@ -915,8 +925,8 @@
     },
     {
       "path": "app/game/GalaxyMapPanel.tsx",
-      "bytes": 47165,
-      "sha256": "fccbf2a1174e92eaf9f9751186dd906fd22e0220294f1f40e7b7edfab23f6f38"
+      "bytes": 47174,
+      "sha256": "611f545d1ac3d5d8a86ed1a47c2192d9122491571966b17936dad42b8c8a0a3f"
     },
     {
       "path": "app/game/GalaxyRouteDestinationContext.ts",
@@ -925,8 +935,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 483887,
-      "sha256": "fd5523affd1950f0d5c14bd86bdad9c78ee1bf1e033600067310725711628c54"
+      "bytes": 490487,
+      "sha256": "cb64bb35834bd081e6d2982d2466d5ab0dcec6463ce0c97507e35aafafad326d"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1629,14 +1639,19 @@
       "sha256": "e7ac9493fd55677e8383acdc070ff58a5638307c5b68c35fb47c6116333d3d41"
     },
     {
+      "path": "app/game/HoundAppearanceEditor.tsx",
+      "bytes": 4394,
+      "sha256": "c813dfa71e1f442e5cf64a16423b852fd6c0802b06ae99a5aa29e6b3e637fb66"
+    },
+    {
       "path": "app/game/HoundKennelPanelV147.module.css",
-      "bytes": 1965,
-      "sha256": "b3f2ab230988b6fdbdf0c92172da9570fe3337ca9fe5c53bda8ebd95edfbe701"
+      "bytes": 1966,
+      "sha256": "5e037abdc9a7e759e6c2d143a40107bf665357af41347ffa193fe474df20adc7"
     },
     {
       "path": "app/game/HoundKennelPanelV147.tsx",
-      "bytes": 8836,
-      "sha256": "e57f9753a4613fb309be2fe17d6ecda676070e4dbcd1da869db501ef445b1508"
+      "bytes": 9328,
+      "sha256": "cf26f0f44c13374b24b3d81645d1b9bcbaf4ba99c45c0a226ef32596aa6e7426"
     },
     {
       "path": "app/game/HouseMaterialsPanelV158.tsx",
@@ -1680,8 +1695,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 540344,
-      "sha256": "0d120d7be60e327eff56963a9eb5ce7e03f7aa574747288db136392a13c7187b"
+      "bytes": 540637,
+      "sha256": "f9bbf34fb66d47bb11607c96c77c25c797cd8b2938339c6171aba95cb260052e"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -1885,13 +1900,13 @@
     },
     {
       "path": "app/game/MobilityGarage.tsx",
-      "bytes": 16274,
-      "sha256": "78fc0c6049ff4371e5badbadae53eae847185fe32f41ff5c8c8ff6341f8c6a09"
+      "bytes": 16397,
+      "sha256": "7c59684cad0642fbd34cd076de1e46564df5749616572b18fb3a13c4a28ffbc4"
     },
     {
       "path": "app/game/MobilityMountsV153.tsx",
-      "bytes": 12224,
-      "sha256": "3edab22837823de6c4d1fd66f5628f33d239c002a980a6e8dbfa17b954235ae5"
+      "bytes": 12662,
+      "sha256": "f4fc7f93fb41c41e46996195ae3f8f71b09b57edb414c7f9a21b80ead5332888"
     },
     {
       "path": "app/game/MountExpeditionV153.module.css",
@@ -1905,8 +1920,8 @@
     },
     {
       "path": "app/game/MountRidingYardV156.tsx",
-      "bytes": 17042,
-      "sha256": "c9823061acf3f1cafbecbc4e57fa1e1ff1d267c210f1d24d268d23f1e8d0955e"
+      "bytes": 18082,
+      "sha256": "ec9f7b778874eff9bb338804df73e3668595da1d52e055e65d64523932e2456b"
     },
     {
       "path": "app/game/NurseryPrologueScreen.module.css",
@@ -2269,6 +2284,16 @@
       "sha256": "b34d98cab1728089928d2bb4542d67d9f5f0a8047f189873bf223506ef02c8fc"
     },
     {
+      "path": "app/game/PlayerAnchorage.module.css",
+      "bytes": 1918,
+      "sha256": "0de51145edf4966204d12e83e8b962fd17594de498d1d375f00dd47d968f6c60"
+    },
+    {
+      "path": "app/game/PlayerAnchorage.tsx",
+      "bytes": 5356,
+      "sha256": "4602c5fe3ae3094acfdab16f2444f85ddbf6c9a936388bffba37f46e1dc0ab8d"
+    },
+    {
       "path": "app/game/QuatzaRijScene.module.css",
       "bytes": 2833,
       "sha256": "2fe55b00132da1f04f8eea73fd3bb59ca568b9ec74a8cdc1f9293b43e04d274d"
@@ -2279,9 +2304,19 @@
       "sha256": "b4b5d50594a52041ae646e7f2c59c4a53d676c699e46c0b8cbbe77e2d13775a7"
     },
     {
+      "path": "app/game/QueenDescentScene.module.css",
+      "bytes": 975,
+      "sha256": "513fe909e83c7fb71c4924fbe8d96853d9a4f36bc870394d2624813b13b06ff3"
+    },
+    {
+      "path": "app/game/QueenDescentScene.tsx",
+      "bytes": 4566,
+      "sha256": "ae2155f4924ac6b5beb1255158f588a4199bce1fdf35cce08f18d012d370fe13"
+    },
+    {
       "path": "app/game/QueenHuntPanelV163.tsx",
-      "bytes": 4800,
-      "sha256": "86676aa5299922afae6b1837a073d00bba982ae557e7d7fa11c9bc277125ef7a"
+      "bytes": 5058,
+      "sha256": "b911521a54c6568eabd55274e305da27182a73b461a437f451bfcc2a958ed68c"
     },
     {
       "path": "app/game/RecentFaunaReferencesV85.tsx",
@@ -2297,6 +2332,16 @@
       "path": "app/game/RecentSpriteLibraryV85.tsx",
       "bytes": 10347,
       "sha256": "c8650156b8019877e294b9ad684453c9a052052c190746ed154113d0f2bf41ed"
+    },
+    {
+      "path": "app/game/ReserveSurveyPanel.module.css",
+      "bytes": 1349,
+      "sha256": "90c8ecb889283f8a62720d61cc7d7235c768a6baa8be950f59cbf791e3c99c3e"
+    },
+    {
+      "path": "app/game/ReserveSurveyPanel.tsx",
+      "bytes": 6074,
+      "sha256": "d7c81a0c04cdf15f649f4af68d22c494dd355e5d8674096d50c1088d1f3631ce"
     },
     {
       "path": "app/game/ResidenceLifePanelV150.tsx",
@@ -2324,6 +2369,16 @@
       "sha256": "0e96d50521be2cf7be685376f06f6e9af5f43bf3d5a0c1a6d404569c3097f53d"
     },
     {
+      "path": "app/game/ShipAppearancePanel.module.css",
+      "bytes": 1835,
+      "sha256": "82e5196213dabfae08aa3448ccea8d94f2fb4f1b30b4697db042ff9e00e77724"
+    },
+    {
+      "path": "app/game/ShipAppearancePanel.tsx",
+      "bytes": 3296,
+      "sha256": "749324a5f956fbc02e6c19fad7b648ad3fac30a90af8774a8814076ee7c4ecf5"
+    },
+    {
       "path": "app/game/ShipFlightDrillV87.module.css",
       "bytes": 2659,
       "sha256": "5a29980d46cd5b0f82f89e8512462ce865fb2c3605c61b3b395d45799495bcd3"
@@ -2335,18 +2390,23 @@
     },
     {
       "path": "app/game/ShipHub.tsx",
-      "bytes": 60301,
-      "sha256": "d9600a64d03546b26764304b9d075868cf9b9ba6fba63a48eed7fdc956843c1a"
+      "bytes": 61164,
+      "sha256": "9d86150d13cdd88e3750d237b7d5a0ce420af8992f8ce18e570593aee68af3a2"
+    },
+    {
+      "path": "app/game/ShipHullImage.tsx",
+      "bytes": 1011,
+      "sha256": "fce3ce40c2ff394d5c34d52e78938b2be18e6e73db7bc98742d722867c0fc17c"
     },
     {
       "path": "app/game/ShipInterior25D.module.css",
-      "bytes": 12628,
-      "sha256": "d342f14c6e246c7522fa38565fd6673a2855e38a7d80c3d6d8205eb40663db1e"
+      "bytes": 14479,
+      "sha256": "9adbae507c1fd4b72d0574eab0386ab6b90889d8932f37287736e253aec11346"
     },
     {
       "path": "app/game/ShipInterior25D.tsx",
-      "bytes": 40048,
-      "sha256": "418ce21ffd8cb4ac605e362c0cc903350560e60b5880740106b28814f6e9b85e"
+      "bytes": 42111,
+      "sha256": "566c74848a113aeed395ad90143ac89362cf43927bf1a5b09250adc8dc6158ad"
     },
     {
       "path": "app/game/ShipLevelScene.tsx",
@@ -2450,13 +2510,13 @@
     },
     {
       "path": "app/game/TrophyUsagesV147.module.css",
-      "bytes": 1234,
-      "sha256": "8da7d6675d3c502800e179459ecb3a0db437f063385eb69188250f69c3d0605c"
+      "bytes": 1824,
+      "sha256": "646faf448b50a422d92fe158e901c752d892fdb34b07176a7e6a6d63c9160603"
     },
     {
       "path": "app/game/TrophyUsagesV147.tsx",
-      "bytes": 13647,
-      "sha256": "dcf1f1236808715209e640ca58fc9ee10f066f13dd73a87bc6b1a7b282522954"
+      "bytes": 16834,
+      "sha256": "12f86017509351d49c894b85a63b184309d6d873f810db2abff30605196256f6"
     },
     {
       "path": "app/game/TrophyWorkshop.tsx",
@@ -2622,6 +2682,11 @@
       "path": "app/game/alienBaseYautjaBindingsV1.ts",
       "bytes": 1811,
       "sha256": "c44056bd9d719a47a720bbc4382ed3cd575f835e4e494f5257f4ae2315df6102"
+    },
+    {
+      "path": "app/game/animalAppearanceCanvas.ts",
+      "bytes": 3300,
+      "sha256": "201bd7c2c13d19fd9611f58380cb57f9be4de2a62afedc0c512556ded3c9cd21"
     },
     {
       "path": "app/game/audioFiles.ts",
@@ -3744,6 +3809,11 @@
       "sha256": "dedbfb7973306196892ec36c71c25e77f47ed8a922d46a8a933c226c2a365245"
     },
     {
+      "path": "app/game/houndAppearanceCanvas.ts",
+      "bytes": 3381,
+      "sha256": "5bf1cd44b16f1728f2ba78fa3516a736d786f14e93e9dbe71abd2af69add753d"
+    },
+    {
       "path": "app/game/huntAnnouncementQueueV78.ts",
       "bytes": 3033,
       "sha256": "82fd5e96fd9d2d2bdc1ac8ce209c632ae9cb2c91f8350ee0b7e4cb0eb68ae2ef"
@@ -3987,6 +4057,11 @@
       "path": "app/game/missionOpeningV78.ts",
       "bytes": 816,
       "sha256": "3234c191bc36eecbf0241c4b29c39f4d0924c0f3b3d7606c3f939539da5a34b3"
+    },
+    {
+      "path": "app/game/mountAppearanceArt.ts",
+      "bytes": 1101,
+      "sha256": "9ab82d4cedf8bb3fb37c565bab156f65bad2b28d0a69afe571772ab5d7758427"
     },
     {
       "path": "app/game/nurseryArtManifest.ts",
@@ -4390,8 +4465,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 144399,
-      "sha256": "4a37746fb71e611044059d7d026997853fb0059ba4bba20722cab851b30c5d0e"
+      "bytes": 145701,
+      "sha256": "845fb0758fa9a80fd097b4bed5524292877058bf5be849e75ded0eea0126275b"
     },
     {
       "path": "app/game/ship-level.css",
@@ -4447,6 +4522,11 @@
       "path": "app/game/systems/ancientHearingR2M056.ts",
       "bytes": 6312,
       "sha256": "f87505fc57fe03d850c40eebb83223b619033cece190506d1ea613be571a50d6"
+    },
+    {
+      "path": "app/game/systems/animalAppearance.ts",
+      "bytes": 1392,
+      "sha256": "267d8c1fb0713d994a13a52db8478c98a02f73b282b9fafbf5fce1d5343047fe"
     },
     {
       "path": "app/game/systems/archiveRecoveryV71.ts",
@@ -5375,8 +5455,18 @@
     },
     {
       "path": "app/game/systems/earthOkavangoV171.ts",
-      "bytes": 17205,
-      "sha256": "2adedfe6b0be0c86ca0d90f48d31c98423c07a4536346c1dd1d3dde7b393c488"
+      "bytes": 20775,
+      "sha256": "b4775be79c2537151e0146cc82c2637a78cb6fec4b2d2266a31dffd6d7f45438"
+    },
+    {
+      "path": "app/game/systems/earthPantanal.ts",
+      "bytes": 6290,
+      "sha256": "f3fc43f3c1fc07dc761b3fccc3a1cc4c468b681c3b9d6946ec8d0f726724d182"
+    },
+    {
+      "path": "app/game/systems/earthSundarbans.ts",
+      "bytes": 5513,
+      "sha256": "f4e558ae9c874d0f4b47d6d3376b03850222d49ab0b1b1bed35f534590e87de4"
     },
     {
       "path": "app/game/systems/elderAssemblyV168.ts",
@@ -6599,9 +6689,14 @@
       "sha256": "769ba30024f1c4c42c6d9d5a32e6ee520c52f3705747395fd35f9bdcceaf4fe5"
     },
     {
+      "path": "app/game/systems/houndAppearance.ts",
+      "bytes": 1380,
+      "sha256": "8523ce4dfe1b6fcf2488a45b067b7b693a47a5b49c3e72072ec8dfbbb5a3d76c"
+    },
+    {
       "path": "app/game/systems/houndKennelV147.ts",
-      "bytes": 13082,
-      "sha256": "b6a098ad2f66a15a79166334cd3e8183a6735e9a811fbd2c25be80ac4b5a9124"
+      "bytes": 13808,
+      "sha256": "463b6c78ecc910d4d39defffef678a794715190922982b41eb5c47557a294f5d"
     },
     {
       "path": "app/game/systems/houseDialogueV154.ts",
@@ -6700,8 +6795,8 @@
     },
     {
       "path": "app/game/systems/huntingHoundsV147.ts",
-      "bytes": 35752,
-      "sha256": "c34ef8bce900b2e3fbae25a4dfda3c9e856abee6d7139b5ba30311e611617f44"
+      "bytes": 37075,
+      "sha256": "255d0fcf9fe5148059d0092274155104a7980ecd0c4b96b482ea6bb7658ab020"
     },
     {
       "path": "app/game/systems/iceExplorationRegion.ts",
@@ -6845,8 +6940,8 @@
     },
     {
       "path": "app/game/systems/mobility/mountsV153.ts",
-      "bytes": 34200,
-      "sha256": "950ac524610669b48cdb9685ef8739f6c70d8f2464ca06672fea22f849be0d6f"
+      "bytes": 35210,
+      "sha256": "0e987172d25d8540b34baa576800757af6a76aa54893439fe143fb2f02e7bee5"
     },
     {
       "path": "app/game/systems/mobility/workshop.ts",
@@ -7519,6 +7614,11 @@
       "sha256": "226a07c2b61d3300205cb986837214fc9bdda043aff09c478b1e50b5a4094d40"
     },
     {
+      "path": "app/game/systems/playerAnchorage.ts",
+      "bytes": 2541,
+      "sha256": "e4daa3ec7bd50040a8b0c81d68a02a88c2ab0d65de5e341ed5390c5b471e85e3"
+    },
+    {
       "path": "app/game/systems/progression.ts",
       "bytes": 48801,
       "sha256": "cf7709212f8c3c782d5d77fec43db751e5c05cfc6d5d2d1e573a356948864c09"
@@ -7529,9 +7629,14 @@
       "sha256": "d2b06c1705745eabbc542653cfe556e2edb21219fde4383a7faeb60999472c97"
     },
     {
+      "path": "app/game/systems/queenDescent.ts",
+      "bytes": 6664,
+      "sha256": "1e40cbee0c0eff39910e2624418f1ce62fcd5c48ec7710e208557be0581750c4"
+    },
+    {
       "path": "app/game/systems/queenHuntV163.ts",
-      "bytes": 18354,
-      "sha256": "dfbdfd715a080dfdccf3194c021c3c50675fe4234ef82e0c44b7538dc59ebcba"
+      "bytes": 19708,
+      "sha256": "881e953042b5b96414db952d02dfc1833760f27a49bbbffc8f9d5c6e7d6986e0"
     },
     {
       "path": "app/game/systems/rankRiteDossierV168.ts",
@@ -7547,6 +7652,11 @@
       "path": "app/game/systems/recentSpriteLibraryV85.ts",
       "bytes": 16699,
       "sha256": "f1c21dc6d9d0ba39a5f076d32c7bfd095312000c4c463f90a4c9fe79389d62a7"
+    },
+    {
+      "path": "app/game/systems/reserveSurvey.ts",
+      "bytes": 6665,
+      "sha256": "e8405f3ab5f507c4e9ad637fa8be1f303f93eea765084dac9fb3ae6f248e1655"
     },
     {
       "path": "app/game/systems/residenceLifeV150.ts",
@@ -7582,6 +7692,11 @@
       "path": "app/game/systems/shipAcquisitionV89.ts",
       "bytes": 33829,
       "sha256": "d074e3ccc516cfd64b211ffc99181dba4b7acbae1848e8624ab7582986cb6266"
+    },
+    {
+      "path": "app/game/systems/shipAppearance.ts",
+      "bytes": 3210,
+      "sha256": "5860d08d3f59efa154054653e38b6b539247f8f65617ced13ee78418c99f5e09"
     },
     {
       "path": "app/game/systems/shipCampaignOperationsV87.ts",
@@ -7664,6 +7779,11 @@
       "sha256": "a64f0713a62331eaebaa690874cf2b5a0b46b5d25910219aba437ec3b4c97e82"
     },
     {
+      "path": "app/game/systems/trophyDisplayPresentationV147.ts",
+      "bytes": 1620,
+      "sha256": "4872b7bf5ab146ab5c634d80bfabfed17ca45fb97a125d52f559afd54e973e24"
+    },
+    {
       "path": "app/game/systems/trophyHarvestV111.ts",
       "bytes": 2699,
       "sha256": "7c277fb297d92da817f18027e0c429ec54877e3b85788c5de9c5fd17f3696526"
@@ -7685,8 +7805,8 @@
     },
     {
       "path": "app/game/systems/trophyUsagesV147.ts",
-      "bytes": 29033,
-      "sha256": "8a3b4cbc78bc3cc6517a0bcb52bd5556aade3990862402a0b23fe62c542268e7"
+      "bytes": 31396,
+      "sha256": "738e6951fa87b43dbaf8f9feb5a889fbcc9cc7cb658d459afe66be9a6b9ecd58"
     },
     {
       "path": "app/game/systems/trophyWorkshop.ts",
@@ -7894,14 +8014,19 @@
       "sha256": "b1105b9593c234a5b997e11d0057502ca7c2d83ed3957e32ab5fd02d6f60dc0b"
     },
     {
+      "path": "app/game/trophyHallExhibitsV147.ts",
+      "bytes": 1437,
+      "sha256": "3edd053920468dc6967765d57012c0563397bbcced594b644f4021e5281b5144"
+    },
+    {
       "path": "app/game/trophyVisualRegistry.ts",
       "bytes": 2921,
       "sha256": "124ce045983dd982edaa73f2437d3c2bee3628d734facb6b2e2565b54f241305"
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 27898,
-      "sha256": "5597f70d7bba83fb4cc59da0771e228515b3da6b080403f2396fe579a5dd1000"
+      "bytes": 28121,
+      "sha256": "0ee361deddab11d627ab3f01ee58f396ffa589e5248d838c291c6795fa553aea"
     },
     {
       "path": "app/game/useGeneratedWarCatalogV102.ts",
@@ -8780,8 +8905,8 @@
     },
     {
       "path": "docs/v113-runtime-public-inputs.json",
-      "bytes": 203278,
-      "sha256": "01468e12e465977eb10ad4f1c6d183c5a0ef8eef7e1aa0c7ab6079ef56b4d687"
+      "bytes": 203515,
+      "sha256": "88ae3fbd79cae0360626d5a95d5b57a50c79120a28485115b5e6e873d27280be"
     },
     {
       "path": "next.config.ts",
@@ -9722,6 +9847,11 @@
       "path": "public/game/backgrounds/swamp-depth-v8.png",
       "bytes": 2428554,
       "sha256": "a0aee31f6d8c007b08a74bd9476798324e27dace9b110e7d0b2dbd563fe20120"
+    },
+    {
+      "path": "public/game/backgrounds/volcanic-depth-v4.webp",
+      "bytes": 357202,
+      "sha256": "6138072ab42178bb616cb5ad403ed201180c2ee949037a19ea807a0822268a64"
     },
     {
       "path": "public/game/clan-ship/interiors/trophees-v1.webp",
@@ -13100,8 +13230,8 @@
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
-      "bytes": 30156,
-      "sha256": "40ba61b57d56c3dcfb2b7c2c1ed2375f44f04c09f8d414c18822c62a4077b23b"
+      "bytes": 34775,
+      "sha256": "8aa0c81e5c57d7cd09a21a736ad3e3a2742768aff8969278db64f1d793ede315"
     },
     {
       "path": "scripts/qa-discovery-hud-layout-v112.mjs",
@@ -13110,8 +13240,8 @@
     },
     {
       "path": "scripts/qa-earth-okavango-browser-v171.mjs",
-      "bytes": 16762,
-      "sha256": "b82c84d6488bb45aad9e2afdad966254ff153ed93ad9e5f5acf48c0ed56be6cc"
+      "bytes": 22566,
+      "sha256": "c2b9b44e951b321e2e6556a316f96e88e5a37465ab9a71c093129cb2d9a0ec2f"
     },
     {
       "path": "scripts/qa-elder-mentoring-v168.mjs",
@@ -13175,8 +13305,8 @@
     },
     {
       "path": "scripts/qa-hound-kennel-20261128.mjs",
-      "bytes": 23519,
-      "sha256": "65cbb85fda1f418d1ed2d95486e61bbc3212055a9c57fd790d1333929ac284ae"
+      "bytes": 26650,
+      "sha256": "fb39a567ae0cf1d5d70a4e79722a97062a5295e8e0323540c9933620f539368e"
     },
     {
       "path": "scripts/qa-hunt-campaign-browser-v112.mjs",
@@ -13630,8 +13760,8 @@
     },
     {
       "path": "tests/earth-okavango-v171.test.mjs",
-      "bytes": 18019,
-      "sha256": "cc55282bcbf6ec74e019837f02620dd01ce162b48a2eb91c689c20ee9359e1b9"
+      "bytes": 26430,
+      "sha256": "c261609c81b6613b5893dfd5e7d28df15c8cc685c5132c46eaa8996ce8d16372"
     },
     {
       "path": "tests/elite-recognition-v174.test.mjs",
@@ -14355,8 +14485,8 @@
     },
     {
       "path": "tests/hunting-hounds-v147.test.mjs",
-      "bytes": 25984,
-      "sha256": "340dde771b22e4348e0fe5ddd723375b0e337631a81450715f7ecfc3394b5fd2"
+      "bytes": 28491,
+      "sha256": "78c82f677bee0c64eebb2f66a91602c553575e483228afdd3d881e3d17082b49"
     },
     {
       "path": "tests/legacy-finale-r2.test.mjs",
@@ -14395,8 +14525,8 @@
     },
     {
       "path": "tests/mounts-v153.test.mjs",
-      "bytes": 17461,
-      "sha256": "9ae7cf309485bf9002130c4590137c919b5c66ab6338b6bb806649fa44e6097f"
+      "bytes": 18693,
+      "sha256": "0a7708d4320d5842584300b5e5514eb90d4859de4a380578d9433cd719cc0d3d"
     },
     {
       "path": "tests/nef-rejoin-m017.test.mjs",
