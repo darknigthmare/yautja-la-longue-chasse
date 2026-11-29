@@ -9,7 +9,7 @@ import {
   WARP_BRANCHES_V165, WARP_COMPONENTS_V165, WARP_PROTOTYPE_ARC_V165, WARP_W02_CONTRACTS_V165, WARP_W02_STEPS_V165,
   W02_HUNT_BASE_MISSION_ID_V165, WARP_W02_BONSHO_V165, WARP_W02_TERRACE_ALERT_V165,
   actWarpVillageV165, advanceWarpAirfieldW05, advanceWarpBranchEncounterV165, advanceWarpGreybackWGB, advanceWarpHarborW03, advanceWarpPlainsW04, warpHarborAlertedW03, advanceWarpCliffW01, advanceWarpCommonRouteV165, advanceWarpFjordW01, advanceWarpFortressW01, advanceWarpSurveyR2, applyW02HuntResultV165, branchVisitV165, canLaunchW02HuntV165, canReturnFromWarpV165,
-  createWarpEpochsV165, departWarpV165, evaluateWarpDepartureV165, installWarpModuleV165, normalizeWarpEpochsV165,
+  advanceWarpContractV165, createWarpEpochsV165, departWarpContractV165, departWarpV165, evaluateWarpDepartureV165, installWarpModuleV165, normalizeWarpEpochsV165, warpContractAvailableV165,
   resolveW02StepV165, returnFromWarpV165, selectWarpBranchV165, verifyWarpComponentV165,
   warpAccessContextFromSaveV165, warpConditionsV165, warpVillageRankAllowed, warpW02HuntMissionV165,
   type WarpEpochsStateV165, type WarpUpdateV165,
@@ -29,6 +29,8 @@ import WarpPlainsScene from "./WarpPlainsScene";
 import WarpAirfieldScene from "./WarpAirfieldScene";
 import WarpGreybackScene from "./WarpGreybackScene";
 import WarpBranchEncounterV165 from "./WarpBranchEncounterV165";
+import WarpContractSceneR2 from "./WarpContractSceneR2";
+import { warpContractRoute, type WarpContractBranch } from "./systems/warpContractsR2";
 import { isWarpEncounterBranch, warpEncounterView, type WarpEncounterBranch } from "./systems/warpBranchEncounterV165";
 import { readWarpFieldRecord, W05_AIRFIELD_JOURNAL, WGB_GREYBACK_JOURNAL } from "./systems/warpFieldJournalV165";
 import { W04_PLAINS_BRANCH } from "./systems/warpPlainsW04";
@@ -147,6 +149,30 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
           onRetreat={() => apply(returnFromWarpV165(state))} />
       : <p>Engage un nouveau voyage dans cette branche pour suivre le relevé jusqu’au champion.</p>;
   };
+  const renderContracts = (branch: WarpContractBranch) => {
+    if (!warpContractAvailableV165(state, branch)) return null;
+    const active = state.contractsR2?.active;
+    const reports = state.contractsR2?.reports.filter(report => report.branch === branch) ?? [];
+    return <article data-warp-contracts={branch}>
+      <h4>Contrats rejouables</h4>
+      {active?.branch === branch
+        ? <WarpContractSceneR2 run={active} onOrder={order => apply(advanceWarpContractV165(state, order))} />
+        : <>
+          <button type="button" disabled={!departure.allowed || state.warpBranchId !== branch}
+            data-warp-contract-start={branch} onClick={() => apply(departWarpContractV165(state, ctx))}>Engager un contrat {branch}</button>
+          {!state.activeWarpTripId && state.warpBranchId !== branch && <p>Choisis {branch} sur la carte pour y repartir.</p>}
+        </>}
+      {reports.length > 0 && <details data-warp-contract-reports={branch}>
+        <summary>Rapports de contrat · {reports.length}</summary>
+        <ul>{[...reports].reverse().map(report => {
+          const route = warpContractRoute(report);
+          return <li key={report.tripId} data-warp-contract-archived={report.tripId}>
+            {route.title} · {route.posts.map(post => post.label).join(" / ")} · {report.tripId}
+          </li>;
+        })}</ul>
+      </details>}
+    </article>;
+  };
   const conditionRows = [
     ["blooded", "Rang Blooded"], ["ship", "Vaisseau personnel possédé"], ["adjutant", "Fonction Adjutant"],
     ["quest", "Quête commune réussie"], ["module", "Module installé"],
@@ -212,7 +238,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article>)}</div>
       <div className={styles.actions}>
         <button type="button" disabled={!departure.allowed} onClick={() => apply(departWarpV165(state, ctx))}>Engager le voyage</button>
-        <button type="button" disabled={!canReturnFromWarpV165(state)} onClick={() => apply(returnFromWarpV165(state))}>{(inW01 && !cliffArchived) || (inW04 && plains?.stage !== "returned") || fieldRetreat ? "Repli d’urgence (retour réservé)" : "Revenir (retour réservé)"}</button>
+        <button type="button" disabled={!canReturnFromWarpV165(state)} onClick={() => apply(returnFromWarpV165(state))}>{state.contractsR2?.active || (inW01 && !cliffArchived) || (inW04 && plains?.stage !== "returned") || fieldRetreat ? "Repli d’urgence (retour réservé)" : "Revenir (retour réservé)"}</button>
       </div>
       {!departure.allowed && !state.activeWarpTripId && <p className={styles.missing}>Départ impossible : {departure.missing.map(m => m.label).join(" · ")}</p>}
       {state.activeWarpTripId && <p>Voyage {state.activeWarpTripId} engagé vers {state.activeTripBranchId}. Le retour reste réservé même si une condition de départ se perd.</p>}
@@ -253,6 +279,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article> : <WarpHarborScene key={state.activeWarpTripId} record={harbor} alerted={warpHarborAlertedW03(state)}
         identity={save} onAction={action => apply(advanceWarpHarborW03(state, action))} />}
       {renderEncounter(W03_HARBOR_BRANCH, harbor?.stage === "returned")}
+      {renderContracts(W03_HARBOR_BRANCH)}
     </div>}
 
     {(inW04 || plains?.stage === "returned") && <div className={styles.section} data-warp-w04>
@@ -263,6 +290,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article> : <WarpPlainsScene key={state.activeWarpTripId} record={plains}
         identity={save} onAction={action => apply(advanceWarpPlainsW04(state, action))} />}
       {renderEncounter(W04_PLAINS_BRANCH, plains?.stage === "returned")}
+      {renderContracts(W04_PLAINS_BRANCH)}
     </div>}
 
     {(inW05 || airfield?.stage === "returned") && <div className={styles.section} data-warp-w05>

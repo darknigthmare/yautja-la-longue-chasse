@@ -315,6 +315,35 @@ try {
     await fortress.locator('[data-fortress-act="returned"]').click();
     await page.locator("[data-warp-fortress-register]").waitFor();
   });
+  const testWarpContract = async (branch, route) => {
+    const launch = page.locator('[data-warp-contract-start="' + branch + '"]');
+    await launch.click();
+    const scene = page.locator('[data-warp-contract="' + branch + '"]');
+    await scene.waitFor();
+    const title = await scene.locator("h4").innerText();
+    await scene.getByRole("group", { name: "Terrain du contrat Warp" }).press("ArrowRight");
+    assert.equal(await scene.getAttribute("data-warp-contract-position"), "1:1");
+    assert.equal(await scene.locator('[data-warp-contract-order="return"]').isDisabled(), true);
+    for (const order of route.slice(1, -1)) {
+      await scene.locator('[data-warp-contract-order="' + order + '"]').click();
+    }
+    assert.equal(await scene.getAttribute("data-warp-contract-observations"), "2");
+    assert.equal(await scene.getAttribute("data-warp-contract-position"), "0:1");
+    await scene.screenshot({ path: resolve(output, branch + "-contrat-warp.png") });
+    await scene.locator('[data-warp-contract-order="return"]').click();
+    const book = page.locator('[data-warp-contract-reports="' + branch + '"]');
+    await book.locator("summary").click();
+    const receipts = book.locator("[data-warp-contract-archived]");
+    assert.equal(await receipts.count(), 1);
+    assert.match(await receipts.first().innerText(), /warp-trip-3/);
+    assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
+
+    await launch.click();
+    assert.equal(await scene.getAttribute("data-warp-contract-serial"), "2");
+    assert.notEqual(await scene.locator("h4").innerText(), title);
+    await page.getByRole("button", { name: "Repli d’urgence (retour réservé)", exact: true }).click();
+    assert.equal(await receipts.count(), 1);
+  };
   await run("port-de-1715-releve-et-retour", async () => {
     await open("dev-warp-w03");
     await page.getByRole("button", { name: "Engager le voyage", exact: true }).click();
@@ -332,6 +361,7 @@ try {
     assert.match(await report.innerText(), /Relevé par le quai principal/);
     assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
     await testWarpEncounter("W-03", 7, ["guard", "lower", "attack", "raise", "raise", "attack", "lower", "attack"], /Plaque de la chaloupe/);
+    await testWarpContract("W-03", ["forward","forward","wait","up","forward","cover","forward","inspect","forward","down","down","forward","forward","wait","inspect","back","back","back","back","back","up","back","back","return"]);
   });
   await run("ouvertures-w02-et-tantalus", async () => {
     for (const [id, target] of [["dev-warp-w02", "W-02"], ["dev-warp-tantalus", "warp-tantalus-2204"]]) {
@@ -663,6 +693,7 @@ try {
     assert.match(await register.innerText(), /1719|empreintes/i);
     await register.screenshot({ path: resolve(output, "warp-1719-releve.png") });
     await testWarpEncounter("W-04", 8, ["guard", "attack", "attack", "guard", "lower", "attack"], /Pointe de défi/);
+    await testWarpContract("W-04", ["forward","forward","down","cover","wait","forward","inspect","forward","forward","wait","up","forward","up","forward","inspect","back","back","back","back","down","back","back","back","return"]);
   });
   await run("warp-1942-reperes-sol-air", async () => {
     await open("dev-warp-w05");

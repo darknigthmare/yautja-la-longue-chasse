@@ -540,3 +540,122 @@ test("taking damage on the 1942 approach forces a safe retreat and preserves the
   assert.equal(warp.branchVisitV165(state, branch).trophy, null);
   assert.ok(warp.normalizeWarpEpochsV165(state, owner));
 });
+
+
+const contracts = source.load("app/game/systems/warpContractsR2.ts");
+
+function archiveDuel(branch) {
+  const entry = trials.WARP_BRANCH_ENCOUNTERS[branch];
+  let state = ok(warp.departWarpV165(archiveFieldSurvey(branch), full));
+  const act = action => { state = ok(warp.advanceWarpBranchEncounterV165(state, branch, action)); };
+  const view = () => trials.warpEncounterView(branch, warp.branchVisitV165(state, branch).branchEncounter);
+  act({ kind: "engage", at: entry.position });
+  while (view().phase === "fight") {
+    const { lane, target, warning, danger } = view();
+    const step = lane > target ? "lower" : "raise";
+    const destination = lane + (step === "lower" ? -1 : 1);
+    const move = warning ? lane !== target && !danger.includes(destination) ? step : "guard" : lane === target ? "attack" : step;
+    act({ kind: "move", move });
+  }
+  act({ kind: "recover", at: entry.position + 1 });
+  act({ kind: "return", at: 0 });
+  return state;
+}
+
+function solveContract(start) {
+  const queue = [start];
+  const visited = new Set();
+  for (const run of queue) {
+    for (const order of contracts.WARP_CONTRACT_ORDERS) {
+      const next = contracts.advanceWarpContract(run, order);
+      if (!next || next.view.phase === "retreat" || next.view.exposure !== 0) continue;
+      const { x, lane, turn, covered, observations, phase } = next.view;
+      if (phase === "complete") return next.run.orders.slice(start.orders.length);
+      const key = [x, lane, turn % 3, covered, observations].join("/");
+      if (visited.has(key)) continue;
+      queue.push(next.run);
+      visited.add(key);
+    }
+  }
+  throw new Error("Aucune route sûre : " + contracts.warpContractRoute(start).title);
+}
+
+for (const branch of contracts.WARP_CONTRACT_BRANCHES) {
+  test(branch + " ouvre trois variantes et archive leurs traces à l’ancre après le duel", () => {
+    const beforeDuel = archiveFieldSurvey(branch);
+    assert.equal(warp.departWarpContractV165(beforeDuel, full).accepted, false);
+    let state = archiveDuel(branch);
+    assert.equal(state.contractsR2, undefined);
+    assert.equal(warp.departWarpContractV165(state, { ...full, adjutant: false }).accepted, false);
+    const originalTrophy = warp.branchVisitV165(state, branch).trophy;
+    const titles = new Set();
+
+    for (let serial = 1; serial <= 3; serial++) {
+      const start = ok(warp.departWarpContractV165(state, full));
+      assert.equal(start.contractsR2.active.serial, serial);
+      const active = start.contractsR2.active;
+      titles.add(contracts.warpContractRoute(active).title);
+      assert.equal(start.warpReturnReservation, "reservee");
+      assert.equal(warp.isWarpContractSuccessorV165(state, start, () => full), true);
+      assert.equal(warp.isWarpContractSuccessorV165(state, start, () => ({ ...full, personalShip: false })), false);
+      assert.equal(warp.selectWarpBranchV165(start, "W-02").accepted, false);
+      assert.equal(warp.advanceWarpContractV165(start, "inspect").accepted, false);
+      assert.equal(warp.advanceWarpContractV165(start, "return").accepted, false);
+      state = start;
+
+      let count = 0;
+      for (const order of solveContract(active)) {
+        const next = ok(warp.advanceWarpContractV165(state, order));
+        assert.equal(warp.isWarpContractSuccessorV165(state, next, () => full), true);
+        if (count++ === 2) {
+          const loaded = parseSaveImport(exportSave({ ...defaultSave(owner), warpEpochsV165: next }));
+          assert.deepEqual(loaded.save?.warpEpochsV165, next);
+        }
+        if (order === "return") {
+          assert.equal(state.contractsR2.reports.length, serial - 1);
+          assert.equal(contracts.warpContractView(state.contractsR2.active).observations, 2);
+          const abort = ok(warp.returnFromWarpV165(state));
+          assert.equal(abort.contractsR2.reports.length, serial - 1);
+          assert.equal(warp.isWarpContractSuccessorV165(state, abort, () => full), true);
+          assert.ok(warp.normalizeWarpEpochsV165(abort, owner));
+        }
+        state = next;
+      }
+      assert.equal(state.contractsR2.active, null);
+      assert.equal(state.contractsR2.reports.length, serial);
+      assert.equal(state.warpReturnReservation, "utilisee");
+      assert.deepEqual(warp.branchVisitV165(state, branch).trophy, originalTrophy);
+    }
+    assert.equal(titles.size, 3);
+    assert.deepEqual(parseSaveImport(exportSave({ ...defaultSave(owner), warpEpochsV165: state })).save?.warpEpochsV165, state);
+
+    const tampered = structuredClone(state);
+    tampered.contractsR2.reports[0].orders = ["return"];
+    assert.equal(warp.normalizeWarpEpochsV165(tampered, owner), null);
+    const missingReceipt = structuredClone(state);
+    missingReceipt.consumedEventIds = missingReceipt.consumedEventIds.filter(id =>
+      id !== contracts.warpContractEvent(missingReceipt.contractsR2.reports[0], "report"));
+    assert.equal(warp.normalizeWarpEpochsV165(missingReceipt, owner), null);
+
+    const abandoned = ok(warp.returnFromWarpV165(ok(warp.departWarpContractV165(state, full))));
+    assert.equal(abandoned.contractsR2.reports.length, 3);
+    const replay = ok(warp.departWarpContractV165(abandoned, full));
+    assert.equal(replay.contractsR2.active.serial, 5);
+    assert.match(source.render("app/game/WarpEpochsPanelV165.tsx", { save: { ...defaultSave(owner), warpEpochsV165: replay },
+      onPersist: () => true, onClose: () => {} }), /data-warp-contract-position="0:1"/);
+  });
+}
+
+test("une patrouille compromet la mission, le journal garde le repli sans rapport", () => {
+  const departure = ok(warp.departWarpContractV165(archiveDuel("W-03"), full));
+  const placed = ok(warp.advanceWarpContractV165(ok(warp.advanceWarpContractV165(departure, "forward")), "forward"));
+  let exposed = placed;
+  for (let turn = 0; turn < 6 && contracts.warpContractView(exposed.contractsR2.active).phase === "field"; turn++) {
+    exposed = ok(warp.advanceWarpContractV165(exposed, "wait"));
+  }
+  assert.equal(contracts.warpContractView(exposed.contractsR2.active).phase, "retreat");
+  assert.equal(warp.advanceWarpContractV165(exposed, "back").accepted, false);
+  const returned = ok(warp.returnFromWarpV165(exposed));
+  assert.deepEqual(returned.contractsR2.reports, []);
+  assert.equal(returned.warpReturnReservation, "utilisee");
+});
