@@ -1,0 +1,77 @@
+name: Lineage · La balise de terrain
+on:
+  push:
+    branches: [codex/verify-lignee-terrain-lot-xix-r4]
+permissions:
+  contents: read
+jobs:
+  durable-field:
+    name: Check the native lineage field route
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+    steps:
+      - name: Checkout current application and exact asset index
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: '75650e675303fe9484360c81d01492eb1d3bfe8a'
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /content/the-pit/
+            /lib/
+            /types/
+            /worker/
+            /desktop/
+            /docs/
+            /tests/
+            /scripts/
+            /build/
+            /.openai/
+            /public/**/manifest.json
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/homeworld/v56/
+            /public/game/sprites/v62/masks/
+            /public/game/assets/v15/trophies/trophy-vey.webp
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Materialize tracked canopy and campaign assets
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          import {readFileSync} from 'node:fs';
+          const index=JSON.parse(readFileSync('tests/fixtures/skinning-canopy-browser-assets-20261109.json','utf8'));
+          const assets=execFileSync('git',['ls-tree','-r','--name-only','HEAD','--','public'],{encoding:'utf8',maxBuffer:16*1024*1024}).trim().split('\n');
+          const regional=assets.filter(p=>/(?:\/|[-_])(jungle|oseris|fungal|mycora)(?:\/|[-_])/.test(p));
+          const selected=new Set([...index.assets.map(a=>a.path),...regional]);
+          execFileSync('git',['sparse-checkout','add','--stdin'],{input:[...selected].sort().map(p=>'/'+p).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
+          NODE
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Materialize current V19 sector bindings without rewriting the historical index
+        run: node scripts/materialize-asset-raccords-20261120.mjs hunt-runtime
+      - name: Regressions for heritage and native grounds
+        run: node --test tests/heritage-v152.test.mjs tests/mausoleum.test.mjs
+      - name: Lint changed source and check game types
+        run: |
+          node node_modules/eslint/bin/eslint.js app/game/HuntCanvas.tsx app/game/GameClient.tsx app/game/Mausoleum.tsx app/game/HeritagePanelV152.tsx app/game/systems/heritageV152.ts app/game/systems/heritageFieldV152.ts scripts/qa-heritage-field-v152-browser.mjs tests/heritage-v152.test.mjs
+      - name: Read a lineage marker through normal campaign controls
+        run: node scripts/qa-heritage-field-v152-browser.mjs
+      - name: Preserve the native receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: heritage-field-receipt
+          path: outputs/qa-heritage-field-v152/
+          if-no-files-found: ignore
+          retention-days: 30
