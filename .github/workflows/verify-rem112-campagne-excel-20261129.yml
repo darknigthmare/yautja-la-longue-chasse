@@ -1,0 +1,163 @@
+name: Native hunt replay and Microsoft Excel availability for REM112
+on:
+  push:
+    branches: [codex/verify-rem112-campagne-excel-20261129]
+permissions:
+  contents: read
+jobs:
+  campaign:
+    name: Serekh-9 native browser campaign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 27
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b213f3ccc82dee4357c554a0d5e9950878f6ce9b'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /content/the-pit/
+            /lib/
+            /types/
+            /worker/
+            /desktop/
+            /docs/qa/v112-ground-campaign/campaign-origin-save.json
+            /docs/qa/v112-ground-campaign/campaign-origin-provenance.json
+            /tests/
+            /scripts/
+            /build/
+            /.openai/hosting.json
+            /public/**/manifest.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify deterministic input contracts
+        run: |
+          test "$(git rev-parse HEAD)" = 'b213f3ccc82dee4357c554a0d5e9950878f6ce9b'
+          node --check scripts/qa-hunt-campaign-browser-v112.mjs
+          node --test tests/qa-hunt-medicomp-policy-v112.test.mjs tests/qa-hunt-ground-policy-v112.test.mjs
+      - name: Play Serekh-9 from the proven campaign using actual controls
+        run: >
+          node scripts/qa-hunt-campaign-browser-v112.mjs
+          --missions desert-sandmaw --difficulty young-blood --strategy mixed
+          --campaign-source docs/qa/v112-ground-campaign/campaign-origin-save.json
+          --replay-completed --harvest-species serekh-9--dune-strider --harvest-action harvest-tissue
+          --require-complete --require-resume --require-harvest-workshop --require-ground-extraction
+          --max-retries 2 --wall-seconds 1020 --chromium /usr/bin/google-chrome
+          --output outputs/qa-rem112/serekh-9
+      - name: Print compact campaign evidence
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import {existsSync,readFileSync} from 'node:fs';
+          const path='outputs/qa-rem112/serekh-9/report.json';
+          if(!existsSync(path)) { console.log('No hunt report'); process.exit(0); }
+          const q=JSON.parse(readFileSync(path,'utf8'));
+          const {sourceCommit,browser,qualification,coverage,requiredCoverageFailure,failure}=q;
+          const attempts=q.attempts.map(({missionId,status,configuration,routeSamples,controlLoop,final,retryEvents,delivered})=>({
+            missionId,status,configuration,routeSamples,controlLoop,elapsed:final?.state?.elapsed,
+            playerHealth:final?.state?.player?.health,apexHealth:final?.state?.boss?.health,
+            reloadDeaths:retryEvents?.length,delivered,
+          }));
+          console.log('REM112_06_RESULT '+JSON.stringify({sourceCommit,browser,qualification,coverage,requiredCoverageFailure,
+            failure,attempts,resume:q.resumeObservations,harvest:q.harvestAttempts.map(h=>({body:h.bodyId,actions:h.actions,result:h.specimens})),
+            archived:q.workshop.map(w=>({missionId:w.missionId,specimen:w.specimen.id,pausedAndReloaded:w.pausedAndReloaded})),
+            missingAssets:q.missingAssets}));
+          NODE
+      - name: Preserve the report, route and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rem112-serekh-9-campaign
+          path: |
+            outputs/qa-rem112/serekh-9/
+            !outputs/qa-rem112/serekh-9/source-cache/**
+          if-no-files-found: warn
+          retention-days: 30
+  excel-desktop:
+    name: Check actual Microsoft Excel Desktop availability
+    runs-on: windows-2025
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b213f3ccc82dee4357c554a0d5e9950878f6ce9b'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
+            /scripts/qa-workbook-excel-desktop-v112.ps1
+      - name: Parse PowerShell and probe installed Excel
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $errors = $null
+          $tokens = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path scripts/qa-workbook-excel-desktop-v112.ps1).Path,
+            [ref] $tokens,
+            [ref] $errors
+          ) | Out-Null
+          if ($errors.Count) { $errors | Format-List; exit 1 }
+          ./scripts/qa-workbook-excel-desktop-v112.ps1
+      - name: Preserve native capability and workbook hash
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rem112-excel-desktop-capability
+          path: outputs/qa-excel-native-v112/
+          if-no-files-found: warn
+  workbook-portable:
+    name: Verify identical workbook bytes and exercise LibreOffice separately
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b213f3ccc82dee4357c554a0d5e9950878f6ce9b'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
+            /docs/YAUTJA_V111_MECANIQUES_CHASSE.xlsx
+            /docs/hunt-mechanics-v111.json
+            /docs/hunt-mechanics-v112.json
+            /docs/qa/v112-hunt-continuation/
+            /scripts/
+            /public/aide/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify reproducible bytes and authored XLSX structure
+        run: |
+          sha256sum docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
+          node scripts/build-hunt-mechanics-workbook-v112.mjs --check
+          python3 scripts/verify-hunt-mechanics-workbook-v112.py
+      - name: Open, export, and compare a copy with LibreOffice
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y libreoffice-calc poppler-utils
+          python3 scripts/qa-workbook-libreoffice-v112.py
+      - name: Preserve LibreOffice-specific results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rem112-libreoffice-roundtrip
+          path: docs/qa/v112-validation-kit/libreoffice-compatibility.json
+          if-no-files-found: warn
