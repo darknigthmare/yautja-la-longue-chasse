@@ -1,7 +1,7 @@
 name: Play the loaded Mycora canopy from tree to liana to ground
 on:
   push:
-    branches: [codex/verify-canopy-hold-transfer-lot18]
+    branches: [codex/verify-canopy-hold-transfer-lot18-r2]
 permissions:
   contents: read
 jobs:
