@@ -750,6 +750,7 @@ export interface SaveGame {
   expeditionRoster?: import("./systems/planetInsertion").ExpeditionRoster | null;
   shipInsertionEnergy?: import("./systems/shipInsertionEnergy").ShipInsertionEnergy | null;
   shipAppearance?: import("./systems/shipAppearance").ShipAppearance;
+  playerAnchorage?: import("./systems/playerAnchorage").PlayerAnchorage;
   /** V134: versioned cosmetic gauntlet, research claims and owner binding; older saves may omit. */
   gauntletV134?: import("./systems/gauntletCampaignV134").GauntletCampaignV134 | null;
   /** V146: outfits, mode outfits, clan palette, earned cosmetics, heavy wear. */
