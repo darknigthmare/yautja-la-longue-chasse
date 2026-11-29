@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { drawEarthReferenceV147, EARTH_REFERENCE_SOURCE_V147, validEarthLandGeoJsonV147 } from "./earthGeoReferenceV147";
 import {
-  canPreparePantanal, canPrepareSundarbans, earthOkavangoCanExtractV171, earthOkavangoMoveV171, earthOkavangoTraceAtV171, earthOkavangoTraceLocationsV171,
+  canPreparePantanal, canPrepareSundarbans, earthFieldAvailableAtRegistry, earthPriorSurveyIds, earthOkavangoCanExtractV171, earthOkavangoMoveV171, earthOkavangoTraceAtV171, earthOkavangoTraceLocationsV171,
   earthOkavangoWalkableV171, earthOkavangoWaterV171, OKAVANGO_ORBIT_SITES_V171, OKAVANGO_SECTORS_V171, OKAVANGO_ZONES_V171,
   type EarthOkavangoOrderV171, type EarthOkavangoViewV171, type EarthOrbitManeuverV171, type EarthOrbitViewV171,
 } from "./systems/earthOkavangoV171";
@@ -24,6 +24,8 @@ import {
 } from "./systems/earthPantanal";
 import { homeworldHeroPlate } from "./systems/homeworldCity";
 import HomeworldModularHunter from "./HomeworldModularHunter";
+import EarthFieldPanel, { EarthFieldRegistry } from "./EarthFieldPanel";
+import { BLOODED_FIELD_ADMISSION, earthFieldContract, type EarthFieldAdmission } from "./systems/earthFieldJournal";
 import { shipTopAssetPath } from "./shipCatalogue";
 import { SHIP_ACQUISITION_BINDING_V89 } from "./systems/shipAcquisitionV89";
 import { resolveShipFlightKeyboardV87 } from "./systems/shipFlightV87";
@@ -465,11 +467,15 @@ function PantanalSurveyPanel({ survey, appearance, loadout, blocked, onOrder }: 
   </section>;
 }
 
-export default function EarthOkavangoV171({ view, appearance, loadout, blocked, notice, onOrder, onClose, onSettings }: {
+export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmission = BLOODED_FIELD_ADMISSION,
+  blocked, notice, onOrder, onClose, onSettings }: {
   view: EarthOkavangoViewV171; appearance: SaveGame["appearance"]; loadout: SaveGame["loadout"]; blocked: boolean; notice: string;
+  fieldAdmission?: EarthFieldAdmission;
   onOrder(order: EarthOkavangoOrderV171): boolean; onClose(): void; onSettings(): void;
 }) {
   const terrain = useRef<HTMLDivElement>(null);
+  const activeField = view.field.active;
+  const activeContract = activeField && earthFieldContract(activeField.contractId);
   useEffect(() => {
     if (view.phase === "ground" && !view.lionSurvey && !blocked) terrain.current?.focus({ preventScroll: true });
   }, [view.phase, view.lionSurvey, blocked]);
@@ -505,16 +511,21 @@ export default function EarthOkavangoV171({ view, appearance, loadout, blocked, 
     data-okavango-traces={view.traces.length} data-okavango-water={ground ? water : undefined}>
     <header>
       <div><p className="eyebrow">Sol · Terre</p><h1 id="earth-okavango-title">
-        {surveyingPantanal ? "Pantanal" : surveyingSundarbans ? "Sundarbans" : view.lionSurvey ? "Plaine des lions" : ground ? "Delta de l’Okavango" : returned ? "Relevé de l’Okavango" : view.orbit ? "Survol de Sol" : "Registre terrestre"}
+        {activeContract ? activeContract.region : surveyingPantanal ? "Pantanal" : surveyingSundarbans ? "Sundarbans" : view.lionSurvey ? "Plaine des lions" : ground ? "Delta de l’Okavango" : returned ? "Relevé de l’Okavango" : view.orbit ? "Survol de Sol" : "Registre terrestre"}
       </h1></div>
       <div className={styles.actions}>
         <button type="button" className="ghost-button" onClick={onSettings}>Réglages et sauvegardes</button>
         {!walking && <button type="button" className="ghost-button" disabled={blocked}
           data-okavango-return={returned ? "deck" : "map"} onClick={onClose}>
-          {surveyingEarthSite ? "Suspendre le repérage" : returned ? "Retrouver le pont" : view.lionSurvey ? "Suspendre la reconnaissance" : view.orbit ? "Suspendre le survol" : "Revenir à la carte"}
+          {activeContract ? "Suspendre le contrat" : surveyingEarthSite ? "Suspendre le repérage" : returned ? "Retrouver le pont" : view.lionSurvey ? "Suspendre la reconnaissance" : view.orbit ? "Suspendre le survol" : "Revenir à la carte"}
         </button>}
       </div>
     </header>
+    {activeField && activeContract
+      ? <EarthFieldPanel contract={activeContract} view={activeField.view} appearance={appearance} loadout={loadout} blocked={blocked} onOrder={onOrder} />
+      : earthFieldAvailableAtRegistry(view) && <EarthFieldRegistry journal={view.field} admission={fieldAdmission}
+        priorSurveys={earthPriorSurveyIds(view)} blocked={blocked} onOrder={onOrder} />}
+    {!activeContract && <>
     {view.sundarbans && <SundarbansSurveyPanel survey={view.sundarbans} appearance={appearance} loadout={loadout}
       blocked={blocked} onOrder={onOrder} />}
     {canPrepareSundarbans(view) && <section className={styles.log} aria-label="Contrats des Sundarbans">
@@ -607,6 +618,7 @@ export default function EarthOkavangoV171({ view, appearance, loadout, blocked, 
         Survol consigné · {OKAVANGO_ZONES_V171[view.orbit.scannedZone].name}. {OKAVANGO_ORBIT_SITES_V171[view.orbit.scannedZone]}
       </p>}
     </section>}
+    </>}
     </>}
     {notice && <p role="status">{notice}</p>}
   </section>;

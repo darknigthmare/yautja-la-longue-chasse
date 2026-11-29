@@ -2419,8 +2419,9 @@ function persistCampaign(
       const requestedEarth = requested.earthV171;
       if (JSON.stringify(previousEarth ?? null) !== JSON.stringify(requestedEarth ?? null)) {
         const hull = shipReceiptV161(previous).receipt;
-        if (!requestedEarth || !hull || !earthOkavangoAccessV171(previous, hull.shipId).allowed ||
-            !earthOkavangoSuccessorV171(previousEarth, requestedEarth)) return failed("save-conflict", previous);
+        const access = hull && earthOkavangoAccessV171(previous, hull.shipId);
+        if (!requestedEarth || !access?.allowed ||
+            !earthOkavangoSuccessorV171(previousEarth, requestedEarth, access.fieldAdmission)) return failed("save-conflict", previous);
       }
       if (!reserveSurveySuccessor(previous.reserveSurvey, requested.reserveSurvey, previous.createdAt)) {
         return failed("save-conflict", previous);

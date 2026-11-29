@@ -188,7 +188,7 @@ export const BLOODED_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     lanes: ["Crête", "Gorge brumeuse", "Coupe"],
     briefing: "Traverse la gorge jusqu’à la scierie. Les trois pièges à loups doivent être ouverts avant le passage du hangar. Les ouvriers sont hors du contrat.",
     start: point(0, 0), exits: [point(0, 0), point(12, 0)],
-    tiles: ["++.+.++..++.#","..+.+.++.+.++","##.+..+..+..."],
+    tiles: ["++.+.++..++..","..+.+.++.+.++","##.+..+..+..."],
     goals: [
       goal("wolf-one", 2, 1, "Premier piège · gorge", "Libérer le premier loup", "Le premier loup rejoint la forêt.", { crouched: true }),
       goal("wolf-two", 6, 2, "Deuxième piège · coupe", "Libérer le deuxième loup", "Le deuxième loup s’écarte du camp."),
