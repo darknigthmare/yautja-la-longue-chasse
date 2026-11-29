@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "branch": "W-01",
+  "episode": "Le champion de la falaise",
+  "creation": "Illustrations originales ImageGen créées pour cette expédition",
+  "artReview": "contrôles techniques et intégration, validation artistique humaine à faire",
+  "originals": [
+    {
+      "path": "art-source/warp-w01-guet/champion-source.png",
+      "sha256": "7166e4e1771231d3ef4d0861e664fe96e703ef51d4a53902597fece8fe31da6b",
+      "bytes": 1257917
+    },
+    {
+      "path": "art-source/warp-w01-guet/tour-source.png",
+      "sha256": "9d769d643422f6de90a5500e70c3d21aed054053219107fa5b7a9450e32e182a",
+      "bytes": 2685013
+    }
+  ],
+  "assets": [
+    {
+      "id": "ready",
+      "path": "/game/warp/w01/champion-ready.webp",
+      "width": 400,
+      "height": 304,
+      "sha256": "3fd02aaa95675baf9fc20969c212c19c72082cf81d4e493b7d5c714a8230aa4c",
+      "bytes": 40180,
+      "pivot": {
+        "x": 200,
+        "y": 296
+      },
+      "alpha": true
+    },
+    {
+      "id": "guard",
+      "path": "/game/warp/w01/champion-guard.webp",
+      "width": 400,
+      "height": 304,
+      "sha256": "252ccab8e93062ea1a8f86bca2e842be4d305f7611a40a080610080a89b367da",
+      "bytes": 39642,
+      "pivot": {
+        "x": 200,
+        "y": 296
+      },
+      "alpha": true
+    },
+    {
+      "id": "lunge",
+      "path": "/game/warp/w01/champion-lunge.webp",
+      "width": 400,
+      "height": 304,
+      "sha256": "caa4eec16dcf9e5c8b68b49fa254149abc3f12ccdc517b9b6861accf5b47f215",
+      "bytes": 42648,
+      "pivot": {
+        "x": 200,
+        "y": 296
+      },
+      "alpha": true
+    },
+    {
+      "id": "off-balance",
+      "path": "/game/warp/w01/champion-off-balance.webp",
+      "width": 400,
+      "height": 304,
+      "sha256": "9472e393551f517f9d524448f693460d74c20f20acb5017297f2f9b1be7e2019",
+      "bytes": 43878,
+      "pivot": {
+        "x": 200,
+        "y": 296
+      },
+      "alpha": true
+    },
+    {
+      "id": "tour",
+      "path": "/game/warp/w01/tour.webp",
+      "width": 1440,
+      "height": 960,
+      "sha256": "543d2cb9fd4661f92a66437b6b752c3474322b7cc7da71f46b72b567386a0640",
+      "bytes": 183730,
+      "alpha": false
+    }
+  ]
+}

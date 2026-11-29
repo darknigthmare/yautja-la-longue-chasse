@@ -1,4 +1,4 @@
-import { MISSIONS } from "../game/data";
+import { MISSIONS, MISSION_BY_ID } from "../game/data";
 import { RANK_THRESHOLDS } from "../game/save";
 import type { SaveGame } from "../game/types";
 import { anatomyPartsV112 } from "../game/systems/anatomyHarvestV112";
@@ -10,6 +10,9 @@ import { emptyHarvestInventoryV112 } from "../game/systems/harvestInventoryV112"
 import { HOUND_CATALOGUE_V147, recruitAtKennelV147 } from "../game/systems/houndKennelV147";
 import { HOUND_KENNEL_LOCATION_V147, woundHoundV147 } from "../game/systems/huntingHoundsV147";
 import { createMobilityLedger } from "../game/systems/mobility/ledger";
+import { actMountsV153, KHA_RHA_TRUST_EXERCISES_V153, mountCareQuoteV153, type MountOrderV153 } from "../game/systems/mobility/mountsV153";
+import { MOUNT_TOURNAMENT_BOND_V156 } from "../game/systems/mobility/mountTournamentV156";
+import { applyTrophyUsageV147 } from "../game/systems/trophyUsagesV147";
 import { createNurseryCampaign } from "../game/systems/nurseryCampaign";
 import { createOriginV151 } from "../game/systems/originsV151";
 import { createTrainingDrill, startTrainingDrill, stepTrainingDrill, submitTrainingDrillAction } from "../game/systems/trainingDrill";
@@ -82,8 +85,61 @@ function preparedWarp(save: SaveGame, id: string) {
   return requireState(selectWarpBranchV165(state, branch));
 }
 
+function prepareTournamentMount(save: SaveGame) {
+  save.prologue = preparedChronicle(save);
+  save.profile = { ...save.profile, rankId: "elite", acquiredRankIdV166: "elite", honor: RANK_THRESHOLDS.elite };
+  const mountId = "kha_rha";
+  const perform = (order: MountOrderV153) => {
+    const result = actMountsV153(save, { ...order, ownerCreatedAt: save.createdAt, expectedRevision: save.mountsV153?.revision ?? 0 });
+    if (!result.accepted || !result.state) throw new Error(result.message);
+    save.mountsV153 = result.state;
+    save.profile.clanMarks = result.clanMarks;
+    return result.state;
+  };
+  const trial = perform({ type: "begin-trial", mountId }).trial;
+  if (!trial) throw new Error("L’approche de test du Kha’Rha est absente.");
+  for (const exercise of KHA_RHA_TRUST_EXERCISES_V153) {
+    const option = exercise.options.find(entry => entry.ok);
+    if (!option) throw new Error("L’épreuve de confiance ne peut pas être préparée.");
+    perform({ type: "trust-exercise", trialId: trial.id, exerciseId: exercise.id, optionId: option.id, eventId: "dev-" + exercise.id });
+  }
+  let state = perform({ type: "recruit", mountId, trialId: trial.id });
+  for (let sessionIndex = 0; sessionIndex < 16; sessionIndex++) {
+    const session = perform({ type: "open-session", mountId }).session;
+    if (!session) throw new Error("La séance de test du Kha’Rha est absente.");
+    for (let drill = 0; drill < 3; drill++) {
+      perform({ type: "exercise", sessionId: session.id, exerciseId: "groundwork", condition: "calm",
+        eventId: "dev-mount-" + sessionIndex + "-" + drill });
+    }
+    state = perform({ type: "close-session", sessionId: session.id });
+    const expectedCost = mountCareQuoteV153(state, mountId);
+    if (expectedCost !== null) state = perform({ type: "care", mountId, expectedCost });
+  }
+  if (state.mounts.find(mount => mount.id === mountId)?.bond !== MOUNT_TOURNAMENT_BOND_V156)
+    throw new Error("Le lien requis pour l’essai du Tournoi est absent.");
+}
+
+function prepareTrophyHall(save: SaveGame): SaveGame {
+  const mission = MISSION_BY_ID["desert-sandmaw"];
+  const trophyId = "dev-trophy-hall-sandmaw";
+  save.prologue = preparedChronicle(save);
+  save.profile.acquiredRankIdV166 = "elite";
+  save.mobilityV1 = { ...createMobilityLedger(save.createdAt), circulationPermit: true };
+  save.trophies = [{
+    id: trophyId, definitionId: mission.trophy.id, targetName: mission.targetName, targetKind: "beast",
+    partId: mission.trophy.partId, condition: "intact", quality: "blooded", missionId: mission.id,
+    difficultyId: "hunter", score: 82, claimedAt: save.createdAt,
+    workshop: { completedActions: ["prepare"], bestScore: 82, lastCompletedAt: save.createdAt },
+  }];
+  const displayed = applyTrophyUsageV147(save, { kind: "display", trophyId, site: "ship" }, save.createdAt, { atPersonalTrophyHall: true });
+  if (!displayed) throw new Error("La prise de test ne peut pas être exposée.");
+  return displayed;
+}
+
 /** Historical inputs are prepared only in the disposable owner created by /dev. */
 export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
+  if (id === "dev-trophy-hall") return prepareTrophyHall(save);
+  if (id === "dev-mount-tournament") prepareTournamentMount(save);
   if (id === "dev-vehicles" || id === "dev-mounts") {
     save.profile = { ...save.profile, rankId: "blooded", honor: RANK_THRESHOLDS.blooded, clanMarks: 500 };
     save.mobilityV1 = { ...createMobilityLedger(save.createdAt), circulationPermit: id === "dev-vehicles" };
@@ -105,14 +161,24 @@ export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
       audience: "restricted", witnessed: true, prepared: true, recognized: true, trials: preparedEliteTrials(),
     };
   }
-  if (id === "dev-acheron-field" || id === "dev-forge") {
+  if (id === "dev-acheron-field" || id === "dev-forge" || id === "dev-forge-lots" || id === "dev-weapon-range") {
     save.loadout = { ...save.loadout, weaponIds: ["plasma-caster", "smart-disc"] };
   }
-  if (id === "dev-forge") {
-    const sources = ["oseris-iv--thunder-macaque", "oseris-iv--vineback-grazer"];
-    const archive = sources.flatMap(speciesId => anatomyPartsV112(speciesId).map(part => ({
-      speciesId, partId: part.partId, label: part.label, count: 20, qualityTotal: 1500,
-    })));
+  if (id === "dev-field-support") {
+    save.loadout = { ...save.loadout, weaponIds: ["wristblades", "combistick"] };
+  }
+  if (id === "dev-forge" || id === "dev-forge-lots") {
+    const split = id === "dev-forge-lots";
+    const sources = split ? [
+      "oseris-iv--thunder-macaque", "oseris-iv--vineback-grazer",
+      "nivalis-k--glacier-ram", "oseris-iv--mist-pouncer",
+    ] : ["oseris-iv--thunder-macaque", "oseris-iv--vineback-grazer"];
+    const archive = sources.flatMap((speciesId, index) => {
+      const count = split ? (index < 2 ? 3 : 2) : 20;
+      return anatomyPartsV112(speciesId).filter(part => !split || part.partId === "bone" || part.partId === "tissue").map(part => ({
+        speciesId, partId: part.partId, label: part.label, count, qualityTotal: count * 75,
+      }));
+    });
     save.inventory.harvestV112 = { ...emptyHarvestInventoryV112(), archive };
   }
   if (id === "dev-kennel") {

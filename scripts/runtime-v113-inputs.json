@@ -397,6 +397,8 @@
     "public/game/companions/actors-v1/breche.png",
     "public/game/companions/actors-v1/manifest.json",
     "public/game/mobility/v1/08_sand_skimmer__3q_left.png",
+    "public/game/mobility/mounts/35_kha_rha__3q_left.png",
+    "public/game/mobility/mounts/36_war_kha_rha__3q_left.png",
     "public/game/mobility/mounts/37_forest_stalker_mount__3q_left.png",
     "public/game/mobility/mounts/38_sand_mauler__3q_left.png",
     "public/game/mobility/mounts/39_stoneback__3q_left.png",
@@ -407,6 +409,17 @@
     "tests/mount-expeditions-v153.test.mjs",
     "tests/companion-residence.test.mjs",
     "tests/helpers/origin-continuation-o6.mjs",
-    "tests/origin-endings-v170.test.mjs"
+    "tests/origin-endings-v170.test.mjs",
+    "public/game/companions/actors-v1/silex.png",
+    "public/game/companions/actors-v1/rhazor.png",
+    "public/game/warp/w01/tour.webp",
+    "public/game/warp/w01/champion-ready.webp",
+    "public/game/warp/w01/champion-guard.webp",
+    "public/game/warp/w01/champion-lunge.webp",
+    "public/game/warp/w01/champion-off-balance.webp",
+    "public/game/warp/w01/manifest.json",
+    "scripts/build-warp-w01-cliff-art.mjs",
+    "art-source/warp-w01-guet/champion-source.png",
+    "art-source/warp-w01-guet/tour-source.png"
   ]
 }

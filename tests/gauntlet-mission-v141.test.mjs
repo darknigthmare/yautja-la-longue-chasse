@@ -56,7 +56,7 @@ test("actual 12k-line HuntCanvas preloads per-hunter assets once and preserves b
   const preview=read("app/game/HunterRigPreview.tsx");
   assert.match(runtime,/gauntletVariantId\?: string/);
   assert.match(runtime,/const \[gauntletVisualId\]=useState\(\(\)=>gauntletVariantId \?\? "jungle-hunter"\)/);
-  assert.match(runtime,/loadGauntletRigPartV141\(gauntletVisualId,moduleId,loadImage,legacyPath\)/);
+  assert.match(runtime,/loadGauntletRigPartV141\(gauntletVisualId,moduleId,loadImage,legacyPath,gauntletColors\)/);
   assert.match(runtime,/assets\.hunterGauntlet\[moduleId\]=image/);
   const tree=ts.createSourceFile("HuntCanvas.tsx",runtime,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
   const component=tree.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text==="HuntCanvas");
@@ -90,7 +90,7 @@ test("actual 12k-line HuntCanvas preloads per-hunter assets once and preserves b
   assert.match(runtime,/rotation: -1\.12 \* clamp\(player\.gauntletOpen, 0, 1\)/);
   assert.match(runtime,/assets\.hunterWristblades\.blades/);
   assert.match(runtime,/"armFrontLower"/);
-  assert.match(preview,/gauntletRigSpriteV139\(rigGauntletId, "base"\)/);
+  assert.match(preview,/gauntletRigSpriteV139\(rigGauntletId, "base", livery\)/);
   const i=game.indexOf('<HuntCanvas');
   assert.ok(i>0);
   assert.match(game.slice(i,i+1200),/gauntletVariantId=\{huntResumePayload\?\.gauntletVariantId \?\? hunterGauntlet\.equippedId\}/);

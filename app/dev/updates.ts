@@ -7,6 +7,12 @@ export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
   {
+    id: "dev-isles-world", category: "exercises", kind: "isles",
+    label: "The Isles · Carte, transports et trophées",
+    description: "Lance l’archipel ou Verdant dans une session temporaire. La graine de départ reste la même à chaque reprise de cet essai.",
+    walkthrough: ["Explore l’archipel et ouvre sa carte avec M. Rejoins un arrêt, observe un véhicule et utilise G depuis son point d’accès.", "Compare le toit d’un bus et le pont d’un ferry. Observe les réactions du conducteur, puis rapporte une prise au repaire. Recommencer redonne un profil des Îles vierge dans l’essai."],
+  },
+  {
     id: "dev-vehicles", category: "exercises", kind: "exercise", exercise: "mobility",
     label: "Véhicules · formation et achat",
     description: "Le vrai garage des convois. Une réserve de 500 marques et un permis de test permettent de prendre le prêt ou d’acheter la moto du clan.",
@@ -19,10 +25,22 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     walkthrough: ["Choisis Kha’Rha ou une autre monture accessible dans le registre et termine ses étapes de recrutement.", "Prépare la monture, puis chevauche jusqu’au sas et vérifie le lien et la fatigue. Le sauvetage de Stoneback se joue avec un profil Elite en campagne."],
   },
   {
+    id: "dev-mount-tournament", category: "exercises", kind: "exercise", exercise: "mobility",
+    label: "Montures · Tournoi des Bêtes",
+    description: "La carrière de test commence au rang Elite avec un Kha’Rha qui a atteint BOND 80. Le titre et sa récompense restent à gagner.",
+    walkthrough: ["Filtre les montures et ouvre le Kha’Rha de guerre. Lance le tournoi et charge à la deuxième balise.", "Reviens à l’arrêt au sas en moins de 50 secondes de chevauchée avec au plus un choc. Ouvre ensuite la fiche de la monture gagnée."],
+  },
+  {
+    id: "dev-trophy-hall", category: "exercises", kind: "ship",
+    label: "Porteur personnel · Salle des trophées",
+    description: "Un trophée préparé est exposé à bord et le permis des Forges est disponible pour tester l’agrandissement.",
+    walkthrough: ["Ouvre le plan du vaisseau, suis la galerie des trophées et utilise l’ascenseur. Approche le poste et confirme l’agrandissement.", "Vérifie les six places en quittant le panneau, puis ouvre le garage de l’essai et pilote le porteur personnel avec son coffre de 75 kg."],
+  },
+  {
     id: "dev-warp", category: "exercises", kind: "exercise", exercise: "warp",
-    label: "Warp · Fjord et forteresse W‑01",
+    label: "Warp · Fjord, forteresse et guet W‑01",
     description: "Le module est préparé dans l’essai. La première reconnaissance et le second voyage utilisent les conditions et les commandes natives.",
-    walkthrough: ["Engage W‑01, relève le fjord, puis utilise le retour réservé.", "Repars vers W‑01 et joue la forteresse des marées jusqu’au retour."],
+    walkthrough: ["Engage W‑01, relève le fjord, puis utilise le retour réservé.", "Repars pour la forteresse des marées, puis engage le troisième voyage. Choisis l’abri, lis les signaux du champion et regagne l’ancre avec l’agrafe."],
   },
   {
     id: "dev-warp-w02", category: "exercises", kind: "exercise", exercise: "warp",
@@ -59,7 +77,25 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     id: "dev-forge", category: "exercises", kind: "exercise", exercise: "forge",
     label: "Forge · Plasmacaster et Smart Disc",
     description: "Les deux armes sont équipées au niveau de départ. Des lots de matériaux issus du catalogue d’anatomie sont préparés pour les deux paliers.",
-    walkthrough: ["Ouvre Réparations, choisis les lots d’os et de tissu pour une arme et confirme le palier.", "Vérifie le stock, répète au deuxième palier et essaye la seconde arme. Essaie les armes améliorées en chasse ou utilise les onglets de parures, marques et tenues."],
+    walkthrough: ["Ouvre Réparations, choisis les lots d’os et de tissu pour une arme et confirme le palier.", "Vérifie le stock, répète au deuxième palier et essaye la seconde arme. Essaie les armes améliorées en chasse. Dans Pièces, sélectionne le brassard et compare les couleurs dans l’aperçu ouvert avant d’appliquer."],
+  },
+  {
+    id: "dev-forge-lots", category: "exercises", kind: "exercise", exercise: "forge",
+    label: "Forge · Répartition des matériaux",
+    description: "Une réserve temporaire de cinq unités d’os et cinq tissus est répartie entre quatre espèces.",
+    walkthrough: ["Dans Réparations, garde le Plasmacaster sélectionné et choisis Répartition automatique pour les deux matières.", "Forge les deux paliers. Lis les lots et unités débités, puis recommence l’essai pour retrouver le stock de départ."],
+  },
+  {
+    id: "dev-weapon-range", category: "exercises", kind: "mission", missionId: "jungle-vey",
+    label: "Armes · Plasmacaster et Smart Disc",
+    description: "Chasse native d’Oseris-IV avec les deux armes à distance équipées pour essayer la visée et les tirs.",
+    walkthrough: ["Sélectionne l’emplacement 1 pour équiper le Plasmacaster, puis approche une cible visible. Essaie une charge et déplace-toi derrière un couvert.", "Sélectionne l’emplacement 2 pour équiper le Smart Disc. Lance-le, maintiens la visée pour incurver sa trajectoire et presse de nouveau l’action Arme pour le rappeler."],
+  },
+  {
+    id: "dev-field-support", category: "exercises", kind: "mission", missionId: "jungle-vey",
+    label: "Terrain · Lames, Wristcomp et Medicomp",
+    description: "Chasse native d’Oseris-IV avec les lames équipées et le matériel personnel disponible.",
+    walkthrough: ["Équipe les lames avec l’emplacement 1. Maintiens la visée et utilise Mêlée pendant l’attaque annoncée. Lorsque Riposte prête s’affiche, relâche la visée et utilise à nouveau Mêlée.", "Ouvre le Wristcomp pour lire les signatures, faire un relevé et poser un repère. Après avoir perdu de la vie, engage le Medicomp. Essaie l’interruption puis la reprise."],
   },
   {
     id: "dev-coop-relief", category: "exercises", kind: "exercise", exercise: "coop",
@@ -75,9 +111,9 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-acheron-field", category: "exercises", kind: "mission", missionId: "ruins-ancient-guardian",
-    label: "Achéron · Champ du Gardien",
+    label: "Achéron · Champ et effacement du Gardien",
     description: "Chasse native avec Plasmacaster et Smart Disc. Atteins le Gardien pour éprouver le rendu du champ et le son.",
-    walkthrough: ["Repère la réfraction, le bleu du champ et les alertes de la combinaison.", "Essaie tirs standards, tirs chargés puis disque, en observant les changements du champ et les trois signaux."],
+    walkthrough: ["Repère la réfraction, le bleu du champ et les alertes de la combinaison.", "À 25 % de vie du Gardien, observe l’avertissement et quitte les deux appuis hauts avant leur effacement. Vérifie que le socle bas et la sortie restent accessibles."],
   },
   {
     id: "dev-mycora-canopy", category: "exercises", kind: "mission", missionId: "fungal-hivemind",

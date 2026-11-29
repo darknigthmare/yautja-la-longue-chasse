@@ -2,6 +2,7 @@ import { isShipId, shipForId, type ShipId } from '../shipCatalogue';
 import type { HunterAppearance, Loadout, MissionId } from '../types';
 import type { HuntInsertionOutcome } from './huntInsertion';
 import type { ClanShipOperationsState } from './clanShipOperations';
+import type { CompanionResidenceState } from './companionResidence';
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
 
 /** Frozen at departure and carried into the actual hunt, including a skipped montage. */
@@ -25,6 +26,8 @@ const FIELD_CREW = [
     invitation: 'Termine le relevé de jungle, recrute le pisteur aux archives puis installe son alcôve dans ce vaisseau.' },
   { id: 'ash-scar', name: CLAN_SHIP_CREW_NAMES['ash-scar'], role: 'Vétéran de ligne', color: '#d1ac83',
     invitation: 'Termine le circuit d’entraînement, recrute le vétéran à son poste puis installe son alcôve dans ce vaisseau.' },
+  { id: 'lance-fendue', name: 'Lance-Fendue', role: 'Vétéran instructeur', color: '#c6ae87',
+    invitation: 'Rapporte un relevé récent d’Oseris-IV, conviens du repli avec le vétéran puis installe son alcôve sur cette coque.' },
 ] as const;
 export const EXPEDITION_MEMBERS = [...TRIO_MEMBERS, ...FIELD_CREW] as const;
 export type ExpeditionMemberId = typeof EXPEDITION_MEMBERS[number]['id'];
@@ -38,11 +41,12 @@ export const TRIO_INSERTION_OFFSETS = Object.freeze({ karhek: 160, saketh: 320 }
 export const EXPEDITION_SLOT_OFFSETS = [TRIO_INSERTION_OFFSETS.karhek, TRIO_INSERTION_OFFSETS.saketh] as const;
 export const EXPEDITION_MEMBER_SIZE = Object.freeze({ width: 64, height: 112 });
 export const EXPEDITION_MEMBER_HEALTH: Readonly<Record<ExpeditionMemberId, number>> = Object.freeze({
-  karhek: 100, saketh: 120, 'cold-trace': 90, 'ash-scar': 135,
+  karhek: 100, saketh: 120, 'cold-trace': 90, 'ash-scar': 135, 'lance-fendue': 125,
 });
 export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { cooldown: number; damage: number }>> = Object.freeze({
   karhek: { cooldown: 1.55, damage: 9 }, saketh: { cooldown: 1.8, damage: 12 },
   'cold-trace': { cooldown: 1.3, damage: 8 }, 'ash-scar': { cooldown: 2.1, damage: 15 },
+  'lance-fendue': { cooldown: 1.75, damage: 11 },
 });
 
 export function expeditionMemberIds(plan: Pick<PlanetInsertionPlan, 'team' | 'memberIds'>): readonly ExpeditionMemberId[] {
@@ -53,10 +57,12 @@ export const EXPEDITION_CARE_COST = Object.freeze({ recovering: 20, missing: 60 
 /** Original campaign characters use existing modular parts, never a named film likeness. */
 export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppearance {
   const tracker = id === 'karhek' || id === 'cold-trace';
-  return { presetId: 'custom', bodyMorphId: 'classic', headStyleId: 'legacy-clan',
+  const instructor = id === 'lance-fendue';
+  return { presetId: 'custom', bodyMorphId: instructor ? 'elder' : 'classic', headStyleId: 'legacy-clan',
     skinId: tracker ? 'ashen-mottle' : 'ochre-mottle', biomaskId: 'jungle',
-    dreadStyleId: id === 'karhek' || id === 'ash-scar' ? 'braided' : 'ringed', dreadTintId: 'obsidian',
-    armorStyleId: 'classic', armorTintId: tracker ? 'gunmetal' : 'bronze',
+    dreadStyleId: instructor ? 'veteran' : id === 'karhek' || id === 'ash-scar' ? 'braided' : 'ringed',
+    dreadTintId: instructor ? 'ashen' : 'obsidian',
+    armorStyleId: 'classic', armorTintId: tracker || instructor ? 'gunmetal' : 'bronze',
     trophyAdornmentId: 'none', laserColorId: tracker ? 'cyan' : 'amber' };
 }
 
@@ -157,9 +163,14 @@ export function inspectExpeditionRoster(value: unknown, owner: string): {
 
 /** Accept an explicit agreement without creating an occupant aboard any hull. */
 export function recruitExpeditionMember(roster: ExpeditionRoster | null | undefined, owner: string, id: ExpeditionMemberId,
-  clan?: ClanShipOperationsState | null): ExpeditionRoster {
-  if (!owner || !expeditionMember(id) || isExpeditionCrewId(id) &&
-      (clan?.ownerCreatedAt !== owner || !clan.recruitedNpcIds.includes(id))) throw new TypeError('Recrutement de triade invalide.');
+  clan?: ClanShipOperationsState | null, residence?: CompanionResidenceState | null): ExpeditionRoster {
+  if (!owner || !expeditionMember(id)) throw new TypeError('Recrutement de triade invalide.');
+  if (isExpeditionCrewId(id)) {
+    const agreed = id === 'lance-fendue'
+      ? residence?.ownerCreatedAt === owner && residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')
+      : clan?.ownerCreatedAt === owner && clan.recruitedNpcIds.includes(id);
+    if (!agreed) throw new TypeError('Recrutement de triade invalide.');
+  }
   const current = inspectExpeditionRoster(roster, owner);
   if (current.status === 'invalid-save' || current.status === 'future-version') throw new TypeError('Registre de triade incompatible.');
   if (current.state?.members.some(member => member.id === id)) return current.state;

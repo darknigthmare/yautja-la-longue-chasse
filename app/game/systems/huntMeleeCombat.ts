@@ -5,12 +5,14 @@ export type HuntMeleeFacing = -1 | 1;
 export type HuntMeleeComboIndex = 0 | 1 | 2;
 export type HuntMeleeActionKind =
   | "light"
+  | "riposte"
   | "heavy"
   | "aerial"
   | "guard-break"
   | "throw"
   | "execution";
 export type HuntMeleeDefensePhase = "neutral" | "parry" | "dodge";
+export type HuntMeleeTechniqueKind = Exclude<HuntMeleeActionKind, "light" | "riposte">;
 
 export interface HuntMeleeProfile {
   weaponId: string;
@@ -41,6 +43,7 @@ export interface HuntMeleeState {
   defenseCooldownSeconds: number;
   dodgeDirection: HuntMeleeFacing;
   parryConsumed: boolean;
+  riposte: { targetId: string; remainingSeconds: number } | null;
 }
 
 export interface HuntMeleeAttackSpec {
@@ -118,6 +121,7 @@ export const HUNT_MELEE_ACTIVE_BUFFER_SECONDS = 0.05;
 export const HUNT_MELEE_RECOVERY_BUFFER_SECONDS = 0.12;
 export const HUNT_MELEE_EXECUTION_HEALTH_RATIO = 0.2;
 export const HUNT_MELEE_PARRY_ACTIVE_SECONDS = 0.14;
+export const HUNT_MELEE_RIPOSTE_WINDOW_SECONDS = 0.45;
 export const HUNT_MELEE_DODGE_INVULNERABILITY_SECONDS = 0.18;
 export const HUNT_MELEE_DODGE_SPEED = 620;
 
@@ -172,6 +176,20 @@ const TECHNIQUE_TIMING: Readonly<
     }
   >
 > = {
+  riposte: {
+    startupSeconds: 0.065,
+    activeSeconds: 0.095,
+    recoverySeconds: 0.26,
+    damageMultiplier: 1.5,
+    hitStunSeconds: 0.34,
+    knockbackSpeed: 320,
+    verticalKnockbackSpeed: 0,
+    reachMultiplier: 1.14,
+    maxTargetHits: 1,
+    breaksGuard: false,
+    isThrow: false,
+    isExecution: false,
+  },
   heavy: {
     startupSeconds: 0.22,
     activeSeconds: 0.12,
@@ -370,6 +388,7 @@ function normalizeProfile(value: unknown): HuntMeleeProfile | null {
 function normalizeActionKind(value: unknown): HuntMeleeActionKind {
   return value === "heavy" ||
     value === "aerial" ||
+    value === "riposte" ||
     value === "guard-break" ||
     value === "throw" ||
     value === "execution"
@@ -384,7 +403,24 @@ function normalizeTargetId(value: unknown): string | null {
 }
 
 function techniqueRequiresTarget(kind: HuntMeleeActionKind): boolean {
-  return kind === "guard-break" || kind === "throw" || kind === "execution";
+  return kind === "riposte" ||
+    kind === "guard-break" ||
+    kind === "throw" ||
+    kind === "execution";
+}
+
+function normalizeRiposte(value: unknown): HuntMeleeState["riposte"] {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const candidate = value as Partial<NonNullable<HuntMeleeState["riposte"]>>;
+  const targetId = normalizeTargetId(candidate.targetId);
+  const remainingSeconds = clamp(
+    finite(candidate.remainingSeconds, 0),
+    0,
+    HUNT_MELEE_RIPOSTE_WINDOW_SECONDS,
+  );
+  return targetId && remainingSeconds > Number.EPSILON
+    ? { targetId, remainingSeconds }
+    : null;
 }
 
 function idleState(actionSequence: number): HuntMeleeState {
@@ -406,6 +442,7 @@ function idleState(actionSequence: number): HuntMeleeState {
     defenseCooldownSeconds: 0,
     dodgeDirection: 1,
     parryConsumed: false,
+    riposte: null,
   };
 }
 
@@ -448,6 +485,7 @@ function normalizeIdleState(
     dodgeDirection: normalizeFacing(candidate.dodgeDirection),
     parryConsumed:
       defensePhase === "parry" ? Boolean(candidate.parryConsumed) : false,
+    riposte: defensePhase === "neutral" ? normalizeRiposte(candidate.riposte) : null,
   };
 }
 
@@ -477,7 +515,10 @@ export function normalizeHuntMeleeState(value: unknown): HuntMeleeState {
   if (!profile) return idleState(actionSequence);
   const actionKind = normalizeActionKind(candidate.actionKind);
   const lockedTargetId = normalizeTargetId(candidate.lockedTargetId);
-  if (techniqueRequiresTarget(actionKind) && !lockedTargetId) {
+  if (
+    (techniqueRequiresTarget(actionKind) && !lockedTargetId) ||
+    (actionKind === "riposte" && profile.weaponId !== "wristblades")
+  ) {
     return idleState(actionSequence);
   }
   const comboIndex =
@@ -535,6 +576,7 @@ export function normalizeHuntMeleeState(value: unknown): HuntMeleeState {
     ),
     dodgeDirection: normalizeFacing(candidate.dodgeDirection),
     parryConsumed: false,
+    riposte: null,
   };
 }
 
@@ -570,6 +612,7 @@ function beginAction(
     defenseCooldownSeconds,
     dodgeDirection: facing,
     parryConsumed: false,
+    riposte: null,
   };
 }
 
@@ -646,7 +689,7 @@ export function requestHuntMeleeTechniqueAttack(
   current: HuntMeleeState,
   requestedProfile: HuntMeleeProfile,
   facing: HuntMeleeFacing,
-  actionKind: Exclude<HuntMeleeActionKind, "light">,
+  actionKind: HuntMeleeTechniqueKind,
   context: HuntMeleeTechniqueContext,
 ): HuntMeleeRequestResult {
   const state = normalizeHuntMeleeState(current);
@@ -726,6 +769,7 @@ export function requestHuntMeleeParry(
       defenseRemainingSeconds: HUNT_MELEE_PARRY_TOTAL_SECONDS,
       defenseCooldownSeconds: HUNT_MELEE_PARRY_COOLDOWN_SECONDS,
       parryConsumed: false,
+      riposte: null,
     },
   };
 }
@@ -753,6 +797,7 @@ export function requestHuntMeleeDodge(
       defenseCooldownSeconds: HUNT_MELEE_DODGE_COOLDOWN_SECONDS,
       dodgeDirection,
       parryConsumed: false,
+      riposte: null,
     },
   };
 }
@@ -770,15 +815,48 @@ export function canHuntMeleeParry(current: HuntMeleeState): boolean {
 
 export function consumeHuntMeleeParry(
   current: HuntMeleeState,
+  attackerId?: string,
 ): HuntMeleeState {
   const state = normalizeHuntMeleeState(current);
   if (!canHuntMeleeParry(state)) return state;
+  const targetId = normalizeTargetId(attackerId);
   return {
     ...state,
     defensePhase: "neutral",
     defenseRemainingSeconds: 0,
     defenseCooldownSeconds: Math.max(state.defenseCooldownSeconds, 0.28),
     parryConsumed: true,
+    riposte: targetId ? { targetId, remainingSeconds: HUNT_MELEE_RIPOSTE_WINDOW_SECONDS } : null,
+  };
+}
+
+export function requestHuntMeleeRiposte(
+  current: HuntMeleeState,
+  requestedProfile: HuntMeleeProfile,
+  facing: HuntMeleeFacing,
+  targetId: string,
+): HuntMeleeRequestResult {
+  const state = normalizeHuntMeleeState(current);
+  const profile = normalizeProfile(requestedProfile);
+  if (
+    profile?.weaponId !== "wristblades" ||
+    !state.riposte ||
+    state.riposte.targetId !== targetId
+  ) {
+    return { state, accepted: false, started: false };
+  }
+  return {
+    state: beginAction(
+      state.actionSequence,
+      0,
+      profile,
+      facing,
+      "riposte",
+      targetId,
+      state.defenseCooldownSeconds,
+    ),
+    accepted: true,
+    started: true,
   };
 }
 
@@ -810,6 +888,7 @@ export function huntMeleeDodgeVelocity(current: HuntMeleeState): number {
 export function huntMeleeStaminaMultiplier(
   actionKind: HuntMeleeActionKind,
 ): number {
+  if (actionKind === "riposte") return 0.85;
   if (actionKind === "heavy") return 1.65;
   if (actionKind === "aerial") return 1.15;
   if (actionKind === "guard-break") return 1.4;
@@ -862,7 +941,15 @@ function stepDefenseClock(
     current.defenseCooldownSeconds - elapsed,
   );
   if (current.defensePhase === "neutral") {
-    return { ...current, defenseCooldownSeconds };
+    const riposte = current.riposte;
+    const remainingSeconds = (riposte?.remainingSeconds ?? 0) - elapsed;
+    return {
+      ...current,
+      defenseCooldownSeconds,
+      riposte: riposte && remainingSeconds > Number.EPSILON
+        ? { targetId: riposte.targetId, remainingSeconds }
+        : null,
+    };
   }
   const defenseRemainingSeconds = Math.max(
     0,
@@ -1047,6 +1134,7 @@ export function registerHuntMeleeTargetHit(
 export function huntMeleeActionLabel(
   actionKind: HuntMeleeActionKind,
 ): string {
+  if (actionKind === "riposte") return "RIPOSTE";
   if (actionKind === "heavy") return "LOURDE";
   if (actionKind === "aerial") return "AÉRIENNE";
   if (actionKind === "guard-break") return "BRISE-GARDE";
@@ -1079,6 +1167,7 @@ export function huntMeleePhaseLabel(
   const state = normalizeHuntMeleeState(current);
   if (state.defensePhase === "parry") return "PARADE";
   if (state.defensePhase === "dodge") return "ESQUIVE";
+  if (state.riposte) return "RIPOSTE PRÊTE";
   const prefix =
     state.actionKind === "light"
       ? ""

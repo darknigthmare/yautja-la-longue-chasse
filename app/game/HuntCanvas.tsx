@@ -1,8 +1,9 @@
 "use client";
 
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
+import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
-import { gauntletFrontArmMatrixV145, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
+import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 import { createCorpseDiscoveryV112, stepCorpseDiscoveryV112, restoreCorpseDiscoveryV112,
   corpseDiscoveryReactionV112, corpseZoneFearV112, animalCorpseResponseV112,
   type CorpseDiscoveryStateV112, type DiscoveryActorV112 } from "./systems/corpseDiscoveryV112";
@@ -184,12 +185,13 @@ import {
   requestHuntMeleeAttack,
   requestHuntMeleeDodge,
   requestHuntMeleeParry,
+  requestHuntMeleeRiposte,
   requestHuntMeleeTechniqueAttack,
   resolveHuntMeleeHitbox,
   stepHuntMeleeCombat,
   stepHuntMeleeVerticalReaction,
-  type HuntMeleeActionKind,
   type HuntMeleeState,
+  type HuntMeleeTechniqueKind,
 } from "./systems/huntMeleeCombat";
 import {
   createDropShipArrival,
@@ -285,6 +287,9 @@ import {
   ACHERON_SIGNAL_LABELS,
   ACHERON_VACUUM_MISSION,
   acheronReceivedSignal,
+  applyGuardianArenaCollapse,
+  guardianArenaView,
+  GUARDIAN_ARENA_MAX_SECONDS,
   type AcheronSignal,
   type AcheronSignalKind,
 } from "./systems/acheronVacuum";
@@ -323,6 +328,11 @@ import {
 } from "./systems/huntingHoundsV147";
 import { BRECHE_HOUND_ID_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
 import { pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { HuntWristcomp } from "./HuntWristcomp";
+import {
+  EMPTY_WRISTCOMP, WRISTCOMP_SCAN, changeWristcompPin, isWristcompState, recordWristcompReading,
+  surveyWristcompTrack, type WristcompEntry, type WristcompState,
+} from "./systems/huntWristcomp";
 import type {
   DifficultyId,
   ExplorationProgress,
@@ -408,6 +418,7 @@ type Action =
   | "aim"
   | "mask"
   | "scan"
+  | "wristcompTrack"
   | "cloak"
   | "heal"
   | "gearOne"
@@ -442,6 +453,18 @@ const CLIMB_TRAVERSAL = {
   rigidLaunchSpeed: 360,
   flexibleLaunchSpeed: 420,
 } as const;
+
+const MEDICOMP_PHASE_SECONDS = { preparation: 0.65, application: 1.25 } as const;
+const MEDICOMP_INTERRUPTING_ACTIONS: readonly Action[] = [
+  "left", "right", "up", "down", "jump", "melee", "weapon", "weaponOne", "weaponTwo",
+  "weaponNext", "mask", "scan", "wristcompTrack", "cloak", "gearOne", "gearTwo", "interact", "podSelfDestruct",
+];
+
+interface MedicompTreatment {
+  phase: keyof typeof MEDICOMP_PHASE_SECONDS;
+  remainingSeconds: number;
+  interrupted: boolean;
+}
 
 interface PlayerState extends Vec2 {
   previousY: number;
@@ -486,6 +509,7 @@ interface PlayerState extends Vec2 {
   weaponChargeSeconds: number;
   scanCooldown: number;
   healCooldown: number;
+  medicompTreatment?: MedicompTreatment;
 }
 
 interface EnemyState extends Vec2 {
@@ -604,6 +628,7 @@ interface GearSlotSnapshot {
 }
 
 interface MissionCheckpointPayload {
+  wristcomp?: WristcompState;
   /** V147: written only when a hound joined the hunt. */
   houndFieldV147?: HoundFieldSnapshotV147;
   houndMarkV147?: HoundMarkV147;
@@ -829,6 +854,8 @@ interface GameState {
   heavyWearHitsV146?: HunterPieceIdV146[];
   /** V146: recoloured plasma (cosmetic only), undefined = authored colour. */
   plasmaColorV146?: string;
+  /** Transient biomask lock, reacquired after resuming a hunt. */
+  plasmaLock: HuntPlasmaLock | null;
   ecosystem: CorpseDiscoveryStateV112;
   huntAccessibility?: HuntAccessibilityV112;
   ritualAssistV112?: RitualAssistStateV112;
@@ -902,6 +929,8 @@ interface GameState {
   trophyVictory: TrophyVictoryState | null;
   dropShip: DropShipState | null;
   scanPulse: number;
+  wristcomp?: WristcompState;
+  wristcompTrackPulse?: number;
   message: string;
   messageTimer: number;
   screenShake: number;
@@ -922,7 +951,10 @@ interface GameState {
 }
 
 interface UiSnapshot {
+  wristcomp: WristcompState;
+  wristcompTrackUnavailable?: string;
   acheronSignal: AcheronSignalKind | null;
+  guardianArena: { removed: number; warning: string | null } | null;
   canopyNavigationV112: CanopyNavigationV112 | null;
   houndV147: HoundUiV147 | null;
   podRecovery: (HuntPodSafety & { phase: 'ready' | 'countdown' | 'destroyed'; remainingSeconds: number; count: number }) | null;
@@ -960,6 +992,7 @@ interface UiSnapshot {
   energy: number;
   maxEnergy: number;
   medicomps: number;
+  medicompTreatment: MedicompTreatment | null;
   ammo: number;
   activeWeaponSlot: 0 | 1;
   cloaked: boolean;
@@ -968,12 +1001,17 @@ interface UiSnapshot {
   climbing: boolean;
   gearSlots: [GearSlotSnapshot, GearSlotSnapshot];
   checkpointLabel: string;
+  plasmaLock: HuntPlasmaLock | null;
+  plasmaChargeSeconds: number;
+  plasmaJammed: boolean;
+  plasmaCooldownSeconds: number;
   trophyExtraction: number;
   trophyCue: TrophyRitualAction | null;
   trophyCueIndex: number;
   trophyCueCount: number;
   trophyCueTiming: number;
   trophyMistakes: number;
+  smartDiscFlight: "outbound" | "returning" | null;
   dropShipPhase: DropShipState["phase"] | null;
   objective: string;
   objectiveDetail: string;
@@ -1018,6 +1056,7 @@ const HUNT_CONTROL_ACTIONS: Readonly<
   "hunt.aim": "aim",
   "hunt.toggleMask": "mask",
   "hunt.scan": "scan",
+  "hunt.wristcompTrack": "wristcompTrack",
   "hunt.toggleCloak": "cloak",
   "hunt.heal": "heal",
   "hunt.useGearOne": "gearOne",
@@ -1042,7 +1081,10 @@ function isHeldKeyboardAction(action: Action): boolean {
 const DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112 = normalizeHuntAccessibilityV112(undefined);
 
 const EMPTY_UI: UiSnapshot = {
+  smartDiscFlight: null,
+  wristcomp: EMPTY_WRISTCOMP,
   acheronSignal: null,
+  guardianArena: null,
   canopyNavigationV112: null,
   houndV147: null,
   podRecovery: null,
@@ -1069,6 +1111,7 @@ const EMPTY_UI: UiSnapshot = {
   energy: 1,
   maxEnergy: 1,
   medicomps: 0,
+  medicompTreatment: null,
   ammo: -1,
   activeWeaponSlot: 1,
   cloaked: false,
@@ -1092,6 +1135,10 @@ const EMPTY_UI: UiSnapshot = {
     },
   ],
   checkpointLabel: "Insertion",
+  plasmaLock: null,
+  plasmaChargeSeconds: 0,
+  plasmaJammed: false,
+  plasmaCooldownSeconds: 0,
   trophyExtraction: 0,
   trophyCue: null,
   trophyCueIndex: 0,
@@ -1579,6 +1626,7 @@ function makeGameState(
     camouflageV146,
     heavyWearHitsV146: [],
     plasmaColorV146: lightColorV146(appearance, "plasma", "") || undefined,
+    plasmaLock: null,
     ecosystem: createCorpseDiscoveryV112(huntRitesRunIdV77(mission.id, ecologyRunSeed)),
     flayingToolOwned: ownsFieldToolV111(inventory, "flaying-tool"),
     harvestArmorIdV112: loadout.armorId,
@@ -1987,6 +2035,7 @@ function clonePlayerState(player: PlayerState): PlayerState {
     ...player,
     aimPoint: { ...player.aimPoint },
     canopySwing: player.canopySwing ? { ...player.canopySwing } : null,
+    ...(player.medicompTreatment ? { medicompTreatment: { ...player.medicompTreatment } } : {}),
     weaponAmmo: [...player.weaponAmmo] as [number, number],
     dreadAngles: [...player.dreadAngles],
     dreadVelocities: [...player.dreadVelocities],
@@ -2124,6 +2173,7 @@ function captureCheckpoint(
     enemies: state.enemies.map(cloneEnemyState),
     aiBrains: cloneAiBrains(state.aiBrains),
     scanNodes: state.scanNodes.map((node) => ({ ...node })),
+    ...(state.wristcomp ? { wristcomp: state.wristcomp } : {}),
     recoveryNodes: state.recoveryNodes.map((node) => ({ ...node })),
     purgeConsoleNodes: state.purgeConsoleNodes.map((node) => ({ ...node })),
     regularTrophyDrops: state.regularTrophyDrops.map((drop) => ({
@@ -2321,6 +2371,15 @@ function isValidSerializedBossAudioDecoy(value: unknown): boolean {
         value.heardDeviceIds.length > 0));
 }
 
+function isValidMedicompTreatment(value: unknown): value is MedicompTreatment {
+  return isJsonObject(value) &&
+    (value.phase === "preparation" || value.phase === "application") &&
+    isFiniteJsonNumber(value.remainingSeconds) &&
+    value.remainingSeconds > 0 &&
+    value.remainingSeconds <= MEDICOMP_PHASE_SECONDS[value.phase] &&
+    typeof value.interrupted === "boolean";
+}
+
 function deserializeActiveHuntCheckpoint(
   snapshot: JsonObject | null | undefined,
 ): RestoredActiveHuntSnapshot | null {
@@ -2380,6 +2439,8 @@ function deserializeActiveHuntCheckpoint(
       "healCooldown",
     ]) ||
     !isValidSerializedHuntActor(checkpoint.player) ||
+    (checkpoint.player.medicompTreatment !== undefined &&
+      !isValidMedicompTreatment(checkpoint.player.medicompTreatment)) ||
     (checkpoint.player.health as number) <= 0 ||
     (checkpoint.player.stamina as number) < 0 ||
     (checkpoint.player.stamina as number) > (checkpoint.player.maxStamina as number) ||
@@ -2426,6 +2487,12 @@ function deserializeActiveHuntCheckpoint(
           "energyUses", "observationSeconds", "warningSeconds", "fieldSeconds",
         ]))) ||
     !isValidSerializedHuntActor(checkpoint.boss) ||
+    (checkpoint.bossMechanics.guardianArenaSeconds !== undefined &&
+      (checkpoint.bossMechanics.missionId !== ACHERON_VACUUM_MISSION ||
+        !isFiniteJsonNumber(checkpoint.bossMechanics.guardianArenaSeconds) ||
+        (checkpoint.bossMechanics.guardianArenaSeconds as number) < 0 ||
+        (checkpoint.bossMechanics.guardianArenaSeconds as number) > GUARDIAN_ARENA_MAX_SECONDS ||
+        (checkpoint.boss.health as number) > (checkpoint.boss.maxHealth as number) * 0.25)) ||
     !hasFiniteFields(checkpoint, [
       "elapsed",
       "ecologySpawnIndex",
@@ -2489,6 +2556,7 @@ function deserializeActiveHuntCheckpoint(
     !(checkpoint.projectiles as JsonObject[]).every(isValidSerializedHuntProjectile)
   ) return null;
 
+  if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
   if (checkpoint.huntRites !== undefined) {
     const raw = checkpoint.huntRites;
     if (!isJsonObject(raw) || typeof raw.runId !== 'string' || typeof raw.missionId !== 'string' ||
@@ -2560,8 +2628,13 @@ function restoreCheckpoint(
   checkpoint: MissionCheckpointPayload,
   mode: "retry" | "resume" = "retry",
 ): GameState {
-  const restoredWorldV112=applyExplorationWorld(worldBlueprintFor(state.world.missionId),
-    mergeExplorationProgress(state.exploration,explorationForMission(state.world.missionId,checkpoint.exploration)));
+  const exploration = mergeExplorationProgress(state.exploration,
+    explorationForMission(state.world.missionId, checkpoint.exploration));
+  const worldBeforeCollapse = applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
+  const arenaSeconds = checkpoint.bossMechanics.missionId === "ruins-ancient-guardian"
+    ? checkpoint.bossMechanics.guardianArenaSeconds : undefined;
+  const restoredWorldV112 = arenaSeconds === undefined
+    ? worldBeforeCollapse : applyGuardianArenaCollapse(worldBeforeCollapse, arenaSeconds);
   const restoredInsertion = state.insertion ? restoreHuntInsertion(checkpoint.insertion, state.insertion.runId, restoredWorldV112) : undefined;
   if (state.insertion && (!restoredInsertion || !samePlanetInsertion(restoredInsertion.plan, state.insertion.plan) ||
     !insertionCheckpointConsistent(checkpoint, restoredInsertion, restoredWorldV112))) return { ...state, paused: true,
@@ -2575,11 +2648,10 @@ function restoreCheckpoint(
     restoredRites?.corpses??[],discoveryActorsV112(checkpoint.enemies),checkpoint.elapsed);
   if(!restoredEcosystem)return {...state,paused:true,message:"Les événements de découverte ne correspondent pas aux proies et témoins ; reprise refusée.",messageTimer:5};
   const player = clonePlayerState(checkpoint.player);
+  if (player.medicompTreatment) player.medicompTreatment.interrupted = true;
   // Permanent discoveries survive a retry and are merged with the current
   // campaign on resume. Recompute the bonus from its identity, never stack it.
-  const exploration = mergeExplorationProgress(state.exploration,
-    explorationForMission(state.world.missionId, checkpoint.exploration));
-  const world = applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
+  const world = restoredWorldV112;
   player.maxEnergy = state.player.maxEnergy - explorationBonuses(state.exploration).maxEnergy + explorationBonuses(exploration).maxEnergy;
   player.energy = Math.min(player.energy, player.maxEnergy);
   player.aerialBoostUsed = typeof player.aerialBoostUsed === "boolean" ? player.aerialBoostUsed : !player.grounded;
@@ -2641,6 +2713,7 @@ function restoreCheckpoint(
   return {
     ...state,
     insertion: restoredInsertion ?? state.insertion,
+    plasmaLock: null,
     ecosystem: restoredEcosystem,
     huntRites: restoredRites ?? state.huntRites,
     houndFieldV147: houndField,
@@ -2699,6 +2772,8 @@ function restoreCheckpoint(
         ? checkpoint.tracks.map((track) => ({ ...track }))
         : [],
     scanNodes: checkpoint.scanNodes.map((node) => ({ ...node })),
+    wristcomp: checkpoint.wristcomp,
+    wristcompTrackPulse: 0,
     recoveryNodes: checkpoint.recoveryNodes.map((node) => ({ ...node })),
     purgeConsoleNodes: checkpoint.purgeConsoleNodes.map((node) => ({
       ...node,
@@ -3252,8 +3327,21 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   const fieldItems=carriedFieldSpecimensV112(state.huntRites);
   const actorAt={x:state.player.x+state.player.width/2,y:state.player.y+state.player.height/2};
   const icePrompt = mission.id === ICE_MISSION_ID ? iceExplorationHint(state.exploration, state.player) : null;
+  const arena = mission.id === "ruins-ancient-guardian" ? currentGuardianArena(state) : null;
+  const disc = state.projectiles.find(projectile =>
+    !projectile.hostile && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
+    projectile.recovery === "return" && projectile.weaponSlotIndex === state.player.activeWeaponSlot,
+  );
   return {
+    smartDiscFlight: disc ? (disc.returning ? "returning" : "outbound") : null,
+    wristcomp: state.wristcomp ?? EMPTY_WRISTCOMP,
+    wristcompTrackUnavailable: state.trophyExtracting || (state.trophyVictory && !state.trophyVictory.complete) ||
+      state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure"
+      ? "Relève le terrain après l’action en cours."
+      : state.player.scanCooldown > 0 ? "Capteurs en récupération."
+        : state.player.energy < WRISTCOMP_SCAN.tracks.cost ? "Énergie insuffisante." : undefined,
     acheronSignal: acheronCues.get(state)?.detected?.kind ?? null,
+    guardianArena: arena ? { removed: arena.removed, warning: arena.warning?.label ?? null } : null,
     canopyNavigationV112: currentCanopyNavigationV112(state),
     houndV147: houndUiV147(state),
     podRecovery: state.insertion?.podRecovery ? {
@@ -3313,11 +3401,16 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     energy: state.player.energy,
     maxEnergy: state.player.maxEnergy,
     medicomps: state.player.medicomps,
+    medicompTreatment: state.player.medicompTreatment ? { ...state.player.medicompTreatment } : null,
     ammo: state.player.weaponAmmo[state.player.activeWeaponSlot],
     activeWeaponSlot: state.player.activeWeaponSlot,
     cloaked: state.player.cloaked,
     maskOn: state.player.maskOn,
     aiming: state.player.aiming,
+    plasmaLock: state.plasmaLock,
+    plasmaChargeSeconds: state.energyWeaponsLocked ? 0 : state.player.weaponChargeSeconds,
+    plasmaJammed: state.energyWeaponsLocked,
+    plasmaCooldownSeconds: state.player.weaponCooldown,
     climbing: state.player.climbing,
     gearSlots: state.arsenal.slots.map((slot) => ({
       gearId: slot.gearId,
@@ -4515,10 +4608,13 @@ function drawHunterLayered(
 
   // Gantelet (V145) : l'ordinateur passe sur l'avant-bras AVANT, les lames
   // sur l'avant-bras arrière ; le lid pivote toujours sur sa charnière source.
-  const gauntletPlacement = (image: HTMLImageElement | null): RegisteredLayerOptions => ({
-    registration: gauntletFrontArmMatrixV145(appearance.bodyMorphId, !!image && isGauntletRigSpriteV139(image.src)),
-    pieceTint: { appearance, piece: "gauntlet" },
-  });
+  const gauntletPlacement = (image: HTMLImageElement | null): RegisteredLayerOptions => {
+    const registered = !!image && isGauntletRigSpriteV139(image.src);
+    return {
+      registration: gauntletFrontArmMatrixV145(appearance.bodyMorphId, registered),
+      pieceTint: registered ? undefined : { appearance, piece: "gauntlet" },
+    };
+  };
   drawRegisteredLayer(
     context,
     assets.hunterGauntlet.base,
@@ -4568,7 +4664,8 @@ function drawHunterLayered(
       "casterMuzzle",
       { pieceTint: { appearance, piece: "caster" } },
     );
-    if (player.aiming && player.maskOn && appearance.biomaskId) {
+    if (player.aiming && player.maskOn && appearance.biomaskId && !state.energyWeaponsLocked &&
+      equippedWeapon(loadout, player.activeWeaponSlot).id === "plasma-caster") {
       drawRegisteredLayer(
         context,
         assets.hunterPlasma.laser,
@@ -4649,6 +4746,9 @@ function drawAimAssist(
   const player = state.player;
   if (!player.aiming) return;
   const target = player.aimPoint;
+  const activeWeaponId = equippedWeapon(loadout, player.activeWeaponSlot).id;
+  const plasma = activeWeaponId === "plasma-caster";
+  const activeLock = plasma && !state.energyWeaponsLocked ? state.plasmaLock : null;
   const handWeaponId = selectedHandWeapon(
     loadout,
     player.activeWeaponSlot,
@@ -4663,7 +4763,7 @@ function drawAimAssist(
     : frame.anchors.muzzle;
   const color = lightColorV146(appearance, "laser", LASER_COLOR_HEX[appearance.laserColorId ?? "crimson"] ?? mission.palette.accent);
   context.save();
-  if (player.maskOn && appearance.biomaskId) {
+  if (player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
     context.strokeStyle = `${color}c8`;
     context.lineWidth = 1.25;
     context.globalAlpha = 0.76;
@@ -4688,13 +4788,24 @@ function drawAimAssist(
   context.moveTo(target.x, target.y + 9);
   context.lineTo(target.x, target.y + 29);
   context.stroke();
-  const activeWeaponId = equippedWeapon(
-    loadout,
-    player.activeWeaponSlot,
-  ).id;
+  if (activeLock) {
+    const { x, y } = activeLock.point;
+    const size = 44 - activeLock.progress * 9;
+    context.strokeStyle = activeLock.progress === 1 ? "#e7ffe7" : "#ffd689";
+    context.lineWidth = 2.4;
+    if (activeLock.progress < 1) context.setLineDash([6, 5]);
+    context.beginPath();
+    context.moveTo(x, y - size);
+    context.lineTo(x + size * 0.88, y + size * 0.52);
+    context.lineTo(x - size * 0.88, y + size * 0.52);
+    context.closePath();
+    context.stroke();
+    context.setLineDash([]);
+    context.strokeStyle = color;
+  }
   const chargeRatio = hunterWeaponChargeRatio(
     activeWeaponId,
-    player.weaponChargeSeconds,
+    plasma && state.energyWeaponsLocked ? 0 : player.weaponChargeSeconds,
   );
   if (chargeRatio > 0) {
     context.globalAlpha = 0.98;
@@ -5535,6 +5646,7 @@ function renderGame(
     assets.platformExpedition,
   ] as const;
   const junglePlatformSurfaceRatios = [0.2, 0.22, 0.38, 0.42] as const;
+  const guardianWarning = currentGuardianArena(state)?.warning;
   for (let index = 0; index < state.world.platforms.length; index += 1) {
     const platform = state.world.platforms[index];
     if (platform.id.startsWith("ice-region-") || platform.id === "ice-mine-relay" || platform.id === "ice-return-hatch") {
@@ -5597,6 +5709,19 @@ function renderGame(
         platform.width - 36,
         8,
       );
+    }
+    if (guardianWarning?.id === platform.id) {
+      context.save();
+      context.strokeStyle = palette.danger;
+      context.fillStyle = palette.danger;
+      context.lineWidth = 3;
+      context.globalAlpha = reducedMotion ? 0.92 : 0.75 + 0.2 * Math.sin(state.elapsed * 14);
+      context.setLineDash([7, 5]);
+      context.strokeRect(platform.x, platform.y, platform.width, platform.height);
+      context.font = "700 13px system-ui, sans-serif";
+      context.textAlign = "center";
+      context.fillText("APPUI INSTABLE", platform.x + platform.width / 2, platform.y - 10);
+      context.restore();
     }
     drawCanopyRestSurfaceV112(context, platform, state.player.grounded &&
       Math.abs(state.player.y + state.player.height - platform.y) <= 2 &&
@@ -6297,9 +6422,12 @@ function renderGame(
       state.player.melee.facing *
         Math.min(84, (meleeAttack?.reachPx ?? 108) * 0.48);
     const centerY = state.player.y + state.player.height * 0.48;
+    const isRiposte = meleeAttack?.kind === "riposte";
+    const riposteReady = state.player.melee.riposte !== null;
     context.save();
     if (state.player.melee.phase === "active") {
       context.strokeStyle =
+        isRiposte ? "#81fbd0" :
         state.player.melee.comboIndex === 2 ? "#ffe29a" : "#e4fff5";
       context.lineWidth = state.player.melee.comboIndex === 2 ? 7 : 5;
       context.beginPath();
@@ -6313,7 +6441,8 @@ function renderGame(
       context.stroke();
     }
     context.fillStyle =
-      state.player.melee.phase === "active" ? "#f4fff9" : "#a7c8bb";
+      riposteReady ? "#81fbd0" :
+        state.player.melee.phase === "active" ? "#f4fff9" : "#a7c8bb";
     context.font = "800 10px system-ui, sans-serif";
     context.textAlign = "center";
     const comboSuffix =
@@ -6343,6 +6472,19 @@ function renderGame(
       Math.PI * 2,
     );
     context.stroke();
+  }
+  if (state.wristcompTrackPulse) {
+    const survey = WRISTCOMP_SCAN.tracks;
+    const radius = reducedMotion ? survey.range : (1 - state.wristcompTrackPulse / survey.pulseSeconds) * survey.range;
+    context.save();
+    context.strokeStyle = "#a4fce4";
+    context.globalAlpha = 0.8 * (state.wristcompTrackPulse / survey.pulseSeconds);
+    context.lineWidth = 2;
+    context.setLineDash([5, 6]);
+    context.beginPath();
+    context.arc(state.player.x + state.player.width / 2, state.player.y + state.player.height / 2, radius, 0, 2 * Math.PI);
+    context.stroke();
+    context.restore();
   }
   drawHuntPods(context, state, assets, cameraX, 'effect');
   drawEnvironmentDecorPass(
@@ -6384,6 +6526,28 @@ function renderGame(
     context.restore();
   }
   context.restore();
+
+  const fieldPin = state.wristcomp?.pin;
+  if (fieldPin) {
+    const x = fieldPin.x - cameraX;
+    const y = fieldPin.y - cameraY - 28;
+    if (x >= 0 && x <= VIEW_WIDTH && y >= 0 && y <= VIEW_HEIGHT) {
+      context.save();
+      context.translate(x, y);
+      context.beginPath();
+      context.moveTo(0, -11);
+      context.lineTo(9, 0);
+      context.lineTo(0, 11);
+      context.lineTo(-9, 0);
+      context.closePath();
+      context.fillStyle = "#10201e";
+      context.fill();
+      context.lineWidth = 3;
+      context.strokeStyle = "#a4fce4";
+      context.stroke();
+      context.restore();
+    }
+  }
 
   // Canvas-only atmospheric overlays; actionable UI remains semantic DOM.
   if (state.player.cloaked) {
@@ -6473,7 +6637,7 @@ function detectAcheronHunter(
   const cues = activeAcheronCues(state);
   const player = state.player;
   const plasmaEmission = Math.max(0, (cues.plasmaUntil - state.elapsed) / 2);
-  const scanEmission = state.scanPulse > 0 ? 0.86 : 0;
+  const scanEmission = state.scanPulse > 0 ? 0.86 : state.wristcompTrackPulse ? 0.28 : 0;
   const signal = acheronReceivedSignal({
     receiver,
     hunter: player,
@@ -7025,6 +7189,7 @@ function hurtPlayer(
   }
   announce(state, `Impact subi : -${Math.round(amount)} intégrité`, 1.4);
   queueSound(state, "hit");
+  if (player.medicompTreatment) interruptPlayerMedicomp(state);
 
   if (player.health > 0) return;
   if (!state.secondWindUsed && player.medicomps > 0) {
@@ -7045,6 +7210,7 @@ function hurtPlayer(
   }
 
   player.health = 0;
+  delete player.medicompTreatment;
   state.phase = "dead";
   state.paused = true;
   forceDecloak(state);
@@ -7469,8 +7635,18 @@ function playerMelee(
     meleeWeaponId,
     meleeStats,
   );
+  const riposteTargetId = player.grounded && meleeWeaponId === "wristblades"
+    ? player.melee.riposte?.targetId
+    : undefined;
+  const riposteTarget = riposteTargetId === undefined
+    ? null
+    : [state.boss, ...state.enemies].find((enemy) =>
+      enemy.id === riposteTargetId && enemy.alive && enemy.active,
+    ) ?? null;
+  const staminaCost = meleeAttack.staminaCost *
+    huntMeleeStaminaMultiplier(riposteTarget ? "riposte" : "light");
   if (
-    player.stamina < meleeAttack.staminaCost ||
+    player.stamina < staminaCost ||
     state.phase === "dead" ||
     state.phase === "finished"
   ) {
@@ -7480,23 +7656,29 @@ function playerMelee(
     loadout.armorId,
     inventory.armorUpgrades[loadout.armorId],
   );
-  const request = requestHuntMeleeAttack(
-    normalizeHuntMeleeState(player.melee),
-    {
-      weaponId: meleeWeaponId,
-      damage: meleeAttack.damage * armor.meleeDamageMultiplier,
-      cooldownSeconds: meleeAttack.cooldownSeconds,
-      reachPx: meleeAttack.meleeReachPx,
-      maxTargetHits: meleeAttack.maxTargetHits,
-      noiseLoudness: meleeAttack.noiseLoudness,
-      noiseRadius: meleeAttack.noiseRadius,
-    },
-    player.facing,
-  );
+  const attackProfile = {
+    weaponId: meleeWeaponId,
+    damage: meleeAttack.damage * armor.meleeDamageMultiplier,
+    cooldownSeconds: meleeAttack.cooldownSeconds,
+    reachPx: meleeAttack.meleeReachPx,
+    maxTargetHits: meleeAttack.maxTargetHits,
+    noiseLoudness: meleeAttack.noiseLoudness,
+    noiseRadius: meleeAttack.noiseRadius,
+  };
+  let facing = player.facing;
+  if (riposteTarget) {
+    const playerCenterX = player.x + player.width / 2;
+    const targetCenterX = riposteTarget.x + riposteTarget.width / 2;
+    facing = targetCenterX < playerCenterX ? -1 : 1;
+  }
+  const request = riposteTarget
+    ? requestHuntMeleeRiposte(player.melee, attackProfile, facing, riposteTarget.id)
+    : requestHuntMeleeAttack(player.melee, attackProfile, facing);
   if (!request.accepted) return;
 
   forceDecloak(state);
-  player.stamina = Math.max(0, player.stamina - meleeAttack.staminaCost);
+  player.stamina = Math.max(0, player.stamina - staminaCost);
+  if (riposteTarget) player.facing = facing;
   player.melee = request.state;
   player.meleeCooldown = request.state.phaseRemainingSeconds;
 }
@@ -7556,7 +7738,7 @@ function playerMeleeTechnique(
   state: GameState,
   loadout: Loadout,
   inventory: PlayerInventory,
-  actionKind: Exclude<HuntMeleeActionKind, "light">,
+  actionKind: HuntMeleeTechniqueKind,
   target: EnemyState | null,
 ): void {
   const player = state.player;
@@ -7629,7 +7811,7 @@ function playerMeleeTechnique(
     player.climbZoneId = null;
     player.velocityY = Math.max(player.velocityY, 90);
   }
-  const labels: Readonly<Record<Exclude<HuntMeleeActionKind, "light">, string>> = {
+  const labels: Readonly<Record<HuntMeleeTechniqueKind, string>> = {
     heavy: "Attaque lourde armée.",
     aerial: "Frappe aérienne engagée.",
     "guard-break": "Garde adverse brisée.",
@@ -7650,6 +7832,7 @@ function playerMeleeParry(state: GameState): void {
   forceDecloak(state);
   state.player.stamina -= staminaCost;
   state.player.weaponChargeSeconds = 0;
+  state.plasmaLock = null;
   state.player.melee = request.state;
   announce(state, "Parade armée : réponds pendant l'impact.", 1.1, "routine");
 }
@@ -7667,6 +7850,8 @@ function playerMeleeDodge(
   if (!request.accepted) return;
   forceDecloak(state);
   state.player.stamina -= staminaCost;
+  state.player.weaponChargeSeconds = 0;
+  state.plasmaLock = null;
   state.player.melee = request.state;
   state.player.invulnerability = Math.max(
     state.player.invulnerability,
@@ -7682,7 +7867,7 @@ function resolvePlayerMeleeParry(
   attacker: EnemyState,
 ): boolean {
   if (!canHuntMeleeParry(state.player.melee)) return false;
-  state.player.melee = consumeHuntMeleeParry(state.player.melee);
+  state.player.melee = consumeHuntMeleeParry(state.player.melee, attacker.id);
   const playerCenterX = state.player.x + state.player.width / 2;
   const attackerCenterX = attacker.x + attacker.width / 2;
   const pushDirection: -1 | 1 = attackerCenterX >= playerCenterX ? 1 : -1;
@@ -7699,7 +7884,8 @@ function resolvePlayerMeleeParry(
   attacker.attackCooldown = Math.max(attacker.attackCooldown, 0.65);
   queueSound(state, "slash");
   if (state.screenShakeEnabled) state.screenShake = Math.max(state.screenShake, 5);
-  announce(state, attacker.boss ? "Parade Apex réussie." : "Parade parfaite.", 1.2, "routine");
+  const result = attacker.boss ? "Parade Apex réussie." : "Parade parfaite.";
+  announce(state, `${result} Relâche la visée et frappe avec les lames.`, 1.2, "routine");
   return true;
 }
 
@@ -7824,6 +8010,8 @@ function updatePlayerMeleeCombat(
   }
   if (connected && attack.isExecution) {
     announce(state, "Exécution accomplie : prise honorable confirmée.", 1.8);
+  } else if (connected && attack.kind === "riposte") {
+    announce(state, "Riposte des lames réussie.", 1.2, "routine");
   }
   if (connected && state.screenShakeEnabled) {
     const impactShake =
@@ -7831,7 +8019,7 @@ function updatePlayerMeleeCombat(
         ? 12
         : attack.kind === "heavy" || attack.breaksGuard
           ? 9
-          : player.melee.comboIndex === 2
+          : attack.kind === "riposte" || player.melee.comboIndex === 2
             ? 8
             : 5;
     state.screenShake = Math.max(state.screenShake, impactShake);
@@ -7913,13 +8101,22 @@ function playerWeapon(
     weaponDefinition.id,
     inventory.weaponUpgrades[weaponDefinition.id],
   );
-  if (
-    player.weaponCooldown > 0 ||
-    state.phase === "dead" ||
-    state.phase === "finished"
-  ) {
-    return;
+  if (state.phase === "dead" || state.phase === "finished") return;
+  if (weaponDefinition.id === "smart-disc") {
+    const disc = state.projectiles.find(projectile =>
+      !projectile.hostile && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
+      projectile.recovery === "return" && projectile.weaponSlotIndex === slotIndex,
+    );
+    if (disc) {
+      if (!disc.returning) {
+        disc.returning = true;
+        disc.outboundSeconds = 0;
+        announce(state, "Rappel du Smart Disc.", 1.2, "routine");
+      }
+      return;
+    }
   }
+  if (player.weaponCooldown > 0) return;
   if (weaponDefinition.attackType === "melee") {
     playerMelee(state, mission, loadout, inventory);
     return;
@@ -7959,7 +8156,6 @@ function playerWeapon(
   player.stamina = Math.max(0, player.stamina - attack.staminaCost);
   if (attack.ammoCost > 0) player.weaponAmmo[slotIndex] -= 1;
   const speed = Math.max(420, attack.projectileSpeedPx);
-  const angle = player.aimAngle;
   const rigFrame = solvePlayerRigFrame(
     state,
     player,
@@ -7969,6 +8165,12 @@ function playerWeapon(
     weapon.id === "plasma-caster"
       ? rigFrame.anchors.muzzle
       : rigFrame.anchors.handGrip;
+  const plasmaLock = weapon.id === "plasma-caster" && player.aiming && player.maskOn
+    ? state.plasmaLock
+    : null;
+  const angle = plasmaLock?.progress === 1
+    ? Math.atan2(plasmaLock.point.y - projectileOrigin.y, plasmaLock.point.x - projectileOrigin.x)
+    : player.aimAngle;
   state.projectiles.push({
     id: state.nextProjectileId++,
     x: projectileOrigin.x,
@@ -8033,19 +8235,26 @@ function playerWeapon(
 
 function playerScan(state: GameState, mission: MissionDefinition): void {
   const player = state.player;
-  if (player.scanCooldown > 0 || player.energy < 8) return;
-  player.scanCooldown = 0.7;
-  player.energy -= 8;
+  const scan = WRISTCOMP_SCAN.signatures;
+  if (player.scanCooldown > 0 || player.energy < scan.cost) return;
+  player.scanCooldown = scan.recoverySeconds;
+  player.energy -= scan.cost;
   state.scanPulse = 0.55;
   queueSound(state, "scan");
   let discovered = 0;
+  const observations: WristcompEntry[] = [];
   const center = {
     x: player.x + player.width / 2,
     y: player.y + player.height / 2,
   };
 
-  for (const node of state.scanNodes) {
-    if (!node.scanned && distance(center, node) <= 430) {
+  for (const [index, node] of state.scanNodes.entries()) {
+    if (distance(center, node) > scan.traceRange) continue;
+    observations.push({
+      id: `signature:${node.id}`, kind: "signature", label: `Signature ${index + 1}`,
+      x: node.x, y: node.y, observedAt: state.elapsed,
+    });
+    if (!node.scanned) {
       node.scanned = true;
       state.scans += 1;
       discovered += 1;
@@ -8062,15 +8271,13 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
     ...state.enemies,
     ...(state.boss.active ? [state.boss] : []),
   ]) {
-    if (
-      enemy.alive &&
-      enemy.active &&
-      !enemy.scanned &&
-      distance(center, {
-        x: enemy.x + enemy.width / 2,
-        y: enemy.y + enemy.height / 2,
-      }) <= 470
-    ) {
+    const contact = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+    if (!enemy.alive || !enemy.active || distance(center, contact) > scan.contactRange) continue;
+    const label = enemy.boss ? mission.targetName : riteSourceLabelV77(enemy.archetype);
+    observations.push({
+      ...contact, id: `contact:${enemy.id}`, kind: "contact", label, observedAt: state.elapsed,
+    });
+    if (!enemy.scanned) {
       enemy.scanned = true;
       state.scans += 1;
       discovered += 1;
@@ -8088,8 +8295,8 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
       }
     }
   }
-  const analyzedBoss = state.boss.active && state.boss.alive &&
-    distance(center, { x: state.boss.x + state.boss.width / 2, y: state.boss.y + state.boss.height / 2 }) <= 470;
+  state.wristcomp = recordWristcompReading(state.wristcomp ?? EMPTY_WRISTCOMP, "signatures", observations);
+  const analyzedBoss = observations.some(entry => entry.id === `contact:${state.boss.id}`);
   announce(
     state,
     analyzedBoss
@@ -8104,29 +8311,112 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
   );
 }
 
-function playerHeal(state: GameState): void {
+function playerTrackSurvey(state: GameState): void {
   const player = state.player;
-  if (
-    player.healCooldown > 0 ||
-    player.medicomps <= 0 ||
-    player.health >= player.maxHealth
-  ) {
-    announce(
-      state,
-      player.medicomps <= 0
-        ? "Aucune charge de Medicomp."
-        : "Le Medicomp n’est pas nécessaire.",
-      1.5,
-      player.medicomps <= 0 ? "tactical" : "routine",
-    );
+  const scan = WRISTCOMP_SCAN.tracks;
+  if (player.scanCooldown > 0 || player.energy < scan.cost) return;
+  player.energy -= scan.cost;
+  player.scanCooldown = scan.recoverySeconds;
+  state.wristcompTrackPulse = scan.pulseSeconds;
+  const center = { x: player.x + player.width / 2, y: player.y + player.height / 2 };
+  const result = surveyWristcompTrack(state.tracks, center, state.elapsed,
+    point => Boolean(huntStructuralBarrierV94(center, { x: point.x, y: point.y - 5 }, state.world.platforms)));
+  state.wristcomp = recordWristcompReading(state.wristcomp ?? EMPTY_WRISTCOMP, "tracks", result ? [result] : []);
+  queueSound(state, "scan");
+  announce(state, result ? `Piste de ${result.label} enregistrée.` : "Aucune piste exploitable à proximité.", 2.2, "routine");
+}
+
+function canTreatWithMedicomp(state: GameState): boolean {
+  const player = state.player;
+  return player.health > 0 && player.grounded && !player.climbing &&
+    player.melee.phase === "idle" && player.melee.defensePhase === "neutral" &&
+    state.phase !== "dead" && state.phase !== "finished" &&
+    !state.trophyExtracting && (!state.trophyVictory || state.trophyVictory.complete) &&
+    !state.huntRites?.operation && !state.huntRites?.carryingCorpseId && !state.riteMenuCorpseId &&
+    state.dropShip?.phase !== "boarding" && state.dropShip?.phase !== "departure";
+}
+
+function interruptPlayerMedicomp(state: GameState): void {
+  const treatment = state.player.medicompTreatment;
+  if (!treatment || treatment.interrupted) return;
+  treatment.interrupted = true;
+  announce(state, treatment.phase === "application"
+    ? "Soin interrompu. Dose engagée, reprise possible."
+    : "Préparation interrompue. Charge intacte.", 2.6, "tactical");
+}
+
+function playerHeal(state: GameState, busy: boolean): void {
+  const player = state.player;
+  const treatment = player.medicompTreatment;
+  if (busy || !canTreatWithMedicomp(state)) {
+    announce(state, "Medicomp indisponible. Immobilise-toi sur un appui dégagé.", 2, "tactical");
     return;
   }
-  player.medicomps -= 1;
+  if (treatment && !treatment.interrupted) {
+    interruptPlayerMedicomp(state);
+    return;
+  }
+  if (treatment?.phase !== "application") {
+    if (player.health >= player.maxHealth) {
+      delete player.medicompTreatment;
+      announce(state, "Intégrité maximale.", 1.5, "routine");
+      return;
+    }
+    if (player.medicomps <= 0) {
+      delete player.medicompTreatment;
+      announce(state, "Aucune charge de Medicomp.", 1.5, "tactical");
+      return;
+    }
+    if (player.healCooldown > 0) {
+      announce(state, "Le Medicomp se réinitialise.", 1.5, "routine");
+      return;
+    }
+  }
+  if (treatment) treatment.interrupted = false;
+  else player.medicompTreatment = {
+    phase: "preparation",
+    remainingSeconds: MEDICOMP_PHASE_SECONDS.preparation,
+    interrupted: false,
+  };
+  player.aiming = false;
+  forceDecloak(state);
+}
+
+function stepPlayerMedicomp(state: GameState, delta: number): void {
+  const player = state.player;
+  const treatment = player.medicompTreatment;
+  if (!treatment || treatment.interrupted) return;
+  if (!canTreatWithMedicomp(state)) {
+    interruptPlayerMedicomp(state);
+    return;
+  }
+  player.aiming = false;
+  const remaining = treatment.remainingSeconds - delta;
+  if (remaining > 0) {
+    treatment.remainingSeconds = remaining;
+    return;
+  }
+  if (treatment.phase === "preparation") {
+    if (player.medicomps <= 0 || player.health >= player.maxHealth) {
+      delete player.medicompTreatment;
+      announce(state, player.medicomps <= 0 ? "Aucune charge de Medicomp." : "Intégrité maximale.", 1.7);
+      return;
+    }
+    player.medicomps -= 1;
+    player.medicompTreatment = { phase: "application", remainingSeconds: MEDICOMP_PHASE_SECONDS.application, interrupted: false };
+    queueSound(state, "medicomp");
+    emitNoise(state, "medicomp", 0.38, 270, { x: player.x + player.width / 2, y: player.y + player.height / 2 });
+    return;
+  }
+  delete player.medicompTreatment;
   player.health = Math.min(player.maxHealth, player.health + player.maxHealth * 0.46);
   player.healCooldown = 2;
-  forceDecloak(state);
-  queueSound(state, "medicomp");
-  announce(state, "Medicomp appliqué. Position révélée.", 2.5);
+  announce(state, "Soin terminé. Intégrité restaurée.", 2.5);
+}
+
+function medicompPersistenceKey(player: PlayerState): string {
+  const treatment = player.medicompTreatment;
+  return treatment ? `${treatment.phase}:${treatment.interrupted}` : "idle";
 }
 
 function uniqueTrophyClaimId(
@@ -8544,6 +8834,7 @@ function selectWeaponSlot(
   slotIndex: 0 | 1,
 ): void {
   if (state.player.activeWeaponSlot === slotIndex) return;
+  state.plasmaLock = null;
   state.player.activeWeaponSlot = slotIndex;
   state.player.weaponChargeSeconds = 0;
   const weapon = equippedWeapon(loadout, slotIndex);
@@ -8556,6 +8847,8 @@ function updateAimState(
   input: InputHub,
   loadout: Loadout,
   delta: number,
+  inventory: PlayerInventory,
+  appearance: HunterAppearance,
 ): void {
   const player = state.player;
   player.aiming = isHeld(input, "aim");
@@ -8563,8 +8856,17 @@ function updateAimState(
     loadout,
     player.activeWeaponSlot,
   ).id;
+  const plasmaSelected = activeWeaponId === "plasma-caster";
+  const plasmaBlocked = state.trophyExtracting ||
+    Boolean(state.trophyVictory && !state.trophyVictory.complete) ||
+    state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure" ||
+    (player.melee?.phase ?? "idle") !== "idle" ||
+    (player.melee?.defensePhase ?? "neutral") !== "neutral" ||
+    Boolean(player.medicompTreatment && !player.medicompTreatment.interrupted);
+  const plasmaAiming = player.aiming && plasmaSelected && !plasmaBlocked;
   if (
     player.aiming &&
+    (!plasmaSelected || (plasmaAiming && !state.energyWeaponsLocked)) &&
     player.weaponCooldown <= 0 &&
     (activeWeaponId === "plasma-caster" || activeWeaponId === "yautja-bow")
   ) {
@@ -8593,39 +8895,56 @@ function updateAimState(
     ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
     ...(state.boss.active && state.boss.alive ? [state.boss] : []),
   ];
-  const nearest = targets
-    .map((enemy) => ({
-      enemy,
-      range: distance(origin, {
-        x: enemy.x + enemy.width / 2,
-        y: enemy.y + enemy.height / 2,
-      }),
-    }))
-    .filter((entry) => entry.range <= 920)
-    .sort((a, b) => a.range - b.range)[0]?.enemy;
-
-  // Controller assistance must not keep targeting the last mouse position.
-  if (player.aiming && input.pointerScreen && !input.gamepadHeld.has("aim")) {
-    player.aimPoint.x = clamp(
-      input.pointerScreen.x + state.cameraX,
-      0,
-      state.world.width,
-    );
+  // The latched gamepad aim still owns targeting after the trigger is released.
+  const usingGamepadAim = input.gamepadHeld.has("aim") ||
+    (input.accessibility?.aimInput === "toggle" && input.gamepadAimToggleV112 === true);
+  const pointer = player.aiming && !usingGamepadAim ? input.pointerScreen : null;
+  let aimPoint: Vec2 | null = null;
+  if (pointer) {
     const minimumAimY = state.world.missionId === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.minY
       : 18;
-    player.aimPoint.y = clamp(
-      input.pointerScreen.y + (state.cameraY ?? 0),
-      minimumAimY,
-      state.world.floorY - 18,
-    );
-  } else if (nearest) {
-    player.aimPoint.x = nearest.x + nearest.width / 2;
-    player.aimPoint.y = nearest.y + nearest.height * 0.42;
-  } else {
-    player.aimPoint.x = origin.x + player.facing * 780;
-    player.aimPoint.y = origin.y;
+    aimPoint = {
+      x: clamp(pointer.x + state.cameraX, 0, state.world.width),
+      y: clamp(pointer.y + (state.cameraY ?? 0), minimumAimY, state.world.floorY - 18),
+    };
   }
+
+  if (plasmaAiming) {
+    const weapon = effectiveWeaponStats("plasma-caster", inventory.weaponUpgrades["plasma-caster"]);
+    state.plasmaLock = player.maskOn && appearance.biomaskId && !state.energyWeaponsLocked
+      ? stepHuntPlasmaLock(state.plasmaLock, {
+          origin,
+          aimPoint,
+          maximumRange: weapon.rangePx,
+          targets: state.bossThermalVisibility >= 0.3 ? targets : targets.filter(enemy => !enemy.boss),
+          deltaSeconds: delta,
+          isBlocked: (from, to) => huntStructuralBarrierV94(from, to, state.world.platforms) ||
+            state.world.covers.some(cover => !state.brokenPillarIds.has(cover.id) &&
+              sweptProjectileImpactTime(from, to, 0, cover) !== null),
+        })
+      : null;
+    if (state.plasmaLock && (!aimPoint || state.plasmaLock.progress === 1)) {
+      aimPoint = state.plasmaLock.point;
+    }
+  } else {
+    state.plasmaLock = null;
+    if (!aimPoint) {
+      const nearest = targets
+        .map((enemy) => ({
+          enemy,
+          range: distance(origin, {
+            x: enemy.x + enemy.width / 2,
+            y: enemy.y + enemy.height / 2,
+          }),
+        }))
+        .filter((entry) => entry.range <= 920)
+        .sort((a, b) => a.range - b.range)[0]?.enemy;
+      if (nearest) aimPoint = { x: nearest.x + nearest.width / 2, y: nearest.y + nearest.height * 0.42 };
+    }
+  }
+  player.aimPoint.x = aimPoint?.x ?? origin.x + player.facing * 780;
+  player.aimPoint.y = aimPoint?.y ?? origin.y;
 
   const dx = player.aimPoint.x - origin.x;
   const dy = player.aimPoint.y - origin.y;
@@ -8639,8 +8958,8 @@ function updateAimState(
   player.aimAngle = Math.atan2(dy, dx);
 }
 
-function updateHunterRig(player: PlayerState, delta: number, extracting: boolean): void {
-  const gauntletTarget = extracting ? 1 : 0;
+function updateHunterRig(player: PlayerState, delta: number, extracting: boolean, scanning = false): void {
+  const gauntletTarget = extracting || scanning ? 1 : 0;
   const bladesTarget =
     extracting ||
     player.attackFlash > 0 ||
@@ -8746,6 +9065,10 @@ function updatePlayer(
     (isHeld(input, "right") ? 1 : 0) - (isHeld(input, "left") ? 1 : 0);
   const climbAxis =
     (isHeld(input, "down") ? 1 : 0) - (isHeld(input, "up") ? 1 : 0);
+  const medicompBusy = (player.medicompTreatment !== undefined || input.pressed.has("heal")) &&
+    (moveAxis !== 0 || climbAxis !== 0 || isHeld(input, "aim") ||
+      MEDICOMP_INTERRUPTING_ACTIONS.some(action => input.pressed.has(action)));
+  if (medicompBusy && player.medicompTreatment) interruptPlayerMedicomp(state);
   // Preparing a body occupies the hunter until they deliberately act again.
   // Preserve the input edge: its normal handler must still pay its cost once.
   if (state.huntRites?.operation && (state.huntRites.operation.action === "flay" || state.huntRites.operation.action === "hang" || state.huntRites.operation.action.startsWith("harvest-"))) {
@@ -8786,8 +9109,6 @@ function updatePlayer(
       player.activeWeaponSlot === 0 ? 1 : 0,
     );
   }
-  updateAimState(state, input, loadout, delta);
-
   if (consume(input, "mask")) {
     if (!appearance.biomaskId) {
       announce(state, "Aucun biomask dans cette apparence.", 1.8, "routine");
@@ -8802,6 +9123,7 @@ function updatePlayer(
       queueSound(state, player.maskOn ? "mask-on" : "mask-off");
     }
   }
+  updateAimState(state, input, loadout, delta, inventory, appearance);
 
   syncSecondaryTrophyAnchorsV111(state);
   if (state.trophyExtracting && state.trophyRitual && !canContinueTrophyHarvestV111(state)) {
@@ -9145,7 +9467,8 @@ function updatePlayer(
     playerWeapon(state, mission, loadout, inventory);
   }
   if (consume(input, "scan") && !actionLocked) playerScan(state, mission);
-  if (consume(input, "heal") && !actionLocked) playerHeal(state);
+  if (consume(input, "wristcompTrack") && !actionLocked) playerTrackSurvey(state);
+  if (consume(input, "heal") && !actionLocked) playerHeal(state, medicompBusy);
   if (consume(input, "gearOne") && !actionLocked) {
     activateGearSlot(state, 0);
   }
@@ -9293,7 +9616,7 @@ function updatePlayer(
     if (previousClimbSupport) queueSound(state, "canopy-release");
     if (currentClimbSupport) queueSound(state, "canopy-grab");
   }
-  updateHunterRig(player, delta, state.trophyExtracting);
+  updateHunterRig(player, delta, state.trophyExtracting, state.scanPulse > 0 || Boolean(state.wristcompTrackPulse));
 
   player.invulnerability = Math.max(0, player.invulnerability - delta);
   player.weaponCooldown = Math.max(0, player.weaponCooldown - delta);
@@ -9996,6 +10319,29 @@ function drawGuardianAdaptiveField(
   context.restore();
 }
 
+function currentGuardianArena(state: GameState) {
+  if (state.bossMechanics.missionId !== ACHERON_VACUUM_MISSION ||
+    state.bossMechanics.guardianArenaSeconds === undefined) return null;
+  const arena = guardianArenaView(state.bossMechanics.guardianArenaSeconds);
+  return state.boss.alive ? arena : { ...arena, warning: null };
+}
+
+function updateGuardianArena(state: GameState, delta: number): void {
+  const mechanics = state.bossMechanics;
+  if (mechanics.missionId !== ACHERON_VACUUM_MISSION || !state.boss.active ||
+    !state.boss.alive || state.boss.health > state.boss.maxHealth * 0.25) return;
+  const previous = mechanics.guardianArenaSeconds;
+  if (previous === GUARDIAN_ARENA_MAX_SECONDS) return;
+  const elapsed = Math.min(GUARDIAN_ARENA_MAX_SECONDS, (previous ?? 0) + delta);
+  mechanics.guardianArenaSeconds = elapsed;
+  if (previous === undefined) {
+    announce(state, "Effacement de la cité. Quitte les appuis qui clignotent.", 3, "tactical");
+  }
+  if (guardianArenaView(elapsed).removed !== guardianArenaView(previous ?? 0).removed) {
+    state.world = applyGuardianArenaCollapse(state.world, elapsed);
+  }
+}
+
 const BOSS_EFFECTS_PRESERVED_DURING_HIT_STUN = new Set<BossEffectKind>([
   "purge-started",
   "purge-console-disabled",
@@ -10642,6 +10988,10 @@ function updateProjectiles(
             projectile.flightSpeed ??
             Math.hypot(projectile.velocityX, projectile.velocityY),
           catchRadius: state.player.width * 0.42,
+          steeringAngle: !projectile.hostile && projectile.weaponSlotIndex === state.player.activeWeaponSlot &&
+            state.player.aiming
+            ? state.player.aimAngle
+            : undefined,
         },
       );
       projectile.x = flight.state.x;
@@ -11288,6 +11638,7 @@ function stepGame(
   if (interruption) {
     state.paused = true;
     state.canopyTransfer = undefined;
+    state.plasmaLock = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
     input.pressed.clear();
     if (!wasPaused) announce(state, interruption === "gamepad-disconnected"
@@ -11301,6 +11652,7 @@ function stepGame(
   }
   if (state.paused) {
     state.canopyTransfer = undefined;
+    state.plasmaLock = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
     input.pressed.clear();
     if(input.gamepadRiteActionsV112)input.gamepadRiteActionsV112.length=0;
@@ -11315,6 +11667,7 @@ function stepGame(
   state.elapsed += delta;
   state.messageTimer = Math.max(0, state.messageTimer - delta);
   state.scanPulse = Math.max(0, state.scanPulse - delta);
+  if (state.wristcompTrackPulse) state.wristcompTrackPulse = Math.max(0, state.wristcompTrackPulse - delta);
   state.screenShake = Math.max(0, state.screenShake - delta * 30);
   state.arsenal = tickArsenalRuntime(state.arsenal, delta);
   updateRevealEffects(state);
@@ -11344,12 +11697,14 @@ function stepGame(
   input.houndDirectOrderV147 = null;
   updateHoundV147(state, mission, playerInput, delta, directHoundOrder);
   updateBoss(state, mission, difficulty, delta);
+  if (mission.id === "ruins-ancient-guardian") updateGuardianArena(state, delta);
   state.playerUsedRangedWeapon = false;
   state.playerUsedEnergyWeapon = false;
   updateProjectiles(state, mission, delta);
   updateGoreParticles(state, delta);
   if(state.huntRites)updateHuntRitesV77(state, delta);
   updateObjectiveFlow(state, mission, difficulty);
+  if (state.player.medicompTreatment && state.player.health > 0) stepPlayerMedicomp(state, delta);
 
   const currentWorldScreen = getWorldScreenAtX(
     mission.id,
@@ -11464,6 +11819,7 @@ export default function HuntCanvas({
   const fieldPackActionRefV112=useRef<(action:"drop"|"take",id:string)=>void>(()=>undefined);
   const companionCommandRef = useRef<(id: ExpeditionMemberId, command: HuntCompanionCommand) => void>(() => undefined);
   const podCommandRef = useRef<() => void>(() => undefined);
+  const wristcompPinRef = useRef<(id: string | null) => void>(() => undefined);
   const riteMenuActionRef = useRef<(action:HuntRiteActionV77|'open'|'close'|'next-corpse')=>void>(()=>undefined);
   const dismissMissionOpeningRef = useRef<() => void>(() => undefined);
   const missionOpeningActiveRef = useRef(false);
@@ -11698,7 +12054,9 @@ export default function HuntCanvas({
     };
     let lastPersistedElapsed = game.elapsed;
     let lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
+    let lastPersistedWristcomp = game.wristcomp;
     let lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
+    let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     const assets: AssetBank = {
       background: null,
@@ -11989,13 +12347,14 @@ export default function HuntCanvas({
         assets.hunterPlasma[moduleId] = image;
       });
     }
+    const gauntletColors = gauntletRigColorsV139(appearance);
     for (const [moduleId, legacyPath] of Object.entries(
       HUNTER_EQUIPMENT_V3.gauntlet,
     ) as Array<[HunterGauntletAssetId, string]>) {
       // Draws the same registered source as HunterRigPreview. Only a missing
       // image falls back to the V3 generic; never mutate PlayerState / stats.
       loadTasks.push(
-        loadGauntletRigPartV141(gauntletVisualId,moduleId,loadImage,legacyPath)
+        loadGauntletRigPartV141(gauntletVisualId,moduleId,loadImage,legacyPath,gauntletColors)
           .then(image=>{if(alive) assets.hunterGauntlet[moduleId]=image;}),
       );
     }
@@ -12280,7 +12639,9 @@ export default function HuntCanvas({
       if (!payload) return;
       handler?.(payload);
       lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
+      lastPersistedWristcomp = game.wristcomp;
       lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
+      lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
       lastPersistedElapsed = game.elapsed;
       lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     };
@@ -12292,6 +12653,7 @@ export default function HuntCanvas({
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
       game.paused = !game.paused;
+      game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastObservedPaused = game.paused;
       setUi(snapshot(game, mission));
@@ -12325,6 +12687,14 @@ export default function HuntCanvas({
     companionCommandRef.current = (id, command) => {
       if (openingActive || !commandHuntCompanion(game, id, command)) return;
       input.pressed.clear();
+      setUi(snapshot(game, mission));
+      emitPersistence(persistHuntRef.current);
+    };
+    wristcompPinRef.current = id => {
+      if (openingActive || game.phase === "dead" || game.phase === "finished" || !game.wristcomp) return;
+      const next = changeWristcompPin(game.wristcomp, id);
+      if (next === game.wristcomp) return;
+      game.wristcomp = next;
       setUi(snapshot(game, mission));
       emitPersistence(persistHuntRef.current);
     };
@@ -12408,7 +12778,10 @@ export default function HuntCanvas({
       }
       if (
         isInteractiveControl(event.target) &&
-        !(event.target instanceof Element && event.target.closest("[data-hunt-rites-v77], [data-hound-current-order]")) &&
+        !(event.target instanceof Element && (
+          event.target.closest("[data-hunt-rites-v77], [data-hound-current-order]") ||
+          (event.target.closest("[data-hunt-wristcomp]") && (actions.includes("scan") || actions.includes("wristcompTrack")))
+        )) &&
         !actions.includes("pause")
       ) {
         return;
@@ -12443,6 +12816,7 @@ export default function HuntCanvas({
       }
     };
     const onBlur = () => {
+      game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       input.gamepadDialogActions = [];
       input.previousGamepadButtons = [];
@@ -12557,6 +12931,8 @@ export default function HuntCanvas({
       } else if (
         ritePersistenceKeyV77(game.huntRites) !== lastRitePersistenceKey ||
         huntPodRecoveryPersistenceKey(game.insertion.podRecovery) !== lastPodPersistenceKey ||
+        medicompPersistenceKey(game.player) !== lastMedicompPersistenceKey ||
+        game.wristcomp !== lastPersistedWristcomp ||
         game.nextCheckpointIndex !== lastPersistedCheckpointIndex ||
         game.elapsed - lastPersistedElapsed >= 15
       ) {
@@ -12613,6 +12989,7 @@ export default function HuntCanvas({
       requestSuspendRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
       podCommandRef.current = () => undefined;
+      wristcompPinRef.current = () => undefined;
     };
   }, [
     firstHuntGuideEnabled,
@@ -12704,6 +13081,20 @@ export default function HuntCanvas({
   );
 
   const weapon = equippedWeapon(loadout, ui.activeWeaponSlot);
+  const plasmaShot = weapon.id === "plasma-caster" && ui.aiming && !ui.paused
+    ? resolveHunterWeaponAttack(weapon.id, effectiveWeaponStats(weapon.id, inventory.weaponUpgrades[weapon.id]), ui.plasmaChargeSeconds)
+    : null;
+  const plasmaTargeting = ui.plasmaJammed ? "jammed"
+    : !ui.maskOn || !appearance.biomaskId ? "manual"
+      : ui.plasmaLock?.progress === 1 ? "locked"
+        : ui.plasmaLock ? "acquiring" : "searching";
+  const plasmaTargetingLabel = {
+    jammed: "Brouillage énergétique",
+    manual: "Visée libre · biomask retiré",
+    locked: "Cible verrouillée",
+    acquiring: "Acquisition de la cible",
+    searching: "Recherche de cible",
+  }[plasmaTargeting];
   const opening = missionOpeningV78(mission);
   const viewportDialogStyle = {
     "--hunt-accent": mission.palette.accent,
@@ -12753,6 +13144,9 @@ export default function HuntCanvas({
     </div>
   ) : null;
 
+
+  const treatment = ui.medicompTreatment;
+  const medicompLabel = treatment?.interrupted ? "Reprendre le soin" : treatment ? "Interrompre le soin" : "Medicomp";
   const phaseLabel =
     ui.phase === "tracking"
       ? "TRAQUE"
@@ -12839,6 +13233,21 @@ export default function HuntCanvas({
         </button>
       </header>
 
+      {treatment && <section aria-label="Backpack Medicomp" data-hunt-medicomp-phase={treatment.phase}
+        data-hunt-medicomp-interrupted={treatment.interrupted} data-hunt-medicomp-charges={ui.medicomps}
+        className={presentationStyles.fieldLoadV112}>
+        <div role="status" aria-atomic="true">
+          <strong>{treatment.interrupted ? "Soin interrompu" : treatment.phase === "preparation" ? "Préparation du Medicomp" : "Application du Medicomp"}</strong>
+          {" · "}{treatment.phase === "preparation" ? "Charge intacte" : "Dose engagée"}
+          {" · "}{ui.medicomps} {ui.medicomps === 1 ? "charge restante" : "charges restantes"}
+        </div>
+        <progress aria-label={treatment.phase === "preparation" ? "Progression de la préparation" : "Progression de l’application"}
+          max={MEDICOMP_PHASE_SECONDS[treatment.phase]} value={MEDICOMP_PHASE_SECONDS[treatment.phase] - treatment.remainingSeconds} />
+        {!huntDialogOpen && <button type="button" style={styles.ghostButton} onClick={() => pressAction("heal")}>
+          {medicompLabel} <kbd style={styles.kbd}>{controlActionShortcut("hunt.heal", activeBindings)}</kbd>
+        </button>}
+      </section>}
+
       {(ui.insertion.members.length > 0 || ui.insertion.method === 'ship' || ui.podRecovery) && <details className={presentationStyles.fieldLoadV112}
         open={ui.phase === 'extraction' || ui.podRecovery?.phase === 'countdown' ? true : undefined}>
         <summary>{ui.insertion.method === 'ship' ? 'Vaisseau posé' : 'Capsules au sol'}{' · '}
@@ -12876,6 +13285,12 @@ export default function HuntCanvas({
           {" · "}Bruit des pas et réceptions +{Math.round((ui.fieldLoadV112.noiseMultiplier - 1) * 100)} %.
           {" "}Les carcasses se déplacent au sol et sont déposées avant un saut, une prise ou le combat.</p>
       </details>
+      {!huntDialogOpen && ui.phase !== "finished" && <HuntWristcomp
+        state={ui.wristcomp} elapsed={ui.elapsed} playerX={ui.playerX} playerY={ui.playerY}
+        trackShortcut={controlActionShortcut("hunt.wristcompTrack", activeBindings)}
+        trackUnavailable={ui.wristcompTrackUnavailable}
+        onSurvey={() => pressAction("wristcompTrack")} onPin={id => wristcompPinRef.current(id)}
+      />}
       {activeAccessibility.fieldGuide && <HuntFieldGuideV112 bindings={activeBindings} gamepadButtons={activeAccessibility.gamepadButtons}
         phase={ui.phase} climbing={ui.climbing} grounded={ui.grounded} stamina={ui.stamina} corpseNearby={!!ui.huntRiteMenu}
         gripExhausted={ui.gripExhaustedV112} toolOwned={ownsFieldToolV111(inventory,"flaying-tool")}
@@ -12894,6 +13309,12 @@ export default function HuntCanvas({
             <span style={styles.objectiveDetail} data-acheron-signal={ui.acheronSignal ?? "clear"}>
               {ui.acheronSignal ? ACHERON_SIGNAL_LABELS[ui.acheronSignal]
                 : "Vide d’Achéron · le sol transmet les appuis ; le scan et le plasma révèlent ta signature."}
+            </span>
+          )}
+          {ui.guardianArena && (
+            <span style={styles.objectiveDetail} data-acheron-erased={ui.guardianArena.removed}>
+              {ui.guardianArena.warning ? ui.guardianArena.warning + " instable · regagne un appui bas."
+                : "Effacement · " + ui.guardianArena.removed + "/2 appuis perdus. Le sol mène toujours à l’extraction."}
             </span>
           )}
           {ui.pilotHint && <span style={{ ...styles.objectiveDetail, color: "#d9f1ad" }}>
@@ -13072,6 +13493,10 @@ export default function HuntCanvas({
                   Abandonner la chasse
                 </button>
               </div>
+              <HuntWristcomp
+                expanded state={ui.wristcomp} elapsed={ui.elapsed} playerX={ui.playerX} playerY={ui.playerY}
+                onPin={id => wristcompPinRef.current(id)}
+              />
               {hasLocalMap && <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="local">
                 <strong>Plan local · salles, étages et passages</strong>
                 <p>Cette vue détaille les connexions et la hauteur des salles autour de toi. Plusieurs salles ou étages peuvent appartenir au même secteur de chasse.</p>
@@ -13100,6 +13525,7 @@ export default function HuntCanvas({
                 playerX={ui.playerX}
                 visitedScreenIds={ui.visitedScreenIds}
                 objectiveLabel={ui.objective}
+                fieldPin={ui.wristcomp.pin}
               />
             </div>
           </div>
@@ -13171,6 +13597,25 @@ export default function HuntCanvas({
         ) : null}
       </div>
 
+      {assetsReady && plasmaShot && !huntDialogOpen && !missionOpeningOpen &&
+        ui.phase !== "dead" && ui.phase !== "finished" && (
+          <div style={styles.plasmaReadout} role="group" aria-label="Visée du Plasmacaster"
+            data-plasma-targeting={plasmaTargeting} data-plasma-target={ui.plasmaJammed ? undefined : ui.plasmaLock?.targetId}>
+            <strong role="status">{plasmaTargetingLabel}</strong>
+            {!ui.plasmaJammed && <>
+              <label>
+                Charge {Math.round(plasmaShot.chargeRatio * 100)} %
+                <meter min={0} max={1} value={plasmaShot.chargeRatio}
+                  style={styles.meter} aria-label="Charge du Plasmacaster" />
+              </label>
+              <span>
+                {ui.plasmaCooldownSeconds > 0 ? "Récupération · " : ""}
+                Tir suivant {Math.ceil(plasmaShot.energyCost)} énergie
+                {ui.energy < plasmaShot.energyCost ? " · énergie insuffisante" : ""}
+              </span>
+            </>}
+          </div>
+        )}
       {assetsReady && ui.canopyNavigationV112 && !huntDialogOpen && !missionOpeningOpen &&
         ui.phase !== "dead" && ui.phase !== "finished" && <HuntCanopyHudV112
           navigation={ui.canopyNavigationV112} bindings={activeBindings}
@@ -13227,6 +13672,9 @@ export default function HuntCanvas({
         </div>
 
         <div className={presentationStyles.actionControls} role="group" aria-label="Actions tactiles">
+          {weapon.id === "smart-disc" && ui.smartDiscFlight && <small data-smart-disc-flight={ui.smartDiscFlight}>
+            {ui.smartDiscFlight === "returning" ? "Disque en retour" : "Disque en vol · maintenir la visée pour le diriger"}
+          </small>}
           <div className={presentationStyles.quickControls}>
           <ActionButton
             label="Lames"
@@ -13234,7 +13682,8 @@ export default function HuntCanvas({
             onPress={() => pressAction("melee")}
           />
           <ActionButton
-            label={`${weapon.shortName}${ui.ammo >= 0 ? ` · ${ui.ammo}` : ""}`}
+            label={weapon.id === "smart-disc" && ui.smartDiscFlight === "outbound"
+              ? "Rappeler le disque" : `${weapon.shortName}${ui.ammo >= 0 ? ` · ${ui.ammo}` : ""}`}
             shortcut={controlActionShortcut("hunt.weaponPrimary", activeBindings)}
             onPress={() => pressAction("weapon")}
           />
@@ -13318,7 +13767,7 @@ export default function HuntCanvas({
             );
           })}
           <ActionButton
-            label="Medicomp"
+            label={medicompLabel}
             shortcut={controlActionShortcut("hunt.heal", activeBindings)}
             onPress={() => pressAction("heal")}
           />
@@ -13337,15 +13786,17 @@ export default function HuntCanvas({
         <span>{controlActionShortcut("hunt.moveDown", activeBindings)} + {controlActionShortcut("hunt.melee", activeBindings)} · lourde, brise-garde ou exécution contextuelle</span>
         <span>{controlActionShortcut("hunt.moveUp", activeBindings)} + {controlActionShortcut("hunt.melee", activeBindings)} · projection rapprochée</span>
         <span>{controlActionShortcut("hunt.aim", activeBindings)} + {controlActionShortcut("hunt.melee", activeBindings)} · parade</span>
+        <span>{controlActionShortcut("hunt.melee", activeBindings)} · riposter avec les lames après une parade réussie, visée relâchée</span>
         <span>{controlActionShortcut("hunt.moveDown", activeBindings)} + {controlActionShortcut("hunt.jump", activeBindings)} · esquive</span>
         <span>{controlActionShortcut("hunt.aim", activeBindings)}/clic droit/LT · viser</span>
         <span>{controlActionShortcut("hunt.selectWeaponOne", activeBindings)}/{controlActionShortcut("hunt.selectWeaponTwo", activeBindings)} · sélectionner l’arme</span>
         <span>{controlActionShortcut("hunt.weaponPrimary", activeBindings)}/RT · utiliser {weapon.name}</span>
         <span>{controlActionShortcut("hunt.toggleMask", activeBindings)} · biomask</span>
-        <span>{controlActionShortcut("hunt.scan", activeBindings)} · scan</span>
+        <span>{controlActionShortcut("hunt.scan", activeBindings)}/LB · scan ({WRISTCOMP_SCAN.signatures.cost} énergie)</span>
+        <span>{controlActionShortcut("hunt.wristcompTrack", activeBindings)} · relevé de piste ({WRISTCOMP_SCAN.tracks.cost} énergie)</span>
         <span>{controlActionShortcut("hunt.toggleCloak", activeBindings)} · camouflage</span>
         <span>{controlActionShortcut("hunt.useGearOne", activeBindings)}/{controlActionShortcut("hunt.useGearTwo", activeBindings)} · équipements</span>
-        <span>{controlActionShortcut("hunt.heal", activeBindings)} · soin ({ui.medicomps})</span>
+        <span>{controlActionShortcut("hunt.heal", activeBindings)} · Medicomp ({ui.medicomps} charges). S’immobiliser sur un appui pour appliquer le soin.</span>
         {ui.houndV147 && <span>{controlActionShortcut("hunt.houndOrder", activeBindings)} · ordre suivant au chien</span>}
         <span>{controlActionShortcut("hunt.interact", activeBindings)} · interaction</span>
         <span>{controlActionShortcut("hunt.pause", activeBindings)} · pause</span>
@@ -13527,6 +13978,16 @@ const styles: Record<string, CSSProperties> = {
     color: "#a7bbb4",
     fontSize: 12,
     letterSpacing: "0.1em",
+  },
+  plasmaReadout: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "6px 18px",
+    padding: "8px 14px",
+    fontSize: 13,
+    background: "#0b1717",
+    borderInline: "1px solid #7ab79e44",
   },
   resourceGrid: {
     display: "grid",

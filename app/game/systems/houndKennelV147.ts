@@ -7,12 +7,13 @@
  */
 import catalogue from "../data/companionCatalogueV56.json";
 import residentArt from "../../../public/game/companions/actors-v1/manifest.json";
+import additionalResidentArt from "../data/residentHoundArtV147.json";
 import type { ShipId } from "../shipCatalogue";
 import { companionResidencePresence, type CompanionCampaign } from "./companionResidence";
 import {
   HOUND_KENNEL_LOCATION_V147, HOUNDS_MAX_V147, activeHoundV147, emptyHuntingHoundsV147,
-  healHoundAtKennelV147, recruitHoundV147, selectHoundForHuntV147,
-  type HoundChangeV147, type HoundRefusalV147, type HuntingHoundsV147,
+  healHoundAtKennelV147, recruitHoundV147, selectHoundForHuntV147, isResidentHoundIdV147, RESIDENT_HOUND_IDS_V147,
+  type HoundChangeV147, type HoundRefusalV147, type HuntingHoundsV147, type ResidentHoundIdV147,
 } from "./huntingHoundsV147";
 
 /** Street contacts (V84 cast) that stand at the kennel. */
@@ -42,32 +43,50 @@ export const HOUND_CATALOGUE_V147: readonly HoundCatalogueEntryV147[] = Object.f
 })));
 
 export const BRECHE_HOUND_ID_V147 = "breche";
-const BRECHE_ROSTER_ID = "resident-breche";
 
-const brecheArt = residentArt.assets.find(asset => asset.key === BRECHE_HOUND_ID_V147)!;
-const breche = Object.freeze<HoundCatalogueEntryV147>({
-  id: BRECHE_HOUND_ID_V147, name: brecheArt.label, imagePath: brecheArt.src,
-  description: "Hell-Hound recueilli à Oseris-IV, avec sa crête asymétrique et ses pointes dorsales.",
-  facing: brecheArt.nativeFacing === "right" ? "right" : "left",
-  width: brecheArt.sourceWidth, height: brecheArt.sourceHeight,
-  alphaBounds: [brecheArt.alphaBounds.x, brecheArt.alphaBounds.y,
-    brecheArt.alphaBounds.x + brecheArt.alphaBounds.width, brecheArt.alphaBounds.y + brecheArt.alphaBounds.height],
+const RESIDENT_HOUND_DESCRIPTIONS: Readonly<Record<ResidentHoundIdV147, string>> = {
+  breche: "Hell-Hound recueilli à Oseris-IV, avec sa crête asymétrique et ses pointes dorsales.",
+  silex: "Gardien de coursive réhabilité, reconnaissable à son harnais de soin et à son museau robuste.",
+  rhazor: "Matriarche Hell-Hound à la crête brisée, rabattant la proie sans éloigner les jeunes du refuge.",
+};
+const residentEntries: readonly HoundCatalogueEntryV147[] = RESIDENT_HOUND_IDS_V147.map(id => {
+  const art = [...residentArt.assets, ...additionalResidentArt.assets].find(asset => asset.key === id)!;
+  return Object.freeze({
+    id, name: art.label, imagePath: art.src, description: RESIDENT_HOUND_DESCRIPTIONS[id],
+    facing: art.nativeFacing === "right" ? "right" as const : "left" as const,
+    width: art.sourceWidth, height: art.sourceHeight,
+    alphaBounds: [art.alphaBounds.x, art.alphaBounds.y, art.alphaBounds.x + art.alphaBounds.width,
+      art.alphaBounds.y + art.alphaBounds.height] as const,
+  });
 });
+const residentRosterId = (id: ResidentHoundIdV147) => `resident-${id}`;
 
 export function houndCatalogueEntryV147(catalogueId: unknown): HoundCatalogueEntryV147 | null {
-  if (catalogueId === BRECHE_HOUND_ID_V147) return breche;
-  return typeof catalogueId === "string" ? HOUND_CATALOGUE_V147.find(entry => entry.id === catalogueId) ?? null : null;
+  if (typeof catalogueId !== "string") return null;
+  const entries = isResidentHoundIdV147(catalogueId) ? residentEntries : HOUND_CATALOGUE_V147;
+  return entries.find(entry => entry.id === catalogueId) ?? null;
 }
 
-/** The actual rescue, completed refit and current personal hull authorize field registration. */
+export type KennelAdmissionsV147 = boolean | readonly ResidentHoundIdV147[];
+
+export function residentHoundAdmittedV147(admissions: KennelAdmissionsV147, id: ResidentHoundIdV147): boolean {
+  return typeof admissions === "boolean" ? id === BRECHE_HOUND_ID_V147 && admissions : admissions.includes(id);
+}
+
+/** The accepted campaign contact and installed habitat authorize the animal on this hull. */
+export function residentKennelAdmissionsV147(save: CompanionCampaign, shipId: ShipId): ResidentHoundIdV147[] {
+  return companionResidencePresence(save, { kind: "personal", shipId }).flatMap(entry =>
+    isResidentHoundIdV147(entry.id) && (entry.availability === "ready" || entry.availability === "recovering") ? [entry.id] : []);
+}
+
 export function brecheAdmittedV147(save: CompanionCampaign, shipId: ShipId): boolean {
-  return companionResidencePresence(save, { kind: "personal", shipId }).some(entry =>
-    entry.id === BRECHE_HOUND_ID_V147 && (entry.availability === "ready" || entry.availability === "recovering"));
+  return residentHoundAdmittedV147(residentKennelAdmissionsV147(save, shipId), BRECHE_HOUND_ID_V147);
 }
 
 export function activeKennelHoundV147(save: CompanionCampaign, shipId: ShipId) {
   const hound = activeHoundV147(save.houndsV147);
-  return hound?.catalogueId === BRECHE_HOUND_ID_V147 && !brecheAdmittedV147(save, shipId) ? null : hound;
+  if (!hound || !isResidentHoundIdV147(hound.catalogueId)) return hound;
+  return residentKennelAdmissionsV147(save, shipId).includes(hound.catalogueId) ? hound : null;
 }
 
 export type KennelCandidateStatusV147 = "available" | "recruited" | "fallen";
@@ -78,20 +97,20 @@ export interface KennelCandidateV147 extends HoundCatalogueEntryV147 {
 
 /** Every catalogue identity with what the kennel can still do with it. */
 export function kennelCandidatesV147(
-  state: HuntingHoundsV147 | null | undefined, brecheAdmitted = false,
+  state: HuntingHoundsV147 | null | undefined, admissions: KennelAdmissionsV147 = false,
 ): KennelCandidateV147[] {
   const hounds = state?.hounds ?? [];
-  const entries = brecheAdmitted || hounds.some(hound => hound.catalogueId === BRECHE_HOUND_ID_V147)
-    ? [...HOUND_CATALOGUE_V147, breche] : HOUND_CATALOGUE_V147;
-  return entries.map(entry => {
-    const id = entry.id === BRECHE_HOUND_ID_V147 ? BRECHE_ROSTER_ID : entry.id;
+  const present = residentEntries.filter(entry => isResidentHoundIdV147(entry.id) &&
+    (residentHoundAdmittedV147(admissions, entry.id) || hounds.some(hound => hound.catalogueId === entry.id)));
+  return [...HOUND_CATALOGUE_V147, ...present].map(entry => {
+    const id = isResidentHoundIdV147(entry.id) ? residentRosterId(entry.id) : entry.id;
     const hound = hounds.find(candidate => candidate.id === id || candidate.catalogueId === entry.id);
     return { ...entry, status: !hound ? "available" : hound.condition === "dead" ? "fallen" : "recruited" };
   });
 }
 
 export type KennelRefusalV147 = HoundRefusalV147 | "unknown-identity" | "invalid-name" |
-  "insufficient-clan-marks" | "breche-campaign-required";
+  "insufficient-clan-marks" | `${ResidentHoundIdV147}-campaign-required`;
 
 export type HoundKennelActionV147 =
   | { type: "recruit"; catalogueId: string; name: string }
@@ -124,19 +143,19 @@ export function normalizeHoundNameV147(raw: unknown): string | null {
 export function recruitAtKennelV147(
   state: HuntingHoundsV147 | null | undefined,
   input: { catalogueId: string; name?: string | null; locationId: string },
-  brecheAdmitted = false,
+  admissions: KennelAdmissionsV147 = false,
 ): KennelChangeV147 {
   if (input.locationId !== HOUND_KENNEL_LOCATION_V147) return { ok: false, reason: "not-at-kennel" };
-  if (input.catalogueId === BRECHE_HOUND_ID_V147 && !brecheAdmitted) {
-    return { ok: false, reason: "breche-campaign-required" };
+  if (isResidentHoundIdV147(input.catalogueId) && !residentHoundAdmittedV147(admissions, input.catalogueId)) {
+    return { ok: false, reason: `${input.catalogueId}-campaign-required` };
   }
   const entry = houndCatalogueEntryV147(input.catalogueId);
   if (!entry) return { ok: false, reason: "unknown-identity" };
-  const name = entry.id === BRECHE_HOUND_ID_V147 || input.name == null || input.name === ""
-    ? entry.name : normalizeHoundNameV147(input.name);
+  const namedResident = isResidentHoundIdV147(entry.id);
+  const name = namedResident || input.name == null || input.name === "" ? entry.name : normalizeHoundNameV147(input.name);
   if (!name) return { ok: false, reason: "invalid-name" };
   const base = state ?? emptyHuntingHoundsV147();
-  const id = entry.id === BRECHE_HOUND_ID_V147 ? BRECHE_ROSTER_ID : entry.id;
+  const id = namedResident ? residentRosterId(entry.id) : entry.id;
   const existing = base.hounds.find(hound => hound.id === id || hound.catalogueId === entry.id);
   if (existing) return { ok: false, reason: existing.condition === "dead" ? "fallen-identity" : "already-recruited" };
   const recruited = recruitHoundV147(base, { id, name, catalogueId: entry.id });
@@ -166,33 +185,34 @@ export function applyKennelActionV147(
   save: { houndsV147?: HuntingHoundsV147 | null; profile: { clanMarks: number } },
   action: HoundKennelActionV147,
   locationId: string,
-  brecheAdmitted = false,
+  admissions: KennelAdmissionsV147 = false,
 ): KennelSaveChangeV147 {
   if (locationId !== HOUND_KENNEL_LOCATION_V147) return { ok: false, reason: "not-at-kennel" };
   const current = save.houndsV147;
   const balance = save.profile.clanMarks;
   const id = action.type === "recruit" ? action.catalogueId : action.houndId;
-  const needsAgreement = action.type === "recruit" ? id === BRECHE_HOUND_ID_V147
-    : current?.hounds.some(hound => hound.id === id && hound.catalogueId === BRECHE_HOUND_ID_V147);
-  if (needsAgreement && !brecheAdmitted) return { ok: false, reason: "breche-campaign-required" };
+  const catalogueId = action.type === "recruit" ? action.catalogueId : current?.hounds.find(hound => hound.id === id)?.catalogueId;
+  const namedResident = isResidentHoundIdV147(catalogueId);
+  if (namedResident && !residentHoundAdmittedV147(admissions, catalogueId))
+    return { ok: false, reason: `${catalogueId}-campaign-required` };
   const change = action.type === "recruit"
-    ? recruitAtKennelV147(current, { ...action, locationId }, brecheAdmitted)
+    ? recruitAtKennelV147(current, { ...action, locationId }, admissions)
     : action.type === "choose"
       ? chooseAtKennelV147(current, action.houndId, locationId)
       : healAtKennelV147(current, action.houndId, locationId);
   if (!change.ok) return change;
 
-  const price = action.type === "recruit" && id !== BRECHE_HOUND_ID_V147 ? HOUND_KENNEL_ADOPTION_PRICE_V147 : 0;
+  const price = action.type === "recruit" && !namedResident ? HOUND_KENNEL_ADOPTION_PRICE_V147 : 0;
   if (price > 0 && (!Number.isSafeInteger(balance) || balance < price))
     return { ok: false, reason: "insufficient-clan-marks" };
 
   const houndsV147 = change.state;
-  const recruitId = action.type === "recruit" && id === BRECHE_HOUND_ID_V147 ? BRECHE_ROSTER_ID : id;
+  const recruitId = action.type === "recruit" && namedResident ? residentRosterId(catalogueId) : id;
   const hound = houndsV147.hounds.find(entry => entry.id === recruitId);
   if (action.type === "recruit") return {
     ok: true, houndsV147, clanMarks: balance - price,
     message: price ? `Adoption de ${hound!.name} confirmée. ${price} Marques de clan versées.`
-      : "L’accord de Brèche est inscrit au registre de chasse.",
+      : `L’accord de ${hound!.name} est inscrit au registre de chasse.`,
   };
 
   const message = action.type === "heal" ? `${hound!.name} est rétabli.`
@@ -205,6 +225,8 @@ export function kennelRefusalTextV147(reason: KennelRefusalV147): string {
     case "not-at-kennel": return "Rejoins le Chenil des Pisteurs pour cette demande.";
     case "unknown-identity": return "Cette créature ne figure pas au registre du chenil.";
     case "breche-campaign-required": return "Brèche doit avoir été recueilli et disposer de son habitat sur le vaisseau engagé.";
+    case "silex-campaign-required": return "Silex attend la fin de sa réhabilitation et un habitat installé sur le vaisseau engagé.";
+    case "rhazor-campaign-required": return "Rhazor demande l’accord de sa meute et un grand habitat sur la coque engagée.";
     case "invalid-name": return "Donne un nom lisible à ton chien.";
     case "insufficient-clan-marks": return `Cette adoption demande ${HOUND_KENNEL_ADOPTION_PRICE_V147} Marques de clan.`;
     case "already-recruited": return "Ce chien marche déjà avec toi.";

@@ -1,4 +1,7 @@
 import {gauntletByIdV132,DEFAULT_GAUNTLET_ID_V132} from "./clanWarGauntletCatalogV132.ts";
+import { buildGauntletRigArtV139 } from "../gauntletRigArtV139.ts";
+import { effectiveZoneColorsV148 } from "../hunterPieceZonesV148.ts";
+import { normalizeLightsV146, normalizePieceColorsV146, type PieceColorsV146 } from "../hunterPiecesV146.ts";
 
 /** Full-canvas 256x384 rig sprites, one independent shell/lid pair per catalogue identity.
  * These remain original vector prototypes, not cinema-verified props. */
@@ -53,11 +56,31 @@ export function gauntletFrontArmMatrixV145(morphId: string, v139Shell: boolean):
   return { a: r.a * fit.a + r.c * fit.b, b: r.b * fit.a + r.d * fit.b, c: r.a * fit.c + r.c * fit.d, d: r.b * fit.c + r.d * fit.d,
     e: r.a * fit.e + r.c * fit.f + r.e, f: r.b * fit.e + r.d * fit.f + r.f };
 }
-/** True when an image or URL is one of the V139 vector shells (not the V3 fallback). */
+const LOCAL_SVG_PREFIX = "data:image/svg+xml,";
+const LOCAL_RIG_FRAGMENT = "#ylc-gauntlet-rig-v139";
+
+/** True for both factory and custom V139 sprites, which share an arm fit. */
 export function isGauntletRigSpriteV139(source: string): boolean {
-  return source.includes("/game/assets/v139/rig-gauntlets/");
+  return source.includes("/game/assets/v139/rig-gauntlets/") ||
+    (source.startsWith(LOCAL_SVG_PREFIX) && source.endsWith(LOCAL_RIG_FRAGMENT));
 }
-export function gauntletRigSpriteV139(modelId:string,part:GauntletRigPartV139):string {
-  const id=gauntletByIdV132(modelId)?.id??DEFAULT_GAUNTLET_ID_V132;
-  return `/game/assets/v139/rig-gauntlets/${id}/${part}.svg`;
+
+export function gauntletRigColorsV139(
+  appearance: { piecesV146?: unknown; lightsV146?: unknown } | null | undefined,
+): PieceColorsV146 | undefined {
+  const piece = normalizePieceColorsV146(appearance?.piecesV146).gauntlet;
+  const light = piece?.light ?? normalizeLightsV146(appearance?.lightsV146).display ?? null;
+  if (piece) return effectiveZoneColorsV148({ ...piece, light });
+  if (light) return { primary: null, secondary: null, accent: null, light };
+}
+
+export function gauntletRigSpriteV139(modelId: string, part: GauntletRigPartV139, livery?: PieceColorsV146): string {
+  const model = gauntletByIdV132(modelId);
+  const id = model?.id ?? DEFAULT_GAUNTLET_ID_V132;
+  const coating = part === "base" ? livery?.primary : livery?.secondary;
+  if (!coating && !livery?.accent && !livery?.light) {
+    return `/game/assets/v139/rig-gauntlets/${id}/${part}.svg`;
+  }
+  const svg = buildGauntletRigArtV139(id, model?.theme ?? "classic", part, livery);
+  return LOCAL_SVG_PREFIX + encodeURIComponent(svg) + LOCAL_RIG_FRAGMENT;
 }

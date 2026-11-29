@@ -298,19 +298,24 @@ try {
   // The armed kill raised the alert (up to 5, soldiers and ARGOS): the test of the code starts again from a calm street.
   await hook(isles => { isles.calm(); isles.advance(1); });
   const faultsBefore = await hook(isles => isles.profile().faults);
-  let fault = false;
+  let fault = false, lastCivil = null;
   for (let tries = 0; tries < 40 && !fault; tries++) {
     // A civilian: unarmed, on foot, and not a dog (the dogs of the reinforcements are neither honour nor fault).
     const dogs = Object.keys(livingData.people.types).filter(type => livingData.people.types[type].dog);
-    const civil = await hook((isles, skip) => isles.people().find(p => !p.dead && !p.armed && !p.aboard && !skip.includes(p.type)) ?? null, dogs);
-    if (!civil) { await hook(isles => isles.advance(2)); continue; }
+    // Unarmed people on foot who are not provoked keepers of a weapon, nearest first; a few blows on one, then the next.
+    const keepers = Object.keys(livingData.people.types).filter(type => livingData.people.types[type].provoked);
+    const civils = await hook((isles, skip) => { const a = isles.actor(); return isles.people().filter(p => !p.dead && !p.armed && !p.aboard && !skip.includes(p.type))
+      .sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z)); }, [...dogs, ...keepers]);
+    if (!civils.length) { await hook(isles => isles.advance(2)); continue; }
+    const civil = civils[Math.floor(tries / 3) % civils.length];
+    lastCivil = civil;
     await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, civil);
     await page.keyboard.press('KeyE');
     await page.waitForTimeout(300);
     fault = await hook((isles, n) => isles.profile().faults > n, faultsBefore);
   }
   const code = await hook(isles => ({honor: isles.profile().honor, faults: isles.profile().faults, alert: isles.alert().level, log: isles.living().log}));
-  assert.ok(fault, 'tuer un civil est compté comme une faute grave : ' + JSON.stringify(code));
+  assert.ok(fault, 'tuer un civil est compté comme une faute grave : ' + JSON.stringify({...code, lastCivil}));
   assert.ok(code.honor < honorArmed || honorArmed < 100, 'la faute coûte de l’honneur');
   assert.ok(code.alert >= 2, 'la faute monte l’alerte : ' + code.alert);
   await shot('30-code-d-honneur-faute');

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "key": "silex",
+      "label": "Silex",
+      "src": "/game/companions/actors-v1/silex.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaBounds": {
+        "x": 16,
+        "y": 7,
+        "width": 1504,
+        "height": 1004
+      },
+      "pivot": {
+        "x": 768,
+        "y": 1010,
+        "method": "visible-bottom-center"
+      },
+      "nativeFacing": "left",
+      "motionStatus": "static-draft",
+      "humanArtValidation": false,
+      "source": "generated-original-png",
+      "sha256": "1c40d5fb26cd7ea4b0c50a8c6b0aac8fa7d0816bd57302e967fa7270de66e0da",
+      "bytes": 2040456
+    },
+    {
+      "key": "rhazor",
+      "label": "Rhazor",
+      "src": "/game/companions/actors-v1/rhazor.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaBounds": {
+        "x": 11,
+        "y": 7,
+        "width": 1520,
+        "height": 993
+      },
+      "pivot": {
+        "x": 771,
+        "y": 999,
+        "method": "visible-bottom-center"
+      },
+      "nativeFacing": "left",
+      "motionStatus": "static-draft",
+      "humanArtValidation": false,
+      "source": "generated-original-png",
+      "sha256": "f4765e8dbd4938a07de508c34ea8741e8989b78cfad9079bcc6fcb6b7d7f4006",
+      "bytes": 1860067
+    }
+  ]
+}

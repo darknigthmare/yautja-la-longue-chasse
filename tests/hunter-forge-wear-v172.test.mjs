@@ -378,3 +378,57 @@ for (const [weapon, expected, charge, recovery] of [
     assert.equal(work.forgeWeaponRecipeV146(save, weapon), null);
   });
 }
+
+test("combined forge recipes debit only the displayed species and reject a changed reserve", () => {
+  const save = withDamagedPlate();
+  save.loadout.weaponIds = ["plasma-caster", "wristblades"];
+  const plate = save.inventory.harvestV112.archive[0];
+  const firstBone = { speciesId: "nivalis-k--glacier-ram", partId: "bone", label: "Côte", count: 1, qualityTotal: 91 };
+  const secondBone = { ...firstBone, speciesId: "cinder-12--basalt-ram", qualityTotal: 70 };
+  const firstTissue = { speciesId: "oseris-iv--vineback-grazer", partId: "tissue", label: "Ligament", count: 1, qualityTotal: 81 };
+  const secondTissue = { ...firstTissue, speciesId: "oseris-iv--mist-pouncer", label: "Tendon", qualityTotal: 63 };
+  const hide = { speciesId: secondTissue.speciesId, partId: "hide", label: "Pelage", count: 3, qualityTotal: 210 };
+  const stock = [plate, firstTissue, firstBone, hide, secondTissue, secondBone];
+  save.inventory.harvestV112.archive = structuredClone(stock);
+  const combined = work.FORGE_COMBINED_LOTS_V146;
+  const selection = { bone: combined, tissue: combined };
+  const quote = work.planForgeWeaponMaterialsV146(save, "plasma-caster", selection)?.quote;
+  assert(quote);
+  assert.equal(work.planForgeWeaponMaterialsV146(save, "plasma-caster", {
+    ...selection, tissue: work.forgeMaterialKeyV146(firstTissue),
+  }), null);
+  assert.equal(work.planForgeWeaponMaterialsV146(save, "plasma-caster", { ...selection, bone: "" }), null);
+  assert.deepEqual(quote.units, [firstBone, secondBone, firstTissue, secondTissue].map(row => ({ ...row, consumed: 1 })));
+
+  const changed = structuredClone(save);
+  changed.inventory.harvestV112.archive.at(-1).qualityTotal--;
+  assert.equal(work.applyHunterForgeWeaponUpgradeV146(changed, quote), null);
+  assert.deepEqual(changed.inventory.harvestV112.archive, stock.map(row =>
+    row === secondBone ? { ...row, qualityTotal: 69 } : row));
+
+  const improved = work.applyHunterForgeWeaponUpgradeV146(save, quote);
+  assert(improved);
+  const restored = saves.parseSaveImport(saves.exportSave(improved));
+  assert(restored.save, restored.failure);
+  assert.equal(restored.save.inventory.weaponUpgrades["plasma-caster"], 1);
+  assert.equal(restored.save.inventory.weaponUpgrades.wristblades, 0);
+  assert.deepEqual(restored.save.inventory.harvestV112.archive, [plate, hide]);
+  assert.equal(work.applyHunterForgeWeaponUpgradeV146(restored.save, quote), null);
+  assert.equal(work.planForgeWeaponMaterialsV146(restored.save, "plasma-caster", selection), null);
+  assert.deepEqual(save.inventory.harvestV112.archive, stock);
+
+  const armor = work.planForgeArmorMaterialsV146(save, { bone: combined, hide: work.forgeMaterialKeyV146(hide) });
+  assert(armor);
+  assert.deepEqual(work.applyHunterForgeArmorUpgradeV146(save, armor.quote).inventory.harvestV112.archive, [
+    plate, firstTissue, { ...hide, count: 2, qualityTotal: 140 }, secondTissue,
+  ]);
+
+  save.inventory.fieldToolIds = [...new Set([...save.inventory.fieldToolIds, "flaying-tool"])];
+  const tool = work.planForgeToolReinforcementV146(save, combined);
+  assert(tool);
+  const reinforced = work.applyHunterForgeToolReinforcementV146(save, tool.quote);
+  assert(reinforced);
+  assert.equal(reinforced.inventory.harvestV112.reinforcedTool, true);
+  assert.deepEqual(reinforced.inventory.harvestV112.archive, [plate, firstTissue, hide, secondTissue]);
+  assert.equal(work.applyHunterForgeToolReinforcementV146(reinforced, tool.quote), null);
+});

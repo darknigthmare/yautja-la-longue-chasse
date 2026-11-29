@@ -38,6 +38,8 @@ import {
   W01_FORTRESS_STAGES, W01_FORTRESS_TABLE, W01_FORTRESS_TIDE_POST,
   type WarpFortressAction, type WarpFortressRecord,
 } from "./warpFortressW01";
+import { advanceCliff, cliffEventId, cliffView, normalizeWarpCliff, W01_CLASP_ID, W01_CLASP_TROPHY,
+  type CliffAction, type WarpCliffRecord } from "./warpCliffW01";
 import { actWarpVillage, normalizeWarpVillage, type WarpVillageOrder, type WarpVillageRecord } from "./warpVillageR2M048";
 import {
   evaluateChronicleAccess, getChronicleFunctions, getChronicleRank, migrateV35ClanChronicle, type ChronicleAccessContext, type ClanChronicle,
@@ -202,6 +204,7 @@ export interface WarpBranchVisitV165 {
   /** Première reconnaissance W-01, archivée seulement après le retour à pied. */
   fjordW01?: WarpFjordRecord;
   fortressW01?: WarpFortressRecord;
+  cliffW01?: WarpCliffRecord;
 }
 export interface WarpEchoV165 { id: string; fromBranchId: WarpBranchIdV165; toBranchId: WarpBranchIdV165; text: string; effect: string }
 export type WarpSurveyR2 = { tripId: string; stage: "marker" | "complete"; nicheVisited: boolean };
@@ -310,10 +313,20 @@ function normalizeVisit(value: unknown, id: WarpBranchIdV165): WarpBranchVisitV1
     fortressW01 = normalizeWarpFortressRecord(value.fortressW01);
     if (!fortressW01 || Number(fortressW01.tripId.slice(10)) <= Number(fjordW01.tripId.slice(10))) return null;
   }
+  let cliffW01: WarpCliffRecord | null = null;
+  if (Object.hasOwn(value, "cliffW01")) {
+    if (!fjordW01 || fortressW01?.stage !== "returned" || value.visits < 3) return null;
+    cliffW01 = normalizeWarpCliff(value.cliffW01);
+    if (!cliffW01 || cliffW01.route !== fjordW01.route ||
+        Number(cliffW01.tripId.slice(10)) <= Number(fortressW01.tripId.slice(10))) return null;
+  }
+  const cliffComplete = Boolean(cliffW01 && cliffView(cliffW01).phase === "complete");
+  if (takenObjectIds.includes(W01_CLASP_ID) !== cliffComplete || (trophy?.id === W01_CLASP_TROPHY) !== cliffComplete ||
+      (cliffComplete && (!value.huntSuccess || !value.epochCompleted || trophy?.branchId !== W01_FJORD_BRANCH || trophy.year !== 841))) return null;
   return { visits: value.visits, steps, alertedPassages, deadIds, takenObjectIds, localKills: value.localKills,
     huntRuns: value.huntRuns, huntSuccess: value.huntSuccess, trophy, epochCompleted: value.epochCompleted,
     ...(echo8 ? { echo8 } : {}), ...(r2M048 ? { r2M048 } : {}), ...(fjordW01 ? { fjordW01 } : {}),
-    ...(fortressW01 ? { fortressW01 } : {}) };
+    ...(fortressW01 ? { fortressW01 } : {}), ...(cliffW01 ? { cliffW01 } : {}) };
 }
 
 /** Renvoie l'état normalisé, ou null si la forme est invalide ou d'une autre campagne. */
@@ -392,6 +405,25 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
           value.activeWarpTripId === fortress.tripId) return null;
     } else if (returned !== -1 || value.activeWarpTripId !== fortress.tripId ||
         value.activeTripBranchId !== W01_FJORD_BRANCH) return null;
+  }
+  const cliffVisit = branchVisitState[W01_FJORD_BRANCH];
+  const cliff = cliffVisit?.cliffW01;
+  const cliffComplete = Boolean(cliff && cliffView(cliff).phase === "complete");
+  if (consumedEventIds.filter(id => /^trip:warp-trip-[1-9]\d*:w01-cliff:\d+:return$/.test(id)).length !== (cliffComplete ? 1 : 0)) return null;
+  if (cliff && fortress?.stage === "returned") {
+    const prefix = "trip:" + cliff.tripId;
+    const departure = consumedEventIds.indexOf(prefix + ":depart");
+    const earlier = consumedEventIds.indexOf("trip:" + fortress.tripId + ":w01-fortress-returned");
+    const played = consumedEventIds.filter(id => id.startsWith(prefix + ":w01-cliff:"));
+    if (!value.warpModuleInstalled || Number(cliff.tripId.slice(10)) > value.tripCount ||
+        departure <= earlier || played.length !== cliff.journal.length ||
+        cliff.journal.some((event, index) => played[index] !== cliffEventId(cliff.tripId, index, event)) ||
+        consumedEventIds.indexOf(played[0]) <= departure) return null;
+    const returned = consumedEventIds.indexOf(prefix + ":return");
+    if (cliffComplete) {
+      if (returned <= consumedEventIds.indexOf(played.at(-2)!) || consumedEventIds.indexOf(played.at(-1)!) <= returned ||
+          value.activeWarpTripId === cliff.tripId || cliffVisit?.trophy?.ownerCreatedAt !== ownerCreatedAt) return null;
+    } else if (returned !== -1 || value.activeWarpTripId !== cliff.tripId || value.activeTripBranchId !== W01_FJORD_BRANCH) return null;
   }
   const commonRouteR2 = value.commonRouteR2 === undefined ? undefined : normalizeWarpCommonR2(value.commonRouteR2, ownerCreatedAt);
   if (commonRouteR2 === null) return null;
@@ -606,11 +638,13 @@ export function returnFromWarpV165(state: WarpEpochsStateV165): WarpUpdateV165 {
   if (next.firstSurveyR2?.stage === "marker") delete next.firstSurveyR2;
   if (state.activeTripBranchId === W01_FJORD_BRANCH) {
     const visit = branchVisitV165(next, W01_FJORD_BRANCH);
-    if ((visit.fjordW01 && !visit.fjordW01.returned) || (visit.fortressW01 && visit.fortressW01.stage !== "returned")) {
+    if ((visit.fjordW01 && !visit.fjordW01.returned) || (visit.fortressW01 && visit.fortressW01.stage !== "returned") ||
+        (visit.cliffW01 && cliffView(visit.cliffW01).phase !== "complete")) {
       next.branchVisitState = withVisit(next, W01_FJORD_BRANCH, previous => {
         const retreat = { ...previous };
         if (retreat.fjordW01 && !retreat.fjordW01.returned) delete retreat.fjordW01;
         if (retreat.fortressW01?.stage !== "returned") delete retreat.fortressW01;
+        if (retreat.cliffW01 && cliffView(retreat.cliffW01).phase !== "complete") delete retreat.cliffW01;
         return retreat;
       });
     }
@@ -681,6 +715,48 @@ export function advanceWarpFortressW01(state: WarpEpochsStateV165, action: WarpF
   }, message[action.kind]);
 }
 
+/** WU-E05 · La troisième visite exige les deux rapports archivés. */
+export function advanceWarpCliffW01(state: WarpEpochsStateV165, action: CliffAction): WarpUpdateV165 {
+  const tripId = state.activeWarpTripId;
+  const { fjordW01: fjord, fortressW01: fortress, cliffW01: cliff } = branchVisitV165(state, W01_FJORD_BRANCH);
+  if (!tripId || state.activeTripBranchId !== W01_FJORD_BRANCH || !canReturnFromWarpV165(state) ||
+      !fjord?.returned || fortress?.stage !== "returned" || fortress.tripId === tripId ||
+      (cliff && cliff.tripId !== tripId)) return refuse(state, "Le guet demande les deux relevés et un nouveau voyage.");
+  if (action.kind === "retreat") return cliffView(cliff).phase === "retreat" && action.at === 0
+    ? returnFromWarpV165(state) : refuse(state, "Rejoins l’ancre réservée avant le repli.");
+  const receipt = advanceCliff(cliff, tripId, fjord.route, action);
+  const event = receipt?.journal.at(-1);
+  if (!receipt || !event) return refuse(state, "Le geste ne correspond pas au repère ou à l’échange.");
+  const closed = cliffView(receipt).phase === "complete";
+  const next = closed ? returnFromWarpV165(state).state : state;
+  return commit(next, cliffEventId(tripId, receipt.journal.length - 1, event), {
+    ...next,
+    branchVisitState: withVisit(next, W01_FJORD_BRANCH, visit => ({
+      ...visit, cliffW01: receipt, huntRuns: visit.huntRuns + (event.kind === "duel" ? 1 : 0),
+      ...(closed ? { huntSuccess: true, epochCompleted: true,
+        takenObjectIds: [...visit.takenObjectIds, W01_CLASP_ID],
+        trophy: { id: W01_CLASP_TROPHY, name: "Agrafe du guet de la falaise", branchId: W01_FJORD_BRANCH,
+          year: 841, ownerCreatedAt: state.ownerCreatedAt, container: "vaisseau" as const,
+          circumstances: `Voyage ${tripId}. Le champion local a remis son agrafe après le duel.` },
+      } : {}),
+    })),
+  }, closed ? "L’agrafe est scellée dans le registre Warp du vaisseau." :
+    cliffView(receipt).phase === "retreat" ? "Le retrait est nécessaire. Regagne l’ancre." : "Geste consigné dans le registre du voyage.");
+}
+
+function isWarpCliffSuccessor(previous: WarpEpochsStateV165 | null | undefined, next: WarpEpochsStateV165 | null | undefined) {
+  const before = previous?.branchVisitState[W01_FJORD_BRANCH]?.cliffW01;
+  const after = next?.branchVisitState[W01_FJORD_BRANCH]?.cliffW01;
+  if (JSON.stringify(before ?? null) === JSON.stringify(after ?? null)) return true;
+  if (!previous || !next || !previous.activeWarpTripId || previous.activeTripBranchId !== W01_FJORD_BRANCH ||
+      (before && cliffView(before).phase === "complete")) return false;
+  const event = after?.journal.at(-1);
+  const expected = event ? advanceWarpCliffW01(previous, event) : returnFromWarpV165(previous);
+  const state = normalizeWarpEpochsV165(next, previous.ownerCreatedAt);
+  return expected.changed && !!state &&
+    JSON.stringify(normalizeWarpEpochsV165(expected.state, previous.ownerCreatedAt)) === JSON.stringify(state);
+}
+
 function isWarpFortressSuccessorW01(previous: WarpEpochsStateV165 | null | undefined, next: WarpEpochsStateV165 | null | undefined): boolean {
   const before = previous?.branchVisitState[W01_FJORD_BRANCH];
   const oldRecord = before?.fortressW01;
@@ -696,7 +772,7 @@ function isWarpFortressSuccessorW01(previous: WarpEpochsStateV165 | null | undef
 }
 
 export function isWarpFjordSuccessorW01(previous: WarpEpochsStateV165 | null | undefined, next: WarpEpochsStateV165 | null | undefined): boolean {
-  if (!isWarpFortressSuccessorW01(previous, next)) return false;
+  if (!isWarpFortressSuccessorW01(previous, next) || !isWarpCliffSuccessor(previous, next)) return false;
   const before = previous?.branchVisitState[W01_FJORD_BRANCH]?.fjordW01;
   const after = next?.branchVisitState[W01_FJORD_BRANCH]?.fjordW01;
   if (JSON.stringify(before ?? null) === JSON.stringify(after ?? null)) return true;

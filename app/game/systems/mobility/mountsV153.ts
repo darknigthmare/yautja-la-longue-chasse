@@ -31,6 +31,9 @@ import { MOBILITY_CATALOGUE, mobilityDefinition, mobilityRankIndex } from './cat
 import { inspectMobilityLedger, mobilityCampaignEligible, type MobilityLedger } from './ledger.ts';
 import type { SaveGame } from '../../types';
 import { mountExpeditionV153 } from './mountExpeditionsV153.ts';
+import {
+  MOUNT_TOURNAMENT_BOND_V156, WAR_KHA_RHA_ID_V156, WAR_KHA_RHA_PARENT_V156, mountTournamentScoreV156,
+} from './mountTournamentV156.ts';
 
 // ---------------------------------------------------------------------------
 // Constantes
@@ -183,7 +186,9 @@ export interface MountTrialV153 {
 }
 export interface MountV153 {
   id: string; recruitedRevision: number;
-  proof: { kind: 'trust-exercises'; trialId: string; eventIds: string[]; adoptionMarks?: number };
+  proof:
+    | { kind: 'trust-exercises'; trialId: string; eventIds: string[]; adoptionMarks?: number }
+    | { kind: 'tournament'; trialId: string; eventIds: string[]; rideId: number; ticks: number; impacts: number; adoptionMarks?: never };
   bond: number; fatigue: number; injury: number; sessions: number;
 }
 export interface MountSessionV153 { id: string; mountId: string; gain: number; explosions: number }
@@ -280,14 +285,25 @@ export function inspectMountsV153(raw: unknown, owner: string): { status: 'absen
   for (const m of raw.mounts) {
     if (!record(m) || !keys(m, ['id', 'recruitedRevision', 'proof', 'bond', 'fatigue', 'injury', 'sessions']) || typeof m.id !== 'string' || ids.has(m.id)) return bad;
     const profile = mountProfileV153(m.id);
-    // Aucune monture sans voie de recrutement jouable ; jamais de propriété par défaut.
-    if (!profile || profile.recruitment !== 'trust-exercises') return bad;
+    if (!profile || (profile.recruitment !== 'trust-exercises' && m.id !== WAR_KHA_RHA_ID_V156)) return bad;
     if (!integer(m.recruitedRevision, 1) || m.recruitedRevision > (raw.revision as number) || !integer(m.bond, 0, MOUNT_BOND_MAX_V153) ||
         !integer(m.fatigue, 0, 100) || !integer(m.injury, 0, 100) || !integer(m.sessions)) return bad;
-    const proof = m.proof, evidenceTrial = byMount.get(m.id);
-    if (!record(proof) || proof.kind !== 'trust-exercises' || evidenceTrial?.status !== 'complete' ||
+    const tournament = m.id === WAR_KHA_RHA_ID_V156;
+    const proof = m.proof, evidenceTrial = byMount.get(tournament ? WAR_KHA_RHA_PARENT_V156 : m.id);
+    if (!record(proof) || evidenceTrial?.status !== 'complete' ||
         proof.trialId !== evidenceTrial.id || !Array.isArray(proof.eventIds) ||
         JSON.stringify(proof.eventIds) !== JSON.stringify(evidenceTrial.passed.map(p => p.eventId))) return bad;
+    if (tournament) {
+      const parent = raw.mounts.find(entry => record(entry) && entry.id === WAR_KHA_RHA_PARENT_V156);
+      if (proof.kind !== 'tournament' || !keys(proof, ['kind', 'trialId', 'eventIds', 'rideId', 'ticks', 'impacts']) ||
+          !integer(proof.rideId, 1) || !integer(proof.ticks) || !integer(proof.impacts) ||
+          !mountTournamentScoreV156(proof.ticks, proof.impacts) || !record(parent) ||
+          !integer(parent.bond, MOUNT_TOURNAMENT_BOND_V156, MOUNT_BOND_MAX_V153) ||
+          !integer(parent.recruitedRevision, 1, m.recruitedRevision - 1)) return bad;
+      ids.add(m.id);
+      continue;
+    }
+    if (proof.kind !== 'trust-exercises') return bad;
     if (Object.hasOwn(proof, 'adoptionMarks')) {
       if (!keys(proof, ['kind', 'trialId', 'eventIds', 'adoptionMarks']) || m.id !== 'kha_rha' ||
           proof.adoptionMarks !== KHA_RHA_ADOPTION_MARKS_V153 || (raw.spentMarks as number) < proof.adoptionMarks) return bad;

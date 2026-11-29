@@ -13,3 +13,12 @@ Les quatre ordres généraux gardent les seuils de la Bible. Les anciens compagn
 Brèche rejoint le registre du chenil après sa seconde chasse de reconnaissance sur Oseris-IV, les préparations de secours et de rappel, l’accord aux archives du vaisseau et l’installation de son habitat blindé sur la coque personnelle engagée. Son inscription utilise cet accord et garde le solde. Il peut rejoindre une chasse compatible avec son habitat et rester en soin au chenil. Son portrait et sa pose viennent de l’acteur déjà intégré aux quartiers du vaisseau.
 
 [Compagnons prévus, ORG-01](CATALOGUE_COMPAGNONS.md) · [Règles de la Bible](BIBLE_DE_CAMPAGNE.md#chiens-de-chasse--commandes)
+
+## Silex et Rhazor
+
+Ces accords se découvrent aux Archives du vaisseau après un premier succès sur leur route. Chacun demande une nouvelle tentative liée au dossier, les préparations sur les postes du bord puis une décision aux Archives. Le sas d’une coque amarrée reçoit la réservation et la confirmation de travaux pour 45 Marques. L’inscription au Chenil des Pisteurs utilise ensuite cet accord sans second paiement.
+
+- **Silex.** Cinder‑12, deux traces et un score de 45. Soin calme auprès du refuge puis préparation d’un rappel et d’un passage libre près du sas. Il rejoint le chenil comme Gardien avec la charge courte au lien de 100.
+- **Rhazor.** Nivalis‑K, deux traces et un score de 55. Relevé des traces, préparation des soins pour les jeunes, protection de la voie de repli. Elle dispose d’un grand habitat à bord d’un transport lourd ou vaisseau-mère, ou au hangar du Clan Ship. Une coque personnelle compatible est requise pour partir avec elle. Elle suit les ordres du Rabatteur. Les jeunes gardent leur refuge.
+
+Les deux identités gardent leur nom, leur historique et leurs blessures après reprise. Une seule peut être engagée à la fois. Les portraits au repos sont deux créations originales intégrées avec leurs dimensions et leurs contours alpha mesurés. Les nouveaux lieux de secours et de rencontre sur le terrain, la chasse commune spécifique de la matriarche et ses poses animées restent à produire.

@@ -3,12 +3,14 @@
 import { useId, type CSSProperties } from "react";
 import type { MissionId } from "./types";
 import { explorationMapSnapshot } from "./systems/explorationMap";
+import { worldScreensFor } from "./worldScreens";
 
 export interface ExplorationMapProps {
   missionId: MissionId;
   playerX: number;
   visitedScreenIds: readonly string[];
   objectiveLabel?: string;
+  fieldPin?: { label: string; x: number } | null;
 }
 
 const panelStyle: CSSProperties = {
@@ -18,13 +20,16 @@ const panelStyle: CSSProperties = {
 
 /** Read-only biomask chart of the actual six-sector mission, without invented gates. */
 export function ExplorationMap({
-  missionId, playerX, visitedScreenIds, objectiveLabel,
+  missionId, playerX, visitedScreenIds, objectiveLabel, fieldPin,
 }: ExplorationMapProps) {
   const titleId = useId();
   const map = explorationMapSnapshot(missionId, playerX, visitedScreenIds);
   const chartWidth = 720;
   const inset = 12;
   const span = chartWidth - inset * 2;
+  const pinX = fieldPin
+    ? inset + span * Math.max(0, Math.min(1, fieldPin.x / worldScreensFor(missionId).worldWidth))
+    : null;
   return (
     <section aria-labelledby={titleId} style={panelStyle} data-exploration-map={missionId}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
@@ -79,7 +84,12 @@ export function ExplorationMap({
           d={`M ${inset + map.playerRatio * span} 25 l -6 -10 h 12 Z`}
           fill="#fff0a1" stroke="#fff6d2" strokeWidth={1}
         />
+        {pinX !== null && <path data-map-wristcomp-pin d={`M ${pinX} 68 l 6 7 -6 7 -6 -7 Z`}
+          fill="#a4fce4" stroke="#10201e" strokeWidth={1} />}
       </svg>
+      {fieldPin && <p style={{ margin: "0 0 8px", fontSize: 13 }}>
+        <strong>Repère fixe du Wristcomp · </strong>{fieldPin.label}
+      </p>}
       <p style={{ margin: "0 0 8px", fontSize: 13 }}>
         <strong style={{ color: "#fff0a1" }}>Position : </strong>{map.currentScreenLabel}
       </p>

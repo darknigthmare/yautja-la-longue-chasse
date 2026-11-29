@@ -15,6 +15,8 @@ type ArchivedMaterialV146 = HarvestInventoryV112["archive"][number];
 export const forgeMaterialKeyV146 = ({ speciesId, partId }: ArchivedMaterialV146): string =>
   JSON.stringify([speciesId, partId]);
 
+export const FORGE_COMBINED_LOTS_V146 = "combined-lots";
+
 export interface ForgeRepairQuoteV146 {
   materialKey: string | null;
   cost: number;
@@ -25,22 +27,38 @@ export interface ForgeRepairQuoteV146 {
 export function planForgeRepairMaterialsV146(
   archive: readonly ArchivedMaterialV146[], cost: number, materialKey: string | null = null,
 ): { archive: ArchivedMaterialV146[]; quote: ForgeRepairQuoteV146 } | null {
+  return planForgeMaterialsV146(archive, cost, materialKey,
+    entry => materialKey === null || forgeMaterialKeyV146(entry) === materialKey);
+}
+
+function planForgeMaterialsV146(
+  archive: readonly ArchivedMaterialV146[], cost: number, materialKey: string | null,
+  eligible: (entry: ArchivedMaterialV146) => boolean,
+): { archive: ArchivedMaterialV146[]; quote: ForgeRepairQuoteV146 } | null {
   if (!Number.isSafeInteger(cost) || cost <= 0) return null;
-  const material = materialKey === null ? archive : archive.filter(entry => forgeMaterialKeyV146(entry) === materialKey);
-  const paid = payRepairFromArchiveV146(material, cost);
+  const materials = archive.filter(eligible);
+  const paid = payRepairFromArchiveV146(materials, cost);
   if (!paid) return null;
 
   const remaining = new Map(paid.map(entry => [forgeMaterialKeyV146(entry), entry]));
   const units: Array<ArchivedMaterialV146 & { consumed: number }> = [];
   const retained = archive.flatMap(entry => {
     const key = forgeMaterialKeyV146(entry);
-    if (materialKey !== null && key !== materialKey) return [entry];
+    if (!eligible(entry)) return [entry];
     const rest = remaining.get(key);
     const consumed = entry.count - (rest?.count ?? 0);
     if (consumed > 0) units.push({ ...entry, consumed });
     return rest ? [rest] : [];
   });
   return { archive: retained, quote: { materialKey, cost, units } };
+}
+
+function planForgeIngredientV146(
+  archive: readonly ArchivedMaterialV146[], partId: string, cost: number, selection: string | null,
+) {
+  if (!selection) return null;
+  return planForgeMaterialsV146(archive, cost, selection, entry =>
+    entry.partId === partId && (selection === FORGE_COMBINED_LOTS_V146 || forgeMaterialKeyV146(entry) === selection));
 }
 
 /** Confirm the damage, stock and exact notified debit against the durable campaign. */
@@ -96,13 +114,9 @@ export function planForgeArmorMaterialsV146(save: SaveGame, selection: ForgeArmo
   const harvest = normalizeHarvestInventoryV112(save.inventory.harvestV112);
   if (!recipe || !harvest) return null;
 
-  const bone = harvest.archive.find(entry => forgeMaterialKeyV146(entry) === selection.bone && entry.partId === "bone");
-  const hide = harvest.archive.find(entry => forgeMaterialKeyV146(entry) === selection.hide && entry.partId === "hide");
-  if (!bone || !hide) return null;
-
-  const bonePayment = planForgeRepairMaterialsV146(harvest.archive, recipe.requirements.bone, selection.bone);
+  const bonePayment = planForgeIngredientV146(harvest.archive, "bone", recipe.requirements.bone, selection.bone);
   if (!bonePayment) return null;
-  const hidePayment = planForgeRepairMaterialsV146(bonePayment.archive, recipe.requirements.hide, selection.hide);
+  const hidePayment = planForgeIngredientV146(bonePayment.archive, "hide", recipe.requirements.hide, selection.hide);
   if (!hidePayment) return null;
   return {
     harvest: { ...harvest, archive: hidePayment.archive },
@@ -184,13 +198,9 @@ export function planForgeWeaponMaterialsV146(save: SaveGame, weaponId: ForgeWeap
   const harvest = normalizeHarvestInventoryV112(save.inventory.harvestV112);
   if (!recipe || !harvest) return null;
 
-  const bone = harvest.archive.find(entry => entry.partId === "bone" && forgeMaterialKeyV146(entry) === selection.bone);
-  const tissue = harvest.archive.find(entry => entry.partId === "tissue" && forgeMaterialKeyV146(entry) === selection.tissue);
-  if (!bone || !tissue) return null;
-
-  const bonePayment = planForgeRepairMaterialsV146(harvest.archive, recipe.requirements.bone, selection.bone);
+  const bonePayment = planForgeIngredientV146(harvest.archive, "bone", recipe.requirements.bone, selection.bone);
   if (!bonePayment) return null;
-  const tissuePayment = planForgeRepairMaterialsV146(bonePayment.archive, recipe.requirements.tissue, selection.tissue);
+  const tissuePayment = planForgeIngredientV146(bonePayment.archive, "tissue", recipe.requirements.tissue, selection.tissue);
   if (!tissuePayment) return null;
 
   return {
@@ -219,14 +229,12 @@ export function applyHunterForgeWeaponUpgradeV146(current: SaveGame, expected: F
 
 export const FORGE_FIELD_TOOL_BONE_COST_V146 = 2;
 
-/** A reinforced tool consumes secondary bone from one explicitly chosen archival lot. */
+/** A reinforced tool consumes only secondary bone from the chosen part of the reserve. */
 export function planForgeToolReinforcementV146(current: SaveGame, materialKey: string | null):
   { harvest: HarvestInventoryV112; quote: ForgeRepairQuoteV146 } | null {
   const harvest = normalizeHarvestInventoryV112(current.inventory.harvestV112);
   if (!harvest || harvest.reinforcedTool || !ownsFieldToolV111(current.inventory, "flaying-tool")) return null;
-  const lot = harvest.archive.find(entry => entry.partId === "bone" && forgeMaterialKeyV146(entry) === materialKey);
-  if (!lot) return null;
-  const payment = planForgeRepairMaterialsV146(harvest.archive, FORGE_FIELD_TOOL_BONE_COST_V146, materialKey);
+  const payment = planForgeIngredientV146(harvest.archive, "bone", FORGE_FIELD_TOOL_BONE_COST_V146, materialKey);
   if (!payment) return null;
   return { harvest: { ...harvest, archive: payment.archive, reinforcedTool: true }, quote: payment.quote };
 }

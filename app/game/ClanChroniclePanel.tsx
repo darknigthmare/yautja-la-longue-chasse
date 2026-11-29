@@ -11,6 +11,7 @@ import {
   evaluateChroniclePromotion, migrateV35ClanChronicle, getChronicleRank,
 } from "./systems/clanChronicle";
 import styles from "./ClanChroniclePanel.module.css";
+import YautjaTranslationV67 from "./YautjaTranslationV67";
 import TribeArtGallery from "./TribeArtGallery";
 import tribeArt from "./tribeArtV37.json";
 import CompanionCataloguePanel from "./CompanionCataloguePanel";
@@ -125,7 +126,7 @@ export default function ClanChroniclePanel({
       {save.prologue && <aside className={styles.legacy} data-youth-chronicle><h3>Formation auprès du clan</h3><p>{youthCampaignObjective(save.youthTraining)}</p><p>{youthEquipmentSummary(save.youthTraining)}</p><p>Les gestes du dojo, les remises d’équipement, le parcours chronométré, le duel, le repos et la reconnaissance accompagnée du désert gardent leurs propres preuves. Ils ne remplacent ni les Premières Pistes ni la chasse sans guide ; aucun rang supplémentaire ne vient d’une visite de menu.</p></aside>}
       <section aria-labelledby="chronicle-campaign-rank-rites" data-campaign-rank-rites-v168>
         <h3 id="chronicle-campaign-rank-rites" className={styles.subheading}>Épreuves de rang de la campagne</h3>
-        <p>Honneur pris en compte pour les seuils · {rankDossier.honor.toLocaleString("fr-FR")}</p>
+        <p><YautjaTranslationV67 text={`Honneur pris en compte pour les seuils · ${rankDossier.honor.toLocaleString("fr-FR")}`} /></p>
         <details>
           <summary>Seuils d’honneur et épreuves</summary>
           <ol>

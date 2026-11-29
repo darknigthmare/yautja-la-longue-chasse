@@ -1,8 +1,8 @@
 {
   "date": "2026-11-27",
   "depot": "darknigthmare/yautja-la-longue-chasse",
-  "refMain": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
-  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+  "refMain": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
+  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a81e9fef0c9670696db0e026a7b1283ba197ff6c/docs/campagne/BIBLE_DE_CAMPAGNE.md",
   "methode": "Comparaison de main 4aa6ef9 avec le lot XI. Les états suivent les recettes et conservent le périmètre des critères encore ouverts.",
   "statuts": {
     "RACCORDE": "Boucle de la fiche jouée et persistée, ou chapitre que la Bible accepte expressément comme équivalent. Les écarts signalés restent ouverts.",
@@ -2722,11 +2722,11 @@
       "pr": 215,
       "titre": "feat(isles): Verdant en chasse libre, archipel entier à taille réelle et trois îles d'après les plans",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/215",
-      "commit": "4aa6ef902bc4b2755771333141c5fdde04a871ed",
+      "commit": "69de97562b708dbaded546ef219b993dfa57c5d4",
       "etat": "closed",
       "fusionnee": true,
       "fusionGitPossible": true,
-      "observation": "Chasse libre sur Verdant et archipel exploratoire de 48 × 49 km. Calder, Eastbank et Steelwater disposent de lieux et de parcours détaillés.",
+      "observation": "Fusion 4aa6ef9.",
       "controles": [
         {
           "nom": "Build et contrôles officiels de l’archipel",
@@ -2739,11 +2739,11 @@
       "pr": 216,
       "titre": "Langue yautja attestée, mobilité et compagnons de chasse",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/216",
-      "commit": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
-      "etat": "open",
-      "fusionnee": false,
+      "commit": "cb0b015aa0057bf5ecbbfacf0516a6e2319c2f9f",
+      "etat": "closed",
+      "fusionnee": true,
       "fusionGitPossible": true,
-      "observation": "Huit réalisations du lot XI. Les états reflètent le périmètre exercé par chaque recette.",
+      "observation": "Fusion 1f154bf.",
       "controles": [
         {
           "nom": "Langue yautja dans les dialogues et le codex",
@@ -2796,6 +2796,61 @@
           "conclusion": "Chromium réussi"
         }
       ]
+    },
+    {
+      "pr": 217,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/217",
+      "titre": "feat(isles): monde vivant — relief à la vraie échelle, transports, faune, flore et météo",
+      "commit": "f46b90923054a83ca1c79e8ae144eff2c757a83a",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion 847aaae.",
+      "controles": []
+    },
+    {
+      "pr": 218,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/218",
+      "titre": "Warp W‑01 · Troisième voyage et guet de la falaise",
+      "commit": "6efc68cddc3397bfda4fe2d253838d0d79d49e5c",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion 1963738.",
+      "controles": []
+    },
+    {
+      "pr": 219,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/219",
+      "titre": "The Isles : gens à bord, nouveaux types, chiens et véhicules qui réagissent",
+      "commit": "ba6786db8460559b73d6d1380cb12797e5b99ddc",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion a944970.",
+      "controles": []
+    },
+    {
+      "pr": 220,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/220",
+      "titre": "Lot XII · Récits yautja, montures, chenil et chantiers de campagne",
+      "commit": "60cb14905358a94861de7a80ea1d59b94dbb5ca6",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion e2d62b0.",
+      "controles": []
+    },
+    {
+      "pr": 221,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/221",
+      "titre": "Lot XIII · Forge, brassard et gameplay des armes",
+      "commit": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
+      "etat": "open",
+      "fusionnee": false,
+      "fusionGitPossible": true,
+      "observation": "État lors de la préparation de ce lot.",
+      "controles": []
     }
   ],
   "transverses": [
@@ -2972,13 +3027,13 @@
     {
       "id": "ACHERON_VIDE",
       "etat": "PARTIEL_MISSION",
-      "observation": "Les 22 dangers des huit terrains conservent leurs indications liées aux phases. Sur Achéron, le champ actif réfracte le décor dans sa zone et trois signaux de combinaison suivent l’alerte, l’esquive et l’activation. Chromium distingue les trois transitions et le mode mouvement réduit.",
+      "observation": "Sous 25 % de vie du Gardien, l’alerte annonce la disparition du pont d’obsidienne puis du gradin. La collision et le cycle reprennent avec la chasse. L’ancienne archive garde sa géométrie jusqu’à l’activation de l’épreuve. Le socle bas et les coordonnées d’extraction sont accessibles.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/HuntCanvas.tsx#L6651-L6709",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3018-L3020"
       ],
-      "reste": "La composition de l’arène, les autres effets de combinaison et le parcours complet de la chasse restent ouverts.",
-      "etatDeLivraison": "Sous-parcours vérifié dans la recette de #212",
+      "reste": "La recette dédiée couvre l’arène finale. La chasse entière et les autres effets de mimétisme gardent leur suivi.",
+      "etatDeLivraison": "M024.8 · Effacement de la cité",
       "preuvesLivraison": [
         "actions/runs/46011008133",
         "actions/runs/46011008133/artifacts/15203473706",
@@ -2989,7 +3044,10 @@
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a6f37902385f5f7854d28e900109bffab183130e/tests/hunt-insertion.test.mjs",
         "actions/runs/46070279658",
         "actions/runs/46134390784",
-        "pull/212"
+        "pull/212",
+        "actions/runs/46198648154",
+        "actions/runs/46198309794",
+        "pull/220"
       ]
     },
     {
@@ -3006,18 +3064,21 @@
     {
       "id": "WARP_AUTRES_EPOQUES_ET_PROTOTYPE",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le second voyage au fjord ouvre la forteresse après le premier rapport. Le joueur traverse les accès, lit les marques de marée, retrouve le registre du guet dans la halle puis rentre à pied pour le consigner.",
+      "observation": "Le troisième voyage ouvre le guet de la falaise. Le champion dispose de quatre poses et le décor de la tour reprend les compositions originales du projet. Le joueur choisit son abri, lit les signaux et ramène l’agrafe au Warp. La reprise du duel, le repli et le rejeu sont vérifiés, y compris en mouvement réduit.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/warpEpochsV165.ts#L64-L103",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/WarpEpochsPanelV165.tsx#L140-L171"
       ],
-      "etatDeLivraison": "Sous-parcours vérifié dans la recette de #212",
-      "reste": "Le champion de la falaise, les contrats et les autres époques restent ouverts.",
+      "etatDeLivraison": "W‑01 · Guet de la falaise",
+      "reste": "Les autres époques du Warp gardent leurs propres suivis.",
       "preuvesLivraison": [
         "actions/runs/46126806126",
         "pull/211",
         "actions/runs/46134243211",
-        "pull/212"
+        "pull/212",
+        "actions/runs/46198758662",
+        "actions/runs/46198901684",
+        "pull/220"
       ]
     },
     {
@@ -3085,7 +3146,7 @@
     {
       "id": "FORGE_CARTE_RECOLTE_CANOPEE",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le Plasma Caster et le Smart Disc ont chacun deux niveaux de forge en os et tissus. Chromium a joué les paiements et les reprises à froid. Les cinq familles d’armes disposent désormais d’une recette de matières et les tirs réutilisent les statistiques du niveau acquis. Sur Mycora‑V, une récolte de 0,4 kg a passé arbres et liane avec reprise.",
+      "observation": "Le Plasma Caster et le Smart Disc ont chacun deux niveaux de forge en os et tissus. Chromium a joué les paiements et les reprises à froid. Les cinq familles d’armes disposent désormais d’une recette de matières et les tirs réutilisent les statistiques du niveau acquis. Sur Mycora‑V, une récolte de 0,4 kg a passé arbres et liane avec reprise.\nLot XIII · Le devis détaille les espèces et quantités. Les deux paliers du Plasmacaster et du Smart Disc sont joués dans le vaisseau. Les tests couvrent aussi l’armure et le renfort de l’outil.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/hunterArmorWearV172.ts",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/spaceRoutesV159.ts#L495-L515",
@@ -3134,10 +3195,12 @@
         "actions/runs/46077799888",
         "actions/runs/46077799888/artifacts/15235903169",
         "actions/runs/46134241412",
-        "pull/212"
+        "pull/212",
+        "actions/runs/46202325276",
+        "pull/221"
       ],
-      "etatDeLivraison": "Sous-parcours vérifié dans la recette de #212",
-      "reste": "Les autres parcours chargés, les essais sur appareils physiques et certains habillages restent ouverts."
+      "etatDeLivraison": "Répartir les matériaux de forge",
+      "reste": "Les autres parcours chargés, les essais sur appareils physiques et certains habillages restent ouverts. Les recettes au navigateur avec lots répartis portent sur le Plasmacaster. Les autres parcours chargés et appareils physiques restent ouverts."
     },
     {
       "id": "PIT_MASQUES_BRISES",
@@ -3154,9 +3217,9 @@
     {
       "id": "TERRE_ISLES",
       "etat": "PARTIEL_MISSION",
-      "observation": "Après le survol de Sol, la reconnaissance de la Plaine des lions permet de choisir une fenêtre, descendre au dépôt, contourner une crue par la levée, relever les empreintes et la troupe au biomask puis revenir physiquement. Le journal de coque conserve la crue, les observations et la position.",
-      "reste": "Le transit interstellaire jusqu’à Sol, la chasse terrestre de la Plaine, ARGOS et les autres sites gardent leur suivi.",
-      "etatDeLivraison": "Fenêtre d’approche, relevés et repli local",
+      "observation": "La PR #219 met des équipages à bord, leurs réactions, les conditions qui changent le droit de chasse, les chiens, l’observatoire d’Ember et les couloirs aériens. Sa recette d’archipel sur la dernière tête compte 36 étapes sans erreur de page.",
+      "reste": "Les modèles propres aux nouveaux types et la mesure sur un vrai GPU restent ouverts.",
+      "etatDeLivraison": "The Isles · Habitants à bord et couloirs aériens",
       "preuvesLivraison": [
         "actions/runs/46020872850",
         "actions/runs/46020872850/artifacts/15211455030",
@@ -3180,7 +3243,10 @@
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/113903ef98aae3debb1f41db4c90fc9beb9575f4/app/game/EarthOkavangoV171.tsx",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/113903ef98aae3debb1f41db4c90fc9beb9575f4/app/game/systems/earthOkavangoV171.ts",
         "actions/runs/46077963937",
-        "actions/runs/46077963937/artifacts/15235013842"
+        "actions/runs/46077963937/artifacts/15235013842",
+        "actions/runs/46197745923",
+        "actions/runs/46197745990",
+        "pull/220"
       ]
     },
     {
@@ -3296,12 +3362,19 @@
     {
       "id": "BANC_DEVELOPPEUR_20261128",
       "etat": "PARTIEL_MISSION",
-      "observation": "L’onglet Ajouts récents rassemble 14 essais jouables avec étapes de vérification pour la mobilité, le Warp, la forge, les rites, la relève coopérative, Achéron, Mycora et le chenil. Les essais sont recommençables et isolés des sauvegardes de campagne.",
-      "etatDeLivraison": "Sous-parcours vérifié dans la recette de #213",
-      "reste": "Les jalons de campagne M044 et M055 exigent une sauvegarde qui remplit leurs prérequis. Les invitations coopératives entre onglets passent par le salon principal.",
+      "observation": "Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants.\nLot XIII · Le banc inclut la forge à quatre espèces, le duo d’armes à distance et le parcours lames, Wristcomp et Medicomp. L’atelier montre le brassard ouvert avant confirmation.",
+      "etatDeLivraison": "Essayer l’équipement dans le banc développeur",
+      "reste": "Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. Les guides permettent également les manipulations manuelles, dont la riposte et le soin en chasse.",
       "preuvesLivraison": [
         "actions/runs/46142491764",
-        "pull/213"
+        "pull/213",
+        "actions/runs/46200506300",
+        "actions/runs/46198194763",
+        "pull/220",
+        "actions/runs/46203439717",
+        "actions/runs/46202751779",
+        "actions/runs/46202325276",
+        "pull/221"
       ]
     },
     {
@@ -3330,12 +3403,14 @@
     {
       "id": "CHENIL_COMPAGNONS_ADOPTION",
       "etat": "RACCORDE",
-      "observation": "Le personnel du chenil confirme l’adoption pour 12 Marques et propose le choix du compagnon et les soins. En chasse, le joueur peut lui ordonner de chercher, de couvrir ou de revenir. Le portrait et la silhouette viennent de son entrée de catalogue.",
-      "etatDeLivraison": "Sous-parcours vérifié dans la recette de #213",
-      "reste": "Les portraits et silhouettes réemploient les ressources existantes du jeu.",
+      "observation": "Silex requiert une chasse liée à Cinder‑12 puis ses préparatifs à bord. Rhazor suit une autre reconnaissance sur Nivalis‑K et demande une coque personnelle apte à l’abriter avant le départ. Après l’accord et l’habitat, chaque animal peut être inscrit et retrouver sa place en chasse. Deux portraits originaux sont raccordés aux identités.",
+      "etatDeLivraison": "Accords, habitats et ordres de Silex et Rhazor",
+      "reste": "Les visites d’un refuge et d’une meute avec leurs décors propres restent ouvertes.",
       "preuvesLivraison": [
         "actions/runs/46142164179",
-        "pull/213"
+        "pull/213",
+        "actions/runs/46199681584",
+        "pull/220"
       ]
     },
     {
@@ -3354,37 +3429,44 @@
     {
       "id": "LANGUE_YAUTJA_ATTESTEE_20261128",
       "etat": "RACCORDE",
-      "observation": "Les dialogues du lecteur commun se lisent immédiatement en français. Le codex donne cinq formes confirmées par Britton Watkins, conserve séparément les formes classiques des romans et les répliques du film dont la romanisation est recensée. Des repères alimentent aussi le bestiaire, les rites et le tribunal. Les phrases sans équivalent documenté restent en français. Les noms d’auteur gardent leur provenance.",
-      "etatDeLivraison": "Sous-parcours vérifié dans le lot XI",
-      "reste": "La couverture dépend des sources publiées. Le texte français reste lisible quand l’équivalent manque.",
+      "observation": "Les récits du Bad Blood et du Berceau, l’ellipse de la nurserie et les seuils d’honneur de la Chronique présentent leur terme aux endroits où le récit l’emploie. Le français s’affiche directement et la provenance reste accessible.",
+      "etatDeLivraison": "Yautja dans les récits et la Chronique",
+      "reste": "Les répliques pour lesquelles aucune forme documentée n’existe restent en français.",
       "preuvesLivraison": [
         "actions/runs/46157575966",
         "pull/216",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3352"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3352",
+        "actions/runs/46198842464",
+        "actions/runs/46198957782",
+        "pull/220"
       ]
     },
     {
       "id": "MOBILITE_SKIMMER_PORTEUR_20261128",
       "etat": "RACCORDE",
-      "observation": "Les mandibules de la Sandmaw extraites sur Serekh‑9 ouvrent la remise du Skimmer des dunes. Un trophée exposé à bord ouvre le prêt du Porteur de trophées, avec son convoi de 75 kg. Les deux modèles roulent sur leurs trajets et reprennent avec leur état. Les acquisitions des autres modèles restent liées à leurs quêtes, ateliers ou factions dans le catalogue. Le skiff de campagne garde son scénario W3‑S09.",
-      "etatDeLivraison": "Sous-parcours vérifié dans le lot XI",
-      "reste": "Les autres modèles gardent leurs prérequis. Le skiff de campagne relève de W3‑S09.",
+      "observation": "L’agrandissement de la Salle des trophées coûte 120 Marques après exposition d’une prise. La salle passe de quatre à six places et le Porteur rejoint le garage en une transaction. Le prêt reste accessible par le parcours existant.",
+      "etatDeLivraison": "Porteur personnel et agrandissement à bord",
+      "reste": "Les acquisitions des autres véhicules restent suivies par leurs quêtes et services du catalogue.",
       "preuvesLivraison": [
         "actions/runs/46159090445",
         "pull/216",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3354"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3354",
+        "actions/runs/46200004444",
+        "pull/220"
       ]
     },
     {
       "id": "MOBILITE_QUATRE_MONTURES_20261128",
       "etat": "RACCORDE",
-      "observation": "Forest Stalker, Sand Mauler, Ice Fang et Stoneback possèdent chacun un parcours d’obtention. Les montures rejoignent le registre à l’issue des étapes requises et se montent à 50 de lien. Le sauvetage de Stoneback demande le rang Elite. Les parcours des autres espèces, le tournoi du Kha’Rha de guerre et le déploiement militaire restent ouverts.",
-      "etatDeLivraison": "Sous-parcours vérifié dans le lot XI",
-      "reste": "Les autres espèces, la monte hors de l’aire, le tournoi du Kha’Rha de guerre et le déploiement militaire restent ouverts.",
+      "observation": "Le Tournoi des Bêtes s’ouvre au rang Elite avec un Kha’Rha à BOND 80. La charge à la deuxième balise, le temps, les chocs et l’arrêt au sas déterminent la victoire. Le Kha’Rha de guerre se gagne une fois et se monte à 50 de lien.",
+      "etatDeLivraison": "Tournoi des Bêtes et Kha’Rha de guerre",
+      "reste": "Le déploiement militaire, les gardiens et la monte hors de l’aire des convois restent ouverts.",
       "preuvesLivraison": [
         "actions/runs/46157600360",
         "pull/216",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3356"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3356",
+        "actions/runs/46198933714",
+        "pull/220"
       ]
     },
     {
@@ -3402,14 +3484,16 @@
     {
       "id": "EQUIPIERS_TRIADE_YAUTJA_20261128",
       "etat": "RACCORDE",
-      "observation": "Le relevé d’Oseris‑IV et le circuit d’entraînement du vaisseau ouvrent respectivement Trace Froide et Balafre de Cendre. L’alcôve coûte 20 Marques par recrue. Deux chasseurs équipés sont choisis au briefing et gardent leur identité à l’insertion et au règlement. Les deux acteurs ont été retrouvés dans le vrai HuntCanvas et leurs ordres sont accessibles. Les équipiers suspendus ou en réaménagement sont désactivés dès le briefing. Les autres membres d’équipage et leurs affectations de chasse gardent leurs parcours propres.",
-      "etatDeLivraison": "Sous-parcours vérifié dans le lot XI",
-      "reste": "Les autres membres d’équipage et leurs affectations de chasse gardent leurs parcours propres.",
+      "observation": "Lance‑Fendue rejoint la triade après son accord au retour d’Oseris‑IV et l’équipement de son alcôve. Chromium l’a choisi au briefing aux côtés de Ka’rhek et a commandé les deux acteurs sur le terrain.",
+      "etatDeLivraison": "Lance‑Fendue · Accord de terrain et briefing",
+      "reste": "La recette de briefing part d’un retour d’Oseris préparé par les réducteurs du jeu. La chasse d’obtention complète garde une recette distincte.",
       "preuvesLivraison": [
         "actions/runs/46158946970",
         "actions/runs/46159367310",
         "pull/216",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3360"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3360",
+        "actions/runs/46199678328",
+        "pull/220"
       ]
     },
     {
@@ -3427,14 +3511,17 @@
     {
       "id": "ISLES_VERDANT_ARCHIPEL_20261128",
       "etat": "PARTIEL_MISSION",
-      "observation": "La PR #215 ajoute la chasse libre de Verdant et un archipel exploratoire de 48 × 49 km avec Calder, Eastbank et Steelwater détaillées d’après les plans. Le build et l’inventaire officiels ont passé leurs contrôles. Le peuplement de l’archipel, ses transports et la mesure de performance sur matériel réel restent ouverts.",
-      "etatDeLivraison": "Sous-parcours vérifié · qualification partielle",
-      "reste": "Le peuplement, les transports et les mesures de performance sur matériel réel restent ouverts.",
+      "observation": "La PR #219 met des équipages à bord, leurs réactions, les conditions qui changent le droit de chasse, les chiens, l’observatoire d’Ember et les couloirs aériens. Sa recette d’archipel sur la dernière tête compte 36 étapes sans erreur de page.",
+      "etatDeLivraison": "The Isles · Habitants à bord et couloirs aériens",
+      "reste": "Les modèles propres aux nouveaux types et la mesure sur un vrai GPU restent ouverts.",
       "preuvesLivraison": [
         "actions/runs/46155519488",
         "actions/runs/46155519410",
         "pull/216",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3364"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3364",
+        "actions/runs/46197745923",
+        "actions/runs/46197745990",
+        "pull/220"
       ]
     },
     {
@@ -3447,6 +3534,107 @@
         "actions/runs/46165576457",
         "pull/216",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3366"
+      ]
+    },
+    {
+      "id": "CHENIL_SILEX_RHAZOR_20261128",
+      "etat": "RACCORDE",
+      "observation": "Silex requiert une chasse liée à Cinder‑12 puis ses préparatifs à bord. Rhazor suit une autre reconnaissance sur Nivalis‑K et demande une coque personnelle apte à l’abriter avant le départ. Après l’accord et l’habitat, chaque animal peut être inscrit et retrouver sa place en chasse. Deux portraits originaux sont raccordés aux identités.",
+      "reste": "Les visites d’un refuge et d’une meute avec leurs décors propres restent ouvertes.",
+      "etatDeLivraison": "Accords, habitats et ordres de Silex et Rhazor",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46199681584",
+        "pull/220"
+      ]
+    },
+    {
+      "id": "WARP_W01_GUET_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le troisième voyage ouvre le guet de la falaise. Le champion dispose de quatre poses et le décor de la tour reprend les compositions originales du projet. Le joueur choisit son abri, lit les signaux et ramène l’agrafe au Warp. La reprise du duel, le repli et le rejeu sont vérifiés, y compris en mouvement réduit.",
+      "reste": "Les autres époques du Warp gardent leurs propres suivis.",
+      "etatDeLivraison": "W‑01 · Guet de la falaise",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46198758662",
+        "actions/runs/46198901684",
+        "pull/220"
+      ]
+    },
+    {
+      "id": "PERSONNALISATION_BRASSARD_V139_20261128",
+      "etat": "RACCORDE",
+      "observation": "Les quatre couleurs sont visibles dans l’atelier, sur le chasseur dans le vaisseau et en chasse après rechargement. Les 54 modèles V139 et les 108 SVG d’usine sont conservés.",
+      "reste": "La qualification visuelle porte sur les modèles originaux du projet. Les autres pièces de tenue conservent leurs propres critères.",
+      "etatDeLivraison": "Personnaliser le brassard",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202751779",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "PLASMACASTER_VERROU_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le biomask acquiert la cible en 0,38 s. Le viseur indique le verrou, la charge et le coût du prochain tir. Les actions bloquantes libèrent la charge et le verrou.",
+      "reste": "Les essais d’équilibrage sur plusieurs missions restent à étendre.",
+      "etatDeLivraison": "Viser et verrouiller au Plasmacaster",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202735856",
+        "actions/runs/46203312478",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "LAMES_POIGNET_RIPOSTE_20261128",
+      "etat": "RACCORDE",
+      "observation": "Une parade ouvre 0,45 s pour une riposte manuelle contre l’assaillant initial. Les tests de combat vérifient la collision, l’obstacle et l’absence de double impact.",
+      "reste": "La couverture de ce geste repose sur les tests d’exécution du moteur.",
+      "etatDeLivraison": "Parer et riposter avec les lames de poignet",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202529261",
+        "actions/runs/46203312478",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "SMART_DISC_GUIDAGE_RAPPEL_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le disque peut être dirigé en vol, y compris sous le champ du Gardien. Une seconde action Arme déclenche son retour et la récupération à la main restaure la munition.",
+      "reste": "Les tests couvrent le guidage avec obstacles et le champ. Les essais d’équilibrage restent à étendre.",
+      "etatDeLivraison": "Diriger et rappeler le Smart Disc",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46203312478",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "WRISTCOMP_RELEVE_PISTE_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le relevé consomme 4 points d’énergie. Le journal et son repère se retrouvent en reprise et sur la carte. Le scan d’objectif et l’appel de capsule conservent chacun leur commande.",
+      "reste": "Le journal et ses repères sont des mécaniques propres au jeu. La recette inclut la migration des anciennes commandes.",
+      "etatDeLivraison": "Relever une piste avec le Wristcomp",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202928585",
+        "actions/runs/46203312478",
+        "pull/221"
+      ]
+    },
+    {
+      "id": "BACKPACK_MEDICOMP_CHASSE_20261128",
+      "etat": "RACCORDE",
+      "observation": "Le soin affiche ses deux phases, engage une seule dose et garde en sauvegarde sa progression. Le mouvement, les dégâts et les actions de visée ou relevé peuvent interrompre l’application.",
+      "reste": "Les tests valident la logique de bruit, y compris sous vide. La recette audio et la reprise au navigateur en chasse restent à couvrir.",
+      "etatDeLivraison": "Utiliser le Backpack Medicomp en chasse",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46202706554",
+        "actions/runs/46203312478",
+        "pull/221"
       ]
     }
   ],
@@ -3469,18 +3657,16 @@
     ],
     "fichesVoisines": [],
     "fichesNonCommenceesObservees": [],
-    "chantiersVérifiés": [
-      "R2-M017"
-    ],
+    "chantiersVérifiés": [],
     "transversesVerifies": [
-      "LANGUE_YAUTJA_ATTESTEE_20261128",
-      "MOBILITE_SKIMMER_PORTEUR_20261128",
-      "MOBILITE_QUATRE_MONTURES_20261128",
-      "CHENIL_APTITUDES_BRECHE_20261128",
-      "EQUIPIERS_TRIADE_YAUTJA_20261128",
-      "TEMPLE_RAPPORT_M017_20261128",
-      "ISLES_VERDANT_ARCHIPEL_20261128",
-      "O6_ELITE_ATELIER_M29_20261128"
+      "FORGE_CARTE_RECOLTE_CANOPEE",
+      "BANC_DEVELOPPEUR_20261128",
+      "PERSONNALISATION_BRASSARD_V139_20261128",
+      "PLASMACASTER_VERROU_20261128",
+      "LAMES_POIGNET_RIPOSTE_20261128",
+      "SMART_DISC_GUIDAGE_RAPPEL_20261128",
+      "WRISTCOMP_RELEVE_PISTE_20261128",
+      "BACKPACK_MEDICOMP_CHASSE_20261128"
     ],
     "projectionDuCandidat": {
       "RACCORDE": 67,
@@ -3494,22 +3680,12 @@
       "VOISIN": 0,
       "NON_COMMENCE_OBSERVE": 0
     },
-    "refComposition": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
-    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/216",
+    "refComposition": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
+    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/221",
     "controlesGroupes": {
-      "ref": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
-      "recettes": [
-        "actions/runs/46157575966",
-        "actions/runs/46159090445",
-        "actions/runs/46157600360",
-        "actions/runs/46158698309",
-        "actions/runs/46158946970",
-        "actions/runs/46159367310",
-        "actions/runs/46156742464",
-        "actions/runs/46155519488",
-        "actions/runs/46155519410",
-        "actions/runs/46165576457"
-      ]
+      "ref": "f7e8a04591f5704a5984a1bdb0a2cb75f905a6fe",
+      "tests": "actions/runs/46203439717",
+      "build": "actions/runs/46203439717"
     }
   },
   "refHistorique": "451d5c2208430f38901b9310a548d06a5922c688",
@@ -3582,8 +3758,8 @@
   },
   "sourceDocument": {
     "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
-    "commit": "6c463e92e71d702d5d2095d0b6a878d86fc24cf4",
-    "blob": "eca8bf99c416fd0d08de8c2019d45a758fbb9d6e"
+    "commit": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
+    "blob": "9ab2fd198f7fe477dfee814a97d56d1347cf3308"
   },
   "historiqueLot197": {
     "refMain": "9a98912989dbd6477ca2b9b87a1b3f1b3c5d3404",

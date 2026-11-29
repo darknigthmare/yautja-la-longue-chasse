@@ -7,7 +7,13 @@ import {
   KHA_RHA_ADOPTION_MARKS_V153, MOUNT_EXERCISES_V153, MOUNT_CONDITIONS_V153, MOUNT_CONDITION_LABELS_V153, MOUNT_SESSION_GAIN_CAP_V153,
   type MountConditionV153, type MountOrderV153, type MountWriterV153,
 } from './systems/mobility/mountsV153';
-import {MOUNT_RIDE_MIN_BOND_V156,mountRideRefusalV156,createMountRidesV156,type MountRideWriterV156} from './systems/mobility/mountRidingV156';
+import {
+ MOUNT_RIDE_MIN_BOND_V156, mountRideRefusalV156, mountTournamentRefusalV156, createMountRidesV156, type MountRideWriterV156,
+} from './systems/mobility/mountRidingV156';
+import {
+ MOUNT_TOURNAMENT_MAX_IMPACTS_V156, MOUNT_TOURNAMENT_MAX_SECONDS_V156,
+ WAR_KHA_RHA_ID_V156, WAR_KHA_RHA_PARENT_V156, WAR_KHA_RHA_PORTRAIT_V156,
+} from './systems/mobility/mountTournamentV156';
 import {mountExpeditionV153} from './systems/mobility/mountExpeditionsV153';
 import MountExpeditionRouteV153,{MountExpeditionPortraitV153} from './MountExpeditionV153';
 import styles from './MobilityGarage.module.css';
@@ -26,6 +32,10 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
  const order=(action:MountOrderV153)=>{if(!can||!onCommand)return;const r=onCommand({...action,ownerCreatedAt:save.createdAt,expectedRevision:state.revision} as Parameters<MountWriterV153>[0]);onMessage(r.message);};
  const mount=state.mounts.find(m=>m.id===profile.id);
  const expedition=mountExpeditionV153(profile.id);
+ const tournament=profile.id===WAR_KHA_RHA_ID_V156;
+ const tournamentRefusal=tournament&&!mount?mountTournamentRefusalV156(state,save.profile.rankId):null;
+ const rides=save.mountRidesV156??createMountRidesV156(save.createdAt);
+ const portrait=tournament?WAR_KHA_RHA_PORTRAIT_V156:expedition?.portrait;
  const minimumRank=mobilityDefinition(profile.id)?.minimumRank;
  const rankOk=minimumRank===undefined||mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex(minimumRank);
  const conflict=state.trial&&!state.mounts.some(m=>m.id===state.trial?.mountId)&&state.trial.mountId!==profile.id;
@@ -35,9 +45,20 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
  return <section className={styles.notice} aria-label="Monture biologique" data-mount-panel={profile.id} data-mount-status={mount?'recruited':trial?trial.status:'none'}>
   <strong>Monture biologique · lien, fatigue, blessures</strong>
   <p>Aucun animal n’est attribué par défaut. Le BOND (0–100) progresse de {MOUNT_SESSION_GAIN_CAP_V153} points au plus par séance ; le lien ne fait pas tomber la fatigue ; les soins ne sont pas une réparation.</p>
-  {expedition&&<MountExpeditionPortraitV153 path={expedition.portrait} name={profile.name}/>}
+  {portrait&&<MountExpeditionPortraitV153 path={portrait} name={profile.name}/>}
   <h4>Peurs et refus</h4>{reactions}
-  {!mount&&profile.recruitment===null&&<p className={styles.tag} data-mount-recruitment="unavailable">Voie de recrutement non implémentée : {profile.acquisition}</p>}
+  {!mount&&tournament&&<div data-mount-tournament>
+   <h4>Tournoi des Bêtes</h4>
+   <p>{profile.acquisition} Rang Elite requis.</p>
+   <p>Passe les balises, charge à la deuxième puis arrête-toi au sas. Termine en {MOUNT_TOURNAMENT_MAX_SECONDS_V156} secondes de chevauchée, avec au plus {MOUNT_TOURNAMENT_MAX_IMPACTS_V156} choc.</p>
+   {tournamentRefusal&&<p className={styles.hint} data-mount-tournament-refusal>{tournamentRefusal}</p>}
+   <button type="button" data-mount-tournament-start disabled={!allowed||!onRideCommand||!!tournamentRefusal||!!rides.active}
+    onClick={()=>{if(!onRideCommand)return;const receipt=onRideCommand({
+      type:'mount',mountId:WAR_KHA_RHA_PARENT_V156,arena:'war-beasts',ownerCreatedAt:save.createdAt,expectedRevision:rides.revision,
+    });onMessage(receipt.message);}}>Entrer dans le Tournoi des Bêtes</button>
+   {rides.lastReport?.arena==='war-beasts'&&<p className={styles.hint} data-mount-tournament-report>Dernière tentative sans victoire · {Math.ceil(rides.lastReport.ticks/60)} s · {rides.lastReport.impacts} choc(s).</p>}
+  </div>}
+  {!mount&&!tournament&&profile.recruitment===null&&<p className={styles.tag} data-mount-recruitment="unavailable">Voie de recrutement non implémentée : {profile.acquisition}</p>}
   {!mount&&profile.recruitment==='trust-exercises'&&<div data-mount-recruitment="trust-exercises">
    <h4>{expedition?.title??'Recrutement : trois exercices de confiance'}</h4>
    <p>Source : « {profile.acquisition} »</p>
@@ -63,11 +84,12 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
    </>}
   </div>}
   {mount&&<div data-mount-recruited={mount.id}>
+   {mount.proof.kind==='tournament'&&<p data-mount-tournament-victory>Tournoi des Bêtes remporté · {(mount.proof.ticks/60).toFixed(1)} s · {mount.proof.impacts} choc(s).</p>}
    {mount.proof.adoptionMarks!==undefined&&<p data-mount-adoption-receipt={mount.proof.adoptionMarks}>Adopté à l’élevage des Forges · {mount.proof.adoptionMarks} marques</p>}
    <dl className={styles.metrics}><div><dt>BOND</dt><dd data-mount-bond={mount.bond}>{mount.bond} / 100</dd></div><div><dt>Fatigue</dt><dd data-mount-fatigue={mount.fatigue}>{mount.fatigue} / 100</dd></div><div><dt>Blessures</dt><dd data-mount-injury={mount.injury}>{mount.injury} / 100</dd></div><div><dt>Séances</dt><dd>{mount.sessions}</dd></div></dl>
    {!session?<div className={styles.actions}>
     <button disabled={!can||!!state.session} onClick={()=>order({type:'open-session',mountId:mount.id})}>Ouvrir une séance de lien</button>
-    {(()=>{const refusal=mountRideRefusalV156(state,mount.id);const rides=save.mountRidesV156??createMountRidesV156(save.createdAt);return <button data-mount-ride-start={refusal?'refused':'ready'} title={refusal??undefined} disabled={!allowed||!onRideCommand||!!refusal||!!rides.active} onClick={()=>{if(!onRideCommand)return;const r=onRideCommand({type:'mount',mountId:mount.id,ownerCreatedAt:save.createdAt,expectedRevision:rides.revision});onMessage(r.message);}}>Monter · aire des convois</button>;})()}
+    {(()=>{const refusal=mountRideRefusalV156(state,mount.id);return <button data-mount-ride-start={refusal?'refused':'ready'} title={refusal??undefined} disabled={!allowed||!onRideCommand||!!refusal||!!rides.active} onClick={()=>{if(!onRideCommand)return;const r=onRideCommand({type:'mount',mountId:mount.id,ownerCreatedAt:save.createdAt,expectedRevision:rides.revision});onMessage(r.message);}}>Monter · aire des convois</button>;})()}
     {(()=>{const cost=mountCareQuoteV153(state,mount.id);return <button disabled={!can||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type:'care',mountId:mount.id,expectedCost:cost!})}>{cost===null?'Soins / repos · inutiles':`Soigner / reposer · ${cost} marques`}</button>;})()}
    </div>:<div data-mount-session={session.id}>
     <p>Séance {session.id} · BOND gagné {session.gain}/{MOUNT_SESSION_GAIN_CAP_V153}</p>
@@ -77,7 +99,7 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
      <button onClick={()=>order({type:'close-session',sessionId:session.id})} disabled={!can}>Clore la séance</button></div>
    </div>}
    {!session&&(()=>{const refusal=mountRideRefusalV156(state,mount.id);return <p className={styles.hint} data-mount-ride-refusal={refusal?'yes':'no'}>{refusal??'Prêt à être monté sur l’aire des convois.'} Seuil de monte : BOND {MOUNT_RIDE_MIN_BOND_V156} (seuil de monte des fiches V6, transposition proposée).</p>;})()}
-   {save.mountRidesV156?.lastReport?.mountId===mount.id&&(()=>{const r=save.mountRidesV156!.lastReport!;return <p className={styles.hint} data-mount-ride-report={r.result}>Dernière sortie montée : {r.result==='passed'?`circuit réussi · séance ${r.sessionId} · BOND +${r.bondGain}`:r.result==='recovered'?'ramené en main · aucun BOND':'retour sans circuit complet · aucun BOND'} · fatigue {r.fatigue} · blessures {r.injury} · {r.impacts} choc(s).</p>;})()}
+   {save.mountRidesV156?.lastReport?.mountId===mount.id&&(()=>{const r=save.mountRidesV156!.lastReport!;return <p className={styles.hint} data-mount-ride-report={r.result}>Dernière sortie montée : {r.result==='passed'?`${r.arena==='war-beasts'?'victoire au Tournoi':'circuit réussi'} · séance ${r.sessionId} · BOND +${r.bondGain}`:r.result==='recovered'?'ramené en main · aucun BOND':'retour sans circuit complet · aucun BOND'} · fatigue {r.fatigue} · blessures {r.injury} · {r.impacts} choc(s).</p>;})()}
    {state.lastSession?.mountId===mount.id&&<p className={styles.hint}>Dernière séance {state.lastSession.id} : {state.lastSession.outcome==='interrupted'?'interrompue':'close'} · BOND +{state.lastSession.gain}.</p>}
   </div>}
   {!onCommand&&<p className={styles.hint}>Écriture des montures indisponible dans cette vue.</p>}

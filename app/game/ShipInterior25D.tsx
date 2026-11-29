@@ -77,11 +77,12 @@ const pointOnScreen = (point: ShipInterior25dPoint) => {
 type CampaignVoyages = { prepare?: () => void; travel?: () => void };
 export default function ShipInterior25D(props: PhysicalShipDeckProps & {
   onOpenPersonalTrophyHall?: () => void;
+  trophyHallSlots?: 4 | 6;
   onOpenLegacyArchive?: () => void;
   campaignVoyages?: CampaignVoyages;
 }) {
   const {
-    appearance, loadout, trophyDisplays = [], rankLabel = "Chasseur",
+    appearance, loadout, trophyDisplays = [], trophyHallSlots = 4, rankLabel = "Chasseur",
     selectedDestination = "Choisis une chasse à la carte galactique",
     suspended = false, showShortcuts = false, autoFocus = true, gamepadEnabled = true,
     highContrast = false, controlBindings = DEFAULT_CONTROL_BINDINGS, preflightV88, companions, cradleReturn,
@@ -424,6 +425,7 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
     aria-label="Intérieur du vaisseau Yautja en 2,5D, huit salles reliées sur deux ponts" aria-describedby={helpId}
     tabIndex={suspended ? -1 : 0} inert={suspended} aria-hidden={suspended || undefined} data-screen-focus
     data-ship-interior="2.5d" data-ship-room={frame.roomId} data-ship-deck={room.deck} data-suspended={suspended}
+    data-trophy-hall-slots={frame.roomId === "trophy-hall" ? trophyHallSlots : undefined}
     data-player-x={frame.actor.x.toFixed(2)} data-player-y={frame.actor.y.toFixed(2)} data-ship-navigation={frame.path.length > 0}
     data-ship-projection="homeworld-35" data-ship-nearby={serviceNearby ?? nearby?.type ?? "none"}
     style={{ "--ship-accent": highContrast ? "#ffffff" : room.accent } as CSSProperties}>
@@ -455,9 +457,12 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
             disabled={suspended} tabIndex={inView(cradleMentorPosition, 80) ? 0 : -1} onClick={visitCradleMentor}>Parler au mentor</button>
         </div>}
         {companions && <CompanionQuartersScene save={companions.save} site="personal" shipId={companions.selectedShipId} roomId={frame.roomId} />}
-        {frame.roomId === "trophy-hall" && trophyDisplays.slice(0, 4).map((trophy, index) => <div className={styles.trophy} key={trophy.id} style={{ left: 260 + index * 185, top: 50 }}>
-          <img src={trophy.image} alt={trophy.label} draggable={false} /><span>{trophy.label}</span>
-        </div>)}
+        {frame.roomId === "trophy-hall" && trophyDisplays.slice(0, trophyHallSlots).map((trophy, index) => {
+          const left = trophyHallSlots === 6 ? 220 + index * 150 : 260 + index * 185;
+          return <div className={styles.trophy} data-ship-trophy-display={trophy.id} key={trophy.id} style={{ left, top: 50 }}>
+            <img src={trophy.image} alt={trophy.label} draggable={false} /><span>{trophy.label}</span>
+          </div>;
+        })}
         {room.doors.map(door => {
           const point = pointOnScreen(door);
           const ready = nearby?.type === "door" && nearby.door.id === door.id;

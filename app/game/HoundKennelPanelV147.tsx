@@ -5,12 +5,12 @@
 import { useId, useState } from "react";
 import {
   HOUND_BOND_MAX_V147, HOUND_KENNEL_LOCATION_V147, HOUND_KENNEL_NAME_V147, HOUNDS_MAX_V147,
-  nextBondThresholdV147, houndAptitudeV147, houndOrdersV147, HOUND_APTITUDES_V147,
+  nextBondThresholdV147, houndAptitudeV147, houndOrdersV147, HOUND_APTITUDES_V147, isResidentHoundIdV147,
   type HoundV147, type HuntingHoundsV147,
 } from "./systems/huntingHoundsV147";
 import {
-  BRECHE_HOUND_ID_V147, HOUND_KENNEL_ADOPTION_PRICE_V147, HOUND_NAME_MAX_V147, kennelCandidatesV147,
-  type HoundKennelActionV147,
+  HOUND_KENNEL_ADOPTION_PRICE_V147, HOUND_NAME_MAX_V147, kennelCandidatesV147, residentHoundAdmittedV147,
+  type HoundKennelActionV147, type KennelAdmissionsV147,
 } from "./systems/houndKennelV147";
 import styles from "./HoundKennelPanelV147.module.css";
 
@@ -20,6 +20,7 @@ interface Props {
   hounds?: HuntingHoundsV147 | null;
   clanMarks: number;
   brecheAdmitted?: boolean;
+  residentAdmissions?: KennelAdmissionsV147;
   disabled?: boolean;
   /** Returns true only once the save confirmed the write. */
   onAction(action: HoundKennelActionV147): boolean;
@@ -32,21 +33,22 @@ const CONDITION_LABEL: Record<HoundV147["condition"], string> = {
 };
 
 /** V147: playable Chenil des Pisteurs (recruit, choose for the next hunt, heal). */
-export default function HoundKennelPanelV147({ hounds, clanMarks, brecheAdmitted = false, disabled = false, onAction }: Props) {
+export default function HoundKennelPanelV147({ hounds, clanMarks, brecheAdmitted = false, residentAdmissions,
+  disabled = false, onAction }: Props) {
   const titleId = useId(), nameId = useId();
-  const candidates = kennelCandidatesV147(hounds, brecheAdmitted);
+  const admissions = residentAdmissions ?? brecheAdmitted;
+  const candidates = kennelCandidatesV147(hounds, admissions);
   const roster = hounds?.hounds ?? [];
   const living = roster.filter(hound => hound.condition !== "dead");
   const fallen = roster.filter(hound => hound.condition === "dead");
-  const available = candidates.filter(candidate => candidate.status === "available" &&
-    (candidate.id !== BRECHE_HOUND_ID_V147 || brecheAdmitted));
+  const available = candidates.filter(candidate => candidate.status === "available");
   const [selectedId, setSelectedId] = useState<string | null>(() => available[0]?.id ?? null);
   const [name, setName] = useState("");
   const selected = available.find(candidate => candidate.id === selectedId);
   const full = roster.length >= HOUNDS_MAX_V147;
-  const isBreche = selected?.id === BRECHE_HOUND_ID_V147;
+  const isNamedResident = isResidentHoundIdV147(selected?.id);
   const selectedAptitude = houndAptitudeV147(selected?.id);
-  const canAfford = isBreche || clanMarks >= HOUND_KENNEL_ADOPTION_PRICE_V147;
+  const canAfford = isNamedResident || clanMarks >= HOUND_KENNEL_ADOPTION_PRICE_V147;
   const activeId = hounds?.activeHoundId ?? null;
 
   return <section className={styles.kennel} aria-labelledby={titleId} data-hound-kennel-v147={HOUND_KENNEL_LOCATION_V147}>
@@ -65,11 +67,11 @@ export default function HoundKennelPanelV147({ hounds, clanMarks, brecheAdmitted
           const aptitude = houndAptitudeV147(hound.catalogueId);
           const orders = houndOrdersV147(aptitude).filter(order => order.defined && hound.bond >= order.bond).map(order => order.label).join(", ");
           const chosen = hound.id === activeId;
-          const blocked = hound.catalogueId === BRECHE_HOUND_ID_V147 && !brecheAdmitted;
+          const blocked = isResidentHoundIdV147(hound.catalogueId) && !residentHoundAdmittedV147(admissions, hound.catalogueId);
           return <li key={hound.id} data-hound-id={hound.id} data-condition={hound.condition} data-chosen={chosen}>
             <div className={styles.row}><strong>{hound.name}</strong><span>{CONDITION_LABEL[hound.condition]}</span></div>
             {aptitude && <p className={styles.bond}>{HOUND_APTITUDES_V147[aptitude].label}</p>}
-            {blocked && <p className={styles.notice}>Brèche attend son habitat sur le vaisseau engagé.</p>}
+            {blocked && <p className={styles.notice}>{hound.name} attend un habitat sur le vaisseau engagé.</p>}
             <p className={styles.bond}>Lien {hound.bond} / {HOUND_BOND_MAX_V147}{next !== null ? ` · prochain seuil ${next}` : ""} · Ordres : {orders}</p>
             <div className={styles.actions}>
               {hound.condition === "ready" && (chosen
@@ -125,19 +127,19 @@ export default function HoundKennelPanelV147({ hounds, clanMarks, brecheAdmitted
             if (disabled || full || !canAfford) return;
             if (onAction({ type: "recruit", catalogueId: selected.id, name: name.trim() })) { setSelectedId(null); setName(""); }
           }}>
-            {!isBreche && <>
+            {!isNamedResident && <>
               <label htmlFor={nameId}>Nom du chien (facultatif)</label>
               <input id={nameId} type="text" value={name} maxLength={HOUND_NAME_MAX_V147} disabled={disabled}
                 placeholder={selected.name} autoComplete="off" onChange={event => setName(event.target.value)} />
             </>}
             <button type="submit" disabled={disabled || full || !canAfford} data-hound-kennel-action="recruit">
-              {isBreche ? "Inscrire Brèche au registre de chasse"
+              {isNamedResident ? `Inscrire ${selected.name} au registre de chasse`
                 : `Adopter ${name.trim() || selected.name} · ${HOUND_KENNEL_ADOPTION_PRICE_V147} Marques`}
             </button>
           </form>
         </> : <p className={styles.notice}>Sélectionne un chien pour ouvrir sa fiche.</p>}
         {full && <p role="status">Le chenil ne te confie pas plus de {HOUNDS_MAX_V147} chiens.</p>}
-        {!canAfford && <p role="status">Il te manque {HOUND_KENNEL_ADOPTION_PRICE_V147 - clanMarks} Marques de clan.</p>}
+        {selected && !canAfford && <p role="status">Il te manque {HOUND_KENNEL_ADOPTION_PRICE_V147 - clanMarks} Marques de clan.</p>}
       </div>}
   </section>;
 }
