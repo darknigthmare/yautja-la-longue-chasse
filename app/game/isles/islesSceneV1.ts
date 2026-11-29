@@ -6,12 +6,13 @@ import {
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, OrthographicCamera, PCFSoftShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
-  BackSide, DoubleSide,
+  BackSide, DoubleSide, Fog, PointLight,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
 import {BODY_ABOVE_CHEST_V1, BODY_BELOW_CHEST_V1, type IslesCameraTuningV1} from "./islesCameraV1";
 import {heightAtV1, isShrubKindV1, isTreeKindV1, kindAtV1, type IslesMapV1, type IslesTileKindV1} from "./islesMapV1";
+import undergroundLook from "../data/islesUndergroundLookV1.json";
 
 export const ISLES_ZONE_TILES_V1 = 32;
 
@@ -50,6 +51,72 @@ export interface IslesViewStateV1 {
   /** Night lowers the light (the reverse hunt draws day or night at the start). */
   night?: boolean;
   seconds: number;
+  /** Below or inside (islesUndergroundV1): the kind of the place and the floor under the hunter in metres. Dark sky and fog,
+   * low light, a lamp over the hunter, and every wall above the floor + capAboveFloor (islesUndergroundLookV1.json) cut at
+   * that plane with a dark top, like a cut model. Absent or null on the surface. */
+  underground?: {kind: "cave" | "lava" | "metro" | "interior"; floor: number} | null;
+}
+
+/** Light, fog and cut of one kind of place below or inside (app/game/data/islesUndergroundLookV1.json). */
+export interface IslesUndergroundKindLookV1 {
+  sky: string; fog: string;
+  /** Fog start and end beyond the camera target, in zoom half-heights. */
+  fogNear: number; fogFar: number;
+  hemiSky: string; hemiGround: string; hemi: number; ambient: string; ambientIntensity: number;
+  lamp: string; lampIntensity: number; lampDistance: number; lampDecay: number;
+  /** Colour of the cut tops of the walls. */
+  cap: string;
+  /** 0..1: how much the lava tiles light themselves. */
+  lavaEmissive: number;
+  /** Glow of the lava nearby (0: none). */
+  glow: string; glowIntensity: number;
+}
+
+/** Settings of the look below and inside. */
+export interface IslesUndergroundLookV1 {
+  /** The cut plane, in metres above the floor under the hunter. */
+  capAboveFloor: number;
+  /** Feet higher than the floor by more than this (a climb) raise the plane with them. */
+  feetSlack: number;
+  /** Easing of the plane, per second (stairs and climbs do not make it jump). */
+  capEaseRate: number;
+  /** Height of the lamp over the feet. */
+  lampLift: number;
+  lavaGlowRadiusTiles: number; lavaGlowFullTiles: number; lavaGlowLift: number;
+  kinds: Record<"cave" | "lava" | "metro" | "interior", IslesUndergroundKindLookV1>;
+}
+
+export const ISLES_UNDERGROUND_LOOK_V1 = undergroundLook as IslesUndergroundLookV1;
+
+/** Look of a kind of place (an unknown kind looks like a cave). */
+export function islesUndergroundLookV1(kind: string, look: IslesUndergroundLookV1 = ISLES_UNDERGROUND_LOOK_V1): IslesUndergroundKindLookV1 {
+  return look.kinds[kind as keyof IslesUndergroundLookV1["kinds"]] ?? look.kinds.cave;
+}
+
+/** Height of the cut plane for a floor and the feet: the floor, or the feet once well above it (a climb), plus capAboveFloor. */
+export function islesUndergroundCapV1(floor: number, feetY: number, look: Pick<IslesUndergroundLookV1, "capAboveFloor" | "feetSlack"> = ISLES_UNDERGROUND_LOOK_V1): number {
+  return Math.max(floor, feetY - look.feetSlack) + look.capAboveFloor;
+}
+
+/** Exponential easing of `current` towards `target` over `dt` seconds. */
+export function islesEaseTowardsV1(current: number, target: number, rate: number, dt: number): number {
+  return current + (target - current) * (1 - Math.exp(-Math.max(0, rate) * Math.max(0, dt)));
+}
+
+/** Where the lava within `radius` tiles of (cx, cz) glows from: centre of its tiles weighted towards the near ones
+ * (in tiles, plus half a tile), their mean height, and how many there are; null without lava. */
+export function islesLavaGlowV1(sample: (tx: number, tz: number) => {kind: string; height: number}, cx: number, cz: number, radius: number):
+  {x: number; z: number; y: number; count: number} | null {
+  let weight = 0, x = 0, z = 0, y = 0, count = 0;
+  for (let tz = cz - radius; tz <= cz + radius; tz++) for (let tx = cx - radius; tx <= cx + radius; tx++) {
+    const d = Math.hypot(tx - cx, tz - cz);
+    if (d > radius) continue;
+    const tile = sample(tx, tz);
+    if (tile.kind !== "lava") continue;
+    const w = 1 - d / (radius + 1);
+    weight += w; x += (tx + 0.5) * w; z += (tz + 0.5) * w; y += tile.height * w; count++;
+  }
+  return count ? {x: x / weight, z: z / weight, y: y / weight, count} : null;
 }
 
 export interface IslesSceneV1 {
@@ -115,13 +182,18 @@ function createCutawayUniforms(): Uniforms {
     uIslesPitch: {value: [Math.sin(0.61), Math.cos(0.61)]},
     uIslesThermal: {value: 0},
     uIslesCanopy: {value: [0, 0]},
+    // Below or inside: on (x), cut plane (y), self-light of the lava (z), surface hidden north of this z in metres (w, 0: none);
+    // colour of the cut tops.
+    uIslesUnder: {value: [0, 0, 0, 0]},
+    uIslesUnderCap: {value: new Color("#000000")},
   };
 }
 
 const CUT_DECLARATIONS = `
 uniform vec3 uIslesFeet; uniform vec3 uIslesToCam; uniform vec3 uIslesRight; uniform vec3 uIslesUp;
 uniform vec4 uIslesCut; uniform vec2 uIslesPitch; uniform float uIslesThermal; uniform vec2 uIslesCanopy;
-varying vec3 vIslesWorld;
+uniform vec4 uIslesUnder; uniform vec3 uIslesUnderCap;
+varying vec3 vIslesWorld; varying float vIslesCapTop;
 bool islesHidden() {
   if (uIslesCut.w < 0.5 || vIslesWorld.y <= uIslesFeet.y + uIslesCut.z) return false;
   vec3 v = vIslesWorld - (uIslesFeet + vec3(0.0, ${BODY_BELOW_CHEST_V1.toFixed(2)}, 0.0));
@@ -135,27 +207,44 @@ bool islesHidden() {
 }
 `;
 
-/** Adds the cut-away (dithered) to decor, and the thermal tint: cold decor, hot bodies. Bodies (hot) are never cut. */
-function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = false, cut = !hot, canopy = false): T {
+/** Adds the cut-away (dithered) to decor, and the thermal tint: cold decor, hot bodies. Bodies (hot) are never cut.
+ * Below or inside (uIslesUnder.x), cut decor is also flattened at the plane uIslesUnder.y, its tops there in the cap colour;
+ * the `terrain` material also reads the islesGlow attribute of the zone geometry (lava lights itself). */
+function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = false, cut = !hot, canopy = false, terrain = false): T {
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = "varying vec3 vIslesWorld;\n" + shader.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
+    shader.vertexShader = "varying vec3 vIslesWorld; varying float vIslesCapTop; uniform vec4 uIslesUnder;\n"
+      + (terrain ? "attribute float islesGlow; varying float vIslesGlow;\n" : "")
+      + shader.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
 #ifdef USE_INSTANCING
   vIslesWorld = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
 #else
   vIslesWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
-#endif`);
-    shader.fragmentShader = CUT_DECLARATIONS + shader.fragmentShader
+#endif
+  vIslesCapTop = 0.0;` + (cut ? `
+  if (uIslesUnder.x > 0.5 && vIslesWorld.y > uIslesUnder.y) {
+    mat3 islesBasis = mat3(modelMatrix);
+#ifdef USE_INSTANCING
+    islesBasis = islesBasis * mat3(instanceMatrix);
+#endif
+    vIslesCapTop = normalize(islesBasis * normal).y > 0.5 ? 1.0 : 0.0;
+    vIslesWorld.y = uIslesUnder.y;
+    mvPosition = viewMatrix * vec4(vIslesWorld, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+  }` : "") + (terrain ? "\n  vIslesGlow = islesGlow;" : ""));
+    shader.fragmentShader = CUT_DECLARATIONS + (terrain ? "varying float vIslesGlow;\n" : "") + shader.fragmentShader
       .replace("void main() {", cut ? `void main() {
+  if (uIslesUnder.x > 0.5 && vIslesWorld.z < uIslesUnder.w) discard;
   if (islesHidden()) { vec2 cell = mod(floor(gl_FragCoord.xy), 2.0); if (cell.x + cell.y > 0.5) discard; }` + (canopy ? `
   if (uIslesCanopy.x > 0.0 && vIslesWorld.y > uIslesFeet.y + uIslesCanopy.y && distance(vIslesWorld.xz, uIslesFeet.xz) < uIslesCanopy.x) {
     vec2 leaf = mod(floor(gl_FragCoord.xy), 3.0); if (leaf.x + leaf.y > 0.5) discard;
   }` : "") : "void main() {")
-      .replace("#include <tonemapping_fragment>", hot
+      .replace("#include <tonemapping_fragment>", (terrain ? "gl_FragColor.rgb = mix(gl_FragColor.rgb, diffuseColor.rgb, clamp(vIslesGlow * uIslesUnder.z, 0.0, 1.0));\n" : "")
+        + (cut ? "if (uIslesUnder.x > 0.5 && vIslesCapTop > 0.5) gl_FragColor.rgb = uIslesUnderCap;\n" : "") + (hot
         ? "gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0, 0.55 + 0.4 * gl_FragColor.g, 0.12), uIslesThermal);\n#include <tonemapping_fragment>"
-        : "gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.04, 0.09, 0.32) + gl_FragColor.rgb * vec3(0.05, 0.15, 0.35), uIslesThermal);\n#include <tonemapping_fragment>");
+        : "gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.04, 0.09, 0.32) + gl_FragColor.rgb * vec3(0.05, 0.15, 0.35), uIslesThermal);\n#include <tonemapping_fragment>"));
   };
-  material.customProgramCacheKey = () => (hot ? "isles-hot" : "isles-cold") + (cut ? "-cut" : "") + (canopy ? "-canopy" : "");
+  material.customProgramCacheKey = () => (hot ? "isles-hot" : "isles-cold") + (cut ? "-cut" : "") + (canopy ? "-canopy" : "") + (terrain ? "-terrain" : "");
   return material;
 }
 
@@ -174,10 +263,10 @@ function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKi
 /** Merged columns of one zone, with faces only where the neighbour is lower. */
 function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number): BufferGeometry | null {
   const t = map.tileMeters;
-  const positions: number[] = [], normals: number[] = [], colors: number[] = [];
+  const positions: number[] = [], normals: number[] = [], colors: number[] = [], glows: number[] = [];
   const color = new Color();
-  const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], shade: number) => {
-    for (const p of [a, b, c, a, c, d]) { positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]); colors.push(color.r * shade, color.g * shade, color.b * shade); }
+  const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], shade: number, glow = 0) => {
+    for (const p of [a, b, c, a, c, d]) { positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]); colors.push(color.r * shade, color.g * shade, color.b * shade); glows.push(glow); }
   };
   const groundOf = (tx: number, tz: number) => groundOfV1(map, tx, tz);
   const columnTop = (tx: number, tz: number) => groundOf(tx, tz).top;
@@ -187,7 +276,7 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number): BufferGeome
       color.set(KIND_COLORS[groundKind]);
       const jitter = 0.92 + hash(tx, tz) * 0.12;
       const x = tx * t, z = tz * t;
-      quad([x, top, z], [x, top, z + t], [x + t, top, z + t], [x + t, top, z], [0, 1, 0], jitter);
+      quad([x, top, z], [x, top, z + t], [x + t, top, z + t], [x + t, top, z], [0, 1, 0], jitter, groundKind === "lava" ? 1 : 0);
       if (top > 0.6) {
         // Ground inside a tall column, seen only through the cut-away.
         const inner = color.clone();
@@ -214,6 +303,8 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number): BufferGeome
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
   geometry.setAttribute("normal", new Float32BufferAttribute(normals, 3));
   geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
+  // Lava tops light themselves below and inside (uIslesUnder.z); unused on the surface.
+  geometry.setAttribute("islesGlow", new Float32BufferAttribute(glows, 1));
   geometry.computeBoundingSphere();
   return geometry;
 }
@@ -291,8 +382,10 @@ function buildPrey(uniforms: Uniforms): Group {
 /** One runtime model: GLB url, height in metres, yaw correction, optional run clip. */
 export interface IslesModelSpecV1 { url: string; height?: number; length?: number; yaw?: number; runUrl?: string }
 
-/** Options of the scene: zone streaming radius (in zones of 32 tiles) and runtime models. */
-export interface IslesSceneOptionsV1 { streamRadius?: number; models?: Record<string, IslesModelSpecV1> }
+/** Options of the scene: zone streaming radius (in zones of 32 tiles) and runtime models. `undergroundStartTz`: first tile row
+ * of the band of places below and inside (islesArchipelagoGenV1 `surfaceDepth`); with it, the surface north of the band is
+ * not drawn while `underground` is set (a place near the top of its slot would show the sea through the dark). */
+export interface IslesSceneOptionsV1 { streamRadius?: number; models?: Record<string, IslesModelSpecV1>; undergroundStartTz?: number }
 
 /** Creates the scene for a map on a canvas. */
 export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, camera: IslesCameraTuningV1, options: IslesSceneOptionsV1 = {}): IslesSceneV1 {
@@ -308,7 +401,14 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, {left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 160});
-  scene.add(hemi, sun, sun.target, new AmbientLight("#ffffff", 0.15));
+  const ambient = new AmbientLight("#ffffff", 0.15);
+  scene.add(hemi, sun, sun.target, ambient);
+  // Below and inside: a lamp over the hunter, the glow of the lava nearby and the fog. They join the scene at the first
+  // descent only (one shader rebuild then); on the surface afterwards they stay, at zero intensity and with a fog that never starts.
+  const lamp = new PointLight("#ffe0b0", 0, 24, 1.4), lavaGlow = new PointLight("#ff6a1e", 0, 30, 1.2);
+  const fog = new Fog("#000000", 1e6, 2e6);
+  let undergroundReady = false, capPlane = 0, wasUnderground = false, glowKey = "";
+  let glowAt: ReturnType<typeof islesLavaGlowV1> = null;
 
   const t = map.tileMeters, width = map.width * t, depth = map.depth * t;
   const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}));
@@ -316,7 +416,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   scene.add(sea);
 
   // Terrain and props are streamed by 32 × 32 zones around the camera target (ISLES_MONDE_LEVEL_DESIGN §11).
-  const terrain = withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms);
+  const terrain = withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms, false, true, false, true);
   const trunkGeometry = new CylinderGeometry(0.22, 0.32, 1, 6), crownGeometry = new DodecahedronGeometry(1, 0);
   const bushGeometry = new DodecahedronGeometry(0.55, 0), crateGeometry = new BoxGeometry(1.6, 1, 1.6);
   const trunkMaterial = lambert("#5b4630", uniforms), leafMaterial = lambert("#ffffff", uniforms), crateMaterial = lambert("#8a6a3a", uniforms);
@@ -513,6 +613,54 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     return {object: group, kind: entity.kind};
   };
 
+  /** Light, fog and cut plane below or inside (state.underground), or back to the surface. Runs after the surface lighting. */
+  function applyUnderground(state: IslesViewStateV1) {
+    const under = state.underground ?? null, settings = ISLES_UNDERGROUND_LOOK_V1;
+    const look = under ? islesUndergroundLookV1(under.kind) : null;
+    if (look && !undergroundReady) { scene.add(lamp, lavaGlow); scene.fog = fog; undergroundReady = true; }
+    // No sun below: its shadow map is no longer redrawn once it exists (the samplers need one; the 40 m rock would cast it whole),
+    // and the sea is hidden.
+    renderer.shadowMap.autoUpdate = !look || !sun.shadow.map;
+    sea.visible = !look;
+    hemi.color.set(look ? look.hemiSky : "#dfeee6");
+    hemi.groundColor.set(look ? look.hemiGround : "#3b4a32");
+    ambient.color.set(look ? look.ambient : "#ffffff");
+    ambient.intensity = look ? look.ambientIntensity : 0.15;
+    if (!under || !look) {
+      lamp.intensity = 0; lavaGlow.intensity = 0; fog.near = 1e6; fog.far = 2e6;
+      uniforms.uIslesUnder.value = [0, 0, 0, 0];
+      wasUnderground = false; glowKey = ""; glowAt = null;
+      return;
+    }
+    hemi.intensity = look.hemi; sun.intensity = 0;
+    renderer.setClearColor(look.sky);
+    fog.color.set(look.fog);
+    fog.near = camera.distance + look.fogNear * state.zoomHalfHeight;
+    fog.far = camera.distance + look.fogFar * state.zoomHalfHeight;
+    lamp.color.set(look.lamp); lamp.intensity = look.lampIntensity; lamp.distance = look.lampDistance; lamp.decay = look.lampDecay;
+    lamp.position.set(state.feet.x, state.feet.y + settings.lampLift, state.feet.z);
+    const target = islesUndergroundCapV1(under.floor, state.feet.y, settings);
+    capPlane = wasUnderground ? islesEaseTowardsV1(capPlane, target, settings.capEaseRate, Math.min(0.1, state.seconds - lastSeconds)) : target;
+    wasUnderground = true;
+    uniforms.uIslesUnder.value = [1, capPlane, look.lavaEmissive, (options.undergroundStartTz ?? 0) * t];
+    (uniforms.uIslesUnderCap.value as Color).set(look.cap);
+    // The glow of the lava nearby: searched again only when the hunter changes tile.
+    if (look.glowIntensity > 0) {
+      const cx = Math.floor(state.feet.x / t), cz = Math.floor(state.feet.z / t), key = under.kind + ":" + cx + ":" + cz;
+      if (key !== glowKey) {
+        glowKey = key;
+        glowAt = islesLavaGlowV1((tx, tz) => {
+          if (map.sample && tx >= 0 && tz >= 0 && tx < map.width && tz < map.depth) return map.sample(tx, tz);
+          return {kind: kindAtV1(map, tx, tz), height: heightAtV1(map, tx, tz)};
+        }, cx, cz, settings.lavaGlowRadiusTiles);
+      }
+      lavaGlow.color.set(look.glow);
+      lavaGlow.intensity = glowAt ? look.glowIntensity * Math.min(1, glowAt.count / settings.lavaGlowFullTiles) : 0;
+      lavaGlow.distance = settings.lavaGlowRadiusTiles * t * 2.5;
+      if (glowAt) lavaGlow.position.set(glowAt.x * t, glowAt.y + settings.lavaGlowLift, glowAt.z * t);
+    } else { lavaGlow.intensity = 0; glowKey = ""; glowAt = null; }
+  }
+
   let cssWidth = 1, cssHeight = 1, cutEnabled = true;
   const toCam = new Vector3(), right = new Vector3(), screenUp = new Vector3();
 
@@ -542,6 +690,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     sun.intensity = state.night ? 0.35 : 1.8;
     sun.color.set(state.night ? "#9fb6ff" : "#fff1d6");
     renderer.setClearColor(state.night ? "#070d14" : "#1d3a40");
+    applyUnderground(state);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
     sea.position.x = state.target.x; sea.position.z = state.target.z;

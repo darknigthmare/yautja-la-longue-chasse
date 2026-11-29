@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "transport": "Supabase Realtime (bridged by Node)",
+  "steps": [
+    {
+      "step": "Alpha crée une salle : code 2X8MU7, monde de la graine du code",
+      "code": "2X8MU7"
+    },
+    {
+      "step": "Bravo tape le code (minuscules et espaces) et entre : deux chasseurs, Alpha est le doyen",
+      "names": [
+        "Alpha",
+        "Bravo"
+      ]
+    },
+    {
+      "step": "chacun voit l’autre à côté de lui (positions reçues 10 fois par seconde)",
+      "remote": {
+        "x": 32057,
+        "z": 43223
+      }
+    },
+    {
+      "step": "l’horloge du doyen aligne celle de Bravo",
+      "alphaHour": 6.217222222222226,
+      "bravoHour": 6.254166666666673
+    },
+    {
+      "step": "un événement forcé par Alpha commence chez Bravo"
+    },
+    {
+      "step": "phrase rapide : touche 2 chez Alpha, « Proie en vue » chez Bravo",
+      "chat": "Alpha : Proie en vue"
+    },
+    {
+      "step": "mission de la salle : le doyen lance I-MP-02, Bravo la suit",
+      "mission": {
+        "id": "I-MP-02",
+        "step": 0,
+        "seconds": 0,
+        "anchor": null,
+        "lost": [],
+        "spared": false
+      },
+      "room": {
+        "mission": "I-MP-02",
+        "step": 0,
+        "status": "started"
+      }
+    },
+    {
+      "step": "carte : Alpha marqué chez Bravo"
+    },
+    {
+      "step": "Alpha quitte la partie : Bravo devient le doyen, Alpha disparaît de sa vue"
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-alpha-voit-bravo.png",
+      "sha256": "a03399d4bf5a8690d3d5f84cff24a524148bbb1eb54b9bd6ffb5e8c38d542e05"
+    },
+    {
+      "file": "02-bravo-voit-alpha.png",
+      "sha256": "8800dbb62567a73e7be5a0ab3f5040ac434b54e8a7ca085702d2317b53db7c87"
+    },
+    {
+      "file": "03b-bravo-suit-la-mission.png",
+      "sha256": "be6b42fcb3ecbb32b0793a5467d8de4f90c98aab5910252449208d488bd436eb"
+    },
+    {
+      "file": "03c-carte-compagnon.png",
+      "sha256": "dd96a1e74ffa4c015c85853ff8253f52d5b21a6e69b5912a2dd887d56dde245f"
+    },
+    {
+      "file": "03-bravo-seul-doyen.png",
+      "sha256": "7efee340924f28cc2dad5c4d286e83d983f732bed617fa156861b11dc0fe0f16"
+    }
+  ],
+  "errors": []
+}

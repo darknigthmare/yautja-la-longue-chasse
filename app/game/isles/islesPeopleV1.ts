@@ -169,7 +169,7 @@ export interface IslesPeopleWorldV1 {
   /** Anchor of every zone, in metres. `island` is the name of the land it stands on, as `placeAt` gives it. */
   sites: {id: string; x: number; z: number; island: string; stamp: string}[];
   /** `zone` is "<id> <name>" of the nearest zone on the same land. */
-  placeAt(x: number, z: number): {islandId: string; island: string; zone: string | null} | null;
+  placeAt(x: number, z: number): {islandId: string; island: string; zone: string | null; underground?: string} | null;
 }
 
 /** Game time: `hour` in 0..24; `day` lets the twenty minutes of a kill span midnight and long skips. */
@@ -372,7 +372,9 @@ export function islesPeopleCellV1(rules: IslesPeopleRulesV1, world: IslesPeopleW
   const zoneId = place.zone === null ? null : place.zone.split(" ")[0], site = zoneId === null ? undefined : world.sites.find(item => item.id === zoneId);
   const table: IslesPeopleCountsV1 = {};
   let chance = 0, zone: string | null = null, stamp: string | null = null;
-  if (site && Math.hypot(site.x - centerX, site.z - centerZ) <= (t.smallStamps.includes(site.stamp) ? t.smallZoneMeters : t.zoneMeters)) {
+  // Below or inside (islesUndergroundV1), the whole place belongs to its zone.
+  const inside = !!place.underground;
+  if (site && (inside || Math.hypot(site.x - centerX, site.z - centerZ) <= (t.smallStamps.includes(site.stamp) ? t.smallZoneMeters : t.zoneMeters))) {
     const base = rules.stamps[site.stamp];
     // A zone marked `replace` ignores the table of its stamp: an evacuated town has no townspeople.
     const own = island.zones[site.id] as (typeof island.zones)[string] & {replace?: boolean; perCell?: number} | undefined;
@@ -933,6 +935,30 @@ export function islesDriverReactionsV1(state: IslesPeopleStateV1): Record<string
     else if (p.state === "combat" || p.state === "search" || p.state === "alert") out[p.aboard] = "stop";
   }
   return out;
+}
+
+/** A person killed by another hunter of the room (islesRealtimeV1): dead here too, without honour, fault nor alarm, and
+ * remembered so that it does not come back before its time. Unknown here (out of reach): only remembered. Pure. */
+export function islesPeopleRemoteDeathV1(state: IslesPeopleStateV1, id: string): IslesPeopleStateV1 {
+  if (state.people.some(p => p.id === id && p.dead)) return state;
+  const deaths = state.deaths + 1;
+  return {...state, deaths, killed: {...state.killed, [id]: state.minutes},
+    people: state.people.map(p => p.id === id ? {...p, dead: true, state: "dead", health: 0, serial: deaths, seeing: false} : p)};
+}
+
+/** Puts a named person (the target of a mission) on the nearest ground one can stand on around a point, once: nothing is
+ * done when a person of that id is already there, alive or dead. It belongs to no cell and no half of the day, so it stays
+ * until the hunter goes far away (and comes back with him), like the people of the cells. Pure. */
+export function islesPeopleSpawnNamedV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, world: IslesPeopleWorldV1,
+  named: {id: string; type: string; x: number; z: number}): IslesPeopleStateV1 {
+  if (!rules.types[named.type] || state.people.some(p => p.id === named.id)) return state;
+  const map = world.map, tile = map.tileMeters, cx = Math.floor(named.x / tile), cz = Math.floor(named.z / tile);
+  for (let ring = 0; ring <= 40; ring++) for (let dz = -ring; dz <= ring; dz++) for (let dx = -ring; dx <= ring; dx++) {
+    if (Math.max(Math.abs(dx), Math.abs(dz)) !== ring || !stands(map, cx + dx, cz + dz)) continue;
+    const at = {x: (cx + dx + 0.5) * tile, y: heightAtV1(map, cx + dx, cz + dz), z: (cz + dz + 0.5) * tile};
+    return {...state, people: [...state.people, makePerson(rules, named.id, "named", named.type, at, 0, 1)]};
+  }
+  return state;
 }
 
 /** The population of some zones changed (an event starts or ends): their calm people leave and the cells are peopled again

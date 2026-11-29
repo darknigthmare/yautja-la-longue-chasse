@@ -342,3 +342,82 @@ La radio publique de l'archipel commente le monde ouvert et réagit au joueur (I
 | Image diffusée | « Une vidéo montrant une "ombre" sur les toits de Calder fait le tour des réseaux. » |
 | Cordon saboté | « Les autorités annoncent la levée de certains contrôles maritimes. » |
 | Fin de l'arc Hale (ARGOS) | « Le milliardaire Augustin Hale, qu'on croyait mort, a été arrêté sur Frost Isle. Les enquêteurs parlent d'une "collection" macabre. » |
+
+---
+
+## 8. Application dans l'archipel entier (29 novembre 2026)
+
+**Décision du 29 novembre** (« Missions et contrats ») : les missions de l'arc Hale se jouent dans l'archipel à l'échelle réelle (mode « monde »). I-MP-01 reste jouée dans Verdant en chasse libre, où elle est déjà en place. Les missions 02 à 06 suivent ci-dessous. Les missions 07 et 08 reposent sur deux combats de boss (Rhea Kost, Hale en armure) : elles viendront avec eux.
+
+Les données sont dans `app/game/data/islesMissionsV1.json` et le moteur dans `app/game/isles/islesMissionsV1.ts`. Ce module est pur et déterministe : les étapes avancent avec la position du chasseur, la touche G et les morts.
+
+**Ouverture et récompense.** Une mission s'ouvre quand sa condition est remplie : un rang de réputation, ou la mission précédente terminée. Elle démarre d'elle-même quand le chasseur arrive sur son île, et une seule mission est active à la fois. Comme la réputation suit l'honneur par paliers, la récompense « réputation + 1 » est versée en honneur : de quoi monter d'un rang au palier où la mission s'ouvre. La mission ajoute aussi son entrée au codex, et elle est gardée dans le profil (`missions`).
+
+**Étapes.** Il y en a six sortes :
+- **Rejoindre** une zone, éventuellement à une altitude minimale (le haut d'une tour).
+- **Lire une trace** : s'en approcher et appuyer sur G.
+- **Tenir** : rester sur place en gardant G enfoncé, pour saboter.
+- **Écouter** : rester à portée d'une radio quelques secondes.
+- **Cible** : la tuer, ou l'épargner en appuyant sur G à son contact tant qu'elle ne se bat pas.
+- **Partir** : s'éloigner d'une zone.
+
+Pendant la mission, les zones touchées reçoivent leurs gardes et leur cible. Le mécanisme est le même que pour les événements (section 11 de la fiche du monde vivant).
+
+**Objectifs d'honneur.** Ils sont optionnels et donnent un supplément d'honneur s'ils sont tenus :
+- aucun civil blessé ;
+- alerte au plus à 1 ;
+- personne ne signale le chasseur.
+
+| Mission | Île, zone | Ouverture | Étapes | Objectifs | Récompense |
+| --- | --- | --- | --- | --- | --- |
+| I-MP-02 Les enclos | Tallgrass, 14.2 Le lodge Halcyon | réputation 2 | rejoindre le lodge, gardé par des chasseurs engagés ; lire les archives (« images de 1997, un Yautja sur Tallgrass ») ; partir à 300 m | personne ne signale le chasseur | 700 d'honneur ; codex « Les archives de Hale » |
+| I-MP-03 Le guide | Hollowpine, 2.2 Montagne et lac | réputation 4 | lire la branche cassée, puis le crâne de loup sur un piquet ; trouver Garrett Vance et le tuer (trophée) ou l'épargner (il parle de Hale) | aucun civil blessé | 1 200 d'honneur ; codex « Garrett Vance » |
+| I-MP-04 L'argent | Calder, 4.1 Downtown | I-MP-03 terminée ; de nuit | atteindre un toit à 250 m au moins (la tour Hale) ; lire les comptes (« Le Comptable », Dustwater) | aucun civil blessé ; alerte au plus à 1 | 1 500 d'honneur ; codex « Les comptes de Hale » |
+| I-MP-05 Le marché | Redmesa, 1S.3 Dustwater | réputation 6 ; de nuit | tuer Silas Moreau parmi ses gardes ; lire le reçu dans son bureau (l'arme vient d'un pillard de Grayhaven) | aucun civil blessé | 2 500 d'honneur ; codex « L'étui vide » |
+| I-MP-06 Le cordon | Ember, 3.4 L'observatoire du volcan | I-MP-05 terminée | rejoindre l'observatoire ; saboter le radar (G tenu 4 s) ; écouter la radio d'ARGOS 6 s | aucun scientifique blessé (aucun civil blessé) | 3 000 d'honneur ; codex « Le cordon » |
+
+**Personnages.** Ils sont décrits dans les types de personnes des données du monde vivant :
+
+| Personnage | Clé | Armé | Vie | Honneur |
+| --- | --- | --- | --- | --- |
+| Garrett Vance, guide | `guide-vance` | oui | 160 | 40 |
+| Silas Moreau, trafiquant | `moreau` | oui | 130 | 35 |
+
+Ils apparaissent seulement pendant leur mission.
+
+**Écarts avec les fiches.** Ils sont assumés pour cette première version :
+- Pas de scènes filmées (I-SC-03) : le texte de la trace en tient lieu.
+- Pas de combat dans le téléphérique pour Vance : on le trouve sur le terrain de 2.2.
+- Pas de Hale's Pride.
+- Le choix du shérif Ortiz (I-AN-14) reste à faire.
+- I-MP-06 se joue à l'observatoire de 3.4 : depuis le 28 novembre, c'est là qu'est le radar.
+
+### Les deux boss de la fin de l'arc (29 novembre 2026)
+
+Le code est dans `app/game/isles/islesBossV1.ts`, les valeurs dans `app/game/data/islesBossesV1.json`. Ce sont des valeurs de départ, qui n'ont pas encore été jouées.
+
+**I-MP-07 La salle.** Halcyon Cay, à partir du rang 8. Le vaisseau ne peut pas descendre : on arrive par la mer. On traverse les jardins, gardés par la garde de Kost et ses chiens. On entre au manoir et on descend au sous-sol. Dans la salle des trophées, une vitrine vide attend : « YAUTJA ». Hale parle au haut-parleur, puis il s'enfuit vers Frost Isle. Rhea Kost se bat en trois temps :
+- D'abord, son viseur thermique voit le camouflage, mais de près seulement.
+- Ensuite, les portes se ferment et le gaz monte : il faut grimper sur un socle. Le gaz cesse au bout de 30 secondes au plus.
+- Enfin, elle se bat au couteau.
+
+Morte, elle donne son trophée et de l'honneur.
+
+**I-MP-08 La chasse de Hale.** Frost Isle, après I-MP-07. La station polaire est vide. Dehors, au glacier, la chaleur du chasseur baisse, et plus vite dans le blizzard. Elle remonte près d'une source de chaleur. Vide, elle blesse. Hale se bat en trois temps :
+- D'abord, son masque volé voit le camouflage. Il faut viser et détruire l'arme de son épaule : le plasma la vise tant qu'elle tient.
+- Ensuite, il prend des armes d'Ooman.
+- Enfin, l'armure tombe : il n'attaque plus.
+
+On choisit alors :
+- **L'achever** (<kbd>E</kbd>) : faute grave, réputation −3, statut Bad Blood.
+- **Partir** : s'éloigner le laisse au froid. C'est neutre.
+- **Appeler ARGOS** (<kbd>G</kbd>) : il est arrêté, le cordon tombe et Ironhook s'ouvre plus tôt.
+
+Quel que soit le choix, l'arme yautja revient à l'autel et le masque de Hale devient un trophée.
+
+**Points à trancher.**
+- La récompense de I-MP-08 est versée quel que soit le choix, même « l'achever ».
+- Le profil n'a pas encore de champ pour le statut Bad Blood ; l'ajouter touche au contrat de sauvegarde.
+- I-MP-07 s'ouvre au rang 8, selon la fiche, sans exiger I-MP-06.
+- La source de chaleur « moteur de l'hélicoptère de Hale » est inventée.
+- Kost et Hale sont dessinés comme des personnes de couleur vive en attendant leurs modèles.

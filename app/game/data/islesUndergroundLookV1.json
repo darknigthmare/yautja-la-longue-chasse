@@ -1,0 +1,24 @@
+{
+  "note": "rendu sous terre et en intérieur (islesSceneV1.ts, champ `underground` de la vue) : les murs plus hauts que le sol du chasseur + capAboveFloor sont coupés à ce plan, dessus de couleur `cap` ; le plan suit max(sol, pieds - feetSlack) en s'adoucissant (capEaseRate par seconde). Brouillard en multiples de la demi-hauteur du zoom au-delà de la cible. Lampe ponctuelle au-dessus du chasseur ; pour la lave, lueur placée au centre des tuiles `lava` à moins de lavaGlowRadiusTiles, pleine à partir de lavaGlowFullTiles tuiles. Couleurs provisoires, à valider par la direction artistique.",
+  "capAboveFloor": 4,
+  "feetSlack": 1.5,
+  "capEaseRate": 6,
+  "lampLift": 2.6,
+  "lavaGlowRadiusTiles": 12,
+  "lavaGlowFullTiles": 40,
+  "lavaGlowLift": 2,
+  "kinds": {
+    "cave": {"sky": "#04070c", "fog": "#060a11", "fogNear": 0.4, "fogFar": 2.6, "hemiSky": "#5a6f96", "hemiGround": "#0c0e12", "hemi": 0.5,
+      "ambient": "#3a4a6a", "ambientIntensity": 0.18, "lamp": "#ffe0b0", "lampIntensity": 45, "lampDistance": 24, "lampDecay": 1.4, "cap": "#10141b",
+      "lavaEmissive": 0.9, "glow": "#ff6a1e", "glowIntensity": 0},
+    "lava": {"sky": "#0b0302", "fog": "#160604", "fogNear": 0.4, "fogFar": 2.6, "hemiSky": "#8a4a32", "hemiGround": "#140605", "hemi": 0.35,
+      "ambient": "#5a2a1a", "ambientIntensity": 0.12, "lamp": "#ffd8a8", "lampIntensity": 40, "lampDistance": 22, "lampDecay": 1.4, "cap": "#1a0c08",
+      "lavaEmissive": 0.95, "glow": "#ff6a1e", "glowIntensity": 140},
+    "metro": {"sky": "#101317", "fog": "#161a1f", "fogNear": 0.6, "fogFar": 3, "hemiSky": "#b8c4d0", "hemiGround": "#1a1d21", "hemi": 0.5,
+      "ambient": "#8a96a6", "ambientIntensity": 0.16, "lamp": "#e8f0ff", "lampIntensity": 40, "lampDistance": 24, "lampDecay": 1.4, "cap": "#1b1f24",
+      "lavaEmissive": 0.9, "glow": "#ff6a1e", "glowIntensity": 0},
+    "interior": {"sky": "#140d08", "fog": "#1e140d", "fogNear": 0.6, "fogFar": 3, "hemiSky": "#d8b48a", "hemiGround": "#24180f", "hemi": 0.55,
+      "ambient": "#a8825a", "ambientIntensity": 0.16, "lamp": "#ffd9a0", "lampIntensity": 38, "lampDistance": 22, "lampDecay": 1.4, "cap": "#22170f",
+      "lavaEmissive": 0.9, "glow": "#ff6a1e", "glowIntensity": 0}
+  }
+}
