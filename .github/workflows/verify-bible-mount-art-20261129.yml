@@ -1,0 +1,31 @@
+name: Inspect source mounts for appearance
+on:
+  push:
+    branches: [codex/verify-bible-mount-art-20261129]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7db7bfcc97c89c5b76e91889b31a370da583459d
+      - run: |
+          python3 -c 'import PIL' || (python3 -m venv /tmp/mount-art && /tmp/mount-art/bin/pip install Pillow)
+          python_eques=python3
+          if [ -x /tmp/mount-art/bin/python ]; then python_eques=/tmp/mount-art/bin/python; fi
+          "$python_eques" - <<'PY'
+          import io, base64
+          from pathlib import Path
+          from PIL import Image
+          for path in sorted(Path("public/game/mobility/mounts").glob("*.png")):
+              raw=Image.open(path)
+              img=raw.convert("RGBA")
+              alpha=img.getchannel("A")
+              print("MOUNT_ALPHA", path.name, raw.mode, img.size, alpha.getextrema(), alpha.getbbox(), img.getpixel((0,0)), img.getpixel((30,30)))
+              img.thumbnail((240,160))
+              dest=Image.new("RGB",img.size,(17,20,15)); dest.paste(img, mask=img.getchannel("A")); buf=io.BytesIO(); dest.save(buf,format="JPEG",quality=58)
+              print("MOUNT_PREVIEW", path.name, base64.b64encode(buf.getvalue()).decode())
+          PY
