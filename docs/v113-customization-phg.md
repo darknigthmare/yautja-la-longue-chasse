@@ -17,3 +17,11 @@ Les trois sélecteurs expérimentaux `skinMaterialId`, `dreadMaterialId` et `out
 Le moteur commun `ChromaticSurfaceV113` (aperçu et Homeworld) et `chromaticCanvasSourceV113` (chasse) remplacent les anciens composites directs `phgMaterialForV113` pour éviter le double filtrage. Une teinte et un PNG peuvent être utilisés simultanément depuis V117. Le laboratoire de chromatophores, la teinturerie et l'établi du vaisseau sont les mêmes points d'accès physiques, sans transformation d'ADN canonique inventée.
 
 Les 156 PNG présents seulement dans les archives Drive ne sont pas importés par cette fusion. Aucune correspondance UV 1:1 officielle n'est certifiée. Voir `docs/v116-phg-drive-coverage.md` et `docs/v117-phg-pigment-compositing.md`.
+
+## Suite V180 — identité, cybernétique et inspection arrière
+
+La V180 ajoute les **choix persistants** de corpulence par silhouette, d'ornements de dreadlocks, de morphologie faciale et de prothèses ; un inspecteur de dos technique accompagne les deux profils du rig V3 et le retrait temporaire du biomask en prévisualisation. Les nouveaux choix sont des données pour l'atelier, **pas des sprites 1:1 déjà livrés**.
+
+- [Bible V180 : règles, source du lore, ergonomie, pipeline et acceptation](customisation-yautja-v180-bible.md)
+- [Backlog d'assets V180 : 540 unités traçables, non réalisées](customisation-yautja-v180-art-backlog.csv)
+- [Tests de contrats V180](../tests/hunter-customization-v180.test.mjs)
