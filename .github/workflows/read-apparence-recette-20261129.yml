@@ -1,0 +1,26 @@
+name: Read the developer hunt browser receipt
+on:
+  push:
+    branches: [codex/verify-receipt-chasse-apparence-20261129]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Print browser exceptions from the exact previous run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh run download 46207337406 -R "${GITHUB_REPOSITORY}" -n dev-browser-production -D "${RUNNER_TEMP}/appearance-receipt"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'appearance-receipt'
+          for path in root.rglob('*.json'):
+              data = json.loads(path.read_text())
+              print('BROWSER_RESULT', path.name, json.dumps({k: data.get(k) for k in ['errors','failures','checks','storageWrites']}, ensure_ascii=False))
+          PY
