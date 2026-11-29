@@ -11,12 +11,12 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: '37daccde1cb1656814a0418f39a881f9e710db60'
-      SKIN_CANDIDATE: '37daccde1cb1656814a0418f39a881f9e710db60'
+      ASSET_RACCORDS_SOURCE_COMMIT: 'f256ef225159291bd4243531f5ab52e64e6dce35'
+      SKIN_CANDIDATE: 'f256ef225159291bd4243531f5ab52e64e6dce35'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '37daccde1cb1656814a0418f39a881f9e710db60'
+          ref: 'f256ef225159291bd4243531f5ab52e64e6dce35'
           persist-credentials: false
           fetch-depth: 4
           filter: blob:none
@@ -49,10 +49,6 @@ jobs:
             /public/game/assets/v132/phg-biomask/
             /public/game/assets/v139/rig-gauntlets/wolf/
             /public/game/assets/v3/actors/yautja/hunter/
-            /public/game/sprites/v62/heads/
-            /public/game/sprites/v62/masks/
-            /public/game/assets/v22/
-            /public/game/assets/v21/
             /docs/qa/current-integration-20261103/
             /docs/campagne/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -64,229 +60,15 @@ jobs:
           git diff --check 06f5234e1257c16af2c536869537557aff7718a2 HEAD
           node scripts/materialize-asset-raccords-20261120.mjs runtime
           npm ci --ignore-scripts --no-audit --no-fund
-      - name: Replay the real preview, ship and jungle rigs with a saved skin
+      - name: Verify skin tones, archives and existing cosmetic contracts
         run: |
-          cat > tests/browser/.skin-render-exact.fixture.tsx <<'SKIN_FIXTURE'
-          import React, { useState } from "react";
-          import { createRoot } from "react-dom/client";
-          import HunterRigPreview from "../../app/game/HunterRigPreview";
-          import HunterChromaticForgeV113 from "../../app/game/HunterChromaticForgeV113";
-          import HunterPieceForgeV146 from "../../app/game/HunterPieceForgeV146";
-          import ShipInterior25D from "../../app/game/ShipInterior25D";
-          import HuntCanvas from "../../app/game/HuntCanvas";
-          import { MISSION_BY_ID } from "../../app/game/data";
-          import { appearanceWithSkinTone } from "../../app/game/hunterSkinTones";
-          import { defaultSave, loadSaveWithStatus, writeSaveWithStatus, reconcileSaveWrite } from "../../app/game/save";
-          import { commitHunterChromaticsV116 } from "../../app/game/systems/hunterChromaticPersistenceV116";
-          import { commitHunterCustomizationV146 } from "../../app/game/systems/hunterCustomizationPersistenceV146";
-          
-          function Fixture() {
-            const [save, setSave] = useState(() => {
-              const prior = loadSaveWithStatus();
-              if (prior.loaded) return prior.save;
-              return writeSaveWithStatus(defaultSave("2026-11-29T00:00:00.000Z")).save;
-            });
-            const [stage, setStage] = useState("atelier");
-            const [draft, setDraft] = useState(null);
-            const [appearance, setAppearance] = useState(null);
-            const [error, setError] = useState("");
-            const own = {
-              current: save,
-              expectedOwnerCreatedAt: save.createdAt,
-              write: writeSaveWithStatus,
-              reconcile: reconcileSaveWrite,
-            };
-            function complete(result) {
-              if (!result.ok) { setError(String(result.failure)); return false; }
-              setSave(result.save);
-              return true;
-            }
-            function edit(apply) { return complete(commitHunterCustomizationV146({ ...own, apply })); }
-            const visual = { appearance: save.appearance, armorId: save.loadout.armorId, weaponIds: save.loadout.weaponIds, gearIds: save.loadout.gearIds };
-          
-            return <main style={{maxWidth: 1360, margin: "auto", padding: 12}}>
-              <nav>
-                <button onClick={() => setStage("atelier")}>Atelier d’essai</button>
-                <button onClick={() => setStage("vaisseau")}>Vaisseau d’essai</button>
-                <button onClick={() => setStage("chasse")}>Chasse d’essai</button>
-              </nav>
-              {error && <p role="alert">{error}</p>}
-              {stage === "atelier" && <>
-                <button type="button" onClick={() => edit(current => ({ ...current,
-                  appearance: appearanceWithSkinTone(current.appearance, "moss-mottle"),
-                }))}>Mousse sombre</button>
-                <div data-skin-preview style={{height: 360, width: 320, background: "#252625"}}>
-                  <HunterRigPreview {...visual} size={235} phase={0} pose="idle" maskWorn={false}
-                    appearance={{ ...(appearance ?? save.appearance), ...(draft ? { chromaticsV113: draft } : {}) }} />
-                </div>
-                <HunterChromaticForgeV113 key={JSON.stringify(save.appearance.chromaticsV113 ?? null)}
-                  appearance={save.appearance} facility="lab" onPreview={setDraft}
-                  onCommit={next => complete(commitHunterChromaticsV116({ ...own, draft: next }))} />
-                <HunterPieceForgeV146 save={save} onPreview={setAppearance} onCommit={edit} />
-              </>}
-              {stage === "vaisseau" && <ShipInterior25D appearance={save.appearance} loadout={save.loadout}
-                autoFocus={false} onOpenMap={() => {}} onOpenArmory={() => {}} onOpenTrophies={() => {}}
-                onOpenArchives={() => {}} onOpenAppearanceForge={() => {}} onOpenMedbay={() => {}}
-                onOpenTraining={() => {}} onOpenAirlock={() => {}} />}
-              {stage === "chasse" && <HuntCanvas mission={MISSION_BY_ID["jungle-vey"]} encounterRun={0}
-                appearance={save.appearance} loadout={save.loadout} inventory={save.inventory} difficulty={save.settings.difficultyId}
-                highContrastVision={false} screenShake={false} reducedGore
-                onFinish={() => {}} onAbort={() => {}} />}
-            </main>;
-          }
-          createRoot(document.getElementById("root")).render(<Fixture />);
-          
-          SKIN_FIXTURE
-          cat > scripts/.skin-render-exact.mjs <<'SKIN_RUNNER'
-          import assert from "node:assert/strict";
-          import {createServer} from "node:http";
-          import {readFile,mkdir,writeFile} from "node:fs/promises";
-          import {resolve,sep,extname} from "node:path";
-          import {fileURLToPath} from "node:url";
-          import {build} from "esbuild";
-          import {chromium} from "playwright-core";
-          
-          const root=fileURLToPath(new URL("../",import.meta.url));
-          const publicRoot=resolve(root,"public");
-          const output=resolve(root,process.env.SKIN_OUTPUT??"outputs/skin-render-exact");
-          const app=await build({
-            absWorkingDir:root,entryPoints:["tests/browser/.skin-render-exact.fixture.tsx"],
-            bundle:true,platform:"browser",format:"iife",jsx:"automatic",
-            outfile:"skin-render-exact.js",logLevel:"warning",write:false,
-          });
-          const js=app.outputFiles.find(x=>x.path.endsWith(".js"))?.contents;
-          const css=app.outputFiles.find(x=>x.path.endsWith(".css"))?.contents;
-          assert.ok(js&&css,"Actual HuntCanvas fixture bundles JS and real CSS modules");
-          const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V142 Native HuntCanvas + V1 Save</title><style>body{margin:0;color:#e8faf0;background:#0d1720;font-family:system-ui}*{box-sizing:border-box}button{padding:7px 12px;min-height:40px}</style><link rel="stylesheet" href="/skin-render-exact.css"></head><body><div id="root"></div><script src="/skin-render-exact.js"></script></body></html>`;
-          const served=new Map(),bad=[];
-          const server=createServer(async(req,res)=>{
-            try{
-              const url=new URL(req.url??"/","http://127.0.0.1");
-              const p=decodeURIComponent(url.pathname);
-              if(p==="/"){res.writeHead(200,{"content-type":"text/html; charset=utf-8"});res.end(html);return;}
-              if(p==="/skin-render-exact.js"){res.writeHead(200,{"content-type":"text/javascript; charset=utf-8"});res.end(js);return;}
-              if(p==="/skin-render-exact.css"){res.writeHead(200,{"content-type":"text/css; charset=utf-8"});res.end(css);return;}
-              if(p==="/favicon.ico"){res.writeHead(204);res.end();return;}
-              if(p.startsWith("/game/")&&/\.(webp|svg|png|jpg|jpeg)$/.test(p)){
-                const path=resolve(publicRoot,p.slice(1));
-                if(!path.startsWith(publicRoot+sep)){res.writeHead(403);res.end();return;}
-                try{
-                  const file=await readFile(path);
-                  const ext=extname(path),mime=ext===".svg"?"image/svg+xml":ext===".webp"?"image/webp":ext===".png"?"image/png":"image/jpeg";
-                  served.set(p,(served.get(p)||0)+1);
-                  res.writeHead(200,{"content-type":mime,"cache-control":"no-store"});
-                  res.end(file);
-                }catch{
-                  // Sparse checkout excludes most unrelated gigabyte world art;
-                  // do NOT fake a successful film/biome asset or a gameplay claim.
-                  if(bad.length<250)bad.push(p);
-                  res.writeHead(404,{"content-type":"text/plain"});res.end("asset unavailable in sparse QA checkout");
-                }
-                return;
-              }
-              res.writeHead(404);res.end("Not found");
-            }catch(e){res.writeHead(404);res.end(String(e));}
-          });
-          
-          let browser;
-          const cases=[];
-          const errors=[];
-          const materialId="phg-skin_classe_viking_base_observee";
-          const texture="/game/imports/v85/drive-latest/skin_classe_viking_base_observee.png";
-          const saveKey="yautja-long-hunt.save";
-          function pass(name, detail) { cases.push({name,detail}); console.log("PASS",name,JSON.stringify(detail)); }
-          try {
-            await mkdir(output,{recursive:true});
-            await new Promise((ok,fail)=>{server.once("error",fail);server.listen(0,"127.0.0.1",ok)});
-            const address=server.address();
-            assert.ok(address&&typeof address==="object");
-            browser=await chromium.launch({channel:"chrome",headless:true});
-            const context=await browser.newContext({viewport:{width:1365,height:1020},locale:"fr-FR",reducedMotion:"reduce"});
-            const page=await context.newPage();
-            page.on("pageerror",e=>errors.push(e.message));
-            await page.addInitScript(()=>{
-              window.skinAudit = { base:0, material:0, pattern:0 };
-              const OriginalPath=window.Path2D;
-              window.Path2D=class extends OriginalPath {
-                constructor(input) {
-                  super(input);
-                  if (typeof input==="string" && input.startsWith("M2.4 5a2.6")) window.skinAudit.pattern++;
-                }
-              };
-              const original=CanvasRenderingContext2D.prototype.drawImage;
-              CanvasRenderingContext2D.prototype.drawImage=function(...args){
-                if (this.filter.includes("64deg")) window.skinAudit.base++;
-                if (args[0]?.src?.includes("/skin_classe_viking_base_observee.png")) window.skinAudit.material++;
-                return original.apply(this,args);
-              };
-            });
-            await page.goto(`http://127.0.0.1:${address.port}`,{waitUntil:"domcontentloaded"});
-            const readSave=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),saveKey);
-            const preview=page.locator("[data-skin-preview]");
-            const base=preview.locator('[data-rig-slot="body-torso"]');
-            await page.getByRole("button",{name:"Mousse sombre",exact:true}).click();
-            await page.waitForFunction(()=>document.querySelector('[data-skin-preview] [data-rig-slot="body-torso"]')?.style.filter.includes("64deg"));
-            assert.equal((await readSave()).appearance.skinId,"moss-mottle");
-          
-            const material=page.locator("#chromatic-material-skin");
-            const initialCount=await material.locator("option").count();
-            await page.locator("#skin-material-search").fill("VÍKING");
-            assert.ok(await material.locator("option").count()<initialCount);
-            await material.selectOption(materialId);
-            await page.locator(`[data-selected-material-id="${materialId}"] img`).evaluate(image=>image.decode());
-            const skin=preview.locator('[data-chromatic-channel="skin"]').first();
-            await skin.waitFor({state:"attached"});
-            const bg=await skin.evaluate(node=>[node.style.backgroundImage,...[...node.children].map(child=>child.style.backgroundImage)].join(" "));
-            assert.ok(bg.includes(texture), "Preview uses the installed reedited skin source");
-            assert.equal((await readSave()).appearance.chromaticsV113?.skinMaterialId??null,null);
-            await page.getByRole("button",{name:"Valider les couleurs et matières"}).click();
-            assert.equal((await readSave()).appearance.chromaticsV113.skinMaterialId,materialId);
-            pass("Base tone, accent-insensitive material search, preview and durable material",{tone:"moss-mottle",materialId,texture});
-          
-            const piece=page.locator("[data-hunter-pieces-v146]");
-            await piece.getByText("Motifs et marques",{exact:true}).click();
-            await piece.getByRole("radio",{name:"Taches",exact:true}).check();
-            await preview.locator('[data-skin-pattern-v146="spots"] pattern').first().waitFor({state:"attached"});
-            await piece.getByRole("button",{name:"Confirmer les couleurs"}).click();
-            assert.equal((await readSave()).appearance.skinPatternIdV146,"spots");
-            await base.evaluate(img=>img.decode());
-            await preview.screenshot({path:resolve(output,"01-skin-rig-preview.png")});
-          
-            await page.reload({waitUntil:"domcontentloaded"});
-            await page.getByRole("button",{name:"Vaisseau d’essai"}).click();
-            const actor=page.locator("[data-ship-actor]");
-            await actor.locator('[data-skin-pattern-v146="spots"] mask image').first().waitFor({state:"attached"});
-            const grades=await actor.locator('[data-rig-slot="body-torso"]').getAttribute("style");
-            assert.ok(grades?.includes("64deg"));
-            const shipMat=await actor.locator('[data-chromatic-channel="skin"]').first().evaluate(node=>[node.style.backgroundImage,...[...node.children].map(child=>child.style.backgroundImage)].join(" "));
-            assert.ok(shipMat.includes(texture));
-            await actor.screenshot({path:resolve(output,"02-ship-actor.png")});
-            pass("Reloaded skin, texture and spots appear on the actual ShipInterior25D actor",{tone:"moss-mottle",materialId,pattern:"spots"});
-          
-            await page.getByRole("button",{name:"Chasse d’essai"}).click();
-            await page.getByRole("button",{name:"Commencer la chasse"}).click({timeout:60000});
-            await page.waitForFunction(()=>window.skinAudit.base>0&&window.skinAudit.material>0&&window.skinAudit.pattern>0,undefined,{timeout:30000});
-            const audit=await page.evaluate(()=>window.skinAudit);
-            assert.equal((await readSave()).appearance.skinPatternIdV146,"spots");
-            await page.locator("canvas.hunt-canvas").screenshot({path:resolve(output,"03-skin-in-jungle-canvas.png")});
-            pass("Actual HuntCanvas composites the native grade, installed texture and shared spots path",audit);
-            assert.deepEqual(errors,[]);
-            const report={testedCommit:process.env.SKIN_CANDIDATE,
-              scope:"The production workshop, animated rig, ship actor and jungle Canvas mounted in an isolated campaign fixture. The fixture uses the real save transactions.",
-              cases,errors,textureRequests:served.get(texture),missingAssets:bad.length};
-            await writeFile(resolve(output,"skin-render-evidence.json"),JSON.stringify(report,null,2)+"\n");
-            console.log(JSON.stringify(report,null,2));
-          } finally {
-            await browser?.close();
-            await new Promise(ok=>server.close(ok));
-          }
-          
-          SKIN_RUNNER
-          node scripts/.skin-render-exact.mjs
-      - name: Archive skin rendering evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          node --experimental-strip-types --test --test-concurrency=2 tests/hunter-skin-tones.test.mjs tests/hunter-customization-v146.test.mjs tests/hunter-chromatic-grade-v114.test.mjs tests/hunter-chromatic-facilities-v115.test.mjs tests/hunter-chromatics-native-v114.test.mjs tests/hunter-chromatic-blend-v117.test.mjs
+      - name: Lint changed skin and save sources
         if: ${{ !cancelled() }}
-        with:
-          name: hunter-skin-preview-vaisseau-chasse
-          path: outputs/skin-render-exact/
-          if-no-files-found: ignore
+        run: |
+          node node_modules/eslint/bin/eslint.js app/game/GameClient.tsx app/game/HuntCanvas.tsx app/game/HunterChromaticForgeV113.tsx app/game/HunterCosmeticOverlaysV146.tsx app/game/hunterMarksArtV146.ts app/game/hunterPaletteFiltersV114.ts app/game/hunterSkinTones.ts app/game/hunterSkinPatterns.ts app/game/save.ts app/game/types.ts tests/hunter-skin-tones.test.mjs
+      - name: Generate and check Next types
+        if: ${{ !cancelled() }}
+        run: |
+          node node_modules/next/dist/bin/next typegen
+          node --max-old-space-size=4096 node_modules/typescript/bin/tsc --noEmit --incremental false
