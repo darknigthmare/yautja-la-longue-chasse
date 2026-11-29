@@ -12,7 +12,7 @@ const chronicles = qa.load("app/game/systems/clanChronicle.ts");
 const output = resolve(process.env.BLOODED_TEMPLE_OUTPUT ?? "outputs/qa-blooded-temple-v174");
 const report = { commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   admission: "Completed chapters V66–V90 and both M019 depositions are prepared using their existing reducers.",
-  rooms: [], errors: [], passed: false };
+  rooms: [], encounters: [], errors: [], passed: false };
 const priorExportPath = process.env.BLOODED_TEMPLE_PREVIOUS_SAVE;
 const previouslyPlayed = priorExportPath ? saves.parseSaveImport(await readFile(priorExportPath, "utf8")) : null;
 if (previouslyPlayed) assert.ok(previouslyPlayed.save, previouslyPlayed.failure);
@@ -67,6 +67,7 @@ try {
   await page.goto("http://127.0.0.1:4217");
   await openTemple();
   await act("present");
+  assert.equal((await read()).bloodedTempleV174.version, 2);
   const dossier = scene.locator("[data-blooded-hunt-record]");
   assert.equal(await dossier.locator('[data-blooded-hunt-confirmed="false"]').count(), 3);
   for (const [index, room] of temple.BLOODED_ROOMS.entries()) {
@@ -77,10 +78,29 @@ try {
     if (index === 0) { await act("interact"); await act("lane"); }
     await act("right");
     if ("hunter" in room) {
-      await act("guard"); await act("strike");
-      assert.equal(await dossier.locator('[data-blooded-hunt-role="' + room.hunter + '"]').getAttribute("data-blooded-hunt-confirmed"), "false");
-      await act("guard"); await act("strike");
-      await dossier.locator('[data-blooded-hunt-role="' + room.hunter + '"][data-blooded-hunt-confirmed="true"]').waitFor();
+      await scene.locator('[data-blooded-ally="' + room.support + '"]').waitFor();
+      for (const [wave, attack] of room.attacks.entries()) {
+        await page.locator('[data-blooded-opening="telegraph"][data-blooded-attack="' + attack + '"]').waitFor();
+        assert.equal(await scene.locator('[data-blooded-action="signal"]').isEnabled(), false);
+        await act(attack === "charge" ? "guard" : "dodge");
+        await page.locator('[data-blooded-opening="covered"]').waitFor();
+        await act("signal");
+        const placed = scene.locator('[data-blooded-ally="' + room.support + '"][data-blooded-ally-column="3"]');
+        await placed.waitFor();
+        if (room.hunter !== "joueur") {
+          await scene.locator('[data-blooded-ally="' + room.hunter + '"][data-blooded-ally-column="4"]').waitFor();
+        }
+        if (index === 2 && wave === 0) {
+          await page.reload();
+          await openTemple();
+          await page.locator('[data-blooded-opening="supported"]').waitFor();
+          await placed.waitFor();
+          await scene.screenshot({ path: resolve(output, "triade.png"), animations: "disabled" });
+        }
+        await act("strike");
+        await dossier.locator('[data-blooded-hunt-role="' + room.hunter + '"][data-blooded-hunt-confirmed="' + (wave === 1) + '"]').waitFor();
+      }
+      report.encounters.push({ fighter: room.hunter, support: room.support, attacks: room.attacks });
     } else if (index === 4) {
       await act("interact");
       await scene.screenshot({ path: resolve(output, "purge.png"), animations: "disabled" });
