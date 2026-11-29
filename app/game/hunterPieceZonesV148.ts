@@ -15,6 +15,8 @@ import {
   PIECE_FINISHES_V148, hexToRgbV146, normalizeHexV146, normalizePieceColorsV146,
   type HunterPieceIdV146, type PieceColorsV146,
 } from "./hunterPiecesV146.ts";
+import { chromaticCanvasSourceV113 } from "./hunterChromaticCanvasV113.ts";
+import { recolorDreadPlateV145, registeredDreadStyleV145 } from "./hunterDreadColorsV145.ts";
 
 /** Share of opaque pixels given to the dark (secondary) and bright (accent) zones. */
 export const AUTO_ZONE_DARK_SHARE_V148 = 0.22;
@@ -183,29 +185,44 @@ export function pieceCanvasSourceV148(
   colors: PieceColorsV146 | null,
   placement?: Placement,
   baseFilter = "none",
+  dreadChromatics?: unknown,
 ): HTMLCanvasElement | null {
   if (!colors || !hasZoneColorsV148(colors) || typeof document === "undefined") return null;
+  const style = !placement && "src" in original ? registeredDreadStyleV145(original.src) : null;
+  const dreadBase = style && "src" in original && dreadChromatics
+    ? chromaticCanvasSourceV113(original, dreadChromatics, "dreads", undefined, baseFilter)
+    : null;
+  const cacheSource = dreadBase ?? original;
   const key = [
     colors.primary ?? "", colors.secondary ?? "", colors.accent ?? "", colors.finish ?? "", baseFilter,
     placement ? [placement.x, placement.y, placement.width, placement.height].join(":") : "full",
   ].join("|");
-  let perImage = cache.get(original);
+  let perImage = cache.get(cacheSource);
   const hit = perImage?.get(key);
   if (hit) return hit;
   const canvas = document.createElement("canvas");
   canvas.width = CANVAS_W; canvas.height = CANVAS_H;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) return null;
-  ctx.filter = baseFilter || "none";
-  ctx.drawImage(original, placement?.x ?? 0, placement?.y ?? 0, placement?.width ?? CANVAS_W, placement?.height ?? CANVAS_H);
+  ctx.filter = dreadBase ? "none" : baseFilter || "none";
+  ctx.drawImage(dreadBase ?? original, placement?.x ?? 0, placement?.y ?? 0, placement?.width ?? CANVAS_W, placement?.height ?? CANVAS_H);
   ctx.filter = "none";
   let pixels: ImageData;
   try { pixels = ctx.getImageData(0, 0, CANVAS_W, CANVAS_H); } catch { return null; }
   // Canvas stand-ins without pixel access: let the caller fall back to V113.
   if (!pixels?.data || pixels.data.length !== CANVAS_W * CANVAS_H * 4) return null;
-  pixels.data.set(recolorPlateAutoV148(pixels.data, colors));
+  if (style) {
+    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.drawImage(original, 0, 0, CANVAS_W, CANVAS_H);
+    let authored: ImageData;
+    try { authored = ctx.getImageData(0, 0, CANVAS_W, CANVAS_H); } catch { return null; }
+    const contrast = colors.finish ? PIECE_FINISHES_V148[colors.finish].contrast : 1;
+    pixels.data.set(recolorDreadPlateV145(style, authored.data, pixels.data, effectiveZoneColorsV148(colors), contrast));
+  } else {
+    pixels.data.set(recolorPlateAutoV148(pixels.data, colors));
+  }
   ctx.putImageData(pixels, 0, 0);
-  if (!perImage) { perImage = new Map(); cache.set(original, perImage); }
+  if (!perImage) { perImage = new Map(); cache.set(cacheSource, perImage); }
   if (perImage.size >= 12) perImage.clear();
   perImage.set(key, canvas);
   return canvas;

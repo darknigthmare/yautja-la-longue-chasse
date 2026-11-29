@@ -3921,7 +3921,8 @@ function drawRegisteredLayer(
     options.chromatics?.appearance ?? options.pieceTint?.appearance,
     options.chromatics?.piece ?? options.pieceTint?.piece);
   const zoned = zoneColors && image instanceof HTMLImageElement
-    ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter) : null;
+    ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter,
+      options.chromatics?.channel === "dreads" ? options.chromatics.appearance.chromaticsV113 : undefined) : null;
   const recolored = zoned ?? (options.chromatics ? chromaticCanvasSourceV113(
     image, layerChromatics, options.chromatics.channel, options.placement, options.filter
   ) : null);

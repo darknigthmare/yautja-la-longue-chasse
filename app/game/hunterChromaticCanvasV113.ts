@@ -19,7 +19,7 @@ const CHANNEL_FIELDS = {
   biomask: {color:"maskHex",material:"maskMaterialId"},
 } as const satisfies Record<ChromaticChannelV113, {color:keyof HunterChromaticsV113;material:keyof HunterChromaticsV113}>;
 
-type TextureLoad = { image: HTMLImageElement; status:"loading" | "ready" | "failed" };
+type TextureLoad = { image: HTMLImageElement; status:"loading" | "ready" | "failed"; settled: Promise<void> };
 const textures = new Map<string, TextureLoad>();
 const MAX_RESIDENT_CHROMATIC_TEXTURES_V114 = 8;
 const composed = new WeakMap<HTMLImageElement, Map<string, HTMLCanvasElement>>();
@@ -32,26 +32,41 @@ export function chromaticCanvasDescriptorV113(
   const texturePath = getChromaticMaterialV113(channel, value[fields.material])?.src ?? null;
   return {color:value[fields.color],texturePath,opacity:channel==="skin"?.58:channel==="dreads"?.7:channel==="biomask"?.73:.78};
 }
-function textureForV113(src: string): HTMLImageElement | null {
+function textureEntryV113(src: string): TextureLoad {
   const existing = textures.get(src);
   if (existing) {
     // A small LRU avoids pinning every 1254px source in long customization sessions.
     textures.delete(src);
     textures.set(src, existing);
-    return existing.status==="ready" ? existing.image : null;
+    return existing;
   }
   if (textures.size >= MAX_RESIDENT_CHROMATIC_TEXTURES_V114) {
     const oldest = textures.keys().next().value;
     if (oldest !== undefined) textures.delete(oldest);
   }
   const image = new Image();
-  const value:TextureLoad = {image,status:"loading"};
+  const value:TextureLoad = {
+    image, status:"loading",
+    settled: new Promise(resolve => {
+      image.onload = () => {
+        value.status = image.naturalWidth > 0 && image.naturalHeight > 0 ? "ready" : "failed";
+        resolve();
+      };
+      image.onerror = () => {
+        value.status = "failed";
+        resolve();
+      };
+    }),
+  };
   textures.set(src,value);
-  image.onload=()=>{value.status=image.naturalWidth>0&&image.naturalHeight>0?"ready":"failed";};
-  image.onerror=()=>{value.status="failed";};
   image.decoding="async";
   image.src=src;
-  return null;
+  return value;
+}
+
+export async function prepareDreadMaterialV113(chromatics: unknown): Promise<void> {
+  const path = chromaticCanvasDescriptorV113(chromatics, "dreads").texturePath;
+  if (path) await textureEntryV113(path).settled;
 }
 
 function paintAtlasTileV125(
@@ -84,7 +99,8 @@ export function chromaticCanvasSourceV113(
   const safe=normalizeHunterChromaticsV113(chromatics);
   const selected=getChromaticMaterialV113(channel,safe[CHANNEL_FIELDS[channel].material]);
   const atlas=selected?.atlas;
-  const texture=material.texturePath ? textureForV113(material.texturePath) : null;
+  const entry=material.texturePath ? textureEntryV113(material.texturePath) : null;
+  const texture=entry?.status==="ready" ? entry.image : null;
   if (!material.color && !texture) return null;
 
   const key=[
