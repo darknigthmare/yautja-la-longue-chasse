@@ -53,7 +53,6 @@ import { normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112"
 import { FIELD_TOOLS_V111, quoteFieldToolV111, purchaseFieldToolV111 } from "./systems/fieldToolsV111";
 import {recoverAnyArchiveV71} from "./systems/archiveRecoveryV71";
 import { REFERENCE_BIOMASKS_V62, PRESERVED_BIOMASKS_V62 } from "./biomaskCatalogueV62";
-import { Y_A_U_T_J_A_CONCEPT_MASKS_V133 } from "./conceptBiomasksV133.ts";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -68,6 +67,12 @@ import React, {
 } from "react";
 import HunterRigPreview from "./HunterRigPreview";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
+import HunterLookBasics from "./HunterLookBasics";
+import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
+import {
+  ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
+  DREAD_TINT_OPTIONS, MASK_OPTIONS,
+} from "./hunterLookOptions";
 import { HOUND_KENNEL_LOCATION_V147 } from "./systems/huntingHoundsV147";
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
@@ -264,7 +269,6 @@ import {
   type HunterPresetDefinition,
 } from "./hunterLore";
 import {
-  HUNTER_ASSET_ROOT_V3,
   hunterBodyFullPath,
   hunterBodyPartPath,
   hunterBodyPartPlacement,
@@ -349,16 +353,12 @@ import {
 } from "./systems/activeHuntSave";
 import type {
   ArmorId,
-  ArmorTintId,
   BiomaskId,
   DifficultyId,
-  DreadStyleId,
-  DreadTintId,
   ExplorationProgress,
   GameSettings,
   GearId,
   HunterAppearance,
-  HunterArmorStyleId,
   HunterBodyMorphId,
   HunterSkinId,
   LaserColorId,
@@ -708,79 +708,11 @@ const SKIN_OPTIONS: ReadonlyArray<{
   },
 ];
 
-const MASK_OPTIONS: ReadonlyArray<{ id: BiomaskId | null; label: string; detail: string; image?: string; preferImage?: boolean }> = [
-  { id: null, label: "Visage découvert", detail: "Biomask retiré" },
-  ...REFERENCE_BIOMASKS_V62.map((mask) => ({ id: mask.id, label: mask.label, detail: mask.work + " · recréation guidée par références", image: hunterMaskThumbnailPath(mask.id), preferImage: true })),
-  { id: "elder", label: "Couronne des Ancêtres", detail: "Création originale du clan · aucun Ancien canonique attribué", image: hunterMaskThumbnailPath("elder"), preferImage: true },
-  ...PRESERVED_BIOMASKS_V62.map((mask) => ({ id: mask.id, label: mask.label, detail: mask.detail, image: hunterMaskThumbnailPath(mask.id), preferImage: true })),
-  ...Y_A_U_T_J_A_CONCEPT_MASKS_V133.map(mask=>({
-    id:mask.id as BiomaskId,label:mask.name,
-    detail:"Étude conceptuelle originale V133 · forme non certifiée PHG 1:1",
-    image:mask.assetPath,preferImage:true,
-  })),
-];
-
 const V14_ORIGINAL_MASK_ASSETS = listHunterKitAssets({
   kind: "mask",
   status: "available",
 });
 const V14_FERAL_SPEARGUN = getHunterKitAsset("feral-speargun");
-
-const DREAD_OPTIONS: ReadonlyArray<{
-  id: DreadStyleId;
-  label: string;
-  detail: string;
-  image: string;
-}> = [
-  {
-    id: "classic",
-    label: "Classiques",
-    detail: "Mèches libres",
-    image: `${HUNTER_ASSET_ROOT_V3}/dreads/classic.webp`,
-  },
-  {
-    id: "ringed",
-    label: "Annelées",
-    detail: "Anneaux de métal réguliers",
-    image: `${HUNTER_ASSET_ROOT_V3}/dreads/ringed.webp`,
-  },
-  {
-    id: "braided",
-    label: "Tressées",
-    detail: "Tresses de combat",
-    image: `${HUNTER_ASSET_ROOT_V3}/dreads/braided.webp`,
-  },
-  {
-    id: "veteran",
-    label: "Vétéran",
-    detail: "Mèche épaisse et bagues usées",
-    image: `${HUNTER_ASSET_ROOT_V3}/dreads/veteran.webp`,
-  },
-  {
-    id: "elder",
-    label: "Ancien",
-    detail: "Longue mèche cendrée",
-    image: `${HUNTER_ASSET_ROOT_V3}/dreads/elder.webp`,
-  },
-  {
-    id: "temple",
-    label: "Tempe",
-    detail: "Mèche courte articulée",
-    image: `${HUNTER_ASSET_ROOT_V3}/dreads/temple.webp`,
-  },
-  {
-    id: "feral",
-    label: "Primitive",
-    detail: "Liens de peau brute",
-    image: `${HUNTER_ASSET_ROOT_V3}/dreads/feral.webp`,
-  },
-  {
-    id: "huntress",
-    label: "Cérémonielle",
-    detail: "Tresse à bandes rouges",
-    image: `${HUNTER_ASSET_ROOT_V3}/dreads/huntress.webp`,
-  },
-];
 
 const BODY_OPTIONS: ReadonlyArray<{
   id: HunterBodyMorphId;
@@ -826,44 +758,6 @@ const BODY_OPTIONS: ReadonlyArray<{
   },
 ];
 
-const ARMOR_STYLE_OPTIONS: ReadonlyArray<{
-  id: HunterArmorStyleId;
-  label: string;
-  detail: string;
-  image: string;
-}> = [
-  {
-    id: "classic",
-    label: "Jungle",
-    detail: "Harnais bronze épars",
-    image: `${HUNTER_ASSET_ROOT_V3}/armor/chest-classic.webp`,
-  },
-  {
-    id: "city",
-    label: "City",
-    detail: "Cuivre asymétrique et trophées",
-    image: `${HUNTER_ASSET_ROOT_V3}/armor/chest-city.webp`,
-  },
-  {
-    id: "avp",
-    label: "Young Blood",
-    detail: "Cuirasse cérémonielle argent",
-    image: `${HUNTER_ASSET_ROOT_V3}/armor/chest-avp.webp`,
-  },
-  {
-    id: "super",
-    label: "Super",
-    detail: "Plaques rouges et noires",
-    image: `${HUNTER_ASSET_ROOT_V3}/armor/chest-super.webp`,
-  },
-  {
-    id: "feral",
-    label: "Primitive",
-    detail: "Os, fourrure et attaches brutes",
-    image: `${HUNTER_ASSET_ROOT_V3}/armor/shoulder-feral.webp`,
-  },
-];
-
 const PRESET_MEDIA_LABEL: Record<HunterMedia, string> = {
   film: "Film",
   "animated-film": "Animation",
@@ -871,26 +765,6 @@ const PRESET_MEDIA_LABEL: Record<HunterMedia, string> = {
   comic: "Comic",
   novel: "Roman",
 };
-
-const DREAD_TINT_OPTIONS: ReadonlyArray<{
-  id: DreadTintId;
-  label: string;
-  swatch: string;
-}> = [
-  { id: "obsidian", label: "Obsidienne", swatch: "#17181b" },
-  { id: "umber", label: "Terre d’ombre", swatch: "#4b3428" },
-  { id: "ashen", label: "Cendre", swatch: "#8a8881" },
-];
-
-const ARMOR_TINT_OPTIONS: ReadonlyArray<{
-  id: ArmorTintId;
-  label: string;
-  swatch: string;
-}> = [
-  { id: "gunmetal", label: "Métal canon", swatch: "#75818a" },
-  { id: "bronze", label: "Bronze du clan", swatch: "#98704b" },
-  { id: "obsidian", label: "Obsidienne", swatch: "#272b31" },
-];
 
 const LASER_COLOR_OPTIONS: ReadonlyArray<{
   id: LaserColorId;
@@ -4825,6 +4699,19 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setPreviewMaskWorn(saveRef.current.appearance.biomaskId !== null);
   }, [commitCustomizationV146]);
 
+  const confirmHunterLook = useCallback((appearance: HunterAppearance, field: HunterLookField) => {
+    if (field === "biomaskId") {
+      equipBiomask(appearance.biomaskId);
+    } else if (field === "skinId") {
+      updateAppearance(field, appearance.skinId);
+    } else if (commitCustomizationV146(current => ({
+      ...current,
+      appearance: applyHunterLookChoice(current.appearance, field, appearance[field]),
+    }), "Apparence enregistrée.")) {
+      setSelectedCatalogueEntryId(null);
+    }
+  }, [commitCustomizationV146, equipBiomask, updateAppearance]);
+
   /** V147: trophy usages reuse the owner-bound durable write of V146 (nothing is announced before it is confirmed). */
   const commitTrophyUsageV147 = useCallback((action: TrophyUsageActionV147, confirmation: string): boolean => {
     if (!sessionAliveRef.current || screen !== "trophies" || settingsOpen ||
@@ -6811,7 +6698,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 : chromaticFacilityV115 === "forge" ? "Homeworld // Teinturerie des Forges"
                 : "Vaisseau // Quartier du chasseur"}
               title="Personnalisation du Yautja"
-              subtitle="Ateliers de pigmentation et de patines : contrôle des couleurs, textures des dreads, étoffes, armures et anatomie du chasseur. Les pigments ne remplacent pas les silhouettes de référence."
+              subtitle="Choisis la silhouette et les couleurs du chasseur, puis retrouve les pigments, les décalcomanies et les pièces dans les établis."
               id="customization-title"
               onBack={() => newGamePhase ? void returnToMainMenu() : go(stationReturnScreen)}
             />
@@ -6821,30 +6708,46 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <button type="button" className="alien-button" onClick={() => { setSelectedMission(MISSIONS.find(mission => mission.id === "jungle-vey")!); setBriefingAtAirlock(true); setNewGamePhase("briefing"); setScreen("briefing"); }}>Confirmer le chasseur et ouvrir le premier briefing</button>
               <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button>
             </section>}
-            <HunterChromaticForgeV113
-              key={save.createdAt + ":" + chromaticFacilityV115 + ":" + JSON.stringify(save.appearance.chromaticsV113 ?? null)}
+            <HunterLookBasics
               appearance={save.appearance}
-              onPreview={setDraftChromaticsV114}
-              facility={chromaticFacilityV115}
-              homeworld={stationReturnScreen === "homeworld"}
+              skinOptions={SKIN_OPTIONS}
+              armorName={selectedArmor.name}
+              editorLinks={{
+                preview: "#customization-look-preview",
+                chromatics: "#customization-chromatic-editor",
+                pieces: "#customization-piece-editor",
+              }}
               disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
-              onCommit={commitChromaticsV113}
+              onChange={confirmHunterLook}
             />
-            <HunterPieceForgeV146
-              key={save.createdAt + ":pieces:" + JSON.stringify([save.appearance.piecesV146 ?? null, save.appearance.lightsV146 ?? null, save.appearance.marksV146 ?? null, save.appearance.skinPatternIdV146 ?? null])}
-              save={save}
-              onPreview={setDraftAppearanceV146}
-              disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
-              allowEquipmentUpgrades={!newGamePhase && chromaticFacilityV115 !== "lab"}
-              onToolUpgrade={!newGamePhase && chromaticFacilityV115 !== "lab" && !resumableHunt ? (apply, confirmation) => {
-                const hunt = loadActiveHuntSave();
-                return !activeHuntSessionRef.current && !hunt.failure && hunt.save?.ownerSaveCreatedAt !== saveRef.current.createdAt &&
-                  commitCustomizationV146(apply, confirmation);
-              } : undefined}
-              onCommit={commitCustomizationV146}
-            />
+            <div id="customization-chromatic-editor" tabIndex={-1}>
+              <HunterChromaticForgeV113
+                key={save.createdAt + ":" + chromaticFacilityV115 + ":" + JSON.stringify(save.appearance.chromaticsV113 ?? null)}
+                appearance={save.appearance}
+                onPreview={setDraftChromaticsV114}
+                facility={chromaticFacilityV115}
+                homeworld={stationReturnScreen === "homeworld"}
+                disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
+                onCommit={commitChromaticsV113}
+              />
+            </div>
+            <div id="customization-piece-editor" tabIndex={-1}>
+              <HunterPieceForgeV146
+                key={save.createdAt + ":pieces:" + JSON.stringify([save.appearance.piecesV146 ?? null, save.appearance.lightsV146 ?? null, save.appearance.marksV146 ?? null, save.appearance.skinPatternIdV146 ?? null])}
+                save={save}
+                onPreview={setDraftAppearanceV146}
+                disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
+                allowEquipmentUpgrades={!newGamePhase && chromaticFacilityV115 !== "lab"}
+                onToolUpgrade={!newGamePhase && chromaticFacilityV115 !== "lab" && !resumableHunt ? (apply, confirmation) => {
+                  const hunt = loadActiveHuntSave();
+                  return !activeHuntSessionRef.current && !hunt.failure && hunt.save?.ownerSaveCreatedAt !== saveRef.current.createdAt &&
+                    commitCustomizationV146(apply, confirmation);
+                } : undefined}
+                onCommit={commitCustomizationV146}
+              />
+            </div>
             <div className="customization-layout">
-              <aside className="customization-preview">
+              <aside id="customization-look-preview" className="customization-preview" tabIndex={-1}>
                 <div className="customization-rig-stage">
                   <HunterRigPreview
                     className="customization-rig"
@@ -7152,7 +7055,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                       image={option.image}
                       selected={save.appearance.dreadStyleId === option.id}
                       onSelect={() =>
-                        updateAppearance("dreadStyleId", option.id)
+                        confirmHunterLook({ ...save.appearance, dreadStyleId: option.id }, "dreadStyleId")
                       }
                     />
                   ))}
@@ -7169,7 +7072,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                       swatch={option.swatch}
                       selected={save.appearance.dreadTintId === option.id}
                       onSelect={() =>
-                        updateAppearance("dreadTintId", option.id)
+                        confirmHunterLook({ ...save.appearance, dreadTintId: option.id }, "dreadTintId")
                       }
                     />
                   ))}
@@ -7187,7 +7090,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                       image={option.image}
                       selected={save.appearance.armorStyleId === option.id}
                       onSelect={() =>
-                        updateAppearance("armorStyleId", option.id)
+                        confirmHunterLook({ ...save.appearance, armorStyleId: option.id }, "armorStyleId")
                       }
                     />
                   ))}
@@ -7204,7 +7107,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                       swatch={option.swatch}
                       selected={save.appearance.armorTintId === option.id}
                       onSelect={() =>
-                        updateAppearance("armorTintId", option.id)
+                        confirmHunterLook({ ...save.appearance, armorTintId: option.id }, "armorTintId")
                       }
                     />
                   ))}
