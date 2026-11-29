@@ -133,6 +133,24 @@ export type HunterBodyMorphId =
   | "huntress"
   | "young";
 
+/** V180: corpulence indépendante de la silhouette/référence canonique. */
+export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
+export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";
+export type HunterFaceMandiblesIdV180 = "natural" | "scarred" | "broken-tusk" | "asymmetric";
+export type HunterFaceEyesIdV180 = "natural" | "clouded" | "scarred";
+export type HunterBackpackIdV180 = "none" | "field-pack" | "trophy-frame" | "caster-rack" | "survival-pack";
+export type HunterBackArmorIdV180 = "none" | "spine-plates" | "ceremonial" | "reinforced" | "bone";
+export type HunterCyberLimbIdV180 = "none" | "clan-forged" | "bionic-hunter" | "field-repair" | "relic";
+export type HunterCyberEyeIdV180 = "none" | "optic-replacement" | "clan-sensor";
+export interface HunterCyberneticsV180 {
+  leftArm?: HunterCyberLimbIdV180;
+  rightArm?: HunterCyberLimbIdV180;
+  leftLeg?: HunterCyberLimbIdV180;
+  rightLeg?: HunterCyberLimbIdV180;
+  leftEye?: HunterCyberEyeIdV180;
+  rightEye?: HunterCyberEyeIdV180;
+}
+
 export type HunterArmorStyleId =
   | "classic"
   | "city"
@@ -279,6 +297,14 @@ export interface HunterAppearance {
   dreadStyleId: DreadStyleId;
   dreadTintId: DreadTintId;
   armorStyleId: HunterArmorStyleId;
+  /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */
+  bodyBuildIdV180?: HunterBodyBuildIdV180;
+  dreadAdornmentIdV180?: HunterDreadAdornmentIdV180;
+  faceMandiblesIdV180?: HunterFaceMandiblesIdV180;
+  faceEyesIdV180?: HunterFaceEyesIdV180;
+  backpackIdV180?: HunterBackpackIdV180;
+  backArmorIdV180?: HunterBackArmorIdV180;
+  cyberneticsV180?: HunterCyberneticsV180;
   /** Optional silhouette overrides; the actual equipped armor lives in Loadout. */
   armorPlateStyles?: HunterArmorPlateStyles;
   armorTintId: ArmorTintId;
