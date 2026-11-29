@@ -761,7 +761,25 @@ Le mur de Grayhaven coupe l'île d'une côte à l'autre (environ 8 km), du nord 
 
 ---
 
-## 11. Points à valider par le propriétaire
+## 11. Événements
+
+**Décision du 28 novembre.** Trois sortes d'événements changent une île pendant quelques heures de jeu : l'évasion de Blackrock, l'éruption de l'Ember et les battues de chasseurs. Ils sont tirés jour après jour, de façon déterministe à partir de la graine du monde : la même partie les voit aux mêmes heures. La clé `events` du fichier de données les décrit ; le module `app/game/isles/islesEventsV1.ts` les calcule.
+
+| Événement | Clé | Où | Quand | Ce qui change | Fin |
+| --- | --- | --- | --- | --- | --- |
+| Évasion de Blackrock | `evasion-blackrock` | B.1 Prison fédérale de Blackrock | un jour sur quatre, de 22 h à 4 h | la prison se remplit de détenus mutins armés (proies dignes), de détenus et de gardiens ; l'armée répond à l'alerte | à 4 h, les gardiens ont repris la prison |
+| Éruption de l'Ember | `eruption-ember` | toute l'île d'Ember ; bombes de lave autour du sommet (3.1) | un jour sur cinq, de 14 h à 20 h | pluie de cendres forcée sur l'île (camouflage qui s'use et scintille, vue réduite, ferry et hélicoptère arrêtés) ; à moins de 900 m du sommet, une bombe de lave tombe toutes les 6 s et touche le chasseur une fois sur trois (20 points) ; plus personne au sommet ; à l'observatoire (3.4), deux chercheurs et un pilote attendent l'évacuation | à 20 h, les cendres retombent |
+| Battue de Hollowpine | `battue-hollowpine` | 2.2 Montagne et lac, 2.6 Parc de Maple Hollow | un jour sur trois, de 7 h à 12 h | des chasseurs de gros gibier armés et leurs chiens peuplent les deux zones | à midi |
+| Battue de la garrigue | `battue-garrigue` | 11.3 La garrigue | un jour sur trois, de 7 h à 12 h | chasseurs et chiens | à midi |
+| Battue du ranch | `battue-tallgrass` | 14.1 La savane, 14.4 Le point d'eau | un jour sur trois, de 6 h à 11 h | éleveurs du ranch armés, chasseurs et chiens contre les lions | à 11 h |
+
+- **Annonce.** Au début et à la fin, le journal du chasseur l'annonce (« Évasion à Blackrock : des détenus armés tiennent la prison », « L'Ember entre en éruption »…). Le HUD rappelle les événements en cours sur l'île du chasseur.
+- **Population.** Pendant l'événement, la table de population des zones touchées remplace (`replace`) ou complète celle de leur gabarit, avec une densité propre (`perCell`). Les cellules de population sont recalculées au début et à la fin ; les personnes déjà présentes restent jusqu'à ce qu'elles sortent de portée.
+- **Code d'honneur.** Inchangé : un mutin armé, un chasseur ou un éleveur armé est une proie digne ; un détenu sans arme, un volcanologue ou un chien ne l'est pas.
+- **Tests et réglages.** Un crochet de recette (`event(id)`) force un événement ; `events.forceable` liste ceux qui peuvent l'être.
+- **Preuves.** `tests/isles-events-v1.test.mjs` (données, calendrier déterministe et fréquences, événement forcé, tables de population, prison peuplée de mutins et sommet vidé, cendres et bombes de lave) ; recette navigateur, captures 45 (éruption : cendres, bombe de lave − 20) et 46 (évasion : 14 mutins dans la prison).
+
+## 12. Points à valider par le propriétaire
 
 ### 11.1 Ce qui est proposé et ne vient pas des notes
 

@@ -430,6 +430,32 @@ try {
   const lumberjackModel = await closeUp('bucheron', '44-modele-bucheron');
   assert.deepEqual([farmerModel, lumberjackModel], ['fermier', 'bucheron']);
   step('modèles des nouveaux types : fermier et bûcheron', {farmerModel, lumberjackModel});
+
+  // --- Events: the eruption of the Ember (ash, lava bombs near the summit), the escape of Blackrock (armed mutineers).
+  await go('3.1', 'Ember');
+  await hook(isles => { isles.calm(); isles.event('eruption-ember'); isles.advance(1); });
+  await page.locator('[data-isles-events]').waitFor({timeout: 15000});
+  const eruption = await hook(isles => ({events: isles.events().map(e => e.id), weather: isles.living().weather.type, health: isles.living().health}));
+  assert.ok(eruption.events.includes('eruption-ember') && eruption.weather === 'cendres', JSON.stringify(eruption));
+  await hook(isles => isles.advance(40));
+  const bombed = await hook(isles => ({health: isles.living().health, log: isles.living().log}));
+  assert.ok(bombed.log.some(line => line.startsWith('Bombe de lave')) || bombed.health < eruption.health, 'des bombes de lave près du sommet : ' + JSON.stringify(bombed));
+  await page.waitForTimeout(1500);
+  await shot('45-ember-eruption');
+  step('événement : éruption de l’Ember, cendres et bombes de lave', {weather: eruption.weather, health: [eruption.health, bombed.health]});
+  await hook(isles => isles.calm());
+  await go('B.1', 'Blackrock');
+  await hook(isles => { isles.clock(60 * 23); isles.event('evasion-blackrock'); isles.advance(6); });
+  let mutineers = [];
+  for (let tries = 0; tries < 8 && mutineers.length < 2; tries++) {
+    mutineers = await hook(isles => isles.people().filter(p => p.type === 'mutin' && !p.dead).map(p => p.id));
+    if (mutineers.length < 2) await hook(isles => isles.advance(3));
+  }
+  assert.ok(mutineers.length >= 2, 'des mutins armés dans la prison pendant l’évasion : ' + mutineers.length);
+  await page.waitForTimeout(1500);
+  await shot('46-blackrock-evasion');
+  step('événement : évasion de Blackrock, mutins armés dans la prison', {mutineers: mutineers.length, hud: await page.locator('[data-isles-events]').innerText()});
+  await hook(isles => isles.calm());
   await hook(isles => isles.calm());
 
   // --- Named places of the other islands, and the restricted islet of Ironhook.

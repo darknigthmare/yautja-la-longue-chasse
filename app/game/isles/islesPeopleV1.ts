@@ -375,11 +375,12 @@ export function islesPeopleCellV1(rules: IslesPeopleRulesV1, world: IslesPeopleW
   if (site && Math.hypot(site.x - centerX, site.z - centerZ) <= (t.smallStamps.includes(site.stamp) ? t.smallZoneMeters : t.zoneMeters)) {
     const base = rules.stamps[site.stamp];
     // A zone marked `replace` ignores the table of its stamp: an evacuated town has no townspeople.
-    const own = island.zones[site.id] as (typeof island.zones)[string] & {replace?: boolean} | undefined;
+    const own = island.zones[site.id] as (typeof island.zones)[string] & {replace?: boolean; perCell?: number} | undefined;
     for (const counts of [own?.replace ? undefined : base?.[period], own?.[period]]) for (const [type, n] of Object.entries(counts ?? {})) {
       if (rules.types[type] && n > 0) table[type] = (table[type] ?? 0) + n;
     }
-    chance = base?.perCell ?? t.defaultPerCell; zone = site.id; stamp = site.stamp;
+    // A zone may set its own density (an event fills a prison, empties the summit of a volcano).
+    chance = own?.perCell ?? base?.perCell ?? t.defaultPerCell; zone = site.id; stamp = site.stamp;
   } else if (day && rules.types[t.wildType]) {
     const landName = place.island;
     const listed = (counts?: IslesPeopleCountsV1) => (counts?.[t.wildType] ?? 0) > 0;
