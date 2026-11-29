@@ -1,9 +1,9 @@
 /**
- * V146 earned marks and skin patterns drawn procedurally until their art
+ * V146 earned marks drawn procedurally until their art
  * plates exist. Coordinates are in the 256x384 rig source space of the HEAD
  * bone, so the same paths serve the DOM preview (SVG) and the hunt (Path2D).
  */
-import { HUNTER_MARKS_V146, type HunterMarkIdV146, type SkinPatternIdV146 } from "./systems/hunterCustomizationV146";
+import { HUNTER_MARKS_V146, type HunterMarkIdV146 } from "./systems/hunterCustomizationV146";
 import { normalizeHexV146 } from "./hunterPiecesV146";
 
 export interface MarkAnchorV146 { x: number; y: number; width: number; height: number }
@@ -51,32 +51,4 @@ function chevron(x: number, y: number, u: number, s: number): string {
 
 export function markColorV146(id: HunterMarkIdV146, chosen: string | null | undefined): string {
   return normalizeHexV146(chosen) ?? HUNTER_MARKS_V146.find(mark => mark.id === id)?.defaultColor ?? "#d6d1c4";
-}
-
-/** CSS background for a skin pattern overlay (masked to the skin layer by the caller). */
-export function skinPatternBackgroundV146(
-  pattern: SkinPatternIdV146, first: string, second: string,
-): { backgroundImage: string; backgroundSize: string } {
-  switch (pattern) {
-    case "spots": return {
-      backgroundImage: `radial-gradient(circle at 30% 30%, ${first} 0 22%, transparent 24%), radial-gradient(circle at 75% 70%, ${second} 0 14%, transparent 16%)`,
-      backgroundSize: "7% 4.6%, 9% 6%",
-    };
-    case "stripes": return {
-      backgroundImage: `repeating-linear-gradient(100deg, ${first} 0 1.2%, transparent 1.2% 4%, ${second} 4% 4.6%, transparent 4.6% 7%)`,
-      backgroundSize: "100% 100%",
-    };
-    case "marbled": return {
-      backgroundImage: `radial-gradient(ellipse 60% 30% at 40% 50%, ${first} 0 30%, transparent 60%), radial-gradient(ellipse 30% 60% at 70% 30%, ${second} 0 25%, transparent 55%)`,
-      backgroundSize: "18% 12%, 14% 16%",
-    };
-    case "scales": return {
-      backgroundImage: `radial-gradient(circle at 50% 100%, transparent 42%, ${first} 44% 52%, transparent 54%)`,
-      backgroundSize: "3.2% 2.2%",
-    };
-    case "bands": return {
-      backgroundImage: `repeating-linear-gradient(0deg, ${first} 0 1%, transparent 1% 5%, ${second} 5% 5.6%, transparent 5.6% 9%)`,
-      backgroundSize: "100% 100%",
-    };
-  }
 }

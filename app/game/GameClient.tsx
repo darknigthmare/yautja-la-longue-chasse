@@ -78,6 +78,7 @@ import type { PitPersonalFighterPropV147 } from "./PitPersonalFighterCardV147";
 import { ClanPaletteContextV146 } from "./clanPaletteContextV146";
 import { normalizeHunterChromaticsV113, maskOriginForCustomizationV135, type HunterChromaticsV113, type ChromaticFacilityV115 } from "./hunterChromaticsV113";
 import { applyBiomaskPigmentV116, commitHunterChromaticsV116 } from "./systems/hunterChromaticPersistenceV116";
+import { HUNTER_SKIN_TONES as SKIN_OPTIONS, appearanceWithSkinTone } from "./hunterSkinTones";
 import { commitHunterCustomizationV146 } from "./systems/hunterCustomizationPersistenceV146";
 import { TrophyHallRefitPanel, TrophyUsageControlsV147, TrophyUsageSummaryV147 } from "./TrophyUsagesV147";
 import { applyTrophyUsageV147, isPersonalShipTrophyDisplayV147, type TrophyUsageActionV147 } from "./systems/trophyUsagesV147";
@@ -360,7 +361,6 @@ import type {
   HunterAppearance,
   HunterArmorStyleId,
   HunterBodyMorphId,
-  HunterSkinId,
   LaserColorId,
   Loadout,
   MissionDefinition,
@@ -681,32 +681,6 @@ const RANK_LABELS = {
 const DIFFICULTY_LABELS = Object.fromEntries(
   DIFFICULTIES.map((difficulty) => [difficulty.id, difficulty.name]),
 ) as Record<DifficultyId, string>;
-
-const SKIN_OPTIONS: ReadonlyArray<{
-  id: HunterSkinId;
-  label: string;
-  detail: string;
-  swatch: string;
-}> = [
-  {
-    id: "ochre-mottle",
-    label: "Ocre moucheté",
-    detail: "Peau chaude du chasseur de jungle",
-    swatch: "#9b7247",
-  },
-  {
-    id: "ashen-mottle",
-    label: "Cendre froide",
-    detail: "Pigmentation pâle des mondes gelés",
-    swatch: "#7d8580",
-  },
-  {
-    id: "dark-mottle",
-    label: "Ombre profonde",
-    detail: "Motifs sombres de traque nocturne",
-    swatch: "#403a31",
-  },
-];
 
 const MASK_OPTIONS: ReadonlyArray<{ id: BiomaskId | null; label: string; detail: string; image?: string; preferImage?: boolean }> = [
   { id: null, label: "Visage découvert", detail: "Biomask retiré" },
@@ -4711,39 +4685,6 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       persistSocialProgress, playSound, save, screen, settingsOpen],
   );
 
-  const updateAppearance = useCallback(
-    <Key extends keyof HunterAppearance>(
-      key: Key,
-      value: HunterAppearance[Key],
-    ) => {
-      const appearance: HunterAppearance = {
-        ...save.appearance,
-        [key]: value,
-      };
-      // Persist this class identity BEFORE the preset becomes "custom";
-      // changing even a dread color must not lock an Alpha/Samurai out.
-      const maskOwnerOrigin = maskOriginForCustomizationV135(save.appearance);
-      if (key !== "presetId") appearance.presetId = "custom";
-      // A standard swatch deliberately clears only the custom override of its channel.
-      const baseChromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
-      if (key !== "presetId") {
-        baseChromatics.maskOriginId = maskOwnerOrigin;
-        appearance.chromaticsV113 = baseChromatics;
-      }
-      if (key === "skinId") appearance.chromaticsV113 = { ...baseChromatics, skinHex: null, skinMaterialId: null };
-      if (key === "dreadTintId") appearance.chromaticsV113 = { ...baseChromatics, dreadHex: null, dreadMaterialId: null };
-      if (key === "armorTintId") appearance.chromaticsV113 = { ...baseChromatics, armorHex: null, armorMaterialId: null };
-      setSelectedCatalogueEntryId(null);
-      persist({
-        ...save,
-        appearance,
-      });
-      void playSound("select");
-    },
-    [persist, playSound, save],
-  );
-
-
   const commitChromaticsV113 = useCallback((draft: HunterChromaticsV113): boolean => {
     if (!sessionAliveRef.current || screen !== "customization" || settingsOpen ||
       campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue ||
@@ -4805,6 +4746,45 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
       entry.ownerCreatedAt, playSound]);
 
+
+  const updateAppearance = useCallback(
+    <Key extends keyof HunterAppearance>(
+      key: Key,
+      value: HunterAppearance[Key],
+    ) => {
+      if (key === "skinId") {
+        const tone = SKIN_OPTIONS.find(option => option.id === value);
+        if (tone && commitCustomizationV146(current => ({
+          ...current,
+          appearance: appearanceWithSkinTone(current.appearance, tone.id),
+        }), "Teinte de peau enregistrée.")) setSelectedCatalogueEntryId(null);
+        return;
+      }
+      const appearance: HunterAppearance = {
+        ...save.appearance,
+        [key]: value,
+      };
+      // Persist this class identity BEFORE the preset becomes "custom";
+      // changing even a dread color must not lock an Alpha/Samurai out.
+      const maskOwnerOrigin = maskOriginForCustomizationV135(save.appearance);
+      if (key !== "presetId") appearance.presetId = "custom";
+      // A standard swatch deliberately clears only the custom override of its channel.
+      const baseChromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
+      if (key !== "presetId") {
+        baseChromatics.maskOriginId = maskOwnerOrigin;
+        appearance.chromaticsV113 = baseChromatics;
+      }
+      if (key === "dreadTintId") appearance.chromaticsV113 = { ...baseChromatics, dreadHex: null, dreadMaterialId: null };
+      if (key === "armorTintId") appearance.chromaticsV113 = { ...baseChromatics, armorHex: null, armorMaterialId: null };
+      setSelectedCatalogueEntryId(null);
+      persist({
+        ...save,
+        appearance,
+      });
+      void playSound("select");
+    },
+    [commitCustomizationV146, persist, playSound, save],
+  );
 
   const equipBiomask = useCallback((biomaskId: BiomaskId | null) => {
     if (nurseryWriteAttemptRef.current) return;
@@ -7080,7 +7060,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
                 <CustomizationSection
                   title="Pigmentation"
-                  detail="Teinte organique de la peau mouchetée"
+                  detail="Changer la teinte de base réinitialise le pigment principal et la matière de peau"
                 >
                   {SKIN_OPTIONS.map((option) => (
                     <AppearanceOption

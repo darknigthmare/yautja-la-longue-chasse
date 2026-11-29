@@ -34,6 +34,7 @@ import {emptyHarvestInventoryV112,normalizeHarvestInventoryV112,deliverHarvestV1
 import { normalizeHuntAccessibilityV112, DEFAULT_HUNT_ACCESSIBILITY_V112 } from "./systems/huntAccessibilityV112";
 import { normalizeFieldToolIdsV111 } from "./systems/fieldToolsV111";
 import { DEFAULT_CHROMATICS_V113, hasCustomChromaticsV113, migrateLegacyPhgAppearanceV115 } from "./hunterChromaticsV113";
+import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
 import {normalizeHomeworldArchiveV106} from './systems/homeworldArchiveLedgerV106';
 import {normalizeHomeworldArchiveComparisonV107} from './systems/homeworldArchiveComparisonLedgerV107';
 import {normalizeHomeworldCargoV108} from './systems/homeworldCargoLedgerV108';
@@ -215,11 +216,7 @@ const GEAR_IDS = GEAR.map((gear) => gear.id);
 const ARMOR_IDS = ARMORS.map((armor) => armor.id);
 const DIFFICULTY_IDS = DIFFICULTIES.map((difficulty) => difficulty.id);
 const MISSION_IDS = MISSIONS.map((mission) => mission.id);
-const HUNTER_SKIN_IDS = [
-  "ochre-mottle",
-  "ashen-mottle",
-  "dark-mottle",
-] as const;
+const HUNTER_SKIN_IDS = HUNTER_SKIN_TONES.map(({ id }) => id);
 const LASER_COLOR_IDS = [
   "crimson",
   "electric",

@@ -22,6 +22,10 @@ import { PHG_OGRE_BIOMASK_ID_V131,
   PHG_OGRE_BIOMASK_SOURCE_V131, alphaMaskEligibleV131 } from "./phgBiomaskTintsV131";
 import styles from "./HunterChromaticForgeV113.module.css";
 
+function searchableMaterialText(value: string): string {
+  return value.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("fr");
+}
+
 export default function HunterChromaticForgeV113({
   appearance, homeworld = false, facility, disabled = false, onCommit, onPreview,
 }: {
@@ -36,6 +40,7 @@ export default function HunterChromaticForgeV113({
   const station = facility ?? (homeworld ? "forge" : "ship");
   const [draft, setDraft] = useState(() => normalizeHunterChromaticsV113(appearance.chromaticsV113));
   const [message, setMessage] = useState("");
+  const [skinMaterialSearch, setSkinMaterialSearch] = useState("");
   useEffect(() => { onPreview?.(draft); }, [draft, onPreview]);
   useEffect(() => () => onPreview?.(null), [onPreview]);
 
@@ -122,6 +127,10 @@ export default function HunterChromaticForgeV113({
         const pending = PHG_DRIVE_CANDIDATES_V120.filter(item => item.channel === channel.id && item.status === "drive-only").length
           + PHG_RECENT_CANDIDATES_V126.filter(item => item.channel === channel.id && item.status === "drive-only").length;
         const selectedMaterial = choices.find(item => item.id === draft[channel.materialKey]);
+        const query = channel.id === "skin" ? searchableMaterialText(skinMaterialSearch.trim()) : "";
+        const listed = query ? choices.filter(item => item.id === selectedMaterial?.id ||
+          query.split(/\s+/).every(word =>
+            searchableMaterialText(`${item.label} ${item.sourceFile}`).includes(word))) : choices;
         const sourceReference = phgMaterialReferenceV130(selectedMaterial?.id);
         return <fieldset className={styles.station} key={channel.id} disabled={disabled}>
           <legend>{channel.label}</legend>
@@ -146,15 +155,21 @@ export default function HunterChromaticForgeV113({
               </button>
             ))}
           </div>
-          <label className={styles.materialLabel} htmlFor={"chromatic-material-" + channel.id}>Matière PNG</label>
+          {channel.id === "skin" && <>
+            <label className={styles.materialLabel} htmlFor="skin-material-search">Rechercher une matière de peau</label>
+            <input className={styles.skinMaterialSearch} id="skin-material-search" type="search"
+              value={skinMaterialSearch} onChange={event => setSkinMaterialSearch(event.target.value)} />
+            {query && <small>{listed.length ? `${listed.length} matière${listed.length > 1 ? "s" : ""} affichée${listed.length > 1 ? "s" : ""}` : "Aucun résultat."}</small>}
+          </>}
+          <label className={styles.materialLabel} htmlFor={"chromatic-material-" + channel.id}>Matière de surface</label>
           <select id={"chromatic-material-" + channel.id} value={draft[channel.materialKey] ?? ""}
             onChange={event => change(channel.materialKey, event.target.value || null)}>
             <option value="">Matière du rig d’origine</option>
-            {choices.filter(item => !item.atlas).map(item =>
+            {listed.filter(item => !item.atlas).map(item =>
               <option key={item.id} value={item.id}>{item.label}{item.evidence === "provisional" ? " · provisoire" : ""}</option>
             )}
-            {choices.some(item => item.atlas) && <optgroup label="Études V125–V129 — reconstructions non certifiées 1:1">
-              {choices.filter(item => item.atlas).map(item =>
+            {listed.some(item => item.atlas) && <optgroup label="Études V125–V129 — reconstructions non certifiées 1:1">
+              {listed.filter(item => item.atlas).map(item =>
                 <option key={item.id} value={item.id}>{item.label}</option>
               )}
             </optgroup>}
