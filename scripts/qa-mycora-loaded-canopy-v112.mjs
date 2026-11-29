@@ -153,9 +153,10 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
     data.checkpoints.push({ rest: rest.id, elapsed: landed.elapsed, x: landed.player.x, y: landed.player.y });
   }
   await check('the held Mycora liana preserves pendulum and harvested identity on cold restart', async () => {
-    await hold(['up'], 'reach above the liana rest');
-    await until('held liana', 14, state =>
-      state.player.climbZoneId === vine.id && state.player.y + state.player.height * 0.28 - vine.y <= 120);
+    await hold(['down'], 'lower the grip below the anchor to leave enough rope for a pendulum');
+    await until('held liana with enough length for a pendulum', 14, state =>
+      state.player.climbZoneId === vine.id && (state.player.canopySwing?.supportId === vine.id ||
+        state.player.y + state.player.height * 0.28 - vine.y >= 100));
     await hold(['right'], 'activate a real pendulum');
     await until('native liana swings', 3, state => state.player.canopySwing?.supportId === vine.id);
     await hold([], 'neutralize steering before recording');
