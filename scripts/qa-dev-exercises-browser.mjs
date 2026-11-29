@@ -666,6 +666,7 @@ try {
   await run("terre-gobi-reperes-et-extraction", async () => {
     await open("dev-earth-field");
     const selection = page.getByLabel("Contrat terrestre", { exact: true });
+    await selection.waitFor();
     assert.equal(await selection.locator("option").count(), 56);
     await selection.selectOption("T-CT-13A");
     const field = page.locator('[data-earth-field-active="T-CT-13A"]');
