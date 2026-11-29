@@ -1,0 +1,34 @@
+name: Document the actual LibreOffice round-trip differences
+on:
+  push:
+    branches: [codex/verify-rem112-libreoffice-20261129]
+permissions:
+  contents: read
+jobs:
+  workbook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'f46dee73f641c1b03768cf7d51185e19087cd2a5'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
+            /scripts/qa-workbook-libreoffice-v112.py
+      - name: Check syntax, open, convert, and compare
+        run: |
+          python3 -m py_compile scripts/qa-workbook-libreoffice-v112.py
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y libreoffice-calc poppler-utils
+          python3 scripts/qa-workbook-libreoffice-v112.py --output outputs/qa-rem112-office/report.json
+      - name: Preserve the comparison even on transformation differences
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rem112-v112-libreoffice-roundtrip-diagnostic
+          path: outputs/qa-rem112-office/report.json
+          if-no-files-found: warn
