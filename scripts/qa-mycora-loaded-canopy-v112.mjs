@@ -88,7 +88,7 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
   }
   await page.locator('canvas').last().focus();
   await page.keyboard.press('KeyC');
-  await check('the loaded hunter walks to the entry tree and climbs to its original rest', async () => {
+  await check('the loaded hunter walks to the entry tree and climbs above its original rest', async () => {
     let x = initial.player.x, latestMovement = initial.elapsed, hopUntil = 0;
     await until('walk to entry tree', 28, async state => {
       const dx = center(entry) - center(state.player);
@@ -108,10 +108,20 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
     const climbed = await until('above original entry rest', 18, state =>
       state.player.climbing && state.player.climbZoneId === entry.id && feet(state.player) <= rests[0].y - 18);
     sameCargo(climbed);
-    await hold(['right'], 'release the tree to its branch');
-    await until('leave entry tree', 3, state => !state.player.climbing);
-    await hold([], 'settle on original crown rest');
-    return { support: entry.id, player: (await until('first rest contact', 4, state => standsOn(state.player, rests[0]))).player };
+    return { support: entry.id, player: climbed.player };
+  });
+  await check('hold Up through a real Mycora tree-to-liana jump without returning to the tree', async () => {
+    await hold(['up', 'right', 'jump'], 'hold Up while jumping laterally off the original tree');
+    const flight = await until('hold-based approach is armed in flight', 3, state =>
+      !state.player.climbing && state.canopyTransfer?.departedSupportId === entry.id &&
+      state.canopyTransfer.holdUntilReleased && state.inputs.keyboard.includes('up'));
+    sameCargo(flight);
+    const caught = await until('catch the actual neighbouring liana', 5, state => state.player.climbing);
+    assert.equal(caught.player.climbZoneId, vine.id);
+    assert.equal(caught.canopyTransfer, null);
+    sameCargo(caught);
+    await hold(['up'], 'continue climbing the newly caught liana');
+    return { source: entry.id, target: vine.id, flight: flight.player, catch: caught.player, cargo };
   });
   async function jumpTo(rest) {
     await hold(['right', 'jump'], 'jump toward ' + rest.id);
@@ -123,7 +133,6 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
     sameCargo(landed);
     data.checkpoints.push({ rest: rest.id, elapsed: landed.elapsed, x: landed.player.x, y: landed.player.y });
   }
-  await jumpTo(rests[1]);
   await check('the held Mycora liana preserves pendulum and harvested identity on cold restart', async () => {
     await hold(['up'], 'reach above the liana rest');
     await until('held liana', 14, state =>
@@ -151,6 +160,7 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
     await hold([], 'land on the original liana rest');
     const landed = await until('loaded liana rest', 5, state => standsOn(state.player, rests[1]));
     sameCargo(landed);
+    data.checkpoints.push({ rest: rests[1].id, elapsed: landed.elapsed, x: landed.player.x, y: landed.player.y });
     for (const rest of rests.slice(2)) await jumpTo(rest);
     await until('center on the native terminal trunk', 4, async state => {
       const dx = center(exit) - center(state.player);
