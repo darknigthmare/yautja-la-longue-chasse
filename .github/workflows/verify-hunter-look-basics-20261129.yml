@@ -1,0 +1,79 @@
+name: Qualify the campaign wardrobe and its native keyboard controls
+on:
+  push:
+    branches: [codex/verify-hunter-look-basics-20261129]
+permissions:
+  contents: read
+jobs:
+  wardrobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      ASSET_RACCORDS_SOURCE_COMMIT: '2d2474c475fb81762d06e4650be4ba7af65cb344'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - name: Checkout exact campaign source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '2d2474c475fb81762d06e4650be4ba7af65cb344'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /worker/
+            /types/
+            /build/
+            /desktop/
+            /content/
+            /.openai/
+            /docs/qa/current-integration-20261103/runtime-inputs.json
+            /public/**/manifest.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run layered appearance regression tests and lint changed modules
+        run: |
+          node --experimental-strip-types --test --test-concurrency=1 tests/hunter-look-basics.test.mjs tests/hunter-customization-v146.test.mjs tests/gauntlet-customization-v139.test.mjs
+          node ./node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/HunterLookBasics.tsx app/game/hunterLookAppearance.ts app/game/hunterLookOptions.ts
+      - name: Materialize the official integrated resources
+        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
+      - name: Type-check the campaign
+        run: node node_modules/typescript/bin/tsc --noEmit --incremental false
+      - name: Build the production Next app
+        run: npm run build:production
+      - name: Test native keyboard navigation and reloading
+        env:
+          WITNESS_REF: ${{ github.sha }}
+        run: |
+          git fetch --no-tags --filter=blob:none --depth=1 origin "$WITNESS_REF"
+          git show "$WITNESS_REF:scripts/qa-hunter-look-basics-overlay.mjs" > scripts/qa-hunter-look-basics-overlay.mjs
+          mkdir -p outputs/qa-hunter-look
+          node node_modules/next/dist/bin/next start --port 3134 > outputs/qa-hunter-look/server.log 2>&1 &
+          next_pid=$!
+          trap 'kill "$next_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 90); do
+            if curl --silent --fail http://127.0.0.1:3134/ >/dev/null; then break; fi
+            if ! kill -0 "$next_pid" 2>/dev/null; then cat outputs/qa-hunter-look/server.log; exit 1; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:3134/ >/dev/null
+          export CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
+          node scripts/qa-hunter-look-basics-overlay.mjs
+      - name: Preserve the wardrobe walkthrough
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hunter-look-2d2474c475fb81762d06e4650be4ba7af65cb344
+          path: outputs/qa-hunter-look/
+          if-no-files-found: ignore
