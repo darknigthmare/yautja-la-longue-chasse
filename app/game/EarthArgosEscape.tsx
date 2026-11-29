@@ -13,6 +13,7 @@ type Props = {
   blocked: boolean;
   onOrder(order: EarthArgosOrder): boolean;
 };
+const roomOrder = ["cell", "passage", "control", "roof", "lockers", "lab"] as const;
 const formattedTime = (seconds: number) =>
   Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
 
@@ -74,6 +75,10 @@ export default function EarthArgosEscape({ journal, blocked, onOrder }: Props) {
   return <section className={styles.log} aria-labelledby="earth-argos-room" data-earth-argos={operation.kind}
     data-earth-argos-room={operation.room}>
     <h2 id="earth-argos-room" tabIndex={-1} ref={heading}>{here.label}</h2>
+    <ul className={styles.argosPlan} aria-label="Plan de la base">
+      {roomOrder.map(id => <li key={id} data-argos-plan-room={id}
+        aria-current={id === operation.room ? "location" : undefined}>{ARGOS_ROOMS[id].label}</li>)}
+    </ul>
     <div className={styles.groundInfo}>
       {operation.kind === "escape" && <p data-earth-argos-clock={operation.seconds}>
         Arrivée du clan · {formattedTime(ARGOS_RESCUE_SECONDS - operation.seconds)}
