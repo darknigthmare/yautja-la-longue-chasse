@@ -60,6 +60,45 @@ test("connecting while an attack is held requires neutral before accepting it", 
   assert.equal(f.input.pressed.has("weapon"), true);
 });
 
+test("controller reconnection requires a centered right stick before ordering the hound", () => {
+  const f = fixture();
+  f.primary.axes[2] = 0.9;
+  f.poll();
+  f.poll();
+  assert.equal(f.input.gamepadNeedsNeutral, true);
+  assert.equal(f.input.gamepadHoundOrderV147, null);
+  f.primary.axes[2] = 0;
+  f.poll();
+  f.primary.axes[2] = 0.9;
+  f.poll();
+  assert.equal(f.input.gamepadHoundOrderV147, "drive");
+
+  f.pads[2] = null;
+  assert.equal(f.poll(), "gamepad-disconnected");
+  assert.equal(f.input.gamepadHoundOrderV147, null);
+  f.pads[2] = f.primary;
+  f.poll();
+  f.poll();
+  assert.equal(f.input.gamepadHoundOrderV147, null);
+  f.primary.axes[2] = 0;
+  f.poll();
+  f.primary.axes[2] = -0.9;
+  f.poll();
+  assert.equal(f.input.gamepadHoundOrderV147, "attack");
+});
+
+test("a right-stick order during the pause is discarded without advancing the hunt", () => {
+  const f = fixture();
+  f.poll();
+  const state = { phase: "tracking", paused: true, elapsed: 20 };
+  f.primary.axes[2] = 0.9;
+  f.step(state);
+  assert.equal(state.elapsed, 20);
+  assert.equal(f.input.gamepadHoundOrderV147, null);
+  f.poll();
+  assert.equal(f.input.gamepadHoundOrderV147, null, "a held stick must not regain its queued order");
+});
+
 test("active gamepad loss pauses before simulation time can advance", () => {
   const f = fixture(); f.poll();
   f.primary.axes[0] = 1; f.poll();
@@ -95,7 +134,9 @@ test("a denied gamepad API never crashes or clears keyboard controls", () => {
   f.input.keyboardHeld.add("left");
   assert.equal(f.poll(), "gamepad-disconnected");
   assert.equal(f.input.keyboardHeld.has("left"), true);
+  f.input.houndDirectOrderV147 = "recall";
   assert.equal(f.poll(), null, "disconnection is reported once");
+  assert.equal(f.input.houndDirectOrderV147, "recall", "a HUD order survives absent or denied gamepad polling");
 });
 
 test("Start cannot change the paused state of a finished or dead hunt", () => {
