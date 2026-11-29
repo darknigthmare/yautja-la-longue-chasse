@@ -52,4 +52,3 @@ function chevron(x: number, y: number, u: number, s: number): string {
 export function markColorV146(id: HunterMarkIdV146, chosen: string | null | undefined): string {
   return normalizeHexV146(chosen) ?? HUNTER_MARKS_V146.find(mark => mark.id === id)?.defaultColor ?? "#d6d1c4";
 }
-
