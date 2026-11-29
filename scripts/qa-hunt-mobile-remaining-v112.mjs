@@ -57,7 +57,10 @@ try {
     assert(save?.snapshot?.checkpoint, "La chasse écrit un relevé natif");
     assert.equal(save.missionId, "jungle-vey");
     const { elapsed, player } = save.snapshot.checkpoint;
-    const state = { label, runId: save.runId, sequence: save.sequence, elapsed, x: player.x, y: player.y, health: player.health };
+    const state = {
+      label, runId: save.runId, ownerSaveCreatedAt: save.ownerSaveCreatedAt, encounterRun: save.encounterRun,
+      startedAt: save.startedAt, sequence: save.sequence, elapsed, x: player.x, y: player.y, health: player.health,
+    };
     report.checkpoints.push(state);
     return state;
   };
@@ -137,7 +140,7 @@ try {
       { x: x + width / 3, y: y + height / 2, id: 1 },
       { x: x + width * 2 / 3, y: y + height / 2, id: 2 },
     ] });
-    await page.waitForTimeout(380);
+    await page.waitForTimeout(650);
     await cdp.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
     await page.waitForTimeout(200);
     await onBlur();
@@ -182,13 +185,16 @@ try {
   assert.equal(suspended.runId, before.runId);
   await page.reload({ waitUntil: "domcontentloaded" });
   await openCampaign();
-  await page.getByRole("button", { name: /^(Reprendre la chasse\s*:|Reprendre la chasse suspendue)/ }).first().tap();
+  // A completed planet arrival with its saved hunt opens the checkpoint at startup.
   await canvas.waitFor({ timeout: 90000 });
   if (await paused.isVisible()) await resume.tap();
   await page.waitForTimeout(250);
   await onBlur();
   const restored = await point("reprise à froid de la même chasse");
-  assert.equal(restored.runId, suspended.runId);
+  assert.notEqual(restored.runId, suspended.runId, "La reprise réclame une nouvelle identité d’écriture");
+  assert.equal(restored.ownerSaveCreatedAt, suspended.ownerSaveCreatedAt);
+  assert.equal(restored.encounterRun, suspended.encounterRun);
+  assert.equal(restored.startedAt, suspended.startedAt);
   assert(restored.elapsed >= suspended.elapsed);
   assert(Math.abs(restored.x - suspended.x) < 36, "Le chasseur reprend près du point enregistré");
   await screenshot("03-reprise-chasse");
