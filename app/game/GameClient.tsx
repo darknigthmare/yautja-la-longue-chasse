@@ -76,6 +76,7 @@ import {
 import { HOUND_KENNEL_LOCATION_V147 } from "./systems/huntingHoundsV147";
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
+import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
 import { emptyCustomizationV146, outfitForModeV146 } from "./systems/hunterCustomizationV146";
 import { appearanceForModeV147 } from "./systems/hunterModeAppearanceV147";
 import { createPitPersonalFighterV147 } from "./systems/pitPersonalFighterV147";
@@ -361,7 +362,6 @@ import type {
   GearId,
   HunterAppearance,
   HunterBodyMorphId,
-  LaserColorId,
   Loadout,
   MissionDefinition,
   MissionId,
@@ -739,19 +739,6 @@ const PRESET_MEDIA_LABEL: Record<HunterMedia, string> = {
   comic: "Comic",
   novel: "Roman",
 };
-
-const LASER_COLOR_OPTIONS: ReadonlyArray<{
-  id: LaserColorId;
-  label: string;
-  detail: string;
-  swatch: string;
-}> = [
-  { id: "crimson", label: "Crimson", detail: "Triple pointeur classique", swatch: "#ff302a" },
-  { id: "electric", label: "Électrique", detail: "Optique de poursuite bleue", swatch: "#2989ff" },
-  { id: "amber", label: "Ambre", detail: "Spectre des anciens", swatch: "#ffb12b" },
-  { id: "violet", label: "Violet", detail: "Spectre nocturne", swatch: "#b847ff" },
-  { id: "cyan", label: "Cryo-cyan", detail: "Contraste des mondes glacés", swatch: "#40efff" },
-];
 
 const TROPHY_WORKSHOP_ORDER = [
   "clean",
@@ -5351,6 +5338,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "solo-v70" && hydrated && save.soloV70 && <section inert={settingsOpen} data-solo-v70-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
           <FirstHuntSoloV70 key={save.createdAt} checkpoint={save.soloV70.checkpoint} bindings={save.settings.controlBindings}
+            reducedMotion={reducedMotionV90}
             continueTriad={save.prologue?.templeTriadFirstM017 === true && soloV90NeedsScene(save.soloV90)}
             soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
             masterVolume={save.settings.masterVolume} effectsVolume={save.settings.effectsVolume}
@@ -7001,17 +6989,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
                 <CustomizationSection
                   title="Spectre du laser"
-                  detail="Le biomask conserve la même optique pour le plasmacaster et son réticule, dans le quartier comme en chasse"
+                  detail="Choisis un spectre du biomasque. La palette libre est dans l’onglet Lumières de l’atelier des pièces."
                 >
-                  {LASER_COLOR_OPTIONS.map((option) => (
+                  {HUNTER_LASER_SPECTRA.map((option) => (
                     <AppearanceOption
                       key={option.id}
                       label={option.label}
                       detail={option.detail}
                       swatch={option.swatch}
                       visualId={V6_LASER_VISUAL_BY_COLOR_ID[option.id]}
-                      selected={(save.appearance.laserColorId ?? "crimson") === option.id}
-                      onSelect={() => updateAppearance("laserColorId", option.id)}
+                      selected={!customHunterLaserHex(save.appearance) && hunterLaserSpectrum(save.appearance).id === option.id}
+                      onSelect={() => commitCustomizationV146(current => ({
+                        ...current,
+                        appearance: setHunterLaserAppearance(current.appearance, option.id, null),
+                      }), "Spectre du laser enregistré.")}
                     />
                   ))}
                   <figure className="laser-rank-atlas">

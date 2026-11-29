@@ -1069,6 +1069,22 @@ export class GameAudio {
     }
   }
 
+  /** Original material cues for the Temple's moving stone mechanisms. */
+  templeMechanismM017(cue: "warning" | "moving" | "latched"): void {
+    const now = this.readyTime();
+    if (now === null) return;
+    if (cue === "warning") {
+      this.tone(396, { at: now, duration: .24, endFrequency: 358, gain: .046, type: "sine" });
+      this.tone(517, { at: now + .12, duration: .18, endFrequency: 478, gain: .027, type: "triangle" });
+    } else if (cue === "moving") {
+      this.noise({ at: now, duration: .54, gain: .095, filterType: "bandpass", filterFrequency: 683, endFilterFrequency: 235 });
+      this.tone(128, { at: now, duration: .42, endFrequency: 62, gain: .031, type: "triangle", filterFrequency: 410 });
+    } else {
+      this.noise({ at: now, duration: .13, gain: .095, filterType: "lowpass", filterFrequency: 311, endFilterFrequency: 128 });
+      this.tone(98, { at: now, duration: .16, endFrequency: 49, gain: .059, type: "sine" });
+    }
+  }
+
   /** Resonant local delivery cue through the shared sound-effects mix. */
   townDeliveryBellO6(): void {
     const now = this.readyTime();

@@ -9,7 +9,8 @@ import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
 import { pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import type { HunterPieceIdV146 } from "./hunterPiecesV146";
 import ChromaticSurfaceV113 from "./ChromaticSurfaceV113";
-import { lightColorV146, pieceForArmorSlotV146 } from "./hunterPiecesV146";
+import { pieceForArmorSlotV146 } from "./hunterPiecesV146";
+import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { HunterMarksOverlayV146, SkinPatternSurfaceV146 } from "./HunterCosmeticOverlaysV146";
 import DecalSurfaceV133 from "./DecalSurfaceV133";
 import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
@@ -21,7 +22,6 @@ import type {
   ArmorId,
   GearId,
   HunterAppearance,
-  LaserColorId,
   WeaponId,
 } from "./types";
 import {
@@ -86,14 +86,6 @@ export interface HunterRigPreviewProps {
   debugBones?: boolean;
   heavyWearV146?: CustomizationV146["heavyWear"];
 }
-
-const LASER_COLORS: Readonly<Record<LaserColorId, { solid: string; fade: string; shadow: string }>> = {
-  crimson: { solid: "rgb(255 48 42)", fade: "rgb(255 48 42 / .06)", shadow: "rgb(255 48 42 / .82)" },
-  electric: { solid: "rgb(41 137 255)", fade: "rgb(41 137 255 / .06)", shadow: "rgb(41 137 255 / .82)" },
-  amber: { solid: "rgb(255 177 43)", fade: "rgb(255 177 43 / .06)", shadow: "rgb(255 177 43 / .82)" },
-  violet: { solid: "rgb(184 71 255)", fade: "rgb(184 71 255 / .06)", shadow: "rgb(184 71 255 / .82)" },
-  cyan: { solid: "rgb(64 239 255)", fade: "rgb(64 239 255 / .06)", shadow: "rgb(64 239 255 / .82)" },
-};
 
 const ARMOR_LABEL: Record<ArmorId, string> = {
   scout: "éclaireur",
@@ -549,11 +541,9 @@ export function HunterRigPreview({
     x: muzzle.x + Math.cos(resolvedAimAngle) * reticleDistance,
     y: muzzle.y + Math.sin(resolvedAimAngle) * reticleDistance,
   };
-  const authoredLaser = LASER_COLORS[appearance.laserColorId ?? "crimson"];
-  // V146: a recoloured laser keeps the authored fade and glow structure.
-  const customLaser = lightColorV146(appearance, "laser", authoredLaser.solid);
-  const laserColor = customLaser === authoredLaser.solid ? authoredLaser
-    : { solid: customLaser, fade: customLaser + "00", shadow: customLaser + "aa" };
+  const laserColor = hunterLaserHex(appearance);
+  const ports = maskWorn && appearance.biomaskId ? hunterLaserEmitter(frame, appearance.biomaskId) : null;
+  const laserRays = ports && aiming && showsCaster ? hunterLaserRays(ports, reticle) : null;
 
   return (
     <div
@@ -825,12 +815,6 @@ export function HunterRigPreview({
             62,
             "caster-muzzle",
           )}
-          {registeredLayer(
-            HUNTER_EQUIPMENT_V3.plasma.laser,
-            boneMatrix("casterMuzzle"),
-            63,
-            "caster-laser-emitter",
-          )}
         </>
       )}
 
@@ -899,42 +883,41 @@ export function HunterRigPreview({
         </>
       )}
 
+      {ports && <svg aria-hidden="true" viewBox="0 0 256 384"
+        style={{ ...fullCanvasImage, zIndex: 80, overflow: "visible", pointerEvents: "none" }}>
+        <g data-hunter-laser-emitter="" data-hunter-laser-hex={laserColor}
+          fill={laserColor} opacity={laserRays ? 1 : 0.65}
+          style={{ filter: `drop-shadow(0 0 2px ${laserColor})` }}>
+          {ports.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r={1.1} />)}
+        </g>
+        {laserRays && <g data-rig-slot="laser-beam" data-hunter-laser-hex={laserColor} fill={laserColor}>
+          {laserRays.map(({ origin, point }, index) => <g key={index}>
+            <line data-hunter-laser-beam="" x1={origin.x} y1={origin.y} x2={point.x} y2={point.y}
+              stroke={laserColor} strokeWidth={0.85} opacity={0.52} />
+            <circle cx={point.x} cy={point.y} r={1.5} />
+          </g>)}
+        </g>}
+      </svg>}
+
       {aiming && showsCaster && (
-        <>
-          <span
-            aria-hidden="true"
-            data-rig-slot="laser-beam"
-            style={{
-              position: "absolute",
-              zIndex: 80,
-              left: cssPercentage(muzzle.x, HUNTER_RIG_CANVAS.width),
-              top: cssPercentage(muzzle.y, HUNTER_RIG_CANVAS.height),
-              width: "50%",
-              height: 2,
-              background: `linear-gradient(90deg, ${laserColor.solid}, ${laserColor.fade})`,
-              boxShadow: `0 0 6px ${laserColor.shadow}`,
-              transform: `rotate(${resolvedAimAngle}rad)`,
-              transformOrigin: "left center",
-            }}
-          />
-          <span
-            aria-hidden="true"
-            data-hunter-rig-reticle=""
-            style={{
-              position: "absolute",
-              zIndex: 81,
-              left: cssPercentage(reticle.x, HUNTER_RIG_CANVAS.width),
-              top: cssPercentage(reticle.y, HUNTER_RIG_CANVAS.height),
-              width: "8%",
-              aspectRatio: "1",
-              border: `2px solid ${laserColor.solid}`,
-              borderRadius: "50%",
-              boxShadow: `0 0 0 1px rgb(0 0 0 / .75), 0 0 9px ${laserColor.shadow}`,
-              translate: "-50% -50%",
-              animation: "hunter-rig-v3-reticle 1.25s ease-in-out infinite",
-            }}
-          />
-        </>
+        <span
+          aria-hidden="true"
+          data-hunter-rig-reticle=""
+          data-hunter-laser-hex={laserColor}
+          style={{
+            position: "absolute",
+            zIndex: 81,
+            left: cssPercentage(reticle.x, HUNTER_RIG_CANVAS.width),
+            top: cssPercentage(reticle.y, HUNTER_RIG_CANVAS.height),
+            width: "8%",
+            aspectRatio: "1",
+            border: `2px solid ${laserColor}`,
+            borderRadius: "50%",
+            boxShadow: `0 0 0 1px rgb(0 0 0 / .75), 0 0 9px ${laserColor}aa`,
+            translate: "-50% -50%",
+            animation: "hunter-rig-v3-reticle 1.25s ease-in-out infinite",
+          }}
+        />
       )}
 
       {debugBones &&

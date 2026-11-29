@@ -13,6 +13,19 @@ export const TEMPLE_FACEHUGGER_M017 = '/game/xeno-prime/berceau-v1/sprites/perso
 // The temple uses a shaded view of the existing xenomorph artwork for its captive queen.
 export const TEMPLE_ROYAL_M017 = '/game/xeno-prime/berceau-v1/sprites/personnages/059_matriarche_intacte.png';
 export async function loadTempleArtV70(expanded = false, gallery = false, royal = false):Promise<YouthArtBank>{const bank=await loadYouthArt(YOUTH_ART_MANIFEST),images=new Map(bank.images);await Promise.all([TEMPLE_MODULAR_ATLAS_V70.src,TEMPLE_DRONE_V70,TEMPLE_GUARD_V70,...(expanded ? [TEMPLE_EGG_M017] : []),...(gallery ? [TEMPLE_OPEN_EGG_M017, TEMPLE_FACEHUGGER_M017] : []),...(royal ? [TEMPLE_ROYAL_M017] : [])].map(src=>new Promise<void>((resolve,reject)=>{const image=new Image();image.onload=()=>{images.set(src,image);resolve();};image.onerror=()=>reject(new Error('Image native du temple indisponible : '+src));image.src=src;})));return {...bank,images};}
+/** Deterministic dust follows the already moving architecture in world coordinates. */
+function drawMechanismDust(ctx: CanvasRenderingContext2D, x: number, y: number, tick: number, span: number): void {
+  ctx.save();
+  ctx.fillStyle = "#dbbd8b";
+  for (let index = 0; index < 7; index++) {
+    const age = ((tick + index * 7) % 35) / 35;
+    const offset = ((index * 29) % 61) / 61;
+    ctx.globalAlpha = 0.55 * (1 - age);
+    ctx.fillRect(x + span * offset, y + 24 * age, 2 + index % 2, 2);
+  }
+  ctx.restore();
+}
+
 /** Separate rooms, native original architecture, actual support planes. Native
  * drone drawings are never mirrored: withdrawal keeps its left-facing guard. */
 export function drawFirstHuntSoloV70(ctx:CanvasRenderingContext2D,s:SoloV70State,bank:YouthArtBank|null,reducedMotion:boolean){
@@ -45,6 +58,12 @@ export function drawFirstHuntSoloV70(ctx:CanvasRenderingContext2D,s:SoloV70State
    ctx.restore();
    text('GLYPHE · ' + Math.ceil(preview.remainingTicks / 60) + ' s', SOLO_V70_RECONNECTION.x, 320, '#ffd78b', 14);
  }
+ const bridgeElapsed = soloV70NefDeploymentM017(s);
+ if (!reducedMotion && bridgeElapsed !== null) {
+   for (const platform of soloV70Platforms(s)) {
+     drawMechanismDust(ctx, platform.x, platform.y + 23, bridgeElapsed, platform.width);
+   }
+ }
  const { descent, hunt } = SOLO_V70_DEPTHS_M017;
  const opening = soloV70DepthDoorOpeningM017(s);
  for(const side of ['left','right'] as const){const door=soloV70CampaignPortal(s,s.room,side),to=s.room+(side==='left'?-1:1);if(to<0||to>=s.visited.length)continue;const open=soloV70CanTravel(s,to);
@@ -52,8 +71,10 @@ export function drawFirstHuntSoloV70(ctx:CanvasRenderingContext2D,s:SoloV70State
   if (moving) {
     ctx.save();
     ctx.beginPath();ctx.rect(door.x-110,door.y-245,220,245);ctx.clip();
-    drawTempleModuleV70(ctx,modular,'gate',door.x,door.y-245*(1-opening/descent.openingTicks),245);
+    const edgeY = door.y - 245 * (1 - opening / descent.openingTicks);
+    drawTempleModuleV70(ctx,modular,'gate',door.x,edgeY,245);
     ctx.restore();
+    if (!reducedMotion) drawMechanismDust(ctx, door.x - 95, edgeY, descent.openingTicks - opening, 190);
   } else drawTempleModuleV70(ctx,modular,open?'arch':'gate',door.x,door.y,245);
   text(moving?'VOLET EN MOUVEMENT':open?(to < s.room && s.configuration===3?'SERVICE · ':'VERS · ')+soloV70Room(to).name:'VERROU DU TEMPLE',door.x,Math.max(18,door.y-258),open?'#c6d6b7':'#cbad86',11);}
  if(s.room===0){prop(manifest.props.brazier,160,430,50);marker(900,270,'MARCHES HAUTES');}

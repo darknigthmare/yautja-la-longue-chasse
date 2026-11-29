@@ -11,11 +11,16 @@ const waiting = formationCampaignRoute({ origin: ordered, stop: 'observe' }).sav
 const runtime = homeworldSceneSsrV78();
 const saves = runtime.load('app/game/save.ts');
 const quatza = runtime.load('app/game/systems/quatzaRij.ts');
+const { templeMechanismSoundM017 } = runtime.load('app/game/systems/templeMechanismsM017.ts');
 let completed, carrying;
 
 test('the fifteen-room route reaches four new physical doors and records each observation in order', () => {
-  let opened, warned;
+  let opened, warned, previous;
+  const sounds = [];
   completed = templeCampaignRoute({ origin: waiting, restoreEvery: 61, input(state) {
+    const cue = previous && templeMechanismSoundM017(previous, state);
+    if (cue) sounds.push({ cue, room: state.room });
+    previous = structuredClone(state);
     const extension = state.depthsM017?.extension;
     const gallery = extension?.gallery;
     if (gallery?.openedAt != null && !gallery.screened) opened ??= structuredClone(state);
@@ -26,6 +31,10 @@ test('the fifteen-room route reaches four new physical doors and records each ob
     return templeInput(state);
   } });
   assert(opened);
+  assert.deepEqual(sounds.filter(sound => sound.room === 5).map(sound => sound.cue), ['moving', 'latched']);
+  assert.deepEqual(sounds.filter(sound => sound.room === p.SOLO_V70_RECONNECTION.room).map(sound => sound.cue), ['warning', 'moving', 'latched']);
+  assert.deepEqual(sounds.filter(sound => sound.room === p.SOLO_V70_DEPTHS_M017.descent.room).map(sound => sound.cue), ['moving', 'latched']);
+  assert.equal(templeMechanismSoundM017(previous, previous), null, 'A stationary or paused checkpoint is silent.');
   const restored = p.normalizeSoloV70State(JSON.parse(JSON.stringify(opened)));
   assert.deepEqual(restored.depthsM017.extension.gallery, opened.depthsM017.extension.gallery);
   assert(p.soloV70GalleryThreatM017(restored));
@@ -176,6 +185,19 @@ test('durable observations guard the actual Quatza admission and cannot mint rit
   const imported = saves.parseSaveImport(saves.exportSave(resumed));
   assert.equal(imported.failure, null);
   const begin = { type: 'begin', mode: 'triad', expectedAttempts: 0 };
+  assert.equal(p.soloV70HuntAdmissionM017(prior).kind, 'legacy');
+  assert.equal(p.soloV70HuntAdmissionM017(waiting).evidence, 'temple');
+  assert.equal(p.soloV70AllowsTriadHuntM017(waiting), false);
+  assert.equal(quatza.commitQuatzaRij(waiting, begin).ok, false);
+
+  const queued = temple.commits.find(commit => commit.state.phase === 'debrief').after;
+  assert.equal(p.soloV70HuntAdmissionM017(queued).evidence, 'report');
+  assert.equal(p.soloV70AllowsTriadHuntM017(queued), false);
+
+  const admission = p.soloV70HuntAdmissionM017(imported.save);
+  assert.equal(admission.kind, 'ready');
+  assert.equal(admission.threshold, 'depths');
+  assert.equal(admission.sectors, 15);
   const accepted = quatza.commitQuatzaRij(imported.save, begin);
   assert(accepted.ok);
   assert.equal(accepted.state.expeditions.triad.attempts[0].phase, 'preparation');

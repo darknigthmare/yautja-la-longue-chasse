@@ -85,7 +85,7 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.equal(await page.locator("[data-dev-card]").count(), 21);
+    assert.equal(await page.locator("[data-dev-card]").count(), 22);
     await page.locator("[data-dev-search]").fill("Smart Disc");
     assert.equal(await page.locator("[data-dev-card]").count(), 3);
     await page.locator('[data-dev-launch="dev-forge"]').click();
@@ -193,6 +193,23 @@ try {
     await walkWarp(fortress, "fortress", 0);
     await fortress.locator('[data-fortress-act="returned"]').click();
     await page.locator("[data-warp-fortress-register]").waitFor();
+  });
+  await run("port-de-1715-releve-et-retour", async () => {
+    await open("dev-warp-w03");
+    await page.getByRole("button", { name: "Engager le voyage", exact: true }).click();
+    const harbor = page.locator("[data-warp-harbor]");
+    await harbor.waitFor();
+    assert.equal(await harbor.locator("[data-harbor-action=observed]").isDisabled(), true);
+    await walkWarp(harbor, "harbor", 4);
+    await harbor.locator("[data-harbor-action=observed]").click();
+    await walkWarp(harbor, "harbor", 13);
+    await harbor.locator("[data-harbor-action=copied]").click();
+    await walkWarp(harbor, "harbor", 0);
+    await harbor.locator("[data-harbor-action=returned]").click();
+    const report = page.locator("[data-warp-harbor-register]");
+    await report.waitFor();
+    assert.match(await report.innerText(), /Relevé par le quai principal/);
+    assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
   });
   await run("ouvertures-w02-et-tantalus", async () => {
     for (const [id, target] of [["dev-warp-w02", "W-02"], ["dev-warp-tantalus", "warp-tantalus-2204"]]) {
@@ -446,6 +463,22 @@ try {
     await pieces.getByRole("button", { name: "Confirmer les plaques et les couleurs", exact: true }).click();
     assert.equal(await ringColor.inputValue(), "#e9bc52");
     assert.equal(await pieces.getByRole("button", { name: "Confirmer les couleurs", exact: true }).isDisabled(), true);
+    await pieces.getByRole("tab", { name: "Lumières", exact: true }).click();
+    await pieces.locator('[data-hunter-laser-preset="electric"]').click();
+    const laserControl = pieces.locator("[data-hunter-laser-color]");
+    const spectrum = await laserControl.inputValue();
+    assert.match(spectrum, /^#[a-f\d]{6}$/i);
+    const laser = "#36d1ff";
+    await laserControl.fill(laser);
+    await exercise.getByRole("button", { name: "Viser dans l’aperçu", exact: true }).click();
+    await preview.locator('[data-hunter-laser-emitter][data-hunter-laser-hex="' + laser + '"]').waitFor();
+    await preview.locator('[data-hunter-rig-reticle][data-hunter-laser-hex="' + laser + '"]').waitFor();
+    assert.equal(await preview.locator("[data-hunter-laser-beam]").count(), 3);
+    await pieces.locator("[data-hunter-laser-reset]").click();
+    assert.equal(await laserControl.inputValue(), spectrum);
+    await laserControl.fill(laser);
+    await pieces.getByRole("button", { name: "Confirmer les couleurs", exact: true }).click();
+    assert.equal(await laserControl.inputValue(), laser);
     await preview.screenshot({ path: resolve(output, "apparence-atelier.png") });
 
     await page.locator("[data-dev-appearance-hunt]").click();

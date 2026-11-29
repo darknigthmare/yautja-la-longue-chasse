@@ -328,7 +328,7 @@ Technologie du vaisseau prototype de la Rogue Space Tribe (voir « Warp gate d'a
 | --- | --- | --- |
 | W-01 | Scandinavie viking, 841 (*Killer of Killers*) | fjord en hiver, chasse d'un guerrier champion |
 | W-02 | Japon féodal, 1629 (duel des frères en 1609) (*Killer of Killers*) | château de nuit, duel au sabre |
-| W-03 | 1715 (pistolet de *Predator 2*) | navire et port, trophée d'un capitaine |
+| W-03 | 1715 (pistolet de *Predator 2*) | Première reconnaissance du port et archivage du relevé jouables. Chasse et trophée du capitaine à produire. |
 | W-04 | Grandes Plaines, 1719 (*Prey*) | plaine et forêt, chasse sans technologie lourde |
 | W-05 | 1942 (*Killer of Killers*) | ciel et terrain de bataille aérienne |
 
@@ -3420,3 +3420,29 @@ Le lot de jeu reprend la carte de l’archipel fusionnée sur `main`. La PR #217
 - **Sélecteur de tenue en campagne** · La tenue affiche les six choix et donne accès aux pigments et aux zones. Restaurer une teinte de base conserve les autres couleurs de la pièce. Le focus revient sur la liste après restauration. Les tenues enregistrées et assignées à un mode conservent leur priorité de rendu. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46206156005)
 
 - **Atelier d’apparence et chasse temporaire** · Le banc ouvre les mêmes contrôles de personnalisation, montre le masque porté ou retiré dans l’aperçu et lance une chasse avec la parure confirmée. Le profil de test se réinitialise sur demande. Le banc valide les choix dans la session temporaire. Les recettes de campagne couvrent séparément la restauration durable. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46206156005)
+
+## Lot XV · Optique du chasseur, port de 1715 et contrôles P0
+
+L’inventaire compte 67 missions raccordées, une mission partielle et aucune mission entière observée sans début. Les parcours décrits ici avancent des sous-critères ouverts de ces fiches.
+
+- **Couleur et optique du biomasque** · Cinq spectres et une couleur libre pilotent le laser. La recette Chromium a vérifié le masque Jungle à l’atelier, à bord et en chasse. Le banc permet de viser avec la tenue confirmée. La revue géométrique de toutes les coques conserve son propre suivi. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244072626)
+
+- **Reconnaissance du port de 1715** · W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli. La chasse du capitaine, son trophée et les autres époques conservent leurs critères. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243907412)
+
+- **Dossier du Temple et accès à l’expédition** · Le dossier et la préparation de l’expédition lisent le même état du seuil et du rapport. Les volets, la nef et le contrepoids ont des signaux déclenchés par leurs mouvements. Chromium a rejoué le volet, le seuil avec la triade et la reprise. Le téléphone physique et les chasses qualifiantes du rite restent à vérifier. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243651640)
+
+- **REM112-01 · Guide des gestes de chasse** · Le guide tactile expose les commandes de déplacement, de prise et de reprise de chasse. Les gestes et les messages sont couverts par les recettes de terrain. Le protocole des neuf tâches sur cinq nouveaux joueurs reste à exécuter. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244451437)
+
+- **REM112-02 · Maintiens tactiles Android** · Les maintiens sont rattachés à leurs pointeurs. Le profil Pixel de Chromium joue le déplacement à deux contacts, l’annulation et une reprise en paysage. L’essai sur un téléphone Android physique identifié reste à consigner. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244451437)
+
+- **REM112-03 · Gestes tactiles sous WebKit** · Le profil iPhone de WebKit joue le saut, le changement d’orientation, la reprise de focus et la suspension en chasse. La qualification sur un iPhone physique avec Safari reste à consigner. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244451437)
+
+- **REM112-04 · Neutralité après reconnexion de manette** · Les ordres du stick droit sont isolés des actions du HUD et vidés aux transitions. Les tests du moteur rejouent la reconnexion et la neutralité des deux sticks. Le remappage et le rebranchement restent à jouer sur une manette identifiée en USB ou Bluetooth. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243606009)
+
+- **REM112-05 · Mesure du rendu de chasse** · Une mesure Chromium 1440 × 1000 du build de production a relevé 45 intervalles sur 12 secondes, un p95 de 299,9 ms et un pic de tas JavaScript de 83,6 Mio en rendu logiciel, en début de chasse. La mesure sur le matériel cible et les pics de RAM et VRAM physiques restent ouverts. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244202605)
+
+- **REM112-06 · Chasse complète de Serekh-9** · Chromium a vaincu la Sandmaw à Serekh-9, repris la chasse à 22,3 secondes, extrait le tendon d’échassier et l’a archivé après préparation et relecture dans l’atelier. Le protocole global garde son objectif de huit chasses complètes. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243610118)
+
+- **REM112-07 · Classeur et compatibilité Excel** · Le contrôle OOXML et la reproduction des octets passent. Sur copie, le test LibreOffice de la métadonnée de filtre conserve les 22 plages avec l’option activée. Le nouveau classeur du lot utilise cette option. Une session Microsoft Excel Desktop disponible reste nécessaire pour la clôture. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244406274)
+
+- **REM112-08 · Repli terrestre chargé dans les marais** · Le moteur a joué 900 pixels sous la seconde route de Naraka avec 2,4 kg. La pause, le dépôt, la reprise et le décodage du point de chasse conservent la même pièce. Les parcours complets jusqu’à l’extraction demeurent à qualifier dans la matrice des armures et des charges. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244085856)

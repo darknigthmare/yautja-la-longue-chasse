@@ -38,7 +38,7 @@ test("accès refusé sans quête commune ni module, et sans Adjutant pour commen
   assert.equal(s.warpModuleInstalled, false);
   assert(warp.evaluateWarpDepartureV165(s, full).missing.some(m => m.id === "module"));
   // Une branche non implémentée ne peut pas être choisie.
-  assert.equal(warp.selectWarpBranchV165(readyState(), "W-03").accepted, false);
+  assert.equal(warp.selectWarpBranchV165(readyState(), "W-04").accepted, false);
 });
 
 test("voyage engagé vers W-02, retour réservé même après la perte d'Adjutant", () => {
@@ -207,7 +207,8 @@ test("rendu SSR du panneau et intégration au client", () => {
   assert.match(html, /data-warp-condition="module" data-met="false"/);
   assert.match(html, /W-02 · Japon féodal, 1629/);
   assert.match(html, /data-warp-branch-card="W-01" data-status="jouable"/);
-  assert.match(html, /data-warp-branch-card="W-03" data-status="non-implemente"/);
+  assert.match(html, /data-warp-branch-card="W-03" data-status="jouable"/);
+  assert.match(html, /data-warp-branch-card="W-04" data-status="non-implemente"/);
   const ready = { ...save, warpEpochsV165: ok(warp.departWarpV165(readyState(), full)) };
   const html2 = source.render("app/game/WarpEpochsPanelV165.tsx", { save: ready, onPersist: () => true, onClose: () => {} });
   assert.match(html2, /data-warp-trip="warp-trip-1"/);
@@ -274,4 +275,55 @@ test("R2-M048 garde l’aide bornée et l’observation dans W-02 après le reto
       assert.equal(warp.inspectWarpEpochsV165(bad, owner).status, "invalid-save");
     }
   }
+});
+
+test("W-03 requires each harbor post, returns once and keeps the archived report", () => {
+  const ready = ok(warp.selectWarpBranchV165(readyState(), "W-03"));
+  assert.equal(warp.advanceWarpHarborW03(ready, { kind: "observed", at: 4 }).accepted, false);
+  const gone = ok(warp.departWarpV165(ready, full));
+  assert.equal(warp.advanceWarpHarborW03(gone, { kind: "observed", at: 0 }).accepted, false);
+  assert.equal(warp.advanceWarpHarborW03(gone, { kind: "copied", at: 13 }).accepted, false);
+  const observed = ok(warp.advanceWarpHarborW03(gone, { kind: "observed", at: 4 }));
+  assert.equal(warp.isWarpHarborSuccessorW03(gone, observed), true);
+  const scene = source.render("app/game/WarpEpochsPanelV165.tsx", {
+    save: { ...defaultSave(owner), warpEpochsV165: observed }, onPersist: () => true, onClose: () => {},
+  });
+  assert.match(scene, /data-warp-harbor/);
+  assert.match(scene, /194_caraibes_chaloupe\.png/);
+  assert.equal(warp.advanceWarpHarborW03(observed, { kind: "returned", at: 0 }).accepted, false);
+  const copy = ok(warp.advanceWarpHarborW03(observed, { kind: "copied", at: 13 }));
+  assert.equal(warp.isWarpHarborSuccessorW03(observed, copy), true);
+  assert.equal(warp.advanceWarpHarborW03(copy, { kind: "returned", at: 13 }).accepted, false);
+  const archived = ok(warp.advanceWarpHarborW03(copy, { kind: "returned", at: 0 }));
+  assert.equal(warp.isWarpHarborSuccessorW03(copy, archived), true);
+  assert.equal(warp.isWarpHarborSuccessorW03(observed, archived), false);
+  assert.equal(archived.warpReturnReservation, "utilisee");
+  assert.equal(warp.branchVisitV165(archived, "W-03").trophy, null);
+  assert.equal(warp.advanceWarpHarborW03(archived, { kind: "returned", at: 0 }).accepted, false);
+  const fresh = parseSaveImport(exportSave({ ...defaultSave(owner), warpEpochsV165: archived }));
+  assert.deepEqual(fresh.save?.warpEpochsV165?.branchVisitState["W-03"].harborW03, {
+    tripId: "warp-trip-1", alerted: false, stage: "returned",
+  });
+  const second = ok(warp.departWarpV165(archived, full));
+  assert.equal(warp.advanceWarpHarborW03(second, { kind: "observed", at: 4 }).accepted, false);
+  assert.equal(warp.branchVisitV165(ok(warp.returnFromWarpV165(second)), "W-03").harborW03.stage, "returned");
+});
+
+test("W-02 echo redirects W-03 and an emergency retreat never grants the harbor report", () => {
+  const echo = { id: "fixture-w02-echo", fromBranchId: "W-02", toBranchId: "W-03", text: "Alerte", effect: "Ponton bas" };
+  const ready = ok(warp.selectWarpBranchV165({ ...readyState(), echoes: [echo] }, "W-03"));
+  const gone = ok(warp.departWarpV165(ready, full));
+  const observed = ok(warp.advanceWarpHarborW03(gone, { kind: "observed", at: 4 }));
+  assert.equal(warp.warpHarborAlertedW03(observed), true);
+  assert.equal(warp.advanceWarpHarborW03(observed, { kind: "copied", at: 13 }).accepted, false);
+  const copied = ok(warp.advanceWarpHarborW03(observed, { kind: "copied", at: 9 }));
+  const read = parseSaveImport(exportSave({ ...defaultSave(owner), warpEpochsV165: copied }));
+  assert.equal(read.save?.warpEpochsV165?.branchVisitState["W-03"].harborW03.stage, "copied");
+  const retreat = ok(warp.returnFromWarpV165(copied));
+  assert.equal(warp.isWarpHarborSuccessorW03(copied, retreat), true);
+  assert.equal(warp.branchVisitV165(retreat, "W-03").harborW03, undefined);
+  assert.equal(warp.normalizeWarpEpochsV165(retreat, owner)?.warpReturnReservation, "utilisee");
+  const forged = structuredClone(copied);
+  forged.branchVisitState["W-03"].harborW03.alerted = false;
+  assert.equal(warp.normalizeWarpEpochsV165(forged, owner), null);
 });

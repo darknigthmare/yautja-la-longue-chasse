@@ -118,3 +118,28 @@ export function decideHuntCampaignInputV112(game,tick,memory,strategy='mixed'){
   memory.previousX=player.x;
   return{held:[...new Set(held)],pressed:[...new Set(pressed)],pointer,reason,target};
 }
+
+/** Keep native input neutral while the two-stage Medicomp can run safely. */
+export function coverMedicompTreatmentV112(game, decision){
+  const player=game.player;
+  const treatment=player.medicompTreatment;
+  const requested=decision.pressed.includes('heal')||treatment?.phase==='application';
+  if(!requested&&!treatment)return decision;
+  const withoutHeal={...decision,pressed:decision.pressed.filter(action=>action!=='heal')};
+  if(!player.grounded||player.climbing||player.melee.phase!=='idle'||player.melee.defensePhase!=='neutral'||
+    game.trophyExtracting||game.trophyVictory&&!game.trophyVictory.complete||
+    game.huntRites.operation||game.huntRites.carryingCorpseId||game.riteMenuCorpseId||
+    game.dropShip?.phase==='boarding'||game.dropShip?.phase==='departure')return withoutHeal;
+
+  const centerX=player.x+player.width/2,centerY=player.y+player.height/2;
+  const near=(actor,range)=>actor.active&&actor.alive&&Math.hypot(
+    actor.x+actor.width/2-centerX,actor.y+actor.height/2-centerY)<range;
+  const onHazard=game.world.hazards.some(region=>
+    player.x<region.x+region.width&&player.x+player.width>region.x&&
+    player.y<region.y+region.height&&player.y+player.height>region.y);
+  if(onHazard||game.enemies.some(enemy=>near(enemy,440))||near(game.boss,680))return withoutHeal;
+
+  if(treatment&&!treatment.interrupted)return {held:[],pressed:[],pointer:null,reason:'let the native Medicomp finish'};
+  if(!requested)return withoutHeal;
+  return {held:[],pressed:['heal'],pointer:null,reason:'begin or resume the native Medicomp under cover'};
+}
