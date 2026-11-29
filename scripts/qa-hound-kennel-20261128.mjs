@@ -243,18 +243,61 @@ try {
   await kennel.locator('[data-hound-id="ancien-pisteur"] [data-hound-kennel-action="choose"]').click();
   assert.equal((await saved()).houndsV147.activeHoundId, "ancien-pisteur");
   await kennel.locator('[data-hound-id="' + candidates[0].id + '"] [data-hound-kennel-action="choose"]').click();
+  const editor = kennel.locator('[data-hound-id="' + candidates[0].id + '"] [data-hound-appearance-editor]');
+  const preview = editor.locator("[data-hound-appearance-preview]");
+  const readPreview = () => preview.evaluate(canvas => canvas.toDataURL());
+  async function waitForPaint(previous) {
+    await page.waitForFunction(({ houndId, original }) => {
+      const canvas = document.querySelector('[data-hound-id="' + houndId + '"] [data-hound-appearance-preview]');
+      return canvas?.height === 192 && canvas.toDataURL() !== original;
+    }, { houndId: candidates[0].id, original: previous });
+    return readPreview();
+  }
+  await editor.getByText("Personnaliser", { exact: true }).click();
+  const originalPreview = await waitForPaint(null);
+  const paint = { coat: "#735AC0", marking: "bands", harness: "#43CDA2" };
+  await editor.getByLabel("Teinter le pelage").check();
+  await editor.getByLabel("Couleur du pelage").fill(paint.coat.toLowerCase());
+  const coatPreview = await waitForPaint(originalPreview);
+  await editor.getByLabel("Motif", { exact: true }).selectOption(paint.marking);
+  const markingPreview = await waitForPaint(coatPreview);
+  await editor.getByLabel("Teinter le harnais").check();
+  await editor.getByLabel("Couleur du harnais").fill(paint.harness.toLowerCase());
+  const paintedPreview = await waitForPaint(markingPreview);
+  assert.equal((await saved()).houndsV147.hounds.find(item => item.id === candidates[0].id).appearance, undefined);
+  await editor.getByRole("button", { name: "Enregistrer l’apparence", exact: true }).click();
+  assert.deepEqual((await saved()).houndsV147.hounds.find(item => item.id === candidates[0].id).appearance, paint);
   await page.reload();
   await openKennel();
   assert.equal((await saved()).houndsV147.activeHoundId, candidates[0].id);
   assert.equal((await saved()).profile.clanMarks, 0);
   report.checks.push("Adoption au vrai chenil, débit exact, solde insuffisant, registre des morts, soins gratuits et reprise du chien choisi.");
+  await editor.getByText("Personnaliser", { exact: true }).click();
+  assert.equal(await waitForPaint(null), paintedPreview);
+  assert.deepEqual((await saved()).houndsV147.hounds.find(item => item.id === candidates[0].id).appearance, paint);
+  assert.equal((await saved()).houndsV147.hounds.find(item => item.id === "ancien-pisteur").appearance, undefined);
   await screenshot("02-chenil-repris");
 
+  // Record the actual small canvases drawn by the hunt harness. No hook in the
+  // production renderer is needed to tie the portrait to the in-world actor.
+  await page.addInitScript(() => {
+    const seen = new WeakSet();
+    const draw = CanvasRenderingContext2D.prototype.drawImage;
+    window.__houndProofSprites = [];
+    CanvasRenderingContext2D.prototype.drawImage = function (image, ...coordinates) {
+      if (image instanceof HTMLCanvasElement && image.height === 192 && image.width < 768 && !seen.has(image)) {
+        seen.add(image);
+        window.__houndProofSprites.push(image.toDataURL());
+      }
+      return draw.call(this, image, ...coordinates);
+    };
+  });
   await page.goto(url + harnessPath);
   const briefing = page.getByRole("button", { name: "Commencer la chasse", exact: true });
   await briefing.click();
   const commands = page.locator("[data-hound-current-order]");
   await commands.waitFor();
+  await page.waitForFunction(expected => window.__houndProofSprites.includes(expected), paintedPreview);
   assert.equal(await commands.getAttribute("data-hound-orders-completed"), "0");
   assert(await commands.locator('[data-hound-field-order="track"]').isDisabled());
   const signature = commands.locator('[data-hound-field-order="signature"]');
@@ -279,6 +322,8 @@ try {
   await page.locator('[data-hound-current-order="recall"][data-hound-orders-completed="1"]').waitFor();
   assert.equal(await page.locator('[data-hound-proof-resume="failed"]').count(), 0);
   assert.match(await signature.innerText(), /Charge courte/);
+  await page.waitForFunction(expected => window.__houndProofSprites.includes(expected), paintedPreview);
+  report.checks.push("Les trois couches modifient l’aperçu, la sauvegarde reprend le même chien et HuntCanvas dessine exactement le même sprite après insertion et après reprise.");
   report.checks.push("Le chien adopté rejoint HuntCanvas. Le bouton de rappel exécute l’ordre, le pistage attend le lien requis et le rappel revient après rechargement du checkpoint.");
 
   for (const [id, name, shipId, role, order] of [

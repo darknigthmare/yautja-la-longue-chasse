@@ -25,6 +25,26 @@
 .floor::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%,#ac926b10,#07101370); box-shadow: inset 0 0 80px #000b; }
 .wallLight { position: absolute; left: 42px; right: 42px; height: 4px; z-index: 2; background: linear-gradient(90deg,transparent,#d9a96877 15%,#658c8055 50%,#d9a96877 85%,transparent); box-shadow: 0 9px 26px #c5a36335; pointer-events: none; }
 .floorRim { position: absolute; left: 0; width: 100%; height: 22px; z-index: 1000; border-top: 2px solid #74613a; background: url('/game/ship-interior/v22/floor-edge.webp') center 43% / 400px 268px repeat-x; pointer-events: none; }
+.galleryLight {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  height: 5px;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent, var(--ship-gallery-light) 16% 84%, transparent);
+  box-shadow: 0 11px 44px 7px color-mix(in srgb, var(--ship-gallery-light) 42%, transparent);
+  pointer-events: none;
+}
+
+.world .bridgeBanner {
+  position: absolute;
+  top: 45px;
+  left: 39%;
+  width: 78px;
+  height: 125px;
+  z-index: 4;
+}
+
 .roomGlyph { position: absolute; top: 93px; left: 65px; font: 600 36px monospace; letter-spacing: .12em; color: #b8ab7f50; z-index: 3; pointer-events: none; }
 .fixture,.actor,.door { position: absolute; width: 0; height: 0; }
 .fixture,.actor { pointer-events: none; }
@@ -51,6 +71,57 @@
 .trophy { position: absolute; width: 120px; height: 150px; z-index: 5; display: grid; align-content: start; justify-items: center; text-align: center; pointer-events: none; }
 .trophy img { width: 104px; height: 120px; object-fit: contain; filter: drop-shadow(0 7px 6px #000); }
 .trophy span { width: 155px; color: #c9c0a3; font-size: 11px; }
+.trophy[data-ship-trophy-mount] { isolation: isolate; }
+.trophy[data-ship-trophy-mount] img {
+  position: relative;
+  filter: drop-shadow(0 7px 6px #000) drop-shadow(0 0 8px var(--trophy-light));
+}
+.trophyLight {
+  position: absolute;
+  width: 170px;
+  height: 125px;
+  top: -6px;
+  left: -25px;
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--trophy-light) 74%, transparent), transparent 70%);
+}
+.trophyMount {
+  position: absolute;
+  width: 76px;
+  height: 72px;
+  left: 22px;
+  top: 27px;
+  border: 2px solid color-mix(in srgb, var(--trophy-support) 70%, #0e0d0b);
+  border-radius: 10px 10px 22px 22px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--trophy-support) 72%, #f4e4c3), var(--trophy-support) 24%, #191611);
+  box-shadow: 0 4px 8px #000b, inset 0 -3px 3px #0008;
+}
+.trophy[data-ship-trophy-mount="pedestal"] .trophyMount {
+  width: 112px;
+  height: 18px;
+  left: 4px;
+  top: 103px;
+  border-radius: 2px 2px 6px 6px;
+}
+.trophy[data-ship-trophy-mount="cradle"] .trophyMount {
+  width: 106px;
+  height: 42px;
+  left: 7px;
+  top: 74px;
+  border-radius: 5px 5px 30px 30px;
+  border-width: 5px 5px 12px;
+  background: transparent;
+}
+.trophyPatina {
+  position: absolute;
+  width: 104px;
+  height: 120px;
+  top: 0;
+  left: 8px;
+  background: var(--trophy-patina);
+  mask: var(--trophy-image) center / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .5;
+}
 .doorVoid { position: absolute; left: -58px; top: -195px; width: 116px; height: 195px; background: linear-gradient(180deg,#04090a,#182724); border-bottom: 3px solid #a7ae77; box-shadow: inset 0 0 22px #8fb7a322; }
 .sidePassage { position: absolute; top: -82px; width: 98px; height: 133px; background: linear-gradient(90deg,#04090b,#45504a44); border-top: 4px solid #677268; border-bottom: 7px solid #666452; box-shadow: 0 -10px 15px #0005,0 11px 15px #0007; pointer-events: none; }
 .door[data-door-side='west'] .sidePassage { right: -16px; }

@@ -19,6 +19,8 @@
  * (`houndKennelV147.ts`); the hunt drives the field simulation below.
  */
 
+import { hasHoundAppearance, normalizeHoundAppearance, type HoundAppearance } from "./houndAppearance";
+
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   v !== null && typeof v === "object" && !Array.isArray(v);
 
@@ -159,6 +161,7 @@ export interface HoundV147 {
   name: string;
   /** Visual reference in companionCatalogueV56, when one was chosen. */
   catalogueId: string | null;
+  appearance?: HoundAppearance;
   bond: number;
   condition: HoundConditionV147;
   /** Last session that changed the bond and how much it already gave. */
@@ -197,8 +200,10 @@ export function normalizeHoundV147(raw: unknown): HoundV147 | null {
   const sessionId = typeof raw.sessionId === "string" && raw.sessionId ? raw.sessionId.slice(0, 120) : null;
   const sessionGain = sessionId && typeof raw.sessionGain === "number" && Number.isFinite(raw.sessionGain)
     ? Math.max(0, Math.min(HOUND_SESSION_GAIN_CAP_V147, Math.floor(raw.sessionGain))) : 0;
+  const appearance = normalizeHoundAppearance(raw.appearance);
   return {
     id: raw.id, name,
+    ...(appearance && hasHoundAppearance(appearance) ? { appearance } : {}),
     catalogueId: typeof raw.catalogueId === "string" && ID_PATTERN.test(raw.catalogueId) ? raw.catalogueId : null,
     bond: clampBondV147(raw.bond),
     condition,
@@ -234,7 +239,7 @@ export function isFutureHuntingHoundsV147(source: unknown): boolean {
 
 export type HoundRefusalV147 =
   | "unknown-hound" | "dead" | "wounded" | "not-wounded" | "not-at-kennel"
-  | "already-recruited" | "fallen-identity" | "invalid-id" | "roster-full";
+  | "already-recruited" | "fallen-identity" | "invalid-id" | "roster-full" | "invalid-appearance";
 
 export type HoundChangeV147 =
   | { readonly ok: true; readonly state: HuntingHoundsV147 }
@@ -246,6 +251,24 @@ const replaceHound = (state: HuntingHoundsV147, hound: HoundV147): HuntingHounds
   if (hound.condition === "dead" && next.activeHoundId === hound.id) delete next.activeHoundId;
   return next;
 };
+
+/** Change the paint of a living companion without disturbing its campaign state. */
+export function customizeHoundV147(state: HuntingHoundsV147, houndId: string, raw: unknown): HoundChangeV147 {
+  const hound = state.hounds.find(entry => entry.id === houndId);
+  if (!hound) return { ok: false, reason: "unknown-hound" };
+  if (hound.condition === "dead") return { ok: false, reason: "dead" };
+  const appearance = normalizeHoundAppearance(raw);
+  if (!appearance) return { ok: false, reason: "invalid-appearance" };
+
+  if (hound.appearance && hound.appearance.coat === appearance.coat && hound.appearance.marking === appearance.marking &&
+      hound.appearance.harness === appearance.harness) return { ok: true, state };
+  if (!hound.appearance && !hasHoundAppearance(appearance)) return { ok: true, state };
+
+  const changed = { ...hound };
+  if (hasHoundAppearance(appearance)) changed.appearance = appearance;
+  else delete changed.appearance;
+  return { ok: true, state: replaceHound(state, changed) };
+}
 
 /** Entry point for a future recruitment flow; a fallen identity stays fallen. */
 export function recruitHoundV147(

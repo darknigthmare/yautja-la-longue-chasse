@@ -331,6 +331,7 @@ import {
   type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
 } from "./systems/huntingHoundsV147";
 import { BRECHE_HOUND_ID_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
+import { FIELD_HOUND_SPRITE_V147, renderHoundAppearance } from "./houndAppearanceCanvas";
 import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import { HuntWristcomp } from "./HuntWristcomp";
 import {
@@ -844,7 +845,7 @@ interface InputHub {
 interface GameState {
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
-  houndV147?: { name: string; bond: number };
+  houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
   /** Prey the hound marked, shown above it for a few seconds. */
   houndMarkV147?: HoundMarkV147 | null;
   houndFacingV147?: -1 | 1;
@@ -11428,7 +11429,7 @@ function attachHoundV147(state: GameState, hound: HoundV147): void {
   // Field coordinates are at ground level (feet), like the hunter's and the prey's.
   const at = { x: state.player.x + state.player.width / 2 - 40, y: state.world.floorY };
   state.houndFieldV147 = createHoundFieldV147(hound, at);
-  state.houndV147 = { name: hound.name, bond: hound.bond };
+  state.houndV147 = { name: hound.name, bond: hound.bond, appearance: hound.appearance };
   state.houndMarkV147 = null;
 }
 
@@ -11539,8 +11540,6 @@ function houndUiV147(state: GameState): HoundUiV147 | null {
     wounded: field.wounded, dead: field.dead };
 }
 
-const FIELD_HOUND_SPRITE_V147 = "/game/hounds/v147/field-hound.webp";
-
 function drawHoundV147(
   context: CanvasRenderingContext2D, state: GameState,
   portrait?: HTMLImageElement | null, entry?: HoundCatalogueEntryV147,
@@ -11571,7 +11570,10 @@ function drawHoundV147(
     const sourceHeight = bottom - top;
     const height = 54;
     const width = height * sourceWidth / sourceHeight;
-    context.drawImage(portrait, left, top, sourceWidth, sourceHeight, -width / 2, -height, width, height);
+    const appearance = state.houndV147?.appearance;
+    const painted = appearance && renderHoundAppearance(portrait, appearance, entry);
+    if (painted) context.drawImage(painted, -width / 2, -height, width, height);
+    else context.drawImage(portrait, left, top, sourceWidth, sourceHeight, -width / 2, -height, width, height);
   } else {
     context.fillStyle = "#2a1d17";
     context.strokeStyle = "#0d0907";

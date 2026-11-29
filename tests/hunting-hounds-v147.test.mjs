@@ -410,3 +410,39 @@ test("an active scent marker keeps its deadline and belongs only to the recorded
   assert.equal(m.restoreHoundMarkV147(mark, restoredField, checkpoint.elapsed, [{ ...prey, active: false }]), null);
   assert.equal(m.restoreHoundMarkV147(undefined, restoredField, checkpoint.elapsed, [prey]), null);
 });
+
+test("le chenil conserve trois réglages propres au chien dans la sauvegarde et autorise leur remise à zéro", async () => {
+  const m = await bundle;
+  const base = m.defaultSave("2026-11-29T09:00:00.000Z");
+  const [first, second] = m.HOUND_CATALOGUE_V147;
+  base.houndsV147 = m.recruitAtKennelV147(base.houndsV147,
+    { catalogueId: first.id, locationId: m.HOUND_KENNEL_LOCATION_V147 }).state;
+  base.houndsV147 = m.recruitAtKennelV147(base.houndsV147,
+    { catalogueId: second.id, locationId: m.HOUND_KENNEL_LOCATION_V147 }).state;
+  const original = base.houndsV147;
+  assert.equal(Object.hasOwn(m.normalizeSave(base).houndsV147.hounds[0], "appearance"), false);
+
+  const action = { type: "customize", houndId: first.id, appearance: { coat: "#63a879", marking: "bands", harness: "#f2bd64" } };
+  assert.equal(m.applyKennelActionV147(base, action, "CITY-01").reason, "not-at-kennel");
+  assert.equal(m.applyKennelActionV147(base, { ...action, houndId: "absent" }, m.HOUND_KENNEL_LOCATION_V147).reason, "unknown-hound");
+  assert.equal(m.applyKennelActionV147(base, { ...action, appearance: { ...action.appearance, harness: "red" } },
+    m.HOUND_KENNEL_LOCATION_V147).reason, "invalid-appearance");
+  const changed = m.applyKennelActionV147(base, action, m.HOUND_KENNEL_LOCATION_V147);
+  assert.equal(changed.ok, true);
+  assert.equal(changed.clanMarks, base.profile.clanMarks);
+  assert.equal(changed.houndsV147.activeHoundId, first.id);
+  assert.equal(changed.houndsV147.hounds[1], original.hounds[1]);
+  const parsed = m.parseSaveImport(JSON.stringify({ ...base, houndsV147: changed.houndsV147 }));
+  assert.ok(parsed.save, parsed.failure);
+  const restored = parsed.save.houndsV147;
+  assert.deepEqual(restored.hounds[0].appearance, { coat: "#63A879", marking: "bands", harness: "#F2BD64" });
+  assert.equal(restored.hounds[0].bond, original.hounds[0].bond);
+  assert.equal(restored.hounds[0].condition, original.hounds[0].condition);
+
+  const reset = m.applyKennelActionV147(parsed.save, { ...action, appearance: { coat: null, marking: "none", harness: null } },
+    m.HOUND_KENNEL_LOCATION_V147);
+  assert.deepEqual(reset.houndsV147, original);
+  const fallen = m.killHoundV147(restored, first.id, base.createdAt).state;
+  assert.equal(m.applyKennelActionV147({ ...base, houndsV147: fallen }, action, m.HOUND_KENNEL_LOCATION_V147).reason, "dead");
+  assert.deepEqual(m.normalizeHoundV147({ ...original.hounds[0], appearance: { ...action.appearance, marking: 999 } }), original.hounds[0]);
+});

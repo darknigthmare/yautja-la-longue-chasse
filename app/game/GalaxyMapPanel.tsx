@@ -63,6 +63,7 @@ import {
   matchingControlActions,
   type ControlBindings,
 } from "./systems/controlBindings";
+import ShipHullImage from "./ShipHullImage";
 import {
   shipForId,
   shipTopAssetPath,
@@ -77,6 +78,7 @@ import type {
 export interface GalaxyMapPanelProps {
   missionProgress: Readonly<Record<MissionId, MissionProgress>>;
   selectedShipId: ShipId;
+  shipHullPaint?: string | null;
   controlBindings?: ControlBindings;
   /** Freeze navigation and input while a higher-priority dialog owns the UI. */
   suspended?: boolean;
@@ -202,6 +204,7 @@ function movementVector(
 export default function GalaxyMapPanel({
   missionProgress,
   selectedShipId,
+  shipHullPaint = null,
   controlBindings = DEFAULT_CONTROL_BINDINGS,
   suspended = false,
   initialState,
@@ -849,12 +852,7 @@ export default function GalaxyMapPanel({
                 } as CSSProperties}
                 aria-label={`${selectedShip.name}, ${flightMessage}`}
               >
-                <img
-                  src={shipTopAssetPath(selectedShip.id)}
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                />
+                <ShipHullImage src={shipTopAssetPath(selectedShip.id)} alt="" paint={shipHullPaint} />
                 <span aria-hidden="true" />
               </div>
 

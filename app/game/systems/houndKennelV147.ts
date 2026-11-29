@@ -9,10 +9,11 @@ import catalogue from "../data/companionCatalogueV56.json";
 import residentArt from "../../../public/game/companions/actors-v1/manifest.json";
 import additionalResidentArt from "../data/residentHoundArtV147.json";
 import type { ShipId } from "../shipCatalogue";
+import type { HoundAppearance } from "./houndAppearance";
 import { companionResidencePresence, type CompanionCampaign } from "./companionResidence";
 import {
   HOUND_KENNEL_LOCATION_V147, HOUNDS_MAX_V147, activeHoundV147, emptyHuntingHoundsV147,
-  healHoundAtKennelV147, recruitHoundV147, selectHoundForHuntV147, isResidentHoundIdV147, RESIDENT_HOUND_IDS_V147,
+  customizeHoundV147, healHoundAtKennelV147, recruitHoundV147, selectHoundForHuntV147, isResidentHoundIdV147, RESIDENT_HOUND_IDS_V147,
   type HoundChangeV147, type HoundRefusalV147, type HuntingHoundsV147, type ResidentHoundIdV147,
 } from "./huntingHoundsV147";
 
@@ -115,7 +116,8 @@ export type KennelRefusalV147 = HoundRefusalV147 | "unknown-identity" | "invalid
 export type HoundKennelActionV147 =
   | { type: "recruit"; catalogueId: string; name: string }
   | { type: "choose"; houndId: string | null }
-  | { type: "heal"; houndId: string };
+  | { type: "heal"; houndId: string }
+  | { type: "customize"; houndId: string; appearance: HoundAppearance };
 
 type KennelSaveChangeV147 =
   | { ok: true; houndsV147: HuntingHoundsV147; clanMarks: number; message: string }
@@ -195,11 +197,21 @@ export function applyKennelActionV147(
   const namedResident = isResidentHoundIdV147(catalogueId);
   if (namedResident && !residentHoundAdmittedV147(admissions, catalogueId))
     return { ok: false, reason: `${catalogueId}-campaign-required` };
-  const change = action.type === "recruit"
-    ? recruitAtKennelV147(current, { ...action, locationId }, admissions)
-    : action.type === "choose"
-      ? chooseAtKennelV147(current, action.houndId, locationId)
-      : healAtKennelV147(current, action.houndId, locationId);
+  let change: KennelChangeV147;
+  switch (action.type) {
+    case "recruit":
+      change = recruitAtKennelV147(current, { ...action, locationId }, admissions);
+      break;
+    case "choose":
+      change = chooseAtKennelV147(current, action.houndId, locationId);
+      break;
+    case "heal":
+      change = healAtKennelV147(current, action.houndId, locationId);
+      break;
+    case "customize":
+      change = customizeHoundV147(current ?? emptyHuntingHoundsV147(), action.houndId, action.appearance);
+      break;
+  }
   if (!change.ok) return change;
 
   const price = action.type === "recruit" && !namedResident ? HOUND_KENNEL_ADOPTION_PRICE_V147 : 0;
@@ -215,6 +227,9 @@ export function applyKennelActionV147(
       : `L’accord de ${hound!.name} est inscrit au registre de chasse.`,
   };
 
+  if (action.type === "customize") {
+    return { ok: true, houndsV147, clanMarks: balance, message: `Apparence de ${hound!.name} enregistrée.` };
+  }
   const message = action.type === "heal" ? `${hound!.name} est rétabli.`
     : hound ? `${hound.name} t’accompagnera à la prochaine chasse.` : "Aucun chien choisi pour la prochaine chasse.";
   return { ok: true, houndsV147, clanMarks: balance, message };
@@ -237,5 +252,6 @@ export function kennelRefusalTextV147(reason: KennelRefusalV147): string {
     case "not-wounded": return "Ce chien n’a pas besoin de soins.";
     case "unknown-hound": return "Ce chien n’est pas des tiens.";
     case "invalid-id": return "Identité de chien invalide.";
+    case "invalid-appearance": return "Les réglages d’apparence du chien sont invalides.";
   }
 }
