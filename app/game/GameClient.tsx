@@ -36,7 +36,10 @@ import { applyPathMissionActionV158, applySceneActionWithStockV158, buyMaterialV
 import { houseTransitionChooseV151, houseTransitionStepV151, isFutureOriginV151, originOfSaveV151 } from "./systems/originsV151";
 import { emptyResidenceLifeV150, guestsInSceneV150, inspectThresholdMarkV150, inviteGuestV150, isFutureResidenceLifeV150, normalizeResidenceLifeV150, readReminderV150, settleResidenceLifeV150 } from "./systems/residenceLifeV150";
 import { actMobility, mobilityTrophyHallSlots, type MobilityCommand } from "./systems/mobility/ledger";
-import { advanceHeritageLineageV152, moveHeritageWeaponV152, sealHeritageTestamentV152, type HeritageLineageAttemptV152 } from "./systems/heritageV152";
+import {
+  advanceHeritageLineageV152, heritageFieldRouteV152, moveHeritageWeaponV152, normalizeHeritageV152,
+  recordHeritageFieldV152, sealHeritageTestamentV152, type HeritageFieldReadingV152, type HeritageLineageAttemptV152,
+} from "./systems/heritageV152";
 import HeritagePanelV152, { type HeritageActionV152 } from "./HeritagePanelV152";
 import { closeHardcoreChronicleV155, hardcoreStatusV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import HardcoreChroniclePanelV155, { type HardcoreCloseChoiceV155 } from "./HardcoreChroniclePanelV155";
@@ -2393,6 +2396,22 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return persistSocialProgress({ heritageV152: change.state })
       ? { ok: true, message: change.message }
       : { ok: false, message: "Preuve en attente. Vérifie la sauvegarde puis réessaie." };
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
+    persistSocialProgress, screen, settingsOpen]);
+
+  const commitHeritageFieldReadingV152 = useCallback((reading: HeritageFieldReadingV152) => {
+    const current = saveRef.current;
+    const session = activeHuntSessionRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "mission" ||
+        !gameFocusedV89 || settingsOpen || campaignSaveBusy || archiveTransferBusy || archiveRecoveryIssue ||
+        missionSettlementRef.current || !session || session.missionId !== reading.missionId ||
+        session.ownerSaveCreatedAt !== current.createdAt)
+      return { ok: false, message: "La lecture attend une chasse active sur le terrain attesté." };
+    const change = recordHeritageFieldV152(current, reading);
+    if (!change.ok) return { ok: false, message: change.reason };
+    return persistSocialProgress({ heritageV152: change.state })
+      ? { ok: true, message: change.message }
+      : { ok: false, message: "Lecture en attente. Vérifie la sauvegarde puis relève la balise." };
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
     persistSocialProgress, screen, settingsOpen]);
 
@@ -5275,6 +5294,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     WEAPONS.find((weapon) => weapon.id === save.loadout.weaponIds[1]) ??
     WEAPONS[0];
   const activeMissionSave = huntRuntimeSave ?? save;
+  const lineageField = useMemo(() => heritageFieldRouteV152(
+    normalizeHeritageV152(save.heritageV152, save.createdAt)?.inheritance ?? null,
+  ), [save.createdAt, save.heritageV152]);
   const arrivalVisualSave = save.planetArrivalRun ? normalizeHuntConfiguration(save, save.planetArrivalRun) ?? save : save;
   const selectedArmor =
     ARMORS.find((armor) => armor.id === save.loadout.armorId) ?? ARMORS[0];
@@ -6310,6 +6332,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <details open={!newGamePhase} data-full-hunt-briefing>
                 <summary>Briefing complet, objectifs, code et équipement</summary>
                 <p>{selectedMission.briefing}</p>
+                {lineageField?.stage === "travel" && lineageField.missionId === selectedMission.id && (
+                  <p className="source-badge" data-lineage-field-briefing>
+                    Enquête de lignée · Relève la balise de {lineageField.hunterName} sur l’approche de {lineageField.planetName}.
+                  </p>
+                )}
                 {selectedMission.id === "jungle-vey" && (
                   <p className="source-badge">
                     Exploration permanente ·{" "}
@@ -7641,6 +7668,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             inventory={activeMissionSave.inventory}
             explorationProgress={activeMissionSave.exploration}
             onExplorationProgress={persistExplorationProgress}
+            heritageFieldRoute={lineageField}
+            onHeritageFieldReading={commitHeritageFieldReadingV152}
             appearance={campaignAppearanceV146(activeMissionSave)}
             heavyWearV146={activeMissionSave.customizationV146?.heavyWear}
             gauntletVariantId={huntResumePayload?.gauntletVariantId ?? hunterGauntlet.equippedId}
