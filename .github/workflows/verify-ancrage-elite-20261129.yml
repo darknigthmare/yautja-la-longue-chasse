@@ -1,0 +1,62 @@
+name: Ancrage Elite · arrivée, reprise et mise en service
+on:
+  push:
+    branches: [codex/verify-ancrage-elite-20261129]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '${{ github.sha }}'
+          fetch-depth: 8
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /types/
+            /lib/
+            /scripts/
+            /public/**/*.json
+            /public/**/*.geojson
+            /docs/
+            /content/the-pit/
+            /.openai/
+            /build/
+            /public/game/ships/
+            /public/game/ship-interior/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/backgrounds/ship-hub-v4.webp
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate changed application and migration
+        run: |
+          git diff --check b318a01c3993f29a2cc00c0a731ad2c4408831d0^ b318a01c3993f29a2cc00c0a731ad2c4408831d0
+          node --test tests/ship-appearance.test.mjs tests/player-anchorage.test.mjs tests/ship-interior-25d.test.mjs
+          npx --no-install eslint app/game/systems/playerAnchorage.ts app/game/PlayerAnchorage.tsx app/game/systems/shipAppearance.ts app/game/ShipHullImage.tsx app/game/ShipAppearancePanel.tsx app/game/ShipHub.tsx app/game/GalaxyMapPanel.tsx app/game/ShipInterior25D.tsx app/game/GameClient.tsx app/game/save.ts app/game/types.ts
+      - name: Verify native GameClient in Chromium
+        if: ${{ !cancelled() }}
+        run: node scripts/qa-player-anchorage-browser.mjs
+      - name: TypeScript validation
+        if: ${{ !cancelled() }}
+        run: |
+          node node_modules/next/dist/bin/next typegen
+          node --max-old-space-size=3300 node_modules/typescript/bin/tsc --noEmit --incremental false
+      - name: Save browser receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: player-anchorage-chromium
+          path: outputs/qa-player-anchorage/
+          if-no-files-found: warn
