@@ -12,13 +12,13 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: '2d96e8e6caa670666a6184ae338b907ccd77ee86'
+      ASSET_RACCORDS_SOURCE_COMMIT: 'c9074ff2f497a5d26d5fa21f937a1786b0236c9b'
       BASE_COMMIT: '63b49bdaa840fafdef2d7b9f717f3d1170eb277b'
     steps:
       - name: Checkout the exact candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '2d96e8e6caa670666a6184ae338b907ccd77ee86'
+          ref: 'c9074ff2f497a5d26d5fa21f937a1786b0236c9b'
           persist-credentials: false
           fetch-depth: 12
           filter: blob:none
@@ -355,8 +355,11 @@ jobs:
           mapfile -t files < <(git diff --name-only "${BASE_COMMIT}" HEAD -- app scripts tests | sed -nE '\.(ts|tsx|mjs)$/p')
           if ((${#files[@]} > 0)); then node_modules/.bin/eslint "${files[@]}"; fi
       - name: Build with the command from vercel.json
+        id: build
+        if: ${{ !cancelled() }}
         run: node scripts/build-production-v94.mjs
       - name: Serve production and fly and burrow in Chromium
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
           DEV_EXERCISES_EXTERNAL_SERVER: '1'
           DEV_EXERCISES_ORIGIN: http://127.0.0.1:4219

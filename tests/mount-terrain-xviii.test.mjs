@@ -77,8 +77,15 @@ function playLeg(save, inputFor, finished) {
 
 function restore(save) {
   const values = new Map();
-  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
-  assert.ok(saves.writeSaveWithStatus(save, storage).persisted);
+  const storage = {
+    get length() { return values.size; },
+    key: index => [...values.keys()][index] ?? null,
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, String(value)),
+    removeItem: key => values.delete(key),
+  };
+  const receipt = saves.writeSaveWithStatus(save, storage);
+  assert.ok(receipt.persisted, receipt.failure);
   const restored = saves.loadSaveWithStatus(storage).save;
   assert.deepEqual(restored.mountRidesV156, save.mountRidesV156);
   assert.deepEqual(saves.parseSaveImport(saves.exportSave(restored)).save.mountRidesV156, save.mountRidesV156);
