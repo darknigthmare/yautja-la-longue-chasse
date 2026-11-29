@@ -35,6 +35,7 @@ jobs:
             /content/
             /.openai/
             /docs/qa/current-integration-20261103/runtime-inputs.json
+            /public/game/assets/v139/rig-gauntlets/
             /public/**/manifest.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -42,12 +43,12 @@ jobs:
           node-version: '22'
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Materialize the official integrated resources
+        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
       - name: Run layered appearance regression tests and lint changed modules
         run: |
           node --experimental-strip-types --test --test-concurrency=1 tests/hunter-look-basics.test.mjs tests/hunter-customization-v146.test.mjs tests/gauntlet-customization-v139.test.mjs
           node ./node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/HunterLookBasics.tsx app/game/hunterLookAppearance.ts app/game/hunterLookOptions.ts
-      - name: Materialize the official integrated resources
-        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
       - name: Type-check the campaign
         run: node node_modules/typescript/bin/tsc --noEmit --incremental false
       - name: Build the production Next app
