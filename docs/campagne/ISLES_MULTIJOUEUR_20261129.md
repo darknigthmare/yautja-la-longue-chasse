@@ -20,8 +20,21 @@ Le code est dans `app/game/isles/islesRealtimeV1.ts`, et le branchement dans le 
 | `kill` | à chaque mise à mort | identifiant de la personne ou de l'animal, sorte | le corps est marqué mort chez eux aussi |
 | `clock` | toutes les 5 s, par le doyen | heure du monde | les horloges s'alignent : jour, nuit, météo et transports identiques |
 | `event` | quand le doyen force un événement | identifiant de l'événement | il commence chez tous |
+| `mission` | quand une mission commence, avance, réussit ou échoue | identifiant de la mission, numéro de l'étape, état (`started`, `step`, `done`, `failed`) | la salle suit la même mission, à la même étape |
+| `trophy` | à chaque mise à mort | cible, tueur, honneur, faute ou non, compagnons à portée et leur distance | chacun reçoit sa part d'honneur |
+| `say` | quand un chasseur parle, une fois par seconde au plus | l'identifiant d'une phrase de la liste | la phrase s'affiche avec son auteur |
 
 Chaque message est vérifié à l'arrivée : type, bornes des nombres et longueur des textes. Un message invalide est ignoré.
+
+## 2 bis. Chasser ensemble
+
+- **La mission de la salle.** Le doyen mène la mission. Il la lance, et son message fait foi, même pour revenir en arrière ou déclarer un échec. Un compagnon peut seulement faire avancer la mission suivie : si son étape est plus loin, toute la salle la rejoint. Un compagnon ne lance pas d'autre mission et ne la fait pas échouer. Quand la mission réussit, tous ceux qui la suivaient reçoivent sa récompense, une seule fois. Le doyen redit la mission en cours quand un chasseur entre.
+- **L'honneur partagé.** Celui qui tue garde l'essentiel : 75 % de l'honneur. Les compagnons à 40 m ou moins, dans le même lieu, se partagent le reste à parts égales. Seul, le tueur garde tout. Le total reste l'honneur de la mise à mort. Une faute (un civil) ne donne d'honneur à personne, et sa pénalité reste au fautif. Le trophée revient au tueur.
+- **Les compagnons sur la carte.** En surface, un compagnon est marqué là où il se trouve, même camouflé. Sous terre ou dans un intérieur, il est marqué à l'entrée du lieu.
+- **Les phrases rapides.** Dans une salle, les touches <kbd>1</kbd> à <kbd>8</kbd> disent une phrase d'une liste fermée : « Ici », « Proie en vue », « Attends », « Repli », « Suis-moi », « À l'aide », « Prêt », « Bien chassé ». Jamais de texte libre : personne ne peut modérer la salle. Une phrase par seconde au plus et par chasseur. On voit les 5 dernières pendant 20 s.
+- **Les anciens clients.** Un client qui ne connaît pas un message l'ignore : on peut jouer avec un compagnon qui n'a pas la mise à jour, sans missions partagées, parts d'honneur ni phrases.
+
+Les réglages sont dans `app/game/data/islesRoomV1.json`. Les valeurs (75 %, 40 m, 20 s) sont des valeurs de départ, à valider en jeu.
 
 ## 3. Ce qui reste à chacun
 
@@ -33,4 +46,5 @@ Chaque message est vérifié à l'arrivée : type, bornes des nombres et longueu
 
 - Pas d'autorité de serveur : un client modifié pourrait annoncer de fausses morts. La salle est faite pour jouer entre amis.
 - La qualité dépend du quota Realtime du projet Supabase.
+- La part des compagnons dépend de ce que déclare le tueur. Un client modifié peut favoriser un ami, mais pas dépasser l'honneur de la mise à mort.
 - Les intérieurs et les souterrains sont partagés comme le reste : on y voit un compagnon s'il est dans le même lieu.

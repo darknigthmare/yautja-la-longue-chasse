@@ -125,6 +125,29 @@ try {
   await bravo.waitForFunction(() => window.__islesV1.events().some(event => event.id === 'eruption-ember'), null, {timeout: 30000});
   step('un événement forcé par Alpha commence chez Bravo');
 
+  // A phrase of the closed list: key 2 in Alpha's page, shown in Bravo's with its author.
+  await alpha.keyboard.press('Digit2');
+  await bravo.locator('[data-isles-chat]').waitFor({timeout: 15000});
+  const chat = await bravo.locator('[data-isles-chat]').innerText();
+  assert.match(chat, /Alpha : Proie en vue/);
+  step('phrase rapide : touche 2 chez Alpha, « Proie en vue » chez Bravo', {chat});
+
+  // The room's mission: the eldest starts I-MP-02, Bravo follows it at the same step.
+  await hook(alpha, isles => { isles.missionStart('I-MP-02'); isles.advance(0.5); });
+  await bravo.waitForFunction(() => window.__islesV1.mission()?.id === 'I-MP-02', null, {timeout: 30000});
+  const followed = await hook(bravo, isles => ({mission: isles.mission(), room: isles.room().mission}));
+  await bravo.locator('[data-isles-mission]').waitFor({timeout: 10000});
+  await shot(bravo, '03b-bravo-suit-la-mission');
+  step('mission de la salle : le doyen lance I-MP-02, Bravo la suit', followed);
+
+  // On the map, Bravo sees Alpha among the marks.
+  await bravo.keyboard.press('KeyM');
+  await bravo.locator('[data-tone=companion]').waitFor({timeout: 10000});
+  assert.equal(await bravo.locator('[data-tone=companion]').first().innerText(), 'Alpha');
+  await shot(bravo, '03c-carte-compagnon');
+  await bravo.keyboard.press('KeyM');
+  step('carte : Alpha marqué chez Bravo');
+
   // Alpha leaves: Bravo becomes the eldest and Alpha disappears from its view.
   await alpha.getByRole('button', {name: 'Quitter'}).click();
   await alpha.locator('[data-isles-room-card]').waitFor();

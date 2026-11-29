@@ -3,16 +3,29 @@
  * section 8; data: app/game/data/islesMissionsV1.json). Pure and deterministic: a mission opens with a rank of reputation
  * or a finished mission, starts when the hunter reaches its island, and its steps advance with his position, the G key and
  * the deaths around him. The optional objectives of honour are kept or lost as the mission goes.
+ *
+ * I-MP-07 and I-MP-08 add what the boss fights need (app/game/isles/islesBossV1.ts), without changing the other missions:
+ * a `reach` or a `clue` may lie inside a place below or inside (`place`, and a `tile` of it), a `boss` step ends when the
+ * world reports the boss defeated or spared, and a `choice` step ends with the final choice of the player.
  */
 import type {IslesEventZoneV1} from "./islesEventsV1";
 
+/** A point inside a place below or inside (islesUndergroundV1): the place id, and a tile of it (u east, v south). Without a
+ * tile, being inside the place is enough. */
+export interface IslesMissionPlaceV1 { place?: string; tile?: [number, number] }
+
 export type IslesMissionStepV1 =
-  | {kind: "reach"; zone: string; radius: number; minAltitude?: number; text: string}
-  | {kind: "clue"; zone: string; offset?: [number, number]; here?: boolean; radius: number; text: string; read: string}
+  | ({kind: "reach"; zone: string; radius: number; minAltitude?: number; text: string} & IslesMissionPlaceV1)
+  | ({kind: "clue"; zone: string; offset?: [number, number]; here?: boolean; radius: number; text: string; read: string} & IslesMissionPlaceV1)
   | {kind: "hold"; zone: string; offset?: [number, number]; radius: number; seconds: number; text: string}
   | {kind: "listen"; zone: string; radius: number; seconds: number; text: string; read?: string}
   | {kind: "target"; zone: string; type: string; spare?: boolean; text: string; spared?: string}
-  | {kind: "leave"; zone: string; meters: number; text: string};
+  | {kind: "leave"; zone: string; meters: number; text: string}
+  /** A boss fight (islesBossV1), set at the zone centre moved by `offset`, or at a tile of a place. It ends when the world
+   * reports the boss in `bossDefeated` (killed, or brought to its final choice). */
+  | ({kind: "boss"; zone: string; boss: string; offset?: [number, number]; text: string} & IslesMissionPlaceV1)
+  /** The final choice after a boss: it ends when the world reports one of `options` in `choice`. */
+  | {kind: "choice"; zone: string; boss: string; options: string[]; text: string};
 
 export type IslesMissionObjectiveV1 =
   | {kind: "noCivilianHurt"; text: string}
@@ -38,6 +51,8 @@ export interface IslesMissionsRulesV1 { interactRadius: number; spareRadius: num
 export interface IslesMissionStateV1 {
   id: string | null; step: number; seconds: number; anchor: {x: number; y: number; z: number} | null;
   lost: number[]; spared: boolean;
+  /** The final choice made at a `choice` step (absent before, and in the missions without one). */
+  choice?: string;
 }
 
 export function createIslesMissionStateV1(): IslesMissionStateV1 {
@@ -72,6 +87,13 @@ export interface IslesMissionContextV1 {
   alert: number; reported: boolean;
   /** The named target of the step, when it is near: its id, position and whether it fights. */
   target?: {id: string; x: number; z: number; calm: boolean; dead: boolean} | null;
+  /** The place below or inside the hunter is in (null or absent on the surface), and the centre of a tile of a place in metres. */
+  inside?: string | null;
+  placeAt?: (placeId: string, u: number, v: number) => {x: number; z: number} | null;
+  /** Ids of the bosses defeated (killed, or brought to their final choice) this step or before. */
+  bossDefeated?: string[];
+  /** The final choice of the player this step, if any. */
+  choice?: string | null;
 }
 
 export type IslesMissionEventV1 =
@@ -79,14 +101,21 @@ export type IslesMissionEventV1 =
   | {type: "step"; mission: string; step: number; text: string}
   | {type: "read"; mission: string; text: string}
   | {type: "objectiveLost"; mission: string; text: string}
-  | {type: "done"; mission: string; honor: number; codex: string; kept: number; spared: boolean};
+  | {type: "done"; mission: string; honor: number; codex: string; kept: number; spared: boolean; choice?: string};
 
-/** Where the point of a step is: its zone centre, moved by its offset, or the place the last `reach` was completed at. */
-export function islesMissionPointV1(step: IslesMissionStepV1, state: IslesMissionStateV1, zoneAt: IslesMissionContextV1["zoneAt"]): {x: number; z: number} | null {
+/** Where the point of a step is: a tile of its place, its zone centre moved by its offset, or the place the last `reach` was
+ * completed at. A step inside a place has no point without `placeAt` or without a tile. */
+export function islesMissionPointV1(step: IslesMissionStepV1, state: IslesMissionStateV1, zoneAt: IslesMissionContextV1["zoneAt"],
+  placeAt?: IslesMissionContextV1["placeAt"]): {x: number; z: number} | null {
   if (step.kind === "clue" && step.here && state.anchor) return {x: state.anchor.x, z: state.anchor.z};
+  const inPlace = (step.kind === "reach" || step.kind === "clue" || step.kind === "boss") ? step.place : undefined;
+  if (inPlace !== undefined) {
+    const tile = (step as IslesMissionPlaceV1).tile;
+    return tile && placeAt ? placeAt(inPlace, tile[0], tile[1]) : null;
+  }
   const centre = zoneAt(step.zone);
   if (!centre) return null;
-  const offset = (step.kind === "clue" || step.kind === "hold") ? step.offset ?? [0, 0] : [0, 0];
+  const offset = (step.kind === "clue" || step.kind === "hold" || step.kind === "boss") ? step.offset ?? [0, 0] : [0, 0];
   return {x: centre.x + offset[0], z: centre.z + offset[1]};
 }
 
@@ -117,16 +146,20 @@ export function stepIslesMissionV1(rules: IslesMissionsRulesV1, state: IslesMiss
   next = {...next, lost};
 
   const step = mission.steps[next.step];
-  const point = islesMissionPointV1(step, next, ctx.zoneAt);
+  const point = islesMissionPointV1(step, next, ctx.zoneAt, ctx.placeAt);
   const away = point ? Math.hypot(ctx.hunter.x - point.x, ctx.hunter.z - point.z) : Infinity;
-  let complete = false, spared = next.spared, seconds = next.seconds, anchor = next.anchor;
+  /** A step inside a place: the hunter must be in it (and near its tile when it has one). */
+  const inPlace = (place: string | undefined, tile: [number, number] | undefined, radius: number) =>
+    ctx.inside === place && (tile === undefined || away <= radius);
+  let complete = false, spared = next.spared, seconds = next.seconds, anchor = next.anchor, choice = next.choice;
   switch (step.kind) {
     case "reach":
-      complete = away <= step.radius && ctx.hunter.y >= (step.minAltitude ?? -Infinity);
+      complete = (step.place !== undefined ? inPlace(step.place, step.tile, step.radius) : away <= step.radius) && ctx.hunter.y >= (step.minAltitude ?? -Infinity);
       if (complete) anchor = {...ctx.hunter};
       break;
     case "clue":
-      complete = ctx.interact && away <= Math.max(step.radius, rules.interactRadius);
+      complete = ctx.interact && (step.place !== undefined
+        ? inPlace(step.place, step.tile, Math.max(step.radius, rules.interactRadius)) : away <= Math.max(step.radius, rules.interactRadius));
       if (complete) events.push({type: "read", mission: mission.id, text: step.read});
       break;
     case "hold":
@@ -150,15 +183,22 @@ export function stepIslesMissionV1(rules: IslesMissionsRulesV1, state: IslesMiss
     case "leave":
       complete = away >= step.meters;
       break;
+    case "boss":
+      complete = (ctx.bossDefeated ?? []).includes(step.boss);
+      break;
+    case "choice":
+      if (ctx.choice && step.options.includes(ctx.choice)) { complete = true; choice = ctx.choice; }
+      break;
   }
+  const withChoice = choice !== undefined ? {choice} : {};
   if (!complete) return {state: {...next, seconds, anchor, spared}, events, honor: 0};
   if (next.step + 1 < mission.steps.length) {
     events.push({type: "step", mission: mission.id, step: next.step + 1, text: mission.steps[next.step + 1].text});
-    return {state: {...next, step: next.step + 1, seconds: 0, anchor, spared}, events, honor: 0};
+    return {state: {...next, step: next.step + 1, seconds: 0, anchor, spared, ...withChoice}, events, honor: 0};
   }
   const kept = mission.objectives.length - lost.length;
   const honor = Math.round(mission.reward.honor * (1 + rules.objectiveBonus * kept));
-  events.push({type: "done", mission: mission.id, honor, codex: mission.reward.codex, kept, spared});
+  events.push({type: "done", mission: mission.id, honor, codex: mission.reward.codex, kept, spared, ...withChoice});
   return {state: createIslesMissionStateV1(), events, honor};
 }
 
@@ -166,4 +206,15 @@ export function stepIslesMissionV1(rules: IslesMissionsRulesV1, state: IslesMiss
 export function islesMissionPopulationV1(rules: IslesMissionsRulesV1, state: IslesMissionStateV1): {island: string; zones: Record<string, IslesEventZoneV1>} | null {
   const mission = rules.list.find(item => item.id === state.id);
   return mission?.population ? {island: mission.island, zones: mission.population} : null;
+}
+
+/** The boss of the step under way (a `boss` or a `choice` step): which boss, its zone, and where to set its arena — the zone
+ * centre moved by `offset`, or a tile of a place. Null when the step under way has no boss. */
+export function islesMissionBossV1(rules: IslesMissionsRulesV1, state: IslesMissionStateV1):
+  {mission: string; step: number; kind: "boss" | "choice"; boss: string; zone: string; offset: [number, number]; place?: string; tile?: [number, number]} | null {
+  const mission = rules.list.find(item => item.id === state.id), step = mission?.steps[state.step];
+  if (!mission || !step || (step.kind !== "boss" && step.kind !== "choice")) return null;
+  const at = step.kind === "boss" ? {offset: step.offset ?? [0, 0] as [number, number], ...(step.place !== undefined ? {place: step.place} : {}),
+    ...(step.tile ? {tile: step.tile} : {})} : {offset: [0, 0] as [number, number]};
+  return {mission: mission.id, step: state.step, kind: step.kind, boss: step.boss, zone: step.zone, ...at};
 }

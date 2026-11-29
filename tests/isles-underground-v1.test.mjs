@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
 
 const bundled = await build({stdin: {contents: `export * from "./app/game/isles/islesUndergroundV1";
 export * from "./app/game/isles/islesArchipelagoGenV1";
 export * from "./app/game/isles/islesPeopleV1";
-export * from "./app/game/isles/islesFaunaV1";`, resolveDir: process.cwd(), loader: 'ts'},
+export * from "./app/game/isles/islesFaunaV1";
+export * from "./app/game/isles/islesUndergroundRegistryV1";`, resolveDir: process.cwd(), loader: 'ts'},
 bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent'});
 const F = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const source = JSON.parse(await readFile('app/game/data/islesArchipelagoV1.json', 'utf8'));
@@ -56,4 +58,33 @@ test('inside a place: its island and zone (people follow its tables), no wild an
   const FCELL = F.ISLES_FAUNA_TUNING_V1.cellMeters;
   for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) fauna.push(...F.islesFaunaCellV1(living, world, Math.floor(spawn.x / FCELL) + dx, Math.floor(spawn.z / FCELL) + dz, source.seed, {hour: 12, day: 0}));
   assert.equal(fauna.length, 0);
+});
+
+test('the lairs inside caves stand on the floor of their place, and each belongs to a place of the registry', () => {
+  const all = F.islesUndergroundPlacesV1(), world = F.createArchipelagoWorldV1(source, 900, living, all);
+  const lairs = Object.entries(living.people.lairs.places ?? {});
+  assert.ok(lairs.length >= 2);
+  for (const [placeId, lair] of lairs) {
+    const index = all.list.findIndex(place => place.id === placeId);
+    assert.ok(index >= 0, placeId);
+    const origin = F.islesUndergroundOriginV1(world.underground, index), tile = world.tileAt(origin.tx + lair.tile[0], origin.tz + lair.tile[1]);
+    assert.ok(['road', 'grass', 'mud', 'sand', 'rock', 'snow', 'ford'].includes(tile.kind) && tile.height < 30, placeId + ' : ' + JSON.stringify(tile));
+    assert.equal(world.placeAt((origin.tx + lair.tile[0] + 0.5) * world.map.tileMeters, (origin.tz + lair.tile[1] + 0.5) * world.map.tileMeters).underground, placeId);
+  }
+});
+
+test('every tile a mission names inside a place (archives, safe, showcase, arena) is floor of that place, not a wall nor rock', () => {
+  const all = F.islesUndergroundPlacesV1(), world = F.createArchipelagoWorldV1(source, 900, living, all);
+  const missions = JSON.parse(readFileSync('app/game/data/islesMissionsV1.json', 'utf8'));
+  let checked = 0;
+  for (const mission of missions.list) for (const step of mission.steps) {
+    if (!step.place) continue;
+    const index = all.list.findIndex(place => place.id === step.place);
+    assert.ok(index >= 0, mission.id + ' : ' + step.place);
+    if (!step.tile) continue;
+    const origin = F.islesUndergroundOriginV1(world.underground, index), tile = world.tileAt(origin.tx + step.tile[0], origin.tz + step.tile[1]);
+    assert.ok(['road', 'grass', 'mud', 'sand', 'rock', 'snow'].includes(tile.kind) && tile.height < 20, mission.id + ' ' + step.kind + ' ' + step.tile + ' : ' + JSON.stringify(tile));
+    checked++;
+  }
+  assert.ok(checked >= 4, checked + ' cases');
 });

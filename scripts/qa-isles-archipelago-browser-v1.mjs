@@ -246,12 +246,15 @@ try {
   await page.waitForFunction(() => (window.__islesV1?.trophies()?.carried.length ?? 0) > 0, null, {timeout: 60000});
   await page.keyboard.up('KeyT');
   await shot('27b-trophee-pris');
+  // Out of reach of the savanna's predators before the travel: the step checks the delivery, not a fight on the way.
+  const beforeTravel = await hook(isles => { const out = {carried: isles.trophies().carried.length, health: isles.living().health, log: isles.living().log.slice()}; isles.calm(); return out; });
+  assert.ok(beforeTravel.carried > 0, 'le trophée est porté avant le voyage : ' + JSON.stringify(beforeTravel));
   await go('14.2', 'Tallgrass');
   await hook(isles => isles.advance(1));
   await page.waitForTimeout(800);
   const delivered = await hook(isles => ({carried: isles.trophies().carried.length, kept: isles.profile().trophies.length, log: isles.living().log}));
   assert.equal(delivered.carried, 0, 'le trophée est déposé au repaire');
-  assert.equal(delivered.kept, kept0 + 1, 'le trophée est gardé dans le profil des Îles');
+  assert.equal(delivered.kept, kept0 + 1, 'le trophée est gardé dans le profil des Îles : ' + JSON.stringify({beforeTravel, delivered}));
   step('trophée pris à la proie, rapporté au repaire du lodge', delivered);
 
   // --- People of Calder: civilians by day, the alert when they see the hunter, the code of honor.
@@ -307,8 +310,8 @@ try {
     const civils = await hook((isles, skip) => { const a = isles.actor(); return isles.people().filter(p => !p.dead && !p.armed && !p.aboard && !skip.includes(p.type))
       .sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z)); }, [...dogs, ...keepers]);
     if (!civils.length) { await hook(isles => isles.advance(2)); continue; }
-    // The same civilian until he falls, or three blows; then the nearest other one.
-    const kept = lastCivil && blows < 3 ? civils.find(p => p.id === lastCivil.id) : null;
+    // The same civilian until he falls (a townsman takes four blows), or six blows; then the nearest other one.
+    const kept = lastCivil && blows < 6 ? civils.find(p => p.id === lastCivil.id) : null;
     const civil = kept ?? civils.find(p => p.id !== lastCivil?.id) ?? civils[0];
     blows = kept ? blows + 1 : 1;
     lastCivil = civil;
@@ -468,20 +471,32 @@ try {
   await page.locator('[data-isles-mission]').waitFor({timeout: 15000});
   const missionHud = await page.locator('[data-isles-mission]').innerText();
   assert.match(missionHud, /Les enclos/);
-  await hook((isles, at) => { isles.place(at.x + 20, at.z); isles.actor().facing = Math.PI * 1.5; isles.advance(0.5); }, lodge);
+  // The archives are inside the lodge: G at its door, the archives room, G back at the way in.
+  const door = (await hook(isles => isles.entrances())).find(item => item.place === 'halcyon-lodge');
+  assert.ok(door, 'la porte du lodge');
+  await hook((isles, at) => { isles.place(at.x, at.z, isles.actor().y); isles.advance(0.2); }, door);
+  await page.keyboard.press('KeyG');
+  await page.waitForFunction(() => window.__islesV1.inside()?.placeId === 'halcyon-lodge', null, {timeout: 10000});
+  const wayIn = await hook(isles => isles.actor());
+  await hook(isles => isles.advance(0.5));
+  assert.equal((await hook(isles => isles.mission())).step, 2, 'approché puis entré au lodge');
   const archives = await hook(isles => isles.missionPoint());
-  await hook((isles, at) => { isles.place(at.x + 2, at.z); isles.advance(0.3); }, archives);
+  await hook((isles, at) => { isles.place(at.x + 1, at.z, isles.actor().y); isles.advance(0.3); }, archives);
   await page.keyboard.press('KeyG');
   await page.waitForTimeout(500);
   await hook(isles => isles.advance(0.5));
   const afterClue = await hook(isles => isles.mission());
-  assert.equal(afterClue.step, 2, 'les archives sont lues : ' + JSON.stringify({afterClue, log: await hook(isles => isles.living().log)}));
+  assert.equal(afterClue.step, 3, 'les archives sont lues : ' + JSON.stringify({afterClue, log: await hook(isles => isles.living().log)}));
   await page.waitForTimeout(800);
   await shot('47-mission-les-enclos');
+  assert.equal(afterClue.id, 'I-MP-02', 'être à l’intérieur ne vaut pas départ');
+  await hook((isles, at) => { isles.place(at.x, at.z, at.y); isles.advance(0.2); }, wayIn);
+  await page.keyboard.press('KeyG');
+  await page.waitForFunction(() => window.__islesV1.inside() === null, null, {timeout: 10000});
   await hook((isles, at) => { isles.place(at.x + 340, at.z); isles.advance(1); }, lodge);
   const ended = await hook(isles => ({mission: isles.mission(), done: isles.profile().missions, log: isles.living().log}));
   assert.ok(ended.mission.id === null && ended.done['I-MP-02'] === 'done', 'mission accomplie : ' + JSON.stringify(ended));
-  step('mission I-MP-02 Les enclos : lodge, archives (G), départ ; gardée dans le profil', {hud: missionHud, log: ended.log.slice(-2)});
+  step('mission I-MP-02 Les enclos : G à la porte du lodge, archives à l’intérieur (G), sortie, départ ; gardée dans le profil', {hud: missionHud, log: ended.log.slice(-2)});
 
   // --- Living wildlife: the legendary lion of Tallgrass, Hale's Pride, met on the days it roams the savanna.
   await go('14.1', 'Tallgrass');
@@ -585,6 +600,38 @@ try {
   const back = await hook(isles => isles.actor());
   assert.ok(Math.hypot(back.x - metro.x, back.z - metro.z) < 12, 'ressorti à la bouche de métro');
   step('métro de Downtown : G à la bouche de métro, le hall souterrain, G pour ressortir', {place: below.place, weather: below.weather, out: Math.round(Math.hypot(back.x - metro.x, back.z - metro.z))});
+
+  // --- I-MP-07: Rhea Kost in the trophy room of the manor of Halcyon Cay (the mission is set at its boss step).
+  await go('8.1', 'Halcyon');
+  const manor = (await hook(isles => isles.entrances())).find(item => item.place === 'halcyon-manor');
+  await hook((isles, at) => { isles.calm(); isles.place(at.x, at.z, isles.actor().y); isles.advance(0.2); }, manor);
+  await page.keyboard.press('KeyG');
+  await page.waitForFunction(() => window.__islesV1.inside()?.placeId === 'halcyon-manor', null, {timeout: 10000});
+  await hook(isles => { isles.missionStart('I-MP-07', 4); isles.advance(0.3); });
+  const arena = await hook(isles => isles.missionPoint());
+  await hook((isles, at) => { isles.place(at.x + 6, at.z, isles.actor().y); isles.advance(0.5); }, arena);
+  const kost = await hook(isles => isles.boss());
+  assert.ok(kost && kost.boss === 'kost' && kost.status === 'fighting', 'Kost dans la salle des trophées : ' + JSON.stringify(kost));
+  await page.locator('[data-isles-boss]').waitFor({timeout: 10000});
+  await page.waitForTimeout(1200);
+  await shot('50-kost-salle-des-trophees');
+  const phases = new Set();
+  for (let blows = 0; blows < 80; blows++) {
+    const b = await hook(isles => isles.boss());
+    if (!b || b.status !== 'fighting') break;
+    phases.add(b.phase);
+    // Beside her, facing her; the hunter's health is restored between blows (the recipe checks the fight, not the balance).
+    await hook((isles, at) => { isles.calm(); const a = isles.actor(); const d = Math.hypot(at.x - a.x, at.z - a.z);
+      if (d > 2) isles.place(at.x - 1.5, at.z, at.y); isles.actor().facing = Math.atan2(at.x - isles.actor().x, at.z - isles.actor().z); }, b);
+    await page.keyboard.press('KeyE');
+    await hook(isles => isles.advance(0.4));
+  }
+  const fight = await hook(isles => ({boss: isles.boss(), mission: isles.mission(), log: isles.living().log, done: isles.profile().missions['I-MP-07']}));
+  // Once the mission is done the fight is cleared: the proof is the log and the mission kept in the profile.
+  assert.ok(fight.log.some(line => /Rhea Kost tombe/.test(line)), 'Kost vaincue : ' + JSON.stringify(fight));
+  assert.ok(phases.size >= 2, 'plusieurs phases : ' + [...phases]);
+  assert.equal(fight.done, 'done', 'I-MP-07 accomplie : ' + JSON.stringify(fight.mission));
+  step('I-MP-07 : Rhea Kost dans la salle des trophées du manoir, ses phases, vaincue ; la mission est accomplie', {phases: [...phases], log: fight.log.slice(-2)});
 
   report.metrics.end = await hook(isles => ({...isles.stats(), cached: isles.archipelago().cached}));
   assert.ok(report.metrics.end.cached <= 900, 'cache borné : ' + report.metrics.end.cached);

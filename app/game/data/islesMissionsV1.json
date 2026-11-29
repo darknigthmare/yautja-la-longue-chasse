@@ -1,13 +1,14 @@
 {
- "note": "missions de l'arc Hale dans l'archipel entier (docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, section 8) ; I-MP-01 se joue dans Verdant en chasse libre ; `opens` : rang de réputation ou mission terminée ; `population` : tables des zones pendant la mission (comme les événements) ; `steps` : reach (zone, radius, minAltitude), clue (zone, offset en mètres, radius, text), hold (zone, offset, radius, seconds), listen (zone, radius, seconds), target (zone, type, spare), leave (zone, meters) ; `objectives` : noCivilianHurt, alertMax, unseen",
+ "note": "missions de l'arc Hale dans l'archipel entier (docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, section 8) ; I-MP-01 se joue dans Verdant en chasse libre ; `opens` : rang de réputation ou mission terminée ; `population` : tables des zones pendant la mission (comme les événements) ; `steps` : reach (zone, radius, minAltitude), clue (zone, offset en mètres, radius, text), hold (zone, offset, radius, seconds), listen (zone, radius, seconds), target (zone, type, spare), leave (zone, meters), boss (zone, boss de islesBossesV1.json, offset ou place et tile), choice (zone, boss, options) ; reach et clue peuvent avoir `place` (lieu de islesUndergroundInteriorsV1.json) et `tile` (case du lieu) ; `objectives` : noCivilianHurt, alertMax, unseen",
  "interactRadius": 6, "spareRadius": 4, "objectiveBonus": 0.2,
  "list": [
   {"id": "I-MP-02", "title": "Les enclos", "island": "tallgrass", "opens": {"reputation": 2},
    "brief": "Le lodge abandonné de Halcyon garde les archives de Hale. Des chasseurs engagés le surveillent.",
    "population": {"14.2": {"day": {"chasseur": 3}, "night": {"chasseur": 3}, "replace": true, "perCell": 0.8}},
    "steps": [
-    {"kind": "reach", "zone": "14.2", "radius": 60, "text": "Entrer au lodge abandonné de Halcyon."},
-    {"kind": "clue", "zone": "14.2", "offset": [0, 0], "radius": 10, "text": "Trouver la salle des archives (G).", "read": "Bobines et cassettes : des images de 1997. Un Yautja sur Tallgrass, filmé par un Ooman."},
+    {"kind": "reach", "zone": "14.2", "radius": 60, "text": "Approcher du lodge abandonné de Halcyon."},
+    {"kind": "reach", "zone": "14.2", "place": "halcyon-lodge", "radius": 6, "text": "Entrer au lodge (G à la porte)."},
+    {"kind": "clue", "zone": "14.2", "place": "halcyon-lodge", "tile": [10, 54], "radius": 4, "text": "Trouver la salle des archives, à l'ouest du grand hall (G à la table de visionnage).", "read": "Bobines et cassettes : des images de 1997. Un Yautja sur Tallgrass, filmé par un Ooman."},
     {"kind": "leave", "zone": "14.2", "meters": 300, "text": "Quitter le lodge avec les archives."}
    ],
    "objectives": [{"kind": "unseen", "text": "Aucun chasseur ne vous voit."}],
@@ -23,10 +24,11 @@
    "objectives": [{"kind": "noCivilianHurt", "text": "Aucun civil blessé."}],
    "reward": {"honor": 1200, "codex": "Garrett Vance"}},
   {"id": "I-MP-04", "title": "L’argent", "island": "calder", "opens": {"after": "I-MP-03"}, "night": true,
-   "brief": "La tour Hale domine Downtown. De nuit, par les toits, jusqu'à l'appartement vide du vieil homme.",
+   "brief": "La tour Hale domine Downtown. De nuit, par les toits pour repérer la garde, puis par l'ascenseur privé, jusqu'à l'appartement vide du vieil homme.",
    "steps": [
-    {"kind": "reach", "zone": "4.1", "radius": 600, "minAltitude": 250, "text": "Monter sur la tour Hale : un toit à 250 m au moins."},
-    {"kind": "clue", "zone": "4.1", "here": true, "radius": 30, "text": "Lire les comptes dans le coffre (G).", "read": "Des paiements réguliers à un trafiquant de Dustwater : « Le Comptable »."}
+    {"kind": "reach", "zone": "4.1", "radius": 600, "minAltitude": 250, "text": "Repérer la garde de la tour depuis un toit de Downtown, à 250 m au moins."},
+    {"kind": "reach", "zone": "4.1", "place": "hale-penthouse", "radius": 6, "text": "Prendre l'ascenseur privé jusqu'à l'appartement (G au pied de la tour Hale)."},
+    {"kind": "clue", "zone": "4.1", "place": "hale-penthouse", "tile": [13, 6], "radius": 4, "text": "Lire les comptes dans le coffre du bureau (G).", "read": "Des paiements réguliers à un trafiquant de Dustwater : « Le Comptable »."}
    ],
    "objectives": [{"kind": "noCivilianHurt", "text": "Aucun civil blessé."}, {"kind": "alertMax", "level": 1, "text": "Alerte au plus à 1."}],
    "reward": {"honor": 1500, "codex": "Les comptes de Hale"}},
@@ -47,6 +49,31 @@
     {"kind": "listen", "zone": "3.4", "radius": 40, "seconds": 6, "text": "Écouter la radio d'ARGOS.", "read": "« Le cordon reste fermé. Mon employeur veut que rien n'entre ni ne sorte de Frost Isle. »"}
    ],
    "objectives": [{"kind": "noCivilianHurt", "text": "Aucun scientifique blessé."}],
-   "reward": {"honor": 3000, "codex": "Le cordon"}}
+   "reward": {"honor": 3000, "codex": "Le cordon"}},
+  {"id": "I-MP-07", "title": "La salle", "island": "halcyon-cay", "opens": {"reputation": 8},
+   "brief": "Halcyon Cay, le refuge de Hale. Le vaisseau ne peut pas descendre : défenses antiaériennes. On arrive par la mer.",
+   "population": {"8.2": {"day": {"garde-prive": 3, "chien": 1}, "night": {"garde-prive": 3, "chien": 1}, "perCell": 0.8}},
+   "steps": [
+    {"kind": "reach", "zone": "8.2", "radius": 120, "text": "Arriver par la mer : accoster sur la plage de Halcyon Cay."},
+    {"kind": "reach", "zone": "8.1", "radius": 40, "text": "Traverser les jardins, entre les patrouilles de la garde de Kost et leurs chiens, jusqu'au manoir."},
+    {"kind": "reach", "zone": "8.1", "place": "halcyon-manor", "radius": 6, "text": "Entrer au manoir (G au perron)."},
+    {"kind": "clue", "zone": "8.1", "place": "halcyon-manor", "tile": [69, 66], "radius": 6, "text": "Descendre au sous-sol : la salle des trophées. Lire la vitrine vide (G).",
+     "read": "Des crânes de braconniers, chacun sur sa plaque de cuivre. Au bout, une vitrine vide : « YAUTJA ». Hale, au haut-parleur : « Tu vois ? Moi aussi, je garde ce que je prends. Nous sommes pareils. » Un hélicoptère s'éloigne vers Frost Isle."},
+    {"kind": "boss", "zone": "8.1", "boss": "kost", "place": "halcyon-manor", "tile": [69, 62], "text": "Rhea Kost vous attend dans la salle des trophées."}
+   ],
+   "objectives": [{"kind": "noCivilianHurt", "text": "Aucun employé du manoir blessé."}],
+   "reward": {"honor": 4000, "codex": "La salle des trophées"}},
+  {"id": "I-MP-08", "title": "La chasse de Hale", "island": "frost-isle", "opens": {"after": "I-MP-07"},
+   "brief": "Frost Isle, dans le blizzard. Hale a fait vider la station polaire. Il vous attend sur le glacier, en armure, avec un masque de votre peuple.",
+   "population": {"13.2": {"day": {}, "night": {}, "replace": true}, "13.3": {"day": {}, "night": {}, "replace": true}},
+   "steps": [
+    {"kind": "reach", "zone": "13.2", "radius": 60, "text": "Rejoindre la station polaire."},
+    {"kind": "clue", "zone": "13.2", "offset": [0, 0], "radius": 10, "text": "La station est vide. Fouiller la salle radio (G).",
+     "read": "Le registre est signé Halcyon : évacuation de tout le personnel. Des traces de bottes lourdes montent vers le glacier."},
+    {"kind": "boss", "zone": "13.3", "boss": "hale", "offset": [0, 0], "text": "Sur le glacier, Hale vous chasse. Détruisez l'arme de son épaule."},
+    {"kind": "choice", "zone": "13.3", "boss": "hale", "options": ["finish", "cold", "argos"], "text": "Hale est à terre, sans arme. L'achever, le laisser au froid, ou le laisser à ARGOS."}
+   ],
+   "objectives": [{"kind": "noCivilianHurt", "text": "Aucun civil blessé."}],
+   "reward": {"honor": 5000, "codex": "La chasse de Hale"}}
  ]
 }

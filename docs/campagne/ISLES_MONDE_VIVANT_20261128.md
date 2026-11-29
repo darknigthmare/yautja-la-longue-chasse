@@ -927,4 +927,13 @@ Les intérieurs de bâtiments (`islesUndergroundInteriorsV1.json`, générateur 
 
 - **Tests.** Chaque générateur a ses tests : données valides, sol relié au point d'arrivée avec des marches de 1 m au plus, aucune roche nue contre le sol, entrées sur un sol marchable de la surface, déterminisme.
 - **Navigateur.** La recette de l'archipel entre dans un lieu par <kbd>G</kbd> et en ressort.
-- **Reste à faire.** Les missions I-MP-04 (coffre de Hale) et I-MP-02 (archives du lodge) se jouent encore en surface ; les brancher sur l'appartement et le lodge est une étape suivante.
+- **Rendu.** Dans un lieu, le fond devient sombre selon sa sorte (grotte noir bleuté, lave rougeoyante, métro gris froid, intérieur brun chaud). Une lampe suit le chasseur. Les murs sont coupés à 4 m au-dessus de son sol, comme une maquette, et la coupe le suit quand il grimpe. La lave s'éclaire elle-même et éclaire les tunnels autour d'elle (`islesSceneV1`, réglages dans `islesUndergroundLookV1.json`). Ces couleurs sont provisoires : elles attendent la revue de la direction artistique.
+
+### 13.6 Les lieux dans les missions
+
+- **I-MP-02 Les enclos.** On entre au lodge par sa porte. Les archives sont dans la salle à l'ouest du grand hall : <kbd>G</kbd> à la table de visionnage. Les chasseurs engagés de la mission gardent aussi l'intérieur.
+- **I-MP-04 L'argent.** Après avoir repéré la garde depuis un toit, on prend l'ascenseur privé au pied de la tour Hale. Les comptes sont dans le coffre du bureau de l'appartement.
+- **I-MP-07 La salle.** La salle des trophées est au sous-sol du manoir. Rhea Kost s'y bat.
+- **Règle.** Une étape peut se jouer dans un lieu (`place`, et une case `tile`). Quand le chasseur est dans un lieu, les étapes de surface le voient à l'entrée par laquelle il est venu : entrer dans le lodge ne vaut pas « quitter le lodge ».
+- **L'évasion de Blackrock.** Les gens d'un lieu suivent les tables de sa zone, événements compris : pendant l'évasion, les mutins sont aussi dans la prison.
+- **Repaires dans les grottes.** Deux repaires sont dans des grottes : au fond des tunnels de lave d'Ember, et dans la grotte cachée sous le désert de Redmesa. Y rentrer vivant efface les marques de l'alerte et y déposer ses trophées compte, comme dans les repaires de surface.

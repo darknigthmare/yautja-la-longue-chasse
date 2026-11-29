@@ -1091,6 +1091,10 @@
     "12.1": "une cabane de chasse sur pilotis",
     "13.1": "la baleinière échouée",
     "14.2": "la cave du lodge"
+   },
+   "places": {
+    "ember-lava-tubes": {"tile": [60, 320], "text": "le repaire au fond des tunnels de lave d’Ember"},
+    "redmesa-underground": {"tile": [310, 262], "text": "la grotte cachée sous le désert de Redmesa"}
    }
   },
   "restricted": {

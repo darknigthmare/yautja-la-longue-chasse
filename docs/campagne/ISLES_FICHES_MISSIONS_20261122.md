@@ -391,3 +391,33 @@ Ils apparaissent seulement pendant leur mission.
 - Pas de Hale's Pride.
 - Le choix du shérif Ortiz (I-AN-14) reste à faire.
 - I-MP-06 se joue à l'observatoire de 3.4 : depuis le 28 novembre, c'est là qu'est le radar.
+
+### Les deux boss de la fin de l'arc (29 novembre 2026)
+
+Le code est dans `app/game/isles/islesBossV1.ts`, les valeurs dans `app/game/data/islesBossesV1.json`. Ce sont des valeurs de départ, qui n'ont pas encore été jouées.
+
+**I-MP-07 La salle.** Halcyon Cay, à partir du rang 8. Le vaisseau ne peut pas descendre : on arrive par la mer. On traverse les jardins, gardés par la garde de Kost et ses chiens. On entre au manoir et on descend au sous-sol. Dans la salle des trophées, une vitrine vide attend : « YAUTJA ». Hale parle au haut-parleur, puis il s'enfuit vers Frost Isle. Rhea Kost se bat en trois temps :
+- D'abord, son viseur thermique voit le camouflage, mais de près seulement.
+- Ensuite, les portes se ferment et le gaz monte : il faut grimper sur un socle. Le gaz cesse au bout de 30 secondes au plus.
+- Enfin, elle se bat au couteau.
+
+Morte, elle donne son trophée et de l'honneur.
+
+**I-MP-08 La chasse de Hale.** Frost Isle, après I-MP-07. La station polaire est vide. Dehors, au glacier, la chaleur du chasseur baisse, et plus vite dans le blizzard. Elle remonte près d'une source de chaleur. Vide, elle blesse. Hale se bat en trois temps :
+- D'abord, son masque volé voit le camouflage. Il faut viser et détruire l'arme de son épaule : le plasma la vise tant qu'elle tient.
+- Ensuite, il prend des armes d'Ooman.
+- Enfin, l'armure tombe : il n'attaque plus.
+
+On choisit alors :
+- **L'achever** (<kbd>E</kbd>) : faute grave, réputation −3, statut Bad Blood.
+- **Partir** : s'éloigner le laisse au froid. C'est neutre.
+- **Appeler ARGOS** (<kbd>G</kbd>) : il est arrêté, le cordon tombe et Ironhook s'ouvre plus tôt.
+
+Quel que soit le choix, l'arme yautja revient à l'autel et le masque de Hale devient un trophée.
+
+**Points à trancher.**
+- La récompense de I-MP-08 est versée quel que soit le choix, même « l'achever ».
+- Le profil n'a pas encore de champ pour le statut Bad Blood ; l'ajouter touche au contrat de sauvegarde.
+- I-MP-07 s'ouvre au rang 8, selon la fiche, sans exiger I-MP-06.
+- La source de chaleur « moteur de l'hélicoptère de Hale » est inventée.
+- Kost et Hale sont dessinés comme des personnes de couleur vive en attendant leurs modèles.
