@@ -1032,6 +1032,7 @@ Les multiplicateurs se cumulent (mêlée sans être repéré : × 1,875). Repèr
 - **Masque au mausolée :** visible et visitable dans la cité de la partie suivante (Mausolée des Chasseurs, CITY-23 ; système existant `systems/mausoleum.ts`).
 - **Une arme léguée :** le joueur la choisit avant la fin ; son descendant la trouve aux Archives des Lignées (CITY-13) et peut la porter quand son rang le permet *(proposé)*.
 - **Nom dans les légendes :** les PNJ citent l'ancien Yautja ; une quête de lignée suit ses trophées et ses lieux *(proposé : 3 missions)*.
+  - **Raccord campagne.** L’héritier ouvre la galerie des lignées au Mausolée. Trois missions sauvegardées l’amènent à authentifier le legs, à établir la provenance du dernier trophée documenté puis à remettre les preuves à l’archiviste. Le casier indique les lacunes des anciens legs quand aucun relevé de chasse n’a été conservé.
 - **Bonus de départ *(valeurs proposées)* :** 100 d'honneur et une réputation « descendant de » qui change quelques dialogues ; aucun rang n'est donné. Une fin Bad Blood BB-E2 ne transmet que la légende, sans masque.
 
 ### Espace : carte galactique et exploration

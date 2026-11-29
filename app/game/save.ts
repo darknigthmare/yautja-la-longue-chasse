@@ -22,7 +22,7 @@ import { keepsLittleTrailO6, littleTrailMatchesSaveO6 } from "./systems/originLi
 import { keepsTwilightReturnO6, twilightReturnMatchesSaveO6 } from "./systems/originTwilightReturnO6";
 import { horizonsMatchSaveO6, keepsHorizonsO6 } from "./systems/originHorizonsO6";
 import { isFuturePathObjectsV158, normalizePathObjectsV158 } from "./systems/pathObjectsV158";
-import { isFutureHeritageV152, normalizeHeritageV152 } from "./systems/heritageV152";
+import { isFutureHeritageV152, keepsHeritageLineageV152, normalizeHeritageV152 } from "./systems/heritageV152";
 import { hardcoreStatusV155, isFutureHardcoreV155, normalizeHardcoreV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import { isFutureBlackGodV162, normalizeBlackGodV162 } from "./systems/blackGodV162";
 import { inspectMountsV153 } from "./systems/mobility/mountsV153";
@@ -2369,7 +2369,8 @@ function persistCampaign(
         return failed("save-conflict", previous);
       }
       if (!keepsFirstLessonO6(previous, requested) ||
-          !legacyFinaleSuccessorR2(previous.legacyFinaleR2, requested.legacyFinaleR2)) {
+          !legacyFinaleSuccessorR2(previous.legacyFinaleR2, requested.legacyFinaleR2) ||
+          !keepsHeritageLineageV152(previous.heritageV152, requested.heritageV152)) {
         return failed("save-conflict", previous);
       }
       const previousWarp = previous.warpEpochsV165?.commonRouteR2;
