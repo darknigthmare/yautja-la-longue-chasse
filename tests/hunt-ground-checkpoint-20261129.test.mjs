@@ -60,7 +60,7 @@ const compiled=await build({stdin:{contents:source.replace("export default funct
  "export function groundPackQa(game,mission,action,id){",
  "const setUi=()=>{};const emitPersistence=()=>{};const persistHuntRef={current:null};",
  "const handler="+packHandler.getText(ast)+";handler(action,id);}",
- diagnosticSource+"\\nexport {diagnoseGroundCheckpointQa};",
+ diagnosticSource+"\nexport {diagnoseGroundCheckpointQa};",
 ].join("\n"),resolveDir:fileURLToPath(new URL("../app/game/",import.meta.url)),sourcefile:fileURLToPath(sourceUrl),loader:"tsx"},
  bundle:true,write:false,format:"cjs",platform:"node",jsx:"automatic",loader:{".module.css":"empty"},
  external:["react","react/jsx-runtime","react-dom"],logLevel:"silent"});
