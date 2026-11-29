@@ -19,12 +19,15 @@ import {
 import type {GameSfxId} from './sound';
 import type {SceneAudioPort} from './systems/sceneAudio';
 import {createMobilityAudio} from './systems/mobility/audio';
+import {renderAnimalAppearance} from './animalAppearanceCanvas';
+import {mountAppearanceArt} from './mountAppearanceArt';
+import type {AnimalAppearance} from './systems/animalAppearance';
 import styles from './MobilityGarage.module.css';
 const actionControls:Partial<Record<ControlActionId,MobilityControl>>={
  'hunt.moveUp':'forward','hunt.moveDown':'reverse','hunt.moveLeft':'left','hunt.moveRight':'right',
  'hunt.jump':'brake','hunt.aim':'boost',
 };
-interface Props {state:MountRidesV156;bindings:ControlBindings;suspended:boolean;onCommand:MountRideWriterV156;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
+interface Props {state:MountRidesV156;appearance?:AnimalAppearance;bindings:ControlBindings;suspended:boolean;onCommand:MountRideWriterV156;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
 /**
  * V156 : sortie montée sur l'aire des convois. Même géométrie, mêmes balises,
  * même trafic et mêmes commandes que l'aire des machines (constantes de
@@ -38,8 +41,24 @@ export default function MountRidingYardV156(props:Props){
  const active=props.state.active!;
  const model=mobilityDefinition(active.mountId)!;
  const tournament=active.arena==='war-beasts';
- const portrait=tournament?KHA_RHA_PORTRAIT_V156:active.mountId===WAR_KHA_RHA_ID_V156
+ const originalPortrait=tournament?KHA_RHA_PORTRAIT_V156:active.mountId===WAR_KHA_RHA_ID_V156
   ? WAR_KHA_RHA_PORTRAIT_V156 : mountExpeditionV153(active.mountId)?.portrait;
+ const sprite=mountAppearanceArt(active.mountId);
+ const {coat=null,marking='none',harness=null}=props.appearance??{};
+ const painted=coat!==null||marking!=='none'||harness!==null;
+ const paintKey=painted?`${sprite?.imagePath}:${coat}:${marking}:${harness}`:null;
+ const [paintedPortrait,setPaintedPortrait]=useState<{key:string;url:string}|null>(null);
+ const portrait=paintedPortrait&&paintedPortrait.key===paintKey?paintedPortrait.url:originalPortrait;
+ useEffect(()=>{
+  if(!paintKey||!sprite)return;
+  const image=new Image();
+  image.onload=()=>{
+   const result=renderAnimalAppearance(image,{coat,marking,harness},sprite);
+   if(result)setPaintedPortrait({key:paintKey,url:result.toDataURL()});
+  };
+  image.src=sprite.imagePath;
+  return()=>{image.onload=null;};
+ },[paintKey,sprite,coat,marking,harness]);
  const sceneAudio=useRef<ReturnType<typeof createMobilityAudio>|null>(null);
  useEffect(()=>{latest.current=props;},[props]);
  const clear=()=>{held.current.clear();padGate.current.reset();neutralRef.current=false;setPadNeutral(false);};

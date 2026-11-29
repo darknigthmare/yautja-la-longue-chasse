@@ -243,12 +243,12 @@ try {
   await kennel.locator('[data-hound-id="ancien-pisteur"] [data-hound-kennel-action="choose"]').click();
   assert.equal((await saved()).houndsV147.activeHoundId, "ancien-pisteur");
   await kennel.locator('[data-hound-id="' + candidates[0].id + '"] [data-hound-kennel-action="choose"]').click();
-  const editor = kennel.locator('[data-hound-id="' + candidates[0].id + '"] [data-hound-appearance-editor]');
-  const preview = editor.locator("[data-hound-appearance-preview]");
+  const editor = kennel.locator('[data-hound-id="' + candidates[0].id + '"] [data-animal-appearance-editor]');
+  const preview = editor.locator("[data-animal-appearance-preview]");
   const readPreview = () => preview.evaluate(canvas => canvas.toDataURL());
   async function waitForPaint(previous) {
     await page.waitForFunction(({ houndId, original }) => {
-      const canvas = document.querySelector('[data-hound-id="' + houndId + '"] [data-hound-appearance-preview]');
+      const canvas = document.querySelector('[data-hound-id="' + houndId + '"] [data-animal-appearance-preview]');
       return canvas?.height === 192 && canvas.toDataURL() !== original;
     }, { houndId: candidates[0].id, original: previous });
     return readPreview();
