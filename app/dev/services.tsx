@@ -195,6 +195,7 @@ export default function DevServices({ service, save, progression, host, onSave, 
         <div className={styles.actions}>
           <button type="button" onClick={() => onTravel("dev-vehicles")}>Essayer les véhicules</button>
           <button type="button" onClick={() => onTravel("dev-mounts")}>Essayer les montures</button>
+          <button type="button" onClick={() => onTravel("dev-mounts-expeditions")}>Essayer les dix expéditions de montures</button>
         </div>
       </>}
       <p>Tu peux explorer ce lieu dans l’essai. Ce service complet conserve sa progression propre et s’ouvre depuis la campagne.</p>

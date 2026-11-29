@@ -34,7 +34,7 @@ test('profils : seize montures du catalogue, faiblesses citées exactement',()=>
  assert.deepEqual(mt.MOUNT_PROFILES_V153.map(p=>p.id),cat.MOBILITY_CATALOGUE.filter(d=>d.kind==='mount').map(d=>d.id));
  for(const r of mt.MOUNT_REACTION_SOURCES_V153)assert(cat.MOBILITY_CATALOGUE.some(d=>d.weaknesses.includes(r.source)),r.source);
  assert.deepEqual(mt.mountProfileV153('kha_rha').reactions.map(r=>r.trigger),['fire','toxic']);
- assert.deepEqual(mt.MOUNT_PROFILES_V153.filter(p=>p.recruitment).map(p=>p.id),['kha_rha','forest_stalker_mount','sand_mauler','stoneback','ice_fang']);
+ assert.deepEqual(mt.MOUNT_PROFILES_V153.filter(p=>p.recruitment).map(p=>p.id),cat.MOBILITY_CATALOGUE.filter(d=>d.kind==='mount'&&d.id!=='war_kha_rha').map(d=>d.id));
 });
 
 test('aucun animal par défaut : état neuf vide, ancienne sauvegarde sans monture',()=>{
@@ -182,7 +182,7 @@ test('sauvegarde : aller-retour, ancienne sauvegarde intacte, version future ref
  assert.equal(mt.inspectMountsV153({version:3},OWNER).status,'future-version');
 });
 
-test('garage SSR : recrutement ordinaire, tournoi verrouillé et monture sans voie',()=>{
+test('garage SSR : recrutement ordinaire, tournoi et prestige maximal verrouillés',()=>{
  const k=qa.render('app/game/MobilityGarage.tsx',{save:seed(),onCommand:()=>{},onMountCommand:()=>({accepted:false,message:'',state:null}),onClose:()=>{}});
  assert(k.includes('Registre de mobilité'));
  const panel=qa.render('app/game/MobilityMountsV153.tsx',{save:seed(),mountId:'kha_rha',allowed:true,onCommand:()=>{},onMessage:()=>{}});
@@ -191,7 +191,8 @@ test('garage SSR : recrutement ordinaire, tournoi verrouillé et monture sans vo
  assert(war.includes('data-mount-tournament'));assert(war.includes('data-mount-tournament-refusal'));
  assert(war.includes('Tournoi des Bêtes'));assert(!war.includes('Approcher un jeune adulte'));
  const other=qa.render('app/game/MobilityMountsV153.tsx',{save:seed(),mountId:'elder_great_beast',allowed:true,onCommand:()=>{},onMessage:()=>{}});
- assert(other.includes('data-mount-recruitment="unavailable"'));
+ assert(other.includes('data-mount-recruitment="trust-exercises"'));
+ assert(other.includes('data-mount-prestige-refusal'));
  const owned=qa.render('app/game/MobilityMountsV153.tsx',{save:withSession(),mountId:'kha_rha',allowed:true,onCommand:()=>{},onMessage:()=>{}});
  assert(owned.includes('data-mount-bond="0"'));assert(owned.includes('data-mount-session="S1"'));assert(owned.includes('BOND 25 requis'));
 });

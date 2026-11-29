@@ -14,7 +14,8 @@ import {
  MOUNT_TOURNAMENT_MAX_IMPACTS_V156, MOUNT_TOURNAMENT_MAX_SECONDS_V156,
  WAR_KHA_RHA_ID_V156, WAR_KHA_RHA_PARENT_V156, WAR_KHA_RHA_PORTRAIT_V156,
 } from './systems/mobility/mountTournamentV156';
-import {mountExpeditionV153} from './systems/mobility/mountExpeditionsV153';
+import {mountExpeditionV153,mountExpeditionPrestigeRefusalV153} from './systems/mobility/mountExpeditionsV153';
+import {honorForCampaignRankV169} from './systems/honorSourcesV169';
 import MountExpeditionRouteV153,{MountExpeditionPortraitV153} from './MountExpeditionV153';
 import AnimalAppearanceEditor from './AnimalAppearanceEditor';
 import {mountAppearanceArt} from './mountAppearanceArt';
@@ -39,6 +40,7 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
  };
  const mount=state.mounts.find(m=>m.id===profile.id);
  const expedition=mountExpeditionV153(profile.id);
+ const prestige=mountExpeditionPrestigeRefusalV153(profile.id,honorForCampaignRankV169(save.profile.honor,save.honorSourcesV169));
  const tournament=profile.id===WAR_KHA_RHA_ID_V156;
  const tournamentRefusal=tournament&&!mount?mountTournamentRefusalV156(state,save.profile.rankId):null;
  const rides=save.mountRidesV156??createMountRidesV156(save.createdAt);
@@ -72,8 +74,9 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
    <p>Source : « {profile.acquisition} »</p>
    {!expedition&&<p className={styles.hint}>Proposé : la quête « Premier lien » n’existe pas encore ; l’approche d’un jeune adulte au comptoir des Forges remplace sa capture. Le contenu des trois exercices est proposé.</p>}
    {conflict&&<p className={styles.hint}>Une autre approche est ouverte. Termine-la ou quitte-la dans sa fiche.</p>}
-   {!trial&&!rankOk&&<p className={styles.hint}>Rang requis : {minimumRank==='elite'?'Elite':'Blooded'}.</p>}
-   {!trial&&<button type="button" data-mount-begin={profile.id} disabled={!can||!rankOk||!!conflict} onClick={()=>order({type:'begin-trial',mountId:profile.id})}>{expedition?'Ouvrir le parcours':'Approcher un jeune adulte'}</button>}
+   {!trial&&!rankOk&&<p className={styles.hint}>Rang requis : {minimumRank==='elder'?'Elder':minimumRank==='elite'?'Elite':'Blooded'}.</p>}
+   {prestige&&<p className={styles.hint} data-mount-prestige-refusal>{prestige}</p>}
+   {!trial&&<button type="button" data-mount-begin={profile.id} disabled={!can||!rankOk||!!prestige||!!conflict} onClick={()=>order({type:'begin-trial',mountId:profile.id})}>{expedition?'Ouvrir le parcours':'Approcher un jeune adulte'}</button>}
    {trial&&expedition&&<MountExpeditionRouteV153 expedition={expedition} trial={trial} can={can} eventId={eventId} order={order}/>}
    {trial&&!expedition&&<ol>{profile.trustExercises.map((ex,i)=>{const done=i<trial.passed.length,current=i===trial.passed.length&&trial.status==='open';return <li key={ex.id} data-trust-exercise={ex.id} data-trust-state={done?'passed':current?'current':'locked'}><strong>{ex.label}</strong> {done?'· réussi':current?'':'· à venir'}<br/><small className={styles.hint}>{ex.source}</small>{current&&<div className={styles.actions}>{ex.options.map(o=><button key={o.id} disabled={!can} onClick={()=>order({type:'trust-exercise',trialId:trial.id,exerciseId:ex.id,optionId:o.id,eventId})}>{o.label}</button>)}</div>}</li>;})}</ol>}
    {trial&&<>
@@ -82,7 +85,7 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
    </>}
    {trial?.status==='complete'&&<>
     <div className={styles.actions}>
-     <button disabled={!can} onClick={()=>order({type:'recruit',mountId:profile.id,trialId:trial.id})}>Confirmer le recrutement de {profile.name}</button>
+     <button disabled={!can||!rankOk||!!prestige} onClick={()=>order({type:'recruit',mountId:profile.id,trialId:trial.id})}>Confirmer le recrutement de {profile.name}</button>
      {profile.id==='kha_rha'&&<button type="button" data-mount-adoption={profile.id} disabled={!can||save.profile.clanMarks<KHA_RHA_ADOPTION_MARKS_V153} onClick={()=>order({type:'adopt',mountId:profile.id,trialId:trial.id,expectedCost:KHA_RHA_ADOPTION_MARKS_V153})}>Adopter à l’élevage · {KHA_RHA_ADOPTION_MARKS_V153} marques</button>}
     </div>
     {profile.id==='kha_rha'&&<>
@@ -100,7 +103,7 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
    <dl className={styles.metrics}><div><dt>BOND</dt><dd data-mount-bond={mount.bond}>{mount.bond} / 100</dd></div><div><dt>Fatigue</dt><dd data-mount-fatigue={mount.fatigue}>{mount.fatigue} / 100</dd></div><div><dt>Blessures</dt><dd data-mount-injury={mount.injury}>{mount.injury} / 100</dd></div><div><dt>Séances</dt><dd>{mount.sessions}</dd></div></dl>
    {!session?<div className={styles.actions}>
     <button disabled={!can||!!state.session} onClick={()=>order({type:'open-session',mountId:mount.id})}>Ouvrir une séance de lien</button>
-    {(()=>{const refusal=mountRideRefusalV156(state,mount.id);return <button data-mount-ride-start={refusal?'refused':'ready'} title={refusal??undefined} disabled={!allowed||!onRideCommand||!!refusal||!!rides.active} onClick={()=>{if(!onRideCommand)return;const r=onRideCommand({type:'mount',mountId:mount.id,ownerCreatedAt:save.createdAt,expectedRevision:rides.revision});onMessage(r.message);}}>Monter · aire des convois</button>;})()}
+    {(()=>{const refusal=mountRideRefusalV156(state,mount.id);return <button data-mount-ride-start={refusal?'refused':'ready'} title={refusal??undefined} disabled={!allowed||!onRideCommand||!!refusal||!!rides.active} onClick={()=>{if(!onRideCommand)return;const r=onRideCommand({type:'mount',mountId:mount.id,ownerCreatedAt:save.createdAt,expectedRevision:rides.revision});onMessage(r.message);}}>{expedition?.rideVenue==='outlands'?'Monter · piste d’exil':'Monter · aire des convois'}</button>;})()}
     {(()=>{const cost=mountCareQuoteV153(state,mount.id);return <button disabled={!can||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type:'care',mountId:mount.id,expectedCost:cost!})}>{cost===null?'Soins / repos · inutiles':`Soigner / reposer · ${cost} marques`}</button>;})()}
    </div>:<div data-mount-session={session.id}>
     <p>Séance {session.id} · BOND gagné {session.gain}/{MOUNT_SESSION_GAIN_CAP_V153}</p>

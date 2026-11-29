@@ -9,6 +9,7 @@ import { createSoloV68State, normalizeSoloV68State, SOLO_V68_PROOFS } from "../g
 import { emptyHarvestInventoryV112 } from "../game/systems/harvestInventoryV112";
 import { HOUND_CATALOGUE_V147, recruitAtKennelV147 } from "../game/systems/houndKennelV147";
 import { HOUND_KENNEL_LOCATION_V147, woundHoundV147 } from "../game/systems/huntingHoundsV147";
+import { BLACK_GOD_HONOR_THRESHOLD_V166 } from "../game/systems/honorProgressionV166";
 import { createMobilityLedger } from "../game/systems/mobility/ledger";
 import { actMountsV153, KHA_RHA_TRUST_EXERCISES_V153, mountCareQuoteV153, type MountOrderV153 } from "../game/systems/mobility/mountsV153";
 import { MOUNT_TOURNAMENT_BOND_V156 } from "../game/systems/mobility/mountTournamentV156";
@@ -141,6 +142,11 @@ function prepareTrophyHall(save: SaveGame): SaveGame {
 export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
   if (id === "dev-trophy-hall") return prepareTrophyHall(save);
   if (id === "dev-mount-tournament") prepareTournamentMount(save);
+  if (id === "dev-mounts-expeditions") {
+    save.prologue = preparedChronicle(save);
+    save.profile = { ...save.profile, rankId: "elder", acquiredRankIdV166: "elder",
+      honor: BLACK_GOD_HONOR_THRESHOLD_V166, clanMarks: 2_000 };
+  }
   if (id === "dev-queen-descent") {
     save.prologue = preparedChronicle(save);
     save.profile = { ...save.profile, rankId: "elite", acquiredRankIdV166: "elite", honor: RANK_THRESHOLDS.elite };

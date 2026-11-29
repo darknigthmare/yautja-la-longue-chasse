@@ -31,7 +31,8 @@ import { hasAnimalAppearance, normalizeAnimalAppearance, type AnimalAppearance }
 import { MOBILITY_CATALOGUE, mobilityDefinition, mobilityRankIndex } from './catalogue.ts';
 import { inspectMobilityLedger, mobilityCampaignEligible, type MobilityLedger } from './ledger.ts';
 import type { SaveGame } from '../../types';
-import { mountExpeditionV153 } from './mountExpeditionsV153.ts';
+import { mountExpeditionV153, mountExpeditionPrestigeRefusalV153 } from './mountExpeditionsV153.ts';
+import { honorForCampaignRankV169 } from '../honorSourcesV169.ts';
 import {
   MOUNT_TOURNAMENT_BOND_V156, WAR_KHA_RHA_ID_V156, WAR_KHA_RHA_PARENT_V156, mountTournamentScoreV156,
 } from './mountTournamentV156.ts';
@@ -348,7 +349,7 @@ export function mountExerciseRefusalV153(m: MountV153, exercise: MountExerciseV1
   return null;
 }
 
-type Campaign = Pick<SaveGame, 'createdAt' | 'profile' | 'prologue'> & {
+type Campaign = Pick<SaveGame, 'createdAt' | 'profile' | 'prologue' | 'honorSourcesV169'> & {
   mobilityV1?: MobilityLedger | null; mountsV153?: MountsV153 | null;
   /** V156 : registre des chevauchées ; une sortie montée en cours gèle le registre des montures. */
   mountRidesV156?: { active?: unknown } | null;
@@ -387,6 +388,8 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     const profile = mountProfileV153(command.mountId), d = mobilityDefinition(command.mountId);
     if (!profile || !d || profile.recruitment !== 'trust-exercises') return refuse('Aucune voie de recrutement jouable pour cette monture.');
     if (mobilityRankIndex(campaign.profile.rankId) < mobilityRankIndex(d.minimumRank)) return refuse('Rang insuffisant pour approcher cette monture.');
+    const prestige = mountExpeditionPrestigeRefusalV153(profile.id, honorForCampaignRankV169(campaign.profile.honor, campaign.honorSourcesV169));
+    if (prestige) return refuse(prestige);
     if (state.mounts.some(m => m.id === profile.id) || mobility.state?.owned.some(v => v.id === profile.id)) return refuse('Cette monture est déjà inscrite.');
     if (state.trial) {
       if (!state.mounts.some(m => m.id === state.trial!.mountId)) return refuse('Termine ou quitte l’approche en cours avant d’en ouvrir une autre.');
@@ -394,7 +397,7 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     }
     state.trial = { id: trialIdFor(profile.id), mountId: profile.id, status: 'open', passed: [], attempts: 0,
       ...(mountExpeditionV153(profile.id) ? { fieldAt: 0 } : {}) };
-    message = 'Approche ouverte. Réussis les trois épreuves et confirme le recrutement.';
+    message = 'Approche ouverte. Termine le parcours puis confirme le recrutement.';
   } else if (command.type === 'step-trial' || command.type === 'leave-trial') {
     const trial = state.trial;
     if (!trial || trial.id !== command.trialId || state.mounts.some(m => m.id === trial.mountId)) return refuse('Aucune approche modifiable à cette référence.');
@@ -439,9 +442,11 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     const profile = mountProfileV153(command.mountId), d = mobilityDefinition(command.mountId);
     const trial = state.trial;
     if (!profile || !d || profile.recruitment !== 'trust-exercises') return refuse('Aucune voie de recrutement jouable pour cette monture.');
-    if (!trial || trial.id !== command.trialId || trial.mountId !== profile.id || trial.status !== 'complete') return refuse('Preuve absente : les trois exercices de confiance doivent être réussis.');
+    if (!trial || trial.id !== command.trialId || trial.mountId !== profile.id || trial.status !== 'complete') return refuse('Preuve absente : termine les épreuves du parcours.');
     if (state.mounts.some(m => m.id === profile.id) || mobility.state?.owned.some(v => v.id === profile.id)) return refuse('Cette monture est déjà inscrite.');
     if (mobilityRankIndex(campaign.profile.rankId) < mobilityRankIndex(d.minimumRank)) return refuse('Rang insuffisant pour recruter cette monture.');
+    const prestige = mountExpeditionPrestigeRefusalV153(profile.id, honorForCampaignRankV169(campaign.profile.honor, campaign.honorSourcesV169));
+    if (prestige) return refuse(prestige);
     const proof: MountV153['proof'] = { kind: 'trust-exercises', trialId: trial.id, eventIds: trial.passed.map(p => p.eventId) };
     let acquisition = 'recruté';
     if (command.type === 'adopt') {
