@@ -12,6 +12,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 7db7bfcc97c89c5b76e91889b31a370da583459d
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /public/game/mobility/mounts/
       - run: |
           python3 -c 'import PIL' || (python3 -m venv /tmp/mount-art && /tmp/mount-art/bin/pip install Pillow)
           python_eques=python3
