@@ -6340,7 +6340,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <p>{selectedMission.briefing}</p>
                 {lineageField?.stage === "travel" && lineageField.missionId === selectedMission.id && (
                   <p className="source-badge" data-lineage-field-briefing>
-                    Enquête de lignée · Relève la balise de {lineageField.hunterName} sur l’approche de {lineageField.planetName}.
+                    Enquête de lignée · Relève la balise de {lineageField.hunterName} à l’arrivée sur {lineageField.planetName}.
                   </p>
                 )}
                 {selectedMission.id === "jungle-vey" && (
