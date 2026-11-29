@@ -25,6 +25,11 @@ export function hunterLookToneOverridden(appearance: HunterAppearance, field: ke
   );
 }
 
+function toneForLookField(field: HunterLookField) {
+  if (field === "skinId" || field === "dreadTintId" || field === "armorTintId") return TONES[field];
+  return null;
+}
+
 export function applyHunterLookChoice<Key extends HunterLookField>(
   appearance: HunterAppearance,
   field: Key,
@@ -33,9 +38,9 @@ export function applyHunterLookChoice<Key extends HunterLookField>(
   const chromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
   chromatics.maskOriginId = maskOriginForCustomizationV135(appearance);
   const next = { ...appearance, [field]: value, presetId: "custom" as const, chromaticsV113: chromatics };
-  if (field !== "skinId" && field !== "dreadTintId" && field !== "armorTintId") return next;
+  const tone = toneForLookField(field);
+  if (!tone) return next;
 
-  const tone = TONES[field];
   chromatics[tone.color] = null;
   chromatics[tone.material] = null;
   if (!appearance.piecesV146) return next;

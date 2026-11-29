@@ -117,7 +117,7 @@ try {
   const editor = overview.getByRole("link", { name: "Anneaux et plaques par pièce", exact: true });
   await editor.focus();
   await page.keyboard.press("Enter");
-  assert.equal(await page.evaluate(() => document.activeElement.id), "customization-piece-editor");
+  await page.waitForFunction(() => document.activeElement.id === "customization-piece-editor");
   assert.ok(await page.locator('[data-hunter-pieces-v146]').isVisible());
   report.checks.push({ control: "Atelier de pièces", focusedAnchor: "customization-piece-editor" });
 
