@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 // The complete character is inspected by the native browser job. This guard
 // checks the actual registered plate files and the renderer's 256x384 contract.
@@ -23,10 +24,74 @@ test("Homeworld custom hero forwards the same owned appearance and loadout",()=>
   const mod=readFileSync("app/game/HomeworldModularHunter.tsx","utf8");
   assert.match(hub,/showArmor armorId=\{save\.loadout\.armorId\}/);
   assert.match(hub,/hasWristblades=\{save\.loadout\.weaponIds\.includes\("wristblades"\)\}/);
-  assert.match(mod,/HUNTER_ARMOR_MODULES\[appearance\?\.armorStyleId/);
+  assert.match(mod,/hunterArmorPlate\(appearance, "chest"\)/);
   // V145: the per-morph shoulder scale now lives in the shared shoulder registration.
   assert.match(mod,/hunterShoulderPlateMatrixV145\(morphId\)/);
   // V146: each plate also carries its customisable piece id.
   assert.match(mod,/channel="armor" piece=\{pieceForArmorSlotV146\(plate\.id\)\} maskPath=\{path\}/);
   assert.match(mod,/armorId !== "scout"/);
+});
+
+test("armor silhouettes normalize separately, preserve appearance sharing, and leave the equipped kit intact", () => {
+  const qa = homeworldSceneSsrV78();
+  const saves = qa.load("app/game/save.ts");
+  const outfits = qa.load("app/game/systems/hunterCustomizationV146.ts");
+  const art = qa.load("app/game/hunterVisuals.ts");
+  const save = saves.defaultSave("2026-11-29T10:00:00.000Z");
+  const kit = structuredClone(save.loadout);
+  const legacy = saves.normalizeHunterAppearanceV146({ ...save.appearance, armorStyleId: "avp" });
+  assert.equal(legacy.armorPlateStyles, undefined);
+  assert.equal(art.hunterArmorPlate(legacy, "chest"), "chest-avp");
+  assert.equal(art.hunterArmorPlate(legacy, "shoulder"), "shoulder-avp");
+
+  const mixed = saves.normalizeHunterAppearanceV146({ ...legacy,
+    armorPlateStyles: { chest: "chest-city", shoulder: "shoulder-feral", thigh: "chest-city" },
+    piecesV146: { chest: { primary: "#124f54" }, thigh: { secondary: "#253bed" } },
+  });
+  assert.deepEqual(mixed.armorPlateStyles, { chest: "chest-city", shoulder: "shoulder-feral" });
+  assert.equal(mixed.presetId, "custom");
+  const malformed = saves.normalizeHunterAppearanceV146({ ...mixed,
+    armorPlateStyles: { chest: "shoulder-feral", shoulder: "shoulder-super" },
+  });
+  assert.deepEqual(malformed.armorPlateStyles, { shoulder: "shoulder-super" });
+  assert.equal(art.hunterArmorPlate(malformed, "chest"), "chest-avp");
+  assert.equal(art.hunterArmorPlate(malformed, "shoulder"), "shoulder-super");
+
+  save.appearance = mixed;
+  save.customizationV146 = outfits.saveOutfitV146(outfits.emptyCustomizationV146(), 0, "Patrouille", mixed);
+  const restored = saves.parseSaveImport(saves.exportSave(save));
+  assert(restored.save, restored.failure);
+  assert.deepEqual(restored.save.appearance.armorPlateStyles, mixed.armorPlateStyles);
+  assert.deepEqual(restored.save.customizationV146.outfits[0].appearance.armorPlateStyles, mixed.armorPlateStyles);
+  assert.deepEqual(restored.save.loadout, kit);
+  const shared = outfits.decodeOutfitShareCodeV146(outfits.encodeOutfitShareCodeV146(mixed), saves.normalizeHunterAppearanceV146, []);
+  assert(shared.ok);
+  assert.deepEqual(shared.appearance.armorPlateStyles, mixed.armorPlateStyles);
+  assert.equal(shared.appearance.piecesV146.thigh.secondary, "#253bed");
+});
+
+test("the preview and Homeworld draw the selected plates in the same registered slots", () => {
+  const qa = homeworldSceneSsrV78();
+  const saves = qa.load("app/game/save.ts");
+  const appearance = saves.normalizeHunterAppearanceV146({
+    ...saves.defaultSave("2026-11-29T10:00:00.000Z").appearance,
+    armorPlateStyles: { chest: "chest-city", shoulder: "shoulder-feral" },
+    piecesV146: { chest: { primary: "#124f54" }, thigh: { secondary: "#253bed" } },
+  });
+  const html = qa.render("app/game/HunterRigPreview.tsx", {
+    appearance, armorId: "hunter", weaponIds: [], heavyWearV146: { chest: 1 },
+  });
+  const homeworld = qa.render("app/game/HomeworldModularHunter.tsx", {
+    appearance, morphId: appearance.bodyMorphId, dreadStyleId: appearance.dreadStyleId, showArmor: true, armorId: "hunter",
+  });
+  for (const rendered of [html, homeworld]) {
+    assert.match(rendered, /armor\/registered\/chest-city\.webp/);
+    assert.match(rendered, /armor\/registered\/shoulder-feral\.webp/);
+    assert.match(rendered, /armor\/registered\/thigh\.webp/);
+    assert.doesNotMatch(rendered, /armor\/registered\/chest-classic\.webp/);
+  }
+  assert.match(html, /data-piece-wear="chest"/);
+  const scout = qa.render("app/game/HunterRigPreview.tsx", { appearance, armorId: "scout", weaponIds: [] });
+  assert.match(scout, /armor\/registered\/chest-city\.webp/);
+  assert.doesNotMatch(scout, /armor\/registered\/thigh\.webp/);
 });

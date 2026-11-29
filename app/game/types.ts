@@ -1,6 +1,8 @@
 import type {FieldSpecimenV112,HarvestInventoryV112} from "./systems/harvestInventoryV112";
 import type { HuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import type { HunterChromaticsV113 } from "./hunterChromaticsV113";
+import type { HunterArmorPlateStyles } from "./hunterArmorAppearance";
+import type { HunterSkinToneId } from "./hunterSkinTones";
 import type { HunterPieceColorsV146, HunterLightsV146, HunterPieceIdV146 } from "./hunterPiecesV146";
 import type { HunterMarksDisplayV146, SkinPatternIdV146, CustomizationV146 } from "./systems/hunterCustomizationV146";
 import type { HoundHuntReportV147, HuntingHoundsV147 } from "./systems/huntingHoundsV147";
@@ -121,10 +123,7 @@ export interface ExplorationProgress {
   discoveredRoomIds: string[];
 }
 
-export type HunterSkinId =
-  | "ochre-mottle"
-  | "ashen-mottle"
-  | "dark-mottle";
+export type HunterSkinId = HunterSkinToneId;
 
 export type HunterBodyMorphId =
   | "classic"
@@ -280,6 +279,8 @@ export interface HunterAppearance {
   dreadStyleId: DreadStyleId;
   dreadTintId: DreadTintId;
   armorStyleId: HunterArmorStyleId;
+  /** Optional silhouette overrides; the actual equipped armor lives in Loadout. */
+  armorPlateStyles?: HunterArmorPlateStyles;
   armorTintId: ArmorTintId;
   trophyAdornmentId: TrophyAdornmentId;
   /** Optional on legacy/preset objects; persistence always supplies a value. */

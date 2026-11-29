@@ -85,7 +85,7 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.equal(await page.locator("[data-dev-card]").count(), 20);
+    assert.equal(await page.locator("[data-dev-card]").count(), 21);
     await page.locator("[data-dev-search]").fill("Smart Disc");
     assert.equal(await page.locator("[data-dev-card]").count(), 3);
     await page.locator('[data-dev-launch="dev-forge"]').click();
@@ -381,6 +381,88 @@ try {
     await page.keyboard.press("Digit1");
     await support.getByRole("button", { name: "Lames", exact: false }).first().waitFor();
     await support.getByRole("button", { name: "Scan", exact: false }).first().waitFor();
+  });
+  await run("apparence-du-chasseur-en-atelier-et-en-chasse", async () => {
+    await open("dev-hunter-appearance");
+    const layersDrawn = await page.evaluateHandle(() => {
+      const ids = new WeakMap();
+      const drawn = new Set();
+      const paint = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function (source, ...coordinates) {
+        const result = paint.call(this, source, ...coordinates);
+        const id = source instanceof HTMLImageElement
+          ? /\/(?:armor|dreads)\/registered\/([a-z-]+)\.webp$/.exec(source.currentSrc || source.src)?.[1]
+          : ids.get(source);
+        if (id) {
+          if (this.canvas.matches("canvas.hunt-canvas")) drawn.add(id);
+          else ids.set(this.canvas, id);
+        }
+        return result;
+      };
+      return drawn;
+    });
+    const exercise = page.locator("[data-dev-appearance-exercise]");
+    const preview = exercise.locator("[data-dev-appearance-preview] [data-hunter-rig]");
+    await preview.waitFor();
+    const selectNext = async (control) => {
+      const candidate = await control.evaluate(select =>
+        [...select.options].find(option => option.value && !option.disabled && option.value !== select.value)?.value);
+      assert.ok(candidate, "aucune variante disponible pour ce choix");
+      await control.selectOption(candidate);
+      return candidate;
+    };
+    await exercise.getByLabel("Coiffure", { exact: true }).selectOption("ringed");
+    await selectNext(exercise.getByLabel("Teinte des dreadlocks", { exact: true }));
+    await selectNext(exercise.getByLabel("Pigmentation de base", { exact: true }));
+    const maskId = await selectNext(exercise.getByLabel("Biomask", { exact: true }));
+    const armorStyle = await selectNext(exercise.getByLabel("Famille d’armure", { exact: true }));
+    await preview.and(page.locator('[data-mask="' + maskId + '"][data-armor-style="' + armorStyle + '"]')).waitFor();
+    const maskToggle = exercise.getByRole("button", { name: "Porter le biomasque dans l’aperçu", exact: true });
+    await maskToggle.click();
+    await preview.and(page.locator('[data-mask="off"]')).waitFor();
+    await maskToggle.click();
+    await preview.and(page.locator('[data-mask="' + maskId + '"]')).waitFor();
+
+    const pigments = exercise.locator("#dev-hunter-pigments");
+    await selectNext(pigments.locator("#chromatic-material-skin"));
+    await pigments.locator("#chromatic-mask-color-v131").fill("#5678a4");
+    await pigments.locator("#chromatic-color-armor").fill("#875d42");
+    await pigments.locator("#chromatic-material-armor").selectOption("phg-samurai-red-lacquer");
+    await selectNext(pigments.locator("#decal-v133-biomask"));
+    await pigments.getByRole("button", { name: "Valider les couleurs et matières", exact: true }).click();
+
+    const pieces = exercise.locator("#dev-hunter-pieces");
+    await pieces.getByRole("button", { name: "Plastron", exact: true }).click();
+    const chestId = await preview.locator('[data-rig-slot="armor-chest-avp"]').count() ? "chest-city" : "chest-avp";
+    await pieces.locator('[data-armor-plate="chest"]').selectOption(chestId);
+    await pieces.getByRole("button", { name: "Épaulette", exact: true }).click();
+    await pieces.locator('[data-armor-plate="shoulder"]').selectOption("shoulder-feral");
+    await preview.locator('[data-rig-slot="armor-' + chestId + '"]').waitFor({ state: "attached" });
+    await preview.locator('[data-rig-slot="armor-shoulder-feral"]').first().waitFor({ state: "attached" });
+    await pieces.getByRole("button", { name: "Dreads", exact: true }).click();
+    const ringColor = pieces.locator("label").filter({ hasText: "Anneaux et attaches" }).locator('input[type="color"]');
+    await ringColor.fill("#e9bc52");
+    await preview.locator('[data-rig-slot="dread-0"] [data-piece-zones-v148="dreads"]').waitFor({ state: "attached" });
+    await pieces.getByRole("button", { name: "Confirmer les plaques et les couleurs", exact: true }).click();
+    assert.equal(await ringColor.inputValue(), "#e9bc52");
+    assert.equal(await pieces.getByRole("button", { name: "Confirmer les couleurs", exact: true }).isDisabled(), true);
+    await preview.screenshot({ path: resolve(output, "apparence-atelier.png") });
+
+    await page.locator("[data-dev-appearance-hunt]").click();
+    const session = page.locator('[data-dev-session="dev-hunter-appearance"][data-dev-stage="hunt"]');
+    await session.locator("canvas.hunt-canvas").waitFor({ timeout: 80000 });
+    const intro = page.locator("[data-mission-opening-v78]").getByRole("button", { name: "Commencer la chasse", exact: true });
+    const running = session.locator("summary").filter({ hasText: /^Détails · (?!00:00)\d{2}:\d{2}$/ });
+    await intro.or(running).first().waitFor({ timeout: 80000 });
+    if (await intro.isVisible()) await intro.click();
+    await running.waitFor({ timeout: 80000 });
+    await page.waitForFunction(([drawn, chest]) => drawn.has(chest) && drawn.has("shoulder-feral") && drawn.has("ringed"),
+      [layersDrawn, chestId]);
+    await layersDrawn.dispose();
+    await session.locator("canvas.hunt-canvas").screenshot({ path: resolve(output, "apparence-chasse.png") });
+    await page.locator("[data-dev-reset]").click();
+    await exercise.getByLabel("Coiffure", { exact: true }).waitFor();
+    assert.notEqual(await exercise.getByLabel("Coiffure", { exact: true }).inputValue(), "ringed");
   });
   await run("campagne-et-stockage-preserves", async () => {
     const data = await page.evaluate(() => ({

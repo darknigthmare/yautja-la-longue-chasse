@@ -447,6 +447,11 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
         </button>
         {!chosenHound && <span>Choisis un compagnon prêt au chenil.</span>}
       </div>}
+      {destination.id === "dev-hunter-appearance" && !exerciseHunt && <div className={styles.actions}>
+        <button type="button" data-dev-appearance-hunt disabled={service !== null} onClick={openExerciseHunt}>
+          Chasser avec la parure confirmée
+        </button>
+      </div>}
       {destination.id === "dev-forge" && !exerciseHunt && <div className={styles.actions}>
         <button type="button" data-dev-forge-hunt disabled={service !== null} onClick={openExerciseHunt}>
           Essayer les armes de l’atelier en chasse

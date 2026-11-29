@@ -1,21 +1,10 @@
 import type { ArmorTintId, DreadTintId, HunterSkinId } from "./types";
+import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
 
-/**
- * Compatibility palette filters for authored modular bitmaps.
- * The first three values of each family retain their original appearance.
- * These are restrained fallback color adjustments, not replacements for
- * separately authored / imported skin, dread and armor materials.
- */
-export const HUNTER_SKIN_FILTERS_V114: Readonly<Record<HunterSkinId, string>> = Object.freeze({
-  "ochre-mottle": "none",
-  "ashen-mottle": "grayscale(.42) sepia(.12) hue-rotate(155deg) brightness(.96)",
-  "dark-mottle": "saturate(.78) brightness(.72) contrast(1.12)",
-  "moss-mottle": "sepia(.38) saturate(1.1) hue-rotate(64deg) brightness(.88)",
-  "copper-mottle": "sepia(.67) saturate(1.28) hue-rotate(330deg) brightness(.95)",
-  "sand-mottle": "sepia(.48) saturate(.82) brightness(1.09)",
-  "storm-mottle": "grayscale(.33) sepia(.17) hue-rotate(174deg) brightness(.77) contrast(1.14)",
-  "ivory-mottle": "grayscale(.72) sepia(.13) brightness(1.26) contrast(.92)",
-});
+/** Shared grades for the base anatomy in the DOM and hunt Canvas. */
+export const HUNTER_SKIN_FILTERS_V114 = Object.freeze(Object.fromEntries(
+  HUNTER_SKIN_TONES.map(({ id, filter }) => [id, filter]),
+)) as Readonly<Record<HunterSkinId, string>>;
 
 export const HUNTER_DREAD_FILTERS_V114: Readonly<Record<DreadTintId, string>> = Object.freeze({
   obsidian: "saturate(.72) brightness(.68) contrast(1.22)",

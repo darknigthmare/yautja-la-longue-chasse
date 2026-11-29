@@ -59,3 +59,5 @@
   .forgeLab { grid-template-columns: 290px minmax(0, 1fr); }
   .forgePreview { position: sticky; top: 16px; }
 }
+.appearancePreview { gap: 8px; padding-bottom: 12px; }
+.appearanceEditors { display: grid; min-width: 0; gap: 16px; }

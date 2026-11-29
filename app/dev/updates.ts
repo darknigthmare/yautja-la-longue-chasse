@@ -3,7 +3,7 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
   {
@@ -72,6 +72,13 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     description: "Le profil O6 de test commence près de Saar avec les reçus précédents préparés. Aucun projet n’a été choisi.",
     levelId: terrace.levelId, point: terrace.point,
     walkthrough: ["Écoute Saar, parcours les trois postes et effectue leurs préparatifs.", "Compare les projets et confirme un choix. Recommence pour essayer un autre projet."],
+  },
+  {
+    id: "dev-hunter-appearance", category: "exercises", kind: "exercise", exercise: "appearance",
+    label: "Personnalisation · Peau, dreads, biomasque et armure",
+    description: "L’atelier natif réunit les silhouettes, les pigments, les décalques et les matières PHG disponibles.",
+    walkthrough: ["Choisis la peau, les dreads, le biomasque et l’armure. Compare les teintes et les matières dans l’aperçu.",
+      "Essaie les zones du masque et de l’armure, puis applique la parure. Lance une chasse avec la tenue confirmée."],
   },
   {
     id: "dev-forge", category: "exercises", kind: "exercise", exercise: "forge",

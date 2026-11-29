@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 2899,
-  "bytes": 1290596232,
+  "files": 2908,
+  "bytes": 1290637368,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -54,6 +54,11 @@
       "sha256": "73f7aeb7b1679ba817e9a4a3997d230a03c6d752d87ab209375532521bcffacd"
     },
     {
+      "path": "app/dev/appearance-exercise.tsx",
+      "bytes": 3802,
+      "sha256": "2c85d1c2ad4b649b17cade5ecc72ddf75d7fd8d13e8c430d7f63c186363f0219"
+    },
+    {
       "path": "app/dev/client.tsx",
       "bytes": 10385,
       "sha256": "3b616b255c3c292060e9843282febbf0eb2f10a71957b4be9a1f255a647020f9"
@@ -75,8 +80,8 @@
     },
     {
       "path": "app/dev/exercise.tsx",
-      "bytes": 11176,
-      "sha256": "b34982c4760d0320eafc48ed385fd9d84b03c75da3a21650ded7b6e2ec3fb54e"
+      "bytes": 11421,
+      "sha256": "093ebf0b068cd8eeabaa71e720d41011ffe5f745258685f698ddc67eb60d949f"
     },
     {
       "path": "app/dev/isles-session.tsx",
@@ -95,23 +100,23 @@
     },
     {
       "path": "app/dev/services.tsx",
-      "bytes": 13529,
-      "sha256": "2208d3c653b0d3039110fd074b47296838775f0094d13b780f4b3351f30121ed"
+      "bytes": 13526,
+      "sha256": "03ffab9e4a83bafecc282bb9660bec90451cf521074404320d811fc85dd779c6"
     },
     {
       "path": "app/dev/session.module.css",
-      "bytes": 4921,
-      "sha256": "44ee92ca019809b62a1156bfd51cca9f55b2ee977a9288cb11b65af7e3ce10f7"
+      "bytes": 5039,
+      "sha256": "2c2a21654b4cc78ed62991211161225081879ed817ce5b9676fadf125b923652"
     },
     {
       "path": "app/dev/session.tsx",
-      "bytes": 37110,
-      "sha256": "c3b7c195144f617eff11b13efdbbc789dfcf7391f36c9c78bf6841d44dc99fa4"
+      "bytes": 37400,
+      "sha256": "5c155b8dc48707811928436eaf13c064f543fa0b5cefaa8e1d8e8c91a92cc721"
     },
     {
       "path": "app/dev/updates.ts",
-      "bytes": 10933,
-      "sha256": "cdf5a3925be4f5d45213425e5d4f0de14e921d5beb99d70136c00427ce11c766"
+      "bytes": 11505,
+      "sha256": "56ef90a590446d1de745be37bed47d9d97c513e0e2604053014e4878a65ead02"
     },
     {
       "path": "app/dialogues/page.tsx",
@@ -230,8 +235,8 @@
     },
     {
       "path": "app/game/ChromaticSurfaceV113.tsx",
-      "bytes": 2296,
-      "sha256": "98c2ce4155656e7d21cf981ada9174edd5ecd073fc7b4ce9a62ae4bd939c3ad2"
+      "bytes": 3031,
+      "sha256": "6faf9a6878285557fb67119ab4bc9a681fbfdff78f8e62c34c5dfa0a97a68582"
     },
     {
       "path": "app/game/ClanChroniclePanel.module.css",
@@ -920,8 +925,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 486259,
-      "sha256": "e87d91c14c947744c3f32c101dffb787435c54b69c152d4456da534f5b679108"
+      "bytes": 484092,
+      "sha256": "ce1c8dc64c4b9be9a6c346d232859532de450acae1d4accbacd2fe2aa825027e"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1330,8 +1335,8 @@
     },
     {
       "path": "app/game/HomeworldModularHunter.tsx",
-      "bytes": 16756,
-      "sha256": "e113180f25ce079c33b2edc0b17aeaba689ea2bad3f05ec4474622ef6b8b4894"
+      "bytes": 16738,
+      "sha256": "04a2a8448210ff6cc027fda5a975e9d8e721718aaad1e3fb50ff9b3b76bd0cb7"
     },
     {
       "path": "app/game/HomeworldNativePropV64.tsx",
@@ -1675,8 +1680,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 539132,
-      "sha256": "eedcd0af79f1c35460038c911234246f9ad6c6a806131b79e9fbeb5dbdb99289"
+      "bytes": 539037,
+      "sha256": "da7f7e0007d600b6936b383455ade4d5a2f6396435892eb9fe7cfff55dfc1857"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -1715,23 +1720,33 @@
     },
     {
       "path": "app/game/HunterChromaticForgeV113.module.css",
-      "bytes": 4002,
-      "sha256": "5389067fca46c406d358976cf1bd05e376188c22873fc55117eed768ff95045c"
+      "bytes": 4197,
+      "sha256": "e383612cfb14cf50ddf7f305994ce3393efbd6d200431f1a666ae49d3066f869"
     },
     {
       "path": "app/game/HunterChromaticForgeV113.tsx",
-      "bytes": 18378,
-      "sha256": "cae3e1a2aa94ceeabf2b271f2814c086e37d2e82d7a77a8bec7ab1eec97e482a"
+      "bytes": 19639,
+      "sha256": "de0e3f03340948a53779eeef18a528f45e2e7838fe1d8eb7a5f30ff398ae1a2c"
     },
     {
       "path": "app/game/HunterCosmeticOverlaysV146.tsx",
-      "bytes": 3017,
-      "sha256": "ceb8fcfca7cc22e6208ca54880ef4ceb6016b0a3bbf529c78606985cfcd235c0"
+      "bytes": 3274,
+      "sha256": "55081a6e7cf9bfa4f16acabf14f2e2103f214d3697ad8e773a355a474f6883ec"
     },
     {
       "path": "app/game/HunterGauntletArtV132.tsx",
       "bytes": 7968,
       "sha256": "a3dd14e777555740f26564810e7b91f2b678d5747820185761b57bb3f2da3cc9"
+    },
+    {
+      "path": "app/game/HunterLookBasics.module.css",
+      "bytes": 1437,
+      "sha256": "cf513881eb5879099f6fac60eaca2823daeaa5289444b0027c673d1e9c2e72f3"
+    },
+    {
+      "path": "app/game/HunterLookBasics.tsx",
+      "bytes": 5689,
+      "sha256": "998c0a08215ca88fa2ef251d5378a551070c91a2c2a48d98e50c8841524c3891"
     },
     {
       "path": "app/game/HunterPieceForgeV146.module.css",
@@ -1740,13 +1755,13 @@
     },
     {
       "path": "app/game/HunterPieceForgeV146.tsx",
-      "bytes": 35745,
-      "sha256": "411d739556a0421dc889fc1b2f825737f0ffba58dc5ea09642f3d5d78d67fa68"
+      "bytes": 37464,
+      "sha256": "81c2855904b0274630efd895d7210a8358db74804010b49c6438676a7ecfdc74"
     },
     {
       "path": "app/game/HunterRigPreview.tsx",
-      "bytes": 35961,
-      "sha256": "3c9eeba68671c8fcca41e9bd76f11f64937fa398f6f7ccde1e3b11de3125082e"
+      "bytes": 35954,
+      "sha256": "98e3ac1c660d617242b171182a5455a81dd8613b059e5031014ce4c282122fde"
     },
     {
       "path": "app/game/HuntingHoundsPanelV147.module.css",
@@ -1990,8 +2005,8 @@
     },
     {
       "path": "app/game/PieceZoneLayerV148.tsx",
-      "bytes": 2890,
-      "sha256": "fe6eb41cab091aef1b5f06f71e288e86a49b9ad524074d035d6b7295daca2819"
+      "bytes": 4513,
+      "sha256": "40a25b2cfde31927aeceb5dd2b979d343a5bf8432dbc587a627b382fffd25310"
     },
     {
       "path": "app/game/PilotExplorationMap.tsx",
@@ -3724,19 +3739,29 @@
       "sha256": "82fd5e96fd9d2d2bdc1ac8ce209c632ae9cb2c91f8350ee0b7e4cb0eb68ae2ef"
     },
     {
+      "path": "app/game/hunterArmorAppearance.ts",
+      "bytes": 1334,
+      "sha256": "ed9c5a047ac1d0f6d5955ef2bd2f194ea492ee81ee1ad88dc6fbf5c398288fa4"
+    },
+    {
       "path": "app/game/hunterArmorWearV172.ts",
       "bytes": 5338,
       "sha256": "24879352792a5eafa59fefffb2cac13c136623d368415a09b8849d30ba651818"
     },
     {
       "path": "app/game/hunterChromaticCanvasV113.ts",
-      "bytes": 6014,
-      "sha256": "b927dcc23aa8b00b62e71c7eac535fc54ce62c1f06f54f96c3f66c21c90d3203"
+      "bytes": 8899,
+      "sha256": "075a316627e53ea5835170c4b10bf3cf6486624b8d6931750db2746ced28c6e3"
     },
     {
       "path": "app/game/hunterChromaticsV113.ts",
       "bytes": 28651,
       "sha256": "de376a5e48991493ef462cba96446bec2f80670e6265a591df4d5cb09d0be0d4"
+    },
+    {
+      "path": "app/game/hunterDreadColorsV145.ts",
+      "bytes": 4315,
+      "sha256": "13133c7568a4caf86270cd2c324a158ebee2e3e2188fb45efb386ed92381c3ea"
     },
     {
       "path": "app/game/hunterDreadsV63.ts",
@@ -3754,14 +3779,24 @@
       "sha256": "0d21a7c79fe43db516fdaca05334d549f1476167290a0ce9aff8aa8d8c260c57"
     },
     {
+      "path": "app/game/hunterLookAppearance.ts",
+      "bytes": 2222,
+      "sha256": "42b598a6b64b8c48fbe68e0541dd92e6938e52d96d53c58247f7263dcb870eba"
+    },
+    {
+      "path": "app/game/hunterLookOptions.ts",
+      "bytes": 4158,
+      "sha256": "44bf29c8b4efaaec43c35ff69ebd8fddd15eb25f9c1f97ce4bbe860d08a7d914"
+    },
+    {
       "path": "app/game/hunterLore.ts",
       "bytes": 61259,
       "sha256": "3d2a9bb8b60f52a61dee828ec8e5c03d0b1fcdbbf9338968ac014704df990f65"
     },
     {
       "path": "app/game/hunterMarksArtV146.ts",
-      "bytes": 4403,
-      "sha256": "096e1013bdfb28af248930cb9231654d3f7739476141d8628ad68f49b9baeef2"
+      "bytes": 2989,
+      "sha256": "478a7b2701301c18c2c3c726a2be39cb1328d4309e456e40cefc6bad3ae2e275"
     },
     {
       "path": "app/game/hunterMaterialsV113.ts",
@@ -3770,13 +3805,13 @@
     },
     {
       "path": "app/game/hunterPaletteFiltersV114.ts",
-      "bytes": 2151,
-      "sha256": "49c94b5231e83e9838e0aa6dd09e6103a7edb1a8649b4804e3a077763b173214"
+      "bytes": 1497,
+      "sha256": "b07ed7bf6c8f79971f511567d01b1b03ae98ac21fcd732f7c7e29d6a748ac825"
     },
     {
       "path": "app/game/hunterPieceZonesV148.ts",
-      "bytes": 9655,
-      "sha256": "a65aec0fbce5e64a20354dab9e261da25efd7de908401d4b811f72c265feb888"
+      "bytes": 11074,
+      "sha256": "cb58a9a6b7435db9444ccb5bbdbb7e8b32cc8fb27dd734097e33ef5b5ab4d09a"
     },
     {
       "path": "app/game/hunterPiecesV146.ts",
@@ -3787,6 +3822,16 @@
       "path": "app/game/hunterRig.ts",
       "bytes": 19182,
       "sha256": "653c03db8a3cc2ad6664725d501ac58866ff58097239aab50e880d019cd14904"
+    },
+    {
+      "path": "app/game/hunterSkinPatterns.ts",
+      "bytes": 1730,
+      "sha256": "c034473470b076ca370932d2a43000fbc6b981807c92e545a6edce298ff6c9d3"
+    },
+    {
+      "path": "app/game/hunterSkinTones.ts",
+      "bytes": 2417,
+      "sha256": "896f8aeba20ba03eff95b4552551c71c0833e571275a86a1457780a3942dc0d6"
     },
     {
       "path": "app/game/hunterSpriteAtlas.ts",
@@ -3800,8 +3845,8 @@
     },
     {
       "path": "app/game/hunterVisuals.ts",
-      "bytes": 16195,
-      "sha256": "8e0fc565a56904952d1d39092d9071582422e5289b89fdb13ae7f878c4a85882"
+      "bytes": 16574,
+      "sha256": "71d0712eda7d9e2135b7ecb0b84fe74285876a8656bf5305a1f6ad291e0b7be8"
     },
     {
       "path": "app/game/iceExplorationRendering.ts",
@@ -4320,8 +4365,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 143990,
-      "sha256": "01462adee17656d1a02ececfe4c545655332e2958b1e8b1d161ddad03bd6729e"
+      "bytes": 144283,
+      "sha256": "812c7b06bdddf4ea7a4a4f87d461ffcda4fb13d4935b6a3efdf3322df802bce6"
     },
     {
       "path": "app/game/ship-level.css",
@@ -6610,8 +6655,8 @@
     },
     {
       "path": "app/game/systems/hunterChromaticPersistenceV116.ts",
-      "bytes": 3034,
-      "sha256": "059b0b595dba759394f0788b60c41e270bc93cd0a7395ce4ddd36dbe2b780c2a"
+      "bytes": 3771,
+      "sha256": "d7248dc5215d091d7c26a6c4339a7db4cdf51ad71b9da7b68a4bd4a1dea75824"
     },
     {
       "path": "app/game/systems/hunterCustomizationPersistenceV146.ts",
@@ -7820,8 +7865,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 27678,
-      "sha256": "3eb8da7f7d9e46a76ae1385de2b3d02d2ce34f470be2a57bf8711027dadb9d8e"
+      "bytes": 27898,
+      "sha256": "5597f70d7bba83fb4cc59da0771e228515b3da6b080403f2396fe579a5dd1000"
     },
     {
       "path": "app/game/useGeneratedWarCatalogV102.ts",
@@ -13010,8 +13055,8 @@
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
-      "bytes": 22661,
-      "sha256": "5296509aa21a53b54e77894f8619c142c59218a896086fbc465a3ca6cb085a54"
+      "bytes": 28103,
+      "sha256": "7b62d15c919b582f85e1f35fca53313a336ce5f506bf144c42579c674036024c"
     },
     {
       "path": "scripts/qa-discovery-hud-layout-v112.mjs",
