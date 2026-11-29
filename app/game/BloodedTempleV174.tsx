@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { SaveGame } from "./types";
-import { BLOODED_ROOMS, bloodedHuntRecordM017, inspectBloodedTempleV174, templePassageLaneV174, type TempleActionV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
+import { BLOODED_ROOMS, bloodedEncounterV174, bloodedHuntRecordM017, inspectBloodedTempleV174, templePassageLaneV174, type TempleActionV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
 import { shipAcquisitionAuthorityV161 } from "./systems/shipReceiptV161";
 import styles from "./BloodedTempleV174.module.css";
 import { YautjaTermV67 } from "./YautjaTranslationV67";
@@ -22,6 +22,7 @@ export function BloodedHuntReportM017({ record }: { record: ReturnType<typeof bl
       {record.hunts.map(hunt => <li key={hunt.role} data-blooded-hunt-role={hunt.role} data-blooded-hunt-confirmed={hunt.confirmed}>
         <strong>{hunt.hunter}</strong><span>{hunt.site}</span>
         <span>{hunt.confirmed ? "Xénomorphe abattu" : "Prise à établir"}</span>
+        {hunt.supportedBy && <span>Appui de {hunt.supportedBy}</span>}
       </li>)}
     </ul>
     {record.witnessed && <p>Le témoin de la marque a reçu le relevé de la triade.</p>}
@@ -35,7 +36,14 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
   const [feedback, setFeedback] = useState("");
   const [clock, setClock] = useState(() => Date.now());
   const room = BLOODED_ROOMS[view.room];
-  const hunter = "hunter" in room ? huntRecord?.hunts.find(hunt => hunt.role === room.hunter)?.hunter : null;
+  const nameFor = (role: "joueur" | "pisteur" | "garde") =>
+    huntRecord?.hunts.find(hunt => hunt.role === role)?.hunter;
+  const hunter = "hunter" in room ? nameFor(room.hunter) : null;
+  const encounter = state?.version === 2 ? bloodedEncounterV174(view) : null;
+  const formation = encounter ? (["pisteur", "garde"] as const).map((role, index) => {
+    const deployed = view.supportReady && (role === encounter.support || role === encounter.fighter);
+    return { role, lane: 1 - room.lane, column: deployed ? role === encounter.support ? 3 : 4 : index + 1 };
+  }) : [];
   const deadline = view.deadline;
   useEffect(() => {
     if (deadline === null) return;
@@ -53,10 +61,12 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
   );
   const elapsed = deadline !== null && clock >= deadline;
   const canFight = view.column === 3 && view.lane === room.lane && view.enemy > 0;
+  const opening = canFight && encounter ? view.supportReady ? "supported" : view.guarded ? "covered" : "telegraph" : undefined;
   const tracing = view.marks.at(-1) ?? [];
   return (
     <section className={styles.temple} aria-labelledby="blooded-temple-title"
       data-blooded-temple-v174={view.stage} data-blooded-room={view.room} data-blooded-column={view.column}
+      data-blooded-opening={opening} data-blooded-attack={encounter?.attack}
       onKeyDown={(event) => {
         if (event.ctrlKey || event.metaKey || event.altKey || suspended) return;
         if (view.stage === "complete" && view.ceremony && !view.witnessGreeted && view.courtPosition < 2 && event.key === "ArrowRight") {
@@ -91,18 +101,28 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
           <span>Endurance · {view.vitality}/3</span>
           {deadline !== null && <span>Purge · {Math.max(0, Math.ceil((deadline - clock) / 1000))} s</span>}
         </p>
-        <div className={styles.floor} aria-label={"Voie " + (view.lane + 1) + ", position " + (view.column + 1) + " sur 6"}>
+        <div className={styles.floor} role="img" aria-label={"Voie " + (view.lane + 1) + ", position " + (view.column + 1) + " sur 6"}>
           {[0, 1].flatMap(lane => Array.from({ length: 6 }, (_, column) => {
             const player = view.column === column && view.lane === lane;
             const mechanism = column === 2 && lane === room.lane;
             const threat = column === 4 && lane === room.lane && view.enemy > 0;
             const passage = column === 3 && lane === templePassageLaneV174(view);
+            const ally = formation.find(member => member.lane === lane && member.column === column);
             return <div aria-hidden="true" key={lane + ":" + column} data-player={player} data-mechanism={mechanism}
-              data-exit={column === 5} data-threat={threat} data-passage={passage}>
-              {player ? "Trio" : mechanism ? "Levier" : threat ? "Kainde" : passage ? "Passage" : column === 5 ? "Sas" : ""}
+              data-exit={column === 5} data-threat={threat} data-passage={passage}
+              data-blooded-ally={ally?.role} data-blooded-ally-column={ally?.column}>
+              {player ? encounter ? "Toi" : "Trio" : mechanism ? "Levier" : threat ? "Kainde" : passage ? "Passage" : column === 5 ? "Sas" : ""}
+              {ally && <span className={styles.ally}>{nameFor(ally.role) ?? ally.role}</span>}
             </div>;
           }))}
         </div>
+        {opening && encounter && view.vitality > 0 && <p className={styles.opening} aria-live="polite">
+          {opening === "supported" ? (encounter.fighter === "joueur" ? "L’appui est en place. Frappe dans l’ouverture."
+            : `${hunter ?? encounter.fighter} est au poste de frappe. Donne le signal.`)
+            : opening === "covered" ? `Place l’appui de ${nameFor(encounter.support) ?? encounter.support} pendant l’ouverture.`
+            : encounter.attack === "charge" ? "Le Xénomorphe ramasse ses pattes avant la charge. Tiens la garde."
+              : "La queue se lève pour balayer la voie. Esquive le balayage."}
+        </p>}
         {(elapsed || !view.vitality) ? <p>{button("retry", elapsed ? "Reprendre à la nef" : "Reformer le trio à l’entrée")}</p> :
           <div className={styles.controls}>
             {button("left", "Reculer", view.column === 0)}
@@ -114,6 +134,10 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
                 !view.prepared && button("interact", room.objective)}
             {canFight && "hunter" in room && <>
               {button("guard", "Tenir la garde", view.guarded)}
+              {encounter && <>
+                {button("dodge", "Esquiver le balayage", view.guarded)}
+                {button("signal", `Placer l’appui de ${nameFor(encounter.support) ?? encounter.support}`, !view.guarded || view.supportReady)}
+              </>}
               {button("strike", room.hunter === "joueur" ? "Frapper dans l’ouverture" : hunter ? `Donner le signal à ${hunter}` : "Donner le signal au " + room.hunter)}
             </>}
             {button("next", view.room === 5 ? "Franchir le sas avec le blessé" : "Franchir le passage", view.column !== 5)}

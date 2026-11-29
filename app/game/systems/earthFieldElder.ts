@@ -1,5 +1,6 @@
 import type { EarthFieldContract, EarthFieldLane, EarthFieldPoint } from "./earthFieldContracts";
 import { THAR_KESH_SIGHTING } from "./earthFieldTharKesh.ts";
+import { NORILSK_DUEL_HUNT } from "./earthFieldHunts.ts";
 
 const at = (x: number, lane: EarthFieldLane): EarthFieldPoint => ({ x, lane });
 const patagonia = "Patagonie";
@@ -153,3 +154,17 @@ export const ELDER_FIELD_CONTRACTS = [
     ],
   },
 ] satisfies readonly EarthFieldContract[];
+
+export const EARTH_FIELD_ARGOS_DUEL: EarthFieldContract = {
+  ...ELDER_FIELD_CONTRACTS[0],
+  argosDuel: true,
+  briefing: "Éteins les relais d’ARGOS sur les toits, franchis le quartier brouillé puis affronte Mira Varga-Echeverría dans les tunnels de service.",
+  goals: [
+    ...ELDER_FIELD_CONTRACTS[0].goals.slice(0, 5),
+    { id: "duel-garde", label: "Le duel · entrée du tunnel", at: at(13, 2), mode: "normal", crouched: false,
+      action: "Avancer au grand jour", report: "La relève se retire. Mira te laisse entrer seule dans le tunnel." },
+    { id: "engager-mira", label: "Le duel · tunnel de service", at: at(14, 2), mode: "normal", crouched: false,
+      action: "Engager le duel avec Mira", report: "Mira ferme la grille et oriente son fusil multispectral vers le tunnel." },
+  ],
+  hunt: NORILSK_DUEL_HUNT,
+};

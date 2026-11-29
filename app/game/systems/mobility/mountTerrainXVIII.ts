@@ -1,15 +1,20 @@
 import { COURSE_STEP, MOBILITY_YARD, type MobilityInput } from './course.ts';
 import type { MountRideCourseV156 } from './mountRidingV156.ts';
 
-export type MountTerrainIdXVIII = 'razorwing-cliffs' | 'wyrm-galleries';
+export type MountTerrainIdXVIII = 'razorwing-cliffs' | 'wyrm-galleries' | 'wyrm-escort';
 type Point = { x: number; y: number };
 type Circle = Point & { radius: number };
 type Rect = Point & { w: number; h: number };
 type Gate = Circle & { title: string };
 type Flight = { kind: 'flight'; height: number };
+type Escort =
+  | { phase: 'waiting' | 'digging' | 'open' }
+  | { phase: 'crossing'; startedAt: number }
+  | { phase: 'across'; exit: Point };
 type Burrow = {
   kind: 'burrow'; underground: boolean; interactHeld: boolean; cavityFound: boolean;
   rockRefusal: boolean; opening: (Point & { closesAt: number }) | null;
+  escort?: Escort;
 };
 export type MountTerrainStateXVIII = Flight | Burrow;
 
@@ -52,22 +57,41 @@ export const WYRM_GALLERIES_XVIII = {
   ],
 } as const;
 
+const ESCORT_MOUTH = { x: 385, y: 490, radius: 57 };
+const ESCORT_EXIT = { x: 782, y: 490, radius: 55 };
+
+export const WYRM_ESCORT_XIX = {
+  id: 'wyrm-escort', label: 'Passage du guide', mountId: WYRM_GALLERIES_XVIII.mountId,
+  depot: WYRM_GALLERIES_XVIII.depot,
+  gates: [
+    { ...ESCORT_MOUTH, title: 'Rejoins le guide et immobilise la monture.' },
+    { ...ESCORT_EXIT, title: 'Fouis depuis l’entrée et gagne la poche de sortie.' },
+    { ...ESCORT_EXIT, title: 'Émerge, arrête la monture et donne le signal au guide.' },
+  ],
+} as const;
+
 const FLIGHT_MIN_SPEED = 31;
 const FLIGHT_LAND_HEIGHT = 9;
 const MAX_HEIGHT = 100;
 const OPENING_TICKS = 12 * 60;
+const ESCORT_CROSSING_TICKS = 4 * 60;
+const ESCORT_SIGNAL_RADIUS = 42;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const within = (p: Point, c: Circle) => Math.hypot(p.x - c.x, p.y - c.y) <= c.radius;
 const inRect = (p: Point, r: Rect, margin = 0) =>
   p.x >= r.x - margin && p.x <= r.x + r.w + margin && p.y >= r.y - margin && p.y <= r.y + r.h + margin;
 const inBounds = (p: Point) => p.x >= 18 && p.x <= 982 && p.y >= 18 && p.y <= 602;
 const onSoftSoil = (p: Point) => WYRM_GALLERIES_XVIII.soil.some(r => inRect(p, r));
+const onEscortVein = (p: Point) =>
+  p.x >= ESCORT_MOUTH.x - ESCORT_MOUTH.radius && p.x <= ESCORT_EXIT.x + ESCORT_EXIT.radius &&
+  Math.abs(p.y - ESCORT_MOUTH.y) <= 60 && onSoftSoil(p);
 const onPerch = (p: Point) => within(p, FLIGHT_CLIFFS_XVIII.depot) || within(p, FLIGHT_CLIFFS_XVIII.gates[2]);
 
 export function mountTerrainForIdXVIII(id: unknown) {
   switch (id) {
     case 'razorwing-cliffs': return FLIGHT_CLIFFS_XVIII;
     case 'wyrm-galleries': return WYRM_GALLERIES_XVIII;
+    case 'wyrm-escort': return WYRM_ESCORT_XIX;
     default: return null;
   }
 }
@@ -80,7 +104,33 @@ export function mountTerrainForSpeciesXVIII(mountId: string) {
 
 export function startMountTerrainXVIII(arena: MountTerrainIdXVIII): MountTerrainStateXVIII {
   if (arena === 'razorwing-cliffs') return { kind: 'flight', height: 0 };
-  return { kind: 'burrow', underground: false, interactHeld: false, cavityFound: false, rockRefusal: false, opening: null };
+  return {
+    kind: 'burrow', underground: false, interactHeld: false, cavityFound: false, rockRefusal: false, opening: null,
+    ...(arena === 'wyrm-escort' ? { escort: { phase: 'waiting' } } : {}),
+  };
+}
+
+function validEscort(course: MountRideCourseV156, terrain: Burrow) {
+  const { escort, opening, underground } = terrain;
+  if (!escort || typeof escort !== 'object' || Array.isArray(escort) || terrain.cavityFound) return false;
+  const fieldCount = Object.keys(escort).length;
+  switch (escort.phase) {
+    case 'waiting': return fieldCount === 1 && !underground && !opening && course.checkpoint < 3;
+    case 'digging': return fieldCount === 1 && underground && !opening &&
+      course.checkpoint >= 1 && course.checkpoint <= 2 && onEscortVein(course);
+    case 'open': return fieldCount === 1 && !underground && !!opening &&
+      within(opening, ESCORT_EXIT) && course.checkpoint === 2;
+    case 'crossing': return fieldCount === 2 && !underground && !!opening &&
+      within(opening, ESCORT_EXIT) && course.checkpoint === 2 && Number.isSafeInteger(escort.startedAt) &&
+      escort.startedAt >= opening.closesAt - OPENING_TICKS && escort.startedAt < course.tick &&
+      course.tick <= escort.startedAt + ESCORT_CROSSING_TICKS;
+    case 'across': return fieldCount === 2 && !underground && course.checkpoint === 3 &&
+      !!escort.exit && typeof escort.exit === 'object' && !Array.isArray(escort.exit) && Object.keys(escort.exit).length === 2 &&
+      Number.isFinite(escort.exit.x) && Number.isFinite(escort.exit.y) &&
+      onEscortVein(escort.exit) && within(escort.exit, ESCORT_EXIT) &&
+      (!opening || (opening.x === escort.exit.x && opening.y === escort.exit.y));
+    default: return false;
+  }
 }
 
 export function validMountTerrainXVIII(course: MountRideCourseV156, arena: unknown) {
@@ -95,15 +145,18 @@ export function validMountTerrainXVIII(course: MountRideCourseV156, arena: unkno
       Number.isFinite(terrain.height) && terrain.height >= 0 && terrain.height <= MAX_HEIGHT &&
       (terrain.height > 0 ? course.speed >= 0 && !course.panicked : onPerch(course) || course.panicked);
   }
-  if (terrain.kind !== 'burrow' || Object.keys(terrain).length !== 6 ||
+  const escorted = layout.id === WYRM_ESCORT_XIX.id;
+  if (terrain.kind !== 'burrow' || Object.keys(terrain).length !== (escorted ? 7 : 6) ||
+      Object.hasOwn(terrain, 'escort') !== escorted ||
       typeof terrain.underground !== 'boolean' || typeof terrain.interactHeld !== 'boolean' ||
       typeof terrain.cavityFound !== 'boolean' || typeof terrain.rockRefusal !== 'boolean' ||
-      (terrain.underground && !onSoftSoil(course)) || (course.checkpoint >= 2 && !terrain.cavityFound)) return false;
+      (terrain.underground && !onSoftSoil(course))) return false;
   const opening = terrain.opening;
-  if (opening === null) return true;
-  return !!opening && typeof opening === 'object' && !Array.isArray(opening) && Object.keys(opening).length === 3 &&
-    Number.isFinite(opening.x) && Number.isFinite(opening.y) && inBounds(opening) && onSoftSoil(opening) &&
-    Number.isSafeInteger(opening.closesAt) && opening.closesAt >= course.tick && opening.closesAt < course.tick + OPENING_TICKS;
+  if (opening !== null && (!opening || typeof opening !== 'object' || Array.isArray(opening) ||
+      Object.keys(opening).length !== 3 || !Number.isFinite(opening.x) || !Number.isFinite(opening.y) ||
+      !inBounds(opening) || !onSoftSoil(opening) || !Number.isSafeInteger(opening.closesAt) ||
+      opening.closesAt < course.tick || opening.closesAt >= course.tick + OPENING_TICKS)) return false;
+  return escorted ? validEscort(course, terrain) : (course.checkpoint < 2 || terrain.cavityFound);
 }
 
 export function mountTerrainParkedXVIII(course: Pick<MountRideCourseV156, 'x' | 'y' | 'speed' | 'terrain'>) {
@@ -147,9 +200,43 @@ function stepFlight(course: MountRideCourseV156, terrain: Flight, next: Point, i
   return { moved: true, crashed: false, impact: false };
 }
 
+function stepEscort(course: MountRideCourseV156, terrain: Burrow, pressed: boolean, escort: Escort) {
+  if (terrain.opening && terrain.opening.closesAt <= course.tick) {
+    terrain.opening = null;
+    if (escort.phase !== 'across') terrain.escort = { phase: 'waiting' };
+    return;
+  }
+  const { opening } = terrain;
+  if (escort.phase === 'crossing' && opening && course.tick >= escort.startedAt + ESCORT_CROSSING_TICKS) {
+    terrain.escort = { phase: 'across', exit: { x: opening.x, y: opening.y } };
+    return;
+  }
+
+  if (!pressed) return;
+  if (escort.phase === 'waiting' && course.checkpoint >= 1 && within(course, ESCORT_MOUTH)) {
+    terrain.underground = true;
+    terrain.rockRefusal = false;
+    terrain.escort = { phase: 'digging' };
+  } else if (escort.phase === 'digging') {
+    terrain.underground = false;
+    terrain.rockRefusal = false;
+    if (course.checkpoint === 2 && within(course, ESCORT_EXIT)) {
+      terrain.opening = { x: course.x, y: course.y, closesAt: course.tick + OPENING_TICKS };
+      terrain.escort = { phase: 'open' };
+    } else {
+      terrain.escort = { phase: 'waiting' };
+    }
+  } else if (escort.phase === 'open' && opening && Math.abs(course.speed) < 6 &&
+      within(course, { ...opening, radius: ESCORT_SIGNAL_RADIUS })) {
+    terrain.escort = { phase: 'crossing', startedAt: course.tick };
+  }
+}
+
 function stepBurrow(course: MountRideCourseV156, terrain: Burrow, next: Point, input: MobilityInput): TerrainStep {
-  if (terrain.opening && terrain.opening.closesAt <= course.tick) terrain.opening = null;
-  if (input.interact && !terrain.interactHeld) {
+  const pressed = input.interact && !terrain.interactHeld;
+  if (terrain.escort) stepEscort(course, terrain, pressed, terrain.escort);
+  else if (terrain.opening && terrain.opening.closesAt <= course.tick) terrain.opening = null;
+  if (!terrain.escort && pressed) {
     terrain.rockRefusal = !onSoftSoil(course);
     if (!terrain.rockRefusal) {
       terrain.underground = !terrain.underground;
@@ -158,12 +245,13 @@ function stepBurrow(course: MountRideCourseV156, terrain: Burrow, next: Point, i
   }
   terrain.interactHeld = input.interact;
   if (terrain.underground) {
-    if (!inBounds(next) || !onSoftSoil(next)) {
+    if (!inBounds(next) || !(terrain.escort ? onEscortVein(next) : onSoftSoil(next))) {
       terrain.rockRefusal = true;
       return { moved: false, crashed: false, impact: false };
     }
     if (next.x !== course.x || next.y !== course.y) terrain.rockRefusal = false;
-    if (Math.hypot(next.x - WYRM_GALLERIES_XVIII.gates[1].x, next.y - WYRM_GALLERIES_XVIII.gates[1].y) <= 120) terrain.cavityFound = true;
+    if (!terrain.escort && Math.hypot(next.x - WYRM_GALLERIES_XVIII.gates[1].x,
+      next.y - WYRM_GALLERIES_XVIII.gates[1].y) <= 120) terrain.cavityFound = true;
     return { moved: true, crashed: false, impact: false };
   }
   const hit = !inBounds(next) || WYRM_GALLERIES_XVIII.rock.some(r => inRect(next, r, 16));
@@ -181,6 +269,11 @@ export function stepMountTerrainXVIII(course: MountRideCourseV156, next: Point, 
 export function mountTerrainGateReachedXVIII(course: MountRideCourseV156) {
   const terrain = course.terrain;
   if (!terrain) return false;
+  if (terrain.kind === 'burrow' && terrain.escort) {
+    if (course.checkpoint === 0) return !terrain.underground && within(course, ESCORT_MOUTH) && Math.abs(course.speed) < 6;
+    if (course.checkpoint === 1) return terrain.escort.phase === 'digging' && within(course, ESCORT_EXIT);
+    return course.checkpoint === 2 && terrain.escort.phase === 'across';
+  }
   const route: readonly Gate[] = terrain.kind === 'flight' ? FLIGHT_CLIFFS_XVIII.gates : WYRM_GALLERIES_XVIII.gates;
   const gate = route[course.checkpoint];
   if (!gate || !within(course, gate)) return false;
@@ -192,4 +285,27 @@ export function mountTerrainGateReachedXVIII(course: MountRideCourseV156) {
   if (course.checkpoint === 0) return terrain.underground;
   if (course.checkpoint === 1) return terrain.underground && terrain.cavityFound;
   return !!terrain.opening && !terrain.underground && within(terrain.opening, gate);
+}
+
+export function mountEscortGuideXIX(course: MountRideCourseV156) {
+  const terrain = course.terrain;
+  if (terrain?.kind !== 'burrow' || !terrain.escort) return null;
+  const { escort, opening } = terrain;
+  switch (escort.phase) {
+    case 'waiting': return { ...ESCORT_MOUTH, status: 'À l’entrée', objective: course.checkpoint > 0
+      ? 'Reviens à l’entrée et fouis à côté du guide.' : WYRM_ESCORT_XIX.gates[0].title };
+    case 'digging': return { ...ESCORT_MOUTH, status: 'À l’entrée', objective: course.checkpoint === 1
+      ? WYRM_ESCORT_XIX.gates[1].title : 'Émerge dans la poche de sortie.' };
+    case 'open': return { ...ESCORT_MOUTH, status: 'Attend le signal', objective: WYRM_ESCORT_XIX.gates[2].title };
+    case 'crossing': {
+      const target = opening ?? ESCORT_EXIT;
+      const progress = clamp((course.tick - escort.startedAt) / ESCORT_CROSSING_TICKS, 0, 1);
+      return {
+        x: ESCORT_MOUTH.x + (target.x - ESCORT_MOUTH.x) * progress,
+        y: ESCORT_MOUTH.y + (target.y - ESCORT_MOUTH.y) * progress,
+        status: 'Traverse le tunnel', objective: 'Laisse le guide franchir la galerie avant la fermeture.',
+      };
+    }
+    case 'across': return { ...escort.exit, status: 'À l’abri', objective: 'Regagne le refuge en surface et arrête la monture.' };
+  }
 }

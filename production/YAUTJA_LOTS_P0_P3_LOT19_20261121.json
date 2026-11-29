@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "d7abf0121e627ab857ab462461afa267d610a837",
+  "excelFilterDatabase": true,
+  "lots": [
+    {
+      "priority": "P0",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L19-TEMPLE-SUITE",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "R2‑M017 · L‑04",
+          "criterion": "Qualification sur téléphone physique, acteurs et animations dans HuntCanvas.",
+          "status": "PARTIEL",
+          "result": "Trois duels avec charge, balayage, parade et esquive. Les anciens carnets reprennent leur protocole V1.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/bloodedTempleV174.ts",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276479869"
+          ]
+        }
+      ]
+    },
+    {
+      "priority": "P1",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L19-WARP-SUITE",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "L‑10 · W‑03 et W‑04",
+          "criterion": "Chasses en six secteurs et contrats dans les autres époques.",
+          "status": "PARTIEL",
+          "result": "Après le scellement du trophée, trois variantes de contrat s’ouvrent dans chacune des deux époques.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/warpContractsR2.ts",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276991333"
+          ]
+        },
+        {
+          "id": "L19-ARGOS-SUITE",
+          "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+          "sourceDetail": "T‑CT‑19A · Norilsk",
+          "criterion": "Intérieur 3D, combat natif, matériel global et autres théâtres de capture.",
+          "status": "PARTIEL",
+          "result": "Le nouveau départ comprend le duel de Mira Varga-Echeverría. L’épargne ouvre La disciple. La prise s’affiche au Mur après extraction.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/earthFieldHunts.ts",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276970813"
+          ]
+        },
+        {
+          "id": "L19-MYCORA-APEX-SUITE",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "REM112‑06 · REM112‑08",
+          "criterion": "Battre l’Apex, sortir avec la récolte et attester son dépôt à l’atelier.",
+          "status": "PARTIEL",
+          "result": "Canopée en charge et prélèvement d’une proie vivante vérifiés au lot XVIII.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46268628006",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46267286785"
+          ]
+        }
+      ]
+    },
+    {
+      "priority": "P2",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L19-ORBITE-SUITE",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Carte spatiale · Oseris et Nivalis",
+          "criterion": "Autres systèmes, renouvellement à l’ellipse, abordage et combat spatial.",
+          "status": "PARTIEL",
+          "result": "Quatre signaux de sonde ou de détresse, douze repères de vol et des relevés repris avec la même coque.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/spaceRoutesV159.ts",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46278116776"
+          ]
+        },
+        {
+          "id": "L19-MONTURES-SUITE",
+          "source": "docs/campagne/mobilite/MONTURES_TERRAINS_XVIII.md",
+          "sourceDetail": "Burrow Wyrm · Passage d’allié",
+          "criterion": "Raccord aux biomes et aux alliés des autres missions, vol offensif et îles suspendues.",
+          "status": "PARTIEL",
+          "result": "L’ouverture dure douze secondes. Le guide traverse en quatre secondes et le retour valide le lien une seule fois.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/mobility/mountTerrainXVIII.ts",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276726697"
+          ]
+        },
+        {
+          "id": "L19-LIGNEE-SUITE",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Lignée · Terrain du trophée",
+          "criterion": "Dialogues sur d’autres lieux et validation navigateur des sept autres emplacements.",
+          "status": "PARTIEL",
+          "result": "Le legs attesté ouvre une lecture sur le terrain. Huit emplacements ont été vérifiés. Chromium a joué Oseris‑IV jusqu’au relevé sauvegardé.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/heritageV152.ts",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46277979617"
+          ]
+        }
+      ]
+    },
+    {
+      "priority": "P3",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L19-ISLES-SUITE",
+          "source": "docs/campagne/ISLES_FICHES_MISSIONS_20261122.md",
+          "sourceDetail": "Halcyon Cay et Frost Isle",
+          "criterion": "Habillages des prises et combattants, qualification sur GPU physique.",
+          "status": "PARTIEL",
+          "result": "Chromium a joué les trois phases de chaque duel, le choix ARGOS pour Hale et le dépôt des deux prises. Le trophée de Kost garde son emplacement après rechargement.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/isles/islesBossSpoilsV1.ts",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276744122"
+          ]
+        }
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "L19-WARP",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "L‑10 · W‑03 et W‑04",
+      "criterion": "Lever deux traces, composer avec les patrouilles et rejoindre l’ancre.",
+      "result": "Après le scellement du trophée, trois variantes de contrat s’ouvrent dans chacune des deux époques.",
+      "status": "PREMIER PARCOURS",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/warpContractsR2.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276991333"
+      ]
+    },
+    {
+      "id": "L19-ORBITE",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Carte spatiale · Oseris et Nivalis",
+      "criterion": "Voler jusqu’aux balises et interagir à portée.",
+      "result": "Quatre signaux de sonde ou de détresse, douze repères de vol et des relevés repris avec la même coque.",
+      "status": "PREMIER PARCOURS",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/spaceRoutesV159.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46278116776"
+      ]
+    },
+    {
+      "id": "L19-TEMPLE",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "R2‑M017 · L‑04",
+      "criterion": "Lire l’attaque, défendre et placer les partenaires avant la frappe du membre désigné.",
+      "result": "Trois duels avec charge, balayage, parade et esquive. Les anciens carnets reprennent leur protocole V1.",
+      "status": "RACCORDÉ",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/bloodedTempleV174.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276479869"
+      ]
+    },
+    {
+      "id": "L19-MONTURES",
+      "source": "docs/campagne/mobilite/MONTURES_TERRAINS_XVIII.md",
+      "sourceDetail": "Burrow Wyrm · Passage d’allié",
+      "criterion": "Faire traverser le guide avant la fermeture et revenir au refuge.",
+      "result": "L’ouverture dure douze secondes. Le guide traverse en quatre secondes et le retour valide le lien une seule fois.",
+      "status": "RACCORDÉ",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/mobility/mountTerrainXVIII.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276726697"
+      ]
+    },
+    {
+      "id": "L19-LIGNEE",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Lignée · Terrain du trophée",
+      "criterion": "Atteindre la balise sur le vrai terrain et présenter le relevé au poste de l’archiviste.",
+      "result": "Le legs attesté ouvre une lecture sur le terrain. Huit emplacements ont été vérifiés. Chromium a joué Oseris‑IV jusqu’au relevé sauvegardé.",
+      "status": "PREMIER PARCOURS",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/heritageV152.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46277979617"
+      ]
+    },
+    {
+      "id": "L19-ARGOS",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "T‑CT‑19A · Norilsk",
+      "criterion": "Épargner Mira, extraire sa prise après le duel ou rejoindre l’évasion après capture.",
+      "result": "Le nouveau départ comprend le duel de Mira Varga-Echeverría. L’épargne ouvre La disciple. La prise s’affiche au Mur après extraction.",
+      "status": "PREMIER PARCOURS",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/systems/earthFieldHunts.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276970813"
+      ]
+    },
+    {
+      "id": "L19-ISLES",
+      "source": "docs/campagne/ISLES_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "Halcyon Cay et Frost Isle",
+      "criterion": "Prélever sur place puis déposer les deux prises au repaire.",
+      "result": "Chromium a joué les trois phases de chaque duel, le choix ARGOS pour Hale et le dépôt des deux prises. Le trophée de Kost garde son emplacement après rechargement.",
+      "status": "RACCORDÉ",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2fc05be0856e3b08541dc236acf513305371ec59/app/game/isles/islesBossSpoilsV1.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276744122"
+      ]
+    }
+  ]
+}

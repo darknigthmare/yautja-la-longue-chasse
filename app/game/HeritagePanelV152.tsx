@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { SaveGame, WeaponId } from "./types";
 import {
   HERITAGE_BONUS_HONOR_V152, HERITAGE_SOURCE_V152, HERITAGE_TRIGGERS_V152, heritageMaskLabelV152, heritageMaskSrcV152,
-  heritageLineageInquiryV152, heritageSealEligibilityV152, heritageWeaponLabelV152, heritageWeaponRankAllowedV152, isFutureHeritageV152, normalizeHeritageV152,
+  heritageFieldRouteV152, heritageLineageInquiryV152, heritageSealEligibilityV152, heritageWeaponLabelV152, heritageWeaponRankAllowedV152, isFutureHeritageV152, normalizeHeritageV152,
   type HeritageWeaponLocationV152,
 } from "./systems/heritageV152";
 import styles from "./HeritagePanelV152.module.css";
@@ -20,6 +20,7 @@ export default function HeritagePanelV152({ save, disabled, onAction }: {
   const state = save.heritageV152 ? normalizeHeritageV152(save.heritageV152, save.createdAt) : null;
   const inheritance = state?.inheritance ?? null, testament = state?.testament ?? null;
   const inquiry = inheritance ? heritageLineageInquiryV152(inheritance) : null;
+  const field = heritageFieldRouteV152(inheritance);
   const owned = save.inventory.unlockedWeaponIds;
   const [weaponId, setWeaponId] = useState<WeaponId | "">("");
   const [confirming, setConfirming] = useState(false), [message, setMessage] = useState("");
@@ -42,9 +43,14 @@ export default function HeritagePanelV152({ save, disabled, onAction }: {
             <dt>Légende</dt><dd>{RANK_LABELS[inheritance.testament.legend.rankId]} · {inheritance.testament.legend.honor} d’honneur · {inheritance.testament.legend.trophyCount} trophée(s) · {inheritance.testament.legend.missionsCompleted} chasse(s) réussie(s)</dd>
             <dt>Bonus reçu</dt><dd>+{inheritance.bonusHonorApplied} d’honneur à la création, une seule fois ; aucun rang donné</dd>
           </dl>
-          <p data-heritage-lineage>{inquiry
+          <p data-heritage-lineage>{inquiry && field?.stage !== "observed"
             ? `Galerie des lignées · Mission ${inquiry.chapter}/3 · ${inquiry.title}`
             : "Galerie des lignées · Chronique inscrite"}</p>
+          {field && <p data-heritage-field={field.stage}>
+            {field.stage === "travel" ? `Balise à relever sur ${field.planetName} · ${field.missionTitle}`
+              : field.stage === "observed" ? `Relevé de ${field.planetName} à présenter à l’archiviste.`
+                : `Relevé de ${field.planetName} visé par l’archiviste.`}
+          </p>}
           <h3>Archives des Lignées</h3>
           {inheritance.weapon ? <>
             <p data-heritage-weapon-location={inheritance.weapon.locationId}>{heritageWeaponLabelV152(inheritance.weapon.weaponId)} léguée · {inheritance.weapon.locationId === "archives-des-lignees" ? "dans sa niche des Archives" : "portée par toi ; sa niche est vide"}</p>
@@ -83,6 +89,6 @@ export default function HeritagePanelV152({ save, disabled, onAction }: {
     <details><summary>Source</summary><ul>
       <li>{HERITAGE_SOURCE_V152.decision}</li><li>{HERITAGE_SOURCE_V152.mask}</li><li>{HERITAGE_SOURCE_V152.weapon}</li>
       <li>{HERITAGE_SOURCE_V152.legend}</li><li>{HERITAGE_SOURCE_V152.bonus}</li>
-    </ul><p className={styles.note}>Bonus appliqué : +{HERITAGE_BONUS_HONOR_V152} d’honneur. La quête se joue dans la galerie du Mausolée. L’arme léguée reste gérée dans la niche des Archives.</p></details>
+    </ul><p className={styles.note}>Bonus appliqué : +{HERITAGE_BONUS_HONOR_V152} d’honneur. Le dossier s’ouvre dans la galerie du Mausolée. Une provenance attestée donne accès au repère de terrain.</p></details>
   </section>;
 }

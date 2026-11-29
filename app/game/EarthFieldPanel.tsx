@@ -31,6 +31,9 @@ export function EarthFieldArchive({ contract, view }: { contract: EarthFieldCont
   return <section className={styles.archive} aria-labelledby={id} data-earth-field-archive={contract.id}>
     <h3 id={id}>{contract.id} · {contract.title} · Rapport scellé</h3>
     <ul>{contract.goals.map(goal => <li key={goal.id}>{goal.choices?.find(choice => choice.id === view.choices[goal.id])?.report ?? goal.report}</li>)}</ul>
+    {view.hunt?.phase === "honored" && <p data-earth-field-honored={contract.id}>
+      {contract.hunt?.target} · Honorée · Gage consigné
+    </p>}
     {contract.hunt && view.hunt?.phase === "secured" && <p data-earth-field-extracted-hunt={contract.hunt.sourceId}>
       {contract.hunt.trophy ?? "Duel de Thar-Kesh"} · {contract.region} · Extraction confirmée
     </p>}
@@ -46,7 +49,7 @@ export function EarthFieldRegistry({ journal, admission, priorSurveys, blocked, 
   onOrder(order: EarthFieldOrder): boolean;
 }) {
   const archived = Object.keys(journal.archives).length;
-  const last = journal.last && earthFieldContract(journal.last.contractId);
+  const last = journal.last && earthFieldContract(journal.last.contractId, journal.last.view.argosDuel);
   return <section className={styles.registry} aria-labelledby="earth-field-register-title" data-earth-field-registry>
     <div className={styles.summary}>
       <h2 id="earth-field-register-title">Contrats de terrain</h2>
@@ -65,7 +68,7 @@ export function EarthFieldRegistry({ journal, admission, priorSurveys, blocked, 
           return <article key={contract.id} className={styles.contract} data-earth-field-card={contract.id}>
             <h3>{contract.id} · {contract.title}</h3>
             <p>{contract.briefing}</p>
-            {report ? <details><summary>Consulter le débrief</summary><EarthFieldArchive contract={contract} view={report} /></details>
+            {report ? <details><summary>Consulter le débrief</summary><EarthFieldArchive contract={earthFieldContract(contract.id, report.argosDuel) ?? contract} view={report} /></details>
               : <><button type="button" className="alien-button" data-earth-field-prepare={contract.id} disabled={blocked || !!reason}
                 onClick={() => onOrder({ kind: "field-prepare", contractId: contract.id })}>Partir · {contract.title}</button>
                 {reason && <p className={styles.lock}>{reason}</p>}</>}
@@ -161,7 +164,7 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
             onClick={() => send({ kind: "mode", mode })}>{EARTH_FIELD_MODES[mode]}</button>)}
         </div>
         <section className={styles.objective} aria-label="Objectif de terrain" data-earth-field-goal={goal?.id}>
-          <h3>{goal?.label ?? (view.hunt?.phase === "secured" ? "Ramener la preuve au dépôt" : "Rejoindre un dépôt avec le relevé")}</h3>
+          <h3>{goal?.label ?? (view.hunt?.phase === "secured" || view.hunt?.phase === "honored" ? "Ramener la preuve au dépôt" : "Rejoindre un dépôt avec le relevé")}</h3>
           <p>{goal ? (blocker ?? "Le geste est disponible ici.") : "L’extraction scelle le rapport et ouvre les suites applicables."}</p>
           <div className={styles.actions}>
             {goal?.choices ? goal.choices.map(choice =>

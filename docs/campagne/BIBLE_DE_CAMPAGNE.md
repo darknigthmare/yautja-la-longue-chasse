@@ -3498,3 +3498,15 @@ Les conditions de Patagonie lisent les décisions à Norilsk et dans le Brooks R
 - **Canopée.** Le saut avec Haut maintenu autorise une nouvelle prise. À Mycora‑V, Chromium a vérifié le transfert du tronc à la liane avec la même récolte de 0,4 kg. La suite du parcours chargé garde son suivi.
 
 [Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XVIII](../../production/YAUTJA_LOTS_P0_P3_LOT18_20261121.xlsx) · [Recette intégrée](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855)
+
+## Lot XIX · Cartes, reprises de chasse et prises de terrain
+
+- **L‑10 · W‑03 et W‑04.** Après le scellement du trophée, trois variantes de contrat s’ouvrent dans chacune des deux époques. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276991333)
+- **Carte spatiale · Oseris et Nivalis.** Quatre signaux de sonde ou de détresse, douze repères de vol et des relevés repris avec la même coque. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46278116776)
+- **R2‑M017 · L‑04.** Trois duels avec charge, balayage, parade et esquive. Les anciens carnets reprennent leur protocole V1. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276479869)
+- **Burrow Wyrm · Passage d’allié.** L’ouverture dure douze secondes. Le guide traverse en quatre secondes et le retour valide le lien une seule fois. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276726697)
+- **Lignée · Terrain du trophée.** Le legs attesté ouvre une lecture sur le terrain. Huit emplacements ont été vérifiés. Chromium a joué Oseris‑IV jusqu’au relevé sauvegardé. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46277979617)
+- **T‑CT‑19A · Norilsk.** Le nouveau départ comprend le duel de Mira Varga-Echeverría. L’épargne ouvre La disciple. La prise s’affiche au Mur après extraction. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276970813)
+- **Halcyon Cay et Frost Isle.** Chromium a joué les trois phases de chaque duel, le choix ARGOS pour Hale et le dépôt des deux prises. Le trophée de Kost garde son emplacement après rechargement. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276744122)
+
+[Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XIX](../../production/YAUTJA_LOTS_P0_P3_LOT19_20261121.xlsx)

@@ -57,3 +57,7 @@
 .huntRecord li[data-blooded-hunt-confirmed="true"] { border-color: #93bc9b; }
 .huntRecord li span { font-size: .86em; }
 .huntRecord p { margin: .55rem 0 0; }
+
+.floor > [data-blooded-ally] { overflow-wrap: anywhere; text-align: center; }
+.ally { border-inline-start: 2px solid #b5d4be; padding-inline: .2rem; }
+.opening { margin: 0; padding: .55rem .7rem; border-inline-start: 3px solid #d4ac66; background: #211e1a; }

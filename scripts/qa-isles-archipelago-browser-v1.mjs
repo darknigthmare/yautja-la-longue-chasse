@@ -56,13 +56,16 @@ const shot = async name => { const buffer = await page.screenshot(); await write
   report.captures.push({file: name + '.png', sha256: createHash('sha256').update(buffer).digest('hex')}); };
 const hook = (body, arg) => page.evaluate(([source, value]) => new Function('isles', 'arg', 'return (' + source + ')(isles, arg)')(window.__islesV1, value), [body.toString(), arg]);
 
-try {
-  await page.goto(base + '/');
+const enterArchipelago = async () => {
   await page.locator('[data-menu-section=modes]').click();
   await page.locator('[data-menu-action=the-isles]').click();
   await page.locator('[data-isles-start=world]').click();
   await page.waitForFunction(() => window.__islesV1?.kind === 'world', null, {timeout: 60000});
   await page.locator('[data-isles-place]').waitFor({timeout: 60000});
+};
+try {
+  await page.goto(base + '/');
+  await enterArchipelago();
   await page.waitForTimeout(2500);
   const size = await hook(isles => isles.archipelago());
   assert.equal(size.width, 24000);
@@ -73,6 +76,14 @@ try {
   await shot('01-verdant-autel');
   step('l’archipel de 48 × 49 km s’ouvre sur Verdant, sans carte stockée', report.metrics.start);
 
+  const go = async (id, name) => {
+    const site = size.sites.find(item => item.id === id);
+    await hook((isles, at) => isles.travel(at.x, at.z), {x: site.x, z: site.z});
+    await page.waitForFunction(expected => (document.querySelector('[data-isles-place]')?.textContent ?? '').includes(expected), name, {timeout: 30000});
+    await page.waitForTimeout(3500);
+    return site;
+  };
+  const playArchipelago = async () => {
   const before = await hook(isles => isles.actor());
   await page.keyboard.down('ShiftLeft'); await page.keyboard.down('KeyD');
   await page.waitForFunction(([x, z]) => { const a = window.__islesV1.actor(); return Math.hypot(a.x - x, a.z - z) > 25; }, [before.x, before.z], {timeout: 90000});
@@ -110,13 +121,6 @@ try {
     step('voyage : ' + name + ' · ' + site.label);
   }
   // --- Living world: true-scale relief, weather, transports to ride, wildlife.
-  const go = async (id, name) => {
-    const site = size.sites.find(item => item.id === id);
-    await hook((isles, at) => isles.travel(at.x, at.z), {x: site.x, z: site.z});
-    await page.waitForFunction(expected => (document.querySelector('[data-isles-place]')?.textContent ?? '').includes(expected), name, {timeout: 30000});
-    await page.waitForTimeout(3500);
-    return site;
-  };
   await go('3.1', 'Ember');
   const summit = await hook(isles => isles.actor().y);
   assert.ok(summit > 1000, 'le cratère de l’Ember est à plus de 1 000 m : ' + summit);
@@ -601,6 +605,9 @@ try {
   assert.ok(Math.hypot(back.x - metro.x, back.z - metro.z) < 12, 'ressorti à la bouche de métro');
   step('métro de Downtown : G à la bouche de métro, le hall souterrain, G pour ressortir', {place: below.place, weather: below.weather, out: Math.round(Math.hypot(back.x - metro.x, back.z - metro.z))});
 
+  };
+  if (!argv.includes('--boss-loot-only')) await playArchipelago();
+
   // --- I-MP-07: Rhea Kost in the trophy room of the manor of Halcyon Cay (the mission is set at its boss step).
   await go('8.1', 'Halcyon');
   const manor = (await hook(isles => isles.entrances())).find(item => item.place === 'halcyon-manor');
@@ -654,6 +661,85 @@ try {
   assert.equal(fight.done, 'done', 'I-MP-07 accomplie : ' + JSON.stringify(fight));
   assert.equal(fight.trophy?.kind, 'kost', 'le registre conserve la prise du boss');
   step('I-MP-07 : Rhea Kost dans la salle des trophées du manoir, ses phases, vaincue ; la mission est accomplie', {phases: [...phases], damage, log: fight.log.slice(-2)});
+
+  const profileKey = 'yautja.isles.profile.v1';
+  const pendingKost = await hook(isles => isles.profile().bossSpoils.find(item => item.kind === 'kost'));
+  assert.equal(pendingKost.inside, 'halcyon-manor');
+  await page.waitForFunction(key => JSON.parse(localStorage.getItem(key) ?? '{}').bossSpoils?.some(item => item.kind === 'kost'), profileKey);
+  await page.reload();
+  await enterArchipelago();
+  assert.deepEqual(await hook(isles => isles.profile().bossSpoils.find(item => item.kind === 'kost')), pendingKost);
+  assert.equal(await hook(isles => isles.profile().trophies.filter(item => item.kind === 'kost').length), 0);
+  await go('8.1', 'Halcyon');
+  await hook((isles, at) => { isles.calm(); isles.place(at.x, at.z, isles.actor().y); isles.advance(0.2); }, manor);
+  await page.keyboard.press('KeyG');
+  await page.waitForFunction(() => window.__islesV1.inside()?.placeId === 'halcyon-manor');
+  const takeSpoil = async (spoil, lair, island) => {
+    await hook((isles, at) => { isles.place(at.x - 0.25, at.z, at.y); isles.advance(0.1); }, spoil);
+    const canvas = page.locator('[data-isles-play-v1=world] canvas[tabindex]');
+    await canvas.focus();
+    await page.waitForFunction(() => /maintenir T/.test(document.querySelector('[data-isles-trophies]')?.textContent ?? ''), null, {timeout: 15000});
+    await page.keyboard.down('KeyT');
+    try {
+      await page.waitForFunction(kind => window.__islesV1.trophies().carried.some(item => item.kind === kind), spoil.kind, {timeout: 30000});
+    } finally { await page.keyboard.up('KeyT'); }
+    assert.equal(await hook((isles, kind) => isles.profile().trophies.filter(item => item.kind === kind).length, spoil.kind), 0);
+    await shot('51-prise-' + spoil.kind);
+    await go(lair, island);
+    await page.waitForFunction(kind => window.__islesV1.profile().trophies.some(item => item.kind === kind), spoil.kind, {timeout: 15000});
+    await page.waitForFunction(([key, kind]) => {
+      const profile = JSON.parse(localStorage.getItem(key) ?? '{}');
+      return profile.trophies?.filter(item => item.kind === kind).length === 1 &&
+        !profile.bossSpoils?.some(item => item.kind === kind);
+    }, [profileKey, spoil.kind]);
+    const deposited = await hook((isles, kind) => isles.profile().trophies.find(item => item.kind === kind), spoil.kind);
+    assert.match(deposited.id, /^archipel-boss:/);
+    assert.equal(await hook((isles, kind) => isles.trophies().carried.some(item => item.kind === kind), spoil.kind), false);
+    return deposited;
+  };
+  const kostTrophy = await takeSpoil(pendingKost, '9.2', 'Verdant');
+  assert.match(kostTrophy.place, /Halcyon Cay/);
+  step('le trophée de Kost attend sur la dalle après rechargement, puis le geste T et le repaire le gardent une seule fois', kostTrophy);
+
+  await go('13.3', 'Frost Isle');
+  await hook(isles => { isles.calm(); isles.missionStart('I-MP-08', 2); isles.advance(0.2); });
+  const glacier = await hook(isles => isles.missionPoint());
+  await hook((isles, at) => { isles.place(at.x, at.z, isles.actor().y); isles.advance(0.3); }, glacier);
+  await page.waitForFunction(() => window.__islesV1.boss()?.boss === 'hale');
+  const halePhases = new Set();
+  for (let attack = 0; attack < 18; attack++) {
+    const before = await hook(isles => isles.boss());
+    halePhases.add(before.phase);
+    if (before.status === 'awaitingChoice') break;
+    assert.equal(before.status, 'fighting');
+    await hook((isles, at) => {
+      isles.calm();
+      isles.place(at.x - 0.3, at.z, at.y);
+      isles.actor().facing = Math.PI / 2;
+      isles.advance(0.65);
+    }, before);
+    await page.keyboard.press(before.phase === 0 ? 'KeyF' : 'KeyE');
+    await page.waitForFunction(previous => {
+      const boss = window.__islesV1.boss();
+      return boss && (boss.phase !== previous.phase || boss.health < previous.health ||
+        (boss.parts.shoulderGun ?? 0) < (previous.parts.shoulderGun ?? 0));
+    }, before, {timeout: 15000});
+  }
+  assert.deepEqual([...halePhases], [0, 1, 2]);
+  assert.equal(await hook(isles => isles.boss().status), 'awaitingChoice');
+  await page.keyboard.press('KeyG');
+  await page.waitForFunction(() => window.__islesV1.profile().missions['I-MP-08'] === 'done');
+  const pendingHale = await hook(isles => {
+    const profile = isles.profile();
+    return {spoil: profile.bossSpoils.find(item => item.kind === 'hale-mask'), codex: profile.codex, faults: profile.faults};
+  });
+  assert.ok(pendingHale.codex.includes('La fin de Hale : ARGOS'));
+  assert.equal(pendingHale.faults, 0);
+  assert.equal(pendingHale.spoil.inside, null);
+  const mask = await takeSpoil(pendingHale.spoil, '13.1', 'Frost Isle');
+  assert.equal(mask.honor, 0);
+  assert.equal(mask.place, 'Glacier de Frost Isle');
+  step('les trois phases de Hale, le choix ARGOS et le masque rapporté à Frost Isle', {phases: [...halePhases], mask});
 
   report.metrics.end = await hook(isles => ({...isles.stats(), cached: isles.archipelago().cached}));
   assert.ok(report.metrics.end.cached <= 900, 'cache borné : ' + report.metrics.end.cached);

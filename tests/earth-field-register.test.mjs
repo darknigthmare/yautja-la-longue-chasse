@@ -91,7 +91,7 @@ test("Le registre V7 conserve la marche, les choix et le débrief sans modifier 
   assert.deepEqual(final.save.missionProgress, imported.save.missionProgress);
   assert.equal(final.save.profile.rankId, imported.save.profile.rankId);
   assert.equal(earth.inspectEarthOkavangoV171({ ...state, version: 6 }, OWNER).status, "invalid");
-  assert.equal(earth.inspectEarthOkavangoV171({ ...state, version: 9 }, OWNER).status, "future-version");
+  assert.equal(earth.inspectEarthOkavangoV171({ ...state, version: 10 }, OWNER).status, "future-version");
 });
 
 test("Seules les transmissions de terrain font monter l’Indice, et les dénouements lisent leurs vrais verrous", () => {

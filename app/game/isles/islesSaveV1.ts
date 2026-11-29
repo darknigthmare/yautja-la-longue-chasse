@@ -16,6 +16,21 @@ export interface IslesTrophyV1 {
   named?: string;
 }
 
+export type IslesBossSpoilKindV1 = "kost" | "hale-mask";
+
+/** One recoverable mission prize still in the field. */
+export interface IslesBossSpoilV1 {
+  kind: IslesBossSpoilKindV1;
+  x: number;
+  y: number;
+  z: number;
+  inside: "halcyon-manor" | null;
+}
+
+export function isIslesBossSpoilKindV1(value: unknown): value is IslesBossSpoilKindV1 {
+  return value === "kost" || value === "hale-mask";
+}
+
 export interface IslesProfileV1 {
   version: 1;
   honor: number;
@@ -24,6 +39,7 @@ export interface IslesProfileV1 {
   faults: number;
   worldSeconds: number;
   trophies: IslesTrophyV1[];
+  bossSpoils?: IslesBossSpoilV1[];
   lairs: string[];
   fragments: string[];
   codex: string[];
@@ -56,6 +72,20 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
         place: typeof t.place === "string" ? t.place.slice(0, 80) : "Verdant", ...(typeof t.named === "string" ? {named: t.named.slice(0, 80)} : {})}]
       : [];
   }).slice(0, 2000) : [];
+  const bossSpoils: IslesBossSpoilV1[] = [];
+  if (Array.isArray(value.bossSpoils)) {
+    for (const item of value.bossSpoils) {
+      if (!item || typeof item !== "object") continue;
+      const {kind, x, y, z, inside} = item as Record<string, unknown>;
+      if (!isIslesBossSpoilKindV1(kind) || bossSpoils.some(spoil => spoil.kind === kind)) continue;
+      if (trophies.some(trophy => trophy.kind === kind)) continue;
+      if (typeof x !== "number" || !Number.isFinite(x) || x < 0 || x > 100000 ||
+          typeof z !== "number" || !Number.isFinite(z) || z < 0 || z > 100000 ||
+          typeof y !== "number" || !Number.isFinite(y) || Math.abs(y) > 10000 ||
+          inside !== (kind === "kost" ? "halcyon-manor" : null)) continue;
+      bossSpoils.push({kind, x, y, z, inside: kind === "kost" ? "halcyon-manor" : null});
+    }
+  }
   const contracts = (value.contracts ?? {}) as Record<string, unknown>;
   const progress: Record<string, number> = {};
   if (contracts.progress && typeof contracts.progress === "object") {
@@ -72,6 +102,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     faults: Math.round(count(value.faults, 1e6)),
     worldSeconds: count(value.worldSeconds),
     trophies,
+    ...(bossSpoils.length ? {bossSpoils} : {}),
     lairs: strings(value.lairs, 50), fragments: strings(value.fragments, 100), codex: strings(value.codex, 200),
     bountiesClaimed: strings(value.bountiesClaimed, 50), legendariesTaken: strings(value.legendariesTaken, 50),
     trialBestSeconds: typeof value.trialBestSeconds === "number" && Number.isFinite(value.trialBestSeconds) && value.trialBestSeconds > 0 ? value.trialBestSeconds : null,

@@ -70,6 +70,11 @@ import {
   WARP_ENCOUNTER_BRANCHES, warpEncounterEvent, warpEncounterTrophy, warpEncounterView,
   type WarpEncounterAction, type WarpEncounterBranch, type WarpEncounterRecord,
 } from "./warpBranchEncounterV165";
+import {
+  advanceWarpContract, isWarpContractBranch, nextWarpContractSerial, readWarpContractBook,
+  warpContractEvent, warpContractEvents, WARP_CONTRACT_BRANCHES,
+  type WarpContractBook, type WarpContractBranch, type WarpContractOrder, type WarpContractRun,
+} from "./warpContractsR2";
 
 export const WARP_EPOCHS_V165_VERSION = 1 as const;
 
@@ -259,6 +264,7 @@ export interface WarpEpochsStateV165 {
   consumedEventIds: string[];
   commonRouteR2?: WarpCommonRecordR2;
   firstSurveyR2?: WarpSurveyR2;
+  contractsR2?: WarpContractBook;
 }
 
 export function createWarpEpochsV165(ownerCreatedAt: string): WarpEpochsStateV165 {
@@ -554,6 +560,17 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
           branchVisit.takenObjectIds.includes(WARP_BRANCH_ENCOUNTERS[id].slug) !== expected) return null;
     }
   }
+  const trophyTrips: Partial<Record<WarpContractBranch, string>> = {};
+  for (const branch of WARP_CONTRACT_BRANCHES) {
+    const visit = branchVisitState[branch];
+    const duel = visit?.branchEncounter;
+    if (duel && visit?.trophy && warpEncounterView(branch, duel).phase === "complete") trophyTrips[branch] = duel.tripId;
+  }
+  const contractsR2 = readWarpContractBook(value.contractsR2, {
+    events: consumedEventIds, activeTripId: value.activeWarpTripId, activeBranch: value.activeTripBranchId,
+    tripCount: value.tripCount, trophyTrips,
+  });
+  if (contractsR2 === null) return null;
   const commonRouteR2 = value.commonRouteR2 === undefined ? undefined : normalizeWarpCommonR2(value.commonRouteR2, ownerCreatedAt);
   if (commonRouteR2 === null) return null;
   if (commonRouteR2) {
@@ -591,7 +608,7 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
     activeWarpTripId: value.activeWarpTripId as string | null, activeTripBranchId: value.activeTripBranchId as WarpBranchIdV165 | null,
     warpReturnReservation: value.warpReturnReservation, tripCount: value.tripCount,
     branchVisitState, echoes, consumedEventIds, ...(commonRouteR2 ? { commonRouteR2 } : {}),
-    ...(firstSurveyR2 ? { firstSurveyR2 } : {}),
+    ...(firstSurveyR2 ? { firstSurveyR2 } : {}), ...(contractsR2 ? { contractsR2 } : {}),
   };
 }
 
@@ -764,6 +781,7 @@ export function canReturnFromWarpV165(state: WarpEpochsStateV165 | null): boolea
 export function returnFromWarpV165(state: WarpEpochsStateV165): WarpUpdateV165 {
   if (!canReturnFromWarpV165(state)) return refuse(state, "Aucun voyage engagé.");
   const next: WarpEpochsStateV165 = { ...state, activeWarpTripId: null, activeTripBranchId: null, warpReturnReservation: "utilisee" };
+  if (state.contractsR2?.active) next.contractsR2 = { ...state.contractsR2, active: null };
   if (next.firstSurveyR2?.stage === "marker") delete next.firstSurveyR2;
   const harbor = branchVisitV165(next, W03_HARBOR_BRANCH).harborW03;
   if (state.activeTripBranchId === W03_HARBOR_BRANCH && harbor && harbor.stage !== "returned") {
@@ -1104,6 +1122,73 @@ export function isWarpBranchEncounterSuccessorV165(previous: WarpEpochsStateV165
         JSON.stringify(normalizeWarpEpochsV165(expected.state, previous.ownerCreatedAt)) !== JSON.stringify(normalized)) return false;
   }
   return true;
+}
+
+export function warpContractAvailableV165(state: WarpEpochsStateV165, branch: WarpContractBranch): boolean {
+  const visit = branchVisitV165(state, branch);
+  return !!visit.trophy && !!visit.branchEncounter && warpEncounterView(branch, visit.branchEncounter).phase === "complete";
+}
+
+export function departWarpContractV165(state: WarpEpochsStateV165, ctx: WarpAccessContextV165): WarpUpdateV165 {
+  const branch = state.warpBranchId;
+  if (!isWarpContractBranch(branch) || !warpContractAvailableV165(state, branch)) {
+    return refuse(state, "Choisis une branche dont le duel et le trophée sont archivés à bord.");
+  }
+  if (state.consumedEventIds.length + 4 > 2000) return refuse(state, "Le journal du Warp ne peut plus garantir un retour accompagné d’un rapport.");
+  const departure = departWarpV165(state, ctx);
+  const tripId = departure.state.activeWarpTripId;
+  if (!departure.changed || !tripId) return departure;
+  const run: WarpContractRun = { branch, tripId, serial: nextWarpContractSerial(state.consumedEventIds, branch), orders: [] };
+  return commit(departure.state, warpContractEvent(run, "start"), {
+    ...departure.state, contractsR2: { active: run, reports: state.contractsR2?.reports ?? [] },
+  }, "Contrat engagé. Relève les deux traces, puis rejoins l’ancre du départ.");
+}
+
+export function advanceWarpContractV165(state: WarpEpochsStateV165, order: WarpContractOrder): WarpUpdateV165 {
+  const book = state.contractsR2;
+  const active = book?.active;
+  if (!book || !active || active.tripId !== state.activeWarpTripId || active.branch !== state.activeTripBranchId ||
+      !canReturnFromWarpV165(state)) return refuse(state, "Aucun contrat n’est engagé dans cette branche.");
+  const result = advanceWarpContract(active, order);
+  if (!result) return refuse(state, "Ce geste est impossible dans la position actuelle.");
+  if (result.view.phase !== "complete") {
+    const message = result.view.phase === "retreat" ? "Le passage est compromis. Utilise le retour réservé."
+      : order === "inspect" ? "Trace relevée. Consulte le prochain repère." : "Le passage est consigné.";
+    return { accepted: true, changed: true, state: { ...state, contractsR2: { ...book, active: result.run } }, message };
+  }
+  const returned = returnFromWarpV165(state);
+  if (!returned.changed) return returned;
+  return commit(returned.state, warpContractEvent(result.run, "report"), {
+    ...returned.state, contractsR2: { active: null, reports: [...book.reports, result.run] },
+  }, "Rapport du contrat scellé dans le registre du Warp.");
+}
+
+export function isWarpContractSuccessorV165(
+  previous: WarpEpochsStateV165 | null | undefined, next: WarpEpochsStateV165 | null | undefined,
+  context: () => WarpAccessContextV165,
+): boolean {
+  const before = previous?.contractsR2;
+  const after = next?.contractsR2;
+  if (JSON.stringify(before) === JSON.stringify(after) &&
+      JSON.stringify(warpContractEvents(previous?.consumedEventIds ?? [])) ===
+      JSON.stringify(warpContractEvents(next?.consumedEventIds ?? []))) return true;
+  if (!previous || !next || !after) return false;
+  let expected: WarpUpdateV165;
+  if (!before?.active) {
+    if (!after.active) return false;
+    expected = departWarpContractV165(previous, context());
+  } else if (after.active) {
+    const order = after.active.orders.at(-1);
+    if (!order) return false;
+    expected = advanceWarpContractV165(previous, order);
+  } else {
+    expected = after.reports.length > before.reports.length
+      ? advanceWarpContractV165(previous, "return")
+      : returnFromWarpV165(previous);
+  }
+  if (!expected.changed) return false;
+  const normalized = normalizeWarpEpochsV165(next, previous.ownerCreatedAt);
+  return !!normalized && JSON.stringify(normalizeWarpEpochsV165(expected.state, previous.ownerCreatedAt)) === JSON.stringify(normalized);
 }
 
 export function advanceWarpAirfieldW05(state: WarpEpochsStateV165, action: WarpAirfieldAction): WarpUpdateV165 {
