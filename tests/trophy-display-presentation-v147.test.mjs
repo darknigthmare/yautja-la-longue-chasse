@@ -70,7 +70,7 @@ test("migration drops malformed or foreign dressing yet retains the same physica
     [styled, "base"],
   ]) {
     const imported = JSON.parse(saves.exportSave(old));
-    imported.trophyUsagesV147.assignments[original] = { ...assignment(old), site, presentation: invalid };
+    imported.save.trophyUsagesV147.assignments[original] = { ...assignment(old), site, presentation: invalid };
     const loaded = saves.parseSaveImport(JSON.stringify(imported)).save;
     assert.ok(loaded);
     assert.deepEqual(assignment(loaded), { ...assignment(old), site });

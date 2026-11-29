@@ -77,7 +77,7 @@ const pointOnScreen = (point: ShipInterior25dPoint) => {
 /** The same eight services, on a real ground plane. All coordinates below are
  * physical floor coordinates until the one projection in the renderer. */
 type CampaignVoyages = { prepare?: () => void; travel?: () => void };
-export default function ShipInterior25D(props: PhysicalShipDeckProps & {
+export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trophyDisplays"> & {
   onOpenPersonalTrophyHall?: () => void;
   trophyHallSlots?: 4 | 6;
   trophyDisplays?: readonly ShipTrophyExhibitV147[];
