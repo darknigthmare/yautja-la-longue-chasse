@@ -37,17 +37,18 @@ function LookSelect<Id extends string | null>({
   onSelect: (value: Id) => void;
   restoreLabel?: string;
 }) {
+  const selectId = useId();
   const selectRef = useRef<HTMLSelectElement>(null);
   return <>
-    <label className={styles.control}>
-      <span>{label}</span>
-      <select ref={selectRef} value={value ?? ""} onChange={event => {
+    <div className={styles.control}>
+      <label htmlFor={selectId}>{label}</label>
+      <select id={selectId} ref={selectRef} value={value ?? ""} onChange={event => {
         const chosen = options.find(option => (option.id ?? "") === event.currentTarget.value);
         if (chosen) onSelect(chosen.id);
       }}>
         {options.map(option => <option key={option.id ?? ""} value={option.id ?? ""}>{option.label}</option>)}
       </select>
-    </label>
+    </div>
     {restoreLabel ? <button type="button" className={styles.restore} onClick={() => {
       selectRef.current?.focus({ preventScroll: true });
       onSelect(value);
