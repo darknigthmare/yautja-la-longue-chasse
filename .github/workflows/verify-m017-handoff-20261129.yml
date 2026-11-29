@@ -112,7 +112,6 @@ jobs:
           import { formationCampaignRoute } from "../tests/helpers/solo-v90-played-route.mjs";
           import { templeCampaignRoute, thresholdsTemple } from "../tests/helpers/solo-v70-played-route.mjs";
           import { homeworldSceneSsrV78 } from "../tests/helpers/homeworld-scene-ssr-v78.mjs";
-          import { openCampaignDossier } from "./qa-elder-mentoring-v168.mjs";
           
           const runtime = homeworldSceneSsrV78();
           const { SAVE_STORAGE_KEY, exportSave, parseSaveImport } = runtime.load("app/game/save.ts");
@@ -142,7 +141,17 @@ jobs:
             page.on("pageerror", error => errors.push(error.message));
             page.setDefaultTimeout(45_000);
             await page.goto(origin);
-            await openCampaignDossier(page);
+            await page.locator('[data-campaign-menu], [data-campaign-session]').first().waitFor();
+            if (await page.locator('[data-campaign-menu]').isVisible()) {
+              const campaign = page.locator('[data-menu-section="campaign"]');
+              if (await campaign.isVisible()) await campaign.click();
+              await page.locator('[data-menu-action="continue"]').click();
+            }
+            await page.locator('[data-campaign-location="homeworld"]').waitFor();
+            await page.locator('[data-homeworld-viewport]').waitFor();
+            await page.getByRole('button', { name: 'Navigation', exact: true }).click();
+            await page.locator('[data-open-quatza-homeworld]').click();
+            await page.locator('[data-clan-chronicle]').getByRole('button', { name: 'Parcours et rites', exact: true }).click();
             const reportNode = page.locator('[data-temple-hunt-admission="ready"]');
             await reportNode.waitFor();
             assert.match(await reportNode.innerText(), /15 secteurs/);
