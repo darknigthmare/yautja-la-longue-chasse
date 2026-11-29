@@ -87,7 +87,8 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.ok(await page.locator("[data-dev-card]").count() >= 23);
+    assert.equal(await page.locator("[data-dev-card]").count(), 24);
+    await page.locator('[data-dev-launch="dev-warp-w04"]').waitFor();
     await page.locator('[data-dev-launch="dev-queen-descent"]').waitFor();
     await page.locator("[data-dev-search]").fill("Smart Disc");
     assert.equal(await page.locator("[data-dev-card]").count(), 3);

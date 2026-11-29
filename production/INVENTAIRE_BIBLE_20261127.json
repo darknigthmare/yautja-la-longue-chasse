@@ -3912,6 +3912,19 @@
       ]
     },
     {
+      "id": "LOT_XVI_W04",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "La reconnaissance se joue à pied. Les hautes herbes demandent de s’accroupir. Le retour ordinaire archive le relevé et le repli d’urgence ramène au vaisseau.",
+      "reste": "Chasse et trophée propres à l’époque, W‑05 et la piste de Greyback.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46254349547"
+      ]
+    },
+    {
       "id": "T-CT-01A",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "L'ivoire rouge (Okavango)",
@@ -4864,7 +4877,7 @@
   "dernierLotBible": {
     "base": "3f2b67adf482779ef579f0ba684b36a551cddf66",
     "certification": null,
-    "chantiersJouables": 9,
+    "chantiersJouables": 10,
     "contratsTerre": {
       "total": 60,
       "partiels": 4,

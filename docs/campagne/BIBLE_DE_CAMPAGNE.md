@@ -329,7 +329,7 @@ Technologie du vaisseau prototype de la Rogue Space Tribe (voir « Warp gate d'a
 | W-01 | Scandinavie viking, 841 (*Killer of Killers*) | fjord en hiver, chasse d'un guerrier champion |
 | W-02 | Japon féodal, 1629 (duel des frères en 1609) (*Killer of Killers*) | château de nuit, duel au sabre |
 | W-03 | 1715 (pistolet de *Predator 2*) | Première reconnaissance du port et archivage du relevé jouables. Chasse et trophée du capitaine à produire. |
-| W-04 | Grandes Plaines, 1719 (*Prey*) | plaine et forêt, chasse sans technologie lourde |
+| W-04 | Grandes Plaines, 1719 (*Prey*) | Première reconnaissance jouable. La chasse finale et le contrat rejouable restent à produire. |
 | W-05 | 1942 (*Killer of Killers*) | ciel et terrain de bataille aérienne |
 
 Règles du classeur conservées (WARP-R01 → R24). Musique : MUS-43, MUS-44.
@@ -3468,6 +3468,8 @@ Le périmètre des 68 fiches de campagne reste à 67 raccordées et une partiell
 - **T‑CT‑03A · Les incendiaires** · Le front de feu change les trajets possibles. Le joueur suit les repères et choisit son dépôt de retour si la forêt est coupée. Reste à faire · Chasse de Rourke, résultat de l’affrontement, trophée et sorties T‑CT‑03B/C. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252495752/job/141313691977)
 
 - **Ancrage · Mise en service** · Le premier accostage rend l’atelier, la galerie et le chenil visitables. Le registre mémorise le parcours et les contrôles confirmés. Reste à faire · Services complets, aménagement et rattachement au navire de clan. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252597812)
+
+- **Warp W‑04 · Les Grandes Plaines de 1719** · La reconnaissance se joue à pied. Les hautes herbes demandent de s’accroupir. Le retour ordinaire archive le relevé et le repli d’urgence ramène au vaisseau. Reste à faire · Chasse et trophée propres à l’époque, W‑05 et la piste de Greyback. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46254349547)
 
 Les 60 contrats territoriaux et issues Elder figurent séparément dans l’inventaire. Quatre ont leur reconnaissance jouable et les 56 autres restent au stade de la fiche de mission. Les dix montures dont le recrutement reste à créer gardent également une entrée par espèce.
 
