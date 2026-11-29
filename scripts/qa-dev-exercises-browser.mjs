@@ -384,6 +384,23 @@ try {
   });
   await run("apparence-du-chasseur-en-atelier-et-en-chasse", async () => {
     await open("dev-hunter-appearance");
+    const layersDrawn = await page.evaluateHandle(() => {
+      const ids = new WeakMap();
+      const drawn = new Set();
+      const paint = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function (source, ...coordinates) {
+        const result = paint.call(this, source, ...coordinates);
+        const id = source instanceof HTMLImageElement
+          ? /\/(?:armor|dreads)\/registered\/([a-z-]+)\.webp$/.exec(source.currentSrc || source.src)?.[1]
+          : ids.get(source);
+        if (id) {
+          if (this.canvas.matches("canvas.hunt-canvas")) drawn.add(id);
+          else ids.set(this.canvas, id);
+        }
+        return result;
+      };
+      return drawn;
+    });
     const exercise = page.locator("[data-dev-appearance-exercise]");
     const preview = exercise.locator("[data-dev-appearance-preview] [data-hunter-rig]");
     await preview.waitFor();
@@ -416,10 +433,11 @@ try {
 
     const pieces = exercise.locator("#dev-hunter-pieces");
     await pieces.getByRole("button", { name: "Plastron", exact: true }).click();
-    await pieces.locator('[data-armor-plate="chest"]').selectOption("chest-city");
+    const chestId = await preview.locator('[data-rig-slot="armor-chest-avp"]').count() ? "chest-city" : "chest-avp";
+    await pieces.locator('[data-armor-plate="chest"]').selectOption(chestId);
     await pieces.getByRole("button", { name: "Épaulette", exact: true }).click();
     await pieces.locator('[data-armor-plate="shoulder"]').selectOption("shoulder-feral");
-    await preview.locator('[data-rig-slot="armor-chest-city"]').waitFor({ state: "attached" });
+    await preview.locator('[data-rig-slot="armor-' + chestId + '"]').waitFor({ state: "attached" });
     await preview.locator('[data-rig-slot="armor-shoulder-feral"]').first().waitFor({ state: "attached" });
     await pieces.getByRole("button", { name: "Dreads", exact: true }).click();
     const ringColor = pieces.locator("label").filter({ hasText: "Anneaux et attaches" }).locator('input[type="color"]');
@@ -427,12 +445,16 @@ try {
     await preview.locator('[data-rig-slot="dread-0"] [data-piece-zones-v148="dreads"]').waitFor({ state: "attached" });
     await pieces.getByRole("button", { name: "Confirmer les plaques et les couleurs", exact: true }).click();
     assert.equal(await ringColor.inputValue(), "#e9bc52");
+    assert.equal(await pieces.getByRole("button", { name: "Confirmer les couleurs", exact: true }).isDisabled(), true);
     await preview.screenshot({ path: resolve(output, "apparence-atelier.png") });
 
     await page.locator("[data-dev-appearance-hunt]").click();
     const session = page.locator('[data-dev-session="dev-hunter-appearance"][data-dev-stage="hunt"]');
     await session.locator("canvas.hunt-canvas").waitFor({ timeout: 80000 });
     await session.getByRole("button", { name: "Commencer la chasse", exact: true }).click();
+    await page.waitForFunction(([drawn, chest]) => drawn.has(chest) && drawn.has("shoulder-feral") && drawn.has("ringed"),
+      [layersDrawn, chestId]);
+    await layersDrawn.dispose();
     await session.locator("canvas.hunt-canvas").screenshot({ path: resolve(output, "apparence-chasse.png") });
     await page.locator("[data-dev-reset]").click();
     await exercise.getByLabel("Coiffure", { exact: true }).waitFor();
