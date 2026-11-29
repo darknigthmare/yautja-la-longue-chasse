@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 2909,
-  "bytes": 1290653413,
+  "files": 2917,
+  "bytes": 1292708420,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -55,8 +55,8 @@
     },
     {
       "path": "app/dev/appearance-exercise.tsx",
-      "bytes": 3802,
-      "sha256": "2c85d1c2ad4b649b17cade5ecc72ddf75d7fd8d13e8c430d7f63c186363f0219"
+      "bytes": 4151,
+      "sha256": "073d67017703c430923cef9356c1aa2f97eab85dc34774c95b0a1f49a5bc51f4"
     },
     {
       "path": "app/dev/client.tsx",
@@ -75,8 +75,8 @@
     },
     {
       "path": "app/dev/exercise-fixtures.ts",
-      "bytes": 10489,
-      "sha256": "51eca05562362b8f741da9d544aca01d87949ec9e3948c21ee5d34f1d1e20ff5"
+      "bytes": 10551,
+      "sha256": "e76a2c285648c84cb9dafacd2454c305acb164232e6138bcce948e5292c04794"
     },
     {
       "path": "app/dev/exercise.tsx",
@@ -115,8 +115,8 @@
     },
     {
       "path": "app/dev/updates.ts",
-      "bytes": 11505,
-      "sha256": "56ef90a590446d1de745be37bed47d9d97c513e0e2604053014e4878a65ead02"
+      "bytes": 12032,
+      "sha256": "15fcc2aa390eda7b20e2d8abadc1fe8c62566fb2dc48b05f4add1adf25785012"
     },
     {
       "path": "app/dialogues/page.tsx",
@@ -245,8 +245,8 @@
     },
     {
       "path": "app/game/ClanChroniclePanel.tsx",
-      "bytes": 24918,
-      "sha256": "4453582dea3d69be019b27fd70103b403edcb07ab08e3051e51603156f2c1889"
+      "bytes": 25966,
+      "sha256": "ecfa2b2507331636e8ae236a689686596d1a9653f627dd76dce740f837bae6bf"
     },
     {
       "path": "app/game/ClanHullExteriorV172.module.css",
@@ -880,8 +880,8 @@
     },
     {
       "path": "app/game/FirstHuntSoloV70.tsx",
-      "bytes": 25654,
-      "sha256": "6833feaecd3531691b67607a1cd8cfdd6c8c44cb38d1295def667f3fbaf1db78"
+      "bytes": 25676,
+      "sha256": "2aa3990dca7cd3c6aa78f6c18e0ea5810da43f15e2232b4d925b856a6ba80259"
     },
     {
       "path": "app/game/FirstHuntSoloV90.module.css",
@@ -925,8 +925,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 484092,
-      "sha256": "ce1c8dc64c4b9be9a6c346d232859532de450acae1d4accbacd2fe2aa825027e"
+      "bytes": 483887,
+      "sha256": "fd5523affd1950f0d5c14bd86bdad9c78ee1bf1e033600067310725711628c54"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1680,13 +1680,13 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 539298,
-      "sha256": "696059414c8beddce08633ab7d518511b41d3f42990fe50a35643b8b81faa65a"
+      "bytes": 540344,
+      "sha256": "0d120d7be60e327eff56963a9eb5ce7e03f7aa574747288db136392a13c7187b"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
-      "bytes": 10242,
-      "sha256": "08ce4a486d9c84b72f62d90a4bb3fba8a45ea094464dea15cb3e3b8534c420d1"
+      "bytes": 11088,
+      "sha256": "9b79157daf69ae1094b6497189474b12c116c852bc0e1f6859a8523c3526f356"
     },
     {
       "path": "app/game/HuntRitesMenuV77.module.css",
@@ -1755,13 +1755,13 @@
     },
     {
       "path": "app/game/HunterPieceForgeV146.tsx",
-      "bytes": 37464,
-      "sha256": "81c2855904b0274630efd895d7210a8358db74804010b49c6438676a7ecfdc74"
+      "bytes": 39366,
+      "sha256": "7ff2c38d84228ed5f8f2846a7bd4d3a94f4f6da6ca86915d2c80ab3300bfd88c"
     },
     {
       "path": "app/game/HunterRigPreview.tsx",
-      "bytes": 35954,
-      "sha256": "98e3ac1c660d617242b171182a5455a81dd8613b059e5031014ce4c282122fde"
+      "bytes": 35323,
+      "sha256": "d9b7be756a7dd0531cbcec04f2b9877b01da4bb55352291756076bbc5e574c54"
     },
     {
       "path": "app/game/HuntingHoundsPanelV147.module.css",
@@ -2520,8 +2520,8 @@
     },
     {
       "path": "app/game/WarpEpochsPanelV165.tsx",
-      "bytes": 18101,
-      "sha256": "b9fb78e572245154e3f5028ea4e2e79b8ffe9eaab6573b7c8948cbbc6400cf5a"
+      "bytes": 19136,
+      "sha256": "7f97ff61fecca45f531429d79fa0bca3cad793b048fe3156f0de8e185587f4d6"
     },
     {
       "path": "app/game/WarpFjordScene.module.css",
@@ -2537,6 +2537,16 @@
       "path": "app/game/WarpFortressScene.tsx",
       "bytes": 5449,
       "sha256": "8e0bf586af9b7524f40c2b43ae831813156837da6727846378797b90acc6df4b"
+    },
+    {
+      "path": "app/game/WarpHarborScene.module.css",
+      "bytes": 317,
+      "sha256": "c67943b054f08c33c36f10c9c5f371267a9fe2c2452c80c3d11b580acf57151c"
+    },
+    {
+      "path": "app/game/WarpHarborScene.tsx",
+      "bytes": 4059,
+      "sha256": "1ed374640959ff0a4131e9005efbc4c7cf0d348e39a620bfd32646864056da10"
     },
     {
       "path": "app/game/WarpModuleBay.module.css",
@@ -3655,8 +3665,8 @@
     },
     {
       "path": "app/game/firstHuntSoloV70Rendering.ts",
-      "bytes": 18580,
-      "sha256": "1c0f8a5e04f82b9478f2b50177ba41f07e83c5764c8b08093f1fc4e51697f2c1"
+      "bytes": 19482,
+      "sha256": "38071163b9edf49795356fbb8f3471af2b83af791584d62f7ea38539e92a96d9"
     },
     {
       "path": "app/game/firstHuntSoloV90Rendering.ts",
@@ -3739,6 +3749,11 @@
       "sha256": "82fd5e96fd9d2d2bdc1ac8ce209c632ae9cb2c91f8350ee0b7e4cb0eb68ae2ef"
     },
     {
+      "path": "app/game/huntHeldControls.ts",
+      "bytes": 807,
+      "sha256": "cf56a74d29ec4a31b6b38b61001d0286d6ea3ffd5b5218afca4012bd44db3ba8"
+    },
+    {
       "path": "app/game/hunterArmorAppearance.ts",
       "bytes": 1334,
       "sha256": "ed9c5a047ac1d0f6d5955ef2bd2f194ea492ee81ee1ad88dc6fbf5c398288fa4"
@@ -3777,6 +3792,11 @@
       "path": "app/game/hunterKitRegistry.ts",
       "bytes": 8448,
       "sha256": "0d21a7c79fe43db516fdaca05334d549f1476167290a0ce9aff8aa8d8c260c57"
+    },
+    {
+      "path": "app/game/hunterLaserOptics.ts",
+      "bytes": 4162,
+      "sha256": "1328acd3b6acd0b5a389d3b5a8a333bb0b7da11a880257c083853fcd1eaffecf"
     },
     {
       "path": "app/game/hunterLookAppearance.ts",
@@ -4370,8 +4390,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 144283,
-      "sha256": "812c7b06bdddf4ea7a4a4f87d461ffcda4fb13d4935b6a3efdf3322df802bce6"
+      "bytes": 144399,
+      "sha256": "4a37746fb71e611044059d7d026997853fb0059ba4bba20722cab851b30c5d0e"
     },
     {
       "path": "app/game/ship-level.css",
@@ -4400,8 +4420,8 @@
     },
     {
       "path": "app/game/sound.ts",
-      "bytes": 49092,
-      "sha256": "fa6680cedbcbe0f4f6e59128bba57946503398316d4b0208c7c6917ed33fb5b3"
+      "bytes": 50057,
+      "sha256": "4e35ec70ee61c3478f1f7650c6ddccd979866523810a03790d282cc88b128474"
     },
     {
       "path": "app/game/spriteContact.ts",
@@ -4560,8 +4580,8 @@
     },
     {
       "path": "app/game/systems/campaignSoloV70.ts",
-      "bytes": 21169,
-      "sha256": "8f3ba891bcfd0fde88ba3e0a75dd2b58dd8edc4b658c36fa4105fb42e0b4b552"
+      "bytes": 22331,
+      "sha256": "25ae6d38c9226643036b636d6943a5b8b73f8660a46c41c1091ec8b9a4a137b4"
     },
     {
       "path": "app/game/systems/campaignSoloV90.ts",
@@ -7634,6 +7654,11 @@
       "sha256": "2ba19a07aa8f7ad94ae2b19ceeff601b57fbc398bf7834e116fef5cffb15503a"
     },
     {
+      "path": "app/game/systems/templeMechanismsM017.ts",
+      "bytes": 1400,
+      "sha256": "08ce9ba285fd4f3899bbae1943b32bc694ac9dcafa10f281e0b2504fc63af14f"
+    },
+    {
       "path": "app/game/systems/trainingDrill.ts",
       "bytes": 13982,
       "sha256": "a64f0713a62331eaebaa690874cf2b5a0b46b5d25910219aba437ec3b4c97e82"
@@ -7730,8 +7755,8 @@
     },
     {
       "path": "app/game/systems/warpEpochsV165.ts",
-      "bytes": 67002,
-      "sha256": "46faead9264e5b3617b2e7391097dc32e986e68ce21ce49b186a811c1e7f9ac2"
+      "bytes": 71890,
+      "sha256": "73c329e92bbbbd525220f733de57d699af5d7ca4a039211ed7b5c94dd82d0ae9"
     },
     {
       "path": "app/game/systems/warpFjordW01.ts",
@@ -7742,6 +7767,11 @@
       "path": "app/game/systems/warpFortressW01.ts",
       "bytes": 1786,
       "sha256": "fb3c2283eb4ce1684f5e90779fe01ff53f0ea7e3d7077293f7d1dcff7f25fe0c"
+    },
+    {
+      "path": "app/game/systems/warpHarborW03.ts",
+      "bytes": 1700,
+      "sha256": "ecbf610b181f9e8f0f852ce8c026ae6ac3c9bb4b5121ed9489c718dd3e9ce140"
     },
     {
       "path": "app/game/systems/warpModuleBay.ts",
@@ -8750,8 +8780,8 @@
     },
     {
       "path": "docs/v113-runtime-public-inputs.json",
-      "bytes": 203006,
-      "sha256": "cc3273ea01a9c533e87429b4e805319aff4db5f57c8b012c9c408afb7d78d3c1"
+      "bytes": 203278,
+      "sha256": "01468e12e465977eb10ad4f1c6d183c5a0ef8eef7e1aa0c7ab6079ef56b4d687"
     },
     {
       "path": "next.config.ts",
@@ -12534,6 +12564,11 @@
       "sha256": "d636d7fd399bb2dabb1c05caec8213bf28321d4d89fba424767d0e801e1428e0"
     },
     {
+      "path": "public/game/warp-universe/20261109-p1/194_caraibes_chaloupe.png",
+      "bytes": 2007288,
+      "sha256": "d63dc08a4d62b122ea047ce1163526de41bab38e6fdf26585e040fc11de208fc"
+    },
+    {
       "path": "public/game/warp-universe/20261109/199_module_baie_warp_fond.png",
       "bytes": 2874040,
       "sha256": "c5b88e5939bb4eaaad016da06377802e0ff8cf7d127f48c4ca438bfcb47d17ad"
@@ -12900,8 +12935,8 @@
     },
     {
       "path": "scripts/lib/qa-hunt-campaign-input-v112.mjs",
-      "bytes": 7881,
-      "sha256": "ee5ae7f56a3cb9c2710393ec60096cfc7ad1155fe73f464611ae78b9eb0f3324"
+      "bytes": 9454,
+      "sha256": "80baeb6100e59fc4950c9c3a4bfe7f568da0894ae40d47bc812eebeada1303d8"
     },
     {
       "path": "scripts/lib/qa-hunt-field-guide-v112.mjs",
@@ -12912,6 +12947,11 @@
       "path": "scripts/lib/qa-hunt-ground-policy-v112.mjs",
       "bytes": 9288,
       "sha256": "6eb7cd83dd2a7f20d78e7745d58dae39787a1ae94524bf5ba1df754c9b73b1b3"
+    },
+    {
+      "path": "scripts/lib/qa-hunt-render-profile.mjs",
+      "bytes": 4886,
+      "sha256": "764be9e2f9a0c0f073a75ad2f7f335791edb62fcb8cc389356a6332e459c264f"
     },
     {
       "path": "scripts/lib/qa-native-hunt-inspection-20261109.mjs",
@@ -12930,8 +12970,8 @@
     },
     {
       "path": "scripts/lib/workbook-ooxml.mjs",
-      "bytes": 13446,
-      "sha256": "f6ce54b911d40308e9a90dc66a33c9d9e9f59c692091033b6773fcd6ff6e0f3d"
+      "bytes": 13972,
+      "sha256": "ac034b7e6dd2c110959ec62566578632bf6469f004da1e22a800d74a16d2e238"
     },
     {
       "path": "scripts/mobility-qa-driver.mjs",
@@ -13060,8 +13100,8 @@
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
-      "bytes": 28103,
-      "sha256": "7b62d15c919b582f85e1f35fca53313a336ce5f506bf144c42579c674036024c"
+      "bytes": 30156,
+      "sha256": "40ba61b57d56c3dcfb2b7c2c1ed2375f44f04c09f8d414c18822c62a4077b23b"
     },
     {
       "path": "scripts/qa-discovery-hud-layout-v112.mjs",
@@ -13140,8 +13180,8 @@
     },
     {
       "path": "scripts/qa-hunt-campaign-browser-v112.mjs",
-      "bytes": 53672,
-      "sha256": "0c7fb812c4b486f781b716daaffe78dc438b288265492c3da2011b405e2249d0"
+      "bytes": 56211,
+      "sha256": "a8bcafa30a8569b74dde705ad338d37ac9d6edbca6f638c4149c954bb3f04909"
     },
     {
       "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
@@ -13265,8 +13305,8 @@
     },
     {
       "path": "scripts/qa-phg-hunt-p0p1-20261109.mjs",
-      "bytes": 23691,
-      "sha256": "d70b732e85e32af789af5255ce3c3d69bce9280ebed482393bd8e84fcc0c5e1f"
+      "bytes": 26613,
+      "sha256": "937bd65899df833502a14eb7b7353534aa8a2f5477d14595f59dcf157efaddb2"
     },
     {
       "path": "scripts/qa-phg-p0p1-20261109.mjs",
@@ -14225,8 +14265,8 @@
     },
     {
       "path": "tests/hunt-accessibility-v112.test.mjs",
-      "bytes": 25990,
-      "sha256": "6769d4f9154f8fefa0af48d5099e9d25376481cfd2aefb2464db9d5d8bfd6007"
+      "bytes": 27076,
+      "sha256": "8ff4f65cba91b98f10ad2a35d180792f3578f690ba7985dcad2f9f588a29ca36"
     },
     {
       "path": "tests/hunt-canopy-runtime-v112.test.mjs",
@@ -14255,8 +14295,8 @@
     },
     {
       "path": "tests/hunt-field-guide-v112.test.mjs",
-      "bytes": 9266,
-      "sha256": "3167d4bdfb4ca3d41723e13cd349b39472b709457014ea4b75440111ea3dfe20"
+      "bytes": 9491,
+      "sha256": "b3a638e9efda146896bc3296b2d0f4b1576c365d1667ca32f15e4b8531bafc90"
     },
     {
       "path": "tests/hunt-field-load-v112.test.mjs",
@@ -14490,8 +14530,8 @@
     },
     {
       "path": "tests/temple-full-depths-m017.test.mjs",
-      "bytes": 13426,
-      "sha256": "c245a80d92436a8535c3476ff24e010528c040417abd9716ef80f0b179b7391d"
+      "bytes": 14908,
+      "sha256": "f00b10198a1f4c1a31a5450527210e29013e542f6acab67b62c82e9d8baa0f0c"
     },
     {
       "path": "tests/trophy-tutorial-save-v6.test.mjs",
@@ -14505,8 +14545,8 @@
     },
     {
       "path": "tests/warp-epochs-v165.test.mjs",
-      "bytes": 16684,
-      "sha256": "f7b44e9adebd25913d30dbbac8b90615eb6645fd49baf7391d4e548065667f6f"
+      "bytes": 20360,
+      "sha256": "198f29f44c95f6ca9fd8396dc6503f62d9392b6fa594bd8877771907883eeb84"
     },
     {
       "path": "tests/warp-fjord-w01.test.mjs",
