@@ -20,7 +20,7 @@ function SurveyTerrain({ site, state, identity, disabled, onCommand }: {
   disabled: boolean;
   onCommand: (command: ReserveSurveyCommand) => ReserveSurveyResponse;
 }) {
-  const [position, setPosition] = useState(() => site.stops[state.markers.length - 1]?.x ?? 0);
+  const [position, setPosition] = useState<number>(() => site.stops[state.markers.length - 1]?.x ?? 0);
   const [facing, setFacing] = useState<-1 | 1>(() => state.markers.length === site.stops.length ? -1 : 1);
   const next = site.stops[state.markers.length];
   const target = next?.x ?? 0;
