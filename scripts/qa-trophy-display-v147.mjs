@@ -111,8 +111,21 @@ try {
   await verifyExhibit();
   assert.deepEqual(await stored(), styled);
   report.checks.push("The visible mount, tint and lighting survived a full campaign reload.");
+  await openPost();
+  await button(editor, "Rétablir l’apparence d’origine").click();
+  await editor.locator('[data-trophy-display-color="patina"]').fill(styled.patina);
+  await editor.locator("[data-trophy-display-save]").click();
+  await page.waitForFunction(({ key, original, mount }) => JSON.parse(localStorage.getItem(key))
+    .trophyUsagesV147.assignments[original].presentation?.mount === mount, { key, original, mount: "wall" });
+  await button(page, "← Retour").click();
+  const localLayers = await exhibit.evaluate(element => ({
+    mount: element.hasAttribute("data-ship-trophy-mount"), lamp: element.hasAttribute("data-ship-trophy-light"),
+    patina: [...element.querySelectorAll("i")].filter(layer => getComputedStyle(layer).maskImage !== "none").length,
+  }));
+  assert.deepEqual(localLayers, { mount: false, lamp: false, patina: 1 });
+  report.checks.push("An edit confined to patina leaves the original support and light in place.");
   assert.deepEqual(report.errors, []);
-  report.presentation = await stored();
+  report.presentation = styled;
   report.passed = true;
 } catch (error) {
   report.failure = String(error);

@@ -6,6 +6,7 @@ import HunterRigPreview from "./HunterRigPreview";
 import { HUNTER_RIG_CANVAS } from "./hunterRig";
 import type { PhysicalShipDeckProps } from "./PhysicalShipDeck";
 import type { ShipTrophyExhibitV147 } from "./trophyHallExhibitsV147";
+import { DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147 } from "./systems/trophyDisplayPresentationV147";
 import { PHYSICAL_SHIP_STATIONS } from "./systems/physicalShipMotion";
 import type { PhysicalShipStationId } from "./systems/shipLevelLayout";
 import { controlActionShortcut } from "./controlBindingLabels";
@@ -462,18 +463,21 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
         {frame.roomId === "trophy-hall" && trophyDisplays.slice(0, trophyHallSlots).map((trophy, index) => {
           const left = trophyHallSlots === 6 ? 220 + index * 150 : 260 + index * 185;
           const presentation = trophy.presentation;
+          const defaults = DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147;
+          const lit = presentation && presentation.lighting !== defaults.lighting;
+          const mounted = presentation && (presentation.mount !== defaults.mount || presentation.support !== defaults.support);
+          const tinted = presentation && presentation.patina !== defaults.patina;
           const exhibitStyle = { left, top: 50, ...(presentation ? {
             "--trophy-patina": presentation.patina, "--trophy-support": presentation.support,
             "--trophy-light": presentation.lighting, "--trophy-image": "url(" + JSON.stringify(trophy.image) + ")",
           } : {}) } as CSSProperties;
           return <div className={styles.trophy} data-ship-trophy-display={trophy.id} key={trophy.id} style={exhibitStyle}
-            data-ship-trophy-mount={presentation?.mount}>
-            {presentation && <>
-              <i className={styles.trophyLight} aria-hidden="true" />
-              <i className={styles.trophyMount} aria-hidden="true" />
-            </>}
+            data-ship-trophy-mount={mounted ? presentation?.mount : undefined} data-ship-trophy-light={lit || undefined}
+            data-ship-trophy-patina={tinted || undefined}>
+            {lit && <i className={styles.trophyLight} aria-hidden="true" />}
+            {mounted && <i className={styles.trophyMount} aria-hidden="true" />}
             <img src={trophy.image} alt={trophy.label} draggable={false} />
-            {presentation && <i className={styles.trophyPatina} aria-hidden="true" />}
+            {tinted && <i className={styles.trophyPatina} aria-hidden="true" />}
             <span>{trophy.label}</span>
           </div>;
         })}

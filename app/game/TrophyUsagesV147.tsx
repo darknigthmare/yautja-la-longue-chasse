@@ -137,7 +137,9 @@ function TrophyDisplayEditor({ save, trophy, assignment, disabled, station, onAp
   onApply: TrophyUsageApplyV147;
 }) {
   const saved = assignment.presentation ?? DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147;
-  const [draft, setDraft] = useState(() => ({ ...saved }));
+  const [edit, setEdit] = useState(() => ({ base: saved, draft: saved }));
+  const draft = sameTrophyDisplayPresentationV147(edit.base, saved) ? edit.draft : saved;
+  const setDraft = (next: typeof saved) => setEdit({ base: saved, draft: next });
   const action: TrophyUsageActionV147 = {
     kind: "style-display", trophyId: trophy.id, since: assignment.since, expected: saved, presentation: draft,
   };
