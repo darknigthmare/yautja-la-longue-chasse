@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: '${{ github.sha }}'
-          fetch-depth: 3
+          fetch-depth: 8
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -25,7 +25,10 @@ jobs:
             /tests/
             /types/
             /lib/
-            /scripts/qa-ship-appearance-browser.mjs
+            /scripts/
+            /public/**/*.json
+            /public/**/*.geojson
+            /docs/
             /public/game/ships/
             /public/game/ship-interior/
             /public/game/assets/v3/actors/yautja/hunter/
