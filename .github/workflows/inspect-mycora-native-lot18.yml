@@ -1,0 +1,38 @@
+name: Inspect the recorded native Mycora route
+on:
+  push:
+    branches: [codex/inspect-mycora-native-lot18]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observed-route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Recover the same browser receipt by run and artifact name
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: '46265181592'
+          name: rem112-mycora-v-campaign
+          github-token: ${{ github.token }}
+          path: recorded
+      - name: Print the final tactical samples and available native retry controls
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const read=name=>JSON.parse(readFileSync('recorded/'+name+'.json','utf8'));
+          const q=read('report');
+          if(q.sourceCommit!=='63b49bdaa840fafdef2d7b9f717f3d1170eb277b')throw Error('wrong product source');
+          const samples=read('fungal-hivemind-hunt-samples');
+          for(const {state:s} of samples.filter(({state:s})=>s.elapsed>=35)){
+            const nearby=s.enemies.filter(e=>e.active&&Math.abs(e.x-s.player.x)<800).map(e=>[e.id,e.archetype,e.x,e.health,e.alive]);
+            console.log('MYCORA_OBS '+JSON.stringify({t:s.elapsed,phase:s.phase,at:[s.player.x,s.player.y],
+              hp:s.player.health,energy:s.player.energy,med:s.player.medicomps,kills:s.kills,
+              scans:s.scanNodes.map(n=>[n.id,n.scanned]),recovery:s.recoveryNodes.map(n=>[n.id,n.recovered]),
+              boss:[s.boss.active,s.boss.health,s.boss.x],mechanics:s.bossMechanics,
+              corpses:s.huntRites.corpses.map(c=>[c.sourceEnemyId,c.x,c.y,c.worthy]),nearby}));
+          }
+          console.log('MYCORA_TERMINAL '+JSON.stringify({inputs:q.inputs.slice(-18),
+            buttons:read('terminal-visible-buttons'),lastDecision:read('progress').lastDecision}));
+          NODE
