@@ -1,0 +1,91 @@
+name: Navigate the ruins with the native rush control policy
+on:
+  push:
+    branches: [codex/verify-rem112-ruines-rush-20261129]
+permissions:
+  contents: read
+jobs:
+  campaign:
+    name: Native browser campaign · ${{ matrix.mission }}
+    strategy:
+      fail-fast: false
+      matrix:
+        mission: [ruins-ancient-guardian]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 31
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      HUNT_MISSION: ${{ matrix.mission }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b213f3ccc82dee4357c554a0d5e9950878f6ce9b'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /content/the-pit/
+            /lib/
+            /types/
+            /worker/
+            /desktop/
+            /docs/qa/v112-ground-campaign/campaign-origin-save.json
+            /docs/qa/v112-ground-campaign/campaign-origin-provenance.json
+            /tests/
+            /scripts/
+            /build/
+            /.openai/hosting.json
+            /public/**/manifest.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify deterministic input contracts
+        run: |
+          test "$(git rev-parse HEAD)" = 'b213f3ccc82dee4357c554a0d5e9950878f6ce9b'
+          node --check scripts/qa-hunt-campaign-browser-v112.mjs
+          node --test tests/qa-hunt-medicomp-policy-v112.test.mjs tests/qa-hunt-ground-policy-v112.test.mjs
+      - name: Play the mission from the proven campaign using actual controls
+        run: >
+          node scripts/qa-hunt-campaign-browser-v112.mjs
+          --missions "$HUNT_MISSION" --difficulty young-blood --strategy rush
+          --campaign-source docs/qa/v112-ground-campaign/campaign-origin-save.json
+          --replay-completed
+          --require-complete --require-resume --skip-harvest
+          --max-retries 1 --wall-seconds 720 --chromium /usr/bin/google-chrome
+          --output outputs/qa-rem112/${{ matrix.mission }}
+      - name: Print compact campaign evidence
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import {existsSync,readFileSync} from 'node:fs';
+          const path='outputs/qa-rem112/'+process.env.HUNT_MISSION+'/report.json';
+          if(!existsSync(path)) { console.log('No hunt report'); process.exit(0); }
+          const q=JSON.parse(readFileSync(path,'utf8'));
+          const {sourceCommit,browser,qualification,coverage,requiredCoverageFailure,failure}=q;
+          const attempts=q.attempts.map(({missionId,status,configuration,routeSamples,controlLoop,final,retryEvents,delivered})=>({
+            missionId,status,configuration,routeSamples,controlLoop,elapsed:final?.state?.elapsed,
+            playerHealth:final?.state?.player?.health,apexHealth:final?.state?.boss?.health,
+            reloadDeaths:retryEvents?.length,delivered,
+          }));
+          console.log('REM112_06_RESULT '+JSON.stringify({sourceCommit,browser,qualification,coverage,requiredCoverageFailure,
+            failure,attempts,resume:q.resumeObservations,harvest:q.harvestAttempts.map(h=>({body:h.bodyId,actions:h.actions,result:h.specimens})),
+            archived:q.workshop.map(w=>({missionId:w.missionId,specimen:w.specimen.id,pausedAndReloaded:w.pausedAndReloaded})),
+            missingAssets:q.missingAssets}));
+          NODE
+      - name: Preserve the report, route and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rem112-rush-${{ matrix.mission }}
+          path: |
+            outputs/qa-rem112/${{ matrix.mission }}/
+            !outputs/qa-rem112/${{ matrix.mission }}/source-cache/**
+          if-no-files-found: warn
+          retention-days: 30
