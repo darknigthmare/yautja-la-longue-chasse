@@ -28,7 +28,8 @@ export default function ChromaticSurfaceV113({
     src={maskPath} colors={zoneColors} biomaskPalette={mask} placement={placement}
     piece={piece ?? undefined} style={zoneStyle} base={base} baseFilter={baseFilter} slot={slot} />;
   if (!mask && zoneColors) return <PieceZoneLayerV148 src={maskPath} colors={zoneColors} placement={placement}
-    piece={piece ?? undefined} style={zoneStyle} base={base} baseFilter={baseFilter} slot={slot} />;
+    piece={piece ?? undefined} style={zoneStyle} base={base} baseFilter={baseFilter} slot={slot}
+    dreadChromatics={piece === "dreads" ? appearance?.chromaticsV113 : undefined} />;
   const chromatics = mask ?? (piece && appearance ? chromaticsForPieceV146(appearance, piece) : appearance?.chromaticsV113);
   const chromatic = chromaticOverlayStyleV113(chromatics, channel, maskPath);
   if (!chromatic) return base;

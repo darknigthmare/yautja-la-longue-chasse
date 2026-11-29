@@ -3918,14 +3918,18 @@ function drawRegisteredLayer(
     : undefined;
   // V148: when the piece has zone colours, the plate is recoloured by zones
   // (primary, secondary, accent) instead of the single V113 pigment.
-  const zoneColors = pieceZoneColorsV148(
-    options.chromatics?.appearance ?? options.pieceTint?.appearance,
-    options.chromatics?.piece ?? options.pieceTint?.piece);
+  const zoneColors = biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null)
+    : pieceZoneColorsV148(options.chromatics?.appearance ?? options.pieceTint?.appearance,
+      options.chromatics?.piece ?? options.pieceTint?.piece);
   const zoned = !biomask && zoneColors && image instanceof HTMLImageElement
-    ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter) : null;
+    ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter, {
+        dreadBase: options.chromatics?.channel === "dreads"
+          ? chromaticCanvasSourceV113(image, options.chromatics.appearance.chromaticsV113, "dreads", options.placement, options.filter)
+          : null,
+      }) : null;
   const recolored = zoned ?? (options.chromatics ? chromaticCanvasSourceV113(
     image, layerChromatics, options.chromatics.channel, options.placement, options.filter,
-    biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null) : null,
+    biomask ? zoneColors : null,
   ) : null);
   // Recolor then paint the decal from a fixed atlas; both passes are source-atop
   // and keep the existing 256x384 authored sprite / bone transform unchanged.

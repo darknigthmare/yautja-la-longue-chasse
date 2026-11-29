@@ -62,10 +62,18 @@ function loadTextureV113(src: string): TextureLoad {
   return value;
 }
 
-/** The DOM rig waits on the same approved texture record used by the hunt loop. */
-export function prepareBiomaskTextureV113(chromatics: unknown): Promise<void> {
-  const { texturePath } = chromaticCanvasDescriptorV113(chromatics, "biomask");
+function prepareMaterialV113(chromatics: unknown, channel: "biomask" | "dreads"): Promise<void> {
+  const { texturePath } = chromaticCanvasDescriptorV113(chromatics, channel);
   return texturePath ? loadTextureV113(texturePath).settled : Promise.resolve();
+}
+
+/** DOM rigs wait on the same approved texture records used by the hunt loop. */
+export function prepareBiomaskTextureV113(chromatics: unknown): Promise<void> {
+  return prepareMaterialV113(chromatics, "biomask");
+}
+
+export function prepareDreadMaterialV113(chromatics: unknown): Promise<void> {
+  return prepareMaterialV113(chromatics, "dreads");
 }
 
 function biomaskTextureFrame(
@@ -122,8 +130,9 @@ export function chromaticCanvasSourceV113(
   const safe=normalizeHunterChromaticsV113(chromatics);
   const selected=getChromaticMaterialV113(channel,safe[CHANNEL_FIELDS[channel].material]);
   const atlas=selected?.atlas;
+  const requested = material.texturePath ? textures.has(material.texturePath) : false;
   const load = material.texturePath ? loadTextureV113(material.texturePath) : null;
-  const texture = load?.status === "ready" ? load.image : null;
+  const texture = requested && load?.status === "ready" ? load.image : null;
   const zones = channel === "biomask" && hasZoneColorsV148(biomaskZones) ? biomaskZones : null;
   if (!material.color && !texture && !zones) return null;
 
@@ -167,7 +176,7 @@ export function chromaticCanvasSourceV113(
     ctx.fillRect(0,0,CANVAS_W,CANVAS_H);
   }
   if (zones) {
-    const overlay = pieceCanvasSourceV148(original, zones, placement, baseFilter, true);
+    const overlay = pieceCanvasSourceV148(original, zones, placement, baseFilter, { untintedTransparent: true });
     if (overlay) {
       // Keep the material's grain visible inside pigments and leave the
       // unpainted zones available for the shell finish.
