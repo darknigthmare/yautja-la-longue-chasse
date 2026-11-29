@@ -29,6 +29,8 @@ jobs:
             /desktop/
             /worker/
             /build/
+            /.openai/
+            /content/the-pit/
             /public/game/
             !/public/game/**/*.webp
             !/public/game/**/*.png
@@ -36,6 +38,7 @@ jobs:
             !/public/game/**/*.ogg
             /public/game/assets/v3/actors/yautja/hunter/
             /public/game/planets/earth/ne_110m_land.geojson
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
             /public/audio/manifest.json
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
         with:
