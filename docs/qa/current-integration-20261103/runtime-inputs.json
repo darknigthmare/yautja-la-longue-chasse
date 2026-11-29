@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 2943,
-  "bytes": 1293221293,
+  "files": 2940,
+  "bytes": 1293212138,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1637,11 +1637,6 @@
       "path": "app/game/HonorTribunalPanelV147.tsx",
       "bytes": 9731,
       "sha256": "e7ac9493fd55677e8383acdc070ff58a5638307c5b68c35fb47c6116333d3d41"
-    },
-    {
-      "path": "app/game/HoundAppearanceEditor.tsx",
-      "bytes": 4394,
-      "sha256": "c813dfa71e1f442e5cf64a16423b852fd6c0802b06ae99a5aa29e6b3e637fb66"
     },
     {
       "path": "app/game/HoundKennelPanelV147.module.css",
@@ -3807,11 +3802,6 @@
       "path": "app/game/honorRules.ts",
       "bytes": 2070,
       "sha256": "dedbfb7973306196892ec36c71c25e77f47ed8a922d46a8a933c226c2a365245"
-    },
-    {
-      "path": "app/game/houndAppearanceCanvas.ts",
-      "bytes": 3381,
-      "sha256": "5bf1cd44b16f1728f2ba78fa3516a736d786f14e93e9dbe71abd2af69add753d"
     },
     {
       "path": "app/game/huntAnnouncementQueueV78.ts",
@@ -6687,11 +6677,6 @@
       "path": "app/game/systems/honorTribunalV147.ts",
       "bytes": 36463,
       "sha256": "769ba30024f1c4c42c6d9d5a32e6ee520c52f3705747395fd35f9bdcceaf4fe5"
-    },
-    {
-      "path": "app/game/systems/houndAppearance.ts",
-      "bytes": 1380,
-      "sha256": "8523ce4dfe1b6fcf2488a45b067b7b693a47a5b49c3e72072ec8dfbbb5a3d76c"
     },
     {
       "path": "app/game/systems/houndKennelV147.ts",
