@@ -130,14 +130,16 @@ try {
   await panel.screenshot({ path: path.join(output, "01-hangar.png") });
 
   await page.reload({ waitUntil: "domcontentloaded" });
+  await page.bringToFront();
   await enter();
   const deck = page.locator("[data-ship-interior='2.5d']");
   assert.equal(await deck.locator("[data-ship-banner]").getAttribute("data-ship-banner"), paint.banner);
   await deck.screenshot({ path: path.join(output, "02-bridge.png") });
   await deck.locator("[data-ship-plan-toggle]").click();
   await deck.locator('[data-ship-guide="trophy-hall"]').click();
-  await deck.locator('[data-ship-door-ready="true"] [data-ship-door-target="trophy-hall"]').waitFor();
-  await deck.locator("[data-ship-interact]").click();
+  await deck.locator('[data-door-ready="true"] [data-ship-door-target="trophy-hall"]').waitFor();
+  await deck.focus();
+  await page.keyboard.press("e");
   await deck.locator('[data-ship-gallery-light="' + paint.trophyLight + '"]').waitFor();
   await deck.screenshot({ path: path.join(output, "03-gallery.png") });
   results.proof.push("post-reload-banner-and-light-on-walkable-decks");
