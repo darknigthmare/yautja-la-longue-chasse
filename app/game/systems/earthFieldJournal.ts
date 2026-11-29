@@ -6,9 +6,10 @@ import { ADJUTANT_FIELD_CONTRACTS } from "./earthFieldAdjutant";
 import { BLOODED_FIELD_CONTRACTS } from "./earthFieldBlooded";
 import { ELDER_FIELD_CONTRACTS } from "./earthFieldElder";
 import { ELITE_FIELD_CONTRACTS } from "./earthFieldElite";
+import { THAR_KESH_SIGHTING } from "./earthFieldTharKesh";
 
 export const EARTH_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
-  ...BLOODED_FIELD_CONTRACTS, ...ADJUTANT_FIELD_CONTRACTS, ...ELITE_FIELD_CONTRACTS, ...ELDER_FIELD_CONTRACTS,
+  ...BLOODED_FIELD_CONTRACTS, ...ADJUTANT_FIELD_CONTRACTS, ...ELITE_FIELD_CONTRACTS, THAR_KESH_SIGHTING, ...ELDER_FIELD_CONTRACTS,
 ];
 const contracts = new Map(EARTH_FIELD_CONTRACTS.map(contract => [contract.id, contract]));
 export const earthFieldContract = (id: string) => contracts.get(id) ?? null;
@@ -51,9 +52,7 @@ export function earthFieldAdmissionBlocker(contract: EarthFieldContract, admissi
   if (contract.era && eraSequence.indexOf(admission.era) < eraSequence.indexOf(contract.era)) {
     return "La chronique doit attester l’ellipse " + contract.era + ".";
   }
-  return contract.requiresNarrative === "thar-kesh-terre"
-    ? "Le registre attend la preuve d’une chasse terrestre de Thar-Kesh."
-    : null;
+  return null;
 }
 
 export function earthFieldProgressBlocker(

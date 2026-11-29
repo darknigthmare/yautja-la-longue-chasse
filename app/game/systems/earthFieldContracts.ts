@@ -45,7 +45,6 @@ export type EarthFieldContract = {
   requiresChoice?: { contractId: string; goalId: string; choiceIds: readonly string[] };
   era?: "E3" | "E4";
   requiresDiscretion?: "counter-hunt" | "never-exposed";
-  requiresNarrative?: "thar-kesh-terre";
   visorModes?: readonly EarthFieldMode[];
   lanes: readonly [string, string, string];
   /** . is open ground, + is cover and # is impassable. */
