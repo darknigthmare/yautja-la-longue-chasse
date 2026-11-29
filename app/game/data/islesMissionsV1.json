@@ -14,7 +14,7 @@
    "reward": {"honor": 700, "codex": "Les archives de Hale"}},
   {"id": "I-MP-03", "title": "Le guide", "island": "hollowpine", "opens": {"reputation": 4},
    "brief": "Hale a engagé Garrett Vance, le meilleur guide de l'archipel, pour vous pister. Il vous laisse des signes.",
-   "population": {"2.2": {"day": {"guide-vance": 1}, "night": {"guide-vance": 1}, "perCell": 0.8}},
+   "population": {"2.2": {"day": {"chasseur": 1}, "night": {"chasseur": 1}, "perCell": 0.8}},
    "steps": [
     {"kind": "clue", "zone": "2.2", "offset": [-40, 30], "radius": 10, "text": "Un signe de Vance : une branche cassée (G).", "read": "Une branche cassée net, à hauteur d'homme. Vance veut que vous le suiviez."},
     {"kind": "clue", "zone": "2.2", "offset": [35, -25], "radius": 10, "text": "Un autre signe : un crâne de loup sur un piquet (G).", "read": "« Le vieux m'a dit ce que tu étais. Je ne l'ai pas cru. »"},
@@ -32,7 +32,7 @@
    "reward": {"honor": 1500, "codex": "Les comptes de Hale"}},
   {"id": "I-MP-05", "title": "Le marché", "island": "redmesa", "opens": {"reputation": 6}, "night": true,
    "brief": "Dustwater, de nuit : Silas Moreau vend une arme de votre peuple dans l'arrière-salle du saloon.",
-   "population": {"1S.3": {"night": {"moreau": 1, "cartel": 3}, "perCell": 0.8}},
+   "population": {"1S.3": {"night": {"cartel": 1}, "perCell": 0.8}},
    "steps": [
     {"kind": "target", "zone": "1S.3", "type": "moreau", "text": "Tuer Silas Moreau et ses gardes."},
     {"kind": "clue", "zone": "1S.3", "offset": [10, 10], "radius": 10, "text": "Fouiller le bureau de Moreau (G).", "read": "Un étui vide, aux marques d'une arme de votre peuple. Un reçu : elle vient d'un pillard de Grayhaven."}

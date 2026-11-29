@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
 
 const bundled = await build({stdin: {contents: `export * from "./app/game/isles/islesMissionsV1";
@@ -162,4 +163,13 @@ test('in the world: the guards of a mission people its zone, and its target is p
   assert.ok(Math.hypot(placed[0].x - vance.x, placed[0].z - vance.z) < 100);
   const tile = world.tileAt(Math.floor(placed[0].x / world.map.tileMeters), Math.floor(placed[0].z / world.map.tileMeters));
   assert.ok(!['water', 'ford', 'lava', 'building', 'wall', 'roof', 'pillar'].includes(tile.kind), 'sur un sol praticable : ' + tile.kind);
+});
+
+test('a named target exists once: its type is never in the population tables of a mission, only placed by its target step', () => {
+  const missions = JSON.parse(readFileSync('app/game/data/islesMissionsV1.json', 'utf8'));
+  const named = new Set(missions.list.flatMap(m => m.steps.filter(s => s.kind === 'target').map(s => s.type)));
+  assert.ok(named.has('guide-vance') && named.has('moreau'));
+  for (const mission of missions.list) for (const [zone, table] of Object.entries(mission.population ?? {})) {
+    for (const part of ['day', 'night']) for (const type of Object.keys(table[part] ?? {})) assert.ok(!named.has(type), mission.id + ' ' + zone + ' : ' + type);
+  }
 });
