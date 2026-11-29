@@ -31,9 +31,21 @@ node --experimental-strip-types --test --test-concurrency=1 \
 tests/hunt-ground-checkpoint-20261129.test.mjs tests/hunt-field-guide-v112.test.mjs
 ```
 
-Le workflow dédié exécute ces tests et le lint strict, puis conserve le rapport
-avec les empreintes des sources. **Exécution à confirmer en CI** au moment de
-préparer cette note. La syntaxe JavaScript du nouveau test a été contrôlée.
+Le [workflow final](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244085856)
+a réussi sur `a78a73f6696f0a2616708ec784dcfb78d276ccab` : **13 tests réussis**
+(2 nouveaux et 11 du guide existant), puis lint strict sans erreur ni avertissement.
+Le [rapport natif](native-report.json), repris du journal de ce même job, conserve
+les empreintes des sources réellement exécutées. Le passage relie les centres
+x=3240 et x=4140, sous la seconde route des marais. La charge de 2,4 kg et
+3 volumes représente 12,5 % de la limite dimensionnante de l’armure hunter ;
+la même pièce et sa qualité 79 sont conservées après la reprise. Santé : 160
+avant et après, sans remplacer la santé ou l’invulnérabilité du joueur.
+
+La première tentative refusait les objets JSON créés dans le contexte Node
+extérieur au runtime VM. Le test final analyse le JSON dans le même contexte
+que le véritable décodeur, comme le lecteur navigateur. Aucune garde de
+sauvegarde du produit n’est modifiée. La relecture indépendante a vérifié les
+limites de la fixture et la provenance du commit exécuté.
 
 Portée : un passage local de simulation et un rendu React côté serveur, sans
 canopée ni extraction. L’aller-retour du codec ne démontre pas la durabilité du

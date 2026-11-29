@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "criterion": "REM112-08",
+  "classification": "BOUNDED_NATIVE_GROUND_AND_CHECKPOINT",
+  "base": "6057558bf639363c909d3c0ea94a5d0efc6553ff",
+  "missionId": "swamp-hydra",
+  "armorId": "hunter",
+  "limits": [
+    "one local corridor",
+    "fixture initial position and donor",
+    "no extraction",
+    "no GameClient storage",
+    "no physical device"
+  ],
+  "executedCommit": "a78a73f6696f0a2616708ec784dcfb78d276ccab",
+  "sourceSha256": {
+    "huntCanvas": "696059414c8beddce08633ab7d518511b41d3f42990fe50a35643b8b81faa65a",
+    "guide": "9f5a51a98c00d68915e90c06b933dfd7cc0fe3dda074dca4560c0c282d229754",
+    "test": "86510f9a2147d740e8c7ad094afe80ac9a4bcf8eb1d2984faabe6cda0009aa7f"
+  },
+  "checks": [
+    "rendered remapped movement, pause and explicit deposit cost",
+    "450px live approach, neutral pause, drop/retake, real checksum resume, remaining450px ground crossing"
+  ],
+  "admission": {
+    "start": 3240,
+    "end": 4140,
+    "routeIds": [
+      "v112-canopy-swamp-hydra-1-0-rest",
+      "v112-canopy-swamp-hydra-1-1-rest",
+      "v112-canopy-swamp-hydra-1-2-rest",
+      "v112-canopy-swamp-hydra-1-3-rest",
+      "v112-canopy-swamp-hydra-1-4-rest",
+      "v112-canopy-swamp-hydra-1-5-rest"
+    ],
+    "load": {
+      "massKg": 2.4,
+      "volumeUnits": 3,
+      "capacityMassKg": 36,
+      "capacityVolumeUnits": 24,
+      "ratio": 0.125,
+      "overloaded": false,
+      "movementMultiplier": 0.96,
+      "jumpMultiplier": 0.98,
+      "climbStaminaMultiplier": 1.075,
+      "noiseMultiplier": 1.1
+    },
+    "cargo": [
+      {
+        "id": "swamp-hydra:7:ground-recovery-donor:hide",
+        "sourceId": "swamp-hydra:7:ground-recovery-donor",
+        "speciesId": "hell-hound-stalker",
+        "partId": "hide",
+        "label": "Cuir de chien de chasse",
+        "quality": 79,
+        "massKg": 2.4,
+        "volumeUnits": 3,
+        "stage": "raw"
+      }
+    ],
+    "originalEnemyIds": [
+      "swamp-hydra-foragers-0",
+      "swamp-hydra-foragers-1",
+      "swamp-hydra-foragers-2",
+      "swamp-hydra-foragers-3",
+      "swamp-hydra-foragers-4"
+    ],
+    "originalHealth": 160,
+    "geometryChanged": false,
+    "objectivesChanged": false,
+    "donor": "one fixture actor, killed/flayed/harvested through production functions"
+  },
+  "result": {
+    "elapsed": 11.566666666666823,
+    "position": {
+      "x": 4107.156764745803,
+      "y": 508
+    },
+    "health": 160,
+    "cargo": [
+      {
+        "id": "swamp-hydra:7:ground-recovery-donor:hide",
+        "sourceId": "swamp-hydra:7:ground-recovery-donor",
+        "speciesId": "hell-hound-stalker",
+        "partId": "hide",
+        "label": "Cuir de chien de chasse",
+        "quality": 79,
+        "massKg": 2.4,
+        "volumeUnits": 3,
+        "stage": "raw"
+      }
+    ],
+    "load": {
+      "massKg": 2.4,
+      "volumeUnits": 3,
+      "capacityMassKg": 36,
+      "capacityVolumeUnits": 24,
+      "ratio": 0.125,
+      "overloaded": false,
+      "movementMultiplier": 0.96,
+      "jumpMultiplier": 0.98,
+      "climbStaminaMultiplier": 1.075,
+      "noiseMultiplier": 1.1
+    },
+    "finishedMission": false
+  }
+}
