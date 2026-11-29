@@ -12114,22 +12114,22 @@ export default function HuntCanvas({
       setUi(snapshot(game, mission));
       setMissionOpeningOpen(false);
     };
-    const initialRoute = heritageFieldRef.current.route;
-    if (initialRoute?.missionId === mission.id && initialRoute.stage === "travel") {
+    let heritageFieldRecorded = false;
+    const heritageFieldActive = () => !heritageFieldRecorded &&
+      heritageFieldRef.current.route?.missionId === mission.id && heritageFieldRef.current.route?.stage === "travel";
+    const attachHeritageField = () => {
+      if (!heritageFieldActive()) return;
       const marker = heritageFieldMarkerV152(game.world);
-      if (marker) {
-        let recorded = false;
-        const active = () => !recorded && heritageFieldRef.current.route?.missionId === mission.id &&
-          heritageFieldRef.current.route?.stage === "travel";
-        heritageFieldHuntsV152.set(game, { marker, active, read: () => {
-          const { route, read } = heritageFieldRef.current;
-          if (!route || !read || !active()) return { ok: false, message: "Relevé de lignée indisponible." };
-          const result = read({ missionId: route.missionId, definitionId: route.definitionId });
-          recorded = result.ok;
-          return result;
-        } });
-      }
-    }
+      if (!marker) return;
+      heritageFieldHuntsV152.set(game, { marker, active: heritageFieldActive, read: () => {
+        const { route, read } = heritageFieldRef.current;
+        if (!route || !read || !heritageFieldActive()) return { ok: false, message: "Relevé de lignée indisponible." };
+        const result = read({ missionId: route.missionId, definitionId: route.definitionId });
+        heritageFieldRecorded = result.ok;
+        return result;
+      } });
+    };
+    attachHeritageField();
     const guideEnabled = firstHuntGuideEnabled && mission.id === "jungle-vey";
     let guideLearning = createFirstHuntLearning(firstHuntObservation(game), Boolean(restoredHunt));
     setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
@@ -12692,6 +12692,7 @@ export default function HuntCanvas({
         game.ritualAssistV112=freshRitualAssistV112();
         input.holdTogglesV112=stepHoldTogglesV112(input.holdTogglesV112,{up:false,aim:false},true);
       }
+      attachHeritageField();
       guideLearning = createFirstHuntLearning(firstHuntObservation(game), retryFromCheckpoint);
       setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
