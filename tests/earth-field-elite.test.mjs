@@ -1,53 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  advanceEarthField, createEarthFieldView, earthFieldCanInteract, earthFieldGoal, readEarthFieldCommand,
-} from "../app/game/systems/earthFieldContracts.ts";
+import * as engine from "../app/game/systems/earthFieldContracts.ts";
 import { ELITE_FIELD_CONTRACTS } from "../app/game/systems/earthFieldElite.ts";
+import { solveEarthField } from "./helpers/earth-field-route.mjs";
 
-const footsteps = ["right", "up", "down", "left"].map(direction => ({ kind: "move", direction }));
-const actions = [...footsteps, { kind: "wait" }, { kind: "crouch" }];
-const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+const { advanceEarthField, createEarthFieldView, readEarthFieldCommand } = engine;
 const extract = { kind: "extract" };
 
 function play(contract, outcome = "honore") {
-  const cycle = [
-    ...(contract.hazards ?? []).map(hazard => hazard.period),
-    ...contract.goals.flatMap(goal => goal.window ? [goal.window.period] : []),
-  ].reduce((lcm, period) => lcm * period / gcd(lcm, period), 1);
-  const deadline = Math.max(0, ...contract.goals.map(goal => goal.beforeTurn ?? 0));
-  const initial = createEarthFieldView(contract);
-  const key = view => [
-    view.x, view.lane, view.turn <= deadline ? view.turn : deadline + 1 + view.turn % cycle,
-    view.alert, view.mode, view.crouched, view.completed.length,
-  ].join("/");
-  const queue = [{ view: initial, parent: -1 }];
-  const seen = new Set([key(initial)]);
-  for (let i = 0; i < queue.length; i++) {
-    const { view } = queue[i];
-    const archived = advanceEarthField(contract, view, extract);
-    if (archived?.stage === "archived") {
-      const commands = [extract];
-      for (let j = i; queue[j].parent >= 0; j = queue[j].parent) commands.push(queue[j].command);
-      return { view: archived, commands: commands.reverse() };
-    }
-    const goal = earthFieldGoal(contract, view);
-    if (goal?.beforeTurn !== undefined && view.turn > goal.beforeTurn) continue;
-    const next = [...actions];
-    if (goal?.mode && goal.mode !== view.mode) next.push({ kind: "mode", mode: goal.mode });
-    if (goal && earthFieldCanInteract(contract, view)) {
-      next.unshift(goal.choices ? { kind: "interact", choice: outcome } : { kind: "interact" });
-    }
-    for (const command of next) {
-      const after = advanceEarthField(contract, view, command);
-      if (!after || after.stage === "withdrawn") continue;
-      const k = key(after);
-      if (seen.has(k)) continue;
-      seen.add(k);
-      queue.push({ view: after, parent: i, command });
-    }
-  }
-  assert.fail("Aucune route d’archive pour " + contract.id + " / " + outcome);
+  const goals = contract.goals.map(goal => goal.choices
+    ? { ...goal, choices: goal.choices.filter(choice => choice.id === outcome) }
+    : goal);
+  const solved = solveEarthField(engine, { ...contract, goals });
+  assert.ok(solved, "Aucune route d’archive pour " + contract.id + " / " + outcome);
+  return { view: solved.view, commands: solved.orders };
 }
 
 for (const contract of ELITE_FIELD_CONTRACTS) {
