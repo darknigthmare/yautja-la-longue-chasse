@@ -1,3 +1,8 @@
+import {
+  advanceEarthHunt, createEarthHunt, readEarthHuntAction,
+  type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction,
+} from "./earthFieldHunts";
+
 export type EarthFieldRank = "blooded" | "adjutant" | "elite" | "elder";
 export type EarthFieldDirection = "left" | "right" | "up" | "down";
 export type EarthFieldMode = "normal" | "thermal" | "movement";
@@ -53,6 +58,7 @@ export type EarthFieldContract = {
   start: EarthFieldPoint;
   exits: readonly EarthFieldPoint[];
   goals: readonly EarthFieldGoal[];
+  hunt?: EarthFieldHunt;
   hazards?: readonly EarthFieldHazard[];
   gates?: readonly { at: EarthFieldPoint; after: string }[];
   alertLimit?: number;
@@ -66,12 +72,14 @@ export type EarthFieldView = EarthFieldPoint & {
   exposure: number;
   completed: string[];
   choices: Record<string, string>;
+  hunt?: EarthFieldHuntView;
   lastEvent: string | null;
 };
 export type EarthFieldCommand =
   | { kind: "move"; direction: EarthFieldDirection }
   | { kind: "mode"; mode: EarthFieldMode }
   | { kind: "interact"; choice?: string }
+  | { kind: "hunt-act"; action: EarthHuntAction }
   | { kind: "wait" | "crouch" | "extract" | "withdraw" };
 
 export const EARTH_FIELD_MODES = {
@@ -100,8 +108,12 @@ export function earthFieldTile(contract: EarthFieldContract, point: EarthFieldPo
   return contract.tiles[point.lane]?.[point.x] ?? "#";
 }
 
+export function earthFieldHuntPending(view: EarthFieldView) {
+  return view.hunt?.phase === "duel" || view.hunt?.phase === "down" || view.hunt?.phase === "identified";
+}
+
 export function earthFieldMove(contract: EarthFieldContract, view: EarthFieldView, direction: EarthFieldDirection) {
-  if (!isActive(view)) return null;
+  if (!isActive(view) || earthFieldHuntPending(view)) return null;
   const [dx, dl] = DIRECTIONS[direction];
   const lane = view.lane + dl;
   if (lane !== 0 && lane !== 1 && lane !== 2) return null;
@@ -131,7 +143,7 @@ export const earthFieldCanInteract = (contract: EarthFieldContract, view: EarthF
   earthFieldInteractionBlocker(contract, view) === null;
 
 export const earthFieldCanExtract = (contract: EarthFieldContract, view: EarthFieldView) =>
-  view.stage === "ready" && contract.exits.some(exit => samePoint(exit, view));
+  view.stage === "ready" && (!contract.hunt || view.hunt?.phase === "secured") && contract.exits.some(exit => samePoint(exit, view));
 
 export const earthFieldAlertLimit = (contract: EarthFieldContract) => contract.alertLimit ?? 5;
 
@@ -169,7 +181,16 @@ export function advanceEarthField(
   contract: EarthFieldContract, view: EarthFieldView, command: EarthFieldCommand,
 ): EarthFieldView | null {
   if (!isActive(view)) return null;
+  if (earthFieldHuntPending(view) && command.kind !== "hunt-act" && command.kind !== "withdraw") return null;
   switch (command.kind) {
+    case "hunt-act": {
+      const hunt = contract.hunt && view.hunt && advanceEarthHunt(contract.hunt, view.hunt, command.action);
+      if (!hunt) return null;
+      return {
+        ...view, hunt, turn: view.turn + 1, lastEvent: hunt.lastEvent,
+        stage: hunt.phase === "escaped" || hunt.phase === "defeated" ? "withdrawn" : view.stage,
+      };
+    }
     case "move": {
       const point = earthFieldMove(contract, view, command.direction);
       return point ? advanceTurn(contract, view, point, null) : null;
@@ -188,8 +209,10 @@ export function advanceEarthField(
       if (goal.choices ? !choice : command.choice !== undefined) return null;
       const completed = [...view.completed, goal.id];
       const choices = choice ? { ...view.choices, [goal.id]: choice.id } : view.choices;
+      const ready = completed.length === contract.goals.length;
       return advanceTurn(contract, {
-        ...view, completed, choices, stage: completed.length === contract.goals.length ? "ready" : "field",
+        ...view, completed, choices, stage: ready ? "ready" : "field",
+        ...(ready && contract.hunt ? { hunt: createEarthHunt(contract.hunt) } : {}),
       }, { x: view.x, lane: view.lane }, choice?.report ?? goal.report);
     }
     case "extract":
@@ -216,6 +239,10 @@ export function readEarthFieldCommand(raw: unknown): EarthFieldCommand | null {
       return { kind: "interact", choice: value.choice };
     }
     return null;
+  }
+  if (value.kind === "hunt-act") {
+    const action = readEarthHuntAction(value.action);
+    return action ? { kind: "hunt-act", action } : null;
   }
   if (value.kind === "wait" || value.kind === "crouch" || value.kind === "extract" || value.kind === "withdraw") {
     return { kind: value.kind };

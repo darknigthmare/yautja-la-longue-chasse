@@ -297,6 +297,7 @@ import {
 } from "./enemyTrophyGameplayV18";
 import { trophyWallVisualForDefinitionId } from "./trophyVisualRegistry";
 import { personalShipTrophyExhibitsV147 } from "./trophyHallExhibitsV147";
+import { EarthFieldTrophyCollection } from "./EarthFieldHuntPanel";
 import {
   ARMORS,
   CODEX_ENTRIES,
@@ -7273,6 +7274,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               gamepadButtons={conservationPadButtonsV112} onClose={menuBack}
               disabled={settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy} onAction={performConservationActionV112}/>
             <TrophyUsageSummaryV147 save={save} />
+            <EarthFieldTrophyCollection journal={earthViewV171.field} />
             {atPersonalTrophyHall && !trophyWorkshop && <TrophyHallRefitPanel save={save}
               disabled={!gameFocusedV89 || settingsOpen || campaignSaveBusy || archiveTransferBusy ||
                 !!archiveRecoveryIssue || !!pendingTrophyCommit || !!resumableHunt || !!save.mountRidesV156?.active}

@@ -6,11 +6,13 @@ import { ADJUTANT_FIELD_CONTRACTS } from "./earthFieldAdjutant";
 import { BLOODED_FIELD_CONTRACTS } from "./earthFieldBlooded";
 import { ELDER_FIELD_CONTRACTS } from "./earthFieldElder";
 import { ELITE_FIELD_CONTRACTS } from "./earthFieldElite";
+import { EARTH_FIELD_HUNT_CONTRACTS } from "./earthFieldHunts";
 
 export const EARTH_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
   ...BLOODED_FIELD_CONTRACTS, ...ADJUTANT_FIELD_CONTRACTS, ...ELITE_FIELD_CONTRACTS, ...ELDER_FIELD_CONTRACTS,
 ];
-const contracts = new Map(EARTH_FIELD_CONTRACTS.map(contract => [contract.id, contract]));
+export const EARTH_FIELD_ROUTES = [...EARTH_FIELD_CONTRACTS, ...EARTH_FIELD_HUNT_CONTRACTS];
+const contracts = new Map(EARTH_FIELD_ROUTES.map(contract => [contract.id, contract]));
 export const earthFieldContract = (id: string) => contracts.get(id) ?? null;
 type FieldVisit = { contractId: string; view: EarthFieldView };
 export type EarthFieldJournal = {
