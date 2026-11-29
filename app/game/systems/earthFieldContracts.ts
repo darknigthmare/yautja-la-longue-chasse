@@ -32,6 +32,8 @@ export type EarthFieldHazard = {
   until?: string;
   /** An escaped image or signal raises the campaign's global discretion index. */
   discretionEvidence?: true;
+  /** Retaliation damage in an armed ARGOS sortie. Legacy visits still use alert. */
+  argosDamage?: number;
   /** Crouching only protects the hunter in a marked cover cell. */
   cover?: boolean;
 };
@@ -58,7 +60,8 @@ export type EarthFieldContract = {
   alertLimit?: number;
 };
 export type EarthFieldView = EarthFieldPoint & {
-  stage: "field" | "ready" | "archived" | "withdrawn";
+  stage: "field" | "ready" | "archived" | "withdrawn" | "captured";
+  argosHealth?: number;
   turn: number;
   mode: EarthFieldMode;
   crouched: boolean;
@@ -89,10 +92,11 @@ const DIRECTIONS: Record<EarthFieldDirection, readonly [number, number]> = {
 const samePoint = (a: EarthFieldPoint, b: EarthFieldPoint) => a.x === b.x && a.lane === b.lane;
 const isActive = (view: EarthFieldView) => view.stage === "field" || view.stage === "ready";
 
-export function createEarthFieldView(contract: EarthFieldContract): EarthFieldView {
+export function createEarthFieldView(contract: EarthFieldContract, argosCapture = false): EarthFieldView {
   return {
     ...contract.start, stage: "field", turn: 0, mode: "normal", crouched: false,
     alert: 0, exposure: 0, completed: [], choices: {}, lastEvent: null,
+    ...(argosCapture ? { argosHealth: 100 } : {}),
   };
 }
 
@@ -154,15 +158,23 @@ function advanceTurn(contract: EarthFieldContract, view: EarthFieldView, point: 
   const turn = view.turn + 1;
   const threats = nextThreats(contract, view, point);
   const alertLimit = earthFieldAlertLimit(contract);
-  const alert = Math.min(alertLimit, view.alert + threats.reduce((sum, hazard) => sum + hazard.alert, 0));
+  const armed = view.argosHealth !== undefined;
+  const damage = armed ? threats.reduce((sum, hazard) => sum + (hazard.argosDamage ?? 0), 0) : 0;
+  const health = Math.max(0, (view.argosHealth ?? 100) - damage);
+  const alert = Math.min(alertLimit, view.alert + threats.reduce((sum, hazard) =>
+    sum + (armed && hazard.argosDamage ? 0 : hazard.alert), 0));
   const exposure = view.exposure + threats.filter(hazard => hazard.discretionEvidence).length;
+  if (armed && health === 0) return {
+    ...view, ...point, turn, alert, exposure, argosHealth: 0, stage: "captured" as const,
+    lastEvent: "L’équipe ARGOS te met hors combat. Tu perds connaissance.",
+  };
   if (alert >= alertLimit) return {
     ...view, ...point, turn, alert, exposure, stage: "withdrawn" as const,
     lastEvent: "Seuil d’exposition atteint. Évacuation ordonnée.",
   };
   const threatEvents = threats.map(hazard => hazard.label);
-  const lastEvent = [event, ...threatEvents].filter(Boolean).join(" · ") || null;
-  return { ...view, ...point, turn, alert, exposure, lastEvent };
+  const lastEvent = [event, ...threatEvents, damage ? `Blessure ARGOS · ${health}/100` : null].filter(Boolean).join(" · ") || null;
+  return { ...view, ...point, turn, alert, exposure, lastEvent, ...(armed ? { argosHealth: health } : {}) };
 }
 
 export function advanceEarthField(
