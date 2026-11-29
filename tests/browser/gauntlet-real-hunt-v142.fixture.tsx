@@ -2,7 +2,12 @@ import React,{useMemo,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
 import HuntCanvas,{type HuntPersistencePayload} from "../../app/game/HuntCanvas";
 import {MISSION_BY_ID} from "../../app/game/data";
-import {defaultSave} from "../../app/game/save";
+import { defaultSave, loadSaveWithStatus, reconcileSaveWrite, writeSaveWithStatus } from "../../app/game/save";
+import { commitHunterCustomizationV146 } from "../../app/game/systems/hunterCustomizationPersistenceV146";
+import HunterPieceForgeV146 from "../../app/game/HunterPieceForgeV146";
+import HunterRigPreview from "../../app/game/HunterRigPreview";
+import HomeworldModularHunter from "../../app/game/HomeworldModularHunter";
+import type { HunterAppearance } from "../../app/game/types";
 import {
  ACTIVE_HUNT_SAVE_VERSION,ACTIVE_HUNT_RUNTIME_REVISION,
  loadActiveHuntSave,writeActiveHuntSave,claimActiveHuntSave,type JsonObject,
@@ -24,15 +29,22 @@ declare global {
 }
 window.__huntGauntletV142Audit=audit;
 function Fixture(){
-  const save=useMemo(()=>{
+  const [forgeRun] = useState(() => new URLSearchParams(window.location.search).has("forge"));
+  const [save,setSave] = useState(()=>{
+    if (forgeRun) {
+      const stored = loadSaveWithStatus();
+      if (stored.loaded) return stored.save;
+    }
     const next=defaultSave(OWNER);
-    next.profile.rankId="elite"; // Exactly enough for Wolf/Feral, no study receipts.
+    if (forgeRun) next.appearance.dreadStyleId = "ringed";
+    if (!forgeRun) next.profile.rankId="elite"; // Exactly enough for Wolf/Feral, no study receipts.
     return next;
-  },[]);
-  const [stage,setStage]=useState(()=>{
-    return loadActiveHuntSave().save?"suspended":"mission";
   });
-  const [selected,setSelected]=useState(()=>localStorage.getItem(PREF)||"wolf");
+  const [draft,setDraft] = useState<HunterAppearance | null>(null);
+  const [stage,setStage]=useState(()=>{
+    return loadActiveHuntSave().save?"suspended":forgeRun?"forge":"mission";
+  });
+  const [selected,setSelected]=useState(()=>localStorage.getItem(PREF)||(forgeRun?"jungle-hunter":"wolf"));
   const [resume,setResume]=useState<V142Resume|null>(null);
   const [runNumber,setRunNumber]=useState(0);
   const [error,setError]=useState("");
@@ -119,6 +131,26 @@ function Fixture(){
     </nav>
     {error&&<p role="alert">{error}</p>}
     <p role="status">État : {stage} · gauntlet cosmétique {currentVisualId}</p>
+    {stage==="forge" && <>
+      <HunterPieceForgeV146 save={save} onPreview={setDraft} onCommit={change=>{
+        const commit = commitHunterCustomizationV146({
+          current: save, expectedOwnerCreatedAt: OWNER, apply: change,
+          write: writeSaveWithStatus, reconcile: reconcileSaveWrite,
+        });
+        if (!commit.ok) return false;
+        setSave(commit.save);
+        return true;
+      }} />
+      <div id="portrait" style={{position:"relative", height:380}}>
+        <HunterRigPreview appearance={draft??save.appearance} armorId={save.loadout.armorId}
+          weaponIds={save.loadout.weaponIds} gauntletVariantId={selected} gauntletOpen size={256} />
+      </div>
+      <div id="worn" style={{position:"relative", height:380}}>
+        <HomeworldModularHunter morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId}
+          appearance={save.appearance} gauntletVariantId={selected} showArmor />
+      </div>
+      <button type="button" onClick={()=>{setDraft(null);setStage("mission");}}>Partir en chasse</button>
+    </>}
     {stage==="mission"&&<HuntCanvas
       key={runNumber}
       mission={mission}

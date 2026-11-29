@@ -11,7 +11,7 @@ import {chromium} from "playwright-core";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 const publicRoot=resolve(root,"public");
-const output=resolve(root,process.env.HUNT_GAUNTLET_V142_OUTPUT??"outputs/gauntlet-real-hunt-v142");
+const output=resolve(root,"outputs/dreads-bagues-v145");
 const app=await build({
   absWorkingDir:root,entryPoints:["tests/browser/gauntlet-real-hunt-v142.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
@@ -53,25 +53,33 @@ const server=createServer(async(req,res)=>{
 let browser,online=false;
 const errors=[],checks=[];
 function pass(name,detail){checks.push({name,status:"PASS",detail});}
-async function installDrawAudit(page){
- await page.addInitScript(()=>{
-   window.__drawnGauntletsV142=[];
-   const original=CanvasRenderingContext2D.prototype.drawImage;
-   CanvasRenderingContext2D.prototype.drawImage=function(...args){
-     const element=args[0];
-     const src=element?.currentSrc||element?.src;
-     if(typeof src==="string"&&(/\/rig-gauntlets\//.test(src)||/\/equipment\/registered\/gauntlet-/.test(src))){
-       if(window.__drawnGauntletsV142.length<12000)window.__drawnGauntletsV142.push(src);
+async function installDreadAudit(page) {
+ await page.addInitScript(() => {
+   const colouredLayers = new WeakSet();
+   const originalPut = CanvasRenderingContext2D.prototype.putImageData;
+   const originalDraw = CanvasRenderingContext2D.prototype.drawImage;
+   window.__paintedDreadsInHunt = false;
+   CanvasRenderingContext2D.prototype.putImageData = function (data, ...args) {
+     if (data.width === 256 && data.height === 384) {
+       let green = 0, magenta = 0, cyan = 0;
+       for (let i = 0; i < data.data.length; i += 4) {
+         const [r,g,b,a] = data.data.subarray(i,i+4);
+         if (a < 130) continue;
+         if (g > 130 && r < 95 && b < 120) green++;
+         if (r > 110 && b > 130 && g < 85) magenta++;
+         if (b > 135 && g > 110 && r < 105) cyan++;
+       }
+       if (green > 12 && magenta > 80 && cyan > 10) colouredLayers.add(this.canvas);
      }
-     return original.apply(this,args);
+     return originalPut.call(this,data,...args);
+   };
+   CanvasRenderingContext2D.prototype.drawImage = function (source,...args) {
+     if (colouredLayers.has(source) && document.querySelector('[data-stage="mission"]')) window.__paintedDreadsInHunt = true;
+     return originalDraw.call(this,source,...args);
    };
  });
  page.on("pageerror",e=>errors.push(e.message));
 }
-const auditDraw=(id,part)=>async page=>{
- return page.waitForFunction(({id,part})=>(window.__drawnGauntletsV142||[]).some(p=>p.includes(`/rig-gauntlets/${id}/${part}.svg`)),
- {id,part},{timeout:20000});
-};
 try{
  await mkdir(output,{recursive:true});
  await new Promise((ok,fail)=>{server.once("error",fail);server.listen(0,"127.0.0.1",ok)});
@@ -79,92 +87,52 @@ try{
  const address=server.address();assert.ok(address&&typeof address==="object");
  const origin=`http://127.0.0.1:${address.port}`;
  browser=await chromium.launch({channel:process.env.AUDIT_CHROME_CHANNEL||"chrome",headless:true});
- const ctx=await browser.newContext({viewport:{width:1366,height:900},locale:"fr-FR"});
- const first=await ctx.newPage();
- first.setDefaultTimeout(20000);
- await installDrawAudit(first);
- await first.goto(origin,{waitUntil:"domcontentloaded"});
- const lab=first.locator('[data-testid="real-hunt-v142-fixture"]');
- await lab.waitFor();
- assert.equal(await lab.getAttribute("data-stage"),"mission");
- assert.equal(await lab.getAttribute("data-canvas-variant"),"wolf");
- await first.getByRole("button",{name:"Commencer la chasse"}).click({timeout:45000});
- await auditDraw("wolf","base")(first);
- await auditDraw("wolf","lid")(first);
- await first.screenshot({path:resolve(output,"01-wolf-in-real-hunt.png"),fullPage:false});
- pass("Real production jungle HuntCanvas draws two Wolf sprites",{mission:"jungle-vey",model:"wolf",parts:["base","lid"]});
-
- await first.getByRole("button",{name:/Mettre en pause/}).click();
- await first.getByRole("button",{name:"Suspendre et sauvegarder"}).click();
- await first.waitForFunction(()=>document.querySelector('[data-testid="real-hunt-v142-fixture"]')?.getAttribute("data-stage")==="suspended");
- const sidecar=await first.evaluate(()=>JSON.parse(localStorage.getItem("yautja-long-hunt.active-hunt")));
- assert.equal(sidecar.version,1);
- assert.equal(sidecar.configuration.gauntletVariantId,"wolf");
- assert.equal(sidecar.ownerSaveCreatedAt,"2026-10-31T15:45:00.000Z");
- assert.ok(sidecar.snapshot && typeof sidecar.snapshot==="object" &&
-   Object.keys(sidecar.snapshot).length>0,"Native hunt save must contain a genuine nonempty checkpoint");
- assert.ok(sidecar.snapshot!==sidecar.configuration,"Snapshot may not be substituted by cosmetic configuration");
- assert.ok(Number.isInteger(sidecar.sequence)&&sidecar.sequence>0);
- const beforeSequence=sidecar.sequence;
- pass("Real suspend button writes owner-scoped V1 sidecar with captured Wolf identity",{sequence:sidecar.sequence,version:sidecar.version});
-
- // Second tab intentionally changes the NEXT hunt's local cosmetic setting.
- const other=await ctx.newPage();
- await other.goto(origin,{waitUntil:"domcontentloaded"});
- await other.getByRole("button",{name:"Équiper Feral pour la prochaine chasse"}).click();
- assert.equal(await other.locator('[data-testid="real-hunt-v142-fixture"]').getAttribute("data-equipped"),"feral");
- await other.close();
- await first.reload({waitUntil:"domcontentloaded"});
- assert.equal(await lab.getAttribute("data-equipped"),"feral");
- assert.equal(await lab.getAttribute("data-stage"),"suspended");
- await first.getByRole("button",{name:"Reprendre la mission suspendue"}).click();
- await first.waitForFunction(()=>document.querySelector('[data-testid="real-hunt-v142-fixture"]')?.getAttribute("data-stage")==="mission");
- assert.equal(await lab.getAttribute("data-canvas-variant"),"wolf");
- await auditDraw("wolf","base")(first);
- await auditDraw("wolf","lid")(first);
- const resumed=await first.evaluate(()=>JSON.parse(localStorage.getItem("yautja-long-hunt.active-hunt")));
- assert.notEqual(resumed.runId,sidecar.runId);
- assert.equal(resumed.configuration.gauntletVariantId,"wolf");
- assert.ok(resumed.sequence>=beforeSequence);
- await first.screenshot({path:resolve(output,"02-wolf-restored-despite-feral-in-other-tab.png"),fullPage:false});
- pass("Real cross-tab Feral change does not override a resumed Wolf hunt",{
-  before:sidecar.configuration.gauntletVariantId,currentNextPreference:"feral",after:resumed.configuration.gauntletVariantId,
-  resumedRunRotated:resumed.runId!==sidecar.runId
- });
- await ctx.close();
-
- // Fresh isolated browser session deliberately blocks Wolf's base SVG,
- // so the real production loader must request its old V3 backup image.
- const isolated=await browser.newContext({viewport:{width:1024,height:760},locale:"fr-FR"});
- const fallbackPage=await isolated.newPage();
- await installDrawAudit(fallbackPage);
- let blocked=0;
- await fallbackPage.route("**/rig-gauntlets/wolf/base.svg",route=>{
-   blocked++;return route.fulfill({status:404,contentType:"text/plain",body:"controlled missing V139 base"});
- });
- await fallbackPage.goto(origin,{waitUntil:"domcontentloaded"});
- await fallbackPage.getByRole("button",{name:"Commencer la chasse"}).click({timeout:45000});
- await fallbackPage.waitForFunction(()=>window.__drawnGauntletsV142?.some(s=>s.includes("/equipment/registered/gauntlet-base.webp")),{timeout:20000});
- await auditDraw("wolf","lid")(fallbackPage);
- assert.equal(blocked,1);
- await fallbackPage.screenshot({path:resolve(output,"03-missing-wolf-base-v3-fallback.png"),fullPage:false});
- pass("Controlled missing V139 SVG triggers real HuntCanvas V3 fallback",{
-  requested:"wolf/base.svg",fallback:"gauntlet-base.webp",lidStillWolf:true,
- });
- await isolated.close();
-
- const v139hits=Object.entries(Object.fromEntries(served)).filter(([path])=>path.includes("/rig-gauntlets/"));
- const nonArt=bad.filter(x=>!x.includes("/rig-gauntlets/"));
- const report={
-  version:142,scope:"Production HuntCanvas mounted in an isolated seeded jungle mission; actual V1 sidecar and two browser tabs; not the full GameClient campaign navigation",
-  cases:checks,results:checks.length,gauntletAssetHits:v139hits,excludedMissingWorldAssets:nonArt.slice(0,20),
-  mediaFailuresInSparseCheckout:nonArt.length,deliberatelyBlockedGauntletCount:1,
-  browserErrors:errors,oneToOneFilmApproved:0,allMissionsTested:false,
+ const ctx=await browser.newContext({viewport:{width:1280,height:900},locale:"fr-FR"});
+ const page=await ctx.newPage();
+ await installDreadAudit(page);
+ await page.goto(origin+"?forge",{waitUntil:"domcontentloaded"});
+ await page.getByRole("button",{name:"Dreads",exact:true}).click();
+ const colors=page.locator('[data-hunter-pieces-v146] input[type=color]');
+ const palette=["#c020d9","#10dfff","#10f92e"];
+ for (let index=0;index<palette.length;index++) await colors.nth(index).fill(palette[index]);
+ const portraits='#portrait canvas[data-piece-zones-v148="dreads"]';
+ const resident='#worn canvas[data-piece-zones-v148="dreads"]';
+ const inspect = async (selector) => {
+   const canvas=page.locator(selector).first();
+   await canvas.waitFor({state:"visible"});
+   const count=await canvas.evaluate(image=>{
+     const data=image.getContext("2d").getImageData(0,0,image.width,image.height).data;
+     const n={ornaments:0,fibers:0,tips:0};
+     for (let i=0;i<data.length;i+=4) {
+       const [r,g,b,a]=data.subarray(i,i+4);
+       if(a<130) continue;
+       if(g>130&&r<95&&b<120)n.ornaments++;
+       if(r>110&&b>130&&g<85)n.fibers++;
+       if(g>110&&b>135&&r<105)n.tips++;
+     }
+     return n;
+   });
+   assert.ok(count.ornaments>12 && count.fibers>80 && count.tips>10,JSON.stringify(count));
+   return count;
  };
- await writeFile(resolve(output,"v142-real-hunt-browser-evidence.json"),JSON.stringify(report,null,2)+"\n");
- assert.equal(errors.length,0,JSON.stringify(errors));
- assert.equal(checks.length,4);
- console.log(JSON.stringify(report,null,2));
+ assert.equal(await page.locator(resident).count(),0,"The draft does not propagate to the worn save");
+ const draft=await inspect(portraits);
+ await page.locator("#portrait").screenshot({path:resolve(output,"01-dreads-preview.png")});
+ await page.getByRole("button",{name:"Confirmer les couleurs"}).click();
+ await page.getByText("Couleurs enregistrées dans la campagne.").waitFor();
+ const homeworld=await inspect(resident);
+ await page.reload({waitUntil:"domcontentloaded"});
+ const restored=await inspect(resident);
+ assert.deepEqual(restored,homeworld);
+ await page.locator("#worn").screenshot({path:resolve(output,"02-worn-after-reload.png")});
+ await page.getByRole("button",{name:"Partir en chasse"}).click();
+ await page.getByRole("button",{name:"Commencer la chasse"}).click({timeout:45000});
+ await page.waitForFunction(()=>window.__paintedDreadsInHunt===true,null,{timeout:24000});
+ await page.screenshot({path:resolve(output,"03-dreads-in-hunt.png")});
+ pass("V145 ringed choice, independently painted dreads, saved appearance and native HuntCanvas",{draft,homeworld,restored});
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({checks,errors}));
+ await writeFile(resolve(output,"report.json"),JSON.stringify({checks,errors},null,2)+"\n");
 }finally{
  await browser?.close();
  if(online)await new Promise(ok=>server.close(ok));

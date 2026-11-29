@@ -1,0 +1,67 @@
+name: Lot XIV distinct dread fibres and ornaments in the native rig
+on:
+  push:
+    branches: [codex/verify-lot-xiv-dreads-bagues-20261129]
+permissions:
+  contents: read
+jobs:
+  dreads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      AUDIT_CHROME_CHANNEL: chrome
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /content/
+            /types/
+            /tests/
+            /scripts/
+            /desktop/
+            /db/
+            /drizzle/
+            /worker/
+            /build/
+            /.openai/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v139/rig-gauntlets/
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+      - name: Bind the run to the exact source donor
+        run: |
+          test "$(git rev-parse HEAD^)" = "950f311d2eed4731cb8e90872136fb26bf3bba23"
+          git diff --exit-code HEAD^ HEAD -- app public package.json package-lock.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Eight original plates, three independent pigments and attachment physics
+        run: node --import tsx --test --test-reporter=spec tests/hunter-dread-colors-v145.test.mjs tests/hunter-dreads-v63.test.mjs
+      - name: Full TypeScript graph
+        if: "!cancelled()"
+        run: npm run typecheck
+      - name: Original workbench colours to worn model and production HuntCanvas
+        if: "!cancelled()"
+        run: node scripts/qa-gauntlet-real-hunt-v142.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dread-ornament-browser-proof
+          path: outputs/dreads-bagues-v145/
+          if-no-files-found: warn
