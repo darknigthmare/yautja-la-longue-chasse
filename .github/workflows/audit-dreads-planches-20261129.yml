@@ -1,0 +1,30 @@
+name: Source plate check, existing dread silhouettes
+on:
+  push:
+    branches: [codex/audit-dreads-planches-20261129]
+permissions:
+  contents: read
+jobs:
+  plates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /scripts/qa-dreads-source-20261129.mjs
+            /public/game/assets/v3/actors/yautja/hunter/dreads/registered/
+      - run: test "$(git rev-parse HEAD^)" = "06f5234e1257c16af2c536869537557aff7718a2"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/qa-dreads-source-20261129.mjs
