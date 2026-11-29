@@ -639,11 +639,11 @@ try {
     await page.keyboard.press('KeyE');
     const receipt = await page.waitForFunction(health => {
       const isles = window.__islesV1;
-      if (isles.profile().missions['I-MP-07'] === 'done') return 0;
+      if (isles.profile().missions['I-MP-07'] === 'done') return {left: 0};
       const boss = isles.boss();
-      return boss && boss.health < health ? boss.health : false;
+      return boss && boss.health < health ? {left: boss.health} : false;
     }, before.health, {timeout: 10000});
-    const left = await receipt.jsonValue();
+    const {left} = await receipt.jsonValue();
     await receipt.dispose();
     damage.push({before: before.health, after: left});
     if (left === 0) break;
