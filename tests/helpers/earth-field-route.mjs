@@ -5,9 +5,10 @@
 export function solveEarthField(api, contract, maxTurns = 90) {
   const directions = ["left", "right", "up", "down"];
   const modes = contract.visorModes ?? ["normal", "thermal", "movement"];
+  const tactics = ["strike", "parry", "dodge", "feint", "pursue", "identify", "harvest"];
   const remember = view => [
     view.stage, view.x, view.lane, view.turn, view.mode, view.crouched,
-    view.alert, view.completed.length, ...Object.values(view.choices),
+    view.alert, view.completed.length, JSON.stringify(view.hunt ?? null), ...Object.values(view.choices),
   ].join("|");
   const entry = { view: api.createEarthFieldView(contract), parent: null, command: null };
   const queue = [entry];
@@ -21,11 +22,13 @@ export function solveEarthField(api, contract, maxTurns = 90) {
     }
     if (view.turn >= maxTurns) continue;
     const goal = api.earthFieldGoal(contract, view);
-    const commands = [
-      ...directions.map(direction => ({ kind: "move", direction })),
-      ...modes.map(mode => ({ kind: "mode", mode })),
-      { kind: "crouch" }, { kind: "wait" }, { kind: "extract" },
-    ];
+    const commands = api.earthFieldHuntPending(view)
+      ? tactics.map(action => ({ kind: "hunt-act", action }))
+      : [
+          ...directions.map(direction => ({ kind: "move", direction })),
+          ...modes.map(mode => ({ kind: "mode", mode })),
+          { kind: "crouch" }, { kind: "wait" }, { kind: "extract" },
+        ];
     if (api.earthFieldCanInteract(contract, view)) {
       if (goal.choices) commands.push(...goal.choices.map(({ id }) => ({ kind: "interact", choice: id })));
       else commands.push({ kind: "interact" });

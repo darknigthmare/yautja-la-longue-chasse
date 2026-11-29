@@ -42,7 +42,11 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
     save = saved.save;
   }
   assert.equal(rankReceipts(save)[0].status, "ready");
+  assert.equal(temple.bloodedHuntRecordM017(save), null);
   play("present");
+  assert.deepEqual(temple.bloodedHuntRecordM017(save).hunts.map(hunt => [hunt.hunter, hunt.confirmed]), [
+    [save.profile.hunterName.trim() || "Ton chasseur", false], ["Saar", false], ["Vek", false],
+  ]);
   assert.equal(rankReceipts(save)[0].status, "in-progress");
   const old = save;
   assert.equal(temple.advanceBloodedTempleV174(save, { action: "right", expectedRevision: 0 }, time).ok, false);
@@ -63,7 +67,13 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
     if ("hunter" in room) {
       assert.equal(raw("next").ok, false);
       if (index === 1) { play("strike"); assert.equal(view().vitality, 2); }
-      play("guard"); play("strike"); play("guard"); play("strike");
+      play("guard"); play("strike");
+      const matchesRoom = hunt => hunt.site === room.name;
+      assert.equal(temple.bloodedHuntRecordM017(save).hunts.find(matchesRoom).confirmed, false);
+      play("guard"); play("strike");
+      const record = temple.bloodedHuntRecordM017(save);
+      assert.equal(record.hunts.find(matchesRoom).confirmed, true);
+      assert.equal(record.hunts.filter(hunt => hunt.confirmed).length, index);
     } else if (index === 4) {
       play("interact");
       const when = view().deadline;
@@ -80,6 +90,16 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
   }
   assert.equal(view().carriesWounded, true);
   assert.deepEqual(view().proofs, ["joueur", "pisteur", "garde"]);
+  const receipts = temple.bloodedHuntRecordM017(save);
+  assert.equal(receipts.witnessed, false);
+  assert.deepEqual(receipts.hunts.map(({ site }) => site), ["Galerie des Coques", "Puits de Résine", "Chambre de Confinement"]);
+  const missingTrio = { ...save, quatzaRij: null };
+  assert.equal(temple.bloodedHuntRecordM017(missingTrio), null);
+  // Replaying the alternate roster preserves the rooms and resolves names from the actual returned attempt.
+  const alternate = structuredClone(save);
+  alternate.quatzaRij.expeditions.triad.attempts.at(-1).roster = "yena-tov";
+  const alternativeRecord = temple.bloodedHuntRecordM017(alternate);
+  assert.deepEqual(alternativeRecord.hunts.slice(1).map(({ hunter }) => hunter), ["Yena", "Tov"]);
   assert.equal(chronicles.getChronicleRank(save.prologue.chronicle), "young-blood");
   assert.equal(raw("return-tools").ok, false);
   for (const mark of [0, 1, 4, 7]) play({ mark });
@@ -93,6 +113,7 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
   assert.ok(ship.shipAcquisitionAuthorityV161(save));
   assert.equal(raw("return-tools").ok, false);
   assert.equal(raw("greet-witness").ok, false);
+  assert.equal(raw("present-hunt-record").ok, false);
   const recognized = structuredClone(save.prologue.chronicle);
   play("visit-quietly");
   assert.equal(raw("celebrate-cohort").ok, false);
@@ -104,6 +125,11 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
   play("greet-witness");
   assert.equal(view().ceremony, "quiet");
   assert.equal(view().witnessGreeted, true);
+  save = saves.loadSaveWithStatus(disk).save;
+  assert.deepEqual(temple.bloodedHuntRecordM017(save), receipts, "The older salute does not file a new record");
+  play("present-hunt-record");
+  assert.equal(raw("present-hunt-record").ok, false);
+  assert.deepEqual(temple.bloodedHuntRecordM017(save), { ...receipts, witnessed: true });
   assert.equal(raw("greet-witness").ok, false);
   assert.deepEqual(save.prologue.chronicle, recognized);
   for (const key of ["soloV66", "soloV67", "soloV68", "soloV69", "soloV70", "soloV90"]) assert.deepEqual(save[key], old[key]);
@@ -115,6 +141,7 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
   assert.equal(rankReceipts({ ...save, soloV70: null })[0].status, "locked");
   const portable = saves.parseSaveImport(saves.exportSave(save));
   assert.ok(portable.save, portable.failure);
+  assert.deepEqual(temple.bloodedHuntRecordM017(portable.save), { ...receipts, witnessed: true });
   assert.equal(chronicles.getChronicleRank(portable.save.prologue.chronicle), "blooded");
 
   const fake = chronicles.recordChronicleEvidence(save.prologue.chronicle, {

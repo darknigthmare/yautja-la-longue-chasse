@@ -65,6 +65,12 @@ import {
   type WarpFieldRecord, type WarpFieldRule,
 } from "./warpFieldJournalV165";
 
+import {
+  advanceWarpEncounter, isWarpEncounterBranch, isWarpEncounterLedger, readWarpEncounter, WARP_BRANCH_ENCOUNTERS,
+  WARP_ENCOUNTER_BRANCHES, warpEncounterEvent, warpEncounterTrophy, warpEncounterView,
+  type WarpEncounterAction, type WarpEncounterBranch, type WarpEncounterRecord,
+} from "./warpBranchEncounterV165";
+
 export const WARP_EPOCHS_V165_VERSION = 1 as const;
 
 // ---------------------------------------------------------------------------
@@ -223,6 +229,7 @@ export interface WarpBranchVisitV165 {
   harborW03?: WarpHarborRecord;
   plainsW04?: WarpPlainsRecord;
   fieldSurvey?: WarpFieldRecord;
+  branchEncounter?: WarpEncounterRecord;
 }
 export interface WarpEchoV165 { id: string; fromBranchId: WarpBranchIdV165; toBranchId: WarpBranchIdV165; text: string; effect: string }
 export type WarpSurveyR2 = { tripId: string; stage: "marker" | "complete"; nicheVisited: boolean };
@@ -357,6 +364,12 @@ function normalizeVisit(value: unknown, id: WarpBranchIdV165): WarpBranchVisitV1
     fieldSurvey = readWarpFieldRecord(rule, value.fieldSurvey);
     if (!fieldSurvey) return null;
   }
+  let branchEncounter: WarpEncounterRecord | undefined;
+  if (Object.hasOwn(value, "branchEncounter")) {
+    if (!isWarpEncounterBranch(id) || value.visits < 2) return null;
+    branchEncounter = readWarpEncounter(id, value.branchEncounter);
+    if (!branchEncounter) return null;
+  }
   const cliffComplete = Boolean(cliffW01 && cliffView(cliffW01).phase === "complete");
   if (takenObjectIds.includes(W01_CLASP_ID) !== cliffComplete || (trophy?.id === W01_CLASP_TROPHY) !== cliffComplete ||
       (cliffComplete && (!value.huntSuccess || !value.epochCompleted || trophy?.branchId !== W01_FJORD_BRANCH || trophy.year !== 841))) return null;
@@ -364,7 +377,8 @@ function normalizeVisit(value: unknown, id: WarpBranchIdV165): WarpBranchVisitV1
     huntRuns: value.huntRuns, huntSuccess: value.huntSuccess, trophy, epochCompleted: value.epochCompleted,
     ...(echo8 ? { echo8 } : {}), ...(r2M048 ? { r2M048 } : {}), ...(fjordW01 ? { fjordW01 } : {}),
     ...(fortressW01 ? { fortressW01 } : {}), ...(cliffW01 ? { cliffW01 } : {}), ...(harborW03 ? { harborW03 } : {}),
-    ...(plainsW04 ? { plainsW04 } : {}), ...(fieldSurvey ? { fieldSurvey } : {}) };
+    ...(plainsW04 ? { plainsW04 } : {}), ...(fieldSurvey ? { fieldSurvey } : {}),
+    ...(branchEncounter ? { branchEncounter } : {}) };
 }
 
 /** Renvoie l'état normalisé, ou null si la forme est invalide ou d'une autre campagne. */
@@ -512,6 +526,34 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
     activeTripId: value.activeWarpTripId, activeBranch: value.activeTripBranchId,
     moduleInstalled: value.warpModuleInstalled, tripCount: value.tripCount, visits: branchVisitState,
   })) return null;
+  const encounterTrips = new Map<string, WarpEncounterBranch>();
+  for (const eventId of consumedEventIds) {
+    const [, tripId, marker, encounterBranch] = eventId.split(":");
+    if (marker !== "warp-encounter") continue;
+    const previousBranch = encounterTrips.get(tripId);
+    if (!isWarpEncounterBranch(encounterBranch) || (previousBranch && previousBranch !== encounterBranch)) return null;
+    encounterTrips.set(tripId, encounterBranch);
+  }
+  if (encounterTrips.size > 0 && !value.warpModuleInstalled) return null;
+  for (const id of WARP_ENCOUNTER_BRANCHES) {
+    const visit = branchVisitState[id];
+    const encounter = visit?.branchEncounter;
+    const report = warpEncounterReport(id, visit);
+    if (!isWarpEncounterLedger({
+      branch: id, events: consumedEventIds, reportEvent: report?.event, record: encounter,
+      visits: visit?.visits ?? 0, huntRuns: visit?.huntRuns ?? 0,
+      activeTripId: value.activeWarpTripId, activeBranch: value.activeTripBranchId, tripCount: value.tripCount,
+    })) return null;
+    const trophy = encounter && warpEncounterView(id, encounter).phase === "complete"
+      ? warpEncounterTrophy(id, ownerCreatedAt, encounter.tripId) : null;
+    const trophyId = "trophy-warp-" + WARP_BRANCH_ENCOUNTERS[id].slug;
+    if (trophy && (!visit?.huntSuccess || JSON.stringify(visit.trophy) !== JSON.stringify(trophy))) return null;
+    for (const [branch, branchVisit] of Object.entries(branchVisitState)) {
+      const expected = id === branch && !!trophy;
+      if ((branchVisit.trophy?.id === trophyId) !== expected ||
+          branchVisit.takenObjectIds.includes(WARP_BRANCH_ENCOUNTERS[id].slug) !== expected) return null;
+    }
+  }
   const commonRouteR2 = value.commonRouteR2 === undefined ? undefined : normalizeWarpCommonR2(value.commonRouteR2, ownerCreatedAt);
   if (commonRouteR2 === null) return null;
   if (commonRouteR2) {
@@ -746,6 +788,17 @@ export function returnFromWarpV165(state: WarpEpochsStateV165): WarpUpdateV165 {
       next.branchVisitState = withVisit(next, fieldRule.branch, previous => {
         const retreat = { ...previous };
         delete retreat.fieldSurvey;
+        return retreat;
+      });
+    }
+  }
+  if (isWarpEncounterBranch(state.activeTripBranchId)) {
+    const id = state.activeTripBranchId;
+    const encounter = branchVisitV165(next, id).branchEncounter;
+    if (encounter && warpEncounterView(id, encounter).phase !== "complete") {
+      next.branchVisitState = withVisit(next, id, previous => {
+        const retreat = { ...previous };
+        delete retreat.branchEncounter;
         return retreat;
       });
     }
@@ -989,6 +1042,68 @@ function advanceWarpFieldStageV165(state: WarpEpochsStateV165, rule: WarpFieldRu
     ...next,
     branchVisitState: withVisit(next, rule.branch, visit => ({ ...visit, fieldSurvey: { tripId, stage } })),
   }, message);
+}
+
+
+function warpEncounterReport(id: WarpEncounterBranch, visit?: WarpBranchVisitV165) {
+  if (id === "W-03") {
+    const report = visit?.harborW03;
+    return report?.stage === "returned" ? { tripId: report.tripId, event: warpHarborEvent(report.tripId, "returned", report.alerted) } : undefined;
+  }
+  if (id === "W-04") {
+    const report = visit?.plainsW04;
+    return report?.stage === "returned" ? { tripId: report.tripId, event: warpPlainsEvent(report.tripId, "returned") } : undefined;
+  }
+  const report = visit?.fieldSurvey;
+  const rule = id === W05_AIRFIELD_JOURNAL.branch ? W05_AIRFIELD_JOURNAL : WGB_GREYBACK_JOURNAL;
+  return report?.stage === "returned" ? { tripId: report.tripId, event: warpFieldEvent(report.tripId, rule, "returned") } : undefined;
+}
+
+export function advanceWarpBranchEncounterV165(state: WarpEpochsStateV165, id: WarpEncounterBranch, action: WarpEncounterAction): WarpUpdateV165 {
+  if (!isWarpEncounterBranch(id)) return refuse(state, "L’affrontement est inconnu.");
+  const tripId = state.activeWarpTripId;
+  const visit = branchVisitV165(state, id);
+  const report = warpEncounterReport(id, visit);
+  if (!tripId || state.activeTripBranchId !== id || !canReturnFromWarpV165(state) || !report ||
+      report.tripId === tripId || warpEncounterView(id, visit.branchEncounter).phase === "complete") {
+    return refuse(state, "Archive d’abord le relevé à bord, puis engage un nouveau voyage dans cette branche.");
+  }
+  const encounter = advanceWarpEncounter(id, visit.branchEncounter, tripId, action);
+  const event = encounter?.actions.at(-1);
+  if (!encounter || !event) return refuse(state, "Le geste ne correspond pas à la position ou à la phase de l’affrontement.");
+  const view = warpEncounterView(id, encounter);
+  const next = view.phase === "complete" ? returnFromWarpV165(state).state : state;
+  const entry = WARP_BRANCH_ENCOUNTERS[id];
+  const trophy = view.phase === "complete" ? warpEncounterTrophy(id, state.ownerCreatedAt, tripId) : null;
+  const message = trophy ? "Le trophée est scellé dans le registre Warp du vaisseau."
+    : view.phase === "retreat" ? "Les dégâts imposent le repli. Rejoins l’ancre."
+    : view.phase === "recover" ? entry.surrender
+    : view.phase === "return" ? "Le trophée est en main. Regagne l’ancre pour l’archiver."
+    : view.impact === "player" ? "Touché. Change de voie ou protège-toi à la prochaine alerte."
+    : view.impact === "opponent" ? "Le champion accuse le coup." : "Le geste est consigné.";
+  return commit(next, warpEncounterEvent(id, tripId, encounter.actions.length - 1, event), {
+    ...next,
+    branchVisitState: withVisit(next, id, previous => ({
+      ...previous, branchEncounter: encounter, huntRuns: previous.huntRuns + Number(action.kind === "engage"),
+      ...(trophy ? { trophy, huntSuccess: true, takenObjectIds: [...previous.takenObjectIds, entry.slug] } : {}),
+    })),
+  }, message);
+}
+
+export function isWarpBranchEncounterSuccessorV165(previous: WarpEpochsStateV165 | null | undefined, next: WarpEpochsStateV165 | null | undefined) {
+  for (const id of WARP_ENCOUNTER_BRANCHES) {
+    const before = previous?.branchVisitState[id]?.branchEncounter;
+    const after = next?.branchVisitState[id]?.branchEncounter;
+    if (JSON.stringify(before ?? null) === JSON.stringify(after ?? null)) continue;
+    if (!previous || !next || previous.activeTripBranchId !== id ||
+        warpEncounterView(id, before).phase === "complete") return false;
+    const event = after?.actions.at(-1);
+    const expected = event ? advanceWarpBranchEncounterV165(previous, id, event) : returnFromWarpV165(previous);
+    const normalized = normalizeWarpEpochsV165(next, previous.ownerCreatedAt);
+    if (!expected.changed || !normalized ||
+        JSON.stringify(normalizeWarpEpochsV165(expected.state, previous.ownerCreatedAt)) !== JSON.stringify(normalized)) return false;
+  }
+  return true;
 }
 
 export function advanceWarpAirfieldW05(state: WarpEpochsStateV165, action: WarpAirfieldAction): WarpUpdateV165 {

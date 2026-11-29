@@ -111,7 +111,36 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
     await hold(['right'], 'release the tree to its branch');
     await until('leave entry tree', 3, state => !state.player.climbing);
     await hold([], 'settle on original crown rest');
-    return { support: entry.id, player: (await until('first rest contact', 4, state => standsOn(state.player, rests[0]))).player };
+    const landed = await until('first rest contact', 4, state => standsOn(state.player, rests[0]));
+    sameCargo(landed);
+    data.checkpoints.push({ rest: rests[0].id, elapsed: landed.elapsed, x: landed.player.x, y: landed.player.y });
+    return { support: entry.id, player: landed.player };
+  });
+  async function alignWithGrip(grip, reason) {
+    await until(reason, 4, async state => {
+      const dx = center(grip) - center(state.player);
+      if (Math.abs(dx) < 14) return true;
+      const direction = dx > 0 ? 'right' : 'left';
+      if (!held.has(direction)) await hold([direction], reason);
+      return false;
+    });
+  }
+  await check('hold Up through a real Mycora tree-to-liana jump without returning to the tree', async () => {
+    await alignWithGrip(entry, 'center on the entry trunk from its rest');
+    await hold(['up'], 'grasp the original tree from its rest');
+    await until('back on the entry tree', 5, state => state.player.climbing &&
+      state.player.climbZoneId === entry.id && feet(state.player) <= rests[0].y - 18);
+    await hold(['up', 'right', 'jump'], 'hold Up while jumping laterally off the original tree');
+    const flight = await until('hold-based approach is armed in flight', 3, state =>
+      !state.player.climbing && state.canopyTransfer?.departedSupportId === entry.id &&
+      state.canopyTransfer.holdUntilReleased && state.inputs.keyboard.includes('up'));
+    sameCargo(flight);
+    const caught = await until('catch the actual neighbouring liana', 5, state => state.player.climbing);
+    assert.equal(caught.player.climbZoneId, vine.id);
+    assert.equal(caught.canopyTransfer, null);
+    sameCargo(caught);
+    await hold(['up'], 'continue climbing the newly caught liana');
+    return { source: entry.id, target: vine.id, flight: flight.player, catch: caught.player, cargo };
   });
   async function jumpTo(rest) {
     await hold(['right', 'jump'], 'jump toward ' + rest.id);
@@ -123,11 +152,11 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
     sameCargo(landed);
     data.checkpoints.push({ rest: rest.id, elapsed: landed.elapsed, x: landed.player.x, y: landed.player.y });
   }
-  await jumpTo(rests[1]);
   await check('the held Mycora liana preserves pendulum and harvested identity on cold restart', async () => {
-    await hold(['up'], 'reach above the liana rest');
-    await until('held liana', 14, state =>
-      state.player.climbZoneId === vine.id && state.player.y + state.player.height * 0.28 - vine.y <= 120);
+    await hold(['down'], 'lower the grip below the anchor to leave enough rope for a pendulum');
+    await until('held liana with enough length for a pendulum', 14, state =>
+      state.player.climbZoneId === vine.id && (state.player.canopySwing?.supportId === vine.id ||
+        state.player.y + state.player.height * 0.28 - vine.y >= 100));
     await hold(['right'], 'activate a real pendulum');
     await until('native liana swings', 3, state => state.player.canopySwing?.supportId === vine.id);
     await hold([], 'neutralize steering before recording');
@@ -143,22 +172,18 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
   });
   await check('directed release reaches the rest and the loaded branches lead to the terminal tree', async () => {
     await hold(['up'], 'shorten the held liana before dismounting');
-    await until('release near the liana anchor', 5, state =>
-      state.player.canopySwing?.supportId === vine.id && state.player.canopySwing.length <= 85 &&
-      Math.abs(state.player.canopySwing.angle) < 0.45 && Math.abs(state.player.canopySwing.angularVelocity) < 1);
-    await hold(['jump'], 'dismount the liana with a shallow tangent');
+    await until('release over the original liana rest', 5, state =>
+      state.player.canopySwing?.supportId === vine.id && state.player.canopySwing.length <= 77 &&
+      Math.abs(center(state.player) - center(rests[1])) <= 77 &&
+      Math.abs(state.player.velocityX) <= 55 && feet(state.player) < rests[1].y - 16);
+    await hold(['jump'], 'dismount near a quiet turn over the liana rest');
     await until('release liana', 3, state => !state.player.climbing);
     await hold([], 'land on the original liana rest');
     const landed = await until('loaded liana rest', 5, state => standsOn(state.player, rests[1]));
     sameCargo(landed);
+    data.checkpoints.push({ rest: rests[1].id, elapsed: landed.elapsed, x: landed.player.x, y: landed.player.y });
     for (const rest of rests.slice(2)) await jumpTo(rest);
-    await until('center on the native terminal trunk', 4, async state => {
-      const dx = center(exit) - center(state.player);
-      if (Math.abs(dx) < 14) return true;
-      const direction = dx > 0 ? 'right' : 'left';
-      if (!held.has(direction)) await hold([direction], 'align with the terminal tree');
-      return false;
-    });
+    await alignWithGrip(exit, 'center on the native terminal trunk');
     await hold(['down'], 'grasp the original terminal tree and descend');
     const descender = await until('descend the loaded terminal tree', 9, state => state.player.climbing &&
       state.player.climbZoneId === exit.id && feet(state.player) >= state.world.floorY - 45);

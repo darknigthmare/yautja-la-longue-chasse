@@ -24,12 +24,12 @@ import { canJudgeElderPassage, type PassageCommand, type PassageResponse } from 
 import ElderMentoring from "./ElderMentoring";
 import { canMentorElderNovice, type MentoringCommand, type MentoringResponse } from "./systems/elderMentoringV168";
 import ElderAssembly from "./ElderAssembly";
-import BloodedTempleV174 from "./BloodedTempleV174";
+import BloodedTempleV174, { BloodedHuntReportM017 } from "./BloodedTempleV174";
 import EliteRecognition from "./EliteRecognition";
 import EliteClanRites from "./EliteClanRites";
 import { canEnterEliteClanRites, completedEliteClanRites } from "./systems/eliteClanRitesV175";
 import { canEnterEliteRecognition, type EliteRecognitionCommand, type EliteRecognitionResponse } from "./systems/eliteRecognitionV174";
-import { templeAvailableV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
+import { bloodedHuntRecordM017, templeAvailableV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
 import { canConveneElderAssembly, elderAssemblyProofs, type AssemblyCommand, type AssemblyResponse } from "./systems/elderAssemblyV168";
 import EliteMastery from "./EliteMastery";
 import QuatzaRijScene from './QuatzaRijScene';
@@ -167,6 +167,7 @@ export default function ClanChroniclePanel({
                 Le rite de la pyramide
               </button> :
               <p>Le temple s’ouvre après la Vanne de Quarantaine et le compte rendu complet du trio.</p>}
+            {activeRite !== "blooded-temple" && save.bloodedTempleV174 && <BloodedHuntReportM017 record={bloodedHuntRecordM017(save)} />}
           </li>
           {onMasteryCommand && (canEnterEliteMastery(save) || save.eliteMasteryV170) && <li>
             <h4>Mon domaine de maîtrise</h4>

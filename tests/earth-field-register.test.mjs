@@ -13,14 +13,14 @@ const view = state => earth.inspectEarthOkavangoV171(state, OWNER).view;
 const prepare = id => ({ kind: "field-prepare", contractId: id });
 const command = value => ({ kind: "field-act", command: value });
 
-test("Le catalogue des 56 contrats encode des routes distinctes, joignables et des dépendances sans cycle", () => {
+test("Le catalogue des 56 contrats et son dossier annexe encode des routes joignables sans cycle", () => {
   const contracts = register.EARTH_FIELD_CONTRACTS;
-  assert.equal(contracts.length, 56);
+  assert.equal(contracts.length, 57);
   const catalogue = new Map(contracts.map(route => [route.id, route]));
   const preexisting = new Set(["T-CT-01A", "T-CT-01B", "T-CT-02A", "T-CT-03A"]);
   assert.equal(catalogue.size, contracts.length);
   for (const contract of contracts) {
-    assert.match(contract.id, /^T-CT-\d{2}[A-E]$/);
+    assert.match(contract.id, /^T-CT-(?:\d{2}[A-E]|PAT-01)$/);
     assert.equal(contract.goals.length >= 2, true, contract.id);
     const goals = new Set(contract.goals.map(goal => goal.id));
     assert.equal(goals.size, contract.goals.length, contract.id);
@@ -91,7 +91,7 @@ test("Le registre V7 conserve la marche, les choix et le débrief sans modifier 
   assert.deepEqual(final.save.missionProgress, imported.save.missionProgress);
   assert.equal(final.save.profile.rankId, imported.save.profile.rankId);
   assert.equal(earth.inspectEarthOkavangoV171({ ...state, version: 6 }, OWNER).status, "invalid");
-  assert.equal(earth.inspectEarthOkavangoV171({ ...state, version: 8 }, OWNER).status, "future-version");
+  assert.equal(earth.inspectEarthOkavangoV171({ ...state, version: 9 }, OWNER).status, "future-version");
 });
 
 test("Seules les transmissions de terrain font monter l’Indice, et les dénouements lisent leurs vrais verrous", () => {

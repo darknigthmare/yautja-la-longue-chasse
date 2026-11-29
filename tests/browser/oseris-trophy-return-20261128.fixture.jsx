@@ -106,7 +106,7 @@ audit.state=()=>{
     apexInReach:handle.native.trophyHarvestInReach(game.player,handle.native.trophyHarvestPoint(game.boss,52),
       game.world.platforms,handle.native.APEX_TROPHY_REACH),
     reachableSupportIds:game.world.climbables.filter(support=>handle.native.canopySupportReachableV112(game.player,support,game.world.platforms)).map(support=>support.id),
-    inputs:{keyboard:[...handle.input.keyboardHeld],touch:[...handle.input.touchHeld],gamepad:[...handle.input.gamepadHeld]},
+    inputs:{keyboard:[...handle.input.keyboardHeld],gamepad:[...handle.input.gamepadHeld]},
   });
 };
 window.__onSkinningCanopyMountV112=handle=>{

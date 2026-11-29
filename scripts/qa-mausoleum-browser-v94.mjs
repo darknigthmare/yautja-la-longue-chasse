@@ -33,7 +33,8 @@ try {
     const url = new URL(intercepted.request().url());
     if (url.origin !== origin) return intercepted.abort('blockedbyclient');
     if (nativeArt && (
-      url.pathname.startsWith('/game/homeworld/v56/') || url.pathname.startsWith('/game/sprites/v62/masks/')
+      url.pathname.startsWith('/game/homeworld/v56/') || url.pathname.startsWith('/game/sprites/v62/masks/') ||
+      url.pathname === '/game/assets/v15/trophies/trophy-vey.webp'
     )) return intercepted.continue();
     if (url.pathname.startsWith('/game/')) return intercepted.fulfill({ status: 200, contentType: 'image/png', body: pixel });
     return intercepted.continue();
@@ -344,6 +345,49 @@ try {
     assert.equal(await cinemaBytes('faithful'), faithfulResult);
     assert.deepEqual(JSON.parse(await cinemaBytes('ridge')).orders.slice(-3), ['left', 'left', 'exit']);
     assert.equal(await campaignBytes(), originalCampaign);
+  });
+  await check('heir walks the three lineage posts, rejects an invalid proof and resumes after a reload', async () => {
+    const gallery = page.locator('[data-lineage-gallery]');
+    assert.equal(await gallery.count(), 0);
+    await page.evaluate(() => window.__mausoleumAuditV94.reset(false, false, true));
+    await gallery.click();
+    await page.locator('[data-lineage-progress="0"]').waitFor();
+    assert.equal(await page.locator('[data-lineage-post="catalogue"]').isDisabled(), true);
+    async function visit(post, position, keyboard = false) {
+      await page.locator(`[data-lineage-post="${post}"]`).click();
+      await page.waitForFunction(value => document.querySelector('[data-mausoleum-x]')?.getAttribute('data-mausoleum-x') === value, String(position));
+      if (keyboard) await page.keyboard.press('f');
+      else await page.locator('[data-lineage-interact]').click();
+      await page.locator(`[data-lineage-open="${post}"]`).waitFor();
+    }
+    await visit('niche', 205, true);
+    await page.locator('[data-lineage-answer="clan-seal"]').click();
+    await page.getByText(/Cette réponse ne correspond pas/).waitFor();
+    await page.evaluate(() => { window.__mausoleumAuditV94.failWrites = true; });
+    await page.locator('[data-lineage-answer="wolf"]').click();
+    await page.getByText('Écriture refusée.').waitFor();
+    assert.equal(await page.locator('[data-lineage-progress="0"]').count(), 1);
+    await page.evaluate(() => { window.__mausoleumAuditV94.failWrites = false; });
+    await page.locator('[data-lineage-answer="wolf"]').click();
+    await page.locator('[data-lineage-progress="1"]').waitFor();
+    await page.reload();
+    await gallery.click();
+    await page.locator('[data-lineage-progress="1"]').waitFor();
+    await visit('catalogue', 450);
+    await page.getByText(/Le fragment de Commandante Vey.*Oseris-IV/).waitFor();
+    if (nativeArt) {
+      const trophy = page.locator('[data-lineage-open="catalogue"] img');
+      await trophy.evaluate(element => element.decode());
+      assert.ok(await trophy.evaluate(element => element.naturalWidth > 1));
+    }
+    await page.locator('[data-lineage-answer="jungle-vey"]').click();
+    await visit('archivist', 695);
+    await page.getByText(/Descendant de Kha’ra/).waitFor();
+    await page.locator('[data-lineage-answer="file-evidence"]').click();
+    await page.locator('[data-lineage-progress="3"]').waitFor();
+    await page.reload();
+    await gallery.click();
+    await page.locator('[data-lineage-progress="3"]').waitFor();
   });
   results.push({ name: 'No uncaught React/browser errors', status: pageErrors.length ? 'FAIL' : 'PASS', errors: pageErrors });
   const report = { scope: 'Actual Mausoleum component, game domain and save writer. Ancient rank is supplied by the browser fixture.',
