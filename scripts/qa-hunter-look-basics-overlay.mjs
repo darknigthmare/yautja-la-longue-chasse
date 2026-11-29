@@ -26,14 +26,16 @@ source.appearance.skinId = "ochre-mottle";
 source.appearance.armorStyleId = "classic";
 source.appearance.armorTintId = "gunmetal";
 source.appearance.chromaticsV113 = {
-  ...source.appearance.chromaticsV113, dreadHex: "#774422", armorHex: "#715577",
+  ...source.appearance.chromaticsV113, maskOriginId: "alpha", dreadHex: "#774422", armorHex: "#715577",
 };
 const dreads = { primary: "#993333", secondary: "#224466", accent: "#ccaa44", light: null };
 source.appearance.piecesV146 = {
   dreads,
   chest: { primary: "#666111", secondary: "#224466", accent: null, light: null },
 };
-assert.equal(api.parseSaveImport(JSON.stringify(source)).failure, null);
+const admitted = api.parseSaveImport(JSON.stringify(source));
+assert.equal(admitted.failure, null);
+assert.equal(admitted.save.appearance.chromaticsV113.maskOriginId, "alpha");
 
 const report = { sourceCommit: process.env.ASSET_RACCORDS_SOURCE_COMMIT, input: "clavier natif Chromium", checks: [] };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, headless: true, args: ["--no-sandbox"] });
@@ -112,7 +114,7 @@ try {
   assert.equal(after.appearance.piecesV146.chest.primary, null);
   assert.equal(after.appearance.piecesV146.chest.secondary, "#224466");
   assert.equal(after.appearance.piecesV146.dreads.accent, "#ccaa44");
-  assert.deepEqual(after.loadout, (await api.parseSaveImport(JSON.stringify(source))).save.loadout);
+  assert.deepEqual(after.loadout, admitted.save.loadout);
 
   const summary = overview.getByRole("status");
   assert.match(await summary.innerText(), /Annelées.*Cendre froide.*Visage découvert.*City/);
