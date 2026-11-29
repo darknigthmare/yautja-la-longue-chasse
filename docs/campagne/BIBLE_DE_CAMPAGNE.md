@@ -3495,6 +3495,6 @@ Les conditions de Patagonie lisent les décisions à Norilsk et dans le Brooks R
 - **Warp.** W‑03, W‑04, W‑05 et Greyback reçoivent un affrontement dans un second voyage. La prise est scellée au retour. Les chasses complètes en six secteurs et les contrats rejouables gardent leur suivi.
 - **Montures.** Le Razorwing vole entre la corniche et le perchoir avec des courants ascendants. Le Burrow Wyrm traverse la veine de sol meuble et la cavité avant de revenir par la surface. Le registre V156 conserve les balises et le point de reprise.
 - **Héritage et rite.** Trois postes prolongent le legs au Mausolée. Le dossier du Temple restitue les prises qualifiantes par membre de la triade et le relevé présenté au témoin, dans la continuité du rite.
-- **Canopée.** Le saut avec Haut maintenu autorise une nouvelle prise. Le parcours chargé de Mycora‑V sert d’essai pour le transfert arbre, liane et retour jusqu’au sol avec reprise.
+- **Canopée.** Le saut avec Haut maintenu autorise une nouvelle prise. À Mycora‑V, Chromium a vérifié le transfert du tronc à la liane avec la même récolte de 0,4 kg. La suite du parcours chargé garde son suivi.
 
 [Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XVIII](../../production/YAUTJA_LOTS_P0_P3_LOT18_20261121.xlsx) · [Recette intégrée](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855)
