@@ -118,3 +118,32 @@ test('the eruption: ash forced on the island at once, and lava bombs that only h
   assert.equal(F.islesEventHazardDamageV1(active, zoneAt, {x: centre.x + hazard.radiusMeters + 1, z: centre.z}, 0, 6000, SEED), 0, 'hors de portée');
   assert.equal(F.islesEventHazardDamageV1([], zoneAt, centre, 0, 6000, SEED), 0, 'sans éruption');
 });
+
+test('review: when an event starts or ends, the calm people of its zones leave and come back with the new table; others stay', () => {
+  const world = F.createArchipelagoWorldV1(source, 900, living), CLEAR = {humanSight: 1, noiseCover: 0};
+  const summit = world.sites.find(item => item.id === '3.1'), noon = {hour: 12, day: 0};
+  const hunter = {x: summit.x + 100, y: 1400, z: summit.z + 100, cloaked: true, moving: false};
+  const run = (state, rules, seconds) => { for (let i = 0; i < seconds / 0.25; i++) state = F.stepIslesPeopleV1(state, rules, world, hunter, noon, CLEAR, 0.25).state; return state; };
+  const onSummit = state => state.people.filter(p => !p.dead && state.cells && Object.values(state.cells).flat().some(g => g.key === p.group && g.zone === '3.1'));
+  const zoneOf = (state, p) => Object.values(state.cells).flat().find(g => g.key === p.group)?.zone ?? null;
+  // Before the eruption, people at the summit (researchers, an ARGOS agent).
+  let state = run(F.createIslesPeopleV1(SEED), PEOPLE, 6);
+  const before = onSummit(state);
+  assert.ok(before.length > 0, 'du monde au sommet avant l’éruption : ' + JSON.stringify(state.people.map(p => [p.type, zoneOf(state, p)])));
+  // The calm ones leave; one who watches the hunter stays until he calms down.
+  const killedBefore = {...state.killed};
+  const rules = F.islesPeopleRulesWithEventsV1(PEOPLE, F.islesActiveEventsV1(EVENTS, SEED, 0, {'eruption-ember': 0}));
+  const repopulated = F.islesPeopleRepopulateZonesV1(state, ['3.1', '3.4']);
+  assert.deepEqual(repopulated.killed, killedBefore, 'le registre des morts est gardé');
+  assert.equal(repopulated.people.filter(p => before.some(b => b.id === p.id)).length, 0, 'les gens calmes du sommet s’en vont');
+  const watcher = F.islesPeopleRepopulateZonesV1({...state, people: state.people.map(p => p.id === before[0].id ? {...p, state: 'alert'} : p)}, ['3.1']);
+  assert.deepEqual(watcher.people.filter(p => before.some(b => b.id === p.id)).map(p => p.id), [before[0].id], 'celui qui surveille reste');
+  // The next steps people the summit with the table of the eruption: nobody comes back there.
+  const after = run(repopulated, rules, 6);
+  assert.equal(after.people.filter(p => !p.dead && zoneOf(after, p) === '3.1').length, 0, 'plus personne au sommet pendant l’éruption');
+  // Without the event, the same steps bring people back to the summit: the table, not the cache, decides.
+  assert.ok(onSummit(run(F.islesPeopleRepopulateZonesV1(state, ['3.1']), PEOPLE, 6)).length > 0, 'sans éruption, le sommet se repeuple');
+  // People of other zones are untouched by the reconciliation itself.
+  const others = state.people.filter(p => !before.some(b => b.id === p.id)).map(p => p.id).sort();
+  assert.deepEqual(repopulated.people.filter(p => !before.some(b => b.id === p.id)).map(p => p.id).sort(), others);
+});

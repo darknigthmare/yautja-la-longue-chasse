@@ -19,7 +19,7 @@ import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, i
 import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaRulesV1} from "./isles/islesFaunaV1";
 import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEventWeatherV1, islesPeopleRulesWithEventsV1, type IslesActiveEventV1,
   type IslesEventsRulesV1} from "./isles/islesEventsV1";
-import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
   type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
@@ -293,10 +293,12 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
           const was = new Set(living.events.map(event => event.rule.id)), now = new Set(events.map(event => event.rule.id));
           for (const event of events) if (!was.has(event.rule.id)) eventLog(event.rule.start);
           for (const event of living.events) if (!now.has(event.rule.id)) eventLog(event.rule.end);
+          // The zones of the events that start or end are peopled again with their new tables (their calm people leave).
+          const changed = [...events.filter(event => !was.has(event.rule.id)), ...living.events.filter(event => !now.has(event.rule.id))];
+          const zones = changed.flatMap(event => Object.keys(event.rule.zones ?? {}));
           living.events = events; living.eventsKey = eventsKey;
           living.eventPeopleRules = islesPeopleRulesWithEventsV1(peopleRules, events) as typeof peopleRules;
-          // The cells are peopled again with the tables of the events.
-          living.people = {...living.people, cells: {}, scanTimer: 0};
+          living.people = islesPeopleRepopulateZonesV1(living.people, zones);
         }
         living.weather = islesWeatherAtV1(weatherRules, climates.get(islandId) ?? "", worldHour(), seed,
           {altitude: actor.y, snowLine: livingJson.relief.islands[islandId as keyof typeof livingJson.relief.islands]?.snowLine, forceType: islesEventWeatherV1(living.events, islandId)});

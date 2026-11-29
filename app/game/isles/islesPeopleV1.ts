@@ -935,6 +935,17 @@ export function islesDriverReactionsV1(state: IslesPeopleStateV1): Record<string
   return out;
 }
 
+/** The population of some zones changed (an event starts or ends): their calm people leave and the cells are peopled again
+ * at the next scan with the new tables. People who fight, search, flee or watch the hunter stay until they calm down; the
+ * dead, the reinforcements and the crews of vehicles stay; the record of the killed is kept. Pure. */
+export function islesPeopleRepopulateZonesV1(state: IslesPeopleStateV1, zones: Iterable<string>): IslesPeopleStateV1 {
+  const touched = new Set(zones), groups = new Set<string>();
+  for (const list of Object.values(state.cells)) for (const group of list) if (group.zone !== null && touched.has(group.zone)) groups.add(group.key);
+  const calm = (p: IslesPersonV1) => p.state === "idle" || p.state === "walk";
+  return {...state, cells: {}, scanTimer: 0,
+    people: state.people.filter(p => p.dead || p.responder || p.aboard || !groups.has(p.group) || !calm(p))};
+}
+
 /** People for the renderer, the map and the thermal view. */
 export function islesPeopleViewV1(state: IslesPeopleStateV1): IslesPeopleViewV1[] {
   return state.people.map(p => ({id: p.id, type: p.type, label: p.label, model: p.model, armed: p.armed, x: p.x, y: p.y, z: p.z, yaw: p.yaw,
