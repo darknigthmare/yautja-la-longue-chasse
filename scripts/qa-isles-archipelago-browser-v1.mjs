@@ -615,23 +615,45 @@ try {
   await page.locator('[data-isles-boss]').waitFor({timeout: 10000});
   await page.waitForTimeout(1200);
   await shot('50-kost-salle-des-trophees');
+  // Put the hunter's entire footprint on the boss's floor tile for the close-range control check.
+  // The old 1.5 m offset could leave the hunter standing on a raised neighbouring tile.
+  await hook((isles, at) => {
+    isles.calm();
+    isles.place(at.x - 0.3, at.z, at.y);
+    const hunter = isles.actor();
+    hunter.facing = Math.atan2(at.x - hunter.x, at.z - hunter.z);
+    isles.advance(0.1);
+  }, kost);
+  await page.locator('[data-isles-play-v1=world] canvas[tabindex]').focus();
   const phases = new Set();
-  for (let blows = 0; blows < 80; blows++) {
-    const b = await hook(isles => isles.boss());
-    if (!b || b.status !== 'fighting') break;
-    phases.add(b.phase);
-    // Beside her, facing her; the hunter's health is restored between blows (the recipe checks the fight, not the balance).
-    await hook((isles, at) => { isles.calm(); const a = isles.actor(); const d = Math.hypot(at.x - a.x, at.z - a.z);
-      if (d > 2) isles.place(at.x - 1.5, at.z, at.y); isles.actor().facing = Math.atan2(at.x - isles.actor().x, at.z - isles.actor().z); }, b);
+  const damage = [];
+  for (let swing = 0; swing < 12; swing++) {
+    const before = await hook(isles => {
+      const boss = isles.boss(), hunter = isles.actor();
+      return boss && {status: boss.status, health: boss.health, phase: boss.phase,
+        reach: Math.hypot(boss.x - hunter.x, boss.z - hunter.z), height: Math.abs(boss.y - hunter.y)};
+    });
+    if (!before || before.status !== 'fighting') break;
+    assert.ok(before.reach <= 1 && before.height < 0.5, 'portée et hauteur au contact de Kost : ' + JSON.stringify(before));
+    phases.add(before.phase);
     await page.keyboard.press('KeyE');
-    await hook(isles => isles.advance(0.4));
+    const receipt = await page.waitForFunction(health => {
+      const isles = window.__islesV1;
+      if (isles.profile().missions['I-MP-07'] === 'done') return 0;
+      const boss = isles.boss();
+      return boss && boss.health < health ? boss.health : false;
+    }, before.health, {timeout: 10000});
+    const left = await receipt.jsonValue();
+    await receipt.dispose();
+    damage.push({before: before.health, after: left});
+    if (left === 0) break;
   }
-  const fight = await hook(isles => ({boss: isles.boss(), mission: isles.mission(), log: isles.living().log, done: isles.profile().missions['I-MP-07']}));
-  // Once the mission is done the fight is cleared: the proof is the log and the mission kept in the profile.
-  assert.ok(fight.log.some(line => /Rhea Kost tombe/.test(line)), 'Kost vaincue : ' + JSON.stringify(fight));
-  assert.ok(phases.size >= 2, 'plusieurs phases : ' + [...phases]);
-  assert.equal(fight.done, 'done', 'I-MP-07 accomplie : ' + JSON.stringify(fight.mission));
-  step('I-MP-07 : Rhea Kost dans la salle des trophées du manoir, ses phases, vaincue ; la mission est accomplie', {phases: [...phases], log: fight.log.slice(-2)});
+  const fight = await hook(isles => ({boss: isles.boss(), mission: isles.mission(), log: isles.living().log, done: isles.profile().missions['I-MP-07'],
+    trophy: isles.trophies().kills['boss:kost']}));
+  assert.deepEqual([...phases], [0, 1, 2], 'les trois phases de Kost');
+  assert.equal(fight.done, 'done', 'I-MP-07 accomplie : ' + JSON.stringify(fight));
+  assert.equal(fight.trophy?.kind, 'kost', 'le registre conserve la prise du boss');
+  step('I-MP-07 : Rhea Kost dans la salle des trophées du manoir, ses phases, vaincue ; la mission est accomplie', {phases: [...phases], damage, log: fight.log.slice(-2)});
 
   report.metrics.end = await hook(isles => ({...isles.stats(), cached: isles.archipelago().cached}));
   assert.ok(report.metrics.end.cached <= 900, 'cache borné : ' + report.metrics.end.cached);
