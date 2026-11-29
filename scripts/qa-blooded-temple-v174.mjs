@@ -130,6 +130,8 @@ try {
     await court.locator('[data-blooded-action="right"]').click();
     await court.locator('[data-blooded-action="greet-witness"]').click();
     await player.locator('[data-blooded-witness="true"]').waitFor();
+    await player.locator('[data-blooded-hunt-record="active"]').waitFor();
+    await court.locator('[data-blooded-action="present-hunt-record"]').click();
     await player.locator('[data-blooded-hunt-record="witnessed"]').waitFor();
     const played = await player.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
     assert.equal(temple.inspectBloodedTempleV174(played.bloodedTempleV174, played.createdAt).view.ceremony, choice);
