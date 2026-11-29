@@ -26,12 +26,12 @@ function roof(campaign) {
   go(campaign, "roof");
 }
 
-test("Only armed Norilsk fire reducing health to zero enters ARGOS captivity", () => {
+test("Armed Norilsk patrol fire captures at zero health, independently of surveillance", () => {
   const campaign = earthArgosCampaign();
   const denied = order => assert.equal(earth.commitEarthOkavangoV171(campaign.state, order, campaign.access).accepted, false);
   denied(wait);
   campaign.apply(prepare("T-CT-19A"));
-  assert.equal(campaign.state.version, 8);
+  assert.equal(campaign.state.version, 9);
   campaign.apply(field({ kind: "withdraw" }));
   assert.equal(operation(campaign), null);
   assert.equal(campaign.replay().view.field.last.view.stage, "withdrawn");

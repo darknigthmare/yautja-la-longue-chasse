@@ -2511,13 +2511,13 @@ function persistCampaign(
   let snapshot = requested;
   if (!replaceExisting) {
     const earth = requested.earthV171;
-    const lastEarthOrder = earth?.version === 8 ? earth.orders.at(-1) : undefined;
+    const lastEarthOrder = earth?.orders.at(-1);
     if (previous && earth && lastEarthOrder?.kind === "field-argos" &&
         (lastEarthOrder.action.kind === "tick" || lastEarthOrder.action.kind === "exit") &&
         earth.orders.length !== previous.earthV171?.orders.length) {
+      const previousEarth = previous.earthV171;
       const honorLoss = inspectEarthOkavangoV171(earth, requested.createdAt).view.field.argos.honorLoss -
-        (previous.earthV171?.version === 8
-          ? inspectEarthOkavangoV171(previous.earthV171, previous.createdAt).view.field.argos.honorLoss : 0);
+        (previousEarth ? inspectEarthOkavangoV171(previousEarth, previous.createdAt).view.field.argos.honorLoss : 0);
       if (honorLoss > 0) snapshot = {
         ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, snapshot.profile.honor - honorLoss) },
       };

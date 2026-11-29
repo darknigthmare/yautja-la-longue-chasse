@@ -27,7 +27,7 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
       <label>Chasseur · {state.playerHealth} / {EARTH_HUNT_HEALTH}
         <meter min={0} max={EARTH_HUNT_HEALTH} value={state.playerHealth} />
       </label>
-      <label>Cible · {state.targetHealth} / {hunt.vitality}
+      <label>{hunt.duel ? "Garde" : "Cible"} · {state.targetHealth} / {hunt.vitality}
         <meter min={0} max={hunt.vitality} value={state.targetHealth} />
       </label>
     </div>

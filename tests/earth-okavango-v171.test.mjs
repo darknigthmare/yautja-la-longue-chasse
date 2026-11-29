@@ -73,7 +73,7 @@ test("A durable write cannot queue orders twice or adopt a survey from another h
   assert.equal(saves.parseSaveImport(JSON.stringify({ ...save, earthV171: foreign })).failure, "invalid-save");
   const forged = { ...ground, orders: [...ground.orders, { kind: "scan" }] };
   assert.equal(inspect(forged, OWNER).status, "invalid");
-  assert.equal(saves.parseSaveImport(JSON.stringify({ ...save, earthV171: { ...ground, version: 9 } })).failure, "future-version");
+  assert.equal(saves.parseSaveImport(JSON.stringify({ ...save, earthV171: { ...ground, version: 10 } })).failure, "future-version");
 });
 
 function pilot(zone) {
