@@ -1,5 +1,5 @@
 import type { EarthFieldContract, EarthFieldLane, EarthFieldPoint } from "./earthFieldContracts";
-import { THAR_KESH_SIGHTING } from "./earthFieldTharKesh";
+import { THAR_KESH_SIGHTING } from "./earthFieldTharKesh.ts";
 
 const at = (x: number, lane: EarthFieldLane): EarthFieldPoint => ({ x, lane });
 const patagonia = "Patagonie";
