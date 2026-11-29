@@ -410,21 +410,30 @@ try {
     await selectNext(pigments.locator("#chromatic-material-skin"));
     await pigments.locator("#chromatic-mask-color-v131").fill("#5678a4");
     await pigments.locator("#chromatic-color-armor").fill("#875d42");
+    await pigments.locator("#chromatic-material-armor").selectOption("phg-samurai-red-lacquer");
     await selectNext(pigments.locator("#decal-v133-biomask"));
     await pigments.getByRole("button", { name: "Valider les couleurs et matières", exact: true }).click();
 
     const pieces = exercise.locator("#dev-hunter-pieces");
+    await pieces.getByRole("button", { name: "Plastron", exact: true }).click();
+    await pieces.locator('[data-armor-plate="chest"]').selectOption("chest-city");
+    await pieces.getByRole("button", { name: "Épaulette", exact: true }).click();
+    await pieces.locator('[data-armor-plate="shoulder"]').selectOption("shoulder-feral");
+    await preview.locator('[data-rig-slot="armor-chest-city"]').waitFor({ state: "attached" });
+    await preview.locator('[data-rig-slot="armor-shoulder-feral"]').first().waitFor({ state: "attached" });
     await pieces.getByRole("button", { name: "Dreads", exact: true }).click();
     const ringColor = pieces.locator("label").filter({ hasText: "Anneaux et attaches" }).locator('input[type="color"]');
     await ringColor.fill("#e9bc52");
     await preview.locator('[data-rig-slot="dread-0"] [data-piece-zones-v148="dreads"]').waitFor({ state: "attached" });
-    await pieces.getByRole("button", { name: "Confirmer les couleurs", exact: true }).click();
+    await pieces.getByRole("button", { name: "Confirmer les plaques et les couleurs", exact: true }).click();
     assert.equal(await ringColor.inputValue(), "#e9bc52");
+    await preview.screenshot({ path: resolve(output, "apparence-atelier.png") });
 
     await page.locator("[data-dev-appearance-hunt]").click();
     const session = page.locator('[data-dev-session="dev-hunter-appearance"][data-dev-stage="hunt"]');
     await session.locator("canvas.hunt-canvas").waitFor({ timeout: 80000 });
     await session.getByRole("button", { name: "Commencer la chasse", exact: true }).click();
+    await session.locator("canvas.hunt-canvas").screenshot({ path: resolve(output, "apparence-chasse.png") });
     await page.locator("[data-dev-reset]").click();
     await exercise.getByLabel("Coiffure", { exact: true }).waitFor();
     assert.notEqual(await exercise.getByLabel("Coiffure", { exact: true }).inputValue(), "ringed");
