@@ -67,6 +67,8 @@ try {
   await page.goto("http://127.0.0.1:4217");
   await openTemple();
   await act("present");
+  const dossier = scene.locator("[data-blooded-hunt-record]");
+  assert.equal(await dossier.locator('[data-blooded-hunt-confirmed="false"]').count(), 3);
   for (const [index, room] of temple.BLOODED_ROOMS.entries()) {
     assert.equal(await scene.getAttribute("data-blooded-room"), String(index));
     report.rooms.push(room.name);
@@ -75,7 +77,10 @@ try {
     if (index === 0) { await act("interact"); await act("lane"); }
     await act("right");
     if ("hunter" in room) {
-      await act("guard"); await act("strike"); await act("guard"); await act("strike");
+      await act("guard"); await act("strike");
+      assert.equal(await dossier.locator('[data-blooded-hunt-role="' + room.hunter + '"]').getAttribute("data-blooded-hunt-confirmed"), "false");
+      await act("guard"); await act("strike");
+      await dossier.locator('[data-blooded-hunt-role="' + room.hunter + '"][data-blooded-hunt-confirmed="true"]').waitFor();
     } else if (index === 4) {
       await act("interact");
       await scene.screenshot({ path: resolve(output, "purge.png"), animations: "disabled" });
@@ -85,9 +90,14 @@ try {
       await page.reload();
       await openTemple();
       assert.equal(await scene.getAttribute("data-blooded-room"), "3");
+      assert.equal(await dossier.locator('[data-blooded-hunt-confirmed="true"]').count(), 2);
     }
   }
   assert.equal(await scene.getAttribute("data-blooded-temple-v174"), "mark");
+  report.individualHuntProofs = await dossier.locator('[data-blooded-hunt-confirmed="true"]').allTextContents();
+  assert.equal(report.individualHuntProofs.length, 3);
+  const roster = seed.quatzaRij.expeditions.triad.attempts.at(-1).roster;
+  for (const hunter of roster === "yena-tov" ? ["Yena", "Tov"] : ["Saar", "Vek"]) await dossier.getByText(hunter, { exact: true }).waitFor();
   for (let side = 0; side < 2; side++) {
     for (const point of [0, 1, 4, 7]) await act("mark-" + point);
     await act("seal-mark");
@@ -120,6 +130,7 @@ try {
     await court.locator('[data-blooded-action="right"]').click();
     await court.locator('[data-blooded-action="greet-witness"]').click();
     await player.locator('[data-blooded-witness="true"]').waitFor();
+    await player.locator('[data-blooded-hunt-record="witnessed"]').waitFor();
     const played = await player.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
     assert.equal(temple.inspectBloodedTempleV174(played.bloodedTempleV174, played.createdAt).view.ceremony, choice);
     assert.deepEqual(played.prologue.chronicle.rites, complete.prologue.chronicle.rites);
@@ -129,6 +140,7 @@ try {
   }
   await page.getByRole("button", { name: "Revenir au dossier", exact: true }).click();
   await page.locator("[data-open-blooded-temple-v174]").waitFor();
+  await page.locator('[data-blooded-hunt-record="witnessed"]').waitFor();
   const close = page.getByRole("button", { name: "Retour", exact: true });
   await close.click();
   await page.locator("[data-homeworld-viewport]").waitFor();
