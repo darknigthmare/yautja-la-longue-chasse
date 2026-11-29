@@ -68,8 +68,11 @@ function cell(value, ref, style = 0) {
 function relationship(id, type, target, external = false) {
   return '<Relationship Id="' + id + '" Type="' + REL + '/' + type + '" Target="' + escapeXml(target) + '"' + (external ? ' TargetMode="External"' : '') + '/>';
 }
+function worksheetBounds(sheet) {
+  return {last: column(sheet.columns.length - 1), lastRow: sheet.rows.length + 4};
+}
 function worksheet(source, sheet, options) {
-  const last = column(sheet.columns.length - 1), lastRow = sheet.rows.length + 4;
+  const {last, lastRow} = worksheetBounds(sheet);
   const { subtitle, displayRow, styleValue, rowLinks, maxRowHeight, fitToPage } = options;
   const rows = [
     '<row r="1" ht="30" customHeight="1">' + cell(sheet.title, 'A1', 1) + '</row>',
@@ -109,6 +112,49 @@ export function renderWorkbook(source, options) {
   entries.push(['_rels/.rels', XML + '<Relationships xmlns="' + PKG + '">' + relationship('rId1', 'officeDocument', 'xl/workbook.xml') + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' + relationship('rId3', 'extended-properties', 'docProps/app.xml') + '</Relationships>']);
   entries.push(['docProps/core.xml', XML + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>' + escapeXml(source.title) + '</dc:title><dc:creator>Yautja · suivi de conception</dc:creator><dc:description>' + escapeXml(source.scope) + '</dc:description><dcterms:created xsi:type="dcterms:W3CDTF">' + source.asOf + 'T00:00:00Z</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + source.asOf + 'T00:00:00Z</dcterms:modified></cp:coreProperties>']);
   entries.push(['docProps/app.xml', XML + '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>' + escapeXml(options.applicationName) + '</Application><AppVersion>1.0</AppVersion><TitlesOfParts><vt:vector size="' + source.sheets.length + '" baseType="lpstr">' + source.sheets.map(s => '<vt:lpstr>' + escapeXml(s.name) + '</vt:lpstr>').join('') + '</vt:vector></TitlesOfParts></Properties>']);
+  const definedNames = source.sheets.map((sheet, i) => {
+    const sheetReference = '&apos;' + escapeXml(sheet.name.replace(/'/g, "''")) + '&apos;';
+    const local = ' localSheetId="' + i + '"';
+    const titles = '<definedName name="_xlnm.Print_Titles"' + local + '>' + sheetReference + '!$1:$4</definedName>';
+    if (options.excelFilterDatabase !== true) return titles;
+    const {last, lastRow} = worksheetBounds(sheet);
+    return titles + '<definedName name="_xlnm._FilterDatabase"' + local + ' hidden="1">' +
+      sheetReference + '!$A$4: '<workbook xmlns="' + MAIN + '" xmlns:r="' + REL + '"><bookViews><workbookView activeTab="0"/></bookViews><sheets>' + source.sheets.map((s, i) => '<sheet name="' + escapeXml(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets><definedNames>' + definedNames + '</definedNames><calcPr calcId="0" fullCalcOnLoad="1"/></workbook>']);
+  entries.push(['xl/_rels/workbook.xml.rels', XML + '<Relationships xmlns="' + PKG + '">' + source.sheets.map((_, i) => relationship('rId' + (i + 1), 'worksheet', 'worksheets/sheet' + (i + 1) + '.xml')).join('') + relationship('rId' + (source.sheets.length + 1), 'styles', 'styles.xml') + '</Relationships>']);
+  entries.push(['xl/styles.xml', STYLES]);
+  source.sheets.forEach((sheet, i) => {
+    const data = worksheet(source, sheet, options);
+    entries.push(['xl/worksheets/sheet' + (i + 1) + '.xml', data.xml]);
+    if (data.rels) entries.push(['xl/worksheets/_rels/sheet' + (i + 1) + '.xml.rels', data.rels]);
+  });
+  // Omit redundant xml:space declarations while keeping significant whitespace.
+  const output = options.compactInlineText ? entries.map(([name, xml]) => [
+    name, name.startsWith('xl/worksheets/sheet') ? xml.replace(
+      /<t xml:space="preserve">([^<]*)<\/t>/g,
+      (element, text) => text.trim() === text ? '<t>' + text + '</t>' : element,
+    ) : xml,
+  ]) : entries;
+  return zip(output);
+}
+ + last + ' '<workbook xmlns="' + MAIN + '" xmlns:r="' + REL + '"><bookViews><workbookView activeTab="0"/></bookViews><sheets>' + source.sheets.map((s, i) => '<sheet name="' + escapeXml(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets><definedNames>' + source.sheets.map((s, i) => '<definedName name="_xlnm.Print_Titles" localSheetId="' + i + '">&apos;' + escapeXml(s.name.replace(/'/g, "''")) + '&apos;!$1:$4</definedName>').join('') + '</definedNames><calcPr calcId="0" fullCalcOnLoad="1"/></workbook>']);
+  entries.push(['xl/_rels/workbook.xml.rels', XML + '<Relationships xmlns="' + PKG + '">' + source.sheets.map((_, i) => relationship('rId' + (i + 1), 'worksheet', 'worksheets/sheet' + (i + 1) + '.xml')).join('') + relationship('rId' + (source.sheets.length + 1), 'styles', 'styles.xml') + '</Relationships>']);
+  entries.push(['xl/styles.xml', STYLES]);
+  source.sheets.forEach((sheet, i) => {
+    const data = worksheet(source, sheet, options);
+    entries.push(['xl/worksheets/sheet' + (i + 1) + '.xml', data.xml]);
+    if (data.rels) entries.push(['xl/worksheets/_rels/sheet' + (i + 1) + '.xml.rels', data.rels]);
+  });
+  // Omit redundant xml:space declarations while keeping significant whitespace.
+  const output = options.compactInlineText ? entries.map(([name, xml]) => [
+    name, name.startsWith('xl/worksheets/sheet') ? xml.replace(
+      /<t xml:space="preserve">([^<]*)<\/t>/g,
+      (element, text) => text.trim() === text ? '<t>' + text + '</t>' : element,
+    ) : xml,
+  ]) : entries;
+  return zip(output);
+}
+ + lastRow + '</definedName>';
+  }).join('');
   entries.push(['xl/workbook.xml', XML + '<workbook xmlns="' + MAIN + '" xmlns:r="' + REL + '"><bookViews><workbookView activeTab="0"/></bookViews><sheets>' + source.sheets.map((s, i) => '<sheet name="' + escapeXml(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets><definedNames>' + source.sheets.map((s, i) => '<definedName name="_xlnm.Print_Titles" localSheetId="' + i + '">&apos;' + escapeXml(s.name.replace(/'/g, "''")) + '&apos;!$1:$4</definedName>').join('') + '</definedNames><calcPr calcId="0" fullCalcOnLoad="1"/></workbook>']);
   entries.push(['xl/_rels/workbook.xml.rels', XML + '<Relationships xmlns="' + PKG + '">' + source.sheets.map((_, i) => relationship('rId' + (i + 1), 'worksheet', 'worksheets/sheet' + (i + 1) + '.xml')).join('') + relationship('rId' + (source.sheets.length + 1), 'styles', 'styles.xml') + '</Relationships>']);
   entries.push(['xl/styles.xml', STYLES]);
