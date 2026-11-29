@@ -73,7 +73,7 @@ test("A durable write cannot queue orders twice or adopt a survey from another h
   assert.equal(saves.parseSaveImport(JSON.stringify({ ...save, earthV171: foreign })).failure, "invalid-save");
   const forged = { ...ground, orders: [...ground.orders, { kind: "scan" }] };
   assert.equal(inspect(forged, OWNER).status, "invalid");
-  assert.equal(saves.parseSaveImport(JSON.stringify({ ...save, earthV171: { ...ground, version: 6 } })).failure, "future-version");
+  assert.equal(saves.parseSaveImport(JSON.stringify({ ...save, earthV171: { ...ground, version: 7 } })).failure, "future-version");
 });
 
 function pilot(zone) {
@@ -438,4 +438,85 @@ test("Sundarbans journal rules reject a parallel sortie, forged archive and fore
   assert.equal(saves.parseSaveImport(JSON.stringify({ ...save, earthV171: wrongHull })).failure, "invalid-save");
   const underway = act(null, { kind: "choose-zone", zone: "bank" }, access(save, SHIP)).state;
   assert.equal(act(underway, { kind: "sundarbans-prepare" }, access(save, SHIP)).accepted, false);
+});
+
+const pantanal = qa.load("app/game/systems/earthPantanal.ts");
+
+function pantanalRun() {
+  let state = null;
+  const step = order => {
+    const result = act(state, order, access(save, SHIP));
+    assert(result.accepted, JSON.stringify(order) + " " + result.reason);
+    assert(earth.earthOkavangoSuccessorV171(state, result.state));
+    state = result.state;
+    return result.view.pantanal;
+  };
+  return {
+    step,
+    go: (direction, count = 1) => {
+      for (let i = 0; i < count; i += 1) step({ kind: "pantanal-move", direction });
+    },
+    refuse: order => assert.equal(act(state, order, access(save, SHIP)).accepted, false),
+    view: () => inspect(state, OWNER).view.pantanal,
+    save: () => saves.parseSaveImport(saves.exportSave({ ...save, earthV171: state })).save,
+  };
+}
+
+test("Pantanal smoke blocks thermal readings, irrigation stops the front, and the dossier survives reload", () => {
+  const run = pantanalRun();
+  run.step({ kind: "pantanal-prepare" });
+  run.refuse({ kind: "sundarbans-prepare" });
+  run.refuse({ kind: "pantanal-land" });
+  run.step({ kind: "pantanal-deposit", site: "forest" });
+  run.step({ kind: "pantanal-land" });
+  run.go("east", 3);
+  run.go("west");
+  run.go("east");
+  assert.equal(pantanal.pantanalFireFront(run.view()), 4);
+  run.step({ kind: "pantanal-visor", mode: "thermal" });
+  assert(pantanal.pantanalThermalBlocked(run.view()));
+  run.refuse({ kind: "pantanal-read" });
+  assert.deepEqual(inspect(run.save().earthV171, OWNER).view.pantanal, run.view());
+  run.step({ kind: "pantanal-visor", mode: "movement" });
+  assert(run.step({ kind: "pantanal-read" }).sawFarm);
+  assert(run.step({ kind: "pantanal-valve" }).irrigated);
+  assert.equal(pantanal.pantanalFireFront(run.view()), null);
+  run.go("east", 3);
+  run.go("south");
+  assert(run.step({ kind: "pantanal-read" }).sawTruck);
+  run.refuse({ kind: "pantanal-extract" });
+  run.go("west", 6);
+  run.go("north");
+  assert.equal(run.step({ kind: "pantanal-extract" }).stage, "returned");
+  assert.equal(run.step({ kind: "pantanal-archive" }).stage, "archived");
+  const archived = run.save();
+  assert.equal(archived.earthV171.version, 6);
+  assert.deepEqual(archived.missionProgress, save.missionProgress);
+  assert.deepEqual(archived.trophies, save.trophies);
+  const next = act(archived.earthV171, { kind: "sundarbans-prepare" }, access(save, SHIP));
+  assert(next.accepted);
+  assert.equal(next.state.version, 6);
+  assert.equal(inspect(next.state, OWNER).view.pantanal.stage, "archived");
+});
+
+test("A cut forest deposit moves the extraction marker to the river without relocating the player", () => {
+  const run = pantanalRun();
+  run.step({ kind: "pantanal-prepare" });
+  run.step({ kind: "pantanal-deposit", site: "forest" });
+  run.step({ kind: "pantanal-land" });
+  run.go("south");
+  run.go("east", 3);
+  run.step({ kind: "pantanal-read" });
+  run.go("east", 3);
+  run.step({ kind: "pantanal-read" });
+  run.go("west", 6);
+  run.go("east", 5);
+  assert.equal(pantanal.pantanalFireFront(run.view()), 0);
+  assert.deepEqual(run.view().point, { x: 5, lane: 1 });
+  assert.equal(pantanal.pantanalExtraction(run.view()).name, "Bras de rivière");
+  run.refuse({ kind: "pantanal-move", direction: "north" });
+  run.refuse({ kind: "pantanal-extract" });
+  run.go("east", 3);
+  assert.equal(run.step({ kind: "pantanal-extract" }).stage, "returned");
+  assert.equal(run.step({ kind: "pantanal-archive" }).irrigated, false);
 });

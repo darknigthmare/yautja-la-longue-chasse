@@ -71,8 +71,8 @@
 .trophy { position: absolute; width: 120px; height: 150px; z-index: 5; display: grid; align-content: start; justify-items: center; text-align: center; pointer-events: none; }
 .trophy img { width: 104px; height: 120px; object-fit: contain; filter: drop-shadow(0 7px 6px #000); }
 .trophy span { width: 155px; color: #c9c0a3; font-size: 11px; }
-.trophy[data-ship-trophy-mount] { isolation: isolate; }
-.trophy[data-ship-trophy-mount] img {
+.trophy[data-ship-trophy-patina] { isolation: isolate; }
+.trophy[data-ship-trophy-light] img {
   position: relative;
   filter: drop-shadow(0 7px 6px #000) drop-shadow(0 0 8px var(--trophy-light));
 }

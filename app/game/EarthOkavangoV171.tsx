@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { drawEarthReferenceV147, EARTH_REFERENCE_SOURCE_V147, validEarthLandGeoJsonV147 } from "./earthGeoReferenceV147";
 import {
-  canPrepareSundarbans, earthOkavangoCanExtractV171, earthOkavangoMoveV171, earthOkavangoTraceAtV171, earthOkavangoTraceLocationsV171,
+  canPreparePantanal, canPrepareSundarbans, earthOkavangoCanExtractV171, earthOkavangoMoveV171, earthOkavangoTraceAtV171, earthOkavangoTraceLocationsV171,
   earthOkavangoWalkableV171, earthOkavangoWaterV171, OKAVANGO_ORBIT_SITES_V171, OKAVANGO_SECTORS_V171, OKAVANGO_ZONES_V171,
   type EarthOkavangoOrderV171, type EarthOkavangoViewV171, type EarthOrbitManeuverV171, type EarthOrbitViewV171,
 } from "./systems/earthOkavangoV171";
@@ -17,6 +17,11 @@ import {
   sundarbansCanExtract, sundarbansCanListen, sundarbansCanRecon, sundarbansCanWait, sundarbansCanWithdraw,
   sundarbansFisherman, sundarbansMove, sundarbansTide, type SundarbansOrder, type SundarbansView,
 } from "./systems/earthSundarbans";
+import {
+  PANTANAL_DEPOSITS, PANTANAL_FARM, PANTANAL_MODES, PANTANAL_TRACK, PANTANAL_WIDTH,
+  pantanalCanExtract, pantanalCanUseValve, pantanalCanWithdraw, pantanalExtraction, pantanalFireAt,
+  pantanalFireFront, pantanalMove, pantanalReading, pantanalThermalBlocked, type PantanalOrder, type PantanalView,
+} from "./systems/earthPantanal";
 import { homeworldHeroPlate } from "./systems/homeworldCity";
 import HomeworldModularHunter from "./HomeworldModularHunter";
 import { shipTopAssetPath } from "./shipCatalogue";
@@ -361,6 +366,105 @@ function SundarbansSurveyPanel({ survey, appearance, loadout, blocked, onOrder }
   </section>;
 }
 
+function PantanalSurveyPanel({ survey, appearance, loadout, blocked, onOrder }: {
+  survey: PantanalView; appearance: SaveGame["appearance"]; loadout: SaveGame["loadout"]; blocked: boolean;
+  onOrder(order: PantanalOrder): boolean;
+}) {
+  const terrain = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (survey.stage === "field" && !blocked) terrain.current?.focus({ preventScroll: true });
+  }, [survey.stage, blocked]);
+
+  const front = pantanalFireFront(survey);
+  const deposit = pantanalExtraction(survey);
+  const readable = pantanalReading(survey);
+  const extractable = pantanalCanExtract(survey);
+  const valvable = pantanalCanUseValve(survey);
+  const thermalBlocked = pantanalThermalBlocked(survey);
+  const point = ({ x, lane }: { x: number; lane: number }) => coordinate(x, lane, PANTANAL_WIDTH);
+  const onTerrainKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (blocked || event.repeat || event.target !== event.currentTarget) return;
+    const direction = directionKeys[event.key as keyof typeof directionKeys];
+    const interact = event.key.toLowerCase() === "e" || event.key === "Enter";
+    const order: PantanalOrder | null = direction ? { kind: "pantanal-move", direction }
+      : interact && readable ? { kind: "pantanal-read" }
+        : interact && extractable ? { kind: "pantanal-extract" }
+          : interact && valvable ? { kind: "pantanal-valve" } : null;
+    if (!order) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!direction || pantanalMove(survey, direction)) onOrder(order);
+  };
+
+  if (survey.stage === "archived") return <section className={styles.log} aria-label="Archive du Pantanal">
+    <h2>Les incendiaires · Relevé archivé</h2>
+    <p>Bidons de la ferme et voie du pick-up consignés. {survey.irrigated ? "La vanne a arrêté le foyer." : "Le foyer est resté actif."}</p>
+  </section>;
+  return <section className={styles.pantanal} data-pantanal-stage={survey.stage}
+    data-pantanal-position={survey.stage === "field" ? `${survey.point.x}:${survey.point.lane}` : undefined}>
+    {survey.stage === "briefing" && <section className={styles.log} aria-label="Briefing du Pantanal">
+      <h2>Les incendiaires · Repérage</h2>
+      <p>Repère la ferme de Rourke et la piste de son pick-up. La fumée sature le thermique. Ouvre la vanne de la ferme avant que le feu atteigne la forêt ou contourne le front par le bras d’eau.</p>
+      <div className={styles.actions}>
+        {(Object.keys(PANTANAL_DEPOSITS) as (keyof typeof PANTANAL_DEPOSITS)[]).map(site =>
+          <button key={site} type="button" className="ghost-button" disabled={blocked} aria-pressed={survey.site === site}
+            onClick={() => onOrder({ kind: "pantanal-deposit", site })}>
+            {PANTANAL_DEPOSITS[site].name} · {PANTANAL_DEPOSITS[site].detail}
+          </button>)}
+        <button type="button" className="alien-button" disabled={blocked || !survey.site}
+          onClick={() => onOrder({ kind: "pantanal-land" })}>Descendre dans le Pantanal</button>
+      </div>
+    </section>}
+    {survey.stage === "field" && <>
+      <div ref={terrain} className={styles.terrain} onKeyDown={onTerrainKey}
+        tabIndex={blocked ? -1 : 0} role="group" aria-label="Prairie du Pantanal, avancer au clavier"
+        data-pantanal-fire={front ?? "extinguished"} data-pantanal-visor={survey.mode} data-pantanal-saturated={thermalBlocked}>
+        <div className={styles.sky} aria-hidden="true" />
+        <div className={styles.piste} aria-hidden="true" />
+        <div className={styles.berge} aria-hidden="true" />
+        {deposit && <span className={styles.extraction} style={point(deposit)} aria-hidden="true">⌂</span>}
+        <span className={styles.marker} style={point(PANTANAL_FARM)} data-read={survey.sawFarm} aria-hidden="true">▥</span>
+        <span className={styles.marker} style={point(PANTANAL_TRACK)} data-read={survey.sawTruck} aria-hidden="true">◇</span>
+        {Array.from({ length: PANTANAL_WIDTH }, (_, x) => x).filter(x => pantanalFireAt(survey, { x, lane: 0 })).map(x =>
+          <i key={x} className={styles.fire} style={point({ x, lane: 0 })} aria-hidden="true" />)}
+        <EarthHunter point={point(survey.point)} appearance={appearance} loadout={loadout} />
+      </div>
+      <div className={styles.groundInfo}>
+        <p><strong>{survey.point.lane === 0 ? "Prairie" : "Bras d’eau"}</strong> · {survey.irrigated ? "Foyer maîtrisé" : "Front de feu actif"}</p>
+        {thermalBlocked && <p className={styles.waterNotice} role="status">Thermique saturée. Passe en vue normale ou Mouvement.</p>}
+        {survey.site === "forest" && front === 0 && <p role="status">Le feu bloque la forêt. La balise de secours t’attend au bras de rivière.</p>}
+        <p>{survey.sawTruck ? `Rejoins la balise · ${deposit?.name}.`
+          : survey.sawFarm ? "Repère la piste du pick-up au bord du bras d’eau."
+            : "Relève les bidons à la ferme. La vanne se trouve près de la prairie."}</p>
+        <p>Flèches pour avancer. E pour relever, ouvrir la vanne ou extraire.</p>
+      </div>
+      <div className={styles.actions}>
+        {directionNames.map(direction => <button type="button" className="ghost-button" key={direction}
+          disabled={blocked || !pantanalMove(survey, direction)} onClick={() => onOrder({ kind: "pantanal-move", direction })}>
+          {direction === "north" ? "Monter dans la prairie" : direction === "south" ? "Descendre au bras d’eau" : moveLabels[direction]}
+        </button>)}
+        {(Object.keys(PANTANAL_MODES) as (keyof typeof PANTANAL_MODES)[]).map(mode =>
+          <button type="button" className="ghost-button" key={mode} disabled={blocked} aria-pressed={survey.mode === mode}
+            onClick={() => onOrder({ kind: "pantanal-visor", mode })}>{PANTANAL_MODES[mode]}</button>)}
+        <button type="button" className="alien-button" disabled={blocked || !readable}
+          onClick={() => onOrder({ kind: "pantanal-read" })}>Consigner le repère</button>
+        <button type="button" className="alien-button" disabled={blocked || !valvable}
+          onClick={() => onOrder({ kind: "pantanal-valve" })}>Ouvrir la vanne d’irrigation</button>
+        <button type="button" className="alien-button" disabled={blocked || !extractable}
+          onClick={() => onOrder({ kind: "pantanal-extract" })}>Revenir à bord depuis la balise</button>
+        {pantanalCanWithdraw(survey) && <button type="button" className="ghost-button" disabled={blocked}
+          onClick={() => onOrder({ kind: "pantanal-withdraw" })}>Repli vers le briefing</button>}
+      </div>
+    </>}
+    {survey.stage === "returned" && <section className={styles.log} aria-label="Transmission du Pantanal">
+      <h2>Retour à bord · Relevé prêt</h2>
+      <p>{survey.irrigated ? "La forêt-galerie est préservée." : "Le feu est signalé au registre."} La piste du pick-up est confirmée.</p>
+      <button type="button" className="alien-button" disabled={blocked}
+        onClick={() => onOrder({ kind: "pantanal-archive" })}>Archiver le relevé du Pantanal</button>
+    </section>}
+  </section>;
+}
+
 export default function EarthOkavangoV171({ view, appearance, loadout, blocked, notice, onOrder, onClose, onSettings }: {
   view: EarthOkavangoViewV171; appearance: SaveGame["appearance"]; loadout: SaveGame["loadout"]; blocked: boolean; notice: string;
   onOrder(order: EarthOkavangoOrderV171): boolean; onClose(): void; onSettings(): void;
@@ -373,6 +477,8 @@ export default function EarthOkavangoV171({ view, appearance, loadout, blocked, 
   const walking = view.phase === "ground";
   const returned = view.phase === "returned";
   const surveyingSundarbans = !!view.sundarbans && view.sundarbans.stage !== "archived";
+  const surveyingPantanal = !!view.pantanal && view.pantanal.stage !== "archived";
+  const surveyingEarthSite = surveyingSundarbans || surveyingPantanal;
   const sector = OKAVANGO_SECTORS_V171.find(row => view.x <= row.end);
   const site = view.zone ? OKAVANGO_ZONES_V171[view.zone] : null;
   const water = earthOkavangoWaterV171(view);
@@ -399,13 +505,13 @@ export default function EarthOkavangoV171({ view, appearance, loadout, blocked, 
     data-okavango-traces={view.traces.length} data-okavango-water={ground ? water : undefined}>
     <header>
       <div><p className="eyebrow">Sol · Terre</p><h1 id="earth-okavango-title">
-        {surveyingSundarbans ? "Sundarbans" : view.lionSurvey ? "Plaine des lions" : ground ? "Delta de l’Okavango" : returned ? "Relevé de l’Okavango" : view.orbit ? "Survol de Sol" : "Registre terrestre"}
+        {surveyingPantanal ? "Pantanal" : surveyingSundarbans ? "Sundarbans" : view.lionSurvey ? "Plaine des lions" : ground ? "Delta de l’Okavango" : returned ? "Relevé de l’Okavango" : view.orbit ? "Survol de Sol" : "Registre terrestre"}
       </h1></div>
       <div className={styles.actions}>
         <button type="button" className="ghost-button" onClick={onSettings}>Réglages et sauvegardes</button>
         {!walking && <button type="button" className="ghost-button" disabled={blocked}
           data-okavango-return={returned ? "deck" : "map"} onClick={onClose}>
-          {surveyingSundarbans ? "Suspendre le repérage" : returned ? "Retrouver le pont" : view.lionSurvey ? "Suspendre la reconnaissance" : view.orbit ? "Suspendre le survol" : "Revenir à la carte"}
+          {surveyingEarthSite ? "Suspendre le repérage" : returned ? "Retrouver le pont" : view.lionSurvey ? "Suspendre la reconnaissance" : view.orbit ? "Suspendre le survol" : "Revenir à la carte"}
         </button>}
       </div>
     </header>
@@ -417,7 +523,15 @@ export default function EarthOkavangoV171({ view, appearance, loadout, blocked, 
       <button type="button" className="alien-button" disabled={blocked}
         onClick={() => onOrder({ kind: "sundarbans-prepare" })}>Préparer le repérage des Sundarbans</button>
     </section>}
-    {!surveyingSundarbans && <>
+    {view.pantanal && <PantanalSurveyPanel survey={view.pantanal} appearance={appearance} loadout={loadout}
+      blocked={blocked} onOrder={onOrder} />}
+    {canPreparePantanal(view) && <section className={styles.log} aria-label="Contrats du Pantanal">
+      <h2>Pantanal</h2>
+      <p>Les incendiaires · Examiner les bidons de la ferme et retrouver la piste du pick-up.</p>
+      <button type="button" className="alien-button" disabled={blocked}
+        onClick={() => onOrder({ kind: "pantanal-prepare" })}>Préparer le repérage du Pantanal</button>
+    </section>}
+    {!surveyingEarthSite && <>
     {view.lionSurvey && <LionSurveyPanel survey={view.lionSurvey} appearance={appearance} loadout={loadout}
       blocked={blocked} onOrder={onOrder} />}
     {view.orbit && !returned && !view.lionSurvey && <EarthOrbitPanel orbit={view.orbit} blocked={blocked} onOrder={onOrder} />}

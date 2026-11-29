@@ -4730,8 +4730,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (action.kind === "style-display") {
       if (!gameFocusedV89 || !atPersonalTrophyHall || trophyWorkshop || resumableHunt || activeHuntSessionRef.current) return false;
       const snapshot = loadSaveWithStatus();
-      if (snapshot.source !== "primary" || snapshot.save.createdAt !== current.createdAt || snapshot.save.updatedAt !== current.updatedAt) {
-        setToast("La campagne a changé. Rouvre la salle pour relire la présentation.");
+      const storedPlacement = snapshot.save.trophyUsagesV147?.assignments[action.trophyId];
+      const openPlacement = current.trophyUsagesV147?.assignments[action.trophyId];
+      if (snapshot.source !== "primary" || snapshot.save.createdAt !== current.createdAt || snapshot.save.updatedAt !== current.updatedAt ||
+          JSON.stringify(storedPlacement) !== JSON.stringify(openPlacement)) {
+        setToast("La campagne a changé. Recharge-la avant de modifier la présentation.");
         return false;
       }
     }
