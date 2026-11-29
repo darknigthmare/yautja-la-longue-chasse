@@ -6,6 +6,12 @@ import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, MASK_OPTIONS,
 } from "./hunterLookOptions";
 import type { HunterAppearance } from "./types";
+import {
+  HUNTER_LINEAGE_OPTIONS_V180, HUNTER_BODY_BUILD_OPTIONS_V180, hunterBuildAllowedV180,
+  HUNTER_DREAD_ADORNMENTS_V180, HUNTER_FACE_MANDIBLES_V180, HUNTER_FACE_EYES_V180,
+  HUNTER_CYBER_LIMBS_V180, HUNTER_CYBER_EYES_V180,
+  HUNTER_BACKPACKS_V180, HUNTER_BACK_ARMORS_V180,
+} from "./hunterCustomizationV180";
 import { DECAL_FIELDS_V133, DECAL_ZONES_V133, yautjaDecalV133 } from "./yautjaDecalsV133";
 import styles from "./HunterLookBasics.module.css";
 
@@ -21,6 +27,9 @@ interface HunterLookBasicsProps {
   onChange: (appearance: HunterAppearance, field: HunterLookField) => void;
   armorName?: string;
   disabled?: boolean;
+  /** Unmask for facial inspection without permanently unequipping the biomask. */
+  onInspectFace?: () => void;
+  onInspectRear?: () => void;
   editorLinks?: {
     preview?: string;
     chromatics?: string;
@@ -57,12 +66,22 @@ function LookSelect<Id extends string | null>({
 }
 
 export default function HunterLookBasics({
-  appearance, skinOptions, onChange, armorName, disabled = false, editorLinks,
+  appearance, skinOptions, onChange, armorName, disabled = false,
+  onInspectFace, onInspectRear, editorLinks,
 }: HunterLookBasicsProps) {
   const headingId = useId();
   const choose = <Key extends HunterLookField>(field: Key, value: HunterAppearance[Key]) => {
     if (!disabled) onChange(applyHunterLookChoice(appearance, field, value), field);
   };
+  const selectedBuild = HUNTER_BODY_BUILD_OPTIONS_V180.filter(option =>
+    hunterBuildAllowedV180(appearance.bodyMorphId, option.id));
+  const cyber = appearance.cyberneticsV180 ?? {};
+  const chooseLimb = (slot: "leftArm" | "rightArm" | "leftLeg" | "rightLeg",
+    value: NonNullable<HunterAppearance["cyberneticsV180"]>["leftArm"]) =>
+    choose("cyberneticsV180", { ...cyber, [slot]: value });
+  const chooseEye = (slot: "leftEye" | "rightEye",
+    value: NonNullable<HunterAppearance["cyberneticsV180"]>["leftEye"]) =>
+    choose("cyberneticsV180", { ...cyber, [slot]: value });
   const dread = DREAD_OPTIONS.find(option => option.id === appearance.dreadStyleId);
   const skin = skinOptions.find(option => option.id === appearance.skinId);
   const mask = MASK_OPTIONS.find(option => option.id === appearance.biomaskId);
@@ -78,7 +97,24 @@ export default function HunterLookBasics({
     <p className={styles.summary} role="status">
       {[dread?.label, skin?.label, mask?.label, armorName, armor?.label].filter(Boolean).join(" · ")}
     </p>
+    <p className={styles.note}>
+      V180 : le choix de lignée utilise les six gabarits déjà illustrés. Les corpulences,
+      prothèses, ornements et pièces dorsales sont enregistrables ; leurs sprites 1:1 restent à produire et valider.
+    </p>
     <div className={styles.groups}>
+      <fieldset className={styles.group} disabled={disabled}>
+        <legend>Anatomie et corpulence</legend>
+        <LookSelect label="Gabarit anatomique" value={appearance.bodyMorphId}
+          options={HUNTER_LINEAGE_OPTIONS_V180}
+          onSelect={value => choose("bodyMorphId", value)} />
+        <LookSelect label="Archétype de corpulence" value={appearance.bodyBuildIdV180 &&
+          hunterBuildAllowedV180(appearance.bodyMorphId, appearance.bodyBuildIdV180)
+          ? appearance.bodyBuildIdV180 : "balanced"}
+          options={selectedBuild}
+          onSelect={value => choose("bodyBuildIdV180", value)} />
+        <p>Jeune sang, ancien et chasseresse désignent des silhouettes, pas des sous-espèces biologiques.
+          Les nouvelles corpulences demandent des volumes de rig et armures adaptés.</p>
+      </fieldset>
       <fieldset className={styles.group} disabled={disabled}>
         <legend>Dreadlocks et bagues</legend>
         <LookSelect label="Coiffure" value={appearance.dreadStyleId} options={DREAD_OPTIONS}
@@ -86,6 +122,9 @@ export default function HunterLookBasics({
         <LookSelect label="Teinte des dreadlocks" value={appearance.dreadTintId} options={DREAD_TINT_OPTIONS}
           onSelect={value => choose("dreadTintId", value)}
           restoreLabel={hunterLookToneOverridden(appearance, "dreadTintId") ? "Rétablir la teinte de base des dreadlocks" : undefined} />
+        <LookSelect label="Parure des mèches" value={appearance.dreadAdornmentIdV180 ?? "none"}
+          options={HUNTER_DREAD_ADORNMENTS_V180}
+          onSelect={value => choose("dreadAdornmentIdV180", value)} />
         {dread ? <p>{dread.detail}. Les coiffures Annelées et Vétéran portent des bagues.</p> : null}
       </fieldset>
       <fieldset className={styles.group} disabled={disabled}>
@@ -94,6 +133,26 @@ export default function HunterLookBasics({
           onSelect={value => choose("skinId", value)}
           restoreLabel={hunterLookToneOverridden(appearance, "skinId") ? "Rétablir la pigmentation de base" : undefined} />
         {skin?.detail ? <p>{skin.detail}</p> : null}
+      </fieldset>
+      <fieldset className={styles.group} disabled={disabled}>
+        <legend>Visage sans biomask</legend>
+        <LookSelect label="Anatomie crânienne" value={appearance.headStyleId ?? "reference"}
+          options={[
+            { id: "reference" as const, label: "Tête de référence", detail: "Gabarit du cinéma" },
+            { id: "legacy-clan" as const, label: "Ancienne tête du clan", detail: "Création originale" },
+          ]}
+          onSelect={value => { onInspectFace?.(); choose("headStyleId", value); }} />
+        <LookSelect label="Mandibules et crocs" value={appearance.faceMandiblesIdV180 ?? "natural"}
+          options={HUNTER_FACE_MANDIBLES_V180}
+          onSelect={value => { onInspectFace?.(); choose("faceMandiblesIdV180", value); }} />
+        <LookSelect label="Yeux et cicatrices" value={appearance.faceEyesIdV180 ?? "natural"}
+          options={HUNTER_FACE_EYES_V180}
+          onSelect={value => { onInspectFace?.(); choose("faceEyesIdV180", value); }} />
+        {onInspectFace && <button type="button" className={styles.restore} onClick={onInspectFace}>
+          Examiner le visage sans masque
+        </button>}
+        <p>Le masque est seulement masqué pendant l'inspection, il reste équipé dans la sauvegarde.
+          Les variantes de crocs et d'yeux attendent leurs calques anatomiques.</p>
       </fieldset>
       <fieldset className={styles.group} disabled={disabled}>
         <legend>Masque et décalcomanies</legend>
@@ -108,6 +167,37 @@ export default function HunterLookBasics({
         <LookSelect label="Métal de l’armure" value={appearance.armorTintId} options={ARMOR_TINT_OPTIONS}
           onSelect={value => choose("armorTintId", value)}
           restoreLabel={hunterLookToneOverridden(appearance, "armorTintId") ? "Rétablir le métal de base" : undefined} />
+        <LookSelect label="Protection dorsale" value={appearance.backArmorIdV180 ?? "none"}
+          options={HUNTER_BACK_ARMORS_V180}
+          onSelect={value => choose("backArmorIdV180", value)} />
+      </fieldset>
+      <fieldset className={styles.group} disabled={disabled}>
+        <legend>Paquetage dorsal</legend>
+        <LookSelect label="Backpack et râteliers" value={appearance.backpackIdV180 ?? "none"}
+          options={HUNTER_BACKPACKS_V180}
+          onSelect={value => { choose("backpackIdV180", value); onInspectRear?.(); }} />
+        {onInspectRear && <button type="button" className={styles.restore} onClick={onInspectRear}>
+          Examiner les attaches du dos
+        </button>}
+        <p>Le support du plasmacaster doit garder une fixation indépendante du paquetage
+          et conserver sa trajectoire de visée.</p>
+      </fieldset>
+      <fieldset className={styles.group} disabled={disabled}>
+        <legend>Prothèses cybernétiques</legend>
+        <LookSelect label="Bras gauche" value={cyber.leftArm ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
+          onSelect={value => chooseLimb("leftArm", value)} />
+        <LookSelect label="Bras droit" value={cyber.rightArm ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
+          onSelect={value => chooseLimb("rightArm", value)} />
+        <LookSelect label="Jambe gauche" value={cyber.leftLeg ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
+          onSelect={value => chooseLimb("leftLeg", value)} />
+        <LookSelect label="Jambe droite" value={cyber.rightLeg ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
+          onSelect={value => chooseLimb("rightLeg", value)} />
+        <LookSelect label="Œil gauche" value={cyber.leftEye ?? "none"} options={HUNTER_CYBER_EYES_V180}
+          onSelect={value => { onInspectFace?.(); chooseEye("leftEye", value); }} />
+        <LookSelect label="Œil droit" value={cyber.rightEye ?? "none"} options={HUNTER_CYBER_EYES_V180}
+          onSelect={value => { onInspectFace?.(); chooseEye("rightEye", value); }} />
+        <p>Prothèses de reconstruction et variantes bioniques inspirées de Hunting Grounds.
+          Aucun bonus de combat n'est attribué à une pièce cosmétique non validée.</p>
       </fieldset>
     </div>
     {editorLinks ? <nav className={styles.links} aria-label="Établis et aperçu de la tenue">
