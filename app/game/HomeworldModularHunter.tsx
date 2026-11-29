@@ -13,7 +13,7 @@ import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from "./hunterPaletteFiltersV114";
 import type { HunterBodyMorphId, DreadStyleId, HunterAppearance, ArmorId } from "./types";
 import type { HunterBodyPartId } from "./hunterVisuals";
-import { hunterBodyFullPath, hunterBodyPartPath, hunterBodyPartPlacement, hunterDreadPath, hunterArmorPath, hunterMaskRigPath, hunterMaskRigPlacement, HUNTER_ASSET_ROOT_V3, HUNTER_BODY_PART_IDS, HUNTER_ARMOR_MODULES, HUNTER_EQUIPMENT_V3, hunterWristbladeRegistrationMatrix, hunterShoulderPlateMatrixV145, hunterGreaveMatrixV145, HUNTER_ARMOR_KEEP_CLIP_V145 } from "./hunterVisuals";
+import { hunterBodyFullPath, hunterBodyPartPath, hunterBodyPartPlacement, hunterDreadPath, hunterArmorPath, hunterMaskRigPath, hunterMaskRigPlacement, HUNTER_ASSET_ROOT_V3, HUNTER_BODY_PART_IDS, hunterArmorPlate, HUNTER_EQUIPMENT_V3, hunterWristbladeRegistrationMatrix, hunterShoulderPlateMatrixV145, hunterGreaveMatrixV145, HUNTER_ARMOR_KEEP_CLIP_V145 } from "./hunterVisuals";
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 import { hunterBodyPartColorV62, hunterBodyPartClipCssV62 } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
@@ -44,16 +44,15 @@ const imageStyle: CSSProperties = { position: "absolute", inset: 0, width: "100%
  * substituted for the pre-existing six body morphologies.
  */
 export function homeworldArmorSlotsV114(
-  appearance: Partial<Pick<HunterAppearance, "armorStyleId">> | undefined,
+  appearance: Partial<Pick<HunterAppearance, "armorStyleId" | "armorPlateStyles">> | undefined,
   armorId: ArmorId,
 ): Array<{ id: string; z: number; shoulder?: boolean; greave?: "front" | "back"; wrap?: HunterBodyPartId }> {
-  const family = HUNTER_ARMOR_MODULES[appearance?.armorStyleId ?? "classic"];
   // V145 wrap: `wrap` plates are drawn under the body (z 9) and again over it,
   // masked to that limb, so they read as going around the limb.
   const parts: Array<{ id: string; z: number; shoulder?: boolean; greave?: "front" | "back"; wrap?: HunterBodyPartId }> = [
-    { id: family.chest, z: 18 },
+    { id: hunterArmorPlate(appearance, "chest"), z: 18 },
     { id: "belt", z: 19 },
-    { id: family.shoulder, z: 22, shoulder: true, wrap: "upper-arm-front" },
+    { id: hunterArmorPlate(appearance, "shoulder"), z: 22, shoulder: true, wrap: "upper-arm-front" },
   ];
   // Blades are on the back forearm since V145, so the front one always keeps its
   // bracer; hasWristblades no longer changes the plate list.
@@ -84,7 +83,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
   /** Wrist computer identity worn on the back (left) forearm; same V139 shells as the rig. */
   gauntletVariantId?: string;
   appearance?: Pick<HunterAppearance, "skinId" | "dreadTintId" | "headStyleId"> &
-    Partial<Pick<HunterAppearance, "armorStyleId" | "armorTintId" | "chromaticsV113" | "presetId" | "biomaskId" | "piecesV146" | "lightsV146" | "skinPatternIdV146">>;
+    Partial<Pick<HunterAppearance, "armorStyleId" | "armorPlateStyles" | "armorTintId" | "chromaticsV113" | "presetId" | "biomaskId" | "piecesV146" | "lightsV146" | "skinPatternIdV146">>;
   /** V146: a member of the player's clan; wears the clan palette with a small personal variation. */
   clanNpcId?: string;
 }) {
@@ -180,7 +179,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
           <ChromaticSurfaceV113 appearance={appearance} channel="armor" piece={pieceForArmorSlotV146(plate.id)} maskPath={path}
             style={{ ...imageStyle, clipPath }} baseFilter={filter}
             base={<img alt="" draggable={false} src={path} style={{ ...imageStyle, clipPath, filter }} />} />
-          {plate.id === HUNTER_ARMOR_MODULES[appearance?.armorStyleId ?? "classic"].chest &&
+          {plate.id === hunterArmorPlate(appearance, "chest") &&
             <DecalSurfaceV133 appearance={appearance} zone="armor" maskPath={path} style={imageStyle} />}
         </span>;
         const id = plate.id + (far ? "-far" : "");

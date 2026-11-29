@@ -7177,7 +7177,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
                 <CustomizationSection
                   title="Famille d’armure"
-                  detail="Les plaques restent attachées au membre qu’elles protègent"
+                  detail="Famille de référence. L’atelier des pièces permet de choisir le plastron et l’épaulette séparément."
                 >
                   {ARMOR_STYLE_OPTIONS.map((option) => (
                     <AppearanceOption
@@ -7195,7 +7195,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
                 <CustomizationSection
                   title="Métal de l’armure"
-                  detail={`${selectedArmor.name} · la silhouette se change dans l’armurerie`}
+                  detail={`${selectedArmor.name} · teinte générale, ajustable par pièce dans l’atelier`}
                 >
                   {ARMOR_TINT_OPTIONS.map((option) => (
                     <AppearanceOption
