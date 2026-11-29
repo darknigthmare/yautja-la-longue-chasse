@@ -1,0 +1,70 @@
+name: The Isles · qualification du duel de Kost
+on:
+  push:
+    branches: [codex/verify-isles-kost-native-lot18]
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+jobs:
+  archipelago:
+    name: Native Kost duel and full Chromium archipelago
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the exact recipe and authored assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'becfb37bc594f54833045491d4a913417e4d5a56'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /content/the-pit/
+            /lib/
+            /types/
+            /worker/
+            /desktop/
+            /tests/
+            /scripts/
+            /docs/campagne/
+            /build/
+            /.openai/
+            /public/game/isles/models/
+            /public/**/manifest.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install exact locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Play the native Kost duel from a fresh profile
+        run: |
+          trap 'rm -f scripts/.qa-isles-kost-isolated.mjs' EXIT
+          node --input-type=module <<'NODE'
+          import {readFileSync, writeFileSync} from 'node:fs';
+          const source = readFileSync('scripts/qa-isles-archipelago-browser-v1.mjs', 'utf8');
+          const archipelago = source.indexOf('  const before = await hook(isles => isles.actor());');
+          const go = source.indexOf('  const go = async (id, name)');
+          const goEnd = source.indexOf("  await go('3.1', 'Ember');", go);
+          const boss = source.indexOf('  // --- I-MP-07:');
+          if (!(archipelago >= 0 && go > archipelago && goEnd > go && boss > goEnd)) throw Error('Kost recipe boundaries');
+          writeFileSync('scripts/.qa-isles-kost-isolated.mjs', source.slice(0, archipelago) + source.slice(go, goEnd) + source.slice(boss));
+          NODE
+          node scripts/.qa-isles-kost-isolated.mjs --chromium /usr/bin/google-chrome --output outputs/qa-isles-pr225-kost
+      - name: Replay the complete archipelago route
+        run: node scripts/qa-isles-archipelago-browser-v1.mjs --chromium /usr/bin/google-chrome --output outputs/qa-isles-pr225
+      - name: Keep the browser receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isles-pr225-native
+          path: |
+            outputs/qa-isles-pr225-kost/
+            outputs/qa-isles-pr225/
+          if-no-files-found: warn
+          retention-days: 30
