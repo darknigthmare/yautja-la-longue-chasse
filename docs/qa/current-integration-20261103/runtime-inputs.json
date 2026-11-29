@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 2973,
-  "bytes": 1298995496,
+  "files": 2974,
+  "bytes": 1298997385,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -14167,6 +14167,11 @@
       "path": "tests/helpers/clan-ship-trophy-hearing-fixture.mjs",
       "bytes": 9858,
       "sha256": "8cbbf45a4525d29c15e71aba9f3c7687f8d673dcd9074da544f19c3b8eb1b30a"
+    },
+    {
+      "path": "tests/helpers/earth-field-route.mjs",
+      "bytes": 1889,
+      "sha256": "2fc6fcd3c0fab6faacc2193f2708e1d455c7d8aabc54591046ec490789eda886"
     },
     {
       "path": "tests/helpers/earth-okavango-fixture-v171.mjs",
