@@ -1,0 +1,35 @@
+name: Thar-Kesh · Recette du relevé
+on:
+  push:
+    branches: [codex/verify-terre-thar-lot-xviii-20261129]
+permissions:
+  contents: read
+jobs:
+  terre:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '948dfa79f8e2c5b08f48d0c5672adc183991082f'
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /types/
+            /tests/
+            /scripts/
+            /public/game/
+            !/public/game/**/*.webp
+            !/public/game/**/*.png
+            !/public/game/**/*.mp4
+            !/public/game/**/*.ogg
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --experimental-strip-types --test --test-concurrency=1 tests/earth-field-thar-kesh.test.mjs tests/earth-field-register.test.mjs
