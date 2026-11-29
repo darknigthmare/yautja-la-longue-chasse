@@ -298,7 +298,7 @@ try {
   // The armed kill raised the alert (up to 5, soldiers and ARGOS): the test of the code starts again from a calm street.
   await hook(isles => { isles.calm(); isles.advance(1); });
   const faultsBefore = await hook(isles => isles.profile().faults);
-  let fault = false, lastCivil = null;
+  let fault = false, lastCivil = null, blows = 0;
   for (let tries = 0; tries < 40 && !fault; tries++) {
     // A civilian: unarmed, on foot, and not a dog (the dogs of the reinforcements are neither honour nor fault).
     const dogs = Object.keys(livingData.people.types).filter(type => livingData.people.types[type].dog);
@@ -307,7 +307,10 @@ try {
     const civils = await hook((isles, skip) => { const a = isles.actor(); return isles.people().filter(p => !p.dead && !p.armed && !p.aboard && !skip.includes(p.type))
       .sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z)); }, [...dogs, ...keepers]);
     if (!civils.length) { await hook(isles => isles.advance(2)); continue; }
-    const civil = civils[Math.floor(tries / 3) % civils.length];
+    // The same civilian until he falls, or three blows; then the nearest other one.
+    const kept = lastCivil && blows < 3 ? civils.find(p => p.id === lastCivil.id) : null;
+    const civil = kept ?? civils.find(p => p.id !== lastCivil?.id) ?? civils[0];
+    blows = kept ? blows + 1 : 1;
     lastCivil = civil;
     await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, civil);
     await page.keyboard.press('KeyE');
@@ -418,8 +421,15 @@ try {
   step('chien : il reste près de son maître', pair);
 
   // --- The new people have their own models: a close look at a farmer, then at a lumberjack of the sawmill.
-  const closeUp = async (type, file) => {
-    const who = await hook((isles, t) => isles.people().find(p => p.type === t && !p.dead && !p.aboard) ?? null, type);
+  const closeUp = async (type, file, siteId) => {
+    let who = null;
+    for (let tries = 0; tries < 10 && !who; tries++) {
+      who = await hook((isles, t) => isles.people().find(p => p.type === t && !p.dead && !p.aboard) ?? null, type);
+      if (who || !siteId) break;
+      // Walk around the place: the people of its cells appear near the hunter.
+      const site = size.sites.find(item => item.id === siteId);
+      await hook((isles, at) => { isles.place(at.x + 70 * Math.sin(at.k), at.z + 70 * Math.cos(at.k)); isles.advance(3); }, {x: site.x, z: site.z, k: tries * 1.3});
+    }
     assert.ok(who, 'un ' + type + ' à regarder de près');
     await hook((isles, p) => { isles.place(p.x - 3, p.z - 3, p.y); isles.actor().facing = Math.PI / 4; }, who);
     await page.mouse.move(640, 360);
@@ -432,9 +442,31 @@ try {
   const farmerModel = await closeUp('fermier', '43-modele-fermier');
   await go('2.1', 'Hollowpine');
   await hook(isles => { isles.calm(); isles.clock(60 * 10); isles.advance(4); });
-  const lumberjackModel = await closeUp('bucheron', '44-modele-bucheron');
+  const lumberjackModel = await closeUp('bucheron', '44-modele-bucheron', '2.1');
   assert.deepEqual([farmerModel, lumberjackModel], ['fermier', 'bucheron']);
   step('modèles des nouveaux types : fermier et bûcheron', {farmerModel, lumberjackModel});
+
+  // --- A mission of the Hale arc played through: I-MP-02 at the lodge of Tallgrass (forced: the profile of the recipe is new).
+  const lodge = size.sites.find(item => item.id === '14.2');
+  await go('14.2', 'Tallgrass');
+  await hook(isles => { isles.calm(); isles.missionStart('I-MP-02'); isles.advance(0.5); });
+  await page.locator('[data-isles-mission]').waitFor({timeout: 15000});
+  const missionHud = await page.locator('[data-isles-mission]').innerText();
+  assert.match(missionHud, /Les enclos/);
+  await hook((isles, at) => { isles.place(at.x + 20, at.z); isles.actor().facing = Math.PI * 1.5; isles.advance(0.5); }, lodge);
+  const archives = await hook(isles => isles.missionPoint());
+  await hook((isles, at) => { isles.place(at.x + 2, at.z); isles.advance(0.3); }, archives);
+  await page.keyboard.press('KeyG');
+  await page.waitForTimeout(500);
+  await hook(isles => isles.advance(0.5));
+  const afterClue = await hook(isles => isles.mission());
+  assert.equal(afterClue.step, 2, 'les archives sont lues : ' + JSON.stringify({afterClue, log: await hook(isles => isles.living().log)}));
+  await page.waitForTimeout(800);
+  await shot('47-mission-les-enclos');
+  await hook((isles, at) => { isles.place(at.x + 340, at.z); isles.advance(1); }, lodge);
+  const ended = await hook(isles => ({mission: isles.mission(), done: isles.profile().missions, log: isles.living().log}));
+  assert.ok(ended.mission.id === null && ended.done['I-MP-02'] === 'done', 'mission accomplie : ' + JSON.stringify(ended));
+  step('mission I-MP-02 Les enclos : lodge, archives (G), départ ; gardée dans le profil', {hud: missionHud, log: ended.log.slice(-2)});
 
   // --- Events: the eruption of the Ember (ash, lava bombs near the summit), the escape of Blackrock (armed mutineers).
   await go('3.1', 'Ember');

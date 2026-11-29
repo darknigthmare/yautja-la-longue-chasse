@@ -439,6 +439,8 @@
    "biker": {"label": "biker", "armed": true, "health": 110, "damage": 11, "range": 20, "fireSeconds": 1.1, "accuracy": 0.4, "speed": 3.5, "honor": 15, "model": "biker"},
    "milice": {"label": "milicien de la mine", "armed": true, "health": 110, "damage": 12, "range": 26, "fireSeconds": 1.1, "accuracy": 0.45, "speed": 3.6, "honor": 15},
    "chien": {"label": "chien", "armed": false, "dog": true, "scent": 14, "health": 50, "damage": 8, "range": 1.8, "fireSeconds": 1.2, "accuracy": 0.6, "speed": 6.5, "model": "chien", "follows": ["berger", "fermier", "policier", "militaire", "argos", "garde-forestier", "chasseur"], "followRadius": 60, "followMeters": 4},
+   "guide-vance": {"label": "Garrett Vance", "armed": true, "health": 160, "damage": 16, "range": 36, "fireSeconds": 1.6, "accuracy": 0.6, "speed": 3.6, "honor": 40, "model": "braconnier"},
+   "moreau": {"label": "Silas Moreau", "armed": true, "health": 130, "damage": 10, "range": 18, "fireSeconds": 1.2, "accuracy": 0.4, "speed": 3.2, "honor": 35, "model": "biker"},
    "mutin": {"label": "détenu mutin", "armed": true, "health": 80, "damage": 9, "range": 16, "fireSeconds": 1.5, "accuracy": 0.3, "speed": 3.4, "honor": 10, "model": "detenu"}
   },
   "perception": {"dayRange": 24, "nightRange": 12, "cloakedStill": 5, "cloakedMoving": 9, "coneDot": 0.3, "reportSeconds": 3, "hearPlasma": 40, "thermalCloaked": 14, "civilianPanicRange": 14},

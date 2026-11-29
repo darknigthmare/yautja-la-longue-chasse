@@ -1,0 +1,52 @@
+{
+ "note": "missions de l'arc Hale dans l'archipel entier (docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, section 8) ; I-MP-01 se joue dans Verdant en chasse libre ; `opens` : rang de réputation ou mission terminée ; `population` : tables des zones pendant la mission (comme les événements) ; `steps` : reach (zone, radius, minAltitude), clue (zone, offset en mètres, radius, text), hold (zone, offset, radius, seconds), listen (zone, radius, seconds), target (zone, type, spare), leave (zone, meters) ; `objectives` : noCivilianHurt, alertMax, unseen",
+ "interactRadius": 6, "spareRadius": 4, "objectiveBonus": 0.2,
+ "list": [
+  {"id": "I-MP-02", "title": "Les enclos", "island": "tallgrass", "opens": {"reputation": 2},
+   "brief": "Le lodge abandonné de Halcyon garde les archives de Hale. Des chasseurs engagés le surveillent.",
+   "population": {"14.2": {"day": {"chasseur": 3}, "night": {"chasseur": 3}, "replace": true, "perCell": 0.8}},
+   "steps": [
+    {"kind": "reach", "zone": "14.2", "radius": 60, "text": "Entrer au lodge abandonné de Halcyon."},
+    {"kind": "clue", "zone": "14.2", "offset": [0, 0], "radius": 10, "text": "Trouver la salle des archives (G).", "read": "Bobines et cassettes : des images de 1997. Un Yautja sur Tallgrass, filmé par un Ooman."},
+    {"kind": "leave", "zone": "14.2", "meters": 300, "text": "Quitter le lodge avec les archives."}
+   ],
+   "objectives": [{"kind": "unseen", "text": "Aucun chasseur ne vous voit."}],
+   "reward": {"honor": 700, "codex": "Les archives de Hale"}},
+  {"id": "I-MP-03", "title": "Le guide", "island": "hollowpine", "opens": {"reputation": 4},
+   "brief": "Hale a engagé Garrett Vance, le meilleur guide de l'archipel, pour vous pister. Il vous laisse des signes.",
+   "population": {"2.2": {"day": {"guide-vance": 1}, "night": {"guide-vance": 1}, "perCell": 0.8}},
+   "steps": [
+    {"kind": "clue", "zone": "2.2", "offset": [-40, 30], "radius": 10, "text": "Un signe de Vance : une branche cassée (G).", "read": "Une branche cassée net, à hauteur d'homme. Vance veut que vous le suiviez."},
+    {"kind": "clue", "zone": "2.2", "offset": [35, -25], "radius": 10, "text": "Un autre signe : un crâne de loup sur un piquet (G).", "read": "« Le vieux m'a dit ce que tu étais. Je ne l'ai pas cru. »"},
+    {"kind": "target", "zone": "2.2", "type": "guide-vance", "spare": true, "text": "Trouver Garrett Vance : le tuer, ou l'épargner (G à son contact).", "spared": "Vance baisse son arme : « Hale prépare une salle. Pour toi. »"}
+   ],
+   "objectives": [{"kind": "noCivilianHurt", "text": "Aucun civil blessé."}],
+   "reward": {"honor": 1200, "codex": "Garrett Vance"}},
+  {"id": "I-MP-04", "title": "L’argent", "island": "calder", "opens": {"after": "I-MP-03"}, "night": true,
+   "brief": "La tour Hale domine Downtown. De nuit, par les toits, jusqu'à l'appartement vide du vieil homme.",
+   "steps": [
+    {"kind": "reach", "zone": "4.1", "radius": 600, "minAltitude": 250, "text": "Monter sur la tour Hale : un toit à 250 m au moins."},
+    {"kind": "clue", "zone": "4.1", "here": true, "radius": 30, "text": "Lire les comptes dans le coffre (G).", "read": "Des paiements réguliers à un trafiquant de Dustwater : « Le Comptable »."}
+   ],
+   "objectives": [{"kind": "noCivilianHurt", "text": "Aucun civil blessé."}, {"kind": "alertMax", "level": 1, "text": "Alerte au plus à 1."}],
+   "reward": {"honor": 1500, "codex": "Les comptes de Hale"}},
+  {"id": "I-MP-05", "title": "Le marché", "island": "redmesa", "opens": {"reputation": 6}, "night": true,
+   "brief": "Dustwater, de nuit : Silas Moreau vend une arme de votre peuple dans l'arrière-salle du saloon.",
+   "population": {"1S.3": {"night": {"moreau": 1, "cartel": 3}, "perCell": 0.8}},
+   "steps": [
+    {"kind": "target", "zone": "1S.3", "type": "moreau", "text": "Tuer Silas Moreau et ses gardes."},
+    {"kind": "clue", "zone": "1S.3", "offset": [10, 10], "radius": 10, "text": "Fouiller le bureau de Moreau (G).", "read": "Un étui vide, aux marques d'une arme de votre peuple. Un reçu : elle vient d'un pillard de Grayhaven."}
+   ],
+   "objectives": [{"kind": "noCivilianHurt", "text": "Aucun civil blessé."}],
+   "reward": {"honor": 2500, "codex": "L’étui vide"}},
+  {"id": "I-MP-06", "title": "Le cordon", "island": "ember", "opens": {"after": "I-MP-05"},
+   "brief": "Le radar de l'observatoire d'Ember tient le cordon d'ARGOS autour de Frost Isle.",
+   "steps": [
+    {"kind": "reach", "zone": "3.4", "radius": 60, "text": "Rejoindre l'observatoire du volcan."},
+    {"kind": "hold", "zone": "3.4", "offset": [24, -4], "radius": 8, "seconds": 4, "text": "Saboter le radar : G maintenu 4 s au pied du mât."},
+    {"kind": "listen", "zone": "3.4", "radius": 40, "seconds": 6, "text": "Écouter la radio d'ARGOS.", "read": "« Le cordon reste fermé. Mon employeur veut que rien n'entre ni ne sorte de Frost Isle. »"}
+   ],
+   "objectives": [{"kind": "noCivilianHurt", "text": "Aucun scientifique blessé."}],
+   "reward": {"honor": 3000, "codex": "Le cordon"}}
+ ]
+}

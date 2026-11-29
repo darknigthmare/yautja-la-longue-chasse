@@ -17,9 +17,12 @@ import livingJson from "./data/islesLivingWorldV1.json";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, recordIslesKillV1, stepIslesTrophyV1} from "./isles/islesTrophyV1";
 import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaRulesV1} from "./isles/islesFaunaV1";
+import missionsJson from "./data/islesMissionsV1.json";
+import {createIslesMissionStateV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionTargetIdV1, stepIslesMissionV1,
+  type IslesMissionsRulesV1} from "./isles/islesMissionsV1";
 import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEventWeatherV1, islesPeopleRulesWithEventsV1, type IslesActiveEventV1,
   type IslesEventsRulesV1} from "./isles/islesEventsV1";
-import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
   type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
@@ -87,7 +90,9 @@ interface HudV1 {
   world?: {island: string; biome: string; zone: string | null; east: number; south: number; sizeKm: [number, number]; cached: number;
     hour: number; night: boolean; weather: string; weatherId: string;
     /** Events under way on the island of the hunter. */
-    events: string[]; fog: number; flash: boolean; altitude: number;
+    events: string[];
+    /** The mission under way: its title, the text of its step and the distance to its point. */
+    mission: string | null; fog: number; flash: boolean; altitude: number;
     stop: {label: string; distance: number; next: string[]} | null; riding: string | null; boardable: string | null; vehicles: number;
     animals: number; people: number; alert: number; carried: number; kept: number; taking: number | null; trophyHere: boolean; honor: number; reputation: number; saved: string; health: number; log: string[]};
 }
@@ -177,6 +182,14 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
     const trophyRules = {...freeRules.trophy, deliveredBonus: freeRules.honor.deliveredBonus};
     const placeLabel = () => archipelago?.placeAt(actor.x, actor.z)?.zone ?? archipelago?.placeAt(actor.x, actor.z)?.island ?? "en mer";
     const eventsRules = livingJson.events as unknown as IslesEventsRulesV1;
+    const missionRules = missionsJson as unknown as IslesMissionsRulesV1;
+    /** People rules with the populations of the events under way and of the mission (as one more event). */
+    const peopleRulesFor = (events: IslesActiveEventV1[], mission: ReturnType<typeof createIslesMissionStateV1>) => {
+      const extra = islesMissionPopulationV1(missionRules, mission);
+      const all = extra ? [...events, {rule: {id: "mission", label: "", island: extra.island, chance: 0, startHour: 0, hours: 0, start: "", end: "", zones: extra.zones},
+        from: 0, to: 0, forced: true}] : events;
+      return islesPeopleRulesWithEventsV1(peopleRules, all) as typeof peopleRules;
+    };
     const zoneAt = (zoneId: string) => { const site = archipelago?.sites.find(item => item.id === zoneId); return site ? {x: site.x, z: site.z} : null; };
     const peopleRules = livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>};
       restricted: {radiusMeters: number; zones: Record<string, number>}};
@@ -202,7 +215,7 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
         let level = 0;
         network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => { const t = ground(x, z); if (t.kind !== "building") level = Math.max(0, t.height); return {x, z, y: level}; }));
       }
-      return {events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
+      return {mission: createIslesMissionStateV1(), events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
         fauna: createIslesFaunaV1(seed), people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: livingJson.hunter.health, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
     })() : null;
     const match = kind === "reverse" ? createReverseHuntV1(map, rules, {movement, cloak}, seed) : null;
@@ -287,6 +300,9 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
         // Weather of the island under the hunter: it drains the cloak, slows the pace and stops boats and aircraft.
         const place = archipelago.placeAt(actor.x, actor.z), islandId = place?.islandId ?? "";
         // Events of the archipelago (escape, eruption, drives): their people, their weather, their lava bombs.
+        // Per step: G free of the vehicles, kills and wounds of the hunter, reports (read by the mission under way).
+        let gFree = false, missionCivilianHurt = false, missionReported = false;
+        const missionKills: {id: string; type: string}[] = [];
         const eventLog = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
         const events = islesActiveEventsV1(eventsRules, seed, worldHour(), living.forcedEvents), eventsKey = islesEventsKeyV1(events);
         if (eventsKey !== living.eventsKey) {
@@ -297,7 +313,7 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
           const changed = [...events.filter(event => !was.has(event.rule.id)), ...living.events.filter(event => !now.has(event.rule.id))];
           const zones = changed.flatMap(event => Object.keys(event.rule.zones ?? {}));
           living.events = events; living.eventsKey = eventsKey;
-          living.eventPeopleRules = islesPeopleRulesWithEventsV1(peopleRules, events) as typeof peopleRules;
+          living.eventPeopleRules = peopleRulesFor(events, living.mission);
           living.people = islesPeopleRepopulateZonesV1(living.people, zones);
         }
         living.weather = islesWeatherAtV1(weatherRules, climates.get(islandId) ?? "", worldHour(), seed,
@@ -332,6 +348,7 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
           } else {
             const near = living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
             if (near) { living.riding = near.id; actor = {...actor, x: near.x, y: near.y + near.height, z: near.z, vx: 0, vy: 0, vz: 0, climbing: false, swimming: false}; }
+            else gFree = true;
           }
         } else if (mine && was) {
           // Carried by the roof or the deck: the hunter keeps his place on a vehicle that moves and turns.
@@ -378,7 +395,7 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
         spent("people", peopleFrom);
         for (const event of lived.events) {
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { living.health -= event.damage; living.hurtAt = seconds; }
-          if (event.type === "report") note("Signalé : alerte " + event.level);
+          if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; }
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
           if (event.type === "lost") note("Ils ont perdu votre trace.");
           if (event.type === "armed") {
@@ -430,8 +447,11 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
             if (!human || d < human.d) human = {id: person.id, d};
           }
           if (human) {
+            const victim = living.people.people.find(person => person.id === human?.id);
             const hit = damageIslesPeopleV1(living.people, peopleRules, human.id, strike ? h.strikeDamage : h.plasmaDamage, {blade: strike});
             living.people = hit.state;
+            if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog) missionCivilianHurt = true;
+            if (hit.killed) missionKills.push({id: human.id, type: hit.type ?? ""});
             if (hit.killed) {
               living.honor += hit.honor;
               if (!hit.fault && hit.honor > 0) living.trophies = recordIslesKillV1(living.trophies, human.id, {kind: hit.type ?? "humain", label: hit.label ?? "adversaire", honor: hit.honor, place: placeLabel()});
@@ -464,6 +484,40 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
             if (hit.killed && worldProfile && hit.honor) { worldProfile.honor = Math.max(0, worldProfile.honor + hit.honor); worldDirty = true; }
             if (hit.killed) living.trophies = recordIslesKillV1(living.trophies, target.id, {kind: hit.species ?? "animal", label: name, honor: hit.honor, place: placeLabel()});
             if (hit.killed) { living.honor += hit.honor; note(name + " abattu" + (hit.honor ? " · honneur + " + hit.honor : " · aucun honneur")); } else note(name + " touché");
+          }
+        }
+        // The mission of the Hale arc under way on this island (islesMissionsV1.ts).
+        if (worldProfile && living.deadFor <= 0) {
+          const before = living.mission.id, current = missionRules.list.find(item => item.id === before);
+          const stepNow = current?.steps[living.mission.step];
+          // The named target of a step is placed once the hunter comes near its zone.
+          let target: {id: string; x: number; z: number; calm: boolean; dead: boolean} | null = null;
+          if (current && stepNow?.kind === "target") {
+            const id = islesMissionTargetIdV1(current, living.mission.step), at = zoneAt(stepNow.zone);
+            if (at && Math.hypot(actor.x - at.x, actor.z - at.z) < 250) living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, {id, type: stepNow.type, x: at.x, z: at.z});
+            const person = living.people.people.find(item => item.id === id);
+            if (person) target = {id, x: person.x, z: person.z, calm: person.state === "idle" || person.state === "walk", dead: person.dead};
+          }
+          const hourNow = worldHour() % 24;
+          const stepped = stepIslesMissionV1(missionRules, living.mission, islesReputationV1(worldProfile, freeRules.reputation), worldProfile.missions, {
+            hunter: {x: actor.x, y: actor.y, z: actor.z}, islandId, night: hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo,
+            interact: gFree, interactHeld: held("KeyG") && !living.riding, dt, zoneAt, killed: missionKills, civilianHurt: missionCivilianHurt,
+            alert: islesPeopleAlertV1(living.people).level, reported: missionReported, target});
+          living.mission = stepped.state;
+          for (const event of stepped.events) {
+            if (event.type === "done") {
+              worldProfile.missions[event.mission] = "done";
+              if (!worldProfile.codex.includes(event.codex)) worldProfile.codex.push(event.codex);
+              worldProfile.honor += event.honor; living.honor += event.honor; worldDirty = true;
+              note("Mission accomplie : " + (missionRules.list.find(item => item.id === event.mission)?.title ?? event.mission) + " · honneur + " + event.honor
+                + (event.kept ? " (" + event.kept + " objectif" + (event.kept > 1 ? "s" : "") + " tenu" + (event.kept > 1 ? "s" : "") + ")" : ""));
+            } else note(event.text);
+          }
+          // The mission starts or ends: its zones are peopled again with or without its guards.
+          if (living.mission.id !== before) {
+            const zones = Object.keys(islesMissionPopulationV1(missionRules, living.mission)?.zones ?? current?.population ?? {});
+            living.eventPeopleRules = peopleRulesFor(living.events, living.mission);
+            if (zones.length) living.people = islesPeopleRepopulateZonesV1(living.people, zones);
           }
         }
         if (living.deadFor > 0) {
@@ -630,6 +684,13 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
             sizeKm: [map.width * map.tileMeters / 1000, map.depth * map.tileMeters / 1000] as [number, number], cached: archipelago.cachedZones(),
             hour, night: hour >= freeRules.clock.nightFrom || hour < freeRules.clock.nightTo, weather: w?.label ?? "", weatherId: w?.type ?? "clair", fog: w?.fog ?? 0,
             events: (living?.events ?? []).filter(event => event.rule.island === place?.islandId).map(event => event.rule.label),
+            mission: (() => {
+              const current = living ? missionRules.list.find(item => item.id === living.mission.id) : undefined;
+              if (!current || !living) return null;
+              const step = current.steps[living.mission.step], point = islesMissionPointV1(step, living.mission, zoneAt);
+              const far = point ? Math.round(Math.hypot(point.x - actor.x, point.z - actor.z)) : null;
+              return current.id + " " + current.title + " · " + step.text + (far !== null && step.kind !== "leave" ? " · " + far + " m" : "");
+            })(),
             flash: !!w && islesLightningAtV1(w, worldHour(), seed), altitude: actor.y,
             stop: stop && stop.distance < 400 ? {label: stop.stop.label, distance: stop.distance,
               next: stop.departures.slice(0, 3).map(d => label(d.kind) + " vers " + d.towards + " dans " + Math.max(0, Math.round(d.waitSeconds / 60)) + " min")} : null,
@@ -697,6 +758,13 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
         alert: () => living ? islesPeopleAlertV1(living.people) : null,
         profile: () => worldProfile,
         trophies: () => living?.trophies ?? null,
+        // The mission under way, and a mission forced to start (recipe).
+        mission: () => living ? {...living.mission} : null,
+        missionStart: (id: string) => { if (living && missionRules.list.some(item => item.id === id)) {
+          living.mission = {...createIslesMissionStateV1(), id}; living.eventPeopleRules = peopleRulesFor(living.events, living.mission);
+          living.people = islesPeopleRepopulateZonesV1(living.people, Object.keys(islesMissionPopulationV1(missionRules, living.mission)?.zones ?? {})); } },
+        missionPoint: () => { const current = living ? missionRules.list.find(item => item.id === living.mission.id) : undefined;
+          return current && living ? islesMissionPointV1(current.steps[living.mission.step], living.mission, zoneAt) : null; },
         // Forces an event of `events.forceable` from now (recipe).
         event: (id: string) => { if (living) living.forcedEvents = {...living.forcedEvents, [id]: worldHour()}; },
         events: () => living ? living.events.map(event => ({id: event.rule.id, from: event.from, to: event.to, forced: event.forced})) : [],
@@ -768,6 +836,7 @@ function IslesPlayV1({kind, seed, onQuit, readProfileStorage, embedded}: {
       {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
       {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather} · altitude {Math.round(w.altitude)} m</p> : null}
       {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
+      {w?.mission ? <p className={styles.motion} data-isles-mission>Mission {w.mission}</p> : null}
       {w ? <p className={styles.motion} data-isles-hunt>Vie {Math.round(w.health * 100)} % · honneur {w.honor} · réputation {w.reputation} · alerte {w.alert} · {w.people} personnes · {w.animals} animaux · {w.vehicles} véhicules{w.log.length ? " · " + w.log[w.log.length - 1] : ""}</p> : null}
       {w && (w.carried || w.kept || w.taking !== null || w.trophyHere) ? <p className={styles.motion} data-isles-trophies={w.carried}>Trophées portés : {w.carried} · gardés : {w.kept}
         {w.taking !== null ? " · prise " + Math.round(w.taking * 100) + " %" : w.trophyHere ? " · maintenir T : prendre le trophée" : ""}</p> : null}
