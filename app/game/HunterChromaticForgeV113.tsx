@@ -182,6 +182,7 @@ export default function HunterChromaticForgeV113({
         className={styles.station} disabled={disabled} data-phg-biomask-workshop-v131>
         <legend>Atelier des biomasks · patines de coque</legend>
         <p>La coque portée est indépendante de la peau, des dreads et de l’armure.
+          Tu peux combiner une finition de coque, un pigment et un décalco du clan.
           Le motif Ogre de PHG (patch 2.19) appartient à l’Alpha Predator ;
           sa matière V129 est une étude non certifiée 1:1.</p>
         <div className={styles.colorRow}>
@@ -206,10 +207,11 @@ export default function HunterChromaticForgeV113({
         </select>
         {selectedMask?.src && <div className={styles.materialPreview}
           data-selected-material-id={selectedMask.id}>
-          {selectedMask.atlas && <span aria-hidden="true" className={styles.atlasSwatch} style={{
+          <span aria-hidden="true" className={styles.atlasSwatch} style={{
             backgroundImage: 'url("' + selectedMask.src + '")',
-            ...chromaticAtlasBackgroundV125(selectedMask.atlas, false),
-          }} />}
+            ...(selectedMask.atlas ? chromaticAtlasBackgroundV125(selectedMask.atlas, false)
+              : { backgroundSize: "cover", backgroundPosition: "center" }),
+          }} />
           <span><strong>{selectedMask.label}</strong>
             <small>Matière originale provisoire : masque seulement, UV 1:1 non certifiées.</small>
             <a href={PHG_OGRE_BIOMASK_SOURCE_V131} target="_blank" rel="noopener noreferrer">

@@ -7,10 +7,13 @@ import { getChromaticMaterialV113, normalizeHunterChromaticsV113,
   CHROMATIC_PIGMENT_OVER_TEXTURE_V117,
   type HunterChromaticsV113, type ChromaticChannelV113,
   type ChromaticAtlasV125 } from "./hunterChromaticsV113.ts";
+import type { PieceColorsV146 } from "./hunterPiecesV146.ts";
+import { hasZoneColorsV148, pieceCanvasSourceV148 } from "./hunterPieceZonesV148.ts";
 
 type Placement = { x: number; y: number; width: number; height: number };
 const CANVAS_W = 256;
 const CANVAS_H = 384;
+const RIG_FRAME = { x: 0, y: 0, width: CANVAS_W, height: CANVAS_H };
 const CHANNEL_FIELDS = {
   skin: {color:"skinHex",material:"skinMaterialId"},
   dreads: {color:"dreadHex",material:"dreadMaterialId"},
@@ -19,7 +22,7 @@ const CHANNEL_FIELDS = {
   biomask: {color:"maskHex",material:"maskMaterialId"},
 } as const satisfies Record<ChromaticChannelV113, {color:keyof HunterChromaticsV113;material:keyof HunterChromaticsV113}>;
 
-type TextureLoad = { image: HTMLImageElement; status:"loading" | "ready" | "failed" };
+type TextureLoad = { image: HTMLImageElement; status:"loading" | "ready" | "failed"; settled: Promise<void> };
 const textures = new Map<string, TextureLoad>();
 const MAX_RESIDENT_CHROMATIC_TEXTURES_V114 = 8;
 const composed = new WeakMap<HTMLImageElement, Map<string, HTMLCanvasElement>>();
@@ -32,41 +35,75 @@ export function chromaticCanvasDescriptorV113(
   const texturePath = getChromaticMaterialV113(channel, value[fields.material])?.src ?? null;
   return {color:value[fields.color],texturePath,opacity:channel==="skin"?.58:channel==="dreads"?.7:channel==="biomask"?.73:.78};
 }
-function textureForV113(src: string): HTMLImageElement | null {
+function loadTextureV113(src: string): TextureLoad {
   const existing = textures.get(src);
   if (existing) {
     // A small LRU avoids pinning every 1254px source in long customization sessions.
     textures.delete(src);
     textures.set(src, existing);
-    return existing.status==="ready" ? existing.image : null;
+    return existing;
   }
   if (textures.size >= MAX_RESIDENT_CHROMATIC_TEXTURES_V114) {
     const oldest = textures.keys().next().value;
     if (oldest !== undefined) textures.delete(oldest);
   }
   const image = new Image();
-  const value:TextureLoad = {image,status:"loading"};
+  const value: TextureLoad = { image, status: "loading", settled: Promise.resolve() };
+  value.settled = new Promise(resolve => {
+    image.onload = () => {
+      value.status = image.naturalWidth > 0 && image.naturalHeight > 0 ? "ready" : "failed";
+      resolve();
+    };
+    image.onerror = () => { value.status = "failed"; resolve(); };
+  });
   textures.set(src,value);
-  image.onload=()=>{value.status=image.naturalWidth>0&&image.naturalHeight>0?"ready":"failed";};
-  image.onerror=()=>{value.status="failed";};
   image.decoding="async";
   image.src=src;
-  return null;
+  return value;
+}
+
+/** The DOM rig waits on the same approved texture record used by the hunt loop. */
+export function prepareBiomaskTextureV113(chromatics: unknown): Promise<void> {
+  const { texturePath } = chromaticCanvasDescriptorV113(chromatics, "biomask");
+  return texturePath ? loadTextureV113(texturePath).settled : Promise.resolve();
+}
+
+function biomaskTextureFrame(
+  context: CanvasRenderingContext2D,
+  fallback: Placement,
+): Placement {
+  try {
+    const { data } = context.getImageData(0, 0, CANVAS_W, CANVAS_H);
+    let left = CANVAS_W, right = -1, top = CANVAS_H, bottom = -1;
+    for (let y = 0; y < CANVAS_H; y += 1) {
+      for (let x = 0; x < CANVAS_W; x += 1) {
+        if (data[(y * CANVAS_W + x) * 4 + 3] < 16) continue;
+        left = Math.min(left, x); right = Math.max(right, x);
+        top = Math.min(top, y); bottom = Math.max(bottom, y);
+      }
+    }
+    if (right >= left && bottom >= top) {
+      return { x: left, y: top, width: right - left + 1, height: bottom - top + 1 };
+    }
+  } catch {
+    // Keep the authored placement when the source pixels cannot be sampled.
+  }
+  return fallback;
 }
 
 function paintAtlasTileV125(
-  ctx:CanvasRenderingContext2D, image:HTMLImageElement, atlas:ChromaticAtlasV125,
+  ctx: CanvasRenderingContext2D, image: HTMLImageElement, atlas: ChromaticAtlasV125, target: Placement,
 ) {
   const sw=image.naturalWidth/atlas.columns, sh=image.naturalHeight/atlas.rows;
   const sx=sw*atlas.column, sy=sh*atlas.row;
-  const scale=Math.max(CANVAS_W/sw,CANVAS_H/sh);
-  const w=sw*scale,h=sh*scale;
-  ctx.drawImage(image,sx,sy,sw,sh,(CANVAS_W-w)/2,(CANVAS_H-h)/2,w,h);
+  const scale = Math.max(target.width / sw, target.height / sh);
+  const w = sw * scale, h = sh * scale;
+  ctx.drawImage(image, sx, sy, sw, sh, target.x + (target.width - w) / 2, target.y + (target.height - h) / 2, w, h);
 }
-function paintCover(ctx:CanvasRenderingContext2D,image:HTMLImageElement) {
-  const scale=Math.max(CANVAS_W/image.naturalWidth,CANVAS_H/image.naturalHeight);
-  const w=image.naturalWidth*scale,h=image.naturalHeight*scale;
-  ctx.drawImage(image,(CANVAS_W-w)/2,(CANVAS_H-h)/2,w,h);
+function paintCover(ctx: CanvasRenderingContext2D, image: HTMLImageElement, target: Placement) {
+  const scale = Math.max(target.width / image.naturalWidth, target.height / image.naturalHeight);
+  const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
+  ctx.drawImage(image, target.x + (target.width - w) / 2, target.y + (target.height - h) / 2, w, h);
 }
 
 /**
@@ -79,16 +116,20 @@ export function chromaticCanvasSourceV113(
   channel:ChromaticChannelV113,
   placement?:Placement,
   baseFilter = "none",
+  biomaskZones: PieceColorsV146 | null = null,
 ): HTMLCanvasElement | null {
   const material=chromaticCanvasDescriptorV113(chromatics,channel);
   const safe=normalizeHunterChromaticsV113(chromatics);
   const selected=getChromaticMaterialV113(channel,safe[CHANNEL_FIELDS[channel].material]);
   const atlas=selected?.atlas;
-  const texture=material.texturePath ? textureForV113(material.texturePath) : null;
-  if (!material.color && !texture) return null;
+  const load = material.texturePath ? loadTextureV113(material.texturePath) : null;
+  const texture = load?.status === "ready" ? load.image : null;
+  const zones = channel === "biomask" && hasZoneColorsV148(biomaskZones) ? biomaskZones : null;
+  if (!material.color && !texture && !zones) return null;
 
   const key=[
     channel, material.color ?? "", baseFilter,
+    zones ? [zones.primary, zones.secondary, zones.accent, zones.finish].join(":") : "",
     material.texturePath ?? "", texture?"ready":"pending",
     // All 12 studies share one image path; the tile must remain part of the
     // composition cache key or switching skins reuses the previous appearance.
@@ -100,7 +141,7 @@ export function chromaticCanvasSourceV113(
   if(hit)return hit;
   const canvas=document.createElement("canvas");
   canvas.width=CANVAS_W;canvas.height=CANVAS_H;
-  const ctx=canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { willReadFrequently: channel === "biomask" && Boolean(texture) });
   if(!ctx)return null;
   // Grade the original morphology before laying down custom paint. Previously
   // selecting any tint silently disabled the Super/Feral skin correction and
@@ -114,8 +155,9 @@ export function chromaticCanvasSourceV113(
   // material over the tint, making custom swatches ineffective in live hunts.
   // source-atop is essential: neither pass may escape the original sprite alpha.
   if(texture) {
-    if(atlas) paintAtlasTileV125(ctx,texture,atlas);
-    else paintCover(ctx,texture);
+    const frame = channel === "biomask" ? biomaskTextureFrame(ctx, placement ?? RIG_FRAME) : RIG_FRAME;
+    if (atlas) paintAtlasTileV125(ctx, texture, atlas, frame);
+    else paintCover(ctx, texture, frame);
   }
   if(material.color){
     ctx.globalAlpha=texture
@@ -123,6 +165,15 @@ export function chromaticCanvasSourceV113(
       : material.opacity;
     ctx.fillStyle=material.color;
     ctx.fillRect(0,0,CANVAS_W,CANVAS_H);
+  }
+  if (zones) {
+    const overlay = pieceCanvasSourceV148(original, zones, placement, baseFilter, true);
+    if (overlay) {
+      // Keep the material's grain visible inside pigments and leave the
+      // unpainted zones available for the shell finish.
+      ctx.globalAlpha = texture ? 0.58 : 1;
+      ctx.drawImage(overlay, 0, 0);
+    }
   }
   ctx.globalCompositeOperation="source-over";
   ctx.globalAlpha=1;

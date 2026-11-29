@@ -327,7 +327,7 @@ import {
   type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
 } from "./systems/huntingHoundsV147";
 import { BRECHE_HOUND_ID_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
-import { pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import { HuntWristcomp } from "./HuntWristcomp";
 import {
   EMPTY_WRISTCOMP, WRISTCOMP_SCAN, changeWristcompPin, isWristcompState, recordWristcompReading,
@@ -3910,8 +3910,9 @@ function drawRegisteredLayer(
   if (!image) return false;
   const matrix = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId);
   // V146: a piece colour replaces the channel colour for this layer only.
+  const biomask = options.chromatics?.channel === "biomask" ? options.chromatics.appearance : null;
   const layerChromatics = options.chromatics
-    ? options.chromatics.piece
+    ? options.chromatics.piece && !biomask
       ? chromaticsForPieceV146(options.chromatics.appearance, options.chromatics.piece)
       : options.chromatics.appearance.chromaticsV113
     : undefined;
@@ -3920,10 +3921,11 @@ function drawRegisteredLayer(
   const zoneColors = pieceZoneColorsV148(
     options.chromatics?.appearance ?? options.pieceTint?.appearance,
     options.chromatics?.piece ?? options.pieceTint?.piece);
-  const zoned = zoneColors && image instanceof HTMLImageElement
+  const zoned = !biomask && zoneColors && image instanceof HTMLImageElement
     ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter) : null;
   const recolored = zoned ?? (options.chromatics ? chromaticCanvasSourceV113(
-    image, layerChromatics, options.chromatics.channel, options.placement, options.filter
+    image, layerChromatics, options.chromatics.channel, options.placement, options.filter,
+    biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null) : null,
   ) : null);
   // Recolor then paint the decal from a fixed atlas; both passes are source-atop
   // and keep the existing 256x384 authored sprite / bone transform unchanged.
