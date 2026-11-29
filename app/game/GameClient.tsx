@@ -6897,7 +6897,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     aiming={previewAiming}
                   />}
                 </div>
-                <RigStateControls
+                {previewViewV180 !== "rear" && <RigStateControls
                   maskWorn={previewMaskWorn}
                   maskAvailable={save.appearance.biomaskId !== null}
                   gauntletOpen={previewGauntletOpen}
@@ -6911,7 +6911,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     setPreviewBladesExtended((value) => !value)
                   }
                   onAim={() => setPreviewAiming((value) => !value)}
-                />
+                />}
                 <p className="customization-note">
                   Inspecte les deux profils et le plan dorsal. Le dos est encore une maquette technique
                   tant que les sprites arrière 1:1 ne sont pas validés. Retirer le masque
