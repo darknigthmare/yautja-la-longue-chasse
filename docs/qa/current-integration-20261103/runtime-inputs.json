@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3000,
-  "bytes": 1299338227,
+  "files": 3007,
+  "bytes": 1299430988,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -75,8 +75,8 @@
     },
     {
       "path": "app/dev/earth-field-exercise.tsx",
-      "bytes": 2493,
-      "sha256": "153dc5f3981449089114f289445ea06c91e2b05ffd1dbfa715714b776d8a6c6a"
+      "bytes": 2669,
+      "sha256": "be605fc86c7cda4815e025a230d27a98acb9a92f5f92345a8f6b2f565449fc00"
     },
     {
       "path": "app/dev/exercise-fixtures.ts",
@@ -120,8 +120,8 @@
     },
     {
       "path": "app/dev/updates.ts",
-      "bytes": 16045,
-      "sha256": "4bf735f3691c039c00f4d81b38a63017f24b564986713ec771aac193af90cbb4"
+      "bytes": 16244,
+      "sha256": "552594e05b1dc6288a2c44b8ca48acbb66c56298c9f9f77cab59c6573ca1f150"
     },
     {
       "path": "app/dialogues/page.tsx",
@@ -175,13 +175,13 @@
     },
     {
       "path": "app/game/BloodedTempleV174.module.css",
-      "bytes": 2472,
-      "sha256": "871a07381a9cae4c09cbe2de7fdb13ec2da980110f3434dda21573b88c646239"
+      "bytes": 2732,
+      "sha256": "387a05aee3b4c182f5c0a703603457dfb1a1610451ca711709ccd4e1eab67c7f"
     },
     {
       "path": "app/game/BloodedTempleV174.tsx",
-      "bytes": 10207,
-      "sha256": "9dde18349034047b2943a484ad42bb5139821247b76ab4a5b44700598744fe37"
+      "bytes": 12209,
+      "sha256": "9ba48da7e97a49c11c5ea0cb868c3107252fb39b8d35c38d5e7d7fbb428e9f4f"
     },
     {
       "path": "app/game/BuriedCradleApproach.module.css",
@@ -730,8 +730,8 @@
     },
     {
       "path": "app/game/EarthFieldHuntPanel.tsx",
-      "bytes": 2816,
-      "sha256": "f116661fd66b4ab732008f953429edb2d92f6511c2297e787265add696f76511"
+      "bytes": 2842,
+      "sha256": "f4d93c7e1278b76e48713b0ef998cad29010e0526096df2409784d3a09f8c273"
     },
     {
       "path": "app/game/EarthFieldPanel.module.css",
@@ -740,8 +740,8 @@
     },
     {
       "path": "app/game/EarthFieldPanel.tsx",
-      "bytes": 12277,
-      "sha256": "657002635a368f650b3f373b864b2bf3115c1255e7df87141dc8d78ae3ce52e7"
+      "bytes": 12545,
+      "sha256": "d4d2b05c6bcac10148e59ac82af32ac12f5b8242f48402e8244f7140868eb0a6"
     },
     {
       "path": "app/game/EarthOkavangoV171.module.css",
@@ -750,8 +750,8 @@
     },
     {
       "path": "app/game/EarthOkavangoV171.tsx",
-      "bytes": 43419,
-      "sha256": "745867a7335fa8a935d0ddd991c99c5d10903787cebeb432679b91ccd0217c30"
+      "bytes": 43447,
+      "sha256": "03b8407958c05fbc0e1ed8e2e1097b012fd40680cd95146e7fcadd1f5cc04450"
     },
     {
       "path": "app/game/EarthPlanetMapV126.module.css",
@@ -950,8 +950,8 @@
     },
     {
       "path": "app/game/GalaxyMapPanel.tsx",
-      "bytes": 47174,
-      "sha256": "611f545d1ac3d5d8a86ed1a47c2192d9122491571966b17936dad42b8c8a0a3f"
+      "bytes": 52570,
+      "sha256": "c4b651edf2a769c69bea6d7e9af00b281f26163f3470310a8715f07ec3ab2402"
     },
     {
       "path": "app/game/GalaxyRouteDestinationContext.ts",
@@ -960,8 +960,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 491745,
-      "sha256": "9fbcfc85e5cb1180c26f0af4d70155118b7765329643d5427c5209d134d77865"
+      "bytes": 494058,
+      "sha256": "7e6810a8296e70fdf0b0857c0519df1f2d047c5da3be5887bac8a207024370ca"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1060,8 +1060,8 @@
     },
     {
       "path": "app/game/HeritagePanelV152.tsx",
-      "bytes": 7896,
-      "sha256": "81fd6d201f9da9a915f7e9bad3cb53f3b857b76631c56e947f11fc5349372f51"
+      "bytes": 8380,
+      "sha256": "a85b3ac20460504bafe917062d10b8a9897c8bb3ac17acd1f8de64675a5a4d40"
     },
     {
       "path": "app/game/HomeworldAdjutantM029.tsx",
@@ -1715,8 +1715,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 541315,
-      "sha256": "837ff064a758d86da0fcb2e1912975f5c6617180d98d9f79d8cec1fb2cd2ebef"
+      "bytes": 545196,
+      "sha256": "55d62f221803defdea91d74f968726a56ff6a099aac069287d76e05036e261d9"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -1830,8 +1830,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 109239,
-      "sha256": "47fad65be6b2e896774a76dae6c3ca251ed4a9b4032bd2d7315e955984aa99d0"
+      "bytes": 110882,
+      "sha256": "eb42b28c123ebfdb2ddcfaa27dc7dc8e3266516694797230343f47a620b20643"
     },
     {
       "path": "app/game/JungleHunterLayeredV134.module.css",
@@ -1890,8 +1890,8 @@
     },
     {
       "path": "app/game/Mausoleum.tsx",
-      "bytes": 33760,
-      "sha256": "d1ebff1fb7230c39bafa159126b40fad9b598048d301bd6b58491129fec1a61a"
+      "bytes": 34523,
+      "sha256": "3e5d203d51cce110a1d560a59a0a155f5a8572d299cbd6ab1c8a4ab2d0198093"
     },
     {
       "path": "app/game/MausoleumCinemaM058.module.css",
@@ -1925,8 +1925,8 @@
     },
     {
       "path": "app/game/MobilityMountsV153.tsx",
-      "bytes": 13572,
-      "sha256": "42dbe7ed4979c502d22aae51ad0490dda82fcb545b585a51a499f9c5b60fcca3"
+      "bytes": 13964,
+      "sha256": "95c2c366f2b2335e4bb1a80a2f71b01c5dd73184c1cf8e168943ece04fa0344c"
     },
     {
       "path": "app/game/MountExpeditionV153.module.css",
@@ -1940,13 +1940,13 @@
     },
     {
       "path": "app/game/MountRidingYardV156.tsx",
-      "bytes": 21002,
-      "sha256": "3f3542e27d5a5f33493a62ce9110bb7bbbe81c7773a30ae2e22383dbcf0b2a27"
+      "bytes": 21619,
+      "sha256": "febfd2e3be64582cc74ddf4ab680005d2ec017d51d49330f29ceeb169a2a5984"
     },
     {
       "path": "app/game/MountTerrainMapXVIII.tsx",
-      "bytes": 4089,
-      "sha256": "7dae2943bb092444e078bc4d0fb574e33afb1065efe864942e4e8270251e78e3"
+      "bytes": 4779,
+      "sha256": "6df22246c193884c30e6bb6a16e2f3e03df835f9b256c8d7757dfa669bfbb585"
     },
     {
       "path": "app/game/NurseryPrologueScreen.module.css",
@@ -1957,6 +1957,11 @@
       "path": "app/game/NurseryPrologueScreen.tsx",
       "bytes": 32265,
       "sha256": "179d1e6f41cd304552b74da21624e14e6e54e86cfb85e8e67101408564864a3e"
+    },
+    {
+      "path": "app/game/OrbitalSignalsV175.module.css",
+      "bytes": 1363,
+      "sha256": "bea023b080c71b9d338b7439b56ea053a3ed6a85f938f71796d4cd847c1e5b07"
     },
     {
       "path": "app/game/OriginCohortRaceO6.tsx",
@@ -2619,14 +2624,24 @@
       "sha256": "faa33e63b6a64446df04dbb563efb168c8c6d5f4c4d5e46396c4f2c77db7e867"
     },
     {
+      "path": "app/game/WarpContractSceneR2.module.css",
+      "bytes": 1277,
+      "sha256": "ac1138c98a8b723b372ed04071bd9f50c8da4f67d31a1fdd3be1c8dc4f9cf106"
+    },
+    {
+      "path": "app/game/WarpContractSceneR2.tsx",
+      "bytes": 4658,
+      "sha256": "816a43525d66da0598987b6460c83d595a02195d40c5daf8480a50cadd6a2bda"
+    },
+    {
       "path": "app/game/WarpEpochsPanelV165.module.css",
       "bytes": 1799,
       "sha256": "852d3820fa82e49e7141ccaeb5f9a7e9e6ec26c5a249754e3e75cc05ac012769"
     },
     {
       "path": "app/game/WarpEpochsPanelV165.tsx",
-      "bytes": 23554,
-      "sha256": "0f2320f38ac3ad2d14b24bbaf5bb9f63f1135edfa1eb521b0f89571afb98c2dc"
+      "bytes": 25276,
+      "sha256": "5ba6fc71642ebdacc3b19e3b513274e7e18176a85c9b7d82570f1da21a73c439"
     },
     {
       "path": "app/game/WarpFjordScene.module.css",
@@ -4054,6 +4069,11 @@
       "sha256": "fde793c771803951951af55ec5234fc38bdffd1002411643b85d4ec6124dedbc"
     },
     {
+      "path": "app/game/isles/islesBossSpoilsV1.ts",
+      "bytes": 3738,
+      "sha256": "3beabf1ce6819dc94204f7194d5172a46d23e10a0a2602d4633768419f745f55"
+    },
+    {
       "path": "app/game/isles/islesBossV1.ts",
       "bytes": 22444,
       "sha256": "659eb8f0cf609809ee5c02aa281e38661aa50895d517ba32f90c61f5563acf18"
@@ -4130,8 +4150,8 @@
     },
     {
       "path": "app/game/isles/islesSaveV1.ts",
-      "bytes": 5700,
-      "sha256": "585093046e0c6c2108f672ec65fb074bd2327f3f2f0c410356140e5d6fcd45ee"
+      "bytes": 7023,
+      "sha256": "186621433c6757a3751fa6034103fde77dc4483ab5866f977ea0bebdf6985b87"
     },
     {
       "path": "app/game/isles/islesSceneV1.ts",
@@ -4605,8 +4625,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 147049,
-      "sha256": "126f86250cd3da6bddd9ed6c8d8d6fe4f7d7366f8cb9765bb4c4fbd01a07e93b"
+      "bytes": 147352,
+      "sha256": "688ad0a905f19da5dd50774fe9193ba8823f96bb1b5193cf6d8e2126ee5a2572"
     },
     {
       "path": "app/game/ship-level.css",
@@ -4720,8 +4740,8 @@
     },
     {
       "path": "app/game/systems/bloodedTempleV174.ts",
-      "bytes": 15462,
-      "sha256": "4334dcb1257094119bcc5676027d3485d1c248c80b10b22f8c1ce642382da716"
+      "bytes": 17471,
+      "sha256": "32ba1912c752e03e9ec4625523240e15fa12fa546bc9dfc654f4290c02b57ae8"
     },
     {
       "path": "app/game/systems/buriedCradle.ts",
@@ -5605,13 +5625,13 @@
     },
     {
       "path": "app/game/systems/earthFieldContracts.ts",
-      "bytes": 11758,
-      "sha256": "853c434612f44384ca05bc8c3e3d8ed02627449569d52cfa1a1f9fd99afede52"
+      "bytes": 12323,
+      "sha256": "516ee66987ed73c05047d64e7a83cc5ca96112c77a4af98311a0849a198506ba"
     },
     {
       "path": "app/game/systems/earthFieldElder.ts",
-      "bytes": 11027,
-      "sha256": "24d911ed198b4c6996f09f7a1728cbd0f0ded25d2a86e858e3c0849d4f1de502"
+      "bytes": 11919,
+      "sha256": "bec0620bc799bb3bb2635a621f087a3ec5251365fdd8aba2876c78006c2477b1"
     },
     {
       "path": "app/game/systems/earthFieldElite.ts",
@@ -5620,13 +5640,13 @@
     },
     {
       "path": "app/game/systems/earthFieldHunts.ts",
-      "bytes": 15320,
-      "sha256": "072ed3d0d67904912fc6895e3f641c71a889990b5cc391fd295afcbb1e8b91b7"
+      "bytes": 17251,
+      "sha256": "0a78f3129c194574d8551641ab7d495a23651be48076102a4fbd100c0ab7c6b8"
     },
     {
       "path": "app/game/systems/earthFieldJournal.ts",
-      "bytes": 6742,
-      "sha256": "40241c53842c2c38bacf673c3bf3884b5454c60d8f77a508ceca631f553f2f80"
+      "bytes": 7162,
+      "sha256": "b5d63572904fc0e2ac7d52dca4fe643aa5fb517dbd8f6b277c791b538e74924f"
     },
     {
       "path": "app/game/systems/earthFieldTharKesh.ts",
@@ -5640,8 +5660,8 @@
     },
     {
       "path": "app/game/systems/earthOkavangoV171.ts",
-      "bytes": 25955,
-      "sha256": "f7510c75c91475bf87e2b1931a979552c8e32705a489dae2077d6a967652acf5"
+      "bytes": 26700,
+      "sha256": "1d50e140f9b9b67ff955b462f9fb1c5050de5f5d11c596305d120176aa9fb974"
     },
     {
       "path": "app/game/systems/earthPantanal.ts",
@@ -5859,9 +5879,14 @@
       "sha256": "2ae29542fc843d8711b559f7e227a2d7ffff24fb46b1c48276df67743c9b31a8"
     },
     {
+      "path": "app/game/systems/heritageFieldV152.ts",
+      "bytes": 980,
+      "sha256": "92688b079a467390562f297a897d15f17e74f21cca15c6b8b1e770da53d743cd"
+    },
+    {
       "path": "app/game/systems/heritageV152.ts",
-      "bytes": 27895,
-      "sha256": "2a117a98f30ef3f56a90e53327da5a13a527316b7a81cdc157f0d466a75b8b40"
+      "bytes": 32618,
+      "sha256": "bb38fb917e769ddef8fac98ebfe399ca8f49b14b780bc8557603695e8098f3e6"
     },
     {
       "path": "app/game/systems/homeworld.ts",
@@ -7115,13 +7140,13 @@
     },
     {
       "path": "app/game/systems/mobility/mountRidingV156.ts",
-      "bytes": 34373,
-      "sha256": "90d0722185533ae7a15b1967028daa03cff43c0f1e967856436003127469d3b5"
+      "bytes": 34535,
+      "sha256": "fd65bfab6e8e6acb2aba039a982ceb4351b28263d786ffe756c0b9b5cf3f7cc5"
     },
     {
       "path": "app/game/systems/mobility/mountTerrainXVIII.ts",
-      "bytes": 9620,
-      "sha256": "91fc6a0c2ffea39ed63c2615e45bfba634e85043a669c76b88973dcaf1e72577"
+      "bytes": 15645,
+      "sha256": "d78d734e909e7cc140c4743c4fe785f85a291fd194c48807c030b5fc5ab66ce8"
     },
     {
       "path": "app/game/systems/mobility/mountTournamentV156.ts",
@@ -7177,6 +7202,11 @@
       "path": "app/game/systems/nurseryVictoryCompositionV71.ts",
       "bytes": 2108,
       "sha256": "0b6ee167110ef86c0a5d7d1e2643bfaccb54628bac1b847a1d0e020f214658c5"
+    },
+    {
+      "path": "app/game/systems/orbitalSignalsV175.ts",
+      "bytes": 6721,
+      "sha256": "4e0dbb5261a081bbc5f7745c718c3a99d4d9acc6260800935254d0f8cc28c55d"
     },
     {
       "path": "app/game/systems/originCohortRaceO6.ts",
@@ -7945,8 +7975,8 @@
     },
     {
       "path": "app/game/systems/spaceRoutesV159.ts",
-      "bytes": 33040,
-      "sha256": "55739db8fe7db2fd997af2d7d9ff4b311243923f50e45ff0c7c0d1e014dab084"
+      "bytes": 34436,
+      "sha256": "2f1fe9be993834b4b4c9162945d8b9f2d1e828d38b1d07f96c8a6f090091b93d"
     },
     {
       "path": "app/game/systems/successorTrialR2M054.ts",
@@ -8074,9 +8104,14 @@
       "sha256": "db37e31e706829315dbdfe4ec147915e5def434424502c6ab6059ea31d5d08cd"
     },
     {
+      "path": "app/game/systems/warpContractsR2.ts",
+      "bytes": 11473,
+      "sha256": "3ff2effdc28c1d0440b403835114f70b3e9836bf285a9adde1532c5bcd09ca4c"
+    },
+    {
       "path": "app/game/systems/warpEpochsV165.ts",
-      "bytes": 87439,
-      "sha256": "09a8c571323abf431996132bbec4d4f7e0211b65716a2e2939403899eb98379b"
+      "bytes": 92341,
+      "sha256": "4fe937662b2a5fefc914af33af860f8228cc5d622068491fd4ca0a676b2e9e99"
     },
     {
       "path": "app/game/systems/warpFieldJournalV165.ts",
@@ -13420,8 +13455,8 @@
     },
     {
       "path": "scripts/qa-blooded-temple-v174.mjs",
-      "bytes": 9988,
-      "sha256": "a383281ba8acaf9f28c6109cb0368b22cf675b45c4f57d31b7839119d1b7764f"
+      "bytes": 11134,
+      "sha256": "2f60f406458b9c1e44d6c76f377978ad0820be69df1aecfb35b17eda11fe4f64"
     },
     {
       "path": "scripts/qa-campaign-coop-lobby.mjs",
@@ -13510,8 +13545,8 @@
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
-      "bytes": 48734,
-      "sha256": "b6837c575dcadc2e3e498304a3f1a841a4aab1b32776a35967b391b7e808beb8"
+      "bytes": 54551,
+      "sha256": "27f7ec5582ad3402c8d05d98c50346104a8727200dabacc647fc403c5bcfe8f1"
     },
     {
       "path": "scripts/qa-discovery-hud-layout-v112.mjs",
@@ -13900,8 +13935,8 @@
     },
     {
       "path": "tests/blooded-temple-v174.test.mjs",
-      "bytes": 9003,
-      "sha256": "f6b8e18393060d44d7c5a4ea75ab472d7d8aff3fac6145bd3eeb967ddaf844fa"
+      "bytes": 11931,
+      "sha256": "dd8b04290cb17d9e3d90a7e4ebe2ce5c12ea58f62ffc476391ee78fe01b50631"
     },
     {
       "path": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
@@ -14040,8 +14075,8 @@
     },
     {
       "path": "tests/earth-okavango-v171.test.mjs",
-      "bytes": 26430,
-      "sha256": "9b1ff5482f737df9e7426752c794ed092f50d18ed5688b97bd3440f763a91838"
+      "bytes": 26431,
+      "sha256": "e4c56c30b95e45b52dd20e6a181e129c097fbe0791f666fadcef9aa2acaa0eb9"
     },
     {
       "path": "tests/elite-recognition-v174.test.mjs",
@@ -14315,8 +14350,8 @@
     },
     {
       "path": "tests/helpers/elite-recognition-played-v175.mjs",
-      "bytes": 6808,
-      "sha256": "7d4a28d72333ac3ec083b8fe92d393478a0e6737d9f427e4a36296681816d4f2"
+      "bytes": 6904,
+      "sha256": "4e3ba678e3c7e39c626cf885b5872982b1c80f635f1ae768a04a7d6adc05a8f2"
     },
     {
       "path": "tests/helpers/first-interstellar-fixture-v173.mjs",
@@ -14960,8 +14995,8 @@
     },
     {
       "path": "tests/warp-epochs-v165.test.mjs",
-      "bytes": 33056,
-      "sha256": "53c72e51b1837bed2279877863af7d90e10621afba88fdbba717133c58e96ae5"
+      "bytes": 39363,
+      "sha256": "89a4ede4110a82c7962285d17b525c195b5fd4d254377e63d2a3d564d1385bf0"
     },
     {
       "path": "tests/warp-fjord-w01.test.mjs",
