@@ -5338,6 +5338,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "solo-v70" && hydrated && save.soloV70 && <section inert={settingsOpen} data-solo-v70-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
           <FirstHuntSoloV70 key={save.createdAt} checkpoint={save.soloV70.checkpoint} bindings={save.settings.controlBindings}
+            reducedMotion={reducedMotionV90}
             continueTriad={save.prologue?.templeTriadFirstM017 === true && soloV90NeedsScene(save.soloV90)}
             soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
             masterVolume={save.settings.masterVolume} effectsVolume={save.settings.effectsVolume}
