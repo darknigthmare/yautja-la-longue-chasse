@@ -46,6 +46,11 @@ jobs:
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
           tests/hunt-ground-checkpoint-20261129.test.mjs
           tests/hunt-field-guide-v112.test.mjs
+      - name: Print bounded report when present
+        if: always()
+        run: >-
+          node --input-type=module -e 'import fs from "node:fs"; const file=process.env.YAUTJA_GROUND_FALLBACK_REPORT;
+          if(fs.existsSync(file))console.log("GROUND_FALLBACK_REPORT:"+fs.readFileSync(file,"utf8"));'
       - name: Strict lint of this slice
         if: ${{ !cancelled() }}
         run: >-

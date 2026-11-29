@@ -10,6 +10,7 @@ import {renderToStaticMarkup} from "react-dom/server";
 import {build} from "esbuild";
 import ts from "typescript";
 import {createHash} from "node:crypto";
+import {execFileSync} from "node:child_process";
 
 /** One local, loaded ground corridor under the second authored canopy route
  * of swamp-hydra. Initial insertion and one donor carcass are declared fixtures.
@@ -25,6 +26,29 @@ function visit(node){
  ts.forEachChild(node,visit);
 }
 visit(ast);assert.ok(packHandler,"use the actual pause-pack callback");
+const decoder=ast.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text==="deserializeActiveHuntCheckpoint");
+assert.ok(decoder);
+const edits=[];
+function diagnostic(node){
+ if(ts.isReturnStatement(node)&&node.expression?.kind===ts.SyntaxKind.NullKeyword){
+  let owner=node.parent;while(owner&&!ts.isIfStatement(owner))owner=owner.parent;
+  assert.ok(owner,"each decoder rejection has a guard");
+  const clauses=[];
+  function split(expression){
+   if(ts.isBinaryExpression(expression)&&expression.operatorToken.kind===ts.SyntaxKind.BarBarToken){split(expression.left);split(expression.right);}
+   else clauses.push(expression.getText(ast));
+  }
+  split(owner.expression);
+  const checks=clauses.map(expression=>"["+JSON.stringify(expression)+",Boolean("+expression+")]").join(",");
+  edits.push({start:node.getStart(ast)-decoder.getStart(ast),end:node.end-decoder.getStart(ast),
+   text:"return {rejectedAt:"+ast.getLineAndCharacterOfPosition(node.getStart(ast)).line+",checks:["+checks+"].filter(pair=>pair[1])};"});
+ }
+ ts.forEachChild(node,diagnostic);
+}
+diagnostic(decoder);
+let diagnosticSource=decoder.getText(ast);
+for(const edit of edits.sort((a,b)=>b.start-a.start))diagnosticSource=diagnosticSource.slice(0,edit.start)+edit.text+diagnosticSource.slice(edit.end);
+diagnosticSource=diagnosticSource.replace("function deserializeActiveHuntCheckpoint(","function diagnoseGroundCheckpointQa(");
 const compiled=await build({stdin:{contents:source.replace("export default function HuntCanvas","function HuntCanvas")+"\n"+[
  "export {makeGameState,makeEnemy,damageEnemy,stepGame,updateHuntRitesV77,riteContextV77,huntFieldLoadV112,snapshot,",
  "captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint,restoreCheckpoint};",
@@ -36,6 +60,7 @@ const compiled=await build({stdin:{contents:source.replace("export default funct
  "export function groundPackQa(game,mission,action,id){",
  "const setUi=()=>{};const emitPersistence=()=>{};const persistHuntRef={current:null};",
  "const handler="+packHandler.getText(ast)+";handler(action,id);}",
+ diagnosticSource+"\\nexport {diagnoseGroundCheckpointQa};",
 ].join("\n"),resolveDir:fileURLToPath(new URL("../app/game/",import.meta.url)),sourcefile:fileURLToPath(sourceUrl),loader:"tsx"},
  bundle:true,write:false,format:"cjs",platform:"node",jsx:"automatic",loader:{".module.css":"empty"},
  external:["react","react/jsx-runtime","react-dom"],logLevel:"silent"});
@@ -49,7 +74,7 @@ const api=mod.exports,plain=value=>JSON.parse(JSON.stringify(value));
 const report={schemaVersion:1,criterion:"REM112-08",classification:"BOUNDED_NATIVE_GROUND_AND_CHECKPOINT",
  base:"6057558bf639363c909d3c0ea94a5d0efc6553ff",missionId:"swamp-hydra",armorId:"hunter",
  limits:["one local corridor","fixture initial position and donor","no extraction","no GameClient storage","no physical device"],
- executedCommit:process.env.GITHUB_SHA??null,
+ executedCommit:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),
  sourceSha256:{huntCanvas:createHash("sha256").update(source).digest("hex"),
   guide:createHash("sha256").update(await readFile(new URL("../app/game/HuntFieldGuideV112.tsx",import.meta.url))).digest("hex"),
   test:createHash("sha256").update(await readFile(fileURLToPath(import.meta.url))).digest("hex")},
@@ -148,7 +173,7 @@ test("a loaded hunter crosses the second marsh ground corridor, pauses and resum
  const envelope=api.serializeActiveHuntCheckpoint(checkpoint,game.nextCheckpointIndex);
  assert.ok(envelope,"production checksum serializer accepts the real loaded ground state");
  const stored=JSON.stringify(envelope),decoded=api.deserializeActiveHuntCheckpoint(JSON.parse(stored));
- assert.ok(decoded,"JSON storage round trip is valid");
+ assert.ok(decoded,"JSON storage round trip is valid; "+JSON.stringify(api.diagnoseGroundCheckpointQa(JSON.parse(stored))));
  const beforeResume=plain({x:game.player.x,y:game.player.y,health:game.player.health,elapsed:game.elapsed,enemies:game.enemies});
  game=api.restoreCheckpoint(game,decoded.checkpoint,"resume");
  assert.equal(game.paused,true);
@@ -167,4 +192,5 @@ test("a loaded hunter crosses the second marsh ground corridor, pauses and resum
   cargo:plain(game.huntRites.specimensV112),load:plain(api.huntFieldLoadV112(game)),finishedMission:false};
  const output=process.env.YAUTJA_GROUND_FALLBACK_REPORT;
  if(output){await mkdir(path.dirname(output),{recursive:true});await writeFile(output,JSON.stringify(report,null,2)+"\n");}
+ console.log("GROUND_FALLBACK_REPORT:"+JSON.stringify(report));
 });
