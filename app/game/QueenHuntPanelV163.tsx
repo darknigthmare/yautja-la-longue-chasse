@@ -1,10 +1,13 @@
 import {
-  QUEEN_HUNT_CONTRACTS_V163, QUEEN_HUNT_DESCENT_V163, QUEEN_HUNT_RANK_NOTE_V163, queenHuntContractV163,
+  QUEEN_HUNT_CONTRACTS_V163, QUEEN_HUNT_RANK_NOTE_V163, queenHuntContractV163,
   type QueenHuntAccessV163, type QueenHuntStateV163,
 } from "./systems/queenHuntV163";
+import QueenDescentScene from "./QueenDescentScene";
+import type { QueenDescentAction } from "./systems/queenDescent";
 
 export interface QueenHuntPanelV163Props {
   access: QueenHuntAccessV163;
+  descentAccess: QueenHuntAccessV163;
   state: QueenHuntStateV163 | null;
   /** Annonce honnête : les Xénomorphes V7 n'apparaissent qu'à certaines rencontres. */
   nextEncounterShowsXeno: boolean;
@@ -12,13 +15,14 @@ export interface QueenHuntPanelV163Props {
   onTake(contractId: string): void;
   onAbandon(): void;
   onLaunch(): void;
+  onDescent(action: QueenDescentAction, revision: number): void;
   onClose(): void;
 }
 
 const OUTCOME_LABELS = { reussi: "réussi", echoue: "échoué", replie: "repli" } as const;
 const FIRST_QUEEN_LABELS = { non_resolu: "non résolu", reussi: "réussi", echoue: "échoué", replie: "repli" } as const;
 
-export default function QueenHuntPanelV163({ access, state, nextEncounterShowsXeno, busy, onTake, onAbandon, onLaunch, onClose }: QueenHuntPanelV163Props) {
+export default function QueenHuntPanelV163({ access, descentAccess, state, nextEncounterShowsXeno, busy, onTake, onAbandon, onLaunch, onDescent, onClose }: QueenHuntPanelV163Props) {
   const active = state?.activeContract ? queenHuntContractV163(state.activeContract.contractId) : null;
   const results = state?.results ?? [];
   return (
@@ -29,7 +33,7 @@ export default function QueenHuntPanelV163({ access, state, nextEncounterShowsXe
         <p>{QUEEN_HUNT_RANK_NOTE_V163}</p>
         {!access.allowed && (
           <div role="status" data-queen-hunt-locked>
-            <h2>Accès fermé</h2>
+            <h2>Accès aux contrats fermé</h2>
             <ul>{access.missing.map(item => <li key={item}>{item}</li>)}</ul>
           </div>
         )}
@@ -41,7 +45,7 @@ export default function QueenHuntPanelV163({ access, state, nextEncounterShowsXe
               <p>Contenu : {contract.content} · Temps indicatif : {contract.durationMinutes} min</p>
               <p>Récompense prévue par la bible : {contract.rewardText} — non versée dans cette version.</p>
               <p>Exigence (proposée) : réussir la mission support avec un score d’au moins {contract.minimumScore}.</p>
-              <button type="button" className="ghost-button" disabled={busy || !access.allowed || !!state?.activeContract}
+              <button type="button" className="ghost-button" disabled={busy || !access.allowed || !!state?.activeContract || !!state?.descent?.run}
                 onClick={() => onTake(contract.id)}>Prendre ce contrat</button>
             </li>
           ))}
@@ -60,9 +64,8 @@ export default function QueenHuntPanelV163({ access, state, nextEncounterShowsXe
             <button type="button" className="ghost-button" disabled={busy} onClick={onAbandon}>Rendre le contrat</button>
           </div>
         )}
-        <h2>{QUEEN_HUNT_DESCENT_V163.label}</h2>
-        <p data-queen-hunt-descent>{QUEEN_HUNT_DESCENT_V163.rule} {QUEEN_HUNT_DESCENT_V163.leaderboard}</p>
-        <p><strong>{QUEEN_HUNT_DESCENT_V163.status}</strong></p>
+        {active && <p>Règle ou rends le contrat avant d’entrer dans la Descente.</p>}
+        <QueenDescentScene state={state?.descent} locked={!descentAccess.allowed || !!active} busy={busy} onAction={onDescent} />
         <h2>Première reine (jalon commun)</h2>
         <p data-first-queen-resolved={state?.firstQueenResolved.value ?? "non_resolu"}>
           firstQueenResolved : {FIRST_QUEEN_LABELS[state?.firstQueenResolved.value ?? "non_resolu"]}. Seule la reine active de XP-Z12

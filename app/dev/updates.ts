@@ -3,7 +3,7 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
   {
@@ -60,6 +60,13 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     label: "Warp · Tantalus 2204",
     description: "Le module est préparé pour éprouver le dossier Echo‑8 depuis l’interface réelle du Warp.",
     walkthrough: ["Sélectionne Tantalus, ouvre le dossier et prends une décision sur Echo‑8.", "Recommence pour comparer l’autre décision."],
+  },
+  {
+    id: "dev-queen-descent", category: "exercises", kind: "exercise", exercise: "queen-descent",
+    label: "Queen Hunt · Descente",
+    description: "Teste la Descente, une ruche par paliers qui garde les prises remontées dans son registre.",
+    walkthrough: ["Observe les passages menacés et la fenêtre de frappe, puis gagne le palier suivant. Une reine garde le cinquième.",
+      "Remonte pour archiver les prises. Recommence l’essai pour repartir avec un registre vierge."],
   },
   {
     id: "dev-m015", category: "exercises", kind: "exercise", exercise: "recognition",

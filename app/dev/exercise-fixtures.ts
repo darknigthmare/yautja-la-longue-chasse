@@ -141,6 +141,10 @@ function prepareTrophyHall(save: SaveGame): SaveGame {
 export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
   if (id === "dev-trophy-hall") return prepareTrophyHall(save);
   if (id === "dev-mount-tournament") prepareTournamentMount(save);
+  if (id === "dev-queen-descent") {
+    save.prologue = preparedChronicle(save);
+    save.profile = { ...save.profile, rankId: "elite", acquiredRankIdV166: "elite", honor: RANK_THRESHOLDS.elite };
+  }
   if (id === "dev-vehicles" || id === "dev-mounts") {
     save.profile = { ...save.profile, rankId: "blooded", honor: RANK_THRESHOLDS.blooded, clanMarks: 500 };
     save.mobilityV1 = { ...createMobilityLedger(save.createdAt), circulationPermit: id === "dev-vehicles" };

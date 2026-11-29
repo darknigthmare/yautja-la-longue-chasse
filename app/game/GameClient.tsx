@@ -117,7 +117,8 @@ import { recordNpcMissionReportV66 } from "./systems/homeworldNpcMissionsV66";
 import { createGameReserveV66, createGameReserveV104, createGameReserveV107, createGameReserveV108, createGameReserveV109, canAdvanceGameReserveV66, type GameReserveV66State, type GameReserveChoiceV109 } from "./systems/gameReserveV66";
 import { mainMenuModeAccessV81, mainMenuBrowserShipContextV81 } from './systems/mainMenuModesV81';
 import { abandonQueenHuntContractV163, emptyQueenHuntV163, evaluateQueenHuntAccessV163, normalizeQueenHuntV163,
-  QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
+  playQueenDescentV163, QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
+import type { QueenDescentAction } from './systems/queenDescent';
 import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparationFleetV88, type ShipPreparationObservationV88, type ShipPreparationResultV88 } from './systems/shipPreparationV88';
 import { actSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { advanceWarNarrativeR2M035, type WarNarrativeCommandR2M035 } from "./systems/warNarrativeR2M035";
@@ -3751,6 +3752,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // V163 — Queen Hunt : prise, abandon et départ d'un contrat de ruche.
   const queenHuntBusy = campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !!save.planetArrival;
   const queenHuntAccess = evaluateQueenHuntAccessV163(save, mainMenuBrowserShipContextV81(save));
+  const queenDescentAccess = evaluateQueenHuntAccessV163(save, mainMenuBrowserShipContextV81(save), 'descent');
   const openQueenHunt = useCallback(() => {
     const current = saveRef.current;
     const state = normalizeQueenHuntV163(current.queenHuntV163, current.createdAt) ?? (current.queenHuntV163 == null ? emptyQueenHuntV163(current.createdAt) : null);
@@ -3765,6 +3767,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const update = takeQueenHuntContractV163(current.queenHuntV163, current, mainMenuBrowserShipContextV81(current), contractId, new Date().toISOString());
     if (update.accepted && update.changed && !persistSocialProgress({ queenHuntV163: update.state })) {
       setToast("Contrat non confirmé par la sauvegarde."); return;
+    }
+    setToast(update.message);
+  }, [persistSocialProgress]);
+  const playQueenDescent = useCallback((action: QueenDescentAction, revision: number) => {
+    const current = saveRef.current;
+    const update = playQueenDescentV163(current.queenHuntV163, current, mainMenuBrowserShipContextV81(current), action, revision);
+    if (update.changed && !persistSocialProgress({ queenHuntV163: update.state })) {
+      setToast("Progression dans la ruche à confirmer par la sauvegarde.");
+      return;
     }
     setToast(update.message);
   }, [persistSocialProgress]);
@@ -5497,7 +5508,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "queen-hunt" && (
         <Suspense fallback={<DeferredGameScreen />}>
-          <QueenHuntPanelV163 access={queenHuntAccess}
+          <QueenHuntPanelV163 access={queenHuntAccess} descentAccess={queenDescentAccess} onDescent={playQueenDescent}
             state={normalizeQueenHuntV163(save.queenHuntV163, save.createdAt)}
             nextEncounterShowsXeno={isEnemyV7RosterEncounter(QUEEN_HUNT_SUPPORT_MISSION_V163, save.missionProgress[QUEEN_HUNT_SUPPORT_MISSION_V163].attempts)}
             busy={queenHuntBusy} onTake={takeQueenHunt} onAbandon={abandonQueenHunt} onLaunch={launchQueenHunt}
@@ -5961,7 +5972,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   Warp · expéditions temporelles
                 </button>
                 <button type="button" className="ghost-button" data-open-queen-hunt-v163 disabled={queenHuntBusy} onClick={openQueenHunt}>
-                  Queen Hunt · contrats de ruche{queenHuntAccess.allowed ? "" : " (fermé)"}
+                  Queen Hunt · Contrats et Descente{queenHuntAccess.allowed || queenDescentAccess.allowed ? "" : " (fermé)"}
                 </button>
                 <button type="button" className="ghost-button" data-open-buried-cradle
                   disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt}
