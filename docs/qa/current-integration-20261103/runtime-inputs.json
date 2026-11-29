@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 2908,
-  "bytes": 1290637334,
+  "bytes": 1290637369,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -13055,8 +13055,8 @@
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
-      "bytes": 28069,
-      "sha256": "4514d340d04084c40c3a4eed3b085e47803061bd255ecc493f9d46ed07862141"
+      "bytes": 28104,
+      "sha256": "6f8b78eaa2b7107216b04ee35dbca7d5d0953b2d27e3b2e4df72d177a3866b97"
     },
     {
       "path": "scripts/qa-discovery-hud-layout-v112.mjs",

@@ -451,7 +451,7 @@ try {
     await page.locator("[data-dev-appearance-hunt]").click();
     const session = page.locator('[data-dev-session="dev-hunter-appearance"][data-dev-stage="hunt"]');
     await session.locator("canvas.hunt-canvas").waitFor({ timeout: 80000 });
-    const intro = session.getByRole("button", { name: "Commencer la chasse", exact: true });
+    const intro = page.locator("[data-mission-opening-v78]").getByRole("button", { name: "Commencer la chasse", exact: true });
     const running = session.and(page.locator('[data-dev-hunt-elapsed]:not([data-dev-hunt-elapsed="0"])'));
     await intro.or(running).first().waitFor({ timeout: 80000 });
     if (await intro.isVisible()) await intro.click();
