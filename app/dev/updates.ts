@@ -49,6 +49,13 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     walkthrough: ["Engage W‑02, franchis les seuils et essaie la cloche ou le détour.", "Compare la chasse après alerte et la visite discrète dans deux essais."],
   },
   {
+    id: "dev-warp-w03", category: "exercises", kind: "exercise", exercise: "warp",
+    label: "Warp · Le port de 1715",
+    description: "Le module est préparé. Le parcours teste la première reconnaissance du port et l’archivage du relevé.",
+    walkthrough: ["Engage W‑03. Approche de la lanterne, observe le quai et rejoins le repère suivant.",
+      "Copie le relevé avant de retourner à l’ancre. Le vaisseau enregistre le parcours effectué."],
+  },
+  {
     id: "dev-warp-tantalus", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · Tantalus 2204",
     description: "Le module est préparé pour éprouver le dossier Echo‑8 depuis l’interface réelle du Warp.",
@@ -77,7 +84,7 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     id: "dev-hunter-appearance", category: "exercises", kind: "exercise", exercise: "appearance",
     label: "Personnalisation · Peau, dreads, biomasque et armure",
     description: "L’atelier natif réunit les silhouettes, les pigments, les décalques et les matières PHG disponibles.",
-    walkthrough: ["Choisis la peau, les dreads, le biomasque et l’armure. Compare les teintes et les matières dans l’aperçu.",
+    walkthrough: ["Choisis la peau, les dreads, le biomasque et l’armure. Compare les teintes et les matières dans l’aperçu. Dans Lumières, règle le laser puis active la visée.",
       "Essaie les zones du masque et de l’armure, puis applique la parure. Lance une chasse avec la tenue confirmée."],
   },
   {

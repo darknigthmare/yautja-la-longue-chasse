@@ -194,7 +194,8 @@ test("V146 renderers and campaign use the per-piece contract", () => {
   assert.match(hunt, /player\.cloaked \? 1 : state\.camouflageV146/);
   assert.match(hunt, /heavyHitPieceV146\(/);
   assert.match(hunt, /wearV146: \{ heavyPieces/);
-  assert.match(hunt, /lightColorV146\(appearance, "laser"/);
+  assert.match(hunt, /hunterLaserHex\(appearance\)/);
+  assert.match(preview, /hunterLaserHex\(appearance\)/);
   assert.match(hunt, /drawMarksV146\(/);
   assert.match(hunt, /drawSkinPatternV146\(context, assets\.hunterBodyParts\[partId\]/);
   assert.match(hunt, /drawSkinPatternV146\(context, assets\.hunterBodyFull/);

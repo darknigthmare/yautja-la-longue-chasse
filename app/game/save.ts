@@ -106,7 +106,7 @@ import { hasShipInsertionDebit, inspectShipInsertionEnergy } from "./systems/shi
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
-import { inspectWarpEpochsV165, isWarpFjordSuccessorW01, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
+import { inspectWarpEpochsV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
@@ -2349,7 +2349,8 @@ function persistCampaign(
         return failed("save-conflict", previous);
       }
       if (!isWarpSurveySuccessorR2(previous.warpEpochsV165, requested.warpEpochsV165) ||
-          !isWarpFjordSuccessorW01(previous.warpEpochsV165, requested.warpEpochsV165)) {
+          !isWarpFjordSuccessorW01(previous.warpEpochsV165, requested.warpEpochsV165) ||
+          !isWarpHarborSuccessorW03(previous.warpEpochsV165, requested.warpEpochsV165)) {
         return failed("save-conflict", previous);
       }
       if (!keepsFirstLessonO6(previous, requested) ||

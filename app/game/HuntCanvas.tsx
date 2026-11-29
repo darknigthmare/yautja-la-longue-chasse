@@ -316,6 +316,7 @@ import {
   type HuntCompanion, type HuntInsertionState,
 } from "./systems/huntInsertion";
 import { chromaticsForPieceV146, lightColorV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
+import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { camouflageVisibilityV146, heavyHitPieceV146, missionWearV146, wearFilterV146, type CustomizationV146, type HunterMarkIdV146, type SkinPatternIdV146 } from "./systems/hunterCustomizationV146";
 import { armorWearCanvasV172, armorWearPieceIsWornV172, type ArmorWearV172 } from "./hunterArmorWearV172";
 import { markColorV146, markLayerV146, markStrokesV146 } from "./hunterMarksArtV146";
@@ -341,7 +342,6 @@ import type {
   GearId,
   HunterAppearance,
   HonorEvent,
-  LaserColorId,
   Loadout,
   MissionDefinition,
   MissionResult,
@@ -702,7 +702,7 @@ type HunterArmorAssetId =
   | "thighLower"
   | "shin";
 
-type HunterPlasmaAssetId = keyof typeof HUNTER_EQUIPMENT_V3.plasma;
+type HunterPlasmaAssetId = Exclude<keyof typeof HUNTER_EQUIPMENT_V3.plasma, "laser">;
 type HunterGauntletAssetId = keyof typeof HUNTER_EQUIPMENT_V3.gauntlet;
 type HunterWristbladeAssetId =
   keyof typeof HUNTER_EQUIPMENT_V3.wristblades;
@@ -1032,13 +1032,6 @@ interface UiSnapshot {
 const VIEW_WIDTH = 1280;
 const VIEW_HEIGHT = 720;
 
-const LASER_COLOR_HEX: Readonly<Record<LaserColorId, string>> = {
-  crimson: "#ff302a",
-  electric: "#2989ff",
-  amber: "#ffb12b",
-  violet: "#b847ff",
-  cyan: "#40efff",
-};
 const FLOOR_Y = 624;
 const GRAVITY = 1_850;
 
@@ -4663,16 +4656,6 @@ function drawHunterLayered(
       "casterMuzzle",
       { pieceTint: { appearance, piece: "caster" } },
     );
-    if (player.aiming && player.maskOn && appearance.biomaskId && !state.energyWeaponsLocked &&
-      equippedWeapon(loadout, player.activeWeaponSlot).id === "plasma-caster") {
-      drawRegisteredLayer(
-        context,
-        assets.hunterPlasma.laser,
-        frame,
-        "casterMuzzle",
-        { alpha: 0.88 },
-      );
-    }
   }
 
   // Le biomask recouvre la tête du caster comme dans l'aperçu DOM
@@ -4699,6 +4682,17 @@ function drawHunterLayered(
   drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle"));
   if (player.maskOn && appearance.biomaskId) {
     drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId));
+    if (assets.hunterMask) {
+      context.save();
+      context.fillStyle = hunterLaserHex(appearance);
+      context.globalAlpha *= player.aiming ? 0.92 : 0.64;
+      for (const port of hunterLaserEmitter(frame, appearance.biomaskId)) {
+        context.beginPath();
+        context.arc(port.x, port.y, 1.2, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.restore();
+    }
   }
 
   if (state.trophyCarried && state.trophyClaim) {
@@ -4738,7 +4732,6 @@ function drawMarksV146(
 function drawAimAssist(
   context: CanvasRenderingContext2D,
   state: GameState,
-  mission: MissionDefinition,
   loadout: Loadout,
   appearance: HunterAppearance,
 ): void {
@@ -4748,29 +4741,26 @@ function drawAimAssist(
   const activeWeaponId = equippedWeapon(loadout, player.activeWeaponSlot).id;
   const plasma = activeWeaponId === "plasma-caster";
   const activeLock = plasma && !state.energyWeaponsLocked ? state.plasmaLock : null;
-  const handWeaponId = selectedHandWeapon(
-    loadout,
-    player.activeWeaponSlot,
-  );
-  const frame = solvePlayerRigFrame(
-    state,
-    player,
-    handWeaponId === "yautja-bow" ? player.aimAngle : undefined,
-  );
-  const origin = handWeaponId
-    ? frame.anchors.handGrip
-    : frame.anchors.muzzle;
-  const color = lightColorV146(appearance, "laser", LASER_COLOR_HEX[appearance.laserColorId ?? "crimson"] ?? mission.palette.accent);
+  const color = hunterLaserHex(appearance);
   context.save();
   if (player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
-    context.strokeStyle = `${color}c8`;
+    const frame = solvePlayerRigFrame(state, player, activeWeaponId === "yautja-bow" ? player.aimAngle : undefined);
+    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId), target);
+    context.strokeStyle = color;
+    context.fillStyle = color;
     context.lineWidth = 1.25;
-    context.globalAlpha = 0.76;
-    for (const offset of [-7, 0, 7]) {
+    context.globalAlpha = 0.65;
+    for (const { origin, point } of rays) {
       context.beginPath();
-      context.moveTo(origin.x, origin.y + offset * 0.32);
-      context.lineTo(target.x + offset, target.y + offset * 0.3);
+      context.moveTo(origin.x, origin.y);
+      context.lineTo(point.x, point.y);
       context.stroke();
+    }
+    context.globalAlpha = 0.95;
+    for (const { point } of rays) {
+      context.beginPath();
+      context.arc(point.x, point.y, 2.1, 0, Math.PI * 2);
+      context.fill();
     }
   }
   context.globalAlpha = 0.95;
@@ -6410,7 +6400,7 @@ function renderGame(
       reducedMotion,
       heavyWearV146,
     );
-    drawAimAssist(context, state, mission, loadout, appearance);
+    drawAimAssist(context, state, loadout, appearance);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
   if (!hunterInsideShip && meleePhaseLabel) {
@@ -12090,7 +12080,6 @@ export default function HuntCanvas({
         cannon: null,
         barrel: null,
         muzzle: null,
-        laser: null,
       },
       hunterGauntlet: {
         base: null,
@@ -12341,9 +12330,10 @@ export default function HuntCanvas({
       });
     }
 
-    for (const [moduleId, path] of Object.entries(
-      HUNTER_EQUIPMENT_V3.plasma,
-    ) as Array<[HunterPlasmaAssetId, string]>) {
+    for (const [moduleId, path] of Object.entries(HUNTER_EQUIPMENT_V3.plasma) as Array<
+      [keyof typeof HUNTER_EQUIPMENT_V3.plasma, string]
+    >) {
+      if (moduleId === "laser") continue;
       queueImage(path, (image) => {
         assets.hunterPlasma[moduleId] = image;
       });
