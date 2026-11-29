@@ -67,3 +67,6 @@
   font-weight: 700;
 }
 .contact[data-field-contact="quarry"] { background: #185965; }
+.huntMeters { display: flex; flex-wrap: wrap; gap: 0.75rem 1.2rem; }
+.huntMeters label { display: grid; gap: 0.25rem; }
+.huntMeters meter { width: min(100%, 10rem); min-width: 6rem; }

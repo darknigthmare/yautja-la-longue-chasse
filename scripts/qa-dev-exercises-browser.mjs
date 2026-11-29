@@ -84,6 +84,37 @@ try {
     }
     assert.equal(Number(await field.getAttribute("data-" + tag + "-position")), target);
   }
+  async function testWarpEncounter(branch, approach, commands, trophy) {
+    await page.getByRole("button", { name: "Engager le voyage" }).click();
+    const encounter = page.locator('[data-warp-encounter="' + branch + '"]');
+    const action = kind => encounter.locator('[data-encounter-action="' + kind + '"]');
+    await encounter.waitFor();
+    assert.equal(await action("engage").isDisabled(), true);
+    await walkWarp(encounter, "encounter", approach);
+    await action("engage").click();
+    assert.equal(await encounter.getAttribute("data-encounter-phase"), "fight");
+    for (const command of commands) {
+      if (command === "ArrowDown") {
+        await encounter.getByRole("group", { name: "Couloirs de la trouée" }).press(command);
+        assert.equal(await encounter.getAttribute("data-encounter-lane"), "0");
+      } else {
+        await encounter.locator('[data-encounter-move="' + command + '"]').click();
+      }
+    }
+    assert.equal(await encounter.getAttribute("data-encounter-phase"), "recover");
+    await encounter.screenshot({ path: resolve(output, "warp-" + branch + "-champion.png") });
+    assert.equal(await action("recover").isDisabled(), true);
+    await walkWarp(encounter, "encounter", approach + 1);
+    await action("recover").click();
+    assert.equal(await action("return").isDisabled(), true);
+    await walkWarp(encounter, "encounter", 0);
+    await action("return").click();
+    const register = page.locator('[data-warp-encounter-register="' + branch + '"]');
+    await register.waitFor();
+    assert.match(await register.innerText(), trophy);
+    assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-trip"), "none");
+    await register.screenshot({ path: resolve(output, "warp-" + branch + "-trophee.png") });
+  }
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
@@ -253,6 +284,7 @@ try {
     await report.waitFor();
     assert.match(await report.innerText(), /Relevé par le quai principal/);
     assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
+    await testWarpEncounter("W-03", 7, ["guard", "lower", "attack", "raise", "raise", "attack", "lower", "attack"], /Plaque de la chaloupe/);
   });
   await run("ouvertures-w02-et-tantalus", async () => {
     for (const [id, target] of [["dev-warp-w02", "W-02"], ["dev-warp-tantalus", "warp-tantalus-2204"]]) {
@@ -583,6 +615,7 @@ try {
     await register.waitFor();
     assert.match(await register.innerText(), /1719|empreintes/i);
     await register.screenshot({ path: resolve(output, "warp-1719-releve.png") });
+    await testWarpEncounter("W-04", 8, ["guard", "attack", "attack", "guard", "lower", "attack"], /Pointe de défi/);
   });
   await run("warp-1942-reperes-sol-air", async () => {
     await open("dev-warp-w05");
@@ -634,6 +667,7 @@ try {
     assert.match(await register.innerText(), /trois repères aériens/);
     assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
     await register.screenshot({ path: resolve(output, "warp-1942-registre.png") });
+    await testWarpEncounter("W-05", 6, ["attack", "ArrowDown", "attack", "guard", "raise", "raise", "lower", "attack", "attack"], /Insigne de la patrouille/);
   });
   await run("greyback-crique-deux-feux", async () => {
     await open("dev-warp-wgb");
@@ -662,6 +696,7 @@ try {
     assert.match(await register.innerText(), /signe de Greyback/);
     assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
     await register.screenshot({ path: resolve(output, "warp-greyback-registre.png") });
+    await testWarpEncounter("W-GB", 7, ["raise", "attack", "attack", "guard", "lower", "lower", "raise", "raise", "attack"], /Contrepoids de la crique/);
   });
   await run("terre-gobi-reperes-et-extraction", async () => {
     await open("dev-earth-field");

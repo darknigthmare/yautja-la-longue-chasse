@@ -25,6 +25,7 @@ import {
 import { homeworldHeroPlate } from "./systems/homeworldCity";
 import HomeworldModularHunter from "./HomeworldModularHunter";
 import EarthFieldPanel, { EarthFieldRegistry } from "./EarthFieldPanel";
+import EarthArgosEscape, { EarthArgosReportPanel } from "./EarthArgosEscape";
 import { BLOODED_FIELD_ADMISSION, earthFieldContract, type EarthFieldAdmission } from "./systems/earthFieldJournal";
 import { shipTopAssetPath } from "./shipCatalogue";
 import { SHIP_ACQUISITION_BINDING_V89 } from "./systems/shipAcquisitionV89";
@@ -476,6 +477,7 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
   const terrain = useRef<HTMLDivElement>(null);
   const activeField = view.field.active;
   const activeContract = activeField && earthFieldContract(activeField.contractId);
+  const argosOperation = view.field.argos.operation;
   useEffect(() => {
     if (view.phase === "ground" && !view.lionSurvey && !blocked) terrain.current?.focus({ preventScroll: true });
   }, [view.phase, view.lionSurvey, blocked]);
@@ -511,21 +513,28 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
     data-okavango-traces={view.traces.length} data-okavango-water={ground ? water : undefined}>
     <header>
       <div><p className="eyebrow">Sol · Terre</p><h1 id="earth-okavango-title">
-        {activeContract ? activeContract.region : surveyingPantanal ? "Pantanal" : surveyingSundarbans ? "Sundarbans" : view.lionSurvey ? "Plaine des lions" : ground ? "Delta de l’Okavango" : returned ? "Relevé de l’Okavango" : view.orbit ? "Survol de Sol" : "Registre terrestre"}
+        {argosOperation ? "Base ARGOS" : activeContract ? activeContract.region : surveyingPantanal ? "Pantanal" : surveyingSundarbans ? "Sundarbans" : view.lionSurvey ? "Plaine des lions" : ground ? "Delta de l’Okavango" : returned ? "Relevé de l’Okavango" : view.orbit ? "Survol de Sol" : "Registre terrestre"}
       </h1></div>
       <div className={styles.actions}>
         <button type="button" className="ghost-button" onClick={onSettings}>Réglages et sauvegardes</button>
         {!walking && <button type="button" className="ghost-button" disabled={blocked}
           data-okavango-return={returned ? "deck" : "map"} onClick={onClose}>
-          {activeContract ? "Suspendre le contrat" : surveyingEarthSite ? "Suspendre le repérage" : returned ? "Retrouver le pont" : view.lionSurvey ? "Suspendre la reconnaissance" : view.orbit ? "Suspendre le survol" : "Revenir à la carte"}
+          {argosOperation ? "Suspendre la sortie" : activeContract ? "Suspendre le contrat" : surveyingEarthSite ? "Suspendre le repérage" : returned ? "Retrouver le pont" : view.lionSurvey ? "Suspendre la reconnaissance" : view.orbit ? "Suspendre le survol" : "Revenir à la carte"}
         </button>}
       </div>
     </header>
+    {argosOperation && <EarthArgosEscape journal={view.field.argos} blocked={blocked} onOrder={onOrder} />}
     {activeField && activeContract
-      ? <EarthFieldPanel contract={activeContract} view={activeField.view} appearance={appearance} loadout={loadout} blocked={blocked} onOrder={onOrder} />
+      ? <>
+        {activeField.view.argosHealth !== undefined && <p data-earth-argos-health={activeField.view.argosHealth}>
+          Santé tactique · {activeField.view.argosHealth} / 100. Évite le feu de la patrouille ARGOS.
+        </p>}
+        <EarthFieldPanel contract={activeContract} view={activeField.view} appearance={appearance} loadout={loadout} blocked={blocked} onOrder={onOrder} />
+      </>
       : earthFieldAvailableAtRegistry(view) && <EarthFieldRegistry journal={view.field} admission={fieldAdmission}
         priorSurveys={earthPriorSurveyIds(view)} blocked={blocked} onOrder={onOrder} />}
-    {!activeContract && <>
+    {!activeContract && !argosOperation && <>
+    {earthFieldAvailableAtRegistry(view) && <EarthArgosReportPanel journal={view.field.argos} blocked={blocked} onOrder={onOrder} />}
     {view.sundarbans && <SundarbansSurveyPanel survey={view.sundarbans} appearance={appearance} loadout={loadout}
       blocked={blocked} onOrder={onOrder} />}
     {canPrepareSundarbans(view) && <section className={styles.log} aria-label="Contrats des Sundarbans">
