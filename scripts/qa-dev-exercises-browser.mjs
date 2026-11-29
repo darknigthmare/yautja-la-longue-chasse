@@ -87,7 +87,11 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.equal(await page.locator("[data-dev-card]").count(), 24);
+    assert.ok(await page.locator("[data-dev-card]").count() >= 28);
+    await page.locator('[data-dev-launch="dev-earth-field"]').waitFor();
+    await page.locator('[data-dev-launch="dev-mounts-expeditions"]').waitFor();
+    await page.locator('[data-dev-launch="dev-warp-w05"]').waitFor();
+    await page.locator('[data-dev-launch="dev-warp-wgb"]').waitFor();
     await page.locator('[data-dev-launch="dev-warp-w04"]').waitFor();
     await page.locator('[data-dev-launch="dev-queen-descent"]').waitFor();
     await page.locator("[data-dev-search]").fill("Smart Disc");
@@ -579,6 +583,111 @@ try {
     await register.waitFor();
     assert.match(await register.innerText(), /1719|empreintes/i);
     await register.screenshot({ path: resolve(output, "warp-1719-releve.png") });
+  });
+  await run("warp-1942-reperes-sol-air", async () => {
+    await open("dev-warp-w05");
+    await page.getByRole("button", { name: "Engager le voyage" }).click();
+    const field = page.locator("[data-warp-airfield]");
+    const action = stage => field.locator('[data-w05-action="' + stage + '"]');
+    await field.waitFor();
+    assert.equal(await action("observed").isDisabled(), true);
+    const terrain = field.getByRole("group", { name: "Hangar et piste" });
+    await terrain.focus();
+    for (let step = 0; step < 4; step++) await page.keyboard.press("ArrowRight");
+    await action("observed").click();
+    await walkWarp(field, "w05", 8);
+    await action("powered").click();
+    await walkWarp(field, "w05", 12);
+    assert.equal(await action("logged").isDisabled(), true);
+    await field.locator('[data-w05-dial="anneau"]').click();
+    await action("logged").click();
+    await walkWarp(field, "w05", 13);
+    assert.equal(await field.locator('[data-w05-walk="right"]').isDisabled(), true);
+    await field.locator("[data-w05-cover]").click();
+    async function waitForShadow() {
+      for (let attempt = 0; attempt < 3 && await field.getAttribute("data-w05-phase") !== "2"; attempt++) {
+        await field.locator("[data-w05-wait]").click();
+      }
+      assert.equal(await field.getAttribute("data-w05-phase"), "2");
+    }
+    await waitForShadow();
+    await walkWarp(field, "w05", 18);
+    await action("launched").click();
+    assert.equal(await action("cloud").isDisabled(), true);
+    const sky = field.getByRole("group", { name: "Couloirs du vol de reconnaissance" });
+    await sky.focus();
+    await page.keyboard.press("ArrowDown");
+    await action("cloud").click();
+    await field.locator('[data-w05-altitude="haut"]').click();
+    await action("wake").click();
+    await field.locator('[data-w05-altitude="milieu"]').click();
+    await action("ridge").click();
+    await field.screenshot({ path: resolve(output, "warp-1942-vol.png") });
+    await field.locator('[data-w05-altitude="bas"]').click();
+    await action("landed").click();
+    await walkWarp(field, "w05", 16);
+    await waitForShadow();
+    await walkWarp(field, "w05", 0);
+    await action("returned").click();
+    const register = page.locator("[data-warp-airfield-register]");
+    await register.waitFor();
+    assert.match(await register.innerText(), /trois repères aériens/);
+    assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
+    await register.screenshot({ path: resolve(output, "warp-1942-registre.png") });
+  });
+  await run("greyback-crique-deux-feux", async () => {
+    await open("dev-warp-wgb");
+    await page.getByRole("button", { name: "Engager le voyage" }).click();
+    const field = page.locator("[data-warp-greyback]");
+    const action = stage => field.locator('[data-greyback-action="' + stage + '"]');
+    await field.waitFor();
+    await walkWarp(field, "greyback", 4);
+    await action("observed").click();
+    await walkWarp(field, "greyback", 8);
+    assert.equal(await field.locator('[data-greyback-walk="right"]').isDisabled(), true);
+    await field.locator("[data-greyback-crouch]").click();
+    await walkWarp(field, "greyback", 9);
+    assert.equal(await action("matched").isDisabled(), true);
+    await field.locator('[data-greyback-signal="0"]').click();
+    await field.locator('[data-greyback-signal="1"]').click();
+    await action("matched").click();
+    await walkWarp(field, "greyback", 14);
+    await action("freed").click();
+    await walkWarp(field, "greyback", 17);
+    await action("traced").click();
+    await walkWarp(field, "greyback", 0);
+    await action("returned").click();
+    const register = page.locator("[data-warp-greyback-register]");
+    await register.waitFor();
+    assert.match(await register.innerText(), /signe de Greyback/);
+    assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
+    await register.screenshot({ path: resolve(output, "warp-greyback-registre.png") });
+  });
+  await run("terre-gobi-reperes-et-extraction", async () => {
+    await open("dev-earth-field");
+    const selection = page.getByRole("combobox", { name: "Contrat terrestre", exact: true });
+    await selection.waitFor();
+    assert.equal(await selection.locator("option").count(), 56);
+    await selection.selectOption("T-CT-13A");
+    const field = page.locator('[data-earth-field-active="T-CT-13A"]');
+    await field.waitFor();
+    assert.equal(await field.locator("[data-earth-field-extract]").isEnabled(), false);
+    const board = field.getByRole("group", { name: "Terrain de chasse", exact: true });
+    for (const command of "RRRRDMCIRRRUTIRRRIX") {
+      const key = ({ R: "ArrowRight", L: "ArrowLeft", U: "ArrowUp", D: "ArrowDown" })[command];
+      if (key) await board.press(key);
+      else if (command === "M") await field.locator('[data-earth-field-visor="movement"]').click();
+      else if (command === "T") await field.locator('[data-earth-field-visor="thermal"]').click();
+      else if (command === "C") await field.locator("[data-earth-field-crouch]").click();
+      else if (command === "I") await field.locator("[data-earth-field-interact]").click();
+      else if (command === "X") await field.locator("[data-earth-field-extract]").click();
+    }
+    const archive = page.locator('[data-earth-field-archive="T-CT-13A"]');
+    await archive.waitFor();
+    await archive.screenshot({ path: resolve(output, "terre-gobi-archive.png") });
+    await page.getByRole("button", { name: "Recommencer ce terrain", exact: true }).click();
+    await field.waitFor();
+    assert.equal(await archive.count(), 0);
   });
   await run("campagne-et-stockage-preserves", async () => {
     const data = await page.evaluate(() => ({

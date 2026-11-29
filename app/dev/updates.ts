@@ -3,7 +3,7 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
   {
@@ -23,6 +23,12 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     label: "Montures · épreuves et sortie",
     description: "La même écurie avec 500 marques, aucune monture et un rang Blooded de test.",
     walkthrough: ["Choisis Kha’Rha ou une autre monture accessible dans le registre et termine ses étapes de recrutement.", "Prépare la monture, puis chevauche jusqu’au sas et vérifie le lien et la fatigue. Le sauvetage de Stoneback se joue avec un profil Elite en campagne."],
+  },
+  {
+    id: "dev-mounts-expeditions", category: "exercises", kind: "exercise", exercise: "mobility",
+    label: "Montures · dix expéditions de terrain",
+    description: "Un registre vide, un rang Elder, 40 000 d’honneur de campagne et 2 000 marques permettent d’essayer chaque parcours.",
+    walkthrough: ["Filtre les montures et ouvre une fiche de Swamp Strider à Storm Runner. Avance jusqu’aux postes et confirme le recrutement une fois les épreuves terminées.", "Atteins BOND 50, monte et vérifie que l’essai reprend à la bonne position après une pause. Le Blood Beast roule hors de la cité et la Grande Bête exige trois sceaux."],
   },
   {
     id: "dev-mount-tournament", category: "exercises", kind: "exercise", exercise: "mobility",
@@ -62,10 +68,29 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     walkthrough: ["Engage W‑04 et rejoins l’éperon pour lire le vent.", "Approche la coulée, accroupis-toi pour relever les empreintes et retourne à l’ancre."],
   },
   {
+    id: "dev-warp-w05", category: "exercises", kind: "exercise", exercise: "warp",
+    label: "Warp · Le carnet des trois feux, 1942",
+    description: "Repérage du hangar et vol de reconnaissance avant le retour à pied.",
+    walkthrough: ["Lis les signaux, alimente la table et règle le carnet.", "Traverse la piste à couvert pendant un battement sombre, relève les trois couloirs en vol et rapporte le carnet à l’ancre."],
+  },
+  {
+    id: "dev-warp-wgb", category: "exercises", kind: "exercise", exercise: "warp",
+    label: "Warp · La crique de Greyback",
+    description: "Approche sous le ponton, jeu de deux lanternes et relevé de la piste.",
+    walkthrough: ["Observe la crique. Reste à couvert et reproduis les deux éclats.", "Ouvre l’issue d’Inés, relève le signe et rends le rapport à l’ancre."],
+  },
+  {
     id: "dev-warp-tantalus", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · Tantalus 2204",
     description: "Le module est préparé pour éprouver le dossier Echo‑8 depuis l’interface réelle du Warp.",
     walkthrough: ["Sélectionne Tantalus, ouvre le dossier et prends une décision sur Echo‑8.", "Recommence pour comparer l’autre décision."],
+  },
+  {
+    id: "dev-earth-field", category: "exercises", kind: "exercise", exercise: "earth-field",
+    label: "Terre · Contrats tactiques",
+    description: "Ouvre les terrains de la Terre dans une session temporaire et éprouve leurs commandes.",
+    walkthrough: ["Choisis un contrat et rejoins son premier repère au clavier ou avec les boutons de déplacement.",
+      "Observe les fenêtres et les dangers, effectue les gestes demandés puis retourne à un dépôt pour lire le débrief."],
   },
   {
     id: "dev-queen-descent", category: "exercises", kind: "exercise", exercise: "queen-descent",

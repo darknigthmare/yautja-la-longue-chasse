@@ -330,7 +330,7 @@ Technologie du vaisseau prototype de la Rogue Space Tribe (voir « Warp gate d'a
 | W-02 | Japon féodal, 1629 (duel des frères en 1609) (*Killer of Killers*) | château de nuit, duel au sabre |
 | W-03 | 1715 (pistolet de *Predator 2*) | Première reconnaissance du port et archivage du relevé jouables. Chasse et trophée du capitaine à produire. |
 | W-04 | Grandes Plaines, 1719 (*Prey*) | Première reconnaissance jouable. La chasse finale et le contrat rejouable restent à produire. |
-| W-05 | 1942 (*Killer of Killers*) | ciel et terrain de bataille aérienne |
+| W-05 | 1942 (*Killer of Killers*) | Reconnaissance de l’aérodrome et relevé en vol jouables. La chasse du champion garde son suivi. |
 
 Règles du classeur conservées (WARP-R01 → R24). Musique : MUS-43, MUS-44.
 
@@ -3474,3 +3474,15 @@ Le périmètre des 68 fiches de campagne reste à 67 raccordées et une partiell
 Les 60 contrats territoriaux et issues Elder figurent séparément dans l’inventaire. Quatre ont leur reconnaissance jouable et les 56 autres restent au stade de la fiche de mission. Les dix montures dont le recrutement reste à créer gardent également une entrée par espèce.
 
 [Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Suivi du lot XVI](../../production/YAUTJA_LOTS_P0_P3_LOT16_20261121.xlsx)
+
+## Lot XVII · Contrats terrestres, expéditions des montures et Warp
+
+**Terre.** Les 56 fiches sans parcours ont reçu un terrain tactique avec déplacement, gestes situés, vision, couverture, débrief et reprise. Les quatre repérages antérieurs conservent leurs règles. Les parcours sont regroupés par rang au Registre terrestre. Le banc `/dev?lieu=dev-earth-field` ouvre leurs terrains dans une partie temporaire.
+
+Les conditions de Patagonie lisent les décisions à Norilsk et dans le Brooks Range. Le terrain du renégat se joue au banc. En campagne, son admission attend la preuve d’une chasse terrestre de Thar-Kesh. L’Indice du registre provient des preuves d’exposition des nouveaux parcours. Les boss physiques, l’évasion d’ARGOS et les récompenses des fiches complètes gardent un suivi distinct.
+
+**Montures.** Les dix recrutements ouverts rejoignent le registre V153, avec parcours de terrain, preuve de confiance, dressage et chevauchée V156. Chaque monture reçoit son portrait original transparent et sa source. Le banc `/dev?lieu=dev-mounts-expeditions` permet de rejouer ces épreuves.
+
+**Warp.** W‑05 est un relevé de 1942 du hangar à la piste, puis des couloirs aériens à l’ancre. La crique de Greyback demande de lire les lanternes à couvert et de guider Inés jusqu’à sa sortie. Les rapports ne sont archivés qu’au retour réussi. Les champions, leurs trophées et les contrats rejouables restent ouverts.
+
+[Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XVII](../../production/YAUTJA_LOTS_P0_P3_LOT17_20261121.xlsx)

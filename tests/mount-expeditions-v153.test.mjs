@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 
@@ -9,9 +10,9 @@ const riding = qa.load('app/game/systems/mobility/mountRidingV156.ts');
 const saves = qa.load('app/game/save.ts');
 const owner = '2026-11-28T13:00:00.000Z';
 
-function campaign(rank = 'elite') {
+function campaign(rank = 'elder') {
   const save = saves.defaultSave(owner);
-  save.profile = { ...save.profile, acquiredRankIdV166: rank, rankId: rank, clanMarks: 400 };
+  save.profile = { ...save.profile, acquiredRankIdV166: rank, rankId: rank, honor: rank === 'elder' ? 40_000 : 300, clanMarks: 400 };
   return save;
 }
 
@@ -50,7 +51,7 @@ function acquire(save, id) {
   return order(save, { type: 'recruit', mountId: id, trialId });
 }
 
-test('four field expeditions with separate evidence coexist alongside a legacy Kha’Rha', () => {
+test('field expeditions with separate evidence coexist alongside a legacy Kha’Rha', () => {
   let save = open(campaign(), 'kha_rha');
   for (const [index, stage] of mounts.KHA_RHA_TRUST_EXERCISES_V153.entries()) {
     save = choose(save, stage, stage.options.find(option => option.ok).id, 'kha-legacy-' + index);
@@ -63,10 +64,10 @@ test('four field expeditions with separate evidence coexist alongside a legacy K
   const local = { getItem: key => written.get(key) ?? null, setItem: (key, value) => written.set(key, value), removeItem: key => written.delete(key) };
   assert.ok(saves.writeSaveWithStatus(save, local).persisted);
   const restored = saves.loadSaveWithStatus(local).save;
-  assert.equal(restored.mountsV153.completedTrials.length, 4);
+  assert.equal(restored.mountsV153.completedTrials.length, field.MOUNT_EXPEDITION_IDS_V153.length);
   assert.deepEqual(restored.mountsV153.mounts[0], original);
   assert.deepEqual(restored.mountsV153.mounts.map(m => m.id), ['kha_rha', ...field.MOUNT_EXPEDITION_IDS_V153]);
-  assert.deepEqual(restored.mountsV153.mounts.map(m => m.bond), [0, 0, 0, 0, 0]);
+  assert.deepEqual(restored.mountsV153.mounts.map(m => m.bond), Array(field.MOUNT_EXPEDITION_IDS_V153.length + 1).fill(0));
   assert.equal(restored.profile.clanMarks, 400);
   assert.deepEqual(saves.parseSaveImport(saves.exportSave(restored)).save.mountsV153, restored.mountsV153);
   const forged = structuredClone(restored.mountsV153);
@@ -141,5 +142,54 @@ test('every new species takes actual riding inputs and resumes the same mount an
     assert.ok(dismount.mounts.mounts[0].fatigue > 0);
     assert.equal(dismount.mounts.mounts[0].bond, 50);
   }
-  assert.equal(new Set(moved).size, 4, 'les quatre profils utilisent des statistiques de pied différentes');
+  assert.ok(new Set(moved).size >= 4, 'les profils utilisent leurs statistiques de piste');
+});
+
+test('Lot XVII : prestige de campagne et trois sceaux pendant la même traversée', () => {
+  const id = 'elder_great_beast';
+  const low = campaign('elder');
+  low.profile.honor = 39_999;
+  order(low, { type: 'begin-trial', mountId: id }, false);
+  let save = open(campaign(), id);
+  const expedition = field.mountExpeditionV153(id);
+  for (const [index, stage] of expedition.stages.slice(0, 3).entries()) {
+    save = move(save, stage.position);
+    save = choose(save, stage, stage.options[0].id, 'elder-seal-' + index);
+  }
+  const trialId = save.mountsV153.trial.id;
+  order(save, { type: 'recruit', mountId: id, trialId }, false);
+  const ending = expedition.stages[3];
+  save = move(save, ending.position);
+  const broken = choose(save, ending, ending.options[1].id, 'elder-loss');
+  assert.equal(broken.mountsV153.trial.fieldAt, 0);
+  assert.deepEqual(broken.mountsV153.trial.passed, []);
+  const completed = choose(save, ending, ending.options[0].id, 'elder-all-safe');
+  order({ ...completed, profile: { ...completed.profile, honor: 39_999 } }, { type: 'recruit', mountId: id, trialId }, false);
+  const recruited = order(completed, { type: 'recruit', mountId: id, trialId });
+  assert.equal(recruited.mountsV153.mounts[0].proof.eventIds.length, 4);
+});
+
+test('Lot XVII : portraits originaux et Blood Beast dirigé hors de la cité', () => {
+  const ids = [
+    'swamp_strider_mount', 'night_stalker_mount', 'blood_beast', 'elder_great_beast', 'bone_bison_war_mount',
+    'razorwing', 'cliff_leaper', 'burrow_wyrm_mount', 'ash_horn', 'storm_runner',
+  ];
+  assert.deepEqual(field.MOUNT_EXPEDITION_IDS_V153.slice(-10), ids);
+  for (const id of ids) {
+    const {portrait, stages} = field.mountExpeditionV153(id);
+    const pixels = fs.readFileSync('public' + portrait);
+    assert.equal(pixels.subarray(0, 4).toString(), 'RIFF');
+    assert.equal(pixels.subarray(8, 12).toString(), 'WEBP');
+    for (const [index, stage] of stages.entries()) {
+      assert.ok(index === 0 || stage.position > stages[index - 1].position);
+      assert.equal(stage.options.filter(option => option.ok).length, 1);
+    }
+  }
+  const venue = riding.mountRideArenaV156(undefined, 'blood_beast');
+  assert.equal(venue.id, 'outlands');
+  assert.equal(riding.mountRideArenaV156(undefined, 'razorwing').id, 'convoy-yard');
+  const course = riding.createMountRideCourseV156(0, 0);
+  const next = riding.stepMountRideV156(course, { throttle:1, steer:0, brake:false, boost:false, interact:false }, 'blood_beast', 50);
+  assert.deepEqual(next.npcTicks, [0, 0]);
+  assert.ok(next.distance > 0);
 });

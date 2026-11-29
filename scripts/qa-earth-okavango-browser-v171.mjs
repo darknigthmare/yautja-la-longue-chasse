@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { chromium } from "playwright-core";
 import { createServer } from "vite";
 import { okavangoAdmissionV171, OWNER, qa, saves, SHIP } from "../tests/helpers/earth-okavango-fixture-v171.mjs";
+import { solveEarthField } from "../tests/helpers/earth-field-route.mjs";
 
 const output = resolve("outputs/qa-earth-okavango-v171");
 await mkdir(output, { recursive: true });
@@ -405,6 +406,89 @@ try {
   assert.deepEqual(afterPantanal.trophies, afterSundarbans.trophies);
   assert.deepEqual(afterPantanal.missionProgress, afterSundarbans.missionProgress);
   report.checks.push("Le Pantanal a été rejoué dans la campagne. Thermique saturée, relevé en mode Mouvement, vanne déclenchée, reprise au bras d’eau, retour physique et archive du Pantanal après celle des Sundarbans.");
+  const fieldEngine = qa.load("app/game/systems/earthFieldContracts.ts");
+  const fieldCatalogue = qa.load("app/game/systems/earthFieldJournal.ts");
+  const field = id => page.locator('[data-earth-field-active="' + id + '"]');
+  const terrainFor = id => field(id).getByRole("group", { name: "Terrain de chasse" });
+  const fieldArchive = id => earth().locator('[data-earth-field-archive="' + id + '"]').filter({ visible: true }).first();
+  const directions = { left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", down: "ArrowDown" };
+  async function prepareField(id) {
+    const list = earth().locator('[data-earth-field-region="Sundarbans"]');
+    if (await list.getAttribute("open") === null) await list.locator("summary").first().click();
+    await list.locator('[data-earth-field-prepare="' + id + '"]').click();
+    await field(id).waitFor();
+  }
+  async function playFieldAction(id, command) {
+    const session = field(id);
+    switch (command.kind) {
+      case "move": await terrainFor(id).press(directions[command.direction]); break;
+      case "wait": await terrainFor(id).press("Space"); break;
+      case "crouch": await terrainFor(id).press("KeyC"); break;
+      case "mode": await session.locator('[data-earth-field-visor="' + command.mode + '"]').click(); break;
+      case "interact":
+        await session.locator(command.choice ? '[data-earth-field-choice="' + command.choice + '"]' : '[data-earth-field-interact]').click();
+        break;
+      case "extract": await session.locator("[data-earth-field-extract]").click(); break;
+      default: throw Error("Unexpected field order " + command.kind);
+    }
+  }
+
+  const firstField = "T-CT-02C";
+  const firstRoute = solveEarthField(fieldEngine, fieldCatalogue.earthFieldContract(firstField));
+  assert(firstRoute);
+  await prepareField(firstField);
+  assert(await field(firstField).locator("[data-earth-field-extract]").isDisabled());
+  const beforeInvalid = await read();
+  assert.equal(beforeInvalid.earthV171.version, 7);
+  await terrainFor(firstField).press("KeyE");
+  await earth().getByText("Geste indisponible à ce repère.", { exact: true }).waitFor();
+  assert.deepEqual((await read()).earthV171, beforeInvalid.earthV171);
+
+  const checkpoint = Math.floor(firstRoute.orders.length / 2);
+  for (const command of firstRoute.orders.slice(0, checkpoint)) await playFieldAction(firstField, command);
+  const midField = await read();
+  assert(midField.earthV171.orders.length > beforeInvalid.earthV171.orders.length);
+  const resumeView = hydrology.inspectEarthOkavangoV171(midField.earthV171, OWNER).view.field.active.view;
+  await page.reload();
+  await resumeOnDeck();
+  await openMap();
+  await page.locator("[data-galaxy-sol]").click();
+  await field(firstField).waitFor();
+  assert.equal(await field(firstField).getAttribute("data-earth-field-position"), resumeView.x + ":" + resumeView.lane);
+  assert.equal(await field(firstField).getAttribute("data-earth-field-turn"), String(resumeView.turn));
+  assert.equal(await field(firstField).getAttribute("data-earth-field-stance"), resumeView.crouched ? "cover" : "standing");
+  await field(firstField).screenshot({ path: resolve(output, "17-celle-des-racines-terrain.png"), animations: "disabled" });
+  for (const command of firstRoute.orders.slice(checkpoint)) await playFieldAction(firstField, command);
+  await fieldArchive(firstField).waitFor();
+  assert.match((await fieldArchive(firstField).textContent()) ?? "", /Celle-des-Racines reste libre/);
+  await fieldArchive(firstField).screenshot({ path: resolve(output, "18-celle-des-racines-archive.png"), animations: "disabled" });
+  await page.reload();
+  await resumeOnDeck();
+  await openMap();
+  await page.locator("[data-galaxy-sol]").click();
+  await fieldArchive(firstField).waitFor();
+  const afterField = await read();
+  assert.equal(afterField.earthV171.version, 7);
+  const firstArchived = hydrology.inspectEarthOkavangoV171(afterField.earthV171, OWNER).view.field.archives[firstField];
+  assert.equal(firstArchived.choices.decision, "spared");
+  assert.deepEqual(afterField.earthV171.orders.slice(0, afterPantanal.earthV171.orders.length), afterPantanal.earthV171.orders);
+  assert.deepEqual(afterField.firstInterstellarV173, afterPantanal.firstInterstellarV173);
+  assert.deepEqual(afterField.trophies, afterPantanal.trophies);
+  assert.deepEqual(afterField.missionProgress, afterPantanal.missionProgress);
+  assert.equal(afterField.profile.rankId, afterPantanal.profile.rankId);
+  report.checks.push("Celle-des-Racines reprend exactement dans une ancienne partie V6, refuse le geste hors repère sans écrire, archive la tigresse épargnée et conserve le rang, la coque, les prises et les missions.");
+
+  const secondField = "T-CT-02B";
+  const secondRoute = solveEarthField(fieldEngine, fieldCatalogue.earthFieldContract(secondField));
+  assert(secondRoute);
+  await prepareField(secondField);
+  for (const command of secondRoute.orders) await playFieldAction(secondField, command);
+  await fieldArchive(secondField).waitFor();
+  assert.match((await fieldArchive(secondField).textContent()) ?? "", /La fuite vers la mer est interrompue/);
+  const allField = hydrology.inspectEarthOkavangoV171((await read()).earthV171, OWNER).view.field.archives;
+  assert.deepEqual(allField[secondField].completed, ["boat-one", "boat-two", "boat-three"]);
+  assert.equal(allField[firstField].choices.decision, "spared");
+  report.checks.push("Les trois bateaux de La marée haute sont joués en navigation de terrain et au bon cycle de marée. Le retour archive les trois interventions et conserve le précédent contrat.");
   assert.deepEqual(report.errors, []);
   report.passed = true;
   await context.close();

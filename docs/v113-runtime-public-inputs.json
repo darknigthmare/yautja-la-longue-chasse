@@ -31,6 +31,56 @@
       "path": "public/game/quatza-rij/hide.png",
       "bytes": 10153,
       "sha256": "826df71b7646950aee05e8cc08feabd831ac488563d73e29537086fa6c80df7a"
+    },
+    {
+      "path": "public/game/mobility/mounts/41_swamp_strider_mount.webp",
+      "bytes": 7002,
+      "sha256": "4f78a7ec9cf03e0c7f4f040ababb3ebc831e7ed26667fae021a2b9d2c49aacb2"
+    },
+    {
+      "path": "public/game/mobility/mounts/42_night_stalker_mount.webp",
+      "bytes": 6970,
+      "sha256": "bdab9d6094ce01e0b6919004524f11ee20f9f7e28632f3d2126abe0b08eca85c"
+    },
+    {
+      "path": "public/game/mobility/mounts/43_blood_beast.webp",
+      "bytes": 8168,
+      "sha256": "8dc730ba1d157f5a0525d7451501178daa68caec0f2ea9d42900e045cb5fb393"
+    },
+    {
+      "path": "public/game/mobility/mounts/44_elder_great_beast.webp",
+      "bytes": 10866,
+      "sha256": "22b2384a0856fb637f49eaef4abae4ab9139d181cc90c8a448f0956c48213bcc"
+    },
+    {
+      "path": "public/game/mobility/mounts/45_bone_bison_war_mount.webp",
+      "bytes": 8946,
+      "sha256": "fbbe62b39a5e8940c408cc0c8bc39e7dd2b36c1ac3dbf802c7268f3050a994c9"
+    },
+    {
+      "path": "public/game/mobility/mounts/46_razorwing.webp",
+      "bytes": 9506,
+      "sha256": "8c47ec010e905fc381d55fe55fcd62c85add57aa45555ce40d071fb93c788a89"
+    },
+    {
+      "path": "public/game/mobility/mounts/47_cliff_leaper.webp",
+      "bytes": 9436,
+      "sha256": "6e5c41affec33c353abc44a3e89438150843762a06b205abb6801429325fdbf3"
+    },
+    {
+      "path": "public/game/mobility/mounts/48_burrow_wyrm_mount.webp",
+      "bytes": 8254,
+      "sha256": "18959dc87c837dcd527596d8a52c523d2d42fd59f67da2c942e15b9783507964"
+    },
+    {
+      "path": "public/game/mobility/mounts/49_ash_horn.webp",
+      "bytes": 8804,
+      "sha256": "ddf780f7cd53fc7fe5a6c05030f87bf256938b3d401c9a1cc038a781ec8571b8"
+    },
+    {
+      "path": "public/game/mobility/mounts/50_storm_runner.webp",
+      "bytes": 10234,
+      "sha256": "6f70636b9d71230bae1429a960a442c68295f149bd6250e158a6a0fadddddb86"
     }
   ],
   "provenance": [
@@ -53,6 +103,11 @@
       "path": "docs/suivi-production/v113-quatza-rij-20261121/manifest.json",
       "bytes": 2198,
       "sha256": "3355eb75dca1d04ecd6ddc2b9046197299ba5f3163e5c44fc5fe742d1eded96a"
+    },
+    {
+      "path": "docs/suivi-production/v113-montures-lot-xvii-20261129/manifest.json",
+      "bytes": 3199,
+      "sha256": "5e6fd53a80cb59d3cc83dbaf565c9dd898dee2ad094d7dae836d61ea32f2762c"
     }
   ],
   "runtimeAssets": [
@@ -717,8 +772,10 @@
     "public/game/sprites/v93/pit/scar/004-scar-masked-taunt-r2-v93.png",
     "public/game/sprites/v93/pit/scar/006-scar-masked-idle-r2-v93.png",
     "public/game/ui/v112/field-harvest-symbols.svg",
+    "public/game/warp-universe/20261109-p1/185_1942_hangar_fond.png",
     "public/game/warp-universe/20261109-p1/193_japon_cloche_bonsho.png",
     "public/game/warp-universe/20261109-p1/194_caraibes_chaloupe.png",
+    "public/game/warp-universe/20261109-p1/197_1942_generatrice.png",
     "public/game/youth/v48/unblooded-right.png"
   ],
   "originalRuntimeInputs": [
@@ -4028,6 +4085,11 @@
       "sha256": "bea22b01bbf8a6b394932abc705b850e40d5037f077add9e6e347b3b65fee1ad"
     },
     {
+      "path": "public/game/warp-universe/20261109-p1/185_1942_hangar_fond.png",
+      "bytes": 2848131,
+      "sha256": "91f42310111f358f68e80fc9938364742e6c4920361b08b39d1982ccdd7ca8c2"
+    },
+    {
       "path": "public/game/warp-universe/20261109-p1/193_japon_cloche_bonsho.png",
       "bytes": 2124690,
       "sha256": "d636d7fd399bb2dabb1c05caec8213bf28321d4d89fba424767d0e801e1428e0"
@@ -4036,6 +4098,11 @@
       "path": "public/game/warp-universe/20261109-p1/194_caraibes_chaloupe.png",
       "bytes": 2007288,
       "sha256": "d63dc08a4d62b122ea047ce1163526de41bab38e6fdf26585e040fc11de208fc"
+    },
+    {
+      "path": "public/game/warp-universe/20261109-p1/197_1942_generatrice.png",
+      "bytes": 2629467,
+      "sha256": "69880a2d7cb2540e249935cc4c6b452e2fc66dc80d5a318638dc737397b47ecf"
     },
     {
       "path": "public/game/youth/v48/unblooded-right.png",

@@ -1,11 +1,14 @@
 /** Parcours d’obtention proposés à partir des fiches du catalogue du jeu. */
 import type { TrustExerciseV153 } from './mountsV153.ts';
+import { MOUNT_EXPEDITIONS_XVII } from './mountExpeditionsXVII.ts';
 
 export interface MountFieldStageV153 extends TrustExerciseV153 { position: number }
 export interface MountExpeditionV153 {
   title: string;
   route: string;
   portrait: string;
+  minimumHonor?: number;
+  rideVenue?: 'outlands';
   stages: readonly MountFieldStageV153[];
 }
 
@@ -134,6 +137,7 @@ const expeditions: Readonly<Record<string, MountExpeditionV153>> = {
       },
     ],
   },
+  ...MOUNT_EXPEDITIONS_XVII,
 };
 
 export function mountExpeditionV153(id: string): MountExpeditionV153 | undefined {
@@ -141,3 +145,10 @@ export function mountExpeditionV153(id: string): MountExpeditionV153 | undefined
 }
 
 export const MOUNT_EXPEDITION_IDS_V153 = Object.freeze(Object.keys(expeditions));
+
+/** Le prestige doit toujours être acquis à l’ouverture et à la remise de la monture. */
+export function mountExpeditionPrestigeRefusalV153(id: string, honor: number): string | null {
+  const minimum = mountExpeditionV153(id)?.minimumHonor;
+  return minimum !== undefined && (!Number.isSafeInteger(honor) || honor < minimum)
+    ? `Prestige maximal requis · ${minimum.toLocaleString('fr-FR')} honneur.` : null;
+}

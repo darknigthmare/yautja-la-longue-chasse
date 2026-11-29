@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="hide" x1="0" y1="0" x2=".25" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#9b7765"/><stop offset="1" stop-color="#382e2a"/>
+    </linearGradient>
+    <linearGradient id="plate" x2=".6" y2="1">
+      <stop stop-color="#d5ba91"/><stop offset="1" stop-color="#9b7765"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="444" cy="499" rx="320" ry="48" fill="#090c10" opacity=".26"/>
+  <path d="M233 406q97-51 206-21l155 20-44 54-234 12-70-21z" fill="#382e2a" stroke="#171c22" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M92 405q71-74 171-82 98-64 180-50 88 22 145-26l53-74 50-27 55 11 77 51-10 29-60 18 65 22 2 29-69 9 38 33-17 25-85-48-58 5-64 55q-61 49-192 24-100-33-186 4l-68 8z" fill="url(#hide)" stroke="#171c22" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M184 343l78-38 44 36-66 65-60-6z M253 304l77-28 41 49-65 70-58-26z M330 276l84-7 39 47-67 88-53-35z M414 269l68 20 68 38-43 68-80-4z M518 275l75-37 53 40-48 81-78 22z M608 215l54-55 83 7 38 26-67 37 45 56-68 16-69-26z M654 183l43-25 49 20-30 40z" fill="url(#plate)" stroke="#382e2a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M732 202l29 10-33 9z M675 225l20 8-26 13z M382 307l31-9 22 13-16 19z M549 323l37-16-8 27-27 12z" fill="#d5ba91" opacity=".94"/>
+</svg>

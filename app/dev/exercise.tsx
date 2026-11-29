@@ -26,6 +26,7 @@ const DevAppearanceExercise = lazy(() => import("./appearance-exercise"));
 const HunterRigPreview = lazy(() => import("../game/HunterRigPreview"));
 const MobilityGarage = lazy(() => import("../game/MobilityGarage"));
 const WarpEpochsPanelV165 = lazy(() => import("../game/WarpEpochsPanelV165"));
+const DevEarthFieldExercise = lazy(() => import("./earth-field-exercise"));
 const QueenDescentScene = lazy(() => import("../game/QueenDescentScene"));
 
 const COOP_ROOM = "d".repeat(32);
@@ -170,6 +171,7 @@ export default function DevExerciseScene({
             ...(outcome.prologue ? { prologue: outcome.prologue } : {}) });
           return outcome;
         }} />}
+      {exercise === "earth-field" && <DevEarthFieldExercise save={save} suspended={suspended} />}
       {exercise === "queen-descent" && <QueenDescentScene state={save.queenHuntV163?.descent} locked={false} busy={suspended}
         onAction={(action, revision) => {
           if (suspended) return;
