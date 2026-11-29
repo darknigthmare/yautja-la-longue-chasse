@@ -284,6 +284,7 @@ try {
     await report.waitFor();
     assert.match(await report.innerText(), /Relevé par le quai principal/);
     assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
+    await testWarpEncounter("W-03", 7, ["guard", "lower", "attack", "raise", "raise", "attack", "lower", "attack"], /Plaque de la chaloupe/);
   });
   await run("ouvertures-w02-et-tantalus", async () => {
     for (const [id, target] of [["dev-warp-w02", "W-02"], ["dev-warp-tantalus", "warp-tantalus-2204"]]) {
@@ -614,6 +615,7 @@ try {
     await register.waitFor();
     assert.match(await register.innerText(), /1719|empreintes/i);
     await register.screenshot({ path: resolve(output, "warp-1719-releve.png") });
+    await testWarpEncounter("W-04", 8, ["guard", "attack", "attack", "guard", "lower", "attack"], /Pointe de défi/);
   });
   await run("warp-1942-reperes-sol-air", async () => {
     await open("dev-warp-w05");
