@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { argos, captureOrders, command, earth, earthArgosCampaign, field, move, prepare } from "./helpers/earth-argos-fixture.mjs";
+import { saves } from "./helpers/earth-okavango-fixture-v171.mjs";
+import { admittedEarthArgosFixture, argos, captureOrders, command, earth, earthArgosCampaign, field, move, prepare } from "./helpers/earth-argos-fixture.mjs";
 
 const wait = command({ kind: "tick" });
 const action = kind => command({ kind });
@@ -115,4 +116,33 @@ test("Clan comes at fifteen minutes, abandoned tech is recoverable, and the debt
   assert.deepEqual(after.report.recoveredLater, ["gauntlet", "arsenal"]);
   assert.equal(after.honorLoss, before.honorLoss);
   assert.equal(earth.commitEarthOkavangoV171(campaign.state, action("recover"), campaign.access).accepted, false);
+});
+
+test("The campaign write charges confirmed ARGOS losses once and retries a failed write safely", () => {
+  const campaign = earthArgosCampaign({ fixture: admittedEarthArgosFixture(), admitted: true });
+  campaign.capture();
+  campaign.apply(...Array.from({ length: 59 }, () => wait));
+  let refuse = false;
+  const disk = new Map();
+  const storage = {
+    getItem: key => disk.get(key) ?? null,
+    setItem(key, value) { if (refuse && key === saves.SAVE_STORAGE_KEY) throw Error("quota"); disk.set(key, value); },
+    removeItem: key => disk.delete(key),
+  };
+  const checked = saves.writeSaveWithStatus({ ...campaign.save, earthV171: campaign.state }, storage);
+  assert.ok(checked.persisted, checked.failure);
+  campaign.apply(wait);
+  const requested = { ...checked.save, earthV171: campaign.state };
+  refuse = true;
+  const failed = saves.writeSaveWithStatus(requested, storage);
+  assert.equal(failed.persisted, false);
+  assert.equal(saves.loadSave(storage).profile.honor, checked.save.profile.honor);
+  refuse = false;
+  const settled = saves.writeSaveWithStatus(requested, storage);
+  assert.ok(settled.persisted, settled.failure);
+  assert.equal(settled.save.profile.honor, checked.save.profile.honor - 175);
+  assert.deepEqual(saves.loadSave(storage).earthV171, settled.save.earthV171);
+  const repeated = saves.writeSaveWithStatus(settled.save, storage);
+  assert.ok(repeated.persisted, repeated.failure);
+  assert.equal(repeated.save.profile.honor, settled.save.profile.honor);
 });
