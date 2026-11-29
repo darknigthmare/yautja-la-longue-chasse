@@ -1,8 +1,8 @@
 {
   "date": "2026-11-27",
   "depot": "darknigthmare/yautja-la-longue-chasse",
-  "refMain": "f4e3b676190adfff51d511a280f990882372eab8",
-  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f4e3b676190adfff51d511a280f990882372eab8/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+  "refMain": "01b0357e960fdc6035715b12baa9f84aa0f7b4df",
+  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/01b0357e960fdc6035715b12baa9f84aa0f7b4df/docs/campagne/BIBLE_DE_CAMPAGNE.md",
   "methode": "Comparaison de main 4aa6ef9 avec le lot XI. Les états suivent les recettes et conservent le périmètre des critères encore ouverts.",
   "statuts": {
     "RACCORDE": "Boucle de la fiche jouée et persistée, ou chapitre que la Bible accepte expressément comme équivalent. Les écarts signalés restent ouverts.",
@@ -521,14 +521,14 @@
       },
       "fiche": 2129,
       "etatSurMain": "PARTIEL_MISSION",
-      "observation": "Le rapport du vétéran restitue les secteurs joués, la loge isolée, le portage de Saar au refuge, la purge et le seuil. La triade a franchi le seuil sur Chromium tactile émulé. Le téléphone physique et les chasses qualifiantes du rite restent ouverts.",
+      "observation": "Le rapport du vétéran restitue les secteurs joués, la loge isolée, le portage de Saar au refuge, la purge et le seuil. La triade a franchi le seuil sur Chromium tactile émulé. Le téléphone physique et les chasses qualifiantes du rite restent ouverts.\nLot XV · Le dossier et la préparation de l’expédition lisent le même état du seuil et du rapport. Les volets, la nef et le contrepoids ont des signaux déclenchés par leurs mouvements. Chromium a rejoué le volet, le seuil avec la triade et la reprise.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/campaignSoloV70.ts#L22-L57",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L1998-L2005",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L2989-L2994"
       ],
-      "etatDeLivraison": "Rapport du Temple et parcours tactile émulé vérifiés",
-      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider.",
+      "etatDeLivraison": "Dossier du Temple et accès à l’expédition",
+      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider. Le téléphone physique et les chasses qualifiantes du rite restent à vérifier.",
       "preuvesLivraison": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/bd2b27729c030b2403faa3b3079d08bc97e221f2",
         "actions/runs/45999084802",
@@ -583,7 +583,10 @@
         "actions/runs/46140777745",
         "pull/213",
         "actions/runs/46156742464",
-        "pull/216"
+        "pull/216",
+        "actions/runs/46243651640",
+        "actions/runs/46244184395",
+        "pull/226"
       ],
       "raccordProjete": "PARTIEL_MISSION"
     },
@@ -2856,7 +2859,40 @@
       "pr": 223,
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/223",
       "titre": "Lot XIV · Apparence du chasseur et matières PHG",
-      "commit": "f4e3b676190adfff51d511a280f990882372eab8",
+      "commit": "5c4f3ebbc0d5a4bc05065a30813f27a64abdf555",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion 23884ea.",
+      "controles": []
+    },
+    {
+      "pr": 224,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/224",
+      "titre": "Chasse : un soin qui interrompt un dépeçage n'est plus refusé ; tests du lot XIII à jour",
+      "commit": "b5fc8574afb019a816c290c0d304dec4a32ae5fc",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion 6057558.",
+      "controles": []
+    },
+    {
+      "pr": 225,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/225",
+      "titre": "The Isles : missions, faune vivante, souterrains, boss de l'arc Hale, chasse à plusieurs",
+      "commit": "675bc7dca3935c3ee33f4176d4cb86c0aaaa0e6a",
+      "etat": "open",
+      "fusionnee": false,
+      "fusionGitPossible": true,
+      "observation": "État lors de la préparation de ce lot.",
+      "controles": []
+    },
+    {
+      "pr": 226,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/226",
+      "titre": "Lot XV · Laser, port de 1715 et contrôles P0",
+      "commit": "01b0357e960fdc6035715b12baa9f84aa0f7b4df",
       "etat": "open",
       "fusionnee": false,
       "fusionGitPossible": true,
@@ -3001,20 +3037,22 @@
     {
       "id": "CHASSES_4_8_ENTREES_ET_BOSS",
       "etat": "PARTIEL_MISSION",
-      "observation": "Les recettes ont joué l’achat de l’outil, le repli et la reprise. Le Crocodile de fer de Naraka a livré une vertèbre de qualité 93. À Serekh‑9, le chasseur a prélevé un tendon sur l’échassier d’origine et entamé le duel contre la Sandmaw.",
+      "observation": "Les recettes ont joué l’achat de l’outil, le repli et la reprise. Le Crocodile de fer de Naraka a livré une vertèbre de qualité 93. À Serekh‑9, le chasseur a prélevé un tendon sur l’échassier d’origine et entamé le duel contre la Sandmaw.\nLot XV · Chromium a vaincu la Sandmaw à Serekh-9, repris la chasse à 22,3 secondes, extrait le tendon d’échassier et l’a archivé après préparation et relecture dans l’atelier.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/huntExpansionLayoutsV157.ts",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/huntSystems.ts#L2187-L2277",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3000-L3012"
       ],
-      "etatDeLivraison": "Sous-parcours vérifié dans la recette de #212",
-      "reste": "Les cycles sont restés incomplets avant l’extraction. Le protocole des huit chasses et des charges prescrites reste ouvert.",
+      "etatDeLivraison": "REM112-06 · Chasse complète de Serekh-9",
+      "reste": "Les cycles sont restés incomplets avant l’extraction. Le protocole des huit chasses et des charges prescrites reste ouvert. Le protocole global garde son objectif de huit chasses complètes.",
       "preuvesLivraison": [
         "actions/runs/46127293531",
         "pull/211",
         "actions/runs/46133915748",
         "actions/runs/46134126330",
-        "pull/212"
+        "pull/212",
+        "actions/runs/46243610118",
+        "pull/226"
       ]
     },
     {
@@ -3075,13 +3113,13 @@
     {
       "id": "WARP_AUTRES_EPOQUES_ET_PROTOTYPE",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le troisième voyage ouvre le guet de la falaise. Le champion dispose de quatre poses et le décor de la tour reprend les compositions originales du projet. Le joueur choisit son abri, lit les signaux et ramène l’agrafe au Warp. La reprise du duel, le repli et le rejeu sont vérifiés, y compris en mouvement réduit.",
+      "observation": "Le troisième voyage ouvre le guet de la falaise. Le champion dispose de quatre poses et le décor de la tour reprend les compositions originales du projet. Le joueur choisit son abri, lit les signaux et ramène l’agrafe au Warp. La reprise du duel, le repli et le rejeu sont vérifiés, y compris en mouvement réduit.\nLot XV · W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/warpEpochsV165.ts#L64-L103",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/WarpEpochsPanelV165.tsx#L140-L171"
       ],
-      "etatDeLivraison": "W‑01 · Guet de la falaise",
-      "reste": "Les autres époques du Warp gardent leurs propres suivis.",
+      "etatDeLivraison": "Reconnaissance du port de 1715",
+      "reste": "Les autres époques du Warp gardent leurs propres suivis. La chasse du capitaine, son trophée et les autres époques conservent leurs critères.",
       "preuvesLivraison": [
         "actions/runs/46126806126",
         "pull/211",
@@ -3089,7 +3127,9 @@
         "pull/212",
         "actions/runs/46198758662",
         "actions/runs/46198901684",
-        "pull/220"
+        "pull/220",
+        "actions/runs/46243907412",
+        "pull/226"
       ]
     },
     {
@@ -3373,9 +3413,9 @@
     {
       "id": "BANC_DEVELOPPEUR_20261128",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants.\nLot XIII · Le banc inclut la forge à quatre espèces, le duo d’armes à distance et le parcours lames, Wristcomp et Medicomp. L’atelier montre le brassard ouvert avant confirmation.\nLot XIV · Le banc ouvre les mêmes contrôles de personnalisation, montre le masque porté ou retiré dans l’aperçu et lance une chasse avec la parure confirmée. Le profil de test se réinitialise sur demande.",
-      "etatDeLivraison": "Atelier d’apparence et chasse temporaire",
-      "reste": "Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. Les guides permettent également les manipulations manuelles, dont la riposte et le soin en chasse. Le banc valide les choix dans la session temporaire. Les recettes de campagne couvrent séparément la restauration durable.",
+      "observation": "Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants.\nLot XIII · Le banc inclut la forge à quatre espèces, le duo d’armes à distance et le parcours lames, Wristcomp et Medicomp. L’atelier montre le brassard ouvert avant confirmation.\nLot XIV · Le banc ouvre les mêmes contrôles de personnalisation, montre le masque porté ou retiré dans l’aperçu et lance une chasse avec la parure confirmée. Le profil de test se réinitialise sur demande.\nLot XV · Cinq spectres et une couleur libre pilotent le laser. La recette Chromium a vérifié le masque Jungle à l’atelier, à bord et en chasse. Le banc permet de viser avec la tenue confirmée.",
+      "etatDeLivraison": "Couleur et optique du biomasque",
+      "reste": "Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. Les guides permettent également les manipulations manuelles, dont la riposte et le soin en chasse. Le banc valide les choix dans la session temporaire. Les recettes de campagne couvrent séparément la restauration durable. La revue géométrique de toutes les coques conserve son propre suivi.",
       "preuvesLivraison": [
         "actions/runs/46142491764",
         "pull/213",
@@ -3387,7 +3427,10 @@
         "actions/runs/46202325276",
         "pull/221",
         "actions/runs/46206156005",
-        "pull/223"
+        "pull/223",
+        "actions/runs/46244072626",
+        "actions/runs/46243907412",
+        "pull/226"
       ]
     },
     {
@@ -3512,13 +3555,16 @@
     {
       "id": "TEMPLE_RAPPORT_M017_20261128",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le vétéran reçoit un relevé des secteurs effectivement parcourus et des preuves acquises. La route de quinze secteurs restitue la loge isolée, Saar au refuge, la purge et le seuil. Le parcours tactile émulé reste jouable avec la triade. Le téléphone physique reste à qualifier. Les chasses qualifiantes du rite gardent leur suivi après le seuil.",
-      "etatDeLivraison": "Sous-parcours vérifié · qualification partielle",
-      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider.",
+      "observation": "Le vétéran reçoit un relevé des secteurs effectivement parcourus et des preuves acquises. La route de quinze secteurs restitue la loge isolée, Saar au refuge, la purge et le seuil. Le parcours tactile émulé reste jouable avec la triade. Le téléphone physique reste à qualifier. Les chasses qualifiantes du rite gardent leur suivi après le seuil.\nLot XV · Le dossier et la préparation de l’expédition lisent le même état du seuil et du rapport. Les volets, la nef et le contrepoids ont des signaux déclenchés par leurs mouvements. Chromium a rejoué le volet, le seuil avec la triade et la reprise.",
+      "etatDeLivraison": "Dossier du Temple et accès à l’expédition",
+      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider. Le téléphone physique et les chasses qualifiantes du rite restent à vérifier.",
       "preuvesLivraison": [
         "actions/runs/46156742464",
         "pull/216",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3362"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3362",
+        "actions/runs/46243651640",
+        "actions/runs/46244184395",
+        "pull/226"
       ]
     },
     {
@@ -3714,6 +3760,31 @@
         "actions/runs/46205632803",
         "pull/223"
       ]
+    },
+    {
+      "id": "OPTIQUE_LASER_BIOMASQUE_20261129",
+      "etat": "RACCORDE",
+      "observation": "Cinq spectres et une couleur libre pilotent le laser. La recette Chromium a vérifié le masque Jungle à l’atelier, à bord et en chasse. Le banc permet de viser avec la tenue confirmée.",
+      "reste": "La revue géométrique de toutes les coques conserve son propre suivi.",
+      "etatDeLivraison": "Couleur et optique du biomasque",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46244072626",
+        "actions/runs/46243907412",
+        "pull/226"
+      ]
+    },
+    {
+      "id": "WARP_W03_PORT_20261129",
+      "etat": "RACCORDE",
+      "observation": "W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli.",
+      "reste": "La chasse du capitaine, son trophée et les autres époques conservent leurs critères.",
+      "etatDeLivraison": "Reconnaissance du port de 1715",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46243907412",
+        "pull/226"
+      ]
     }
   ],
   "limites": [
@@ -3735,14 +3806,16 @@
     ],
     "fichesVoisines": [],
     "fichesNonCommenceesObservees": [],
-    "chantiersVérifiés": [],
+    "chantiersVérifiés": [
+      "R2-M017"
+    ],
     "transversesVerifies": [
       "BANC_DEVELOPPEUR_20261128",
-      "PERSONNALISATION_DREADS_20261129",
-      "PERSONNALISATION_PEAU_20261129",
-      "PERSONNALISATION_BIOMASQUE_20261129",
-      "PERSONNALISATION_ARMURE_20261129",
-      "PERSONNALISATION_CHOIX_ATELIER_20261129"
+      "OPTIQUE_LASER_BIOMASQUE_20261129",
+      "WARP_AUTRES_EPOQUES_ET_PROTOTYPE",
+      "WARP_W03_PORT_20261129",
+      "TEMPLE_RAPPORT_M017_20261128",
+      "CHASSES_4_8_ENTREES_ET_BOSS"
     ],
     "projectionDuCandidat": {
       "RACCORDE": 67,
@@ -3756,12 +3829,12 @@
       "VOISIN": 0,
       "NON_COMMENCE_OBSERVE": 0
     },
-    "refComposition": "f4e3b676190adfff51d511a280f990882372eab8",
-    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/223",
+    "refComposition": "01b0357e960fdc6035715b12baa9f84aa0f7b4df",
+    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/226",
     "controlesGroupes": {
-      "ref": "da24bdca82fcc2f8c1e90fe6abfc2c2a06f59b5c",
-      "tests": "actions/runs/46206156005",
-      "build": "actions/runs/46206156005"
+      "ref": "3f7464ee5bf6adb324db97ef1f28cb9a8638f5ee",
+      "tests": "actions/runs/46244585404",
+      "build": "actions/runs/46244395587"
     }
   },
   "refHistorique": "451d5c2208430f38901b9310a548d06a5922c688",
@@ -3834,8 +3907,8 @@
   },
   "sourceDocument": {
     "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
-    "commit": "f4e3b676190adfff51d511a280f990882372eab8",
-    "blob": "d5f6c434f17210c24513a3f50eee11b538b0f06e"
+    "commit": "01b0357e960fdc6035715b12baa9f84aa0f7b4df",
+    "blob": "5e247ebcde15da205688e4037f9d1672fea1b172"
   },
   "historiqueLot197": {
     "refMain": "9a98912989dbd6477ca2b9b87a1b3f1b3c5d3404",
