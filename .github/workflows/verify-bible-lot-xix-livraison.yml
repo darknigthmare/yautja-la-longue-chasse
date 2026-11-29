@@ -40,6 +40,7 @@ jobs:
             /.github/workflows/
             /docs/
             /production/INVENTAIRE_BIBLE_20261127.*
+            /production/YAUTJA_LOTS_P0_P3_LOT19_20261121.*
             /public/**/manifest.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
