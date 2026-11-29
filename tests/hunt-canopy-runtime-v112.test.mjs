@@ -465,6 +465,56 @@ test("an Up tap during a real tree jump catches the next in-range support withou
  }
 });
 
+test("holding Up during a directional jump reaches the next physical support and preserves cargo", () => {
+  for (const device of ["keyboardHeld", "touchHeld", "gamepadHeld"]) {
+    const f = fixture(device);
+    const { player } = f.state;
+    const tree = { ...f.support, kind: "tree", width: 320, height: 800 };
+    const next = { ...tree, id: "next-hold-grip", x: tree.x + 277, width: 90, kind: "vine" };
+    f.state.world = { ...f.state.world, climbables: [tree, next], platforms: [] };
+    player.x = tree.x + tree.width / 2 - player.width / 2;
+    const specimen = {
+      id: "held-flight-cargo", sourceId: "canopy-test-prey", speciesId: "oseris-iv--vineback-grazer",
+      partId: "hide", label: "Pelage", massKg: 2.4, volumeUnits: 3, quality: 74, stage: "raw",
+    };
+    f.state.huntRites = { ...f.state.huntRites, specimensV112: [specimen] };
+    f.held.add("right");
+    f.held.add("up");
+    f.input.pressed.add("jump");
+    f.frame();
+    assert.equal(player.climbing, false);
+    assert.equal(runtime.currentCanopyNavigationV112(f.state).transferBuffered, true);
+    assert.equal(runtime.restoreCheckpoint(f.state, runtime.captureCheckpoint(f.state), "resume").canopyTransfer, undefined);
+    for (let tick = 0; tick < 75 && !player.climbing; tick++) f.frame();
+    assert.equal(player.climbZoneId, next.id, device);
+    assert.equal(runtime.currentCanopyNavigationV112(f.state).transferBuffered, false);
+    assert.equal(player.aerialBoostUsed, false);
+    assert.equal(f.state.huntRites.specimensV112[0], specimen);
+  }
+});
+
+test("releasing Up cancels only the held approach and leaves the next deliberate grip available", () => {
+  const f = fixture();
+  const { player } = f.state;
+  const tree = { ...f.support, kind: "tree", width: 320, height: 800 };
+  f.state.world = { ...f.state.world, climbables: [tree], platforms: [] };
+  player.x = tree.x + tree.width / 2 - player.width / 2;
+  f.held.add("right");
+  f.held.add("up");
+  f.input.pressed.add("jump");
+  f.frame();
+  assert.equal(runtime.currentCanopyNavigationV112(f.state).transferBuffered, true);
+  f.held.delete("up");
+  f.frame();
+  assert.equal(runtime.currentCanopyNavigationV112(f.state).transferBuffered, false);
+  for (let tick = 0; tick < 40 && player.climbReattachSeconds > 0; tick++) f.frame();
+  assert.equal(player.climbReattachSeconds, 0);
+  assert.equal(player.climbing, false);
+  f.held.add("up");
+  f.frame();
+  assert.equal(player.climbZoneId, tree.id);
+});
+
 test("an abandoned or obstructed transfer never restores an input or snaps back to the departed support", () => {
  const f = fixture();
  const tree = {...f.support, kind:"tree", height:390};

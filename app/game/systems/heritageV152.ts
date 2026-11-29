@@ -13,8 +13,8 @@
  *
  * Ce que les sources ne fixent pas est marqué « proposé » ci-dessous.
  */
-import type { BiomaskId, RankId, SaveGame, WeaponId } from "../types";
-import { WEAPONS } from "../data";
+import type { BiomaskId, MissionId, RankId, SaveGame, WeaponId } from "../types";
+import { MISSIONS, WEAPONS } from "../data";
 import { V6_MASK_VISUAL_BY_ID } from "../v6Visuals";
 import { preservedBiomaskV62, referenceBiomaskPathV62, referenceBiomaskV62 } from "../biomaskCatalogueV62";
 import { getChronicleRank, type ChronicleRankId } from "./clanChronicle";
@@ -58,10 +58,18 @@ export interface HeritageLegendV152 {
   hunterName: string; rankId: RankId; chronicleRankId: ChronicleRankId | null;
   honor: number; trophyCount: number; missionsCompleted: number; storyCompleted: boolean;
 }
+interface HeritageProvenanceV152 {
+  missionId: MissionId;
+  definitionId: string;
+  targetName: string;
+}
+
 export interface HeritageTestamentV152 {
   /** Un seul legs par lignée de sauvegarde : l'identifiant suit le propriétaire. */
   id: string; ownerCreatedAt: string; sealedAt: string; trigger: HeritageTriggerV152;
   maskId: BiomaskId | null; weaponId: WeaponId | null; legend: HeritageLegendV152;
+  /** Catalogue de l’ancêtre. Aucune référence à un objet possédé par l’héritier. */
+  provenance?: HeritageProvenanceV152;
 }
 /** Proposé : deux emplacements seulement, un original n'en occupe qu'un (TR-R01, STATE5-32). */
 export type HeritageWeaponLocationV152 = "archives-des-lignees" | "porte-par-heritier";
@@ -74,6 +82,7 @@ export interface HeritageInheritanceV152 {
   bonusHonorApplied: typeof HERITAGE_BONUS_HONOR_V152;
   reputation: "descendant-de";
   weapon: HeritageWeaponOriginalV152 | null;
+  lineageCompleted?: 1 | 2 | 3;
 }
 export interface HeritageStateV152 {
   version: typeof HERITAGE_V152_VERSION;
@@ -111,6 +120,13 @@ function normalizeLegend(v: unknown): HeritageLegendV152 | null {
   return { hunterName: v.hunterName, rankId: v.rankId as RankId, chronicleRankId: v.chronicleRankId as ChronicleRankId | null,
     honor: v.honor, trophyCount: v.trophyCount, missionsCompleted: v.missionsCompleted, storyCompleted: v.storyCompleted };
 }
+function normalizeProvenance(v: unknown): HeritageProvenanceV152 | null {
+  if (!record(v) || !MISSIONS.some(mission => mission.id === v.missionId) ||
+    typeof v.definitionId !== "string" || !/^[a-z0-9][a-z0-9_.-]{0,95}$/.test(v.definitionId) ||
+    typeof v.targetName !== "string" || !v.targetName.trim() || v.targetName.length > 120) return null;
+  return { missionId: v.missionId as MissionId, definitionId: v.definitionId, targetName: v.targetName };
+}
+
 function normalizeTestament(v: unknown): HeritageTestamentV152 | null {
   if (!record(v) || !iso(v.ownerCreatedAt) || v.id !== testamentIdV152(v.ownerCreatedAt) || !iso(v.sealedAt)) return null;
   const definition = trigger(v.trigger), legend = normalizeLegend(v.legend);
@@ -118,8 +134,11 @@ function normalizeTestament(v: unknown): HeritageTestamentV152 | null {
   // Le contenu doit correspondre au déclencheur : BB-E2 n'a ni masque ni arme.
   if (definition.transmitsMask ? !isMask(v.maskId) : v.maskId !== null) return null;
   if (definition.transmitsWeapon ? !isWeapon(v.weaponId) : v.weaponId !== null) return null;
+  const provenance = v.provenance === undefined ? null : normalizeProvenance(v.provenance);
+  if (v.provenance !== undefined && (!provenance || legend.trophyCount === 0)) return null;
   return { id: v.id as string, ownerCreatedAt: v.ownerCreatedAt, sealedAt: v.sealedAt, trigger: definition.id,
-    maskId: v.maskId as BiomaskId | null, weaponId: v.weaponId as WeaponId | null, legend };
+    maskId: v.maskId as BiomaskId | null, weaponId: v.weaponId as WeaponId | null, legend,
+    ...(provenance ? { provenance } : {}) };
 }
 function normalizeInheritance(v: unknown, owner: string): HeritageInheritanceV152 | null {
   if (!record(v) || v.heirOwnerCreatedAt !== owner || !iso(v.receivedAt) || v.reputation !== "descendant-de" ||
@@ -134,7 +153,10 @@ function normalizeInheritance(v: unknown, owner: string): HeritageInheritanceV15
       w.ownerId !== owner || (w.locationId !== "archives-des-lignees" && w.locationId !== "porte-par-heritier")) return null;
     weapon = { originalId: w.originalId, weaponId: testament.weaponId, ownerId: owner, locationId: w.locationId };
   } else if (v.weapon !== null) return null;
-  return { testament, heirOwnerCreatedAt: owner, receivedAt: v.receivedAt, bonusHonorApplied: HERITAGE_BONUS_HONOR_V152, reputation: "descendant-de", weapon };
+  const completed = v.lineageCompleted;
+  if (completed !== undefined && completed !== 1 && completed !== 2 && completed !== 3) return null;
+  return { testament, heirOwnerCreatedAt: owner, receivedAt: v.receivedAt, bonusHonorApplied: HERITAGE_BONUS_HONOR_V152,
+    reputation: "descendant-de", weapon, ...(completed === undefined ? {} : { lineageCompleted: completed }) };
 }
 /** null = document invalide ou futur ; un champ absent reste absent dans la sauvegarde. */
 export function normalizeHeritageV152(value: unknown, ownerCreatedAt: string): HeritageStateV152 | null {
@@ -199,10 +221,18 @@ function sealWith(save: SealSource, definition: HeritageTriggerDefinitionV152, w
   if (definition.transmitsWeapon && (!isWeapon(weaponId) || !save.inventory.unlockedWeaponIds.includes(weaponId)))
     return { ok: false, reason: "Choisis une arme que ton chasseur possède réellement." };
   if (!iso(now)) return { ok: false, reason: "Horodatage invalide." };
+  // A single catalogue entry keeps the historical trail useful without transferring a trophy.
+  const provenance = save.trophies.reduce<{ at: number; entry: HeritageProvenanceV152 | null }>((latest, trophy) => {
+    const at = Date.parse(trophy.claimedAt);
+    if (!Number.isFinite(at) || at > Date.parse(now) || at < latest.at) return latest;
+    const entry = normalizeProvenance(trophy);
+    return entry ? { at, entry } : latest;
+  }, { at: -Infinity, entry: null }).entry;
   const testament: HeritageTestamentV152 = {
     id: testamentIdV152(save.createdAt), ownerCreatedAt: save.createdAt, sealedAt: now, trigger: definition.id,
     maskId: definition.transmitsMask ? maskId : null,
     weaponId: definition.transmitsWeapon ? weaponId : null,
+    ...(provenance ? { provenance } : {}),
     legend: { hunterName: save.profile.hunterName.slice(0, 48), rankId: save.profile.rankId,
       chronicleRankId: save.prologue ? getChronicleRank(save.prologue.chronicle) : null, honor: save.profile.honor,
       trophyCount: save.trophies.length, missionsCompleted: save.statistics.missionsCompleted, storyCompleted: save.storyCompleted },
@@ -255,4 +285,92 @@ export function moveHeritageWeaponV152(save: Pick<SaveGame, "createdAt" | "profi
   if (to === "porte-par-heritier" && !heritageWeaponRankAllowedV152(save)) return { ok: false, reason: "Rang Blooded requis pour porter l’arme léguée (proposé)." };
   const next: HeritageStateV152 = { ...state, inheritance: { ...state.inheritance, weapon: { ...weapon, locationId: to } } };
   return { ok: true, state: next, message: to === "porte-par-heritier" ? `${heritageWeaponLabelV152(weapon.weaponId)} léguée retirée de sa niche : son emplacement aux Archives est vidé.` : `${heritageWeaponLabelV152(weapon.weaponId)} léguée reposée aux Archives des Lignées.` };
+}
+
+/** Trois missions d’enquête dans la galerie des lignées (interprétation proposée). */
+export const HERITAGE_LINEAGE_POSTS_V152 = [
+  { id: "niche", chapter: 1, x: 205, title: "Le sceau de la lignée", place: "Niche funéraire" },
+  { id: "catalogue", chapter: 2, x: 450, title: "La provenance du trophée", place: "Casier des chasses" },
+  { id: "archivist", chapter: 3, x: 695, title: "Le nom dans les légendes", place: "Table de l’archiviste" },
+] as const;
+export type HeritageLineagePostV152 = typeof HERITAGE_LINEAGE_POSTS_V152[number]["id"];
+export type HeritageLineageAttemptV152 = { post: HeritageLineagePostV152; position: number; answer: string };
+
+export function heritageLineageNearV152(post: HeritageLineagePostV152, position: number) {
+  const station = HERITAGE_LINEAGE_POSTS_V152.find(site => site.id === post);
+  return station !== undefined && Number.isFinite(position) && Math.abs(position - station.x) <= 52;
+}
+
+export function heritageLineageInquiryV152(inheritance: HeritageInheritanceV152) {
+  const { testament, lineageCompleted = 0 } = inheritance;
+  if (lineageCompleted === 3) return null;
+  const station = HERITAGE_LINEAGE_POSTS_V152[lineageCompleted];
+  const name = testament.legend.hunterName.trim() || "ce chasseur";
+  const proofId = testament.maskId ?? "legend-only";
+  const origin = MISSIONS.find(mission => mission.id === testament.provenance?.missionId);
+  if (station.id === "niche") return {
+    ...station,
+    observation: testament.maskId
+      ? `La plaque de ${name} porte la même empreinte que le masque exposé : ${heritageMaskLabelV152(testament.maskId)}.`
+      : `La plaque de ${name} porte une inscription seule. Le testament ne mentionne aucun masque.`,
+    prompt: "Quelle pièce correspond à cette lignée ?",
+    choices: [
+      { id: "clan-seal", label: "Le sceau commun du clan" },
+      { id: proofId, label: testament.maskId ? heritageMaskLabelV152(testament.maskId) : "L’inscription seule" },
+      { id: "armour", label: "Une plaque d’armure sans inscription" },
+    ],
+    expected: proofId,
+  };
+  if (station.id === "catalogue") {
+    const alternatives = MISSIONS.filter(mission => mission.planetName !== origin?.planetName).slice(0, 2);
+    return {
+      ...station,
+      observation: origin && testament.provenance
+        ? `Le fragment de ${testament.provenance.targetName} figure dans le dossier « ${origin.title} ». Son relevé de chasse indique ${origin.planetName}.`
+        : `La chronique de ${name} compte ${testament.legend.trophyCount} trophée(s). Aucun relevé conservé ne permet d’en établir la provenance.`,
+      prompt: "Quel lieu faut-il inscrire au registre ?",
+      choices: [
+        { id: alternatives[0].id, label: alternatives[0].planetName },
+        { id: origin?.id ?? "unattested", label: origin?.planetName ?? "Provenance non attestée" },
+        { id: alternatives[1].id, label: alternatives[1].planetName },
+      ],
+      expected: origin?.id ?? "unattested",
+    };
+  }
+  return {
+    ...station,
+    observation: `Archiviste — Descendant de ${name}, je connais ce nom. Qu’as-tu vérifié pour la chronique ?`,
+    prompt: "Présenter les conclusions de la recherche.",
+    choices: [
+      { id: "claimed-trophy", label: "Déclarer le trophée à mon nom" },
+      { id: "unproven-expedition", label: "Raconter une chasse dont il ne reste aucune trace" },
+      { id: "file-evidence", label: origin ? `Inscrire la pièce et le relevé de ${origin.planetName}` : "Inscrire le legs et signaler la lacune du registre" },
+    ],
+    expected: "file-evidence",
+  };
+}
+
+export function advanceHeritageLineageV152(save: Pick<SaveGame, "createdAt" | "heritageV152">, attempt: HeritageLineageAttemptV152): HeritageChangeV152 {
+  const state = normalizeHeritageV152(save.heritageV152, save.createdAt);
+  const inheritance = state?.inheritance;
+  if (!state || !inheritance) return { ok: false, reason: "Seul un descendant peut ouvrir ce dossier." };
+  const inquiry = heritageLineageInquiryV152(inheritance);
+  if (!inquiry) return { ok: false, reason: "La chronique de la lignée est déjà inscrite." };
+  if (attempt.post !== inquiry.id || !heritageLineageNearV152(attempt.post, attempt.position))
+    return { ok: false, reason: "Approche le poste indiqué dans ta quête." };
+  if (attempt.answer !== inquiry.expected) return { ok: false, reason: "Cette réponse ne correspond pas à la pièce consultée. Reprends le relevé." };
+  return {
+    ok: true,
+    state: { ...state, inheritance: { ...inheritance, lineageCompleted: inquiry.chapter } },
+    message: inquiry.chapter === 3 ? "Chronique de la lignée inscrite. L’archiviste transmettra le nom de ton ancêtre." : "Preuve ajoutée au dossier de la lignée.",
+  };
+}
+
+/** Une écriture de campagne ordinaire ne peut effacer la recherche ou sauter un poste. */
+export function keepsHeritageLineageV152(previous: SaveGame["heritageV152"], next: SaveGame["heritageV152"]) {
+  const before = previous?.inheritance?.lineageCompleted ?? 0;
+  const after = next?.inheritance?.lineageCompleted ?? 0;
+  if (before === 0 && after === 0) return true;
+  return previous?.inheritance?.testament.id === next?.inheritance?.testament.id &&
+    (after === before || after === before + 1);
 }

@@ -36,7 +36,7 @@ import { applyPathMissionActionV158, applySceneActionWithStockV158, buyMaterialV
 import { houseTransitionChooseV151, houseTransitionStepV151, isFutureOriginV151, originOfSaveV151 } from "./systems/originsV151";
 import { emptyResidenceLifeV150, guestsInSceneV150, inspectThresholdMarkV150, inviteGuestV150, isFutureResidenceLifeV150, normalizeResidenceLifeV150, readReminderV150, settleResidenceLifeV150 } from "./systems/residenceLifeV150";
 import { actMobility, mobilityTrophyHallSlots, type MobilityCommand } from "./systems/mobility/ledger";
-import { moveHeritageWeaponV152, sealHeritageTestamentV152 } from "./systems/heritageV152";
+import { advanceHeritageLineageV152, moveHeritageWeaponV152, sealHeritageTestamentV152, type HeritageLineageAttemptV152 } from "./systems/heritageV152";
 import HeritagePanelV152, { type HeritageActionV152 } from "./HeritagePanelV152";
 import { closeHardcoreChronicleV155, hardcoreStatusV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import HardcoreChroniclePanelV155, { type HardcoreCloseChoiceV155 } from "./HardcoreChroniclePanelV155";
@@ -2381,6 +2381,19 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!change.ok) return { ok: false, message: change.reason };
     return persistSocialProgress({ heritageV152: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a changé." };
   }, [entry.ownerCreatedAt, persistSocialProgress]);
+
+  const commitHeritageLineageV152 = useCallback((attempt: HeritageLineageAttemptV152) => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "mausoleum" ||
+        !gameFocusedV89 || settingsOpen || campaignSaveBusy || archiveTransferBusy || archiveRecoveryIssue)
+      return { ok: false, message: "Le registre de la lignée est indisponible." };
+    const change = advanceHeritageLineageV152(current, attempt);
+    if (!change.ok) return { ok: false, message: change.reason };
+    return persistSocialProgress({ heritageV152: change.state })
+      ? { ok: true, message: change.message }
+      : { ok: false, message: "Preuve en attente. Vérifie la sauvegarde puis réessaie." };
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
+    persistSocialProgress, screen, settingsOpen]);
 
   /** V155: a Hardcore death is written at once (no retry exists); closure waits for the player's confirmation. */
   const recordHardcoreDeathV155Session = useCallback(() => {
@@ -5735,7 +5748,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         </Suspense>
       )}
 
-      {screen === "mausoleum" && (<Suspense fallback={<DeferredGameScreen />}><Mausoleum key={save.createdAt} save={save} suspended={settingsOpen} source={stationReturnScreen === "homeworld" ? "homeworld" : "menu"} onProgress={progress => persistHomeworldProgress({ ...saveRef.current.homeworld, mausoleum: progress })} onSound={playGameplaySound} onExit={() => go(stationReturnScreen)} heritage={<><HeritagePanelV152 save={save} disabled={settingsOpen} onAction={heritageActionV152} /><BlackGodPanelV162 save={save} disabled={settingsOpen || campaignSaveBusy} onTrialEnd={recordBlackGodTrialSession} onSacrifice={sacrificeBlackGodSession} /></>} /></Suspense>)}
+      {screen === "mausoleum" && (<Suspense fallback={<DeferredGameScreen />}><Mausoleum key={save.createdAt} save={save} suspended={settingsOpen} source={stationReturnScreen === "homeworld" ? "homeworld" : "menu"} onProgress={progress => persistHomeworldProgress({ ...saveRef.current.homeworld, mausoleum: progress })} onSound={playGameplaySound} onExit={() => go(stationReturnScreen)} onLineage={commitHeritageLineageV152} heritage={<><HeritagePanelV152 save={save} disabled={settingsOpen} onAction={heritageActionV152} /><BlackGodPanelV162 save={save} disabled={settingsOpen || campaignSaveBusy} onTrialEnd={recordBlackGodTrialSession} onSacrifice={sacrificeBlackGodSession} /></>} /></Suspense>)}
       {screen === "earth-okavango-v171" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
           <EarthOkavangoV171 key={save.createdAt} view={earthViewV171} appearance={save.appearance} loadout={save.loadout}

@@ -1,4 +1,5 @@
 import type { EarthFieldContract, EarthFieldLane, EarthFieldPoint } from "./earthFieldContracts";
+import { THAR_KESH_SIGHTING } from "./earthFieldTharKesh";
 
 const at = (x: number, lane: EarthFieldLane): EarthFieldPoint => ({ x, lane });
 const patagonia = "Patagonie";
@@ -117,7 +118,7 @@ export const ELDER_FIELD_CONTRACTS = [
   },
   {
     id: "T-CT-20D", title: "Le renégat", region: patagonia, rank: "elder",
-    requiresNarrative: "thar-kesh-terre",
+    prerequisite: THAR_KESH_SIGHTING.id,
     briefing: "Le registre te remémore le passage de Thar-Kesh sur Terre. Il a choisi l’arête et les crevasses pour fixer le dernier rendez-vous.",
     lanes: glacialLanes, tiles: glacialTiles, start: arrival, exits: [glacierExit],
     gates: [{ at: at(9, 0), after: "prise-arrete" }],

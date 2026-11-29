@@ -667,7 +667,7 @@ try {
     await open("dev-earth-field");
     const selection = page.getByRole("combobox", { name: "Contrat terrestre", exact: true });
     await selection.waitFor();
-    assert.equal(await selection.locator("option").count(), 56);
+    assert.equal(await selection.locator("option").count(), 57);
     await selection.selectOption("T-CT-13A");
     const field = page.locator('[data-earth-field-active="T-CT-13A"]');
     await field.waitFor();
@@ -688,6 +688,41 @@ try {
     await page.getByRole("button", { name: "Recommencer ce terrain", exact: true }).click();
     await field.waitFor();
     assert.equal(await archive.count(), 0);
+  });
+  await run("thar-kesh-veille-et-debrief", async () => {
+    await open("dev-earth-field");
+    const selection = page.getByRole("combobox", { name: "Contrat terrestre", exact: true });
+    await selection.waitFor();
+    await selection.selectOption("T-CT-PAT-01");
+    const field = page.locator('[data-earth-field-active="T-CT-PAT-01"]');
+    const board = field.getByRole("group", { name: "Terrain de chasse", exact: true });
+    const action = field.locator("[data-earth-field-interact]");
+    const move = async (key, steps = 1) => {
+      for (let i = 0; i < steps; i++) await board.press(key);
+    };
+    await field.waitFor();
+    await move("ArrowRight", 3);
+    await field.locator('[data-earth-field-visor="thermal"]').click();
+    await action.click();
+    await move("ArrowRight", 3);
+    await field.locator("[data-earth-field-crouch]").click();
+    await move("ArrowUp");
+    await field.locator('[data-earth-field-visor="movement"]').click();
+    await field.locator("[data-field-contact=hunter]").waitFor();
+    assert.equal(await action.isEnabled(), false);
+    await field.locator("[data-earth-field-wait]").click();
+    await field.locator("[data-earth-field-wait]").click();
+    await field.locator("[data-field-contact=quarry]").waitFor();
+    await action.click();
+    await move("ArrowRight", 4);
+    await field.locator('[data-earth-field-visor="normal"]').click();
+    await action.click();
+    await move("ArrowDown");
+    await move("ArrowRight", 4);
+    await field.locator("[data-earth-field-extract]").click();
+    const archive = page.locator('[data-earth-field-archive="T-CT-PAT-01"]');
+    await archive.waitFor();
+    await archive.screenshot({ path: resolve(output, "terre-thar-kesh-archive.png") });
   });
   await run("campagne-et-stockage-preserves", async () => {
     const data = await page.evaluate(() => ({
