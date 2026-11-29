@@ -1,8 +1,8 @@
 {
   "date": "2026-11-27",
   "depot": "darknigthmare/yautja-la-longue-chasse",
-  "refMain": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
-  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a81e9fef0c9670696db0e026a7b1283ba197ff6c/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+  "refMain": "f4e3b676190adfff51d511a280f990882372eab8",
+  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f4e3b676190adfff51d511a280f990882372eab8/docs/campagne/BIBLE_DE_CAMPAGNE.md",
   "methode": "Comparaison de main 4aa6ef9 avec le lot XI. Les états suivent les recettes et conservent le périmètre des critères encore ouverts.",
   "statuts": {
     "RACCORDE": "Boucle de la fiche jouée et persistée, ou chapitre que la Bible accepte expressément comme équivalent. Les écarts signalés restent ouverts.",
@@ -2845,7 +2845,18 @@
       "pr": 221,
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/221",
       "titre": "Lot XIII · Forge, brassard et gameplay des armes",
-      "commit": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
+      "commit": "dc5a98ff9819b24ece42b089fb4c66daad80a59c",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion 06f5234.",
+      "controles": []
+    },
+    {
+      "pr": 223,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/223",
+      "titre": "Lot XIV · Apparence du chasseur et matières PHG",
+      "commit": "f4e3b676190adfff51d511a280f990882372eab8",
       "etat": "open",
       "fusionnee": false,
       "fusionGitPossible": true,
@@ -3362,9 +3373,9 @@
     {
       "id": "BANC_DEVELOPPEUR_20261128",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants.\nLot XIII · Le banc inclut la forge à quatre espèces, le duo d’armes à distance et le parcours lames, Wristcomp et Medicomp. L’atelier montre le brassard ouvert avant confirmation.",
-      "etatDeLivraison": "Essayer l’équipement dans le banc développeur",
-      "reste": "Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. Les guides permettent également les manipulations manuelles, dont la riposte et le soin en chasse.",
+      "observation": "Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants.\nLot XIII · Le banc inclut la forge à quatre espèces, le duo d’armes à distance et le parcours lames, Wristcomp et Medicomp. L’atelier montre le brassard ouvert avant confirmation.\nLot XIV · Le banc ouvre les mêmes contrôles de personnalisation, montre le masque porté ou retiré dans l’aperçu et lance une chasse avec la parure confirmée. Le profil de test se réinitialise sur demande.",
+      "etatDeLivraison": "Atelier d’apparence et chasse temporaire",
+      "reste": "Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. Les guides permettent également les manipulations manuelles, dont la riposte et le soin en chasse. Le banc valide les choix dans la session temporaire. Les recettes de campagne couvrent séparément la restauration durable.",
       "preuvesLivraison": [
         "actions/runs/46142491764",
         "pull/213",
@@ -3374,7 +3385,9 @@
         "actions/runs/46203439717",
         "actions/runs/46202751779",
         "actions/runs/46202325276",
-        "pull/221"
+        "pull/221",
+        "actions/runs/46206156005",
+        "pull/223"
       ]
     },
     {
@@ -3636,6 +3649,71 @@
         "actions/runs/46203312478",
         "pull/221"
       ]
+    },
+    {
+      "id": "PERSONNALISATION_DREADS_20261129",
+      "etat": "RACCORDE",
+      "observation": "Les huit planches d’origine reçoivent trois pigments distincts. Chromium a rejoué la coiffure Annelées dans l’atelier, sur le chasseur porté et dans HuntCanvas. Le test mesure les trois couleurs et la conservation de l’alpha.",
+      "reste": "Les six bagues amovibles B136-0096 à B136-0101, leur attache et leurs collisions B136-0366 à B136-0371 restent des chantiers séparés.",
+      "etatDeLivraison": "Coiffures, mèches et bagues",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46205342433",
+        "pull/223"
+      ]
+    },
+    {
+      "id": "PERSONNALISATION_PEAU_20261129",
+      "etat": "RACCORDE",
+      "observation": "Les huit teintes utilisent le même registre de rendu et de sauvegarde. Les cinq motifs partagent leur géométrie entre le vaisseau, l’aperçu et la chasse. Les matières de peau du dépôt se retrouvent par nom ou source. Chromium a rejoué Mousse sombre, la matière Viking et les Taches après rechargement.",
+      "reste": "Les essais couvrent les matières installées et les motifs débloqués. Les nouvelles planches d’auteur pour les zones de peau conservent leurs critères.",
+      "etatDeLivraison": "Pigmentation et matières de peau",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46205821802",
+        "actions/runs/46205479878",
+        "actions/runs/46206156005",
+        "pull/223"
+      ]
+    },
+    {
+      "id": "PERSONNALISATION_BIOMASQUE_20261129",
+      "etat": "RACCORDE",
+      "observation": "La matière de la coque demeure visible sous le pigment. Les décalques suivent l’alpha du masque et la finition conserve ses conditions d’admission.",
+      "reste": "Les couleurs et UV PHG officielles et la matrice complète de vues et morphologies restent à qualifier.",
+      "etatDeLivraison": "Coque, couleur et décalques du biomasque",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46205817716",
+        "pull/223"
+      ]
+    },
+    {
+      "id": "PERSONNALISATION_ARMURE_20261129",
+      "etat": "RACCORDE",
+      "observation": "Le plastron et l’épaulette ont chacun quatre silhouettes issues des planches du dépôt. Les choix survivent à la sauvegarde, aux tenues et aux codes de partage. Les teintes par zone des autres pièces demeurent disponibles.",
+      "reste": "Les autres variantes de géométrie et les matières PHG en attente d’admission restent à raccorder.",
+      "etatDeLivraison": "Plastron, épaulette et couleurs d’armure",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46206156005",
+        "actions/runs/46205183317",
+        "pull/223"
+      ]
+    },
+    {
+      "id": "PERSONNALISATION_CHOIX_ATELIER_20261129",
+      "etat": "RACCORDE",
+      "observation": "La tenue affiche les six choix et donne accès aux pigments et aux zones. Restaurer une teinte de base conserve les autres couleurs de la pièce. Le focus revient sur la liste après restauration.",
+      "reste": "Les tenues enregistrées et assignées à un mode conservent leur priorité de rendu.",
+      "etatDeLivraison": "Sélecteur de tenue en campagne",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46206156005",
+        "actions/runs/46205797968",
+        "actions/runs/46205632803",
+        "pull/223"
+      ]
     }
   ],
   "limites": [
@@ -3649,7 +3727,7 @@
     "voisins": 0,
     "sansRaccordObserve": 0
   },
-  "actualiseLe": "2026-11-28",
+  "actualiseLe": "2026-11-29",
   "bilanComposition": {
     "fichesRaccordeesSurRef": 67,
     "fichesPartielles": [
@@ -3659,14 +3737,12 @@
     "fichesNonCommenceesObservees": [],
     "chantiersVérifiés": [],
     "transversesVerifies": [
-      "FORGE_CARTE_RECOLTE_CANOPEE",
       "BANC_DEVELOPPEUR_20261128",
-      "PERSONNALISATION_BRASSARD_V139_20261128",
-      "PLASMACASTER_VERROU_20261128",
-      "LAMES_POIGNET_RIPOSTE_20261128",
-      "SMART_DISC_GUIDAGE_RAPPEL_20261128",
-      "WRISTCOMP_RELEVE_PISTE_20261128",
-      "BACKPACK_MEDICOMP_CHASSE_20261128"
+      "PERSONNALISATION_DREADS_20261129",
+      "PERSONNALISATION_PEAU_20261129",
+      "PERSONNALISATION_BIOMASQUE_20261129",
+      "PERSONNALISATION_ARMURE_20261129",
+      "PERSONNALISATION_CHOIX_ATELIER_20261129"
     ],
     "projectionDuCandidat": {
       "RACCORDE": 67,
@@ -3680,12 +3756,12 @@
       "VOISIN": 0,
       "NON_COMMENCE_OBSERVE": 0
     },
-    "refComposition": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
-    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/221",
+    "refComposition": "f4e3b676190adfff51d511a280f990882372eab8",
+    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/223",
     "controlesGroupes": {
-      "ref": "f7e8a04591f5704a5984a1bdb0a2cb75f905a6fe",
-      "tests": "actions/runs/46203439717",
-      "build": "actions/runs/46203439717"
+      "ref": "da24bdca82fcc2f8c1e90fe6abfc2c2a06f59b5c",
+      "tests": "actions/runs/46206156005",
+      "build": "actions/runs/46206156005"
     }
   },
   "refHistorique": "451d5c2208430f38901b9310a548d06a5922c688",
@@ -3758,8 +3834,8 @@
   },
   "sourceDocument": {
     "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
-    "commit": "a81e9fef0c9670696db0e026a7b1283ba197ff6c",
-    "blob": "9ab2fd198f7fe477dfee814a97d56d1347cf3308"
+    "commit": "f4e3b676190adfff51d511a280f990882372eab8",
+    "blob": "d5f6c434f17210c24513a3f50eee11b538b0f06e"
   },
   "historiqueLot197": {
     "refMain": "9a98912989dbd6477ca2b9b87a1b3f1b3c5d3404",
