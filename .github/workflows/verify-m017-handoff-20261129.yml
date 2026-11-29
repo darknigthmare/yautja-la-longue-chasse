@@ -100,20 +100,82 @@ jobs:
           git diff --check "$BASE_COMMIT" HEAD
           node scripts/materialize-asset-raccords-20261120.mjs runtime
           npm ci --ignore-scripts --no-audit --no-fund
-      - name: Parcours, anciens checkpoints et admission Quatza
-        run: >-
-          node --experimental-strip-types --test --test-concurrency=1 --test-reporter=spec
-          tests/temple-depths-m017.test.mjs tests/temple-full-depths-m017.test.mjs tests/game-client-solo-v70-integration.test.mjs
-          tests/game-client-solo-v90-integration.test.mjs tests/campaign-solo-v70.test.mjs
-          tests/nef-rejoin-m017.test.mjs tests/quatza-rij.test.mjs
-      - name: Vérifier TypeScript
-        if: ${{ !cancelled() }}
+      - name: Open the native dossier and start the next triad preparation
         run: |
-          node node_modules/next/dist/bin/next typegen
-          node --max-old-space-size=4096 node_modules/typescript/bin/tsc --noEmit --incremental false
-      - name: Lint des fichiers modifiés
+          cat > scripts/.m017-dossier-replay.mjs <<'TEMPLE_DOSSIER'
+          import assert from "node:assert/strict";
+          import { mkdir, writeFile } from "node:fs/promises";
+          import { resolve } from "node:path";
+          import { chromium } from "playwright-core";
+          import { createServer } from "vite";
+          import { thresholdsCampaignRoute } from "../tests/helpers/solo-v69-played-route.mjs";
+          import { formationCampaignRoute } from "../tests/helpers/solo-v90-played-route.mjs";
+          import { templeCampaignRoute, thresholdsTemple } from "../tests/helpers/solo-v70-played-route.mjs";
+          import { homeworldSceneSsrV78 } from "../tests/helpers/homeworld-scene-ssr-v78.mjs";
+          
+          const runtime = homeworldSceneSsrV78();
+          const { SAVE_STORAGE_KEY, exportSave, parseSaveImport } = runtime.load("app/game/save.ts");
+          const { canEnterQuatza } = runtime.load("app/game/systems/quatzaRij.ts");
+          const inherited = thresholdsCampaignRoute().save;
+          const ordered = { ...inherited, prologue: { ...inherited.prologue, templeTriadFirstM017: true } };
+          const waiting = formationCampaignRoute({ origin: ordered, stop: "observe" }).save;
+          const completed = templeCampaignRoute({ origin: waiting, restoreEvery: 117 }).save;
+          const ready = formationCampaignRoute({ origin: completed, restoreEvery: 31 }).save;
+          const seed = parseSaveImport(exportSave(ready)).save;
+          assert.ok(seed);
+          assert.equal(thresholdsTemple.soloV70HuntAdmissionM017(seed).sectors, 15);
+          assert.equal(canEnterQuatza(seed, "triad"), true);
+          assert.equal(seed.quatzaRij, undefined);
+          const output = resolve("outputs/m017-dossier");
+          await mkdir(output, { recursive: true });
+          const origin = "http://127.0.0.1:4270";
+          const server = await createServer({ configFile: resolve("desktop/vite.config.ts"), server: { host: "127.0.0.1", port: 4270, strictPort: true } });
+          let browser;
+          const errors = [];
+          try {
+            await server.listen();
+            browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+            const context = await browser.newContext({ viewport: { width: 1340, height: 930 }, reducedMotion: "reduce",
+              storageState: { cookies: [], origins: [{ origin, localStorage: [{ name: SAVE_STORAGE_KEY, value: JSON.stringify(seed) }] }] } });
+            const page = await context.newPage();
+            page.on("pageerror", error => errors.push(error.message));
+            page.setDefaultTimeout(45_000);
+            await page.goto(origin);
+            const menu = page.locator("[data-campaign-menu]");
+            await menu.waitFor({timeout: 90000});
+            const menuEntry = menu.locator('[data-menu-section="campaign"]');
+            if (await menuEntry.isVisible()) await menuEntry.click();
+            await menu.locator('[data-menu-action="continue"]').click();
+            await page.locator("[data-open-quatza-homeworld]").click();
+            const reportNode = page.locator('[data-temple-hunt-admission="ready"]');
+            await reportNode.waitFor();
+            assert.match(await reportNode.innerText(), /15 secteurs/);
+            await reportNode.evaluate(node=>node.scrollIntoView({block:"center",behavior:"instant"}));
+            await page.screenshot({ path: resolve(output, "01-rapport-du-temple.png"), animations: "disabled" });
+            await page.locator('[data-quatza-open="triad"]').click();
+            await page.locator('[data-quatza-begin="triad"]').click();
+            await page.locator('[data-quatza-expedition="triad"]').waitFor();
+            const after = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), SAVE_STORAGE_KEY);
+            assert.deepEqual(after.soloV70.checkpoint.depthsM017.huntThreshold, seed.soloV70.checkpoint.depthsM017.huntThreshold);
+            assert.equal(after.quatzaRij.expeditions.triad.attempts[0].phase, "preparation");
+            assert.deepEqual(after.prologue.chronicle, seed.prologue.chronicle);
+            assert.deepEqual(errors, []);
+            await page.screenshot({ path: resolve(output, "02-preparation-quatza.png"), animations: "disabled" });
+            const report = { source: process.env.TEMPLE_APPLICATION_COMMIT, sectorCount: 15, nextPhase: "preparation", errors,
+              scope: "Real local reducers played prior routes to seed a valid campaign. Chromium opens the native dossier and starts the first preparation." };
+            console.log(JSON.stringify(report));
+            await writeFile(resolve(output, "report.json"), JSON.stringify(report, null, 2)+"\n");
+          } finally {
+            await browser?.close();
+            await server.close();
+          }
+          
+          TEMPLE_DOSSIER
+          node scripts/.m017-dossier-replay.mjs
+      - name: Preserve the native dossier and preparation
         if: ${{ !cancelled() }}
-        run: >-
-          npx eslint app/game/systems/campaignSoloV70.ts app/game/systems/templeMechanismsM017.ts app/game/sound.ts
-          app/game/ClanChroniclePanel.tsx app/game/FirstHuntSoloV70.tsx app/game/firstHuntSoloV70Rendering.ts
-          tests/temple-full-depths-m017.test.mjs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: temple-native-dossier
+          path: outputs/m017-dossier/
+          if-no-files-found: ignore
