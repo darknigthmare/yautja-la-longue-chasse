@@ -12,6 +12,16 @@
 .colorRow button, .actions button { border: 1px solid #987c5e; border-radius: 7px; padding: 7px 10px; color: #f4e3cd; background: #483629; cursor: pointer; }
 .station select { min-width: 0; max-width: 100%; width: 100%; color: #eee; background: #2a2e2d; border: 1px solid #877864; border-radius: 6px; padding: 8px; }
 .station small { color: #c5b8a8; }
+.station .skinMaterialSearch {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  color: #eee;
+  background: #2a2e2d;
+  border: 1px solid #877864;
+  border-radius: 6px;
+  padding: 8px;
+}
 .materialLabel { font-size: .84rem; font-weight: 600; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 16px; }
 .actions button:disabled, .station button:disabled { opacity: .45; cursor: not-allowed; }
