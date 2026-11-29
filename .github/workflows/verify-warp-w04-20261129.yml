@@ -327,7 +327,8 @@ jobs:
           node-version: '22'
       - name: Materialize official runtime inputs and install dependencies
         run: |
-          git diff --exit-code ff740cb4e163e3551232a1feea775b9c152d8478 HEAD -- app
+          git fetch --depth=1 origin 6a36ac9538e324b66288527b7f4270d18fddb5bb
+          git diff --exit-code 6a36ac9538e324b66288527b7f4270d18fddb5bb HEAD -- app
           node scripts/materialize-asset-raccords-20261120.mjs runtime
           npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify W04 and adjacent warp routes

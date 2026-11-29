@@ -17,7 +17,7 @@ export default function WarpPlainsScene({ record, identity, onAction }: {
   identity: Pick<SaveGame, "appearance" | "loadout">;
   onAction: (action: WarpPlainsAction) => void;
 }) {
-  const [at, setAt] = useState(record ? W04_PLAINS_STOPS[record.stage].position : 0);
+  const [at, setAt] = useState<number>(record ? W04_PLAINS_STOPS[record.stage].position : 0);
   const [facing, setFacing] = useState<-1 | 1>(record?.stage === "tracked" ? -1 : 1);
   const [crouched, setCrouched] = useState(false);
   const stage = warpPlainsNextStage(record?.stage);
