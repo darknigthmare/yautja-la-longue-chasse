@@ -1,0 +1,117 @@
+name: The Isles PR 225 native merge verification
+on:
+  push:
+    branches: [codex/verify-isles-pr225-lot18]
+permissions:
+  contents: read
+
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: bcee48b6a37699703a026a2fa0c7d6aa81f64333
+
+jobs:
+  runtime-candidate:
+    name: Official current runtime candidate and required inventory check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout the exact source head and bounded current inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bcee48b6a37699703a026a2fa0c7d6aa81f64333
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /build/
+            /worker/
+            /.openai/
+            /.github/workflows/
+            /docs/
+            /public/**/manifest.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Materialize exact official paths and preserve historical public bytes
+        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
+      - name: Install the unchanged dependency lock without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate the candidate only through the official V113 program
+        id: candidate
+        run: node scripts/materialize-asset-raccords-20261120.mjs candidate
+      - name: Reproduce the candidate and fingerprint the exact current source
+        run: |
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
+          node scripts/check-hunt-integration-source-v112.mjs --current
+          git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json
+      - name: Preserve the official bytes, generator receipt and materialization pins
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: asset-raccords-runtime-bcee48b6a37699703a026a2fa0c7d6aa81f64333
+          path: outputs/qa-asset-raccords-20261120/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Require the committed current inventory to match the official generator
+        if: ${{ !cancelled() && steps.candidate.outcome == 'success' }}
+        run: node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+
+
+  archipelago:
+    name: Isles unit tests, app types and actual Chromium route
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the exact two-parent integration and authored assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'bcee48b6a37699703a026a2fa0c7d6aa81f64333'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /content/the-pit/
+            /lib/
+            /types/
+            /worker/
+            /desktop/
+            /tests/
+            /scripts/
+            /build/
+            /.openai/
+            /public/game/isles/models/
+            /public/**/manifest.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install exact locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the real merge parents and the production TypeScript
+        run: |
+          test "$(git rev-parse HEAD)" = 'bcee48b6a37699703a026a2fa0c7d6aa81f64333'
+          test "$(git show -s --format=%P HEAD)" = '675bc7dca3935c3ee33f4176d4cb86c0aaaa0e6a 63b49bdaa840fafdef2d7b9f717f3d1170eb277b'
+          npm run typecheck
+      - name: Run all existing Isles rules
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/isles-*.test.mjs
+      - name: Play the existing archipelago recipe
+        run: node scripts/qa-isles-archipelago-browser-v1.mjs --chromium /usr/bin/google-chrome --output outputs/qa-isles-pr225
+      - name: Keep the browser receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isles-pr225-native
+          path: outputs/qa-isles-pr225
+          if-no-files-found: warn
+          retention-days: 30
