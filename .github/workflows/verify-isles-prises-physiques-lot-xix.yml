@@ -1,0 +1,60 @@
+name: The Isles · Qualification des prises du lot XIX
+on:
+  push:
+    branches: [codex/verify-isles-prises-physiques-lot-xix]
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+jobs:
+  archipelago:
+    name: Native Kost and Hale trophies after delivery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the exact recipe and authored assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6f3763d1d9c47f5828e726fa39c327f6adf72bb3'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /content/the-pit/
+            /lib/
+            /types/
+            /worker/
+            /desktop/
+            /tests/
+            /scripts/
+            /docs/campagne/
+            /build/
+            /.openai/
+            /public/game/isles/models/
+            /public/**/manifest.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install exact locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check Isle rules and unchanged saves
+        run: node --experimental-strip-types --test tests/isles-*.test.mjs
+      - name: Check TypeScript and new source
+        run: |
+          npm run typecheck
+          node_modules/.bin/eslint app/game/isles/islesSaveV1.ts app/game/isles/islesBossSpoilsV1.ts tests/isles-boss-spoils-v1.test.mjs scripts/qa-isles-archipelago-browser-v1.mjs
+      - name: Play the two bosses, cold restart and physical deliveries
+        run: node scripts/qa-isles-archipelago-browser-v1.mjs --boss-loot-only --chromium /usr/bin/google-chrome --output outputs/qa-isles-boss-spoils-xix
+      - name: Keep the browser receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isles-pr225-native
+          path: outputs/qa-isles-boss-spoils-xix/
+          if-no-files-found: warn
+          retention-days: 30
