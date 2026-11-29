@@ -25,6 +25,12 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     walkthrough: ["Choisis Kha’Rha ou une autre monture accessible dans le registre et termine ses étapes de recrutement.", "Prépare la monture, puis chevauche jusqu’au sas et vérifie le lien et la fatigue. Le sauvetage de Stoneback se joue avec un profil Elite en campagne."],
   },
   {
+    id: "dev-mounts-expeditions", category: "exercises", kind: "exercise", exercise: "mobility",
+    label: "Montures · dix expéditions de terrain",
+    description: "Un registre vide, un rang Elder, 40 000 d’honneur de campagne et 2 000 marques permettent d’essayer chaque parcours.",
+    walkthrough: ["Filtre les montures et ouvre une fiche de Swamp Strider à Storm Runner. Avance jusqu’aux postes et confirme le recrutement une fois les épreuves terminées.", "Atteins BOND 50, monte et vérifie que l’essai reprend à la bonne position après une pause. Le Blood Beast roule hors de la cité et la Grande Bête exige trois sceaux."],
+  },
+  {
     id: "dev-mount-tournament", category: "exercises", kind: "exercise", exercise: "mobility",
     label: "Montures · Tournoi des Bêtes",
     description: "La carrière de test commence au rang Elite avec un Kha’Rha qui a atteint BOND 80. Le titre et sa récompense restent à gagner.",
