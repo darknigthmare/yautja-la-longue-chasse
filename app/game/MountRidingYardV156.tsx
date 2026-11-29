@@ -12,7 +12,7 @@ import {
 } from './systems/mobility/mountRidingV156';
 import {MOUNT_FATIGUE_REFUSAL_V153} from './systems/mobility/mountsV153';
 import {mountExpeditionV153} from './systems/mobility/mountExpeditionsV153';
-import {mountTerrainForIdXVIII} from './systems/mobility/mountTerrainXVIII';
+import {mountEscortGuideXIX,mountTerrainForIdXVIII} from './systems/mobility/mountTerrainXVIII';
 import MountTerrainMapXVIII from './MountTerrainMapXVIII';
 import {
  KHA_RHA_PORTRAIT_V156, WAR_KHA_RHA_ID_V156, WAR_KHA_RHA_PORTRAIT_V156,
@@ -49,7 +49,8 @@ export default function MountRidingYardV156(props:Props){
  const flight=terrain?.kind==='flight'?terrain:null;
  const burrow=terrain?.kind==='burrow'?terrain:null;
  const terrainLayout=mountTerrainForIdXVIII(active.arena);
- const terrainObjective=terrainLayout?.gates[course.checkpoint]?.title;
+ const guide=mountEscortGuideXIX(course);
+ const terrainObjective=guide?.objective??terrainLayout?.gates[course.checkpoint]?.title;
  const altitude=flight?.height??0;
  const exit=flight?'la corniche':burrow?'le refuge':'le sas';
  const returnLabel=flight?'Quitter la selle sur la corniche':burrow?'Quitter la selle au refuge':'Mettre pied à terre au sas';
@@ -160,6 +161,7 @@ export default function MountRidingYardV156(props:Props){
    <span>Balises <b>{course.checkpoint}/3</b></span><span>Chocs <b>{course.impacts}</b></span>
    {flight&&<span>Altitude <b>{altitude.toFixed(0)} u</b></span>}
    {burrow&&<span>Galerie <b>{burrow.underground?'Sous terre':'En surface'}</b></span>}
+   {guide&&<span>Guide <b data-wyrm-guide-status>{guide.status}</b></span>}
    {burrow?.opening&&<span>Ouverture <b>{Math.ceil((burrow.opening.closesAt-course.tick)*COURSE_STEP)} s</b></span>}
    {tournament&&<span>Temps restant <b data-mount-tournament-time={tournamentSeconds}>{tournamentSeconds} s</b></span>}
   </div>
@@ -197,8 +199,9 @@ export default function MountRidingYardV156(props:Props){
   {terrain?<p className={styles.hint} data-mount-terrain-objective>{terrainObjective??`Regagne ${exit} et arrête la monture.`}</p>:
    <p className={styles.hint}>Passe les trois balises dans l’ordre puis reviens au sas et arrête l’animal. Pas de caisse pour une monture (proposé). Cette aire ne comporte aucun feu, aucune zone toxique et aucune explosion : la peur du feu ne s’y déclenche pas. {portrait?'Le repère de la monture reprend son portrait de référence.':'Le repère du Kha’Rha est une silhouette provisoire.'}</p>}
   {flight&&<p className={styles.hint}>Avance pour quitter l’appui. Les courants et le battement font monter. Garde de l’élan en l’air. Maintiens la descente en approchant d’un appui.</p>}
-  {burrow&&<p className={styles.hint}>Fouis ou émerge dans le sol meuble. La cavité devient visible quand tu l’approches sous terre. La roche dure arrête la monture.</p>}
-  {burrow?.rockRefusal&&<p className={styles.hint} data-wyrm-rock-refusal>Roche dure. Tourne vers la veine de sol meuble.</p>}
+  {guide?<p className={styles.hint}>Après avoir émergé, relâche Interagir. Arrête-toi près de l’ouverture et appuie de nouveau pour appeler le guide. L’ouverture tient 12 secondes. Le guide en a besoin de 4 pour passer.</p>:
+    burrow&&<p className={styles.hint}>Fouis ou émerge dans le sol meuble. La cavité devient visible quand tu l’approches sous terre. La roche dure arrête la monture.</p>}
+  {burrow?.rockRefusal&&<p className={styles.hint} data-wyrm-rock-refusal>{guide?'La paroi bloque. Reviens dans la veine, entre le guide et la poche de sortie.':'Roche dure. Tourne vers la veine de sol meuble.'}</p>}
   <p className={styles.hint}>Proposé : fatigue {`+0,5`} par seconde d’effort, triplée au sprint ; dès 80 l’animal ne va plus qu’au pas. Les chocs blessent (même formule que les chocs d’engins). À 50 de blessure ou en panique, il s’arrête : mets pied à terre. Le BOND ne réduit jamais la fatigue.</p>
   <div className={styles.actions}><button onClick={paused?resume:pause} disabled={props.suspended||controller.blocked}>{paused?'Reprendre la chevauchée':'Pause et enregistrer'}</button>
    <button onClick={()=>finish('return')} disabled={props.suspended||!mountRideAtDepotV156(course)||controller.blocked}>{returnLabel}</button>
@@ -208,7 +211,7 @@ export default function MountRidingYardV156(props:Props){
   {controller.blocked&&<div role="alert" className={styles.notice}><p>La séquence non confirmée est conservée.</p><button onClick={flush} disabled={props.suspended}>Réessayer la même écriture</button></div>}
   {padNeutral&&<p role="status" className={styles.notice}>Relâche le stick et les boutons de la manette avant de reprendre son contrôle.</p>}
   <p role="status" aria-live="polite">{notice}</p>
-  <details><summary>Commandes clavier, tactile et manette standard</summary><p>Avancer : {controlActionShortcut('hunt.moveUp',props.bindings)} · {!flight&&<>Reculer : {controlActionShortcut('hunt.moveDown',props.bindings)} · </>}Direction : {controlActionShortcut('hunt.moveLeft',props.bindings)} / {controlActionShortcut('hunt.moveRight',props.bindings)} · {flight?'Descendre et se poser':'Arrêt'} : {controlActionShortcut('hunt.jump',props.bindings)} · {flight?'Battement':'Sprint'} : {controlActionShortcut('hunt.aim',props.bindings)}{burrow&&<> · Fouir ou émerger : {controlActionShortcut('hunt.interact',props.bindings)}</>}. Manette : stick gauche, A {flight?'descente':'arrêt'}, RT {flight?'battement':'sprint'}{burrow?', X fouir / émerger':''}, Start pause.</p></details>
-  <div className={styles.touch} aria-label="Commandes tactiles de chevauchée">{control('Gauche','left')}{control('Avancer','forward')}{control('Droite','right')}{!flight&&control('Reculer','reverse')}{control(flight?'Descendre / se poser':'Arrêt','brake')}{control(flight?'Battre des ailes':'Sprint','boost')}{burrow&&control('Fouir / émerger','interact')}</div>
+  <details><summary>Commandes clavier, tactile et manette standard</summary><p>Avancer : {controlActionShortcut('hunt.moveUp',props.bindings)} · {!flight&&<>Reculer : {controlActionShortcut('hunt.moveDown',props.bindings)} · </>}Direction : {controlActionShortcut('hunt.moveLeft',props.bindings)} / {controlActionShortcut('hunt.moveRight',props.bindings)} · {flight?'Descendre et se poser':'Arrêt'} : {controlActionShortcut('hunt.jump',props.bindings)} · {flight?'Battement':'Sprint'} : {controlActionShortcut('hunt.aim',props.bindings)}{burrow&&<> · {guide?'Fouir, émerger ou appeler le guide':'Fouir ou émerger'} · {controlActionShortcut('hunt.interact',props.bindings)}</>}. Manette : stick gauche, A {flight?'descente':'arrêt'}, RT {flight?'battement':'sprint'}{burrow?(guide?', X fouir / émerger / appeler le guide':', X fouir / émerger'):''}, Start pause.</p></details>
+  <div className={styles.touch} aria-label="Commandes tactiles de chevauchée">{control('Gauche','left')}{control('Avancer','forward')}{control('Droite','right')}{!flight&&control('Reculer','reverse')}{control(flight?'Descendre / se poser':'Arrêt','brake')}{control(flight?'Battre des ailes':'Sprint','boost')}{burrow&&control(guide?'Fouir / émerger / signaler':'Fouir / émerger','interact')}</div>
  </section>;
 }

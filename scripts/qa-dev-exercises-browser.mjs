@@ -245,6 +245,53 @@ try {
     await yard.locator("[data-mount-opening]").waitFor();
     await page.screenshot({ path: resolve(output, "monture-wyrm-emergence.png") });
   });
+  await run("monture-escorte-sous-terre", async () => {
+    await open("dev-mount-terrain");
+    await page.locator('[data-mobility-model="burrow_wyrm_mount"]').click();
+    await page.locator("[data-mount-escort-start]").click();
+    const yard = page.locator('[data-mount-ride-arena="wyrm-escort"]');
+    const guide = yard.locator("[data-wyrm-guide]");
+    const status = yard.locator("[data-wyrm-guide-status]");
+    const resume = yard.getByRole("button", { name: "Reprendre la chevauchée", exact: true });
+    const pause = yard.getByRole("button", { name: "Pause et enregistrer", exact: true });
+    await yard.waitFor();
+    const start = await guide.getAttribute("transform");
+    const holdUntil = async (keys, condition, timeout = 25000) => {
+      for (const key of keys) await page.keyboard.down(key);
+      try { await page.waitForFunction(condition, undefined, { timeout }); }
+      finally { for (const key of keys) await page.keyboard.up(key); }
+    };
+    await resume.click();
+    await holdUntil(["ArrowUp"], () => Number(document.querySelector('[data-mount-ride-arena="wyrm-escort"]')?.dataset.x) >= 352);
+    await holdUntil(["Space"], () => document.querySelector('[data-mount-ride-arena="wyrm-escort"]')?.dataset.checkpoint === "1");
+    await holdUntil(["e"], () => document.querySelector('[data-mount-ride-arena="wyrm-escort"]')?.dataset.burrowed === "true");
+    await holdUntil(["ArrowUp"], () => document.querySelector('[data-mount-ride-arena="wyrm-escort"]')?.dataset.checkpoint === "2");
+    await holdUntil(["Space"], () => Math.abs(Number(document.querySelector('[data-mount-ride-arena="wyrm-escort"]')?.dataset.speed)) < 6);
+    await holdUntil(["e"], () => document.querySelector("[data-wyrm-guide-status]")?.textContent === "Attend le signal");
+    await yard.locator("[data-mount-opening]").waitFor();
+    assert.equal(await guide.getAttribute("transform"), start);
+    await page.waitForFunction(tick => Number(document.querySelector('[data-mount-ride-arena="wyrm-escort"]')?.dataset.tick) >= tick + 4, Number(await yard.getAttribute("data-tick")));
+    await holdUntil(["e"], () => document.querySelector("[data-wyrm-guide-status]")?.textContent === "Traverse le tunnel");
+    await pause.click();
+    assert.equal(await status.innerText(), "Traverse le tunnel");
+    assert.equal(await yard.getAttribute("data-checkpoint"), "2");
+    const tick = await yard.getAttribute("data-tick");
+    const crossing = await guide.getAttribute("transform");
+    await page.waitForTimeout(180);
+    assert.equal(await yard.getAttribute("data-tick"), tick);
+    assert.equal(await guide.getAttribute("transform"), crossing);
+    await page.screenshot({ path: resolve(output, "monture-guide-traversee.png") });
+    await resume.click();
+    await page.waitForFunction(() => document.querySelector("[data-wyrm-guide-status]")?.textContent === "À l’abri");
+    assert.notEqual(await guide.getAttribute("transform"), start);
+    assert.equal(await yard.getAttribute("data-checkpoint"), "3");
+    await holdUntil(["ArrowDown"], () => Number(document.querySelector('[data-mount-ride-arena="wyrm-escort"]')?.dataset.x) <= 165, 80000);
+    await holdUntil(["Space"], () => document.querySelector('[data-mount-ride-arena="wyrm-escort"]')?.dataset.passed === "true");
+    await yard.getByRole("button", { name: "Quitter la selle au refuge", exact: true }).click();
+    const report = page.locator('[data-mount-ride-report="passed"]');
+    await report.waitFor();
+    assert.match(await report.innerText(), /Passage du guide.*BOND \+4/);
+  });
   await run("forge-deux-armes-deux-paliers", async () => {
     await open("dev-forge");
     await page.getByRole("tab", { name: "Réparations", exact: true }).click();

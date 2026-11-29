@@ -188,3 +188,84 @@ test('Burrow Wyrm : la roche bloque sans blesser, cavité détectée, reprise et
   save = playLeg(save, course => ({ ...runTo(140, 490)(course), brake: near(140, 490, 38)(course) }), riding.mountRideAtDepotV156);
   acceptReturn(save, galleries);
 });
+
+const escort = terrain.WYRM_ESCORT_XIX;
+const halt = { ...idle, brake: true };
+const interact = { ...halt, interact: true };
+
+function stopAt(save, x, y, distance) {
+  return playLeg(save, course => ({ ...runTo(x, y)(course), brake: near(x, y, distance)(course) }),
+    course => near(x, y, distance)(course) && Math.abs(course.speed) < 6);
+}
+
+function openEscortTunnel(save) {
+  const [mouth, exit] = escort.gates;
+  save = stopAt(save, mouth.x, mouth.y, 38);
+  assert.ok(pose(save).checkpoint >= 1);
+  save = batch(save, interact, 1);
+  assert.equal(pose(save).terrain.escort.phase, 'digging');
+  save = playLeg(save, runTo(exit.x, exit.y), near(exit.x, exit.y, 50));
+  assert.equal(pose(save).checkpoint, 2);
+  save = batch(save, interact, 50);
+  assert.equal(pose(save).terrain.escort.phase, 'open', 'un appui tenu ne donne pas le signal');
+  assert.equal(pose(save).terrain.underground, false);
+  assert.equal(terrain.mountEscortGuideXIX(pose(save)).x, mouth.x);
+  return batch(save, halt, 1);
+}
+
+test('Escorte du Wyrm : vraie traversée sur signal, reprise et retour avec crédit unique', () => {
+  const prepared = fixture();
+  transact(prepared, { type: 'mount', mountId: flight.mountId, arena: escort.id }, false);
+  let save = begin(prepared, escort);
+  save = batch(save, interact, 1);
+  assert.equal(pose(save).terrain.escort.phase, 'waiting', 'le refuge n’est pas l’entrée du guide');
+  save = openEscortTunnel(save);
+
+  const tampered = structuredClone(save);
+  pose(tampered).checkpoint = 3;
+  assert.equal(riding.inspectMountRidesV156(tampered.mountRidesV156, owner, tampered.mountsV153).status, 'invalid-save');
+  assert.equal(riding.mountRidePassedV156(pose(save), escort.id), false);
+  save = batch(save, interact, 60);
+  assert.equal(pose(save).terrain.escort.phase, 'crossing');
+  const midway = terrain.mountEscortGuideXIX(pose(save));
+  const opening = pose(save).terrain.opening;
+  assert.ok(midway.x > escort.gates[0].x && midway.x < opening.x);
+  save = restore(save);
+  assert.deepEqual(terrain.mountEscortGuideXIX(pose(save)), midway);
+  assert.equal(pose(save).checkpoint, 2);
+  save = playLeg(save, () => halt, course => course.checkpoint === 3);
+  assert.equal(pose(save).terrain.escort.phase, 'across');
+  assert.deepEqual(pose(save).terrain.escort.exit, { x: opening.x, y: opening.y });
+  const depot = escort.depot;
+  save = playLeg(save, face(depot.x, depot.y), faced(depot.x, depot.y));
+  save = stopAt(save, depot.x, depot.y, 38);
+  assert.equal(pose(save).terrain.opening, null, 'un guide arrivé ne disparaît pas à la fermeture');
+  acceptReturn(save, escort);
+});
+
+test('Escorte du Wyrm : ouverture expirée, aucun crédit et possibilité de repercer', () => {
+  let save = openEscortTunnel(begin(fixture(), escort));
+  for (let i = 0; i < 9; i++) save = batch(save, halt, 60);
+  save = batch(save, interact, 1);
+  assert.equal(pose(save).terrain.escort.phase, 'crossing');
+  for (let i = 0; i < 3; i++) save = batch(save, halt, 60);
+  assert.equal(pose(save).terrain.opening, null);
+  assert.equal(pose(save).terrain.escort.phase, 'waiting');
+  assert.equal(terrain.mountEscortGuideXIX(pose(save)).x, escort.gates[0].x);
+  assert.equal(pose(save).checkpoint, 2);
+  assert.equal(riding.mountRidePassedV156(pose(save), escort.id), false);
+
+  save = batch(save, interact, 1);
+  assert.equal(pose(save).terrain.escort.phase, 'waiting', 'il faut retourner à l’entrée et parcourir la veine de nouveau');
+  const mouth = escort.gates[0];
+  save = playLeg(save, face(mouth.x, mouth.y), faced(mouth.x, mouth.y));
+  save = stopAt(save, mouth.x, mouth.y, 38);
+  save = playLeg(save, face(escort.gates[1].x, escort.gates[1].y), faced(escort.gates[1].x, escort.gates[1].y));
+  save = openEscortTunnel(save);
+  assert.equal(pose(save).terrain.escort.phase, 'open');
+
+  const recovered = transact(save, { type: 'dismount', rideId: save.mountRidesV156.active.id });
+  assert.equal(recovered.mountRidesV156.lastReport.result, 'recovered');
+  assert.equal(recovered.mountRidesV156.lastReport.bondGain, 0);
+  assert.equal(recovered.mountsV153.mounts.find(m => m.id === escort.mountId).bond, 50);
+});
