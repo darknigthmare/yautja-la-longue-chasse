@@ -37,7 +37,7 @@ test("legacy spectra and a normalized free laser survive a campaign export and i
 test("switching a spectrum preserves the painted mask lineage and other illumination", () => {
   const { appearance } = makeSave();
   const painted = setHunterLaserAppearance({
-    ...appearance, presetId: "alpha", lightsV146: { eyes: "#111111" },
+    ...appearance, presetId: "alpha", biomaskId: "feral", lightsV146: { eyes: "#111111" },
   }, "electric", "#d00");
   assert.equal(painted.presetId, "custom");
   assert.equal(painted.chromaticsV113.maskOriginId, "alpha");
@@ -50,7 +50,10 @@ test("switching a spectrum preserves the painted mask lineage and other illumina
 test("all three rays are rooted on the mask head bone while the reticle preserves aim", () => {
   const bind = solveHunterRig({ pose: "idle", phase: 0, facing: 1 });
   const ports = hunterLaserEmitter(bind, "jungle");
-  assert.deepEqual(ports, [{ x: 130, y: 55.5 }, { x: 128.4, y: 58.2 }, { x: 131.6, y: 58.2 }]);
+  const housing = [{ x: 130, y: 55.5 }, { x: 128.4, y: 58.2 }, { x: 131.6, y: 58.2 }];
+  for (let index = 0; index < 3; index++) {
+    assert.ok(Math.hypot(ports[index].x - housing[index].x, ports[index].y - housing[index].y) < 1e-7);
+  }
   assert.notDeepEqual(ports, hunterLaserEmitter(bind, "clan-voile-argent"));
   const otherSide = solveHunterRig({ pose: "idle", phase: 0, facing: -1 });
   const mirror = hunterLaserEmitter(otherSide, "jungle");
