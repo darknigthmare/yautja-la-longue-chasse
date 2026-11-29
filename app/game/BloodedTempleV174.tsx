@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { SaveGame } from "./types";
-import { BLOODED_ROOMS, inspectBloodedTempleV174, templePassageLaneV174, type TempleActionV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
+import { BLOODED_ROOMS, bloodedHuntRecordM017, inspectBloodedTempleV174, templePassageLaneV174, type TempleActionV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
 import { shipAcquisitionAuthorityV161 } from "./systems/shipReceiptV161";
 import styles from "./BloodedTempleV174.module.css";
 import { YautjaTermV67 } from "./YautjaTranslationV67";
@@ -14,11 +14,28 @@ type Props = {
   onClose: () => void;
 };
 
+export function BloodedHuntReportM017({ record }: { record: ReturnType<typeof bloodedHuntRecordM017> }) {
+  if (!record) return null;
+  return <div className={styles.huntRecord} data-blooded-hunt-record={record.witnessed ? "witnessed" : "active"}>
+    <h5>Chasses du rite</h5>
+    <ul>
+      {record.hunts.map(hunt => <li key={hunt.role} data-blooded-hunt-role={hunt.role} data-blooded-hunt-confirmed={hunt.confirmed}>
+        <strong>{hunt.hunter}</strong><span>{hunt.site}</span>
+        <span>{hunt.confirmed ? "Xénomorphe abattu" : "Prise à établir"}</span>
+      </li>)}
+    </ul>
+    {record.witnessed && <p>Le témoin de la marque a reçu le relevé de la triade.</p>}
+  </div>;
+}
+
 export default function BloodedTempleV174({ save, suspended, onCommand, onClose }: Props) {
-  const { state, view } = inspectBloodedTempleV174(save.bloodedTempleV174, save.createdAt);
+  const temple = inspectBloodedTempleV174(save.bloodedTempleV174, save.createdAt);
+  const { state, view } = temple;
+  const huntRecord = bloodedHuntRecordM017(save, temple);
   const [feedback, setFeedback] = useState("");
   const [clock, setClock] = useState(() => Date.now());
   const room = BLOODED_ROOMS[view.room];
+  const hunter = "hunter" in room ? huntRecord?.hunts.find(hunt => hunt.role === room.hunter)?.hunter : null;
   const deadline = view.deadline;
   useEffect(() => {
     if (deadline === null) return;
@@ -97,7 +114,7 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
                 !view.prepared && button("interact", room.objective)}
             {canFight && "hunter" in room && <>
               {button("guard", "Tenir la garde", view.guarded)}
-              {button("strike", room.hunter === "joueur" ? "Frapper dans l’ouverture" : "Donner le signal au " + room.hunter)}
+              {button("strike", room.hunter === "joueur" ? "Frapper dans l’ouverture" : hunter ? `Donner le signal à ${hunter}` : "Donner le signal au " + room.hunter)}
             </>}
             {button("next", view.room === 5 ? "Franchir le sas avec le blessé" : "Franchir le passage", view.column !== 5)}
           </div>}
@@ -138,8 +155,10 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
           {view.witnessGreeted ? <p>{view.ceremony === "cohort" ? "La cohorte reprend le salut avec toi." :
             "Le témoin rend ton salut et laisse la galerie au silence."}</p> : view.courtPosition < 2 ?
             button("right", "Approcher des témoins") : button("greet-witness", "Saluer les témoins")}
+          {view.witnessGreeted && !view.huntRecordPresented && huntRecord && button("present-hunt-record", "Présenter les trois prises aux témoins")}
         </>}
       </section>}
+      <BloodedHuntReportM017 record={huntRecord} />
       {feedback && <p role="status">{feedback}</p>}
     </section>
   );

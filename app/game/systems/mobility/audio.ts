@@ -50,6 +50,16 @@ const MOUNT_PANIC: SceneAudioSound = {
   noises: [{ duration: .38, filterFrequency: 720, endFilterFrequency: 270, gain: .19 }],
 };
 
+const WINGBEAT: SceneAudioSound = {
+  noises: [{ duration: .34, filterFrequency: 1060, endFilterFrequency: 420, gain: .13 }],
+};
+const SOIL_DRAG: SceneAudioSound = {
+  noises: [{ duration: .22, filterType: 'lowpass', filterFrequency: 530, endFilterFrequency: 270, gain: .16 }],
+};
+const CAVITY_FOUND: SceneAudioSound = {
+  tones: [{ frequency: 392, endFrequency: 595, duration: .22, gain: .085 }],
+};
+
 function onAsh(state: Pick<MobilityCourseState, 'x' | 'y'>): boolean {
   const ash = MOBILITY_YARD.mud;
   return state.x >= ash.x && state.x <= ash.x + ash.w && state.y >= ash.y && state.y <= ash.y + ash.h;
@@ -99,10 +109,17 @@ export const createMobilityAudio = (
     }
     if (after.impacts > before.impacts) port.play(HOOF);
     if (after.fatigue >= 80 && before.fatigue < 80) port.play(MOUNT_EFFORT);
+    const terrain = after.terrain;
+    if (terrain?.kind === 'burrow' && before.terrain?.kind === 'burrow') {
+      if (terrain.cavityFound && !before.terrain.cavityFound) port.play(CAVITY_FOUND);
+      if (terrain.underground !== before.terrain.underground) port.play(SOIL_DRAG);
+    }
+    const airborne = terrain?.kind === 'flight' && terrain.height > 0;
+    const digging = terrain?.kind === 'burrow' && terrain.underground;
     const running = Math.abs(after.speed) > 64;
-    const stride = running ? 34 : 24;
+    const stride = airborne ? 44 : digging ? 30 : running ? 34 : 24;
     if (after.distance > before.distance && Math.floor(after.distance / stride) > Math.floor(before.distance / stride)) {
-      port.play(running ? FAST_HOOF : HOOF);
+      port.play(airborne ? WINGBEAT : digging ? SOIL_DRAG : running ? FAST_HOOF : HOOF);
     }
   }
 

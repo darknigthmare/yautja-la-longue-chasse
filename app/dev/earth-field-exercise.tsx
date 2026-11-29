@@ -6,7 +6,7 @@ import {
   advanceEarthField, createEarthFieldView,
   type EarthFieldContract, type EarthFieldView,
 } from "../game/systems/earthFieldContracts";
-import { EARTH_FIELD_CONTRACTS, earthFieldContract, type EarthFieldOrder } from "../game/systems/earthFieldJournal";
+import { EARTH_FIELD_CONTRACTS, EARTH_FIELD_ROUTES, earthFieldContract, type EarthFieldOrder } from "../game/systems/earthFieldJournal";
 import type { SaveGame } from "../game/types";
 
 type Session = { contract: EarthFieldContract; view: EarthFieldView };
@@ -42,7 +42,7 @@ export default function DevEarthFieldExercise({ save, suspended }: { save: SaveG
             const selected = earthFieldContract(event.currentTarget.value);
             if (selected) replaceSession(openContract(selected));
           }}>
-            {EARTH_FIELD_CONTRACTS.map(entry => (
+            {EARTH_FIELD_ROUTES.map(entry => (
               <option key={entry.id} value={entry.id}>{entry.id} · {entry.title}</option>
             ))}
           </select>

@@ -5,7 +5,7 @@ import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 // Real modules (save, heritage rules, campaign slots, panel); nothing is mocked.
 const source = homeworldSceneSsrV78();
-const { defaultSave, normalizeSave, parseSaveImport, exportSave } = source.load("app/game/save.ts");
+const { defaultSave, normalizeSave, parseSaveImport, exportSave, replaceSaveWithStatus, writeSaveWithStatus } = source.load("app/game/save.ts");
 const H = source.load("app/game/systems/heritageV152.ts");
 const PANEL = "app/game/HeritagePanelV152.tsx";
 const compiled = await build({ stdin: { contents: `
@@ -135,4 +135,62 @@ test("panneau SSR : niche de l’ancêtre, arme aux Archives, legs scellé", () 
   assert.match(done, /data-heritage-sealed/);
   const future = source.render(PANEL, { save: { ...elder(), heritageV152: { version: 9 } }, disabled: false, onAction });
   assert.match(future, /version plus récente/);
+});
+
+test("lineage records the actual trophy site and advances only at the next post with matching evidence", () => {
+  const ancestor = elder();
+  ancestor.trophies.push(
+    { missionId: "swamp-hydra", definitionId: "trophy-hydra", targetName: "Ancienne trace", claimedAt: owner },
+    { missionId: "jungle-vey", definitionId: "trophy-vey", targetName: "Commandante Vey", claimedAt: now },
+    { missionId: "desert-sandmaw", definitionId: "trophy-sandmaw", targetName: "Date future", claimedAt: "2026-11-30T00:00:00.000Z" },
+  );
+  const sealedState = H.sealHeritageTestamentV152(ancestor, { trigger: "elder-retirement", weaponId: "combistick" }, now);
+  assert.equal(sealedState.ok, true);
+  assert.deepEqual(sealedState.state.testament.provenance, {
+    missionId: "jungle-vey", definitionId: "trophy-vey", targetName: "Commandante Vey",
+  });
+  const inherited = H.receiveHeritageV152(defaultSave("2026-11-20T00:00:00.000Z"), sealedState.state.testament, new Set(), now);
+  assert.equal(inherited.ok, true);
+  const storage = store();
+  const slot = "lineage-archive";
+  const initial = replaceSaveWithStatus(inherited.save, storage, slot);
+  assert.equal(initial.persisted, true, initial.failure);
+  let heir = initial.save;
+  assert.equal(H.advanceHeritageLineageV152(heir, { post: "niche", position: 90, answer: "wolf" }).ok, false);
+  assert.equal(H.advanceHeritageLineageV152(heir, { post: "catalogue", position: 450, answer: "jungle-vey" }).ok, false);
+  assert.equal(H.advanceHeritageLineageV152(heir, { post: "niche", position: 205, answer: "clan-seal" }).ok, false);
+  for (const [index, [post, position, answer]] of [
+    ["niche", 205, "wolf"], ["catalogue", 450, "jungle-vey"], ["archivist", 695, "file-evidence"],
+  ].entries()) {
+    const inquiry = H.heritageLineageInquiryV152(heir.heritageV152.inheritance);
+    assert.equal(inquiry.id, post);
+    if (post === "catalogue") assert.match(inquiry.observation, /Commandante Vey.*Oseris-IV/);
+    if (post === "archivist") assert.match(inquiry.observation, /Descendant de Kha’ra/);
+    const result = H.advanceHeritageLineageV152(heir, { post, position, answer });
+    assert.equal(result.ok, true, result.reason);
+    const written = writeSaveWithStatus({ ...heir, heritageV152: result.state }, storage, slot);
+    assert.equal(written.persisted, true, written.failure);
+    heir = parseSaveImport(storage.getItem(slot)).save;
+    assert.equal(heir.heritageV152.inheritance.lineageCompleted, index + 1);
+    assert.equal(heir.profile.honor, 100);
+    assert.equal(heir.trophies.length, 0);
+    assert.equal(H.advanceHeritageLineageV152(heir, { post, position, answer }).ok, false);
+  }
+  assert.equal(H.heritageLineageInquiryV152(heir.heritageV152.inheritance), null);
+  assert.equal(writeSaveWithStatus(inherited.save, storage, slot).failure, "save-conflict");
+});
+
+test("old testaments have a playable unknown-provenance branch and invalid lineage progress is rejected", () => {
+  const testament = sealed().heritageV152.testament;
+  const heir = H.receiveHeritageV152(defaultSave("2026-11-20T00:00:00.000Z"), testament, new Set(), now).save;
+  const first = H.advanceHeritageLineageV152(heir, { post: "niche", position: 205, answer: "wolf" });
+  assert.equal(first.ok, true);
+  assert.equal(H.heritageLineageInquiryV152(first.state.inheritance).expected, "unattested");
+  heir.heritageV152 = first.state;
+  const second = H.advanceHeritageLineageV152(heir, { post: "catalogue", position: 450, answer: "unattested" });
+  assert.equal(second.ok, true);
+  heir.heritageV152 = second.state;
+  assert.equal(H.advanceHeritageLineageV152(heir, { post: "archivist", position: 695, answer: "file-evidence" }).ok, true);
+  heir.heritageV152.inheritance.lineageCompleted = 4;
+  assert.equal(parseSaveImport(JSON.stringify(heir)).failure, "invalid-save");
 });

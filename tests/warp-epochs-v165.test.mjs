@@ -426,3 +426,117 @@ test("Greyback field report survives reload, visits and the neighboring airfield
   assert.deepEqual(saved.save?.warpEpochsV165, visit);
   assert.deepEqual(warp.branchVisitV165(visit, "W-GB").fieldSurvey, report);
 });
+
+
+const trials = source.load("app/game/systems/warpBranchEncounterV165.ts");
+
+function archiveFieldSurvey(branch) {
+  let state = ok(warp.departWarpV165(ok(warp.selectWarpBranchV165(readyState(), branch)), full));
+  if (branch === "W-05") {
+    const survey = source.load("app/game/systems/warpAirfieldW05.ts");
+    for (const kind of survey.W05_AIRFIELD_STAGES) {
+      const { position: at, lane, dial } = survey.W05_AIRFIELD_STOPS[kind];
+      state = ok(warp.advanceWarpAirfieldW05(state, { kind, at, lane, dial }));
+    }
+  } else if (branch === "W-GB") {
+    const survey = source.load("app/game/systems/warpGreybackWGB.ts");
+    for (const kind of survey.WGB_GREYBACK_STAGES) {
+      state = ok(warp.advanceWarpGreybackWGB(state, survey.warpGreybackReplay(kind)));
+    }
+  } else if (branch === "W-04") {
+    const survey = source.load("app/game/systems/warpPlainsW04.ts");
+    for (const kind of survey.W04_PLAINS_STAGES) {
+      state = ok(warp.advanceWarpPlainsW04(state, { kind, at: survey.W04_PLAINS_STOPS[kind].position, crouched: true }));
+    }
+  } else {
+    const survey = source.load("app/game/systems/warpHarborW03.ts");
+    for (const kind of survey.W03_HARBOR_STAGES) {
+      state = ok(warp.advanceWarpHarborW03(state, { kind, at: survey.warpHarborPosition(kind, false) }));
+    }
+  }
+  return state;
+}
+
+for (const branch of trials.WARP_ENCOUNTER_BRANCHES) {
+  test(branch + " requires a new trip, plays the encounter and archives exactly one branch trophy", () => {
+    const entry = trials.WARP_BRANCH_ENCOUNTERS[branch];
+    const encounter = state => warp.branchVisitV165(state, branch).branchEncounter;
+    const inView = state => trials.warpEncounterView(branch, encounter(state));
+    const engage = { kind: "engage", at: entry.position };
+    const atPort = archiveFieldSurvey(branch);
+    assert.equal(warp.advanceWarpBranchEncounterV165(atPort, branch, engage).accepted, false);
+    let state = ok(warp.departWarpV165(atPort, full));
+    assert.equal(warp.advanceWarpBranchEncounterV165(state, branch, { ...engage, at: 0 }).accepted, false);
+    const before = state;
+    const play = action => {
+      const next = ok(warp.advanceWarpBranchEncounterV165(state, branch, action));
+      assert.equal(warp.isWarpBranchEncounterSuccessorV165(state, next), true);
+      const loaded = parseSaveImport(exportSave({ ...defaultSave(owner), warpEpochsV165: next }));
+      assert.deepEqual(loaded.save?.warpEpochsV165, next);
+      state = next;
+    };
+    play(engage);
+    assert.equal(warp.advanceWarpBranchEncounterV165(state, branch, { kind: "recover", at: entry.position + 1 }).accepted, false);
+    const preview = inView(state);
+    const bad = ok(warp.advanceWarpBranchEncounterV165(state, branch, { kind: "move", move: "attack" }));
+    assert.equal(inView(bad).hp, preview.hp);
+    assert.equal(inView(bad).integrity, preview.integrity - Number(preview.danger.includes(preview.lane)));
+    assert.equal(warp.isWarpBranchEncounterSuccessorV165(before, bad), false);
+
+    while (inView(state).phase === "fight") {
+      const view = inView(state);
+      const step = view.lane > view.target ? "lower" : "raise";
+      const nextLane = view.lane + (step === "lower" ? -1 : 1);
+      const move = view.warning ? (view.lane !== view.target && !view.danger.includes(nextLane) ? step : "guard")
+        : view.lane === view.target ? "attack" : step;
+      play({ kind: "move", move });
+    }
+    assert.equal(inView(state).phase, "recover");
+    assert.equal(warp.advanceWarpBranchEncounterV165(state, branch, { kind: "return", at: 0 }).accepted, false);
+    play({ kind: "recover", at: entry.position + 1 });
+    assert.equal(warp.branchVisitV165(state, branch).trophy, null);
+    assert.equal(warp.advanceWarpBranchEncounterV165(state, branch, { kind: "return", at: 1 }).accepted, false);
+    const extracted = state;
+    const retreat = ok(warp.returnFromWarpV165(extracted));
+    assert.equal(warp.branchVisitV165(retreat, branch).trophy, null);
+    assert.equal(encounter(retreat), undefined);
+    assert.ok(warp.normalizeWarpEpochsV165(retreat, owner));
+    assert.equal(warp.isWarpBranchEncounterSuccessorV165(extracted, retreat), true);
+    assert.equal(warp.advanceWarpBranchEncounterV165(ok(warp.departWarpV165(retreat, full)), branch, engage).accepted, true);
+
+    play({ kind: "return", at: 0 });
+    const completed = warp.branchVisitV165(state, branch);
+    assert.equal(completed.trophy.name, entry.trophy);
+    assert.equal(completed.trophy.container, "vaisseau");
+    assert.equal(completed.trophy.ownerCreatedAt, owner);
+    assert.equal(completed.huntRuns, 1);
+    assert.equal(completed.epochCompleted, false);
+    assert.deepEqual(completed.takenObjectIds, [entry.slug]);
+    assert.equal(state.activeWarpTripId, null);
+    assert.equal(warp.advanceWarpBranchEncounterV165(ok(warp.departWarpV165(state, full)), branch, engage).accepted, false);
+    assert.equal(warp.isWarpBranchEncounterSuccessorV165(state, atPort), false);
+
+    const missingMove = structuredClone(state);
+    missingMove.consumedEventIds = missingMove.consumedEventIds.filter(id => !id.includes(":warp-encounter:" + branch + ":1:"));
+    assert.equal(warp.normalizeWarpEpochsV165(missingMove, owner), null);
+    const wrongTrophy = structuredClone(state);
+    wrongTrophy.branchVisitState[branch].trophy.circumstances = "Substitution";
+    assert.equal(warp.normalizeWarpEpochsV165(wrongTrophy, owner), null);
+  });
+}
+
+test("taking damage on the 1942 approach forces a safe retreat and preserves the first report", () => {
+  const branch = "W-05";
+  let state = ok(warp.departWarpV165(archiveFieldSurvey(branch), full));
+  state = ok(warp.advanceWarpBranchEncounterV165(state, branch, { kind: "engage", at: 6 }));
+  for (const move of ["attack", "guard", "guard", "attack", "guard", "guard", "lower"]) {
+    state = ok(warp.advanceWarpBranchEncounterV165(state, branch, { kind: "move", move }));
+  }
+  const visit = warp.branchVisitV165(state, branch);
+  assert.equal(trials.warpEncounterView(branch, visit.branchEncounter).phase, "retreat");
+  assert.equal(warp.advanceWarpBranchEncounterV165(state, branch, { kind: "recover", at: 7 }).accepted, false);
+  state = ok(warp.returnFromWarpV165(state));
+  assert.deepEqual(warp.branchVisitV165(state, branch).fieldSurvey, visit.fieldSurvey);
+  assert.equal(warp.branchVisitV165(state, branch).trophy, null);
+  assert.ok(warp.normalizeWarpEpochsV165(state, owner));
+});

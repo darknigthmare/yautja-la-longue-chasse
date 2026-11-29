@@ -12,6 +12,8 @@ import {
 } from './systems/mobility/mountRidingV156';
 import {MOUNT_FATIGUE_REFUSAL_V153} from './systems/mobility/mountsV153';
 import {mountExpeditionV153} from './systems/mobility/mountExpeditionsV153';
+import {mountTerrainForIdXVIII} from './systems/mobility/mountTerrainXVIII';
+import MountTerrainMapXVIII from './MountTerrainMapXVIII';
 import {
  KHA_RHA_PORTRAIT_V156, WAR_KHA_RHA_ID_V156, WAR_KHA_RHA_PORTRAIT_V156,
  MOUNT_TOURNAMENT_CHARGE_GATE_V156, MOUNT_TOURNAMENT_MAX_TICKS_V156, MOUNT_TOURNAMENT_MAX_IMPACTS_V156,
@@ -43,6 +45,14 @@ export default function MountRidingYardV156(props:Props){
  const tournament=active.arena==='war-beasts';
  const arena=mountRideArenaV156(active.arena,active.mountId);
  const outlands=arena.id==='outlands';
+ const terrain=course.terrain;
+ const flight=terrain?.kind==='flight'?terrain:null;
+ const burrow=terrain?.kind==='burrow'?terrain:null;
+ const terrainLayout=mountTerrainForIdXVIII(active.arena);
+ const terrainObjective=terrainLayout?.gates[course.checkpoint]?.title;
+ const altitude=flight?.height??0;
+ const exit=flight?'la corniche':burrow?'le refuge':'le sas';
+ const returnLabel=flight?'Quitter la selle sur la corniche':burrow?'Quitter la selle au refuge':'Mettre pied à terre au sas';
  const originalPortrait=tournament?KHA_RHA_PORTRAIT_V156:active.mountId===WAR_KHA_RHA_ID_V156
   ? WAR_KHA_RHA_PORTRAIT_V156 : mountExpeditionV153(active.mountId)?.portrait;
  const sprite=mountAppearanceArt(active.mountId);
@@ -78,7 +88,8 @@ export default function MountRidingYardV156(props:Props){
    if(target?.closest('input,textarea,select,[contenteditable="true"]'))return;
    const actions=matchingControlActions('hunt',event,latest.current.bindings);
    if(actions.includes('hunt.pause')){if(!event.repeat){event.preventDefault();halt();}return;}
-   const controls=actions.map(a=>actionControls[a]).filter((c):c is MobilityControl=>Boolean(c));
+   const controls=actions.map(a=>a==='hunt.interact'&&controller.predicted.terrain?.kind==='burrow'?'interact':actionControls[a])
+    .filter((c):c is MobilityControl=>Boolean(c));
    if(controls.length&&!pauseRef.current){event.preventDefault();held.current.press(source,controls);}
   };
   const down=(e:KeyboardEvent)=>key(e,true),up=(e:KeyboardEvent)=>key(e,false);
@@ -95,7 +106,8 @@ export default function MountRidingYardV156(props:Props){
    const sample=padGate.current.sample(pads);
    if(neutralRef.current!==sample.waitingForNeutral){neutralRef.current=sample.waitingForNeutral;setPadNeutral(neutralRef.current);}
    if(sample.pauseRequested){halt();setNotice('Manette interrompue ou pause demandée : chevauchée enregistrée.');return;}
-   const input:MobilityInput={...held.current.resolve(sample.input),interact:false};
+   const resolved=held.current.resolve(sample.input);
+   const input:MobilityInput={...resolved,interact:controller.predicted.terrain?.kind==='burrow'&&resolved.interact};
    accumulator+=elapsed;
    let steps=0;
    while(accumulator>=COURSE_STEP&&steps++<6){
@@ -138,17 +150,21 @@ export default function MountRidingYardV156(props:Props){
    onPointerUp={e=>held.current.release(`pointer:${e.pointerId}`)}
    onPointerCancel={e=>held.current.release(`pointer:${e.pointerId}`)}
    onLostPointerCapture={e=>held.current.release(`pointer:${e.pointerId}`)}>{label}</button>;
- const npcs=outlands?[]:mobilityYardNpcs(course.npcTicks,course);
+ const npcs=outlands||terrain?[]:mobilityYardNpcs(course.npcTicks,course);
  const halted=mountRideHaltedV156(course),exhausted=course.fatigue>=MOUNT_FATIGUE_REFUSAL_V153,passed=mountRidePassedV156(course,active.arena);
  const tournamentSeconds=Math.max(0,Math.ceil((MOUNT_TOURNAMENT_MAX_TICKS_V156-course.tick)*COURSE_STEP));
- return <section className={styles.yard} data-mount-ride-yard data-mount-ride-arena={outlands?'outlands':active.arena} data-ride-id={active.id} data-x={course.x.toFixed(4)} data-y={course.y.toFixed(4)} data-heading={course.heading.toFixed(5)} data-speed={course.speed.toFixed(3)} data-tick={course.tick} data-paused={paused} data-checkpoint={course.checkpoint} data-fatigue={course.fatigue.toFixed(3)} data-injury={course.injury.toFixed(3)} data-passed={passed}>
-  <div className={styles.heading}><div><small>{tournament?'TOURNOI DES BÊTES · COURSE ENREGISTRÉE':outlands?'PISTE D’EXIL HORS CITÉ · SORTIE ENREGISTRÉE':'AIRE DES CONVOIS · SORTIE MONTÉE ENREGISTRÉE'}</small><h3>{model.name} · BOND {active.bond}</h3></div><strong>{paused?'EN PAUSE':halted?'ARRÊTÉ':'EN SELLE'}</strong></div>
+ return <section className={styles.yard} data-mount-ride-yard data-mount-ride-arena={outlands?'outlands':active.arena} data-altitude={flight?.height.toFixed(2)} data-burrowed={burrow?.underground} data-ride-id={active.id} data-x={course.x.toFixed(4)} data-y={course.y.toFixed(4)} data-heading={course.heading.toFixed(5)} data-speed={course.speed.toFixed(3)} data-tick={course.tick} data-paused={paused} data-checkpoint={course.checkpoint} data-fatigue={course.fatigue.toFixed(3)} data-injury={course.injury.toFixed(3)} data-passed={passed}>
+  <div className={styles.heading}><div><small>{tournament?'TOURNOI DES BÊTES · COURSE ENREGISTRÉE':terrainLayout?terrainLayout.label.toUpperCase():outlands?'PISTE D’EXIL HORS CITÉ · SORTIE ENREGISTRÉE':'AIRE DES CONVOIS · SORTIE MONTÉE ENREGISTRÉE'}</small><h3>{model.name} · BOND {active.bond}</h3></div><strong>{paused?'EN PAUSE':halted?'ARRÊTÉ':altitude>0?'EN VOL':burrow?.underground?'SOUS TERRE':'EN SELLE'}</strong></div>
   <div className={styles.metrics}>
    <span>Fatigue <b data-ride-fatigue>{course.fatigue.toFixed(1)} / 100{exhausted?' · au pas seulement':''}</b></span><span>Blessures <b data-ride-injury>{course.injury.toFixed(1)} / 100</b></span>
    <span>Balises <b>{course.checkpoint}/3</b></span><span>Chocs <b>{course.impacts}</b></span>
+   {flight&&<span>Altitude <b>{altitude.toFixed(0)} u</b></span>}
+   {burrow&&<span>Galerie <b>{burrow.underground?'Sous terre':'En surface'}</b></span>}
+   {burrow?.opening&&<span>Ouverture <b>{Math.ceil((burrow.opening.closesAt-course.tick)*COURSE_STEP)} s</b></span>}
    {tournament&&<span>Temps restant <b data-mount-tournament-time={tournamentSeconds}>{tournamentSeconds} s</b></span>}
   </div>
-  <svg ref={canvasRef} viewBox="0 0 1000 620" role="img" tabIndex={0} aria-label={tournament?'Tournoi des Bêtes. Charge à la deuxième balise et retourne au sas.':outlands?'Piste d’exil hors cité. Franchis trois balises et reviens au refuge.':'Aire des convois en sortie montée : sas en bas à gauche, trois balises ordonnées, trafic de deux convoyeurs ; aucun feu sur cette aire'} className={styles.track}>
+  <svg ref={canvasRef} viewBox="0 0 1000 620" role="img" tabIndex={0} aria-label={terrainLayout?terrainLayout.label:tournament?'Tournoi des Bêtes. Charge à la deuxième balise et retourne au sas.':outlands?'Piste d’exil hors cité. Franchis trois balises et reviens au refuge.':'Aire des convois en sortie montée : sas en bas à gauche, trois balises ordonnées, trafic de deux convoyeurs ; aucun feu sur cette aire'} className={styles.track}>
+   {terrain?<MountTerrainMapXVIII course={course} terrain={terrain}/>:<>
    <rect x="0" y="0" width="1000" height="620" rx="18" fill={outlands?'#272019':'#171b1d'}/>
    <path d="M140 490 H820 V130 H140 Z" fill="none" stroke="#394247" strokeWidth="110"/>
    <path d="M140 490 H820 V130 H140 Z" fill="none" stroke="#76818a" strokeWidth="2" strokeDasharray="10 14"/>
@@ -160,7 +176,9 @@ export default function MountRidingYardV156(props:Props){
     {tournament&&i===MOUNT_TOURNAMENT_CHARGE_GATE_V156&&<text x={p.x-25} y={p.y-46} fill="#f5d995" fontSize="17">CHARGE</text>}</g>)}
    {arena.hazards.map(h=><rect key={h.id} data-ride-hazard={h.condition} x={h.x} y={h.y} width={h.w} height={h.h} fill="#7a2c18" opacity=".6"/>)}
    {npcs.map(n=><g key={n.id} data-mobility-npc={n.state} transform={`translate(${n.x} ${n.y})`}><circle r="34" fill="none" stroke={n.state==='yielding'?'#e9bc73':'#537777'}/><image href={mobilityDefinition(n.modelId)?.previewPath??''} x="-48" y="-36" width="96" height="64"/><text y="-39" textAnchor="middle" fill="#c9dbdb" fontSize="12">{n.state==='yielding'?'CÈDE LE PASSAGE':'CONVOI'}</text></g>)}
-   <g transform={`translate(${course.x} ${course.y})`} data-mount-silhouette={portrait?'portrait':'provisoire'} data-mount-model={active.mountId}><ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>
+   </>}
+   {altitude>0&&<ellipse cx={course.x} cy={course.y+8} rx="30" ry="12" fill="#030b11" opacity={.55-altitude*.004}/>}
+   <g transform={`translate(${course.x} ${course.y-altitude*.7})`} opacity={burrow?.underground ? .78 : 1} data-mount-silhouette={portrait?'portrait':'provisoire'} data-mount-model={active.mountId}>{altitude===0&&<ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>}
     {Math.abs(course.speed)>20&&<path d={`M${-Math.cos(course.heading)*35} ${-Math.sin(course.heading)*35} l${-Math.cos(course.heading)*Math.min(55,Math.abs(course.speed)/2)} ${-Math.sin(course.heading)*Math.min(55,Math.abs(course.speed)/2)}`} stroke="#caa66c" strokeWidth="7" opacity=".35"/>}
     {portrait&&<image data-mount-portrait href={portrait} x="-43" y="-34" width="86" height="68" />}
     <g transform={`rotate(${course.heading*180/Math.PI})`}>
@@ -176,17 +194,21 @@ export default function MountRidingYardV156(props:Props){
    </g>
   </svg>
   {tournament&&<p className={styles.hint}>Lance le sprint avant d’atteindre la deuxième balise. Arrête-toi au sas avant la fin du temps avec au plus {MOUNT_TOURNAMENT_MAX_IMPACTS_V156} choc.</p>}
-  <p className={styles.hint}>Passe les trois balises dans l’ordre puis reviens au sas et arrête l’animal. Pas de caisse pour une monture (proposé). Cette aire ne comporte aucun feu, aucune zone toxique et aucune explosion : la peur du feu ne s’y déclenche pas. {portrait?'Le repère de la monture reprend son portrait de référence.':'Le repère du Kha’Rha est une silhouette provisoire.'}</p>
+  {terrain?<p className={styles.hint} data-mount-terrain-objective>{terrainObjective??`Regagne ${exit} et arrête la monture.`}</p>:
+   <p className={styles.hint}>Passe les trois balises dans l’ordre puis reviens au sas et arrête l’animal. Pas de caisse pour une monture (proposé). Cette aire ne comporte aucun feu, aucune zone toxique et aucune explosion : la peur du feu ne s’y déclenche pas. {portrait?'Le repère de la monture reprend son portrait de référence.':'Le repère du Kha’Rha est une silhouette provisoire.'}</p>}
+  {flight&&<p className={styles.hint}>Avance pour quitter l’appui. Les courants et le battement font monter. Garde de l’élan en l’air. Maintiens la descente en approchant d’un appui.</p>}
+  {burrow&&<p className={styles.hint}>Fouis ou émerge dans le sol meuble. La cavité devient visible quand tu l’approches sous terre. La roche dure arrête la monture.</p>}
+  {burrow?.rockRefusal&&<p className={styles.hint} data-wyrm-rock-refusal>Roche dure. Tourne vers la veine de sol meuble.</p>}
   <p className={styles.hint}>Proposé : fatigue {`+0,5`} par seconde d’effort, triplée au sprint ; dès 80 l’animal ne va plus qu’au pas. Les chocs blessent (même formule que les chocs d’engins). À 50 de blessure ou en panique, il s’arrête : mets pied à terre. Le BOND ne réduit jamais la fatigue.</p>
   <div className={styles.actions}><button onClick={paused?resume:pause} disabled={props.suspended||controller.blocked}>{paused?'Reprendre la chevauchée':'Pause et enregistrer'}</button>
-   <button onClick={()=>finish('return')} disabled={props.suspended||!mountRideAtDepotV156(course)||controller.blocked}>Mettre pied à terre au sas</button>
-   <button onClick={()=>{pause();setDismount(true);}} disabled={props.suspended||controller.blocked}>Descendre et ramener en main</button>
+   <button onClick={()=>finish('return')} disabled={props.suspended||!mountRideAtDepotV156(course)||controller.blocked}>{returnLabel}</button>
+   <button onClick={()=>{pause();setDismount(true);}} disabled={props.suspended||controller.blocked}>{terrain?'Interrompre et récupérer la monture':'Descendre et ramener en main'}</button>
   </div>
-  {dismount&&<div role="alert" className={styles.notice}><p>Tu descends et ramènes l’animal en main au sas. Aucun BOND pour cette sortie ; fatigue et blessures sont conservées. Aucun frais (proposé).</p><button onClick={()=>finish('dismount')} disabled={props.suspended}>Confirmer</button><button onClick={()=>setDismount(false)}>Annuler</button></div>}
+  {dismount&&<div role="alert" className={styles.notice}><p>La monture et le cavalier sont ramenés vers {exit}. La sortie conserve la fatigue et les blessures. Aucun BOND ni frais.</p><button onClick={()=>finish('dismount')} disabled={props.suspended}>Confirmer</button><button onClick={()=>setDismount(false)}>Annuler</button></div>}
   {controller.blocked&&<div role="alert" className={styles.notice}><p>La séquence non confirmée est conservée.</p><button onClick={flush} disabled={props.suspended}>Réessayer la même écriture</button></div>}
   {padNeutral&&<p role="status" className={styles.notice}>Relâche le stick et les boutons de la manette avant de reprendre son contrôle.</p>}
   <p role="status" aria-live="polite">{notice}</p>
-  <details><summary>Commandes clavier, tactile et manette standard</summary><p>Avancer : {controlActionShortcut('hunt.moveUp',props.bindings)} · Reculer : {controlActionShortcut('hunt.moveDown',props.bindings)} · Direction : {controlActionShortcut('hunt.moveLeft',props.bindings)} / {controlActionShortcut('hunt.moveRight',props.bindings)} · Arrêt : {controlActionShortcut('hunt.jump',props.bindings)} · Sprint : {controlActionShortcut('hunt.aim',props.bindings)}. Manette : stick gauche, A arrêt, RT sprint, Start pause.</p></details>
-  <div className={styles.touch} aria-label="Commandes tactiles de chevauchée">{control('Gauche','left')}{control('Avancer','forward')}{control('Droite','right')}{control('Reculer','reverse')}{control('Arrêt','brake')}{control('Sprint','boost')}</div>
+  <details><summary>Commandes clavier, tactile et manette standard</summary><p>Avancer : {controlActionShortcut('hunt.moveUp',props.bindings)} · {!flight&&<>Reculer : {controlActionShortcut('hunt.moveDown',props.bindings)} · </>}Direction : {controlActionShortcut('hunt.moveLeft',props.bindings)} / {controlActionShortcut('hunt.moveRight',props.bindings)} · {flight?'Descendre et se poser':'Arrêt'} : {controlActionShortcut('hunt.jump',props.bindings)} · {flight?'Battement':'Sprint'} : {controlActionShortcut('hunt.aim',props.bindings)}{burrow&&<> · Fouir ou émerger : {controlActionShortcut('hunt.interact',props.bindings)}</>}. Manette : stick gauche, A {flight?'descente':'arrêt'}, RT {flight?'battement':'sprint'}{burrow?', X fouir / émerger':''}, Start pause.</p></details>
+  <div className={styles.touch} aria-label="Commandes tactiles de chevauchée">{control('Gauche','left')}{control('Avancer','forward')}{control('Droite','right')}{!flight&&control('Reculer','reverse')}{control(flight?'Descendre / se poser':'Arrêt','brake')}{control(flight?'Battre des ailes':'Sprint','boost')}{burrow&&control('Fouir / émerger','interact')}</div>
  </section>;
 }

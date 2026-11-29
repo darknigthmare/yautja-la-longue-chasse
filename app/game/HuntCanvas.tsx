@@ -884,7 +884,7 @@ interface GameState {
   visitedScreenIds: string[];
   exploration: ExplorationProgress;
   jumpAssist: JumpAssistState;
-  canopyTransfer?: { departedSupportId: string; remainingSeconds: number };
+  canopyTransfer?: { departedSupportId: string; remainingSeconds: number; holdUntilReleased: boolean };
   player: PlayerState;
   world: WorldBlueprint;
   arsenal: ArsenalRuntimeState;
@@ -1192,12 +1192,16 @@ function currentHuntFieldWorkV112(state: GameState, player: PlayerState = state.
     duration, player, corpse: { ...corpse, width: body.width, height: body.height } });
 }
 
+function activeCanopyTransferOriginV112(transfer: GameState["canopyTransfer"]): string | undefined {
+  return transfer && (transfer.holdUntilReleased || transfer.remainingSeconds > 0) ? transfer.departedSupportId : undefined;
+}
+
 function currentCanopyNavigationV112(state: GameState): CanopyNavigationV112 {
   const fieldLoad = huntFieldLoadV112(state);
   return canopyNavigationV112({ player: state.player, climbables: state.world.climbables,
     platforms: state.world.platforms, hazards: state.world.hazards, floorY: state.world.floorY,
     minimumGripStamina: CLIMB_TRAVERSAL.minimumGripStamina,
-    transferOriginId: state.canopyTransfer?.remainingSeconds ? state.canopyTransfer.departedSupportId : undefined,
+    transferOriginId: activeCanopyTransferOriginV112(state.canopyTransfer),
     staminaMultiplier: fieldLoad.climbStaminaMultiplier,
     movementMultiplier: fieldLoad.movementMultiplier,
     actionLocked: state.trophyExtracting || !!state.trophyVictory && !state.trophyVictory.complete ||
@@ -8969,7 +8973,10 @@ function updateHunterRig(player: PlayerState, delta: number, extracting: boolean
 }
 
 /** Apply one decision from the shared jump controller to the live actor. */
-function applyPlayerJump(state: GameState, result: JumpAssistResult, direction: -1 | 1 = state.player.facing): void {
+function applyPlayerJump(
+  state: GameState, result: JumpAssistResult, direction: -1 | 1 = state.player.facing,
+  holdTransferGrip = false,
+): void {
   const player = state.player;
   state.jumpAssist = result.state;
   player.velocityY = result.jump
@@ -8985,7 +8992,9 @@ function applyPlayerJump(state: GameState, result: JumpAssistResult, direction: 
     player.climbing = false;
     player.climbZoneId = null;
     player.climbReattachSeconds = CLIMB_TRAVERSAL.releaseSeconds;
-    state.canopyTransfer = support ? { departedSupportId: support.id, remainingSeconds: 0 } : undefined;
+    state.canopyTransfer = support
+      ? { departedSupportId: support.id, remainingSeconds: 0, holdUntilReleased: holdTransferGrip }
+      : undefined;
     if (player.canopySwing) {
       const release = releaseCanopySwingV112(player.canopySwing);
       player.velocityX = release.velocityX;
@@ -9010,12 +9019,13 @@ function updatePlayerJump(state: GameState, input: InputHub, delta: number, acti
   const canBoost = !player.aerialBoostUsed && state.exploration.abilityIds.includes("aerial-boost");
   const landingSoon = pressed && canBoost && !player.grounded && !player.climbing && player.velocityY >= 0 &&
     predictLandingWithinBuffer(player, state.world.platforms, state.world.floorY, GRAVITY);
+  const moveRight = isHeld(input, "right"), moveLeft = isHeld(input, "left");
+  const holdTransferGrip = moveRight !== moveLeft && isHeld(input, "up") && !isHeld(input, "down") &&
+    input.accessibility?.gripInput !== "toggle";
   applyPlayerJump(state, stepJumpAssist(state.jumpAssist ?? freshJumpAssistState(), {
     deltaSeconds: delta, pressed, held: isHeld(input, "jump"), grounded: player.grounded,
     climbing: player.climbing, canBoost, velocityY: player.velocityY, landingSoon, actionLocked,
-  }), isHeld(input, "right") === isHeld(input, "left")
-    ? player.facing
-    : isHeld(input, "right") ? 1 : -1);
+  }), moveRight === moveLeft ? player.facing : moveRight ? 1 : -1, holdTransferGrip);
 }
 
 function updatePlayer(
@@ -9263,17 +9273,19 @@ function updatePlayer(
         input.gripReleaseV112 || input.accessibility?.gripInput === "toggle" || state.riteMenuCorpseId) {
       state.canopyTransfer = undefined;
     } else {
+      // A held approach stays active for this flight only. Releasing Up gives
+      // control back to the ordinary grip command, including a deliberate return.
+      transfer.holdUntilReleased = transfer.holdUntilReleased && climbAxis < 0;
       transfer.remainingSeconds = Math.max(0, transfer.remainingSeconds - delta);
       if (input.pressed.has("up") && (player.climbReattachSeconds ?? 0) > 0) {
         transfer.remainingSeconds = CLIMB_TRAVERSAL.transferBufferSeconds;
       }
-      if (transfer.remainingSeconds === 0 && (player.climbReattachSeconds ?? 0) <= 0) {
+      if (!activeCanopyTransferOriginV112(transfer) && (player.climbReattachSeconds ?? 0) <= 0) {
         state.canopyTransfer = undefined;
       }
     }
   }
-  const queuedApproach = state.canopyTransfer;
-  const transferOriginId = queuedApproach?.remainingSeconds ? queuedApproach.departedSupportId : undefined;
+  const transferOriginId = activeCanopyTransferOriginV112(state.canopyTransfer);
   player.climbReattachSeconds = Math.max(0,
     (Number.isFinite(player.climbReattachSeconds)
       ? Math.min(CLIMB_TRAVERSAL.releaseSeconds, player.climbReattachSeconds ?? 0)

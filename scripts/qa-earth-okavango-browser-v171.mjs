@@ -428,6 +428,7 @@ try {
       case "interact":
         await session.locator(command.choice ? '[data-earth-field-choice="' + command.choice + '"]' : '[data-earth-field-interact]').click();
         break;
+      case "hunt-act": await session.locator('[data-earth-hunt-action="' + command.action + '"]').click(); break;
       case "extract": await session.locator("[data-earth-field-extract]").click(); break;
       default: throw Error("Unexpected field order " + command.kind);
     }
@@ -489,6 +490,35 @@ try {
   assert.deepEqual(allField[secondField].completed, ["boat-one", "boat-two", "boat-three"]);
   assert.equal(allField[firstField].choices.decision, "spared");
   report.checks.push("Les trois bateaux de La marée haute sont joués en navigation de terrain et au bon cycle de marée. Le retour archive les trois interventions et conserve le précédent contrat.");
+  const sahl = "T-CT-02A-chasse";
+  const sahlRoute = solveEarthField(fieldEngine, fieldCatalogue.earthFieldContract(sahl));
+  assert(sahlRoute);
+  await prepareField(sahl);
+  const firstCut = sahlRoute.orders.findIndex(command => command.kind === "hunt-act" && command.action === "strike") + 1;
+  assert(firstCut > 0);
+  for (const command of sahlRoute.orders.slice(0, firstCut)) await playFieldAction(sahl, command);
+  const duel = field(sahl).locator('[data-earth-hunt-phase="duel"]');
+  assert.equal(await duel.getAttribute("data-earth-hunt-target"), "2");
+  await field(sahl).screenshot({ path: resolve(output, "19-sahl-duel.png"), animations: "disabled" });
+  await page.reload();
+  await resumeOnDeck();
+  await openMap();
+  await page.locator("[data-galaxy-sol]").click();
+  await duel.waitFor();
+  assert.equal(await duel.getAttribute("data-earth-hunt-target"), "2");
+  for (const command of sahlRoute.orders.slice(firstCut)) await playFieldAction(sahl, command);
+  await fieldArchive(sahl).locator('[data-earth-field-extracted-hunt="T-CT-02A"]').waitFor();
+  await fieldArchive(sahl).screenshot({ path: resolve(output, "20-sahl-archive.png"), animations: "disabled" });
+  await earth().locator('[data-okavango-return="deck"]').click();
+  const accessButtons = deck().getByRole("button", { name: "Accès rapide aux installations", exact: true });
+  if (await accessButtons.getAttribute("aria-expanded") !== "true") await accessButtons.click();
+  const trophyShortcuts = deck().locator("[data-ship-shortcuts]");
+  if (await trophyShortcuts.getAttribute("open") === null) await trophyShortcuts.locator("summary").click();
+  await trophyShortcuts.locator('[data-ship-shortcut="trophy-hall"]').click();
+  const trophy = page.locator('[data-earth-field-trophy="T-CT-02A"]');
+  assert.match((await trophy.textContent()) ?? "", /Crâne de Viktor Sahl · Sundarbans · T-CT-02A/);
+  await trophy.screenshot({ path: resolve(output, "21-sahl-mur-trophees.png"), animations: "disabled" });
+  report.checks.push("Sahl s’affronte après le repérage. Le duel conserve sa vitalité après rechargement. Le prélèvement et le retour ouvrent le débrief et l’entrée sourcée au Mur des trophées.");
   assert.deepEqual(report.errors, []);
   report.passed = true;
   await context.close();

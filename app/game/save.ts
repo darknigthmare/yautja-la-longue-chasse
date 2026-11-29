@@ -22,7 +22,7 @@ import { keepsLittleTrailO6, littleTrailMatchesSaveO6 } from "./systems/originLi
 import { keepsTwilightReturnO6, twilightReturnMatchesSaveO6 } from "./systems/originTwilightReturnO6";
 import { horizonsMatchSaveO6, keepsHorizonsO6 } from "./systems/originHorizonsO6";
 import { isFuturePathObjectsV158, normalizePathObjectsV158 } from "./systems/pathObjectsV158";
-import { isFutureHeritageV152, normalizeHeritageV152 } from "./systems/heritageV152";
+import { isFutureHeritageV152, keepsHeritageLineageV152, normalizeHeritageV152 } from "./systems/heritageV152";
 import { hardcoreStatusV155, isFutureHardcoreV155, normalizeHardcoreV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import { isFutureBlackGodV162, normalizeBlackGodV162 } from "./systems/blackGodV162";
 import { inspectMountsV153 } from "./systems/mobility/mountsV153";
@@ -109,7 +109,7 @@ import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/pla
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
-import { inspectWarpEpochsV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
+import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
@@ -2365,11 +2365,13 @@ function persistCampaign(
           !isWarpFjordSuccessorW01(previous.warpEpochsV165, requested.warpEpochsV165) ||
           !isWarpHarborSuccessorW03(previous.warpEpochsV165, requested.warpEpochsV165) ||
           !isWarpPlainsSuccessorW04(previous.warpEpochsV165, requested.warpEpochsV165) ||
-          !isWarpFieldSurveySuccessorV165(previous.warpEpochsV165, requested.warpEpochsV165)) {
+          !isWarpFieldSurveySuccessorV165(previous.warpEpochsV165, requested.warpEpochsV165) ||
+          !isWarpBranchEncounterSuccessorV165(previous.warpEpochsV165, requested.warpEpochsV165)) {
         return failed("save-conflict", previous);
       }
       if (!keepsFirstLessonO6(previous, requested) ||
-          !legacyFinaleSuccessorR2(previous.legacyFinaleR2, requested.legacyFinaleR2)) {
+          !legacyFinaleSuccessorR2(previous.legacyFinaleR2, requested.legacyFinaleR2) ||
+          !keepsHeritageLineageV152(previous.heritageV152, requested.heritageV152)) {
         return failed("save-conflict", previous);
       }
       const previousWarp = previous.warpEpochsV165?.commonRouteR2;
@@ -2506,7 +2508,22 @@ function persistCampaign(
     return failed("read-failed");
   }
 
-  let snapshot = replaceExisting ? requested : settleHonorSourcesV169(requested, previous);
+  let snapshot = requested;
+  if (!replaceExisting) {
+    const earth = requested.earthV171;
+    const lastEarthOrder = earth?.version === 8 ? earth.orders.at(-1) : undefined;
+    if (previous && earth && lastEarthOrder?.kind === "field-argos" &&
+        (lastEarthOrder.action.kind === "tick" || lastEarthOrder.action.kind === "exit") &&
+        earth.orders.length !== previous.earthV171?.orders.length) {
+      const honorLoss = inspectEarthOkavangoV171(earth, requested.createdAt).view.field.argos.honorLoss -
+        (previous.earthV171?.version === 8
+          ? inspectEarthOkavangoV171(previous.earthV171, previous.createdAt).view.field.argos.honorLoss : 0);
+      if (honorLoss > 0) snapshot = {
+        ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, snapshot.profile.honor - honorLoss) },
+      };
+    }
+    snapshot = settleHonorSourcesV169(snapshot, previous);
+  }
   if (coopReward) {
     // Award only against the current, already persisted guest campaign.
     if (!previous || previousPrimarySerialized === null || previousSerialized !== previousPrimarySerialized ||
