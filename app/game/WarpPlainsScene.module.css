@@ -1,0 +1,44 @@
+.terrain {
+  background:
+    radial-gradient(ellipse at 16% 38%, #ffc885ae, #c5856242 24%, transparent 40%),
+    linear-gradient(180deg, #152f45, #466166 43%, #9a8a68 62%, #302d23 100%);
+}
+
+.ridge, .wood, .meadow, .grass {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ridge {
+  inset: 0;
+  background: linear-gradient(164deg, #98896e, #504943 66%, #313a32);
+  clip-path: polygon(0 59%, 8% 57%, 14% 49%, 21% 47%, 25% 38%, 33% 37%, 39% 43%, 43% 51%, 52% 57%, 68% 62%, 100% 59%, 100% 100%, 0 100%);
+}
+
+.wood {
+  inset: 23% 0 0 45%;
+  background: linear-gradient(155deg, #626444, #354b43 50%, #182e28);
+  clip-path: polygon(0 67%, 12% 50%, 20% 46%, 25% 50%, 29% 32%, 37% 26%, 45% 45%, 51% 28%, 61% 18%, 70% 31%, 80% 26%, 83% 35%, 92% 18%, 100% 26%, 100% 100%, 0 100%);
+}
+
+.meadow {
+  inset: 58% 0 0;
+  background:
+    repeating-linear-gradient(98deg, transparent 0 5px, #c6a46526 6px 7px, transparent 8px 12px),
+    linear-gradient(164deg, #807655, #54472f 42%, #282b21);
+  clip-path: polygon(0 13%, 21% 24%, 37% 9%, 50% 15%, 65% 31%, 100% 0, 100% 100%, 0 100%);
+}
+
+.grass {
+  left: 59%;
+  right: 17%;
+  bottom: 20%;
+  height: 21%;
+  background: repeating-linear-gradient(103deg, transparent 0 6px, #c0a45c 7px 8px, #6b683a 9px, transparent 10px 15px);
+  mask-image: linear-gradient(0deg, #000 35%, transparent);
+}
+
+.path {
+  background: #c3a374;
+  box-shadow: 0 2px 8px 2px #302823;
+}

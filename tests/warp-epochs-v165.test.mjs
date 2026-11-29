@@ -38,7 +38,7 @@ test("accès refusé sans quête commune ni module, et sans Adjutant pour commen
   assert.equal(s.warpModuleInstalled, false);
   assert(warp.evaluateWarpDepartureV165(s, full).missing.some(m => m.id === "module"));
   // Une branche non implémentée ne peut pas être choisie.
-  assert.equal(warp.selectWarpBranchV165(readyState(), "W-04").accepted, false);
+  assert.equal(warp.selectWarpBranchV165(readyState(), "W-05").accepted, false);
 });
 
 test("voyage engagé vers W-02, retour réservé même après la perte d'Adjutant", () => {
@@ -208,7 +208,7 @@ test("rendu SSR du panneau et intégration au client", () => {
   assert.match(html, /W-02 · Japon féodal, 1629/);
   assert.match(html, /data-warp-branch-card="W-01" data-status="jouable"/);
   assert.match(html, /data-warp-branch-card="W-03" data-status="jouable"/);
-  assert.match(html, /data-warp-branch-card="W-04" data-status="non-implemente"/);
+  assert.match(html, /data-warp-branch-card="W-05" data-status="non-implemente"/);
   const ready = { ...save, warpEpochsV165: ok(warp.departWarpV165(readyState(), full)) };
   const html2 = source.render("app/game/WarpEpochsPanelV165.tsx", { save: ready, onPersist: () => true, onClose: () => {} });
   assert.match(html2, /data-warp-trip="warp-trip-1"/);
@@ -326,4 +326,31 @@ test("W-02 echo redirects W-03 and an emergency retreat never grants the harbor 
   const forged = structuredClone(copied);
   forged.branchVisitState["W-03"].harborW03.alerted = false;
   assert.equal(warp.normalizeWarpEpochsV165(forged, owner), null);
+});
+
+test("W-04 checks terrain and cover, resumes observations and archives once", () => {
+  const ready = ok(warp.selectWarpBranchV165(readyState(), "W-04"));
+  const departed = ok(warp.departWarpV165(ready, full));
+  const act = (state, kind, at, crouched = false) => warp.advanceWarpPlainsW04(state, { kind, at, crouched });
+  assert.equal(act(departed, "tracked", 12, true).accepted, false);
+  assert.equal(act(departed, "observed", 3).accepted, false);
+  const observed = ok(act(departed, "observed", 4));
+  assert.equal(act(observed, "tracked", 12).accepted, false);
+  const tracked = ok(act(observed, "tracked", 12, true));
+  assert.deepEqual(warp.normalizeWarpEpochsV165(JSON.parse(JSON.stringify(tracked)), owner), tracked);
+  assert.equal(act(tracked, "returned", 12, true).accepted, false);
+  const archived = ok(act(tracked, "returned", 0));
+  assert.equal(archived.warpReturnReservation, "utilisee");
+  assert.equal(warp.branchVisitV165(archived, "W-04").plainsW04.stage, "returned");
+  assert.equal(warp.branchVisitV165(archived, "W-04").epochCompleted, false);
+  assert.equal(warp.isWarpPlainsSuccessorW04(tracked, archived), true);
+  assert.equal(warp.isWarpPlainsSuccessorW04(observed, archived), false);
+  assert.equal(warp.isWarpPlainsSuccessorW04(archived, tracked), false);
+  const forged = structuredClone(archived);
+  forged.consumedEventIds = forged.consumedEventIds.filter(id => !id.endsWith(":w04-plains:tracked"));
+  assert.equal(warp.normalizeWarpEpochsV165(forged, owner), null);
+  const retreated = ok(warp.returnFromWarpV165(tracked));
+  assert.equal(warp.isWarpPlainsSuccessorW04(tracked, retreated), true);
+  assert.equal(warp.branchVisitV165(retreated, "W-04").plainsW04, undefined);
+  assert.equal(warp.branchVisitV165(ok(warp.returnFromWarpV165(ok(warp.departWarpV165(archived, full)))), "W-04").plainsW04.stage, "returned");
 });

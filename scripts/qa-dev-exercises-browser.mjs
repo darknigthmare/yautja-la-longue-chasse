@@ -561,6 +561,24 @@ try {
     await scene.getByRole("button", { name: "Entrer dans la ruche", exact: true }).waitFor();
     assert.match(await scene.locator("[data-queen-descent-record]").innerText(), /Chitine archivée 0/);
   });
+  await run("warp-1719-releve-et-retour", async () => {
+    await open("dev-warp-w04");
+    await page.getByRole("button", { name: /Engager le voyage/i }).click();
+    const field = page.locator("[data-warp-plains]");
+    await walkWarp(field, "plains", 4);
+    await field.locator('[data-plains-action="observed"]').click();
+    await walkWarp(field, "plains", 12);
+    const track = field.locator('[data-plains-action="tracked"]');
+    assert.equal(await track.isEnabled(), false);
+    await field.locator("[data-plains-crouch]").click();
+    await track.click();
+    await walkWarp(field, "plains", 0);
+    await field.locator('[data-plains-action="returned"]').click();
+    const register = page.locator("[data-warp-plains-register]");
+    await register.waitFor();
+    assert.match(await register.innerText(), /1719|empreintes/i);
+    await register.screenshot({ path: resolve(output, "warp-1719-releve.png") });
+  });
   await run("campagne-et-stockage-preserves", async () => {
     const data = await page.evaluate(() => ({
       saved: localStorage.getItem("qa.campagne-existante"), isles: localStorage.getItem("yautja.isles.profile.v1"),

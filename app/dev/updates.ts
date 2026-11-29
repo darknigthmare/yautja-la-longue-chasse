@@ -56,6 +56,12 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
       "Copie le relevé avant de retourner à l’ancre. Le vaisseau enregistre le parcours effectué."],
   },
   {
+    id: "dev-warp-w04", category: "exercises", kind: "exercise", exercise: "warp",
+    label: "Warp · Grandes Plaines 1719",
+    description: "Reconnaissance à pied avec lecture du vent, pistage à couvert et retour du relevé.",
+    walkthrough: ["Engage W‑04 et rejoins l’éperon pour lire le vent.", "Approche la coulée, accroupis-toi pour relever les empreintes et retourne à l’ancre."],
+  },
+  {
     id: "dev-warp-tantalus", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · Tantalus 2204",
     description: "Le module est préparé pour éprouver le dossier Echo‑8 depuis l’interface réelle du Warp.",
