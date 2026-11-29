@@ -1,17 +1,19 @@
-import type { HoundAppearance } from "./systems/houndAppearance";
-import type { HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
+import type { AnimalAppearance } from "./systems/animalAppearance";
 
-type SpriteBounds = Pick<HoundCatalogueEntryV147, "alphaBounds" | "facing">;
-export const FIELD_HOUND_SPRITE_V147 = "/game/hounds/v147/field-hound.webp";
+export interface AnimalSprite {
+  imagePath: string;
+  alphaBounds?: readonly [number, number, number, number];
+  facing?: "left" | "right";
+}
 
 const spriteHeight = 192;
 const cache = new WeakMap<HTMLImageElement, {
-  entry?: SpriteBounds;
-  appearance: HoundAppearance;
+  entry?: AnimalSprite;
+  appearance: AnimalAppearance;
   canvas: HTMLCanvasElement;
 }>();
 
-function paintMarkings(context: CanvasRenderingContext2D, marking: HoundAppearance["marking"]) {
+function paintMarkings(context: CanvasRenderingContext2D, marking: AnimalAppearance["marking"]) {
   context.fillStyle = "#16101888";
   if (marking === "bands") {
     for (const x of [28, 36, 45, 53]) {
@@ -52,9 +54,9 @@ function paintHarness(context: CanvasRenderingContext2D, color: string) {
 }
 
 /** Paint at a fixed size once per source and loadout, with the original alpha.
- * Both the kennel and the native HuntCanvas consume the same composite. */
-export function renderHoundAppearance(
-  image: HTMLImageElement, appearance: HoundAppearance, entry?: SpriteBounds,
+ * The editor, native hunt and riding yard consume the same composite. */
+export function renderAnimalAppearance(
+  image: HTMLImageElement, appearance: AnimalAppearance, entry?: AnimalSprite,
 ): HTMLCanvasElement | null {
   const cached = cache.get(image);
   if (cached?.appearance === appearance && cached.entry === entry) return cached.canvas;

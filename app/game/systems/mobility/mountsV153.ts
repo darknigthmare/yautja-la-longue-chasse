@@ -27,6 +27,7 @@
  * Tout chiffre ou contenu non fixé par ces sources est marqué « proposé ».
  * Module pur : aucune écriture de sauvegarde, aucun accès navigateur.
  */
+import { hasAnimalAppearance, normalizeAnimalAppearance, type AnimalAppearance } from "../animalAppearance.ts";
 import { MOBILITY_CATALOGUE, mobilityDefinition, mobilityRankIndex } from './catalogue.ts';
 import { inspectMobilityLedger, mobilityCampaignEligible, type MobilityLedger } from './ledger.ts';
 import type { SaveGame } from '../../types';
@@ -190,6 +191,7 @@ export interface MountV153 {
     | { kind: 'trust-exercises'; trialId: string; eventIds: string[]; adoptionMarks?: number }
     | { kind: 'tournament'; trialId: string; eventIds: string[]; rideId: number; ticks: number; impacts: number; adoptionMarks?: never };
   bond: number; fatigue: number; injury: number; sessions: number;
+  appearance?: AnimalAppearance;
 }
 export interface MountSessionV153 { id: string; mountId: string; gain: number; explosions: number }
 export interface MountsV153 {
@@ -215,7 +217,8 @@ export type MountOrderV153 =
   | { type: 'open-session'; mountId: string }
   | { type: 'exercise'; sessionId: string; exerciseId: string; condition: MountConditionV153; eventId: string }
   | { type: 'close-session'; sessionId: string }
-  | { type: 'care'; mountId: string; expectedCost: number };
+  | { type: 'care'; mountId: string; expectedCost: number }
+  | { type: 'customize'; mountId: string; appearance: AnimalAppearance };
 export type MountCommandV153 = MountOrderV153 & { ownerCreatedAt: string; expectedRevision: number };
 export type MountOutcomeV153 = 'recorded' | 'passed' | 'interrupted' | 'completed' | 'refused' | 'panic';
 export interface MountResultV153 { accepted: boolean; message: string; state: MountsV153 | null; clanMarks: number; outcome: MountOutcomeV153 | null }
@@ -229,6 +232,7 @@ const EVENT_ID = /^[a-z0-9][a-z0-9-]{3,63}$/;
 const trialIdFor = (mountId: string) => `trial-${mountId.replace(/_/g, '-')}`;
 
 const TRIAL_KEYS = ['id', 'mountId', 'status', 'passed', 'attempts'];
+const MOUNT_KEYS = ['id', 'recruitedRevision', 'proof', 'bond', 'fatigue', 'injury', 'sessions'];
 const MOUNTS_KEYS = ['version', 'ownerCreatedAt', 'revision', 'trial', 'mounts', 'session', 'lastSession', 'nextSessionId', 'consumedEventIds', 'spentMarks'];
 
 function validMountTrialV153(value: unknown): value is MountTrialV153 {
@@ -283,7 +287,10 @@ export function inspectMountsV153(raw: unknown, owner: string): { status: 'absen
   if (byMount.size !== trials.length || new Set(evidence).size !== evidence.length) return bad;
   const ids = new Set<string>();
   for (const m of raw.mounts) {
-    if (!record(m) || !keys(m, ['id', 'recruitedRevision', 'proof', 'bond', 'fatigue', 'injury', 'sessions']) || typeof m.id !== 'string' || ids.has(m.id)) return bad;
+    if (!record(m) || typeof m.id !== 'string' || ids.has(m.id)) return bad;
+    const painted = Object.hasOwn(m, 'appearance');
+    if (!keys(m, painted ? [...MOUNT_KEYS, 'appearance'] : MOUNT_KEYS) ||
+        (painted && !normalizeAnimalAppearance(m.appearance))) return bad;
     const profile = mountProfileV153(m.id);
     if (!profile || (profile.recruitment !== 'trust-exercises' && m.id !== WAR_KHA_RHA_ID_V156)) return bad;
     if (!integer(m.recruitedRevision, 1) || m.recruitedRevision > (raw.revision as number) || !integer(m.bond, 0, MOUNT_BOND_MAX_V153) ||
@@ -494,6 +501,15 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     const gain = state.session.gain;
     closeSession('closed');
     message = `Séance close : BOND +${gain} au total.`;
+  } else if (command.type === 'customize') {
+    if (state.session) return refuse('Termine la séance de lien avant de modifier l’apparence.');
+    const mount = state.mounts.find(entry => entry.id === command.mountId);
+    if (!mount) return refuse('Monture non recrutée.');
+    const appearance = normalizeAnimalAppearance(command.appearance);
+    if (!appearance) return refuse('Réglages d’apparence invalides.');
+    if (hasAnimalAppearance(appearance)) mount.appearance = appearance;
+    else delete mount.appearance;
+    message = 'Apparence de la monture enregistrée.';
   } else if (command.type === 'care') {
     const m = state.mounts.find(v => v.id === command.mountId);
     if (!m) return refuse('Monture non recrutée.');

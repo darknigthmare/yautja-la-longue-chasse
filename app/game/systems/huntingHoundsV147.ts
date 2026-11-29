@@ -19,7 +19,7 @@
  * (`houndKennelV147.ts`); the hunt drives the field simulation below.
  */
 
-import { hasHoundAppearance, normalizeHoundAppearance, type HoundAppearance } from "./houndAppearance";
+import { hasAnimalAppearance, normalizeAnimalAppearance, type AnimalAppearance } from "./animalAppearance";
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   v !== null && typeof v === "object" && !Array.isArray(v);
@@ -161,7 +161,7 @@ export interface HoundV147 {
   name: string;
   /** Visual reference in companionCatalogueV56, when one was chosen. */
   catalogueId: string | null;
-  appearance?: HoundAppearance;
+  appearance?: AnimalAppearance;
   bond: number;
   condition: HoundConditionV147;
   /** Last session that changed the bond and how much it already gave. */
@@ -200,10 +200,10 @@ export function normalizeHoundV147(raw: unknown): HoundV147 | null {
   const sessionId = typeof raw.sessionId === "string" && raw.sessionId ? raw.sessionId.slice(0, 120) : null;
   const sessionGain = sessionId && typeof raw.sessionGain === "number" && Number.isFinite(raw.sessionGain)
     ? Math.max(0, Math.min(HOUND_SESSION_GAIN_CAP_V147, Math.floor(raw.sessionGain))) : 0;
-  const appearance = normalizeHoundAppearance(raw.appearance);
+  const appearance = normalizeAnimalAppearance(raw.appearance);
   return {
     id: raw.id, name,
-    ...(appearance && hasHoundAppearance(appearance) ? { appearance } : {}),
+    ...(appearance && hasAnimalAppearance(appearance) ? { appearance } : {}),
     catalogueId: typeof raw.catalogueId === "string" && ID_PATTERN.test(raw.catalogueId) ? raw.catalogueId : null,
     bond: clampBondV147(raw.bond),
     condition,
@@ -257,15 +257,15 @@ export function customizeHoundV147(state: HuntingHoundsV147, houndId: string, ra
   const hound = state.hounds.find(entry => entry.id === houndId);
   if (!hound) return { ok: false, reason: "unknown-hound" };
   if (hound.condition === "dead") return { ok: false, reason: "dead" };
-  const appearance = normalizeHoundAppearance(raw);
+  const appearance = normalizeAnimalAppearance(raw);
   if (!appearance) return { ok: false, reason: "invalid-appearance" };
 
   if (hound.appearance && hound.appearance.coat === appearance.coat && hound.appearance.marking === appearance.marking &&
       hound.appearance.harness === appearance.harness) return { ok: true, state };
-  if (!hound.appearance && !hasHoundAppearance(appearance)) return { ok: true, state };
+  if (!hound.appearance && !hasAnimalAppearance(appearance)) return { ok: true, state };
 
   const changed = { ...hound };
-  if (hasHoundAppearance(appearance)) changed.appearance = appearance;
+  if (hasAnimalAppearance(appearance)) changed.appearance = appearance;
   else delete changed.appearance;
   return { ok: true, state: replaceHound(state, changed) };
 }

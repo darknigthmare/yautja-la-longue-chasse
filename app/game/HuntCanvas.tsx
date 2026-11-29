@@ -330,8 +330,8 @@ import {
   stepHoundFieldV147, type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
   type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
 } from "./systems/huntingHoundsV147";
-import { BRECHE_HOUND_ID_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
-import { FIELD_HOUND_SPRITE_V147, renderHoundAppearance } from "./houndAppearanceCanvas";
+import { BRECHE_HOUND_ID_V147, FIELD_HOUND_SPRITE_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
+import { renderAnimalAppearance } from "./animalAppearanceCanvas";
 import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import { HuntWristcomp } from "./HuntWristcomp";
 import {
@@ -11571,7 +11571,7 @@ function drawHoundV147(
     const height = 54;
     const width = height * sourceWidth / sourceHeight;
     const appearance = state.houndV147?.appearance;
-    const painted = appearance && renderHoundAppearance(portrait, appearance, entry);
+    const painted = appearance && renderAnimalAppearance(portrait, appearance, entry);
     if (painted) context.drawImage(painted, -width / 2, -height, width, height);
     else context.drawImage(portrait, left, top, sourceWidth, sourceHeight, -width / 2, -height, width, height);
   } else {

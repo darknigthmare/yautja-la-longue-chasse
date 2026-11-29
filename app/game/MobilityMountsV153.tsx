@@ -16,6 +16,8 @@ import {
 } from './systems/mobility/mountTournamentV156';
 import {mountExpeditionV153} from './systems/mobility/mountExpeditionsV153';
 import MountExpeditionRouteV153,{MountExpeditionPortraitV153} from './MountExpeditionV153';
+import AnimalAppearanceEditor from './AnimalAppearanceEditor';
+import {mountAppearanceArt} from './mountAppearanceArt';
 import styles from './MobilityGarage.module.css';
 
 export interface MobilityMountsV153Props {save:SaveGame;mountId:string;allowed:boolean;onCommand?:MountWriterV153;onRideCommand?:MountRideWriterV156;onMessage:(message:string)=>void}
@@ -29,13 +31,19 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
  const can=allowed&&!!onCommand;
  // Identifiant d'événement : la révision confirmée est unique et croissante.
  const eventId=`ev-r${state.revision}`;
- const order=(action:MountOrderV153)=>{if(!can||!onCommand)return;const r=onCommand({...action,ownerCreatedAt:save.createdAt,expectedRevision:state.revision} as Parameters<MountWriterV153>[0]);onMessage(r.message);};
+ const order=(action:MountOrderV153)=>{
+  if(!can||!onCommand)return false;
+  const r=onCommand({...action,ownerCreatedAt:save.createdAt,expectedRevision:state.revision});
+  onMessage(r.message);
+  return r.accepted;
+ };
  const mount=state.mounts.find(m=>m.id===profile.id);
  const expedition=mountExpeditionV153(profile.id);
  const tournament=profile.id===WAR_KHA_RHA_ID_V156;
  const tournamentRefusal=tournament&&!mount?mountTournamentRefusalV156(state,save.profile.rankId):null;
  const rides=save.mountRidesV156??createMountRidesV156(save.createdAt);
  const portrait=tournament?WAR_KHA_RHA_PORTRAIT_V156:expedition?.portrait;
+ const appearanceArt=mountAppearanceArt(profile.id);
  const minimumRank=mobilityDefinition(profile.id)?.minimumRank;
  const rankOk=minimumRank===undefined||mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex(minimumRank);
  const conflict=state.trial&&!state.mounts.some(m=>m.id===state.trial?.mountId)&&state.trial.mountId!==profile.id;
@@ -86,6 +94,9 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
   {mount&&<div data-mount-recruited={mount.id}>
    {mount.proof.kind==='tournament'&&<p data-mount-tournament-victory>Tournoi des Bêtes remporté · {(mount.proof.ticks/60).toFixed(1)} s · {mount.proof.impacts} choc(s).</p>}
    {mount.proof.adoptionMarks!==undefined&&<p data-mount-adoption-receipt={mount.proof.adoptionMarks}>Adopté à l’élevage des Forges · {mount.proof.adoptionMarks} marques</p>}
+   {appearanceArt&&<AnimalAppearanceEditor key={mount.id} name={profile.name} sprite={appearanceArt} saved={mount.appearance}
+    disabled={!can||!!state.session||!!rides.active}
+    onSave={appearance=>order({type:'customize',mountId:mount.id,appearance})}/>}
    <dl className={styles.metrics}><div><dt>BOND</dt><dd data-mount-bond={mount.bond}>{mount.bond} / 100</dd></div><div><dt>Fatigue</dt><dd data-mount-fatigue={mount.fatigue}>{mount.fatigue} / 100</dd></div><div><dt>Blessures</dt><dd data-mount-injury={mount.injury}>{mount.injury} / 100</dd></div><div><dt>Séances</dt><dd>{mount.sessions}</dd></div></dl>
    {!session?<div className={styles.actions}>
     <button disabled={!can||!!state.session} onClick={()=>order({type:'open-session',mountId:mount.id})}>Ouvrir une séance de lien</button>

@@ -9,7 +9,7 @@ import catalogue from "../data/companionCatalogueV56.json";
 import residentArt from "../../../public/game/companions/actors-v1/manifest.json";
 import additionalResidentArt from "../data/residentHoundArtV147.json";
 import type { ShipId } from "../shipCatalogue";
-import type { HoundAppearance } from "./houndAppearance";
+import type { AnimalAppearance } from "./animalAppearance";
 import { companionResidencePresence, type CompanionCampaign } from "./companionResidence";
 import {
   HOUND_KENNEL_LOCATION_V147, HOUNDS_MAX_V147, activeHoundV147, emptyHuntingHoundsV147,
@@ -18,6 +18,8 @@ import {
 } from "./huntingHoundsV147";
 
 /** Street contacts (V84 cast) that stand at the kennel. */
+export const FIELD_HOUND_SPRITE_V147 = "/game/hounds/v147/field-hound.webp";
+
 export const HOUND_KENNEL_CONTACT_IDS_V147 = Object.freeze(["urban-v84:kennel-return", "urban-v84:kennel-care"] as const);
 
 export function isHoundKennelContactV147(contactId: unknown): boolean {
@@ -117,7 +119,7 @@ export type HoundKennelActionV147 =
   | { type: "recruit"; catalogueId: string; name: string }
   | { type: "choose"; houndId: string | null }
   | { type: "heal"; houndId: string }
-  | { type: "customize"; houndId: string; appearance: HoundAppearance };
+  | { type: "customize"; houndId: string; appearance: AnimalAppearance };
 
 type KennelSaveChangeV147 =
   | { ok: true; houndsV147: HuntingHoundsV147; clanMarks: number; message: string }

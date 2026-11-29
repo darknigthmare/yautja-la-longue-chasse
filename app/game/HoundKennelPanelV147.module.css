@@ -23,13 +23,3 @@
 .form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-size: .84rem; }
 .form input { min-height: 2.75rem; padding: .3rem .6rem; border: 1px solid #56645178; background: #0d1410; color: inherit; max-width: 100%; }
 
-.appearance { margin-top: .7rem; }
-.appearance summary { cursor: pointer; min-height: 2.75rem; align-content: center; }
-.appearance form { display: grid; gap: .6rem; }
-.appearance fieldset { min-width: 0; display: grid; gap: .55rem; margin: 0; padding: .65rem; border: 1px solid #56645178; }
-.appearance label { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; min-height: 2.75rem; font-size: .84rem; }
-.appearance input { accent-color: #d4d49b; }
-.appearance input[type="color"], .appearance select { min-height: 2.75rem; border: 1px solid #56645178; background: #0d1410; color: inherit; }
-.appearance input[type="color"] { min-width: 3rem; }
-.appearance summary:focus-visible, .appearance select:focus-visible { outline: 3px solid #d4d49b; outline-offset: 3px; }
-.appearancePreview { display: block; max-width: min(100%, 22rem); height: auto; background: #0d1410; border: 1px solid #56645178; }

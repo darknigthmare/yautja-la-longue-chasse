@@ -9,10 +9,11 @@ import {
   type HoundV147, type HuntingHoundsV147,
 } from "./systems/huntingHoundsV147";
 import {
-  HOUND_KENNEL_ADOPTION_PRICE_V147, HOUND_NAME_MAX_V147, houndCatalogueEntryV147, kennelCandidatesV147, residentHoundAdmittedV147,
+  FIELD_HOUND_SPRITE_V147, HOUND_KENNEL_ADOPTION_PRICE_V147, HOUND_NAME_MAX_V147,
+  houndCatalogueEntryV147, kennelCandidatesV147, residentHoundAdmittedV147,
   type HoundKennelActionV147, type KennelAdmissionsV147,
 } from "./systems/houndKennelV147";
-import HoundAppearanceEditor from "./HoundAppearanceEditor";
+import AnimalAppearanceEditor from "./AnimalAppearanceEditor";
 import styles from "./HoundKennelPanelV147.module.css";
 
 export type { HoundKennelActionV147 } from "./systems/houndKennelV147";
@@ -26,6 +27,8 @@ interface Props {
   /** Returns true only once the save confirmed the write. */
   onAction(action: HoundKennelActionV147): boolean;
 }
+
+const FIELD_HOUND_ART = { imagePath: FIELD_HOUND_SPRITE_V147 };
 
 const CONDITION_LABEL: Record<HoundV147["condition"], string> = {
   ready: "Prêt à chasser",
@@ -86,7 +89,8 @@ export default function HoundKennelPanelV147({ hounds, clanMarks, brecheAdmitted
               {chosen && !blocked && <span className={styles.chosen}>{hound.condition === "ready"
                 ? "T’accompagne à la prochaine chasse" : "Choisi, mais blessé : il reste au chenil"}</span>}
             </div>
-            <HoundAppearanceEditor hound={hound} entry={houndCatalogueEntryV147(hound.catalogueId)}
+            <AnimalAppearanceEditor name={hound.name} saved={hound.appearance}
+              sprite={houndCatalogueEntryV147(hound.catalogueId) ?? FIELD_HOUND_ART}
               disabled={disabled || blocked}
               onSave={appearance => onAction({ type: "customize", houndId: hound.id, appearance })} />
           </li>;

@@ -124,6 +124,41 @@ try {
     await page.locator('[data-mobility-model="kha_rha"]').click();
     await page.locator("[data-mount-recruitment]").or(page.getByRole("button", { name: /épreuve|confiance/i }).first()).first().waitFor();
   });
+  await run("apparence-monture-en-chevauchee", async () => {
+    await open("dev-mount-tournament");
+    await page.locator('[data-mobility-model="kha_rha"]').click();
+    const panel = page.locator('[data-mount-recruited="kha_rha"]');
+    const editor = panel.locator("[data-animal-appearance-editor]");
+    const preview = editor.locator("[data-animal-appearance-preview]");
+    await editor.getByText("Personnaliser", { exact: true }).click();
+    await page.waitForFunction(() => document.querySelector("[data-animal-appearance-preview]")?.height === 192);
+    const original = await preview.evaluate(canvas => canvas.toDataURL());
+    await editor.getByLabel("Teinter le pelage").check();
+    await editor.getByLabel("Couleur du pelage").fill("#684c9e");
+    await editor.getByLabel("Motif", { exact: true }).selectOption("spots");
+    await editor.getByLabel("Teinter le harnais").check();
+    await editor.getByLabel("Couleur du harnais").fill("#63c6ad");
+    await page.waitForFunction(before => {
+      const canvas = document.querySelector("[data-animal-appearance-preview]");
+      return canvas?.height === 192 && canvas.toDataURL() !== before;
+    }, original);
+    await editor.getByRole("button", { name: "Enregistrer l’apparence", exact: true }).click();
+    const painted = await preview.evaluate(canvas => canvas.toDataURL());
+    await panel.locator('[data-mount-ride-start="ready"]').click();
+    const yard = page.locator("[data-mount-ride-yard]");
+    await yard.waitFor();
+    await page.waitForFunction(expected =>
+      document.querySelector("[data-mount-ride-yard] [data-mount-portrait]")?.getAttribute("href") === expected, painted);
+    await yard.getByRole("button", { name: "Reprendre la chevauchée", exact: true }).click();
+    const started = Number(await yard.getAttribute("data-x"));
+    await yard.getByRole("img").focus();
+    await page.keyboard.down("ArrowUp");
+    try {
+      await page.waitForFunction(before => Number(document.querySelector("[data-mount-ride-yard]")?.getAttribute("data-x")) > before + 5, started);
+    } finally { await page.keyboard.up("ArrowUp"); }
+    assert.equal(await yard.locator("[data-mount-portrait]").getAttribute("href"), painted);
+    await page.screenshot({ path: resolve(output, "monture-personnalisee-en-chevauchee.png") });
+  });
   await run("forge-deux-armes-deux-paliers", async () => {
     await open("dev-forge");
     await page.getByRole("tab", { name: "Réparations", exact: true }).click();
