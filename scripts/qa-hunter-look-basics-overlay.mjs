@@ -83,6 +83,7 @@ const pressValue = async (label, value, field) => {
     { storageKey: api.SAVE_STORAGE_KEY, field, value: value === "" ? null : value },
   );
   report.checks.push({ control: label, value, keyboardSteps: keysDown });
+  console.log("PASS keyboard", label, value);
 };
 try {
   await page.goto(process.env.LOOK_QA_URL ?? "http://127.0.0.1:3134", { waitUntil: "domcontentloaded" });
