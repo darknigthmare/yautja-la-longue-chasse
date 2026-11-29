@@ -121,7 +121,7 @@ export default function DevServices({ service, save, progression, host, onSave, 
         const preset = HUNTER_PRESETS.find(entry => entry.id === event.target.value);
         if (preset) onSave({ ...save, appearance: appearanceForPreset(preset.id) });
       }}>{HUNTER_PRESETS.map(entry => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>
-      <button type="button" onClick={() => onTravel("dev-forge")}>Essayer les parures et les améliorations à la forge</button>
+      <button type="button" onClick={() => onTravel("dev-hunter-appearance")}>Ouvrir l’atelier de personnalisation</button>
       <Suspense fallback={<p>Chargement de l’apparence…</p>}><HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} size={280} /></Suspense>
     </div>}
 
