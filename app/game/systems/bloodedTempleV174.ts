@@ -2,7 +2,7 @@ import type { SaveGame } from "../types";
 import { CHRONICLE_EVIDENCE, getChronicleRank, performChronicleRite, recordChronicleEvidence } from "./clanChronicle";
 import { normalizeSoloV70Campaign } from "./campaignSoloV70";
 import { rankTrialsBlockedV147 } from "./honorTribunalV147";
-import { hasQuatzaReturn, inspectQuatzaRij } from "./quatzaRij";
+import { hasQuatzaReturn, inspectQuatzaRij, QUATZA_COMPANION_NAMES } from "./quatzaRij";
 
 export const BLOODED_ROOMS = [
   { name: "Descente des Contrepoids", objective: "Libérer le passage des contrepoids", lane: 1 },
@@ -186,6 +186,31 @@ export function inspectBloodedTempleV174(value: unknown, owner: string) {
   }
   const state: BloodedTempleV174 = { version: 1, owner, events };
   return { status: "valid" as const, state, view };
+}
+
+/** The proof is derived from the journal and the roster of the expedition that actually returned. */
+export function bloodedHuntRecordM017(
+  save: Pick<SaveGame, "createdAt" | "profile" | "bloodedTempleV174" | "quatzaRij">,
+  temple = inspectBloodedTempleV174(save.bloodedTempleV174, save.createdAt),
+) {
+  if (temple.status !== "valid") return null;
+  const trio = inspectQuatzaRij(save.quatzaRij, save.createdAt).state?.expeditions.triad;
+  const admitted = trio?.attempts.at(-1);
+  if (admitted?.phase !== "delivered" || !trio?.presentations?.includes("companions") || !trio.presentations.includes("trophy"))
+    return null;
+  const roster = admitted.roster === "yena-tov" ? (["yena", "tov"] as const) : (["saar", "vek"] as const);
+  const names: Record<Hunter, string> = {
+    joueur: save.profile.hunterName.trim() || "Ton chasseur",
+    pisteur: QUATZA_COMPANION_NAMES[roster[0]],
+    garde: QUATZA_COMPANION_NAMES[roster[1]],
+  };
+  const hunts = BLOODED_ROOMS.flatMap(room => "hunter" in room ? [{
+    role: room.hunter,
+    hunter: names[room.hunter],
+    site: room.name,
+    confirmed: temple.view.proofs.includes(room.hunter),
+  }] : []);
+  return { hunts, witnessed: temple.view.witnessGreeted };
 }
 
 export function templeHasFoundationV174(save: SaveGame): boolean {

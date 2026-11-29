@@ -75,3 +75,43 @@
   background: radial-gradient(ellipse at 50% 82%, #ffd979e8 8%, #d46729d6 38%, #ba533396 61%, transparent 73%); }
 .pantanal [data-pantanal-visor="movement"] .sky { filter: grayscale(.7) contrast(1.15); }
 .pantanal [data-pantanal-saturated="true"] .sky { filter: sepia(1) saturate(2) brightness(.7); }
+
+.argosPlan {
+  display: grid;
+  grid-template-areas: "cell passage control roof" ". lockers lab .";
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .25rem;
+  margin-block: 1rem;
+  padding: .55rem;
+  border: 1px solid #668389;
+  background-color: #101c20;
+  list-style: none;
+}
+.argosPlan li {
+  display: flex;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: .4rem;
+  border: 1px solid #446369;
+  background: #19292f;
+  color: #c0d4d5;
+  font-size: .86rem;
+}
+.argosPlan [aria-current="location"] {
+  border-color: #fce3aa;
+  background: #354137;
+  color: #fff2ce;
+  font-weight: 700;
+}
+.argosPlan [data-argos-plan-room="cell"] { grid-area: cell; }
+.argosPlan [data-argos-plan-room="passage"] { grid-area: passage; }
+.argosPlan [data-argos-plan-room="control"] { grid-area: control; }
+.argosPlan [data-argos-plan-room="roof"] { grid-area: roof; }
+.argosPlan [data-argos-plan-room="lockers"] { grid-area: lockers; }
+.argosPlan [data-argos-plan-room="lab"] { grid-area: lab; }
+@media (max-width: 590px) {
+  .argosPlan {
+    grid-template-areas: "cell passage" "lockers lab" "control roof";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
