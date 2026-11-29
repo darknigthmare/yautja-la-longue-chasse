@@ -825,6 +825,7 @@ interface InputHub {
   /** V147: explicit order from a HUD button or a right-stick edge. */
   houndDirectOrderV147?: HoundOrderIdV147 | null;
   houndStickHeldV147?: HoundOrderIdV147 | null;
+  gamepadHoundOrderV147?: HoundOrderIdV147 | null;
   activeGamepadIndex: number | null;
   gamepadNeedsNeutral: boolean;
   gamepadDialogActions: HuntDialogGamepadAction[];
@@ -11230,6 +11231,7 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   const previousDirections = new Set(input.gamepadHeld);
   input.gamepadPressedV112 = new Set();
   input.gamepadAddedPressedV112 = new Set();
+  input.gamepadHoundOrderV147 = null;
   input.gamepadRiteActionsV112 ??= [];
   const pressFromGamepad = (action: Action) => {
     if(!input.pressed.has(action))input.gamepadAddedPressedV112!.add(action);
@@ -11237,6 +11239,7 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   };
   input.gamepadHeld.clear();
   if (typeof document !== "undefined" && (document.hidden || !document.hasFocus())) {
+    input.houndStickHeldV147 = null;
     input.previousGamepadButtons = [];
     input.gamepadNeedsNeutral = true;
     return "focus-lost";
@@ -11255,6 +11258,7 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   const disconnected = previousIndex !== null && !existing;
   if (!gamepad) {
     input.activeGamepadIndex = null;
+    input.houndStickHeldV147 = null;
     input.previousGamepadButtons = [];
     input.gamepadNeedsNeutral = true;
     return disconnected ? "gamepad-disconnected" : null;
@@ -11272,10 +11276,12 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   const buttons = input.accessibility?.gamepadButtons ?? DEFAULT_HUNT_GAMEPAD_V112;
   const aiming = (gamepad.buttons[buttons.aim]?.value ?? 0) > 0.25;
   const current = gamepad.buttons.map(button => button.pressed);
-  // A held button on reconnect/focus/retry must not become a fresh attack.
+  const houndStick = houndStickOrderV147(gamepad.axes[2], gamepad.axes[3]);
+  // A held control on reconnect, focus or retry cannot become a fresh action.
   if (input.gamepadNeedsNeutral) {
     input.previousGamepadButtons = current;
-    if (!left && !right && !up && !down && !aiming && !current.some(Boolean)) {
+    input.houndStickHeldV147 = null;
+    if (!left && !right && !up && !down && !aiming && !houndStick && !current.some(Boolean)) {
       input.gamepadNeedsNeutral = false;
     }
     return disconnected ? "gamepad-disconnected" : null;
@@ -11291,8 +11297,7 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   setDirection("right", right);
   setDirection("up", up);
   setDirection("down", down);
-  const houndStick = houndStickOrderV147(gamepad.axes[2], gamepad.axes[3]);
-  if (houndStick && houndStick !== input.houndStickHeldV147) input.houndDirectOrderV147 = houndStick;
+  if (houndStick && houndStick !== input.houndStickHeldV147) input.gamepadHoundOrderV147 = houndStick;
   input.houndStickHeldV147 = houndStick;
   if (aiming) input.gamepadHeld.add("aim");
   if (current[buttons.jump]) input.gamepadHeld.add("jump");
@@ -11347,6 +11352,7 @@ function routeCorpseRiteGamepadV112(state:GameState,input:InputHub):InputHub {
   const context=available?riteContextV77(state):null;
   const menu=context?huntRiteMenuSnapshotV77(state.huntRites,context.actor,state.riteMenuCorpseId,true,riteRuntimeOptionsV112(state)):null;
   const masked=()=>{
+    input.gamepadHoundOrderV147 = null;
     for(const action of input.gamepadAddedPressedV112??[])if(action!=="pause")input.pressed.delete(action);
     return {...input,gamepadHeld:new Set<Action>(),holdTogglesV112:input.holdTogglesV112?
       {...input.holdTogglesV112,upLatched:input.gamepadGripToggleV112?false:input.holdTogglesV112.upLatched,
@@ -11610,6 +11616,7 @@ function stepGame(
 ): void {
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
+  if (wasPaused || interruption || input.pressed.has("pause")) input.gamepadHoundOrderV147 = null;
   if(input.accessibility) {
     const physical={up:input.keyboardHeld.has("up")||input.touchHeld.has("up")||(!state.riteMenuCorpseId&&input.gamepadHeld.has("up")),
       aim:input.keyboardHeld.has("aim")||input.touchHeld.has("aim")||(!state.riteMenuCorpseId&&input.gamepadHeld.has("aim"))};
@@ -11653,6 +11660,9 @@ function stepGame(
   if (wasPaused) {
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
     input.pressed.clear();
+    input.gamepadHeld.clear();
+    input.gamepadNeedsNeutral = true;
+    input.gamepadDialogActions.length = 0;
   }
 
   const playerInput=routeCorpseRiteGamepadV112(state,input);
@@ -11685,8 +11695,10 @@ function stepGame(
   for (const enemy of state.enemies) {
     updateRegularEnemy(state, enemy, mission, delta);
   }
-  const directHoundOrder = state.riteMenuCorpseId ? null : input.houndDirectOrderV147 ?? null;
+  const directHoundOrder = state.riteMenuCorpseId
+    ? null : input.houndDirectOrderV147 ?? input.gamepadHoundOrderV147 ?? null;
   input.houndDirectOrderV147 = null;
+  input.gamepadHoundOrderV147 = null;
   updateHoundV147(state, mission, playerInput, delta, directHoundOrder);
   updateBoss(state, mission, difficulty, delta);
   if (mission.id === "ruins-ancient-guardian") updateGuardianArena(state, delta);
@@ -12026,6 +12038,8 @@ export default function HuntCanvas({
       input.previousGamepadButtons = [];
       input.gamepadNeedsNeutral = true;
       input.gamepadDialogActions = [];
+      input.houndDirectOrderV147 = null;
+      input.gamepadHoundOrderV147 = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastTime = performance.now();
       accumulator = 0;
@@ -12644,6 +12658,11 @@ export default function HuntCanvas({
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
       game.paused = !game.paused;
+      if (!game.paused) {
+        input.gamepadHeld.clear();
+        input.gamepadNeedsNeutral = true;
+        input.gamepadDialogActions.length = 0;
+      }
       game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastObservedPaused = game.paused;
@@ -12873,6 +12892,7 @@ export default function HuntCanvas({
         }
         navigateHuntDialogWithGamepad(huntDialogRef.current, input.gamepadDialogActions.splice(0));
         input.pressed.clear();
+        input.gamepadHoundOrderV147 = null;
         renderGame(context, game, mission, loadout, appearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear);
         if (time - lastUiPush >= 100) {
           lastUiPush = time;
