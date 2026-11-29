@@ -11,7 +11,7 @@ import {chromium} from "playwright-core";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 const publicRoot=resolve(root,"public");
-const output=resolve(root,process.env.HUNT_GAUNTLET_V142_OUTPUT??"outputs/gauntlet-real-hunt-v142");
+const output=resolve(root,"outputs/hunter-laser-optics");
 const app=await build({
   absWorkingDir:root,entryPoints:["tests/browser/gauntlet-real-hunt-v142.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
@@ -30,7 +30,7 @@ const server=createServer(async(req,res)=>{
     if(p==="/real-hunt-v142.js"){res.writeHead(200,{"content-type":"text/javascript; charset=utf-8"});res.end(js);return;}
     if(p==="/real-hunt-v142.css"){res.writeHead(200,{"content-type":"text/css; charset=utf-8"});res.end(css);return;}
     if(p==="/favicon.ico"){res.writeHead(204);res.end();return;}
-    if(p.startsWith("/game/assets/")&&/\.(webp|svg|png|jpg|jpeg)$/.test(p)){
+    if(p.startsWith("/game/")&&/\.(webp|svg|png|jpg|jpeg)$/.test(p)){
       const path=resolve(publicRoot,p.slice(1));
       if(!path.startsWith(publicRoot+sep)){res.writeHead(403);res.end();return;}
       try{
@@ -53,25 +53,44 @@ const server=createServer(async(req,res)=>{
 let browser,online=false;
 const errors=[],checks=[];
 function pass(name,detail){checks.push({name,status:"PASS",detail});}
-async function installDrawAudit(page){
- await page.addInitScript(()=>{
-   window.__drawnGauntletsV142=[];
-   const original=CanvasRenderingContext2D.prototype.drawImage;
-   CanvasRenderingContext2D.prototype.drawImage=function(...args){
-     const element=args[0];
-     const src=element?.currentSrc||element?.src;
-     if(typeof src==="string"&&(/\/rig-gauntlets\//.test(src)||/\/equipment\/registered\/gauntlet-/.test(src))){
-       if(window.__drawnGauntletsV142.length<12000)window.__drawnGauntletsV142.push(src);
+async function installOpticalAudit(page) {
+ await page.addInitScript(() => {
+   const methods = CanvasRenderingContext2D.prototype;
+   const originals = Object.fromEntries(["beginPath","arc","moveTo","lineTo","stroke","fill"].map(key=>[key,methods[key]]));
+   const paths = new WeakMap();
+   window.__laserPaint={rays:[],dots:[],reticles:[],ports:[]};
+   const color="#3af090";
+   const field=()=>document.querySelector('[data-laser-qa="hunt"]');
+   methods.beginPath=function() {
+     if(field())paths.set(this,{lines:[],arcs:[]});
+     return originals.beginPath.apply(this,arguments);
+   };
+   for(const name of ["arc","moveTo","lineTo"]){
+     methods[name]=function(...args){
+       const path=paths.get(this);
+       if(path) path[name==="arc"?"arcs":"lines"].push(args);
+       return originals[name].apply(this,args);
+     };
+   }
+   methods.stroke=function(){
+     if(field()&&this.strokeStyle===color){
+       const path=paths.get(this);
+       if(path&&this.lineWidth===1.25&&path.lines.length===2&&window.__laserPaint.rays.length<90) window.__laserPaint.rays.push(path.lines);
+       if(path?.arcs.some(arc=>arc[2]===18)&&window.__laserPaint.reticles.length<30) window.__laserPaint.reticles.push(path.arcs[0]);
      }
-     return original.apply(this,args);
+     return originals.stroke.apply(this,arguments);
+   };
+   methods.fill=function(){
+     if(field()&&this.fillStyle===color){
+       const arc=paths.get(this)?.arcs[0];
+       if(arc?.[2]===2.1&&window.__laserPaint.dots.length<90) window.__laserPaint.dots.push(arc);
+       if(arc?.[2]===1.2&&window.__laserPaint.ports.length<500) window.__laserPaint.ports.push(arc);
+     }
+     return originals.fill.apply(this,arguments);
    };
  });
  page.on("pageerror",e=>errors.push(e.message));
 }
-const auditDraw=(id,part)=>async page=>{
- return page.waitForFunction(({id,part})=>(window.__drawnGauntletsV142||[]).some(p=>p.includes(`/rig-gauntlets/${id}/${part}.svg`)),
- {id,part},{timeout:20000});
-};
 try{
  await mkdir(output,{recursive:true});
  await new Promise((ok,fail)=>{server.once("error",fail);server.listen(0,"127.0.0.1",ok)});
@@ -79,92 +98,70 @@ try{
  const address=server.address();assert.ok(address&&typeof address==="object");
  const origin=`http://127.0.0.1:${address.port}`;
  browser=await chromium.launch({channel:process.env.AUDIT_CHROME_CHANNEL||"chrome",headless:true});
- const ctx=await browser.newContext({viewport:{width:1366,height:900},locale:"fr-FR"});
- const first=await ctx.newPage();
- first.setDefaultTimeout(20000);
- await installDrawAudit(first);
- await first.goto(origin,{waitUntil:"domcontentloaded"});
- const lab=first.locator('[data-testid="real-hunt-v142-fixture"]');
- await lab.waitFor();
- assert.equal(await lab.getAttribute("data-stage"),"mission");
- assert.equal(await lab.getAttribute("data-canvas-variant"),"wolf");
- await first.getByRole("button",{name:"Commencer la chasse"}).click({timeout:45000});
- await auditDraw("wolf","base")(first);
- await auditDraw("wolf","lid")(first);
- await first.screenshot({path:resolve(output,"01-wolf-in-real-hunt.png"),fullPage:false});
- pass("Real production jungle HuntCanvas draws two Wolf sprites",{mission:"jungle-vey",model:"wolf",parts:["base","lid"]});
-
- await first.getByRole("button",{name:/Mettre en pause/}).click();
- await first.getByRole("button",{name:"Suspendre et sauvegarder"}).click();
- await first.waitForFunction(()=>document.querySelector('[data-testid="real-hunt-v142-fixture"]')?.getAttribute("data-stage")==="suspended");
- const sidecar=await first.evaluate(()=>JSON.parse(localStorage.getItem("yautja-long-hunt.active-hunt")));
- assert.equal(sidecar.version,1);
- assert.equal(sidecar.configuration.gauntletVariantId,"wolf");
- assert.equal(sidecar.ownerSaveCreatedAt,"2026-10-31T15:45:00.000Z");
- assert.ok(sidecar.snapshot && typeof sidecar.snapshot==="object" &&
-   Object.keys(sidecar.snapshot).length>0,"Native hunt save must contain a genuine nonempty checkpoint");
- assert.ok(sidecar.snapshot!==sidecar.configuration,"Snapshot may not be substituted by cosmetic configuration");
- assert.ok(Number.isInteger(sidecar.sequence)&&sidecar.sequence>0);
- const beforeSequence=sidecar.sequence;
- pass("Real suspend button writes owner-scoped V1 sidecar with captured Wolf identity",{sequence:sidecar.sequence,version:sidecar.version});
-
- // Second tab intentionally changes the NEXT hunt's local cosmetic setting.
- const other=await ctx.newPage();
- await other.goto(origin,{waitUntil:"domcontentloaded"});
- await other.getByRole("button",{name:"Équiper Feral pour la prochaine chasse"}).click();
- assert.equal(await other.locator('[data-testid="real-hunt-v142-fixture"]').getAttribute("data-equipped"),"feral");
- await other.close();
- await first.reload({waitUntil:"domcontentloaded"});
- assert.equal(await lab.getAttribute("data-equipped"),"feral");
- assert.equal(await lab.getAttribute("data-stage"),"suspended");
- await first.getByRole("button",{name:"Reprendre la mission suspendue"}).click();
- await first.waitForFunction(()=>document.querySelector('[data-testid="real-hunt-v142-fixture"]')?.getAttribute("data-stage")==="mission");
- assert.equal(await lab.getAttribute("data-canvas-variant"),"wolf");
- await auditDraw("wolf","base")(first);
- await auditDraw("wolf","lid")(first);
- const resumed=await first.evaluate(()=>JSON.parse(localStorage.getItem("yautja-long-hunt.active-hunt")));
- assert.notEqual(resumed.runId,sidecar.runId);
- assert.equal(resumed.configuration.gauntletVariantId,"wolf");
- assert.ok(resumed.sequence>=beforeSequence);
- await first.screenshot({path:resolve(output,"02-wolf-restored-despite-feral-in-other-tab.png"),fullPage:false});
- pass("Real cross-tab Feral change does not override a resumed Wolf hunt",{
-  before:sidecar.configuration.gauntletVariantId,currentNextPreference:"feral",after:resumed.configuration.gauntletVariantId,
-  resumedRunRotated:resumed.runId!==sidecar.runId
- });
- await ctx.close();
-
- // Fresh isolated browser session deliberately blocks Wolf's base SVG,
- // so the real production loader must request its old V3 backup image.
- const isolated=await browser.newContext({viewport:{width:1024,height:760},locale:"fr-FR"});
- const fallbackPage=await isolated.newPage();
- await installDrawAudit(fallbackPage);
- let blocked=0;
- await fallbackPage.route("**/rig-gauntlets/wolf/base.svg",route=>{
-   blocked++;return route.fulfill({status:404,contentType:"text/plain",body:"controlled missing V139 base"});
- });
- await fallbackPage.goto(origin,{waitUntil:"domcontentloaded"});
- await fallbackPage.getByRole("button",{name:"Commencer la chasse"}).click({timeout:45000});
- await fallbackPage.waitForFunction(()=>window.__drawnGauntletsV142?.some(s=>s.includes("/equipment/registered/gauntlet-base.webp")),{timeout:20000});
- await auditDraw("wolf","lid")(fallbackPage);
- assert.equal(blocked,1);
- await fallbackPage.screenshot({path:resolve(output,"03-missing-wolf-base-v3-fallback.png"),fullPage:false});
- pass("Controlled missing V139 SVG triggers real HuntCanvas V3 fallback",{
-  requested:"wolf/base.svg",fallback:"gauntlet-base.webp",lidStillWolf:true,
- });
- await isolated.close();
-
- const v139hits=Object.entries(Object.fromEntries(served)).filter(([path])=>path.includes("/rig-gauntlets/"));
- const nonArt=bad.filter(x=>!x.includes("/rig-gauntlets/"));
- const report={
-  version:142,scope:"Production HuntCanvas mounted in an isolated seeded jungle mission; actual V1 sidecar and two browser tabs; not the full GameClient campaign navigation",
-  cases:checks,results:checks.length,gauntletAssetHits:v139hits,excludedMissingWorldAssets:nonArt.slice(0,20),
-  mediaFailuresInSparseCheckout:nonArt.length,deliberatelyBlockedGauntletCount:1,
-  browserErrors:errors,oneToOneFilmApproved:0,allMissionsTested:false,
+ const ctx=await browser.newContext({viewport:{width:1350,height:900},locale:"fr-FR"});
+ const page=await ctx.newPage();
+ await installOpticalAudit(page);
+ await page.goto(origin,{waitUntil:"domcontentloaded"});
+ const input=page.locator("[data-hunter-laser-color]");
+ const optic=page.locator("#laser-preview [data-hunter-laser-emitter]");
+ const reticle=page.locator("#laser-preview [data-hunter-rig-reticle]");
+ const beams=page.locator("#laser-preview [data-hunter-laser-beam]");
+ const ship=page.locator('#laser-ship [data-physical-ship-hunter] [data-hunter-laser-emitter]');
+ const expectColor=async(locator,hex)=>{
+   await locator.waitFor({state:"attached"});
+   await page.waitForFunction(({selector,hex})=>document.querySelector(selector)?.getAttribute("data-hunter-laser-hex")===hex,
+    {selector:locator===ship?"#laser-ship [data-hunter-laser-emitter]":locator===reticle?"#laser-preview [data-hunter-rig-reticle]":"#laser-preview [data-hunter-laser-emitter]",hex});
  };
- await writeFile(resolve(output,"v142-real-hunt-browser-evidence.json"),JSON.stringify(report,null,2)+"\n");
- assert.equal(errors.length,0,JSON.stringify(errors));
- assert.equal(checks.length,4);
- console.log(JSON.stringify(report,null,2));
+ const openLights=()=>page.getByRole("tab",{name:"Lumières",exact:true}).click();
+ await openLights();
+ assert.equal(await input.inputValue(),"#40efff");
+ await expectColor(ship,"#40efff");
+ await page.locator('[data-hunter-laser-preset="electric"]').click();
+ assert.equal(await input.inputValue(),"#2989ff");
+ await input.fill("#3af090");
+ await expectColor(optic,"#3af090");
+ await expectColor(reticle,"#3af090");
+ assert.equal(await beams.count(),3);
+ await page.locator("[data-hunter-laser-reset]").click();
+ assert.equal(await input.inputValue(),"#2989ff");
+ await input.fill("#3af090");
+ await expectColor(optic,"#3af090");
+ await expectColor(ship,"#40efff");
+ await page.getByRole("button",{name:"Confirmer les couleurs"}).click();
+ await page.getByText("Couleurs enregistrées dans la campagne.").waitFor();
+ await expectColor(ship,"#3af090");
+ await page.locator("#laser-preview").screenshot({path:resolve(output,"01-three-rays-from-mask.png")});
+ await page.locator("#laser-ship").screenshot({path:resolve(output,"02-live-ship-mask-optic.png")});
+ await page.getByRole("button",{name:"Basculer le biomasque"}).click();
+ assert.equal(await optic.count(),0);
+ assert.equal(await beams.count(),0);
+ await page.reload({waitUntil:"domcontentloaded"});
+ await expectColor(ship,"#3af090");
+ await expectColor(reticle,"#3af090");
+ await openLights();
+ assert.equal(await input.inputValue(),"#3af090");
+ pass("The actual workbench, physical ship deck and native save reuse one laser colour",{hex:"#3af090",rays:3,namedReset:"#2989ff"});
+ await page.getByRole("region",{name:"Forge de qualification"}).getByRole("button",{name:"Partir en chasse",exact:true}).click();
+ await page.getByRole("button",{name:"Commencer la chasse"}).click({timeout:45000});
+ const canvas=page.locator("canvas").first();
+ await canvas.scrollIntoViewIfNeeded();
+ const box=await canvas.boundingBox();
+ assert.ok(box);
+ await page.mouse.move(box.x+box.width*0.72,box.y+box.height*0.46);
+ await page.mouse.down({button:"right"});
+ await page.waitForFunction(()=>{
+   const p=window.__laserPaint;
+   return p.rays.length>=3&&p.dots.length>=3&&p.reticles.length>0&&p.ports.length>=3;
+ },null,{timeout:30000});
+ const native=await page.evaluate(()=>window.__laserPaint);
+ for(const [origin] of native.rays.slice(0,3))
+   assert.ok(native.ports.some(port=>Math.hypot(port[0]-origin[0],port[1]-origin[1])<3),"Each hunt ray starts at one of the emitted mask ports");
+ await page.screenshot({path:resolve(output,"03-native-hunt-laser.png")});
+ await page.mouse.up({button:"right"});
+ assert.deepEqual(errors,[]);
+ pass("Live mask ports, three projected rays, and the aim reticle share a colour",{rays:native.rays.length,dots:native.dots.length,reticles:native.reticles.length});
+ await writeFile(resolve(output,"report.json"),JSON.stringify({ checks, errors },null,2)+"\n");
+ console.log(JSON.stringify({checks,errors}));
 }finally{
  await browser?.close();
  if(online)await new Promise(ok=>server.close(ok));
