@@ -50,3 +50,28 @@
 .lionSurvey .water { width: 14%; }
 .lionSurvey .terrain[data-lion-night="true"] .sky { filter: brightness(.54) saturate(.62); }
 .lionSurvey .terrain[data-lion-night="true"] .piste { background: linear-gradient(#30382beb, #434934ed); }
+
+.sundarbans { margin-block: 1rem; }
+.sundarbans .sky { background-position: left 35%; filter: saturate(.7); }
+.mangroveCanopy, .mangroveBank, .mangroveChannel {
+  position: absolute; z-index: -2; inset-inline: 0; height: 17%; border-block: 1px solid #9fb28a77;
+}
+.mangroveCanopy { top: 43%; background: repeating-linear-gradient(112deg, #2d4c39d9, #40654ccf 2rem, #58705ac9 4rem); }
+.mangroveBank { top: 61%; background: linear-gradient(#767b55dc, #453f2ff0); }
+.mangroveChannel { top: 79%; background: linear-gradient(#806448e6, #384839e8); }
+.terrain[data-sundarbans-tide="high"] .mangroveChannel {
+  background: repeating-linear-gradient(177deg, #275266ed, #4b7f88eb 9px, #2e5b67ef 15px);
+}
+.fisherman {
+  position: absolute; transform: translate(-50%, -70%); border: 1px solid #ddd9c7;
+  border-radius: 50%; background: #243139; padding-inline: .28rem; color: #fffbe9; font-weight: 700;
+}
+
+.pantanal { margin-block: 1rem; }
+.pantanal .sky { background-position: 68% 44%; filter: sepia(.29); }
+.pantanal .piste { background: linear-gradient(#89815ad1, #4e5e35ed); }
+.pantanal .berge { background: repeating-linear-gradient(174deg, #355459d9, #416e73ce 13px, #304f57d9 18px); }
+.pantanal .fire { position: absolute; z-index: -1; width: 11%; height: 15%; transform: translate(-50%, -46%);
+  background: radial-gradient(ellipse at 50% 82%, #ffd979e8 8%, #d46729d6 38%, #ba533396 61%, transparent 73%); }
+.pantanal [data-pantanal-visor="movement"] .sky { filter: grayscale(.7) contrast(1.15); }
+.pantanal [data-pantanal-saturated="true"] .sky { filter: sepia(1) saturate(2) brightness(.7); }

@@ -49,7 +49,7 @@ import {
   type MountConditionV153, type MountsV153,
 } from './mountsV153.ts';
 import type { SaveGame } from '../../types';
-import { MOUNT_EXPEDITION_IDS_V153 } from './mountExpeditionsV153.ts';
+import { MOUNT_EXPEDITION_IDS_V153, mountExpeditionV153 } from './mountExpeditionsV153.ts';
 import {
   MOUNT_TOURNAMENT_BOND_V156, MOUNT_TOURNAMENT_CHARGE_GATE_V156, MOUNT_TOURNAMENT_MAX_SECONDS_V156,
   WAR_KHA_RHA_ID_V156, WAR_KHA_RHA_PARENT_V156, mountTournamentScoreV156,
@@ -90,8 +90,14 @@ export const MOUNT_RIDE_TOURNAMENT_V156: MountRideArenaV156 = Object.freeze({
   ...MOUNT_RIDE_YARD_V156, id: 'war-beasts', label: 'Tournoi des Bêtes',
 });
 
-const mountRideArenaV156 = (arena?: 'war-beasts'): MountRideArenaV156 =>
-  arena === 'war-beasts' ? MOUNT_RIDE_TOURNAMENT_V156 : MOUNT_RIDE_YARD_V156;
+export const MOUNT_RIDE_OUTLANDS_V156: MountRideArenaV156 = Object.freeze({
+  ...MOUNT_RIDE_YARD_V156, id: 'outlands', label: 'Piste d’exil hors cité',
+});
+
+export function mountRideArenaV156(arena: 'war-beasts' | undefined, mountId: string): MountRideArenaV156 {
+  if (arena === 'war-beasts') return MOUNT_RIDE_TOURNAMENT_V156;
+  return mountExpeditionV153(mountId)?.rideVenue === 'outlands' ? MOUNT_RIDE_OUTLANDS_V156 : MOUNT_RIDE_YARD_V156;
+}
 
 // ---------------------------------------------------------------------------
 // Course
@@ -153,7 +159,7 @@ export function mountRideHazardReactionV156(mountId: string, bond: number, x: nu
  * Pas fixe de 1/60 s, déterministe. Le BOND n'intervient que dans la peur ;
  * il ne réduit jamais la fatigue (STATE5-15).
  */
-export function stepMountRideV156(previous: MountRideCourseV156, input: MobilityInput, mountId: string, bond: number, arena: MountRideArenaV156 = MOUNT_RIDE_YARD_V156): MountRideCourseV156 {
+export function stepMountRideV156(previous: MountRideCourseV156, input: MobilityInput, mountId: string, bond: number, arena: MountRideArenaV156 = mountRideArenaV156(undefined, mountId)): MountRideCourseV156 {
   if (!validMobilityInput(input) || !validMountRideCourseV156(previous) || !MOUNT_RIDE_MODELS_V156.includes(mountId) ||
       !Number.isSafeInteger(bond) || bond < 0 || bond > MOUNT_BOND_MAX_V153) throw new TypeError('Commande de chevauchée incompatible');
   if (previous.tick >= COURSE_MAX_TICKS) return { ...previous, speed: 0 };
@@ -171,7 +177,7 @@ export function stepMountRideV156(previous: MountRideCourseV156, input: Mobility
   const turn = able ? input.steer * stats.turn * dt * (Math.abs(s.speed) > 3 ? Math.sign(s.speed) : .35) : 0;
   s.heading = Math.atan2(Math.sin(s.heading + turn), Math.cos(s.heading + turn));
   const x = s.x + Math.cos(s.heading) * s.speed * dt, y = s.y + Math.sin(s.heading) * s.speed * dt;
-  const npcs = mobilityYardNpcs(s.npcTicks, s);
+  const npcs = arena.id === 'outlands' ? [] : mobilityYardNpcs(s.npcTicks, s);
   npcs.forEach((npc, i) => { if (npc.state === 'moving') s.npcTicks[i]++; });
   const trafficHit = npcs.some(p => Math.hypot(x - p.x, y - p.y) < 36);
   s.hitCooldown = Math.max(0, s.hitCooldown - dt);
@@ -356,7 +362,7 @@ export function actMountRideV156(campaign: Campaign, command: MountRideCommandV1
     const active = rides.active;
     if (!active || active.id !== command.rideId || !Array.isArray(command.inputs) || command.inputs.length < 1 || command.inputs.length > 60 ||
         !command.inputs.every(validMobilityInput)) return refuse('Séquence de chevauchée invalide ou périmée.');
-    const arena = mountRideArenaV156(active.arena);
+    const arena = mountRideArenaV156(active.arena, active.mountId);
     for (const input of command.inputs) active.course = stepMountRideV156(active.course, input, active.mountId, active.bond, arena);
     message = 'Chevauchée sauvegardée.';
   } else if (command.type === 'return' || command.type === 'dismount') {
@@ -433,7 +439,7 @@ export class MountRideControllerV156 {
   step(input: MobilityInput): boolean {
     const active = this.confirmed.active;
     if (this.blocked || this.pending.length >= 30 || !active) return false;
-    this.predicted = stepMountRideV156(this.predicted, input, active.mountId, active.bond, mountRideArenaV156(active.arena));
+    this.predicted = stepMountRideV156(this.predicted, input, active.mountId, active.bond, mountRideArenaV156(active.arena, active.mountId));
     this.pending.push({ ...input }); return true;
   }
   flush(write: MountRideWriterV156): boolean {

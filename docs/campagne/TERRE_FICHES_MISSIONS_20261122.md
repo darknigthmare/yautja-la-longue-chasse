@@ -74,6 +74,9 @@ Suite de l'[Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121
 - **Récompenses :** trophée signature, composants de drone.
 
 ### T-CT-02A — Les peaux (Sundarbans)
+
+**Raccord jouable.** Le Registre terrestre mène au repérage du chenal. Le chasseur évite le pêcheur par la canopée, écoute au ponton à marée haute et relève l’accès sous les pilotis à marée basse. La marée, les témoignages et les relevés se rechargent à l’endroit exact dans le journal de la coque. Le retour aux racines permet d’archiver le relevé. Le combat contre Sahl, sa fuite et les récompenses de chasse restent à produire.
+
 - **Histoire :** Viktor Sahl achète les peaux de tigre aux braconniers locaux et les fait passer par la mer.
 - **Briefing :** « Ici la terre et l'eau changent de place quatre fois par jour. Celui qui ne lit pas la marée y laisse sa vie. »
 - **Dépôt :** racines de palétuviers (S1) ; île de la tigresse (S4, risqué).
@@ -104,6 +107,9 @@ Suite de l'[Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121
 - **Récompenses :** trophée signature si combat légitime, ou gravure de masque « la Marée ».
 
 ### T-CT-03A — Les incendiaires (Pantanal)
+
+**Raccord jouable.** Le chasseur choisit la forêt-galerie ou le bras de rivière. La fumée sature le thermique et le front gagne la prairie à chaque traversée. Il peut ouvrir la vanne d’irrigation à la ferme, lire les bidons et repérer la piste du pick-up depuis le bras d’eau. Le dépôt de secours reste accessible si la forêt est coupée. Les gestes et le rapport de retour sont enregistrés dans le journal de la coque. Le combat contre Rourke, sa fuite et le trophée restent à produire.
+
 - **Histoire :** Dalton Rourke brûle les terres pour les revendre ; ses hommes allument les feux, les armes à la main.
 - **Briefing :** « Ici, des Oomans mettent le feu à leur propre monde. Le feu brouille ta vision. Tu chasseras à l'odeur. »
 - **Dépôt :** forêt-galerie (S1) ; bras de rivière (S6).
@@ -596,3 +602,11 @@ Exemples par niveau d'Indice (gabarits T-VO-08 ; les crochets sont remplis par l
 | 4 — Contre-chasse | « Selon nos sources, une unité internationale aurait été créée pour enquêter sur des incidents liés à… [la diffusion est coupée]. » |
 
 Après-coups des films (selon la date) : une radio de 1997 parle d'une vague de chaleur et d'incidents en ville ; une radio de 2004 parle d'une expédition polaire disparue. Jamais de détails, jamais de lieu jouable.
+
+## Contrats de terrain du lot XVII
+
+Les 56 fiches territoriales restantes ont une route de terrain dans le Registre de Sol. Le terrain suit trois niveaux, des passages protégés et des repères à atteindre à pied. Selon la sortie, la posture, le mode de vision, les cycles de marée ou de surveillance et la position d’extraction conditionnent les gestes. Les choix et le relevé se retrouvent dans le journal de la coque après rechargement.
+
+Celle-des-Racines permet de jouer la voie où la tigresse est épargnée. L’archive de l’observation conserve sa décision. La marée haute fait jouer les trois interventions sur les bateaux et leur retour au dépôt avant la fuite en mer. Les combats complets des fiches, les récompenses matérielles, la contrepartie d’honneur et les scènes doublées conservent leur propre suivi.
+
+La campagne contrôle le rang et les preuves chronologiques avant d’engager une sortie. Les variantes E3 et E4 lisent les ellipses de la chronique. Une transmission constatée sur le terrain augmente l’Indice du nouveau registre. Les animaux, la météo et les pannes agissent sur l’alerte de la sortie. Le renégat T‑CT‑20D attend encore une attestation de la chasse terrestre de Thar-Kesh.

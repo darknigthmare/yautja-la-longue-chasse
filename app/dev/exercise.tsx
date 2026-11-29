@@ -7,6 +7,7 @@ import type { SceneAudioPort } from "../game/systems/sceneAudio";
 import { advanceCampaignCoopLobby, type CampaignCoopLobby, type CampaignCoopLobbyCommand } from "../game/systems/campaignCoopLobby";
 import { commitEliteRecognition } from "../game/systems/eliteRecognitionV174";
 import { createSoloV70State } from "../game/systems/firstHuntSoloV70";
+import { playQueenDescentV163 } from "../game/systems/queenHuntV163";
 import { actMobility } from "../game/systems/mobility/ledger";
 import { actMountsV153 } from "../game/systems/mobility/mountsV153";
 import { actMountRideV156 } from "../game/systems/mobility/mountRidingV156";
@@ -25,6 +26,8 @@ const DevAppearanceExercise = lazy(() => import("./appearance-exercise"));
 const HunterRigPreview = lazy(() => import("../game/HunterRigPreview"));
 const MobilityGarage = lazy(() => import("../game/MobilityGarage"));
 const WarpEpochsPanelV165 = lazy(() => import("../game/WarpEpochsPanelV165"));
+const DevEarthFieldExercise = lazy(() => import("./earth-field-exercise"));
+const QueenDescentScene = lazy(() => import("../game/QueenDescentScene"));
 
 const COOP_ROOM = "d".repeat(32);
 const COOP_TIME = Date.UTC(2000, 0, 2);
@@ -167,6 +170,15 @@ export default function DevExerciseScene({
           if (outcome.ok) replaceSave({ ...current, eliteRecognitionV174: outcome.state,
             ...(outcome.prologue ? { prologue: outcome.prologue } : {}) });
           return outcome;
+        }} />}
+      {exercise === "earth-field" && <DevEarthFieldExercise save={save} suspended={suspended} />}
+      {exercise === "queen-descent" && <QueenDescentScene state={save.queenHuntV163?.descent} locked={false} busy={suspended}
+        onAction={(action, revision) => {
+          if (suspended) return;
+          const current = readSave();
+          const update = playQueenDescentV163(current.queenHuntV163, current, { personalShipAvailable: true }, action, revision);
+          if (update.changed) replaceSave({ ...current, queenHuntV163: update.state });
+          onNotify(update.message);
         }} />}
       {exercise === "recognition" && recognition.checkpoint && <div className={styles.recognitionExercise}>
         <div className={styles.recognitionControls}>

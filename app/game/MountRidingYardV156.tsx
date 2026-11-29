@@ -7,7 +7,7 @@ import {controlActionShortcut} from './controlBindingLabels';
 import {COURSE_STEP,COURSE_MAX_TICKS,MOBILITY_YARD,mobilityYardNpcs,type MobilityInput} from './systems/mobility/course';
 import {mobilityDefinition} from './systems/mobility/catalogue';
 import {
- MountRideControllerV156,MOUNT_RIDE_YARD_V156,mountRideAtDepotV156,mountRideHaltedV156,mountRidePassedV156,
+ MountRideControllerV156,mountRideArenaV156,mountRideAtDepotV156,mountRideHaltedV156,mountRidePassedV156,
  type MountRidesV156,type MountRideWriterV156,
 } from './systems/mobility/mountRidingV156';
 import {MOUNT_FATIGUE_REFUSAL_V153} from './systems/mobility/mountsV153';
@@ -19,12 +19,15 @@ import {
 import type {GameSfxId} from './sound';
 import type {SceneAudioPort} from './systems/sceneAudio';
 import {createMobilityAudio} from './systems/mobility/audio';
+import {renderAnimalAppearance} from './animalAppearanceCanvas';
+import {mountAppearanceArt} from './mountAppearanceArt';
+import type {AnimalAppearance} from './systems/animalAppearance';
 import styles from './MobilityGarage.module.css';
 const actionControls:Partial<Record<ControlActionId,MobilityControl>>={
  'hunt.moveUp':'forward','hunt.moveDown':'reverse','hunt.moveLeft':'left','hunt.moveRight':'right',
  'hunt.jump':'brake','hunt.aim':'boost',
 };
-interface Props {state:MountRidesV156;bindings:ControlBindings;suspended:boolean;onCommand:MountRideWriterV156;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
+interface Props {state:MountRidesV156;appearance?:AnimalAppearance;bindings:ControlBindings;suspended:boolean;onCommand:MountRideWriterV156;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
 /**
  * V156 : sortie montée sur l'aire des convois. Même géométrie, mêmes balises,
  * même trafic et mêmes commandes que l'aire des machines (constantes de
@@ -38,8 +41,26 @@ export default function MountRidingYardV156(props:Props){
  const active=props.state.active!;
  const model=mobilityDefinition(active.mountId)!;
  const tournament=active.arena==='war-beasts';
- const portrait=tournament?KHA_RHA_PORTRAIT_V156:active.mountId===WAR_KHA_RHA_ID_V156
+ const arena=mountRideArenaV156(active.arena,active.mountId);
+ const outlands=arena.id==='outlands';
+ const originalPortrait=tournament?KHA_RHA_PORTRAIT_V156:active.mountId===WAR_KHA_RHA_ID_V156
   ? WAR_KHA_RHA_PORTRAIT_V156 : mountExpeditionV153(active.mountId)?.portrait;
+ const sprite=mountAppearanceArt(active.mountId);
+ const {coat=null,marking='none',harness=null}=props.appearance??{};
+ const painted=coat!==null||marking!=='none'||harness!==null;
+ const paintKey=painted?`${sprite?.imagePath}:${coat}:${marking}:${harness}`:null;
+ const [paintedPortrait,setPaintedPortrait]=useState<{key:string;url:string}|null>(null);
+ const portrait=paintedPortrait&&paintedPortrait.key===paintKey?paintedPortrait.url:originalPortrait;
+ useEffect(()=>{
+  if(!paintKey||!sprite)return;
+  const image=new Image();
+  image.onload=()=>{
+   const result=renderAnimalAppearance(image,{coat,marking,harness},sprite);
+   if(result)setPaintedPortrait({key:paintKey,url:result.toDataURL()});
+  };
+  image.src=sprite.imagePath;
+  return()=>{image.onload=null;};
+ },[paintKey,sprite,coat,marking,harness]);
  const sceneAudio=useRef<ReturnType<typeof createMobilityAudio>|null>(null);
  useEffect(()=>{latest.current=props;},[props]);
  const clear=()=>{held.current.clear();padGate.current.reset();neutralRef.current=false;setPadNeutral(false);};
@@ -117,27 +138,27 @@ export default function MountRidingYardV156(props:Props){
    onPointerUp={e=>held.current.release(`pointer:${e.pointerId}`)}
    onPointerCancel={e=>held.current.release(`pointer:${e.pointerId}`)}
    onLostPointerCapture={e=>held.current.release(`pointer:${e.pointerId}`)}>{label}</button>;
- const npcs=mobilityYardNpcs(course.npcTicks,course);
+ const npcs=outlands?[]:mobilityYardNpcs(course.npcTicks,course);
  const halted=mountRideHaltedV156(course),exhausted=course.fatigue>=MOUNT_FATIGUE_REFUSAL_V153,passed=mountRidePassedV156(course,active.arena);
  const tournamentSeconds=Math.max(0,Math.ceil((MOUNT_TOURNAMENT_MAX_TICKS_V156-course.tick)*COURSE_STEP));
- return <section className={styles.yard} data-mount-ride-yard data-mount-ride-arena={active.arena} data-ride-id={active.id} data-x={course.x.toFixed(4)} data-y={course.y.toFixed(4)} data-heading={course.heading.toFixed(5)} data-speed={course.speed.toFixed(3)} data-tick={course.tick} data-paused={paused} data-checkpoint={course.checkpoint} data-fatigue={course.fatigue.toFixed(3)} data-injury={course.injury.toFixed(3)} data-passed={passed}>
-  <div className={styles.heading}><div><small>{tournament?'TOURNOI DES BÊTES · COURSE ENREGISTRÉE':'AIRE DES CONVOIS · SORTIE MONTÉE ENREGISTRÉE'}</small><h3>{model.name} · BOND {active.bond}</h3></div><strong>{paused?'EN PAUSE':halted?'ARRÊTÉ':'EN SELLE'}</strong></div>
+ return <section className={styles.yard} data-mount-ride-yard data-mount-ride-arena={outlands?'outlands':active.arena} data-ride-id={active.id} data-x={course.x.toFixed(4)} data-y={course.y.toFixed(4)} data-heading={course.heading.toFixed(5)} data-speed={course.speed.toFixed(3)} data-tick={course.tick} data-paused={paused} data-checkpoint={course.checkpoint} data-fatigue={course.fatigue.toFixed(3)} data-injury={course.injury.toFixed(3)} data-passed={passed}>
+  <div className={styles.heading}><div><small>{tournament?'TOURNOI DES BÊTES · COURSE ENREGISTRÉE':outlands?'PISTE D’EXIL HORS CITÉ · SORTIE ENREGISTRÉE':'AIRE DES CONVOIS · SORTIE MONTÉE ENREGISTRÉE'}</small><h3>{model.name} · BOND {active.bond}</h3></div><strong>{paused?'EN PAUSE':halted?'ARRÊTÉ':'EN SELLE'}</strong></div>
   <div className={styles.metrics}>
    <span>Fatigue <b data-ride-fatigue>{course.fatigue.toFixed(1)} / 100{exhausted?' · au pas seulement':''}</b></span><span>Blessures <b data-ride-injury>{course.injury.toFixed(1)} / 100</b></span>
    <span>Balises <b>{course.checkpoint}/3</b></span><span>Chocs <b>{course.impacts}</b></span>
    {tournament&&<span>Temps restant <b data-mount-tournament-time={tournamentSeconds}>{tournamentSeconds} s</b></span>}
   </div>
-  <svg ref={canvasRef} viewBox="0 0 1000 620" role="img" tabIndex={0} aria-label={tournament?'Tournoi des Bêtes. Charge à la deuxième balise et retourne au sas.':'Aire des convois en sortie montée : sas en bas à gauche, trois balises ordonnées, trafic de deux convoyeurs ; aucun feu sur cette aire'} className={styles.track}>
-   <rect x="0" y="0" width="1000" height="620" rx="18" fill="#171b1d"/>
+  <svg ref={canvasRef} viewBox="0 0 1000 620" role="img" tabIndex={0} aria-label={tournament?'Tournoi des Bêtes. Charge à la deuxième balise et retourne au sas.':outlands?'Piste d’exil hors cité. Franchis trois balises et reviens au refuge.':'Aire des convois en sortie montée : sas en bas à gauche, trois balises ordonnées, trafic de deux convoyeurs ; aucun feu sur cette aire'} className={styles.track}>
+   <rect x="0" y="0" width="1000" height="620" rx="18" fill={outlands?'#272019':'#171b1d'}/>
    <path d="M140 490 H820 V130 H140 Z" fill="none" stroke="#394247" strokeWidth="110"/>
    <path d="M140 490 H820 V130 H140 Z" fill="none" stroke="#76818a" strokeWidth="2" strokeDasharray="10 14"/>
    <rect {...{x:MOBILITY_YARD.mud.x,y:MOBILITY_YARD.mud.y,width:MOBILITY_YARD.mud.w,height:MOBILITY_YARD.mud.h}} fill="#514633" opacity=".85"/><text x="640" y="570" fill="#d2b27b">CENDRES · ADHÉRENCE RÉDUITE</text>
    {MOBILITY_YARD.obstacles.map((o,i)=><rect key={i} x={o.x} y={o.y} width={o.w} height={o.h} rx="12" fill="#29292a" stroke="#a17d42" strokeWidth="4"/>)}
-   <text x="395" y="305" fill="#c8b17e">ATELIERS · ACCÈS INTERDIT</text>
-   <circle cx={MOBILITY_YARD.depot.x} cy={MOBILITY_YARD.depot.y} r={MOBILITY_YARD.depot.radius} fill="#254d45" stroke="#8ed9bd" strokeWidth="3"/><text x="82" y="586" fill="#b3e6cf">SAS DU GARAGE</text>
+   <text x="395" y="305" fill="#c8b17e">{outlands?'ROCHERS · PASSAGE FERMÉ':'ATELIERS · ACCÈS INTERDIT'}</text>
+   <circle cx={MOBILITY_YARD.depot.x} cy={MOBILITY_YARD.depot.y} r={MOBILITY_YARD.depot.radius} fill="#254d45" stroke="#8ed9bd" strokeWidth="3"/><text x="82" y="586" fill="#b3e6cf">{outlands?'REFUGE D’EXIL':'SAS DU GARAGE'}</text>
    {MOBILITY_YARD.checkpoints.map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r="38" fill="none" stroke={i<course.checkpoint?'#83d1ae':'#dfbd78'} strokeWidth="4"/><text x={p.x-6} y={p.y+7} fill="#fff" fontSize="24">{i+1}</text>
     {tournament&&i===MOUNT_TOURNAMENT_CHARGE_GATE_V156&&<text x={p.x-25} y={p.y-46} fill="#f5d995" fontSize="17">CHARGE</text>}</g>)}
-   {MOUNT_RIDE_YARD_V156.hazards.map(h=><rect key={h.id} data-ride-hazard={h.condition} x={h.x} y={h.y} width={h.w} height={h.h} fill="#7a2c18" opacity=".6"/>)}
+   {arena.hazards.map(h=><rect key={h.id} data-ride-hazard={h.condition} x={h.x} y={h.y} width={h.w} height={h.h} fill="#7a2c18" opacity=".6"/>)}
    {npcs.map(n=><g key={n.id} data-mobility-npc={n.state} transform={`translate(${n.x} ${n.y})`}><circle r="34" fill="none" stroke={n.state==='yielding'?'#e9bc73':'#537777'}/><image href={mobilityDefinition(n.modelId)?.previewPath??''} x="-48" y="-36" width="96" height="64"/><text y="-39" textAnchor="middle" fill="#c9dbdb" fontSize="12">{n.state==='yielding'?'CÈDE LE PASSAGE':'CONVOI'}</text></g>)}
    <g transform={`translate(${course.x} ${course.y})`} data-mount-silhouette={portrait?'portrait':'provisoire'} data-mount-model={active.mountId}><ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>
     {Math.abs(course.speed)>20&&<path d={`M${-Math.cos(course.heading)*35} ${-Math.sin(course.heading)*35} l${-Math.cos(course.heading)*Math.min(55,Math.abs(course.speed)/2)} ${-Math.sin(course.heading)*Math.min(55,Math.abs(course.speed)/2)}`} stroke="#caa66c" strokeWidth="7" opacity=".35"/>}

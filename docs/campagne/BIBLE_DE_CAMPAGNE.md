@@ -328,9 +328,9 @@ Technologie du vaisseau prototype de la Rogue Space Tribe (voir « Warp gate d'a
 | --- | --- | --- |
 | W-01 | Scandinavie viking, 841 (*Killer of Killers*) | fjord en hiver, chasse d'un guerrier champion |
 | W-02 | Japon féodal, 1629 (duel des frères en 1609) (*Killer of Killers*) | château de nuit, duel au sabre |
-| W-03 | 1715 (pistolet de *Predator 2*) | navire et port, trophée d'un capitaine |
-| W-04 | Grandes Plaines, 1719 (*Prey*) | plaine et forêt, chasse sans technologie lourde |
-| W-05 | 1942 (*Killer of Killers*) | ciel et terrain de bataille aérienne |
+| W-03 | 1715 (pistolet de *Predator 2*) | Première reconnaissance du port et archivage du relevé jouables. Chasse et trophée du capitaine à produire. |
+| W-04 | Grandes Plaines, 1719 (*Prey*) | Première reconnaissance jouable. La chasse finale et le contrat rejouable restent à produire. |
+| W-05 | 1942 (*Killer of Killers*) | Reconnaissance de l’aérodrome et relevé en vol jouables. La chasse du champion garde son suivi. |
 
 Règles du classeur conservées (WARP-R01 → R24). Musique : MUS-43, MUS-44.
 
@@ -3420,3 +3420,69 @@ Le lot de jeu reprend la carte de l’archipel fusionnée sur `main`. La PR #217
 - **Sélecteur de tenue en campagne** · La tenue affiche les six choix et donne accès aux pigments et aux zones. Restaurer une teinte de base conserve les autres couleurs de la pièce. Le focus revient sur la liste après restauration. Les tenues enregistrées et assignées à un mode conservent leur priorité de rendu. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46206156005)
 
 - **Atelier d’apparence et chasse temporaire** · Le banc ouvre les mêmes contrôles de personnalisation, montre le masque porté ou retiré dans l’aperçu et lance une chasse avec la parure confirmée. Le profil de test se réinitialise sur demande. Le banc valide les choix dans la session temporaire. Les recettes de campagne couvrent séparément la restauration durable. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46206156005)
+
+## Lot XV · Optique du chasseur, port de 1715 et contrôles P0
+
+L’inventaire compte 67 missions raccordées, une mission partielle et aucune mission entière observée sans début. Les parcours décrits ici avancent des sous-critères ouverts de ces fiches.
+
+- **Couleur et optique du biomasque** · Cinq spectres et une couleur libre pilotent le laser. La recette Chromium a vérifié le masque Jungle à l’atelier, à bord et en chasse. Le banc permet de viser avec la tenue confirmée. La revue géométrique de toutes les coques conserve son propre suivi. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244072626)
+
+- **Reconnaissance du port de 1715** · W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli. La chasse du capitaine, son trophée et les autres époques conservent leurs critères. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243907412)
+
+- **Dossier du Temple et accès à l’expédition** · Le dossier et la préparation de l’expédition lisent le même état du seuil et du rapport. Les volets, la nef et le contrepoids ont des signaux déclenchés par leurs mouvements. Chromium a rejoué le volet, le seuil avec la triade et la reprise. Le téléphone physique et les chasses qualifiantes du rite restent à vérifier. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243651640)
+
+- **REM112-01 · Guide des gestes de chasse** · Le guide tactile expose les commandes de déplacement, de prise et de reprise de chasse. Les gestes et les messages sont couverts par les recettes de terrain. Le protocole des neuf tâches sur cinq nouveaux joueurs reste à exécuter. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244451437)
+
+- **REM112-02 · Maintiens tactiles Android** · Les maintiens sont rattachés à leurs pointeurs. Le profil Pixel de Chromium joue le déplacement à deux contacts, l’annulation et une reprise en paysage. L’essai sur un téléphone Android physique identifié reste à consigner. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244451437)
+
+- **REM112-03 · Gestes tactiles sous WebKit** · Le profil iPhone de WebKit joue le saut, le changement d’orientation, la reprise de focus et la suspension en chasse. La qualification sur un iPhone physique avec Safari reste à consigner. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244451437)
+
+- **REM112-04 · Neutralité après reconnexion de manette** · Les ordres du stick droit sont isolés des actions du HUD et vidés aux transitions. Les tests du moteur rejouent la reconnexion et la neutralité des deux sticks. Le remappage et le rebranchement restent à jouer sur une manette identifiée en USB ou Bluetooth. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243606009)
+
+- **REM112-05 · Mesure du rendu de chasse** · Une mesure Chromium 1440 × 1000 du build de production a relevé 45 intervalles sur 12 secondes, un p95 de 299,9 ms et un pic de tas JavaScript de 83,6 Mio en rendu logiciel, en début de chasse. La mesure sur le matériel cible et les pics de RAM et VRAM physiques restent ouverts. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244202605)
+
+- **REM112-06 · Chasse complète de Serekh-9** · Chromium a vaincu la Sandmaw à Serekh-9, repris la chasse à 22,3 secondes, extrait le tendon d’échassier et l’a archivé après préparation et relecture dans l’atelier. Le protocole global garde son objectif de huit chasses complètes. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243610118)
+
+- **REM112-07 · Classeur et compatibilité Excel** · Le contrôle OOXML et la reproduction des octets passent. Sur copie, le test LibreOffice de la métadonnée de filtre conserve les 22 plages avec l’option activée. Le nouveau classeur du lot utilise cette option. Une session Microsoft Excel Desktop disponible reste nécessaire pour la clôture. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244406274)
+
+- **REM112-08 · Repli terrestre chargé dans les marais** · Le moteur a joué 900 pixels sous la seconde route de Naraka avec 2,4 kg. La pause, le dépôt, la reprise et le décodage du point de chasse conservent la même pièce. Les parcours complets jusqu’à l’extraction demeurent à qualifier dans la matrice des armures et des charges. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244085856)
+
+## Lot XVI · Premiers parcours des chapitres encore vierges
+
+Le périmètre des 68 fiches de campagne reste à 67 raccordées et une partielle. Les chapitres ci-dessous ont leurs propres entrées. Le classeur distingue une première boucle jouable des étapes encore à produire.
+
+- **Queen Hunt · Descente** · La Descente jouable alterne passages, garde et attaque à l’ouverture. Une reine garde chaque cinquième palier. La remontée archive la chitine et les fragments royaux dans le registre local. Reste à faire · Classement en ligne, variantes de ruches et récompenses hors registre. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251375851)
+
+- **T‑CT‑02A · Les peaux** · Trois strates de déplacement, marée alternée et témoin civil. Le relevé se conserve et s’archive au retour à bord. Reste à faire · Traque de Viktor Sahl, fuite en bateau, jugement, trophée et contrats T‑CT‑02B/C. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251690842/job/141311124416)
+
+- **Planète réserve · Roche‑Voilée** · La prospection Elite permet de jouer les deux secteurs et reprend au pied d’une balise. Le retour archive le dossier de réserve. Reste à faire · Cession au rang Clan Leader, transfert ou relâche de proies, arènes et attaques. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251750104)
+
+- **Chenil · Apparat du chien** · Le chenil et le compagnon en chasse reprennent les mêmes pigments et la géométrie du sprite d’origine. Reste à faire · Exemples et planches d’apparence propres aux autres espèces de compagnon. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252114684/job/141312457332)
+
+- **Montures · Peau, motif et harnais** · L’atelier des montures utilise une finition par animal et le même rendu en chevauchée. Reste à faire · Dix recrutements de montures documentés restent à ouvrir. La monte hors de l’aire des convois suit ses propres parcours. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252114684/job/141312457332)
+
+- **Vaisseau · Coque, bannière et lumière** · Les couleurs suivent la coque personnelle active. L’habillage s’applique au sprite en vol, à la bannière sur le pont et à la lumière de la salle. Reste à faire · Livrées du navire de clan et pièces propres à l’Ancrage. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252269963)
+
+- **Trophées exposés · Patine, support et spot** · Patine, support et éclairage sont distincts et persistants dans la galerie personnelle. Le démontage termine l’installation. Reste à faire · Surfaces des expositions à domicile et dans les salles de l’Ancrage. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251845530)
+
+- **T‑CT‑03A · Les incendiaires** · Le front de feu change les trajets possibles. Le joueur suit les repères et choisit son dépôt de retour si la forêt est coupée. Reste à faire · Chasse de Rourke, résultat de l’affrontement, trophée et sorties T‑CT‑03B/C. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252495752/job/141313691977)
+
+- **Ancrage · Mise en service** · Le premier accostage rend l’atelier, la galerie et le chenil visitables. Le registre mémorise le parcours et les contrôles confirmés. Reste à faire · Services complets, aménagement et rattachement au navire de clan. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252597812)
+
+- **Warp W‑04 · Les Grandes Plaines de 1719** · La reconnaissance se joue à pied. Les hautes herbes demandent de s’accroupir. Le retour ordinaire archive le relevé et le repli d’urgence ramène au vaisseau. Reste à faire · Chasse et trophée propres à l’époque, W‑05 et la piste de Greyback. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46254700737)
+
+Les 60 contrats territoriaux et issues Elder figurent séparément dans l’inventaire. Quatre ont leur reconnaissance jouable et les 56 autres restent au stade de la fiche de mission. Les dix montures dont le recrutement reste à créer gardent également une entrée par espèce.
+
+[Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Suivi du lot XVI](../../production/YAUTJA_LOTS_P0_P3_LOT16_20261121.xlsx)
+
+## Lot XVII · Contrats terrestres, expéditions des montures et Warp
+
+**Terre.** Les 56 fiches sans parcours ont reçu un terrain tactique avec déplacement, gestes situés, vision, couverture, débrief et reprise. Les quatre repérages antérieurs conservent leurs règles. Les parcours sont regroupés par rang au Registre terrestre. Le banc `/dev?lieu=dev-earth-field` ouvre leurs terrains dans une partie temporaire.
+
+Les conditions de Patagonie lisent les décisions à Norilsk et dans le Brooks Range. Le terrain du renégat se joue au banc. En campagne, son admission attend la preuve d’une chasse terrestre de Thar-Kesh. L’Indice du registre provient des preuves d’exposition des nouveaux parcours. Les boss physiques, l’évasion d’ARGOS et les récompenses des fiches complètes gardent un suivi distinct.
+
+**Montures.** Les dix recrutements ouverts rejoignent le registre V153, avec parcours de terrain, preuve de confiance, dressage et chevauchée V156. Chaque monture reçoit son portrait original transparent et sa source. Le banc `/dev?lieu=dev-mounts-expeditions` permet de rejouer ces épreuves.
+
+**Warp.** W‑05 est un relevé de 1942 du hangar à la piste, puis des couloirs aériens à l’ancre. La crique de Greyback demande de lire les lanternes à couvert et de guider Inés jusqu’à sa sortie. Les rapports ne sont archivés qu’au retour réussi. Les champions, leurs trophées et les contrats rejouables restent ouverts.
+
+[Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XVII](../../production/YAUTJA_LOTS_P0_P3_LOT17_20261121.xlsx)

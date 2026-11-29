@@ -17,7 +17,7 @@ import {build} from 'esbuild';
 import {chromium} from 'playwright-core';
 import postcss from 'postcss';
 import tailwind from '@tailwindcss/postcss';
-import {decideHuntCampaignInputV112} from './lib/qa-hunt-campaign-input-v112.mjs';
+import {decideHuntCampaignInputV112, coverMedicompTreatmentV112} from './lib/qa-hunt-campaign-input-v112.mjs';
 import {decideGroundApexTrophyInputV112} from './lib/qa-hunt-ground-policy-v112.mjs';
 
 assert.notEqual(process.env.SITES_MANAGED_LINUX_CONTAINER,'1','Managed Sites requires its supported CUA preview; this runner is portable only.');
@@ -27,6 +27,10 @@ const out=path.resolve(root,option('--output','outputs/qa-hunt-campaign-browser-
 const assetCache=path.resolve(root,option('--asset-cache','outputs/qa-hunt-campaign-browser-v112/source-cache'));
 const inspectOnly=argv.includes('--inspect-only'),budget=Number(option('--wall-seconds','600'));
 const maxRetries=Number(option('--max-retries','2'));
+const difficulty=option('--difficulty',null);
+const strategy=option('--strategy','mixed');
+assert.ok(difficulty===null||['young-blood','hunter','elite','elder'].includes(difficulty),'known native difficulty');
+assert.ok(['mixed','melee','rush'].includes(strategy),'known input policy');
 const harvestSpecies=option('--harvest-species',null),harvestAction=option('--harvest-action',null);
 const skipHarvest=argv.includes('--skip-harvest'),requireHarvestWorkshop=argv.includes('--require-harvest-workshop');
 assert.ok(!requireHarvestWorkshop||!skipHarvest,'a required workshop receipt needs field harvests');
@@ -89,14 +93,23 @@ const bundle=await build({stdin:{contents:entry,resolveDir:root,loader:'tsx'},bu
     window.__observeCanonicalHuntV112 = (slim = false) => {
       const target = game.phase === "trophy" && !game.trophyExtracting && !game.regularTrophyDropId
         ? activeTrophyHarvestTargetV111(game) : null;
-      // A slim read leaves out heavy history the pilot never reads; evidence samples stay complete.
-      const heavy = slim ? new Set(["lastCheckpoint", "tracks", "ecologyDeck", "goreParticles", "scentNodes", "honorEvents", "regularTrophyDrops"]) : null;
+      // Keep the actuator feed small; full evidence still snapshots the original state.
+      const {boss, bossMechanics, cameraX, cameraY, damageTaken, ecosystem, elapsed, enemies,
+        energyWeaponsLocked, fieldLoadV112, flayingToolOwned, huntRites, kills, paused, phase,
+        player, purgeConsoleNodes, recoveryNodes, scanNodes, scans, trophyExtracting,
+        trophyRitual, trophyVictory, riteMenuCorpseId, dropShip, world} = game;
+      const observed = slim ? {boss, bossMechanics, cameraX, cameraY, damageTaken,
+        ecosystem: {reactions: ecosystem.reactions, receipts: ecosystem.receipts},
+        elapsed, enemies, energyWeaponsLocked, fieldLoadV112, flayingToolOwned,
+        huntRites: {corpses: huntRites.corpses, specimensV112: huntRites.specimensV112,
+          operation: huntRites.operation, carryingCorpseId: huntRites.carryingCorpseId},
+        kills, paused, phase, player, purgeConsoleNodes, recoveryNodes, scanNodes, scans,
+        trophyExtracting, trophyRitual, trophyVictory, riteMenuCorpseId, dropShip,
+        world: {bossArena: world.bossArena, extraction: world.extraction, floorY: world.floorY,
+          platforms: world.platforms, width: world.width, hazards: world.hazards}} : game;
       return { alive, missionId: mission.id, encounterRun, slim,
         apexTrophy: target && { ...target, inReach: canContinueTrophyHarvestV111(game) },
-        state: JSON.parse(JSON.stringify(game, function (key, value) {
-          if (heavy && this === game && heavy.has(key)) return undefined;
-          return value instanceof Set ? [...value] : value;
-        })) };
+        state: JSON.parse(JSON.stringify(observed, (_, value) => value instanceof Set ? [...value] : value)) };
     };
 `;
       recordSource(path.join(root,'app/game/HuntCanvas.tsx'),source);
@@ -118,7 +131,7 @@ const report={schema:1,generatedAt:new Date().toISOString(),sourceCommit:revisio
   admission:{kind:campaignSource?'declared campaign continuation; inspect its parent evidence':'exact defaultSave in a fresh browser context',
     continuationSource:campaignSource,continuationSha256:campaignInputRaw?hash(campaignInputRaw):null,save:admission,sha256:hash(admission),
     parseSaveImport:{accepted:Boolean(parsedAdmission.save),failure:parsedAdmission.failure??null}},
-  requestedMissionIds:requested,
+  requestedMissionIds:requested, difficultySelection:difficulty, controllerStrategy:strategy,
   harvestSpeciesGoal:harvestSpecies,harvestActionGoal:harvestAction,skipHarvest,
   attempts:[],captures:[],errors:[],missingAssets:[],inputs:[],armoryTransactions:[],harvestAttempts:[],workshop:[],discoveryObservations:[],resumeObservations:[],routeObservations:[],apexTrophyObservations:[],qualification:'ATTEMPT_ONLY'};
 report.sourceContext.applicationSources=[...applicationSources.values()].sort((a,b)=>a.file.localeCompare(b.file));
@@ -342,6 +355,15 @@ try{
     }
     if(currentSave.missionProgress[missionId].status==='locked'){report.attempts.push({missionId,status:'NOT_ADMITTED_LOCKED'});break;}
     await acquireEarnedTool();
+    if(difficulty&&(await saved()).settings.difficultyId!==difficulty){
+      await page.keyboard.press('Escape');
+      const settings=page.getByRole('dialog',{name:'Réglages du biomask',exact:true});
+      await settings.getByLabel('Difficulté',{exact:true}).selectOption(difficulty);
+      await page.waitForFunction(({key,id})=>JSON.parse(localStorage.getItem(key))?.settings?.difficultyId===id,
+        {key:storageKey,id:difficulty});
+      await settings.getByRole('button',{name:'Fermer',exact:true}).click();
+    }
+    const setup=await saved();
     const route=routes.get(missionId),captureCounts=new Map(),captureHunt=name=>{
       const count=(captureCounts.get(name)??0)+1;captureCounts.set(name,count);
       return capture(missionId+'-'+name+(count>1?'-repeat-'+count:''));
@@ -372,7 +394,7 @@ try{
     const keys={left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',jump:'Space',aim:'ShiftLeft',
       melee:'KeyJ',weapon:'KeyK',weaponOne:'Digit1',weaponTwo:'Digit2',weaponNext:'KeyR',scan:'KeyV',heal:'KeyH',
       interact:'KeyE',pause:'Escape',cloak:'KeyC',gearOne:'Digit3',gearTwo:'Digit4'};
-    const samples=[],examined=new Set(),harvestTries=new Map(),discoveryChannels=new Set(),retryEvents=[];
+    const samples=[],routeSamples=[],examined=new Set(),harvestTries=new Map(),discoveryChannels=new Set(),retryEvents=[];
     // Sample the active simulation clock only within each continuous encounter segment.
     const controlLoop={iterations:0,continuousIntervals:0,simulatedSeconds:0};
     let lastElapsed=null;
@@ -417,12 +439,17 @@ try{
           console.log(JSON.stringify({browserIceUnderpass:underpass}));
         }
       }
-      if(Math.floor(game.elapsed)!==lastSecond||game.phase==='dead'||game.phase==='finished'){
+      const second=Math.floor(game.elapsed);
+      if(Math.floor(second/5)!==Math.floor(lastSecond/5)||game.phase!==lastPhase){
         final=await observeFull()??final;
-      }
-      if(Math.floor(game.elapsed)!==lastSecond){
         if(final?.state)samples.push(final);
-        lastSecond=Math.floor(game.elapsed);
+      }
+      if(second!==lastSecond){
+        lastSecond=second;
+        routeSamples.push({encounterRun: observed.encounterRun, elapsed:game.elapsed, phase:game.phase,
+          x:player.x,y:player.y,grounded:player.grounded,climbZoneId:player.climbZoneId??null,
+          hunterHealth:player.health,apexHealth:game.boss.health,load:game.fieldLoadV112,
+          medicomp:player.medicompTreatment??null});
         await writeFile(path.join(out,'progress.json'),JSON.stringify({wallSeconds:(Date.now()-start)/1000,missionId:observed.missionId,
           elapsed:game.elapsed,phase:game.phase,paused:game.paused,player:game.player,scans:game.scans,kills:game.kills,
           scanNodes:game.scanNodes,activeElement,lastDecision,reason:'native browser observation'},null,2)+'\n');
@@ -544,7 +571,7 @@ try{
         continue;
       }
       const tick=Math.round(game.elapsed*60);
-      const decision=decideHuntCampaignInputV112(game,tick,memory,'mixed');
+      let decision=decideHuntCampaignInputV112(game,tick,memory,strategy);
       const trophy=observed.apexTrophy;
       const purgePending=game.bossMechanics.missionId==='volcano-bad-blood'&&
         game.bossMechanics.purgeSeconds!==null&&!game.bossMechanics.purgeResolved;
@@ -577,6 +604,7 @@ try{
         decision.pressed=decision.pressed.filter(action=>action==='heal');decision.pointer=null;
         decision.reason='walk to the real defeated specimen source';decision.target={x:destination,y:desiredCorpse.y,corpseId:desiredCorpse.id};
       }
+      decision=coverMedicompTreatmentV112(game,decision);
       lastDecision=decision;
       const wanted=new Set(decision.held);
       for(const action of held)if(!wanted.has(action)){await page.keyboard.up(keys[action]);report.inputs.push({missionId,elapsed:game.elapsed,type:'keyup',action});held.delete(action);}
@@ -639,9 +667,13 @@ try{
     controlLoop.simulatedSecondsPerTick=controlLoop.continuousIntervals
       ?controlLoop.simulatedSeconds/controlLoop.continuousIntervals:null;
     report.attempts.push({missionId,final,retryEvents,controlLoop,suspendedAndReloaded:resumed,resumeReceipt,groundApproach,delivered,
+      configuration:{loadout:setup.loadout,difficultyId:setup.settings.difficultyId,
+        huntAccessibility:setup.settings.huntAccessibility,armorUpgrades:setup.inventory.armorUpgrades},
+      routeSamples:routeSamples.length,
       settlement:{confirmed:settlementConfirmed,beforeProgress,afterProgress},wallSeconds:(Date.now()-start)/1000,
       status:settlementConfirmed?'BROWSER_HUNT_AND_SETTLEMENT_SUCCESS':final?.state.phase==='dead'?'CONTROLLER_DIED':'ATTEMPT_INCOMPLETE'});
     await writeFile(path.join(out,missionId+'-hunt-samples.json'),JSON.stringify(samples,null,2)+'\n');
+    await writeFile(path.join(out,missionId+'-route.json'),JSON.stringify(routeSamples,null,2)+'\n');
     report.finalSave=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),storageKey);
     await writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
     if(!settlementConfirmed)break;

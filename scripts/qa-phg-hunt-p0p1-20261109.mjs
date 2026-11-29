@@ -7,15 +7,20 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
 import { inspectNativeHunt20261109 } from './lib/qa-native-hunt-inspection-20261109.mjs';
+import { driveHuntProfile, profileHuntRendering } from './lib/qa-hunt-render-profile.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const url = process.env.PHG_HUNT_QA_URL || 'http://127.0.0.1:3122';
 const out = path.resolve(root, process.env.PHG_HUNT_QA_OUTPUT || 'outputs/phg-hunt-p0p1-20261109');
 const sha = data => createHash('sha256').update(data).digest('hex');
 const recipeBytes = await fs.readFile(fileURLToPath(import.meta.url));
+const renderProfileSeconds = Number(process.env.PHG_HUNT_RENDER_PROFILE_SECONDS ?? 0);
+assert.ok(renderProfileSeconds === 0 || Number.isFinite(renderProfileSeconds) &&
+  renderProfileSeconds >= 1 && renderProfileSeconds <= 120, 'Render profile duration must be 1–120 seconds.');
 async function tree(dir) {
   const files = [];
   for (const entry of await fs.readdir(path.join(root, dir), { withFileTypes: true })) {
@@ -45,7 +50,8 @@ const bundle = await build({ stdin: { contents: [
 ].join('\n'), resolveDir: root }, bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent' });
 const api = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 const initial = api.defaultSave('2026-11-09T14:00:00.000Z');
-initial.profile.hunterName = 'QA PHG chasse Alpha'; initial.settings.masterVolume = 0;
+initial.profile.hunterName = 'QA PHG chasse Alpha';
+initial.settings.masterVolume = renderProfileSeconds > 0 ? 0.65 : 0;
 initial.appearance = api.appearanceForPreset('alpha');
 initial.appearance.chromaticsV113 = api.normalizeHunterChromaticsV113({ maskOriginId: 'alpha', maskHex: '#56828b', maskMaterialId: api.PHG_OGRE_BIOMASK_ID_V131,
   ...Object.fromEntries(['face', 'body', 'armor', 'biomask'].map(zone => [api.DECAL_FIELDS_V133[zone], api.Y_A_U_T_J_A_DECALS_V133.find(item => item.zone === zone).id])) });
@@ -57,7 +63,8 @@ const report = { startedAt: new Date().toISOString(), recipe: 'scripts/qa-phg-hu
   fixture: { disclosure: 'Synthetic INITIAL adult defaultSave only, Alpha appearance, Ogre pigment and four original clan decals. No mission completion, HP, clock, callback, result or later storage rewrite. Ringed coiffage is selected through the native UI.',
     filename: 'initial-alpha-ogre.json', sha256: sha(await fs.readFile(path.join(out, 'initial-alpha-ogre.json'))), loadout: initial.loadout },
   scope: 'Tests_Parcours T04 actual hunt mask toggle and T13 actual coiffage, movement, aiming and native spring/attachment observation. Not official PHG UV/1:1 artistic approval.',
-  checks: [], screenshots: [], states: [], errors: [], consoleErrors: [], httpErrors: [], requestFailures: [], servedScripts: [], resourceMismatches: [], passed: false };
+  checks: [], screenshots: [], states: [], errors: [], consoleErrors: [], httpErrors: [], requestFailures: [], verifiedMusicCancellations: [],
+  servedScripts: [], resourceMismatches: [], passed: false };
 const pass = (name, detail) => { report.checks.push({ name, passed: true, detail }); console.log('PASS', name); };
 async function nativeAssetBank(observer) {
   const scope = await observer.session.send('Runtime.getProperties', { objectId: observer.scopeObjectId, ownProperties: true });
@@ -84,7 +91,9 @@ try {
   page = await context.newPage(); page.setDefaultTimeout(45000);
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') report.consoleErrors.push(message.text()); });
-  page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), failure: request.failure() }));
+  page.on('requestfailed', request => report.requestFailures.push({
+    url: request.url(), failure: request.failure(), resourceType: request.resourceType(),
+  }));
   page.on('response', response => {
     if (response.status() >= 400 && response.url().startsWith(url)) report.httpErrors.push({ url: response.url(), status: response.status() });
     const pathname = new URL(response.url()).pathname;
@@ -225,6 +234,30 @@ try {
     assert.equal((await read('durable-resumed-mask-on-again')).player.maskOn, true);
     await capture('13-durable-resumed-mask-on-again', { canvas: true });
     pass('T04 native resume after reload restores the actual unmasked hunt and permits wearing the unchanged Ogre mask again', { restoredMaskOn: reloaded.player.maskOn, health: reloaded.player.health });
+    if (renderProfileSeconds > 0) {
+      const before = await observation.read();
+      const measured = await profileHuntRendering(page, browser, {
+        seconds: renderProfileSeconds,
+        drive: seconds => driveHuntProfile(page, seconds),
+      });
+      const after = await observation.read();
+      const occupants = state => state.enemies.filter(enemy => enemy.active && enemy.alive &&
+        enemy.x + enemy.width >= state.cameraX && enemy.x <= state.cameraX + 1280).length;
+      assert.ok(!before.paused && !after.paused && after.elapsed > before.elapsed, 'Rendered hunt must have advanced during sampling.');
+      report.renderProfile = {
+        ...measured,
+        targetHardwareQualified: false,
+        sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
+        buildId: report.buildId,
+        profileHelperSha256: sha(await fs.readFile(path.join(root, 'scripts/lib/qa-hunt-render-profile.mjs'))),
+        scene: { missionId: route.mission.id, startPhase: before.phase, endPhase: after.phase,
+          simulatedDurationSeconds: after.elapsed - before.elapsed,
+          visibleLiveEnemiesAtStart: occupants(before), visibleLiveEnemiesAtEnd: occupants(after),
+          masterVolume: initial.settings.masterVolume },
+      };
+      await fs.writeFile(path.join(out, 'render-profile.json'), JSON.stringify(report.renderProfile, null, 2));
+      await capture('14-active-render-profile', { canvas: true });
+    }
     await page.getByRole('button', { name: 'Mettre en pause, consulter la carte et le sac', exact: true }).click();
     await page.getByRole('button', { name: 'Suspendre et sauvegarder', exact: true }).click();
     await canvas.waitFor({ state: 'detached' });
@@ -232,6 +265,25 @@ try {
   }
   await Promise.all(pending); report.sourceAfter = await identity(); assert.equal(report.sourceAfter.sha256, report.sourceBefore.sha256);
   assert.equal((await fs.readFile(path.join(root, '.next/BUILD_ID'), 'utf8')).trim(), report.buildId);
+  if (renderProfileSeconds > 0) {
+    const unresolved = [];
+    for (const failure of report.requestFailures) {
+      const resource = new URL(failure.url);
+      const cancelledMusic = failure.resourceType === 'media' && failure.failure?.errorText === 'net::ERR_ABORTED' &&
+        resource.origin === new URL(url).origin && resource.pathname.startsWith('/audio/music/') &&
+        resource.pathname.endsWith('.ogg');
+      if (cancelledMusic) {
+        const delivered = await page.request.get(resource.href, { headers: { Range: 'bytes=0-15' } });
+        const bytes = await delivered.body();
+        if (delivered.ok() && bytes.subarray(0, 4).toString('ascii') === 'OggS') {
+          report.verifiedMusicCancellations.push({ ...failure, deliveredStatus: delivered.status() });
+          continue;
+        }
+      }
+      unresolved.push(failure);
+    }
+    report.requestFailures = unresolved;
+  }
   for (const key of ['errors', 'consoleErrors', 'httpErrors', 'requestFailures', 'resourceMismatches']) assert.deepEqual(report[key], [], key);
   pass('Exact application sources and served Next production JavaScript stay unchanged', { sourceSha256: report.sourceBefore.sha256, files: report.sourceBefore.files.length, buildId: report.buildId, scriptResponses: report.servedScripts.length });
   report.passed = true;

@@ -9,6 +9,7 @@ import { GameAudio } from "./sound";
 import YautjaTranslationV67 from "./YautjaTranslationV67";
 import { SOLO_V70_GALLERY_M017, SOLO_V70_ROYAL_M017, SOLO_V70_RESCUE_M017, soloV70RoyalStatusM017, soloV70PurgeRemainingM017 } from "./systems/firstHuntSoloV70DepthsM017";
 import { drawFirstHuntSoloV70, loadTempleArtV70 } from "./firstHuntSoloV70Rendering";
+import { templeMechanismSoundM017 } from "./systems/templeMechanismsM017";
 import { normalizeSoloV70State, stepSoloV70, soloV70NeedsImmediateCheckpoint, soloV70Objective, soloV70Room, SOLO_V70_DEPTHS_M017, soloV70DepthDoorOpeningM017, type SoloV70State, type SoloV70Receipt, soloV70ReconnectionPreview, soloV70NefDeploymentM017, soloV70TrioPresent } from "./systems/firstHuntSoloV70";
 import styles from "./FirstHuntSoloV70.module.css";
 
@@ -39,7 +40,7 @@ function TempleReport({ state }: { state: SoloV70State }) {
       {extension?.observations["vent-purge"] && <li>Conduite du sas purgée.</li>}
       {state.depthsM017?.huntThreshold && <li>Triade réunie au seuil de chasse.</li>}
     </ul>
-    <p>Le rang reste Young Blood. Les chasses individuelles et le rite Blooded se jouent ensuite.</p>
+    <p>Le rang reste Young Blood. Après la répétition de triade, le dossier de campagne permet de préparer la chasse du Quatza-Rij.</p>
   </>;
 }
 /** The owner commits every receipt before simulation resumes. A rejected checkpoint stays mounted. */
@@ -137,8 +138,10 @@ export default function FirstHuntSoloV70(props: FirstHuntSoloV70Props) {
           if (next.attackTimer === 18 && prior.attackTimer !== 18) audio?.slash();
           if (next.health < prior.health) audio?.hit();
           if (next.signs > prior.signs) audio?.scan();
-          if (next.room !== prior.room || next.companionMode !== prior.companionMode || prior.liftTicks === 0 && next.liftTicks > 0 || next.valveTimer > prior.valveTimer || next.depthsM017?.relay !== prior.depthsM017?.relay || next.depthsM017?.huntThreshold !== prior.depthsM017?.huntThreshold) audio?.ui();
-          if (prior.room === next.room && soloV70NefDeploymentM017(prior) !== null && soloV70NefDeploymentM017(next) === null) audio?.ui();
+          const mechanism = templeMechanismSoundM017(prior, next);
+          if (mechanism) audio?.templeMechanismM017(mechanism);
+          else if (next.room !== prior.room || next.companionMode !== prior.companionMode ||
+              next.valveTimer > prior.valveTimer || next.depthsM017?.huntThreshold !== prior.depthsM017?.huntThreshold) audio?.ui();
           if (next.drone.mode === "telegraph" && prior.drone.mode !== "telegraph") audio?.enemyAlert();
           if (next.room === SOLO_V70_ROYAL_M017.room &&
               soloV70RoyalStatusM017(next.depthsM017?.extension, next.tick)?.stage === "warning" &&

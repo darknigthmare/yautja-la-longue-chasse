@@ -9,6 +9,7 @@ import { createSoloV68State, normalizeSoloV68State, SOLO_V68_PROOFS } from "../g
 import { emptyHarvestInventoryV112 } from "../game/systems/harvestInventoryV112";
 import { HOUND_CATALOGUE_V147, recruitAtKennelV147 } from "../game/systems/houndKennelV147";
 import { HOUND_KENNEL_LOCATION_V147, woundHoundV147 } from "../game/systems/huntingHoundsV147";
+import { BLACK_GOD_HONOR_THRESHOLD_V166 } from "../game/systems/honorProgressionV166";
 import { createMobilityLedger } from "../game/systems/mobility/ledger";
 import { actMountsV153, KHA_RHA_TRUST_EXERCISES_V153, mountCareQuoteV153, type MountOrderV153 } from "../game/systems/mobility/mountsV153";
 import { MOUNT_TOURNAMENT_BOND_V156 } from "../game/systems/mobility/mountTournamentV156";
@@ -81,7 +82,8 @@ function preparedWarp(save: SaveGame, id: string) {
     state = requireState(verifyWarpComponentV165(state, id, "reparer"));
   }
   state = requireState(installWarpModuleV165(state, "marge"));
-  const branch = id === "dev-warp-w02" ? "W-02" : id === "dev-warp-tantalus" ? WARP_TANTALUS_BRANCH_ID_V165 : "W-01";
+  const branch = id === "dev-warp-w05" ? "W-05" : id === "dev-warp-wgb" ? "W-GB" : id === "dev-warp-w04" ? "W-04" : id === "dev-warp-w03" ? "W-03" : id === "dev-warp-w02" ? "W-02" :
+    id === "dev-warp-tantalus" ? WARP_TANTALUS_BRANCH_ID_V165 : "W-01";
   return requireState(selectWarpBranchV165(state, branch));
 }
 
@@ -140,11 +142,20 @@ function prepareTrophyHall(save: SaveGame): SaveGame {
 export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
   if (id === "dev-trophy-hall") return prepareTrophyHall(save);
   if (id === "dev-mount-tournament") prepareTournamentMount(save);
+  if (id === "dev-mounts-expeditions") {
+    save.prologue = preparedChronicle(save);
+    save.profile = { ...save.profile, rankId: "elder", acquiredRankIdV166: "elder",
+      honor: BLACK_GOD_HONOR_THRESHOLD_V166, clanMarks: 2_000 };
+  }
+  if (id === "dev-queen-descent") {
+    save.prologue = preparedChronicle(save);
+    save.profile = { ...save.profile, rankId: "elite", acquiredRankIdV166: "elite", honor: RANK_THRESHOLDS.elite };
+  }
   if (id === "dev-vehicles" || id === "dev-mounts") {
     save.profile = { ...save.profile, rankId: "blooded", honor: RANK_THRESHOLDS.blooded, clanMarks: 500 };
     save.mobilityV1 = { ...createMobilityLedger(save.createdAt), circulationPermit: id === "dev-vehicles" };
   }
-  if (id === "dev-warp" || id === "dev-warp-w02" || id === "dev-warp-tantalus") {
+  if (id === "dev-warp" || id === "dev-warp-w02" || id === "dev-warp-w03" || id === "dev-warp-w04" || id === "dev-warp-w05" || id === "dev-warp-wgb" || id === "dev-warp-tantalus") {
     save.prologue = preparedChronicle(save);
     save.warpEpochsV165 = preparedWarp(save, id);
   }

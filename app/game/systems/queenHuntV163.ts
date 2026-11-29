@@ -1,4 +1,8 @@
 import { evaluateChronicleAccess, type ChronicleAccessContext } from './clanChronicle';
+import {
+  QUEEN_DESCENT_QUEEN_INTERVAL, advanceQueenDescent, emptyQueenDescent, parseQueenDescent,
+  type QueenDescentAction, type QueenDescentState,
+} from './queenDescent';
 
 /**
  * V163 — mode Queen Hunt (bible : « Mode Queen Hunt », « Ruches et Reine Mère »,
@@ -17,8 +21,7 @@ import { evaluateChronicleAccess, type ChronicleAccessContext } from './clanChro
  *   contrats ne l'écrivent jamais ; un événement consommé ne s'applique pas deux fois.
  *
  * Proposé (non fixé par les sources) : la mission support des contrats, le
- * score minimal par taille, le passage echoue/replie -> reussi du jalon,
- * l'état non jouable de la Descente.
+ * score minimal par taille et le passage echoue/replie -> reussi du jalon.
  */
 
 export const QUEEN_HUNT_VERSION_V163 = 1 as const;
@@ -54,15 +57,13 @@ export const QUEEN_HUNT_CONTRACTS_V163: readonly QueenHuntContractV163[] = [
 
 /** Bible : « une ruche sans fin par paliers ; le joueur remonte quand il veut et
  * garde ce qu'il rapporte ; une reine tous les 5 paliers ; classement en ligne
- * au palier atteint (proposé) ». Données seulement : rien de cela n'est jouable. */
+ * au palier atteint (proposé) ». Les remontées alimentent le registre local. */
 export const QUEEN_HUNT_DESCENT_V163 = {
   id: 'queen-hunt-descente',
   label: 'Descente',
   rule: 'Ruche sans fin par paliers ; remontée libre en gardant ce qui est rapporté ; une reine tous les 5 paliers.',
-  queenEveryFloors: 5,
-  leaderboard: 'Classement en ligne au palier atteint (proposé) : le jeu n’a aucun service en ligne.',
-  playable: false,
-  status: 'Non jouable dans cette version : aucun générateur de paliers ni reine jouable n’existe encore.',
+  queenEveryFloors: QUEEN_DESCENT_QUEEN_INTERVAL,
+  playable: true,
 } as const;
 
 /** Rang : seules les ruches écrites des étapes de rang comptent (bible). */
@@ -102,6 +103,7 @@ export interface QueenHuntStateV163 {
   activeContract: QueenHuntActiveContractV163 | null;
   results: QueenHuntResultV163[];
   firstQueenResolved: FirstQueenRecordV163;
+  descent?: QueenDescentState;
 }
 export interface QueenHuntInspectionV163 { status: 'absent' | 'valid' | 'future-version' | 'invalid'; state: QueenHuntStateV163 | null }
 export interface QueenHuntUpdateV163 { accepted: boolean; changed: boolean; state: QueenHuntStateV163; message: string }
@@ -145,12 +147,14 @@ export function inspectQueenHuntV163(value: unknown, ownerCreatedAt: string): Qu
     results.push({ eventId: r.eventId, contractId: r.contractId as QueenHuntResultV163['contractId'], outcome: r.outcome as QueenHuntOutcomeV163,
       score: r.score as number, xenoEncountered: r.xenoEncountered, at: r.at });
   }
+  const descent = value.descent === undefined ? undefined : parseQueenDescent(value.descent);
+  if (descent === null || (descent?.run && activeContract)) return invalid;
   const fq = value.firstQueenResolved;
   if (!FIRST_QUEEN_VALUES_V163.includes(fq.value as FirstQueenValueV163)) return invalid;
   const unresolved = fq.value === 'non_resolu';
   if (unresolved ? fq.eventId !== null || fq.zoneId !== null || fq.at !== null
     : !safeId(fq.eventId) || fq.zoneId !== FIRST_QUEEN_ZONE_V163 || !isoDate(fq.at)) return invalid;
-  return { status: 'valid', state: { version: 1, ownerCreatedAt, activeContract, results,
+  return { status: 'valid', state: { version: 1, ownerCreatedAt, activeContract, results, ...(descent ? { descent } : {}),
     firstQueenResolved: { value: fq.value as FirstQueenValueV163, eventId: fq.eventId as string | null,
       zoneId: fq.zoneId as FirstQueenRecordV163['zoneId'], at: fq.at as string | null } } };
 }
@@ -168,7 +172,8 @@ export interface QueenHuntSaveEvidenceV163 {
 }
 export interface QueenHuntAccessV163 { allowed: boolean; missing: string[] }
 
-export function evaluateQueenHuntAccessV163(save: QueenHuntSaveEvidenceV163, context: ChronicleAccessContext): QueenHuntAccessV163 {
+export function evaluateQueenHuntAccessV163(save: QueenHuntSaveEvidenceV163, context: ChronicleAccessContext,
+  mode: 'contract' | 'descent' = 'contract'): QueenHuntAccessV163 {
   const missing: string[] = [];
   if (save.prologue) {
     // Campagne révisée : rang narratif Elite + vaisseau réellement disponible.
@@ -179,7 +184,7 @@ export function evaluateQueenHuntAccessV163(save: QueenHuntSaveEvidenceV163, con
     if (context.personalShipAvailable !== true) missing.push('Vaisseau personnel réellement disponible');
   }
   const support = save.missionProgress[QUEEN_HUNT_SUPPORT_MISSION_V163];
-  if (!support || !['available', 'completed'].includes(support.status)) missing.push('Mission support « Chaleur sous la glace » ouverte');
+  if (mode === 'contract' && (!support || !['available', 'completed'].includes(support.status))) missing.push('Mission support « Chaleur sous la glace » ouverte');
   return { allowed: missing.length === 0, missing };
 }
 
@@ -195,10 +200,24 @@ export function takeQueenHuntContractV163(state: QueenHuntStateV163 | null | und
   const access = evaluateQueenHuntAccessV163(save, context);
   if (!access.allowed) return refuse(current, 'Accès refusé : ' + access.missing.join(' ; ') + '.');
   if (current.activeContract) return refuse(current, 'Un contrat de ruche est déjà en cours.');
+  if (current.descent?.run) return refuse(current, 'Remonte de la Descente avant de prendre un contrat.');
   if (!isoDate(at)) return refuse(current, 'Date de prise invalide.');
   const encounterRun = save.missionProgress[QUEEN_HUNT_SUPPORT_MISSION_V163]!.attempts;
   return { accepted: true, changed: true, message: `${contract.label} acceptée. La prochaine sortie « Chaleur sous la glace » règle ce contrat.`,
     state: { ...current, activeContract: { contractId: contract.id, missionId: QUEEN_HUNT_SUPPORT_MISSION_V163, encounterRun, takenAt: at } } };
+}
+
+export function playQueenDescentV163(state: QueenHuntStateV163 | null | undefined, save: QueenHuntSaveEvidenceV163,
+  context: ChronicleAccessContext, action: QueenDescentAction, revision: number): QueenHuntUpdateV163 {
+  const empty = emptyQueenHuntV163(save.createdAt);
+  const current = state == null ? empty : inspectQueenHuntV163(state, save.createdAt).state;
+  if (!current) return refuse(empty, 'Le registre Queen Hunt n’appartient pas à cette campagne.');
+  const access = evaluateQueenHuntAccessV163(save, context, 'descent');
+  if (!access.allowed) return refuse(current, 'Accès à la Descente fermé.');
+  if (current.activeContract) return refuse(current, 'Règle ou rends le contrat avant de descendre.');
+  const update = advanceQueenDescent(current.descent ?? emptyQueenDescent(), action, revision);
+  if (!update.changed) return refuse(current, update.message);
+  return { accepted: true, changed: true, message: update.message, state: { ...current, descent: update.state } };
 }
 
 export function abandonQueenHuntContractV163(state: QueenHuntStateV163): QueenHuntUpdateV163 {

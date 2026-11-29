@@ -1,8 +1,8 @@
 {
   "date": "2026-11-27",
   "depot": "darknigthmare/yautja-la-longue-chasse",
-  "refMain": "f4e3b676190adfff51d511a280f990882372eab8",
-  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f4e3b676190adfff51d511a280f990882372eab8/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+  "refMain": "01b0357e960fdc6035715b12baa9f84aa0f7b4df",
+  "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/01b0357e960fdc6035715b12baa9f84aa0f7b4df/docs/campagne/BIBLE_DE_CAMPAGNE.md",
   "methode": "Comparaison de main 4aa6ef9 avec le lot XI. Les états suivent les recettes et conservent le périmètre des critères encore ouverts.",
   "statuts": {
     "RACCORDE": "Boucle de la fiche jouée et persistée, ou chapitre que la Bible accepte expressément comme équivalent. Les écarts signalés restent ouverts.",
@@ -521,14 +521,14 @@
       },
       "fiche": 2129,
       "etatSurMain": "PARTIEL_MISSION",
-      "observation": "Le rapport du vétéran restitue les secteurs joués, la loge isolée, le portage de Saar au refuge, la purge et le seuil. La triade a franchi le seuil sur Chromium tactile émulé. Le téléphone physique et les chasses qualifiantes du rite restent ouverts.",
+      "observation": "Le rapport du vétéran restitue les secteurs joués, la loge isolée, le portage de Saar au refuge, la purge et le seuil. La triade a franchi le seuil sur Chromium tactile émulé. Le téléphone physique et les chasses qualifiantes du rite restent ouverts.\nLot XV · Le dossier et la préparation de l’expédition lisent le même état du seuil et du rapport. Les volets, la nef et le contrepoids ont des signaux déclenchés par leurs mouvements. Chromium a rejoué le volet, le seuil avec la triade et la reprise.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/campaignSoloV70.ts#L22-L57",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L1998-L2005",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L2989-L2994"
       ],
-      "etatDeLivraison": "Rapport du Temple et parcours tactile émulé vérifiés",
-      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider.",
+      "etatDeLivraison": "Dossier du Temple et accès à l’expédition",
+      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider. Le téléphone physique et les chasses qualifiantes du rite restent à vérifier.",
       "preuvesLivraison": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/bd2b27729c030b2403faa3b3079d08bc97e221f2",
         "actions/runs/45999084802",
@@ -583,7 +583,10 @@
         "actions/runs/46140777745",
         "pull/213",
         "actions/runs/46156742464",
-        "pull/216"
+        "pull/216",
+        "actions/runs/46243651640",
+        "actions/runs/46244184395",
+        "pull/226"
       ],
       "raccordProjete": "PARTIEL_MISSION"
     },
@@ -2856,7 +2859,40 @@
       "pr": 223,
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/223",
       "titre": "Lot XIV · Apparence du chasseur et matières PHG",
-      "commit": "f4e3b676190adfff51d511a280f990882372eab8",
+      "commit": "5c4f3ebbc0d5a4bc05065a30813f27a64abdf555",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion 23884ea.",
+      "controles": []
+    },
+    {
+      "pr": 224,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/224",
+      "titre": "Chasse : un soin qui interrompt un dépeçage n'est plus refusé ; tests du lot XIII à jour",
+      "commit": "b5fc8574afb019a816c290c0d304dec4a32ae5fc",
+      "etat": "closed",
+      "fusionnee": true,
+      "fusionGitPossible": true,
+      "observation": "Fusion 6057558.",
+      "controles": []
+    },
+    {
+      "pr": 225,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/225",
+      "titre": "The Isles : missions, faune vivante, souterrains, boss de l'arc Hale, chasse à plusieurs",
+      "commit": "675bc7dca3935c3ee33f4176d4cb86c0aaaa0e6a",
+      "etat": "open",
+      "fusionnee": false,
+      "fusionGitPossible": true,
+      "observation": "État lors de la préparation de ce lot.",
+      "controles": []
+    },
+    {
+      "pr": 226,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/226",
+      "titre": "Lot XV · Laser, port de 1715 et contrôles P0",
+      "commit": "01b0357e960fdc6035715b12baa9f84aa0f7b4df",
       "etat": "open",
       "fusionnee": false,
       "fusionGitPossible": true,
@@ -3001,20 +3037,22 @@
     {
       "id": "CHASSES_4_8_ENTREES_ET_BOSS",
       "etat": "PARTIEL_MISSION",
-      "observation": "Les recettes ont joué l’achat de l’outil, le repli et la reprise. Le Crocodile de fer de Naraka a livré une vertèbre de qualité 93. À Serekh‑9, le chasseur a prélevé un tendon sur l’échassier d’origine et entamé le duel contre la Sandmaw.",
+      "observation": "Les recettes ont joué l’achat de l’outil, le repli et la reprise. Le Crocodile de fer de Naraka a livré une vertèbre de qualité 93. À Serekh‑9, le chasseur a prélevé un tendon sur l’échassier d’origine et entamé le duel contre la Sandmaw.\nLot XV · Chromium a vaincu la Sandmaw à Serekh-9, repris la chasse à 22,3 secondes, extrait le tendon d’échassier et l’a archivé après préparation et relecture dans l’atelier.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/huntExpansionLayoutsV157.ts",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/huntSystems.ts#L2187-L2277",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3000-L3012"
       ],
-      "etatDeLivraison": "Sous-parcours vérifié dans la recette de #212",
-      "reste": "Les cycles sont restés incomplets avant l’extraction. Le protocole des huit chasses et des charges prescrites reste ouvert.",
+      "etatDeLivraison": "REM112-06 · Chasse complète de Serekh-9",
+      "reste": "Les cycles sont restés incomplets avant l’extraction. Le protocole des huit chasses et des charges prescrites reste ouvert. Le protocole global garde son objectif de huit chasses complètes.",
       "preuvesLivraison": [
         "actions/runs/46127293531",
         "pull/211",
         "actions/runs/46133915748",
         "actions/runs/46134126330",
-        "pull/212"
+        "pull/212",
+        "actions/runs/46243610118",
+        "pull/226"
       ]
     },
     {
@@ -3075,13 +3113,13 @@
     {
       "id": "WARP_AUTRES_EPOQUES_ET_PROTOTYPE",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le troisième voyage ouvre le guet de la falaise. Le champion dispose de quatre poses et le décor de la tour reprend les compositions originales du projet. Le joueur choisit son abri, lit les signaux et ramène l’agrafe au Warp. La reprise du duel, le repli et le rejeu sont vérifiés, y compris en mouvement réduit.",
+      "observation": "Le troisième voyage ouvre le guet de la falaise. Le champion dispose de quatre poses et le décor de la tour reprend les compositions originales du projet. Le joueur choisit son abri, lit les signaux et ramène l’agrafe au Warp. La reprise du duel, le repli et le rejeu sont vérifiés, y compris en mouvement réduit.\nLot XV · W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli.\nLot XVII · W‑05 et la crique de Greyback se jouent depuis le Warp, avec retour réservé et rapport.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/warpEpochsV165.ts#L64-L103",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/WarpEpochsPanelV165.tsx#L140-L171"
       ],
-      "etatDeLivraison": "W‑01 · Guet de la falaise",
-      "reste": "Les autres époques du Warp gardent leurs propres suivis.",
+      "etatDeLivraison": "Reconnaissance du port de 1715",
+      "reste": "Les chasses des époques, les trophées et les contrats procéduraux restent ouverts.",
       "preuvesLivraison": [
         "actions/runs/46126806126",
         "pull/211",
@@ -3089,7 +3127,10 @@
         "pull/212",
         "actions/runs/46198758662",
         "actions/runs/46198901684",
-        "pull/220"
+        "pull/220",
+        "actions/runs/46243907412",
+        "pull/226",
+        "actions/runs/46258243912/job/141331731848"
       ]
     },
     {
@@ -3373,9 +3414,9 @@
     {
       "id": "BANC_DEVELOPPEUR_20261128",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants.\nLot XIII · Le banc inclut la forge à quatre espèces, le duo d’armes à distance et le parcours lames, Wristcomp et Medicomp. L’atelier montre le brassard ouvert avant confirmation.\nLot XIV · Le banc ouvre les mêmes contrôles de personnalisation, montre le masque porté ou retiré dans l’aperçu et lance une chasse avec la parure confirmée. Le profil de test se réinitialise sur demande.",
-      "etatDeLivraison": "Atelier d’apparence et chasse temporaire",
-      "reste": "Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. Les guides permettent également les manipulations manuelles, dont la riposte et le soin en chasse. Le banc valide les choix dans la session temporaire. Les recettes de campagne couvrent séparément la restauration durable.",
+      "observation": "Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants.\nLot XIII · Le banc inclut la forge à quatre espèces, le duo d’armes à distance et le parcours lames, Wristcomp et Medicomp. L’atelier montre le brassard ouvert avant confirmation.\nLot XIV · Le banc ouvre les mêmes contrôles de personnalisation, montre le masque porté ou retiré dans l’aperçu et lance une chasse avec la parure confirmée. Le profil de test se réinitialise sur demande.\nLot XV · Cinq spectres et une couleur libre pilotent le laser. La recette Chromium a vérifié le masque Jungle à l’atelier, à bord et en chasse. Le banc permet de viser avec la tenue confirmée.",
+      "etatDeLivraison": "Couleur et optique du biomasque",
+      "reste": "Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. Les guides permettent également les manipulations manuelles, dont la riposte et le soin en chasse. Le banc valide les choix dans la session temporaire. Les recettes de campagne couvrent séparément la restauration durable. La revue géométrique de toutes les coques conserve son propre suivi.",
       "preuvesLivraison": [
         "actions/runs/46142491764",
         "pull/213",
@@ -3387,7 +3428,10 @@
         "actions/runs/46202325276",
         "pull/221",
         "actions/runs/46206156005",
-        "pull/223"
+        "pull/223",
+        "actions/runs/46244072626",
+        "actions/runs/46243907412",
+        "pull/226"
       ]
     },
     {
@@ -3512,13 +3556,16 @@
     {
       "id": "TEMPLE_RAPPORT_M017_20261128",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le vétéran reçoit un relevé des secteurs effectivement parcourus et des preuves acquises. La route de quinze secteurs restitue la loge isolée, Saar au refuge, la purge et le seuil. Le parcours tactile émulé reste jouable avec la triade. Le téléphone physique reste à qualifier. Les chasses qualifiantes du rite gardent leur suivi après le seuil.",
-      "etatDeLivraison": "Sous-parcours vérifié · qualification partielle",
-      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider.",
+      "observation": "Le vétéran reçoit un relevé des secteurs effectivement parcourus et des preuves acquises. La route de quinze secteurs restitue la loge isolée, Saar au refuge, la purge et le seuil. Le parcours tactile émulé reste jouable avec la triade. Le téléphone physique reste à qualifier. Les chasses qualifiantes du rite gardent leur suivi après le seuil.\nLot XV · Le dossier et la préparation de l’expédition lisent le même état du seuil et du rapport. Les volets, la nef et le contrepoids ont des signaux déclenchés par leurs mouvements. Chromium a rejoué le volet, le seuil avec la triade et la reprise.",
+      "etatDeLivraison": "Dossier du Temple et accès à l’expédition",
+      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider. Le téléphone physique et les chasses qualifiantes du rite restent à vérifier.",
       "preuvesLivraison": [
         "actions/runs/46156742464",
         "pull/216",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3362"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c463e92e71d702d5d2095d0b6a878d86fc24cf4/docs/campagne/BIBLE_DE_CAMPAGNE.md#L3362",
+        "actions/runs/46243651640",
+        "actions/runs/46244184395",
+        "pull/226"
       ]
     },
     {
@@ -3714,6 +3761,1173 @@
         "actions/runs/46205632803",
         "pull/223"
       ]
+    },
+    {
+      "id": "OPTIQUE_LASER_BIOMASQUE_20261129",
+      "etat": "RACCORDE",
+      "observation": "Cinq spectres et une couleur libre pilotent le laser. La recette Chromium a vérifié le masque Jungle à l’atelier, à bord et en chasse. Le banc permet de viser avec la tenue confirmée.",
+      "reste": "La revue géométrique de toutes les coques conserve son propre suivi.",
+      "etatDeLivraison": "Couleur et optique du biomasque",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46244072626",
+        "actions/runs/46243907412",
+        "pull/226"
+      ]
+    },
+    {
+      "id": "WARP_W03_PORT_20261129",
+      "etat": "RACCORDE",
+      "observation": "W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli.",
+      "reste": "La chasse du capitaine, son trophée et les autres époques conservent leurs critères.",
+      "etatDeLivraison": "Reconnaissance du port de 1715",
+      "preuves": [],
+      "preuvesLivraison": [
+        "actions/runs/46243907412",
+        "pull/226"
+      ]
+    },
+    {
+      "id": "LOT_XVI_DESCENTE",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "La Descente jouable alterne passages, garde et attaque à l’ouverture. Une reine garde chaque cinquième palier. La remontée archive la chitine et les fragments royaux dans le registre local.",
+      "reste": "Classement en ligne, variantes de ruches et récompenses hors registre.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46251375851"
+      ]
+    },
+    {
+      "id": "LOT_XVI_SUNDARBANS",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "Trois strates de déplacement, marée alternée et témoin civil. Le relevé se conserve et s’archive au retour à bord.",
+      "reste": "Traque de Viktor Sahl, fuite en bateau, jugement, trophée et contrats T‑CT‑02B/C.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46251690842/job/141311124416",
+        "actions/runs/46251690842/artifacts/15306815537"
+      ]
+    },
+    {
+      "id": "LOT_XVI_ROCHE_VOILEE",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "La prospection Elite permet de jouer les deux secteurs et reprend au pied d’une balise. Le retour archive le dossier de réserve.",
+      "reste": "Cession au rang Clan Leader, transfert ou relâche de proies, arènes et attaques.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46251750104",
+        "actions/runs/46251750104/artifacts/15305903042"
+      ]
+    },
+    {
+      "id": "LOT_XVI_CHENIL",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "Le chenil et le compagnon en chasse reprennent les mêmes pigments et la géométrie du sprite d’origine.",
+      "reste": "Exemples et planches d’apparence propres aux autres espèces de compagnon.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46252114684/job/141312457332",
+        "actions/runs/46252114684/artifacts/15306053539"
+      ]
+    },
+    {
+      "id": "LOT_XVI_MONTURES",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "L’atelier des montures utilise une finition par animal et le même rendu en chevauchée.",
+      "reste": "Dix recrutements de montures documentés restent à ouvrir. La monte hors de l’aire des convois suit ses propres parcours.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46252114684/job/141312457332",
+        "actions/runs/46252114684/artifacts/15306053539"
+      ]
+    },
+    {
+      "id": "LOT_XVI_LIVREE",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "Les couleurs suivent la coque personnelle active. L’habillage s’applique au sprite en vol, à la bannière sur le pont et à la lumière de la salle.",
+      "reste": "Livrées du navire de clan et pièces propres à l’Ancrage.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46252269963",
+        "actions/runs/46252269963/artifacts/15306940962"
+      ]
+    },
+    {
+      "id": "LOT_XVI_GALERIE",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "Patine, support et éclairage sont distincts et persistants dans la galerie personnelle. Le démontage termine l’installation.",
+      "reste": "Surfaces des expositions à domicile et dans les salles de l’Ancrage.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46251845530",
+        "actions/runs/46251845530/artifacts/15306397167"
+      ]
+    },
+    {
+      "id": "LOT_XVI_PANTANAL",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "Le front de feu change les trajets possibles. Le joueur suit les repères et choisit son dépôt de retour si la forêt est coupée.",
+      "reste": "Chasse de Rourke, résultat de l’affrontement, trophée et sorties T‑CT‑03B/C.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46252495752/job/141313691977",
+        "actions/runs/46252495752/artifacts/15306393132"
+      ]
+    },
+    {
+      "id": "LOT_XVI_ANCRAGE",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "Le premier accostage rend l’atelier, la galerie et le chenil visitables. Le registre mémorise le parcours et les contrôles confirmés.",
+      "reste": "Services complets, aménagement et rattachement au navire de clan.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46252597812",
+        "actions/runs/46252597812/artifacts/15306807319"
+      ]
+    },
+    {
+      "id": "LOT_XVI_W04",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Première boucle jouable",
+      "observation": "La reconnaissance se joue à pied. Les hautes herbes demandent de s’accroupir. Le retour ordinaire archive le relevé et le repli d’urgence ramène au vaisseau.",
+      "reste": "Chasse et trophée propres à l’époque, W‑05 et la piste de Greyback.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46254700737"
+      ]
+    },
+    {
+      "id": "T-CT-01A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "L'ivoire rouge (Okavango)",
+      "observation": "La reconnaissance de l’Okavango permet de choisir un dépôt, lire trois traces et archiver le relevé.",
+      "reste": "Contrat Lisle, affrontement et résolution.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L37"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46051826288"
+      ]
+    },
+    {
+      "id": "T-CT-01B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Crinière-Noire (Okavango)",
+      "observation": "La Plaine des lions permet de reconnaître le territoire de la troupe, puis de rapporter le relevé.",
+      "reste": "Chasse de Crinière-Noire et trophée.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L57"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46251690842"
+      ]
+    },
+    {
+      "id": "T-CT-01C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "L'héritier de Lisle (Okavango, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L68"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-02A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les peaux (Sundarbans)",
+      "observation": "Trois strates de déplacement, marée alternée et témoin civil. Le relevé se conserve et s’archive au retour à bord.",
+      "reste": "Traque de Viktor Sahl, fuite en bateau, jugement, trophée et contrats T‑CT‑02B/C.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L76"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46251690842/job/141311124416",
+        "actions/runs/46251690842/artifacts/15306815537"
+      ]
+    },
+    {
+      "id": "T-CT-02B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La marée haute (Sundarbans)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L91"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-02C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Celle-des-Racines (Sundarbans)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L98"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-03A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les incendiaires (Pantanal)",
+      "observation": "Le front de feu change les trajets possibles. Le joueur suit les repères et choisit son dépôt de retour si la forêt est coupée.",
+      "reste": "Chasse de Rourke, résultat de l’affrontement, trophée et sorties T‑CT‑03B/C.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L106"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46252495752/job/141313691977",
+        "actions/runs/46252495752/artifacts/15306393132"
+      ]
+    },
+    {
+      "id": "T-CT-03B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Nuit-Ronde (Pantanal)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L121"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-03C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Terres brûlées (Pantanal, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L127"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-04A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le pilote (Kimberley)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L132"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-04B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le Vieux du Fitzroy (Kimberley)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L147"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-04C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le port automatisé (Kimberley, E4)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L153"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-05A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le canal (Everglades)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L158"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-05B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La Reine du Canal (Everglades)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L172"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-05C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La ville gagne (Everglades, E4)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L177"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-06A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La scierie (Carpates)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L182"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-06B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Brise-Hêtre (Carpates)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L197"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-06C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La réserve (Carpates, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L202"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258826978",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+      ]
+    },
+    {
+      "id": "T-CT-07A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Deux milices (Congo)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L211"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-07B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le léopard (Congo)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L228"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-07C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La mine géante (Congo, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L232"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-08A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le dernier grand arbre (Bornéo)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L236"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-08B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La panthère nébuleuse (Bornéo)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L250"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-08C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les plantations (Bornéo, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L254"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-09A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les mercenaires (Nouvelle-Guinée)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L258"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-09B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La mine (Nouvelle-Guinée)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L271"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-09C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La base dans la mine (Nouvelle-Guinée, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L275"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-10A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La rivière (Kamtchatka)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L279"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-10B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Vieux-Cendre (Kamtchatka)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L287"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-10C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La vallée nouvelle (Kamtchatka, E4)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L291"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-11A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les diamants (Namib)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L295"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-11B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le Solitaire des Dunes (Namib)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L303"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-11C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les épaves nouvelles (Namib, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L307"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-12A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le convoi (Tibesti)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L310"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-12B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La tempête (Tibesti)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L318"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-12C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les camions sans chauffeur (Tibesti, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L322"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258384981/job/141332181397",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldAdjutant.ts"
+      ]
+    },
+    {
+      "id": "T-CT-13A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La patrouille (Gobi)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L329"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-13B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les loups (Gobi)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L337"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-13C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les fermes solaires (Gobi, E4)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L340"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-14A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La cale (Alang)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L343"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-14B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La marée des coques (Alang)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L355"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-14C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les vaisseaux démontés (Alang, E4)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L358"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-15A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les pilleurs (Mustang)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L362"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-15B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les gravures (Mustang)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L369"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-15C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les grottes noyées (Mustang, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L375"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-16A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le salar (Altiplano)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L378"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-16B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Ombre-du-Salar (Altiplano)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L385"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-16C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le lithium (Altiplano, E3)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L388"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-17A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le guide (Brooks Range)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L391"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-17B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Grand-Dos (Brooks Range)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L400"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-17C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "L'élève de Strand (Brooks Range)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L403"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-18A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "L'or (Iakoutie)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L406"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-18B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Dent-de-Fer (Iakoutie)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L413"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-18C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Les cratères (Iakoutie, E4)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L416"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258485943/job/141332497773",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElite.ts"
+      ]
+    },
+    {
+      "id": "T-CT-19A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le piège (Norilsk)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Combat natif contre la cheffe d’ARGOS, capture et évasion, trophée authentique.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L423"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258155754",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts"
+      ]
+    },
+    {
+      "id": "T-CT-20A",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "La disciple (Patagonie)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L438"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258155754",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts"
+      ]
+    },
+    {
+      "id": "T-CT-20B",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le survivant (Patagonie)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L439"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258155754",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts"
+      ]
+    },
+    {
+      "id": "T-CT-20C",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le puma (Patagonie)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L440"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258155754",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts"
+      ]
+    },
+    {
+      "id": "T-CT-20D",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Le renégat (Patagonie)",
+      "observation": "Terrain expérimental avec approche, crevasses, défi et retour, accessible au banc /dev. Le registre de campagne attend une chasse terrestre attestée de Thar-Kesh.",
+      "reste": "Attester la chasse terrestre de Thar-Kesh et raccorder le duel de l’arête.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L441"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258155754",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts"
+      ]
+    },
+    {
+      "id": "T-CT-20E",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Toutes les proies (Patagonie)",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
+      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L442"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258155754",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts"
+      ]
+    },
+    {
+      "id": "MONT-SWAMP-STRIDER",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Swamp Strider",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "MONT-NIGHT-STALKER",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Night Stalker",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "MONT-BLOOD-BEAST",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Blood Beast",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "MONT-GRANDE-BETE",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Grande Bête des Elders",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "MONT-BONE-BISON",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Bone-Bison de guerre",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "MONT-RAZORWING",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Razorwing",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "MONT-CLIFF-LEAPER",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Cliff Leaper",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "MONT-BURROW-WYRM",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Burrow Wyrm",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "MONT-ASH-HORN",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Ash Horn",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "MONT-STORM-RUNNER",
+      "etat": "RACCORDE",
+      "etatDeLivraison": "Storm Runner",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
+      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46259358490",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+      ]
+    },
+    {
+      "id": "LOT_XVII_WARP_W05",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Premier parcours jouable",
+      "observation": "À l’aérodrome de 1942, le chasseur lit la génératrice et le départ, relève trois couloirs en vol et revient à l’ancre.",
+      "reste": "Champion, trophée, combat aérien et contrats rejouables.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/ff2d1dd7a1fa1bd6a6b351a983ce0683ac4863aa/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258243912/job/141331731848"
+      ]
+    },
+    {
+      "id": "LOT_XVII_WARP_GREYBACK",
+      "etat": "PARTIEL_MISSION",
+      "etatDeLivraison": "Premier parcours jouable",
+      "observation": "À la crique des deux feux, le joueur s’approche à couvert, suit les lanternes, ouvre une sortie à Inés et rapporte son relevé.",
+      "reste": "Chasse pirate et trophée de l’arc complet.",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/ff2d1dd7a1fa1bd6a6b351a983ce0683ac4863aa/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "preuvesLivraison": [
+        "actions/runs/46258243912/job/141331731848"
+      ]
     }
   ],
   "limites": [
@@ -3735,14 +4949,16 @@
     ],
     "fichesVoisines": [],
     "fichesNonCommenceesObservees": [],
-    "chantiersVérifiés": [],
+    "chantiersVérifiés": [
+      "R2-M017"
+    ],
     "transversesVerifies": [
       "BANC_DEVELOPPEUR_20261128",
-      "PERSONNALISATION_DREADS_20261129",
-      "PERSONNALISATION_PEAU_20261129",
-      "PERSONNALISATION_BIOMASQUE_20261129",
-      "PERSONNALISATION_ARMURE_20261129",
-      "PERSONNALISATION_CHOIX_ATELIER_20261129"
+      "OPTIQUE_LASER_BIOMASQUE_20261129",
+      "WARP_AUTRES_EPOQUES_ET_PROTOTYPE",
+      "WARP_W03_PORT_20261129",
+      "TEMPLE_RAPPORT_M017_20261128",
+      "CHASSES_4_8_ENTREES_ET_BOSS"
     ],
     "projectionDuCandidat": {
       "RACCORDE": 67,
@@ -3756,12 +4972,12 @@
       "VOISIN": 0,
       "NON_COMMENCE_OBSERVE": 0
     },
-    "refComposition": "f4e3b676190adfff51d511a280f990882372eab8",
-    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/223",
+    "refComposition": "01b0357e960fdc6035715b12baa9f84aa0f7b4df",
+    "prComposition": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/226",
     "controlesGroupes": {
-      "ref": "da24bdca82fcc2f8c1e90fe6abfc2c2a06f59b5c",
-      "tests": "actions/runs/46206156005",
-      "build": "actions/runs/46206156005"
+      "ref": "3f7464ee5bf6adb324db97ef1f28cb9a8638f5ee",
+      "tests": "actions/runs/46244585404",
+      "build": "actions/runs/46244395587"
     }
   },
   "refHistorique": "451d5c2208430f38901b9310a548d06a5922c688",
@@ -3834,8 +5050,8 @@
   },
   "sourceDocument": {
     "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
-    "commit": "f4e3b676190adfff51d511a280f990882372eab8",
-    "blob": "d5f6c434f17210c24513a3f50eee11b538b0f06e"
+    "commit": "01b0357e960fdc6035715b12baa9f84aa0f7b4df",
+    "blob": "5e247ebcde15da205688e4037f9d1672fea1b172"
   },
   "historiqueLot197": {
     "refMain": "9a98912989dbd6477ca2b9b87a1b3f1b3c5d3404",
@@ -3948,5 +5164,23 @@
       "build": "actions/runs/46013489107",
       "navigateur": "actions/runs/46013489021"
     }
+  },
+  "dernierLotBible": {
+    "base": "ff2d1dd7a1fa1bd6a6b351a983ce0683ac4863aa",
+    "contratsTerre": {
+      "total": 60,
+      "partiels": 60,
+      "sansParcours": 0,
+      "nouveaux": 56,
+      "exerciceSeul": [
+        "T-CT-20D"
+      ]
+    },
+    "monturesSansRecrutement": 0,
+    "nouveauxRecrutements": 10,
+    "branchesWarp": [
+      "W-05",
+      "W-GB"
+    ]
   }
 }

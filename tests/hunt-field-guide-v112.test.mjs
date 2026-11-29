@@ -98,6 +98,8 @@ test("expanded help keeps native disclosure and distinct cancellation, preparati
   assert.match(html,/<aside[^>]*aria-label="Guide de terrain"/);
   assert.match(html,/<p data-guide-cue-v112[^>]*aria-live="polite"[^>]*aria-atomic="true"/);
   assert.match(html,/<details><summary>Apprendre les gestes et annulations<\/summary>/);
+  assert.match(html,/<p data-guide-touch-v112[^>]*>Au toucher, utilise ◀ et ▶ pour la direction, ⇧ pour grimper, ⇩ pour descendre et ⤒ pour sauter\./);
+  assert.match(html,/À la balise, touche « Interagir »\./);
   assert.doesNotMatch(html,/<details open/);
   assert.equal((html.match(/<li>/g)||[]).length,11);
   assert.match(html,/corps est la proie vaincue/);assert.match(html,/ne crée pas un trophée/);

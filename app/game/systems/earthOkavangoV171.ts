@@ -1,7 +1,17 @@
 import type { ShipId } from "../shipCatalogue";
 import type { SaveGame } from "../types";
+import { getChronicleFunctions, getChronicleRank, normalizeClanChronicle } from "./clanChronicle";
+import {
+  advanceEarthFieldJournal, BLOODED_FIELD_ADMISSION, createEarthFieldJournal, earthFieldAdmissionBlocker,
+  earthFieldContract, isEarthFieldOrder, readEarthFieldOrder,
+  type EarthFieldAdmission, type EarthFieldJournal, type EarthFieldOrder,
+} from "./earthFieldJournal";
 import { advanceLionSurveyV174, createLionSurveyV174, readLionSurveyOrderV174,
   type LionSurveyOrderV174, type LionSurveyViewV174 } from "./earthLionSurveyV174";
+import { advanceSundarbansSurvey, createSundarbansSurvey, readSundarbansOrder,
+  type SundarbansOrder, type SundarbansView } from "./earthSundarbans";
+import { advancePantanalSurvey, createPantanalSurvey, readPantanalOrder,
+  type PantanalOrder, type PantanalView } from "./earthPantanal";
 import { firstInterstellarReceiptV173 } from "./firstInterstellarV173";
 import { shipAcquisitionEligibleV89 } from "./shipAcquisitionV89";
 import { shipReceiptV161 } from "./shipReceiptV161";
@@ -57,10 +67,13 @@ export type EarthOkavangoOrderV171 =
   | { kind: "insert" | "analyse" | "scan" | "extract" | "begin-orbit" | "return-orbit" | "finish-orbit" }
   | { kind: "pilot-orbit"; action: EarthOrbitManeuverV171 }
   | { kind: "scan-orbit"; zone: Zone }
-  | LionSurveyOrderV174;
+  | LionSurveyOrderV174
+  | SundarbansOrder
+  | PantanalOrder
+  | EarthFieldOrder;
 export type EarthOkavangoStateV171 = {
   owner: string; hullInstanceId: string; orders: EarthOkavangoOrderV171[];
-} & ({ version: EarthSurveyVersion } | { version: 3 | 4; surveyVersion: EarthSurveyVersion });
+} & ({ version: EarthSurveyVersion } | { version: 3 | 4 | 5 | 6 | 7; surveyVersion: EarthSurveyVersion });
 export type EarthOkavangoViewV171 = {
   phase: "registry" | "orbit" | "ground" | "returned";
   zone: Zone | null;
@@ -72,17 +85,34 @@ export type EarthOkavangoViewV171 = {
   tyreReading: TyreReading | null;
   orbit: EarthOrbitViewV171 | null;
   lionSurvey: LionSurveyViewV174 | null;
+  sundarbans: SundarbansView | null;
+  pantanal: PantanalView | null;
+  field: EarthFieldJournal;
 };
 const initialView = (version: EarthSurveyVersion = 2): EarthOkavangoViewV171 => ({
   phase: "registry", zone: null, x: 0, lane: 1, visor: "normal", traces: [],
-  waterSteps: version === 2 ? 0 : null, tyreReading: null, orbit: null, lionSurvey: null,
+  waterSteps: version === 2 ? 0 : null, tyreReading: null, orbit: null, lionSurvey: null, sundarbans: null, pantanal: null,
+  field: createEarthFieldJournal(),
 });
 
 type EarthSave = Pick<SaveGame, "createdAt" | "profile" | "prologue" | "shipAcquisitionV89" |
   "firstInterstellarV173" | "clanShipDocking" | "spaceRoutesV159">;
 export type EarthOkavangoAccessV171 =
-  | { allowed: true; owner: string; hullInstanceId: string }
+  | { allowed: true; owner: string; hullInstanceId: string; fieldAdmission?: EarthFieldAdmission }
   | { allowed: false; reason: string };
+
+function fieldAdmissionFor(save: EarthSave): EarthFieldAdmission {
+  const chronicle = save.prologue?.chronicle;
+  const rank = chronicle ? getChronicleRank(chronicle) : save.profile.rankId;
+  const functionRank = getChronicleFunctions(chronicle).includes("adjutant") ? "adjutant" : "blooded";
+  const evidence = chronicle ? normalizeClanChronicle(chronicle).evidence : [];
+  const elderPassage = evidence.some(item => item.id === "elder-time-passage");
+  const ancientPassage = evidence.some(item => item.id === "ancient-time-passage");
+  return {
+    rank: rank === "elder" || rank === "ancient" ? "elder" : rank === "elite" ? "elite" : functionRank,
+    era: ancientPassage ? "E4" : elderPassage ? "E3" : "E1",
+  };
+}
 
 function completedHull(save: EarthSave) {
   return firstInterstellarReceiptV173(save, save.firstInterstellarV173) ? shipReceiptV161(save).receipt : null;
@@ -96,7 +126,7 @@ export function earthOkavangoAccessV171(save: EarthSave, selectedShip: ShipId): 
   if (save.spaceRoutesV159?.trip || (save.clanShipDocking && save.clanShipDocking.status !== "free-flight")) {
     return { allowed: false, reason: "Termine l’autre route ou le désamarrage avant de partir vers Sol." };
   }
-  return { allowed: true, owner: save.createdAt, hullInstanceId: hull.instanceId };
+  return { allowed: true, owner: save.createdAt, hullInstanceId: hull.instanceId, fieldAdmission: fieldAdmissionFor(save) };
 }
 
 export function earthOkavangoWaterV171(view: EarthOkavangoViewV171): Water {
@@ -148,7 +178,49 @@ function advanceOrbit(view: EarthOkavangoViewV171, orbit: EarthOrbitViewV171,
   return null;
 }
 
+const isSurveyActive = (survey: SundarbansView | PantanalView | null) => !!survey && survey.stage !== "archived";
+const atRegistryOrReturned = (view: EarthOkavangoViewV171) => view.phase === "registry" || view.phase === "returned";
+
+export function earthPriorSurveyIds(view: EarthOkavangoViewV171): readonly string[] {
+  return [
+    ...(view.traces.length === OKAVANGO_TRACES_V171.length && atRegistryOrReturned(view) ? ["T-CT-01A"] : []),
+    ...(view.lionSurvey?.stage === "complete" ? ["T-CT-01B"] : []),
+    ...(view.sundarbans?.stage === "archived" ? ["T-CT-02A"] : []),
+    ...(view.pantanal?.stage === "archived" ? ["T-CT-03A"] : []),
+  ];
+}
+export const earthFieldAvailableAtRegistry = (view: EarthOkavangoViewV171) =>
+  atRegistryOrReturned(view) && !isSurveyActive(view.sundarbans) && !isSurveyActive(view.pantanal);
+
+export function canPrepareSundarbans(view: EarthOkavangoViewV171) {
+  return !view.sundarbans && !view.field.active && earthFieldAvailableAtRegistry(view);
+}
+export function canPreparePantanal(view: EarthOkavangoViewV171) {
+  return !view.pantanal && !view.field.active && earthFieldAvailableAtRegistry(view);
+}
+
 function advance(view: EarthOkavangoViewV171, order: EarthOkavangoOrderV171, owner: string): EarthOkavangoViewV171 | null {
+  if (isEarthFieldOrder(order)) {
+    if (order.kind === "field-prepare" && !earthFieldAvailableAtRegistry(view)) return null;
+    const field = advanceEarthFieldJournal(view.field, order, earthPriorSurveyIds(view));
+    return field ? { ...view, field } : null;
+  }
+  if (view.field.active) return null;
+  if (sundarbansOrder(order)) {
+    if (order.kind === "sundarbans-prepare") {
+      return canPrepareSundarbans(view) ? { ...view, sundarbans: createSundarbansSurvey() } : null;
+    }
+    const sundarbans = view.sundarbans && advanceSundarbansSurvey(view.sundarbans, order);
+    return sundarbans ? { ...view, sundarbans } : null;
+  }
+  if (pantanalOrder(order)) {
+    if (order.kind === "pantanal-prepare") {
+      return canPreparePantanal(view) ? { ...view, pantanal: createPantanalSurvey() } : null;
+    }
+    const pantanal = view.pantanal && advancePantanalSurvey(view.pantanal, order);
+    return pantanal ? { ...view, pantanal } : null;
+  }
+  if (isSurveyActive(view.sundarbans) || isSurveyActive(view.pantanal)) return null;
   if (lionSurveyOrder(order)) {
     if (view.lionSurvey) {
       const lionSurvey = advanceLionSurveyV174(view.lionSurvey, order);
@@ -207,6 +279,8 @@ function orbitManeuverFrom(value: unknown): EarthOrbitManeuverV171 | null {
 const orbitalOrder = (order: EarthOkavangoOrderV171) => order.kind === "begin-orbit" || order.kind === "pilot-orbit" ||
   order.kind === "scan-orbit" || order.kind === "return-orbit" || order.kind === "finish-orbit";
 const lionSurveyOrder = (order: EarthOkavangoOrderV171): order is LionSurveyOrderV174 => order.kind.startsWith("lion-");
+const sundarbansOrder = (order: EarthOkavangoOrderV171): order is SundarbansOrder => order.kind.startsWith("sundarbans-");
+const pantanalOrder = (order: EarthOkavangoOrderV171): order is PantanalOrder => order.kind.startsWith("pantanal-");
 function orderFrom(value: unknown): EarthOkavangoOrderV171 | null {
   if (!record(value)) return null;
   if ((value.kind === "choose-zone" || value.kind === "scan-orbit") && (value.zone === "papyrus" || value.zone === "bank")) {
@@ -223,9 +297,10 @@ function orderFrom(value: unknown): EarthOkavangoOrderV171 | null {
       value.kind === "begin-orbit" || value.kind === "return-orbit" || value.kind === "finish-orbit") {
     return { kind: value.kind };
   }
-  return readLionSurveyOrderV174(value);
+  return readLionSurveyOrderV174(value) ?? readSundarbansOrder(value) ?? readPantanalOrder(value) ?? readEarthFieldOrder(value);
 }
 const maxOrders = 2048;
+const maxFieldOrders = 8192;
 type EarthInspectionV171 = {
   status: "valid" | "absent" | "invalid" | "future-version";
   state: EarthOkavangoStateV171 | null;
@@ -235,30 +310,38 @@ export function inspectEarthOkavangoV171(value: unknown, owner: string): EarthIn
   const invalid = { state: null, view: initialView() };
   if (value === undefined || value === null) return { status: "absent", ...invalid };
   if (!record(value)) return { status: "invalid", ...invalid };
-  if (typeof value.version === "number" && value.version > 4) return { status: "future-version", ...invalid };
-  if ((value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== 4) || value.owner !== owner || !Number.isFinite(Date.parse(owner)) ||
+  if (typeof value.version === "number" && value.version > 7) return { status: "future-version", ...invalid };
+  if ((value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== 4 && value.version !== 5 && value.version !== 6 && value.version !== 7) || value.owner !== owner || !Number.isFinite(Date.parse(owner)) ||
       typeof value.hullInstanceId !== "string" || value.hullInstanceId.length < 1 || value.hullInstanceId.length > 160 ||
-      !Array.isArray(value.orders) || value.orders.length < 1 || value.orders.length > maxOrders) {
+      !Array.isArray(value.orders) || value.orders.length < 1 || value.orders.length > (value.version === 7 ? maxFieldOrders : maxOrders)) {
     return { status: "invalid", ...invalid };
   }
   const orders: EarthOkavangoOrderV171[] = [];
   // The orbital addendum replays the earlier ground survey in its recorded regime.
-  const hasOrbitJournal = value.version === 3 || value.version === 4;
-  const surveyVersion = hasOrbitJournal ? value.surveyVersion : value.version;
+  const journalVersion = value.version;
+  const surveyVersion = journalVersion <= 2 ? journalVersion : value.surveyVersion;
   if (surveyVersion !== 1 && surveyVersion !== 2) return { status: "invalid", ...invalid };
   let view = initialView(surveyVersion);
   for (const raw of value.orders) {
     const order = orderFrom(raw);
-    const next = order && (!orbitalOrder(order) || hasOrbitJournal)
-      && (!lionSurveyOrder(order) || value.version === 4) && advance(view, order, owner);
+    const next = order && (!orbitalOrder(order) || journalVersion >= 3)
+      && (!lionSurveyOrder(order) || journalVersion >= 4)
+      && (!sundarbansOrder(order) || journalVersion >= 5)
+      && (!pantanalOrder(order) || journalVersion >= 6)
+      && (!isEarthFieldOrder(order) || journalVersion === 7)
+      && advance(view, order, owner);
     if (!order || !next) return { status: "invalid", ...invalid };
     orders.push(order);
     view = next;
   }
-  if ((hasOrbitJournal && !view.orbit) || (value.version === 4 && !view.lionSurvey)) return { status: "invalid", ...invalid };
+  if (((journalVersion === 3 || journalVersion === 4) && !view.orbit) ||
+      (journalVersion === 4 && !view.lionSurvey) ||
+      (journalVersion === 5 && !view.sundarbans) ||
+      (journalVersion === 6 && !view.pantanal) ||
+      (journalVersion === 7 && !view.field.active && !view.field.last)) return { status: "invalid", ...invalid };
   const binding = { owner, hullInstanceId: value.hullInstanceId, orders };
-  const state: EarthOkavangoStateV171 = value.version === 3 || value.version === 4
-    ? { version: value.version, surveyVersion, ...binding } : { version: value.version, ...binding };
+  const state: EarthOkavangoStateV171 = journalVersion >= 3
+    ? { version: journalVersion as 3 | 4 | 5 | 6 | 7, surveyVersion, ...binding } : { version: surveyVersion, ...binding };
   return { status: "valid", state, view };
 }
 export function commitEarthOkavangoV171(value: unknown, order: EarthOkavangoOrderV171, access: EarthOkavangoAccessV171) {
@@ -269,26 +352,74 @@ export function commitEarthOkavangoV171(value: unknown, order: EarthOkavangoOrde
     return { accepted: false as const, reason: "Le relevé ne correspond pas au journal de cette coque." };
   }
   const clean = orderFrom(order);
+  if (clean?.kind === "field-prepare") {
+    const contract = earthFieldContract(clean.contractId);
+    const reason = contract && earthFieldAdmissionBlocker(contract, access.fieldAdmission ?? BLOODED_FIELD_ADMISSION);
+    if (reason) return { accepted: false as const, reason };
+  }
   const view = clean && advance(parsed.view, clean, access.owner);
-  if (!view || !clean || (current?.orders.length ?? 0) >= maxOrders) {
+  if (!view || !clean || (current?.orders.length ?? 0) >= (current?.version === 7 || clean.kind === "field-prepare" ? maxFieldOrders : maxOrders)) {
     return { accepted: false as const, reason: "Geste indisponible à ce repère." };
   }
   const binding = { owner: access.owner, hullInstanceId: access.hullInstanceId, orders: [...(current?.orders ?? []), clean] };
-  const state: EarthOkavangoStateV171 = current?.version === 3 || current?.version === 4
-    ? { version: clean.kind === "lion-prepare" ? 4 : current.version, surveyVersion: current.surveyVersion, ...binding }
-    : clean.kind === "begin-orbit" && current ? { version: 3, surveyVersion: current.version, ...binding }
-      : { version: current?.version ?? 2, ...binding };
+  let state: EarthOkavangoStateV171;
+  if (clean.kind === "field-prepare" || current?.version === 7) {
+    const surveyVersion = current && "surveyVersion" in current ? current.surveyVersion : current?.version ?? 2;
+    state = { version: 7, surveyVersion, ...binding };
+  } else if (clean.kind === "sundarbans-prepare" || clean.kind === "pantanal-prepare") {
+    const surveyVersion = current && "surveyVersion" in current ? current.surveyVersion : current?.version ?? 2;
+    const version = clean.kind === "pantanal-prepare" || current?.version === 6 ? 6 : 5;
+    state = { version, surveyVersion, ...binding };
+  } else if (current && "surveyVersion" in current) {
+    const version = clean.kind === "lion-prepare" && current.version < 4 ? 4 : current.version;
+    state = { version, surveyVersion: current.surveyVersion, ...binding };
+  } else if (clean.kind === "begin-orbit" && current) {
+    state = { version: 3, surveyVersion: current.version, ...binding };
+  } else {
+    state = { version: current?.version ?? 2, ...binding };
+  }
   return { accepted: true as const, state, view };
 }
 export function earthOkavangoHistoryMatchesV171(save: EarthSave, state: EarthOkavangoStateV171) {
-  return state.owner === save.createdAt && completedHull(save)?.instanceId === state.hullInstanceId;
+  if (state.owner !== save.createdAt || completedHull(save)?.instanceId !== state.hullInstanceId) return false;
+  if (state.version !== 7) return true;
+  const admission = fieldAdmissionFor(save);
+  return state.orders.every(order => {
+    if (order.kind !== "field-prepare") return true;
+    const contract = earthFieldContract(order.contractId);
+    return !!contract && earthFieldAdmissionBlocker(contract, admission) === null;
+  });
 }
-export function earthOkavangoSuccessorV171(before: EarthOkavangoStateV171 | null | undefined, after: EarthOkavangoStateV171) {
+export function earthOkavangoSuccessorV171(before: EarthOkavangoStateV171 | null | undefined, after: EarthOkavangoStateV171,
+  admission: EarthFieldAdmission = BLOODED_FIELD_ADMISSION) {
   const prior = before?.orders ?? [];
   if (after.orders.length !== prior.length + 1 || !prior.every((order, index) =>
     JSON.stringify(order) === JSON.stringify(after.orders[index]))) return false;
-  if (!before) return after.version === 1 || after.version === 2;
+  const activeOrder = after.orders.at(-1);
+  if (after.version === 7) {
+    const contract = activeOrder?.kind === "field-prepare" ? earthFieldContract(activeOrder.contractId) : null;
+    if (activeOrder?.kind === "field-prepare" && (!contract || earthFieldAdmissionBlocker(contract, admission))) return false;
+    const surveyVersion = before && "surveyVersion" in before ? before.surveyVersion : before?.version ?? 2;
+    return (!before || (before.owner === after.owner && before.hullInstanceId === after.hullInstanceId)) &&
+      after.surveyVersion === surveyVersion && (before?.version === 7 || activeOrder?.kind === "field-prepare");
+  }
+  if (before?.version === 7) return false;
+  const startsSundarbans = activeOrder?.kind === "sundarbans-prepare";
+  const startsPantanal = after.orders.at(-1)?.kind === "pantanal-prepare";
+  if (!before) return after.version === 1 || after.version === 2 ||
+    (after.version === 5 && after.surveyVersion === 2 && startsSundarbans) ||
+    (after.version === 6 && after.surveyVersion === 2 && startsPantanal);
   if (before.owner !== after.owner || before.hullInstanceId !== after.hullInstanceId) return false;
+  if (after.version === 6) {
+    const surveyVersion = "surveyVersion" in before ? before.surveyVersion : before.version;
+    return after.surveyVersion === surveyVersion && (before.version === 6 || startsPantanal);
+  }
+  if (before.version === 6) return false;
+  if (after.version === 5) {
+    const surveyVersion = "surveyVersion" in before ? before.surveyVersion : before.version;
+    return after.surveyVersion === surveyVersion && (before.version === 5 || startsSundarbans);
+  }
+  if (before.version === 5) return false;
   if (before.version === 4) return after.version === 4 && after.surveyVersion === before.surveyVersion;
   if (before.version === 3) {
     if ((after.version !== 3 && after.version !== 4) || after.surveyVersion !== before.surveyVersion) return false;

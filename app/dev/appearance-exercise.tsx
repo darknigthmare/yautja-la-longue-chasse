@@ -24,6 +24,7 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
   const [draftPieces, setDraftPieces] = useState<HunterAppearance | null>(null);
   const [draftChromatics, setDraftChromatics] = useState<HunterChromaticsV113 | null>(null);
   const [showMask, setShowMask] = useState(true);
+  const [aiming, setAiming] = useState(false);
   const appearance = {
     ...(draftPieces ?? save.appearance),
     ...(draftChromatics ? { chromaticsV113: draftChromatics } : {}),
@@ -55,14 +56,17 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
     return true;
   };
   const maskWorn = showMask && appearance.biomaskId !== null;
+  const canAim = maskWorn && save.loadout.weaponIds.includes("plasma-caster");
 
   return <div className={styles.forgeLab} data-dev-appearance-exercise>
     <div className={`${styles.forgePreview} ${styles.appearancePreview}`} data-dev-appearance-preview>
       <HunterRigPreview appearance={appearance} armorId={save.loadout.armorId}
         weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds}
-        maskWorn={maskWorn} size={280} />
+        maskWorn={maskWorn} aiming={aiming && canAim} size={280} />
       <button type="button" aria-pressed={maskWorn} disabled={disabled || !appearance.biomaskId}
-        onClick={() => setShowMask(value => !value)}>Porter le biomasque dans l’aperçu</button>
+        onClick={() => { setShowMask(value => !value); setAiming(false); }}>Porter le biomasque dans l’aperçu</button>
+      <button type="button" aria-pressed={aiming && canAim} disabled={disabled || !canAim}
+        onClick={() => setAiming(value => !value)}>Viser dans l’aperçu</button>
     </div>
     <div className={styles.appearanceEditors}>
       <HunterLookBasics appearance={save.appearance} skinOptions={HUNTER_SKIN_TONES} disabled={disabled}

@@ -204,8 +204,35 @@ export const withSoloV70Checkpoint=(save:SoloV70Save,state:SoloV70State,now=new 
 export const withSoloV70Progress=(save:SoloV70Save,receipts:readonly SoloV70Receipt[],state:SoloV70State,now=new Date().toISOString())=>advance(save,state,receipts,now);
 export const soloV70NeedsScene=(progress:SoloV70Campaign|null|undefined)=>progress?.status==='active';
 
-export function soloV70AllowsTriadHuntM017(save: SaveGame): boolean {
-  if (!save.soloV70?.checkpoint.depthsM017) return true;
+export type SoloV70HuntAdmissionM017 =
+  | { kind: 'legacy' }
+  | { kind: 'waiting'; evidence: 'temple' | 'threshold' | 'report' }
+  | { kind: 'ready'; sectors: number; threshold: 'depths' | 'quarantine' }
+  | { kind: 'invalid' };
+
+/** The dossier and the actual Quatza command use the same durable admission. */
+export function soloV70HuntAdmissionM017(save: SaveGame): SoloV70HuntAdmissionM017 {
+  if (save.prologue?.templeTriadFirstM017 !== true && !save.soloV70?.checkpoint.depthsM017) {
+    return { kind: 'legacy' };
+  }
+  if (!save.soloV70) return { kind: 'waiting', evidence: 'temple' };
   const temple = normalizeSoloV70Campaign(save.soloV70);
-  return temple?.status === 'completed' && !!temple.checkpoint.depthsM017?.huntThreshold && soloV70MatchesSave(save);
+  if (!temple || !soloV70MatchesSave(save)) return { kind: 'invalid' };
+  const { checkpoint } = temple;
+  if (checkpoint.depthsM017 && !checkpoint.depthsM017.huntThreshold) {
+    return { kind: 'waiting', evidence: 'threshold' };
+  }
+  if (temple.status !== 'completed') return { kind: 'waiting', evidence: 'report' };
+  // Earlier completed configurations on the new order used the quarantine
+  // milestone as the threshold. Keep their original durable route.
+  return {
+    kind: 'ready',
+    sectors: checkpoint.visited.filter(Boolean).length,
+    threshold: checkpoint.depthsM017 ? 'depths' : 'quarantine',
+  };
+}
+
+export function soloV70AllowsTriadHuntM017(save: SaveGame): boolean {
+  const admission = soloV70HuntAdmissionM017(save);
+  return admission.kind === 'legacy' || admission.kind === 'ready';
 }

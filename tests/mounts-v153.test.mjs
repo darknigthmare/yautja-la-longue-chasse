@@ -34,7 +34,7 @@ test('profils : seize montures du catalogue, faiblesses citées exactement',()=>
  assert.deepEqual(mt.MOUNT_PROFILES_V153.map(p=>p.id),cat.MOBILITY_CATALOGUE.filter(d=>d.kind==='mount').map(d=>d.id));
  for(const r of mt.MOUNT_REACTION_SOURCES_V153)assert(cat.MOBILITY_CATALOGUE.some(d=>d.weaknesses.includes(r.source)),r.source);
  assert.deepEqual(mt.mountProfileV153('kha_rha').reactions.map(r=>r.trigger),['fire','toxic']);
- assert.deepEqual(mt.MOUNT_PROFILES_V153.filter(p=>p.recruitment).map(p=>p.id),['kha_rha','forest_stalker_mount','sand_mauler','stoneback','ice_fang']);
+ assert.deepEqual(mt.MOUNT_PROFILES_V153.filter(p=>p.recruitment).map(p=>p.id),cat.MOBILITY_CATALOGUE.filter(d=>d.kind==='mount'&&d.id!=='war_kha_rha').map(d=>d.id));
 });
 
 test('aucun animal par défaut : état neuf vide, ancienne sauvegarde sans monture',()=>{
@@ -182,7 +182,7 @@ test('sauvegarde : aller-retour, ancienne sauvegarde intacte, version future ref
  assert.equal(mt.inspectMountsV153({version:3},OWNER).status,'future-version');
 });
 
-test('garage SSR : recrutement ordinaire, tournoi verrouillé et monture sans voie',()=>{
+test('garage SSR : recrutement ordinaire, tournoi et prestige maximal verrouillés',()=>{
  const k=qa.render('app/game/MobilityGarage.tsx',{save:seed(),onCommand:()=>{},onMountCommand:()=>({accepted:false,message:'',state:null}),onClose:()=>{}});
  assert(k.includes('Registre de mobilité'));
  const panel=qa.render('app/game/MobilityMountsV153.tsx',{save:seed(),mountId:'kha_rha',allowed:true,onCommand:()=>{},onMessage:()=>{}});
@@ -191,7 +191,8 @@ test('garage SSR : recrutement ordinaire, tournoi verrouillé et monture sans vo
  assert(war.includes('data-mount-tournament'));assert(war.includes('data-mount-tournament-refusal'));
  assert(war.includes('Tournoi des Bêtes'));assert(!war.includes('Approcher un jeune adulte'));
  const other=qa.render('app/game/MobilityMountsV153.tsx',{save:seed(),mountId:'elder_great_beast',allowed:true,onCommand:()=>{},onMessage:()=>{}});
- assert(other.includes('data-mount-recruitment="unavailable"'));
+ assert(other.includes('data-mount-recruitment="trust-exercises"'));
+ assert(other.includes('data-mount-prestige-refusal'));
  const owned=qa.render('app/game/MobilityMountsV153.tsx',{save:withSession(),mountId:'kha_rha',allowed:true,onCommand:()=>{},onMessage:()=>{}});
  assert(owned.includes('data-mount-bond="0"'));assert(owned.includes('data-mount-session="S1"'));assert(owned.includes('BOND 25 requis'));
 });
@@ -240,4 +241,26 @@ test('adoption de l’élevage : preuve complète, devis exact et débit unique'
  assert.equal(legacy.profile.clanMarks, ready.profile.clanMarks);
  assert.equal(Object.hasOwn(mount(legacy).proof, 'adoptionMarks'), false);
  assert.equal(mt.inspectMountsV153(legacy.mountsV153, OWNER).status, 'valid');
+});
+
+test("les trois réglages de la monture sont durables, locaux et sans effet sur le lien", () => {
+ const s=recruited();
+ const original=s.mountsV153.mounts[0];
+ assert.equal(Object.hasOwn(original,'appearance'),false);
+ const appearance={coat:'#735ac0',marking:'spots',harness:'#43cda2'};
+ const action={type:'customize',mountId:'kha_rha',appearance};
+ act(s,{...action,mountId:'sand_mauler'},false);
+ act(s,{...action,appearance:{...appearance,marking:'unknown'}},false);
+ act(s,{...action,expectedRevision:0},false);
+ act(withSession(s),action,false);
+ const changed=act(s,action).save;
+ const saved=mt.inspectMountsV153(JSON.parse(JSON.stringify(changed.mountsV153)),OWNER);
+ assert.equal(saved.status,'valid');
+ assert.equal(changed.profile.clanMarks,s.profile.clanMarks);
+ assert.deepEqual(saved.state.mounts[0],{...original,appearance:{coat:'#735AC0',marking:'spots',harness:'#43CDA2'}});
+ const parsed=saves.parseSaveImport(JSON.stringify(changed));
+ assert.ok(parsed.save,parsed.failure);
+ assert.deepEqual(parsed.save.mountsV153.mounts[0],saved.state.mounts[0]);
+ const reset=act(parsed.save,{...action,appearance:{coat:null,marking:'none',harness:null}}).save;
+ assert.deepEqual(reset.mountsV153.mounts[0],original);
 });

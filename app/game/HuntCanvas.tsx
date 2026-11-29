@@ -39,6 +39,7 @@ import { drawEnvironmentProp } from "./environmentPropDrawing";
 import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
+import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
 import HuntCanopyHudV112 from "./HuntCanopyHudV112";
 import HuntRitualMeterV112 from "./HuntRitualMeterV112";
 import accessStyles from "./HuntAccessibilityV112.module.css";
@@ -316,6 +317,7 @@ import {
   type HuntCompanion, type HuntInsertionState,
 } from "./systems/huntInsertion";
 import { chromaticsForPieceV146, lightColorV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
+import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { camouflageVisibilityV146, heavyHitPieceV146, missionWearV146, wearFilterV146, type CustomizationV146, type HunterMarkIdV146, type SkinPatternIdV146 } from "./systems/hunterCustomizationV146";
 import { armorWearCanvasV172, armorWearPieceIsWornV172, type ArmorWearV172 } from "./hunterArmorWearV172";
 import { markColorV146, markLayerV146, markStrokesV146 } from "./hunterMarksArtV146";
@@ -328,7 +330,8 @@ import {
   stepHoundFieldV147, type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
   type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
 } from "./systems/huntingHoundsV147";
-import { BRECHE_HOUND_ID_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
+import { BRECHE_HOUND_ID_V147, FIELD_HOUND_SPRITE_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
+import { renderAnimalAppearance } from "./animalAppearanceCanvas";
 import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import { HuntWristcomp } from "./HuntWristcomp";
 import {
@@ -341,7 +344,6 @@ import type {
   GearId,
   HunterAppearance,
   HonorEvent,
-  LaserColorId,
   Loadout,
   MissionDefinition,
   MissionResult,
@@ -702,7 +704,7 @@ type HunterArmorAssetId =
   | "thighLower"
   | "shin";
 
-type HunterPlasmaAssetId = keyof typeof HUNTER_EQUIPMENT_V3.plasma;
+type HunterPlasmaAssetId = Exclude<keyof typeof HUNTER_EQUIPMENT_V3.plasma, "laser">;
 type HunterGauntletAssetId = keyof typeof HUNTER_EQUIPMENT_V3.gauntlet;
 type HunterWristbladeAssetId =
   keyof typeof HUNTER_EQUIPMENT_V3.wristblades;
@@ -818,13 +820,14 @@ interface InputHub {
   gripReleaseV112?: boolean;
   ritualAssistEventV112?: RitualAssistEventV112;
   keyboardHeld: Set<Action>;
-  touchHeld: Set<Action>;
+  touchHeld: HuntHeldControls<Action>;
   gamepadHeld: Set<Action>;
   pressed: Set<Action>;
   previousGamepadButtons: boolean[];
   /** V147: explicit order from a HUD button or a right-stick edge. */
   houndDirectOrderV147?: HoundOrderIdV147 | null;
   houndStickHeldV147?: HoundOrderIdV147 | null;
+  gamepadHoundOrderV147?: HoundOrderIdV147 | null;
   activeGamepadIndex: number | null;
   gamepadNeedsNeutral: boolean;
   gamepadDialogActions: HuntDialogGamepadAction[];
@@ -842,7 +845,7 @@ interface InputHub {
 interface GameState {
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
-  houndV147?: { name: string; bond: number };
+  houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
   /** Prey the hound marked, shown above it for a few seconds. */
   houndMarkV147?: HoundMarkV147 | null;
   houndFacingV147?: -1 | 1;
@@ -1032,13 +1035,6 @@ interface UiSnapshot {
 const VIEW_WIDTH = 1280;
 const VIEW_HEIGHT = 720;
 
-const LASER_COLOR_HEX: Readonly<Record<LaserColorId, string>> = {
-  crimson: "#ff302a",
-  electric: "#2989ff",
-  amber: "#ffb12b",
-  violet: "#b847ff",
-  cyan: "#40efff",
-};
 const FLOOR_Y = 624;
 const GRAVITY = 1_850;
 
@@ -4663,16 +4659,6 @@ function drawHunterLayered(
       "casterMuzzle",
       { pieceTint: { appearance, piece: "caster" } },
     );
-    if (player.aiming && player.maskOn && appearance.biomaskId && !state.energyWeaponsLocked &&
-      equippedWeapon(loadout, player.activeWeaponSlot).id === "plasma-caster") {
-      drawRegisteredLayer(
-        context,
-        assets.hunterPlasma.laser,
-        frame,
-        "casterMuzzle",
-        { alpha: 0.88 },
-      );
-    }
   }
 
   // Le biomask recouvre la tête du caster comme dans l'aperçu DOM
@@ -4699,6 +4685,17 @@ function drawHunterLayered(
   drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle"));
   if (player.maskOn && appearance.biomaskId) {
     drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId));
+    if (assets.hunterMask) {
+      context.save();
+      context.fillStyle = hunterLaserHex(appearance);
+      context.globalAlpha *= player.aiming ? 0.92 : 0.64;
+      for (const port of hunterLaserEmitter(frame, appearance.biomaskId)) {
+        context.beginPath();
+        context.arc(port.x, port.y, 1.2, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.restore();
+    }
   }
 
   if (state.trophyCarried && state.trophyClaim) {
@@ -4738,7 +4735,6 @@ function drawMarksV146(
 function drawAimAssist(
   context: CanvasRenderingContext2D,
   state: GameState,
-  mission: MissionDefinition,
   loadout: Loadout,
   appearance: HunterAppearance,
 ): void {
@@ -4748,29 +4744,26 @@ function drawAimAssist(
   const activeWeaponId = equippedWeapon(loadout, player.activeWeaponSlot).id;
   const plasma = activeWeaponId === "plasma-caster";
   const activeLock = plasma && !state.energyWeaponsLocked ? state.plasmaLock : null;
-  const handWeaponId = selectedHandWeapon(
-    loadout,
-    player.activeWeaponSlot,
-  );
-  const frame = solvePlayerRigFrame(
-    state,
-    player,
-    handWeaponId === "yautja-bow" ? player.aimAngle : undefined,
-  );
-  const origin = handWeaponId
-    ? frame.anchors.handGrip
-    : frame.anchors.muzzle;
-  const color = lightColorV146(appearance, "laser", LASER_COLOR_HEX[appearance.laserColorId ?? "crimson"] ?? mission.palette.accent);
+  const color = hunterLaserHex(appearance);
   context.save();
   if (player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
-    context.strokeStyle = `${color}c8`;
+    const frame = solvePlayerRigFrame(state, player, activeWeaponId === "yautja-bow" ? player.aimAngle : undefined);
+    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId), target);
+    context.strokeStyle = color;
+    context.fillStyle = color;
     context.lineWidth = 1.25;
-    context.globalAlpha = 0.76;
-    for (const offset of [-7, 0, 7]) {
+    context.globalAlpha = 0.65;
+    for (const { origin, point } of rays) {
       context.beginPath();
-      context.moveTo(origin.x, origin.y + offset * 0.32);
-      context.lineTo(target.x + offset, target.y + offset * 0.3);
+      context.moveTo(origin.x, origin.y);
+      context.lineTo(point.x, point.y);
       context.stroke();
+    }
+    context.globalAlpha = 0.95;
+    for (const { point } of rays) {
+      context.beginPath();
+      context.arc(point.x, point.y, 2.1, 0, Math.PI * 2);
+      context.fill();
     }
   }
   context.globalAlpha = 0.95;
@@ -6410,7 +6403,7 @@ function renderGame(
       reducedMotion,
       heavyWearV146,
     );
-    drawAimAssist(context, state, mission, loadout, appearance);
+    drawAimAssist(context, state, loadout, appearance);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
   if (!hunterInsideShip && meleePhaseLabel) {
@@ -11240,6 +11233,7 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   const previousDirections = new Set(input.gamepadHeld);
   input.gamepadPressedV112 = new Set();
   input.gamepadAddedPressedV112 = new Set();
+  input.gamepadHoundOrderV147 = null;
   input.gamepadRiteActionsV112 ??= [];
   const pressFromGamepad = (action: Action) => {
     if(!input.pressed.has(action))input.gamepadAddedPressedV112!.add(action);
@@ -11247,6 +11241,7 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   };
   input.gamepadHeld.clear();
   if (typeof document !== "undefined" && (document.hidden || !document.hasFocus())) {
+    input.houndStickHeldV147 = null;
     input.previousGamepadButtons = [];
     input.gamepadNeedsNeutral = true;
     return "focus-lost";
@@ -11265,6 +11260,7 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   const disconnected = previousIndex !== null && !existing;
   if (!gamepad) {
     input.activeGamepadIndex = null;
+    input.houndStickHeldV147 = null;
     input.previousGamepadButtons = [];
     input.gamepadNeedsNeutral = true;
     return disconnected ? "gamepad-disconnected" : null;
@@ -11282,10 +11278,12 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   const buttons = input.accessibility?.gamepadButtons ?? DEFAULT_HUNT_GAMEPAD_V112;
   const aiming = (gamepad.buttons[buttons.aim]?.value ?? 0) > 0.25;
   const current = gamepad.buttons.map(button => button.pressed);
-  // A held button on reconnect/focus/retry must not become a fresh attack.
+  const houndStick = houndStickOrderV147(gamepad.axes[2], gamepad.axes[3]);
+  // A held control on reconnect, focus or retry cannot become a fresh action.
   if (input.gamepadNeedsNeutral) {
     input.previousGamepadButtons = current;
-    if (!left && !right && !up && !down && !aiming && !current.some(Boolean)) {
+    input.houndStickHeldV147 = null;
+    if (!left && !right && !up && !down && !aiming && !houndStick && !current.some(Boolean)) {
       input.gamepadNeedsNeutral = false;
     }
     return disconnected ? "gamepad-disconnected" : null;
@@ -11301,8 +11299,7 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   setDirection("right", right);
   setDirection("up", up);
   setDirection("down", down);
-  const houndStick = houndStickOrderV147(gamepad.axes[2], gamepad.axes[3]);
-  if (houndStick && houndStick !== input.houndStickHeldV147) input.houndDirectOrderV147 = houndStick;
+  if (houndStick && houndStick !== input.houndStickHeldV147) input.gamepadHoundOrderV147 = houndStick;
   input.houndStickHeldV147 = houndStick;
   if (aiming) input.gamepadHeld.add("aim");
   if (current[buttons.jump]) input.gamepadHeld.add("jump");
@@ -11357,6 +11354,7 @@ function routeCorpseRiteGamepadV112(state:GameState,input:InputHub):InputHub {
   const context=available?riteContextV77(state):null;
   const menu=context?huntRiteMenuSnapshotV77(state.huntRites,context.actor,state.riteMenuCorpseId,true,riteRuntimeOptionsV112(state)):null;
   const masked=()=>{
+    input.gamepadHoundOrderV147 = null;
     for(const action of input.gamepadAddedPressedV112??[])if(action!=="pause")input.pressed.delete(action);
     return {...input,gamepadHeld:new Set<Action>(),holdTogglesV112:input.holdTogglesV112?
       {...input.holdTogglesV112,upLatched:input.gamepadGripToggleV112?false:input.holdTogglesV112.upLatched,
@@ -11431,7 +11429,7 @@ function attachHoundV147(state: GameState, hound: HoundV147): void {
   // Field coordinates are at ground level (feet), like the hunter's and the prey's.
   const at = { x: state.player.x + state.player.width / 2 - 40, y: state.world.floorY };
   state.houndFieldV147 = createHoundFieldV147(hound, at);
-  state.houndV147 = { name: hound.name, bond: hound.bond };
+  state.houndV147 = { name: hound.name, bond: hound.bond, appearance: hound.appearance };
   state.houndMarkV147 = null;
 }
 
@@ -11542,8 +11540,6 @@ function houndUiV147(state: GameState): HoundUiV147 | null {
     wounded: field.wounded, dead: field.dead };
 }
 
-const FIELD_HOUND_SPRITE_V147 = "/game/hounds/v147/field-hound.webp";
-
 function drawHoundV147(
   context: CanvasRenderingContext2D, state: GameState,
   portrait?: HTMLImageElement | null, entry?: HoundCatalogueEntryV147,
@@ -11574,7 +11570,10 @@ function drawHoundV147(
     const sourceHeight = bottom - top;
     const height = 54;
     const width = height * sourceWidth / sourceHeight;
-    context.drawImage(portrait, left, top, sourceWidth, sourceHeight, -width / 2, -height, width, height);
+    const appearance = state.houndV147?.appearance;
+    const painted = appearance && renderAnimalAppearance(portrait, appearance, entry);
+    if (painted) context.drawImage(painted, -width / 2, -height, width, height);
+    else context.drawImage(portrait, left, top, sourceWidth, sourceHeight, -width / 2, -height, width, height);
   } else {
     context.fillStyle = "#2a1d17";
     context.strokeStyle = "#0d0907";
@@ -11620,6 +11619,7 @@ function stepGame(
 ): void {
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
+  if (wasPaused || interruption || input.pressed.has("pause")) input.gamepadHoundOrderV147 = null;
   if(input.accessibility) {
     const physical={up:input.keyboardHeld.has("up")||input.touchHeld.has("up")||(!state.riteMenuCorpseId&&input.gamepadHeld.has("up")),
       aim:input.keyboardHeld.has("aim")||input.touchHeld.has("aim")||(!state.riteMenuCorpseId&&input.gamepadHeld.has("aim"))};
@@ -11663,6 +11663,9 @@ function stepGame(
   if (wasPaused) {
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
     input.pressed.clear();
+    input.gamepadHeld.clear();
+    input.gamepadNeedsNeutral = true;
+    input.gamepadDialogActions.length = 0;
   }
 
   const playerInput=routeCorpseRiteGamepadV112(state,input);
@@ -11695,8 +11698,10 @@ function stepGame(
   for (const enemy of state.enemies) {
     updateRegularEnemy(state, enemy, mission, delta);
   }
-  const directHoundOrder = state.riteMenuCorpseId ? null : input.houndDirectOrderV147 ?? null;
+  const directHoundOrder = state.riteMenuCorpseId
+    ? null : input.houndDirectOrderV147 ?? input.gamepadHoundOrderV147 ?? null;
   input.houndDirectOrderV147 = null;
+  input.gamepadHoundOrderV147 = null;
   updateHoundV147(state, mission, playerInput, delta, directHoundOrder);
   updateBoss(state, mission, difficulty, delta);
   if (mission.id === "ruins-ancient-guardian") updateGuardianArena(state, delta);
@@ -11828,7 +11833,7 @@ export default function HuntCanvas({
   const openingSeenRunRef = useRef<string | null>(null);
   const inputRef = useRef<InputHub>({
     keyboardHeld: new Set(),
-    touchHeld: new Set(),
+    touchHeld: new HuntHeldControls<Action>(),
     gamepadHeld: new Set(),
     pressed: new Set(),
     previousGamepadButtons: [],
@@ -12036,6 +12041,8 @@ export default function HuntCanvas({
       input.previousGamepadButtons = [];
       input.gamepadNeedsNeutral = true;
       input.gamepadDialogActions = [];
+      input.houndDirectOrderV147 = null;
+      input.gamepadHoundOrderV147 = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastTime = performance.now();
       accumulator = 0;
@@ -12090,7 +12097,6 @@ export default function HuntCanvas({
         cannon: null,
         barrel: null,
         muzzle: null,
-        laser: null,
       },
       hunterGauntlet: {
         base: null,
@@ -12341,9 +12347,10 @@ export default function HuntCanvas({
       });
     }
 
-    for (const [moduleId, path] of Object.entries(
-      HUNTER_EQUIPMENT_V3.plasma,
-    ) as Array<[HunterPlasmaAssetId, string]>) {
+    for (const [moduleId, path] of Object.entries(HUNTER_EQUIPMENT_V3.plasma) as Array<
+      [keyof typeof HUNTER_EQUIPMENT_V3.plasma, string]
+    >) {
+      if (moduleId === "laser") continue;
       queueImage(path, (image) => {
         assets.hunterPlasma[moduleId] = image;
       });
@@ -12654,6 +12661,11 @@ export default function HuntCanvas({
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
       game.paused = !game.paused;
+      if (!game.paused) {
+        input.gamepadHeld.clear();
+        input.gamepadNeedsNeutral = true;
+        input.gamepadDialogActions.length = 0;
+      }
       game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastObservedPaused = game.paused;
@@ -12883,6 +12895,7 @@ export default function HuntCanvas({
         }
         navigateHuntDialogWithGamepad(huntDialogRef.current, input.gamepadDialogActions.splice(0));
         input.pressed.clear();
+        input.gamepadHoundOrderV147 = null;
         renderGame(context, game, mission, loadout, appearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear);
         if (time - lastUiPush >= 100) {
           lastUiPush = time;
@@ -13021,10 +13034,13 @@ export default function HuntCanvas({
     inputRef.current.pressed.add(action);
   }, []);
 
-  const setTouchHeld = useCallback((action: Action, held: boolean) => {
-    if (missionOpeningActiveRef.current && held) return;
-    if (held) inputRef.current.touchHeld.add(action);
-    else inputRef.current.touchHeld.delete(action);
+  const beginTouchHold = useCallback((action: Action, source: HuntHoldSource) => {
+    if (missionOpeningActiveRef.current || !inputRef.current.touchHeld.hold(action, source)) return;
+    if (action === "left" || action === "right" || action === "jump" || action === "up") pressAction(action);
+  }, [pressAction]);
+
+  const endTouchHold = useCallback((action: Action, source: HuntHoldSource) => {
+    inputRef.current.touchHeld.release(action, source);
   }, []);
 
   const makeHoldHandlers = useCallback(
@@ -13032,34 +13048,30 @@ export default function HuntCanvas({
       onPointerDown: (event: ReactPointerEvent<HTMLButtonElement>) => {
         event.preventDefault();
         event.currentTarget.setPointerCapture(event.pointerId);
-        if (action === "left" || action === "right" || action === "jump" || action === "up") {
-          pressAction(action);
-        }
-        setTouchHeld(action, true);
+        beginTouchHold(action, event.pointerId);
       },
       onPointerUp: (event: ReactPointerEvent<HTMLButtonElement>) => {
         event.preventDefault();
-        setTouchHeld(action, false);
+        endTouchHold(action, event.pointerId);
       },
-      onPointerCancel: () => setTouchHeld(action, false),
-      onLostPointerCapture: () => setTouchHeld(action, false),
+      onPointerCancel: (event: ReactPointerEvent<HTMLButtonElement>) => endTouchHold(action, event.pointerId),
+      onLostPointerCapture: (event: ReactPointerEvent<HTMLButtonElement>) => endTouchHold(action, event.pointerId),
       onKeyDown: (event: ReactKeyboardEvent<HTMLButtonElement>) => {
         if (event.key !== " " && event.key !== "Enter") return;
         event.preventDefault();
-        if (event.repeat) return;
-        if (action === "left" || action === "right" || action === "jump" || action === "up") {
-          pressAction(action);
-        }
-        setTouchHeld(action, true);
+        if (!event.repeat) beginTouchHold(action, event.key);
       },
       onKeyUp: (event: ReactKeyboardEvent<HTMLButtonElement>) => {
         if (event.key !== " " && event.key !== "Enter") return;
         event.preventDefault();
-        setTouchHeld(action, false);
+        endTouchHold(action, event.key);
       },
-      onBlur: () => setTouchHeld(action, false),
+      onBlur: () => {
+        endTouchHold(action, " ");
+        endTouchHold(action, "Enter");
+      },
     }),
-    [pressAction, setTouchHeld],
+    [beginTouchHold, endTouchHold],
   );
 
   const updatePointerScreen = useCallback(
@@ -13376,15 +13388,15 @@ export default function HuntCanvas({
             if (event.button === 2) {
               event.preventDefault();
               event.currentTarget.setPointerCapture(event.pointerId);
-              setTouchHeld("aim", true);
+              beginTouchHold("aim", event.pointerId);
             }
           }}
           onPointerUp={(event) => {
             updatePointerScreen(event);
-            if (event.button === 2) setTouchHeld("aim", false);
+            endTouchHold("aim", event.pointerId);
           }}
-          onPointerCancel={() => setTouchHeld("aim", false)}
-          onLostPointerCapture={() => setTouchHeld("aim", false)}
+          onPointerCancel={event => endTouchHold("aim", event.pointerId)}
+          onLostPointerCapture={event => endTouchHold("aim", event.pointerId)}
           onAuxClick={(event) => {
             if (event.button === 2) event.preventDefault();
           }}

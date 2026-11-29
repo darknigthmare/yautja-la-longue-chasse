@@ -50,6 +50,21 @@ import {
   type WarpCommonCommandR2, type WarpCommonRecordR2,
 } from "./warpCommonRouteR2";
 
+import {
+  normalizeWarpHarborRecord, warpHarborEvent, warpHarborNextStage, warpHarborPosition,
+  W03_HARBOR_BRANCH, W03_HARBOR_STAGES, type WarpHarborAction, type WarpHarborRecord,
+} from "./warpHarborW03";
+import {
+  normalizeWarpPlainsRecord, warpPlainsEvent, warpPlainsNextStage, W04_PLAINS_BRANCH, W04_PLAINS_STAGES,
+  W04_PLAINS_STOPS, type WarpPlainsAction, type WarpPlainsRecord,
+} from "./warpPlainsW04";
+import { warpAirfieldAccepts, W05_AIRFIELD_STOPS, type WarpAirfieldAction } from "./warpAirfieldW05";
+import { warpGreybackAccepts, warpGreybackMessage, type WarpGreybackAction } from "./warpGreybackWGB";
+import {
+  isWarpFieldLedgerV165, readWarpFieldRecord, warpFieldEvent, W05_AIRFIELD_JOURNAL, WARP_FIELD_JOURNALS, WGB_GREYBACK_JOURNAL,
+  type WarpFieldRecord, type WarpFieldRule,
+} from "./warpFieldJournalV165";
+
 export const WARP_EPOCHS_V165_VERSION = 1 as const;
 
 // ---------------------------------------------------------------------------
@@ -86,14 +101,14 @@ export const WARP_BRANCHES_V165: readonly WarpBranchV165[] = [
     canonHeroes: [{ id: "ursa", name: "Ursa", year: 841, killable: false }], status: "jouable" },
   { id: "W-02", label: "Japon féodal, 1629", canonFrame: "Japon féodal, 1629 (duel des frères en 1609) (Killer of Killers)", proposedScene: "château de nuit, duel au sabre", year: 1629,
     canonHeroes: [{ id: "kenji", name: "Kenji", year: 1629, killable: false }], status: "jouable" },
-  { id: "W-03", label: "1715", canonFrame: "1715 (pistolet de Predator 2)", proposedScene: "navire et port, trophée d'un capitaine", year: 1715,
-    canonHeroes: [], status: "non-implemente" },
-  { id: "W-04", label: "Grandes Plaines, 1719", canonFrame: "Grandes Plaines, 1719 (Prey)", proposedScene: "plaine et forêt, chasse sans technologie lourde", year: 1719,
-    canonHeroes: [{ id: "naru", name: "Naru", year: 1719, killable: false }], status: "non-implemente" },
-  { id: "W-05", label: "1942", canonFrame: "1942 (Killer of Killers)", proposedScene: "ciel et terrain de bataille aérienne", year: 1942,
-    canonHeroes: [{ id: "torres", name: "Torres", year: 1942, killable: false }], status: "non-implemente" },
-  { id: "W-GB", label: "XVIIIe siècle, piste de Greyback", canonFrame: "Greyback sur Terre au XVIIIe siècle contre des pirates (bio NECA, résumée par la bible)", proposedScene: "branche sur la piste de Greyback et des pirates", year: null,
-    canonHeroes: [], status: "non-implemente" },
+  { id: W03_HARBOR_BRANCH, label: "Le port des Caraïbes, 1715", canonFrame: "1715 (pistolet de Predator 2)", proposedScene: "première reconnaissance du quai et des registres du port", year: 1715,
+    canonHeroes: [], status: "jouable" },
+  { id: W04_PLAINS_BRANCH, label: "Grandes Plaines, 1719", canonFrame: "Grandes Plaines, 1719 (Prey)", proposedScene: "première reconnaissance de la coulée et de la lisière, sans équipement lourd", year: 1719,
+    canonHeroes: [{ id: "naru", name: "Naru", year: 1719, killable: false }], status: "jouable" },
+  { id: "W-05", label: "Le hangar et la piste, 1942", canonFrame: "1942 (Killer of Killers)", proposedScene: "reconnaissance du hangar, de la piste et des couloirs de vol", year: 1942,
+    canonHeroes: [{ id: "torres", name: "Torres", year: 1942, killable: false }], status: "jouable" },
+  { id: "W-GB", label: "XVIIIe siècle, piste de Greyback", canonFrame: "Greyback sur Terre au XVIIIe siècle contre des pirates (bio NECA, résumée par la bible)", proposedScene: "reconnaissance de la crique des Deux Feux et du signe de Greyback", year: null,
+    canonHeroes: [], status: "jouable" },
   // Exception du 20 novembre 2026 : seule destination future du Warp. Le
   // classeur V6 n'a pas d'époque 2204 ; le cadre vient de la section
   // « Crossover : USS Tantalus » de la bible (mission annexe proposée).
@@ -205,6 +220,9 @@ export interface WarpBranchVisitV165 {
   fjordW01?: WarpFjordRecord;
   fortressW01?: WarpFortressRecord;
   cliffW01?: WarpCliffRecord;
+  harborW03?: WarpHarborRecord;
+  plainsW04?: WarpPlainsRecord;
+  fieldSurvey?: WarpFieldRecord;
 }
 export interface WarpEchoV165 { id: string; fromBranchId: WarpBranchIdV165; toBranchId: WarpBranchIdV165; text: string; effect: string }
 export type WarpSurveyR2 = { tripId: string; stage: "marker" | "complete"; nicheVisited: boolean };
@@ -320,13 +338,33 @@ function normalizeVisit(value: unknown, id: WarpBranchIdV165): WarpBranchVisitV1
     if (!cliffW01 || cliffW01.route !== fjordW01.route ||
         Number(cliffW01.tripId.slice(10)) <= Number(fortressW01.tripId.slice(10))) return null;
   }
+  let harborW03: WarpHarborRecord | null = null;
+  if (Object.hasOwn(value, "harborW03")) {
+    if (id !== W03_HARBOR_BRANCH || value.visits < 1) return null;
+    harborW03 = normalizeWarpHarborRecord(value.harborW03);
+    if (!harborW03) return null;
+  }
+  let plainsW04: WarpPlainsRecord | null = null;
+  if (Object.hasOwn(value, "plainsW04")) {
+    if (id !== W04_PLAINS_BRANCH || value.visits < 1) return null;
+    plainsW04 = normalizeWarpPlainsRecord(value.plainsW04);
+    if (!plainsW04) return null;
+  }
+  let fieldSurvey: WarpFieldRecord | undefined;
+  if (Object.hasOwn(value, "fieldSurvey")) {
+    const rule = WARP_FIELD_JOURNALS.find(candidate => candidate.branch === id);
+    if (!rule || value.visits < 1) return null;
+    fieldSurvey = readWarpFieldRecord(rule, value.fieldSurvey);
+    if (!fieldSurvey) return null;
+  }
   const cliffComplete = Boolean(cliffW01 && cliffView(cliffW01).phase === "complete");
   if (takenObjectIds.includes(W01_CLASP_ID) !== cliffComplete || (trophy?.id === W01_CLASP_TROPHY) !== cliffComplete ||
       (cliffComplete && (!value.huntSuccess || !value.epochCompleted || trophy?.branchId !== W01_FJORD_BRANCH || trophy.year !== 841))) return null;
   return { visits: value.visits, steps, alertedPassages, deadIds, takenObjectIds, localKills: value.localKills,
     huntRuns: value.huntRuns, huntSuccess: value.huntSuccess, trophy, epochCompleted: value.epochCompleted,
     ...(echo8 ? { echo8 } : {}), ...(r2M048 ? { r2M048 } : {}), ...(fjordW01 ? { fjordW01 } : {}),
-    ...(fortressW01 ? { fortressW01 } : {}), ...(cliffW01 ? { cliffW01 } : {}) };
+    ...(fortressW01 ? { fortressW01 } : {}), ...(cliffW01 ? { cliffW01 } : {}), ...(harborW03 ? { harborW03 } : {}),
+    ...(plainsW04 ? { plainsW04 } : {}), ...(fieldSurvey ? { fieldSurvey } : {}) };
 }
 
 /** Renvoie l'état normalisé, ou null si la forme est invalide ou d'une autre campagne. */
@@ -425,6 +463,55 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
           value.activeWarpTripId === cliff.tripId || cliffVisit?.trophy?.ownerCreatedAt !== ownerCreatedAt) return null;
     } else if (returned !== -1 || value.activeWarpTripId !== cliff.tripId || value.activeTripBranchId !== W01_FJORD_BRANCH) return null;
   }
+  const harbor = branchVisitState[W03_HARBOR_BRANCH]?.harborW03;
+  const harborReports = consumedEventIds.filter(id => /^trip:warp-trip-[1-9]\d*:w03-harbor:(watched|clear):returned$/.test(id));
+  if (harborReports.length !== (harbor?.stage === "returned" ? 1 : 0)) return null;
+  if (harbor) {
+    const prefix = `trip:${harbor.tripId}`;
+    let index = consumedEventIds.indexOf(prefix + ":depart");
+    if (!value.warpModuleInstalled || Number(harbor.tripId.slice(10)) > value.tripCount || index < 0) return null;
+    const played = consumedEventIds.filter(id => id.startsWith(prefix + ":w03-harbor:"));
+    const expected = W03_HARBOR_STAGES.slice(0, W03_HARBOR_STAGES.indexOf(harbor.stage) + 1);
+    if (played.length !== expected.length) return null;
+    const returnIndex = consumedEventIds.indexOf(prefix + ":return");
+    for (const [stepIndex, step] of expected.entries()) {
+      const event = warpHarborEvent(harbor.tripId, step, harbor.alerted);
+      const next = consumedEventIds.indexOf(event);
+      if (played[stepIndex] !== event || next <= index) return null;
+      if (step === "returned" && (returnIndex <= index || returnIndex >= next)) return null;
+      index = next;
+    }
+    if (harbor.stage === "returned") {
+      if (value.activeWarpTripId === harbor.tripId) return null;
+    } else if (returnIndex !== -1 || value.activeWarpTripId !== harbor.tripId ||
+      value.activeTripBranchId !== W03_HARBOR_BRANCH) return null;
+  }
+  const plains = branchVisitState[W04_PLAINS_BRANCH]?.plainsW04;
+  const plainsReports = consumedEventIds.filter(id => /^trip:warp-trip-[1-9]\d*:w04-plains:returned$/.test(id));
+  if (plainsReports.length !== (plains?.stage === "returned" ? 1 : 0)) return null;
+  if (plains) {
+    const prefix = "trip:" + plains.tripId;
+    const departure = consumedEventIds.indexOf(prefix + ":depart");
+    const returned = consumedEventIds.indexOf(prefix + ":return");
+    const played = consumedEventIds.filter(id => id.startsWith(prefix + ":w04-plains:"));
+    const expected = W04_PLAINS_STAGES.slice(0, W04_PLAINS_STAGES.indexOf(plains.stage) + 1);
+    if (!value.warpModuleInstalled || Number(plains.tripId.slice(10)) > value.tripCount || departure < 0 ||
+        played.length !== expected.length) return null;
+    let previous = departure;
+    for (const [index, step] of expected.entries()) {
+      const event = warpPlainsEvent(plains.tripId, step);
+      const next = consumedEventIds.indexOf(event);
+      if (played[index] !== event || next <= previous ||
+          (step === "returned" && (returned <= previous || returned >= next))) return null;
+      previous = next;
+    }
+    if (plains.stage === "returned" ? value.activeWarpTripId === plains.tripId :
+      returned !== -1 || value.activeWarpTripId !== plains.tripId || value.activeTripBranchId !== W04_PLAINS_BRANCH) return null;
+  }
+  if (!isWarpFieldLedgerV165(consumedEventIds, {
+    activeTripId: value.activeWarpTripId, activeBranch: value.activeTripBranchId,
+    moduleInstalled: value.warpModuleInstalled, tripCount: value.tripCount, visits: branchVisitState,
+  })) return null;
   const commonRouteR2 = value.commonRouteR2 === undefined ? undefined : normalizeWarpCommonR2(value.commonRouteR2, ownerCreatedAt);
   if (commonRouteR2 === null) return null;
   if (commonRouteR2) {
@@ -525,7 +612,7 @@ export function evaluateWarpDepartureV165(state: WarpEpochsStateV165 | null, ctx
   if (state?.activeWarpTripId) missing.push({ id: "trip-active", label: "Un voyage est déjà engagé", where: "Revenir par le retour réservé" });
   const branch = WARP_BRANCHES_V165.find(entry => entry.id === state?.warpBranchId);
   if (!branch) missing.push({ id: "branch", label: "Choisir une branche (STATE5-27)", where: "Carte des branches" });
-  else if (branch.status !== "jouable") missing.push({ id: "branch-not-implemented", label: `${branch.id} n'est pas encore implémentée`, where: "Choisir W-01, W-02 ou 2204" });
+  else if (branch.status !== "jouable") missing.push({ id: "branch-not-implemented", label: `${branch.id} n'est pas encore implémentée`, where: "Choisir une époque jouable" });
   return { allowed: missing.length === 0, missing };
 }
 
@@ -636,6 +723,33 @@ export function returnFromWarpV165(state: WarpEpochsStateV165): WarpUpdateV165 {
   if (!canReturnFromWarpV165(state)) return refuse(state, "Aucun voyage engagé.");
   const next: WarpEpochsStateV165 = { ...state, activeWarpTripId: null, activeTripBranchId: null, warpReturnReservation: "utilisee" };
   if (next.firstSurveyR2?.stage === "marker") delete next.firstSurveyR2;
+  const harbor = branchVisitV165(next, W03_HARBOR_BRANCH).harborW03;
+  if (state.activeTripBranchId === W03_HARBOR_BRANCH && harbor && harbor.stage !== "returned") {
+    next.branchVisitState = withVisit(next, W03_HARBOR_BRANCH, previous => {
+      const retreat = { ...previous };
+      delete retreat.harborW03;
+      return retreat;
+    });
+  }
+  const plains = branchVisitV165(next, W04_PLAINS_BRANCH).plainsW04;
+  if (state.activeTripBranchId === W04_PLAINS_BRANCH && plains && plains.stage !== "returned") {
+    next.branchVisitState = withVisit(next, W04_PLAINS_BRANCH, previous => {
+      const retreat = { ...previous };
+      delete retreat.plainsW04;
+      return retreat;
+    });
+  }
+  const fieldRule = WARP_FIELD_JOURNALS.find(rule => rule.branch === state.activeTripBranchId);
+  if (fieldRule) {
+    const { fieldSurvey } = branchVisitV165(next, fieldRule.branch);
+    if (fieldSurvey && fieldSurvey.stage !== "returned") {
+      next.branchVisitState = withVisit(next, fieldRule.branch, previous => {
+        const retreat = { ...previous };
+        delete retreat.fieldSurvey;
+        return retreat;
+      });
+    }
+  }
   if (state.activeTripBranchId === W01_FJORD_BRANCH) {
     const visit = branchVisitV165(next, W01_FJORD_BRANCH);
     if ((visit.fjordW01 && !visit.fjordW01.returned) || (visit.fortressW01 && visit.fortressW01.stage !== "returned") ||
@@ -784,6 +898,131 @@ export function isWarpFjordSuccessorW01(previous: WarpEpochsStateV165 | null | u
   return !after || (after.returned && after.tripId === before.tripId && after.route === before.route);
 }
 
+export function warpHarborAlertedW03(state: WarpEpochsStateV165): boolean {
+  return branchVisitV165(state, W03_HARBOR_BRANCH).harborW03?.alerted ??
+    state.echoes.some(echo => echo.fromBranchId === "W-02" && echo.toBranchId === W03_HARBOR_BRANCH);
+}
+
+export function advanceWarpHarborW03(state: WarpEpochsStateV165, action: WarpHarborAction): WarpUpdateV165 {
+  const tripId = state.activeWarpTripId;
+  const { harborW03: harbor } = branchVisitV165(state, W03_HARBOR_BRANCH);
+  const alerted = warpHarborAlertedW03(state);
+  if (!tripId || state.activeTripBranchId !== W03_HARBOR_BRANCH || !canReturnFromWarpV165(state) ||
+      (harbor && harbor.tripId !== tripId) || warpHarborNextStage(harbor?.stage) !== action.kind) {
+    return refuse(state, "Accomplis le geste suivant pendant la reconnaissance du port.");
+  }
+  if (action.at !== warpHarborPosition(action.kind, alerted)) {
+    return refuse(state, "Rejoins le repère indiqué avant d’agir.");
+  }
+  const next = action.kind === "returned" ? returnFromWarpV165(state).state : state;
+  const messages = {
+    observed: alerted ? "Le quai principal est surveillé. Suis le ponton bas." : "Le quai est calme. Approche du registre au bout du ponton.",
+    copied: "Le signal d’amarrage est consigné. Retourne à la fenêtre avec le relevé.",
+    returned: "Le relevé du port est archivé à bord.",
+  };
+  return commit(next, warpHarborEvent(tripId, action.kind, alerted), {
+    ...next,
+    branchVisitState: withVisit(next, W03_HARBOR_BRANCH, value => ({
+      ...value, harborW03: { tripId, alerted, stage: action.kind },
+    })),
+  }, messages[action.kind]);
+}
+
+export function isWarpHarborSuccessorW03(previous: WarpEpochsStateV165 | null | undefined, next: WarpEpochsStateV165 | null | undefined) {
+  const before = previous?.branchVisitState[W03_HARBOR_BRANCH]?.harborW03;
+  const after = next?.branchVisitState[W03_HARBOR_BRANCH]?.harborW03;
+  if (JSON.stringify(before ?? null) === JSON.stringify(after ?? null)) return true;
+  if (!previous || !next || previous.activeTripBranchId !== W03_HARBOR_BRANCH || before?.stage === "returned") return false;
+  const expected = after
+    ? advanceWarpHarborW03(previous, { kind: after.stage, at: warpHarborPosition(after.stage, warpHarborAlertedW03(previous)) })
+    : returnFromWarpV165(previous);
+  const normalized = normalizeWarpEpochsV165(next, previous.ownerCreatedAt);
+  return expected.changed && !!normalized && JSON.stringify(normalizeWarpEpochsV165(expected.state, previous.ownerCreatedAt)) ===
+    JSON.stringify(normalized);
+}
+
+/** W-04 observations stay in the active trip until the hunter walks back to its anchor. */
+export function advanceWarpPlainsW04(state: WarpEpochsStateV165, action: WarpPlainsAction): WarpUpdateV165 {
+  const tripId = state.activeWarpTripId;
+  const { plainsW04: plains } = branchVisitV165(state, W04_PLAINS_BRANCH);
+  const stage = warpPlainsNextStage(plains?.stage);
+  if (!tripId || state.activeTripBranchId !== W04_PLAINS_BRANCH || !canReturnFromWarpV165(state) ||
+      (plains && plains.tripId !== tripId) || !stage || action.kind !== stage) {
+    return refuse(state, "Accomplis le geste suivant pendant la reconnaissance des Plaines.");
+  }
+  const stop = W04_PLAINS_STOPS[stage];
+  if (action.at !== stop.position || (stop.cover && action.crouched !== true)) {
+    return refuse(state, "Rejoins le repère et respecte la posture indiquée.");
+  }
+  const next = stage === "returned" ? returnFromWarpV165(state).state : state;
+  return commit(next, warpPlainsEvent(tripId, stage), {
+    ...next,
+    branchVisitState: withVisit(next, W04_PLAINS_BRANCH, visit => ({ ...visit, plainsW04: { tripId, stage } })),
+  }, stop.message);
+}
+
+export function isWarpPlainsSuccessorW04(previous: WarpEpochsStateV165 | null | undefined, next: WarpEpochsStateV165 | null | undefined) {
+  const before = previous?.branchVisitState[W04_PLAINS_BRANCH]?.plainsW04;
+  const after = next?.branchVisitState[W04_PLAINS_BRANCH]?.plainsW04;
+  if (JSON.stringify(before ?? null) === JSON.stringify(after ?? null)) return true;
+  if (!previous || !next || previous.activeTripBranchId !== W04_PLAINS_BRANCH || before?.stage === "returned") return false;
+  const expected = after
+    ? advanceWarpPlainsW04(previous, { kind: after.stage, at: W04_PLAINS_STOPS[after.stage].position, crouched: true })
+    : returnFromWarpV165(previous);
+  const normalized = normalizeWarpEpochsV165(next, previous.ownerCreatedAt);
+  return expected.changed && !!normalized && JSON.stringify(normalizeWarpEpochsV165(expected.state, previous.ownerCreatedAt)) ===
+    JSON.stringify(normalized);
+}
+
+function advanceWarpFieldStageV165(state: WarpEpochsStateV165, rule: WarpFieldRule, stage: string, message: string): WarpUpdateV165 {
+  const tripId = state.activeWarpTripId;
+  const { fieldSurvey } = branchVisitV165(state, rule.branch);
+  const nextStage = rule.stages[fieldSurvey ? rule.stages.indexOf(fieldSurvey.stage) + 1 : 0];
+  if (!tripId || state.activeTripBranchId !== rule.branch || !canReturnFromWarpV165(state) ||
+      (fieldSurvey && fieldSurvey.tripId !== tripId) || !nextStage || nextStage !== stage) {
+    return refuse(state, "Accomplis le geste suivant dans la reconnaissance engagée.");
+  }
+  const returned = stage === "returned" ? returnFromWarpV165(state) : null;
+  if (returned && !returned.changed) return returned;
+  const next = returned?.state ?? state;
+  return commit(next, warpFieldEvent(tripId, rule, stage), {
+    ...next,
+    branchVisitState: withVisit(next, rule.branch, visit => ({ ...visit, fieldSurvey: { tripId, stage } })),
+  }, message);
+}
+
+export function advanceWarpAirfieldW05(state: WarpEpochsStateV165, action: WarpAirfieldAction): WarpUpdateV165 {
+  if (!W05_AIRFIELD_JOURNAL.stages.includes(action.kind) || !warpAirfieldAccepts(action.kind, action)) {
+    return refuse(state, "Rejoins le repère et règle le cadran ou l’altitude indiqués.");
+  }
+  return advanceWarpFieldStageV165(state, W05_AIRFIELD_JOURNAL, action.kind, W05_AIRFIELD_STOPS[action.kind].message);
+}
+
+export function advanceWarpGreybackWGB(state: WarpEpochsStateV165, action: WarpGreybackAction): WarpUpdateV165 {
+  if (!warpGreybackAccepts(action.kind, action)) {
+    return refuse(state, "Rejoins le repère et respecte le couvert ou les éclats demandés.");
+  }
+  return advanceWarpFieldStageV165(state, WGB_GREYBACK_JOURNAL, action.kind, warpGreybackMessage(action.kind));
+}
+
+export function isWarpFieldSurveySuccessorV165(previous: WarpEpochsStateV165 | null | undefined, next: WarpEpochsStateV165 | null | undefined) {
+  const changed = WARP_FIELD_JOURNALS.filter(({ branch }) =>
+    JSON.stringify(previous?.branchVisitState[branch]?.fieldSurvey ?? null) !==
+    JSON.stringify(next?.branchVisitState[branch]?.fieldSurvey ?? null));
+  if (!changed.length) return true;
+  if (changed.length !== 1 || !previous || !next) return false;
+  const rule = changed[0];
+  const before = previous.branchVisitState[rule.branch]?.fieldSurvey;
+  const after = next.branchVisitState[rule.branch]?.fieldSurvey;
+  if (before?.stage === "returned" || previous.activeTripBranchId !== rule.branch) return false;
+  const expected = after
+    ? advanceWarpFieldStageV165(previous, rule, after.stage, "")
+    : returnFromWarpV165(previous);
+  const normalized = normalizeWarpEpochsV165(next, previous.ownerCreatedAt);
+  return expected.changed && !!normalized &&
+    JSON.stringify(normalizeWarpEpochsV165(expected.state, previous.ownerCreatedAt)) === JSON.stringify(normalized);
+}
+
 /** Short W-02 reconnaissance. The always-available emergency return grants no survey report. */
 export function advanceWarpSurveyR2(state: WarpEpochsStateV165, action: WarpSurveyActionR2): WarpUpdateV165 {
   const tripId = state.activeWarpTripId;
@@ -923,7 +1162,7 @@ export function applyW02HuntResultV165(state: WarpEpochsStateV165, result: Pick<
     ...state,
     echoes: addEcho ? [...state.echoes, { id: echoId, fromBranchId: "W-02", toBranchId: "W-03",
       text: "Un armurier japonais copie une lame de poignet abandonnée (exemple proposé par la bible).",
-      effect: "La chasse de l'époque suivante (W-03) sera plus difficile : proies prévenues, pièges adaptés. W-03 n'est pas encore implémentée." }] : state.echoes,
+      effect: "Le quai principal de W-03 est surveillé. La reconnaissance passe par le ponton bas." }] : state.echoes,
     branchVisitState: withVisit(state, "W-02", v => ({
       ...v,
       huntRuns: run,

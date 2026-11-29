@@ -2,7 +2,7 @@
 
 import { youthCampaignObjective, youthEquipmentSummary } from "./systems/youthCampaign";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
 import type { SaveGame } from "./types";
 import concepts from "./preserveHumanConceptsV36.json";
@@ -34,6 +34,7 @@ import { canConveneElderAssembly, elderAssemblyProofs, type AssemblyCommand, typ
 import EliteMastery from "./EliteMastery";
 import QuatzaRijScene from './QuatzaRijScene';
 import { canEnterQuatza, type QuatzaCommand } from './systems/quatzaRij';
+import { soloV70HuntAdmissionM017 } from './systems/campaignSoloV70';
 import { canEnterEliteMastery, type MasteryCommand, type MasteryResponse } from "./systems/eliteMasteryV170";
 
 const regions = [
@@ -67,11 +68,12 @@ function HomeworldRegionArt({ name }: { name: string }) {
 
 /** The dossier presents receipts and delegates each playable rite to its campaign owner. */
 export default function ClanChroniclePanel({
-  save, onClose, onGameReserveV66, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand,
+  save, onClose, onGameReserveV66, reserveSurveyPanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand,
 }: {
   save: SaveGame;
   onClose: () => void;
   onGameReserveV66?: (fresh: boolean, version?: GameReserveChoiceV109) => boolean;
+  reserveSurveyPanel?: ReactNode;
   onOpenCradle?: () => void;
   onPassageCommand?: (command: PassageCommand) => PassageResponse;
   onMentoringCommand?: (command: MentoringCommand) => MentoringResponse;
@@ -88,6 +90,7 @@ export default function ClanChroniclePanel({
   const proofs = elderAssemblyProofs(save);
   const triadAvailable = !!onQuatzaCommand && (!!save.quatzaRij?.expeditions.triad || canEnterQuatza(save, 'triad'));
   const soloAvailable = !!onQuatzaCommand && (!!save.quatzaRij?.expeditions.solo || canEnterQuatza(save, 'solo'));
+  const templeAdmission = soloV70HuntAdmissionM017(save);
   const closeCampaignRite = () => setCampaignRite(null);
   const toggleCampaignRite = (rite: "mentoring" | "passage" | "assembly" | "mastery" | "quatza-triad" | "quatza-solo" | "blooded-temple" | "elite-recognition" | "elite-clan-rites") =>
     setCampaignRite(current => current === rite ? null : rite);
@@ -138,6 +141,18 @@ export default function ClanChroniclePanel({
         </details>
         <ol className={styles.rites}>
           <li><h4>Young Blood · L-02 et L-03</h4><p>Chasser le Quatza-Rij à trois et présenter la peau et le crâne.</p>
+            {templeAdmission.kind === 'ready' && <p data-temple-hunt-admission="ready">
+              Rapport du Temple conservé · {templeAdmission.sectors} secteurs parcourus ·
+              {templeAdmission.threshold === 'depths' ? ' triade au seuil des profondeurs.' : ' triade à la vanne.'}
+            </p>}
+            {templeAdmission.kind === 'waiting' && <p data-temple-hunt-admission={templeAdmission.evidence}>
+              {templeAdmission.evidence === 'temple' ? 'Rejoins le Temple des Trois Ombres avec ta triade.'
+                : templeAdmission.evidence === 'threshold' ? 'Réunis la triade au seuil de chasse des profondeurs.'
+                  : 'Remets le rapport du Temple au vétéran.'}
+            </p>}
+            {templeAdmission.kind === 'invalid' && <p data-temple-hunt-admission="invalid">
+              Le rapport du Temple ne correspond pas à la campagne active.
+            </p>}
             {triadAvailable ? <button type="button" data-quatza-open="triad" onClick={() => toggleCampaignRite("quatza-triad")}
               aria-controls="quatza-expedition-triad" aria-expanded={activeRite === "quatza-triad"}>
               {activeRite === "quatza-triad" ? "Replier la chasse en triade" : "Ouvrir la chasse en triade"}</button> :
@@ -251,6 +266,7 @@ export default function ClanChroniclePanel({
     </div>}
 
     {section === "worlds" && <div>
+      {reserveSurveyPanel}
       <GameReserveEntryV66 save={save} onOpen={onGameReserveV66} />
       <h3 className={styles.subheading}>Homeworld · cinq familles confirmées</h3>
       <p>Chaque famille prévoit une zone de chasse, un mini-hub tribal habité et un territoire Élite séparé. Tous les territoires Élite demandent le rang Élite.</p>

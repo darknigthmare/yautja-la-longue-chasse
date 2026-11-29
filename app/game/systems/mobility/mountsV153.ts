@@ -27,10 +27,12 @@
  * Tout chiffre ou contenu non fixé par ces sources est marqué « proposé ».
  * Module pur : aucune écriture de sauvegarde, aucun accès navigateur.
  */
+import { hasAnimalAppearance, normalizeAnimalAppearance, type AnimalAppearance } from "../animalAppearance.ts";
 import { MOBILITY_CATALOGUE, mobilityDefinition, mobilityRankIndex } from './catalogue.ts';
 import { inspectMobilityLedger, mobilityCampaignEligible, type MobilityLedger } from './ledger.ts';
 import type { SaveGame } from '../../types';
-import { mountExpeditionV153 } from './mountExpeditionsV153.ts';
+import { mountExpeditionV153, mountExpeditionPrestigeRefusalV153 } from './mountExpeditionsV153.ts';
+import { honorForCampaignRankV169 } from '../honorSourcesV169.ts';
 import {
   MOUNT_TOURNAMENT_BOND_V156, WAR_KHA_RHA_ID_V156, WAR_KHA_RHA_PARENT_V156, mountTournamentScoreV156,
 } from './mountTournamentV156.ts';
@@ -190,6 +192,7 @@ export interface MountV153 {
     | { kind: 'trust-exercises'; trialId: string; eventIds: string[]; adoptionMarks?: number }
     | { kind: 'tournament'; trialId: string; eventIds: string[]; rideId: number; ticks: number; impacts: number; adoptionMarks?: never };
   bond: number; fatigue: number; injury: number; sessions: number;
+  appearance?: AnimalAppearance;
 }
 export interface MountSessionV153 { id: string; mountId: string; gain: number; explosions: number }
 export interface MountsV153 {
@@ -215,7 +218,8 @@ export type MountOrderV153 =
   | { type: 'open-session'; mountId: string }
   | { type: 'exercise'; sessionId: string; exerciseId: string; condition: MountConditionV153; eventId: string }
   | { type: 'close-session'; sessionId: string }
-  | { type: 'care'; mountId: string; expectedCost: number };
+  | { type: 'care'; mountId: string; expectedCost: number }
+  | { type: 'customize'; mountId: string; appearance: AnimalAppearance };
 export type MountCommandV153 = MountOrderV153 & { ownerCreatedAt: string; expectedRevision: number };
 export type MountOutcomeV153 = 'recorded' | 'passed' | 'interrupted' | 'completed' | 'refused' | 'panic';
 export interface MountResultV153 { accepted: boolean; message: string; state: MountsV153 | null; clanMarks: number; outcome: MountOutcomeV153 | null }
@@ -229,6 +233,7 @@ const EVENT_ID = /^[a-z0-9][a-z0-9-]{3,63}$/;
 const trialIdFor = (mountId: string) => `trial-${mountId.replace(/_/g, '-')}`;
 
 const TRIAL_KEYS = ['id', 'mountId', 'status', 'passed', 'attempts'];
+const MOUNT_KEYS = ['id', 'recruitedRevision', 'proof', 'bond', 'fatigue', 'injury', 'sessions'];
 const MOUNTS_KEYS = ['version', 'ownerCreatedAt', 'revision', 'trial', 'mounts', 'session', 'lastSession', 'nextSessionId', 'consumedEventIds', 'spentMarks'];
 
 function validMountTrialV153(value: unknown): value is MountTrialV153 {
@@ -283,7 +288,10 @@ export function inspectMountsV153(raw: unknown, owner: string): { status: 'absen
   if (byMount.size !== trials.length || new Set(evidence).size !== evidence.length) return bad;
   const ids = new Set<string>();
   for (const m of raw.mounts) {
-    if (!record(m) || !keys(m, ['id', 'recruitedRevision', 'proof', 'bond', 'fatigue', 'injury', 'sessions']) || typeof m.id !== 'string' || ids.has(m.id)) return bad;
+    if (!record(m) || typeof m.id !== 'string' || ids.has(m.id)) return bad;
+    const painted = Object.hasOwn(m, 'appearance');
+    if (!keys(m, painted ? [...MOUNT_KEYS, 'appearance'] : MOUNT_KEYS) ||
+        (painted && !normalizeAnimalAppearance(m.appearance))) return bad;
     const profile = mountProfileV153(m.id);
     if (!profile || (profile.recruitment !== 'trust-exercises' && m.id !== WAR_KHA_RHA_ID_V156)) return bad;
     if (!integer(m.recruitedRevision, 1) || m.recruitedRevision > (raw.revision as number) || !integer(m.bond, 0, MOUNT_BOND_MAX_V153) ||
@@ -341,7 +349,7 @@ export function mountExerciseRefusalV153(m: MountV153, exercise: MountExerciseV1
   return null;
 }
 
-type Campaign = Pick<SaveGame, 'createdAt' | 'profile' | 'prologue'> & {
+type Campaign = Pick<SaveGame, 'createdAt' | 'profile' | 'prologue' | 'honorSourcesV169'> & {
   mobilityV1?: MobilityLedger | null; mountsV153?: MountsV153 | null;
   /** V156 : registre des chevauchées ; une sortie montée en cours gèle le registre des montures. */
   mountRidesV156?: { active?: unknown } | null;
@@ -380,6 +388,8 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     const profile = mountProfileV153(command.mountId), d = mobilityDefinition(command.mountId);
     if (!profile || !d || profile.recruitment !== 'trust-exercises') return refuse('Aucune voie de recrutement jouable pour cette monture.');
     if (mobilityRankIndex(campaign.profile.rankId) < mobilityRankIndex(d.minimumRank)) return refuse('Rang insuffisant pour approcher cette monture.');
+    const prestige = mountExpeditionPrestigeRefusalV153(profile.id, honorForCampaignRankV169(campaign.profile.honor, campaign.honorSourcesV169));
+    if (prestige) return refuse(prestige);
     if (state.mounts.some(m => m.id === profile.id) || mobility.state?.owned.some(v => v.id === profile.id)) return refuse('Cette monture est déjà inscrite.');
     if (state.trial) {
       if (!state.mounts.some(m => m.id === state.trial!.mountId)) return refuse('Termine ou quitte l’approche en cours avant d’en ouvrir une autre.');
@@ -387,7 +397,7 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     }
     state.trial = { id: trialIdFor(profile.id), mountId: profile.id, status: 'open', passed: [], attempts: 0,
       ...(mountExpeditionV153(profile.id) ? { fieldAt: 0 } : {}) };
-    message = 'Approche ouverte. Réussis les trois épreuves et confirme le recrutement.';
+    message = 'Approche ouverte. Termine le parcours puis confirme le recrutement.';
   } else if (command.type === 'step-trial' || command.type === 'leave-trial') {
     const trial = state.trial;
     if (!trial || trial.id !== command.trialId || state.mounts.some(m => m.id === trial.mountId)) return refuse('Aucune approche modifiable à cette référence.');
@@ -432,9 +442,11 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     const profile = mountProfileV153(command.mountId), d = mobilityDefinition(command.mountId);
     const trial = state.trial;
     if (!profile || !d || profile.recruitment !== 'trust-exercises') return refuse('Aucune voie de recrutement jouable pour cette monture.');
-    if (!trial || trial.id !== command.trialId || trial.mountId !== profile.id || trial.status !== 'complete') return refuse('Preuve absente : les trois exercices de confiance doivent être réussis.');
+    if (!trial || trial.id !== command.trialId || trial.mountId !== profile.id || trial.status !== 'complete') return refuse('Preuve absente : termine les épreuves du parcours.');
     if (state.mounts.some(m => m.id === profile.id) || mobility.state?.owned.some(v => v.id === profile.id)) return refuse('Cette monture est déjà inscrite.');
     if (mobilityRankIndex(campaign.profile.rankId) < mobilityRankIndex(d.minimumRank)) return refuse('Rang insuffisant pour recruter cette monture.');
+    const prestige = mountExpeditionPrestigeRefusalV153(profile.id, honorForCampaignRankV169(campaign.profile.honor, campaign.honorSourcesV169));
+    if (prestige) return refuse(prestige);
     const proof: MountV153['proof'] = { kind: 'trust-exercises', trialId: trial.id, eventIds: trial.passed.map(p => p.eventId) };
     let acquisition = 'recruté';
     if (command.type === 'adopt') {
@@ -494,6 +506,15 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     const gain = state.session.gain;
     closeSession('closed');
     message = `Séance close : BOND +${gain} au total.`;
+  } else if (command.type === 'customize') {
+    if (state.session) return refuse('Termine la séance de lien avant de modifier l’apparence.');
+    const mount = state.mounts.find(entry => entry.id === command.mountId);
+    if (!mount) return refuse('Monture non recrutée.');
+    const appearance = normalizeAnimalAppearance(command.appearance);
+    if (!appearance) return refuse('Réglages d’apparence invalides.');
+    if (hasAnimalAppearance(appearance)) mount.appearance = appearance;
+    else delete mount.appearance;
+    message = 'Apparence de la monture enregistrée.';
   } else if (command.type === 'care') {
     const m = state.mounts.find(v => v.id === command.mountId);
     if (!m) return refuse('Monture non recrutée.');

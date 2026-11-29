@@ -306,6 +306,40 @@ test("corpse menu close cancels safely, requires controller release and preserve
   f.action("interact",true);f.step();
   assert.equal(f.game.riteMenuCorpseId,null);assert.equal(f.game.trophyExtracting,true,"interact alone retains the existing physical trophy priority");
 });
+test("resuming the pause menu waits for both sticks and the pause button to return to neutral", () => {
+  const f = corpsePadFixture();
+  f.game.paused = true;
+  f.pad.axes[0] = 0.9;
+  f.pad.axes[2] = 0.9;
+  f.step();
+  f.action("pause", true);
+  f.step();
+  assert.equal(f.game.paused, false);
+  assert.equal(f.game.player.velocityX, 0);
+  assert.equal(f.input.gamepadNeedsNeutral, true);
+  f.step();
+  assert.equal(f.game.player.velocityX, 0);
+  f.release();
+  assert.equal(f.input.gamepadNeedsNeutral, false);
+  f.pad.axes[0] = 0.9;
+  f.step();
+  assert.ok(f.game.player.velocityX > 0);
+});
+
+test("closing the corpse menu discards a simultaneous right-stick hound order", () => {
+  const f = corpsePadFixture();
+  f.open();
+  f.release();
+  f.pad.axes[2] = 0.9;
+  f.action("interact", true);
+  api.pollGamepad(f.input);
+  assert.equal(f.input.gamepadHoundOrderV147, "drive");
+  api.routeCorpseRiteGamepadV112(f.game, f.input);
+  assert.equal(f.game.riteMenuCorpseId, null);
+  assert.equal(f.input.gamepadHoundOrderV147, null);
+  assert.equal(f.input.gamepadNeedsNeutral, true);
+});
+
 test("corpse pad suppression keeps simultaneous keyboard and touch actions, including overlapping fresh edges",()=>{
   const f=corpsePadFixture();f.open();f.release();
   f.pad.axes[0]=-1;f.input.keyboardHeld.add("right");f.step();assert.ok(f.game.player.velocityX>0);
