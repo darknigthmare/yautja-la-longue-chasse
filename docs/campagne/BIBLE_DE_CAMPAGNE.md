@@ -3469,7 +3469,7 @@ Le périmètre des 68 fiches de campagne reste à 67 raccordées et une partiell
 
 - **Ancrage · Mise en service** · Le premier accostage rend l’atelier, la galerie et le chenil visitables. Le registre mémorise le parcours et les contrôles confirmés. Reste à faire · Services complets, aménagement et rattachement au navire de clan. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252597812)
 
-- **Warp W‑04 · Les Grandes Plaines de 1719** · La reconnaissance se joue à pied. Les hautes herbes demandent de s’accroupir. Le retour ordinaire archive le relevé et le repli d’urgence ramène au vaisseau. Reste à faire · Chasse et trophée propres à l’époque, W‑05 et la piste de Greyback. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46254349547)
+- **Warp W‑04 · Les Grandes Plaines de 1719** · La reconnaissance se joue à pied. Les hautes herbes demandent de s’accroupir. Le retour ordinaire archive le relevé et le repli d’urgence ramène au vaisseau. Reste à faire · Chasse et trophée propres à l’époque, W‑05 et la piste de Greyback. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46254700737)
 
 Les 60 contrats territoriaux et issues Elder figurent séparément dans l’inventaire. Quatre ont leur reconnaissance jouable et les 56 autres restent au stade de la fiche de mission. Les dix montures dont le recrutement reste à créer gardent également une entrée par espèce.
 
