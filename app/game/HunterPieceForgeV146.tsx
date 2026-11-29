@@ -34,6 +34,7 @@ import {
   applyHunterForgeWeaponUpgradeV146, equippedForgeWeaponsV146, forgeWeaponRecipeV146, planForgeWeaponMaterialsV146,
   type ForgeRepairQuoteV146, type ForgeWeaponIdV146,
 } from "./systems/hunterCustomizationPersistenceV146";
+import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
 import styles from "./HunterPieceForgeV146.module.css";
 
 type Tab = "pieces" | "lights" | "body" | "outfits" | "clan" | "forge";
@@ -104,6 +105,8 @@ export default function HunterPieceForgeV146({
   const plateChanged = JSON.stringify(draft.armorPlateStyles) !== JSON.stringify(savedAppearance.armorPlateStyles);
   const piece = HUNTER_PIECES_V146.find(item => item.id === pieceId)!;
   const colors = draft.piecesV146?.[pieceId] ?? EMPTY;
+  const laserSpectrum = hunterLaserSpectrum(draft);
+  const laserCustom = customHunterLaserHex(draft);
 
   const setPieceColor = (zone: keyof PieceColorsV146, value: string | null) => setDraft(current => {
     const pieces = { ...(current.piecesV146 ?? {}) };
@@ -229,14 +232,37 @@ export default function HunterPieceForgeV146({
     </div>}
 
     {tab === "lights" && <div className={styles.panel}>
-      {HUNTER_LIGHT_IDS_V146.map(id => <label key={id} className={styles.zone}>
+      <fieldset className={styles.group}>
+        <legend>Laser du biomasque</legend>
+        <p>Cherche les trois témoins sur le biomasque porté. En visant au Plasmacaster, les trois points et le réticule reprennent cette couleur.</p>
+        <div className={styles.presets} role="group" aria-label="Spectres du laser">
+          {HUNTER_LASER_SPECTRA.map(spectrum => <button key={spectrum.id} type="button"
+            title={spectrum.label} aria-label={spectrum.label} data-hunter-laser-preset={spectrum.id}
+            aria-pressed={!laserCustom && laserSpectrum.id === spectrum.id} disabled={disabled}
+            style={{ background: spectrum.swatch }}
+            onClick={() => setDraft(current => setHunterLaserAppearance(current, spectrum.id, null))} />)}
+        </div>
+        <label className={styles.zone}>
+          <span>Couleur personnalisée du laser</span>
+          <input type="color" data-hunter-laser-color value={hunterLaserHex(draft)} disabled={disabled}
+            onChange={event => setDraft(current => setHunterLaserAppearance(current, hunterLaserSpectrum(current).id, event.target.value))} />
+          <button type="button" className={styles.link} data-hunter-laser-reset disabled={disabled || !laserCustom}
+            onClick={() => setDraft(current => setHunterLaserAppearance(current, hunterLaserSpectrum(current).id, null))}>
+            Reprendre le spectre
+          </button>
+        </label>
+        <p className={styles.note} aria-live="polite" data-hunter-laser-selection>
+          {laserCustom ? `Teinte personnalisée ${laserCustom}` : laserSpectrum.label}
+        </p>
+      </fieldset>
+      {HUNTER_LIGHT_IDS_V146.filter(id => id !== "laser").map(id => <label key={id} className={styles.zone}>
         <span>{HUNTER_LIGHT_LABELS_V146[id]}</span>
         <input type="color" value={draft.lightsV146?.[id] ?? "#ff302a"} disabled={disabled}
           onChange={event => setLight(id, normalizeHexV146(event.target.value))} />
         <button type="button" className={styles.link} disabled={disabled || !draft.lightsV146?.[id]}
           onClick={() => setLight(id, null)}>Par défaut</button>
       </label>)}
-      <p className={styles.note}>Le laser et l’écran du brassard reprennent ces teintes en jeu et dans l’aperçu. Le sang reste vert.</p>
+      <p className={styles.note}>L’écran du brassard reprend aussi sa teinte en jeu et dans l’aperçu. Le sang reste vert.</p>
     </div>}
 
     {tab === "body" && <div className={styles.panel}>
