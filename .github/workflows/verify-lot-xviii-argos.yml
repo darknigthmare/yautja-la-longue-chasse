@@ -16,3 +16,19 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: node --experimental-strip-types --test --test-concurrency=1 tests/earth-argos-escape.test.mjs tests/earth-field-register.test.mjs tests/earth-field-elder.test.mjs
+      - run: npx playwright-core install --with-deps chromium
+      - name: Jouer l’évasion dans Chromium
+        run: |
+          npx vite --config desktop/vite.config.ts --host 127.0.0.1 --port 3000 > /tmp/yautja-argos-vite.log 2>&1 &
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          if ! curl -fsS http://127.0.0.1:3000/ > /dev/null; then cat /tmp/yautja-argos-vite.log; exit 1; fi
+          node scripts/qa-earth-argos-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          if-no-files-found: ignore
+          name: qa-earth-argos
+          path: outputs/qa-earth-argos/
