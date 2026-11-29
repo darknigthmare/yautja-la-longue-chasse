@@ -292,6 +292,7 @@ import {
   enemyTrophyGameplayForEnemyId,
 } from "./enemyTrophyGameplayV18";
 import { trophyWallVisualForDefinitionId } from "./trophyVisualRegistry";
+import { personalShipTrophyExhibitsV147 } from "./trophyHallExhibitsV147";
 import {
   ARMORS,
   CODEX_ENTRIES,
@@ -4685,10 +4686,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue ||
       !!pendingTrophyCommitRef.current || !!pendingSocialWriteRef.current ||
       !!pendingTerminalRunRef.current) return false;
+    const current = saveRef.current;
+    if (action.kind === "style-display") {
+      if (!gameFocusedV89 || !atPersonalTrophyHall || trophyWorkshop || resumableHunt || activeHuntSessionRef.current) return false;
+      const snapshot = loadSaveWithStatus();
+      if (snapshot.source !== "primary" || snapshot.save.createdAt !== current.createdAt || snapshot.save.updatedAt !== current.updatedAt) {
+        setToast("La campagne a changé. Rouvre la salle pour relire la présentation.");
+        return false;
+      }
+    }
     const result = commitHunterCustomizationV146({
-      current: saveRef.current,
+      current,
       expectedOwnerCreatedAt: entry.ownerCreatedAt,
-      apply: current => applyTrophyUsageV147(current, action, undefined, { atPersonalTrophyHall }),
+      apply: candidate => applyTrophyUsageV147(candidate, action, undefined, {
+        atPersonalTrophyHall,
+        personalShipDisplayVisible: action.kind === "style-display" &&
+          personalShipTrophyExhibitsV147(candidate).some(exhibit => exhibit.id === action.trophyId),
+      }),
       write: next => writeSaveWithStatus(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
@@ -4706,7 +4720,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-      entry.ownerCreatedAt, playSound, atPersonalTrophyHall]);
+      entry.ownerCreatedAt, playSound, atPersonalTrophyHall, gameFocusedV89, trophyWorkshop, resumableHunt]);
 
   const refitTrophyHall = useCallback((command: Extract<MobilityCommand, { type: "refit-trophy-hall" }>) => {
     const current = saveRef.current;
@@ -5209,13 +5223,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     [save.trophies],
   );
   const trophyAssignments = save.trophyUsagesV147?.assignments;
-  const deckTrophyDisplays = useMemo(() => trophyRecords.flatMap((trophy) => {
-    if (!isPersonalShipTrophyDisplayV147(trophyAssignments?.[trophy.id])) return [];
-    const visual = trophyWallVisualForDefinitionId(trophy.definitionId) ??
-      enemyTrophyGameplayForDefinitionId(trophy.definitionId);
-    if (!visual) return [];
-    return [{ id: trophy.id, label: visual.name, image: visual.runtimeUrl }];
-  }), [trophyAssignments, trophyRecords]);
+  const deckTrophyDisplays = useMemo(() => personalShipTrophyExhibitsV147(save), [save]);
   const resumableMission = resumableHunt
     ? MISSIONS.find(({ id }) => id === resumableHunt.missionId) ?? null
     : null;
@@ -7382,7 +7390,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                         trophy={trophy}
                         disabled={pendingTrophyCommit !== null || settingsOpen || campaignSaveBusy ||
                           archiveTransferBusy || !!archiveRecoveryIssue}
-                        station={{ atPersonalTrophyHall }}
+                        station={{ atPersonalTrophyHall, personalShipDisplayVisible:
+                          deckTrophyDisplays.some(exhibit => exhibit.id === trophy.id) }}
                         onApply={commitTrophyUsageV147}
                       />
                     </article>

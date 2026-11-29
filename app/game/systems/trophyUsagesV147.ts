@@ -28,6 +28,10 @@ import type { SaveGame, TrophyQuality, TrophyRecord } from "../types";
 import { emptyHarvestInventoryV112 } from "./harvestInventoryV112";
 import { houseV149 } from "./residenceV149";
 import {
+  DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147, normalizeTrophyDisplayPresentationV147, sameTrophyDisplayPresentationV147,
+  type TrophyDisplayPresentationV147,
+} from "./trophyDisplayPresentationV147";
+import {
   normalizeTrophyIntroductionR2M038, trophyIntroductionIdentity, trophyIntroductionMission,
   trophyIntroductionResidence, type TrophyIntroductionActionR2M038, type TrophyIntroductionR2M038,
 } from "./trophyIntroductionR2M038";
@@ -182,7 +186,7 @@ export function revelationLeadsForTrophyV147(
 // ---------------------------------------------------------------------------
 
 export type TrophyAssignmentV147 =
-  | { usage: "displayed"; site: TrophyDisplaySiteV147; since: string; residenceId?: string }
+  | { usage: "displayed"; site: TrophyDisplaySiteV147; since: string; residenceId?: string; presentation?: TrophyDisplayPresentationV147 }
   | { usage: "worn"; since: string };
 
 export interface TrophyStudyV147 {
@@ -260,6 +264,12 @@ export function normalizeTrophyUsagesV147(
       if (!owned.has(id) || !isRecord(raw) || !validIso(raw.since)) continue;
       if (raw.usage === "displayed" && (TROPHY_DISPLAY_SITES_V147 as readonly unknown[]).includes(raw.site)) {
         result.assignments[id] = { usage: "displayed", site: raw.site as TrophyDisplaySiteV147, since: raw.since };
+        if (raw.site === "ship") {
+          const presentation = normalizeTrophyDisplayPresentationV147(raw.presentation);
+          if (presentation && !sameTrophyDisplayPresentationV147(presentation, DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147)) {
+            result.assignments[id].presentation = presentation;
+          }
+        }
         if (raw.site === "home" && typeof raw.residenceId === "string" && houseV149(raw.residenceId))
           result.assignments[id].residenceId = raw.residenceId;
       } else if (raw.usage === "worn") {
@@ -295,15 +305,16 @@ export type TrophyUsageV147 = "reserve" | "displayed" | "worn" | "traded";
 export type TrophyUsageActionV147 =
   | TrophyIntroductionActionR2M038
   | { kind: "display"; trophyId: string; site: TrophyDisplaySiteV147 }
+  | { kind: "style-display"; trophyId: string; since: string; expected: TrophyDisplayPresentationV147; presentation: TrophyDisplayPresentationV147 }
   | { kind: "wear"; trophyId: string }
   | { kind: "store"; trophyId: string }
   | { kind: "study"; trophyId: string }
   | { kind: "exchange"; trophyId: string; clanId: TrophyExchangeClanIdV147; receive: "favor" | "materials" };
 
 export type TrophyUsageCheckV147 = { ok: true } | { ok: false; reason: string };
-export interface TrophyUsageStationV147 { atPersonalTrophyHall: boolean }
+export interface TrophyUsageStationV147 { atPersonalTrophyHall: boolean; personalShipDisplayVisible?: boolean }
 
-export function isPersonalShipTrophyDisplayV147(assignment: TrophyAssignmentV147 | null | undefined): boolean {
+export function isPersonalShipTrophyDisplayV147(assignment: TrophyAssignmentV147 | null | undefined): assignment is Extract<TrophyAssignmentV147, { usage: "displayed" }> & { site: "ship" } {
   return assignment?.usage === "displayed" && assignment.site === "ship";
 }
 
@@ -382,6 +393,19 @@ export function checkTrophyUsageV147(
     return refuse("Rejoins le poste de la Salle des trophées à bord de ton vaisseau personnel.");
   }
   switch (action.kind) {
+    case "style-display": {
+      if (!station?.atPersonalTrophyHall || !station.personalShipDisplayVisible || !isPersonalShipTrophyDisplayV147(current)) {
+        return refuse("Présente-toi à l’alcôve du trophée installé à bord.");
+      }
+      const saved = current.presentation ?? DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147;
+      const expected = normalizeTrophyDisplayPresentationV147(action.expected);
+      const next = normalizeTrophyDisplayPresentationV147(action.presentation);
+      if (!expected || !next) return refuse("Présentation de trophée invalide.");
+      if (current.since !== action.since || !sameTrophyDisplayPresentationV147(saved, expected)) {
+        return refuse("L’installation a changé. Relis sa présentation avant de l’appliquer.");
+      }
+      return sameTrophyDisplayPresentationV147(saved, next) ? refuse("La présentation est déjà appliquée.") : { ok: true };
+    }
     case "display":
       if (!(TROPHY_DISPLAY_SITES_V147 as readonly string[]).includes(action.site)) return refuse("Lieu d'exposition inconnu.");
       if (!isPrepared(trophy)) return refuse("Montez d'abord la prise à l'atelier (étape « Monter »).");
@@ -447,6 +471,16 @@ export function applyTrophyUsageV147<T extends UsageSave>(
       const stage = action.step === "inspect" ? "support" : action.step === "support" ? "provenance" : "mount";
       const introduction: TrophyIntroductionR2M038 = { ...identity, stage };
       return { ...save, trophyUsagesV147: { ...state, introduction } };
+    }
+    case "style-display": {
+      const assignment = assignments[trophy.id];
+      const presentation = normalizeTrophyDisplayPresentationV147(action.presentation);
+      if (!isPersonalShipTrophyDisplayV147(assignment) || !presentation) return null;
+      const dressed = { ...assignment };
+      if (sameTrophyDisplayPresentationV147(presentation, DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147)) delete dressed.presentation;
+      else dressed.presentation = presentation;
+      assignments[trophy.id] = dressed;
+      return { ...save, trophyUsagesV147: { ...state, assignments } };
     }
     case "display":
       assignments[trophy.id] = { usage: "displayed", site: action.site, since: now };

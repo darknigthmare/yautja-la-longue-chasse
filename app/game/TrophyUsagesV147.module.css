@@ -13,3 +13,18 @@
 .row label { display: inline-flex; align-items: center; gap: .25rem; font-size: .78rem; }
 .row select option { color: #111; }
 .danger { border-color: #b4483a !important; background: rgb(180 72 58 / .2) !important; }
+
+.displayEditor {
+  display: grid;
+  gap: .65rem;
+  margin: .35rem 0 .65rem;
+  padding: .7rem .8rem;
+  border: 1px solid #87765a;
+  border-radius: .3rem;
+}
+.displayEditor legend { padding: 0 .35rem; color: #e9d6ab; }
+.displayZones { display: flex; flex-wrap: wrap; gap: .6rem .9rem; align-items: end; }
+.displayZones label { display: grid; gap: .25rem; }
+.displayZones input[type="color"] { width: 3.6rem; min-height: 2.6rem; padding: .15rem; cursor: pointer; }
+.displayZones select { min-height: 2.6rem; }
+.displayEditor :focus-visible { outline: 2px solid #f5d896; outline-offset: 2px; }

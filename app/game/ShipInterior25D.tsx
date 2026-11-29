@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import HunterRigPreview from "./HunterRigPreview";
 import { HUNTER_RIG_CANVAS } from "./hunterRig";
 import type { PhysicalShipDeckProps } from "./PhysicalShipDeck";
+import type { ShipTrophyExhibitV147 } from "./trophyHallExhibitsV147";
 import { PHYSICAL_SHIP_STATIONS } from "./systems/physicalShipMotion";
 import type { PhysicalShipStationId } from "./systems/shipLevelLayout";
 import { controlActionShortcut } from "./controlBindingLabels";
@@ -78,6 +79,7 @@ type CampaignVoyages = { prepare?: () => void; travel?: () => void };
 export default function ShipInterior25D(props: PhysicalShipDeckProps & {
   onOpenPersonalTrophyHall?: () => void;
   trophyHallSlots?: 4 | 6;
+  trophyDisplays?: readonly ShipTrophyExhibitV147[];
   onOpenLegacyArchive?: () => void;
   campaignVoyages?: CampaignVoyages;
 }) {
@@ -459,8 +461,20 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
         {companions && <CompanionQuartersScene save={companions.save} site="personal" shipId={companions.selectedShipId} roomId={frame.roomId} />}
         {frame.roomId === "trophy-hall" && trophyDisplays.slice(0, trophyHallSlots).map((trophy, index) => {
           const left = trophyHallSlots === 6 ? 220 + index * 150 : 260 + index * 185;
-          return <div className={styles.trophy} data-ship-trophy-display={trophy.id} key={trophy.id} style={{ left, top: 50 }}>
-            <img src={trophy.image} alt={trophy.label} draggable={false} /><span>{trophy.label}</span>
+          const presentation = trophy.presentation;
+          const exhibitStyle = { left, top: 50, ...(presentation ? {
+            "--trophy-patina": presentation.patina, "--trophy-support": presentation.support,
+            "--trophy-light": presentation.lighting, "--trophy-image": "url(" + JSON.stringify(trophy.image) + ")",
+          } : {}) } as CSSProperties;
+          return <div className={styles.trophy} data-ship-trophy-display={trophy.id} key={trophy.id} style={exhibitStyle}
+            data-ship-trophy-mount={presentation?.mount}>
+            {presentation && <>
+              <i className={styles.trophyLight} aria-hidden="true" />
+              <i className={styles.trophyMount} aria-hidden="true" />
+            </>}
+            <img src={trophy.image} alt={trophy.label} draggable={false} />
+            {presentation && <i className={styles.trophyPatina} aria-hidden="true" />}
+            <span>{trophy.label}</span>
           </div>;
         })}
         {room.doors.map(door => {

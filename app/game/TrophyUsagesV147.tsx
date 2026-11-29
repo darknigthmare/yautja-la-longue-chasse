@@ -11,8 +11,9 @@ import {
   COMMUNITY_RESPECT_MAX_V147, MAX_WORN_TROPHIES_V147, REVELATION_LEADS_V147,
   TROPHY_DISPLAY_SITES_V147, TROPHY_DISPLAY_SITE_LABELS_V147, TROPHY_EXCHANGE_CLANS_V147,
   checkTrophyUsageV147, communityRespectV147, exchangeFavorsV147, openedRevelationLeadsV147,
+  isPersonalShipTrophyDisplayV147,
   trophyUsageV147, wornTrophyEffectsV147,
-  type TrophyExchangeClanIdV147, type TrophyUsageActionV147, type TrophyUsageStationV147,
+  type TrophyAssignmentV147, type TrophyExchangeClanIdV147, type TrophyUsageActionV147, type TrophyUsageStationV147,
 } from "./systems/trophyUsagesV147";
 import { houseV149 } from "./systems/residenceV149";
 import { mobilityTrophyHallOffer, mobilityTrophyHallSlots, TROPHY_HALL_REFIT_MARKS, type MobilityCommand } from "./systems/mobility/ledger";
@@ -20,6 +21,10 @@ import {
   trophyIntroductionChoices, trophyIntroductionMission, trophyIntroductionResidence,
   type TrophyIntroductionActionR2M038,
 } from "./systems/trophyIntroductionR2M038";
+import {
+  DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147, TROPHY_DISPLAY_MOUNTS_V147,
+  isTrophyDisplayMountV147, sameTrophyDisplayPresentationV147, type TrophyDisplayMountV147,
+} from "./systems/trophyDisplayPresentationV147";
 import styles from "./TrophyUsagesV147.module.css";
 
 export type TrophyUsageApplyV147 = (action: TrophyUsageActionV147, confirmation: string) => boolean;
@@ -114,6 +119,56 @@ export function TrophyHallRefitPanel({ save, disabled, onRefit }: {
   );
 }
 
+const MOUNT_LABELS: Record<TrophyDisplayMountV147, string> = {
+  wall: "Fixation murale", pedestal: "Socle", cradle: "Berceau",
+};
+const DISPLAY_COLOR_ZONES = [
+  { key: "patina", label: "Patine" },
+  { key: "support", label: "Support" },
+  { key: "lighting", label: "Éclairage" },
+] as const;
+
+function TrophyDisplayEditor({ save, trophy, assignment, disabled, station, onApply }: {
+  save: SaveGame;
+  trophy: TrophyRecord;
+  assignment: Extract<TrophyAssignmentV147, { usage: "displayed" }> & { site: "ship" };
+  disabled: boolean;
+  station: TrophyUsageStationV147;
+  onApply: TrophyUsageApplyV147;
+}) {
+  const saved = assignment.presentation ?? DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147;
+  const [draft, setDraft] = useState(() => ({ ...saved }));
+  const action: TrophyUsageActionV147 = {
+    kind: "style-display", trophyId: trophy.id, since: assignment.since, expected: saved, presentation: draft,
+  };
+  const canSave = checkTrophyUsageV147(save, action, station).ok;
+  const isDefault = sameTrophyDisplayPresentationV147(draft, DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147);
+  return <fieldset disabled={disabled} className={styles.displayEditor} data-trophy-display-editor={trophy.id}>
+    <legend>Présentation à bord</legend>
+    <div className={styles.displayZones}>
+      {DISPLAY_COLOR_ZONES.map(zone => <label key={zone.key}>
+        {zone.label}
+        <input type="color" value={draft[zone.key]} data-trophy-display-color={zone.key}
+          onChange={event => setDraft({ ...draft, [zone.key]: event.currentTarget.value })} />
+      </label>)}
+      <label>Monture du support
+        <select value={draft.mount} data-trophy-display-mount-choice onChange={event => {
+          const mount = event.currentTarget.value;
+          if (isTrophyDisplayMountV147(mount)) setDraft({ ...draft, mount });
+        }}>
+          {TROPHY_DISPLAY_MOUNTS_V147.map(mount => <option key={mount} value={mount}>{MOUNT_LABELS[mount]}</option>)}
+        </select>
+      </label>
+    </div>
+    <div className={styles.row}>
+      <button type="button" disabled={!canSave} data-trophy-display-save
+        onClick={() => onApply(action, "Présentation du trophée enregistrée.")}>Appliquer à l’alcôve</button>
+      <button type="button" disabled={isDefault}
+        onClick={() => setDraft({ ...DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147 })}>Rétablir l’apparence d’origine</button>
+    </div>
+  </fieldset>;
+}
+
 const USAGE_LABELS = { reserve: "En réserve", displayed: "Exposé", worn: "Porté", traded: "Échangé" } as const;
 
 function TrophyIntroductionControls({ save, trophy, disabled, station, onApply }: {
@@ -202,6 +257,9 @@ export function TrophyUsageControlsV147({ save, trophy, disabled, station, onApp
         {study ? ` · étudié${study.leadIds.length ? ` (${study.leadIds.join(", ")})` : ", aucune piste"}` : ""}
       </p>
       <TrophyIntroductionControls save={save} trophy={trophy} disabled={disabled} station={station} onApply={onApply} />
+      {station?.atPersonalTrophyHall && station.personalShipDisplayVisible && isPersonalShipTrophyDisplayV147(assignment) &&
+        <TrophyDisplayEditor key={assignment.since} save={save} trophy={trophy} disabled={disabled}
+          station={station} assignment={assignment} onApply={onApply} />}
       <div className={styles.row}>
         {TROPHY_DISPLAY_SITES_V147.map(site => (
           <React.Fragment key={site}>
