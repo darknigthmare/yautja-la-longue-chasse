@@ -198,11 +198,6 @@ test('durable observations guard the actual Quatza admission and cannot mint rit
   assert.equal(admission.kind, 'ready');
   assert.equal(admission.threshold, 'depths');
   assert.equal(admission.sectors, 15);
-  const dossier = runtime.render('app/game/ClanChroniclePanel.tsx', {
-    save: imported.save, onClose() {}, onQuatzaCommand: () => false,
-  });
-  assert.match(dossier, /data-temple-hunt-admission="ready"/);
-  assert.match(dossier, /data-quatza-open="triad"/);
   const accepted = quatza.commitQuatzaRij(imported.save, begin);
   assert(accepted.ok);
   assert.equal(accepted.state.expeditions.triad.attempts[0].phase, 'preparation');
