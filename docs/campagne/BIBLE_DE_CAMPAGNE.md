@@ -3497,4 +3497,4 @@ Les conditions de Patagonie lisent les décisions à Norilsk et dans le Brooks R
 - **Héritage et rite.** Trois postes prolongent le legs au Mausolée. Le dossier du Temple restitue les prises qualifiantes par membre de la triade et le relevé présenté au témoin, dans la continuité du rite.
 - **Canopée.** Le saut avec Haut maintenu autorise une nouvelle prise. Le parcours chargé de Mycora‑V sert d’essai pour le transfert arbre, liane et retour jusqu’au sol avec reprise.
 
-[Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XVIII](../../production/YAUTJA_LOTS_P0_P3_LOT18_20261121.xlsx)
+[Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XVIII](../../production/YAUTJA_LOTS_P0_P3_LOT18_20261121.xlsx) · [Recette intégrée](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855)
