@@ -15,6 +15,7 @@ import archipelagoJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingJson from "./data/islesLivingWorldV1.json";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
+import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "./isles/islesBossSpoilsV1";
 import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, recordIslesKillV1, stepIslesTrophyV1} from "./isles/islesTrophyV1";
 import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaRemoteDeathV1, islesFaunaLegendaryDayV1, islesFaunaSpawnLegendaryV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaLegendaryV1,
   type IslesFaunaRulesV1} from "./isles/islesFaunaV1";
@@ -37,7 +38,7 @@ import {heightAtV1, kindAtV1, markerV1, parseIslesMapV1, tileAtV1, tileCenterV1,
 import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloakTuningV1, type IslesMovementTuningV1} from "./isles/islesMovementV1";
 import {createReverseHuntV1, reversePhaseLabelV1, stepReverseHuntV1, type ReverseHuntRulesV1, type ReverseHuntStateV1} from "./isles/islesReverseHuntV1";
 import {createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
-import {islesReputationV1, loadIslesProfileV1, saveIslesProfileV1, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
+import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, saveIslesProfileV1, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type IslesViewEntityV1} from "./isles/islesSceneV1";
 import cloudConfigJson from "./data/cloudAccountConfigV71.json";
@@ -374,7 +375,27 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
     let lastSave = performance.now();
     // The whole archipelago shares the Isles profile of the free hunt: honor, faults and reputation are kept.
     const worldProfile = archipelago && loaded ? loaded.profile : null;
+    const bossRules = bossesJson as unknown as IslesBossesRulesV1;
+    const bossPoint = (wanted: {zone: string; place?: string; tile?: [number, number]; offset?: [number, number]}) => {
+      const {zone, place, tile, offset = [0, 0]} = wanted;
+      const center = zoneAt(zone);
+      const point = place && tile ? missionPlaceAt(place, tile[0], tile[1]) : center && {x: center.x + offset[0], z: center.z + offset[1]};
+      return point && {...point, y: heightAtV1(map, ...tileAtV1(map, point.x, point.z))};
+    };
     let worldDirty = false;
+    if (living && worldProfile) {
+      worldDirty = restoreIslesBossSpoilsV1(worldProfile, (mission, boss) => {
+        const step = missionRules.list.find(item => item.id === mission)?.steps.find(item => item.kind === "boss" && item.boss === boss);
+        return step?.kind === "boss" ? bossPoint(step) : null;
+      });
+      living.trophies = registerIslesBossSpoilKillsV1(worldProfile, living.trophies, bossRules);
+    }
+    const bossSpoilsNear = () => worldProfile ? visibleIslesBossSpoilsV1(worldProfile, actor, inside?.placeId ?? null) : [];
+    const nearbyTrophyBodies = () => living ? [
+      ...[...islesPeopleViewV1(living.people), ...islesFaunaViewV1(living.fauna)]
+        .filter(item => item.dead && Math.hypot(item.x - actor.x, item.z - actor.z) < 12),
+      ...bossSpoilsNear(),
+    ] : [];
     const persist = () => {
       if (worldProfile) { const kept = saveIslesProfileV1(readProfileStorage(), worldProfile); saveNote = kept ? "" : "Progression non enregistrée (stockage local indisponible)."; worldDirty = false; lastSave = performance.now(); return; }
       if (!free) return;
@@ -383,7 +404,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       free.dirty = false; lastSave = performance.now();
     };
     // The heat sources of Frost Isle, once (islesBossV1).
-    const heatSources = islesHeatSourcesV1((bossesJson as unknown as IslesBossesRulesV1).heat, zoneAt);
+    const heatSources = islesHeatSourcesV1(bossRules.heat, zoneAt);
     /** The final choice over Hale: honour, reputation, fault, codex and trophies (islesBossV1 gives the effects). */
     const applyBossChoice = (choice: string, effects: IslesBossEffectsV1) => {
       if (!living || !worldProfile) return;
@@ -392,7 +413,10 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       if (effects.reputation < 0) worldProfile.reputationPenalty = Math.min(9, worldProfile.reputationPenalty - effects.reputation);
       if (effects.fault) worldProfile.faults += 1;
       for (const entry of effects.codex) if (!worldProfile.codex.includes(entry)) worldProfile.codex.push(entry);
-      for (const trophy of effects.trophies) living.trophies = recordIslesKillV1(living.trophies, "boss:" + trophy.kind, {kind: trophy.kind, label: trophy.label, honor: trophy.honor, place: placeLabel()});
+      if (living.boss) for (const trophy of effects.trophies) {
+        if (isIslesBossSpoilKindV1(trophy.kind)) rememberIslesBossSpoilV1(worldProfile, trophy.kind, living.boss);
+      }
+      living.trophies = registerIslesBossSpoilKillsV1(worldProfile, living.trophies, bossRules);
       worldDirty = true;
       living.log.push(effects.text ?? "Le choix est fait."); if (living.log.length > 4) living.log.shift();
     };
@@ -595,11 +619,12 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         }
         // Trophies: hold T beside an animal or an armed adversary brought down; bring them back alive to a lair.
         if (living.deadFor <= 0) {
-          const bodies = [...islesPeopleViewV1(living.people), ...islesFaunaViewV1(living.fauna)].filter(item => item.dead && Math.hypot(item.x - actor.x, item.z - actor.z) < 12);
+          const bodies = nearbyTrophyBodies();
           const atLair = lairSites.some(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.lairs.radiusMeters);
           const taken = stepIslesTrophyV1(living.trophies, trophyRules, {held: held("KeyT"), x: actor.x, z: actor.z, time: seconds, atLair,
             worldSeconds: worldProfile?.worldSeconds ?? seconds}, bodies, dt);
-          living.trophies = taken.state;
+          living.trophies = worldProfile
+            ? openExpiredIslesBossSpoilsV1(worldProfile, living.trophies, taken.state, seconds) : taken.state;
           if (taken.revealing && actor.cloaked) actor = {...actor, cloaked: false};
           for (const event of taken.events) {
             if (event.type === "taken") note("Trophée pris : " + event.trophy.label + ". Rapportez-le à un repaire pour le garder.");
@@ -608,7 +633,12 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
             if (event.type === "delivered") {
               const delivered = deliverIslesTrophiesV1(living.trophies);
               living.trophies = delivered.state; living.honor += event.bonus;
-              if (worldProfile) { worldProfile.trophies.push(...delivered.trophies); worldProfile.honor += event.bonus; worldDirty = true; }
+              if (worldProfile) {
+                worldProfile.trophies.push(...delivered.trophies);
+                clearDeliveredIslesBossSpoilsV1(worldProfile, delivered.trophies);
+                worldProfile.honor += event.bonus;
+                worldDirty = true;
+              }
               note("Trophées rapportés au repaire : " + event.count + " · honneur + " + event.bonus + ".");
             }
           }
@@ -682,17 +712,16 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         }
         // The bosses of the Hale arc (islesBossV1): set when their step comes, fought, then the final choice.
         if (worldProfile) {
-          const bossRules = bossesJson as unknown as IslesBossesRulesV1, wanted = islesMissionBossV1(missionRules, living.mission);
+          const wanted = islesMissionBossV1(missionRules, living.mission);
           if (!wanted) living.boss = null;
           else if (!living.boss || living.boss.boss !== wanted.boss) {
             if (wanted.kind === "boss" && !living.bossDefeated.includes(wanted.boss)) {
-              const point = wanted.place && wanted.tile ? missionPlaceAt(wanted.place, wanted.tile[0], wanted.tile[1])
-                : (() => { const c = zoneAt(wanted.zone); return c ? {x: c.x + wanted.offset[0], z: c.z + wanted.offset[1]} : null; })();
+              const point = bossPoint(wanted);
               const near = point && (!wanted.place || inside?.placeId === wanted.place) && Math.hypot(point.x - actor.x, point.z - actor.z) < 200;
               if (point && near) {
                 let hash = seed;
                 for (const char of wanted.boss) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
-                living.boss = createIslesBossV1(bossRules, wanted.boss, {x: point.x, y: heightAtV1(map, ...tileAtV1(map, point.x, point.z)), z: point.z}, hash);
+                living.boss = createIslesBossV1(bossRules, wanted.boss, point, hash);
               }
             }
           }
@@ -718,7 +747,10 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
                 else if (event.type === "defeated") {
                   living.bossDefeated = [...living.bossDefeated, event.boss];
                   living.honor += event.honor;
-                  living.trophies = recordIslesKillV1(living.trophies, "boss:" + event.boss, {kind: event.trophy.kind, label: event.trophy.label, honor: event.trophy.honor, place: placeLabel()});
+                  if (isIslesBossSpoilKindV1(event.trophy.kind)) {
+                    rememberIslesBossSpoilV1(worldProfile, event.trophy.kind, out.state);
+                    living.trophies = registerIslesBossSpoilKillsV1(worldProfile, living.trophies, bossRules);
+                  }
                   worldProfile.honor += event.honor; worldDirty = true;
                   note((event.text ?? bossRules.bosses[event.boss]?.label + " tombe.") + " · honneur + " + event.honor);
                 } else if (event.type === "choiceAwaited") {
@@ -820,6 +852,10 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         const b = living.boss;
         list.push({id: "boss:" + b.boss, kind: "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
           color: b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting", moving: b.status === "fighting"});
+      }
+      if (living) for (const spoil of bossSpoilsNear()) {
+        if (!living.trophies.taken.includes(spoil.id)) list.push({id: "spoils:" + spoil.kind, kind: "piece", x: spoil.x, y: spoil.y, z: spoil.z,
+          facing: 0, color: "#cca66d"});
       }
       // The other hunters of the room, in the same place (on the surface or in the same place below or inside).
       for (const other of realtime?.remotes(performance.now()) ?? []) {
@@ -982,8 +1018,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
             heat: living && living.heat.heat < (bossesJson as unknown as IslesBossesRulesV1).heat.max ? living.heat.heat / (bossesJson as unknown as IslesBossesRulesV1).heat.max : null,
             carried: living?.trophies.carried.length ?? 0, kept: worldProfile?.trophies.length ?? 0,
             taking: living?.trophies.taking ? living.trophies.taking.progress / trophyRules.seconds : null,
-            trophyHere: living && !living.trophies.taking ? !!islesTrophyTargetV1(living.trophies, trophyRules,
-              [...islesPeopleViewV1(living.people), ...islesFaunaViewV1(living.fauna)].filter(item => item.dead), actor) : false,
+            trophyHere: living && !living.trophies.taking ? !!islesTrophyTargetV1(living.trophies, trophyRules, nearbyTrophyBodies(), actor) : false,
             vehicles: living?.vehicles.length ?? 0, people: living ? islesPeopleViewV1(living.people).filter(person => !person.dead).length : 0,
             alert: living ? islesPeopleAlertV1(living.people).level : 0, animals: living ? islesFaunaViewV1(living.fauna).filter(a => !a.dead).length : 0,
             honor: Math.round(worldProfile?.honor ?? living?.honor ?? 0), reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, saved: saveNote, health: living ? Math.max(0, living.health) / livingJson.hunter.health : 1, log: living?.log.slice() ?? []};
