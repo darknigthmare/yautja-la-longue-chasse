@@ -70,6 +70,7 @@ try {
     assert(await action.isDisabled(), "Le geste est refusé depuis le repère précédent.");
     if (signal.id === "oseris-sonde" && step === 0) await marker(signal.id).click();
     else await receipt(signal.id).locator("[data-orbital-course]").click();
+    assert(await stage().evaluate(element => element === document.activeElement), "Le pilote conserve le focus de la carte.");
     await stage().locator('[data-flight-mode="manual"]').waitFor();
     await page.waitForFunction(({ id, order }) =>
       document.querySelector('[data-orbital-receipt="' + id + '"] [data-orbital-order="' + order + '"]')?.disabled === false,

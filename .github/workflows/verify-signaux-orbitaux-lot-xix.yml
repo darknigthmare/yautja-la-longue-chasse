@@ -12,13 +12,13 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: '5d89b787cb1726a876920eee7c4d52e61371ea6d'
+      ASSET_RACCORDS_SOURCE_COMMIT: '5a297660c3cb719854aa4523852f16b150c2ea52'
       BASE_COMMIT: 'd7abf0121e627ab857ab462461afa267d610a837'
     steps:
       - name: Checkout the exact candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '5d89b787cb1726a876920eee7c4d52e61371ea6d'
+          ref: '5a297660c3cb719854aa4523852f16b150c2ea52'
           persist-credentials: false
           fetch-depth: 12
           filter: blob:none
@@ -367,6 +367,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: orbital-signals-5d89b787cb1726a876920eee7c4d52e61371ea6d
+          name: orbital-signals-5a297660c3cb719854aa4523852f16b150c2ea52
           path: outputs/qa-orbital-signals-v175/
           if-no-files-found: ignore
