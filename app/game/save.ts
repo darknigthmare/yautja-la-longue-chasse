@@ -2506,7 +2506,19 @@ function persistCampaign(
     return failed("read-failed");
   }
 
-  let snapshot = replaceExisting ? requested : settleHonorSourcesV169(requested, previous);
+  let snapshot = requested;
+  if (!replaceExisting) {
+    const earth = requested.earthV171;
+    if (previous && earth?.version === 8 && earth.orders.length !== previous.earthV171?.orders.length) {
+      const honorLoss = inspectEarthOkavangoV171(earth, requested.createdAt).view.field.argos.honorLoss -
+        (previous.earthV171?.version === 8
+          ? inspectEarthOkavangoV171(previous.earthV171, previous.createdAt).view.field.argos.honorLoss : 0);
+      if (honorLoss > 0) snapshot = {
+        ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, snapshot.profile.honor - honorLoss) },
+      };
+    }
+    snapshot = settleHonorSourcesV169(snapshot, previous);
+  }
   if (coopReward) {
     // Award only against the current, already persisted guest campaign.
     if (!previous || previousPrimarySerialized === null || previousSerialized !== previousPrimarySerialized ||

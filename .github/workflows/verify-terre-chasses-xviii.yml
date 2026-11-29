@@ -1,0 +1,53 @@
+name: Terre XVIII · Duels, sauvegardes et retour
+on:
+  push:
+    branches: [codex/verify-terre-chasses-xviii]
+permissions:
+  contents: read
+jobs:
+  terre:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /types/
+            /tests/
+            /scripts/
+            /desktop/
+            /worker/
+            /build/
+            /public/game/
+            !/public/game/**/*.webp
+            !/public/game/**/*.png
+            !/public/game/**/*.mp4
+            !/public/game/**/*.ogg
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/planets/earth/ne_110m_land.geojson
+            /public/audio/manifest.json
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Rejouer les journaux Terre, ARGOS et Thar-Kesh
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/earth-field-*.test.mjs tests/earth-okavango-v171.test.mjs tests/earth-argos-escape.test.mjs
+      - name: Rejouer Sol et ses nouvelles chasses dans Chromium
+        run: node scripts/qa-earth-okavango-browser-v171.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sol-terre-qualification
+          path: outputs/qa-earth-okavango-v171/
+          if-no-files-found: ignore

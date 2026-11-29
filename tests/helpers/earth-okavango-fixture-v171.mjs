@@ -4,8 +4,8 @@ import { firstVoyageAdmissionV173, OWNER, qa, SHIP, saves } from "./first-inters
 export { OWNER, qa, SHIP, saves };
 const voyage = qa.load("app/game/systems/firstInterstellarV173.ts");
 
-export function okavangoAdmissionV171({ returned = true } = {}) {
-  const fixture = firstVoyageAdmissionV173({ prepared: true });
+export function okavangoAdmissionV171({ returned = true, seed } = {}) {
+  const fixture = firstVoyageAdmissionV173({ prepared: true, seed });
   if (!returned) return fixture;
   const access = voyage.firstInterstellarAccessV173(fixture.save, SHIP, true, null);
   assert.equal(access.allowed, true);
@@ -25,7 +25,7 @@ export function okavangoAdmissionV171({ returned = true } = {}) {
   play({ kind: "plan", route: "direct" }, ...times(4, walk(1)), { kind: "launch" },
     steer(-1), beacon, steer(1), steer(1), beacon, steer(-1), beacon,
     ...times(3, mooring({ type: "lateral", direction: -1 })), mooring({ type: "align" }));
-  const { flight } = voyage.inspectFirstInterstellarV173(state, OWNER).view;
+  const { flight } = voyage.inspectFirstInterstellarV173(state, fixture.save.createdAt).view;
   play(...times(flight.speed - 1, mooring({ type: "speed", direction: -1 })),
     ...times(flight.distance / 10, mooring({ type: "advance" })),
     mooring({ type: "lock", index: 0 }), mooring({ type: "lock", index: 1 }),

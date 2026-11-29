@@ -14,6 +14,7 @@ import {
   EARTH_FIELD_ROUTES, earthFieldAdmissionBlocker, earthFieldContract, earthFieldProgressBlocker,
   type EarthFieldAdmission, type EarthFieldJournal, type EarthFieldOrder,
 } from "./systems/earthFieldJournal";
+import { tharKeshWitnessFrame } from "./systems/earthFieldTharKesh";
 import styles from "./EarthFieldPanel.module.css";
 
 const directionKeys = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" } satisfies Record<string, EarthFieldDirection>;
@@ -87,6 +88,7 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
   const huntPending = earthFieldHuntPending(view);
   useEffect(() => { if (!blocked && !huntPending) board.current?.focus({ preventScroll: true }); }, [blocked, contract.id, huntPending]);
   const goal = earthFieldGoal(contract, view);
+  const witness = tharKeshWitnessFrame(contract.id, view);
   const blocker = earthFieldInteractionBlocker(contract, view);
   const modeOptions = contract.visorModes ?? Object.keys(EARTH_FIELD_MODES) as EarthFieldMode[];
   const position = { "--field-columns": Math.max(...contract.tiles.map(row => row.length)) } as CSSProperties;
@@ -122,10 +124,14 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
           const target = goal?.at.x === x && goal.at.lane === lane;
           const exit = contract.exits.some(gate => gate.x === x && gate.lane === lane);
           const danger = !huntPending && reachable && earthFieldDangerAt(contract, view, point);
+          const hunterContact = witness?.hunter.x === x && witness.hunter.lane === lane;
+          const quarryContact = witness?.quarry?.x === x && witness.quarry.lane === lane;
           return <div className={styles.tile} key={x + ":" + lane} aria-hidden
             style={{ gridRow: lane + 1, gridColumn: x + 1 }}
             data-blocked={!reachable} data-cover={tile === "+"} data-target={target} data-exit={exit} data-danger={danger}>
             {target && <span title={goal.label}>◆</span>}{exit && <span title="Dépôt">⌂</span>}{danger && <span title="Danger au prochain tour">!</span>}
+            {hunterContact && <span className={styles.contact} data-field-contact="hunter" title="Thar-Kesh">T</span>}
+            {quarryContact && <span className={styles.contact} data-field-contact="quarry" title="Proie">P</span>}
             {here && <div className={styles.hunter} data-crouched={view.crouched}>
               <HomeworldModularHunter className={styles.hunterParts} appearance={appearance} morphId={appearance.bodyMorphId}
                 dreadStyleId={appearance.dreadStyleId} showArmor armorId={loadout.armorId} hasWristblades={loadout.weaponIds.includes("wristblades")} />
@@ -134,7 +140,8 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
         }))}
       </div>
     </div>
-    <p className={styles.legend}>◆ Objectif · ⌂ Dépôt · ! Danger au prochain tour</p>
+    <p className={styles.legend}>◆ Objectif · ⌂ Dépôt · ! Danger au prochain tour{witness && " · T Thar-Kesh · P Proie"}</p>
+    {witness && <p role="status" className={styles.legend}>{witness.cue}</p>}
     {huntPending && contract.hunt && view.hunt
       ? <EarthFieldHuntPanel hunt={contract.hunt} state={view.hunt} blocked={blocked}
           onAction={action => send({ kind: "hunt-act", action })} onWithdraw={() => send({ kind: "withdraw" })} />
