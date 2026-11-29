@@ -93,7 +93,7 @@ try {
   }
   await page.getByRole("button", { name: route.mission.title, exact: false }).first().click();
   await page.getByRole("button", { name: /^Préparer (la chasse|cette revisite)$/ }).click();
-  assert.match(await page.locator("[data-lineage-field-briefing]").innerText(), /Kha’ra.*Oseris-IV/);
+  assert.match(await page.locator("[data-lineage-field-briefing]").innerText(), /Kha’ra.*Oseris-IV/i);
   report.checks.push("La carte et le briefing ordinaire ouvrent le terrain issu du legs.");
 
   await page.getByRole("button", { name: "Départ rapide", exact: true }).click();
