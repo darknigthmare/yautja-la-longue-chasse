@@ -50,8 +50,8 @@ export default function WarpPlainsScene({ record, identity, onAction }: {
       <span className={shared.landmark} style={{ left: positionAt(0), bottom: floor }} data-near={at === 0}>Ancre Warp</span>
       {stage !== "returned" && <span className={shared.landmark} style={{ left: positionAt(stop.position), bottom: floor }}
         data-near={at === stop.position}>{stop.landmark}</span>}
-      <WarpWalker identity={{ ...identity, loadout: { ...identity.loadout, weaponIds: [], gearIds: [] } }}
-        position={at} facing={facing} limit={W04_PLAINS_LIMIT} floor={floor} inset={10} crouched={crouched} />
+      <WarpWalker identity={identity}
+        position={at} facing={facing} limit={W04_PLAINS_LIMIT} floor={floor} inset={10} crouched={crouched} lightLoadout />
     </div>
     <div className={shared.actions} role="group" aria-label="Déplacements et gestes dans les Plaines">
       <button type="button" data-plains-walk="left" disabled={at === 0} onClick={() => move(-1)}>Marcher à gauche</button>
