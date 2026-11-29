@@ -73,7 +73,8 @@ export function buildPriorityLotsWorkbook(input) {
   if (
     input?.version !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(input.date) ||
     !Number.isFinite(Date.parse(input.date)) || new Date(input.date).toISOString().slice(0, 10) !== input.date ||
-    !/^[a-f0-9]{40}$/.test(input.baseCommit) || !Array.isArray(input.lots) || input.lots.length !== PRIORITIES.length
+    !/^[a-f0-9]{40}$/.test(input.baseCommit) || !Array.isArray(input.lots) || input.lots.length !== PRIORITIES.length ||
+    (input.excelFilterDatabase !== undefined && typeof input.excelFilterDatabase !== 'boolean')
   ) throw new TypeError('Invalid priority lots metadata');
 
   const byPriority = new Map();
@@ -116,6 +117,7 @@ export function buildPriorityLotsWorkbook(input) {
     maxRowHeight: 409,
     fitToPage: true,
     compactInlineText: true,
+    excelFilterDatabase: input.excelFilterDatabase === true,
     displayRow: (_sheet, row) => row,
     styleValue: (_value, alternate) => alternate ? 4 : 0,
     rowLinks: (row, sheet) => {
