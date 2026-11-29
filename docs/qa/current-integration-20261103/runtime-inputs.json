@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 2911,
-  "bytes": 1290675385,
+  "bytes": 1290687915,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1795,8 +1795,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 79741,
-      "sha256": "083373f5d55437ad10103060ae8e31384a8f3163245349d29eac8fe6ecf0b509"
+      "bytes": 81787,
+      "sha256": "27765c8be15d1dbdc027855f324c287a0ff281548bf45bc4dd100182f5920919"
     },
     {
       "path": "app/game/JungleHunterLayeredV134.module.css",
@@ -3175,8 +3175,8 @@
     },
     {
       "path": "app/game/data/islesLivingWorldV1.json",
-      "bytes": 75974,
-      "sha256": "aad88c2e867dc03b3d2ed6652e5ad7f6a8a3823abfd844a0c1a60c17bba972f1"
+      "bytes": 77929,
+      "sha256": "c590af05b2a685566d23347aa42a9c11ae537b7d7ae28d7aa5eac839c63c5dc2"
     },
     {
       "path": "app/game/data/islesMapTestV1.json",
@@ -3880,8 +3880,8 @@
     },
     {
       "path": "app/game/isles/islesFaunaV1.ts",
-      "bytes": 38937,
-      "sha256": "1ded025d981aee7526e0c5d9eb9deb0301cf4a8f16443cf8b381b578d3d7c108"
+      "bytes": 47466,
+      "sha256": "73a649fbe945069fe7518bacef951422fd8fecbb1e0b3a84ba52d7ac0e716089"
     },
     {
       "path": "app/game/isles/islesFreeHuntV1.ts",

@@ -468,6 +468,27 @@ try {
   assert.ok(ended.mission.id === null && ended.done['I-MP-02'] === 'done', 'mission accomplie : ' + JSON.stringify(ended));
   step('mission I-MP-02 Les enclos : lodge, archives (G), départ ; gardée dans le profil', {hud: missionHud, log: ended.log.slice(-2)});
 
+  // --- Living wildlife: the legendary lion of Tallgrass, Hale's Pride, met on the days it roams the savanna.
+  await go('14.1', 'Tallgrass');
+  const prideDay = await hook(isles => isles.legendaryDay('hales-pride', 1));
+  assert.ok(prideDay !== null);
+  // Clock: hour = 6 + seconds / 60; the day starts at 6 h. Noon of that day.
+  await hook((isles, day) => { isles.calm(); isles.clock((day * 24 + 12 - 6) * 60); isles.advance(1); }, prideDay);
+  let pride = null;
+  for (let tries = 0; tries < 8 && !pride; tries++) {
+    pride = await hook(isles => isles.fauna().find(a => a.id === 'leg:hales-pride') ?? null);
+    if (!pride) await hook(isles => isles.advance(1));
+  }
+  assert.ok(pride, 'Hale\'s Pride rôde sur la savane le jour ' + prideDay);
+  await hook((isles, a) => { isles.place(a.x - 9, a.z - 9); isles.actor().facing = Math.PI / 4; }, pride);
+  await page.mouse.move(640, 360);
+  for (let notch = 0; notch < 6; notch++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(100); }
+  await page.waitForTimeout(2000);
+  await shot('48-tallgrass-hales-pride');
+  for (let notch = 0; notch < 6; notch++) { await page.mouse.wheel(0, 400); await page.waitForTimeout(80); }
+  step('faune vivante : Hale\'s Pride, lion légendaire de Tallgrass', {day: prideDay, label: pride.label, health01: pride.health01});
+  await hook(isles => isles.calm());
+
   // --- Events: the eruption of the Ember (ash, lava bombs near the summit), the escape of Blackrock (armed mutineers).
   await go('3.1', 'Ember');
   await hook(isles => { isles.calm(); isles.event('eruption-ember'); isles.advance(1); });

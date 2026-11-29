@@ -1183,6 +1183,17 @@
    "ironhook": {"zone": ["container", "barrel", "car"], "road": ["car", "container"]}
   }
  },
+ "predation": {"note": "un prédateur calme et actif choisit une proie de sa liste à moins de `meters` (une fois toutes les `startSeconds` en moyenne), sa meute le suit ; la proie fuit à `fleeMeters` ; il abandonne après `giveUpSeconds`, mange `feedSeconds` après une mise à mort (docs/campagne/ISLES_MONDE_VIVANT_20261128.md, 7.4)", "meters": 60, "startSeconds": 20, "fleeMeters": 30, "giveUpSeconds": 12, "feedSeconds": 40,
+  "preys": {"lion": ["antilope", "buffle"], "hyene": ["antilope"], "guepard": ["antilope"], "loup": ["cerf", "chevre"], "loup-arctique": ["phoque"], "ours-polaire": ["phoque", "morse"], "ours-brun": ["cerf", "sanglier"], "jaguar": ["singe", "sanglier"], "requin": ["raie", "tortue"], "chien-errant": ["rat"]}},
+ "migration": {"note": "le centre où broute un troupeau tourne sur un cercle de `meters` (par espèce) en `hoursPerRound` heures de jeu, avec une phase propre à chaque troupeau", "hoursPerRound": 48,
+  "meters": {"antilope": 900, "cheval-sauvage": 800, "buffle": 700, "cerf-des-landes": 500, "cerf": 400, "mouflon": 300}},
+ "legendaries": [
+  {"id": "hales-pride", "name": "Hale's Pride", "species": "lion", "island": "tallgrass", "zone": "14.1", "chance": 0.5, "health": 2.5, "damage": 1.5, "honor": 4},
+  {"id": "vieille-griffe", "name": "Vieille-Griffe", "species": "ours-brun", "island": "hollowpine", "zone": "2.2", "chance": 0.34, "health": 2, "damage": 1.4, "honor": 4},
+  {"id": "roi-des-glaces", "name": "Roi-des-Glaces", "species": "ours-polaire", "island": "frost-isle", "zone": "13.3", "chance": 0.34, "health": 2, "damage": 1.4, "honor": 4},
+  {"id": "fantome-des-canyons", "name": "Fantôme-des-Canyons", "species": "puma", "island": "redmesa", "zone": "1S.1", "chance": 0.34, "health": 2.5, "damage": 1.5, "honor": 4},
+  {"id": "machoire-noire", "name": "Mâchoire-Noire", "species": "alligator", "island": "saltmarsh", "zone": "12.1", "chance": 0.34, "health": 2, "damage": 1.5, "honor": 4}
+ ],
  "events": {"note": "événements tirés jour après jour à partir de la graine (islesEventsV1.ts) ; `chance` : probabilité d'un jour donné ; `startHour` et `hours` en heures de jeu ; `zones` : tables de population pendant l'événement (`replace` ignore la table du gabarit, `perCell` la densité) ; `weather` : temps forcé sur l'île ; `hazard` : bombes de lave autour d'une zone", "forceable": ["evasion-blackrock", "eruption-ember", "battue-hollowpine", "battue-garrigue", "battue-tallgrass"], "list": [
   {"id": "evasion-blackrock", "label": "évasion de Blackrock", "island": "blackrock", "chance": 0.25, "startHour": 22, "hours": 6, "start": "Évasion à Blackrock : des détenus armés tiennent la prison.", "end": "Blackrock : les gardiens ont repris la prison.",
    "zones": {"B.1": {"day": {"mutin": 5, "detenu": 2, "gardien-prison": 3}, "night": {"mutin": 5, "detenu": 2, "gardien-prison": 3}, "replace": true, "perCell": 0.7}}},

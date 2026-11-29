@@ -435,6 +435,43 @@ Certaines bêtes ne rapportent rien mais changent la chasse : elles donnent l'al
 
 ---
 
+### 7.4 La faune vivante
+
+**Décision du 29 novembre** (« Faune vivante »). Les animaux vivent entre eux, sans attendre le chasseur. Les données sont dans les clés `predation`, `migration` et `legendaries` du fichier du monde vivant, et le code dans `islesFaunaV1.ts`.
+
+**Prédation.** Un prédateur actif et calme, qui n'a pas le chasseur en tête, cherche une proie de sa liste à moins de 60 m.
+- **La chasse.** Il la choisit au hasard des pas, en moyenne une fois toutes les 20 secondes. Sa meute le suit, et il la poursuit à pleine vitesse.
+- **Fuite ou mise à mort.** La proie le voit à 30 m et fuit. Si elle le distance pendant 12 s, il abandonne. S'il l'atteint, elle meurt : le corps reste au sol et l'animal revient au bout de vingt minutes, comme ceux que tue le chasseur.
+- **Le repas.** Le prédateur mange ensuite 40 s sur place. Pendant ce temps il reste à terre et ne chasse plus. Le corps et le repas sont des signes à lire pour le chasseur.
+
+| Prédateur | Proies |
+| --- | --- |
+| lion | antilope, buffle |
+| hyène | antilope |
+| guépard | antilope |
+| loup | cerf, chèvre |
+| loup arctique | phoque |
+| ours polaire | phoque, morse |
+| ours brun | cerf, sanglier |
+| jaguar | singe, sanglier |
+| requin | raie, tortue |
+| chien errant | rat |
+
+**Migration.** Les troupeaux ne restent pas au même endroit. Le centre autour duquel ils broutent tourne lentement sur un cercle, en un tour toutes les 48 heures de jeu. Chaque troupeau a sa phase, tirée de son nom. Rayon du cercle : antilope 900 m, cheval sauvage 800 m, buffle 700 m, cerf des landes 500 m, cerf 400 m, mouflon 300 m. Les autres espèces gardent leur place.
+
+**Animaux légendaires.** Il y en a un par île qui en a un, une seule fois par partie (`legendariesTaken` du profil).
+- **Quand.** Il apparaît certains jours, tirés de la graine, quand le chasseur passe à moins de 300 m de sa zone.
+- **Ses forces.** Il a plus de vie, frappe plus fort et rapporte plus d'honneur.
+- **Le trophée.** Il porte son nom, et l'abattre l'inscrit au profil.
+
+| Légendaire | Espèce | Île, zone | Chance par jour | Vie | Dégâts | Honneur |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hale's Pride | lion | Tallgrass, 14.1 La savane | 1 jour sur 2 | × 2,5 | × 1,5 | × 4 |
+| Vieille-Griffe | ours brun | Hollowpine, 2.2 Montagne et lac | 1 jour sur 3 | × 2 | × 1,4 | × 4 |
+| Roi-des-Glaces | ours polaire | Frost Isle, 13.3 Le glacier | 1 jour sur 3 | × 2 | × 1,4 | × 4 |
+| Fantôme-des-Canyons | puma | Redmesa, 1S.1 Désert ouvert et canyons | 1 jour sur 3 | × 2,5 | × 1,5 | × 4 |
+| Mâchoire-Noire | alligator | Saltmarsh, 12.1 Les bayous | 1 jour sur 3 | × 2 | × 1,5 | × 4 |
+
 ## 8. Flore
 
 ### 8.1 Les seize entrées
