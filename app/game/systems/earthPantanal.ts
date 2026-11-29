@@ -3,8 +3,8 @@ export const PANTANAL_DEPOSITS = {
   forest: { x: 0, lane: 0, name: "Forêt-galerie", detail: "Accès court à la vanne, menacé par le front." },
   river: { x: 8, lane: 1, name: "Bras de rivière", detail: "Repli à l’eau, plus éloigné de la ferme." },
 } as const;
-export const PANTANAL_FARM = { x: 3, lane: 0 };
-export const PANTANAL_TRACK = { x: 6, lane: 1 };
+export const PANTANAL_FARM = { x: 3, lane: 0 } as const;
+export const PANTANAL_TRACK = { x: 6, lane: 1 } as const;
 export const PANTANAL_MODES = { normal: "Vue normale", thermal: "Thermique", movement: "Mouvement" } as const;
 
 const directions = ["west", "east", "north", "south"] as const;
