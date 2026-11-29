@@ -9082,6 +9082,9 @@ function updatePlayer(
         action === "hang" ? "Suspension interrompue" : "Prélèvement interrompu";
       state.huntRites = { ...state.huntRites, operation: null };
       state.riteOperationDamageStart = null;
+      // The menu of the body closes too: an open menu would still refuse the action that interrupted it (the Medicomp
+      // is refused while a body menu is open), and the hunter could not resume it at its ordinary cost.
+      state.riteMenuCorpseId = null;
       announce(state, `${interruption} : le chasseur reprend son action.`, 2.4);
     }
   }

@@ -306,12 +306,19 @@ for(const [name,action,prepare,held] of [
   f.frame();control.frame();
   assert.equal(f.state.huntRites.operation,null);
   assert.equal(f.state.riteOperationDamageStart,null);
+  assert.equal(f.state.riteMenuCorpseId,null,"the menu of the body closes with the interrupted preparation");
   assert.equal(f.state.huntRites.corpses[0].flayed,false);
   assert.deepEqual(plain(f.state.huntRites.completedEventIds),[]);
   assert.equal(f.drop.collected,false);
   assert.deepEqual(plain(f.save.inventory),originalInventory,"an interrupted preparation never grants a skin or tool");
   assert.deepEqual(fieldResources(f),fieldResources(control),"the original action keeps its normal single cost");
-  if(action==="heal")assert.equal(f.state.player.medicomps,medicompsBefore-1);
+  // The Backpack Medicomp is a field treatment (hunt-medicomp-runtime.test.mjs): the press starts its preparation, and the
+  // charge is spent once the preparation ends — exactly as for a hunter who was not flaying.
+  if(action==="heal"){
+    assert.equal(f.state.player.medicompTreatment?.phase,"preparation");
+    assert.equal(f.state.player.medicomps,medicompsBefore);
+    assert.deepEqual(plain(f.state.player.medicompTreatment),plain(control.state.player.medicompTreatment));
+  }
 });
 test("a quiet production player frame preserves flaying and its following simulation tick advances the gesture",()=>{
   const f=fixture({owned:true}),handler=riteHandler(f);

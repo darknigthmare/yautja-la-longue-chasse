@@ -21,6 +21,14 @@ function runtimeFunction(name, dependencies = {}) {
   return runInNewContext(`${code}\n${name};`, dependencies);
 }
 
+// The wristcomp of the hunt (huntWristcomp.ts) is a real dependency of the scan: its costs, ranges and journal.
+const wristcompBuild = await build({
+  stdin: { contents: 'export * from "./systems/huntWristcomp";',
+    resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), loader: "ts" },
+  bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
+});
+const wristcomp = await import("data:text/javascript;base64," + Buffer.from(wristcompBuild.outputFiles[0].text).toString("base64"));
+
 const harvestBuild = await build({
   stdin: { contents: 'export * from "./systems/trophyHarvestV111"; export * from "./systems/anatomyHarvestV112";',
     resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), loader: "ts" },
@@ -61,6 +69,9 @@ for (const sensor of ["playerScan", "revealWithinEffect"]) {
     const scan = runtimeFunction(sensor, {
       distance, queueSound() {}, addHonor() {}, announce() {},
       honorRuleEventId: (rule) => rule.id,
+      WRISTCOMP_SCAN: wristcomp.WRISTCOMP_SCAN, EMPTY_WRISTCOMP: wristcomp.EMPTY_WRISTCOMP,
+      recordWristcompReading: wristcomp.recordWristcompReading,
+      riteSourceLabelV77: (id) => id, describeBossAudioDecoy: () => "",
     });
     const prey = [enemy("present"), enemy("delayed", { active: false }), enemy("dead", { alive: false }), enemy("far", { x: 900 })];
     const state = {
@@ -70,7 +81,9 @@ for (const sensor of ["playerScan", "revealWithinEffect"]) {
     };
     if (sensor === "playerScan") {
       scan(state, { honorRules: [] });
-      assert.equal(state.player.energy, 92);
+      assert.equal(state.player.energy, 100 - wristcomp.WRISTCOMP_SCAN.signatures.cost);
+      // The reading goes to the wristcomp journal: the trace and the one prey present in range.
+      assert.deepEqual(state.wristcomp.journal.map(({ id }) => id).sort(), ["contact:present", "signature:trace"]);
     } else {
       assert.equal(scan(state, { origin: { x: 20, y: 20 }, radiusPx: 470 }), 2);
     }
