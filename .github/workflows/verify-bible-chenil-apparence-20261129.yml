@@ -1,0 +1,50 @@
+name: Bible · recette de l’apparence du chenil
+on:
+  push:
+    branches: [codex/verify-bible-chenil-apparence-20261129]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7db7bfcc97c89c5b76e91889b31a370da583459d
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: |
+          test "$(git rev-parse HEAD)" = '7db7bfcc97c89c5b76e91889b31a370da583459d'
+          node --check scripts/qa-hound-kennel-20261128.mjs
+          node --experimental-strip-types --test tests/hunting-hounds-v147.test.mjs
+          npx eslint app/game/HoundAppearanceEditor.tsx app/game/HoundKennelPanelV147.tsx app/game/HuntCanvas.tsx app/game/houndAppearanceCanvas.ts app/game/systems/houndAppearance.ts app/game/systems/houndKennelV147.ts app/game/systems/huntingHoundsV147.ts scripts/qa-hound-kennel-20261128.mjs tests/hunting-hounds-v147.test.mjs
+          npm run typecheck
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7db7bfcc97c89c5b76e91889b31a370da583459d
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Jouer le chenil natif puis reprendre son compagnon en chasse
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+          KENNEL_QA_OUTPUT: outputs/qa-hound-kennel-appearance
+        run: |
+          test "$(git rev-parse HEAD)" = '7db7bfcc97c89c5b76e91889b31a370da583459d'
+          node scripts/qa-hound-kennel-20261128.mjs
+      - name: Publier le rapport et les captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hound-kennel-appearance-chromium
+          path: outputs/qa-hound-kennel-appearance
+          if-no-files-found: warn
+          retention-days: 30
