@@ -125,6 +125,7 @@ import {
   type HunterLorePresetId,
 } from "./hunterLore";
 import { ENEMY_V7_DEFINITIONS } from "./enemyRosterV7";
+import { normalizeHunterArmorPlateStyles } from "./hunterArmorAppearance";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
   normalizePieceColorsV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { SKIN_PATTERN_IDS_V146, applyHeavyWearV146, earnedCosmeticsV146,
@@ -771,6 +772,8 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   };
   // V146 fields are written only when present, so older appearances keep
   // their exact shape (and their bytes) after normalisation.
+  const armorPlateStyles = normalizeHunterArmorPlateStyles(source.armorPlateStyles);
+  if (armorPlateStyles) appearance.armorPlateStyles = armorPlateStyles;
   const piecesV146 = normalizePieceColorsV146(source.piecesV146);
   if (Object.keys(piecesV146).length) appearance.piecesV146 = piecesV146;
   const lightsV146 = normalizeLightsV146(source.lightsV146);
@@ -807,7 +810,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
     // A legendary id describes the complete authored plate, never a label
     // that can remain attached to a manually altered combination of modules.
     if (!matchesAuthoredModules || hasCustomChromaticsV113(appearance.chromaticsV113) ||
-      hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
+      armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
       appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined) appearance.presetId = "custom";
   }
 

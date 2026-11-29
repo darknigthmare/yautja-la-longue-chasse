@@ -10,6 +10,7 @@ import type {
   BiomaskId,
   DreadStyleId,
   GearId,
+  HunterAppearance,
   HunterArmorStyleId,
   HunterBodyMorphId,
   WeaponId,
@@ -18,6 +19,7 @@ import { preservedBiomaskV62, referenceBiomaskV62, referenceBiomaskPathV62 } fro
 import { conceptBiomaskV133 } from "./conceptBiomasksV133.ts";
 import {conceptMaskRigPlacementV137} from "./conceptMaskFitV137.ts";
 import { hunterHeadArtV62, type HunterLayerPlacement } from "./hunterHeadArtV62.ts";
+import type { HunterArmorPlateSlot, HunterArmorPlateStyles } from "./hunterArmorAppearance";
 
 export const HUNTER_ASSET_ROOT =
   "/game/assets/v2/actors/yautja/hunter" as const;
@@ -171,21 +173,20 @@ export function hunterTrophyPath(moduleId: string): string {
   return `${HUNTER_ASSET_ROOT_V3}/trophies/registered/${moduleId}.webp`;
 }
 
-export const HUNTER_ARMOR_MODULES: Readonly<
-  Record<
-    HunterArmorStyleId,
-    {
-      chest: string;
-      shoulder: string;
-    }
-  >
-> = {
+export const HUNTER_ARMOR_MODULES: Readonly<Record<HunterArmorStyleId, Required<HunterArmorPlateStyles>>> = {
   classic: { chest: "chest-classic", shoulder: "shoulder-classic" },
   city: { chest: "chest-city", shoulder: "shoulder-classic" },
   avp: { chest: "chest-avp", shoulder: "shoulder-avp" },
   super: { chest: "chest-super", shoulder: "shoulder-super" },
   feral: { chest: "chest-classic", shoulder: "shoulder-feral" },
 };
+
+export function hunterArmorPlate<Slot extends HunterArmorPlateSlot>(
+  appearance: Partial<Pick<HunterAppearance, "armorStyleId" | "armorPlateStyles">> | undefined,
+  slot: Slot,
+) {
+  return appearance?.armorPlateStyles?.[slot] ?? HUNTER_ARMOR_MODULES[appearance?.armorStyleId ?? "classic"][slot];
+}
 
 export const HUNTER_GAUNTLET_HINGE = { x: 51, y: 202 } as const;
 

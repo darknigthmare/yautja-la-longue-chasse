@@ -90,7 +90,7 @@ import {
   type RigPoint,
 } from "./hunterRig";
 import {
-  HUNTER_ARMOR_MODULES,
+  hunterArmorPlate,
   HUNTER_BODY_PART_BONES,
   HUNTER_BODY_PART_IDS,
   HUNTER_EQUIPMENT_V3,
@@ -4542,7 +4542,7 @@ function drawHunterLayered(
     filter: armorTint, chromatics: { appearance, channel: "armor", piece: "shoulder" }, wear: wearFor("shoulder"),
     // Mirrored onto the deltoid, per-morph scale included.
     registration: hunterShoulderPlateMatrixV145(appearance.bodyMorphId),
-    clip: HUNTER_ARMOR_KEEP_CLIP_V145[HUNTER_ARMOR_MODULES[appearance.armorStyleId].shoulder],
+    clip: HUNTER_ARMOR_KEEP_CLIP_V145[hunterArmorPlate(appearance, "shoulder")],
   };
   const frontLegPlates = loadout.armorId === "scout" ? [] : [
     { image: assets.hunterArmor.thigh, bone: "legFrontUpper" as const, limb: "thigh-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "thigh" as const }, wear: wearFor("thigh") } },
@@ -12309,8 +12309,8 @@ export default function HuntCanvas({
       }
       queueImage(hunterDreadPath(look.dreadStyleId), image => { bank.hunterDreads = image; });
       if (look.biomaskId) queueImage(hunterMaskRigPath(look.biomaskId), image => { bank.hunterMask = image; });
-      const modules = HUNTER_ARMOR_MODULES[look.armorStyleId];
-      const paths: Record<HunterArmorAssetId, string> = { chest: hunterArmorPath(modules.chest), shoulder: hunterArmorPath(modules.shoulder),
+      const paths: Record<HunterArmorAssetId, string> = {
+        chest: hunterArmorPath(hunterArmorPlate(look, "chest")), shoulder: hunterArmorPath(hunterArmorPlate(look, "shoulder")),
         belt: hunterArmorPath('belt'), bracer: hunterArmorPath('bracer'), thigh: hunterArmorPath('thigh'), knee: hunterArmorPath('knee'),
         thighLower: hunterArmorPath('thigh-lower'), shin: hunterArmorPath('shin') };
       for (const [part, path] of Object.entries(paths) as [HunterArmorAssetId, string][])
@@ -12323,10 +12323,9 @@ export default function HuntCanvas({
         queueImage(hunterRegisteredAssetPath('gear', gear), image => { bank.hunterGear[gear] = image; });
     }
 
-    const armorModules = HUNTER_ARMOR_MODULES[appearance.armorStyleId];
     const armorPaths: Record<HunterArmorAssetId, string> = {
-      chest: hunterArmorPath(armorModules.chest),
-      shoulder: hunterArmorPath(armorModules.shoulder),
+      chest: hunterArmorPath(hunterArmorPlate(appearance, "chest")),
+      shoulder: hunterArmorPath(hunterArmorPlate(appearance, "shoulder")),
       belt: hunterArmorPath("belt"),
       bracer: hunterArmorPath("bracer"),
       thigh: hunterArmorPath("thigh"),
