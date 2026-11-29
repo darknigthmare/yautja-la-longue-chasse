@@ -16,7 +16,7 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: 'ca6f5d27193e9502a5db7f6d95cf32ea6bdff0cc'
+      ASSET_RACCORDS_SOURCE_COMMIT: 'f8b68703c1383967cfb43374959978ba401132d2'
       CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
       PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
       AUDIT_CHROME_CHANNEL: chrome
@@ -24,12 +24,12 @@ jobs:
       YAUTJA_QA_BASE_URL: http://127.0.0.1:3121
       YAUTJA_QA_MODE: compiled-app
       AUDIT_CHROME_EXECUTABLE: /usr/bin/google-chrome
-      YAUTJA_QA_RUNTIME_COMMIT: 'ca6f5d27193e9502a5db7f6d95cf32ea6bdff0cc'
+      YAUTJA_QA_RUNTIME_COMMIT: 'f8b68703c1383967cfb43374959978ba401132d2'
     steps:
       - name: Checkout the exact candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'ca6f5d27193e9502a5db7f6d95cf32ea6bdff0cc'
+          ref: 'f8b68703c1383967cfb43374959978ba401132d2'
           persist-credentials: false
           fetch-depth: 3
           filter: blob:none
@@ -341,7 +341,7 @@ jobs:
       - name: Jouer en portrait et paysage et reprendre la chasse
         if: ${{ !cancelled() && steps.server.conclusion == 'success' }}
         env:
-          HUNT_MOBILE_QA_COMMIT: 'ca6f5d27193e9502a5db7f6d95cf32ea6bdff0cc'
+          HUNT_MOBILE_QA_COMMIT: 'f8b68703c1383967cfb43374959978ba401132d2'
         run: |
           status=0
           HUNT_MOBILE_QA_ENGINE=chromium node scripts/qa-hunt-mobile-remaining-v112.mjs || status=1
