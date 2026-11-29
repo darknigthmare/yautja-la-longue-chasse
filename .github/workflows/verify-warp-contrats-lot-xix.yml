@@ -12,13 +12,13 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: '25d5c8776941fa3b57e94141d9f80e57eb10b6c9'
+      ASSET_RACCORDS_SOURCE_COMMIT: '68f6a1169d0c04b170586fe3e39fd07a896c8439'
       BASE_COMMIT: 'd7abf0121e627ab857ab462461afa267d610a837'
     steps:
       - name: Checkout the exact candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '25d5c8776941fa3b57e94141d9f80e57eb10b6c9'
+          ref: '68f6a1169d0c04b170586fe3e39fd07a896c8439'
           persist-credentials: false
           fetch-depth: 12
           filter: blob:none
