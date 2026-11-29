@@ -49,6 +49,17 @@ import {
 } from "./galaxyNavigation";
 import { galaxyOrbitRingGeometry } from "./galaxyRegistry";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
+import orbitalStyles from "./OrbitalSignalsV175.module.css";
+import {
+  ORBITAL_SIGNAL_RANGE_V175,
+  orbitalSignalsInV175,
+} from "./systems/orbitalSignalsV175";
+import type {
+  SpacePersonalShipV159,
+  SpaceRoutesActionV159,
+  SpaceRoutesResultV159,
+  SpaceRoutesStateV159,
+} from "./systems/spaceRoutesV159";
 import { calculateMissionMastery, getMissionReplayGoals } from "./missionMastery";
 import replayStyles from "./MissionReplayGoals.module.css";
 import {
@@ -95,6 +106,12 @@ export interface GalaxyMapPanelProps {
   onOpenJustice?: () => void;
   /** V159: poste de route typée, rendu sous la carte (état et écritures tenus par l’hôte). */
   routesPanel?: ReactNode;
+  orbitalLog?: {
+    routes: SpaceRoutesStateV159;
+    ship: SpacePersonalShipV159;
+    disabled: boolean;
+    onAction: (action: SpaceRoutesActionV159) => SpaceRoutesResultV159;
+  };
 }
 
 const MISSION_BY_ID = Object.freeze(
@@ -218,6 +235,7 @@ export default function GalaxyMapPanel({
   justiceControlLabel,
   onOpenJustice,
   routesPanel,
+  orbitalLog,
 }: GalaxyMapPanelProps) {
   const rootRef = useRef<HTMLElement | null>(null);
   const suspendedRef = useRef(suspended);
@@ -227,8 +245,10 @@ export default function GalaxyMapPanel({
   const touchInputRef = useRef<GalaxyFlightPoint>({ x: 0, y: 0 });
   const previousPadButtonsRef = useRef(new Set<string>());
   const flightTargetRef = useRef<{
-    item: GalaxyNavigationItem;
+    id: string;
+    label: string;
     position: GalaxyFlightPoint;
+    signal: boolean;
   } | null>(null);
   const launchActiveRef = useRef<() => void>(() => undefined);
   const navigateBackRef = useRef<() => void>(() => undefined);
@@ -248,6 +268,7 @@ export default function GalaxyMapPanel({
   const [flight, setFlight] = useState(() => initialFlightForLevel(state.level, stageAspect));
   const flightRef = useRef(flight);
   const [flightMessage, setFlightMessage] = useState("Pilotage manuel");
+  const [orbitalMessage, setOrbitalMessage] = useState<string | null>(null);
   const selectedShip = shipForId(selectedShipId);
 
   const clearFlightInputs = useCallback(() => {
@@ -338,6 +359,22 @@ export default function GalaxyMapPanel({
     ? isGalaxyFlightNear(flight.position, activeFlightPosition, 4.5)
     : false;
   const shipVisualPose = galaxyShipTopDownPose(flight.heading);
+  const displayedSystemId = state.level === "system" ? selection.system?.id : null;
+  const systemSignals = displayedSystemId && orbitalLog ? orbitalSignalsInV175(displayedSystemId) : [];
+  const orbitalDenial = orbitalLog && (
+    orbitalLog.ship.docked || !orbitalLog.ship.owned ? orbitalLog.ship.reason ?? "Vaisseau personnel requis."
+      : orbitalLog.ship.shipId !== selectedShipId ? "Sélectionne la coque acquise au chantier naval."
+      : orbitalLog.routes.location.kind === "route" ? "Termine le trajet intersystème."
+      : orbitalLog.routes.currentSystemId !== displayedSystemId ? "Rejoins ce système avec le registre des routes."
+      : null
+  );
+  const orbitalEntries = systemSignals.map(signal => {
+    const receipt = orbitalLog?.routes.orbitalSignals?.find(entry => entry.signalId === signal.id);
+    const step = signal.steps[receipt?.observations.length ?? 0];
+    const target = step && galaxyFlightPointFromMapPosition(step.position, stageAspect);
+    return { signal, receipt, step, near: !!target && isGalaxyFlightNear(flight.position, target, ORBITAL_SIGNAL_RANGE_V175) };
+  });
+  const orbitalControlsDisabled = suspended || !!orbitalLog?.disabled || !!orbitalDenial;
   const keyboardFlightHelp = `Carte ${state.level}. Pilotage : ${controlActionShortcut("galaxy.flyLeft", controlBindings)}, ${controlActionShortcut("galaxy.flyRight", controlBindings)}, ${controlActionShortcut("galaxy.flyUp", controlBindings)}, ${controlActionShortcut("galaxy.flyDown", controlBindings)}. Cibles : ${controlActionShortcut("galaxy.previousTarget", controlBindings)} et ${controlActionShortcut("galaxy.nextTarget", controlBindings)}. Voyager : ${controlActionShortcut("galaxy.activate", controlBindings)}.`;
 
   const navigateBack = useCallback(() => {
@@ -384,6 +421,24 @@ export default function GalaxyMapPanel({
     setFlightMessage("Trajectoire annulée · nouvelle cible sélectionnée");
   }, []);
 
+  const traceFlightTarget = useCallback((id: string, label: string, position: GalaxyFlightPoint, signal = false) => {
+    if (suspendedRef.current) return;
+    if (isGalaxyFlightNear(flightRef.current.position, position, 4.5)) {
+      const next = cancelGalaxyAutopilot(flightRef.current);
+      flightTargetRef.current = null;
+      flightRef.current = next;
+      setFlight(next);
+      setFlightMessage(signal ? `${label} à portée · confirme le geste du relevé` :
+        `${label} à portée · ${controlActionShortcut("galaxy.activate", controlBindings)} / A pour entrer`);
+      return;
+    }
+    const next = engageGalaxyAutopilot(flightRef.current, id);
+    flightTargetRef.current = { id, label, position, signal };
+    flightRef.current = next;
+    setFlight(next);
+    setFlightMessage(`Trajectoire verrouillée : ${label}`);
+  }, [controlBindings]);
+
   const traceRouteToItem = useCallback((item: GalaxyNavigationItem, index: number) => {
     if (suspendedRef.current) return;
     focusItem(index);
@@ -392,23 +447,8 @@ export default function GalaxyMapPanel({
       openItem(item);
       return;
     }
-    const position = galaxyFlightPointFromMapPosition(mapPosition, stageAspectRef.current);
-    if (isGalaxyFlightNear(flightRef.current.position, position, 4.5)) {
-      const next = cancelGalaxyAutopilot(flightRef.current);
-      flightTargetRef.current = null;
-      flightRef.current = next;
-      setFlight(next);
-      setFlightMessage(
-        `${item.label} à portée · ${controlActionShortcut("galaxy.activate", controlBindings)} / A pour entrer`,
-      );
-      return;
-    }
-    const next = engageGalaxyAutopilot(flightRef.current, item.id);
-    flightTargetRef.current = { item, position };
-    flightRef.current = next;
-    setFlight(next);
-    setFlightMessage(`Trajectoire verrouillée : ${item.label}`);
-  }, [controlBindings, focusItem, itemPositions, openItem, supportsFlight]);
+    traceFlightTarget(item.id, item.label, galaxyFlightPointFromMapPosition(mapPosition, stageAspectRef.current));
+  }, [focusItem, itemPositions, openItem, supportsFlight, traceFlightTarget]);
 
   const launchActive = useCallback(() => {
     if (suspendedRef.current) return;
@@ -565,7 +605,7 @@ export default function GalaxyMapPanel({
           current,
           input,
           dt,
-          target ? { id: target.item.id, position: target.position } : null,
+          target ? { id: target.id, position: target.position } : null,
           {
             bounds: {
               minX: 4 * stageAspectRef.current,
@@ -591,7 +631,8 @@ export default function GalaxyMapPanel({
         if (target && current.mode === "autopilot" && next.mode === "manual" && next.targetId === null) {
           flightTargetRef.current = null;
           setFlightMessage(
-            `${target.item.label} à portée · ${controlActionShortcut("galaxy.activate", controlBindings)} / A pour entrer`,
+            target.signal ? `${target.label} à portée · confirme le geste du relevé` :
+              `${target.label} à portée · ${controlActionShortcut("galaxy.activate", controlBindings)} / A pour entrer`,
           );
         }
       }
@@ -835,6 +876,18 @@ export default function GalaxyMapPanel({
             />
           ) : null}
 
+          {!orbitalDenial && orbitalEntries.map(({ signal, step, near }) => step && (
+            <button type="button" className={orbitalStyles.marker} data-orbital-marker={signal.id}
+              data-near={near} key={signal.id} disabled={orbitalControlsDisabled}
+              aria-label={`Tracer l’approche · ${signal.title} · ${step.label}`}
+              style={{ left: `${step.position.x}%`, top: `${step.position.y}%` }}
+              onClick={() => traceFlightTarget(signal.id, signal.title,
+                galaxyFlightPointFromMapPosition(step.position, stageAspectRef.current), true)}>
+              <span aria-hidden="true">◇</span>
+              <span>{signal.title}</span>
+            </button>
+          ))}
+
           {supportsFlight ? (
             <>
               <div
@@ -886,6 +939,42 @@ export default function GalaxyMapPanel({
             </p>
           ) : null}
         </div>
+        {orbitalLog && orbitalEntries.length > 0 && (
+          <section className={orbitalStyles.log} aria-label="Signaux orbitaux">
+            <h2>Signaux orbitaux</h2>
+            {orbitalDenial ? <p>{orbitalDenial}</p> : (
+              <ul>
+                {orbitalEntries.map(({ signal, receipt, step, near }) => (
+                  <li key={signal.id} data-orbital-receipt={signal.id} data-orbital-progress={receipt?.observations.length ?? 0}>
+                    <strong>{signal.title}</strong>
+                    {step ? (
+                      <>
+                        <p>{near ? "Repère à portée" : "Repère sur la carte du système"}</p>
+                        <button type="button" data-orbital-order={step.order}
+                          disabled={orbitalControlsDisabled || !near || flight.mode !== "manual"}
+                          onClick={() => {
+                            if (orbitalControlsDisabled || flightRef.current.mode !== "manual") return;
+                            const aspect = stageAspectRef.current;
+                            const { x, y } = flightRef.current.position;
+                            const result = orbitalLog.onAction({
+                              kind: "orbital-act",
+                              signalId: signal.id,
+                              flightHull: selectedShipId,
+                              observation: { order: step.order, position: { x: x / aspect, y }, aspect },
+                            });
+                            setOrbitalMessage(result.message);
+                          }}>
+                          {step.label}
+                        </button>
+                      </>
+                    ) : <p>{signal.report}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {orbitalMessage && <p role="status">{orbitalMessage}</p>}
+          </section>
+        )}
         <GalaxyRouteDestinationContext.Provider value={previewSystem?.id ?? null}>
           {routesPanel}
         </GalaxyRouteDestinationContext.Provider>
