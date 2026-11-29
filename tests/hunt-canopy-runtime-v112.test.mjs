@@ -473,11 +473,6 @@ test("holding Up during a directional jump reaches the next physical support and
     const next = { ...tree, id: "next-hold-grip", x: tree.x + 277, width: 90, kind: "vine" };
     f.state.world = { ...f.state.world, climbables: [tree, next], platforms: [] };
     player.x = tree.x + tree.width / 2 - player.width / 2;
-    const specimen = {
-      id: "held-flight-cargo", sourceId: "canopy-test-prey", speciesId: "oseris-iv--vineback-grazer",
-      partId: "hide", label: "Pelage", massKg: 2.4, volumeUnits: 3, quality: 74, stage: "raw",
-    };
-    f.state.huntRites = { ...f.state.huntRites, specimensV112: [specimen] };
     f.held.add("right");
     f.held.add("up");
     f.input.pressed.add("jump");
@@ -485,6 +480,11 @@ test("holding Up during a directional jump reaches the next physical support and
     assert.equal(player.climbing, false);
     assert.equal(runtime.currentCanopyNavigationV112(f.state).transferBuffered, true);
     assert.equal(runtime.restoreCheckpoint(f.state, runtime.captureCheckpoint(f.state), "resume").canopyTransfer, undefined);
+    const specimen = {
+      id: "held-flight-cargo", sourceId: "canopy-test-prey", speciesId: "oseris-iv--vineback-grazer",
+      partId: "hide", label: "Pelage", massKg: 2.4, volumeUnits: 3, quality: 74, stage: "raw",
+    };
+    f.state.huntRites = { ...f.state.huntRites, specimensV112: [specimen] };
     for (let tick = 0; tick < 75 && !player.climbing; tick++) f.frame();
     assert.equal(player.climbZoneId, next.id, device);
     assert.equal(runtime.currentCanopyNavigationV112(f.state).transferBuffered, false);
