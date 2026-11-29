@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -21,12 +23,13 @@ export { defaultSave, parseSaveImport } from "./app/game/save";
   },
   bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic",
   external: ["react", "react/jsx-runtime"], logLevel: "silent",
-}).then(async result => {
-  const { createRequire } = await import("node:module");
-  const { runInNewContext } = await import("node:vm");
-  const module = { exports: {} };
-  runInNewContext(result.outputFiles[0].text, { module, exports: module.exports, require: createRequire(import.meta.url) });
-  return module.exports;
+}).then(result => {
+  const compiled = { exports: {} };
+  runInNewContext(result.outputFiles[0].text, {
+    module: compiled, exports: compiled.exports, require: createRequire(import.meta.url),
+    TextEncoder, TextDecoder, URL, URLSearchParams, atob, btoa,
+  });
+  return compiled.exports;
 });
 
 test("each exposed base skin tone and its authored grade survive the campaign archive", async () => {
