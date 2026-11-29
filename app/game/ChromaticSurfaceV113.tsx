@@ -24,9 +24,11 @@ export default function ChromaticSurfaceV113({
 }) {
   const mask = channel === "biomask" ? normalizeHunterChromaticsV113(appearance?.chromaticsV113) : null;
   const zoneColors = mask && appearance ? biomaskZoneColorsV148(appearance, mask.maskHex) : pieceZoneColorsV148(appearance, piece);
+  // Keep the preview's decorative shadow outside the painted source alpha.
   if (mask && (mask.maskMaterialId || hasZoneColorsV148(zoneColors))) return <PieceZoneLayerV148
     src={maskPath} colors={zoneColors} biomaskPalette={mask} placement={placement}
-    piece={piece ?? undefined} style={zoneStyle} base={base} baseFilter={baseFilter} slot={slot} />;
+    piece={piece ?? undefined} style={{ ...zoneStyle, filter: baseFilter ?? zoneStyle?.filter }}
+    base={base} slot={slot} />;
   if (!mask && zoneColors) return <PieceZoneLayerV148 src={maskPath} colors={zoneColors} placement={placement}
     piece={piece ?? undefined} style={zoneStyle} base={base} baseFilter={baseFilter} slot={slot}
     dreadChromatics={piece === "dreads" ? appearance?.chromaticsV113 : undefined} />;
