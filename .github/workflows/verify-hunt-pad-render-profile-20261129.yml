@@ -4,6 +4,7 @@ on:
     branches: [codex/verify-hunt-pad-render-profile-20261129]
 permissions:
   contents: read
+  actions: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -326,6 +327,20 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Recover the previous exact browser receipt
+        uses: actions/download-artifact@v4
+        with:
+          name: hunt-render-profile-20261129
+          path: outputs/prior-hunt-profile/
+          run-id: 46243606009
+          github-token: ${{ github.token }}
+      - name: Display the previous observation and HTTP omissions
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const report = JSON.parse(readFileSync('outputs/prior-hunt-profile/report.json', 'utf8'));
+          console.log(JSON.stringify({ passed: report.passed, httpErrors: report.httpErrors, renderProfile: report.renderProfile }, null, 2));
+          NODE
       - name: Install dependencies and materialize exact public files
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -339,6 +354,7 @@ jobs:
           });
           NODE
           node scripts/materialize-asset-raccords-20261120.mjs hunt-runtime
+          PHG_FAILED_REPORT_FILE=outputs/prior-hunt-profile/report.json node scripts/materialize-asset-raccords-20261120.mjs forge-browser
       - name: Exercise controller and real HuntCanvas regressions
         run: >-
           node --experimental-strip-types --test --test-concurrency=2 --test-reporter=spec
@@ -358,8 +374,10 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 25); do
             if curl --fail --silent --show-error http://127.0.0.1:4219/ -o /tmp/yautja-hunt-profile.html; then
-              PHG_HUNT_QA_URL=http://127.0.0.1:4219 PHG_HUNT_RENDER_PROFILE_SECONDS=12 PHG_HUNT_QA_OUTPUT=outputs/hunt-render-profile CHROMIUM_EXECUTABLE=/usr/bin/google-chrome node scripts/qa-phg-hunt-p0p1-20261109.mjs
-              cat outputs/hunt-render-profile/render-profile.json
+              status=0
+              PHG_HUNT_QA_URL=http://127.0.0.1:4219 PHG_HUNT_RENDER_PROFILE_SECONDS=12 PHG_HUNT_QA_OUTPUT=outputs/hunt-render-profile CHROMIUM_EXECUTABLE=/usr/bin/google-chrome node scripts/qa-phg-hunt-p0p1-20261109.mjs || status=$?
+              node -e "const r=require('./outputs/hunt-render-profile/report.json'); console.log(JSON.stringify({passed:r.passed,httpErrors:r.httpErrors,renderProfile:r.renderProfile},null,2))"
+              test "$status" -eq 0
               exit 0
             fi
             sleep 2
