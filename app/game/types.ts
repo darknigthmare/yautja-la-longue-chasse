@@ -749,6 +749,7 @@ export interface SaveGame {
   /** Explicit campaign recruitment and readiness; never the tutorial's Saar/Vek duo. */
   expeditionRoster?: import("./systems/planetInsertion").ExpeditionRoster | null;
   shipInsertionEnergy?: import("./systems/shipInsertionEnergy").ShipInsertionEnergy | null;
+  shipAppearance?: import("./systems/shipAppearance").ShipAppearance;
   /** V134: versioned cosmetic gauntlet, research claims and owner binding; older saves may omit. */
   gauntletV134?: import("./systems/gauntletCampaignV134").GauntletCampaignV134 | null;
   /** V146: outfits, mode outfits, clan palette, earned cosmetics, heavy wear. */

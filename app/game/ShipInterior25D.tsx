@@ -3,6 +3,8 @@
 /* eslint-disable @next/next/no-img-element -- game sprites use their measured native alpha bounds */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import HunterRigPreview from "./HunterRigPreview";
+import { ShipBanner } from "./ShipAppearancePanel";
+import type { ShipPaint } from "./systems/shipAppearance";
 import { HUNTER_RIG_CANVAS } from "./hunterRig";
 import type { PhysicalShipDeckProps } from "./PhysicalShipDeck";
 import { PHYSICAL_SHIP_STATIONS } from "./systems/physicalShipMotion";
@@ -80,6 +82,7 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
   trophyHallSlots?: 4 | 6;
   onOpenLegacyArchive?: () => void;
   campaignVoyages?: CampaignVoyages;
+  activeShipPaint?: ShipPaint;
 }) {
   const {
     appearance, loadout, trophyDisplays = [], trophyHallSlots = 4, rankLabel = "Chasseur",
@@ -108,6 +111,7 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
   const helpId = useId();
   const planId = useId();
   const room = ROOMS[frame.roomId];
+  const galleryLight = frame.roomId === "trophy-hall" ? props.activeShipPaint?.trophyLight : null;
   const nearby = nearbyShipInterior25dInteraction(frame.roomId, frame.actor);
   const serviceNearby = nearby?.type === "service" ? nearby.station.id : null;
   const route = waypoint ? shipInterior25dRoomRoute(frame.roomId, waypoint) : [];
@@ -428,7 +432,10 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
     data-trophy-hall-slots={frame.roomId === "trophy-hall" ? trophyHallSlots : undefined}
     data-player-x={frame.actor.x.toFixed(2)} data-player-y={frame.actor.y.toFixed(2)} data-ship-navigation={frame.path.length > 0}
     data-ship-projection="homeworld-35" data-ship-nearby={serviceNearby ?? nearby?.type ?? "none"}
-    style={{ "--ship-accent": highContrast ? "#ffffff" : room.accent } as CSSProperties}>
+    style={{
+      "--ship-accent": highContrast ? "#ffffff" : room.accent,
+      "--ship-gallery-light": galleryLight ?? undefined,
+    } as CSSProperties}>
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>VAISSEAU DE CHASSE · {rankLabel}</p><h2>{room.label}</h2></div>
       <div className={styles.headingActions}><span>{room.deck === "upper" ? "PONT SUPÉRIEUR" : "PONT INFÉRIEUR"}</span>
@@ -442,6 +449,11 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
           <img data-ship-floor src={SHIP_INTERIOR_25D_FLOOR.src} alt="" draggable={false} />
         </div>
         <div className={styles.wallLight} style={{ top: WALL_HEIGHT - 4 }} aria-hidden="true" />
+        {galleryLight && <div className={styles.galleryLight} data-ship-gallery-light={galleryLight}
+          style={{ top: WALL_HEIGHT - 4 }} aria-hidden="true" />}
+        {frame.roomId === "galaxy-map" && props.activeShipPaint?.banner && (
+          <ShipBanner color={props.activeShipPaint.banner} className={styles.bridgeBanner} />
+        )}
         <div className={styles.floorRim} style={{ top: roomHeight - 26 }} aria-hidden="true" />
         <div className={styles.roomGlyph} aria-hidden="true">{String(ROOM_ORDER.indexOf(frame.roomId) + 1).padStart(2, "0")}</div>
         {room.fixtures.map(fixture => <Fixture key={fixture.id} fixture={fixture} actor={frame.actor}
