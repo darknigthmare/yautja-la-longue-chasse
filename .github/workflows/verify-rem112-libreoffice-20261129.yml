@@ -62,8 +62,8 @@ jobs:
                   named_xml=ET.tostring(workbook,encoding='utf-8',xml_declaration=True)
                   for info in zin.infolist():
                       value=zin.read(info)
-                      zcontrol.writestr(info,control_xml if info.filename=='xl/workbook.xml' else value)
-                      znamed.writestr(info,named_xml if info.filename=='xl/workbook.xml' else value)
+                      zcontrol.writestr(info.filename,control_xml if info.filename=='xl/workbook.xml' else value)
+                      znamed.writestr(info.filename,named_xml if info.filename=='xl/workbook.xml' else value)
               (temp/'out-control').mkdir()
               (temp/'out-named').mkdir()
               original=roundtrip(control,temp/'profile-control',temp/'out-control')
