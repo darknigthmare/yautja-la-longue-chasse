@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { qa, SHIP, saves, okavangoAdmissionV171 } from "./earth-okavango-fixture-v171.mjs";
 import { narrativeLongMemoryAdmission } from "./senior-rite-campaign.mjs";
 import { docking, ops, residence } from "./clan-ship-trophy-hearing-fixture.mjs";
+import { solveEarthField } from "./earth-field-route.mjs";
 
 export const earth = qa.load("app/game/systems/earthOkavangoV171.ts");
 const engine = qa.load("app/game/systems/earthFieldContracts.ts");
@@ -11,6 +12,17 @@ export const prepare = contractId => ({ kind: "field-prepare", contractId });
 export const field = command => ({ kind: "field-act", command });
 export const move = direction => field({ kind: "move", direction });
 export const command = action => ({ kind: "field-argos", action });
+
+export function norilskOrders(legacyVerdict) {
+  const route = solveEarthField(engine, catalogue.earthFieldContract("T-CT-19A"));
+  assert(route);
+  const verdict = route.orders.findIndex(order => order.kind === "interact" && order.choice);
+  assert(verdict > 0);
+  const orders = legacyVerdict
+    ? route.orders.map((order, index) => index === verdict ? { ...order, choice: legacyVerdict } : order)
+    : [...route.orders.slice(0, verdict), { kind: "interact" }];
+  return orders.map(field);
+}
 
 export const captureOrders = () => {
   const contract = catalogue.earthFieldContract("T-CT-19A");
@@ -55,8 +67,14 @@ export function earthArgosCampaign({ fixture = okavangoAdmissionV171(), admitted
     }
   };
   const replay = () => earth.inspectEarthOkavangoV171(JSON.parse(JSON.stringify(state)), owner);
+  const restore = value => {
+    const restored = earth.inspectEarthOkavangoV171(value, owner);
+    assert.equal(restored.status, "valid");
+    assert.equal(restored.state.hullInstanceId, access.hullInstanceId);
+    state = restored.state;
+  };
   for (let i = 0; i < 10; i++) apply(prepare("T-CT-05A"), move("right"), move("right"), field({ kind: "withdraw" }));
-  return { ...fixture, owner, access, apply, replay, capture: () => apply(prepare("T-CT-19A"), ...captureOrders()),
+  return { ...fixture, owner, access, apply, replay, restore, capture: () => apply(prepare("T-CT-19A"), ...captureOrders()),
     get state() { return state; } };
 }
 

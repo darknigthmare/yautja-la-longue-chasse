@@ -1,10 +1,11 @@
 import {
-  FLIGHT_CLIFFS_XVIII, WYRM_GALLERIES_XVIII, type MountTerrainStateXVIII,
+  FLIGHT_CLIFFS_XVIII, WYRM_GALLERIES_XVIII, WYRM_ESCORT_XIX, mountEscortGuideXIX, type MountTerrainStateXVIII,
 } from './systems/mobility/mountTerrainXVIII';
 import type {MountRideCourseV156} from './systems/mobility/mountRidingV156';
 
 export default function MountTerrainMapXVIII({course,terrain}:{course:MountRideCourseV156;terrain:MountTerrainStateXVIII}) {
-  const layout=terrain.kind==='flight'?FLIGHT_CLIFFS_XVIII:WYRM_GALLERIES_XVIII;
+  const guide=mountEscortGuideXIX(course);
+  const layout=terrain.kind==='flight'?FLIGHT_CLIFFS_XVIII:guide?WYRM_ESCORT_XIX:WYRM_GALLERIES_XVIII;
   const {depot,gates}=layout;
   return <>
     {terrain.kind==='flight'?<>
@@ -27,7 +28,7 @@ export default function MountTerrainMapXVIII({course,terrain}:{course:MountRideC
     </>:<>
       <rect width="1000" height="620" rx="18" fill="#251c17"/>
       {WYRM_GALLERIES_XVIII.soil.map(r=><rect key={r.x} x={r.x} y={r.y} width={r.w} height={r.h} rx="9" fill={terrain.underground?'#855c3d':'#5e4434'}/>)}
-      <path d="M141 498 H784 V145 H145Z" fill="none" stroke="#ddae76" strokeWidth="3" strokeDasharray="4 13" opacity=".6"/>
+      <path d={guide?'M140 490 H782':'M141 498 H784 V145 H145Z'} fill="none" stroke="#ddae76" strokeWidth="3" strokeDasharray="4 13" opacity=".6"/>
       {WYRM_GALLERIES_XVIII.rock.map(r=><g key={r.x}>
         <rect x={r.x} y={r.y} width={r.w} height={r.h} rx="11" fill="#3e3732" stroke="#87684e" strokeWidth="4"/>
         <path d={`M${r.x+14} ${r.y+r.h-24} l${(r.w-26)*.42} -36 12 -29 ${(r.w-26)*.4} -43`} fill="none" stroke="#a38062" strokeWidth="3" opacity=".6"/>
@@ -40,11 +41,17 @@ export default function MountTerrainMapXVIII({course,terrain}:{course:MountRideC
     <circle cx={depot.x} cy={depot.y} r={depot.radius} fill="#25453f" stroke="#9bd8b9" strokeWidth="3"/>
     <text x={depot.x} y={depot.y+depot.radius+23} textAnchor="middle" fill="#c6ebd8" fontSize="17">{terrain.kind==='flight'?'CORNICHE':'REFUGE'}</text>
     {gates.map((g,i)=>{
-      if(terrain.kind==='burrow'&&i===1&&!terrain.cavityFound)return null;
+      if(guide?(i===1&&course.checkpoint>=2)||(i===2&&course.checkpoint<2):terrain.kind==='burrow'&&i===1&&!terrain.cavityFound)return null;
       return <g key={g.title}>
         <circle cx={g.x} cy={g.y} r={g.radius} fill="none" stroke={i<course.checkpoint?'#83d1ae':i===course.checkpoint?'#ffdf9a':'#ab9981'} strokeWidth={i===course.checkpoint?4:2}/>
         <text x={g.x} y={g.y+7} textAnchor="middle" fill="#fff" fontSize="23">{i+1}</text>
       </g>;
     })}
+    {guide&&<g data-wyrm-guide transform={`translate(${guide.x} ${guide.y})`}>
+      <ellipse cy="13" rx="12" ry="6" fill="#1d1918"/>
+      <path d="M-8 10 V-2 L-5 -7 H5 L8 -2 V10 M-3 10 V5 M3 10 V5" fill="#554247" stroke="#ffe4ae" strokeWidth="2" strokeLinejoin="round"/>
+      <circle cy="-12" r="5" fill="#e8ce97" stroke="#4f3a3d" strokeWidth="2"/>
+      <text y="-25" fill="#fff1d1" textAnchor="middle" fontSize="16" stroke="#291f19" strokeWidth="3" paintOrder="stroke">Guide</text>
+    </g>}
   </>;
 }

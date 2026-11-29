@@ -6,23 +6,26 @@ import { hasQuatzaReturn, inspectQuatzaRij, QUATZA_COMPANION_NAMES } from "./qua
 
 export const BLOODED_ROOMS = [
   { name: "Descente des Contrepoids", objective: "Libérer le passage des contrepoids", lane: 1 },
-  { name: "Galerie des Coques", objective: "Lire les traces près des œufs", lane: 0, hunter: "joueur" },
-  { name: "Puits de Résine", objective: "Poser l’ancre de rappel", lane: 1, hunter: "pisteur" },
-  { name: "Chambre de Confinement", objective: "Interposer la grille de secours", lane: 0, hunter: "garde" },
+  { name: "Galerie des Coques", objective: "Lire les traces près des œufs", lane: 0, hunter: "joueur",
+    support: "pisteur", attacks: ["charge", "sweep"] },
+  { name: "Puits de Résine", objective: "Poser l’ancre de rappel", lane: 1, hunter: "pisteur",
+    support: "garde", attacks: ["sweep", "charge"] },
+  { name: "Chambre de Confinement", objective: "Interposer la grille de secours", lane: 0, hunter: "garde",
+    support: "pisteur", attacks: ["charge", "charge"] },
   { name: "Nef de la Reine", objective: "Armer le verrou depuis la console", lane: 1 },
   { name: "Sas de Purge", objective: "Prendre en charge le membre blessé", lane: 0 },
 ] as const;
 
 type Hunter = "joueur" | "pisteur" | "garde";
 export type TempleStage = "council" | "temple" | "mark" | "complete";
-const ACTIONS = ["present", "left", "right", "lane", "interact", "guard", "strike",
+const ACTIONS = ["present", "left", "right", "lane", "interact", "guard", "dodge", "signal", "strike",
   "next", "retry", "clear-mark", "seal-mark", "return-tools", "celebrate-cohort", "visit-quietly", "greet-witness", "present-hunt-record"] as const;
 type ActionKind = (typeof ACTIONS)[number];
 export type TempleActionV174 = ActionKind | { mark: number };
 export type TempleCommandV174 = { action: TempleActionV174; expectedRevision: number };
 type Event = { action: TempleActionV174; at: number };
 export interface BloodedTempleV174 {
-  version: 1;
+  version: 1 | 2;
   owner: string;
   events: Event[];
 }
@@ -34,6 +37,7 @@ export interface TempleViewV174 {
   plate: boolean;
   prepared: boolean;
   guarded: boolean;
+  supportReady: boolean;
   enemy: number;
   vitality: number;
   proofs: Hunter[];
@@ -53,20 +57,27 @@ export function templePassageLaneV174(view: TempleViewV174): number {
 
 const initial = (): TempleViewV174 => ({
   stage: "council", room: 0, column: 0, lane: 0, plate: false, prepared: false,
-  guarded: false, enemy: 0, vitality: 3, proofs: [], deadline: null, carriesWounded: false, marks: [[]],
+  guarded: false, supportReady: false, enemy: 0, vitality: 3, proofs: [], deadline: null, carriesWounded: false, marks: [[]],
   ceremony: null, witnessGreeted: false, huntRecordPresented: false, courtPosition: 0,
 });
 const reject = (notice: string) => ({ ok: false as const, notice });
 const accepted = (view: TempleViewV174) => ({ ok: true as const, view });
 
 function enterRoom(view: TempleViewV174, room: number): TempleViewV174 {
+  const place = BLOODED_ROOMS[room];
   return {
-    ...view, room, column: 0, lane: 0, prepared: false, guarded: false,
-    enemy: "hunter" in BLOODED_ROOMS[room] ? 2 : 0, vitality: 3,
+    ...view, room, column: 0, lane: 0, prepared: false, guarded: false, supportReady: false,
+    enemy: "hunter" in place ? place.attacks.length : 0, vitality: 3,
   };
 }
 
-function step(view: TempleViewV174, event: Event) {
+export function bloodedEncounterV174(view: TempleViewV174) {
+  const place = BLOODED_ROOMS[view.room];
+  if (view.stage !== "temple" || !("hunter" in place) || view.enemy <= 0) return null;
+  return { fighter: place.hunter, support: place.support, attack: place.attacks[place.attacks.length - view.enemy] };
+}
+
+function step(view: TempleViewV174, event: Event, version: BloodedTempleV174["version"]) {
   const { action, at } = event;
   if (view.stage === "complete") {
     if (!view.ceremony && (action === "celebrate-cohort" || action === "visit-quietly")) {
@@ -120,7 +131,7 @@ function step(view: TempleViewV174, event: Event) {
   const atTension = view.column === 3 && view.lane === place.lane;
   if (action === "lane") {
     if (view.column > 2 && view.column < 5) return reject("Change de voie devant les mécanismes ou près de la sortie.");
-    return accepted({ ...view, lane: 1 - view.lane, guarded: false });
+    return accepted({ ...view, lane: 1 - view.lane, guarded: false, supportReady: false });
   }
   if (action === "left" || action === "right") {
     const column = view.column + (action === "right" ? 1 : -1);
@@ -129,7 +140,7 @@ function step(view: TempleViewV174, event: Event) {
       return reject("Le passage est fermé. Travaille au mécanisme sur l’autre voie si nécessaire.");
     }
     if (view.column === 3 && column === 4 && view.enemy) return reject("La créature tient la traversée.");
-    return accepted({ ...view, column, guarded: false });
+    return accepted({ ...view, column, guarded: false, supportReady: false });
   }
   if (action === "interact") {
     if (!view.prepared && atMechanism) {
@@ -141,14 +152,33 @@ function step(view: TempleViewV174, event: Event) {
     }
     return reject("Approche du mécanisme signalé.");
   }
-  if (action === "guard" || action === "strike") {
-    if (!atTension || !view.enemy || !("hunter" in place)) return reject("Le chasseur doit être face à la créature.");
-    if (action === "guard") {
-      return view.guarded ? reject("La fenêtre d’ouverture est déjà prête.") : accepted({ ...view, guarded: true });
+  if (action === "guard" || action === "dodge" || action === "signal" || action === "strike") {
+    const encounter = bloodedEncounterV174(view);
+    if (!atTension || !encounter) return reject("Le chasseur doit être face à la créature.");
+    if (version === 1) {
+      if (action === "dodge" || action === "signal") return reject("Ce geste appartient aux nouveaux départs du rite.");
+      if (action === "guard") {
+        return view.guarded ? reject("La fenêtre d’ouverture est déjà prête.") : accepted({ ...view, guarded: true });
+      }
+      if (!view.guarded) return accepted({ ...view, vitality: view.vitality - 1 });
+    } else {
+      if (action === "signal") {
+        return view.guarded && !view.supportReady
+          ? accepted({ ...view, supportReady: true })
+          : reject("Attends l’ouverture pour placer l’appui.");
+      }
+      if (action === "guard" || action === "dodge") {
+        if (view.guarded) return reject("L’ouverture est déjà créée.");
+        const defense = encounter.attack === "charge" ? "guard" : "dodge";
+        return accepted(action === defense ? { ...view, guarded: true } : { ...view, vitality: view.vitality - 1 });
+      }
+      if (!view.supportReady) {
+        return accepted({ ...view, vitality: view.vitality - 1, guarded: false, supportReady: false });
+      }
     }
-    if (!view.guarded) return accepted({ ...view, vitality: view.vitality - 1 });
     const enemy = view.enemy - 1;
-    return accepted({ ...view, enemy, guarded: false, proofs: enemy ? view.proofs : [...view.proofs, place.hunter] });
+    return accepted({ ...view, enemy, guarded: false, supportReady: false,
+      proofs: enemy ? view.proofs : [...view.proofs, encounter.fighter] });
   }
   if (action === "next" && view.column === 5 && view.prepared && !view.enemy) {
     if (view.room < 4) return accepted(enterRoom(view, view.room + 1));
@@ -175,8 +205,10 @@ export function inspectBloodedTempleV174(value: unknown, owner: string) {
   if (typeof value !== "object" || Array.isArray(value)) return empty("invalid-save");
   const raw = value as Record<string, unknown>;
   if (raw.owner !== owner || !Number.isFinite(Date.parse(owner))) return empty("invalid-save");
-  if (typeof raw.version === "number" && Number.isInteger(raw.version) && raw.version > 1) return empty("future-version");
-  if (raw.version !== 1 || Object.keys(raw).length !== 3 || !Array.isArray(raw.events) || !raw.events.length || raw.events.length > 512) return empty("invalid-save");
+  if (typeof raw.version === "number" && Number.isInteger(raw.version) && raw.version > 2) return empty("future-version");
+  const version = raw.version;
+  if ((version !== 1 && version !== 2) || Object.keys(raw).length !== 3 ||
+      !Array.isArray(raw.events) || !raw.events.length || raw.events.length > 512) return empty("invalid-save");
   let previousAt = Date.parse(owner);
   let view = initial();
   const events: Event[] = [];
@@ -185,13 +217,13 @@ export function inspectBloodedTempleV174(value: unknown, owner: string) {
     const action = canonicalAction(event.action);
     if (!action || !Number.isSafeInteger(event.at) || event.at < previousAt || event.at > 8640000000000000) return empty("invalid-save");
     const parsed = { action, at: event.at };
-    const result = step(view, parsed);
+    const result = step(view, parsed, version);
     if (!result.ok) return empty("invalid-save");
     view = result.view;
     previousAt = parsed.at;
     events.push(parsed);
   }
-  const state: BloodedTempleV174 = { version: 1, owner, events };
+  const state: BloodedTempleV174 = { version, owner, events };
   return { status: "valid" as const, state, view };
 }
 
@@ -216,6 +248,7 @@ export function bloodedHuntRecordM017(
     hunter: names[room.hunter],
     site: room.name,
     confirmed: temple.view.proofs.includes(room.hunter),
+    supportedBy: temple.state?.version === 2 && temple.view.proofs.includes(room.hunter) ? names[room.support] : null,
   }] : []);
   return { hunts, witnessed: temple.view.huntRecordPresented };
 }
@@ -241,7 +274,7 @@ export function bloodedTempleSessionAvailableV174(
 
 export function templeJournalSuccessorV174(before: BloodedTempleV174 | null | undefined, next: BloodedTempleV174): boolean {
   const events = before?.events ?? [];
-  return (!before || before.owner === next.owner) && next.events.length === events.length + 1 &&
+  return (!before || (before.owner === next.owner && before.version === next.version)) && next.events.length === events.length + 1 &&
     events.every((event, i) => JSON.stringify(event) === JSON.stringify(next.events[i]));
 }
 
@@ -261,9 +294,10 @@ export function advanceBloodedTempleV174(save: SaveGame, command: TempleCommandV
     return reject("Le temple a changé. Reviens au dernier geste consigné.");
   }
   const event = { action, at };
-  const result = step(current.view, event);
+  const version = current.state?.version ?? 2;
+  const result = step(current.view, event, version);
   if (!result.ok) return result;
-  const bloodedTempleV174: BloodedTempleV174 = { version: 1, owner: save.createdAt, events: [...events, event] };
+  const bloodedTempleV174: BloodedTempleV174 = { version, owner: save.createdAt, events: [...events, event] };
   let prologue = save.prologue;
   if (current.view.stage !== "complete" && result.view.stage === "complete") {
     let chronicle = prologue.chronicle;
@@ -280,5 +314,6 @@ export function advanceBloodedTempleV174(save: SaveGame, command: TempleCommandV
   }
   return { ok: true as const, update: { bloodedTempleV174, prologue },
     notice: action === "return-tools" ? "Les témoins reconnaissent ta marque Blooded."
-      : action === "present-hunt-record" ? "Le témoin a reçu les trois prises de la triade." : "Geste consigné." };
+      : action === "present-hunt-record" ? "Le témoin a reçu les trois prises de la triade."
+        : result.view.vitality < current.view.vitality ? "Le Xénomorphe repousse le trio." : "Geste consigné." };
 }

@@ -4,6 +4,7 @@ import { isShipId, type ShipId } from '../shipCatalogue';
 import type { SaveGame } from '../types';
 import { shipReceiptV161 } from './shipReceiptV161';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
+import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
 
 /**
  * V159 — routes spatiales typées et incidents V6 entre systèmes.
@@ -228,6 +229,7 @@ export interface SpaceRoutesStateV159 {
   arrivals: SpaceArrivalRecordV159[];
   /** Explicit approval for the next departure from the real W3-S18 post. */
   w3S18Passage?: W3S18PassageAgreementV159;
+  orbitalSignals?: OrbitalSignalReceiptV175[];
 }
 
 export function createSpaceRoutesV159(ownerCreatedAt: string): SpaceRoutesStateV159 {
@@ -291,11 +293,14 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   if (raw === undefined || raw === null) return { status: 'absent', state: null };
   if (record(raw) && typeof raw.version === 'number' && raw.version > SPACE_ROUTES_V159_VERSION) return { status: 'future-version', state: null };
   const invalid = { status: 'invalid-save' as const, state: null };
-  if (!record(raw) || !optionalPassageKeys(raw, ['version', 'ownerCreatedAt', 'tripSequence', 'location', 'currentSystemId', 'trip', 'incidentLog', 'arrivals']) ||
+  if (!record(raw) || !optionalPassageKeys(raw, ['version', 'ownerCreatedAt', 'tripSequence', 'location', 'currentSystemId', 'trip', 'incidentLog', 'arrivals',
+        ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
       !Array.isArray(raw.arrivals) || raw.arrivals.length > LOG_LIMIT) return invalid;
+  const orbitalSignals = readOrbitalSignalJournalV175(raw.orbitalSignals);
+  if (Object.hasOwn(raw, 'orbitalSignals') && !orbitalSignals) return invalid;
   const sequence = Number(raw.tripSequence);
   const tripIdValid = (id: unknown): id is string => typeof id === 'string' &&
     /^voyage-v159-[1-9][0-9]*$/.test(id) && Number(id.slice('voyage-v159-'.length)) <= sequence;
@@ -369,7 +374,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   if (trip && (trip.incident?.option ?? null) === null && incidentLog.some(item => item.tripId === trip!.tripId)) return invalid;
   return { status: 'valid', state: {
     version: 1, ownerCreatedAt, tripSequence: sequence, location, currentSystemId: raw.currentSystemId,
-    trip, incidentLog, arrivals, ...(w3S18Passage ? { w3S18Passage } : {}),
+    trip, incidentLog, arrivals, ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
   } };
 }
 export const normalizeSpaceRoutesV159 = (raw: unknown, ownerCreatedAt: string) =>
@@ -418,7 +423,8 @@ export type SpaceRoutesActionV159 =
   | { kind: 'engage'; routeId: string }
   | { kind: 'w3-authorize' | 'w3-engage'; routeId: string; post: W3S18RoutePost }
   | { kind: 'advance' }
-  | { kind: 'choose'; option: 0 | 1 };
+  | { kind: 'choose'; option: 0 | 1 }
+  | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
   arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159;
@@ -438,6 +444,19 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (inspected.status === 'future-version') return deny('Carnet de route d’une version future : il est conservé sans modification.');
   if (inspected.status === 'invalid-save') return deny('Carnet de route illisible : il est conservé sans modification.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
+
+  if (action.kind === 'orbital-act') {
+    if (!context.ship.owned || !context.ship.shipId || context.ship.docked) {
+      return deny(context.ship.reason ?? 'Le relevé exige un vaisseau personnel disponible.');
+    }
+    if (context.ship.shipId !== action.flightHull) return deny('Sélectionne la coque reconnue au chantier naval.');
+    if (state.location.kind !== 'system') return deny('Termine le trajet intersystème avant de relever le signal.');
+    const result = commitOrbitalSignalV175(state.orbitalSignals ?? [], state.location.systemId,
+      context.ship.shipId, action.signalId, action.observation);
+    if (!('journal' in result)) return deny(result.message);
+    state.orbitalSignals = result.journal;
+    return { accepted: true, changed: true, state, message: result.message };
+  }
 
   if (action.kind === 'engage' || action.kind === 'w3-authorize' || action.kind === 'w3-engage') {
     if (!context.ship.owned || !context.ship.shipId) return deny(context.ship.reason ?? 'Aucun vaisseau personnel possédé.');

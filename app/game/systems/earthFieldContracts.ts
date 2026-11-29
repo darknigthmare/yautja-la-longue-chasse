@@ -60,6 +60,7 @@ export type EarthFieldContract = {
   exits: readonly EarthFieldPoint[];
   goals: readonly EarthFieldGoal[];
   hunt?: EarthFieldHunt;
+  argosDuel?: true;
   hazards?: readonly EarthFieldHazard[];
   gates?: readonly { at: EarthFieldPoint; after: string }[];
   alertLimit?: number;
@@ -67,6 +68,7 @@ export type EarthFieldContract = {
 export type EarthFieldView = EarthFieldPoint & {
   stage: "field" | "ready" | "archived" | "withdrawn" | "captured";
   argosHealth?: number;
+  argosDuel?: true;
   turn: number;
   mode: EarthFieldMode;
   crouched: boolean;
@@ -104,6 +106,7 @@ export function createEarthFieldView(contract: EarthFieldContract, argosCapture 
     ...contract.start, stage: "field", turn: 0, mode: "normal", crouched: false,
     alert: 0, exposure: 0, completed: [], choices: {}, lastEvent: null,
     ...(argosCapture ? { argosHealth: 100 } : {}),
+    ...(contract.argosDuel ? { argosDuel: true as const } : {}),
   };
 }
 
@@ -112,7 +115,8 @@ export function earthFieldTile(contract: EarthFieldContract, point: EarthFieldPo
 }
 
 export function earthFieldHuntPending(view: EarthFieldView) {
-  return view.hunt?.phase === "duel" || view.hunt?.phase === "down" || view.hunt?.phase === "identified";
+  return view.hunt?.phase === "duel" || view.hunt?.phase === "decision" ||
+    view.hunt?.phase === "down" || view.hunt?.phase === "identified";
 }
 
 export function earthFieldMove(contract: EarthFieldContract, view: EarthFieldView, direction: EarthFieldDirection) {
@@ -146,7 +150,8 @@ export const earthFieldCanInteract = (contract: EarthFieldContract, view: EarthF
   earthFieldInteractionBlocker(contract, view) === null;
 
 export const earthFieldCanExtract = (contract: EarthFieldContract, view: EarthFieldView) =>
-  view.stage === "ready" && (!contract.hunt || view.hunt?.phase === "secured") && contract.exits.some(exit => samePoint(exit, view));
+  view.stage === "ready" && (!contract.hunt || view.hunt?.phase === "secured" || view.hunt?.phase === "honored") &&
+    contract.exits.some(exit => samePoint(exit, view));
 
 export const earthFieldAlertLimit = (contract: EarthFieldContract) => contract.alertLimit ?? 5;
 
@@ -197,9 +202,14 @@ export function advanceEarthField(
     case "hunt-act": {
       const hunt = contract.hunt && view.hunt && advanceEarthHunt(contract.hunt, view.hunt, command.action);
       if (!hunt) return null;
+      const captured = view.argosDuel && hunt.phase === "defeated";
+      const ended = hunt.phase === "escaped" || hunt.phase === "defeated";
+      const choice = view.argosDuel && (command.action === "spare" ? "honorer" : command.action === "finish" ? "conclure" : null);
       return {
         ...view, hunt, turn: view.turn + 1, lastEvent: hunt.lastEvent,
-        stage: hunt.phase === "escaped" || hunt.phase === "defeated" ? "withdrawn" : view.stage,
+        ...(captured ? { argosHealth: 0 } : {}),
+        choices: choice ? { ...view.choices, "issue-duel": choice } : view.choices,
+        stage: captured ? "captured" : ended ? "withdrawn" : view.stage,
       };
     }
     case "move": {

@@ -389,7 +389,9 @@ export function actMountRideV156(campaign: Campaign, command: MountRideCommandV1
         ? 'Prends le courant depuis la corniche, survole l’éperon, pose-toi au perchoir puis reviens à la corniche.'
         : command.arena === 'wyrm-galleries'
           ? 'Fouis dans le sol meuble, traverse la cavité et émerge dans la poche d’argile. Reviens en surface au refuge.'
-          : 'En selle au sas. Trois balises dans l’ordre, puis retour au sas à l’arrêt. La fatigue monte à chaque foulée.';
+          : command.arena === 'wyrm-escort'
+            ? 'Rejoins le guide à l’entrée. Ouvre la veine pour qu’il puisse passer, puis reviens au refuge.'
+            : 'En selle au sas. Trois balises dans l’ordre, puis retour au sas à l’arrêt. La fatigue monte à chaque foulée.';
   } else if (command.type === 'ride') {
     const active = rides.active;
     if (!active || active.id !== command.rideId || !Array.isArray(command.inputs) || command.inputs.length < 1 || command.inputs.length > 60 ||

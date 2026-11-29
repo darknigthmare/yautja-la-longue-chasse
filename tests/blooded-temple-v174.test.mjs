@@ -44,6 +44,7 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
   assert.equal(rankReceipts(save)[0].status, "ready");
   assert.equal(temple.bloodedHuntRecordM017(save), null);
   play("present");
+  assert.equal(save.bloodedTempleV174.version, 2);
   assert.deepEqual(temple.bloodedHuntRecordM017(save).hunts.map(hunt => [hunt.hunter, hunt.confirmed]), [
     [save.profile.hunterName.trim() || "Ton chasseur", false], ["Saar", false], ["Vek", false],
   ]);
@@ -66,14 +67,32 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
     play("right");
     if ("hunter" in room) {
       assert.equal(raw("next").ok, false);
-      if (index === 1) { play("strike"); assert.equal(view().vitality, 2); }
-      play("guard"); play("strike");
       const matchesRoom = hunt => hunt.site === room.name;
-      assert.equal(temple.bloodedHuntRecordM017(save).hunts.find(matchesRoom).confirmed, false);
-      play("guard"); play("strike");
-      const record = temple.bloodedHuntRecordM017(save);
-      assert.equal(record.hunts.find(matchesRoom).confirmed, true);
-      assert.equal(record.hunts.filter(hunt => hunt.confirmed).length, index);
+      assert.equal(raw("signal").ok, false);
+      if (index === 1) {
+        play("strike");
+        assert.equal(view().vitality, 2);
+        play("dodge");
+        assert.equal(view().vitality, 1);
+        assert.equal(view().guarded, false);
+        play("guard"); play("signal"); play("left"); play("right");
+        assert.equal(view().supportReady, false);
+      }
+      for (const [wave, attack] of room.attacks.entries()) {
+        assert.equal(temple.bloodedEncounterV174(view()).attack, attack);
+        play(attack === "charge" ? "guard" : "dodge");
+        play("signal");
+        assert.equal(view().supportReady, true);
+        assert.equal(raw("signal").ok, false);
+        save = saves.loadSaveWithStatus(disk).save;
+        assert.equal(view().supportReady, true);
+        play("strike");
+        const hunt = temple.bloodedHuntRecordM017(save).hunts.find(matchesRoom);
+        assert.equal(hunt.confirmed, wave === 1);
+        const support = temple.bloodedHuntRecordM017(save).hunts.find(entry => entry.role === room.support);
+        assert.equal(hunt.supportedBy, wave === 1 ? support.hunter : null);
+      }
+      assert.equal(temple.bloodedHuntRecordM017(save).hunts.filter(hunt => hunt.confirmed).length, index);
     } else if (index === 4) {
       play("interact");
       const when = view().deadline;
@@ -162,4 +181,38 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
     id: "first-queen-hunt", sourceId: "chronicle.first-queen.completed",
   });
   assert.equal(saves.parseSaveImport(JSON.stringify({ ...prepared, prologue: { ...prepared.prologue, chronicle: forgery.state } })).failure, "invalid-save");
+});
+
+test("a legacy journal resumes its original combat and cannot acquire a coordinated proof by import", () => {
+  const seed = bloodedTempleAdmissionV174();
+  const route = ["present", "lane", "right", "right", "interact", "interact", "lane",
+    "right", "right", "right", "next", "right", "right", "interact", "right", "guard", "strike"];
+  const start = Date.parse(seed.createdAt) + 100;
+  const events = route.map((action, index) => ({ action, at: start + index * 100 }));
+  const legacy = { version: 1, owner: seed.createdAt, events };
+  const imported = saves.parseSaveImport(JSON.stringify({ ...seed, bloodedTempleV174: legacy }));
+  assert.ok(imported.save, imported.failure);
+  const disk = storage();
+  assert.equal(saves.replaceSaveWithStatus(imported.save, disk).persisted, true);
+  let save = saves.loadSaveWithStatus(disk).save;
+  const play = (action, at) => temple.advanceBloodedTempleV174(save,
+    { action, expectedRevision: save.bloodedTempleV174.events.length }, at);
+  assert.equal(play("signal", start + 1700).ok, false);
+  const guard = play("guard", start + 1700);
+  assert.ok(guard.ok, guard.notice);
+  save = saves.writeSaveWithStatus({ ...save, ...guard.update }, disk).save;
+  const strike = play("strike", start + 1800);
+  assert.ok(strike.ok, strike.notice);
+  const persisted = saves.writeSaveWithStatus({ ...save, ...strike.update }, disk);
+  assert.equal(persisted.persisted, true, persisted.failure);
+  save = persisted.save;
+  assert.equal(save.bloodedTempleV174.version, 1);
+  const proof = temple.bloodedHuntRecordM017(save).hunts[0];
+  assert.equal(proof.confirmed, true);
+  assert.equal(proof.supportedBy, null);
+
+  const replayed = { ...save.bloodedTempleV174, version: 2 };
+  assert.deepEqual(temple.inspectBloodedTempleV174(replayed, save.createdAt).view.proofs, []);
+  assert.equal(temple.templeJournalSuccessorV174(legacy, { ...legacy, version: 2, events: [...events, guard.update.bloodedTempleV174.events.at(-1)] }), false);
+  assert.equal(temple.inspectBloodedTempleV174({ ...legacy, version: 3 }, save.createdAt).status, "future-version");
 });

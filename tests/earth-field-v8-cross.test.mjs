@@ -25,7 +25,10 @@ test("Le même journal garde une prise V7 après ARGOS et admet le duel Thar-Kes
   assert.equal(trophy.length, 1);
   assert.equal(trophy[0].sourceId, "T-CT-04B");
   const prior = campaign.state;
-  campaign.apply(prepare("T-CT-19A"), field({ kind: "withdraw" }));
+  campaign.restore({
+    ...prior, version: 8,
+    orders: [...prior.orders, { ...prepare("T-CT-19A"), argosCapture: true }, field({ kind: "withdraw" })],
+  });
   assert.equal(campaign.state.version, 8);
   assert.deepEqual(campaign.state.orders.slice(0, prior.orders.length), prior.orders);
   assert.equal(earth.inspectEarthOkavangoV171({ ...campaign.state, version: 7 }, campaign.owner).status, "invalid");

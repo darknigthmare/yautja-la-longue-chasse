@@ -476,7 +476,7 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
 }) {
   const terrain = useRef<HTMLDivElement>(null);
   const activeField = view.field.active;
-  const activeContract = activeField && earthFieldContract(activeField.contractId);
+  const activeContract = activeField && earthFieldContract(activeField.contractId, activeField.view.argosDuel);
   const argosOperation = view.field.argos.operation;
   useEffect(() => {
     if (view.phase === "ground" && !view.lionSurvey && !blocked) terrain.current?.focus({ preventScroll: true });

@@ -6,6 +6,8 @@ export const EARTH_HUNT_ACTIONS = {
   dodge: "Esquiver",
   feint: "Feinter la garde",
   pursue: "Couper la fuite",
+  spare: "Épargner la cheffe et offrir un gage",
+  finish: "Conclure le duel loyal",
   identify: "Identifier la prise",
   harvest: "Prélever et sceller",
 } as const;
@@ -20,9 +22,10 @@ export type EarthFieldHunt = {
   rule: string;
   vitality: number;
   cues: readonly Cue[];
+  duel?: { yield: string; spare: string; defeat: string };
 };
 export type EarthFieldHuntView = {
-  phase: "duel" | "down" | "identified" | "secured" | "escaped" | "defeated";
+  phase: "duel" | "decision" | "down" | "identified" | "secured" | "honored" | "escaped" | "defeated";
   playerHealth: number;
   targetHealth: number;
   exchange: number;
@@ -33,6 +36,22 @@ export const EARTH_HUNT_HEALTH = 3;
 
 const cue = (kind: CueKind, line: string): Cue => ({ kind, line });
 const point = (x: number, lane: EarthFieldPoint["lane"]): EarthFieldPoint => ({ x, lane });
+
+export const NORILSK_DUEL_HUNT = {
+  sourceId: "T-CT-19A", target: "Mira Varga-Echeverría", trophy: "Insigne de Mira Varga-Echeverría",
+  rule: "Combat loyal dans les tunnels. Brise sa garde pour décider de l’issue.",
+  vitality: 3,
+  cues: [
+    cue("danger", "Le fusil multispectral balaie le tunnel. Attends son tir puis quitte sa ligne."),
+    cue("guard", "Mira garde le contrôle du tunnel derrière son fusil. Fais-la changer d’appui."),
+    cue("charge", "Elle lâche le fusil et charge au couteau. Prépare la parade."),
+  ],
+  duel: {
+    yield: "Mira tombe à genoux et lâche son couteau. Tu peux lui offrir le salut ou conclure le duel.",
+    spare: "Mira repart vivante avec le gage. Ramène le rapport « Honorée » au dépôt.",
+    defeat: "Mira te désarme. L’équipe ARGOS t’emporte en cellule.",
+  },
+} satisfies EarthFieldHunt;
 
 export const EARTH_FIELD_HUNT_CONTRACTS: readonly EarthFieldContract[] = [
   {
@@ -197,7 +216,12 @@ export function createEarthHunt(hunt: EarthFieldHunt): EarthFieldHuntView {
 
 export function earthHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView): string {
   if (state.opening) return "L’ouverture est brève. La cible est à portée de lame.";
-  return hunt.cues[state.exchange % hunt.cues.length].line;
+  return currentHuntCue(hunt, state).line;
+}
+
+function currentHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView) {
+  const index = hunt.duel ? hunt.vitality - state.targetHealth : state.exchange;
+  return hunt.cues[index % hunt.cues.length];
 }
 
 const tactic: Record<CueKind, EarthHuntAction> = { charge: "parry", guard: "feint", danger: "dodge", escape: "pursue" };
@@ -211,6 +235,7 @@ const success: Record<CueKind, string> = {
 export function earthHuntActions(state: EarthFieldHuntView): readonly EarthHuntAction[] {
   switch (state.phase) {
     case "duel": return ["strike", "parry", "dodge", "feint", "pursue"];
+    case "decision": return ["spare", "finish"];
     case "down": return ["identify"];
     case "identified": return ["harvest"];
     default: return [];
@@ -219,6 +244,8 @@ export function earthHuntActions(state: EarthFieldHuntView): readonly EarthHuntA
 
 export function advanceEarthHunt(hunt: EarthFieldHunt, state: EarthFieldHuntView, action: EarthHuntAction): EarthFieldHuntView | null {
   if (!earthHuntActions(state).includes(action)) return null;
+  if (action === "spare") return hunt.duel ? { ...state, phase: "honored", lastEvent: hunt.duel.spare } : null;
+  if (action === "finish") return hunt.duel ? { ...state, phase: "down", lastEvent: hunt.target + " tombe en combat loyal." } : null;
   if (action === "identify") return { ...state, phase: "identified", lastEvent: "Le biomask authentifie la provenance. " + hunt.target + " · " + hunt.sourceId + "." };
   if (action === "harvest") return { ...state, phase: "secured", lastEvent: hunt.trophy
     ? hunt.trophy + " prélevé et placé en coffre. Rejoins un dépôt pour l’archiver."
@@ -226,17 +253,20 @@ export function advanceEarthHunt(hunt: EarthFieldHunt, state: EarthFieldHuntView
   if (state.opening) {
     if (action !== "strike") return { ...state, opening: false, lastEvent: "La fenêtre se referme avant le coup." };
     const targetHealth = state.targetHealth - 1;
-    return { ...state, targetHealth, opening: false, phase: targetHealth ? "duel" : hunt.trophy ? "down" : "identified",
-      lastEvent: targetHealth ? "La lame touche. La cible se ressaisit." : hunt.target + " tombe. La zone est dégagée." };
+    if (targetHealth) return { ...state, targetHealth, opening: false, lastEvent: "La lame touche. La cible se ressaisit." };
+    if (hunt.duel) return { ...state, targetHealth, opening: false, phase: "decision", lastEvent: hunt.duel.yield };
+    return { ...state, targetHealth, opening: false, phase: hunt.trophy ? "down" : "identified",
+      lastEvent: hunt.target + " tombe. La zone est dégagée." };
   }
-  const cue = hunt.cues[state.exchange % hunt.cues.length].kind;
+  const cue = currentHuntCue(hunt, state).kind;
   const exchange = state.exchange + 1;
   if (action === tactic[cue]) return { ...state, exchange, opening: true, lastEvent: success[cue] };
   if (cue === "escape") return { ...state, phase: "escaped", lastEvent: hunt.target + " s’échappe. Repli sans prise." };
   if (action === "dodge") return { ...state, exchange, lastEvent: "À couvert. La cible conserve sa garde." };
   const playerHealth = state.playerHealth - 1;
   return { ...state, exchange, playerHealth, phase: playerHealth ? "duel" : "defeated",
-    lastEvent: playerHealth ? "Le chasseur encaisse le coup. Lis la posture suivante." : "Le chasseur est à terre. Repli sans prise." };
+    lastEvent: playerHealth ? "Le chasseur encaisse le coup. Lis la posture suivante."
+      : hunt.duel?.defeat ?? "Le chasseur est à terre. Repli sans prise." };
 }
 
 export function readEarthHuntAction(value: unknown): EarthHuntAction | null {
@@ -244,10 +274,12 @@ export function readEarthHuntAction(value: unknown): EarthHuntAction | null {
 }
 
 export function earthFieldHuntTrophies(archives: Readonly<Record<string, EarthFieldView>>) {
-  return EARTH_FIELD_HUNT_CONTRACTS.flatMap(contract => {
+  const contracts = [...EARTH_FIELD_HUNT_CONTRACTS, { id: NORILSK_DUEL_HUNT.sourceId, region: "Norilsk", hunt: NORILSK_DUEL_HUNT }];
+  return contracts.flatMap(contract => {
     const hunt = contract.hunt;
     const view = archives[contract.id];
     if (!hunt?.trophy || view?.stage !== "archived" || view.hunt?.phase !== "secured") return [];
+    if (contract.id === NORILSK_DUEL_HUNT.sourceId && (!view.argosDuel || view.choices["issue-duel"] !== "conclure")) return [];
     return [{ id: contract.id, sourceId: hunt.sourceId, region: contract.region, target: hunt.target, title: hunt.trophy }];
   });
 }

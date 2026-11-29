@@ -8,7 +8,7 @@ import {
 } from "./earthArgosEscape";
 import { ADJUTANT_FIELD_CONTRACTS } from "./earthFieldAdjutant";
 import { BLOODED_FIELD_CONTRACTS } from "./earthFieldBlooded";
-import { ELDER_FIELD_CONTRACTS } from "./earthFieldElder";
+import { EARTH_FIELD_ARGOS_DUEL, ELDER_FIELD_CONTRACTS } from "./earthFieldElder";
 import { ELITE_FIELD_CONTRACTS } from "./earthFieldElite";
 import { THAR_KESH_SIGHTING } from "./earthFieldTharKesh";
 import { EARTH_FIELD_HUNT_CONTRACTS } from "./earthFieldHunts";
@@ -16,9 +16,11 @@ import { EARTH_FIELD_HUNT_CONTRACTS } from "./earthFieldHunts";
 export const EARTH_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
   ...BLOODED_FIELD_CONTRACTS, ...ADJUTANT_FIELD_CONTRACTS, ...ELITE_FIELD_CONTRACTS, THAR_KESH_SIGHTING, ...ELDER_FIELD_CONTRACTS,
 ];
-export const EARTH_FIELD_ROUTES = [...EARTH_FIELD_CONTRACTS, ...EARTH_FIELD_HUNT_CONTRACTS];
-const contracts = new Map(EARTH_FIELD_ROUTES.map(contract => [contract.id, contract]));
-export const earthFieldContract = (id: string) => contracts.get(id) ?? null;
+const contracts = new Map([...EARTH_FIELD_CONTRACTS, ...EARTH_FIELD_HUNT_CONTRACTS].map(contract => [contract.id, contract]));
+export const EARTH_FIELD_ROUTES = Array.from(contracts.values(), contract =>
+  contract.id === EARTH_ARGOS_CONTRACT_ID ? EARTH_FIELD_ARGOS_DUEL : contract);
+export const earthFieldContract = (id: string, argosDuel = false) =>
+  id === EARTH_ARGOS_CONTRACT_ID && argosDuel ? EARTH_FIELD_ARGOS_DUEL : contracts.get(id) ?? null;
 type FieldVisit = { contractId: string; view: EarthFieldView };
 export type EarthFieldJournal = {
   active: FieldVisit | null;
@@ -28,7 +30,7 @@ export type EarthFieldJournal = {
   argos: EarthArgosJournal;
 };
 export type EarthFieldOrder =
-  | { kind: "field-prepare"; contractId: string; argosCapture?: true }
+  | { kind: "field-prepare"; contractId: string; argosCapture?: true; argosDuel?: true }
   | EarthArgosOrder
   | { kind: "field-act"; command: EarthFieldCommand };
 export type EarthFieldAdmission = {
@@ -47,9 +49,12 @@ export const isEarthFieldOrder = (order: { kind: string }): order is EarthFieldO
 export function readEarthFieldOrder(raw: Record<string, unknown>): EarthFieldOrder | null {
   if (raw.kind === "field-prepare" && typeof raw.contractId === "string" && earthFieldContract(raw.contractId)) {
     if (raw.argosCapture !== undefined && (raw.argosCapture !== true || raw.contractId !== EARTH_ARGOS_CONTRACT_ID)) return null;
-    return raw.argosCapture === true
-      ? { kind: "field-prepare", contractId: raw.contractId, argosCapture: true }
-      : { kind: "field-prepare", contractId: raw.contractId };
+    if (raw.argosDuel !== undefined && (raw.argosDuel !== true || raw.argosCapture !== true)) return null;
+    return {
+      kind: "field-prepare", contractId: raw.contractId,
+      ...(raw.argosCapture === true ? { argosCapture: true as const } : {}),
+      ...(raw.argosDuel === true ? { argosDuel: true as const } : {}),
+    };
   }
   if (raw.kind === "field-argos") {
     const action = readEarthArgosAction(raw.action);
@@ -105,13 +110,13 @@ export function advanceEarthFieldJournal(
   }
   if (journal.argos.operation) return null;
   if (order.kind === "field-prepare") {
-    const contract = earthFieldContract(order.contractId);
+    const contract = earthFieldContract(order.contractId, order.argosDuel);
     if (!contract || earthFieldProgressBlocker(journal, contract, priorSurveys)) return null;
     return { ...journal, active: { contractId: contract.id, view: createEarthFieldView(contract, order.argosCapture) } };
   }
   if (!journal.active) return null;
   const { contractId, view } = journal.active;
-  const contract = earthFieldContract(contractId);
+  const contract = earthFieldContract(contractId, view.argosDuel);
   if (!contract) return null;
   const next = advanceEarthField(contract, view, order.command);
   if (!next) return null;

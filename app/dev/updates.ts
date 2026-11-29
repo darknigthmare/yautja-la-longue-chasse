@@ -32,10 +32,11 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-mount-terrain", category: "exercises", kind: "exercise", exercise: "mobility",
-    label: "Montures · Vol et galeries",
+    label: "Montures · Vol, galeries et escorte",
     description: "Le Razorwing et le Burrow Wyrm sont recrutés à BOND 50 dans cette partie de test. Leurs sorties restent à jouer.",
     walkthrough: ["Filtre les montures et choisis le Razorwing. Décolle vers le courant, franchis l’éperon en altitude et pose-toi sur le perchoir. Reviens à la corniche.",
-      "Choisis le Burrow Wyrm. Fouis dans le sol meuble avec Interagir, suis la veine jusqu’à la cavité et émerge dans la poche d’argile. Reviens à l’arrêt en surface au refuge."],
+      "Choisis le Burrow Wyrm. Fouis dans le sol meuble avec Interagir, suis la veine jusqu’à la cavité et émerge dans la poche d’argile. Reviens à l’arrêt en surface au refuge.",
+      "Choisis Passage du guide sur la fiche du Burrow Wyrm. Immobilise la monture près du guide, fouis jusqu’à la sortie, émerge et donne le signal pendant que le tunnel est ouvert."],
   },
   {
     id: "dev-mount-tournament", category: "exercises", kind: "exercise", exercise: "mobility",

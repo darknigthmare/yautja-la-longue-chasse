@@ -121,7 +121,7 @@ import { abandonQueenHuntContractV163, emptyQueenHuntV163, evaluateQueenHuntAcce
   playQueenDescentV163, QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
 import type { QueenDescentAction } from './systems/queenDescent';
 import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparationFleetV88, type ShipPreparationObservationV88, type ShipPreparationResultV88 } from './systems/shipPreparationV88';
-import { actSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
+import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { advanceWarNarrativeR2M035, type WarNarrativeCommandR2M035 } from "./systems/warNarrativeR2M035";
 import { advanceConquestR2M037, type ConquestCommandR2M037 } from "./systems/warConquestR2M037";
 import { shipAcquisitionAuthorityV161, shipReceiptV161 } from './systems/shipReceiptV161';
@@ -6253,6 +6253,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               : earthViewV171.phase === "returned" ? "Sol · Consulter le relevé" : "Sol · Terre"}
             justiceControlLabel={getJusticeRouteControl(save.justice, "clan-core").label}
             onOpenJustice={() => { setJusticeJurisdiction("clan-core"); openStationScreen("justice", hubLocation); setJusticeReturnScreen("map"); }}
+            orbitalLog={{
+              routes: save.spaceRoutesV159 ?? createSpaceRoutesV159(save.createdAt),
+              ship: spaceShipV159 ?? spacePersonalShipV159(save),
+              disabled: settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy,
+              onAction: onSpaceRouteActionV159,
+            }}
             routesPanel={
               <SpaceRoutesPanelV159
                 ownerCreatedAt={save.createdAt}
