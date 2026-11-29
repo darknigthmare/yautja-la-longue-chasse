@@ -1,7 +1,7 @@
 import {
   advanceEarthHunt, createEarthHunt, readEarthHuntAction,
   type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction,
-} from "./earthFieldHunts";
+} from "./earthFieldHunts.ts";
 
 export type EarthFieldRank = "blooded" | "adjutant" | "elite" | "elder";
 export type EarthFieldDirection = "left" | "right" | "up" | "down";
