@@ -61,7 +61,7 @@ export function sundarbansMove(view: SundarbansView, direction: Direction): Poin
   const nextLane = lane + (direction === "south" ? 1 : direction === "north" ? -1 : 0);
   if (nextLane !== 0 && nextLane !== 1 && nextLane !== 2) return null;
   if (!walkable(view, view.point) && direction !== "north") return null;
-  const next = { x: x + (direction === "east" ? 1 : direction === "west" ? -1 : 0), lane: nextLane };
+  const next: Point = { x: x + (direction === "east" ? 1 : direction === "west" ? -1 : 0), lane: nextLane };
   return walkable(view, next) ? next : null;
 }
 
