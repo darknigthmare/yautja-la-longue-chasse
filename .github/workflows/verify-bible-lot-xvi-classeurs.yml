@@ -1,0 +1,65 @@
+name: Lot XVI · Reproduction des classeurs
+on:
+  push:
+    branches: [codex/verify-bible-lot-xvi-classeurs-final-20261129]
+permissions:
+  contents: read
+jobs:
+  classeurs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '87cb956b136bfb7d368a980c1b87d613b621eda8'
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/campagne/BIBLE_DE_CAMPAGNE.md
+            /docs/campagne/TERRE_FICHES_MISSIONS_20261122.md
+            /scripts/build-bible-inventory-workbook-20261122.mjs
+            /scripts/build-priority-lots-workbook-20261121.mjs
+            /scripts/lib/workbook-ooxml.mjs
+            /production/INVENTAIRE_BIBLE_20261127.*
+            /production/YAUTJA_LOTS_P0_P3_LOT16_20261121.*
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Reproduce both workbooks without changing checkout
+        run: |
+          node scripts/build-bible-inventory-workbook-20261122.mjs --date=20261127 --check
+          node scripts/build-priority-lots-workbook-20261121.mjs --lot-16 --check
+      - name: Validate campaign coordinates, the distinct Earth and mount rows, and worksheet internals
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          from zipfile import ZipFile
+          inventory = json.loads(Path('production/INVENTAIRE_BIBLE_20261127.json').read_text())
+          priority = json.loads(Path('production/YAUTJA_LOTS_P0_P3_LOT16_20261121.json').read_text())
+          lines = Path('docs/campagne/BIBLE_DE_CAMPAGNE.md').read_text().splitlines()
+          earth = [row for row in inventory['transverses'] if row['id'].startswith('T-CT-')]
+          mounts = [row for row in inventory['transverses'] if row['id'].startswith('MONT-')]
+          assert len(inventory['missions']) == 68
+          for row in inventory['missions']:
+              assert row['id'] in lines[row['table']['ligne']-1]
+              assert row['id'] in lines[row['fiche']-1] or row['id'] == 'R2-M024'
+          assert Counter(row['etat'] for row in earth) == {'PARTIEL_MISSION':4,'NON_COMMENCE_OBSERVE':56}
+          assert len({row['id'] for row in earth}) == 60
+          assert len(mounts) == len({row['id'] for row in mounts}) == 10
+          assert len(priority['deliveries']) == inventory['dernierLotBible']['chantiersJouables']
+          for stem in ['INVENTAIRE_BIBLE_20261127', 'YAUTJA_LOTS_P0_P3_LOT16_20261121']:
+              with ZipFile('production/'+stem+'.xlsx') as archive:
+                  assert archive.testzip() is None
+                  for name in archive.namelist():
+                      if name.endswith(('.xml','.rels')):
+                          ET.fromstring(archive.read(name))
+                  if 'LOT16' in stem:
+                      workbook = ET.fromstring(archive.read('xl/workbook.xml'))
+                      filters = [name for name in workbook.iter() if name.get('name') == '_xlnm._FilterDatabase']
+                      assert len(filters) == 6 and all(row.get('hidden') == '1' for row in filters)
+          print('PASS 68 campaign entries, 60 land contracts, 10 mount routes, '+str(len(priority['deliveries']))+' new paths')
+          PY
