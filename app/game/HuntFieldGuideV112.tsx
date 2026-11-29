@@ -74,6 +74,8 @@ export default function HuntFieldGuideV112({bindings,gamepadButtons=DEFAULT_HUNT
       </div>
     </details>}
     <details><summary>Apprendre les gestes et annulations</summary>
+      <p data-guide-touch-v112>Au toucher, utilise ◀ et ▶ pour la direction, ⇧ pour grimper, ⇩ pour descendre et ⤒ pour sauter.
+        « Examiner la proie vaincue » ouvre les gestes sur le corps. À la balise, touche « Interagir ».</p>
       <ol data-guide-checklist-v112>
         <li><strong>Prendre appui.</strong> Haut ({up}) près d’un arbre, d’une liane, d’une corde ou d’une chaîne. Une décoration sans prise ne permet pas de grimper. Le mode bascule se règle dans Options.</li>
         <li><strong>Traverser.</strong> Sur arbre, direction + saut ({jump}). Sur support souple, direction pompe le balancement ; Haut/Bas ({up} / {down}) règlent la longueur, saut lâche avec l’élan. Manette : {padJump} ; tactile : mêmes directions et Saut.</li>

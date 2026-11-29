@@ -39,6 +39,7 @@ import { drawEnvironmentProp } from "./environmentPropDrawing";
 import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
+import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
 import HuntCanopyHudV112 from "./HuntCanopyHudV112";
 import HuntRitualMeterV112 from "./HuntRitualMeterV112";
 import accessStyles from "./HuntAccessibilityV112.module.css";
@@ -818,7 +819,7 @@ interface InputHub {
   gripReleaseV112?: boolean;
   ritualAssistEventV112?: RitualAssistEventV112;
   keyboardHeld: Set<Action>;
-  touchHeld: Set<Action>;
+  touchHeld: HuntHeldControls<Action>;
   gamepadHeld: Set<Action>;
   pressed: Set<Action>;
   previousGamepadButtons: boolean[];
@@ -11830,7 +11831,7 @@ export default function HuntCanvas({
   const openingSeenRunRef = useRef<string | null>(null);
   const inputRef = useRef<InputHub>({
     keyboardHeld: new Set(),
-    touchHeld: new Set(),
+    touchHeld: new HuntHeldControls<Action>(),
     gamepadHeld: new Set(),
     pressed: new Set(),
     previousGamepadButtons: [],
@@ -13031,10 +13032,13 @@ export default function HuntCanvas({
     inputRef.current.pressed.add(action);
   }, []);
 
-  const setTouchHeld = useCallback((action: Action, held: boolean) => {
-    if (missionOpeningActiveRef.current && held) return;
-    if (held) inputRef.current.touchHeld.add(action);
-    else inputRef.current.touchHeld.delete(action);
+  const beginTouchHold = useCallback((action: Action, source: HuntHoldSource) => {
+    if (missionOpeningActiveRef.current || !inputRef.current.touchHeld.hold(action, source)) return;
+    if (action === "left" || action === "right" || action === "jump" || action === "up") pressAction(action);
+  }, [pressAction]);
+
+  const endTouchHold = useCallback((action: Action, source: HuntHoldSource) => {
+    inputRef.current.touchHeld.release(action, source);
   }, []);
 
   const makeHoldHandlers = useCallback(
@@ -13042,34 +13046,30 @@ export default function HuntCanvas({
       onPointerDown: (event: ReactPointerEvent<HTMLButtonElement>) => {
         event.preventDefault();
         event.currentTarget.setPointerCapture(event.pointerId);
-        if (action === "left" || action === "right" || action === "jump" || action === "up") {
-          pressAction(action);
-        }
-        setTouchHeld(action, true);
+        beginTouchHold(action, event.pointerId);
       },
       onPointerUp: (event: ReactPointerEvent<HTMLButtonElement>) => {
         event.preventDefault();
-        setTouchHeld(action, false);
+        endTouchHold(action, event.pointerId);
       },
-      onPointerCancel: () => setTouchHeld(action, false),
-      onLostPointerCapture: () => setTouchHeld(action, false),
+      onPointerCancel: (event: ReactPointerEvent<HTMLButtonElement>) => endTouchHold(action, event.pointerId),
+      onLostPointerCapture: (event: ReactPointerEvent<HTMLButtonElement>) => endTouchHold(action, event.pointerId),
       onKeyDown: (event: ReactKeyboardEvent<HTMLButtonElement>) => {
         if (event.key !== " " && event.key !== "Enter") return;
         event.preventDefault();
-        if (event.repeat) return;
-        if (action === "left" || action === "right" || action === "jump" || action === "up") {
-          pressAction(action);
-        }
-        setTouchHeld(action, true);
+        if (!event.repeat) beginTouchHold(action, event.key);
       },
       onKeyUp: (event: ReactKeyboardEvent<HTMLButtonElement>) => {
         if (event.key !== " " && event.key !== "Enter") return;
         event.preventDefault();
-        setTouchHeld(action, false);
+        endTouchHold(action, event.key);
       },
-      onBlur: () => setTouchHeld(action, false),
+      onBlur: () => {
+        endTouchHold(action, " ");
+        endTouchHold(action, "Enter");
+      },
     }),
-    [pressAction, setTouchHeld],
+    [beginTouchHold, endTouchHold],
   );
 
   const updatePointerScreen = useCallback(
@@ -13386,15 +13386,15 @@ export default function HuntCanvas({
             if (event.button === 2) {
               event.preventDefault();
               event.currentTarget.setPointerCapture(event.pointerId);
-              setTouchHeld("aim", true);
+              beginTouchHold("aim", event.pointerId);
             }
           }}
           onPointerUp={(event) => {
             updatePointerScreen(event);
-            if (event.button === 2) setTouchHeld("aim", false);
+            endTouchHold("aim", event.pointerId);
           }}
-          onPointerCancel={() => setTouchHeld("aim", false)}
-          onLostPointerCapture={() => setTouchHeld("aim", false)}
+          onPointerCancel={event => endTouchHold("aim", event.pointerId)}
+          onLostPointerCapture={event => endTouchHold("aim", event.pointerId)}
           onAuxClick={(event) => {
             if (event.button === 2) event.preventDefault();
           }}
