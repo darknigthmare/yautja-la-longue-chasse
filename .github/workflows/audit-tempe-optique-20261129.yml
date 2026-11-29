@@ -1,0 +1,58 @@
+name: Inspect the worn mask's optical landmarks
+on:
+  push:
+    branches: [codex/audit-tempe-optique-20261129]
+permissions:
+  contents: read
+jobs:
+  ref:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /public/game/sprites/v62/masks/
+            /public/game/assets/v3/actors/yautja/hunter/masks/registered/
+            /public/game/assets/v133/phg-biomasks/
+            /app/game/data/conceptBiomasksV133.json
+      - run: test "$(git rev-parse HEAD^)" = "6057558bf639363c909d3c0ea94a5d0efc6553ff"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: |
+          node --input-type=module <<'JS'
+          import { readdir } from "node:fs/promises";
+          import sharp from "sharp";
+          for (const [source,dir] of [
+            ['REF','public/game/sprites/v62/masks/'],
+            ['V3','public/game/assets/v3/actors/yautja/hunter/masks/registered/'],
+          ]) {
+            const files = (await readdir(dir)).filter(file=>/\.(png|webp)$/.test(file)).sort();
+            const tiles = [];
+            const info = [];
+            for (const [i,file] of files.entries()) {
+              const left=i%5*138, top=Math.floor(i/5)*155;
+              const orig = sharp(dir+file);
+              const {width,height} = await orig.metadata();
+              const { data, info: crop } = await orig.clone().trim({threshold:5}).png().toBuffer({resolveWithObject:true});
+              const view=await sharp(data).resize(130,130,{fit:'contain',background:'transparent'}).png().toBuffer();
+              tiles.push({input:view,left:left+4,top:top+19});
+              tiles.push({input:Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="137" height="18"><text fill="#ddd" x="3" y="14" font-size="12">${file.replace(/\.(webp|png)$/,'')}</text></svg>`),left,top});
+              info.push({file,width,height,x:crop.trimOffsetLeft,y:crop.trimOffsetTop,cropWidth:crop.width,cropHeight:crop.height,tile:[left,top]});
+            }
+            const sheet=await sharp({create:{width:690,height:Math.ceil(files.length/5)*155,channels:3,background:'#29333b'}}).composite(tiles).png({palette:true,colors:192}).toBuffer();
+            console.log('LASERMETA_'+source+'='+JSON.stringify(info));
+            const encoded=sheet.toString('base64');
+            for (let cursor=0;cursor<encoded.length;cursor+=4000) console.log('LASERIMG_'+source+'='+encoded.slice(cursor,cursor+4000));
+          }
+          JS
