@@ -25,6 +25,10 @@ jobs:
           const q=read('report');
           if(q.sourceCommit!=='63b49bdaa840fafdef2d7b9f717f3d1170eb277b')throw Error('wrong product source');
           const samples=read('fungal-hivemind-hunt-samples');
+          console.log('MYCORA_BROWSER_ERRORS '+JSON.stringify(q.errors));
+          console.log('MYCORA_SPECIES '+JSON.stringify(samples[0].state.enemies
+            .filter(e=>['mycora-v--spore-hound','mycora-v--glow-moth'].includes(e.archetype))
+            .map(e=>[e.id,e.archetype,e.x,e.y,e.active,e.health])));
           for(const {state:s} of samples.filter(({state:s})=>s.elapsed>=35)){
             const nearby=s.enemies.filter(e=>e.active&&Math.abs(e.x-s.player.x)<800).map(e=>[e.id,e.archetype,e.x,e.health,e.alive]);
             console.log('MYCORA_OBS '+JSON.stringify({t:s.elapsed,phase:s.phase,at:[s.player.x,s.player.y],
