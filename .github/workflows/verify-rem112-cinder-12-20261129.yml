@@ -1,4 +1,4 @@
-name: REM112-06 Cinder-12 campaign replay
+name: REM112-06 Cinder-12 melee replay
 on:
   push:
     branches: [codex/verify-rem112-cinder-12-20261129]
@@ -49,11 +49,11 @@ jobs:
       - name: Play Cinder-12 from the proven campaign using actual controls
         run: >
           node scripts/qa-hunt-campaign-browser-v112.mjs
-          --missions volcano-bad-blood --difficulty young-blood --strategy mixed
+          --missions volcano-bad-blood --difficulty young-blood --strategy melee
           --campaign-source docs/qa/v112-ground-campaign/campaign-origin-save.json
-          --replay-completed --harvest-species cinder-12--hell-hound-stalker --harvest-action harvest-tissue
+          --replay-completed --harvest-action harvest-tissue
           --require-complete --require-resume --require-harvest-workshop --require-ground-extraction
-          --max-retries 2 --wall-seconds 1020 --chromium /usr/bin/google-chrome
+          --max-retries 1 --wall-seconds 900 --chromium /usr/bin/google-chrome
           --output outputs/qa-rem112/cinder-12
       - name: Print compact campaign evidence
         if: always()
@@ -78,7 +78,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rem112-cinder-12-campaign
+          name: rem112-cinder-12-melee
           path: |
             outputs/qa-rem112/cinder-12/
             !outputs/qa-rem112/cinder-12/source-cache/**
