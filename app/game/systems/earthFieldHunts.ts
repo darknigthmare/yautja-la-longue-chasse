@@ -166,7 +166,7 @@ export const EARTH_FIELD_HUNT_CONTRACTS: readonly EarthFieldContract[] = [
   },
   {
     id: "T-CT-20D-duel", title: "Le duel de l’arête", region: "Patagonie", rank: "elder",
-    prerequisite: "T-CT-20D", requiresNarrative: "thar-kesh-terre",
+    prerequisite: "T-CT-20D",
     briefing: "Suis la trace attestée du renégat au sommet. Le défi accepté se règle sur l’arête du glacier.",
     lanes: ["Arête", "Champ de glace", "Corniche"],
     tiles: ["###.+..+..+", ".+..+.+.++.", "+++...+..+."],
