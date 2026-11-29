@@ -77,7 +77,7 @@ import { createPitPersonalFighterV147 } from "./systems/pitPersonalFighterV147";
 import type { PitPersonalFighterPropV147 } from "./PitPersonalFighterCardV147";
 import { ClanPaletteContextV146 } from "./clanPaletteContextV146";
 import { normalizeHunterChromaticsV113, maskOriginForCustomizationV135, type HunterChromaticsV113, type ChromaticFacilityV115 } from "./hunterChromaticsV113";
-import { commitHunterChromaticsV116 } from "./systems/hunterChromaticPersistenceV116";
+import { applyBiomaskPigmentV116, commitHunterChromaticsV116 } from "./systems/hunterChromaticPersistenceV116";
 import { commitHunterCustomizationV146 } from "./systems/hunterCustomizationPersistenceV146";
 import { TrophyHallRefitPanel, TrophyUsageControlsV147, TrophyUsageSummaryV147 } from "./TrophyUsagesV147";
 import { applyTrophyUsageV147, isPersonalShipTrophyDisplayV147, type TrophyUsageActionV147 } from "./systems/trophyUsagesV147";
@@ -6849,7 +6849,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <HunterRigPreview
                     className="customization-rig"
                     heavyWearV146={save.customizationV146?.heavyWear}
-                    appearance={{ ...(draftAppearanceV146 ?? save.appearance), ...(draftChromaticsV114 ? { chromaticsV113: draftChromaticsV114 } : {}) }}
+                    appearance={draftChromaticsV114
+                      ? applyBiomaskPigmentV116(draftAppearanceV146 ?? save.appearance, draftChromaticsV114)
+                      : draftAppearanceV146 ?? save.appearance}
                     armorId={save.loadout.armorId}
                     weaponIds={save.loadout.weaponIds}
                     gearIds={save.loadout.gearIds}

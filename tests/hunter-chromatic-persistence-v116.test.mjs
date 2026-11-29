@@ -147,3 +147,29 @@ test("V135: Samurai remains identifiable but an unrelated Yautja cannot forge ma
   assert.equal(forged.save.appearance.chromaticsV113.maskOriginId,null);
   assert.equal(maskClassForAppearanceV132(forged.save.appearance),null);
 });
+
+test("mask paint updates the inherited primary but keeps material, decal and independently painted zones", () => {
+  const current = { ...currentSave(), appearance: {
+    presetId: "alpha", biomaskId: "feral",
+    chromaticsV113: { ...DEFAULT_CHROMATICS_V113, maskHex: "#abcdef" },
+    piecesV146: { biomask: { primary: "#abcdef", secondary: "#634123", accent: null, light: null } },
+  } };
+  const palette = { ...current.appearance.chromaticsV113, maskHex: "#fe7221",
+    maskMaterialId: "phg-study-v131-alpha-ogre-biomask", maskDecalId: "clan-v133-biomask-hunting-glyph" };
+  const write = next => ({ save: structuredClone(next), persisted: true, failure: null });
+  const commit = (save, next) => commitHunterChromaticsV116({
+    current: save, expectedOwnerCreatedAt: owner, draft: next, write, reconcile: unexpected,
+  });
+  const painted = commit(current, palette);
+  assert.equal(painted.ok, true);
+  assert.equal(painted.save.appearance.piecesV146.biomask.primary, "#fe7221");
+  assert.equal(painted.save.appearance.piecesV146.biomask.secondary, "#634123");
+  assert.equal(painted.save.appearance.chromaticsV113.maskMaterialId, palette.maskMaterialId);
+  assert.equal(painted.save.appearance.chromaticsV113.maskDecalId, palette.maskDecalId);
+  assert.equal(current.appearance.piecesV146.biomask.primary, "#abcdef");
+
+  painted.save.appearance.piecesV146.biomask.primary = "#778899";
+  const cleared = commit(painted.save, { ...palette, maskHex: null });
+  assert.equal(cleared.save.appearance.piecesV146.biomask.primary, "#778899");
+  assert.equal(cleared.save.appearance.chromaticsV113.maskHex, null);
+});

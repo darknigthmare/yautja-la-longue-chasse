@@ -164,6 +164,19 @@ export function pieceZoneColorsV148(
   return hasZoneColorsV148(colors) ? colors! : null;
 }
 
+/** The legacy shell pigment also migrates to the primary piece field.
+ * The shared mask compositor applies that inherited pigment only once.
+ */
+export function biomaskZoneColorsV148(
+  appearance: { piecesV146?: unknown },
+  shellColor: string | null,
+): PieceColorsV146 | null {
+  const zones = pieceZoneColorsV148(appearance, "biomask");
+  return zones?.primary && zones.primary === shellColor
+    ? { ...zones, primary: null }
+    : zones;
+}
+
 // ---------------------------------------------------------------------------
 // Canvas helper (browser only)
 // ---------------------------------------------------------------------------
@@ -183,10 +196,11 @@ export function pieceCanvasSourceV148(
   colors: PieceColorsV146 | null,
   placement?: Placement,
   baseFilter = "none",
+  untintedTransparent = false,
 ): HTMLCanvasElement | null {
   if (!colors || !hasZoneColorsV148(colors) || typeof document === "undefined") return null;
   const key = [
-    colors.primary ?? "", colors.secondary ?? "", colors.accent ?? "", colors.finish ?? "", baseFilter,
+    colors.primary ?? "", colors.secondary ?? "", colors.accent ?? "", colors.finish ?? "", baseFilter, untintedTransparent,
     placement ? [placement.x, placement.y, placement.width, placement.height].join(":") : "full",
   ].join("|");
   let perImage = cache.get(original);
@@ -203,7 +217,7 @@ export function pieceCanvasSourceV148(
   try { pixels = ctx.getImageData(0, 0, CANVAS_W, CANVAS_H); } catch { return null; }
   // Canvas stand-ins without pixel access: let the caller fall back to V113.
   if (!pixels?.data || pixels.data.length !== CANVAS_W * CANVAS_H * 4) return null;
-  pixels.data.set(recolorPlateAutoV148(pixels.data, colors));
+  pixels.data.set(recolorPlateAutoV148(pixels.data, colors, undefined, untintedTransparent));
   ctx.putImageData(pixels, 0, 0);
   if (!perImage) { perImage = new Map(); cache.set(original, perImage); }
   if (perImage.size >= 12) perImage.clear();

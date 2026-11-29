@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { HunterAppearance } from "./types";
 import type { ChromaticChannelV113 } from "./hunterChromaticsV113";
-import { chromaticOverlayStyleV113 } from "./hunterChromaticsV113";
+import { chromaticOverlayStyleV113, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
 import { chromaticsForPieceV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
-import { pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { biomaskZoneColorsV148, hasZoneColorsV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 
 /** Pigment and material rendering in the registered 256x384 rig frame. */
@@ -22,10 +22,14 @@ export default function ChromaticSurfaceV113({
   zoneStyle?: CSSProperties;
   placement?: { x: number; y: number; width: number; height: number };
 }) {
-  const zoneColors = pieceZoneColorsV148(appearance, piece);
-  if (zoneColors) return <PieceZoneLayerV148 src={maskPath} colors={zoneColors} placement={placement}
+  const mask = channel === "biomask" ? normalizeHunterChromaticsV113(appearance?.chromaticsV113) : null;
+  const zoneColors = mask && appearance ? biomaskZoneColorsV148(appearance, mask.maskHex) : pieceZoneColorsV148(appearance, piece);
+  if (mask && (mask.maskMaterialId || hasZoneColorsV148(zoneColors))) return <PieceZoneLayerV148
+    src={maskPath} colors={zoneColors} biomaskPalette={mask} placement={placement}
     piece={piece ?? undefined} style={zoneStyle} base={base} baseFilter={baseFilter} slot={slot} />;
-  const chromatics = piece && appearance ? chromaticsForPieceV146(appearance, piece) : appearance?.chromaticsV113;
+  if (!mask && zoneColors) return <PieceZoneLayerV148 src={maskPath} colors={zoneColors} placement={placement}
+    piece={piece ?? undefined} style={zoneStyle} base={base} baseFilter={baseFilter} slot={slot} />;
+  const chromatics = mask ?? (piece && appearance ? chromaticsForPieceV146(appearance, piece) : appearance?.chromaticsV113);
   const chromatic = chromaticOverlayStyleV113(chromatics, channel, maskPath);
   if (!chromatic) return base;
   const layer = chromatic as CSSProperties;
