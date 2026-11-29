@@ -251,7 +251,9 @@ jobs:
             await piece.getByRole("button",{name:"Confirmer les couleurs"}).click();
             assert.equal((await readSave()).appearance.skinPatternIdV146,"spots");
             await base.evaluate(img=>img.decode());
-            await preview.screenshot({path:resolve(output,"01-skin-rig-preview.png")});
+            await preview.evaluate(node=>node.scrollIntoView({block:"center",behavior:"instant"}));
+            await page.screenshot({path:resolve(output,"01-skin-rig-preview.png"),animations:"disabled"});
+            pass("Earned spots persist after the real piece editor confirms them",{pattern:"spots"});
           
             await page.reload({waitUntil:"domcontentloaded"});
             await page.getByRole("button",{name:"Vaisseau d’essai"}).click();
@@ -261,7 +263,8 @@ jobs:
             assert.ok(grades?.includes("64deg"));
             const shipMat=await actor.locator('[data-chromatic-channel="skin"]').first().evaluate(node=>[node.style.backgroundImage,...[...node.children].map(child=>child.style.backgroundImage)].join(" "));
             assert.ok(shipMat.includes(texture));
-            await actor.screenshot({path:resolve(output,"02-ship-actor.png")});
+            await actor.evaluate(node=>node.scrollIntoView({block:"center",behavior:"instant"}));
+            await page.screenshot({path:resolve(output,"02-ship-actor.png"),animations:"disabled"});
             pass("Reloaded skin, texture and spots appear on the actual ShipInterior25D actor",{tone:"moss-mottle",materialId,pattern:"spots"});
           
             await page.getByRole("button",{name:"Chasse d’essai"}).click();
@@ -269,7 +272,8 @@ jobs:
             await page.waitForFunction(()=>window.skinAudit.base>0&&window.skinAudit.material>0&&window.skinAudit.pattern>0,undefined,{timeout:30000});
             const audit=await page.evaluate(()=>window.skinAudit);
             assert.equal((await readSave()).appearance.skinPatternIdV146,"spots");
-            await page.locator("canvas.hunt-canvas").screenshot({path:resolve(output,"03-skin-in-jungle-canvas.png")});
+            await page.locator("canvas.hunt-canvas").evaluate(node=>node.scrollIntoView({block:"center",behavior:"instant"}));
+            await page.screenshot({path:resolve(output,"03-skin-in-jungle-canvas.png"),animations:"disabled"});
             pass("Actual HuntCanvas composites the native grade, installed texture and shared spots path",audit);
             assert.deepEqual(errors,[]);
             const report={testedCommit:process.env.SKIN_CANDIDATE,
