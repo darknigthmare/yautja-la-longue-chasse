@@ -10,14 +10,16 @@ const layout = qa.load('app/game/systems/shipLevelLayout.ts');
 export const OWNER = '2026-11-22T12:00:00.000Z';
 export const SHIP = 'classic-predator-spaceship';
 
-export function firstVoyageAdmissionV173({ prepared = false } = {}) {
-  const start = saves.defaultSave(OWNER);
-  // Existing adult campaign, following the V161 compatibility path.
-  start.profile.honor = 1500;
-  start.profile.rankId = 'blooded';
-  start.profile.acquiredRankIdV166 = 'blooded';
-  let save = playShipAcquisitionV161(qa, start);
-  const fleet = progression.createDefaultShipProgression(save, OWNER);
+export function firstVoyageAdmissionV173({ prepared = false, seed } = {}) {
+  const start = seed ?? saves.defaultSave(OWNER);
+  if (!seed) {
+    // Existing adult campaign, following the V161 compatibility path.
+    start.profile.honor = 1500;
+    start.profile.rankId = 'blooded';
+    start.profile.acquiredRankIdV166 = 'blooded';
+  }
+  let save = start.shipAcquisitionV89 ? start : playShipAcquisitionV161(qa, start);
+  const fleet = progression.createDefaultShipProgression(save, save.createdAt);
   assert.equal(fleet.selectedShipId, SHIP);
   if (prepared) {
     const context = { save, shipId: SHIP, selectedMissionId: 'R2-M023', fleet, active: true, focused: true, suspended: false };

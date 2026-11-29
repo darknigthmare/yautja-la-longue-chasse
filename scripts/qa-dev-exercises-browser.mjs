@@ -198,6 +198,53 @@ try {
     assert.equal(await yard.locator("[data-mount-portrait]").getAttribute("href"), painted);
     await page.screenshot({ path: resolve(output, "monture-personnalisee-en-chevauchee.png") });
   });
+  await run("montures-vol-et-galeries", async () => {
+    await open("dev-mount-terrain");
+    const yard = page.locator("[data-mount-ride-yard]");
+    const pause = yard.getByRole("button", { name: "Pause et enregistrer", exact: true });
+    const resume = yard.getByRole("button", { name: "Reprendre la chevauchée", exact: true });
+    const ride = async (id, arena) => {
+      await page.locator('[data-mobility-model="' + id + '"]').click();
+      const panel = page.locator('[data-mount-recruited="' + id + '"]');
+      await panel.locator('[data-mount-ride-start="ready"]').click();
+      await yard.and(page.locator('[data-mount-ride-arena="' + arena + '"]')).waitFor();
+      await resume.click();
+    };
+    const holdUntil = async (keys, condition) => {
+      for (const key of keys) await page.keyboard.down(key);
+      try { await page.waitForFunction(condition); }
+      finally { for (const key of keys) await page.keyboard.up(key); }
+    };
+
+    await ride("razorwing", "razorwing-cliffs");
+    assert.match(await yard.locator("[data-mount-portrait]").getAttribute("href"), /46_razorwing\.webp$/);
+    await holdUntil(["ArrowUp", "Shift"], () => {
+      const scene = document.querySelector("[data-mount-ride-yard]");
+      return Number(scene?.dataset.altitude) >= 18 && Number(scene?.dataset.checkpoint) >= 1;
+    });
+    await pause.click();
+    assert.ok(Number(await yard.getAttribute("data-altitude")) >= 18);
+    assert.equal(await yard.getAttribute("data-paused"), "true");
+    const flightTick = await yard.getAttribute("data-tick");
+    await page.screenshot({ path: resolve(output, "monture-razorwing-vol.png") });
+    await resume.click();
+    await page.waitForFunction(tick => Number(document.querySelector("[data-mount-ride-yard]")?.dataset.tick) > tick + 5, Number(flightTick));
+    await yard.getByRole("button", { name: "Interrompre et récupérer la monture", exact: true }).click();
+    await yard.getByRole("button", { name: "Confirmer", exact: true }).click();
+    await page.locator('[data-mount-ride-report="recovered"]').waitFor();
+
+    await ride("burrow_wyrm_mount", "wyrm-galleries");
+    assert.match(await yard.locator("[data-mount-portrait]").getAttribute("href"), /48_burrow_wyrm_mount\.webp$/);
+    await holdUntil(["e"], () => document.querySelector("[data-mount-ride-yard]")?.dataset.burrowed === "true");
+    await holdUntil(["ArrowUp"], () => Number(document.querySelector("[data-mount-ride-yard]")?.dataset.checkpoint) === 1);
+    await pause.click();
+    assert.equal(await yard.getAttribute("data-burrowed"), "true");
+    await resume.click();
+    await holdUntil(["e"], () => document.querySelector("[data-mount-ride-yard]")?.dataset.burrowed === "false");
+    await pause.click();
+    await yard.locator("[data-mount-opening]").waitFor();
+    await page.screenshot({ path: resolve(output, "monture-wyrm-emergence.png") });
+  });
   await run("forge-deux-armes-deux-paliers", async () => {
     await open("dev-forge");
     await page.getByRole("tab", { name: "Réparations", exact: true }).click();
@@ -702,7 +749,7 @@ try {
     await open("dev-earth-field");
     const selection = page.getByRole("combobox", { name: "Contrat terrestre", exact: true });
     await selection.waitFor();
-    assert.equal(await selection.locator("option").count(), 57);
+    assert.equal(await selection.locator("option").count(), 63);
     await selection.selectOption("T-CT-13A");
     const field = page.locator('[data-earth-field-active="T-CT-13A"]');
     await field.waitFor();
