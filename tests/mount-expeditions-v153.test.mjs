@@ -177,7 +177,9 @@ test('Lot XVII : portraits originaux et Blood Beast dirigé hors de la cité', (
   assert.deepEqual(field.MOUNT_EXPEDITION_IDS_V153.slice(-10), ids);
   for (const id of ids) {
     const {portrait, stages} = field.mountExpeditionV153(id);
-    assert.match(fs.readFileSync('public' + portrait, 'utf8'), /^<svg\b/);
+    const pixels = fs.readFileSync('public' + portrait);
+    assert.equal(pixels.subarray(0, 4).toString(), 'RIFF');
+    assert.equal(pixels.subarray(8, 12).toString(), 'WEBP');
     for (const [index, stage] of stages.entries()) {
       assert.ok(index === 0 || stage.position > stages[index - 1].position);
       assert.equal(stage.options.filter(option => option.ok).length, 1);

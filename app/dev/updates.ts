@@ -3,7 +3,7 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
   {
@@ -84,6 +84,13 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     label: "Warp · Tantalus 2204",
     description: "Le module est préparé pour éprouver le dossier Echo‑8 depuis l’interface réelle du Warp.",
     walkthrough: ["Sélectionne Tantalus, ouvre le dossier et prends une décision sur Echo‑8.", "Recommence pour comparer l’autre décision."],
+  },
+  {
+    id: "dev-earth-field", category: "exercises", kind: "exercise", exercise: "earth-field",
+    label: "Terre · Contrats tactiques",
+    description: "Ouvre les terrains de la Terre dans une session temporaire et éprouve leurs commandes.",
+    walkthrough: ["Choisis un contrat et rejoins son premier repère au clavier ou avec les boutons de déplacement.",
+      "Observe les fenêtres et les dangers, effectue les gestes demandés puis retourne à un dépôt pour lire le débrief."],
   },
   {
     id: "dev-queen-descent", category: "exercises", kind: "exercise", exercise: "queen-descent",

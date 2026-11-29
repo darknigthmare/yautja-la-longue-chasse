@@ -5739,6 +5739,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "earth-okavango-v171" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
           <EarthOkavangoV171 key={save.createdAt} view={earthViewV171} appearance={save.appearance} loadout={save.loadout}
+            fieldAdmission={earthAccessV171.allowed ? earthAccessV171.fieldAdmission : undefined}
             blocked={settingsOpen || !earthAccessV171.allowed || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
             notice={earthNoticeV171} onOrder={commandEarthV171}
             onClose={() => go(earthViewV171.phase === "returned" ? "deck" : "map")}

@@ -87,7 +87,9 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.ok(await page.locator("[data-dev-card]").count() >= 26);
+    assert.ok(await page.locator("[data-dev-card]").count() >= 28);
+    await page.locator('[data-dev-launch="dev-earth-field"]').waitFor();
+    await page.locator('[data-dev-launch="dev-mounts-expeditions"]').waitFor();
     await page.locator('[data-dev-launch="dev-warp-w05"]').waitFor();
     await page.locator('[data-dev-launch="dev-warp-wgb"]').waitFor();
     await page.locator('[data-dev-launch="dev-warp-w04"]').waitFor();
@@ -660,6 +662,31 @@ try {
     assert.match(await register.innerText(), /signe de Greyback/);
     assert.equal(await page.locator("[data-warp-epochs-v165]").getAttribute("data-warp-return"), "utilisee");
     await register.screenshot({ path: resolve(output, "warp-greyback-registre.png") });
+  });
+  await run("terre-gobi-reperes-et-extraction", async () => {
+    await open("dev-earth-field");
+    const selection = page.getByLabel("Contrat terrestre", { exact: true });
+    assert.equal(await selection.locator("option").count(), 56);
+    await selection.selectOption("T-CT-13A");
+    const field = page.locator('[data-earth-field-active="T-CT-13A"]');
+    await field.waitFor();
+    assert.equal(await field.locator("[data-earth-field-extract]").isEnabled(), false);
+    const board = field.getByRole("group", { name: "Terrain de chasse", exact: true });
+    for (const command of "RRRRDMCIRRRUTIRRRIX") {
+      const key = ({ R: "ArrowRight", L: "ArrowLeft", U: "ArrowUp", D: "ArrowDown" })[command];
+      if (key) await board.press(key);
+      else if (command === "M") await field.locator('[data-earth-field-visor="movement"]').click();
+      else if (command === "T") await field.locator('[data-earth-field-visor="thermal"]').click();
+      else if (command === "C") await field.locator("[data-earth-field-crouch]").click();
+      else if (command === "I") await field.locator("[data-earth-field-interact]").click();
+      else if (command === "X") await field.locator("[data-earth-field-extract]").click();
+    }
+    const archive = page.locator('[data-earth-field-archive="T-CT-13A"]');
+    await archive.waitFor();
+    await archive.screenshot({ path: resolve(output, "terre-gobi-archive.png") });
+    await page.getByRole("button", { name: "Recommencer ce terrain", exact: true }).click();
+    await field.waitFor();
+    assert.equal(await archive.count(), 0);
   });
   await run("campagne-et-stockage-preserves", async () => {
     const data = await page.evaluate(() => ({
