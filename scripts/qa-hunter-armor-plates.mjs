@@ -85,7 +85,7 @@ try {
       await board.locator("[data-ship-interact]").click();
       await page.locator('[data-ship-interior="2.5d"][data-ship-room="' + next + '"]').waitFor();
     }
-    await board.locator('[data-ship-nearby="' + station + '"]').waitFor();
+    await board.and(page.locator('[data-ship-nearby="' + station + '"]')).waitFor();
     await board.locator("[data-ship-interact]").click();
     return route;
   };
