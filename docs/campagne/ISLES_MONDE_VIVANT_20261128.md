@@ -865,3 +865,66 @@ Ces points opposent les nouvelles données à ce qui était déjà écrit, ou de
 - **Au game-designer :** les effets de la météo (section 5.1), les règles pour monter sur un véhicule (section 6.3), les chutes (section 4.3) et le feu de brousse de Tallgrass ont des conséquences de jeu. La fiche décrit le monde ; les mécaniques restent à définir par lui.
 - **Au narrative-director :** les écarts 1, 2 et 5 touchent ce qui était déjà écrit. Ils demandent son accord avant tout changement.
 - **Au level-designer et à l'art-director :** la répartition par zone (section 9) et la liste des modèles 3D « pour l'essentiel » restent à établir ensemble.
+
+## 13. Souterrains et intérieurs
+
+### 13.1 Le principe
+
+Le monde chargé en continu n'a qu'une hauteur par tuile : un lieu sous un autre, ou à l'intérieur d'un bâtiment, ne peut donc pas partager ses tuiles. Chaque lieu reçoit sa propre case dans une bande de tuiles au sud de l'archipel, hors de la carte du joueur (`islesUndergroundV1.ts`).
+
+- **Cases.** Une case fait 400 tuiles de côté (800 m), douze par rangée (`islesUndergroundV1.json`). Hors des pièces et des passages, tout est roche pleine de 40 m : on ne la traverse ni ne l'escalade.
+- **Entrer et sortir.** Une entrée est posée en surface, dans une zone, à un décalage de son centre. À moins de 4 m, <kbd>G</kbd> fait entrer : le chasseur apparaît sur le point d'arrivée du lieu. Revenu à moins de 4 m de ce point, <kbd>G</kbd> le ramène à côté de l'entrée par laquelle il est venu. Un voyage en vaisseau fait aussi sortir. Une entrée passe avant un véhicule : beaucoup d'entrées sont près d'un arrêt, et <kbd>G</kbd> à moins de 4 m d'une entrée fait entrer, même si une rame est à quai.
+- **Ce qu'on y trouve.** Un lieu appartient à une île et à une zone. Les gens qu'on y croise suivent les tables de peuplement de cette zone. Il n'y a pas de faune sous terre ni dans les intérieurs. Le temps y est toujours clair : ni pluie ni brouillard.
+- **Trois générateurs.** Chaque sorte de lieu a son générateur et son fichier de données : grottes et tunnels de lave (`islesUndergroundCavesV1`), métro de Calder (`islesUndergroundMetroV1`), intérieurs de bâtiments (`islesUndergroundInteriorsV1`). Chaque générateur est pur et déterministe.
+- **À plusieurs.** Dans une salle partagée, on voit un compagnon seulement s'il est dans le même lieu (section 4 de `ISLES_MULTIJOUEUR_20261129.md`).
+
+### 13.2 Grottes et tunnels de lave
+
+Trois lieux souterrains (`islesUndergroundCavesV1.json`, générateur `islesUndergroundCavesV1.ts`). Le générateur dessine des salles aux contours irréguliers, des tunnels en marches de 0,5 m, des rivières de lave ou d'eau, des ponts et des gués. Quand deux salles se recouvrent, le sol le plus haut l'emporte, ce qui crée des corniches et leurs falaises. La graine ne change que les contours et les décors, jamais le plan.
+
+| Lieu | Clé | Zone | Entrées | Ce qu'on y trouve | Verticalité | Dangers |
+| --- | --- | --- | --- | --- | --- | --- |
+| Tunnels de lave d'Ember | `ember-lava-tubes` (lava, 400 × 400 tuiles) | Ember, 3.1 Le volcan | accès des visiteurs à Sulfur Springs (3.2), qui est la sortie ; tunnel sauvage sur le flanc sud (3.1) | galerie d'accueil pavée ; salle des Orgues aménagée pour la visite (stalagmites, bancs, panneaux, garde-corps le long de la coulée) ; Grand Tube et sa rivière de lave ; carrefour des Coulées ; chambre magmatique coupée par un lac de lave, franchi par un pont de basalte ; puits de la Cheminée ; boyaux étroits jusqu'au **repaire**, fermé au public (établi, râtelier des trophées) ; tube sauvage à coulée vive | sols de −5,5 m à 20 m ; trois corniches à escalader (Balcon des Orgues 14 m, Fumerolles 20 m, Perchoir du repaire 7 m), chacune aussi atteinte par une rampe | rivières et lac de lave mortels, le chemin passe par les berges et le pont ; boyaux d'un à deux mètres |
+| Grottes de Verdant | `verdant-caves` (cave, 280 × 240) | Verdant, 9.8 La canopée | porche sous la canopée (9.8), qui est la sortie ; puits près des fouilles (9.5) | porche de boue ; salle des Glyphes (douze piliers gravés en anneau, fresque des chasseurs, autel gravé) ; salle de la Rivière, deux gués ; bassin des Échos ; chatière entre le porche et la rive sud | sols de 0 à 13 m ; la galerie des Graveurs domine de 9 m la salle des Glyphes (escalade ou rampe) | eau profonde et gués : nager et patauger révèlent le camouflage ; chatière étroite |
+| Sous-sols de Redmesa | `redmesa-underground` (cave, 360 × 320) | Redmesa, 1S.6 | vieux puits de mine, qui est la sortie ; éboulis du canyon | fond du puits et caisses d'explosifs vides ; galeries de mine (étais, rails) ; salle du Treuil et ses wagonnets ; chambre d'abattage en gradins ; canyon souterrain de 380 m et ses colonnes ; grotte cachée, **repaire** de l'île (source, pierres peintes), au bout d'une chatière | sols de −1,5 m à 20 m ; la corniche à 9 m domine le canyon par une falaise à escalader, ou par la rampe des mineurs | étais et wagonnets dans le passage ; galeries étroites ; la source révèle le camouflage |
+
+Chaque lieu a au moins trois grandes salles, reliées au point d'arrivée sans passer par la lave.
+
+### 13.3 Le métro souterrain de Calder
+
+Les lignes M1 (boucle) et M2 (ligne des stades) passent sous Calder (`islesUndergroundMetroV1.json`, générateur `islesUndergroundMetroV1.ts`). Quatre de leurs arrêts sont des stations souterraines, où l'on descend par une bouche de métro. Un tunnel de service relie, sous la ville, les deux stations de correspondance. Chaque station suit le même plan :
+
+- un hall des billets à 0 m, avec guichets, distributeurs et tourniquets ;
+- deux locaux techniques ;
+- une mezzanine à −3 m qui domine le quai ;
+- un quai à −6 m, le long de deux voies en fosse à −7 m ;
+- un tunnel qui part des deux côtés, où l'on marche sur la voie, avec des niches de refuge et une grille au bout.
+
+Les escaliers ont des marches de 0,5 m : le chasseur les monte sans grimper. On y croise les gens de la zone (citadins, policiers).
+
+| Lieu | Clé | Zone | Entrées | Contenu | Verticalité |
+| --- | --- | --- | --- | --- | --- |
+| Station Downtown | `calder-metro-downtown` | 4.1 Downtown | bouche de métro, Downtown | hall de 80 m, quai de 160 m (M1), tunnel de 110 m de chaque côté | hall 0 m → mezzanine −3 m → quai −6 m → voies −7 m |
+| Station Lumen Square – Midtown | `calder-metro-midtown` | 4.3 Midtown | bouche de métro, Lumen Square | correspondance M1/M2, hall de 96 m, quai de 200 m | même plan |
+| Station Riverside | `calder-metro-riverside` | 4.8 Riverside | bouche de métro, Riverside | correspondance M1/M2, hall de 72 m, quai de 160 m | même plan |
+| Station des Stades | `calder-metro-stades` | 4.17 Complexe sportif | bouche de métro, complexe sportif | M2, grand hall de 120 m pour les foules de match, quai de 240 m | même plan |
+| Tunnel de service | `calder-metro-service` | 4.3 (entrées en 4.3 et 4.8) | trappes de service de Midtown et de Riverside | galerie de 640 m et sa voie de service, trois grilles à portillon, niches de sécurité, local de pompage, salles d'accès à casiers | escaliers de 0 à −8 m ; trois puits d'aération dont la corniche monte de −8 à +2,5 m au-dessus du vide |
+
+Un lieu n'a qu'un point d'arrivée : entrer dans le tunnel de service par Riverside fait arriver dans la salle d'accès côté Midtown.
+
+### 13.4 Les intérieurs
+
+Les intérieurs de bâtiments (`islesUndergroundInteriorsV1.json`, générateur `islesUndergroundInteriorsV1.ts`) sont des plans faits de rectangles de tuiles de 2 m : sols, escaliers, murs, piliers (barreaux, garde-corps, colonnes) et caisses (mobilier, étagères, vitrines). Des murs pleins ferment chaque lieu. La vue n'a pas de plafond : un étage est un palier plus haut (+4 m), un sous-sol un palier plus bas (−4 m). On y monte par des escaliers dont chaque marche fait au plus 1 m.
+
+| Lieu | Clé | Zone | Entrée | Pièces | Niveaux | Qui s'y trouve |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prison fédérale de Blackrock | `blackrock-prison` | Blackrock, B.1 | porte de l'enceinte (sud) | sas, poste des gardiens, galerie grillagée, blocs A et B (cellules basses, coursives, cellules hautes), réfectoire et cuisine, cour intérieure, mirador intérieur, quartier d'isolement (14 cachots) | 0 m et 4 m (mirador 6 m) | gardiens armés, détenus, mutins (tables de B.1) |
+| Le lodge Halcyon | `halcyon-lodge` | Tallgrass, 14.2 | porte du lodge | grand hall (colonnes, cheminée), salle des archives (bobines, cassettes, disques durs), dortoir des chasseurs engagés ; à l'étage : galerie, bureaux, bureau de Hale | 0 m et 4 m | chasseurs engagés (braconniers, la nuit) |
+| L'appartement de Hale | `hale-penthouse` | Calder, 4.1 | pied de la tour Hale | palier de l'ascenseur, salon (portrait), vitrine d'armes anciennes, bureau avec coffre et comptes, chambre, terrasse | 0 m (le haut de la tour n'existe que dans les textes) | sécurité privée de la tour (tables de 4.1) |
+| Le manoir de Halcyon Cay | `halcyon-manor` | Halcyon Cay, 8.1 | perron du manoir | vestibule, salle de bal, bibliothèque, salon et bureau ; à l'étage : galerie, chambres d'amis, chambre de Hale (vide) ; au sous-sol : salle des trophées (crânes de braconniers, vitrine vide « Yautja »), chambre forte | −4 m, 0 m et 4 m | garde de Kost et personnel le jour, garde renforcée la nuit (tables de 8.1) |
+
+### 13.5 État et vérification
+
+- **Tests.** Chaque générateur a ses tests : données valides, sol relié au point d'arrivée avec des marches de 1 m au plus, aucune roche nue contre le sol, entrées sur un sol marchable de la surface, déterminisme.
+- **Navigateur.** La recette de l'archipel entre dans un lieu par <kbd>G</kbd> et en ressort.
+- **Reste à faire.** Les missions I-MP-04 (coffre de Hale) et I-MP-02 (archives du lodge) se jouent encore en surface ; les brancher sur l'appartement et le lodge est une étape suivante.

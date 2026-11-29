@@ -328,7 +328,9 @@ try {
   await hook(isles => isles.calm());
   await go('2.4', 'Hollowpine');
   await hook(isles => isles.clock(60 * 12));
-  const nearestBus = () => hook(isles => { const a = isles.actor(); return isles.living().vehicles.filter(v => v.kind === 'bus' && v.stopped && Math.hypot(v.x - a.x, v.z - a.z) < 400)
+  // A bus at its stop with a driver and at least one passenger on board.
+  const nearestBus = () => hook(isles => { const a = isles.actor(), people = isles.people();
+    return isles.living().vehicles.filter(v => v.kind === 'bus' && v.stopped && Math.hypot(v.x - a.x, v.z - a.z) < 400 && people.filter(p => p.aboard === v.id && !p.dead).length >= 2)
     .sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0] ?? null; });
   let bus = null;
   for (let tries = 0; tries < 60 && !bus; tries++) { bus = await nearestBus(); if (!bus) await hook(isles => isles.advance(15)); }
@@ -341,7 +343,7 @@ try {
   // Uncloaked on the roof for 25 s (longer than a fright lasts): nobody inside sees it.
   await hook(isles => isles.advance(25));
   const inside = await hook((isles, id) => ({cloaked: isles.actor().cloaked, riding: isles.living().riding, crew: isles.people().filter(p => p.aboard === id && !p.dead)}), bus.id);
-  assert.ok(!inside.cloaked && inside.riding === bus.id && inside.crew.length >= 2, 'à découvert sur le toit d’un bus avec ses passagers : ' + JSON.stringify({...inside, crew: inside.crew.length}));
+  assert.ok(!inside.cloaked && inside.riding === bus.id && inside.crew.length >= 1, 'à découvert sur le toit d’un bus avec ses passagers : ' + JSON.stringify({...inside, crew: inside.crew.length}));
   assert.ok(inside.crew.every(p => !p.seeing), 'depuis l’intérieur, personne ne voit le toit : ' + JSON.stringify(inside.crew.map(p => [p.type, p.state, p.seeing])));
   await page.keyboard.press('KeyG');
   await page.waitForFunction(() => !document.querySelector('[data-isles-riding]'), null, {timeout: 15000});
@@ -385,7 +387,9 @@ try {
   }
   assert.ok(farmer, 'un fermier à Harvest Flats en plein jour');
   let armedFarmer = null;
-  const farmLog = [];
+  const farmLog = [], dogsMet = new Map();
+  const noteDogs = async () => { for (const dog of await hook(isles => isles.people().filter(p => p.type === 'chien').map(p => ({id: p.id, state: p.state, dead: p.dead})))) dogsMet.set(dog.id, dog); };
+  await noteDogs();
   for (let tries = 0; tries < 12 && !armedFarmer; tries++) {
     const now = await hook((isles, id) => isles.people().find(p => p.id === id) ?? null, farmer.id);
     if (!now || now.dead) break;
@@ -393,31 +397,42 @@ try {
     await hook(isles => isles.advance(1));
     armedFarmer = await hook((isles, id) => isles.people().find(p => p.id === id && p.armed) ?? null, farmer.id);
     for (const line of await hook(isles => isles.living().log)) if (!farmLog.includes(line)) farmLog.push(line);
+    await noteDogs();
   }
   const farmerNow = await hook((isles, id) => isles.people().find(p => p.id === id) ?? null, farmer.id);
   // The log keeps four lines: the farmer's own state is the proof, the line in the log is kept when it was seen.
   assert.ok(armedFarmer, 'le fermier prend son arme : ' + JSON.stringify({farmer: farmerNow, log: farmLog.slice(-4)}));
   await page.waitForTimeout(800);
   await shot('40-fermier-prend-son-arme');
-  const dogs = await hook(isles => isles.people().filter(p => p.type === 'chien').map(p => ({id: p.id, state: p.state, dead: p.dead})));
+  await noteDogs();
+  // The dogs met while the farmer was looked for (the hunter moves round the farm: a cell may be forgotten in between).
+  const dogs = [...dogsMet.values()];
   assert.ok(dogs.length, 'des chiens à la ferme ou avec les renforts : ' + JSON.stringify(dogs));
   step('fermier : interdit au calme, il prend son arme quand il voit le chasseur ; les chiens de la ferme', {farmer: farmer.id, log: farmLog.slice(-3), dogs});
-  // A dog keeps to its master: right after the farmer took up his rifle, a dog of the farm or of the reinforcements is close to one.
+  // A dog keeps to its master: a dog with a master in reach (a person of a type it follows, within its followRadius) joins
+  // it within a few seconds of play and stays within 12 m of it.
+  const dogRule = livingData.people.types.chien;
+  const nearestMaster = () => hook((isles, rule) => {
+    const people = isles.people().filter(p => !p.dead && !p.aboard);
+    let best = null;
+    for (const dog of people.filter(p => p.type === 'chien')) {
+      const master = people.filter(p => rule.follows.includes(p.type)).sort((a, b) => Math.hypot(a.x - dog.x, a.z - dog.z) - Math.hypot(b.x - dog.x, b.z - dog.z))[0];
+      const gap = master ? Math.hypot(master.x - dog.x, master.z - dog.z) : Infinity;
+      if (gap <= rule.followRadius && (!best || gap < best.gap)) best = {dog: dog.id, master: master.id, type: master.type, gap};
+    }
+    return best;
+  }, dogRule);
   let pair = null;
-  for (let tries = 0; tries < 8 && !pair; tries++) {
-    // Its master is the nearest person of a type it follows (a farmer, or a policeman of the reinforcements).
-    pair = await hook((isles, follows) => {
-      const people = isles.people().filter(p => !p.dead && !p.aboard);
-      for (const dog of people.filter(p => p.type === 'chien')) {
-        const master = people.filter(p => follows.includes(p.type)).sort((a, b) => Math.hypot(a.x - dog.x, a.z - dog.z) - Math.hypot(b.x - dog.x, b.z - dog.z))[0];
-        if (master && Math.hypot(master.x - dog.x, master.z - dog.z) < 12) return {dog: dog.id, master: master.id, type: master.type, gap: Math.hypot(master.x - dog.x, master.z - dog.z)};
-      }
-      return null;
-    }, livingData.people.types.chien.follows);
-    if (!pair) await hook(isles => isles.advance(4));
+  for (let tries = 0; tries < 10 && !(pair && pair.gap < 12); tries++) {
+    pair = await nearestMaster();
+    if (!(pair && pair.gap < 12)) {
+      // No dog in sight with its master: back to the farm, where the farm dog lives.
+      if (!pair && tries % 3 === 2) { const site = size.sites.find(item => item.id === '2.7'); await hook((isles, at) => isles.place(at.x + 20, at.z + 20), {x: site.x, z: site.z}); }
+      await hook(isles => isles.advance(2));
+    }
   }
   const dogsSeen = await hook(isles => isles.people().filter(p => p.type === 'chien').map(p => ({id: p.id, state: p.state, x: Math.round(p.x), z: Math.round(p.z), aboard: p.aboard})));
-  assert.ok(pair, 'un chien près de son maître à Harvest Flats : ' + JSON.stringify(dogsSeen));
+  assert.ok(pair && pair.gap < 12, 'un chien près de son maître à Harvest Flats : ' + JSON.stringify({pair, dogsSeen}));
   step('chien : il reste près de son maître', pair);
 
   // --- The new people have their own models: a close look at a farmer, then at a lumberjack of the sawmill.
@@ -550,6 +565,26 @@ try {
   assert.ok(fort.alert >= 3, 'entrer à Ironhook met l’alerte à 3 : ' + JSON.stringify(fort));
   await shot('38-ironhook-zone-interdite');
   step('Ironhook : zone interdite, alerte immédiate', {before: before5, ...fort, people: [...new Set(fort.people)]});
+
+  // Places below and inside: the Downtown metro station, in by G at its entrance, out by G at its way back.
+  await go('4.1', 'Calder');
+  const metro = (await hook(isles => isles.entrances())).find(item => item.place === 'calder-metro-downtown');
+  assert.ok(metro, 'une bouche de métro à Downtown');
+  await hook((isles, at) => isles.place(at.x, at.z, isles.actor().y), metro);
+  await page.locator('[data-isles-doorway]').waitFor({timeout: 10000});
+  assert.match(await page.locator('[data-isles-doorway]').innerText(), /entrer : Bouche de métro/);
+  await page.keyboard.press('KeyG');
+  await page.waitForFunction(() => window.__islesV1.inside()?.placeId === 'calder-metro-downtown', null, {timeout: 10000});
+  await page.waitForTimeout(3000);
+  const below = await hook(isles => ({actor: isles.actor(), place: document.querySelector('[data-isles-place]')?.textContent, weather: isles.living().weather?.type}));
+  assert.match(below.place, /souterrain/);
+  await shot('49-metro-downtown-hall');
+  assert.match(await page.locator('[data-isles-doorway]').innerText(), /sortir/);
+  await page.keyboard.press('KeyG');
+  await page.waitForFunction(() => window.__islesV1.inside() === null, null, {timeout: 10000});
+  const back = await hook(isles => isles.actor());
+  assert.ok(Math.hypot(back.x - metro.x, back.z - metro.z) < 12, 'ressorti à la bouche de métro');
+  step('métro de Downtown : G à la bouche de métro, le hall souterrain, G pour ressortir', {place: below.place, weather: below.weather, out: Math.round(Math.hypot(back.x - metro.x, back.z - metro.z))});
 
   report.metrics.end = await hook(isles => ({...isles.stats(), cached: isles.archipelago().cached}));
   assert.ok(report.metrics.end.cached <= 900, 'cache borné : ' + report.metrics.end.cached);

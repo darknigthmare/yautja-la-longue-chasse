@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 2911,
-  "bytes": 1290687896,
+  "files": 2921,
+  "bytes": 1290772651,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1795,8 +1795,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 81787,
-      "sha256": "27765c8be15d1dbdc027855f324c287a0ff281548bf45bc4dd100182f5920919"
+      "bytes": 90311,
+      "sha256": "2bcd487ec7e133c507dc4590b8b302caedc5ed5f7033823583866b8887c0cc87"
     },
     {
       "path": "app/game/JungleHunterLayeredV134.module.css",
@@ -3214,6 +3214,26 @@
       "sha256": "4e111c29a24941dcd877d37d6129c630452a092be7e4303a305bad7e0cf72bd8"
     },
     {
+      "path": "app/game/data/islesUndergroundCavesV1.json",
+      "bytes": 7608,
+      "sha256": "e1d2c238827ae30005a4f6b11c504f75fec51dcd2e33ef22c9fdc53944cb3567"
+    },
+    {
+      "path": "app/game/data/islesUndergroundInteriorsV1.json",
+      "bytes": 14786,
+      "sha256": "0f90d7fad09598e99e8122ae58c600bf4ffc004bd67445a26bd26402cb05fd72"
+    },
+    {
+      "path": "app/game/data/islesUndergroundMetroV1.json",
+      "bytes": 2251,
+      "sha256": "a0d749c4f844ce64404aca5c01e66b59d944ae268600e0d559711a424d91af54"
+    },
+    {
+      "path": "app/game/data/islesUndergroundV1.json",
+      "bytes": 381,
+      "sha256": "2d4dca925cdcc00516771e3782f7a0ad5f6a58458a5e9d67aea2b171482cfb02"
+    },
+    {
       "path": "app/game/data/islesVerdantWorldV1.json",
       "bytes": 3726,
       "sha256": "33e7b78186f893baad2d0cfa204b32fcc67ecd5257248461ca5fe2b23ab9dab2"
@@ -3865,8 +3885,8 @@
     },
     {
       "path": "app/game/isles/islesArchipelagoGenV1.ts",
-      "bytes": 45436,
-      "sha256": "2982905ad25abb138c8cfeb1009cae173af81846e041533ff1390da4e6d96d82"
+      "bytes": 47514,
+      "sha256": "fde793c771803951951af55ec5234fc38bdffd1002411643b85d4ec6124dedbc"
     },
     {
       "path": "app/game/isles/islesCameraV1.ts",
@@ -3880,8 +3900,8 @@
     },
     {
       "path": "app/game/isles/islesFaunaV1.ts",
-      "bytes": 47466,
-      "sha256": "73a649fbe945069fe7518bacef951422fd8fecbb1e0b3a84ba52d7ac0e716089"
+      "bytes": 48298,
+      "sha256": "eacc19da6ab587b0e254be3155382b878f829139e5235fa32eaa3d2e4bf9a8c0"
     },
     {
       "path": "app/game/isles/islesFreeHuntV1.ts",
@@ -3915,13 +3935,18 @@
     },
     {
       "path": "app/game/isles/islesPeopleV1.ts",
-      "bytes": 66340,
-      "sha256": "7741a9cb11628f07d0a659f24c62bb8495829673799ddc8f6076530a1c4d4412"
+      "bytes": 67143,
+      "sha256": "fe9b8932c238a2f3fec952ac564790851dc0d698462ebaf402fb8b40abdaf17f"
     },
     {
       "path": "app/game/isles/islesPropsV1.ts",
       "bytes": 4619,
       "sha256": "4587fedbffb918eb53e34906c1b20a64c9155f206f39662bb9380b06f1f58e4a"
+    },
+    {
+      "path": "app/game/isles/islesRealtimeV1.ts",
+      "bytes": 12913,
+      "sha256": "e9bca0640bfdee98ea6574fc8c88cc8fe80ef1b4b8c516d7d7cb3ae788e9880e"
     },
     {
       "path": "app/game/isles/islesReverseHuntV1.ts",
@@ -3952,6 +3977,31 @@
       "path": "app/game/isles/islesTrophyV1.ts",
       "bytes": 6290,
       "sha256": "30af59cfa3f6a49c955d39bdec3250730128818b0b41bf967843c8ebd7e2e9e0"
+    },
+    {
+      "path": "app/game/isles/islesUndergroundCavesV1.ts",
+      "bytes": 12819,
+      "sha256": "8cfb8866da32779f4d9afb3f3fe86a39b649583679dfc074bbc1024350c37ac6"
+    },
+    {
+      "path": "app/game/isles/islesUndergroundInteriorsV1.ts",
+      "bytes": 4872,
+      "sha256": "3dbe138148bd72226086bebb481e376cdfff7bdce7351446854563b56d51b3ca"
+    },
+    {
+      "path": "app/game/isles/islesUndergroundMetroV1.ts",
+      "bytes": 9997,
+      "sha256": "925bff2ab6a9a0a34dd05187464d64d683d11e6f63c0344c8ebe578f294857a0"
+    },
+    {
+      "path": "app/game/isles/islesUndergroundRegistryV1.ts",
+      "bytes": 1525,
+      "sha256": "f10aa282c0a396585429b4234a8ffd09df9d40184b740d3fef4ee36b7517e3c1"
+    },
+    {
+      "path": "app/game/isles/islesUndergroundV1.ts",
+      "bytes": 5366,
+      "sha256": "a7270a440277ea7660315f58b88b72c7ed7336d79ac0128dde6c3399e47998c5"
     },
     {
       "path": "app/game/isles/islesWeatherV1.ts",

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "transport": "Supabase Realtime (bridged by Node)",
+  "steps": [
+    {
+      "step": "Alpha crée une salle : code D5LQXS, monde de la graine du code",
+      "code": "D5LQXS"
+    },
+    {
+      "step": "Bravo tape le code (minuscules et espaces) et entre : deux chasseurs, Alpha est le doyen",
+      "names": [
+        "Alpha",
+        "Bravo"
+      ]
+    },
+    {
+      "step": "chacun voit l’autre à côté de lui (positions reçues 10 fois par seconde)",
+      "remote": {
+        "x": 32057,
+        "z": 43223
+      }
+    },
+    {
+      "step": "l’horloge du doyen aligne celle de Bravo",
+      "alphaHour": 6.297500000000005,
+      "bravoHour": 6.33777777777778
+    },
+    {
+      "step": "un événement forcé par Alpha commence chez Bravo"
+    },
+    {
+      "step": "Alpha quitte la partie : Bravo devient le doyen, Alpha disparaît de sa vue"
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-alpha-voit-bravo.png",
+      "sha256": "27a5b8aa55cea6068cc8949383e3a8d0baa3e31942a7815f21f0824ec6670c91"
+    },
+    {
+      "file": "02-bravo-voit-alpha.png",
+      "sha256": "636d8ee8257eee062c17ed9efb6b0d174a726ccef49c8b4c0823219d3f8e92d1"
+    },
+    {
+      "file": "03-bravo-seul-doyen.png",
+      "sha256": "93ce05cabe9e7f0ac5c36a5ce13b0830acc860ccb461093633c3c1ef846f5358"
+    }
+  ],
+  "errors": []
+}

@@ -9,7 +9,7 @@
       "terrainTriangles": 208158,
       "instances": 11530,
       "drawCalls": 63,
-      "modelsReady": 2,
+      "modelsReady": 0,
       "cached": 94
     },
     {
@@ -79,20 +79,20 @@
     {
       "step": "horloge, nuit et météo par climat",
       "before": {
-        "hour": 7.950833333333244,
-        "weather": "brouillard"
-      },
-      "after": {
-        "hour": 21.037499999999966,
+        "hour": 8.006388888888797,
         "weather": "pluie"
       },
-      "chip": "07 h 56 · jour · brouillard · altitude 264 m"
+      "after": {
+        "hour": 21.033333333333303,
+        "weather": "pluie"
+      },
+      "chip": "07 h 59 · jour · pluie · altitude 264 m"
     },
     {
       "step": "transports : monter sur un métro, voyager, descendre",
       "vehicle": "M2#3",
       "kind": "metro",
-      "metres": 175
+      "metres": 171
     },
     {
       "step": "ferry : embarquer à quai, traverser par la mer",
@@ -104,8 +104,8 @@
       "species": "vautour",
       "honor": 0,
       "log": [
-        "Tallgrass : la battue est finie.",
-        "Solana : la battue est finie.",
+        "Une présence rôde : Hale's Pride.",
+        "Le chasseur tombe. Il se relève plus loin.",
         "Envol : vautours",
         "vautours abattu · aucun honneur"
       ],
@@ -124,19 +124,19 @@
     },
     {
       "step": "humains : civils de jour à Midtown, témoin, alerte",
-      "civilians": 34,
+      "civilians": 33,
       "alert": {
         "level": 1,
-        "x": 35145.01070664488,
-        "z": 25617.68838305521,
+        "x": 35099.9655237814,
+        "z": 25589.99932108676,
         "searchRadius": 80
       },
-      "armed": 6,
+      "armed": 7,
       "log": [
-        "Envol : pigeons",
+        "Trophée pris : vautours. Rapportez-le à un repaire pour le garder.",
+        "Trophées rapportés au repaire : 1 · honneur + 0.",
         "Signalé : alerte 1",
-        "Renforts : 2 (police)",
-        "Signalé : alerte 1"
+        "Renforts : 2 (police)"
       ]
     },
     {
@@ -148,7 +148,7 @@
       "alert": 3,
       "log": [
         "Renforts : 2 (police)",
-        "Faute grave : citadin n’était pas armé · honneur -100",
+        "Faute grave : touriste n’était pas armé · honneur -100",
         "Renforts : 6 (police)",
         "Renforts : 4 (police)"
       ]
@@ -160,8 +160,7 @@
         "conducteur",
         "citadin",
         "citadin",
-        "citadin",
-        "citadin",
+        "lyceen",
         "lyceen"
       ],
       "front": "B4#2",
@@ -169,49 +168,53 @@
         "conducteur · flee",
         "citadin · flee",
         "citadin · flee",
-        "citadin · flee",
-        "citadin · flee",
+        "lyceen · flee",
         "lyceen · flee"
       ],
       "driver": "Le conducteur du bus prend peur et accélère."
     },
     {
       "step": "fermier : interdit au calme, il prend son arme quand il voit le chasseur ; les chiens de la ferme",
-      "farmer": "149:276:d:0:0",
+      "farmer": "149:273:d:0:1",
       "log": [
+        "fermier prend son arme : c’est une proie",
         "Signalé : alerte 1",
-        "Renforts : 2 (police)",
-        "fermier prend son arme : c’est une proie"
+        "Renforts : 2 (police)"
       ],
       "dogs": [
         {
-          "id": "149:273:d:0:0",
-          "state": "walk",
-          "dead": false
-        },
-        {
-          "id": "150:277:d:1:0",
+          "id": "151:274:d:1:0",
           "state": "idle",
           "dead": false
         },
         {
-          "id": "149:278:d:0:0",
+          "id": "150:277:d:0:0",
           "state": "idle",
           "dead": false
         },
         {
-          "id": "151:277:d:1:0",
-          "state": "walk",
+          "id": "149:272:d:1:0",
+          "state": "idle",
+          "dead": false
+        },
+        {
+          "id": "150:272:d:1:0",
+          "state": "idle",
+          "dead": false
+        },
+        {
+          "id": "148:272:d:0:0",
+          "state": "idle",
           "dead": false
         }
       ]
     },
     {
       "step": "chien : il reste près de son maître",
-      "dog": "150:277:d:1:0",
-      "master": "149:277:d:0:0",
+      "dog": "149:272:d:1:0",
+      "master": "149:272:d:0:1",
       "type": "fermier",
-      "gap": 3.091272894639102
+      "gap": 1.3323764387745287
     },
     {
       "step": "modèles des nouveaux types : fermier et bûcheron",
@@ -228,7 +231,7 @@
     },
     {
       "step": "faune vivante : Hale's Pride, lion légendaire de Tallgrass",
-      "day": 10,
+      "day": 2,
       "label": "Hale's Pride",
       "health01": 1
     },
@@ -237,12 +240,12 @@
       "weather": "cendres",
       "health": [
         240,
-        200
+        217.799999999999
       ]
     },
     {
       "step": "événement : évasion de Blackrock, mutins armés dans la prison",
-      "mutineers": 13,
+      "mutineers": 6,
       "hud": "En cours : évasion de Blackrock"
     },
     {
@@ -283,12 +286,18 @@
       ]
     },
     {
+      "step": "métro de Downtown : G à la bouche de métro, le hall souterrain, G pour ressortir",
+      "place": "Calder · souterrain · 4.1 Downtown, le centre d’affaires",
+      "weather": "clair",
+      "out": 3
+    },
+    {
       "step": "après tous les voyages, le monde en mémoire reste borné",
-      "zones": 49,
-      "terrainTriangles": 125552,
-      "instances": 2052,
-      "drawCalls": 69,
-      "modelsReady": 245,
+      "zones": 20,
+      "terrainTriangles": 72650,
+      "instances": 302,
+      "drawCalls": 173,
+      "modelsReady": 202,
       "cached": 900
     }
   ],
@@ -303,7 +312,7 @@
       "terrainTriangles": 208158,
       "instances": 11530,
       "drawCalls": 63,
-      "modelsReady": 2,
+      "modelsReady": 0,
       "cached": 94
     },
     "lines": [
@@ -474,214 +483,218 @@
       }
     ],
     "end": {
-      "zones": 49,
-      "terrainTriangles": 125552,
-      "instances": 2052,
-      "drawCalls": 69,
-      "modelsReady": 245,
+      "zones": 20,
+      "terrainTriangles": 72650,
+      "instances": 302,
+      "drawCalls": 173,
+      "modelsReady": 202,
       "cached": 900
     }
   },
   "captures": [
     {
       "file": "01-verdant-autel.png",
-      "sha256": "e23479009c89cb281eba45382be17fce4314606c440add2bdba56545da536c4a"
+      "sha256": "ae440531447cb076e249bed30589cc2ece07fa2225f6e9ac7c5cdc307327af91"
     },
     {
       "file": "02-carte-de-l-archipel.png",
-      "sha256": "cd026362addd35af37f7f57686d1e9544ff15bd311c74ddd1cc03c260f8d3265"
+      "sha256": "788719a349326283fa7ce72bced3585afc86a56117086aa442c06bc047a2e37c"
     },
     {
       "file": "03-calder-downtown.png",
-      "sha256": "609770fc9a94134ea8d29300a1b8dd8b695c63ac3e8bcbdf7c9a68bb523550de"
+      "sha256": "91606a0b570e8af8099a73f660d4701c5fa1bb09db0d85df5fd99ee45f7f3b7e"
     },
     {
       "file": "04-frost-isle-glacier.png",
-      "sha256": "98739410612d2d1f845f503159afb178ff05c1ca27774c2f40e48c79aadd2ec1"
+      "sha256": "4d7e1d9a1d2e14228c2d1f3f9cf7b78f8f0051a5e47cbc9885d3e315376ce58e"
     },
     {
       "file": "05-ember-volcan.png",
-      "sha256": "1f2dc952052afecf6f6de9c13b9f665b49909c8149df25fc0e3799d52056c4fc"
+      "sha256": "83e3e47f5c2c28b43a23e3a02d4d4a2117c6f9e1cef897d09bb7ded292c41b29"
     },
     {
       "file": "06-redmesa-desert.png",
-      "sha256": "96817bdaf9348c86c2da1e4caa6a90ad6e29b378af7623c3a2deb60a2ca16fbd"
+      "sha256": "a3ec53f702b8de992c48eef820064421b9a2d3651e6089f160956ae09a5ab659"
     },
     {
       "file": "07-shallows-atoll.png",
-      "sha256": "63c62298b3b936c83f23e68a04d3d15ef2a74220db052d75ec04242ca3497231"
+      "sha256": "fab15931ec29c29cc21adcbcba0517e9b38ff2277321d240ee43af0688335e23"
     },
     {
       "file": "08-hollowpine-montagne.png",
-      "sha256": "df9eb85fa2a54d4efd725bf4ac81d88e0f472fbb8d04ee128ca5bdf5dd68b299"
+      "sha256": "b575ba26397fd6a19991a464aef84e0099688d8c1e5a32ff1fd80d5bdd086ad6"
     },
     {
       "file": "09-saltmarsh-bayous.png",
-      "sha256": "c8f4d6119a64ad23f317c8aea88ee3f6ff233caf2d72b4c572c288023685f4e3"
+      "sha256": "8546496201233a03df4e37e5a653b46c528f1df7a5419e93f9306b913c6d6372"
     },
     {
       "file": "10-calder-aeroport.png",
-      "sha256": "1c7940acee2fe09bc6db40bf8bac80eec3408313324a9691bfb9b422fef6c3b7"
+      "sha256": "168585d3b01ba77856d767faa606dd8648b54217b71a9eacd248b97725b684b5"
     },
     {
       "file": "11-calder-complexe-sportif.png",
-      "sha256": "390c5ed94ed62a0542ce1a9a795cbe44afb26259ce21d97009608819210cd9d0"
+      "sha256": "31d59b9ebc86e84b358da76ae1e12ce1985b9358b3e5d48868a810249f41745d"
     },
     {
       "file": "12-calder-big-ball-circuit.png",
-      "sha256": "40af1067b2ca58af1ac1d017431d0e2f882579bd5bcbf3ba15082643834b6149"
+      "sha256": "d5090d2e164e4cabb35f854afc903504bf1f4c4cc95ce021e85f393367ad0c12"
     },
     {
       "file": "13-calder-marina-richou.png",
-      "sha256": "675f5082e1ea9cd8b956a1738a8386624b203d78de0e2cd7b52176c7d01cb12b"
+      "sha256": "c89fd7148aff6dc77ac00cb7918bd2ffef105e053cfc414d1bfccd8a4bf679af"
     },
     {
       "file": "14-calder-beach.png",
-      "sha256": "f5c120f8c0236a128c6b5effedb8d814e548ebec8e2cf908e4d6be35cfb7f42f"
+      "sha256": "1e26448e73fabf3af6807a5d3db052288a17ad4eefc89d077e8ba6803adcfe8a"
     },
     {
       "file": "15-eastbank-gull-pier.png",
-      "sha256": "aae6f48f1c3cabc40e4b35c51a60e20b3d8959661226ae482a29ea428fcd5bdd"
+      "sha256": "4df373b67b95fbeee47680531d39b3e0c78c78e6f2f4a5533212497808ea3b0f"
     },
     {
       "file": "16-eastbank-parc-attractions.png",
-      "sha256": "03f938fedc22814592dfb36ce130140afb547915c351a8a66bd55b196197f78b"
+      "sha256": "b6e06aa955a00e4bd169fa698351baa9b5f2572736a81de6e755e600fe94fd8e"
     },
     {
       "file": "17-eastbank-zoo.png",
-      "sha256": "5bafe0e22a40342a57aa9126714328e342fda634ccac17a1f59d12ecbdc47995"
+      "sha256": "122ec744f1fe4433e19fcf3ced4723a9481f3c91d0be5101382b604758b6dad8"
     },
     {
       "file": "18-steelwater-raffinerie.png",
-      "sha256": "7f92340bbe2f4dca66b803778b7e1418f72b8f83f6b4ed2b51c5a6b45d71b436"
+      "sha256": "b0e621f48edb17e9933b688e704049b7439db9d9ba92620886555797acfc74e8"
     },
     {
       "file": "19-steelwater-conteneurs.png",
-      "sha256": "0f4fb1b127e4102e7921626b735208cf37396766b70f5fbeeac424f70e63cbdd"
+      "sha256": "2f0b0be3b6b8ef1cdb1d5062d281418bfbfb5ac0fd61b7f80c2e47b4d99daad5"
     },
     {
       "file": "20-blackrock-prison.png",
-      "sha256": "76233784780c5783f46e181e7be6e99892139f2f6c2efa9dadc78fa09a1d0b4c"
+      "sha256": "357bb7b12b269b4b948ecd18ec304da0f91f488644190d39bdd84a788b05a3b9"
     },
     {
       "file": "21-ember-sommet-vraie-echelle.png",
-      "sha256": "06ece82b6b6f447743abb898c0dc49b125c8846241d9a1d987a043012d94e4db"
+      "sha256": "f49b5ec449b62967075547e94964f127e703597f312a590ebccb5c55dc16ed78"
     },
     {
       "file": "22-hollowpine-altitude.png",
-      "sha256": "be48059375a27bd253b5ab1f5c29e78f9708bfb37d42ab012cf92b8df1eef875"
+      "sha256": "10100d5b7d1c0f404db4f844eafc0ab9f75c6efd4869560a588046a9bac0ff62"
     },
     {
       "file": "23-nuit-et-meteo.png",
-      "sha256": "4991041d4648152ce24a291f981ddf6c4acfbf020bceaa12ad1e9e0e8586c12f"
+      "sha256": "a7a0985439fe75fb00a1d24bd7efdd0d67d77d3f12dd6b85beed4342415ccdb3"
     },
     {
       "file": "24-sur-le-toit-du-metro.png",
-      "sha256": "9649b7495e79bf781d65ebbf577650d59f232d1b46ab5eb3a86cdc8376afbdab"
+      "sha256": "b16d9165c33fdcca9f1037f9dd2ec980d8eb7463f5d550394338298b7f8e39e7"
     },
     {
       "file": "25-voyage-en-metro.png",
-      "sha256": "c881aa7a3137fb6667424a7ddbf52ed49b4103f5f2c9d469d0c3a5beb7eed177"
+      "sha256": "13a58c6ea852f02b8cefe01879eec4f32d511c2ba5d77ebcea2cf76700619e4e"
     },
     {
       "file": "25b-en-ferry.png",
-      "sha256": "1fa848db094787365f44ead7b841d98743f1c25408cf31768a73e58f42ddfa8b"
+      "sha256": "eea9c0b91cfacf2e073a39baf0e1225a67453b739a9463cb7b462fee6e42e14e"
     },
     {
       "file": "26-faune-de-tallgrass.png",
-      "sha256": "5c6cfe0f3c7eb01d03a650fcd1f23cda3138e8c5bfc9aaceaa1011a0b3d46002"
+      "sha256": "901f5fd18745bb0b359de22cf6bb62d09db775c35e3b6ae9b04310ad4f7ec3fa"
     },
     {
       "file": "27-proie-abattue.png",
-      "sha256": "17d2e791638aada0ceb73366bf085451a72bbe1c48c6c03b28ede633a4745657"
+      "sha256": "00f1d5673f051f7abc5a1517698fff956c6dbc97426470bccf989570889bf029"
     },
     {
       "file": "27b-trophee-pris.png",
-      "sha256": "cbca95c107233874a6789e85fa99e0d8c1c5063117d371fefeb547d0db398de0"
+      "sha256": "eac2c9d82b53c6b801ac19f9fffc0b00250129de20ff1bffa5fb221443a45806"
     },
     {
       "file": "28-midtown-civils-de-jour.png",
-      "sha256": "a2b7ec0f9b583616e0bb5d3d01961410791111fb59aea685602aa7c675fbd859"
+      "sha256": "77fc9741a4524c49e7f3a4995f93cd83ddc03adf1f9130be4d29ddf843f688a7"
     },
     {
       "file": "29-alerte-a-calder.png",
-      "sha256": "b67e3fe04c397d40108e9d81ba11bf4854caa02860a031d404ad6bb137591564"
+      "sha256": "d9cd44eee4f1bfbd3e468ed54fae2d360a6ae0e1c8fd0659a91887b079568bee"
     },
     {
       "file": "30-code-d-honneur-faute.png",
-      "sha256": "243c48c9535b69760cf977d57e7e1335e29c91cdb3256039948535912ead693b"
+      "sha256": "9e093dccb0320229ce8a9585b3a3771d1730fb12505a96224ba74c4d3af5363a"
     },
     {
       "file": "39-passagers-du-bus.png",
-      "sha256": "f99b63da9c3cc6a822830c9b719a1567dbcae29da269a56d047b552fa37a739c"
+      "sha256": "9409d3af66cfa4b255a398f87231895a98f7fe37b8e52e5ccaa02ee2c8fe2b20"
     },
     {
       "file": "40-fermier-prend-son-arme.png",
-      "sha256": "00296b9fc2310304f61ccc924c2a652feaf78f3fd38309a416860476d8c42415"
+      "sha256": "a186856d51c708e9a0e93bf02c5815fe9d679ce89c20869dbb6df410824055fa"
     },
     {
       "file": "43-modele-fermier.png",
-      "sha256": "c9f8b0048b4f95ce869026f83ad0144f02dcd0247df6b25b7f902b5759b7bb17"
+      "sha256": "45dd85809075330fcf35909e06e13e3db5a600c2528e06289bb347fc33d5f928"
     },
     {
       "file": "44-modele-bucheron.png",
-      "sha256": "5ba8a4b71739c4a9134c9be6c784da87773c8f346c097ea2395269d91830e0b3"
+      "sha256": "2f7824c4629f3de62e417652d9a9131b1a6ec27852998953b5fe206a2501eb06"
     },
     {
       "file": "47-mission-les-enclos.png",
-      "sha256": "9f860073ca7ba0b9e01feacbd9e4e2446c64f094b9f830a5f8ecedc82b8beeaa"
+      "sha256": "89fbbe5270d329f9ecf96f3468400f7b3b565343d1b544e22400014bc7480f4c"
     },
     {
       "file": "48-tallgrass-hales-pride.png",
-      "sha256": "8265f9b65ea91908f270b468c4e960a54c87b0dc0f7fdef7577b30af3ddc71cc"
+      "sha256": "42839eea0cd47437151e4336b23f14ee547101b9af7f61ec5e374c694f242c04"
     },
     {
       "file": "45-ember-eruption.png",
-      "sha256": "d12e6530c8752bcfeeb8316b861833d58061681e5cbfa6a717bf51a04f20a248"
+      "sha256": "a7ccbc7e5012f464e6ff6cbfa6dfdfb8445ecadc09ee8187de9412a2ee7cf50b"
     },
     {
       "file": "46-blackrock-evasion.png",
-      "sha256": "274ca03393bbfaa37a30605a42011a0ccb80dcacfe81202cf4e62434800d3481"
+      "sha256": "06bf7847b0a3bc62be240350058830bc0d6e0f5e8822bd3e4112777ca3081af0"
     },
     {
       "file": "31-grayhaven-mur-de-quarantaine.png",
-      "sha256": "60e4b3fb57135a89e8f6c5fff1ba6c4c7f83776fd09bc92caac093272b4549c3"
+      "sha256": "3c0bb43f55e16699d3c24e6d85d79de14eea293c3cde6a01d4efac45a9a1ac76"
     },
     {
       "file": "32-redmesa-base-militaire.png",
-      "sha256": "b090a737d95443fcd113902e54620ce537ff12dcf9805d9916ca0ff2f29d40e6"
+      "sha256": "b6cec641bc1d7e86d83221e5049d17417465f42b0922c2a7f2590b07e9232648"
     },
     {
       "file": "33-hollowpine-lycee.png",
-      "sha256": "fb7a2866b092ff986ae481887835a08dce7f9063993b16dead9e147bbb166ac6"
+      "sha256": "13922be1a6b6dbf6186d9c623eb7613b57c721226e5df31ef355e3f1e027da3d"
     },
     {
       "file": "34-frost-station-polaire.png",
-      "sha256": "0f25931dd4ccf937d70521c4e34f9898e64181555e9e4f5db9d7ae68fd1301e7"
+      "sha256": "b81711bcaf90b854beb911f81c50fb57185ec5dd16fdd348a7866b8c67a85310"
     },
     {
       "file": "35-saltmarsh-pilotis.png",
-      "sha256": "3cf06e1d248b5fbaf73db871e799c73b42ee40bbb10e303c12300534fd965e2e"
+      "sha256": "b9d9aac6fe298dc04667be5414a42142937c8f844f08d992dfcca20250dac0b6"
     },
     {
       "file": "36-shallows-epave.png",
-      "sha256": "60a549082c09e27acc2b26559d6fad4b2664bfec222a572d73a047f436fda659"
+      "sha256": "70be98353fabb7ed032296d0e5a1a8470f1505a5557c991328e66448cd62aaf4"
     },
     {
       "file": "37-tallgrass-ranch.png",
-      "sha256": "835bdc363641ab9634cb8044be7f7e0fd18b60a7e47d30563f6bfc9e66dd5354"
+      "sha256": "5b4e7f70d34d8c84137ae720f548fa3a16f68b67118c918471608fbc19f6ff3e"
     },
     {
       "file": "41-ember-observatoire.png",
-      "sha256": "458fd30dbfdc9f21d68bed616d628e9ac9d3be51113ce3c4de3e6eec20f4824d"
+      "sha256": "d1cac16d2ab7b5d440043f6fe6cae4cc6208fb8d4c263ab945501663f6ce2e9e"
     },
     {
       "file": "42-grayhaven-mur-sur-le-relief.png",
-      "sha256": "ca3348c73a0230309e3777ad109430211f4f7151f7acdf58cc0af755019edb2e"
+      "sha256": "f9b6318b204b862a271670b2ac61af21a0fe7b27c271f01018fc86a0630470df"
     },
     {
       "file": "38-ironhook-zone-interdite.png",
-      "sha256": "e3260618ad26221bf3b6f8185285ce9046aaaae3a7871cedec1a398b98e17f5c"
+      "sha256": "e67a08f567947dc7fd28b436b83fd6ace322009b85629e6d0c85af717f279179"
+    },
+    {
+      "file": "49-metro-downtown-hall.png",
+      "sha256": "848d85e1ff29ed42628ea04934db2f201e9feb49235fd9f3b98137a47c956df9"
     }
   ],
   "errors": []

@@ -124,3 +124,14 @@ test('legendaries: met on some days only, placed once with their name, stronger 
   const kill = F.damageIslesFaunaV1(state, 'leg:hales-pride', 5);
   assert.deepEqual([kill.killed, kill.honor, kill.species], [true, Math.round(lion.honor * pride.honor), 'lion']);
 });
+
+test('a death from another hunter of the room: the animal is dead here too, without honour, and remembered even out of reach', () => {
+  const hunter = {x: savanna.x + 200, y: 0, z: savanna.z, cloaked: true, moving: false};
+  const state = scene([[plain('t-zebre', 'antilope'), savanna]], hunter);
+  const dead = F.islesFaunaRemoteDeathV1(state, 'leg:t-zebre');
+  const body = dead.animals.find(a => a.id === 'leg:t-zebre');
+  assert.ok(body.dead && body.state === 'dead' && body.health === 0 && 'leg:t-zebre' in dead.killed);
+  assert.equal(F.islesFaunaRemoteDeathV1(dead, 'leg:t-zebre'), dead, 'deux fois : rien ne change');
+  const far = F.islesFaunaRemoteDeathV1(state, '99:99:herd:0');
+  assert.ok('99:99:herd:0' in far.killed && far.animals.length === state.animals.length);
+});

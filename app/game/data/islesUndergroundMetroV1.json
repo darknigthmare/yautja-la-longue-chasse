@@ -1,0 +1,17 @@
+{"note": "lieux de la sorte Metro (islesUndergroundMetroV1.ts) ; voir docs/campagne/ISLES_MONDE_VIVANT_20261128.md, section 13. Quatre stations souterraines sur les arrêts des lignes M1 et M2 (hall à 0 m, mezzanine à −3 m, quai à −6 m, deux voies en fosse à −7 m, tunnel des deux côtés) et un tunnel de service à −8 m entre Midtown et Riverside. layout.platform et layout.hall : longueurs en tuiles du quai et du hall.", "places": [
+  {"id": "calder-metro-downtown", "kind": "metro", "label": "Station Downtown", "island": "calder", "zone": "4.1", "size": [200, 48], "spawn": [100, 3],
+    "entrances": [{"zone": "4.1", "offset": [10, 0], "label": "Bouche de métro, Downtown"}],
+    "layout": {"type": "station", "lines": ["M1"], "platform": 80, "hall": 40}},
+  {"id": "calder-metro-midtown", "kind": "metro", "label": "Station Lumen Square – Midtown", "island": "calder", "zone": "4.3", "size": [220, 48], "spawn": [110, 3],
+    "entrances": [{"zone": "4.3", "offset": [10, 0], "label": "Bouche de métro, Lumen Square"}],
+    "layout": {"type": "station", "lines": ["M1", "M2"], "platform": 100, "hall": 48}},
+  {"id": "calder-metro-riverside", "kind": "metro", "label": "Station Riverside", "island": "calder", "zone": "4.8", "size": [200, 48], "spawn": [100, 3],
+    "entrances": [{"zone": "4.8", "offset": [8, -6], "label": "Bouche de métro, Riverside"}],
+    "layout": {"type": "station", "lines": ["M1", "M2"], "platform": 80, "hall": 36}},
+  {"id": "calder-metro-stades", "kind": "metro", "label": "Station des Stades", "island": "calder", "zone": "4.17", "size": [240, 48], "spawn": [120, 3],
+    "entrances": [{"zone": "4.17", "offset": [0, -10], "label": "Bouche de métro, complexe sportif"}],
+    "layout": {"type": "station", "lines": ["M2"], "platform": 120, "hall": 60}},
+  {"id": "calder-metro-service", "kind": "metro", "label": "Tunnel de service Midtown – Riverside", "island": "calder", "zone": "4.3", "size": [380, 44], "spawn": [5, 29],
+    "entrances": [{"zone": "4.3", "offset": [6, 8], "label": "Trappe de service, Midtown"}, {"zone": "4.8", "offset": [-8, 6], "label": "Trappe de service, Riverside"}],
+    "layout": {"type": "service", "links": ["calder-metro-midtown", "calder-metro-riverside"]}}
+]}

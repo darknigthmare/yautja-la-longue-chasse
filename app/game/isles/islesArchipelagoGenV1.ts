@@ -7,6 +7,7 @@ import {valueNoiseV1, type IslesWorldSiteV1} from "./islesWorldGenV1";
 import {ISLES_FEATURE_HOLD_V1, ISLES_FEATURE_OVER_WATER_V1, ISLES_FEATURE_RADIUS_V1, isIslesFeatureV1, islesFeatureTileV1,
   type IslesFeatureKindV1, type IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 export type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
+import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV1, type IslesUndergroundPlaceV1, type IslesUndergroundRegistryV1} from "./islesUndergroundV1";
 import {ISLES_PROP_GROUND_V1, ISLES_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 
 type Point = [number, number];
@@ -48,8 +49,13 @@ export interface IslesArchipelagoWorldV1 {
   siteAltitude(id: string): number;
   map: IslesMapV1;
   sites: (IslesWorldSiteV1 & {island: string; stamp: IslesStampV1})[];
-  /** Island and nearest zone at a world position (metres), or null at sea. */
-  placeAt(x: number, z: number): {islandId: string; island: string; biome: string; zone: string | null} | null;
+  /** Island and nearest zone at a world position (metres), or null at sea. Below or inside (the band of places south of the
+   * archipelago), the island and zone of the place, with `underground` set. */
+  placeAt(x: number, z: number): {islandId: string; island: string; biome: string; zone: string | null; underground?: string} | null;
+  /** Tiles of the archipelago north to south: the band of places below and inside starts there (`map.depth` includes it). */
+  surfaceDepth: number;
+  /** The places below and inside, with their slots (null when the world has none). */
+  underground: IslesUndergroundRegistryV1 | null;
   /** One tile without touching the cache (maps, tests); `prop` names the small object standing on it, if any. */
   tileAt(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1};
   cachedZones(): number;
@@ -110,9 +116,14 @@ function polygonDistance(x: number, z: number, polygon: Point[]): number {
 }
 
 /** Builds the streamed world. `cacheZones` bounds the memory (a zone is 1 024 tiles). */
-export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cacheZones = 900, living?: IslesLivingSourceV1): IslesArchipelagoWorldV1 {
+export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cacheZones = 900, living?: IslesLivingSourceV1,
+  places?: {list: IslesUndergroundPlaceV1[]; slotTiles: number; perRow: number; generators: IslesUndergroundRegistryV1["generators"]}): IslesArchipelagoWorldV1 {
   const tile = source.tileMeters, perKm = source.scale * 1000 / tile, seed = source.seed;
-  const width = Math.round(source.sizeKm[0] * perKm), depth = Math.round(source.sizeKm[1] * perKm);
+  const width = Math.round(source.sizeKm[0] * perKm), surfaceDepth = Math.round(source.sizeKm[1] * perKm);
+  // The places below and inside take a band south of the archipelago (outside the player's map).
+  const underground: IslesUndergroundRegistryV1 | null = places && places.list.length ? {startTz: surfaceDepth, slotTiles: places.slotTiles,
+    perRow: Math.min(places.perRow, Math.max(1, Math.floor(width / places.slotTiles))), places: places.list, generators: places.generators} : null;
+  const depth = surfaceDepth + (underground ? islesUndergroundBandTilesV1(underground.places.length, underground.slotTiles, underground.perRow) : 0);
   const toTile = ([x, y]: Point): Point => [x * perKm, y * perKm];
 
   const shapes: Shape[] = [];
@@ -439,6 +450,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   };
   /** A tile and the prop on it. Props stand only on open, flat ground: never on a road, in water or on a building. */
   function computeTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1} {
+    if (underground && tz >= surfaceDepth) return tx < 0 || tx >= width || tz >= depth ? water : islesUndergroundTileV1(underground, tx, tz, seed);
     last.shape = null; last.edge = 99;
     const t = compute(tx, tz);
     const shape = last.shape as Shape | null;
@@ -636,7 +648,15 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     siteAltitude: id => { const anchor = siteAnchors.get(id); return anchor ? altitudeOf(anchor) : 0; },
     tileAt: computeTile,
     cachedZones: () => cache.size,
+    surfaceDepth, underground,
     placeAt(x, z) {
+      if (underground && z / tile >= surfaceDepth) {
+        const at = islesUndergroundAtV1(underground, Math.floor(x / tile), Math.floor(z / tile));
+        if (!at) return null;
+        const island = source.islands.find(item => item.id === at.place.island) ?? source.islets.find(item => item.id === at.place.island);
+        const zone = [...(island?.zones ?? [])].find(item => item.id === at.place.zone);
+        return {islandId: at.place.island, island: island?.name ?? at.place.island, biome: "souterrain", zone: at.place.zone + " " + (zone?.name ?? at.place.label), underground: at.place.id};
+      }
       const own = owner(x / tile, z / tile);
       if (!own) return null;
       let zone: string | null = null, best = Infinity;

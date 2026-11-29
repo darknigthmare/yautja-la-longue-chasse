@@ -107,7 +107,7 @@ export interface IslesFaunaLegendaryV1 {
 export interface IslesFaunaWorldV1 {
   map: IslesMapV1;
   sites: {x: number; z: number}[];
-  placeAt(x: number, z: number): {islandId: string} | null;
+  placeAt(x: number, z: number): {islandId: string; underground?: string} | null;
   tileAt(tx: number, tz: number): {kind: string; height: number; base: number};
 }
 
@@ -302,6 +302,8 @@ function tileNear(world: IslesFaunaWorldV1, tx: number, tz: number, radius: numb
 export function islesFaunaCellV1(rules: IslesFaunaRulesV1, world: IslesFaunaWorldV1, cellX: number, cellZ: number, seed: number, clock: IslesFaunaClockV1): IslesFaunaGroupV1[] {
   const t = tuningOf(rules), tile = world.map.tileMeters, span = Math.max(1, Math.round(t.cellMeters / tile)), x0 = cellX * span, z0 = cellZ * span;
   const centerX = (x0 + span / 2) * tile, centerZ = (z0 + span / 2) * tile;
+  // No wild animals below or inside (islesUndergroundV1): the places have their own life, if any.
+  if (world.placeAt(centerX, centerZ)?.underground) return [];
   let islandId = world.placeAt(centerX, centerZ)?.islandId ?? null;
   const marine = islandId === null;
   // Survey of the cell on a 6 × 6 grid: how much of it is sea, shore, town, and between which points a shore or a bank runs.
@@ -735,6 +737,15 @@ export function stepIslesFaunaV1(state: IslesFaunaStateV1, rules: IslesFaunaRule
   const preyed = next.animals.filter(animal => animal.dead && !deadBefore.has(animal.id) && !(animal.id in next.killed));
   if (preyed.length) next.killed = {...next.killed, ...Object.fromEntries(preyed.map(animal => [animal.id, next.minutes]))};
   return {state: next, events};
+}
+
+/** An animal killed by another hunter of the room (islesRealtimeV1): dead here too, without honour, and remembered so that
+ * it does not come back before its time (also when it is out of reach here). Pure. */
+export function islesFaunaRemoteDeathV1(state: IslesFaunaStateV1, animalId: string): IslesFaunaStateV1 {
+  const target = state.animals.find(animal => animal.id === animalId);
+  if (target?.dead) return state;
+  return {...state, killed: {...state.killed, [animalId]: state.minutes},
+    animals: state.animals.map(animal => animal === target ? {...animal, health: 0, dead: true, state: "dead", airborne: false, alarm: 0} : animal)};
 }
 
 /** Wounds an animal. A kill gives the honour of its species (0 for a protected one) and is remembered for its cell;

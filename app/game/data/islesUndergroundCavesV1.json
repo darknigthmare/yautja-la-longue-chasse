@@ -1,0 +1,88 @@
+{"note": "lieux de la sorte Caves (islesUndergroundCavesV1.ts) ; voir docs/campagne/ISLES_MONDE_VIVANT_20261128.md, section 13. Coordonnées en tuiles depuis le coin nord-ouest du lieu (u vers l'est, v vers le sud), hauteurs en mètres ; hors des salles et des tunnels, la roche pleine.",
+"places": [
+{"id": "ember-lava-tubes", "kind": "lava", "label": "Tunnels de lave d’Ember", "island": "ember", "zone": "3.1", "size": [400, 400], "spawn": [350, 300],
+ "entrances": [
+  {"zone": "3.2", "offset": [-45, -21], "label": "Tunnels de lave d’Ember — accès des visiteurs (Sulfur Springs)"},
+  {"zone": "3.1", "offset": [0, 260], "label": "Tunnel de lave sauvage — flanc sud du volcan"}],
+ "layout": {"floor": "rock", "patch": "mud",
+  "rooms": [
+   {"id": "accueil", "label": "Galerie d’accueil", "at": [350, 300], "r": [14, 11], "h": 12, "floor": "road", "rough": 0.06},
+   {"id": "orgues", "label": "Salle des Orgues (visite guidée)", "at": [272, 292], "r": [36, 22], "h": 10, "floor": "road", "rail": true, "decor": "stalagmites", "big": true},
+   {"id": "balcon", "label": "Balcon des Orgues", "at": [300, 272], "r": [10, 5], "h": 14, "floor": "road", "rough": 0.05},
+   {"id": "carrefour", "label": "Carrefour des Coulées", "at": [150, 230], "r": [20, 16], "h": 4, "relief": 1, "big": true},
+   {"id": "chambre", "label": "Chambre magmatique", "at": [110, 110], "r": [44, 30], "h": -4, "relief": 1.5, "big": true},
+   {"id": "cheminee", "label": "Puits de la Cheminée", "at": [230, 60], "r": [26, 20], "h": 14, "relief": 1, "decor": "stalagmites", "big": true},
+   {"id": "fumerolles", "label": "Corniche des Fumerolles", "at": [244, 38], "r": [12, 6], "h": 20, "rough": 0.05},
+   {"id": "repaire", "label": "Repaire (tunnel fermé au public)", "at": [60, 320], "r": [18, 13], "h": 2, "big": true},
+   {"id": "perchoir", "label": "Perchoir du repaire", "at": [44, 306], "r": [8, 5], "h": 7, "rough": 0.05}],
+  "tunnels": [
+   {"from": "accueil", "to": "orgues", "w": 3.5, "floor": "road"},
+   {"from": "accueil", "to": "balcon", "via": [[340, 265]], "w": 2.5, "floor": "road"},
+   {"from": "orgues", "to": "carrefour", "via": [[205, 262, 7]], "w": 6},
+   {"from": "carrefour", "to": "chambre", "via": [[140, 170]], "w": 5},
+   {"from": "chambre", "to": "cheminee", "via": [[165, 78], [200, 96]], "w": 5},
+   {"from": "cheminee", "to": "fumerolles", "via": [[270, 62], [276, 30]], "w": 2.2},
+   {"from": "carrefour", "to": "repaire", "via": [[110, 290]], "w": 2.2, "narrow": [[0.3, 0.45, 1.2], [0.65, 0.75, 1.3]]},
+   {"from": "repaire", "to": "perchoir", "via": [[28, 334], [24, 300]], "w": 1.8},
+   {"from": "repaire", "to": "chambre", "via": [[40, 200]], "w": 5}],
+  "rivers": [
+   {"kind": "lava", "path": [[258, 288], [205, 262], [160, 236]], "w": 1.5},
+   {"kind": "lava", "path": [[66, 96], [154, 124]], "w": 6, "crossings": [[106, 122, 114, 98, 2]]},
+   {"kind": "lava", "path": [[42, 212], [40, 200], [75, 155]], "w": 1.2}],
+  "props": [
+   {"kind": "crate", "box": [262, 302, 267, 302], "h": 0.5, "label": "banc des visiteurs"},
+   {"kind": "crate", "box": [276, 304, 281, 304], "h": 0.5, "label": "banc des visiteurs"},
+   {"kind": "wall", "box": [288, 306, 290, 308], "h": 2.5, "label": "panneaux du guide"},
+   {"kind": "crate", "box": [52, 326, 54, 327], "h": 1.2, "label": "établi"},
+   {"kind": "wall", "box": [68, 312, 68, 316], "h": 2, "label": "râtelier des trophées"}]}},
+{"id": "verdant-caves", "kind": "cave", "label": "Grottes de Verdant", "island": "verdant", "zone": "9.8", "size": [280, 240], "spawn": [40, 120],
+ "entrances": [
+  {"zone": "9.8", "offset": [-8, -23], "label": "Grottes de Verdant — porche sous la canopée"},
+  {"zone": "9.5", "offset": [-29, 8], "label": "Grottes de Verdant — puits des fouilles"}],
+ "layout": {"floor": "rock", "patch": "mud",
+  "rooms": [
+   {"id": "porche", "label": "Porche de la jungle", "at": [40, 120], "r": [14, 12], "h": 8, "floor": "mud", "relief": 0.5},
+   {"id": "glyphes", "label": "Salle des Glyphes", "at": [130, 80], "r": [32, 24], "h": 4, "decor": "glyphs", "big": true},
+   {"id": "graveurs", "label": "Galerie des Graveurs", "at": [150, 54], "r": [16, 6], "h": 13, "rough": 0.05},
+   {"id": "riviere", "label": "Salle de la Rivière", "at": [150, 180], "r": [46, 20], "h": 0, "floor": "sand", "big": true},
+   {"id": "bassin", "label": "Bassin des Échos", "at": [240, 140], "r": [24, 18], "h": 0, "floor": "sand", "decor": "stalagmites", "big": true}],
+  "tunnels": [
+   {"from": "porche", "to": "glyphes", "via": [[80, 95]], "w": 3.5},
+   {"from": "glyphes", "to": "graveurs", "via": [[185, 70], [180, 40]], "w": 2},
+   {"from": "glyphes", "to": "riviere", "via": [[140, 130]], "w": 4},
+   {"from": "riviere", "to": "bassin", "via": [[210, 175]], "w": 3.5, "floor": "sand"},
+   {"from": "bassin", "to": "glyphes", "via": [[220, 100]], "w": 3},
+   {"from": "porche", "to": "riviere", "via": [[60, 180], [110, 200]], "w": 2, "narrow": [[0.35, 0.6, 1.2]]}],
+  "rivers": [
+   {"kind": "water", "path": [[100, 168], [150, 178], [205, 192]], "w": 3, "crossings": [[148, 170, 152, 188, 2.5], [188, 180, 192, 198, 2.5]]},
+   {"kind": "water", "path": [[232, 136], [248, 144]], "w": 5}],
+  "props": [
+   {"kind": "ruin", "box": [126, 66, 132, 67], "h": 2.5, "label": "fresque des chasseurs"},
+   {"kind": "ruin", "box": [129, 92, 131, 93], "h": 1, "label": "autel gravé"}]}},
+{"id": "redmesa-underground", "kind": "cave", "label": "Sous-sols du désert de Redmesa", "island": "redmesa", "zone": "1S.6", "size": [360, 320], "spawn": [300, 50],
+ "entrances": [
+  {"zone": "1S.6", "offset": [31, 26], "label": "Vieux puits de mine"},
+  {"zone": "1S.6", "offset": [-45, -21], "label": "Éboulis du canyon"}],
+ "layout": {"floor": "mud", "patch": "sand",
+  "rooms": [
+   {"id": "puits", "label": "Fond du puits de mine", "at": [300, 50], "r": [12, 10], "h": 20, "rough": 0.06},
+   {"id": "treuil", "label": "Salle du Treuil", "at": [220, 56], "r": [18, 12], "h": 18, "big": true},
+   {"id": "abattage", "label": "Chambre d’abattage", "at": [110, 64], "r": [28, 18], "h": 15, "relief": 1.5, "floor": "rock", "big": true},
+   {"id": "corniche", "label": "Corniche du canyon", "at": [190, 177], "r": [72, 8], "h": 9, "floor": "rock", "rough": 0.06},
+   {"id": "canyon", "label": "Canyon souterrain", "at": [190, 205], "r": [95, 24], "h": 0, "relief": 1.5, "floor": "sand", "decor": "stalagmites", "big": true},
+   {"id": "grotte", "label": "Grotte cachée (repaire)", "at": [310, 262], "r": [22, 16], "h": 0, "floor": "sand", "decor": "paintings", "big": true}],
+  "tunnels": [
+   {"from": "puits", "to": "treuil", "w": 3, "timbers": true, "rails": true},
+   {"from": "treuil", "to": "abattage", "via": [[165, 70]], "w": 3, "timbers": true, "rails": true},
+   {"from": "treuil", "to": "corniche", "via": [[262, 90], [258, 150]], "w": 3, "timbers": true, "rails": true},
+   {"from": "abattage", "to": "corniche", "via": [[90, 120]], "w": 2.5, "timbers": true},
+   {"from": "corniche", "to": "canyon", "via": [[100, 165], [80, 200]], "w": 3, "floor": "rock"},
+   {"from": "canyon", "to": "grotte", "via": [[280, 240]], "w": 2, "floor": "sand", "narrow": [[0.4, 0.6, 1.2]]}],
+  "rivers": [
+   {"kind": "water", "path": [[318, 268], [326, 272]], "w": 3}],
+  "props": [
+   {"kind": "crate", "box": [306, 44, 308, 45], "h": 1.5, "label": "caisses d’explosifs vides"},
+   {"kind": "wall", "box": [218, 50, 221, 52], "h": 2.5, "label": "treuil"},
+   {"kind": "crate", "box": [230, 62, 232, 63], "h": 1.2, "label": "wagonnets"},
+   {"kind": "crate", "box": [100, 74, 103, 75], "h": 1.4, "label": "wagonnets renversés"}]}}
+]}

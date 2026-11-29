@@ -568,3 +568,13 @@ test('weather: a shimmering cloak is seen from further away (never further than 
   const hot = F.islesPeopleSightV1(rules, swat, MIDNIGHT, {humanSight: 1, noiseCover: 0, thermalContrast: heat}, still);
   assert.ok(Math.abs(cold - PER.thermalCloaked * snow) < 1e-9 && cold > hot, 'thermique : ' + cold + ' m par la neige, ' + hot + ' m par la canicule');
 });
+
+test('a death from another hunter of the room: the person is dead here too, without fault nor alarm, and remembered', () => {
+  const state = F.islesPeopleSpawnNamedV1(F.createIslesPeopleV1(SEED), rules, world, {id: 'mp:test', type: 'guide-vance', x: siteOf('14.2').x, z: siteOf('14.2').z});
+  const dead = F.islesPeopleRemoteDeathV1(state, 'mp:test');
+  const body = dead.people.find(p => p.id === 'mp:test');
+  assert.ok(body.dead && body.state === 'dead' && body.health === 0 && 'mp:test' in dead.killed);
+  assert.equal(F.islesPeopleAlertV1(dead).level, F.islesPeopleAlertV1(state).level);
+  assert.equal(F.islesPeopleRemoteDeathV1(dead, 'mp:test'), dead);
+  assert.ok('far:1' in F.islesPeopleRemoteDeathV1(state, 'far:1').killed);
+});
