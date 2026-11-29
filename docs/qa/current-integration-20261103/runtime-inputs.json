@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 2943,
-  "bytes": 1293228084,
+  "files": 2973,
+  "bytes": 1298995465,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -74,14 +74,19 @@
       "sha256": "6c3d8795437d82661e294622690fd39ef07c3168dcd5a48c4491658637bde1b9"
     },
     {
+      "path": "app/dev/earth-field-exercise.tsx",
+      "bytes": 2397,
+      "sha256": "ccfae49326693e902c68959456a2f6773486362bb03460286373b5e33df99725"
+    },
+    {
       "path": "app/dev/exercise-fixtures.ts",
-      "bytes": 10810,
-      "sha256": "e608f5265afc7a50ee3b7c9c9303c8cbab9595695b326f9bcdc0b75845235fa9"
+      "bytes": 11252,
+      "sha256": "7cd8117a22909ae0227297483d3703857891dbd6150e238c4b2ca0aeaeed089c"
     },
     {
       "path": "app/dev/exercise.tsx",
-      "bytes": 12074,
-      "sha256": "6d093aa6edddaaeec95eecbc989f17a1060090f7fd47271cce67996b5da383dc"
+      "bytes": 12248,
+      "sha256": "1b2f06ba6f37f85a4e13ac4fc7210da896b466d217996ed2733607950df29746"
     },
     {
       "path": "app/dev/isles-session.tsx",
@@ -100,8 +105,8 @@
     },
     {
       "path": "app/dev/services.tsx",
-      "bytes": 13526,
-      "sha256": "03ffab9e4a83bafecc282bb9660bec90451cf521074404320d811fc85dd779c6"
+      "bytes": 13659,
+      "sha256": "55f62bcd203304b8d13a648d4fdeb0a3c64ffe33b265ae75ca84cd34eb837ecc"
     },
     {
       "path": "app/dev/session.module.css",
@@ -115,8 +120,8 @@
     },
     {
       "path": "app/dev/updates.ts",
-      "bytes": 12958,
-      "sha256": "1111d851422523fbb65dab9e7ffe7c593f1c0c5ffcbeae6be1efa5071c166a4e"
+      "bytes": 14975,
+      "sha256": "f2f344502e71451cfb1ebadab824da393eb5c3fbe2e31b7c5fc1d965b50ac30d"
     },
     {
       "path": "app/dialogues/page.tsx",
@@ -719,14 +724,24 @@
       "sha256": "a295c6329e97fa8070bdd26c369d011eaa025fa5438b76d0ab1ea81d330af1b1"
     },
     {
+      "path": "app/game/EarthFieldPanel.module.css",
+      "bytes": 2555,
+      "sha256": "1373e04c4c5d65b9a4d5349855c3b243ae938e4a2976a0087260c63647d29b50"
+    },
+    {
+      "path": "app/game/EarthFieldPanel.tsx",
+      "bytes": 10710,
+      "sha256": "661bfcdaf4e62e9ebaafd7a7f30b31eaa5ac989f4fd6980b38e14a32cfb8aa5a"
+    },
+    {
       "path": "app/game/EarthOkavangoV171.module.css",
       "bytes": 5953,
       "sha256": "dae8916775e2bedd27034dc64927f3654a10ff023a610c079e88daca87b9dd40"
     },
     {
       "path": "app/game/EarthOkavangoV171.tsx",
-      "bytes": 41735,
-      "sha256": "7fa7cf4aa17af5acfd860cfde0bcd5f63bcab3ba4157e05cd6d4f51bb09c6f90"
+      "bytes": 42700,
+      "sha256": "333ffe87ffe654c09e4ccbdf372b97ce39490cea337645a57892e0c460ce88f8"
     },
     {
       "path": "app/game/EarthPlanetMapV126.module.css",
@@ -935,8 +950,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 490487,
-      "sha256": "cb64bb35834bd081e6d2982d2466d5ab0dcec6463ce0c97507e35aafafad326d"
+      "bytes": 490585,
+      "sha256": "f2b587e3c40652e79cccf59d2874b3e213a10a397f36f1532bc18f802e9da501"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1900,8 +1915,8 @@
     },
     {
       "path": "app/game/MobilityMountsV153.tsx",
-      "bytes": 12662,
-      "sha256": "f4fc7f93fb41c41e46996195ae3f8f71b09b57edb414c7f9a21b80ead5332888"
+      "bytes": 13111,
+      "sha256": "25e41be6a21005a6396e34215c8512548865dff8d942870b9b799ea7a08166df"
     },
     {
       "path": "app/game/MountExpeditionV153.module.css",
@@ -1915,8 +1930,8 @@
     },
     {
       "path": "app/game/MountRidingYardV156.tsx",
-      "bytes": 18082,
-      "sha256": "ec9f7b778874eff9bb338804df73e3668595da1d52e055e65d64523932e2456b"
+      "bytes": 18434,
+      "sha256": "8bdfef496d8eba98d81763e8620c4286f1d87ed6fcb264729c6bb6aee83a7ee7"
     },
     {
       "path": "app/game/NurseryPrologueScreen.module.css",
@@ -2554,6 +2569,16 @@
       "sha256": "10c1509fc9c7fa27f8f55c394b7c76049854f3f1e96fd818e5c6a0c5213c3593"
     },
     {
+      "path": "app/game/WarpAirfieldScene.module.css",
+      "bytes": 1651,
+      "sha256": "57dcfc78526ed7492f28ccc6617aebe42821609495fa03e5a8cb055b3ce46bda"
+    },
+    {
+      "path": "app/game/WarpAirfieldScene.tsx",
+      "bytes": 5998,
+      "sha256": "37a2f5295f9eb57fa3aa6aa0f6520900f6b9a4638ac3673a75454861bec6604a"
+    },
+    {
       "path": "app/game/WarpCliffScene.tsx",
       "bytes": 5932,
       "sha256": "a3c8ac8706e9076e8af8b7715603dcb099592242f8f1e96a33acc83024f13a0f"
@@ -2575,8 +2600,8 @@
     },
     {
       "path": "app/game/WarpEpochsPanelV165.tsx",
-      "bytes": 20071,
-      "sha256": "0be636884bdd096e1966d5c55163bbab3e52ea0c15c8f305d250d96916dfcaf7"
+      "bytes": 22201,
+      "sha256": "fc861d87979151c56ce7ba9a7afe79a7928e63156ff26539e73bcc0ba3c4bcfb"
     },
     {
       "path": "app/game/WarpFjordScene.module.css",
@@ -2592,6 +2617,16 @@
       "path": "app/game/WarpFortressScene.tsx",
       "bytes": 5449,
       "sha256": "8e0bf586af9b7524f40c2b43ae831813156837da6727846378797b90acc6df4b"
+    },
+    {
+      "path": "app/game/WarpGreybackScene.module.css",
+      "bytes": 2479,
+      "sha256": "636a63f0b5be0141e7ee6c258fdd73a2afa125a41a2e4d8dd1fb6061b11211f8"
+    },
+    {
+      "path": "app/game/WarpGreybackScene.tsx",
+      "bytes": 6030,
+      "sha256": "9d2064cc0f90144ebd58a2d8ca2b173503707c2477fc6ca03c6fc21b20e9cbe4"
     },
     {
       "path": "app/game/WarpHarborScene.module.css",
@@ -4465,8 +4500,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 145817,
-      "sha256": "2fd69e1bab3f3bc7333a3ae805bf0cddbf213dfbf89045294fd03f0a04114b4a"
+      "bytes": 145999,
+      "sha256": "8833148da4af8765cfbd50dadf1f067170000b4fa5e9945aa2ed0f0a5c55805f"
     },
     {
       "path": "app/game/ship-level.css",
@@ -5449,14 +5484,44 @@
       "sha256": "5695e512ebc2698381296d7126c50088f273d495818143642917673a3f69f2c2"
     },
     {
+      "path": "app/game/systems/earthFieldAdjutant.ts",
+      "bytes": 24982,
+      "sha256": "166314daba06319b5ef8b4c6b3160d84d50b99d494ce37e456f15de18cc31ee6"
+    },
+    {
+      "path": "app/game/systems/earthFieldBlooded.ts",
+      "bytes": 19680,
+      "sha256": "2f255891f616266ab774d1a319d7ed000ef4be685ce80bd34a7c8c3e74c04a75"
+    },
+    {
+      "path": "app/game/systems/earthFieldContracts.ts",
+      "bytes": 9761,
+      "sha256": "1d0cb383f4e817db3220494c0a1a776ed6c7e93413b8088c646325bfc4c73b53"
+    },
+    {
+      "path": "app/game/systems/earthFieldElder.ts",
+      "bytes": 10949,
+      "sha256": "02e504a8278c184e2a2224a908ecffb10db650c5c1badba64ecc80b14b2dcd04"
+    },
+    {
+      "path": "app/game/systems/earthFieldElite.ts",
+      "bytes": 27260,
+      "sha256": "ab4a068d4996c9dbe3d0c96f53cb8b2886f87052e894f30bf9ec2830b36c71f9"
+    },
+    {
+      "path": "app/game/systems/earthFieldJournal.ts",
+      "bytes": 5238,
+      "sha256": "47d7fd412dae7d12455250038ac667d724425fca964f43c3e0d0c2708bb5dd90"
+    },
+    {
       "path": "app/game/systems/earthLionSurveyV174.ts",
       "bytes": 4837,
       "sha256": "faa8e152b763aab251f60dd7ca4844c8f216b88141543e2118cd303b9c434cb6"
     },
     {
       "path": "app/game/systems/earthOkavangoV171.ts",
-      "bytes": 20775,
-      "sha256": "b4775be79c2537151e0146cc82c2637a78cb6fec4b2d2266a31dffd6d7f45438"
+      "bytes": 24877,
+      "sha256": "1e746be4262cdeecf9f6576465dc531c0620eb00ee70cce2644101a7c78c5280"
     },
     {
       "path": "app/game/systems/earthPantanal.ts",
@@ -6920,13 +6985,18 @@
     },
     {
       "path": "app/game/systems/mobility/mountExpeditionsV153.ts",
-      "bytes": 8483,
-      "sha256": "5742c24616809b68b82c5c59a48b98ab95acbccf38f84d13435f5d01e682ec5a"
+      "bytes": 9051,
+      "sha256": "5bf20a15f227630073c6ec8dac1e105a1e8cc0cd90c06af65c8c8fe3bbddccd0"
+    },
+    {
+      "path": "app/game/systems/mobility/mountExpeditionsXVII.ts",
+      "bytes": 18385,
+      "sha256": "476f84e173a26999db0255a0edad12ccda08fbfa9f42a1b3790cccd627a30896"
     },
     {
       "path": "app/game/systems/mobility/mountRidingV156.ts",
-      "bytes": 31460,
-      "sha256": "2c9591cc1e43c6c355594f7cdfdc54c7cf0302ea6e16c11787aac2de1f3761a3"
+      "bytes": 31860,
+      "sha256": "98adf0b7da6c5c36da3c4c00cdab0771a23e6d082ff9fa6210212632223870ad"
     },
     {
       "path": "app/game/systems/mobility/mountTournamentV156.ts",
@@ -6935,8 +7005,8 @@
     },
     {
       "path": "app/game/systems/mobility/mountsV153.ts",
-      "bytes": 35210,
-      "sha256": "0e987172d25d8540b34baa576800757af6a76aa54893439fe143fb2f02e7bee5"
+      "bytes": 35683,
+      "sha256": "95f6509c09ded44e54b04921047a9a98c88376ccf0cb5406b508dfc4ccd4ffa5"
     },
     {
       "path": "app/game/systems/mobility/workshop.ts",
@@ -7859,6 +7929,11 @@
       "sha256": "44819225470b9ad4f0a685d37b83100ffbf17c0c64bb6458a5409014926f443a"
     },
     {
+      "path": "app/game/systems/warpAirfieldW05.ts",
+      "bytes": 4090,
+      "sha256": "512f24d8647277b6d8181f12a7a86d365f253c5ec95c8d124500842d849028d7"
+    },
+    {
       "path": "app/game/systems/warpCliffW01.ts",
       "bytes": 5435,
       "sha256": "306bb06ff6dbe1fb479b415bac7c9dbca08d93f50e9860aea7ca290744332153"
@@ -7870,8 +7945,13 @@
     },
     {
       "path": "app/game/systems/warpEpochsV165.ts",
-      "bytes": 76258,
-      "sha256": "62daef93e65a70539495e62bda5fac15f8b7d7d725554072088b8d9e5c0464b0"
+      "bytes": 80710,
+      "sha256": "64fc971c8fefa3b68db8ecd6a857686a6139dd4f0a231922cb6baf43e943580a"
+    },
+    {
+      "path": "app/game/systems/warpFieldJournalV165.ts",
+      "bytes": 3881,
+      "sha256": "b62f325d8927c106b5e582b7e635ae08f2ba2d0c1ae6a413eca72dff1afeea0c"
     },
     {
       "path": "app/game/systems/warpFjordW01.ts",
@@ -7882,6 +7962,11 @@
       "path": "app/game/systems/warpFortressW01.ts",
       "bytes": 1786,
       "sha256": "fb3c2283eb4ce1684f5e90779fe01ff53f0ea7e3d7077293f7d1dcff7f25fe0c"
+    },
+    {
+      "path": "app/game/systems/warpGreybackWGB.ts",
+      "bytes": 4041,
+      "sha256": "4925721fc0be49704db1cf4cfaa14156df81223e4b1df8f748e8ed24d01c11b3"
     },
     {
       "path": "app/game/systems/warpHarborW03.ts",
@@ -8814,6 +8899,11 @@
       "sha256": "d54f5b7eee907d2182e720148b46310679c7a22b08ac08f7a1c62185b505d9cf"
     },
     {
+      "path": "docs/suivi-production/v113-montures-lot-xvii-20261129/manifest.json",
+      "bytes": 3199,
+      "sha256": "5e6fd53a80cb59d3cc83dbaf565c9dd898dee2ad094d7dae836d61ea32f2762c"
+    },
+    {
       "path": "docs/suivi-production/v113-quatza-rij-20261121/manifest.json",
       "bytes": 2198,
       "sha256": "3355eb75dca1d04ecd6ddc2b9046197299ba5f3163e5c44fc5fe742d1eded96a"
@@ -8905,8 +8995,8 @@
     },
     {
       "path": "docs/v113-runtime-public-inputs.json",
-      "bytes": 203515,
-      "sha256": "88ae3fbd79cae0360626d5a95d5b57a50c79120a28485115b5e6e873d27280be"
+      "bytes": 206113,
+      "sha256": "5ee94180bc439cfa917c743ed3ce34f1b4c084cf01cacdbdadf0c89d11c4f76a"
     },
     {
       "path": "next.config.ts",
@@ -10422,6 +10512,56 @@
       "path": "public/game/mobility/mounts/40_ice_fang__3q_left.png",
       "bytes": 2774986,
       "sha256": "5d33ad71ca0991fcafb33100992257c0012bde4736186d5f4a02f151c4d6a0bc"
+    },
+    {
+      "path": "public/game/mobility/mounts/41_swamp_strider_mount.webp",
+      "bytes": 7002,
+      "sha256": "4f78a7ec9cf03e0c7f4f040ababb3ebc831e7ed26667fae021a2b9d2c49aacb2"
+    },
+    {
+      "path": "public/game/mobility/mounts/42_night_stalker_mount.webp",
+      "bytes": 6970,
+      "sha256": "bdab9d6094ce01e0b6919004524f11ee20f9f7e28632f3d2126abe0b08eca85c"
+    },
+    {
+      "path": "public/game/mobility/mounts/43_blood_beast.webp",
+      "bytes": 8168,
+      "sha256": "8dc730ba1d157f5a0525d7451501178daa68caec0f2ea9d42900e045cb5fb393"
+    },
+    {
+      "path": "public/game/mobility/mounts/44_elder_great_beast.webp",
+      "bytes": 10866,
+      "sha256": "22b2384a0856fb637f49eaef4abae4ab9139d181cc90c8a448f0956c48213bcc"
+    },
+    {
+      "path": "public/game/mobility/mounts/45_bone_bison_war_mount.webp",
+      "bytes": 8946,
+      "sha256": "fbbe62b39a5e8940c408cc0c8bc39e7dd2b36c1ac3dbf802c7268f3050a994c9"
+    },
+    {
+      "path": "public/game/mobility/mounts/46_razorwing.webp",
+      "bytes": 9506,
+      "sha256": "8c47ec010e905fc381d55fe55fcd62c85add57aa45555ce40d071fb93c788a89"
+    },
+    {
+      "path": "public/game/mobility/mounts/47_cliff_leaper.webp",
+      "bytes": 9436,
+      "sha256": "6e5c41affec33c353abc44a3e89438150843762a06b205abb6801429325fdbf3"
+    },
+    {
+      "path": "public/game/mobility/mounts/48_burrow_wyrm_mount.webp",
+      "bytes": 8254,
+      "sha256": "18959dc87c837dcd527596d8a52c523d2d42fd59f67da2c942e15b9783507964"
+    },
+    {
+      "path": "public/game/mobility/mounts/49_ash_horn.webp",
+      "bytes": 8804,
+      "sha256": "ddf780f7cd53fc7fe5a6c05030f87bf256938b3d401c9a1cc038a781ec8571b8"
+    },
+    {
+      "path": "public/game/mobility/mounts/50_storm_runner.webp",
+      "bytes": 10234,
+      "sha256": "6f70636b9d71230bae1429a960a442c68295f149bd6250e158a6a0fadddddb86"
     },
     {
       "path": "public/game/mobility/v1/08_sand_skimmer__3q_left.png",
@@ -12684,6 +12824,11 @@
       "sha256": "1ff5eaa3635ea059dde6bdc75025174e179c1306e246aefd29530df20382fb44"
     },
     {
+      "path": "public/game/warp-universe/20261109-p1/185_1942_hangar_fond.png",
+      "bytes": 2848131,
+      "sha256": "91f42310111f358f68e80fc9938364742e6c4920361b08b39d1982ccdd7ca8c2"
+    },
+    {
       "path": "public/game/warp-universe/20261109-p1/191_viking_treuil.png",
       "bytes": 2882925,
       "sha256": "fb177940461c567d2e94f641eaa3b8696e39630e59a737d9752a32986b28edd1"
@@ -12697,6 +12842,11 @@
       "path": "public/game/warp-universe/20261109-p1/194_caraibes_chaloupe.png",
       "bytes": 2007288,
       "sha256": "d63dc08a4d62b122ea047ce1163526de41bab38e6fdf26585e040fc11de208fc"
+    },
+    {
+      "path": "public/game/warp-universe/20261109-p1/197_1942_generatrice.png",
+      "bytes": 2629467,
+      "sha256": "69880a2d7cb2540e249935cc4c6b452e2fc66dc80d5a318638dc737397b47ecf"
     },
     {
       "path": "public/game/warp-universe/20261109/199_module_baie_warp_fond.png",
@@ -13230,8 +13380,8 @@
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
-      "bytes": 35770,
-      "sha256": "9c103dc00d61c96ea8ed7f0664bf5a4afea3bd8b1a3b04e201c70500b9c986da"
+      "bytes": 41693,
+      "sha256": "d9552b0bab849d58adea635942f03e313533f9fbf87c076e9c7791fe276fef7b"
     },
     {
       "path": "scripts/qa-discovery-hud-layout-v112.mjs",
@@ -13240,8 +13390,8 @@
     },
     {
       "path": "scripts/qa-earth-okavango-browser-v171.mjs",
-      "bytes": 22566,
-      "sha256": "c2b9b44e951b321e2e6556a316f96e88e5a37465ab9a71c093129cb2d9a0ec2f"
+      "bytes": 28247,
+      "sha256": "333b489a0da6a6348675d348fc93763994d7e208fac34880a82f3cd9215d1ced"
     },
     {
       "path": "scripts/qa-elder-mentoring-v168.mjs",
@@ -13761,7 +13911,7 @@
     {
       "path": "tests/earth-okavango-v171.test.mjs",
       "bytes": 26430,
-      "sha256": "c261609c81b6613b5893dfd5e7d28df15c8cc685c5132c46eaa8996ce8d16372"
+      "sha256": "36eeecc52c46e94e026d139398ff76621c46f95bc4d34a95d906956262488f78"
     },
     {
       "path": "tests/elite-recognition-v174.test.mjs",
@@ -14515,8 +14665,8 @@
     },
     {
       "path": "tests/mount-expeditions-v153.test.mjs",
-      "bytes": 7882,
-      "sha256": "0905a73e087dbdcdc99dc3239383250329ce8ff542f803e76c64abcaaaa14334"
+      "bytes": 10581,
+      "sha256": "c834150518bfea2e80a82f18a9342d00d1ca58da9b3aefeaf55c372cce4d50b5"
     },
     {
       "path": "tests/mount-riding-v156.test.mjs",
@@ -14525,8 +14675,8 @@
     },
     {
       "path": "tests/mounts-v153.test.mjs",
-      "bytes": 18693,
-      "sha256": "0a7708d4320d5842584300b5e5514eb90d4859de4a380578d9433cd719cc0d3d"
+      "bytes": 18767,
+      "sha256": "8d0c9accf519f515db4372abe56f9e533bd4af51115effaab45a6fb838456b8c"
     },
     {
       "path": "tests/nef-rejoin-m017.test.mjs",
@@ -14675,8 +14825,8 @@
     },
     {
       "path": "tests/warp-epochs-v165.test.mjs",
-      "bytes": 22222,
-      "sha256": "d138244fe1bacabcc32bae27a1e6fbd7308a7b7a8e5f7783820a242e6e1726c0"
+      "bytes": 26621,
+      "sha256": "0d5e2e7a83a85b4592f631887343a6ea9aa4e6f93485dfb53123f388a3b7c5e3"
     },
     {
       "path": "tests/warp-fjord-w01.test.mjs",

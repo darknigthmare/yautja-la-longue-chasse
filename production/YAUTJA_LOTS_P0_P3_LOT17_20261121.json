@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "ff2d1dd7a1fa1bd6a6b351a983ce0683ac4863aa",
+  "excelFilterDatabase": true,
+  "lots": [
+    {
+      "priority": "P0",
+      "limit": 10,
+      "entries": []
+    },
+    {
+      "priority": "P1",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L17-TERRE-BOSSES",
+          "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+          "sourceDetail": "Contrats terrestres",
+          "criterion": "Raccorder boss, récompenses et décisions complètes à leurs missions.",
+          "status": "PARTIEL",
+          "result": "56 nouveaux parcours tactiques existent. Les chasses physiques et les trophées restent à produire selon les fiches.",
+          "evidence": []
+        },
+        {
+          "id": "L17-TERRE-RENEGAT",
+          "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+          "sourceDetail": "T‑CT‑20D",
+          "criterion": "Ouvrir le contrat avec la preuve jouée de Thar-Kesh.",
+          "status": "À DÉMARRER",
+          "result": "Le terrain fonctionne au banc. La campagne attend une chasse terrestre attestée de Thar-Kesh.",
+          "evidence": []
+        },
+        {
+          "id": "L17-TERRE-ARGOS",
+          "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+          "sourceDetail": "T‑CT‑19A et évasion d’ARGOS",
+          "criterion": "Raccorder le duel complet, la captivité et son évasion.",
+          "status": "PARTIEL",
+          "result": "Trois étapes tactiques et deux issues écrites au registre. Les récompenses, la captivité et l’évasion restent ouvertes.",
+          "evidence": []
+        },
+        {
+          "id": "L17-WARP-CHAMPIONS",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "L‑10 · W‑05 et W‑GB",
+          "criterion": "Jouer les champions et revenir avec leurs récompenses et des contrats rejouables.",
+          "status": "PARTIEL",
+          "result": "Deux reconnaissances et rapports vérifiés. Les confrontations et récompenses propres aux branches restent ouvertes.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "priority": "P2",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L17-MONTURES-DEPLACEMENTS",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Biomes et montures",
+          "criterion": "Relier les déplacements et aptitudes propres à chaque monture aux biomes.",
+          "status": "PARTIEL",
+          "result": "Le lot couvre recrutement, dressage et chevauchée. Les déplacements hors de l’aire et le portage spécialisé restent ouverts.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "priority": "P3",
+      "limit": 10,
+      "entries": []
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "L17-TERRE-BLOODED",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "T-CT-01C · T-CT-06C",
+      "criterion": "Effectuer les gestes de terrain, rejoindre une extraction et archiver.",
+      "status": "PREMIER PARCOURS",
+      "result": "14 nouveaux contrats. Les repérages historiques de l’Okavango, des Sundarbans et du Pantanal restent repris.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46258826978"
+      ]
+    },
+    {
+      "id": "L17-TERRE-ADJUTANT",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "T-CT-07A · T-CT-12C",
+      "criterion": "Franchir les passages et respecter les cycles et moyens demandés.",
+      "status": "PREMIER PARCOURS",
+      "result": "18 parcours jusqu’à l’archive avec contrôle des ordres rejoués.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46258384981/job/141332181397"
+      ]
+    },
+    {
+      "id": "L17-TERRE-ELITE",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "T-CT-13A · T-CT-18C",
+      "criterion": "Rejoindre les sites et conserver les décisions de route.",
+      "status": "PREMIER PARCOURS",
+      "result": "18 terrains. La décision concernant Strand peut ouvrir une suite.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46258485943/job/141332497773"
+      ]
+    },
+    {
+      "id": "L17-TERRE-ELDER",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "T-CT-19A · T-CT-20E",
+      "criterion": "Jouer la progression du final puis archiver les résultats selon les preuves du registre.",
+      "status": "PREMIER PARCOURS",
+      "result": "Six terrains vérifiés au moteur. Le renégat reste réservé au banc tant que sa condition narrative est absente.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46258155754"
+      ]
+    },
+    {
+      "id": "L17-WARP-W05",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "L‑10 · W‑05",
+      "criterion": "Observer l’aérodrome, accomplir le relevé aérien et revenir à pied à l’ancre.",
+      "status": "PREMIER PARCOURS",
+      "result": "La reconnaissance sol-air-sol et son rapport sont jouables.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46258243912/job/141331731848"
+      ]
+    },
+    {
+      "id": "L17-WARP-GREYBACK",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "L‑10 · W‑GB",
+      "criterion": "Résoudre les lanternes et rapporter le signe du rivage.",
+      "status": "PREMIER PARCOURS",
+      "result": "La crique à marée basse, le couvert et la sortie d’Inés sont jouables.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46258243912/job/141331731848"
+      ]
+    },
+    {
+      "id": "L17-MONTURES",
+      "source": "docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md",
+      "sourceDetail": "Dix recrutements V153/V156",
+      "criterion": "Terminer le parcours de confiance, dresser la monture et la monter.",
+      "status": "RACCORDÉ",
+      "result": "Dix nouveaux recrutements, dix apparences WebP originales et accès à la chevauchée.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46258822136"
+      ]
+    }
+  ]
+}
