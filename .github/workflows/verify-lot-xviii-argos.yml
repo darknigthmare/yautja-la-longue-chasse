@@ -5,18 +5,47 @@ on:
 permissions:
   contents: read
 jobs:
-  validation:
-    runs-on: ubuntu-latest
+  terre:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /types/
+            /tests/
+            /scripts/
+            /desktop/
+            /worker/
+            /build/
+            /public/game/
+            !/public/game/**/*.webp
+            !/public/game/**/*.png
+            !/public/game/**/*.mp4
+            !/public/game/**/*.ogg
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/planets/earth/ne_110m_land.geojson
+            /public/game/backgrounds/swamp-depth-v8.png
+            /public/audio/manifest.json
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
       - run: npm run typecheck
-      - run: node --experimental-strip-types --test --test-concurrency=1 tests/earth-argos-escape.test.mjs tests/earth-field-register.test.mjs tests/earth-field-elder.test.mjs
-      - run: npx playwright-core install --with-deps chromium
+      - name: Rejouer la capture, la récupération et l’ancien journal Terre
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/earth-argos-escape.test.mjs tests/earth-field-register.test.mjs tests/earth-field-elder.test.mjs tests/earth-okavango-v171.test.mjs
       - name: Jouer l’évasion dans Chromium
         run: |
           npx vite --config desktop/vite.config.ts --host 127.0.0.1 --port 3000 > /tmp/yautja-argos-vite.log 2>&1 &
