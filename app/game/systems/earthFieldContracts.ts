@@ -30,6 +30,8 @@ export type EarthFieldHazard = {
   alert: number;
   /** Stop this hazard when the listed goal has been completed. */
   until?: string;
+  /** An escaped image or signal raises the campaign's global discretion index. */
+  discretionEvidence?: true;
   /** Crouching only protects the hunter in a marked cover cell. */
   cover?: boolean;
 };
@@ -42,6 +44,9 @@ export type EarthFieldContract = {
   prerequisite?: string;
   requiresChoice?: { contractId: string; goalId: string; choiceIds: readonly string[] };
   era?: "E3" | "E4";
+  requiresDiscretion?: "counter-hunt" | "never-exposed";
+  requiresNarrative?: "thar-kesh-terre";
+  visorModes?: readonly EarthFieldMode[];
   lanes: readonly [string, string, string];
   /** . is open ground, + is cover and # is impassable. */
   tiles: readonly [string, string, string];
@@ -58,6 +63,7 @@ export type EarthFieldView = EarthFieldPoint & {
   mode: EarthFieldMode;
   crouched: boolean;
   alert: number;
+  exposure: number;
   completed: string[];
   choices: Record<string, string>;
   lastEvent: string | null;
@@ -86,7 +92,7 @@ const isActive = (view: EarthFieldView) => view.stage === "field" || view.stage 
 export function createEarthFieldView(contract: EarthFieldContract): EarthFieldView {
   return {
     ...contract.start, stage: "field", turn: 0, mode: "normal", crouched: false,
-    alert: 0, completed: [], choices: {}, lastEvent: null,
+    alert: 0, exposure: 0, completed: [], choices: {}, lastEvent: null,
   };
 }
 
@@ -149,13 +155,14 @@ function advanceTurn(contract: EarthFieldContract, view: EarthFieldView, point: 
   const threats = nextThreats(contract, view, point);
   const alertLimit = earthFieldAlertLimit(contract);
   const alert = Math.min(alertLimit, view.alert + threats.reduce((sum, hazard) => sum + hazard.alert, 0));
+  const exposure = view.exposure + threats.filter(hazard => hazard.discretionEvidence).length;
   if (alert >= alertLimit) return {
-    ...view, ...point, turn, alert, stage: "withdrawn" as const,
+    ...view, ...point, turn, alert, exposure, stage: "withdrawn" as const,
     lastEvent: "Seuil d’exposition atteint. Évacuation ordonnée.",
   };
   const threatEvents = threats.map(hazard => hazard.label);
   const lastEvent = [event, ...threatEvents].filter(Boolean).join(" · ") || null;
-  return { ...view, ...point, turn, alert, lastEvent };
+  return { ...view, ...point, turn, alert, exposure, lastEvent };
 }
 
 export function advanceEarthField(
@@ -172,7 +179,8 @@ export function advanceEarthField(
     case "crouch":
       return { ...view, crouched: !view.crouched, lastEvent: null };
     case "mode":
-      return view.mode === command.mode ? null : { ...view, mode: command.mode, lastEvent: null };
+      return view.mode === command.mode || (contract.visorModes && !contract.visorModes.includes(command.mode))
+        ? null : { ...view, mode: command.mode, lastEvent: null };
     case "interact": {
       const goal = earthFieldGoal(contract, view);
       if (!goal || !earthFieldCanInteract(contract, view)) return null;
