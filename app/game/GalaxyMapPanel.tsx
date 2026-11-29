@@ -441,6 +441,7 @@ export default function GalaxyMapPanel({
 
   const traceOrbitalApproach = (id: string, title: string, position: GalaxyFlightPoint) => {
     if (orbitalControlsDisabled) return;
+    stageRef.current?.focus({ preventScroll: true });
     traceFlightTarget(id, title, galaxyFlightPointFromMapPosition(position, stageAspectRef.current), true);
   };
 
