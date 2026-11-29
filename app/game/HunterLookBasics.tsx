@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useRef } from "react";
 import { applyHunterLookChoice, hunterLookToneOverridden, type HunterLookField } from "./hunterLookAppearance";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, MASK_OPTIONS,
@@ -29,22 +29,30 @@ interface HunterLookBasicsProps {
 }
 
 function LookSelect<Id extends string | null>({
-  label, value, options, onSelect,
+  label, value, options, onSelect, restoreLabel,
 }: {
   label: string;
   value: Id;
   options: readonly LookOption<Id>[];
   onSelect: (value: Id) => void;
+  restoreLabel?: string;
 }) {
-  return <label className={styles.control}>
-    <span>{label}</span>
-    <select value={value ?? ""} onChange={event => {
-      const chosen = options.find(option => (option.id ?? "") === event.currentTarget.value);
-      if (chosen) onSelect(chosen.id);
-    }}>
-      {options.map(option => <option key={option.id ?? ""} value={option.id ?? ""}>{option.label}</option>)}
-    </select>
-  </label>;
+  const selectRef = useRef<HTMLSelectElement>(null);
+  return <>
+    <label className={styles.control}>
+      <span>{label}</span>
+      <select ref={selectRef} value={value ?? ""} onChange={event => {
+        const chosen = options.find(option => (option.id ?? "") === event.currentTarget.value);
+        if (chosen) onSelect(chosen.id);
+      }}>
+        {options.map(option => <option key={option.id ?? ""} value={option.id ?? ""}>{option.label}</option>)}
+      </select>
+    </label>
+    {restoreLabel ? <button type="button" className={styles.restore} onClick={() => {
+      selectRef.current?.focus({ preventScroll: true });
+      onSelect(value);
+    }}>{restoreLabel}</button> : null}
+  </>;
 }
 
 export default function HunterLookBasics({
@@ -75,17 +83,15 @@ export default function HunterLookBasics({
         <LookSelect label="Coiffure" value={appearance.dreadStyleId} options={DREAD_OPTIONS}
           onSelect={value => choose("dreadStyleId", value)} />
         <LookSelect label="Teinte des dreadlocks" value={appearance.dreadTintId} options={DREAD_TINT_OPTIONS}
-          onSelect={value => choose("dreadTintId", value)} />
-        {hunterLookToneOverridden(appearance, "dreadTintId") ? <button type="button" className={styles.restore}
-          onClick={() => choose("dreadTintId", appearance.dreadTintId)}>Rétablir la teinte de base des dreadlocks</button> : null}
+          onSelect={value => choose("dreadTintId", value)}
+          restoreLabel={hunterLookToneOverridden(appearance, "dreadTintId") ? "Rétablir la teinte de base des dreadlocks" : undefined} />
         {dread ? <p>{dread.detail}. Les coiffures Annelées et Vétéran portent des bagues.</p> : null}
       </fieldset>
       <fieldset className={styles.group} disabled={disabled}>
         <legend>Peau</legend>
         <LookSelect label="Pigmentation de base" value={appearance.skinId} options={skinOptions}
-          onSelect={value => choose("skinId", value)} />
-        {hunterLookToneOverridden(appearance, "skinId") ? <button type="button" className={styles.restore}
-          onClick={() => choose("skinId", appearance.skinId)}>Rétablir la pigmentation de base</button> : null}
+          onSelect={value => choose("skinId", value)}
+          restoreLabel={hunterLookToneOverridden(appearance, "skinId") ? "Rétablir la pigmentation de base" : undefined} />
         {skin?.detail ? <p>{skin.detail}</p> : null}
       </fieldset>
       <fieldset className={styles.group} disabled={disabled}>
@@ -99,9 +105,8 @@ export default function HunterLookBasics({
         <LookSelect label="Famille d’armure" value={appearance.armorStyleId} options={ARMOR_STYLE_OPTIONS}
           onSelect={value => choose("armorStyleId", value)} />
         <LookSelect label="Métal de l’armure" value={appearance.armorTintId} options={ARMOR_TINT_OPTIONS}
-          onSelect={value => choose("armorTintId", value)} />
-        {hunterLookToneOverridden(appearance, "armorTintId") ? <button type="button" className={styles.restore}
-          onClick={() => choose("armorTintId", appearance.armorTintId)}>Rétablir le métal de base</button> : null}
+          onSelect={value => choose("armorTintId", value)}
+          restoreLabel={hunterLookToneOverridden(appearance, "armorTintId") ? "Rétablir le métal de base" : undefined} />
       </fieldset>
     </div>
     {editorLinks ? <nav className={styles.links} aria-label="Établis et aperçu de la tenue">

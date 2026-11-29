@@ -11,13 +11,13 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: 'cf9879b6dc585114d89c8d89e60f53613cb76d7b'
+      ASSET_RACCORDS_SOURCE_COMMIT: 'f0efb8ef54e905d8f1d88b97d3eb258201132553'
       NODE_OPTIONS: '--max-old-space-size=4096'
     steps:
       - name: Checkout exact campaign source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'cf9879b6dc585114d89c8d89e60f53613cb76d7b'
+          ref: 'f0efb8ef54e905d8f1d88b97d3eb258201132553'
           persist-credentials: false
           filter: blob:none
           fetch-depth: 3
@@ -75,6 +75,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hunter-look-cf9879b6dc585114d89c8d89e60f53613cb76d7b
+          name: hunter-look-f0efb8ef54e905d8f1d88b97d3eb258201132553
           path: outputs/qa-hunter-look/
           if-no-files-found: ignore

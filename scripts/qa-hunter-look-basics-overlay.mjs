@@ -96,6 +96,7 @@ try {
   assert.equal(await restore.evaluate(element => element === document.activeElement), true);
   await page.keyboard.press("Enter");
   await restore.waitFor({ state: "hidden" });
+  assert.equal(await focus("Teinte des dreadlocks").evaluate(element => element === document.activeElement), true);
   assert.deepEqual((await stored()).appearance.piecesV146.dreads, { ...dreads, primary: null });
 
   await pressValue("Coiffure", "ringed", "dreadStyleId");
