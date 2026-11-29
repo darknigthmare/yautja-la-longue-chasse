@@ -1,0 +1,91 @@
+name: Bible · chenil et montures dans le jeu
+on:
+  push:
+    branches: [codex/verify-bible-compagnons-montures-20261129]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      ASSET_RACCORDS_SOURCE_COMMIT: 'f60f322fb814d2532ecffff58a0ffe798eb5976b'
+      KENNEL_QA_OUTPUT: outputs/qa-hound-kennel-appearance
+      DEV_EXERCISES_OUTPUT: outputs/qa-mount-appearance
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'f60f322fb814d2532ecffff58a0ffe798eb5976b'
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /types/
+            /desktop/
+            /worker/
+            /tests/
+            /scripts/
+            /build/
+            /docs/
+            /content/the-pit/les-masques-brises/*.json
+            /.openai/
+            /public/**/manifest.json
+            /public/game/user-pack/v56/cutouts/companion-*.png
+            /public/game/user-pack/v56/cutouts/preddog.png
+            /public/game/companions/actors-v1/
+            /public/game/hounds/v147/
+            /public/game/mobility/mounts/
+            /public/game/homeworld/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/sprites/v62/heads/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Contrôler la sauvegarde, les commandes et le rendu source
+        run: |
+          test "$(git rev-parse HEAD)" = 'f60f322fb814d2532ecffff58a0ffe798eb5976b'
+          node --check scripts/qa-hound-kennel-20261128.mjs
+          node --check scripts/qa-dev-exercises-browser.mjs
+          node --experimental-strip-types --test tests/hunting-hounds-v147.test.mjs tests/mounts-v153.test.mjs tests/mount-riding-v156.test.mjs tests/mount-expeditions-v153.test.mjs
+          npx eslint app/game/AnimalAppearanceEditor.tsx app/game/HoundKennelPanelV147.tsx app/game/HuntCanvas.tsx app/game/MobilityMountsV153.tsx app/game/MobilityGarage.tsx app/game/MountRidingYardV156.tsx app/game/animalAppearanceCanvas.ts app/game/mountAppearanceArt.ts app/game/systems/animalAppearance.ts app/game/systems/houndKennelV147.ts app/game/systems/huntingHoundsV147.ts app/game/systems/mobility/mountsV153.ts scripts/qa-hound-kennel-20261128.mjs scripts/qa-dev-exercises-browser.mjs tests/hunting-hounds-v147.test.mjs tests/mounts-v153.test.mjs
+          node node_modules/next/dist/bin/next typegen
+          npm run typecheck
+      - name: Matérialiser les ressources nécessaires
+        id: assets
+        if: ${{ !cancelled() }}
+        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
+      - name: Personnaliser le chien au chenil et reprendre la chasse
+        if: ${{ !cancelled() && steps.assets.outcome == 'success' }}
+        run: node scripts/qa-hound-kennel-20261128.mjs
+      - name: Personnaliser le Kha’Rha et jouer la chevauchée
+        if: ${{ !cancelled() && steps.assets.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path('scripts/qa-dev-exercises-browser.mjs').read_text()
+          mark = '  const run = async (name, test) => {'
+          assert source.count(mark) == 1
+          source = source.replace(mark, mark + "\n    if (name !== 'apparence-monture-en-chevauchee') return;")
+          destination = Path('scripts/.qa-eques-mount.mjs')
+          destination.write_text(source)
+          PY
+          node scripts/.qa-eques-mount.mjs
+      - name: Publier les reçus de jeu
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: appearances-compagnons-montures
+          path: |
+            outputs/qa-hound-kennel-appearance/
+            outputs/qa-mount-appearance/
+          if-no-files-found: warn
+          retention-days: 30
