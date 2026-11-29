@@ -113,7 +113,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
   const inheritance = useMemo(() => owner ? normalizeHeritageV152(heritageRecord, owner)?.inheritance : null, [heritageRecord, owner]);
   const lineageGallery = gallery === "lineage";
   const inquiry = useMemo(() => inheritance ? heritageLineageInquiryV152(inheritance) : null, [inheritance]);
-  const field = useMemo(() => heritageFieldRouteV152(inheritance), [inheritance]);
+  const field = useMemo(() => heritageFieldRouteV152(inheritance ?? null), [inheritance]);
   const nearLineage = lineageGallery && !!inquiry && heritageLineageNearV152(inquiry.id, x);
   const lineageMask = heritageMaskSrcV152(inheritance?.testament.maskId ?? null);
   const lineageTrophy = trophyWallVisualForDefinitionId(inheritance?.testament.provenance?.definitionId);

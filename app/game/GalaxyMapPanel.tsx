@@ -439,6 +439,11 @@ export default function GalaxyMapPanel({
     setFlightMessage(`Trajectoire verrouillée : ${label}`);
   }, [controlBindings]);
 
+  const traceOrbitalApproach = (id: string, title: string, position: GalaxyFlightPoint) => {
+    if (orbitalControlsDisabled) return;
+    traceFlightTarget(id, title, galaxyFlightPointFromMapPosition(position, stageAspectRef.current), true);
+  };
+
   const traceRouteToItem = useCallback((item: GalaxyNavigationItem, index: number) => {
     if (suspendedRef.current) return;
     focusItem(index);
@@ -881,8 +886,7 @@ export default function GalaxyMapPanel({
               data-near={near} key={signal.id} disabled={orbitalControlsDisabled}
               aria-label={`Tracer l’approche · ${signal.title} · ${step.label}`}
               style={{ left: `${step.position.x}%`, top: `${step.position.y}%` }}
-              onClick={() => traceFlightTarget(signal.id, signal.title,
-                galaxyFlightPointFromMapPosition(step.position, stageAspectRef.current), true)}>
+              onClick={() => traceOrbitalApproach(signal.id, signal.title, step.position)}>
               <span aria-hidden="true">◇</span>
               <span>{signal.title}</span>
             </button>
@@ -949,7 +953,12 @@ export default function GalaxyMapPanel({
                     <strong>{signal.title}</strong>
                     {step ? (
                       <>
-                        <p>{near ? "Repère à portée" : "Repère sur la carte du système"}</p>
+                        {(!near || flight.mode === "autopilot") && (
+                          <button type="button" data-orbital-course disabled={orbitalControlsDisabled || flight.targetId === signal.id}
+                            onClick={() => traceOrbitalApproach(signal.id, signal.title, step.position)}>
+                            {flight.targetId === signal.id ? "Approche en cours" : "Tracer l’approche"}
+                          </button>
+                        )}
                         <button type="button" data-orbital-order={step.order}
                           disabled={orbitalControlsDisabled || !near || flight.mode !== "manual"}
                           onClick={() => {
