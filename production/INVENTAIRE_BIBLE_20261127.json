@@ -521,14 +521,14 @@
       },
       "fiche": 2129,
       "etatSurMain": "PARTIEL_MISSION",
-      "observation": "Le rapport du vétéran restitue les secteurs joués, la loge isolée, le portage de Saar au refuge, la purge et le seuil. La triade a franchi le seuil sur Chromium tactile émulé. Le téléphone physique et les chasses qualifiantes du rite restent ouverts.\nLot XV · Le dossier et la préparation de l’expédition lisent le même état du seuil et du rapport. Les volets, la nef et le contrepoids ont des signaux déclenchés par leurs mouvements. Chromium a rejoué le volet, le seuil avec la triade et la reprise.",
+      "observation": "Le rapport du vétéran restitue les secteurs joués, la loge isolée, le portage de Saar au refuge, la purge et le seuil. La triade a franchi le seuil sur Chromium tactile émulé. Le téléphone physique et les chasses qualifiantes du rite restent ouverts.\nLot XV · Le dossier et la préparation de l’expédition lisent le même état du seuil et du rapport. Les volets, la nef et le contrepoids ont des signaux déclenchés par leurs mouvements. Chromium a rejoué le volet, le seuil avec la triade et la reprise.\nLot XVIII · Le dossier affiche le membre réel, la salle et la prise qualifiante. Le témoin enregistre la présentation jouée des prises dans le rite.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/campaignSoloV70.ts#L22-L57",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L1998-L2005",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/docs/campagne/BIBLE_DE_CAMPAGNE.md#L2989-L2994"
       ],
       "etatDeLivraison": "Dossier du Temple et accès à l’expédition",
-      "reste": "Le téléphone physique et les chasses qualifiantes du rite restent à valider. Le téléphone physique et les chasses qualifiantes du rite restent à vérifier.",
+      "reste": "Téléphone physique et variantes natives des affrontements qualifiants de la triade.",
       "preuvesLivraison": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/bd2b27729c030b2403faa3b3079d08bc97e221f2",
         "actions/runs/45999084802",
@@ -586,7 +586,9 @@
         "pull/216",
         "actions/runs/46243651640",
         "actions/runs/46244184395",
-        "pull/226"
+        "pull/226",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266205739",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/bloodedTempleV174.ts"
       ],
       "raccordProjete": "PARTIEL_MISSION"
     },
@@ -3113,13 +3115,13 @@
     {
       "id": "WARP_AUTRES_EPOQUES_ET_PROTOTYPE",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le troisième voyage ouvre le guet de la falaise. Le champion dispose de quatre poses et le décor de la tour reprend les compositions originales du projet. Le joueur choisit son abri, lit les signaux et ramène l’agrafe au Warp. La reprise du duel, le repli et le rejeu sont vérifiés, y compris en mouvement réduit.\nLot XV · W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli.\nLot XVII · W‑05 et la crique de Greyback se jouent depuis le Warp, avec retour réservé et rapport.",
+      "observation": "Le troisième voyage ouvre le guet de la falaise. Le champion dispose de quatre poses et le décor de la tour reprend les compositions originales du projet. Le joueur choisit son abri, lit les signaux et ramène l’agrafe au Warp. La reprise du duel, le repli et le rejeu sont vérifiés, y compris en mouvement réduit.\nLot XV · W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli.\nLot XVII · W‑05 et la crique de Greyback se jouent depuis le Warp, avec retour réservé et rapport.\nLot XVIII · Les secondes sorties de W‑03, W‑04, W‑05 et Greyback jouent le défi et le retour avec une prise propre. W‑05 se joue sur trois altitudes.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/warpEpochsV165.ts#L64-L103",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/WarpEpochsPanelV165.tsx#L140-L171"
       ],
       "etatDeLivraison": "Reconnaissance du port de 1715",
-      "reste": "Les chasses des époques, les trophées et les contrats procéduraux restent ouverts.",
+      "reste": "Chasses complètes à six secteurs, contrats procéduraux et arcs supplémentaires.",
       "preuvesLivraison": [
         "actions/runs/46126806126",
         "pull/211",
@@ -3130,7 +3132,9 @@
         "pull/220",
         "actions/runs/46243907412",
         "pull/226",
-        "actions/runs/46258243912/job/141331731848"
+        "actions/runs/46258243912/job/141331731848",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265725437",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/warpBranchEncounterV165.ts"
       ]
     },
     {
@@ -3198,7 +3202,7 @@
     {
       "id": "FORGE_CARTE_RECOLTE_CANOPEE",
       "etat": "PARTIEL_MISSION",
-      "observation": "Le Plasma Caster et le Smart Disc ont chacun deux niveaux de forge en os et tissus. Chromium a joué les paiements et les reprises à froid. Les cinq familles d’armes disposent désormais d’une recette de matières et les tirs réutilisent les statistiques du niveau acquis. Sur Mycora‑V, une récolte de 0,4 kg a passé arbres et liane avec reprise.\nLot XIII · Le devis détaille les espèces et quantités. Les deux paliers du Plasmacaster et du Smart Disc sont joués dans le vaisseau. Les tests couvrent aussi l’armure et le renfort de l’outil.",
+      "observation": "Le Plasma Caster et le Smart Disc ont chacun deux niveaux de forge en os et tissus. Chromium a joué les paiements et les reprises à froid. Les cinq familles d’armes disposent désormais d’une recette de matières et les tirs réutilisent les statistiques du niveau acquis. Sur Mycora‑V, une récolte de 0,4 kg a passé arbres et liane avec reprise.\nLot XIII · Le devis détaille les espèces et quantités. Les deux paliers du Plasmacaster et du Smart Disc sont joués dans le vaisseau. Les tests couvrent aussi l’armure et le renfort de l’outil.\nLot XVIII · Maintenir Haut dans le saut de transfert prépare le support d’arrivée. La reprise restaure le joueur et la prise transportée à Mycora‑V.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/hunterArmorWearV172.ts",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/65361bb4e2071ce7b61b81f17ab812e7ba299335/app/game/systems/spaceRoutesV159.ts#L495-L515",
@@ -3249,10 +3253,12 @@
         "actions/runs/46134241412",
         "pull/212",
         "actions/runs/46202325276",
-        "pull/221"
+        "pull/221",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266206026",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/scripts/qa-mycora-loaded-canopy-v112.mjs"
       ],
       "etatDeLivraison": "Répartir les matériaux de forge",
-      "reste": "Les autres parcours chargés, les essais sur appareils physiques et certains habillages restent ouverts. Les recettes au navigateur avec lots répartis portent sur le Plasmacaster. Les autres parcours chargés et appareils physiques restent ouverts."
+      "reste": "Récoltes chargées dans les autres biomes et appareils physiques. Vérifier la chasse complète et le dépôt en atelier sur la recette dédiée."
     },
     {
       "id": "PIT_MASQUES_BRISES",
@@ -3777,14 +3783,16 @@
     },
     {
       "id": "WARP_W03_PORT_20261129",
-      "etat": "RACCORDE",
-      "observation": "W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli.",
-      "reste": "La chasse du capitaine, son trophée et les autres époques conservent leurs critères.",
+      "etat": "PARTIEL_MISSION",
+      "observation": "W‑03 ouvre une promenade de reconnaissance avec la chaloupe originale du dépôt. L’alerte transmise depuis W‑02 déplace le repère vers le ponton bas. Chromium a joué le quai principal jusqu’au relevé archivé, et les tests vérifient le ponton bas et le repli.\nLot XVIII · Le relevé ouvre un second voyage et une prise de la chaloupe de Vela, archivée au retour.",
+      "reste": "Chasse complète à six secteurs et contrats rejouables.",
       "etatDeLivraison": "Reconnaissance du port de 1715",
       "preuves": [],
       "preuvesLivraison": [
         "actions/runs/46243907412",
-        "pull/226"
+        "pull/226",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265725437",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/warpBranchEncounterV165.ts"
       ]
     },
     {
@@ -3942,13 +3950,15 @@
       "id": "T-CT-01B",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "Crinière-Noire (Okavango)",
-      "observation": "La Plaine des lions permet de reconnaître le territoire de la troupe, puis de rapporter le relevé.",
-      "reste": "Chasse de Crinière-Noire et trophée.",
+      "observation": "La Plaine des lions permet de reconnaître le territoire de la troupe, puis de rapporter le relevé.\nLot XVIII · La suite permet d’affronter Crinière-Noire, de prélever le crâne puis de le ramener au dépôt. Le Mur restitue le combat source et son rapport.",
+      "reste": "Modèles dédiés, combat natif et exposition physique.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L57"
       ],
       "preuvesLivraison": [
-        "actions/runs/46251690842"
+        "actions/runs/46251690842",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266141013",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/earthFieldHunts.ts"
       ]
     },
     {
@@ -3969,14 +3979,16 @@
       "id": "T-CT-02A",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "Les peaux (Sundarbans)",
-      "observation": "Trois strates de déplacement, marée alternée et témoin civil. Le relevé se conserve et s’archive au retour à bord.",
-      "reste": "Traque de Viktor Sahl, fuite en bateau, jugement, trophée et contrats T‑CT‑02B/C.",
+      "observation": "Trois strates de déplacement, marée alternée et témoin civil. Le relevé se conserve et s’archive au retour à bord.\nLot XVIII · La suite permet d’affronter Viktor Sahl, de prélever le crâne puis de le ramener au dépôt. Le Mur restitue le combat source et son rapport.",
+      "reste": "Modèles dédiés, combat natif et exposition physique.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L76"
       ],
       "preuvesLivraison": [
         "actions/runs/46251690842/job/141311124416",
-        "actions/runs/46251690842/artifacts/15306815537"
+        "actions/runs/46251690842/artifacts/15306815537",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266141013",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/earthFieldHunts.ts"
       ]
     },
     {
@@ -4011,28 +4023,32 @@
       "id": "T-CT-03A",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "Les incendiaires (Pantanal)",
-      "observation": "Le front de feu change les trajets possibles. Le joueur suit les repères et choisit son dépôt de retour si la forêt est coupée.",
-      "reste": "Chasse de Rourke, résultat de l’affrontement, trophée et sorties T‑CT‑03B/C.",
+      "observation": "Le front de feu change les trajets possibles. Le joueur suit les repères et choisit son dépôt de retour si la forêt est coupée.\nLot XVIII · La suite permet d’affronter Dalton Rourke, de prélever le crâne puis de le ramener au dépôt. Le Mur restitue le combat source et son rapport.",
+      "reste": "Modèles dédiés, combat natif et exposition physique.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L106"
       ],
       "preuvesLivraison": [
         "actions/runs/46252495752/job/141313691977",
-        "actions/runs/46252495752/artifacts/15306393132"
+        "actions/runs/46252495752/artifacts/15306393132",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266141013",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/earthFieldHunts.ts"
       ]
     },
     {
       "id": "T-CT-03B",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "Nuit-Ronde (Pantanal)",
-      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
-      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.\nLot XVIII · La suite permet d’affronter Nuit-Ronde, de prélever le crâne puis de le ramener au dépôt. Le Mur restitue le combat source et son rapport.",
+      "reste": "Modèles dédiés, combat natif et exposition physique.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L121"
       ],
       "preuvesLivraison": [
         "actions/runs/46258826978",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266141013",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/earthFieldHunts.ts"
       ]
     },
     {
@@ -4067,14 +4083,16 @@
       "id": "T-CT-04B",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "Le Vieux du Fitzroy (Kimberley)",
-      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
-      "reste": "Chasse, combat et récompenses de la fiche complète à raccorder selon le contrat.",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.\nLot XVIII · La suite permet d’affronter le Vieux du Fitzroy, de prélever le crâne puis de le ramener au dépôt. Le Mur restitue le combat source et son rapport.",
+      "reste": "Modèles dédiés, combat natif et exposition physique.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L147"
       ],
       "preuvesLivraison": [
         "actions/runs/46258826978",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldBlooded.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266141013",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/earthFieldHunts.ts"
       ]
     },
     {
@@ -4683,14 +4701,16 @@
       "id": "T-CT-19A",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "Le piège (Norilsk)",
-      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.",
-      "reste": "Combat natif contre la cheffe d’ARGOS, capture et évasion, trophée authentique.",
+      "observation": "Terrain tactique ajouté au Registre terrestre. Il a ses repères, ses contraintes de déplacement et son retour au dépôt. La disponibilité suit les preuves de campagne.\nLot XVIII · Une chute sous les tirs de la patrouille de la contre-chasse ouvre la captivité d’ARGOS, six salles, les dépôts de matériel, les captifs et la sortie.",
+      "reste": "Duel natif contre la cheffe, prise authentique, inventaire global et intérieur 3D.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L423"
       ],
       "preuvesLivraison": [
         "actions/runs/46258155754",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266163093",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/earthArgosEscape.ts"
       ]
     },
     {
@@ -4739,14 +4759,16 @@
       "id": "T-CT-20D",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "Le renégat (Patagonie)",
-      "observation": "Terrain expérimental avec approche, crevasses, défi et retour, accessible au banc /dev. Le registre de campagne attend une chasse terrestre attestée de Thar-Kesh.",
-      "reste": "Attester la chasse terrestre de Thar-Kesh et raccorder le duel de l’arête.",
+      "observation": "Terrain expérimental avec approche, crevasses, défi et retour, accessible au banc /dev. Le registre de campagne attend une chasse terrestre attestée de Thar-Kesh.\nLot XVIII · Le relevé de la veille permet la sortie des crevasses, puis le duel de l’arête donne une preuve scellée au retour.",
+      "reste": "Habillage natif du renégat et de l’arête.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/docs/campagne/TERRE_FICHES_MISSIONS_20261122.md#L441"
       ],
       "preuvesLivraison": [
         "actions/runs/46258155754",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/app/game/systems/earthFieldElder.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266141013",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/earthFieldHunts.ts"
       ]
     },
     {
@@ -4837,14 +4859,16 @@
       "id": "MONT-RAZORWING",
       "etat": "RACCORDE",
       "etatDeLivraison": "Razorwing",
-      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
-      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.\nLot XVIII · Le registre de dressage ouvre les Falaises battues. Décollage, courants, hauteur, perchoir et retour à la corniche font partie de la preuve.",
+      "reste": "Vol dans les autres biomes, attaque en plongée et îles suspendues.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
       ],
       "preuvesLivraison": [
         "actions/runs/46259358490",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266517489",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/docs/campagne/mobilite/MONTURES_TERRAINS_XVIII.md"
       ]
     },
     {
@@ -4865,14 +4889,16 @@
       "id": "MONT-BURROW-WYRM",
       "etat": "RACCORDE",
       "etatDeLivraison": "Burrow Wyrm",
-      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.",
-      "reste": "Affiner l’animation propre à l’espèce et les déplacements hors de l’aire selon la fiche de la monture.",
+      "observation": "Recrutement de terrain et contrat de confiance jouables. La preuve du recrutement ouvre le dressage, puis la chevauchée sur l’aire dédiée.\nLot XVIII · Depuis le puits fossile, le trajet traverse une cavité, révèle une sortie en argile et se termine en surface au refuge.",
+      "reste": "Raccord des tunnels aux missions et traversée des alliés.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3f2b67adf482779ef579f0ba684b36a551cddf66/app/game/systems/mobility/mountsV153.ts"
       ],
       "preuvesLivraison": [
         "actions/runs/46259358490",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e733a6484c7b50aeebe50ead7566b443ea9b944/docs/campagne/mobilite/MONTURES_EXPEDITIONS_XVII.md",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266517489",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/docs/campagne/mobilite/MONTURES_TERRAINS_XVIII.md"
       ]
     },
     {
@@ -4907,26 +4933,82 @@
       "id": "LOT_XVII_WARP_W05",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "Premier parcours jouable",
-      "observation": "À l’aérodrome de 1942, le chasseur lit la génératrice et le départ, relève trois couloirs en vol et revient à l’ancre.",
-      "reste": "Champion, trophée, combat aérien et contrats rejouables.",
+      "observation": "À l’aérodrome de 1942, le chasseur lit la génératrice et le départ, relève trois couloirs en vol et revient à l’ancre.\nLot XVIII · Retour possible dans un deuxième voyage. Le champion aérien se joue sur trois altitudes, de l’engagement à la récupération de l’insigne.",
+      "reste": "Chasse aérienne étendue à six secteurs et contrats rejouables.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/ff2d1dd7a1fa1bd6a6b351a983ce0683ac4863aa/docs/campagne/BIBLE_DE_CAMPAGNE.md"
       ],
       "preuvesLivraison": [
-        "actions/runs/46258243912/job/141331731848"
+        "actions/runs/46258243912/job/141331731848",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265725437",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/warpBranchEncounterV165.ts"
       ]
     },
     {
       "id": "LOT_XVII_WARP_GREYBACK",
       "etat": "PARTIEL_MISSION",
       "etatDeLivraison": "Premier parcours jouable",
-      "observation": "À la crique des deux feux, le joueur s’approche à couvert, suit les lanternes, ouvre une sortie à Inés et rapporte son relevé.",
-      "reste": "Chasse pirate et trophée de l’arc complet.",
+      "observation": "À la crique des deux feux, le joueur s’approche à couvert, suit les lanternes, ouvre une sortie à Inés et rapporte son relevé.\nLot XVIII · La première reconnaissance reste requise. Le deuxième voyage offre un défi et une prise indépendante des trophées du présent.",
+      "reste": "Chasse pirate complète et contrats rejouables.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/ff2d1dd7a1fa1bd6a6b351a983ce0683ac4863aa/docs/campagne/BIBLE_DE_CAMPAGNE.md"
       ],
       "preuvesLivraison": [
-        "actions/runs/46258243912/job/141331731848"
+        "actions/runs/46258243912/job/141331731848",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265725437",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/warpBranchEncounterV165.ts"
+      ]
+    },
+    {
+      "id": "LOT_XVIII_THAR_KESH",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "etat": "RACCORDE",
+      "observation": "Lot XVIII · La veille du fjord permet de distinguer les traces, de voir le Bad Blood chasser en vision Mouvement, puis de rapporter son signe. Le mandat de l’Ancien est ouvert par le débrief scellé.",
+      "reste": "Lecture en terrain tactique. La mise en scène native reste ouverte.",
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265572660",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/earthFieldTharKesh.ts"
+      ]
+    },
+    {
+      "id": "LOT_XVIII_ARGOS_EVASION",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "etat": "PARTIEL_MISSION",
+      "observation": "Lot XVIII · L’horloge de l’évasion avance par intervalles joués. Le joueur décide qui libérer, choisit sa sortie, et règle les conséquences à bord. La reprise relit les gestes.",
+      "reste": "Raccorder les autres théâtres de capture, les séquences animées et le matériel global.",
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266163093",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/earthArgosEscape.ts"
+      ]
+    },
+    {
+      "id": "LOT_XVIII_WARP_W04",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "etat": "PARTIEL_MISSION",
+      "observation": "Lot XVIII · La seconde sortie met en jeu le champion de la lisière. Le souvenir de branche attend la victoire, le prélèvement et le retour.",
+      "reste": "Chasse complète et contrats procéduraux.",
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265725437",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/warpBranchEncounterV165.ts"
+      ]
+    },
+    {
+      "id": "LOT_XVIII_QUETES_LIGNEE",
+      "preuves": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "etat": "PARTIEL_MISSION",
+      "observation": "Lot XVIII · Trois postes rejouent la trace du legs, du masque et de la légende au Mausolée. Le souvenir suit le trophée d’un prédécesseur quand il est attesté. Les anciens legs restent lisibles.",
+      "reste": "Prolonger les quêtes vers les lieux des chasses et les dialogues des descendants hors du Mausolée.",
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265698301",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/17ea0bd1777c2bb5c04d67fdcb08ab7b22437933/app/game/systems/heritageV152.ts"
       ]
     }
   ],
@@ -5166,21 +5248,34 @@
     }
   },
   "dernierLotBible": {
-    "base": "ff2d1dd7a1fa1bd6a6b351a983ce0683ac4863aa",
+    "base": "63b49bdaa840fafdef2d7b9f717f3d1170eb277b",
     "contratsTerre": {
       "total": 60,
-      "partiels": 60,
-      "sansParcours": 0,
-      "nouveaux": 56,
-      "exerciceSeul": [
-        "T-CT-20D"
-      ]
+      "premiersParcours": 60,
+      "exerciceSeul": [],
+      "nouveauxParcours": 1,
+      "suitesAffrontement": 6
     },
-    "monturesSansRecrutement": 0,
-    "nouveauxRecrutements": 10,
+    "prisesTerre": 5,
     "branchesWarp": [
+      "W-03",
+      "W-04",
       "W-05",
       "W-GB"
+    ],
+    "terrainsMontures": [
+      "Razorwing",
+      "Burrow Wyrm"
+    ],
+    "etapesLignee": 3,
+    "captivite": [
+      "T-CT-19A"
+    ],
+    "preuveRite": [
+      "R2-M017"
+    ],
+    "canopée": [
+      "Mycora-V"
     ]
   }
 }

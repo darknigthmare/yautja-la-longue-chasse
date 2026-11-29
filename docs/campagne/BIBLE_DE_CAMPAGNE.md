@@ -3487,3 +3487,14 @@ Les conditions de Patagonie lisent les décisions à Norilsk et dans le Brooks R
 **Warp.** W‑05 est un relevé de 1942 du hangar à la piste, puis des couloirs aériens à l’ancre. La crique de Greyback demande de lire les lanternes à couvert et de guider Inés jusqu’à sa sortie. Les rapports ne sont archivés qu’au retour réussi. Les champions, leurs trophées et les contrats rejouables restent ouverts.
 
 [Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XVII](../../production/YAUTJA_LOTS_P0_P3_LOT17_20261121.xlsx)
+
+## Lot XVIII · Évasions, preuves de chasse et capacités de monture
+
+- **Terre.** La veille du fjord ouvre le mandat de l’Ancien après le retour d’une observation de Thar-Kesh. Le mandat donne ensuite accès au duel de l’arête. Crinière-Noire, Sahl, Rourke, Nuit-Ronde et le Vieux du Fitzroy ont des suites avec affrontement, prélèvement, extraction et provenance au Mur des trophées. Les contrats initiaux et les suites sont disponibles au banc terrestre.
+- **ARGOS.** La patrouille de Norilsk peut mettre le joueur en captivité. Dans les six salles, les intervalles joués font avancer l’évasion. Les décisions concernant le matériel, les captifs et la sortie changent le règlement au retour. Le duel natif de la cheffe et l’intérieur 3D restent ouverts.
+- **Warp.** W‑03, W‑04, W‑05 et Greyback reçoivent un affrontement dans un second voyage. La prise est scellée au retour. Les chasses complètes en six secteurs et les contrats rejouables gardent leur suivi.
+- **Montures.** Le Razorwing vole entre la corniche et le perchoir avec des courants ascendants. Le Burrow Wyrm traverse la veine de sol meuble et la cavité avant de revenir par la surface. Le registre V156 conserve les balises et le point de reprise.
+- **Héritage et rite.** Trois postes prolongent le legs au Mausolée. Le dossier du Temple restitue les prises qualifiantes par membre de la triade et le relevé présenté au témoin, dans la continuité du rite.
+- **Canopée.** Le saut avec Haut maintenu autorise une nouvelle prise. Le parcours chargé de Mycora‑V sert d’essai pour le transfert arbre, liane et retour jusqu’au sol avec reprise.
+
+[Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XVIII](../../production/YAUTJA_LOTS_P0_P3_LOT18_20261121.xlsx)
