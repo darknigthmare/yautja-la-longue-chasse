@@ -8,7 +8,7 @@ import { MISSIONS } from "./data";
 import {
   WARP_BRANCHES_V165, WARP_COMPONENTS_V165, WARP_PROTOTYPE_ARC_V165, WARP_W02_CONTRACTS_V165, WARP_W02_STEPS_V165,
   W02_HUNT_BASE_MISSION_ID_V165, WARP_W02_BONSHO_V165, WARP_W02_TERRACE_ALERT_V165,
-  actWarpVillageV165, advanceWarpHarborW03, warpHarborAlertedW03, advanceWarpCliffW01, advanceWarpCommonRouteV165, advanceWarpFjordW01, advanceWarpFortressW01, advanceWarpSurveyR2, applyW02HuntResultV165, branchVisitV165, canLaunchW02HuntV165, canReturnFromWarpV165,
+  actWarpVillageV165, advanceWarpHarborW03, advanceWarpPlainsW04, warpHarborAlertedW03, advanceWarpCliffW01, advanceWarpCommonRouteV165, advanceWarpFjordW01, advanceWarpFortressW01, advanceWarpSurveyR2, applyW02HuntResultV165, branchVisitV165, canLaunchW02HuntV165, canReturnFromWarpV165,
   createWarpEpochsV165, departWarpV165, evaluateWarpDepartureV165, installWarpModuleV165, normalizeWarpEpochsV165,
   resolveW02StepV165, returnFromWarpV165, selectWarpBranchV165, verifyWarpComponentV165,
   warpAccessContextFromSaveV165, warpConditionsV165, warpVillageRankAllowed, warpW02HuntMissionV165,
@@ -25,6 +25,8 @@ import WarpFortressScene from "./WarpFortressScene";
 import WarpCliffScene from "./WarpCliffScene";
 import WarpHarborScene from "./WarpHarborScene";
 import { W03_HARBOR_BRANCH } from "./systems/warpHarborW03";
+import WarpPlainsScene from "./WarpPlainsScene";
+import { W04_PLAINS_BRANCH } from "./systems/warpPlainsW04";
 import { cliffView } from "./systems/warpCliffW01";
 import { W01_FJORD_BRANCH, W01_FJORD_ROUTES } from "./systems/warpFjordW01";
 import styles from "./WarpEpochsPanelV165.module.css";
@@ -114,6 +116,8 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
   const inW02 = state.activeTripBranchId === "W-02";
   const inW01 = state.activeTripBranchId === W01_FJORD_BRANCH;
   const inW03 = state.activeTripBranchId === W03_HARBOR_BRANCH;
+  const inW04 = state.activeTripBranchId === W04_PLAINS_BRANCH;
+  const { plainsW04: plains } = branchVisitV165(state, W04_PLAINS_BRANCH);
   const { harborW03: harbor } = branchVisitV165(state, W03_HARBOR_BRANCH);
   const { fjordW01: fjord, fortressW01: fortress, cliffW01: cliff } = branchVisitV165(state, W01_FJORD_BRANCH);
   const cliffArchived = cliff && cliffView(cliff).phase === "complete";
@@ -131,7 +135,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       <div><p className={styles.eyebrow}>WARP · ÉPOQUES · V165</p><h2 id="warp-v165-title">Le Warp</h2></div>
       <button type="button" onClick={onClose} disabled={!!state.activeWarpTripId} title={state.activeWarpTripId ? "Reviens d'abord par le retour réservé" : undefined}>Retour</button>
     </header>
-    <p className={styles.notice}>Chapitre facultatif : aucune mission Warp ne valide un rang (WARP-R02, WARP-R24). Expéditions ouvertes : le fjord et la forteresse en 841, le Japon féodal en 1629, le port en 1715 et Tantalus en 2204.</p>
+    <p className={styles.notice}>Chapitre facultatif : aucune mission Warp ne valide un rang (WARP-R02, WARP-R24). Expéditions ouvertes : le fjord et la forteresse en 841, le Japon féodal en 1629, le port en 1715, les Grandes Plaines en 1719 et Tantalus en 2204.</p>
     <p className={styles.message} role="status" aria-live="polite">{message}</p>
 
     <div className={styles.section}>
@@ -173,7 +177,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
     <div className={styles.section}>
       <h3>Branches (L-10)</h3>
       <div className={styles.cards}>{WARP_BRANCHES_V165.map(branch => <article key={branch.id} data-warp-branch-card={branch.id} data-status={branch.status}>
-        <span className={styles.badge}>{branch.id === W01_FJORD_BRANCH ? "Deux relevés et une contre-chasse" : branch.id === W03_HARBOR_BRANCH ? "Reconnaissance" : branch.status === "jouable" ? "jouable" : "non implémentée"}</span>
+        <span className={styles.badge}>{branch.id === W01_FJORD_BRANCH ? "Deux relevés et une contre-chasse" : (branch.id === W03_HARBOR_BRANCH || branch.id === W04_PLAINS_BRANCH) ? "Reconnaissance" : branch.status === "jouable" ? "jouable" : "non implémentée"}</span>
         <h4>{branch.id} · {branch.label}</h4>
         <p>{branch.canonFrame}</p>
         <p>Scène proposée : {branch.proposedScene}</p>
@@ -183,7 +187,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article>)}</div>
       <div className={styles.actions}>
         <button type="button" disabled={!departure.allowed} onClick={() => apply(departWarpV165(state, ctx))}>Engager le voyage</button>
-        <button type="button" disabled={!canReturnFromWarpV165(state)} onClick={() => apply(returnFromWarpV165(state))}>{inW01 && !cliffArchived ? "Repli d’urgence (retour réservé)" : "Revenir (retour réservé)"}</button>
+        <button type="button" disabled={!canReturnFromWarpV165(state)} onClick={() => apply(returnFromWarpV165(state))}>{(inW01 && !cliffArchived) || (inW04 && plains?.stage !== "returned") ? "Repli d’urgence (retour réservé)" : "Revenir (retour réservé)"}</button>
       </div>
       {!departure.allowed && !state.activeWarpTripId && <p className={styles.missing}>Départ impossible : {departure.missing.map(m => m.label).join(" · ")}</p>}
       {state.activeWarpTripId && <p>Voyage {state.activeWarpTripId} engagé vers {state.activeTripBranchId}. Le retour reste réservé même si une condition de départ se perd.</p>}
@@ -223,6 +227,15 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
         <p>{harbor.alerted ? "Relevé par le ponton bas" : "Relevé par le quai principal"} · Voyage {harbor.tripId}</p>
       </article> : <WarpHarborScene key={state.activeWarpTripId} record={harbor} alerted={warpHarborAlertedW03(state)}
         identity={save} onAction={action => apply(advanceWarpHarborW03(state, action))} />}
+    </div>}
+
+    {(inW04 || plains?.stage === "returned") && <div className={styles.section} data-warp-w04>
+      <h3>W-04 · Grandes Plaines, 1719</h3>
+      {plains?.stage === "returned" ? <article data-warp-plains-register>
+        <h4>Registre du vaisseau · La piste sous le vent</h4>
+        <p>Empreintes de la coulée et piste de la lisière · Voyage {plains.tripId}</p>
+      </article> : <WarpPlainsScene key={state.activeWarpTripId} record={plains}
+        identity={save} onAction={action => apply(advanceWarpPlainsW04(state, action))} />}
     </div>}
 
     <div className={styles.section} data-warp-w02 data-visits={w02.visits}>

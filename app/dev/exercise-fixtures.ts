@@ -81,7 +81,7 @@ function preparedWarp(save: SaveGame, id: string) {
     state = requireState(verifyWarpComponentV165(state, id, "reparer"));
   }
   state = requireState(installWarpModuleV165(state, "marge"));
-  const branch = id === "dev-warp-w03" ? "W-03" : id === "dev-warp-w02" ? "W-02" :
+  const branch = id === "dev-warp-w04" ? "W-04" : id === "dev-warp-w03" ? "W-03" : id === "dev-warp-w02" ? "W-02" :
     id === "dev-warp-tantalus" ? WARP_TANTALUS_BRANCH_ID_V165 : "W-01";
   return requireState(selectWarpBranchV165(state, branch));
 }
@@ -145,7 +145,7 @@ export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
     save.profile = { ...save.profile, rankId: "blooded", honor: RANK_THRESHOLDS.blooded, clanMarks: 500 };
     save.mobilityV1 = { ...createMobilityLedger(save.createdAt), circulationPermit: id === "dev-vehicles" };
   }
-  if (id === "dev-warp" || id === "dev-warp-w02" || id === "dev-warp-w03" || id === "dev-warp-tantalus") {
+  if (id === "dev-warp" || id === "dev-warp-w02" || id === "dev-warp-w03" || id === "dev-warp-w04" || id === "dev-warp-tantalus") {
     save.prologue = preparedChronicle(save);
     save.warpEpochsV165 = preparedWarp(save, id);
   }
