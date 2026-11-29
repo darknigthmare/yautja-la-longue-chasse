@@ -232,6 +232,10 @@ public/game/assets/v180/actors/yautja/hunter/
 
 Convention source : nom de l'œuvre, personnage, vue, pose, version, créateur/copyright/crédit, lien de référence, catégorie `source=canon|licence|original|concept`, dimensions, alpha, pivot, masque de collision, statut `planned|generated|integrated|tech-tested|art-reviewed`. **Ne jamais compter un PNG de référence ou une maquette SVG comme un sprite de production.**
 
+### Registre de production V180
+
+Le fichier [`customisation-yautja-v180-art-backlog.csv`](customisation-yautja-v180-art-backlog.csv) recense **540 unités planifiées**, avec silhouette, corpulence, vue, segment du corps, variante, état et points de contrôle. **Toutes sont marquées `planned`**, y compris les calques de dos : ce registre ne comptabilise aucune livraison de nouveau sprite. Il sert de base aux lots de génération, aux vérifications de références et aux prochaines PR.
+
 ## 10. Suivi par jalon et exigences d'acceptation
 
 | Lot | Définition de « terminé » | État initial V180 |
