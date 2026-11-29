@@ -88,7 +88,7 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
   }
   await page.locator('canvas').last().focus();
   await page.keyboard.press('KeyC');
-  await check('the loaded hunter walks to the entry tree and climbs above its original rest', async () => {
+  await check('the loaded hunter walks to the entry tree and climbs to its original rest', async () => {
     let x = initial.player.x, latestMovement = initial.elapsed, hopUntil = 0;
     await until('walk to entry tree', 28, async state => {
       const dx = center(entry) - center(state.player);
@@ -108,9 +108,18 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
     const climbed = await until('above original entry rest', 18, state =>
       state.player.climbing && state.player.climbZoneId === entry.id && feet(state.player) <= rests[0].y - 18);
     sameCargo(climbed);
-    return { support: entry.id, player: climbed.player };
+    await hold(['right'], 'release the tree to its branch');
+    await until('leave entry tree', 3, state => !state.player.climbing);
+    await hold([], 'settle on original crown rest');
+    const landed = await until('first rest contact', 4, state => standsOn(state.player, rests[0]));
+    sameCargo(landed);
+    data.checkpoints.push({ rest: rests[0].id, elapsed: landed.elapsed, x: landed.player.x, y: landed.player.y });
+    return { support: entry.id, player: landed.player };
   });
   await check('hold Up through a real Mycora tree-to-liana jump without returning to the tree', async () => {
+    await hold(['up'], 'grasp the original tree from its rest');
+    await until('back on the entry tree', 5, state => state.player.climbing &&
+      state.player.climbZoneId === entry.id && feet(state.player) <= rests[0].y - 18);
     await hold(['up', 'right', 'jump'], 'hold Up while jumping laterally off the original tree');
     const flight = await until('hold-based approach is armed in flight', 3, state =>
       !state.player.climbing && state.canopyTransfer?.departedSupportId === entry.id &&
@@ -152,10 +161,11 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
   });
   await check('directed release reaches the rest and the loaded branches lead to the terminal tree', async () => {
     await hold(['up'], 'shorten the held liana before dismounting');
-    await until('release near the liana anchor', 5, state =>
-      state.player.canopySwing?.supportId === vine.id && state.player.canopySwing.length <= 85 &&
-      Math.abs(state.player.canopySwing.angle) < 0.45 && Math.abs(state.player.canopySwing.angularVelocity) < 1);
-    await hold(['jump'], 'dismount the liana with a shallow tangent');
+    await until('release over the original liana rest', 5, state =>
+      state.player.canopySwing?.supportId === vine.id && state.player.canopySwing.length <= 77 &&
+      Math.abs(center(state.player) - center(rests[1])) <= 77 &&
+      Math.abs(state.player.velocityX) <= 55 && feet(state.player) < rests[1].y - 16);
+    await hold(['jump'], 'dismount near a quiet turn over the liana rest');
     await until('release liana', 3, state => !state.player.climbing);
     await hold([], 'land on the original liana rest');
     const landed = await until('loaded liana rest', 5, state => standsOn(state.player, rests[1]));
