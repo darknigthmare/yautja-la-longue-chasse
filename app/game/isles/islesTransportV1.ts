@@ -385,6 +385,19 @@ export function islesVehicleDelaysStepV1(delays: Record<string, IslesVehicleDela
   return out;
 }
 
+/** Bounds of the path of each line (metres), kept per path: a line whose bounds stay further than the radius asked for
+ * cannot have a vehicle near, and is skipped without placing its vehicles. */
+const pathBounds = new WeakMap<IslesPathPointV1[], {minX: number; minZ: number; maxX: number; maxZ: number}>();
+function boundsOf(path: IslesPathPointV1[]): {minX: number; minZ: number; maxX: number; maxZ: number} {
+  let found = pathBounds.get(path);
+  if (!found) {
+    found = {minX: Infinity, minZ: Infinity, maxX: -Infinity, maxZ: -Infinity};
+    for (const p of path) { found.minX = Math.min(found.minX, p.x); found.minZ = Math.min(found.minZ, p.z); found.maxX = Math.max(found.maxX, p.x); found.maxZ = Math.max(found.maxZ, p.z); }
+    pathBounds.set(path, found);
+  }
+  return found;
+}
+
 /** Every vehicle in service at a game time (seconds), or only those whose centre is within `around.radius` metres.
  * `options.stopped(kind)` holds a transport type because of the weather: its vehicles stay at the last stop they
  * reached, without vanishing, and start again from the timetable when it clears. `options.delays` shifts a vehicle
@@ -393,6 +406,10 @@ export function islesVehiclesAtV1(network: IslesTransportNetworkV1, timeSeconds:
   options?: {stopped?: (kind: string) => boolean; delays?: Record<string, IslesVehicleDelayV1>}): IslesVehicleV1[] {
   const found: IslesVehicleV1[] = [];
   for (const line of network.lines) {
+    if (around) {
+      const b = boundsOf(line.path);
+      if (around.x < b.minX - around.radius || around.x > b.maxX + around.radius || around.z < b.minZ - around.radius || around.z > b.maxZ + around.radius) continue;
+    }
     const halted = options?.stopped?.(line.kind) ?? false;
     for (let number = 0; number < line.vehicles; number++) {
       const delay = halted ? undefined : options?.delays?.[line.id + "#" + (number + 1)];

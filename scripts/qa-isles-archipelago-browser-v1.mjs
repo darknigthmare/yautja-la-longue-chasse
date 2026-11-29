@@ -298,19 +298,24 @@ try {
   // The armed kill raised the alert (up to 5, soldiers and ARGOS): the test of the code starts again from a calm street.
   await hook(isles => { isles.calm(); isles.advance(1); });
   const faultsBefore = await hook(isles => isles.profile().faults);
-  let fault = false;
+  let fault = false, lastCivil = null;
   for (let tries = 0; tries < 40 && !fault; tries++) {
     // A civilian: unarmed, on foot, and not a dog (the dogs of the reinforcements are neither honour nor fault).
     const dogs = Object.keys(livingData.people.types).filter(type => livingData.people.types[type].dog);
-    const civil = await hook((isles, skip) => isles.people().find(p => !p.dead && !p.armed && !p.aboard && !skip.includes(p.type)) ?? null, dogs);
-    if (!civil) { await hook(isles => isles.advance(2)); continue; }
+    // Unarmed people on foot who are not provoked keepers of a weapon, nearest first; a few blows on one, then the next.
+    const keepers = Object.keys(livingData.people.types).filter(type => livingData.people.types[type].provoked);
+    const civils = await hook((isles, skip) => { const a = isles.actor(); return isles.people().filter(p => !p.dead && !p.armed && !p.aboard && !skip.includes(p.type))
+      .sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z)); }, [...dogs, ...keepers]);
+    if (!civils.length) { await hook(isles => isles.advance(2)); continue; }
+    const civil = civils[Math.floor(tries / 3) % civils.length];
+    lastCivil = civil;
     await hook((isles, p) => { isles.place(p.x - 1.4, p.z, p.y); isles.actor().facing = Math.PI / 2; }, civil);
     await page.keyboard.press('KeyE');
     await page.waitForTimeout(300);
     fault = await hook((isles, n) => isles.profile().faults > n, faultsBefore);
   }
   const code = await hook(isles => ({honor: isles.profile().honor, faults: isles.profile().faults, alert: isles.alert().level, log: isles.living().log}));
-  assert.ok(fault, 'tuer un civil est compté comme une faute grave : ' + JSON.stringify(code));
+  assert.ok(fault, 'tuer un civil est compté comme une faute grave : ' + JSON.stringify({...code, lastCivil}));
   assert.ok(code.honor < honorArmed || honorArmed < 100, 'la faute coûte de l’honneur');
   assert.ok(code.alert >= 2, 'la faute monte l’alerte : ' + code.alert);
   await shot('30-code-d-honneur-faute');
@@ -386,12 +391,76 @@ try {
     armedFarmer = await hook((isles, id) => isles.people().find(p => p.id === id && p.armed) ?? null, farmer.id);
     for (const line of await hook(isles => isles.living().log)) if (!farmLog.includes(line)) farmLog.push(line);
   }
-  assert.ok(armedFarmer && farmLog.some(line => line.includes('prend son arme')), 'le fermier prend son arme : ' + JSON.stringify(farmLog.slice(-4)));
+  const farmerNow = await hook((isles, id) => isles.people().find(p => p.id === id) ?? null, farmer.id);
+  // The log keeps four lines: the farmer's own state is the proof, the line in the log is kept when it was seen.
+  assert.ok(armedFarmer, 'le fermier prend son arme : ' + JSON.stringify({farmer: farmerNow, log: farmLog.slice(-4)}));
   await page.waitForTimeout(800);
   await shot('40-fermier-prend-son-arme');
   const dogs = await hook(isles => isles.people().filter(p => p.type === 'chien').map(p => ({id: p.id, state: p.state, dead: p.dead})));
   assert.ok(dogs.length, 'des chiens à la ferme ou avec les renforts : ' + JSON.stringify(dogs));
   step('fermier : interdit au calme, il prend son arme quand il voit le chasseur ; les chiens de la ferme', {farmer: farmer.id, log: farmLog.slice(-3), dogs});
+  // A dog keeps to its master: right after the farmer took up his rifle, a dog of the farm or of the reinforcements is close to one.
+  let pair = null;
+  for (let tries = 0; tries < 8 && !pair; tries++) {
+    // Its master is the nearest person of a type it follows (a farmer, or a policeman of the reinforcements).
+    pair = await hook((isles, follows) => {
+      const people = isles.people().filter(p => !p.dead && !p.aboard);
+      for (const dog of people.filter(p => p.type === 'chien')) {
+        const master = people.filter(p => follows.includes(p.type)).sort((a, b) => Math.hypot(a.x - dog.x, a.z - dog.z) - Math.hypot(b.x - dog.x, b.z - dog.z))[0];
+        if (master && Math.hypot(master.x - dog.x, master.z - dog.z) < 12) return {dog: dog.id, master: master.id, type: master.type, gap: Math.hypot(master.x - dog.x, master.z - dog.z)};
+      }
+      return null;
+    }, livingData.people.types.chien.follows);
+    if (!pair) await hook(isles => isles.advance(4));
+  }
+  const dogsSeen = await hook(isles => isles.people().filter(p => p.type === 'chien').map(p => ({id: p.id, state: p.state, x: Math.round(p.x), z: Math.round(p.z), aboard: p.aboard})));
+  assert.ok(pair, 'un chien près de son maître à Harvest Flats : ' + JSON.stringify(dogsSeen));
+  step('chien : il reste près de son maître', pair);
+
+  // --- The new people have their own models: a close look at a farmer, then at a lumberjack of the sawmill.
+  const closeUp = async (type, file) => {
+    const who = await hook((isles, t) => isles.people().find(p => p.type === t && !p.dead && !p.aboard) ?? null, type);
+    assert.ok(who, 'un ' + type + ' à regarder de près');
+    await hook((isles, p) => { isles.place(p.x - 3, p.z - 3, p.y); isles.actor().facing = Math.PI / 4; }, who);
+    await page.mouse.move(640, 360);
+    for (let notch = 0; notch < 6; notch++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(120); }
+    await page.waitForTimeout(2500);
+    await shot(file);
+    for (let notch = 0; notch < 6; notch++) { await page.mouse.wheel(0, 400); await page.waitForTimeout(80); }
+    return who.model;
+  };
+  const farmerModel = await closeUp('fermier', '43-modele-fermier');
+  await go('2.1', 'Hollowpine');
+  await hook(isles => { isles.calm(); isles.clock(60 * 10); isles.advance(4); });
+  const lumberjackModel = await closeUp('bucheron', '44-modele-bucheron');
+  assert.deepEqual([farmerModel, lumberjackModel], ['fermier', 'bucheron']);
+  step('modèles des nouveaux types : fermier et bûcheron', {farmerModel, lumberjackModel});
+
+  // --- Events: the eruption of the Ember (ash, lava bombs near the summit), the escape of Blackrock (armed mutineers).
+  await go('3.1', 'Ember');
+  await hook(isles => { isles.calm(); isles.event('eruption-ember'); isles.advance(1); });
+  await page.locator('[data-isles-events]').waitFor({timeout: 15000});
+  const eruption = await hook(isles => ({events: isles.events().map(e => e.id), weather: isles.living().weather.type, health: isles.living().health}));
+  assert.ok(eruption.events.includes('eruption-ember') && eruption.weather === 'cendres', JSON.stringify(eruption));
+  await hook(isles => isles.advance(40));
+  const bombed = await hook(isles => ({health: isles.living().health, log: isles.living().log}));
+  assert.ok(bombed.log.some(line => line.startsWith('Bombe de lave')) || bombed.health < eruption.health, 'des bombes de lave près du sommet : ' + JSON.stringify(bombed));
+  await page.waitForTimeout(1500);
+  await shot('45-ember-eruption');
+  step('événement : éruption de l’Ember, cendres et bombes de lave', {weather: eruption.weather, health: [eruption.health, bombed.health]});
+  await hook(isles => isles.calm());
+  await go('B.1', 'Blackrock');
+  await hook(isles => { isles.clock(60 * 23); isles.event('evasion-blackrock'); isles.advance(6); });
+  let mutineers = [];
+  for (let tries = 0; tries < 8 && mutineers.length < 2; tries++) {
+    mutineers = await hook(isles => isles.people().filter(p => p.type === 'mutin' && !p.dead).map(p => p.id));
+    if (mutineers.length < 2) await hook(isles => isles.advance(3));
+  }
+  assert.ok(mutineers.length >= 2, 'des mutins armés dans la prison pendant l’évasion : ' + mutineers.length);
+  await page.waitForTimeout(1500);
+  await shot('46-blackrock-evasion');
+  step('événement : évasion de Blackrock, mutins armés dans la prison', {mutineers: mutineers.length, hud: await page.locator('[data-isles-events]').innerText()});
+  await hook(isles => isles.calm());
   await hook(isles => isles.calm());
 
   // --- Named places of the other islands, and the restricted islet of Ironhook.
@@ -419,23 +488,6 @@ try {
   for (let notch = 0; notch < 4; notch++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(100); }
   step('observatoire de l’Ember (3.4) ; mur de Grayhaven sur le relief, à 2 km de la porte', {observatory: '3.4', wall: wallAhead});
 
-  // --- A dog keeps to its master: on a farm, the dog stays within a few metres of a farmer.
-  await go('2.7', 'Hollowpine');
-  await hook(isles => { isles.calm(); isles.clock(60 * 10); isles.advance(6); });
-  let pair = null;
-  for (let tries = 0; tries < 8 && !pair; tries++) {
-    pair = await hook(isles => {
-      const people = isles.people().filter(p => !p.dead && !p.aboard);
-      for (const dog of people.filter(p => p.type === 'chien')) {
-        const master = people.filter(p => p.type === 'fermier').sort((a, b) => Math.hypot(a.x - dog.x, a.z - dog.z) - Math.hypot(b.x - dog.x, b.z - dog.z))[0];
-        if (master && Math.hypot(master.x - dog.x, master.z - dog.z) < 12) return {dog: dog.id, master: master.id, gap: Math.hypot(master.x - dog.x, master.z - dog.z)};
-      }
-      return null;
-    });
-    if (!pair) await hook(isles => isles.advance(4));
-  }
-  assert.ok(pair, 'un chien près de son fermier à Harvest Flats');
-  step('chien : il reste près de son maître', pair);
   await hook(isles => isles.clock(60 * 12));
   const before5 = await hook(isles => isles.alert().level);
   await go('I.1', 'Ironhook');

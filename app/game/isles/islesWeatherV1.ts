@@ -28,7 +28,9 @@ export interface IslesWeatherRulesV1 {
 
 /** Where the weather is asked for. `snowLine` omitted: the general `altitude.coldAbove` applies;
  * `null`: the island has no snow at all; a number: rain turns to snow above it. */
-export interface IslesWeatherOptionsV1 { altitude?: number; snowLine?: number | null }
+export interface IslesWeatherOptionsV1 { altitude?: number; snowLine?: number | null;
+  /** Weather type an event forces (the ash of an eruption): it applies at once, without the blend of a block change. */
+  forceType?: string | null }
 
 /** The numeric effects, interpolated during a transition. */
 export const ISLES_WEATHER_EFFECTS_V1 = ["cloakDrain", "humanSight", "thermalContrast", "noiseCover", "moveFactor", "fog"] as const;
@@ -139,9 +141,10 @@ export function islesWeatherAtV1(rules: IslesWeatherRulesV1, climate: string, ho
   const block = Math.floor(hours / blockHours);
   const transitionHours = Math.min(blockHours, (rules.weatherRules.transitionMinutes ?? DEFAULT_TRANSITION_MINUTES) / 60);
   const blend = transitionHours > 0 ? Math.max(0, Math.min(1, (hours - block * blockHours) / transitionHours)) : 1;
-  const type = atAltitude(rules, blockType(rules, climate, block, seed), options);
+  const forced = options?.forceType && rules.weatherTypes[options.forceType] ? options.forceType : null;
+  const type = forced ?? atAltitude(rules, blockType(rules, climate, block, seed), options);
   const now = rules.weatherTypes[type];
-  const from = blend < 1 ? rules.weatherTypes[atAltitude(rules, blockType(rules, climate, block - 1, seed), options)] ?? now : now;
+  const from = !forced && blend < 1 ? rules.weatherTypes[atAltitude(rules, blockType(rules, climate, block - 1, seed), options)] ?? now : now;
   const effect = (name: IslesWeatherEffectV1) => from[name] + (now[name] - from[name]) * blend;
   return {
     type, label: now.label,

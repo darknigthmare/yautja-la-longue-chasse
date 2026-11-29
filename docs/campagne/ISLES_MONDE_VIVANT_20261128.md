@@ -741,13 +741,45 @@ Le mur de Grayhaven coupe l'île d'une côte à l'autre (environ 8 km), du nord 
 
 **Couloirs aériens.** Les avions et les hélicoptères ne volent plus en ligne droite : chaque ligne suit un couloir qui garde 150 m de sol sous son altitude de croisière, bâtiments compris, sauf à moins de 2,5 km d'un arrêt, où l'appareil monte ou descend. Le script `scripts/build-isles-air-routes-v1.mjs` calcule ces couloirs (clé `airRoutes`, règles `airCorridors`). L'hélicoptère d'ARGOS (H2), qui vole à 400 m, contourne ainsi deux crêtes entre Ironhook, Calder et Grayhaven.
 
+**Performances mesurées (28 novembre).** Le script `scripts/perf-isles-archipelago-v1.mjs` relève, dans six lieux, les images par seconde, le temps de chaque partie de l'image et le coût d'une minute simulée sans rendu (`production/qa/evidence/isles-performance-v1-20261128/`). Le navigateur du conteneur dessine en logiciel (SwiftShader) : ses images par seconde ne sont pas celles d'un joueur, mais les coûts du code du jeu sont réels.
+
+| Lieu | Images/s (logiciel) | Rendu, côté processeur (ms/image) | Simulation (ms/image) | Pas simulé (ms) | Triangles | Appels de dessin |
+| --- | --- | --- | --- | --- | --- | --- |
+| Verdant | 4,6 | 1,8 | 0,5 | 0,024 | 208 158 | 63 |
+| Calder Midtown | 4,1 | 2,5 | 1,2 | 0,032 | 178 134 | 119 |
+| Calder Downtown | 3,3 | 2,4 | 2,1 | 0,087 | 174 608 | 195 |
+| Hollowpine, forêt | 6,1 | 2,6 | 0,4 | 0,023 | 204 964 | 155 |
+| Tallgrass, savane | 5,3 | 1,6 | 0,3 | 0,013 | 172 034 | 98 |
+| The Shallows, en mer | 7,7 | 0,8 | 0,8 | 0,021 | 101 814 | 42 |
+
+- **Ce que la mesure a corrigé.** Les véhicules prenaient jusqu'aux deux tiers du pas simulé, même en pleine mer : chaque pas plaçait tous les véhicules de l'archipel avant de garder les proches. Une ligne dont le tracé reste loin du chasseur est maintenant sautée ; le coût des véhicules a été divisé par 4 à 25 selon le lieu, et le résultat est identique (test `tests/isles-crews-v1.test.mjs`).
+- **Ce qui reste.** Presque tout le temps d'une image (130 à 300 ms ici) est le tracé des triangles par le processeur ; le code du jeu en prend moins de 5 ms. Sur une vraie carte graphique, 100 000 à 210 000 triangles et moins de 200 appels de dessin sont un budget modeste, mais il faut une mesure sur un vrai poste pour le confirmer.
+
 **Humains.** Civils, factions armées, police, alerte et code d'honneur sont dans l'archipel entier depuis la fiche [des humains](ISLES_HUMAINS_20261128.md), qui en donne le bilan.
 
 **Preuves.** Recette navigateur `scripts/qa-isles-archipelago-browser-v1.mjs` (sommet de l'Ember, horloge et météo, voyage sur le toit d'un métro, proie abattue à Tallgrass), captures 21 à 27 dans `production/qa/evidence/isles-archipel-v1-20261128/`. Les performances n'ont pas été mesurées sur une vraie carte graphique.
 
 ---
 
-## 11. Points à valider par le propriétaire
+## 11. Événements
+
+**Décision du 28 novembre.** Trois sortes d'événements changent une île pendant quelques heures de jeu : l'évasion de Blackrock, l'éruption de l'Ember et les battues de chasseurs. Ils sont tirés jour après jour, de façon déterministe à partir de la graine du monde : la même partie les voit aux mêmes heures. La clé `events` du fichier de données les décrit ; le module `app/game/isles/islesEventsV1.ts` les calcule.
+
+| Événement | Clé | Où | Quand | Ce qui change | Fin |
+| --- | --- | --- | --- | --- | --- |
+| Évasion de Blackrock | `evasion-blackrock` | B.1 Prison fédérale de Blackrock | un jour sur quatre, de 22 h à 4 h | la prison se remplit de détenus mutins armés (proies dignes), de détenus et de gardiens ; l'armée répond à l'alerte | à 4 h, les gardiens ont repris la prison |
+| Éruption de l'Ember | `eruption-ember` | toute l'île d'Ember ; bombes de lave autour du sommet (3.1) | un jour sur cinq, de 14 h à 20 h | pluie de cendres forcée sur l'île (camouflage qui s'use et scintille, vue réduite, ferry et hélicoptère arrêtés) ; à moins de 900 m du sommet, une bombe de lave tombe toutes les 6 s et touche le chasseur une fois sur trois (20 points) ; plus personne au sommet ; à l'observatoire (3.4), deux chercheurs et un pilote attendent l'évacuation | à 20 h, les cendres retombent |
+| Battue de Hollowpine | `battue-hollowpine` | 2.2 Montagne et lac, 2.6 Parc de Maple Hollow | un jour sur trois, de 7 h à 12 h | des chasseurs de gros gibier armés et leurs chiens peuplent les deux zones | à midi |
+| Battue de la garrigue | `battue-garrigue` | 11.3 La garrigue | un jour sur trois, de 7 h à 12 h | chasseurs et chiens | à midi |
+| Battue du ranch | `battue-tallgrass` | 14.1 La savane, 14.4 Le point d'eau | un jour sur trois, de 6 h à 11 h | éleveurs du ranch armés, chasseurs et chiens contre les lions | à 11 h |
+
+- **Annonce.** Au début et à la fin, le journal du chasseur l'annonce (« Évasion à Blackrock : des détenus armés tiennent la prison », « L'Ember entre en éruption »…). Le HUD rappelle les événements en cours sur l'île du chasseur.
+- **Population.** Pendant l'événement, la table de population des zones touchées remplace (`replace`) ou complète celle de leur gabarit, avec une densité propre (`perCell`). Les cellules de population sont recalculées au début et à la fin ; les personnes déjà présentes restent jusqu'à ce qu'elles sortent de portée.
+- **Code d'honneur.** Inchangé : un mutin armé, un chasseur ou un éleveur armé est une proie digne ; un détenu sans arme, un volcanologue ou un chien ne l'est pas.
+- **Tests et réglages.** Un crochet de recette (`event(id)`) force un événement ; `events.forceable` liste ceux qui peuvent l'être.
+- **Preuves.** `tests/isles-events-v1.test.mjs` (données, calendrier déterministe et fréquences, événement forcé, tables de population, prison peuplée de mutins et sommet vidé, cendres et bombes de lave) ; recette navigateur, captures 45 (éruption : cendres, bombe de lave − 20) et 46 (évasion : 14 mutins dans la prison).
+
+## 12. Points à valider par le propriétaire
 
 ### 11.1 Ce qui est proposé et ne vient pas des notes
 

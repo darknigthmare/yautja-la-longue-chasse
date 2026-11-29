@@ -375,11 +375,12 @@ export function islesPeopleCellV1(rules: IslesPeopleRulesV1, world: IslesPeopleW
   if (site && Math.hypot(site.x - centerX, site.z - centerZ) <= (t.smallStamps.includes(site.stamp) ? t.smallZoneMeters : t.zoneMeters)) {
     const base = rules.stamps[site.stamp];
     // A zone marked `replace` ignores the table of its stamp: an evacuated town has no townspeople.
-    const own = island.zones[site.id] as (typeof island.zones)[string] & {replace?: boolean} | undefined;
+    const own = island.zones[site.id] as (typeof island.zones)[string] & {replace?: boolean; perCell?: number} | undefined;
     for (const counts of [own?.replace ? undefined : base?.[period], own?.[period]]) for (const [type, n] of Object.entries(counts ?? {})) {
       if (rules.types[type] && n > 0) table[type] = (table[type] ?? 0) + n;
     }
-    chance = base?.perCell ?? t.defaultPerCell; zone = site.id; stamp = site.stamp;
+    // A zone may set its own density (an event fills a prison, empties the summit of a volcano).
+    chance = own?.perCell ?? base?.perCell ?? t.defaultPerCell; zone = site.id; stamp = site.stamp;
   } else if (day && rules.types[t.wildType]) {
     const landName = place.island;
     const listed = (counts?: IslesPeopleCountsV1) => (counts?.[t.wildType] ?? 0) > 0;
@@ -932,6 +933,17 @@ export function islesDriverReactionsV1(state: IslesPeopleStateV1): Record<string
     else if (p.state === "combat" || p.state === "search" || p.state === "alert") out[p.aboard] = "stop";
   }
   return out;
+}
+
+/** The population of some zones changed (an event starts or ends): their calm people leave and the cells are peopled again
+ * at the next scan with the new tables. People who fight, search, flee or watch the hunter stay until they calm down; the
+ * dead, the reinforcements and the crews of vehicles stay; the record of the killed is kept. Pure. */
+export function islesPeopleRepopulateZonesV1(state: IslesPeopleStateV1, zones: Iterable<string>): IslesPeopleStateV1 {
+  const touched = new Set(zones), groups = new Set<string>();
+  for (const list of Object.values(state.cells)) for (const group of list) if (group.zone !== null && touched.has(group.zone)) groups.add(group.key);
+  const calm = (p: IslesPersonV1) => p.state === "idle" || p.state === "walk";
+  return {...state, cells: {}, scanTimer: 0,
+    people: state.people.filter(p => p.dead || p.responder || p.aboard || !groups.has(p.group) || !calm(p))};
 }
 
 /** People for the renderer, the map and the thermal view. */
