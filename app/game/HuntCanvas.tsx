@@ -216,6 +216,8 @@ import {
 } from "./systems/trophyRitual";
 import { drawMudFootstep, drawWorldHazard } from "./worldHazardRendering";
 import { drawAcheronRefraction } from "./acheronRefraction";
+import { canReadHeritageFieldMarkerV152, heritageFieldMarkerV152, type HeritageFieldMarkerV152 } from "./systems/heritageFieldV152";
+import type { HeritageFieldReadingV152, HeritageFieldRouteV152 } from "./systems/heritageV152";
 import {
   hazardPhaseAt,
   isHazardActive,
@@ -384,6 +386,8 @@ interface HuntCanvasProps {
   onMusicContext?(context: GameMusicContext | null): void;
   explorationProgress?: ExplorationProgress;
   onExplorationProgress?(progress: ExplorationProgress): void;
+  heritageFieldRoute?: HeritageFieldRouteV152 | null;
+  onHeritageFieldReading?(reading: HeritageFieldReadingV152): { ok: boolean; message: string };
   onFinish(result: MissionResult): void;
   onAbort(result: MissionResult): void;
   resumeSnapshot?: JsonObject | null;
@@ -955,7 +959,22 @@ interface GameState {
   screenShakeEnabled: boolean;
 }
 
+interface HeritageFieldRuntimeV152 {
+  marker: HeritageFieldMarkerV152;
+  active(): boolean;
+  read(): { ok: boolean; message: string };
+}
+
+const heritageFieldHuntsV152 = new WeakMap<GameState, HeritageFieldRuntimeV152>();
+
+function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMarkerV152) {
+  return (state.phase === "tracking" || state.phase === "target") && !state.paused &&
+    !state.trophyExtracting && !state.riteMenuCorpseId && !state.huntRites.operation &&
+    canReadHeritageFieldMarkerV152(marker, state.player);
+}
+
 interface UiSnapshot {
+  heritageField: { x: number; readable: boolean } | null;
   wristcomp: WristcompState;
   wristcompTrackUnavailable?: string;
   acheronSignal: AcheronSignalKind | null;
@@ -1079,6 +1098,7 @@ function isHeldKeyboardAction(action: Action): boolean {
 const DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112 = normalizeHuntAccessibilityV112(undefined);
 
 const EMPTY_UI: UiSnapshot = {
+  heritageField: null,
   smartDiscFlight: null,
   wristcomp: EMPTY_WRISTCOMP,
   acheronSignal: null,
@@ -3330,7 +3350,11 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     !projectile.hostile && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
     projectile.recovery === "return" && projectile.weaponSlotIndex === state.player.activeWeaponSlot,
   );
+  const heritageField = heritageFieldHuntsV152.get(state);
   return {
+    heritageField: heritageField?.active() ? {
+      x: heritageField.marker.x, readable: canReadHuntHeritageFieldV152(state, heritageField.marker),
+    } : null,
     smartDiscFlight: disc ? (disc.returning ? "returning" : "outbound") : null,
     wristcomp: state.wristcomp ?? EMPTY_WRISTCOMP,
     wristcompTrackUnavailable: state.trophyExtracting || (state.trophyVictory && !state.trophyVictory.complete) ||
@@ -5894,6 +5918,20 @@ function renderGame(
   if (mission.id === "volcano-bad-blood" && CINDER_FALLEN_HUNTER_MARKER_V19) {
     const memorial = environmentPropImage(assets, CINDER_FALLEN_HUNTER_MARKER_V19);
     if (memorial) drawCinderFallenMarks(context, state, memorial, cameraX);
+  }
+  const heritageField = heritageFieldHuntsV152.get(state);
+  if (heritageField?.active()) {
+    const { x, y } = heritageField.marker;
+    context.save();
+    context.translate(x, y);
+    roundedPanel(context, -22, -92, 44, 90, 6, "#151e26", "#ffd68b");
+    context.fillStyle = "#ffd68b";
+    context.fillRect(-2, -67, 4, 37);
+    context.fillRect(-12, -55, 24, 4);
+    context.font = "bold 13px sans-serif";
+    context.textAlign = "center";
+    context.fillText("LIGNÉE", 0, -101);
+    context.restore();
   }
   if (state.phase === "tracking" || state.phase === "target") {
     for (const node of state.scanNodes) {
@@ -8748,6 +8786,13 @@ function interact(
     } else if (state.dropShip.phase === "approach") {
       announce(state, "Vaisseau en approche : maintiens la zone sûre.", 1.8);
     }
+    return;
+  }
+  const heritageField = heritageFieldHuntsV152.get(state);
+  if (heritageField?.active() && canReadHuntHeritageFieldV152(state, heritageField.marker)) {
+    const result = heritageField.read();
+    if (result.ok) queueSound(state, "objective");
+    announce(state, result.message, 5, result.ok ? "narrative" : "routine");
     return;
   }
   announce(state, "Rien à activer à portée.", 1.4, "routine");
@@ -11790,6 +11835,8 @@ export default function HuntCanvas({
   onMusicContext,
   explorationProgress,
   onExplorationProgress,
+  heritageFieldRoute,
+  onHeritageFieldReading,
   onFinish,
   onAbort,
   resumeSnapshot,
@@ -11821,6 +11868,7 @@ export default function HuntCanvas({
   const finishRef = useRef(onFinish);
   const abortRef = useRef(onAbort);
   const explorationProgressRef = useRef(onExplorationProgress);
+  const heritageFieldRef = useRef({ route: heritageFieldRoute, read: onHeritageFieldReading });
   const persistHuntRef = useRef(onPersistHunt);
   const suspendHuntRef = useRef(onSuspendHunt);
   const invalidateHuntRef = useRef(onInvalidateHunt);
@@ -11878,6 +11926,10 @@ export default function HuntCanvas({
   useEffect(() => {
     explorationProgressRef.current = onExplorationProgress;
   }, [onExplorationProgress]);
+
+  useEffect(() => {
+    heritageFieldRef.current = { route: heritageFieldRoute, read: onHeritageFieldReading };
+  }, [heritageFieldRoute, onHeritageFieldReading]);
 
   useEffect(() => {
     persistHuntRef.current = onPersistHunt;
@@ -12062,6 +12114,22 @@ export default function HuntCanvas({
       setUi(snapshot(game, mission));
       setMissionOpeningOpen(false);
     };
+    const initialRoute = heritageFieldRef.current.route;
+    if (initialRoute?.missionId === mission.id && initialRoute.stage === "travel") {
+      const marker = heritageFieldMarkerV152(game.world);
+      if (marker) {
+        let recorded = false;
+        const active = () => !recorded && heritageFieldRef.current.route?.missionId === mission.id &&
+          heritageFieldRef.current.route?.stage === "travel";
+        heritageFieldHuntsV152.set(game, { marker, active, read: () => {
+          const { route, read } = heritageFieldRef.current;
+          if (!route || !read || !active()) return { ok: false, message: "Relevé de lignée indisponible." };
+          const result = read({ missionId: route.missionId, definitionId: route.definitionId });
+          recorded = result.ok;
+          return result;
+        } });
+      }
+    }
     const guideEnabled = firstHuntGuideEnabled && mission.id === "jungle-vey";
     let guideLearning = createFirstHuntLearning(firstHuntObservation(game), Boolean(restoredHunt));
     setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
@@ -13340,6 +13408,13 @@ export default function HuntCanvas({
             <span style={styles.objectiveDetail} data-acheron-erased={ui.guardianArena.removed}>
               {ui.guardianArena.warning ? ui.guardianArena.warning + " instable · regagne un appui bas."
                 : "Effacement · " + ui.guardianArena.removed + "/2 appuis perdus. Le sol mène toujours à l’extraction."}
+            </span>
+          )}
+          {ui.heritageField && heritageFieldRoute?.stage === "travel" && assetsReady && !huntDialogOpen && (
+            <span style={{ ...styles.objectiveDetail, color: "#ffd68b" }} data-heritage-field-marker={ui.heritageField.readable ? "near" : "away"}>
+              {ui.heritageField.readable
+                ? `Balise de lignée à portée · ${controlActionShortcut("hunt.interact", activeBindings)} / B`
+                : `Balise de lignée · avance ${ui.heritageField.x > ui.playerX ? "vers la droite" : "vers la gauche"} jusqu’au repère au sol.`}
             </span>
           )}
           {ui.pilotHint && <span style={{ ...styles.objectiveDetail, color: "#d9f1ad" }}>

@@ -181,13 +181,14 @@ export function readWarpContractBook(value: unknown, facts: LedgerFacts): WarpCo
   if (!shape(value) || Object.keys(value).length !== 2 || !Array.isArray(value.reports) ||
       value.reports.length > events.length) return null;
   const active = value.active === null ? null : readRun(value.active);
-  if ((value.active !== null && !active) || (active && (active.tripId !== facts.activeTripId ||
-      active.branch !== facts.activeBranch || !warpContractView(active) || warpContractView(active)?.phase === "complete"))) return null;
+  const view = active && warpContractView(active);
+  if (value.active !== null && (!active || !view || view.phase === "complete" ||
+      active.tripId !== facts.activeTripId || active.branch !== facts.activeBranch)) return null;
 
   const reports: WarpContractRun[] = [];
   const known = new Map<string, WarpContractRun>(active ? [[active.tripId, active]] : []);
-  for (const value of value.reports as unknown[]) {
-    const report = readRun(value);
+  for (const raw of value.reports) {
+    const report = readRun(raw);
     if (!report || known.has(report.tripId) || warpContractView(report)?.phase !== "complete") return null;
     known.set(report.tripId, report);
     reports.push(report);

@@ -10,7 +10,7 @@ import MausoleumCinemaM058 from "./MausoleumCinemaM058";
 import { PRESERVED_FERAL_GALLERY_V62 } from "./biomaskCatalogueV62";
 import { trophyWallVisualForDefinitionId } from "./trophyVisualRegistry";
 import {
-  HERITAGE_LINEAGE_POSTS_V152, heritageLineageInquiryV152, heritageLineageNearV152,
+  HERITAGE_LINEAGE_POSTS_V152, heritageFieldRouteV152, heritageLineageInquiryV152, heritageLineageNearV152,
   heritageMaskSrcV152, normalizeHeritageV152, type HeritageLineageAttemptV152,
 } from "./systems/heritageV152";
 import {
@@ -113,6 +113,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
   const inheritance = useMemo(() => owner ? normalizeHeritageV152(heritageRecord, owner)?.inheritance : null, [heritageRecord, owner]);
   const lineageGallery = gallery === "lineage";
   const inquiry = useMemo(() => inheritance ? heritageLineageInquiryV152(inheritance) : null, [inheritance]);
+  const field = useMemo(() => heritageFieldRouteV152(inheritance), [inheritance]);
   const nearLineage = lineageGallery && !!inquiry && heritageLineageNearV152(inquiry.id, x);
   const lineageMask = heritageMaskSrcV152(inheritance?.testament.maskId ?? null);
   const lineageTrophy = trophyWallVisualForDefinitionId(inheritance?.testament.provenance?.definitionId);
@@ -315,13 +316,14 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
         : cinemaGallery ? "L’éclaireur de Korthas" : entries.map(entry => entry.title).join(" · ") || "Archives temporelles · contenu à produire"}</p></div>
       {lineageGallery && HERITAGE_LINEAGE_POSTS_V152.map(post => {
         const completed = post.chapter <= (inheritance?.lineageCompleted ?? 0);
+        const fieldReview = field?.stage === "observed" && post.id === inquiry?.id;
         const image = post.id === "niche" ? lineageMask : post.id === "catalogue" ? lineageTrophy?.runtimeUrl : null;
         return <button type="button" key={post.id} className={styles.pedestal} style={{ left: `${post.x / 9}%` }}
           data-lineage-post={post.id} data-lineage-post-completed={completed} disabled={post.id !== inquiry?.id}
           aria-label={`Approcher ${post.place}`} onClick={() => approach(post.x)}>
           <img className={styles.stone} src="/game/homeworld/v56/mask-pedestal.png" alt="" draggable={false} />
           {image && <span className={styles.masks}><img src={image} alt="" draggable={false} /></span>}
-          <span className={styles.caption}><strong>{post.place}</strong><small>{completed ? "Preuve inscrite" : post.title}</small></span>
+          <span className={styles.caption}><strong>{post.place}</strong><small>{fieldReview ? "Relevé à viser" : completed ? "Preuve inscrite" : post.title}</small></span>
         </button>;
       })}
       {wallAccess && <button type="button" className={styles.wallMarker} style={{ left: MAUSOLEUM_WALL_X / 9 + "%" }}
@@ -357,7 +359,9 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
       <span className={styles.actorAnchor} style={{ left: `${x / 9}%` }} data-mausoleum-actor><HomeworldModularHunter morphId={save?.appearance.bodyMorphId ?? "classic"} dreadStyleId={save?.appearance.dreadStyleId ?? "classic"} appearance={save?.appearance} className={styles.hunterBody} /></span>
       <div className={styles.prompt}>{lineageGallery
         ? inquiry && nearLineage ? <button type="button" data-lineage-interact onClick={openLineage}>{interactLabel} · {inquiry.title}</button>
-          : <p>{inquiry ? `Approche le poste de ta quête · ${inquiry.place}` : "Chronique de la lignée inscrite."}</p>
+          : <p>{inquiry ? `Approche le poste de ta quête · ${inquiry.place}`
+            : field?.stage === "travel" ? `Piste attestée · ${field.planetName} · ${field.missionTitle}`
+              : "Chronique de la lignée inscrite."}</p>
         : cinemaPrompt ? <button type="button" data-m058-item-action
         onClick={interactCinema}>{interactLabel} · {cinemaPrompt}</button>
         : cinemaGallery ? <p>{cinemaMaskHeld ? "Porte le masque jusqu’au socle." : "Approche le masque de chronique."}</p>
@@ -367,13 +371,17 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
         : <p>Approche un piédestal · {save ? `${controlActionShortcut("hunt.moveLeft", save.settings.controlBindings)} / ${controlActionShortcut("hunt.moveRight", save.settings.controlBindings)}` : "flèches"} ou toucher</p>}</div>
     </div>
     {lineageGallery ? <footer className={styles.footer} inert={activeDialog || paused}><p role="status">
-      {inquiry ? `Mission ${inquiry.chapter}/3 · ${inquiry.title}` : "3/3 · L’archiviste a inscrit le nom de ton ancêtre au registre."}
+      {field?.stage === "observed" ? "Relevé obtenu. Présente-le à l’archiviste."
+        : inquiry ? `Mission ${inquiry.chapter}/3 · ${inquiry.title}`
+          : field?.stage === "travel" ? `Rejoins ${field.planetName} par le briefing « ${field.missionTitle} » lorsque la campagne l’ouvre.`
+            : field?.stage === "filed" ? "Le relevé de terrain est visé et joint à la chronique."
+              : "3/3 · L’archiviste a inscrit le nom de ton ancêtre au registre."}
     </p></footer> : <footer className={styles.footer} inert={activeDialog || paused}><div><button type="button" disabled={page === 0} onClick={() => { setPage(value => value - 1); resetPosition(90); }}>← Alcôves</button><span>{galleryLabel} · {page + 1}/{Math.max(1, Math.ceil(entries.length / MAUSOLEUM_ALCOVE_PAGE_SIZE))}</span><button type="button" disabled={(page + 1) * MAUSOLEUM_ALCOVE_PAGE_SIZE >= entries.length} onClick={() => { setPage(value => value + 1); resetPosition(90); }}>Alcôves →</button></div><p>{access.preview ? "Visite du catalogue sans charger ni modifier une partie. Le rituel d’étude nécessite un chasseur Young Blood." : "Les études du dossier sont sauvegardées ; elles ne terminent jamais un DLC."}</p><small>Architecture et dispositif d’archives : interprétation originale du projet. Les reproductions visibles ne sont pas certifiées 1:1.</small></footer>}
     {heritage && <div inert={activeDialog || paused}>{heritage}</div>}
     {lineageOpen && inquiry && <div className={styles.backdrop} inert={paused}>
       <div className={styles.dossier} role="dialog" aria-modal="true" aria-labelledby="lineage-title"
         data-lineage-open={inquiry.id} ref={dialog} tabIndex={-1} onKeyDown={onDialogKey}>
-        <p className={styles.eyebrow}>Mission {inquiry.chapter}/3 · {inquiry.place}</p>
+        <p className={styles.eyebrow}>{field?.stage === "observed" ? "Retour de terrain" : `Mission ${inquiry.chapter}/3`} · {inquiry.place}</p>
         <h2 id="lineage-title">{inquiry.title}</h2>
         {inquiry.id === "niche" && lineageMask && <div className={styles.inspect}><img src={lineageMask} alt="Masque transmis par le legs" /></div>}
         {inquiry.id === "catalogue" && lineageTrophy && <div className={styles.inspect}><img src={lineageTrophy.runtimeUrl} alt={lineageTrophy.name} /></div>}

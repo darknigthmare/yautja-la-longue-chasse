@@ -194,3 +194,102 @@ test("old testaments have a playable unknown-provenance branch and invalid linea
   heir.heritageV152.inheritance.lineageCompleted = 4;
   assert.equal(parseSaveImport(JSON.stringify(heir)).failure, "invalid-save");
 });
+
+test("field visit follows the sealed trophy to its terrain before the archivist can file it", () => {
+  const ancestor = elder();
+  ancestor.trophies.push({ missionId: "jungle-vey", definitionId: "trophy-vey", targetName: "Commandante Vey", claimedAt: now });
+  const seal = H.sealHeritageTestamentV152(ancestor, { trigger: "elder-retirement", weaponId: "combistick" }, now);
+  assert.equal(seal.ok, true, seal.reason);
+  const received = H.receiveHeritageV152(defaultSave("2026-11-20T00:00:00.000Z"), seal.state.testament, new Set(), now);
+  assert.equal(received.ok, true, received.reason);
+  let heir = received.save;
+  const reading = { missionId: "jungle-vey", definitionId: "trophy-vey" };
+  const fileProof = { post: "archivist", position: 695, answer: "file-field-proof" };
+  assert.equal(H.heritageFieldRouteV152(heir.heritageV152.inheritance), null);
+  assert.equal(H.recordHeritageFieldV152(heir, reading).ok, false);
+
+  for (const [post, position, answer] of [
+    ["niche", 205, "wolf"], ["catalogue", 450, "jungle-vey"], ["archivist", 695, "file-evidence"],
+  ]) {
+    const result = H.advanceHeritageLineageV152(heir, { post, position, answer });
+    assert.equal(result.ok, true, result.reason);
+    heir = { ...heir, heritageV152: result.state };
+  }
+  const storage = store();
+  const slot = "lineage-terrain";
+  const initial = replaceSaveWithStatus(heir, storage, slot);
+  assert.equal(initial.persisted, true, initial.failure);
+  heir = initial.save;
+  assert.equal(H.heritageFieldRouteV152(heir.heritageV152.inheritance)?.planetName, "Oseris-IV");
+  assert.equal(H.heritageFieldRouteV152(heir.heritageV152.inheritance)?.stage, "travel");
+  assert.equal(H.advanceHeritageLineageV152(heir, fileProof).ok, false);
+  assert.equal(H.recordHeritageFieldV152(heir, { ...reading, missionId: "ice-cryostalker" }).ok, false);
+  assert.equal(H.recordHeritageFieldV152(heir, { ...reading, definitionId: "unused-art" }).ok, false);
+
+  const observed = H.recordHeritageFieldV152(heir, reading);
+  assert.equal(observed.ok, true, observed.reason);
+  const skip = structuredClone(observed.state);
+  skip.inheritance.lineageField.stage = "filed";
+  assert.equal(writeSaveWithStatus({ ...heir, heritageV152: skip }, storage, slot).failure, "save-conflict");
+  const saved = writeSaveWithStatus({ ...heir, heritageV152: observed.state }, storage, slot);
+  assert.equal(saved.persisted, true, saved.failure);
+  const imported = parseSaveImport(storage.getItem(slot));
+  assert.equal(imported.failure, null);
+  const resumed = imported.save;
+  assert.equal(H.heritageLineageInquiryV152(resumed.heritageV152.inheritance)?.expected, "file-field-proof");
+  assert.equal(H.recordHeritageFieldV152(resumed, reading).ok, false);
+  assert.equal(H.advanceHeritageLineageV152(resumed, { ...fileProof, position: 205 }).ok, false);
+  assert.equal(H.advanceHeritageLineageV152(resumed, { ...fileProof, answer: "claimed-trophy" }).ok, false);
+  const forged = structuredClone(resumed);
+  forged.heritageV152.inheritance.lineageField.missionId = "ice-cryostalker";
+  assert.equal(parseSaveImport(JSON.stringify(forged)).failure, "invalid-save");
+
+  const filed = H.advanceHeritageLineageV152(resumed, fileProof);
+  assert.equal(filed.ok, true, filed.reason);
+  const completed = writeSaveWithStatus({ ...resumed, heritageV152: filed.state }, storage, slot);
+  assert.equal(completed.persisted, true, completed.failure);
+  const finish = parseSaveImport(exportSave(completed.save)).save;
+  assert.deepEqual(finish.heritageV152.inheritance.lineageField, { ...reading, stage: "filed" });
+  assert.equal(H.advanceHeritageLineageV152(finish, fileProof).ok, false);
+  assert.equal(writeSaveWithStatus({ ...completed.save, heritageV152: observed.state }, storage, slot).failure, "save-conflict");
+  assert.deepEqual(finish.trophies, heir.trophies);
+  assert.deepEqual(finish.profile, heir.profile);
+  assert.deepEqual(finish.missionProgress, heir.missionProgress);
+  assert.deepEqual(finish.inventory, heir.inventory);
+  const html = source.render(PANEL, { save: finish, disabled: false, onAction: () => ({ ok: true, message: "" }) });
+  assert.match(html, /data-heritage-field="filed"/);
+});
+
+test("an older legend without provenance never becomes a field visit", () => {
+  const heir = H.receiveHeritageV152(defaultSave("2026-11-20T00:00:00.000Z"), sealed().heritageV152.testament, new Set(), now).save;
+  for (const [post, position, answer] of [
+    ["niche", 205, "wolf"], ["catalogue", 450, "unattested"], ["archivist", 695, "file-evidence"],
+  ]) {
+    const result = H.advanceHeritageLineageV152(heir, { post, position, answer });
+    assert.equal(result.ok, true, result.reason);
+    heir.heritageV152 = result.state;
+  }
+  const reloaded = parseSaveImport(exportSave(heir)).save;
+  assert.equal(H.heritageFieldRouteV152(reloaded.heritageV152.inheritance), null);
+  assert.equal(Object.hasOwn(reloaded.heritageV152.inheritance, "lineageField"), false);
+  assert.equal(H.recordHeritageFieldV152(reloaded, { missionId: "jungle-vey", definitionId: "trophy-vey" }).ok, false);
+});
+
+test("each native hunting ground has a safe lineage marker that requires reaching it on foot", () => {
+  const { MISSIONS } = source.load("app/game/data.ts");
+  const { worldBlueprintFor } = source.load("app/game/systems/worldBlueprints.ts");
+  const { heritageFieldMarkerV152, canReadHeritageFieldMarkerV152 } = source.load("app/game/systems/heritageFieldV152.ts");
+  for (const mission of MISSIONS) {
+    const world = worldBlueprintFor(mission.id);
+    const marker = heritageFieldMarkerV152(world);
+    assert.ok(marker, mission.id);
+    const actor = { x: marker.x - 36, y: marker.y - 116, width: 72, height: 116, grounded: true, climbing: false, health: 100 };
+    assert.ok(marker.x - world.spawn.x >= 360, mission.id);
+    assert.equal(world.hazards.some(hazard => marker.x >= hazard.x - 100 && marker.x <= hazard.x + hazard.width + 100), false);
+    assert.equal(canReadHeritageFieldMarkerV152(marker, actor), true);
+    assert.equal(canReadHeritageFieldMarkerV152(marker, { ...actor, x: world.spawn.x }), false);
+    assert.equal(canReadHeritageFieldMarkerV152(marker, { ...actor, y: actor.y - 70 }), false);
+    assert.equal(canReadHeritageFieldMarkerV152(marker, { ...actor, climbing: true }), false);
+    assert.equal(canReadHeritageFieldMarkerV152(marker, { ...actor, health: 0 }), false);
+  }
+});

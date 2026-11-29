@@ -76,6 +76,20 @@ export type HeritageWeaponLocationV152 = "archives-des-lignees" | "porte-par-her
 export interface HeritageWeaponOriginalV152 {
   originalId: string; weaponId: WeaponId; ownerId: string; locationId: HeritageWeaponLocationV152;
 }
+export type HeritageFieldProofV152 = Pick<HeritageProvenanceV152, "missionId" | "definitionId"> & {
+  stage: "observed" | "filed";
+};
+
+export interface HeritageFieldRouteV152 {
+  missionId: MissionId;
+  definitionId: string;
+  planetName: string;
+  missionTitle: string;
+  hunterName: string;
+  targetName: string;
+  stage: "travel" | HeritageFieldProofV152["stage"];
+}
+
 export interface HeritageInheritanceV152 {
   testament: HeritageTestamentV152; heirOwnerCreatedAt: string; receivedAt: string;
   /** Appliqué une fois à la création ; jamais recalculé par la normalisation. */
@@ -83,6 +97,7 @@ export interface HeritageInheritanceV152 {
   reputation: "descendant-de";
   weapon: HeritageWeaponOriginalV152 | null;
   lineageCompleted?: 1 | 2 | 3;
+  lineageField?: HeritageFieldProofV152;
 }
 export interface HeritageStateV152 {
   version: typeof HERITAGE_V152_VERSION;
@@ -155,8 +170,17 @@ function normalizeInheritance(v: unknown, owner: string): HeritageInheritanceV15
   } else if (v.weapon !== null) return null;
   const completed = v.lineageCompleted;
   if (completed !== undefined && completed !== 1 && completed !== 2 && completed !== 3) return null;
+  const field = v.lineageField;
+  let lineageField: HeritageFieldProofV152 | undefined;
+  if (field !== undefined) {
+    const provenance = testament.provenance;
+    if (completed !== 3 || !provenance || !record(field) || field.missionId !== provenance.missionId ||
+      field.definitionId !== provenance.definitionId || (field.stage !== "observed" && field.stage !== "filed")) return null;
+    lineageField = { missionId: provenance.missionId, definitionId: provenance.definitionId, stage: field.stage };
+  }
   return { testament, heirOwnerCreatedAt: owner, receivedAt: v.receivedAt, bonusHonorApplied: HERITAGE_BONUS_HONOR_V152,
-    reputation: "descendant-de", weapon, ...(completed === undefined ? {} : { lineageCompleted: completed }) };
+    reputation: "descendant-de", weapon, ...(completed === undefined ? {} : { lineageCompleted: completed }),
+    ...(lineageField ? { lineageField } : {}) };
 }
 /** null = document invalide ou futur ; un champ absent reste absent dans la sauvegarde. */
 export function normalizeHeritageV152(value: unknown, ownerCreatedAt: string): HeritageStateV152 | null {
@@ -303,7 +327,21 @@ export function heritageLineageNearV152(post: HeritageLineagePostV152, position:
 
 export function heritageLineageInquiryV152(inheritance: HeritageInheritanceV152) {
   const { testament, lineageCompleted = 0 } = inheritance;
-  if (lineageCompleted === 3) return null;
+  if (lineageCompleted === 3) {
+    const field = heritageFieldRouteV152(inheritance);
+    if (field?.stage !== "observed") return null;
+    return {
+      ...HERITAGE_LINEAGE_POSTS_V152[2],
+      title: "Le relevé de terrain",
+      observation: `Archiviste — La balise de ${field.planetName} conserve le nom de ${field.hunterName} et la mention de ${field.targetName}. Tu as ramené son relevé.`,
+      prompt: "Que faut-il ajouter au dossier ?",
+      choices: [
+        { id: "claimed-trophy", label: "Inscrire cette prise sous mon nom" },
+        { id: "file-field-proof", label: `Viser l’observation de ${field.planetName} au nom de la lignée` },
+      ],
+      expected: "file-field-proof",
+    };
+  }
   const station = HERITAGE_LINEAGE_POSTS_V152[lineageCompleted];
   const name = testament.legend.hunterName.trim() || "ce chasseur";
   const proofId = testament.maskId ?? "legend-only";
@@ -359,6 +397,13 @@ export function advanceHeritageLineageV152(save: Pick<SaveGame, "createdAt" | "h
   if (attempt.post !== inquiry.id || !heritageLineageNearV152(attempt.post, attempt.position))
     return { ok: false, reason: "Approche le poste indiqué dans ta quête." };
   if (attempt.answer !== inquiry.expected) return { ok: false, reason: "Cette réponse ne correspond pas à la pièce consultée. Reprends le relevé." };
+  if (inheritance.lineageField?.stage === "observed") {
+    return {
+      ok: true,
+      state: { ...state, inheritance: { ...inheritance, lineageField: { ...inheritance.lineageField, stage: "filed" } } },
+      message: "Relevé de terrain visé. L’archiviste l’a joint à la chronique de ta lignée.",
+    };
+  }
   return {
     ok: true,
     state: { ...state, inheritance: { ...inheritance, lineageCompleted: inquiry.chapter } },
@@ -366,11 +411,56 @@ export function advanceHeritageLineageV152(save: Pick<SaveGame, "createdAt" | "h
   };
 }
 
-/** Une écriture de campagne ordinaire ne peut effacer la recherche ou sauter un poste. */
+/** Seul un dossier terminé dont le trophée a une provenance ouvre la route. */
+export function heritageFieldRouteV152(inheritance: HeritageInheritanceV152 | null): HeritageFieldRouteV152 | null {
+  const provenance = inheritance?.testament.provenance;
+  if (!inheritance || inheritance.lineageCompleted !== 3 || !provenance) return null;
+  const mission = MISSIONS.find(entry => entry.id === provenance.missionId);
+  if (!mission) return null;
+  return {
+    missionId: mission.id, definitionId: provenance.definitionId,
+    planetName: mission.planetName, missionTitle: mission.title, targetName: provenance.targetName,
+    hunterName: inheritance.testament.legend.hunterName.trim() || "cet ancien chasseur",
+    stage: inheritance.lineageField?.stage ?? "travel",
+  };
+}
+
+export type HeritageFieldReadingV152 = Pick<HeritageFieldRouteV152, "missionId" | "definitionId">;
+
+export function recordHeritageFieldV152(
+  save: Pick<SaveGame, "createdAt" | "heritageV152">,
+  reading: HeritageFieldReadingV152,
+): HeritageChangeV152 {
+  const state = normalizeHeritageV152(save.heritageV152, save.createdAt);
+  const inheritance = state?.inheritance;
+  const route = heritageFieldRouteV152(inheritance ?? null);
+  if (!state || !inheritance || !route || route.stage !== "travel" ||
+    reading.missionId !== route.missionId || reading.definitionId !== route.definitionId)
+    return { ok: false, reason: "La signature ne correspond pas à un lieu à relever pour ta lignée." };
+  return {
+    ok: true,
+    state: { ...state, inheritance: { ...inheritance, lineageField: {
+      missionId: route.missionId, definitionId: route.definitionId, stage: "observed",
+    } } },
+    message: `Balise de ${route.planetName} lue. Présente le relevé à l’archiviste du Mausolée.`,
+  };
+}
+
+/** Une écriture ordinaire conserve les étapes jouées et le lien à la pièce du testament. */
 export function keepsHeritageLineageV152(previous: SaveGame["heritageV152"], next: SaveGame["heritageV152"]) {
-  const before = previous?.inheritance?.lineageCompleted ?? 0;
-  const after = next?.inheritance?.lineageCompleted ?? 0;
-  if (before === 0 && after === 0) return true;
-  return previous?.inheritance?.testament.id === next?.inheritance?.testament.id &&
-    (after === before || after === before + 1);
+  const prior = previous?.inheritance, following = next?.inheritance;
+  const before = prior?.lineageCompleted ?? 0;
+  const after = following?.lineageCompleted ?? 0;
+  const beforeField = prior?.lineageField, afterField = following?.lineageField;
+  if (before === 0 && after === 0 && !beforeField && !afterField) return true;
+  if (prior?.testament.id !== following?.testament.id || (after !== before && after !== before + 1)) return false;
+  if (!beforeField && !afterField) return true;
+  const priorSource = prior?.testament.provenance, followingSource = following?.testament.provenance;
+  if (!afterField || before !== 3 || after !== 3 || !priorSource || !followingSource ||
+    priorSource.missionId !== afterField.missionId || followingSource.missionId !== afterField.missionId ||
+    priorSource.definitionId !== afterField.definitionId || followingSource.definitionId !== afterField.definitionId ||
+    priorSource.targetName !== followingSource.targetName) return false;
+  if (!beforeField) return afterField.stage === "observed";
+  return beforeField.missionId === afterField.missionId && beforeField.definitionId === afterField.definitionId &&
+    (beforeField.stage === afterField.stage || (beforeField.stage === "observed" && afterField.stage === "filed"));
 }
