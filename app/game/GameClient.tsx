@@ -5754,11 +5754,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         </Suspense>
       </section>}
       {screen === "player-anchorage" && save.playerAnchorage && <section className="screen panel-screen">
-        <Suspense fallback={<DeferredGameScreen />}>
-          <PlayerAnchorage key={save.createdAt} state={save.playerAnchorage} appearance={save.appearance} loadout={save.loadout}
-            suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
-            onAction={commandPlayerAnchorage} onBack={() => go("deck")} />
-        </Suspense>
+        <div className="screen-safe">
+          <Suspense fallback={<DeferredGameScreen />}>
+            <PlayerAnchorage key={save.createdAt} state={save.playerAnchorage} appearance={save.appearance} loadout={save.loadout}
+              suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
+              onAction={commandPlayerAnchorage} onBack={() => go("deck")} />
+          </Suspense>
+        </div>
       </section>}
       {screen === 'ship-acquisition-v89' && <section inert={settingsOpen} data-ship-acquisition-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
