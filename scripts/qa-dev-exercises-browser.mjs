@@ -665,7 +665,7 @@ try {
   });
   await run("terre-gobi-reperes-et-extraction", async () => {
     await open("dev-earth-field");
-    const selection = page.getByLabel("Contrat terrestre", { exact: true });
+    const selection = page.getByRole("combobox", { name: "Contrat terrestre", exact: true });
     await selection.waitFor();
     assert.equal(await selection.locator("option").count(), 56);
     await selection.selectOption("T-CT-13A");

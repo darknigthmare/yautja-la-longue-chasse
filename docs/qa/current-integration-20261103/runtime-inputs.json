@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 2974,
-  "bytes": 1298997385,
+  "bytes": 1298997481,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -75,8 +75,8 @@
     },
     {
       "path": "app/dev/earth-field-exercise.tsx",
-      "bytes": 2397,
-      "sha256": "ccfae49326693e902c68959456a2f6773486362bb03460286373b5e33df99725"
+      "bytes": 2476,
+      "sha256": "1c70a8e8bc5ba1fa3ba015ef1c1442cdab4a061176e0e9187f994bd7a15d5d8a"
     },
     {
       "path": "app/dev/exercise-fixtures.ts",
@@ -13380,8 +13380,8 @@
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
-      "bytes": 41724,
-      "sha256": "1470173fd0e298a5c379210403f00abf093165fe1ddd2b70552002d6f4e6f5a3"
+      "bytes": 41741,
+      "sha256": "97587dd938552310b929aba6139317f52c6cf680297ba991e4c3d37854710f4b"
     },
     {
       "path": "scripts/qa-discovery-hud-layout-v112.mjs",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import EarthFieldPanel, { EarthFieldArchive } from "../game/EarthFieldPanel";
 import {
   advanceEarthField, createEarthFieldView,
@@ -16,6 +16,7 @@ function openContract(contract: EarthFieldContract): Session {
 }
 
 export default function DevEarthFieldExercise({ save, suspended }: { save: SaveGame; suspended: boolean }) {
+  const selectId = useId();
   const [session, setSession] = useState(() => openContract(EARTH_FIELD_CONTRACTS[0]));
   const current = useRef(session);
   const replaceSession = (next: Session) => {
@@ -35,9 +36,9 @@ export default function DevEarthFieldExercise({ save, suspended }: { save: SaveG
   return (
     <section data-dev-earth-contract={contract.id}>
       <div className="actions">
-        <label>
-          Contrat terrestre
-          <select value={contract.id} disabled={suspended} onChange={event => {
+        <div>
+          <label htmlFor={selectId}>Contrat terrestre</label>
+          <select id={selectId} value={contract.id} disabled={suspended} onChange={event => {
             const selected = earthFieldContract(event.currentTarget.value);
             if (selected) replaceSession(openContract(selected));
           }}>
@@ -45,7 +46,7 @@ export default function DevEarthFieldExercise({ save, suspended }: { save: SaveG
               <option key={entry.id} value={entry.id}>{entry.id} · {entry.title}</option>
             ))}
           </select>
-        </label>
+        </div>
         <button type="button" className="ghost-button" disabled={suspended}
           onClick={() => replaceSession(openContract(current.current.contract))}>Recommencer ce terrain</button>
       </div>
