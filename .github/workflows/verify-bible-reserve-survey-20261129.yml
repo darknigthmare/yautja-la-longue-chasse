@@ -1,0 +1,67 @@
+name: Réserve · prospection de Roche-Voilée
+on:
+  push:
+    branches: [codex/verify-bible-reserve-correctif-20261129]
+permissions:
+  contents: read
+jobs:
+  survey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /content/
+            /types/
+            /tests/
+            /scripts/
+            /desktop/
+            /db/
+            /drizzle/
+            /worker/
+            /build/
+            /.openai/
+            /public/game/prologue/v47/village.png
+            /public/game/backgrounds/volcanic-depth-v4.webp
+            /public/game/backgrounds/ice-depth-v4.webp
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/sprites/v62/masks/
+            /public/**/manifest.json
+      - name: Verify source tree and assets
+        run: |
+          test "$(git rev-parse HEAD^)" = 'ddd153b50f482c3aa1b1feb630ed62d40d26a9b1'
+          git diff --exit-code HEAD^ HEAD -- app public
+          sha256sum public/game/backgrounds/volcanic-depth-v4.webp public/game/backgrounds/ice-depth-v4.webp
+          wc -c public/game/backgrounds/volcanic-depth-v4.webp public/game/backgrounds/ice-depth-v4.webp
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Migrations, actions and durable writes
+        run: node --import tsx --test --test-reporter=spec tests/reserve-survey.test.mjs
+      - name: TypeScript and lint
+        if: "!cancelled()"
+        run: |
+          npm run typecheck
+          npx eslint app/game/ReserveSurveyPanel.tsx app/game/systems/reserveSurvey.ts app/game/ClanChroniclePanel.tsx app/game/GameClient.tsx app/game/save.ts app/game/types.ts tests/reserve-survey.test.mjs
+      - name: Place the three markers and archive the same survey in Chromium
+        if: "!cancelled()"
+        run: node scripts/qa-reserve-survey-browser.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reserve-survey-browser
+          path: outputs/qa-reserve-survey/
+          if-no-files-found: warn
