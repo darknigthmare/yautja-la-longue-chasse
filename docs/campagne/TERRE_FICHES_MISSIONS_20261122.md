@@ -107,6 +107,9 @@ Suite de l'[Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121
 - **Récompenses :** trophée signature si combat légitime, ou gravure de masque « la Marée ».
 
 ### T-CT-03A — Les incendiaires (Pantanal)
+
+**Raccord jouable.** Le chasseur choisit la forêt-galerie ou le bras de rivière. La fumée sature le thermique et le front gagne la prairie à chaque traversée. Il peut ouvrir la vanne d’irrigation à la ferme, lire les bidons et repérer la piste du pick-up depuis le bras d’eau. Le dépôt de secours reste accessible si la forêt est coupée. Les gestes et le rapport de retour sont enregistrés dans le journal de la coque. Le combat contre Rourke, sa fuite et le trophée restent à produire.
+
 - **Histoire :** Dalton Rourke brûle les terres pour les revendre ; ses hommes allument les feux, les armes à la main.
 - **Briefing :** « Ici, des Oomans mettent le feu à leur propre monde. Le feu brouille ta vision. Tu chasseras à l'odeur. »
 - **Dépôt :** forêt-galerie (S1) ; bras de rivière (S6).
