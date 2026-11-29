@@ -452,7 +452,7 @@ try {
     const session = page.locator('[data-dev-session="dev-hunter-appearance"][data-dev-stage="hunt"]');
     await session.locator("canvas.hunt-canvas").waitFor({ timeout: 80000 });
     const intro = page.locator("[data-mission-opening-v78]").getByRole("button", { name: "Commencer la chasse", exact: true });
-    const running = session.and(page.locator('[data-dev-hunt-elapsed]:not([data-dev-hunt-elapsed="0"])'));
+    const running = session.locator("summary").filter({ hasText: /^Détails · (?!00:00)\d{2}:\d{2}$/ });
     await intro.or(running).first().waitFor({ timeout: 80000 });
     if (await intro.isVisible()) await intro.click();
     await running.waitFor({ timeout: 80000 });
