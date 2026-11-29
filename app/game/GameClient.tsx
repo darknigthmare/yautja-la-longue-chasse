@@ -69,6 +69,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import HunterRigPreview from "./HunterRigPreview";
+import HunterRearInspectionV180 from "./HunterRearInspectionV180";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
@@ -1124,6 +1125,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const pendingTerminalRunRef = useRef<string | null>(null);
   const [pendingHuntResult, setPendingHuntResult] = useState<{ result: MissionResult; returnToDeck: boolean } | null>(null);
   const [previewMaskWorn, setPreviewMaskWorn] = useState(true);
+  const [previewViewV180, setPreviewViewV180] = useState<"right" | "left" | "rear">("right");
   const [draftChromaticsV114, setDraftChromaticsV114] = useState<HunterChromaticsV113 | null>(null);
   const [draftAppearanceV146, setDraftAppearanceV146] = useState<HunterAppearance | null>(null);
   const [previewGauntletOpen, setPreviewGauntletOpen] = useState(false);
@@ -6828,6 +6830,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               }}
               disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
               onChange={confirmHunterLook}
+              onInspectFace={() => { setPreviewMaskWorn(false); setPreviewViewV180("right"); }}
+              onInspectRear={() => setPreviewViewV180("rear")}
             />
             <div id="customization-chromatic-editor" tabIndex={-1}>
               <HunterChromaticForgeV113
@@ -6857,8 +6861,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             </div>
             <div className="customization-layout">
               <aside id="customization-look-preview" className="customization-preview" tabIndex={-1}>
+                <div role="group" aria-label="Vue du chasseur"
+                  style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: ".35rem", marginBottom: ".6rem" }}>
+                  <button type="button" className="ghost-button" aria-pressed={previewViewV180 === "right"}
+                    onClick={() => setPreviewViewV180("right")}>Profil droit</button>
+                  <button type="button" className="ghost-button" aria-pressed={previewViewV180 === "left"}
+                    onClick={() => setPreviewViewV180("left")}>Profil opposé</button>
+                  <button type="button" className="ghost-button" aria-pressed={previewViewV180 === "rear"}
+                    onClick={() => setPreviewViewV180("rear")}>Dos · inspection</button>
+                </div>
                 <div className="customization-rig-stage">
-                  <HunterRigPreview
+                  {previewViewV180 === "rear" ? <HunterRearInspectionV180
+                    appearance={draftChromaticsV114
+                      ? applyBiomaskPigmentV116(draftAppearanceV146 ?? save.appearance, draftChromaticsV114)
+                      : draftAppearanceV146 ?? save.appearance}
+                    weaponIds={save.loadout.weaponIds}
+                    size="min(88%, 440px)"
+                  /> : <HunterRigPreview
                     className="customization-rig"
                     heavyWearV146={save.customizationV146?.heavyWear}
                     appearance={draftChromaticsV114
@@ -6868,6 +6887,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     weaponIds={save.loadout.weaponIds}
                     gearIds={save.loadout.gearIds}
                     size="min(88%, 440px)"
+                    facing={previewViewV180 === "left" ? -1 : 1}
                     maskWorn={
                       previewMaskWorn && save.appearance.biomaskId !== null
                     }
@@ -6875,7 +6895,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     gauntletVariantId={hunterGauntlet.equippedId}
                     bladesExtended={previewBladesExtended}
                     aiming={previewAiming}
-                  />
+                  />}
                 </div>
                 <RigStateControls
                   maskWorn={previewMaskWorn}
@@ -6893,8 +6913,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   onAim={() => setPreviewAiming((value) => !value)}
                 />
                 <p className="customization-note">
-                  Examine chaque élément séparément, puis vérifie l’apparence et
-                  l’équipement du chasseur avant le départ.
+                  Inspecte les deux profils et le plan dorsal. Le dos est encore une maquette technique
+                  tant que les sprites arrière 1:1 ne sont pas validés. Retirer le masque
+                  en aperçu ne modifie pas le biomask équipé.
                 </p>
               </aside>
 
