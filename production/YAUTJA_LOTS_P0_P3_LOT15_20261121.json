@@ -523,24 +523,12 @@
       ]
     },
     {
-      "id": "LOT15-P0-02",
+      "id": "LOT15-P0-02-03",
       "source": "scripts/qa-hunt-mobile-remaining-v112.mjs",
-      "sourceDetail": "REM112-02 · Maintiens tactiles Android",
-      "criterion": "Déplacer le chasseur avec plusieurs contacts, annuler un contact et rejouer une reprise sur un téléphone Android identifié.",
+      "sourceDetail": "REM112-02 et REM112-03 · Gestes tactiles en émulation",
+      "criterion": "Rejouer les gestes, l’orientation et la reprise dans Chromium et WebKit, puis qualifier séparément un appareil Android et un iPhone physiques.",
       "status": "PARTIEL",
-      "result": "Les maintiens sont rattachés à leurs pointeurs. Le profil Pixel de Chromium joue le déplacement à deux contacts, l’annulation et une reprise en paysage. L’essai sur un téléphone Android physique identifié reste à consigner.",
-      "evidence": [
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244451437",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243577467"
-      ]
-    },
-    {
-      "id": "LOT15-P0-03",
-      "source": "scripts/qa-hunt-mobile-remaining-v112.mjs",
-      "sourceDetail": "REM112-03 · Gestes tactiles sous WebKit",
-      "criterion": "Jouer des gestes et la reprise en portrait et paysage, puis rejouer dans Safari sur un iPhone identifié.",
-      "status": "PARTIEL",
-      "result": "Le profil iPhone de WebKit joue le saut, le changement d’orientation, la reprise de focus et la suspension en chasse. La qualification sur un iPhone physique avec Safari reste à consigner.",
+      "result": "Les maintiens sont rattachés à leurs pointeurs. Le profil Pixel de Chromium joue le déplacement à deux contacts, l’annulation et une reprise en paysage. L’essai sur un téléphone Android physique identifié reste à consigner. Le profil iPhone de WebKit joue le saut, le changement d’orientation, la reprise de focus et la suspension en chasse. La qualification sur un iPhone physique avec Safari reste à consigner.",
       "evidence": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46244451437",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46243577467"
