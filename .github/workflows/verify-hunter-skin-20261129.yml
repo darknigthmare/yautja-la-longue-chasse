@@ -1,0 +1,74 @@
+name: Exact Hunter skin customization verification
+on:
+  push:
+    branches: [codex/verify-hunter-skin-tones-20261129]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      ASSET_RACCORDS_SOURCE_COMMIT: '37daccde1cb1656814a0418f39a881f9e710db60'
+      SKIN_CANDIDATE: '37daccde1cb1656814a0418f39a881f9e710db60'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '37daccde1cb1656814a0418f39a881f9e710db60'
+          persist-credentials: false
+          fetch-depth: 4
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /types/
+            /worker/
+            /lib/
+            /desktop/
+            /build/
+            /.openai/
+            /tests/
+            /public/game/clan-ship/props/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/imports/v85/drive-latest/
+            /public/game/assets/v113/phg/
+            /public/game/assets/v125/phg-studies/
+            /public/game/assets/v126/phg-recent/
+            /public/game/assets/v127/phg-historical/
+            /public/game/assets/v128/phg-platform/
+            /public/game/assets/v129/phg-patches/
+            /public/game/assets/v132/phg-biomask/
+            /public/game/assets/v139/rig-gauntlets/wolf/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /docs/qa/current-integration-20261103/
+            /docs/campagne/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install locked dependencies for the exact candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$SKIN_CANDIDATE"
+          git diff --check 06f5234e1257c16af2c536869537557aff7718a2 HEAD
+          node scripts/materialize-asset-raccords-20261120.mjs runtime
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify skin tones, archives and existing cosmetic contracts
+        run: |
+          node --experimental-strip-types --test --test-concurrency=2 tests/hunter-skin-tones.test.mjs tests/hunter-customization-v146.test.mjs tests/hunter-chromatic-grade-v114.test.mjs tests/hunter-chromatic-facilities-v115.test.mjs tests/hunter-chromatics-native-v114.test.mjs tests/hunter-chromatic-blend-v117.test.mjs
+      - name: Lint changed skin and save sources
+        if: ${{ !cancelled() }}
+        run: |
+          node node_modules/eslint/bin/eslint.js app/game/GameClient.tsx app/game/HuntCanvas.tsx app/game/HunterChromaticForgeV113.tsx app/game/HunterCosmeticOverlaysV146.tsx app/game/hunterMarksArtV146.ts app/game/hunterPaletteFiltersV114.ts app/game/hunterSkinTones.ts app/game/hunterSkinPatterns.ts app/game/save.ts app/game/types.ts tests/hunter-skin-tones.test.mjs
+      - name: Generate and check Next types
+        if: ${{ !cancelled() }}
+        run: |
+          node node_modules/next/dist/bin/next typegen
+          node --max-old-space-size=4096 node_modules/typescript/bin/tsc --noEmit --incremental false
