@@ -667,7 +667,7 @@ try {
     await open("dev-earth-field");
     const selection = page.getByRole("combobox", { name: "Contrat terrestre", exact: true });
     await selection.waitFor();
-    assert.equal(await selection.locator("option").count(), 57);
+    assert.equal(await selection.locator("option").count(), 63);
     await selection.selectOption("T-CT-13A");
     const field = page.locator('[data-earth-field-active="T-CT-13A"]');
     await field.waitFor();

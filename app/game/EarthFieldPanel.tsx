@@ -119,8 +119,8 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
           const target = goal?.at.x === x && goal.at.lane === lane;
           const exit = contract.exits.some(gate => gate.x === x && gate.lane === lane);
           const danger = reachable && earthFieldDangerAt(contract, view, point);
-          const hunterContact = witness?.hunter.x === x && witness.hunter.lane === lane;
-          const quarryContact = witness?.quarry?.x === x && witness.quarry.lane === lane;
+          const hunterContact = witness && witness.hunter.x === x && witness.hunter.lane === lane;
+          const quarryContact = witness?.quarry && witness.quarry.x === x && witness.quarry.lane === lane;
           return <div className={styles.tile} key={x + ":" + lane} aria-hidden
             style={{ gridRow: lane + 1, gridColumn: x + 1 }}
             data-blocked={!reachable} data-cover={tile === "+"} data-target={target} data-exit={exit} data-danger={danger}>
