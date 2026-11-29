@@ -451,7 +451,11 @@ try {
     await page.locator("[data-dev-appearance-hunt]").click();
     const session = page.locator('[data-dev-session="dev-hunter-appearance"][data-dev-stage="hunt"]');
     await session.locator("canvas.hunt-canvas").waitFor({ timeout: 80000 });
-    await session.getByRole("button", { name: "Commencer la chasse", exact: true }).click();
+    const intro = session.getByRole("button", { name: "Commencer la chasse", exact: true });
+    const running = session.and(page.locator('[data-dev-hunt-elapsed]:not([data-dev-hunt-elapsed="0"])'));
+    await intro.or(running).first().waitFor({ timeout: 80000 });
+    if (await intro.isVisible()) await intro.click();
+    await running.waitFor({ timeout: 80000 });
     await page.waitForFunction(([drawn, chest]) => drawn.has(chest) && drawn.has("shoulder-feral") && drawn.has("ringed"),
       [layersDrawn, chestId]);
     await layersDrawn.dispose();
