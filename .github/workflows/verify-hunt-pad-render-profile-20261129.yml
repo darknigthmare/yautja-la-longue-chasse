@@ -4,7 +4,6 @@ on:
     branches: [codex/verify-hunt-pad-render-profile-20261129]
 permissions:
   contents: read
-  actions: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -12,12 +11,12 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: '9c1dbca987b1bbd2d797cd7132034d24c429f9bf'
+      ASSET_RACCORDS_SOURCE_COMMIT: '623be5832a794d7edf8253e5d4e1601aa4137dae'
     steps:
       - name: Check out exact hunt candidate
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '9c1dbca987b1bbd2d797cd7132034d24c429f9bf'
+          ref: '623be5832a794d7edf8253e5d4e1601aa4137dae'
           persist-credentials: false
           fetch-depth: 12
           filter: blob:none
@@ -317,6 +316,8 @@ jobs:
             /public/game/assets/v19/biome-decor/volcano/orn/orn-profaned-trophy-rack-04-fallen.webp
             /art-source/v19/biome-decor/batches/2026-08-31-volcano-01/manifest.json
             /public/game/assets/v113/phg/
+            /public/game/assets/v129/phg-patches/atlas.webp
+            /public/game/assets/v2/actors/yautja/hunter/trophies/skull-spine.webp
             /public/game/assets/v132/phg-biomask/
             /public/game/assets/v3/actors/yautja/hunter/
             /public/game/homeworld/v64/
@@ -327,20 +328,6 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Recover the previous exact browser receipt
-        uses: actions/download-artifact@v4
-        with:
-          name: hunt-render-profile-20261129
-          path: outputs/prior-hunt-profile/
-          run-id: 46243606009
-          github-token: ${{ github.token }}
-      - name: Display the previous observation and HTTP omissions
-        run: |
-          node --input-type=module <<'NODE'
-          import { readFileSync } from 'node:fs';
-          const report = JSON.parse(readFileSync('outputs/prior-hunt-profile/report.json', 'utf8'));
-          console.log(JSON.stringify({ passed: report.passed, httpErrors: report.httpErrors, renderProfile: report.renderProfile }, null, 2));
-          NODE
       - name: Install dependencies and materialize exact public files
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -354,7 +341,6 @@ jobs:
           });
           NODE
           node scripts/materialize-asset-raccords-20261120.mjs hunt-runtime
-          PHG_FAILED_REPORT_FILE=outputs/prior-hunt-profile/report.json node scripts/materialize-asset-raccords-20261120.mjs forge-browser
       - name: Exercise controller and real HuntCanvas regressions
         run: >-
           node --experimental-strip-types --test --test-concurrency=2 --test-reporter=spec
@@ -376,7 +362,7 @@ jobs:
             if curl --fail --silent --show-error http://127.0.0.1:4219/ -o /tmp/yautja-hunt-profile.html; then
               status=0
               PHG_HUNT_QA_URL=http://127.0.0.1:4219 PHG_HUNT_RENDER_PROFILE_SECONDS=12 PHG_HUNT_QA_OUTPUT=outputs/hunt-render-profile CHROMIUM_EXECUTABLE=/usr/bin/google-chrome node scripts/qa-phg-hunt-p0p1-20261109.mjs || status=$?
-              node -e "const r=require('./outputs/hunt-render-profile/report.json'); console.log(JSON.stringify({passed:r.passed,httpErrors:r.httpErrors,renderProfile:r.renderProfile},null,2))"
+              node -e "const r=require('./outputs/hunt-render-profile/report.json'); console.log(JSON.stringify({passed:r.passed,httpErrors:r.httpErrors,verifiedMusicCancellations:r.verifiedMusicCancellations,renderProfile:r.renderProfile},null,2))"
               test "$status" -eq 0
               exit 0
             fi
