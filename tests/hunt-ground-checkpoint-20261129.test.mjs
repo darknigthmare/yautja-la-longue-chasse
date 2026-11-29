@@ -26,29 +26,6 @@ function visit(node){
  ts.forEachChild(node,visit);
 }
 visit(ast);assert.ok(packHandler,"use the actual pause-pack callback");
-const decoder=ast.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text==="deserializeActiveHuntCheckpoint");
-assert.ok(decoder);
-const edits=[];
-function diagnostic(node){
- if(ts.isReturnStatement(node)&&node.expression?.kind===ts.SyntaxKind.NullKeyword){
-  let owner=node.parent;while(owner&&!ts.isIfStatement(owner))owner=owner.parent;
-  assert.ok(owner,"each decoder rejection has a guard");
-  const clauses=[];
-  function split(expression){
-   if(ts.isBinaryExpression(expression)&&expression.operatorToken.kind===ts.SyntaxKind.BarBarToken){split(expression.left);split(expression.right);}
-   else clauses.push(expression.getText(ast));
-  }
-  split(owner.expression);
-  const checks=clauses.map(expression=>"["+JSON.stringify(expression)+",Boolean("+expression+")]").join(",");
-  edits.push({start:node.getStart(ast)-decoder.getStart(ast),end:node.end-decoder.getStart(ast),
-   text:"return {rejectedAt:"+ast.getLineAndCharacterOfPosition(node.getStart(ast)).line+",checks:["+checks+"].filter(pair=>pair[1])};"});
- }
- ts.forEachChild(node,diagnostic);
-}
-diagnostic(decoder);
-let diagnosticSource=decoder.getText(ast);
-for(const edit of edits.sort((a,b)=>b.start-a.start))diagnosticSource=diagnosticSource.slice(0,edit.start)+edit.text+diagnosticSource.slice(edit.end);
-diagnosticSource=diagnosticSource.replace("function deserializeActiveHuntCheckpoint(","function diagnoseGroundCheckpointQa(");
 const compiled=await build({stdin:{contents:source.replace("export default function HuntCanvas","function HuntCanvas")+"\n"+[
  "export {makeGameState,makeEnemy,damageEnemy,stepGame,updateHuntRitesV77,riteContextV77,huntFieldLoadV112,snapshot,",
  "captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint,restoreCheckpoint};",
@@ -60,7 +37,7 @@ const compiled=await build({stdin:{contents:source.replace("export default funct
  "export function groundPackQa(game,mission,action,id){",
  "const setUi=()=>{};const emitPersistence=()=>{};const persistHuntRef={current:null};",
  "const handler="+packHandler.getText(ast)+";handler(action,id);}",
- diagnosticSource+"\nexport {diagnoseGroundCheckpointQa};",
+ "export function decodeGroundJsonQa(serialized){return deserializeActiveHuntCheckpoint(JSON.parse(serialized));}",
 ].join("\n"),resolveDir:fileURLToPath(new URL("../app/game/",import.meta.url)),sourcefile:fileURLToPath(sourceUrl),loader:"tsx"},
  bundle:true,write:false,format:"cjs",platform:"node",jsx:"automatic",loader:{".module.css":"empty"},
  external:["react","react/jsx-runtime","react-dom"],logLevel:"silent"});
@@ -172,8 +149,9 @@ test("a loaded hunter crosses the second marsh ground corridor, pauses and resum
  const checkpoint=api.captureCheckpoint(game,"resume");
  const envelope=api.serializeActiveHuntCheckpoint(checkpoint,game.nextCheckpointIndex);
  assert.ok(envelope,"production checksum serializer accepts the real loaded ground state");
- const stored=JSON.stringify(envelope),decoded=api.deserializeActiveHuntCheckpoint(JSON.parse(stored));
- assert.ok(decoded,"JSON storage round trip is valid; "+JSON.stringify(api.diagnoseGroundCheckpointQa(JSON.parse(stored))));
+ // Parse inside the same realm as the runtime, just as the browser storage reader does.
+ const stored=JSON.stringify(envelope),decoded=api.decodeGroundJsonQa(stored);
+ assert.ok(decoded,"JSON storage round trip is valid");
  const beforeResume=plain({x:game.player.x,y:game.player.y,health:game.player.health,elapsed:game.elapsed,enemies:game.enemies});
  game=api.restoreCheckpoint(game,decoded.checkpoint,"resume");
  assert.equal(game.paused,true);
