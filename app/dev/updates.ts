@@ -62,6 +62,18 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     walkthrough: ["Engage W‑04 et rejoins l’éperon pour lire le vent.", "Approche la coulée, accroupis-toi pour relever les empreintes et retourne à l’ancre."],
   },
   {
+    id: "dev-warp-w05", category: "exercises", kind: "exercise", exercise: "warp",
+    label: "Warp · Le carnet des trois feux, 1942",
+    description: "Repérage du hangar et vol de reconnaissance avant le retour à pied.",
+    walkthrough: ["Lis les signaux, alimente la table et règle le carnet.", "Traverse la piste à couvert pendant un battement sombre, relève les trois couloirs en vol et rapporte le carnet à l’ancre."],
+  },
+  {
+    id: "dev-warp-wgb", category: "exercises", kind: "exercise", exercise: "warp",
+    label: "Warp · La crique de Greyback",
+    description: "Approche sous le ponton, jeu de deux lanternes et relevé de la piste.",
+    walkthrough: ["Observe la crique. Reste à couvert et reproduis les deux éclats.", "Ouvre l’issue d’Inés, relève le signe et rends le rapport à l’ancre."],
+  },
+  {
     id: "dev-warp-tantalus", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · Tantalus 2204",
     description: "Le module est préparé pour éprouver le dossier Echo‑8 depuis l’interface réelle du Warp.",
