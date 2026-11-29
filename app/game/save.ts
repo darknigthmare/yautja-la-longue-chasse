@@ -75,6 +75,7 @@ import { isHomeworldSideStoryV66State } from "./systems/homeworldSideStoryV66";
 import { isNpcMissionsV66 } from "./systems/homeworldNpcMissionsV66";
 import { isHomeworldContractsV68 } from "./systems/homeworldContractsV68";
 import { normalizeGameReserveV66, gameReserveV66Supported } from "./systems/gameReserveV66";
+import { normalizeReserveSurvey, reserveSurveySuccessor } from "./systems/reserveSurvey";
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
@@ -103,10 +104,12 @@ import { inspectPlanetArrival } from "./systems/planetArrival";
 import { inspectPlanetArrivalRun } from "./systems/planetArrivalRun";
 import { expeditionTrioReady, inspectExpeditionRoster } from "./systems/planetInsertion";
 import { hasShipInsertionDebit, inspectShipInsertionEnergy } from "./systems/shipInsertionEnergy";
+import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipAppearance";
+import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
-import { inspectWarpEpochsV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
+import { inspectWarpEpochsV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
@@ -1468,6 +1471,8 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.shipInsertionEnergy === undefined ? {} : {
       shipInsertionEnergy: inspectShipInsertionEnergy(source.shipInsertionEnergy, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
+    ...(source.shipAppearance === undefined ? {} : { shipAppearance: normalizeShipAppearance(source.shipAppearance) }),
+    ...(source.playerAnchorage === undefined ? {} : { playerAnchorage: normalizePlayerAnchorage(source.playerAnchorage) }),
     codex: { unlockedEntryIds, scanCounts, discoveredEnemyIds },
     exploration: normalizeExplorationProgress(source.exploration),
     statistics: {
@@ -1556,6 +1561,9 @@ export function normalizeSave(value: unknown): SaveGame {
     homeworldRegionV68: normalizeHomeworldRegionV68(source.homeworldRegionV68),
     homeworldPassageV67: normalizeHomeworldPassageV67(source.homeworldPassageV67),
     gameReserveV66: normalizeGameReserveV66(source.gameReserveV66),
+    ...(source.reserveSurvey === undefined ? {} : {
+      reserveSurvey: normalizeReserveSurvey(source.reserveSurvey, validIsoDate(source.createdAt, fallback.createdAt)),
+    }),
     ...(source.shipPreparationV88 === undefined ? {} : {
       shipPreparationV88: normalizeShipPreparationV88(source.shipPreparationV88, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -1705,6 +1713,7 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   const arrival = inspectPlanetArrival(value.planetArrival, typeof value.createdAt === "string" ? value.createdAt : "");
   const arrivalRun = inspectPlanetArrivalRun(value.planetArrivalRun, arrival.state);
   const expedition = inspectExpeditionRoster(value.expeditionRoster, typeof value.createdAt === 'string' ? value.createdAt : '');
+  if (isFutureShipAppearance(value.shipAppearance) || isFuturePlayerAnchorage(value.playerAnchorage)) return { save: null, failure: "future-version" };
   const shipEnergy = inspectShipInsertionEnergy(value.shipInsertionEnergy, typeof value.createdAt === 'string' ? value.createdAt : '');
   const mobility = inspectMobilityLedger(value.mobilityV1, typeof value.createdAt === "string" ? value.createdAt : "");
   const mounts = inspectMountsV153(value.mountsV153, typeof value.createdAt === "string" ? value.createdAt : "");
@@ -2108,6 +2117,10 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   }
   if (isRecord(value.gameReserveV66) && Number(value.gameReserveV66.version) > 6) return { save: null, failure: "future-version" };
   if (!gameReserveV66Supported(value.gameReserveV66) || value.gameReserveV66 && isRecord(value.prologue)) return { save: null, failure: "invalid-save" };
+  if (isRecord(value.reserveSurvey) && Number(value.reserveSurvey.version) > 1) return { save: null, failure: "future-version" };
+  if (value.reserveSurvey != null && !normalizeReserveSurvey(value.reserveSurvey, campaignOwner)) {
+    return { save: null, failure: "invalid-save" };
+  }
   if (!soloV66MatchesSave(value) || isRecord(value.homeworld) && (
       value.homeworld.sideStoryV66 !== undefined && !isHomeworldSideStoryV66State(value.homeworld.sideStoryV66) ||
       value.homeworld.npcMissionsV66 !== undefined && !isNpcMissionsV66(value.homeworld.npcMissionsV66) ||
@@ -2350,7 +2363,8 @@ function persistCampaign(
       }
       if (!isWarpSurveySuccessorR2(previous.warpEpochsV165, requested.warpEpochsV165) ||
           !isWarpFjordSuccessorW01(previous.warpEpochsV165, requested.warpEpochsV165) ||
-          !isWarpHarborSuccessorW03(previous.warpEpochsV165, requested.warpEpochsV165)) {
+          !isWarpHarborSuccessorW03(previous.warpEpochsV165, requested.warpEpochsV165) ||
+          !isWarpPlainsSuccessorW04(previous.warpEpochsV165, requested.warpEpochsV165)) {
         return failed("save-conflict", previous);
       }
       if (!keepsFirstLessonO6(previous, requested) ||
@@ -2407,6 +2421,9 @@ function persistCampaign(
         const hull = shipReceiptV161(previous).receipt;
         if (!requestedEarth || !hull || !earthOkavangoAccessV171(previous, hull.shipId).allowed ||
             !earthOkavangoSuccessorV171(previousEarth, requestedEarth)) return failed("save-conflict", previous);
+      }
+      if (!reserveSurveySuccessor(previous.reserveSurvey, requested.reserveSurvey, previous.createdAt)) {
+        return failed("save-conflict", previous);
       }
       const previousPassage = previous.elderPassageJudgmentV168;
       const requestedPassage = requested.elderPassageJudgmentV168;

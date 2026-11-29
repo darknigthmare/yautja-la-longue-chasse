@@ -222,6 +222,7 @@
     "public/game/backgrounds/desert-depth-v8.png",
     "public/game/backgrounds/ice-depth-v4.webp",
     "public/game/backgrounds/jungle-depth-v4.webp",
+    "public/game/backgrounds/volcanic-depth-v4.webp",
     "public/game/dialogues/v85/bible-dialogues.json",
     "public/game/dialogues/v85/bible-ships.json",
     "public/game/homeworld/v109/archive-plaque-atlas-v109.png",
@@ -1550,6 +1551,11 @@
       "path": "public/game/backgrounds/jungle-depth-v4.webp",
       "bytes": 348372,
       "sha256": "d50bd065c9cb3f7ee745e58ee94976b090f43df975e90c2eea87f0c574690241"
+    },
+    {
+      "path": "public/game/backgrounds/volcanic-depth-v4.webp",
+      "bytes": 357202,
+      "sha256": "6138072ab42178bb616cb5ad403ed201180c2ee949037a19ea807a0822268a64"
     },
     {
       "path": "public/game/dialogues/v85/bible-dialogues.json",

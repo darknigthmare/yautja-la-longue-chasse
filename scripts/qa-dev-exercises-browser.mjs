@@ -7,6 +7,7 @@ import { chromium } from "playwright-core";
 
 const origin = new URL(process.env.DEV_EXERCISES_ORIGIN ?? "http://127.0.0.1:4194");
 assert.equal(origin.hostname, "127.0.0.1");
+const selectedCases = new Set((process.env.DEV_EXERCISES_CASES ?? "").split(",").map(value => value.trim()).filter(Boolean));
 const output = resolve(process.env.DEV_EXERCISES_OUTPUT ?? "outputs/qa-dev-exercises");
 await mkdir(output, { recursive: true });
 const log = createWriteStream(resolve(output, "next.log"));
@@ -58,6 +59,7 @@ try {
   let running = "";
   page.on("pageerror", error => { report.errors.push({ running, message: error.message }); });
   const run = async (name, test) => {
+    if (selectedCases.size && !selectedCases.has(name)) return;
     running = name;
     try {
       await test();
@@ -85,7 +87,9 @@ try {
   await run("catalogue-et-sortie-f8", async () => {
     await page.goto(new URL("/dev", origin).href);
     await page.locator('[data-dev-category="exercises"]').click();
-    assert.equal(await page.locator("[data-dev-card]").count(), 22);
+    assert.equal(await page.locator("[data-dev-card]").count(), 24);
+    await page.locator('[data-dev-launch="dev-warp-w04"]').waitFor();
+    await page.locator('[data-dev-launch="dev-queen-descent"]').waitFor();
     await page.locator("[data-dev-search]").fill("Smart Disc");
     assert.equal(await page.locator("[data-dev-card]").count(), 3);
     await page.locator('[data-dev-launch="dev-forge"]').click();
@@ -123,6 +127,41 @@ try {
     await open("dev-mounts");
     await page.locator('[data-mobility-model="kha_rha"]').click();
     await page.locator("[data-mount-recruitment]").or(page.getByRole("button", { name: /épreuve|confiance/i }).first()).first().waitFor();
+  });
+  await run("apparence-monture-en-chevauchee", async () => {
+    await open("dev-mount-tournament");
+    await page.locator('[data-mobility-model="kha_rha"]').click();
+    const panel = page.locator('[data-mount-recruited="kha_rha"]');
+    const editor = panel.locator("[data-animal-appearance-editor]");
+    const preview = editor.locator("[data-animal-appearance-preview]");
+    await editor.getByText("Personnaliser", { exact: true }).click();
+    await page.waitForFunction(() => document.querySelector("[data-animal-appearance-preview]")?.height === 192);
+    const original = await preview.evaluate(canvas => canvas.toDataURL());
+    await editor.getByLabel("Teinter le pelage").check();
+    await editor.getByLabel("Couleur du pelage").fill("#684c9e");
+    await editor.getByLabel("Motif", { exact: true }).selectOption("spots");
+    await editor.getByLabel("Teinter le harnais").check();
+    await editor.getByLabel("Couleur du harnais").fill("#63c6ad");
+    await page.waitForFunction(before => {
+      const canvas = document.querySelector("[data-animal-appearance-preview]");
+      return canvas?.height === 192 && canvas.toDataURL() !== before;
+    }, original);
+    await editor.getByRole("button", { name: "Enregistrer l’apparence", exact: true }).click();
+    const painted = await preview.evaluate(canvas => canvas.toDataURL());
+    await panel.locator('[data-mount-ride-start="ready"]').click();
+    const yard = page.locator("[data-mount-ride-yard]");
+    await yard.waitFor();
+    await page.waitForFunction(expected =>
+      document.querySelector("[data-mount-ride-yard] [data-mount-portrait]")?.getAttribute("href") === expected, painted);
+    await yard.getByRole("button", { name: "Reprendre la chevauchée", exact: true }).click();
+    const started = Number(await yard.getAttribute("data-x"));
+    await yard.getByRole("img").focus();
+    await page.keyboard.down("ArrowUp");
+    try {
+      await page.waitForFunction(before => Number(document.querySelector("[data-mount-ride-yard]")?.getAttribute("data-x")) > before + 5, started);
+    } finally { await page.keyboard.up("ArrowUp"); }
+    assert.equal(await yard.locator("[data-mount-portrait]").getAttribute("href"), painted);
+    await page.screenshot({ path: resolve(output, "monture-personnalisee-en-chevauchee.png") });
   });
   await run("forge-deux-armes-deux-paliers", async () => {
     await open("dev-forge");
@@ -497,6 +536,50 @@ try {
     await exercise.getByLabel("Coiffure", { exact: true }).waitFor();
     assert.notEqual(await exercise.getByLabel("Coiffure", { exact: true }).inputValue(), "ringed");
   });
+  await run("queen-hunt-cinquieme-palier", async () => {
+    await open("dev-queen-descent");
+    const scene = page.locator("[data-queen-descent]");
+    await scene.getByRole("button", { name: "Entrer dans la ruche", exact: true }).click();
+    for (let floor = 1; floor <= 5; floor++) {
+      const encounter = scene.locator("[data-descent-floor]");
+      assert.equal(await encounter.getAttribute("data-descent-floor"), String(floor));
+      assert.equal(await encounter.getAttribute("data-descent-queen"), String(floor === 5));
+      for (let i = 0; i < 18 && (await encounter.getAttribute("data-descent-enemy-health")) !== "0"; i++) {
+        const turn = Number(await encounter.getAttribute("data-descent-turn"));
+        const strike = scene.getByRole("button", { name: "Frapper à l’ouverture", exact: true });
+        if (await strike.isEnabled()) await strike.click();
+        else await scene.getByRole("button", { name: "Tenir la garde", exact: true }).click();
+        await scene.locator('[data-descent-turn="' + (turn + 1) + '"]').waitFor();
+      }
+      assert.equal(await encounter.getAttribute("data-descent-enemy-health"), "0");
+      if (floor < 5) await scene.getByRole("button", { name: "Descendre au palier suivant", exact: true }).click();
+    }
+    await scene.screenshot({ path: resolve(output, "queen-hunt-palier-05.png") });
+    await scene.getByRole("button", { name: "Remonter et archiver", exact: true }).click();
+    assert.match(await scene.locator("[data-queen-descent-last]").innerText(), /Remontée confirmée · 5 paliers sécurisés/);
+    assert.match(await scene.locator("[data-queen-descent-record]").innerText(), /Chitine archivée 5 · Fragments royaux 1/);
+    await page.locator("[data-dev-reset]").click();
+    await scene.getByRole("button", { name: "Entrer dans la ruche", exact: true }).waitFor();
+    assert.match(await scene.locator("[data-queen-descent-record]").innerText(), /Chitine archivée 0/);
+  });
+  await run("warp-1719-releve-et-retour", async () => {
+    await open("dev-warp-w04");
+    await page.getByRole("button", { name: /Engager le voyage/i }).click();
+    const field = page.locator("[data-warp-plains]");
+    await walkWarp(field, "plains", 4);
+    await field.locator('[data-plains-action="observed"]').click();
+    await walkWarp(field, "plains", 12);
+    const track = field.locator('[data-plains-action="tracked"]');
+    assert.equal(await track.isEnabled(), false);
+    await field.locator("[data-plains-crouch]").click();
+    await track.click();
+    await walkWarp(field, "plains", 0);
+    await field.locator('[data-plains-action="returned"]').click();
+    const register = page.locator("[data-warp-plains-register]");
+    await register.waitFor();
+    assert.match(await register.innerText(), /1719|empreintes/i);
+    await register.screenshot({ path: resolve(output, "warp-1719-releve.png") });
+  });
   await run("campagne-et-stockage-preserves", async () => {
     const data = await page.evaluate(() => ({
       saved: localStorage.getItem("qa.campagne-existante"), isles: localStorage.getItem("yautja.isles.profile.v1"),
@@ -507,6 +590,7 @@ try {
     assert.deepEqual(report.errors, []);
   });
   assert.deepEqual(report.failures.map(failure => failure.name), []);
+  if (selectedCases.size) assert.deepEqual(new Set(report.checks), selectedCases);
 } finally {
   await writeFile(resolve(output, "report.json"), JSON.stringify(report, null, 2) + "\n");
   await browser?.close();

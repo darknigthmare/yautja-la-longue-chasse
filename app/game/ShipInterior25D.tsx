@@ -3,8 +3,12 @@
 /* eslint-disable @next/next/no-img-element -- game sprites use their measured native alpha bounds */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import HunterRigPreview from "./HunterRigPreview";
+import { ShipBanner } from "./ShipAppearancePanel";
+import type { ShipPaint } from "./systems/shipAppearance";
 import { HUNTER_RIG_CANVAS } from "./hunterRig";
 import type { PhysicalShipDeckProps } from "./PhysicalShipDeck";
+import type { ShipTrophyExhibitV147 } from "./trophyHallExhibitsV147";
+import { DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147 } from "./systems/trophyDisplayPresentationV147";
 import { PHYSICAL_SHIP_STATIONS } from "./systems/physicalShipMotion";
 import type { PhysicalShipStationId } from "./systems/shipLevelLayout";
 import { controlActionShortcut } from "./controlBindingLabels";
@@ -75,11 +79,13 @@ const pointOnScreen = (point: ShipInterior25dPoint) => {
 /** The same eight services, on a real ground plane. All coordinates below are
  * physical floor coordinates until the one projection in the renderer. */
 type CampaignVoyages = { prepare?: () => void; travel?: () => void };
-export default function ShipInterior25D(props: PhysicalShipDeckProps & {
+export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trophyDisplays"> & {
   onOpenPersonalTrophyHall?: () => void;
   trophyHallSlots?: 4 | 6;
+  trophyDisplays?: readonly ShipTrophyExhibitV147[];
   onOpenLegacyArchive?: () => void;
   campaignVoyages?: CampaignVoyages;
+  activeShipPaint?: ShipPaint;
 }) {
   const {
     appearance, loadout, trophyDisplays = [], trophyHallSlots = 4, rankLabel = "Chasseur",
@@ -108,6 +114,7 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
   const helpId = useId();
   const planId = useId();
   const room = ROOMS[frame.roomId];
+  const galleryLight = frame.roomId === "trophy-hall" ? props.activeShipPaint?.trophyLight : null;
   const nearby = nearbyShipInterior25dInteraction(frame.roomId, frame.actor);
   const serviceNearby = nearby?.type === "service" ? nearby.station.id : null;
   const route = waypoint ? shipInterior25dRoomRoute(frame.roomId, waypoint) : [];
@@ -428,7 +435,10 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
     data-trophy-hall-slots={frame.roomId === "trophy-hall" ? trophyHallSlots : undefined}
     data-player-x={frame.actor.x.toFixed(2)} data-player-y={frame.actor.y.toFixed(2)} data-ship-navigation={frame.path.length > 0}
     data-ship-projection="homeworld-35" data-ship-nearby={serviceNearby ?? nearby?.type ?? "none"}
-    style={{ "--ship-accent": highContrast ? "#ffffff" : room.accent } as CSSProperties}>
+    style={{
+      "--ship-accent": highContrast ? "#ffffff" : room.accent,
+      "--ship-gallery-light": galleryLight ?? undefined,
+    } as CSSProperties}>
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>VAISSEAU DE CHASSE · {rankLabel}</p><h2>{room.label}</h2></div>
       <div className={styles.headingActions}><span>{room.deck === "upper" ? "PONT SUPÉRIEUR" : "PONT INFÉRIEUR"}</span>
@@ -442,6 +452,11 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
           <img data-ship-floor src={SHIP_INTERIOR_25D_FLOOR.src} alt="" draggable={false} />
         </div>
         <div className={styles.wallLight} style={{ top: WALL_HEIGHT - 4 }} aria-hidden="true" />
+        {galleryLight && <div className={styles.galleryLight} data-ship-gallery-light={galleryLight}
+          style={{ top: WALL_HEIGHT - 4 }} aria-hidden="true" />}
+        {frame.roomId === "galaxy-map" && props.activeShipPaint?.banner && (
+          <ShipBanner color={props.activeShipPaint.banner} className={styles.bridgeBanner} />
+        )}
         <div className={styles.floorRim} style={{ top: roomHeight - 26 }} aria-hidden="true" />
         <div className={styles.roomGlyph} aria-hidden="true">{String(ROOM_ORDER.indexOf(frame.roomId) + 1).padStart(2, "0")}</div>
         {room.fixtures.map(fixture => <Fixture key={fixture.id} fixture={fixture} actor={frame.actor}
@@ -459,8 +474,23 @@ export default function ShipInterior25D(props: PhysicalShipDeckProps & {
         {companions && <CompanionQuartersScene save={companions.save} site="personal" shipId={companions.selectedShipId} roomId={frame.roomId} />}
         {frame.roomId === "trophy-hall" && trophyDisplays.slice(0, trophyHallSlots).map((trophy, index) => {
           const left = trophyHallSlots === 6 ? 220 + index * 150 : 260 + index * 185;
-          return <div className={styles.trophy} data-ship-trophy-display={trophy.id} key={trophy.id} style={{ left, top: 50 }}>
-            <img src={trophy.image} alt={trophy.label} draggable={false} /><span>{trophy.label}</span>
+          const presentation = trophy.presentation;
+          const defaults = DEFAULT_TROPHY_DISPLAY_PRESENTATION_V147;
+          const lit = presentation && presentation.lighting !== defaults.lighting;
+          const mounted = presentation && (presentation.mount !== defaults.mount || presentation.support !== defaults.support);
+          const tinted = presentation && presentation.patina !== defaults.patina;
+          const exhibitStyle = { left, top: 50, ...(presentation ? {
+            "--trophy-patina": presentation.patina, "--trophy-support": presentation.support,
+            "--trophy-light": presentation.lighting, "--trophy-image": "url(" + JSON.stringify(trophy.image) + ")",
+          } : {}) } as CSSProperties;
+          return <div className={styles.trophy} data-ship-trophy-display={trophy.id} key={trophy.id} style={exhibitStyle}
+            data-ship-trophy-mount={mounted ? presentation?.mount : undefined} data-ship-trophy-light={lit || undefined}
+            data-ship-trophy-patina={tinted || undefined}>
+            {lit && <i className={styles.trophyLight} aria-hidden="true" />}
+            {mounted && <i className={styles.trophyMount} aria-hidden="true" />}
+            <img src={trophy.image} alt={trophy.label} draggable={false} />
+            {tinted && <i className={styles.trophyPatina} aria-hidden="true" />}
+            <span>{trophy.label}</span>
           </div>;
         })}
         {room.doors.map(door => {

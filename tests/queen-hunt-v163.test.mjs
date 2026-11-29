@@ -7,6 +7,7 @@ import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 const source = homeworldSceneSsrV78();
 const { defaultSave, normalizeSave, parseSaveImport, exportSave } = source.load("app/game/save.ts");
 const Q = source.load("app/game/systems/queenHuntV163.ts");
+const D = source.load("app/game/systems/queenDescent.ts");
 const { createClanChronicle } = source.load("app/game/systems/clanChronicle.ts");
 
 const owner = "2026-11-20T08:00:00.000Z";
@@ -41,13 +42,13 @@ test("accès : Elite + vaisseau requis ; Blooded refusé ; campagne révisée pa
   assert.equal(Q.evaluateQueenHuntAccessV163(revised, ship).allowed, false);
 });
 
-test("trois tailles reprises de la bible, Descente en données non jouable", () => {
+test("trois tailles reprises de la Bible et Descente indépendante", () => {
   assert.deepEqual(Q.QUEEN_HUNT_CONTRACTS_V163.map(c => c.size), ["petite", "moyenne", "grande"]);
   assert.deepEqual(Q.QUEEN_HUNT_CONTRACTS_V163.map(c => c.durationMinutes), [10, 18, 25]);
   assert.deepEqual(Q.QUEEN_HUNT_CONTRACTS_V163.map(c => c.rewardHonorProposed), [400, 700, 1100]);
   assert.match(Q.QUEEN_HUNT_CONTRACTS_V163[0].content, /reine jeune/);
   assert.match(Q.QUEEN_HUNT_CONTRACTS_V163[2].queen, /reine adulte/);
-  assert.equal(Q.QUEEN_HUNT_DESCENT_V163.playable, false);
+  assert.equal(Q.QUEEN_HUNT_DESCENT_V163.playable, true);
   assert.equal(Q.QUEEN_HUNT_DESCENT_V163.queenEveryFloors, 5);
   const save = eliteLegacySave();
   for (const contract of Q.QUEEN_HUNT_CONTRACTS_V163) {
@@ -140,19 +141,71 @@ test("rendu SSR du panneau et intégration au pont et au règlement de chasse", 
   const Panel = "app/game/QueenHuntPanelV163.tsx";
   const save = eliteLegacySave();
   const state = settle(Q.takeQueenHuntContractV163(null, save, ship, "queen-hunt-petite", at).state, "success", 80, "run-ssr", 5).state;
-  const html = source.render(Panel, { access: { allowed: true, missing: [] }, state, nextEncounterShowsXeno: false, busy: false,
-    onTake() {}, onAbandon() {}, onLaunch() {}, onClose() {} });
+  const html = source.render(Panel, { access: { allowed: true, missing: [] }, descentAccess: { allowed: true, missing: [] }, state, nextEncounterShowsXeno: false, busy: false,
+    onTake() {}, onAbandon() {}, onLaunch() {}, onDescent() {}, onClose() {} });
   for (const size of ["petite", "moyenne", "grande"]) assert.match(html, new RegExp(`data-queen-hunt-size="${size}"`));
-  assert.match(html, /Non jouable dans cette version/);
+  assert.match(html, /Entrer dans la ruche/);
   assert.match(html, /aucune reine n’apparaît/);
   assert.match(html, /data-first-queen-resolved="non_resolu"/);
   assert.match(html, /Petite ruche · réussi · score 80/);
   const locked = source.render(Panel, { access: { allowed: false, missing: ["Rang requis : Elite"] }, state: null, nextEncounterShowsXeno: true,
-    busy: false, onTake() {}, onAbandon() {}, onLaunch() {}, onClose() {} });
+    descentAccess: { allowed: false, missing: ["Rang requis : Elite"] }, busy: false, onTake() {}, onAbandon() {}, onLaunch() {}, onDescent() {}, onClose() {} });
   assert.match(locked, /Rang requis : Elite/);
   assert.match(locked, /disabled=""/);
   const client = readFileSync(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
   assert.match(client, /const QueenHuntPanelV163 = React\.lazy\(\(\) => import\("\.\/QueenHuntPanelV163"\)\)/);
   assert.match(client, /data-open-queen-hunt-v163/);
   assert.match(client, /settleQueenHuntMissionV163\(current\.queenHuntV163, result,/);
+});
+
+test("Descente : cinq paliers, reine, reprise et extraction sans toucher au jalon ou à l’inventaire", () => {
+  const save = eliteLegacySave();
+  const entered = Q.playQueenDescentV163(null, save, ship, "enter", 0);
+  assert.equal(entered.accepted, true);
+  let state = entered.state;
+  const advance = (action) => {
+    const updated = Q.playQueenDescentV163(state, save, ship, action, state.descent.revision);
+    assert.equal(updated.changed, true, updated.message);
+    state = updated.state;
+  };
+  assert.equal(Q.playQueenDescentV163(state, save, ship, "advance", state.descent.revision).changed, false);
+  assert.equal(Q.takeQueenHuntContractV163(state, save, ship, "queen-hunt-petite", at).accepted, false);
+  assert.equal(Q.playQueenDescentV163(state, save, ship, "extract", 0).changed, false);
+  for (let floor = 1; floor <= 5; floor++) {
+    assert.equal(state.descent.run.floor, floor);
+    for (let turn = 0; turn < 18 && state.descent.run?.enemyHealth; turn++) {
+      const { lane, turn: encounterTurn } = state.descent.run;
+      const pattern = D.queenDescentDanger(floor, encounterTurn);
+      assert.equal(pattern.queen, floor === 5);
+      advance(lane === pattern.opening ? "strike" : "guard");
+    }
+    assert.equal(state.descent.run?.enemyHealth, 0);
+    if (floor < 5) advance("advance");
+  }
+  const persisted = normalizeSave({ ...save, queenHuntV163: state });
+  assert.deepEqual(persisted.queenHuntV163.descent, state.descent);
+  state = persisted.queenHuntV163;
+  advance("extract");
+  assert.deepEqual(state.descent.last, { outcome: "extracted", cleared: 5 });
+  assert.equal(state.descent.bestExtracted, 5);
+  assert.equal(state.descent.chitine, 5);
+  assert.equal(state.descent.fragments, 1);
+  assert.equal(state.firstQueenResolved.value, "non_resolu");
+  assert.equal(state.results.length, 0);
+  assert.deepEqual(normalizeSave({ ...save, queenHuntV163: state }).inventory, persisted.inventory);
+});
+
+test("Descente : accès, conflits de contrat et repli sans prise", () => {
+  const save = eliteLegacySave();
+  const taken = Q.takeQueenHuntContractV163(null, save, ship, "queen-hunt-petite", at);
+  assert.equal(Q.playQueenDescentV163(taken.state, save, ship, "enter", 0).accepted, false);
+  assert.equal(Q.playQueenDescentV163(null, save, { personalShipAvailable: false }, "enter", 0).accepted, false);
+  const state = { ...D.emptyQueenDescent(), revision: 27, run: { floor: 5, turn: 1, lane: 1, health: 1, enemyHealth: 9 } };
+  const lost = D.advanceQueenDescent(state, "guard", 27).state;
+  assert.equal(lost.run, null);
+  assert.deepEqual(lost.last, { outcome: "lost", cleared: 4 });
+  assert.equal(lost.chitine, 0);
+  assert.equal(lost.fragments, 0);
+  assert.equal(D.parseQueenDescent({ ...lost, fragments: 1 }), null);
+  assert.deepEqual(D.parseQueenDescent(lost), lost);
 });

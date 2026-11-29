@@ -116,8 +116,10 @@ import { createHomeworldPassageV67, normalizeHomeworldPassageV67, canEnterHomewo
 import { recordNpcMissionReportV66 } from "./systems/homeworldNpcMissionsV66";
 import { createGameReserveV66, createGameReserveV104, createGameReserveV107, createGameReserveV108, createGameReserveV109, canAdvanceGameReserveV66, type GameReserveV66State, type GameReserveChoiceV109 } from "./systems/gameReserveV66";
 import { mainMenuModeAccessV81, mainMenuBrowserShipContextV81 } from './systems/mainMenuModesV81';
+import { reserveSurveyAccess, runReserveSurvey, type ReserveSurveyCommand, type ReserveSurveyResponse } from "./systems/reserveSurvey";
 import { abandonQueenHuntContractV163, emptyQueenHuntV163, evaluateQueenHuntAccessV163, normalizeQueenHuntV163,
-  QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
+  playQueenDescentV163, QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
+import type { QueenDescentAction } from './systems/queenDescent';
 import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparationFleetV88, type ShipPreparationObservationV88, type ShipPreparationResultV88 } from './systems/shipPreparationV88';
 import { actSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { advanceWarNarrativeR2M035, type WarNarrativeCommandR2M035 } from "./systems/warNarrativeR2M035";
@@ -209,6 +211,8 @@ import {
 import { PIT_FIRST_EDITION_FIGHTER_IDS } from "./systems/pitFirstEdition";
 import { normalizePitHonorRouteV1, type PitHonorRouteRequestV1 } from "./systems/pitHonorGalleryV1";
 import V6AtlasSprite from "./V6AtlasSprite";
+import { repaintShip, shipPaintFor, shipPaintMatches, type ShipPaint } from "./systems/shipAppearance";
+import { actAtPlayerAnchorage, hasPlayerAnchorageRank, openPlayerAnchorage, type AnchorageAction } from "./systems/playerAnchorage";
 import {
   DEFAULT_SHIP_ID,
   isShipId,
@@ -292,6 +296,7 @@ import {
   enemyTrophyGameplayForEnemyId,
 } from "./enemyTrophyGameplayV18";
 import { trophyWallVisualForDefinitionId } from "./trophyVisualRegistry";
+import { personalShipTrophyExhibitsV147 } from "./trophyHallExhibitsV147";
 import {
   ARMORS,
   CODEX_ENTRIES,
@@ -411,10 +416,12 @@ const LegacyFinaleSceneR2 = React.lazy(() => import("./LegacyFinaleSceneR2"));
 const HomeworldRegionalLoopM014 = React.lazy(() => import("./HomeworldRegionalLoopM014"));
 const HomeworldPassageV67 = React.lazy(() => import("./HomeworldPassageV67"));
 const GameReserveV66 = React.lazy(() => import("./GameReserveV66"));
+const ReserveSurveyPanel = React.lazy(() => import("./ReserveSurveyPanel"));
 const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
 const PitCanvas = React.lazy(() => import("./PitExperienceV79"));
 const PitNarrativeTrials = React.lazy(() => import("./PitNarrativeTrials"));
 const ShipHub = React.lazy(() => import("./ShipHub"));
+const PlayerAnchorage = React.lazy(() => import("./PlayerAnchorage"));
 const BuriedCradleScene = React.lazy(() => import('./BuriedCradleScene'));
 const BuriedCradleApproach = React.lazy(() => import('./BuriedCradleApproach'));
 const ClanShipHub = React.lazy(() => import("./ClanShipHub"));
@@ -459,6 +466,7 @@ type Screen =
   | "homeworld-passage-v67"
   | "game-reserve"
   | "ship-acquisition-v89"
+  | "player-anchorage"
   | "first-interstellar-v173"
   | "earth-okavango-v171"
   | "title"
@@ -2222,7 +2230,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (pendingTrophyCommitRef.current) {
@@ -2232,7 +2240,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (pending) {
       const recovered = reconcileSaveWrite(pending.attempt, current.createdAt);
@@ -2664,6 +2672,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast('Recharge confirmée. La réserve auxiliaire du vaisseau est à 100.');
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, persistSocialProgress, resumableHunt, screen, settingsOpen]);
 
+  const commitShipAppearance = useCallback((shipId: ShipId, expected: ShipPaint, draft: ShipPaint) => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "ship" ||
+        settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
+        activeHuntSessionRef.current || resumableHunt || current.planetArrival) return false;
+    const fleet = loadShipProgression(current);
+    if (fleet.selectedShipId !== shipId || !shipPaintMatches(shipPaintFor(current.shipAppearance, shipId), expected)) {
+      setToast("La coque ou sa livrée a changé. Rouvre le hangar pour actualiser l’aperçu.");
+      return false;
+    }
+    const shipAppearance = repaintShip(current.shipAppearance, shipId, draft);
+    if (!shipAppearance || !persistSocialProgress({ shipAppearance })) return false;
+    setToast("Livrée enregistrée pour cette coque.");
+    return true;
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt,
+    persistSocialProgress, resumableHunt, screen, settingsOpen]);
+
   // Research is awarded only from a real trophy/rite/mission receipt and
   // confirmed by the existing transactional campaign-save writer.
   const claimGauntletResearchV134 = (id:string):boolean=>{
@@ -2925,6 +2950,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         !canAdvanceGameReserveV66(current.gameReserveV66, state)) return false;
     return persistSocialProgress({ gameReserveV66: state });
   }, [entry.ownerCreatedAt, persistSocialProgress]);
+
+  const orderReserveSurvey = useCallback((command: ReserveSurveyCommand): ReserveSurveyResponse => {
+    const current = saveRef.current;
+    const result = runReserveSurvey(current.reserveSurvey, command, current, mainMenuBrowserShipContextV81(current));
+    if (!result.ok) return result;
+    return persistSocialProgress({ reserveSurvey: result.state })
+      ? { ok: true, message: result.message }
+      : { ok: false, message: "Le relevé n’a pas été sauvegardé. Réessaie depuis le dossier." };
+  }, [persistSocialProgress]);
 
   // The shared intervention clock advances only in active hubs/navigation.
   // It never erases a warrant and does not write once per animation frame.
@@ -3651,6 +3685,25 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const earthAccessV171 = earthOkavangoAccessV171(save, selectedShipId);
   const earthViewV171 = useMemo(() => inspectEarthOkavangoV171(save.earthV171, save.createdAt).view,
     [save.earthV171, save.createdAt]);
+  const goPlayerAnchorage = () => {
+    const current = saveRef.current;
+    if (screen !== "deck" || !voyageContextAvailable(current) || !hasPlayerAnchorageRank(current)) return;
+    if (!current.playerAnchorage && !persistSocialProgress({ playerAnchorage: openPlayerAnchorage() })) {
+      setToast("Arrivée en attente de la sauvegarde. Réessaie depuis le pont.");
+      return;
+    }
+    go("player-anchorage");
+  };
+
+  const commandPlayerAnchorage = (action: AnchorageAction) => {
+    const current = saveRef.current;
+    if (screen !== "player-anchorage" || !voyageContextAvailable(current) ||
+        !hasPlayerAnchorageRank(current) || !current.playerAnchorage) return;
+    const playerAnchorage = actAtPlayerAnchorage(current.playerAnchorage, action);
+    if (playerAnchorage && !persistSocialProgress({ playerAnchorage }))
+      setToast("Le relevé du poste attend la confirmation de la sauvegarde.");
+  };
+
   const openEarthV171 = () => {
     const current = saveRef.current;
     if (screen !== "map" || !voyageContextAvailable(current)) return;
@@ -3751,6 +3804,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // V163 — Queen Hunt : prise, abandon et départ d'un contrat de ruche.
   const queenHuntBusy = campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !!save.planetArrival;
   const queenHuntAccess = evaluateQueenHuntAccessV163(save, mainMenuBrowserShipContextV81(save));
+  const queenDescentAccess = evaluateQueenHuntAccessV163(save, mainMenuBrowserShipContextV81(save), 'descent');
   const openQueenHunt = useCallback(() => {
     const current = saveRef.current;
     const state = normalizeQueenHuntV163(current.queenHuntV163, current.createdAt) ?? (current.queenHuntV163 == null ? emptyQueenHuntV163(current.createdAt) : null);
@@ -3765,6 +3819,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const update = takeQueenHuntContractV163(current.queenHuntV163, current, mainMenuBrowserShipContextV81(current), contractId, new Date().toISOString());
     if (update.accepted && update.changed && !persistSocialProgress({ queenHuntV163: update.state })) {
       setToast("Contrat non confirmé par la sauvegarde."); return;
+    }
+    setToast(update.message);
+  }, [persistSocialProgress]);
+  const playQueenDescent = useCallback((action: QueenDescentAction, revision: number) => {
+    const current = saveRef.current;
+    const update = playQueenDescentV163(current.queenHuntV163, current, mainMenuBrowserShipContextV81(current), action, revision);
+    if (update.changed && !persistSocialProgress({ queenHuntV163: update.state })) {
+      setToast("Progression dans la ruche à confirmer par la sauvegarde.");
+      return;
     }
     setToast(update.message);
   }, [persistSocialProgress]);
@@ -4685,10 +4748,26 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue ||
       !!pendingTrophyCommitRef.current || !!pendingSocialWriteRef.current ||
       !!pendingTerminalRunRef.current) return false;
+    const current = saveRef.current;
+    if (action.kind === "style-display") {
+      if (!gameFocusedV89 || !atPersonalTrophyHall || trophyWorkshop || resumableHunt || activeHuntSessionRef.current) return false;
+      const snapshot = loadSaveWithStatus();
+      const storedPlacement = snapshot.save.trophyUsagesV147?.assignments[action.trophyId];
+      const openPlacement = current.trophyUsagesV147?.assignments[action.trophyId];
+      if (snapshot.source !== "primary" || snapshot.save.createdAt !== current.createdAt || snapshot.save.updatedAt !== current.updatedAt ||
+          JSON.stringify(storedPlacement) !== JSON.stringify(openPlacement)) {
+        setToast("La campagne a changé. Recharge-la avant de modifier la présentation.");
+        return false;
+      }
+    }
     const result = commitHunterCustomizationV146({
-      current: saveRef.current,
+      current,
       expectedOwnerCreatedAt: entry.ownerCreatedAt,
-      apply: current => applyTrophyUsageV147(current, action, undefined, { atPersonalTrophyHall }),
+      apply: candidate => applyTrophyUsageV147(candidate, action, undefined, {
+        atPersonalTrophyHall,
+        personalShipDisplayVisible: action.kind === "style-display" &&
+          personalShipTrophyExhibitsV147(candidate).some(exhibit => exhibit.id === action.trophyId),
+      }),
       write: next => writeSaveWithStatus(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
@@ -4706,7 +4785,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-      entry.ownerCreatedAt, playSound, atPersonalTrophyHall]);
+      entry.ownerCreatedAt, playSound, atPersonalTrophyHall, gameFocusedV89, trophyWorkshop, resumableHunt]);
 
   const refitTrophyHall = useCallback((command: Extract<MobilityCommand, { type: "refit-trophy-hall" }>) => {
     const current = saveRef.current;
@@ -5209,13 +5288,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     [save.trophies],
   );
   const trophyAssignments = save.trophyUsagesV147?.assignments;
-  const deckTrophyDisplays = useMemo(() => trophyRecords.flatMap((trophy) => {
-    if (!isPersonalShipTrophyDisplayV147(trophyAssignments?.[trophy.id])) return [];
-    const visual = trophyWallVisualForDefinitionId(trophy.definitionId) ??
-      enemyTrophyGameplayForDefinitionId(trophy.definitionId);
-    if (!visual) return [];
-    return [{ id: trophy.id, label: visual.name, image: visual.runtimeUrl }];
-  }), [trophyAssignments, trophyRecords]);
+  const deckTrophyDisplays = useMemo(() => personalShipTrophyExhibitsV147(save), [save]);
   const resumableMission = resumableHunt
     ? MISSIONS.find(({ id }) => id === resumableHunt.missionId) ?? null
     : null;
@@ -5497,7 +5570,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "queen-hunt" && (
         <Suspense fallback={<DeferredGameScreen />}>
-          <QueenHuntPanelV163 access={queenHuntAccess}
+          <QueenHuntPanelV163 access={queenHuntAccess} descentAccess={queenDescentAccess} onDescent={playQueenDescent}
             state={normalizeQueenHuntV163(save.queenHuntV163, save.createdAt)}
             nextEncounterShowsXeno={isEnemyV7RosterEncounter(QUEEN_HUNT_SUPPORT_MISSION_V163, save.missionProgress[QUEEN_HUNT_SUPPORT_MISSION_V163].attempts)}
             busy={queenHuntBusy} onTake={takeQueenHunt} onAbandon={abandonQueenHunt} onLaunch={launchQueenHunt}
@@ -5510,6 +5583,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <div className="screen-safe">
             <Suspense fallback={<DeferredGameScreen />}>
               <ClanChroniclePanel save={save} onGameReserveV66={openGameReserveV66} onClose={() => go(chronicleReturnScreen)}
+                reserveSurveyPanel={<ReserveSurveyPanel save={save} onOrder={orderReserveSurvey}
+                  blocked={reserveSurveyAccess(save, mainMenuBrowserShipContextV81(save))}
+                  disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt} />}
                 onQuatzaCommand={onQuatzaCommand} onBloodedTempleCommand={onBloodedTempleCommandV174} onEliteRecognitionCommand={onEliteRecognitionCommandV174}
                 quatzaSuspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || !gameFocusedV89}
                 onPassageCommand={onElderPassageCommand} onMentoringCommand={onElderMentoringCommand} onAssemblyCommand={onElderAssemblyCommand} onMasteryCommand={onEliteMasteryCommand}
@@ -5676,6 +5752,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             access={firstJourneyAccess(save)} onAction={onFirstInterstellarAction} onExit={() => go('deck')}
             onOpenSettings={() => setSettingsOpen(true)} />
         </Suspense>
+      </section>}
+      {screen === "player-anchorage" && save.playerAnchorage && <section className="screen panel-screen">
+        <div className="screen-safe">
+          <Suspense fallback={<DeferredGameScreen />}>
+            <PlayerAnchorage key={save.createdAt} state={save.playerAnchorage} appearance={save.appearance} loadout={save.loadout}
+              suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
+              onAction={commandPlayerAnchorage} onBack={() => go("deck")} />
+          </Suspense>
+        </div>
       </section>}
       {screen === 'ship-acquisition-v89' && <section inert={settingsOpen} data-ship-acquisition-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
@@ -5933,6 +6018,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <button type="button" className="ghost-button" onClick={() => go("ship")}>
                   Console du vaisseau
                 </button>
+                {hasPlayerAnchorageRank(save) && <button type="button" className="ghost-button" data-player-anchorage-entry
+                  onClick={goPlayerAnchorage} disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt ||
+                    !!(save.clanShipDocking && save.clanShipDocking.status !== "free-flight")}>
+                  {save.playerAnchorage?.commissioned ? "Retour à l’Ancrage" : save.playerAnchorage ? "Reprendre le relevé de l’Ancrage" : "Ancrage privé · rejoindre le quai"}
+                </button>}
                 <button type="button" className="ghost-button" onClick={openClanShip}
                   disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt}>
                   {save.clanShipDocking?.status === "docked" ? "Clan Ship AVP · amarrage en cours" : "Clan Ship AVP · vaisseau-mère"}
@@ -5961,7 +6051,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   Warp · expéditions temporelles
                 </button>
                 <button type="button" className="ghost-button" data-open-queen-hunt-v163 disabled={queenHuntBusy} onClick={openQueenHunt}>
-                  Queen Hunt · contrats de ruche{queenHuntAccess.allowed ? "" : " (fermé)"}
+                  Queen Hunt · Contrats et Descente{queenHuntAccess.allowed || queenDescentAccess.allowed ? "" : " (fermé)"}
                 </button>
                 <button type="button" className="ghost-button" data-open-buried-cradle
                   disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt}
@@ -5987,6 +6077,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <ShipInterior25D
                 appearance={save.appearance}
                 loadout={save.loadout}
+                activeShipPaint={shipPaintFor(save.shipAppearance, selectedShipId)}
                 cradleReturn={{ save, selectedShipId, onAction: commitCradleReturn }}
                 trophyDisplays={deckTrophyDisplays}
                 trophyHallSlots={mobilityTrophyHallSlots(save.mobilityV1)}
@@ -6072,6 +6163,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             }
             onOpenPit={openPit}
             onApplyLoadout={applyShipLoadout}
+            onShipAppearanceChange={commitShipAppearance}
             onSelectedShipChange={setSelectedShipId}
             lockShipSelection={!!resumableHunt}
             onNotify={setToast}
@@ -6132,6 +6224,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             suspended={settingsOpen || trophyWorkshop !== null}
             missionProgress={save.missionProgress}
             selectedShipId={selectedShipId}
+            shipHullPaint={shipPaintFor(save.shipAppearance, selectedShipId).hull}
             controlBindings={save.settings.controlBindings}
             initialState={galaxyNavigationState}
             onStateChange={setGalaxyNavigationState}
@@ -7382,7 +7475,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                         trophy={trophy}
                         disabled={pendingTrophyCommit !== null || settingsOpen || campaignSaveBusy ||
                           archiveTransferBusy || !!archiveRecoveryIssue}
-                        station={{ atPersonalTrophyHall }}
+                        station={{ atPersonalTrophyHall, personalShipDisplayVisible:
+                          deckTrophyDisplays.some(exhibit => exhibit.id === trophy.id) }}
                         onApply={commitTrophyUsageV147}
                       />
                     </article>

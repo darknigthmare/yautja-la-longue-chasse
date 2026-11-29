@@ -1,0 +1,45 @@
+.panel {
+  display: grid;
+  gap: 16px;
+  max-width: 1240px;
+  margin: auto;
+  padding: clamp(16px, 4vw, 44px);
+  background: #0e1617;
+  border: 1px solid #68624e;
+  color: #e8dfc7;
+}
+
+.header, .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.header p, .header h1, .instructions p, .instructions h2 { margin: 0; }
+.header p { color: #c1b28f; }
+.deck { position: relative; height: clamp(145px, 27vw, 290px); overflow: hidden; isolation: isolate; background: #0a1011; }
+.wall, .floor { position: absolute; inset: 0; pointer-events: none; }
+.wall { background-position: center; background-size: 55%; filter: brightness(.63) saturate(.7); }
+.floor {
+  top: 68%;
+  background-position: center;
+  background-size: 36%;
+  border-top: 2px solid #997f55;
+  filter: brightness(.52) saturate(.66);
+}
+.station {
+  position: absolute; left: calc(12.5% + var(--station-index) * 25%); bottom: 27%; width: 24%;
+  height: 52%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+}
+.station img { width: 100%; height: 100%; object-fit: contain; object-position: center 70%; filter: drop-shadow(0 4px 3px #0008); }
+.station span { padding: 2px 4px; background: #111715e6; font-size: clamp(9px, 1.15vw, 14px); text-align: center; }
+.walker {
+  position: absolute;
+  left: calc(12.5% + var(--station-index) * 25%);
+  bottom: -4%;
+  transform: translateX(-50%);
+  transition: left 180ms ease-out;
+  pointer-events: none;
+}
+.footMarker {
+  position: absolute; left: 50%; bottom: 19%; width: 46px; height: 12px;
+  transform: translateX(-50%); border-radius: 50%; background: #050908b0; filter: blur(3px);
+}
+.instructions { display: grid; align-items: start; justify-items: start; gap: 10px; }
+.controls button, .header button, .instructions button { min-height: 42px; }
+@media (prefers-reduced-motion: reduce) { .walker { transition: none; } }

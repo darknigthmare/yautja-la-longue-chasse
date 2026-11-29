@@ -22,3 +22,4 @@
 .portrait figcaption { font-size: .78rem; color: #b5bcaf; line-height: 1.45; }
 .form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-size: .84rem; }
 .form input { min-height: 2.75rem; padding: .3rem .6rem; border: 1px solid #56645178; background: #0d1410; color: inherit; max-width: 100%; }
+

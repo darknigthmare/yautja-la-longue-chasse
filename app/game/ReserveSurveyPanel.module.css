@@ -1,0 +1,72 @@
+.panel {
+  display: grid;
+  gap: .75rem;
+  margin-block: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #696454;
+  border-radius: .65rem;
+  background: #201e18;
+  color: #faf4df;
+}
+.panel h3,
+.panel p {
+  margin: 0;
+}
+.panel label,
+.panel select,
+.panel button {
+  width: fit-content;
+}
+.panel select {
+  max-width: 100%;
+}
+.panel label select {
+  margin-inline-start: .5rem;
+}
+.scene {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(13rem, 34vw, 22rem);
+  background-color: #362b20;
+  background-position: center;
+  background-size: cover;
+  border: 1px solid #9a8870;
+  border-radius: .4rem;
+}
+.panel :focus-visible {
+  outline: 3px solid #f9dca2;
+  outline-offset: 2px;
+}
+.track {
+  position: absolute;
+  height: .3rem;
+  background-color: #a89775;
+}
+.landmark {
+  position: absolute;
+  display: inline-grid;
+  place-items: center;
+  transform: translate(-50%, -2.6rem);
+  min-width: 1.7rem;
+  min-height: 1.7rem;
+  padding-inline: .22rem;
+  border: 1px solid #e8d8b5;
+  border-radius: .28rem;
+  background-color: #242117;
+  color: #faf4df;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.landmark[data-target="true"] {
+  background-color: #f8d98d;
+  color: #241a0b;
+}
+.landmark[data-placed="true"] {
+  border-style: double;
+  background-color: #24442a;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}

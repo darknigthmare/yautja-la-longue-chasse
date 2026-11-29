@@ -205,9 +205,13 @@ test("V147 trophy wall wires the usages through the durable campaign write", () 
   const client = read("app/game/GameClient.tsx");
   assert.match(client, /<TrophyUsageSummaryV147 save=\{save\}/);
   assert.match(client, /<TrophyUsageControlsV147/);
-  assert.match(client, /applyTrophyUsageV147\(current, action, undefined, \{ atPersonalTrophyHall \}\)/);
+  assert.match(client, /applyTrophyUsageV147\(candidate, action, undefined, \{\s+atPersonalTrophyHall,/);
+  assert.match(client, /personalShipTrophyExhibitsV147\(candidate\)\.some\(exhibit => exhibit.id === action.trophyId\)/);
   assert.match(client, /onOpenPersonalTrophyHall=\{\(\) => openStationScreen\("trophies", "deck", undefined, true\)\}/);
-  assert.match(client, /if \(!isPersonalShipTrophyDisplayV147\(trophyAssignments\?\.\[trophy\.id\]\)\) return \[\]/);
+  assert.match(client, /const deckTrophyDisplays = useMemo\(\(\) => personalShipTrophyExhibitsV147\(save\), \[save\]\)/);
+  const placements = read("app/game/trophyHallExhibitsV147.ts");
+  assert.match(placements, /if \(!isPersonalShipTrophyDisplayV147\(assignment\)\) return \[\]/);
+  assert.match(placements, /\.slice\(0, mobilityTrophyHallSlots\(save\.mobilityV1\)\)/);
   const interior = read("app/game/ShipInterior25D.tsx");
   assert.match(interior, /if \(actual\.type === "service"\) \{ openService\(actual\.station\.id, true\)/);
   assert.match(interior, /data-ship-shortcut=\{station\.id\}[^>]*onClick=\{\(\) => openService\(station\.id\)\}/);

@@ -21,6 +21,8 @@ import { useShipServiceCommitV94, observeShipNotificationV94 } from "./useShipSe
 import type { ShipTrainingReceiverV94 } from "./systems/shipTrainingAcknowledgementV94";
 import { useMenuGamepad } from "./useMenuGamepad";
 import ShipRecoveredGalleryV85 from "./ShipRecoveredGalleryV85";
+import ShipAppearancePanel from "./ShipAppearancePanel";
+import { shipPaintFor, type ShipPaint } from "./systems/shipAppearance";
 import ShipOperationsPanelV85, { type ShipOperationPresentationV85 } from "./ShipOperationsPanelV85";
 import DialogueBibleReaderV85, { type DialogueBibleSourceV85 } from "./DialogueBibleReaderV85";
 import {
@@ -174,6 +176,7 @@ export interface ShipHubProps {
   onProgressionChange?: ShipTrainingReceiverV94;
   onSelectedShipChange?: (shipId: ShipId) => void;
   lockShipSelection?: boolean;
+  onShipAppearanceChange?: (shipId: ShipId, expected: ShipPaint, draft: ShipPaint) => boolean;
   onRoomChange?: (roomId: ShipRoomId) => void;
   onOpenDeck?: () => void;
   onOpenMap: () => void;
@@ -258,6 +261,7 @@ export default function ShipHub({
   onProgressionChange,
   onSelectedShipChange,
   lockShipSelection = false,
+  onShipAppearanceChange,
   onRoomChange,
   onOpenDeck,
   onOpenMap,
@@ -1086,6 +1090,15 @@ export default function ShipHub({
         <div style={styles.contentGrid}>
           <div className="hub-room-panel" style={styles.roomPanel}>
             <div inert={shipFlightActive}>
+            {activeRoomId === "hangar" && onShipAppearanceChange && (
+              <ShipAppearancePanel
+                key={save.createdAt + ":" + progression.selectedShipId}
+                shipId={progression.selectedShipId}
+                savedPaint={shipPaintFor(save.shipAppearance, progression.selectedShipId)}
+                disabled={suspended || !sidecarReady || !recoveryReady || lockShipSelection || trainingSession !== null || shipInspectionActive}
+                onApply={(expected, draft) => onShipAppearanceChange(progression.selectedShipId, expected, draft)}
+              />
+            )}
             <RoomSummary
               roomId={activeRoomId}
               save={save}

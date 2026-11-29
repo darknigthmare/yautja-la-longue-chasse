@@ -74,6 +74,9 @@ Suite de l'[Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121
 - **Récompenses :** trophée signature, composants de drone.
 
 ### T-CT-02A — Les peaux (Sundarbans)
+
+**Raccord jouable.** Le Registre terrestre mène au repérage du chenal. Le chasseur évite le pêcheur par la canopée, écoute au ponton à marée haute et relève l’accès sous les pilotis à marée basse. La marée, les témoignages et les relevés se rechargent à l’endroit exact dans le journal de la coque. Le retour aux racines permet d’archiver le relevé. Le combat contre Sahl, sa fuite et les récompenses de chasse restent à produire.
+
 - **Histoire :** Viktor Sahl achète les peaux de tigre aux braconniers locaux et les fait passer par la mer.
 - **Briefing :** « Ici la terre et l'eau changent de place quatre fois par jour. Celui qui ne lit pas la marée y laisse sa vie. »
 - **Dépôt :** racines de palétuviers (S1) ; île de la tigresse (S4, risqué).
@@ -104,6 +107,9 @@ Suite de l'[Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121
 - **Récompenses :** trophée signature si combat légitime, ou gravure de masque « la Marée ».
 
 ### T-CT-03A — Les incendiaires (Pantanal)
+
+**Raccord jouable.** Le chasseur choisit la forêt-galerie ou le bras de rivière. La fumée sature le thermique et le front gagne la prairie à chaque traversée. Il peut ouvrir la vanne d’irrigation à la ferme, lire les bidons et repérer la piste du pick-up depuis le bras d’eau. Le dépôt de secours reste accessible si la forêt est coupée. Les gestes et le rapport de retour sont enregistrés dans le journal de la coque. Le combat contre Rourke, sa fuite et le trophée restent à produire.
+
 - **Histoire :** Dalton Rourke brûle les terres pour les revendre ; ses hommes allument les feux, les armes à la main.
 - **Briefing :** « Ici, des Oomans mettent le feu à leur propre monde. Le feu brouille ta vision. Tu chasseras à l'odeur. »
 - **Dépôt :** forêt-galerie (S1) ; bras de rivière (S6).

@@ -241,3 +241,25 @@ test('adoption de l’élevage : preuve complète, devis exact et débit unique'
  assert.equal(Object.hasOwn(mount(legacy).proof, 'adoptionMarks'), false);
  assert.equal(mt.inspectMountsV153(legacy.mountsV153, OWNER).status, 'valid');
 });
+
+test("les trois réglages de la monture sont durables, locaux et sans effet sur le lien", () => {
+ const s=recruited();
+ const original=s.mountsV153.mounts[0];
+ assert.equal(Object.hasOwn(original,'appearance'),false);
+ const appearance={coat:'#735ac0',marking:'spots',harness:'#43cda2'};
+ const action={type:'customize',mountId:'kha_rha',appearance};
+ act(s,{...action,mountId:'sand_mauler'},false);
+ act(s,{...action,appearance:{...appearance,marking:'unknown'}},false);
+ act(s,{...action,expectedRevision:0},false);
+ act(withSession(s),action,false);
+ const changed=act(s,action).save;
+ const saved=mt.inspectMountsV153(JSON.parse(JSON.stringify(changed.mountsV153)),OWNER);
+ assert.equal(saved.status,'valid');
+ assert.equal(changed.profile.clanMarks,s.profile.clanMarks);
+ assert.deepEqual(saved.state.mounts[0],{...original,appearance:{coat:'#735AC0',marking:'spots',harness:'#43CDA2'}});
+ const parsed=saves.parseSaveImport(JSON.stringify(changed));
+ assert.ok(parsed.save,parsed.failure);
+ assert.deepEqual(parsed.save.mountsV153.mounts[0],saved.state.mounts[0]);
+ const reset=act(parsed.save,{...action,appearance:{coat:null,marking:'none',harness:null}}).save;
+ assert.deepEqual(reset.mountsV153.mounts[0],original);
+});

@@ -732,6 +732,7 @@ export interface SaveGame {
   /** Physical city/biome connector; separate from expedition evidence. */
   homeworldPassageV67?: HomeworldPassageStateV67 | null;
   gameReserveV66?: GameReserveV66State | null;
+  reserveSurvey?: import("./systems/reserveSurvey").ReserveSurveyRecord | null;
   /** Physical station inspections only; no hull acquisition or travel credit. */
   shipPreparationV88?: ShipPreparationStateV88 | null;
   /** Owner-bound physical shipyard work; no ownership without real rights. */
@@ -749,6 +750,8 @@ export interface SaveGame {
   /** Explicit campaign recruitment and readiness; never the tutorial's Saar/Vek duo. */
   expeditionRoster?: import("./systems/planetInsertion").ExpeditionRoster | null;
   shipInsertionEnergy?: import("./systems/shipInsertionEnergy").ShipInsertionEnergy | null;
+  shipAppearance?: import("./systems/shipAppearance").ShipAppearance;
+  playerAnchorage?: import("./systems/playerAnchorage").PlayerAnchorage;
   /** V134: versioned cosmetic gauntlet, research claims and owner binding; older saves may omit. */
   gauntletV134?: import("./systems/gauntletCampaignV134").GauntletCampaignV134 | null;
   /** V146: outfits, mode outfits, clan palette, earned cosmetics, heavy wear. */
