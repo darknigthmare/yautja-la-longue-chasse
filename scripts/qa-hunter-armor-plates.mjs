@@ -126,7 +126,9 @@ try {
     await actor.locator('[data-rig-slot="armor-' + layer + '"]').waitFor();
   }
   assert.deepEqual((await stored()).appearance.armorPlateStyles, selected);
-  await screenshot("02-armure-portée-vaisseau", actor);
+  report.selected = selected;
+  report.loadout = committed.loadout;
+  await screenshot("02-armure-portée-vaisseau", actor.locator("[data-hunter-rig]"));
 
   report.navigationRoute = await visit("galaxy-map");
   const routes = GALAXY_NAVIGATION.sectors.flatMap(sector => sector.systems.flatMap(system =>
@@ -153,8 +155,6 @@ try {
   report.draws = await page.evaluate(() => window.__armorDrawnInHunt);
   assert.equal(report.draws["chest-classic"], undefined);
   assert.deepEqual(report.errors, []);
-  report.selected = selected;
-  report.loadout = committed.loadout;
   report.passed = true;
 } catch (error) {
   report.failure = String(error.stack ?? error);
