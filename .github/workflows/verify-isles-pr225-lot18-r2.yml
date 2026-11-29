@@ -1,0 +1,61 @@
+name: The Isles targeted gameplay and Chromium confirmation
+on:
+  push:
+    branches: [codex/verify-isles-pr225-lot18-r2]
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+jobs:
+  archipelago:
+    name: Isles unit tests, app types and actual Chromium route
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the exact two-parent integration and authored assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'bcee48b6a37699703a026a2fa0c7d6aa81f64333'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /content/the-pit/
+            /lib/
+            /types/
+            /worker/
+            /desktop/
+            /tests/
+            /scripts/
+            /docs/campagne/
+            /build/
+            /.openai/
+            /public/game/isles/models/
+            /public/**/manifest.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install exact locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the real merge parents and the production TypeScript
+        run: |
+          test "$(git rev-parse HEAD)" = 'bcee48b6a37699703a026a2fa0c7d6aa81f64333'
+          test "$(git show -s --format=%P HEAD)" = '675bc7dca3935c3ee33f4176d4cb86c0aaaa0e6a 63b49bdaa840fafdef2d7b9f717f3d1170eb277b'
+          npm run typecheck
+      - name: Run all existing Isles rules
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/isles-*.test.mjs
+      - name: Play the existing archipelago recipe
+        run: node scripts/qa-isles-archipelago-browser-v1.mjs --chromium /usr/bin/google-chrome --output outputs/qa-isles-pr225
+      - name: Keep the browser receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isles-pr225-native
+          path: outputs/qa-isles-pr225
+          if-no-files-found: warn
+          retention-days: 30
