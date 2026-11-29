@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'a542a8114c73982f9d8b7df8777c00e1d9c5de89'
+          ref: '4d96bcaea96ac14b55dad9d0d148724906c398f6'
           persist-credentials: false
           fetch-depth: 3
           filter: blob:none
@@ -34,6 +34,7 @@ jobs:
             /public/game/assets/v133/concept-masks/
             /public/game/assets/v133/decals/
             /public/game/sprites/v62/
+            /public/game/assets/v139/rig-gauntlets/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
@@ -43,7 +44,7 @@ jobs:
         run: |
           git rev-parse HEAD
           git diff --check HEAD^ HEAD
-          node --experimental-strip-types --test tests/biomask-finish-composition.test.mjs tests/hunter-chromatic-persistence-v116.test.mjs tests/hunter-piece-zone-renderer-v148.test.mjs tests/hunter-piece-zones-v148.test.mjs tests/decal-placement-parity-v139.test.mjs tests/hunter-chromatic-canvas-v113.test.mjs tests/hunter-chromatic-grade-v114.test.mjs tests/hunter-chromatic-blend-v117.test.mjs tests/phg-biomask-v131.test.mjs tests/phg-biomask-v132.test.mjs tests/hunter-material-hunt-v113.test.mjs tests/yautja-decals-v133.test.mjs
+          node --experimental-strip-types --test tests/biomask-finish-composition.test.mjs tests/hunter-chromatic-persistence-v116.test.mjs tests/hunter-piece-zone-renderer-v148.test.mjs tests/hunter-piece-zones-v148.test.mjs tests/decal-placement-parity-v139.test.mjs tests/hunter-chromatic-canvas-v113.test.mjs tests/hunter-chromatic-grade-v114.test.mjs tests/hunter-chromatic-blend-v117.test.mjs tests/phg-biomask-v131.test.mjs tests/phg-biomask-v132.test.mjs tests/hunter-material-hunt-v113.test.mjs tests/yautja-decals-v133.test.mjs tests/hunter-dread-colors-v145.test.mjs tests/gauntlet-customization-v139.test.mjs
       - name: Lint source and tests
         if: ${{ !cancelled() }}
         run: >-
@@ -51,7 +52,7 @@ jobs:
           app/game/HuntCanvas.tsx app/game/GameClient.tsx app/game/HunterChromaticForgeV113.tsx
           app/game/hunterChromaticCanvasV113.ts app/game/hunterPieceZonesV148.ts app/game/PieceZoneLayerV148.tsx
           app/game/ChromaticSurfaceV113.tsx app/game/systems/hunterChromaticPersistenceV116.ts
-          tests/biomask-finish-composition.test.mjs tests/hunter-chromatic-persistence-v116.test.mjs
+          tests/biomask-finish-composition.test.mjs tests/hunter-chromatic-persistence-v116.test.mjs tests/hunter-dread-colors-v145.test.mjs tests/hunter-piece-zones-v148.test.mjs
       - name: Chromium pixel proof on two real authored mask fits
         if: ${{ !cancelled() }}
         run: |
@@ -139,7 +140,7 @@ jobs:
           const bundled = await build({
             stdin: { contents: fixture, loader: "tsx", resolveDir: process.cwd() },
             bundle: true, jsx: "automatic", platform: "browser", format: "iife", write: false,
-            loader: { ".css": "empty" },
+            loader: { ".module.css": "empty", ".css": "empty" },
             plugins: [{
               name: "live-hunt-renderer-exposure",
               setup(builder) {
