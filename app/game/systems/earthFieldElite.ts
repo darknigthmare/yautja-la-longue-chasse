@@ -27,7 +27,7 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     hazards: [
       { label: "Cavaliers sur la crête", cells: [at(3, 1), at(4, 1), at(5, 1)], period: 4, active: [0, 1], alert: 2, cover: true },
       { label: "Véhicule frontalier", cells: [at(7, 1), at(8, 1), at(9, 1)], period: 4, active: [2, 3], alert: 2 },
-      { label: "Territoire de l’ours", cells: [at(2, 2), at(3, 2)], period: 1, active: [0], alert: 3 },
+      { label: "Territoire de l’ours", cells: [at(2, 2), at(3, 2)], period: 1, active: [0], alert: 6 },
     ],
     alertLimit: 6,
   },
@@ -65,7 +65,7 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     gates: [{ at: at(7, 2), after: "orientation" }],
     hazards: [
       { label: "Balayage des rangées", cells: [at(4, 1), at(5, 1), at(6, 1), at(7, 1)], period: 5, active: [0, 1, 4], alert: 2, cover: true },
-      { label: "Contrôle de l’entrée", cells: [at(8, 2), at(8, 1), at(9, 1)], period: 5, active: [1, 2], alert: 2 },
+      { label: "Contrôle de l’entrée", cells: [at(8, 2), at(8, 1), at(9, 1)], period: 5, active: [1, 2], alert: 2, discretionEvidence: true },
     ],
     alertLimit: 6,
   },
@@ -171,7 +171,7 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
   {
     id: "T-CT-15C", title: "Les grottes noyées", region: "Mustang", rank: "elite", era: "E3", prerequisite: "T-CT-15A",
     briefing: "Le glacier fondu a rempli la galerie basse. Suis les traces de courant, repère une poche d’air et retrouve le passage sous la salle noyée.",
-    lanes: ["Poches d’air", "Galerie humide", "Courant souterrain"], tiles: ["+..##+..#.+", ".+...#..+..", "##+...+...#"],
+    lanes: ["Poches d’air", "Galerie humide", "Courant souterrain"], tiles: ["+..##+..#.+", ".+...+..+..", "##+...+...#"],
     start: at(0, 0), exits: [at(10, 0)],
     goals: [
       { id: "courant", label: "Ligne d’eau", at: at(2, 1), action: "Lire le reflux vers la galerie",
@@ -203,8 +203,8 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     ],
     gates: [{ at: at(7, 2), after: "nuages" }],
     hazards: [
-      { label: "Reflet du sel en plein soleil", cells: [at(3, 1), at(4, 1), at(5, 1), at(6, 1)], period: 5, active: [0, 3, 4], alert: 2, cover: true },
-      { label: "Ronde de la mine", cells: [at(7, 2), at(8, 2), at(9, 2)], period: 4, active: [2, 3], alert: 2, cover: true },
+      { label: "Reflet du sel en plein soleil", cells: [at(3, 1), at(4, 1), at(5, 1), at(6, 1)], period: 5, active: [0, 3, 4], alert: 5, cover: true },
+      { label: "Ronde de la mine", cells: [at(7, 2), at(8, 2), at(9, 2)], period: 4, active: [2, 3], alert: 5, cover: true, discretionEvidence: true },
     ],
     alertLimit: 5,
   },
@@ -240,7 +240,8 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     ],
     gates: [{ at: at(7, 2), after: "coupure" }],
     hazards: [
-      { label: "Champ du relais d’images", cells: [at(4, 2), at(5, 2), at(6, 2)], period: 4, active: [2, 3], alert: 2, cover: true },
+      { label: "Champ du relais d’images", cells: [at(4, 2), at(5, 2), at(6, 2)], period: 4, active: [2, 3],
+        alert: 6, cover: true, discretionEvidence: true, until: "coupure" },
       { label: "Ronde des synthétiques", cells: [at(6, 1), at(7, 1), at(8, 1), at(8, 2)], period: 4, active: [0, 1], alert: 2, cover: true },
     ],
     alertLimit: 6,
@@ -284,7 +285,7 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     goals: [
       { id: "grizzly", label: "Saulaie de la rivière", at: at(2, 1), action: "Repérer Grand-Dos au premier passage",
         mode: "movement", crouched: true, report: "Grand-Dos remonte le lit puis repart sous les saules." },
-      { id: "gué", label: "Banc du gué", at: at(9, 2), action: "Marquer l’approche de la rivière",
+      { id: "gue", label: "Banc du gué", at: at(9, 2), action: "Marquer l’approche de la rivière",
         mode: "normal", window: { label: "Rivière au plus bas", period: 5, open: [1, 2] },
         report: "Le gué offre une approche à courte portée pour une chasse à lame seule." },
     ],
@@ -332,7 +333,10 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     ],
     gates: [{ at: at(8, 2), after: "machine" }],
     hazards: [
-      { label: "Blizzard hors des refuges", cells: [at(2, 0), at(3, 0), at(4, 0), at(5, 0), at(5, 1), at(6, 1), at(7, 1), at(8, 1)], period: 5, active: [3, 4], alert: 2, cover: true },
+      { label: "Refroidissement dans les mélèzes", cells: [at(2, 0), at(3, 0), at(4, 0), at(5, 0)],
+        period: 5, active: [3, 4], alert: 2, cover: true, until: "feu" },
+      { label: "Blizzard avant l’abri du camp", cells: [at(5, 1), at(6, 1), at(7, 1), at(8, 1)],
+        period: 5, active: [3, 4], alert: 2, cover: true, until: "machine" },
       { label: "Ronde à la mine chauffée", cells: [at(8, 2), at(9, 2), at(10, 2)], period: 4, active: [1, 2], alert: 1 },
     ],
     alertLimit: 7,
