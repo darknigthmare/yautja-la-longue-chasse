@@ -90,7 +90,7 @@ import {
   type RigPoint,
 } from "./hunterRig";
 import {
-  HUNTER_ARMOR_MODULES,
+  hunterArmorPlate,
   HUNTER_BODY_PART_BONES,
   HUNTER_BODY_PART_IDS,
   HUNTER_EQUIPMENT_V3,
@@ -319,6 +319,8 @@ import { chromaticsForPieceV146, lightColorV146, type HunterPieceIdV146 } from "
 import { camouflageVisibilityV146, heavyHitPieceV146, missionWearV146, wearFilterV146, type CustomizationV146, type HunterMarkIdV146, type SkinPatternIdV146 } from "./systems/hunterCustomizationV146";
 import { armorWearCanvasV172, armorWearPieceIsWornV172, type ArmorWearV172 } from "./hunterArmorWearV172";
 import { markColorV146, markLayerV146, markStrokesV146 } from "./hunterMarksArtV146";
+import { HUNTER_SKIN_FILTERS_V114 } from "./hunterPaletteFiltersV114";
+import { SKIN_PATTERN_OPACITY, SKIN_PATTERN_TILE_SIZE, skinPatternPaint, type SkinPatternColors } from "./hunterSkinPatterns";
 import {
   HOUND_MARK_SECONDS_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
   houndOrderModeV147, houndOrdersV147, issueHoundOrderV147, houndStickOrderV147, nextHoundOrderV147,
@@ -327,7 +329,7 @@ import {
   type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
 } from "./systems/huntingHoundsV147";
 import { BRECHE_HOUND_ID_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
-import { pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import { HuntWristcomp } from "./HuntWristcomp";
 import {
   EMPTY_WRISTCOMP, WRISTCOMP_SCAN, changeWristcompPin, isWristcompState, recordWristcompReading,
@@ -1396,11 +1398,7 @@ function dreadFilter(tint: HunterAppearance["dreadTintId"]): string {
 }
 
 function bodyFilter(appearance: HunterAppearance): string {
-  return appearance.skinId === "ashen-mottle"
-    ? "grayscale(0.44) brightness(1.08)"
-    : appearance.skinId === "dark-mottle"
-      ? "brightness(0.72) saturate(0.9)"
-      : "saturate(1.04)";
+  return HUNTER_SKIN_FILTERS_V114[appearance.skinId] ?? HUNTER_SKIN_FILTERS_V114["ochre-mottle"];
 }
 
 function armorFilter(appearance: HunterAppearance): string {
@@ -3910,20 +3908,26 @@ function drawRegisteredLayer(
   if (!image) return false;
   const matrix = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId);
   // V146: a piece colour replaces the channel colour for this layer only.
+  const biomask = options.chromatics?.channel === "biomask" ? options.chromatics.appearance : null;
   const layerChromatics = options.chromatics
-    ? options.chromatics.piece
+    ? options.chromatics.piece && !biomask
       ? chromaticsForPieceV146(options.chromatics.appearance, options.chromatics.piece)
       : options.chromatics.appearance.chromaticsV113
     : undefined;
   // V148: when the piece has zone colours, the plate is recoloured by zones
   // (primary, secondary, accent) instead of the single V113 pigment.
-  const zoneColors = pieceZoneColorsV148(
-    options.chromatics?.appearance ?? options.pieceTint?.appearance,
-    options.chromatics?.piece ?? options.pieceTint?.piece);
-  const zoned = zoneColors && image instanceof HTMLImageElement
-    ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter) : null;
+  const zoneColors = biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null)
+    : pieceZoneColorsV148(options.chromatics?.appearance ?? options.pieceTint?.appearance,
+      options.chromatics?.piece ?? options.pieceTint?.piece);
+  const zoned = !biomask && zoneColors && image instanceof HTMLImageElement
+    ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter, {
+        dreadBase: options.chromatics?.channel === "dreads"
+          ? chromaticCanvasSourceV113(image, options.chromatics.appearance.chromaticsV113, "dreads", options.placement, options.filter)
+          : null,
+      }) : null;
   const recolored = zoned ?? (options.chromatics ? chromaticCanvasSourceV113(
-    image, layerChromatics, options.chromatics.channel, options.placement, options.filter
+    image, layerChromatics, options.chromatics.channel, options.placement, options.filter,
+    biomask ? zoneColors : null,
   ) : null);
   // Recolor then paint the decal from a fixed atlas; both passes are source-atop
   // and keep the existing 256x384 authored sprite / bone transform unchanged.
@@ -4007,32 +4011,28 @@ function drawWrappedLayerV145(
 const PATTERN_CANVAS_V146: { canvas?: HTMLCanvasElement } = {};
 const PATTERN_TILES_V146 = new Map<string, HTMLCanvasElement>();
 
-/** V146 skin pattern tile (procedural until pattern plates exist). */
-function skinPatternTileV146(pattern: SkinPatternIdV146, first: string, second: string): HTMLCanvasElement | null {
-  const key = pattern + first + second;
+/** One pattern tile in the registered rig coordinate space shared with the DOM. */
+function skinPatternTileV146(pattern: SkinPatternIdV146, colors?: SkinPatternColors): HTMLCanvasElement | null {
+  const key = `${pattern}:${colors?.primary ?? ""}:${colors?.secondary ?? ""}`;
   const cached = PATTERN_TILES_V146.get(key);
   if (cached) return cached;
   const tile = document.createElement("canvas");
-  tile.width = 18; tile.height = 18;
-  const c = tile.getContext("2d");
-  if (!c) return null;
-  c.fillStyle = first; c.strokeStyle = first;
-  if (pattern === "spots") {
-    c.beginPath(); c.arc(5, 5, 2.6, 0, Math.PI * 2); c.fill();
-    c.fillStyle = second; c.beginPath(); c.arc(13, 12, 1.8, 0, Math.PI * 2); c.fill();
-  } else if (pattern === "stripes") {
-    c.lineWidth = 2; c.beginPath(); c.moveTo(3, 0); c.lineTo(1, 18); c.stroke();
-    c.strokeStyle = second; c.lineWidth = 1; c.beginPath(); c.moveTo(11, 0); c.lineTo(9, 18); c.stroke();
-  } else if (pattern === "marbled") {
-    c.beginPath(); c.ellipse(7, 8, 5, 2.5, .5, 0, Math.PI * 2); c.fill();
-    c.fillStyle = second; c.beginPath(); c.ellipse(14, 3, 2, 3.5, -.3, 0, Math.PI * 2); c.fill();
-  } else if (pattern === "scales") {
-    c.lineWidth = 1;
-    for (const [x, y] of [[4.5, 9], [13.5, 9], [9, 18], [0, 18], [18, 18]]) { c.beginPath(); c.arc(x, y, 4.5, Math.PI, 0); c.stroke(); }
-  } else {
-    c.fillRect(0, 2, 18, 1.6); c.fillStyle = second; c.fillRect(0, 10, 18, 1);
+  tile.width = SKIN_PATTERN_TILE_SIZE;
+  tile.height = SKIN_PATTERN_TILE_SIZE;
+  const local = tile.getContext("2d");
+  if (!local) return null;
+  for (const layer of skinPatternPaint(pattern, colors)) {
+    const path = new Path2D(layer.path);
+    if (layer.strokeWidth) {
+      local.lineWidth = layer.strokeWidth;
+      local.strokeStyle = layer.color;
+      local.stroke(path);
+    } else {
+      local.fillStyle = layer.color;
+      local.fill(path);
+    }
   }
-  if (PATTERN_TILES_V146.size > 24) PATTERN_TILES_V146.clear();
+  if (PATTERN_TILES_V146.size >= 24) PATTERN_TILES_V146.clear();
   PATTERN_TILES_V146.set(key, tile);
   return tile;
 }
@@ -4049,8 +4049,7 @@ function drawSkinPatternV146(
 ): void {
   const pattern = appearance.skinPatternIdV146;
   if (!pattern || !image || typeof document === "undefined") return;
-  const colors = appearance.piecesV146?.["skin-pattern"];
-  const tile = skinPatternTileV146(pattern, colors?.primary ?? "#2d241d", colors?.secondary ?? colors?.primary ?? "#4a3a2c");
+  const tile = skinPatternTileV146(pattern, appearance.piecesV146?.["skin-pattern"]);
   const canvas = PATTERN_CANVAS_V146.canvas ?? (PATTERN_CANVAS_V146.canvas = document.createElement("canvas"));
   canvas.width = HUNTER_RIG_CANVAS.width;
   canvas.height = HUNTER_RIG_CANVAS.height;
@@ -4071,7 +4070,7 @@ function drawSkinPatternV146(
     for (const rect of clip) context.rect(...rect);
     context.clip();
   }
-  context.globalAlpha *= 0.5;
+  context.globalAlpha *= SKIN_PATTERN_OPACITY;
   context.globalCompositeOperation = "multiply";
   context.drawImage(canvas, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height);
   context.restore();
@@ -4540,7 +4539,7 @@ function drawHunterLayered(
     filter: armorTint, chromatics: { appearance, channel: "armor", piece: "shoulder" }, wear: wearFor("shoulder"),
     // Mirrored onto the deltoid, per-morph scale included.
     registration: hunterShoulderPlateMatrixV145(appearance.bodyMorphId),
-    clip: HUNTER_ARMOR_KEEP_CLIP_V145[HUNTER_ARMOR_MODULES[appearance.armorStyleId].shoulder],
+    clip: HUNTER_ARMOR_KEEP_CLIP_V145[hunterArmorPlate(appearance, "shoulder")],
   };
   const frontLegPlates = loadout.armorId === "scout" ? [] : [
     { image: assets.hunterArmor.thigh, bone: "legFrontUpper" as const, limb: "thigh-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "thigh" as const }, wear: wearFor("thigh") } },
@@ -12307,8 +12306,8 @@ export default function HuntCanvas({
       }
       queueImage(hunterDreadPath(look.dreadStyleId), image => { bank.hunterDreads = image; });
       if (look.biomaskId) queueImage(hunterMaskRigPath(look.biomaskId), image => { bank.hunterMask = image; });
-      const modules = HUNTER_ARMOR_MODULES[look.armorStyleId];
-      const paths: Record<HunterArmorAssetId, string> = { chest: hunterArmorPath(modules.chest), shoulder: hunterArmorPath(modules.shoulder),
+      const paths: Record<HunterArmorAssetId, string> = {
+        chest: hunterArmorPath(hunterArmorPlate(look, "chest")), shoulder: hunterArmorPath(hunterArmorPlate(look, "shoulder")),
         belt: hunterArmorPath('belt'), bracer: hunterArmorPath('bracer'), thigh: hunterArmorPath('thigh'), knee: hunterArmorPath('knee'),
         thighLower: hunterArmorPath('thigh-lower'), shin: hunterArmorPath('shin') };
       for (const [part, path] of Object.entries(paths) as [HunterArmorAssetId, string][])
@@ -12321,10 +12320,9 @@ export default function HuntCanvas({
         queueImage(hunterRegisteredAssetPath('gear', gear), image => { bank.hunterGear[gear] = image; });
     }
 
-    const armorModules = HUNTER_ARMOR_MODULES[appearance.armorStyleId];
     const armorPaths: Record<HunterArmorAssetId, string> = {
-      chest: hunterArmorPath(armorModules.chest),
-      shoulder: hunterArmorPath(armorModules.shoulder),
+      chest: hunterArmorPath(hunterArmorPlate(appearance, "chest")),
+      shoulder: hunterArmorPath(hunterArmorPlate(appearance, "shoulder")),
       belt: hunterArmorPath("belt"),
       bracer: hunterArmorPath("bracer"),
       thigh: hunterArmorPath("thigh"),

@@ -4,8 +4,23 @@
  */
 import { normalizeHunterChromaticsV113, maskOriginForCustomizationV135,
   maskChromaticsForAppearanceV131,type HunterChromaticsV113 } from "../hunterChromaticsV113.ts";
-import type { SaveGame } from "../types";
+import type { HunterAppearance, SaveGame } from "../types";
 import type { SaveWriteFailure, SaveWriteResult, SaveWriteReconciliation } from "../save";
+
+/** Keep a migrated mask primary in step with its shell pigment. An explicitly
+ * different primary, secondary and engraving colours remain independent.
+ */
+export function applyBiomaskPigmentV116(
+  appearance: HunterAppearance,
+  chromatics: HunterChromaticsV113,
+): HunterAppearance {
+  const previous = normalizeHunterChromaticsV113(appearance.chromaticsV113).maskHex;
+  const biomask = appearance.piecesV146?.biomask;
+  const piecesV146 = previous && previous !== chromatics.maskHex && biomask?.primary === previous
+    ? { ...appearance.piecesV146, biomask: { ...biomask, primary: chromatics.maskHex } }
+    : appearance.piecesV146;
+  return { ...appearance, chromaticsV113: chromatics, piecesV146 };
+}
 
 export type HunterChromaticCommitV116 =
   | { readonly ok: true; readonly save: SaveGame; readonly recovered: boolean }
@@ -30,7 +45,7 @@ export function commitHunterChromaticsV116(input: {
   // Contextual typing keeps "custom" a valid HunterPresetId instead of
   // widening the object literal to an arbitrary string (TS2322 in V137 CI).
   const candidateAppearance: SaveGame["appearance"] = {
-    ...current.appearance, presetId: "custom", chromaticsV113: approved,
+    ...applyBiomaskPigmentV116(current.appearance, approved), presetId: "custom",
   };
   const safe=maskChromaticsForAppearanceV131(candidateAppearance);
   const next: SaveGame = {

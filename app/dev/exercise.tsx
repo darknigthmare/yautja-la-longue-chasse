@@ -21,6 +21,7 @@ const EliteClanRites = lazy(() => import("../game/EliteClanRites"));
 const FirstHuntSoloV68 = lazy(() => import("../game/FirstHuntSoloV68"));
 const FirstHuntSoloV70 = lazy(() => import("../game/FirstHuntSoloV70"));
 const HunterPieceForgeV146 = lazy(() => import("../game/HunterPieceForgeV146"));
+const DevAppearanceExercise = lazy(() => import("./appearance-exercise"));
 const HunterRigPreview = lazy(() => import("../game/HunterRigPreview"));
 const MobilityGarage = lazy(() => import("../game/MobilityGarage"));
 const WarpEpochsPanelV165 = lazy(() => import("../game/WarpEpochsPanelV165"));
@@ -197,6 +198,8 @@ export default function DevExerciseScene({
         <HunterPieceForgeV146 save={save} disabled={suspended} allowEquipmentUpgrades
           onPreview={setDraftAppearance} onCommit={commitForge} onToolUpgrade={commitForge} />
       </div>}
+      {exercise === "appearance" && <DevAppearanceExercise save={save} readSave={readSave}
+        replaceSave={replaceSave} disabled={suspended} onNotify={onNotify} />}
       {exercise === "coop" && <CoopExercise suspended={suspended} />}
     </Suspense>
   </section>;

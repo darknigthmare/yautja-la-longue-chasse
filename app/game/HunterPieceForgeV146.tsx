@@ -13,6 +13,8 @@ import {
   type PieceColorsV146, type PieceZoneV146,
 } from "./hunterPiecesV146";
 import { CHROMATIC_PALETTE_PRESETS_V115 } from "./hunterChromaticsV113";
+import { HUNTER_ARMOR_PLATE_OPTIONS, normalizeHunterArmorPlateStyles, type HunterArmorPlateSlot } from "./hunterArmorAppearance";
+import { HUNTER_ARMOR_MODULES } from "./hunterVisuals";
 import { ecologyV8EnemyForId } from "./ecologyV8";
 import { ARMOR_BY_ID, WEAPON_BY_ID } from "./data";
 import { effectiveArmorStats, effectiveWeaponStats } from "./systems/arsenal";
@@ -98,6 +100,8 @@ export default function HunterPieceForgeV146({
   useEffect(() => () => onPreview?.(null), [onPreview]);
 
   const dirty = JSON.stringify(normalizeHunterAppearanceV146(draft)) !== JSON.stringify(savedAppearance);
+  const plateSlot = pieceId === "chest" || pieceId === "shoulder" ? pieceId : null;
+  const plateChanged = JSON.stringify(draft.armorPlateStyles) !== JSON.stringify(savedAppearance.armorPlateStyles);
   const piece = HUNTER_PIECES_V146.find(item => item.id === pieceId)!;
   const colors = draft.piecesV146?.[pieceId] ?? EMPTY;
 
@@ -108,6 +112,11 @@ export default function HunterPieceForgeV146({
     else pieces[pieceId] = next;
     return { ...current, presetId: "custom", piecesV146: pieces };
   });
+  const setArmorPlate = (slot: HunterArmorPlateSlot, style: string) => setDraft(current => ({
+    ...current,
+    presetId: "custom",
+    armorPlateStyles: normalizeHunterArmorPlateStyles({ ...current.armorPlateStyles, [slot]: style }),
+  }));
   const setLight = (id: HunterLightIdV146, value: string | null) => setDraft(current => {
     const lights = { ...(current.lightsV146 ?? {}) };
     if (value) lights[id] = value; else delete lights[id];
@@ -133,7 +142,7 @@ export default function HunterPieceForgeV146({
       }),
       customizationV146: { ...(current.customizationV146 ?? emptyCustomizationV146()), earned: confirmedEarned },
     };
-  }, "Couleurs enregistrées dans la campagne.");
+  }, plateChanged ? "Plaques et couleurs enregistrées dans la campagne." : "Couleurs enregistrées dans la campagne.");
   const withCustomization = (change: (state: CustomizationV146) => CustomizationV146): CustomizationApplyV146 =>
     current => ({ ...current, customizationV146: change({ ...(current.customizationV146 ?? emptyCustomizationV146()),
       earned: earnedForSave(current) }) });
@@ -173,6 +182,20 @@ export default function HunterPieceForgeV146({
       </ul>
       <div className={styles.editor}>
         <h3>{piece.label}</h3>
+        {plateSlot && <label className={styles.zone}>
+          <span>Silhouette</span>
+          <select data-armor-plate={plateSlot} disabled={disabled} value={draft.armorPlateStyles?.[plateSlot] ?? ""}
+            onChange={event => setArmorPlate(plateSlot, event.target.value)}>
+            <option value="">
+              Famille d’armure ({HUNTER_ARMOR_PLATE_OPTIONS[plateSlot].find(
+                option => option.id === HUNTER_ARMOR_MODULES[draft.armorStyleId][plateSlot],
+              )?.label})
+            </option>
+            {HUNTER_ARMOR_PLATE_OPTIONS[plateSlot].map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
+          </select><span />
+        </label>}
+        {save.loadout.armorId === "scout" && (pieceId === "thigh" || pieceId === "knee" || pieceId === "shin" || pieceId === "bracer") &&
+          <p className={styles.note}>Cette pièce sera visible avec une armure équipée qui la porte.</p>}
         {ZONES.map(zone => piece.zones[zone] ? zoneInput(zone, `${ZONE_LABELS[zone]} : ${piece.zones[zone]}`) : null)}
         {piece.light && zoneInput("light", `Lumière : ${piece.light}`)}
         <label className={styles.zone}><span>Finition</span>
@@ -355,7 +378,7 @@ export default function HunterPieceForgeV146({
     </div>}
 
     <footer className={styles.footer}>
-      <button type="button" className="alien-button" disabled={disabled || !dirty} onClick={commitAppearance}>Confirmer les couleurs</button>
+      <button type="button" className="alien-button" disabled={disabled || !dirty} onClick={commitAppearance}>{plateChanged ? "Confirmer les plaques et les couleurs" : "Confirmer les couleurs"}</button>
       <button type="button" className="ghost-button" disabled={disabled || !dirty}
         onClick={() => setDraft(normalizeHunterAppearanceV146(save.appearance))}>Annuler</button>
       <p role="status" aria-live="polite">{message}</p>

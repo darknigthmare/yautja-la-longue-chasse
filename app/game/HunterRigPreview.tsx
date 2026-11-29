@@ -26,7 +26,7 @@ import type {
 } from "./types";
 import {
   hunterBodyPartHasNet,
-  HUNTER_ARMOR_MODULES,
+  hunterArmorPlate,
   HUNTER_BODY_PART_BONES,
   HUNTER_EQUIPMENT_V3,
   HUNTER_GAUNTLET_HINGE,
@@ -445,7 +445,7 @@ export function HunterRigPreview({
       ),
     );
   };
-  const armorFamily = HUNTER_ARMOR_MODULES[appearance.armorStyleId];
+  const chestPlate = hunterArmorPlate(appearance, "chest");
   // V145: tight contact shadow; the former 3 px drop made every plate float in front of the body.
   const armorFilter = `${HUNTER_ARMOR_FILTERS_V114[appearance.armorTintId]} drop-shadow(0 1px 1px rgb(0 0 0 / .6))`;
   const selectedGauntlet = gauntletByIdV132(gauntletVariantId ?? "jungle-hunter") ?? gauntletByIdV132("jungle-hunter");
@@ -493,8 +493,8 @@ export function HunterRigPreview({
   }> = [
     // Body z: torso 34, head 36, thigh-front 38, shin-front 40, foot-front 42,
     // upper-arm-front 44, lower-arm-front 46, hand-front 48 (nets +1).
-    { id: armorFamily.chest, bone: "torso", z: 35 },
-    { id: armorFamily.shoulder, bone: "armFrontUpper", z: 35, fit: hunterShoulderPlateMatrixV145(appearance.bodyMorphId),
+    { id: chestPlate, bone: "torso", z: 35 },
+    { id: hunterArmorPlate(appearance, "shoulder"), bone: "armFrontUpper", z: 35, fit: hunterShoulderPlateMatrixV145(appearance.bodyMorphId),
       wrap: { part: "upper-arm-front", wrapZ: 45 } },
   ];
   if (armorId !== "scout") {
@@ -714,7 +714,7 @@ export function HunterRigPreview({
               keep={HUNTER_ARMOR_KEEP_CLIP_V145[slot.id]}
               style={{ ...fullCanvasImage, clipPath, transform: slot.fit ? cssMatrix(slot.fit) : undefined }} />}
           </span>}
-          {slot.id === armorFamily.chest && <DecalSurfaceV133 appearance={appearance} zone="armor"
+          {slot.id === chestPlate && <DecalSurfaceV133 appearance={appearance} zone="armor"
             maskPath={hunterArmorPath(slot.id)}
             style={{ ...fullCanvasImage, zIndex: slot.z + 1, transform: cssMatrix(matrix) }} />}
         </span>;

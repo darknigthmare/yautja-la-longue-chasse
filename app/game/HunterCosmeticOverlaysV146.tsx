@@ -1,9 +1,10 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import type { HunterAppearance } from "./types";
 import {
-  markColorV146, markLayerV146, markStrokesV146, skinPatternBackgroundV146, type MarkAnchorV146,
+  markColorV146, markLayerV146, markStrokesV146, type MarkAnchorV146,
 } from "./hunterMarksArtV146";
 import type { HunterMarkIdV146 } from "./systems/hunterCustomizationV146";
+import { SKIN_PATTERN_OPACITY, SKIN_PATTERN_TILE_SIZE, skinPatternPaint } from "./hunterSkinPatterns";
 
 type Placement = { x: number; y: number; width: number; height: number };
 
@@ -14,24 +15,30 @@ export function SkinPatternSurfaceV146({ appearance, maskPath, style, placement 
   style?: CSSProperties;
   placement?: Placement;
 }) {
+  const instance = useId();
   const pattern = appearance?.skinPatternIdV146;
   if (!pattern) return null;
-  const colors = appearance?.piecesV146?.["skin-pattern"];
-  const background = skinPatternBackgroundV146(pattern, colors?.primary ?? "#2d241d", colors?.secondary ?? colors?.primary ?? "#4a3a2c");
-  const mask = 'url("' + maskPath + '")';
-  const layer: CSSProperties = {
-    position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none",
-    ...background, backgroundRepeat: "repeat",
-    maskImage: mask, WebkitMaskImage: mask, maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat",
-    maskSize: "100% 100%", WebkitMaskSize: "100% 100%", mixBlendMode: "multiply", opacity: .5,
-  };
-  if (placement) return <span aria-hidden="true" data-skin-pattern-v146={pattern}
-    style={{ ...style, position: "absolute", pointerEvents: "none" }}>
-    <span style={{ ...layer, inset: "auto",
-      left: String(placement.x / 256 * 100) + "%", top: String(placement.y / 384 * 100) + "%",
-      width: String(placement.width / 256 * 100) + "%", height: String(placement.height / 384 * 100) + "%" }} />
-  </span>;
-  return <span aria-hidden="true" data-skin-pattern-v146={pattern} style={{ ...layer, ...style }} />;
+  const paint = skinPatternPaint(pattern, appearance?.piecesV146?.["skin-pattern"]);
+  const patternId = `${instance}-skin-tile`;
+  const maskId = `${instance}-skin-alpha`;
+  const { x, y, width, height } = placement ?? { x: 0, y: 0, width: 256, height: 384 };
+
+  return <svg aria-hidden="true" data-skin-pattern-v146={pattern} viewBox="0 0 256 384"
+    preserveAspectRatio="none"
+    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none",
+      mixBlendMode: "multiply", opacity: SKIN_PATTERN_OPACITY, ...style }}>
+    <defs>
+      <pattern id={patternId} patternUnits="userSpaceOnUse" width={SKIN_PATTERN_TILE_SIZE} height={SKIN_PATTERN_TILE_SIZE}>
+        {paint.map(path => <path key={path.path} d={path.path}
+          fill={path.strokeWidth ? "none" : path.color}
+          stroke={path.strokeWidth ? path.color : undefined} strokeWidth={path.strokeWidth} />)}
+      </pattern>
+      <mask id={maskId} maskUnits="userSpaceOnUse" x={0} y={0} width={256} height={384} style={{ maskType: "alpha" }}>
+        <image href={maskPath} x={x} y={y} width={width} height={height} preserveAspectRatio="none" />
+      </mask>
+    </defs>
+    <rect width={256} height={384} fill={`url(#${patternId})`} mask={`url(#${maskId})`} />
+  </svg>;
 }
 
 /** V146 earned marks shown by the player, in head-bone source space. */
