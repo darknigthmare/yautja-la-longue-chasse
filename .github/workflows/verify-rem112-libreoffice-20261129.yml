@@ -1,27 +1,75 @@
-name: Inspect exact filter ranges from the preserved LibreOffice round trip
+name: Compare source and filter database compatibility on disposable copies
 on:
   push:
     branches: [codex/verify-rem112-libreoffice-20261129]
 permissions:
-  actions: read
+  contents: read
 jobs:
   compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    env:
-      GH_TOKEN: ${{ github.token }}
+    timeout-minutes: 8
     steps:
-      - name: Read the archived XLSX comparison
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'f46dee73f641c1b03768cf7d51185e19087cd2a5'
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
+            /scripts/qa-workbook-libreoffice-v112.py
+      - name: Compare authored ranges before and after adding local filter database names
         run: |
-          gh run download 46243864185 --repo darknigthmare/yautja-la-longue-chasse --name rem112-v112-libreoffice-roundtrip-diagnostic --dir output
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y libreoffice-calc
           python3 - <<'PY'
-          import json
           from pathlib import Path
-          p=Path('output/report.json')
-          x=json.loads(p.read_text())
-          assert x['sourceGitHead']=='f46dee73f641c1b03768cf7d51185e19087cd2a5'
-          assert x['result']=='ROUND_TRIP_DIFFERENCES'
-          for row in x['sheets']:
-              if not row['sameFilterDefinition']:
-                  print(f"{row['name']}: {row['filterBefore']} -> {row['filterAfter']}")
+          import hashlib, json, re, subprocess, tempfile, zipfile
+          import xml.etree.ElementTree as ET
+          namespace='http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+          ET.register_namespace('',namespace)
+          ET.register_namespace('r','http://schemas.openxmlformats.org/officeDocument/2006/relationships')
+          key=lambda x:f'{{{namespace}}}{x}'
+          source=Path('docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx')
+          checksum=lambda:hashlib.sha256(source.read_bytes()).hexdigest()
+          original_hash=checksum()
+          def filters(z):
+              names=ET.fromstring(z.read('xl/workbook.xml')).find(key('sheets'))
+              result={}
+              for i,sheet in enumerate(names):
+                  node=ET.fromstring(z.read(f'xl/worksheets/sheet{i+1}.xml')).find(key('autoFilter'))
+                  result[sheet.attrib['name']]=node.attrib['ref'] if node is not None else None
+              return result
+          def roundtrip(source,profile,out):
+              subprocess.run(['soffice','-env:UserInstallation='+profile.as_uri(),'--headless',
+                  '--convert-to','xlsx','--outdir',str(out),str(source)],check=True,timeout=45)
+              with zipfile.ZipFile(out/source.name) as result:
+                  return filters(result)
+          with tempfile.TemporaryDirectory(prefix='qa-filter-names-') as folder:
+              temp=Path(folder).resolve()
+              control=temp/'control.xlsx'
+              named=temp/'named.xlsx'
+              with zipfile.ZipFile(source) as zin,zipfile.ZipFile(control,'w') as zcontrol,zipfile.ZipFile(named,'w') as znamed:
+                  expected=filters(zin)
+                  workbook=ET.fromstring(zin.read('xl/workbook.xml'))
+                  names=workbook.find(key('definedNames'))
+                  control_xml=ET.tostring(workbook,encoding='utf-8',xml_declaration=True)
+                  for i,(name,ref) in enumerate(expected.items()):
+                      node=ET.SubElement(names,key('definedName'),{'name':'_xlnm._FilterDatabase','localSheetId':str(i),'hidden':'1'})
+                      escaped=name.replace("'","''")
+                      node.text="'"+escaped+"'!"+re.sub(r'([A-Z]+)([0-9]+)',r'$\1$\2',ref)
+                  named_xml=ET.tostring(workbook,encoding='utf-8',xml_declaration=True)
+                  for info in zin.infolist():
+                      value=zin.read(info)
+                      zcontrol.writestr(info,control_xml if info.filename=='xl/workbook.xml' else value)
+                      znamed.writestr(info,named_xml if info.filename=='xl/workbook.xml' else value)
+              (temp/'out-control').mkdir()
+              (temp/'out-named').mkdir()
+              original=roundtrip(control,temp/'profile-control',temp/'out-control')
+              repaired=roundtrip(named,temp/'profile-named',temp/'out-named')
+              stayed=lambda mapping:sum(value is not None and mapping.get(name)==value for name,value in expected.items())
+              print('CALC_FILTER_AB '+json.dumps({'sourceHash': original_hash, 'sourceUnchanged': checksum()==original_hash,
+                  'rangesInSource':len(expected),'retainedWithoutNames':stayed(original),'retainedWithNames':stayed(repaired),
+                  'restant':[expected['Restant'],original['Restant'],repaired['Restant']]}))
           PY
