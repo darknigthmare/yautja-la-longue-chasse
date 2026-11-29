@@ -116,7 +116,17 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
     data.checkpoints.push({ rest: rests[0].id, elapsed: landed.elapsed, x: landed.player.x, y: landed.player.y });
     return { support: entry.id, player: landed.player };
   });
+  async function alignWithGrip(grip, reason) {
+    await until(reason, 4, async state => {
+      const dx = center(grip) - center(state.player);
+      if (Math.abs(dx) < 14) return true;
+      const direction = dx > 0 ? 'right' : 'left';
+      if (!held.has(direction)) await hold([direction], reason);
+      return false;
+    });
+  }
   await check('hold Up through a real Mycora tree-to-liana jump without returning to the tree', async () => {
+    await alignWithGrip(entry, 'center on the entry trunk from its rest');
     await hold(['up'], 'grasp the original tree from its rest');
     await until('back on the entry tree', 5, state => state.player.climbing &&
       state.player.climbZoneId === entry.id && feet(state.player) <= rests[0].y - 18);
@@ -172,13 +182,7 @@ export async function playMycoraLoadedCanopy({ page, data, check, observe, campa
     sameCargo(landed);
     data.checkpoints.push({ rest: rests[1].id, elapsed: landed.elapsed, x: landed.player.x, y: landed.player.y });
     for (const rest of rests.slice(2)) await jumpTo(rest);
-    await until('center on the native terminal trunk', 4, async state => {
-      const dx = center(exit) - center(state.player);
-      if (Math.abs(dx) < 14) return true;
-      const direction = dx > 0 ? 'right' : 'left';
-      if (!held.has(direction)) await hold([direction], 'align with the terminal tree');
-      return false;
-    });
+    await alignWithGrip(exit, 'center on the native terminal trunk');
     await hold(['down'], 'grasp the original terminal tree and descend');
     const descender = await until('descend the loaded terminal tree', 9, state => state.player.climbing &&
       state.player.climbZoneId === exit.id && feet(state.player) >= state.world.floorY - 45);
