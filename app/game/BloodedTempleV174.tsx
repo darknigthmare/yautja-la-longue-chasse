@@ -154,7 +154,8 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
           </ol>
           {view.witnessGreeted ? <p>{view.ceremony === "cohort" ? "La cohorte reprend le salut avec toi." :
             "Le témoin rend ton salut et laisse la galerie au silence."}</p> : view.courtPosition < 2 ?
-            button("right", "Approcher des témoins") : button("greet-witness", "Présenter le relevé aux témoins")}
+            button("right", "Approcher des témoins") : button("greet-witness", "Saluer les témoins")}
+          {view.witnessGreeted && !view.huntRecordPresented && huntRecord && button("present-hunt-record", "Présenter les trois prises aux témoins")}
         </>}
       </section>}
       <BloodedHuntReportM017 record={huntRecord} />

@@ -131,7 +131,6 @@ function prepareTournamentMount(save: SaveGame) {
 }
 
 function prepareTerrainMounts(save: SaveGame) {
-  save.prologue = preparedChronicle(save);
   save.profile = { ...save.profile, rankId: "elite", acquiredRankIdV166: "elite", honor: RANK_THRESHOLDS.elite, clanMarks: 2_000 };
   const perform = (order: MountOrderV153) => mountFixtureOrder(save, order);
   for (const mountId of ["razorwing", "burrow_wyrm_mount"]) {

@@ -113,6 +113,7 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
   assert.ok(ship.shipAcquisitionAuthorityV161(save));
   assert.equal(raw("return-tools").ok, false);
   assert.equal(raw("greet-witness").ok, false);
+  assert.equal(raw("present-hunt-record").ok, false);
   const recognized = structuredClone(save.prologue.chronicle);
   play("visit-quietly");
   assert.equal(raw("celebrate-cohort").ok, false);
@@ -124,6 +125,10 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
   play("greet-witness");
   assert.equal(view().ceremony, "quiet");
   assert.equal(view().witnessGreeted, true);
+  save = saves.loadSaveWithStatus(disk).save;
+  assert.deepEqual(temple.bloodedHuntRecordM017(save), receipts, "The older salute does not file a new record");
+  play("present-hunt-record");
+  assert.equal(raw("present-hunt-record").ok, false);
   assert.deepEqual(temple.bloodedHuntRecordM017(save), { ...receipts, witnessed: true });
   assert.equal(raw("greet-witness").ok, false);
   assert.deepEqual(save.prologue.chronicle, recognized);
