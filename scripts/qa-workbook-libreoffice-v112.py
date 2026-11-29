@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Optional LibreOffice-only smoke check on disposable copies; never proves Excel."""
+import argparse
 import hashlib
 from datetime import datetime, timezone
 import json
@@ -55,6 +56,9 @@ def inspect_workbook(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=OUTPUT, help='Write the receipt to a separate path.')
+    output = parser.parse_args().output.resolve()
     office = shutil.which('soffice') or shutil.which('libreoffice')
     if not office:
         raise SystemExit('LibreOffice absent ; aucune installation ni qualification Excel effectuée.')
@@ -96,8 +100,11 @@ def main():
                            'nonemptyCellsBefore': len(original['cells']), 'nonemptyCellsAfter': len(converted['cells']),
                            'cellDifferences': differences, 'equivalentNumericSerializations': equivalent_numbers,
                            'sameEffectiveFrozenPanes': original['panes'] == converted['panes'],
+                           'frozenPanesBefore': original['panes'], 'frozenPanesAfter': converted['panes'],
                            'sameFilterDefinition': original['filter'] == converted['filter'],
-                           'hyperlinkCount': len(original['hyperlinks']), 'sameHyperlinkCellsAndDestinations': original['hyperlinks'] == converted['hyperlinks']})
+                           'filterBefore': original['filter'], 'filterAfter': converted['filter'],
+                           'hyperlinkCount': len(original['hyperlinks']), 'hyperlinkCountAfter': len(converted['hyperlinks']),
+                           'sameHyperlinkCellsAndDestinations': original['hyperlinks'] == converted['hyperlinks']})
         pdf = work / 'pdf' / SOURCE.with_suffix('.pdf').name
         pdf_info_tool = shutil.which('pdfinfo')
         pdf_info = subprocess.run([pdf_info_tool, str(pdf)], check=True, capture_output=True, text=True, timeout=30).stdout if pdf_info_tool else ''
@@ -117,17 +124,28 @@ def main():
                        'LibreOffice may rewrite hyperlink tooltip/display attributes and numeric serialization.',
                        'No criterion in Restant is closed by this compatibility check.']
         }
-        assert len(before) == len(after)
-        assert all(s['sameName'] and not s['cellDifferences'] and s['sameEffectiveFrozenPanes'] and s['sameFilterDefinition'] and s['sameHyperlinkCellsAndDestinations'] for s in sheets)
-        assert pdf.is_file() and pdf.stat().st_size > 0
-        assert hashlib.sha256(SOURCE.read_bytes()).hexdigest() == source_hash, 'Source workbook must remain untouched'
-        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
-        print(json.dumps({'result': 'OK', 'scope': result['scope'], 'application': version,
+        incompatible = [
+            {'sheet': s['name'], 'cellDifferences': len(s['cellDifferences']),
+             'sameName': s['sameName'], 'sameEffectiveFrozenPanes': s['sameEffectiveFrozenPanes'],
+             'sameFilterDefinition': s['sameFilterDefinition'],
+             'sameHyperlinkCellsAndDestinations': s['sameHyperlinkCellsAndDestinations']}
+            for s in sheets
+            if not (s['sameName'] and not s['cellDifferences'] and s['sameEffectiveFrozenPanes']
+                    and s['sameFilterDefinition'] and s['sameHyperlinkCellsAndDestinations'])
+        ]
+        original_unchanged = hashlib.sha256(SOURCE.read_bytes()).hexdigest() == source_hash
+        equivalent = len(before) == len(after) and not incompatible and result['pdfExport']['bytes'] > 0 and original_unchanged
+        result.update({'result': 'OK' if equivalent else 'ROUND_TRIP_DIFFERENCES',
+                       'originalUnchanged': original_unchanged, 'differencesBySheet': incompatible})
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+        print(json.dumps({'result': result['result'], 'scope': result['scope'], 'application': version,
                           'sourceWorkbookSha256': source_hash, 'sheetCount': len(before),
                           'nonemptyCells': sum(s['nonemptyCellsBefore'] for s in sheets),
                           'hyperlinks': sum(s['hyperlinkCount'] for s in sheets), 'pdfPages': pdf_pages,
-                          'report': str(OUTPUT.relative_to(ROOT))}, ensure_ascii=False, indent=2))
+                          'report': os.path.relpath(output, ROOT), 'differencesBySheet': incompatible}, ensure_ascii=False, indent=2))
+        if not equivalent:
+            raise SystemExit('LibreOffice round-trip differences are recorded in the receipt.')
 
 
 if __name__ == '__main__':
