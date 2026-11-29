@@ -1,0 +1,27 @@
+name: Vérifier les dix-huit parcours Elite
+on:
+  push:
+    branches: [codex/verify-bible-terre-elite-20261129]
+permissions:
+  contents: read
+jobs:
+  elite-parcours:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/game/systems/earthFieldContracts.ts
+            /app/game/systems/earthFieldElite.ts
+            /tests/earth-field-elite.test.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Rejouer commandes et archives
+        run: node --experimental-strip-types --test tests/earth-field-elite.test.mjs
+      - name: Vérifier les contrats avec le TypeScript du jeu
+        run: npm exec --yes --package=typescript@5.9.3 -- tsc --noEmit --target ES2020 --strict app/game/systems/earthFieldContracts.ts app/game/systems/earthFieldElite.ts
