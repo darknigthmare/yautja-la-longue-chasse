@@ -7,7 +7,7 @@ import { build } from "esbuild";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = relative => readFileSync(root + relative, "utf8");
 const bundle = build({
-  stdin: { contents: `export * from "./app/game/hunterPieceZonesV148.ts"; export * from "./app/game/hunterPiecesV146.ts"; export { allowedPiecesV148, decodeOutfitShareCodeV146, encodeOutfitShareCodeV146 } from "./app/game/systems/hunterCustomizationV146.ts";`, resolveDir: root, loader: "ts" },
+  stdin: { contents: `export * from "./app/game/hunterPieceZonesV148.ts"; export * from "./app/game/hunterPiecesV146.ts"; export { allowedPiecesV148, decodeOutfitShareCodeV146, encodeOutfitShareCodeV146 } from "./app/game/systems/hunterCustomizationV146.ts"; export { gauntletRigColorsV139, gauntletRigSpriteV139 } from "./app/game/systems/gauntletRigSpritesV139.ts";`, resolveDir: root, loader: "ts" },
   bundle: true, format: "esm", platform: "node", target: "es2022", write: false, loader: { ".json": "json" }, logLevel: "silent",
 }).then(result => import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64")));
 
@@ -74,12 +74,24 @@ test("V148 piece colours are read from the appearance", async () => {
   assert.equal(m.pieceZoneColorsV148(null, "caster"), null);
 });
 
-test("V148 renderers use zones on every layer, including gauntlet, blades, caster and weapons", () => {
+test("V148 renderers use zones on every layer, including gauntlet, blades, caster and weapons", async () => {
   const hunt = read("app/game/HuntCanvas.tsx");
   const preview = read("app/game/HunterRigPreview.tsx");
   const surface = read("app/game/ChromaticSurfaceV113.tsx");
   assert.match(hunt, /pieceCanvasSourceV148\(image, zoneColors/);
-  for (const piece of ["gauntlet", "wristblades", "caster", "weapons"])
+  assert.match(hunt, /gauntletRigColorsV139\(appearance\)/);
+  assert.match(hunt, /loadGauntletRigPartV141\(gauntletVisualId,moduleId,loadImage,legacyPath,gauntletColors\)/);
+  const { gauntletRigColorsV139, gauntletRigSpriteV139 } = await bundle;
+  const livery = gauntletRigColorsV139({
+    piecesV146: { gauntlet: { primary: "#c040a0", secondary: "#369cf0", accent: "#d2a620", light: "#23effc" } },
+  });
+  const base = decodeURIComponent(gauntletRigSpriteV139("jungle-hunter", "base", livery));
+  const lid = decodeURIComponent(gauntletRigSpriteV139("jungle-hunter", "lid", livery));
+  assert.match(base, /#c040a0/);
+  assert.match(lid, /#369cf0/);
+  assert.match(base, /#23effc/);
+  assert.match(lid, /#23effc/);
+  for (const piece of ["wristblades", "caster", "weapons"])
     assert.match(hunt, new RegExp(`pieceTint: \\{ appearance, piece: "${piece}"`), piece);
   assert.match(hunt, /state\.plasmaColorV146 \? state\.plasmaColorV146 : weaponDefinition\.color/);
   assert.match(preview, /<PieceZoneLayerV148 src=\{path\}/);

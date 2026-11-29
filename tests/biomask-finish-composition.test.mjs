@@ -20,8 +20,10 @@ test("the authored tile covers the mask alpha, with pigment and independent zone
   const source = {};
   const originalImage = globalThis.Image;
   const originalDocument = globalThis.document;
-  globalThis.Image = class {
-    set src(value) { this.path = value; loadedTexture = this; }
+  globalThis.Image = function Image() {
+    const image = { set src(value) { image.path = value; } };
+    loadedTexture = image;
+    return image;
   };
   globalThis.document = {
     createElement() {
