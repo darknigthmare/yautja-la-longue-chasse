@@ -1,34 +1,27 @@
-name: Document the actual LibreOffice round-trip differences
+name: Inspect exact filter ranges from the preserved LibreOffice round trip
 on:
   push:
     branches: [codex/verify-rem112-libreoffice-20261129]
 permissions:
-  contents: read
+  actions: read
 jobs:
-  workbook:
+  compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: 'f46dee73f641c1b03768cf7d51185e19087cd2a5'
-          persist-credentials: false
-          filter: blob:none
-          fetch-depth: 1
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
-            /scripts/qa-workbook-libreoffice-v112.py
-      - name: Check syntax, open, convert, and compare
+      - name: Read the archived XLSX comparison
         run: |
-          python3 -m py_compile scripts/qa-workbook-libreoffice-v112.py
-          sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -y libreoffice-calc poppler-utils
-          python3 scripts/qa-workbook-libreoffice-v112.py --output outputs/qa-rem112-office/report.json
-      - name: Preserve the comparison even on transformation differences
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: rem112-v112-libreoffice-roundtrip-diagnostic
-          path: outputs/qa-rem112-office/report.json
-          if-no-files-found: warn
+          gh run download 46243864185 --repo darknigthmare/yautja-la-longue-chasse --name rem112-v112-libreoffice-roundtrip-diagnostic --dir output
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('output/report.json')
+          x=json.loads(p.read_text())
+          assert x['sourceGitHead']=='f46dee73f641c1b03768cf7d51185e19087cd2a5'
+          assert x['result']=='ROUND_TRIP_DIFFERENCES'
+          for row in x['sheets']:
+              if not row['sameFilterDefinition']:
+                  print(f"{row['name']}: {row['filterBefore']} -> {row['filterAfter']}")
+          PY
