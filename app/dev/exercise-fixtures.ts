@@ -11,7 +11,9 @@ import { HOUND_CATALOGUE_V147, recruitAtKennelV147 } from "../game/systems/hound
 import { HOUND_KENNEL_LOCATION_V147, woundHoundV147 } from "../game/systems/huntingHoundsV147";
 import { BLACK_GOD_HONOR_THRESHOLD_V166 } from "../game/systems/honorProgressionV166";
 import { createMobilityLedger } from "../game/systems/mobility/ledger";
-import { actMountsV153, KHA_RHA_TRUST_EXERCISES_V153, mountCareQuoteV153, type MountOrderV153 } from "../game/systems/mobility/mountsV153";
+import { actMountsV153, KHA_RHA_TRUST_EXERCISES_V153, mountCareQuoteV153, MOUNT_SESSION_GAIN_CAP_V153, type MountOrderV153 } from "../game/systems/mobility/mountsV153";
+import { mountExpeditionV153 } from "../game/systems/mobility/mountExpeditionsV153";
+import { MOUNT_RIDE_MIN_BOND_V156 } from "../game/systems/mobility/mountRidingV156";
 import { MOUNT_TOURNAMENT_BOND_V156 } from "../game/systems/mobility/mountTournamentV156";
 import { applyTrophyUsageV147 } from "../game/systems/trophyUsagesV147";
 import { createNurseryCampaign } from "../game/systems/nurseryCampaign";
@@ -87,17 +89,36 @@ function preparedWarp(save: SaveGame, id: string) {
   return requireState(selectWarpBranchV165(state, branch));
 }
 
+function mountFixtureOrder(save: SaveGame, order: MountOrderV153) {
+  const result = actMountsV153(save, { ...order, ownerCreatedAt: save.createdAt, expectedRevision: save.mountsV153?.revision ?? 0 });
+  if (!result.accepted || !result.state) throw new Error(result.message);
+  save.mountsV153 = result.state;
+  save.profile.clanMarks = result.clanMarks;
+  return result.state;
+}
+
+function prepareMountBond(save: SaveGame, mountId: string, threshold: number) {
+  const perform = (order: MountOrderV153) => mountFixtureOrder(save, order);
+  for (let index = 0; index < Math.ceil(threshold / MOUNT_SESSION_GAIN_CAP_V153); index++) {
+    const session = perform({ type: "open-session", mountId }).session;
+    if (!session) throw new Error("La séance de lien de l’essai est absente.");
+    for (let drill = 0; drill < 3; drill++) {
+      perform({ type: "exercise", sessionId: session.id, exerciseId: "groundwork", condition: "calm",
+        eventId: `dev-${mountId.replaceAll("_", "-")}-${index}-${drill}` });
+    }
+    const state = perform({ type: "close-session", sessionId: session.id });
+    const expectedCost = mountCareQuoteV153(state, mountId);
+    if (expectedCost !== null) perform({ type: "care", mountId, expectedCost });
+  }
+  if (save.mountsV153!.mounts.find(mount => mount.id === mountId)?.bond !== threshold)
+    throw new Error("Le lien requis pour la sortie de l’essai est absent.");
+}
+
 function prepareTournamentMount(save: SaveGame) {
   save.prologue = preparedChronicle(save);
   save.profile = { ...save.profile, rankId: "elite", acquiredRankIdV166: "elite", honor: RANK_THRESHOLDS.elite };
   const mountId = "kha_rha";
-  const perform = (order: MountOrderV153) => {
-    const result = actMountsV153(save, { ...order, ownerCreatedAt: save.createdAt, expectedRevision: save.mountsV153?.revision ?? 0 });
-    if (!result.accepted || !result.state) throw new Error(result.message);
-    save.mountsV153 = result.state;
-    save.profile.clanMarks = result.clanMarks;
-    return result.state;
-  };
+  const perform = (order: MountOrderV153) => mountFixtureOrder(save, order);
   const trial = perform({ type: "begin-trial", mountId }).trial;
   if (!trial) throw new Error("L’approche de test du Kha’Rha est absente.");
   for (const exercise of KHA_RHA_TRUST_EXERCISES_V153) {
@@ -105,20 +126,32 @@ function prepareTournamentMount(save: SaveGame) {
     if (!option) throw new Error("L’épreuve de confiance ne peut pas être préparée.");
     perform({ type: "trust-exercise", trialId: trial.id, exerciseId: exercise.id, optionId: option.id, eventId: "dev-" + exercise.id });
   }
-  let state = perform({ type: "recruit", mountId, trialId: trial.id });
-  for (let sessionIndex = 0; sessionIndex < 16; sessionIndex++) {
-    const session = perform({ type: "open-session", mountId }).session;
-    if (!session) throw new Error("La séance de test du Kha’Rha est absente.");
-    for (let drill = 0; drill < 3; drill++) {
-      perform({ type: "exercise", sessionId: session.id, exerciseId: "groundwork", condition: "calm",
-        eventId: "dev-mount-" + sessionIndex + "-" + drill });
+  perform({ type: "recruit", mountId, trialId: trial.id });
+  prepareMountBond(save, mountId, MOUNT_TOURNAMENT_BOND_V156);
+}
+
+function prepareTerrainMounts(save: SaveGame) {
+  save.prologue = preparedChronicle(save);
+  save.profile = { ...save.profile, rankId: "elite", acquiredRankIdV166: "elite", honor: RANK_THRESHOLDS.elite, clanMarks: 2_000 };
+  const perform = (order: MountOrderV153) => mountFixtureOrder(save, order);
+  for (const mountId of ["razorwing", "burrow_wyrm_mount"]) {
+    const expedition = mountExpeditionV153(mountId);
+    const trial = perform({ type: "begin-trial", mountId }).trial;
+    if (!expedition || !trial) throw new Error("Le parcours de recrutement de l’essai est absent.");
+    let position = 0;
+    for (const [index, stage] of expedition.stages.entries()) {
+      while (position < stage.position) {
+        perform({ type: "step-trial", trialId: trial.id, direction: 1 });
+        position++;
+      }
+      const option = stage.options.find(entry => entry.ok);
+      if (!option) throw new Error("L’épreuve du poste ne peut pas être préparée.");
+      perform({ type: "trust-exercise", trialId: trial.id, exerciseId: stage.id, optionId: option.id,
+        eventId: `dev-${mountId.replaceAll("_", "-")}-trial-${index}` });
     }
-    state = perform({ type: "close-session", sessionId: session.id });
-    const expectedCost = mountCareQuoteV153(state, mountId);
-    if (expectedCost !== null) state = perform({ type: "care", mountId, expectedCost });
+    perform({ type: "recruit", mountId, trialId: trial.id });
+    prepareMountBond(save, mountId, MOUNT_RIDE_MIN_BOND_V156);
   }
-  if (state.mounts.find(mount => mount.id === mountId)?.bond !== MOUNT_TOURNAMENT_BOND_V156)
-    throw new Error("Le lien requis pour l’essai du Tournoi est absent.");
 }
 
 function prepareTrophyHall(save: SaveGame): SaveGame {
@@ -142,6 +175,7 @@ function prepareTrophyHall(save: SaveGame): SaveGame {
 export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
   if (id === "dev-trophy-hall") return prepareTrophyHall(save);
   if (id === "dev-mount-tournament") prepareTournamentMount(save);
+  if (id === "dev-mount-terrain") prepareTerrainMounts(save);
   if (id === "dev-mounts-expeditions") {
     save.prologue = preparedChronicle(save);
     save.profile = { ...save.profile, rankId: "elder", acquiredRankIdV166: "elder",
