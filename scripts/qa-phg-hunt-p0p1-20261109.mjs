@@ -63,7 +63,8 @@ const report = { startedAt: new Date().toISOString(), recipe: 'scripts/qa-phg-hu
   fixture: { disclosure: 'Synthetic INITIAL adult defaultSave only, Alpha appearance, Ogre pigment and four original clan decals. No mission completion, HP, clock, callback, result or later storage rewrite. Ringed coiffage is selected through the native UI.',
     filename: 'initial-alpha-ogre.json', sha256: sha(await fs.readFile(path.join(out, 'initial-alpha-ogre.json'))), loadout: initial.loadout },
   scope: 'Tests_Parcours T04 actual hunt mask toggle and T13 actual coiffage, movement, aiming and native spring/attachment observation. Not official PHG UV/1:1 artistic approval.',
-  checks: [], screenshots: [], states: [], errors: [], consoleErrors: [], httpErrors: [], requestFailures: [], servedScripts: [], resourceMismatches: [], passed: false };
+  checks: [], screenshots: [], states: [], errors: [], consoleErrors: [], httpErrors: [], requestFailures: [], verifiedMusicCancellations: [],
+  servedScripts: [], resourceMismatches: [], passed: false };
 const pass = (name, detail) => { report.checks.push({ name, passed: true, detail }); console.log('PASS', name); };
 async function nativeAssetBank(observer) {
   const scope = await observer.session.send('Runtime.getProperties', { objectId: observer.scopeObjectId, ownProperties: true });
@@ -90,7 +91,9 @@ try {
   page = await context.newPage(); page.setDefaultTimeout(45000);
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') report.consoleErrors.push(message.text()); });
-  page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), failure: request.failure() }));
+  page.on('requestfailed', request => report.requestFailures.push({
+    url: request.url(), failure: request.failure(), resourceType: request.resourceType(),
+  }));
   page.on('response', response => {
     if (response.status() >= 400 && response.url().startsWith(url)) report.httpErrors.push({ url: response.url(), status: response.status() });
     const pathname = new URL(response.url()).pathname;
@@ -262,6 +265,25 @@ try {
   }
   await Promise.all(pending); report.sourceAfter = await identity(); assert.equal(report.sourceAfter.sha256, report.sourceBefore.sha256);
   assert.equal((await fs.readFile(path.join(root, '.next/BUILD_ID'), 'utf8')).trim(), report.buildId);
+  if (renderProfileSeconds > 0) {
+    const unresolved = [];
+    for (const failure of report.requestFailures) {
+      const resource = new URL(failure.url);
+      const cancelledMusic = failure.resourceType === 'media' && failure.failure?.errorText === 'net::ERR_ABORTED' &&
+        resource.origin === new URL(url).origin && resource.pathname.startsWith('/audio/music/') &&
+        resource.pathname.endsWith('.ogg');
+      if (cancelledMusic) {
+        const delivered = await page.request.get(resource.href, { headers: { Range: 'bytes=0-15' } });
+        const bytes = await delivered.body();
+        if (delivered.ok() && bytes.subarray(0, 4).toString('ascii') === 'OggS') {
+          report.verifiedMusicCancellations.push({ ...failure, deliveredStatus: delivered.status() });
+          continue;
+        }
+      }
+      unresolved.push(failure);
+    }
+    report.requestFailures = unresolved;
+  }
   for (const key of ['errors', 'consoleErrors', 'httpErrors', 'requestFailures', 'resourceMismatches']) assert.deepEqual(report[key], [], key);
   pass('Exact application sources and served Next production JavaScript stay unchanged', { sourceSha256: report.sourceBefore.sha256, files: report.sourceBefore.files.length, buildId: report.buildId, scriptResponses: report.servedScripts.length });
   report.passed = true;
