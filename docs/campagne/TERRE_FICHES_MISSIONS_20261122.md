@@ -602,3 +602,11 @@ Exemples par niveau d'Indice (gabarits T-VO-08 ; les crochets sont remplis par l
 | 4 — Contre-chasse | « Selon nos sources, une unité internationale aurait été créée pour enquêter sur des incidents liés à… [la diffusion est coupée]. » |
 
 Après-coups des films (selon la date) : une radio de 1997 parle d'une vague de chaleur et d'incidents en ville ; une radio de 2004 parle d'une expédition polaire disparue. Jamais de détails, jamais de lieu jouable.
+
+## Contrats de terrain du lot XVII
+
+Les 56 fiches territoriales restantes ont une route de terrain dans le Registre de Sol. Le terrain suit trois niveaux, des passages protégés et des repères à atteindre à pied. Selon la sortie, la posture, le mode de vision, les cycles de marée ou de surveillance et la position d’extraction conditionnent les gestes. Les choix et le relevé se retrouvent dans le journal de la coque après rechargement.
+
+Celle-des-Racines permet de jouer la voie où la tigresse est épargnée. L’archive de l’observation conserve sa décision. La marée haute fait jouer les trois interventions sur les bateaux et leur retour au dépôt avant la fuite en mer. Les combats complets des fiches, les récompenses matérielles, la contrepartie d’honneur et les scènes doublées conservent leur propre suivi.
+
+La campagne contrôle le rang et les preuves chronologiques avant d’engager une sortie. Les variantes E3 et E4 lisent les ellipses de la chronique. Une transmission constatée sur le terrain augmente l’Indice du nouveau registre. Les animaux, la météo et les pannes agissent sur l’alerte de la sortie. Le renégat T‑CT‑20D attend encore une attestation de la chasse terrestre de Thar-Kesh.
