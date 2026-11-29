@@ -17,7 +17,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   swamp_strider_mount: {
     title: 'Le veilleur des eaux troubles',
     route: 'Naraka Delta · Nid contaminé, sas d’incubation, bassin de l’élevage du vaisseau',
-    portrait: '/game/mobility/mounts/41_swamp_strider_mount.svg',
+    portrait: '/game/mobility/mounts/41_swamp_strider_mount.webp',
     stages: [
       poste(2, 'salvage-viable-egg', 'Nid contaminé · sauver un œuf vivant',
         'La ponte saine doit quitter le nid contaminé avant l’éclosion.',
@@ -36,7 +36,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   night_stalker_mount: {
     title: 'Le pacte des Traditionalistes',
     route: 'Forêt nocturne · Serment, caverne, enclos de toile',
-    portrait: '/game/mobility/mounts/42_night_stalker_mount.svg',
+    portrait: '/game/mobility/mounts/42_night_stalker_mount.webp',
     stages: [
       poste(2, 'traditionalist-oath', 'Poste de chasse · rendre les armes énergétiques',
         'La chasse des Traditionalistes impose une capture sans arme énergétique.',
@@ -55,7 +55,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   blood_beast: {
     title: 'La longe de l’exil',
     route: 'Confins hors cité · Guet Enforcer, chenal d’exfiltration, enclos isolé',
-    portrait: '/game/mobility/mounts/43_blood_beast.svg',
+    portrait: '/game/mobility/mounts/43_blood_beast.webp',
     rideVenue: 'outlands',
     stages: [
       poste(3, 'locate-bad-blood-handler', 'Guet · relever la piste du maître Bad Blood',
@@ -75,7 +75,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   elder_great_beast: {
     title: 'Le poids des siècles',
     route: 'Terres des Anciens · Portique, sanctuaire des rives, salle des sceaux, clairière',
-    portrait: '/game/mobility/mounts/44_elder_great_beast.svg',
+    portrait: '/game/mobility/mounts/44_elder_great_beast.webp',
     minimumHonor: BLACK_GOD_HONOR_THRESHOLD_V166,
     stages: [
       poste(2, 'first-elder-approval', 'Portique · recevoir l’accord du premier Elder',
@@ -99,7 +99,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   bone_bison_war_mount: {
     title: 'La veille du troupeau',
     route: 'Plaine de Genna · Belvédère, ravine, refuge des adultes',
-    portrait: '/game/mobility/mounts/45_bone_bison_war_mount.svg',
+    portrait: '/game/mobility/mounts/45_bone_bison_war_mount.webp',
     stages: [
       poste(3, 'observe-bison-herd', 'Belvédère · observer le troupeau complet',
         'La fiche exige observation et sauvetage avant la domestication.',
@@ -118,7 +118,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   razorwing: {
     title: 'L’envol de la corniche',
     route: 'Falaises battues · Gué du juvénile, courant ascendant, nid après maturation',
-    portrait: '/game/mobility/mounts/46_razorwing.svg',
+    portrait: '/game/mobility/mounts/46_razorwing.webp',
     stages: [
       poste(2, 'prepare-wounded-juvenile', 'Corniche · stabiliser le juvénile',
         'Le retour au nid se fait avec le juvénile blessé.',
@@ -137,7 +137,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   cliff_leaper: {
     title: 'La prise du sommet',
     route: 'Crête fracturée · Poste de cordée, piton de traversée, sommet ouvert',
-    portrait: '/game/mobility/mounts/47_cliff_leaper.svg',
+    portrait: '/game/mobility/mounts/47_cliff_leaper.webp',
     stages: [
       poste(2, 'obtain-cliff-grapple', 'Poste de cordée · obtenir le grappin de la crête',
         'Le matériel de cette ascension est remis par le gardien du poste.',
@@ -156,7 +156,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   burrow_wyrm_mount: {
     title: 'La larve du puits fossile',
     route: 'Serekh-9 · Antre maternel, couveuse, piste meuble, Quartier des maîtres des bêtes',
-    portrait: '/game/mobility/mounts/48_burrow_wyrm_mount.svg',
+    portrait: '/game/mobility/mounts/48_burrow_wyrm_mount.webp',
     stages: [
       poste(3, 'recover-larva-with-living-mother', 'Antre · isoler une larve sans tuer la mère',
         'La larve vient d’un boss vivant. La mère doit regagner son antre.',
@@ -179,7 +179,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   ash_horn: {
     title: 'L’épreuve de la Caldeira',
     route: 'Caldeira de Cinder-12 · Crête de température, vannes d’air, selle de basalte',
-    portrait: '/game/mobility/mounts/49_ash_horn.svg',
+    portrait: '/game/mobility/mounts/49_ash_horn.webp',
     stages: [
       poste(2, 'read-ash-horn-temperature', 'Crête · relever la chaleur du passage',
         'L’Ash Horn se calme en choisissant une température stable.',
@@ -198,7 +198,7 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
   storm_runner: {
     title: 'Sous les trois orages',
     route: 'Plateau conducteur · Première averse, foudre de crête, dernier front',
-    portrait: '/game/mobility/mounts/50_storm_runner.svg',
+    portrait: '/game/mobility/mounts/50_storm_runner.webp',
     stages: [
       poste(3, 'survive-first-storm', 'Averse · suivre le premier orage sans isolant',
         'Les trois orages se suivent derrière la même meute sans isolant technologique.',

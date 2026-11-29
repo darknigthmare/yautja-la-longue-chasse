@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "role": "Portraits d’auteur de La Longue Chasse · lot XVII",
+  "width": 480,
+  "height": 320,
+  "encoding": "WebP avec alpha",
+  "files": [
+    {
+      "path": "public/game/mobility/mounts/41_swamp_strider_mount.webp",
+      "bytes": 7002,
+      "sha256": "4f78a7ec9cf03e0c7f4f040ababb3ebc831e7ed26667fae021a2b9d2c49aacb2",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/41_swamp_strider_mount.svg"
+    },
+    {
+      "path": "public/game/mobility/mounts/42_night_stalker_mount.webp",
+      "bytes": 6970,
+      "sha256": "bdab9d6094ce01e0b6919004524f11ee20f9f7e28632f3d2126abe0b08eca85c",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/42_night_stalker_mount.svg"
+    },
+    {
+      "path": "public/game/mobility/mounts/43_blood_beast.webp",
+      "bytes": 8168,
+      "sha256": "8dc730ba1d157f5a0525d7451501178daa68caec0f2ea9d42900e045cb5fb393",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/43_blood_beast.svg"
+    },
+    {
+      "path": "public/game/mobility/mounts/44_elder_great_beast.webp",
+      "bytes": 10866,
+      "sha256": "22b2384a0856fb637f49eaef4abae4ab9139d181cc90c8a448f0956c48213bcc",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/44_elder_great_beast.svg"
+    },
+    {
+      "path": "public/game/mobility/mounts/45_bone_bison_war_mount.webp",
+      "bytes": 8946,
+      "sha256": "fbbe62b39a5e8940c408cc0c8bc39e7dd2b36c1ac3dbf802c7268f3050a994c9",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/45_bone_bison_war_mount.svg"
+    },
+    {
+      "path": "public/game/mobility/mounts/46_razorwing.webp",
+      "bytes": 9506,
+      "sha256": "8c47ec010e905fc381d55fe55fcd62c85add57aa45555ce40d071fb93c788a89",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/46_razorwing.svg"
+    },
+    {
+      "path": "public/game/mobility/mounts/47_cliff_leaper.webp",
+      "bytes": 9436,
+      "sha256": "6e5c41affec33c353abc44a3e89438150843762a06b205abb6801429325fdbf3",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/47_cliff_leaper.svg"
+    },
+    {
+      "path": "public/game/mobility/mounts/48_burrow_wyrm_mount.webp",
+      "bytes": 8254,
+      "sha256": "18959dc87c837dcd527596d8a52c523d2d42fd59f67da2c942e15b9783507964",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/48_burrow_wyrm_mount.svg"
+    },
+    {
+      "path": "public/game/mobility/mounts/49_ash_horn.webp",
+      "bytes": 8804,
+      "sha256": "ddf780f7cd53fc7fe5a6c05030f87bf256938b3d401c9a1cc038a781ec8571b8",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/49_ash_horn.svg"
+    },
+    {
+      "path": "public/game/mobility/mounts/50_storm_runner.webp",
+      "bytes": 10234,
+      "sha256": "6f70636b9d71230bae1429a960a442c68295f149bd6250e158a6a0fadddddb86",
+      "source": "art-source/mobilite/vehicules-montures/v0.3-expeditions/50_storm_runner.svg"
+    }
+  ]
+}
