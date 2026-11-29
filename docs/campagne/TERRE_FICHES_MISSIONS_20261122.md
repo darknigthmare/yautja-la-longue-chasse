@@ -74,6 +74,9 @@ Suite de l'[Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121
 - **Récompenses :** trophée signature, composants de drone.
 
 ### T-CT-02A — Les peaux (Sundarbans)
+
+**Raccord jouable.** Le Registre terrestre mène au repérage du chenal. Le chasseur évite le pêcheur par la canopée, écoute au ponton à marée haute et relève l’accès sous les pilotis à marée basse. La marée, les témoignages et les relevés se rechargent à l’endroit exact dans le journal de la coque. Le retour aux racines permet d’archiver le relevé. Le combat contre Sahl, sa fuite et les récompenses de chasse restent à produire.
+
 - **Histoire :** Viktor Sahl achète les peaux de tigre aux braconniers locaux et les fait passer par la mer.
 - **Briefing :** « Ici la terre et l'eau changent de place quatre fois par jour. Celui qui ne lit pas la marée y laisse sa vie. »
 - **Dépôt :** racines de palétuviers (S1) ; île de la tigresse (S4, risqué).
