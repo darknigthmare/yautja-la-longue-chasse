@@ -28,4 +28,9 @@ export class HuntHeldControls<Action extends string> {
   clear(): void {
     this.sources.clear();
   }
+
+  /** The held actions, as the Set it replaces gave them (audits and fixtures spread it). */
+  *[Symbol.iterator](): IterableIterator<Action> {
+    yield* this.sources.keys();
+  }
 }

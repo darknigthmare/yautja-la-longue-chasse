@@ -41,3 +41,15 @@ test("pause, restart and focus loss can clear all sources before the next action
   held.release("jump", 12);
   assert.equal(held.hold("jump", 11), true, "A resumed hunt starts with a fresh input edge");
 });
+
+test('held controls spread like the Set they replace: each held action once, in the order it was first held', () => {
+  const held = new HuntHeldControls();
+  held.hold('up', 1); held.hold('aim', 2); held.hold('up', 3);
+  assert.deepEqual([...held], ['up', 'aim']);
+  held.release('up', 1);
+  assert.deepEqual([...held], ['up', 'aim'], 'une autre touche tient encore « up »');
+  held.release('up', 3);
+  assert.deepEqual([...held], ['aim']);
+  held.clear();
+  assert.deepEqual([...held], []);
+});
