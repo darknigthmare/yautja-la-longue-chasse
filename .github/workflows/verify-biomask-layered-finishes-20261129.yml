@@ -1,0 +1,199 @@
+name: Biomask layered finishes native and Chromium proof
+on:
+  push:
+    branches: [codex/verify-biomask-layered-finishes-20261129]
+permissions:
+  contents: read
+jobs:
+  native-and-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'a542a8114c73982f9d8b7df8777c00e1d9c5de89'
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /docs/
+            /tests/
+            /scripts/
+            /public/**/manifest.json
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v113/phg/
+            /public/game/assets/v129/phg-patches/
+            /public/game/assets/v132/phg-biomask/
+            /public/game/assets/v133/concept-masks/
+            /public/game/assets/v133/decals/
+            /public/game/sprites/v62/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Original material corpus and native persistence tests
+        run: |
+          git rev-parse HEAD
+          git diff --check HEAD^ HEAD
+          node --experimental-strip-types --test tests/biomask-finish-composition.test.mjs tests/hunter-chromatic-persistence-v116.test.mjs tests/hunter-piece-zone-renderer-v148.test.mjs tests/hunter-piece-zones-v148.test.mjs tests/decal-placement-parity-v139.test.mjs tests/hunter-chromatic-canvas-v113.test.mjs tests/hunter-chromatic-grade-v114.test.mjs tests/hunter-chromatic-blend-v117.test.mjs tests/phg-biomask-v131.test.mjs tests/phg-biomask-v132.test.mjs tests/hunter-material-hunt-v113.test.mjs tests/yautja-decals-v133.test.mjs
+      - name: Lint source and tests
+        if: ${{ !cancelled() }}
+        run: >-
+          node node_modules/eslint/bin/eslint.js
+          app/game/HuntCanvas.tsx app/game/GameClient.tsx app/game/HunterChromaticForgeV113.tsx
+          app/game/hunterChromaticCanvasV113.ts app/game/hunterPieceZonesV148.ts app/game/PieceZoneLayerV148.tsx
+          app/game/ChromaticSurfaceV113.tsx app/game/systems/hunterChromaticPersistenceV116.ts
+          tests/biomask-finish-composition.test.mjs tests/hunter-chromatic-persistence-v116.test.mjs
+      - name: Chromium pixel proof on two real authored mask fits
+        if: ${{ !cancelled() }}
+        run: |
+          cat > .verify-biomask-layered-finishes.mjs <<'MASK_PROOF'
+          import assert from "node:assert/strict";
+          import { readFile } from "node:fs/promises";
+          import { createServer } from "node:http";
+          import { resolve } from "node:path";
+          import { build } from "esbuild";
+          import { chromium } from "playwright-core";
+          
+          const fixture = `
+          import { createRoot } from "react-dom/client";
+          import { HunterRigPreview } from "./app/game/HunterRigPreview";
+          import HomeworldModularHunter from "./app/game/HomeworldModularHunter";
+          import { defaultSave } from "./app/game/save";
+          import { maskChromaticsForAppearanceV131 } from "./app/game/hunterChromaticsV113";
+          import { hunterMaskRigPath, hunterMaskRigPlacement } from "./app/game/hunterVisuals";
+          import { drawRegisteredLayer, HUNTER_BIND_FRAME } from "./app/game/HuntCanvas";
+          
+          const original = defaultSave("2026-11-29T00:00:00.000Z").appearance;
+          const cases = [
+            ["alpha", "feral", "phg-study-v131-alpha-ogre-biomask"],
+            ["samurai", "concept-v133-requiem", "phg-study-v132-requiem"],
+          ].map(([presetId, biomaskId, maskMaterialId]) => ({
+            ...original, presetId, biomaskId,
+            chromaticsV113: { ...original.chromaticsV113, maskHex: "#487eaa", maskMaterialId,
+              maskDecalId: "clan-v133-biomask-hunting-glyph" },
+            piecesV146: { biomask: { primary: "#487eaa", secondary: "#ab3347", accent: "#deb56c", light: null } },
+          }));
+          createRoot(document.querySelector("main")).render(cases.map(appearance => <section key={appearance.biomaskId} data-case={appearance.biomaskId}>
+            <div data-preview><HunterRigPreview appearance={appearance} armorId="hunter" weaponIds={[]} size={180} /></div>
+            <div data-world style={{ position: "relative", width: 180, height: 270 }}><HomeworldModularHunter
+              morphId={appearance.bodyMorphId} dreadStyleId={appearance.dreadStyleId} appearance={appearance} /></div>
+          </section>));
+          
+          function measure(a,b) {
+            let pixels = 0, alpha = 0, opaque = 0;
+            for (let i = 0; i < a.length; i += 4) {
+              if (a[i+3] !== b[i+3]) alpha++;
+              if (a[i+3] > 127) opaque++;
+              if ([0,1,2].some(j => Math.abs(a[i+j] - b[i+j]) > 7)) pixels++;
+            }
+            return { pixels, alpha, opaque };
+          }
+          
+          window.runProof = async () => {
+            const report = [];
+            for (const appearance of cases) {
+              const owner = document.querySelector('[data-case="' + appearance.biomaskId + '"]');
+              const layer = parent => owner.querySelector(parent + " canvas[data-biomask-finish-ready]");
+              const dom = canvas => canvas.getContext("2d").getImageData(0,0,256,384).data;
+              const image = new Image();
+              image.src = hunterMaskRigPath(appearance.biomaskId);
+              await image.decode();
+              const placement = hunterMaskRigPlacement(appearance.biomaskId);
+              const options = { placement, chromatics: { appearance: { ...appearance,
+                chromaticsV113: maskChromaticsForAppearanceV131(appearance) }, channel: "biomask", piece: "biomask" } };
+              const shot = override => {
+                const canvas = Object.assign(document.createElement("canvas"), { width: 256, height: 384 });
+                const ctx = canvas.getContext("2d", { willReadFrequently: true });
+                drawRegisteredLayer(ctx, image, HUNTER_BIND_FRAME, "head", override);
+                return ctx.getImageData(0,0,256,384).data;
+              };
+              const painted = shot(options);
+              const withoutMaterial = shot({ ...options, chromatics: { ...options.chromatics,
+                appearance: { ...appearance, chromaticsV113: { ...appearance.chromaticsV113, maskMaterialId: null } } } });
+              const native = shot({ placement });
+              let decorated = measure(painted, shot({ ...options, decalZone: "biomask" }));
+              for (let frame = 0; decorated.pixels === 0 && frame < 90; frame++) {
+                await new Promise(requestAnimationFrame);
+                decorated = measure(painted, shot({ ...options, decalZone: "biomask" }));
+              }
+              report.push({ mask: appearance.biomaskId,
+                preview: measure(painted, dom(layer("[data-preview]"))),
+                world: measure(painted, dom(layer("[data-world]"))),
+                material: measure(painted, withoutMaterial),
+                painted: measure(painted, native), decorated,
+                domDecals: owner.querySelectorAll('[data-yautja-decal-zone="biomask"]').length });
+            }
+            return report;
+          };
+          `;
+          
+          const bundled = await build({
+            stdin: { contents: fixture, loader: "tsx", resolveDir: process.cwd() },
+            bundle: true, jsx: "automatic", platform: "browser", format: "iife", write: false,
+            loader: { ".css": "empty" },
+            plugins: [{
+              name: "live-hunt-renderer-exposure",
+              setup(builder) {
+                builder.onLoad({ filter: /HuntCanvas\.tsx$/ }, async ({ path }) => ({
+                  contents: await readFile(path, "utf8") + "\nexport { drawRegisteredLayer, HUNTER_BIND_FRAME };\n",
+                  loader: "tsx", resolveDir: resolve(path, ".."),
+                }));
+              },
+            }],
+          });
+          const root = resolve("public");
+          const server = createServer(async (request, response) => {
+            const url = new URL(request.url, "http://localhost");
+            if (url.pathname === "/") {
+              response.writeHead(200, { "Content-Type": "text/html" }).end('<main></main><script src="/fixture.js"></script>');
+              return;
+            }
+            if (url.pathname === "/fixture.js") {
+              response.writeHead(200, { "Content-Type": "text/javascript" }).end(bundled.outputFiles[0].contents);
+              return;
+            }
+            const file = resolve(root, "." + url.pathname);
+            const bytes = file.startsWith(root + "/game/") ? await readFile(file).catch(() => null) : null;
+            if (bytes) response.writeHead(200).end(bytes);
+            else response.writeHead(404).end();
+          });
+          await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+          let browser;
+          try {
+            browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE ?? "/usr/bin/google-chrome",
+              args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+            const page = await browser.newPage();
+            const errors = [];
+            page.on("pageerror", error => errors.push(String(error)));
+            await page.goto("http://127.0.0.1:" + server.address().port);
+            await page.waitForFunction(() => document.querySelectorAll("[data-biomask-finish-ready]").length === 4);
+            const report = await page.evaluate(() => window.runProof());
+            console.log(JSON.stringify(report));
+            for (const mask of report) {
+              assert.equal(mask.preview.pixels, 0, "the native rig and hunt layer render the same pigments and material");
+              assert.equal(mask.world.pixels, 0, "the Homeworld and hunt layer render the same pigments and material");
+              assert.equal(mask.preview.alpha, 0);
+              assert.equal(mask.world.alpha, 0);
+              assert.equal(mask.painted.alpha, 0, "composition cannot modify the native mask's alpha");
+              assert.ok(mask.material.pixels > 100, "the authored texture stays visible");
+              assert.ok(mask.painted.pixels > 100 && mask.decorated.pixels > 5);
+              assert.equal(mask.decorated.alpha, 0);
+              assert.equal(mask.domDecals, 2);
+            }
+            assert.deepEqual(errors, []);
+          } finally {
+            await browser?.close();
+            server.close();
+          }
+          
+          MASK_PROOF
+          node .verify-biomask-layered-finishes.mjs
