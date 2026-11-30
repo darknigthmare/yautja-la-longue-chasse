@@ -17,6 +17,8 @@ et ses deux extensions aux systèmes existants. Les [manquants du guide](docs/th
 le [prélude des Masques Brisés](docs/the-pit/MASQUES_BRISES_PRELUDE_V1.md)
 et [l’entraînement de précision](docs/the-pit/PRECISION_V1.md) détaillent leurs parcours et leurs preuves.
 
+La [nouvelle bibliothèque de 222 références officielles V181](docs/customisation-yautja-v181-references.md), son [registre source par pièce](docs/customisation-yautja-v181-source-inventory.csv) et son explorateur dans la personnalisation distinguent 21 modules locaux, 8 études de biomask compatibles V131/V132, 13 palettes approximatives et 180 références encore sans sprite. Ces derniers choix sont enregistrables, mais ne modifient pas artificiellement le rendu tant que l'art n'existe pas.
+
 La [bible de personnalisation Yautja V180](docs/customisation-yautja-v180-bible.md) décrit les corps et corpulences, les prothèses de survivants, l'atelier sans biomask, les dreadlocks, les armures et la vue de dos. Le [registre V180](docs/customisation-yautja-v180-art-backlog.csv) suit 540 unités **encore à produire ou valider** ; la vue arrière actuelle est un schéma technique, pas une nouvelle plaque fidèle 1:1.
 
 La [PR de fiabilisation V94](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/4)
