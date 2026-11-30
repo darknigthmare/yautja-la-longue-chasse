@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import {
   HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_VARIANTS_V181, officialMaterialAvailableV181,
+  hunterOfficialContinuityV184, type HunterOfficialContinuityV184,
   type HunterOfficialIntegrationV181, type HunterOfficialMediaV181,
 } from "./hunterOfficialVariantsV181";
 import styles from "./HunterOfficialVariantArchiveV181.module.css";
@@ -80,13 +81,14 @@ const APPLY_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {
   "reference-a-illustrer": "Conserver comme référence",
 };
 
-const CONTINUITY_LABELS_V183 = {
-  "screen-film": "Film / adaptation cinématographique",
-  "screen-deleted": "Scènes supprimées",
+const CONTINUITY_LABELS_V184: Readonly<Record<HunterOfficialContinuityV184, string>> = {
+  "screen-film": "Œuvre cinématographique",
+  "screen-deleted": "Scènes supprimées (hors montage cinéma)",
   "comic-expanded": "Comics et univers étendu",
-  "crossover": "Crossover DC / Dark Horse",
-  "licensed-game": "Jeu vidéo sous licence (PHG)",
-} as const;
+  "crossover": "Crossover (hors films)",
+  "licensed-game": "Jeu vidéo sous licence",
+  "licensed-figure": "Figurine officielle sous licence — détails non attestés à l’écran",
+};
 
 export interface HunterOfficialVariantArchivePropsV181 {
   appearance: HunterAppearance;
@@ -106,8 +108,7 @@ export default function HunterOfficialVariantArchiveV181({
   const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
   const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181>("all");
   const [lot, setLot] = useState<"all" | "v184" | "v183" | "v182" | "v181">("all");
-  const [continuity, setContinuity] = useState<"all" | "unclassified" |
-    "screen-film" | "screen-deleted" | "comic-expanded" | "crossover" | "licensed-game">("all");
+  const [continuity, setContinuity] = useState<"all" | HunterOfficialContinuityV184>("all");
   const [search, setSearch] = useState("");
   const [limit, setLimit] = useState(18);
 
@@ -124,8 +125,7 @@ export default function HunterOfficialVariantArchiveV181({
           lot === "v183" ? item.id.startsWith("v183-") :
           lot === "v182" ? item.id.startsWith("v182-") :
           !/^(v182-|v183-|v184-)/.test(item.id))) &&
-      (continuity === "all" ||
-        (continuity === "unclassified" ? !item.continuityV183 : item.continuityV183 === continuity)) &&
+      (continuity === "all" || hunterOfficialContinuityV184(item) === continuity) &&
       (!query || [item.label, item.sourceTitle, item.note, OFFICIAL_SLOT_LABELS_V181[item.slot]]
         .some(matches)));
   }, [slot, medium, readiness, search, lot, continuity]);
@@ -185,8 +185,8 @@ export default function HunterOfficialVariantArchiveV181({
           <option value="screen-deleted">Scènes supprimées</option>
           <option value="comic-expanded">Comics et univers étendu</option>
           <option value="crossover">Crossovers</option>
-          <option value="licensed-game">Jeux officiels sous licence</option>
-          <option value="unclassified">Références non classées V181/V182</option>
+          <option value="licensed-game">Jeux vidéo sous licence</option>
+          <option value="licensed-figure">Figurines sous licence</option>
         </select>
       </label>
       <label>
@@ -221,9 +221,9 @@ export default function HunterOfficialVariantArchiveV181({
             <strong>{item.label}</strong>
             <span className={styles.slotLabel}>{OFFICIAL_SLOT_LABELS_V181[item.slot]}</span>
           </div>
-          {item.continuityV183 && <p className={styles.integration}>
-            Continuité : {CONTINUITY_LABELS_V183[item.continuityV183]}
-          </p>}
+          <p className={styles.integration}>
+            Origine de référence : {CONTINUITY_LABELS_V184[hunterOfficialContinuityV184(item)]}
+          </p>
           <p>{item.sourceTitle} · {item.media} · {item.sourceLevel === "catalogue-secondaire" ?
             "catalogue secondaire" : "source éditeur/fabricant"}</p>
           <p className={styles.integration}>{INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule"}</p>
