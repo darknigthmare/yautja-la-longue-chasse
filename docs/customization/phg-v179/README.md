@@ -2,6 +2,10 @@
 
 **Projet :** Yautja — La Longue Chasse / The PIT. **Date :** 30 novembre 2026. **Statut :** backlog de prompts détaillés ; aucune image générée dans ce lot.
 
+## Lot graphique V180 (suite effective)
+
+Un premier [pack de 40 PNG candidats](../phg-v180/README.md) a été produit pour Scout M/F, Berserker F, Jotun, Feral et quelques pièces dorsales. La PR #232 conserve les octets en onze segments ZIP reconstructibles ; l'archive complète est également disponible sur Drive. La certification **1:1 n'est pas obtenue** : le contenu demeure un ensemble de brouillons graphiques, non branchés au moteur.
+
 ## Utilisation immédiate
 
 Cette livraison découpe les **106 unités de prompts PHG** en quatre chapitres. Un *prompt* désigne un brief par personnage, famille de pièce, variante cosmétique ou effet ; il aboutira souvent à **plusieurs sprites isolés** (vues, états, poses, accessoires, frames). Il ne s'agit **ni de 106 PNG**, ni de 106 modèles déjà intégrés.
