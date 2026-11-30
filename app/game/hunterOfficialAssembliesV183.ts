@@ -5,6 +5,7 @@
  */
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import { applyHunterOfficialVariantV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
+import { HUNTER_OFFICIAL_ASSEMBLIES_V184 } from "./hunterOfficialAssembliesV184";
 
 export interface HunterOfficialAssemblyV183 {
   readonly id: string;
@@ -240,7 +241,8 @@ export const HUNTER_OFFICIAL_ASSEMBLIES_V183: readonly HunterOfficialAssemblyV18
     ],
     "continuity": "crossover",
     "sourceUrl": "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1"
-  }
+  },
+  ...HUNTER_OFFICIAL_ASSEMBLIES_V184
 ]);
 
 export function officialAssemblyByIdV183(id: unknown): HunterOfficialAssemblyV183 | null {
