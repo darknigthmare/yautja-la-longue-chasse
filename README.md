@@ -42,6 +42,8 @@ reproductibilité.
 
 La [bible détaillée PHG et NECA](docs/customization/phg-v179/README.md) contient 106 prompts PHG + 8 fiches NECA inter-médias, un manifeste source, une file de production JSONL et une procédure de validation 1:1 des futurs sprites. Ces documents sont un backlog graphique ; ils ne constituent pas des assets prêts pour la production.
 
+La [livraison graphique V180](docs/customization/phg-v180/README.md) archive **40 PNG candidats** (5 références PHG en quatre orientations, 2 vues Scout M supplémentaires et 18 accessoires) sous forme de 11 segments reconstituables, sans import automatique de sprites non validés dans le jeu.
+
 ## Guerres territoriales — lot V96
 
 Le mode **Guerres des clans** propose désormais 30 fronts indépendants :
