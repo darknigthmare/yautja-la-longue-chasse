@@ -79,6 +79,13 @@ const APPLY_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {
   "reference-a-illustrer": "Conserver comme référence",
 };
 
+const CONTINUITY_LABELS_V183 = {
+  "screen-film": "Film / adaptation cinématographique",
+  "screen-deleted": "Scènes supprimées",
+  "comic-expanded": "Comics et univers étendu",
+  "crossover": "Crossover DC / Dark Horse",
+} as const;
+
 export interface HunterOfficialVariantArchivePropsV181 {
   appearance: HunterAppearance;
   onApply: (id: string) => void;
@@ -96,7 +103,9 @@ export default function HunterOfficialVariantArchiveV181({
   const [slot, setSlot] = useState<"all" | HunterOfficialSlotV181>("all");
   const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
   const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181>("all");
-  const [lot, setLot] = useState<"all" | "v182" | "v181">("all");
+  const [lot, setLot] = useState<"all" | "v183" | "v182" | "v181">("all");
+  const [continuity, setContinuity] = useState<"all" | "unclassified" |
+    "screen-film" | "screen-deleted" | "comic-expanded" | "crossover">("all");
   const [search, setSearch] = useState("");
   const [limit, setLimit] = useState(18);
 
@@ -108,10 +117,15 @@ export default function HunterOfficialVariantArchiveV181({
       (slot === "all" || item.slot === slot) &&
       (medium === "all" || item.media === medium) &&
       (readiness === "all" || item.integration === readiness) &&
-      (lot === "all" || (lot === "v182" ? item.id.startsWith("v182-") : !item.id.startsWith("v182-"))) &&
+      (lot === "all" ||
+        (lot === "v182" ? item.id.startsWith("v182-") :
+          lot === "v183" ? item.id.startsWith("v183-") :
+          !item.id.startsWith("v182-") && !item.id.startsWith("v183-"))) &&
+      (continuity === "all" ||
+        (continuity === "unclassified" ? !item.continuityV183 : item.continuityV183 === continuity)) &&
       (!query || [item.label, item.sourceTitle, item.note, OFFICIAL_SLOT_LABELS_V181[item.slot]]
         .some(matches)));
-  }, [slot, medium, readiness, search, lot]);
+  }, [slot, medium, readiness, search, lot, continuity]);
 
   const count = (kind: HunterOfficialIntegrationV181) =>
     HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind).length;
@@ -154,8 +168,20 @@ export default function HunterOfficialVariantArchiveV181({
         <span>Lot de références</span>
         <select value={lot} onChange={event => { setLot(event.target.value as typeof lot); resetPage(); }}>
           <option value="all">Toutes les références</option>
+          <option value="v183">Nouveautés V183 (48)</option>
           <option value="v182">Nouveautés V182 (67)</option>
           <option value="v181">V181 historiques (235)</option>
+        </select>
+      </label>
+      <label>
+        <span>Continuité (V183)</span>
+        <select value={continuity} onChange={event => { setContinuity(event.target.value as typeof continuity); resetPage(); }}>
+          <option value="all">Toutes les continuités</option>
+          <option value="screen-film">Films</option>
+          <option value="screen-deleted">Scènes supprimées</option>
+          <option value="comic-expanded">Comics et univers étendu</option>
+          <option value="crossover">Crossovers</option>
+          <option value="unclassified">Références non classées V181/V182</option>
         </select>
       </label>
       <label>
@@ -190,6 +216,9 @@ export default function HunterOfficialVariantArchiveV181({
             <strong>{item.label}</strong>
             <span className={styles.slotLabel}>{OFFICIAL_SLOT_LABELS_V181[item.slot]}</span>
           </div>
+          {item.continuityV183 && <p className={styles.integration}>
+            Continuité : {CONTINUITY_LABELS_V183[item.continuityV183]}
+          </p>}
           <p>{item.sourceTitle} · {item.media} · {item.sourceLevel === "catalogue-secondaire" ?
             "catalogue secondaire" : "source éditeur/fabricant"}</p>
           <p className={styles.integration}>{INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule"}</p>
