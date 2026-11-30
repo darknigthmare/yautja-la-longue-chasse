@@ -163,3 +163,8 @@ Prioriser le lot : **17 biomasks PHG absents**, les masques AVP 2010 Spartan/Lor
 Depuis la passe V182, le tableau `HUNTER_OFFICIAL_VARIANTS_V181` concatène **67 références supplémentaires** conservées dans `hunterOfficialAdditionsV182.ts`, soit **302 fiches / 33 emplacements / 44 URL**. Le [CSV consolidé](customisation-yautja-v181-source-inventory.csv) suit le total actuel ; le [CSV V182](customisation-yautja-v182-new-variants.csv) isole la nouvelle passe. L'inventaire historique de 235 fiches ci-dessus reste lisible pour tracer les décisions V181 ; il n'est plus le total du moteur.
 
 **Répartition actuelle** : 21 réemplois de pièces, 15 études de matières déjà installées, 13 simulations de teintes et **253 références sans sprite dédié** (dont les 67 de cette passe). Nouvelle [bible V182 et ses sources fabricant/éditeur](customisation-yautja-v182-manufacturer-references.md). La documentation du jeu ne déclare toujours pas ces nouveaux accessoires comme reproductions 1:1.
+
+
+## V183 — cumul en novembre 2026
+
+Après l'ajout des 48 références NECA décrites dans la [bible V183](customisation-yautja-v183-official-assemblies.md), le [registre CSV partagé](customisation-yautja-v181-source-inventory.csv) compte **350 fiches provenant de 51 URL distinctes**, dont **301 références sans nouvelle illustration**, 21 modules locaux, 15 études de matières installées et 13 pigments simulés. Le code conserve la classification des continuités (`screen-film`, `screen-deleted`, `comic-expanded`, `crossover`) dans les fiches V183. L'éditeur permet un filtre des **48 nouveautés** et **14 assemblages** de pièces. Aucun de ces ajouts de registre ne doit être compté comme un nouveau sprite 1:1.
