@@ -46,6 +46,8 @@ La [livraison graphique V180](docs/customization/phg-v180/README.md) archive **4
 
 La [suite V181](docs/customization/phg-v181/README.md) ajoute **15 fichiers PNG candidats** (nouvelle illustration en pied Berserker féminin, un aperçu adapté au rig et 13 petites études d'équipement), archivés dans la PR sous cinq segments SHA-vérifiables. Un aperçu explicitement **non validé** est consultable dans la forge sans modification du chasseur jouable.
 
+La [suite V182](docs/customization/phg-v182/README.md) contient une étude autonome du Shock Gauntlet de Jotun, dix PNG de concept/découpe/masques lumineux et un ZIP vérifiable. Un aperçu non jouable est affiché dans la forge PHG ; **aucune pièce n'est certifiée 1:1 ni équipée en mission**.
+
 ## Guerres territoriales — lot V96
 
 Le mode **Guerres des clans** propose désormais 30 fronts indépendants :
