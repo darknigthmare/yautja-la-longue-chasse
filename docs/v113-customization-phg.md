@@ -25,3 +25,8 @@ La V180 ajoute les **choix persistants** de corpulence par silhouette, d'ornemen
 - [Bible V180 : règles, source du lore, ergonomie, pipeline et acceptation](customisation-yautja-v180-bible.md)
 - [Backlog d'assets V180 : 540 unités traçables, non réalisées](customisation-yautja-v180-art-backlog.csv)
 - [Tests de contrats V180](../tests/hunter-customization-v180.test.mjs)
+
+
+## Archives officielles des pièces V181
+
+La [passe V181](customisation-yautja-v181-references.md) réunit les variantes des masques, peaux, dreadlocks, armures, prothèses, backpacks et armes recensées dans les films, PHG, AVP (2010) et figurines. Le [registre sourcé](customisation-yautja-v181-source-inventory.csv) trace 222 variantes : 21 réemplois de modules, 8 études V131/V132, 13 teintes simulées et 180 formes encore à illustrer ; aucune nouvelle forme 1:1 n'est annoncée comme achevée.
