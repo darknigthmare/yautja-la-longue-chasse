@@ -11,8 +11,8 @@ import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const ARCHIVE_FILENAME = "YAUTJA_PHG_V181_DRAFT.zip";
-export const EXPECTED_BYTES = 2756871;
-export const EXPECTED_SHA256 = "4381a0fc38c834ebed89bea65c8270b2e29218846869f635ca445b08135a16f4";
+export const EXPECTED_BYTES = 2732943;
+export const EXPECTED_SHA256 = "e7eeb72b3e290158276f25b38a3896fa79c5428762a1043c99a9dc5e7338da27";
 export const PARTS = 5;
 export const PART_BYTES = 589824;
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
