@@ -1,4 +1,4 @@
-name: V180-V185 Yautja official part customization contracts and assemblies
+name: V180-V186 Yautja official parts, anatomy and build preview
 
 on:
   pull_request:
@@ -9,6 +9,10 @@ on:
       - "app/game/hunterOfficialAdditionsV183.ts"
       - "app/game/hunterOfficialAdditionsV184.ts"
       - "app/game/hunterOfficialAdditionsV185.ts"
+      - "app/game/hunterOfficialAdditionsV186.ts"
+      - "app/game/hunterMorphologyProfilesV186.ts"
+      - "app/game/hunterRigBodyBuildV186.ts"
+      - "app/game/HunterRigPreview.tsx"
       - "app/game/hunterMorphologyProfilesV185.ts"
       - "app/game/HunterLookBasics.module.css"
       - "app/game/hunterOfficialAssembliesV184.ts"
@@ -29,6 +33,8 @@ on:
       - "tests/hunter-official-additions-v183.test.mjs"
       - "tests/hunter-official-additions-v184.test.mjs"
       - "tests/hunter-morphology-v185.test.mjs"
+      - "tests/hunter-morphology-v186.test.mjs"
+      - "docs/customisation-yautja-v186-*"
       - "docs/customisation-yautja-v185-*"
       - "docs/customisation-yautja-v184-*"
       - "tests/hunter-official-assemblies-v183.test.mjs"
@@ -46,7 +52,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - name: Checkout V180-V185 subsystem (without heavy art corpus)
+      - name: Checkout V180-V186 subsystem (without heavy art corpus)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -60,6 +66,7 @@ jobs:
             /tests/hunter-official-additions-v183.test.mjs
             /tests/hunter-official-additions-v184.test.mjs
             /tests/hunter-morphology-v185.test.mjs
+            /tests/hunter-morphology-v186.test.mjs
             /tests/hunter-official-assemblies-v183.test.mjs
             /tests/hunter-customization-v180.test.mjs
             /tests/hunter-look-basics.test.mjs
@@ -68,6 +75,9 @@ jobs:
             /docs/customisation-yautja-v184-official-gaps.md
             /docs/customisation-yautja-v184-confirmed-gaps.csv
             /docs/customisation-yautja-v185-neca-morphologie.md
+            /docs/customisation-yautja-v186-new-parts.csv
+            /docs/customisation-yautja-v185-morphology-profiles.csv
+            /docs/customisation-yautja-v185-art-angle-backlog.csv
             /package.json
             /package-lock.json
             /eslint.config.mjs
@@ -78,7 +88,7 @@ jobs:
           cache: npm
       - name: Install exact locked dependencies
         run: npm ci --no-audit --no-fund
-      - name: V180-V185 targeted save and reference tests
+      - name: V180-V186 targeted save and reference tests
         run: |
           node --experimental-strip-types --test --test-concurrency=1 \
             tests/hunter-look-basics.test.mjs \
@@ -88,8 +98,9 @@ jobs:
             tests/hunter-official-additions-v183.test.mjs \
             tests/hunter-official-assemblies-v183.test.mjs \
             tests/hunter-official-additions-v184.test.mjs \
-            tests/hunter-morphology-v185.test.mjs
-      - name: Lint modified V180-V185 modules
+            tests/hunter-morphology-v185.test.mjs \
+            tests/hunter-morphology-v186.test.mjs
+      - name: Lint modified V180-V186 modules
         run: |
           npx eslint \
             app/game/hunterCustomizationV180.ts \
@@ -100,6 +111,9 @@ jobs:
             app/game/hunterOfficialAdditionsV184.ts \
             app/game/hunterOfficialAdditionsV185.ts \
             app/game/hunterMorphologyProfilesV185.ts \
+            app/game/hunterMorphologyProfilesV186.ts \
+            app/game/hunterOfficialAdditionsV186.ts \
+            app/game/hunterRigBodyBuildV186.ts \
             app/game/hunterOfficialAssembliesV184.ts \
             app/game/HunterOfficialAssemblyPickerV183.tsx \
             app/game/HunterLookBasics.tsx \
