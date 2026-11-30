@@ -5,20 +5,20 @@
 
 ## Résultat comptable
 
-Le [catalogue de production en code](../app/game/hunterOfficialVariantsV181.ts) recense **222 références de variantes de pièces et de teintes**, dont **135 fiches de jeu vidéo, 56 de figurines et 31 de film**. Ce ne sont **pas 222 nouveaux sprites**.
+Le [catalogue de production en code](../app/game/hunterOfficialVariantsV181.ts) recense **235 références de variantes de pièces et de teintes**, dont **148 fiches de jeu vidéo, 56 de figurines et 31 de film**. Ce ne sont **pas 235 nouveaux sprites**.
 
 | État de chaque fiche V181 | Nombre | Ce que l'atelier fait réellement |
 | --- | ---: | --- |
 | `reuse-module` | 21 | Réemploie une pièce **déjà présente** dans le moteur V3/V62, sans certification 1:1 |
 | `teinte-interpretee` | 13 | Applique un hex approché dans la chaîne chromatique V113/V146, sans reproduire une texture/UV officielle |
-| `etude-materiau-local` | 8 | Réutilise les études de matière **déjà existantes** V131/V132 (Ogre + sept autres), **uniquement sur biomask Alpha/Samurai compatible** ; sinon mémorise la référence |
-| `reference-a-illustrer` | 180 | Mémorise le choix du joueur, mais **ne change pas le sprite** tant que l'art manque |
+| `etude-materiau-local` | 15 | Réutilise les études de matière **déjà existantes** V127/V129/V131/V132 : 8 biomasks Alpha/Samurai avec compatibilité de classe, 6 matières de peau, 1 matière de dreadlocks Tank |
+| `reference-a-illustrer` | 186 | Mémorise le choix du joueur, mais **ne change pas le sprite** tant que l'art manque |
 
 Le [**registre CSV V181**](customisation-yautja-v181-source-inventory.csv) fournit une ligne par variante : provenance, média, champ de personnalisation, art réellement présent, priorité de fabrication et statut 1:1 (non validé). Les références sans art ont `needs_new_art=true`, pas « intégré visuellement ».
 
-**32 URLs sources** distinctes, dont éditeurs, studio cinéma, NECA et deux index secondaires explicitement étiquetés. Ne pas confondre **volume des fiches** et **nombre de personnages**, ni doublonner les mêmes masques déjà intégrés dans la galerie existante. L'inventaire V180 des 540 unités d'assets reste un backlog distinct et ne doit pas être additionné à V181 sans faire les correspondances de pièces.
+**34 URLs sources** distinctes, dont éditeurs, studio cinéma, NECA et deux index secondaires explicitement étiquetés. Ne pas confondre **volume des fiches** et **nombre de personnages**, ni doublonner les mêmes masques déjà intégrés dans la galerie existante. L'inventaire V180 des 540 unités d'assets reste un backlog distinct et ne doit pas être additionné à V181 sans faire les correspondances de pièces.
 
-Répartition dans le registre : 52 biomasks, 11 teintures de masque, 14 dreadlocks, 1 teinture de dreadlocks, 8 motifs et 9 teintes de peau, 5 décals/peintures, 10 teintes d'armure, 38 pièces d'armure, 19 références faciales, 3 éléments cybernétiques, 9 gauntlets, 8 plasmacasters, 13 backs/backpacks, 10 trophées et 12 armes/accessoires.
+Répartition dans le registre : 55 biomasks, 11 teintures de masque, 15 dreadlocks, 2 teintures de dreadlocks, 8 motifs et 9 teintes de peau, 11 décals/peintures, 10 teintes d'armure, 38 pièces d'armure, 19 références faciales, 3 éléments cybernétiques, 9 gauntlets, 8 plasmacasters, 13 backs/backpacks, 10 trophées et 14 armes/accessoires.
 
 ## Méthode et vérification
 
@@ -40,6 +40,14 @@ Les liens sources **documentent l'existence** d'un objet, d'une silhouette ou d'
 **Masques PHG à produire** : `Default`, `Eclipse`, `Immortal`, `Inferno`, `Journeyman`, `Nocturne`, `Phalanx`, `Plague`, `Phoenix`, `Prophet`, `Wretch`, `Haze`, `Rival`, `Salamander`, `Mors`, `Foxtrot`, `Tank`. Le corpus s'appuie sur les notes officielles des patches 1.10, 2.14, 2.28 et 2.40 ; **la liste est un lot vérifié, pas une prétention à l'exhaustivité de toutes les variantes de PHG**.
 
 **Finitions sélectionnables :** Obsidian, Platinum, Gold comme études de teinte libre ; **Requiem, Nova, Ogre, Instinct, Glypic, Tyrant, Warlord et Paroxysm réutilisent les matières originales déjà enregistrées V131/V132 dans ce dépôt** quand le biomask et la lignée PHG le permettent. Ces huit matières ne sont pas de nouveaux sprites 1:1. Distinguer **variation de teinte** et **nouvelle coque**. Les notes 2.19 limitent plusieurs couleurs à des catégories comme Alpha/Samurai : éviter d'en faire une compatibilité officielle de toutes les classes ; la liberté de mélange dans notre jeu est un choix distinct. L'hex local n'est pas prélevé du modèle original.
+
+### Réutilisation des études déjà produites V127/V129
+
+L'audit des fichiers a confirmé que **Terror, Slice, Virus et Aurora** possèdent déjà une étude de matière V127, **Mottle Dread et Waves/Gator** une étude V129 de peau, et **Tank** une étude V129 de *surface de dreadlocks seulement*. Le sélecteur V181 sait maintenant appliquer ces matériaux enregistrés sur le canal de peau ou de mèches du rig sans les considérer comme de nouvelles textures officielles. La géométrie des dreadlocks Tank reste spécifiquement manquante : **une texture de surface ne crée pas une coiffure**.
+
+Le registre `app/game/data/phgOfficialCosmeticsV141.json` fournit également six noms distincts de Warpaint PHG : **Waves, Sun, Erode, Cortex, Retch et Attend**, ainsi que trois coques PHG à documenter séparément : **Mr Black, City Hunter Rebreather et Saber (Dutch's Shoulder Pauldron)**. Ces neuf formes sont ajoutées aux références **à illustrer**, et non au total des nouveaux sprites réellement intégrés.
+
+Les mises à jour IllFonic Exalted et Witch confirment les **Dual Swords** et le **drone** ; chacun a une fiche d'équipement, sans annoncer de gameplay livré.
 
 ### Peau, predlocks et marques
 
@@ -126,7 +134,7 @@ Les fiches de studio servent de **source primaire d'œuvre et point de départ v
 
 ### Fichiers et sauvegarde
 
-- `app/game/hunterOfficialVariantsV181.ts` : source normalisée, 222 IDs stables par emplacement, URL, medium, statut et `applyHunterOfficialVariantV181`.
+- `app/game/hunterOfficialVariantsV181.ts` : source normalisée, 235 IDs stables par emplacement, URL, medium, statut et `applyHunterOfficialVariantV181`.
 - `app/game/HunterOfficialVariantArchiveV181.tsx` : recherche et filtres par partie, source, disponibilité graphique ; action de sélection et lien vers l'éditeur/studio/fabricant ; statut affiché pour éviter de confondre référence et art.
 - `app/game/types.ts` : `officialSelectionsV181` optionnel dans `HunterAppearance`, key par emplacement.
 - `app/game/save.ts` : validation `normalizeOfficialSelectionsV181` ; ID inconnu ou mal rattaché à un slot supprimé à l'import.
@@ -136,13 +144,15 @@ Les fiches de studio servent de **source primaire d'œuvre et point de départ v
 
 - Un biomask **déjà représenté** (21 réemplois au total, toutes catégories confondues) remplace le module local par son ID existant. Les textures du dépôt demeurent des interprétations locales.
 - Une **teinte simulée** met à jour les canaux V113 et les primaires des bonnes pièces V146 (armure poitrine/épaule ou biomask). Aucun shader original de PHG n'a été copié ni mesuré : l'hex est une **interprétation visuelle**.
-- Une **étude locale de matière V131/V132** déjà installée est réellement reliée à `chromaticsV113.maskMaterialId` si le joueur porte le masque de la classe Alpha ou Samurai adaptée. Sinon, elle demeure uniquement une référence sauvegardée, afin de ne jamais utiliser le shader d'un autre masque par erreur.
+- Une **étude locale V127/V129** de peau ou dreadlocks s'applique aux canaux `chromaticsV113.skinMaterialId` ou `dreadMaterialId` ; les **études V131/V132** de biomask s'appliquent uniquement à un masque Alpha/Samurai autorisé. Tous restent des calques originaux provisoires, pas des UV 1:1 extraits du jeu.
 - Une **référence sans sprite** inscrit un ID dans `appearance.officialSelectionsV181[slot]`. Elle reste visible dans la liste et dans la sauvegarde, **mais l'apparence 2D est inchangée**. Si une pièce ne paraît pas différente, c'est volontaire, pas une génération manquée silencieuse.
-- Les choix réguliers V62/V113/V146/V180 et les presets de films restent la source des assets existants. Les 222 variantes ne créent pas 222 styles de dreadlocks ni 222 masques valides dans le moteur.
+- Les choix réguliers V62/V113/V146/V180 et les presets de films restent la source des assets existants. Les 235 variantes ne créent pas 235 styles de dreadlocks ni 222 masques valides dans le moteur.
 - Des contrôles de sélection/persistance ajoutés dans `tests/hunter-official-variants-v181.test.mjs`.
 
 ### Suite artistique obligatoire avant 1:1
 
 Prioriser le lot : **17 biomasks PHG absents**, les masques AVP 2010 Spartan/Lord/Stalker, les dreadlocks Tank et formes spécifiques, les armures Bionic/Anubis/Oni/Jotun/Exalted/Father, l'optique Lasershot, la prothèse de main Jotun, les équipements Wolf et les backpacks NECA/films. Chaque lot : **source + vue avant + profil + dos + découpe séparée + sprite transparent + poses et pivots + captures QA**, puis intégration unitairement avec confirmation de réussite. C'est une suite de production distincte de cette passe d'inventaire et de code.
+
+**État final du registre : 235 fiches — 21 modules locaux, 15 matières originales installées, 13 simulations de teintes et 186 formes sans art spécifique.** Les fiches d'un média ne constituent pas toutes des pièces distinctes à produire : dédoublonner par calque, source, classe et vue avant génération.
 
 **Ne pas fusionner tant que la CI ciblée, les importations de sauvegardes et un parcours navigateur du configurateur ne sont pas contrôlés.**
