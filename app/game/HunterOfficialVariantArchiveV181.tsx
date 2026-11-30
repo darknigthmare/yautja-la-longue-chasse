@@ -30,7 +30,7 @@ export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, 
 const INTEGRATION_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {
   "reuse-module": "Module local disponible",
   "teinte-interpretee": "Étude de teinte applicable",
-  "etude-materiau-local": "Matière locale V131/V132 déjà installée (classe requise)",
+  "etude-materiau-local": "Étude de matière locale déjà installée (V127/V129/V131/V132)",
   "reference-a-illustrer": "Sprite spécifique manquant",
 };
 
@@ -122,7 +122,7 @@ export default function HunterOfficialVariantArchiveV181({
           <option value="all">Tous les états</option>
           <option value="reuse-module">Module local disponible</option>
           <option value="teinte-interpretee">Étude de teinte applicable</option>
-          <option value="etude-materiau-local">Matière existante, compatibilité de classe</option>
+          <option value="etude-materiau-local">Matière locale existante</option>
           <option value="reference-a-illustrer">Sprite spécifique manquant</option>
         </select>
       </label>
@@ -141,7 +141,7 @@ export default function HunterOfficialVariantArchiveV181({
           </div>
           <p>{item.sourceTitle} · {item.media} · {item.sourceLevel === "catalogue-secondaire" ?
             "catalogue secondaire" : "source éditeur/fabricant"}</p>
-          <p className={styles.integration}>{INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Non compatible avec le biomask actuel ; référence seule"}</p>
+          <p className={styles.integration}>{INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule"}</p>
           <p>{item.note}</p>
           <div className={styles.actions}>
             <button type="button" disabled={disabled || selected} onClick={() => onApply(item.id)}>
