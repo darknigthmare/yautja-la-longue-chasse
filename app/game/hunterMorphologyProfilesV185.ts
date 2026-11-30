@@ -357,3 +357,35 @@ export function compatibleMorphologyReferenceV185(
 ): HunterMorphologyProfileIdV185 | undefined {
   return normalizeHunterMorphologyProfileV185(id,baseMorph);
 }
+
+/**
+ * Stable links into V181–V184 records without changing their original IDs
+ * or asserting that the licensed figure was shown on screen. Every prefix is
+ * grounded in the stored catalog's existing source ID.
+ */
+export const HUNTER_LEGACY_PART_PREFIXES_V185: Readonly<Partial<
+  Record<HunterMorphologyProfileIdV185, readonly string[]>
+>> = Object.freeze({
+  "classic-jungle-screen": ["biomask-necajungle-jungle-hunter-", "film-predator-1987-", "dos-necajungle-jungle-hunter-"],
+  "super-berserker-screen": ["biomask-phgbase-mr-black-berserker", "film-predators-2010-armure-piece-berserker-"],
+  "feral-prey-screen": ["film-prey-2022-", "v184-feral-", "biomask-phgsteam-feral-", "predlocks-phgsteam-feral-"],
+  "nightstorm-kenner": ["v182-kenner10-anatomie-nightstorm-"],
+  "clan-leader-kenner": ["v182-clan-"],
+  "viper-serpent-clan": ["v182-viper-"],
+  "bionic-phg": ["armure-piece-phgsteam-bionic-", "prosthetique-phgsteam-bionic-"],
+  "stone-heart-borgia": ["v182-stone-"],
+  "hive-wars-kenner": ["v182-kenner10-anatomie-hive-wars-"],
+  "lava-planet-kenner": ["v182-kenner10-anatomie-lava-planet-"],
+  "cracked-tusk-kenner": ["v182-kenner13-anatomie-cracked-tusk-", "v182-kenner13-arme-cracked-tusk-", "v182-kenner13-arme-secondaire-cracked-tusk-"],
+});
+
+/** Individual sourced parts + explicit earlier work; never use fuzzy name match. */
+export function hunterPartMatchesMorphologyV185(
+  part: { readonly id: string; readonly morphologyRefV185?: HunterMorphologyProfileIdV185 },
+  profileId: HunterMorphologyProfileIdV185 | undefined,
+): boolean {
+  if (!profileId || !hunterMorphologyProfileV185(profileId)) return false;
+  if (part.morphologyRefV185 === profileId) return true;
+  return (HUNTER_LEGACY_PART_PREFIXES_V185[profileId] ?? []).some(prefix =>
+    part.id.startsWith(prefix));
+}
