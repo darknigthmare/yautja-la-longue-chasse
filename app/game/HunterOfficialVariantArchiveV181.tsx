@@ -44,6 +44,27 @@ export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, 
   "dos-ornement": "Fourreaux et accessoires dorsaux",
 };
 
+/** 33 slots remain manageable on mobile without hiding any part from the player. */
+export const HUNTER_OFFICIAL_SLOT_GROUPS_V182: ReadonlyArray<{
+  label: string; ids: readonly HunterOfficialSlotV181[];
+}> = [
+  { label: "Tête, visage et dreadlocks", ids: [
+    "biomask", "masque-teinte", "visage", "faceplates", "tete-alternative",
+    "mandibules", "masque-accessoire", "predlocks", "dreads-teinte", "peinture",
+  ] },
+  { label: "Anatomie, peau et prothèses", ids: [
+    "peau-motif", "peau-teinte", "anatomie", "prosthetique", "main-alternative",
+  ] },
+  { label: "Armures et protection des membres", ids: [
+    "armure-piece", "armure-teinte", "plastron", "armure-dos",
+    "epaule-gauche", "epaule-droite", "bras-gauche", "bras-droit", "lames-poignet",
+  ] },
+  { label: "Armes et équipements", ids: [
+    "gauntlet", "plasmacaster", "arme", "arme-secondaire", "bouclier", "gadget",
+  ] },
+  { label: "Dos et trophées", ids: ["dos", "dos-ornement", "trophee"] },
+];
+
 const INTEGRATION_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {
   "reuse-module": "Module local disponible",
   "teinte-interpretee": "Étude de teinte applicable",
@@ -120,8 +141,11 @@ export default function HunterOfficialVariantArchiveV181({
         <span>Partie du Yautja</span>
         <select value={slot} onChange={event => { setSlot(event.target.value as typeof slot); resetPage(); }}>
           <option value="all">Toutes les parties</option>
-          {HUNTER_OFFICIAL_SLOTS_V181.map(id =>
-            <option key={id} value={id}>{OFFICIAL_SLOT_LABELS_V181[id]}</option>)}
+          {HUNTER_OFFICIAL_SLOT_GROUPS_V182.map(group =>
+            <optgroup key={group.label} label={group.label}>
+              {HUNTER_OFFICIAL_SLOTS_V181.filter(id => group.ids.includes(id)).map(id =>
+                <option key={id} value={id}>{OFFICIAL_SLOT_LABELS_V181[id]}</option>)}
+            </optgroup>)}
         </select>
       </label>
       <label>
