@@ -15,7 +15,7 @@ const supportedMorphs = new Set(["classic", "elder", "super", "feral", "huntress
 const base = normalizeHunterAppearanceV146({});
 
 test("PHG body references are unique, source-linked and explicit approximations", () => {
-  assert.ok(PHG_BODY_REFERENCES_V177.length >= 33);
+  assert.equal(PHG_BODY_REFERENCES_V177.length, 34);
   assert.equal(phgBodyReferenceV177("anubis")?.sourceUrl, "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078");
   assert.equal(new Set(PHG_BODY_REFERENCES_V177.map(item => item.id)).size, PHG_BODY_REFERENCES_V177.length);
   for (const ref of PHG_BODY_REFERENCES_V177) {
