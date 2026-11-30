@@ -12,6 +12,21 @@ export type HunterMorphProfileClassV185 =
   | "screen-family" | "screen-individual" | "licensed-founder"
   | "kenner-individual" | "comic-individual" | "licensed-figure-individual"
   | "game-class" | "game-individual" | "costume-variation";
+/** Human-readable evidence category: no toy costume is silently called a biological race. */
+export const HUNTER_MORPH_PROFILE_KIND_LABELS_V186: Readonly<Record<
+  HunterMorphProfileClassV185, string
+>> = Object.freeze({
+  "screen-family": "Famille de silhouette montrée au cinéma",
+  "screen-individual": "Individu représenté dans un film",
+  "licensed-founder": "Personnage fondateur du récit étendu NECA",
+  "kenner-individual": "Personnage de figurine Kenner / NECA",
+  "comic-individual": "Individu de comics",
+  "licensed-figure-individual": "Personnage de figurine licenciée",
+  "game-class": "Classe jouable de jeu vidéo",
+  "game-individual": "Individu de jeu vidéo",
+  "costume-variation": "Variante d'armure ou d'équipement",
+});
+
 export interface HunterMorphProfileV185 {
   readonly id: HunterMorphologyProfileIdV185;
   readonly label: string;
