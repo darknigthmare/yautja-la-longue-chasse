@@ -110,8 +110,8 @@ export default function HunterRearInspectionV180({ appearance, weaponIds, size =
       <span>Parure des mèches : {labelOf(HUNTER_DREAD_ADORNMENTS_V180, dreads)}</span>
       <span>Prothèses de membres : {limbs.length ? limbs.length : "aucune"}</span>
     </div>
-    <p className={styles.warning}>Schéma d'implantation, pas un sprite de dos 1:1.
+    <p className={styles.warning}>Schéma d&apos;implantation, pas un sprite de dos 1:1.
       Les sprites arrière complets doivent encore être dessinés et contrôlés,
-      notamment les attaches du plasmacaster, le filet, les dreadlocks et les occultations d'armure.</p>
+      notamment les attaches du plasmacaster, le filet, les dreadlocks et les occultations d&apos;armure.</p>
   </section>;
 }
