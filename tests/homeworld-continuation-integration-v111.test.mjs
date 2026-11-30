@@ -223,10 +223,12 @@ test('V111 Save11 to13 preserves the genuine V110 campaign and B document while 
   const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
   const migrated=saves.parseSaveImport(JSON.stringify(previous)).save;assert(migrated);
   assert.deepEqual(migrated,{...previous,version:13,
+    profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
     inventory:{...previous.inventory,fieldToolIds:[],harvestV112:emptyHarvestInventoryV112()},
     settings:{...previous.settings,huntAccessibility:normalizeHuntAccessibilityV112(undefined),
-      controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX']}},
+      controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX'],
+        'hunt.houndOrder':['KeyT'],'hunt.wristcompTrack':['KeyG']}},
   },'every pre-existing campaign field survives; additive hunting, accessibility and material fields use their production defaults');
   assert.deepEqual(migrated.appearance.chromaticsV113,DEFAULT_CHROMATICS_V113,
     'V113 does not select a pigment, decal or material for a genuine V110 appearance');
@@ -245,10 +247,12 @@ test('V111 genuine Save12 carried continuation migrates to13 without changing ei
   const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
   const exact=JSON.stringify(previous),migrated=saves.parseSaveImport(exact);assert.equal(migrated.failure,null);
   assert.deepEqual(migrated.save,{...previous,version:13,
+    profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
     inventory:{...previous.inventory,fieldToolIds:[],harvestV112:emptyHarvestInventoryV112()},
     settings:{...previous.settings,huntAccessibility:normalizeHuntAccessibilityV112(undefined),
-      controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX']}},
+      controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX'],
+        'hunt.houndOrder':['KeyT'],'hunt.wristcompTrack':['KeyG']}},
   },'every V12 campaign field and carried continuation survives the additive migration');
   assert.equal(JSON.stringify(previous),exact,'migration does not mutate its genuine V12 input');
   for(const key of ['archivePlaqueV109','archiveContinuationV111','locationV77'])
@@ -265,13 +269,15 @@ test('V111 genuine Save11 and Save12 preserve custom X controls through pod migr
     legacy.settings.controlBindings={...legacy.settings.controlBindings,'hunt.toggleCloak':['KeyX']};
     const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
     assert.deepEqual(previous.settings.controlBindings['hunt.toggleCloak'],['KeyX']);
-    assert.equal(Object.hasOwn(previous.settings.controlBindings,'hunt.podSelfDestruct'),false,
-      'the source is an actual historical command profile without the later pod action');
+    for(const action of ['hunt.podSelfDestruct','hunt.houndOrder','hunt.wristcompTrack'])
+      assert.equal(Object.hasOwn(previous.settings.controlBindings,action),false,
+        'the source is an actual historical command profile without the later action: '+action);
     const exact=JSON.stringify(previous),migrated=saves.parseSaveImport(exact);assert.equal(migrated.failure,null);
     const bindings=migrated.save.settings.controlBindings,podKeys=bindings['hunt.podSelfDestruct'];
     assert.equal(podKeys.length,1);assert.notEqual(podKeys[0],'KeyX');
-    assert.deepEqual(bindings,{...previous.settings.controlBindings,'hunt.podSelfDestruct':podKeys},
-      'adding the pod shortcut preserves every historical binding, including custom controls');
+    assert.deepEqual(bindings,{...previous.settings.controlBindings,'hunt.podSelfDestruct':podKeys,
+      'hunt.houndOrder':['KeyT'],'hunt.wristcompTrack':['KeyG']},
+      'adding the pod, hound and wristcomp shortcuts preserves every historical binding, including custom controls');
     assert.deepEqual(controls.matchingControlActions('hunt','KeyX',bindings),['hunt.toggleCloak']);
     assert.deepEqual(controls.findControlBindingConflicts(bindings),[]);
     assert.equal(JSON.stringify(previous),exact,'migration does not mutate the historical input');
