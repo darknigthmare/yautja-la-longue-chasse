@@ -168,3 +168,8 @@ Depuis la passe V182, le tableau `HUNTER_OFFICIAL_VARIANTS_V181` concatène **67
 ## V183 — cumul en novembre 2026
 
 Après l'ajout des 48 références NECA décrites dans la [bible V183](customisation-yautja-v183-official-assemblies.md), le [registre CSV partagé](customisation-yautja-v181-source-inventory.csv) compte **350 fiches provenant de 51 URL distinctes**, dont **301 références sans nouvelle illustration**, 21 modules locaux, 15 études de matières installées et 13 pigments simulés. Le code conserve la classification des continuités (`screen-film`, `screen-deleted`, `comic-expanded`, `crossover`) dans les fiches V183. L'éditeur permet un filtre des **48 nouveautés** et **14 assemblages** de pièces. Aucun de ces ajouts de registre ne doit être compté comme un nouveau sprite 1:1.
+
+
+## V184 — derniers manques PHG certifiés par IllFonic
+
+Le [catalogue courant](customisation-yautja-v181-source-inventory.csv) compte **362 fiches et 54 URL sources distinctes**, réparties sur **34 emplacements**, dont **313 références encore sans sprite spécifique**. Les **12 références V184** proviennent exclusivement d'annonces IllFonic 2020/2021 et de la [mise à jour PHG 3.00](customisation-yautja-v184-official-gaps.md) ; elles n'impliquent aucune nouvelle caste canonique. Les **16 assemblages** comprennent deux états exclusifs de bouclier Feral. Les totaux V181 (235), V182 (302) et V183 (350) ci-dessus restent des jalons historiques ; seul le registre CSV consolidé représente le total actuel.
