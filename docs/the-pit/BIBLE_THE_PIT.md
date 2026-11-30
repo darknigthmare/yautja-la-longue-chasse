@@ -18,6 +18,10 @@ L'[archive V180](../customization/phg-v180/README.md) fournit 40 PNG candidats d
 
 Le [lot V181](../customization/phg-v181/README.md) fournit un nouveau sprite composite 1024×1536 transparent en trois quarts, son aperçu 256×384 et 13 fragments d'équipement à faible résolution. Aucun des fichiers n'est relié à un moveset, une animation ou un atlas `validated` de The PIT. La voie d'intégration reste le découpage des articulations, les perspectives réelles, les pivots, les clips de locomotion et l'acceptation artistique sur références officielles ; l'aperçu dans la forge est un panneau d'étude uniquement.
 
+### Jotun Shock Gauntlet — première étude isolée V182
+
+Une [source graphique originale V182](../customization/phg-v182/README.md) existe désormais pour le Shock Gauntlet de Jotun : coque complète en PNG transparent, masques d'émission et découpes mécaniques provisoires. **Aucun frame d'animation ni hitbox n'est ajouté à The PIT** : manivelles et émetteur doivent être redessinés avec les surfaces occultées, les pivots et les vues opposées d'après captures officielles, puis intégrés seulement après QA.
+
 ## 1. Périmètre, sources et statuts
 
 ### Base vérifiée
