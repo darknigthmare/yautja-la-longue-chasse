@@ -28,6 +28,8 @@ PHG distingue des **classes de jeu** Hunter, Scout, Berserker, plusieurs modèle
 5. **Couleurs indépendantes des jambières proches/opposées** : nouvelle entrée `shin-far` du registre V146, supportée dans **HunterRigPreview, HomeworldModularHunter et HuntCanvas**. La jambe éloignée conserve automatiquement les anciennes couleurs `shin` tant qu'aucune couleur locale `shin-far` n'a été créée. On ne fabrique pas de géométrie ou de modèle PHG spécifique à partir de ce réglage.
 6. **Tests** : `tests/hunter-anatomy-cosmetics-v178.test.mjs`, ajustement du contrat de teinture côté éloigné dans `tests/homeworld-hunter-armor-v114.test.mjs`. Régression du reste du jeu et rendu visuel en navigateur encore à vérifier.
 
+7. **Références de cosmétiques officielles triables dans la forge** : formes et teintes de biomasks, teintes d'armure, motifs de peau, predlocks, peintures de guerre, armes et matériel. Tous ces noms sont encore marqués **référence à produire**, avec un lien vers les notes officielles ; aucun sprite invalide n'est équipé à leur place. Sources supplémentaires pour **Drone de Witch**, **Dual Swords**, **Feral Spear**, **Shock Gauntlet** et **Eye of Ra**.
+
 **Restent non réalisés :** 32+/33 silhouettes PHG propres hors six corps communs, tête de chaque DLC, vraie vue de dos et masquage des accessoires dorsaux, épaulette indépendante gauche/droite, géométries individuelles pour les deux jambières, styles de wristblades, medicomp détaillé, échantillons de peaux/textures PHG certifiés et variantes NECA spécifiques. Ne pas annoncer « fidelity 1:1 » sans planches source, sprites isolés, animation et revue artistique.
 
 ## Éléments à produire en fidélité 1:1
@@ -76,6 +78,8 @@ PHG distingue des **classes de jeu** Hunter, Scout, Berserker, plusieurs modèle
 - Patch 2.19 (teintes armure Requiem/Nova, huit teintes masques distinctes, Waves/Gator peau, six warpaints, trois formes de masque) : https://forum.predator.illfonic.com/t/patch-notes-2-19/20975
 - Patch 2.40 (Tank predlocks et biomask) : https://forum.predator.illfonic.com/t/patch-notes-2-40/28174
 - Patch 2.42 (Bionic / Bone) : https://forum.predator.illfonic.com/t/patch-notes-2-42/28894
+- DLC `Witch` avec **Drone** et **Dual Swords** : https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352
+- Feral Spear (mention officielle 3.0.2) : https://forum.predator.illfonic.com/t/patch-notes-3-0-2-hotfix/34115
 - DLC `Feral` : https://predator.illfonic.com/news/patch-notes-3-00/
 - DLC `Anubis` et arme `Eye of Ra` : https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078
 - DLC `Jotun` : https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412
