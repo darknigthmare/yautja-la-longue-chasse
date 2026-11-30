@@ -147,6 +147,15 @@ export type HunterOfficialSlotV181 =
   | "epaule-gauche" | "epaule-droite" | "dos-ornement" | "projectile";
 export type HunterOfficialSelectionsV181 = Partial<Record<HunterOfficialSlotV181, string>>;
 
+/** V185: sourced morphological individuals/families, never 17 proven biological species. */
+export type HunterMorphologyProfileIdV185 =
+  | "classic-jungle-screen" | "super-berserker-screen" | "feral-prey-screen"
+  | "alpha-neca-founder" | "spiked-tail-kenner" | "hornhead-life-and-death"
+  | "stalker-kenner-glow" | "ghost-kenner-series16" | "nightstorm-kenner"
+  | "clan-leader-kenner" | "viper-serpent-clan" | "bionic-phg"
+  | "stone-heart-borgia" | "broken-tusk-dachande" | "hive-wars-kenner"
+  | "lava-planet-kenner" | "cracked-tusk-kenner";
+
 export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
 export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";
 export type HunterFaceMandiblesIdV180 = "natural" | "scarred" | "broken-tusk" | "asymmetric";
@@ -313,6 +322,8 @@ export interface HunterAppearance {
   /** V181: franchise reference ids per slot, saved separately from real rendered parts. */
   officialSelectionsV181?: HunterOfficialSelectionsV181;
   /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */
+  /** V185 source profile for existing rig; not a claim of a new Yautja race or 1:1 sprite. */
+  morphologyProfileIdV185?: HunterMorphologyProfileIdV185;
   bodyBuildIdV180?: HunterBodyBuildIdV180;
   dreadAdornmentIdV180?: HunterDreadAdornmentIdV180;
   faceMandiblesIdV180?: HunterFaceMandiblesIdV180;
