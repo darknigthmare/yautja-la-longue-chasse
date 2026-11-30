@@ -71,7 +71,7 @@ import React, {
 import HunterRigPreview from "./HunterRigPreview";
 import HunterRearInspectionV180 from "./HunterRearInspectionV180";
 import HunterOfficialVariantArchiveV181 from "./HunterOfficialVariantArchiveV181";
-import { applyHunterOfficialVariantV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
+import { applyHunterOfficialVariantV181, officialMaterialAvailableV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
@@ -6843,6 +6843,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 if (!variant) return;
                 const confirmation = variant.integration === "reference-a-illustrer"
                   ? "Référence enregistrée dans la tenue : sprite officiel non intégré."
+                  : variant.integration === "etude-materiau-local"
+                    ? officialMaterialAvailableV181(saveRef.current.appearance, variant)
+                      ? "Étude locale de biomask appliquée. Non certifiée 1:1."
+                      : "Référence biomask conservée : cette finition nécessite une classe Alpha ou Samurai compatible."
                   : variant.integration === "teinte-interpretee"
                     ? "Étude de teinte enregistrée. Palette adaptée, non 1:1."
                     : "Module graphique existant sélectionné ; vérification 1:1 encore requise.";
