@@ -10,6 +10,7 @@
  */
 import { getChromaticMaterialV113, maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
 import { maskMaterialAllowedV132 } from "./phgBiomaskStudiesV132";
+import { HUNTER_OFFICIAL_ADDITIONS_V182 } from "./hunterOfficialAdditionsV182";
 import { PHG_OGRE_BIOMASK_ID_V131, alphaMaskEligibleV131 } from "./phgBiomaskTintsV131";
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 
@@ -48,7 +49,24 @@ export const HUNTER_OFFICIAL_SLOTS_V181 = [
   "plasmacaster",
   "dos",
   "trophee",
-  "arme"
+  "arme",
+  "faceplates",
+  "masque-accessoire",
+  "main-alternative",
+  "arme-secondaire",
+  "gadget",
+  "bouclier",
+  "mandibules",
+  "tete-alternative",
+  "plastron",
+  "armure-dos",
+  "lames-poignet",
+  "anatomie",
+  "bras-gauche",
+  "bras-droit",
+  "epaule-gauche",
+  "epaule-droite",
+  "dos-ornement"
 ] as const satisfies readonly HunterOfficialSlotV181[];
 export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[] = Object.freeze([
   {
@@ -2831,7 +2849,8 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
       "id": "phg-study-v129-tank_predlock_surface"
     },
     "note": "Matériau de la surface des mèches intégré localement, mais **pas** les dreadlocks Tank sculptées. Le style Tank complet reste reference-a-illustrer."
-  }
+  },
+  ...HUNTER_OFFICIAL_ADDITIONS_V182
 ]);
 
 /**
