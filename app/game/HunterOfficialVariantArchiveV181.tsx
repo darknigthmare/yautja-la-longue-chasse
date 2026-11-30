@@ -1,0 +1,156 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
+import {
+  HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_VARIANTS_V181,
+  type HunterOfficialIntegrationV181, type HunterOfficialMediaV181,
+} from "./hunterOfficialVariantsV181";
+import styles from "./HunterOfficialVariantArchiveV181.module.css";
+
+export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, string>> = {
+  biomask: "Biomasks",
+  "masque-teinte": "Teintes de masque",
+  predlocks: "Dreadlocks",
+  "dreads-teinte": "Teintes de dreadlocks",
+  "peau-motif": "Motifs de peau",
+  "peau-teinte": "Teintes de peau",
+  "armure-teinte": "Teintes d'armure",
+  "armure-piece": "Pièces d'armure",
+  visage: "Têtes et visages",
+  peinture: "Peintures et cicatrices",
+  prosthetique: "Prothèses",
+  gauntlet: "Brassards",
+  plasmacaster: "Canons d'épaule",
+  dos: "Dos et backpacks",
+  trophee: "Trophées",
+  arme: "Armes et accessoires",
+};
+
+const INTEGRATION_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {
+  "reuse-module": "Module local disponible",
+  "teinte-interpretee": "Étude de teinte applicable",
+  "reference-a-illustrer": "Sprite spécifique manquant",
+};
+
+const APPLY_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {
+  "reuse-module": "Appliquer la pièce",
+  "teinte-interpretee": "Appliquer la teinte",
+  "reference-a-illustrer": "Conserver comme référence",
+};
+
+export interface HunterOfficialVariantArchivePropsV181 {
+  appearance: HunterAppearance;
+  onApply: (id: string) => void;
+  disabled?: boolean;
+}
+
+/**
+ * Named official variants are not silently passed off as finished 1:1 sprites:
+ * every choice displays provenance, actual visual readiness and an action that
+ * saves the selection through the caller's existing atomic save mechanism.
+ */
+export default function HunterOfficialVariantArchiveV181({
+  appearance, onApply, disabled = false,
+}: HunterOfficialVariantArchivePropsV181) {
+  const [slot, setSlot] = useState<"all" | HunterOfficialSlotV181>("all");
+  const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
+  const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181>("all");
+  const [search, setSearch] = useState("");
+  const [limit, setLimit] = useState(18);
+
+  const filtered = useMemo(() => {
+    const query = search.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const matches = (value: string) =>
+      value.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(query);
+    return HUNTER_OFFICIAL_VARIANTS_V181.filter(item =>
+      (slot === "all" || item.slot === slot) &&
+      (medium === "all" || item.media === medium) &&
+      (readiness === "all" || item.integration === readiness) &&
+      (!query || [item.label, item.sourceTitle, item.note, OFFICIAL_SLOT_LABELS_V181[item.slot]]
+        .some(matches)));
+  }, [slot, medium, readiness, search]);
+
+  const count = (kind: HunterOfficialIntegrationV181) =>
+    HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind).length;
+  const resetPage = () => setLimit(18);
+
+  return <section className={styles.archive} aria-label="Archives officielles des pièces Yautja"
+    data-hunter-official-parts-v181>
+    <h2>Archives officielles de personnalisation</h2>
+    <p className={styles.intro}>
+      Films, jeux et figurines : les références documentées sont regroupées par partie du corps.
+      Les formes non dessinées sont enregistrables comme choix de référence, mais ne changent
+      pas artificiellement le sprite actuellement visible. Seuls les modules locaux et les
+      études de teintes sont applicables immédiatement.
+    </p>
+    <p className={styles.counts} role="status">
+      <strong>{HUNTER_OFFICIAL_VARIANTS_V181.length}</strong> variantes recensées ·
+      {" "}{count("reuse-module")} modules réutilisables ·
+      {" "}{count("teinte-interpretee")} palettes simulées ·
+      {" "}{count("reference-a-illustrer")} pièces à illustrer
+    </p>
+    <div className={styles.filters}>
+      <label>
+        <span>Rechercher une pièce ou un personnage</span>
+        <input type="search" value={search} placeholder="Tank, Jotun, NECA, Wolf, AVP…"
+          onChange={event => { setSearch(event.target.value); resetPage(); }} />
+      </label>
+      <label>
+        <span>Partie du Yautja</span>
+        <select value={slot} onChange={event => { setSlot(event.target.value as typeof slot); resetPage(); }}>
+          <option value="all">Toutes les parties</option>
+          {HUNTER_OFFICIAL_SLOTS_V181.map(id =>
+            <option key={id} value={id}>{OFFICIAL_SLOT_LABELS_V181[id]}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>Type de source</span>
+        <select value={medium} onChange={event => { setMedium(event.target.value as typeof medium); resetPage(); }}>
+          <option value="all">Films, jeux et figurines</option>
+          <option value="jeu">Jeux vidéo</option>
+          <option value="figurine">Figurines</option>
+          <option value="film">Films</option>
+        </select>
+      </label>
+      <label>
+        <span>État graphique</span>
+        <select value={readiness} onChange={event => { setReadiness(event.target.value as typeof readiness); resetPage(); }}>
+          <option value="all">Tous les états</option>
+          <option value="reuse-module">Module local disponible</option>
+          <option value="teinte-interpretee">Étude de teinte applicable</option>
+          <option value="reference-a-illustrer">Sprite spécifique manquant</option>
+        </select>
+      </label>
+    </div>
+    <p className={styles.counter}>{filtered.length} résultats · {Math.min(limit, filtered.length)} affichés</p>
+    {filtered.length === 0 && <p>Aucune pièce pour ces filtres. Essaie une autre source ou une autre partie.</p>}
+    <div className={styles.items}>
+      {filtered.slice(0, limit).map(item => {
+        const selected = appearance.officialSelectionsV181?.[item.slot] === item.id;
+        return <article key={item.id} className={styles.item} data-official-part-slot={item.slot}
+          data-visual-integration={item.integration}>
+          <div className={styles.itemHead}>
+            <strong>{item.label}</strong>
+            <span className={styles.slotLabel}>{OFFICIAL_SLOT_LABELS_V181[item.slot]}</span>
+          </div>
+          <p>{item.sourceTitle} · {item.media} · {item.sourceLevel === "catalogue-secondaire" ?
+            "catalogue secondaire" : "source éditeur/fabricant"}</p>
+          <p className={styles.integration}>{INTEGRATION_LABELS[item.integration]}</p>
+          <p>{item.note}</p>
+          <div className={styles.actions}>
+            <button type="button" disabled={disabled || selected} onClick={() => onApply(item.id)}>
+              {selected ? "Sélection enregistrée" : APPLY_LABELS[item.integration]}
+            </button>
+            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer"
+              aria-label={"Ouvrir la référence de " + item.label}>Voir la référence</a>
+          </div>
+        </article>;
+      })}
+    </div>
+    {filtered.length > limit && <button type="button" className={styles.more}
+      onClick={() => setLimit(current => current + 24)}>
+      Voir les {Math.min(24, filtered.length - limit)} références suivantes
+    </button>}
+  </section>;
+}
