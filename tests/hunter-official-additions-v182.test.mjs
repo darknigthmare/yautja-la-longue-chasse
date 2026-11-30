@@ -110,6 +110,8 @@ test("V182 rear inspector exposes saved references with labelled anchors without
   assert.match(source, /item\.sourceUrl/);
   assert.match(source, /n&apos;est dessiné/);
   assert.match(archive, /HUNTER_OFFICIAL_SLOT_GROUPS_V182/);
+  assert.match(archive, /Nouveautés V182 \(67\)/);
+  assert.match(archive, /item\.id\.startsWith\("v182-"\)/);
   const categories = ["faceplates", "armure-dos", "bras-gauche", "bras-droit", "epaule-gauche", "epaule-droite", "dos-ornement"];
   for (const category of categories) assert(source.includes(category), `anchor missing: ${category}`);
 });
