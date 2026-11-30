@@ -59,6 +59,8 @@ jobs:
             /tests/hunter-look-basics.test.mjs
             /docs/customisation-yautja-v181-references.md
             /docs/customisation-yautja-v181-source-inventory.csv
+            /docs/customisation-yautja-v184-official-gaps.md
+            /docs/customisation-yautja-v184-confirmed-gaps.csv
             /package.json
             /package-lock.json
             /eslint.config.mjs
