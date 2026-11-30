@@ -154,7 +154,8 @@ export type HunterMorphologyProfileIdV185 =
   | "stalker-kenner-glow" | "ghost-kenner-series16" | "nightstorm-kenner"
   | "clan-leader-kenner" | "viper-serpent-clan" | "bionic-phg"
   | "stone-heart-borgia" | "broken-tusk-dachande" | "hive-wars-kenner"
-  | "lava-planet-kenner" | "cracked-tusk-kenner";
+  | "lava-planet-kenner" | "cracked-tusk-kenner"
+  | "wasp-neca-dead-end" | "armored-lost-neca-variant";
 
 export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
 export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";
