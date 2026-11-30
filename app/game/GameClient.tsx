@@ -1129,6 +1129,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [previewGauntletOpen, setPreviewGauntletOpen] = useState(false);
   const [previewBladesExtended, setPreviewBladesExtended] = useState(false);
   const [previewAiming, setPreviewAiming] = useState(false);
+  // V178: switches between right and left SIDE profiles, not a fake back view.
+  const [previewFacing, setPreviewFacing] = useState<1 | -1>(1);
   const [selectedCatalogueEntryId, setSelectedCatalogueEntryId] =
     useState<CatalogueStableId | null>(null);
   const [trophyTutorialOpen, setTrophyTutorialOpen] = useState(false);
@@ -6597,10 +6599,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     gauntletVariantId={hunterGauntlet.equippedId}
                     bladesExtended={previewBladesExtended}
                     aiming={previewAiming}
+                    facing={previewFacing}
                   />
                 </div>
                 <RigStateControls
                   maskWorn={previewMaskWorn}
+                  facing={previewFacing}
+                  onFacing={() => setPreviewFacing(current => current === 1 ? -1 : 1)}
                   maskAvailable={save.appearance.biomaskId !== null}
                   gauntletOpen={previewGauntletOpen}
                   bladesExtended={previewBladesExtended}
@@ -6853,6 +6858,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     commitCustomizationV146(apply, confirmation);
                 } : undefined}
                 onCommit={commitCustomizationV146}
+                onOpenGauntletLocker={newGamePhase ? undefined : () => go("armory")}
               />
             </div>
             <div className="customization-layout">
@@ -6869,17 +6875,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     gearIds={save.loadout.gearIds}
                     size="min(88%, 440px)"
                     maskWorn={
-                      previewMaskWorn && save.appearance.biomaskId !== null
+                      previewMaskWorn && (draftAppearanceV146 ?? save.appearance).biomaskId !== null
                     }
                     gauntletOpen={previewGauntletOpen}
                     gauntletVariantId={hunterGauntlet.equippedId}
                     bladesExtended={previewBladesExtended}
                     aiming={previewAiming}
+                    facing={previewFacing}
                   />
                 </div>
                 <RigStateControls
                   maskWorn={previewMaskWorn}
-                  maskAvailable={save.appearance.biomaskId !== null}
+                  facing={previewFacing}
+                  onFacing={() => setPreviewFacing(current => current === 1 ? -1 : 1)}
+                  maskAvailable={(draftAppearanceV146 ?? save.appearance).biomaskId !== null}
                   gauntletOpen={previewGauntletOpen}
                   bladesExtended={previewBladesExtended}
                   aiming={previewAiming}
@@ -6893,7 +6902,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   onAim={() => setPreviewAiming((value) => !value)}
                 />
                 <p className="customization-note">
-                  Examine chaque élément séparément, puis vérifie l’apparence et
+                  Les deux profils sont de véritables orientations du rig 2D ; la vue dorsale complète attend ses sprites spécifiques. Examine chaque élément séparément, puis vérifie l’apparence et
                   l’équipement du chasseur avant le départ.
                 </p>
               </aside>
@@ -8439,6 +8448,8 @@ function AppearanceOption({
 
 function RigStateControls({
   maskWorn,
+  facing,
+  onFacing,
   maskAvailable,
   gauntletOpen,
   bladesExtended,
@@ -8449,6 +8460,8 @@ function RigStateControls({
   onAim,
 }: {
   maskWorn: boolean;
+  facing: 1 | -1;
+  onFacing: () => void;
   maskAvailable: boolean;
   gauntletOpen: boolean;
   bladesExtended: boolean;
@@ -8461,8 +8474,15 @@ function RigStateControls({
   const wearingMask = maskAvailable && maskWorn;
   const actions = [
     {
+      id: "facing",
+      label: facing === 1 ? "Profil gauche" : "Profil droit",
+      active: facing === -1,
+      disabled: false,
+      onClick: onFacing,
+    },
+    {
       id: "mask",
-      label: wearingMask ? "Retirer mask" : "Porter mask",
+      label: wearingMask ? "Retirer masque" : "Porter masque",
       active: wearingMask,
       disabled: !maskAvailable,
       onClick: onMask,

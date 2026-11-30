@@ -35,14 +35,24 @@ import {
   type ForgeRepairQuoteV146, type ForgeWeaponIdV146,
 } from "./systems/hunterCustomizationPersistenceV146";
 import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
+import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
+import { MASK_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS } from "./hunterLookOptions";
+import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
+import { HUNTER_BODY_OPTIONS_V178, HUNTER_HEAD_OPTIONS_V178, selectHunterBodyV178, selectHunterHeadV178 } from "./hunterAppearanceControlsV178";
+import { PHG_BODY_REFERENCES_V177, PHG_COSMETIC_GAPS_V177, PHG_NAMED_REFERENCES_V177, applyPhgBodyReferenceV177, phgBodyReferenceV177, type PhgNamedCosmeticV177 } from "./phgCustomizationReferencesV177";
 import styles from "./HunterPieceForgeV146.module.css";
 
-type Tab = "pieces" | "lights" | "body" | "outfits" | "clan" | "forge";
+type Tab = "anatomy" | "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
 const TABS: readonly [Tab, string][] = [
-  ["pieces", "Pièces"], ["lights", "Lumières"], ["body", "Motifs et marques"],
+  ["anatomy", "Corps et tête"], ["pieces", "Pièces"], ["lights", "Lumières"], ["body", "Motifs et marques"], ["phg", "Corpulences PHG"],
   ["outfits", "Tenues"], ["clan", "Couleurs du clan"], ["forge", "Réparations"],
 ];
 const MODE_LABELS: Record<CustomizationModeV146, string> = { campaign: "Campagne", multiplayer: "Multijoueur", pit: "Pit" };
+const PHG_REFERENCE_CATEGORIES: readonly [PhgNamedCosmeticV177["category"], string][] = [
+  ["mask-shape","Formes de biomasks"],["mask-tint","Teintes de masques"],
+  ["armor-tint","Teintes d'armures"],["skin-pattern","Motifs de peau"],
+  ["predlocks","Predlocks"],["warpaint","Peintures de guerre"],["weapon","Armes"],["gear","Équipement"],
+];
 const ZONES: readonly PieceZoneV146[] = ["primary", "secondary", "accent"];
 const ZONE_LABELS: Record<PieceZoneV146, string> = { primary: "Principale", secondary: "Secondaire", accent: "Accent" };
 const PATTERN_LABELS: Record<SkinPatternIdV146, string> = {
@@ -58,7 +68,7 @@ function earnedForSave(save: SaveGame) {
 export type CustomizationApplyV146 = (save: SaveGame) => SaveGame | null;
 
 export default function HunterPieceForgeV146({
-  save, disabled = false, allowEquipmentUpgrades = false, onPreview, onCommit, onToolUpgrade,
+  save, disabled = false, allowEquipmentUpgrades = false, onPreview, onCommit, onToolUpgrade, onOpenGauntletLocker,
 }: {
   save: SaveGame;
   disabled?: boolean;
@@ -68,14 +78,17 @@ export default function HunterPieceForgeV146({
   /** Durable change; returns true once the campaign write is confirmed. */
   onCommit: (apply: CustomizationApplyV146, confirmation: string) => boolean;
   onToolUpgrade?: (apply: CustomizationApplyV146, confirmation: string) => boolean;
+  /** Uses the already owner-bound V134 gauntlet locker; never bypasses its unlock checks. */
+  onOpenGauntletLocker?: () => void;
 }) {
   const savedAppearance = useMemo(() => normalizeHunterAppearanceV146(save.appearance), [save.appearance]);
-  const [tab, setTab] = useState<Tab>("pieces");
+  const [tab, setTab] = useState<Tab>("anatomy");
   const [draft, setDraft] = useState(savedAppearance);
   const [previousAppearance, setPreviousAppearance] = useState(savedAppearance);
   const [pieceId, setPieceId] = useState<HunterPieceIdV146>("chest");
   const [message, setMessage] = useState("");
   const [outfitName, setOutfitName] = useState("");
+  const [phgRefFilter, setPhgRefFilter] = useState<"all" | PhgNamedCosmeticV177["category"]>("all");
   const [shareInput, setShareInput] = useState("");
   const customization: CustomizationV146 = save.customizationV146 ?? emptyCustomizationV146();
   const [repairMaterial, setRepairMaterial] = useState("");
@@ -115,6 +128,13 @@ export default function HunterPieceForgeV146({
     else pieces[pieceId] = next;
     return { ...current, presetId: "custom", piecesV146: pieces };
   });
+  const setBaseLook = <Key extends HunterLookField,>(field: Key, value: HunterAppearance[Key]) =>
+    setDraft(current => applyHunterLookChoice(current, field, value));
+  const setArmorFamily = (styleId: HunterAppearance["armorStyleId"]) => setDraft(current => ({
+    ...applyHunterLookChoice(current, "armorStyleId", styleId),
+    // Choosing a full family returns chest/shoulder to that family's geometry.
+    armorPlateStyles: undefined,
+  }));
   const setArmorPlate = (slot: HunterArmorPlateSlot, style: string) => setDraft(current => ({
     ...current,
     presetId: "custom",
@@ -172,6 +192,97 @@ export default function HunterPieceForgeV146({
       {TABS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id}
         className={tab === id ? styles.active : undefined} onClick={() => setTab(id)}>{label}</button>)}
     </div>
+
+    {tab === "anatomy" && <div className={styles.panel} data-hunter-anatomy-v178>
+      <fieldset className={styles.group}>
+        <legend>Corpulence et tête — véritables sprites disponibles</legend>
+        <p className={styles.note}>Seuls les six corps existants sont réellement dessinés. Choisir une morphologie PHG plus précise se fait dans « Corpulences PHG » avec un aperçu temporaire : son sprite dédié reste à réaliser.</p>
+        <label className={styles.zone}><span>Corpulence</span>
+          <select data-anatomy-morph disabled={disabled} value={draft.bodyMorphId}
+            onChange={event => setDraft(current => selectHunterBodyV178(current, event.target.value))}>
+            {HUNTER_BODY_OPTIONS_V178.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <p className={styles.note}>{HUNTER_BODY_OPTIONS_V178.find(item => item.id === draft.bodyMorphId)?.detail}</p>
+        <label className={styles.zone}><span>Visage / géométrie de tête</span>
+          <select data-anatomy-head disabled={disabled} value={draft.headStyleId ?? "reference"}
+            onChange={event => setDraft(current => selectHunterHeadV178(current, event.target.value))}>
+            {HUNTER_HEAD_OPTIONS_V178.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <p className={styles.note}>Pour voir les mandibules sans masque, utilise « Visage découvert » ci-dessous puis le bouton « Retirer masque » de l’aperçu.</p>
+        <label className={styles.zone}><span>Biomask / visage découvert</span>
+          <select data-anatomy-mask disabled={disabled} value={draft.biomaskId ?? ""}
+            onChange={event => {
+              const mask = MASK_OPTIONS.find(item => (item.id ?? "") === event.target.value);
+              if (mask) setBaseLook("biomaskId", mask.id);
+            }}>
+            {MASK_OPTIONS.map(item => <option key={item.id ?? "no-mask"} value={item.id ?? ""}>{item.label}</option>)}
+          </select>
+        </label>
+        {draft.biomaskId !== null && <p className={styles.note}>{MASK_OPTIONS.find(item => item.id === draft.biomaskId)?.detail ?? "Masque de référence existant"}</p>}
+      </fieldset>
+      <fieldset className={styles.group}>
+        <legend>Peau et predlocks</legend>
+        <label className={styles.zone}><span>Peau / pigmentation de base</span>
+          <select data-anatomy-skin disabled={disabled} value={draft.skinId}
+            onChange={event => {
+              const tone = HUNTER_SKIN_TONES.find(item => item.id === event.target.value);
+              if (tone) setBaseLook("skinId", tone.id);
+            }}>
+            {HUNTER_SKIN_TONES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Géométrie des dreadlocks</span>
+          <select data-anatomy-dreads disabled={disabled} value={draft.dreadStyleId}
+            onChange={event => {
+              const dread = DREAD_OPTIONS.find(item => item.id === event.target.value);
+              if (dread) setBaseLook("dreadStyleId", dread.id);
+            }}>
+            {DREAD_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Teinte des dreadlocks</span>
+          <select data-anatomy-dread-tint disabled={disabled} value={draft.dreadTintId}
+            onChange={event => {
+              const color = DREAD_TINT_OPTIONS.find(item => item.id === event.target.value);
+              if (color) setBaseLook("dreadTintId", color.id);
+            }}>
+            {DREAD_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <p className={styles.note}>Les motifs supplémentaires, l'intensité et les couleurs locales se règlent dans les onglets « Motifs et marques » et « Pièces ».</p>
+      </fieldset>
+      <fieldset className={styles.group}>
+        <legend>Famille générale d'armure</legend>
+        <label className={styles.zone}><span>Armure</span>
+          <select data-anatomy-armor disabled={disabled} value={draft.armorStyleId}
+            onChange={event => {
+              const armor = ARMOR_STYLE_OPTIONS.find(item => item.id === event.target.value);
+              if (armor) setArmorFamily(armor.id);
+            }}>
+            {ARMOR_STYLE_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Métal / finition de base</span>
+          <select data-anatomy-armor-tint disabled={disabled} value={draft.armorTintId}
+            onChange={event => {
+              const color = ARMOR_TINT_OPTIONS.find(item => item.id === event.target.value);
+              if (color) setBaseLook("armorTintId", color.id);
+            }}>
+            {ARMOR_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <p className={styles.note}>La famille remplace les plaques de poitrine et d'épaule précédemment forcées. Dans « Pièces », les silhouettes de plastron et d'épaulette sont réglables séparément.</p>
+      </fieldset>
+      <fieldset className={styles.group}>
+        <legend>Ordinateur de poignet et wristblades</legend>
+        <p className={styles.note}>Le gauntlet et ses modèles à débloquer restent gérés par l'armurerie et les preuves de chasse V134. Dans « Pièces », tu peux personnaliser sa couleur, son affichage et les lames indépendamment.</p>
+        {onOpenGauntletLocker && <button type="button" className={styles.link} disabled={disabled || dirty}
+          onClick={onOpenGauntletLocker}>Ouvrir les modèles de gauntlets dans l'armurerie</button>}
+        {onOpenGauntletLocker && dirty && <p className={styles.note}>Enregistre ou annule d'abord ton apparence en cours.</p>}
+      </fieldset>
+    </div>}
 
     {tab === "pieces" && <div className={styles.panel}>
       <ul className={styles.pieceList}>
@@ -296,6 +407,81 @@ export default function HunterPieceForgeV146({
               : <small>{mark.how}</small>}
           </div>;
         })}
+      </fieldset>
+    </div>}
+
+
+    {tab === "phg" && <div className={styles.panel} data-phg-reference-v177>
+      <fieldset className={styles.group}>
+        <legend>Corpulence : catalogue de références Hunting Grounds</legend>
+        <p className={styles.note}>Choisissez le gabarit à étudier : l'aperçu utilise la morphologie existante la plus proche, sans prétendre être une reproduction PHG 1:1. Les proportions, têtes et sprites spécifiques restent à produire. Ce choix ne modifie ni les statistiques de combat ni la classe de chasse.</p>
+        <label className={styles.zone}>
+          <span>Classe ou personnage de référence</span>
+          <select data-phg-body-reference disabled={disabled} value={draft.phgBodyReferenceIdV177 ?? ""}
+            onChange={event => setDraft(current => applyPhgBodyReferenceV177(current, event.target.value))}>
+            <option value="">Libre — conserver le corps actuel</option>
+            {PHG_BODY_REFERENCES_V177.map(item => <option key={item.id} value={item.id}>
+              {item.label} — gabarit {item.closestRuntimeMorph}
+            </option>)}
+          </select>
+        </label>
+        {draft.phgBodyReferenceIdV177 && <p className={styles.note} data-phg-approximation>
+          {phgBodyReferenceV177(draft.phgBodyReferenceIdV177)?.productionNote}
+          {" · Statut : silhouette provisoire issue du moteur existant, art à vérifier."}
+        </p>}
+      </fieldset>
+      <fieldset className={styles.group} data-phg-v181-candidate>
+        <legend>Berserker féminin — étude graphique V181 (non validée)</legend>
+        <p className={styles.note}>Un aperçu indépendant haute définition a été produit. Il ne remplace pas la Huntress actuellement affichée par le rig et ne prouve pas une correspondance visuelle 1:1 avec la classe PHG. La vue de dos, les pièces articulées et les animations sont encore manquantes.</p>
+        <figure className={styles.draftFigure}>
+          <img src="/game/assets/v181/draft/berserker-f-3q-unmasked.png"
+            width={256} height={384} loading="lazy"
+            alt="Concept Berserker féminin en trois quarts, sans masque, non certifié PHG 1:1" />
+          <figcaption>Concept isolé V181 · trois quarts · non sélectionnable · sprite draft</figcaption>
+        </figure>
+        <p className={styles.note}><a href="https://drive.google.com/file/d/1Qn3ylzDkb6pf5liW_vFZay5AYwDjMgSN/view?usp=drivesdk"
+          target="_blank" rel="noopener noreferrer">Consulter les 15 PNG du lot V181</a> — haute définition et études détachées, réservées à la production artistique.</p>
+      </fieldset>
+      <fieldset className={styles.group} data-phg-v182-shock-gauntlet-candidate>
+        <legend>Jotun — Shock Gauntlet V182 (concept non validé)</legend>
+        <p className={styles.note}>Le dessin individuel est une proposition artistique produite pour cette bible, et non une capture extraite de Hunting Grounds. La coque, les manivelles et le cône émetteur devront être reconstruits en pièces animables après comparaison aux vues officielles. Aucun changement d'arme ou de gameplay n'est appliqué ici.</p>
+        <figure className={styles.draftFigure}>
+          <img src="/game/assets/v182/draft/jotun-shock-gauntlet-3q.png"
+            width={384} height={256} loading="lazy"
+            alt="Étude Jotun Shock Gauntlet en trois quarts ; carcasse avec deux leviers et émetteur rouge, non certifiée 1:1" />
+          <figcaption>V182 · étude d'arme seule · non équipable · non certifiée PHG 1:1</figcaption>
+        </figure>
+        <p className={styles.note}><a href="https://drive.google.com/file/d/1TERQNhhIvuJfabIj5ug3CJvf9fDxA67U/view?usp=drivesdk"
+          target="_blank" rel="noopener noreferrer">Voir les 10 PNG V182 sur Drive</a> — une illustration source, des découpes de travail et des masques d'émission, pas dix armes finies.</p>
+      </fieldset>
+      <fieldset className={styles.group}>
+        <legend>Couverture des autres personnalisations</legend>
+        <p className={styles.note}>Les couleurs et certaines pièces fonctionnent déjà dans l'onglet Pièces. Les variantes listées ci-dessous restent des travaux graphiques ou des systèmes à créer. « Extension du jeu » désigne une séparation plus fine que les menus PHG officiels.</p>
+        <ul data-phg-gap-list>
+          {PHG_COSMETIC_GAPS_V177.map(item => <li key={item.id} data-gap-status={item.status}>
+            <strong>{item.label}</strong> — {item.status === "existing-partial" ? "Partiel" : "À produire"}
+            {" · "}{item.missing}
+            {" ("}{item.origin === "project-expansion" ? "extension du jeu" : "catégorie PHG"}{")"}
+          </li>)}
+        </ul>
+      </fieldset>
+      <fieldset className={styles.group} data-phg-named-references-v178>
+        <legend>Pièces officielles PHG à documenter</legend>
+        <p className={styles.note}>Ces noms sont attestés dans les patches ou fiches PHG. Leurs nouveaux sprites et matériaux ne sont pas intégrés 1:1. « Nova » sur une armure est différent de « Nova » sur un masque ; « Mottle/Dread » est un motif de peau.</p>
+        <label className={styles.zone}><span>Type de pièce</span>
+          <select data-phg-reference-filter value={phgRefFilter}
+            onChange={event => setPhgRefFilter(event.target.value as "all" | PhgNamedCosmeticV177["category"])}>
+            <option value="all">Toutes les catégories</option>
+            {PHG_REFERENCE_CATEGORIES.map(([id,label]) => <option key={id} value={id}>{label}</option>)}
+          </select>
+        </label>
+        <ul data-phg-reference-list>
+          {PHG_NAMED_REFERENCES_V177.filter(item => phgRefFilter === "all" || item.category === phgRefFilter)
+            .map(item => <li key={item.id}>
+              <strong>{item.label}</strong> — {PHG_REFERENCE_CATEGORIES.find(([id]) => id === item.category)?.[1] ?? item.category}
+              {" · étude à produire · "}<a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Source PHG</a>
+            </li>)}
+        </ul>
       </fieldset>
     </div>}
 

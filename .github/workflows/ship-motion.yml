@@ -62,6 +62,8 @@ jobs:
             /scripts/
             /tests/
             /docs/
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
             /desktop/
             /build/
             /.openai/hosting.json

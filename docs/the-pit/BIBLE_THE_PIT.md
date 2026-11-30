@@ -6,6 +6,22 @@ The PIT est le jeu de combat latéral de **Yautja : La Longue Chasse**. Il réun
 
 Cette bible rattache le **guide général et ses deux extensions** au code existant. Les trois textes sont importés intégralement dans [les sources communes](combat-guide/README.md), soit 68 rubriques. La [matrice de traçabilité](TRACEABILITE_GUIDES_20261127.md) décrit pour chacune son application, son point d’entrée et le travail restant. Une rubrique documentée ne devient pas automatiquement jouable.
 
+## Extension de personnalisation — sprites PHG/NECA V179
+
+La [bibliothèque de 106 prompts PHG et 8 annexes NECA](../customization/phg-v179/README.md) constitue le point de départ des **sprites manquants pour le chasseur joueur, les classes et les équipements de The PIT**. Les quatre chapitres détaillent anatomies, pièces, shaders/warpaints et armes/VFX isolés. La production doit respecter les poses et anims du présent guide, un PNG par sprite/frame, les pivots et les orientations authentiques (profil gauche/droit, face, vraie vue de dos). **Les prompts ne sont pas des animations ni une fidélité 1:1 déjà vérifiée.** Le [manifest machine-readable](../customization/phg-v179/PHG_SPRITE_PROMPT_MANIFEST_V179.json) et le contrôle `node scripts/build-phg-sprite-prompt-pack-v179.mjs --check` permettent de reprendre la file sans régénérer les entrées.
+
+### Première production de concepts PHG — V180
+
+L'[archive V180](../customization/phg-v180/README.md) fournit 40 PNG candidats détachés par vue ou équipement, rangés dans la PR #232 sous forme de 11 segments binaires vérifiés. Il s'agit d'une **base visuelle à reconstruire**, pas de nouveaux combattants animés. Les sprites extraits de petites planches manquent de détails et d'animation pour The PIT ; aucun frame ne doit être déclaré `validated` sans comparatif PHG / revue des pivots et des couches.
+
+### Nouveau Berserker féminin V181 — étude non jouable
+
+Le [lot V181](../customization/phg-v181/README.md) fournit un nouveau sprite composite 1024×1536 transparent en trois quarts, son aperçu 256×384 et 13 fragments d'équipement à faible résolution. Aucun des fichiers n'est relié à un moveset, une animation ou un atlas `validated` de The PIT. La voie d'intégration reste le découpage des articulations, les perspectives réelles, les pivots, les clips de locomotion et l'acceptation artistique sur références officielles ; l'aperçu dans la forge est un panneau d'étude uniquement.
+
+### Jotun Shock Gauntlet — première étude isolée V182
+
+Une [source graphique originale V182](../customization/phg-v182/README.md) existe désormais pour le Shock Gauntlet de Jotun : coque complète en PNG transparent, masques d'émission et découpes mécaniques provisoires. **Aucun frame d'animation ni hitbox n'est ajouté à The PIT** : manivelles et émetteur doivent être redessinés avec les surfaces occultées, les pivots et les vues opposées d'après captures officielles, puis intégrés seulement après QA.
+
 ## 1. Périmètre, sources et statuts
 
 ### Base vérifiée

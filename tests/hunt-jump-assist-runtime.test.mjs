@@ -73,6 +73,9 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     guideLearning: runtime.createFirstHuntLearning(runtime.firstHuntObservation(state)),
     openingHint: null,
     setOpeningHint(hint) { environment.openingHint = hint; },
+    // VM lifecycle extraction excludes the optional heritage marker closure.
+    // Its full behavior is covered separately; jump/retry tests need this binding only.
+    attachHeritageField() {},
   };
   environment.isInteractiveControl = lifecycle("isInteractiveControl", environment);
   const keyDown = lifecycle("onKeyDown", environment);

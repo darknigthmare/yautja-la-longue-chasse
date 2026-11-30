@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3007,
-  "bytes": 1299430988,
+  "files": 3009,
+  "bytes": 1299468874,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -960,8 +960,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 494058,
-      "sha256": "7e6810a8296e70fdf0b0857c0519df1f2d047c5da3be5887bac8a207024370ca"
+      "bytes": 495040,
+      "sha256": "5e0436e3ac65d486ceba798f0e715340cacc006139f6b9a22cd1159c5cd59fd7"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1370,8 +1370,8 @@
     },
     {
       "path": "app/game/HomeworldModularHunter.tsx",
-      "bytes": 16738,
-      "sha256": "04a2a8448210ff6cc027fda5a975e9d8e721718aaad1e3fb50ff9b3b76bd0cb7"
+      "bytes": 16819,
+      "sha256": "d28a6f8f7f18a1138910a1b9197aa45d90e91ebdbadb9a016e5fe98589519d69"
     },
     {
       "path": "app/game/HomeworldNativePropV64.tsx",
@@ -1715,8 +1715,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 545196,
-      "sha256": "55d62f221803defdea91d74f968726a56ff6a099aac069287d76e05036e261d9"
+      "bytes": 545262,
+      "sha256": "68164ecacbc95de6afa822e88e9f8421d0b1e0f2ea2beb91c322f7119825b9ff"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -1785,18 +1785,18 @@
     },
     {
       "path": "app/game/HunterPieceForgeV146.module.css",
-      "bytes": 2731,
-      "sha256": "fff0dcbef935ffc32daea952b52c4d7ca33a36b6d288341042a3040b22570d7d"
+      "bytes": 3701,
+      "sha256": "8ee30bb032618c749867471068c7bb8e5edb1ce6d8bbcf35f1a6e7fb95ac6cba"
     },
     {
       "path": "app/game/HunterPieceForgeV146.tsx",
-      "bytes": 39366,
-      "sha256": "7ff2c38d84228ed5f8f2846a7bd4d3a94f4f6da6ca86915d2c80ab3300bfd88c"
+      "bytes": 53324,
+      "sha256": "0a31f0f052a75dc629592f2d18a1cf4ba4641cf02540901d950864e0a51b5e0c"
     },
     {
       "path": "app/game/HunterRigPreview.tsx",
-      "bytes": 35323,
-      "sha256": "d9b7be756a7dd0531cbcec04f2b9877b01da4bb55352291756076bbc5e574c54"
+      "bytes": 35512,
+      "sha256": "6298a41122cbe8fc642637ee91ee1074f89ed9495146adc69021819e47b30e54"
     },
     {
       "path": "app/game/HuntingHoundsPanelV147.module.css",
@@ -3939,6 +3939,11 @@
       "sha256": "05129c3a0b274f07820bd0f522492cd100d8dd001fea829e4233db4d222ac066"
     },
     {
+      "path": "app/game/hunterAppearanceControlsV178.ts",
+      "bytes": 2113,
+      "sha256": "916e69f8d5b7d8e6754abd98bd8709da4fdb8d7d463b4d3a6bdb9468af2b5f05"
+    },
+    {
       "path": "app/game/hunterArmorAppearance.ts",
       "bytes": 1334,
       "sha256": "ed9c5a047ac1d0f6d5955ef2bd2f194ea492ee81ee1ad88dc6fbf5c398288fa4"
@@ -4020,8 +4025,8 @@
     },
     {
       "path": "app/game/hunterPiecesV146.ts",
-      "bytes": 17198,
-      "sha256": "cba854ab17879dd2ebf67cbfad882e97ad1c2246ea0d5a6539b533168fe59f7a"
+      "bytes": 17819,
+      "sha256": "f0104973058e1e38b406beb30a9c0494a854dc91a7b2bc9ed54d498031766ec1"
     },
     {
       "path": "app/game/hunterRig.ts",
@@ -4247,6 +4252,11 @@
       "path": "app/game/phgBiomaskTintsV131.ts",
       "bytes": 2383,
       "sha256": "ccb01eef1230fc2c2d24d3645272f82010a608f3a3c38c27409835b48ca8c4bb"
+    },
+    {
+      "path": "app/game/phgCustomizationReferencesV177.ts",
+      "bytes": 18262,
+      "sha256": "60ced75a95b8becd9dc1961d48d7bbae634d53ec266b5a78e2a943daefeef1c2"
     },
     {
       "path": "app/game/phgHistoricalMaterialsV127.ts",
@@ -4625,8 +4635,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 147352,
-      "sha256": "688ad0a905f19da5dd50774fe9193ba8823f96bb1b5193cf6d8e2126ee5a2572"
+      "bytes": 147870,
+      "sha256": "535e02189a3207b57b621703382cd0f77ebf5cf7c3d715ec80be4fce7e1f5b10"
     },
     {
       "path": "app/game/ship-level.css",
@@ -8275,8 +8285,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 28121,
-      "sha256": "0ee361deddab11d627ab3f01ee58f396ffa589e5248d838c291c6795fa553aea"
+      "bytes": 28247,
+      "sha256": "cbde4c972f6c1aa3fd87b4b79517909a212e6d242219bdc65897edd7f7bb02ee"
     },
     {
       "path": "app/game/useGeneratedWarCatalogV102.ts",
