@@ -38,6 +38,10 @@ node scripts/restore-phg-v182-candidates.mjs --restore
 
 L'aperçu est aussi disponible à `public/game/assets/v182/draft/jotun-shock-gauntlet-3q.png`, seulement dans le panneau PHG de `HunterPieceForgeV146`. Aucune nouvelle sélection de gauntlet, déblocage ou stat ne dépend de cette image. Il n'a pas été copié dans les sprites `validated` des composants de combat.
 
+## État de production et point de reprise exact
+
+Le fichier [`CONTINUATION_STATE.json`](CONTINUATION_STATE.json) enregistre les quantités V180–V182 (40 + 15 + 10 PNG, y compris les aperçus et masques), les SHA-256 des trois ZIP, les neuf priorités suivantes et leurs statuts `missing-individual-art` / `draft-3q-composite-only` / `contact-sheet-derived-only`. Il évite de compter les planches ou les images dérivées comme des sprites validés. **0 nouveau sprite officiellement 1:1 et 0 animation jouable certifiée** à cette révision.
+
 ## Limites et prompts restants
 
 - **Reconstruction Jotun nécessaire :** comparer aux captures officielles de la version PHG 3.6.0, relever la vraie taille de l'émetteur, le nombre de manivelles, le volume du manchon, l'implantation sur la prothèse et les attaches. Redessiner chaque sous-pièce avec ses surfaces dissimulées, à ses propres pivots pour rendre l'arme articulable.
