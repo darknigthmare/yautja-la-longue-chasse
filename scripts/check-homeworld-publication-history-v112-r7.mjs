@@ -10,6 +10,8 @@ import {gunzipSync} from 'node:zlib';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {attachHistoricalGitObjects,fetchHistoricalGitBlobs,historicalGitFailure,assertNoExternalGitPathOverrides,historicalGitEnvironment as gitEnvironment} from './lib/historical-git.mjs';
 
+import {prepareHistoricalNodeModules,verifyHistoricalNodeModules} from './lib/historical-node-dependencies.mjs';
+
 export const R7_PUBLICATION_COMMIT_V113='03cf51badd450338d748da55599a317a71debd28';
 export const R7_PUBLICATION_TREE_V113='8955aa3ae57f3c1c5151fc6e2980d083bbcd0aaa';
 export const R7_RUNTIME_COMMIT_V113='bda14a95aa8c9e6cf37039e2d67ea1544a8e8de1';
@@ -151,9 +153,10 @@ export async function prepareR7PublicationV113({repository=ROOT,objectRepository
    await fs.chmod(target,0o444);await verifyRow(root,row);
   }
   const lock=state.manifest.entries.find(row=>row.path==='package-lock.json');
-  assert.ok(matches(state.observedCurrent.find(row=>row.path===lock.path).current,lock),'R7 dependencies require the exact installed package lockfile');
-  state.nodeModules=await fs.realpath(path.join(repository,'node_modules'));
-  await fs.symlink(state.nodeModules,path.join(root,'node_modules'),'dir');
+  assert.ok(lock,'R7 frozen dependency lockfile is missing');
+  state.dependencies=await prepareHistoricalNodeModules({root,repository,deadline:state.deadline,
+   reuseCurrent:matches(state.observedCurrent.find(row=>row.path===lock.path).current,lock)});
+  // verifyR7Publication also rechecks every original frozen input after npm ci.
   const context={root,repository,sourceCommit:R7_PUBLICATION_COMMIT_V113,runtimeCommit:R7_RUNTIME_COMMIT_V113,
    dispose:()=>fs.rm(root,{recursive:true,force:true})};
   contexts.set(context,state);await verifyR7PublicationV113(context);return context;
@@ -201,13 +204,13 @@ export async function verifyR7PublicationV113(context){
  for(const row of freeze.entries)assert.deepEqual(runtime.get(row.path),{mode:'100644',type:'blob',blob:expected.get(row.path).gitBlobSha},'R7 runtime Git input differs: '+row.path);
  await verifyInventory(state);
  for(const row of state.manifest.entries)await verifyRow(root,row);
- assert.equal(await fs.realpath(path.join(root,'node_modules')),state.nodeModules,'R7 dependencies changed');
+ await verifyHistoricalNodeModules(root,state.dependencies);
  return{sourceCommit:R7_PUBLICATION_COMMIT_V113,sourceTree:R7_PUBLICATION_TREE_V113,runtimeCommit:R7_RUNTIME_COMMIT_V113,
   buildId:R7_BUILD_ID_V113,publicationInputs:1891,frozenInputs:1649,publicationRegularFiles:1894,
   originalTestFixtureFiles:1,privateRegularFiles:1895,
   copiedMatchingCurrentFiles:state.copiedCurrent,restoredPinnedGitFiles:state.restoredGit,
   prefetchedPinnedGitBlobs:state.prefetchedPinnedGitBlobs,blobFetchBatches:state.blobFetchBatches,
-  fetchedCanonicalCommits:[...state.fetchedCommits],currentRuntimeCovered:false};
+  fetchedCanonicalCommits:[...state.fetchedCommits],dependencyMode:state.dependencies.mode,currentRuntimeCovered:false};
 }
 export async function verifyR7CurrentInputsUnchangedV113(context){
  const state=contextState(context);

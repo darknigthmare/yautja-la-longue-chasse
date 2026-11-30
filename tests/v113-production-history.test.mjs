@@ -17,6 +17,19 @@ test.after(async () => {await context?.dispose();});
 
 test('the V113 publication retains the certified runtime, both domains and all original captures in private regular files', async () => {
   const result = await verifyProductionHistoryV113(context);
+  // Historical packages may predate newer runtime dependencies. A changed
+  // lockfile requires a real private npm ci, never reuse of current modules.
+  const frozenLock=await fs.readFile(path.join(context.root,'package-lock.json'));
+  const currentLock=await fs.readFile('package-lock.json');
+  const equalLock=frozenLock.equals(currentLock);
+  assert.equal(result.dependencyMode,equalLock?'shared-exact-lock':'private-frozen-lock');
+  const dependencyPath=path.join(context.root,'node_modules');
+  if(equalLock) assert.equal(await fs.realpath(dependencyPath),await fs.realpath('node_modules'));
+  else {
+    const installed=await fs.lstat(dependencyPath);
+    assert.ok(installed.isDirectory()&&!installed.isSymbolicLink());
+    assert.equal(await fs.realpath(dependencyPath),path.join(await fs.realpath(context.root),'node_modules'));
+  }
   assert.equal(result.sourceCommit, V113_PRODUCTION_PUBLICATION_COMMIT);
   assert.equal(result.runtimeCommit, V113_PRODUCTION_RUNTIME_COMMIT);
   assert.equal(result.buildId, V113_PRODUCTION_BUILD_ID);

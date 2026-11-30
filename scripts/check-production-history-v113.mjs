@@ -12,6 +12,8 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {attachHistoricalGitObjects, historicalGitFailure, assertNoExternalGitPathOverrides, historicalGitEnvironment as gitEnvironment} from './lib/historical-git.mjs';
 
+import {prepareHistoricalNodeModules,verifyHistoricalNodeModules} from './lib/historical-node-dependencies.mjs';
+
 export const V113_PRODUCTION_PUBLICATION_COMMIT = '837684333b42ee1a5e3a0be9ce1967e2486a2fd3';
 export const V113_PRODUCTION_PUBLICATION_TREE = 'f33b92e0127713179fadab73576e37062df0398f';
 export const V113_PRODUCTION_RUNTIME_COMMIT = '719fe0d77e65be5349b76f507938309f56a67619';
@@ -162,9 +164,10 @@ export async function prepareProductionHistoryV113({repository = ROOT, objectRep
       await fs.chmod(target, 0o444);
     }
     const lock = state.rows.find(row => row.path === 'package-lock.json');
-    assert.ok(matches(state.observedCurrent.find(row => row.path === lock.path).current, lock), 'Historical V113 execution requires the exact installed package lockfile');
-    state.nodeModules = await fs.realpath(path.join(repository, 'node_modules'));
-    await fs.symlink(state.nodeModules, path.join(root, 'node_modules'), 'dir');
+    assert.ok(lock, 'V113 frozen dependency lockfile is missing');
+    state.dependencies = await prepareHistoricalNodeModules({root, repository, deadline: state.deadline,
+      reuseCurrent: Boolean(matches(state.observedCurrent.find(row => row.path === lock.path).current, lock))});
+    // verifyProductionHistory rechecks the entire frozen inventory after npm ci.
     const context = {root, repository, sourceCommit: V113_PRODUCTION_PUBLICATION_COMMIT, runtimeCommit: V113_PRODUCTION_RUNTIME_COMMIT,
       dispose: () => fs.rm(root, {recursive: true, force: true})};
     contexts.set(context, state); await verifyProductionHistoryV113(context); return context;
@@ -198,12 +201,12 @@ export async function verifyProductionHistoryV113(context) {
     }
   }
   await walk(); for (const row of state.rows) await verifyRow(state.root, row);
-  assert.equal(await fs.realpath(path.join(state.root, 'node_modules')), state.nodeModules, 'V113 historical dependencies changed');
+  await verifyHistoricalNodeModules(state.root,state.dependencies);
   return {sourceCommit: V113_PRODUCTION_PUBLICATION_COMMIT, sourceTree: V113_PRODUCTION_PUBLICATION_TREE,
     runtimeCommit: V113_PRODUCTION_RUNTIME_COMMIT, buildId: V113_PRODUCTION_BUILD_ID, frozenInputs: 1964,
     privateRegularFiles: state.rows.length, certificateFiles: state.certificatePaths.size, captures: 78,
     copiedMatchingCurrentFiles: state.copiedCurrent, restoredPinnedGitFiles: state.restoredGit,
-    fetchedCanonicalCommits: [...state.fetchedCommits], inheritedShallowCommits: [...state.inheritedShallowCommits], currentRuntimeCovered: false};
+    fetchedCanonicalCommits: [...state.fetchedCommits], inheritedShallowCommits: [...state.inheritedShallowCommits], dependencyMode:state.dependencies.mode, currentRuntimeCovered: false};
 }
 export async function verifyProductionCurrentInputsUnchangedV113(context) {
   const state = contextState(context);
