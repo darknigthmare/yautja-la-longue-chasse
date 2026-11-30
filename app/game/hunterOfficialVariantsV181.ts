@@ -8,10 +8,12 @@
  * Source origin: publisher/developer patch logs, manufacturer catalog and clearly
  * labelled secondary catalog for AvP 2010 / NECA Lost Tribe details.
  */
-import { maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
+import { getChromaticMaterialV113, maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
+import { maskMaterialAllowedV132 } from "./phgBiomaskStudiesV132";
+import { PHG_OGRE_BIOMASK_ID_V131, alphaMaskEligibleV131 } from "./phgBiomaskTintsV131";
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 
-export type HunterOfficialIntegrationV181 = "reuse-module" | "teinte-interpretee" | "reference-a-illustrer";
+export type HunterOfficialIntegrationV181 = "reuse-module" | "teinte-interpretee" | "etude-materiau-local" | "reference-a-illustrer";
 export type HunterOfficialMediaV181 = "jeu" | "figurine" | "film";
 export type HunterOfficialSourceLevelV181 = "editeur-ou-fabricant" | "catalogue-secondaire";
 export type HunterOfficialNativeFieldV181 = "biomaskId" | "dreadStyleId" | "armorStyleId" | "trophyAdornmentId";
@@ -28,6 +30,7 @@ export interface HunterOfficialVariantV181 {
   readonly note: string;
   readonly native?: { readonly field: HunterOfficialNativeFieldV181; readonly value: string };
   readonly tint?: { readonly channel: HunterOfficialTintChannelV181; readonly hex: string };
+  readonly material?: { readonly channel: "biomask"; readonly id: string };
 }
 export const HUNTER_OFFICIAL_SLOTS_V181 = [
   "biomask",
@@ -1209,11 +1212,11 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "teinte-interpretee",
-    "note": "Teinte simulée par la forge : ni texture officielle ni teinte mesurée 1:1. Certaines éditions sont limitées à Alpha ou Samurai dans PHG.",
-    "tint": {
+    "integration": "etude-materiau-local",
+    "note": "Étude V131/V132 existante, reconstruction originale non certifiée 1:1. Appliquer uniquement à un biomask de classe Alpha/Samurai autorisée ; sinon conserver la référence sans déformer le masque.",
+    "material": {
       "channel": "biomask",
-      "hex": "#796875"
+      "id": "phg-study-v132-requiem"
     }
   },
   {
@@ -1224,11 +1227,11 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "teinte-interpretee",
-    "note": "Teinte simulée par la forge : ni texture officielle ni teinte mesurée 1:1. Certaines éditions sont limitées à Alpha ou Samurai dans PHG.",
-    "tint": {
+    "integration": "etude-materiau-local",
+    "note": "Étude V131/V132 existante, reconstruction originale non certifiée 1:1. Appliquer uniquement à un biomask de classe Alpha/Samurai autorisée ; sinon conserver la référence sans déformer le masque.",
+    "material": {
       "channel": "biomask",
-      "hex": "#7393a8"
+      "id": "phg-study-v132-nova"
     }
   },
   {
@@ -1239,11 +1242,11 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "teinte-interpretee",
-    "note": "Teinte simulée par la forge : ni texture officielle ni teinte mesurée 1:1. Certaines éditions sont limitées à Alpha ou Samurai dans PHG.",
-    "tint": {
+    "integration": "etude-materiau-local",
+    "note": "Étude V131/V132 existante, reconstruction originale non certifiée 1:1. Appliquer uniquement à un biomask de classe Alpha/Samurai autorisée ; sinon conserver la référence sans déformer le masque.",
+    "material": {
       "channel": "biomask",
-      "hex": "#977d64"
+      "id": "phg-study-v131-alpha-ogre-biomask"
     }
   },
   {
@@ -1254,11 +1257,11 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "teinte-interpretee",
-    "note": "Teinte simulée par la forge : ni texture officielle ni teinte mesurée 1:1. Certaines éditions sont limitées à Alpha ou Samurai dans PHG.",
-    "tint": {
+    "integration": "etude-materiau-local",
+    "note": "Étude V131/V132 existante, reconstruction originale non certifiée 1:1. Appliquer uniquement à un biomask de classe Alpha/Samurai autorisée ; sinon conserver la référence sans déformer le masque.",
+    "material": {
       "channel": "biomask",
-      "hex": "#647e69"
+      "id": "phg-study-v132-instinct"
     }
   },
   {
@@ -1269,11 +1272,11 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "teinte-interpretee",
-    "note": "Teinte simulée par la forge : ni texture officielle ni teinte mesurée 1:1. Certaines éditions sont limitées à Alpha ou Samurai dans PHG.",
-    "tint": {
+    "integration": "etude-materiau-local",
+    "note": "Étude V131/V132 existante, reconstruction originale non certifiée 1:1. Appliquer uniquement à un biomask de classe Alpha/Samurai autorisée ; sinon conserver la référence sans déformer le masque.",
+    "material": {
       "channel": "biomask",
-      "hex": "#7a799d"
+      "id": "phg-study-v132-glypic"
     }
   },
   {
@@ -1284,11 +1287,11 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "teinte-interpretee",
-    "note": "Teinte simulée par la forge : ni texture officielle ni teinte mesurée 1:1. Certaines éditions sont limitées à Alpha ou Samurai dans PHG.",
-    "tint": {
+    "integration": "etude-materiau-local",
+    "note": "Étude V131/V132 existante, reconstruction originale non certifiée 1:1. Appliquer uniquement à un biomask de classe Alpha/Samurai autorisée ; sinon conserver la référence sans déformer le masque.",
+    "material": {
       "channel": "biomask",
-      "hex": "#8c7350"
+      "id": "phg-study-v132-tyrant"
     }
   },
   {
@@ -1299,11 +1302,11 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "teinte-interpretee",
-    "note": "Teinte simulée par la forge : ni texture officielle ni teinte mesurée 1:1. Certaines éditions sont limitées à Alpha ou Samurai dans PHG.",
-    "tint": {
+    "integration": "etude-materiau-local",
+    "note": "Étude V131/V132 existante, reconstruction originale non certifiée 1:1. Appliquer uniquement à un biomask de classe Alpha/Samurai autorisée ; sinon conserver la référence sans déformer le masque.",
+    "material": {
       "channel": "biomask",
-      "hex": "#4f6972"
+      "id": "phg-study-v132-warlord"
     }
   },
   {
@@ -1314,11 +1317,11 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "teinte-interpretee",
-    "note": "Teinte simulée par la forge : ni texture officielle ni teinte mesurée 1:1. Certaines éditions sont limitées à Alpha ou Samurai dans PHG.",
-    "tint": {
+    "integration": "etude-materiau-local",
+    "note": "Étude V131/V132 existante, reconstruction originale non certifiée 1:1. Appliquer uniquement à un biomask de classe Alpha/Samurai autorisée ; sinon conserver la référence sans déformer le masque.",
+    "material": {
       "channel": "biomask",
-      "hex": "#8c486d"
+      "id": "phg-study-v132-paroxysm"
     }
   },
   {
@@ -2660,6 +2663,21 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
   }
 ]);
 
+/**
+ * Existing V131/V132 mask studies are applicable only to their original
+ * Alpha/Samurai class proxy. An incompatible selection stays reference-only.
+ */
+export function officialMaterialAvailableV181(
+  appearance: HunterAppearance, variant: HunterOfficialVariantV181,
+): boolean {
+  if (!variant.material || variant.material.channel !== "biomask") return false;
+  const material = getChromaticMaterialV113("biomask", variant.material.id);
+  if (!material?.src || material.status !== "integrated") return false;
+  return variant.material.id === PHG_OGRE_BIOMASK_ID_V131
+    ? alphaMaskEligibleV131(appearance)
+    : maskMaterialAllowedV132(appearance, variant.material.id);
+}
+
 export function officialVariantsOfSlotV181(slot: HunterOfficialSlotV181): HunterOfficialVariantV181[] {
   return HUNTER_OFFICIAL_VARIANTS_V181.filter(item => item.slot === slot);
 }
@@ -2697,6 +2715,20 @@ export function applyHunterOfficialVariantV181(
     if (variant.native.field === "dreadStyleId") next.dreadStyleId = variant.native.value as HunterAppearance["dreadStyleId"];
     if (variant.native.field === "armorStyleId") next.armorStyleId = variant.native.value as HunterAppearance["armorStyleId"];
     if (variant.native.field === "trophyAdornmentId") next.trophyAdornmentId = variant.native.value as HunterAppearance["trophyAdornmentId"];
+  }
+  if (variant.material && officialMaterialAvailableV181(appearance, variant)) {
+    const chromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
+    chromatics.maskOriginId = maskOriginForCustomizationV135(appearance);
+    chromatics.maskMaterialId = variant.material.id;
+    chromatics.maskHex = null;
+    next.chromaticsV113 = chromatics;
+    const oldPiece = appearance.piecesV146?.biomask;
+    if (oldPiece?.primary) {
+      next.piecesV146 = {
+        ...(appearance.piecesV146 ?? {}),
+        biomask: { ...oldPiece, primary: null },
+      };
+    }
   }
   if (variant.tint) {
     const chromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
