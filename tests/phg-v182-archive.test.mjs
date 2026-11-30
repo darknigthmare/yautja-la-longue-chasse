@@ -79,3 +79,17 @@ test("V182: bible explicitly disclaims sourced 1-to-1 accuracy and marks crop-on
  assert.match(doc,/bras gauche/);
  assert.match(doc,/Jotun/);
 });
+
+test("V182: no-repeat production ledger distinguishes draft PNG totals from approved art",async()=>{
+ const item=JSON.parse(await readFile(join(root,"docs/customization/phg-v182/CONTINUATION_STATE.json"),"utf8"));
+ assert.equal(item.schema,"phg-sprite-production-state-v182");
+ assert.equal(item.statements.archivePngFiles.total,65);
+ assert.equal(item.statements.certifiedPhg1to1SpriteCount,0);
+ assert.equal(item.statements.animationReadyCount,0);
+ assert.equal(item.statements.gameplayIntegratedNewArtCount,0);
+ assert.equal(item.packs.length,3);
+ assert.equal(item.packs[2].sha256,hash);
+ assert.ok(item.packs.every(p=>p.gameplayAllowed===false));
+ assert.ok(item.priorityQueue.some(p=>p.id==="jotun-cyber-hand"&&p.status==="missing-individual-art"));
+ assert.ok(item.priorityQueue.some(p=>p.id==="feral-shield-deployed"&&p.status==="missing-individual-art"));
+});
