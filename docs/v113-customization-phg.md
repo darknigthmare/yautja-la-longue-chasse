@@ -29,4 +29,4 @@ La V180 ajoute les **choix persistants** de corpulence par silhouette, d'ornemen
 
 ## Archives officielles des pièces V181
 
-La [passe V181](customisation-yautja-v181-references.md) réunit les variantes des masques, peaux, dreadlocks, armures, prothèses, backpacks et armes recensées dans les films, PHG, AVP (2010) et figurines. Le [registre sourcé](customisation-yautja-v181-source-inventory.csv) trace 222 variantes : 21 réemplois de modules, 8 études V131/V132, 13 teintes simulées et 180 formes encore à illustrer ; aucune nouvelle forme 1:1 n'est annoncée comme achevée.
+La [passe V181](customisation-yautja-v181-references.md) réunit les variantes des masques, peaux, dreadlocks, armures, prothèses, backpacks et armes recensées dans les films, PHG, AVP (2010) et figurines. Le [registre sourcé](customisation-yautja-v181-source-inventory.csv) trace 235 variantes : 21 réemplois de modules, 15 études locales V127/V129/V131/V132, 13 teintes simulées et 186 formes encore à illustrer ; aucune nouvelle forme 1:1 n'est annoncée comme achevée.
