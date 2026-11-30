@@ -1,4 +1,4 @@
-import { maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
+import { maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113.ts";
 import type { HunterAppearance } from "./types";
 
 /** Base grades for the authored anatomical layers, independent of materials and marks. */

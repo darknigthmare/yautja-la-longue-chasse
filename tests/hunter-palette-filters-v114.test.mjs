@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from "../app/game/hunterPaletteFiltersV114.ts";
+import { HUNTER_SKIN_TONES } from "../app/game/hunterSkinTones.ts";
 import { migrateLegacyPhgAppearanceV115 } from "../app/game/hunterChromaticsV113.ts";
 
 const types = readFileSync(new URL("../app/game/types.ts", import.meta.url), "utf8");
@@ -11,6 +12,10 @@ const source = {
 };
 
 const declared = type => {
+  if (type === "HunterSkinId") {
+    assert.match(types, /export type HunterSkinId = HunterSkinToneId;/);
+    return HUNTER_SKIN_TONES.map(tone => tone.id).sort();
+  }
   const definition = types.match(new RegExp(`export type ${type}\\s*=([\\s\\S]*?);`));
   assert.ok(definition, `Missing ${type} declaration`);
   return [...definition[1].matchAll(/"([^"]+)"/g)].map(match => match[1]).sort();
@@ -18,7 +23,8 @@ const declared = type => {
 
 // Retained V114 fallback entries remain valid legacy save inputs. V115
 // converts exactly these aliases to explicit chromatic fields; they are not
-// additional selectable members of the current three-value base tint types.
+// additional selectable members of the original three-value base tint types.
+// Skin tones have subsequently been promoted to a full authored catalogue.
 const legacyAliases = {
   HunterSkinId: { field: "skinId", target: "skinHex", values: {
     "moss-mottle": "#677b4b", "copper-mottle": "#a35a3e", "sand-mottle": "#b2a17a",
@@ -38,9 +44,14 @@ for (const [type, filters] of [
   ["ArmorTintId", HUNTER_ARMOR_FILTERS_V114],
 ]) test(`every declared ${type} and retained migration alias has a finite visible filter`, () => {
   const current = declared(type), aliases = Object.keys(legacyAliases[type].values);
-  assert.ok(aliases.every(id => !current.includes(id)), "migrated aliases do not expand the active base tint type");
+  if (type === "HunterSkinId") {
+    assert.ok(aliases.every(id => current.includes(id)), "promoted skin tones remain selectable");
+    assert.equal(new Set(current).size, current.length, "skin catalogue ids must be unique");
+  } else {
+    assert.ok(aliases.every(id => !current.includes(id)), "migrated aliases do not expand the active base tint type");
+  }
   // Keep exact equality: an invented or silently missing entry still fails.
-  assert.deepEqual(Object.keys(filters).sort(), [...current, ...aliases].sort());
+  assert.deepEqual(Object.keys(filters).sort(), [...new Set([...current, ...aliases])].sort());
   for (const [id, value] of Object.entries(filters)) {
     assert.ok(typeof value === "string" && value.length > 0, id);
     assert.doesNotMatch(value, /url\(|expression\(|none.*none/i);
