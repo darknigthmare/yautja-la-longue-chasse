@@ -62,3 +62,27 @@ test("V181: one-asset-per-output rebuild prompts cover 11 separate original clas
  assert.match(doc,/UN SEUL ASSET PAR IMAGE/);
  assert.match(doc,/aucun.*validated/i);
 });
+
+test("V181 archive has exactly 15 manifest-listed PNGs and no residual untracked cutout",()=>{
+ const py=[
+  "from pathlib import Path",
+  "import zipfile,io,json,hashlib",
+  "p=Path('art-source/phg-v181/archive')",
+  "raw=b''.join((p/('YAUTJA_PHG_V181_DRAFT.zip.part%02d'%i)).read_bytes() for i in range(1,6))",
+  "with zipfile.ZipFile(io.BytesIO(raw)) as z:",
+  " names=z.namelist()",
+  " assert z.testzip() is None",
+  " png=[x for x in names if x.endswith('.png')]",
+  " assert len(png)==15 and len(names)==18,(len(png),len(names))",
+  " data=json.loads(z.read('manifest-v181.json'))",
+  " recs=data['records']",
+  " assert len(recs)==15",
+  " assert sorted(png)==sorted(r['filename'] for r in recs)",
+  " for r in recs:",
+  "  assert hashlib.sha256(z.read(r['filename'])).hexdigest()==r['sha256']",
+  " print('V181 clean archive: 15 PNG, 3 metadata, all SHA-256 verified')",
+ ].join("\n");
+ const res=spawnSync("python3",["-c",py],{cwd:root,encoding:"utf8",timeout:60000});
+ assert.equal(res.status,0,res.stderr||res.stdout);
+ assert.match(res.stdout,/15 PNG, 3 metadata/);
+});
