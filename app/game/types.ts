@@ -139,7 +139,12 @@ export type HunterOfficialSlotV181 =
   | "biomask" | "masque-teinte" | "predlocks" | "dreads-teinte"
   | "peau-motif" | "peau-teinte" | "armure-teinte" | "armure-piece"
   | "visage" | "peinture" | "prosthetique" | "gauntlet"
-  | "plasmacaster" | "dos" | "trophee" | "arme";
+  | "plasmacaster" | "dos" | "trophee" | "arme"
+  | "faceplates" | "masque-accessoire" | "main-alternative"
+  | "arme-secondaire" | "gadget" | "bouclier"
+  | "mandibules" | "tete-alternative" | "plastron" | "armure-dos"
+  | "lames-poignet" | "anatomie" | "bras-gauche" | "bras-droit"
+  | "epaule-gauche" | "epaule-droite" | "dos-ornement";
 export type HunterOfficialSelectionsV181 = Partial<Record<HunterOfficialSlotV181, string>>;
 
 export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
