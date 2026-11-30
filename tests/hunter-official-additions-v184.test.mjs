@@ -109,6 +109,9 @@ test("V184 CSV catalog is synchronized and the frontend distinguishes PHG and un
   assert(source.includes("Projectiles et munitions indépendantes"));
   const rear = readFileSync(root + "app/game/HunterRearInspectionV180.tsx", "utf8");
   assert(!rear.includes("projectile: {"), "in-flight projectiles must not get dorsal anchor");
+  assert(rear.includes('part.id.startsWith("v184-feral-bouclier-")'), "Feral shield must use its documented left-arm mount");
+  assert(rear.includes("x: 54, y: 204"), "rear Feral shield anchor must stay on screen-left");
+  assert(!rear.includes("bouclier: { x: 223"), "unverified generic shields must not be pinned to the right arm");
   const art = readFileSync(root + "docs/customisation-yautja-v184-official-gaps.md", "utf8");
   assert(art.includes("Abyss"));
   assert(art.includes("Prehistoric Mace"));
