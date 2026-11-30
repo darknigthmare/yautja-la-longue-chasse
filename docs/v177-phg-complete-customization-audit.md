@@ -50,6 +50,8 @@ La [bible de livraison V181](customization/phg-v181/README.md) ajoute **15 fichi
 
 **Rendu de concept dans la forge :** un PNG 256×384 se trouve à `public/game/assets/v181/draft/berserker-f-3q-unmasked.png` ; l'onglet « Corpulences PHG » l'affiche à titre de comparaison sans l'équiper. La silhouette du chasseur reste celle du moteur actuel. Les proportions, la vue de dos et les animations doivent encore être confirmées avec des captures PHG de la même classe. Pas de validation 1:1.
 
+La [suite corrective de onze prompts haute définition V181](customization/phg-v181/PROMPTS_RECONSTRUCTION_HQ.md) précise séparément les vues du Berserker féminin, la main prothétique de Jotun, son Shock Gauntlet/onde et le bouclier, Crossbolt Gun et backpack de Feral.
+
 ## Éléments à produire en fidélité 1:1
 
 | Couche | État contrôlé dans le dépôt | Écart / travail P0 |
