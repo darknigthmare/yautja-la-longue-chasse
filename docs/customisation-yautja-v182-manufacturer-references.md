@@ -129,3 +129,8 @@ Pour prolonger l'inventaire V182, voir la [bible V183](customisation-yautja-v183
 ## V184 — manques issus directement des notes IllFonic
 
 Les [12 références PHG V184](customisation-yautja-v184-official-gaps.md) complètent les 67 fiches V182 et 48 fiches V183 : **362 choix documentaires enregistrables**, 34 emplacements, 313 formes manquantes, 16 ensembles. Les trophées restent cosmétiques et le bouclier de Feral est exclusivement porté au bras gauche selon le patch 3.00.
+
+
+## V185 — morphotypes NECA liés aux accessoires existants
+
+Le [profil morphologique V185](customisation-yautja-v185-neca-morphologie.md) relie maintenant les accessoires V182 **Viper (2 gauntlets), Clan Leader (épaules ou poignets), Stone Heart (cyber), Hive Wars, Lava Planet, Cracked Tusk et Nightstorm** sans les recopier. Le filtre de l'atelier affiche leurs fiches historiques et les 37 nouvelles études anatomiques en gardant les IDs source et le statut graphique de chaque pièce. Le registre courant compte **399 fiches / 34 slots / 61 URL**, dont **350 à illustrer**.
