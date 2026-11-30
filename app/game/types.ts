@@ -134,6 +134,14 @@ export type HunterBodyMorphId =
   | "young";
 
 /** V180: corpulence indépendante de la silhouette/référence canonique. */
+/** V181: references from official franchise media. A selected reference is not a validated sprite. */
+export type HunterOfficialSlotV181 =
+  | "biomask" | "masque-teinte" | "predlocks" | "dreads-teinte"
+  | "peau-motif" | "peau-teinte" | "armure-teinte" | "armure-piece"
+  | "visage" | "peinture" | "prosthetique" | "gauntlet"
+  | "plasmacaster" | "dos" | "trophee" | "arme";
+export type HunterOfficialSelectionsV181 = Partial<Record<HunterOfficialSlotV181, string>>;
+
 export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
 export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";
 export type HunterFaceMandiblesIdV180 = "natural" | "scarred" | "broken-tusk" | "asymmetric";
@@ -297,6 +305,8 @@ export interface HunterAppearance {
   dreadStyleId: DreadStyleId;
   dreadTintId: DreadTintId;
   armorStyleId: HunterArmorStyleId;
+  /** V181: franchise reference ids per slot, saved separately from real rendered parts. */
+  officialSelectionsV181?: HunterOfficialSelectionsV181;
   /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */
   bodyBuildIdV180?: HunterBodyBuildIdV180;
   dreadAdornmentIdV180?: HunterDreadAdornmentIdV180;
