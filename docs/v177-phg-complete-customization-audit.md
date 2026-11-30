@@ -4,7 +4,7 @@
 
 ## Périmètre réellement intégré dans ce lot
 
-- Registre `app/game/phgCustomizationReferencesV177.ts` : **32 références de corpulences et individus** (classes de base masculines et féminines, classes et DLC), chacune munie de son URL, de sa silhouette approchée et d'un état explicite `approximate-existing-body`.
+- Registre `app/game/phgCustomizationReferencesV177.ts` : **33 références de corpulences et individus** (classes de base masculines et féminines, classes et DLC), chacune munie de son URL, de sa silhouette approchée et d'un état explicite `approximate-existing-body`.
 - Menu **Corpulences PHG** ajouté au composant de forge `HunterPieceForgeV146` ; sélection en direct via `onPreview`, puis confirmation via le flux d'enregistrement existant.
 - Identifiant de référence persistant `phgBodyReferenceIdV177`, validé dans `save.ts` ; les sauvegardes anciennes restent valables ; les références inconnues ou incompatibles avec la morphologie courante sont ignorées.
 - Liste de **26 familles de personnalisation** : état actuel, manque exact, origine de la fonctionnalité (catégorie réellement visible dans PHG ou granularité supplémentaire inventée pour ce fan-game).
@@ -21,7 +21,7 @@ PHG distingue des **classes de jeu** Hunter, Scout, Berserker, plusieurs modèle
 
 | Couche | État contrôlé dans le dépôt | Écart / travail P0 |
 |---|---|---|
-| Morphologies | 6 bitmaps modulaires + registre 32 références V177 | Scouts adultes H/F, Berserker F, morphologies propres Bionic, Oni, Jotun, Amazon, Viking ; rigging et poses pour chaque |
+| Morphologies | 6 bitmaps modulaires + registre 32 références V177 | Scouts adultes H/F, Berserker F, morphologies propres Bionic, Oni, Jotun, Anubis, Amazon, Viking ; rigging et poses pour chaque |
 | Têtes | 2 têtes (`reference`, `legacy-clan`) et mode sans masque | Têtes PHG propres à chaque individu, mandibules, tusks, yeux, ossements, cornes, asymétries, cicatrices |
 | Peau | 8 fonds, 5 motifs génériques, nuanciers | Motifs officiels par classes et UV auteur ; patterns `Mottle/Dread`, `Waves (Gator)`, `Aurora`, `Terror`, `Slice`, `Virus` |
 | Predlocks | 8 silhouettes disponibles, teintes et ressorts 2D | Géométries PHG spécifiques, `Tank`, mèches par groupe, anneaux individuels et volume dorsal |
@@ -63,6 +63,8 @@ PHG distingue des **classes de jeu** Hunter, Scout, Berserker, plusieurs modèle
 - Patch 2.19 (teintes armure Requiem/Nova, huit teintes masques distinctes, Waves/Gator peau, six warpaints, trois formes de masque) : https://forum.predator.illfonic.com/t/patch-notes-2-19/20975
 - Patch 2.40 (Tank predlocks et biomask) : https://forum.predator.illfonic.com/t/patch-notes-2-40/28174
 - Patch 2.42 (Bionic / Bone) : https://forum.predator.illfonic.com/t/patch-notes-2-42/28894
+- DLC `Feral` : https://predator.illfonic.com/news/patch-notes-3-00/
+- DLC `Anubis` et arme `Eye of Ra` : https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078
 - DLC `Jotun` : https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412
 - DLC `Father` : https://forum.predator.illfonic.com/t/the-father-predator-joins-the-hunt/37649
 - Références locales précédentes : `docs/v113-customization-phg.md`, `docs/v129-phg-patch-cosmetics.md`, `docs/v141-phg-official-cosmetic-separation.md`, `app/game/data/phgOfficialCosmeticsV141.json`.
