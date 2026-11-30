@@ -17,18 +17,31 @@ La base du jeu n'a aujourd'hui que six silhouettes bitmap (`classic`, `elder`, `
 
 PHG distingue des **classes de jeu** Hunter, Scout, Berserker, plusieurs modèles masc./fém., puis des **classes de personnages DLC**. Il ne faut pas les enregistrer comme de nouvelles « races » biologiques. Les lignées et figures NECA (Spiked, Hornhead, Alpha, Feral, etc.) doivent garder une provenance distincte, et un skin/costume nommé ne doit pas être présumé espèce.
 
+## V178 — Deuxième passe de personnalisation (30 novembre 2026)
+
+**Implémenté sur la même branche PR #232**, au-dessus du registre V177 :
+
+1. **Sélecteur de morphologie réellement dessinée** : nouveau module `app/game/hunterAppearanceControlsV178.ts`, six corps V3 identifiés, deux variantes de têtes V62/V63, choix persistants dans la même apparence que la campagne. Changer la morphologie manuellement révoque l'identifiant de référence PHG, pour éviter d'afficher « Scout PHG » sur un corps librement modifié.
+2. **Onglet « Corps et tête » de la forge** : corps / tête / biomask ou visage découvert / peau / dreadlocks / couleur des dreads / famille et teinte d'armure. Un changement de famille efface les anciennes surcharges de plastron et d'épaule pour que le nouveau style soit visible ; l'onglet « Pièces » permet ensuite de réaffecter ces deux silhouettes individuellement. Les pigmentations passent par `applyHunterLookChoice` pour nettoyer les anciennes surcharges chromatiques de même canal, pas effacer les autres pièces.
+3. **Choix du gauntlet** : un lien ouvre l'armurerie et son système de déblocage V134 réellement propriétaire des études de chasse. Les couleurs boîtier, couvercle, rivets et lumière restent indépendantes dans l'éditeur par pièce. Il n'existe pas de déblocage automatique depuis la forge ; une tenue non enregistrée empêche la navigation.
+4. **Inspection du chasseur** : sélection **profil droit / profil gauche** dans les contrôles déjà existants, même jeu de propriétés rigged, en plus du retrait du biomask, de l'ouverture du gauntlet, de l'extension des wristblades et de la visée. La forge considère désormais le **masque sélectionné mais non encore sauvegardé** lors de l'aperçu. **Il ne s'agit PAS d'une vue dorsale ;** cette dernière attend toujours des sprites de dos, les plaques de backpack, les câbles et le pivot du plasmacaster.
+5. **Couleurs indépendantes des jambières proches/opposées** : nouvelle entrée `shin-far` du registre V146, supportée dans **HunterRigPreview, HomeworldModularHunter et HuntCanvas**. La jambe éloignée conserve automatiquement les anciennes couleurs `shin` tant qu'aucune couleur locale `shin-far` n'a été créée. On ne fabrique pas de géométrie ou de modèle PHG spécifique à partir de ce réglage.
+6. **Tests** : `tests/hunter-anatomy-cosmetics-v178.test.mjs`, ajustement du contrat de teinture côté éloigné dans `tests/homeworld-hunter-armor-v114.test.mjs`. Régression du reste du jeu et rendu visuel en navigateur encore à vérifier.
+
+**Restent non réalisés :** 32+/33 silhouettes PHG propres hors six corps communs, tête de chaque DLC, vraie vue de dos et masquage des accessoires dorsaux, épaulette indépendante gauche/droite, géométries individuelles pour les deux jambières, styles de wristblades, medicomp détaillé, échantillons de peaux/textures PHG certifiés et variantes NECA spécifiques. Ne pas annoncer « fidelity 1:1 » sans planches source, sprites isolés, animation et revue artistique.
+
 ## Éléments à produire en fidélité 1:1
 
 | Couche | État contrôlé dans le dépôt | Écart / travail P0 |
 |---|---|---|
 | Morphologies | 6 bitmaps modulaires + registre 32 références V177 | Scouts adultes H/F, Berserker F, morphologies propres Bionic, Oni, Jotun, Anubis, Amazon, Viking ; rigging et poses pour chaque |
 | Têtes | 2 têtes (`reference`, `legacy-clan`) et mode sans masque | Têtes PHG propres à chaque individu, mandibules, tusks, yeux, ossements, cornes, asymétries, cicatrices |
-| Peau | 8 fonds, 5 motifs génériques, nuanciers | Motifs officiels par classes et UV auteur ; patterns `Mottle/Dread`, `Waves (Gator)`, `Aurora`, `Terror`, `Slice`, `Virus` |
+| Peau | 8 fonds, 5 motifs génériques, nuanciers ; choix directement disponible dans V178 | Motifs officiels par classes et UV auteur ; patterns `Mottle/Dread`, `Waves (Gator)`, `Aurora`, `Terror`, `Slice`, `Virus` |
 | Predlocks | 8 silhouettes disponibles, teintes et ressorts 2D | Géométries PHG spécifiques, `Tank`, mèches par groupe, anneaux individuels et volume dorsal |
 | Biomask | Bibliothèque V62/V133, teintes et retrait | Formes `Mr. Black`, `City Hunter Rebreather`, `Saber`, `Tank`, `Bone` ; variantes PHG attestées ; warpaints/scars adaptées à chaque masque |
 | Plastron / armure | 4 plastrons, 4 épaulettes, couleur par pièce V146 | Sélection par côté gauche/droite ; cuir, sangles, fixations, badges, gravures et variantes propres aux DLC |
 | Tabards/pagnes/capes | Couleurs de ceinture/pagne, catégorie cape | Sprites de tissus avant/arrière, pendants flottants, tissus cérémoniels, animations, collisions et profondeur |
-| Cuissards/genouillères/jambières | Couleur par catégorie, pièces fixes | Modèles anatomiques non uniformes, gauche/droite, boots, plaques souples/rigides, raccords de rig |
+| Cuissards/genouillères/jambières | Couleur par catégorie ; V178 sépare la teinte proche/opposée mais pas encore la géométrie | Modèles anatomiques non uniformes, gauche/droite, boots, plaques souples/rigides, raccords de rig |
 | Gauntlet | Registre V132, affichages, blockouts V139 | Géométries par référence, capot/boîtier/câble, intérieur, ouverture/fermeture, écran/symboles séparés |
 | Wristblades | Arme et lame sur l'autre bras | Différentes longueurs/formes/nombres, gaine détachée, interpolation d'extension/rétraction, collisions de combat correspondantes |
 | Medicomp | Fonction médicale du jeu, sans modèle cosmétique complet | Carcasse/boîte médicale, seringue, consommables, pose et interaction avec le vrai système de soin |
