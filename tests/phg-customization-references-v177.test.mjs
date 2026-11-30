@@ -15,7 +15,8 @@ const supportedMorphs = new Set(["classic", "elder", "super", "feral", "huntress
 const base = normalizeHunterAppearanceV146({});
 
 test("PHG body references are unique, source-linked and explicit approximations", () => {
-  assert.ok(PHG_BODY_REFERENCES_V177.length >= 30);
+  assert.ok(PHG_BODY_REFERENCES_V177.length >= 33);
+  assert.equal(phgBodyReferenceV177("anubis")?.sourceUrl, "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078");
   assert.equal(new Set(PHG_BODY_REFERENCES_V177.map(item => item.id)).size, PHG_BODY_REFERENCES_V177.length);
   for (const ref of PHG_BODY_REFERENCES_V177) {
     assert.ok(ref.sourceUrl.startsWith("https://"), ref.id);
@@ -77,6 +78,7 @@ test("PHG source names are category-scoped: mask tint, armor tint, skin and pred
   assert.ok(PHG_NAMED_REFERENCES_V177.some(item=>item.label==="Mottle/Dread" && item.category==="skin-pattern"));
   assert.ok(PHG_NAMED_REFERENCES_V177.some(item=>item.label==="Tank" && item.category==="predlocks"));
   assert.ok(PHG_NAMED_REFERENCES_V177.some(item=>item.label==="Tank" && item.category==="mask-shape"));
+  assert.ok(PHG_NAMED_REFERENCES_V177.some(item=>item.label==="Eye of Ra (Anubis)" && item.category==="weapon"));
   assert.ok(PHG_NAMED_REFERENCES_V177.every(item=>item.runtime==="reference-only"));
 });
 
