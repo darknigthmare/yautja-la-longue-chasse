@@ -119,3 +119,8 @@ Ce repère est **un document d'implantation technique**, pas une géométrie arr
 3. Chaque sprite : PNG transparent pleine silhouette ou pièce séparée, pivot de rig, images du bon média, masque alpha, occlusion, mouvement et rang de profondeur, puis test en combat/forge.
 4. Aucune de ces 67 nouvelles fiches n'est « art-reviewed », « intégré en gameplay » ou « copie 1:1 » sans vérification humaine. Les assets de référence publicitaires ne sont **pas** injectés comme sprites officiels du jeu.
 5. Valider les tests React/TypeScript et la CI V181/V182 après les corrections de lint ; un test de sauvegarde réussi ne vaut pas validation artistique.
+
+
+## V183 — continuité de la recherche
+
+Pour prolonger l'inventaire V182, voir la [bible V183](customisation-yautja-v183-official-assemblies.md) et son [delta de 48 pièces supplémentaires](customisation-yautja-v183-new-variants.csv). Le catalogue cumulé compte désormais **350 variantes**, dont **301 à illustrer**, avec **14 assemblages de références** sélectionnables atomiquement. La production artistique V180 et les nouvelles scènes de dos restent des tâches séparées non déclarées terminées.
