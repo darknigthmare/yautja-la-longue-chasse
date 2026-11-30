@@ -272,3 +272,8 @@ Pour chaque asset : (1) au moins une référence claire avec nom d'œuvre et cap
 5. Faire les passes de gameplay/sauvegarde/rendu et valider la compatibilité des anciennes tenues et du système d'armes.
 
 **Niveau de livraison de cette PR :** architecture de choix, première interface et vue technique ; **pas** livraison des assets arrière 1:1 ni des nouvelles animations.
+
+
+## V181 — sources officielles et variante de chaque partie
+
+Suite à l'extension de la personnalisation, [la bible V181](customisation-yautja-v181-references.md) et son [registre CSV de 222 fiches](customisation-yautja-v181-source-inventory.csv) consolident les variantes de films, jeux PHG/AVP et figurines NECA par pièce du chasseur. **21 modules** réemploient des fichiers déjà présents, **8 matières de biomask V131/V132** réutilisent des études déjà installées avec restriction Alpha/Samurai, **13 teintes** utilisent une approximation de palette, et **180 formes** sont conservées en référence seule dans l'atelier. Le backlog d'art V180 et le registre V181 se recouvrent ; **ne pas additionner leurs compteurs comme des sprites uniques terminés**.
