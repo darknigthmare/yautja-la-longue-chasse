@@ -48,6 +48,7 @@ import {
 } from "./hunterVisuals";
 import { hunterBodyPartColorV62, hunterBodyPartClipCssV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
+import { hunterBuildPreviewAxesV186, HUNTER_BUILD_PREVIEW_FIDELITY_V186 } from "./hunterRigBodyBuildV186";
 import {
   HUNTER_RIG_CANVAS,
   multiplyAffine,
@@ -85,6 +86,8 @@ export interface HunterRigPreviewProps {
   recoil?: number;
   debugBones?: boolean;
   heavyWearV146?: CustomizationV146["heavyWear"];
+  /** Opt-in preview only: resizes current cutouts; NEVER changes game collision, bones or 1:1 art. */
+  previewBodyBuildV186?: boolean;
 }
 
 const ARMOR_LABEL: Record<ArmorId, string> = {
@@ -349,6 +352,7 @@ export function HunterRigPreview({
   recoil = 0,
   debugBones = false,
   heavyWearV146,
+  previewBodyBuildV186 = false,
 }: HunterRigPreviewProps) {
   // V148: equipment without a V113 channel can still use piece colours.
   const registeredLayer = (
@@ -396,6 +400,7 @@ export function HunterRigPreview({
   const boneMatrix = (boneId: HunterRigBoneId) =>
     relativeBoneMatrix(frame, BIND_FRAME, boneId);
 
+  const previewBodyBuildAxesV186 = hunterBuildPreviewAxesV186(appearance, previewBodyBuildV186);
   const showsCaster = weaponIds.includes("plasma-caster");
   const showsWristblades = weaponIds.includes("wristblades");
   const showsTrophy =
@@ -554,6 +559,8 @@ export function HunterRigPreview({
       data-rig-version="3"
       data-preset={appearance.presetId}
       data-body-morph={appearance.bodyMorphId}
+      data-body-build-v186={appearance.bodyBuildIdV180 ?? "balanced"}
+      data-body-build-preview={previewBodyBuildAxesV186 ? HUNTER_BUILD_PREVIEW_FIDELITY_V186 : "off"}
       data-head-style={appearance.headStyleId ?? "reference"}
       data-armor={armorId}
       data-armor-style={appearance.armorStyleId}
@@ -569,6 +576,10 @@ export function HunterRigPreview({
         ...rootBaseStyle,
         width: size,
         ...style,
+        ...(previewBodyBuildAxesV186 ? {
+          transform: `scale(${previewBodyBuildAxesV186.x}, ${previewBodyBuildAxesV186.y})`,
+          transformOrigin: "50% 95%",
+        } : {}),
       }}
     >
       <style>
