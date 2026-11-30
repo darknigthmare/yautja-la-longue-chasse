@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, stat } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const dir = join(root,"art-source/phg-v181/archive");
+const file = "YAUTJA_PHG_V181_DRAFT.zip";
+const expectedHash="4381a0fc38c834ebed89bea65c8270b2e29218846869f635ca445b08135a16f4";
+
+test("V181 all five binary archive portions are complete",async()=>{
+ let total=0;
+ for(let p=1;p<=5;p++){
+  const length=(await stat(join(dir,file+".part"+String(p).padStart(2,"0")))).size;
+  assert.equal(length,p===5?397575:589824);
+  total+=length;
+ }
+ assert.equal(total,2756871);
+});
+test("V181 rebuild input bytes pass SHA-256 without writing runtime files",()=>{
+ const r=spawnSync(process.execPath,["scripts/restore-phg-v181-candidates.mjs","--check"],{cwd:root,encoding:"utf8",timeout:60000});
+ assert.equal(r.status,0,r.stderr||r.stdout);
+ assert.match(r.stdout,new RegExp(expectedHash));
+ assert.match(r.stdout,/2756871 bytes/);
+});
+test("V181 documentation preserves draft status, scope and official provenance",async()=>{
+ const readme=await readFile(join(root,"docs/customization/phg-v181/README.md"),"utf8");
+ assert.match(readme,/15 PNG RGBA/);
+ assert.match(readme,/1024×1536/);
+ assert.match(readme,/not.*certifi|non.*certifi/i);
+ assert.match(readme,/prothèse/);
+ assert.match(readme,/bras gauche/);
+ const restore=await readFile(join(root,"scripts/restore-phg-v181-candidates.mjs"),"utf8");
+ assert.doesNotMatch(restore,/public\/game\/sprites/);
+ assert.match(restore,/work-local\/phg-v181/);
+});
