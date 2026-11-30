@@ -2711,7 +2711,13 @@ export function applyHunterOfficialVariantV181(
   const refs = { ...(appearance.officialSelectionsV181 ?? {}), [variant.slot]: variant.id };
   const next: HunterAppearance = { ...appearance, presetId: "custom", officialSelectionsV181: refs };
   if (variant.native) {
-    if (variant.native.field === "biomaskId") next.biomaskId = variant.native.value as HunterAppearance["biomaskId"];
+    if (variant.native.field === "biomaskId") {
+      next.biomaskId = variant.native.value as HunterAppearance["biomaskId"];
+      const chromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
+      // Preserve Alpha/Samurai class provenance *before* switching the preset to custom.
+      chromatics.maskOriginId = maskOriginForCustomizationV135(appearance);
+      next.chromaticsV113 = chromatics;
+    }
     if (variant.native.field === "dreadStyleId") next.dreadStyleId = variant.native.value as HunterAppearance["dreadStyleId"];
     if (variant.native.field === "armorStyleId") next.armorStyleId = variant.native.value as HunterAppearance["armorStyleId"];
     if (variant.native.field === "trophyAdornmentId") next.trophyAdornmentId = variant.native.value as HunterAppearance["trophyAdornmentId"];
