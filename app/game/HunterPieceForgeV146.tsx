@@ -39,7 +39,7 @@ import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppeara
 import { MASK_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS } from "./hunterLookOptions";
 import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
 import { HUNTER_BODY_OPTIONS_V178, HUNTER_HEAD_OPTIONS_V178, selectHunterBodyV178, selectHunterHeadV178 } from "./hunterAppearanceControlsV178";
-import { PHG_BODY_REFERENCES_V177, PHG_COSMETIC_GAPS_V177, applyPhgBodyReferenceV177, phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
+import { PHG_BODY_REFERENCES_V177, PHG_COSMETIC_GAPS_V177, PHG_NAMED_REFERENCES_V177, applyPhgBodyReferenceV177, phgBodyReferenceV177, type PhgNamedCosmeticV177 } from "./phgCustomizationReferencesV177";
 import styles from "./HunterPieceForgeV146.module.css";
 
 type Tab = "anatomy" | "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
@@ -48,6 +48,11 @@ const TABS: readonly [Tab, string][] = [
   ["outfits", "Tenues"], ["clan", "Couleurs du clan"], ["forge", "Réparations"],
 ];
 const MODE_LABELS: Record<CustomizationModeV146, string> = { campaign: "Campagne", multiplayer: "Multijoueur", pit: "Pit" };
+const PHG_REFERENCE_CATEGORIES: readonly [PhgNamedCosmeticV177["category"], string][] = [
+  ["mask-shape","Formes de biomasks"],["mask-tint","Teintes de masques"],
+  ["armor-tint","Teintes d'armures"],["skin-pattern","Motifs de peau"],
+  ["predlocks","Predlocks"],["warpaint","Peintures de guerre"],["weapon","Armes"],
+];
 const ZONES: readonly PieceZoneV146[] = ["primary", "secondary", "accent"];
 const ZONE_LABELS: Record<PieceZoneV146, string> = { primary: "Principale", secondary: "Secondaire", accent: "Accent" };
 const PATTERN_LABELS: Record<SkinPatternIdV146, string> = {
@@ -83,6 +88,7 @@ export default function HunterPieceForgeV146({
   const [pieceId, setPieceId] = useState<HunterPieceIdV146>("chest");
   const [message, setMessage] = useState("");
   const [outfitName, setOutfitName] = useState("");
+  const [phgRefFilter, setPhgRefFilter] = useState<"all" | PhgNamedCosmeticV177["category"]>("all");
   const [shareInput, setShareInput] = useState("");
   const customization: CustomizationV146 = save.customizationV146 ?? emptyCustomizationV146();
   const [repairMaterial, setRepairMaterial] = useState("");
@@ -433,6 +439,24 @@ export default function HunterPieceForgeV146({
             {" · "}{item.missing}
             {" ("}{item.origin === "project-expansion" ? "extension du jeu" : "catégorie PHG"}{")"}
           </li>)}
+        </ul>
+      </fieldset>
+      <fieldset className={styles.group} data-phg-named-references-v178>
+        <legend>Pièces officielles PHG à documenter</legend>
+        <p className={styles.note}>Ces noms sont attestés dans les patches ou fiches PHG. Leurs nouveaux sprites et matériaux ne sont pas intégrés 1:1. « Nova » sur une armure est différent de « Nova » sur un masque ; « Mottle/Dread » est un motif de peau.</p>
+        <label className={styles.zone}><span>Type de pièce</span>
+          <select data-phg-reference-filter value={phgRefFilter}
+            onChange={event => setPhgRefFilter(event.target.value as "all" | PhgNamedCosmeticV177["category"])}>
+            <option value="all">Toutes les catégories</option>
+            {PHG_REFERENCE_CATEGORIES.map(([id,label]) => <option key={id} value={id}>{label}</option>)}
+          </select>
+        </label>
+        <ul data-phg-reference-list>
+          {PHG_NAMED_REFERENCES_V177.filter(item => phgRefFilter === "all" || item.category === phgRefFilter)
+            .map(item => <li key={item.id}>
+              <strong>{item.label}</strong> — {PHG_REFERENCE_CATEGORIES.find(([id]) => id === item.category)?.[1] ?? item.category}
+              {" · étude à produire · "}<a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Source PHG</a>
+            </li>)}
         </ul>
       </fieldset>
     </div>}
