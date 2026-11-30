@@ -97,3 +97,18 @@
   font-size: .92rem;
   line-height: 1.55;
 }
+
+.morphInfo {
+  margin-block: .7rem;
+  padding: .65rem;
+  border: 1px solid rgb(174 215 196 / .35);
+  border-radius: .4rem;
+  background: rgb(12 34 33 / .63);
+}
+.morphInfo details { margin-block: .5rem; font-size: .82rem; }
+.morphInfo summary { cursor: pointer; color: #d3eed7; }
+.morphInfo ul { padding-inline-start: 1rem; margin-block: .45rem; }
+.morphInfo li { margin-block: .25rem; overflow-wrap: anywhere; }
+.morphInfo a { color: #adf1c5; text-decoration: underline; text-underline-offset: 2px; }
+.morphInfo button { margin-block-start: .55rem; }
+.morphInfo :is(summary, a, button):focus-visible { outline: 2px solid #a0ffcb; outline-offset: 3px; }
