@@ -442,6 +442,18 @@ export default function HunterPieceForgeV146({
         <p className={styles.note}><a href="https://drive.google.com/file/d/1Qn3ylzDkb6pf5liW_vFZay5AYwDjMgSN/view?usp=drivesdk"
           target="_blank" rel="noopener noreferrer">Consulter les 15 PNG du lot V181</a> — haute définition et études détachées, réservées à la production artistique.</p>
       </fieldset>
+      <fieldset className={styles.group} data-phg-v182-shock-gauntlet-candidate>
+        <legend>Jotun — Shock Gauntlet V182 (concept non validé)</legend>
+        <p className={styles.note}>Le dessin individuel est une proposition artistique produite pour cette bible, et non une capture extraite de Hunting Grounds. La coque, les manivelles et le cône émetteur devront être reconstruits en pièces animables après comparaison aux vues officielles. Aucun changement d'arme ou de gameplay n'est appliqué ici.</p>
+        <figure className={styles.draftFigure}>
+          <img src="/game/assets/v182/draft/jotun-shock-gauntlet-3q.png"
+            width={384} height={256} loading="lazy"
+            alt="Étude Jotun Shock Gauntlet en trois quarts ; carcasse avec deux leviers et émetteur rouge, non certifiée 1:1" />
+          <figcaption>V182 · étude d'arme seule · non équipable · non certifiée PHG 1:1</figcaption>
+        </figure>
+        <p className={styles.note}><a href="https://drive.google.com/file/d/1TERQNhhIvuJfabIj5ug3CJvf9fDxA67U/view?usp=drivesdk"
+          target="_blank" rel="noopener noreferrer">Voir les 10 PNG V182 sur Drive</a> — une illustration source, des découpes de travail et des masques d'émission, pas dix armes finies.</p>
+      </fieldset>
       <fieldset className={styles.group}>
         <legend>Couverture des autres personnalisations</legend>
         <p className={styles.note}>Les couleurs et certaines pièces fonctionnent déjà dans l'onglet Pièces. Les variantes listées ci-dessous restent des travaux graphiques ou des systèmes à créer. « Extension du jeu » désigne une séparation plus fine que les menus PHG officiels.</p>
