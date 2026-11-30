@@ -1,0 +1,36 @@
+name: V181 PHG Berserker draft archive integrity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'art-source/phg-v181/archive/**'
+      - 'docs/customization/phg-v181/**'
+      - 'scripts/restore-phg-v181-candidates.mjs'
+      - 'tests/phg-v181-archive.test.mjs'
+      - '.github/workflows/phg-v181-archive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-v181:
+    name: Verify five archive parts, SHA256 and no runtime activation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /art-source/phg-v181/archive/
+            /docs/customization/phg-v181/README.md
+            /scripts/restore-phg-v181-candidates.mjs
+            /tests/phg-v181-archive.test.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check exact V181 archive bytes and SHA-256
+        run: node scripts/restore-phg-v181-candidates.mjs --check
+      - name: Check candidate-asset documentation and isolation
+        run: node --test tests/phg-v181-archive.test.mjs
