@@ -79,6 +79,8 @@ test("PHG source names are category-scoped: mask tint, armor tint, skin and pred
   assert.ok(PHG_NAMED_REFERENCES_V177.some(item=>item.label==="Tank" && item.category==="predlocks"));
   assert.ok(PHG_NAMED_REFERENCES_V177.some(item=>item.label==="Tank" && item.category==="mask-shape"));
   assert.ok(PHG_NAMED_REFERENCES_V177.some(item=>item.label==="Eye of Ra (Anubis)" && item.category==="weapon"));
+  assert.ok(PHG_NAMED_REFERENCES_V177.some(item=>item.label==="Drone (Witch)" && item.category==="gear"));
+  assert.ok(PHG_NAMED_REFERENCES_V177.some(item=>item.label==="Dual Swords" && item.category==="weapon"));
   assert.ok(PHG_NAMED_REFERENCES_V177.every(item=>item.runtime==="reference-only"));
 });
 
