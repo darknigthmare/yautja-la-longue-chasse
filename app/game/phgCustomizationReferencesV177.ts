@@ -12,6 +12,7 @@ const S = {
   base: "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
   official: "https://predator.illfonic.com/",
   feral: "https://predator.illfonic.com/news/patch-notes-3-00/",
+  feralSpear: "https://forum.predator.illfonic.com/t/patch-notes-3-0-2-hotfix/34115",
   anubis: "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
   hunting3: "https://forum.predator.illfonic.com/t/hunting-party-dlc-pack-3/29879",
   dlc: "https://predator.illfonic.com/",
@@ -152,7 +153,7 @@ export const PHG_COSMETIC_GAPS_V177: readonly PhgCosmeticGapV177[] = Object.free
 export type PhgNamedCosmeticV177 = {
   readonly id: string;
   readonly label: string;
-  readonly category: "mask-shape"|"mask-tint"|"armor-tint"|"skin-pattern"|"predlocks"|"warpaint"|"weapon";
+  readonly category: "mask-shape"|"mask-tint"|"armor-tint"|"skin-pattern"|"predlocks"|"warpaint"|"weapon"|"gear";
   readonly sourceUrl: string;
   readonly runtime: "reference-only";
 };
@@ -174,5 +175,8 @@ export const PHG_NAMED_REFERENCES_V177: readonly PhgNamedCosmeticV177[] = Object
   ...["Waves","Sun","Erode","Cortex","Retch","Attend"].map(label=>({id:"warpaint-"+label.toLowerCase(),label,category:"warpaint" as const,sourceUrl:S.patch219,runtime:"reference-only" as const})),
   {id:"weapon-shock-gauntlet",label:"Shock Gauntlet",category:"weapon",sourceUrl:S.jotun,runtime:"reference-only"},
   {id:"weapon-eye-of-ra",label:"Eye of Ra (Anubis)",category:"weapon",sourceUrl:S.anubis,runtime:"reference-only"},
+  {id:"weapon-dual-swords",label:"Dual Swords",category:"weapon",sourceUrl:S.witch,runtime:"reference-only"},
+  {id:"weapon-feral-spear",label:"Feral Spear",category:"weapon",sourceUrl:S.feralSpear,runtime:"reference-only"},
+  {id:"gear-witch-drone",label:"Drone (Witch)",category:"gear",sourceUrl:S.witch,runtime:"reference-only"},
   {id:"weapon-yautja-sword",label:"Yautja Sword",category:"weapon",sourceUrl:S.father,runtime:"reference-only"},
 ]);
