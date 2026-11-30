@@ -11,7 +11,7 @@ import type { HunterAppearance, HunterBodyMorphId } from "./types";
 const S = {
   base: "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
   official: "https://predator.illfonic.com/",
-  feral: "https://predator.illfonic.com/news/patch-notes-3-00/",
+  feral: "https://forum.predator.illfonic.com/t/patch-notes-3-0-0/33939",
   feralSpear: "https://forum.predator.illfonic.com/t/patch-notes-3-0-2-hotfix/34115",
   anubis: "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
   hunting3: "https://forum.predator.illfonic.com/t/hunting-party-dlc-pack-3/29879",
@@ -50,7 +50,7 @@ const body = (
 });
 
 /**
- * Six base body/class combinations + DLC visual references through 2026-04-28.
+ * Six base body/class combinations + 28 other visual references, through 2026-04-28.
  * Male/female here is the game's base model choice, not a lock on customization.
  * Body art for the PHG classes below has NOT been imported or verified 1:1.
  */
