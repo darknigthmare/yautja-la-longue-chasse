@@ -6,7 +6,7 @@ import { build } from "esbuild";
 const root = new URL("../",import.meta.url).pathname;
 const entry = [
   'export * from "./app/game/hunterOfficialAssembliesV183.ts";',
-  'export { officialVariantByIdV181 } from "./app/game/hunterOfficialVariantsV181.ts";',
+  'export { officialVariantByIdV181, HUNTER_OFFICIAL_VARIANTS_V181 } from "./app/game/hunterOfficialVariantsV181.ts";',
   'export { defaultSave, normalizeHunterAppearanceV146 } from "./app/game/save.ts";',
 ].join("\n");
 const {outputFiles} = await build({
@@ -86,4 +86,20 @@ test("V183 archive and atomic save callback are wired to the customizer without 
   assert.match(client,/<HunterOfficialAssemblyPickerV183/);
   assert.match(client,/applyHunterOfficialAssemblyV183\(current.appearance, assemblyId\)/);
   assert.match(client,/commitCustomizationV146\(current =>/);
+});
+
+test("V183 complete source inventory has one CSV line for each of the 350 registry IDs",()=>{
+  const src=readFileSync(root+"docs/customisation-yautja-v181-source-inventory.csv","utf8");
+  const lines=src.trimEnd().split(/\r?\n/);
+  assert.equal(lines.length,351,"header + 350 saved source IDs");
+  assert.match(lines[0],/"continuity_v183"/);
+  const ids=lines.slice(1).map(line => {
+    const match=/^"([^"]+)"/.exec(line);
+    assert(match,"expected first quoted ID column");
+    return match[1];
+  });
+  assert.deepEqual(ids.slice().sort(),api.HUNTER_OFFICIAL_VARIANTS_V181.map(i=>i.id).sort());
+  assert.equal(new Set(api.HUNTER_OFFICIAL_VARIANTS_V181.map(x=>x.sourceUrl)).size,51);
+  assert.equal(api.HUNTER_OFFICIAL_VARIANTS_V181.filter(x=>x.integration==="reference-a-illustrer").length,301);
+  assert.equal(api.HUNTER_OFFICIAL_VARIANTS_V181.filter(x=>x.continuityV183==="crossover").length,7);
 });
