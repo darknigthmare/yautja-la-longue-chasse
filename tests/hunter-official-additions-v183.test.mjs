@@ -99,9 +99,10 @@ test("V183 archive exposes source continuity and lot filters; rear view remains 
   const ui=read("app/game/HunterOfficialVariantArchiveV181.tsx");
   const rear=read("app/game/HunterRearInspectionV180.tsx");
   assert.match(ui,/Nouveautés V183 \(48\)/);
-  assert.match(ui,/continuityV183/);
+  assert.match(ui,/hunterOfficialContinuityV184/);
   assert.match(ui,/Scènes supprimées/);
   assert.match(ui,/Crossovers/);
-  assert.match(ui,/!item\.id\.startsWith\("v183-"\)/);
+  assert.match(ui,/v183-/);
+  assert.match(ui,/v185-/);
   assert.match(rear,/Schéma d&apos;implantation, pas un sprite de dos 1:1/);
 });
