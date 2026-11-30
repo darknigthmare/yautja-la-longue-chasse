@@ -5,6 +5,7 @@
  *
  * node scripts/build-phg-sprite-prompt-pack-v179.mjs --check
  * node scripts/build-phg-sprite-prompt-pack-v179.mjs --write
+ * node scripts/build-phg-sprite-prompt-pack-v179.mjs --id phg-body-scout-f
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -84,12 +85,37 @@ function renderDocument(kind, manifest) {
   return heading.join("\n").replace(/\n{4,}/g,"\n\n\n");
 }
 
+function renderJsonl(manifest) {
+  return manifest.records.map(r=>JSON.stringify({
+    id:r.id,name:r.name,priority:r.priority,kind:r.kind,subjectId:r.subjectId,sourceUrl:r.sourceUrl,
+    requiredViews:r.views,requiredLayers:r.layers,prompt:r.prompt,
+    outputTemplate:`art-source/phg-v179/${r.kind}/${r.subjectId}/{view}/{pose}/{part}-{frame}.png`,
+    screenshotEvidence:"required",status:"draft",visualCertification1to1:false
+  })).join("\\n")+"\\n";
+}
+
 async function main() {
   const mode = process.argv.includes("--write") ? "write" : "check";
   const manifest = JSON.parse(await readFile(manifestPath,"utf8"));
   if (manifest.schemaVersion !== 1 || manifest.edition !== "V179" || !Array.isArray(manifest.records)) throw new Error("Unexpected manifest schema");
+  const idIndex = process.argv.indexOf("--id");
+  if(idIndex!==-1){
+    const id = process.argv[idIndex+1];
+    const item = manifest.records.find(x=>x.id===id);
+    if(!item) throw new Error("Unknown prompt id: "+id);
+    process.stdout.write(item.prompt+"\\n");
+    return;
+  }
+  if(process.argv.includes("--list")){
+    for(const item of manifest.records) process.stdout.write(item.id+" | "+item.priority+" | "+item.name+"\\n");
+    return;
+  }
   const unique = new Set(manifest.records.map(x=>x.id));
   if (unique.size!==manifest.records.length || manifest.counts.total!==manifest.records.length) throw new Error("Bad/duplicated prompt IDs");
+  const queuePath=join(docsRoot,"PHG_SPRITE_PROMPTS_V179.jsonl");
+  const queue=renderJsonl(manifest);
+  if(mode==="write") await writeFile(queuePath,queue,"utf8");
+  else if((await readFile(queuePath,"utf8"))!==queue)throw new Error("JSONL output is out of sync");
   for(const [kind,file] of Object.entries(filenameByKind)) {
     const count=manifest.records.filter(x=>x.kind===kind).length;
     if(count!==manifest.counts[kind])throw new Error(kind+" count mismatch");
