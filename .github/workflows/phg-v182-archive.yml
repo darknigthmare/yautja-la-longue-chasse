@@ -1,0 +1,42 @@
+name: V182 PHG Jotun Shock Gauntlet draft integrity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'art-source/phg-v182/archive/**'
+      - 'public/game/assets/v182/draft/**'
+      - 'app/game/HunterPieceForgeV146.tsx'
+      - 'docs/customization/phg-v182/**'
+      - 'scripts/restore-phg-v182-candidates.mjs'
+      - 'tests/phg-v182-archive.test.mjs'
+      - '.github/workflows/phg-v182-archive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-v182:
+    name: Verify six ZIP chunks, ten alpha PNGs and draft-only UI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /art-source/phg-v182/archive/
+            /public/game/assets/v182/draft/
+            /app/game/HunterPieceForgeV146.tsx
+            /docs/customization/phg-v182/
+            /scripts/restore-phg-v182-candidates.mjs
+            /tests/phg-v182-archive.test.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Pillow for PNG alpha validation
+        run: python3 -m pip install --disable-pip-version-check Pillow
+      - name: Verify reconstructed original draft ZIP
+        run: node scripts/restore-phg-v182-candidates.mjs --check
+      - name: Verify exact draft contents and non-activation in runtime
+        run: node --test tests/phg-v182-archive.test.mjs
