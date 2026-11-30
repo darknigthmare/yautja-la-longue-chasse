@@ -12,6 +12,8 @@ Cette passe complète le [pack V180 de 40 PNG](../phg-v180/README.md) et la [bib
 | Aperçu du même personnage | 1 | Même source, échelle ramenée à 256×384 pour examen du cadrage ; **n'ajoute aucune nouvelle pose** |
 | Études d'équipement détachées | 13 | 3 gauntlets, 2 medicomps, 2 vues de wristblades, 1 tabard, 2 jambières, 1 harnais dorsal et 2 fragments du plasmacaster/backpack ; tailles réduites, découpées d'une planche générée |
 
+**Aperçu dans la forge :** le PNG transparent 256 × 384 est aussi archivé à `public/game/assets/v181/draft/berserker-f-3q-unmasked.png` pour être consultable dans l'onglet « Corpulences PHG ». Ce fichier n'est **pas** utilisé comme corps animé ou comme élément équipable. La présence d'une image statique dans `public/game/assets` n'accorde ni validation artistique ni compatibilité gameplay.
+
 **Pas de fidélité 1:1 certifiée.** La figure en pied ressemble à une interprétation de Berserker féminin, mais PHG n'est pas validé image par image. Les petits équipements sont des concepts partiels pouvant comporter résidus de fond, artefacts de segmentation ou des différences de matière. Ils sont rangés en `studies/`, pas en sprites animés du personnage. Les éléments `sprites/` ne contiennent qu'un original composite et sa réduction.
 
 ## Réception, archivage et contrôle
