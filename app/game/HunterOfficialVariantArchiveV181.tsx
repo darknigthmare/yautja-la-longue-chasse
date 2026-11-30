@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
-import { hunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
+import { hunterMorphologyProfileV185, hunterPartMatchesMorphologyV185 } from "./hunterMorphologyProfilesV185";
 import {
   HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_VARIANTS_V181, officialMaterialAvailableV181,
   hunterOfficialContinuityV184, type HunterOfficialContinuityV184,
@@ -115,7 +115,7 @@ export default function HunterOfficialVariantArchiveV181({
   const selectedProfileV185 = hunterMorphologyProfileV185(appearance.morphologyProfileIdV185);
   const availableProfilePartsV185 = selectedProfileV185
     ? HUNTER_OFFICIAL_VARIANTS_V181.filter(item =>
-      item.morphologyRefV185 === selectedProfileV185.id).length
+      hunterPartMatchesMorphologyV185(item, selectedProfileV185.id)).length
     : 0;
   const [limit, setLimit] = useState(18);
 
@@ -134,7 +134,7 @@ export default function HunterOfficialVariantArchiveV181({
           lot === "v182" ? item.id.startsWith("v182-") :
           !/^(v182-|v183-|v184-|v185-)/.test(item.id))) &&
       (continuity === "all" || hunterOfficialContinuityV184(item) === continuity) &&
-      (!onlyMorphologyV185 || (selectedProfileV185 && item.morphologyRefV185 === selectedProfileV185.id)) &&
+      (!onlyMorphologyV185 || (selectedProfileV185 && hunterPartMatchesMorphologyV185(item, selectedProfileV185.id))) &&
       (!query || [item.label, item.sourceTitle, item.note, OFFICIAL_SLOT_LABELS_V181[item.slot]]
         .some(matches)));
   }, [slot, medium, readiness, search, lot, continuity, onlyMorphologyV185, selectedProfileV185]);
