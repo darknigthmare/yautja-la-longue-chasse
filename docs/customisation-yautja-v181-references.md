@@ -1,0 +1,144 @@
+# Bible V181 — références des parties de Yautja issues des médias officiels
+
+**Chantier :** `feature/yautja-customization-v180-20261129` / PR #231, 30 novembre 2026.  
+**Objet :** prolonger [l'atelier V180](customisation-yautja-v180-bible.md), en comparant les données et assets présents aux figurines, jeux et films pour identifier **les parties anatomiques, armures et équipements manquants**, et rendre ces références accessibles dans la personnalisation.
+
+## Résultat comptable
+
+Le [catalogue de production en code](../app/game/hunterOfficialVariantsV181.ts) recense **222 références de variantes de pièces et de teintes**, dont **135 fiches de jeu vidéo, 56 de figurines et 31 de film**. Ce ne sont **pas 222 nouveaux sprites**.
+
+| État de chaque fiche V181 | Nombre | Ce que l'atelier fait réellement |
+| --- | ---: | --- |
+| `reuse-module` | 21 | Réemploie une pièce **déjà présente** dans le moteur V3/V62, sans certification 1:1 |
+| `teinte-interpretee` | 21 | Applique un hex approché dans la chaîne chromatique V113/V146, sans reproduire une texture/UV officielle |
+| `reference-a-illustrer` | 180 | Mémorise le choix du joueur, mais **ne change pas le sprite** tant que l'art manque |
+
+**32 URLs sources** distinctes, dont éditeurs, studio cinéma, NECA et deux index secondaires explicitement étiquetés. Ne pas confondre **volume des fiches** et **nombre de personnages**, ni doublonner les mêmes masques déjà intégrés dans la galerie existante. L'inventaire V180 des 540 unités d'assets reste un backlog distinct et ne doit pas être additionné à V181 sans faire les correspondances de pièces.
+
+Répartition dans le registre : 52 biomasks, 11 teintures de masque, 14 dreadlocks, 1 teinture de dreadlocks, 8 motifs et 9 teintes de peau, 5 décals/peintures, 10 teintes d'armure, 38 pièces d'armure, 19 références faciales, 3 éléments cybernétiques, 9 gauntlets, 8 plasmacasters, 13 backs/backpacks, 10 trophées et 12 armes/accessoires.
+
+## Méthode et vérification
+
+1. **Comparer au dépôt** : fichiers `hunterLookOptions.ts`, `biomaskCatalogueV62.ts`, `hunterLore.ts`, `hunterPiecesV146.ts`, `hunterCustomizationV180.ts`, `hunterChromaticsV113.ts` et les vrais assets V3.
+2. **Identifier une partie précise** : film, masque, casque, face découverte, mèches, peau, plastron, épaule, dos, gauntlet, outil ou trophée.
+3. **Qualifier la référence** : page éditeur/fabricant vs inventaire spécialisé secondaire. Une simple suggestion de forum **n'est pas** une option officielle du jeu.
+4. **Cartographier l'état** : art local exact ou approximatif ; effet de couleur possible ; aucune ressource graphique correspondante.
+5. **Intégrer sans mensonge** : enregistrer une référence dans un champ séparé, afficher son URL d'origine et sa véritable disponibilité ; appliquer uniquement un module existant ou une étude de teinte explicite.
+6. **Passer à l'art 1:1** : exiger une référence lisible de face/profil/dos, une planche transparente autonome, un ancrage validé, animation et collisions, contrôle dans le moteur, puis revue artistique.
+
+Les liens sources **documentent l'existence** d'un objet, d'une silhouette ou d'une option ; ils ne garantissent pas à eux seuls des orthographies de fichiers, un jeu complet d'images sous tous les angles, l'exactitude d'une couleur codée, ni l'autorisation de reprendre une texture propriétaire.
+
+## 1. Predator: Hunting Grounds — plus important gisement d'options
+
+### Masks et finition de biomask
+
+**Déjà réemployables par leurs identités locales** : Jungle, City, Scar, Celtic, Chopper, Wolf, Feral, Boar, Snake, Falconer, Berserker/Mr. Black, Fugitive, Dek et Enforcer ; certains n'ont qu'une **interprétation locale** de l'œuvre, pas une coque officielle certifiée.
+
+**Masques PHG à produire** : `Default`, `Eclipse`, `Immortal`, `Inferno`, `Journeyman`, `Nocturne`, `Phalanx`, `Plague`, `Phoenix`, `Prophet`, `Wretch`, `Haze`, `Rival`, `Salamander`, `Mors`, `Foxtrot`, `Tank`. Le corpus s'appuie sur les notes officielles des patches 1.10, 2.14, 2.28 et 2.40 ; **la liste est un lot vérifié, pas une prétention à l'exhaustivité de toutes les variantes de PHG**.
+
+**Études de teintes sélectionnables :** Obsidian, Platinum, Gold, Requiem, Nova, Ogre, Instinct, Glypic, Tyrant, Warlord, Paroxysm. Distinguer **variation de teinte** et **nouvelle coque**. Les notes 2.19 limitent plusieurs couleurs à des catégories comme Alpha/Samurai : éviter d'en faire une compatibilité officielle de toutes les classes ; la liberté de mélange dans notre jeu est un choix distinct. L'hex local n'est pas prélevé du modèle original.
+
+### Peau, predlocks et marques
+
+**Motifs nommés à documenter puis fabriquer par calque :** Terror, Slice, Virus, Aurora, Mottle, Raptor, Shatter, Waves (Gator). Un motif UV officiel par classe n'est pas nécessairement transférable 1:1 entre Alpha, Elder, City Hunter ou Feral.
+
+**Teintes :** Ivy et Hydra, Mottle Grape/Dread/Ash, Raptor Putrid, Shatter Bleak/Tsunami, Waves (Gator). Les pigments V113/V125 du dépôt sont déjà des **études** et certaines des 44 ressources V113 étaient préalablement présentes ; ne pas annoncer une nouvelle importation visuelle à cause de cet inventaire.
+
+**Dreadlocks manquantes :** Tank, implantation lourde de Mr. Black, Falconer, Wolf, Feral, Jotun, Oni, l'Exiled tint et les mèches propres aux autres classes. Les notes 2.39/2.40 confirment **Tank predlocks** et **Tank mask** séparés, ainsi que la réduction de niveau de déblocage du style de mèches de 500 à 150. Nous **n'importons pas** les règles de niveau de PHG : elles appartiennent à leur jeu.
+
+**Peintures/cicatrices :** Rise, Ire, Fury, slot Scar des masques. Le catalogue ne présente pas les propositions de fans (ex. « Shattered » complet, « Trophy Belt » demandé sur forum) comme des options déjà ajoutées par IllFonic.
+
+### Armures, pièces, classes et accessoires
+
+Les familles localement codées Classic/City/AVP/Super/Feral ne couvrent pas les **pièces individuelles** des classes Samurai, Viking, Valkyrie, Cleopatra, Anubis, Exalted, Oni, Jotun, Father, Exiled, Emissary, Bionic, Gladiator, Pirate, Amazon et Witch. La V181 crée des références distinctes, par exemple plastron, épaules, manches et tenues, sans dupliquer une classe entière comme « nouveau sprite de plastron ».
+
+Les palettes suivantes peuvent être **simulées dès maintenant** : Obsidian, Platinum, Gold, Crimson, Sage, Requiem, Nova, Paroxysm, Tyrant, Warlord. La forme de chaque armure et la position des sangles restent celles des sprites locaux jusqu'à la création de variantes 2D.
+
+**Trophées exacts PHG à illustrer :** Massacre Machete, Russian Pernach et Lorena's Amorcito (2.19).
+
+**Accessoires attestés en 2025–2026 :**
+- **Anubis** : Eye of Ra, dérivé de handheld plasmacaster (notes 3.2.0) ;
+- **Oni** : Chain Whip (annonce IllFonic 2025) ;
+- **Jotun** : main cybernétique de remplacement et Shock Gauntlet (2026) ;
+- **Father** : Yautja Sword (annonce 2026).
+Ces armes et prothèses sont distinguées des simples slots de texture. Les reproduire demande nouveaux calques, VFX et gameplay spécifiques ; le présent lot n'y prétend pas.
+
+### Sources officielles vérifiées
+
+- [Patch 1.10 — masques, couleurs et shaders](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811)
+- [Patch 2.05 — pigments, peintures et armures](https://forum.predator.illfonic.com/t/patch-notes-2-05/14947)
+- [Patch 2.08 — Terror, Slice, Virus, Rise](https://forum.predator.illfonic.com/t/patch-notes-2-08/15883)
+- [Patch 2.14 — Wretch, Haze, Rival](https://forum.predator.illfonic.com/t/patch-notes-2-14/18974)
+- [Patch 2.19 — teintes, masques Alpha et trophées](https://forum.predator.illfonic.com/t/patch-notes-2-19/20975)
+- [Patch 2.28 — Salamander, Mors, Foxtrot](https://forum.predator.illfonic.com/t/patch-notes-2-28/24642)
+- [Patch 2.32 — masque Mr. Black, système Scar](https://forum.predator.illfonic.com/t/patch-notes-2-32/25524)
+- [Patch 2.39 — Tank predlocks, Aurora, Exiled](https://forum.predator.illfonic.com/t/patch-notes-2-39/27316)
+- [Patch 2.40 — Tank mask, correctifs](https://forum.predator.illfonic.com/t/patch-notes-2-40/28174)
+- [Anubis, Eye of Ra](https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078)
+- [Oni, Chain Whip](https://forum.predator.illfonic.com/t/oni-predator-is-here/36985)
+- [Jotun, prothèse et Shock Gauntlet](https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412)
+- [Father, Yautja Sword](https://forum.predator.illfonic.com/t/the-father-predator-joins-the-hunt/37649)
+- [Catalogue d'extensions IllFonic](https://predator.illfonic.com/) ; [classes sur Steam](https://store.steampowered.com/app/1556200/Predator_Hunting_Grounds/).
+
+## 2. Aliens vs. Predator (2010) — variants multijoueur
+
+**Dossiers de référence du jeu Rebellion :** `Dark`, `Claw`, `Stalker`, `Hunter`, `Wolf`, `Spartan`, `Lord`, et le costume de précommande parfois appelé `Alien` ou `Serpent` selon les supports. Le catalogue V181 évite les doublons exacts avec les masques Jungle, Celtic et Wolf déjà illustrés ; il conserve cependant les nouvelles formes **Claw**, **Stalker (demi-masque)**, **Spartan**, **Lord** et **Serpent/Alien** comme assets spécifiques à dessiner.
+
+C'est **le matériau du jeu original** qu'il faut référencer, non une figure de Fan Art ou un mod. Pour les contours exacts, collecter des captures au moins profil droit/gauche et arrière, et isoler masques, plaques, yeux, dreadlocks et vêtements.
+
+Référence secondaire spécialisée : [AvP Galaxy — skins multijoueur AvP 2010](https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/). Les qualificatifs propres à cette source sont marqués `catalogue-secondaire`.
+
+## 3. NECA / Kenner — figures et pièces interchangeables
+
+Le roster `hunterLore.ts` comprend déjà les Lost Tribe (Boar, Shaman, Warrior, Snake, Scout, etc.), mais **leur présence dans la bible ne signifie pas que les têtes interchangeables, colliers, plaques et armes de la figurine sont équipables**.
+
+Détails prioritaires :
+
+- **Ultimate Jungle Hunter :** tête et mains interchangeables, gauntlet ouvrant, skull & spine, effet de canon, **backpack amovible**. Source : [NECA](https://store.necaonline.com/blogs/news/shipping-this-week-restocks-of-the-ultimate-jungle-hunter-predator-1).
+- **Ultimate Snake :** tête masquée/démasquée, disques, skull & spine, combisticks, **deux faux à double lame**. Source : [NECA](https://store.necaonline.com/products/predator-2-ultimate-snake-7-inch-action-figure).
+- **Ultimate Samurai :** deux têtes, katana, combisticks en deux états, canon d'épaule articulé. Source : [NECA](https://store.necaonline.com/products/predator-hunting-grounds-ultimate-samurai-predator-7-inch-scale-action-figure).
+- **Ultimate Lasershot :** remise à niveau d'un concept Kenner 1990, œil de ciblage LED, masque amovible, **bouclier de poignet détachable**, câble/grappin du canon, main griffue interchangeable. Source : [NECA](https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1).
+- **Ultimate Dek / Bone Bison :** têtes, mains et plaques d'expression interchangeables, équipement Bone Bison et fouets de razor grass. Source : [NECA](https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-dek-bone-bison-armor-7-inch-scale-action-figure).
+- **Lost Tribe Series 6 :** Warrior, Lost Predator/Borg et Scout en figurine ; ne pas considérer un jouet comme preuve de détail visible à l'écran. Source : [NECA](https://store.necaonline.com/blogs/news/174246983-predators-introducing-the-lost-tribe-from-our-series-6-action-figures).
+- Pour **Boar/Shaman/Warrior**, le détail des armes et têtes Ultimate provient aussi de [l'inventaire illustré AvP Galaxy](https://www.avpgalaxy.net/merch/neca/predator/other/) : source **secondaire**, à confronter aux emballages NECA avant `art-reviewed`.
+
+**Règle :** les figurines fournissent souvent plusieurs angles et accessoires, mais une pièce interchangeable n'est pas obligatoirement montrée dans son film d'origine. Marquer correctement la continuité « licence/figurine » sans transférer une évolution de jouet dans le canon film sans preuve.
+
+## 4. Films et long métrage animé — vrais plans à prélever
+
+Les fiches de studio servent de **source primaire d'œuvre et point de départ visuel** :
+
+- [Predator (1987)](https://www.20thcenturystudios.com/movies/predator) : tête ouverte, filet, plaques, backpack, caster.
+- [Predators (2010)](https://www.20thcenturystudios.com/movies/predators) : Mr. Black, Falconer, Tracker et Classic Captive ; vérifier les épaules, crânes et équipements.
+- [Alien vs. Predator (2004)](https://www.20thcenturystudios.com/movies/alien-vs-predator) : Scar/Celtic/Chopper et les protections lourdes d'épreuve ; la marque du sang acide est un **marquage** et pas une nouvelle coque.
+- [AVP Requiem (2007)](https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem) : Wolf, masque endommagé et équipements de chasse.
+- [The Predator (2018)](https://www.20thcenturystudios.com/movies/the-predator) : Fugitive, Assassin/Upgrade et silhouettes biologiques.
+- [Prey (2022)](https://www.20thcenturystudios.com/movies/prey) : Feral, matériau du masque, mandibules, cuir et bras.
+- [Killer of Killers (2025)](https://www.20thcenturystudios.com/movies/predator-killer-of-killers) : chasseurs d'époques différentes, gardes d'arène, armures et masques spécifiques.
+- [Badlands (2025)](https://www.20thcenturystudios.com/movies/predator-badlands/) : Dek, Kwei et équipements, à croiser avec la figurine NECA Bone Bison.
+
+**Attention :** les 31 fiches film sont d'abord des **points d'enquête dans les œuvres**. Le site du studio confirme la sortie de l'œuvre, pas chaque accessoire individuel ; ne pas attribuer à la page une preuve d'image détaillée qui n'y apparaît pas. La revue 1:1 doit conserver la capture exacte et son timestamp.
+
+## 5. Intégration réelle de l'interface
+
+### Fichiers et sauvegarde
+
+- `app/game/hunterOfficialVariantsV181.ts` : source normalisée, 222 IDs stables par emplacement, URL, medium, statut et `applyHunterOfficialVariantV181`.
+- `app/game/HunterOfficialVariantArchiveV181.tsx` : recherche et filtres par partie, source, disponibilité graphique ; action de sélection et lien vers l'éditeur/studio/fabricant ; statut affiché pour éviter de confondre référence et art.
+- `app/game/types.ts` : `officialSelectionsV181` optionnel dans `HunterAppearance`, key par emplacement.
+- `app/game/save.ts` : validation `normalizeOfficialSelectionsV181` ; ID inconnu ou mal rattaché à un slot supprimé à l'import.
+- `app/game/GameClient.tsx` : affiche l'archive dans **Personnalisation du Yautja** et utilise la voie de sauvegarde existante `commitCustomizationV146`.
+
+### Visibilité en jeu
+
+- Un biomask **déjà représenté** (21 réemplois au total, toutes catégories confondues) remplace le module local par son ID existant. Les textures du dépôt demeurent des interprétations locales.
+- Une **teinte simulée** met à jour les canaux V113 et les primaires des bonnes pièces V146 (armure poitrine/épaule ou biomask). Aucun shader original de PHG n'a été copié ni mesuré : l'hex est une **interprétation visuelle**.
+- Une **référence sans sprite** inscrit un ID dans `appearance.officialSelectionsV181[slot]`. Elle reste visible dans la liste et dans la sauvegarde, **mais l'apparence 2D est inchangée**. Si une pièce ne paraît pas différente, c'est volontaire, pas une génération manquée silencieuse.
+- Les choix réguliers V62/V113/V146/V180 et les presets de films restent la source des assets existants. Les 222 variantes ne créent pas 222 styles de dreadlocks ni 222 masques valides dans le moteur.
+- Des contrôles de sélection/persistance ajoutés dans `tests/hunter-official-variants-v181.test.mjs`.
+
+### Suite artistique obligatoire avant 1:1
+
+Prioriser le lot : **17 biomasks PHG absents**, les masques AVP 2010 Spartan/Lord/Stalker, les dreadlocks Tank et formes spécifiques, les armures Bionic/Anubis/Oni/Jotun/Exalted/Father, l'optique Lasershot, la prothèse de main Jotun, les équipements Wolf et les backpacks NECA/films. Chaque lot : **source + vue avant + profil + dos + découpe séparée + sprite transparent + poses et pivots + captures QA**, puis intégration unitairement avec confirmation de réussite. C'est une suite de production distincte de cette passe d'inventaire et de code.
+
+**Ne pas fusionner tant que la CI ciblée, les importations de sauvegardes et un parcours navigateur du configurateur ne sont pas contrôlés.**
