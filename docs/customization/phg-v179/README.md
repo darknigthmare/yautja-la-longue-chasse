@@ -12,6 +12,10 @@ La [livraison V181](../phg-v181/README.md) ajoute un nouveau Berserker féminin 
 
 L'[annexe V181 HQ](../phg-v181/PROMPTS_RECONSTRUCTION_HQ.md) propose **11 prompts correctifs** : vues authentiques du Berserker féminin, prothèse et Shock Gauntlet de Jotun, bouclier gauche et Crossbolt Gun de Feral, et équipement dorsal. Elle demande explicitement un sprite par image, sans planche composite.
 
+## V182 — pièce individuelle d'étude disponible
+
+Le [lot V182 Jotun Shock Gauntlet](../phg-v182/README.md) conserve un concept d'équipement **isolé** et sa découpe alpha, avec masques lumineux et études partielles de manivelles. Ce n'est **ni une reproduction PHG certifiée, ni un gauntlet animé et équipable**. Les vraies vues et pièces internes restent au programme des prompts de reconstruction V179–V181.
+
 ## Utilisation immédiate
 
 Cette livraison découpe les **106 unités de prompts PHG** en quatre chapitres. Un *prompt* désigne un brief par personnage, famille de pièce, variante cosmétique ou effet ; il aboutira souvent à **plusieurs sprites isolés** (vues, états, poses, accessoires, frames). Il ne s'agit **ni de 106 PNG**, ni de 106 modèles déjà intégrés.
