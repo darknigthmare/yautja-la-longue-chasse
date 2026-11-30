@@ -47,7 +47,7 @@ Le fichier [`CONTINUATION_STATE.json`](CONTINUATION_STATE.json) enregistre les q
 - **Reconstruction Jotun nécessaire :** comparer aux captures officielles de la version PHG 3.6.0, relever la vraie taille de l'émetteur, le nombre de manivelles, le volume du manchon, l'implantation sur la prothèse et les attaches. Redessiner chaque sous-pièce avec ses surfaces dissimulées, à ses propres pivots pour rendre l'arme articulable.
 - **Animation :** séries d'images indépendantes manivelle au repos/armement/charge/onde/décroissance ; vrai champ ultrasonique à produire après référence de gameplay (les masques lumineux actuels ne le simulent pas).
 - **Main de Jotun :** les tentatives d'image de cette passe se sont transformées en planches composites, **aucune main cybernétique isolée livrée**. Ne pas inventer un bras robotique complet : l'histoire du DLC mentionne le remplacement d'une main.
-- **Feral :** aucun bouclier à cinq états certifiables n'a été produit, faute de sortie graphique isolée. Le bouclier gauche, le Crossbolt Gun et la Feral Spear restent sous prompts séparés.
+- **Feral :** aucun bouclier à cinq états certifiables n'a été produit, faute de sortie graphique isolée. La fixation du bouclier sur le bras gauche reste à documenter par vues officielles ; le bouclier, le Crossbolt Gun et la Feral Spear restent sous prompts séparés.
 - **Classe/espèce :** les références de classe PHG ne justifient pas de nouvelle « race » Yautja ni un nouveau changement de compétences.
 
 **Sources primaires officielles :** [Jotun + Shock Gauntlet (IllFonic)](https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412) ; [Feral, armes et bouclier (IllFonic)](https://forum.predator.illfonic.com/t/patch-notes-3-1-0/34699).
