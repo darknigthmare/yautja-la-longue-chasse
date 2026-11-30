@@ -35,12 +35,16 @@ import {
   type ForgeRepairQuoteV146, type ForgeWeaponIdV146,
 } from "./systems/hunterCustomizationPersistenceV146";
 import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
+import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
+import { MASK_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS } from "./hunterLookOptions";
+import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
+import { HUNTER_BODY_OPTIONS_V178, HUNTER_HEAD_OPTIONS_V178, selectHunterBodyV178, selectHunterHeadV178 } from "./hunterAppearanceControlsV178";
 import { PHG_BODY_REFERENCES_V177, PHG_COSMETIC_GAPS_V177, applyPhgBodyReferenceV177, phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import styles from "./HunterPieceForgeV146.module.css";
 
-type Tab = "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
+type Tab = "anatomy" | "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
 const TABS: readonly [Tab, string][] = [
-  ["pieces", "Pièces"], ["lights", "Lumières"], ["body", "Motifs et marques"], ["phg", "Corpulences PHG"],
+  ["anatomy", "Corps et tête"], ["pieces", "Pièces"], ["lights", "Lumières"], ["body", "Motifs et marques"], ["phg", "Corpulences PHG"],
   ["outfits", "Tenues"], ["clan", "Couleurs du clan"], ["forge", "Réparations"],
 ];
 const MODE_LABELS: Record<CustomizationModeV146, string> = { campaign: "Campagne", multiplayer: "Multijoueur", pit: "Pit" };
@@ -71,7 +75,7 @@ export default function HunterPieceForgeV146({
   onToolUpgrade?: (apply: CustomizationApplyV146, confirmation: string) => boolean;
 }) {
   const savedAppearance = useMemo(() => normalizeHunterAppearanceV146(save.appearance), [save.appearance]);
-  const [tab, setTab] = useState<Tab>("pieces");
+  const [tab, setTab] = useState<Tab>("anatomy");
   const [draft, setDraft] = useState(savedAppearance);
   const [previousAppearance, setPreviousAppearance] = useState(savedAppearance);
   const [pieceId, setPieceId] = useState<HunterPieceIdV146>("chest");
@@ -116,6 +120,13 @@ export default function HunterPieceForgeV146({
     else pieces[pieceId] = next;
     return { ...current, presetId: "custom", piecesV146: pieces };
   });
+  const setBaseLook = <Key extends HunterLookField,>(field: Key, value: HunterAppearance[Key]) =>
+    setDraft(current => applyHunterLookChoice(current, field, value));
+  const setArmorFamily = (styleId: HunterAppearance["armorStyleId"]) => setDraft(current => ({
+    ...applyHunterLookChoice(current, "armorStyleId", styleId),
+    // Choosing a full family returns chest/shoulder to that family's geometry.
+    armorPlateStyles: undefined,
+  }));
   const setArmorPlate = (slot: HunterArmorPlateSlot, style: string) => setDraft(current => ({
     ...current,
     presetId: "custom",
@@ -173,6 +184,90 @@ export default function HunterPieceForgeV146({
       {TABS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id}
         className={tab === id ? styles.active : undefined} onClick={() => setTab(id)}>{label}</button>)}
     </div>
+
+    {tab === "anatomy" && <div className={styles.panel} data-hunter-anatomy-v178>
+      <fieldset className={styles.group}>
+        <legend>Corpulence et tête — véritables sprites disponibles</legend>
+        <p className={styles.note}>Seuls les six corps existants sont réellement dessinés. Choisir une morphologie PHG plus précise se fait dans « Corpulences PHG » avec un aperçu temporaire : son sprite dédié reste à réaliser.</p>
+        <label className={styles.zone}><span>Corpulence</span>
+          <select data-anatomy-morph disabled={disabled} value={draft.bodyMorphId}
+            onChange={event => setDraft(current => selectHunterBodyV178(current, event.target.value))}>
+            {HUNTER_BODY_OPTIONS_V178.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <p className={styles.note}>{HUNTER_BODY_OPTIONS_V178.find(item => item.id === draft.bodyMorphId)?.detail}</p>
+        <label className={styles.zone}><span>Visage / géométrie de tête</span>
+          <select data-anatomy-head disabled={disabled} value={draft.headStyleId ?? "reference"}
+            onChange={event => setDraft(current => selectHunterHeadV178(current, event.target.value))}>
+            {HUNTER_HEAD_OPTIONS_V178.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <p className={styles.note}>Pour voir les mandibules sans masque, utilise « Visage découvert » ci-dessous puis le bouton « Retirer masque » de l’aperçu.</p>
+        <label className={styles.zone}><span>Biomask / visage découvert</span>
+          <select data-anatomy-mask disabled={disabled} value={draft.biomaskId ?? ""}
+            onChange={event => {
+              const mask = MASK_OPTIONS.find(item => (item.id ?? "") === event.target.value);
+              if (mask) setBaseLook("biomaskId", mask.id);
+            }}>
+            {MASK_OPTIONS.map(item => <option key={item.id ?? "no-mask"} value={item.id ?? ""}>{item.label}</option>)}
+          </select>
+        </label>
+        {draft.biomaskId !== null && <p className={styles.note}>{MASK_OPTIONS.find(item => item.id === draft.biomaskId)?.detail ?? "Masque de référence existant"}</p>}
+      </fieldset>
+      <fieldset className={styles.group}>
+        <legend>Peau et predlocks</legend>
+        <label className={styles.zone}><span>Peau / pigmentation de base</span>
+          <select data-anatomy-skin disabled={disabled} value={draft.skinId}
+            onChange={event => {
+              const tone = HUNTER_SKIN_TONES.find(item => item.id === event.target.value);
+              if (tone) setBaseLook("skinId", tone.id);
+            }}>
+            {HUNTER_SKIN_TONES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Géométrie des dreadlocks</span>
+          <select data-anatomy-dreads disabled={disabled} value={draft.dreadStyleId}
+            onChange={event => {
+              const dread = DREAD_OPTIONS.find(item => item.id === event.target.value);
+              if (dread) setBaseLook("dreadStyleId", dread.id);
+            }}>
+            {DREAD_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Teinte des dreadlocks</span>
+          <select data-anatomy-dread-tint disabled={disabled} value={draft.dreadTintId}
+            onChange={event => {
+              const color = DREAD_TINT_OPTIONS.find(item => item.id === event.target.value);
+              if (color) setBaseLook("dreadTintId", color.id);
+            }}>
+            {DREAD_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <p className={styles.note}>Les motifs supplémentaires, l'intensité et les couleurs locales se règlent dans les onglets « Motifs et marques » et « Pièces ».</p>
+      </fieldset>
+      <fieldset className={styles.group}>
+        <legend>Famille générale d'armure</legend>
+        <label className={styles.zone}><span>Armure</span>
+          <select data-anatomy-armor disabled={disabled} value={draft.armorStyleId}
+            onChange={event => {
+              const armor = ARMOR_STYLE_OPTIONS.find(item => item.id === event.target.value);
+              if (armor) setArmorFamily(armor.id);
+            }}>
+            {ARMOR_STYLE_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Métal / finition de base</span>
+          <select data-anatomy-armor-tint disabled={disabled} value={draft.armorTintId}
+            onChange={event => {
+              const color = ARMOR_TINT_OPTIONS.find(item => item.id === event.target.value);
+              if (color) setBaseLook("armorTintId", color.id);
+            }}>
+            {ARMOR_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <p className={styles.note}>La famille remplace les plaques de poitrine et d'épaule précédemment forcées. Dans « Pièces », les silhouettes de plastron et d'épaulette sont réglables séparément.</p>
+      </fieldset>
+    </div>}
 
     {tab === "pieces" && <div className={styles.panel}>
       <ul className={styles.pieceList}>
