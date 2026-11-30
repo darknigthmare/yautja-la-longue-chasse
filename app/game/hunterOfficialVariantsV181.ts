@@ -13,8 +13,9 @@ import { maskMaterialAllowedV132 } from "./phgBiomaskStudiesV132";
 import { HUNTER_OFFICIAL_ADDITIONS_V182 } from "./hunterOfficialAdditionsV182";
 import { HUNTER_OFFICIAL_ADDITIONS_V183 } from "./hunterOfficialAdditionsV183";
 import { HUNTER_OFFICIAL_ADDITIONS_V184 } from "./hunterOfficialAdditionsV184";
+import { HUNTER_OFFICIAL_ADDITIONS_V185 } from "./hunterOfficialAdditionsV185";
 import { PHG_OGRE_BIOMASK_ID_V131, alphaMaskEligibleV131 } from "./phgBiomaskTintsV131";
-import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
+import type { HunterAppearance, HunterOfficialSlotV181, HunterMorphologyProfileIdV185 } from "./types";
 
 export type HunterOfficialIntegrationV181 = "reuse-module" | "teinte-interpretee" | "etude-materiau-local" | "reference-a-illustrer";
 export type HunterOfficialMediaV181 = "jeu" | "figurine" | "film";
@@ -34,6 +35,8 @@ export interface HunterOfficialVariantV181 {
   readonly native?: { readonly field: HunterOfficialNativeFieldV181; readonly value: string };
   readonly tint?: { readonly channel: HunterOfficialTintChannelV181; readonly hex: string };
   readonly material?: { readonly channel: "biomask" | "skin" | "dreads"; readonly id: string };
+  /** V185 source-bound morphotype; this does not assert a new biological species. */
+  readonly morphologyRefV185?: HunterMorphologyProfileIdV185;
   /** V183: crossover and deleted-scenes figures are not ordinary film canon. */
   readonly continuityV183?: "screen-film" | "screen-deleted" | "comic-expanded" | "crossover" | "licensed-game";
 }
@@ -2857,7 +2860,8 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
   },
   ...HUNTER_OFFICIAL_ADDITIONS_V182,
   ...HUNTER_OFFICIAL_ADDITIONS_V183,
-  ...HUNTER_OFFICIAL_ADDITIONS_V184
+  ...HUNTER_OFFICIAL_ADDITIONS_V184,
+  ...HUNTER_OFFICIAL_ADDITIONS_V185
 ]);
 
 /**
