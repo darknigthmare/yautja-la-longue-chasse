@@ -132,6 +132,7 @@ import {
 import { ENEMY_V7_DEFINITIONS } from "./enemyRosterV7";
 import { normalizeHunterArmorPlateStyles } from "./hunterArmorAppearance";
 import { normalizeHunterExtrasV180 } from "./hunterCustomizationV180";
+import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
   normalizePieceColorsV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { SKIN_PATTERN_IDS_V146, applyHeavyWearV146, earnedCosmeticsV146,
@@ -774,6 +775,8 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   };
   const extrasV180 = normalizeHunterExtrasV180(source, appearance.bodyMorphId);
   Object.assign(appearance, extrasV180);
+  const officialSelectionsV181 = normalizeOfficialSelectionsV181(source.officialSelectionsV181);
+  if (officialSelectionsV181) appearance.officialSelectionsV181 = officialSelectionsV181;
   // V146 fields are written only when present, so older appearances keep
   // their exact shape (and their bytes) after normalisation.
   const armorPlateStyles = normalizeHunterArmorPlateStyles(source.armorPlateStyles);
@@ -816,7 +819,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
     if (!matchesAuthoredModules || hasCustomChromaticsV113(appearance.chromaticsV113) ||
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
       appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
-      Object.keys(extrasV180).length > 0) appearance.presetId = "custom";
+      (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined)) appearance.presetId = "custom";
   }
 
   return appearance;
