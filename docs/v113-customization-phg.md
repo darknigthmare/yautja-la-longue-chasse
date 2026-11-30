@@ -40,3 +40,8 @@ Après les **235 fiches historiques V181**, la [suite V182](customisation-yautja
 ### V183 — armes, têtes et modules de figurines
 
 Suite V183 : [48 accessoires NECA supplémentaires](customisation-yautja-v183-new-variants.csv) et [14 ensembles de références officiels](customisation-yautja-v183-official-assemblies.md). Total de l'archive : **350 fiches, 33 emplacements, 51 URL sources**, dont **301 sans sprite 1:1** ; 21 réemplois, 15 études déjà présentes, 13 teintes simulées. Le système de tenues reste compatible avec les anciens enregistrements ; aucune arme du jeu n'est équipée à la simple sélection d'une référence graphique.
+
+
+### V184 — nouveaux manques officiels PHG après vérification des sources
+
+Voir la [bible V184](customisation-yautja-v184-official-gaps.md) : trois biomasks Abyss/Cyclone/Vapor, trois trophées officiellement nommés et six fiches des équipements Feral du patch 3.00. Le [registre partagé](customisation-yautja-v181-source-inventory.csv) compte **362 références / 34 slots / 54 URL**, dont **313 à illustrer** ; le projectile Crossbolt Arrow possède son emplacement propre et le bouclier Feral se fixe **à gauche**. Ne pas confondre des cosmétiques de PHG avec des personnages, des castes ou des armes de film additionnelles.
