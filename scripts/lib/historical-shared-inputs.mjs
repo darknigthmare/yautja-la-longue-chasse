@@ -45,10 +45,14 @@ export function verifyHistoricalSharedTree({root,sourceCommit,rows}){
  * reviewed missing blobs are fetched, in one batch, into a separate private Git
  * store. Neither the capsule's frozen Git files nor the current clone are edited.
  */
-export async function restoreHistoricalSharedPreimages({root,repository,sourceCommit,preimages,shared}){
+export async function restoreHistoricalSharedPreimages({root,repository,sourceCommit,preimages,shared,legacyCapsuleWithoutTree=false}){
  const rows=reviewedSharedPreimages(preimages,shared);
  if(!rows.length)return{rows:[],current:[],requestedBlobs:0,fetchedBlobs:0};
- verifyHistoricalSharedTree({root,sourceCommit,rows});
+ // Newer capsules contain their own immutable Git tree. Older capsules do not;
+ // their explicitly selected compatibility path verifies the exact source
+ // commit in the separate private object store before reading any blob.
+ assert.match(sourceCommit,/^[a-f0-9]{40}$/,'Pinned historical source commit required');
+ if(!legacyCapsuleWithoutTree)verifyHistoricalSharedTree({root,sourceCommit,rows});
  const env=environment();
  const current=[];
  for(const row of rows){
@@ -63,10 +67,28 @@ export async function restoreHistoricalSharedPreimages({root,repository,sourceCo
   const origin=git(repository,['remote','get-url','origin'],env).toString('utf8').trim();
   assert.match(origin,/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)darknigthmare\/yautja-la-longue-chasse(?:\.git)?$/,
    'Historical shared retrieval requires the original repository');
+  // Only process-local authentication for the canonical GitHub repository.
+  const fetchEnv={...env},token=env.GH_TOKEN??env.GITHUB_TOKEN;
+  if(token){
+   fetchEnv.GIT_CONFIG_COUNT='1';
+   fetchEnv.GIT_CONFIG_KEY_0='http.https://github.com/.extraheader';
+   fetchEnv.GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+Buffer.from('x-access-token:'+token).toString('base64');
+  }
+  if(legacyCapsuleWithoutTree){
+   // These old capsules predate the embedded Git tree. Resolve only their
+   // manifest-pinned commit. No branch or current working-tree substitution.
+   try{assert.equal(git(store,['cat-file','-t',sourceCommit],env).toString('utf8').trim(),'commit');}
+   catch{
+    git(store,['-c','fetch.negotiationAlgorithm=noop','fetch','--no-tags','--no-write-fetch-head','--no-recurse-submodules','--depth=1','--filter=blob:none','https://github.com/darknigthmare/yautja-la-longue-chasse.git',sourceCommit],fetchEnv);
+   }
+   const commitBytes=git(store,['cat-file','commit',sourceCommit],env);
+   assert.equal(createHash('sha1').update('commit '+commitBytes.length+'\0').update(commitBytes).digest('hex'),sourceCommit,'Historical commit identity changed');
+   verifyHistoricalSharedTree({root:store,sourceCommit,rows});
+  }
   // This new batch contains 98.6 MB of reviewed publication evidence. Its
   // network bound does not change any original test or CLI execution timeout.
   const fetchStarted=performance.now();
-  const fetched=fetchHistoricalGitBlobs({root:store,origin,blobShas:rows.map(row=>row.gitBlobSha),env,timeout:120000,label:'Historical shared preimages'});
+  const fetched=fetchHistoricalGitBlobs({root:store,origin,blobShas:rows.map(row=>row.gitBlobSha),env:fetchEnv,timeout:120000,label:'Historical shared preimages'});
   const retrievalMilliseconds=Math.round(performance.now()-fetchStarted);
   for(const row of rows){
    const bytes=git(store,['cat-file','blob',row.gitBlobSha],env);

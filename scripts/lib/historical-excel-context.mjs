@@ -24,7 +24,7 @@ async function verifyFiles(root, rows) {
   }
 }
 
-export function createHistoricalExcelContext({repository, manifestPath, manifestSha256, archiveSha256, sourceCommit, release, hardLinkShared = false, sharedPreimages = [], writableSharedCopies = []}) {
+export function createHistoricalExcelContext({repository, manifestPath, manifestSha256, archiveSha256, sourceCommit, release, hardLinkShared = false, sharedPreimages = [], writableSharedCopies = [], legacyCapsuleWithoutTree = false}) {
   let pending;
   async function prepare() {
     if (sharedPreimages.length || writableSharedCopies.length) assertNoExternalGitPathOverrides();
@@ -59,7 +59,7 @@ export function createHistoricalExcelContext({repository, manifestPath, manifest
         const target = path.join(root, row.path); await fsp.mkdir(path.dirname(target), {recursive: true}); await fsp.writeFile(target, bytes, {mode: 0o444, flag: 'wx'});
       }
       verifyHistoricalSharedTree({root, sourceCommit, rows: fixtureInputs});
-      const restoredShared = await restoreHistoricalSharedPreimages({root, repository, sourceCommit, preimages, shared: manifest.shared});
+      const restoredShared = await restoreHistoricalSharedPreimages({root, repository, sourceCommit, preimages, shared: manifest.shared, legacyCapsuleWithoutTree});
       // Package-contained evidence rejects symlinks by design. Keep those files
       // as verified private, read-only copies; do not weaken the original guard.
       for (const row of manifest.shared) {const target = path.join(root, row.path); await fsp.mkdir(path.dirname(target), {recursive: true});
