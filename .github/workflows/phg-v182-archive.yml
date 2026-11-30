@@ -34,8 +34,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install Pillow for PNG alpha validation
-        run: python3 -m pip install --disable-pip-version-check Pillow
       - name: Verify reconstructed original draft ZIP
         run: node scripts/restore-phg-v182-candidates.mjs --check
       - name: Verify exact draft contents and non-activation in runtime
