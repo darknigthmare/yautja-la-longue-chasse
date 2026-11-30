@@ -96,6 +96,12 @@ Archive de document de fabricant : [flyer Capcom 1994](https://flyers.arcade-mus
 
 Source éditeur : [IllFonic DLC](https://predator.illfonic.com/).
 
+## Inspection dorsale associée aux choix V182
+
+Le composant `HunterRearInspectionV180.tsx` lit désormais **les références officielles effectivement sélectionnées dans la tenue**. Pour les emplacements physiquement situables sur un Yautja vu de dos (épaules gauche/droite, avant-bras gauche/droit, module dorsal, fourreau, bouclier, gauntlet, canon), il affiche des **repères numérotés de fixation** et une liste de noms de pièces avec leur URL de référence. Les autres références de la tenue restent listées sans faux point d'ancrage.
+
+Ce repère est **un document d'implantation technique**, pas une géométrie arrière inventée. Le joueur doit toujours pouvoir identifier qu'une plaque Stone Heart ou un tentacule Clan Leader n'est **pas encore physiquement dessiné** ; les vrais sprites seront livrés après leur validation 1:1.
+
 ## Manifestes et tests
 
 - `app/game/hunterOfficialAdditionsV182.ts` : 67 fiches supplémentaires, IDs `v182-*`, **aucun faux module graphique**.
