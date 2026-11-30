@@ -20,7 +20,9 @@ const api = await import("data:text/javascript;base64," + Buffer.from(outputFile
 
 test("V185 has 17 sourced morphology references and none creates a new certified biological species", () => {
   const profiles = api.HUNTER_MORPHOLOGY_PROFILES_V185;
-  assert.equal(profiles.length, 17);
+  assert(profiles.length >= 17, "V185 original morphology profiles must survive later extensions");
+  assert(profiles.some(p => p.id === "wasp-neca-dead-end"));
+  assert(profiles.some(p => p.id === "armored-lost-neca-variant"));
   assert.equal(new Set(profiles.map(p => p.id)).size, profiles.length);
   const existing = new Set(["classic", "elder", "super", "feral", "huntress", "young"]);
   for (const p of profiles) {
