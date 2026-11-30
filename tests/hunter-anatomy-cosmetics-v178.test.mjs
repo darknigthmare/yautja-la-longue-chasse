@@ -86,7 +86,7 @@ test("V178 forge UI wires actual body/head/skin/dreads/armor into draft and save
     "data-hunter-anatomy-v178","data-anatomy-morph","data-anatomy-head",
     "data-anatomy-mask","data-anatomy-skin","data-anatomy-dreads",
     "data-anatomy-dread-tint","data-anatomy-armor","data-anatomy-armor-tint",
-    "data-armor-plate","data-phg-body-reference",
+    "data-armor-plate","data-phg-body-reference","data-phg-reference-filter","data-phg-reference-list",
   ]) assert.ok(forge.includes(attr),attr);
   assert.match(forge,/selectHunterBodyV178/);
   assert.match(forge,/selectHunterHeadV178/);
