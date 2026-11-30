@@ -35,3 +35,8 @@ La [passe V181](customisation-yautja-v181-references.md) réunit les variantes d
 ### V182 — extension de pièces interchangeables
 
 Après les **235 fiches historiques V181**, la [suite V182](customisation-yautja-v182-manufacturer-references.md) apporte **67 nouvelles références** d'accessoires NECA/Kenner, Concrete Jungle, Badlands, AVP 1994/2010 et PHG. Le [CSV global](customisation-yautja-v181-source-inventory.csv) totalise maintenant **302 fiches / 33 slots** : 21 modules locaux, 15 matières existantes, 13 palettes simulées et 253 formes encore sans sprite graphique. Les formes V182 ne sont pas annoncées comme visuellement intégrées.
+
+
+### V183 — armes, têtes et modules de figurines
+
+Suite V183 : [48 accessoires NECA supplémentaires](customisation-yautja-v183-new-variants.csv) et [14 ensembles de références officiels](customisation-yautja-v183-official-assemblies.md). Total de l'archive : **350 fiches, 33 emplacements, 51 URL sources**, dont **301 sans sprite 1:1** ; 21 réemplois, 15 études déjà présentes, 13 teintes simulées. Le système de tenues reste compatible avec les anciens enregistrements ; aucune arme du jeu n'est équipée à la simple sélection d'une référence graphique.
