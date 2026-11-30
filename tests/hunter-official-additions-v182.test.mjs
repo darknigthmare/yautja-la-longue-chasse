@@ -112,6 +112,9 @@ test("V182 rear inspector exposes saved references with labelled anchors without
   assert.match(archive, /HUNTER_OFFICIAL_SLOT_GROUPS_V182/);
   assert.match(archive, /Nouveautés V182 \(67\)/);
   assert.match(archive, /item\.id\.startsWith\("v182-"\)/);
-  const categories = ["faceplates", "armure-dos", "bras-gauche", "bras-droit", "epaule-gauche", "epaule-droite", "dos-ornement"];
-  for (const category of categories) assert(source.includes(category), `anchor missing: ${category}`);
+  // Facial components must be listed, but not assigned arbitrary dorsal anchors.
+  const dorsalSlots = ["armure-dos", "bras-gauche", "bras-droit", "epaule-gauche", "epaule-droite", "dos-ornement"];
+  for (const category of dorsalSlots) assert(source.includes(category), `rear anchor missing: ${category}`);
+  assert(archive.includes("faceplates"), "facial plates must stay selectable in the parts archive");
+  assert(!source.includes('faceplates: { x:'), "a faceplate must not be pinned to the back");
 });
