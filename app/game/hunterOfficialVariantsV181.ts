@@ -38,7 +38,7 @@ export interface HunterOfficialVariantV181 {
   /** V185 source-bound morphotype; this does not assert a new biological species. */
   readonly morphologyRefV185?: HunterMorphologyProfileIdV185;
   /** V183: crossover and deleted-scenes figures are not ordinary film canon. */
-  readonly continuityV183?: "screen-film" | "screen-deleted" | "comic-expanded" | "crossover" | "licensed-game";
+  readonly continuityV183?: "screen-film" | "screen-deleted" | "comic-expanded" | "crossover" | "licensed-game" | "licensed-figure";
 }
 export const HUNTER_OFFICIAL_SLOTS_V181 = [
   "biomask",
