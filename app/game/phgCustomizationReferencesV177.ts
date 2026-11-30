@@ -93,8 +93,7 @@ export function phgBodyReferenceV177(value: unknown): PhgBodyReferenceV177 | und
 /** Only swaps the existing six-morph runtime plate; it does not fabricate PHG pixels. */
 export function applyPhgBodyReferenceV177(appearance: HunterAppearance, id: string): HunterAppearance {
   if (id === "") {
-    const { phgBodyReferenceIdV177: _previous, ...rest } = appearance;
-    return { ...rest, presetId: "custom" };
+    return { ...appearance, presetId: "custom", phgBodyReferenceIdV177: undefined };
   }
   const reference = phgBodyReferenceV177(id);
   return reference ? { ...appearance, presetId: "custom",
