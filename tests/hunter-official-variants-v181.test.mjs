@@ -20,6 +20,7 @@ test("V181 official media inventory includes publisher sources, film and NECA, a
   const items = api.HUNTER_OFFICIAL_VARIANTS_V181;
   assert(items.length >= 220);
   assert.equal(new Set(items.map(item => item.id)).size, items.length);
+  assert.equal(items.length, 235);
   const media = new Set(items.map(item => item.media));
   assert(media.has("jeu")); assert(media.has("figurine")); assert(media.has("film"));
   const sourceKinds = new Set(items.map(item => item.sourceLevel));
@@ -47,7 +48,7 @@ test("V181 catalog indexes source regions and modules without overwriting legacy
   assert(count("dos") >= 8);
   assert(count("prosthetique") >= 3);
   assert(count("masque-teinte") >= 10);
-  assert.equal(all.filter(x => x.integration === "etude-materiau-local").length, 8);
+  assert.equal(all.filter(x => x.integration === "etude-materiau-local").length, 15);
   assert(all.some(v => /tank/i.test(v.label) && v.slot === "predlocks"));
   assert(all.some(v => /jotun/i.test(v.label) && v.slot === "prosthetique"));
   assert(all.some(v => /lord/i.test(v.label) && v.slot === "biomask"));
@@ -120,6 +121,38 @@ test("V181 reuses V132 biomask study only on allowed Alpha/Samurai, not on unrel
   const samurai = { ...standard, presetId: "samurai", biomaskId: "celtic" };
   assert.equal(api.officialMaterialAvailableV181(samurai, study), true);
   assert.equal(api.officialMaterialAvailableV181(samurai, ogre), false);
+});
+
+test("V181 original V127/V129 skin and Tank predlock surface studies apply to the right channels", () => {
+  const pattern = api.HUNTER_OFFICIAL_VARIANTS_V181.find(v => v.slot === "peau-motif" && v.label === "Terror");
+  const texture = api.HUNTER_OFFICIAL_VARIANTS_V181.find(v => v.slot === "peau-teinte" && v.label === "Mottle Dread");
+  const tank = api.HUNTER_OFFICIAL_VARIANTS_V181.find(v => v.slot === "dreads-teinte" && /Tank/.test(v.label));
+  assert(pattern && texture && tank);
+  assert.equal(pattern.material.id, "phg-study-v127-terror");
+  assert.equal(texture.material.id, "phg-study-v129-mottle_dread_skin");
+  assert.equal(tank.material.id, "phg-study-v129-tank_predlock_surface");
+  const original = {
+    ...api.defaultSave().appearance,
+    piecesV146: {
+      skin: { primary: "#abcdef", secondary: "#bcdede", accent: null, light: null },
+      dreads: { primary: "#123456", secondary: "#563412", accent: null, light: null },
+    },
+  };
+  for (const item of [pattern, texture, tank]) {
+    assert.equal(item.integration, "etude-materiau-local");
+    assert.equal(api.officialMaterialAvailableV181(original, item), true);
+  }
+  const skin = api.applyHunterOfficialVariantV181(original, pattern.id);
+  assert.equal(skin.chromaticsV113.skinMaterialId, pattern.material.id);
+  assert.equal(skin.piecesV146.skin.primary, null);
+  assert.equal(skin.piecesV146.skin.secondary, "#bcdede");
+  const hair = api.applyHunterOfficialVariantV181(skin, tank.id);
+  assert.equal(hair.chromaticsV113.dreadMaterialId, tank.material.id);
+  assert.equal(hair.piecesV146.dreads.primary, null);
+  assert.equal(hair.piecesV146.dreads.secondary, "#563412");
+  assert.equal(hair.dreadStyleId, original.dreadStyleId);
+  assert.equal(hair.chromaticsV113.skinMaterialId, pattern.material.id);
+  assert.equal(original.piecesV146.skin.primary, "#abcdef");
 });
 
 test("V181 reference-only selection persists without pretending to change rendered body or mask", () => {
