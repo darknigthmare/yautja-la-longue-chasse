@@ -91,6 +91,7 @@ jobs:
             /package.json
             /package-lock.json
             /tsconfig.json
+            /public/game/assets/v15/trophies/manifest.json
             /app/game/hunterPieceZonesV148.ts
             /tests/helpers/homeworld-scene-ssr-v78.mjs
             /app/game/hunterChromaticsV113.ts
