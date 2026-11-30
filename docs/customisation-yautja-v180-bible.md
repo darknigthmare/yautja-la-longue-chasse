@@ -277,3 +277,8 @@ Pour chaque asset : (1) au moins une référence claire avec nom d'œuvre et cap
 ## V181 — sources officielles et variante de chaque partie
 
 Suite à l'extension de la personnalisation, [la bible V181](customisation-yautja-v181-references.md) et son [registre CSV de 235 fiches](customisation-yautja-v181-source-inventory.csv) consolident les variantes de films, jeux PHG/AVP et figurines NECA par pièce du chasseur. **21 modules** réemploient des fichiers déjà présents, **15 matières V127/V129/V131/V132** réutilisent des études déjà installées avec restriction Alpha/Samurai, **13 teintes** utilisent une approximation de palette, et **186 formes** sont conservées en référence seule dans l'atelier. Le backlog d'art V180 et le registre V181 se recouvrent ; **ne pas additionner leurs compteurs comme des sprites uniques terminés**.
+
+
+## V182 — dossiers de pièces interchangeables issus des sources fabricant
+
+La [bible V182](customisation-yautja-v182-manufacturer-references.md) et son [lot delta de 67 références](customisation-yautja-v182-new-variants.csv) ajoutent les plaques d'expression de Kwei/Dek, le cyborg Stone Heart, le double gauntlet Viper, les tentacules Clan Leader, les variantes Kenner, le masque de précommande Serpent AVP 2010 et des armes PHG. Les fiches sont **enregistrables** dans 17 nouveaux slots, pas encore des PNG 1:1. **Total courant du catalogue : 302 références, 33 slots, 44 sources**, dont **253 sans art spécifique**. Le backlog de 540 unités V180 recoupe ces fiches : ne pas additionner les nombres comme des sprites distincts.
