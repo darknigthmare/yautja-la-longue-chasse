@@ -4,7 +4,7 @@
 
 ## Périmètre réellement intégré dans ce lot
 
-- Registre `app/game/phgCustomizationReferencesV177.ts` : **33 références de corpulences et individus** (classes de base masculines et féminines, classes et DLC), chacune munie de son URL, de sa silhouette approchée et d'un état explicite `approximate-existing-body`.
+- Registre `app/game/phgCustomizationReferencesV177.ts` : **34 références de corpulences et individus** (classes de base masculines et féminines, classes et DLC), chacune munie de son URL, de sa silhouette approchée et d'un état explicite `approximate-existing-body`.
 - Menu **Corpulences PHG** ajouté au composant de forge `HunterPieceForgeV146` ; sélection en direct via `onPreview`, puis confirmation via le flux d'enregistrement existant.
 - Identifiant de référence persistant `phgBodyReferenceIdV177`, validé dans `save.ts` ; les sauvegardes anciennes restent valables ; les références inconnues ou incompatibles avec la morphologie courante sont ignorées.
 - Liste de **26 familles de personnalisation** : état actuel, manque exact, origine de la fonctionnalité (catégorie réellement visible dans PHG ou granularité supplémentaire inventée pour ce fan-game).
@@ -30,13 +30,19 @@ PHG distingue des **classes de jeu** Hunter, Scout, Berserker, plusieurs modèle
 
 7. **Références de cosmétiques officielles triables dans la forge** : formes et teintes de biomasks, teintes d'armure, motifs de peau, predlocks, peintures de guerre, armes et matériel. Tous ces noms sont encore marqués **référence à produire**, avec un lien vers les notes officielles ; aucun sprite invalide n'est équipé à leur place. Sources supplémentaires pour **Drone de Witch**, **Dual Swords**, **Feral Spear**, **Shock Gauntlet** et **Eye of Ra**.
 
-**Restent non réalisés :** 32+/33 silhouettes PHG propres hors six corps communs, tête de chaque DLC, vraie vue de dos et masquage des accessoires dorsaux, épaulette indépendante gauche/droite, géométries individuelles pour les deux jambières, styles de wristblades, medicomp détaillé, échantillons de peaux/textures PHG certifiés et variantes NECA spécifiques. Ne pas annoncer « fidelity 1:1 » sans planches source, sprites isolés, animation et revue artistique.
+**Restent non réalisés :** 34 designs PHG de référence à étudier (six corps bitmap existants restent des proxies), tête de chaque DLC, vraie vue de dos et masquage des accessoires dorsaux, épaulette indépendante gauche/droite, géométries individuelles pour les deux jambières, styles de wristblades, medicomp détaillé, échantillons de peaux/textures PHG certifiés et variantes NECA spécifiques. Ne pas annoncer « fidelity 1:1 » sans planches source, sprites isolés, animation et revue artistique.
+
+## V179 — 106 prompts PHG détaillés + annexe NECA inter-médias
+
+La [bibliothèque de production des sprites V179](customization/phg-v179/README.md) couvre désormais **34 personnages/classes**, **26 familles de pièces**, **34 cosmétiques PHG** et **12 armes/effets détachés**. Chaque fiche possède un prompt complet à copier, une URL de source, les calques, poses et orientations à produire, ses critères de QA et la trajectoire d'installation dans le rig 2D. Les livrables comprennent [le manifeste JSON](customization/phg-v179/PHG_SPRITE_PROMPT_MANIFEST_V179.json), [une file JSONL](customization/phg-v179/PHG_SPRITE_PROMPTS_V179.jsonl) et [un générateur reproductible](../scripts/build-phg-sprite-prompt-pack-v179.mjs).
+
+Une [annexe NECA/Dark Horse](customization/phg-v179/PROMPTS_NECA_INTERMEDIAS_V179.md) ajoute **8 prompts sources inter-médias**, notamment Alpha figurine, Spiked Tail, Hornhead, Broken Tusk et Machiko (humaine). Ils ne sont pas intégrés abusivement au registre PHG. **Tous les états graphiques sont encore « à produire » ; aucune ressource générée n'est certifiée 1:1.**
 
 ## Éléments à produire en fidélité 1:1
 
 | Couche | État contrôlé dans le dépôt | Écart / travail P0 |
 |---|---|---|
-| Morphologies | 6 bitmaps modulaires + registre 32 références V177 | Scouts adultes H/F, Berserker F, morphologies propres Bionic, Oni, Jotun, Anubis, Amazon, Viking ; rigging et poses pour chaque |
+| Morphologies | 6 bitmaps modulaires + registre 34 références V177 | Scouts adultes H/F, Berserker F, morphologies propres Bionic, Oni, Jotun, Anubis, Amazon, Viking ; rigging et poses pour chaque |
 | Têtes | 2 têtes (`reference`, `legacy-clan`) et mode sans masque | Têtes PHG propres à chaque individu, mandibules, tusks, yeux, ossements, cornes, asymétries, cicatrices |
 | Peau | 8 fonds, 5 motifs génériques, nuanciers ; choix directement disponible dans V178 | Motifs officiels par classes et UV auteur ; patterns `Mottle/Dread`, `Waves (Gator)`, `Aurora`, `Terror`, `Slice`, `Virus` |
 | Predlocks | 8 silhouettes disponibles, teintes et ressorts 2D | Géométries PHG spécifiques, `Tank`, mèches par groupe, anneaux individuels et volume dorsal |
@@ -80,7 +86,7 @@ PHG distingue des **classes de jeu** Hunter, Scout, Berserker, plusieurs modèle
 - Patch 2.42 (Bionic / Bone) : https://forum.predator.illfonic.com/t/patch-notes-2-42/28894
 - DLC `Witch` avec **Drone** et **Dual Swords** : https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352
 - Feral Spear (mention officielle 3.0.2) : https://forum.predator.illfonic.com/t/patch-notes-3-0-2-hotfix/34115
-- DLC `Feral` : https://predator.illfonic.com/news/patch-notes-3-00/
+- DLC `Feral` : https://forum.predator.illfonic.com/t/patch-notes-3-0-0/33939
 - DLC `Anubis` et arme `Eye of Ra` : https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078
 - DLC `Jotun` : https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412
 - DLC `Father` : https://forum.predator.illfonic.com/t/the-father-predator-joins-the-hunt/37649
