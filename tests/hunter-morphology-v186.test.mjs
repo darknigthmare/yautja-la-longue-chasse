@@ -81,8 +81,8 @@ test("V186 reference saves do not transform Wasp to a new rig or change actual w
 
 test("V186 opt-in build comparison leaves game rig, hitboxes and legacy saves intact", () => {
   const base = api.defaultSave().appearance;
-  for (const shape of ["lean", "balanced", "powerful", "colossal"]) {
-    const appearance = { ...base, presetId: "custom", bodyMorphId: "super", bodyBuildIdV180: shape };
+  for (const [morph, shape] of [["classic", "lean"], ["super", "balanced"], ["super", "powerful"], ["super", "colossal"]]) {
+    const appearance = { ...base, presetId: "custom", bodyMorphId: morph, bodyBuildIdV180: shape };
     assert.equal(api.hunterBuildPreviewAxesV186(appearance, false), null);
     const axis = api.hunterBuildPreviewAxesV186(appearance, true);
     assert(axis, shape);
@@ -90,6 +90,7 @@ test("V186 opt-in build comparison leaves game rig, hitboxes and legacy saves in
     assert(axis.y >= 1 && axis.y <= 1.04);
     assert.equal(api.normalizeHunterAppearanceV146(appearance).bodyBuildIdV180, shape);
   }
+  assert.equal(api.hunterBuildPreviewAxesV186({ ...base, bodyMorphId: "super", bodyBuildIdV180: "lean" }, true), null);
   assert.equal(api.hunterBuildPreviewAxesV186(base, true), null);
   assert.equal(api.hunterBuildPreviewAxesV186({ ...base, bodyMorphId: "young", bodyBuildIdV180: "colossal" }, true), null);
   assert.match(api.HUNTER_BUILD_PREVIEW_FIDELITY_V186, /not-verified-1to1/);
