@@ -91,7 +91,7 @@ export const HUNTER_OFFICIAL_ADDITIONS_V183: readonly HunterOfficialVariantV181[
   },
   {
     "id": "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
-    "slot": "arme-secondaire",
+    "slot": "lames-poignet",
     "label": "Ahab — gauntlet à 3 lames",
     "sourceTitle": "NECA · Ultimate Ahab Predator (Dark Horse)",
     "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
@@ -127,7 +127,7 @@ export const HUNTER_OFFICIAL_ADDITIONS_V183: readonly HunterOfficialVariantV181[
   },
   {
     "id": "v183-ahab-gadget-ahab-spear",
-    "slot": "gadget",
+    "slot": "arme-secondaire",
     "label": "Ahab — spear",
     "sourceTitle": "NECA · Ultimate Ahab Predator (Dark Horse)",
     "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
@@ -235,15 +235,15 @@ export const HUNTER_OFFICIAL_ADDITIONS_V183: readonly HunterOfficialVariantV181[
   },
   {
     "id": "v183-city-dos-city-hunter-smart-disc-a-accrocher",
-    "slot": "dos",
-    "label": "City Hunter — smart disc à accrocher",
+    "slot": "gadget",
+    "label": "City Hunter — Smart Disc (accessoire NECA)",
     "sourceTitle": "NECA · Ultimate City Hunter (Predator 2)",
     "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
     "media": "figurine",
     "sourceLevel": "editeur-ou-fabricant",
     "integration": "reference-a-illustrer",
     "continuityV183": "screen-film",
-    "note": "Disque déjà dans moteur mais porte-disque spécifique à étudier Plaque source fabricant, asset 2D dédié et animation encore à produire et valider."
+    "note": "Le Smart Disc figure dans la boîte NECA, mais le point exact de fixation ou rangement n’est pas confirmé par cette description. Plaque source fabricant, asset 2D dédié et animation encore à produire et valider."
   },
   {
     "id": "v183-fugitive-tete-alternative-fugitive-lab-escape-bouche-fermee-sans-masque",
