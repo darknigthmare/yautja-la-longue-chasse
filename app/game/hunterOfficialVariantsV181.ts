@@ -30,7 +30,7 @@ export interface HunterOfficialVariantV181 {
   readonly note: string;
   readonly native?: { readonly field: HunterOfficialNativeFieldV181; readonly value: string };
   readonly tint?: { readonly channel: HunterOfficialTintChannelV181; readonly hex: string };
-  readonly material?: { readonly channel: "biomask"; readonly id: string };
+  readonly material?: { readonly channel: "biomask" | "skin" | "dreads"; readonly id: string };
 }
 export const HUNTER_OFFICIAL_SLOTS_V181 = [
   "biomask",
@@ -786,8 +786,12 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-08/15883",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "reference-a-illustrer",
-    "note": "Motif officiel nommé, souvent décliné par classe ; géométrie/UV et palette non fournies comme PNG 2D validé."
+    "integration": "etude-materiau-local",
+    "note": "Étude de matière de peau locale V127/V129 déjà enregistrée, non certifiée UV/pixels 1:1. Le motif officiel par classe peut varier ; aucune nouvelle anatomie n'est créée.",
+    "material": {
+      "channel": "skin",
+      "id": "phg-study-v127-terror"
+    }
   },
   {
     "id": "peau-motif-phg08-slice",
@@ -797,8 +801,12 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-08/15883",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "reference-a-illustrer",
-    "note": "Motif officiel nommé, souvent décliné par classe ; géométrie/UV et palette non fournies comme PNG 2D validé."
+    "integration": "etude-materiau-local",
+    "note": "Étude de matière de peau locale V127/V129 déjà enregistrée, non certifiée UV/pixels 1:1. Le motif officiel par classe peut varier ; aucune nouvelle anatomie n'est créée.",
+    "material": {
+      "channel": "skin",
+      "id": "phg-study-v127-slice"
+    }
   },
   {
     "id": "peau-motif-phg08-virus",
@@ -808,8 +816,12 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-08/15883",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "reference-a-illustrer",
-    "note": "Motif officiel nommé, souvent décliné par classe ; géométrie/UV et palette non fournies comme PNG 2D validé."
+    "integration": "etude-materiau-local",
+    "note": "Étude de matière de peau locale V127/V129 déjà enregistrée, non certifiée UV/pixels 1:1. Le motif officiel par classe peut varier ; aucune nouvelle anatomie n'est créée.",
+    "material": {
+      "channel": "skin",
+      "id": "phg-study-v127-virus"
+    }
   },
   {
     "id": "peau-motif-phg39-aurora",
@@ -819,8 +831,12 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-39/27316",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "reference-a-illustrer",
-    "note": "Motif officiel nommé, souvent décliné par classe ; géométrie/UV et palette non fournies comme PNG 2D validé."
+    "integration": "etude-materiau-local",
+    "note": "Étude de matière de peau locale V127/V129 déjà enregistrée, non certifiée UV/pixels 1:1. Le motif officiel par classe peut varier ; aucune nouvelle anatomie n'est créée.",
+    "material": {
+      "channel": "skin",
+      "id": "phg-study-v127-aurora"
+    }
   },
   {
     "id": "peau-motif-phg10-mottle",
@@ -863,8 +879,12 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "reference-a-illustrer",
-    "note": "Motif officiel nommé, souvent décliné par classe ; géométrie/UV et palette non fournies comme PNG 2D validé."
+    "integration": "etude-materiau-local",
+    "note": "Étude de matière de peau locale V127/V129 déjà enregistrée, non certifiée UV/pixels 1:1. Le motif officiel par classe peut varier ; aucune nouvelle anatomie n'est créée.",
+    "material": {
+      "channel": "skin",
+      "id": "phg-study-v129-gator_waves_skin"
+    }
   },
   {
     "id": "peau-teinte-phg10-ivy-default",
@@ -907,8 +927,12 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-08/15883",
     "media": "jeu",
     "sourceLevel": "editeur-ou-fabricant",
-    "integration": "reference-a-illustrer",
-    "note": "Référence de média à décliner en véritable calque 2D avant fidélité 1:1."
+    "integration": "etude-materiau-local",
+    "note": "Étude de matière de peau locale V127/V129 déjà enregistrée, non certifiée UV/pixels 1:1. Le motif officiel par classe peut varier ; aucune nouvelle anatomie n'est créée.",
+    "material": {
+      "channel": "skin",
+      "id": "phg-study-v129-mottle_dread_skin"
+    }
   },
   {
     "id": "peau-teinte-phg05-mottle-ash",
@@ -2792,6 +2816,21 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceLevel": "editeur-ou-fabricant",
     "note": "L'étude de surface Exalted V113 existante ne reproduit pas la coiffure ni les mèches physiques.",
     "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "dreads-teinte-phg40-tank-surface-etude-v129",
+    "slot": "dreads-teinte",
+    "label": "Tank — étude de surface V129 (sans géométrie Tank)",
+    "sourceTitle": "IllFonic · Patch 2.40 / étude V129 du dépôt",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-40/28174",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "integration": "etude-materiau-local",
+    "material": {
+      "channel": "dreads",
+      "id": "phg-study-v129-tank_predlock_surface"
+    },
+    "note": "Matériau de la surface des mèches intégré localement, mais **pas** les dreadlocks Tank sculptées. Le style Tank complet reste reference-a-illustrer."
   }
 ]);
 
@@ -2802,9 +2841,10 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
 export function officialMaterialAvailableV181(
   appearance: HunterAppearance, variant: HunterOfficialVariantV181,
 ): boolean {
-  if (!variant.material || variant.material.channel !== "biomask") return false;
-  const material = getChromaticMaterialV113("biomask", variant.material.id);
+  if (!variant.material) return false;
+  const material = getChromaticMaterialV113(variant.material.channel, variant.material.id);
   if (!material?.src || material.status !== "integrated") return false;
+  if (variant.material.channel !== "biomask") return true;
   return variant.material.id === PHG_OGRE_BIOMASK_ID_V131
     ? alphaMaskEligibleV131(appearance)
     : maskMaterialAllowedV132(appearance, variant.material.id);
@@ -2857,14 +2897,20 @@ export function applyHunterOfficialVariantV181(
   if (variant.material && officialMaterialAvailableV181(appearance, variant)) {
     const chromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
     chromatics.maskOriginId = maskOriginForCustomizationV135(appearance);
-    chromatics.maskMaterialId = variant.material.id;
-    chromatics.maskHex = null;
+    const targets = {
+      biomask: { material: "maskMaterialId", color: "maskHex", piece: "biomask" },
+      skin: { material: "skinMaterialId", color: "skinHex", piece: "skin" },
+      dreads: { material: "dreadMaterialId", color: "dreadHex", piece: "dreads" },
+    } as const;
+    const target = targets[variant.material.channel];
+    chromatics[target.material] = variant.material.id;
+    chromatics[target.color] = null;
     next.chromaticsV113 = chromatics;
-    const oldPiece = appearance.piecesV146?.biomask;
+    const oldPiece = appearance.piecesV146?.[target.piece];
     if (oldPiece?.primary) {
       next.piecesV146 = {
         ...(appearance.piecesV146 ?? {}),
-        biomask: { ...oldPiece, primary: null },
+        [target.piece]: { ...oldPiece, primary: null },
       };
     }
   }
