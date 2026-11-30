@@ -554,6 +554,7 @@ export function HunterRigPreview({
       data-rig-version="3"
       data-preset={appearance.presetId}
       data-body-morph={appearance.bodyMorphId}
+      data-profile-facing={facing === 1 ? "right" : "left"}
       data-head-style={appearance.headStyleId ?? "reference"}
       data-armor={armorId}
       data-armor-style={appearance.armorStyleId}
