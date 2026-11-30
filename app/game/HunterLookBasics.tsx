@@ -151,8 +151,8 @@ export default function HunterLookBasics({
         {onInspectFace && <button type="button" className={styles.restore} onClick={onInspectFace}>
           Examiner le visage sans masque
         </button>}
-        <p>Le masque est seulement masqué pendant l'inspection, il reste équipé dans la sauvegarde.
-          Les variantes de crocs et d'yeux attendent leurs calques anatomiques.</p>
+        <p>Le masque est seulement masqué pendant l&apos;inspection, il reste équipé dans la sauvegarde.
+          Les variantes de crocs et d&apos;yeux attendent leurs calques anatomiques.</p>
       </fieldset>
       <fieldset className={styles.group} disabled={disabled}>
         <legend>Masque et décalcomanies</legend>
@@ -197,7 +197,7 @@ export default function HunterLookBasics({
         <LookSelect label="Œil droit" value={cyber.rightEye ?? "none"} options={HUNTER_CYBER_EYES_V180}
           onSelect={value => { onInspectFace?.(); chooseEye("rightEye", value); }} />
         <p>Prothèses de reconstruction et variantes bioniques inspirées de Hunting Grounds.
-          Aucun bonus de combat n'est attribué à une pièce cosmétique non validée.</p>
+          Aucun bonus de combat n&apos;est attribué à une pièce cosmétique non validée.</p>
       </fieldset>
     </div>
     {editorLinks ? <nav className={styles.links} aria-label="Établis et aperçu de la tenue">
