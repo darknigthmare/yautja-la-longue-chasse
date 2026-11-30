@@ -65,3 +65,7 @@ L'objectif n'est pas de recopier des fichiers propriétaires ni de présenter de
 ## V185 — liens au morphotype Feral et aux nouveaux designs NECA
 
 Les six éléments Feral PHG 3.00 documentés ci-dessus sont désormais retrouvables depuis le [profil Feral V185](customisation-yautja-v185-neca-morphologie.md), qui distingue toujours la **silhouette film**, les **adaptations PHG** et les **états de figurine**. L'atelier ajoute 17 profils anatomiques et 37 fiches de pièces Spiked/Hornhead/Alpha/Feral, sans transformer les noms des personnages en taxons biologiques. Le total actuel du registre atteint 399 fiches, dont 350 pièces sans sprite dédié.
+
+## État après l'audit NECA V186
+
+Les [19 profils morphologiques documentés](customisation-yautja-v186-anatomie-qa.md) coexistent avec les références source PHG, sans leur attribuer de nouvelles races. Le [catalogue consolidé](customisation-yautja-v181-source-inventory.csv) compte **406 fiches de pièces**, dont **357 encore sans sprite spécifique**, sur 34 slots. Les données de V184 (Abyss, Cyclone, Vapor, trophées PHG, équipement Feral) restent identiques et sont toujours enregistrables.
