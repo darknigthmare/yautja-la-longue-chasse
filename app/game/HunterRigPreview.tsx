@@ -691,7 +691,7 @@ export function HunterRigPreview({
             style={{ ...fullCanvasImage, zIndex: slot.z, transform: cssMatrix(matrix), clipPath }}
             slot={rigSlot} baseFilter={filter}
             base={registeredLayerBase(path, matrix, slot.z, rigSlot, filter, undefined, undefined, clipPath)} />
-          {piece && wear > 0 && <HunterArmorWearLayerV172 src={path} piece={piece} level={wear}
+          {piece && wear > 0 && <HunterArmorWearLayerV172 src={path} piece={basePiece ?? piece ?? "shin"} level={wear}
             keep={HUNTER_ARMOR_KEEP_CLIP_V145[slot.id]}
             style={{ ...fullCanvasImage, zIndex: slot.z, transform: cssMatrix(matrix), clipPath }} />}
           {slot.wrap && limb && <span aria-hidden="true" data-rig-armor-wrap={slot.id}
@@ -702,7 +702,7 @@ export function HunterRigPreview({
               style={{ ...fullCanvasImage, transform: slot.fit ? cssMatrix(slot.fit) : undefined, clipPath }}
               baseFilter={filter} base={<img alt="" draggable={false} src={path}
                 style={{ ...fullCanvasImage, filter, clipPath, transform: slot.fit ? cssMatrix(slot.fit) : undefined }} />} />
-            {piece && wear > 0 && <HunterArmorWearLayerV172 src={path} piece={piece} level={wear}
+            {piece && wear > 0 && <HunterArmorWearLayerV172 src={path} piece={basePiece ?? piece ?? "shin"} level={wear}
               keep={HUNTER_ARMOR_KEEP_CLIP_V145[slot.id]}
               style={{ ...fullCanvasImage, clipPath, transform: slot.fit ? cssMatrix(slot.fit) : undefined }} />}
           </span>}
