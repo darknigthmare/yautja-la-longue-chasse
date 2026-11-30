@@ -108,7 +108,7 @@ export default function HunterOfficialVariantArchiveV181({
   const [slot, setSlot] = useState<"all" | HunterOfficialSlotV181>("all");
   const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
   const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181>("all");
-  const [lot, setLot] = useState<"all" | "v185" | "v184" | "v183" | "v182" | "v181">("all");
+  const [lot, setLot] = useState<"all" | "v186" | "v185" | "v184" | "v183" | "v182" | "v181">("all");
   const [continuity, setContinuity] = useState<"all" | HunterOfficialContinuityV184>("all");
   const [search, setSearch] = useState("");
   const [onlyMorphologyV185, setOnlyMorphologyV185] = useState(false);
@@ -128,11 +128,12 @@ export default function HunterOfficialVariantArchiveV181({
       (medium === "all" || item.media === medium) &&
       (readiness === "all" || item.integration === readiness) &&
       (lot === "all" ||
-        (lot === "v185" ? item.id.startsWith("v185-") :
+        (lot === "v186" ? item.id.startsWith("v186-") :
+        lot === "v185" ? item.id.startsWith("v185-") :
         lot === "v184" ? item.id.startsWith("v184-") :
           lot === "v183" ? item.id.startsWith("v183-") :
           lot === "v182" ? item.id.startsWith("v182-") :
-          !/^(v182-|v183-|v184-|v185-)/.test(item.id))) &&
+          !/^(v182-|v183-|v184-|v185-|v186-)/.test(item.id))) &&
       (continuity === "all" || hunterOfficialContinuityV184(item) === continuity) &&
       (!onlyMorphologyV185 || (selectedProfileV185 && hunterPartMatchesMorphologyV185(item, selectedProfileV185.id))) &&
       (!query || [item.label, item.sourceTitle, item.note, OFFICIAL_SLOT_LABELS_V181[item.slot]]
@@ -180,6 +181,7 @@ export default function HunterOfficialVariantArchiveV181({
         <span>Lot de références</span>
         <select value={lot} onChange={event => { setLot(event.target.value as typeof lot); resetPage(); }}>
           <option value="all">Toutes les références</option>
+          <option value="v186">Variantes NECA V186 (7)</option>
           <option value="v185">Morphologies NECA V185 (37)</option>
           <option value="v184">Manquants confirmés V184 (12)</option>
           <option value="v183">Nouveautés V183 (48)</option>
