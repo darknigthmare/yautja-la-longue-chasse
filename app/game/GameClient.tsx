@@ -6593,7 +6593,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     gearIds={save.loadout.gearIds}
                     size="min(78%, 390px)"
                     maskWorn={
-                      previewMaskWorn && (draftAppearanceV146 ?? save.appearance).biomaskId !== null
+                      previewMaskWorn && save.appearance.biomaskId !== null
                     }
                     gauntletOpen={previewGauntletOpen}
                     gauntletVariantId={hunterGauntlet.equippedId}
@@ -6606,7 +6606,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   maskWorn={previewMaskWorn}
                   facing={previewFacing}
                   onFacing={() => setPreviewFacing(current => current === 1 ? -1 : 1)}
-                  maskAvailable={(draftAppearanceV146 ?? save.appearance).biomaskId !== null}
+                  maskAvailable={save.appearance.biomaskId !== null}
                   gauntletOpen={previewGauntletOpen}
                   bladesExtended={previewBladesExtended}
                   aiming={previewAiming}
