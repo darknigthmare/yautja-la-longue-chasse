@@ -554,7 +554,9 @@ export function HunterRigPreview({
     <div
       className={className}
       role="img"
-      aria-label={resolvedLabel}
+      aria-label={previewBodyBuildAxesV186
+        ? `${resolvedLabel} Étude de corpulence ${previewBodyBuildAxesV186.label}, proportions approximatives du sprite déjà présent, non certifiées 1:1.`
+        : resolvedLabel}
       data-hunter-rig=""
       data-rig-version="3"
       data-preset={appearance.presetId}
