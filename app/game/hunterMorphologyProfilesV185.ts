@@ -6,6 +6,7 @@
  */
 import type { HunterAppearance, HunterBodyMorphId, HunterMorphologyProfileIdV185 } from "./types";
 import { hunterBuildAllowedV180 } from "./hunterCustomizationV180";
+import { HUNTER_MORPHOLOGY_PROFILES_V186 } from "./hunterMorphologyProfilesV186";
 
 export type HunterMorphProfileClassV185 =
   | "screen-family" | "screen-individual" | "licensed-founder"
@@ -322,7 +323,8 @@ export const HUNTER_MORPHOLOGY_PROFILES_V185: readonly HunterMorphProfileV185[] 
       "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13"
     ],
     "assetStatus": "reference-only-no-certified-1to1-rig"
-  }
+  },
+  ...HUNTER_MORPHOLOGY_PROFILES_V186
 ]);
 
 export function hunterMorphologyProfileV185(id: unknown): HunterMorphProfileV185 | null {
@@ -377,6 +379,7 @@ export const HUNTER_LEGACY_PART_PREFIXES_V185: Readonly<Partial<
   "hive-wars-kenner": ["v182-kenner10-anatomie-hive-wars-"],
   "lava-planet-kenner": ["v182-kenner10-anatomie-lava-planet-"],
   "cracked-tusk-kenner": ["v182-kenner13-anatomie-cracked-tusk-", "v182-kenner13-arme-cracked-tusk-", "v182-kenner13-arme-secondaire-cracked-tusk-"],
+  "armored-lost-neca-variant": ["biomask-phgbase-","armure-piece-necaother-warrior-lost-tribe-"],
 });
 
 /** Individual sourced parts + explicit earlier work; never use fuzzy name match. */
