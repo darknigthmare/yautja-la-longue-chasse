@@ -6,7 +6,7 @@
  * sprite sheets are queued for the art pipeline.
  */
 import type { HunterAppearance, HunterOfficialSlotV181, WeaponId } from "./types";
-import { HUNTER_OFFICIAL_SLOTS_V181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
+import { HUNTER_OFFICIAL_SLOTS_V181, officialVariantByIdV181, type HunterOfficialVariantV181 } from "./hunterOfficialVariantsV181";
 import { HUNTER_BACKPACKS_V180, HUNTER_BACK_ARMORS_V180,
   HUNTER_DREAD_ADORNMENTS_V180 } from "./hunterCustomizationV180";
 import styles from "./HunterRearInspectionV180.module.css";
@@ -32,13 +32,28 @@ export const HUNTER_REAR_REFERENCE_ANCHORS_V182: Partial<
   "epaule-gauche": { x: 83, y: 123 },
   "epaule-droite": { x: 195, y: 123 },
   gauntlet: { x: 212, y: 193 },
-  bouclier: { x: 223, y: 207 },
   "lames-poignet": { x: 75, y: 208 },
   plastron: { x: 141, y: 142 },
   plasmacaster: { x: 220, y: 84 },
   "main-alternative": { x: 72, y: 215 },
   gadget: { x: 141, y: 254 },
 };
+
+/**
+ * A generic shield has no confirmed wearing side. The IllFonic PHG 3.00 Feral
+ * shield DOES: left forearm. Never pin Kwei's shield to an invented right arm.
+ * Rear view is back-facing: character's anatomical left is screen-left.
+ */
+export function rearAnchorForReferenceV184(
+  part: Pick<HunterOfficialVariantV181, "id" | "slot">,
+): { readonly x: number; readonly y: number } | undefined {
+  if (part.slot === "bouclier") {
+    return part.id.startsWith("v184-feral-bouclier-")
+      ? { x: 54, y: 204 }
+      : undefined;
+  }
+  return HUNTER_REAR_REFERENCE_ANCHORS_V182[part.slot];
+}
 
 export default function HunterRearInspectionV180({ appearance, weaponIds, size = "min(88%, 440px)" }: Props) {
   const backpack = appearance.backpackIdV180 ?? "none";
@@ -53,7 +68,7 @@ export default function HunterRearInspectionV180({ appearance, weaponIds, size =
     return source?.slot === slot ? [source] : [];
   });
   const anchoredReferences = officialReferences.filter(item =>
-    HUNTER_REAR_REFERENCE_ANCHORS_V182[item.slot] !== undefined).slice(0, 12);
+    rearAnchorForReferenceV184(item) !== undefined).slice(0, 12);
   return <section className={styles.root} style={{ width: size }} data-hunter-rear-inspection-v180
     aria-label="Inspection de l'équipement dorsal du Yautja">
     <div className={styles.stage} role="img" aria-label={
@@ -120,7 +135,7 @@ export default function HunterRearInspectionV180({ appearance, weaponIds, size =
           fill="#93a6a2" stroke="#e0d4a0" strokeWidth="2" />}
         {/* Numbered anchors show WHERE planned items would attach, never their missing geometry. */}
         {anchoredReferences.map((part, index) => {
-          const marker = HUNTER_REAR_REFERENCE_ANCHORS_V182[part.slot]!;
+          const marker = rearAnchorForReferenceV184(part)!;
           return <g key={part.id} data-rear-reference-anchor={part.slot}>
             <circle cx={marker.x} cy={marker.y} r={11} fill="#172724" stroke="#e0c792" strokeWidth={2} />
             <text x={marker.x} y={marker.y + 3.5} fill="#f4e8c8"
