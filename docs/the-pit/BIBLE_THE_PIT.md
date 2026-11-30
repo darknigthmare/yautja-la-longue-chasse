@@ -6,6 +6,10 @@ The PIT est le jeu de combat latéral de **Yautja : La Longue Chasse**. Il réun
 
 Cette bible rattache le **guide général et ses deux extensions** au code existant. Les trois textes sont importés intégralement dans [les sources communes](combat-guide/README.md), soit 68 rubriques. La [matrice de traçabilité](TRACEABILITE_GUIDES_20261127.md) décrit pour chacune son application, son point d’entrée et le travail restant. Une rubrique documentée ne devient pas automatiquement jouable.
 
+## Extension de personnalisation — sprites PHG/NECA V179
+
+La [bibliothèque de 106 prompts PHG et 8 annexes NECA](../customization/phg-v179/README.md) constitue le point de départ des **sprites manquants pour le chasseur joueur, les classes et les équipements de The PIT**. Les quatre chapitres détaillent anatomies, pièces, shaders/warpaints et armes/VFX isolés. La production doit respecter les poses et anims du présent guide, un PNG par sprite/frame, les pivots et les orientations authentiques (profil gauche/droit, face, vraie vue de dos). **Les prompts ne sont pas des animations ni une fidélité 1:1 déjà vérifiée.** Le [manifest machine-readable](../customization/phg-v179/PHG_SPRITE_PROMPT_MANIFEST_V179.json) et le contrôle `node scripts/build-phg-sprite-prompt-pack-v179.mjs --check` permettent de reprendre la file sans régénérer les entrées.
+
 ## 1. Périmètre, sources et statuts
 
 ### Base vérifiée
