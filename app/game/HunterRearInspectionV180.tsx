@@ -6,6 +6,7 @@
  * sprite sheets are queued for the art pipeline.
  */
 import type { HunterAppearance, HunterOfficialSlotV181, WeaponId } from "./types";
+import { hunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import { HUNTER_OFFICIAL_SLOTS_V181, officialVariantByIdV181, type HunterOfficialVariantV181 } from "./hunterOfficialVariantsV181";
 import { HUNTER_BACKPACKS_V180, HUNTER_BACK_ARMORS_V180,
   HUNTER_DREAD_ADORNMENTS_V180 } from "./hunterCustomizationV180";
@@ -61,6 +62,7 @@ export default function HunterRearInspectionV180({ appearance, weaponIds, size =
   const dreads = appearance.dreadAdornmentIdV180 ?? "none";
   const caster = weaponIds.includes("plasma-caster");
   const cyber = appearance.cyberneticsV180 ?? {};
+  const morphologyReferenceV185 = hunterMorphologyProfileV185(appearance.morphologyProfileIdV185);
   const limbs = (["leftArm", "rightArm", "leftLeg", "rightLeg"] as const)
     .filter(slot => cyber[slot] && cyber[slot] !== "none");
   const officialReferences = HUNTER_OFFICIAL_SLOTS_V181.flatMap(slot => {
@@ -160,6 +162,15 @@ export default function HunterRearInspectionV180({ appearance, weaponIds, size =
       <span>Plasmacaster : {caster ? "support dorsal et épaule" : "non équipé"}</span>
       <span>Parure des mèches : {labelOf(HUNTER_DREAD_ADORNMENTS_V180, dreads)}</span>
       <span>Prothèses de membres : {limbs.length ? limbs.length : "aucune"}</span>
+      {morphologyReferenceV185 && <span>
+        Référence morphologique : {morphologyReferenceV185.label}
+        {" · "}Gabarit arrière actuel : {morphologyReferenceV185.bodyMorphId}
+      </span>}
+      {morphologyReferenceV185 && <span>
+        Éléments arrière en attente de vrais sprites :
+        {" "}{morphologyReferenceV185.missingParts.filter(part =>
+          /dread|braid|back|dorsal|sheath|armor|mask/.test(part)).join(" · ") || "vue arrière spécifique à relever"}
+      </span>}
     </div>
     {officialReferences.length > 0 && <section className={styles.references}
       aria-label="Références officielles portées ou étudiées sur cette tenue">
