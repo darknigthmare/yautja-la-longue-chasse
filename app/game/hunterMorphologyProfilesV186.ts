@@ -28,7 +28,7 @@ export const HUNTER_MORPHOLOGY_PROFILES_V186: readonly HunterMorphProfileV185[] 
   {
     "id": "armored-lost-neca-variant",
     "label": "Armored Lost • Predator 2 / NECA Series 11",
-    "classType": "screen-individual",
+    "classType": "costume-variation",
     "bodyMorphId": "classic",
     "origin": "film-character-with-licensed-figure-armor",
     "notes": "Variante Armored Combat du Lost Predator/Borg de la tribu de Predator 2 : nouveau masque, backpack, armure et armement dans l'édition NECA. C'est une configuration d'équipement, pas une race Armored Lost.",
