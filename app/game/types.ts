@@ -348,6 +348,8 @@ export interface HunterAppearance {
   marksV146?: HunterMarksDisplayV146;
   /** V146: skin pattern layer (earned), null = none. */
   skinPatternIdV146?: SkinPatternIdV146 | null;
+  /** V177: PHG reference only; selected existing silhouette is still an approximation. */
+  phgBodyReferenceIdV177?: string;
 }
 
 export interface ContentUnlock {

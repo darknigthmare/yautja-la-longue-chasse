@@ -16,7 +16,7 @@ import {
 export const HUNTER_PIECE_IDS_V146 = [
   "skin", "skin-pattern", "eyes", "mandibles", "scars", "warpaint",
   "dreads", "jewelry", "biomask",
-  "chest", "shoulder", "belt", "thigh", "knee", "shin", "bracer", "fishnet",
+  "chest", "shoulder", "belt", "thigh", "knee", "shin", "shin-far", "bracer", "fishnet",
   "gauntlet", "wristblades", "caster", "cape", "trophies", "weapons",
 ] as const;
 export type HunterPieceIdV146 = (typeof HUNTER_PIECE_IDS_V146)[number];
@@ -53,7 +53,8 @@ export const HUNTER_PIECES_V146: readonly HunterPieceDefinitionV146[] = Object.f
   { id: "belt", label: "Ceinture et pagne", group: "armure", channel: "armor", zones: z("Ceinture", "Pagne", "Boucles"), light: null },
   { id: "thigh", label: "Cuissard", group: "armure", channel: "armor", zones: z("Plaque", "Sangles", "Rivets"), light: null },
   { id: "knee", label: "Genouillère", group: "armure", channel: "armor", zones: z("Plaque", "Sangles", "Rivets"), light: null },
-  { id: "shin", label: "Jambières", group: "armure", channel: "armor", zones: z("Plaque", "Sangles", "Gravures"), light: null },
+  { id: "shin", label: "Jambière proche", group: "armure", channel: "armor", zones: z("Plaque", "Sangles", "Gravures"), light: null },
+  { id: "shin-far", label: "Jambière opposée", group: "armure", channel: "armor", zones: z("Plaque", "Sangles", "Gravures"), light: null },
   { id: "bracer", label: "Brassard d'avant-bras", group: "armure", channel: "armor", zones: z("Plaque", "Sangles", "Rivets"), light: null },
   { id: "fishnet", label: "Filet", group: "armure", channel: "outfit", zones: z("Mailles", null, null), light: null },
   { id: "gauntlet", label: "Ordinateur de poignet", group: "equipement", channel: null, zones: z("Boîtier", "Couvercle", "Rivets"), light: "Écran, glyphes, hologrammes" },
@@ -217,6 +218,17 @@ export function pieceForArmorSlotV146(slot: string): HunterPieceIdV146 | null {
   if (table[slot]) return table[slot];
   const family = slot.split("-")[0];
   return family === "chest" || family === "shoulder" ? family : null;
+}
+
+/**
+ * V178: use independent far-side greave tint only when explicitly authored.
+ * Existing outfits with one "shin" colour still tint BOTH greaves, byte-for-byte.
+ * Both "shin" and "thigh-lower" drawn on the back shin share the far-side colour.
+ */
+export function hunterFarGreaveColorPieceV178(
+  appearance: { piecesV146?: HunterPieceColorsV146 } | undefined,
+): "shin" | "shin-far" {
+  return appearance?.piecesV146?.["shin-far"] ? "shin-far" : "shin";
 }
 
 /** A recoloured light, or the authored colour when the player kept it. */

@@ -1130,6 +1130,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [pendingHuntResult, setPendingHuntResult] = useState<{ result: MissionResult; returnToDeck: boolean } | null>(null);
   const [previewMaskWorn, setPreviewMaskWorn] = useState(true);
   const [previewViewV180, setPreviewViewV180] = useState<"right" | "left" | "rear">("right");
+  // One shared facing value for armory and customization; the rear is schematic only.
+  const previewFacing: 1 | -1 = previewViewV180 === "left" ? -1 : 1;
+  const togglePreviewFacing = () => setPreviewViewV180(current => current === "left" ? "right" : "left");
   const [previewBodyBuildV186, setPreviewBodyBuildV186] = useState(false);
   const [draftChromaticsV114, setDraftChromaticsV114] = useState<HunterChromaticsV113 | null>(null);
   const [draftAppearanceV146, setDraftAppearanceV146] = useState<HunterAppearance | null>(null);
@@ -6597,6 +6600,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     weaponIds={save.loadout.weaponIds}
                     gearIds={save.loadout.gearIds}
                     size="min(78%, 390px)"
+                    facing={previewFacing}
                     maskWorn={
                       previewMaskWorn && save.appearance.biomaskId !== null
                     }
@@ -6608,6 +6612,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 </div>
                 <RigStateControls
                   maskWorn={previewMaskWorn}
+                  facing={previewFacing}
+                  onFacing={togglePreviewFacing}
                   maskAvailable={save.appearance.biomaskId !== null}
                   gauntletOpen={previewGauntletOpen}
                   bladesExtended={previewBladesExtended}
@@ -6902,6 +6908,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     commitCustomizationV146(apply, confirmation);
                 } : undefined}
                 onCommit={commitCustomizationV146}
+                onOpenGauntletLocker={newGamePhase ? undefined : () => go("armory")}
               />
             </div>
             <div className="customization-layout">
@@ -6946,9 +6953,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     weaponIds={save.loadout.weaponIds}
                     gearIds={save.loadout.gearIds}
                     size="min(88%, 440px)"
-                    facing={previewViewV180 === "left" ? -1 : 1}
+                    facing={previewFacing}
                     maskWorn={
-                      previewMaskWorn && save.appearance.biomaskId !== null
+                      previewMaskWorn && (draftAppearanceV146 ?? save.appearance).biomaskId !== null
                     }
                     gauntletOpen={previewGauntletOpen}
                     gauntletVariantId={hunterGauntlet.equippedId}
@@ -6958,7 +6965,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 </div>
                 {previewViewV180 !== "rear" && <RigStateControls
                   maskWorn={previewMaskWorn}
-                  maskAvailable={save.appearance.biomaskId !== null}
+                  facing={previewFacing}
+                  onFacing={togglePreviewFacing}
+                  maskAvailable={(draftAppearanceV146 ?? save.appearance).biomaskId !== null}
                   gauntletOpen={previewGauntletOpen}
                   bladesExtended={previewBladesExtended}
                   aiming={previewAiming}
@@ -6972,7 +6981,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   onAim={() => setPreviewAiming((value) => !value)}
                 />}
                 <p className="customization-note">
-                  Inspecte les deux profils et le plan dorsal. Le dos est encore une maquette technique
+                  Les deux profils sont de véritables orientations du rig 2D. Le dos est encore une maquette technique
                   tant que les sprites arrière 1:1 ne sont pas validés. Retirer le masque
                   en aperçu ne modifie pas le biomask équipé.
                 </p>
@@ -8519,6 +8528,8 @@ function AppearanceOption({
 
 function RigStateControls({
   maskWorn,
+  facing,
+  onFacing,
   maskAvailable,
   gauntletOpen,
   bladesExtended,
@@ -8529,6 +8540,8 @@ function RigStateControls({
   onAim,
 }: {
   maskWorn: boolean;
+  facing: 1 | -1;
+  onFacing: () => void;
   maskAvailable: boolean;
   gauntletOpen: boolean;
   bladesExtended: boolean;
@@ -8541,8 +8554,15 @@ function RigStateControls({
   const wearingMask = maskAvailable && maskWorn;
   const actions = [
     {
+      id: "facing",
+      label: facing === 1 ? "Profil gauche" : "Profil droit",
+      active: facing === -1,
+      disabled: false,
+      onClick: onFacing,
+    },
+    {
       id: "mask",
-      label: wearingMask ? "Retirer mask" : "Porter mask",
+      label: wearingMask ? "Retirer masque" : "Porter masque",
       active: wearingMask,
       disabled: !maskAvailable,
       onClick: onMask,

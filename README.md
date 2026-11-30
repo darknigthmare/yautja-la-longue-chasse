@@ -42,6 +42,16 @@ distingue les sources disponibles, les fonctions vérifiées et les chantiers
 encore ouverts ; `node scripts/build-excel-followup-v99.mjs --check` vérifie sa
 reproductibilité.
 
+## Personnalisation PHG — prompts de sprites V179
+
+La [bible détaillée PHG et NECA](docs/customization/phg-v179/README.md) contient 106 prompts PHG + 8 fiches NECA inter-médias, un manifeste source, une file de production JSONL et une procédure de validation 1:1 des futurs sprites. Ces documents sont un backlog graphique ; ils ne constituent pas des assets prêts pour la production.
+
+La [livraison graphique V180](docs/customization/phg-v180/README.md) archive **40 PNG candidats** (5 références PHG en quatre orientations, 2 vues Scout M supplémentaires et 18 accessoires) sous forme de 11 segments reconstituables, sans import automatique de sprites non validés dans le jeu.
+
+La [suite V181](docs/customization/phg-v181/README.md) ajoute **15 fichiers PNG candidats** (nouvelle illustration en pied Berserker féminin, un aperçu adapté au rig et 13 petites études d'équipement), archivés dans la PR sous cinq segments SHA-vérifiables. Un aperçu explicitement **non validé** est consultable dans la forge sans modification du chasseur jouable.
+
+La [suite V182](docs/customization/phg-v182/README.md) contient une étude autonome du Shock Gauntlet de Jotun, dix PNG de concept/découpe/masques lumineux et un ZIP vérifiable. Un aperçu non jouable est affiché dans la forge PHG ; **aucune pièce n'est certifiée 1:1 ni équipée en mission**.
+
 ## Guerres territoriales — lot V96
 
 Le mode **Guerres des clans** propose désormais 30 fronts indépendants :

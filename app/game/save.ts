@@ -1,3 +1,4 @@
+import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import {
   HONOR_RANK_THRESHOLDS_V166,
   LEGACY_REPLAY_HONOR_RULES_V35,
@@ -786,6 +787,11 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   // their exact shape (and their bytes) after normalisation.
   const armorPlateStyles = normalizeHunterArmorPlateStyles(source.armorPlateStyles);
   if (armorPlateStyles) appearance.armorPlateStyles = armorPlateStyles;
+  // Preserve only reviewed references whose installed rig matches the save.
+  const phgReferenceV177 = phgBodyReferenceV177(source.phgBodyReferenceIdV177);
+  if (phgReferenceV177?.closestRuntimeMorph === appearance.bodyMorphId) {
+    appearance.phgBodyReferenceIdV177 = phgReferenceV177.id;
+  }
   const piecesV146 = normalizePieceColorsV146(source.piecesV146);
   if (Object.keys(piecesV146).length) appearance.piecesV146 = piecesV146;
   const lightsV146 = normalizeLightsV146(source.lightsV146);
@@ -824,6 +830,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
     if (!matchesAuthoredModules || hasCustomChromaticsV113(appearance.chromaticsV113) ||
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
       appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
+      appearance.phgBodyReferenceIdV177 !== undefined ||
       (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined)) appearance.presetId = "custom";
   }
 

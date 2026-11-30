@@ -4,7 +4,7 @@ import { useContext, useMemo, type CSSProperties } from "react";
 import { ClanPaletteContextV146 } from "./clanPaletteContextV146";
 import { clanNpcPiecesV146 } from "./systems/hunterCustomizationV146";
 import ChromaticSurfaceV113 from "./ChromaticSurfaceV113";
-import { pieceForArmorSlotV146 } from "./hunterPiecesV146";
+import { hunterFarGreaveColorPieceV178, pieceForArmorSlotV146 } from "./hunterPiecesV146";
 import { SkinPatternSurfaceV146 } from "./HunterCosmeticOverlaysV146";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 import { pieceZoneColorsV148 } from "./hunterPieceZonesV148";
@@ -176,7 +176,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
         const filter = HUNTER_ARMOR_FILTERS_V114[appearance?.armorTintId ?? "bronze"] + (far ? " brightness(.72)" : "");
         const plateLayer = (zIndex: number, key: string) => <span key={key} data-homeworld-layer="armor" data-armor-module={plate.id}
           style={{ ...imageStyle, zIndex, transformOrigin: fit ? "0 0" : undefined, transform: fit ? restMatrixCss(fit) : undefined }}>
-          <ChromaticSurfaceV113 appearance={appearance} channel="armor" piece={pieceForArmorSlotV146(plate.id)} maskPath={path}
+          <ChromaticSurfaceV113 appearance={appearance} channel="armor" piece={far ? hunterFarGreaveColorPieceV178(appearance) : pieceForArmorSlotV146(plate.id)} maskPath={path}
             style={{ ...imageStyle, clipPath }} baseFilter={filter}
             base={<img alt="" draggable={false} src={path} style={{ ...imageStyle, clipPath, filter }} />} />
           {plate.id === hunterArmorPlate(appearance, "chest") &&

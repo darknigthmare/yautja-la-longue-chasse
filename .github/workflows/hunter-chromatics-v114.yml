@@ -86,11 +86,14 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            # Historical V114 code imports V148 equipment zones and shared scene
-            # helpers transitively. Keep complete game code without heavy art blobs.
-            /app/game/
-            /tests/helpers/
+            /app/
+            /tests/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
             /public/game/assets/v15/trophies/manifest.json
+            /app/game/hunterPieceZonesV148.ts
+            /tests/helpers/homeworld-scene-ssr-v78.mjs
             /app/game/hunterChromaticsV113.ts
             /app/game/v6Visuals.ts
             /app/game/HunterChromaticForgeV113.tsx
@@ -173,13 +176,10 @@ jobs:
             /scripts/validate-phg-materials-v113.py
             /public/game/imports/v85/drive-latest/
             /public/game/assets/v113/phg/
-            /package.json
-            /package-lock.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-      - name: Install locked dependencies for TypeScript-backed source tests
-        run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Audit all 44 original local files by SHA and PNG header
         run: python3 scripts/validate-phg-materials-v113.py
       - name: Validate V120 installed-file safety and source catalog

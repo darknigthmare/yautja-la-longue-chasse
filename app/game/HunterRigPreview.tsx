@@ -9,7 +9,7 @@ import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
 import { pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import type { HunterPieceIdV146 } from "./hunterPiecesV146";
 import ChromaticSurfaceV113 from "./ChromaticSurfaceV113";
-import { pieceForArmorSlotV146 } from "./hunterPiecesV146";
+import { hunterFarGreaveColorPieceV178, pieceForArmorSlotV146 } from "./hunterPiecesV146";
 import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { HunterMarksOverlayV146, SkinPatternSurfaceV146 } from "./HunterCosmeticOverlaysV146";
 import DecalSurfaceV133 from "./DecalSurfaceV133";
@@ -561,6 +561,7 @@ export function HunterRigPreview({
       data-rig-version="3"
       data-preset={appearance.presetId}
       data-body-morph={appearance.bodyMorphId}
+      data-profile-facing={facing === 1 ? "right" : "left"}
       data-body-build-v186={appearance.bodyBuildIdV180 ?? "balanced"}
       data-body-build-preview={previewBodyBuildAxesV186 ? HUNTER_BUILD_PREVIEW_FIDELITY_V186 : "off"}
       data-head-style={appearance.headStyleId ?? "reference"}
@@ -695,25 +696,26 @@ export function HunterRigPreview({
         const limb = slot.wrap && hunterBodyPartPath(appearance.bodyMorphId, slot.wrap.part, appearance.headStyleId);
         const path = hunterArmorPath(slot.id);
         const rigSlot = `armor-${slot.id}${slot.shade ? "-far" : ""}`;
-        const piece = pieceForArmorSlotV146(slot.id);
-        const wear = piece ? heavyWearV146?.[piece] ?? 0 : 0;
+        const basePiece = pieceForArmorSlotV146(slot.id);
+        const piece = slot.shade ? hunterFarGreaveColorPieceV178(appearance) : basePiece;
+        const wear = basePiece ? heavyWearV146?.[basePiece] ?? 0 : 0;
         return <span key={`${slot.id}-${slot.bone}`}>
-          <ChromaticSurfaceV113 appearance={appearance} channel="armor" piece={pieceForArmorSlotV146(slot.id)} maskPath={path}
+          <ChromaticSurfaceV113 appearance={appearance} channel="armor" piece={piece} maskPath={path}
             style={{ ...fullCanvasImage, zIndex: slot.z, transform: cssMatrix(matrix), clipPath }}
             slot={rigSlot} baseFilter={filter}
             base={registeredLayerBase(path, matrix, slot.z, rigSlot, filter, undefined, undefined, clipPath)} />
-          {piece && wear > 0 && <HunterArmorWearLayerV172 src={path} piece={piece} level={wear}
+          {piece && wear > 0 && <HunterArmorWearLayerV172 src={path} piece={basePiece ?? piece ?? "shin"} level={wear}
             keep={HUNTER_ARMOR_KEEP_CLIP_V145[slot.id]}
             style={{ ...fullCanvasImage, zIndex: slot.z, transform: cssMatrix(matrix), clipPath }} />}
           {slot.wrap && limb && <span aria-hidden="true" data-rig-armor-wrap={slot.id}
             style={{ ...fullCanvasImage, zIndex: slot.wrap.wrapZ, transform: cssMatrix(boneMatrix(slot.bone)),
               maskImage: `url("${limb}")`, WebkitMaskImage: `url("${limb}")`, maskSize: "100% 100%", WebkitMaskSize: "100% 100%",
               maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat" }}>
-            <ChromaticSurfaceV113 appearance={appearance} channel="armor" piece={pieceForArmorSlotV146(slot.id)} maskPath={path}
+            <ChromaticSurfaceV113 appearance={appearance} channel="armor" piece={piece} maskPath={path}
               style={{ ...fullCanvasImage, transform: slot.fit ? cssMatrix(slot.fit) : undefined, clipPath }}
               baseFilter={filter} base={<img alt="" draggable={false} src={path}
                 style={{ ...fullCanvasImage, filter, clipPath, transform: slot.fit ? cssMatrix(slot.fit) : undefined }} />} />
-            {piece && wear > 0 && <HunterArmorWearLayerV172 src={path} piece={piece} level={wear}
+            {piece && wear > 0 && <HunterArmorWearLayerV172 src={path} piece={basePiece ?? piece ?? "shin"} level={wear}
               keep={HUNTER_ARMOR_KEEP_CLIP_V145[slot.id]}
               style={{ ...fullCanvasImage, clipPath, transform: slot.fit ? cssMatrix(slot.fit) : undefined }} />}
           </span>}

@@ -54,6 +54,8 @@ export function applyHunterLookChoice<Key extends HunterLookField>(
     return applyHunterMorphologyProfileV185(next, value as HunterAppearance["morphologyProfileIdV185"]);
   }
   if (field === "bodyMorphId") {
+    // An explicit choice of installed anatomy is not a named PHG reference.
+    delete next.phgBodyReferenceIdV177;
     next.morphologyProfileIdV185 = compatibleMorphologyReferenceV185(
       appearance.morphologyProfileIdV185, value as HunterBodyMorphId,
     );
