@@ -63,7 +63,7 @@ function earnedForSave(save: SaveGame) {
 export type CustomizationApplyV146 = (save: SaveGame) => SaveGame | null;
 
 export default function HunterPieceForgeV146({
-  save, disabled = false, allowEquipmentUpgrades = false, onPreview, onCommit, onToolUpgrade,
+  save, disabled = false, allowEquipmentUpgrades = false, onPreview, onCommit, onToolUpgrade, onOpenGauntletLocker,
 }: {
   save: SaveGame;
   disabled?: boolean;
@@ -73,6 +73,8 @@ export default function HunterPieceForgeV146({
   /** Durable change; returns true once the campaign write is confirmed. */
   onCommit: (apply: CustomizationApplyV146, confirmation: string) => boolean;
   onToolUpgrade?: (apply: CustomizationApplyV146, confirmation: string) => boolean;
+  /** Uses the already owner-bound V134 gauntlet locker; never bypasses its unlock checks. */
+  onOpenGauntletLocker?: () => void;
 }) {
   const savedAppearance = useMemo(() => normalizeHunterAppearanceV146(save.appearance), [save.appearance]);
   const [tab, setTab] = useState<Tab>("anatomy");
@@ -266,6 +268,13 @@ export default function HunterPieceForgeV146({
           </select>
         </label>
         <p className={styles.note}>La famille remplace les plaques de poitrine et d'épaule précédemment forcées. Dans « Pièces », les silhouettes de plastron et d'épaulette sont réglables séparément.</p>
+      </fieldset>
+      <fieldset className={styles.group}>
+        <legend>Ordinateur de poignet et wristblades</legend>
+        <p className={styles.note}>Le gauntlet et ses modèles à débloquer restent gérés par l'armurerie et les preuves de chasse V134. Dans « Pièces », tu peux personnaliser sa couleur, son affichage et les lames indépendamment.</p>
+        {onOpenGauntletLocker && <button type="button" className={styles.link} disabled={disabled || dirty}
+          onClick={onOpenGauntletLocker}>Ouvrir les modèles de gauntlets dans l'armurerie</button>}
+        {onOpenGauntletLocker && dirty && <p className={styles.note}>Enregistre ou annule d'abord ton apparence en cours.</p>}
       </fieldset>
     </div>}
 
