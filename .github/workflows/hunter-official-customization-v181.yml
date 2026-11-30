@@ -36,6 +36,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /app/game/
+            /public/game/assets/v15/trophies/manifest.json
             /tests/hunter-official-variants-v181.test.mjs
             /tests/hunter-customization-v180.test.mjs
             /tests/hunter-look-basics.test.mjs
