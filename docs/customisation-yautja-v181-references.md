@@ -173,3 +173,8 @@ Après l'ajout des 48 références NECA décrites dans la [bible V183](customisa
 ## V184 — derniers manques PHG certifiés par IllFonic
 
 Le [catalogue courant](customisation-yautja-v181-source-inventory.csv) compte **362 fiches et 54 URL sources distinctes**, réparties sur **34 emplacements**, dont **313 références encore sans sprite spécifique**. Les **12 références V184** proviennent exclusivement d'annonces IllFonic 2020/2021 et de la [mise à jour PHG 3.00](customisation-yautja-v184-official-gaps.md) ; elles n'impliquent aucune nouvelle caste canonique. Les **16 assemblages** comprennent deux états exclusifs de bouclier Feral. Les totaux V181 (235), V182 (302) et V183 (350) ci-dessus restent des jalons historiques ; seul le registre CSV consolidé représente le total actuel.
+
+
+## V185 — audit anatomique des figurines
+
+Nouvelle [bible V185](customisation-yautja-v185-neca-morphologie.md) : profils morphologiques sources (17) et 37 parties à découper, notamment **Spiked Tail, Hornhead, Alpha, Feral**. Le registre V181 sert toujours à assurer la compatibilité des sauvegardes : le [CSV actuel des 399 références](customisation-yautja-v181-source-inventory.csv) relie les profils aux pièces V181–V185 sans créer de doublons. Les 17 profils de morphotype ne sont **pas** additionnés aux 399 fiches de pièces pour prétendre à 416 sprites uniques.
