@@ -1,10 +1,11 @@
-name: V181 Yautja official part customization contracts
+name: V180-V182 Yautja official part customization contracts
 
 on:
   pull_request:
     branches: [main]
     paths:
       - "app/game/hunterOfficialVariantsV181.ts"
+      - "app/game/hunterOfficialAdditionsV182.ts"
       - "app/game/HunterOfficialVariantArchiveV181.tsx"
       - "app/game/HunterOfficialVariantArchiveV181.module.css"
       - "app/game/GameClient.tsx"
@@ -16,6 +17,8 @@ on:
       - "app/game/HunterRearInspectionV180.tsx"
       - "tests/hunter-customization-v180.test.mjs"
       - "tests/hunter-official-variants-v181.test.mjs"
+      - "tests/hunter-official-additions-v182.test.mjs"
+      - "docs/customisation-yautja-v182-*"
       - "docs/customisation-yautja-v181-*"
       - ".github/workflows/hunter-official-customization-v181.yml"
   workflow_dispatch:
@@ -28,7 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - name: Checkout V180/V181 subsystem (no 17 GB art corpus)
+      - name: Checkout V180-V182 subsystem (without heavy art corpus)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -38,6 +41,7 @@ jobs:
             /app/game/
             /public/game/assets/v15/trophies/manifest.json
             /tests/hunter-official-variants-v181.test.mjs
+            /tests/hunter-official-additions-v182.test.mjs
             /tests/hunter-customization-v180.test.mjs
             /tests/hunter-look-basics.test.mjs
             /docs/customisation-yautja-v181-references.md
@@ -52,17 +56,19 @@ jobs:
           cache: npm
       - name: Install exact locked dependencies
         run: npm ci --no-audit --no-fund
-      - name: V180/V181 targeted save and reference tests
+      - name: V180-V182 targeted save and reference tests
         run: |
           node --experimental-strip-types --test --test-concurrency=1 \
             tests/hunter-look-basics.test.mjs \
             tests/hunter-customization-v180.test.mjs \
-            tests/hunter-official-variants-v181.test.mjs
-      - name: Lint modified V180/V181 modules
+            tests/hunter-official-variants-v181.test.mjs \
+            tests/hunter-official-additions-v182.test.mjs
+      - name: Lint modified V180-V182 modules
         run: |
           npx eslint \
             app/game/hunterCustomizationV180.ts \
             app/game/hunterOfficialVariantsV181.ts \
+            app/game/hunterOfficialAdditionsV182.ts \
             app/game/HunterLookBasics.tsx \
             app/game/HunterOfficialVariantArchiveV181.tsx \
             app/game/HunterRearInspectionV180.tsx \
