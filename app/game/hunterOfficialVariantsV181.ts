@@ -2876,6 +2876,24 @@ export function officialMaterialAvailableV181(
     : maskMaterialAllowedV132(appearance, variant.material.id);
 }
 
+/**
+ * A film-tied toy is still evidence for that licensed TOY's accessories, not
+ * automatic proof of on-screen film canon. Preserve explicit cut/comic/crossover
+ * evidence, then classify all older V181/V182 entries by the medium of origin.
+ */
+export type HunterOfficialContinuityV184 =
+  | NonNullable<HunterOfficialVariantV181["continuityV183"]>
+  | "licensed-figure";
+
+export function hunterOfficialContinuityV184(
+  entry: HunterOfficialVariantV181,
+): HunterOfficialContinuityV184 {
+  if (entry.continuityV183) return entry.continuityV183;
+  if (entry.media === "film") return "screen-film";
+  if (entry.media === "jeu") return "licensed-game";
+  return "licensed-figure";
+}
+
 export function officialVariantsOfSlotV181(slot: HunterOfficialSlotV181): HunterOfficialVariantV181[] {
   return HUNTER_OFFICIAL_VARIANTS_V181.filter(item => item.slot === slot);
 }
