@@ -11,7 +11,7 @@ import { HUNTER_MORPHOLOGY_PROFILES_V186 } from "./hunterMorphologyProfilesV186"
 export type HunterMorphProfileClassV185 =
   | "screen-family" | "screen-individual" | "licensed-founder"
   | "kenner-individual" | "comic-individual" | "licensed-figure-individual"
-  | "game-class" | "game-individual";
+  | "game-class" | "game-individual" | "costume-variation";
 export interface HunterMorphProfileV185 {
   readonly id: HunterMorphologyProfileIdV185;
   readonly label: string;
