@@ -11,6 +11,9 @@
 .editor { display: grid; gap: .45rem; }
 .editor h3 { margin: .25rem 0; font-size: 1rem; }
 .zone { display: grid; grid-template-columns: minmax(10rem, 1fr) auto auto; align-items: center; gap: .5rem; }
+.zone select { box-sizing: border-box; min-width: 0; width: min(100%, 27rem); max-width: 100%; padding: .35rem .45rem; color: inherit; background: #171b1b; border: 1px solid rgb(255 255 255 / .27); border-radius: 4px; }
+.zone select:focus-visible { outline: 2px solid #c9a24a; outline-offset: 2px; }
+.zone select:disabled { opacity: .6; cursor: not-allowed; }
 .zone input[type="color"] { width: 3rem; height: 2rem; padding: 0; border: 0; background: none; }
 .link { border: 0; background: none; color: #c9a24a; text-decoration: underline; cursor: pointer; }
 .link:disabled { opacity: .4; cursor: default; }
@@ -27,7 +30,12 @@
 .footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .footer p { margin: 0; font-size: .85rem; }
 .visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 640px) { .zone { grid-template-columns: 1fr auto; } }
+@media (max-width: 640px) {
+  .zone { grid-template-columns: 1fr auto; }
+  .zone:has(select) select { grid-column: 1 / -1; width: 100%; }
+  .group { min-width: 0; overflow-wrap: anywhere; }
+  [data-phg-gap-list] { padding-left: 1.15rem; overflow-wrap: anywhere; }
+}
 
 .repairSources { display: grid; gap: .3rem; max-width: 40rem; }
 .repairSources select { min-width: 0; width: 100%; padding: .4rem; color: inherit; background: #161b1a; border: 1px solid rgb(255 255 255 / .35); border-radius: 4px; }
