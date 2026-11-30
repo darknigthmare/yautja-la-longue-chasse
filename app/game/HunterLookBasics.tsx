@@ -5,7 +5,8 @@ import { applyHunterLookChoice, hunterLookToneOverridden, type HunterLookField }
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, MASK_OPTIONS,
 } from "./hunterLookOptions";
-import type { HunterAppearance } from "./types";
+import type { HunterAppearance, HunterMorphologyProfileIdV185 } from "./types";
+import { HUNTER_MORPHOLOGY_PROFILES_V185, hunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import {
   HUNTER_LINEAGE_OPTIONS_V180, HUNTER_BODY_BUILD_OPTIONS_V180, hunterBuildAllowedV180,
   HUNTER_DREAD_ADORNMENTS_V180, HUNTER_FACE_MANDIBLES_V180, HUNTER_FACE_EYES_V180,
@@ -73,6 +74,11 @@ export default function HunterLookBasics({
   const choose = <Key extends HunterLookField>(field: Key, value: HunterAppearance[Key]) => {
     if (!disabled) onChange(applyHunterLookChoice(appearance, field, value), field);
   };
+  const selectedMorphologyV185 = hunterMorphologyProfileV185(appearance.morphologyProfileIdV185);
+  const morphologyOptionsV185: readonly LookOption<HunterMorphologyProfileIdV185 | null>[] = [
+    { id: null, label: "Sans référence anatomique particulière" },
+    ...HUNTER_MORPHOLOGY_PROFILES_V185.map(item => ({ id: item.id, label: item.label, detail: item.notes })),
+  ];
   const selectedBuild = HUNTER_BODY_BUILD_OPTIONS_V180.filter(option =>
     hunterBuildAllowedV180(appearance.bodyMorphId, option.id));
   const cyber = appearance.cyberneticsV180 ?? {};
@@ -114,6 +120,37 @@ export default function HunterLookBasics({
           onSelect={value => choose("bodyBuildIdV180", value)} />
         <p>Jeune sang, ancien et chasseresse désignent des silhouettes, pas des sous-espèces biologiques.
           Les nouvelles corpulences demandent des volumes de rig et armures adaptés.</p>
+      </fieldset>
+      <fieldset className={styles.group} disabled={disabled} data-morphology-v185>
+        <legend>Lignées, morphotypes et figurines NECA</legend>
+        <LookSelect label="Morphologie ou personnage de référence"
+          value={appearance.morphologyProfileIdV185 ?? null}
+          options={morphologyOptionsV185}
+          onSelect={value => choose("morphologyProfileIdV185", value ?? undefined)} />
+        <p>Les références ne sont pas toutes des races. Hornhead et Spiked Tail sont des individus
+          des comics ou figurines ; Alpha est un chasseur ancestral, et son armure Amengi
+          ne constitue pas une seconde biologie. La coiffure de Spiked Tail est une tresse
+          à masse, pas une queue corporelle.</p>
+        {selectedMorphologyV185 && <div className={styles.morphInfo}>
+          <p><strong>Gabarit actuellement utilisé :</strong> {selectedMorphologyV185.bodyMorphId}
+            {" · "}approximation du rig existant, non certifiée 1:1.
+          </p>
+          <p>{selectedMorphologyV185.notes}</p>
+          <details>
+            <summary>Pièces à créer et sources de référence</summary>
+            <p>Calques manquants : {selectedMorphologyV185.missingParts.join(" · ")}.</p>
+            <ul>{selectedMorphologyV185.sourceUrls.map((url, i) =>
+              <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">
+                Référence {i + 1} · {selectedMorphologyV185.origin}
+              </a></li>)}</ul>
+          </details>
+          {onInspectFace && <button type="button" className={styles.restore} onClick={onInspectFace}>
+            Examiner le crâne et les mandibules sans masque
+          </button>}
+          {onInspectRear && <button type="button" className={styles.restore} onClick={onInspectRear}>
+            Vérifier les fixations et dreadlocks dorsales
+          </button>}
+        </div>}
       </fieldset>
       <fieldset className={styles.group} disabled={disabled}>
         <legend>Dreadlocks et bagues</legend>
