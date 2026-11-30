@@ -6,6 +6,10 @@
 
 Un premier [pack de 40 PNG candidats](../phg-v180/README.md) a été produit pour Scout M/F, Berserker F, Jotun, Feral et quelques pièces dorsales. La PR #232 conserve les octets en onze segments ZIP reconstructibles ; l'archive complète est également disponible sur Drive. La certification **1:1 n'est pas obtenue** : le contenu demeure un ensemble de brouillons graphiques, non branchés au moteur.
 
+## Lot graphique V181 — continuité
+
+La [livraison V181](../phg-v181/README.md) ajoute un nouveau Berserker féminin haute définition (3/4 démasqué), son aperçu au format rig et treize études de pièces isolées à faible résolution. Tous ces fichiers restent des `draft` avec manifeste SHA-256 ; les cinq segments GitHub sont reconstructibles par `scripts/restore-phg-v181-candidates.mjs`. L'atelier peut montrer le PNG 256×384 sans le rendre équipable. Les prompts V179 sont toujours les exigences cibles, pas une preuve que les nouveaux dessins sont déjà 1:1.
+
 ## Utilisation immédiate
 
 Cette livraison découpe les **106 unités de prompts PHG** en quatre chapitres. Un *prompt* désigne un brief par personnage, famille de pièce, variante cosmétique ou effet ; il aboutira souvent à **plusieurs sprites isolés** (vues, états, poses, accessoires, frames). Il ne s'agit **ni de 106 PNG**, ni de 106 modèles déjà intégrés.
