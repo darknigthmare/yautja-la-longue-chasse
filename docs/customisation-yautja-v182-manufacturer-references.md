@@ -124,3 +124,8 @@ Ce repère est **un document d'implantation technique**, pas une géométrie arr
 ## V183 — continuité de la recherche
 
 Pour prolonger l'inventaire V182, voir la [bible V183](customisation-yautja-v183-official-assemblies.md) et son [delta de 48 pièces supplémentaires](customisation-yautja-v183-new-variants.csv). Le catalogue cumulé compte désormais **350 variantes**, dont **301 à illustrer**, avec **14 assemblages de références** sélectionnables atomiquement. La production artistique V180 et les nouvelles scènes de dos restent des tâches séparées non déclarées terminées.
+
+
+## V184 — manques issus directement des notes IllFonic
+
+Les [12 références PHG V184](customisation-yautja-v184-official-gaps.md) complètent les 67 fiches V182 et 48 fiches V183 : **362 choix documentaires enregistrables**, 34 emplacements, 313 formes manquantes, 16 ensembles. Les trophées restent cosmétiques et le bouclier de Feral est exclusivement porté au bras gauche selon le patch 3.00.
