@@ -36,3 +36,16 @@ test("V181 documentation preserves draft status, scope and official provenance",
  assert.doesNotMatch(restore,/public\/game\/sprites/);
  assert.match(restore,/work-local\/phg-v181/);
 });
+
+test("V181 preview is a transparent 256x384 PNG displayed as draft, not an equipped morph",async()=>{
+ const png=await readFile(join(root,"public/game/assets/v181/draft/berserker-f-3q-unmasked.png"));
+ assert.equal(png.subarray(1,4).toString("ascii"),"PNG");
+ assert.equal(png.readUInt32BE(16),256);
+ assert.equal(png.readUInt32BE(20),384);
+ assert.equal(png[25],6,"RGBA PNG required");
+ const forge=await readFile(join(root,"app/game/HunterPieceForgeV146.tsx"),"utf8");
+ assert.match(forge,/data-phg-v181-candidate/);
+ assert.match(forge,/src="\/game\/assets\/v181\/draft\/berserker-f-3q-unmasked\.png"/);
+ assert.match(forge,/non sélectionnable/);
+ assert.match(forge,/ne remplace pas la Huntress actuellement affichée/);
+});
