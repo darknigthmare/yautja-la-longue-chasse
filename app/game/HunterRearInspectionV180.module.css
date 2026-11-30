@@ -33,3 +33,28 @@
   line-height: 1.45;
   color: #c7c4ab;
 }
+
+.references {
+  margin-block: .5rem;
+  padding: .7rem;
+  border: 1px solid rgb(190 199 168 / .3);
+  border-radius: .55rem;
+  background: rgb(11 27 27 / .72);
+  overflow-wrap: anywhere;
+}
+.references strong { font-size: .86rem; color: #e5dbc2; }
+.references p { margin: .35rem 0; font-size: .77rem; line-height: 1.5; color: #c5cfbb; }
+.references ol { margin: .5rem 0 0; padding: 0; list-style: none; }
+.references li {
+  border-top: 1px solid rgb(195 213 193 / .14);
+  padding: .36rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .45rem;
+  align-items: center;
+  font-size: .79rem;
+}
+.references li span { flex: 1 1 10rem; }
+.references li small { color: #c8c3aa; }
+.references li a { color: #bce4c2; text-decoration: underline; }
+.references li a:focus-visible { outline: 2px solid #bce4c2; outline-offset: 2px; }
