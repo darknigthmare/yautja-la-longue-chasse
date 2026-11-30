@@ -3,7 +3,7 @@
  * into user-selectable look recipes. These are NOT completed sprites or gameplay
  * loadouts, and the selection never equips weapons not present in the save.
  */
-import type { HunterAppearance } from "./types";
+import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import { applyHunterOfficialVariantV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
 
 export interface HunterOfficialAssemblyV183 {
@@ -13,6 +13,8 @@ export interface HunterOfficialAssemblyV183 {
   readonly partIds: readonly string[];
   readonly continuity: string;
   readonly sourceUrl: string;
+  /** Slots cleared atomically for mutually exclusive attachments. */
+  readonly exclusiveSlots?: readonly HunterOfficialSlotV181[];
 }
 
 export const HUNTER_OFFICIAL_ASSEMBLIES_V183: readonly HunterOfficialAssemblyV183[] =
@@ -90,7 +92,11 @@ export const HUNTER_OFFICIAL_ASSEMBLIES_V183: readonly HunterOfficialAssemblyV18
       "v182-clan-anatomie-clan-leader-corpulence-geante-kenner"
     ],
     "continuity": "licensed-figure",
-    "sourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader"
+    "sourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader",
+    "exclusiveSlots": [
+      "bras-gauche",
+      "bras-droit"
+    ]
   },
   {
     "id": "clan-leader-wrists",
@@ -104,7 +110,11 @@ export const HUNTER_OFFICIAL_ASSEMBLIES_V183: readonly HunterOfficialAssemblyV18
       "v182-clan-anatomie-clan-leader-corpulence-geante-kenner"
     ],
     "continuity": "licensed-figure",
-    "sourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader"
+    "sourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader",
+    "exclusiveSlots": [
+      "epaule-gauche",
+      "epaule-droite"
+    ]
   },
   {
     "id": "golden-angel",
@@ -246,6 +256,16 @@ export function applyHunterOfficialAssemblyV183(
   const assembly = officialAssemblyByIdV183(assemblyId);
   if (!assembly) return appearance;
   let changed = appearance;
+  // One tentacle set can attach at shoulders OR wrists; applying a preset
+  // clears incompatible mount slots in this single save transaction.
+  if (assembly.exclusiveSlots?.length) {
+    const existing = { ...(appearance.officialSelectionsV181 ?? {}) };
+    for (const slot of assembly.exclusiveSlots) delete existing[slot];
+    changed = {
+      ...appearance,
+      officialSelectionsV181: Object.keys(existing).length ? existing : undefined,
+    };
+  }
   for (const partId of assembly.partIds) {
     if (!officialVariantByIdV181(partId)) return appearance;
     changed = applyHunterOfficialVariantV181(changed, partId);
