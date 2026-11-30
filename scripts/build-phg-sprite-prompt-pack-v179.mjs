@@ -91,7 +91,7 @@ function renderJsonl(manifest) {
     requiredViews:r.views,requiredLayers:r.layers,prompt:r.prompt,
     outputTemplate:`art-source/phg-v179/${r.kind}/${r.subjectId}/{view}/{pose}/{part}-{frame}.png`,
     screenshotEvidence:"required",status:"draft",visualCertification1to1:false
-  })).join("\\n")+"\\n";
+  })).join("\n")+"\n";
 }
 
 async function main() {
@@ -103,11 +103,11 @@ async function main() {
     const id = process.argv[idIndex+1];
     const item = manifest.records.find(x=>x.id===id);
     if(!item) throw new Error("Unknown prompt id: "+id);
-    process.stdout.write(item.prompt+"\\n");
+    process.stdout.write(item.prompt+"\n");
     return;
   }
   if(process.argv.includes("--list")){
-    for(const item of manifest.records) process.stdout.write(item.id+" | "+item.priority+" | "+item.name+"\\n");
+    for(const item of manifest.records) process.stdout.write(item.id+" | "+item.priority+" | "+item.name+"\n");
     return;
   }
   const unique = new Set(manifest.records.map(x=>x.id));
