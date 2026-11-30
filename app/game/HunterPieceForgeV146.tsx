@@ -35,11 +35,12 @@ import {
   type ForgeRepairQuoteV146, type ForgeWeaponIdV146,
 } from "./systems/hunterCustomizationPersistenceV146";
 import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
+import { PHG_BODY_REFERENCES_V177, PHG_COSMETIC_GAPS_V177, applyPhgBodyReferenceV177, phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import styles from "./HunterPieceForgeV146.module.css";
 
-type Tab = "pieces" | "lights" | "body" | "outfits" | "clan" | "forge";
+type Tab = "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
 const TABS: readonly [Tab, string][] = [
-  ["pieces", "Pièces"], ["lights", "Lumières"], ["body", "Motifs et marques"],
+  ["pieces", "Pièces"], ["lights", "Lumières"], ["body", "Motifs et marques"], ["phg", "Corpulences PHG"],
   ["outfits", "Tenues"], ["clan", "Couleurs du clan"], ["forge", "Réparations"],
 ];
 const MODE_LABELS: Record<CustomizationModeV146, string> = { campaign: "Campagne", multiplayer: "Multijoueur", pit: "Pit" };
@@ -296,6 +297,39 @@ export default function HunterPieceForgeV146({
               : <small>{mark.how}</small>}
           </div>;
         })}
+      </fieldset>
+    </div>}
+
+
+    {tab === "phg" && <div className={styles.panel} data-phg-reference-v177>
+      <fieldset className={styles.group}>
+        <legend>Corpulence : catalogue de références Hunting Grounds</legend>
+        <p className={styles.note}>Choisissez le gabarit à étudier : l'aperçu utilise la morphologie existante la plus proche, sans prétendre être une reproduction PHG 1:1. Les proportions, têtes et sprites spécifiques restent à produire. Ce choix ne modifie ni les statistiques de combat ni la classe de chasse.</p>
+        <label className={styles.zone}>
+          <span>Classe ou personnage de référence</span>
+          <select data-phg-body-reference disabled={disabled} value={draft.phgBodyReferenceIdV177 ?? ""}
+            onChange={event => setDraft(current => applyPhgBodyReferenceV177(current, event.target.value))}>
+            <option value="">Libre — conserver le corps actuel</option>
+            {PHG_BODY_REFERENCES_V177.map(item => <option key={item.id} value={item.id}>
+              {item.label} — gabarit {item.closestRuntimeMorph}
+            </option>)}
+          </select>
+        </label>
+        {draft.phgBodyReferenceIdV177 && <p className={styles.note} data-phg-approximation>
+          {phgBodyReferenceV177(draft.phgBodyReferenceIdV177)?.productionNote}
+          {" · Statut : silhouette provisoire issue du moteur existant, art à vérifier."}
+        </p>}
+      </fieldset>
+      <fieldset className={styles.group}>
+        <legend>Couverture des autres personnalisations</legend>
+        <p className={styles.note}>Les couleurs et certaines pièces fonctionnent déjà dans l'onglet Pièces. Les variantes listées ci-dessous restent des travaux graphiques ou des systèmes à créer. « Extension du jeu » désigne une séparation plus fine que les menus PHG officiels.</p>
+        <ul data-phg-gap-list>
+          {PHG_COSMETIC_GAPS_V177.map(item => <li key={item.id} data-gap-status={item.status}>
+            <strong>{item.label}</strong> — {item.status === "existing-partial" ? "Partiel" : "À produire"}
+            {" · "}{item.missing}
+            {" ("}{item.origin === "project-expansion" ? "extension du jeu" : "catégorie PHG"}{")"}
+          </li>)}
+        </ul>
       </fieldset>
     </div>}
 
