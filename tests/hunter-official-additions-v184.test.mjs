@@ -7,7 +7,7 @@ const root = new URL("../", import.meta.url).pathname;
 const entry = [
   'export { HUNTER_OFFICIAL_ADDITIONS_V184 } from "./app/game/hunterOfficialAdditionsV184.ts";',
   'export { HUNTER_OFFICIAL_ASSEMBLIES_V184 } from "./app/game/hunterOfficialAssembliesV184.ts";',
-  'export { HUNTER_OFFICIAL_VARIANTS_V181, officialVariantByIdV181, applyHunterOfficialVariantV181, normalizeOfficialSelectionsV181 } from "./app/game/hunterOfficialVariantsV181.ts";',
+  'export { HUNTER_OFFICIAL_VARIANTS_V181, officialVariantByIdV181, hunterOfficialContinuityV184, applyHunterOfficialVariantV181, normalizeOfficialSelectionsV181 } from "./app/game/hunterOfficialVariantsV181.ts";',
   'export { HUNTER_OFFICIAL_ASSEMBLIES_V183, applyHunterOfficialAssemblyV183, officialAssemblyCompletionV183 } from "./app/game/hunterOfficialAssembliesV183.ts";',
   'export { defaultSave, normalizeHunterAppearanceV146 } from "./app/game/save.ts";',
 ].join("\n");
@@ -116,4 +116,31 @@ test("V184 CSV catalog is synchronized and the frontend distinguishes PHG and un
   assert(art.includes("Abyss"));
   assert(art.includes("Prehistoric Mace"));
   assert(art.includes("Crossbolt"));
+});
+
+test("V184 catalog separates film continuity from licensed toy, game, comic and crossover", () => {
+  const entries = api.HUNTER_OFFICIAL_VARIANTS_V181;
+  const locate = check => {
+    const found = entries.find(check);
+    assert(found, "required source entry not found");
+    return found;
+  };
+  const classes = new Map([
+    [locate(x => x.id === "biomask-necajungle-jungle-hunter-1987"), "licensed-figure"],
+    [locate(x => x.id.startsWith("film-prey-2022-")), "screen-film"],
+    [locate(x => x.id.startsWith("v182-kwei-")), "licensed-figure"],
+    [locate(x => x.id.startsWith("v184-masks-")), "licensed-game"],
+    [locate(x => x.id.startsWith("v183-sinestro-")), "crossover"],
+    [locate(x => x.id.startsWith("v183-emissary1-")), "screen-deleted"],
+    [locate(x => x.id.startsWith("v183-ahab-")), "comic-expanded"],
+  ]);
+  for (const [item, expected] of classes) {
+    assert.equal(api.hunterOfficialContinuityV184(item), expected, item.id);
+  }
+  for (const item of entries) {
+    assert([
+      "licensed-figure", "licensed-game", "screen-film",
+      "screen-deleted", "comic-expanded", "crossover",
+    ].includes(api.hunterOfficialContinuityV184(item)), item.id);
+  }
 });
