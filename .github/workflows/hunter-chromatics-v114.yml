@@ -173,9 +173,13 @@ jobs:
             /scripts/validate-phg-materials-v113.py
             /public/game/imports/v85/drive-latest/
             /public/game/assets/v113/phg/
+            /package.json
+            /package-lock.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
+      - name: Install locked dependencies for TypeScript-backed source tests
+        run: npm ci --no-audit --no-fund
       - name: Audit all 44 original local files by SHA and PNG header
         run: python3 scripts/validate-phg-materials-v113.py
       - name: Validate V120 installed-file safety and source catalog
