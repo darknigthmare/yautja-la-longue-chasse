@@ -22,8 +22,8 @@ Cette passe complète le [pack V180 de 40 PNG](../phg-v180/README.md) et la [bib
 - [Aperçu du pack V181](https://drive.google.com/file/d/1lpfMsASWrFHhMuNjH4oe9MSo-oodYhdg/view?usp=drivesdk).
 - [Berserker féminin master PNG](https://drive.google.com/file/d/13sK7Jms2nUjP-XUSh5OOoTDVJ0b7Xtft/view?usp=drivesdk) et [aperçu rig 256×384](https://drive.google.com/file/d/1m1iTVGxwV7JxM2kWGcaLJ3AncLnd187q/view?usp=drivesdk).
 - Copie binaire en **5 blobs Git** : `art-source/phg-v181/archive/YAUTJA_PHG_V181_DRAFT.zip.part01` à `part05`.
-- Taille exacte : **2 756 871 octets**, parties 1–4 de **589 824 octets**, dernière de **397 575 octets**.
-- **SHA-256 attendu** : `4381a0fc38c834ebed89bea65c8270b2e29218846869f635ca445b08135a16f4`.
+- Taille exacte : **2 732 943 octets**, parties 1–4 de **589 824 octets**, dernière de **373 647 octets**.
+- **SHA-256 attendu** : `e7eeb72b3e290158276f25b38a3896fa79c5428762a1043c99a9dc5e7338da27`.
 - Manifest individuel `manifest-v181.json` contenu dans le ZIP : nom, dimensions, alpha, provenance et empreinte SHA-256 des 15 PNG.
 
 Commandes :
