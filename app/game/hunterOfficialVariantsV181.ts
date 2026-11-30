@@ -2387,13 +2387,13 @@ export function applyHunterOfficialVariantV181(
       // Existing armor also has shoulder and belts; never claim one uniform
       // material is a pixel-exact shader of a specific PHG class.
       const previous = appearance.piecesV146?.shoulder;
-      next.piecesV146.shoulder = {
+      next.piecesV146 = { ...(next.piecesV146 ?? {}), shoulder: {
         primary: variant.tint.hex,
         secondary: previous?.secondary ?? null,
         accent: previous?.accent ?? null,
         light: previous?.light ?? null,
         ...(previous?.finish ? { finish: previous.finish } : {}),
-      };
+      } };
     }
   }
   return next;
