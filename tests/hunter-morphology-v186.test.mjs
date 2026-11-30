@@ -8,7 +8,7 @@ const entry = [
   'export * from "./app/game/hunterRigBodyBuildV186.ts";',
   'export { HUNTER_MORPHOLOGY_PROFILES_V186 } from "./app/game/hunterMorphologyProfilesV186.ts";',
   'export { HUNTER_OFFICIAL_ADDITIONS_V186 } from "./app/game/hunterOfficialAdditionsV186.ts";',
-  'export { HUNTER_MORPHOLOGY_PROFILES_V185, applyHunterMorphologyProfileV185, normalizeHunterMorphologyProfileV185, hunterPartMatchesMorphologyV185 } from "./app/game/hunterMorphologyProfilesV185.ts";',
+  'export { HUNTER_MORPHOLOGY_PROFILES_V185, HUNTER_MORPH_PROFILE_KIND_LABELS_V186, applyHunterMorphologyProfileV185, normalizeHunterMorphologyProfileV185, hunterPartMatchesMorphologyV185 } from "./app/game/hunterMorphologyProfilesV185.ts";',
   'export { HUNTER_OFFICIAL_VARIANTS_V181, applyHunterOfficialVariantV181 } from "./app/game/hunterOfficialVariantsV181.ts";',
   'export { defaultSave, normalizeHunterAppearanceV146 } from "./app/game/save.ts";',
 ].join("\n");
@@ -27,6 +27,8 @@ test("V186 adds Wasp and armored Lost as character or gear variants, never as he
   assert(wasp && lost);
   assert.equal(wasp.classType, "licensed-figure-individual");
   assert.equal(lost.classType, "costume-variation");
+  assert.match(api.HUNTER_MORPH_PROFILE_KIND_LABELS_V186[lost.classType], /Variante d.armure/);
+  assert.match(api.HUNTER_MORPH_PROFILE_KIND_LABELS_V186[wasp.classType], /figurine licenciée/);
   assert.equal(wasp.bodyMorphId, "classic");
   assert.equal(lost.bodyMorphId, "classic");
   assert.match(wasp.notes, /fan-film Batman: Dead End/);
@@ -104,6 +106,9 @@ test("V186 only customization calls body-build transform, all other rig usages a
   assert.equal((client.match(/previewBodyBuildV186=\{previewBodyBuildV186\}/g) ?? []).length, 1);
   assert.match(client, /Comparer les corpulences \(simulation\)/);
   assert.match(archive, /Variantes NECA V186 \(7\)/);
+  const look = read("app/game/HunterLookBasics.tsx");
+  assert.match(look, /Nature du profil/);
+  assert.match(look, /HUNTER_MORPH_PROFILE_KIND_LABELS_V186/);
 });
 
 test("V186 19 profiles, 406 source parts and 260 art-angle tasks retain unique IDs", () => {
