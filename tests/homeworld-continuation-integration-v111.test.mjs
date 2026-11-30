@@ -180,8 +180,17 @@ test('V111 actual interact refuses an available doorway while A carries the frag
   assert.equal(env.continuationDraftRefV111.current.receipt.study.receipt.carrier,'fragment');
   assert.equal(api.nearestHomeworldDoorV77('0',env.actorRef.current)?.id,building.id,'the real doorway is available before interacting');
   assert.equal(api.nearestHomeworldConnectorV77('0',env.actorRef.current),null);
-  Object.assign(env,qa.load('app/game/systems/homeworldCartographyDefinitionV105.ts'),qa.load('app/game/systems/homeworldCntlipPhysicalV77.ts'),{
-    cargoMigrationPendingRefV108:{current:false},dialogStateRef:{current:null},
+  // Bind the live O6/youth interaction helpers added since the original
+  // V111 fixture. Do not stub their decisions; unexpected dispatches fail.
+  const newerInteractions = Object.assign({}, ...[
+    'originTownBellPlacesO6','originHorizonsO6','originTwilightReturnO6',
+    'originRivalRacePlaceO6','originRivalRaceO6','originLittleTrailO6',
+    'youthCityPlacesM003','youthCityStreetM003','youthCityGuideM003','youthCityErrandV172',
+  ].map(name=>qa.load('app/game/systems/'+name+'.ts')));
+  Object.assign(env,qa.load('app/game/systems/homeworldCartographyDefinitionV105.ts'),qa.load('app/game/systems/homeworldCntlipPhysicalV77.ts'),newerInteractions,{
+    cargoMigrationPendingRefV108:{current:false},dialogStateRef:{current:null},youthWelcome:false,
+    submitTownBellO6(){events.push('town-bell');},submitHorizonO6(){events.push('horizon');},
+    submitTwilightReturnO6(){events.push('twilight');},startWorkshopTrialO6(){events.push('workshop');},
     clearInputs(){env.cleared=(env.cleared??0)+1;},
     setActor(){events.push('move');},setDialog(){events.push('dialog');},
     enterInterior(id){events.push('enter:'+id);},exitInterior(){events.push('exit');},
