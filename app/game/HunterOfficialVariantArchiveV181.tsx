@@ -25,6 +25,23 @@ export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, 
   dos: "Dos et backpacks",
   trophee: "Trophées",
   arme: "Armes et accessoires",
+  faceplates: "Plaques d’expression faciale",
+  "masque-accessoire": "Masques et plaques amovibles",
+  "main-alternative": "Mains interchangeables",
+  "arme-secondaire": "Armes et formes secondaires",
+  gadget: "Gadgets et compagnons portés",
+  bouclier: "Boucliers",
+  mandibules: "Mandibules et crocs",
+  "tete-alternative": "Têtes complètes alternatives",
+  plastron: "Plastrons et zones lumineuses",
+  "armure-dos": "Armure dorsale",
+  "lames-poignet": "Lames de poignet",
+  anatomie: "Variantes anatomiques",
+  "bras-gauche": "Avant-bras gauche",
+  "bras-droit": "Avant-bras droit",
+  "epaule-gauche": "Épaule gauche",
+  "epaule-droite": "Épaule droite",
+  "dos-ornement": "Fourreaux et accessoires dorsaux",
 };
 
 const INTEGRATION_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {
@@ -84,7 +101,7 @@ export default function HunterOfficialVariantArchiveV181({
       Films, jeux et figurines : les références documentées sont regroupées par partie du corps.
       Les formes non dessinées sont enregistrables comme choix de référence, mais ne changent
       pas artificiellement le sprite actuellement visible. Seuls les modules locaux et les
-      études de teintes sont applicables immédiatement.
+      études de teintes et de matières déjà présentes sont applicables immédiatement.
     </p>
     <p className={styles.counts} role="status">
       <strong>{HUNTER_OFFICIAL_VARIANTS_V181.length}</strong> variantes recensées ·
