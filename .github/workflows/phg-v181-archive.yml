@@ -26,7 +26,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /art-source/phg-v181/archive/
-            /docs/customization/phg-v181/README.md
+            /docs/customization/phg-v181/
             /scripts/restore-phg-v181-candidates.mjs
             /tests/phg-v181-archive.test.mjs
             /public/game/assets/v181/draft/
