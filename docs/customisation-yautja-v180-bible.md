@@ -297,3 +297,7 @@ La [bible V184](customisation-yautja-v184-official-gaps.md) et son [delta de 12 
 ## V185 — profils morphologiques NECA, sans races fictives
 
 Voir la [bible V185](customisation-yautja-v185-neca-morphologie.md) : **17 profils source-bound** dont Spiked Tail, Hornhead, Alpha, Feral, Stalker, Ghost, Nightstorm, Clan Leader, Viper, Bionic et Stone Heart. Chaque profil conserve un proxy de silhouette V3 et ses différences anatomiques documentées ; la tresse-masse Spiked Tail n'est **pas une queue biologique** et l'armure Alpha issue des Amengi ne fait pas de lui une autre espèce. Le [delta de 37 pièces](customisation-yautja-v185-morphology-parts.csv) et les [228 tâches de calques à 4 vues](customisation-yautja-v185-art-angle-backlog.csv) sont **en attente d'illustration et validation**. Le [registre actuel](customisation-yautja-v181-source-inventory.csv) recense **399 fiches**, dont **350 sans sprite dédié**, sur 34 slots et 61 URL distinctes.
+
+## V186 — nouvelles figurines à ne pas transformer en espèces
+
+[Suite V186](customisation-yautja-v186-anatomie-qa.md) : Wasp (fan-film repris par NECA) et Armored Lost (nouvelle armure d'un membre de la Lost Tribe). Avec **19 profils de morphologie**, **406 références de pièces** et **260 tâches d'angles**, aucune de ces nouveautés ne représente un corps 1:1 terminé. Un commutateur de comparaison des corpulences utilise une légère échelle des cutouts V3 existants, sans toucher aux hitboxes ni aux sprites sauvegardés.
