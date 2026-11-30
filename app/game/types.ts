@@ -144,7 +144,7 @@ export type HunterOfficialSlotV181 =
   | "arme-secondaire" | "gadget" | "bouclier"
   | "mandibules" | "tete-alternative" | "plastron" | "armure-dos"
   | "lames-poignet" | "anatomie" | "bras-gauche" | "bras-droit"
-  | "epaule-gauche" | "epaule-droite" | "dos-ornement";
+  | "epaule-gauche" | "epaule-droite" | "dos-ornement" | "projectile";
 export type HunterOfficialSelectionsV181 = Partial<Record<HunterOfficialSlotV181, string>>;
 
 export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
