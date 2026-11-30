@@ -52,6 +52,12 @@ La [bible de livraison V181](customization/phg-v181/README.md) ajoute **15 fichi
 
 La [suite corrective de onze prompts haute définition V181](customization/phg-v181/PROMPTS_RECONSTRUCTION_HQ.md) précise séparément les vues du Berserker féminin, la main prothétique de Jotun, son Shock Gauntlet/onde et le bouclier, Crossbolt Gun et backpack de Feral.
 
+## V182 — Première étude isolée du Shock Gauntlet de Jotun
+
+La [réception V182](customization/phg-v182/README.md) ajoute **une illustration autonome** du Shock Gauntlet de Jotun avec alpha reconstitué, un aperçu 384×256 et huit découpes/masques/états lumineux *dérivés du même dessin* (10 PNG au total). L'archive GitHub (6 segments, SHA-256 `f345ca9cabe4a91841c221ad77d3efe2f2d29d7814fe0c4567f7f07da668fff3`) est disponible sur [Google Drive](https://drive.google.com/file/d/1TERQNhhIvuJfabIj5ug3CJvf9fDxA67U/view?usp=drivesdk). Le test `node scripts/restore-phg-v182-candidates.mjs --check` vise à prouver l'intégrité binaire, **pas la fidélité visuelle 1:1**.
+
+Un petit PNG `public/game/assets/v182/draft/jotun-shock-gauntlet-3q.png` est affiché dans la forge PHG pour revue seulement ; aucun objet de combat ni déblocage n'est activé. La main cybernétique de Jotun, les vraies manivelles articulées et le bouclier de Feral restent non produits isolément à cette étape (les autres essais d'image ont abouti à des planches).
+
 ## Éléments à produire en fidélité 1:1
 
 | Couche | État contrôlé dans le dépôt | Écart / travail P0 |
