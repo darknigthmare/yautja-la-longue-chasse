@@ -6845,7 +6845,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   ? "Référence enregistrée dans la tenue : sprite officiel non intégré."
                   : variant.integration === "etude-materiau-local"
                     ? officialMaterialAvailableV181(saveRef.current.appearance, variant)
-                      ? "Étude locale de biomask appliquée. Non certifiée 1:1."
+                      ? "Étude de matière existante appliquée. Non certifiée 1:1."
                       : "Référence biomask conservée : cette finition nécessite une classe Alpha ou Samurai compatible."
                   : variant.integration === "teinte-interpretee"
                     ? "Étude de teinte enregistrée. Palette adaptée, non 1:1."
