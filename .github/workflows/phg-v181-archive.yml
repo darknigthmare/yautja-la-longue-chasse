@@ -5,6 +5,8 @@ on:
     paths:
       - 'art-source/phg-v181/archive/**'
       - 'docs/customization/phg-v181/**'
+      - 'public/game/assets/v181/draft/**'
+      - 'app/game/HunterPieceForgeV146.tsx'
       - 'scripts/restore-phg-v181-candidates.mjs'
       - 'tests/phg-v181-archive.test.mjs'
       - '.github/workflows/phg-v181-archive.yml'
@@ -27,6 +29,8 @@ jobs:
             /docs/customization/phg-v181/README.md
             /scripts/restore-phg-v181-candidates.mjs
             /tests/phg-v181-archive.test.mjs
+            /public/game/assets/v181/draft/
+            /app/game/HunterPieceForgeV146.tsx
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
