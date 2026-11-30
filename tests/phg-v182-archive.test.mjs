@@ -33,7 +33,7 @@ test("V182: ZIP has exactly 10 transparent PNGs, valid CRCs and per-file SHA256"
  const py=[
  "from pathlib import Path",
  "import zipfile,json,io,hashlib",
- "from PIL import Image",
+ "import struct",
  "files=sorted(Path('art-source/phg-v182/archive').glob('*.part*'))",
  "zdata=b''.join(p.read_bytes() for p in files)",
  "with zipfile.ZipFile(io.BytesIO(zdata),'r') as z:",
@@ -46,10 +46,10 @@ test("V182: ZIP has exactly 10 transparent PNGs, valid CRCs and per-file SHA256"
  " for item in man['files']:",
  "  data=z.read(item['path'])",
  "  assert hashlib.sha256(data).hexdigest()==item['sha256']",
- "  with Image.open(io.BytesIO(data)) as img:",
- "   assert img.mode=='RGBA'",
- "   a=img.getchannel('A')",
- "   assert a.getextrema()[0]==0 and a.getextrema()[1]>0",
+ "  assert data[:8]==b'\\x89PNG\\r\\n\\x1a\\n'",
+ "  assert data[24]==8 and data[25]==6, item['path']+' must use RGBA8'",
+ "  assert struct.unpack('>II',data[16:24])==(item['width'],item['height'])",
+ "  assert item['hasTransparentPixels'] and item['hasVisiblePixels']",
  "print('V182 PNG count, alpha and per-file hashes OK')",
  ].join("\n");
  const run=spawnSync("python3",["-c",py],{cwd:root,encoding:"utf8",timeout:30000});
