@@ -5,7 +5,7 @@
 
 ## Résultat comptable
 
-Le [catalogue de production en code](../app/game/hunterOfficialVariantsV181.ts) recense **235 références de variantes de pièces et de teintes**, dont **148 fiches de jeu vidéo, 56 de figurines et 31 de film**. Ce ne sont **pas 235 nouveaux sprites**.
+Dans son état historique V181, le [catalogue de production en code](../app/game/hunterOfficialVariantsV181.ts) recensait **235 références de variantes de pièces et de teintes**, dont **148 fiches de jeu vidéo, 56 de figurines et 31 de film**. Ce ne sont **pas 235 nouveaux sprites**.
 
 | État de chaque fiche V181 | Nombre | Ce que l'atelier fait réellement |
 | --- | ---: | --- |
@@ -156,3 +156,10 @@ Prioriser le lot : **17 biomasks PHG absents**, les masques AVP 2010 Spartan/Lor
 **État final du registre : 235 fiches — 21 modules locaux, 15 matières originales installées, 13 simulations de teintes et 186 formes sans art spécifique.** Les fiches d'un média ne constituent pas toutes des pièces distinctes à produire : dédoublonner par calque, source, classe et vue avant génération.
 
 **Ne pas fusionner tant que la CI ciblée, les importations de sauvegardes et un parcours navigateur du configurateur ne sont pas contrôlés.**
+
+
+## Extension V182 — état actuel du registre partagé
+
+Depuis la passe V182, le tableau `HUNTER_OFFICIAL_VARIANTS_V181` concatène **67 références supplémentaires** conservées dans `hunterOfficialAdditionsV182.ts`, soit **302 fiches / 33 emplacements / 44 URL**. Le [CSV consolidé](customisation-yautja-v181-source-inventory.csv) suit le total actuel ; le [CSV V182](customisation-yautja-v182-new-variants.csv) isole la nouvelle passe. L'inventaire historique de 235 fiches ci-dessus reste lisible pour tracer les décisions V181 ; il n'est plus le total du moteur.
+
+**Répartition actuelle** : 21 réemplois de pièces, 15 études de matières déjà installées, 13 simulations de teintes et **253 références sans sprite dédié** (dont les 67 de cette passe). Nouvelle [bible V182 et ses sources fabricant/éditeur](customisation-yautja-v182-manufacturer-references.md). La documentation du jeu ne déclare toujours pas ces nouveaux accessoires comme reproductions 1:1.
