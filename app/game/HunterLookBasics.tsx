@@ -6,7 +6,7 @@ import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, MASK_OPTIONS,
 } from "./hunterLookOptions";
 import type { HunterAppearance, HunterMorphologyProfileIdV185 } from "./types";
-import { HUNTER_MORPHOLOGY_PROFILES_V185, hunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
+import { HUNTER_MORPHOLOGY_PROFILES_V185, HUNTER_MORPH_PROFILE_KIND_LABELS_V186, hunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import {
   HUNTER_LINEAGE_OPTIONS_V180, HUNTER_BODY_BUILD_OPTIONS_V180, hunterBuildAllowedV180,
   HUNTER_DREAD_ADORNMENTS_V180, HUNTER_FACE_MANDIBLES_V180, HUNTER_FACE_EYES_V180,
@@ -77,7 +77,7 @@ export default function HunterLookBasics({
   const selectedMorphologyV185 = hunterMorphologyProfileV185(appearance.morphologyProfileIdV185);
   const morphologyOptionsV185: readonly LookOption<HunterMorphologyProfileIdV185 | null>[] = [
     { id: null, label: "Sans référence anatomique particulière" },
-    ...HUNTER_MORPHOLOGY_PROFILES_V185.map(item => ({ id: item.id, label: item.label, detail: item.notes })),
+    ...HUNTER_MORPHOLOGY_PROFILES_V185.map(item => ({ id: item.id, label: HUNTER_MORPH_PROFILE_KIND_LABELS_V186[item.classType] + " · " + item.label, detail: item.notes })),
   ];
   const selectedBuild = HUNTER_BODY_BUILD_OPTIONS_V180.filter(option =>
     hunterBuildAllowedV180(appearance.bodyMorphId, option.id));
@@ -132,6 +132,9 @@ export default function HunterLookBasics({
           ne constitue pas une seconde biologie. La coiffure de Spiked Tail est une tresse
           à masse, pas une queue corporelle.</p>
         {selectedMorphologyV185 && <div className={styles.morphInfo}>
+          <p><strong>Nature du profil :</strong> {HUNTER_MORPH_PROFILE_KIND_LABELS_V186[selectedMorphologyV185.classType]}.
+            Ce n'est pas la preuve d'une sous-espèce Yautja.
+          </p>
           <p><strong>Gabarit actuellement utilisé :</strong> {selectedMorphologyV185.bodyMorphId}
             {" · "}approximation du rig existant, non certifiée 1:1.
           </p>
