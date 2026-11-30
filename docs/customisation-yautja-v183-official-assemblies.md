@@ -100,3 +100,8 @@ V183 livre le **premier niveau et le système de compositions persistantes**, sa
 ## V184 — nouveaux ensembles Feral documentaires
 
 Deux configurations Feral de [Hunting Grounds 3.00](customisation-yautja-v184-official-gaps.md) complètent les 14 ensembles d'origine : bouclier **replié** ou **déployé**, Crossbolt Gun et **carreau indépendant**, lance asymétrique, support sur le bras anatomique **gauche**. Il n'y a toujours pas de sprite 1:1 de ces nouvelles pièces. Les recettes V184 remplacent la sélection du bouclier dans **le même emplacement** ; elles ne portent pas deux boucliers à la fois. **Total : 16 ensembles documentaires**, **362 variantes source** et **313 références sans art dédié**.
+
+
+## V185 — morphotypes distincts des assemblages de costume
+
+Les [17 morphotypes NECA](customisation-yautja-v185-neca-morphologie.md) sont un champ source de l'apparence **séparé des 16 assemblages d'équipements**, et ne débloquent pas leurs armes. Les pièces déjà référencées pour Viper, Stone Heart, Clan Leader et Feral peuvent être retrouvées via le nouveau filtre morphologique ; les nouvelles pièces V185 restent des calques à dessiner. Le registre de pièces V180–V185 compte 399 références, dont 350 sans art dédié.
