@@ -38,6 +38,12 @@ La [bibliothèque de production des sprites V179](customization/phg-v179/README.
 
 Une [annexe NECA/Dark Horse](customization/phg-v179/PROMPTS_NECA_INTERMEDIAS_V179.md) ajoute **8 prompts sources inter-médias**, notamment Alpha figurine, Spiked Tail, Hornhead, Broken Tusk et Machiko (humaine). Ils ne sont pas intégrés abusivement au registre PHG. **Tous les états graphiques sont encore « à produire » ; aucune ressource générée n'est certifiée 1:1.**
 
+## V180 — Premier pack de candidats PNG publié dans la PR #232
+
+La [livraison V180 des sprites candidats](customization/phg-v180/README.md) contient **40 PNG isolés** : 5 morphologies prioritaires × 4 vues d'étude, 2 fichiers de Scout masculin (dont un master haute définition) et 18 équipements / calques détachés. Le ZIP complet est conservé en **11 segments binaires** dans `art-source/phg-v180/archive/` (6 040 784 octets, SHA-256 `4cb9ae024ebc011661d27301524f217cbee4195b116eccf785cd777fbbb6a459`) et en copie Google Drive. Reconstitution sans activer le jeu par `node scripts/restore-phg-v180-candidates.mjs --check` puis `--restore`.
+
+**Attention :** ces sprites sont des concepts générés et découpés, pas des reconstitutions 1:1 attestées. Vues extraites de petite planche, contours/alpha et anatomies à refaire en haute définition et à comparer aux sources PHG. N'utiliser ni `validated` ni `production-ready` pour eux. Le nouveau workflow V180 vérifie seulement les octets de l'archive.
+
 ## Éléments à produire en fidélité 1:1
 
 | Couche | État contrôlé dans le dépôt | Écart / travail P0 |
