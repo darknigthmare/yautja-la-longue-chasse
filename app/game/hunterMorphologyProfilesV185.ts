@@ -1,0 +1,359 @@
+/**
+ * V185 source-grounded Yautja morphotypes. These are NOT new biological
+ * species: Alpha is an individual wearing Amengi armor; Spiked Tail's rear
+ * "tail" is a braided dreadlock with mace; Hornhead horns are not proven
+ * hereditary. Existing V3 rigs are approximations, not certified 1:1 art.
+ */
+import type { HunterAppearance, HunterBodyMorphId, HunterMorphologyProfileIdV185 } from "./types";
+import { hunterBuildAllowedV180 } from "./hunterCustomizationV180";
+
+export type HunterMorphProfileClassV185 =
+  | "screen-family" | "screen-individual" | "licensed-founder"
+  | "kenner-individual" | "comic-individual" | "licensed-figure-individual"
+  | "game-class" | "game-individual";
+export interface HunterMorphProfileV185 {
+  readonly id: HunterMorphologyProfileIdV185;
+  readonly label: string;
+  readonly classType: HunterMorphProfileClassV185;
+  readonly origin: string;
+  readonly bodyMorphId: HunterBodyMorphId;
+  readonly notes: string;
+  readonly missingParts: readonly string[];
+  readonly sourceUrls: readonly string[];
+  readonly assetStatus: "reference-only-no-certified-1to1-rig";
+}
+export const HUNTER_MORPHOLOGY_PROFILES_V185: readonly HunterMorphProfileV185[] =
+  Object.freeze([
+  {
+    "id": "classic-jungle-screen",
+    "label": "Classique • Jungle Hunter (1987)",
+    "classType": "screen-family",
+    "bodyMorphId": "classic",
+    "origin": "film",
+    "notes": "Silhouette film adulte ; les pièces ne sont pas certifiées 1:1.",
+    "missingParts": [
+      "head-front-back",
+      "dreads-rear",
+      "backpack-film"
+    ],
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "super-berserker-screen",
+    "label": "Super Predator • Berserker (2010)",
+    "classType": "screen-family",
+    "bodyMorphId": "super",
+    "origin": "film",
+    "notes": "Gabarit lourd de Predators, pas une preuve que tout individu massif est un Super Predator.",
+    "missingParts": [
+      "cranial-volume",
+      "mandibles",
+      "armor"
+    ],
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predators"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "feral-prey-screen",
+    "label": "Feral • Prey (2022)",
+    "classType": "screen-individual",
+    "bodyMorphId": "feral",
+    "origin": "film",
+    "notes": "Individu au crâne et aux proportions distincts ; le gabarit local Feral n'est qu'une approximation.",
+    "missingParts": [
+      "unmasked-face",
+      "bone-mask",
+      "dread-roots",
+      "back"
+    ],
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/prey",
+      "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "alpha-neca-founder",
+    "label": "Alpha • Premier Chasseur (NECA / PHG)",
+    "classType": "licensed-founder",
+    "bodyMorphId": "classic",
+    "origin": "neca-phg",
+    "notes": "Alpha est un individu du récit NECA. L'armure insectoïde vient des Amengi, autre espèce.",
+    "missingParts": [
+      "amengi-shell",
+      "mask",
+      "bone-gauntlets"
+    ],
+    "sourceUrls": [
+      "https://www.avpgalaxy.net/2020/01/18/neca-officially-announces-the-ultimate-alpha-predator/",
+      "https://forum.predator.illfonic.com/t/patch-notes-1-14/12068"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "spiked-tail-kenner",
+    "label": "Spiked Tail • Kenner / NECA Series 16",
+    "classType": "kenner-individual",
+    "bodyMorphId": "classic",
+    "origin": "kenner-neca",
+    "notes": "Pas de queue biologique établie : longue tresse de dreadlocks avec masse suspendue.",
+    "missingParts": [
+      "cranial-spikes",
+      "braided-dreads-mace",
+      "mask",
+      "facial-mechanics"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/closer-look-predator-series-16-action-figures-a-kenner-tribute",
+      "https://www.oafe.net/yo/necapredkenst.php"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "hornhead-life-and-death",
+    "label": "Hornhead • Predator: Life & Death",
+    "classType": "comic-individual",
+    "bodyMorphId": "classic",
+    "origin": "comic-neca",
+    "notes": "Individu des comics, masque amovible et épée au dos. Origine héréditaire des cornes non prouvée.",
+    "missingParts": [
+      "head-mask",
+      "head-unmasked",
+      "sword",
+      "sheath"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "stalker-kenner-glow",
+    "label": "Stalker • Kenner / NECA Series 16",
+    "classType": "kenner-individual",
+    "bodyMorphId": "classic",
+    "origin": "kenner-neca",
+    "notes": "Figurine phosphorescente ; ce trait visuel et l'histoire de clan ne prouvent pas une race.",
+    "missingParts": [
+      "glow-surface",
+      "translucent-dreads",
+      "mask",
+      "folded-spears"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/closer-look-predator-series-16-action-figures-a-kenner-tribute",
+      "https://www.oafe.net/yo/necapredkenstalk.php"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "ghost-kenner-series16",
+    "label": "Ghost • Kenner / NECA Series 16",
+    "classType": "kenner-individual",
+    "bodyMorphId": "classic",
+    "origin": "kenner-neca",
+    "notes": "Costume et accessoires de Ghost, pas une espèce « Ghost ».",
+    "missingParts": [
+      "head-mask",
+      "armor",
+      "rear-dreads"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/closer-look-predator-series-16-action-figures-a-kenner-tribute"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "nightstorm-kenner",
+    "label": "Nightstorm • Kenner / NECA Series 10",
+    "classType": "kenner-individual",
+    "bodyMorphId": "super",
+    "origin": "kenner-neca",
+    "notes": "Silhouette de figurine ; armure dorée ne suffit pas à confirmer une sous-espèce.",
+    "missingParts": [
+      "mask",
+      "armor",
+      "dread-rear"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/174240327-closer-look-predators-series-10-action-figures"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "clan-leader-kenner",
+    "label": "Clan Leader • Kenner / NECA",
+    "classType": "kenner-individual",
+    "bodyMorphId": "super",
+    "origin": "kenner-neca",
+    "notes": "Tentacules d'équipement amovibles sur épaules OU poignets, pas membres biologiques.",
+    "missingParts": [
+      "mask",
+      "shoulder-tentacles",
+      "wrist-tentacles",
+      "back"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "viper-serpent-clan",
+    "label": "Viper • Serpent Clan (NECA)",
+    "classType": "licensed-figure-individual",
+    "bodyMorphId": "classic",
+    "origin": "neca",
+    "notes": "Deux gantelets à lames, un par bras ; individu et clan, pas espèce distincte.",
+    "missingParts": [
+      "head-mask",
+      "two-gauntlets",
+      "dreads"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "bionic-phg",
+    "label": "Bionic • Predator: Hunting Grounds",
+    "classType": "game-class",
+    "bodyMorphId": "classic",
+    "origin": "game",
+    "notes": "Prothèses associées à des blessures graves, pas une race cyborg.",
+    "missingParts": [
+      "face-mechanics",
+      "limbs",
+      "back-armor"
+    ],
+    "sourceUrls": [
+      "https://store.steampowered.com/app/1996830/Predator_Hunting_Grounds__Bionic_Predator_DLC_Pack/"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "stone-heart-borgia",
+    "label": "Stone Heart • Concrete Jungle",
+    "classType": "game-individual",
+    "bodyMorphId": "super",
+    "origin": "game-neca",
+    "notes": "Transformations imposées par Borgia Industries, pas morphologie naturelle.",
+    "missingParts": [
+      "giant-cyber-skeleton",
+      "head-led",
+      "chest-led",
+      "back-led"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/products/predator-7-scale-action-figure-concrete-jungle-stone-heart-predator"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "broken-tusk-dachande",
+    "label": "Broken Tusk • Aliens vs. Predator",
+    "classType": "comic-individual",
+    "bodyMorphId": "classic",
+    "origin": "comic-neca",
+    "notes": "Dachande, individu avec croc brisé ; ce n'est pas une race.",
+    "missingParts": [
+      "head-scar",
+      "mask",
+      "blades"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "hive-wars-kenner",
+    "label": "Hive Wars • Kenner / NECA Series 10",
+    "classType": "kenner-individual",
+    "bodyMorphId": "classic",
+    "origin": "kenner-neca",
+    "notes": "Sculpture de figurine liée aux chasses Xénomorphes, sans preuve de sous-espèce.",
+    "missingParts": [
+      "body",
+      "dreads",
+      "armor"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/174240327-closer-look-predators-series-10-action-figures"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "lava-planet-kenner",
+    "label": "Lava Planet • Kenner / NECA Series 10",
+    "classType": "kenner-individual",
+    "bodyMorphId": "classic",
+    "origin": "kenner-neca",
+    "notes": "Le milieu volcanique d'un jouet n'est pas une preuve de race biologique thermophile.",
+    "missingParts": [
+      "body",
+      "mask",
+      "armor"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/174240327-closer-look-predators-series-10-action-figures"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
+    "id": "cracked-tusk-kenner",
+    "label": "Cracked Tusk • Kenner / NECA Series 13",
+    "classType": "kenner-individual",
+    "bodyMorphId": "classic",
+    "origin": "kenner-neca",
+    "notes": "Variante de jouet : croc/casque et lance, non hérédité démontrée.",
+    "missingParts": [
+      "head-tusk",
+      "armor",
+      "spear"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  }
+]);
+
+export function hunterMorphologyProfileV185(id: unknown): HunterMorphProfileV185 | null {
+  if(typeof id!=="string")return null;
+  return HUNTER_MORPHOLOGY_PROFILES_V185.find(item=>item.id===id)??null;
+}
+export function normalizeHunterMorphologyProfileV185(
+  id: unknown, baseMorph: HunterBodyMorphId,
+): HunterMorphologyProfileIdV185 | undefined {
+  const profile=hunterMorphologyProfileV185(id);
+  return profile?.bodyMorphId===baseMorph?profile.id:undefined;
+}
+export function applyHunterMorphologyProfileV185(
+  appearance: HunterAppearance, id: HunterMorphologyProfileIdV185 | undefined,
+): HunterAppearance {
+  const profile=hunterMorphologyProfileV185(id);
+  if(!profile){
+    const next={...appearance,presetId:"custom" as const};
+    delete next.morphologyProfileIdV185;
+    return next;
+  }
+  const next: HunterAppearance={
+    ...appearance,presetId:"custom",morphologyProfileIdV185:profile.id,
+    bodyMorphId:profile.bodyMorphId,
+  };
+  if(next.bodyBuildIdV180&&!hunterBuildAllowedV180(next.bodyMorphId,next.bodyBuildIdV180))
+    delete next.bodyBuildIdV180;
+  return next;
+}
+export function compatibleMorphologyReferenceV185(
+  id: HunterMorphologyProfileIdV185 | undefined, baseMorph: HunterBodyMorphId,
+): HunterMorphologyProfileIdV185 | undefined {
+  return normalizeHunterMorphologyProfileV185(id,baseMorph);
+}
