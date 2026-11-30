@@ -6858,6 +6858,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     commitCustomizationV146(apply, confirmation);
                 } : undefined}
                 onCommit={commitCustomizationV146}
+                onOpenGauntletLocker={newGamePhase ? undefined : () => go("armory")}
               />
             </div>
             <div className="customization-layout">
