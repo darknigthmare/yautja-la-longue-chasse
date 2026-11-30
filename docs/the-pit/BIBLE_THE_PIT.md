@@ -14,6 +14,10 @@ La [bibliothèque de 106 prompts PHG et 8 annexes NECA](../customization/phg-v17
 
 L'[archive V180](../customization/phg-v180/README.md) fournit 40 PNG candidats détachés par vue ou équipement, rangés dans la PR #232 sous forme de 11 segments binaires vérifiés. Il s'agit d'une **base visuelle à reconstruire**, pas de nouveaux combattants animés. Les sprites extraits de petites planches manquent de détails et d'animation pour The PIT ; aucun frame ne doit être déclaré `validated` sans comparatif PHG / revue des pivots et des couches.
 
+### Nouveau Berserker féminin V181 — étude non jouable
+
+Le [lot V181](../customization/phg-v181/README.md) fournit un nouveau sprite composite 1024×1536 transparent en trois quarts, son aperçu 256×384 et 13 fragments d'équipement à faible résolution. Aucun des fichiers n'est relié à un moveset, une animation ou un atlas `validated` de The PIT. La voie d'intégration reste le découpage des articulations, les perspectives réelles, les pivots, les clips de locomotion et l'acceptation artistique sur références officielles ; l'aperçu dans la forge est un panneau d'étude uniquement.
+
 ## 1. Périmètre, sources et statuts
 
 ### Base vérifiée
