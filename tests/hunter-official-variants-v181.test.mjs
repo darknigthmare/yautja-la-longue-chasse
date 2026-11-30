@@ -29,11 +29,12 @@ test("V181 official media inventory includes publisher sources, film and NECA, a
     assert(api.HUNTER_OFFICIAL_SLOTS_V181.includes(item.slot), item.id);
     assert(/^https:\/\//.test(item.sourceUrl), item.id);
     assert(item.label.length >= 3);
-    assert(["reuse-module", "teinte-interpretee", "reference-a-illustrer"].includes(item.integration));
+    assert(["reuse-module", "teinte-interpretee", "etude-materiau-local", "reference-a-illustrer"].includes(item.integration));
     assert(item.integration !== "reuse-module" || item.native, item.id);
     assert(item.integration !== "teinte-interpretee" || /^#[0-9a-f]{6}$/i.test(item.tint?.hex ?? ""), item.id);
     assert(!item.native || item.integration === "reuse-module");
     assert(!item.tint || item.integration === "teinte-interpretee");
+    assert(!item.material || item.integration === "etude-materiau-local");
   }
 });
 
@@ -46,6 +47,7 @@ test("V181 catalog indexes source regions and modules without overwriting legacy
   assert(count("dos") >= 8);
   assert(count("prosthetique") >= 3);
   assert(count("masque-teinte") >= 10);
+  assert.equal(all.filter(x => x.integration === "etude-materiau-local").length, 8);
   assert(all.some(v => /tank/i.test(v.label) && v.slot === "predlocks"));
   assert(all.some(v => /jotun/i.test(v.label) && v.slot === "prosthetique"));
   assert(all.some(v => /lord/i.test(v.label) && v.slot === "biomask"));
@@ -88,6 +90,36 @@ test("V181 palette studies tint the correct visible piece while preserving fine 
   assert.equal(armorOut.piecesV146.chest.secondary, "#eeeeee");
   assert.equal(armorOut.piecesV146.biomask.primary, mask.tint.hex);
   assert.equal(original.piecesV146.shoulder.primary, "#aaaaaa");
+});
+
+test("V181 reuses V132 biomask study only on allowed Alpha/Samurai, not on unrelated hunters", () => {
+  const study = api.HUNTER_OFFICIAL_VARIANTS_V181.find(v => v.slot === "masque-teinte" && v.label === "Nova");
+  const ogre = api.HUNTER_OFFICIAL_VARIANTS_V181.find(v => v.slot === "masque-teinte" && v.label === "Ogre");
+  assert.equal(study.integration, "etude-materiau-local");
+  assert.equal(study.material.id, "phg-study-v132-nova");
+  assert.equal(ogre.material.id, "phg-study-v131-alpha-ogre-biomask");
+  const standard = api.defaultSave().appearance;
+  assert.equal(api.officialMaterialAvailableV181(standard, study), false);
+  const skipped = api.applyHunterOfficialVariantV181(standard, study.id);
+  assert.equal(skipped.officialSelectionsV181["masque-teinte"], study.id);
+  assert.equal(skipped.biomaskId, standard.biomaskId);
+  assert.equal(skipped.chromaticsV113.maskMaterialId, standard.chromaticsV113.maskMaterialId);
+  const alpha = {
+    ...standard, presetId: "alpha", biomaskId: "feral",
+    piecesV146: { biomask: { primary: "#ffeedd", secondary: "#aacc88", accent: null, light: null } },
+  };
+  assert.equal(api.officialMaterialAvailableV181(alpha, study), true);
+  assert.equal(api.officialMaterialAvailableV181(alpha, ogre), true);
+  const applied = api.applyHunterOfficialVariantV181(alpha, study.id);
+  assert.equal(applied.chromaticsV113.maskMaterialId, study.material.id);
+  assert.equal(applied.chromaticsV113.maskHex, null);
+  assert.equal(applied.chromaticsV113.maskOriginId, "alpha");
+  assert.equal(applied.piecesV146.biomask.primary, null);
+  assert.equal(applied.piecesV146.biomask.secondary, "#aacc88");
+  assert.equal(alpha.piecesV146.biomask.primary, "#ffeedd");
+  const samurai = { ...standard, presetId: "samurai", biomaskId: "celtic" };
+  assert.equal(api.officialMaterialAvailableV181(samurai, study), true);
+  assert.equal(api.officialMaterialAvailableV181(samurai, ogre), false);
 });
 
 test("V181 reference-only selection persists without pretending to change rendered body or mask", () => {
