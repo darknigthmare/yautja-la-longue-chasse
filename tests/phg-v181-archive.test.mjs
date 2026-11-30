@@ -49,3 +49,16 @@ test("V181 preview is a transparent 256x384 PNG displayed as draft, not an equip
  assert.match(forge,/non sélectionnable/);
  assert.match(forge,/ne remplace pas la Huntress actuellement affichée/);
 });
+
+test("V181: one-asset-per-output rebuild prompts cover 11 separate original classes and gear states",async()=>{
+ const doc=await readFile(join(root,"docs/customization/phg-v181/PROMPTS_RECONSTRUCTION_HQ.md"),"utf8");
+ const count=(doc.match(/^## \d+\. /gm)||[]).length;
+ assert.equal(count,11);
+ for(const name of ["berserker-f-front-unmasked","berserker-f-profile-left","berserker-f-profile-right",
+  "berserker-f-back","jotun-cyber-hand","jotun-shock-gauntlet","jotun-sonic-wave",
+  "feral-shield-folded","feral-shield-deployed","feral-crossbolt-gun","backpack-true-rear-harness"]){
+  assert.ok(doc.includes(name),name);
+ }
+ assert.match(doc,/UN SEUL ASSET PAR IMAGE/);
+ assert.match(doc,/aucun.*validated/i);
+});
