@@ -44,6 +44,8 @@ La [bible détaillée PHG et NECA](docs/customization/phg-v179/README.md) contie
 
 La [livraison graphique V180](docs/customization/phg-v180/README.md) archive **40 PNG candidats** (5 références PHG en quatre orientations, 2 vues Scout M supplémentaires et 18 accessoires) sous forme de 11 segments reconstituables, sans import automatique de sprites non validés dans le jeu.
 
+La [suite V181](docs/customization/phg-v181/README.md) ajoute **15 fichiers PNG candidats** (nouvelle illustration en pied Berserker féminin, un aperçu adapté au rig et 13 petites études d'équipement), archivés dans la PR sous cinq segments SHA-vérifiables. Un aperçu explicitement **non validé** est consultable dans la forge sans modification du chasseur jouable.
+
 ## Guerres territoriales — lot V96
 
 Le mode **Guerres des clans** propose désormais 30 fronts indépendants :
