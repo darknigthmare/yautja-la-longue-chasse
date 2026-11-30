@@ -5,7 +5,8 @@
  * It exposes kit conflicts and attachment choices while separate rear-facing
  * sprite sheets are queued for the art pipeline.
  */
-import type { HunterAppearance, WeaponId } from "./types";
+import type { HunterAppearance, HunterOfficialSlotV181, WeaponId } from "./types";
+import { HUNTER_OFFICIAL_SLOTS_V181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
 import { HUNTER_BACKPACKS_V180, HUNTER_BACK_ARMORS_V180,
   HUNTER_DREAD_ADORNMENTS_V180 } from "./hunterCustomizationV180";
 import styles from "./HunterRearInspectionV180.module.css";
@@ -19,6 +20,26 @@ interface Props {
 const labelOf = (items: readonly { id: string; label: string }[], id: string) =>
   items.find(item => item.id === id)?.label ?? id;
 
+/** Location markers are TECHNICAL anchors, not drawn reproductions of licensed parts. */
+export const HUNTER_REAR_REFERENCE_ANCHORS_V182: Partial<
+  Record<HunterOfficialSlotV181, { readonly x: number; readonly y: number }>
+> = {
+  dos: { x: 139, y: 207 },
+  "dos-ornement": { x: 126, y: 243 },
+  "armure-dos": { x: 144, y: 158 },
+  "bras-gauche": { x: 72, y: 180 },
+  "bras-droit": { x: 208, y: 180 },
+  "epaule-gauche": { x: 83, y: 123 },
+  "epaule-droite": { x: 195, y: 123 },
+  gauntlet: { x: 212, y: 193 },
+  bouclier: { x: 223, y: 207 },
+  "lames-poignet": { x: 75, y: 208 },
+  plastron: { x: 141, y: 142 },
+  plasmacaster: { x: 220, y: 84 },
+  "main-alternative": { x: 72, y: 215 },
+  gadget: { x: 141, y: 254 },
+};
+
 export default function HunterRearInspectionV180({ appearance, weaponIds, size = "min(88%, 440px)" }: Props) {
   const backpack = appearance.backpackIdV180 ?? "none";
   const backArmor = appearance.backArmorIdV180 ?? "none";
@@ -27,6 +48,12 @@ export default function HunterRearInspectionV180({ appearance, weaponIds, size =
   const cyber = appearance.cyberneticsV180 ?? {};
   const limbs = (["leftArm", "rightArm", "leftLeg", "rightLeg"] as const)
     .filter(slot => cyber[slot] && cyber[slot] !== "none");
+  const officialReferences = HUNTER_OFFICIAL_SLOTS_V181.flatMap(slot => {
+    const source = officialVariantByIdV181(appearance.officialSelectionsV181?.[slot]);
+    return source?.slot === slot ? [source] : [];
+  });
+  const anchoredReferences = officialReferences.filter(item =>
+    HUNTER_REAR_REFERENCE_ANCHORS_V182[item.slot] !== undefined).slice(0, 12);
   return <section className={styles.root} style={{ width: size }} data-hunter-rear-inspection-v180
     aria-label="Inspection de l'équipement dorsal du Yautja">
     <div className={styles.stage} role="img" aria-label={
@@ -91,6 +118,15 @@ export default function HunterRearInspectionV180({ appearance, weaponIds, size =
           fill="#93a6a2" stroke="#e0d4a0" strokeWidth="2" />}
         {limbs.includes("rightLeg") && <path d="M164 328 L184 327 L180 392 L171 394 Z"
           fill="#93a6a2" stroke="#e0d4a0" strokeWidth="2" />}
+        {/* Numbered anchors show WHERE planned items would attach, never their missing geometry. */}
+        {anchoredReferences.map((part, index) => {
+          const marker = HUNTER_REAR_REFERENCE_ANCHORS_V182[part.slot]!;
+          return <g key={part.id} data-rear-reference-anchor={part.slot}>
+            <circle cx={marker.x} cy={marker.y} r={11} fill="#172724" stroke="#e0c792" strokeWidth={2} />
+            <text x={marker.x} y={marker.y + 3.5} fill="#f4e8c8"
+              fontSize={10} fontWeight="bold" textAnchor="middle">{index + 1}</text>
+          </g>;
+        })}
         <g stroke="#d8c99d" strokeWidth="1.5" opacity=".9">
           <path d="M178 208 L248 228" /><path d="M193 128 L247 145" />
           <path d="M138 290 L44 310" />
@@ -110,6 +146,23 @@ export default function HunterRearInspectionV180({ appearance, weaponIds, size =
       <span>Parure des mèches : {labelOf(HUNTER_DREAD_ADORNMENTS_V180, dreads)}</span>
       <span>Prothèses de membres : {limbs.length ? limbs.length : "aucune"}</span>
     </div>
+    {officialReferences.length > 0 && <section className={styles.references}
+      aria-label="Références officielles portées ou étudiées sur cette tenue">
+      <strong>{officialReferences.length} référence(s) de pièces sélectionnée(s)</strong>
+      <p>Les numéros dans le schéma indiquent uniquement une position de fixation
+        approximative. Aucun nouveau sprite 1:1 n&apos;est dessiné par ces repères.</p>
+      <ol>
+        {officialReferences.map(item => {
+          const index = anchoredReferences.findIndex(part => part.id === item.id);
+          return <li key={item.id}>
+            <span>{index < 0 ? "•" : "#" + (index + 1)} · {item.label}</span>
+            <small>{item.integration === "reference-a-illustrer"
+              ? "À illustrer · position indicative" : "Étude ou module local"}</small>
+            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Source</a>
+          </li>;
+        })}
+      </ol>
+    </section>}
     <p className={styles.warning}>Schéma d&apos;implantation, pas un sprite de dos 1:1.
       Les sprites arrière complets doivent encore être dessinés et contrôlés,
       notamment les attaches du plasmacaster, le filet, les dreadlocks et les occultations d&apos;armure.</p>
