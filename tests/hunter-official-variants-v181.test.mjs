@@ -20,7 +20,7 @@ test("V181 official media inventory includes publisher sources, film and NECA, a
   const items = api.HUNTER_OFFICIAL_VARIANTS_V181;
   assert(items.length >= 220);
   assert.equal(new Set(items.map(item => item.id)).size, items.length);
-  assert.equal(items.length, 350);
+  assert(items.length >= 350, 'historical V183 catalog entries must survive newer additions');
   const media = new Set(items.map(item => item.media));
   assert(media.has("jeu")); assert(media.has("figurine")); assert(media.has("film"));
   const sourceKinds = new Set(items.map(item => item.sourceLevel));
