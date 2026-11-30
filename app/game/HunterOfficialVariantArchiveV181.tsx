@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import {
-  HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_VARIANTS_V181,
+  HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_VARIANTS_V181, officialMaterialAvailableV181,
   type HunterOfficialIntegrationV181, type HunterOfficialMediaV181,
 } from "./hunterOfficialVariantsV181";
 import styles from "./HunterOfficialVariantArchiveV181.module.css";
@@ -30,12 +30,14 @@ export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, 
 const INTEGRATION_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {
   "reuse-module": "Module local disponible",
   "teinte-interpretee": "Étude de teinte applicable",
+  "etude-materiau-local": "Matière locale V131/V132 déjà installée (classe requise)",
   "reference-a-illustrer": "Sprite spécifique manquant",
 };
 
 const APPLY_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {
   "reuse-module": "Appliquer la pièce",
   "teinte-interpretee": "Appliquer la teinte",
+  "etude-materiau-local": "Appliquer l’étude locale",
   "reference-a-illustrer": "Conserver comme référence",
 };
 
@@ -88,6 +90,7 @@ export default function HunterOfficialVariantArchiveV181({
       <strong>{HUNTER_OFFICIAL_VARIANTS_V181.length}</strong> variantes recensées ·
       {" "}{count("reuse-module")} modules réutilisables ·
       {" "}{count("teinte-interpretee")} palettes simulées ·
+      {" "}{count("etude-materiau-local")} études de matières déjà intégrées ·
       {" "}{count("reference-a-illustrer")} pièces à illustrer
     </p>
     <div className={styles.filters}>
@@ -119,6 +122,7 @@ export default function HunterOfficialVariantArchiveV181({
           <option value="all">Tous les états</option>
           <option value="reuse-module">Module local disponible</option>
           <option value="teinte-interpretee">Étude de teinte applicable</option>
+          <option value="etude-materiau-local">Matière existante, compatibilité de classe</option>
           <option value="reference-a-illustrer">Sprite spécifique manquant</option>
         </select>
       </label>
@@ -128,6 +132,7 @@ export default function HunterOfficialVariantArchiveV181({
     <div className={styles.items}>
       {filtered.slice(0, limit).map(item => {
         const selected = appearance.officialSelectionsV181?.[item.slot] === item.id;
+        const canUseMaterial = item.integration !== "etude-materiau-local" || officialMaterialAvailableV181(appearance, item);
         return <article key={item.id} className={styles.item} data-official-part-slot={item.slot}
           data-visual-integration={item.integration}>
           <div className={styles.itemHead}>
@@ -136,11 +141,11 @@ export default function HunterOfficialVariantArchiveV181({
           </div>
           <p>{item.sourceTitle} · {item.media} · {item.sourceLevel === "catalogue-secondaire" ?
             "catalogue secondaire" : "source éditeur/fabricant"}</p>
-          <p className={styles.integration}>{INTEGRATION_LABELS[item.integration]}</p>
+          <p className={styles.integration}>{INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Non compatible avec le biomask actuel ; référence seule"}</p>
           <p>{item.note}</p>
           <div className={styles.actions}>
             <button type="button" disabled={disabled || selected} onClick={() => onApply(item.id)}>
-              {selected ? "Sélection enregistrée" : APPLY_LABELS[item.integration]}
+              {selected ? "Sélection enregistrée" : canUseMaterial ? APPLY_LABELS[item.integration] : "Conserver comme référence"}
             </button>
             <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer"
               aria-label={"Ouvrir la référence de " + item.label}>Voir la référence</a>
