@@ -1,0 +1,119 @@
+{
+  "schema": "phg-sprite-production-state-v182",
+  "revisionDate": "2026-11-30",
+  "project": "Yautja — La Longue Chasse / The PIT",
+  "pullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/232",
+  "statements": {
+    "archivePngFiles": {
+      "v180": 40,
+      "v181": 15,
+      "v182": 10,
+      "total": 65
+    },
+    "uniqueAuthoredSourceConceptsNotAllCountedSeparately": [
+      "V180 Scout M HQ",
+      "V181 Berserker F HQ",
+      "V182 Jotun Shock Gauntlet composite HQ"
+    ],
+    "certifiedPhg1to1SpriteCount": 0,
+    "animationReadyCount": 0,
+    "gameplayIntegratedNewArtCount": 0,
+    "importantDistinction": "Number of PNG files includes crops, previews, illumination variants and low-resolution extracted contact sheets. It is NOT the number of independent approved artwork frames."
+  },
+  "packs": [
+    {
+      "version": "V180",
+      "archive": "YAUTJA_PHG_V180_SPRITES_DRAFT.zip",
+      "sizeBytes": 6040784,
+      "sha256": "4cb9ae024ebc011661d27301524f217cbee4195b116eccf785cd777fbbb6a459",
+      "gitParts": 11,
+      "gameplayAllowed": false,
+      "visualStatus": "draft"
+    },
+    {
+      "version": "V181",
+      "archive": "YAUTJA_PHG_V181_DRAFT.zip",
+      "sizeBytes": 2732943,
+      "sha256": "e7eeb72b3e290158276f25b38a3896fa79c5428762a1043c99a9dc5e7338da27",
+      "gitParts": 5,
+      "gameplayAllowed": false,
+      "visualStatus": "draft"
+    },
+    {
+      "version": "V182",
+      "archive": "YAUTJA_PHG_V182_JOTUN_SHOCK_GAUNTLET_DRAFT.zip",
+      "sizeBytes": 3454724,
+      "sha256": "f345ca9cabe4a91841c221ad77d3efe2f2d29d7814fe0c4567f7f07da668fff3",
+      "gitParts": 6,
+      "gameplayAllowed": false,
+      "visualStatus": "draft"
+    }
+  ],
+  "priorityQueue": [
+    {
+      "id": "jotun-cyber-hand",
+      "status": "missing-individual-art",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+      "required": "actual cybernetic hand only; each joint separate; physical source capture",
+      "blockedOn": "matching PHG screenshot and isolated single-subject image"
+    },
+    {
+      "id": "jotun-shock-gauntlet",
+      "status": "draft-3q-composite-only",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+      "required": "true opposed views, mechanical lever under-surfaces, clamp rig, ultrasound effect separate",
+      "existing": "public/game/assets/v182/draft/jotun-shock-gauntlet-3q.png; archive V182"
+    },
+    {
+      "id": "feral-shield-folded",
+      "status": "missing-individual-art",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-1-0/34699",
+      "required": "Feral left-arm hinge and folded shield, one isolated transparent image",
+      "blockedOn": "matching PHG close-up"
+    },
+    {
+      "id": "feral-shield-deployed",
+      "status": "missing-individual-art",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-1-0/34699",
+      "required": "same geometry as folded, 0% 25% 50% 75% 100%, emitter and impact VFX separate"
+    },
+    {
+      "id": "feral-crossbolt-gun",
+      "status": "missing-individual-art",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-1-0/34699",
+      "required": "gun alone plus separate guided Crossbolt Arrow and independent FX"
+    },
+    {
+      "id": "feral-spear",
+      "status": "missing-individual-art",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-1-0/34699",
+      "required": "asymmetric blunt back and barbed front; one full frame uncut"
+    },
+    {
+      "id": "berserker-f-orthographic",
+      "status": "partially-draft",
+      "sourceUrl": "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+      "existing": "V181 3/4 isolated master and V180 small contact-sheet-derived views",
+      "required": "new front, right, left and true back independently rendered full-body plus anatomical parts"
+    },
+    {
+      "id": "scout-adult-f",
+      "status": "contact-sheet-derived-only",
+      "sourceUrl": "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+      "required": "full-res individual orthographic sprites and equipment"
+    },
+    {
+      "id": "backpack-rear",
+      "status": "low-resolution-concept-only",
+      "required": "confirmed source per character; true back plane, independent straps and caster cables; no universal backpack if absent"
+    }
+  ],
+  "nextAdmissionChecks": [
+    "Record an actual reference screenshot (or timecode) for same class/skin/equipment and orientation",
+    "Generate exactly one independent transparent object per file, without typography or additional objects",
+    "Check full silhouette, background transparency and consistency of bone pivots in 256x384 rig",
+    "Require human visually reviewed side/front/back and actual animated sequences",
+    "Do not change atlas status to validated without provenance and comparison",
+    "Keep the preview draft non-equippable, without gameplay stats"
+  ]
+}
