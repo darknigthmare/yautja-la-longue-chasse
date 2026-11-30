@@ -430,6 +430,18 @@ export default function HunterPieceForgeV146({
           {" · Statut : silhouette provisoire issue du moteur existant, art à vérifier."}
         </p>}
       </fieldset>
+      <fieldset className={styles.group} data-phg-v181-candidate>
+        <legend>Berserker féminin — étude graphique V181 (non validée)</legend>
+        <p className={styles.note}>Un aperçu indépendant haute définition a été produit. Il ne remplace pas la Huntress actuellement affichée par le rig et ne prouve pas une correspondance visuelle 1:1 avec la classe PHG. La vue de dos, les pièces articulées et les animations sont encore manquantes.</p>
+        <figure className={styles.draftFigure}>
+          <img src="/game/assets/v181/draft/berserker-f-3q-unmasked.png"
+            width={256} height={384} loading="lazy"
+            alt="Concept Berserker féminin en trois quarts, sans masque, non certifié PHG 1:1" />
+          <figcaption>Concept isolé V181 · trois quarts · non sélectionnable · sprite draft</figcaption>
+        </figure>
+        <p className={styles.note}><a href="https://drive.google.com/file/d/1Qn3ylzDkb6pf5liW_vFZay5AYwDjMgSN/view?usp=drivesdk"
+          target="_blank" rel="noopener noreferrer">Consulter les 15 PNG du lot V181</a> — haute définition et études détachées, réservées à la production artistique.</p>
+      </fieldset>
       <fieldset className={styles.group}>
         <legend>Couverture des autres personnalisations</legend>
         <p className={styles.note}>Les couleurs et certaines pièces fonctionnent déjà dans l'onglet Pièces. Les variantes listées ci-dessous restent des travaux graphiques ou des systèmes à créer. « Extension du jeu » désigne une séparation plus fine que les menus PHG officiels.</p>
