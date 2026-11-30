@@ -14,6 +14,8 @@ Cette livraison découpe les **106 unités de prompts PHG** en quatre chapitres.
 | [Armes, accessoires et FX séparés](PROMPTS_ARMES_VFX_V179.md) | 12 | Feral Crossbolt Gun/Arrow/Shield/Spear, Jotun Shock Wave, Witch Drone, Father Yautja Sword, Anubis Eye of Ra, Medicomp, Wristblades et plasma |
 | **Total PHG** | **106** | Dossiers de production, pas d'assets validés |
 
+**File JSONL pour traitement un par un :** [PHG_SPRITE_PROMPTS_V179.jsonl](PHG_SPRITE_PROMPTS_V179.jsonl) ; chaque ligne contient un seul brief complet, sa source et le chemin de sortie proposé. Exécuter `node scripts/build-phg-sprite-prompt-pack-v179.mjs --id phg-body-scout-f` pour ne sortir que le prompt d’un individu, sans réimprimer tout le catalogue. `--list` affiche les ID.
+
 **Version pour pipeline :** [PHG_SPRITE_PROMPT_MANIFEST_V179.json](PHG_SPRITE_PROMPT_MANIFEST_V179.json), manifest complet contenant `id`, priorité, source, catégorie, vues, poses, calques, texte du prompt, contrôles et état de fidélité. Reproduction du Markdown : `node scripts/build-phg-sprite-prompt-pack-v179.mjs --check` (ou `--write` pour régénérer les quatre chapitres).
 
 ## Instructions pour une production véritablement fidèle 1:1
