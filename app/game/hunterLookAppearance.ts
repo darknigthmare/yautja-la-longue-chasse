@@ -2,10 +2,12 @@ import { maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from ".
 import { HUNTER_PIECES_V146 } from "./hunterPiecesV146";
 import type { HunterAppearance, HunterBodyMorphId } from "./types";
 import { hunterBuildAllowedV180 } from "./hunterCustomizationV180";
+import { applyHunterMorphologyProfileV185, compatibleMorphologyReferenceV185 } from "./hunterMorphologyProfilesV185";
 
 export type HunterLookField =
   | "bodyMorphId"
   | "headStyleId"
+  | "morphologyProfileIdV185"
   | "bodyBuildIdV180"
   | "dreadAdornmentIdV180"
   | "faceMandiblesIdV180"
@@ -48,6 +50,14 @@ export function applyHunterLookChoice<Key extends HunterLookField>(
   const chromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
   chromatics.maskOriginId = maskOriginForCustomizationV135(appearance);
   const next = { ...appearance, [field]: value, presetId: "custom" as const, chromaticsV113: chromatics };
+  if (field === "morphologyProfileIdV185") {
+    return applyHunterMorphologyProfileV185(next, value as HunterAppearance["morphologyProfileIdV185"]);
+  }
+  if (field === "bodyMorphId") {
+    next.morphologyProfileIdV185 = compatibleMorphologyReferenceV185(
+      appearance.morphologyProfileIdV185, value as HunterBodyMorphId,
+    );
+  }
   if (field === "bodyMorphId" && next.bodyBuildIdV180 &&
       !hunterBuildAllowedV180(value as HunterBodyMorphId, next.bodyBuildIdV180)) {
     delete next.bodyBuildIdV180;
