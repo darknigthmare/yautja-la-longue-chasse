@@ -39,6 +39,10 @@ La restauration écrit uniquement dans `work-local/phg-v181`, sans écraser une 
 
 Les [11 prompts V181 ciblés](PROMPTS_RECONSTRUCTION_HQ.md) détaillent, un par sortie graphique, les quatre orientations du Berserker féminin, la main cybernétique et le Shock Gauntlet de Jotun, son onde séparée, le bouclier replié et déployé de Feral, son Crossbolt Gun + projectile et la véritable dorsale/backpack. **Ces prompts ont été ajoutés à la bible ; leurs futurs sprites ne sont pas encore produits ni certifiés 1:1.**
 
+## Production complémentaire V182
+
+Le [pack V182](../phg-v182/README.md) a ajouté une première illustration autonome du Shock Gauntlet, plus des découpes de travail de ses leviers et de son émetteur. Ce concept est **non certifié PHG 1:1** ; il ne représente pas la main cybernétique et ne remplace aucun sprite ou comportement du Jotun jouable. La forge en affiche une miniature de revue.
+
 ## Prochaines passes encore manquantes, priorité haute
 
 1. **Berserker féminin :** obtenir plusieurs captures officielles de la variante exacte, comparer ratios et patterns ; refaire les angles gauche, droite, face, dos à la même échelle, puis démanteler tête, mandibules, predlocks, torse, bassin, bras/mains et jambes en calques riggables.
