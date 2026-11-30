@@ -17,6 +17,29 @@ function git(root,args,env){
  catch(error){throw historicalGitFailure(error,{operation:args[0],label:'Historical shared preimage',env});}
 }
 
+// Only these three published legacy capsules lack their own Git tree.
+// A nested source-only copy has no configured remote; use the fixed HTTPS
+// repository only for those exact commits, never an arbitrary URL or branch.
+const LEGACY_CAPSULE_COMMITS=new Set([
+ '2d88854b44c7cac14063f4445b8e0855646e7dec',
+ '876a229f43cf01a8135df7ca864e4e11487d8613',
+ '59bcc32929b1d3f6ee6e967da8cab8c561ca6f1d',
+]);
+const CANONICAL_ORIGIN='https://github.com/darknigthmare/yautja-la-longue-chasse.git';
+
+export async function resolveHistoricalSharedOrigin({repository,sourceCommit,legacyCapsuleWithoutTree=false,hasGitObjects=true}){
+ if(!hasGitObjects&&legacyCapsuleWithoutTree){
+  assert.ok(LEGACY_CAPSULE_COMMITS.has(sourceCommit),'Unknown legacy capsule source commit');
+  const gitEntry=await fs.lstat(path.join(repository,'.git')).catch(error=>error.code==='ENOENT'?null:Promise.reject(error));
+  assert.equal(gitEntry,null,'Legacy source-only fallback refuses an existing Git entry');
+  return CANONICAL_ORIGIN;
+ }
+ const origin=git(repository,['remote','get-url','origin'],environment()).toString('utf8').trim();
+ assert.match(origin,/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)darknigthmare\/yautja-la-longue-chasse(?:\.git)?$/,
+  'Historical shared retrieval requires the original repository');
+ return origin;
+}
+
 export function reviewedSharedPreimages(preimages,shared){
  assert.ok(Array.isArray(preimages),'Reviewed historical shared preimages required');
  const inventory=new Map(shared.map(row=>[row.path,row])),seen=new Set();
@@ -63,10 +86,8 @@ export async function restoreHistoricalSharedPreimages({root,repository,sourceCo
  const store=await fs.mkdtemp(path.join(os.tmpdir(),'yautja-shared-preimages-'));
  try{
   git(store,['init','--quiet'],env);
-  await attachHistoricalGitObjects({root:store,objectRepository:repository});
-  const origin=git(repository,['remote','get-url','origin'],env).toString('utf8').trim();
-  assert.match(origin,/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)darknigthmare\/yautja-la-longue-chasse(?:\.git)?$/,
-   'Historical shared retrieval requires the original repository');
+  const attached=await attachHistoricalGitObjects({root:store,objectRepository:repository});
+  const origin=await resolveHistoricalSharedOrigin({repository,sourceCommit,legacyCapsuleWithoutTree,hasGitObjects:Boolean(attached.alternate)});
   // Only process-local authentication for the canonical GitHub repository.
   const fetchEnv={...env},token=env.GH_TOKEN??env.GITHUB_TOKEN;
   if(token){

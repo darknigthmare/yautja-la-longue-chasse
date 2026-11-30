@@ -6,7 +6,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
-import {restoreHistoricalSharedPreimages,verifyHistoricalSharedPreimages} from '../scripts/lib/historical-shared-inputs.mjs';
+import {restoreHistoricalSharedPreimages,verifyHistoricalSharedPreimages,resolveHistoricalSharedOrigin} from '../scripts/lib/historical-shared-inputs.mjs';
 import {createHistoricalExcelContext} from '../scripts/lib/historical-excel-context.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -159,4 +159,19 @@ test('only reviewed private fixture inputs retain Git0644 and permit disposable 
  await capsule.verify();
  await fs.unlink(input);await fs.link(current,input);
  await assert.rejects(capsule.verify(),/aliases current evidence/);
+});
+
+test('nested source-only legacy capsules resolve only the fixed canonical origin, not arbitrary history',async t=>{
+ const directory=await fs.mkdtemp(path.join(os.tmpdir(),'yautja-legacy-origin-test-'));
+ t.after(()=>fs.rm(directory,{recursive:true,force:true}));
+ const args={repository:directory,sourceCommit:'876a229f43cf01a8135df7ca864e4e11487d8613',legacyCapsuleWithoutTree:true,hasGitObjects:false};
+ assert.equal(await resolveHistoricalSharedOrigin(args),'https://github.com/darknigthmare/yautja-la-longue-chasse.git');
+ await assert.rejects(resolveHistoricalSharedOrigin({...args,sourceCommit:'0'.repeat(40)}),/Unknown legacy capsule/);
+ await assert.rejects(resolveHistoricalSharedOrigin({...args,legacyCapsuleWithoutTree:false}),/Git operation failed/);
+ await fs.writeFile(path.join(directory,'.git'),'gitdir: invalid\n');
+ await assert.rejects(resolveHistoricalSharedOrigin(args),/refuses an existing Git entry/);
+ const current=await fixture(t);
+ assert.equal(await resolveHistoricalSharedOrigin({...args,repository:current.repository,hasGitObjects:true}),'https://github.com/darknigthmare/yautja-la-longue-chasse.git');
+ git(current.repository,['remote','set-url','origin','https://github.com/example/other.git']);
+ await assert.rejects(resolveHistoricalSharedOrigin({...args,repository:current.repository,hasGitObjects:true}),/requires the original repository/);
 });
