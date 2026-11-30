@@ -379,7 +379,7 @@ export const HUNTER_LEGACY_PART_PREFIXES_V185: Readonly<Partial<
   "hive-wars-kenner": ["v182-kenner10-anatomie-hive-wars-"],
   "lava-planet-kenner": ["v182-kenner10-anatomie-lava-planet-"],
   "cracked-tusk-kenner": ["v182-kenner13-anatomie-cracked-tusk-", "v182-kenner13-arme-cracked-tusk-", "v182-kenner13-arme-secondaire-cracked-tusk-"],
-  "armored-lost-neca-variant": ["biomask-phgbase-","armure-piece-necaother-warrior-lost-tribe-"],
+
 });
 
 /** Individual sourced parts + explicit earlier work; never use fuzzy name match. */
