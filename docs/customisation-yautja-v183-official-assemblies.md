@@ -95,3 +95,8 @@ V183 livre le **premier niveau et le système de compositions persistantes**, sa
 - `tests/hunter-official-assemblies-v183.test.mjs` : 14 compositions, 88 pièces, normalisation, montages exclusifs et UI.
 - `.github/workflows/hunter-official-customization-v181.yml` : contrôle V180–V183 de référence, save, tests et lint.
 - La suite GitHub Actions V114 comprend un `npm ci` pour résoudre la dépendance TypeScript de son helper de scène.
+
+
+## V184 — nouveaux ensembles Feral documentaires
+
+Deux configurations Feral de [Hunting Grounds 3.00](customisation-yautja-v184-official-gaps.md) complètent les 14 ensembles d'origine : bouclier **replié** ou **déployé**, Crossbolt Gun et **carreau indépendant**, lance asymétrique, support sur le bras anatomique **gauche**. Il n'y a toujours pas de sprite 1:1 de ces nouvelles pièces. Les recettes V184 remplacent la sélection du bouclier dans **le même emplacement** ; elles ne portent pas deux boucliers à la fois. **Total : 16 ensembles documentaires**, **362 variantes source** et **313 références sans art dédié**.
