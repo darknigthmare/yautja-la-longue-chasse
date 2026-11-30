@@ -60,3 +60,8 @@ L'objectif n'est pas de recopier des fichiers propriétaires ni de présenter de
 **Source primaire > fabricant licencié > document promotionnel éditeur > capture secondaire identifiée > spéculation/fan art.** Les rumeurs et suggestions de forums ne deviennent pas des pièces officielles par présence sur un site IllFonic : il faut une annonce éditeur, une capture reconnue ou une notice constructeur.
 
 **État des tests :** les runs V113 et V114 du commit V183 précédent étaient verts, tandis que le test V180–V183 échouait sur une assertion périmée `350 !== 302`; l'assertion a été corrigée pour rendre les suites V182 réutilisables sur V184. La nouvelle CI V184, le navigateur et les sprites 1:1 nécessitent encore validation avant fusion.
+
+
+## V185 — liens au morphotype Feral et aux nouveaux designs NECA
+
+Les six éléments Feral PHG 3.00 documentés ci-dessus sont désormais retrouvables depuis le [profil Feral V185](customisation-yautja-v185-neca-morphologie.md), qui distingue toujours la **silhouette film**, les **adaptations PHG** et les **états de figurine**. L'atelier ajoute 17 profils anatomiques et 37 fiches de pièces Spiked/Hornhead/Alpha/Feral, sans transformer les noms des personnages en taxons biologiques. Le total actuel du registre atteint 399 fiches, dont 350 pièces sans sprite dédié.
