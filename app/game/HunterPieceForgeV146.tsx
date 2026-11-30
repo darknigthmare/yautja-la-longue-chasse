@@ -51,7 +51,7 @@ const MODE_LABELS: Record<CustomizationModeV146, string> = { campaign: "Campagne
 const PHG_REFERENCE_CATEGORIES: readonly [PhgNamedCosmeticV177["category"], string][] = [
   ["mask-shape","Formes de biomasks"],["mask-tint","Teintes de masques"],
   ["armor-tint","Teintes d'armures"],["skin-pattern","Motifs de peau"],
-  ["predlocks","Predlocks"],["warpaint","Peintures de guerre"],["weapon","Armes"],
+  ["predlocks","Predlocks"],["warpaint","Peintures de guerre"],["weapon","Armes"],["gear","Équipement"],
 ];
 const ZONES: readonly PieceZoneV146[] = ["primary", "secondary", "accent"];
 const ZONE_LABELS: Record<PieceZoneV146, string> = { primary: "Principale", secondary: "Secondaire", accent: "Accent" };
