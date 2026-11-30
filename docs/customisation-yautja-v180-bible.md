@@ -282,3 +282,8 @@ Suite à l'extension de la personnalisation, [la bible V181](customisation-yautj
 ## V182 — dossiers de pièces interchangeables issus des sources fabricant
 
 La [bible V182](customisation-yautja-v182-manufacturer-references.md) et son [lot delta de 67 références](customisation-yautja-v182-new-variants.csv) ajoutent les plaques d'expression de Kwei/Dek, le cyborg Stone Heart, le double gauntlet Viper, les tentacules Clan Leader, les variantes Kenner, le masque de précommande Serpent AVP 2010 et des armes PHG. Les fiches sont **enregistrables** dans 17 nouveaux slots, pas encore des PNG 1:1. **Total courant du catalogue : 302 références, 33 slots, 44 sources**, dont **253 sans art spécifique**. Le backlog de 540 unités V180 recoupe ces fiches : ne pas additionner les nombres comme des sprites distincts.
+
+
+## V183 — accessoires source fabricant et 14 assemblages sauvegardables
+
+La [bible V183](customisation-yautja-v183-official-assemblies.md) ajoute 48 références NECA (Ahab, City Hunter, Fugitive Lab Escape, Assassin, Emissaries 1/2 et Sinestro Corps crossover), puis **14 ensembles** de références enregistrables dans une seule sauvegarde de tenue. Les montages de tentacules Clan Leader sur épaules/poignets sont exclusifs pour éviter une duplication physique. L'atelier source affiche séparément les continuités *film, scènes coupées, comics et crossover*. Le [registre central](customisation-yautja-v181-source-inventory.csv) couvre désormais 350 fiches, dont 301 sans sprite dédié ; le [delta V183](customisation-yautja-v183-new-variants.csv) documente 48 nouveaux éléments. Le backlog V180 historique des 540 unités de production ne s'ajoute pas directement aux fiches V183 sans dédoublonnage.
