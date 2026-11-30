@@ -1130,6 +1130,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [pendingHuntResult, setPendingHuntResult] = useState<{ result: MissionResult; returnToDeck: boolean } | null>(null);
   const [previewMaskWorn, setPreviewMaskWorn] = useState(true);
   const [previewViewV180, setPreviewViewV180] = useState<"right" | "left" | "rear">("right");
+  const [previewBodyBuildV186, setPreviewBodyBuildV186] = useState(false);
   const [draftChromaticsV114, setDraftChromaticsV114] = useState<HunterChromaticsV113 | null>(null);
   const [draftAppearanceV146, setDraftAppearanceV146] = useState<HunterAppearance | null>(null);
   const [previewGauntletOpen, setPreviewGauntletOpen] = useState(false);
@@ -6914,6 +6915,19 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <button type="button" className="ghost-button" aria-pressed={previewViewV180 === "rear"}
                     onClick={() => setPreviewViewV180("rear")}>Dos · inspection</button>
                 </div>
+                <div style={{ textAlign: "center", marginBlockEnd: ".75rem" }}>
+                  <button type="button" className="ghost-button"
+                    aria-pressed={previewBodyBuildV186}
+                    onClick={() => setPreviewBodyBuildV186(current => !current)}>
+                    {previewBodyBuildV186
+                      ? "Désactiver l’étude de corpulence"
+                      : "Comparer les corpulences (simulation)"}
+                  </button>
+                  <p style={{ fontSize: ".82rem", opacity: .8, margin: ".35rem auto", maxWidth: "28rem" }}>
+                    Prévisualisation facultative par échelle du rig V3 existant.
+                    Ce n’est pas un nouveau corps 1:1 et ne modifie ni les collisions ni le gameplay.
+                  </p>
+                </div>
                 <div className="customization-rig-stage">
                   {previewViewV180 === "rear" ? <HunterRearInspectionV180
                     appearance={draftChromaticsV114
@@ -6923,6 +6937,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     size="min(88%, 440px)"
                   /> : <HunterRigPreview
                     className="customization-rig"
+                    previewBodyBuildV186={previewBodyBuildV186}
                     heavyWearV146={save.customizationV146?.heavyWear}
                     appearance={draftChromaticsV114
                       ? applyBiomaskPigmentV116(draftAppearanceV146 ?? save.appearance, draftChromaticsV114)
