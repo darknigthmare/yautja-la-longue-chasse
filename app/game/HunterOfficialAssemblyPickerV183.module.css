@@ -1,0 +1,76 @@
+.panel {
+  margin: .85rem 0 1rem;
+  padding: .7rem .85rem;
+  border: 1px solid rgb(178 205 182 / .35);
+  border-radius: .6rem;
+  background: rgb(12 27 27 / .85);
+  color: #e7f1e6;
+}
+.panel > summary {
+  font-weight: 700;
+  cursor: pointer;
+  padding: .3rem .2rem;
+  color: #d4e0c1;
+}
+.note {
+  margin: .65rem 0 1rem;
+  line-height: 1.5;
+  font-size: .88rem;
+  color: #d3e3d6;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .7rem;
+}
+.card {
+  min-width: 0;
+  padding: .75rem;
+  border-radius: .4rem;
+  border: 1px solid rgb(184 212 190 / .24);
+  background: rgb(22 45 39 / .72);
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.card h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.card p { margin: .1rem 0; line-height: 1.45; font-size: .85rem; }
+.card .stats { color: #e3d5af; font-weight: 600; }
+.parts > summary {
+  cursor: pointer;
+  color: #cae5d7;
+  font-size: .84rem;
+}
+.parts ul {
+  padding-inline-start: 1.15rem;
+  margin: .45rem 0;
+  font-size: .81rem;
+  line-height: 1.5;
+}
+.parts li { margin: .2rem 0; overflow-wrap: anywhere; }
+.parts a { color: #a4edc7; text-decoration: underline; }
+.card .exclusive { color: #ddd0ac; font-size: .78rem; }
+.card button {
+  width: 100%;
+  padding: .5rem .65rem;
+  border-radius: .32rem;
+  border: 1px solid rgb(174 212 178 / .6);
+  background: #2a4c40;
+  color: #fff9e9;
+  cursor: pointer;
+  font: inherit;
+  margin-top: auto;
+}
+.card button:disabled {
+  cursor: default;
+  background: #3b4843;
+  color: #c3d1c7;
+}
+.panel :is(button, summary, a):focus-visible {
+  outline: 2px solid #b5ffc9;
+  outline-offset: 3px;
+}
+@media (max-width: 440px) {
+  .panel { padding: .6rem; }
+  .grid { grid-template-columns: 1fr; }
+}
