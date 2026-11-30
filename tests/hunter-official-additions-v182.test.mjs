@@ -18,7 +18,12 @@ const api = await import("data:text/javascript;base64," + Buffer.from(outputFile
 
 test("V182 adds 67 source-verified records without changing the original 235 IDs", () => {
   assert.equal(api.HUNTER_OFFICIAL_ADDITIONS_V182.length, 67);
-  assert.equal(api.HUNTER_OFFICIAL_VARIANTS_V181.length, 302);
+  // This V182 contract checks its own 67 immutable records; later catalogs
+  // legitimately append further entries (currently V183).
+  assert(api.HUNTER_OFFICIAL_VARIANTS_V181.length >= 302);
+  for (const item of api.HUNTER_OFFICIAL_ADDITIONS_V182) {
+    assert(api.HUNTER_OFFICIAL_VARIANTS_V181.some(entry => entry.id === item.id));
+  }
   const ids = api.HUNTER_OFFICIAL_VARIANTS_V181.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, "same ID can not refer to two parts");
   for (const item of api.HUNTER_OFFICIAL_ADDITIONS_V182) {
