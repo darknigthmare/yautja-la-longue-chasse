@@ -70,6 +70,8 @@ import React, {
 } from "react";
 import HunterRigPreview from "./HunterRigPreview";
 import HunterRearInspectionV180 from "./HunterRearInspectionV180";
+import HunterOfficialVariantArchiveV181 from "./HunterOfficialVariantArchiveV181";
+import { applyHunterOfficialVariantV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
@@ -6832,6 +6834,29 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               onChange={confirmHunterLook}
               onInspectFace={() => { setPreviewMaskWorn(false); setPreviewViewV180("right"); }}
               onInspectRear={() => setPreviewViewV180("rear")}
+            />
+            <HunterOfficialVariantArchiveV181
+              appearance={save.appearance}
+              disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
+              onApply={variantId => {
+                const variant = officialVariantByIdV181(variantId);
+                if (!variant) return;
+                const confirmation = variant.integration === "reference-a-illustrer"
+                  ? "Référence enregistrée dans la tenue : sprite officiel non intégré."
+                  : variant.integration === "teinte-interpretee"
+                    ? "Étude de teinte enregistrée. Palette adaptée, non 1:1."
+                    : "Module graphique existant sélectionné ; vérification 1:1 encore requise.";
+                const applied = commitCustomizationV146(current => ({
+                  ...current,
+                  appearance: applyHunterOfficialVariantV181(current.appearance, variantId),
+                }), confirmation);
+                if (!applied) return;
+                setSelectedCatalogueEntryId(null);
+                if (variant.native?.field === "biomaskId") {
+                  setPreviewMaskWorn(saveRef.current.appearance.biomaskId !== null);
+                  setPreviewViewV180("right");
+                }
+              }}
             />
             <div id="customization-chromatic-editor" tabIndex={-1}>
               <HunterChromaticForgeV113
