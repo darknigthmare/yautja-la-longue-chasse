@@ -1,0 +1,70 @@
+# V177 — Personnalisation Yautja : audit PHG des corpulences et éléments manquants
+
+**Date : 30 novembre 2026.** Source primaire : *Predator: Hunting Grounds* (PHG), versions officielles et notes de mise à jour ; référence complémentaire à la DA des films et accessoires/figurines officiels (à relever par variante). **Cette évolution ne fournit pas d'assets extraits du jeu PHG ni de restitution visuelle certifiée 1:1.**
+
+## Périmètre réellement intégré dans ce lot
+
+- Registre `app/game/phgCustomizationReferencesV177.ts` : **32 références de corpulences et individus** (classes de base masculines et féminines, classes et DLC), chacune munie de son URL, de sa silhouette approchée et d'un état explicite `approximate-existing-body`.
+- Menu **Corpulences PHG** ajouté au composant de forge `HunterPieceForgeV146` ; sélection en direct via `onPreview`, puis confirmation via le flux d'enregistrement existant.
+- Identifiant de référence persistant `phgBodyReferenceIdV177`, validé dans `save.ts` ; les sauvegardes anciennes restent valables ; les références inconnues ou incompatibles avec la morphologie courante sont ignorées.
+- Liste de **26 familles de personnalisation** : état actuel, manque exact, origine de la fonctionnalité (catégorie réellement visible dans PHG ou granularité supplémentaire inventée pour ce fan-game).
+- Noms officiels de pièces / peintures recoupés sans assimilation abusive entre la peau, les predlocks, les biomasks et l'armure.
+- Tests de contrat : normalisation, sauvegarde, IDs, distinctions de catégories, raccord de l'atelier. Ils ne remplacent pas une inspection visuelle en navigateur.
+
+### Limite essentielle
+
+La base du jeu n'a aujourd'hui que six silhouettes bitmap (`classic`, `elder`, `super`, `feral`, `huntress`, `young`). Le choix PHG ne fait **que sélectionner le corps approchant**, sans découper/scaler physiquement un Berserker ou une Scout. Le gabarit « Berserker féminin » pointe provisoirement sur `huntress` et nécessite réellement un nouveau dessin massif. Ni cette sélection ni les couleurs existantes ne constituent une preuve de fidélité 1:1. Le choix de corpulence est cosmétique et **ne modifie pas les statistiques, capacités, classe de chasse ou équipement**.
+
+PHG distingue des **classes de jeu** Hunter, Scout, Berserker, plusieurs modèles masc./fém., puis des **classes de personnages DLC**. Il ne faut pas les enregistrer comme de nouvelles « races » biologiques. Les lignées et figures NECA (Spiked, Hornhead, Alpha, Feral, etc.) doivent garder une provenance distincte, et un skin/costume nommé ne doit pas être présumé espèce.
+
+## Éléments à produire en fidélité 1:1
+
+| Couche | État contrôlé dans le dépôt | Écart / travail P0 |
+|---|---|---|
+| Morphologies | 6 bitmaps modulaires + registre 32 références V177 | Scouts adultes H/F, Berserker F, morphologies propres Bionic, Oni, Jotun, Amazon, Viking ; rigging et poses pour chaque |
+| Têtes | 2 têtes (`reference`, `legacy-clan`) et mode sans masque | Têtes PHG propres à chaque individu, mandibules, tusks, yeux, ossements, cornes, asymétries, cicatrices |
+| Peau | 8 fonds, 5 motifs génériques, nuanciers | Motifs officiels par classes et UV auteur ; patterns `Mottle/Dread`, `Waves (Gator)`, `Aurora`, `Terror`, `Slice`, `Virus` |
+| Predlocks | 8 silhouettes disponibles, teintes et ressorts 2D | Géométries PHG spécifiques, `Tank`, mèches par groupe, anneaux individuels et volume dorsal |
+| Biomask | Bibliothèque V62/V133, teintes et retrait | Formes `Mr. Black`, `City Hunter Rebreather`, `Saber`, `Tank`, `Bone` ; variantes PHG attestées ; warpaints/scars adaptées à chaque masque |
+| Plastron / armure | 4 plastrons, 4 épaulettes, couleur par pièce V146 | Sélection par côté gauche/droite ; cuir, sangles, fixations, badges, gravures et variantes propres aux DLC |
+| Tabards/pagnes/capes | Couleurs de ceinture/pagne, catégorie cape | Sprites de tissus avant/arrière, pendants flottants, tissus cérémoniels, animations, collisions et profondeur |
+| Cuissards/genouillères/jambières | Couleur par catégorie, pièces fixes | Modèles anatomiques non uniformes, gauche/droite, boots, plaques souples/rigides, raccords de rig |
+| Gauntlet | Registre V132, affichages, blockouts V139 | Géométries par référence, capot/boîtier/câble, intérieur, ouverture/fermeture, écran/symboles séparés |
+| Wristblades | Arme et lame sur l'autre bras | Différentes longueurs/formes/nombres, gaine détachée, interpolation d'extension/rétraction, collisions de combat correspondantes |
+| Medicomp | Fonction médicale du jeu, sans modèle cosmétique complet | Carcasse/boîte médicale, seringue, consommables, pose et interaction avec le vrai système de soin |
+| Backpack | Ancrage du lanceur d'épaule | Vue arrière indépendante, sac dorsal, réservoir/accumulateur, alimentation plasma, câbles et joints |
+| Plasmacaster | Canon de base et pigments | Socle, tourelle/bras articulé séparés, variantes de canon, rotation, laser et arrière |
+| Prothèses | Références Bionic et Jotun, sans atlas fidèle | Main et bras interchangeables, raccord anatomique, broches, câbles, animations et sockets propres |
+| Trophées/jewelry | Parures et trophées existants | Attaches par poitrine, hanche et dos, ossements/dents/chaînes mobiles et silhouettes officielles |
+
+**Source visuelle par variante :** chaque nouvelle planche doit contenir : `sourceUrl`, titre du média, date/patch, classe compatible, vue face/profil/dos, image ou timecode de référence, statut `reference-confirmed` / `original` / `inferred`, manifest d'empreinte, rig et os, matériel, galerie QA. **Ne jamais changer le statut `validated` des atlas sans revue artistique humaine.**
+
+## Pipeline 2D demandé (prochaine production)
+
+1. **Fiche avant dessin :** classe PHG et DLC exact, premier et dernier matériau, plusieurs vues, dimensions en silhouettes comparées. Différencier screenshot PHG, archive officielle, prototype de jeu et concept cut-content.
+2. **Planches détachées :** au moins tête/mandibules, dreads arrière et côtés, torse/abdomen, bassin, bras et avant-bras séparés, mains, cuisses, tibias, pieds, épaules G/D, coffre, pagne avant/arrière, gauntlet, medicomp, housing/lames, pack, joug et canon. Alpha correct et aucun accessoire coupé.
+3. **Rig et compatibilité :** conserver os, pivots et `hunterRig` ; ajouter fiche de fitting par morph ; ne pas se contenter d'un étirement uniforme de la bitmap classique. Prioriser 256×384 pour la compatibilité avec les couches actuelles tant que les gabarits de production n'ont pas été révisés ; vérifier les sprites finalisés à l'échelle du jeu.
+4. **Vues :** vraie projection dos et vue de face découvertes (pas un simple flip horizontal du profil), pose masqué/démasqué, ouverture du gauntlet, extensions wristblade, medicomp, montage du backpack, visée et impacts du plasmacaster. Vues gauche/droite de profil toujours nécessaires.
+5. **États :** idle/run/jump/landing/attack/hit/death/cloak, masque mis/retiré, rétraction et extensions de lame, arêtes d'armure, teintes et couleurs séparées. Prothèse avec articulation et éventuels dommages.
+6. **QA réelle :** placement des armures en 6 morphs et nouveaux corps, tests masquer/ôter masque, superposition du dos, film de pose, compatibilité replay/sauvegarde, capture navigateur en forge/Homeworld/HuntCanvas/The PIT ; contrôle visuel humain pour fidélité 1:1.
+
+## Priorités
+
+- **P0 (fonctionnel/provenance livré)** : références fiables, sélection de la silhouette approchée, persistance, audit du manque visuel. Reste validation CI/navigateur.
+- **P0 art non livré** : morphologies manquantes (Scout H/F adultes et Berserker F), tête sans masque, vrais portraits et dos, variantes mask PHG majeures, rig des prothèses, backpack/canon.
+- **P1** : asymétrie par bras et jambe, séparation medicomp/gauntlet/blades, tabards et pagnes avant/arrière, mouvements secondaires dreads et cape.
+- **P2** : matériaux et peintures PHG complets, warpaints spécifiques et compatibilité restrictions par classe, trophées, miniatures validées, équivalent The PIT.
+
+### Références de départ à recouper pour chaque sous-variante
+
+- PHG présentation classes : https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/
+- PHG site officiel/patches : https://predator.illfonic.com/
+- Patch 2.08 (Mottle/Dread est une **peau**, pas un style de predlocks) : https://forum.predator.illfonic.com/t/patch-notes-2-08/15883
+- Patch 2.19 (teintes armure Requiem/Nova, huit teintes masques distinctes, Waves/Gator peau, six warpaints, trois formes de masque) : https://forum.predator.illfonic.com/t/patch-notes-2-19/20975
+- Patch 2.40 (Tank predlocks et biomask) : https://forum.predator.illfonic.com/t/patch-notes-2-40/28174
+- Patch 2.42 (Bionic / Bone) : https://forum.predator.illfonic.com/t/patch-notes-2-42/28894
+- DLC `Jotun` : https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412
+- DLC `Father` : https://forum.predator.illfonic.com/t/the-father-predator-joins-the-hunt/37649
+- Références locales précédentes : `docs/v113-customization-phg.md`, `docs/v129-phg-patch-cosmetics.md`, `docs/v141-phg-official-cosmetic-separation.md`, `app/game/data/phgOfficialCosmeticsV141.json`.
+
+> **Légende statut :** « présent dans registre » ≠ « art prêt » ≠ « option graphique fonctionnelle » ≠ « fidélité 1:1 certifiée ». Le présent PR porte l'inventaire de référence, une sélection provisoire et sa persistance, pas un pack de nouveaux sprites.
