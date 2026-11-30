@@ -38,6 +38,10 @@ distingue les sources disponibles, les fonctions vérifiées et les chantiers
 encore ouverts ; `node scripts/build-excel-followup-v99.mjs --check` vérifie sa
 reproductibilité.
 
+## Personnalisation PHG — prompts de sprites V179
+
+La [bible détaillée PHG et NECA](docs/customization/phg-v179/README.md) contient 106 prompts PHG + 8 fiches NECA inter-médias, un manifeste source, une file de production JSONL et une procédure de validation 1:1 des futurs sprites. Ces documents sont un backlog graphique ; ils ne constituent pas des assets prêts pour la production.
+
 ## Guerres territoriales — lot V96
 
 Le mode **Guerres des clans** propose désormais 30 fronts indépendants :
