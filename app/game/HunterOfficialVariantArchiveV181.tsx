@@ -96,6 +96,7 @@ export default function HunterOfficialVariantArchiveV181({
   const [slot, setSlot] = useState<"all" | HunterOfficialSlotV181>("all");
   const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
   const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181>("all");
+  const [lot, setLot] = useState<"all" | "v182" | "v181">("all");
   const [search, setSearch] = useState("");
   const [limit, setLimit] = useState(18);
 
@@ -107,9 +108,10 @@ export default function HunterOfficialVariantArchiveV181({
       (slot === "all" || item.slot === slot) &&
       (medium === "all" || item.media === medium) &&
       (readiness === "all" || item.integration === readiness) &&
+      (lot === "all" || (lot === "v182" ? item.id.startsWith("v182-") : !item.id.startsWith("v182-"))) &&
       (!query || [item.label, item.sourceTitle, item.note, OFFICIAL_SLOT_LABELS_V181[item.slot]]
         .some(matches)));
-  }, [slot, medium, readiness, search]);
+  }, [slot, medium, readiness, search, lot]);
 
   const count = (kind: HunterOfficialIntegrationV181) =>
     HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind).length;
@@ -146,6 +148,14 @@ export default function HunterOfficialVariantArchiveV181({
               {HUNTER_OFFICIAL_SLOTS_V181.filter(id => group.ids.includes(id)).map(id =>
                 <option key={id} value={id}>{OFFICIAL_SLOT_LABELS_V181[id]}</option>)}
             </optgroup>)}
+        </select>
+      </label>
+      <label>
+        <span>Lot de références</span>
+        <select value={lot} onChange={event => { setLot(event.target.value as typeof lot); resetPage(); }}>
+          <option value="all">Toutes les références</option>
+          <option value="v182">Nouveautés V182 (67)</option>
+          <option value="v181">V181 historiques (235)</option>
         </select>
       </label>
       <label>
