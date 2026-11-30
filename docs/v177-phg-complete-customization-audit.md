@@ -44,6 +44,12 @@ La [livraison V180 des sprites candidats](customization/phg-v180/README.md) cont
 
 **Attention :** ces sprites sont des concepts générés et découpés, pas des reconstitutions 1:1 attestées. Vues extraites de petite planche, contours/alpha et anatomies à refaire en haute définition et à comparer aux sources PHG. N'utiliser ni `validated` ni `production-ready` pour eux. Le nouveau workflow V180 vérifie seulement les octets de l'archive.
 
+## V181 — Berserker féminin haute définition et études modulaires
+
+La [bible de livraison V181](customization/phg-v181/README.md) ajoute **15 fichiers PNG candidats** : un nouveau Berserker féminin 3/4 démasqué en 1024×1536, son aperçu 256×384, et **13 petites découpes** de gauntlet/medicomp/wristblades/tabard/jambières/backpack. Les cinq blobs binaires de la PR #232 reconstruisent le ZIP de 2 756 871 octets (SHA-256 `4381a0fc38c834ebed89bea65c8270b2e29218846869f635ca445b08135a16f4`). Le contrôleur `node scripts/restore-phg-v181-candidates.mjs --check` vérifie l'intégrité ; `--restore` écrit hors du runtime.
+
+**Rendu de concept dans la forge :** un PNG 256×384 se trouve à `public/game/assets/v181/draft/berserker-f-3q-unmasked.png` ; l'onglet « Corpulences PHG » l'affiche à titre de comparaison sans l'équiper. La silhouette du chasseur reste celle du moteur actuel. Les proportions, la vue de dos et les animations doivent encore être confirmées avec des captures PHG de la même classe. Pas de validation 1:1.
+
 ## Éléments à produire en fidélité 1:1
 
 | Couche | État contrôlé dans le dépôt | Écart / travail P0 |
