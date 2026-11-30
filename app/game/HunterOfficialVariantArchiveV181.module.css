@@ -1,0 +1,75 @@
+.archive {
+  margin-block: 1.25rem;
+  padding: clamp(.7rem, 2vw, 1.1rem);
+  border: 1px solid rgb(171 215 188 / .28);
+  border-radius: .7rem;
+  background: linear-gradient(156deg, rgb(13 31 29 / .92), rgb(8 17 22 / .92));
+  color: #edf4ed;
+}
+.archive h2 { margin: 0 0 .55rem; font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.intro { margin: .3rem 0; color: #cadacc; line-height: 1.55; }
+.counts { margin: .7rem 0 .9rem; color: #c9d3bd; line-height: 1.45; }
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .6rem;
+}
+.filters label { display: grid; gap: .3rem; font-size: .86rem; }
+.filters input, .filters select {
+  background: #172b29;
+  color: #f1f7f3;
+  border: 1px solid rgb(201 224 201 / .54);
+  border-radius: .35rem;
+  min-width: 0;
+  width: 100%;
+  padding: .55rem;
+  font: inherit;
+}
+.counter { margin: 1rem 0 .5rem; font-size: .88rem; color: #bdd0c8; }
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .7rem;
+}
+.item {
+  min-width: 0;
+  padding: .78rem;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  border: 1px solid rgb(163 199 183 / .22);
+  border-radius: .45rem;
+  background: rgb(22 37 36 / .58);
+}
+.itemHead { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .35rem .65rem; justify-content: space-between; }
+.itemHead strong { font-size: .95rem; overflow-wrap: anywhere; }
+.item p { margin: .05rem 0; color: #c5d4ca; font-size: .83rem; line-height: 1.45; }
+.item .integration { color: #e5d2a7; }
+.slotLabel {
+  font-size: .75rem;
+  border: 1px solid rgb(190 206 181 / .35);
+  border-radius: 10rem;
+  padding: .14rem .35rem;
+  color: #cad5c9;
+}
+.actions { margin-top: auto; padding-top: .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.actions button, .more {
+  border: 1px solid #96ba9f;
+  border-radius: .3rem;
+  padding: .45rem .65rem;
+  font: inherit;
+  background: #21423a;
+  color: #f0fff4;
+  cursor: pointer;
+}
+.actions button:disabled { background: #38413b; opacity: .8; cursor: default; }
+.actions a { color: #b3e5c6; font-size: .85rem; text-decoration: underline; text-underline-offset: 2px; }
+.more { margin-top: 1rem; width: 100%; }
+.filters :is(input,select):focus-visible, .actions :is(button,a):focus-visible, .more:focus-visible {
+  outline: 2px solid #b7f0c8;
+  outline-offset: 3px;
+}
+@media (max-width: 450px) {
+  .items { grid-template-columns: minmax(0, 1fr); }
+  .archive { padding: .7rem; }
+}
