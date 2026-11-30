@@ -133,7 +133,7 @@ export default function HunterLookBasics({
           à masse, pas une queue corporelle.</p>
         {selectedMorphologyV185 && <div className={styles.morphInfo}>
           <p><strong>Nature du profil :</strong> {HUNTER_MORPH_PROFILE_KIND_LABELS_V186[selectedMorphologyV185.classType]}.
-            Ce n'est pas la preuve d'une sous-espèce Yautja.
+            Ce n’est pas la preuve d’une sous-espèce Yautja.
           </p>
           <p><strong>Gabarit actuellement utilisé :</strong> {selectedMorphologyV185.bodyMorphId}
             {" · "}approximation du rig existant, non certifiée 1:1.
