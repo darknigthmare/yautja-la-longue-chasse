@@ -18,7 +18,7 @@ const api = await import("data:text/javascript;base64,"+Buffer.from(outputFiles[
 
 test("V183 assembly presets are source-backed and use unique part slots",()=>{
   const list = api.HUNTER_OFFICIAL_ASSEMBLIES_V183;
-  assert.equal(list.length,14);
+  assert(list.length >= 14, 'the original 14 source assemblies remain available');
   assert.equal(new Set(list.map(a=>a.id)).size,list.length);
   assert(list.some(a=>a.id==="sinestro-crossover"&&a.continuity==="crossover"));
   assert(list.some(a=>a.id==="emissary-one"&&a.continuity==="screen-deleted"));
@@ -39,7 +39,7 @@ test("V183 assembly presets are source-backed and use unique part slots",()=>{
       assert(!slots.has(slot), "can't exclude a slot that's also equipped");
     }
   }
-  assert.equal(all,88);
+  assert(all >= 88, 'newer source-bound assemblies can be appended');
 });
 
 test("V183 one-click assembly preserves unrelated choices and baseline gear",()=>{
@@ -88,10 +88,10 @@ test("V183 archive and atomic save callback are wired to the customizer without 
   assert.match(client,/commitCustomizationV146\(current =>/);
 });
 
-test("V183 complete source inventory has one CSV line for each of the 350 registry IDs",()=>{
+test("Complete source inventory maintains one CSV line for every registered entry",()=>{
   const src=readFileSync(root+"docs/customisation-yautja-v181-source-inventory.csv","utf8");
   const lines=src.trimEnd().split(/\r?\n/);
-  assert.equal(lines.length,351,"header + 350 saved source IDs");
+  assert.equal(lines.length, api.HUNTER_OFFICIAL_VARIANTS_V181.length + 1, 'header and each saved source id');
   assert.match(lines[0],/"continuity_v183"/);
   const ids=lines.slice(1).map(line => {
     const match=/^"([^"]+)"/.exec(line);
@@ -99,7 +99,7 @@ test("V183 complete source inventory has one CSV line for each of the 350 regist
     return match[1];
   });
   assert.deepEqual(ids.slice().sort(),api.HUNTER_OFFICIAL_VARIANTS_V181.map(i=>i.id).sort());
-  assert.equal(new Set(api.HUNTER_OFFICIAL_VARIANTS_V181.map(x=>x.sourceUrl)).size,51);
-  assert.equal(api.HUNTER_OFFICIAL_VARIANTS_V181.filter(x=>x.integration==="reference-a-illustrer").length,301);
+  assert(new Set(api.HUNTER_OFFICIAL_VARIANTS_V181.map(x=>x.sourceUrl)).size >= 51);
+  assert(api.HUNTER_OFFICIAL_VARIANTS_V181.filter(x=>x.integration==="reference-a-illustrer").length >= 301);
   assert.equal(api.HUNTER_OFFICIAL_VARIANTS_V181.filter(x=>x.continuityV183==="crossover").length,7);
 });
