@@ -71,6 +71,8 @@ import React, {
 import HunterRigPreview from "./HunterRigPreview";
 import HunterRearInspectionV180 from "./HunterRearInspectionV180";
 import HunterOfficialVariantArchiveV181 from "./HunterOfficialVariantArchiveV181";
+import HunterOfficialAssemblyPickerV183 from "./HunterOfficialAssemblyPickerV183";
+import { applyHunterOfficialAssemblyV183, officialAssemblyByIdV183 } from "./hunterOfficialAssembliesV183";
 import { applyHunterOfficialVariantV181, officialMaterialAvailableV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
@@ -6834,6 +6836,19 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               onChange={confirmHunterLook}
               onInspectFace={() => { setPreviewMaskWorn(false); setPreviewViewV180("right"); }}
               onInspectRear={() => setPreviewViewV180("rear")}
+            />
+            <HunterOfficialAssemblyPickerV183
+              appearance={save.appearance}
+              disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
+              onApply={assemblyId => {
+                const assembly = officialAssemblyByIdV183(assemblyId);
+                if (!assembly) return;
+                const confirmed = commitCustomizationV146(current => ({
+                  ...current,
+                  appearance: applyHunterOfficialAssemblyV183(current.appearance, assemblyId),
+                }), assembly.label + " : références enregistrées ensemble ; les sprites manquants restent à produire.");
+                if (confirmed) setSelectedCatalogueEntryId(null);
+              }}
             />
             <HunterOfficialVariantArchiveV181
               appearance={save.appearance}
