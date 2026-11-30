@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { build } from "esbuild";
+import { readFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
 const entry = [
@@ -99,4 +100,16 @@ test("V182 production board covers organic arms, mandibles, masks, backs and uni
     assert(all.some(x => x.label.includes(name)), name);
   }
   assert(all.some(x => x.sourceUrl.endsWith(".pdf") && x.label.includes("Serpent")));
+});
+
+test("V182 rear inspector exposes saved references with labelled anchors without fake sprites", () => {
+  const source = readFileSync(new URL("../app/game/HunterRearInspectionV180.tsx", import.meta.url), "utf8");
+  const archive = readFileSync(new URL("../app/game/HunterOfficialVariantArchiveV181.tsx", import.meta.url), "utf8");
+  assert.match(source, /data-rear-reference-anchor=\{part\.slot\}/);
+  assert.match(source, /officialReferences\.map\(item =>/);
+  assert.match(source, /item\.sourceUrl/);
+  assert.match(source, /n&apos;est dessiné/);
+  assert.match(archive, /HUNTER_OFFICIAL_SLOT_GROUPS_V182/);
+  const categories = ["faceplates", "armure-dos", "bras-gauche", "bras-droit", "epaule-gauche", "epaule-droite", "dos-ornement"];
+  for (const category of categories) assert(source.includes(category), `anchor missing: ${category}`);
 });
