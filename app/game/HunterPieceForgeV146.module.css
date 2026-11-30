@@ -39,3 +39,7 @@
 
 .repairSources { display: grid; gap: .3rem; max-width: 40rem; }
 .repairSources select { min-width: 0; width: 100%; padding: .4rem; color: inherit; background: #161b1a; border: 1px solid rgb(255 255 255 / .35); border-radius: 4px; }
+
+.draftFigure { display: grid; justify-items: center; max-width: 20rem; margin: .65rem 0; padding: .8rem; border-radius: .65rem; border: 1px solid rgb(232 181 101 / .35); background: #141817; }
+.draftFigure img { display: block; max-width: 100%; width: min(100%, 256px); height: auto; object-fit: contain; }
+.draftFigure figcaption { margin-top: .55rem; font-size: .8rem; color: #dfc8a1; text-align: center; }
