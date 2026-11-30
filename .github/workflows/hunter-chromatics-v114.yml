@@ -86,6 +86,8 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /app/game/hunterPieceZonesV148.ts
+            /tests/helpers/homeworld-scene-ssr-v78.mjs
             /app/game/hunterChromaticsV113.ts
             /app/game/v6Visuals.ts
             /app/game/HunterChromaticForgeV113.tsx
