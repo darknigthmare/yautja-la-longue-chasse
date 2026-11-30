@@ -34,7 +34,7 @@
   .zone { grid-template-columns: 1fr auto; }
   .zone:has(select) select { grid-column: 1 / -1; width: 100%; }
   .group { min-width: 0; overflow-wrap: anywhere; }
-  [data-phg-gap-list] { padding-left: 1.15rem; overflow-wrap: anywhere; }
+  .panel [data-phg-gap-list] { padding-left: 1.15rem; overflow-wrap: anywhere; }
 }
 
 .repairSources { display: grid; gap: .3rem; max-width: 40rem; }
