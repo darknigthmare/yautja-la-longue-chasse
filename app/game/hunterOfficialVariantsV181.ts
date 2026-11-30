@@ -2660,6 +2660,138 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
     "sourceLevel": "editeur-ou-fabricant",
     "integration": "reference-a-illustrer",
     "note": "Référence cinématographique à relever sur des plans précis (face, profil, dos) : aucun nouveau sprite validé n'est encore lié à ce choix."
+  },
+  {
+    "id": "official-v181-peinture-warpaint-phg-waves",
+    "slot": "peinture",
+    "label": "Warpaint PHG — Waves",
+    "sourceTitle": "IllFonic · Patch 2.19",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Warpaint officiel de biomask distinct des motifs de peau ; formes et UV exacts non intégrés, voir registre PHG V141.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-peinture-warpaint-phg-sun",
+    "slot": "peinture",
+    "label": "Warpaint PHG — Sun",
+    "sourceTitle": "IllFonic · Patch 2.19",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Warpaint officiel de biomask distinct des motifs de peau ; formes et UV exacts non intégrés, voir registre PHG V141.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-peinture-warpaint-phg-erode",
+    "slot": "peinture",
+    "label": "Warpaint PHG — Erode",
+    "sourceTitle": "IllFonic · Patch 2.19",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Warpaint officiel de biomask distinct des motifs de peau ; formes et UV exacts non intégrés, voir registre PHG V141.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-peinture-warpaint-phg-cortex",
+    "slot": "peinture",
+    "label": "Warpaint PHG — Cortex",
+    "sourceTitle": "IllFonic · Patch 2.19",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Warpaint officiel de biomask distinct des motifs de peau ; formes et UV exacts non intégrés, voir registre PHG V141.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-peinture-warpaint-phg-retch",
+    "slot": "peinture",
+    "label": "Warpaint PHG — Retch",
+    "sourceTitle": "IllFonic · Patch 2.19",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Warpaint officiel de biomask distinct des motifs de peau ; formes et UV exacts non intégrés, voir registre PHG V141.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-peinture-warpaint-phg-attend",
+    "slot": "peinture",
+    "label": "Warpaint PHG — Attend",
+    "sourceTitle": "IllFonic · Patch 2.19",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Warpaint officiel de biomask distinct des motifs de peau ; formes et UV exacts non intégrés, voir registre PHG V141.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-biomask-mr-black-forme-exacte-de-masque-phg",
+    "slot": "biomask",
+    "label": "Mr Black — forme exacte de masque PHG",
+    "sourceTitle": "IllFonic · Patch 2.19 / registre V141",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Géométrie PHG nommée dans le registre V141 ; aucun asset 1:1 de cette géométrie n'est certifié.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-biomask-city-hunter-rebreather-phg",
+    "slot": "biomask",
+    "label": "City Hunter — Rebreather PHG",
+    "sourceTitle": "IllFonic · Patch 2.19 / registre V141",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Géométrie PHG nommée dans le registre V141 ; aucun asset 1:1 de cette géométrie n'est certifié.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-biomask-saber-dutch-shoulder-pauldron-biomask-phg",
+    "slot": "biomask",
+    "label": "Saber (Dutch Shoulder Pauldron) — biomask PHG",
+    "sourceTitle": "IllFonic · Patch 2.19 / registre V141",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Géométrie PHG nommée dans le registre V141 ; aucun asset 1:1 de cette géométrie n'est certifié.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-arme-exalted-dual-swords",
+    "slot": "arme",
+    "label": "Exalted — Dual Swords",
+    "sourceTitle": "IllFonic · Exalted Predator (2025)",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Armes jumelles de la sortie Exalted, sprites et gameplay manquants.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-arme-witch-drone",
+    "slot": "arme",
+    "label": "Witch — drone",
+    "sourceTitle": "IllFonic · Witch Predator (2025)",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "Drone PHG de la Witch, sprites de gadget et animation de fonctionnement manquants.",
+    "integration": "reference-a-illustrer"
+  },
+  {
+    "id": "official-v181-predlocks-exalted-implantation-des-dreadlocks",
+    "slot": "predlocks",
+    "label": "Exalted — implantation des dreadlocks",
+    "sourceTitle": "IllFonic · Exalted Predator (2025)",
+    "sourceUrl": "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
+    "media": "jeu",
+    "sourceLevel": "editeur-ou-fabricant",
+    "note": "L'étude de surface Exalted V113 existante ne reproduit pas la coiffure ni les mèches physiques.",
+    "integration": "reference-a-illustrer"
   }
 ]);
 
