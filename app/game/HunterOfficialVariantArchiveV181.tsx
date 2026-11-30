@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
+import { hunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import {
   HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_VARIANTS_V181, officialMaterialAvailableV181,
   hunterOfficialContinuityV184, type HunterOfficialContinuityV184,
@@ -107,9 +108,15 @@ export default function HunterOfficialVariantArchiveV181({
   const [slot, setSlot] = useState<"all" | HunterOfficialSlotV181>("all");
   const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
   const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181>("all");
-  const [lot, setLot] = useState<"all" | "v184" | "v183" | "v182" | "v181">("all");
+  const [lot, setLot] = useState<"all" | "v185" | "v184" | "v183" | "v182" | "v181">("all");
   const [continuity, setContinuity] = useState<"all" | HunterOfficialContinuityV184>("all");
   const [search, setSearch] = useState("");
+  const [onlyMorphologyV185, setOnlyMorphologyV185] = useState(false);
+  const selectedProfileV185 = hunterMorphologyProfileV185(appearance.morphologyProfileIdV185);
+  const availableProfilePartsV185 = selectedProfileV185
+    ? HUNTER_OFFICIAL_VARIANTS_V181.filter(item =>
+      item.morphologyRefV185 === selectedProfileV185.id).length
+    : 0;
   const [limit, setLimit] = useState(18);
 
   const filtered = useMemo(() => {
@@ -121,14 +128,16 @@ export default function HunterOfficialVariantArchiveV181({
       (medium === "all" || item.media === medium) &&
       (readiness === "all" || item.integration === readiness) &&
       (lot === "all" ||
-        (lot === "v184" ? item.id.startsWith("v184-") :
+        (lot === "v185" ? item.id.startsWith("v185-") :
+        lot === "v184" ? item.id.startsWith("v184-") :
           lot === "v183" ? item.id.startsWith("v183-") :
           lot === "v182" ? item.id.startsWith("v182-") :
-          !/^(v182-|v183-|v184-)/.test(item.id))) &&
+          !/^(v182-|v183-|v184-|v185-)/.test(item.id))) &&
       (continuity === "all" || hunterOfficialContinuityV184(item) === continuity) &&
+      (!onlyMorphologyV185 || (selectedProfileV185 && item.morphologyRefV185 === selectedProfileV185.id)) &&
       (!query || [item.label, item.sourceTitle, item.note, OFFICIAL_SLOT_LABELS_V181[item.slot]]
         .some(matches)));
-  }, [slot, medium, readiness, search, lot, continuity]);
+  }, [slot, medium, readiness, search, lot, continuity, onlyMorphologyV185, selectedProfileV185]);
 
   const count = (kind: HunterOfficialIntegrationV181) =>
     HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind).length;
@@ -171,6 +180,7 @@ export default function HunterOfficialVariantArchiveV181({
         <span>Lot de références</span>
         <select value={lot} onChange={event => { setLot(event.target.value as typeof lot); resetPage(); }}>
           <option value="all">Toutes les références</option>
+          <option value="v185">Morphologies NECA V185 (37)</option>
           <option value="v184">Manquants confirmés V184 (12)</option>
           <option value="v183">Nouveautés V183 (48)</option>
           <option value="v182">Nouveautés V182 (67)</option>
@@ -209,6 +219,14 @@ export default function HunterOfficialVariantArchiveV181({
         </select>
       </label>
     </div>
+    <label className={styles.morphFilter}>
+      <input type="checkbox" checked={onlyMorphologyV185}
+        disabled={!selectedProfileV185 || availableProfilePartsV185 === 0}
+        onChange={event => { setOnlyMorphologyV185(event.target.checked); resetPage(); }} />
+      <span>{selectedProfileV185
+        ? "Pièces du profil : " + selectedProfileV185.label + " (" + availableProfilePartsV185 + " fiches source)"
+        : "Sélectionner d’abord un profil morphologique dans l’atelier"}</span>
+    </label>
     <p className={styles.counter}>{filtered.length} résultats · {Math.min(limit, filtered.length)} affichés</p>
     {filtered.length === 0 && <p>Aucune pièce pour ces filtres. Essaie une autre source ou une autre partie.</p>}
     <div className={styles.items}>
