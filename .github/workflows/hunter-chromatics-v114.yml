@@ -86,6 +86,11 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            # Historical V114 code imports V148 equipment zones and shared scene
+            # helpers transitively. Keep complete game code without heavy art blobs.
+            /app/game/
+            /tests/helpers/
+            /public/game/assets/v15/trophies/manifest.json
             /app/game/hunterChromaticsV113.ts
             /app/game/v6Visuals.ts
             /app/game/HunterChromaticForgeV113.tsx
