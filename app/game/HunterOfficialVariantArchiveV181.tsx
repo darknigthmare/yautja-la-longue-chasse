@@ -42,6 +42,7 @@ export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, 
   "epaule-gauche": "Épaule gauche",
   "epaule-droite": "Épaule droite",
   "dos-ornement": "Fourreaux et accessoires dorsaux",
+  projectile: "Projectiles et munitions indépendantes",
 };
 
 /** 33 slots remain manageable on mobile without hiding any part from the player. */
@@ -60,7 +61,7 @@ export const HUNTER_OFFICIAL_SLOT_GROUPS_V182: ReadonlyArray<{
     "epaule-gauche", "epaule-droite", "bras-gauche", "bras-droit", "lames-poignet",
   ] },
   { label: "Armes et équipements", ids: [
-    "gauntlet", "plasmacaster", "arme", "arme-secondaire", "bouclier", "gadget",
+    "gauntlet", "plasmacaster", "arme", "arme-secondaire", "bouclier", "gadget", "projectile",
   ] },
   { label: "Dos et trophées", ids: ["dos", "dos-ornement", "trophee"] },
 ];
@@ -84,6 +85,7 @@ const CONTINUITY_LABELS_V183 = {
   "screen-deleted": "Scènes supprimées",
   "comic-expanded": "Comics et univers étendu",
   "crossover": "Crossover DC / Dark Horse",
+  "licensed-game": "Jeu vidéo sous licence (PHG)",
 } as const;
 
 export interface HunterOfficialVariantArchivePropsV181 {
@@ -103,9 +105,9 @@ export default function HunterOfficialVariantArchiveV181({
   const [slot, setSlot] = useState<"all" | HunterOfficialSlotV181>("all");
   const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
   const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181>("all");
-  const [lot, setLot] = useState<"all" | "v183" | "v182" | "v181">("all");
+  const [lot, setLot] = useState<"all" | "v184" | "v183" | "v182" | "v181">("all");
   const [continuity, setContinuity] = useState<"all" | "unclassified" |
-    "screen-film" | "screen-deleted" | "comic-expanded" | "crossover">("all");
+    "screen-film" | "screen-deleted" | "comic-expanded" | "crossover" | "licensed-game">("all");
   const [search, setSearch] = useState("");
   const [limit, setLimit] = useState(18);
 
@@ -118,9 +120,10 @@ export default function HunterOfficialVariantArchiveV181({
       (medium === "all" || item.media === medium) &&
       (readiness === "all" || item.integration === readiness) &&
       (lot === "all" ||
-        (lot === "v182" ? item.id.startsWith("v182-") :
+        (lot === "v184" ? item.id.startsWith("v184-") :
           lot === "v183" ? item.id.startsWith("v183-") :
-          !item.id.startsWith("v182-") && !item.id.startsWith("v183-"))) &&
+          lot === "v182" ? item.id.startsWith("v182-") :
+          !/^(v182-|v183-|v184-)/.test(item.id))) &&
       (continuity === "all" ||
         (continuity === "unclassified" ? !item.continuityV183 : item.continuityV183 === continuity)) &&
       (!query || [item.label, item.sourceTitle, item.note, OFFICIAL_SLOT_LABELS_V181[item.slot]]
@@ -168,6 +171,7 @@ export default function HunterOfficialVariantArchiveV181({
         <span>Lot de références</span>
         <select value={lot} onChange={event => { setLot(event.target.value as typeof lot); resetPage(); }}>
           <option value="all">Toutes les références</option>
+          <option value="v184">Manquants confirmés V184 (12)</option>
           <option value="v183">Nouveautés V183 (48)</option>
           <option value="v182">Nouveautés V182 (67)</option>
           <option value="v181">V181 historiques (235)</option>
@@ -181,6 +185,7 @@ export default function HunterOfficialVariantArchiveV181({
           <option value="screen-deleted">Scènes supprimées</option>
           <option value="comic-expanded">Comics et univers étendu</option>
           <option value="crossover">Crossovers</option>
+          <option value="licensed-game">Jeux officiels sous licence</option>
           <option value="unclassified">Références non classées V181/V182</option>
         </select>
       </label>
