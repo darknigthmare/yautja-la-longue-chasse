@@ -40,7 +40,8 @@ import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
 import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
-import { HydraBossSignature } from "./HydraHeadArchive";
+import { HydraBossSignature, HydraCombatHeads } from "./HydraHeadArchive";
+import { disabledHydraAttacks, hydraAttackAvailable, initialHydraVitals, strikeHydraHead, validHydraVitals, type HydraHead, type HydraVitals } from "./systems/hydraHeads";
 import { HuntFieldEdge, HuntFieldReadout, HuntGlyph, HuntWeaponIcon } from "./HuntFieldHud";
 import { drawSanctumPulse, type SanctumPulse } from "./sanctumPulse";
 import HuntCanopyHudV112 from "./HuntCanopyHudV112";
@@ -541,6 +542,7 @@ interface EnemyState extends Vec2 {
   attackCooldown: number;
   telegraph: number;
   pendingAttackId: string | null;
+  hydraHeads?: HydraVitals;
   pendingAttackTargetId?: 'hunter' | ExpeditionMemberId;
   restrainedUntil: number;
   hitFlash: number;
@@ -1053,6 +1055,7 @@ interface UiSnapshot {
   bossHealth: number;
   bossMaxHealth: number;
   bossPhase: string;
+  hydraHeads: HydraVitals | null;
   hydraBileIncoming: boolean;
   message: string;
   trophySeconds: number | null;
@@ -1183,6 +1186,7 @@ const EMPTY_UI: UiSnapshot = {
   bossHealth: 0,
   bossMaxHealth: 1,
   bossPhase: "",
+  hydraHeads: null,
   hydraBileIncoming: false,
   message: "",
   trophySeconds: null,
@@ -2075,6 +2079,7 @@ function clonePlayerState(player: PlayerState): PlayerState {
 function cloneEnemyState(enemy: EnemyState): EnemyState {
   return {
     ...enemy,
+    ...(enemy.hydraHeads ? { hydraHeads: { ...enemy.hydraHeads } } : {}),
     hitStunSeconds:
       Number.isFinite(enemy.hitStunSeconds) && enemy.hitStunSeconds > 0
         ? enemy.hitStunSeconds
@@ -2516,6 +2521,9 @@ function deserializeActiveHuntCheckpoint(
           "energyUses", "observationSeconds", "warningSeconds", "fieldSeconds",
         ]))) ||
     !isValidSerializedHuntActor(checkpoint.boss) ||
+    (checkpoint.boss.hydraHeads !== undefined &&
+      (checkpoint.bossMechanics.missionId !== "swamp-hydra" ||
+        !validHydraVitals(checkpoint.boss.hydraHeads, Number(checkpoint.boss.health), Number(checkpoint.boss.maxHealth)))) ||
     (checkpoint.bossMechanics.guardianArenaSeconds !== undefined &&
       (checkpoint.bossMechanics.missionId !== ACHERON_VACUUM_MISSION ||
         !isFiniteJsonNumber(checkpoint.bossMechanics.guardianArenaSeconds) ||
@@ -3501,6 +3509,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     bossHealth: Math.max(0, state.boss.health),
     bossMaxHealth: state.boss.maxHealth,
     bossPhase: bossPhase?.label ?? "",
+    hydraHeads: mission.id === "swamp-hydra" && state.boss.active
+      ? state.boss.hydraHeads ?? initialHydraVitals(state.boss.health) : null,
     hydraBileIncoming: mission.id === "swamp-hydra" && state.boss.active && state.boss.alive &&
       state.boss.pendingAttackId === "hydra-spit" && state.boss.telegraph > 0,
     message: visibleHuntAnnouncementV78(state),
@@ -7571,6 +7581,14 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
   }
 }
 
+function targetHydraHead(state: GameState, mission: MissionDefinition, head: HydraHead): boolean {
+  if (mission.id !== "swamp-hydra" || state.paused || state.player.health <= 0 || !state.boss.active || !state.boss.alive) return false;
+  const heads = state.boss.hydraHeads ?? initialHydraVitals(state.boss.health);
+  if (!heads[head]) return false;
+  state.boss.hydraHeads = { ...heads, target: head };
+  return true;
+}
+
 function damageEnemy(
   state: GameState,
   mission: MissionDefinition,
@@ -7582,7 +7600,17 @@ function damageEnemy(
   const appliedAmount =
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
   enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source);
-  enemy.health -= appliedAmount;
+  if (enemy.boss && mission.id === "swamp-hydra") {
+    const heads = strikeHydraHead(enemy.hydraHeads ?? initialHydraVitals(enemy.health), appliedAmount);
+    enemy.hydraHeads = heads;
+    enemy.health = heads.morsure + heads.feinte + heads.bile;
+    if (enemy.pendingAttackId && !hydraAttackAvailable(heads, enemy.pendingAttackId)) {
+      enemy.pendingAttackId = null;
+      enemy.telegraph = 0;
+    }
+  } else {
+    enemy.health -= appliedAmount;
+  }
   enemy.hitFlash = 0.12;
   spawnGore(state, enemy, "hit");
 
@@ -10559,6 +10587,7 @@ function updateBoss(
     deltaSeconds: delta,
     elapsedSeconds: state.elapsed,
     healthRatio: boss.health / boss.maxHealth,
+    disabledHydraAttacks: boss.hydraHeads ? disabledHydraAttacks(boss.hydraHeads) : undefined,
     distanceToPlayer: distance(bossCenter, playerCenter),
     lineOfSight:
       !guardianContactLost &&
@@ -11935,6 +11964,7 @@ export default function HuntCanvas({
   const requestSuspendRef = useRef<() => void>(() => undefined);
   const ritualAssistRefV112 = useRef<(event:RitualAssistEventV112|"abort")=>void>(()=>undefined);
   const fieldPackActionRefV112=useRef<(action:"drop"|"take",id:string)=>void>(()=>undefined);
+  const hydraTargetRef = useRef<(head: HydraHead) => void>(() => undefined);
   const companionCommandRef = useRef<(id: ExpeditionMemberId, command: HuntCompanionCommand) => void>(() => undefined);
   const podCommandRef = useRef<() => void>(() => undefined);
   const wristcompPinRef = useRef<(id: string | null) => void>(() => undefined);
@@ -12832,6 +12862,11 @@ export default function HuntCanvas({
       lastObservedPaused = true;
       emitPersistence(suspendHuntRef.current);
     };
+    hydraTargetRef.current = head => {
+      if (openingActive || !targetHydraHead(game, mission, head)) return;
+      setUi(snapshot(game, mission));
+      canvas.focus({ preventScroll: true });
+    };
     companionCommandRef.current = (id, command) => {
       if (openingActive || !commandHuntCompanion(game, id, command)) return;
       input.pressed.clear();
@@ -13136,6 +13171,7 @@ export default function HuntCanvas({
       reportFailureRef.current = () => undefined;
       requestAbortRef.current = () => undefined;
       requestSuspendRef.current = () => undefined;
+      hydraTargetRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
       podCommandRef.current = () => undefined;
       wristcompPinRef.current = () => undefined;
@@ -13525,6 +13561,8 @@ export default function HuntCanvas({
             aria-label={`Santé de ${ui.bossName}`}
             style={{ ...styles.meter, accentColor: mission.palette.danger }}
           />
+          {ui.hydraHeads && <HydraCombatHeads vitals={ui.hydraHeads} maximum={ui.bossMaxHealth}
+            onTarget={head => hydraTargetRef.current(head)} />}
         </div>
       ) : null}
 

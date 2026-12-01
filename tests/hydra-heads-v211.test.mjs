@@ -6,12 +6,12 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
 
-test("la bile de l’Hydre est signalée pendant le véritable télégraphe du jet acide", async () => {
+async function huntRuntime() {
   const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
   const compiled = await build({
     stdin: {
       contents: source.replace("export default function HuntCanvas", "function HuntCanvas") +
-        '\nexport { makeGameState, updateBoss, snapshot }; export { MISSION_BY_ID } from "./data"; export { defaultSave } from "./save";',
+        '\nexport { makeGameState, updateBoss, snapshot, damageEnemy, targetHydraHead, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint }; export { MISSION_BY_ID } from "./data"; export { defaultSave } from "./save";',
       loader: "tsx",
       resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)),
     },
@@ -25,7 +25,13 @@ test("la bile de l’Hydre est signalée pendant le véritable télégraphe du j
     document: { hidden: false, hasFocus: () => true }, navigator: { getGamepads: () => [] },
     TextEncoder, TextDecoder,
   });
-  const { defaultSave, MISSION_BY_ID, makeGameState, updateBoss, snapshot } = mod.exports;
+  return mod.exports;
+}
+
+const runtime = huntRuntime();
+
+test("la bile de l’Hydre est signalée pendant le véritable télégraphe du jet acide", async () => {
+  const { defaultSave, MISSION_BY_ID, makeGameState, updateBoss, snapshot } = await runtime;
   const save = defaultSave("2026-11-29T00:00:00.000Z");
   const mission = MISSION_BY_ID["swamp-hydra"];
   const game = makeGameState(mission, save.loadout, save.inventory, "hunter", save.appearance, false, false, 7, save.exploration);
@@ -54,4 +60,62 @@ test("la bile de l’Hydre est signalée pendant le véritable télégraphe du j
   game.boss.telegraph = .5;
   game.boss.alive = false;
   assert.equal(snapshot(game, mission).hydraBileIncoming, false);
+});
+
+test("cibler, interrompre, reprendre et vaincre les trois têtes de la matriarche", async () => {
+  const { defaultSave, MISSION_BY_ID, makeGameState, snapshot, damageEnemy, targetHydraHead, updateBoss,
+    captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint } = await runtime;
+  const save = defaultSave("2026-11-29T00:00:00.000Z");
+  const mission = MISSION_BY_ID["swamp-hydra"];
+  const make = () => makeGameState(mission, save.loadout, save.inventory, "hunter", save.appearance, true, false, 7, save.exploration);
+  const game = make();
+  const hit = amount => damageEnemy(game, mission, game.boss, amount, "weapon");
+  const select = head => targetHydraHead(game, mission, head);
+  const read = () => snapshot(game, mission).hydraHeads;
+  assert.equal(read(), null);
+  assert.equal(select("bile"), false);
+  game.boss.active = true;
+  game.boss.scanned = true;
+  const full = game.boss.maxHealth;
+  assert.equal(select("bile"), true);
+  hit(60);
+  assert.equal(read().bile, full / 3 - 60);
+  assert.equal(read().morsure, full / 3);
+  game.boss.pendingAttackId = "hydra-spit";
+  game.boss.telegraph = .5;
+  hit(full);
+  assert.equal(game.boss.pendingAttackId, null);
+  assert.equal(read().bile, 0);
+  assert.equal(select("bile"), false);
+  assert.equal(select("feinte"), true);
+  const checkpoint = captureCheckpoint(game, "resume");
+  const encoded = serializeActiveHuntCheckpoint(checkpoint, 0);
+  const decoded = deserializeActiveHuntCheckpoint(encoded);
+  assert.ok(decoded);
+  const resumed = restoreCheckpoint(make(), decoded.checkpoint, "resume");
+  assert.deepEqual(snapshot(resumed, mission).hydraHeads, read());
+  const historic = { ...checkpoint, boss: { ...checkpoint.boss } };
+  delete historic.boss.hydraHeads;
+  const legacy = deserializeActiveHuntCheckpoint(serializeActiveHuntCheckpoint(historic, 0));
+  assert.ok(legacy);
+  assert.equal(snapshot(restoreCheckpoint(make(), legacy.checkpoint, "resume"), mission).hydraHeads.bile, historic.boss.health / 3);
+  const corrupt = { ...checkpoint, boss: { ...checkpoint.boss, hydraHeads: { ...read(), bile: 500 } } };
+  assert.equal(deserializeActiveHuntCheckpoint(serializeActiveHuntCheckpoint(corrupt, 0)), null);
+  game.player.x = game.boss.x - 650;
+  const attacks = new Set();
+  for (let tick = 0; tick < 900; tick++) {
+    game.elapsed += 1 / 60;
+    updateBoss(game, mission, "hunter", 1 / 60);
+    if (game.boss.pendingAttackId) attacks.add(game.boss.pendingAttackId);
+  }
+  assert.ok(attacks.has("hydra-lunge"));
+  assert.equal(attacks.has("hydra-spit"), false);
+  hit(full);
+  assert.equal(game.boss.alive, true);
+  assert.equal(game.boss.hydraHeads.target, "morsure");
+  hit(full);
+  assert.equal(game.boss.health, 0);
+  assert.equal(game.boss.alive, false);
+  assert.equal(game.kills, 1);
+  assert.equal(game.phase, "trophy");
 });

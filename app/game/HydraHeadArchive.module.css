@@ -31,3 +31,22 @@
 @media (forced-colors:active) {
   .plate { forced-color-adjust:none; }
 }
+.specimen { display:block; width:100%; height:auto; margin:.6rem 0; border-radius:.2rem; }
+.combatHeads {
+  display:grid; grid-column:1/-1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem;
+  width:100%; max-width:52rem; justify-self:center;
+}
+.headSlot { min-width:0; padding:0 .2rem; border:1px solid #534d3b; background:#181a15; }
+.headSlot[data-targeted="true"] { border-color:#ddbb77; background:#28271d; }
+.headSlot[data-severed="true"] { filter:grayscale(1); }
+.target {
+  display:flex; gap:.35rem; align-items:center; justify-content:center; width:100%; min-height:44px;
+  padding:.15rem; color:#eae5d6; background:transparent; border:0; cursor:pointer; line-height:1.1;
+}
+.target img { width:clamp(1.35rem,4vw,2.25rem); height:auto; }
+.target span { display:grid; gap:.12rem; text-align:left; }
+.target b { font-size:clamp(.7rem,2vw,.85rem); }
+.target small { font-size:.66rem; color:#e2cba1; }
+.target:disabled { cursor:default; }
+.target:focus-visible { outline:2px solid #ffe3a7; outline-offset:1px; }
+.headSlot .plate { width:min(100%,10.5rem); margin:0 auto .2rem; }

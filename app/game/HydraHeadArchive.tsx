@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useId, useState } from "react";
+import { HYDRA_HEADS, type HydraHead, type HydraVitals } from "./systems/hydraHeads";
 import styles from "./HydraHeadArchive.module.css";
 
 const HEADS = {
@@ -11,7 +12,11 @@ const HEADS = {
   bile: "Bile",
 } as const;
 
-type HydraHead = keyof typeof HEADS;
+const ATTACK_LABELS: Record<HydraHead, string> = {
+  morsure: "jaillissement du chenal",
+  feinte: "diversion avant le balayage caudal",
+  bile: "jet de vase acide",
+};
 
 const PORTRAITS: Record<HydraHead, { src: string; alt: string }> = {
   morsure: { src: "/game/interface/v211/hydre/morsure.webp", alt: "Gueule ouverte, crocs apparents." },
@@ -50,6 +55,27 @@ export function HydraHeadPlate({ head, value, max }: { head: HydraHead; value: n
   </span>;
 }
 
+export function HydraCombatHeads({ vitals, maximum, onTarget }: {
+  vitals: HydraVitals; maximum: number; onTarget: (head: HydraHead) => void;
+}) {
+  return <div className={styles.combatHeads} role="group" aria-label="Viser une tête de la matriarche">
+    {HYDRA_HEADS.map(head => {
+      const alive = vitals[head] > 0;
+      const targeted = head === vitals.target && alive;
+      const percent = Math.ceil(300 * vitals[head] / maximum);
+      return <div className={styles.headSlot} key={head} data-targeted={targeted} data-severed={!alive}>
+        <button type="button" className={styles.target} disabled={!alive}
+          aria-pressed={targeted} onClick={() => onTarget(head)}
+          aria-label={`Viser ${HEADS[head]} · ${ATTACK_LABELS[head]}`}>
+          <img src={PORTRAITS[head].src} alt="" width={36} height={36} />
+          <span><b>{HEADS[head]}</b><small>{alive ? (targeted ? "Visée" : `${Math.min(100, percent)} %`) : "Neutralisée"}</small></span>
+        </button>
+        <HydraHeadPlate head={head} value={vitals[head]} max={maximum / 3} />
+      </div>;
+    })}
+  </div>;
+}
+
 function HeadStudy({ head, initial }: { head: HydraHead; initial: number }) {
   const [value, setValue] = useState(initial);
   const id = useId();
@@ -69,6 +95,9 @@ function HeadStudy({ head, initial }: { head: HydraHead; initial: number }) {
 export function HydraHeadArchive() {
   return <details className={styles.archive} data-hydra-archive>
     <summary>Aperçu des jauges de l’Hydre</summary>
+    <img className={styles.specimen} src="/game/interface/v212/hydre/matriarche.webp" width={960} height={640}
+      alt="Matriarche des eaux noires. Les trois cous naissent d’un même poitrail, la gueule Morsure à gauche, Feinte au centre et Bile à droite." loading="lazy" />
+    <p className={styles.instructions}>En chasse, choisis la tête à viser avant de frapper. Neutraliser Morsure interrompt le jaillissement, Feinte le balayage et Bile le jet acide.</p>
     <p className={styles.instructions}>Observe les trois profils de la matriarche. Règle les jauges pour simuler leur lecture sur le biomask.</p>
     <HeadStudy head="morsure" initial={100} />
     <HeadStudy head="feinte" initial={50} />
