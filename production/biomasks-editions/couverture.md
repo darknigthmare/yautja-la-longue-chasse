@@ -92,6 +92,13 @@ Serpent et Alien désignent la même récompense de précommande. Abyss, Cyclone
 
 Eclipse, Immortal, Inferno, Journeyman, Nocturne, Phalanx, Plague, Phoenix, Prophet et Wretch possédaient déjà des paires A/B dans les archives. Leur géométrie diffère des captures nommées de Hunting Grounds. Les nouvelles éditions reprennent ces captures. La galerie d’archives conserve les études de novembre sous leur provenance d’origine.
 
+
+## Apparitions dans les jeux et dans les BD
+
+Les costumes Classic, Mr. Black, Falconer et Tracker du jeu mobile Predators (2010) correspondent à quatre masques du film. [La fiche du jeu mobile](../../docs/art/biomasks/predators-mobile-2010.json) réunit la vitrine de l’époque et les correspondances.
+
+Le contrôle des 46 profils BD V197 repère 39 profils avec une ou plusieurs paires produites. Captive, Four-Armed, Gollywomp et Pig Iron apparaissent à visage découvert. Aucune vue de masque attribuable n’a été retenue pour Infected, Lefty et Lucky Boy. Les éditions supplémentaires issues d’autres œuvres sont détaillées dans [l’audit BD](../../docs/art/biomasks/audit-bd-v197.json).
+
 ## Planches de comparaison
 
 - [Jeux vidéo · éditions OldSchool et La Longue Chasse](../../docs/art/biomasks/jeux-oldschool-et-longue-chasse.png)
@@ -102,3 +109,19 @@ Eclipse, Immortal, Inferno, Journeyman, Nocturne, Phalanx, Plague, Phoenix, Prop
 - [Predators sur mobile · quatre correspondances avec le film](../../docs/art/biomasks/predators-mobile-2010.json)
 - [Dix biomasks de Hunting Grounds · capture nommée et face de la forge](../../docs/art/biomasks/phg-dix-sources-forge.jpg)
 - [Bandes dessinées · audit des 46 profils V197](../../docs/art/biomasks/audit-bd-v197.json)
+- [Bandes dessinées V197 · dix paires](../../docs/art/biomasks/bd-v197-1.png)
+- [Bandes dessinées V197 · huit paires](../../docs/art/biomasks/bd-v197-2.png)
+- [Bandes dessinées V197 · douze paires de Slasher à Predator X](../../docs/art/biomasks/bd-v197-3.png)
+- [Bandes dessinées V197 · huit paires de Hishinde au prince du Wakanda](../../docs/art/biomasks/bd-v197-4.png)
+
+## Éditions disponibles dans la forge
+
+| Support | Modèles de ce lot | Éditions | Vues |
+|---|---:|---:|---:|
+| Hunting Grounds | 23 | 23 | 106 |
+| Bandes dessinées | 48 | 96 | 96 |
+| Autres jeux vidéo | 15 | 30 | 112 |
+| Films et animation | 6 | 6 | 21 |
+| Figurines | 2 | 2 | 8 |
+
+Les six références A/B d’archives étaient déjà visibles dans la galerie. Leurs douze calques portés figurent dans [le registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).

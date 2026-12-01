@@ -8,6 +8,15 @@ import styles from "./BiomaskEditions.module.css";
 const models = BIOMASK_EDITIONS.filter((entry, index, entries) =>
   entries.findIndex(other => other.id === entry.id) === index);
 
+const modelGroups = [
+  { prefix: "phg-", label: "Predator: Hunting Grounds" },
+  { prefix: "legacy-", label: "Jeux vidéo" },
+  { prefix: "comics-", label: "Bandes dessinées" },
+  { prefix: "film-", label: "Films et animation" },
+  { prefix: "figure-", label: "Figurines" },
+  { prefix: "archive-", label: "Études d’archives équipables" },
+].map(group => ({ ...group, models: models.filter(model => model.id.startsWith(group.prefix)) }));
+
 export default function BiomaskEditions({ equipped, onEquip }: {
   equipped: BiomaskId | null;
   onEquip: (id: BiomaskId) => void;
@@ -31,7 +40,10 @@ export default function BiomaskEditions({ equipped, onEquip }: {
         const next = BIOMASK_EDITIONS.find(item => item.id === event.currentTarget.value);
         if (next) setSelection(next.key);
       }}>
-        {models.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+        {modelGroups.filter(group => group.models.length > 0).map(group =>
+          <optgroup label={group.label} key={group.prefix}>
+            {group.models.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </optgroup>)}
       </select>
       <div className={styles.controls} role="group" aria-label="Édition">
         {variants.map(item => <button type="button" key={item.key}

@@ -6,7 +6,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator : Fire and Stone",
     "source": "https://www.avpcentral.com/top-10-predator-bio-masks",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/predator-bio-masks/ahab-predator-mask.webp"
+    ],
+    "referenceCaption": "Ahab, masque reproduit dans la sélection de biomask.",
     "views": [
       {
         "view": "F",
@@ -31,7 +34,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator : Fire and Stone",
     "source": "https://www.avpcentral.com/top-10-predator-bio-masks",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/predator-bio-masks/ahab-predator-mask.webp"
+    ],
+    "referenceCaption": "Ahab, masque reproduit dans la sélection de biomask.",
     "views": [
       {
         "view": "F",
@@ -92,10 +98,10 @@
       }
     ],
     "placement": {
-      "x": 118.2692,
-      "y": 21.3533,
-      "width": 63.4615,
-      "height": 79.2934
+      "x": 116.7315,
+      "y": 21.1654,
+      "width": 66.537,
+      "height": 79.6693
     },
     "rig": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/jeu/rig.png"
   },
@@ -205,20 +211,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator: Big Game",
     "source": "https://www.avpcentral.com/big-game-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/big-game-predator/big-game-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Big Game Predator in armor and a flat-topped bio-mask",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/big-game/jeu/F.png",
-        "notes": "Bombé gris d’acier, double bourrelet orbital et surface centrale noire très large. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Bombé gris d’acier, double bourrelet orbital et surface centrale noire très large. Vue de face reconstituée à partir de l’illustration.",
         "width": 503,
         "height": 554
       }
     ],
     "placement": {
-      "x": 115.9522,
+      "x": 115.5626,
       "y": 23.5,
-      "width": 68.0957,
+      "width": 68.8748,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/big-game/jeu/rig.png"
@@ -230,12 +240,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator: Big Game",
     "source": "https://www.avpcentral.com/big-game-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/big-game-predator/big-game-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Big Game Predator in armor and a flat-topped bio-mask",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/big-game/oldschool/F.png",
-        "notes": "Bombé gris d’acier, double bourrelet orbital et surface centrale noire très large. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Bombé gris d’acier, double bourrelet orbital et surface centrale noire très large. Vue de face reconstituée à partir de l’illustration.",
         "width": 506,
         "height": 551
       }
@@ -255,20 +269,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Aliens/Predator: Deadliest of the Species",
     "source": "https://www.avpcentral.com/big-mama-predator-female-yautja-profile",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/big-mama-predator/big-mama-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Big Mama Predator wearing a bio-mask",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/big-mama/jeu/F.png",
-        "notes": "Coque graphite avec trois larges étages frontaux et visières écarlates. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque graphite avec trois larges étages frontaux et visières écarlates. Vue de face reconstituée à partir de l’illustration.",
         "width": 507,
         "height": 558
       }
     ],
     "placement": {
-      "x": 115.9274,
+      "x": 115.8602,
       "y": 23.5,
-      "width": 68.1452,
+      "width": 68.2796,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/big-mama/jeu/rig.png"
@@ -280,12 +298,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Aliens/Predator: Deadliest of the Species",
     "source": "https://www.avpcentral.com/big-mama-predator-female-yautja-profile",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/big-mama-predator/big-mama-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Big Mama Predator wearing a bio-mask",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/big-mama/oldschool/F.png",
-        "notes": "Coque graphite avec trois larges étages frontaux et visières écarlates. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque graphite avec trois larges étages frontaux et visières écarlates. Vue de face reconstituée à partir de l’illustration.",
         "width": 508,
         "height": 558
       }
@@ -297,6 +319,64 @@
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/big-mama/oldschool/rig.png"
+  },
+  {
+    "id": "comics-captain-hunter",
+    "label": "Captain Hunter",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: Three World War",
+    "source": "https://www.avpcentral.com/three-world-war",
+    "references": [
+      "https://www.avpcentral.com/images/machiko-noguchi/unblooding-ritual-of-machiko-noguchi.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Captain Hunter cuts Machiko's mark",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/captain-hunter/jeu/F.png",
+        "notes": "Dans la case où il retire la marque de Machiko, le capitaine porte son casque bronze à deux longues cornes montantes, front en V, visière noire et mentonnière verticale étroite. Vue de face reconstituée à partir de l’illustration.",
+        "width": 473,
+        "height": 568
+      }
+    ],
+    "placement": {
+      "x": 118.772,
+      "y": 23.5,
+      "width": 62.456,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/captain-hunter/jeu/rig.png"
+  },
+  {
+    "id": "comics-captain-hunter",
+    "label": "Captain Hunter",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator: Three World War",
+    "source": "https://www.avpcentral.com/three-world-war",
+    "references": [
+      "https://www.avpcentral.com/images/machiko-noguchi/unblooding-ritual-of-machiko-noguchi.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Captain Hunter cuts Machiko's mark",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/captain-hunter/oldschool/F.png",
+        "notes": "Dans la case où il retire la marque de Machiko, le capitaine porte son casque bronze à deux longues cornes montantes, front en V, visière noire et mentonnière verticale étroite. Vue de face reconstituée à partir de l’illustration.",
+        "width": 471,
+        "height": 572
+      }
+    ],
+    "placement": {
+      "x": 119.1215,
+      "y": 23.5,
+      "width": 61.757,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/captain-hunter/oldschool/rig.png"
   },
   {
     "id": "legacy-game-1999-avp-pc",
@@ -342,10 +422,10 @@
       }
     ],
     "placement": {
-      "x": 112.2841,
-      "y": 21.1967,
-      "width": 75.4319,
-      "height": 79.6065
+      "x": 113.4268,
+      "y": 21.2186,
+      "width": 73.1464,
+      "height": 79.5627
     },
     "rig": "/game/customisation/biomasks/legacy/game-1999-avp-pc/jeu/rig.png"
   },
@@ -401,13 +481,74 @@
     "rig": "/game/customisation/biomasks/legacy/game-1999-avp-pc/oldschool/rig.png"
   },
   {
+    "id": "comics-north-am",
+    "label": "Chasseur de North Am",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator vs. Magnus, Robot Fighter",
+    "source": "https://www.avpcentral.com/north-am-predator",
+    "references": [
+      "https://www.avpcentral.com/images/north-am-predator/north-am-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The North Am Predator in a dark blue bio-mask and a necklace of vertebrae, turning on the gun club in Predator vs. Magnus Robot Fighter #2",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/north-am/jeu/F.png",
+        "notes": "Casque bleu ardoise à crâne lisse, yeux rouges et panneaux striés pourpres sur le nez et le bas du masque. Vue de face reconstituée à partir de l’illustration.",
+        "width": 483,
+        "height": 538
+      }
+    ],
+    "placement": {
+      "x": 116.3336,
+      "y": 23.5,
+      "width": 67.3327,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/north-am/jeu/rig.png"
+  },
+  {
+    "id": "comics-north-am",
+    "label": "Chasseur de North Am",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator vs. Magnus, Robot Fighter",
+    "source": "https://www.avpcentral.com/north-am-predator",
+    "references": [
+      "https://www.avpcentral.com/images/north-am-predator/north-am-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The North Am Predator in a dark blue bio-mask and a necklace of vertebrae, turning on the gun club in Predator vs. Magnus Robot Fighter #2",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/north-am/oldschool/F.png",
+        "notes": "Casque bleu ardoise à crâne lisse, yeux rouges et panneaux striés pourpres sur le nez et le bas du masque. Vue de face reconstituée à partir de l’illustration.",
+        "width": 482,
+        "height": 531
+      }
+    ],
+    "placement": {
+      "x": 115.9605,
+      "y": 23.5,
+      "width": 68.0791,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/north-am/oldschool/rig.png"
+  },
+  {
     "id": "comics-race-war",
     "label": "Chasseur de Race War",
     "edition": "jeu",
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator : Race War",
     "source": "https://www.avpcentral.com/top-10-predator-bio-masks",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/predator-bio-masks/race-war-predator-mask.webp"
+    ],
+    "referenceCaption": "Masque de Race War.",
     "views": [
       {
         "view": "F",
@@ -432,7 +573,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator : Race War",
     "source": "https://www.avpcentral.com/top-10-predator-bio-masks",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/predator-bio-masks/race-war-predator-mask.webp"
+    ],
+    "referenceCaption": "Masque de Race War.",
     "views": [
       {
         "view": "F",
@@ -449,6 +593,64 @@
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/race-war/oldschool/rig.png"
+  },
+  {
+    "id": "comics-ozarks",
+    "label": "Chasseur des Ozarks",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hell Come a Walkin’",
+    "source": "https://www.avpcentral.com/ozarks-predator",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-hell-come-a-walkin/hell-come-a-walkin.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Close view of the Ozarks Hunter in a weathered bronze bio-mask with bone trophies on its armor",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/ozarks/jeu/F.png",
+        "notes": "Visières pales en amande, dôme en bronze mat ponctué de rivets. Vue de face reconstituée à partir de l’illustration.",
+        "width": 489,
+        "height": 508
+      }
+    ],
+    "placement": {
+      "x": 113.9026,
+      "y": 23.5,
+      "width": 72.1949,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/ozarks/jeu/rig.png"
+  },
+  {
+    "id": "comics-ozarks",
+    "label": "Chasseur des Ozarks",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Hell Come a Walkin’",
+    "source": "https://www.avpcentral.com/ozarks-predator",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-hell-come-a-walkin/hell-come-a-walkin.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Close view of the Ozarks Hunter in a weathered bronze bio-mask with bone trophies on its armor",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/ozarks/oldschool/F.png",
+        "notes": "Visières pales en amande, dôme en bronze mat ponctué de rivets. Vue de face reconstituée à partir de l’illustration.",
+        "width": 485,
+        "height": 502
+      }
+    ],
+    "placement": {
+      "x": 113.7699,
+      "y": 23.5,
+      "width": 72.4602,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/ozarks/oldschool/rig.png"
   },
   {
     "id": "phg-rebreather",
@@ -506,20 +708,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Aliens vs. Predator: Three World War",
     "source": "https://www.avpcentral.com/killer-predator-clan",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-prey-to-the-heavens/armored-predators-in-the-smoke.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Armoured Killer Predators emerge from the smoke with energy rifles",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/killer-clan/jeu/F.png",
-        "notes": "Coque lisse vert-noir, petite bouche menaçante gravée en dents et yeux rouges. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque lisse vert-noir, petite bouche menaçante gravée en dents et yeux rouges. Vue de face reconstituée à partir de l’illustration.",
         "width": 396,
         "height": 487
       }
     ],
     "placement": {
-      "x": 119.5072,
+      "x": 119.3041,
       "y": 23.5,
-      "width": 60.9856,
+      "width": 61.3918,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/killer-clan/jeu/rig.png"
@@ -531,12 +737,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Aliens vs. Predator: Three World War",
     "source": "https://www.avpcentral.com/killer-predator-clan",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-prey-to-the-heavens/armored-predators-in-the-smoke.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Armoured Killer Predators emerge from the smoke with energy rifles",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/killer-clan/oldschool/F.png",
-        "notes": "Coque lisse vert-noir, petite bouche menaçante gravée en dents et yeux rouges. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque lisse vert-noir, petite bouche menaçante gravée en dents et yeux rouges. Vue de face reconstituée à partir de l’illustration.",
         "width": 397,
         "height": 485
       }
@@ -657,7 +867,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator : Life and Death",
     "source": "https://www.avpcentral.com/cracked-tusk-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/cracked-tusk-predator/cracked-tusk-predator-hero.webp"
+    ],
+    "referenceCaption": "Cracked Tusk dans Life and Death.",
     "views": [
       {
         "view": "F",
@@ -682,7 +895,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator : Life and Death",
     "source": "https://www.avpcentral.com/cracked-tusk-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/cracked-tusk-predator/cracked-tusk-predator-hero.webp"
+    ],
+    "referenceCaption": "Cracked Tusk dans Life and Death.",
     "views": [
       {
         "view": "F",
@@ -707,7 +923,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Aliens vs. Predator (1990)",
     "source": "https://www.avpcentral.com/dachande-predator-broken-tusk-profile",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/dachande-predator/dachande-hero.webp"
+    ],
+    "referenceCaption": "Dachande dans les comics Aliens vs. Predator.",
     "views": [
       {
         "view": "F",
@@ -732,7 +951,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Aliens vs. Predator (1990)",
     "source": "https://www.avpcentral.com/dachande-predator-broken-tusk-profile",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/dachande-predator/dachande-hero.webp"
+    ],
+    "referenceCaption": "Dachande dans les comics Aliens vs. Predator.",
     "views": [
       {
         "view": "F",
@@ -962,7 +1184,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator : Hunters II",
     "source": "https://www.avpcentral.com/djinn-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/djinn-predator/djinn-predator-hero.webp"
+    ],
+    "referenceCaption": "Le Djinn avec sa visière lumineuse dans Hunters II.",
     "views": [
       {
         "view": "F",
@@ -987,7 +1212,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator : Hunters II",
     "source": "https://www.avpcentral.com/djinn-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/djinn-predator/djinn-predator-hero.webp"
+    ],
+    "referenceCaption": "Le Djinn avec sa visière lumineuse dans Hunters II.",
     "views": [
       {
         "view": "F",
@@ -1012,7 +1240,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator : Hunters (2017)",
     "source": "https://www.avpcentral.com/djinn-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-hunters/predator-takes-trophies-in-afghanistan.webp"
+    ],
+    "referenceCaption": "DJinn dans la séquence de Kandahar, Hunters (2017).",
     "views": [
       {
         "view": "F",
@@ -1037,7 +1268,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator : Hunters (2017)",
     "source": "https://www.avpcentral.com/djinn-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-hunters/predator-takes-trophies-in-afghanistan.webp"
+    ],
+    "referenceCaption": "DJinn dans la séquence de Kandahar, Hunters (2017).",
     "views": [
       {
         "view": "F",
@@ -1118,7 +1352,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator : Bad Blood",
     "source": "https://www.avpcentral.com/enforcer-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/enforcer-predator/enforcer-predator-hero.webp"
+    ],
+    "referenceCaption": "L’Enforcer de Predator: Bad Blood.",
     "views": [
       {
         "view": "F",
@@ -1143,7 +1380,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator : Bad Blood",
     "source": "https://www.avpcentral.com/enforcer-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/enforcer-predator/enforcer-predator-hero.webp"
+    ],
+    "referenceCaption": "L’Enforcer de Predator: Bad Blood.",
     "views": [
       {
         "view": "F",
@@ -1266,7 +1506,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator : The Pride at Nghasa",
     "source": "https://www.avpcentral.com/forest-devil-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/forest-devil/forest-devil-hero.webp"
+    ],
+    "referenceCaption": "Forest Devil masqué vu par Enrique Alcatena.",
     "views": [
       {
         "view": "F",
@@ -1291,7 +1534,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator : The Pride at Nghasa",
     "source": "https://www.avpcentral.com/forest-devil-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/forest-devil/forest-devil-hero.webp"
+    ],
+    "referenceCaption": "Forest Devil masqué vu par Enrique Alcatena.",
     "views": [
       {
         "view": "F",
@@ -1365,7 +1611,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator : 1718",
     "source": "https://www.avpcentral.com/top-10-predator-bio-masks",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/predator-bio-masks/golden-angel-mask.webp"
+    ],
+    "referenceCaption": "Golden Angel, motif de couverture.",
     "views": [
       {
         "view": "F",
@@ -1390,7 +1639,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator : 1718",
     "source": "https://www.avpcentral.com/top-10-predator-bio-masks",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/predator-bio-masks/golden-angel-mask.webp"
+    ],
+    "referenceCaption": "Golden Angel, motif de couverture.",
     "views": [
       {
         "view": "F",
@@ -1415,20 +1667,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator Kills the Marvel Universe",
     "source": "https://www.avpcentral.com/graveyard-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/graveyard-predator/graveyard-predator-in-ship.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Graveyard Predator flying towards Earth in his ship",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/graveyard/jeu/F.png",
-        "notes": "Casque fer et vert olive, haut front divisé par des arêtes courbes, partie basse composée d’une succession de bandes horizontales rouge corail. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Casque fer et vert olive, haut front divisé par des arêtes courbes, partie basse composée d’une succession de bandes horizontales rouge corail. Vue de face reconstituée à partir de l’illustration.",
         "width": 489,
         "height": 522
       }
     ],
     "placement": {
-      "x": 114.8707,
+      "x": 113.9259,
       "y": 23.5,
-      "width": 70.2586,
+      "width": 72.1483,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/graveyard/jeu/rig.png"
@@ -1440,12 +1696,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator Kills the Marvel Universe",
     "source": "https://www.avpcentral.com/graveyard-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/graveyard-predator/graveyard-predator-in-ship.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Graveyard Predator flying towards Earth in his ship",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/graveyard/oldschool/F.png",
-        "notes": "Casque fer et vert olive, haut front divisé par des arêtes courbes, partie basse composée d’une succession de bandes horizontales rouge corail. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Casque fer et vert olive, haut front divisé par des arêtes courbes, partie basse composée d’une succession de bandes horizontales rouge corail. Vue de face reconstituée à partir de l’illustration.",
         "width": 506,
         "height": 526
       }
@@ -1564,26 +1824,146 @@
     ]
   },
   {
+    "id": "comics-hishinde",
+    "label": "Hishinde",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Black, White & Blood",
+    "source": "https://www.avpcentral.com/hishinde-predator",
+    "references": [
+      "https://www.avpcentral.com/images/hishinde/hishinde-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Hishinde in its slash-marked mask and fur mantle, surrounded by armed guests at the Bay-O-Net conference",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/hishinde/jeu/F.png",
+        "notes": "Grand front vert pâle avec rainures sombres sur la tempe. yeux noirs étroits et nez rectangulaire vert. Vue de face reconstituée à partir de l’illustration.",
+        "width": 424,
+        "height": 555
+      }
+    ],
+    "placement": {
+      "x": 121.3514,
+      "y": 23.5,
+      "width": 57.2973,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/hishinde/jeu/rig.png"
+  },
+  {
+    "id": "comics-hishinde",
+    "label": "Hishinde",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Black, White & Blood",
+    "source": "https://www.avpcentral.com/hishinde-predator",
+    "references": [
+      "https://www.avpcentral.com/images/hishinde/hishinde-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Hishinde in its slash-marked mask and fur mantle, surrounded by armed guests at the Bay-O-Net conference",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/hishinde/oldschool/F.png",
+        "notes": "Grand front vert pâle avec rainures sombres sur la tempe. yeux noirs étroits et nez rectangulaire vert. Vue de face reconstituée à partir de l’illustration.",
+        "width": 420,
+        "height": 554
+      }
+    ],
+    "placement": {
+      "x": 121.5704,
+      "y": 23.5,
+      "width": 56.8592,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/hishinde/oldschool/rig.png"
+  },
+  {
+    "id": "comics-hive-wars",
+    "label": "Hive Wars",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Hive Wars / Predator: Life and Death",
+    "source": "https://www.avpcentral.com/hive-wars-predator-yautja-stranded-on-xenomorph-prime",
+    "references": [
+      "https://www.avpcentral.com/images/hive-wars-predator/hive-wars-predator-on-yautja-prime.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Hive Wars Predator stranded on Xenomorph Prime",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/hive-wars/jeu/F.png",
+        "notes": "Calotte métallique argentée criblée de rainures organiques, œil rouge, extrémités inférieures recourbées. Vue de face reconstituée à partir de l’illustration.",
+        "width": 449,
+        "height": 593
+      }
+    ],
+    "placement": {
+      "x": 121.6062,
+      "y": 23.5,
+      "width": 56.7875,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/hive-wars/jeu/rig.png"
+  },
+  {
+    "id": "comics-hive-wars",
+    "label": "Hive Wars",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Hive Wars / Predator: Life and Death",
+    "source": "https://www.avpcentral.com/hive-wars-predator-yautja-stranded-on-xenomorph-prime",
+    "references": [
+      "https://www.avpcentral.com/images/hive-wars-predator/hive-wars-predator-on-yautja-prime.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Hive Wars Predator stranded on Xenomorph Prime",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/hive-wars/oldschool/F.png",
+        "notes": "Calotte métallique argentée criblée de rainures organiques, œil rouge, extrémités inférieures recourbées. Vue de face reconstituée à partir de l’illustration.",
+        "width": 446,
+        "height": 591
+      }
+    ],
+    "placement": {
+      "x": 121.7005,
+      "y": 23.5,
+      "width": 56.599,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/hive-wars/oldschool/rig.png"
+  },
+  {
     "id": "comics-homeworld-elder",
     "label": "Homeworld Elder",
     "edition": "jeu",
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator: Homeworld",
     "source": "https://www.avpcentral.com/homeworld-elder",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/homeworld-elder/homeworld-elder-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Homeworld Elder lunges with his polearm and wristblades in a copper bio-mask under a starry sky in Predator: Homeworld",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/homeworld-elder/jeu/F.png",
-        "notes": "Coque rose terre, lignes tracées à la main sur le dôme, étroit masque de menton arrondi. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque rose terre, lignes tracées à la main sur le dôme, étroit masque de menton arrondi. Vue de face reconstituée à partir de l’illustration.",
         "width": 478,
         "height": 517
       }
     ],
     "placement": {
-      "x": 115.3288,
+      "x": 115.1942,
       "y": 23.5,
-      "width": 69.3424,
+      "width": 69.6117,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/homeworld-elder/jeu/rig.png"
@@ -1595,12 +1975,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator: Homeworld",
     "source": "https://www.avpcentral.com/homeworld-elder",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/homeworld-elder/homeworld-elder-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Homeworld Elder lunges with his polearm and wristblades in a copper bio-mask under a starry sky in Predator: Homeworld",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/homeworld-elder/oldschool/F.png",
-        "notes": "Coque rose terre, lignes tracées à la main sur le dôme, étroit masque de menton arrondi. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque rose terre, lignes tracées à la main sur le dôme, étroit masque de menton arrondi. Vue de face reconstituée à partir de l’illustration.",
         "width": 478,
         "height": 515
       }
@@ -1620,20 +2004,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Alien vs. Predator: Thicker Than Blood",
     "source": "https://www.avpcentral.com/hook-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/hook-predator/hook-looms-over-the-father.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The masked Hook Predator looming over the father of Tyler and Maria with his hooked wrist blades raised in Alien vs. Predator: Thicker Than Blood",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/hook/jeu/F.png",
-        "notes": "Dôme argenté haut, bord externe à double contour, très petites visières rouge orangé, petit nez sombre. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Dôme argenté haut, bord externe à double contour, très petites visières rouge orangé, petit nez sombre. Vue de face reconstituée à partir de l’illustration.",
         "width": 401,
         "height": 578
       }
     ],
     "placement": {
-      "x": 123.9836,
+      "x": 124.1782,
       "y": 23.5,
-      "width": 52.0329,
+      "width": 51.6436,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/hook/jeu/rig.png"
@@ -1645,12 +2033,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Alien vs. Predator: Thicker Than Blood",
     "source": "https://www.avpcentral.com/hook-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/hook-predator/hook-looms-over-the-father.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The masked Hook Predator looming over the father of Tyler and Maria with his hooked wrist blades raised in Alien vs. Predator: Thicker Than Blood",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/hook/oldschool/F.png",
-        "notes": "Dôme argenté haut, bord externe à double contour, très petites visières rouge orangé, petit nez sombre. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Dôme argenté haut, bord externe à double contour, très petites visières rouge orangé, petit nez sombre. Vue de face reconstituée à partir de l’illustration.",
         "width": 398,
         "height": 578
       }
@@ -1670,7 +2062,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator : Life and Death",
     "source": "https://www.avpcentral.com/hornhead-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/hornhead/hornhead-krak-punch-closeup.webp"
+    ],
+    "referenceCaption": "Gros plan du casque cornu dans le combat contre Ahab.",
     "views": [
       {
         "view": "F",
@@ -1695,7 +2090,10 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator : Life and Death",
     "source": "https://www.avpcentral.com/hornhead-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/hornhead/hornhead-krak-punch-closeup.webp"
+    ],
+    "referenceCaption": "Gros plan du casque cornu dans le combat contre Ahab.",
     "views": [
       {
         "view": "F",
@@ -2154,20 +2552,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Aliens vs. Predator: Blood Time",
     "source": "https://www.avpcentral.com/light-stepper-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/light-stepper/light-stepper-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Light-Stepper in blue armor fighting a Xenomorph with his spear in Aliens vs. Predator: Duel",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/light-stepper/jeu/F.png",
-        "notes": "Visière et coques bleu cyan en aplats, bec court et entailles latérales marquées. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Visière et coques bleu cyan en aplats, bec court et entailles latérales marquées. Vue de face reconstituée à partir de l’illustration.",
         "width": 447,
         "height": 481
       }
     ],
     "placement": {
-      "x": 115.1507,
+      "x": 115.6381,
       "y": 23.5,
-      "width": 69.6985,
+      "width": 68.7238,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/light-stepper/jeu/rig.png"
@@ -2179,12 +2581,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Aliens vs. Predator: Blood Time",
     "source": "https://www.avpcentral.com/light-stepper-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/light-stepper/light-stepper-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Light-Stepper in blue armor fighting a Xenomorph with his spear in Aliens vs. Predator: Duel",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/light-stepper/oldschool/F.png",
-        "notes": "Visière et coques bleu cyan en aplats, bec court et entailles latérales marquées. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Visière et coques bleu cyan en aplats, bec court et entailles latérales marquées. Vue de face reconstituée à partir de l’illustration.",
         "width": 438,
         "height": 478
       }
@@ -2371,20 +2777,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Aliens vs. Predator: Three World War",
     "source": "https://www.avpcentral.com/machiko-noguchi",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/machiko-noguchi/machiko-noguchi-with-bio-helmet.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Machiko Noguchi wearing a Predator bio-helmet",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/machiko-three-world-war/jeu/F.png",
-        "notes": "Coque ocre des illustrations de Three World War, pointe centrale du front, deux verres rouges, pommettes et bas du visage fermé. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque ocre des illustrations de Three World War, pointe centrale du front, deux verres rouges, pommettes et bas du visage fermé. Vue de face reconstituée à partir de l’illustration.",
         "width": 505,
         "height": 498
       }
     ],
     "placement": {
-      "x": 111.9729,
+      "x": 111.7424,
       "y": 23.5,
-      "width": 76.0542,
+      "width": 76.5152,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/machiko-three-world-war/jeu/rig.png"
@@ -2396,12 +2806,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Aliens vs. Predator: Three World War",
     "source": "https://www.avpcentral.com/machiko-noguchi",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/machiko-noguchi/machiko-noguchi-with-bio-helmet.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Machiko Noguchi wearing a Predator bio-helmet",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/machiko-three-world-war/oldschool/F.png",
-        "notes": "Coque ocre des illustrations de Three World War, pointe centrale du front, deux verres rouges, pommettes et bas du visage fermé. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque ocre des illustrations de Three World War, pointe centrale du front, deux verres rouges, pommettes et bas du visage fermé. Vue de face reconstituée à partir de l’illustration.",
         "width": 505,
         "height": 495
       }
@@ -2421,20 +2835,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Aliens vs. Predator: War",
     "source": "https://www.avpcentral.com/machiko-noguchi",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/machiko-noguchi/machiko-noguchi-in-war.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Machiko Noguchi wearing Predator armor in Aliens vs. Predator War",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/machiko-war/jeu/F.png",
-        "notes": "Version de War à casque ocre, visière noire continue, grandes joues droites et nervure sur le front. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Version de War à casque ocre, visière noire continue, grandes joues droites et nervure sur le front. Vue de face reconstituée à partir de l’illustration.",
         "width": 461,
         "height": 495
       }
     ],
     "placement": {
-      "x": 115.0758,
+      "x": 115.3788,
       "y": 23.5,
-      "width": 69.8485,
+      "width": 69.2424,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/machiko-war/jeu/rig.png"
@@ -2446,12 +2864,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Aliens vs. Predator: War",
     "source": "https://www.avpcentral.com/machiko-noguchi",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/machiko-noguchi/machiko-noguchi-in-war.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Machiko Noguchi wearing Predator armor in Aliens vs. Predator War",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/machiko-war/oldschool/F.png",
-        "notes": "Version de War à casque ocre, visière noire continue, grandes joues droites et nervure sur le front. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Version de War à casque ocre, visière noire continue, grandes joues droites et nervure sur le front. Vue de face reconstituée à partir de l’illustration.",
         "width": 457,
         "height": 495
       }
@@ -2465,26 +2887,88 @@
     "rig": "/game/customisation/biomasks/comics/machiko-war/oldschool/rig.png"
   },
   {
+    "id": "comics-mega-city-one",
+    "label": "Mega-City One",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator vs. Judge Dredd",
+    "source": "https://www.avpcentral.com/mega-city-one-predator",
+    "references": [
+      "https://www.avpcentral.com/images/underrated-predators/mega-city-one-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The masked Predator raising a wristblade over the wounded Judge Millar on a girder in the Shoppera roof, with Judge Rodman below",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/mega-city-one/jeu/F.png",
+        "notes": "Coque bleu-gris de Mega-City One. Des éléments bombés se superposent au centre du front, au-dessus des yeux rouges. Vue de face reconstituée à partir de l’illustration.",
+        "width": 365,
+        "height": 571
+      }
+    ],
+    "placement": {
+      "x": 126.0289,
+      "y": 23.5,
+      "width": 47.9422,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/mega-city-one/jeu/rig.png"
+  },
+  {
+    "id": "comics-mega-city-one",
+    "label": "Mega-City One",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator vs. Judge Dredd",
+    "source": "https://www.avpcentral.com/mega-city-one-predator",
+    "references": [
+      "https://www.avpcentral.com/images/underrated-predators/mega-city-one-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The masked Predator raising a wristblade over the wounded Judge Millar on a girder in the Shoppera roof, with Judge Rodman below",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/mega-city-one/oldschool/F.png",
+        "notes": "Coque bleu-gris de Mega-City One. Des éléments bombés se superposent au centre du front, au-dessus des yeux rouges. Vue de face reconstituée à partir de l’illustration.",
+        "width": 359,
+        "height": 571
+      }
+    ],
+    "placement": {
+      "x": 126.4229,
+      "y": 23.5,
+      "width": 47.1541,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/mega-city-one/oldschool/rig.png"
+  },
+  {
     "id": "comics-meta-atom",
     "label": "Meta-Predator · Atom",
     "edition": "jeu",
     "editionLabel": "Direction artistique du jeu",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/atom-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Atom Meta-Predator in white armor with the Atom symbol on its chest",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-atom/jeu/F.png",
-        "notes": "Coque gris blanc à dôme graphite, orbites noires en amande et grille ventrale horizontale sombre. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque gris blanc à dôme graphite, orbites noires en amande et grille ventrale horizontale sombre. Vue de face reconstituée à partir de l’illustration.",
         "width": 461,
         "height": 530
       }
     ],
     "placement": {
-      "x": 117.3821,
+      "x": 117.2766,
       "y": 23.5,
-      "width": 65.2358,
+      "width": 65.4468,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/meta-atom/jeu/rig.png"
@@ -2496,12 +2980,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/atom-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Atom Meta-Predator in white armor with the Atom symbol on its chest",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-atom/oldschool/F.png",
-        "notes": "Coque gris blanc à dôme graphite, orbites noires en amande et grille ventrale horizontale sombre. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque gris blanc à dôme graphite, orbites noires en amande et grille ventrale horizontale sombre. Vue de face reconstituée à partir de l’illustration.",
         "width": 459,
         "height": 526
       }
@@ -2521,20 +3009,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/flash-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Flash Meta-Predator in maroon armor with a yellow lightning bolt, with the Atom Meta-Predator behind it",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-flash/jeu/F.png",
-        "notes": "Coque bordeaux, grande cavité frontale, deux plaques noires en amande et grille horizontale du bas du visage. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque bordeaux, grande cavité frontale, deux plaques noires en amande et grille horizontale du bas du visage. Vue de face reconstituée à partir de l’illustration.",
         "width": 456,
         "height": 501
       }
     ],
     "placement": {
-      "x": 115.8683,
+      "x": 115.373,
       "y": 23.5,
-      "width": 68.2635,
+      "width": 69.254,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/meta-flash/jeu/rig.png"
@@ -2546,12 +3038,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/flash-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Flash Meta-Predator in maroon armor with a yellow lightning bolt, with the Atom Meta-Predator behind it",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-flash/oldschool/F.png",
-        "notes": "Coque bordeaux, grande cavité frontale, deux plaques noires en amande et grille horizontale du bas du visage. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque bordeaux, grande cavité frontale, deux plaques noires en amande et grille horizontale du bas du visage. Vue de face reconstituée à partir de l’illustration.",
         "width": 458,
         "height": 496
       }
@@ -2571,20 +3067,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/green-lantern-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Green Lantern Meta-Predator in gold armor fires a yellow blast as Kyle Rayner fights back",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-green-lantern/jeu/F.png",
-        "notes": "Casque jaune or lustré à dôme arrondi ponctué, visière sombre enveloppante et bord inférieur doré. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque jaune or lustré de forme ovale ponctuée sur le front. Une seule grande fenêtre noire nervurée occupe le bas du masque. Vue de face reconstituée à partir de l’illustration.",
         "width": 442,
         "height": 574
       }
     ],
     "placement": {
-      "x": 121.1237,
+      "x": 121.7439,
       "y": 23.5,
-      "width": 57.7526,
+      "width": 56.5122,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/meta-green-lantern/jeu/rig.png"
@@ -2596,12 +3096,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/green-lantern-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Green Lantern Meta-Predator in gold armor fires a yellow blast as Kyle Rayner fights back",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-green-lantern/oldschool/F.png",
-        "notes": "Casque jaune or lustré à dôme arrondi ponctué, visière sombre enveloppante et bord inférieur doré. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque jaune or lustré de forme ovale ponctuée sur le front. Une seule grande fenêtre noire nervurée occupe le bas du masque. Vue de face reconstituée à partir de l’illustration.",
         "width": 431,
         "height": 572
       }
@@ -2621,20 +3125,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/martian-manhunter-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Martian Manhunter Meta-Predator in a blue bio-mask lies beaten on the Watchtower, with J'onn and Aquaman nearby",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-martian-manhunter/jeu/F.png",
-        "notes": "Masque bleu cobalt ponctué et fortement sculpté autour du dôme, petites pointes du bord inférieur visibles, capot bas. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Calotte bleue ponctuée et encerclée d’une bordure segmentée. La partie inférieure du visage du chasseur est découverte dans le dessin. Vue de face reconstituée à partir de l’illustration.",
         "width": 569,
         "height": 519
       }
     ],
     "placement": {
-      "x": 108.8873,
+      "x": 109.9662,
       "y": 23.5,
-      "width": 82.2254,
+      "width": 80.0676,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/meta-martian-manhunter/jeu/rig.png"
@@ -2646,12 +3154,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/martian-manhunter-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Martian Manhunter Meta-Predator in a blue bio-mask lies beaten on the Watchtower, with J'onn and Aquaman nearby",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-martian-manhunter/oldschool/F.png",
-        "notes": "Masque bleu cobalt ponctué et fortement sculpté autour du dôme, petites pointes du bord inférieur visibles, capot bas. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Calotte bleue ponctuée et encerclée d’une bordure segmentée. La partie inférieure du visage du chasseur est découverte dans le dessin. Vue de face reconstituée à partir de l’illustration.",
         "width": 553,
         "height": 518
       }
@@ -2671,20 +3183,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/wonder-woman-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The gold Wonder Woman Meta-Predator leaps with its whip wrapped around Wonder Woman's bracelet in Venice in JLA vs. Predator",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-wonder-woman/jeu/F.png",
-        "notes": "Coque dorée du combat Wonder Woman, sourcils dorés proéminents, yeux foncés étroits. Attribution du modèle à la case de combat. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque dorée du combat Wonder Woman, sourcils dorés proéminents, yeux foncés étroits. Attribution du modèle à la case de combat. Vue de face reconstituée à partir de l’illustration.",
         "width": 494,
         "height": 535
       }
     ],
     "placement": {
-      "x": 115.3738,
+      "x": 114.2078,
       "y": 23.5,
-      "width": 69.2523,
+      "width": 71.5844,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/meta-wonder-woman/jeu/rig.png"
@@ -2696,12 +3212,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "JLA versus Predator",
     "source": "https://www.avpcentral.com/meta-predators",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/meta-predators/wonder-woman-meta-predator.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The gold Wonder Woman Meta-Predator leaps with its whip wrapped around Wonder Woman's bracelet in Venice in JLA vs. Predator",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/meta-wonder-woman/oldschool/F.png",
-        "notes": "Coque dorée du combat Wonder Woman, sourcils dorés proéminents, yeux foncés étroits. Attribution du modèle à la case de combat. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Coque dorée du combat Wonder Woman, sourcils dorés proéminents, yeux foncés étroits. Attribution du modèle à la case de combat. Vue de face reconstituée à partir de l’illustration.",
         "width": 503,
         "height": 527
       }
@@ -2762,6 +3282,64 @@
     "officialIds": [
       "biomask-phg28-mors"
     ]
+  },
+  {
+    "id": "comics-mystery-competitor",
+    "label": "Mystery Competitor",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Bloodshed",
+    "source": "https://www.avpcentral.com/mystery-competitor-bloodshed-predator",
+    "references": [
+      "https://www.avpcentral.com/images/mystery-competitor/mystery-competitor-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The masked Mystery Competitor charges at the fighters in the Garden",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/mystery-competitor/jeu/F.png",
+        "notes": "Coque bleu cyan et noire sous l’éclairage de la case, grands motifs noirs découpant la crête centrale et petits verres rouges. Vue de face reconstituée à partir de l’illustration.",
+        "width": 453,
+        "height": 579
+      }
+    ],
+    "placement": {
+      "x": 120.6606,
+      "y": 23.5,
+      "width": 58.6788,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/mystery-competitor/jeu/rig.png"
+  },
+  {
+    "id": "comics-mystery-competitor",
+    "label": "Mystery Competitor",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Bloodshed",
+    "source": "https://www.avpcentral.com/mystery-competitor-bloodshed-predator",
+    "references": [
+      "https://www.avpcentral.com/images/mystery-competitor/mystery-competitor-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The masked Mystery Competitor charges at the fighters in the Garden",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/mystery-competitor/oldschool/F.png",
+        "notes": "Coque bleu cyan et noire sous l’éclairage de la case, grands motifs noirs découpant la crête centrale et petits verres rouges. Vue de face reconstituée à partir de l’illustration.",
+        "width": 442,
+        "height": 575
+      }
+    ],
+    "placement": {
+      "x": 121.1739,
+      "y": 23.5,
+      "width": 57.6522,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/mystery-competitor/oldschool/rig.png"
   },
   {
     "id": "phg-biomask-phg10-nocturne",
@@ -3086,26 +3664,88 @@
     ]
   },
   {
+    "id": "comics-predator-x",
+    "label": "Predator X",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator Kills the Marvel Universe",
+    "source": "https://www.avpcentral.com/predator-x",
+    "references": [
+      "https://www.avpcentral.com/images/predator-x/predator-x-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Predator X from Predator Kills the Marvel Universe",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/predator-x/jeu/F.png",
+        "notes": "Casque expérimental lié à Weapon Plus avec bandeau oculaire rouge continu, partie inférieure ouverte pour les mandibules. Vue de face reconstituée à partir de l’illustration.",
+        "width": 549,
+        "height": 439
+      }
+    ],
+    "placement": {
+      "x": 103.1036,
+      "y": 23.5,
+      "width": 93.7927,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/predator-x/jeu/rig.png"
+  },
+  {
+    "id": "comics-predator-x",
+    "label": "Predator X",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator Kills the Marvel Universe",
+    "source": "https://www.avpcentral.com/predator-x",
+    "references": [
+      "https://www.avpcentral.com/images/predator-x/predator-x-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Predator X from Predator Kills the Marvel Universe",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/predator-x/oldschool/F.png",
+        "notes": "Casque expérimental lié à Weapon Plus avec bandeau oculaire rouge continu, partie inférieure ouverte pour les mandibules. Vue de face reconstituée à partir de l’illustration.",
+        "width": 536,
+        "height": 437
+      }
+    ],
+    "placement": {
+      "x": 104.0046,
+      "y": 23.5,
+      "width": 91.9908,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/predator-x/oldschool/rig.png"
+  },
+  {
     "id": "comics-primal",
     "label": "Primal",
     "edition": "jeu",
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator: Primal",
     "source": "https://www.avpcentral.com/primal-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-primal/a-hunter-over-alaska.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Primal Predator holds up the antlered skull of a stag he killed in the Alaskan wilderness, from Predator: Primal",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/primal/jeu/F.png",
-        "notes": "Masque d’acier bleu moucheté, deux visières noires sous des arêtes massives, lobe nasal proéminent et longues barres latérales verticales. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Masque d’acier bleu moucheté, deux visières noires sous des arêtes massives, lobe nasal proéminent et longues barres latérales verticales. Vue de face reconstituée à partir de l’illustration.",
         "width": 491,
         "height": 523
       }
     ],
     "placement": {
-      "x": 114.7945,
+      "x": 114.3275,
       "y": 23.5,
-      "width": 70.4111,
+      "width": 71.345,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/primal/jeu/rig.png"
@@ -3117,12 +3757,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator: Primal",
     "source": "https://www.avpcentral.com/primal-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-primal/a-hunter-over-alaska.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Primal Predator holds up the antlered skull of a stag he killed in the Alaskan wilderness, from Predator: Primal",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/primal/oldschool/F.png",
-        "notes": "Masque d’acier bleu moucheté, deux visières noires sous des arêtes massives, lobe nasal proéminent et longues barres latérales verticales. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Masque d’acier bleu moucheté, deux visières noires sous des arêtes massives, lobe nasal proéminent et longues barres latérales verticales. Vue de face reconstituée à partir de l’illustration.",
         "width": 488,
         "height": 513
       }
@@ -3178,10 +3822,10 @@
       }
     ],
     "placement": {
-      "x": 118.9728,
-      "y": 21.2486,
-      "width": 62.0544,
-      "height": 79.5028
+      "x": 112.7168,
+      "y": 21.1879,
+      "width": 74.5665,
+      "height": 79.6243
     },
     "rig": "/game/customisation/biomasks/legacy/game-2001-avp2/jeu/rig.png"
   },
@@ -3234,6 +3878,64 @@
       "height": 79.6243
     },
     "rig": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/rig.png"
+  },
+  {
+    "id": "comics-predator-prince",
+    "label": "Prince yautja (Wakanda)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator vs. Black Panther",
+    "source": "https://www.avpcentral.com/predator-prince",
+    "references": [
+      "https://www.avpcentral.com/images/predator-prince/predator-prince-wakanda.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Predator Prince leading Yautja into Wakanda",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/predator-prince/jeu/F.png",
+        "notes": "Masque royal en os et métal sombre, couronne crânienne en arceaux, plusieurs paires de cornes symétriques latérales, arcades creuses et longue petite mâchoire sombre. Vue de face reconstituée à partir de l’illustration.",
+        "width": 573,
+        "height": 590
+      }
+    ],
+    "placement": {
+      "x": 113.5805,
+      "y": 23.5,
+      "width": 72.839,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/predator-prince/jeu/rig.png"
+  },
+  {
+    "id": "comics-predator-prince",
+    "label": "Prince yautja (Wakanda)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator vs. Black Panther",
+    "source": "https://www.avpcentral.com/predator-prince",
+    "references": [
+      "https://www.avpcentral.com/images/predator-prince/predator-prince-wakanda.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Predator Prince leading Yautja into Wakanda",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/predator-prince/oldschool/F.png",
+        "notes": "Masque royal en os et métal sombre, couronne crânienne en arceaux, plusieurs paires de cornes symétriques latérales, arcades creuses et longue petite mâchoire sombre. Vue de face reconstituée à partir de l’illustration.",
+        "width": 568,
+        "height": 585
+      }
+    ],
+    "placement": {
+      "x": 113.5897,
+      "y": 23.5,
+      "width": 72.8205,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/predator-prince/oldschool/rig.png"
   },
   {
     "id": "phg-biomask-phg10-prophet",
@@ -3565,20 +4267,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator: Hell & Hot Water",
     "source": "https://www.avpcentral.com/sea-hunter-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/sea-hunter-predator/predator-stalks-the-caverns.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Sea Hunter Predator spreading his claws in the caverns under the sea floor in Predator: Hell & Hot Water",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/sea-hunter/jeu/F.png",
-        "notes": "Grand casque brun rouge, panneau central supérieur triangulaire, trois étages oculaires foncés, calotte haute et évasée latéralement. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Grand casque brun rouge, panneau central supérieur triangulaire, trois étages oculaires foncés, calotte haute et évasée latéralement. Vue de face reconstituée à partir de l’illustration.",
         "width": 544,
         "height": 525
       }
     ],
     "placement": {
-      "x": 111.1429,
+      "x": 110.9165,
       "y": 23.5,
-      "width": 77.7143,
+      "width": 78.167,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/sea-hunter/jeu/rig.png"
@@ -3590,12 +4296,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator: Hell & Hot Water",
     "source": "https://www.avpcentral.com/sea-hunter-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/sea-hunter-predator/predator-stalks-the-caverns.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The Sea Hunter Predator spreading his claws in the caverns under the sea floor in Predator: Hell & Hot Water",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/sea-hunter/oldschool/F.png",
-        "notes": "Grand casque brun rouge, panneau central supérieur triangulaire, trois étages oculaires foncés, calotte haute et évasée latéralement. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Grand casque brun rouge, panneau central supérieur triangulaire, trois étages oculaires foncés, calotte haute et évasée latéralement. Vue de face reconstituée à partir de l’illustration.",
         "width": 543,
         "height": 521
       }
@@ -3607,6 +4317,64 @@
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/sea-hunter/oldschool/rig.png"
+  },
+  {
+    "id": "comics-see-through-slasher",
+    "label": "See-through Slasher",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Batman versus Predator",
+    "source": "https://www.avpcentral.com/see-through-slasher-predator",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/batman-vs-predator/predator-in-the-st-martins-lair.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The masked See-through Slasher standing with both wrist gauntlets raised beside a caption about Gotham's gang war in Batman vs. Predator",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/see-through-slasher/jeu/F.png",
+        "notes": "Dôme clair avec zone frontale sombre striée, visière étroite verte, long nez géométrique à flancs clairs. Vue de face reconstituée à partir de l’illustration.",
+        "width": 451,
+        "height": 541
+      }
+    ],
+    "placement": {
+      "x": 118.7384,
+      "y": 23.5,
+      "width": 62.5231,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/see-through-slasher/jeu/rig.png"
+  },
+  {
+    "id": "comics-see-through-slasher",
+    "label": "See-through Slasher",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Batman versus Predator",
+    "source": "https://www.avpcentral.com/see-through-slasher-predator",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/batman-vs-predator/predator-in-the-st-martins-lair.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "The masked See-through Slasher standing with both wrist gauntlets raised beside a caption about Gotham's gang war in Batman vs. Predator",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/see-through-slasher/oldschool/F.png",
+        "notes": "Dôme clair avec zone frontale sombre striée, visière étroite verte, long nez géométrique à flancs clairs. Vue de face reconstituée à partir de l’illustration.",
+        "width": 454,
+        "height": 541
+      }
+    ],
+    "placement": {
+      "x": 118.5305,
+      "y": 23.5,
+      "width": 62.939,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/see-through-slasher/oldschool/rig.png"
   },
   {
     "id": "legacy-biomask-avp2010-serpent-alien-avp-2010-precommande",
@@ -3713,26 +4481,88 @@
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/oldschool/rig.png"
   },
   {
+    "id": "comics-shorty",
+    "label": "Shorty",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: War",
+    "source": "https://www.avpcentral.com/shorty-predator",
+    "references": [
+      "https://www.avpcentral.com/images/shorty-predator/shorty-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Shorty and other hunters closing on Machiko Noguchi in the Bunda jungle",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/shorty/jeu/F.png",
+        "notes": "Masque ocre jaune de la chasse à Bunda, avec bourrelet frontal bosselé, zone respiratoire striée et pièces latérales. Vue de face reconstituée à partir de l’illustration.",
+        "width": 480,
+        "height": 497
+      }
+    ],
+    "placement": {
+      "x": 113.7827,
+      "y": 23.5,
+      "width": 72.4346,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/shorty/jeu/rig.png"
+  },
+  {
+    "id": "comics-shorty",
+    "label": "Shorty",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator: War",
+    "source": "https://www.avpcentral.com/shorty-predator",
+    "references": [
+      "https://www.avpcentral.com/images/shorty-predator/shorty-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Shorty and other hunters closing on Machiko Noguchi in the Bunda jungle",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/shorty/oldschool/F.png",
+        "notes": "Masque ocre jaune de la chasse à Bunda, avec bourrelet frontal bosselé, zone respiratoire striée et pièces latérales. Vue de face reconstituée à partir de l’illustration.",
+        "width": 470,
+        "height": 477
+      }
+    ],
+    "placement": {
+      "x": 113.0503,
+      "y": 23.5,
+      "width": 73.8994,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/shorty/oldschool/rig.png"
+  },
+  {
     "id": "comics-sister-midnight",
     "label": "Sister Midnight",
     "edition": "jeu",
     "editionLabel": "Direction artistique du jeu",
     "work": "Witchblade/Aliens/Darkness/Predator: Mindhunter",
     "source": "https://www.avpcentral.com/sister-midnight-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/sister-midnight-predator/sister-midnight-standing.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Sister Midnight standing in her Yautja armor",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/sister-midnight/jeu/F.png",
-        "notes": "Casque violet métallique, courbe supérieure en croissant et longue lame centrale de nez, fortes hautes lumières imprimées. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Casque violet métallique, courbe supérieure en croissant et longue lame centrale de nez, fortes hautes lumières imprimées. Vue de face reconstituée à partir de l’illustration.",
         "width": 403,
         "height": 561
       }
     ],
     "placement": {
-      "x": 123.0615,
+      "x": 123.272,
       "y": 23.5,
-      "width": 53.877,
+      "width": 53.456,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/sister-midnight/jeu/rig.png"
@@ -3744,12 +4574,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Witchblade/Aliens/Darkness/Predator: Mindhunter",
     "source": "https://www.avpcentral.com/sister-midnight-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/sister-midnight-predator/sister-midnight-standing.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Sister Midnight standing in her Yautja armor",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/sister-midnight/oldschool/F.png",
-        "notes": "Casque violet métallique, courbe supérieure en croissant et longue lame centrale de nez, fortes hautes lumières imprimées. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Casque violet métallique, courbe supérieure en croissant et longue lame centrale de nez, fortes hautes lumières imprimées. Vue de face reconstituée à partir de l’illustration.",
         "width": 397,
         "height": 557
       }
@@ -3769,20 +4603,24 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator vs. Spider-Man",
     "source": "https://www.avpcentral.com/skinner-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/skinner-predator/skinner-predator-brawl.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Skinner Predator fighting Kraven the Hunter",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/skinner/jeu/F.png",
-        "notes": "Casque vert-gris clair à bombé lisse et visière noire, numéro de la confrontation avec Kraven, attribution selon la légende du panneau. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Casque vert-gris clair à bombé lisse et visière noire, numéro de la confrontation avec Kraven, attribution selon la légende du panneau. Vue de face reconstituée à partir de l’illustration.",
         "width": 448,
         "height": 520
       }
     ],
     "placement": {
-      "x": 117.6923,
+      "x": 117.8365,
       "y": 23.5,
-      "width": 64.6154,
+      "width": 64.3269,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/skinner/jeu/rig.png"
@@ -3794,12 +4632,16 @@
     "editionLabel": "Hommage OldSchool",
     "work": "Predator vs. Spider-Man",
     "source": "https://www.avpcentral.com/skinner-predator",
-    "references": [],
+    "references": [
+      "https://www.avpcentral.com/images/skinner-predator/skinner-predator-brawl.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Skinner Predator fighting Kraven the Hunter",
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/comics/skinner/oldschool/F.png",
-        "notes": "Casque vert-gris clair à bombé lisse et visière noire, numéro de la confrontation avec Kraven, attribution selon la légende du panneau. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "notes": "Casque vert-gris clair à bombé lisse et visière noire, numéro de la confrontation avec Kraven, attribution selon la légende du panneau. Vue de face reconstituée à partir de l’illustration.",
         "width": 446,
         "height": 520
       }
@@ -3811,6 +4653,122 @@
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/skinner/oldschool/rig.png"
+  },
+  {
+    "id": "comics-sky-devil",
+    "label": "Sky Devil",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Superman vs. Predator",
+    "source": "https://www.avpcentral.com/sky-devil-predator",
+    "references": [
+      "https://www.avpcentral.com/images/sky-devil-predator/sky-devil-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Superman's heat vision striking the Sky Devil Predator's mask as he lunges with his wristblades in Superman vs. Predator",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/sky-devil/jeu/F.png",
+        "notes": "Masque gris clair aux tempes enveloppantes, ouvertures des yeux noires et mentonnière effilée. Vue de face reconstituée à partir de l’illustration.",
+        "width": 478,
+        "height": 534
+      }
+    ],
+    "placement": {
+      "x": 116.4326,
+      "y": 23.5,
+      "width": 67.1348,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/sky-devil/jeu/rig.png"
+  },
+  {
+    "id": "comics-sky-devil",
+    "label": "Sky Devil",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Superman vs. Predator",
+    "source": "https://www.avpcentral.com/sky-devil-predator",
+    "references": [
+      "https://www.avpcentral.com/images/sky-devil-predator/sky-devil-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Superman's heat vision striking the Sky Devil Predator's mask as he lunges with his wristblades in Superman vs. Predator",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/sky-devil/oldschool/F.png",
+        "notes": "Masque gris clair aux tempes enveloppantes, ouvertures des yeux noires et mentonnière effilée. Vue de face reconstituée à partir de l’illustration.",
+        "width": 481,
+        "height": 536
+      }
+    ],
+    "placement": {
+      "x": 116.3479,
+      "y": 23.5,
+      "width": 67.3041,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/sky-devil/oldschool/rig.png"
+  },
+  {
+    "id": "comics-smiley",
+    "label": "Smiley",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: Civilized Beasts",
+    "source": "https://www.avpcentral.com/smiley-predator",
+    "references": [
+      "https://www.avpcentral.com/images/smiley-predator/smiley-in-grass.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Smiley in silver armor in the colony grass",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/smiley/jeu/F.png",
+        "notes": "Coque argentée avec bordure claire enveloppante et nez court sculpté. Vue de face reconstituée à partir de l’illustration.",
+        "width": 420,
+        "height": 602
+      }
+    ],
+    "placement": {
+      "x": 123.8372,
+      "y": 23.5,
+      "width": 52.3256,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/smiley/jeu/rig.png"
+  },
+  {
+    "id": "comics-smiley",
+    "label": "Smiley",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator: Civilized Beasts",
+    "source": "https://www.avpcentral.com/smiley-predator",
+    "references": [
+      "https://www.avpcentral.com/images/smiley-predator/smiley-in-grass.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Smiley in silver armor in the colony grass",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/smiley/oldschool/F.png",
+        "notes": "Coque argentée avec bordure claire enveloppante et nez court sculpté. Vue de face reconstituée à partir de l’illustration.",
+        "width": 410,
+        "height": 595
+      }
+    ],
+    "placement": {
+      "x": 124.1597,
+      "y": 23.5,
+      "width": 51.6807,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/smiley/oldschool/rig.png"
   },
   {
     "id": "legacy-biomask-avp2010-spartan-avp-2010",
@@ -3914,6 +4872,122 @@
       "height": 79.3876
     },
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-spartan-avp-2010/oldschool/rig.png"
+  },
+  {
+    "id": "comics-splitter",
+    "label": "Splitter",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Alien vs. Predator: Thicker Than Blood",
+    "source": "https://www.avpcentral.com/splitter-predator",
+    "references": [
+      "https://www.avpcentral.com/images/splitter-predator/splitter-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Splitter Predator leaping over the lido beach with his crackling plasma whip as bathers flee in Alien vs. Predator: Thicker Than Blood",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/splitter/jeu/F.png",
+        "notes": "Masque haut argent, grandes rainures courbes concentriques et masque nasal anguleux distinct. Vue de face reconstituée à partir de l’illustration.",
+        "width": 380,
+        "height": 601
+      }
+    ],
+    "placement": {
+      "x": 126.2895,
+      "y": 23.5,
+      "width": 47.421,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/splitter/jeu/rig.png"
+  },
+  {
+    "id": "comics-splitter",
+    "label": "Splitter",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Alien vs. Predator: Thicker Than Blood",
+    "source": "https://www.avpcentral.com/splitter-predator",
+    "references": [
+      "https://www.avpcentral.com/images/splitter-predator/splitter-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Splitter Predator leaping over the lido beach with his crackling plasma whip as bathers flee in Alien vs. Predator: Thicker Than Blood",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/splitter/oldschool/F.png",
+        "notes": "Masque haut argent, grandes rainures courbes concentriques et masque nasal anguleux distinct. Vue de face reconstituée à partir de l’illustration.",
+        "width": 373,
+        "height": 593
+      }
+    ],
+    "placement": {
+      "x": 126.4123,
+      "y": 23.5,
+      "width": 47.1754,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/splitter/oldschool/rig.png"
+  },
+  {
+    "id": "comics-springheeled-jack",
+    "label": "Springheeled Jack",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Nemesis",
+    "source": "https://www.avpcentral.com/springheeled-jack-predator",
+    "references": [
+      "https://www.avpcentral.com/images/springheeled-jack/sewer-standoff-with-soames.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "An armored Predator with a combistick faces Captain Soames in a London sewer tunnel, from Predator: Nemesis",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/springheeled-jack/jeu/F.png",
+        "notes": "Chrome lisse et étalé, museau droit et court de profil. Vue de face reconstituée à partir de l’illustration.",
+        "width": 584,
+        "height": 555
+      }
+    ],
+    "placement": {
+      "x": 110.5405,
+      "y": 23.5,
+      "width": 78.9189,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/springheeled-jack/jeu/rig.png"
+  },
+  {
+    "id": "comics-springheeled-jack",
+    "label": "Springheeled Jack",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Nemesis",
+    "source": "https://www.avpcentral.com/springheeled-jack-predator",
+    "references": [
+      "https://www.avpcentral.com/images/springheeled-jack/sewer-standoff-with-soames.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "An armored Predator with a combistick faces Captain Soames in a London sewer tunnel, from Predator: Nemesis",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/springheeled-jack/oldschool/F.png",
+        "notes": "Chrome lisse et étalé, museau droit et court de profil. Vue de face reconstituée à partir de l’illustration.",
+        "width": 576,
+        "height": 552
+      }
+    ],
+    "placement": {
+      "x": 110.8696,
+      "y": 23.5,
+      "width": 78.2609,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/springheeled-jack/oldschool/rig.png"
   },
   {
     "id": "legacy-biomask-avp2010-stalker-demi-masque-avp-2010",
@@ -4075,6 +5149,238 @@
     ]
   },
   {
+    "id": "comics-three-mandibled",
+    "label": "Three-Mandibled",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Day of the Hunter",
+    "source": "https://www.avpcentral.com/three-mandibled-predator",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/day-of-the-hunter/predator-stalks-turnstone.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "A Predator in spiked armor walks over the bodies of Turnstone soldiers in Predator: Day of the Hunter",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/three-mandibled/jeu/F.png",
+        "notes": "Masque gris à visières rouges, plaques orbitaires et nez resserré. Vue de face reconstituée à partir de l’illustration.",
+        "width": 550,
+        "height": 570
+      }
+    ],
+    "placement": {
+      "x": 113.8158,
+      "y": 23.5,
+      "width": 72.3684,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/three-mandibled/jeu/rig.png"
+  },
+  {
+    "id": "comics-three-mandibled",
+    "label": "Three-Mandibled",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Day of the Hunter",
+    "source": "https://www.avpcentral.com/three-mandibled-predator",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/day-of-the-hunter/predator-stalks-turnstone.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "A Predator in spiked armor walks over the bodies of Turnstone soldiers in Predator: Day of the Hunter",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/three-mandibled/oldschool/F.png",
+        "notes": "Masque gris à visières rouges, plaques orbitaires et nez resserré. Vue de face reconstituée à partir de l’illustration.",
+        "width": 537,
+        "height": 567
+      }
+    ],
+    "placement": {
+      "x": 114.4841,
+      "y": 23.5,
+      "width": 71.0317,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/three-mandibled/oldschool/rig.png"
+  },
+  {
+    "id": "comics-three-spot",
+    "label": "Three-Spot",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: War",
+    "source": "https://www.avpcentral.com/three-spot-predator",
+    "references": [
+      "https://www.avpcentral.com/images/three-spot-predator/three-spot-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Three-Spot in green mesh and a marked bio-mask, rifle raised, with other hunters in Aliens vs. Predator: War",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/three-spot/jeu/F.png",
+        "notes": "Coque jaune et petites ouvertures noires, longue plaque centrale et joues arrondies. Vue de face reconstituée à partir de l’illustration.",
+        "width": 377,
+        "height": 534
+      }
+    ],
+    "placement": {
+      "x": 123.5253,
+      "y": 23.5,
+      "width": 52.9494,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/three-spot/jeu/rig.png"
+  },
+  {
+    "id": "comics-three-spot",
+    "label": "Three-Spot",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator: War",
+    "source": "https://www.avpcentral.com/three-spot-predator",
+    "references": [
+      "https://www.avpcentral.com/images/three-spot-predator/three-spot-predator-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Three-Spot in green mesh and a marked bio-mask, rifle raised, with other hunters in Aliens vs. Predator: War",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/three-spot/oldschool/F.png",
+        "notes": "Coque jaune et petites ouvertures noires, longue plaque centrale et joues arrondies. Vue de face reconstituée à partir de l’illustration.",
+        "width": 377,
+        "height": 533
+      }
+    ],
+    "placement": {
+      "x": 123.4756,
+      "y": 23.5,
+      "width": 53.0488,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/three-spot/oldschool/rig.png"
+  },
+  {
+    "id": "comics-tichinde",
+    "label": "Tichinde",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator (1990)",
+    "source": "https://www.avpcentral.com/tichinde-predator",
+    "references": [
+      "https://www.avpcentral.com/images/tichinde/tichinde-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Tichinde bursting through a blue wall with pink CRUNCH lettering in Aliens vs. Predator",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/tichinde/jeu/F.png",
+        "notes": "Modèle de jeune du clan en vert-gris, profond relief en V. Une déclinaison du clan, pas une géométrie exclusive attestée. Vue de face reconstituée à partir de l’illustration.",
+        "width": 411,
+        "height": 547
+      }
+    ],
+    "placement": {
+      "x": 121.8236,
+      "y": 23.5,
+      "width": 56.3528,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/tichinde/jeu/rig.png"
+  },
+  {
+    "id": "comics-tichinde",
+    "label": "Tichinde",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator (1990)",
+    "source": "https://www.avpcentral.com/tichinde-predator",
+    "references": [
+      "https://www.avpcentral.com/images/tichinde/tichinde-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Tichinde bursting through a blue wall with pink CRUNCH lettering in Aliens vs. Predator",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/tichinde/oldschool/F.png",
+        "notes": "Modèle de jeune du clan en vert-gris, profond relief en V. Une déclinaison du clan, pas une géométrie exclusive attestée. Vue de face reconstituée à partir de l’illustration.",
+        "width": 406,
+        "height": 545
+      }
+    ],
+    "placement": {
+      "x": 122.0642,
+      "y": 23.5,
+      "width": 55.8716,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/tichinde/oldschool/rig.png"
+  },
+  {
+    "id": "comics-top-knot",
+    "label": "Top-Knot",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator",
+    "source": "https://www.avpcentral.com/top-knot-predator",
+    "references": [
+      "https://www.avpcentral.com/images/top-knot/top-knot-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Top-Knot the Yautja clan leader with his distinctive topknot hairstyle from Aliens vs. Predator comics",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/top-knot/jeu/F.png",
+        "notes": "Coque dorée, front bombé à reflet noir avec large relief en V et nez court. Vue de face reconstituée à partir de l’illustration.",
+        "width": 520,
+        "height": 632
+      }
+    ],
+    "placement": {
+      "x": 119.1456,
+      "y": 23.5,
+      "width": 61.7089,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/top-knot/jeu/rig.png"
+  },
+  {
+    "id": "comics-top-knot",
+    "label": "Top-Knot",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator",
+    "source": "https://www.avpcentral.com/top-knot-predator",
+    "references": [
+      "https://www.avpcentral.com/images/top-knot/top-knot-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Top-Knot the Yautja clan leader with his distinctive topknot hairstyle from Aliens vs. Predator comics",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/top-knot/oldschool/F.png",
+        "notes": "Coque dorée, front bombé à reflet noir avec large relief en V et nez court. Vue de face reconstituée à partir de l’illustration.",
+        "width": 511,
+        "height": 628
+      }
+    ],
+    "placement": {
+      "x": 119.4865,
+      "y": 23.5,
+      "width": 61.0271,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/top-knot/oldschool/rig.png"
+  },
+  {
     "id": "film-film-predators-2010-biomask-tracker-silhouette-de-masque",
     "label": "Tracker — Predators",
     "edition": "jeu",
@@ -4122,6 +5428,64 @@
     "officialIds": [
       "film-predators-2010-biomask-tracker-silhouette-de-masque"
     ]
+  },
+  {
+    "id": "comics-two-stripes",
+    "label": "Two Stripes",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: Blood Time",
+    "source": "https://www.avpcentral.com/two-stripes-predator",
+    "references": [
+      "https://www.avpcentral.com/images/two-stripes/two-stripes-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Two-Stripes in magenta armor wading the marsh with other young hunters in Aliens vs. Predator: Blood Time",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/two-stripes/jeu/F.png",
+        "notes": "Silhouette magenta, haute crête frontale et étroites visières rouges. Vue de face reconstituée à partir de l’illustration.",
+        "width": 498,
+        "height": 639
+      }
+    ],
+    "placement": {
+      "x": 120.7746,
+      "y": 23.5,
+      "width": 58.4507,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/two-stripes/jeu/rig.png"
+  },
+  {
+    "id": "comics-two-stripes",
+    "label": "Two Stripes",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator: Blood Time",
+    "source": "https://www.avpcentral.com/two-stripes-predator",
+    "references": [
+      "https://www.avpcentral.com/images/two-stripes/two-stripes-hero.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Two-Stripes in magenta armor wading the marsh with other young hunters in Aliens vs. Predator: Blood Time",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/two-stripes/oldschool/F.png",
+        "notes": "Silhouette magenta, haute crête frontale et étroites visières rouges. Vue de face reconstituée à partir de l’illustration.",
+        "width": 487,
+        "height": 634
+      }
+    ],
+    "placement": {
+      "x": 121.1948,
+      "y": 23.5,
+      "width": 57.6104,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/two-stripes/oldschool/rig.png"
   },
   {
     "id": "legacy-game-1994-arcade-warrior",
