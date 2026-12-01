@@ -69,7 +69,7 @@ function HomeworldRegionArt({ name }: { name: string }) {
 
 /** The dossier presents receipts and delegates each playable rite to its campaign owner. */
 export default function ClanChroniclePanel({
-  save, onClose, onGameReserveV66, reserveSurveyPanel, clanLeaderPanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand,
+  save, onClose, onGameReserveV66, reserveSurveyPanel, clanLeaderPanel, endgamePanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand,
 }: {
   save: SaveGame;
   onClose: () => void;
@@ -77,6 +77,8 @@ export default function ClanChroniclePanel({
   reserveSurveyPanel?: ReactNode;
   /** V212 : ruches écrites et trois voies du clan (Clan Leader). */
   clanLeaderPanel?: ReactNode;
+  /** V213 : réserve, Warlord, Adjudicator, Philosopher. */
+  endgamePanel?: ReactNode;
   onOpenCradle?: () => void;
   onPassageCommand?: (command: PassageCommand) => PassageResponse;
   onMentoringCommand?: (command: MentoringCommand) => MentoringResponse;
@@ -271,6 +273,7 @@ export default function ClanChroniclePanel({
 
     {section === "worlds" && <div>
       {clanLeaderPanel}
+      {endgamePanel}
       {reserveSurveyPanel}
       <GameReserveEntryV66 save={save} onOpen={onGameReserveV66} />
       <h3 className={styles.subheading}>Homeworld · cinq familles confirmées</h3>

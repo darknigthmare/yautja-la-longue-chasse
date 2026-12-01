@@ -1,0 +1,64 @@
+"use client";
+import { useState } from "react";
+import QueenDescentScene from "./QueenDescentScene";
+import EarthDuelSceneV208 from "./EarthDuelSceneV208";
+import { earthHuntActions, earthHuntCueKindV208, type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction } from "./systems/earthFieldHunts";
+import {
+  ADJUDICATOR_HIVES_V213, INTRUDERS_V213, QUEEN_MOTHER_FRONTS_V213, RESERVE_CAPTIVES_V213, RESERVE_TERRITORIES_V213, TERRITORY_HOLD_V213,
+  endgameTitlesV213, type CaptiveIdV213, type EndgameCommandV213, type EndgameContextV213, type EndgameV213,
+} from "./systems/endgameV213";
+import styles from "./ClanLeaderPanelV212.module.css";
+
+/** V213 — fin de jeu : réserve, Warlord, Adjudicator, Philosopher. */
+export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
+  state: EndgameV213 | null | undefined; ctx: EndgameContextV213; disabled: boolean;
+  onCommand: (c: EndgameCommandV213) => { ok: boolean; message: string };
+}) {
+  const [message, setMessage] = useState("");
+  const [alloc, setAlloc] = useState([2, 2, 2]);
+  if (!ctx.clanLeader) return null;
+  const send = (c: EndgameCommandV213) => setMessage(onCommand(c).message);
+  const duel = (hunt: EarthFieldHunt, view: EarthFieldHuntView, type: "capture" | "defend" | "arena" | "qm-front") =>
+    <EarthDuelSceneV208 target={hunt.target} opening={view.opening} actions={earthHuntActions(view)} blocked={disabled}
+      cue={view.phase === "duel" && !view.opening ? earthHuntCueKindV208(hunt, view) : null}
+      onAction={a => send({ type, action: a as EarthHuntAction } as EndgameCommandV213)} />;
+  const s = state;
+  const titles = endgameTitlesV213(s);
+  const nextHive = ADJUDICATOR_HIVES_V213.find(h => !s?.hives[h.id]?.crest);
+  return <section className={styles.panel} data-endgame-v213={titles.join(",") || "reserve"} aria-labelledby="endgame-title">
+    <h3 id="endgame-title">{titles.length ? titles.join(" · ") : "Réserve du clan"}</h3>
+    {ctx.reserveCeded && <>
+      <p>Réserve : {s?.reserve.length ?? 0} captif(s) lâché(s) · à bord : {s?.hold.length ?? 0}{s?.dishonor ? ` · proies indignes : ${s.dishonor}` : ""}</p>
+      {!s?.capture && !s?.intrusion && !s?.arena && <div className={styles.paths}>
+        {(Object.keys(RESERVE_CAPTIVES_V213) as CaptiveIdV213[]).map(id => <button key={id} type="button" disabled={disabled} onClick={() => send({ type: "capture-start", captive: id })}>
+          <strong>Capturer · {RESERVE_CAPTIVES_V213[id].hunt.target}</strong><small>{RESERVE_CAPTIVES_V213[id].origin}</small><span>{RESERVE_CAPTIVES_V213[id].hunt.rule}</span></button>)}
+      </div>}
+      {s?.capture && duel(RESERVE_CAPTIVES_V213[s.capture.captive].hunt, s.capture.view, "capture")}
+      {!!s?.hold.length && <div className={styles.foundation}>{s.hold.map((id, i) => <button key={id + i} type="button" disabled={disabled}
+        onClick={() => send({ type: "release", captive: id })}>Lâcher {RESERVE_CAPTIVES_V213[id].hunt.target} dans la réserve</button>)}</div>}
+      {!!s?.reserve.length && !s.capture && !s.intrusion && !s.arena && <div className={styles.foundation}>
+        <p>Territoires tenus (trois intrusions repoussées chacun) :</p>
+        {RESERVE_TERRITORIES_V213.map(t => <button key={t.id} type="button" disabled={disabled} onClick={() => send({ type: "defend-start", territory: t.id })}>
+          Défendre {t.name} · {Math.min(s.held[t.id] ?? 0, TERRITORY_HOLD_V213)}/{TERRITORY_HOLD_V213}</button>)}
+      </div>}
+      {s?.intrusion && duel(INTRUDERS_V213[s.intrusion.index], s.intrusion.view, "defend")}
+    </>}
+    {s?.warlord && <>
+      {!s.arena && !!s.reserve.length && <div className={styles.foundation}><p>Arène du Warlord (Killer of Killers) :</p>
+        {s.reserve.map((id, i) => <button key={id + i} type="button" disabled={disabled} onClick={() => send({ type: "arena-start", captive: id })}>Lâcher {RESERVE_CAPTIVES_V213[id].hunt.target} dans l’arène</button>)}</div>}
+      {s.arena && duel({ ...RESERVE_CAPTIVES_V213[s.arena.captive].hunt, duel: undefined }, s.arena.view, "arena")}
+      {nextHive && <><p>{nextHive.name} · {nextHive.zone} (ruches écrites d’Adjudicator)</p>
+        <QueenDescentScene state={s.hives[nextHive.id]?.descent} locked={disabled} busy={false} onAction={(action, revision) => send({ type: "hive", hiveId: nextHive.id, action, revision })} /></>}
+      {!nextHive && s.queenMother.phase === "landing" && <div className={styles.foundation}>
+        <p>Reine Mère · débarquement : répartis six équipes de clan.</p>
+        {["Tête de pont", "Front des drones", "Front des praetoriens"].map((label, i) => <label key={label}>{label}
+          <input type="number" min={1} max={4} value={alloc[i]} onChange={e => setAlloc(a => a.map((x, j) => j === i ? Number(e.target.value) : x))} /></label>)}
+        <button type="button" disabled={disabled} onClick={() => send({ type: "qm-landing", allocation: alloc })}>Poser les vaisseaux sur le monde-ruche</button></div>}
+      {s.queenMother.phase === "fronts" && s.queenMother.view && duel(QUEEN_MOTHER_FRONTS_V213[s.queenMother.front], s.queenMother.view, "qm-front")}
+      {s.queenMother.phase === "descent" && <QueenDescentScene state={s.queenMother.descent ?? undefined} locked={disabled} busy={false}
+        onAction={(action, revision) => send({ type: "qm-descent", action, revision })} />}
+      {s.adjudicator && !s.philosopher && <button type="button" disabled={disabled} onClick={() => send({ type: "philosopher-vision" })}>Recevoir la vision du Philosopher</button>}
+    </>}
+    {message && <p role="status">{message}</p>}
+  </section>;
+}
