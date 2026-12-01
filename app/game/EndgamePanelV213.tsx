@@ -5,7 +5,7 @@ import EarthDuelSceneV208 from "./EarthDuelSceneV208";
 import { earthHuntActions, earthHuntCueKindV208, type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction } from "./systems/earthFieldHunts";
 import {
   ADJUDICATOR_HIVES_V213, INTRUDERS_V213, QUEEN_MOTHER_FRONTS_V213, RESERVE_CAPTIVES_V213, RESERVE_TERRITORIES_V213, TERRITORY_HOLD_V213,
-  captiveAvailableV218, endgameTitlesV213, type CaptiveIdV213, type EndgameCommandV213, type EndgameContextV213, type EndgameV213,
+  HUNT_CAPTIVES_V221, captiveAvailableV218, endgameTitlesV213, huntCapturesLeftV221, type CaptiveIdV213, type EndgameCommandV213, type EndgameContextV213, type EndgameV213,
 } from "./systems/endgameV213";
 import styles from "./ClanLeaderPanelV212.module.css";
 
@@ -32,6 +32,12 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
       {!s?.capture && !s?.intrusion && !s?.arena && <div className={styles.paths}>
         {(Object.keys(RESERVE_CAPTIVES_V213) as CaptiveIdV213[]).map(id => <button key={id} type="button" disabled={disabled || !captiveAvailableV218(id, ctx)} title={captiveAvailableV218(id, ctx) ? undefined : "Chasse d’abord sur " + RESERVE_CAPTIVES_V213[id].origin} onClick={() => send({ type: "capture-start", captive: id })}>
           <strong>Capturer · {RESERVE_CAPTIVES_V213[id].hunt.target}</strong><small>{RESERVE_CAPTIVES_V213[id].origin}</small><span>{RESERVE_CAPTIVES_V213[id].hunt.rule}</span></button>)}
+      </div>}
+      {Object.entries(HUNT_CAPTIVES_V221).some(([m]) => huntCapturesLeftV221(s, ctx, m) > 0) && <div className={styles.foundation} data-hunt-captures-v221>
+        <p>Prises vivantes de tes chasses planétaires (une par chasse réussie) :</p>
+        {Object.entries(HUNT_CAPTIVES_V221).filter(([m]) => huntCapturesLeftV221(s, ctx, m) > 0).map(([m, id]) =>
+          <button key={m} type="button" disabled={disabled} onClick={() => send({ type: "hunt-capture", missionId: m })}>
+            Embarquer {RESERVE_CAPTIVES_V213[id].hunt.target} ({RESERVE_CAPTIVES_V213[id].origin} · {huntCapturesLeftV221(s, ctx, m)})</button>)}
       </div>}
       {s?.capture && duel(RESERVE_CAPTIVES_V213[s.capture.captive].hunt, s.capture.view, "capture")}
       {!!s?.hold.length && <div className={styles.foundation}>{s.hold.map((id, i) => <button key={id + i} type="button" disabled={disabled}

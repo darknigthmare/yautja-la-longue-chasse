@@ -23,9 +23,22 @@ export const RESERVE_CAPTIVES_V213 = Object.freeze({
   cryostalker: { worthy: true, origin: "Nivalis-K", hunt: live("Cryostalker", "Capture au filet, sans plasma.", ["Le cryostalker bondit hors de la glace.", "Il se plaque sous son givre.", "Il fuit vers la crevasse."], 4) },
   "dune-burrower": { worthy: true, origin: "Serekh-9", hunt: live("Fouisseur des dunes", "Capture vivante, sans tir.", ["Le fouisseur jaillit du sable.", "Il s’enroule dans sa carapace.", "Il replonge sous la dune."]) },
   mercenary: { worthy: true, origin: "Terre", hunt: live("Mercenaire armé", "Un guerrier armé, digne de la réserve (Predators, 2010).", ["Le mercenaire ouvre le feu en avançant.", "Il se retranche derrière une souche.", "Il décroche vers la jungle."]) },
+  // V221 : proies endémiques des huit chasses planétaires (noms et comportements proposés), prises vivantes
+  // pendant une chasse réellement réussie sur leur monde (voir HUNT_CAPTIVES_V221).
+  "canopy-prowler": { worthy: true, origin: "Oseris-IV", hunt: live("Rôdeur de canopée", "Pris vivant pendant la chasse d’Oseris-IV.", ["Le rôdeur fond depuis les branches.", "Il se fond dans le feuillage.", "Il remonte vers la canopée."]) },
+  "ash-salamander": { worthy: true, origin: "Cinder-12", hunt: live("Salamandre des cendres", "Prise vivante pendant la chasse de Cinder-12.", ["La salamandre crache une gerbe de braises.", "Elle s’enfouit dans la cendre chaude.", "Elle file vers une coulée."]) },
+  "mire-hydra-young": { worthy: true, origin: "Naraka-Delta", hunt: live("Jeune hydre de vase", "Prise vivante pendant la chasse de Naraka-Delta.", ["Trois têtes jaillissent de la vase.", "Elle se love sous l’eau trouble.", "Elle glisse vers le chenal."], 4) },
+  "reef-stalker": { worthy: true, origin: "Pelagos-M", hunt: live("Traqueur récifal", "Pris vivant pendant la chasse de Pelagos-M.", ["Le traqueur bondit du récif.", "Il se colle au corail.", "Il plonge vers le large."]) },
+  "spore-bearer": { worthy: true, origin: "Mycora-V", hunt: live("Porteur de spores", "Pris vivant pendant la chasse de Mycora-V.", ["Le porteur libère un nuage de spores.", "Il se terre sous les chapeaux géants.", "Il fuit vers le mycélium."]) },
+  "obsidian-sentry": { worthy: true, origin: "Acheron-Sigma", hunt: live("Sentinelle d’obsidienne", "Prise vivante pendant la chasse d’Acheron-Sigma.", ["La sentinelle frappe de ses lames de verre.", "Elle se fige contre la paroi noire.", "Elle recule vers les ruines."], 4) },
   civilian: { worthy: false, origin: "Terre", hunt: live("Civil désarmé", "Proie indigne : sa capture coûte de l’honneur.", ["Il trébuche vers toi, terrifié.", "Il se cache en tremblant.", "Il court sans arme."], 3) },
 } as const);
 export type CaptiveIdV213 = keyof typeof RESERVE_CAPTIVES_V213;
+/** V221 : chasse planétaire → proie endémique qui peut y être prise vivante (une par chasse réussie). */
+export const HUNT_CAPTIVES_V221: Readonly<Record<string, CaptiveIdV213>> = Object.freeze({
+  "jungle-vey": "canopy-prowler", "ice-cryostalker": "cryostalker", "volcano-bad-blood": "ash-salamander", "swamp-hydra": "mire-hydra-young",
+  "desert-sandmaw": "dune-burrower", "ocean-leviathan": "reef-stalker", "fungal-hivemind": "spore-bearer", "ruins-ancient-guardian": "obsidian-sentry",
+});
 
 export const RESERVE_TERRITORIES_V213 = Object.freeze([
   { id: "roche-voilee", name: "Roche-Voilée" }, { id: "dorsale", name: "Dorsale d’ardoise" }, { id: "moraine", name: "Moraine du silence" },
@@ -67,6 +80,8 @@ export interface EndgameV213 {
   queenMother: { phase: "landing" | "fronts" | "descent" | "done"; landing: number[] | null; front: number; view: EarthFieldHuntView | null; descent: QueenDescentState | null };
   adjudicator: boolean;
   philosopher: boolean;
+  /** V221 : proies prises vivantes pendant les chasses planétaires, par chasse (≤ réussites de la chasse). */
+  huntCaptures?: Partial<Record<string, number>>;
 }
 
 export interface EndgameContextV213 {
@@ -79,6 +94,14 @@ export interface EndgameContextV213 {
    * « transfert ou relâche de proies »). Absent = pas de restriction (anciens appels).
    */
   huntedOrigins?: readonly string[];
+  /** V221 : réussites réelles de chaque chasse planétaire (missionProgress.completions). */
+  huntCompletions?: Readonly<Record<string, number>>;
+}
+
+/** V221 : prises vivantes encore disponibles pour une chasse (une par réussite réelle). */
+export function huntCapturesLeftV221(state: EndgameV213 | null | undefined, ctx: Pick<EndgameContextV213, "huntCompletions">, missionId: string): number {
+  if (!(missionId in HUNT_CAPTIVES_V221)) return 0;
+  return Math.max(0, (ctx.huntCompletions?.[missionId] ?? 0) - (state?.huntCaptures?.[missionId] ?? 0));
 }
 
 /** V218 : la proie peut-elle être capturée, compte tenu des mondes réellement chassés ? */
@@ -89,6 +112,7 @@ export function captiveAvailableV218(captive: CaptiveIdV213, ctx: Pick<EndgameCo
 export type EndgameCommandV213 =
   | { type: "capture-start"; captive: CaptiveIdV213 } | { type: "capture"; action: EarthHuntAction }
   | { type: "release"; captive: CaptiveIdV213 }
+  | { type: "hunt-capture"; missionId: string }
   | { type: "defend-start"; territory: TerritoryIdV213 } | { type: "defend"; action: EarthHuntAction }
   | { type: "arena-start"; captive: CaptiveIdV213 } | { type: "arena"; action: EarthHuntAction }
   | { type: "hive"; hiveId: AdjudicatorHiveIdV213; action: QueenDescentAction; revision: number }
@@ -127,6 +151,14 @@ export function actEndgameV213(raw: EndgameV213 | null | undefined, cmd: Endgame
       if (v.phase === "honored") return ok({ ...s, capture: null, hold: [...s.hold, s.capture.captive] }, v.lastEvent);
       if (v.phase === "defeated" || v.phase === "escaped") return ok({ ...s, capture: null }, v.lastEvent);
       return ok({ ...s, capture: { ...s.capture, view: v } }, v.lastEvent);
+    }
+    case "hunt-capture": {
+      if (!ctx.reserveCeded) return no("Reçois d’abord la Roche-Voilée comme réserve.");
+      const captive = HUNT_CAPTIVES_V221[cmd.missionId];
+      if (!captive) return no("Chasse inconnue.");
+      if (huntCapturesLeftV221(s, ctx, cmd.missionId) <= 0) return no("Aucune prise vivante disponible : réussis de nouveau cette chasse.");
+      const captures = { ...(s.huntCaptures ?? {}), [cmd.missionId]: (s.huntCaptures?.[cmd.missionId] ?? 0) + 1 };
+      return ok({ ...s, huntCaptures: captures, hold: [...s.hold, captive] }, RESERVE_CAPTIVES_V213[captive].hunt.target + " est embarqué vivant depuis ta chasse.");
     }
     case "release": {
       const i = s.hold.indexOf(cmd.captive);
@@ -240,6 +272,8 @@ export function normalizeEndgameV213(value: unknown, owner: string): EndgameV213
     if (!d || typeof e.crest !== "boolean" || (e.crest && d.bestExtracted < QUEEN_DESCENT_QUEEN_INTERVAL)) return undefined;
     hives[h.id] = { descent: d, crest: e.crest };
   }
+  if (v.huntCaptures !== undefined && (typeof v.huntCaptures !== "object" || v.huntCaptures === null ||
+    Object.entries(v.huntCaptures).some(([k, n]) => !(k in HUNT_CAPTIVES_V221) || !Number.isInteger(n) || (n as number) < 0))) return undefined;
   const base = { ...emptyEndgameV213(owner), ...v, hold, reserve, hives } as EndgameV213;
   if (base.warlord && heldCount(base) < RESERVE_TERRITORIES_V213.length) return undefined;
   const qmDescent = base.queenMother?.descent ? parseQueenDescent(base.queenMother.descent) : null;
