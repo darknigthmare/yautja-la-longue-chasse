@@ -25,3 +25,7 @@ La roue d'action n'est employée que là où plusieurs actions de contexte se co
 ## Livraison du HUD et des interfaces de campagne
 
 Les deux affichages de chasse prévus par la bible sont disponibles dans les options. Le vaisseau, la carte et le briefing utilisent les relevés dépliables. La [fiche de livraison](art/hud-v208/README.md) localise les nouveaux graphismes, les états qui les activent et les captures aux deux tailles d’écran.
+
+## Campagne et modes de jeu
+
+La [revue V210](art/hud-v210/README.md) réunit les instruments de mission, les visages de la cohorte, les effets périphériques en chasse et les registres de Korthas, The PIT, Terre et The Isles. Les planches et les parcours de vérification y sont reliés aux écrans correspondants.

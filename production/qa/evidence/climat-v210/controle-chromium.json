@@ -1,0 +1,540 @@
+{
+  "methode": "Rendu HTML du composant HuntCanvas et de sa feuille CSS réelle. Dans le binaire de recette, trois états React initiaux sont fournis au rendu statique : instantané de terrain, ressources prêtes, ouverture du briefing. Le système fieldEdgeAtPlayer détermine le danger sur les volumes et les cycles des vraies missions. Chromium charge le HUD et ses images. Le canevas reçoit le décor du biome, avec la vue latérale d’origine, pour rendre les comparaisons de pixels reproductibles. Aucune partie de campagne n’a été jouée pour ces captures.",
+  "materiaux": {
+    "desert": {
+      "decor": "public/game/backgrounds/desert-depth-v8.png",
+      "sha256Decor": "a279858aa2a18323d76f32e1f96d1d8d3e2971dd92d44f13801b29e8b44a6138",
+      "voile": "public/game/interface/v210/climat/silice.webp",
+      "sha256Voile": "afc8193e7a2d13bd26e92ddabb9c6b49d456098e21683df411d21bd87f08c794"
+    },
+    "ocean": {
+      "decor": "public/game/backgrounds/ocean-depth-v8.png",
+      "sha256Decor": "e56c91139471893e82e02abe82e087d3ac518561daba181cda3928fb108c4abd",
+      "voile": "public/game/interface/v210/climat/embruns.webp",
+      "sha256Voile": "aeb16744f571b405b32261e9d19588a3cdc68dae337fdb17d38801bb9126c592"
+    },
+    "fungal": {
+      "decor": "public/game/backgrounds/fungal-depth-v8.png",
+      "sha256Decor": "b7537182aad708c7a558f6fd3ef3851b61429583d9483ccca6006087363a56ba",
+      "voile": "public/game/interface/v210/climat/spores.webp",
+      "sha256Voile": "27afda12a95c359c241a9749221d4857d592302e9c5810ac7f013d54e464ae3c"
+    }
+  },
+  "rendu": "143.0.7499.0",
+  "tailles": [
+    {
+      "largeur": 1440,
+      "hauteur": 900
+    },
+    {
+      "largeur": 390,
+      "hauteur": 844
+    }
+  ],
+  "mesure": "Chaque capture du terrain est comparée au même cadre dont le voile est caché. Le rectangle central représente 70 % de la largeur et de la hauteur. Le nombre de pixels de bord correspond aux pixels dont au moins un canal RVB change.",
+  "contrasteTexteHUD": {
+    "avantPlan": "#f6dfd1",
+    "fondLePlusClairDuDegrade": "#232020",
+    "rapportMinimal": 12.62
+  },
+  "etats": [
+    {
+      "mission": "desert-sandmaw",
+      "etat": "active",
+      "visible": true
+    },
+    {
+      "mission": "desert-sandmaw",
+      "etat": "inactive",
+      "visible": false
+    },
+    {
+      "mission": "desert-sandmaw",
+      "etat": "outside",
+      "visible": false
+    },
+    {
+      "mission": "desert-sandmaw",
+      "etat": "maskoff",
+      "visible": false
+    },
+    {
+      "mission": "desert-sandmaw",
+      "etat": "loading",
+      "visible": false
+    },
+    {
+      "mission": "desert-sandmaw",
+      "etat": "dead",
+      "visible": false
+    },
+    {
+      "mission": "desert-sandmaw",
+      "etat": "finished",
+      "visible": false
+    },
+    {
+      "mission": "desert-sandmaw",
+      "etat": "pause",
+      "visible": false
+    },
+    {
+      "mission": "desert-sandmaw",
+      "etat": "briefing",
+      "visible": false
+    },
+    {
+      "mission": "ocean-leviathan",
+      "etat": "active",
+      "visible": true
+    },
+    {
+      "mission": "ocean-leviathan",
+      "etat": "inactive",
+      "visible": false
+    },
+    {
+      "mission": "ocean-leviathan",
+      "etat": "outside",
+      "visible": false
+    },
+    {
+      "mission": "ocean-leviathan",
+      "etat": "maskoff",
+      "visible": true
+    },
+    {
+      "mission": "ocean-leviathan",
+      "etat": "loading",
+      "visible": false
+    },
+    {
+      "mission": "ocean-leviathan",
+      "etat": "dead",
+      "visible": false
+    },
+    {
+      "mission": "ocean-leviathan",
+      "etat": "finished",
+      "visible": false
+    },
+    {
+      "mission": "ocean-leviathan",
+      "etat": "pause",
+      "visible": false
+    },
+    {
+      "mission": "ocean-leviathan",
+      "etat": "briefing",
+      "visible": false
+    },
+    {
+      "mission": "fungal-hivemind",
+      "etat": "active",
+      "visible": true
+    },
+    {
+      "mission": "fungal-hivemind",
+      "etat": "inactive",
+      "visible": false
+    },
+    {
+      "mission": "fungal-hivemind",
+      "etat": "outside",
+      "visible": false
+    },
+    {
+      "mission": "fungal-hivemind",
+      "etat": "maskoff",
+      "visible": true
+    },
+    {
+      "mission": "fungal-hivemind",
+      "etat": "loading",
+      "visible": false
+    },
+    {
+      "mission": "fungal-hivemind",
+      "etat": "dead",
+      "visible": false
+    },
+    {
+      "mission": "fungal-hivemind",
+      "etat": "finished",
+      "visible": false
+    },
+    {
+      "mission": "fungal-hivemind",
+      "etat": "pause",
+      "visible": false
+    },
+    {
+      "mission": "fungal-hivemind",
+      "etat": "briefing",
+      "visible": false
+    }
+  ],
+  "vues": [
+    {
+      "biome": "desert",
+      "fenetre": {
+        "width": 1440,
+        "height": 900
+      },
+      "contrasteRenforce": false,
+      "texture": "silice.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        1301,
+        732
+      ],
+      "aligne": true,
+      "opacite": 0.78,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 121575,
+      "ecartMaxCanal": 177,
+      "ecartMoyenMaxCanal": 1.674,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "desert",
+      "fenetre": {
+        "width": 1440,
+        "height": 900
+      },
+      "contrasteRenforce": true,
+      "texture": "silice.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        1301,
+        732
+      ],
+      "aligne": true,
+      "opacite": 0.32,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 93203,
+      "ecartMaxCanal": 80,
+      "ecartMoyenMaxCanal": 0.93,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "ocean",
+      "fenetre": {
+        "width": 1440,
+        "height": 900
+      },
+      "contrasteRenforce": false,
+      "texture": "embruns.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        1301,
+        732
+      ],
+      "aligne": true,
+      "opacite": 0.78,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 301197,
+      "ecartMaxCanal": 185,
+      "ecartMoyenMaxCanal": 8.942,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "ocean",
+      "fenetre": {
+        "width": 1440,
+        "height": 900
+      },
+      "contrasteRenforce": true,
+      "texture": "embruns.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        1301,
+        732
+      ],
+      "aligne": true,
+      "opacite": 0.32,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 269584,
+      "ecartMaxCanal": 80,
+      "ecartMoyenMaxCanal": 4.356,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "fungal",
+      "fenetre": {
+        "width": 1440,
+        "height": 900
+      },
+      "contrasteRenforce": false,
+      "texture": "spores.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        1301,
+        732
+      ],
+      "aligne": true,
+      "opacite": 0.78,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 88869,
+      "ecartMaxCanal": 187,
+      "ecartMoyenMaxCanal": 1.75,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "fungal",
+      "fenetre": {
+        "width": 1440,
+        "height": 900
+      },
+      "contrasteRenforce": true,
+      "texture": "spores.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        1301,
+        732
+      ],
+      "aligne": true,
+      "opacite": 0.32,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 67813,
+      "ecartMaxCanal": 79,
+      "ecartMoyenMaxCanal": 0.825,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "desert",
+      "fenetre": {
+        "width": 390,
+        "height": 844
+      },
+      "contrasteRenforce": false,
+      "texture": "silice.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        372,
+        209
+      ],
+      "aligne": true,
+      "opacite": 0.78,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 9424,
+      "ecartMaxCanal": 170,
+      "ecartMoyenMaxCanal": 1.629,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "desert",
+      "fenetre": {
+        "width": 390,
+        "height": 844
+      },
+      "contrasteRenforce": true,
+      "texture": "silice.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        372,
+        209
+      ],
+      "aligne": true,
+      "opacite": 0.32,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 7500,
+      "ecartMaxCanal": 77,
+      "ecartMoyenMaxCanal": 0.912,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "ocean",
+      "fenetre": {
+        "width": 390,
+        "height": 844
+      },
+      "contrasteRenforce": false,
+      "texture": "embruns.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        372,
+        209
+      ],
+      "aligne": true,
+      "opacite": 0.78,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 24193,
+      "ecartMaxCanal": 173,
+      "ecartMoyenMaxCanal": 8.86,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "ocean",
+      "fenetre": {
+        "width": 390,
+        "height": 844
+      },
+      "contrasteRenforce": true,
+      "texture": "embruns.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        372,
+        209
+      ],
+      "aligne": true,
+      "opacite": 0.32,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 21547,
+      "ecartMaxCanal": 78,
+      "ecartMoyenMaxCanal": 4.319,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "fungal",
+      "fenetre": {
+        "width": 390,
+        "height": 844
+      },
+      "contrasteRenforce": false,
+      "texture": "spores.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        372,
+        209
+      ],
+      "aligne": true,
+      "opacite": 0.78,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 6616,
+      "ecartMaxCanal": 180,
+      "ecartMoyenMaxCanal": 1.715,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    },
+    {
+      "biome": "fungal",
+      "fenetre": {
+        "width": 390,
+        "height": 844
+      },
+      "contrasteRenforce": true,
+      "texture": "spores.webp",
+      "source": [
+        1152,
+        648
+      ],
+      "cadre": [
+        372,
+        209
+      ],
+      "aligne": true,
+      "opacite": 0.32,
+      "pointeur": "none",
+      "lecteurEcran": "true",
+      "couleurHUD": "rgb(246, 223, 209)",
+      "fondHUD": "linear-gradient(110deg, rgb(35, 32, 32), rgb(17, 15, 16) 68%, rgb(33, 26, 23))",
+      "texteHUD": "Biomask actif\nVisible\n00:00",
+      "intersectionPixelsModifiesCentre70PourCent": 0,
+      "pixelsBordAffectes": 5549,
+      "ecartMaxCanal": 78,
+      "ecartMoyenMaxCanal": 0.813,
+      "couleursForceesSurfaceMasquee": true,
+      "preferenceContrastePlusOpacite": 0.32
+    }
+  ],
+  "apercu": "apercu-climats.jpg"
+}
