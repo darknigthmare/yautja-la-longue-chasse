@@ -61,3 +61,9 @@
 .floor > [data-blooded-ally] { overflow-wrap: anywhere; text-align: center; }
 .ally { border-inline-start: 2px solid #b5d4be; padding-inline: .2rem; }
 .opening { margin: 0; padding: .55rem .7rem; border-inline-start: 3px solid #d4ac66; background: #211e1a; }
+/* V205 — la grille devient une bande tactique compacte sous la scène jouée. */
+.floor { gap: 2px; opacity: .9; }
+.floor > div { min-height: 1.6rem; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; background: #0d1513; border-color: #2b3a33; color: #9fb0aa; }
+.floor > [data-player=true] { background: #3b1a12; color: #ffe3cf; border-color: #e4472f; }
+.floor > [data-threat=true] { background: #2a0f10; }
+.floor > [data-mechanism=true] { background: #2c2418; }

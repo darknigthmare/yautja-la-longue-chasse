@@ -1,0 +1,33 @@
+/* V205 — scène du Temple des Trois Ombres : pierre sombre, glyphes, acteurs animés. */
+.arena { display: block; width: 100%; height: auto; aspect-ratio: 760 / 300; margin: .5rem 0; border-top: 2px solid #b69251; background: #060a09; clip-path: polygon(0 14px, 14px 0, 100% 0, 100% 100%, 0 100%); }
+.pillar { stroke: #2b3a33; stroke-width: 18; }
+.floor { fill: #1a2420; }
+.laneLine { stroke: #b6925133; stroke-dasharray: 6 10; }
+.glyphs path { stroke: #b6925177; stroke-width: 2; fill: none; stroke-linecap: round; }
+.mechanism rect { fill: #4a3a26; stroke: #c9a76a; }
+.mechanism path { stroke: #e0a83a; stroke-width: 4; stroke-linecap: round; transition: d .3s; }
+.mechanism[data-done="true"] rect { fill: #6b5532; }
+.passage { fill: #adc9b222; stroke: #adc9b2; stroke-dasharray: 5 5; }
+.sas rect { fill: #0d1513; stroke: #bf9564; stroke-width: 2; }
+.actor { transition: transform .35s ease-out; }
+.shadow { fill: #000; opacity: .5; }
+.body { fill: #3d4a3a; stroke: #12180f; }
+.mask { fill: #a8957a; stroke: #3b2f22; }
+.dreads { stroke: #1b1f17; stroke-width: 3; fill: none; stroke-linecap: round; }
+.wounded { fill: #5a4a3a; stroke: #1b1f17; }
+.nameplate { fill: #ebd6b0; font-size: 11px; text-anchor: middle; letter-spacing: .08em; }
+.yautja { animation: breathe 2.4s ease-in-out infinite; transform-origin: 0 0; }
+.carapace { fill: #10161a; stroke: #3a4a55; stroke-width: 1.5; }
+.tail { fill: none; stroke: #10161a; stroke-width: 6; stroke-linecap: round; transform-origin: -34px -18px; transition: transform .25s; }
+.tubes { stroke: #2a3640; stroke-width: 4; stroke-linecap: round; }
+.xenoBody { transition: transform .25s; transform-origin: 0 0; }
+.xeno[data-attack="charge"] .xenoBody { transform: translateY(6px) scaleY(.88); filter: drop-shadow(0 0 6px #e4472f); }
+.xeno[data-attack="sweep"] .tail { transform: rotate(-28deg); filter: drop-shadow(0 0 6px #e4472f); }
+.xeno[data-opening="covered"] .xenoBody { filter: none; }
+.opening { fill: none; stroke: #e4472f; stroke-width: 2; stroke-dasharray: 4 6; animation: spin 2s linear infinite; transform-origin: 10px -26px; }
+.purgeLight { fill: #e4472f; opacity: .12; animation: purge 1s ease-in-out infinite alternate; }
+@keyframes breathe { 50% { transform: translateY(-1.5px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes purge { to { opacity: .28; } }
+.arena[data-reduced-motion="true"] * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .arena * { animation: none !important; transition: none !important; } }

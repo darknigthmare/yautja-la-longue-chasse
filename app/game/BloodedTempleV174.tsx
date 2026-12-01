@@ -5,6 +5,7 @@ import type { SaveGame } from "./types";
 import { BLOODED_ROOMS, bloodedEncounterV174, bloodedHuntRecordM017, inspectBloodedTempleV174, templePassageLaneV174, type TempleActionV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
 import { shipAcquisitionAuthorityV161 } from "./systems/shipReceiptV161";
 import styles from "./BloodedTempleV174.module.css";
+import TempleArenaV205 from "./TempleArenaV205";
 import { YautjaTermV67 } from "./YautjaTranslationV67";
 
 type Props = {
@@ -101,6 +102,11 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
           <span>Endurance · {view.vitality}/3</span>
           {deadline !== null && <span>Purge · {Math.max(0, Math.ceil((deadline - clock) / 1000))} s</span>}
         </p>
+        <TempleArenaV205 roomName={room.name} purge={deadline !== null}
+          player={{ column: view.column, lane: view.lane, carriesWounded: view.carriesWounded }}
+          allies={formation.map(member => ({ ...member, name: nameFor(member.role) ?? undefined }))}
+          mechanism={{ column: 2, lane: room.lane, done: view.prepared }} passageLane={templePassageLaneV174(view)}
+          threat={view.enemy > 0 && "hunter" in room ? { lane: room.lane, attack: encounter?.attack ?? null, opening } : null} />
         <div className={styles.floor} role="img" aria-label={"Voie " + (view.lane + 1) + ", position " + (view.column + 1) + " sur 6"}>
           {[0, 1].flatMap(lane => Array.from({ length: 6 }, (_, column) => {
             const player = view.column === column && view.lane === lane;
