@@ -2482,7 +2482,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt) return { ok: false, message: "Session expirée." };
     const change = recordBlackGodTrialV162(current, run, new Date().toISOString());
     if (!change.ok) return { ok: false, message: change.reason };
-    return persistSocialProgress({ blackGodV162: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a été inscrit." };
+    return persistSocialProgress(change.hardcore ? { blackGodV162: change.state, hardcoreV155: change.hardcore } : { blackGodV162: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a été inscrit." };
   }, [entry.ownerCreatedAt, persistSocialProgress]);
   const sacrificeBlackGodSession = useCallback((choice: BlackGodSacrificeChoiceV162): { ok: boolean; message: string } => {
     const current = saveRef.current;

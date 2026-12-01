@@ -26,7 +26,7 @@
  * Tout le reste non fixé est « proposé ».
  */
 import type { BiomaskId, SaveGame, WeaponId } from "../types";
-import { hardcoreDeathRecordedV155, isFutureHardcoreV155 } from "./hardcoreV155";
+import { BLACK_GOD_TRIAL_DEATH_V218, hardcoreDeathRecordedV155, isFutureHardcoreV155, recordHardcoreDeathV155, type HardcoreStateV155 } from "./hardcoreV155";
 import { BLACK_GOD_HONOR_THRESHOLD_V166 } from "./honorProgressionV166";
 import { rankTrialsBlockedV147 } from "./honorTribunalV147";
 import {
@@ -67,7 +67,7 @@ export interface BlackGodStateV162 {
 }
 export type BlackGodStatusV162 = "none" | "victory" | "sacrificed" | "future" | "invalid";
 export type BlackGodChangeV162 =
-  | { ok: true; state: BlackGodStateV162; heritage: HeritageStateV152 | null; message: string }
+  | { ok: true; state: BlackGodStateV162; heritage: HeritageStateV152 | null; message: string; hardcore?: HardcoreStateV155 }
   | { ok: false; reason: string };
 
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -263,7 +263,16 @@ export function recordBlackGodTrialV162(save: WriteSource & Pick<SaveGame, "trop
   if (!iso(now)) return { ok: false, reason: "Horodatage invalide." };
   const state = readState(save)!;
   if (run.attempt !== state.failedAttempts + 1) return { ok: false, reason: "Cette tentative a déjà été inscrite." };
-  if (run.phase === "defaite") return { ok: true, state: { ...state, failedAttempts: state.failedAttempts + 1 }, heritage: null, message: "Retraite inscrite. L’épreuve reste ouverte." };
+  if (run.phase === "defaite") {
+    // V220 : en Hardcore, la défaite est une mort définitive (inscrite dans le même enregistrement).
+    if (save.hardcoreV155) {
+      const death = recordHardcoreDeathV155(save, BLACK_GOD_TRIAL_DEATH_V218, now);
+      if (!death.ok) return { ok: false, reason: death.reason };
+      return { ok: true, state: { ...state, failedAttempts: state.failedAttempts + 1 }, heritage: null, hardcore: death.hardcore,
+        message: "Le Black Warrior te réclame : mort définitive (Hardcore). La chronique attend sa clôture." };
+    }
+    return { ok: true, state: { ...state, failedAttempts: state.failedAttempts + 1 }, heritage: null, message: "Retraite inscrite. L’épreuve reste ouverte." };
+  }
   return { ok: true, state: { ...state, victoryAt: now }, heritage: null,
     message: "Victoire inscrite. Statut quasi divin de Black God (hors canon). Le sacrifice reste à ton choix, quand tu le décides." };
 }

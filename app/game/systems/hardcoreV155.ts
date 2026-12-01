@@ -29,7 +29,7 @@ export const HARDCORE_SOURCE_V155 = {
 
 export interface HardcoreDeathV155 {
   /** Chasse où la mort a eu lieu (la bible : « Mort en chasse »). */
-  missionId: MissionId;
+  missionId: MissionId | typeof BLACK_GOD_TRIAL_DEATH_V218;
   diedAt: string;
   /** null : mort constatée, clôture pas encore confirmée par le joueur. */
   closedAt: string | null;
@@ -49,6 +49,9 @@ export type HardcoreChangeV155 =
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const iso = (v: unknown): v is string => typeof v === "string" && v.length <= 64 && /^\d{4}-\d{2}-\d{2}T/.test(v) && Number.isFinite(Date.parse(v));
 const isMission = (v: unknown): v is MissionId => typeof v === "string" && Object.hasOwn(MISSION_BY_ID, v);
+/** V220 : défaite à l'épreuve du Black God en Hardcore = mort définitive (bible : « Mort en chasse »). */
+export const BLACK_GOD_TRIAL_DEATH_V218 = "black-god-trial" as const;
+const isDeathPlace = (v: unknown): v is MissionId | typeof BLACK_GOD_TRIAL_DEATH_V218 => v === BLACK_GOD_TRIAL_DEATH_V218 || isMission(v);
 
 export const isFutureHardcoreV155 = (value: unknown): boolean =>
   record(value) && typeof value.version === "number" && value.version > HARDCORE_V155_VERSION;
@@ -65,7 +68,7 @@ export function normalizeHardcoreV155(value: unknown, ownerCreatedAt: string): H
   let death: HardcoreDeathV155 | null = null;
   if (value.death !== null) {
     const d = value.death;
-    if (!record(d) || !isMission(d.missionId) || !iso(d.diedAt) || !(d.closedAt === null || iso(d.closedAt))) return null;
+    if (!record(d) || !isDeathPlace(d.missionId) || !iso(d.diedAt) || !(d.closedAt === null || iso(d.closedAt))) return null;
     death = { missionId: d.missionId, diedAt: d.diedAt, closedAt: d.closedAt as string | null };
   }
   return { version: HARDCORE_V155_VERSION, ownerCreatedAt, chosenAt: ownerCreatedAt, death };
@@ -89,12 +92,12 @@ type HardcoreSource = Pick<SaveGame, "createdAt"> & { hardcoreV155?: unknown };
  * Mort en chasse d'un chasseur Hardcore : la mort est constatée tout de suite (pas de reprise, pas de
  * point de contrôle). Rien n'est effacé ; la clôture reste à confirmer par le joueur. Idempotent.
  */
-export function recordHardcoreDeathV155(save: HardcoreSource, missionId: MissionId, now: string): HardcoreChangeV155 {
+export function recordHardcoreDeathV155(save: HardcoreSource, missionId: MissionId | typeof BLACK_GOD_TRIAL_DEATH_V218, now: string): HardcoreChangeV155 {
   if (isFutureHardcoreV155(save.hardcoreV155)) return { ok: false, reason: "Mode Hardcore d’une version plus récente : rien n’est modifié." };
   if (save.hardcoreV155 === undefined || save.hardcoreV155 === null) return { ok: false, reason: "Cette partie n’est pas en mode Hardcore." };
   const state = normalizeHardcoreV155(save.hardcoreV155, save.createdAt);
   if (!state) return { ok: false, reason: "Registre Hardcore illisible : rien n’est modifié." };
-  if (!isMission(missionId) || !iso(now)) return { ok: false, reason: "Chasse ou horodatage invalide." };
+  if (!isDeathPlace(missionId) || !iso(now)) return { ok: false, reason: "Chasse ou horodatage invalide." };
   if (state.death) return { ok: true, hardcore: state, heritage: null, message: "La mort de ce chasseur est déjà inscrite." };
   return { ok: true, hardcore: { ...state, death: { missionId, diedAt: now, closedAt: null } }, heritage: null,
     message: "Mort définitive (Hardcore). La chronique attend sa clôture." };

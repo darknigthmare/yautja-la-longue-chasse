@@ -252,3 +252,14 @@ test("panneau SSR : hors canon affiché, accès verrouillé, sacrifice en deux t
   const closedPanel = source.load(PANEL).BlackGodChronicleClosedV162;
   assert.equal(typeof closedPanel, "function");
 });
+
+test("V220 : en Hardcore, la défaite au Black God est une mort définitive", () => {
+  const hc = { ...legend(), hardcoreV155: HC.createHardcoreStateV155(owner) };
+  let run = BG.startBlackGodTrialV162(hc).run;
+  for (let i = 0; i < 40 && run.phase !== "defaite" && run.phase !== "victoire"; i++) run = BG.actBlackGodTrialV162(run, BG.blackGodActionsV162(run).at(-1).id);
+  assert.equal(run.phase, "defaite", "la tactique la plus faible mène à la retraite");
+  const change = BG.recordBlackGodTrialV162({ ...hc, trophies: [], statistics: hc.statistics }, run, won);
+  assert.equal(change.ok, true);
+  assert.equal(change.hardcore.death.missionId, "black-god-trial");
+  assert.equal(HC.hardcoreDeathRecordedV155({ ...hc, hardcoreV155: change.hardcore }), true);
+});
