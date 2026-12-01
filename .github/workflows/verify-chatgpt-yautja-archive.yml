@@ -1,4 +1,4 @@
-name: Vérifier l’archive Yautja Lignées
+name: Vérifier les 200 PNG historiques Yautja
 on:
   push:
     branches:
@@ -23,8 +23,8 @@ jobs:
           import urllib.request
           import zipfile
           
-          base = 'https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/600782b489cb109e7224b574cefb7c79756d4e31/archives/chatgpt-sources-20261201/'
-          recipe_path = 'archives/YAUTJA_V5_10_LIGNEES_190_PNJ-1ab23471/recipe.json'
+          base = 'https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/86f3a24526714aaae56208d6a44c45ba9b322eb1/archives/chatgpt-sources-20261201/'
+          recipe_path = 'archives/YAUTJA_V6_BASE_200_PNG_HISTORIQUES-e55a92c4/recipe.json'
           
           def download(path):
               for attempt in range(3):
@@ -37,8 +37,8 @@ jobs:
                       time.sleep(2 ** attempt)
           
           recipe = json.loads(download(recipe_path))
-          expected_sha = 'c894ff2fa3351a2295e4f631bf470c78440c1793dab1dfcfed30f2f6e5c508ed'
-          expected_size = 473650882
+          expected_sha = 'efcfe5e7bc737f67f74d6a174611d503dd3356eb04dc3cd1a34658240aa2e327'
+          expected_size = 498573240
           assert recipe['sha256'] == expected_sha and recipe['size'] == expected_size
           with tempfile.TemporaryDirectory() as scratch:
               scratch = pathlib.Path(scratch)
