@@ -1,6 +1,7 @@
 import type {FieldSpecimenV112,HarvestInventoryV112} from "./systems/harvestInventoryV112";
 import type { HuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import type { HunterChromaticsV113 } from "./hunterChromaticsV113";
+import type { HunterAssembliesV188 } from "./hunterAssembliesV188";
 import type { HunterArmorPlateStyles } from "./hunterArmorAppearance";
 import type { HunterSkinToneId } from "./hunterSkinTones";
 import type { HunterPieceColorsV146, HunterLightsV146, HunterPieceIdV146 } from "./hunterPiecesV146";
@@ -332,6 +333,8 @@ export interface HunterAppearance {
   backpackIdV180?: HunterBackpackIdV180;
   backArmorIdV180?: HunterBackArmorIdV180;
   cyberneticsV180?: HunterCyberneticsV180;
+  /** V188: pièces composées (caster, lames, sac, accroches de masque, ceinture, tri-laser, couleurs des dreads). Optionnel. */
+  assembliesV188?: HunterAssembliesV188;
   /** Optional silhouette overrides; the actual equipped armor lives in Loadout. */
   armorPlateStyles?: HunterArmorPlateStyles;
   armorTintId: ArmorTintId;

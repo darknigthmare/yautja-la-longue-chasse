@@ -1,0 +1,797 @@
+[
+ {
+  "id": "comic-ahab-predator-engineer-hunter-profile",
+  "title": "Ahab Predator: Profile Of The Engineer Hunter",
+  "source": "https://www.avpcentral.com/ahab-predator-engineer-hunter-profile",
+  "info": {},
+  "parts": {
+   "biomask": "Texte (relu) : On one of his earliest recorded hunts, he fought red-skinned tribal warriors who delivered a brutal stab through his mask with a long blade.",
+   "wristblades": "Texte (relu) : Ahab attacked with his fists and [wristblades], but the strikes had little effect on the armored giant.",
+   "face": "Texte (relu) : Ahab at times [fought alongside humans] against both Engineers and Xenomorphs, and his damaged eye became one of his most recognizable features.",
+   "body": "Texte (relu) : After a brief recovery, Ahab triggered his [self-destruct device] as a last resort and escaped the ship with Galgo, leaving the Engineer to be consumed by the massive explosion."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-big-game-predator",
+  "title": "Big Game Predator: Profile Of Adilgashii, The Witch",
+  "source": "https://www.avpcentral.com/big-game-predator",
+  "info": {},
+  "parts": {
+   "biomask": "Texte (relu) : He sat unmasked across the fire, working on the forearm panel Bogle's shots had damaged, with an antlike face, inward mandibles, and thick beaded hair.",
+   "pagne": "Texte (relu) : He killed a wild boar with a blue bolt, hooked the head on his belt, and left a watching puma.",
+   "wristblades": "Texte (relu) : The hunter killed Bogle with a blue bolt, cut off the sheriff's head with a [wristblade], and left with it on his belt.",
+   "trophees": "Texte (relu) : Private **Nathaniel Clowes** and Corporal **Ryan** found the body hung by the feet, the skin gone, the heart and lungs missing, and the skull removed.",
+   "face": "Texte (relu) : He sat unmasked across the fire, working on the forearm panel Bogle's shots had damaged, with an antlike face, inward mandibles, and thick beaded hair.",
+   "skin": "Texte (relu) : Private **Nathaniel Clowes** and Corporal **Ryan** found the body hung by the feet, the skin gone, the heart and lungs missing, and the skull removed.",
+   "body": "Texte (relu) : The hunter, at least seven feet tall, beheaded Chaney, took the man's **M-16**, and [used that rifle] to kill Mayhew."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-big-mama-predator-female-yautja-profile",
+  "title": "Big Mama Predator: A Female Yautja Profile",
+  "source": "https://www.avpcentral.com/big-mama-predator-female-yautja-profile",
+  "info": {},
+  "parts": {
+   "pagne": "Texte (relu) : Big Mama often wore the skulls of her defeated enemies on her belt, while it was even hinted that she took scalps as well.",
+   "face": "Texte (relu) : Somewhat distinct from other bio-masks, her [eyes] were red when wearing the helmet."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-captain-hunter",
+  "title": "Captain Hunter: The Yautja Leader In Three World War",
+  "source": "https://www.avpcentral.com/captain-hunter",
+  "info": {},
+  "parts": {
+   "epaules": "Texte (relu) : A skull clasp held his [cape] over his left shoulder.",
+   "cape": "Texte (relu) : A skull clasp held his [cape] over his left shoulder.",
+   "trophees": "Texte (relu) : A skull clasp held his [cape] over his left shoulder."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-captive-predator",
+  "title": "Captive Predator: The Specimen Who Ended Stern's Dome",
+  "source": "https://www.avpcentral.com/captive-predator",
+  "info": {
+   "weapons": "Spear, claws, wristblades, reclaimed wrist gauntlet self-destruct",
+   "armor": "Partial plate and mesh, no bio-mask Equipment Wrist gauntlet (severed with the right arm, later recovered) Hunting ground Stern Industries Nevada bio-dome, late twentieth century",
+   "firstAppearance": "Predator: Captive (Dark Horse, 1998)"
+  },
+  "parts": {
+   "plastron": "Fiche : Partial plate",
+   "filet": "Fiche : mesh",
+   "biomask": "Fiche : no bio-mask Equipment Wrist gauntlet (severed with the right arm",
+   "gauntlet": "Fiche : no bio-mask Equipment Wrist gauntlet (severed with the right arm",
+   "wristblades": "Fiche : wristblades",
+   "epaules": "Texte (relu) : Partial plate and mesh armor appeared on the hunter, but it never wore a [bio-mask] or showed a shoulder cannon in the story.",
+   "plasmacaster": "Texte (relu) : Partial plate and mesh armor appeared on the hunter, but it never wore a [bio-mask] or showed a shoulder cannon in the story.",
+   "face": "Texte (relu) : Blood smeared the pane as it yanked its prize into the foliage, then stood over a strapped human trophy with mandibles open and scars and stitches visible on its body."
+  },
+  "weapons": [
+   "Spear",
+   "claws",
+   "wristblades",
+   "reclaimed wrist gauntlet self-destruct"
+  ]
+ },
+ {
+  "id": "comic-cracked-tusk-predator",
+  "title": "Cracked Tusk Predator: Profile Of Hunting Tribe Leader",
+  "source": "https://www.avpcentral.com/cracked-tusk-predator",
+  "info": {
+   "weapons": "Combistick, wristblades, shoulder cannon",
+   "armor": "Bio-mask, netting, metal plates, loincloth",
+   "knownFor": "Flushing a hive in The Ultimate Battle; guarding the juggernaut on LV-797; killed by Captain Humble",
+   "firstAppearance": "Aliens vs. Predator: The Ultimate Battle (1993)"
+  },
+  "parts": {
+   "biomask": "Fiche : Bio-mask",
+   "filet": "Fiche : netting",
+   "plastron": "Fiche : metal plates",
+   "pagne": "Fiche : loincloth",
+   "wristblades": "Fiche : wristblades",
+   "plasmacaster": "Fiche : shoulder cannon",
+   "epaules": "Texte (relu) : Renegade raised his shoulder cannon while the creatures were close to the hive, and Cracked Tusk stopped him."
+  },
+  "weapons": [
+   "Combistick",
+   "wristblades",
+   "shoulder cannon"
+  ]
+ },
+ {
+  "id": "comic-dachande-predator-broken-tusk-profile",
+  "title": "Dachande Predator: Profile Of The Broken Tusk",
+  "source": "https://www.avpcentral.com/dachande-predator-broken-tusk-profile",
+  "info": {},
+  "parts": {
+   "biomask": "Texte (relu) : Dachande used a golden bio-mask, similar to [Greyback Predator's \"Golden Angel\"] mask from the **Predator: 1719** comic book.",
+   "epaules": "Texte (relu) : His hand-held burner, which replaced a [shoulder-mounted caster], operated with a manual recharging system that limited its rate of fire but produced substantial destructive impact.",
+   "wristblades": "Texte (relu) : The wounded Dachande fought with a knife, while Tichinde used his [wristblades]."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-djinn-predator",
+  "title": "Djinn Predator: Profile Of The Afghanistan Hunter",
+  "source": "https://www.avpcentral.com/djinn-predator",
+  "info": {
+   "firstAppearance": "Predator: Hunters (2017)"
+  },
+  "parts": {
+   "biomask": "Texte (relu) : It then stepped into view and held up the severed head of one of them, its [mask] glowing with bright blue eyes.",
+   "plastron": "Texte (relu) : In Swain's memory of the **Kandahar** ambush it looked quite different, wearing heavy plated armor and a spiked mask with a row of teeth, and carrying a staff hung with severed heads as it walked among the dead.",
+   "face": "Texte (relu) : It then stepped into view and held up the severed head of one of them, its [mask] glowing with bright blue eyes."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-enforcer-predator",
+  "title": "Enforcer Predator: Bad Blood Hunter and Yautja Rank",
+  "source": "https://www.avpcentral.com/enforcer-predator",
+  "info": {},
+  "parts": {},
+  "weapons": []
+ },
+ {
+  "id": "comic-forest-devil-predator",
+  "title": "Forest Devil: The Predator Of Nghasa",
+  "source": "https://www.avpcentral.com/forest-devil-predator",
+  "info": {
+   "weapons": "Shoulder cannon, wristblades",
+   "armor": "Plate armor over mesh, gold bio-mask Equipment Cloak, ship Injuries Lost left arm",
+   "firstAppearance": "Predator: The Pride at Nghasa (1993)"
+  },
+  "parts": {
+   "plastron": "Fiche : Plate armor over mesh",
+   "filet": "Fiche : Plate armor over mesh",
+   "biomask": "Fiche : gold bio-mask Equipment Cloak",
+   "cape": "Fiche : gold bio-mask Equipment Cloak",
+   "plasmacaster": "Fiche : Shoulder cannon",
+   "wristblades": "Fiche : wristblades",
+   "gauntlet": "Texte (relu) : It carried twin blades on a [wrist gauntlet], and its cloak let it move unseen through the jungle.",
+   "face": "Texte (relu) : It carried its [bio-mask] in its remaining hand, its bare face showing as it walked through the grass, still dripping green blood from its wounds.",
+   "body": "Texte (relu) : The **Forest Devil** marked an overseer named Boss George with a solid red triangle outline from its targeting beam, then cut him down in the tall grass while his companion stood beside him."
+  },
+  "weapons": [
+   "Shoulder cannon",
+   "wristblades"
+  ]
+ },
+ {
+  "id": "comic-four-armed-predator",
+  "title": "Four-Armed Predator: The Giant Dropped On The Game Preserve",
+  "source": "https://www.avpcentral.com/four-armed-predator",
+  "info": {
+   "weapons": "Wristblades",
+   "armor": "Plate armor over mesh Equipment Wrist gauntlet, cloaking device Hunting ground Game Preserve Planet",
+   "firstAppearance": "Predators: Surviving Life / Preserve the Game (Dark Horse, 2010)"
+  },
+  "parts": {
+   "plastron": "Fiche : Plate armor over mesh Equipment Wrist gauntlet",
+   "filet": "Fiche : Plate armor over mesh Equipment Wrist gauntlet",
+   "gauntlet": "Fiche : Plate armor over mesh Equipment Wrist gauntlet",
+   "wristblades": "Fiche : Wristblades",
+   "biomask": "Texte (relu) : The hunter arrived unmasked, already larger than the [Super Predators] that had stalked the preserve earlier, including the [Berserker].",
+   "face": "Texte (relu) : The art shows plate armor on a massive frame and an unmasked face at the landing, without a stated height in the comic itself."
+  },
+  "weapons": [
+   "Wristblades"
+  ]
+ },
+ {
+  "id": "comic-gollywomp-predator",
+  "title": "Gollywomp: The Bayou Predator Who Got Eaten",
+  "source": "https://www.avpcentral.com/gollywomp-predator",
+  "info": {
+   "weapons": "Spear, wristblades, smart disc, throwing blades, wrist speargun",
+   "armor": "Plate armor over mesh, no bio-mask Equipment Wrist gauntlets, trophy tools Hunting ground Bayou Lafourche, Louisiana, 1931",
+   "firstAppearance": "Predator: Strange Roux (Dark Horse, 1996)"
+  },
+  "parts": {
+   "plastron": "Fiche : Plate armor over mesh",
+   "filet": "Fiche : Plate armor over mesh",
+   "biomask": "Fiche : no bio-mask Equipment Wrist gauntlets",
+   "gauntlet": "Fiche : no bio-mask Equipment Wrist gauntlets",
+   "trophees": "Fiche : trophy tools Hunting ground Bayou Lafourche",
+   "wristblades": "Fiche : wristblades",
+   "dreads": "Texte (relu) : The blast tore away several of its [dreadlocks] and wounded the side of its head, and green [Yautja blood] ran down its face as it roared.",
+   "plasmacaster": "Texte (relu) : It wore plate armor and wrist gauntlets over mesh but never a bio-mask, never a [cloak], and never a shoulder cannon in the story.",
+   "face": "Texte (relu) : The blast tore away several of its [dreadlocks] and wounded the side of its head, and green [Yautja blood] ran down its face as it roared."
+  },
+  "weapons": [
+   "Spear",
+   "wristblades",
+   "smart disc",
+   "throwing blades",
+   "wrist speargun"
+  ]
+ },
+ {
+  "id": "comic-graveyard-predator",
+  "title": "Graveyard Predator: The Yautja Who Killed The X-Men",
+  "source": "https://www.avpcentral.com/graveyard-predator",
+  "info": {},
+  "parts": {
+   "body": "Texte (relu) : His hunting party used a giant Vibranium magnet to pull Magneto from the Xavier Institute and crush him."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-hishinde-predator",
+  "title": "Hishinde: Profile Of The Bay-O-Net Massacre Predator",
+  "source": "https://www.avpcentral.com/hishinde-predator",
+  "info": {
+   "firstAppearance": "Predator: Black, White & Blood #1 (2025)"
+  },
+  "parts": {
+   "biomask": "Texte (relu) : Hishinde removed its [mask], showing a green face with orange zigzag marks beneath the eyes, and accepted that the guests would have their fight but that there would be no victory that day.",
+   "plastron": "Texte (relu) : When the cloak failed, green energy crackled over its armor and the hunter became visible.",
+   "epaules": "Texte (relu) : Its pale mask carried three slash marks on one side of the brow and a small round mark on the other, and a thick fur mantle covered its shoulders above [mesh netting and chest armor].",
+   "dreads": "Texte (relu) : Long dreadlocks hung below the mask, and a broad belt and a loincloth completed its outfit.",
+   "pagne": "Texte (relu) : Long dreadlocks hung below the mask, and a broad belt and a loincloth completed its outfit.",
+   "gauntlet": "Texte (relu) : It wore a gauntlet with a square keypad on one forearm, and during the shooting a red triangular targeting display appeared over one guest.",
+   "face": "Texte (relu) : Hishinde removed its [mask], showing a green face with orange zigzag marks beneath the eyes, and accepted that the guests would have their fight but that there would be no victory that day.",
+   "skin": "Texte (relu) : Its pale mask carried three slash marks on one side of the brow and a small round mark on the other, and a thick fur mantle covered its shoulders above [mesh netting and chest armor].",
+   "body": "Texte (relu) : The next reading was a target eight feet tall and about six hundred pounds, which the salesman laughed off as a joke by the programmers."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-hive-wars-predator-yautja-stranded-on-xenomorph-prime",
+  "title": "Hive Wars Predator: A Yautja Stranded On Xenomorph Prime",
+  "source": "https://www.avpcentral.com/hive-wars-predator-yautja-stranded-on-xenomorph-prime",
+  "info": {},
+  "parts": {
+   "plastron": "Texte (relu) : He wore only minimal leather armor on his shoulders and groin area.",
+   "trophees": "Texte (relu) : He bragged about the kills together with Cracked Tusk, but they had no time to take trophies, as more marines quickly arrived on the scene.",
+   "face": "Texte (relu) : He bragged about the kills together with Cracked Tusk, but they had no time to take trophies, as more marines quickly arrived on the scene.",
+   "body": "Texte (relu) : His build was lean and battle-hardened, and he favored mobility."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-homeworld-elder",
+  "title": "Homeworld Elder: The Yautja Who Hunted Bad Bloods",
+  "source": "https://www.avpcentral.com/homeworld-elder",
+  "info": {
+   "knownFor": "Hunting three Bad Blood thrill-killers in Yellowstone National Park",
+   "firstAppearance": "Predator: Homeworld #1 (1999)"
+  },
+  "parts": {
+   "biomask": "Texte (relu) : Hunters gathered around a brazier while [younger warriors] in [bio-masks] pressed an older fighter whose face carried red markings and spiral tattoos.",
+   "dreads": "Texte (relu) : On a quiet evening she and a companion walked a grassy hillside while the unmasked hunter, with beaded [dreadlocks] and a two-pronged spear, stalked the same slope.",
+   "wristblades": "Texte (relu) : In the thermal mist he later rose before her in a copper mask with a bladed polearm and extended [wristblades].",
+   "face": "Texte (relu) : Hunters gathered around a brazier while [younger warriors] in [bio-masks] pressed an older fighter whose face carried red markings and spiral tattoos."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-hook-predator",
+  "title": "Hook Predator: The Elder Who Lost An Arm And A Leg",
+  "source": "https://www.avpcentral.com/hook-predator",
+  "info": {
+   "weapons": "Hooked wrist blades, pole staff, Splitter's whip",
+   "armor": "Bio-mask, armor plates, red cape, skull trophies, prosthetic leg",
+   "knownFor": "Raiding the USSC Double Down; losing an arm and a leg; killing the loose Xenomorph",
+   "firstAppearance": "Alien vs. Predator: Thicker Than Blood #1 (2019)"
+  },
+  "parts": {
+   "biomask": "Fiche : Bio-mask",
+   "plastron": "Fiche : armor plates",
+   "cape": "Fiche : red cape",
+   "trophees": "Fiche : skull trophies",
+   "protheses": "Fiche : prosthetic leg",
+   "wristblades": "Fiche : Hooked wrist blades",
+   "pagne": "Texte (relu) : Predator: Thicker Than Blood] Hook fought with a pair of long curved [wrist blades] shaped like hooks, and he wore a silver [bio-mask], heavy armor plates, a red cape and a belt hung with skulls."
+  },
+  "weapons": [
+   "Hooked wrist blades",
+   "pole staff",
+   "Splitter's whip"
+  ]
+ },
+ {
+  "id": "comic-hornhead-predator",
+  "title": "Hornhead: The Tartarus Clan Champion Ahab Killed",
+  "source": "https://www.avpcentral.com/hornhead-predator",
+  "info": {
+   "weapons": "Wristblades, sword carried in a back sheath",
+   "armor": "Horned bio-mask, silver plate over mesh",
+   "knownFor": "Tartarus forest ambush; ritual duel with Ahab on LV-223 Clan Tartarus Clan",
+   "firstAppearance": "Predator: Life and Death (2016)"
+  },
+  "parts": {
+   "biomask": "Fiche : Horned bio-mask",
+   "plastron": "Fiche : silver plate over mesh",
+   "filet": "Fiche : silver plate over mesh",
+   "wristblades": "Fiche : Wristblades",
+   "dreads": "Texte (relu) : Beneath the mask he wore heavy plate over net mesh, and his maroon skin and long dreadlocks marked him in every crowd of hunters on the page.",
+   "skin": "Texte (relu) : Beneath the mask he wore heavy plate over net mesh, and his maroon skin and long dreadlocks marked him in every crowd of hunters on the page."
+  },
+  "weapons": [
+   "Wristblades",
+   "sword carried in a back sheath"
+  ]
+ },
+ {
+  "id": "comic-infected-predator",
+  "title": "Infected Predator: Yautja Mutated By Black Goo Pathogen",
+  "source": "https://www.avpcentral.com/infected-predator",
+  "info": {
+   "firstAppearance": "Alien vs. Predator: Fire and Stone (2014)"
+  },
+  "parts": {
+   "plastron": "Texte (relu) : Pale muscle packed his chest and arms, and a [third limb] pushed from the shoulder, wet with green blood.",
+   "epaules": "Texte (relu) : Pale muscle packed his chest and arms, and a [third limb] pushed from the shoulder, wet with green blood.",
+   "pagne": "Texte (relu) : Remnant straps and a loincloth stayed on him because the armor no longer fit, and the extra [mandibles] were the clearest mark of the change besides that arm.",
+   "plasmacaster": "Texte (relu) : He went after **Xenomorphs**, remaining hunters, and anyone else in reach, using the extra arm, the packed tusks, and his size instead of the spear and [plasma caster] he had carried before the bite.",
+   "trophees": "Texte (relu) : He chewed a clanmate's mask, disc, and wrist gear after the kill instead of wearing them as trophies.",
+   "face": "Texte (relu) : He grew huge, sprouted a third arm, packed extra tusks around his mouth, killed a clanmate, and fought mutated **Francis Lane** until **Elden** and Francis tore his arms off and Francis drove a pipe through his head.",
+   "skin": "Texte (relu) : Pale muscle packed his chest and arms, and a [third limb] pushed from the shoulder, wet with green blood."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-killer-predator-clan",
+  "title": "Killer Predator Clan: Origins & Xenomorph Army",
+  "source": "https://www.avpcentral.com/killer-predator-clan",
+  "info": {},
+  "parts": {
+   "biomask": "Texte (relu) : Their [bio-masks] had threatening mouths and red-lit eyes.",
+   "plastron": "Texte (relu) : In the opening encounter, a lone Predator pursued an American sniper through the ruins, only for the armoured clan to intervene.",
+   "epaules": "Texte (relu) : Heavy shoulder and forearm protection sat over mesh-covered limbs, with circular orange fittings repeated across their equipment.",
+   "filet": "Texte (relu) : Heavy shoulder and forearm protection sat over mesh-covered limbs, with circular orange fittings repeated across their equipment.",
+   "face": "Texte (relu) : Red eyes still watched from the jungle afterward."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-lefty-predator",
+  "title": "Lefty: Profile Of The One-Eyed Predator Out For Revenge",
+  "source": "https://www.avpcentral.com/lefty-predator",
+  "info": {
+   "weapons": "Disc, wrist gauntlet, wrist nuke",
+   "armor": "Gold mesh, blue-gray plates",
+   "firstAppearance": "Aliens vs. Predator: Lefty's Revenge (1999)"
+  },
+  "parts": {
+   "filet": "Fiche : Gold mesh",
+   "plastron": "Fiche : blue-gray plates",
+   "gauntlet": "Fiche : wrist gauntlet"
+  },
+  "weapons": [
+   "Disc",
+   "wrist gauntlet",
+   "wrist nuke"
+  ]
+ },
+ {
+  "id": "comic-light-stepper-predator",
+  "title": "Light-Stepper: The One-Handed Predator Of Ryushi",
+  "source": "https://www.avpcentral.com/light-stepper-predator",
+  "info": {
+   "weapons": "Spear, wristblades",
+   "armor": "Blue plate armor over mesh, blue bio-mask Equipment Colonial Marine banner worn on the stump Injuries Lost right hand to Xenomorph acid",
+   "firstAppearance": "Aliens vs. Predator: Blood Time (1994)"
+  },
+  "parts": {
+   "plastron": "Fiche : Blue plate armor over mesh",
+   "filet": "Fiche : Blue plate armor over mesh",
+   "biomask": "Fiche : blue bio-mask Equipment Colonial Marine banner worn on the stump Injuries Lost right hand to Xenomorph acid",
+   "wristblades": "Fiche : wristblades"
+  },
+  "weapons": [
+   "Spear",
+   "wristblades"
+  ]
+ },
+ {
+  "id": "comic-lucky-boy-predator",
+  "title": "Lucky Boy: Profile Of The Bloodwood Predator",
+  "source": "https://www.avpcentral.com/lucky-boy-predator",
+  "info": {
+   "firstAppearance": "Predator: Black, White & Blood #1 (2025)"
+  },
+  "parts": {
+   "face": "Texte (relu) : One young hunter crouched at the center of the circle, and a close-up of an elder's red eyes closed the rite with the words \"Rise, young blood..."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-mega-city-one-predator",
+  "title": "Mega-City One Predator: The Yautja Who Hunted Judges",
+  "source": "https://www.avpcentral.com/mega-city-one-predator",
+  "info": {
+   "knownFor": "Killing more than ten Judges of Mega-City One; fighting Judge Dredd",
+   "firstAppearance": "Predator vs. Judge Dredd #1 (1997)"
+  },
+  "parts": {
+   "wristblades": "Texte (relu) : He tore out the harpoon and fought the unmasked Predator with a metal pipe against his [wristblades], but the alien was stronger and threw him down onto a rail."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-meta-predators",
+  "title": "Meta-Predators: Cloned Hunters Of The Justice League",
+  "source": "https://www.avpcentral.com/meta-predators",
+  "info": {},
+  "parts": {
+   "biomask": "Texte (relu) : When those teams returned, J'onn had already beaten the hunter, which wore a blue [bio-mask].",
+   "body": "Texte (relu) : Kyle later slammed the hunter with a giant green hammer while Batman held it, and that blow finished the speedster's counterpart."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-mystery-competitor-bloodshed-predator",
+  "title": "Mystery Competitor: The Bloodshed Predator",
+  "source": "https://www.avpcentral.com/mystery-competitor-bloodshed-predator",
+  "info": {},
+  "parts": {
+   "biomask": "Texte (relu) : The hunter revealed himself in a dark [bio-mask] with red markings, with a shoulder cannon and armor over his netted suit.",
+   "plastron": "Texte (relu) : The hunter revealed himself in a dark [bio-mask] with red markings, with a shoulder cannon and armor over his netted suit.",
+   "epaules": "Texte (relu) : The hunter revealed himself in a dark [bio-mask] with red markings, with a shoulder cannon and armor over his netted suit.",
+   "wristblades": "Texte (relu) : With the guards closing in and the unmasked Predator raising his wristblades, Abigail asked him if he wanted to team up.",
+   "plasmacaster": "Texte (relu) : The hunter revealed himself in a dark [bio-mask] with red markings, with a shoulder cannon and armor over his netted suit."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-north-am-predator",
+  "title": "North Am Predator: Profile Of The X-O Helmet Hunter",
+  "source": "https://www.avpcentral.com/north-am-predator",
+  "info": {
+   "weapons": "Smart disc, spear, net, shoulder cannon, wristblades",
+   "armor": "Bio-mask, wrist gauntlet with cloak and self-destruct",
+   "knownFor": "Reclaiming the X-O helmet; killing General Hartwig and his gun club; crippled by Magnus",
+   "firstAppearance": "Predator vs. Magnus Robot Fighter #1 (1992)"
+  },
+  "parts": {
+   "biomask": "Fiche : Bio-mask",
+   "cape": "Fiche : wrist gauntlet with cloak",
+   "gauntlet": "Fiche : wrist gauntlet with cloak",
+   "plasmacaster": "Fiche : shoulder cannon",
+   "wristblades": "Fiche : wristblades",
+   "plastron": "Texte (relu) : The collection also held an X-O helmet, taken from the host of a living armor that the clan had killed, and Hartwig carried it off."
+  },
+  "weapons": [
+   "Smart disc",
+   "spear",
+   "net",
+   "shoulder cannon",
+   "wristblades"
+  ]
+ },
+ {
+  "id": "comic-ozarks-predator",
+  "title": "Ozarks Hunter: The Predator Jesse James Killed",
+  "source": "https://www.avpcentral.com/ozarks-predator",
+  "info": {
+   "weapons": "Wristblades, plasmacaster, wrist speargun",
+   "armor": "Plate armor, weathered bronze bio-mask, bone trophies Equipment Cloak, voice mimicry Hunting ground Ozark Mountains, September 1863",
+   "firstAppearance": "Predator: Hell Come a Walkin' (Dark Horse, 1998)"
+  },
+  "parts": {
+   "plastron": "Fiche : Plate armor",
+   "biomask": "Fiche : weathered bronze bio-mask",
+   "cape": "Fiche : bone trophies Equipment Cloak",
+   "trophees": "Fiche : bone trophies Equipment Cloak",
+   "wristblades": "Fiche : Wristblades",
+   "plasmacaster": "Fiche : plasmacaster",
+   "epaules": "Texte (relu) : A pistol green-blooded its shoulder and still left it on its feet until Jesse's spear and head shot finished the kill."
+  },
+  "weapons": [
+   "Wristblades",
+   "plasmacaster",
+   "wrist speargun"
+  ]
+ },
+ {
+  "id": "comic-pig-iron-predator",
+  "title": "Pig Iron Predator: Hook's Son Slain By His Own Captive",
+  "source": "https://www.avpcentral.com/pig-iron-predator",
+  "info": {
+   "weapons": "Flamethrower",
+   "armor": "Silver shoulder and arm plates, wrist gauntlet",
+   "knownFor": "Torturing a captive Xenomorph aboard the hunter ship",
+   "firstAppearance": "Alien vs. Predator: Thicker Than Blood #2 (2020)"
+  },
+  "parts": {
+   "epaules": "Fiche : Silver shoulder",
+   "plastron": "Fiche : arm plates",
+   "gauntlet": "Fiche : wrist gauntlet",
+   "biomask": "Texte (relu) : Unmasked, he showed a right eye sealed under scar tissue, which places him among the [one-eyed Predators]."
+  },
+  "weapons": [
+   "Flamethrower"
+  ]
+ },
+ {
+  "id": "comic-predator-prince",
+  "title": "Predator Prince: The Yautja Who Stole Wakanda's Vibranium",
+  "source": "https://www.avpcentral.com/predator-prince",
+  "info": {},
+  "parts": {
+   "wristblades": "Texte (relu) : Smaller than the average member of his race and born with only one leg, the Prince wore a prosthetic limb and relied on surgically implanted [wristblades] to survive in Yautja society.",
+   "protheses": "Texte (relu) : Smaller than the average member of his race and born with only one leg, the Prince wore a prosthetic limb and relied on surgically implanted [wristblades] to survive in Yautja society.",
+   "body": "Texte (relu) : Graveyard was tall, strong, and favored by their father, while the Prince was smaller and missing a leg from birth."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-predator-x",
+  "title": "Predator X: The Weapon Plus Yautja Who Joined Wolverine",
+  "source": "https://www.avpcentral.com/predator-x",
+  "info": {},
+  "parts": {},
+  "weapons": []
+ },
+ {
+  "id": "comic-primal-predator",
+  "title": "Primal Predator: The Yautja Who Hunted Bears In Alaska",
+  "source": "https://www.avpcentral.com/primal-predator",
+  "info": {
+   "knownFor": "Losing two fights to a mother grizzly bear",
+   "firstAppearance": "Predator: Primal #1 (Dark Horse, July 1997)"
+  },
+  "parts": {
+   "plastron": "Texte (relu) : The Predator took off the armor and gear that the bear had damaged and used his [medical kit] to treat his wounds, injecting himself with a drug from it."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-sea-hunter-predator",
+  "title": "Sea Hunter Predator: The Yautja Who Fought Underwater",
+  "source": "https://www.avpcentral.com/sea-hunter-predator",
+  "info": {
+   "knownFor": "Hunting Captain Cromartie's dive team under the Humboldt Current Kills Couder",
+   "firstAppearance": "Predator: Hell & Hot Water #1 (1997)"
+  },
+  "parts": {},
+  "weapons": []
+ },
+ {
+  "id": "comic-see-through-slasher-predator",
+  "title": "See-through Slasher: The Predator Who Hunted Gotham",
+  "source": "https://www.avpcentral.com/see-through-slasher-predator",
+  "info": {
+   "weapons": "Wristblades, smart disc, plasma caster, spear, net",
+   "armor": "Bio-mask, cloak, wrist computer with self-destruct",
+   "knownFor": "Hunting Gotham's champions and gang bosses; duels with Batman Clan Gotham City hunting party",
+   "firstAppearance": "Batman versus Predator #1 (1991)"
+  },
+  "parts": {
+   "biomask": "Fiche : Bio-mask",
+   "cape": "Fiche : cloak",
+   "gauntlet": "Fiche : wrist computer with self-destruct",
+   "wristblades": "Fiche : Wristblades",
+   "plasmacaster": "Fiche : plasma caster"
+  },
+  "weapons": [
+   "Wristblades",
+   "smart disc",
+   "plasma caster",
+   "spear",
+   "net"
+  ]
+ },
+ {
+  "id": "comic-shorty-predator",
+  "title": "Shorty Predator: Profile Of Machiko's Rival",
+  "source": "https://www.avpcentral.com/shorty-predator",
+  "info": {
+   "firstAppearance": "Aliens vs. Predator: Hunter's Planet (1994); War comic (1995)"
+  },
+  "parts": {
+   "pagne": "Texte (relu) : He stole her kills, copied her English in the [Yautja language] to laugh at her, and won a loincloth pit fight after a spectator grabbed her ankle.",
+   "gauntlet": "Texte (relu) : In the **Bunda** jungle he wore hunter plate, a [wrist gauntlet], and wristblades, with a mask in some comic panels."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-sister-midnight-predator",
+  "title": "Sister Midnight Predator: A Female Yautja Profile",
+  "source": "https://www.avpcentral.com/sister-midnight-predator",
+  "info": {},
+  "parts": {},
+  "weapons": []
+ },
+ {
+  "id": "comic-skinner-predator",
+  "title": "Skinner Predator: The Mad Yautja Who Hunted Spider-Man",
+  "source": "https://www.avpcentral.com/skinner-predator",
+  "info": {},
+  "parts": {},
+  "weapons": []
+ },
+ {
+  "id": "comic-sky-devil-predator",
+  "title": "Sky Devil Predator: The Yautja Who Hunted Superman",
+  "source": "https://www.avpcentral.com/sky-devil-predator",
+  "info": {
+   "knownFor": "Hunting Superman and Solomon Ward's mercenaries in Central America Kills Ward's mercenaries, Nigel Skane, Solomon Ward",
+   "firstAppearance": "Superman vs. Predator #1 (2000)"
+  },
+  "parts": {
+   "plastron": "Texte (relu) : Under his armor he wore the usual mesh netting, with a small skull hanging from a cord around his neck, and his [bio-mask] covered his face throughout the story.",
+   "trophees": "Texte (relu) : Years earlier, foreign soldiers had fought a secret war in the jungle, and a devil warrior dropped from the sky to hunt them, taking trophies of blood and bone."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-smiley-predator",
+  "title": "Smiley Predator: Civilized Beasts Clan Leader",
+  "source": "https://www.avpcentral.com/smiley-predator",
+  "info": {
+   "weapons": "Spear, shoulder cannon, wristblades",
+   "armor": "Silver plates, gold mesh, skulls",
+   "firstAppearance": "Alien vs. Predator: Civilized Beasts (2008)"
+  },
+  "parts": {
+   "plastron": "Fiche : Silver plates",
+   "filet": "Fiche : gold mesh",
+   "trophees": "Fiche : skulls",
+   "plasmacaster": "Fiche : shoulder cannon",
+   "wristblades": "Fiche : wristblades",
+   "face": "Texte (relu) : He later fought a [Xenomorph Queen] in a stepped temple and came out missing his right eye, with the Queen's tail in his hand.",
+   "body": "Texte (relu) : His armor was silver and gold, with skulls worked into the plates, the same suit the camp had seen when he watched them from the tall grass."
+  },
+  "weapons": [
+   "Spear",
+   "shoulder cannon",
+   "wristblades"
+  ]
+ },
+ {
+  "id": "comic-splitter-predator",
+  "title": "Splitter Predator: Whip-Wielding Yautja Without Honor",
+  "source": "https://www.avpcentral.com/splitter-predator",
+  "info": {
+   "weapons": "Plasma whip",
+   "armor": "Bio-mask, silver armor plates, mesh bodysuit",
+   "knownFor": "The lido massacre; cutting off Hook's crushed limbs; fighting the loose Xenomorph",
+   "firstAppearance": "Alien vs. Predator: Thicker Than Blood #1 (2019)"
+  },
+  "parts": {
+   "biomask": "Fiche : Bio-mask",
+   "plastron": "Fiche : silver armor plates",
+   "filet": "Fiche : mesh bodysuit"
+  },
+  "weapons": [
+   "Plasma whip"
+  ]
+ },
+ {
+  "id": "comic-springheeled-jack-predator",
+  "title": "Springheeled Jack: The Victorian London Predator",
+  "source": "https://www.avpcentral.com/springheeled-jack-predator",
+  "info": {
+   "weapons": "Combistick, wristblades, plasma caster",
+   "armor": "Plate armor over mesh, chrome bio-mask Hunting grounds Colonial India; Victorian London (East End, sewers) Ship Hidden under the London Underground Injuries Lost right arm in final melee with Captain Soames",
+   "firstAppearance": "Predator: Nemesis (Dark Horse, 1997-1998)"
+  },
+  "parts": {
+   "plastron": "Fiche : Plate armor over mesh",
+   "filet": "Fiche : Plate armor over mesh",
+   "biomask": "Fiche : chrome bio-mask Hunting grounds Colonial India; Victorian London (East End",
+   "wristblades": "Fiche : wristblades",
+   "plasmacaster": "Fiche : plasma caster",
+   "dreads": "Texte (relu) : Clear of fog and cloak he was no penny-paper ghost: silver plate, a dual-lensed plasma caster, mesh under-suit and dreadlock rings marked a blooded Yautja in full hunting kit.",
+   "face": "Texte (relu) : Soames cracked his bio-mask with blade work, spilling yellow blood and exposing the eye and mandibles that the chrome faceplate had hidden through India and London alike, then cut the hunter's arm free with a kukri as the Yautja clung to a wooden railing over the mud."
+  },
+  "weapons": [
+   "Combistick",
+   "wristblades",
+   "plasma caster"
+  ]
+ },
+ {
+  "id": "comic-three-mandibled-predator",
+  "title": "Three-Mandibled Predator: Killer Of Theta's Parents",
+  "source": "https://www.avpcentral.com/three-mandibled-predator",
+  "info": {
+   "firstAppearance": "Predator: Day of the Hunter (2022)"
+  },
+  "parts": {
+   "biomask": "Texte (relu) : The hunter hissed as it removed its [bio-mask], and she knew the scarred face at once.",
+   "body": "Texte (relu) : Theta later remembered its ship landing in the tall grass and the creature walking out of the light, and she said that it destroyed everything she cared about and everything she loved."
+  },
+  "weapons": []
+ },
+ {
+  "id": "comic-three-spot-predator",
+  "title": "Three-Spot Predator: Profile Of Top-Knot's Roper",
+  "source": "https://www.avpcentral.com/three-spot-predator",
+  "info": {
+   "weapons": "Capture rope, shoulder weapon",
+   "armor": "Mesh, plates, bio-mask",
+   "knownFor": "Killed on the Queen capture when she crushed his chest",
+   "firstAppearance": "Aliens vs. Predator: Hunter's Planet (1994)"
+  },
+  "parts": {
+   "filet": "Fiche : Mesh",
+   "plastron": "Fiche : plates",
+   "biomask": "Fiche : bio-mask",
+   "epaules": "Texte (relu) : He wore brown mesh under plate, a yellow bio-mask, and a weapon across the shoulder, and acid hit the line when she hauled him up.",
+   "face": "Texte (relu) : [Machiko Noguchi], the human [Broken Tusk] had marked on [Ryushi], was the one who called him Three-Spot."
+  },
+  "weapons": [
+   "Capture rope",
+   "shoulder weapon"
+  ]
+ },
+ {
+  "id": "comic-tichinde-predator",
+  "title": "Tichinde: The Bad Blood Who Broke The Hunt",
+  "source": "https://www.avpcentral.com/tichinde-predator",
+  "info": {
+   "weapons": "Bladed staff, wristblades, burner",
+   "armor": "Plate armor, bio-mask, trophy mesh",
+   "knownFor": "Hunting colonists on Ryushi and dying to Dachande First appearance Aliens vs. Predator (Dark Horse, 1990) Status Dead, spear through the head by Dachande Confirmed kills Bob Sheldon, Mrs. Sheldon, Hir",
+   "firstAppearance": "Aliens vs. Predator (Dark Horse, 1990)"
+  },
+  "parts": {
+   "plastron": "Fiche : Plate armor",
+   "biomask": "Fiche : bio-mask",
+   "filet": "Fiche : trophy mesh",
+   "trophees": "Fiche : trophy mesh",
+   "wristblades": "Fiche : wristblades",
+   "dreads": "Texte (relu) : His [bio-mask] and plate [armor] matched the rest of Dachande's unblooded party, with dreadlock rings and gauntlets visible in the comic when he smashed into the lab and when he faced his Leader."
+  },
+  "weapons": [
+   "Bladed staff",
+   "wristblades",
+   "burner"
+  ]
+ },
+ {
+  "id": "comic-top-knot-predator",
+  "title": "Top-Knot: Dachande's Rival And Shell Leader",
+  "source": "https://www.avpcentral.com/top-knot-predator",
+  "info": {
+   "weapons": "Spear / glaive, golden sword (h'sai-de), plasma caster, burner",
+   "armor": "Heavy clan plate over mesh, bio-mask Students / pack Light-Stepper, Two-Stripes, Shorty, [Three-Spot], Machiko Noguchi",
+   "knownFor": "Duel with Dachande; Omnibus #0 marsh pack; Shell Leader through War Ship Ne'dtesei (Prey era); the Shell (War)",
+   "firstAppearance": "Aliens vs. Predator (1989–1990 / Omnibus #0)"
+  },
+  "parts": {
+   "plastron": "Fiche : Heavy clan plate over mesh",
+   "filet": "Fiche : Heavy clan plate over mesh",
+   "biomask": "Fiche : bio-mask Students / pack Light-Stepper",
+   "plasmacaster": "Fiche : plasma caster",
+   "face": "Texte (relu) : **Top-Knot** fought the hunter with the lightning-bolt mark aboard **Ne'dtesei**, the one **Machiko** later called **Broken Tusk** and the novel [Prey] names **Dachande**, over who would lead the party and choose the hunt world."
+  },
+  "weapons": [
+   "Spear / glaive",
+   "golden sword (h'sai-de)",
+   "plasma caster",
+   "burner"
+  ]
+ },
+ {
+  "id": "comic-two-stripes-predator",
+  "title": "Two Stripes: The Yautja Who Cheated The Hunt",
+  "source": "https://www.avpcentral.com/two-stripes-predator",
+  "info": {
+   "weapons": "Spear, speargun, wristblades",
+   "armor": "Magenta plate armor, bio-mask with forehead crest",
+   "knownFor": "Stealing Light-Stepper's Xenomorph kill First appearance Aliens vs. Predator: Blood Time (1994) Status Left tied to a tree for Xenomorphs Confirmed kills None confirmed ## Table Of Contents 1. [Biogra",
+   "firstAppearance": "Aliens vs. Predator: Blood Time (1994)"
+  },
+  "parts": {
+   "plastron": "Fiche : Magenta plate armor",
+   "biomask": "Fiche : bio-mask with forehead crest",
+   "wristblades": "Fiche : wristblades",
+   "filet": "Texte (relu) : His [bio-mask] bore a high forehead crest and red eye slits, and his plate armor read magenta or deep pink under the marsh light, with mesh beneath the plates and a small skull trophy on his kit.",
+   "trophees": "Texte (relu) : He burned his own armor with acid and clawed fake wounds into his plates before he presented the trophy."
+  },
+  "weapons": [
+   "Spear",
+   "speargun",
+   "wristblades"
+  ]
+ }
+]

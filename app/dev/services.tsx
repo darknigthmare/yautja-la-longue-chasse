@@ -138,7 +138,7 @@ export default function DevServices({ service, save, progression, host, onSave, 
         });
         onNotify(result.message);
       }} />
-      {save.mobilityV1?.trophyHallRefit && <button type="button" onClick={onTrophyGarage}>Ouvrir le garage de l’essai</button>}
+      {save.mobilityV1?.trophyHallRefit && <button type="button" onClick={onTrophyGarage}>Ouvrir le hangar de l’essai</button>}
     </div>}
     {service === "trophies" && !onTrophyGarage && <div className={styles.empty}>
       <h3>Un chasseur de test sans trophée de campagne</h3>
@@ -191,7 +191,7 @@ export default function DevServices({ service, save, progression, host, onSave, 
     {["mobility", "clan-war", "pit", "mausoleum"].includes(service) && <div className={styles.empty}>
       <h3>Service de campagne</h3>
       {service === "mobility" && <>
-        <p data-dev-mobility-readonly>Le comptoir de cette visite ne crée aucun véhicule. Les essais du garage ouvrent un nouveau registre temporaire.</p>
+        <p data-dev-mobility-readonly>Le comptoir de cette visite ne crée aucun véhicule. Les essais du hangar ouvrent un nouveau registre temporaire.</p>
         <div className={styles.actions}>
           <button type="button" onClick={() => onTravel("dev-vehicles")}>Essayer les véhicules</button>
           <button type="button" onClick={() => onTravel("dev-mounts")}>Essayer les montures</button>

@@ -5,6 +5,7 @@ import { BIBLE_SOURCE_SHA_V85 as SOURCE_SHA, readBibleDocumentV85 as readDocumen
   type BibleCellValueV85 as CellValue, type BibleCellV85 as BibleCell,
   type BibleSheetV85 as BibleSheet, type BibleDocumentV85 as BibleDocument } from "./systems/bibleSourceV85";
 import styles from "./DialogueBibleReaderV85.module.css";
+import InterlocutorFrameV200 from "./InterlocutorFrameV200";
 import YautjaTranslationV67 from "./YautjaTranslationV67";
 import { createBibleLoadGateV85, fetchBibleDocumentsV85 } from "./systems/bibleResourceV85";
 import { readBibleVoiceProfilesV88, resolveBibleVoiceProfileV88, type BibleVoiceProfileV88 } from "./systems/bibleVoiceProfilesV88";
@@ -103,7 +104,7 @@ function SceneRehearsal({ scene, replies, choices, variants, tables, voiceProfil
     {!started ? <button type="button" disabled={!sequence.length} onClick={() => { setStarted(true); setPosition(0); setPaused(false); }}>Commencer la répétition ({sequence.length} répliques)</button> : <>
       <div className={styles.rehearsalProgress} role="status">{finished ? "Fin de la répétition" : paused ? "En pause" : "Réplique à consulter"} · {Math.min(position + 1, sequence.length)}/{sequence.length}</div>
       {line && !finished && <article className={styles.rehearsalLine}>
-        <div className={styles.speaker}><strong>{speaker}</strong><span>{cellText(line, "C")} · {line.id}</span></div>
+        <InterlocutorFrameV200 name={speaker} role={`${cellText(line, "C")} · ${line.id}`} reducedMotion={paused || suspended} />
         <div className={styles.spokenText}><YautjaTranslationV67 key={line.id} text={cellText(line, "G")} paused={paused || suspended} /></div>
         <dl className={styles.rehearsalDirections}><div><dt>Geste / intention de jeu · cellule H{line.row}</dt><dd>{cellText(line, "H") || "Aucune indication dans cette cellule."}</dd></div>
           <div><dt>Condition de cette réplique · cellule I{line.row}</dt><dd>{cellText(line, "I") || "Aucune condition dans cette cellule."}</dd></div>

@@ -13393,7 +13393,7 @@ export default function HuntCanvas({
       {/* Bloc : objectif courant annoncé aux lecteurs d’écran. */}
       <div style={styles.objectiveBar}>
         <div aria-live="polite" aria-atomic="true">
-          <span style={styles.objectiveKicker}>OBJECTIF ACTIF</span>
+          <span style={styles.objectiveKicker}><svg aria-hidden="true" width="22" height="10" viewBox="0 0 22 10" style={{ marginRight: 6, verticalAlign: "-1px" }}><circle cx="3" cy="5" r="2.4" fill="#e4472f" /><circle cx="11" cy="2" r="2.4" fill="#e4472f" /><circle cx="19" cy="5" r="2.4" fill="#e4472f" /></svg>OBJECTIF ACTIF</span>
           <strong style={styles.objectiveTitle}>{ui.objective}</strong>
           <span style={styles.objectiveDetail}>{missionActionTextV78(ui.objectiveDetail, {
             scan: `${controlActionShortcut("hunt.scan", activeBindings)} / LB`,
@@ -14122,35 +14122,41 @@ const styles: Record<string, CSSProperties> = {
     fontSize: 18,
     cursor: "pointer",
   },
+  // V202 — lecture du masque : bandeau translucide aux coins taillés, glyphes rouges du tri-laser,
+  // la scène reste visible derrière ; le détail reste lisible mais compact.
   objectiveBar: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
     gap: 20,
-    minHeight: 62,
-    padding: "9px 14px",
-    background: "#08110ff2",
-    borderInline: "1px solid #7ab79e44",
-    borderTop: "1px solid #7ab79e24",
+    minHeight: 54,
+    padding: "7px 16px",
+    background: "linear-gradient(90deg, #050b0ee6, #050b0ea6 60%, #050b0e66)",
+    borderTop: "1px solid #e4472f66",
+    clipPath: "polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px))",
+    boxShadow: "inset 3px 0 0 #e4472f",
   },
   objectiveKicker: {
     display: "block",
     marginBottom: 2,
-    color: "var(--hunt-accent)",
+    color: "#ff8a6a",
     fontSize: 9,
     fontWeight: 900,
-    letterSpacing: "0.18em",
+    letterSpacing: "0.22em",
+    textShadow: "0 0 6px #e4472f88",
   },
   objectiveTitle: {
     display: "block",
-    fontSize: 14,
-    letterSpacing: "0.03em",
+    fontSize: 15,
+    letterSpacing: "0.05em",
+    textTransform: "uppercase",
+    color: "#ffe3cf",
   },
   objectiveDetail: {
     display: "block",
-    maxWidth: 720,
+    maxWidth: 680,
     marginTop: 2,
-    color: "#9eb2aa",
+    color: "#c8b8a6",
     fontSize: 11,
     lineHeight: 1.35,
   },

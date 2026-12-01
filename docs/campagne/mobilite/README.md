@@ -1,5 +1,7 @@
 # Mobilité — annexe à la Bible de campagne
 
+> **Avenant V199 (30 novembre 2026) :** les textes affichés suivent désormais le [lexique lore Yautja](../LEXIQUE_LORE_YAUTJA.md) : marque de pilote (permis), hangar (garage), échange (achat), engin confié (prêt), glisseur (moto). Ce document historique conserve ses termes d’origine.
+
 **PR #116 · documentation de conception, non implémentation.** Cette annexe intègre le pack « Véhicules & Destriers » sans remplacer les 68 fiches de la [Bible de campagne](../BIBLE_DE_CAMPAGNE.md), ses dialogues, ses rangs ou ses sauvegardes. Base effectivement inspectée : `d3a289f738c9f33305a3564adf4141060f76d9d0`, branche `claude/bible-de-campagne`.
 
 ## Lecture et priorité

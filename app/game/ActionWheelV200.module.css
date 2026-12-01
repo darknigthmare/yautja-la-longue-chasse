@@ -1,0 +1,15 @@
+/* V201 — roue d'action : anneau de bronze, secteurs en arc, lueur rouge à la sélection. */
+.wheel { position: relative; z-index: 30; }
+.hub { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; color: #ebd6b0; background: radial-gradient(circle at 30% 30%, #3a2f22, #0d1215); border: 1px solid #b69251; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); cursor: pointer; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+.hub span:first-child { color: #e4472f; font-size: 18px; text-shadow: 0 0 8px #e4472f88; }
+.hub:focus-visible { outline: 2px solid #e4472f; outline-offset: 2px; }
+.ring { position: absolute; right: 0; top: calc(100% + 8px); width: 300px; height: 300px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(.85); transition: opacity .16s, transform .16s;
+  background: radial-gradient(circle, #050b0e 0 26%, #b6925133 26.5% 27%, #0b1519e6 27.5% 70%, #b69251aa 70.5% 71%, transparent 71.5%); }
+.wheel[data-action-wheel-v201="open"] .ring { pointer-events: auto; opacity: 1; transform: none; }
+.wheel[data-action-wheel-v201="closed"] .ring { visibility: hidden; }
+.slot { position: absolute; left: 50%; top: 50%; transform: rotate(calc(360deg / var(--n) * var(--i) - 90deg)) translate(98px) rotate(calc(-360deg / var(--n) * var(--i) + 90deg)) translate(-50%, -50%); }
+.slot button { min-width: 92px; min-height: 38px; padding: 4px 10px; color: #e6dcc6; font-size: 12px; background: #11191c; border: 1px solid #6d5a3a; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); cursor: pointer; }
+.slot button:hover:not(:disabled), .slot button:focus-visible { color: #fff2d6; background: #3b1a12; border-color: #e4472f; box-shadow: 0 0 14px #e4472f55; outline: none; }
+.slot button:disabled { opacity: .45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .ring { transition: none; } }
+@media (max-width: 520px) { .hubLabel { display: none; } .ring { width: 250px; height: 250px; } .slot { transform: rotate(calc(360deg / var(--n) * var(--i) - 90deg)) translate(82px) rotate(calc(-360deg / var(--n) * var(--i) + 90deg)) translate(-50%, -50%); } }

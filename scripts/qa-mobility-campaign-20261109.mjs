@@ -201,7 +201,7 @@ try{
   check('counter is reached by native walking inside the actual forge',counterWalk.length>1&&Math.hypot(counterWalk[0].x-counter.x,counterWalk[0].y-counter.y)>50,{samples:counterWalk});
   await page.locator('[data-homeworld-interior-target="point"]').click();
   await page.locator('[data-mobility-forge-entry]').waitFor();await shot('02-physical-forge-counter');
-  await click('Ouvrir le comptoir et le garage');await page.locator('[data-mobility-garage]').waitFor();
+  await click('Ouvrir le comptoir et le hangar');await page.locator('[data-mobility-garage]').waitFor();
   check('physical counter opens the mounted campaign garage with all fifty models',await page.locator('[role="listitem"]').count()===50);
   if(!probe)check('desktop wallet and actual garage controls remain within the GameClient station',await fittedGarage());
   let disk=await stored();
@@ -252,7 +252,7 @@ try{
     check('managed checkpoint work stays deferred while the actual drive owner is active',slotAfterTraining.revision===slotBeforeTraining.revision);
     await click('Pause et enregistrer');disk=await stored();
     check('native training crosses three ordered beacons and returns real cargo',disk.mobilityV1.active.course.checkpoint===3&&disk.mobilityV1.active.course.cargoDelivered,{route});
-    await shot('04-training-complete-before-return');await click('Remiser au garage');disk=await stored();
+    await shot('04-training-complete-before-return');await click('Remiser au hangar');disk=await stored();
     check('actual garage return earns only the permit and unclaimed training hand-over',disk.mobilityV1.active===null&&disk.mobilityV1.circulationPermit&&disk.mobilityV1.owned.length===0&&disk.mobilityV1.trainingReward?.status==='available'&&disk.profile.clanMarks===10000&&disk.profile.honor===300);
     await page.evaluate(key=>{
       const original=Storage.prototype.setItem;
@@ -271,10 +271,10 @@ try{
     },key);
     const beforeBuy=await page.evaluate(key=>localStorage.getItem(key),key);
     await page.evaluate(()=>{window.__mobilityWriteFault.armed='purchase';});
-    await click('Confirmer l’achat · 420 marques');
+    await click('Confirmer l’échange · 420 marques');
     check('a native purchase quota failure preserves the exact previous campaign bytes',await page.evaluate(key=>localStorage.getItem(key),key)===beforeBuy);
     check('failed purchase announces no owned vehicle and no debit',!(await stored()).mobilityV1.owned.length&&(await stored()).profile.clanMarks===10000&&await page.locator('[data-mobility-owned-count="0"]').isVisible());
-    await shot('05-purchase-refused');await click('Confirmer l’achat · 420 marques');disk=await stored();
+    await shot('05-purchase-refused');await click('Confirmer l’échange · 420 marques');disk=await stored();
     check('retry confirms one purchase and one exact debit through the campaign owner',disk.profile.clanMarks===9580&&disk.mobilityV1.owned.length===1&&disk.mobilityV1.owned[0].id==='clan_hoverbike');
     await click(forgeDelivery?'Prendre le contrat des Forges':'Sortir sur l’aire');
     yard=page.locator('[data-mobility-yard]');await yard.waitFor();
@@ -299,7 +299,7 @@ try{
       mobility:checkpointBefore.archive.campaign.mobilityV1??null,liveMobility:disk.mobilityV1};
     check('ordinary Continue is tested against a managed checkpoint older than the live drive',JSON.stringify(checkpointBefore.archive.campaign.mobilityV1??null)!==frozen);
     await page.reload({waitUntil:'networkidle'});await continueCampaign();
-    await page.locator('[data-homeworld-interior-target="point"]').click();await click('Ouvrir le comptoir et le garage');
+    await page.locator('[data-homeworld-interior-target="point"]').click();await click('Ouvrir le comptoir et le hangar');
     yard=page.locator('[data-mobility-yard]');await yard.waitFor();
     check('ordinary Continue and physical counter reopen the exact sortie paused',JSON.stringify((await stored()).mobilityV1)===frozen&&await yard.getAttribute('data-paused')==='true');
     const continuedSlot=await managedSlot(),continuedCheckpoint=continuedSlot.checkpoints.find(item=>item.id===continuedSlot.lastCheckpointId);
@@ -341,7 +341,7 @@ try{
         delivery?.route==='forge-delivery'&&delivery.course.checkpoint===3&&delivery.course.cargoDelivered&&delivery.course.distance>1500,
         {distance:delivery?.course.distance,beacons:delivery?.course.checkpoint});
       await shot('08c-forge-delivery-at-depot');
-      await click('Remiser au garage');disk=await stored();
+      await click('Remiser au hangar');disk=await stored();
       check('delivery and 30 marks persist atomically, once only',
         disk.mobilityV1.active===null&&disk.mobilityV1.forgeDelivery?.runId===delivery.id&&disk.mobilityV1.forgeDelivery.marks===30&&
         disk.profile.clanMarks===9610&&await page.locator('[data-forge-delivery="paid"]').isVisible()&&
@@ -356,7 +356,7 @@ try{
       check('ordinary Continue archives the exact paid receipt and balance',
         JSON.stringify(coldCheckpoint.archive.campaign.mobilityV1?.forgeDelivery)===paidReceipt&&
         coldCheckpoint.archive.campaign.profile.clanMarks===9610);
-      await page.locator('[data-homeworld-interior-target="point"]').click();await click('Ouvrir le comptoir et le garage');
+      await page.locator('[data-homeworld-interior-target="point"]').click();await click('Ouvrir le comptoir et le hangar');
       const paidPanel=page.locator('[data-forge-delivery="paid"]');
       await paidPanel.waitFor();
       check('cold reload shows the same paid contract and balance',

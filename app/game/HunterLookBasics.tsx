@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { applyHunterLookChoice, hunterLookToneOverridden, type HunterLookField } from "./hunterLookAppearance";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, MASK_OPTIONS,
@@ -14,6 +14,7 @@ import {
   HUNTER_BACKPACKS_V180, HUNTER_BACK_ARMORS_V180,
 } from "./hunterCustomizationV180";
 import { DECAL_FIELDS_V133, DECAL_ZONES_V133, yautjaDecalV133 } from "./yautjaDecalsV133";
+import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import styles from "./HunterLookBasics.module.css";
 
 interface LookOption<Id> {
@@ -31,6 +32,8 @@ interface HunterLookBasicsProps {
   /** Unmask for facial inspection without permanently unequipping the biomask. */
   onInspectFace?: () => void;
   onInspectRear?: () => void;
+  /** V196: progression du joueur pour les verrous des accroches du biomask. */
+  assemblyProgressV188?: import("./hunterAssembliesV188").PlayerProgressV188;
   editorLinks?: {
     preview?: string;
     chromatics?: string;
@@ -66,8 +69,32 @@ function LookSelect<Id extends string | null>({
   </>;
 }
 
+
+type DrawerId = "body" | "lineage" | "dreads" | "skin" | "face" | "mask" | "armor" | "back" | "cyber" | "assemblies";
+const DRAWERS: readonly { id: DrawerId; glyph: string; label: string }[] = [
+  { id: "body", glyph: "⟟", label: "Corps" },
+  { id: "lineage", glyph: "⌬", label: "Lignée" },
+  { id: "dreads", glyph: "⫶", label: "Dreads" },
+  { id: "skin", glyph: "◈", label: "Peau" },
+  { id: "face", glyph: "⟁", label: "Visage" },
+  { id: "mask", glyph: "⏣", label: "Masque" },
+  { id: "armor", glyph: "⛉", label: "Armure" },
+  { id: "back", glyph: "⟰", label: "Dos" },
+  { id: "cyber", glyph: "⌁", label: "Prothèses" },
+  { id: "assemblies", glyph: "✥", label: "Pièces" },
+];
+
+/** Bouton « ⓘ » qui ouvre une bulle d'aide (API popover native) au lieu d'un paragraphe permanent. */
+function Hint({ children, label = "Aide" }: { children: ReactNode; label?: string }) {
+  const id = useId();
+  return <>
+    <button type="button" className={styles.hintButton} popoverTarget={id} aria-label={label}>ⓘ</button>
+    <div id={id} popover="auto" className={styles.popover}>{children}</div>
+  </>;
+}
+
 export default function HunterLookBasics({
-  appearance, skinOptions, onChange, armorName, disabled = false,
+  appearance, skinOptions, onChange, armorName, disabled = false, assemblyProgressV188,
   onInspectFace, onInspectRear, editorLinks,
 }: HunterLookBasicsProps) {
   const headingId = useId();
@@ -98,147 +125,183 @@ export default function HunterLookBasics({
     return decal ? [decal.label] : [];
   });
 
-  return <section className={styles.panel} aria-labelledby={headingId}>
-    <h2 id={headingId}>Tenue du chasseur</h2>
-    <p className={styles.summary} role="status">
-      {[dread?.label, skin?.label, mask?.label, armorName, armor?.label].filter(Boolean).join(" · ")}
-    </p>
-    <p className={styles.note}>
-      V180 : le choix de lignée utilise les six gabarits déjà illustrés. Les corpulences,
-      prothèses, ornements et pièces dorsales sont enregistrables ; leurs sprites 1:1 restent à produire et valider.
-    </p>
-    <div className={styles.groups}>
-      <fieldset className={styles.group} disabled={disabled}>
-        <legend>Anatomie et corpulence</legend>
-        <LookSelect label="Gabarit anatomique" value={appearance.bodyMorphId}
-          options={HUNTER_LINEAGE_OPTIONS_V180}
-          onSelect={value => choose("bodyMorphId", value)} />
-        <LookSelect label="Archétype de corpulence" value={appearance.bodyBuildIdV180 &&
-          hunterBuildAllowedV180(appearance.bodyMorphId, appearance.bodyBuildIdV180)
-          ? appearance.bodyBuildIdV180 : "balanced"}
-          options={selectedBuild}
-          onSelect={value => choose("bodyBuildIdV180", value)} />
-        <p>Jeune sang, ancien et chasseresse désignent des silhouettes, pas des sous-espèces biologiques.
-          Les nouvelles corpulences demandent des volumes de rig et armures adaptés.</p>
-      </fieldset>
-      <fieldset className={styles.group} disabled={disabled} data-morphology-v185>
-        <legend>Lignées, morphotypes et figurines NECA</legend>
-        <LookSelect label="Morphologie ou personnage de référence"
-          value={appearance.morphologyProfileIdV185 ?? null}
-          options={morphologyOptionsV185}
-          onSelect={value => choose("morphologyProfileIdV185", value ?? undefined)} />
-        <p>Les références ne sont pas toutes des races. Hornhead et Spiked Tail sont des individus
-          des comics ou figurines ; Alpha est un chasseur ancestral, et son armure Amengi
-          ne constitue pas une seconde biologie. La coiffure de Spiked Tail est une tresse
-          à masse, pas une queue corporelle.</p>
-        {selectedMorphologyV185 && <div className={styles.morphInfo}>
-          <p><strong>Nature du profil :</strong> {HUNTER_MORPH_PROFILE_KIND_LABELS_V186[selectedMorphologyV185.classType]}.
-            Ce n’est pas la preuve d’une sous-espèce Yautja.
-          </p>
-          <p><strong>Gabarit actuellement utilisé :</strong> {selectedMorphologyV185.bodyMorphId}
-            {" · "}approximation du rig existant, non certifiée 1:1.
-          </p>
-          <p>{selectedMorphologyV185.notes}</p>
-          <details>
-            <summary>Pièces à créer et sources de référence</summary>
-            <p>Calques manquants : {selectedMorphologyV185.missingParts.join(" · ")}.</p>
-            <ul>{selectedMorphologyV185.sourceUrls.map((url, i) =>
-              <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">
-                Référence {i + 1} · {selectedMorphologyV185.origin}
-              </a></li>)}</ul>
-          </details>
-          {onInspectFace && <button type="button" className={styles.restore} onClick={onInspectFace}>
-            Examiner le crâne et les mandibules sans masque
-          </button>}
-          {onInspectRear && <button type="button" className={styles.restore} onClick={onInspectRear}>
-            Vérifier les fixations et dreadlocks dorsales
-          </button>}
-        </div>}
-      </fieldset>
-      <fieldset className={styles.group} disabled={disabled}>
-        <legend>Dreadlocks et bagues</legend>
-        <LookSelect label="Coiffure" value={appearance.dreadStyleId} options={DREAD_OPTIONS}
-          onSelect={value => choose("dreadStyleId", value)} />
-        <LookSelect label="Teinte des dreadlocks" value={appearance.dreadTintId} options={DREAD_TINT_OPTIONS}
-          onSelect={value => choose("dreadTintId", value)}
-          restoreLabel={hunterLookToneOverridden(appearance, "dreadTintId") ? "Rétablir la teinte de base des dreadlocks" : undefined} />
-        <LookSelect label="Parure des mèches" value={appearance.dreadAdornmentIdV180 ?? "none"}
-          options={HUNTER_DREAD_ADORNMENTS_V180}
-          onSelect={value => choose("dreadAdornmentIdV180", value)} />
-        {dread ? <p>{dread.detail}. Les coiffures Annelées et Vétéran portent des bagues.</p> : null}
-      </fieldset>
-      <fieldset className={styles.group} disabled={disabled}>
-        <legend>Peau</legend>
-        <LookSelect label="Pigmentation de base" value={appearance.skinId} options={skinOptions}
+  const [drawer, setDrawer] = useState<DrawerId>("body");
+  const tabIds = useId();
+  const modified: Partial<Record<DrawerId, boolean>> = {
+    body: Boolean(appearance.bodyBuildIdV180),
+    lineage: Boolean(appearance.morphologyProfileIdV185),
+    dreads: Boolean(appearance.dreadAdornmentIdV180) || hunterLookToneOverridden(appearance, "dreadTintId"),
+    skin: hunterLookToneOverridden(appearance, "skinId"),
+    face: Boolean(appearance.faceMandiblesIdV180 || appearance.faceEyesIdV180),
+    armor: hunterLookToneOverridden(appearance, "armorTintId"),
+    back: Boolean(appearance.backArmorIdV180 || appearance.backpackIdV180),
+    cyber: Object.values(cyber).some(v => v && v !== "none"),
+    assemblies: Boolean(appearance.assembliesV188),
+  };
+  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const i = DRAWERS.findIndex(d => d.id === drawer);
+    const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
+    const target = event.key === "Home" ? 0 : event.key === "End" ? DRAWERS.length - 1 : step ? (i + step + DRAWERS.length) % DRAWERS.length : -1;
+    if (target < 0) return;
+    event.preventDefault();
+    setDrawer(DRAWERS[target].id);
+    document.getElementById(`${tabIds}-tab-${DRAWERS[target].id}`)?.focus();
+  };
+  const panel = (id: DrawerId, title: string, content: ReactNode, actions?: ReactNode) => drawer === id &&
+    <fieldset className={styles.drawer} disabled={disabled} role="tabpanel" id={`${tabIds}-panel-${id}`}
+      aria-labelledby={`${tabIds}-tab-${id}`}>
+      <legend className={styles.drawerTitle}>{title}</legend>
+      {actions ? <div className={styles.drawerActions}>{actions}</div> : null}
+      {content}
+    </fieldset>;
+
+  return <section className={styles.panel} aria-labelledby={headingId} data-forge-diegetic>
+    <header className={styles.forgeHeader}>
+      <h2 id={headingId}><span aria-hidden="true" className={styles.glyph}>⏣</span> Établi du clan</h2>
+      <ul className={styles.chips} role="status" aria-label="Tenue actuelle">
+        {[dread?.label, skin?.label, mask?.label, armorName, armor?.label].filter(Boolean).map(chip => <li key={chip}>{chip}</li>)}
+      </ul>
+      <Hint label="À propos de l'établi">
+        <p>Le choix de lignée utilise les six gabarits déjà illustrés. Les corpulences, prothèses,
+          ornements et pièces dorsales sont enregistrables ; leurs sprites 1:1 restent à produire et valider.</p>
+      </Hint>
+    </header>
+    <div className={styles.workbench}>
+      <nav className={styles.rail} role="tablist" aria-orientation="vertical" aria-label="Tiroirs de l'établi">
+        {DRAWERS.map(d => <button key={d.id} type="button" role="tab" id={`${tabIds}-tab-${d.id}`}
+          aria-selected={drawer === d.id} aria-controls={`${tabIds}-panel-${d.id}`} tabIndex={drawer === d.id ? 0 : -1}
+          className={styles.railTab} onClick={() => setDrawer(d.id)} onKeyDown={onTabKey}>
+          <span aria-hidden="true" className={styles.glyph}>{d.glyph}</span>
+          <span>{d.label}</span>
+          {modified[d.id] ? <span className={styles.dot} aria-label="modifié" /> : null}
+        </button>)}
+      </nav>
+      <div className={styles.drawerHost}>
+        {panel("body", "Anatomie et corpulence", <>
+          <LookSelect label="Gabarit anatomique" value={appearance.bodyMorphId}
+            options={HUNTER_LINEAGE_OPTIONS_V180}
+            onSelect={value => choose("bodyMorphId", value)} />
+          <LookSelect label="Archétype de corpulence" value={appearance.bodyBuildIdV180 &&
+            hunterBuildAllowedV180(appearance.bodyMorphId, appearance.bodyBuildIdV180)
+            ? appearance.bodyBuildIdV180 : "balanced"}
+            options={selectedBuild}
+            onSelect={value => choose("bodyBuildIdV180", value)} />
+        </>, <Hint><p>Jeune sang, ancien et chasseresse désignent des silhouettes, pas des sous-espèces biologiques.
+          Les nouvelles corpulences demandent des volumes de rig et armures adaptés.</p></Hint>)}
+
+        {panel("lineage", "Lignées, morphotypes et figurines NECA", <>
+          <LookSelect label="Morphologie ou personnage de référence"
+            value={appearance.morphologyProfileIdV185 ?? null}
+            options={morphologyOptionsV185}
+            onSelect={value => choose("morphologyProfileIdV185", value ?? undefined)} />
+          {selectedMorphologyV185 && <div className={styles.morphInfo}>
+            <p><strong>Nature du profil :</strong> {HUNTER_MORPH_PROFILE_KIND_LABELS_V186[selectedMorphologyV185.classType]}.
+              Ce n&apos;est pas la preuve d&apos;une sous-espèce Yautja.</p>
+            <p><strong>Gabarit actuellement utilisé :</strong> {selectedMorphologyV185.bodyMorphId}
+              {" · "}approximation du rig existant, non certifiée 1:1.</p>
+            <details>
+              <summary>Fiche de référence</summary>
+              <p>{selectedMorphologyV185.notes}</p>
+              <p>Calques manquants : {selectedMorphologyV185.missingParts.join(" · ")}.</p>
+              <ul>{selectedMorphologyV185.sourceUrls.map((url, i) =>
+                <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">
+                  Référence {i + 1} · {selectedMorphologyV185.origin}
+                </a></li>)}</ul>
+            </details>
+          </div>}
+        </>, <>
+          {onInspectFace && <button type="button" className={styles.iconAction} onClick={onInspectFace}>⟁ Crâne sans masque</button>}
+          {onInspectRear && <button type="button" className={styles.iconAction} onClick={onInspectRear}>⟰ Fixations dorsales</button>}
+          <Hint><p>Les références ne sont pas toutes des races. Hornhead et Spiked Tail sont des individus
+            des comics ou figurines ; Alpha est un chasseur ancestral, et son armure Amengi ne constitue pas
+            une seconde biologie. La coiffure de Spiked Tail est une tresse à masse, pas une queue corporelle.</p></Hint>
+        </>)}
+
+        {panel("dreads", "Dreadlocks et bagues", <>
+          <LookSelect label="Coiffure" value={appearance.dreadStyleId} options={DREAD_OPTIONS}
+            onSelect={value => choose("dreadStyleId", value)} />
+          <LookSelect label="Teinte des dreadlocks" value={appearance.dreadTintId} options={DREAD_TINT_OPTIONS}
+            onSelect={value => choose("dreadTintId", value)}
+            restoreLabel={hunterLookToneOverridden(appearance, "dreadTintId") ? "Rétablir la teinte de base des dreadlocks" : undefined} />
+          <LookSelect label="Parure des mèches" value={appearance.dreadAdornmentIdV180 ?? "none"}
+            options={HUNTER_DREAD_ADORNMENTS_V180}
+            onSelect={value => choose("dreadAdornmentIdV180", value)} />
+        </>, dread ? <Hint><p>{dread.detail}. Les coiffures Annelées et Vétéran portent des bagues.</p></Hint> : null)}
+
+        {panel("skin", "Peau", <LookSelect label="Pigmentation de base" value={appearance.skinId} options={skinOptions}
           onSelect={value => choose("skinId", value)}
-          restoreLabel={hunterLookToneOverridden(appearance, "skinId") ? "Rétablir la pigmentation de base" : undefined} />
-        {skin?.detail ? <p>{skin.detail}</p> : null}
-      </fieldset>
-      <fieldset className={styles.group} disabled={disabled}>
-        <legend>Visage sans biomask</legend>
-        <LookSelect label="Anatomie crânienne" value={appearance.headStyleId ?? "reference"}
-          options={[
-            { id: "reference" as const, label: "Tête de référence", detail: "Gabarit du cinéma" },
-            { id: "legacy-clan" as const, label: "Ancienne tête du clan", detail: "Création originale" },
-          ]}
-          onSelect={value => { onInspectFace?.(); choose("headStyleId", value); }} />
-        <LookSelect label="Mandibules et crocs" value={appearance.faceMandiblesIdV180 ?? "natural"}
-          options={HUNTER_FACE_MANDIBLES_V180}
-          onSelect={value => { onInspectFace?.(); choose("faceMandiblesIdV180", value); }} />
-        <LookSelect label="Yeux et cicatrices" value={appearance.faceEyesIdV180 ?? "natural"}
-          options={HUNTER_FACE_EYES_V180}
-          onSelect={value => { onInspectFace?.(); choose("faceEyesIdV180", value); }} />
-        {onInspectFace && <button type="button" className={styles.restore} onClick={onInspectFace}>
-          Examiner le visage sans masque
-        </button>}
-        <p>Le masque est seulement masqué pendant l&apos;inspection, il reste équipé dans la sauvegarde.
-          Les variantes de crocs et d&apos;yeux attendent leurs calques anatomiques.</p>
-      </fieldset>
-      <fieldset className={styles.group} disabled={disabled}>
-        <legend>Masque et décalcomanies</legend>
-        <LookSelect label="Biomask" value={appearance.biomaskId} options={MASK_OPTIONS}
-          onSelect={value => choose("biomaskId", value)} />
-        <p>{decals.length ? decals.join(" · ") : "Aucune décalcomanie posée."}</p>
-      </fieldset>
-      <fieldset className={styles.group} disabled={disabled}>
-        <legend>Armure</legend>
-        <LookSelect label="Famille d’armure" value={appearance.armorStyleId} options={ARMOR_STYLE_OPTIONS}
-          onSelect={value => choose("armorStyleId", value)} />
-        <LookSelect label="Métal de l’armure" value={appearance.armorTintId} options={ARMOR_TINT_OPTIONS}
-          onSelect={value => choose("armorTintId", value)}
-          restoreLabel={hunterLookToneOverridden(appearance, "armorTintId") ? "Rétablir le métal de base" : undefined} />
-        <LookSelect label="Protection dorsale" value={appearance.backArmorIdV180 ?? "none"}
-          options={HUNTER_BACK_ARMORS_V180}
-          onSelect={value => choose("backArmorIdV180", value)} />
-      </fieldset>
-      <fieldset className={styles.group} disabled={disabled}>
-        <legend>Paquetage dorsal</legend>
-        <LookSelect label="Backpack et râteliers" value={appearance.backpackIdV180 ?? "none"}
-          options={HUNTER_BACKPACKS_V180}
-          onSelect={value => { choose("backpackIdV180", value); onInspectRear?.(); }} />
-        {onInspectRear && <button type="button" className={styles.restore} onClick={onInspectRear}>
-          Examiner les attaches du dos
-        </button>}
-        <p>Le support du plasmacaster doit garder une fixation indépendante du paquetage
-          et conserver sa trajectoire de visée.</p>
-      </fieldset>
-      <fieldset className={styles.group} disabled={disabled}>
-        <legend>Prothèses cybernétiques</legend>
-        <LookSelect label="Bras gauche" value={cyber.leftArm ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
-          onSelect={value => chooseLimb("leftArm", value)} />
-        <LookSelect label="Bras droit" value={cyber.rightArm ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
-          onSelect={value => chooseLimb("rightArm", value)} />
-        <LookSelect label="Jambe gauche" value={cyber.leftLeg ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
-          onSelect={value => chooseLimb("leftLeg", value)} />
-        <LookSelect label="Jambe droite" value={cyber.rightLeg ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
-          onSelect={value => chooseLimb("rightLeg", value)} />
-        <LookSelect label="Œil gauche" value={cyber.leftEye ?? "none"} options={HUNTER_CYBER_EYES_V180}
-          onSelect={value => { onInspectFace?.(); chooseEye("leftEye", value); }} />
-        <LookSelect label="Œil droit" value={cyber.rightEye ?? "none"} options={HUNTER_CYBER_EYES_V180}
-          onSelect={value => { onInspectFace?.(); chooseEye("rightEye", value); }} />
-        <p>Prothèses de reconstruction et variantes bioniques inspirées de Hunting Grounds.
-          Aucun bonus de combat n&apos;est attribué à une pièce cosmétique non validée.</p>
-      </fieldset>
+          restoreLabel={hunterLookToneOverridden(appearance, "skinId") ? "Rétablir la pigmentation de base" : undefined} />,
+          skin?.detail ? <Hint><p>{skin.detail}</p></Hint> : null)}
+
+        {panel("face", "Visage sans biomask", <>
+          <LookSelect label="Anatomie crânienne" value={appearance.headStyleId ?? "reference"}
+            options={[
+              { id: "reference" as const, label: "Tête de référence", detail: "Gabarit du cinéma" },
+              { id: "legacy-clan" as const, label: "Ancienne tête du clan", detail: "Création originale" },
+            ]}
+            onSelect={value => { onInspectFace?.(); choose("headStyleId", value); }} />
+          <LookSelect label="Mandibules et crocs" value={appearance.faceMandiblesIdV180 ?? "natural"}
+            options={HUNTER_FACE_MANDIBLES_V180}
+            onSelect={value => { onInspectFace?.(); choose("faceMandiblesIdV180", value); }} />
+          <LookSelect label="Yeux et cicatrices" value={appearance.faceEyesIdV180 ?? "natural"}
+            options={HUNTER_FACE_EYES_V180}
+            onSelect={value => { onInspectFace?.(); choose("faceEyesIdV180", value); }} />
+        </>, <>
+          {onInspectFace && <button type="button" className={styles.iconAction} onClick={onInspectFace}>
+            Examiner le visage sans masque
+          </button>}
+          <Hint><p>Le masque est seulement masqué pendant l&apos;inspection, il reste équipé dans la sauvegarde.
+            Les variantes de crocs et d&apos;yeux attendent leurs calques anatomiques.</p></Hint>
+        </>)}
+
+        {panel("mask", "Masque et décalcomanies", <>
+          <LookSelect label="Biomask" value={appearance.biomaskId} options={MASK_OPTIONS}
+            onSelect={value => choose("biomaskId", value)} />
+          <ul className={styles.chips} aria-label="Décalcomanies posées">
+            {decals.length ? decals.map(label => <li key={label}>{label}</li>) : <li>Aucune décalcomanie</li>}
+          </ul>
+        </>)}
+
+        {panel("armor", "Armure", <>
+          <LookSelect label="Famille d’armure" value={appearance.armorStyleId} options={ARMOR_STYLE_OPTIONS}
+            onSelect={value => choose("armorStyleId", value)} />
+          <LookSelect label="Métal de l’armure" value={appearance.armorTintId} options={ARMOR_TINT_OPTIONS}
+            onSelect={value => choose("armorTintId", value)}
+            restoreLabel={hunterLookToneOverridden(appearance, "armorTintId") ? "Rétablir le métal de base" : undefined} />
+        </>)}
+
+        {panel("back", "Dos et paquetage", <>
+          <LookSelect label="Protection dorsale" value={appearance.backArmorIdV180 ?? "none"}
+            options={HUNTER_BACK_ARMORS_V180}
+            onSelect={value => choose("backArmorIdV180", value)} />
+          <LookSelect label="Backpack et râteliers" value={appearance.backpackIdV180 ?? "none"}
+            options={HUNTER_BACKPACKS_V180}
+            onSelect={value => { choose("backpackIdV180", value); onInspectRear?.(); }} />
+        </>, <>
+          {onInspectRear && <button type="button" className={styles.iconAction} onClick={onInspectRear}>⟰ Examiner les attaches du dos</button>}
+          <Hint><p>Le support du plasmacaster doit garder une fixation indépendante du paquetage
+            et conserver sa trajectoire de visée.</p></Hint>
+        </>)}
+
+        {panel("cyber", "Prothèses cybernétiques", <div className={styles.pairs}>
+          <LookSelect label="Bras gauche" value={cyber.leftArm ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
+            onSelect={value => chooseLimb("leftArm", value)} />
+          <LookSelect label="Bras droit" value={cyber.rightArm ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
+            onSelect={value => chooseLimb("rightArm", value)} />
+          <LookSelect label="Jambe gauche" value={cyber.leftLeg ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
+            onSelect={value => chooseLimb("leftLeg", value)} />
+          <LookSelect label="Jambe droite" value={cyber.rightLeg ?? "none"} options={HUNTER_CYBER_LIMBS_V180}
+            onSelect={value => chooseLimb("rightLeg", value)} />
+          <LookSelect label="Œil gauche" value={cyber.leftEye ?? "none"} options={HUNTER_CYBER_EYES_V180}
+            onSelect={value => { onInspectFace?.(); chooseEye("leftEye", value); }} />
+          <LookSelect label="Œil droit" value={cyber.rightEye ?? "none"} options={HUNTER_CYBER_EYES_V180}
+            onSelect={value => { onInspectFace?.(); chooseEye("rightEye", value); }} />
+        </div>, <Hint><p>Prothèses de reconstruction et variantes bioniques inspirées de Hunting Grounds.
+          Aucun bonus de combat n&apos;est attribué à une pièce cosmétique non validée.</p></Hint>)}
+
+        {panel("assemblies", "Pièces composées", <HunterAssembliesForgeV188 assemblies={appearance.assembliesV188} disabled={disabled} progress={assemblyProgressV188}
+          onChange={next => choose("assembliesV188", next)} />)}
+      </div>
     </div>
     {editorLinks ? <nav className={styles.links} aria-label="Établis et aperçu de la tenue">
       {editorLinks.preview ? <a href={editorLinks.preview}>Voir le chasseur</a> : null}

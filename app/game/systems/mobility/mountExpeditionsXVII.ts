@@ -59,9 +59,9 @@ export const MOUNT_EXPEDITIONS_XVII: Readonly<Record<string, MountExpeditionV153
     rideVenue: 'outlands',
     stages: [
       poste(3, 'locate-bad-blood-handler', 'Guet · relever la piste du maître Bad Blood',
-        'Le Blood Beast est retenu par un maître Bad Blood. La cité légale interdit son passage.',
+        'Le Blood Beast est retenu par un maître Bad Blood. La cité, sous la loi du clan, interdit son passage.',
         ['scope-exile-route', 'Suivre le maître et repérer l’issue qui contourne la cité', 'Le chenal d’exfiltration reste à l’écart des patrouilles.'],
-        ['route-through-city', 'Ouvrir une voie par le marché légal', 'Les Enforcers ferment le passage. Reviens au guet.']),
+        ['route-through-city', 'Ouvrir une voie par le marché reconnu du clan', 'Les Enforcers ferment le passage. Reviens au guet.']),
       poste(7, 'extract-blood-beast', 'Chenal · soustraire le Blood Beast à son maître',
         'Le chenal permet de sortir avec l’animal sans l’exposer au trafic urbain.',
         ['cut-tether-at-guard-change', 'Attendre la relève, libérer l’attache et sortir par le chenal', 'Le convoi Bad Blood perd la trace de la monture.'],

@@ -167,7 +167,7 @@ export function mobilityTrophyHallOffer(campaign:MobilityCampaign, state=campaig
   if(state?.active||state?.recoveryDebt)return denied('Remise l’engin et règle la récupération avant l’agrandissement.');
   if(!state?.circulationPermit||!mobilityCampaignEligible(campaign)||
     mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('blooded'))
-    return denied('Fais reconnaître le rang Blooded et passe le permis aux Forges.');
+    return denied('Fais reconnaître le rang Blooded et obtiens la marque de pilote aux Forges.');
   const trophyId=exhibitedTrophyId(campaign,expectedId);
   if(!trophyId)return denied('Expose d’abord un trophée préparé dans cette salle.');
   if(campaign.profile.clanMarks<TROPHY_HALL_REFIT_MARKS)return denied('Il manque des Marques pour l’agrandissement.');
@@ -180,7 +180,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
   const inspected=inspectMobilityLedger(campaign.mobilityV1,campaign.createdAt);
   if(!['absent','valid'].includes(inspected.status))return refuse('Archive de mobilité incompatible ; elle reste protégée.');
   const old=inspected.state??createMobilityLedger(campaign.createdAt);
-  if(command.expectedRevision!==old.revision)return refuse('Le registre a changé. Actualise le devis avant de confirmer.');
+  if(command.expectedRevision!==old.revision)return refuse('Le registre a changé. Actualise l’estimation avant de confirmer.');
   if(!mobilityCampaignEligible(campaign))return refuse('Le rite Blooded doit être reconnu avant cette activité autonome.');
   if(!integer(campaign.profile.clanMarks)||old.revision>=1e9-1)return refuse('Registre ou solde hors limites.');
   const state=structuredClone(old);let marks=campaign.profile.clanMarks;
@@ -190,7 +190,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     const reward=state.trainingReward;
     if(state.active||state.recoveryDebt>0)return refuse('Reviens au comptoir et règle les récupérations avant la remise.');
     if(!reward||reward.status!=='available'||command.rewardRunId!==reward.runId||!state.circulationPermit||
-       mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('blooded')||state.owned.some(v=>v.id==='scout_grav_sled'))return refuse('Remise indisponible : parcours réussi, rang Blooded et reçu actuel requis.');
+       mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('blooded')||state.owned.some(v=>v.id==='scout_grav_sled'))return refuse('Remise indisponible : parcours réussi, rang Blooded et preuve actuelle requise.');
     // Transfer the inspected hull: no repair/refill, currency, rank or ship berth is granted.
     state.owned.push({id:'scout_grav_sled',acquiredBy:'quest',condition:reward.course.condition,energy:reward.course.energy,
       bond:0,upgrades:emptyMobilityLevels(),distance:reward.course.distance});
@@ -198,7 +198,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
   }else if(command.type==='claim-sand-skimmer'){
     if(state.active||state.recoveryDebt>0||state.sandSkimmer)return refuse('Remise déjà inscrite, sortie en cours ou récupération à régler.');
     const rank=mobilityRankIndex(campaign.profile.rankId);
-    if(!state.circulationPermit||rank<mobilityRankIndex('blooded'))return refuse('Permis de circulation et rang Blooded requis.');
+    if(!state.circulationPermit||rank<mobilityRankIndex('blooded'))return refuse('Marque de pilote et rang Blooded requis.');
     const proof=typeof command.trophyId==='string'&&command.trophyId.length>0?mobilitySandSkimmerProof(campaign,command.trophyId):null;
     if(!proof)return refuse('Rapporte les mandibules de la Matriarche et consigne la chasse de Serekh-9 pour recevoir le Skimmer.');
     // An older ledger may already carry the model identity. Keep its condition, modules and odometer.
@@ -209,18 +209,18 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
   }else if(command.type==='refit-trophy-hall'){
     if(!station?.atPersonalTrophyHall)return refuse('Rejoins le poste de la Salle des trophées du vaisseau personnel.');
     if(typeof command.trophyId!=='string'||!command.trophyId||command.trophyId.length>300)
-      return refuse('Le reçu d’exposition est manquant.');
+      return refuse('La preuve d’exposition est manquante.');
     const offer=mobilityTrophyHallOffer(campaign,state,command.trophyId);
     if(offer.trophyId===null)return refuse(offer.reason);
     if(command.expectedCost!==TROPHY_HALL_REFIT_MARKS||!pay(TROPHY_HALL_REFIT_MARKS))
-      return refuse('Le devis de la salle a changé ou le solde est insuffisant.');
+      return refuse('L’estimation de la salle a changé ou le solde est insuffisant.');
     // Preserve an imported chassis until its service has been completed.
     if(!state.owned.some(v=>v.id===TROPHY_CARRIER_MODEL))
       state.owned.push({id:TROPHY_CARRIER_MODEL,acquiredBy:'quest',condition:100,energy:100,bond:0,upgrades:emptyMobilityLevels(),distance:0});
     state.trophyHallRefit={trophyId:offer.trophyId,marks:TROPHY_HALL_REFIT_MARKS};
-    message='Salle agrandie. Le porteur personnel est inscrit au garage des Forges.';
+    message='Salle agrandie. Le porteur personnel est inscrit au hangar des Forges.';
   }else if(command.type==='settle-recovery'){
-    if(state.active||state.recoveryDebt===0||command.expectedCost!==state.recoveryDebt||!pay(state.recoveryDebt))return refuse('Dette absente, devis périmé ou marques insuffisantes.');
+    if(state.active||state.recoveryDebt===0||command.expectedCost!==state.recoveryDebt||!pay(state.recoveryDebt))return refuse('Aucun dû, estimation périmée ou marques insuffisantes.');
     state.recoveryDebt=0;message='Remorquage réglé ; le registre de sortie est de nouveau disponible.';
   }else if(command.type==='start'){
     const route=command.route;
@@ -230,7 +230,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     const training=route===undefined&&command.loaned&&model.id==='scout_grav_sled';
     if(!training&&(state.recoveryDebt>0||!state.circulationPermit||
       mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex(model.minimumRank)))
-      return refuse('Permis, rang du modèle et récupérations réglées sont requis pour cette sortie.');
+      return refuse('Marque de pilote, rang du modèle et récupérations réglées sont requis pour cette sortie.');
     const owned=state.owned.find(v=>v.id===model.id);
     if(route==='trophy-convoy'){
       if(model.id!==TROPHY_CARRIER_MODEL)return refuse('Le convoi de trophées demande un porteur.');
@@ -239,9 +239,9 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       if(!command.loaned&&(!owned||!state.trophyHallRefit))
         return refuse('L’agrandissement de la Salle des trophées remet le porteur personnel.');
     }else if(!training&&(command.loaned||!owned||model.id===TROPHY_CARRIER_MODEL))
-      return refuse('Modèle non possédé ou prêt incompatible.');
+      return refuse('Modèle non possédé ou engin confié incompatible.');
     if(route==='forge-delivery'&&(model.id!==FORGE_DELIVERY_MODEL||owned?.acquiredBy!=='purchase'||state.forgeDelivery))
-      return refuse('Le contrat exige une moto de clan achetée et une livraison encore ouverte.');
+      return refuse('Le contrat exige un glisseur du clan obtenu et une livraison encore ouverte.');
     if((route==='dunes-crossing'||model.id===SAND_SKIMMER_MODEL)&&
       (model.id!==SAND_SKIMMER_MODEL||route!=='dunes-crossing'||!state.sandSkimmer))
       return refuse('Le Skimmer remis par le clan est requis sur la piste des dunes.');
@@ -251,10 +251,10 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     state.active={id:state.nextRunId++,modelId:command.modelId,loaned:command.loaned,
       course:createMobilityCourse(command.loaned?100:owned!.energy,command.loaned?100:owned!.condition),
       ...(route?{route}:{})};
-    message=route==='trophy-convoy'?(command.loaned?'Porteur prêté par le clan.':'Porteur personnel sorti.')+' Rapporte le coffre de 75 kg au sas.':
+    message=route==='trophy-convoy'?(command.loaned?'Porteur confié par le clan.':'Porteur personnel sorti.')+' Rapporte le coffre de 75 kg au sas.':
       route==='dunes-crossing'?'Piste des dunes ouverte. Surveille la dérive latérale et les portions rocheuses.':
       route==='forge-delivery'?'Contrat ouvert. Rejoins le quai nord-ouest et rapporte la caisse au sas.':
-      training?'Prêt de formation ouvert, sans propriété ni récompense de rang.':'Engin sorti sur l’aire des convois.';
+      training?'Engin d’apprentissage confié, sans propriété ni récompense de rang.':'Engin sorti sur l’aire des convois.';
   }else if(command.type==='drive'){
     if(!state.active||state.active.id!==command.runId||!Array.isArray(command.inputs)||command.inputs.length<1||command.inputs.length>60||!command.inputs.every(validMobilityInput))return refuse('Séquence de conduite invalide ou périmée.');
     const owned=state.owned.find(v=>v.id===state.active!.modelId);
@@ -265,7 +265,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
   }else if(command.type==='return'||command.type==='recover'){
     const active=state.active;
     if(!active||active.id!==command.runId)return refuse('Cette sortie est déjà terminée ou appartient à une autre session.');
-    if(command.type==='return'&&!parkedAtDepot(active.course))return refuse('Reviens au sas du garage et immobilise le véhicule.');
+    if(command.type==='return'&&!parkedAtDepot(active.course))return refuse('Reviens au sas du hangar et immobilise le véhicule.');
     // Recovery never grants the permit, even when a forged/misplaced stop reaches the button.
     const passed=command.type==='return'&&mobilityCoursePassed(active.course);
     if(passed&&active.loaned&&active.modelId==='scout_grav_sled'){
@@ -287,28 +287,28 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       marks+=FORGE_DELIVERY_MARKS;
       message=`Livraison des Forges consignée. ${FORGE_DELIVERY_MARKS} marques versées au registre.`;
     }else if(active.route==='forge-delivery'&&command.type==='return'){
-      message='Moto remisée. Livraison incomplète, contrat à reprendre au comptoir.';
+      message='Glisseur remisé. Livraison incomplète, contrat à reprendre au comptoir.';
     }else if(active.route==='trophy-convoy'&&command.type==='return'){
       message=active.loaned
         ? passed?'Convoi consigné. Le porteur revient au clan.':'Porteur remis au clan. Itinéraire incomplet.'
         : passed?'Convoi consigné. Ton porteur est remisé.':'Porteur personnel remisé. Itinéraire incomplet.';
-    }else message=passed&&active.loaned?'Permis de circulation confirmé. La remise éventuelle du Grav-Sled se confirme séparément aux Forges ; aucun rang ni honneur accordé.':command.type==='recover'?'Retour de sécurité du clan. Usure et énergie consommée conservées.':'Engin remisé ; état conservé.';
+    }else message=passed&&active.loaned?'Marque de pilote gravée. La remise éventuelle du Grav-Sled se confirme séparément aux Forges ; aucun rang ni honneur accordé.':command.type==='recover'?'Retour de sécurité du clan. Usure et énergie consommée conservées.':'Engin remisé ; état conservé.';
   }else{
-    if(state.active)return refuse('Remise au garage requise avant toute transaction.');
+    if(state.active)return refuse('Remise au hangar requise avant tout échange.');
     if(state.recoveryDebt>0)return refuse('Règle le remorquage avant toute nouvelle transaction d’atelier.');
     const d=mobilityDefinition(command.modelId);if(!d)return refuse('Modèle inconnu.');
     if(command.type==='buy'){
-      if(!d.shopEnabled||d.acquisitionMode!=='purchase'||d.purchasePrice===null)return refuse('Ce modèle relève d’une quête, d’un service ou d’une faction ; il n’est pas vendu ici.');
-      if(!state.circulationPermit||mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex(d.minimumRank))return refuse('Permis et rang Blooded requis pour cette commande.');
+      if(!d.shopEnabled||d.acquisitionMode!=='purchase'||d.purchasePrice===null)return refuse('Ce modèle relève d’une quête, d’un service ou d’une faction ; il ne s’échange pas ici.');
+      if(!state.circulationPermit||mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex(d.minimumRank))return refuse('Marque de pilote et rang Blooded requis pour cet échange.');
       if(state.owned.some(v=>v.id===d.id))return refuse('Ce modèle est déjà inscrit au registre.');
-      if(command.expectedCost!==d.purchasePrice||!pay(d.purchasePrice))return refuse('Devis périmé ou marques insuffisantes.');
+      if(command.expectedCost!==d.purchasePrice||!pay(d.purchasePrice))return refuse('Estimation périmée ou marques insuffisantes.');
       state.owned.push({id:d.id,acquiredBy:'purchase',condition:100,energy:100,bond:0,upgrades:emptyMobilityLevels(),distance:0});
-      message='Moto inscrite au garage des Forges. Aucun embarquement orbital automatique.';
+      message='Glisseur inscrit au hangar des Forges. Aucun embarquement orbital automatique.';
     }else{
       const vehicle=state.owned.find(v=>v.id===d.id);if(!vehicle)return refuse('Véhicule non possédé.');
       const upgradeModule=command.type==='upgrade'?command.module:undefined;
       const cost=mobilityServiceQuote(state,d.id,command.type,upgradeModule);
-      if(cost===null||cost!==command.expectedCost||!pay(cost))return refuse('Intervention non applicable, devis périmé ou marques insuffisantes.');
+      if(cost===null||cost!==command.expectedCost||!pay(cost))return refuse('Intervention non applicable, estimation périmée ou marques insuffisantes.');
       if(command.type==='upgrade'){vehicle.upgrades[command.module]++;message='Module installé. Masse, consommation et performances recalculées.';}
       if(command.type==='repair'){vehicle.condition=100;state.repairCount++;message='Réparation confirmée ; la recharge reste une opération distincte.';}
       if(command.type==='recharge'){vehicle.energy=100;message='Noyau rechargé ; les dommages sont inchangés.';}

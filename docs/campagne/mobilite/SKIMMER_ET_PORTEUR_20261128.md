@@ -1,5 +1,7 @@
 # Skimmer des dunes et porteur de trophées
 
+> **Avenant V199 (30 novembre 2026) :** les textes affichés suivent désormais le [lexique lore Yautja](../LEXIQUE_LORE_YAUTJA.md) : marque de pilote (permis), hangar (garage), échange (achat), engin confié (prêt), glisseur (moto). Ce document historique conserve ses termes d’origine.
+
 Le catalogue des véhicules garde ses classes d’obtention et ses prix. Les deux sorties passent par le comptoir réel des Forges, après reconnaissance de Blooded et du permis.
 
 ## Skimmer des dunes

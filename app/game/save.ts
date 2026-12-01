@@ -133,6 +133,7 @@ import {
 import { ENEMY_V7_DEFINITIONS } from "./enemyRosterV7";
 import { normalizeHunterArmorPlateStyles } from "./hunterArmorAppearance";
 import { normalizeHunterExtrasV180 } from "./hunterCustomizationV180";
+import { normalizeAssembliesV188 } from "./hunterAssembliesV188";
 import { normalizeHunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
@@ -783,6 +784,9 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if(morphologyProfileV185)appearance.morphologyProfileIdV185=morphologyProfileV185;
   const officialSelectionsV181 = normalizeOfficialSelectionsV181(source.officialSelectionsV181);
   if (officialSelectionsV181) appearance.officialSelectionsV181 = officialSelectionsV181;
+  // V188: structural normalisation only; unlock conditions are checked by the forge.
+  const assembliesV188 = normalizeAssembliesV188(source.assembliesV188);
+  if (assembliesV188) appearance.assembliesV188 = assembliesV188;
   // V146 fields are written only when present, so older appearances keep
   // their exact shape (and their bytes) after normalisation.
   const armorPlateStyles = normalizeHunterArmorPlateStyles(source.armorPlateStyles);
@@ -831,7 +835,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
       appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
       appearance.phgBodyReferenceIdV177 !== undefined ||
-      (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined)) appearance.presetId = "custom";
+      (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }
 
   return appearance;

@@ -1,0 +1,23 @@
+# Interface façon AAA et diégétique — V201
+
+> 30 novembre 2026. Principe : le monde occupe l'écran ; l'information passe par le bracelet, le masque et les interlocuteurs, jamais par des pages de texte autour du jeu. Ambiance : bronze noirci, os, glyphes, rouge du tri-laser.
+
+## Livré
+| Élément | Composant | Où |
+|---|---|---|
+| Échange avec interlocuteur (portrait/silhouette, plaque, transmission ancrée en bas) | `InterlocutorFrameV200` | dialogues du monde natal |
+| Roue d'action (touche Q, Échap, vrais boutons accessibles) | `ActionWheelV200` | HUD du monde natal : Repères, Navigation, Pause, Enregistrer |
+| Bandeau de lieu compact, description repliée au survol/focus | CSS `HomeworldCity.module.css` | en-tête du monde natal |
+| Établi du clan à tiroirs et bulles d'aide | V198 | forge |
+| Arrivée planétaire : 6 cadrages aléatoires stables | `planetArrivalSpatial.ts` | toutes les arrivées (capsules, vaisseau) |
+
+## À faire, par priorité
+1. Client principal (`GameClient.tsx`) : remplacer les panneaux de texte des écrans vaisseau / carte / briefing par la roue et des tiroirs latéraux (même composants).
+2. ✅ V202 — Navire de clan : conversations d'équipage dans le cadre d'interlocuteur (portrait crew-<id>), sujets en lames ; répétitions d'archives du vaisseau personnel avec cadre. Reste : barre des salles de ShipHub en roue (scripts de recette à migrer en même temps).
+3. ✅ V202 — Chasse : objectif affiché comme lecture du masque (trois points du tri-laser, bandeau translucide aux coins taillés). Reste : icônes Codex des types d'objectif.
+4. Sprites Codex (cadre 9-slice, icônes de roue, portraits) : voir `docs/art/v200-prompts-codex.md`.
+5. Captures navigateur 390 px et plein écran de chaque écran touché (`production/qa/evidence/`).
+
+## Principe retenu (V203)
+
+La roue d'action n'est employée que là où plusieurs actions de contexte se concurrencent (HUD du monde natal). Ailleurs, on garde les commandes existantes et on applique seulement les codes visuels communs : bronze noirci, coins taillés, focus rouge du tri-laser, descriptions repliées en bulles, interlocuteurs dans leur cadre. La barre des salles du vaisseau reste une barre (navigation fréquente), restylée.

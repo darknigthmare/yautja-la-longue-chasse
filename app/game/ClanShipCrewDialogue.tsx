@@ -7,6 +7,7 @@ import type { ClanShipNpcId } from './systems/clanShipOperations';
 import { CLAN_SHIP_DIALOGUE_TOPICS, clanShipDialogue, type ClanShipDialogueTopic } from './systems/clanShipDialogue';
 import ClanShipHuntConversation from './ClanShipHuntConversation';
 import YautjaTranslationV67 from './YautjaTranslationV67';
+import InterlocutorFrameV200 from './InterlocutorFrameV200';
 import styles from './ClanShipOperationsPanel.module.css';
 
 /** Local topic selection only; no mutation of the campaign or auto-recruitment. */
@@ -21,7 +22,7 @@ export default function ClanShipCrewDialogue({ save, npcId, roomId, suspended }:
   return <section className={styles.conversation} hidden={suspended} inert={suspended}
     aria-label={`Conversation avec ${dialogue.name}`}
     data-clan-dialogue={npcId} data-dialogue-topic={topic} data-dialogue-phase={dialogue.phase}>
-    <p className={styles.eyebrow}>À CE POSTE · {dialogue.name}</p>
+    <InterlocutorFrameV200 id={`crew-${npcId}`} name={dialogue.name} role="À ce poste · transmission de bord" />
     <blockquote aria-live={suspended ? 'off' : 'polite'} aria-atomic="true">
       {dialogue.line && <YautjaTranslationV67 text={dialogue.line} paused={suspended} />}
     </blockquote>

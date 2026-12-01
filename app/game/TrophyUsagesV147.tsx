@@ -104,7 +104,7 @@ export function TrophyHallRefitPanel({ save, disabled, onRefit }: {
       <div>
         <h3 id="trophy-hall-refit-title">Agrandissement de la Salle des trophées</h3>
         <p>{mobilityTrophyHallSlots(save.mobilityV1)} places d’exposition à bord.</p>
-        {refitted ? <p>Les deux nouvelles alcôves sont installées. Ton porteur personnel est au garage des Forges.</p> : <>
+        {refitted ? <p>Les deux nouvelles alcôves sont installées. Ton porteur personnel est au hangar des Forges.</p> : <>
           <p>Ajoute deux places d’exposition et reçois un porteur personnel. {TROPHY_HALL_REFIT_MARKS} Marques.</p>
           {offer.reason && <p>{offer.reason}</p>}
           <button type="button" disabled={disabled || offer.trophyId === null} onClick={() => {

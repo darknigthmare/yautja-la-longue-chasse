@@ -70,7 +70,7 @@ try{
   await page.locator('[data-menu-action="continue"]').click();await page.locator('[data-campaign-session]').waitFor({timeout:90000});
   await page.bringToFront();await page.locator('[data-homeworld-hub][data-homeworld-motion-ready="true"]').waitFor({timeout:90000});
   await page.locator('[data-homeworld-interior-target="point"]').click();
-  await page.getByRole('button',{name:'Ouvrir le comptoir et le garage',exact:true}).click();
+  await page.getByRole('button',{name:'Ouvrir le comptoir et le hangar',exact:true}).click();
   const garage=page.locator('[data-mobility-garage]');await garage.waitFor();
   const stored=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),api.SAVE_STORAGE_KEY);
   const click=name=>page.getByRole('button',{name,exact:true}).click();

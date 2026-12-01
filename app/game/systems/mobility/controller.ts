@@ -10,7 +10,7 @@ export class MobilityDriveController {
   predicted: MobilityCourseState;
   pending: MobilityInput[]=[];
   blocked=false;
-  message='Sortie au garage ; reprendre la conduite pour démarrer.';
+  message='Sortie au hangar ; reprendre la conduite pour démarrer.';
   constructor(state:MobilityLedger){
     if(!state.active)throw new TypeError('Sortie absente');
     this.confirmed=structuredClone(state);this.predicted=structuredClone(state.active.course);

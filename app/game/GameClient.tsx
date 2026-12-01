@@ -76,6 +76,7 @@ import { applyHunterOfficialAssemblyV183, officialAssemblyByIdV183 } from "./hun
 import { applyHunterOfficialVariantV181, officialMaterialAvailableV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
+import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
@@ -1593,7 +1594,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         if (trophyTutorialOpen) closeTrophyTutorial();
         else if (newGamePhase === "identity") setSettingsOpen(true);
         else if (newGamePhase === "briefing") { setNewGamePhase("identity"); setScreen("customization"); }
-        else if (screen === "mobility" && saveRef.current.mobilityV1?.active) setToast("Mets la conduite en pause puis remise au garage ou retour de sécurité.");
+        else if (screen === "mobility" && saveRef.current.mobilityV1?.active) setToast("Mets la conduite en pause puis remise au hangar ou retour de sécurité.");
         else setScreen(hubLocation);
       } else if (event.key === "Tab") {
         const controls = Array.from(dialog.querySelectorAll<HTMLElement>(
@@ -3017,7 +3018,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen) => {
-      if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au garage ou retour de sécurité requis avant de quitter l’aire."); return; }
+      if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au hangar ou retour de sécurité requis avant de quitter l’aire."); return; }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez la sauvegarde du rite ou exportez son résultat avant de changer de lieu."); return; }
       const currentFirstTrip = saveRef.current;
       if (["homeworld", "map", "mission", "briefing", "game-reserve", "clan-ship", "wolf-castle"].includes(next) &&
@@ -3595,7 +3596,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       host:state.regionId===b.regionId&&state.zone==='village'?{id:b.npcId,present:true,alive:true,conscious:true}:null,
       table:state.regionId===b.regionId&&state.zone==='village'?{id:b.tableId,...b.table}:null});
     try{
-      if(!validRegion())return fail('Le trajet ou le propriétaire a changé ; aucun reçu remplacé.');
+      if(!validRegion())return fail('Le trajet ou le propriétaire a changé ; aucune preuve remplacée.');
       return createBibleSceneTransactionV86(()=>saveRef.current.homeworld.bibleScenesV86,context,next=>{
         if(!validRegion())return false;
         return persistSocialProgress({homeworldRegionV68:state,homeworld:{...saveRef.current.homeworld,bibleScenesV86:next}});
@@ -4076,7 +4077,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const launchMission = useCallback(() => {
     if (blackGodStatusV162(saveRef.current) === "sacrificed") return;
-    if(saveRef.current.mobilityV1?.active){setToast("Remise au garage requise avant une chasse : reprends la sortie depuis le comptoir des Forges.");return;}
+    if(saveRef.current.mobilityV1?.active){setToast("Remise au hangar requise avant une chasse : reprends la sortie depuis le comptoir des Forges.");return;}
     if (pendingTrophyCommitRef.current) { setToast("Confirmez le rite en attente avant de lancer une chasse."); return; }
     if (!sessionAliveRef.current) return;
     if (resumableHunt || activeHuntSessionRef.current) {
@@ -4586,11 +4587,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         ? "Cet outil de terrain est déjà acquis."
         : result.quote.failure === "insufficient-clan-marks"
           ? `Cet outil requiert ${result.quote.cost ?? 0} marques du clan.`
-          : "Achat indisponible : vérifie l’outil et le solde du clan.");
+          : "Échange indisponible : vérifie l’outil et le solde du clan.");
       return;
     }
     if (!persistSocialProgress({profile: result.save.profile, inventory: result.save.inventory})) {
-      setToast("Achat non confirmé : aucun outil accordé. Réessaie son enregistrement avant de poursuivre.");
+      setToast("Échange non confirmé : aucun outil accordé. Réessaie son enregistrement avant de poursuivre.");
       return;
     }
     setToast(`Outil de dépeçage acquis pour ${result.spentClanMarks} marques du clan.`);
@@ -4626,7 +4627,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       const displayedQuote = quoteUpgrade(save, request);
       const result = purchaseUpgrade(current, request);
       if (result.quote.nextLevel !== displayedQuote.nextLevel || result.quote.cost !== displayedQuote.cost) {
-        setToast("Le devis de forge a changé. Vérifie le niveau et le prix avant de confirmer.");
+        setToast("L’estimation du forgeron a changé. Vérifie le niveau et le coût avant de confirmer.");
         return;
       }
       if (!result.ok || result.newLevel === null) {
@@ -4640,7 +4641,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
 
       if (!persistSocialProgress({ profile: result.save.profile, inventory: result.save.inventory })) {
-        setToast("Amélioration non confirmée. Vérifie la sauvegarde et réessaie le même achat.");
+        setToast("Amélioration non confirmée. Vérifie la sauvegarde et réessaie le même échange.");
         return;
       }
       setToast(
@@ -4843,7 +4844,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return;
     }
     if (!persistSocialProgress({ mobilityV1: result.state, profile: { ...current.profile, clanMarks: result.clanMarks } })) {
-      setToast("Écriture non confirmée. Vérifie le devis et reprends la confirmation.");
+      setToast("Écriture non confirmée. Vérifie l’estimation et reprends la confirmation.");
       return;
     }
     setToast(result.message);
@@ -6843,6 +6844,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               onChange={confirmHunterLook}
               onInspectFace={() => { setPreviewMaskWorn(false); setPreviewViewV180("right"); }}
               onInspectRear={() => setPreviewViewV180("rear")}
+              assemblyProgressV188={progressFromSaveV196(save)}
             />
             <HunterOfficialAssemblyPickerV183
               appearance={save.appearance}

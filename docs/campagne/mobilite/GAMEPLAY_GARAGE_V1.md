@@ -1,5 +1,7 @@
 # Mobilité V1 — comptoir des convois et garage des Forges
 
+> **Avenant V199 (30 novembre 2026) :** les textes affichés suivent désormais le [lexique lore Yautja](../LEXIQUE_LORE_YAUTJA.md) : marque de pilote (permis), hangar (garage), échange (achat), engin confié (prêt), glisseur (moto). Ce document historique conserve ses termes d’origine.
+
 ## Périmètre effectif du code
 
 Base de reprise : `254b4b972af3c32cb078da3744241b2c0ea2f46c`. Les PR artistiques 116 et 120 sont fusionnées ; cette suite se développe sur `feat/mobility-garage-gameplay-20261108`. Aucune image n’est générée dans cette passe.
