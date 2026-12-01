@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- archive PNG plates must keep their full framing. */
 import { useState } from "react";
 import Link from "next/link";
+import PitMasksBrokenPosePreview, { hasPitMasksBrokenPoses } from "./PitMasksBrokenPosePreview";
 import extension from "../../../content/the-pit/les-masques-brises/extension.v1.json";
 import art from "../../../content/the-pit/les-masques-brises/art-index.v1.json";
 import styles from "../../game/PitMasksBrokenPrologue.module.css";
@@ -23,7 +24,7 @@ export default function PitMasksBrokenCatalog() {
   const [illustrated, setIllustrated] = useState(false);
   const needle = searchable(query.trim());
   const results = extension[category].filter(entry =>
-    (!illustrated || illustrations.has(entry.id)) &&
+    (!illustrated || illustrations.has(entry.id) || hasPitMasksBrokenPoses(entry.id)) &&
     searchable([entry.id, entry.name, entry.summary, entry.gameplayRole].join(" ")).includes(needle));
 
   return <main className={styles.root} data-pit-masks-catalog>
@@ -52,8 +53,10 @@ export default function PitMasksBrokenCatalog() {
           <p>{entry.summary}</p>
           <details>
             <summary>Lire la fiche</summary>
+            {image?.portrait && <img loading="lazy" src={image.portrait.publicPath} alt={`Portrait de ${entry.name}`} />}
             <p>{entry.gameplayRole}</p>
             <p>{entry.counterplay}</p>
+            <PitMasksBrokenPosePreview id={entry.id} />
             {stages.length > 0 && <p>{stages.map(id => relatedNames.get(id) ?? id).join(" · ")}</p>}
           </details>
         </article>;

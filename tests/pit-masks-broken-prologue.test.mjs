@@ -30,25 +30,33 @@ test("a local retry cannot lower the prior step or transfer a receipt to another
   assert.throws(() => persistPitMasksBrokenProgress({ ...storage, setItem() {} }, other, "inspected-rack"));
 });
 
-test("each of the 15 original PNGs decodes to a registered, byte-identical study asset", async () => {
+test("all ten fighter illustrations and their registered PNGs match the art index", async () => {
   const catalog = JSON.parse(await read("content/the-pit/les-masques-brises/extension.v1.json"));
   const index = JSON.parse(await read("content/the-pit/les-masques-brises/art-index.v1.json"));
-  assert.equal(index.images.length, 15);
-  assert.equal(new Set(index.images.map(image => image.gitBlob)).size, 15);
-  assert.deepEqual(Object.fromEntries(["fighters","stages","enemies","bosses"].map(kind =>
-    [kind, index.images.filter(image => image.kind === kind).length])), { fighters: 9, stages: 4, enemies: 1, bosses: 1 });
+  assert.deepEqual(index.images.filter(image => image.kind === "fighters").map(image => image.id).sort(),
+    catalog.fighters.map(fighter => fighter.id).sort());
+  assert.equal(new Set(index.images.map(image => image.id)).size, index.images.length);
+  assert.ok(index.images.find(image => image.id === "lmb-vigie")?.portrait);
+  assert.deepEqual(Object.fromEntries(["stages","enemies"].map(kind =>
+    [kind, index.images.filter(image => image.kind === kind).length])), { stages: 4, enemies: 1 });
+  assert.ok(index.images.some(image => image.id === "lmb-boss-04"));
+  const seen = new Set();
   for (const image of index.images) {
     const definition = catalog[image.kind].find(entry => entry.id === image.id);
     assert.equal(definition?.name, image.name);
     assert.equal(definition.implementation.runtimeIntegrated, false);
-    const original = await read(image.source);
-    const publicCopy = await read("public" + image.publicPath);
-    assert.equal(Buffer.compare(original, publicCopy), 0, image.id);
-    const gitBlob = createHash("sha1").update("blob " + original.length + "\0").update(original).digest("hex");
-    assert.equal(gitBlob, image.gitBlob);
-    assert.equal(original.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
-    assert.equal(original.subarray(12, 16).toString(), "IHDR");
-    assert.ok(original.readUInt32BE(16) > 256 && original.readUInt32BE(20) > 256);
+    for (const plate of [image, image.portrait].filter(Boolean)) {
+      assert.ok(!seen.has(plate.gitBlob), plate.source);
+      seen.add(plate.gitBlob);
+      const original = await read(plate.source);
+      const publicCopy = await read("public" + plate.publicPath);
+      assert.equal(Buffer.compare(original, publicCopy), 0, plate.source);
+      const gitBlob = createHash("sha1").update("blob " + original.length + "\0").update(original).digest("hex");
+      assert.equal(gitBlob, plate.gitBlob);
+      assert.equal(original.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+      assert.equal(original.subarray(12, 16).toString(), "IHDR");
+      assert.ok(original.readUInt32BE(16) > 256 && original.readUInt32BE(20) > 256);
+    }
   }
   assert.equal(catalog.productionState.runtimeIntegrated, false);
 });

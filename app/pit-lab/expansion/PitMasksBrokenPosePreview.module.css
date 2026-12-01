@@ -1,0 +1,48 @@
+.preview {
+  min-width: 0;
+  margin-top: .75rem;
+}
+
+.frames {
+  display: grid;
+  justify-content: center;
+  margin-top: .5rem;
+}
+
+.frames img {
+  grid-area: 1 / 1;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.frames img:first-child {
+  animation: first-frame 1s steps(1, end) infinite;
+}
+
+@keyframes first-frame {
+  0%, 100% { visibility: visible; }
+  50% { visibility: hidden; }
+}
+
+.frames img + img {
+  animation: second-frame 1s steps(1, end) infinite;
+}
+
+@keyframes second-frame {
+  0%, 100% { visibility: hidden; }
+  50% { visibility: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .frames img {
+    grid-area: auto;
+    height: auto;
+  }
+  .frames img:first-child,
+  .frames img + img {
+    animation: none;
+  }
+}
