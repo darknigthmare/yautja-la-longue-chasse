@@ -1,0 +1,80 @@
+{
+  "date": "2026-09-21",
+  "root_folder": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_PACK_COMPLET_RESTAURE",
+  "gallery": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_PACK_COMPLET_RESTAURE/GALERIE.html",
+  "archives": [
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_PACK_COMPLET_RESTAURE.zip",
+      "name": "YAUTJA_NECA_PACK_COMPLET_RESTAURE.zip",
+      "active_png": 105,
+      "backup_png": 4,
+      "bytes": 255475227,
+      "sha256": "83d6617235a2703e99090338ee09eb6d52de4259f4968ef6eb150c46b86a3200",
+      "verified_png_members": 109,
+      "crc_test_passed": true
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_01_FILMS_14_PNG.zip",
+      "name": "YAUTJA_NECA_01_FILMS_14_PNG.zip",
+      "active_png": 14,
+      "bytes": 32288881,
+      "sha256": "29bbc7540c324ff793ccf43d34f407ec9be51ccd0c98006b7fb78808d6716ccf",
+      "verified_png_members": 14,
+      "crc_test_passed": true
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_02_LOST_TRIBE_10_PNG.zip",
+      "name": "YAUTJA_NECA_02_LOST_TRIBE_10_PNG.zip",
+      "active_png": 10,
+      "bytes": 23069600,
+      "sha256": "5ce224c374dd24c625053b3459896502dd4330cb9f6ea18459a23b2b68bf1dc2",
+      "verified_png_members": 10,
+      "crc_test_passed": true
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_03_AVP_9_PNG.zip",
+      "name": "YAUTJA_NECA_03_AVP_9_PNG.zip",
+      "active_png": 9,
+      "bytes": 21364171,
+      "sha256": "0566b6dc592fc916f7e182b9750c9d5bb766157a6215842aeb19b67293ef97fb",
+      "verified_png_members": 9,
+      "crc_test_passed": true
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_04_KENNER_11_PNG.zip",
+      "name": "YAUTJA_NECA_04_KENNER_11_PNG.zip",
+      "active_png": 11,
+      "bytes": 24627580,
+      "sha256": "188c9559696cd295061bbd32edc4bea1bbaa8c76701ec964e523f3815e199195",
+      "verified_png_members": 11,
+      "crc_test_passed": true
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_05_COMICS_JEUX_19_PNG.zip",
+      "name": "YAUTJA_NECA_05_COMICS_JEUX_19_PNG.zip",
+      "active_png": 19,
+      "bytes": 43175539,
+      "sha256": "f145c1aa85ee9646884e31dfc924ef35a18be388e6f4cd07e735d6ad539665c0",
+      "verified_png_members": 19,
+      "crc_test_passed": true
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_06_VARIANTES_42_PNG.zip",
+      "name": "YAUTJA_NECA_06_VARIANTES_42_PNG.zip",
+      "active_png": 42,
+      "bytes": 101410285,
+      "sha256": "49af8247796905bb35ed6e270fe8283d4f09db95d1ee56fcd94d7132254c376e",
+      "verified_png_members": 42,
+      "crc_test_passed": true
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_NECA_07_CORRECTIONS_4_PNG.zip",
+      "name": "YAUTJA_NECA_07_CORRECTIONS_4_PNG.zip",
+      "active_png": 4,
+      "bytes": 9208583,
+      "sha256": "a48cd4969f5b921e120d19accee50b8a47c2abc4dbe8eca8d3a46e15455bb57a",
+      "verified_png_members": 4,
+      "crc_test_passed": true
+    }
+  ]
+}
