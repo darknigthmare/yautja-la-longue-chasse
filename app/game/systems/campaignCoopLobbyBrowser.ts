@@ -1,6 +1,7 @@
 import { withArchiveTransferLock } from "./archiveTransaction";
 import { loadCampaignSlots } from "./campaignSlots";
 import type { CampaignCoopExerciseCommand } from "./campaignCoopExercise";
+import { hostHandleRemoteV223, type CoopNetMessageV223, type CoopRemotePeerV223 } from "./campaignCoopNetV223";
 import {
   advanceCampaignCoopLobby, CAMPAIGN_COOP_LOBBY_KEY, parseCampaignCoopLobby,
   type CampaignCoopIdentity, type CampaignCoopLobby, type CampaignCoopLobbyCommand, type CampaignCoopLobbyResult,
@@ -122,4 +123,32 @@ export async function actOnBrowserCampaignCoopLobby(action: BrowserCampaignCoopA
   } catch {
     return { ok: false, reason: "unavailable" };
   }
+}
+
+/**
+ * V223 : l'hôte applique un message reçu d'un invité distant au salon de ce navigateur, sous le même verrou
+ * d'archive que les actions locales. Renvoie l'état du pair et la réponse à lui envoyer.
+ */
+export async function applyRemoteToBrowserLobbyV223(peer: CoopRemotePeerV223, raw: string):
+  Promise<{ peer: CoopRemotePeerV223; reply: CoopNetMessageV223 | null }> {
+  try {
+    const locked = await withArchiveTransferLock(() => {
+      const snapshot = readBrowserCampaignCoopLobby();
+      if (snapshot.unavailable) return { peer, reply: null };
+      const catalog = loadCampaignSlots(window.localStorage);
+      const owners = campaignCoopCandidates(catalog);
+      const out = hostHandleRemoteV223(snapshot.room, peer, raw, owners, Date.now());
+      if (out.room && out.room !== snapshot.room) window.localStorage.setItem(CAMPAIGN_COOP_LOBBY_KEY, JSON.stringify(out.room));
+      return { peer: out.peer, reply: out.reply };
+    });
+    return locked.acquired ? locked.value : { peer, reply: null };
+  } catch {
+    return { peer, reply: null };
+  }
+}
+
+/** V223 : empreinte d'un code d'invitation saisi par un invité distant (même format que le salon local). */
+export async function campaignCoopInvitationHashV223(code: string): Promise<string | null> {
+  const clean = code.toLowerCase().replace(/[\s-]/g, "");
+  return INVITATION.test(clean) ? hash(clean) : null;
 }
