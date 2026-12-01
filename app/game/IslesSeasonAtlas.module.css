@@ -1,0 +1,8 @@
+.atlas { max-width: 1040px; margin: 1rem auto; padding: 1rem; border: 1px solid var(--line, #475851); border-radius: .6rem; background: var(--panel, #17221e); color: #e4e9df; }
+.atlas summary { cursor: pointer; font-weight: bold; }
+.atlas label { display: grid; gap: .3rem; max-width: 30rem; }
+.atlas select { max-width: 100%; padding: .4rem; color: #e4e9df; background: #17221e; }
+.view { display: grid; grid-template-columns: minmax(6rem, 33%) minmax(0, 1fr); align-items: center; margin: .8rem 0; gap: 1rem; }
+.view img { width: 100%; height: auto; border-radius: .3rem; }
+.view h3 { color: #eedbb6; }
+.view p { line-height: 1.5; }
