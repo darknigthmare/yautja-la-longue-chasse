@@ -10,6 +10,7 @@ import {
 import { heritageMaskLabelV152, heritageWeaponLabelV152, normalizeHeritageV152 } from "./systems/heritageV152";
 import styles from "./HeritagePanelV152.module.css";
 import BlackGodSceneV207 from "./BlackGodSceneV207";
+import BlackGodEpilogueV222 from "./BlackGodEpilogueV222";
 
 export interface BlackGodSacrificeChoiceV162 { weaponId: WeaponId | null; maskId: BiomaskId | null; gesture: BlackGodGestureV162 }
 type Result = { ok: boolean; message: string };
@@ -109,7 +110,7 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
     <details><summary>Source</summary><ul>
       <li>{BLACK_GOD_SOURCE_V162.rank}</li><li>{BLACK_GOD_SOURCE_V162.threshold}</li><li>{BLACK_GOD_SOURCE_V162.canon}</li>
       <li>{BLACK_GOD_SOURCE_V162.heritage}</li><li>{BLACK_GOD_SOURCE_V162.epilogue}</li><li>{BLACK_GOD_SOURCE_V162.badBlood}</li>
-    </ul><p className={styles.note}>Accès après le titre Philosopher (L9) ; épreuve en texte (le combat 2,5D n’est pas produit) avec ses actions, ses parades et la limite de trois blessures ; accès depuis le Mausolée ; tentative non sauvegardée ; sauvegardes antérieures non chargeables après le sacrifice. En Hardcore, la défaite est une mort définitive (V220). Non implémenté : capacités de figure légendaire, scène d’épilogue, masque déposé au lieu de la fin de voie.</p></details>
+    </ul><p className={styles.note}>Accès après le titre Philosopher (L9) ; épreuve en texte (le combat 2,5D n’est pas produit) avec ses actions, ses parades et la limite de trois blessures ; accès depuis le Mausolée ; tentative non sauvegardée ; sauvegardes antérieures non chargeables après le sacrifice. En Hardcore, la défaite est une mort définitive (V220). L’épilogue R2-M060 se joue après le sacrifice (V222). Non implémenté : capacités de figure légendaire.</p></details>
   </section>;
 }
 
@@ -131,7 +132,8 @@ export function BlackGodChronicleClosedV162({ save, busy, onMainMenu }: { save: 
       <p className="eyebrow">{OUT_OF_CANON}</p>
       <div className="modal-actions"><button type="button" className="ghost-button" data-black-god-menu disabled={busy} onClick={onMainMenu}>Revenir au menu principal</button></div>
       <details><summary>Source</summary><ul><li>{BLACK_GOD_SOURCE_V162.rank}</li><li>{BLACK_GOD_SOURCE_V162.epilogue}</li></ul>
-        <p>La scène d’épilogue R2-M060 n’est pas produite : seul le geste choisi est inscrit.</p></details>
+        <p>L’épilogue R2-M060 se joue ici (V222, plan proposé) ; il n’écrit rien dans la chronique close.</p></details>
+      {state?.sacrifice && <BlackGodEpilogueV222 gesture={state.sacrifice.gesture} />}
     </div>
   </section>;
 }

@@ -167,4 +167,17 @@ export const ORIGIN_PROLOGUE_LAYOUTS_V219: Record<string, PrologueLayoutV219> = 
     rows: ["S.a.#..x..", "....=.....", "..m.#..r..", "....#.s..G"],
     objects: { a: { label: "Accompagner ton ami", opens: "=" }, m: { label: "Récupérer le matériel prêté" }, x: { label: "Atteindre le croisement", after: ["a"] },
       r: { label: "Proposer un rendez-vous daté", choices: ["A"], after: ["x"] }, s: { label: "Saluer sans promesse", choices: ["B"], after: ["x"] } } },
+  // ——— V222 · Épilogue R2-M060 « La longue chasse demeure », après le sacrifice du Black God (proposé) ———
+  // « Traverser son lieu actuel ; un dernier geste. » Un plan par geste choisi au sacrifice.
+  "R2-M060-partir": { brief: "Traverse la cité une dernière fois, jusqu’au seuil. Puis pars.",
+    rows: ["S..m#....G", "....=.....", ".t..#..p..", "....#....."],
+    objects: { m: { label: "Déposer le masque au mausolée", opens: "=" }, t: { label: "Toucher le registre des lignées" }, p: { label: "Regarder la cité une dernière fois", after: ["m"] } } },
+  "R2-M060-accueillir": { brief: "Traverse la cité jusqu’au foyer. Accueille ceux qui arrivent.",
+    rows: ["S..m#..j..", "....=.....", ".t..#.##.y", "....#....G"],
+    objects: { m: { label: "Déposer le masque au mausolée", opens: "=" }, t: { label: "Toucher le registre des lignées" },
+      j: { label: "Ouvrir la porte du foyer", after: ["m"] }, y: { label: "Accueillir le jeune chasseur", after: ["j"] } } },
+  "R2-M060-transmettre": { brief: "Traverse la cité jusqu’au râtelier. Transmets ce que tu portes.",
+    rows: ["S..m#.....", "....=..a..", ".t..#.##..", "....#.h..G"],
+    objects: { m: { label: "Déposer le masque au mausolée", opens: "=" }, t: { label: "Toucher le registre des lignées" },
+      a: { label: "Poser ton arme au râtelier", after: ["m"] }, h: { label: "Confier l’arme à l’héritier", after: ["a"] } } },
 };
