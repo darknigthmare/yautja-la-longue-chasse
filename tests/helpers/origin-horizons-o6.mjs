@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { qa } from "./elite-recognition-played-v175.mjs";
-import { continuationAdmissionO6 } from "./origin-continuation-o6.mjs";
+import { continuationAdmissionO6, playCompanionsO6M27 } from "./origin-continuation-o6.mjs";
 import { town } from "./origin-twilight-return-o6.mjs";
 
 export const terrain = town;
 export const horizons = qa.load("app/game/systems/originHorizonsO6.ts");
 
 export function horizonsAdmissionO6(withCourtyard = true) {
-  const save = continuationAdmissionO6("review", null);
+  const save = playCompanionsO6M27(continuationAdmissionO6("review", null));
   save.homeworldRegionV68 = null;
   save.homeworldPassageV67 = null;
   if (!withCourtyard) {

@@ -34,6 +34,9 @@ import type { TwilightReturnRecordO6 } from "./systems/originTwilightReturnO6";
 import type { HorizonsRecordO6 } from "./systems/originHorizonsO6";
 import { applyPathMissionActionV158, applySceneActionWithStockV158, buyMaterialV158, emptyPathObjectsV158, heldPathOriginalIdsV158, isFuturePathObjectsV158, normalizePathObjectsV158, trophyChooseWithOriginalsV158, type PathMissionActionV158, type PathPlaceContextV158 } from "./systems/pathObjectsV158";
 import { houseTransitionChooseV151, houseTransitionStepV151, isFutureOriginV151, originOfSaveV151 } from "./systems/originsV151";
+import OriginCompanionsPanelO6M27, { type O6M27ActionV217 } from "./OriginCompanionsPanelO6M27";
+import { o6M27ChooseV217, o6M27StepV217 } from "./systems/originCompanionsO6M27";
+import { rankAtLeastV149 } from "./systems/residenceV149";
 import { emptyResidenceLifeV150, guestsInSceneV150, inspectThresholdMarkV150, inviteGuestV150, isFutureResidenceLifeV150, normalizeResidenceLifeV150, readReminderV150, settleResidenceLifeV150 } from "./systems/residenceLifeV150";
 import { actMobility, mobilityTrophyHallSlots, type MobilityCommand } from "./systems/mobility/ledger";
 import {
@@ -3529,6 +3532,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!change.ok) return { ok: false, message: change.reason };
     const update = change.objects === objects ? { residenceScenesV154: change.scenes } : { residenceScenesV154: change.scenes, pathObjectsV158: change.objects };
     return persistSocialProgress(update) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a changé." };
+  }, [entry.ownerCreatedAt, persistSocialProgress]);
+  // V217 : O6-M27, gestes et choix écrits une fois dans originV151.consumed.
+  const originCompanionsActionV217 = useCallback((action: O6M27ActionV217): { ok: boolean; message: string } => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt) return { ok: false, message: "Session expirée." };
+    if (isFutureOriginV151(current.originV151)) return { ok: false, message: "Registre d’une version plus récente : rien n’est modifié." };
+    const origin = originOfSaveV151(current.originV151);
+    const elite = rankAtLeastV149(current.profile.rankId, "elite");
+    const change = action.kind === "step" ? o6M27StepV217(origin, action.step, elite) : o6M27ChooseV217(origin, action.choice, elite);
+    if (!change.ok) return { ok: false, message: change.reason };
+    return persistSocialProgress({ originV151: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a changé." };
   }, [entry.ownerCreatedAt, persistSocialProgress]);
   const originActionV151 = useCallback((action: { kind: "step"; index: number } | { kind: "choose"; choice: 0 | 1 }): { ok: boolean; message: string } => {
     const current = saveRef.current;
@@ -7425,6 +7439,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               place={{ atWorkshop: !trophyWorkshop && pendingTrophyCommit === null, region: null }}
               disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
               onAction={(action: PathMissionActionV158) => pathMissionActionV158(action, { atWorkshop: true, region: null })} />
+            <OriginCompanionsPanelO6M27 origin={save.originV151} eliteReached={rankAtLeastV149(save.profile.rankId, "elite")}
+              disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
+              onAction={originCompanionsActionV217} />
             <OriginEndingPanelV170 origin={save.originV151} rankId={save.profile.rankId} departure={noviceDeparture} atWorkshop={!trophyWorkshop && pendingTrophyCommit === null}
               disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
               onAction={originEndingActionV170} />

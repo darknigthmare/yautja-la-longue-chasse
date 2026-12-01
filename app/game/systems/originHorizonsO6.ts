@@ -1,4 +1,5 @@
 import type { SaveGame } from "../types";
+import { o6M28UnlockedV217 } from "./originCompanionsO6M27";
 import { completedEliteClanRites } from "./eliteClanRitesV175";
 import { normalizeHomeworldCheckpointV77, type HomeworldCheckpointV77 } from "./homeworldCheckpointV77";
 import { homeworldCivicWalkableV80 } from "./homeworldCivicWorldV80";
@@ -78,6 +79,8 @@ export function horizonMissionStageO6(save: SaveGame): "approach" | "preparation
   if (!hasHorizonWitnessO6(save) || !origin || origin.ending?.endingChoiceConfirmed) return null;
   if (horizonRecommendationO6(origin.horizonsO6)) return "workshop";
   if (origin.ending?.selectionVisited && origin.consumed.includes("O6-M29:visited")) return null;
+  // V217 : O6-M28 a pour entrée « O6-M27 résolue » (originCompanionsO6M27).
+  if (!o6M28UnlockedV217(origin)) return null;
   return origin.horizonsO6 ? "preparations" : "approach";
 }
 
