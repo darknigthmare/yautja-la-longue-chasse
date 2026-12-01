@@ -50,6 +50,155 @@
     "rig": "/game/customisation/biomasks/comics/ahab/oldschool/rig.png"
   },
   {
+    "id": "legacy-game-2002-avp2-primal-hunt",
+    "label": "Ancient (LV-1201)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens versus Predator 2: Primal Hunt (Third Law, 2002)",
+    "source": "https://avp.fandom.com/wiki/Ancient_Predator_(LV-1201)",
+    "references": [
+      "https://static.wikia.nocookie.net/avp/images/0/04/AvP2AncientPred.jpg/revision/latest",
+      "https://static.wikia.nocookie.net/avp/images/d/d8/Avp2anciemt.jpg/revision/latest",
+      "https://static.wikia.nocookie.net/avp/images/3/3c/AncientPred.jpg/revision/latest"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/jeu/F.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Coque frontale reconstruite.",
+        "width": 458,
+        "height": 525
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/jeu/SR.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 520,
+        "height": 520
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/jeu/SL.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 519,
+        "height": 507
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/jeu/interieur.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Garniture intérieure reconstruite, sans référence directe.",
+        "width": 508,
+        "height": 551
+      }
+    ],
+    "placement": {
+      "x": 115.1623,
+      "y": 21.0659,
+      "width": 69.6755,
+      "height": 79.8682
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-2002-avp2-primal-hunt",
+    "label": "Ancient (LV-1201)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens versus Predator 2: Primal Hunt (Third Law, 2002)",
+    "source": "https://avp.fandom.com/wiki/Ancient_Predator_(LV-1201)",
+    "references": [
+      "https://static.wikia.nocookie.net/avp/images/0/04/AvP2AncientPred.jpg/revision/latest",
+      "https://static.wikia.nocookie.net/avp/images/d/d8/Avp2anciemt.jpg/revision/latest",
+      "https://static.wikia.nocookie.net/avp/images/3/3c/AncientPred.jpg/revision/latest"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/F.png",
+        "notes": "Hommage au rendu 3D PC de 2002. Coque frontale reconstruite.",
+        "width": 473,
+        "height": 591
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/SR.png",
+        "notes": "Hommage au rendu 3D PC de 2002. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 467,
+        "height": 600
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/SL.png",
+        "notes": "Hommage au rendu 3D PC de 2002. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 470,
+        "height": 614
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/interieur.png",
+        "notes": "Hommage au rendu 3D PC de 2002. Garniture intérieure reconstruite, sans référence directe.",
+        "width": 507,
+        "height": 600
+      }
+    ],
+    "placement": {
+      "x": 118.2692,
+      "y": 21.3533,
+      "width": 63.4615,
+      "height": 79.2934
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/rig.png"
+  },
+  {
+    "id": "phg-biomask-phganubis-anubis",
+    "label": "Anubis",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phganubis-anubis/jeu/F.png",
+        "notes": "Coque PHG noire et or aux oreilles dressées. Face redessinée.",
+        "width": 276,
+        "height": 561
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phganubis-anubis/jeu/SR.png",
+        "notes": "Coque PHG noire et or aux oreilles dressées. Volume latéral reconstitué.",
+        "width": 340,
+        "height": 564
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phganubis-anubis/jeu/SL.png",
+        "notes": "Coque PHG noire et or aux oreilles dressées. Volume latéral reconstitué.",
+        "width": 341,
+        "height": 586
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phganubis-anubis/jeu/interieur.png",
+        "notes": "Coque PHG noire et or aux oreilles dressées. Intérieur reconstitué sans référence de cette face.",
+        "width": 316,
+        "height": 605
+      }
+    ],
+    "placement": {
+      "x": 131.216,
+      "y": 22.8194,
+      "width": 37.5681,
+      "height": 76.3612
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phganubis-anubis/jeu/rig.png",
+    "officialIds": [
+      "biomask-phganubis-anubis"
+    ]
+  },
+  {
     "id": "comics-race-war",
     "label": "Chasseur de Race War",
     "edition": "jeu",
@@ -352,6 +501,106 @@
     "rig": "/game/customisation/biomasks/comics/dachande/oldschool/rig.png"
   },
   {
+    "id": "legacy-game-2010-avp-dark",
+    "label": "Dark",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator (Rebellion, 2010)",
+    "source": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
+    "references": [
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2010/02/skins_predator_dark.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-022.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-023.jpg"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-dark/jeu/F.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Coque frontale reconstruite.",
+        "width": 382,
+        "height": 546
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-dark/jeu/SR.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 423,
+        "height": 573
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-dark/jeu/SL.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 408,
+        "height": 542
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-dark/jeu/interieur.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Garniture intérieure reconstruite, sans référence directe.",
+        "width": 423,
+        "height": 571
+      }
+    ],
+    "placement": {
+      "x": 122.1304,
+      "y": 21.1654,
+      "width": 55.7393,
+      "height": 79.6693
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2010-avp-dark/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-2010-avp-dark",
+    "label": "Dark",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator (Rebellion, 2010)",
+    "source": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
+    "references": [
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2010/02/skins_predator_dark.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-022.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-023.jpg"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-dark/oldschool/F.png",
+        "notes": "Hommage au rendu 3D de 2010. Coque frontale reconstruite.",
+        "width": 484,
+        "height": 637
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-dark/oldschool/SR.png",
+        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 480,
+        "height": 630
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-dark/oldschool/SL.png",
+        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 483,
+        "height": 630
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-dark/oldschool/interieur.png",
+        "notes": "Hommage au rendu 3D de 2010. Garniture intérieure reconstruite, sans référence directe.",
+        "width": 492,
+        "height": 631
+      }
+    ],
+    "placement": {
+      "x": 120,
+      "y": 21.5165,
+      "width": 60,
+      "height": 78.9669
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2010-avp-dark/oldschool/rig.png"
+  },
+  {
     "id": "phg-default",
     "label": "Default (PHG)",
     "edition": "jeu",
@@ -405,6 +654,55 @@
     "rig": "/game/customisation/biomasks/phg/default/jeu/rig.png",
     "officialIds": [
       "biomask-phg10-default-phg"
+    ]
+  },
+  {
+    "id": "figure-biomask-necadek-dek-bone-bison",
+    "label": "Dek — Bone Bison",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "NECA · Predator: Badlands",
+    "source": "https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-dek-bone-bison-armor-7-inch-scale-action-figure",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/biomask-necadek-dek-bone-bison/jeu/F.png",
+        "notes": "Masque amovible vert de l’édition NECA Bone Bison Armor. Face redessinée.",
+        "width": 422,
+        "height": 488
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/figure/biomask-necadek-dek-bone-bison/jeu/SR.png",
+        "notes": "Masque amovible vert de l’édition NECA Bone Bison Armor. Volume latéral reconstitué.",
+        "width": 432,
+        "height": 487
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/figure/biomask-necadek-dek-bone-bison/jeu/SL.png",
+        "notes": "Masque amovible vert de l’édition NECA Bone Bison Armor. Volume latéral reconstitué.",
+        "width": 418,
+        "height": 490
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/figure/biomask-necadek-dek-bone-bison/jeu/interieur.png",
+        "notes": "Masque amovible vert de l’édition NECA Bone Bison Armor. Intérieur reconstitué sans référence de cette face.",
+        "width": 444,
+        "height": 493
+      }
+    ],
+    "placement": {
+      "x": 116.8933,
+      "y": 22.7155,
+      "width": 66.2134,
+      "height": 76.569
+    },
+    "rig": "/game/customisation/biomasks/figure/biomask-necadek-dek-bone-bison/jeu/rig.png",
+    "officialIds": [
+      "biomask-necadek-dek-bone-bison"
     ]
   },
   {
@@ -508,6 +806,55 @@
     "rig": "/game/customisation/biomasks/comics/djinn-kandahar/oldschool/rig.png"
   },
   {
+    "id": "phg-biomask-phg10-eclipse",
+    "label": "Eclipse",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-eclipse/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 315,
+        "height": 413
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-eclipse/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 293,
+        "height": 402
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-eclipse/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 293,
+        "height": 403
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-eclipse/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 346,
+        "height": 408
+      }
+    ],
+    "placement": {
+      "x": 120.5424,
+      "y": 22.3778,
+      "width": 58.9152,
+      "height": 77.2444
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg10-eclipse/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg10-eclipse"
+    ]
+  },
+  {
     "id": "comics-enforcer-bad-blood",
     "label": "Enforcer",
     "edition": "jeu",
@@ -556,6 +903,104 @@
       "height": 94
     },
     "rig": "/game/customisation/biomasks/comics/enforcer-bad-blood/oldschool/rig.png"
+  },
+  {
+    "id": "phg-biomask-phgfather-father-njohrr",
+    "label": "Father / Njohrr",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/the-father-predator-joins-the-hunt/37649",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phgfather-father-njohrr/jeu/F.png",
+        "notes": "Version PHG, ramure et bronze repris du visuel d’IllFonic. Face redessinée.",
+        "width": 622,
+        "height": 549
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phgfather-father-njohrr/jeu/SR.png",
+        "notes": "Version PHG, ramure et bronze repris du visuel d’IllFonic. Volume latéral reconstitué.",
+        "width": 442,
+        "height": 544
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phgfather-father-njohrr/jeu/SL.png",
+        "notes": "Version PHG, ramure et bronze repris du visuel d’IllFonic. Volume latéral reconstitué.",
+        "width": 478,
+        "height": 572
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phgfather-father-njohrr/jeu/interieur.png",
+        "notes": "Version PHG, ramure et bronze repris du visuel d’IllFonic. Intérieur reconstitué sans référence de cette face.",
+        "width": 626,
+        "height": 581
+      }
+    ],
+    "placement": {
+      "x": 106.7147,
+      "y": 22.803,
+      "width": 86.71,
+      "height": 76.5335
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phgfather-father-njohrr/jeu/rig.png",
+    "officialIds": [
+      "biomask-phgfather-father-njohrr"
+    ]
+  },
+  {
+    "id": "film-film-prey-2022-biomask-feral-masque-en-materiaux-organiques",
+    "label": "Feral — Prey",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Prey (2022)",
+    "source": "https://www.looper.com/img/gallery/the-most-brutal-deaths-in-prey/intro-1659718308.jpg",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/film/film-prey-2022-biomask-feral-masque-en-materiaux-organiques/jeu/F.png",
+        "notes": "Masque organique d’après un photogramme de Prey. Face redessinée.",
+        "width": 457,
+        "height": 539
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/film/film-prey-2022-biomask-feral-masque-en-materiaux-organiques/jeu/SR.png",
+        "notes": "Masque organique d’après un photogramme de Prey. Volume latéral reconstitué.",
+        "width": 485,
+        "height": 534
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/film/film-prey-2022-biomask-feral-masque-en-materiaux-organiques/jeu/SL.png",
+        "notes": "Masque organique d’après un photogramme de Prey. Volume latéral reconstitué.",
+        "width": 478,
+        "height": 557
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/film/film-prey-2022-biomask-feral-masque-en-materiaux-organiques/jeu/interieur.png",
+        "notes": "Masque organique d’après un photogramme de Prey. Intérieur reconstitué sans référence de cette face.",
+        "width": 521,
+        "height": 532
+      }
+    ],
+    "placement": {
+      "x": 117.6749,
+      "y": 22.7911,
+      "width": 64.7921,
+      "height": 76.4178
+    },
+    "rig": "/game/customisation/biomasks/film/film-prey-2022-biomask-feral-masque-en-materiaux-organiques/jeu/rig.png",
+    "officialIds": [
+      "film-prey-2022-biomask-feral-masque-en-materiaux-organiques"
+    ]
   },
   {
     "id": "comics-forest-devil",
@@ -705,6 +1150,55 @@
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/golden-angel-cover/oldschool/rig.png"
+  },
+  {
+    "id": "film-film-kok-2025-biomask-chasseur-viking-masque",
+    "label": "Grendel — Le Bouclier",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Killer of Killers (2025)",
+    "source": "https://www.avpcentral.com/images/viking-killer-predator/viking-killer-predator-masked-og.webp",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-viking-masque/jeu/F.png",
+        "notes": "Version du film d’animation Killer of Killers. Silhouette ouverte devant les mandibules. Face redessinée.",
+        "width": 450,
+        "height": 555
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-viking-masque/jeu/SR.png",
+        "notes": "Version du film d’animation Killer of Killers. Silhouette ouverte devant les mandibules. Volume latéral reconstitué.",
+        "width": 435,
+        "height": 550
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-viking-masque/jeu/SL.png",
+        "notes": "Version du film d’animation Killer of Killers. Silhouette ouverte devant les mandibules. Volume latéral reconstitué.",
+        "width": 423,
+        "height": 580
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-viking-masque/jeu/interieur.png",
+        "notes": "Version du film d’animation Killer of Killers. Silhouette ouverte devant les mandibules. Intérieur reconstitué sans référence de cette face.",
+        "width": 449,
+        "height": 568
+      }
+    ],
+    "placement": {
+      "x": 118.9798,
+      "y": 22.6728,
+      "width": 62.0404,
+      "height": 76.5165
+    },
+    "rig": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-viking-masque/jeu/rig.png",
+    "officialIds": [
+      "film-kok-2025-biomask-chasseur-viking-masque"
+    ]
   },
   {
     "id": "phg-haze",
@@ -911,6 +1405,385 @@
     "rig": "/game/customisation/biomasks/legacy/game-1994-arcade-hunter/oldschool/rig.png"
   },
   {
+    "id": "legacy-game-2010-avp-hunter",
+    "label": "Hunter / Celtic",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator (Rebellion, 2010)",
+    "source": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
+    "references": [
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2010/02/skins_predator_hunter.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-024.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-025.jpg"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/jeu/F.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Coque frontale reconstruite. Présentation du costume Hunter du jeu de 2010, dérivé de la coque de Celtic (2004).",
+        "width": 401,
+        "height": 549
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/jeu/SR.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Présentation du costume Hunter du jeu de 2010, dérivé de la coque de Celtic (2004).",
+        "width": 438,
+        "height": 547
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/jeu/SL.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Présentation du costume Hunter du jeu de 2010, dérivé de la coque de Celtic (2004).",
+        "width": 457,
+        "height": 579
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/jeu/interieur.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Garniture intérieure reconstruite, sans référence directe. Présentation du costume Hunter du jeu de 2010, dérivé de la coque de Celtic (2004).",
+        "width": 439,
+        "height": 585
+      }
+    ],
+    "placement": {
+      "x": 120.9139,
+      "y": 21.1789,
+      "width": 58.1721,
+      "height": 79.6422
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-2010-avp-hunter",
+    "label": "Hunter / Celtic",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator (Rebellion, 2010)",
+    "source": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
+    "references": [
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2010/02/skins_predator_hunter.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-024.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-025.jpg"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/oldschool/F.png",
+        "notes": "Hommage au rendu 3D de 2010. Coque frontale reconstruite. Présentation du costume Hunter du jeu de 2010, dérivé de la coque de Celtic (2004).",
+        "width": 414,
+        "height": 588
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/oldschool/SR.png",
+        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Présentation du costume Hunter du jeu de 2010, dérivé de la coque de Celtic (2004).",
+        "width": 397,
+        "height": 584
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/oldschool/SL.png",
+        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Présentation du costume Hunter du jeu de 2010, dérivé de la coque de Celtic (2004).",
+        "width": 404,
+        "height": 604
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/oldschool/interieur.png",
+        "notes": "Hommage au rendu 3D de 2010. Garniture intérieure reconstruite, sans référence directe. Présentation du costume Hunter du jeu de 2010, dérivé de la coque de Celtic (2004).",
+        "width": 425,
+        "height": 603
+      }
+    ],
+    "placement": {
+      "x": 122.0773,
+      "y": 21.3417,
+      "width": 55.8453,
+      "height": 79.3165
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/oldschool/rig.png"
+  },
+  {
+    "id": "phg-biomask-phg10-immortal",
+    "label": "Immortal",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-immortal/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 328,
+        "height": 408
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-immortal/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 325,
+        "height": 410
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-immortal/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 323,
+        "height": 409
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-immortal/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 365,
+        "height": 407
+      }
+    ],
+    "placement": {
+      "x": 118.9394,
+      "y": 22.3636,
+      "width": 62.1212,
+      "height": 77.2727
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg10-immortal/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg10-immortal"
+    ]
+  },
+  {
+    "id": "phg-biomask-phg10-inferno",
+    "label": "Inferno",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-inferno/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 335,
+        "height": 420
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-inferno/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 321,
+        "height": 420
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-inferno/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 321,
+        "height": 421
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-inferno/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 348,
+        "height": 420
+      }
+    ],
+    "placement": {
+      "x": 119.2096,
+      "y": 22.3971,
+      "width": 61.5809,
+      "height": 77.2059
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg10-inferno/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg10-inferno"
+    ]
+  },
+  {
+    "id": "phg-biomask-phgjotun-jotun",
+    "label": "Jotun",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phgjotun-jotun/jeu/F.png",
+        "notes": "Version PHG, avec ses joues ouvertes. Face redessinée.",
+        "width": 470,
+        "height": 541
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phgjotun-jotun/jeu/SR.png",
+        "notes": "Version PHG, avec ses joues ouvertes. Volume latéral reconstitué.",
+        "width": 446,
+        "height": 534
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phgjotun-jotun/jeu/SL.png",
+        "notes": "Version PHG, avec ses joues ouvertes. Volume latéral reconstitué.",
+        "width": 465,
+        "height": 584
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phgjotun-jotun/jeu/interieur.png",
+        "notes": "Version PHG, avec ses joues ouvertes. Intérieur reconstitué sans référence de cette face.",
+        "width": 509,
+        "height": 570
+      }
+    ],
+    "placement": {
+      "x": 116.8079,
+      "y": 22.7938,
+      "width": 66.3842,
+      "height": 76.4124
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phgjotun-jotun/jeu/rig.png",
+    "officialIds": [
+      "biomask-phgjotun-jotun"
+    ]
+  },
+  {
+    "id": "phg-biomask-phg10-journeyman",
+    "label": "Journeyman",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-journeyman/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 330,
+        "height": 414
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-journeyman/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 325,
+        "height": 420
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-journeyman/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 329,
+        "height": 420
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-journeyman/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 352,
+        "height": 415
+      }
+    ],
+    "placement": {
+      "x": 119.2164,
+      "y": 22.3806,
+      "width": 61.5672,
+      "height": 77.2388
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg10-journeyman/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg10-journeyman"
+    ]
+  },
+  {
+    "id": "film-film-badlands-2025-biomask-kwei-casque-et-silhouette",
+    "label": "Kwei · photogramme de Badlands",
+    "edition": "photogramme",
+    "editionLabel": "Photogramme du film",
+    "work": "Predator: Badlands (2025)",
+    "source": "https://www.avpcentral.com/images/kwei-predator/kwei-bio-mask.webp",
+    "references": [],
+    "views": [
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/film/film-badlands-2025-biomask-kwei-casque-et-silhouette/photogramme/angle-reference.png",
+        "notes": "Détourage de la partie visible du biomask dans le photogramme. Le visage est tourné vers la droite de l’image. L’ombre et l’éclairage rouge limitent la lecture du côté gauche de l’image et du bord inférieur.",
+        "width": 366,
+        "height": 446
+      }
+    ],
+    "placement": null
+  },
+  {
+    "id": "legacy-game-2005-cj-long-spear",
+    "label": "Long Spear — Concrete Jungle (2005)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Concrete Jungle (2005)",
+    "source": "https://www.avpcentral.com/images/long-spear-predator/long-spear-predator-hero.webp",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2005-cj-long-spear/jeu/F.png",
+        "notes": "Les deux vues de cinématique documentent la demi-coque et le groupe asymétrique de capteurs roses. Projection frontale redessinée.",
+        "width": 507,
+        "height": 646
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2005-cj-long-spear/jeu/SR.png",
+        "notes": "Les deux vues de cinématique documentent la demi-coque et le groupe asymétrique de capteurs roses. Trois-quarts reconstitué.",
+        "width": 453,
+        "height": 494
+      }
+    ],
+    "placement": {
+      "x": 120.1061,
+      "y": 22.9104,
+      "width": 59.7877,
+      "height": 76.1792
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2005-cj-long-spear/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-2005-cj-long-spear",
+    "label": "Long Spear — Concrete Jungle (2005)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Concrete Jungle (2005)",
+    "source": "https://www.avpcentral.com/images/long-spear-predator/long-spear-predator-hero.webp",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2005-cj-long-spear/oldschool/F.png",
+        "notes": "Les deux vues de cinématique documentent la demi-coque et le groupe asymétrique de capteurs roses. Projection frontale redessinée.",
+        "width": 509,
+        "height": 646
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2005-cj-long-spear/oldschool/SR.png",
+        "notes": "Les deux vues de cinématique documentent la demi-coque et le groupe asymétrique de capteurs roses. Trois-quarts reconstitué.",
+        "width": 450,
+        "height": 483
+      }
+    ],
+    "placement": {
+      "x": 119.9882,
+      "y": 22.9104,
+      "width": 60.0236,
+      "height": 76.1792
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2005-cj-long-spear/oldschool/rig.png"
+  },
+  {
     "id": "legacy-biomask-avp2010-lord-avp-2010",
     "label": "Lord",
     "edition": "jeu",
@@ -1060,6 +1933,449 @@
     "rig": "/game/customisation/biomasks/phg/biomask-phg28-mors/jeu/rig.png",
     "officialIds": [
       "biomask-phg28-mors"
+    ]
+  },
+  {
+    "id": "phg-biomask-phg10-nocturne",
+    "label": "Nocturne",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-nocturne/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 309,
+        "height": 386
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-nocturne/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 286,
+        "height": 383
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-nocturne/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 288,
+        "height": 382
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-nocturne/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 330,
+        "height": 383
+      }
+    ],
+    "placement": {
+      "x": 119.0174,
+      "y": 22.2968,
+      "width": 61.9652,
+      "height": 77.4064
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg10-nocturne/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg10-nocturne"
+    ]
+  },
+  {
+    "id": "phg-biomask-phgoni-oni",
+    "label": "Oni",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phgoni-oni/jeu/F.png",
+        "notes": "Version PHG du chasseur. Face redessinée.",
+        "width": 383,
+        "height": 534
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phgoni-oni/jeu/SR.png",
+        "notes": "Version PHG du chasseur. Volume latéral reconstitué.",
+        "width": 413,
+        "height": 535
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phgoni-oni/jeu/SL.png",
+        "notes": "Version PHG du chasseur. Volume latéral reconstitué.",
+        "width": 411,
+        "height": 568
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phgoni-oni/jeu/interieur.png",
+        "notes": "Version PHG du chasseur. Intérieur reconstitué sans référence de cette face.",
+        "width": 433,
+        "height": 540
+      }
+    ],
+    "placement": {
+      "x": 122.5906,
+      "y": 22.7844,
+      "width": 54.8187,
+      "height": 76.4313
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phgoni-oni/jeu/rig.png",
+    "officialIds": [
+      "biomask-phgoni-oni"
+    ]
+  },
+  {
+    "id": "film-film-kok-2025-biomask-chasseur-feodal-masque",
+    "label": "Oni — Le Sabre",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Killer of Killers (2025)",
+    "source": "https://www.avpcentral.com/images/samurai-killer-predator/samurai-killer-weapons.webp",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-feodal-masque/jeu/F.png",
+        "notes": "Version du film d’animation Killer of Killers. Face redessinée.",
+        "width": 346,
+        "height": 509
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-feodal-masque/jeu/SR.png",
+        "notes": "Version du film d’animation Killer of Killers. Volume latéral reconstitué.",
+        "width": 364,
+        "height": 522
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-feodal-masque/jeu/SL.png",
+        "notes": "Version du film d’animation Killer of Killers. Volume latéral reconstitué.",
+        "width": 374,
+        "height": 533
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-feodal-masque/jeu/interieur.png",
+        "notes": "Version du film d’animation Killer of Killers. Intérieur reconstitué sans référence de cette face.",
+        "width": 379,
+        "height": 512
+      }
+    ],
+    "placement": {
+      "x": 123.998,
+      "y": 22.7485,
+      "width": 52.004,
+      "height": 76.503
+    },
+    "rig": "/game/customisation/biomasks/film/film-kok-2025-biomask-chasseur-feodal-masque/jeu/rig.png",
+    "officialIds": [
+      "film-kok-2025-biomask-chasseur-feodal-masque"
+    ]
+  },
+  {
+    "id": "phg-biomask-phg10-phalanx",
+    "label": "Phalanx",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phalanx/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 325,
+        "height": 399
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phalanx/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 288,
+        "height": 388
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phalanx/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 289,
+        "height": 389
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phalanx/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 359,
+        "height": 387
+      }
+    ],
+    "placement": {
+      "x": 118.5078,
+      "y": 22.3372,
+      "width": 62.9845,
+      "height": 77.3256
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg10-phalanx/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg10-phalanx"
+    ]
+  },
+  {
+    "id": "phg-biomask-phg10-phoenix",
+    "label": "Phoenix",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 282,
+        "height": 422
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 311,
+        "height": 413
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 315,
+        "height": 413
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 290,
+        "height": 424
+      }
+    ],
+    "placement": {
+      "x": 124.2073,
+      "y": 22.4024,
+      "width": 51.5854,
+      "height": 77.1951
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg10-phoenix"
+    ]
+  },
+  {
+    "id": "phg-biomask-phg10-plague",
+    "label": "Plague",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-plague/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 297,
+        "height": 419
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-plague/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 304,
+        "height": 413
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-plague/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 306,
+        "height": 413
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-plague/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 309,
+        "height": 414
+      }
+    ],
+    "placement": {
+      "x": 122.6351,
+      "y": 22.3943,
+      "width": 54.7297,
+      "height": 77.2113
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg10-plague/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg10-plague"
+    ]
+  },
+  {
+    "id": "legacy-game-2001-avp2",
+    "label": "Prince (LV-1201)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens versus Predator 2 (Monolith, 2001)",
+    "source": "https://avp.fandom.com/wiki/Prince",
+    "references": [
+      "https://static.wikia.nocookie.net/avp/images/b/b1/PrincePredator01.jpg/revision/latest",
+      "https://static.wikia.nocookie.net/avp/images/9/9b/PrincePredator02jpg.jpeg/revision/latest",
+      "https://static.wikia.nocookie.net/avp/images/e/ea/Prince.jpg/revision/latest"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2001-avp2/jeu/F.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Coque frontale reconstruite.",
+        "width": 519,
+        "height": 552
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2001-avp2/jeu/SR.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 588,
+        "height": 499
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2001-avp2/jeu/SL.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 585,
+        "height": 510
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2001-avp2/jeu/interieur.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Garniture intérieure reconstruite, sans référence directe.",
+        "width": 569,
+        "height": 546
+      }
+    ],
+    "placement": {
+      "x": 112.5721,
+      "y": 21.1923,
+      "width": 74.8558,
+      "height": 79.6154
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2001-avp2/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-2001-avp2",
+    "label": "Prince (LV-1201)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens versus Predator 2 (Monolith, 2001)",
+    "source": "https://avp.fandom.com/wiki/Prince",
+    "references": [
+      "https://static.wikia.nocookie.net/avp/images/b/b1/PrincePredator01.jpg/revision/latest",
+      "https://static.wikia.nocookie.net/avp/images/9/9b/PrincePredator02jpg.jpeg/revision/latest",
+      "https://static.wikia.nocookie.net/avp/images/e/ea/Prince.jpg/revision/latest"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/F.png",
+        "notes": "Hommage au rendu 3D PC de 2001. Coque frontale reconstruite.",
+        "width": 441,
+        "height": 565
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/SR.png",
+        "notes": "Hommage au rendu 3D PC de 2001. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 427,
+        "height": 536
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/SL.png",
+        "notes": "Hommage au rendu 3D PC de 2001. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "width": 427,
+        "height": 563
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/interieur.png",
+        "notes": "Hommage au rendu 3D PC de 2001. Garniture intérieure reconstruite, sans référence directe.",
+        "width": 452,
+        "height": 573
+      }
+    ],
+    "placement": {
+      "x": 118.9728,
+      "y": 21.2486,
+      "width": 62.0544,
+      "height": 79.5028
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/rig.png"
+  },
+  {
+    "id": "phg-biomask-phg10-prophet",
+    "label": "Prophet",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-prophet/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 289,
+        "height": 415
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-prophet/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 290,
+        "height": 404
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-prophet/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 289,
+        "height": 405
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-prophet/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 312,
+        "height": 420
+      }
+    ],
+    "placement": {
+      "x": 123.1079,
+      "y": 22.3834,
+      "width": 53.7841,
+      "height": 77.2333
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg10-prophet/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg10-prophet"
     ]
   },
   {
@@ -1215,6 +2531,119 @@
     "officialIds": [
       "biomask-phg28-salamander"
     ]
+  },
+  {
+    "id": "figure-biomask-necasamurai-samurai-phg-neca",
+    "label": "Samurai — figurine PHG / NECA",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "NECA · Predator: Hunting Grounds",
+    "source": "https://store.necaonline.com/products/predator-hunting-grounds-ultimate-samurai-predator-7-inch-scale-action-figure",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/biomask-necasamurai-samurai-phg-neca/jeu/F.png",
+        "notes": "D’après les photos de la figurine NECA, avec cimier doré et menpō rouge. Face redessinée.",
+        "width": 503,
+        "height": 539
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/figure/biomask-necasamurai-samurai-phg-neca/jeu/SR.png",
+        "notes": "D’après les photos de la figurine NECA, avec cimier doré et menpō rouge. Volume latéral reconstitué.",
+        "width": 503,
+        "height": 548
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/figure/biomask-necasamurai-samurai-phg-neca/jeu/SL.png",
+        "notes": "D’après les photos de la figurine NECA, avec cimier doré et menpō rouge. Volume latéral reconstitué.",
+        "width": 493,
+        "height": 553
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/figure/biomask-necasamurai-samurai-phg-neca/jeu/interieur.png",
+        "notes": "D’après les photos de la figurine NECA, avec cimier doré et menpō rouge. Intérieur reconstitué sans référence de cette face.",
+        "width": 515,
+        "height": 512
+      }
+    ],
+    "placement": {
+      "x": 114.414,
+      "y": 22.7911,
+      "width": 71.3138,
+      "height": 76.4178
+    },
+    "rig": "/game/customisation/biomasks/figure/biomask-necasamurai-samurai-phg-neca/jeu/rig.png",
+    "officialIds": [
+      "biomask-necasamurai-samurai-phg-neca"
+    ]
+  },
+  {
+    "id": "legacy-game-2005-cj-scarface",
+    "label": "Scarface — Concrete Jungle (2005)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Concrete Jungle (2005)",
+    "source": "https://static.wikia.nocookie.net/avp/images/1/1c/Scarface_profile.PNG/revision/latest?cb=20121217193850",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2005-cj-scarface/jeu/F.png",
+        "notes": "Le modèle du costume Concrete Jungle et la photographie de la sculpture licenciée servent de références. Projection frontale redessinée.",
+        "width": 467,
+        "height": 642
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2005-cj-scarface/jeu/SR.png",
+        "notes": "Le modèle du costume Concrete Jungle et la photographie de la sculpture licenciée servent de références. Trois-quarts reconstitué.",
+        "width": 457,
+        "height": 641
+      }
+    ],
+    "placement": {
+      "x": 122.2903,
+      "y": 22.9066,
+      "width": 55.4193,
+      "height": 76.1867
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2005-cj-scarface/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-2005-cj-scarface",
+    "label": "Scarface — Concrete Jungle (2005)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Concrete Jungle (2005)",
+    "source": "https://static.wikia.nocookie.net/avp/images/1/1c/Scarface_profile.PNG/revision/latest?cb=20121217193850",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2005-cj-scarface/oldschool/F.png",
+        "notes": "Le modèle du costume Concrete Jungle et la photographie de la sculpture licenciée servent de références. Projection frontale redessinée.",
+        "width": 454,
+        "height": 623
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2005-cj-scarface/oldschool/SR.png",
+        "notes": "Le modèle du costume Concrete Jungle et la photographie de la sculpture licenciée servent de références. Trois-quarts reconstitué.",
+        "width": 441,
+        "height": 624
+      }
+    ],
+    "placement": {
+      "x": 122.2268,
+      "y": 22.8883,
+      "width": 55.5465,
+      "height": 76.2235
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2005-cj-scarface/oldschool/rig.png"
   },
   {
     "id": "legacy-biomask-avp2010-serpent-alien-avp-2010-precommande",
@@ -1583,6 +3012,55 @@
     ]
   },
   {
+    "id": "film-film-predators-2010-biomask-tracker-silhouette-de-masque",
+    "label": "Tracker — Predators",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predators (2010)",
+    "source": "https://www.collectiblesdirect.co.uk/predators-replica-1-1-the-tracker-mask.html",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/film/film-predators-2010-biomask-tracker-silhouette-de-masque/jeu/F.png",
+        "notes": "Référence de forme, reproduction licenciée Sideshow et KNB du masque de cinéma. La source photographiée est la réplique. Face redessinée.",
+        "width": 471,
+        "height": 580
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/film/film-predators-2010-biomask-tracker-silhouette-de-masque/jeu/SR.png",
+        "notes": "Référence de forme, reproduction licenciée Sideshow et KNB du masque de cinéma. La source photographiée est la réplique. Volume latéral reconstitué.",
+        "width": 484,
+        "height": 584
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/film/film-predators-2010-biomask-tracker-silhouette-de-masque/jeu/SL.png",
+        "notes": "Référence de forme, reproduction licenciée Sideshow et KNB du masque de cinéma. La source photographiée est la réplique. Volume latéral reconstitué.",
+        "width": 488,
+        "height": 615
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/film/film-predators-2010-biomask-tracker-silhouette-de-masque/jeu/interieur.png",
+        "notes": "Référence de forme, reproduction licenciée Sideshow et KNB du masque de cinéma. La source photographiée est la réplique. Intérieur reconstitué sans référence de cette face.",
+        "width": 549,
+        "height": 621
+      }
+    ],
+    "placement": {
+      "x": 119.0132,
+      "y": 22.8421,
+      "width": 61.9737,
+      "height": 76.3158
+    },
+    "rig": "/game/customisation/biomasks/film/film-predators-2010-biomask-tracker-silhouette-de-masque/jeu/rig.png",
+    "officialIds": [
+      "film-predators-2010-biomask-tracker-silhouette-de-masque"
+    ]
+  },
+  {
     "id": "legacy-game-1994-arcade-warrior",
     "label": "Warrior · Capcom",
     "edition": "jeu",
@@ -1679,5 +3157,203 @@
       "height": 79.1594
     },
     "rig": "/game/customisation/biomasks/legacy/game-1994-arcade-warrior/oldschool/rig.png"
+  },
+  {
+    "id": "legacy-game-2010-avp-wolf",
+    "label": "Wolf",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator (Rebellion, 2010)",
+    "source": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
+    "references": [
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2010/02/skins_predator_wolf.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-032.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-033.jpg"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/jeu/F.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Coque frontale reconstruite. Présentation du costume Wolf du jeu de 2010, dérivé de la coque de Wolf (2007). Tracé des marques à recouper.",
+        "width": 454,
+        "height": 604
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/jeu/SR.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Présentation du costume Wolf du jeu de 2010, dérivé de la coque de Wolf (2007). Tracé des marques à recouper.",
+        "width": 394,
+        "height": 593
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/jeu/SL.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Présentation du costume Wolf du jeu de 2010, dérivé de la coque de Wolf (2007). Tracé des marques à recouper.",
+        "width": 417,
+        "height": 610
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/jeu/interieur.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Garniture intérieure reconstruite, sans référence directe. Présentation du costume Wolf du jeu de 2010, dérivé de la coque de Wolf (2007). Tracé des marques à recouper.",
+        "width": 483,
+        "height": 607
+      }
+    ],
+    "placement": {
+      "x": 120.236,
+      "y": 21.4021,
+      "width": 59.528,
+      "height": 79.1958
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-2010-avp-wolf",
+    "label": "Wolf",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator (Rebellion, 2010)",
+    "source": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
+    "references": [
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2010/02/skins_predator_wolf.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-032.jpg",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-033.jpg"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/oldschool/F.png",
+        "notes": "Hommage au rendu 3D de 2010. Coque frontale reconstruite. Présentation du costume Wolf du jeu de 2010, dérivé de la coque de Wolf (2007). Tracé des marques à recouper.",
+        "width": 411,
+        "height": 574
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/oldschool/SR.png",
+        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Présentation du costume Wolf du jeu de 2010, dérivé de la coque de Wolf (2007). Tracé des marques à recouper.",
+        "width": 341,
+        "height": 575
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/oldschool/SL.png",
+        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Présentation du costume Wolf du jeu de 2010, dérivé de la coque de Wolf (2007). Tracé des marques à recouper.",
+        "width": 350,
+        "height": 583
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/oldschool/interieur.png",
+        "notes": "Hommage au rendu 3D de 2010. Garniture intérieure reconstruite, sans référence directe. Présentation du costume Wolf du jeu de 2010, dérivé de la coque de Wolf (2007). Tracé des marques à recouper.",
+        "width": 412,
+        "height": 570
+      }
+    ],
+    "placement": {
+      "x": 121.5637,
+      "y": 21.286,
+      "width": 56.8727,
+      "height": 79.428
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/oldschool/rig.png"
+  },
+  {
+    "id": "film-film-avpr-2007-biomask-wolf-usure-et-degats-du-casque",
+    "label": "Wolf — usure de la coque",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: Requiem (2007)",
+    "source": "https://www.avpgalaxy.net/predator/wolf/",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/film/film-avpr-2007-biomask-wolf-usure-et-degats-du-casque/jeu/F.png",
+        "notes": "Usure extérieure visible sur le photogramme de référence. Les lésions physiques du porteur sont exclues. Face redessinée.",
+        "width": 526,
+        "height": 597
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/film/film-avpr-2007-biomask-wolf-usure-et-degats-du-casque/jeu/SR.png",
+        "notes": "Usure extérieure visible sur le photogramme de référence. Les lésions physiques du porteur sont exclues. Volume latéral reconstitué.",
+        "width": 500,
+        "height": 601
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/film/film-avpr-2007-biomask-wolf-usure-et-degats-du-casque/jeu/SL.png",
+        "notes": "Usure extérieure visible sur le photogramme de référence. Les lésions physiques du porteur sont exclues. Volume latéral reconstitué.",
+        "width": 506,
+        "height": 609
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/film/film-avpr-2007-biomask-wolf-usure-et-degats-du-casque/jeu/interieur.png",
+        "notes": "Usure extérieure visible sur le photogramme de référence. Les lésions physiques du porteur sont exclues. Intérieur reconstitué sans référence de cette face.",
+        "width": 541,
+        "height": 615
+      }
+    ],
+    "placement": {
+      "x": 116.3969,
+      "y": 22.8612,
+      "width": 67.2061,
+      "height": 76.2777
+    },
+    "rig": "/game/customisation/biomasks/film/film-avpr-2007-biomask-wolf-usure-et-degats-du-casque/jeu/rig.png",
+    "officialIds": [
+      "film-avpr-2007-biomask-wolf-usure-et-degats-du-casque"
+    ]
+  },
+  {
+    "id": "phg-biomask-phg14-wretch",
+    "label": "Wretch",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://forum.predator.illfonic.com/t/rival-haze-and-wretch-masks/16017",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/phg/biomask-phg14-wretch/jeu/F.png",
+        "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
+        "width": 363,
+        "height": 426
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/phg/biomask-phg14-wretch/jeu/SR.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 310,
+        "height": 420
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/phg/biomask-phg14-wretch/jeu/SL.png",
+        "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
+        "width": 313,
+        "height": 421
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/phg/biomask-phg14-wretch/jeu/interieur.png",
+        "notes": "Rembourrage et structure interne interprétés pour le jeu.",
+        "width": 373,
+        "height": 421
+      }
+    ],
+    "placement": {
+      "x": 117.1196,
+      "y": 22.413,
+      "width": 65.7609,
+      "height": 77.1739
+    },
+    "rig": "/game/customisation/biomasks/phg/biomask-phg14-wretch/jeu/rig.png",
+    "officialIds": [
+      "biomask-phg14-wretch"
+    ]
   }
 ]

@@ -5,10 +5,9 @@ Le registre utilise les 60 lignes dont le champ `part_slot` vaut `biomask` dans 
 | État dans cette livraison | Lignes |
 |---|---:|
 | Déjà équipable | 14 |
-| Illustré dans ce lot | 14 |
-| Étude en archive | 16 |
-| À produire ou à attribuer | 9 |
-| Étude apparentée à vérifier | 3 |
+| Illustré dans ce lot | 35 |
+| Archive rendue équipable | 6 |
+| Angle film documenté | 1 |
 | Alias de Serpent | 1 |
 | Lot antérieur | 3 |
 
@@ -31,16 +30,16 @@ Serpent et Alien désignent la même récompense de précommande. Abyss, Cyclone
 | [Dek — entraînement](https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-dek-bone-bison-armor-7-inch-scale-action-figure) · `biomask-necadek-dek-entrainement` | figurine | Déjà équipable | `mk-13-dek` Module V62 préexistant. |
 | [Enforcer (étude)](https://predator.illfonic.com/) · `biomask-phgbase-enforcer-etude` | jeu | Déjà équipable | `mk-14-enforcer` Module V62 préexistant. |
 | [Default (PHG)](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-default-phg` | jeu | Illustré dans ce lot | `phg-default` Édition du jeu reliée à la fiche officielle. |
-| [Eclipse](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-eclipse` | jeu | Étude en archive | `phg-cosmetic-eclipse` Fiche d’archive disponible à l’inspection. |
-| [Immortal](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-immortal` | jeu | Étude en archive | `phg-cosmetic-immortal` Fiche d’archive disponible à l’inspection. |
-| [Inferno](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-inferno` | jeu | Étude en archive | `phg-cosmetic-inferno` Fiche d’archive disponible à l’inspection. |
-| [Journeyman](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-journeyman` | jeu | Étude en archive | `phg-cosmetic-journeyman` Fiche d’archive disponible à l’inspection. |
-| [Nocturne](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-nocturne` | jeu | Étude en archive | `phg-cosmetic-nocturne` Fiche d’archive disponible à l’inspection. |
-| [Phalanx](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-phalanx` | jeu | Étude en archive | `phg-cosmetic-phalanx` Fiche d’archive disponible à l’inspection. |
-| [Plague](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-plague` | jeu | Étude en archive | `phg-cosmetic-plague` Fiche d’archive disponible à l’inspection. |
-| [Phoenix](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-phoenix` | jeu | Étude en archive | `phg-cosmetic-phoenix` Fiche d’archive disponible à l’inspection. |
-| [Prophet](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-prophet` | jeu | Étude en archive | `phg-cosmetic-prophet` Fiche d’archive disponible à l’inspection. |
-| [Wretch](https://forum.predator.illfonic.com/t/patch-notes-2-14/18974) · `biomask-phg14-wretch` | jeu | Étude en archive | `phg-cosmetic-wretch` Fiche d’archive disponible à l’inspection. |
+| [Eclipse](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-eclipse` | jeu | Illustré dans ce lot | `phg-biomask-phg10-eclipse` Édition du jeu reliée à la fiche officielle. |
+| [Immortal](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-immortal` | jeu | Illustré dans ce lot | `phg-biomask-phg10-immortal` Édition du jeu reliée à la fiche officielle. |
+| [Inferno](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-inferno` | jeu | Illustré dans ce lot | `phg-biomask-phg10-inferno` Édition du jeu reliée à la fiche officielle. |
+| [Journeyman](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-journeyman` | jeu | Illustré dans ce lot | `phg-biomask-phg10-journeyman` Édition du jeu reliée à la fiche officielle. |
+| [Nocturne](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-nocturne` | jeu | Illustré dans ce lot | `phg-biomask-phg10-nocturne` Édition du jeu reliée à la fiche officielle. |
+| [Phalanx](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-phalanx` | jeu | Illustré dans ce lot | `phg-biomask-phg10-phalanx` Édition du jeu reliée à la fiche officielle. |
+| [Plague](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-plague` | jeu | Illustré dans ce lot | `phg-biomask-phg10-plague` Édition du jeu reliée à la fiche officielle. |
+| [Phoenix](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-phoenix` | jeu | Illustré dans ce lot | `phg-biomask-phg10-phoenix` Édition du jeu reliée à la fiche officielle. |
+| [Prophet](https://forum.predator.illfonic.com/t/patch-notes-1-10/9811) · `biomask-phg10-prophet` | jeu | Illustré dans ce lot | `phg-biomask-phg10-prophet` Édition du jeu reliée à la fiche officielle. |
+| [Wretch](https://forum.predator.illfonic.com/t/patch-notes-2-14/18974) · `biomask-phg14-wretch` | jeu | Illustré dans ce lot | `phg-biomask-phg14-wretch` Édition du jeu reliée à la fiche officielle. |
 | [Haze](https://forum.predator.illfonic.com/t/patch-notes-2-14/18974) · `biomask-phg14-haze` | jeu | Illustré dans ce lot | `phg-haze` Édition du jeu reliée à la fiche officielle. |
 | [Rival](https://forum.predator.illfonic.com/t/patch-notes-2-14/18974) · `biomask-phg14-rival` | jeu | Illustré dans ce lot | `phg-rival` Édition du jeu reliée à la fiche officielle. |
 | [Salamander](https://forum.predator.illfonic.com/t/patch-notes-2-28/24642) · `biomask-phg28-salamander` | jeu | Illustré dans ce lot | `phg-biomask-phg28-salamander` Édition du jeu reliée à la fiche officielle. |
@@ -52,30 +51,30 @@ Serpent et Alien désignent la même récompense de précommande. Abyss, Cyclone
 | [Stalker demi-masque (AVP 2010)](https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/) · `biomask-avp2010-stalker-demi-masque-avp-2010` | jeu | Illustré dans ce lot | `legacy-biomask-avp2010-stalker-demi-masque-avp-2010` Édition du jeu reliée à la fiche officielle. |
 | [Serpent / Alien (AVP 2010 précommande)](https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/) · `biomask-avp2010-serpent-alien-avp-2010-precommande` | jeu | Illustré dans ce lot | `legacy-biomask-avp2010-serpent-alien-avp-2010-precommande` Édition du jeu reliée à la fiche officielle. |
 | [Claw (AVP 2010)](https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/) · `biomask-avp2010-claw-avp-2010` | jeu | Illustré dans ce lot | `legacy-biomask-avp2010-claw-avp-2010` Édition du jeu reliée à la fiche officielle. |
-| [Lasershot (Kenner / NECA)](https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1) · `biomask-necalaser-lasershot-kenner-neca` | figurine | Étude en archive | `neca-lasershot-ultimate-2019` Fiche d’archive disponible à l’inspection. |
-| [Dek Bone Bison](https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-dek-bone-bison-armor-7-inch-scale-action-figure) · `biomask-necadek-dek-bone-bison` | figurine | À produire ou à attribuer |  |
-| [Samurai (PHG/NECA)](https://store.necaonline.com/products/predator-hunting-grounds-ultimate-samurai-predator-7-inch-scale-action-figure) · `biomask-necasamurai-samurai-phg-neca` | figurine | Étude apparentée à vérifier | `mk-23-samurai` L’étude de la classe Samurai dans PHG fournit un angle. La sculpture NECA mentionnée dans cette fiche reste à comparer. |
-| [Shaman (Lost Tribe)](https://www.avpgalaxy.net/merch/neca/predator/other/) · `biomask-necaother-shaman-lost-tribe` | figurine | Étude en archive | `neca-shaman-ultimate-2022` Fiche d’archive disponible à l’inspection. |
-| [Warrior (Lost Tribe)](https://store.necaonline.com/blogs/news/174246983-predators-introducing-the-lost-tribe-from-our-series-6-action-figures) · `biomask-necalost-warrior-lost-tribe` | figurine | Étude en archive | `neca-warrior-series-6` Fiche d’archive disponible à l’inspection. |
-| [Scout (Lost Tribe)](https://store.necaonline.com/blogs/news/174246983-predators-introducing-the-lost-tribe-from-our-series-6-action-figures) · `biomask-necalost-scout-lost-tribe` | figurine | Étude en archive | `neca-scout-lost-tribe-series-6` Fiche d’archive disponible à l’inspection. |
-| [Father / Njohrr](https://forum.predator.illfonic.com/t/the-father-predator-joins-the-hunt/37649) · `biomask-phgfather-father-njohrr` | jeu | À produire ou à attribuer |  |
-| [Anubis](https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078) · `biomask-phganubis-anubis` | jeu | À produire ou à attribuer |  |
-| [Oni](https://forum.predator.illfonic.com/t/oni-predator-is-here/36985) · `biomask-phgoni-oni` | jeu | À produire ou à attribuer |  |
-| [Jotun](https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412) · `biomask-phgjotun-jotun` | jeu | À produire ou à attribuer |  |
-| [Tracker — silhouette de masque](https://www.20thcenturystudios.com/movies/predators) · `film-predators-2010-biomask-tracker-silhouette-de-masque` | film | À produire ou à attribuer |  |
-| [Wolf — usure et dégâts du casque](https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem) · `film-avpr-2007-biomask-wolf-usure-et-degats-du-casque` | film | À produire ou à attribuer |  |
-| [Feral — masque en matériaux organiques](https://www.20thcenturystudios.com/movies/prey) · `film-prey-2022-biomask-feral-masque-en-materiaux-organiques` | film | Étude apparentée à vérifier | `mk-07-feral` Le module V62 représente Feral. Le matériau de l’accessoire du film mérite une comparaison séparée. |
-| [Chasseur viking — masque](https://www.20thcenturystudios.com/movies/predator-killer-of-killers) · `film-kok-2025-biomask-chasseur-viking-masque` | film | À produire ou à attribuer |  |
-| [Chasseur féodal — masque](https://www.20thcenturystudios.com/movies/predator-killer-of-killers) · `film-kok-2025-biomask-chasseur-feodal-masque` | film | À produire ou à attribuer |  |
-| [Kwei — casque et silhouette](https://www.20thcenturystudios.com/movies/predator-badlands/) · `film-badlands-2025-biomask-kwei-casque-et-silhouette` | film | Étude apparentée à vérifier | `neca-kwei-prototype` Une photographie de prototype NECA existe dans les archives. L’apparence du film reste à distinguer. |
-| [Mr Black — forme exacte de masque PHG](https://forum.predator.illfonic.com/t/patch-notes-2-19/20975) · `official-v181-biomask-mr-black-forme-exacte-de-masque-phg` | jeu | Étude en archive | `phg-mr-black-2021` Fiche d’archive disponible à l’inspection. |
+| [Lasershot (Kenner / NECA)](https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1) · `biomask-necalaser-lasershot-kenner-neca` | figurine | Archive rendue équipable | `neca-lasershot-ultimate-2019` Les deux rendus historiques A et B de cette référence sont équipables. |
+| [Dek Bone Bison](https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-dek-bone-bison-armor-7-inch-scale-action-figure) · `biomask-necadek-dek-bone-bison` | figurine | Illustré dans ce lot | `figure-biomask-necadek-dek-bone-bison` Édition du jeu reliée à la fiche officielle. |
+| [Samurai (PHG/NECA)](https://store.necaonline.com/products/predator-hunting-grounds-ultimate-samurai-predator-7-inch-scale-action-figure) · `biomask-necasamurai-samurai-phg-neca` | figurine | Illustré dans ce lot | `figure-biomask-necasamurai-samurai-phg-neca` Édition du jeu reliée à la fiche officielle. |
+| [Shaman (Lost Tribe)](https://www.avpgalaxy.net/merch/neca/predator/other/) · `biomask-necaother-shaman-lost-tribe` | figurine | Archive rendue équipable | `neca-shaman-ultimate-2022` Les deux rendus historiques A et B de cette référence sont équipables. |
+| [Warrior (Lost Tribe)](https://store.necaonline.com/blogs/news/174246983-predators-introducing-the-lost-tribe-from-our-series-6-action-figures) · `biomask-necalost-warrior-lost-tribe` | figurine | Archive rendue équipable | `neca-warrior-series-6` Les deux rendus historiques A et B de cette référence sont équipables. |
+| [Scout (Lost Tribe)](https://store.necaonline.com/blogs/news/174246983-predators-introducing-the-lost-tribe-from-our-series-6-action-figures) · `biomask-necalost-scout-lost-tribe` | figurine | Archive rendue équipable | `neca-scout-lost-tribe-series-6` Les deux rendus historiques A et B de cette référence sont équipables. |
+| [Father / Njohrr](https://forum.predator.illfonic.com/t/the-father-predator-joins-the-hunt/37649) · `biomask-phgfather-father-njohrr` | jeu | Illustré dans ce lot | `phg-biomask-phgfather-father-njohrr` Édition du jeu reliée à la fiche officielle. |
+| [Anubis](https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078) · `biomask-phganubis-anubis` | jeu | Illustré dans ce lot | `phg-biomask-phganubis-anubis` Édition du jeu reliée à la fiche officielle. |
+| [Oni](https://forum.predator.illfonic.com/t/oni-predator-is-here/36985) · `biomask-phgoni-oni` | jeu | Illustré dans ce lot | `phg-biomask-phgoni-oni` Édition du jeu reliée à la fiche officielle. |
+| [Jotun](https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412) · `biomask-phgjotun-jotun` | jeu | Illustré dans ce lot | `phg-biomask-phgjotun-jotun` Édition du jeu reliée à la fiche officielle. |
+| [Tracker — silhouette de masque](https://www.20thcenturystudios.com/movies/predators) · `film-predators-2010-biomask-tracker-silhouette-de-masque` | film | Illustré dans ce lot | `film-film-predators-2010-biomask-tracker-silhouette-de-masque` Édition du jeu reliée à la fiche officielle. |
+| [Wolf — usure et dégâts du casque](https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem) · `film-avpr-2007-biomask-wolf-usure-et-degats-du-casque` | film | Illustré dans ce lot | `film-film-avpr-2007-biomask-wolf-usure-et-degats-du-casque` Édition du jeu reliée à la fiche officielle. |
+| [Feral — masque en matériaux organiques](https://www.20thcenturystudios.com/movies/prey) · `film-prey-2022-biomask-feral-masque-en-materiaux-organiques` | film | Illustré dans ce lot | `film-film-prey-2022-biomask-feral-masque-en-materiaux-organiques` Édition du jeu reliée à la fiche officielle. |
+| [Chasseur viking — masque](https://www.20thcenturystudios.com/movies/predator-killer-of-killers) · `film-kok-2025-biomask-chasseur-viking-masque` | film | Illustré dans ce lot | `film-film-kok-2025-biomask-chasseur-viking-masque` Édition du jeu reliée à la fiche officielle. |
+| [Chasseur féodal — masque](https://www.20thcenturystudios.com/movies/predator-killer-of-killers) · `film-kok-2025-biomask-chasseur-feodal-masque` | film | Illustré dans ce lot | `film-film-kok-2025-biomask-chasseur-feodal-masque` Édition du jeu reliée à la fiche officielle. |
+| [Kwei — casque et silhouette](https://www.20thcenturystudios.com/movies/predator-badlands/) · `film-badlands-2025-biomask-kwei-casque-et-silhouette` | film | Angle film documenté | `film-film-badlands-2025-biomask-kwei-casque-et-silhouette` Photogramme détouré en trois-quarts, sous lumière rouge. La face frontale reste à produire. Le prototype NECA possède sa propre fiche. |
+| [Mr Black — forme exacte de masque PHG](https://forum.predator.illfonic.com/t/patch-notes-2-19/20975) · `official-v181-biomask-mr-black-forme-exacte-de-masque-phg` | jeu | Archive rendue équipable | `phg-mr-black-2021` Les deux rendus historiques A et B de cette référence sont équipables. |
 | [City Hunter — Rebreather PHG](https://forum.predator.illfonic.com/t/patch-notes-2-19/20975) · `official-v181-biomask-city-hunter-rebreather-phg` | jeu | Illustré dans ce lot | `phg-rebreather` Édition du jeu reliée à la fiche officielle. |
 | [Saber (Dutch Shoulder Pauldron) — biomask PHG](https://forum.predator.illfonic.com/t/patch-notes-2-19/20975) · `official-v181-biomask-saber-dutch-shoulder-pauldron-biomask-phg` | jeu | Illustré dans ce lot | `phg-official-v181-biomask-saber-dutch-shoulder-pauldron-biomask-phg` Édition du jeu reliée à la fiche officielle. |
 | [Serpent Predator — masque exclusif de précommande AVP 2010](https://www.xzone.cz/download/AVP_360_PREORDER_UK_lr.pdf) · `v182-avp2010-biomask-serpent-predator-masque-exclusif-de-precommande-avp-2010` | jeu | Alias de Serpent | `legacy-biomask-avp2010-serpent-alien-avp-2010-precommande` Même masque de précommande que biomask-avp2010-serpent-alien-avp-2010-precommande. |
 | [Abyss — biomask PHG](https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768) · `v184-masks-biomask-abyss-biomask-phg` | jeu | Lot antérieur | `predator_12` Abyss, Cyclone et Vapor avaient déjà reçu leur étude multivue. L’archive de portage donne une autre vue de cette entrée. |
 | [Cyclone — biomask PHG](https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768) · `v184-masks-biomask-cyclone-biomask-phg` | jeu | Lot antérieur | `predator_16` Abyss, Cyclone et Vapor avaient déjà reçu leur étude multivue. L’archive de portage donne une autre vue de cette entrée. |
 | [Vapor — biomask PHG](https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768) · `v184-masks-biomask-vapor-biomask-phg` | jeu | Lot antérieur | `predator_17` Abyss, Cyclone et Vapor avaient déjà reçu leur étude multivue. L’archive de portage donne une autre vue de cette entrée. |
-| [Armored Lost — nouveau biomask NECA](https://store.necaonline.com/blogs/news/shipping-predators-series-11-a-new-pacific-rim-action-figure-2-pack-and-tf2-blu-soldier-and-heavy) · `v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca` | figurine | Étude en archive | `neca-armored-lost-ultimate-2020` Fiche d’archive disponible à l’inspection. |
+| [Armored Lost — nouveau biomask NECA](https://store.necaonline.com/blogs/news/shipping-predators-series-11-a-new-pacific-rim-action-figure-2-pack-and-tf2-blu-soldier-and-heavy) · `v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca` | figurine | Archive rendue équipable | `neca-armored-lost-ultimate-2020` Les deux rendus historiques A et B de cette référence sont équipables. |
 
 ## Archives illustrées
 
@@ -88,3 +87,15 @@ Serpent et Alien désignent la même récompense de précommande. Abyss, Cyclone
 | Predator: Hunting Grounds | 39 |
 | Portages communautaires | 9 |
 | Figurines NECA | 44 |
+
+## Études PHG et modèles du jeu
+
+Eclipse, Immortal, Inferno, Journeyman, Nocturne, Phalanx, Plague, Phoenix, Prophet et Wretch possédaient déjà des paires A/B dans les archives. Leur géométrie diffère des captures nommées de Hunting Grounds. Les nouvelles éditions reprennent ces captures. La galerie d’archives conserve les études de novembre sous leur provenance d’origine.
+
+## Planches de comparaison
+
+- [Jeux vidéo · éditions OldSchool et La Longue Chasse](../../docs/art/biomasks/jeux-oldschool-et-longue-chasse.png)
+- [Bandes dessinées · première série](../../docs/art/biomasks/bd-oldschool-et-longue-chasse.png)
+- [Hunting Grounds · neuf modèles](../../docs/art/biomasks/phg-neuf-apercu.jpg)
+- [Cinéma, Hunting Grounds et figurines · quinze faces](../../docs/art/biomasks/forge-cinema-phg-neca.png)
+- [Concrete Jungle 2005 · Scarface et Long Spear](../../docs/art/biomasks/concrete-jungle-2005.png)

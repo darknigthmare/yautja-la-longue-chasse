@@ -2905,7 +2905,7 @@ export const HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181: readonly HunterOfficialVari
   HUNTER_OFFICIAL_VARIANTS_V181.map((record): HunterOfficialVariantV181 => {
     if (record.slot !== "biomask" || record.native) return record;
     const edition = EQUIPPABLE_BIOMASK_EDITIONS.find(item =>
-      item.edition === "jeu" && item.officialIds?.includes(record.id));
+      (item.edition === "jeu" || item.edition === "archive-b") && item.officialIds?.includes(record.id));
     if (!edition) return record;
     return {
       ...record,

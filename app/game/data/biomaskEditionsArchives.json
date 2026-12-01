@@ -1,0 +1,338 @@
+[
+  {
+    "id": "archive-neca-lasershot-ultimate-2019",
+    "label": "Lasershot · NECA Ultimate2019",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Figurines NECA · NECA Kenner Expanded Universe tribute",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1?_pos=1&_sid=c2a7e2742&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-lasershot-ultimate-2019/a-rig.png",
+    "officialIds": [
+      "biomask-necalaser-lasershot-kenner-neca"
+    ],
+    "placement": {
+      "x": 117.5,
+      "y": 21,
+      "width": 65,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-lasershot-ultimate-2019.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1278,
+        "height": 1230
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-lasershot-ultimate-2019",
+    "label": "Lasershot · NECA Ultimate2019",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Figurines NECA · NECA Kenner Expanded Universe tribute",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1?_pos=1&_sid=c2a7e2742&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-lasershot-ultimate-2019/b-rig.png",
+    "officialIds": [
+      "biomask-necalaser-lasershot-kenner-neca"
+    ],
+    "placement": {
+      "x": 117.2917,
+      "y": 21,
+      "width": 65.4167,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-lasershot-ultimate-2019.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1278,
+        "height": 1230
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-shaman-ultimate-2022",
+    "label": "Shaman · NECA Ultimate2022",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Figurines NECA · Predator 2 (1990)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/shaman-ultimate-2022-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-shaman-ultimate-2022/a-rig.png",
+    "officialIds": [
+      "biomask-necaother-shaman-lost-tribe"
+    ],
+    "placement": {
+      "x": 121.875,
+      "y": 21,
+      "width": 56.25,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-shaman-ultimate-2022.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-shaman-ultimate-2022",
+    "label": "Shaman · NECA Ultimate2022",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Figurines NECA · Predator 2 (1990)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/shaman-ultimate-2022-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-shaman-ultimate-2022/b-rig.png",
+    "officialIds": [
+      "biomask-necaother-shaman-lost-tribe"
+    ],
+    "placement": {
+      "x": 121.6667,
+      "y": 21,
+      "width": 56.6667,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-shaman-ultimate-2022.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-warrior-series-6",
+    "label": "Warrior · NECA Lost Tribe Series6",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Figurines NECA · Warrior · NECA Lost Tribe Series6",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/warrior-direct.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-warrior-series-6/a-rig.png",
+    "officialIds": [
+      "biomask-necalost-warrior-lost-tribe"
+    ],
+    "placement": {
+      "x": 121.6667,
+      "y": 21,
+      "width": 56.6667,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/originals/neca-warrior-series-6.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-warrior-series-6",
+    "label": "Warrior · NECA Lost Tribe Series6",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Figurines NECA · Warrior · NECA Lost Tribe Series6",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/warrior-direct.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-warrior-series-6/b-rig.png",
+    "officialIds": [
+      "biomask-necalost-warrior-lost-tribe"
+    ],
+    "placement": {
+      "x": 121.4583,
+      "y": 21,
+      "width": 57.0833,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/neca-warrior-series-6.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-scout-lost-tribe-series-6",
+    "label": "Scout · NECA Lost Tribe Series6",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Figurines NECA · Scout · NECA Lost Tribe Series6",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/scout-direct.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-scout-lost-tribe-series-6/a-rig.png",
+    "officialIds": [
+      "biomask-necalost-scout-lost-tribe"
+    ],
+    "placement": {
+      "x": 117.0833,
+      "y": 21,
+      "width": 65.8333,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/originals/neca-scout-lost-tribe-series-6.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-scout-lost-tribe-series-6",
+    "label": "Scout · NECA Lost Tribe Series6",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Figurines NECA · Scout · NECA Lost Tribe Series6",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/scout-direct.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-scout-lost-tribe-series-6/b-rig.png",
+    "officialIds": [
+      "biomask-necalost-scout-lost-tribe"
+    ],
+    "placement": {
+      "x": 117.2917,
+      "y": 21,
+      "width": 65.4167,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/neca-scout-lost-tribe-series-6.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mr-black-2021",
+    "label": "Mr.Black — PHG2021 publisher view (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Predator: Hunting Grounds · Predator:HuntingGrounds",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mr-black-2021-publisher.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-mr-black-2021/a-rig.png",
+    "officialIds": [
+      "official-v181-biomask-mr-black-forme-exacte-de-masque-phg"
+    ],
+    "placement": {
+      "x": 122.2917,
+      "y": 21,
+      "width": 55.4167,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/phg-mr-black-2021.png",
+        "notes": "Visuel publié du jeu. Vue isolée de l’édition d’archive.",
+        "width": 1266,
+        "height": 1242
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mr-black-2021",
+    "label": "Mr.Black — PHG2021 publisher view (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Predator: Hunting Grounds · Predator:HuntingGrounds",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mr-black-2021-publisher.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-mr-black-2021/b-rig.png",
+    "officialIds": [
+      "official-v181-biomask-mr-black-forme-exacte-de-masque-phg"
+    ],
+    "placement": {
+      "x": 122.0833,
+      "y": 21,
+      "width": 55.8333,
+      "height": 80
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/phg-mr-black-2021.png",
+        "notes": "Visuel publié du jeu. Vue isolée de l’édition d’archive.",
+        "width": 1266,
+        "height": 1243
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-armored-lost-ultimate-2020",
+    "label": "Armored Lost/Borg · NECA Ultimate2020",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Figurines NECA · Predator 2 (1990)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/lostavp-attachment-68693-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-armored-lost-ultimate-2020/a-rig.png",
+    "officialIds": [
+      "v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca"
+    ],
+    "placement": {
+      "x": 116.8472,
+      "y": 25.6667,
+      "width": 66.3056,
+      "height": 58.6667
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-armored-lost-ultimate-2020.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-armored-lost-ultimate-2020",
+    "label": "Armored Lost/Borg · NECA Ultimate2020",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Figurines NECA · Predator 2 (1990)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/lostavp-attachment-68693-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-armored-lost-ultimate-2020/b-rig.png",
+    "officialIds": [
+      "v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca"
+    ],
+    "placement": {
+      "x": 117.6111,
+      "y": 25.6667,
+      "width": 64.7778,
+      "height": 58.6667
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-armored-lost-ultimate-2020.png",
+        "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  }
+]
