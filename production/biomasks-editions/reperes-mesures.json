@@ -1,0 +1,1370 @@
+{
+  "canevas": [
+    256,
+    384
+  ],
+  "repereClassique": [
+    156,
+    60.5
+  ],
+  "reperes": [
+    {
+      "modele": "jungle",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 69,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "city",
+      "centreOptiqueX": 0.6,
+      "hauteurOptique": 0.61,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "scar",
+      "centreOptiqueX": 0.63,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "celtic",
+      "centreOptiqueX": 0.6,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "chopper",
+      "centreOptiqueX": 0.63,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "wolf",
+      "centreOptiqueX": 0.59,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "feral",
+      "centreOptiqueX": 0.51,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 46,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "boar",
+      "centreOptiqueX": 0.66,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "snake",
+      "centreOptiqueX": 0.54,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "falconer",
+      "centreOptiqueX": 0.55,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "berserker",
+      "centreOptiqueX": 0.52,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "fugitive",
+      "centreOptiqueX": 0.54,
+      "hauteurOptique": 0.64,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "dek",
+      "centreOptiqueX": 0.51,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 58,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "enforcer",
+      "centreOptiqueX": 0.53,
+      "hauteurOptique": 0.76,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "elder",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-voile-argent",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-cuivre-remparts",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-entrelacs-forge",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-os-grave",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 57,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-cendre-balafree",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-arete-acier",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-veilleur-cendres",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-carapace-sombre",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-filigrane-cuivre",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-patine-dunes",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "clan-gardien-ivoire",
+      "centreOptiqueX": 0.64,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-ahab",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 67,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "legacy-game-2002-avp2-primal-hunt",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phganubis-anubis",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.7,
+      "largeurEnPose": 49,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-big-game",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-big-mama",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 70,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-captain-hunter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.65,
+      "largeurEnPose": 74,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-1999-avp-pc",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.42,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-north-am",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.31,
+      "largeurEnPose": 54,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-race-war",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-ozarks",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 72,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-rebreather",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.05,
+      "largeurEnPose": 33,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "comics-killer-clan",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-biomask-avp2010-claw-avp-2010",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-cracked-tusk",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-dachande",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2010-avp-dark",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-default",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-biomask-necadek-dek-bone-bison",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-djinn-hunters-ii",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-djinn-kandahar",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg10-eclipse",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-enforcer-bad-blood",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.79,
+      "largeurEnPose": 53,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phgfather-father-njohrr",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.7,
+      "largeurEnPose": 111,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "film-film-prey-2022-biomask-feral-masque-en-materiaux-organiques",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 58,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "comics-forest-devil",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 69,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg28-foxtrot",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-golden-angel-cover",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.45,
+      "largeurEnPose": 52,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-graveyard",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 73,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "film-film-kok-2025-biomask-chasseur-viking-masque",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "phg-haze",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.62,
+      "largeurEnPose": 69,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-hishinde",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-hive-wars",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "comics-homeworld-elder",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 73,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-hook",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.69,
+      "largeurEnPose": 54,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-hornhead",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 77,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-1994-arcade-hunter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2010-avp-hunter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 56,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg10-immortal",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg10-inferno",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phgjotun-jotun",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "phg-biomask-phg10-journeyman",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 70,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-light-stepper",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.47,
+      "largeurEnPose": 69,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2005-cj-long-spear",
+      "centreOptiqueX": 0.61,
+      "hauteurOptique": 0.4,
+      "largeurEnPose": 56,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "legacy-biomask-avp2010-lord-avp-2010",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-machiko-three-world-war",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.49,
+      "largeurEnPose": 73,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-machiko-war",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.49,
+      "largeurEnPose": 69,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-mega-city-one",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-meta-atom",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 70,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-meta-flash",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 70,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-meta-green-lantern",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.63,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-meta-martian-manhunter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 72,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-meta-wonder-woman",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 73,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg28-mors",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 56,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-mystery-competitor",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.63,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg10-nocturne",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phgoni-oni",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 58,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "film-film-kok-2025-biomask-chasseur-feodal-masque",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "phg-biomask-phg10-phalanx",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg10-phoenix",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 74,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg10-plague",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 57,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-predator-x",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.8,
+      "largeurEnPose": 76,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "comics-primal",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2001-avp2",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.51,
+      "largeurEnPose": 74,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-predator-prince",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 83,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg10-prophet",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 56,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-rival",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.65,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-official-v181-biomask-saber-dutch-shoulder-pauldron-biomask-phg",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg28-salamander",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-biomask-necasamurai-samurai-phg-neca",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 83,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2005-cj-scarface",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-sea-hunter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-see-through-slasher",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.62,
+      "largeurEnPose": 70,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-biomask-avp2010-serpent-alien-avp-2010-precommande",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 50,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-shorty",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-sister-midnight",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-skinner",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 73,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-sky-devil",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-smiley",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.62,
+      "largeurEnPose": 58,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-biomask-avp2010-spartan-avp-2010",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.49,
+      "largeurEnPose": 55,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-splitter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.72,
+      "largeurEnPose": 53,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-springheeled-jack",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.29,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-biomask-avp2010-stalker-demi-masque-avp-2010",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-tank",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-three-mandibled",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.5,
+      "largeurEnPose": 73,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-three-spot",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-tichinde",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 67,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-top-knot",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "film-film-predators-2010-biomask-tracker-silhouette-de-masque",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-two-stripes",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-1994-arcade-warrior",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.49,
+      "largeurEnPose": 69,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2010-avp-wolf",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.63,
+      "largeurEnPose": 59,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "film-film-avpr-2007-biomask-wolf-usure-et-degats-du-casque",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "phg-biomask-phg14-wretch",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-lasershot-ultimate-2019",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-shaman-ultimate-2022",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-warrior-series-6",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 59,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-scout-lost-tribe-series-6",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-mr-black-2021",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-armored-lost-ultimate-2020",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.61,
+      "largeurEnPose": 70,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "concept-v133-requiem",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 72,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "concept-v133-nova",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "concept-v133-instinct",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "concept-v133-glypic",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 72,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "concept-v133-tyrant",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 72,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "concept-v133-warlord",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "concept-v133-paroxysm",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-theta-berwick-or",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.49,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-glenelg-dernier-chasseur",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.63,
+      "largeurEnPose": 67,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-preserve-pilote",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-preserve-pilote-couverture",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-gotham-bloodmatch",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.44,
+      "largeurEnPose": 70,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-gotham-enforcer-fleuve",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.49,
+      "largeurEnPose": 69,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-gotham-blood-ties-fils",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.62,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-yellowstone-jeune-1",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.5,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-caledonie-alchimiste",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.51,
+      "largeurEnPose": 77,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-roswell-sauveteur",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.49,
+      "largeurEnPose": 67,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-chasseur-monstre-marin",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.64,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-yellowstone-jeune-2",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-bloodwood-juge-gauche",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.46,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-bloodwood-juge-centre",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.37,
+      "largeurEnPose": 76,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-cursed-earth-bosu",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 67,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-cursed-earth-two-face",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-cursed-earth-blade",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.62,
+      "largeurEnPose": 74,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-cursed-earth-snare",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 73,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-pellucidar-groupe",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-wolverine-traqueur-couverture",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 70,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-riverdale-jeune",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.69,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-red-ridge-kindred",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.61,
+      "largeurEnPose": 74,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-manhattan-or-1989",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.45,
+      "largeurEnPose": 76,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-assyma-neige",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.48,
+      "largeurEnPose": 73,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2005-cj-dark-blade",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.68,
+      "largeurEnPose": 58,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2005-cj-ritual",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2001-avp2-heavy",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2001-avp2-light",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2001-avp2-assault",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.67,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2005-cj-bad-blood",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.67,
+      "largeurEnPose": 81,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-cracked-tusk",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "figure-kenner-lava-planet",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "figure-kenner-renegade",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 58,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-renegade-kb-1996",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 58,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-stalker",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.5,
+      "largeurEnPose": 78,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-stalker-kb-1996",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.5,
+      "largeurEnPose": 78,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-scavage",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.71,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-scavage-kb-1996",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.71,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-nightstorm",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.71,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-spiked-tail",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.77,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "figure-kenner-spiked-tail-kb-1996",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.77,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "figure-kenner-ambush",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.67,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-clan-leader",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.79,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-lasershot",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 55,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "film-grendel-king-warlord",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 52,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "film-film-badlands-2025-biomask-kwei-casque-et-silhouette",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.46,
+      "largeurEnPose": 46,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-nikko-dojo-casque",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-yucatan-suite-old-dragon",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.5,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-kenner-hive-wars-warrior",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-brawler",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-brawler-advanced",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-hunter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-hunter-advanced",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.64,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-disc-master",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-disc-master-advanced",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-spear-master",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-spear-master-advanced",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-stalker",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-stalker-advanced",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-vanguard",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 63,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-hydra",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 72,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2003-ext-hydra-advanced",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 80,
+      "mandibulesVisibles": false
+    }
+  ]
+}

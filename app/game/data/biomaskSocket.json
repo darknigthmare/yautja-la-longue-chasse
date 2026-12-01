@@ -1,0 +1,1560 @@
+{
+  "reference": {
+    "classic": [
+      156,
+      60.5,
+      1
+    ],
+    "elder": [
+      155.7,
+      61.8,
+      0.99
+    ],
+    "super": [
+      150,
+      57.7,
+      1.035
+    ],
+    "feral": [
+      152.4,
+      58.1,
+      0.94
+    ],
+    "huntress": [
+      156,
+      60.5,
+      1
+    ],
+    "young": [
+      156,
+      60.5,
+      1
+    ]
+  },
+  "clan": {
+    "classic": [
+      160,
+      56.4,
+      1.035
+    ],
+    "elder": [
+      160,
+      57.8,
+      1.06
+    ],
+    "super": [
+      167,
+      61.3,
+      1.2
+    ],
+    "feral": [
+      164,
+      56,
+      1.065
+    ],
+    "huntress": [
+      157,
+      54,
+      1.02
+    ],
+    "young": [
+      163,
+      56.2,
+      1.06
+    ]
+  },
+  "existing": {
+    "jungle": {
+      "x": 107.10099,
+      "y": 15.55332,
+      "width": 79.23626,
+      "height": 79.23626
+    },
+    "city": {
+      "x": 102.9361,
+      "y": 6.88229,
+      "width": 91.37892,
+      "height": 91.37892
+    },
+    "scar": {
+      "x": 103.98379,
+      "y": 7.32862,
+      "width": 90.25518,
+      "height": 90.25518
+    },
+    "celtic": {
+      "x": 100.96452,
+      "y": 6.09106,
+      "width": 95.35023,
+      "height": 95.35023
+    },
+    "chopper": {
+      "x": 105.9592,
+      "y": 12.28521,
+      "width": 85.18681,
+      "height": 85.18681
+    },
+    "wolf": {
+      "x": 98.87111,
+      "y": 6.12498,
+      "width": 95.52842,
+      "height": 95.52842
+    },
+    "feral": {
+      "x": 119.81778,
+      "y": 22.01111,
+      "width": 69.66667,
+      "height": 69.66667
+    },
+    "boar": {
+      "x": 100.02229,
+      "y": 7.57027,
+      "width": 88.64033,
+      "height": 88.64033
+    },
+    "snake": {
+      "x": 110.06259,
+      "y": 13.77891,
+      "width": 85.30612,
+      "height": 85.30612
+    },
+    "falconer": {
+      "x": 107.88176,
+      "y": 8.97294,
+      "width": 89.99294,
+      "height": 89.99294
+    },
+    "berserker": {
+      "x": 105.70441,
+      "y": 7.79461,
+      "width": 90.04435,
+      "height": 90.04435
+    },
+    "fugitive": {
+      "x": 107.07116,
+      "y": 2.98064,
+      "width": 91.93127,
+      "height": 91.93127
+    },
+    "dek": {
+      "x": 106.70458,
+      "y": 8.42685,
+      "width": 95.82609,
+      "height": 95.82609
+    },
+    "enforcer": {
+      "x": 101.85761,
+      "y": -12.84098,
+      "width": 97.01024,
+      "height": 97.01024
+    },
+    "elder": {
+      "x": -15.6,
+      "y": -12.625,
+      "width": 277.33333,
+      "height": 416.0
+    },
+    "clan-voile-argent": {
+      "x": -15.6,
+      "y": -12.625,
+      "width": 277.33333,
+      "height": 416.0
+    },
+    "clan-cuivre-remparts": {
+      "x": -15.6,
+      "y": -12.625,
+      "width": 277.33333,
+      "height": 416.0
+    },
+    "clan-entrelacs-forge": {
+      "x": -13.46885,
+      "y": -11.42623,
+      "width": 272.78689,
+      "height": 409.18033
+    },
+    "clan-os-grave": {
+      "x": 2.62169,
+      "y": -2.53814,
+      "width": 247.32203,
+      "height": 370.98305
+    },
+    "clan-cendre-balafree": {
+      "x": -22.32414,
+      "y": -15.14655,
+      "width": 286.89655,
+      "height": 430.34483
+    },
+    "clan-arete-acier": {
+      "x": -18.90508,
+      "y": -13.86441,
+      "width": 282.0339,
+      "height": 423.05085
+    },
+    "clan-veilleur-cendres": {
+      "x": -15.6,
+      "y": -12.625,
+      "width": 277.33333,
+      "height": 416.0
+    },
+    "clan-carapace-sombre": {
+      "x": -31.92296,
+      "y": -20.38889,
+      "width": 303.40741,
+      "height": 455.11111
+    },
+    "clan-filigrane-cuivre": {
+      "x": -18.90508,
+      "y": -13.86441,
+      "width": 282.0339,
+      "height": 423.05085
+    },
+    "clan-patine-dunes": {
+      "x": -27.50316,
+      "y": -16.78947,
+      "width": 296.42105,
+      "height": 444.63158
+    },
+    "clan-gardien-ivoire": {
+      "x": -33.84,
+      "y": -19.6,
+      "width": 307.2,
+      "height": 460.8
+    },
+    "concept-v133-requiem": {
+      "x": 40.21622,
+      "y": 0.07838,
+      "width": 249.08108,
+      "height": 373.62162
+    },
+    "concept-v133-nova": {
+      "x": 43.82,
+      "y": 2.99947,
+      "width": 242.34667,
+      "height": 363.52
+    },
+    "concept-v133-instinct": {
+      "x": 48.58974,
+      "y": 7.15897,
+      "width": 233.02564,
+      "height": 349.53846
+    },
+    "concept-v133-glypic": {
+      "x": 48.0,
+      "y": 5.93494,
+      "width": 233.31646,
+      "height": 349.97468
+    },
+    "concept-v133-tyrant": {
+      "x": 45.19481,
+      "y": 4.20909,
+      "width": 239.37662,
+      "height": 359.06494
+    },
+    "concept-v133-warlord": {
+      "x": 39.63889,
+      "y": 1.13611,
+      "width": 252.44444,
+      "height": 378.66667
+    },
+    "concept-v133-paroxysm": {
+      "x": 49.5,
+      "y": 5.91089,
+      "width": 230.07595,
+      "height": 345.11392
+    }
+  },
+  "emitters": {
+    "jungle": [
+      126.643,
+      51.39
+    ],
+    "city": [
+      124.316,
+      45.547
+    ],
+    "scar": [
+      127.728,
+      45.492
+    ],
+    "celtic": [
+      123.681,
+      51.846
+    ],
+    "chopper": [
+      129.003,
+      50.656
+    ],
+    "wolf": [
+      124.31,
+      43.728
+    ],
+    "feral": [
+      139.975,
+      53.733
+    ],
+    "boar": [
+      120.895,
+      45.388
+    ],
+    "snake": [
+      129.78,
+      52.606
+    ],
+    "falconer": [
+      129.244,
+      49.166
+    ],
+    "berserker": [
+      130.549,
+      47.862
+    ],
+    "fugitive": [
+      126.694,
+      45.266
+    ],
+    "dek": [
+      130.484,
+      50.083
+    ],
+    "enforcer": [
+      125.249,
+      37.751
+    ],
+    "elder": [
+      124.594,
+      57
+    ],
+    "clan-voile-argent": [
+      167.483,
+      50.208
+    ],
+    "clan-cuivre-remparts": [
+      134.983,
+      53.458
+    ],
+    "clan-entrelacs-forge": [
+      126.121,
+      46.115
+    ],
+    "clan-os-grave": [
+      132.079,
+      46.733
+    ],
+    "clan-cendre-balafree": [
+      128.969,
+      46.491
+    ],
+    "clan-arete-acier": [
+      129.824,
+      43.424
+    ],
+    "clan-veilleur-cendres": [
+      130.65,
+      48.042
+    ],
+    "clan-carapace-sombre": [
+      124.521,
+      45.981
+    ],
+    "clan-filigrane-cuivre": [
+      127.62,
+      50.034
+    ],
+    "clan-patine-dunes": [
+      126.497,
+      49.211
+    ],
+    "clan-gardien-ivoire": [
+      125.76,
+      44.0
+    ],
+    "concept-v133-requiem": [
+      131.131,
+      57
+    ],
+    "concept-v133-nova": [
+      131.467,
+      57
+    ],
+    "concept-v133-instinct": [
+      130.795,
+      57
+    ],
+    "concept-v133-glypic": [
+      131.087,
+      57
+    ],
+    "concept-v133-tyrant": [
+      130.304,
+      57
+    ],
+    "concept-v133-warlord": [
+      131.638,
+      57
+    ],
+    "concept-v133-paroxysm": [
+      131.795,
+      57
+    ],
+    "mask-edition-comics-ahab-jeu": [
+      132.215,
+      57
+    ],
+    "mask-edition-comics-ahab-oldschool": [
+      132.215,
+      57
+    ],
+    "mask-edition-comics-assyma-neige-jeu": [
+      130.037,
+      57
+    ],
+    "mask-edition-comics-assyma-neige-oldschool": [
+      130.037,
+      57
+    ],
+    "mask-edition-comics-big-game-jeu": [
+      131.86,
+      56
+    ],
+    "mask-edition-comics-big-game-oldschool": [
+      131.86,
+      56
+    ],
+    "mask-edition-comics-big-mama-jeu": [
+      131.15,
+      57
+    ],
+    "mask-edition-comics-big-mama-oldschool": [
+      131.15,
+      57
+    ],
+    "mask-edition-comics-bloodwood-juge-centre-jeu": [
+      129.419,
+      57
+    ],
+    "mask-edition-comics-bloodwood-juge-centre-oldschool": [
+      129.419,
+      57
+    ],
+    "mask-edition-comics-bloodwood-juge-gauche-jeu": [
+      132.925,
+      57
+    ],
+    "mask-edition-comics-bloodwood-juge-gauche-oldschool": [
+      132.925,
+      57
+    ],
+    "mask-edition-comics-caledonie-alchimiste-jeu": [
+      128.665,
+      57
+    ],
+    "mask-edition-comics-caledonie-alchimiste-oldschool": [
+      128.665,
+      57
+    ],
+    "mask-edition-comics-captain-hunter-jeu": [
+      138.73,
+      53
+    ],
+    "mask-edition-comics-captain-hunter-oldschool": [
+      138.73,
+      53
+    ],
+    "mask-edition-comics-chasseur-monstre-marin-jeu": [
+      133.188,
+      57
+    ],
+    "mask-edition-comics-chasseur-monstre-marin-oldschool": [
+      133.188,
+      57
+    ],
+    "mask-edition-comics-cracked-tusk-jeu": [
+      133.28,
+      57
+    ],
+    "mask-edition-comics-cracked-tusk-oldschool": [
+      133.28,
+      57
+    ],
+    "mask-edition-comics-cursed-earth-blade-jeu": [
+      129.73,
+      57
+    ],
+    "mask-edition-comics-cursed-earth-blade-oldschool": [
+      129.73,
+      57
+    ],
+    "mask-edition-comics-cursed-earth-bosu-jeu": [
+      132.215,
+      57
+    ],
+    "mask-edition-comics-cursed-earth-bosu-oldschool": [
+      132.215,
+      57
+    ],
+    "mask-edition-comics-cursed-earth-snare-jeu": [
+      130.085,
+      57
+    ],
+    "mask-edition-comics-cursed-earth-snare-oldschool": [
+      130.085,
+      57
+    ],
+    "mask-edition-comics-cursed-earth-two-face-jeu": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-cursed-earth-two-face-oldschool": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-dachande-jeu": [
+      130.795,
+      57
+    ],
+    "mask-edition-comics-dachande-oldschool": [
+      130.795,
+      57
+    ],
+    "mask-edition-comics-djinn-hunters-ii-jeu": [
+      131.86,
+      57
+    ],
+    "mask-edition-comics-djinn-hunters-ii-oldschool": [
+      131.86,
+      57
+    ],
+    "mask-edition-comics-djinn-kandahar-jeu": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-djinn-kandahar-oldschool": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-enforcer-bad-blood-jeu": [
+      137.185,
+      57
+    ],
+    "mask-edition-comics-enforcer-bad-blood-oldschool": [
+      137.185,
+      57
+    ],
+    "mask-edition-comics-forest-devil-jeu": [
+      131.505,
+      57
+    ],
+    "mask-edition-comics-forest-devil-oldschool": [
+      131.505,
+      57
+    ],
+    "mask-edition-comics-glenelg-dernier-chasseur-jeu": [
+      132.215,
+      57
+    ],
+    "mask-edition-comics-glenelg-dernier-chasseur-oldschool": [
+      132.215,
+      57
+    ],
+    "mask-edition-comics-golden-angel-cover-jeu": [
+      137.54,
+      57
+    ],
+    "mask-edition-comics-golden-angel-cover-oldschool": [
+      137.54,
+      57
+    ],
+    "mask-edition-comics-gotham-blood-ties-fils-jeu": [
+      130.795,
+      57
+    ],
+    "mask-edition-comics-gotham-blood-ties-fils-oldschool": [
+      130.795,
+      57
+    ],
+    "mask-edition-comics-gotham-bloodmatch-jeu": [
+      131.481,
+      57
+    ],
+    "mask-edition-comics-gotham-bloodmatch-oldschool": [
+      131.481,
+      57
+    ],
+    "mask-edition-comics-gotham-enforcer-fleuve-jeu": [
+      131.505,
+      57
+    ],
+    "mask-edition-comics-gotham-enforcer-fleuve-oldschool": [
+      131.505,
+      57
+    ],
+    "mask-edition-comics-graveyard-jeu": [
+      132.085,
+      54
+    ],
+    "mask-edition-comics-graveyard-oldschool": [
+      132.085,
+      54
+    ],
+    "mask-edition-comics-hishinde-jeu": [
+      132.86,
+      57
+    ],
+    "mask-edition-comics-hishinde-oldschool": [
+      132.86,
+      57
+    ],
+    "mask-edition-comics-hive-wars-jeu": [
+      133.28,
+      57
+    ],
+    "mask-edition-comics-hive-wars-oldschool": [
+      133.28,
+      57
+    ],
+    "mask-edition-comics-homeworld-elder-jeu": [
+      131.085,
+      57
+    ],
+    "mask-edition-comics-homeworld-elder-oldschool": [
+      131.085,
+      57
+    ],
+    "mask-edition-comics-hook-jeu": [
+      138.83,
+      56
+    ],
+    "mask-edition-comics-hook-oldschool": [
+      138.83,
+      56
+    ],
+    "mask-edition-comics-hornhead-jeu": [
+      129.665,
+      57
+    ],
+    "mask-edition-comics-hornhead-oldschool": [
+      129.665,
+      57
+    ],
+    "mask-edition-comics-killer-clan-jeu": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-killer-clan-oldschool": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-light-stepper-jeu": [
+      131.505,
+      57
+    ],
+    "mask-edition-comics-light-stepper-oldschool": [
+      131.505,
+      57
+    ],
+    "mask-edition-comics-machiko-three-world-war-jeu": [
+      132.085,
+      57
+    ],
+    "mask-edition-comics-machiko-three-world-war-oldschool": [
+      132.085,
+      57
+    ],
+    "mask-edition-comics-machiko-war-jeu": [
+      131.505,
+      57
+    ],
+    "mask-edition-comics-machiko-war-oldschool": [
+      131.505,
+      57
+    ],
+    "mask-edition-comics-manhattan-or-1989-jeu": [
+      130.02,
+      57
+    ],
+    "mask-edition-comics-manhattan-or-1989-oldschool": [
+      130.02,
+      57
+    ],
+    "mask-edition-comics-mega-city-one-jeu": [
+      134.7,
+      57
+    ],
+    "mask-edition-comics-mega-city-one-oldschool": [
+      134.7,
+      57
+    ],
+    "mask-edition-comics-meta-atom-jeu": [
+      131.15,
+      57
+    ],
+    "mask-edition-comics-meta-atom-oldschool": [
+      131.15,
+      57
+    ],
+    "mask-edition-comics-meta-flash-jeu": [
+      132.15,
+      57
+    ],
+    "mask-edition-comics-meta-flash-oldschool": [
+      132.15,
+      57
+    ],
+    "mask-edition-comics-meta-green-lantern-jeu": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-meta-green-lantern-oldschool": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-meta-martian-manhunter-jeu": [
+      130.44,
+      57
+    ],
+    "mask-edition-comics-meta-martian-manhunter-oldschool": [
+      130.44,
+      57
+    ],
+    "mask-edition-comics-meta-wonder-woman-jeu": [
+      130.085,
+      57
+    ],
+    "mask-edition-comics-meta-wonder-woman-oldschool": [
+      130.085,
+      57
+    ],
+    "mask-edition-comics-mystery-competitor-jeu": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-mystery-competitor-oldschool": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-nikko-dojo-casque-jeu": [
+      133.28,
+      57
+    ],
+    "mask-edition-comics-nikko-dojo-casque-oldschool": [
+      133.28,
+      57
+    ],
+    "mask-edition-comics-north-am-jeu": [
+      136.83,
+      57
+    ],
+    "mask-edition-comics-north-am-oldschool": [
+      136.83,
+      57
+    ],
+    "mask-edition-comics-ozarks-jeu": [
+      130.44,
+      57
+    ],
+    "mask-edition-comics-ozarks-oldschool": [
+      130.44,
+      57
+    ],
+    "mask-edition-comics-pellucidar-groupe-jeu": [
+      130.74,
+      57
+    ],
+    "mask-edition-comics-pellucidar-groupe-oldschool": [
+      130.74,
+      57
+    ],
+    "mask-edition-comics-predator-prince-jeu": [
+      126.535,
+      57
+    ],
+    "mask-edition-comics-predator-prince-oldschool": [
+      126.535,
+      57
+    ],
+    "mask-edition-comics-predator-x-jeu": [
+      129.02,
+      57
+    ],
+    "mask-edition-comics-predator-x-oldschool": [
+      129.02,
+      57
+    ],
+    "mask-edition-comics-preserve-pilote-couverture-jeu": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-preserve-pilote-couverture-oldschool": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-preserve-pilote-jeu": [
+      134.043,
+      57
+    ],
+    "mask-edition-comics-preserve-pilote-oldschool": [
+      134.043,
+      57
+    ],
+    "mask-edition-comics-primal-jeu": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-primal-oldschool": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-race-war-jeu": [
+      132.925,
+      57
+    ],
+    "mask-edition-comics-race-war-oldschool": [
+      132.925,
+      57
+    ],
+    "mask-edition-comics-red-ridge-kindred-jeu": [
+      131.73,
+      54
+    ],
+    "mask-edition-comics-red-ridge-kindred-oldschool": [
+      131.73,
+      54
+    ],
+    "mask-edition-comics-riverdale-jeune-jeu": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-riverdale-jeune-oldschool": [
+      132.57,
+      57
+    ],
+    "mask-edition-comics-roswell-sauveteur-jeu": [
+      132.133,
+      57
+    ],
+    "mask-edition-comics-roswell-sauveteur-oldschool": [
+      132.133,
+      57
+    ],
+    "mask-edition-comics-sea-hunter-jeu": [
+      132.795,
+      56
+    ],
+    "mask-edition-comics-sea-hunter-oldschool": [
+      132.795,
+      56
+    ],
+    "mask-edition-comics-see-through-slasher-jeu": [
+      131.15,
+      57
+    ],
+    "mask-edition-comics-see-through-slasher-oldschool": [
+      131.15,
+      57
+    ],
+    "mask-edition-comics-shorty-jeu": [
+      130.795,
+      57
+    ],
+    "mask-edition-comics-shorty-oldschool": [
+      130.795,
+      57
+    ],
+    "mask-edition-comics-sister-midnight-jeu": [
+      134.345,
+      57
+    ],
+    "mask-edition-comics-sister-midnight-oldschool": [
+      134.345,
+      57
+    ],
+    "mask-edition-comics-skinner-jeu": [
+      130.085,
+      57
+    ],
+    "mask-edition-comics-skinner-oldschool": [
+      130.085,
+      57
+    ],
+    "mask-edition-comics-sky-devil-jeu": [
+      130.795,
+      57
+    ],
+    "mask-edition-comics-sky-devil-oldschool": [
+      130.795,
+      57
+    ],
+    "mask-edition-comics-smiley-jeu": [
+      135.41,
+      57
+    ],
+    "mask-edition-comics-smiley-oldschool": [
+      135.41,
+      57
+    ],
+    "mask-edition-comics-splitter-jeu": [
+      140.185,
+      55
+    ],
+    "mask-edition-comics-splitter-oldschool": [
+      140.185,
+      55
+    ],
+    "mask-edition-comics-springheeled-jack-jeu": [
+      132.925,
+      57
+    ],
+    "mask-edition-comics-springheeled-jack-oldschool": [
+      132.925,
+      57
+    ],
+    "mask-edition-comics-theta-berwick-or-jeu": [
+      131.86,
+      57
+    ],
+    "mask-edition-comics-theta-berwick-or-oldschool": [
+      131.86,
+      57
+    ],
+    "mask-edition-comics-three-mandibled-jeu": [
+      130.085,
+      57
+    ],
+    "mask-edition-comics-three-mandibled-oldschool": [
+      130.085,
+      57
+    ],
+    "mask-edition-comics-three-spot-jeu": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-three-spot-oldschool": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-tichinde-jeu": [
+      132.215,
+      57
+    ],
+    "mask-edition-comics-tichinde-oldschool": [
+      132.215,
+      57
+    ],
+    "mask-edition-comics-top-knot-jeu": [
+      131.86,
+      57
+    ],
+    "mask-edition-comics-top-knot-oldschool": [
+      131.86,
+      57
+    ],
+    "mask-edition-comics-two-stripes-jeu": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-two-stripes-oldschool": [
+      133.99,
+      57
+    ],
+    "mask-edition-comics-wolverine-traqueur-couverture-jeu": [
+      131.442,
+      57
+    ],
+    "mask-edition-comics-wolverine-traqueur-couverture-oldschool": [
+      131.442,
+      57
+    ],
+    "mask-edition-comics-yellowstone-jeune-1-jeu": [
+      132.925,
+      57
+    ],
+    "mask-edition-comics-yellowstone-jeune-1-oldschool": [
+      132.925,
+      57
+    ],
+    "mask-edition-comics-yellowstone-jeune-2-jeu": [
+      133.57,
+      57
+    ],
+    "mask-edition-comics-yellowstone-jeune-2-oldschool": [
+      133.57,
+      57
+    ],
+    "mask-edition-comics-yucatan-suite-old-dragon-jeu": [
+      133.635,
+      57
+    ],
+    "mask-edition-comics-yucatan-suite-old-dragon-oldschool": [
+      133.635,
+      57
+    ],
+    "mask-edition-figure-biomask-necadek-dek-bone-bison-jeu": [
+      133.579,
+      57
+    ],
+    "mask-edition-figure-biomask-necasamurai-samurai-phg-neca-jeu": [
+      126.466,
+      57
+    ],
+    "mask-edition-figure-kenner-ambush-jeu": [
+      133.325,
+      57
+    ],
+    "mask-edition-figure-kenner-ambush-oldschool": [
+      133.325,
+      57
+    ],
+    "mask-edition-figure-kenner-clan-leader-jeu": [
+      134.566,
+      57
+    ],
+    "mask-edition-figure-kenner-clan-leader-oldschool": [
+      134.566,
+      57
+    ],
+    "mask-edition-figure-kenner-cracked-tusk-jeu": [
+      135.644,
+      56
+    ],
+    "mask-edition-figure-kenner-cracked-tusk-oldschool": [
+      135.644,
+      56
+    ],
+    "mask-edition-figure-kenner-hive-wars-warrior-jeu": [
+      132.83,
+      57
+    ],
+    "mask-edition-figure-kenner-hive-wars-warrior-oldschool": [
+      132.83,
+      57
+    ],
+    "mask-edition-figure-kenner-lasershot-jeu": [
+      136.475,
+      57
+    ],
+    "mask-edition-figure-kenner-lasershot-oldschool": [
+      136.475,
+      57
+    ],
+    "mask-edition-figure-kenner-lava-planet-jeu": [
+      135.644,
+      56
+    ],
+    "mask-edition-figure-kenner-lava-planet-oldschool": [
+      135.644,
+      56
+    ],
+    "mask-edition-figure-kenner-nightstorm-jeu": [
+      134.387,
+      57
+    ],
+    "mask-edition-figure-kenner-nightstorm-oldschool": [
+      134.387,
+      57
+    ],
+    "mask-edition-figure-kenner-renegade-kb-1996-jeu": [
+      135.41,
+      57
+    ],
+    "mask-edition-figure-kenner-renegade-kb-1996-oldschool": [
+      135.41,
+      57
+    ],
+    "mask-edition-figure-kenner-renegade-jeu": [
+      135.41,
+      57
+    ],
+    "mask-edition-figure-kenner-renegade-oldschool": [
+      135.41,
+      57
+    ],
+    "mask-edition-figure-kenner-scavage-kb-1996-jeu": [
+      134.387,
+      57
+    ],
+    "mask-edition-figure-kenner-scavage-kb-1996-oldschool": [
+      134.387,
+      57
+    ],
+    "mask-edition-figure-kenner-scavage-jeu": [
+      134.387,
+      57
+    ],
+    "mask-edition-figure-kenner-scavage-oldschool": [
+      134.387,
+      57
+    ],
+    "mask-edition-figure-kenner-spiked-tail-kb-1996-jeu": [
+      134.244,
+      57
+    ],
+    "mask-edition-figure-kenner-spiked-tail-kb-1996-oldschool": [
+      134.244,
+      57
+    ],
+    "mask-edition-figure-kenner-spiked-tail-jeu": [
+      134.244,
+      57
+    ],
+    "mask-edition-figure-kenner-spiked-tail-oldschool": [
+      134.244,
+      57
+    ],
+    "mask-edition-figure-kenner-stalker-kb-1996-jeu": [
+      128.262,
+      57
+    ],
+    "mask-edition-figure-kenner-stalker-kb-1996-oldschool": [
+      128.262,
+      57
+    ],
+    "mask-edition-figure-kenner-stalker-jeu": [
+      128.262,
+      57
+    ],
+    "mask-edition-figure-kenner-stalker-oldschool": [
+      128.262,
+      57
+    ],
+    "mask-edition-film-film-avpr-2007-biomask-wolf-usure-et-degats-du-casque-jeu": [
+      136.26,
+      57
+    ],
+    "mask-edition-film-film-badlands-2025-biomask-kwei-casque-et-silhouette-jeu": [
+      139.933,
+      57
+    ],
+    "mask-edition-film-film-kok-2025-biomask-chasseur-feodal-masque-jeu": [
+      134.7,
+      52
+    ],
+    "mask-edition-film-film-kok-2025-biomask-chasseur-viking-masque-jeu": [
+      130.795,
+      57
+    ],
+    "mask-edition-film-film-predators-2010-biomask-tracker-silhouette-de-masque-jeu": [
+      132.925,
+      57
+    ],
+    "mask-edition-film-film-prey-2022-biomask-feral-masque-en-materiaux-organiques-jeu": [
+      135.41,
+      57
+    ],
+    "mask-edition-film-grendel-king-warlord-jeu": [
+      137.933,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-claw-avp-2010-jeu": [
+      134.314,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-claw-avp-2010-oldschool": [
+      134.314,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-lord-avp-2010-jeu": [
+      132.907,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-lord-avp-2010-oldschool": [
+      132.907,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-serpent-alien-avp-2010-precommande-jeu": [
+      138.616,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-serpent-alien-avp-2010-precommande-oldschool": [
+      138.616,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-spartan-avp-2010-jeu": [
+      136.795,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-spartan-avp-2010-oldschool": [
+      136.795,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-stalker-demi-masque-avp-2010-jeu": [
+      135.02,
+      57
+    ],
+    "mask-edition-legacy-biomask-avp2010-stalker-demi-masque-avp-2010-oldschool": [
+      135.02,
+      57
+    ],
+    "mask-edition-legacy-game-1994-arcade-hunter-jeu": [
+      130.731,
+      57
+    ],
+    "mask-edition-legacy-game-1994-arcade-hunter-oldschool": [
+      130.731,
+      57
+    ],
+    "mask-edition-legacy-game-1994-arcade-warrior-jeu": [
+      131.505,
+      57
+    ],
+    "mask-edition-legacy-game-1994-arcade-warrior-oldschool": [
+      131.505,
+      57
+    ],
+    "mask-edition-legacy-game-1999-avp-pc-jeu": [
+      133.635,
+      57
+    ],
+    "mask-edition-legacy-game-1999-avp-pc-oldschool": [
+      133.635,
+      57
+    ],
+    "mask-edition-legacy-game-2001-avp2-assault-jeu": [
+      134.766,
+      57
+    ],
+    "mask-edition-legacy-game-2001-avp2-assault-oldschool": [
+      134.766,
+      57
+    ],
+    "mask-edition-legacy-game-2001-avp2-heavy-jeu": [
+      134.345,
+      57
+    ],
+    "mask-edition-legacy-game-2001-avp2-heavy-oldschool": [
+      134.345,
+      57
+    ],
+    "mask-edition-legacy-game-2001-avp2-light-jeu": [
+      132.907,
+      57
+    ],
+    "mask-edition-legacy-game-2001-avp2-light-oldschool": [
+      132.907,
+      57
+    ],
+    "mask-edition-legacy-game-2001-avp2-jeu": [
+      130.104,
+      57
+    ],
+    "mask-edition-legacy-game-2001-avp2-oldschool": [
+      130.104,
+      57
+    ],
+    "mask-edition-legacy-game-2002-avp2-primal-hunt-jeu": [
+      132.57,
+      57
+    ],
+    "mask-edition-legacy-game-2002-avp2-primal-hunt-oldschool": [
+      132.57,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-brawler-advanced-jeu": [
+      133.927,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-brawler-advanced-oldschool": [
+      133.927,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-brawler-jeu": [
+      133.999,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-brawler-oldschool": [
+      133.999,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-disc-master-advanced-jeu": [
+      132.863,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-disc-master-advanced-oldschool": [
+      132.863,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-disc-master-jeu": [
+      132.866,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-disc-master-oldschool": [
+      132.866,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-hunter-advanced-jeu": [
+      134.668,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-hunter-advanced-oldschool": [
+      134.668,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-hunter-jeu": [
+      133.635,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-hunter-oldschool": [
+      133.635,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-hydra-advanced-jeu": [
+      128.532,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-hydra-advanced-oldschool": [
+      128.532,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-hydra-jeu": [
+      130.44,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-hydra-oldschool": [
+      130.44,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-spear-master-advanced-jeu": [
+      132.57,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-spear-master-advanced-oldschool": [
+      132.57,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-spear-master-jeu": [
+      132.57,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-spear-master-oldschool": [
+      132.57,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-stalker-advanced-jeu": [
+      134.345,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-stalker-advanced-oldschool": [
+      134.345,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-stalker-jeu": [
+      133.575,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-stalker-oldschool": [
+      133.575,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-vanguard-jeu": [
+      133.952,
+      57
+    ],
+    "mask-edition-legacy-game-2003-ext-vanguard-oldschool": [
+      133.952,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-bad-blood-jeu": [
+      127.245,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-bad-blood-oldschool": [
+      127.245,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-dark-blade-jeu": [
+      135.41,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-dark-blade-oldschool": [
+      135.41,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-long-spear-jeu": [
+      129.96,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-long-spear-oldschool": [
+      129.96,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-ritual-jeu": [
+      133.635,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-ritual-oldschool": [
+      133.635,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-scarface-jeu": [
+      133.568,
+      57
+    ],
+    "mask-edition-legacy-game-2005-cj-scarface-oldschool": [
+      133.568,
+      57
+    ],
+    "mask-edition-legacy-game-2010-avp-dark-jeu": [
+      134.345,
+      57
+    ],
+    "mask-edition-legacy-game-2010-avp-dark-oldschool": [
+      134.345,
+      57
+    ],
+    "mask-edition-legacy-game-2010-avp-hunter-jeu": [
+      136.503,
+      57
+    ],
+    "mask-edition-legacy-game-2010-avp-hunter-oldschool": [
+      136.503,
+      57
+    ],
+    "mask-edition-legacy-game-2010-avp-wolf-jeu": [
+      135.385,
+      57
+    ],
+    "mask-edition-legacy-game-2010-avp-wolf-oldschool": [
+      135.385,
+      57
+    ],
+    "mask-edition-phg-biomask-phg10-eclipse-jeu": [
+      133.28,
+      57
+    ],
+    "mask-edition-phg-biomask-phg10-immortal-jeu": [
+      132.925,
+      57
+    ],
+    "mask-edition-phg-biomask-phg10-inferno-jeu": [
+      133.28,
+      57
+    ],
+    "mask-edition-phg-biomask-phg10-journeyman-jeu": [
+      131.15,
+      57
+    ],
+    "mask-edition-phg-biomask-phg10-nocturne-jeu": [
+      134.186,
+      57
+    ],
+    "mask-edition-phg-biomask-phg10-phalanx-jeu": [
+      132.925,
+      57
+    ],
+    "mask-edition-phg-biomask-phg10-phoenix-jeu": [
+      130.73,
+      57
+    ],
+    "mask-edition-phg-biomask-phg10-plague-jeu": [
+      135.765,
+      57
+    ],
+    "mask-edition-phg-biomask-phg10-prophet-jeu": [
+      136.494,
+      57
+    ],
+    "mask-edition-phg-biomask-phg14-wretch-jeu": [
+      134.57,
+      57
+    ],
+    "mask-edition-phg-biomask-phg28-foxtrot-jeu": [
+      134.345,
+      57
+    ],
+    "mask-edition-phg-biomask-phg28-mors-jeu": [
+      136.12,
+      57
+    ],
+    "mask-edition-phg-biomask-phg28-salamander-jeu": [
+      132.925,
+      57
+    ],
+    "mask-edition-phg-biomask-phganubis-anubis-jeu": [
+      138.605,
+      57
+    ],
+    "mask-edition-phg-biomask-phgfather-father-njohrr-jeu": [
+      132.595,
+      51
+    ],
+    "mask-edition-phg-biomask-phgjotun-jotun-jeu": [
+      131.86,
+      57
+    ],
+    "mask-edition-phg-biomask-phgoni-oni-jeu": [
+      135.41,
+      57
+    ],
+    "mask-edition-phg-default-jeu": [
+      134.345,
+      57
+    ],
+    "mask-edition-phg-haze-jeu": [
+      132.505,
+      56
+    ],
+    "mask-edition-phg-official-v181-biomask-saber-dutch-shoulder-pauldron-biomask-phg-jeu": [
+      132.925,
+      57
+    ],
+    "mask-edition-phg-rebreather-jeu": [
+      142.285,
+      67
+    ],
+    "mask-edition-phg-rival-jeu": [
+      133.925,
+      57
+    ],
+    "mask-edition-phg-tank-jeu": [
+      131.789,
+      57
+    ],
+    "mask-edition-archive-neca-lasershot-ultimate-2019-archive-a": [
+      130.57,
+      59
+    ],
+    "mask-edition-archive-neca-lasershot-ultimate-2019-archive-b": [
+      130.57,
+      58
+    ],
+    "mask-edition-archive-neca-shaman-ultimate-2022-archive-a": [
+      133.99,
+      57
+    ],
+    "mask-edition-archive-neca-shaman-ultimate-2022-archive-b": [
+      133.99,
+      57
+    ],
+    "mask-edition-archive-neca-warrior-series-6-archive-a": [
+      135.055,
+      57
+    ],
+    "mask-edition-archive-neca-warrior-series-6-archive-b": [
+      135.055,
+      57
+    ],
+    "mask-edition-archive-neca-scout-lost-tribe-series-6-archive-a": [
+      133.28,
+      57
+    ],
+    "mask-edition-archive-neca-scout-lost-tribe-series-6-archive-b": [
+      133.28,
+      57
+    ],
+    "mask-edition-archive-phg-mr-black-2021-archive-a": [
+      133.635,
+      57
+    ],
+    "mask-edition-archive-phg-mr-black-2021-archive-b": [
+      133.635,
+      57
+    ],
+    "mask-edition-archive-neca-armored-lost-ultimate-2020-archive-a": [
+      131.15,
+      57
+    ],
+    "mask-edition-archive-neca-armored-lost-ultimate-2020-archive-b": [
+      131.15,
+      57
+    ]
+  }
+}

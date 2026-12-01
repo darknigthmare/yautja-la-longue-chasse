@@ -4,10 +4,10 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/ahab/jeu/rig.png",
     "placement": {
-      "x": 119.957,
-      "y": 22,
-      "width": 60.0859,
-      "height": 62
+      "x": 122.5,
+      "y": 20.38645,
+      "width": 67.0,
+      "height": 69.16129
     },
     "dimensions": [
       186,
@@ -16,30 +16,30 @@
     "sha": "24350a802ccd1a3b5d2e62e1b2f4904de4d58c89"
   },
   {
-    "id": "legacy-game-2002-avp2-primal-hunt",
+    "id": "comics-assyma-neige",
     "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/jeu/rig.png",
+    "file": "public/game/customisation/biomasks/comics/assyma-neige/jeu/rig.png",
     "placement": {
-      "x": 116.7315,
-      "y": 21.1654,
-      "width": 66.537,
-      "height": 79.6693
+      "x": 119.5,
+      "y": 29.78,
+      "width": 73.0,
+      "height": 64.0
     },
     "dimensions": [
-      160,
+      219,
       192
     ],
-    "sha": "255bcd92edd4031a9da2e38e1ddc4f895f80547f"
+    "sha": "25552be51c7295b90f09f2e8385549036c413eea"
   },
   {
     "id": "comics-big-game",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/big-game/jeu/rig.png",
     "placement": {
-      "x": 115.5626,
-      "y": 23.5,
-      "width": 68.8748,
-      "height": 75
+      "x": 122.0,
+      "y": 15.99091,
+      "width": 68.0,
+      "height": 74.18182
     },
     "dimensions": [
       176,
@@ -52,10 +52,10 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/big-mama/jeu/rig.png",
     "placement": {
-      "x": 115.8602,
-      "y": 23.5,
-      "width": 68.2796,
-      "height": 75
+      "x": 121.0,
+      "y": 17.492,
+      "width": 70.0,
+      "height": 76.8
     },
     "dimensions": [
       175,
@@ -64,78 +64,94 @@
     "sha": "9dd8cd70440c26132167f622f3dfe5ee00e01c1c"
   },
   {
-    "id": "legacy-game-1999-avp-pc",
+    "id": "comics-bloodwood-juge-centre",
     "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-1999-avp-pc/jeu/rig.png",
+    "file": "public/game/customisation/biomasks/comics/bloodwood-juge-centre/jeu/rig.png",
     "placement": {
-      "x": 113.4268,
-      "y": 21.2186,
-      "width": 73.1464,
-      "height": 79.5627
+      "x": 118.0,
+      "y": 27.37706,
+      "width": 76.0,
+      "height": 89.52147
     },
     "dimensions": [
-      177,
+      163,
       192
     ],
-    "sha": "2f1f333dd8cce09a17317063d4d303b58592832b"
+    "sha": "7bfd7cfe569c8b6a3e3877f685c1fb7bc9dc7622"
   },
   {
-    "id": "comics-race-war",
+    "id": "comics-bloodwood-juge-gauche",
     "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/race-war/jeu/rig.png",
+    "file": "public/game/customisation/biomasks/comics/bloodwood-juge-gauche/jeu/rig.png",
     "placement": {
-      "x": 119.7687,
-      "y": 23.5,
-      "width": 60.4626,
-      "height": 75
+      "x": 123.5,
+      "y": 25.06296,
+      "width": 65.0,
+      "height": 77.03704
     },
     "dimensions": [
-      155,
+      162,
       192
     ],
-    "sha": "1e78840abb0ecb4bff32b84c0facb41a10a619bb"
+    "sha": "4988c5d3e309295ce41cab4244059c5be8315950"
   },
   {
-    "id": "comics-killer-clan",
+    "id": "comics-caledonie-alchimiste",
     "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/killer-clan/jeu/rig.png",
+    "file": "public/game/customisation/biomasks/comics/caledonie-alchimiste/jeu/rig.png",
     "placement": {
-      "x": 119.3041,
-      "y": 23.5,
-      "width": 61.3918,
-      "height": 75
+      "x": 117.5,
+      "y": 13.95778,
+      "width": 77.0,
+      "height": 91.25926
     },
     "dimensions": [
-      157,
+      162,
       192
     ],
-    "sha": "42f73531462df8263cd85f0f1fdf47934257bbc0"
+    "sha": "f31a559f4d1f8198fd9daac646ba84cbdf18c2d9"
   },
   {
-    "id": "legacy-biomask-avp2010-claw-avp-2010",
+    "id": "comics-captain-hunter",
     "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/jeu/rig.png",
+    "file": "public/game/customisation/biomasks/comics/captain-hunter/jeu/rig.png",
     "placement": {
-      "x": 119.7761,
-      "y": 21.2612,
-      "width": 60.4478,
-      "height": 79.4776
+      "x": 119.0,
+      "y": 2.04937,
+      "width": 74.0,
+      "height": 89.92405
     },
     "dimensions": [
-      146,
+      158,
       192
     ],
-    "sha": "22bfd9a982808b2e20812196e756e6a6b67dc9a8"
+    "sha": "44dcad958d9d38e595abe5e6fdc7492b3fa8c6c2"
+  },
+  {
+    "id": "comics-chasseur-monstre-marin",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/chasseur-monstre-marin/jeu/rig.png",
+    "placement": {
+      "x": 123.5,
+      "y": 22.64597,
+      "width": 65.0,
+      "height": 59.14692
+    },
+    "dimensions": [
+      211,
+      192
+    ],
+    "sha": "49e555ac246f580e920635ceefc1b75db3ce815e"
   },
   {
     "id": "comics-cracked-tusk",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/cracked-tusk/jeu/rig.png",
     "placement": {
-      "x": 122.4879,
-      "y": 23.5,
-      "width": 55.0242,
-      "height": 75
+      "x": 124.0,
+      "y": 10.82511,
+      "width": 64.0,
+      "height": 87.14894
     },
     "dimensions": [
       141,
@@ -144,14 +160,78 @@
     "sha": "135eccfb716c31c1fc2c2eb2aca7eb68658fd927"
   },
   {
+    "id": "comics-cursed-earth-blade",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/cursed-earth-blade/jeu/rig.png",
+    "placement": {
+      "x": 119.0,
+      "y": -0.67333,
+      "width": 74.0,
+      "height": 98.66667
+    },
+    "dimensions": [
+      144,
+      192
+    ],
+    "sha": "7741712a460ff01d0463a6161b5915645b029da6"
+  },
+  {
+    "id": "comics-cursed-earth-bosu",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/cursed-earth-bosu/jeu/rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 12.26,
+      "width": 67.0,
+      "height": 84.63158
+    },
+    "dimensions": [
+      152,
+      192
+    ],
+    "sha": "14981ddfcb6c4056d1dc9e221c7caac583387b48"
+  },
+  {
+    "id": "comics-cursed-earth-snare",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/cursed-earth-snare/jeu/rig.png",
+    "placement": {
+      "x": 119.5,
+      "y": 16.60374,
+      "width": 73.0,
+      "height": 77.01099
+    },
+    "dimensions": [
+      182,
+      192
+    ],
+    "sha": "d18177c4d5fe1bae127cb30fa5c8cd05d55ea45c"
+  },
+  {
+    "id": "comics-cursed-earth-two-face",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/cursed-earth-two-face/jeu/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 11.96894,
+      "width": 66.0,
+      "height": 89.87234
+    },
+    "dimensions": [
+      141,
+      192
+    ],
+    "sha": "c9612728620b1dc1d9f0c5cab198d0d452a4404d"
+  },
+  {
     "id": "comics-dachande",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/dachande/jeu/rig.png",
     "placement": {
-      "x": 118.8018,
-      "y": 23.5,
-      "width": 62.3964,
-      "height": 75
+      "x": 120.5,
+      "y": 16.196,
+      "width": 71.0,
+      "height": 85.2
     },
     "dimensions": [
       160,
@@ -160,30 +240,14 @@
     "sha": "97874950d965f5cfc1ae2a8f998bc1ff95f19b08"
   },
   {
-    "id": "legacy-game-2010-avp-dark",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-2010-avp-dark/jeu/rig.png",
-    "placement": {
-      "x": 120,
-      "y": 21.5165,
-      "width": 60,
-      "height": 78.9669
-    },
-    "dimensions": [
-      146,
-      192
-    ],
-    "sha": "1f3ac0b50d535af0aeb297a774627b6bf3e307f8"
-  },
-  {
     "id": "comics-djinn-hunters-ii",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/djinn-hunters-ii/jeu/rig.png",
     "placement": {
-      "x": 120.9772,
-      "y": 23.5,
-      "width": 58.0457,
-      "height": 75
+      "x": 122.0,
+      "y": 10.55423,
+      "width": 68.0,
+      "height": 87.62416
     },
     "dimensions": [
       149,
@@ -196,10 +260,10 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/djinn-kandahar/jeu/rig.png",
     "placement": {
-      "x": 123.2787,
-      "y": 23.5,
-      "width": 53.4426,
-      "height": 75
+      "x": 123.0,
+      "y": 8.70204,
+      "width": 66.0,
+      "height": 92.49635
     },
     "dimensions": [
       137,
@@ -212,10 +276,10 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/enforcer-bad-blood/jeu/rig.png",
     "placement": {
-      "x": 123.422,
-      "y": 4,
-      "width": 53.1559,
-      "height": 94
+      "x": 129.5,
+      "y": -13.25266,
+      "width": 53.0,
+      "height": 93.3578
     },
     "dimensions": [
       109,
@@ -228,10 +292,10 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/forest-devil/jeu/rig.png",
     "placement": {
-      "x": 119.7941,
-      "y": 23.5,
-      "width": 60.4119,
-      "height": 75
+      "x": 121.5,
+      "y": 14.34568,
+      "width": 69.0,
+      "height": 85.47097
     },
     "dimensions": [
       155,
@@ -240,14 +304,30 @@
     "sha": "c503d3b5ca1d44d87371a7318ba0fd4c637032cf"
   },
   {
+    "id": "comics-glenelg-dernier-chasseur",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/glenelg-dernier-chasseur/jeu/rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 10.47333,
+      "width": 67.0,
+      "height": 79.40741
+    },
+    "dimensions": [
+      162,
+      192
+    ],
+    "sha": "e09a08455b5eb55a5fedbaafeed85d9fd1870496"
+  },
+  {
     "id": "comics-golden-angel-cover",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/golden-angel-cover/jeu/rig.png",
     "placement": {
-      "x": 125.1815,
-      "y": 23.5,
-      "width": 49.6369,
-      "height": 75
+      "x": 130.0,
+      "y": 25.12362,
+      "width": 52.0,
+      "height": 78.61417
     },
     "dimensions": [
       127,
@@ -256,14 +336,62 @@
     "sha": "ef70987c4f3cd633ef7da96ab3c4b611ea5523f5"
   },
   {
+    "id": "comics-gotham-blood-ties-fils",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/gotham-blood-ties-fils/jeu/rig.png",
+    "placement": {
+      "x": 120.5,
+      "y": 10.48911,
+      "width": 71.0,
+      "height": 80.66272
+    },
+    "dimensions": [
+      169,
+      192
+    ],
+    "sha": "9f36b080dbf52a5036680e2e54ca87138d51226a"
+  },
+  {
+    "id": "comics-gotham-bloodmatch",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/gotham-bloodmatch/jeu/rig.png",
+    "placement": {
+      "x": 121.0,
+      "y": 27.82818,
+      "width": 70.0,
+      "height": 74.25414
+    },
+    "dimensions": [
+      181,
+      192
+    ],
+    "sha": "8ba67a89c6fa14b55702b6ce905f6092ad06fe73"
+  },
+  {
+    "id": "comics-gotham-enforcer-fleuve",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/gotham-enforcer-fleuve/jeu/rig.png",
+    "placement": {
+      "x": 121.5,
+      "y": 23.61636,
+      "width": 69.0,
+      "height": 75.27273
+    },
+    "dimensions": [
+      176,
+      192
+    ],
+    "sha": "3ccb53163625df7825be0358945f73bc1e2609eb"
+  },
+  {
     "id": "comics-graveyard",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/graveyard/jeu/rig.png",
     "placement": {
-      "x": 113.9259,
-      "y": 23.5,
-      "width": 72.1483,
-      "height": 75
+      "x": 119.5,
+      "y": 17.31557,
+      "width": 73.0,
+      "height": 75.76216
     },
     "dimensions": [
       185,
@@ -272,478 +400,14 @@
     "sha": "d2fb9f7d06992cff59f376d52a99eed1fd5d8e19"
   },
   {
-    "id": "comics-homeworld-elder",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/homeworld-elder/jeu/rig.png",
-    "placement": {
-      "x": 115.1942,
-      "y": 23.5,
-      "width": 69.6117,
-      "height": 75
-    },
-    "dimensions": [
-      178,
-      192
-    ],
-    "sha": "e988f009354849a5bc24394b4d9a06ce43a8e825"
-  },
-  {
-    "id": "comics-hook",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/hook/jeu/rig.png",
-    "placement": {
-      "x": 124.1782,
-      "y": 23.5,
-      "width": 51.6436,
-      "height": 75
-    },
-    "dimensions": [
-      132,
-      192
-    ],
-    "sha": "6ab2c131cfc726451597307e1ded420ddbda3782"
-  },
-  {
-    "id": "comics-hornhead",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/hornhead/jeu/rig.png",
-    "placement": {
-      "x": 114.9746,
-      "y": 23.5,
-      "width": 70.0508,
-      "height": 75
-    },
-    "dimensions": [
-      179,
-      192
-    ],
-    "sha": "3de9f9848901ca7e7496b4c4ede4143235985df6"
-  },
-  {
-    "id": "legacy-game-1994-arcade-hunter",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-1994-arcade-hunter/jeu/rig.png",
-    "placement": {
-      "x": 114.442,
-      "y": 21.3571,
-      "width": 71.1161,
-      "height": 79.2857
-    },
-    "dimensions": [
-      172,
-      192
-    ],
-    "sha": "b2a51733a579b46e0e07cc570e5cb4f7a515bd32"
-  },
-  {
-    "id": "legacy-game-2010-avp-hunter",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-2010-avp-hunter/jeu/rig.png",
-    "placement": {
-      "x": 122.0773,
-      "y": 21.3417,
-      "width": 55.8453,
-      "height": 79.3165
-    },
-    "dimensions": [
-      135,
-      192
-    ],
-    "sha": "b0deeee8c5adafdd56bbb6a8ae99548bd89a7b0b"
-  },
-  {
-    "id": "comics-light-stepper",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/light-stepper/jeu/rig.png",
-    "placement": {
-      "x": 115.6381,
-      "y": 23.5,
-      "width": 68.7238,
-      "height": 75
-    },
-    "dimensions": [
-      176,
-      192
-    ],
-    "sha": "cf2fcee3f650a09efdcc0e6f23efb68ed03132ff"
-  },
-  {
-    "id": "legacy-game-2005-cj-long-spear",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-2005-cj-long-spear/jeu/rig.png",
-    "placement": {
-      "x": 119.9882,
-      "y": 22.9104,
-      "width": 60.0236,
-      "height": 76.1792
-    },
-    "dimensions": [
-      151,
-      192
-    ],
-    "sha": "beda3b0ab9e22bddb0cd3e1978b6b5c8444ed13e"
-  },
-  {
-    "id": "legacy-biomask-avp2010-lord-avp-2010",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-lord-avp-2010/jeu/rig.png",
-    "placement": {
-      "x": 119.2062,
-      "y": 21.3102,
-      "width": 61.5876,
-      "height": 79.3796
-    },
-    "dimensions": [
-      149,
-      192
-    ],
-    "sha": "09f36c47867cdb77400fe510b4a39fc344a4598f"
-  },
-  {
-    "id": "comics-machiko-three-world-war",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/machiko-three-world-war/jeu/rig.png",
-    "placement": {
-      "x": 111.7424,
-      "y": 23.5,
-      "width": 76.5152,
-      "height": 75
-    },
-    "dimensions": [
-      196,
-      192
-    ],
-    "sha": "2c5fa527c8ef7933de0b1f8c2eaad70ec6f72e07"
-  },
-  {
-    "id": "comics-machiko-war",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/machiko-war/jeu/rig.png",
-    "placement": {
-      "x": 115.3788,
-      "y": 23.5,
-      "width": 69.2424,
-      "height": 75
-    },
-    "dimensions": [
-      177,
-      192
-    ],
-    "sha": "f8f099a1f4e209b7a640b0b7243db749ddee1d7f"
-  },
-  {
-    "id": "comics-meta-atom",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/meta-atom/jeu/rig.png",
-    "placement": {
-      "x": 117.2766,
-      "y": 23.5,
-      "width": 65.4468,
-      "height": 75
-    },
-    "dimensions": [
-      168,
-      192
-    ],
-    "sha": "1966e7972d2e25fed0a8bca2b8472e29f522b3b6"
-  },
-  {
-    "id": "comics-meta-flash",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/meta-flash/jeu/rig.png",
-    "placement": {
-      "x": 115.373,
-      "y": 23.5,
-      "width": 69.254,
-      "height": 75
-    },
-    "dimensions": [
-      177,
-      192
-    ],
-    "sha": "e24b1f460f93b7fbb6bb3487a51885eb99663e6a"
-  },
-  {
-    "id": "comics-meta-green-lantern",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/meta-green-lantern/jeu/rig.png",
-    "placement": {
-      "x": 121.7439,
-      "y": 23.5,
-      "width": 56.5122,
-      "height": 75
-    },
-    "dimensions": [
-      145,
-      192
-    ],
-    "sha": "0dba472a8d57d604501933fe557a933561120231"
-  },
-  {
-    "id": "comics-meta-martian-manhunter",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/meta-martian-manhunter/jeu/rig.png",
-    "placement": {
-      "x": 109.9662,
-      "y": 23.5,
-      "width": 80.0676,
-      "height": 75
-    },
-    "dimensions": [
-      205,
-      192
-    ],
-    "sha": "c7e66be3acd625c095586f722cd3799d604422e3"
-  },
-  {
-    "id": "comics-meta-wonder-woman",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/meta-wonder-woman/jeu/rig.png",
-    "placement": {
-      "x": 114.2078,
-      "y": 23.5,
-      "width": 71.5844,
-      "height": 75
-    },
-    "dimensions": [
-      183,
-      192
-    ],
-    "sha": "ccf74e332f86b3ee520fb3281729731940c35db1"
-  },
-  {
-    "id": "comics-primal",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/primal/jeu/rig.png",
-    "placement": {
-      "x": 114.3275,
-      "y": 23.5,
-      "width": 71.345,
-      "height": 75
-    },
-    "dimensions": [
-      183,
-      192
-    ],
-    "sha": "a529c300f46fb2a5685a59237d68d73c05268f44"
-  },
-  {
-    "id": "legacy-game-2001-avp2",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-2001-avp2/jeu/rig.png",
-    "placement": {
-      "x": 112.7168,
-      "y": 21.1879,
-      "width": 74.5665,
-      "height": 79.6243
-    },
-    "dimensions": [
-      180,
-      192
-    ],
-    "sha": "85a84b22630e1db630aa832601d858cbf3b1894d"
-  },
-  {
-    "id": "legacy-game-2005-cj-scarface",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-2005-cj-scarface/jeu/rig.png",
-    "placement": {
-      "x": 122.2268,
-      "y": 22.8883,
-      "width": 55.5465,
-      "height": 76.2235
-    },
-    "dimensions": [
-      140,
-      192
-    ],
-    "sha": "2604fc450a06157845db2243c4ee6bdce568c998"
-  },
-  {
-    "id": "comics-sea-hunter",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/sea-hunter/jeu/rig.png",
-    "placement": {
-      "x": 110.9165,
-      "y": 23.5,
-      "width": 78.167,
-      "height": 75
-    },
-    "dimensions": [
-      200,
-      192
-    ],
-    "sha": "93309489d78b21f76fc1642d1ce56a3b0c1d350a"
-  },
-  {
-    "id": "legacy-biomask-avp2010-serpent-alien-avp-2010-precommande",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/jeu/rig.png",
-    "placement": {
-      "x": 127.8689,
-      "y": 21.3142,
-      "width": 44.2623,
-      "height": 79.3716
-    },
-    "dimensions": [
-      107,
-      192
-    ],
-    "sha": "77d0e458fe3898d167ba1d3957ccb9d86844c5f8"
-  },
-  {
-    "id": "comics-sister-midnight",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/sister-midnight/jeu/rig.png",
-    "placement": {
-      "x": 123.272,
-      "y": 23.5,
-      "width": 53.456,
-      "height": 75
-    },
-    "dimensions": [
-      137,
-      192
-    ],
-    "sha": "87eca467a6c97c433c95103abb60316fc644c5c9"
-  },
-  {
-    "id": "comics-skinner",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/skinner/jeu/rig.png",
-    "placement": {
-      "x": 117.8365,
-      "y": 23.5,
-      "width": 64.3269,
-      "height": 75
-    },
-    "dimensions": [
-      165,
-      192
-    ],
-    "sha": "059bd05ea4dbba49b7fe0e6a934023cb4be51a79"
-  },
-  {
-    "id": "legacy-biomask-avp2010-spartan-avp-2010",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-spartan-avp-2010/jeu/rig.png",
-    "placement": {
-      "x": 122.6463,
-      "y": 21.3062,
-      "width": 54.7075,
-      "height": 79.3876
-    },
-    "dimensions": [
-      132,
-      192
-    ],
-    "sha": "cee5b1300eb820b3363c15096699a50269623c75"
-  },
-  {
-    "id": "legacy-biomask-avp2010-stalker-demi-masque-avp-2010",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-stalker-demi-masque-avp-2010/jeu/rig.png",
-    "placement": {
-      "x": 127.1794,
-      "y": 18.2654,
-      "width": 45.6411,
-      "height": 61.4692
-    },
-    "dimensions": [
-      143,
-      192
-    ],
-    "sha": "2480584df5488759f2dad3a0c64c1a707a979b10"
-  },
-  {
-    "id": "legacy-game-1994-arcade-warrior",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-1994-arcade-warrior/jeu/rig.png",
-    "placement": {
-      "x": 115.2296,
-      "y": 21.4203,
-      "width": 69.5407,
-      "height": 79.1594
-    },
-    "dimensions": [
-      169,
-      192
-    ],
-    "sha": "ade7788c4dd2f1bced39a40fe46cdabb2ea900ac"
-  },
-  {
-    "id": "legacy-game-2010-avp-wolf",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/legacy/game-2010-avp-wolf/jeu/rig.png",
-    "placement": {
-      "x": 121.5637,
-      "y": 21.286,
-      "width": 56.8727,
-      "height": 79.428
-    },
-    "dimensions": [
-      137,
-      192
-    ],
-    "sha": "fd7baeeb644dcbed391fc70205de1abd4e8f1080"
-  },
-  {
-    "id": "comics-captain-hunter",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/captain-hunter/jeu/rig.png",
-    "placement": {
-      "x": 119.1215,
-      "y": 23.5,
-      "width": 61.757,
-      "height": 75
-    },
-    "dimensions": [
-      158,
-      192
-    ],
-    "sha": "44dcad958d9d38e595abe5e6fdc7492b3fa8c6c2"
-  },
-  {
-    "id": "comics-north-am",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/north-am/jeu/rig.png",
-    "placement": {
-      "x": 115.9605,
-      "y": 23.5,
-      "width": 68.0791,
-      "height": 75
-    },
-    "dimensions": [
-      174,
-      192
-    ],
-    "sha": "7b290f1b60d0b8d03fb1db35c834dc11640e1fdb"
-  },
-  {
-    "id": "comics-ozarks",
-    "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/ozarks/jeu/rig.png",
-    "placement": {
-      "x": 113.7699,
-      "y": 23.5,
-      "width": 72.4602,
-      "height": 75
-    },
-    "dimensions": [
-      185,
-      192
-    ],
-    "sha": "4dcd9e6255f2e0095937b0446de10850c3e5625f"
-  },
-  {
     "id": "comics-hishinde",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/hishinde/jeu/rig.png",
     "placement": {
-      "x": 121.5704,
-      "y": 23.5,
-      "width": 56.8592,
-      "height": 75
+      "x": 122.0,
+      "y": 9.52795,
+      "width": 68.0,
+      "height": 89.42466
     },
     "dimensions": [
       146,
@@ -756,10 +420,10 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/hive-wars/jeu/rig.png",
     "placement": {
-      "x": 121.7005,
-      "y": 23.5,
-      "width": 56.599,
-      "height": 75
+      "x": 124.0,
+      "y": 15.58524,
+      "width": 64.0,
+      "height": 84.74483
     },
     "dimensions": [
       145,
@@ -768,14 +432,142 @@
     "sha": "290a2210d835450198f5e282c44da21bf0341815"
   },
   {
+    "id": "comics-homeworld-elder",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/homeworld-elder/jeu/rig.png",
+    "placement": {
+      "x": 119.5,
+      "y": 16.40472,
+      "width": 73.0,
+      "height": 78.74157
+    },
+    "dimensions": [
+      178,
+      192
+    ],
+    "sha": "e988f009354849a5bc24394b4d9a06ce43a8e825"
+  },
+  {
+    "id": "comics-hook",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/hook/jeu/rig.png",
+    "placement": {
+      "x": 129.0,
+      "y": 6.30364,
+      "width": 54.0,
+      "height": 78.54545
+    },
+    "dimensions": [
+      132,
+      192
+    ],
+    "sha": "6ab2c131cfc726451597307e1ded420ddbda3782"
+  },
+  {
+    "id": "comics-hornhead",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/hornhead/jeu/rig.png",
+    "placement": {
+      "x": 117.5,
+      "y": 15.90022,
+      "width": 77.0,
+      "height": 82.59218
+    },
+    "dimensions": [
+      179,
+      192
+    ],
+    "sha": "3de9f9848901ca7e7496b4c4ede4143235985df6"
+  },
+  {
+    "id": "comics-killer-clan",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/killer-clan/jeu/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 16.10764,
+      "width": 66.0,
+      "height": 80.71338
+    },
+    "dimensions": [
+      157,
+      192
+    ],
+    "sha": "42f73531462df8263cd85f0f1fdf47934257bbc0"
+  },
+  {
+    "id": "comics-light-stepper",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/light-stepper/jeu/rig.png",
+    "placement": {
+      "x": 121.5,
+      "y": 25.12182,
+      "width": 69.0,
+      "height": 75.27273
+    },
+    "dimensions": [
+      176,
+      192
+    ],
+    "sha": "cf2fcee3f650a09efdcc0e6f23efb68ed03132ff"
+  },
+  {
+    "id": "comics-machiko-three-world-war",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/machiko-three-world-war/jeu/rig.png",
+    "placement": {
+      "x": 119.5,
+      "y": 25.46,
+      "width": 73.0,
+      "height": 71.5102
+    },
+    "dimensions": [
+      196,
+      192
+    ],
+    "sha": "2c5fa527c8ef7933de0b1f8c2eaad70ec6f72e07"
+  },
+  {
+    "id": "comics-machiko-war",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/machiko-war/jeu/rig.png",
+    "placement": {
+      "x": 121.5,
+      "y": 23.82475,
+      "width": 69.0,
+      "height": 74.84746
+    },
+    "dimensions": [
+      177,
+      192
+    ],
+    "sha": "f8f099a1f4e209b7a640b0b7243db749ddee1d7f"
+  },
+  {
+    "id": "comics-manhattan-or-1989",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/manhattan-or-1989/jeu/rig.png",
+    "placement": {
+      "x": 118.0,
+      "y": 29.62056,
+      "width": 76.0,
+      "height": 68.18692
+    },
+    "dimensions": [
+      214,
+      192
+    ],
+    "sha": "8ef972a4ecefdea2dfccce5f03ab778c05f871e2"
+  },
+  {
     "id": "comics-mega-city-one",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/mega-city-one/jeu/rig.png",
     "placement": {
-      "x": 126.4229,
-      "y": 23.5,
-      "width": 47.1541,
-      "height": 75
+      "x": 126.0,
+      "y": 6.23223,
+      "width": 60.0,
+      "height": 95.20661
     },
     "dimensions": [
       121,
@@ -784,14 +576,94 @@
     "sha": "57bd6c0f7c1f0de50e9cbfee3db9599d316ccb02"
   },
   {
+    "id": "comics-meta-atom",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/meta-atom/jeu/rig.png",
+    "placement": {
+      "x": 121.0,
+      "y": 17.3,
+      "width": 70.0,
+      "height": 80.0
+    },
+    "dimensions": [
+      168,
+      192
+    ],
+    "sha": "1966e7972d2e25fed0a8bca2b8472e29f522b3b6"
+  },
+  {
+    "id": "comics-meta-flash",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/meta-flash/jeu/rig.png",
+    "placement": {
+      "x": 121.0,
+      "y": 19.49661,
+      "width": 70.0,
+      "height": 75.9322
+    },
+    "dimensions": [
+      177,
+      192
+    ],
+    "sha": "e24b1f460f93b7fbb6bb3487a51885eb99663e6a"
+  },
+  {
+    "id": "comics-meta-green-lantern",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/meta-green-lantern/jeu/rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": 8.77917,
+      "width": 62.0,
+      "height": 82.09655
+    },
+    "dimensions": [
+      145,
+      192
+    ],
+    "sha": "0dba472a8d57d604501933fe557a933561120231"
+  },
+  {
+    "id": "comics-meta-martian-manhunter",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/meta-martian-manhunter/jeu/rig.png",
+    "placement": {
+      "x": 120.0,
+      "y": 23.41122,
+      "width": 72.0,
+      "height": 67.43415
+    },
+    "dimensions": [
+      205,
+      192
+    ],
+    "sha": "c7e66be3acd625c095586f722cd3799d604422e3"
+  },
+  {
+    "id": "comics-meta-wonder-woman",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/meta-wonder-woman/jeu/rig.png",
+    "placement": {
+      "x": 119.5,
+      "y": 20.67311,
+      "width": 73.0,
+      "height": 76.59016
+    },
+    "dimensions": [
+      183,
+      192
+    ],
+    "sha": "ccf74e332f86b3ee520fb3281729731940c35db1"
+  },
+  {
     "id": "comics-mystery-competitor",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/mystery-competitor/jeu/rig.png",
     "placement": {
-      "x": 121.1739,
-      "y": 23.5,
-      "width": 57.6522,
-      "height": 75
+      "x": 125.0,
+      "y": 9.82757,
+      "width": 62.0,
+      "height": 80.43243
     },
     "dimensions": [
       148,
@@ -800,30 +672,78 @@
     "sha": "8f7748f042ff32c979c0a0ba6ed95ab6aa9c40e4"
   },
   {
-    "id": "comics-predator-x",
+    "id": "comics-nikko-dojo-casque",
     "edition": "jeu",
-    "file": "public/game/customisation/biomasks/comics/predator-x/jeu/rig.png",
+    "file": "public/game/customisation/biomasks/comics/nikko-dojo-casque/jeu/rig.png",
     "placement": {
-      "x": 104.0046,
-      "y": 23.5,
-      "width": 91.9908,
-      "height": 75
+      "x": 124.0,
+      "y": 14.02615,
+      "width": 64.0,
+      "height": 78.76923
     },
     "dimensions": [
-      235,
+      156,
       192
     ],
-    "sha": "083ca2d65a1e4eb758ee8fe9a04b1e8f2bcb3ecf"
+    "sha": "e6ede545309baa6b77f2e7783c289ec809da3637"
+  },
+  {
+    "id": "comics-north-am",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/north-am/jeu/rig.png",
+    "placement": {
+      "x": 129.0,
+      "y": 42.02828,
+      "width": 54.0,
+      "height": 59.58621
+    },
+    "dimensions": [
+      174,
+      192
+    ],
+    "sha": "7b290f1b60d0b8d03fb1db35c834dc11640e1fdb"
+  },
+  {
+    "id": "comics-ozarks",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/ozarks/jeu/rig.png",
+    "placement": {
+      "x": 120.0,
+      "y": 18.65438,
+      "width": 72.0,
+      "height": 74.72432
+    },
+    "dimensions": [
+      185,
+      192
+    ],
+    "sha": "4dcd9e6255f2e0095937b0446de10850c3e5625f"
+  },
+  {
+    "id": "comics-pellucidar-groupe",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/pellucidar-groupe/jeu/rig.png",
+    "placement": {
+      "x": 120.5,
+      "y": 20.40588,
+      "width": 71.0,
+      "height": 72.8984
+    },
+    "dimensions": [
+      187,
+      192
+    ],
+    "sha": "2be9f60ae01dfe609250aaea411aeddeab3589a7"
   },
   {
     "id": "comics-predator-prince",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/predator-prince/jeu/rig.png",
     "placement": {
-      "x": 113.5897,
-      "y": 23.5,
-      "width": 72.8205,
-      "height": 75
+      "x": 114.5,
+      "y": 11.66387,
+      "width": 83.0,
+      "height": 85.67742
     },
     "dimensions": [
       186,
@@ -832,14 +752,158 @@
     "sha": "870ac9b407174a8e70425030db12683e32dee5e1"
   },
   {
+    "id": "comics-predator-x",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/predator-x/jeu/rig.png",
+    "placement": {
+      "x": 118.0,
+      "y": 10.82511,
+      "width": 76.0,
+      "height": 62.09362
+    },
+    "dimensions": [
+      235,
+      192
+    ],
+    "sha": "41e8631b6127951e11e7422d68d43cb9b8e915ce"
+  },
+  {
+    "id": "comics-preserve-pilote-couverture",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/preserve-pilote-couverture/jeu/rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": 6.48185,
+      "width": 62.0,
+      "height": 100.03361
+    },
+    "dimensions": [
+      119,
+      192
+    ],
+    "sha": "c544371b904a80d6ec8bffd6ff593f445a8952bc"
+  },
+  {
+    "id": "comics-preserve-pilote",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/preserve-pilote/jeu/rig.png",
+    "placement": {
+      "x": 124.5,
+      "y": 8.26727,
+      "width": 63.0,
+      "height": 91.63636
+    },
+    "dimensions": [
+      132,
+      192
+    ],
+    "sha": "02d8e3c4fec3f4cae1d2fe765e062d68755009b1"
+  },
+  {
+    "id": "comics-primal",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/primal/jeu/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 21.7223,
+      "width": 66.0,
+      "height": 69.2459
+    },
+    "dimensions": [
+      183,
+      192
+    ],
+    "sha": "a529c300f46fb2a5685a59237d68d73c05268f44"
+  },
+  {
+    "id": "comics-race-war",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/race-war/jeu/rig.png",
+    "placement": {
+      "x": 123.5,
+      "y": 18.63161,
+      "width": 65.0,
+      "height": 80.51613
+    },
+    "dimensions": [
+      155,
+      192
+    ],
+    "sha": "1e78840abb0ecb4bff32b84c0facb41a10a619bb"
+  },
+  {
+    "id": "comics-red-ridge-kindred",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/red-ridge-kindred/jeu/rig.png",
+    "placement": {
+      "x": 119.0,
+      "y": 13.90387,
+      "width": 74.0,
+      "height": 76.3871
+    },
+    "dimensions": [
+      186,
+      192
+    ],
+    "sha": "44017bf8951bc2f110ea4f4ad4633853842d579c"
+  },
+  {
+    "id": "comics-riverdale-jeune",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/riverdale-jeune/jeu/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 2.97579,
+      "width": 66.0,
+      "height": 83.36842
+    },
+    "dimensions": [
+      152,
+      192
+    ],
+    "sha": "052eb2cf5838107c050e54728156a3a2c3ed934a"
+  },
+  {
+    "id": "comics-roswell-sauveteur",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/roswell-sauveteur/jeu/rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 7.08169,
+      "width": 67.0,
+      "height": 109.01695
+    },
+    "dimensions": [
+      118,
+      192
+    ],
+    "sha": "6feba0121517cb04b3abf799c725bd1301d71e3d"
+  },
+  {
+    "id": "comics-sea-hunter",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/sea-hunter/jeu/rig.png",
+    "placement": {
+      "x": 120.5,
+      "y": 23.012,
+      "width": 71.0,
+      "height": 68.16
+    },
+    "dimensions": [
+      200,
+      192
+    ],
+    "sha": "93309489d78b21f76fc1642d1ce56a3b0c1d350a"
+  },
+  {
     "id": "comics-see-through-slasher",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/see-through-slasher/jeu/rig.png",
     "placement": {
-      "x": 118.5305,
-      "y": 23.5,
-      "width": 62.939,
-      "height": 75
+      "x": 121.0,
+      "y": 8.74348,
+      "width": 70.0,
+      "height": 83.47826
     },
     "dimensions": [
       161,
@@ -852,26 +916,58 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/shorty/jeu/rig.png",
     "placement": {
-      "x": 113.0503,
-      "y": 23.5,
-      "width": 73.8994,
-      "height": 75
+      "x": 120.5,
+      "y": 22.2727,
+      "width": 71.0,
+      "height": 72.12698
     },
     "dimensions": [
       189,
       192
     ],
-    "sha": "3e3a63426e2e0d95ad9c71d7ecbb6900ea97a8cc"
+    "sha": "af3ea193d57f2658df3adc9f3dc0e5fd7d644adc"
+  },
+  {
+    "id": "comics-sister-midnight",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/sister-midnight/jeu/rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 15.1908,
+      "width": 61.0,
+      "height": 85.48905
+    },
+    "dimensions": [
+      137,
+      192
+    ],
+    "sha": "87eca467a6c97c433c95103abb60316fc644c5c9"
+  },
+  {
+    "id": "comics-skinner",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/skinner/jeu/rig.png",
+    "placement": {
+      "x": 119.5,
+      "y": 14.62945,
+      "width": 73.0,
+      "height": 84.94545
+    },
+    "dimensions": [
+      165,
+      192
+    ],
+    "sha": "059bd05ea4dbba49b7fe0e6a934023cb4be51a79"
   },
   {
     "id": "comics-sky-devil",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/sky-devil/jeu/rig.png",
     "placement": {
-      "x": 116.3479,
-      "y": 23.5,
-      "width": 67.3041,
-      "height": 75
+      "x": 120.5,
+      "y": 17.70186,
+      "width": 71.0,
+      "height": 79.25581
     },
     "dimensions": [
       172,
@@ -884,74 +980,90 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/smiley/jeu/rig.png",
     "placement": {
-      "x": 124.1597,
-      "y": 23.5,
-      "width": 51.6807,
-      "height": 75
+      "x": 127.0,
+      "y": 17.88074,
+      "width": 58.0,
+      "height": 68.74074
     },
     "dimensions": [
-      132,
+      162,
       192
     ],
-    "sha": "bc480d1d5007c42887ae4e2b2383e56ce0d6b8cc"
+    "sha": "1ea8114b545b4dac3b4852a6ec1d38ca6675acf4"
   },
   {
     "id": "comics-splitter",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/splitter/jeu/rig.png",
     "placement": {
-      "x": 126.4123,
-      "y": 23.5,
-      "width": 47.1754,
-      "height": 75
+      "x": 129.5,
+      "y": -0.0514,
+      "width": 53.0,
+      "height": 84.09917
     },
     "dimensions": [
       121,
       192
     ],
-    "sha": "549b3c36afa2e1927911fadbed98065320226c5e"
+    "sha": "645dbdb3f0d20f81fa9e5179d1313cb66bb49a9e"
   },
   {
     "id": "comics-springheeled-jack",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/springheeled-jack/jeu/rig.png",
     "placement": {
-      "x": 110.8696,
-      "y": 23.5,
-      "width": 78.2609,
-      "height": 75
+      "x": 123.5,
+      "y": 46.1381,
+      "width": 65.0,
+      "height": 49.52381
     },
     "dimensions": [
-      200,
+      252,
       192
     ],
-    "sha": "7e70ab2725226b19284faa534c88a5844a865924"
+    "sha": "8e8b34f92c18491f02a103833f8e90cc111d849e"
+  },
+  {
+    "id": "comics-theta-berwick-or",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/theta-berwick-or/jeu/rig.png",
+    "placement": {
+      "x": 122.0,
+      "y": 30.46507,
+      "width": 68.0,
+      "height": 61.29577
+    },
+    "dimensions": [
+      213,
+      192
+    ],
+    "sha": "a7724f71341a59f752bbdf308dfbf23497f9a597"
   },
   {
     "id": "comics-three-mandibled",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/three-mandibled/jeu/rig.png",
     "placement": {
-      "x": 114.4841,
-      "y": 23.5,
-      "width": 71.0317,
-      "height": 75
+      "x": 119.5,
+      "y": 21.99451,
+      "width": 73.0,
+      "height": 77.01099
     },
     "dimensions": [
       182,
       192
     ],
-    "sha": "3cd7f3a400cffa0facf526ed33e118482ee52782"
+    "sha": "2e51f2471a5a3795bbb7ac75b942bcdae6176ba6"
   },
   {
     "id": "comics-three-spot",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/three-spot/jeu/rig.png",
     "placement": {
-      "x": 123.4756,
-      "y": 23.5,
-      "width": 53.0488,
-      "height": 75
+      "x": 125.0,
+      "y": 13.23412,
+      "width": 62.0,
+      "height": 87.52941
     },
     "dimensions": [
       136,
@@ -964,10 +1076,10 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/tichinde/jeu/rig.png",
     "placement": {
-      "x": 122.0642,
-      "y": 23.5,
-      "width": 55.8716,
-      "height": 75
+      "x": 122.5,
+      "y": 11.92266,
+      "width": 67.0,
+      "height": 89.95804
     },
     "dimensions": [
       143,
@@ -980,31 +1092,879 @@
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/top-knot/jeu/rig.png",
     "placement": {
-      "x": 119.4865,
-      "y": 23.5,
-      "width": 61.0271,
-      "height": 75
+      "x": 122.0,
+      "y": 22.42,
+      "width": 68.0,
+      "height": 68.0
     },
     "dimensions": [
-      156,
+      192,
       192
     ],
-    "sha": "6f6158136c291723f5ab57506c1c1f20112dc73f"
+    "sha": "034d7fb5f7e669e2fdf32a7ef4b180f4618d7230"
   },
   {
     "id": "comics-two-stripes",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/comics/two-stripes/jeu/rig.png",
     "placement": {
-      "x": 121.1948,
-      "y": 23.5,
-      "width": 57.6104,
-      "height": 75
+      "x": 125.0,
+      "y": 16.77102,
+      "width": 62.0,
+      "height": 80.97959
     },
     "dimensions": [
       147,
       192
     ],
-    "sha": "dd8e593f0271c8d374a38dca85db0abb205b3975"
+    "sha": "6f06ce456c1d8f4f08c5af0855fea677195f7ff2"
+  },
+  {
+    "id": "comics-wolverine-traqueur-couverture",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/wolverine-traqueur-couverture/jeu/rig.png",
+    "placement": {
+      "x": 121.0,
+      "y": 15.43647,
+      "width": 70.0,
+      "height": 79.05882
+    },
+    "dimensions": [
+      170,
+      192
+    ],
+    "sha": "2d42119774813196ba664e25b4e2d22ab05d6147"
+  },
+  {
+    "id": "comics-yellowstone-jeune-1",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/yellowstone-jeune-1/jeu/rig.png",
+    "placement": {
+      "x": 123.5,
+      "y": 21.74224,
+      "width": 65.0,
+      "height": 77.51553
+    },
+    "dimensions": [
+      161,
+      192
+    ],
+    "sha": "a93c9379f63c0eea1da8377435317dd1fd202b48"
+  },
+  {
+    "id": "comics-yellowstone-jeune-2",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/yellowstone-jeune-2/jeu/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 19.74211,
+      "width": 66.0,
+      "height": 74.10526
+    },
+    "dimensions": [
+      171,
+      192
+    ],
+    "sha": "ca6ee2310ccfc8bd98e33504a47d0ba7adc62cea"
+  },
+  {
+    "id": "comics-yucatan-suite-old-dragon",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/yucatan-suite-old-dragon/jeu/rig.png",
+    "placement": {
+      "x": 124.5,
+      "y": 22.93478,
+      "width": 63.0,
+      "height": 75.13043
+    },
+    "dimensions": [
+      161,
+      192
+    ],
+    "sha": "c15146e06f707c51ff42ab2a60f7bbfe490376bb"
+  },
+  {
+    "id": "figure-kenner-ambush",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-ambush/jeu/rig.png",
+    "placement": {
+      "x": 123.5,
+      "y": 0.3446,
+      "width": 65.46763,
+      "height": 89.78417
+    },
+    "dimensions": [
+      140,
+      192
+    ],
+    "sha": "fda8c6b65c2237f7c6af11bba1ddbd60088489d8"
+  },
+  {
+    "id": "figure-kenner-clan-leader",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-clan-leader/jeu/rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": -41.86065,
+      "width": 62.67391,
+      "height": 129.3913
+    },
+    "dimensions": [
+      93,
+      192
+    ],
+    "sha": "e06014f34b1005c50e6487baeb89dfabcc1211aa"
+  },
+  {
+    "id": "figure-kenner-cracked-tusk",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-cracked-tusk/jeu/rig.png",
+    "placement": {
+      "x": 125.61538,
+      "y": 16.77308,
+      "width": 60.38462,
+      "height": 73.84615
+    },
+    "dimensions": [
+      157,
+      192
+    ],
+    "sha": "911a0fb6d4685334eba875d170103bda2aab64ef"
+  },
+  {
+    "id": "figure-kenner-hive-wars-warrior",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-hive-wars-warrior/jeu/rig.png",
+    "placement": {
+      "x": 122.26667,
+      "y": 21.68833,
+      "width": 67.46667,
+      "height": 70.4
+    },
+    "dimensions": [
+      184,
+      192
+    ],
+    "sha": "0a5bc266f87028bdc6772078909ae47ad09b3ecb"
+  },
+  {
+    "id": "figure-kenner-lasershot",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-lasershot/jeu/rig.png",
+    "placement": {
+      "x": 128.07031,
+      "y": 16.18203,
+      "width": 55.85938,
+      "height": 82.5
+    },
+    "dimensions": [
+      130,
+      192
+    ],
+    "sha": "7890bd865c676a3235104f6a677d07d52c1f4b22"
+  },
+  {
+    "id": "figure-kenner-lava-planet",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-lava-planet/jeu/rig.png",
+    "placement": {
+      "x": 125.61538,
+      "y": 16.77308,
+      "width": 60.38462,
+      "height": 73.84615
+    },
+    "dimensions": [
+      157,
+      192
+    ],
+    "sha": "738948b0972eb53973e08c847f9db20ac4f53168"
+  },
+  {
+    "id": "figure-kenner-nightstorm",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-nightstorm/jeu/rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": -15.6427,
+      "width": 62.0,
+      "height": 107.24324
+    },
+    "dimensions": [
+      111,
+      192
+    ],
+    "sha": "071d6093ae3ac6d069f6f18b0f96ca6b42a5f1b8"
+  },
+  {
+    "id": "figure-kenner-renegade-kb-1996",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-renegade-kb-1996/jeu/rig.png",
+    "placement": {
+      "x": 126.58273,
+      "y": 15.68561,
+      "width": 58.83453,
+      "height": 80.11511
+    },
+    "dimensions": [
+      141,
+      192
+    ],
+    "sha": "32a83feced7e20a5071ef279d768f871d6128276"
+  },
+  {
+    "id": "figure-kenner-renegade",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-renegade/jeu/rig.png",
+    "placement": {
+      "x": 126.58273,
+      "y": 15.68561,
+      "width": 58.83453,
+      "height": 80.11511
+    },
+    "dimensions": [
+      141,
+      192
+    ],
+    "sha": "b419c1c00a6d6d09623d3c5315815aa65f467436"
+  },
+  {
+    "id": "figure-kenner-scavage-kb-1996",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-scavage-kb-1996/jeu/rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": -15.6427,
+      "width": 62.0,
+      "height": 107.24324
+    },
+    "dimensions": [
+      111,
+      192
+    ],
+    "sha": "e3680b73a377c90b387213fb84c217532d0db666"
+  },
+  {
+    "id": "figure-kenner-scavage",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-scavage/jeu/rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": -15.6427,
+      "width": 62.0,
+      "height": 107.24324
+    },
+    "dimensions": [
+      111,
+      192
+    ],
+    "sha": "d97bb1be30cd195e244b0d4d1fed97b7d3607845"
+  },
+  {
+    "id": "figure-kenner-spiked-tail-kb-1996",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-spiked-tail-kb-1996/jeu/rig.png",
+    "placement": {
+      "x": 124.70335,
+      "y": 16.80335,
+      "width": 62.5933,
+      "height": 56.95694
+    },
+    "dimensions": [
+      211,
+      192
+    ],
+    "sha": "2f5c0dbccce20283d57dbb265caa13d3741136e7"
+  },
+  {
+    "id": "figure-kenner-spiked-tail",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-spiked-tail/jeu/rig.png",
+    "placement": {
+      "x": 124.70335,
+      "y": 16.80335,
+      "width": 62.5933,
+      "height": 56.95694
+    },
+    "dimensions": [
+      211,
+      192
+    ],
+    "sha": "99fc08069f6ec9aa2bd6f245ae27c343a0612d34"
+  },
+  {
+    "id": "figure-kenner-stalker-kb-1996",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-stalker-kb-1996/jeu/rig.png",
+    "placement": {
+      "x": 116.66949,
+      "y": 28.77119,
+      "width": 78.66102,
+      "height": 63.45763
+    },
+    "dimensions": [
+      238,
+      192
+    ],
+    "sha": "e9d50e574e7ff8537706124934e48a5e5828b28f"
+  },
+  {
+    "id": "figure-kenner-stalker",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/kenner-stalker/jeu/rig.png",
+    "placement": {
+      "x": 116.66949,
+      "y": 28.77119,
+      "width": 78.66102,
+      "height": 63.45763
+    },
+    "dimensions": [
+      238,
+      192
+    ],
+    "sha": "32b0541ddf68a3e72c507bf034f1aa1d95696a38"
+  },
+  {
+    "id": "legacy-biomask-avp2010-claw-avp-2010",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/jeu/rig.png",
+    "placement": {
+      "x": 122.72059,
+      "y": 11.75706,
+      "width": 66.55882,
+      "height": 87.52941
+    },
+    "dimensions": [
+      146,
+      192
+    ],
+    "sha": "22bfd9a982808b2e20812196e756e6a6b67dc9a8"
+  },
+  {
+    "id": "legacy-biomask-avp2010-lord-avp-2010",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-lord-avp-2010/jeu/rig.png",
+    "placement": {
+      "x": 120.6259,
+      "y": 8.00388,
+      "width": 70.7482,
+      "height": 91.16547
+    },
+    "dimensions": [
+      149,
+      192
+    ],
+    "sha": "09f36c47867cdb77400fe510b4a39fc344a4598f"
+  },
+  {
+    "id": "legacy-biomask-avp2010-serpent-alien-avp-2010-precommande",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/jeu/rig.png",
+    "placement": {
+      "x": 128.42268,
+      "y": 1.63402,
+      "width": 55.15464,
+      "height": 98.96907
+    },
+    "dimensions": [
+      107,
+      192
+    ],
+    "sha": "77d0e458fe3898d167ba1d3957ccb9d86844c5f8"
+  },
+  {
+    "id": "legacy-biomask-avp2010-spartan-avp-2010",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-spartan-avp-2010/jeu/rig.png",
+    "placement": {
+      "x": 126.2459,
+      "y": 18.0418,
+      "width": 59.5082,
+      "height": 86.55738
+    },
+    "dimensions": [
+      132,
+      192
+    ],
+    "sha": "cee5b1300eb820b3363c15096699a50269623c75"
+  },
+  {
+    "id": "legacy-biomask-avp2010-stalker-demi-masque-avp-2010",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/biomask-avp2010-stalker-demi-masque-avp-2010/jeu/rig.png",
+    "placement": {
+      "x": 123.74436,
+      "y": 13.33459,
+      "width": 64.51128,
+      "height": 86.61654
+    },
+    "dimensions": [
+      143,
+      192
+    ],
+    "sha": "2480584df5488759f2dad3a0c64c1a707a979b10"
+  },
+  {
+    "id": "legacy-game-1994-arcade-hunter",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-1994-arcade-hunter/jeu/rig.png",
+    "placement": {
+      "x": 118.30864,
+      "y": 16.83062,
+      "width": 75.38272,
+      "height": 84.14815
+    },
+    "dimensions": [
+      172,
+      192
+    ],
+    "sha": "b2a51733a579b46e0e07cc570e5cb4f7a515bd32"
+  },
+  {
+    "id": "legacy-game-1994-arcade-warrior",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-1994-arcade-warrior/jeu/rig.png",
+    "placement": {
+      "x": 119.33019,
+      "y": 19.62943,
+      "width": 73.33962,
+      "height": 83.32075
+    },
+    "dimensions": [
+      169,
+      192
+    ],
+    "sha": "ade7788c4dd2f1bced39a40fe46cdabb2ea900ac"
+  },
+  {
+    "id": "legacy-game-1999-avp-pc",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-1999-avp-pc/jeu/rig.png",
+    "placement": {
+      "x": 122.20909,
+      "y": 29.34364,
+      "width": 67.58182,
+      "height": 73.30909
+    },
+    "dimensions": [
+      177,
+      192
+    ],
+    "sha": "2f1f333dd8cce09a17317063d4d303b58592832b"
+  },
+  {
+    "id": "legacy-game-2001-avp2-assault",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2001-avp2-assault/jeu/rig.png",
+    "placement": {
+      "x": 122.54839,
+      "y": -1.77903,
+      "width": 66.90323,
+      "height": 94.45161
+    },
+    "dimensions": [
+      136,
+      192
+    ],
+    "sha": "5a10df184884c326e753614f692f7055842790d0"
+  },
+  {
+    "id": "legacy-game-2001-avp2-heavy",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2001-avp2-heavy/jeu/rig.png",
+    "placement": {
+      "x": 122.72727,
+      "y": 9.48182,
+      "width": 66.54545,
+      "height": 88.72727
+    },
+    "dimensions": [
+      144,
+      192
+    ],
+    "sha": "62831385f2a3651458662cf31e14b021841478f0"
+  },
+  {
+    "id": "legacy-game-2001-avp2-light",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2001-avp2-light/jeu/rig.png",
+    "placement": {
+      "x": 120.15108,
+      "y": 8.07986,
+      "width": 71.69784,
+      "height": 91.16547
+    },
+    "dimensions": [
+      151,
+      192
+    ],
+    "sha": "f9e98be7548047b9fdc276ffc66a5c05505b1ed5"
+  },
+  {
+    "id": "legacy-game-2001-avp2",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2001-avp2/jeu/rig.png",
+    "placement": {
+      "x": 116.81065,
+      "y": 17.45302,
+      "width": 78.81657,
+      "height": 84.07101
+    },
+    "dimensions": [
+      180,
+      192
+    ],
+    "sha": "85a84b22630e1db630aa832601d858cbf3b1894d"
+  },
+  {
+    "id": "legacy-game-2002-avp2-primal-hunt",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/jeu/rig.png",
+    "placement": {
+      "x": 120.32432,
+      "y": 10.46486,
+      "width": 71.35135,
+      "height": 85.62162
+    },
+    "dimensions": [
+      160,
+      192
+    ],
+    "sha": "255bcd92edd4031a9da2e38e1ddc4f895f80547f"
+  },
+  {
+    "id": "legacy-game-2003-ext-brawler-advanced",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-brawler-advanced/jeu/rig.png",
+    "placement": {
+      "x": 122.85294,
+      "y": 15.72471,
+      "width": 66.29412,
+      "height": 79.05882
+    },
+    "dimensions": [
+      161,
+      192
+    ],
+    "sha": "e0d9a7c4c515ef0b331e34488f57ef20a8eb85b8"
+  },
+  {
+    "id": "legacy-game-2003-ext-brawler",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-brawler/jeu/rig.png",
+    "placement": {
+      "x": 122.7973,
+      "y": 13.96939,
+      "width": 66.83108,
+      "height": 81.72973
+    },
+    "dimensions": [
+      157,
+      192
+    ],
+    "sha": "85abd5207bb6a5e1a26b9a07f648b1842ee27c2b"
+  },
+  {
+    "id": "legacy-game-2003-ext-disc-master-advanced",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-disc-master-advanced/jeu/rig.png",
+    "placement": {
+      "x": 121.35,
+      "y": 17.14625,
+      "width": 69.3,
+      "height": 79.2
+    },
+    "dimensions": [
+      168,
+      192
+    ],
+    "sha": "530d1412e71c235d9dd20a944bfc3499401c3760"
+  },
+  {
+    "id": "legacy-game-2003-ext-disc-master",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-disc-master/jeu/rig.png",
+    "placement": {
+      "x": 121.48137,
+      "y": 16.54224,
+      "width": 68.63354,
+      "height": 77.51553
+    },
+    "dimensions": [
+      170,
+      192
+    ],
+    "sha": "f444384cd82a9a7a921ee21bebc219223e28e5d2"
+  },
+  {
+    "id": "legacy-game-2003-ext-hunter-advanced",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-hunter-advanced/jeu/rig.png",
+    "placement": {
+      "x": 123.6791,
+      "y": 5.07194,
+      "width": 64.64179,
+      "height": 87.40299
+    },
+    "dimensions": [
+      142,
+      192
+    ],
+    "sha": "c35803acd641d8b5258ea0aa26bfe015125cd38e"
+  },
+  {
+    "id": "legacy-game-2003-ext-hunter",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-hunter/jeu/rig.png",
+    "placement": {
+      "x": 122.34247,
+      "y": 15.14863,
+      "width": 67.31507,
+      "height": 82.84932
+    },
+    "dimensions": [
+      156,
+      192
+    ],
+    "sha": "66c9f015a8b5920b3c22d9099d88268f3ebdf2dc"
+  },
+  {
+    "id": "legacy-game-2003-ext-hydra-advanced",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-hydra-advanced/jeu/rig.png",
+    "placement": {
+      "x": 113.64706,
+      "y": 11.04118,
+      "width": 84.23529,
+      "height": 90.35294
+    },
+    "dimensions": [
+      179,
+      192
+    ],
+    "sha": "59fd27f96db78355c4cad8b2ef63915531a8c6e6"
+  },
+  {
+    "id": "legacy-game-2003-ext-hydra",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-hydra/jeu/rig.png",
+    "placement": {
+      "x": 117.81818,
+      "y": 15.43236,
+      "width": 76.36364,
+      "height": 83.78182
+    },
+    "dimensions": [
+      175,
+      192
+    ],
+    "sha": "c12f02c6cc932b441750aaad96adb88ed37a1135"
+  },
+  {
+    "id": "legacy-game-2003-ext-spear-master-advanced",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-spear-master-advanced/jeu/rig.png",
+    "placement": {
+      "x": 121.22819,
+      "y": 13.90134,
+      "width": 69.54362,
+      "height": 85.04698
+    },
+    "dimensions": [
+      157,
+      192
+    ],
+    "sha": "a38584adb3c6caf9cb2cd969c8ac285f954a8f73"
+  },
+  {
+    "id": "legacy-game-2003-ext-spear-master",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-spear-master/jeu/rig.png",
+    "placement": {
+      "x": 120.96296,
+      "y": 15.45704,
+      "width": 70.07407,
+      "height": 78.22222
+    },
+    "dimensions": [
+      172,
+      192
+    ],
+    "sha": "e896ceb7b8f62415258315e50f1fae9fe84f1adc"
+  },
+  {
+    "id": "legacy-game-2003-ext-stalker-advanced",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-stalker-advanced/jeu/rig.png",
+    "placement": {
+      "x": 123.38194,
+      "y": 14.43653,
+      "width": 65.23611,
+      "height": 81.33333
+    },
+    "dimensions": [
+      154,
+      192
+    ],
+    "sha": "0ce0229beaef6e032572999661eb4355f4a56240"
+  },
+  {
+    "id": "legacy-game-2003-ext-stalker",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-stalker/jeu/rig.png",
+    "placement": {
+      "x": 122.33766,
+      "y": 16.82208,
+      "width": 67.32468,
+      "height": 79.79221
+    },
+    "dimensions": [
+      162,
+      192
+    ],
+    "sha": "ecdb269d0e51b08722f76d069426ff118c8c2ddd"
+  },
+  {
+    "id": "legacy-game-2003-ext-vanguard",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2003-ext-vanguard/jeu/rig.png",
+    "placement": {
+      "x": 122.26596,
+      "y": 11.10085,
+      "width": 67.46809,
+      "height": 85.78723
+    },
+    "dimensions": [
+      151,
+      192
+    ],
+    "sha": "cae1633cd5bb71f2242929b5d56f134cc6e83688"
+  },
+  {
+    "id": "legacy-game-2005-cj-bad-blood",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2005-cj-bad-blood/jeu/rig.png",
+    "placement": {
+      "x": 112.38462,
+      "y": -5.23462,
+      "width": 87.23077,
+      "height": 99.69231
+    },
+    "dimensions": [
+      168,
+      192
+    ],
+    "sha": "066f0e20be932e22df77aec385f85d25058b237e"
+  },
+  {
+    "id": "legacy-game-2005-cj-dark-blade",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2005-cj-dark-blade/jeu/rig.png",
+    "placement": {
+      "x": 124.1,
+      "y": -1.56,
+      "width": 63.8,
+      "height": 92.8
+    },
+    "dimensions": [
+      132,
+      192
+    ],
+    "sha": "1551f4a47ded5ea4e7ff1fb671ddeca27713ee24"
+  },
+  {
+    "id": "legacy-game-2005-cj-long-spear",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2005-cj-long-spear/jeu/rig.png",
+    "placement": {
+      "x": 121.0781,
+      "y": 31.09048,
+      "width": 57.52381,
+      "height": 73.14286
+    },
+    "dimensions": [
+      151,
+      192
+    ],
+    "sha": "beda3b0ab9e22bddb0cd3e1978b6b5c8444ed13e"
+  },
+  {
+    "id": "legacy-game-2005-cj-ritual",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2005-cj-ritual/jeu/rig.png",
+    "placement": {
+      "x": 121.81915,
+      "y": 10.36809,
+      "width": 68.3617,
+      "height": 85.78723
+    },
+    "dimensions": [
+      153,
+      192
+    ],
+    "sha": "bd76b2bcfcbc4342c79c2939ad87001654b3d5d5"
+  },
+  {
+    "id": "legacy-game-2005-cj-scarface",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2005-cj-scarface/jeu/rig.png",
+    "placement": {
+      "x": 123.58029,
+      "y": 9.43781,
+      "width": 64.37956,
+      "height": 88.29197
+    },
+    "dimensions": [
+      140,
+      192
+    ],
+    "sha": "2604fc450a06157845db2243c4ee6bdce568c998"
+  },
+  {
+    "id": "legacy-game-2010-avp-dark",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2010-avp-dark/jeu/rig.png",
+    "placement": {
+      "x": 123.25735,
+      "y": 14.99221,
+      "width": 65.48529,
+      "height": 86.11765
+    },
+    "dimensions": [
+      146,
+      192
+    ],
+    "sha": "1f3ac0b50d535af0aeb297a774627b6bf3e307f8"
+  },
+  {
+    "id": "legacy-game-2010-avp-hunter",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2010-avp-hunter/jeu/rig.png",
+    "placement": {
+      "x": 125.76,
+      "y": 15.86128,
+      "width": 60.48,
+      "height": 86.016
+    },
+    "dimensions": [
+      135,
+      192
+    ],
+    "sha": "b0deeee8c5adafdd56bbb6a8ae99548bd89a7b0b"
+  },
+  {
+    "id": "legacy-game-2010-avp-wolf",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2010-avp-wolf/jeu/rig.png",
+    "placement": {
+      "x": 124.17717,
+      "y": 4.90992,
+      "width": 63.64567,
+      "height": 89.19685
+    },
+    "dimensions": [
+      137,
+      192
+    ],
+    "sha": "fd7baeeb644dcbed391fc70205de1abd4e8f1080"
   }
 ]

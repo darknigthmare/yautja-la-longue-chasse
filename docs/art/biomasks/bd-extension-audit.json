@@ -1,0 +1,258 @@
+{
+  "champ": "Nouvelle passe comics hors des 48 paires déjà intégrées. Inventaire des œuvres et cases relues. Les appellations descriptives indiquent un lieu, une fonction ou la position dans un panneau publié, sans leur attribuer de nom canonique.",
+  "nouveaux": [
+    {
+      "id": "theta-berwick-or",
+      "publication": "Predator: Day of the Hunter, couverture du nº 3",
+      "reference": "https://www.avpcentral.com/images/franchise/day-of-the-hunter/theta-raises-predator-helmet-issue-3-cover.webp"
+    },
+    {
+      "id": "glenelg-dernier-chasseur",
+      "publication": "Predator: The Last Hunt",
+      "reference": "https://www.avpcentral.com/images/super-predators/last-hunt-predator.webp"
+    },
+    {
+      "id": "preserve-pilote",
+      "publication": "Predator: The Preserve",
+      "reference": "https://www.avpcentral.com/images/yautja-intelligence/yautja-using-advanced-ship-technology.webp"
+    },
+    {
+      "id": "preserve-pilote-couverture",
+      "publication": "Predator: The Preserve, couverture du nº 4",
+      "reference": "https://www.avpcentral.com/images/franchise/the-preserve/gold-predator-pilots-ship-issue-4-cover.webp"
+    },
+    {
+      "id": "gotham-bloodmatch",
+      "publication": "Batman versus Predator II: Bloodmatch",
+      "reference": "https://www.avpcentral.com/images/franchise/batman-vs-predator-2-bloodmatch/predator-claims-batmans-cape.webp"
+    },
+    {
+      "id": "gotham-enforcer-fleuve",
+      "publication": "Batman versus Predator II: Bloodmatch",
+      "reference": "https://www.avpcentral.com/images/franchise/batman-vs-predator-2-bloodmatch/enforcer-predators-rise-from-the-river.webp"
+    },
+    {
+      "id": "gotham-blood-ties-fils",
+      "publication": "Batman versus Predator III: Blood Ties",
+      "reference": "https://www.avpcentral.com/images/predators-using-human-weapons/young-blood-predator-in-batcave.webp"
+    },
+    {
+      "id": "yellowstone-jeune-1",
+      "publication": "Predator: Homeworld",
+      "reference": "https://www.avpcentral.com/images/young-blood-predators/first-homeworld-young-blood.webp"
+    },
+    {
+      "id": "riverdale-jeune",
+      "publication": "Archie vs. Predator",
+      "reference": "https://www.avpcentral.com/images/franchise/archie-vs-predator/predator-in-jungle-tree-above-riverdale-gang.webp"
+    },
+    {
+      "id": "red-ridge-kindred",
+      "publication": "Predator: Kindred",
+      "reference": "https://www.avpcentral.com/images/franchise/predator-kindred/predator-attacks-the-convicts-camp.webp"
+    },
+    {
+      "id": "manhattan-or-1989",
+      "publication": "Predator: Concrete Jungle (comic original)",
+      "reference": "https://www.avpcentral.com/images/franchise/predator-concrete-jungle-comic/gold-armored-predator.webp"
+    },
+    {
+      "id": "assyma-neige",
+      "publication": "Predator: Cold War",
+      "reference": "https://www.avpcentral.com/images/predator-cold-war/armored-predators-in-the-snowstorm.webp"
+    },
+    {
+      "id": "caledonie-alchimiste",
+      "publication": "Predator: Black, White & Blood nº 1",
+      "reference": "https://www.avpcentral.com/images/franchise/predator-black-white-blood/predator-stalks-the-caledonian-camp.webp"
+    },
+    {
+      "id": "roswell-sauveteur",
+      "publication": "Predator: Black, White & Blood nº 3",
+      "reference": "https://www.avpcentral.com/images/franchise/predator-black-white-blood/rescuing-predator-over-roswell.webp"
+    },
+    {
+      "id": "chasseur-monstre-marin",
+      "publication": "Predator: Black, White & Blood nº 3",
+      "reference": "https://www.avpcentral.com/images/franchise/predator-black-white-blood/predator-spears-the-sea-monster.webp"
+    },
+    {
+      "id": "yellowstone-jeune-2",
+      "publication": "Predator: Homeworld",
+      "reference": "https://www.avpcentral.com/images/young-blood-predators/second-homeworld-young-blood.webp"
+    },
+    {
+      "id": "bloodwood-juge-gauche",
+      "publication": "Predator: Black, White & Blood nº 3",
+      "reference": "https://www.avpcentral.com/images/franchise/predator-black-white-blood/three-yautja-call-lucky-boy-to-judgment.webp"
+    },
+    {
+      "id": "bloodwood-juge-centre",
+      "publication": "Predator: Black, White & Blood nº 3",
+      "reference": "https://www.avpcentral.com/images/franchise/predator-black-white-blood/three-yautja-call-lucky-boy-to-judgment.webp"
+    },
+    {
+      "id": "cursed-earth-bosu",
+      "publication": "Predator vs. Judge Dredd vs. Aliens: Splice and Dice",
+      "reference": "https://www.avpcentral.com/images/predator-human-team-ups/cursed-earth-predators-with-judge-dredd.webp"
+    },
+    {
+      "id": "cursed-earth-two-face",
+      "publication": "Predator vs. Judge Dredd vs. Aliens: Splice and Dice",
+      "reference": "https://www.avpcentral.com/images/predator-human-team-ups/cursed-earth-predators-with-judge-dredd.webp"
+    },
+    {
+      "id": "cursed-earth-blade",
+      "publication": "Predator vs. Judge Dredd vs. Aliens: Splice and Dice",
+      "reference": "https://www.avpcentral.com/images/predator-human-team-ups/cursed-earth-predators-with-judge-dredd.webp"
+    },
+    {
+      "id": "cursed-earth-snare",
+      "publication": "Predator vs. Judge Dredd vs. Aliens: Splice and Dice",
+      "reference": "https://www.avpcentral.com/images/predator-clans/cursed-earth-predator-clan.webp"
+    },
+    {
+      "id": "pellucidar-groupe",
+      "publication": "Tarzan vs. Predator at the Earth's Core",
+      "reference": "https://www.avpcentral.com/images/predators-vs-wild-animals/predators-vs-t-rex.webp"
+    },
+    {
+      "id": "wolverine-traqueur-couverture",
+      "publication": "Predator vs. Wolverine, illustration de couverture",
+      "reference": "https://www.avpcentral.com/images/predator-vs-wolverine/predator-vs-wolverine-cover.webp"
+    },
+    {
+      "id": "nikko-dojo-casque",
+      "publication": "Predator: Blood Feud",
+      "reference": "https://www.avpcentral.com/images/franchise/predator-blood-feud/predator-attacks-in-the-dojo.webp"
+    },
+    {
+      "id": "yucatan-suite-old-dragon",
+      "publication": "Predator: Xenogenesis",
+      "reference": "https://www.avpcentral.com/images/franchise/predator-xenogenesis/katana-predator-yucatan-ambush.webp"
+    }
+  ],
+  "ecartes": [
+    {
+      "candidat": "Bad Blood, fugitif",
+      "source": "https://www.avpcentral.com/predator-bad-blood",
+      "statut": "sans-masque",
+      "motif": "Le fugitif est découvert dans les cases examinées. Son poursuivant à casque argenté est déjà représenté par enforcer-bad-blood."
+    },
+    {
+      "candidat": "Autres Enforcers du retour dans Bad Blood",
+      "source": "https://www.avpcentral.com/predator-clans",
+      "statut": "pas-de-modele-isolable",
+      "motif": "Une case de groupe ne suffit pas à rattacher un modèle supplémentaire distinct du poursuivant déjà livré."
+    },
+    {
+      "candidat": "Gotham, premier chasseur",
+      "source": "https://www.avpcentral.com/see-through-slasher-predator",
+      "statut": "deja-present",
+      "motif": "See-through Slasher est le chasseur de la minisérie originale, déjà livré."
+    },
+    {
+      "candidat": "Gotham, père du jeune dans Blood Ties",
+      "source": "https://www.avpcentral.com/batman-vs-predator-3-blood-ties",
+      "statut": "distinction-non-demontree",
+      "motif": "Le père est fréquemment découvert ou vu de dos, la scène des poutrelles est lointaine. Le casque du fils est identifié dans la Batcave."
+    },
+    {
+      "candidat": "Émissaire de droite et Lucky Boy",
+      "source": "https://www.avpcentral.com/predator-black-white-blood",
+      "statut": "sans-masque-dans-la-case",
+      "motif": "Les deux casques blancs de la case des émissaires appartiennent aux sujets de gauche et du centre. Le sujet de droite et Lucky Boy y sont découverts."
+    },
+    {
+      "candidat": "Hishinde à la conférence",
+      "source": "https://www.avpcentral.com/hishinde-predator",
+      "statut": "deja-present",
+      "motif": "La case de la conférence correspond au Hishinde déjà produit."
+    },
+    {
+      "candidat": "Himalaya, Blood Runners et Kejime",
+      "source": "https://www.avpcentral.com/predator-black-white-blood",
+      "statut": "reference-insuffisante",
+      "motif": "Dans les images disponibles, les chasseurs sont camouflés, montrés à visage découvert ou partiellement masqués par le cadrage."
+    },
+    {
+      "candidat": "Castaway dans Splice and Dice",
+      "source": "https://www.avpcentral.com/predator-vs-judge-dredd-vs-aliens-splice-and-dice",
+      "statut": "reference-insuffisante",
+      "motif": "La notice du carnet de Chris Mooneyham décrit un casque classique. Les cases disponibles de la captivité montrent principalement le visage exposé. Aucun casque générique ajouté."
+    },
+    {
+      "candidat": "Trophées de la paroi de Theta et du Super Predator",
+      "source": "https://www.avpcentral.com/predator-day-of-the-hunter",
+      "statut": "porteur-non-attribuable",
+      "motif": "Les formes de la paroi de trophées sont partielles et aucun porteur ou modèle n’est identifié dans le document consulté."
+    },
+    {
+      "candidat": "Frère et membres de la troupe du Geryon, Infected",
+      "source": "https://www.avpcentral.com/alien-vs-predator-fire-and-stone",
+      "statut": "reference-insuffisante",
+      "motif": "Une partie des casques visibles appartient à d’autres chasseurs. Les cases relues ne montrent pas intégralement celui du futur Infected avant mutation."
+    },
+    {
+      "candidat": "Ahab et chasseurs nommés de Tartarus",
+      "source": "https://www.avpcentral.com/predator-life-and-death",
+      "statut": "deja-present-ou-non-attribuable",
+      "motif": "Ahab, Hornhead, Cracked Tusk et Hive Wars figurent déjà au catalogue. Les vues de groupe ou de dos ne permettent pas un autre modèle personnel attribuable."
+    },
+    {
+      "candidat": "Troisième jeune de Homeworld",
+      "source": "https://www.avpcentral.com/predator-homeworld",
+      "statut": "reference-insuffisante",
+      "motif": "Les deux jeunes identifiables en gros plan sont couverts. La vue disponible du troisième ne permet pas de distinguer une faceplate complète de celle de ses compagnons."
+    },
+    {
+      "candidat": "Autres variantes de Xenogenesis",
+      "source": "https://www.avpcentral.com/predator-xenogenesis",
+      "statut": "reference-insuffisante",
+      "motif": "Sur la case de Subotai, la partie basse du modèle mauve est cachée par la pose et l’équipement. Le Vieux Dragon est découvert. Le modèle terre cuite porté par sa ligne d’escorte est repris une fois."
+    },
+    {
+      "candidat": "Clan de Pellucidar",
+      "source": "https://www.avpcentral.com/tarzan-vs-predator-at-the-earths-core",
+      "statut": "groupe-partage",
+      "motif": "Plusieurs chasseurs de la même case portent la même coque rouge-brun. Une seule paire représente cette forme commune."
+    },
+    {
+      "candidat": "Clan War de Randy Stradley, Three World War",
+      "source": "https://www.avpcentral.com/aliens-vs-predator-three-world-war",
+      "statut": "deja-present",
+      "motif": "Dans les cases réexaminées, Machiko, Captain Hunter et le modèle commun des Killers figurent déjà au lot initial."
+    },
+    {
+      "candidat": "Masques de la couverture de Wolverine et de Predator X",
+      "source": "https://www.avpcentral.com/predator-vs-wolverine",
+      "statut": "formes-differentes",
+      "motif": "Le masque illustré sur la couverture comporte un dôme lisse et deux oculaires sous le bandeau. La pièce Weapon Plus de Predator X, déjà livrée, porte une barre continue et laisse le bas de la face découvert."
+    },
+    {
+      "candidat": "Chasseur d’Assyma, variantes de couleur des couvertures",
+      "source": "https://www.avpcentral.com/predator-cold-war",
+      "statut": "couleur-non-dedoublee",
+      "motif": "Une paire prend sa forme dans la case de l’escouade dans la neige. Les éclairages bleus et rouges des couvertures ne créent pas d’autres modèles."
+    },
+    {
+      "candidat": "Dark River",
+      "source": "https://www.avpcentral.com/predator-dark-river",
+      "statut": "reference-insuffisante",
+      "motif": "Le chasseur apparaît à visage découvert sur les cases examinées. La couverture n’établit pas à elle seule une forme distincte attribuable."
+    },
+    {
+      "candidat": "Cursed Earth et Mega-City One",
+      "source": "https://www.avpcentral.com/predator-vs-judge-dredd",
+      "statut": "deja-present-et-nouveaux-distingues",
+      "motif": "Le chasseur solitaire de la première rencontre Dredd était déjà livré. Les quatre nouveaux proviennent du récit Splice and Dice et de son carnet de conception."
+    },
+    {
+      "candidat": "Light-Stepper dans Duel",
+      "source": "https://www.avpcentral.com/aliens-vs-predator-duel",
+      "statut": "deja-present",
+      "motif": "Le chasseur manchot était déjà présent dans le lot Blood Time. La case de Duel ne documente pas un casque personnel différent."
+    }
+  ],
+  "limites": "La vue frontale est reconstituée quand la case est de trois quarts. La paire conserve la même forme entre éditions. Les illustrations de couverture sont nommées dans le champ publication. Une seule image ne documente pas les volumes cachés."
+}

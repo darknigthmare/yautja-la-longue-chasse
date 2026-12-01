@@ -59,7 +59,7 @@ export function getPitFighterArtLayers(fighterId: PitFighterId): readonly PitFig
     "upper-arm-front", "lower-arm-front", "hand-front",
   ];
   const layers: PitFighterArtLayer[] = order.map((part, index) => ({
-    id: "body-" + part, src: hunterBodyPartPath(morph, part),
+    id: "body-" + part, src: hunterBodyPartPath(morph, part, "reference", superHunter ? "berserker" : "jungle"),
     placement: hunterBodyPartPlacement(morph, part), filter: hunterBodyPartColorV62(morph, part, "none"),
     bone: HUNTER_BODY_PART_BONES[part], depth: part === "hand-front" ? 67 : part === "hand-back" ? 40 : 20 + index * 3,
     clip: part === "hand-front"
@@ -115,7 +115,7 @@ export function getPitFighterArtLayers(fighterId: PitFighterId): readonly PitFig
     layers.push({ id: "caster-" + part, src: hunterEquipmentPath(part), bone, depth });
   }
   layers.push(
-    { id: "mask", src: hunterMaskRigPath(superHunter ? "berserker" : "jungle"), placement: hunterMaskRigPlacement(superHunter ? "berserker" : "jungle"), bone: "head", depth: 48 },
+    { id: "mask", src: hunterMaskRigPath(superHunter ? "berserker" : "jungle"), placement: hunterMaskRigPlacement(superHunter ? "berserker" : "jungle", morph), bone: "head", depth: 48 },
     { id: "blade-housing", src: hunterEquipmentPath("blade-housing"), bone: "armBackLower", depth: 40.6, filter: armorFilter, fit: hunterWristbladeRegistrationMatrix(morph) },
     {
       id: "blades", src: hunterEquipmentPath("blades"), bone: "armBackLower", depth: 40.5, fit: hunterWristbladeRegistrationMatrix(morph),

@@ -18,6 +18,7 @@ interface EditionRecord {
   views: { view: string; file: string; source?: string; notes: string }[];
   rig?: string;
   officialIds?: string[];
+  openMandibles?: boolean;
   placement: { x: number; y: number; width: number; height: number } | null;
 }
 
@@ -31,6 +32,10 @@ export const EQUIPPABLE_BIOMASK_EDITIONS = BIOMASK_EDITIONS.filter(
   (edition): edition is typeof edition & {face: string} => Boolean(edition.face && edition.placement),
 );
 
+const wearableByKey = new Map<unknown, (typeof EQUIPPABLE_BIOMASK_EDITIONS)[number]>(
+  EQUIPPABLE_BIOMASK_EDITIONS.map(edition => [edition.key, edition]),
+);
+
 export function findBiomaskEdition(key: unknown) {
-  return EQUIPPABLE_BIOMASK_EDITIONS.find(edition => edition.key === key);
+  return wearableByKey.get(key);
 }

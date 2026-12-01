@@ -5,9 +5,8 @@ Le registre utilise les 60 lignes dont le champ `part_slot` vaut `biomask` dans 
 | État dans cette livraison | Lignes |
 |---|---:|
 | Déjà équipable | 14 |
-| Illustré dans ce lot | 35 |
+| Illustré dans ce lot | 36 |
 | Archive rendue équipable | 6 |
-| Angle film documenté | 1 |
 | Alias de Serpent | 1 |
 | Lot antérieur | 3 |
 
@@ -66,7 +65,7 @@ Serpent et Alien désignent la même récompense de précommande. Abyss, Cyclone
 | [Feral — masque en matériaux organiques](https://www.20thcenturystudios.com/movies/prey) · `film-prey-2022-biomask-feral-masque-en-materiaux-organiques` | film | Illustré dans ce lot | `film-film-prey-2022-biomask-feral-masque-en-materiaux-organiques` Édition du jeu reliée à la fiche officielle. |
 | [Chasseur viking — masque](https://www.20thcenturystudios.com/movies/predator-killer-of-killers) · `film-kok-2025-biomask-chasseur-viking-masque` | film | Illustré dans ce lot | `film-film-kok-2025-biomask-chasseur-viking-masque` Édition du jeu reliée à la fiche officielle. |
 | [Chasseur féodal — masque](https://www.20thcenturystudios.com/movies/predator-killer-of-killers) · `film-kok-2025-biomask-chasseur-feodal-masque` | film | Illustré dans ce lot | `film-film-kok-2025-biomask-chasseur-feodal-masque` Édition du jeu reliée à la fiche officielle. |
-| [Kwei — casque et silhouette](https://www.20thcenturystudios.com/movies/predator-badlands/) · `film-badlands-2025-biomask-kwei-casque-et-silhouette` | film | Angle film documenté | `film-film-badlands-2025-biomask-kwei-casque-et-silhouette` Photogramme détouré en trois-quarts, sous lumière rouge. La face frontale reste à produire. Le prototype NECA possède sa propre fiche. |
+| [Kwei — casque et silhouette](https://www.20thcenturystudios.com/movies/predator-badlands/) · `film-badlands-2025-biomask-kwei-casque-et-silhouette` | film | Illustré dans ce lot | `film-film-badlands-2025-biomask-kwei-casque-et-silhouette` Face équipée détourée sur une photographie du véritable accessoire publiée par Wētā Workshop. Le photogramme en trois-quarts sous lumière rouge figure dans la même fiche. Le prototype NECA possède sa propre fiche. |
 | [Mr Black — forme exacte de masque PHG](https://forum.predator.illfonic.com/t/patch-notes-2-19/20975) · `official-v181-biomask-mr-black-forme-exacte-de-masque-phg` | jeu | Archive rendue équipable | `phg-mr-black-2021` Les deux rendus historiques A et B de cette référence sont équipables. |
 | [City Hunter — Rebreather PHG](https://forum.predator.illfonic.com/t/patch-notes-2-19/20975) · `official-v181-biomask-city-hunter-rebreather-phg` | jeu | Illustré dans ce lot | `phg-rebreather` Édition du jeu reliée à la fiche officielle. |
 | [Saber (Dutch Shoulder Pauldron) — biomask PHG](https://forum.predator.illfonic.com/t/patch-notes-2-19/20975) · `official-v181-biomask-saber-dutch-shoulder-pauldron-biomask-phg` | jeu | Illustré dans ce lot | `phg-official-v181-biomask-saber-dutch-shoulder-pauldron-biomask-phg` Édition du jeu reliée à la fiche officielle. |
@@ -114,16 +113,31 @@ Le contrôle des 46 profils BD V197 repère 39 profils avec une ou plusieurs pai
 - [Bandes dessinées V197 · douze paires de Slasher à Predator X](../../docs/art/biomasks/bd-v197-3.png)
 - [Bandes dessinées V197 · huit paires de Hishinde au prince du Wakanda](../../docs/art/biomasks/bd-v197-4.png)
 
+## Planches complémentaires
+
+- [Les quinze variantes Kenner, Warlord et Kwei](../../docs/art/biomasks/kenner-et-cinema.jpg)
+- [Les treize versions de personnages d’Extinction](../../docs/art/biomasks/extinction-2003.png) · [Attribution par unité](../../docs/art/biomasks/extinction-2003.json)
+- [Warrior de Hive Wars · Kenner 1998](../../docs/art/biomasks/kenner-hive-wars.jpg)
+- [Costumes de Concrete Jungle et classes PC de 2001](../../docs/art/biomasks/jeux-costumes-et-classes.png)
+- [Origine des identités et costumes de jeux](../../docs/art/biomasks/jeux-costumes-et-classes.json)
+- [Contrôle des attributions BD supplémentaires](../../docs/art/biomasks/bd-extension-audit.json)
+- [Bandes dessinées supplémentaires · planche 1](../../docs/art/biomasks/bd-extension-1.jpg)
+- [Bandes dessinées supplémentaires · planche 2](../../docs/art/biomasks/bd-extension-2.jpg)
+- [Bandes dessinées supplémentaires · planche 3](../../docs/art/biomasks/bd-extension-3.jpg)
+- [Bandes dessinées supplémentaires · planche 4](../../docs/art/biomasks/bd-extension-4.jpg)
+
 ## Éditions disponibles dans la forge
 
-| Support | Modèles de ce lot | Éditions | Vues |
+| Support | Modèles | Éditions | Vues de la fiche |
 |---|---:|---:|---:|
 | Hunting Grounds | 23 | 23 | 106 |
-| Bandes dessinées | 48 | 96 | 96 |
-| Autres jeux vidéo | 15 | 30 | 112 |
-| Films et animation | 6 | 6 | 21 |
-| Figurines | 2 | 2 | 8 |
+| Bandes dessinées | 74 | 148 | 148 |
+| Autres jeux vidéo | 34 | 68 | 186 |
+| Films et animation | 7 | 8 | 26 |
+| Figurines | 17 | 32 | 68 |
 
-Les six références A/B d’archives étaient déjà visibles dans la galerie. Leurs douze calques portés figurent dans [le registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).
+Les 12 éditions issues des archives disposent également de calques portés. [Registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).
 
-Pour les 63 paires OldSchool / jeu, les deux PNG portés utilisent exactement la même transparence, les mêmes dimensions et le même placement. Les masters HD conservent leur dessin propre à chaque édition. [Mesures et empreintes des calques portés](calques-portes.json).
+Les 123 paires OldSchool et jeu partagent les dimensions, la transparence et l’attache du calque porté. Les masters HD conservent le dessin propre à chaque édition. [Empreintes des calques](calques-portes.json).
+
+[Cadrages avant et après, méthode d’essayage et contrôles dans le moteur](essayage.md).

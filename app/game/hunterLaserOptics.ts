@@ -1,7 +1,8 @@
 import { maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113.ts";
 import { normalizeHexV146 } from "./hunterPiecesV146.ts";
 import { relativeBoneMatrix, solveHunterRig, transformPoint, type HunterRigFrame, type RigPoint } from "./hunterRig.ts";
-import type { BiomaskId, HunterAppearance, LaserColorId } from "./types";
+import socketData from "./data/biomaskSocket.json" with { type: "json" };
+import type { BiomaskId, HunterBodyMorphId, HunterAppearance, LaserColorId } from "./types";
 
 export const HUNTER_LASER_SPECTRA = [
   { id: "crimson", label: "Rouge classique", detail: "Triple pointeur classique", swatch: "#ff302a" },
@@ -73,10 +74,22 @@ const RETICLE_OFFSETS = [{ x: 0, y: -8 }, { x: -7, y: 5 }, { x: 7, y: 5 }] as co
 
 type LaserPorts = readonly [RigPoint, RigPoint, RigPoint];
 
-export function hunterLaserEmitter(frame: HunterRigFrame, maskId: BiomaskId): LaserPorts {
+const fittedEmitters: Partial<Record<BiomaskId, readonly number[]>> = socketData.emitters;
+export function hunterLaserEmitter(
+  frame: HunterRigFrame, maskId: BiomaskId, morphId?: HunterBodyMorphId,
+  headStyleId: "reference" | "legacy-clan" = "reference",
+): LaserPorts {
   const socket = MASK_LASER_SOCKETS[maskId] ?? { x: 126, y: 56 };
   const head = relativeBoneMatrix(frame, BIND_FRAME, "head");
-  const port = ({ x, y }: RigPoint) => transformPoint(head, { x: socket.x + x, y: socket.y + y });
+  const mark = fittedEmitters[maskId];
+  const socketSet = headStyleId === "legacy-clan" ? socketData.clan : socketData.reference;
+  const [baseX, baseY] = socketData.reference.classic;
+  const [targetX, targetY, scale] = morphId ? socketSet[morphId] : socketData.reference.classic;
+  const origin = morphId && mark ? { x: mark[0], y: mark[1] } : socket;
+  const port = ({ x, y }: RigPoint) => transformPoint(head, {
+    x: targetX + (origin.x + x - baseX) * scale,
+    y: targetY + (origin.y + y - baseY) * scale,
+  });
   return [port(PORT_OFFSETS[0]), port(PORT_OFFSETS[1]), port(PORT_OFFSETS[2])];
 }
 

@@ -1,0 +1,99 @@
+{
+  "coverage": [
+    {
+      "work": "Predator: Concrete Jungle (Eurocom, 2005)",
+      "costumeSelect": [
+        "Concrete Jungle · Neonopolis 2030",
+        "Jungle Hunter · Central America 1987",
+        "Ritual Armor · Neonopolis 2030",
+        "Alien Hunter · Antarctica 2004",
+        "Dark Blade Clan · Neonopolis 2030",
+        "City Hunter · Los Angeles 1997",
+        "Bad Blood · Neonopolis 2030"
+      ],
+      "newMasks": [
+        "game-2005-cj-dark-blade",
+        "game-2005-cj-ritual",
+        "game-2005-cj-bad-blood"
+      ],
+      "existing": [
+        {
+          "label": "Concrete Jungle",
+          "alias": "Scarface, masque de base déjà livré."
+        },
+        {
+          "label": "Jungle Hunter",
+          "alias": "Jungle Hunter, Predator (1987). Le millésime et la région sont ceux du menu."
+        },
+        {
+          "label": "Alien Hunter",
+          "alias": "Scar, Alien vs. Predator (2004). Antarctica 2004 figure sur le menu. Le costume est également attribué à Scar dans sa fiche de personnage."
+        },
+        {
+          "label": "City Hunter",
+          "alias": "City Hunter, Predator 2. Los Angeles 1997 est l’année diégétique indiquée dans le menu. Le film est sorti en 1990."
+        }
+      ],
+      "materials": [
+        {
+          "case": "Bad Blood",
+          "evidence": "La pose du menu avec le nom Bad Blood sélectionné montre la demi-coque asymétrique, son monoculaire violet et ses conduites. Le visage découvert de la galerie du jeu permet de distinguer le front biologique de la plaque amovible."
+        },
+        {
+          "case": "Ritual Armor",
+          "evidence": "Les vues du costume montrent des rails pointus relevés au bas des joues et le front lisse en écu. Le crâne d’épaule et sa plume sont des éléments du costume hors du masque."
+        }
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=lG_kRqBBUbE",
+        "https://i.ytimg.com/vi/lG_kRqBBUbE/maxres3.jpg",
+        "https://www.youtube.com/watch?v=mX8UisL6YQY",
+        "https://www.youtube.com/watch?v=D_dWjMBVOa8",
+        "https://avp.fandom.com/wiki/Dark_Blade_Clan",
+        "https://avp.fandom.com/wiki/Predator:_Concrete_Jungle_(video_game)",
+        "https://www.avpgalaxy.net/predator/scar/"
+      ]
+    },
+    {
+      "work": "Aliens versus Predator 2 (Monolith, 2001), multijoueur",
+      "roster": [
+        "Predator / Standard",
+        "Light Predator",
+        "Heavy Predator",
+        "Assault Predator"
+      ],
+      "existing": [
+        {
+          "label": "Predator / Standard",
+          "alias": "Prince, déjà livré avec ses deux éditions de campagne (2001). La liste des quatre classes attribue explicitement son modèle à Prince."
+        }
+      ],
+      "newMasks": [
+        "game-2001-avp2-light",
+        "game-2001-avp2-heavy",
+        "game-2001-avp2-assault"
+      ],
+      "sources": [
+        "https://avp.fandom.com/wiki/Aliens_versus_Predator_2",
+        "https://www.avpgalaxy.net/games/avp2/predator-player-classes/",
+        "https://avp.fandom.com/wiki/Light_Predator",
+        "https://avp.fandom.com/wiki/Heavy_Predator",
+        "https://avp.fandom.com/wiki/Assault_Predator"
+      ]
+    },
+    {
+      "work": "Aliens versus Predator 2: Primal Hunt (Third Law, 2002), multijoueur",
+      "newMasks": [],
+      "existing": [
+        {
+          "label": "Ancient Predator",
+          "alias": "La classe ajoutée du guide multijoueur correspond à l’Ancient Predator de Primal Hunt déjà livré. Aucune capture consultée n’établit une seconde coque assignée à cette classe."
+        }
+      ],
+      "sources": [
+        "https://manuals.plus/m/8e3276e114e335d2d35b0a04f7890c5e10f243ad8cfa95c1d16e75087680cd2f",
+        "https://avp.fandom.com/wiki/Ancient_Predator_(LV-1201)"
+      ]
+    }
+  ]
+}

@@ -122,7 +122,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
       <span data-homeworld-layer="body" style={{ ...imageStyle, zIndex: 10 }}>
         {HUNTER_BODY_PART_IDS.map(partId => {
           const placement = hunterBodyPartPlacement(morphId, partId, appearance?.headStyleId);
-          const source = hunterBodyPartPath(morphId, partId, appearance?.headStyleId);
+          const source = hunterBodyPartPath(morphId, partId, appearance?.headStyleId, appearance?.biomaskId);
           const gradedFilter = hunterBodyPartColorV62(morphId, partId,
             HUNTER_SKIN_FILTERS_V114[appearance?.skinId ?? "ochre-mottle"]);
           return <span key={partId} style={{ ...imageStyle }} data-homeworld-body-part={partId}>
@@ -152,7 +152,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
           style={{ ...imageStyle, zIndex: 12, clipPath: clothClip(morphId) }} />} />
       {appearance?.biomaskId && (() => {
         const path = hunterMaskRigPath(appearance.biomaskId);
-        const placement = hunterMaskRigPlacement(appearance.biomaskId);
+        const placement = hunterMaskRigPlacement(appearance.biomaskId, morphId, appearance.headStyleId);
         return <span data-homeworld-biomask-pigment-v131 style={{ ...imageStyle, zIndex: 71 }}>
           <ChromaticSurfaceV113 channel="biomask" piece="biomask"
             appearance={{ chromaticsV113: maskChromaticsForAppearanceV131(appearance), piecesV146: appearance.piecesV146 }}
