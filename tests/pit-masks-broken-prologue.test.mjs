@@ -76,9 +76,8 @@ test("registered workshop animations have six distinct frames at the stated size
   assert.equal(new Set(frameNames).size, 6);
   assert.equal(new Set(poses.subjects).size, poses.subjects.length);
   const registeredCharacters = new Set([...catalog.fighters, ...catalog.bosses].map(entry => entry.id));
-  for (const id of ["lmb-cendre", "lmb-balafre", "lmb-sillage", "lmb-rempart", "lmb-suture",
-    "lmb-herse", "lmb-brisecroc", "lmb-eclat", "lmb-vigie"]) {
-    assert.ok(poses.subjects.includes(id), id);
+  for (const fighter of catalog.fighters) {
+    assert.ok(poses.subjects.includes(fighter.id), fighter.id);
   }
   for (const id of poses.subjects) {
     assert.ok(registeredCharacters.has(id), id);
