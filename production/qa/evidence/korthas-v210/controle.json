@@ -1,0 +1,38 @@
+[
+  {
+    "width": 390,
+    "mode": "faithful",
+    "saveReload": true,
+    "ending": true,
+    "overflow": false,
+    "render": 17.609375,
+    "transition": "none"
+  },
+  {
+    "width": 390,
+    "mode": "ridge",
+    "saveReload": true,
+    "ending": true,
+    "overflow": false,
+    "render": 17.609375,
+    "transition": "none"
+  },
+  {
+    "width": 1440,
+    "mode": "faithful",
+    "saveReload": true,
+    "ending": true,
+    "overflow": false,
+    "render": 18.5,
+    "transition": "MausoleumCinemaM058_archiveDevelop"
+  },
+  {
+    "width": 1440,
+    "mode": "ridge",
+    "saveReload": true,
+    "ending": true,
+    "overflow": false,
+    "render": 18.5,
+    "transition": "MausoleumCinemaM058_archiveDevelop"
+  }
+]

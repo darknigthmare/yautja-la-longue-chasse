@@ -18,3 +18,34 @@
 .legend { margin-top: 0.7rem; }
 .actions button { min-height: 2.75rem; }
 .player [tabindex="0"]:focus-visible { outline: 2px solid #efe0a0; outline-offset: 3px; }
+
+.chronicleHeader {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(7.5rem, 19vw, 12rem);
+  overflow: hidden;
+  padding: clamp(.65rem, 2vw, 1.4rem);
+  border: 1px solid #9b7655;
+  background: linear-gradient(0deg, #10110ef2, transparent 63%),
+    center 56% / cover url('/game/interface/korthas/passe-des-cendres.webp'), #312c24;
+}
+.chronicleHeader h2 { position: relative; z-index: 1; color: #fff0c9; text-shadow: 0 1px 4px #15120d; }
+.chronicleHeader[data-reading="true"]::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: center / 128px 128px url('/game/interface/korthas/grain.png');
+  animation: archiveDevelop .48s ease-out;
+}
+@keyframes archiveDevelop { from { opacity: .7; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chronicleHeader[data-reading="true"]::before { animation: none; } }
+.cell { position: relative; overflow: hidden; }
+.cell[data-closed="true"] { opacity: .36; }
+.cell[data-site="danger"] { color: #fff2cd; }
+.glyph { display: block; width: 100%; height: 100%; fill: currentColor; }
+.actors, .siteSign { display: flex; align-items: center; justify-content: center; width: 85%; max-width: 28px; }
+.actors { z-index: 1; }
+.actors[data-pair="true"] { max-width: 37px; width: 100%; }
+.actors[data-pair="true"] .glyph { width: 50%; }
+.siteSign[data-occupied="true"] { position: absolute; width: 30%; max-width: 13px; right: 0; bottom: 0; }
+.legend span { display: inline-flex; gap: .22rem; align-items: center; }
+.legend .glyph { width: 1rem; height: 1rem; }
