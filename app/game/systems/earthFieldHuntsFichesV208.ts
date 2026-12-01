@@ -7,21 +7,22 @@
  * (Carver, T-CT-04A) ou une bête qui ne charge pas (Celle-des-Racines, T-CT-02C) peut être épargné.
  */
 import type { EarthFieldContract } from "./earthFieldContracts";
-import type { EarthFieldHunt } from "./earthFieldHunts";
+import type { EarthCueSprite, EarthFieldHunt } from "./earthFieldHunts";
 import { BLOODED_FIELD_CONTRACTS } from "./earthFieldBlooded";
 import { ADJUTANT_FIELD_CONTRACTS } from "./earthFieldAdjutant";
 import { ELITE_FIELD_CONTRACTS } from "./earthFieldElite";
 
 type K = "charge" | "guard" | "danger" | "escape";
-const c = (kind: K, line: string) => ({ kind, line });
+type CueSpec = [K, string, EarthCueSprite?];
+const c = ([kind, line, sprite]: CueSpec) => sprite ? { kind, line, sprite } : { kind, line };
 interface Spec { readonly title: string; readonly hunt: Omit<EarthFieldHunt, "sourceId"> }
-const human = (name: string, rule: string, cues: [K, string][], vitality = 3, trophy?: string, duel?: EarthFieldHunt["duel"]): Spec["hunt"] =>
-  ({ target: name, trophy: trophy ?? "Crâne de " + name, rule, vitality, cues: cues.map(([k, l]) => c(k, l)), ...(duel ? { duel } : {}) });
-const beast = (name: string, rule: string, cues: [K, string][], vitality = 4): Spec["hunt"] =>
-  ({ target: name, trophy: "Trophée signature · " + name, rule, vitality, cues: cues.map(([k, l]) => c(k, l)) });
+const human = (name: string, rule: string, cues: CueSpec[], vitality = 3, trophy?: string, duel?: EarthFieldHunt["duel"]): Spec["hunt"] =>
+  ({ target: name, trophy: trophy ?? "Crâne de " + name, rule, vitality, cues: cues.map(c), ...(duel ? { duel } : {}) });
+const beast = (name: string, rule: string, cues: CueSpec[], vitality = 4): Spec["hunt"] =>
+  ({ target: name, trophy: "Trophée signature · " + name, rule, vitality, cues: cues.map(c) });
 
 export const EARTH_FICHE_HUNTS_V208: Readonly<Record<string, Spec>> = {
-  "T-CT-01A": { title: "Lisle sous le baobab", hunt: human("Lisle", "Lisle à la lame. Aucun éléphant ne doit tomber pendant la chasse.", [["danger", "Abrité derrière ses sacs de défenses, Lisle épaule son fusil."], ["charge", "Il lâche ses deux chiens et tire une fusée éclairante."], ["escape", "Lisle court vers son bateau sur le chenal."]]) },
+  "T-CT-01A": { title: "Lisle sous le baobab", hunt: human("Lisle", "Lisle à la lame. Aucun éléphant ne doit tomber pendant la chasse.", [["danger", "Abrité derrière ses sacs de défenses, Lisle épaule son fusil.", "garde"], ["charge", "Il lâche ses deux chiens et tire une fusée éclairante.", "danger"], ["escape", "Lisle court vers son bateau sur le chenal."]]) },
   "T-CT-01C": { title: "L’héritier au poste climatisé", hunt: human("L’héritier de Lisle", "Passe sous les drones et atteins le poste du baobab sans être filmé.", [["danger", "Un drone pivote vers le poste et balaie la piste."], ["guard", "L’héritier se retranche derrière la porte blindée du poste."], ["escape", "Il appelle l’hélicoptère et file vers le toit."]], 3, "Trophée signature · héritier de Lisle") },
   "T-CT-02B": { title: "Le dernier pilote", hunt: human("Le dernier pilote", "À marée haute seulement. Le pilote armé fuit vers la mer.", [["danger", "Le pilote tire depuis le bateau qui gîte."], ["escape", "Le moteur rugit : il file vers l’embouchure."], ["guard", "Il se plaque derrière la cabine."]], 3, "Moteur du dernier bateau") },
   "T-CT-02C": { title: "Celle-des-Racines", hunt: { ...beast("Celle-des-Racines", "Si elle ne charge pas, la laisser vivre. Combat légitime seulement.", [["guard", "La tigresse s’arrête à la lisière de son territoire et gronde."], ["charge", "Elle bondit hors des racines."], ["escape", "Elle disparaît entre les palétuviers."]], 3), duel: { yield: "La tigresse recule, blessée, sans quitter tes yeux. Tu peux la laisser vivre ou conclure.", spare: "Elle regagne les racines. Le masque garde la gravure « la Marée ».", defeat: "Elle te renverse dans la vase. Repli sans prise." } } },
@@ -31,7 +32,7 @@ export const EARTH_FICHE_HUNTS_V208: Readonly<Record<string, Spec>> = {
   "T-CT-05A": { title: "Tolliver et l’hydroglisseur", hunt: human("Wade Tolliver", "Aucun témoin ; la panthère n’est pas touchée.", [["danger", "Tolliver tire depuis le motel en ruine."], ["escape", "Il saute dans l’hydroglisseur : vise l’hélice."], ["charge", "Dans l’eau, il se jette sur toi couteau à la main."]], 4, "Crâne de Tolliver") },
   "T-CT-05B": { title: "La Reine du Canal", hunt: beast("La Reine du Canal", "Corps à corps, sans arme à distance, dans le motel inondé.", [["guard", "Le python s’enroule autour d’un pilier noyé."], ["charge", "La tête jaillit de l’eau trouble."], ["danger", "Ses anneaux se resserrent : sors de sa prise."]]) },
   "T-CT-05C": { title: "Les toits noyés", hunt: human("Le chef du gang des marais", "Bordure urbaine sans témoin. Chasse sur les toits.", [["danger", "Un guetteur tire depuis un toit voisin."], ["charge", "Le chef saute de toit en toit vers toi."], ["escape", "Il se laisse glisser vers une barque."]], 3, "Trophée du chef de gang") },
-  "T-CT-06A": { title: "Grell à la scierie", hunt: human("Anton Grell", "Les loups libérés ; combat entre les lames de la scie.", [["charge", "Grell lâche ses chiens dans la scierie."], ["danger", "Il coupe le courant et chasse à la lampe."], ["charge", "La tronçonneuse hurle : il charge."]], 4, "Crâne de Grell") },
+  "T-CT-06A": { title: "Grell à la scierie", hunt: human("Anton Grell", "Les loups libérés ; combat entre les lames de la scie.", [["charge", "Grell lâche ses chiens dans la scierie."], ["danger", "Il coupe le courant et chasse à la lampe."], ["charge", "La tronçonneuse hurle : il charge.", "charge-tronconneuse"]], 4, "Crâne de Grell") },
   "T-CT-06B": { title: "Brise-Hêtre", hunt: beast("Brise-Hêtre", "Dans la grotte noire, seul le thermique voit. Mise à mort en mêlée.", [["charge", "L’ours se dresse et frappe de la patte."], ["guard", "Il se recroqueville contre la paroi étroite."], ["danger", "La voûte s’effrite sous ses coups."]], 5) },
   "T-CT-06C": { title: "La réserve", hunt: human("Le chef braconnier", "Ilie Popa est épargné ou honoré.", [["danger", "Un drone des gardes survole la clairière."], ["guard", "Le chef se poste à l’affût de l’ours."], ["escape", "Le groupe fortuné recule vers les 4×4."]], 3, "Trophée du chef braconnier") },
   "T-CT-07A": { title: "Le couteau de Dray", hunt: human("Ossian Dray", "Aucun groupe vaincu n’est frappé ; les porteurs sont épargnés.", [["danger", "La mitrailleuse fixe balaie la clairière."], ["guard", "Dray a piégé le village : il attend derrière les pièges."], ["charge", "Il a compris ce qu’il chasse et te défie au couteau."]], 4, "Crâne de Dray") },

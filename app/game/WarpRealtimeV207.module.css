@@ -1,6 +1,6 @@
 /* V207 — dangers du Warp : obstacles, sentinelles et cône de vision, jauge d'alerte (style masque). */
 .obstacle { position: absolute; width: 34px; height: 22px; margin-left: -17px; background: linear-gradient(180deg, #5a4a36, #2b2219); border-radius: 40% 50% 6px 6px; box-shadow: 0 2px 0 #000a; z-index: 1; pointer-events: none; }
-.sentry { position: absolute; width: 14px; height: 52px; margin-left: -7px; background: linear-gradient(180deg, #c9a46a 0 18%, #6a4b2e 18% 70%, #2c2016 70%); border-radius: 6px 6px 2px 2px; z-index: 2; pointer-events: none; transition: left .1s linear; }
+.sentry { position: absolute; width: 50px; height: 75px; margin-left: -25px; z-index: 2; pointer-events: none; transition: left .1s linear; }
 .cone { position: absolute; bottom: 30px; left: 50%; width: var(--sight); height: 36px; transform-origin: 0 50%; transform: scaleX(var(--facing)); background: linear-gradient(90deg, #ffd27a66, #ffd27a00); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); }
 .alert { position: absolute; top: 8px; right: 8px; width: 120px; height: 8px; background: #050b0ecc; border: 1px solid #6d5a3a; z-index: 3; }
 .alert::after { content: ""; position: absolute; inset: 0; width: calc(var(--alert) * 100%); background: #e4472f; box-shadow: 0 0 8px #e4472f; }
@@ -9,3 +9,5 @@
 .jump { position: absolute; right: 8px; bottom: 8px; z-index: 3; min-height: 36px; padding: 0 12px; color: #ebd6b0; background: #11191c; border: 1px solid #6d5a3a; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
 @media (prefers-reduced-motion: reduce) { .sentry { transition: none; } }
 .layer { position: absolute; inset: 0; container-type: inline-size; pointer-events: none; z-index: 2; } .layer .jump { pointer-events: auto; }
+
+.sentrySprite { display: block; width: 100%; height: 100%; object-fit: contain; transform: scaleX(var(--facing)); }

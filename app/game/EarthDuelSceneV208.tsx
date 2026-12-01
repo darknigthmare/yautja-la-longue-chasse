@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { EARTH_TARGET_SPRITES } from "./earthTargetSpritesV209";
+import type { EarthCueSprite, EarthFieldHuntView } from "./systems/earthFieldHunts";
 import styles from "./EarthDuelSceneV208.module.css";
 
 /**
@@ -12,10 +14,14 @@ export const EARTH_DUEL_KEYS_V208: Readonly<Record<string, string>> = Object.fre
 });
 const E_ORDER = ["finish", "identify", "harvest"] as const;
 
-export default function EarthDuelSceneV208({ target, cue, opening, actions, blocked, onAction }: {
+export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSprite, opening, actions, blocked, onAction }: {
+  sourceId?: string; cueSprite?: EarthCueSprite; phase?: EarthFieldHuntView["phase"];
   target: string; cue: "charge" | "guard" | "danger" | "escape" | null; opening: boolean;
   actions: readonly string[]; blocked: boolean; onAction: (action: string) => void;
 }) {
+  const onGround = phase === "down" || phase === "identified" || phase === "secured";
+  const pose = onGround ? "a-terre" : phase === "escaped" ? "fuite" : cueSprite ?? (cue === "guard" ? "garde" : cue === "escape" ? "fuite" : cue ?? "idle");
+  const hasSprite = sourceId && EARTH_TARGET_SPRITES.has(sourceId);
   const live = useRef({ actions, blocked, onAction });
   useEffect(() => { live.current = { actions, blocked, onAction }; });
   useEffect(() => {
@@ -35,7 +41,9 @@ export default function EarthDuelSceneV208({ target, cue, opening, actions, bloc
       <g transform="translate(170 150)" className={styles.hunter}><path d="M-11 0 L-8 -44 L-15 -78 Q0 -94 15 -78 L8 -44 L11 0 Z" />
         <path d="M-14 -78 Q0 -104 14 -78 Z" className={styles.mask} />
         <circle cx="-5" cy="-84" r="2" className={styles.laser} /><circle cx="1" cy="-87" r="2" className={styles.laser} /><circle cx="7" cy="-84" r="2" className={styles.laser} /></g>
-      <g transform="translate(420 150)" className={styles.target}><g className={styles.body}><path d="M-20 0 L-16 -60 Q0 -80 16 -60 L20 0 Z" /></g>
+      <g transform="translate(420 150)" className={styles.target}>{hasSprite
+          ? <image href={`/game/earth/hunts/${sourceId}/${pose}.webp`} x="-89" y="-116" width="178" height="120" preserveAspectRatio="xMidYMax meet" />
+          : <g className={styles.body}><path d="M-20 0 L-16 -60 Q0 -80 16 -60 L20 0 Z" /></g>}
         {cue === "danger" && <path d="M-20 -50 L-260 -50" className={styles.line} />}
         {cue === "guard" && <rect x="-30" y="-70" width="10" height="60" className={styles.shield} />}</g>
       {opening && <circle cx="420" cy="110" r="40" className={styles.opening} />}

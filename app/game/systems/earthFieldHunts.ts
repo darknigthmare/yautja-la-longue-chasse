@@ -14,7 +14,8 @@ export const EARTH_HUNT_ACTIONS = {
 
 export type EarthHuntAction = keyof typeof EARTH_HUNT_ACTIONS;
 type CueKind = "charge" | "guard" | "danger" | "escape";
-type Cue = { kind: CueKind; line: string };
+export type EarthCueSprite = "garde" | "danger" | "charge-tronconneuse";
+type Cue = { kind: CueKind; line: string; sprite?: EarthCueSprite };
 export type EarthFieldHunt = {
   sourceId: string;
   target: string;
@@ -224,7 +225,7 @@ export function earthHuntCueKindV208(hunt: EarthFieldHunt, state: EarthFieldHunt
   return currentHuntCue(hunt, state).kind;
 }
 
-function currentHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView) {
+export function currentHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView) {
   const index = hunt.duel ? hunt.vitality - state.targetHealth : state.exchange;
   return hunt.cues[index % hunt.cues.length];
 }

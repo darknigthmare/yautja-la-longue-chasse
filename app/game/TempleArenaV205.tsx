@@ -6,17 +6,19 @@ import styles from "./TempleArenaV205.module.css";
  * Pure présentation : positions et états viennent du moteur du rite (bloodedTempleV174), sans logique propre.
  * Acteurs : le chasseur, le pisteur (Saar), le garde (Vek), le Kainde Amedha. Les attaques sont annoncées
  * par la posture (charge : ramassé, lueur ; balayage : queue levée), comme dans la fiche de la bible.
- * Silhouettes vectorielles en attendant les sprites Codex (docs/art/v205-prompts-temple.md).
+ * Les sprites du rite sont référencés dans docs/art/v205-prompts-temple.md.
  */
-export interface TempleActorV205 { readonly role: "joueur" | "pisteur" | "garde"; readonly column: number; readonly lane: number; readonly name?: string }
+export interface TempleActorV205 { readonly role: "joueur" | "pisteur" | "garde"; readonly column: number; readonly lane: number; readonly name?: string; readonly pose?: "idle" | "avancer" | "appui" | "frappe" }
 export interface TempleArenaV205Props {
   readonly roomName: string;
-  readonly player: { readonly column: number; readonly lane: number; readonly carriesWounded: boolean };
+  readonly player: { readonly column: number; readonly lane: number; readonly carriesWounded: boolean; readonly pose?: "idle" | "avancer" | "garde" | "esquive" | "frappe" | "porter-blessé" };
   readonly allies: readonly TempleActorV205[];
   readonly mechanism: { readonly column: number; readonly lane: number; readonly done: boolean };
   readonly passageLane: number;
-  readonly threat: { readonly lane: number; readonly attack: "charge" | "sweep" | null; readonly opening?: "telegraph" | "covered" | "supported" } | null;
+  readonly threat: { readonly lane: number; readonly attack: "charge" | "sweep" | null; readonly opening?: "telegraph" | "covered" | "supported"; readonly condition?: "touché" | "mort" } | null;
   readonly purge: boolean;
+  readonly sealedPassage?: boolean;
+  readonly woundedWaiting?: boolean;
   readonly reducedMotion?: boolean;
 }
 
@@ -24,34 +26,28 @@ const X = (column: number) => 70 + column * 120;
 const Y = (lane: number) => 190 + lane * 70;
 const S = (lane: number) => (lane === 0 ? 0.88 : 1);
 
-function Yautja({ role, carrying }: { role: TempleActorV205["role"]; carrying?: boolean }) {
-  const tone = role === "joueur" ? "#e4472f" : role === "pisteur" ? "#4cc6d8" : "#e0a83a";
+type PlayerPose = NonNullable<TempleArenaV205Props["player"]["pose"]>;
+function Yautja({ role, pose = "idle" }: {
+  role: TempleActorV205["role"]; pose?: PlayerPose | "appui" | "blessé-porté";
+}) {
+  const actor = role === "pisteur" ? "saar" : role === "garde" ? "vek" : "joueur";
   return <g className={styles.yautja}>
-    <ellipse cx="0" cy="0" rx="22" ry="6" className={styles.shadow} />
-    <path d="M-10 0 L-7 -34 L-13 -62 Q0 -74 13 -62 L7 -34 L10 0 Z" className={styles.body} />
-    <path d="M-12 -62 Q0 -86 12 -62 Q8 -70 0 -71 Q-8 -70 -12 -62 Z" className={styles.mask} />
-    <path d="M-11 -66 Q-20 -50 -18 -36 M11 -66 Q20 -50 18 -38 M-6 -70 Q-12 -48 -10 -40" className={styles.dreads} />
-    <circle cx="-4" cy="-68" r="1.6" fill={tone} /><circle cx="2" cy="-70" r="1.6" fill={tone} /><circle cx="7" cy="-68" r="1.6" fill={tone} />
-    <rect x="-14" y="-58" width="28" height="3" fill={tone} opacity=".8" />
-    {carrying && <path d="M10 -50 Q28 -56 34 -44 L30 -36 Q20 -44 10 -42 Z" className={styles.wounded} />}
+    <ellipse rx="22" ry="6" className={styles.shadow} />
+    <image href={`/game/temple/v205/${actor}/${pose}.webp`} x="-38" y="-108" width="76" height="112" />
   </g>;
 }
 
-function Xeno({ attack, opening }: { attack: "charge" | "sweep" | null; opening?: string }) {
-  // Le Kainde Amedha fait face au trio (vers la gauche).
-  return <g className={styles.xeno} data-attack={attack ?? "none"} data-opening={opening ?? "none"} transform="scale(-1 1)">
-    <ellipse cx="0" cy="0" rx="34" ry="7" className={styles.shadow} />
-    <g className={styles.xenoBody}>
-      <path d="M-34 -18 Q-20 -40 6 -38 Q30 -36 40 -26 Q30 -20 10 -20 L4 0 L-2 0 L0 -18 L-14 -18 L-20 0 L-26 0 Z" className={styles.carapace} />
-      <path d="M40 -26 Q60 -30 66 -22 Q56 -18 42 -20 Z" className={styles.carapace} />
-      <path d="M-34 -18 Q-60 -26 -78 -12 Q-86 -6 -92 -14" className={styles.tail} />
-      <path d="M-8 -38 L-14 -54 M2 -38 L0 -56 M12 -37 L16 -52" className={styles.tubes} />
-    </g>
-    {opening === "supported" && <circle cx="10" cy="-26" r="34" className={styles.opening} />}
+function Xeno({ attack, opening, condition }: NonNullable<TempleArenaV205Props["threat"]>) {
+  const pose = condition ?? (attack === "charge" ? "charge-annonce" : attack === "sweep" ? "balayage-annonce" : "idle");
+  return <g className={styles.xeno} data-attack={condition ? "none" : attack ?? "none"} data-opening={opening ?? "none"}>
+    <ellipse rx="34" ry="7" className={styles.shadow} />
+    <image className={styles.xenoBody} href={`/game/temple/v205/kainde-amedha/${pose}.webp`}
+      x="-94" y="-118" width="188" height="126" />
+    {opening === "supported" && <circle cx="-10" cy="-26" r="34" className={styles.opening} />}
   </g>;
 }
 
-export default function TempleArenaV205({ roomName, player, allies, mechanism, passageLane, threat, purge, reducedMotion = false }: TempleArenaV205Props) {
+export default function TempleArenaV205({ roomName, player, allies, mechanism, passageLane, threat, purge, sealedPassage = false, woundedWaiting = false, reducedMotion = false }: TempleArenaV205Props) {
   return <svg className={styles.arena} viewBox="0 0 760 300" role="img" aria-label={`Scène du Temple : ${roomName}`}
     data-temple-arena-v205={roomName} data-reduced-motion={reducedMotion ? "true" : "false"} data-purge={purge ? "true" : "false"}>
     <defs>
@@ -65,17 +61,21 @@ export default function TempleArenaV205({ roomName, player, allies, mechanism, p
     {/* Glyphes gravés dans le style du compte à rebours yautja (traits et points), pas d'alphabet humain. */}
     <g className={styles.glyphs}>{Array.from({ length: 12 }, (_, i) => <path key={i} transform={`translate(${30 + i * 62} 18)`}
       d={["M0 0 L0 16 M6 0 L6 8", "M0 8 L12 8 M6 0 L6 16", "M0 0 L12 16 M12 0 L0 16", "M0 16 L6 0 L12 16", "M0 0 L12 0 M0 8 L8 8 M0 16 L12 16", "M6 0 L6 16 M0 4 L12 12"][i % 6]} />)}</g>
+    <image href="/game/temple/v205/decor/brasero.webp" x="15" y="95" width="56" height="65" />
     <g transform={`translate(${X(mechanism.column)} ${Y(mechanism.lane)}) scale(${S(mechanism.lane)})`} className={styles.mechanism} data-done={mechanism.done}>
-      <rect x="-12" y="-44" width="24" height="44" /><path d={mechanism.done ? "M0 -44 L18 -64" : "M0 -44 L-18 -64"} />
+      <image href="/game/temple/v205/decor/levier.webp" x="-34" y="-67" width="68" height="68" transform={mechanism.done ? "scale(-1 1)" : undefined} />
     </g>
-    <g transform={`translate(${X(3)} ${Y(passageLane)})`}><ellipse rx="44" ry="12" className={styles.passage} /></g>
-    <g transform={`translate(${X(5)} 160)`} className={styles.sas}><rect x="-40" y="-130" width="80" height="130" /><ellipse cx="0" cy="-60" rx="60" ry="70" fill="url(#t205glow)" /></g>
-    {threat && <g className={styles.actor} style={{ transform: `translate(${X(4)}px, ${Y(threat.lane)}px) scale(${S(threat.lane)})` }}><Xeno attack={threat.attack} opening={threat.opening} /></g>}
+    <g transform={`translate(${X(3)} ${Y(passageLane)})`}><image href={`/game/temple/v205/decor/${sealedPassage ? "cloison" : "passage"}.webp`} x="-42" y="-81" width="84" height="84" /></g>
+    <g transform={`translate(${X(5)} 160)`} className={styles.sas}><image href="/game/temple/v205/decor/sas.webp" x="-65" y="-128" width="130" height="130" /><ellipse cx="0" cy="-60" rx="60" ry="70" fill="url(#t205glow)" /></g>
+    {threat && <g className={styles.actor} style={{ transform: `translate(${X(4)}px, ${Y(threat.lane)}px) scale(${S(threat.lane)})` }}><Xeno {...threat} /></g>}
     {allies.map(ally => <g key={ally.role} className={styles.actor} data-temple-actor={ally.role}
       style={{ transform: `translate(${X(ally.column)}px, ${Y(ally.lane)}px) scale(${S(ally.lane)})` }}>
-      <Yautja role={ally.role} />{ally.name && <text y="16" className={styles.nameplate}>{ally.name}</text>}</g>)}
+      <Yautja role={ally.role} pose={ally.pose} />{ally.name && <text y="16" className={styles.nameplate}>{ally.name}</text>}</g>)}
+    {woundedWaiting && <g transform={`translate(${X(mechanism.column) + 24} ${Y(mechanism.lane)})`}>
+      <Yautja role="pisteur" pose="blessé-porté" />
+    </g>}
     <g className={styles.actor} data-temple-actor="joueur" style={{ transform: `translate(${X(player.column)}px, ${Y(player.lane)}px) scale(${S(player.lane)})` }}>
-      <Yautja role="joueur" carrying={player.carriesWounded} /><text y="16" className={styles.nameplate}>Toi</text></g>
+      <Yautja role="joueur" pose={player.carriesWounded ? "porter-blessé" : player.pose} /><text y="16" className={styles.nameplate}>Toi</text></g>
     {purge && <rect width="760" height="300" className={styles.purgeLight} />}
   </svg>;
 }

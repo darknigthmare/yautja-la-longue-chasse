@@ -36,6 +36,12 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
   const { state, view } = temple;
   const huntRecord = bloodedHuntRecordM017(save, temple);
   const [feedback, setFeedback] = useState("");
+  const [gesture, setGesture] = useState<{ action: TempleActionV174; hit: boolean; room: number } | null>(null);
+  useEffect(() => {
+    if (!gesture) return;
+    const timer = window.setTimeout(() => setGesture(null), 380);
+    return () => window.clearTimeout(timer);
+  }, [gesture]);
   const [clock, setClock] = useState(() => Date.now());
   const room = BLOODED_ROOMS[view.room];
   const nameFor = (role: "joueur" | "pisteur" | "garde") =>
@@ -55,7 +61,12 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
   function act(action: TempleActionV174) {
     if (suspended) return;
     setClock(Date.now());
-    setFeedback(onCommand({ action, expectedRevision: state?.events.length ?? 0 }).notice);
+    const result = onCommand({ action, expectedRevision: state?.events.length ?? 0 });
+    setFeedback(result.notice);
+    if (result.ok && view.stage === "temple") {
+      const hit = action === "strike" && (state?.version === 2 ? view.supportReady : view.guarded);
+      setGesture({ action, hit, room: view.room });
+    }
   }
   const button = (action: TempleActionV174, label: string, disabled = false) => (
     <button type="button" className="ghost-button" data-blooded-action={typeof action === "string" ? action : "mark-" + action.mark}
@@ -64,6 +75,13 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
   const elapsed = deadline !== null && clock >= deadline;
   const canFight = view.column === 3 && view.lane === room.lane && view.enemy > 0;
   const opening = canFight && encounter ? view.supportReady ? "supported" : view.guarded ? "covered" : "telegraph" : undefined;
+  const currentGesture = gesture?.room === view.room ? gesture : null;
+  const action = currentGesture?.action;
+  const walking = action === "left" || action === "right" || action === "lane";
+  const striking = action === "strike";
+  const playerPose = view.carriesWounded ? "porter-blessé" : walking ? "avancer" :
+    striking && ("hunter" in room && (state?.version === 1 || room.hunter === "joueur")) ? "frappe" :
+    action === "dodge" ? "esquive" : action === "guard" || view.guarded ? "garde" : "idle";
   const tracing = view.marks.at(-1) ?? [];
   return (
     <section className={styles.temple} aria-labelledby="blooded-temple-title"
@@ -106,10 +124,17 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
           {deadline !== null && <span>Purge · {Math.max(0, Math.ceil((deadline - clock) / 1000))} s</span>}
         </p>
         <TempleArenaV205 roomName={room.name} purge={deadline !== null}
-          player={{ column: view.column, lane: view.lane, carriesWounded: view.carriesWounded }}
-          allies={formation.map(member => ({ ...member, name: nameFor(member.role) ?? undefined }))}
+          player={{ column: view.column, lane: view.lane, carriesWounded: view.carriesWounded, pose: playerPose }}
+          allies={formation.map(member => ({
+            ...member, name: nameFor(member.role) ?? undefined,
+            pose: member.role === "garde" && striking && encounter?.fighter === "garde" ? "frappe" :
+              view.supportReady && member.role === encounter?.support ? "appui" : walking ? "avancer" : "idle",
+          }))}
+          sealedPassage={view.room === 0 && !view.plate}
+          woundedWaiting={view.room === 5 && !view.carriesWounded}
           mechanism={{ column: 2, lane: room.lane, done: view.prepared }} passageLane={templePassageLaneV174(view)}
-          threat={view.enemy > 0 && "hunter" in room ? { lane: room.lane, attack: encounter?.attack ?? null, opening } : null} />
+          threat={"hunter" in room ? { lane: room.lane, attack: encounter?.attack ?? null, opening,
+            condition: view.enemy === 0 ? "mort" : currentGesture?.hit ? "touché" : undefined } : null} />
         <div className={styles.floor} role="img" aria-label={"Voie " + (view.lane + 1) + ", position " + (view.column + 1) + " sur 6"}>
           {[0, 1].flatMap(lane => Array.from({ length: 6 }, (_, column) => {
             const player = view.column === column && view.lane === lane;

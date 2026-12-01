@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import {
-  EARTH_HUNT_ACTIONS, EARTH_HUNT_HEALTH, earthFieldHuntTrophies, earthHuntActions, earthHuntCue, earthHuntCueKindV208,
+  EARTH_HUNT_ACTIONS, EARTH_HUNT_HEALTH, earthFieldHuntTrophies, earthHuntActions, earthHuntCue, currentHuntCue,
   type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction,
 } from "./systems/earthFieldHunts";
 import type { EarthFieldJournal } from "./systems/earthFieldJournal";
@@ -19,6 +19,7 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
   const title = useId();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (!blocked) heading.current?.focus({ preventScroll: true }); }, [blocked, hunt.sourceId, state.phase]);
+  const cue = state.phase === "duel" && !state.opening ? currentHuntCue(hunt, state) : null;
   const actions = earthHuntActions(state);
   return <section className={styles.objective} aria-labelledby={title} data-earth-hunt-phase={state.phase}
     data-earth-hunt-player={state.playerHealth} data-earth-hunt-target={state.targetHealth}>
@@ -32,8 +33,8 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
         <meter min={0} max={hunt.vitality} value={state.targetHealth} />
       </label>
     </div>
-    <EarthDuelSceneV208 target={hunt.target} opening={state.opening} actions={actions} blocked={blocked} onAction={action => onAction(action as EarthHuntAction)}
-      cue={state.phase === "duel" && !state.opening ? earthHuntCueKindV208(hunt, state) : null} />
+    <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={state.phase} target={hunt.target} opening={state.opening} actions={actions} blocked={blocked} onAction={action => onAction(action as EarthHuntAction)}
+      cue={cue?.kind ?? null} cueSprite={cue?.sprite} />
     <p role="status" data-earth-hunt-cue>
       {state.lastEvent} {state.phase === "duel" ? earthHuntCue(hunt, state) : ""}
     </p>

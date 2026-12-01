@@ -64,7 +64,11 @@ export function WarpHazardsV207({ sceneKey, limit, inset = 10, floor, clock, ale
     {terrain.obstacles.map(o => <span key={o.cell} className={styles.obstacle} style={{ left: left(o.cell), bottom: floor }} title={o.label} data-warp-obstacle={o.cell} />)}
     {terrain.sentries.map(s => { const pose = warpSentryPoseV207(s, clock); return <span key={s.id} className={styles.sentry}
       style={{ left: left(pose.x), bottom: floor, ["--facing" as string]: pose.facing, ["--sight" as string]: (100 - 2 * inset) * s.sight / limit + "cqw" }}
-      data-warp-sentry={s.id} title={s.label}><span className={styles.cone} /></span>; })}
+      data-warp-sentry={s.id} title={s.label}>
+        <img className={styles.sentrySprite} alt="" draggable={false}
+          src={`/game/warp/v209/${sceneKey}/${alert > 0 ? "alerte" : Math.floor(clock * 4) % 2 ? "patrouille-02" : "patrouille-01"}.webp`} />
+        <span className={styles.cone} />
+      </span>; })}
     {terrain.sentries.length > 0 && <span className={styles.alert} role="meter" aria-label="Alerte des sentinelles" aria-valuemin={0} aria-valuemax={100}
       aria-valuenow={Math.round(alert * 100)} style={{ ["--alert" as string]: alert }} />}
     <span className={styles.jumpState} data-airborne={airborne} aria-hidden="true" />
