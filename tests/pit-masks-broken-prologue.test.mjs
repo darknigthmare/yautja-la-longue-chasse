@@ -67,3 +67,30 @@ test("the native Pit only reports the first actual transition to a completed bon
   assert.match(source, /!isPitPrecisionSessionV2\(previousTrial\) && previousTrial\.status === "running" && frame\.trial\.status === "success"\) \{\s*masksBrokenPractice\?\.onRiposteComplete\(\)/);
   assert.match(flow, /<PitMasksBrokenPrologue key=\{ownerSaveCreatedAt\}/);
 });
+
+test("registered workshop animations have six distinct frames at the stated size", async () => {
+  const catalog = JSON.parse(await read("content/the-pit/les-masques-brises/extension.v1.json"));
+  const poses = JSON.parse(await read("content/the-pit/les-masques-brises/poses.v209.json"));
+  const frameNames = poses.actions.flatMap(action => action.frames);
+  assert.deepEqual(poses.actions.map(action => action.id), ["idle", "walk", "guard"]);
+  assert.equal(new Set(frameNames).size, 6);
+  assert.equal(new Set(poses.subjects).size, poses.subjects.length);
+  const registeredCharacters = new Set([...catalog.fighters, ...catalog.bosses].map(entry => entry.id));
+  for (const id of ["lmb-cendre", "lmb-balafre", "lmb-sillage", "lmb-rempart", "lmb-suture",
+    "lmb-herse", "lmb-brisecroc", "lmb-eclat", "lmb-vigie"]) {
+    assert.ok(poses.subjects.includes(id), id);
+  }
+  for (const id of poses.subjects) {
+    assert.ok(registeredCharacters.has(id), id);
+    const signatures = new Set();
+    for (const frame of frameNames) {
+      const filename = "public" + poses.directory + "/" + id + "/" + frame;
+      const png = await read(filename);
+      assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", filename);
+      assert.equal(png.readUInt32BE(16), poses.width, filename);
+      assert.equal(png.readUInt32BE(20), poses.height, filename);
+      signatures.add(createHash("sha256").update(png).digest("hex"));
+    }
+    assert.equal(signatures.size, frameNames.length, id);
+  }
+});

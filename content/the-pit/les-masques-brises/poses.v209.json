@@ -3,10 +3,45 @@
   "width": 256,
   "height": 384,
   "groundY": 366,
-  "subjects": ["lmb-boss-02", "lmb-boss-06", "lmb-boss-13", "lmb-boss-17"],
+  "subjects": [
+    "lmb-boss-02",
+    "lmb-boss-06",
+    "lmb-boss-13",
+    "lmb-boss-17",
+    "lmb-cendre",
+    "lmb-balafre",
+    "lmb-sillage",
+    "lmb-rempart",
+    "lmb-suture",
+    "lmb-herse",
+    "lmb-brisecroc",
+    "lmb-eclat",
+    "lmb-vigie"
+  ],
   "actions": [
-    { "id": "idle", "label": "Repos", "frames": ["idle_00.png", "idle_01.png"] },
-    { "id": "walk", "label": "Marche", "frames": ["walk_00.png", "walk_01.png"] },
-    { "id": "guard", "label": "Garde", "frames": ["guard_00.png", "guard_01.png"] }
+    {
+      "id": "idle",
+      "label": "Repos",
+      "frames": [
+        "idle_00.png",
+        "idle_01.png"
+      ]
+    },
+    {
+      "id": "walk",
+      "label": "Marche",
+      "frames": [
+        "walk_00.png",
+        "walk_01.png"
+      ]
+    },
+    {
+      "id": "guard",
+      "label": "Garde",
+      "frames": [
+        "guard_00.png",
+        "guard_01.png"
+      ]
+    }
   ]
 }
