@@ -126,7 +126,7 @@ export function advanceEarthFieldJournal(
     return { ...journal, active: null, last: visit, indice, argos: startEarthArgosEscape(journal.argos, next.turn) };
   }
   if (next.stage === "archived") {
-    return { ...journal, active: null, last: visit, indice, archives: { ...journal.archives, [contractId]: next } };
+    return { ...journal, active: null, last: visit, indice, archives: { ...journal.archives, [contractId]: { ...next, exitIndice: indice } } };
   }
   if (next.stage === "withdrawn") return { ...journal, active: null, last: visit, indice };
   return { ...journal, active: visit, indice };

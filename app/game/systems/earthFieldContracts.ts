@@ -74,6 +74,8 @@ export type EarthFieldView = EarthFieldPoint & {
   crouched: boolean;
   alert: number;
   exposure: number;
+  /** Indice when this contract was sealed, reconstructed by the event journal. */
+  exitIndice?: number;
   completed: string[];
   choices: Record<string, string>;
   hunt?: EarthFieldHuntView;

@@ -5,7 +5,8 @@
 import {heightAtV1, isWalkableV1, kindAtV1, tileAtV1, tileCenterV1, type IslesMapV1} from "./islesMapV1";
 import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloakTuningV1, type IslesMoveInputV1, type IslesMovementTuningV1} from "./islesMovementV1";
 import {findPathWindowV1, nearestWalkableV1} from "./islesPathV1";
-import {islesReputationV1, type IslesProfileV1, type IslesTrophyV1} from "./islesSaveV1";
+import {recordAltarFragment} from "./islesAltarFragmentsV211";
+import {islesReputationV1, type IslesProfileV1, type IslesReadyWeapon, type IslesTrophyV1} from "./islesSaveV1";
 import type {IslesWorldSiteV1} from "./islesWorldGenV1";
 
 interface HumanRules { label: string; model: string; armed: boolean; specialist?: boolean; health: number; damage?: number; range?: number; fireSeconds?: number; accuracy?: number; speed: number; thermal?: boolean; color: string }
@@ -75,7 +76,7 @@ export interface FreeNpcV1 {
   waypoint?: number;
 }
 
-export interface FreeHuntInputV1 extends IslesMoveInputV1 { strike: boolean; plasma: boolean; trophyHeld: boolean; interact: boolean }
+export interface FreeHuntInputV1 extends IslesMoveInputV1 { useReadyWeapon?: boolean; strike: boolean; plasma: boolean; trophyHeld: boolean; interact: boolean }
 
 export interface FreeHuntStateV1 {
   seed: number;
@@ -122,6 +123,17 @@ const point = (map: IslesMapV1, name: string, index = 0) => {
   return tileCenterV1(map, p[0], p[1]);
 };
 const siteOf = (world: FreeHuntWorldV1, id: string) => world.sites.find(site => site.id === id)!;
+
+export function atVerdantRack(state: FreeHuntStateV1, map: IslesMapV1): boolean {
+  return !state.player.dead && dist(point(map, "repaireEntry"), state.player.actor) < 6;
+}
+
+export function prepareVerdantWeapon(state: FreeHuntStateV1, map: IslesMapV1, weapon: IslesReadyWeapon): boolean {
+  if (!atVerdantRack(state, map) || !state.profile.lairs.includes("verdant-chutes")) return false;
+  state.profile.readyWeapon = weapon;
+  state.dirty = true;
+  return true;
+}
 
 /** Game clock: 1 real minute = 1 hour, a day lasts 24 minutes (section 4.2). */
 export function freeHuntClockV1(state: FreeHuntStateV1, rules: FreeHuntRulesV1) {
@@ -639,13 +651,13 @@ export function stepFreeHuntV1(state: FreeHuntStateV1, input: FreeHuntInputV1, w
     const a = p.actor;
 
     // Strike and plasma.
-    if (input.strike && p.strikeTimer <= 0 && !taking) {
+    if ((input.strike || (input.useReadyWeapon && state.profile.readyWeapon === "blade")) && p.strikeTimer <= 0 && !taking) {
       p.strikeTimer = P.strikeSeconds;
       const reach = (npc: FreeNpcV1) => npc.role === "animal" || npc.armed;
       const target = targetAhead(state, P.strikeRange, P.strikeArcDot, reach) ?? targetAhead(state, P.strikeRange, P.strikeArcDot, () => true);
       if (target) hurtNpc(state, world, rules, target, P.strikeDamage, "blade");
     }
-    if (input.plasma && p.plasmaTimer <= 0 && !p.overheated && !taking) {
+    if ((input.plasma || (input.useReadyWeapon && state.profile.readyWeapon === "plasma")) && p.plasmaTimer <= 0 && !p.overheated && !taking) {
       p.plasmaTimer = P.plasmaSeconds; p.heat += P.plasmaHeat;
       if (p.heat >= P.plasmaOverheat) { p.overheated = true; say(state, "Le canon plasma surchauffe."); }
       const target = targetAhead(state, P.plasmaRange, P.plasmaConeDot, npc => npc.role === "animal" || npc.armed);
@@ -680,8 +692,7 @@ export function stepFreeHuntV1(state: FreeHuntStateV1, input: FreeHuntInputV1, w
     state.drops = state.drops.filter(drop => drop.trophies.length);
 
     // The lair behind the falls: discover, deliver trophies, clear the alert.
-    const lair = point(map, "repaireEntry");
-    if (dist(lair, a) < 6) {
+    if (atVerdantRack(state, map)) {
       if (!state.profile.lairs.includes("verdant-chutes")) { state.profile.lairs.push("verdant-chutes"); say(state, "Repaire découvert : la grotte derrière les chutes."); state.dirty = true; }
       p.lair = "verdant-chutes";
       if (state.alert.level > 0) { lowerAlert(state, true); say(state, "Rentré vivant au repaire : les marques d’alerte s’effacent."); }
@@ -775,8 +786,9 @@ function interact(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHun
     if (profile.contracts.accepted.length === 0) { profile.contracts.accepted = state.contractsToday.map(c => c.id); state.dirty = true; }
   } else if (target.kind === "fragment") {
     const fragment = rules.fragments[target.index!];
-    profile.fragments.push(fragment.id); profile.codex.push("Fragment " + fragment.id + " — " + fragment.text); state.dirty = true;
-    say(state, "Fragment de l’autel (" + profile.fragments.length + "/" + rules.fragments.length + ") : " + fragment.text);
+    if (recordAltarFragment(profile, fragment)) state.dirty = true;
+    const recovered = rules.fragments.filter(f => profile.fragments.includes(f.id)).length;
+    say(state, "Fragment de Verdant (" + recovered + "/" + rules.fragments.length + ") : " + fragment.text);
   } else if (target.kind === "trace") {
     m.traces[target.index!] = true; say(state, "Trace : " + rules.mission.traces[target.index!]);
     if (m.traces.every(Boolean)) { m.stage = "radio"; say(state, "Écoutez la radio du camp sans être vu."); }
