@@ -62,3 +62,9 @@
 
 .checklist { margin: 0; padding: 0; list-style-position: inside; }
 .clear { color: #a7e7b5; }
+
+/* V206 — marche fluide entre les pas et balancement du chasseur. */
+.actor { transition: left .17s linear; }
+.actor > * { animation: warpStrideV206 .34s ease-in-out infinite alternate; }
+@keyframes warpStrideV206 { to { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .actor { transition: none; } .actor > * { animation: none; } }

@@ -1,7 +1,8 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- keep the original transparent source image */
-import React, { Suspense, useMemo, useState } from "react";
+import React, { Suspense, useMemo, useRef, useState } from "react";
+import { useWarpPlayableV206 } from "./useWarpPlayableV206";
 import type { MissionResult, SaveGame } from "./types";
 import type { ChronicleAccessContext } from "./systems/clanChronicle";
 import { MISSIONS } from "./data";
@@ -80,6 +81,8 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
   const merged = useMemo(() => mergeLegacyTantalusV167(save.warpEpochsV165, save.tantalusV164, save.createdAt), [save]);
   const state = useMemo(() => merged.state ?? normalizeWarpEpochsV165(save.warpEpochsV165, save.createdAt) ?? createWarpEpochsV165(save.createdAt), [merged, save]);
   const ctx = useMemo(() => warpAccessContextFromSaveV165(save, shipContext), [save, shipContext]);
+  const playRootV206 = useRef<HTMLElement>(null);
+  useWarpPlayableV206(playRootV206, !!state.activeWarpTripId);
   const [message, setMessage] = useState("");
   const [hunting, setHunting] = useState(false);
   const base = MISSIONS.find(mission => mission.id === W02_HUNT_BASE_MISSION_ID_V165);
@@ -178,10 +181,11 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
     ["quest", "Quête commune réussie"], ["module", "Module installé"],
   ] as const;
 
-  return <section className={styles.panel} aria-labelledby="warp-v165-title" data-warp-epochs-v165
+  return <section ref={playRootV206} className={styles.panel} aria-labelledby="warp-v165-title" data-warp-epochs-v165
     data-warp-quest={state.warpQuestOutcome} data-warp-module={String(state.warpModuleInstalled)}
     data-warp-branch={state.warpBranchId ?? "none"} data-warp-trip={state.activeWarpTripId ?? "none"}
     data-warp-return={state.warpReturnReservation}>
+    {state.activeWarpTripId && <p className={styles.controlsHintV206} aria-hidden="true"><kbd>A</kbd><kbd>D</kbd> marcher · <kbd>E</kbd> agir · <kbd>C</kbd> s’accroupir</p>}
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>WARP · ÉPOQUES · V165</p><h2 id="warp-v165-title">Le Warp</h2></div>
       <button type="button" onClick={onClose} disabled={!!state.activeWarpTripId} title={state.activeWarpTripId ? "Reviens d'abord par le retour réservé" : undefined}>Retour</button>
