@@ -34,6 +34,7 @@ export const CHRONICLE_EVIDENCE = [
   { id: "training-completed", label: "Formation initiale validée", sourceId: "chronicle.training.completed" },
   { id: "unguided-hunt", label: "La Piste sans guide réussie", sourceId: "chronicle.unguided-hunt.completed" },
   { id: "quatza-rij-triad-hunt", label: "Chasse au Quatza-Rij accomplie en triade", sourceId: "chronicle.quatza-rij.triad-completed" },
+  { id: "mask-ceremony-l03", label: "Cérémonie du masque : les Anciens nomment la triade membres adultes du clan (L-03)", sourceId: "chronicle.mask-ceremony.completed" },
   { id: "temple-three-shadows-triad", label: "Temple des Trois Ombres : épreuve de la triade accomplie", sourceId: "chronicle.temple-three-shadows.triad-completed" },
   { id: "temple-three-shadows-changing-layout", label: "Pyramide changeante franchie pendant le rite", sourceId: "chronicle.temple-three-shadows.changing-layout-completed" },
   { id: "temple-three-shadows-no-energy", label: "Épreuve du temple accomplie sans armes à énergie", sourceId: "chronicle.temple-three-shadows.no-energy-completed" },
@@ -159,6 +160,19 @@ function normalizedRank(state: ClanChronicle): ChronicleRankId | null {
   }
   return result;
 }
+/**
+ * V211 — Bible L-03 : « les Anciens nomment les trois chasseurs membres adultes du clan » (validation
+ * rank.YoungBlood). Le rang young-blood reste l'aspirant reconnu plus tôt ; la cérémonie du masque en fait
+ * un Young Blood membre adulte, porteur des trois cercles.
+ */
+export function chronicleRankLabelV211(value: unknown): string | null {
+  const state = normalizeClanChronicle(value), rank = normalizedRank(state);
+  if (!rank) return null;
+  return rank === "young-blood" && state.evidence.some(e => e.id === "mask-ceremony-l03")
+    ? "Young Blood · Membre adulte du clan" : CHRONICLE_RANK_LABELS[rank];
+}
+export const hasMaskCeremonyL03V211 = (value: unknown) => normalizeClanChronicle(value).evidence.some(e => e.id === "mask-ceremony-l03");
+
 export function getChronicleRank(value: unknown): ChronicleRankId | null {
   return normalizedRank(normalizeClanChronicle(value));
 }

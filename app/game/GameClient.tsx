@@ -141,7 +141,7 @@ import { commitEarthOkavangoV171, earthOkavangoAccessV171, inspectEarthOkavangoV
 import { actShipAcquisitionV89, normalizeShipAcquisitionV89, shipAcquisitionEligibleV89, shipAcquisitionSceneFactsV89, type ShipAcquisitionContextV89, type ShipAcquisitionActionV89, type ShipAcquisitionResultV89 } from './systems/shipAcquisitionV89';
 import { withNurseryCheckpoint, withNurseryCompletion } from "./systems/nurseryCampaign";
 import type { NurseryState, NurseryCompletionReceipt } from "./systems/nurseryPrologue";
-import { getChronicleRank, CHRONICLE_RANK_LABELS, recordChronicleEvidence, CHRONICLE_EVIDENCE } from "./systems/clanChronicle";
+import { getChronicleRank, CHRONICLE_RANK_LABELS, recordChronicleEvidence, CHRONICLE_EVIDENCE, chronicleRankLabelV211 } from "./systems/clanChronicle";
 import campaignMenuStyles from "./CampaignMainMenu.module.css";
 import CampaignFrontEnd, { type CampaignSessionEntry } from "./CampaignFrontEnd";
 import { CampaignSavePanel } from "./CampaignMainMenu";
@@ -8220,7 +8220,7 @@ function TopBar({
       <div className="hunter-stats" aria-label="Progression">
         <span className="stat-chip">
           <small>Rang</small>
-          <strong>{save.prologue ? CHRONICLE_RANK_LABELS[getChronicleRank(save.prologue.chronicle) ?? "youngling"] : RANK_LABELS[save.profile.rankId]}</strong>
+          <strong>{save.prologue ? chronicleRankLabelV211(save.prologue.chronicle) ?? CHRONICLE_RANK_LABELS.youngling : RANK_LABELS[save.profile.rankId]}</strong>
         </span>
         <span className="stat-chip">
           <small>Honneur</small>

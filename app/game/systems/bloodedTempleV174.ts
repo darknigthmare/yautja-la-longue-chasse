@@ -299,6 +299,12 @@ export function advanceBloodedTempleV174(save: SaveGame, command: TempleCommandV
   if (!result.ok) return result;
   const bloodedTempleV174: BloodedTempleV174 = { version, owner: save.createdAt, events: [...events, event] };
   let prologue = save.prologue;
+  // V211 — Bible L-03 : la présentation du crâne aux Anciens masqués est la cérémonie du masque.
+  if (current.view.stage === "council" && result.view.stage === "temple" && !prologue.chronicle.evidence.some(e => e.id === "mask-ceremony-l03")) {
+    const proof = CHRONICLE_EVIDENCE.find(p => p.id === "mask-ceremony-l03")!;
+    const filed = recordChronicleEvidence(prologue.chronicle, { id: proof.id, sourceId: proof.sourceId });
+    if (filed.accepted) prologue = { ...prologue, chronicle: filed.state };
+  }
   if (current.view.stage !== "complete" && result.view.stage === "complete") {
     let chronicle = prologue.chronicle;
     for (const id of proofIds) {

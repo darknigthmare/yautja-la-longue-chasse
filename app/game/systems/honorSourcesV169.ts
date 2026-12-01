@@ -47,6 +47,7 @@ const CHRONICLE_HONOR_V169: Readonly<Record<ChronicleEvidenceId, number>> = {
   "training-completed": 50,
   "unguided-hunt": 50,
   "quatza-rij-triad-hunt": 50,
+  "mask-ceremony-l03": 0,
   "temple-three-shadows-triad": 50,
   "temple-three-shadows-changing-layout": 50,
   "temple-three-shadows-no-energy": 50,

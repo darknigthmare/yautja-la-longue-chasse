@@ -6,6 +6,7 @@ import { BLOODED_ROOMS, bloodedEncounterV174, bloodedHuntRecordM017, inspectBloo
 import { shipAcquisitionAuthorityV161 } from "./systems/shipReceiptV161";
 import styles from "./BloodedTempleV174.module.css";
 import TempleArenaV205 from "./TempleArenaV205";
+import MaskCeremonyL03V211 from "./MaskCeremonyL03V211";
 import { YautjaTermV67 } from "./YautjaTranslationV67";
 
 type Props = {
@@ -88,9 +89,11 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
       </header>
       <p><YautjaTermV67 term="kainde-amedha-chiva" /></p>
       {view.stage === "council" && <>
+        <MaskCeremonyL03V211 named={false} />
         <p>Les Anciens portent le masque cérémoniel. Ils attendent le crâne du Quatza-Rij et le témoignage du trio rentré ensemble.</p>
         {button("present", "Présenter le crâne et entendre les Anciens")}
       </>}
+      {view.stage === "temple" && view.room === 0 && view.column === 0 && !view.plate && <MaskCeremonyL03V211 named />}
       {view.stage === "temple" && <>
         <h4>{room.name}</h4>
         <p>{view.room === 4 ? "La reine captive force la grille. Prépare la console puis déclenche la purge derrière le verrou."
