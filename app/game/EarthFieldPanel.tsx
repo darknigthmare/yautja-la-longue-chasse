@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, type CSSProperties, type KeyboardEvent } from "react";
 import HomeworldModularHunter from "./HomeworldModularHunter";
+import EarthHumanNewsV211 from "./EarthHumanNewsV211";
+import EarthFieldManualV211 from "./EarthFieldManualV211";
 import EarthFieldHuntPanel from "./EarthFieldHuntPanel";
 import type { SaveGame } from "./types";
 import {
@@ -15,6 +17,8 @@ import {
   type EarthFieldAdmission, type EarthFieldJournal, type EarthFieldOrder,
 } from "./systems/earthFieldJournal";
 import { tharKeshWitnessFrame } from "./systems/earthFieldTharKesh";
+import EarthGiftIndexV211 from "./EarthGiftIndexV211";
+import EarthArchiveReadersV211 from "./EarthArchiveReadersV211";
 import { EarthIndexMeter, EarthSign, earthWindowReadout } from "./EarthInstrumentsV210";
 import styles from "./EarthFieldPanel.module.css";
 
@@ -57,18 +61,13 @@ export function EarthFieldRegistry({ journal, admission, priorSurveys, blocked, 
       <p>Débriefs scellés {archived} / {EARTH_FIELD_ROUTES.length}</p>
       <EarthIndexMeter value={journal.indice} />
     </div>
+    <EarthHumanNewsV211 journal={journal} era={admission.era} />
     {last && journal.last?.view.stage === "archived" && <EarthFieldArchive contract={last} view={journal.last.view} />}
     {last && journal.last?.view.stage === "withdrawn" && <p role="status" data-earth-field-withdrawn={last.id}>
       {last.title} · Repli confirmé. {journal.last.view.lastEvent}
     </p>}
-    {journal.archives["T-CT-15B"]?.completed.includes("gravures") && <details className={styles.archive} data-earth-ancient-record>
-      <summary><EarthSign id="anciens" /> Registre des Anciens · Mustang</summary>
-      <p>Paroi sacrée · La gravure originale est restée dans la grotte. Relevé du contrat « Les gravures ».</p>
-    </details>}
-    {journal.archives["T-CT-09C"]?.completed.includes("patient") && <details className={styles.archive} data-earth-patient-record>
-      <summary><EarthSign id="patient" /> Dossier du Patient · Feuillet de Nouvelle-Guinée</summary>
-      <p>Copie du terminal ARGOS rapportée de la base dans la mine.</p>
-    </details>}
+    <EarthArchiveReadersV211 journal={journal} />
+    {admission.rank !== "blooded" && <EarthFieldManualV211 />}
     <div className={styles.locations}>{Array.from(catalogue, ([region, contracts]) =>
       <details key={region} data-earth-field-region={region}>
         <summary>{region}</summary>
@@ -185,6 +184,7 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
           <h3>{goal?.label ?? (view.hunt?.phase === "secured" || view.hunt?.phase === "honored" ? "Ramener la preuve au dépôt" : "Rejoindre un dépôt avec le relevé")}</h3>
           {contract.id === "T-CT-07A" && goal?.id === "imitation" && view.completed.includes("radios-a") && view.completed.includes("radios-b") &&
             <p data-earth-voice><EarthSign id="voix" /> Voix du guetteur · fréquences A et B identifiées</p>}
+          {contract.id === "T-CT-19A" && goal?.choices?.some(choice => choice.id === "honorer") && <EarthGiftIndexV211 />}
           {goal?.id === "patient" && <p><EarthSign id="patient" /> Feuillet du terminal ARGOS</p>}
           <p>{goal ? (blocker ?? "Le geste est disponible ici.") : "L’extraction scelle le rapport et ouvre les suites applicables."}</p>
           <div className={styles.actions}>

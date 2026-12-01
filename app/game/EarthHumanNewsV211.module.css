@@ -1,0 +1,9 @@
+.receiver { padding: .75rem; border: 1px solid #49585a; border-radius: .35rem; background: #101819; color: #e6e6d7; }
+.receiver summary { display: list-item; cursor: pointer; font-weight: 650; }
+.receiver label { display: grid; gap: .25rem; margin-block: .75rem; font-size: .9rem; }
+.receiver select { width: 100%; min-width: 0; padding: .4rem; color: #e6e6d7; background: #192525; }
+.dispatch { display: grid; grid-template-columns: clamp(4rem, 22%, 8rem) minmax(0, 1fr); align-items: center; gap: .9rem; }
+.dispatch img { width: 100%; height: auto; border: 1px solid #576462; }
+.dispatch small { color: #c6bb9b; }
+.dispatch h3 { margin-block: .45rem; color: #f5e5c4; }
+.dispatch p { line-height: 1.5; }
