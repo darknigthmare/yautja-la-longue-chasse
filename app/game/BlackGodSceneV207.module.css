@@ -1,0 +1,21 @@
+/* V207 — arène de la Black God : ciel de cendre, silhouettes Kainde Amedha, annonces lisibles. */
+.stage { margin: .5rem 0; border-top: 2px solid #b69251; background: #05090b; clip-path: polygon(0 14px, 14px 0, 100% 0, 100% 100%, 0 100%); }
+.stage svg { display: block; width: 100%; height: auto; }
+.sky { fill: #120c10; }
+.ground { fill: #1c1514; }
+.foe path { fill: #0b0d10; stroke: #34404a; stroke-width: 2; }
+.elderBody { transition: transform .25s; transform-origin: 0 0; }
+.tail { fill: none !important; stroke: #0b0d10 !important; stroke-width: 9 !important; stroke-linecap: round; transform-origin: -60px -20px; transition: transform .25s; }
+.foe[data-attack="queue"] .tail { transform: rotate(-35deg); filter: drop-shadow(0 0 8px #e4472f); }
+.acid { fill: #b8ff3a33; stroke: #b8ff3a; stroke-dasharray: 4 6; }
+.scream { fill: none; stroke: #e4472f; stroke-width: 3; animation: bgScream .6s ease-out infinite; transform-origin: 70px -110px; }
+.weak { fill: #e4472f; animation: bgPulse 1s ease-in-out infinite alternate; }
+.mist circle { fill: #6b5a8a22; animation: bgPulse 2s ease-in-out infinite alternate; }
+.hunter path:first-child { fill: #3d4a3a; stroke: #12180f; }
+.mask { fill: #a8957a; }
+.laser { fill: #e4472f; }
+.vital { fill: #2c3a36; } .wound { fill: #e4472f; }
+.keys { margin: 0; padding: .4rem .8rem; color: #e6dcc6; font-size: .78rem; background: #0b1519; border-top: 1px solid #6d5a3a; }
+@keyframes bgScream { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+@keyframes bgPulse { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .stage * { animation: none !important; transition: none !important; } }

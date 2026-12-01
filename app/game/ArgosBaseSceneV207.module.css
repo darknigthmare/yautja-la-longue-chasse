@@ -1,0 +1,15 @@
+/* V207 — plan tactique de la base ARGOS, lu à travers le masque (thermique sombre, rouge du tri-laser). */
+.plan { display: block; width: 100%; height: auto; margin: .5rem 0; background: radial-gradient(circle at 50% 40%, #0f1a1e, #05090b); border-top: 2px solid #b69251; clip-path: polygon(0 14px, 14px 0, 100% 0, 100% 100%, 0 100%); }
+.corridor { stroke: #2f4a52; stroke-width: 14; stroke-linecap: round; }
+.room rect { fill: #0c1418; stroke: #3c5a63; stroke-width: 1.5; }
+.room text { fill: #8fb3ba; font-size: 12px; text-anchor: middle; letter-spacing: .06em; }
+.room[data-current="true"] rect { stroke: #e4472f; fill: #1a0f0d; }
+.patrol circle { fill: #f0c070; }
+.patrol path { fill: #f0c07033; }
+.hunter { transition: transform .45s ease-in-out; }
+.hunter circle:first-child { fill: #3d4a3a; stroke: #ebd6b0; stroke-width: 2; }
+.hunter[data-covered="true"] circle:first-child { opacity: .45; stroke-dasharray: 3 3; }
+.hunter[data-restrained="true"] circle:first-child { stroke: #e4472f; }
+.laser { fill: #e4472f; }
+.hint { fill: #9fb0aa; font-size: 11px; text-anchor: middle; }
+@media (prefers-reduced-motion: reduce) { .hunter { transition: none; } }

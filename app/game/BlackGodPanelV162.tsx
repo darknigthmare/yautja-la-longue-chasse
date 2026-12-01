@@ -9,6 +9,7 @@ import {
 } from "./systems/blackGodV162";
 import { heritageMaskLabelV152, heritageWeaponLabelV152, normalizeHeritageV152 } from "./systems/heritageV152";
 import styles from "./HeritagePanelV152.module.css";
+import BlackGodSceneV207 from "./BlackGodSceneV207";
 
 export interface BlackGodSacrificeChoiceV162 { weaponId: WeaponId | null; maskId: BiomaskId | null; gesture: BlackGodGestureV162 }
 type Result = { ok: boolean; message: string };
@@ -58,6 +59,8 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
       <p>{phase ? <strong>{phase.label}</strong> : null} · blessures {run.wounds} / {BLACK_GOD_MAX_WOUNDS_V162} · tentative {run.attempt}</p>
       {phase && <p className={styles.note}>Bible : {phase.bible}</p>}
       {run.phase === "ancienne" && <p data-black-god-attack={blackGodCurrentAttackV162(run)}>{BLACK_GOD_ATTACK_LABELS_V162[blackGodCurrentAttackV162(run)]}.</p>}
+      {phase && <BlackGodSceneV207 phase={run.phase} attack={run.phase === "ancienne" ? blackGodCurrentAttackV162(run) : null} actions={blackGodActionsV162(run)}
+        wounds={run.wounds} maxWounds={BLACK_GOD_MAX_WOUNDS_V162} disabled={disabled} onAction={id => setRun(actBlackGodTrialV162(run, id as Parameters<typeof actBlackGodTrialV162>[1]))} />}
       <ol aria-live="polite">{run.log.slice(-4).map((line, i) => <li key={`${run.log.length}-${i}`}>{line}</li>)}</ol>
       <div className={styles.actions}>
         {blackGodActionsV162(run).map(action => <button type="button" key={action.id} data-black-god-action={action.id} disabled={disabled} onClick={() => setRun(actBlackGodTrialV162(run, action.id))}>{action.label}</button>)}

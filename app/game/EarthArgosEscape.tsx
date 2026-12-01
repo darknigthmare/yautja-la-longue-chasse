@@ -7,6 +7,7 @@ import {
   type EarthArgosAction, type EarthArgosJournal, type EarthArgosOrder,
 } from "./systems/earthArgosEscape";
 import styles from "./EarthOkavangoV171.module.css";
+import ArgosBaseSceneV207 from "./ArgosBaseSceneV207";
 
 type Props = {
   journal: EarthArgosJournal;
@@ -79,6 +80,15 @@ export default function EarthArgosEscape({ journal, blocked, onOrder }: Props) {
       {roomOrder.map(id => <li key={id} data-argos-plan-room={id}
         aria-current={id === operation.room ? "location" : undefined}>{ARGOS_ROOMS[id].label}</li>)}
     </ul>
+    <ArgosBaseSceneV207 room={operation.room} patrolInPassage={!restrained && earthArgosPatrolAtPassage(operation)} covered={!!operation.covered}
+      restrained={restrained} blocked={blocked} onMove={next => act({ kind: "move", room: next })} onHide={() => act({ kind: "hide" })}
+      onUse={() => {
+        if (restrained) return act({ kind: "unbind" });
+        if (operation.room === "lockers") { const l = lockers.find(x => !operation.gear.includes(x)); if (l) return act({ kind: "locker", locker: l }); }
+        if (operation.room === "lab" && operation.kind === "escape") { const c = (Object.keys(ARGOS_CAPTIVES) as (keyof typeof ARGOS_CAPTIVES)[]).find(x => !operation.captives.includes(x)); if (c) return act({ kind: "free", captive: c }); }
+        if (operation.room === "control" && !operation.open) return act({ kind: "door" });
+        if (operation.room === "roof") return act({ kind: "exit" });
+      }} />
     <div className={styles.groundInfo}>
       {operation.kind === "escape" && <p data-earth-argos-clock={operation.seconds}>
         Arrivée du clan · {formattedTime(ARGOS_RESCUE_SECONDS - operation.seconds)}

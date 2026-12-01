@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- registered transparent environment prop */
 import { useId, useState, type KeyboardEvent } from "react";
 import { WarpWalker } from "./WarpCommonSceneR2";
+import { WarpHazardsV207, useWarpRealtimeV207 } from "./WarpRealtimeV207";
 import type { SaveGame } from "./types";
 import { W03_HARBOR_ART } from "./systems/warpHarborW03";
 import {
@@ -26,6 +27,7 @@ export default function WarpGreybackScene({ record, identity, onAction }: {
   const [at, setAt] = useState<number>(() => record ? WGB_GREYBACK_STOPS[record.stage].position : 0);
   const [facing, setFacing] = useState<-1 | 1>(record?.stage === "traced" ? -1 : 1);
   const [crouched, setCrouched] = useState(() => warpGreybackNeedsCover(at));
+  const realtimeV207 = useWarpRealtimeV207("greyback", at, crouched, cell => setAt(cell));
   const [signals, setSignals] = useState<WarpGreybackSignals>(["long", "court"]);
   const stage = warpGreybackNextStage(record?.stage);
   if (!stage) return null;
@@ -41,6 +43,7 @@ export default function WarpGreybackScene({ record, identity, onAction }: {
 
   function move(direction: -1 | 1) {
     if (!stage) return;
+    if (!realtimeV207.gate(at, at + direction)) return;
     setFacing(direction);
     setAt(position => warpGreybackWalk(stage, position, direction, crouched));
   }
@@ -89,7 +92,8 @@ export default function WarpGreybackScene({ record, identity, onAction }: {
           <span className={shared.landmark} style={{ left: offset(stop.position), bottom: floor }}
             data-near={at === stop.position}>{stop.landmark}</span>
         )}
-        <WarpWalker identity={identity} position={at} facing={facing} limit={WGB_GREYBACK_LIMIT}
+        <WarpHazardsV207 sceneKey="greyback" limit={WGB_GREYBACK_LIMIT} inset={9} floor={floor} clock={realtimeV207.clock} alert={realtimeV207.alert} airborne={realtimeV207.airborne} notice={realtimeV207.notice} onJump={realtimeV207.jump} />
+        <WarpWalker airborne={realtimeV207.airborne} identity={identity} position={at} facing={facing} limit={WGB_GREYBACK_LIMIT}
           floor={floor} inset={9} crouched={crouched} lightLoadout />
       </div>
       {showsSignal && (
