@@ -6,6 +6,7 @@ export type EquippedBiomaskEditionId = `mask-edition-${string}`;
 export const BIOMASK_VIEW_LABELS: Record<string, string> = {
   F: "Face", SL: "Vue vers la gauche", SR: "Vue vers la droite", interieur: "Intérieur",
   "angle-reference": "Angle de la référence",
+  "apercu-2019": "Aperçu de 2019",
 };
 
 interface EditionRecord {

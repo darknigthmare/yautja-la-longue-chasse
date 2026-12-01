@@ -78,7 +78,8 @@ test('historical A/B releases retain their own provenance and identical worn alp
   const report = JSON.parse(await readFile('production/biomasks-editions/calques-archives.json','utf8'));
   const editions = new Map(EQUIPPABLE_BIOMASK_EDITIONS.map(item => [item.key,item]));
   for (const row of report) {
-    const masks = ['a','b'].map(side => editions.get('mask-edition-'+row.id+'-archive-'+side));
+    const variants = row.editions ?? ['archive-a', 'archive-b'];
+    const masks = variants.map(variant => editions.get('mask-edition-' + row.id + '-' + variant));
     const pixels = [];
     for (const [index, mask] of masks.entries()) {
       assert.ok(mask.source && mask.views.length, row.id);
@@ -90,4 +91,38 @@ test('historical A/B releases retain their own provenance and identical worn alp
     }
     assert.ok(pixels[0].equals(pixels[1]),row.id);
   }
+});
+
+
+test('every archive record resolves to a wearable model or to its documented edition', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const load = async path => JSON.parse(await readFile(path, 'utf8'));
+  const archive = await load('public/game/customisation/biomasks/archives.json');
+  const coverage = await load('production/biomasks-editions/archives-115.json');
+  assert.equal(coverage.length, archive.length);
+  assert.deepEqual(new Set(archive.map(row => row.id)), new Set(coverage.map(row => row.archiveId)));
+  const optionIds = new Set(MASK_OPTIONS.map(option => option.id));
+  const modelIds = new Set([...optionIds, ...EQUIPPABLE_BIOMASK_EDITIONS.map(item => item.id)]);
+  for (const row of coverage) {
+    assert.ok(row.modelIds.length && row.modelIds.every(id => modelIds.has(id)), row.archiveId);
+    for (const key of row.editionKeys ?? []) assert.ok(optionIds.has(key), key);
+  }
+});
+
+test('the six PHG scar finishes keep one shell and twelve distinct paintings', async () => {
+  const { default: sharp } = await import('sharp');
+  const { createHash } = await import('node:crypto');
+  const finishes = EQUIPPABLE_BIOMASK_EDITIONS.filter(item => item.id === 'archive-phg-mask-scars-2021');
+  assert.equal(finishes.length, 12);
+  const alpha = new Set();
+  const color = new Set();
+  const digest = buffer => createHash('sha256').update(buffer).digest('hex');
+  for (const finish of finishes) {
+    assert.deepEqual(finish.placement, finishes[0].placement);
+    const image = sharp('public' + finish.rig);
+    alpha.add(digest(await image.clone().extractChannel('alpha').raw().toBuffer()));
+    color.add(digest(await image.clone().removeAlpha().raw().toBuffer()));
+  }
+  assert.equal(alpha.size, 1);
+  assert.equal(color.size, finishes.length);
 });

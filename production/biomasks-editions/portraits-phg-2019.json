@@ -1,0 +1,56 @@
+[
+  {
+    "archiveId": "phg-launch-portrait-04",
+    "modelId": "phg-biomask-phg10-plague",
+    "label": "Plague",
+    "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+    "comparisonSource": "https://kotaku.com/what-your-predator-mask-says-about-you-1843184155",
+    "menuCapture": "https://kotaku.com/app/uploads/2020/05/s6zvpumt8uwwnlkba9oh.jpg",
+    "comparison": "Correspondance visuelle entre le portrait de promotion et la coque dans le jeu commercial.",
+    "features": "Dôme ajouré à branches obliques, double treillis jugal et longue bande pleine sur le museau.",
+    "view": {
+      "view": "apercu-2019",
+      "file": "/game/customisation/biomasks/phg/apercu-2019/portrait-04.jpg",
+      "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+      "width": 182,
+      "height": 168,
+      "notes": "Portrait 04 de l’aperçu PlayStation du 10 décembre 2019. Dôme ajouré à branches obliques, double treillis jugal et longue bande pleine sur le museau."
+    }
+  },
+  {
+    "archiveId": "phg-launch-portrait-05",
+    "modelId": "phg-default",
+    "label": "Default",
+    "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+    "comparisonSource": "https://kotaku.com/what-your-predator-mask-says-about-you-1843184155",
+    "menuCapture": "https://kotaku.com/app/uploads/2020/05/dsprok6ndqjavccrrkxk.jpg",
+    "comparison": "Correspondance visuelle entre le portrait de promotion et la coque dans le jeu commercial.",
+    "features": "Couture arrondie en pointe sur la calotte, double arête périphérique, lentilles grillagées et gorge oblique sur la joue.",
+    "view": {
+      "view": "apercu-2019",
+      "file": "/game/customisation/biomasks/phg/apercu-2019/portrait-05.jpg",
+      "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+      "width": 176,
+      "height": 207,
+      "notes": "Portrait 05 de l’aperçu PlayStation du 10 décembre 2019. Couture arrondie en pointe sur la calotte, double arête périphérique, lentilles grillagées et gorge oblique sur la joue."
+    }
+  },
+  {
+    "archiveId": "phg-launch-portrait-06",
+    "modelId": "phg-biomask-phg10-nocturne",
+    "label": "Nocturne",
+    "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+    "comparisonSource": "https://kotaku.com/what-your-predator-mask-says-about-you-1843184155",
+    "menuCapture": "https://kotaku.com/app/uploads/2020/05/rgucokmqrith2bdlntwy.jpg",
+    "comparison": "Correspondance visuelle entre le portrait de promotion et la coque dans le jeu commercial.",
+    "features": "Disque en relief au sommet du dôme, deux évents en crochet, visière continue et embout respiratoire triangulaire.",
+    "view": {
+      "view": "apercu-2019",
+      "file": "/game/customisation/biomasks/phg/apercu-2019/portrait-06.jpg",
+      "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+      "width": 198,
+      "height": 221,
+      "notes": "Portrait 06 de l’aperçu PlayStation du 10 décembre 2019. Disque en relief au sommet du dôme, deux évents en crochet, visière continue et embout respiratoire triangulaire."
+    }
+  }
+]

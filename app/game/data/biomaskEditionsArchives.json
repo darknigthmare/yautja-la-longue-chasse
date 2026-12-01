@@ -2706,5 +2706,769 @@
         "height": 1254
       }
     ]
+  },
+  {
+    "id": "archive-neca-kwei-prototype",
+    "label": "Kwei · prototype NECA",
+    "edition": "archive-a",
+    "editionLabel": "Hommage au prototype NECA",
+    "work": "Predator: Badlands · NECA Ultimate Kwei, prototype de présentation",
+    "source": "https://store.necaonline.com/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
+    "references": [
+      "https://cdn.shopify.com/s/files/1/1227/0654/files/51760_UNP_1.jpg?v=1784139187"
+    ],
+    "referenceCaption": "Vue frontale de la figurine sur la planche officielle des accessoires. Le casque comporte des éléments dorés, des parements rouges et une double mentonnière.",
+    "rig": "/game/customisation/biomasks/archives/neca-kwei-prototype/a-rig.png",
+    "placement": {
+      "x": 122,
+      "y": 9.3205,
+      "width": 68,
+      "height": 104.448
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/neca-kwei-prototype/a-face.png",
+        "width": 238,
+        "height": 365,
+        "notes": "Détourage de la figurine sur la photographie de gamme NECA."
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-kwei-prototype",
+    "label": "Kwei · prototype NECA",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Badlands · NECA Ultimate Kwei, prototype de présentation",
+    "source": "https://store.necaonline.com/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
+    "references": [
+      "https://cdn.shopify.com/s/files/1/1227/0654/files/51760_UNP_1.jpg?v=1784139187"
+    ],
+    "referenceCaption": "Vue frontale de la figurine sur la planche officielle des accessoires. Le casque comporte des éléments dorés, des parements rouges et une double mentonnière.",
+    "rig": "/game/customisation/biomasks/archives/neca-kwei-prototype/b-rig.png",
+    "placement": {
+      "x": 122,
+      "y": 9.3205,
+      "width": 68,
+      "height": 104.448
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/neca-kwei-prototype/b-face.png",
+        "width": 370,
+        "height": 565,
+        "notes": "Restitution dans les matières de La Longue Chasse à partir de la face NECA."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-viking",
+    "label": "Viking (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Hommage au modèle PHG",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://www.artstation.com/artwork/8eDXPw",
+    "references": [
+      "https://cdna.artstation.com/p/assets/images/images/042/934/976/large/hex-hoppers-studios-de9w93n-e74cfc2d-a49e-4916-a41b-97f454f68713.jpg?1635855704",
+      "https://www.artstation.com/artwork/68Oy1r"
+    ],
+    "referenceCaption": "Head Hoppers Studios, Ranjit Ghosh. Les deux défenses relevées bordent le front gravé. Trois anneaux pendent sous la mentonnière.",
+    "rig": "/game/customisation/biomasks/archives/phg-viking/a-rig.png",
+    "placement": {
+      "x": 111.31068,
+      "y": 2.94642,
+      "width": 81,
+      "height": 101.64706
+    },
+    "views": [
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/archives/phg-viking/a-face.png",
+        "width": 348,
+        "height": 438,
+        "notes": "Détourage de la vue publiée. Les deux défenses relevées bordent le front gravé. Trois anneaux pendent sous la mentonnière."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-viking",
+    "label": "Viking (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://www.artstation.com/artwork/8eDXPw",
+    "references": [
+      "https://cdna.artstation.com/p/assets/images/images/042/934/976/large/hex-hoppers-studios-de9w93n-e74cfc2d-a49e-4916-a41b-97f454f68713.jpg?1635855704",
+      "https://www.artstation.com/artwork/68Oy1r"
+    ],
+    "referenceCaption": "Head Hoppers Studios, Ranjit Ghosh. Les deux défenses relevées bordent le front gravé. Trois anneaux pendent sous la mentonnière.",
+    "rig": "/game/customisation/biomasks/archives/phg-viking/b-rig.png",
+    "placement": {
+      "x": 111.31068,
+      "y": 2.94642,
+      "width": 81,
+      "height": 101.64706
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/phg-viking/b-face.png",
+        "width": 1076,
+        "height": 1274,
+        "notes": "Restitution frontale peinte pour La Longue Chasse. Les deux défenses relevées bordent le front gravé. Trois anneaux pendent sous la mentonnière."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-valkyrie",
+    "label": "Valkyrie (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Hommage au modèle PHG",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://www.artstation.com/artwork/L3Wxev",
+    "references": [
+      "https://cdna.artstation.com/p/assets/images/images/042/934/950/large/hex-hoppers-studios-eubisr7veaa7gfk.jpg?1635855647",
+      "https://www.artstation.com/artwork/ykm0Z8"
+    ],
+    "referenceCaption": "Head Hoppers Studios, Bhuvan Shrivastava. Les branches de la couronne dépassent du casque gravé. L’éclairage latéral de la présentation souligne le métal doré.",
+    "rig": "/game/customisation/biomasks/archives/phg-valkyrie/a-rig.png",
+    "placement": {
+      "x": 102.08325,
+      "y": 8.84301,
+      "width": 93,
+      "height": 83.05116
+    },
+    "views": [
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/archives/phg-valkyrie/a-face.png",
+        "width": 326,
+        "height": 291,
+        "notes": "Détourage de la vue publiée. Les branches de la couronne dépassent du casque gravé. L’éclairage latéral de la présentation souligne le métal doré."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-valkyrie",
+    "label": "Valkyrie (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://www.artstation.com/artwork/L3Wxev",
+    "references": [
+      "https://cdna.artstation.com/p/assets/images/images/042/934/950/large/hex-hoppers-studios-eubisr7veaa7gfk.jpg?1635855647",
+      "https://www.artstation.com/artwork/ykm0Z8"
+    ],
+    "referenceCaption": "Head Hoppers Studios, Bhuvan Shrivastava. Les branches de la couronne dépassent du casque gravé. L’éclairage latéral de la présentation souligne le métal doré.",
+    "rig": "/game/customisation/biomasks/archives/phg-valkyrie/b-rig.png",
+    "placement": {
+      "x": 102.08325,
+      "y": 8.84301,
+      "width": 93,
+      "height": 83.05116
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/phg-valkyrie/b-face.png",
+        "width": 1205,
+        "height": 1102,
+        "notes": "Restitution frontale peinte pour La Longue Chasse. Les branches de la couronne dépassent du casque gravé. L’éclairage latéral de la présentation souligne le métal doré."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-emissary",
+    "label": "Emissary (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Hommage au modèle PHG",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://www.artstation.com/artwork/WmQ5BX",
+    "references": [
+      "https://cdnb.artstation.com/p/assets/images/images/050/718/103/large/matthew-hatfield-emissaryingame2.jpg?1655502101"
+    ],
+    "referenceCaption": "Matthew Hatfield. Le dôme noir à bord relevé domine le viseur et le respirateur cerclé d’or.",
+    "rig": "/game/customisation/biomasks/archives/phg-emissary/a-rig.png",
+    "placement": {
+      "x": 120.9698,
+      "y": 9.14085,
+      "width": 68,
+      "height": 92.59574
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/phg-emissary/a-face.png",
+        "width": 363,
+        "height": 494,
+        "notes": "Détourage de la vue publiée. Le dôme noir à bord relevé domine le viseur et le respirateur cerclé d’or."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-emissary",
+    "label": "Emissary (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://www.artstation.com/artwork/WmQ5BX",
+    "references": [
+      "https://cdnb.artstation.com/p/assets/images/images/050/718/103/large/matthew-hatfield-emissaryingame2.jpg?1655502101"
+    ],
+    "referenceCaption": "Matthew Hatfield. Le dôme noir à bord relevé domine le viseur et le respirateur cerclé d’or.",
+    "rig": "/game/customisation/biomasks/archives/phg-emissary/b-rig.png",
+    "placement": {
+      "x": 120.9698,
+      "y": 9.14085,
+      "width": 68,
+      "height": 92.59574
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/phg-emissary/b-face.png",
+        "width": 987,
+        "height": 1410,
+        "notes": "Restitution frontale peinte pour La Longue Chasse. Le dôme noir à bord relevé domine le viseur et le respirateur cerclé d’or."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-amazon",
+    "label": "Amazon (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Hommage au modèle PHG",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://store.steampowered.com/app/2198530/Predator_Hunting_Grounds_Hunting_Party_Bundle_2/",
+    "references": [
+      "https://forum.predator.illfonic.com/t/amazon-pirate-predator-looks/29715",
+      "https://forum.predator.illfonic.com/uploads/default/887df8353986fba8e72f890dd80d9f53aa69c3e7"
+    ],
+    "referenceCaption": "Capture PHG publiée par NomadClan, forum IllFonic. Les ouvertures de l’os sculpté laissent voir les yeux du porteur. Les deux canines descendent sous la mâchoire.",
+    "rig": "/game/customisation/biomasks/archives/phg-amazon/a-rig.png",
+    "placement": {
+      "x": 110.39232,
+      "y": 11.79495,
+      "width": 72,
+      "height": 90.94737
+    },
+    "views": [
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/archives/phg-amazon/a-face.png",
+        "width": 311,
+        "height": 394,
+        "notes": "Détourage de la vue publiée. Les ouvertures de l’os sculpté laissent voir les yeux du porteur. Les deux canines descendent sous la mâchoire."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-amazon",
+    "label": "Amazon (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://store.steampowered.com/app/2198530/Predator_Hunting_Grounds_Hunting_Party_Bundle_2/",
+    "references": [
+      "https://forum.predator.illfonic.com/t/amazon-pirate-predator-looks/29715",
+      "https://forum.predator.illfonic.com/uploads/default/887df8353986fba8e72f890dd80d9f53aa69c3e7"
+    ],
+    "referenceCaption": "Capture PHG publiée par NomadClan, forum IllFonic. Les ouvertures de l’os sculpté laissent voir les yeux du porteur. Les deux canines descendent sous la mâchoire.",
+    "rig": "/game/customisation/biomasks/archives/phg-amazon/b-rig.png",
+    "placement": {
+      "x": 110.39232,
+      "y": 11.79495,
+      "width": 72,
+      "height": 90.94737
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/phg-amazon/b-face.png",
+        "width": 975,
+        "height": 1363,
+        "notes": "Restitution frontale peinte pour La Longue Chasse. Les ouvertures de l’os sculpté laissent voir les yeux du porteur. Les deux canines descendent sous la mâchoire."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-pirate",
+    "label": "Pirate (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Hommage au modèle PHG",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://store.steampowered.com/app/2198530/Predator_Hunting_Grounds_Hunting_Party_Bundle_2/",
+    "references": [
+      "https://forum.predator.illfonic.com/t/amazon-pirate-predator-looks/29715",
+      "https://forum.predator.illfonic.com/uploads/default/23f037182197e51d2031d7ef090682e401b31e7c"
+    ],
+    "referenceCaption": "Capture PHG publiée par NomadClan, forum IllFonic. Le front et les yeux restent découverts. Le demi-masque métallique porte une boucle sous le menton et un viseur externe sur la joue.",
+    "rig": "/game/customisation/biomasks/archives/phg-pirate/a-rig.png",
+    "placement": {
+      "x": 120.18624,
+      "y": 50.86392,
+      "width": 64,
+      "height": 57.15349
+    },
+    "views": [
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/archives/phg-pirate/a-face.png",
+        "width": 193,
+        "height": 172,
+        "notes": "Détourage de la vue publiée. Le front et les yeux restent découverts. Le demi-masque métallique porte une boucle sous le menton et un viseur externe sur la joue."
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-phg-pirate",
+    "label": "Pirate (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hunting Grounds",
+    "source": "https://store.steampowered.com/app/2198530/Predator_Hunting_Grounds_Hunting_Party_Bundle_2/",
+    "references": [
+      "https://forum.predator.illfonic.com/t/amazon-pirate-predator-looks/29715",
+      "https://forum.predator.illfonic.com/uploads/default/23f037182197e51d2031d7ef090682e401b31e7c"
+    ],
+    "referenceCaption": "Capture PHG publiée par NomadClan, forum IllFonic. Le front et les yeux restent découverts. Le demi-masque métallique porte une boucle sous le menton et un viseur externe sur la joue.",
+    "rig": "/game/customisation/biomasks/archives/phg-pirate/b-rig.png",
+    "placement": {
+      "x": 120.18624,
+      "y": 50.86392,
+      "width": 64,
+      "height": 57.15349
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/phg-pirate/b-face.png",
+        "width": 1408,
+        "height": 946,
+        "notes": "Restitution frontale peinte pour La Longue Chasse. Le front et les yeux restent découverts. Le demi-masque métallique porte une boucle sous le menton et un viseur externe sur la joue."
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-crane-du-ravin",
+    "label": "Crâne du Ravin",
+    "edition": "archive-a",
+    "editionLabel": "Illustration d’origine · face reconstituée",
+    "work": "La Longue Chasse · création originale",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8432303902af0d93857228d1b7a3a87a9b52045a/public/game/biomasks-dual-20261113/originals/mask-feral-screen-original.webp",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8432303902af0d93857228d1b7a3a87a9b52045a/public/game/biomasks-dual-20261113/phg/mask-feral-screen-original.png"
+    ],
+    "rig": "/game/customisation/biomasks/archives/crane-du-ravin/a-rig.png",
+    "openMandibles": true,
+    "placement": {
+      "x": 123.5,
+      "y": 19.7,
+      "width": 65,
+      "height": 96.0
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/crane-du-ravin/a-face.png",
+        "notes": "Face reconstituée à partir du crâne ocre peint de trois quarts. Les parties vivantes du porteur sont retirées.",
+        "width": 870,
+        "height": 1280
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/biomasks-dual-20261113/originals/mask-feral-screen-original.webp",
+        "notes": "Peinture de trois quarts du projet, avec les mandibules du porteur.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-crane-du-ravin",
+    "label": "Crâne du Ravin",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "La Longue Chasse · création originale",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8432303902af0d93857228d1b7a3a87a9b52045a/public/game/biomasks-dual-20261113/originals/mask-feral-screen-original.webp",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8432303902af0d93857228d1b7a3a87a9b52045a/public/game/biomasks-dual-20261113/phg/mask-feral-screen-original.png"
+    ],
+    "rig": "/game/customisation/biomasks/archives/crane-du-ravin/b-rig.png",
+    "openMandibles": true,
+    "placement": {
+      "x": 123.5,
+      "y": 19.7,
+      "width": 65,
+      "height": 96.0
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/crane-du-ravin/b-face.png",
+        "notes": "Face adaptée à partir du même crâne, avec os sombre et optiques rouges comme sur le rendu du jeu.",
+        "width": 873,
+        "height": 1280
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/biomasks-dual-20261113/phg/mask-feral-screen-original.png",
+        "notes": "Peinture de trois quarts du projet, avec les mandibules du porteur.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-01-source",
+    "editionLabel": "01 · Griffures en diagonale · Hommage PHG",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 1 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-01-source-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/phg-mask-scars-2021-1.png",
+        "width": 1145,
+        "height": 1374,
+        "notes": "Finition 1, griffures en diagonale : étude de la case de la planche IllFonic."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-01-jeu",
+    "editionLabel": "01 · Griffures en diagonale · DA du jeu",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 1 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-01-jeu-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/phg-mask-scars-2021-1.png",
+        "width": 1145,
+        "height": 1374,
+        "notes": "Finition 1, griffures en diagonale : peinture du projet dans la DA de La Longue Chasse."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-02-source",
+    "editionLabel": "02 · Éraflure latérale · Hommage PHG",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 2 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-02-source-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/phg-mask-scars-2021-2.png",
+        "width": 1060,
+        "height": 1484,
+        "notes": "Finition 2, éraflure latérale : étude de la case de la planche IllFonic."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-02-jeu",
+    "editionLabel": "02 · Éraflure latérale · DA du jeu",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 2 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-02-jeu-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/phg-mask-scars-2021-2.png",
+        "width": 1060,
+        "height": 1484,
+        "notes": "Finition 2, éraflure latérale : peinture du projet dans la DA de La Longue Chasse."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-03-source",
+    "editionLabel": "03 · Fissures profondes · Hommage PHG",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 3 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-03-source-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/phg-mask-scars-2021-3.png",
+        "width": 1060,
+        "height": 1484,
+        "notes": "Finition 3, fissures profondes : étude de la case de la planche IllFonic."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-03-jeu",
+    "editionLabel": "03 · Fissures profondes · DA du jeu",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 3 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-03-jeu-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/phg-mask-scars-2021-3.png",
+        "width": 1060,
+        "height": 1484,
+        "notes": "Finition 3, fissures profondes : peinture du projet dans la DA de La Longue Chasse."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-04-source",
+    "editionLabel": "04 · Brûlure à gauche · Hommage PHG",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 4 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-04-source-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/phg-mask-scars-2021-4.png",
+        "width": 1070,
+        "height": 1470,
+        "notes": "Finition 4, brûlure à gauche : étude de la case de la planche IllFonic."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-04-jeu",
+    "editionLabel": "04 · Brûlure à gauche · DA du jeu",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 4 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-04-jeu-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/phg-mask-scars-2021-4.png",
+        "width": 1070,
+        "height": 1470,
+        "notes": "Finition 4, brûlure à gauche : peinture du projet dans la DA de La Longue Chasse."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-05-source",
+    "editionLabel": "05 · Impacts circulaires · Hommage PHG",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 5 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-05-source-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/phg-mask-scars-2021-5.png",
+        "width": 1086,
+        "height": 1448,
+        "notes": "Finition 5, impacts circulaires : étude de la case de la planche IllFonic."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-05-jeu",
+    "editionLabel": "05 · Impacts circulaires · DA du jeu",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 5 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-05-jeu-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/phg-mask-scars-2021-5.png",
+        "width": 1086,
+        "height": 1448,
+        "notes": "Finition 5, impacts circulaires : peinture du projet dans la DA de La Longue Chasse."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-06-source",
+    "editionLabel": "06 · Entailles croisées · Hommage PHG",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 6 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-06-source-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/phg-mask-scars-2021-6.png",
+        "width": 1060,
+        "height": 1484,
+        "notes": "Finition 6, entailles croisées : étude de la case de la planche IllFonic."
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "label": "Mask Scars · PHG",
+    "edition": "cicatrice-06-jeu",
+    "editionLabel": "06 · Entailles croisées · DA du jeu",
+    "work": "Predator: Hunting Grounds · Mask Scars (2021)",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg",
+      "https://forum.predator.illfonic.com/t/patch-notes-2-32/25524"
+    ],
+    "referenceCaption": "Finition 6 de la planche publiée en décembre 2021, en comptant de gauche à droite. Le nom français décrit son aspect.",
+    "rig": "/game/customisation/biomasks/archives/phg-mask-scars-2021/cicatrice-06-jeu-rig.png",
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/phg-mask-scars-2021-6.png",
+        "width": 1060,
+        "height": 1484,
+        "notes": "Finition 6, entailles croisées : peinture du projet dans la DA de La Longue Chasse."
+      }
+    ]
   }
 ]

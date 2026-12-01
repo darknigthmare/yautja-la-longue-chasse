@@ -77,16 +77,18 @@ Serpent et Alien désignent la même récompense de précommande. Abyss, Cyclone
 
 ## Recoupement des 115 fiches d’archives
 
-Les 115 identifiants du catalogue ont été vérifiés un à un. Les liens de chaque ligne mènent à la source et aux identifiants équipables correspondants.
+Les 115 fiches de la galerie renvoient à un modèle équipable ou à une finition précise. Les portraits de présentation de 2019 ont été comparés aux écrans nommés de la personnalisation PHG.
 
-| Résultat de la revue | Fiches |
+| Correspondance | Fiches |
 |---|---:|
-| Correspondance déjà disponible | 48 |
-| Nouveau modèle équipé par cette revue | 46 |
+| Modèle déjà équipé, dont Plague, Default et Nocturne | 51 |
+| Modèle rendu équipable au cours de la revue des archives | 57 |
+| Finition de la coque de démonstration *Mask Scars* | 6 |
 | Autre tirage du même masque NECA | 1 |
-| Étude ou accessoire conservé en documentation | 20 |
 
-[Table des 115 identifiants](archives-115.json) · [Contrôle des détourage et sources](archives-115-qa.json) · [Empreintes et ancrages des 52 paires A/B](calques-archives.json).
+Les six finitions de la planche IllFonic gardent chacune leur motif et deux rendus portés. Les deux photographies de Kwei, accessoire du film et prototype NECA, ont des fiches séparées. Les sources et les limites de la restitution de face sont indiquées sur chaque édition.
+
+[Table des 115 identifiants](archives-115.json) · [Contrôle des calques et des vues](archives-115-qa.json) · [Écrans des trois portraits PHG](../../docs/art/biomasks/portraits-phg-2019.jpg) · [Écrans NES et Mega Drive](../../docs/art/biomasks/consoles-nes-mega-drive.jpg)
 
 ## Archives illustrées
 

@@ -1,19 +1,19 @@
 # Essayage des biomasks sur les chasseurs jouables
 
-Le menu propose 419 options équipables, comprenant les 33 masques antérieurs et les éditions documentées dans les deux registres. La face frontale de Kwei et la vue oblique au photogramme rouge restent dans la même fiche. La vue rouge sert à l’inspection.
+Le menu propose 457 options équipables, comprenant les 33 masques antérieurs et les éditions documentées dans les deux registres. La face frontale de Kwei et la vue oblique au photogramme rouge restent dans la même fiche. La vue rouge sert à l’inspection.
 
 | Contrôle | Résultat |
 |---|---:|
 | Morphologies jouables | 6 |
 | Styles de tête par morphologie | 2 |
 | Images de tête distinctes | 10 |
-| Assemblages masque / morphologie / style | 5028 |
-| Vérifications de calques dans la forge et la cité | 10056 |
-| Paires OldSchool et jeu à transparence portée identique | 125 |
-| Montages équipés contrôlés dans le Canvas de mission | 5028 |
+| Assemblages masque / morphologie / style | 5484 |
+| Vérifications de calques dans la forge et la cité | 10968 |
+| Paires OldSchool et jeu à transparence portée identique | 131 |
+| Montages équipés contrôlés dans le Canvas de mission | 5484 |
 | Contrôles du retrait dans le Canvas | 12 |
 | Rendus Canvas comparés pixel par pixel | 20 |
-| Paires d’archives A/B à transparence portée identique | 52 |
+| Paires de rendus d’archive et de finitions à transparence portée identique | 65 |
 
 Les repères des tempes, des yeux et du menton sont relevés sur les têtes et sur les silhouettes peintes. La référence Classic place les yeux au point (156, 60,5) sur la toile de 256 × 384. Pour le Super Predator à tête de clan, le centre passe à (167, 61,3) avec une échelle de 1,20. Les cornements, les défenses et les antennes entrent dans le calcul de largeur. Les casques fermés utilisent une variante de tête aux mandibules repliées. Les visières et les respirateurs conservent les mandibules visibles. La position de l’émetteur triangulaire suit la surface peinte du masque et l’os de la tête.
 

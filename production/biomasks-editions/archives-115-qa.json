@@ -1,13 +1,13 @@
 {
   "totalArchiveRecords": 115,
   "statuses": {
-    "existant": 48,
-    "documentaire": 20,
-    "ajout": 46,
-    "meme-coque-neca": 1
+    "existant": 51,
+    "ajout": 57,
+    "meme-coque-neca": 1,
+    "finition": 6
   },
-  "newEditions": 92,
-  "totalFiles": 107,
+  "newEditions": 126,
+  "totalFiles": 254,
   "faces": [
     {
       "id": "archive-phg-alpha",
@@ -1388,6 +1388,517 @@
         192
       ],
       "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-kwei-prototype",
+      "edition": "archive-a",
+      "size": [
+        125,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        124,
+        190
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-kwei-prototype",
+      "edition": "archive-b",
+      "size": [
+        125,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        124,
+        190
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-viking",
+      "edition": "archive-a",
+      "size": [
+        153,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        152,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-viking",
+      "edition": "archive-b",
+      "size": [
+        153,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        152,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-valkyrie",
+      "edition": "archive-a",
+      "size": [
+        215,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        213,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-valkyrie",
+      "edition": "archive-b",
+      "size": [
+        215,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        213,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-emissary",
+      "edition": "archive-a",
+      "size": [
+        141,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        140,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-emissary",
+      "edition": "archive-b",
+      "size": [
+        141,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        140,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-amazon",
+      "edition": "archive-a",
+      "size": [
+        152,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        151,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-amazon",
+      "edition": "archive-b",
+      "size": [
+        152,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        151,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-pirate",
+      "edition": "archive-a",
+      "size": [
+        215,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        212,
+        190
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-pirate",
+      "edition": "archive-b",
+      "size": [
+        215,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        212,
+        190
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-crane-du-ravin",
+      "edition": "archive-a",
+      "size": [
+        130,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        130,
+        192
+      ],
+      "medianAlpha": 252.0
+    },
+    {
+      "id": "archive-crane-du-ravin",
+      "edition": "archive-b",
+      "size": [
+        130,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        130,
+        192
+      ],
+      "medianAlpha": 252.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-01-source",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-01-jeu",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-02-source",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-02-jeu",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-03-source",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-03-jeu",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-04-source",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-04-jeu",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-05-source",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-05-jeu",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-06-source",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-mask-scars-2021",
+      "edition": "cicatrice-06-jeu",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "figure-neca-bad-blood-ultimate-2018",
+      "edition": "oldschool",
+      "size": [
+        144,
+        192
+      ],
+      "solidBounds": [
+        10,
+        9,
+        134,
+        182
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "figure-neca-bad-blood-ultimate-2018",
+      "edition": "jeu",
+      "size": [
+        144,
+        192
+      ],
+      "solidBounds": [
+        10,
+        9,
+        134,
+        182
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "figure-neca-enforcer-ultimate-2018",
+      "edition": "oldschool",
+      "size": [
+        138,
+        192
+      ],
+      "solidBounds": [
+        11,
+        10,
+        127,
+        181
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "figure-neca-enforcer-ultimate-2018",
+      "edition": "jeu",
+      "size": [
+        138,
+        192
+      ],
+      "solidBounds": [
+        11,
+        10,
+        127,
+        181
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "figure-neca-nightstorm-series-10",
+      "edition": "oldschool",
+      "size": [
+        156,
+        192
+      ],
+      "solidBounds": [
+        7,
+        6,
+        149,
+        185
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "figure-neca-nightstorm-series-10",
+      "edition": "jeu",
+      "size": [
+        156,
+        192
+      ],
+      "solidBounds": [
+        7,
+        6,
+        149,
+        185
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "figure-neca-scarface-concrete-jungle-2016",
+      "edition": "oldschool",
+      "size": [
+        145,
+        192
+      ],
+      "solidBounds": [
+        8,
+        8,
+        137,
+        184
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "figure-neca-scarface-concrete-jungle-2016",
+      "edition": "jeu",
+      "size": [
+        145,
+        192
+      ],
+      "solidBounds": [
+        8,
+        8,
+        137,
+        184
+      ],
+      "medianAlpha": 255.0
     }
-  ]
+  ],
+  "fileScope": "Chemins de calques portés et de vues de galerie distincts pour les éditions contrôlées dans faces."
 }

@@ -1998,5 +1998,101 @@
       192
     ],
     "sha": "fd7baeeb644dcbed391fc70205de1abd4e8f1080"
+  },
+  {
+    "id": "figure-neca-bad-blood-ultimate-2018",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/neca-bad-blood-ultimate-2018/jeu/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 8.25,
+      "width": 66,
+      "height": 88.0
+    },
+    "dimensions": [
+      144,
+      192
+    ],
+    "sha": "e8c27e71c5c326802e755fb222d7e099b8410c1a"
+  },
+  {
+    "id": "figure-neca-enforcer-ultimate-2018",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/neca-enforcer-ultimate-2018/jeu/rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 0.82609,
+      "width": 61,
+      "height": 84.86957
+    },
+    "dimensions": [
+      138,
+      192
+    ],
+    "sha": "361b408f519ba846034b77982d7beef57f764101"
+  },
+  {
+    "id": "figure-neca-nightstorm-series-10",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/neca-nightstorm-series-10/jeu/rig.png",
+    "placement": {
+      "x": 122.0,
+      "y": 9.5,
+      "width": 68,
+      "height": 83.69231
+    },
+    "dimensions": [
+      156,
+      192
+    ],
+    "sha": "c0e63297a5825f100c2ca7160b3a455b9e787420"
+  },
+  {
+    "id": "figure-neca-scarface-concrete-jungle-2016",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/neca-scarface-concrete-jungle-2016/jeu/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 13.16207,
+      "width": 66,
+      "height": 87.3931
+    },
+    "dimensions": [
+      145,
+      192
+    ],
+    "sha": "4b865148f25968b5fc9ff2193951d9dfd24b6623"
+  },
+  {
+    "id": "legacy-game-1989-nes-jungle-hunter",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-1989-nes-jungle-hunter/jeu/rig.png",
+    "placement": {
+      "x": 126.0,
+      "y": 23.06,
+      "width": 60,
+      "height": 72.0
+    },
+    "dimensions": [
+      160,
+      192
+    ],
+    "sha": "c8588685866083171539e34917dd0c9a27c4e282"
+  },
+  {
+    "id": "legacy-game-1992-genesis-city-hunter",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-1992-genesis-city-hunter/jeu/rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 14.0424,
+      "width": 61,
+      "height": 78.08
+    },
+    "dimensions": [
+      150,
+      192
+    ],
+    "sha": "5c309abdeea662bc28867e6d3fd3db06e7c0e0ea"
   }
 ]

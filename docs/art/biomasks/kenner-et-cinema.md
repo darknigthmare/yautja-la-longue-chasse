@@ -33,3 +33,5 @@ Les faces OldSchool de Renegade, Stalker, Spiked Tail et Warrior utilisent le co
 La figurine Night Recon commercialisée en 1998 porte un couteau. Le casque magenta appartient au prototype présenté par Super Toy Archive. Les photographies de l’accessoire seul documentent son profil. Son orientation frontale sur le visage reste à établir avant de le rendre équipable. [Photographies du prototype](https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1.html) · [Figurine commercialisée et accessoires](https://www.actionfigurebarbecue.com/2020/10/the-dawn-of-31-days-of-toy-terror-night.html)
 
 [Comparer l’angle documenté dans les deux éditions](night-recon-prototype.jpg) · [Calque OldSchool](night-recon-source.png) · [Calque de l’étude du jeu](night-recon-jeu.png)
+
+Les deux études se consultent à la forge en sélectionnant **Night Recon · prototype Kenner**. Les deux clichés de Marc Cawiezel montrent le casque posé à côté du prototype. [Première prise de vue](https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1a.jpg) · [Seconde prise de vue](https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1b.jpg).

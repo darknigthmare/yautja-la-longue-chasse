@@ -8900,7 +8900,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator: Hunting Grounds",
     "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
-    "references": [],
+    "references": [
+      "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+      "https://kotaku.com/app/uploads/2020/05/rgucokmqrith2bdlntwy.jpg"
+    ],
     "views": [
       {
         "view": "F",
@@ -8936,6 +8939,14 @@
         "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
         "width": 53,
         "height": 64
+      },
+      {
+        "view": "apercu-2019",
+        "file": "/game/customisation/biomasks/phg/apercu-2019/portrait-06.jpg",
+        "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+        "width": 198,
+        "height": 221,
+        "notes": "Portrait 06 de l’aperçu PlayStation du 10 décembre 2019. Disque en relief au sommet du dôme, deux évents en crochet, visière continue et embout respiratoire triangulaire."
       }
     ],
     "placement": {
@@ -9068,7 +9079,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator: Hunting Grounds",
     "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
-    "references": [],
+    "references": [
+      "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+      "https://kotaku.com/app/uploads/2020/05/s6zvpumt8uwwnlkba9oh.jpg"
+    ],
     "views": [
       {
         "view": "F",
@@ -9104,6 +9118,14 @@
         "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
         "width": 50,
         "height": 61
+      },
+      {
+        "view": "apercu-2019",
+        "file": "/game/customisation/biomasks/phg/apercu-2019/portrait-04.jpg",
+        "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+        "width": 182,
+        "height": 168,
+        "notes": "Portrait 04 de l’aperçu PlayStation du 10 décembre 2019. Dôme ajouré à branches obliques, double treillis jugal et longue bande pleine sur le museau."
       }
     ],
     "placement": {
@@ -9581,7 +9603,10 @@
     "editionLabel": "Direction artistique du jeu",
     "work": "Predator: Hunting Grounds",
     "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
-    "references": [],
+    "references": [
+      "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+      "https://kotaku.com/app/uploads/2020/05/dsprok6ndqjavccrrkxk.jpg"
+    ],
     "views": [
       {
         "view": "F",
@@ -9617,6 +9642,14 @@
         "notes": "Détourage de la petite capture de classement du jeu. Résolution de la vignette d’origine conservée.",
         "width": 49,
         "height": 65
+      },
+      {
+        "view": "apercu-2019",
+        "file": "/game/customisation/biomasks/phg/apercu-2019/portrait-05.jpg",
+        "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+        "width": 176,
+        "height": 207,
+        "notes": "Portrait 05 de l’aperçu PlayStation du 10 décembre 2019. Couture arrondie en pointe sur la calotte, double arête périphérique, lentilles grillagées et gorge oblique sur la joue."
       }
     ],
     "placement": {
@@ -9896,5 +9929,395 @@
     "officialIds": [
       "biomask-phg40-tank"
     ]
+  },
+  {
+    "id": "figure-neca-bad-blood-ultimate-2018",
+    "label": "Bad Blood · NECA Ultimate",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool · figurine",
+    "work": "Bad Blood vs Enforcer, NECA 2018",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1",
+    "references": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1"
+    ],
+    "referenceCaption": "Grand bouclier frontal bombé, patine dorée et mentonnière longue à extrémité échancrée.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-bad-blood-ultimate-2018/oldschool/F.png",
+        "notes": "Grand bouclier frontal bombé, patine dorée et mentonnière longue à extrémité échancrée. Détourage de la photographie frontale à sa définition d’origine.",
+        "width": 131,
+        "height": 175
+      }
+    ],
+    "placement": {
+      "x": 123.0,
+      "y": 8.25,
+      "width": 66,
+      "height": 88.0
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-bad-blood-ultimate-2018/oldschool/rig.png"
+  },
+  {
+    "id": "figure-neca-bad-blood-ultimate-2018",
+    "label": "Bad Blood · NECA Ultimate",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Bad Blood vs Enforcer, NECA 2018",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1",
+    "references": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1"
+    ],
+    "referenceCaption": "Grand bouclier frontal bombé, patine dorée et mentonnière longue à extrémité échancrée.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-bad-blood-ultimate-2018/jeu/F.png",
+        "notes": "Grand bouclier frontal bombé, patine dorée et mentonnière longue à extrémité échancrée. Reconstitution illustrée d’après le moulage photographié de face.",
+        "width": 804,
+        "height": 1152
+      }
+    ],
+    "placement": {
+      "x": 123.0,
+      "y": 8.25,
+      "width": 66,
+      "height": 88.0
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-bad-blood-ultimate-2018/jeu/rig.png"
+  },
+  {
+    "id": "figure-neca-enforcer-ultimate-2018",
+    "label": "Enforcer · NECA Ultimate",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool · figurine",
+    "work": "Bad Blood vs Enforcer, NECA 2018",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1",
+    "references": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1"
+    ],
+    "referenceCaption": "Lame frontale haute, ailettes argentées et signe bleu au-dessus des yeux.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-enforcer-ultimate-2018/oldschool/F.png",
+        "notes": "Lame frontale haute, ailettes argentées et signe bleu au-dessus des yeux. Détourage de la photographie frontale à sa définition d’origine.",
+        "width": 115,
+        "height": 160
+      }
+    ],
+    "placement": {
+      "x": 125.5,
+      "y": 0.82609,
+      "width": 61,
+      "height": 84.86957
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-enforcer-ultimate-2018/oldschool/rig.png"
+  },
+  {
+    "id": "figure-neca-enforcer-ultimate-2018",
+    "label": "Enforcer · NECA Ultimate",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Bad Blood vs Enforcer, NECA 2018",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1",
+    "references": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1"
+    ],
+    "referenceCaption": "Lame frontale haute, ailettes argentées et signe bleu au-dessus des yeux.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-enforcer-ultimate-2018/jeu/F.png",
+        "notes": "Lame frontale haute, ailettes argentées et signe bleu au-dessus des yeux. Reconstitution illustrée d’après le moulage photographié de face.",
+        "width": 772,
+        "height": 1152
+      }
+    ],
+    "placement": {
+      "x": 125.5,
+      "y": 0.82609,
+      "width": 61,
+      "height": 84.86957
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-enforcer-ultimate-2018/jeu/rig.png"
+  },
+  {
+    "id": "figure-neca-nightstorm-series-10",
+    "label": "Nightstorm · NECA Series 10",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool · figurine",
+    "work": "Predators Series 10, NECA 2013",
+    "source": "https://store.necaonline.com/blogs/news/174240327-closer-look-predators-series-10-action-figures",
+    "references": [
+      "https://store.necaonline.com/blogs/news/174240327-closer-look-predators-series-10-action-figures"
+    ],
+    "referenceCaption": "Deux appendices latéraux dressés, front ovale cuivré, lentilles bleues et mentonnière annelée.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-nightstorm-series-10/oldschool/F.png",
+        "notes": "Deux appendices latéraux dressés, front ovale cuivré, lentilles bleues et mentonnière annelée. Détourage de la photographie frontale à sa définition d’origine.",
+        "width": 206,
+        "height": 254
+      }
+    ],
+    "placement": {
+      "x": 122.0,
+      "y": 9.5,
+      "width": 68,
+      "height": 83.69231
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-nightstorm-series-10/oldschool/rig.png"
+  },
+  {
+    "id": "figure-neca-nightstorm-series-10",
+    "label": "Nightstorm · NECA Series 10",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predators Series 10, NECA 2013",
+    "source": "https://store.necaonline.com/blogs/news/174240327-closer-look-predators-series-10-action-figures",
+    "references": [
+      "https://store.necaonline.com/blogs/news/174240327-closer-look-predators-series-10-action-figures"
+    ],
+    "referenceCaption": "Deux appendices latéraux dressés, front ovale cuivré, lentilles bleues et mentonnière annelée.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-nightstorm-series-10/jeu/F.png",
+        "notes": "Deux appendices latéraux dressés, front ovale cuivré, lentilles bleues et mentonnière annelée. Reconstitution illustrée d’après le moulage photographié de face.",
+        "width": 905,
+        "height": 1152
+      }
+    ],
+    "placement": {
+      "x": 122.0,
+      "y": 9.5,
+      "width": 68,
+      "height": 83.69231
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-nightstorm-series-10/jeu/rig.png"
+  },
+  {
+    "id": "figure-neca-scarface-concrete-jungle-2016",
+    "label": "Scarface · NECA Ultimate",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool · figurine",
+    "work": "Predator: Concrete Jungle, figurine NECA 2016",
+    "source": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-video-game-appearance-ultimate-scarface-predator",
+    "references": [
+      "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-video-game-appearance-ultimate-scarface-predator"
+    ],
+    "referenceCaption": "Marque rouge sur la moitié droite de l’image, arceau frontal en fer à cheval et respirateur nervuré.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-scarface-concrete-jungle-2016/oldschool/F.png",
+        "notes": "Marque rouge sur la moitié droite de l’image, arceau frontal en fer à cheval et respirateur nervuré. Détourage de la photographie frontale à sa définition d’origine.",
+        "width": 156,
+        "height": 207
+      }
+    ],
+    "placement": {
+      "x": 123.0,
+      "y": 13.16207,
+      "width": 66,
+      "height": 87.3931
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-scarface-concrete-jungle-2016/oldschool/rig.png"
+  },
+  {
+    "id": "figure-neca-scarface-concrete-jungle-2016",
+    "label": "Scarface · NECA Ultimate",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Concrete Jungle, figurine NECA 2016",
+    "source": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-video-game-appearance-ultimate-scarface-predator",
+    "references": [
+      "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-video-game-appearance-ultimate-scarface-predator"
+    ],
+    "referenceCaption": "Marque rouge sur la moitié droite de l’image, arceau frontal en fer à cheval et respirateur nervuré.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-scarface-concrete-jungle-2016/jeu/F.png",
+        "notes": "Marque rouge sur la moitié droite de l’image, arceau frontal en fer à cheval et respirateur nervuré. Reconstitution illustrée d’après le moulage photographié de face.",
+        "width": 826,
+        "height": 1152
+      }
+    ],
+    "placement": {
+      "x": 123.0,
+      "y": 13.16207,
+      "width": 66,
+      "height": 87.3931
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-scarface-concrete-jungle-2016/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-1989-nes-jungle-hunter",
+    "label": "Jungle Hunter · écran-titre NES",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator (NES, édition nord-américaine de 1989)",
+    "source": "https://archive.org/details/predator-1-nintendo-nes-pal-60-gameplay-full-game-longplay-recorded-by-archive",
+    "references": [
+      "https://archive.org/details/predator-1-nintendo-nes-pal-60-gameplay-full-game-longplay-recorded-by-archive",
+      "https://store.necaonline.com/blogs/news/174237319-shipping-new-action-figures-for-avengers-pacific-rim-divergent-and-more",
+      "https://necaonline.com/wp-content/uploads/2014/01/1300x-NES_Predator2.jpg"
+    ],
+    "referenceCaption": "Cyan et indigo sur le casque de Jungle Hunter. Le portrait de l’écran-titre est vu en trois-quarts vers la gauche et change de palette ; sa face est reconstituée à partir de la figurine NECA de 2014.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1989-nes-jungle-hunter/oldschool/F.png",
+        "notes": "Illustration frontale en pixel art inspirée de la palette sur console et de la face de la figurine licenciée.",
+        "width": 801,
+        "height": 960
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1989-nes-jungle-hunter/oldschool/rig.png",
+    "placement": {
+      "x": 126.0,
+      "y": 23.06,
+      "width": 60,
+      "height": 72.0
+    }
+  },
+  {
+    "id": "legacy-game-1989-nes-jungle-hunter",
+    "label": "Jungle Hunter · écran-titre NES",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator (NES, édition nord-américaine de 1989)",
+    "source": "https://archive.org/details/predator-1-nintendo-nes-pal-60-gameplay-full-game-longplay-recorded-by-archive",
+    "references": [
+      "https://archive.org/details/predator-1-nintendo-nes-pal-60-gameplay-full-game-longplay-recorded-by-archive",
+      "https://store.necaonline.com/blogs/news/174237319-shipping-new-action-figures-for-avengers-pacific-rim-divergent-and-more",
+      "https://necaonline.com/wp-content/uploads/2014/01/1300x-NES_Predator2.jpg"
+    ],
+    "referenceCaption": "Cyan et indigo sur le casque de Jungle Hunter. Le portrait de l’écran-titre est vu en trois-quarts vers la gauche et change de palette ; sa face est reconstituée à partir de la figurine NECA de 2014.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1989-nes-jungle-hunter/jeu/F.png",
+        "notes": "Réinterprétation peinte du même modèle, avec relief de la sculpture NECA et palette de l’hommage au jeu sur console.",
+        "width": 786,
+        "height": 960
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1989-nes-jungle-hunter/jeu/rig.png",
+    "placement": {
+      "x": 126.0,
+      "y": 23.06,
+      "width": 60,
+      "height": 72.0
+    }
+  },
+  {
+    "id": "legacy-game-1992-genesis-city-hunter",
+    "label": "City Hunter · Mega Drive / Genesis",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator 2 (Mega Drive / Genesis, 1992)",
+    "source": "https://www.mobygames.com/game/27176/predator-2/screenshots/genesis/216883/",
+    "references": [
+      "https://www.mobygames.com/game/27176/predator-2/screenshots/genesis/216883/",
+      "https://store.necaonline.com/blogs/news/shipping-spectacular-predator-and-alien-video-game-figures-plus-new-scalers-and-body-knockers",
+      "https://necaonline.com/wp-content/uploads/2015/05/1300x-Sega_-Predator1.jpg"
+    ],
+    "referenceCaption": "Le plan du chasseur devant l’horloge apparaît à l’écran d’échec. La figurine hommage NECA de 2015 documente en face la large calotte anthracite-violette cerclée d’ocre, les lentilles noires et le museau de cuivre.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1992-genesis-city-hunter/oldschool/F.png",
+        "notes": "Illustration frontale en pixel art inspirée de la palette sur console et de la face de la figurine licenciée.",
+        "width": 751,
+        "height": 960
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1992-genesis-city-hunter/oldschool/rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 14.0424,
+      "width": 61,
+      "height": 78.08
+    }
+  },
+  {
+    "id": "legacy-game-1992-genesis-city-hunter",
+    "label": "City Hunter · Mega Drive / Genesis",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator 2 (Mega Drive / Genesis, 1992)",
+    "source": "https://www.mobygames.com/game/27176/predator-2/screenshots/genesis/216883/",
+    "references": [
+      "https://www.mobygames.com/game/27176/predator-2/screenshots/genesis/216883/",
+      "https://store.necaonline.com/blogs/news/shipping-spectacular-predator-and-alien-video-game-figures-plus-new-scalers-and-body-knockers",
+      "https://necaonline.com/wp-content/uploads/2015/05/1300x-Sega_-Predator1.jpg"
+    ],
+    "referenceCaption": "Le plan du chasseur devant l’horloge apparaît à l’écran d’échec. La figurine hommage NECA de 2015 documente en face la large calotte anthracite-violette cerclée d’ocre, les lentilles noires et le museau de cuivre.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1992-genesis-city-hunter/jeu/F.png",
+        "notes": "Réinterprétation peinte du même modèle, avec relief de la sculpture NECA et palette de l’hommage au jeu sur console.",
+        "width": 731,
+        "height": 960
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1992-genesis-city-hunter/jeu/rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 14.0424,
+      "width": 61,
+      "height": 78.08
+    }
+  },
+  {
+    "id": "figure-kenner-night-recon-prototype",
+    "label": "Night Recon · prototype Kenner",
+    "edition": "etude-oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Prototype peint Kenner · collection de Marc Cawiezel",
+    "source": "https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1.html",
+    "references": [
+      "https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1a.jpg",
+      "https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1b.jpg"
+    ],
+    "views": [
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/figure/kenner-night-recon-prototype/etude-oldschool.png",
+        "source": "https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1.html",
+        "notes": "Détourage de l’accessoire magenta photographié séparément du prototype peint de Marc Cawiezel. L’orientation une fois porté reste indéterminée.",
+        "width": 144,
+        "height": 63
+      }
+    ],
+    "placement": null
+  },
+  {
+    "id": "figure-kenner-night-recon-prototype",
+    "label": "Night Recon · prototype Kenner",
+    "edition": "etude-jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Prototype peint Kenner · collection de Marc Cawiezel",
+    "source": "https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1.html",
+    "references": [
+      "https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1a.jpg",
+      "https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1b.jpg"
+    ],
+    "views": [
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/figure/kenner-night-recon-prototype/etude-jeu.png",
+        "source": "https://www.toyarchive.com/Predator/Prototypes/NightReconPainted1.html",
+        "notes": "Étude du même côté de l’accessoire. Les nervures et la finition magenta suivent la photographie du prototype. L’orientation une fois porté reste indéterminée.",
+        "width": 1735,
+        "height": 634
+      }
+    ],
+    "placement": null
   }
 ]

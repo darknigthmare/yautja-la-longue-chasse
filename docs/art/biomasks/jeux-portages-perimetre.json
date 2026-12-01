@@ -24,8 +24,12 @@
       "id": "game-1988-predator-msx-nes",
       "label": "Predator (antagoniste)",
       "inventory": "V191",
-      "status": "source_insuffisante",
-      "note": "La fiche regroupe les versions MSX et NES. La géométrie du masque par plate-forme reste à documenter."
+      "status": "paire_livree",
+      "note": "Cyan et indigo sur le casque de Jungle Hunter. Le portrait de l’écran-titre est vu en trois-quarts vers la gauche et change de palette ; sa face est reconstituée à partir de la figurine NECA de 2014. L’édition porte sur le port NES. La fiche commune mentionne également MSX, dont la palette reste à documenter séparément.",
+      "modelId": "legacy-game-1989-nes-jungle-hunter",
+      "references": [
+        "https://archive.org/details/predator-1-nintendo-nes-pal-60-gameplay-full-game-longplay-recorded-by-archive"
+      ]
     },
     {
       "id": "game-1990-predator2-pc",
@@ -38,8 +42,12 @@
       "id": "game-1992-predator2-sega-ch",
       "label": "City Hunter (boss)",
       "inventory": "V191",
-      "status": "personnage_de_film",
-      "note": "Adaptation du chasseur du film correspondant. Les palettes et rendus peuvent changer selon le port. Aucune nouvelle coque identifiée dans cette fiche."
+      "status": "paire_livree",
+      "note": "Le plan du chasseur devant l’horloge apparaît à l’écran d’échec. La figurine hommage NECA de 2015 documente en face la large calotte anthracite-violette cerclée d’ocre, les lentilles noires et le museau de cuivre. L’édition porte sur le port NES. La fiche commune mentionne également MSX, dont la palette reste à documenter séparément.",
+      "modelId": "legacy-game-1992-genesis-city-hunter",
+      "references": [
+        "https://www.mobygames.com/game/27176/predator-2/screenshots/genesis/216883/"
+      ]
     },
     {
       "id": "game-1992-predator2-sega-clan",

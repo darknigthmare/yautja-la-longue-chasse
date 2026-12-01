@@ -830,5 +830,237 @@
     "alphaCommun": true,
     "a": "86cc773d1bf518bfc4a1da1a4e3ad446f34e6796",
     "b": "1a2938419d5fe0e0443c9cef98f69178b5b0ca19"
+  },
+  {
+    "id": "archive-neca-kwei-prototype",
+    "dimensions": [
+      125,
+      192
+    ],
+    "placement": {
+      "x": 122,
+      "y": 9.3205,
+      "width": 68,
+      "height": 104.448
+    },
+    "alphaCommun": true,
+    "a": "86a38a1a5fed9b3173bd572a1ea32f3cfe771de3",
+    "b": "8c60475ab83789fcaa82a7a72250cdd14e0b482c"
+  },
+  {
+    "id": "archive-phg-viking",
+    "dimensions": [
+      153,
+      192
+    ],
+    "placement": {
+      "x": 111.31068,
+      "y": 2.94642,
+      "width": 81,
+      "height": 101.64706
+    },
+    "alphaCommun": true,
+    "a": "948d64507e9a5143a513dc5030f0dc09d55c49ed",
+    "b": "a2373af8240933200f27a7d2321afef79d595713"
+  },
+  {
+    "id": "archive-phg-valkyrie",
+    "dimensions": [
+      215,
+      192
+    ],
+    "placement": {
+      "x": 102.08325,
+      "y": 8.84301,
+      "width": 93,
+      "height": 83.05116
+    },
+    "alphaCommun": true,
+    "a": "4dd6db8412b733eda5f0a9fe7d1789eb7d7ceee0",
+    "b": "a7651110aa383319fdfce38fcc00572800d86fc2"
+  },
+  {
+    "id": "archive-phg-emissary",
+    "dimensions": [
+      141,
+      192
+    ],
+    "placement": {
+      "x": 120.9698,
+      "y": 9.14085,
+      "width": 68,
+      "height": 92.59574
+    },
+    "alphaCommun": true,
+    "a": "b5707bb4253cf020d5be70bffd8864154523043f",
+    "b": "bf6f8f6552c828203265b0130d131e7a1929cf7e"
+  },
+  {
+    "id": "archive-phg-amazon",
+    "dimensions": [
+      152,
+      192
+    ],
+    "placement": {
+      "x": 110.39232,
+      "y": 11.79495,
+      "width": 72,
+      "height": 90.94737
+    },
+    "alphaCommun": true,
+    "a": "22e5d2a746216d98970ef43a414ef258e336d840",
+    "b": "35b89a1a04baf91741dfd8e25c34106291716959"
+  },
+  {
+    "id": "archive-phg-pirate",
+    "dimensions": [
+      215,
+      192
+    ],
+    "placement": {
+      "x": 120.18624,
+      "y": 50.86392,
+      "width": 64,
+      "height": 57.15349
+    },
+    "alphaCommun": true,
+    "a": "3e40b1f146d234f484b4dde900b77f4e8896136a",
+    "b": "9e4628c2d545e06805404c3d4fa88b772b049435"
+  },
+  {
+    "id": "archive-crane-du-ravin",
+    "dimensions": [
+      130,
+      192
+    ],
+    "placement": {
+      "x": 123.5,
+      "y": 19.7,
+      "width": 65,
+      "height": 96.0
+    },
+    "alphaCommun": true,
+    "a": "6d0500269da45b303e832fb323d9d27d33a6af5a",
+    "b": "be71f5e517e99b8e0bd6f8e94bd56a03d6500ca3"
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "editions": [
+      "cicatrice-01-source",
+      "cicatrice-01-jeu"
+    ],
+    "dimensions": [
+      146,
+      192
+    ],
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "alphaCommun": true,
+    "a": "a79c83a00cb292824d7a9c362deb8117fbdc7563",
+    "b": "3056dc93feefc03bc2cfde9c6e3d576b052c047e"
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "editions": [
+      "cicatrice-02-source",
+      "cicatrice-02-jeu"
+    ],
+    "dimensions": [
+      146,
+      192
+    ],
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "alphaCommun": true,
+    "a": "e8ee2219ee640f5efecd63187db8cec3fa1dedc6",
+    "b": "5568e267e5ef784158fbeb749ed354954e68b6e6"
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "editions": [
+      "cicatrice-03-source",
+      "cicatrice-03-jeu"
+    ],
+    "dimensions": [
+      146,
+      192
+    ],
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "alphaCommun": true,
+    "a": "5dc5ce622464e9164621f15dbf77a3abcc65cdfc",
+    "b": "07aac916532d74f0f218b5359379646a3badbd2c"
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "editions": [
+      "cicatrice-04-source",
+      "cicatrice-04-jeu"
+    ],
+    "dimensions": [
+      146,
+      192
+    ],
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "alphaCommun": true,
+    "a": "edbeff6274b6f242113e4ca084ed2bc1756f6085",
+    "b": "be6f56724891b73584253fb615deca71f23a2027"
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "editions": [
+      "cicatrice-05-source",
+      "cicatrice-05-jeu"
+    ],
+    "dimensions": [
+      146,
+      192
+    ],
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "alphaCommun": true,
+    "a": "c4aa8bc2bc3362e7b652e64751c10a234b2499ed",
+    "b": "95b082ef528f71686d8078845822b51bf8d6c179"
+  },
+  {
+    "id": "archive-phg-mask-scars-2021",
+    "editions": [
+      "cicatrice-06-source",
+      "cicatrice-06-jeu"
+    ],
+    "dimensions": [
+      146,
+      192
+    ],
+    "placement": {
+      "x": 122.802,
+      "y": 8.1629,
+      "width": 66,
+      "height": 86.79452
+    },
+    "alphaCommun": true,
+    "a": "f3e1f4991368feb98ae52c891a6487f3e9d06c29",
+    "b": "f33357d2ca1e26d807fa0c8d47b4d31d2beea609"
   }
 ]

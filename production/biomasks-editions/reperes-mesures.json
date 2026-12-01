@@ -1701,6 +1701,104 @@
       "hauteurOptique": 0.55,
       "largeurEnPose": 67,
       "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-neca-bad-blood-ultimate-2018",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59375,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-neca-enforcer-ultimate-2018",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.70312,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-neca-nightstorm-series-10",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.60938,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-neca-scarface-concrete-jungle-2016",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.54167,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-kwei-prototype",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.49,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-viking",
+      "centreOptiqueX": 0.55172,
+      "hauteurOptique": 0.56621,
+      "largeurEnPose": 81,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-valkyrie",
+      "centreOptiqueX": 0.57975,
+      "hauteurOptique": 0.62199,
+      "largeurEnPose": 93,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-emissary",
+      "centreOptiqueX": 0.51515,
+      "hauteurOptique": 0.55466,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-amazon",
+      "centreOptiqueX": 0.63344,
+      "hauteurOptique": 0.53553,
+      "largeurEnPose": 72,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-pirate",
+      "centreOptiqueX": 0.55959,
+      "hauteurOptique": 0.1686,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "archive-crane-du-ravin",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.425,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "archive-phg-mask-scars-2021",
+      "centreOptiqueX": 0.503,
+      "hauteurOptique": 0.603,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-1989-nes-jungle-hunter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-1992-genesis-city-hunter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.595,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
     }
   ]
 }

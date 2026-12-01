@@ -82,10 +82,12 @@
   {
     "archiveId": "mask-feral-screen-original",
     "label": "Crâne du Ravin",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Le crâne du Ravin est un original du projet. Le long museau et la mandibule visible sont représentés de trois quarts. Aucun frontal identifié dans cette archive.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/app/game/biomaskCatalogueV62.ts"
+    "status": "ajout",
+    "modelIds": [
+      "archive-crane-du-ravin"
+    ],
+    "reason": "La peinture originale de trois quarts et sa variante de matière servent de référence aux deux faces reconstituées. Les ouvertures latérales laissent apparaître les mandibules de la morphologie équipée.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8432303902af0d93857228d1b7a3a87a9b52045a/public/game/biomasks-dual-20261113/originals/mask-feral-screen-original.webp"
   },
   {
     "archiveId": "mk-01-jungle",
@@ -240,26 +242,32 @@
   {
     "archiveId": "mk-24-viking",
     "label": "viking",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Les deux rendus montrent le casque tourné. Le biomask du film Killer of Killers appartient à une autre œuvre.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-viking"
+    ],
+    "reason": "Détourage de la référence PHG et restitution dans la DA du jeu. Les deux calques portés partagent leur contour et leur point de montage.",
+    "source": "https://www.artstation.com/artwork/8eDXPw"
   },
   {
     "archiveId": "mk-25-valkyrie",
     "label": "valkyrie",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Valkyrie PHG est identifiable mais une branche de la couronne passe derrière le front en trois quarts. Le côté opposé ne peut pas être délimité sur ces deux études.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-valkyrie"
+    ],
+    "reason": "Détourage de la référence PHG et restitution dans la DA du jeu. Les deux calques portés partagent leur contour et leur point de montage.",
+    "source": "https://www.artstation.com/artwork/L3Wxev"
   },
   {
     "archiveId": "mk-30-emissary",
     "label": "emissary",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Les protections jugales et la plaque centrale sont vues de trois quarts. La fiche PHG d’Emissary qualifie elle-même la vue de partielle.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-emissary"
+    ],
+    "reason": "Détourage de la référence PHG et restitution dans la DA du jeu. Les deux calques portés partagent leur contour et leur point de montage.",
+    "source": "https://www.artstation.com/artwork/WmQ5BX"
   },
   {
     "archiveId": "mk-35-mr-black",
@@ -550,10 +558,12 @@
   {
     "archiveId": "neca-kwei-prototype",
     "label": "Kwei · prototype NECA",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Les deux photos du prototype Kwei présentent des trois quarts opposés. Le casque de cinéma dispose de sa propre édition. La sculpture du prototype demeure documentaire.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/kwei-2.jpg",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-kwei-prototype"
+    ],
+    "reason": "La présentation frontale de la figurine permet d’équiper le prototype dans ses deux rendus. Le casque du film conserve sa propre fiche.",
+    "source": "https://store.necaonline.com/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
     "relatedModelIds": [
       "film-film-badlands-2025-biomask-kwei-casque-et-silhouette"
     ]
@@ -620,11 +630,13 @@
   },
   {
     "archiveId": "neca-nightstorm-series-10",
-    "label": "Nightstorm · NECA Series10 · vue partielle",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "La fiche qualifie la pièce de vue partielle. La symétrie des études ne prouve pas les contours cachés de la figurine NECA série 10. Les deux versions Kenner restent disponibles séparément.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/NS-pred-1.jpg",
+    "label": "Nightstorm · NECA Series 10",
+    "status": "ajout",
+    "modelIds": [
+      "figure-neca-nightstorm-series-10"
+    ],
+    "reason": "La photographie frontale de la figurine a permis un détourage hommage et une reconstruction dans la direction artistique du jeu.",
+    "source": "https://store.necaonline.com/blogs/news/174240327-closer-look-predators-series-10-action-figures",
     "relatedModelIds": [
       "figure-kenner-nightstorm"
     ]
@@ -680,11 +692,13 @@
   },
   {
     "archiveId": "neca-scarface-concrete-jungle-2016",
-    "label": "Scarface · NECA ConcreteJungle2016",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "La balafre, le respirateur et la joue opposée du Scarface NECA sont vus de trois quarts. Le personnage du jeu dispose de sa paire Concrete Jungle, mais le moulage précis de la figurine n’est pas attesté de face.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-neutral-20261113/references/neca/att-1200x-scarfacepredator-photo.jpg",
+    "label": "Scarface · NECA Ultimate",
+    "status": "ajout",
+    "modelIds": [
+      "figure-neca-scarface-concrete-jungle-2016"
+    ],
+    "reason": "La photographie frontale de la figurine a permis un détourage hommage et une reconstruction dans la direction artistique du jeu.",
+    "source": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-video-game-appearance-ultimate-scarface-predator",
     "relatedModelIds": [
       "legacy-game-2005-cj-scarface"
     ]
@@ -760,11 +774,13 @@
   },
   {
     "archiveId": "neca-bad-blood-ultimate-2018",
-    "label": "NECA Ultimate Bad Blood vs Enforcer2-pack2018; newly masked Bad Blood head",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Le Bad Blood masqué du coffret est cadré quasiment de profil, également sur la photo du fabricant. Le masque d’Enforcer et le visage découvert de Bad Blood sont des pièces différentes.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/badblood-profile.jpg"
+    "label": "Bad Blood · NECA Ultimate",
+    "status": "ajout",
+    "modelIds": [
+      "figure-neca-bad-blood-ultimate-2018"
+    ],
+    "reason": "La photographie frontale de la figurine a permis un détourage hommage et une reconstruction dans la direction artistique du jeu.",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1"
   },
   {
     "archiveId": "neca-batman-vs-predator-2019",
@@ -868,11 +884,13 @@
   },
   {
     "archiveId": "neca-enforcer-ultimate-2018",
-    "label": "NECA Ultimate Bad Blood vs Enforcer2-pack2018; masked Enforcer sculpture",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "La figurine Enforcer Ultimate porte une haute corne et se présente de trois quarts. Les éditions de la version BD et le modèle natif Enforcer documentent d’autres représentations.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/enforcer-profile.jpg",
+    "label": "Enforcer · NECA Ultimate",
+    "status": "ajout",
+    "modelIds": [
+      "figure-neca-enforcer-ultimate-2018"
+    ],
+    "reason": "La photographie frontale de la figurine a permis un détourage hommage et une reconstruction dans la direction artistique du jeu.",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-nightmare-on-elm-street-accessory-set-ultimate-bad-blood-enforcer-predator-2-pack-1",
     "relatedModelIds": [
       "enforcer",
       "comics-enforcer-bad-blood"
@@ -1046,10 +1064,12 @@
   {
     "archiveId": "phg-amazon",
     "label": "Amazon (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Les deux rendus et le portrait Hunting Party 2 montrent Amazon de trois quarts. La mâchoire à crocs et l’autre ouverture oculaire ne disposent pas d’un frontal vérifié.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-hunting-party-2.png"
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-amazon"
+    ],
+    "reason": "Détourage de la référence PHG et restitution dans la DA du jeu. Les deux calques portés partagent leur contour et leur point de montage.",
+    "source": "https://store.steampowered.com/app/2198530/Predator_Hunting_Grounds_Hunting_Party_Bundle_2/"
   },
   {
     "archiveId": "phg-celtic-huntingparty3",
@@ -1087,74 +1107,119 @@
   {
     "archiveId": "phg-launch-portrait-04",
     "label": "PHG2019preview — published photo04 (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Portrait de lancement numéroté sans nom de cosmétique dans la source. Une ressemblance ne suffit pas à déterminer une identité de modèle.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-launch-portrait-04-publisher-b.jpg"
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-plague"
+    ],
+    "reason": "Correspondance visuelle entre le portrait de promotion et la coque dans le jeu commercial. Dôme ajouré à branches obliques, double treillis jugal et longue bande pleine sur le museau.",
+    "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+    "comparisonSource": "https://kotaku.com/app/uploads/2020/05/s6zvpumt8uwwnlkba9oh.jpg"
   },
   {
     "archiveId": "phg-launch-portrait-05",
     "label": "PHG2019preview — published photo05 (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Portrait de lancement numéroté sans nom de cosmétique dans la source. Une ressemblance ne suffit pas à déterminer une identité de modèle.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-launch-portrait-05-publisher-b.jpg"
+    "status": "existant",
+    "modelIds": [
+      "phg-default"
+    ],
+    "reason": "Correspondance visuelle entre le portrait de promotion et la coque dans le jeu commercial. Couture arrondie en pointe sur la calotte, double arête périphérique, lentilles grillagées et gorge oblique sur la joue.",
+    "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+    "comparisonSource": "https://kotaku.com/app/uploads/2020/05/dsprok6ndqjavccrrkxk.jpg"
   },
   {
     "archiveId": "phg-launch-portrait-06",
     "label": "PHG2019preview — published photo06 (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Portrait de lancement numéroté sans nom de cosmétique dans la source. Une ressemblance ne suffit pas à déterminer une identité de modèle.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-launch-portrait-06-publisher-b.jpg"
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-nocturne"
+    ],
+    "reason": "Correspondance visuelle entre le portrait de promotion et la coque dans le jeu commercial. Disque en relief au sommet du dôme, deux évents en crochet, visière continue et embout respiratoire triangulaire.",
+    "source": "https://blog.playstation.com/2019/12/10/predator-hunting-grounds-launching-april-24th-2020/",
+    "comparisonSource": "https://kotaku.com/app/uploads/2020/05/rgucokmqrith2bdlntwy.jpg"
   },
   {
     "archiveId": "phg-mask-scars-2021-1",
     "label": "PHG Mask Scars2021 — row1,column1 (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+    "status": "finition",
+    "modelIds": [
+      "archive-phg-mask-scars-2021"
+    ],
+    "reason": "Finition 1 sur la coque commune de présentation Mask Scars. Les deux éditions portées reprennent les études de la case 1.",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "editionKeys": [
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-01-source",
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-01-jeu"
+    ]
   },
   {
     "archiveId": "phg-mask-scars-2021-2",
     "label": "PHG Mask Scars2021 — row1,column2 (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+    "status": "finition",
+    "modelIds": [
+      "archive-phg-mask-scars-2021"
+    ],
+    "reason": "Finition 2 sur la coque commune de présentation Mask Scars. Les deux éditions portées reprennent les études de la case 2.",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "editionKeys": [
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-02-source",
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-02-jeu"
+    ]
   },
   {
     "archiveId": "phg-mask-scars-2021-3",
     "label": "PHG Mask Scars2021 — row1,column3 (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+    "status": "finition",
+    "modelIds": [
+      "archive-phg-mask-scars-2021"
+    ],
+    "reason": "Finition 3 sur la coque commune de présentation Mask Scars. Les deux éditions portées reprennent les études de la case 3.",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "editionKeys": [
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-03-source",
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-03-jeu"
+    ]
   },
   {
     "archiveId": "phg-mask-scars-2021-4",
     "label": "PHG Mask Scars2021 — row1,column4 (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+    "status": "finition",
+    "modelIds": [
+      "archive-phg-mask-scars-2021"
+    ],
+    "reason": "Finition 4 sur la coque commune de présentation Mask Scars. Les deux éditions portées reprennent les études de la case 4.",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "editionKeys": [
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-04-source",
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-04-jeu"
+    ]
   },
   {
     "archiveId": "phg-mask-scars-2021-5",
     "label": "PHG Mask Scars2021 — row1,column5 (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+    "status": "finition",
+    "modelIds": [
+      "archive-phg-mask-scars-2021"
+    ],
+    "reason": "Finition 5 sur la coque commune de présentation Mask Scars. Les deux éditions portées reprennent les études de la case 5.",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "editionKeys": [
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-05-source",
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-05-jeu"
+    ]
   },
   {
     "archiveId": "phg-mask-scars-2021-6",
     "label": "PHG Mask Scars2021 — row1,column6 (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+    "status": "finition",
+    "modelIds": [
+      "archive-phg-mask-scars-2021"
+    ],
+    "reason": "Finition 6 sur la coque commune de présentation Mask Scars. Les deux éditions portées reprennent les études de la case 6.",
+    "source": "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "editionKeys": [
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-06-source",
+      "mask-edition-archive-phg-mask-scars-2021-cicatrice-06-jeu"
+    ]
   },
   {
     "archiveId": "phg-mr-black-2021",
@@ -1169,10 +1234,12 @@
   {
     "archiveId": "phg-pirate",
     "label": "Pirate (PHG)",
-    "status": "documentaire",
-    "modelIds": [],
-    "reason": "Le Pirate est identifiable dans le portrait de groupe Hunting Party 2. Le demi-masque isolé présente surtout un seul côté, avec anneau et attache latérale. Sa largeur frontale reste incertaine.",
-    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-hunting-party-2.png"
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-pirate"
+    ],
+    "reason": "Détourage de la référence PHG et restitution dans la DA du jeu. Les deux calques portés partagent leur contour et leur point de montage.",
+    "source": "https://store.steampowered.com/app/2198530/Predator_Hunting_Grounds_Hunting_Party_Bundle_2/"
   },
   {
     "archiveId": "phg-scar-huntingparty3",
