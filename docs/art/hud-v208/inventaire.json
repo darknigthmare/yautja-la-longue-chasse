@@ -897,7 +897,7 @@
       "hauteur": 464,
       "jeu": "public/game/portraits/v200/crew-black-suture.webp",
       "source": "art-source/v200/portraits/crew-black-suture.png",
-      "sha256": "09fe97c83c9c1fb93dbe6f7b05ee18e9afbb3ba33857dc17e43088002539f435"
+      "sha256": "444392bedc351641ece13db165b180b9ce5e85c4778be71730abbf8c9d89bb11"
     },
     {
       "id": "crew-iron-claw",
@@ -952,7 +952,7 @@
       "hauteur": 464,
       "jeu": "public/game/portraits/v200/hunt-king.webp",
       "source": "art-source/v200/portraits/hunt-king.png",
-      "sha256": "ac0c316cf337c11b96d57d824210514c0a7d778552100f5991617432baf25798"
+      "sha256": "f30aaf66cd599384622c21b2990bccbdff0fe4a33b0a475b89ae37da348e3a73"
     },
     {
       "id": "rite-keeper",
@@ -974,7 +974,7 @@
       "hauteur": 464,
       "jeu": "public/game/portraits/v200/terrace-instructor.webp",
       "source": "art-source/v200/portraits/terrace-instructor.png",
-      "sha256": "46b21d8a78b90540ace9d7f5b43483d9a67bc50952bf918fece96506e40a51cd"
+      "sha256": "ba621ca15fcc42995cfeb3f9b85a40d412abe632a522d8ebb8e597d1eda4868c"
     },
     {
       "id": "trophy-herald",
@@ -1373,7 +1373,7 @@
       "hauteur": 464,
       "jeu": "public/game/portraits/cohorte/harek.webp",
       "source": "art-source/cohorte/harek.png",
-      "sha256": "ae41b12061b54a1c11fe882af766c66e66c34825712cf2b8463ac72ebf3f5c2a"
+      "sha256": "f995e20ea7d6d208d2eac3ffba0d29413c6b0317983109a2f894e88e3b957b66"
     },
     {
       "id": "cohorte-saar",
@@ -1386,7 +1386,7 @@
       "hauteur": 464,
       "jeu": "public/game/portraits/cohorte/saar.webp",
       "source": "art-source/cohorte/saar.png",
-      "sha256": "4e81f03a0173aa82c36e6ee9ac8db1e5f5071d39ad16c1771b761bf63bfaba12"
+      "sha256": "fabdbbc037f6f3af9f9c3647983f5a0e5ccdbcce053ccf334b024db5ecd8371a"
     },
     {
       "id": "cohorte-tov",
@@ -1399,7 +1399,7 @@
       "hauteur": 464,
       "jeu": "public/game/portraits/cohorte/tov.webp",
       "source": "art-source/cohorte/tov.png",
-      "sha256": "f6794e91b820f37f81622f426dd9f9194a9124ef988eb986f9d4e2ff68699f81"
+      "sha256": "81399f78ae0964312a86bb07ebdb149fa37006017773162627dc7d25352da34f"
     },
     {
       "id": "cohorte-yena",
@@ -1412,7 +1412,7 @@
       "hauteur": 464,
       "jeu": "public/game/portraits/cohorte/yena.webp",
       "source": "art-source/cohorte/yena.png",
-      "sha256": "93ce80bda1085f2a80cc4958e284a66ffdc384f3082b5dbb672fdfa52987c941"
+      "sha256": "ea9a0068ee30cdc719d5b1de98f29f9181b6652bd9bb42973febd3a6b8765ef5"
     }
   ],
   "reemploisTerrain": {
