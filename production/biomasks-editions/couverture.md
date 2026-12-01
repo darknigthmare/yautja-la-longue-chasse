@@ -159,18 +159,22 @@ Le contrôle des 46 profils BD V197 repère 39 profils avec une ou plusieurs pai
 
 - [Trois figurines rapprochées de leurs photos de référence](../../docs/art/biomasks/comparaison-figurines-sources.jpg)
 
+- [Émissaires et masque endommagé du Fugitif](../../docs/art/biomasks/neca-emissaires-et-fugitif.jpg)
+
+- [Atomic Drive-In et les planches de Golden Angel](../../docs/art/biomasks/atomic-drive-in-et-golden-angel.jpg)
+
 ## Éditions disponibles dans la forge
 
 | Support | Modèles | Éditions | Vues de la fiche |
 |---|---:|---:|---:|
-| Hunting Grounds | 23 | 23 | 106 |
-| Bandes dessinées | 74 | 148 | 148 |
-| Autres jeux vidéo | 36 | 72 | 192 |
+| Hunting Grounds | 23 | 23 | 109 |
+| Bandes dessinées | 77 | 154 | 154 |
+| Autres jeux vidéo | 42 | 84 | 208 |
 | Films et animation | 7 | 8 | 26 |
-| Figurines | 17 | 32 | 68 |
+| Figurines | 24 | 46 | 82 |
 
-Les 104 éditions issues des archives disposent également de calques portés. [Registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).
+Les 130 éditions issues des archives disposent également de calques portés. [Registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).
 
-Les 125 paires OldSchool et jeu partagent les dimensions, la transparence et l’attache du calque porté. Les masters HD conservent le dessin propre à chaque édition. [Empreintes des calques](calques-portes.json).
+Les 140 paires OldSchool et jeu partagent les dimensions, la transparence et l’attache du calque porté. Les masters HD conservent le dessin propre à chaque édition. [Empreintes des calques](calques-portes.json).
 
 [Cadrages avant et après, méthode d’essayage et contrôles dans le moteur](essayage.md).

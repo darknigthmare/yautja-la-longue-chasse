@@ -1813,6 +1813,55 @@
       "hauteurOptique": 0.483,
       "largeurEnPose": 61,
       "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-neca-emissaires-1-et-2-2019",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.633,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "figure-neca-fugitif-lab-escape-endommage-2019",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.67,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-atomic-drive-in",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.683,
+      "largeurEnPose": 67,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-golden-angel-planches-1718",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.636,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2004-avp-elite-mobile",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.466,
+      "largeurEnPose": 59,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-2004-predator-mobile",
+      "centreOptiqueX": 0.51,
+      "hauteurOptique": 0.405,
+      "largeurEnPose": 59,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-1991-predator2-amiga-st",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.573,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": false
     }
   ]
 }

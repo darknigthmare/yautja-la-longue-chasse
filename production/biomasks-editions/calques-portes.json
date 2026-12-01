@@ -2127,5 +2127,117 @@
       192
     ],
     "sha": "c92a5e04070f42116e1c8bfedf10720962d726ef"
+  },
+  {
+    "id": "figure-neca-emissaires-1-et-2-2019",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/neca-emissaires-1-et-2-2019/jeu/rig.png",
+    "placement": {
+      "x": 122.0,
+      "y": 11.8856,
+      "width": 68,
+      "height": 76.8
+    },
+    "dimensions": [
+      170,
+      192
+    ],
+    "sha": "23b917ef39a34317d0d828d43220a054cc9bbaa8"
+  },
+  {
+    "id": "figure-neca-fugitif-lab-escape-endommage-2019",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/figure/neca-fugitif-lab-escape-endommage-2019/jeu/rig.png",
+    "placement": {
+      "x": 123.5,
+      "y": 3.61837,
+      "width": 65,
+      "height": 84.89796
+    },
+    "dimensions": [
+      147,
+      192
+    ],
+    "sha": "aa2d4fdf81d6e3daec5c2b99f74d3496029a358a"
+  },
+  {
+    "id": "comics-atomic-drive-in",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/atomic-drive-in/jeu/rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 13.26284,
+      "width": 67,
+      "height": 69.16129
+    },
+    "dimensions": [
+      186,
+      192
+    ],
+    "sha": "b2693340b66bb79fbf37d0defe921d2a2be14ea5"
+  },
+  {
+    "id": "comics-golden-angel-planches-1718",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/golden-angel-planches-1718/jeu/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 16.45961,
+      "width": 66,
+      "height": 69.2459
+    },
+    "dimensions": [
+      183,
+      192
+    ],
+    "sha": "24d003b8a13e3f572fafdf22b020ae4421155fad"
+  },
+  {
+    "id": "legacy-game-2004-avp-elite-mobile",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2004-avp-elite-mobile/jeu/rig.png",
+    "placement": {
+      "x": 126.5,
+      "y": 28.69971,
+      "width": 59,
+      "height": 68.24096
+    },
+    "dimensions": [
+      166,
+      192
+    ],
+    "sha": "af934e43640e26e0f237aa7e809b156501180e86"
+  },
+  {
+    "id": "legacy-game-2004-predator-mobile",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-2004-predator-mobile/jeu/rig.png",
+    "placement": {
+      "x": 125.91,
+      "y": 34.72562,
+      "width": 59,
+      "height": 63.64045
+    },
+    "dimensions": [
+      178,
+      192
+    ],
+    "sha": "8f1c31dfd7227bc72883008c348ab6ad64bfe0e9"
+  },
+  {
+    "id": "legacy-game-1991-predator2-amiga-st",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-1991-predator2-amiga-st/jeu/rig.png",
+    "placement": {
+      "x": 126,
+      "y": 16.4936,
+      "width": 60,
+      "height": 76.8
+    },
+    "dimensions": [
+      150,
+      192
+    ],
+    "sha": "2df5d67fc0c5032d0b90f869b0708c51d400f580"
   }
 ]

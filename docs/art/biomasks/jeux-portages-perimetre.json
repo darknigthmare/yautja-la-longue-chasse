@@ -40,15 +40,24 @@
       "id": "game-1990-predator2-pc",
       "label": "City Hunter (antagoniste)",
       "inventory": "V191",
-      "status": "personnage_de_film",
-      "note": "Adaptation du chasseur du film correspondant. Les palettes et rendus peuvent changer selon le port. Aucune nouvelle coque identifiée dans cette fiche."
+      "status": "paire_livree",
+      "note": "Les images du métro sur Amiga et Atari ST montrent la même illustration du City Hunter. Une paire reprend ces deux versions 16 bits. L’entrée de la bible regroupe aussi le DOS, dont les images consultées ne documentent pas le même gros plan.",
+      "platformModels": {
+        "Amiga": "legacy-game-1991-predator2-amiga-st",
+        "Atari ST": "legacy-game-1991-predator2-amiga-st"
+      },
+      "references": [
+        "https://www.mobygames.com/game/6174/predator-2/screenshots/amiga/143310/",
+        "https://www.mobygames.com/game/6174/predator-2/screenshots/atari-st/318343/",
+        "https://spa2.speccy.org/Instructions/p/Predator2%28MCM%29.pdf"
+      ]
     },
     {
       "id": "game-1992-predator2-sega-ch",
       "label": "City Hunter (boss)",
       "inventory": "V191",
       "status": "paire_livree",
-      "note": "Le plan du chasseur devant l’horloge apparaît à l’écran d’échec. La figurine hommage NECA de 2015 documente en face la large calotte anthracite-violette cerclée d’ocre, les lentilles noires et le museau de cuivre. L’édition porte sur le port NES. La fiche commune mentionne également MSX, dont la palette reste à documenter séparément.",
+      "note": "Le plan du chasseur devant l’horloge apparaît à l’écran d’échec. La figurine hommage NECA de 2015 documente en face la large calotte anthracite-violette cerclée d’ocre, les lentilles noires et le museau de cuivre.",
       "modelId": "legacy-game-1992-genesis-city-hunter",
       "references": [
         "https://www.mobygames.com/game/27176/predator-2/screenshots/genesis/216883/"
@@ -344,15 +353,27 @@
       "id": "game-2004-predator-mobile",
       "label": "Predator (mobile)",
       "inventory": "V194",
-      "status": "source_insuffisante",
-      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+      "status": "paire_livree",
+      "note": "L’icône de lancement icon.png de Predator 1.1.6 (29 × 29 pixels) documente la livrée et l’angle du masque du jeu Indiagames. L’édition Hommage conserve les pixels détourés ; la seconde interprète le métal dans la DA du jeu.",
+      "modelId": "legacy-game-2004-predator-mobile",
+      "references": [
+        "https://avpunknown.com/games/2000/predator2004",
+        "https://avpunknown.com/games/classic/predator_2004_jar.zip",
+        "https://avpunknown.com/games/img/predator2004_1.png"
+      ]
     },
     {
       "id": "game-2004-avp-elite-mobile",
       "label": "Predator (mobile)",
       "inventory": "V194",
-      "status": "source_insuffisante",
-      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+      "status": "paire_livree",
+      "note": "La vignette Cazador et l’icône de combat montrent le casque argent et bleu pervenche du combattant Elite Systems. L’angle de sélection est conservé dans la forge. La face et le métal vu de près sont reconstruits.",
+      "modelId": "legacy-game-2004-avp-elite-mobile",
+      "references": [
+        "https://avpunknown.com/games/2000/avpgame2004",
+        "https://avpunknown.com/games/img/avpgame2004_2.png",
+        "https://avpunknown.com/games/img/avpgame2004_3.png"
+      ]
     },
     {
       "id": "game-2005-avp-3d-mobile",

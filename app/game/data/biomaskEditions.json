@@ -10453,5 +10453,441 @@
       "width": 61,
       "height": 66.92571
     }
+  },
+  {
+    "id": "figure-neca-emissaires-1-et-2-2019",
+    "label": "Émissaires nº 1 et nº 2 · NECA",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool · figurine",
+    "work": "The Predator (2018), figurines NECA Ultimate Emissary nº 1 et nº 2 (2019)",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-1-4-scale-tmnt-shredder-ultimate-emissary-predator-1-godzilla-king-of-the-monsters-mothra-and-ultimate-dancing-clown-pennywise",
+    "references": [
+      "https://necaonline.com/wp-content/uploads/2018/05/Emissary1-1.jpg",
+      "https://necaonline.com/wp-content/uploads/2019/02/Emissary-2-Sales590.jpg",
+      "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-emissary-predator-3"
+    ],
+    "referenceCaption": "Les photos des deux têtes masquées montrent la même coque gris mat à bordure relevée, insigne frontal en T et respirateur doré. L’archive du personnage de Hunting Grounds partage ce dessin. Le détourage provient de la figurine nº 1.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-emissaires-1-et-2-2019/oldschool/F.png",
+        "notes": "Les photos des deux têtes masquées montrent la même coque gris mat à bordure relevée, insigne frontal en T et respirateur doré. L’archive du personnage de Hunting Grounds partage ce dessin. Le détourage provient de la figurine nº 1. Détourage à la résolution de la photo NECA.",
+        "width": 191,
+        "height": 216
+      }
+    ],
+    "placement": {
+      "x": 122.0,
+      "y": 11.8856,
+      "width": 68,
+      "height": 76.8
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-emissaires-1-et-2-2019/oldschool/rig.png"
+  },
+  {
+    "id": "figure-neca-emissaires-1-et-2-2019",
+    "label": "Émissaires nº 1 et nº 2 · NECA",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "The Predator (2018), figurines NECA Ultimate Emissary nº 1 et nº 2 (2019)",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-1-4-scale-tmnt-shredder-ultimate-emissary-predator-1-godzilla-king-of-the-monsters-mothra-and-ultimate-dancing-clown-pennywise",
+    "references": [
+      "https://necaonline.com/wp-content/uploads/2018/05/Emissary1-1.jpg",
+      "https://necaonline.com/wp-content/uploads/2019/02/Emissary-2-Sales590.jpg",
+      "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-emissary-predator-3"
+    ],
+    "referenceCaption": "Les photos des deux têtes masquées montrent la même coque gris mat à bordure relevée, insigne frontal en T et respirateur doré. L’archive du personnage de Hunting Grounds partage ce dessin. Le détourage provient de la figurine nº 1.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-emissaires-1-et-2-2019/jeu/F.png",
+        "notes": "Les photos des deux têtes masquées montrent la même coque gris mat à bordure relevée, insigne frontal en T et respirateur doré. L’archive du personnage de Hunting Grounds partage ce dessin. Le détourage provient de la figurine nº 1. Reconstitution peinte, alignée sur le contour de l’hommage pour le port en jeu.",
+        "width": 1001,
+        "height": 1152
+      }
+    ],
+    "placement": {
+      "x": 122.0,
+      "y": 11.8856,
+      "width": 68,
+      "height": 76.8
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-emissaires-1-et-2-2019/jeu/rig.png"
+  },
+  {
+    "id": "figure-neca-fugitif-lab-escape-endommage-2019",
+    "label": "Fugitif · masque endommagé du laboratoire",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool · figurine",
+    "work": "The Predator (2018), figurine Ultimate Fugitive Predator (Lab Escape), NECA 2019",
+    "source": "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-fugitive-predator-lab-escape/",
+    "references": [
+      "https://necaonline.com/wp-content/uploads/2019/02/Lab-Escape-Pred1.jpg",
+      "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-fugitive-predator-lab-escape/"
+    ],
+    "referenceCaption": "L’accessoire amovible présente une série d’entailles obliques du côté droit de l’image, du front à la joue. La tête interchangeable à yeux rouges est photographiée à part.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-fugitif-lab-escape-endommage-2019/oldschool/F.png",
+        "notes": "L’accessoire amovible présente une série d’entailles obliques du côté droit de l’image, du front à la joue. La tête interchangeable à yeux rouges est photographiée à part. Détourage à la résolution de la photo NECA.",
+        "width": 187,
+        "height": 245
+      }
+    ],
+    "placement": {
+      "x": 123.5,
+      "y": 3.61837,
+      "width": 65,
+      "height": 84.89796
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-fugitif-lab-escape-endommage-2019/oldschool/rig.png"
+  },
+  {
+    "id": "figure-neca-fugitif-lab-escape-endommage-2019",
+    "label": "Fugitif · masque endommagé du laboratoire",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "The Predator (2018), figurine Ultimate Fugitive Predator (Lab Escape), NECA 2019",
+    "source": "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-fugitive-predator-lab-escape/",
+    "references": [
+      "https://necaonline.com/wp-content/uploads/2019/02/Lab-Escape-Pred1.jpg",
+      "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-fugitive-predator-lab-escape/"
+    ],
+    "referenceCaption": "L’accessoire amovible présente une série d’entailles obliques du côté droit de l’image, du front à la joue. La tête interchangeable à yeux rouges est photographiée à part.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/figure/neca-fugitif-lab-escape-endommage-2019/jeu/F.png",
+        "notes": "L’accessoire amovible présente une série d’entailles obliques du côté droit de l’image, du front à la joue. La tête interchangeable à yeux rouges est photographiée à part. Reconstitution peinte, alignée sur le contour de l’hommage pour le port en jeu.",
+        "width": 882,
+        "height": 1152
+      }
+    ],
+    "placement": {
+      "x": 123.5,
+      "y": 3.61837,
+      "width": 65,
+      "height": 84.89796
+    },
+    "rig": "/game/customisation/biomasks/figure/neca-fugitif-lab-escape-endommage-2019/jeu/rig.png"
+  },
+  {
+    "id": "comics-atomic-drive-in",
+    "label": "Atomic Drive-In · le chasseur à la lance",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Invaders from the Fourth Dimension (Dark Horse, 1994)",
+    "source": "https://www.avpcentral.com/predator-invaders-from-the-fourth-dimension",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-invaders-from-the-fourth-dimension/predator-leaves-with-his-spear.webp",
+      "https://www.avpcentral.com/images/franchise/predator-invaders-from-the-fourth-dimension/predator-checks-gear-in-the-woods.webp",
+      "https://www.avpcentral.com/images/franchise/predator-invaders-from-the-fourth-dimension/predator-on-the-drive-in-screen.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Le dernier plan du chasseur en pied donne la face. Le plan en forêt et la scène de l’écran du drive-in confirment la forme de la coque.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/atomic-drive-in/oldschool/F.png",
+        "notes": "Face détourée sur la case du départ. Aplats et hachures de l’édition imprimée. La calotte vert sombre est entaillée au sommet. Sous les lentilles rouges, un évent strié ferme la mentonnière.",
+        "width": 384,
+        "height": 396
+      }
+    ],
+    "rig": "/game/customisation/biomasks/comics/atomic-drive-in/oldschool/rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 13.26284,
+      "width": 67,
+      "height": 69.16129
+    }
+  },
+  {
+    "id": "comics-atomic-drive-in",
+    "label": "Atomic Drive-In · le chasseur à la lance",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Invaders from the Fourth Dimension (Dark Horse, 1994)",
+    "source": "https://www.avpcentral.com/predator-invaders-from-the-fourth-dimension",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-invaders-from-the-fourth-dimension/predator-leaves-with-his-spear.webp",
+      "https://www.avpcentral.com/images/franchise/predator-invaders-from-the-fourth-dimension/predator-checks-gear-in-the-woods.webp",
+      "https://www.avpcentral.com/images/franchise/predator-invaders-from-the-fourth-dimension/predator-on-the-drive-in-screen.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Le dernier plan du chasseur en pied donne la face. Le plan en forêt et la scène de l’écran du drive-in confirment la forme de la coque.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/atomic-drive-in/jeu/F.png",
+        "notes": "Reconstitution peinte de la face. La patine et la profondeur des stries sont interprétées. La calotte vert sombre est entaillée au sommet. Sous les lentilles rouges, un évent strié ferme la mentonnière.",
+        "width": 1206,
+        "height": 1244
+      }
+    ],
+    "rig": "/game/customisation/biomasks/comics/atomic-drive-in/jeu/rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 13.26284,
+      "width": 67,
+      "height": 69.16129
+    }
+  },
+  {
+    "id": "comics-golden-angel-planches-1718",
+    "label": "Golden Angel · planches de 1718",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: 1718 (A Decade of Dark Horse nº 1, 1996)",
+    "source": "https://www.avpcentral.com/predator-1718",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-1718/golden-angel-holds-the-shot-captain.webp",
+      "https://www.avpcentral.com/images/franchise/predator-1718/golden-angel-stands-over-the-dead-pirates.webp",
+      "https://www.avpcentral.com/images/greyback-predator/predator-1718-golden-angel.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Le plan où Golden Angel soutient Raphael Adolini documente le bandeau et les plaques du bas. La case précédente complète le sommet coupé dans le gros plan. La face est reconstruite.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/golden-angel-planches-1718/oldschool/F.png",
+        "notes": "Hommage dessiné d’après deux cases. La vue frontale combinée et la répartition des hachures sont interprétées. Les panneaux d’or du front et les deux niveaux de bandes au museau appartiennent au masque dessiné à l’intérieur du récit.",
+        "width": 1118,
+        "height": 1175
+      }
+    ],
+    "rig": "/game/customisation/biomasks/comics/golden-angel-planches-1718/oldschool/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 16.45961,
+      "width": 66,
+      "height": 69.2459
+    }
+  },
+  {
+    "id": "comics-golden-angel-planches-1718",
+    "label": "Golden Angel · planches de 1718",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: 1718 (A Decade of Dark Horse nº 1, 1996)",
+    "source": "https://www.avpcentral.com/predator-1718",
+    "references": [
+      "https://www.avpcentral.com/images/franchise/predator-1718/golden-angel-holds-the-shot-captain.webp",
+      "https://www.avpcentral.com/images/franchise/predator-1718/golden-angel-stands-over-the-dead-pirates.webp",
+      "https://www.avpcentral.com/images/greyback-predator/predator-1718-golden-angel.webp"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Le plan où Golden Angel soutient Raphael Adolini documente le bandeau et les plaques du bas. La case précédente complète le sommet coupé dans le gros plan. La face est reconstruite.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/golden-angel-planches-1718/jeu/F.png",
+        "notes": "Reconstitution peinte de cette même face et du métal doré. Les panneaux d’or du front et les deux niveaux de bandes au museau appartiennent au masque dessiné à l’intérieur du récit.",
+        "width": 1125,
+        "height": 1195
+      }
+    ],
+    "rig": "/game/customisation/biomasks/comics/golden-angel-planches-1718/jeu/rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 16.45961,
+      "width": 66,
+      "height": 69.2459
+    }
+  },
+  {
+    "id": "legacy-game-2004-avp-elite-mobile",
+    "label": "Cazador · AVP mobile (Elite Systems)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Alien vs. Predator (J2ME, Wicked Witch Software / Elite Systems, 2004)",
+    "source": "https://avpunknown.com/games/2000/avpgame2004",
+    "references": [
+      "https://avpunknown.com/games/img/avpgame2004_2.png",
+      "https://avpunknown.com/games/img/avpgame2004_3.png"
+    ],
+    "referenceCaption": "Sur l’écran espagnol de sélection, Cazador porte une calotte argent et bleu pervenche, une lentille noire oblique et une joue claire coupée par un trait sombre. La vignette de combat présente le même chasseur. La finition appartient à ce portage ; le nom du porteur et la géométrie de la tempe cachée restent indéterminés.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2004-avp-elite-mobile/oldschool/F.png",
+        "notes": "Face recomposée en quatre couleurs échantillonnées dans l’écran de sélection, à partir du portrait de trois quarts de Cazador. Le côté caché est reconstruit par symétrie.",
+        "width": 624,
+        "height": 720
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/legacy/game-2004-avp-elite-mobile/oldschool/angle-reference.png",
+        "source": "https://avpunknown.com/games/img/avpgame2004_2.png",
+        "notes": "Contour de la coque détouré à la main dans la capture originale (176 × 208). Pixels natifs du portrait de sélection, agrandis sans lissage.",
+        "width": 320,
+        "height": 280
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-2004-avp-elite-mobile/oldschool/rig.png",
+    "placement": {
+      "x": 126.5,
+      "y": 28.69971,
+      "width": 59,
+      "height": 68.24096
+    }
+  },
+  {
+    "id": "legacy-game-2004-avp-elite-mobile",
+    "label": "Cazador · AVP mobile (Elite Systems)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Alien vs. Predator (J2ME, Wicked Witch Software / Elite Systems, 2004)",
+    "source": "https://avpunknown.com/games/2000/avpgame2004",
+    "references": [
+      "https://avpunknown.com/games/img/avpgame2004_2.png",
+      "https://avpunknown.com/games/img/avpgame2004_3.png"
+    ],
+    "referenceCaption": "Sur l’écran espagnol de sélection, Cazador porte une calotte argent et bleu pervenche, une lentille noire oblique et une joue claire coupée par un trait sombre. La vignette de combat présente le même chasseur. La finition appartient à ce portage ; le nom du porteur et la géométrie de la tempe cachée restent indéterminés.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2004-avp-elite-mobile/jeu/F.png",
+        "notes": "Interprétation frontale en métal argenté et bleu pervenche. Le contour équipé et les centres optiques reprennent ceux du calque OldSchool.",
+        "width": 793,
+        "height": 950
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/legacy/game-2004-avp-elite-mobile/oldschool/angle-reference.png",
+        "source": "https://avpunknown.com/games/img/avpgame2004_2.png",
+        "notes": "Contour de la coque détouré à la main dans la capture originale (176 × 208). Pixels natifs du portrait de sélection, agrandis sans lissage.",
+        "width": 320,
+        "height": 280
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-2004-avp-elite-mobile/jeu/rig.png",
+    "placement": {
+      "x": 126.5,
+      "y": 28.69971,
+      "width": 59,
+      "height": 68.24096
+    }
+  },
+  {
+    "id": "legacy-game-2004-predator-mobile",
+    "label": "Chasseur de haut rang · Predator mobile",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator (J2ME, Indiagames, 2004)",
+    "source": "https://avpunknown.com/games/2000/predator2004",
+    "references": [
+      "https://avpunknown.com/games/classic/predator_2004_jar.zip",
+      "https://avpunknown.com/games/img/predator2004_1.png"
+    ],
+    "referenceCaption": "L’icône icon.png de la version 1.1.6 (176 × 208) représente un large dôme étain, des yeux sombres en biais et une mentonnière bronze longue et étroite. Cette fiche décrit la représentation de l’icône de lancement. Le personnage jouable figure à une échelle plus petite dans la capture de la forêt.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2004-predator-mobile/oldschool/F.png",
+        "notes": "Détourage à la grille native du biomask représenté dans icon.png (29 × 29), puis agrandissement au plus proche voisin. Le bord supérieur du dôme touche la limite de l’icône.",
+        "width": 600,
+        "height": 648
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-2004-predator-mobile/oldschool/rig.png",
+    "placement": {
+      "x": 125.91,
+      "y": 34.72562,
+      "width": 59,
+      "height": 63.64045
+    }
+  },
+  {
+    "id": "legacy-game-2004-predator-mobile",
+    "label": "Chasseur de haut rang · Predator mobile",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator (J2ME, Indiagames, 2004)",
+    "source": "https://avpunknown.com/games/2000/predator2004",
+    "references": [
+      "https://avpunknown.com/games/classic/predator_2004_jar.zip",
+      "https://avpunknown.com/games/img/predator2004_1.png"
+    ],
+    "referenceCaption": "L’icône icon.png de la version 1.1.6 (176 × 208) représente un large dôme étain, des yeux sombres en biais et une mentonnière bronze longue et étroite. Cette fiche décrit la représentation de l’icône de lancement. Le personnage jouable figure à une échelle plus petite dans la capture de la forêt.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-2004-predator-mobile/jeu/F.png",
+        "notes": "Métal étain et bronze restitué dans la DA du jeu, selon l’angle presque frontal de l’icône. La continuité du dôme et les détails de surface sont interprétés.",
+        "width": 850,
+        "height": 920
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-2004-predator-mobile/jeu/rig.png",
+    "placement": {
+      "x": 125.91,
+      "y": 34.72562,
+      "width": 59,
+      "height": 63.64045
+    }
+  },
+  {
+    "id": "legacy-game-1991-predator2-amiga-st",
+    "label": "City Hunter · le métro (Amiga / Atari ST)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator 2 (Arc Developments / Image Works, Amiga et Atari ST, 1991)",
+    "source": "https://www.mobygames.com/game/6174/predator-2/screenshots/amiga/143310/",
+    "references": [
+      "https://www.mobygames.com/game/6174/predator-2/screenshots/amiga/143310/",
+      "https://www.mobygames.com/game/6174/predator-2/screenshots/atari-st/318343/",
+      "https://openretro.org/amiga/predator-2",
+      "https://spa2.speccy.org/Instructions/p/Predator2%28MCM%29.pdf"
+    ],
+    "referenceCaption": "Illustration entre les niveaux 2 et 3, créditée à Herman Serrano dans le manuel. Les deux ports montrent le même cadrage. Le texte recouvre une partie du casque, dont le sommet est coupé. La boîte complète la silhouette du dôme.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1991-predator2-amiga-st/oldschool/F.png",
+        "width": 592,
+        "height": 760,
+        "notes": "Hommage en seize teintes. Les ombres froides, le pourtour ocre et le pan noir du museau reprennent l’intertitre du métro."
+      }
+    ],
+    "placement": {
+      "x": 126,
+      "y": 16.4936,
+      "width": 60,
+      "height": 76.8
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-1991-predator2-amiga-st/oldschool/rig.png"
+  },
+  {
+    "id": "legacy-game-1991-predator2-amiga-st",
+    "label": "City Hunter · le métro (Amiga / Atari ST)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator 2 (Arc Developments / Image Works, Amiga et Atari ST, 1991)",
+    "source": "https://www.mobygames.com/game/6174/predator-2/screenshots/amiga/143310/",
+    "references": [
+      "https://www.mobygames.com/game/6174/predator-2/screenshots/amiga/143310/",
+      "https://www.mobygames.com/game/6174/predator-2/screenshots/atari-st/318343/",
+      "https://openretro.org/amiga/predator-2",
+      "https://spa2.speccy.org/Instructions/p/Predator2%28MCM%29.pdf"
+    ],
+    "referenceCaption": "Illustration entre les niveaux 2 et 3, créditée à Herman Serrano dans le manuel. Les deux ports montrent le même cadrage. Le texte recouvre une partie du casque, dont le sommet est coupé. La boîte complète la silhouette du dôme.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1991-predator2-amiga-st/jeu/F.png",
+        "width": 784,
+        "height": 1040,
+        "notes": "Même face en métal peint. La matière et les parties occultées par le texte sont interprétées."
+      }
+    ],
+    "placement": {
+      "x": 126,
+      "y": 16.4936,
+      "width": 60,
+      "height": 76.8
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-1991-predator2-amiga-st/jeu/rig.png"
   }
 ]
