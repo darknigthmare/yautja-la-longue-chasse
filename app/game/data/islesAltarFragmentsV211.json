@@ -1,0 +1,497 @@
+[
+  {
+    "id": "F01",
+    "title": "Les trois feux",
+    "island": "Verdant",
+    "zone": "9.7",
+    "place": "Port-Tahren",
+    "x": 32211,
+    "z": 41541
+  },
+  {
+    "id": "F02",
+    "title": "Les filets déposés",
+    "island": "Verdant",
+    "zone": "9.3",
+    "place": "Le fleuve",
+    "x": 30525,
+    "z": 42241
+  },
+  {
+    "id": "F03",
+    "title": "Les marches",
+    "island": "Verdant",
+    "zone": "9.5",
+    "place": "Fouilles archéologiques",
+    "x": 33179,
+    "z": 42941
+  },
+  {
+    "id": "F04",
+    "title": "Ceux de l’ombre",
+    "island": "Verdant",
+    "zone": "9.8",
+    "place": "La canopée",
+    "x": 31551,
+    "z": 42317
+  },
+  {
+    "id": "F05",
+    "title": "La dernière pierre",
+    "island": "Verdant",
+    "zone": "9.1",
+    "place": "L’autel yautja",
+    "x": 32051,
+    "z": 43237
+  },
+  {
+    "id": "F06",
+    "title": "Le coquillage",
+    "island": "The Shallows",
+    "zone": "10.1",
+    "place": "Coral Key",
+    "x": 17821,
+    "z": 43631,
+    "text": "Un rameur agenouillé tend un coquillage ouvert. Il offre aux visiteurs ce que la mer a mis de plus clair dans son filet."
+  },
+  {
+    "id": "F07",
+    "title": "Les sillages",
+    "island": "The Shallows",
+    "zone": "10.2",
+    "place": "Les mangroves et les passes",
+    "x": 20681,
+    "z": 43159,
+    "text": "D’une île à l’autre, les sillages se rejoignent. Les Tahren sont venus raconter ce qu’ils ont vu descendre sur Verdant."
+  },
+  {
+    "id": "F08",
+    "title": "Le reflet",
+    "island": "The Shallows",
+    "zone": "10.3",
+    "place": "L’épave du Meridian",
+    "x": 23933,
+    "z": 44981,
+    "text": "Dans la nacre que tient une femme, le graveur a répété le masque du visiteur. À ses pieds, les rameurs se prosternent."
+  },
+  {
+    "id": "F09",
+    "title": "La barque lourde",
+    "island": "The Shallows",
+    "zone": "10.4",
+    "place": "Le ponton des trafiquants",
+    "x": 27343,
+    "z": 45421,
+    "text": "Cinq pagaies soulèvent une même vague. Au fond de la pirogue, les pierres destinées à l’autel affleurent au-dessus du plat-bord."
+  },
+  {
+    "id": "F10",
+    "title": "Le palier du ciel",
+    "island": "The Shallows",
+    "zone": "10.5",
+    "place": "Le phare des Shallows",
+    "x": 30429,
+    "z": 45935,
+    "text": "Les trois visiteurs se tiennent debout sur la pyramide. Bien en dessous, les Tahren posent le front contre les marches."
+  },
+  {
+    "id": "F11",
+    "title": "La demande",
+    "island": "Tallgrass",
+    "zone": "14.1",
+    "place": "La savane",
+    "x": 17043,
+    "z": 39851,
+    "text": "Un guerrier fiche sa lance dans la savane et montre sa poitrine. Devant lui, le chasseur attend de comprendre son geste."
+  },
+  {
+    "id": "F12",
+    "title": "Le brassard",
+    "island": "Tallgrass",
+    "zone": "14.3",
+    "place": "Le ranch et le safari-camp",
+    "x": 13429,
+    "z": 42169,
+    "text": "Une guerrière noue au bras de son frère une tresse de fibres. Ceux qui la porteront se seront offerts à la chasse."
+  },
+  {
+    "id": "F13",
+    "title": "Le temps d’avance",
+    "island": "Tallgrass",
+    "zone": "14.2",
+    "place": "Le lodge Halcyon",
+    "x": 15099,
+    "z": 36787,
+    "text": "Le Yautja ouvre la main. Le guerrier part en courant. Les autres attendent que cette main se referme."
+  },
+  {
+    "id": "F14",
+    "title": "À travers les herbes",
+    "island": "Tallgrass",
+    "zone": "14.5",
+    "place": "L’aérodrome de brousse",
+    "x": 17437,
+    "z": 37497,
+    "text": "Au-dessus de l’herbe, on voit la tête du coureur. Un long sillon derrière lui indique sa route au chasseur."
+  },
+  {
+    "id": "F15",
+    "title": "La rive des familles",
+    "island": "Tallgrass",
+    "zone": "14.4",
+    "place": "Le point d’eau",
+    "x": 14211,
+    "z": 39405,
+    "text": "Le masque reste tourné vers le guerrier au brassard. Sur l’autre rive, les pêcheurs poursuivent leur travail."
+  },
+  {
+    "id": "F16",
+    "title": "Deux foulées",
+    "island": "Saltmarsh",
+    "zone": "12.1",
+    "place": "Les bayous",
+    "x": 19555,
+    "z": 35581,
+    "text": "La vase garde deux traces, un pied humain et une empreinte plus large. Un roseau brisé indique lequel est passé le premier."
+  },
+  {
+    "id": "F17",
+    "title": "Le tronc couché",
+    "island": "Saltmarsh",
+    "zone": "12.4",
+    "place": "Le delta",
+    "x": 22491,
+    "z": 35647,
+    "text": "Une guerrière traverse le chenal sur un tronc étroit. À mi-chemin, elle se retourne pour chercher le masque dans les roseaux."
+  },
+  {
+    "id": "F18",
+    "title": "La lance rendue",
+    "island": "Saltmarsh",
+    "zone": "12.2",
+    "place": "Bayou Cross",
+    "x": 22519,
+    "z": 32793,
+    "text": "La lance a glissé au sol. Le chasseur retient son bras le temps que son adversaire la ramasse."
+  },
+  {
+    "id": "F19",
+    "title": "La tresse vide",
+    "island": "Saltmarsh",
+    "zone": "12.3",
+    "place": "La raffinerie",
+    "x": 19361,
+    "z": 32373,
+    "text": "Deux guerriers lèvent le brassard d’une compagne au-dessus de l’eau. Les traits du graveur la montrent debout entre eux, telle qu’ils s’en souviennent."
+  },
+  {
+    "id": "F20",
+    "title": "La part du guerrier",
+    "island": "Saltmarsh",
+    "zone": "12.1",
+    "place": "Les bayous",
+    "x": 19519,
+    "z": 35605,
+    "text": "Une main humaine et une main griffue creusent chacune un trait dans la pierre. Les Tahren gravent le guerrier à la même hauteur que son chasseur."
+  },
+  {
+    "id": "F21",
+    "title": "Deux descentes",
+    "island": "Redmesa",
+    "zone": "1S.1",
+    "place": "Désert ouvert et canyons",
+    "x": 5755,
+    "z": 32191,
+    "text": "Bien des saisons ont passé. Deux vaisseaux descendent aux deux extrémités du canyon. Leurs coques portent des marques différentes."
+  },
+  {
+    "id": "F22",
+    "title": "La fourche",
+    "island": "Redmesa",
+    "zone": "1S.2",
+    "place": "La Route 9",
+    "x": 9147,
+    "z": 40775,
+    "text": "Un clan plante une enseigne fourchue dans le sable. Sa longue ombre barre le passage entre les parois."
+  },
+  {
+    "id": "F23",
+    "title": "L’anneau",
+    "island": "Redmesa",
+    "zone": "1S.4",
+    "place": "Mine et Speedway",
+    "x": 11759,
+    "z": 31271,
+    "text": "D’autres Yautja arrivent avec une hampe terminée par un anneau. Ils s’arrêtent devant la première empreinte."
+  },
+  {
+    "id": "F24",
+    "title": "Le défilé",
+    "island": "Redmesa",
+    "zone": "1S.6",
+    "place": "Sous-sols du désert",
+    "x": 7145,
+    "z": 44285,
+    "text": "De part et d’autre du ravin, deux masques se font face. Chacun désigne la même vallée derrière lui."
+  },
+  {
+    "id": "F25",
+    "title": "La borne fendue",
+    "island": "Redmesa",
+    "zone": "1S.3",
+    "place": "Dustwater",
+    "x": 9041,
+    "z": 35243,
+    "text": "La pierre qui portait la fourche gît fendue. Des traces profondes passent sur ses deux moitiés."
+  },
+  {
+    "id": "F26",
+    "title": "Entre les pins",
+    "island": "Hollowpine",
+    "zone": "2.1",
+    "place": "Forêt de pins",
+    "x": 8819,
+    "z": 7989,
+    "text": "Sous les branches, deux files de chasseurs avancent lances basses. Au milieu de la gravure, les pointes se rencontrent."
+  },
+  {
+    "id": "F27",
+    "title": "La hampe tombée",
+    "island": "Hollowpine",
+    "zone": "2.2",
+    "place": "Montagne et lac",
+    "x": 21607,
+    "z": 8421,
+    "text": "Un masque repose dans les aiguilles de pin. À côté de lui, l’enseigne fourchue ne se dresse plus."
+  },
+  {
+    "id": "F28",
+    "title": "L’autre versant",
+    "island": "Hollowpine",
+    "zone": "2.3",
+    "place": "Maple Hollow, zone résidentielle",
+    "x": 17179,
+    "z": 17205,
+    "text": "Sur l’autre versant, un chasseur du clan à l’anneau est tombé. Son compagnon a disposé sa lance le long de son bras."
+  },
+  {
+    "id": "F29",
+    "title": "Les deux cortèges",
+    "island": "Hollowpine",
+    "zone": "2.7",
+    "place": "Harvest Flats, zone agricole",
+    "x": 9599,
+    "z": 17579,
+    "text": "Sur deux crêtes, des chasseurs portent les leurs. D’une file à l’autre, le graveur a répété les mêmes épaules courbées."
+  },
+  {
+    "id": "F30",
+    "title": "La dalle des masques",
+    "island": "Hollowpine",
+    "zone": "2.6",
+    "place": "Parc de Maple Hollow",
+    "x": 18981,
+    "z": 18213,
+    "text": "Deux masques funéraires se font face sur une dalle. Entre eux, la pierre est polie par le passage des mains."
+  },
+  {
+    "id": "F31",
+    "title": "Celle qui vient seule",
+    "island": "Ember",
+    "zone": "3.1",
+    "place": "Le volcan",
+    "x": 27127,
+    "z": 34101,
+    "text": "Une Yautja sort seule de la grotte du volcan. Un fermoir en croissant fendu retient les tresses sur son épaule."
+  },
+  {
+    "id": "F32",
+    "title": "La lance en travers",
+    "island": "Ember",
+    "zone": "3.4",
+    "place": "L’observatoire du volcan",
+    "x": 27627,
+    "z": 34501,
+    "text": "La gardienne couche sa lance sur la faille. Pour approcher, chaque chef doit laisser son arme derrière lui."
+  },
+  {
+    "id": "F33",
+    "title": "Au ras du soufre",
+    "island": "Ember",
+    "zone": "3.2",
+    "place": "Sulfur Springs et la géothermie",
+    "x": 29297,
+    "z": 35663,
+    "text": "Dans les vapeurs, les deux enseignes s’inclinent. Leurs pointes arrivent à la même hauteur."
+  },
+  {
+    "id": "F34",
+    "title": "Une poignée de terre",
+    "island": "Ember",
+    "zone": "3.3",
+    "place": "Le Vieux Port",
+    "x": 28543,
+    "z": 32159,
+    "text": "La gardienne ramasse les cailloux rouges du volcan. Sa main ouverte montre aux deux chefs une seule poignée de terre."
+  },
+  {
+    "id": "F35",
+    "title": "Les paumes vides",
+    "island": "Ember",
+    "zone": "3.1",
+    "place": "Le volcan",
+    "x": 27117,
+    "z": 34133,
+    "text": "Chaque chef tourne ses paumes vers elle. Pour la première fois depuis le canyon, aucun ne tient de lance."
+  },
+  {
+    "id": "F36",
+    "title": "La traversée blanche",
+    "island": "Frost Isle",
+    "zone": "13.1",
+    "place": "Northwick",
+    "x": 20695,
+    "z": 3949,
+    "text": "Sur la côte prise par le gel, la gardienne porte les deux enseignes. Les porteurs marchent derrière elle."
+  },
+  {
+    "id": "F37",
+    "title": "Au pied de la glace",
+    "island": "Frost Isle",
+    "zone": "13.3",
+    "place": "Le glacier",
+    "x": 16713,
+    "z": 2019,
+    "text": "Les Yautja déposent la fourche et l’anneau côte à côte. La glace qui les domine ne porte aucune marque de clan."
+  },
+  {
+    "id": "F38",
+    "title": "Les pistes libres",
+    "island": "Frost Isle",
+    "zone": "13.2",
+    "place": "La station polaire",
+    "x": 23967,
+    "z": 1693,
+    "text": "Deux pistes entrent dans la même vallée. Chaque groupe suit sa propre proie sous le regard de la gardienne."
+  },
+  {
+    "id": "F39",
+    "title": "La loi des îles",
+    "island": "Frost Isle",
+    "zone": "13.3",
+    "place": "Le glacier",
+    "x": 16671,
+    "z": 2023,
+    "text": "Les îles reposent dans deux paumes ouvertes. Tous les clans pourront y chasser selon le code. Aucun ne les possédera."
+  },
+  {
+    "id": "F40",
+    "title": "Terrain commun",
+    "island": "Frost Isle",
+    "zone": "13.1",
+    "place": "Northwick",
+    "x": 20715,
+    "z": 3987,
+    "text": "Deux files passent devant la gardienne pour entrer sur le terrain commun. La dalle n’a qu’un seuil."
+  },
+  {
+    "id": "F41",
+    "title": "Les filets secs",
+    "island": "Calder",
+    "zone": "4.2",
+    "place": "Old Harbor",
+    "x": 36843,
+    "z": 28387,
+    "text": "Bien plus tard, les filets pendent encore aux séchoirs. Aucun pêcheur ne vient les rentrer."
+  },
+  {
+    "id": "F42",
+    "title": "Les coupes fendues",
+    "island": "Calder",
+    "zone": "4.7",
+    "place": "Little Harbor",
+    "x": 33165,
+    "z": 27171,
+    "text": "Sur le quai, trois coupes d’argile ont perdu leur bord. À côté, le graveur a laissé vides les places des convives."
+  },
+  {
+    "id": "F43",
+    "title": "La corde",
+    "island": "Calder",
+    "zone": "4.8",
+    "place": "Riverside",
+    "x": 34967,
+    "z": 27861,
+    "text": "La marée reprend une corde d’amarrage. L’extrémité qui retenait la barque disparaît hors de la pierre."
+  },
+  {
+    "id": "F44",
+    "title": "Les maisons ouvertes",
+    "island": "Calder",
+    "zone": "4.9",
+    "place": "Les collines du nord, le lac et le barrage",
+    "x": 35941,
+    "z": 19415,
+    "text": "Des racines montent entre les maisons des Tahren. La pierre garde le contour des portes, sans dire où leurs habitants sont allés."
+  },
+  {
+    "id": "F45",
+    "title": "Sous les fougères",
+    "island": "Calder",
+    "zone": "4.4",
+    "place": "Commons Park",
+    "x": 34675,
+    "z": 26641,
+    "text": "Les fougères ont recouvert les premières marches. Les humains ont oublié le chemin de l’autel."
+  },
+  {
+    "id": "F46",
+    "title": "Les pagaies",
+    "island": "Îlot du Navigateur",
+    "zone": "navigator",
+    "place": "Îlot du Navigateur",
+    "x": 41979,
+    "z": 27407,
+    "text": "Sur un îlot, deux pagaies demeurent sous une dalle couchée. Leurs manches ont pris la forme des mains absentes."
+  },
+  {
+    "id": "F47",
+    "title": "Le lichen écarté",
+    "island": "Les Brisants",
+    "zone": "breakwater",
+    "place": "Les Brisants",
+    "x": 32637,
+    "z": 38299,
+    "text": "Des doigts griffus écartent le lichen. Ils retrouvent sous la mousse l’entaille laissée par une main humaine."
+  },
+  {
+    "id": "F48",
+    "title": "La plage vide",
+    "island": "Rocher aux Mouettes",
+    "zone": "gull-rock",
+    "place": "Rocher aux Mouettes",
+    "x": 40861,
+    "z": 37241,
+    "text": "Des empreintes yautja suivent seules la grève. La dernière s’enfonce au pied des marches."
+  },
+  {
+    "id": "F49",
+    "title": "Les retours",
+    "island": "Les Cendres",
+    "zone": "cinder-rocks",
+    "place": "Les Cendres",
+    "x": 30397,
+    "z": 38221,
+    "text": "Autour d’une empreinte humaine usée, plusieurs mains griffues se superposent. Les chasseurs sont revenus, génération après génération."
+  },
+  {
+    "id": "F50",
+    "title": "Sœur-de-Pierre",
+    "island": "Petite Ember",
+    "zone": "little-ember",
+    "place": "Petite Ember",
+    "x": 24179,
+    "z": 29793,
+    "text": "Le fermoir en croissant fendu reparaît sur l’épaule de la gardienne. Ciseau en main, Sœur-de-Pierre nous regarde. Elle est encore très jeune."
+  }
+]

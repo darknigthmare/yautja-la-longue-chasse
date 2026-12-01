@@ -1,0 +1,162 @@
+[
+  {
+    "site": 1,
+    "region": "Okavango",
+    "title": "La saison des hippopotames",
+    "mark": "dents d'hippopotame gravées sous le baobab",
+    "plate": "registre-01-okavango.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 2,
+    "region": "Sundarbans",
+    "title": "La marée de Tarak",
+    "mark": "lame rouillée dans les racines",
+    "plate": "registre-02-sundarbans.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 3,
+    "region": "Pantanal",
+    "title": "Le grand feu",
+    "mark": "crâne noirci dans une termitière",
+    "plate": "registre-03-pantanal.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 4,
+    "region": "Kimberley",
+    "title": "Les peintures",
+    "mark": "gravure dans l'abri sous roche (T-AN-04)",
+    "plate": "registre-04-kimberley.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 5,
+    "region": "Everglades",
+    "title": "Le marais des pirates",
+    "mark": "sabre ancien dans l'épave d'une barque",
+    "plate": "registre-05-everglades.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 6,
+    "region": "Carpates",
+    "title": "L'hiver du loup",
+    "mark": "crâne de loup gravé dans la grotte",
+    "plate": "registre-06-carpates.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 7,
+    "region": "Congo",
+    "title": "Les porteurs",
+    "mark": "disque ancien dans le lit de la rivière",
+    "plate": "registre-07-congo.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 8,
+    "region": "Bornéo",
+    "title": "La chasse sans sol",
+    "mark": "marque taillée à la cime d'un arbre géant",
+    "plate": "registre-08-borneo.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 9,
+    "region": "Nouvelle-Guinée",
+    "title": "Les crêtes",
+    "mark": "plaque d'unité ancienne dans la mine",
+    "plate": "registre-09-nouvelle-guinee.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 10,
+    "region": "Kamtchatka",
+    "title": "Le chasseur et l'ours",
+    "mark": "crâne d'ours gravé près des geysers",
+    "plate": "registre-10-kamtchatka.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 11,
+    "region": "Namib",
+    "title": "Le naufrage",
+    "mark": "trophée ancien dans l'épave (T-AN-11)",
+    "plate": "registre-11-namib.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 12,
+    "region": "Tibesti",
+    "title": "Les caravanes",
+    "mark": "lance ancienne dans une grotte",
+    "plate": "registre-12-tibesti.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 13,
+    "region": "Gobi",
+    "title": "Les cavaliers",
+    "mark": "pointe de flèche gardée dans un cairn",
+    "plate": "registre-13-gobi.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 14,
+    "region": "Alang",
+    "title": "Le cimetière de navires",
+    "mark": "rien : c'est au joueur d'y laisser la première marque",
+    "plate": "registre-14-alang.webp",
+    "kind": "first-mark"
+  },
+  {
+    "site": 15,
+    "region": "Mustang",
+    "title": "Les grottes peintes",
+    "mark": "gravures (T-CT-15B)",
+    "plate": "registre-15-mustang.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 16,
+    "region": "Altiplano",
+    "title": "Le miroir",
+    "mark": "lame plantée dans le salar",
+    "plate": "registre-16-altiplano.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 17,
+    "region": "Brooks Range",
+    "title": "Le soleil qui ne se couche pas",
+    "mark": "crâne de grizzly dans le lodge (T-AN-17)",
+    "plate": "registre-17-brooks-range.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 18,
+    "region": "Iakoutie",
+    "title": "Le grand froid",
+    "mark": "son masque gelé dans le permafrost (récupérable en E4)",
+    "plate": "registre-18-iakoutie.webp",
+    "kind": "historical"
+  },
+  {
+    "site": 19,
+    "region": "Norilsk",
+    "title": null,
+    "mark": "—",
+    "plate": "registre-19-norilsk.webp",
+    "kind": "no-record"
+  },
+  {
+    "site": 20,
+    "region": "Patagonie",
+    "title": "La dernière chasse de l'Ancien",
+    "mark": "sa marque au sommet du champ de glace (T-AN-20)",
+    "plate": "registre-20-patagonie.webp",
+    "kind": "historical"
+  }
+]
