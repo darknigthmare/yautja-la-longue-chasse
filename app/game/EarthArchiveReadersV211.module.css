@@ -1,0 +1,31 @@
+.reader {
+  --ink: #d2ab79;
+  min-width: 0;
+  border: 1px solid #5d5040;
+  border-radius: .35rem;
+  background: #151815;
+  color: #e8e9dd;
+}
+.reader[data-style="patient"] { --ink: #a1cca9; border-color: #465d50; }
+.reader > summary { padding: .65rem .85rem; cursor: pointer; color: var(--ink); font-weight: 700; }
+.reader > summary > span { display: inline-block; margin-left: .45rem; vertical-align: middle; }
+.reader small { display: block; color: #bac4b8; font-size: .75rem; line-height: 1.45; font-weight: 400; }
+.body { padding: 0 .85rem .85rem; }
+.plate { margin: 0; border: 1px solid #424b42; background: #101610; overflow: hidden; }
+.plate > img { display: block; width: 100%; height: auto; max-height: 26rem; aspect-ratio: 3/2; object-fit: contain; background: #0b0e0b; }
+.plate figcaption { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .5rem 1rem; padding: .75rem .9rem; border-top: 1px solid #424b42; }
+.plate figcaption small { color: var(--ink); }
+.plate h3, .plate p { margin: 0; }
+.plate p { max-width: 43ch; line-height: 1.4; font-size: .86rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.controls button { padding: .45rem .75rem; border: 1px solid #687768; color: #edf0df; background: #243029; border-radius: .2rem; cursor: pointer; font: inherit; }
+.controls button[aria-pressed="true"], .controls button[aria-expanded="true"] { border-color: var(--ink); color: var(--ink); }
+.controls button:focus-visible, .reader summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sites, .envelopes { list-style: none; padding: 0; margin: .85rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .4rem; }
+.sites li, .envelopes li { display: grid; align-content: center; gap: .2rem; padding: .45rem .6rem; border: 1px solid #404a40; min-width: 0; }
+.sites .recovered, .envelopes .recovered { border-color: var(--ink); }
+.envelopes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+.envelopes img { display: block; width: 100%; height: 4.5rem; object-fit: cover; }
+.gifts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .45rem; padding: 0; margin: .6rem 0 0; list-style: none; }
+.gifts li { display: grid; align-content: start; gap: .25rem; color: #e6d3ae; font-size: .8rem; }
+.gifts img { display: block; width: 100%; height: auto; border: 1px solid #404a40; }

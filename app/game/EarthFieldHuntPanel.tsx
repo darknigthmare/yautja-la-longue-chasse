@@ -6,6 +6,7 @@ import {
   type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction,
 } from "./systems/earthFieldHunts";
 import type { EarthFieldJournal } from "./systems/earthFieldJournal";
+import EarthGiftIndexV211 from "./EarthGiftIndexV211";
 import { EarthSign } from "./EarthInstrumentsV210";
 import styles from "./EarthFieldPanel.module.css";
 
@@ -35,6 +36,7 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
     <p role="status" data-earth-hunt-cue>
       {state.lastEvent} {state.phase === "duel" ? earthHuntCue(hunt, state) : ""}
     </p>
+    {hunt.sourceId === "T-CT-19A" && actions.includes("spare") && <EarthGiftIndexV211 />}
     <div className={styles.actions}>
       {actions.map(action => <button type="button" key={action} className="alien-button"
         disabled={blocked} data-earth-hunt-action={action} onClick={() => onAction(action)}>

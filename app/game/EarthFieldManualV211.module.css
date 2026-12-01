@@ -1,0 +1,25 @@
+.manual { min-width:0; padding:.75rem .95rem; border:1px solid #41645c; border-radius:.5rem; background:#10221e; color:#eef9f2; }
+.manual summary { cursor:pointer; font-weight:700; line-height:1.5; color:#eed6a8; }
+.manual summary:focus-visible { outline:2px solid #e2fbe8; outline-offset:3px; }
+.manual section { display:grid; gap:.65rem; margin-top:1rem; }
+.manual h3,.manual p,.manual figure,.gestures { margin:0; }
+.manual h3 { font-size:1.05rem; color:#f3e0b4; }
+.manual p { line-height:1.5; color:#d3dfd8; max-width:65ch; }
+.gestures,.hive { display:grid; gap:.65rem; padding:0; }
+.gestures { grid-template-columns:repeat(auto-fit,minmax(min(100%, 7rem),1fr)); list-style:none; }
+.gestures li,.hive figure { min-width:0; overflow:hidden; background:#0a1413; border:1px solid #3b5349; border-radius:.25rem; }
+.hand,.scene { display:block; width:100%; height:auto; object-fit:cover; }
+.hand { aspect-ratio:1; }
+.name { display:flex; align-items:center; gap:.35rem; padding:.4rem; font-size:.88rem; font-weight:600; }
+.name img { flex:none; }
+.hive { grid-template-columns:repeat(auto-fit,minmax(min(100%, 11rem),1fr)); }
+.scene { aspect-ratio:320/572; }
+.hive figure { display:grid; grid-template-columns:minmax(5.5rem, 42%) minmax(0, 1fr); align-items:center; }
+.hive figcaption { display:grid; gap:.35rem; padding:.6rem; line-height:1.4; }
+.hive figcaption span { color:#cbdbce; font-size:.88rem; }
+.threshold { display:block; width:min(100%, 9rem); aspect-ratio:8; margin-top:.15rem; background:url("/game/interface/v210/earth-interface/jauge-cadre.webp") center/100% 100% no-repeat; }
+.threshold img { display:block; width:100%; height:100%; }
+@media (max-width:32rem) {
+  .hive { grid-template-columns:1fr; }
+  .hive figure { display:grid; grid-template-columns:minmax(6rem, 36%) minmax(0, 1fr); align-items:center; }
+}
