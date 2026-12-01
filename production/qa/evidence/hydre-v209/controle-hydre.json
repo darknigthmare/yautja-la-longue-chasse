@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "lockedHidden": true,
+    "scannedGate": true,
+    "keyboardExpand": true,
+    "initialStates": true,
+    "namedPlates": true,
+    "feintEmpty": true,
+    "feintFull": true,
+    "independent": true,
+    "partialGeometry": true,
+    "mobileFit": true,
+    "otherEntryHidden": true,
+    "bounds": true,
+    "nonPercentInput": true
+  },
+  "errors": [],
+  "missingHydraAssets": [],
+  "otherAssetsAbsentFromSparseCheckout": []
+}

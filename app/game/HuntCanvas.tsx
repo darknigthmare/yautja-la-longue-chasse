@@ -40,7 +40,8 @@ import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
 import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
-import { HuntFieldReadout, HuntGlyph } from "./HuntFieldHud";
+import { FrostedFieldEdge, HuntFieldReadout, HuntGlyph, HuntWeaponIcon } from "./HuntFieldHud";
+import { drawSanctumPulse, type SanctumPulse } from "./sanctumPulse";
 import HuntCanopyHudV112 from "./HuntCanopyHudV112";
 import HuntRitualMeterV112 from "./HuntRitualMeterV112";
 import accessStyles from "./HuntAccessibilityV112.module.css";
@@ -940,6 +941,7 @@ interface GameState {
   trophyVictory: TrophyVictoryState | null;
   dropShip: DropShipState | null;
   scanPulse: number;
+  sanctumPulse?: SanctumPulse;
   wristcomp?: WristcompState;
   wristcompTrackPulse?: number;
   message: string;
@@ -1030,6 +1032,7 @@ interface UiSnapshot {
   plasmaLock: HuntPlasmaLock | null;
   plasmaChargeSeconds: number;
   plasmaJammed: boolean;
+  whiteoutAtPlayer: boolean;
   plasmaCooldownSeconds: number;
   trophyExtraction: number;
   trophyCue: TrophyRitualAction | null;
@@ -1159,6 +1162,7 @@ const EMPTY_UI: UiSnapshot = {
   plasmaLock: null,
   plasmaChargeSeconds: 0,
   plasmaJammed: false,
+  whiteoutAtPlayer: false,
   plasmaCooldownSeconds: 0,
   trophyExtraction: 0,
   trophyCue: null,
@@ -2796,6 +2800,7 @@ function restoreCheckpoint(
     scanNodes: checkpoint.scanNodes.map((node) => ({ ...node })),
     wristcomp: checkpoint.wristcomp,
     wristcompTrackPulse: 0,
+    sanctumPulse: undefined,
     recoveryNodes: checkpoint.recoveryNodes.map((node) => ({ ...node })),
     purgeConsoleNodes: checkpoint.purgeConsoleNodes.map((node) => ({
       ...node,
@@ -3455,6 +3460,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     plasmaLock: state.plasmaLock,
     plasmaChargeSeconds: state.energyWeaponsLocked ? 0 : state.player.weaponChargeSeconds,
     plasmaJammed: state.energyWeaponsLocked,
+    whiteoutAtPlayer: mission.id === ICE_MISSION_ID && state.world.hazards.some(hazard =>
+      hazard.kind === "whiteout" && overlaps(state.player, hazard) && isHazardActive(hazard, state.elapsed)),
     plasmaCooldownSeconds: state.player.weaponCooldown,
     climbing: state.player.climbing,
     gearSlots: state.arsenal.slots.map((slot) => ({
@@ -6543,6 +6550,7 @@ function renderGame(
     );
     context.stroke();
   }
+  if (state.sanctumPulse) drawSanctumPulse(context, state.sanctumPulse, state.elapsed, reducedMotion);
   if (state.wristcompTrackPulse) {
     const survey = WRISTCOMP_SCAN.tracks;
     const radius = reducedMotion ? survey.range : (1 - state.wristcompTrackPulse / survey.pulseSeconds) * survey.range;
@@ -10639,6 +10647,9 @@ function updateBoss(
         }
         break;
       case "energy-lock":
+        if (mission.id === "volcano-bad-blood" && effect.id === "sanctum-pulse") {
+          state.sanctumPulse = { x: boss.x + boss.width / 2, y: boss.y + boss.height / 2, startedAt: state.elapsed };
+        }
         announce(
           state,
           "Impulsion du sanctuaire : armes énergétiques verrouillées.",
@@ -13512,6 +13523,7 @@ export default function HuntCanvas({
       {/* Bloc : scène Canvas. Toute action reste doublée par un bouton DOM. */}
       <div style={styles.canvasFrame}>
         {firstHuntGuideEnabled && assetsReady && !missionOpeningOpen && !ui.paused && openingHint && <FirstHuntGuide hint={openingHint} bindings={activeBindings} collapsed={openingGuideCollapsed} onToggle={() => setOpeningGuideCollapsed(value => !value)} onReturnToPlay={() => canvasRef.current?.focus()} />}
+        <div style={{ position: "relative", width: styles.canvas.width, margin: "0 auto" }}>
         <canvas
           ref={canvasRef}
           className="hunt-canvas"
@@ -13541,6 +13553,7 @@ export default function HuntCanvas({
           onContextMenu={(event) => event.preventDefault()}
           style={{
             ...styles.canvas,
+            width: "100%",
             filter: highContrastVision
               ? "contrast(1.38) saturate(1.26) brightness(1.06)"
               : undefined,
@@ -13552,6 +13565,9 @@ export default function HuntCanvas({
           {" "}{controlActionShortcut("hunt.melee", activeBindings)} pour les lames.
           Les directions et la visée combinées aux lames déclenchent les techniques avancées.
         </canvas>
+        {ui.whiteoutAtPlayer && assetsReady && !missionOpeningOpen && !huntDialogOpen &&
+          ui.phase !== "dead" && ui.phase !== "finished" && <FrostedFieldEdge highContrast={highContrastVision} />}
+        </div>
 
         {!assetsReady ? (
           <div style={styles.loading} role="status" aria-live="polite">
@@ -13833,6 +13849,7 @@ export default function HuntCanvas({
             onPress={() => pressAction("melee")}
           />
           <ActionButton
+            weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weapon.id)}
             label={weapon.id === "smart-disc" && ui.smartDiscFlight === "outbound"
               ? "Rappeler le disque" : `${weapon.shortName}${ui.ammo >= 0 ? ` · ${ui.ammo}` : ""}`}
             shortcut={controlActionShortcut("hunt.weaponPrimary", activeBindings)}
@@ -13856,6 +13873,7 @@ export default function HuntCanvas({
           {loadout.weaponIds.map((weaponId, index) => (
             <ActionButton
               key={`${weaponId}-${index}`}
+              weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weaponId)}
               label={`Arme ${index + 1} · ${WEAPON_BY_ID[weaponId].shortName}`}
               shortcut={controlActionShortcut(
                 index === 0
@@ -14016,7 +14034,13 @@ function ResourceMeter({
   );
 }
 
+function sanctuaryWeapon(missionId: MissionDefinition["id"], jammed: boolean, weaponId: WeaponId) {
+  if (missionId !== "volcano-bad-blood") return undefined;
+  return { id: weaponId, shotLocked: jammed && WEAPON_BY_ID[weaponId].energyCost > 0 };
+}
+
 function ActionButton({
+  weaponIcon,
   label,
   shortcut,
   active = false,
@@ -14027,23 +14051,27 @@ function ActionButton({
   shortcut: string;
   active?: boolean;
   disabled?: boolean;
+  weaponIcon?: { id: WeaponId; shotLocked: boolean };
   onPress(): void;
 }) {
   return (
     <button
       type="button"
       className={presentationStyles.actionButton}
+      data-weapon-control={weaponIcon ? true : undefined}
       onClick={onPress}
       disabled={disabled}
       style={{
         ...styles.actionButton,
+        ...(weaponIcon ? { display: "grid", gridTemplateColumns: "auto minmax(0,1fr)", gap: "3px 6px", textAlign: "left" as const } : null),
         ...(active ? styles.actionButtonActive : null),
         ...(disabled ? styles.actionButtonDisabled : null),
       }}
       aria-pressed={active || undefined}
-      aria-label={`${label}, raccourci ${shortcut}`}
+      aria-label={`${label}${weaponIcon?.shotLocked ? ", lancement brouillé" : ""}, raccourci ${shortcut}`}
     >
-      <span>{label}</span>
+      {weaponIcon && <HuntWeaponIcon {...weaponIcon} />}
+      <span>{label}{weaponIcon?.shotLocked && <small className={presentationStyles.shotLocked}>Lancement brouillé</small>}</span>
       <kbd style={styles.kbd}>{shortcut}</kbd>
     </button>
   );

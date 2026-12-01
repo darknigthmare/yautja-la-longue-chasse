@@ -1,0 +1,28 @@
+[
+  {
+    "width": 390,
+    "preview": "kaail-survey",
+    "lockedPreview": "nivalis-hunt",
+    "confirmed": "pilgrim-relay",
+    "sealedAtManifest": true,
+    "journal": true,
+    "widths": [
+      390,
+      390
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "preview": "kaail-survey",
+    "lockedPreview": "nivalis-hunt",
+    "confirmed": "pilgrim-relay",
+    "sealedAtManifest": true,
+    "journal": true,
+    "widths": [
+      1440,
+      1440
+    ],
+    "errors": []
+  }
+]

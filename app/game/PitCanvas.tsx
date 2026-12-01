@@ -21,6 +21,8 @@ import {
 } from "./systems/pitBonusSessionV2";
 import { normalizePitHonorRouteV1, type PitHonorRouteRequestV1 } from "./systems/pitHonorGalleryV1";
 import { applyPitWorkbookPresentationClockV105 } from './systems/pitWorkbookPresentationClockV105';
+import PitTeamArenaV209, { type TeamArt } from "./PitTeamArenaV209";
+import { assistFighter, type PitTeamRound } from "./systems/pitTeamV209";
 import { PIT_WORKBOOK_COMBAT_RECIPE_V105 } from './systems/pitWorkbookCombatV105';
 import {PIT_WORKBOOK_COMBAT_RECIPE_V107} from './systems/pitWorkbookCombatV107';
 import {PIT_WORKBOOK_COMBAT_RECIPE_V109, PIT_WORKBOOK_FORWARD_THROW_V109, getPitWorkbookThrowPhaseV109} from './systems/pitWorkbookCombatV109';
@@ -1227,7 +1229,33 @@ function roundPresentationAnnouncement(presentation: PitRoundPresentationView, c
   return "";
 }
 
-export default function PitCanvas({
+export default function PitCanvas(props: PitCanvasProps) {
+  const [teamOpen, setTeamOpen] = useState(false);
+  if (teamOpen) return <PitTeamArenaV209 controlBindings={props.controlBindings} cpu={cpuInput} padInput={readGamepad}
+    highContrast={props.highContrast} reducedGore={props.reducedGore} paint={paintTeamBoutV209} onExit={() => setTeamOpen(false)} />;
+  return <PitDuelScreen {...props} onOpenTeam={() => setTeamOpen(true)} />;
+}
+
+function paintTeamBoutV209(canvas: HTMLCanvasElement, round: PitTeamRound, art: TeamArt, highContrast: boolean, reducedGore: boolean) {
+  const c = round.combat;
+  const camera = advancePitPresentationCamera(null, c, { reducedMotion: true });
+  const view = { ...createPitRoundPresentation(c), phase: "fight" as const, blocksSimulation: false };
+  drawArena(canvas, c, camera, highContrast, reducedGore, false, null, null, art[0], art[1], true, view, true, art[2], art[3]);
+  canvas.dataset.pitTeamBodyArt = c.fighters.map(fighter => getPitCombatBitmapFighterArtStatus(art[0], fighter)).join(",");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const arena = PIT_ARENAS[c.arenaId];
+  ctx.save();
+  applyPitPresentationCamera(ctx, arena.width, arena.height, camera);
+  for (const slot of [0, 1] as const) {
+    const helper = assistFighter(round, slot);
+    if (helper) drawPitCombatBitmapFighter(ctx, art[0], helper, arena.groundY, { highContrast, simulationFrame: c.frame, combat: c, reducedMotion: true });
+  }
+  ctx.restore();
+}
+
+function PitDuelScreen({
+  onOpenTeam,
   initialLeftId,
   initialHonorRoute,
   bonusRecordOwnerCreatedAt,
@@ -1252,7 +1280,7 @@ export default function PitCanvas({
   onRunTransition,
   lastReplay = null,
   personalFighterV147 = null,
-}: PitCanvasProps) {
+}: PitCanvasProps & { onOpenTeam: () => void }) {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -3792,6 +3820,8 @@ export default function PitCanvas({
           <div><span className={styles.eyebrow}>RITUELS DE COMBAT</span><h2 id="pit-title">THE PIT</h2></div>
           <p className={styles.selectionPopulation}>{PIT_VERSUS_FIGHTER_IDS.length} chasseurs <span>· {PIT_ARENA_IDS.length} arènes</span></p>
           <div className={styles.selectionHeaderActions}>
+            {!narrativeEncounter && !initialHonorRoute && !masksBrokenPractice && <button type="button" className={styles.utilityButton}
+              data-pit-team-open onClick={onOpenTeam}>Combat d’équipe</button>}
             {onOpenCharacterChronicle ? <button type="button" className={styles.utilityButton} data-pit-character-chronicle-open onClick={() => onOpenCharacterChronicle(leftId)}>Chronique du chasseur</button> : null}
             {onOpenMasksBrokenPrologue && (
               <button type="button" className={styles.utilityButton} data-pit-masks-prologue-open onClick={onOpenMasksBrokenPrologue}>Les Masques Brisés</button>

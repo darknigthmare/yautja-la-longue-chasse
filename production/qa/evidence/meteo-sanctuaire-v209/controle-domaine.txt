@@ -1,0 +1,34 @@
+✔ the eight world blueprints are internally valid and register all four physical routes (3.790836ms)
+✔ safe ground resolution is nearest, bounded and deterministic on all eight worlds (11.928707ms)
+✔ safe checkpoints stay ordered between insertion and arena for every hazard cycle (3.380064ms)
+✔ wind, scent, tracks, mud and traps remain deterministic (148.723666ms)
+✔ Acheron vacuum, cover occlusion and alert leashes respect level logic (0.700009ms)
+✔ AI progresses through suspicion, search, coordination, cover and flight (0.95151ms)
+✔ a relayed AI alert immediately turns an isolated patrol into a real search (0.509411ms)
+✔ AI coordination factions group only plausible allies (0.315387ms)
+✔ regular attacks start a deterministic immobilizing telegraph instead of executing immediately (0.481979ms)
+✔ regular attacks execute only after expiry and retain cooldown after a dodge (0.329278ms)
+✔ restraint cancels a pending regular attack without erasing its cooldown (0.272542ms)
+✔ the five hunter weapons resolve to deterministic and distinct runtime identities (0.525595ms)
+✔ Plasmacaster and bow charge alter damage and resources coherently (0.397411ms)
+✔ Smart Disc flight switches to guidance and cannot overshoot its hunter (0.424742ms)
+✔ hunter splash damage is finite and strongly attenuated by cover (0.24489ms)
+✔ AI investigates track and scent evidence instead of knowing the live target (0.353945ms)
+✔ boss mechanics expose their mission-specific deterministic loops (4.039041ms)
+✔ HuntCanvas wires every biome, hunt signal, AI brain, boss loop and V4 prey sprite (35.522563ms)
+✔ native audio decoy pulses identify their single physical emitter (0.538355ms)
+✔ four wild Apex pursue the emitter for four seconds without rearming on repeated pulses (1.068767ms)
+✔ trained hunters, vacuum guardian and Hive Mind memory keep their Bible-specific rules (0.669172ms)
+✔ the Canvas scan, normal gear update, encounter movement and checkpoints use the decoy rule (4.118361ms)
+✔ all 22 authored world kinds paint inside the simulated geometry (6.699639ms)
+✔ warning geometry differs from active contact and inactive hazards issue no effect commands (1.403936ms)
+✔ reduced motion fixes effect geometry while snow responds to live wind in standard mode (2.808032ms)
+✔ mud sprays draw six droplets only during the native footprint window (0.255595ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2059.328875

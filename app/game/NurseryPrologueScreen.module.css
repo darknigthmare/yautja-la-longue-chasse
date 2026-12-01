@@ -19,3 +19,6 @@
 .cohortControls button{min-width:44px;touch-action:none}
 .cohort .cohortKeys{grid-column:1/-1;font-size:12px;color:#d6ac89}
 @media(max-width:650px){.cohort{grid-template-columns:minmax(0,1fr);padding:10px}.cohortControls button:last-child{flex:1}}
+.cohortDialogue { display: flex; align-items: center; gap: .65rem; }
+.cohort .cohortDialogue .cohortReply { margin: 0; }
+.cohortPortrait { flex: none; width: clamp(40px, 8vw, 64px); height: auto; aspect-ratio: 384 / 464; border: 1px solid #906443; border-radius: 2px; }

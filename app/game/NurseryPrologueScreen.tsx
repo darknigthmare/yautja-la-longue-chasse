@@ -309,7 +309,10 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
 
   const cohortStop = cohort && cohort.steps !== 7 ? NURSERY_COHORT_STOPS[cohort.steps] : undefined;
   const cohortInteraction = cohort && nurseryCohortInteraction(cohort);
-  const cohortReply = cohort && (cohort.choice ? NURSERY_COHORT_CHOICES[cohort.choice].reply : NURSERY_COHORT_STOPS[cohort.steps - 1]?.reply);
+  const lastStop = cohort && NURSERY_COHORT_STOPS[cohort.steps - 1];
+  const cohortReply = cohort?.choice ? NURSERY_COHORT_CHOICES[cohort.choice].reply : lastStop?.reply;
+  const interlocutor = cohort?.choice === "review" ? "Harek" : cohort?.choice === "help" ? "Yena" : lastStop?.label;
+  const namedInterlocutor = interlocutor === "Harek" || interlocutor === "Yena" || interlocutor === "Tov" || interlocutor === "Saar";
 
   return <section ref={rootRef} className={styles.screen} data-nursery-prologue data-nursery-hud="false" data-reduced-motion={reducedMotion}>
     <header className={styles.toolbar}><span>Prologue · La nurserie</span><div>
@@ -392,7 +395,11 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       <div>
         <h2>Le filet et les visages</h2>
         <p role="status">{cohortStop?.prompt}{cohort.steps === 6 && !cohort.choice && " · Avant de sortir, tu peux revenir auprès de Harek ou de Yena."}</p>
-        {cohortReply && <p className={styles.cohortReply} aria-live="polite">{cohortReply}</p>}
+        {cohortReply && <div className={styles.cohortDialogue} aria-live="polite">
+          {namedInterlocutor && <img className={styles.cohortPortrait} src={`/game/portraits/cohorte/${interlocutor.toLowerCase()}.webp`}
+            width={64} height={78} alt="" data-cohort-speaker={interlocutor} />}
+          <p className={styles.cohortReply}>{cohortReply}</p>
+        </div>}
       </div>
       <div className={styles.cohortControls}>
         {touchButton("left", "←", "Marcher vers la gauche")}

@@ -39,9 +39,10 @@ import { controlActionShortcut } from "./controlBindingLabels";
 import {
   acknowledgeYouthCityStopV172, actYouthCityStreetM003, advanceYouthCityGuideM003, completeYouthCityEncounterM003, nextYouthCityStopV172, startYouthCityErrandV172,
   visitYouthCityHearthM003, youthCityAdmissionReadyM003, youthCityCarriesPieceV172, youthCityGuidePendingM003, youthCityStreetPendingM003, youthCityStreetRecoveredM003,
-  youthCityDeliveryClearedV176, youthCityDeliveryPositionV176, walkYouthCityDeliveryV176, YOUTH_CITY_ROUTES_V172, YOUTH_CITY_STOPS_V172,
+  youthCityDeliveryClearedV176, youthCityDeliveryPositionV176, walkYouthCityDeliveryV176, YOUTH_CITY_STOPS_V172,
   type YouthCityDeliveryStepV176, type YouthCityRouteV172, type YouthCityStopV172,
 } from "./systems/youthCityErrandV172";
+import HomeworldLocalMapM003, { cityWaymarksM003, cityWaymarkStatusM003 } from "./HomeworldLocalMapM003";
 import YouthCityForgeDetourV176 from "./YouthCityForgeDetourV176";
 import HomeworldTownBellO6 from "./HomeworldTownBellO6";
 import { beginRivalRaceO6, rivalRaceCanStartO6, type RivalRaceRecordO6 } from "./systems/originRivalRaceO6";
@@ -215,12 +216,6 @@ export interface HomeworldHubProps {
   onExpedition?(id: HomeworldPlayableRegionId): void;
   onNotify(message: string): void;
 }
-const cityWaymarksM003 = [
-  { stop: "kennel", glyph: "kennel", place: "Chenil" },
-  { stop: "memory-service", glyph: "archives", place: "Archives" },
-  { stop: "training-service", glyph: "hearth", place: "Foyer" },
-] as const;
-
 const sceneSourcesV77=[...HOMEWORLD_ARCHIVIST_SCENE_SOURCES_V111.map(source=>({...source,kind:'scene' as const})),...(archivePlaqueArtAdmittedV109()?[{src:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.src,sourceWidth:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.width,sourceHeight:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.height,kind:'scene' as const}]:[]),...HOMEWORLD_SCENE_ASSETS_V76,...HOMEWORLD_CONNECTOR_SCENE_SOURCES_V82,...HOMEWORLD_LIFT_CABIN_SCENE_SOURCES_V82,...HOMEWORLD_BACKDROP_SCENE_SOURCES_V82,...HOMEWORLD_CNTLIP_HOST_ASSETS_V77,...HOMEWORLD_CITY_NATIVE_SCENE_SOURCES_V78,...HOMEWORLD_CIVIC_SCENE_SOURCES_V80,...HOMEWORLD_NATIVE_SCENE_SOURCES_V81,...HOMEWORLD_STREET_DECOR_SCENE_SOURCES_V83,...HOMEWORLD_STREET_DECOR_SCENE_SOURCES_V84,...HOMEWORLD_LAVA_NATIVE_SOURCES_V77.map(source=>({src:source.src,sourceWidth:source.width,sourceHeight:source.height,kind:'scene' as const}))];
 
 function pointInCurrentSpace(actor: { x: number; y: number }, room: HomeworldInteriorV64 | null, levelId: HomeworldLevelV77): HomeworldPoint | null {
@@ -1951,10 +1946,8 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           : saarPose?.waiting ? "Reviens sur le parvis, près de Saar, pour rejoindre le degré monumental."
             : "Suis Saar jusqu’au degré monumental de l’acropole."}
       </p>}
-      {!interior && <div className={styles.minimap} role="img" aria-label={`Plan de la cité : ${progress.visitedDistrictIds.length} quartiers visités sur ${HOMEWORLD_DISTRICTS.length}. Position : ${district?.name ?? "liaison"}.`}>
-        {HOMEWORLD_DISTRICTS_V77.filter(entry => entry.levelId === levelIdV77).map(entry => <i key={entry.id} className={styles.mapDistrict} data-visited={progress.visitedDistrictIds.includes(entry.id)} style={{ left: `${entry.x / HOMEWORLD_WORLD_V77.width * 100}%`, top: `${entry.y / HOMEWORLD_WORLD_V77.height * 100}%`, width: `${entry.width / HOMEWORLD_WORLD_V77.width * 100}%`, height: `${entry.height / HOMEWORLD_WORLD_V77.height * 100}%` }} />)}
-        <i className={styles.mapActor} style={{ left: `${actor.x / HOMEWORLD_WORLD_V77.width * 100}%`, top: `${actor.y / HOMEWORLD_WORLD_V77.height * 100}%` }} />
-      </div>}
+      {!interior && <HomeworldLocalMapM003 levelId={levelIdV77} districtName={district?.name}
+        visitedDistrictIds={progress.visitedDistrictIds} actor={actor} errand={youthWelcome ? youthCityErrand : undefined} />}
       {interactionLabel && !blocked && <button className={styles.prompt} type="button" onClick={interact} data-homeworld-door-id={townBellAction || horizonAction || twilightAction || workshopAtPost || saarMark || youthCityPlaceAction || streetAction ? undefined : nearestDoor?.id} data-o6-town-action={townBellAction} data-o6-horizon-action={horizonAction} data-o6-twilight-action={twilightAction} data-o6-rival-admission={workshopAtPost && rivalRaceAvailable || undefined} data-o6-little-trail-admission={workshopAtPost && littleTrailAvailable || undefined} data-homeworld-saar-action={saarMark ? true : undefined} data-r2-m003-street-action={streetAction?.kind} data-r2-m003-place={youthCityPlaceAction?.kind} data-homeworld-interior-target={indoorTarget?.kind}><kbd>{controlActionShortcut("hunt.interact", bindings)} / A</kbd>{!townBellAction && !horizonAction && !twilightAction && !workshopAtPost && youthWelcome && nearest?.kind === "ship" && !nearestDoor ? "Quais du clan" : interactionLabel}</button>}
       {cntlipV77.effects.peripheralOpacity>0&&<div aria-hidden="true" data-cntlip-sensory-v77={cntlipV77.ledger.state.activeDoses}
         style={{position:'absolute',inset:0,pointerEvents:'none',zIndex:4,opacity:cntlipV77.effects.peripheralOpacity,background:'radial-gradient(ellipse at center,transparent 38%,#96714b 100%)'}}/>}
@@ -1984,10 +1977,10 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
       <strong>Le chemin vers la cité</strong>
       <div aria-label="Panneaux de la cité" style={{display: "flex", flexWrap: "wrap", gap: 8}}>
         {cityWaymarksM003.map(({stop, glyph, place}) => {
-          const discovered = YOUTH_CITY_ROUTES_V172[youthCityErrand.route].slice(0, youthCityErrand.reached).some(id => id === stop);
+          const discovered = cityWaymarkStatusM003(youthCityErrand, stop);
           return <span key={stop} aria-current={youthCityStop === stop ? "step" : undefined}
             style={{display: "inline-flex", alignItems: "center", gap: 2, fontSize: ".8rem", color: discovered ? "#fae4b9" : undefined}}>
-            <img alt="" src={fieldGlyphsV208[glyph]} width={24} height={24} />{place}{discovered && <span aria-label="Repéré"> ✓</span>}
+            <img alt="" src={fieldGlyphsV208[glyph]} width={24} height={24} />{place}{discovered && <span aria-label={discovered} title={discovered}> ✓</span>}
           </span>;
         })}
       </div>

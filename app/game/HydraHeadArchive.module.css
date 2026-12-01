@@ -1,0 +1,15 @@
+.archive { max-width:30rem; min-width:0; margin:.6rem 0 .8rem; color:#e6dfcf; }
+.archive summary { width:fit-content; cursor:pointer; color:#e5c697; font-weight:650; padding:.35rem 0; }
+.archive > .instructions { color:#c2c8bb; margin:.3rem 0 .7rem; font-size:.82rem; line-height:1.4; }
+.study { display:grid; gap:.05rem; margin:.45rem 0; }
+.study label { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; font-size:.82rem; }
+.study label span:last-child { color:#c4c8ba; font-variant-numeric:tabular-nums; }
+.plate { display:block; position:relative; width:100%; aspect-ratio:380/60; }
+.frame,.fill { position:absolute; display:block; background-position:center; background-repeat:no-repeat; background-size:100% 100%; }
+.frame { inset:0; }
+.fill { left:21.05%; top:36.67%; width:74.74%; height:23.33%; background-image:url("/game/interface/v209/hydre/remplissage.webp"); }
+.study input { width:100%; margin:0; height:1.5rem; cursor:pointer; accent-color:#cfa971; }
+.study input:focus-visible,.archive summary:focus-visible { outline:2px solid #ffdea2; outline-offset:2px; }
+@media (forced-colors:active) {
+  .plate { forced-color-adjust:none; }
+}

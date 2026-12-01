@@ -1,0 +1,20 @@
+{
+  "source": "Chromium, navigateur et Gamepad API simulée, vrais boutons, composant, moteur et deux escouades. Aucun matériel physique testé.",
+  "checks": {
+    "neutralOnEntry": true,
+    "remappedConfirm": true,
+    "secondSquad": true,
+    "directionHoldOneTurn": true,
+    "nativeInteractionRules": true,
+    "stickDeadZone": true,
+    "analogOneTurn": true,
+    "returnToOrders": true,
+    "glyphs": "2 × 128",
+    "suspendNeutral": true,
+    "reconnectNeutral": true,
+    "keyboardWait": true,
+    "touchWait": true
+  },
+  "errors": [],
+  "missing": []
+}

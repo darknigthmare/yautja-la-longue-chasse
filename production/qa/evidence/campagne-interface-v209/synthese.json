@@ -1,0 +1,37 @@
+{
+  "reference": "bfcc5611441123f49eb3d86e5b45ea094988452f",
+  "inventaire": {
+    "raccordes_aux_etats_et_commandes": 117,
+    "apercu_bestiaire_hydre": 4,
+    "ancien_lot": 89,
+    "ancien_lot_mis_en_jeu": 18,
+    "ajouts": 32,
+    "reemplois_png_identiques": 6
+  },
+  "controle_typescript": {
+    "portee": "Diagnostics syntaxiques et sémantiques par groupes de fichiers modifiés dans le graphe réel. Le contrôle global du dépôt reste non vérifié.",
+    "fichiers": 27,
+    "diagnostics": 0
+  },
+  "tests_par_famille": {
+    "PIT_duel_et_equipes": 82,
+    "charte_et_operations": 41,
+    "RTS_multi_escouades": 7,
+    "nurserie_trio_residence": 34,
+    "ateliers_trois_gestes": 8,
+    "cite": 10,
+    "routes": 5,
+    "dangers_et_combat": 26,
+    "bestiaire_et_ecologie": 4
+  },
+  "navigateurs": {
+    "cadre": "Composants de jeu avec progressions exercées localement. Chromium, bureau et mobile selon la famille.",
+    "materiel": "Gamepad API simulée pour les contrôles de la manette."
+  },
+  "fidelite": {
+    "exact": "Six PNG de compagnon identiques aux blobs du manifeste source.",
+    "direction_artistique": "Portraits adaptés aux acteurs de la campagne. Couleurs et états contrôlés par les missions.",
+    "hydre": "Aperçu dans le bestiaire. La Matriarche utilise sa vie de boss commune en combat.",
+    "publication": "Code et ressources destinés à la branche de la PR 235."
+  }
+}

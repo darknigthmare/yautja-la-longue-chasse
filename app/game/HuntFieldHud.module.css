@@ -15,3 +15,16 @@
 .pin { top:11px; }
 @media(max-width:700px) { .field { gap:.18rem .8rem; } .map { flex:1 1 100%; margin:.2rem 0 0; } .map small { max-width:calc(100% - 8rem); } }
 @media(prefers-contrast:more) { .sector { outline:1px solid #a3c5b8; } .field { color:white; } }
+
+.frost { position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.85; }
+.frost i { position:absolute; display:block; width:min(26%,12rem); aspect-ratio:12/5; background:url("/game/interface/v209/climat/givre-peripherique.webp") top left / contain no-repeat; }
+.frost i:nth-child(1) { top:0; left:0; }
+.frost i:nth-child(2) { top:0; right:0; transform:scaleX(-1); }
+.frost i:nth-child(3) { bottom:0; left:0; transform:scaleY(-1); }
+.frost i:nth-child(4) { bottom:0; right:0; transform:scale(-1); }
+.frost[data-high-contrast=true] { opacity:.52; }
+@media (prefers-contrast:more) { .frost { opacity:.52; } }
+@media (prefers-reduced-motion:no-preference) { .frost { animation:iceForms .75s ease-out both; } }
+@keyframes iceForms { from { opacity:0; } }
+.weaponIcon { display:inline-block; width:36px; height:28px; flex:0 0 auto; grid-row:1 / 3; background:center / contain no-repeat; filter:drop-shadow(0 0 1px #c9aa89); }
+.weaponIcon[data-launch-locked=true] { opacity:.55; filter:grayscale(1) brightness(.7); }

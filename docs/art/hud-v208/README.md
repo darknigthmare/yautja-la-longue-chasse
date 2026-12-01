@@ -10,11 +10,11 @@ Le réglage **Interface en chasse** propose **Biomask et gantelet** et **Classiq
 | Consoles et missions | 12 | Compte à rebours local des trois consoles de purge, équipes et balise du convoi, dossier d’Adjutant, pièces et voyants du Warp, danger du successeur et interférence de l’arène vivante |
 | Guerre des clans | 5 | Détection, portée, contact visible, priorité de tir et camouflage de l’escouade en mode Assaut |
 | Dialogue | 13 | Huit citoyens et cinq équipiers ont reçu les costumes prévus pour leur fenêtre de dialogue. [Les dix-huit interlocuteurs en jeu](../v200/portraits.jpg) |
-| Table de charte | 5 | Quatre cadrans et un calque de remplissage. La bible propose réserves, coque, moral et fatigue. Ces mesures collectives restent à implémenter. [Fiche des cadrans](../../../production/hud-modes-v208/cadrans-charte.md) |
-| The PIT en équipe | 11 | Sept états de l’assistance, une plaque de soutien, un cadre de jauge et deux cellules réutilisables pour les futurs modes d’équipe |
-| Manette tactique | 2 | Navigation et validation prévues pour le futur profil de commandes du RTS |
+| Table de charte | 5 | Quatre cadrans et un calque de remplissage. La bible propose réserves, coque, moral et fatigue. La charte utilise les réserves et la coque réelles du registre d’opérations, le moral de l’équipage et la fatigue du membre sélectionné. [Fiche des cadrans](../../../production/hud-modes-v208/cadrans-charte.md) |
+| The PIT en équipe | 11 | Sept états de l’assistance, une plaque de soutien, un cadre de jauge et deux cellules réutilisables pour les trois profils d’équipe jouables |
+| Manette tactique | 2 | Navigation et validation pour les commandes de terrain du RTS |
 
-La [planche de The PIT, de l’Assaut et du navire de clan](modes.jpg) distingue les signaux raccordés et les composants prêts pour les futurs systèmes.
+La [planche V208](modes.jpg) conserve la première livraison. La [suite et ses contrôles](../hud-v209/README.md) documentent le raccordement des trois kits et les missions complétées.
 
 Chaque texture du lot figure dans l’[inventaire des 89 visuels](inventaire.json), avec son chemin en jeu, son fichier source, ses dimensions et son empreinte SHA-256. L’atlas de purge contient les dix chiffres. Les états de verrouillage et les marques rituelles reprennent le langage graphique du jeu. Les symboles dessinés pour cette adaptation n’ont pas valeur de transcription officielle de la langue yautja.
 
@@ -22,7 +22,7 @@ Les 18 graphismes du kit V200/V202 restent utilisés, dont le cadre de transmiss
 
 Les captures montrent les composants du jeu ouverts avec des sauvegardes ou des états de test. Les tenues des habitants et équipiers sont des créations du projet. Les PNG sources et les WebP des treize portraits restituent exactement les mêmes pixels. La comparaison image par image aux films et à *Predator: Hunting Grounds* reste ouverte. [Captures de chasse](../../../production/qa/evidence/hunt-hud-v208) · [Vaisseau, carte et briefing](../../../production/qa/evidence/interface-stations) · [Contrôle des repères](../../../production/qa/evidence/field-v208)
 
-## Vérifications sur la branche du jeu
+## Vérifications du premier lot V208
 
 Le rapport consolidé compte 211 tests ciblés distincts réussis. Deux contrôles échouent également sur le commit de départ de la PR 234. L’un traverse le temple avant la sauvegarde M029/M031. L’autre attend une ancienne expression dans le code des dangers. Les 24 fichiers TypeScript et React modifiés passent la vérification syntaxique et sémantique par fichier. La compilation TypeScript de tout le dépôt a atteint la limite mémoire de l’environnement. [Rapport et empreintes des fichiers](../../../production/qa/evidence/campaign-hud-v208/verification-consolidee.json)
 

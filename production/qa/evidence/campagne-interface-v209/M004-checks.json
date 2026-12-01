@@ -1,0 +1,21 @@
+{
+  "parcours": [
+    "choix",
+    "anneau-reprise",
+    "anneau-reussi",
+    "poutre",
+    "cible-ratee",
+    "cible-reussie",
+    "sortie"
+  ],
+  "assertions": [
+    "trois bannières de choix",
+    "anneau manqué et reprise sur la dalle 0",
+    "anneau consigné",
+    "poutre reprise sans effacer le geste précédent",
+    "cercle à la sortie de la poutre",
+    "cible manquée sans éclat",
+    "cible touchée avec cercle et éclat",
+    "repères retirés dans la réserve"
+  ]
+}

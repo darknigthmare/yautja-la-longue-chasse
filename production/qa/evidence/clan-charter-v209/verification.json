@@ -1,0 +1,54 @@
+{
+  "scope": "Panneau ClanShipOperationsPanel réel avec un hôte de recette local. Sauvegarde du dossier d’opérations sur rechargement. Accueil, recrutement et sortie initiale obtenus via actClanShipOperations.",
+  "operations": [
+    "Partager les rations au conseil",
+    "Rejoindre le hangar et décharger les soutes",
+    "Consolider la coque",
+    "Rejoindre les soins et accorder une relève",
+    "Revenir au conseil et recharger le dossier"
+  ],
+  "browser": [
+    {
+      "width": 390,
+      "pageWidth": 390,
+      "readings": [
+        "68/100",
+        "52/100",
+        "100/100",
+        "75/100",
+        "0/100"
+      ],
+      "files": [
+        "fill.webp",
+        "reserves.webp",
+        "coque.webp",
+        "moral.webp",
+        "fatigue.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "pageWidth": 1440,
+      "readings": [
+        "68/100",
+        "52/100",
+        "100/100",
+        "75/100",
+        "0/100"
+      ],
+      "files": [
+        "reserves.webp",
+        "fill.webp",
+        "coque.webp",
+        "moral.webp",
+        "fatigue.webp"
+      ],
+      "errors": []
+    }
+  ],
+  "unitTests": {
+    "historical": 36,
+    "charter": 5
+  }
+}

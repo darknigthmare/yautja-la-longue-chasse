@@ -1,6 +1,6 @@
 import { explorationMapSnapshot } from "./systems/explorationMap";
 import { worldScreensFor } from "./worldScreens";
-import type { MissionId } from "./types";
+import type { MissionId, WeaponId } from "./types";
 import type { AcheronSignalKind } from "./systems/acheronVacuum";
 import type { TrophyRitualAction } from "./systems/trophyRitual";
 import styles from "./HuntFieldHud.module.css";
@@ -54,4 +54,16 @@ export function HuntFieldReadout({ classic, maskOn, maskEquipped, cloaked, clock
       <HuntGlyph name="chronometer" size={22} />{clock}</span>
     {classic && <FieldMinimap missionId={missionId} playerX={playerX} visits={visits} pin={pin} />}
   </div>;
+}
+
+
+export function FrostedFieldEdge({ highContrast }: { highContrast: boolean }) {
+  return <div className={styles.frost} data-hunt-whiteout-edge data-high-contrast={highContrast} aria-hidden="true">
+    <i /><i /><i /><i />
+  </div>;
+}
+
+export function HuntWeaponIcon({ id, shotLocked }: { id: WeaponId; shotLocked: boolean }) {
+  return <span aria-hidden="true" data-hunt-weapon-icon={id} data-launch-locked={shotLocked}
+    className={styles.weaponIcon} style={{ backgroundImage: `url(/game/interface/v209/climat/arme-${id}.webp)` }} />;
 }

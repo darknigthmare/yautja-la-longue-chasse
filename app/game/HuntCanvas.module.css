@@ -161,3 +161,7 @@
   .fieldHeader :global(.hunt-resource-grid) { grid-column:1 / -1; grid-row:2; grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
   .fieldHeader :global(.hunt-pause-button) { grid-column:2; grid-row:1; }
 }
+
+.shotLocked { display:block; font-size:.72rem; font-weight:600; line-height:1.15; color:#ffcbad; }
+
+.actionButton[data-weapon-control] > kbd { justify-self:start; }

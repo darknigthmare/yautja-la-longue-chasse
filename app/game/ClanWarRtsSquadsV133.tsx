@@ -1,6 +1,8 @@
 "use client";
 // FIELD_PROPS_20261103
-import {useMemo,useState} from "react";
+import {useMemo,useRef,useState} from "react";
+import { useMenuGamepad } from "./useMenuGamepad";
+import { HUNT_GAMEPAD_LABELS_V112, normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import type {WarRulesV6} from "./systems/clanWarBibleV6";
 import {
  createWarRtsSquadsV133,draftWarRtsSquadV133,removeWarRtsSquadV133,
@@ -27,7 +29,7 @@ const direct=[
 const colorFor=(s:string)=>s==="active"?"#82d7b0":s==="down"?"#df8b88":"#c5c9c4";
 
 /** Standalone, reversible study: no save mutation or territory capture. */
-export default function ClanWarRtsSquadsV133({rules}:{rules:WarRulesV6}){
+export default function ClanWarRtsSquadsV133({rules,active=true,huntAccessibility}:{rules:WarRulesV6;active?:boolean;huntAccessibility?:unknown}){
  const [state,setState]=useState<WarRtsSquadsStateV133>(()=>createWarRtsSquadsV133("W3-RTS01",rules));
  const [selectedId,setSelectedId]=useState<string|null>(null);
  const [unitToAdd,setUnitToAdd]=useState("W3-U01");
@@ -60,15 +62,27 @@ export default function ClanWarRtsSquadsV133({rules}:{rules:WarRulesV6}){
   if(kind==="move"||kind==="attack")return;
   send({kind,squadId:selected.id});
  }
+ const rootRef = useRef<HTMLElement>(null);
+ const fieldRef = useRef<HTMLDivElement>(null);
+ const ordersRef = useRef<HTMLButtonElement>(null);
+ const [fieldFocus,setFieldFocus] = useState(false);
+ const padButtons = normalizeHuntAccessibilityV112(huntAccessibility).gamepadButtons;
+ const returnToOrders = () => { (ordersRef.current ?? rootRef.current)?.focus(); };
+ useMenuGamepad(rootRef, active, "rts-squads:" + mission.id + ":" + state.phase, returnToOrders,
+   {confirmButton: padButtons.jump, backButton: padButtons.interact}, {
+     element: fieldRef,
+     move: direction => { if (selected?.status === "active") send({kind:"move", squadId:selected.id, direction}); },
+     confirm: () => { if (selected?.status === "active") action("interact"); },
+   });
  const [mapZoom,setMapZoom]=useState(1);
  const cell=18*mapZoom;
- return <section className={styles.root} data-testid="war-rts-squads-v133" tabIndex={0}
+ return <section ref={rootRef} className={styles.root} data-testid="war-rts-squads-v133" tabIndex={0}
   onKeyDown={event=>{
     const command=fieldKeyboardAction({key:event.key,repeat:event.repeat,
       ctrlKey:event.ctrlKey,metaKey:event.metaKey,altKey:event.altKey,
       isComposing:event.nativeEvent.isComposing,
       editing:fieldKeyboardTargetBlocked(event.target),mode:"rts",
-      blocked:state.phase!=="active"||!selected||selected.status!=="active"});
+      blocked:!active||state.phase!=="active"||!selected||selected.status!=="active"});
     if(!command||!selected)return;
     event.preventDefault();event.stopPropagation();
     if(command==="wait"||command==="interact")action(command);
@@ -81,6 +95,10 @@ export default function ClanWarRtsSquadsV133({rules}:{rules:WarRulesV6}){
    <p>24 scénarios source, cartes à leurs dimensions W3, jusqu&apos;à quatre unités alliées commandées indépendamment. Il s&apos;agit d&apos;un <strong>RTS tactique au tour par tour expérimental</strong>, ni d&apos;une campagne persistante ni d&apos;un décor de film 1:1.</p>
   </header>
   <div className={styles.toolbar}>
+   <div className={styles.padLegend} aria-label="Commandes de la manette">
+    <span><img src="/game/interface/v208/rts-pad/naviguer.webp" width={24} height={24} alt=""/> Croix ou stick · naviguer</span>
+    <span><img src="/game/interface/v208/rts-pad/valider.webp" width={24} height={24} alt=""/> {HUNT_GAMEPAD_LABELS_V112[padButtons.jump]} · valider</span>
+   </div>
    <label>Contrat W3
     <select value={mission.id} onChange={e=>restart(e.target.value)}>
      {WAR_SOURCE_RTS_IDS_V129.map(id=>{
@@ -214,6 +232,17 @@ export default function ClanWarRtsSquadsV133({rules}:{rules:WarRulesV6}){
     </div>}
     {state.phase==="active"&&selected&&<>
      <p className={styles.selected}>Ordres de <strong>{selected.unitName}</strong> — position ({selected.x}, {selected.y})</p>
+     {selected.status === "active" && <div className={styles.padField}>
+      <button ref={ordersRef} type="button" onClick={() => fieldRef.current?.focus()}>
+       Commander {selected.unitName} sur le terrain
+      </button>
+      <div ref={fieldRef} role="group" tabIndex={-1} aria-label={"Pilotage de " + selected.unitName}
+       data-rts-direct={fieldFocus} onFocus={() => setFieldFocus(true)} onBlur={() => setFieldFocus(false)}
+       onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); returnToOrders(); } }}>
+       {fieldFocus && <span>Une direction · un pas. {HUNT_GAMEPAD_LABELS_V112[padButtons.jump]} · interagir.
+        {" "}{HUNT_GAMEPAD_LABELS_V112[padButtons.interact]} ou Échap · revenir aux ordres.</span>}
+      </div>
+     </div>}
      <div className={styles.moveGrid}>{direct.map(dir=><button type="button" key={dir.id}
       disabled={selected.status!=="active"}
       onClick={()=>send({kind:"move",squadId:selected.id,direction:dir.id})}>{dir.label}</button>)}</div>

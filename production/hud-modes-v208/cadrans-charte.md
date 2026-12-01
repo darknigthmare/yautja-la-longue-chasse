@@ -11,7 +11,7 @@ La [bible de campagne](../../docs/campagne/BIBLE_DE_CAMPAGNE.md) propose quatre 
 
 Le fichier transparent `fill.webp` se superpose à chacune des platines à la même origine. Ses dix segments commencent aux abscisses 107, 143, 179, 215, 251, 287, 323, 359, 395 et 431. Le cadran reste vide si la donnée est inconnue. Les segments permettent de représenter une fraction connue avec un masque progressif.
 
-Les états persistants de ClanShipOperations et ClanShipDocking ne fournissent actuellement aucune de ces quatre mesures pour la coque collective. Les quatre platines sont donc livrées comme kit graphique. Les états d’intégrité d’une formation engagée dans une mission spatiale et la fatigue des montures possèdent une portée distincte. La future table pourra employer ces platines dès que les valeurs et les bornes collectives seront définies.
+La table de charte utilise désormais l’état de campagne du Clan Ship. Le conseil répartit les vivres, le hangar décharge les soutes et répare la coque, les soins accordent une relève à un membre. Les sorties et leurs résultats mettent les compteurs à jour. Les valeurs d’ouverture et les coûts sont des paramètres d’équilibrage du projet.
 
 Le HUD d’assaut intègre par ailleurs cinq signaux de l’avenant CW144-ASS-005 dans la ligne de commandes de chaque détachement. Visibilité, interposition, portée et ordre de priorité suivent l’état de la simulation V141/V142.
 
@@ -19,8 +19,8 @@ Le HUD d’assaut intègre par ailleurs cinq signaux de l’avenant CW144-ASS-00
 
 L’extension 01 de la [bible de The PIT](../../docs/the-pit/BIBLE_THE_PIT.md) prévoit la lecture du soutien et une jauge d’équipe distincte de la Traque personnelle. Le kit `pit-team` fournit une plaque d’assistance de 384 × 96 px et sept sceaux de 128 × 128 px pour les états disponible, arrivée, intervention, sortie, touché, KO et indisponible. La partie gauche de la plaque reçoit le sceau, la partie droite le libellé localisé.
 
-Le cadre de jauge mesure 512 × 80 px. Les deux cellules de 64 × 32 px, neutre et active, sont indépendantes et réutilisables. Le moteur du futur mode pourra en fixer le nombre ou masquer la cellule active en fonction d’une fraction de ressource. Le kit ne définit aucune capacité, consommation, récupération ou touche physique. Son intégration attend une horloge et des états de soutien opérationnels.
+Le cadre de jauge mesure 512 × 80 px. Les cellules de 64 × 32 px représentent quatre quarts de la jauge partagée. La recette locale démarre à 50 sur 100. Une assistance consomme 25 points et un relais volontaire 20. Le remplacement après élimination est gratuit dans les profils à relais. La Traque personnelle est conservée par combattant.
 
 ## Commandes RTS à la manette
 
-Le kit `rts-pad` livre deux pictogrammes de 128 × 128 px, navigation et validation. Le client de campagne dispose déjà de la navigation générale par focus pour l’écran Guerre des clans. Le panneau multi-escouades propose des ordres clavier et boutons mais ne possède pas de profil de commande RTS par manette sélectionné. Ce kit d’aide reste disponible pour ce futur profil, sans attribuer de commande tactique ou de touche à la manette courante.
+Le panneau multi-escouades utilise les deux pictogrammes de navigation et de validation. Il lit les préférences de manette enregistrées. Le joueur choisit une escouade, se déplace par pressions successives et retrouve les boutons d’ordres à la sortie du pilotage de terrain.

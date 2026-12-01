@@ -1,5 +1,6 @@
 "use client";
 
+import { TRIAD_SIGNALS } from "./triadRoleSignals";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { ControlBindings } from "./systems/controlBindings";
 import { sampleYouthControls, YOUTH_CONTROL_ACTIONS, type YouthTouchAction } from "./systems/youthControls";
@@ -223,6 +224,13 @@ export default function FirstHuntSoloV90(props: FirstHuntSoloV90Props) {
           : state.roster ? "Poste d’approche accepté par Yena" : "Poste d’approche accepté par Vek"}</span>
         {rehearsalPending && state.scan > 0 && <span>Signaux joués {Math.floor(state.scan / (SOLO_V90_REHEARSAL.ticks / 3))}/3</span>}
       </div>}
+    {state?.formationPlan && ["assemble", "observe", "combat"].includes(state.phase) &&
+      <ul className={styles.triadRoles} aria-label="Composition de la triade">
+        {TRIAD_SIGNALS.map((signal, index) => <li key={signal.id}>
+          <img src={signal.src} width={25} height={25} alt="" />
+          <span>{signal.label} · {index === 2 ? "Toi" : partners[state.formationPlan === "complementary" ? 1 - index : index].name}</span>
+        </li>)}
+      </ul>}
     {state && soloV90RoleBoardReady(state) && !modal && <div className={styles.rolePlan} role="group" aria-label="Répartition des trois postes">
       <button type="button" data-solo-v90-plan="preference" aria-pressed={state.formationPlan === "preference"}
         disabled={!!props.externallyPaused || pendingUi || !bank || rehearsalPending && acceptedPlan !== "preference"} onClick={() => chooseRoles("preference")}>

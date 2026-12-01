@@ -1,0 +1,25 @@
+{
+  "type": "SSR des composants de production après progression et actions physiques",
+  "observations": [
+    "Escort SSR 7 no player role 6 / 7 checked 0",
+    "Escort SSR 7 assigned, unchecked 7 / 7 checked 0",
+    "Escort SSR 7 assigned, all checked 7 / 7 checked 6",
+    "Escort SSR 7 no player role 6 / 7 checked 0",
+    "Escort SSR 7 assigned, unchecked 7 / 7 checked 0",
+    "Escort SSR 7 assigned, all checked 7 / 7 checked 6",
+    "Escort SSR 13 expanded, no role 6 / 13 checked 0",
+    "Escort SSR 13 expanded, none checked 7 / 13 checked 0",
+    "Escort SSR 13 expanded, one checked 7 / 13 checked 1",
+    "Escort SSR 19 expanded, no role 6 / 19 checked 0",
+    "Escort SSR 19 expanded, none checked 7 / 19 checked 0",
+    "Escort SSR 19 expanded, one checked 7 / 19 checked 1",
+    "Quatza SSR care null 0000",
+    "Quatza SSR care 145 1000",
+    "Quatza SSR care 330 1100",
+    "Quatza SSR care 500 1110",
+    "Quatza SSR mobility null 0000",
+    "Quatza SSR mobility 145 1000",
+    "Quatza SSR mobility 330 1100",
+    "Quatza SSR mobility 670 1101"
+  ]
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "width": 1440,
+    "from": "Tracker · 100 %",
+    "to": "Falconer · 100 %",
+    "meter": 5,
+    "keyboard": true,
+    "touch": false,
+    "size": [
+      1440,
+      1440
+    ],
+    "fighterArt": [
+      "static-bitmap,static-bitmap",
+      "22"
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "from": "Tracker · 100 %",
+    "to": "Falconer · 100 %",
+    "meter": 5,
+    "keyboard": false,
+    "touch": true,
+    "size": [
+      390,
+      390
+    ],
+    "fighterArt": [
+      "static-bitmap,static-bitmap",
+      "22"
+    ],
+    "errors": []
+  }
+]

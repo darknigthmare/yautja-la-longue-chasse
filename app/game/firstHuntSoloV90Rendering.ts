@@ -1,14 +1,21 @@
+import { TRIAD_SIGNALS } from "./triadRoleSignals";
 import { YOUTH_ART_MANIFEST } from './youthArtManifest';
 import { TEMPLE_MODULAR_ATLAS_V70, drawTempleModuleV70 } from './templeModularArtV70';
 import { loadYouthArt, youthClipFrame, type YouthArtBank, type YouthArtPose, type YouthPropSprite } from './youthTrainingRendering';
 import { getSpriteContact, drawActorContactShadow } from './spriteContact';
-import { SOLO_V90_POSTS, SOLO_V90_WORLD_WIDTH, SOLO_V92_EVASION, soloV90Objective, soloV90ObservationPostReady, soloV90CompanionTarget, soloV90PartnerActivity, soloV90PartnerActivities, soloV90SupportIndex, soloV90RehearsalPending, SOLO_V90_ACTIVITY_TICKS, SOLO_V90_REHEARSAL, type SoloV90State } from './systems/firstHuntSoloV90';
+import { SOLO_V90_POSTS, SOLO_V90_WORLD_WIDTH, SOLO_V92_EVASION, soloV90Objective, soloV90ObservationPostReady, soloV90CompanionTarget, soloV90AcceptedPlan, soloV90PartnerActivity, soloV90PartnerActivities, soloV90SupportIndex, soloV90RehearsalPending, SOLO_V90_ACTIVITY_TICKS, SOLO_V90_REHEARSAL, type SoloV90State } from './systems/firstHuntSoloV90';
 export const TRAINING_DRONE_V90 = '/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png';
 export async function loadTrainingArtV90(): Promise<YouthArtBank> {
   const bank = await loadYouthArt(YOUTH_ART_MANIFEST), images = new Map(bank.images);
   await Promise.all([TEMPLE_MODULAR_ATLAS_V70.src, TRAINING_DRONE_V90].map(src => new Promise<void>((resolve, reject) => {
     const image = new Image(); image.onload = () => { images.set(src, image); resolve(); };
     image.onerror = () => reject(new Error('Image native de l’entraînement indisponible : ' + src)); image.src = src;
+  })));
+  await Promise.all(TRIAD_SIGNALS.map(({ src }) => new Promise<void>(resolve => {
+    const image = new Image();
+    image.onload = () => { images.set(src, image); resolve(); };
+    image.onerror = () => resolve();
+    image.src = src;
   })));
   return { ...bank, images };
 }
@@ -40,6 +47,10 @@ export function drawFirstHuntSoloV90(ctx: CanvasRenderingContext2D, s: SoloV90St
   ctx.save(); ctx.translate(-camera * .35, 0);
   for (let x = 30; x < 2100; x += 370) drawTempleModuleV70(ctx, native, 'pillar', x, 430, 420);
   ctx.restore(); ctx.translate(-camera, 0);
+  const drawSignal = (index: number, x: number, y: number) => {
+    const image = images.get(TRIAD_SIGNALS[index].src);
+    if (image) ctx.drawImage(image, x - 14, y - 14, 28, 28);
+  };
   const prop = (p: YouthPropSprite, x: number, y: number, h: number) => { const k = h / p.rect[3]; ctx.drawImage(images.get(p.src)!, ...p.rect, x - p.pivot[0] * k, y - p.pivot[1] * k, p.rect[2] * k, h); };
   const text = (label: string, x: number, y: number, color = '#eed4a7', size = 12) => { ctx.fillStyle = color; ctx.font = `bold ${size}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText(label, x, y); };
   for (const x of [35, 1150, 1470, 1830, 2120, 3400]) drawTempleModuleV70(ctx, native, 'pillar', x, 430, 350);
@@ -75,12 +86,16 @@ export function drawFirstHuntSoloV90(ctx: CanvasRenderingContext2D, s: SoloV90St
     const progress = s.formationRehearsedAt !== undefined ? ticks : s.scan;
     prop(manifest.props.marker, x, 430, 28);
     text('RÉPÉTITION DES TROIS SIGNAUX', x, 314, '#d4b777', 11);
-    const points = [partners[0], partners[1], x];
-    const colors = ['#e7bc6c', '#90dbeb', '#f2a092'];
+    const plan = s.formationPlan ?? (soloV90AcceptedPlan(s) === 'preference' ? 'complementary' : 'preference');
+    const points = plan === 'preference' ? [partners[0], partners[1], x] : [partners[1], partners[0], x];
     const complete = Math.floor(progress * 3 / ticks);
     for (let i = 0; i < points.length; i++) {
       const point = points[i];
-      ctx.fillStyle = complete > i ? colors[i] : '#65726d';
+      ctx.save();
+      ctx.globalAlpha = complete > i ? 1 : .55;
+      drawSignal(i, point, 392);
+      ctx.restore();
+      ctx.fillStyle = complete > i ? TRIAD_SIGNALS[i].color : '#65726d';
       ctx.fillRect(point - 9, 411, 18, 4);
     }
     if (complete === 3) {
@@ -90,6 +105,7 @@ export function drawFirstHuntSoloV90(ctx: CanvasRenderingContext2D, s: SoloV90St
   }
   [2220, ...SOLO_V90_POSTS, 2590].forEach(x => { prop(manifest.props.marker, x, 430, 28); ctx.strokeStyle = '#cead69'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 25, 432); ctx.lineTo(x + 25, 432); ctx.stroke(); });
   const swapsRoles = s.formationPlan === 'complementary';
+  for (const [index, station] of [SOLO_V90_POSTS[0], SOLO_V90_POSTS[1], 2590].entries()) drawSignal(index, station, 251);
   text('REPLI', 2220, 320, '#c5b18c', 11);
   text(partners[swapsRoles ? 1 : 0].name.toUpperCase() + ' · APPROCHE', 2360, 276, '#e7bc6c', 11);
   text('FRAPPE', 2590, 276, '#f2a092', 11);
