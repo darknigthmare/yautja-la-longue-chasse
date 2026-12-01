@@ -46,5 +46,19 @@
         "guard_01.png"
       ]
     }
+  ],
+  "subjectActions": [
+    {
+      "subject": "lmb-silex",
+      "id": "lmb-silex-special-1",
+      "label": "Pointe de garde",
+      "width": 384,
+      "height": 384,
+      "frames": [
+        "special_1_00.png",
+        "special_1_01.png",
+        "special_1_02.png"
+      ]
+    }
   ]
 }

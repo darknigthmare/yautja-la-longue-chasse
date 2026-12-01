@@ -33,16 +33,37 @@
   50% { visibility: visible; }
 }
 
+.frames[data-count="3"] img {
+  animation: one-of-three 1.5s steps(1, end) infinite;
+}
+
+.frames[data-count="3"] img:nth-child(2) {
+  animation-delay: -1s;
+}
+
+.frames[data-count="3"] img:nth-child(3) {
+  animation-delay: -.5s;
+}
+
+@keyframes one-of-three {
+  0%, 100% { visibility: visible; }
+  33.333333% { visibility: hidden; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .frames {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .frames[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .frames img {
     grid-area: auto;
     height: auto;
   }
   .frames img:first-child,
-  .frames img + img {
+  .frames img + img,
+  .frames[data-count="3"] img {
     animation: none;
   }
 }

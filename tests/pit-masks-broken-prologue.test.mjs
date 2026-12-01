@@ -93,3 +93,25 @@ test("registered workshop animations have six distinct frames at the stated size
     assert.equal(signatures.size, frameNames.length, id);
   }
 });
+
+test("workshop signature moves match their fighter, sequence length and sprite dimensions", async () => {
+  const catalog = JSON.parse(await read("content/the-pit/les-masques-brises/extension.v1.json"));
+  const poses = JSON.parse(await read("content/the-pit/les-masques-brises/poses.v209.json"));
+  assert.ok(poses.subjectActions.some(action => action.id === "lmb-silex-special-1"));
+  for (const action of poses.subjectActions) {
+    const fighter = catalog.fighters.find(entry => entry.id === action.subject);
+    const move = fighter?.moves.find(entry => entry.id === action.id);
+    assert.ok(poses.subjects.includes(action.subject), action.subject);
+    assert.equal(move?.name, action.label);
+    assert.equal(move.animationSequence.length, action.frames.length);
+    const signatures = new Set();
+    for (const frame of action.frames) {
+      const png = await read(`public${poses.directory}/${action.subject}/${frame}`);
+      assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+      assert.equal(png.readUInt32BE(16), action.width, frame);
+      assert.equal(png.readUInt32BE(20), action.height, frame);
+      signatures.add(createHash("sha256").update(png).digest("hex"));
+    }
+    assert.equal(signatures.size, action.frames.length);
+  }
+});
