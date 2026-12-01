@@ -1,0 +1,7 @@
+/* V208 — cadran de précision du bracelet. */
+.check { display: grid; gap: 6px; margin: 8px 0; }
+.dial { position: relative; height: 14px; background: #0b1519; border: 1px solid #6d5a3a; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.zone { position: absolute; top: 0; bottom: 0; background: #e4472f66; box-shadow: inset 0 0 0 1px #e4472f; }
+.needle { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; background: #ffe3cf; box-shadow: 0 0 6px #ffe3cf; }
+.check[data-miss="true"] .dial { border-color: #e4472f; }
+.hint { color: #9fb0aa; font-size: 12px; }

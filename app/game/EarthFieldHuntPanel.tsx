@@ -2,11 +2,12 @@
 
 import { useEffect, useId, useRef } from "react";
 import {
-  EARTH_HUNT_ACTIONS, EARTH_HUNT_HEALTH, earthFieldHuntTrophies, earthHuntActions, earthHuntCue,
+  EARTH_HUNT_ACTIONS, EARTH_HUNT_HEALTH, earthFieldHuntTrophies, earthHuntActions, earthHuntCue, earthHuntCueKindV208,
   type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction,
 } from "./systems/earthFieldHunts";
 import type { EarthFieldJournal } from "./systems/earthFieldJournal";
 import styles from "./EarthFieldPanel.module.css";
+import EarthDuelSceneV208 from "./EarthDuelSceneV208";
 
 export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, onWithdraw }: {
   hunt: EarthFieldHunt;
@@ -31,6 +32,8 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
         <meter min={0} max={hunt.vitality} value={state.targetHealth} />
       </label>
     </div>
+    <EarthDuelSceneV208 target={hunt.target} opening={state.opening} actions={actions} blocked={blocked} onAction={action => onAction(action as EarthHuntAction)}
+      cue={state.phase === "duel" && !state.opening ? earthHuntCueKindV208(hunt, state) : null} />
     <p role="status" data-earth-hunt-cue>
       {state.lastEvent} {state.phase === "duel" ? earthHuntCue(hunt, state) : ""}
     </p>

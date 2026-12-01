@@ -12,11 +12,12 @@ import { EARTH_FIELD_ARGOS_DUEL, ELDER_FIELD_CONTRACTS } from "./earthFieldElder
 import { ELITE_FIELD_CONTRACTS } from "./earthFieldElite";
 import { THAR_KESH_SIGHTING } from "./earthFieldTharKesh";
 import { EARTH_FIELD_HUNT_CONTRACTS } from "./earthFieldHunts";
+import { EARTH_FICHE_HUNT_CONTRACTS_V208 } from "./earthFieldHuntsFichesV208";
 
 export const EARTH_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
   ...BLOODED_FIELD_CONTRACTS, ...ADJUTANT_FIELD_CONTRACTS, ...ELITE_FIELD_CONTRACTS, THAR_KESH_SIGHTING, ...ELDER_FIELD_CONTRACTS,
 ];
-const contracts = new Map([...EARTH_FIELD_CONTRACTS, ...EARTH_FIELD_HUNT_CONTRACTS].map(contract => [contract.id, contract]));
+const contracts = new Map([...EARTH_FIELD_CONTRACTS, ...EARTH_FIELD_HUNT_CONTRACTS, ...EARTH_FICHE_HUNT_CONTRACTS_V208].map(contract => [contract.id, contract]));
 export const EARTH_FIELD_ROUTES = Array.from(contracts.values(), contract =>
   contract.id === EARTH_ARGOS_CONTRACT_ID ? EARTH_FIELD_ARGOS_DUEL : contract);
 export const earthFieldContract = (id: string, argosDuel = false) =>

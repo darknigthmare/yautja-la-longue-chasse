@@ -219,6 +219,11 @@ export function earthHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView): s
   return currentHuntCue(hunt, state).line;
 }
 
+/** V208 — nature de la posture affichée (pour la scène d'affrontement). */
+export function earthHuntCueKindV208(hunt: EarthFieldHunt, state: EarthFieldHuntView): CueKind {
+  return currentHuntCue(hunt, state).kind;
+}
+
 function currentHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView) {
   const index = hunt.duel ? hunt.vitality - state.targetHealth : state.exchange;
   return hunt.cues[index % hunt.cues.length];

@@ -1,0 +1,14 @@
+/* V208 — affrontement terrestre : posture lisible de la cible, fenêtre d'ouverture. */
+.stage { margin: .5rem 0; border-top: 2px solid #b69251; background: #070b0c; clip-path: polygon(0 12px, 12px 0, 100% 0, 100% 100%, 0 100%); }
+.stage svg { display: block; width: 100%; height: auto; }
+.bg { fill: #0c1312; } .ground { fill: #1d241f; }
+.hunter path:first-child { fill: #3d4a3a; stroke: #12180f; } .mask { fill: #a8957a; } .laser { fill: #e4472f; }
+.target path { fill: #5a4a3a; stroke: #1b1f17; }
+.body { transition: transform .2s; transform-origin: 0 0; }
+.stage[data-earth-duel-v208="charge"] .body { transform: translateX(-30px) rotate(-12deg); filter: drop-shadow(0 0 6px #e4472f); }
+.stage[data-earth-duel-v208="escape"] .body { transform: translateX(40px) scaleX(-1); }
+.line { stroke: #e4472f; stroke-width: 2; stroke-dasharray: 8 6; }
+.shield { fill: #b6925188; }
+.opening { fill: none; stroke: #ffe3cf; stroke-width: 2; stroke-dasharray: 4 6; }
+.keys { margin: 0; padding: .35rem .7rem; color: #e6dcc6; font-size: .75rem; background: #0b1519; border-top: 1px solid #6d5a3a; }
+@media (prefers-reduced-motion: reduce) { .body { transition: none; } }

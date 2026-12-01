@@ -16,3 +16,12 @@ Les boutons restent disponibles (tactile, accessibilité, scripts de recette).
 - Sprites Codex des sentinelles d'époque (viking 841, vigie 1715, trappeur 1719, porteur de lanterne) et des acteurs du temple (`docs/art/v205-prompts-temple.md`).
 - Autres panneaux encore « à boutons » relevés : retour M039 au monde natal, épreuve bonus de THE PIT, assemblée des Anciens (cérémonie, garder en menu), tribunal (garder en menu).
 - 138 points transverses du suivi de la bible.
+
+## V208
+| Mission | Avant | Maintenant |
+|---|---|---|
+| M039 « Revenir chez les siens » | boutons Ajuster / Monter / Tester | cadran de précision du bracelet (E/Espace dans la zone, plusieurs gestes sous charge) |
+| 47 contrats terrestres T-CT (01A → 18C) | « Chasse, combat et récompenses à raccorder » | chasse jouable par contrat : trace, engagement, affrontement lu par postures au clavier (F/G/Espace/R/T/E/X), trophée de la fiche ; Carver, Strand, son élève et Celle-des-Racines peuvent être épargnés |
+| Épreuve bonus de THE PIT | — | déjà jouée dans le moteur de combat : aucun changement nécessaire |
+
+Non couverts volontairement : T-CT-09C (vol d’un dossier ARGOS) et T-CT-15B (effacer des photos, Hanne Lund épargnée) n’ont pas de combat dans la fiche.

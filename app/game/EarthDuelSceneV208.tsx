@@ -1,0 +1,45 @@
+"use client";
+import { useEffect, useRef } from "react";
+import styles from "./EarthDuelSceneV208.module.css";
+
+/**
+ * V208 — affrontement terrestre joué : la posture de la cible est montrée (charge, garde, danger, fuite)
+ * et le chasseur répond au clavier. F frapper · G parer · Espace esquiver · R feinter · T couper la fuite ·
+ * E conclure / identifier / prélever · X épargner. Règles inchangées (advanceEarthHunt).
+ */
+export const EARTH_DUEL_KEYS_V208: Readonly<Record<string, string>> = Object.freeze({
+  f: "strike", g: "parry", " ": "dodge", r: "feint", t: "pursue", x: "spare",
+});
+const E_ORDER = ["finish", "identify", "harvest"] as const;
+
+export default function EarthDuelSceneV208({ target, cue, opening, actions, blocked, onAction }: {
+  target: string; cue: "charge" | "guard" | "danger" | "escape" | null; opening: boolean;
+  actions: readonly string[]; blocked: boolean; onAction: (action: string) => void;
+}) {
+  const live = useRef({ actions, blocked, onAction });
+  useEffect(() => { live.current = { actions, blocked, onAction }; });
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const c = live.current, t = e.target as HTMLElement | null;
+      if (c.blocked || e.repeat || e.ctrlKey || e.metaKey || e.altKey || (t && /INPUT|TEXTAREA|SELECT|BUTTON/.test(t.tagName))) return;
+      const k = e.key.toLowerCase();
+      const action = k === "e" ? E_ORDER.find(a => c.actions.includes(a)) : EARTH_DUEL_KEYS_V208[k];
+      if (action && c.actions.includes(action)) { e.preventDefault(); c.onAction(action); }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
+  return <div className={styles.stage} data-earth-duel-v208={cue ?? "none"} data-opening={opening}>
+    <svg viewBox="0 0 600 180" role="img" aria-label={"Affrontement avec " + target}>
+      <rect width="600" height="180" className={styles.bg} /><path d="M0 150 L600 150 L600 180 L0 180 Z" className={styles.ground} />
+      <g transform="translate(170 150)" className={styles.hunter}><path d="M-11 0 L-8 -44 L-15 -78 Q0 -94 15 -78 L8 -44 L11 0 Z" />
+        <path d="M-14 -78 Q0 -104 14 -78 Z" className={styles.mask} />
+        <circle cx="-5" cy="-84" r="2" className={styles.laser} /><circle cx="1" cy="-87" r="2" className={styles.laser} /><circle cx="7" cy="-84" r="2" className={styles.laser} /></g>
+      <g transform="translate(420 150)" className={styles.target}><g className={styles.body}><path d="M-20 0 L-16 -60 Q0 -80 16 -60 L20 0 Z" /></g>
+        {cue === "danger" && <path d="M-20 -50 L-260 -50" className={styles.line} />}
+        {cue === "guard" && <rect x="-30" y="-70" width="10" height="60" className={styles.shield} />}</g>
+      {opening && <circle cx="420" cy="110" r="40" className={styles.opening} />}
+    </svg>
+    <p className={styles.keys} aria-hidden="true">F frapper · G parer · Espace esquiver · R feinter · T couper la fuite · E conclure/prélever · X épargner</p>
+  </div>;
+}
