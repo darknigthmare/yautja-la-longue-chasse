@@ -23,11 +23,11 @@ const hue = (value: string) => { let h = 0; for (let i = 0; i < value.length; i+
 export function portraitPathV200(id: string) { return `/game/portraits/v200/${id.replace(/[^a-z0-9-]/gi, "")}.webp`; }
 
 export default function InterlocutorFrameV200({ id, name, role, reducedMotion = false }: InterlocutorFrameV200Props) {
-  const [missing, setMissing] = useState(!id);
+  const [failedPortrait, setFailedPortrait] = useState<string>();
   const tint = `hsl(${hue(id ?? name)} 38% 46%)`;
   return <figure className={styles.frame} data-interlocutor-v200={id ?? "none"} data-reduced-motion={reducedMotion ? "true" : "false"} style={{ ["--tint" as string]: tint }}>
     <div className={styles.window} aria-hidden="true">
-      {!missing && id ? <img src={portraitPathV200(id)} alt="" draggable={false} onError={() => setMissing(true)} />
+      {id && id !== failedPortrait ? <img key={id} src={portraitPathV200(id)} alt="" draggable={false} onError={() => setFailedPortrait(id)} />
         : <svg viewBox="0 0 100 120" className={styles.mask} data-portrait-pending="true">
           <path d="M50 8 C26 8 14 26 14 50 C14 76 30 96 50 112 C70 96 86 76 86 50 C86 26 74 8 50 8 Z" className={styles.shell} />
           <path d="M24 52 L44 46 L44 58 L26 62 Z M76 52 L56 46 L56 58 L74 62 Z" className={styles.lens} />

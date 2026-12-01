@@ -1,8 +1,16 @@
 /* V200 — cadre d'interlocuteur : coins taillés, rail de glyphes, balayage de transmission. */
 .frame { display: grid; grid-template-columns: 96px 1fr; align-items: end; gap: 14px; margin: 0 0 12px; }
-.window { position: relative; width: 96px; height: 116px; overflow: hidden; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tint) 35%, #0b1418), #050a0d 72%);
-  clip-path: polygon(14% 0, 86% 0, 100% 14%, 100% 86%, 86% 100%, 14% 100%, 0 86%, 0 14%); box-shadow: inset 0 0 0 1px #b6925188, inset 0 0 24px #000; }
+.window { --cut: 4px; position: relative; width: 96px; height: 116px; overflow: hidden; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tint) 35%, #0b1418), #050a0d 72%);
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); box-shadow: inset 0 0 0 1px #b6925188, inset 0 0 24px #000; }
 .window img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.05); }
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 5px solid transparent;
+  border-image: url("/game/interface/v200/frame.webp") 52 / 12px stretch;
+  pointer-events: none;
+}
 .mask { width: 100%; height: 100%; }
 .shell { fill: color-mix(in srgb, var(--tint) 40%, #1b2224); stroke: #c9a76a; stroke-width: 1.5; }
 .lens { fill: #e4472f; opacity: .85; }
@@ -13,4 +21,4 @@
 .plate { display: grid; gap: 2px; padding: 6px 12px; border-left: 3px solid #b69251; background: linear-gradient(90deg, #b6925122, transparent); }
 .plate strong { color: #ebd6b0; font-size: 20px; letter-spacing: .02em; }
 .plate small { color: #9fb0aa; font-size: 12px; text-transform: uppercase; letter-spacing: .14em; }
-@media (max-width: 520px) { .frame { grid-template-columns: 68px 1fr; } .window { width: 68px; height: 82px; } .plate strong { font-size: 17px; } }
+@media (max-width: 520px) { .frame { grid-template-columns: 68px 1fr; } .window { --cut: 3px; width: 68px; height: 82px; } .window::after { border-image-width: 9px; } .plate strong { font-size: 17px; } }

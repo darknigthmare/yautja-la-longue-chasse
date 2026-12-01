@@ -1,6 +1,6 @@
 # V200 — Prompts Codex : portraits d'interlocuteurs, arrivée planétaire, interface diégétique
 
-> 30 novembre 2026 · Sprites à produire par Codex. Format de la skill `asset-spec` (mode solo : contraintes techniques non revues par un technical-artist).
+> 30 novembre 2026 · Brief de production des sprites V200–V202. Format de la skill `asset-spec` (mode solo : contraintes techniques non revues par un technical-artist).
 > Ambiance : Yautja Prime, cendre, bronze noirci, os poli, verre rouge ; fan-game fidèle à Predator: Hunting Grounds. Aucune photo, aucun logo, aucun texte incrusté.
 > Négatif commun : *human faces, modern vehicles, text, watermark, logo, UI mockup, cartoon, anime, chibi, extra limbs, blurry*.
 
@@ -56,3 +56,15 @@ Même gabarit que A, fichiers public/game/portraits/v200/crew-<id>.webp : crew-a
 ## E. Icônes d'objectif de chasse (V202)
 
 128 × 128 RGBA, public/game/hud/v202/objective-<type>.webp : traquer, scanner, éliminer, récupérer, extraire, duel, rite. Prompt : *red emissive alien glyph as seen through a hunter's biomask HUD, {TYPE}, thin strokes, transparent background*.
+
+## Livraison V187–V203
+
+| Lot | Images en jeu | Formats | Planche de revue |
+|---|---:|---|---|
+| Monde natal et navire de clan | 18 | Portraits 384 × 464, PNG source et WebP sans perte | [Comparer les visages et les équipements](v200/portraits.jpg) |
+| Interface | 18 | Cadre, roue, tiroir, 8 actions et 7 objectifs avec transparence | [Examiner les glyphes](v200/interface.jpg) |
+| Arrivées planétaires | 15 | 1 capsule et 6 vaisseaux en 1536 × 1024 avec transparence, 8 horizons en 2560 × 1440 | [Comparer les silhouettes et les biomes](v200/arrivee.jpg) |
+
+Cinq portraits ont été peints pour cette livraison. Les treize autres reprennent le dessin du personnage affiché dans la cité ou le navire. Le tableau de [provenance des portraits](../../art-source/v200/portraits/README.md) indique les costumes et accessoires V200/V202 qui restent à illustrer. La caméra de descente utilise la coque du vaisseau sélectionné et le biome de destination. Les vues des six coques reprennent les visuels du dépôt. La certification de fidélité aux médias de référence reste ouverte.
+
+Les huit actions disposent chacune de leur glyphe. Le jeu les affiche sur les commandes correspondantes du monde natal, du navire, de la salle des trophées et de The PIT. La roue du monde natal conserve ses quatre commandes contextuelles.

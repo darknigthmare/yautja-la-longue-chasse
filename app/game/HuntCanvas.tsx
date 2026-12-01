@@ -1039,6 +1039,7 @@ interface UiSnapshot {
   dropShipPhase: DropShipState["phase"] | null;
   objective: string;
   objectiveDetail: string;
+  objectiveGlyph: ObjectiveGlyphV202 | null;
   honor: number;
   kills: number;
   scans: number;
@@ -1166,6 +1167,7 @@ const EMPTY_UI: UiSnapshot = {
   dropShipPhase: null,
   objective: "Initialisation de la chasse",
   objectiveDetail: "Synchronisation du biomask…",
+  objectiveGlyph: null,
   honor: 0,
   kills: 0,
   scans: 0,
@@ -3160,10 +3162,12 @@ function trophyCueLabel(action: TrophyRitualAction): string {
   return "VALIDER";
 }
 
+type ObjectiveGlyphV202 = "traquer" | "scanner" | "eliminer" | "recuperer" | "extraire" | "duel" | "rite";
+
 function currentObjective(
   state: GameState,
   mission: MissionDefinition,
-): { title: string; detail: string } {
+): { title: string; detail: string; glyph: ObjectiveGlyphV202 | null } {
   const scanObjective = objectiveByKind(mission, "scan");
   const huntObjective = objectiveByKind(mission, "hunt");
   const recoverObjective = objectiveByKind(mission, "recover");
@@ -3172,12 +3176,14 @@ function currentObjective(
 
   if (state.phase === "dead") {
     return {
+      glyph: null,
       title: "Chasseur à terre",
       detail: "Réessaie le rite ou transmets un rapport d’échec.",
     };
   }
   if (state.phase === "finished") {
     return {
+      glyph: "extraire",
       title: "Chasse terminée",
       detail: "Le vaisseau récupère le chasseur et son trophée.",
     };
@@ -3191,6 +3197,7 @@ function currentObjective(
     const cue =
       state.trophyRitual.sequence[state.trophyRitual.cueIndex];
     return {
+      glyph: "rite",
       title: `Prélever : ${regularDrop.name}`,
       detail:
         state.trophyRitual.phase === "ready"
@@ -3209,6 +3216,7 @@ function currentObjective(
       (node) => node.recovered,
     ).length;
     return {
+      glyph: "scanner",
       title: "Interrompre la purge du sanctuaire",
       detail: `${Math.ceil(state.bossMechanics.purgeSeconds)} s — ${disabled}/3 consoles neutralisées avec [E].`,
     };
@@ -3220,18 +3228,21 @@ function currentObjective(
     const adaptation = state.bossMechanics.guardianAdaptation;
     if (adaptation && adaptation.warningSeconds > 0) {
       return {
+        glyph: "duel",
         title: "Contre-mesure en préparation",
         detail: `${adaptation.warningSeconds.toFixed(1)} s : brise la ligne de vue, camoufle-toi ou quitte le cercle pour éviter le champ.`,
       };
     }
     if (adaptation && adaptation.fieldSeconds > 0) {
       return {
+        glyph: "duel",
         title: state.energyWeaponsLocked ? "Champ du Gardien : plasma brouillé" : "À l'abri du champ du Gardien",
         detail: `${adaptation.fieldSeconds.toFixed(1)} s restantes. Les armes cinétiques et les lames restent disponibles ; couvert et distance protègent du brouillage.`,
       };
     }
     if (adaptation && adaptation.energyUses > 0) {
       return {
+        glyph: "duel",
         title: `Le Gardien étudie le plasma : ${adaptation.energyUses}/${GUARDIAN_ADAPTATION.energyUsesBeforeWarning}`,
         detail: "Varie tes tirs ou laisse sa mémoire énergétique se dissiper. Trois tirs observés déclenchent une contre-mesure.",
       };
@@ -3240,6 +3251,7 @@ function currentObjective(
   if (state.phase === "tracking") {
     const done = state.scanNodes.filter((node) => node.scanned).length;
     return {
+      glyph: "scanner",
       title: scanObjective?.label ?? "Analyser la zone",
       detail: `${done}/${state.scanNodes.length} signature${
         state.scanNodes.length > 1 ? "s" : ""
@@ -3255,12 +3267,14 @@ function currentObjective(
         (node) => node.recovered,
       ).length;
       return {
+        glyph: "recuperer",
         title: recoverObjective.label,
         detail: `${done}/${state.recoveryNodes.length} — interaction [E] à proximité.`,
       };
     }
     if (huntObjective && !state.completedObjectives.has(huntObjective.id)) {
       return {
+        glyph: "eliminer",
         title: huntObjective.label,
         detail: `${Math.min(state.supportKills, huntObjective.targetCount)}/${
           huntObjective.targetCount
@@ -3268,6 +3282,7 @@ function currentObjective(
       };
     }
     return {
+      glyph: state.boss.active ? "duel" : "traquer",
       title: bossObjective?.label ?? `Traquer ${mission.targetName}`,
       detail: state.boss.active
         ? `${mission.boss.title} — observe les signaux d’attaque.`
@@ -3278,6 +3293,7 @@ function currentObjective(
     const cue = state.trophyRitual?.sequence[state.trophyRitual.cueIndex];
     const ritualReady = state.trophyRitual?.phase === "ready";
     return {
+      glyph: "rite",
       title: `Réclamer : ${mission.trophy.name}`,
       detail:
         state.trophyExtracting && ritualReady && state.trophyRitual
@@ -3289,29 +3305,34 @@ function currentObjective(
   }
   if (state.trophyVictory && !state.trophyVictory.complete) {
     return {
+      glyph: "recuperer",
       title: "Trophée revendiqué",
       detail: "Le chasseur lève sa prise pendant que le vaisseau se place au-dessus de la balise.",
     };
   }
   if (state.dropShip?.phase === "approach") {
     return {
+      glyph: "extraire",
       title: "Vaisseau en approche",
       detail: "Rejoins la balise et attends que le transport se stabilise au-dessus du faisceau.",
     };
   }
   if (state.dropShip?.phase === "boarding") {
     return {
+      glyph: "extraire",
       title: "Hissage en cours",
       detail: "Le faisceau tracteur remonte le chasseur et son trophée vers la soute.",
     };
   }
   if (state.dropShip?.phase === "departure") {
     return {
+      glyph: "extraire",
       title: "Extraction confirmée",
       detail: "La soute est verrouillée. Le vaisseau quitte la zone de chasse.",
     };
   }
   return {
+    glyph: "extraire",
     title: extractObjective?.label ?? "Rejoindre l’extraction",
     detail: "Rejoins le sol au pied de la balise à l’est puis embarque avec [E] lorsque le vaisseau est en stationnaire.",
   };
@@ -3461,6 +3482,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     dropShipPhase: state.dropShip?.phase ?? null,
     objective: objective.title,
     objectiveDetail: objective.detail,
+    objectiveGlyph: objective.glyph,
     honor: state.honor,
     kills: state.kills,
     scans: state.scans,
@@ -13393,7 +13415,10 @@ export default function HuntCanvas({
       {/* Bloc : objectif courant annoncé aux lecteurs d’écran. */}
       <div style={styles.objectiveBar}>
         <div aria-live="polite" aria-atomic="true">
-          <span style={styles.objectiveKicker}><svg aria-hidden="true" width="22" height="10" viewBox="0 0 22 10" style={{ marginRight: 6, verticalAlign: "-1px" }}><circle cx="3" cy="5" r="2.4" fill="#e4472f" /><circle cx="11" cy="2" r="2.4" fill="#e4472f" /><circle cx="19" cy="5" r="2.4" fill="#e4472f" /></svg>OBJECTIF ACTIF</span>
+          <span style={styles.objectiveKicker}>{ui.objectiveGlyph && <span aria-hidden="true" style={{
+            display: "inline-block", width: 22, height: 22, marginRight: 6, verticalAlign: "middle",
+            background: `url(/game/hud/v202/objective-${ui.objectiveGlyph}.webp) center / contain no-repeat`,
+          }} />}OBJECTIF ACTIF</span>
           <strong style={styles.objectiveTitle}>{ui.objective}</strong>
           <span style={styles.objectiveDetail}>{missionActionTextV78(ui.objectiveDetail, {
             scan: `${controlActionShortcut("hunt.scan", activeBindings)} / LB`,

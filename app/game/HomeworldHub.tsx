@@ -1,5 +1,6 @@
 "use client";
 
+import ActionGlyphV200 from "./ActionGlyphV200";
 import {homeworldLandmarkLabel,homeworldRegionNames,YAUTJA_HOME_CITY,yautjaLocalLabel} from './systems/yautjaPlaceNames';
 import {HOMEWORLD_ARCHIVIST_SCENE_SOURCES_V111} from './systems/homeworldArchivistMotionV111';
 
@@ -1856,9 +1857,9 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     aria-label="Homeworld — Cité des Premiers Trophées" data-homeworld-hub="true" data-homeworld-motion-ready={motionAssetsV74.ready} data-homeworld-interior-id={interior?.buildingId} data-homeworld-level-v77={levelIdV77} data-homeworld-elevation-v77={elevationV77.toFixed(3)} data-homeworld-transit-v77={transitV77?.connectorId} data-homeworld-skiff-v77={skiffV77?.regionId} data-homeworld-lift-position-v83={liftStateV83.position.toFixed(4)} data-homeworld-lift-motion-v83={liftStateV83.journey?.kind ?? 'docked'}>
     <header className={styles.header}>
       <div><div className={styles.eyebrow}>Yautja Prime · {interior ? "Intérieur parcourable" : "Monde natal"}</div><h2>{interior ? homeworldLandmarkLabel(interior.buildingId, interior.title) : yautjaLocalLabel(YAUTJA_HOME_CITY)}</h2><p>{interior?.description ?? (youthWelcome ? "Ton parcours Unblooded : accueil du clan, dojo, premier équipement et camp. Aucun vaisseau personnel avant le rite Blooded." : "Une cité de clans et de serments. Ton vaisseau reste ta demeure.")}</p></div>
-      <div className={styles.hudActionsV64}><ActionWheelV200 label="Actions"><button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || suspended || paused || inactive || !!dialog || spatialCodexOpen || wayfindingOpenV75 || !motionAssetsV74.ready} onClick={() => changeWayfindingOpenV75(true)}>Repères</button>
-      <button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || wayfindingOpenV75 || spatialCodexOpen} onClick={() => { clearInputs(); setDialog({ point: null, navigation: true }); }}>Navigation</button>
-      <button type="button" disabled={cargoMigrationPendingV108 || wayfindingOpenV75 || spatialCodexOpen} onClick={() => { clearInputs(); if (!paused && !transitRefV77.current) recordLocationV77(); setPaused(value => !value); if (paused) requestAnimationFrame(() => viewportRef.current?.focus({ preventScroll: true })); }}>{paused ? "Reprendre" : "Pause"}</button><button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || suspended || !!transitV77} onClick={recordLocationV77}>Enregistrer la position</button></ActionWheelV200></div>
+      <div className={styles.hudActionsV64}><ActionWheelV200 label="Actions"><button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || suspended || paused || inactive || !!dialog || spatialCodexOpen || wayfindingOpenV75 || !motionAssetsV74.ready} onClick={() => changeWayfindingOpenV75(true)}><ActionGlyphV200 action="examiner" />Repères</button>
+      <button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || wayfindingOpenV75 || spatialCodexOpen} onClick={() => { clearInputs(); setDialog({ point: null, navigation: true }); }}><ActionGlyphV200 action="suivre" />Navigation</button>
+      <button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || wayfindingOpenV75 || spatialCodexOpen} onClick={() => { clearInputs(); if (!paused && !transitRefV77.current) recordLocationV77(); setPaused(value => !value); if (paused) requestAnimationFrame(() => viewportRef.current?.focus({ preventScroll: true })); }}>{paused ? "Reprendre" : "Pause"}</button><button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || suspended || !!transitV77} onClick={recordLocationV77}>Enregistrer la position</button></ActionWheelV200></div>
     </header>
     {upgradeRecoveryPendingV112&&<HomeworldUpgradeRecoveryV112 plan={upgradeRecoveryPlanV112} message={upgradeRecoveryMessageV112} writeRefused={upgradeRecoveryWriteRefusedV112} disabled={suspended||paused||inactive||!motionAssetsV74.ready} onPrepare={prepareUpgradeRecoveryV112} onConfirm={confirmUpgradeRecoveryV112} onCancel={()=>{setUpgradeRecoveryPlanV112(null);setUpgradeRecoveryWriteRefusedV112(false);setUpgradeRecoveryMessageV112('Restauration non confirmée. Le point de sauvegarde et les documents d’origine restent conservés ; la partie reste en pause.');}}/>}
     <div ref={viewportRef} className={styles.viewport} tabIndex={0} role="group" aria-label={interior ? `Intérieur parcourable · ${interior.title}` : "Cité jouable en perspective 2.5D"} aria-describedby="homeworld-controls" data-homeworld-viewport="true" data-homeworld-space={interior ? "interior" : "city"} data-city-seconds={phase.toFixed(2)}
@@ -2320,7 +2321,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           {pendingVisitCount > 0 && <button type="button" disabled={suspended} onClick={retryPendingVisits}>Réessayer l’enregistrement des visites</button>}
           {selectedRegion?.id === "ash-marches" && onExpedition && <button type="button" className={styles.primary}
             disabled={youthWelcome || !progress.evidenceIds.includes("suspect-trophy")}
-            onClick={() => { closeDialog(); onExpedition("ash-marches"); }}>Partir vers les Marches de Cendre</button>}
+            onClick={() => { closeDialog(); onExpedition("ash-marches"); }}><ActionGlyphV200 action="partir" />Partir vers les Marches de Cendre</button>}
           {selectedRegion?.id === "glass-desert" && onExpedition && <button type="button" className={styles.primary}
             disabled={youthWelcome || !progress.expeditions["ash-marches"]}
             onClick={() => { closeDialog(); onExpedition("glass-desert"); }}>Partir vers le Désert de Verre</button>}

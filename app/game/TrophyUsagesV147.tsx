@@ -5,6 +5,7 @@
  * Chaque changement passe par `onApply`, branché sur l'écriture durable de la
  * campagne : rien n'est annoncé tant que la sauvegarde n'est pas confirmée.
  */
+import ActionGlyphV200 from "./ActionGlyphV200";
 import React, { useState } from "react";
 import type { SaveGame, TrophyRecord } from "./types";
 import {
@@ -292,14 +293,14 @@ export function TrophyUsageControlsV147({ save, trophy, disabled, station, onApp
           <>
             <button type="button" className={styles.danger} disabled={disabled || !exchangeCheck.ok}
               onClick={() => run(exchange, `Trophée cédé à ${clanName}.`)}>
-              Confirmer : l’original quitte la collection
+              <ActionGlyphV200 action="offrir" />Confirmer : l’original quitte la collection
             </button>
             <button type="button" onClick={() => setConfirming(false)}>Annuler</button>
           </>
         ) : (
           <button type="button" disabled={disabled || !exchangeCheck.ok}
             title={exchangeCheck.ok ? undefined : exchangeCheck.reason}
-            onClick={() => setConfirming(true)}>Échanger…</button>
+            onClick={() => setConfirming(true)}><ActionGlyphV200 action="echanger" />Échanger…</button>
         )}
       </div>
     </div>

@@ -14,8 +14,8 @@
 ## À faire, par priorité
 1. Client principal (`GameClient.tsx`) : remplacer les panneaux de texte des écrans vaisseau / carte / briefing par la roue et des tiroirs latéraux (même composants).
 2. ✅ V202 — Navire de clan : conversations d'équipage dans le cadre d'interlocuteur (portrait crew-<id>), sujets en lames ; répétitions d'archives du vaisseau personnel avec cadre. Reste : barre des salles de ShipHub en roue (scripts de recette à migrer en même temps).
-3. ✅ V202 — Chasse : objectif affiché comme lecture du masque (trois points du tri-laser, bandeau translucide aux coins taillés). Reste : icônes Codex des types d'objectif.
-4. Sprites Codex (cadre 9-slice, icônes de roue, portraits) : voir `docs/art/v200-prompts-codex.md`.
+3. ✅ V202 — Chasse : le bandeau translucide du biomask affiche le glyphe de l’objectif actif (traque, scan, élimination, récupération, extraction, duel ou rite).
+4. Les visuels livrés sont inventoriés dans le [brief de production et ses planches de revue](art/v200-prompts-codex.md).
 5. Captures navigateur 390 px et plein écran de chaque écran touché (`production/qa/evidence/`).
 
 ## Principe retenu (V203)

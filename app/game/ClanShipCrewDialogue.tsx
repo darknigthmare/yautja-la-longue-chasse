@@ -1,5 +1,6 @@
 'use client';
 
+import ActionGlyphV200 from "./ActionGlyphV200";
 import { useState } from 'react';
 import type { SaveGame } from './types';
 import type { ClanShipRoomId } from './systems/clanShipDocking';
@@ -29,7 +30,7 @@ export default function ClanShipCrewDialogue({ save, npcId, roomId, suspended }:
     <div className={styles.conversationTopics} role="group" aria-label="Sujets de conversation">
       {CLAN_SHIP_DIALOGUE_TOPICS.map(entry => <button key={entry.id} type="button"
         aria-pressed={entry.id === topic} disabled={suspended} data-clan-dialogue-topic={entry.id}
-        onClick={() => setTopic(entry.id)}>{entry.label}</button>)}
+        onClick={() => setTopic(entry.id)}><ActionGlyphV200 action={entry.id === 'greeting' ? 'saluer' : 'parler'} />{entry.label}</button>)}
     </div>
     {dialogue.detail && <p className={styles.detail}>{dialogue.detail}</p>}
     <ClanShipHuntConversation key={`${save.createdAt}:${npcId}`} save={save} npcId={npcId} roomId={roomId} suspended={suspended} />

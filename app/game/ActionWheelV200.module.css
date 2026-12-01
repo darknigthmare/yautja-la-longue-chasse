@@ -4,7 +4,8 @@
 .hub span:first-child { color: #e4472f; font-size: 18px; text-shadow: 0 0 8px #e4472f88; }
 .hub:focus-visible { outline: 2px solid #e4472f; outline-offset: 2px; }
 .ring { position: absolute; right: 0; top: calc(100% + 8px); width: 300px; height: 300px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(.85); transition: opacity .16s, transform .16s;
-  background: radial-gradient(circle, #050b0e 0 26%, #b6925133 26.5% 27%, #0b1519e6 27.5% 70%, #b69251aa 70.5% 71%, transparent 71.5%); }
+  background: url("/game/interface/v200/wheel.webp") center / contain no-repeat,
+    radial-gradient(circle, #050b0e 0 26%, #b6925133 26.5% 27%, #0b1519e6 27.5% 70%, #b69251aa 70.5% 71%, transparent 71.5%); }
 .wheel[data-action-wheel-v201="open"] .ring { pointer-events: auto; opacity: 1; transform: none; }
 .wheel[data-action-wheel-v201="closed"] .ring { visibility: hidden; }
 .slot { position: absolute; left: 50%; top: 50%; transform: rotate(calc(360deg / var(--n) * var(--i) - 90deg)) translate(98px) rotate(calc(-360deg / var(--n) * var(--i) + 90deg)) translate(-50%, -50%); }
