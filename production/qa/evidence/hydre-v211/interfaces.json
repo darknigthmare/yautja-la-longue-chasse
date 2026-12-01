@@ -1,0 +1,54 @@
+[
+  {
+    "width": 390,
+    "dimensions": [
+      {
+        "src": "/game/interface/v211/hydre/morsure.webp",
+        "width": 288,
+        "height": 288,
+        "screen": 79
+      },
+      {
+        "src": "/game/interface/v211/hydre/feinte.webp",
+        "width": 288,
+        "height": 288,
+        "screen": 79
+      },
+      {
+        "src": "/game/interface/v211/hydre/bile.webp",
+        "width": 288,
+        "height": 288,
+        "screen": 79
+      }
+    ],
+    "signatureHeight": 42.390625,
+    "keyboardSlider": "0↔100",
+    "lockedCardHidesArchive": true
+  },
+  {
+    "width": 1440,
+    "dimensions": [
+      {
+        "src": "/game/interface/v211/hydre/morsure.webp",
+        "width": 288,
+        "height": 288,
+        "screen": 83
+      },
+      {
+        "src": "/game/interface/v211/hydre/feinte.webp",
+        "width": 288,
+        "height": 288,
+        "screen": 83
+      },
+      {
+        "src": "/game/interface/v211/hydre/bile.webp",
+        "width": 288,
+        "height": 288,
+        "screen": 83
+      }
+    ],
+    "signatureHeight": 42.390625,
+    "keyboardSlider": "0↔100",
+    "lockedCardHidesArchive": true
+  }
+]
