@@ -1,0 +1,11 @@
+import { writeFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { homeworldSceneSsrV78 } from "../tests/helpers/homeworld-scene-ssr-v78.mjs";
+const P = homeworldSceneSsrV78().load("app/game/OriginProloguePanelV219.tsx");
+const S = homeworldSceneSsrV78().load("app/game/systems/originProloguesV219.ts");
+const id = process.argv[3] ?? "O1", play = process.argv[4] === "play";
+const origin = { version: 1, originId: id, source: "creation", transitions: {}, relations: {}, consumed: [] };
+const initialRun = play ? ["right", "right", "down", "act"].reduce(S.prologueActV219, S.prologueStartV219(id + "-M01", "A")) : null;
+const html = renderToStaticMarkup(createElement(P.default, { origin, commonPrologueDone: true, disabled: false, initialRun, onRecord: () => ({ ok: true, message: "" }) }));
+writeFileSync(process.argv[2] ?? "/tmp/arena.html", "<html><body style='background:#0d1114;color:#dfe8ea;font:14px sans-serif;padding:16px;max-width:860px'>" + html + "</body></html>");

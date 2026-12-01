@@ -37,6 +37,8 @@ import { houseTransitionChooseV151, houseTransitionStepV151, isFutureOriginV151,
 import OriginCompanionsPanelO6M27, { type O6M27ActionV217 } from "./OriginCompanionsPanelO6M27";
 import { o6M27ChooseV217, o6M27StepV217 } from "./systems/originCompanionsO6M27";
 import { rankAtLeastV149 } from "./systems/residenceV149";
+import OriginProloguePanelV219 from "./OriginProloguePanelV219";
+import { recordPrologueV219, type PrologueRunV219 } from "./systems/originProloguesV219";
 import { emptyResidenceLifeV150, guestsInSceneV150, inspectThresholdMarkV150, inviteGuestV150, isFutureResidenceLifeV150, normalizeResidenceLifeV150, readReminderV150, settleResidenceLifeV150 } from "./systems/residenceLifeV150";
 import { actMobility, mobilityTrophyHallSlots, type MobilityCommand } from "./systems/mobility/ledger";
 import {
@@ -3534,6 +3536,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!change.ok) return { ok: false, message: change.reason };
     const update = change.objects === objects ? { residenceScenesV154: change.scenes } : { residenceScenesV154: change.scenes, pathObjectsV158: change.objects };
     return persistSocialProgress(update) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a changé." };
+  }, [entry.ownerCreatedAt, persistSocialProgress]);
+  // V219 : prologue de voie O1–O5 ; l'issue est rejouée depuis le départ avant d'être écrite.
+  const originPrologueRecordV219 = useCallback((run: PrologueRunV219, giveUp: boolean): { ok: boolean; message: string } => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt) return { ok: false, message: "Session expirée." };
+    if (isFutureOriginV151(current.originV151)) return { ok: false, message: "Registre d’une version plus récente : rien n’est modifié." };
+    const change = recordPrologueV219(originOfSaveV151(current.originV151), run, current.prologue?.status === "completed", giveUp);
+    if (!change.ok) return { ok: false, message: change.reason };
+    return persistSocialProgress({ originV151: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a changé." };
   }, [entry.ownerCreatedAt, persistSocialProgress]);
   // V217 : O6-M27, gestes et choix écrits une fois dans originV151.consumed.
   const originCompanionsActionV217 = useCallback((action: O6M27ActionV217): { ok: boolean; message: string } => {
@@ -7441,6 +7452,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               place={{ atWorkshop: !trophyWorkshop && pendingTrophyCommit === null, region: null }}
               disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
               onAction={(action: PathMissionActionV158) => pathMissionActionV158(action, { atWorkshop: true, region: null })} />
+            <OriginProloguePanelV219 origin={save.originV151} commonPrologueDone={save.prologue?.status === "completed"}
+              disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
+              onRecord={originPrologueRecordV219} />
             <OriginCompanionsPanelO6M27 origin={save.originV151} eliteReached={rankAtLeastV149(save.profile.rankId, "elite")}
               disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
               onAction={originCompanionsActionV217} />
