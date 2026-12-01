@@ -3,6 +3,7 @@ import { worldScreensFor } from "./worldScreens";
 import type { MissionId, WeaponId } from "./types";
 import type { AcheronSignalKind } from "./systems/acheronVacuum";
 import type { TrophyRitualAction } from "./systems/trophyRitual";
+import type { FieldEdgeHazard } from "./systems/worldBlueprints";
 import styles from "./HuntFieldHud.module.css";
 
 type FieldGlyph = "integrity" | "endurance" | "energy" | "mask-on" | "mask-off" |
@@ -61,6 +62,15 @@ export function FrostedFieldEdge({ highContrast }: { highContrast: boolean }) {
   return <div className={styles.frost} data-hunt-whiteout-edge data-high-contrast={highContrast} aria-hidden="true">
     <i /><i /><i /><i />
   </div>;
+}
+
+const edgeArt = { "glass-storm": "silice", "rogue-wave": "embruns", "spore-cloud": "spores" } as const;
+
+export function HuntFieldEdge({ kind, highContrast }: { kind: FieldEdgeHazard; highContrast: boolean }) {
+  if (kind === "whiteout") return <FrostedFieldEdge highContrast={highContrast} />;
+  return <div className={styles.weatherEdge} aria-hidden="true" data-field-hazard={kind}
+    data-high-contrast={highContrast}
+    style={{ backgroundImage: `url(/game/interface/v210/climat/${edgeArt[kind]}.webp)` }} />;
 }
 
 export function HuntWeaponIcon({ id, shotLocked }: { id: WeaponId; shotLocked: boolean }) {

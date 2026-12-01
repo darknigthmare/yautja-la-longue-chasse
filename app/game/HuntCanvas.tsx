@@ -40,7 +40,7 @@ import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
 import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
-import { FrostedFieldEdge, HuntFieldReadout, HuntGlyph, HuntWeaponIcon } from "./HuntFieldHud";
+import { HuntFieldEdge, HuntFieldReadout, HuntGlyph, HuntWeaponIcon } from "./HuntFieldHud";
 import { drawSanctumPulse, type SanctumPulse } from "./sanctumPulse";
 import HuntCanopyHudV112 from "./HuntCanopyHudV112";
 import HuntRitualMeterV112 from "./HuntRitualMeterV112";
@@ -222,7 +222,7 @@ import { canReadHeritageFieldMarkerV152, heritageFieldMarkerV152, type HeritageF
 import type { HeritageFieldReadingV152, HeritageFieldRouteV152 } from "./systems/heritageV152";
 import {
   hazardPhaseAt,
-  isHazardActive,
+  isHazardActive, fieldEdgeAtPlayer, type FieldEdgeHazard,
   resolveNearestSafeGroundX,
   safeObjectiveGroundPositions,
   safeCheckpointPositions,
@@ -1032,7 +1032,7 @@ interface UiSnapshot {
   plasmaLock: HuntPlasmaLock | null;
   plasmaChargeSeconds: number;
   plasmaJammed: boolean;
-  whiteoutAtPlayer: boolean;
+  fieldEdge: FieldEdgeHazard | null;
   plasmaCooldownSeconds: number;
   trophyExtraction: number;
   trophyCue: TrophyRitualAction | null;
@@ -1162,7 +1162,7 @@ const EMPTY_UI: UiSnapshot = {
   plasmaLock: null,
   plasmaChargeSeconds: 0,
   plasmaJammed: false,
-  whiteoutAtPlayer: false,
+  fieldEdge: null,
   plasmaCooldownSeconds: 0,
   trophyExtraction: 0,
   trophyCue: null,
@@ -3460,8 +3460,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     plasmaLock: state.plasmaLock,
     plasmaChargeSeconds: state.energyWeaponsLocked ? 0 : state.player.weaponChargeSeconds,
     plasmaJammed: state.energyWeaponsLocked,
-    whiteoutAtPlayer: mission.id === ICE_MISSION_ID && state.world.hazards.some(hazard =>
-      hazard.kind === "whiteout" && overlaps(state.player, hazard) && isHazardActive(hazard, state.elapsed)),
+    fieldEdge: fieldEdgeAtPlayer(mission.id, state.player, state.player.maskOn, state.world.hazards, state.elapsed),
     plasmaCooldownSeconds: state.player.weaponCooldown,
     climbing: state.player.climbing,
     gearSlots: state.arsenal.slots.map((slot) => ({
@@ -13565,8 +13564,8 @@ export default function HuntCanvas({
           {" "}{controlActionShortcut("hunt.melee", activeBindings)} pour les lames.
           Les directions et la visée combinées aux lames déclenchent les techniques avancées.
         </canvas>
-        {ui.whiteoutAtPlayer && assetsReady && !missionOpeningOpen && !huntDialogOpen &&
-          ui.phase !== "dead" && ui.phase !== "finished" && <FrostedFieldEdge highContrast={highContrastVision} />}
+        {ui.fieldEdge && assetsReady && !missionOpeningOpen && !huntDialogOpen &&
+          ui.phase !== "dead" && ui.phase !== "finished" && <HuntFieldEdge kind={ui.fieldEdge} highContrast={highContrastVision} />}
         </div>
 
         {!assetsReady ? (

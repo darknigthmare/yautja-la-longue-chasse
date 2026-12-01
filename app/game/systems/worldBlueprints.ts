@@ -1301,6 +1301,25 @@ export function isHazardActive(
   return hazardPhaseAt(hazard, elapsedSeconds) === "active";
 }
 
+const visualHazards = {
+  "ice-cryostalker": "whiteout",
+  "desert-sandmaw": "glass-storm",
+  "ocean-leviathan": "rogue-wave",
+  "fungal-hivemind": "spore-cloud",
+} as const satisfies Partial<Record<MissionId, HazardKind>>;
+
+export type FieldEdgeHazard = typeof visualHazards[keyof typeof visualHazards];
+
+export function fieldEdgeAtPlayer(
+  mission: MissionId, player: WorldRect, maskOn: boolean, hazards: readonly WorldHazard[], elapsed: number,
+): FieldEdgeHazard | null {
+  const regionHazards: Partial<Record<MissionId, FieldEdgeHazard>> = visualHazards;
+  const kind = regionHazards[mission];
+  if (!kind || (kind === "glass-storm" && !maskOn)) return null;
+  return hazards.some(hazard => hazard.kind === kind && rectsOverlap(player, hazard) && isHazardActive(hazard, elapsed))
+    ? kind : null;
+}
+
 export type HazardPhase = "inactive" | "telegraph" | "active";
 
 /** Return the visible phase of a cyclic hazard, including its warning window. */
