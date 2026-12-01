@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "M031": "rouge uniquement au rejet du réglage 0, vert après le réglage 2 accepté par la méthode réparer",
+    "M028": "états départ, verrou, libération en atelier, récupération, retour; relais activé uniquement en récupération",
+    "M054": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "BlackGod": "reines, ancienne, mental, avatar, arène, victoire ; interférence pendant arène exclusivement"
+  },
+  "errors": [],
+  "missing": []
+}

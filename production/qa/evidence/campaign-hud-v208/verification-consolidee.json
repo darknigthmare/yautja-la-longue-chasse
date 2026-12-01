@@ -1,0 +1,136 @@
+{
+  "base": "3b88ba9850e43e5f06af3ef50481367aba1c616d",
+  "verification": "Diagnostics TypeScript syntaxiques et sémantiques de chaque fichier .ts/.tsx du correctif avec résolution du graphe réel. Comparaison SHA-256 avec les fichiers assemblés. Le tsc global dépasse la mémoire du conteneur.",
+  "fichiers": [
+    {
+      "file": "app/game/BlackGodPanelV162.tsx",
+      "sha256": "0f2bebf0c1e98a1012b84f243db86b1cb04d5e7562125a69c4e1845300872bce",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/CampaignSignalV208.tsx",
+      "sha256": "b1edd5e1c767af6d706bcdc69ee9901c17ecd7cb327078a9b417a7f486218d04",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/ClanWarAssaultSignal.tsx",
+      "sha256": "f3c24033a5ed566b86eb72c1135c8ec3acaf27c9586b729ad83399b4c71bfe54",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/ClanWarOperationsV115.tsx",
+      "sha256": "d98a9359ecaca1268cd54c524c6df182b869898e265d55060fc582f288de0341",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/ElderMentoring.tsx",
+      "sha256": "1f9b3147789e1804d543a5cb931550a322fe79f9b97fc2ff063dba8bee670028",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/GalaxyMapPanel.tsx",
+      "sha256": "ebd14a7bdb6fd39f7585ca4ec0280439515035ff13979e27dd84f5b41bf14180",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/GameClient.tsx",
+      "sha256": "2534a2a90cc83e6c761ef8b340e887e72d10b7cdd19b25b936f1c45986d6cce2",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/HomeworldAdjutantM029.tsx",
+      "sha256": "e86942fb0516de6dc888b5429f54b76e348418cbaeecc6726d93c12eeff62c97",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/HomeworldChildhoodV175.tsx",
+      "sha256": "556c35335afbbcff52e744fe1088b03b042aa540d125316d03faa04c0ace95df",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/HomeworldCoordinationM028.tsx",
+      "sha256": "74a1d4e10a74201fd854d996143b0493cce7ebe0e2708d74bdcc35a60523937f",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/HomeworldHub.tsx",
+      "sha256": "0084bbabbf1e6f8d9ab5dbb79f2691130c5e7e1a7ab1f995326047a8700544c6",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/HuntAccessibilityPanelV112.tsx",
+      "sha256": "4f487b80678f8c8d3e78f995395075fa69fecce74936dfd911e6b82fcdd75fdf",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/HuntCanvas.tsx",
+      "sha256": "5642e442a6c732785b97d271b87b759e065fe6f61f013b05dbf32dda6d1abd0e",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/HuntFieldHud.tsx",
+      "sha256": "0e704835caf833c048d5df59d1a8027f86325621280fa065151cc7f93e6ad1c2",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/QuatzaRijScene.tsx",
+      "sha256": "d539234160cf92759224f8f407a5159025345027ca07faca517545a6f3fb41f2",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/ShipHub.tsx",
+      "sha256": "eda08f58efa4247dd589263b2278e854785dab790529a8a2df056f0948edf467",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/SuccessorTrialR2M054Panel.tsx",
+      "sha256": "6b9a27a4b5d3e6721616ad675fbf08cc69cc803c7ef232b27eefda4d30a33915",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/WarpCommonSceneR2.tsx",
+      "sha256": "9d9aef56fd53b3e83ec393aa35866c3117cde5d4ddb441896b2481e6cc49d32e",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/fieldGlyphsV208.ts",
+      "sha256": "87b1be5f746d1e962e4f1b1d30bd08bbf021596abbf47a16064b0d9adfd664a3",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/firstHuntSoloV70Rendering.ts",
+      "sha256": "d893f9f23258e75bad593c59dcd2f6472ac12b7b1e6aec1bd0b45a766574f58c",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/nurseryRendering.ts",
+      "sha256": "13af81585f1eb9ca946e775874989b78b1fed8f81c49ce90e837bfb8bc6abfba",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/systems/huntAccessibilityV112.ts",
+      "sha256": "9366222085caa424a2cf6ed4ba8b9a1c681663b433e61e49ce1526d7794db992",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/systems/quatzaRij.ts",
+      "sha256": "3fc47d779c54407f46d42064ed9dee4e0ffcddf8fe939a7294b0f51d75bebec1",
+      "diagnostics": 0
+    },
+    {
+      "file": "app/game/youthWorkshopRenderingV174.ts",
+      "sha256": "d148238e958a1ccb5c29667f273d14eea8ca2e2d8c981b696f50869f0194d759",
+      "diagnostics": 0
+    }
+  ],
+  "testsDistinctsReussis": 211,
+  "testsIdentiquesEnEchecSurLaBase": [
+    "M029 and the common Warp route validate their atomic receipts, checkpoints and portable saves",
+    "cyclic hazards expose a warning phase before damage begins"
+  ],
+  "verificationParLots": "Les 211 réussites sont des intitulés distincts observés sur les passages de tests ciblés et les relances avec les images historiques restaurées. Certaines relances en concurrence ont été arrêtées par limite mémoire.",
+  "recettesModesEtBaie": {
+    "reussis": 29,
+    "total": 29
+  }
+}

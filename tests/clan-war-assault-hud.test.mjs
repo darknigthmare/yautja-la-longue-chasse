@@ -42,3 +42,17 @@ test("the five assault signals and four charter dials with their fill have trans
     assert.deepEqual([a.min, a.max], [0, 255]);
   }
 });
+test("all thirteen team and controller kit shapes retain their native bounds and transparency", async () => {
+  const sets = [
+    ["pit-team", ["arrivee","disponible","indisponible","intervention","ko","sortie","touche"].map(state=>"assistance-"+state),128,128],
+    ["pit-team",["plaque-assistance"],384,96], ["pit-team",["jauge-equipe"],512,80],
+    ["pit-team",["cellule-active","cellule-neutre"],64,32], ["rts-pad",["naviguer","valider"],128,128],
+  ];
+  for (const [family,files,width,height] of sets) for (const id of files) {
+    const img=sharp("public/game/interface/v208/"+family+"/"+id+".webp");
+    const meta=await img.metadata();
+    assert.deepEqual([meta.width,meta.height,meta.hasAlpha],[width,height,true],id);
+    const {min,max}=(await img.stats()).channels[3];
+    assert.deepEqual([min,max],[0,255],id);
+  }
+});

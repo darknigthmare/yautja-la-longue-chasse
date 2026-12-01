@@ -1,0 +1,18 @@
+{
+  "source": "Bloc exact du renderer natif isolé, atlas du lot chargé dans Chromium",
+  "drawn": [
+    4,
+    5,
+    0,
+    7
+  ],
+  "labels": [
+    "[E] PURGE",
+    "[E] PURGE",
+    "COUPÉE"
+  ],
+  "fallback": [
+    "07",
+    "[E] PURGE"
+  ]
+}
