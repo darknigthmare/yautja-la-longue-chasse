@@ -5,7 +5,7 @@ import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 const c = homeworldSceneSsrV78().load("app/game/systems/warpContractsR2.ts");
 
 test("V209 : contrats rejouables pour W-05 (1942) et la crique de Greyback, trois variantes chacun", () => {
-  assert.deepEqual([...c.WARP_CONTRACT_BRANCHES], ["W-03", "W-04", "W-05", "W-GB"]);
+  assert.deepEqual([...c.WARP_CONTRACT_BRANCHES], ["W-01", "W-02", "W-03", "W-04", "W-05", "W-GB"]);
   for (const branch of ["W-05", "W-GB"]) {
     assert.ok(c.isWarpContractBranch(branch));
     const titles = new Set([1, 2, 3].map(serial => c.warpContractRoute({ branch, serial }).title));

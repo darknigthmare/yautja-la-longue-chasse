@@ -562,9 +562,8 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
   }
   const trophyTrips: Partial<Record<WarpContractBranch, string>> = {};
   for (const branch of WARP_CONTRACT_BRANCHES) {
-    const visit = branchVisitState[branch];
-    const duel = visit?.branchEncounter;
-    if (duel && visit?.trophy && warpEncounterView(branch, duel).phase === "complete") trophyTrips[branch] = duel.tripId;
+    const trip = warpContractTrophyTripV215(branch, branchVisitState[branch]);
+    if (trip) trophyTrips[branch] = trip;
   }
   const contractsR2 = readWarpContractBook(value.contractsR2, {
     events: consumedEventIds, activeTripId: value.activeWarpTripId, activeBranch: value.activeTripBranchId,
@@ -1125,8 +1124,24 @@ export function isWarpBranchEncounterSuccessorV165(previous: WarpEpochsStateV165
 }
 
 export function warpContractAvailableV165(state: WarpEpochsStateV165, branch: WarpContractBranch): boolean {
-  const visit = branchVisitV165(state, branch);
-  return !!visit.trophy && !!visit.branchEncounter && warpEncounterView(branch, visit.branchEncounter).phase === "complete";
+  return warpContractTrophyTripV215(branch, branchVisitV165(state, branch)) !== null;
+}
+
+/**
+ * V215 — voyage où la prise de l'époque a été scellée ; les contrats rejouables partent après lui
+ * (bible, « Missions du Warp » : une fois l'époque terminée, elle donne des chasses procédurales).
+ * W-01 : trophée de la falaise (cliffW01). W-02 : trophée de la chasse complète, époque terminée.
+ * Autres branches : duel archivé (V165/V209).
+ */
+export function warpContractTrophyTripV215(branch: WarpContractBranch, visit: WarpBranchVisitV165 | undefined): string | null {
+  if (!visit?.trophy) return null;
+  if (branch === "W-01") return visit.epochCompleted && visit.cliffW01 ? visit.cliffW01.tripId : null;
+  if (branch === "W-02") {
+    const trip = /voyage (warp-trip-[1-9][0-9]{0,6})/.exec(visit.trophy.circumstances)?.[1];
+    return visit.epochCompleted && trip ? trip : null;
+  }
+  const duel = visit.branchEncounter;
+  return duel && warpEncounterView(branch, duel).phase === "complete" ? duel.tripId : null;
 }
 
 export function departWarpContractV165(state: WarpEpochsStateV165, ctx: WarpAccessContextV165): WarpUpdateV165 {

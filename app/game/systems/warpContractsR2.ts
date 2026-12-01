@@ -1,4 +1,4 @@
-export const WARP_CONTRACT_BRANCHES = ["W-03", "W-04", "W-05", "W-GB"] as const;
+export const WARP_CONTRACT_BRANCHES = ["W-01", "W-02", "W-03", "W-04", "W-05", "W-GB"] as const;
 export type WarpContractBranch = typeof WARP_CONTRACT_BRANCHES[number];
 export const WARP_CONTRACT_ORDERS = ["forward", "back", "up", "down", "wait", "cover", "inspect", "return"] as const;
 export type WarpContractOrder = typeof WARP_CONTRACT_ORDERS[number];
@@ -28,12 +28,37 @@ export type WarpContractView = Point & {
   phase: "field" | "retreat" | "complete";
 };
 
+// V215 — contrats rejouables des deux premières époques : W-01 (fjord viking, 841) et W-02 (Japon féodal, 1629).
+const fjord = ["Grève gelée", "Longères", "Falaise"] as const;
+const castle = ["Douves", "Cour", "Remparts"] as const;
 const harbor = ["Ponton bas", "Quai", "Hangars"] as const;
 const plains = ["Ravin", "Lisière", "Crête"] as const;
 // V209 — contrats rejouables étendus aux époques W-05 (aérodrome de 1942) et W-GB (crique de Greyback, *Predator 2*).
 const airfield = ["Piste", "Hangars", "Tour de contrôle"] as const;
 const cove = ["Grève", "Feux de camp", "Falaise"] as const;
 const routes: Record<WarpContractBranch, readonly [Route, Route, Route]> = {
+  "W-01": [
+    { title: "Les traces sur la glace", lanes: fjord, posts: [
+      { x: 3, lane: 0, label: "Pas de bottes sur la glace du fjord" }, { x: 7, lane: 2, label: "Feu de guet sur la falaise" }],
+      blocks: [{ x: 4, lane: 1 }, { x: 6, lane: 0 }], patrolOffset: 0 },
+    { title: "La longère du champion", lanes: fjord, posts: [
+      { x: 4, lane: 1, label: "Bouclier peint à la porte" }, { x: 8, lane: 0, label: "Barque tirée sur la grève" }],
+      blocks: [{ x: 3, lane: 0 }, { x: 6, lane: 2 }], patrolOffset: 1 },
+    { title: "Le guet des remparts de bois", lanes: fjord, posts: [
+      { x: 5, lane: 2, label: "Cor de veille suspendu" }, { x: 7, lane: 1, label: "Rondins fraîchement taillés" }],
+      blocks: [{ x: 4, lane: 2 }, { x: 6, lane: 1 }], patrolOffset: 2 },
+  ],
+  "W-02": [
+    { title: "Les douves sous la lune", lanes: castle, posts: [
+      { x: 3, lane: 0, label: "Barque amarrée aux douves" }, { x: 7, lane: 2, label: "Ronde des archers sur le rempart" }],
+      blocks: [{ x: 4, lane: 0 }, { x: 6, lane: 1 }], patrolOffset: 1 },
+    { title: "La cour du château", lanes: castle, posts: [
+      { x: 4, lane: 1, label: "Lanternes de la cour" }, { x: 8, lane: 2, label: "Sabre posé au râtelier" }],
+      blocks: [{ x: 3, lane: 1 }, { x: 6, lane: 0 }], patrolOffset: 2 },
+    { title: "La relève du rempart", lanes: castle, posts: [
+      { x: 5, lane: 0, label: "Cloche de relève" }, { x: 7, lane: 1, label: "Corde de l’échauguette" }],
+      blocks: [{ x: 4, lane: 1 }, { x: 6, lane: 2 }], patrolOffset: 0 },
+  ],
   "W-03": [
     { title: "Les amarres du quai", lanes: harbor, posts: [
       { x: 4, lane: 0, label: "Marques d’usure sur les aussières" }, { x: 7, lane: 2, label: "Marques de la cale sèche" }],
@@ -162,7 +187,7 @@ export function advanceWarpContract(run: WarpContractRun, order: WarpContractOrd
 const shape = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value);
 const numberedTrip = /^warp-trip-([1-9][0-9]{0,6})$/;
-const eventPattern = /^trip:(warp-trip-[1-9][0-9]{0,6}):warp-contract-r2:(W-03|W-04|W-05|W-GB):([1-9][0-9]{0,3}):(start|report)$/;
+const eventPattern = /^trip:(warp-trip-[1-9][0-9]{0,6}):warp-contract-r2:(W-01|W-02|W-03|W-04|W-05|W-GB):([1-9][0-9]{0,3}):(start|report)$/;
 const isOrder = (value: unknown): value is WarpContractOrder =>
   WARP_CONTRACT_ORDERS.some(order => order === value);
 const eventMarker = ":warp-contract-r2:";
@@ -220,7 +245,7 @@ export function readWarpContractBook(value: unknown, facts: LedgerFacts): WarpCo
   }
 
   const starts = new Map<string, { branch: WarpContractBranch; serial: number; index: number }>();
-  const serials: Record<WarpContractBranch, number> = { "W-03": 0, "W-04": 0, "W-05": 0, "W-GB": 0 };
+  const serials: Record<WarpContractBranch, number> = { "W-01": 0, "W-02": 0, "W-03": 0, "W-04": 0, "W-05": 0, "W-GB": 0 };
   const indices = new Map(facts.events.map((event, index) => [event, index]));
   let reportIndex = 0;
   let previousTrip = 0;

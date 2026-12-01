@@ -273,6 +273,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article> : fortress?.stage === "returned" && (inW01 && fjord ? <WarpCliffScene key={state.activeWarpTripId}
         record={cliff} identity={save} onAction={action => apply(advanceWarpCliffW01(state, action))} />
         : <p>Le relevé de la halle indique une troisième visite au guet de la falaise.</p>)}
+      {renderContracts("W-01")}
     </div>}
 
     {(inW03 || harbor?.stage === "returned") && <div className={styles.section} data-warp-w03>
@@ -338,6 +339,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       })}
       <h4>Chasse complète (mission existante adaptée)</h4>
       <p>Le panorama du col des cèdres situe le duel en 1629. Le terrain et les sprites viennent de « Sang dans la canopée ». Les trophées restent rattachés à la branche W-02.</p>
+      {renderContracts("W-02")}
       {terraceAlerted && <p>La cloche a détourné un garde de la terrasse vers le camp. Attends-toi à le retrouver près de la lame.</p>}
       <button type="button" disabled={!huntLaunch.allowed || !huntMission} onClick={() => { setMessage(""); setHunting(true); }}>Lancer la chasse</button>
       {!huntLaunch.allowed && <p className={styles.missing}>{huntLaunch.reason}</p>}
