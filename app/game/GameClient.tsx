@@ -2334,7 +2334,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [elderRiteAvailable, persistSocialProgress]);
 
   const endgameContextV213 = (current: SaveGame) => ({ owner: current.createdAt, clanLeader: !!current.clanLeaderV212?.leads,
-    reserveCeded: !!current.clanLeaderV212?.reserveCeded, longMemory: !!current.clanShipOperations?.longMemory, successor: !!current.clanShipOperations?.successorTrial });
+    reserveCeded: !!current.clanLeaderV212?.reserveCeded, longMemory: !!current.clanShipOperations?.longMemory, successor: !!current.clanShipOperations?.successorTrial,
+    // V218 : mondes réellement chassés (missions terminées) ; la Terre après l'arrivée Okavango.
+    huntedOrigins: [...MISSIONS.filter(m => (current.missionProgress[m.id]?.completions ?? 0) > 0).map(m => m.planetName), ...(current.earthV171 ? ["Terre"] : [])] });
   const onEndgameCommandV213 = useCallback((command: EndgameCommandV213) => {
     if (!elderRiteAvailable()) return { ok: false, message: "Rouvre le dossier depuis la campagne active." };
     const current = saveRef.current;

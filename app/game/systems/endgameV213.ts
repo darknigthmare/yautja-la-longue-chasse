@@ -73,6 +73,17 @@ export interface EndgameContextV213 {
   owner: string; clanLeader: boolean; reserveCeded: boolean;
   /** R2-M055 (longue mémoire) et R2-M054 (successeur formé) achevés. */
   longMemory: boolean; successor: boolean;
+  /**
+   * V218 : planètes où le joueur a réellement chassé (missions terminées ; « Terre » après l'arrivée sur
+   * Terre). Une proie n'entre dans la réserve que depuis un monde déjà chassé (bible, Roche-Voilée :
+   * « transfert ou relâche de proies »). Absent = pas de restriction (anciens appels).
+   */
+  huntedOrigins?: readonly string[];
+}
+
+/** V218 : la proie peut-elle être capturée, compte tenu des mondes réellement chassés ? */
+export function captiveAvailableV218(captive: CaptiveIdV213, ctx: Pick<EndgameContextV213, "huntedOrigins">): boolean {
+  return !ctx.huntedOrigins || ctx.huntedOrigins.includes(RESERVE_CAPTIVES_V213[captive].origin);
 }
 
 export type EndgameCommandV213 =
@@ -105,6 +116,8 @@ export function actEndgameV213(raw: EndgameV213 | null | undefined, cmd: Endgame
       if (!ctx.reserveCeded) return no("Reçois d’abord la Roche-Voilée comme réserve.");
       if (s.capture || s.intrusion || s.arena) return no("Une traque est déjà en cours.");
       if (!(cmd.captive in RESERVE_CAPTIVES_V213)) return no("Proie inconnue.");
+      if (!captiveAvailableV218(cmd.captive, ctx))
+        return no("Chasse d’abord sur " + RESERVE_CAPTIVES_V213[cmd.captive].origin + " : la réserve ne reçoit que des proies de mondes déjà chassés.");
       return ok({ ...s, capture: { captive: cmd.captive, view: createEarthHunt(RESERVE_CAPTIVES_V213[cmd.captive].hunt) } }, "Traque de capture engagée. Le filet seulement.");
     case "capture": {
       if (!s.capture) return no("Aucune capture en cours.");

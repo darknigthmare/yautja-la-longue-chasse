@@ -5,7 +5,7 @@ import EarthDuelSceneV208 from "./EarthDuelSceneV208";
 import { earthHuntActions, earthHuntCueKindV208, type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction } from "./systems/earthFieldHunts";
 import {
   ADJUDICATOR_HIVES_V213, INTRUDERS_V213, QUEEN_MOTHER_FRONTS_V213, RESERVE_CAPTIVES_V213, RESERVE_TERRITORIES_V213, TERRITORY_HOLD_V213,
-  endgameTitlesV213, type CaptiveIdV213, type EndgameCommandV213, type EndgameContextV213, type EndgameV213,
+  captiveAvailableV218, endgameTitlesV213, type CaptiveIdV213, type EndgameCommandV213, type EndgameContextV213, type EndgameV213,
 } from "./systems/endgameV213";
 import styles from "./ClanLeaderPanelV212.module.css";
 
@@ -30,7 +30,7 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
     {ctx.reserveCeded && <>
       <p>Réserve : {s?.reserve.length ?? 0} captif(s) lâché(s) · à bord : {s?.hold.length ?? 0}{s?.dishonor ? ` · proies indignes : ${s.dishonor}` : ""}</p>
       {!s?.capture && !s?.intrusion && !s?.arena && <div className={styles.paths}>
-        {(Object.keys(RESERVE_CAPTIVES_V213) as CaptiveIdV213[]).map(id => <button key={id} type="button" disabled={disabled} onClick={() => send({ type: "capture-start", captive: id })}>
+        {(Object.keys(RESERVE_CAPTIVES_V213) as CaptiveIdV213[]).map(id => <button key={id} type="button" disabled={disabled || !captiveAvailableV218(id, ctx)} title={captiveAvailableV218(id, ctx) ? undefined : "Chasse d’abord sur " + RESERVE_CAPTIVES_V213[id].origin} onClick={() => send({ type: "capture-start", captive: id })}>
           <strong>Capturer · {RESERVE_CAPTIVES_V213[id].hunt.target}</strong><small>{RESERVE_CAPTIVES_V213[id].origin}</small><span>{RESERVE_CAPTIVES_V213[id].hunt.rule}</span></button>)}
       </div>}
       {s?.capture && duel(RESERVE_CAPTIVES_V213[s.capture.captive].hunt, s.capture.view, "capture")}
