@@ -1,4 +1,5 @@
 /** Honor earned outside the eight campaign hunts is credited with its saved receipt. */
+import { EARTH_DRAY_GIFT_HONOR } from "./earthDrayGift";
 import { MISSIONS } from "../data";
 import type { SaveGame } from "../types";
 import { inspectBuriedCradleCampaign } from "./buriedCradleCampaign";
@@ -115,8 +116,17 @@ export function honorSourcesStatusV169(raw: unknown): "absent" | "future-version
   return readHonorSources(raw) ? "ok" : "invalid";
 }
 
+const drayGiftReceipt = "contract:earth-dray-plates";
+export function hasDrayGiftHonorReceipt(raw: unknown) {
+  return readHonorSources(raw)?.entries.some(entry => entry.id === drayGiftReceipt && entry.delta === EARTH_DRAY_GIFT_HONOR) === true;
+}
+
 function collectHonorSourceEventsV169(save: SaveGame): HonorSourceEventV169[] {
   const events: HonorSourceEventV169[] = [];
+  // Save validation has replayed the Earth journal before settling outside-campaign honor.
+  if (save.earthV171?.orders.some(order => order.kind === "field-gift" && order.gift === "dray-plates")) {
+    events.push({ id: drayGiftReceipt, source: "contract", label: "Plaques de Dray remises à Mira", delta: EARTH_DRAY_GIFT_HONOR });
+  }
   if (save.prologue) {
     const chronicle = normalizeClanChronicle(save.prologue.chronicle);
     for (const definition of CHRONICLE_EVIDENCE) {

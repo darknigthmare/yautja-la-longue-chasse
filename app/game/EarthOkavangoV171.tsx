@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { drawEarthReferenceV147, EARTH_REFERENCE_SOURCE_V147, validEarthLandGeoJsonV147 } from "./earthGeoReferenceV147";
 import {
-  canPreparePantanal, canPrepareSundarbans, earthFieldAvailableAtRegistry, earthPriorSurveyIds, earthOkavangoCanExtractV171, earthOkavangoMoveV171, earthOkavangoTraceAtV171, earthOkavangoTraceLocationsV171,
+  canPreparePantanal, canPrepareSundarbans, earthFieldAvailableAtRegistry, earthPriorSurveyIds, earthOkavangoCanExtractV171, earthOkavangoAtPickup, earthOkavangoMoveV171, earthOkavangoTraceAtV171, earthOkavangoTraceLocationsV171,
   earthOkavangoWalkableV171, earthOkavangoWaterV171, OKAVANGO_ORBIT_SITES_V171, OKAVANGO_SECTORS_V171, OKAVANGO_ZONES_V171,
   type EarthOkavangoOrderV171, type EarthOkavangoViewV171, type EarthOrbitManeuverV171, type EarthOrbitViewV171,
 } from "./systems/earthOkavangoV171";
@@ -14,7 +14,7 @@ import {
 } from "./systems/earthLionSurveyV174";
 import {
   SUNDARBANS_LANES, SUNDARBANS_LANDMARKS, SUNDARBANS_WIDTH, sundarbansBankExposed,
-  sundarbansCanExtract, sundarbansCanListen, sundarbansCanRecon, sundarbansCanWait, sundarbansCanWithdraw,
+  sundarbansCanDisableCamera, sundarbansCanExtract, sundarbansCanListen, sundarbansCanRecon, sundarbansCanWait, sundarbansCanWithdraw,
   sundarbansFisherman, sundarbansMove, sundarbansTide, type SundarbansOrder, type SundarbansView,
 } from "./systems/earthSundarbans";
 import {
@@ -26,6 +26,8 @@ import { homeworldHeroPlate } from "./systems/homeworldCity";
 import HomeworldModularHunter from "./HomeworldModularHunter";
 import EarthFieldPanel, { EarthFieldRegistry } from "./EarthFieldPanel";
 import { EarthSign } from "./EarthInstrumentsV210";
+import SundarbansWitnessHud from "./SundarbansWitnessHud";
+import EarthExtractionClock from "./EarthExtractionClock";
 import EarthArgosEscape, { EarthArgosReportPanel } from "./EarthArgosEscape";
 import { BLOODED_FIELD_ADMISSION, earthFieldContract, type EarthFieldAdmission } from "./systems/earthFieldJournal";
 import { shipTopAssetPath } from "./shipCatalogue";
@@ -275,6 +277,7 @@ function SundarbansSurveyPanel({ survey, appearance, loadout, blocked, onOrder }
 
   const tide = sundarbansTide(survey);
   const fisherman = sundarbansFisherman(survey);
+  const hasWitnessReading = survey.camera && survey.camera.state !== "waiting";
   const canListen = sundarbansCanListen(survey);
   const canRecon = sundarbansCanRecon(survey);
   const canExtract = sundarbansCanExtract(survey);
@@ -289,6 +292,7 @@ function SundarbansSurveyPanel({ survey, appearance, loadout, blocked, onOrder }
     const interact = event.key.toLowerCase() === "e" || event.key === "Enter";
     const order: SundarbansOrder | null = direction ? { kind: "sundarbans-move", direction }
       : event.key === " " ? { kind: "sundarbans-wait" }
+        : interact && sundarbansCanDisableCamera(survey) ? { kind: "sundarbans-disable-camera" }
         : interact && canListen ? { kind: "sundarbans-listen" }
           : interact && canRecon ? { kind: "sundarbans-recon" }
             : interact && canExtract ? { kind: "sundarbans-extract" } : null;
@@ -301,13 +305,15 @@ function SundarbansSurveyPanel({ survey, appearance, loadout, blocked, onOrder }
 
   if (survey.stage === "archived") return <section className={styles.log} aria-label="Archive des Sundarbans">
     <h2>Les peaux · Relevé archivé</h2>
-    <p>Ponton, horaire du rendez-vous et accès sous les pilotis consignés. {survey.witnessed ? "Un pêcheur t’a aperçu." : "Aucun témoin civil."}</p>
+    <SundarbansWitnessHud survey={survey} />
+    <p>Ponton, horaire du rendez-vous et accès sous les pilotis consignés. {!hasWitnessReading && (survey.witnessed ? "Un pêcheur t’a aperçu." : "Aucun témoin civil.")}</p>
   </section>;
 
   return <section className={styles.sundarbans} data-sundarbans-stage={survey.stage}
     data-sundarbans-position={survey.stage === "field" ? `${survey.point.x}:${survey.point.lane}` : undefined}>
     {survey.stage === "briefing" && <section className={styles.log} aria-label="Briefing des Sundarbans">
       <h2>Les peaux · Repérage</h2>
+      <SundarbansWitnessHud survey={survey} />
       <p>Repère le rendez-vous de Viktor Sahl. Passe au-dessus des pêcheurs, écoute au ponton à marée haute et trouve l’accès à l’entrepôt à marée basse.</p>
       <button type="button" className="alien-button" disabled={blocked}
         onClick={() => onOrder({ kind: "sundarbans-land" })}>Descendre aux racines de palétuviers</button>
@@ -328,17 +334,23 @@ function SundarbansSurveyPanel({ survey, appearance, loadout, blocked, onOrder }
             {id === "landing" ? "⌂" : id === "pontoon" ? "≈" : "▤"}
           </span>,
         )}
-        <span className={styles.fisherman} style={pointStyle(fisherman)} aria-hidden="true">○</span>
+        {survey.camera?.state !== "escaped" && <span className={styles.fisherman} style={pointStyle(fisherman)} aria-hidden="true">
+          {survey.camera?.state === "uploading" ? <EarthSign id="envoi" size={22} /> : "○"}
+        </span>}
         <EarthHunter point={pointStyle(survey.point)} appearance={appearance} loadout={loadout} />
       </div>
       <div className={styles.groundInfo}>
         <p><strong>{SUNDARBANS_LANES[survey.point.lane]}</strong>
           {sundarbansBankExposed(survey.point) && " · chenal du village à découvert"}</p>
         <p className={styles.waterNotice} role="status">{tide.high ? "Marée haute" : "Marée basse"} · {tide.steps} temps avant l’inversion.</p>
-        <p>Pêcheur en berge · {survey.witnessed ? "témoin signalé" : "aucun témoin"}. Les pas et l’attente font avancer la marée.</p>
+        <SundarbansWitnessHud survey={survey} />
+        <p>{!hasWitnessReading && (survey.witnessed ? "Le pêcheur t’a aperçu. " : "Aucun témoin sur la berge. ")}Les pas et l’attente font avancer la marée.</p>
         <p>Flèches pour avancer, E pour agir, Espace pour attendre à couvert.</p>
       </div>
       <div className={styles.actions}>
+        {survey.camera?.state === "uploading" && <button type="button" className="alien-button" data-sundarbans-disable-camera
+          disabled={blocked || !sundarbansCanDisableCamera(survey)} onClick={() => onOrder({ kind: "sundarbans-disable-camera" })}>
+          Neutraliser l’appareil à portée</button>}
         {directionNames.map(direction => <button type="button" className="ghost-button" key={direction}
           disabled={blocked || !sundarbansMove(survey, direction)} onClick={() => onOrder({ kind: "sundarbans-move", direction })}>
           {direction === "north" ? "Monter d’un niveau" : direction === "south" ? "Descendre d’un niveau" : moveLabels[direction]}
@@ -363,7 +375,8 @@ function SundarbansSurveyPanel({ survey, appearance, loadout, blocked, onOrder }
     </>}
     {survey.stage === "returned" && <section className={styles.log} aria-label="Transmission à bord">
       <h2>Retour à bord · Relevé prêt</h2>
-      <p>Le rendez-vous à marée haute et l’accès sous les pilotis sont confirmés. {survey.witnessed ? "Un témoin civil est signalé." : "Aucun témoin civil."}</p>
+      <SundarbansWitnessHud survey={survey} />
+      <p>Le rendez-vous à marée haute et l’accès sous les pilotis sont confirmés. {!hasWitnessReading && (survey.witnessed ? "Un témoin civil est signalé." : "Aucun témoin civil.")}</p>
       <button type="button" className="alien-button" disabled={blocked}
         onClick={() => onOrder({ kind: "sundarbans-archive" })}>Archiver le relevé des Sundarbans</button>
     </section>}
@@ -470,9 +483,10 @@ function PantanalSurveyPanel({ survey, appearance, loadout, blocked, onOrder }: 
 }
 
 export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmission = BLOODED_FIELD_ADMISSION,
-  blocked, notice, onOrder, onClose, onSettings }: {
+  blocked, notice, voiceVolume = 1, onOrder, onClose, onSettings }: {
   view: EarthOkavangoViewV171; appearance: SaveGame["appearance"]; loadout: SaveGame["loadout"]; blocked: boolean; notice: string;
   fieldAdmission?: EarthFieldAdmission;
+  voiceVolume?: number;
   onOrder(order: EarthOkavangoOrderV171): boolean; onClose(): void; onSettings(): void;
 }) {
   const terrain = useRef<HTMLDivElement>(null);
@@ -530,7 +544,7 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
         {activeField.view.argosHealth !== undefined && <p data-earth-argos-health={activeField.view.argosHealth}>
           Santé tactique · {activeField.view.argosHealth} / 100. Évite le feu de la patrouille ARGOS.
         </p>}
-        <EarthFieldPanel contract={activeContract} view={activeField.view} indice={view.field.indice} appearance={appearance} loadout={loadout} blocked={blocked} onOrder={onOrder} />
+        <EarthFieldPanel journal={view.field} voiceVolume={voiceVolume} contract={activeContract} view={activeField.view} indice={view.field.indice} appearance={appearance} loadout={loadout} blocked={blocked} onOrder={onOrder} />
       </>
       : earthFieldAvailableAtRegistry(view) && <EarthFieldRegistry journal={view.field} admission={fieldAdmission}
         priorSurveys={earthPriorSurveyIds(view)} blocked={blocked} onOrder={onOrder} />}
@@ -556,6 +570,10 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
     {view.lionSurvey && <LionSurveyPanel survey={view.lionSurvey} appearance={appearance} loadout={loadout}
       blocked={blocked} onOrder={onOrder} />}
     {view.orbit && !returned && !view.lionSurvey && <EarthOrbitPanel orbit={view.orbit} blocked={blocked} onOrder={onOrder} />}
+    {!walking && !!view.emergencyReturns && <p data-earth-window-emergency-log>
+      Rapatriements d’urgence · {view.emergencyReturns} · Dérive consignée · {view.emergencyReturns} an{view.emergencyReturns > 1 ? "s" : ""} ·
+      Charges de brouilleur consignées comme perdues · {view.emergencyReturns}
+    </p>}
     {!ground && !returned && !view.orbit && <div className={styles.registry}>
       <EarthGlobe />
       <div>
@@ -571,10 +589,12 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
           </button>,
         )}
         {site && <button className="alien-button" type="button" data-okavango-insert disabled={blocked}
-          onClick={() => onOrder({ kind: "insert" })}>Descendre · {site.name}</button>}
+          onClick={() => onOrder({ kind: "window-insert" })}>Descendre · {site.name}</button>}
       </div>
     </div>}
     {ground && <>
+      {view.zone && view.extractionSeconds !== undefined && <EarthExtractionClock zone={view.zone} seconds={view.extractionSeconds}
+        atPickup={earthOkavangoAtPickup(view)} blocked={blocked} onOrder={onOrder} />}
       <div ref={terrain} className={styles.terrain} onKeyDown={onTerrainKey} data-water={water}
         tabIndex={blocked ? -1 : 0} role="group" aria-label="Terrain du delta, avancer au clavier">
         <div className={styles.sky} aria-hidden="true" />

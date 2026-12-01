@@ -1,6 +1,10 @@
+import { EARTH_CLOCK_STEP, earthExtractionClock } from "./earthExtractionWindows";
+import { EARTH_DRAY_CONTRACT } from "./earthDrayGift";
+import { homeworldPackAdmissionM029 } from "./homeworldPackTrialM029";
+import { earthPackAtHome, PACK_SITES } from "./earthPackOuting";
 import type { ShipId } from "../shipCatalogue";
 import type { SaveGame } from "../types";
-import { getChronicleFunctions, getChronicleRank, normalizeClanChronicle } from "./clanChronicle";
+import { CHRONICLE_RANK_IDS, getChronicleFunctions, getChronicleRank, normalizeClanChronicle } from "./clanChronicle";
 import {
   advanceEarthFieldJournal, BLOODED_FIELD_ADMISSION, createEarthFieldJournal, earthFieldAdmissionBlocker,
   earthFieldContract, isEarthFieldOrder, readEarthFieldOrder,
@@ -9,7 +13,7 @@ import {
 import { EARTH_ARGOS_CONTRACT_ID } from "./earthArgosEscape";
 import { advanceLionSurveyV174, createLionSurveyV174, readLionSurveyOrderV174,
   type LionSurveyOrderV174, type LionSurveyViewV174 } from "./earthLionSurveyV174";
-import { advanceSundarbansSurvey, createSundarbansSurvey, readSundarbansOrder,
+import { advanceSundarbansSurvey, sundarbansWitnessCost, createSundarbansSurvey, readSundarbansOrder,
   type SundarbansOrder, type SundarbansView } from "./earthSundarbans";
 import { advancePantanalSurvey, createPantanalSurvey, readPantanalOrder,
   type PantanalOrder, type PantanalView } from "./earthPantanal";
@@ -66,6 +70,7 @@ export type EarthOkavangoOrderV171 =
   | { kind: "choose-zone"; zone: Zone }
   | { kind: "move"; direction: Direction }
   | { kind: "insert" | "analyse" | "scan" | "extract" | "begin-orbit" | "return-orbit" | "finish-orbit" }
+  | { kind: "window-insert" | "window-tick" | "window-wait" | "window-emergency" }
   | { kind: "pilot-orbit"; action: EarthOrbitManeuverV171 }
   | { kind: "scan-orbit"; zone: Zone }
   | LionSurveyOrderV174
@@ -83,6 +88,8 @@ export type EarthOkavangoViewV171 = {
   visor: "normal" | "analyse";
   traces: Trace[];
   waterSteps: number | null;
+  extractionSeconds?: number;
+  emergencyReturns?: number;
   tyreReading: TyreReading | null;
   orbit: EarthOrbitViewV171 | null;
   lionSurvey: LionSurveyViewV174 | null;
@@ -97,7 +104,7 @@ const initialView = (version: EarthSurveyVersion = 2): EarthOkavangoViewV171 => 
 });
 
 type EarthSave = Pick<SaveGame, "createdAt" | "profile" | "prologue" | "shipAcquisitionV89" |
-  "firstInterstellarV173" | "clanShipDocking" | "spaceRoutesV159">;
+  "firstInterstellarV173" | "clanShipDocking" | "spaceRoutesV159"> & Partial<Pick<SaveGame, "homeworld">>;
 export type EarthOkavangoAccessV171 =
   | { allowed: true; owner: string; hullInstanceId: string; fieldAdmission?: EarthFieldAdmission }
   | { allowed: false; reason: string };
@@ -110,6 +117,8 @@ function fieldAdmissionFor(save: EarthSave): EarthFieldAdmission {
   const elderPassage = evidence.some(item => item.id === "elder-time-passage");
   const ancientPassage = evidence.some(item => item.id === "ancient-time-passage");
   return {
+    ...(functionRank === "blooded" && rank === "blooded" && save.homeworld &&
+      homeworldPackAdmissionM029({ ...save, homeworld: save.homeworld }) === null ? {packCandidate: true as const} : {}),
     rank: rank === "elder" || rank === "ancient" ? "elder" : rank === "elite" ? "elite" : functionRank,
     era: ancientPassage ? "E4" : elderPassage ? "E3" : "E1",
   };
@@ -153,10 +162,14 @@ export function earthOkavangoTraceLocationsV171(view: EarthOkavangoViewV171) {
 export function earthOkavangoTraceAtV171(view: EarthOkavangoViewV171) {
   return earthOkavangoTraceLocationsV171(view).find(trace => trace.x === view.x && trace.lane === view.lane);
 }
-export function earthOkavangoCanExtractV171(view: EarthOkavangoViewV171) {
+export function earthOkavangoAtPickup(view: EarthOkavangoViewV171) {
   if (view.phase !== "ground" || !view.zone || view.traces.length !== OKAVANGO_TRACES_V171.length) return false;
   const landing = OKAVANGO_ZONES_V171[view.zone];
   return view.x === landing.x && view.lane === landing.lane;
+}
+export function earthOkavangoCanExtractV171(view: EarthOkavangoViewV171) {
+  return earthOkavangoAtPickup(view) && (view.extractionSeconds === undefined ||
+    (!!view.zone && earthExtractionClock(view.zone, view.extractionSeconds).current >= 0));
 }
 
 function advanceOrbit(view: EarthOkavangoViewV171, orbit: EarthOrbitViewV171,
@@ -213,7 +226,13 @@ function advance(view: EarthOkavangoViewV171, order: EarthOkavangoOrderV171, own
       return canPrepareSundarbans(view) ? { ...view, sundarbans: createSundarbansSurvey() } : null;
     }
     const sundarbans = view.sundarbans && advanceSundarbansSurvey(view.sundarbans, order);
-    return sundarbans ? { ...view, sundarbans } : null;
+    if (!sundarbans || !view.sundarbans) return null;
+    const cost = sundarbansWitnessCost(view.sundarbans, sundarbans);
+    if (!cost) return { ...view, sundarbans };
+    const before = view.field.indice;
+    const indice = Math.max(0, Math.min(100, before + cost));
+    const field = { ...view.field, indice, ...(cost < 0 ? { peakIndice: Math.max(view.field.peakIndice ?? 0, before) } : {}) };
+    return { ...view, sundarbans, field };
   }
   if (pantanalOrder(order)) {
     if (order.kind === "pantanal-prepare") {
@@ -243,12 +262,28 @@ function advance(view: EarthOkavangoViewV171, order: EarthOkavangoOrderV171, own
     if ((view.phase !== "registry" && view.phase !== "orbit") || view.zone === order.zone) return null;
     return { ...view, phase: "orbit", zone: order.zone };
   }
-  if (order.kind === "insert") {
+  if (order.kind === "insert" || order.kind === "window-insert") {
     if (view.phase !== "orbit" || !view.zone) return null;
     const { x, lane } = OKAVANGO_ZONES_V171[view.zone];
-    return { ...view, phase: "ground", x, lane };
+    return { ...view, phase: "ground", x, lane, ...(order.kind === "window-insert" ? { extractionSeconds: 0 } : {}) };
   }
   if (view.phase !== "ground") return null;
+  if (view.zone && view.extractionSeconds !== undefined) {
+    if (order.kind === "window-emergency") {
+      return { ...view, phase: "registry", zone: null, x: 0, lane: 1, visor: "normal", traces: [],
+        extractionSeconds: undefined, tyreReading: null, waterSteps: view.waterSteps === null ? null : 0,
+        emergencyReturns: (view.emergencyReturns ?? 0) + 1 };
+    }
+    if (order.kind === "window-tick" || order.kind === "window-wait") {
+      const current = earthExtractionClock(view.zone, view.extractionSeconds);
+      if (view.extractionSeconds >= current.limit) return null;
+      if (order.kind === "window-wait" && (!earthOkavangoAtPickup(view) || current.next < 0)) return null;
+      const seconds = order.kind === "window-tick" ? Math.min(current.limit, view.extractionSeconds + EARTH_CLOCK_STEP) : current.starts[current.next];
+      const cost = earthExtractionClock(view.zone, seconds).indexCost - current.indexCost;
+      const field = cost ? { ...view.field, indice: Math.min(100, view.field.indice + cost) } : view.field;
+      return { ...view, field, extractionSeconds: seconds };
+    }
+  }
   if (order.kind === "move") {
     const point = earthOkavangoMoveV171(view, order.direction);
     return point ? { ...view, ...point,
@@ -295,6 +330,7 @@ function orderFrom(value: unknown): EarthOkavangoOrderV171 | null {
   if (value.kind === "move" && directions.some(direction => direction === value.direction)) {
     return { kind: value.kind, direction: value.direction as Direction };
   }
+  if (value.kind === "window-insert" || value.kind === "window-tick" || value.kind === "window-wait" || value.kind === "window-emergency") return { kind: value.kind };
   if (value.kind === "insert" || value.kind === "analyse" || value.kind === "scan" || value.kind === "extract" ||
       value.kind === "begin-orbit" || value.kind === "return-orbit" || value.kind === "finish-orbit") {
     return { kind: value.kind };
@@ -371,12 +407,21 @@ export function commitEarthOkavangoV171(value: unknown, order: EarthOkavangoOrde
     return { accepted: false as const, reason: "Le relevé ne correspond pas au journal de cette coque." };
   }
   const parsedOrder = orderFrom(order);
-  const clean = parsedOrder?.kind === "field-prepare" && parsedOrder.contractId === EARTH_ARGOS_CONTRACT_ID
+  const tracksFisherman = parsedOrder?.kind === "sundarbans-land" || parsedOrder?.kind === "sundarbans-move" || parsedOrder?.kind === "sundarbans-wait";
+  let clean = tracksFisherman && !parsed.view.sundarbans?.camera
+    ? { ...parsedOrder, witnessLink: access.fieldAdmission?.era === "E4" ? "instant" as const : "local" as const }
+    : parsedOrder?.kind === "field-prepare" && parsedOrder.contractId === EARTH_DRAY_CONTRACT
+    ? { ...parsedOrder, departureEra: (access.fieldAdmission ?? BLOODED_FIELD_ADMISSION).era }
+    : parsedOrder?.kind === "field-prepare" && parsedOrder.contractId === EARTH_ARGOS_CONTRACT_ID
     ? { ...parsedOrder, argosCapture: true as const, argosDuel: true as const } : parsedOrder;
   if (clean?.kind === "field-prepare") {
     const contract = earthFieldContract(clean.contractId, clean.argosDuel);
     const reason = contract && earthFieldAdmissionBlocker(contract, access.fieldAdmission ?? BLOODED_FIELD_ADMISSION);
     if (reason) return { accepted: false as const, reason };
+    if (contract?.pack) {
+      const trial = access.fieldAdmission?.rank === "blooded" && access.fieldAdmission.packCandidate;
+      clean = {kind: "field-prepare", contractId: contract.id, ...(trial ? {packTrial: true as const} : {})};
+    }
   }
   const view = clean && advance(parsed.view, clean, access.owner);
   if (!view || !clean || (current?.orders.length ?? 0) >= ((current?.version ?? 0) >= 7 || clean.kind === "field-prepare" ? maxFieldOrders : maxOrders)) {
@@ -403,12 +448,31 @@ export function commitEarthOkavangoV171(value: unknown, order: EarthOkavangoOrde
 }
 export function earthOkavangoHistoryMatchesV171(save: EarthSave, state: EarthOkavangoStateV171) {
   if (state.owner !== save.createdAt || completedHull(save)?.instanceId !== state.hullInstanceId) return false;
-  if (state.version < 7) return true;
   const admission = fieldAdmissionFor(save);
+  if (admission.era !== "E4" && state.orders.some(order => sundarbansOrder(order) && order.witnessLink === "instant")) return false;
+  if (state.version < 7) return true;
   return state.orders.every(order => {
     if (order.kind !== "field-prepare") return true;
     const contract = earthFieldContract(order.contractId, order.argosDuel);
-    return !!contract && earthFieldAdmissionBlocker(contract, admission) === null;
+    if (order.packTrial) {
+      // Honor can subsequently fall. The live departure stamped the threshold;
+      // the owner's completed coordination and narrative Blooded rite are durable.
+      const coordination = save.homeworld?.coordinationM028;
+      const rank = getChronicleRank(save.prologue?.chronicle);
+      return !!contract?.pack && !!rank && CHRONICLE_RANK_IDS.indexOf(rank) >= CHRONICLE_RANK_IDS.indexOf("blooded")
+        && coordination?.ownerCreatedAt === save.createdAt && coordination.phase === "returned";
+    }
+    return !!contract && (!order.departureEra || order.departureEra <= admission.era) &&
+      !(contract.pack && admission.rank === "blooded") && earthFieldAdmissionBlocker(contract, admission) === null;
+  });
+}
+export function earthReturnedPackProof(save: EarthSave & Pick<SaveGame, "earthV171">) {
+  if (!save.earthV171) return false;
+  const visit = inspectEarthOkavangoV171(save.earthV171, save.createdAt);
+  if (!visit.state || !earthOkavangoHistoryMatchesV171(save, visit.state)) return false;
+  return PACK_SITES.some(site => {
+    const report = visit.view.field.archives[site.id];
+    return report?.stage === "archived" && report.pack?.members.length === site.size && earthPackAtHome(report);
   });
 }
 export function earthOkavangoSuccessorV171(before: EarthOkavangoStateV171 | null | undefined, after: EarthOkavangoStateV171,
@@ -417,8 +481,13 @@ export function earthOkavangoSuccessorV171(before: EarthOkavangoStateV171 | null
   if (after.orders.length !== prior.length + 1 || !prior.every((order, index) =>
     JSON.stringify(order) === JSON.stringify(after.orders[index]))) return false;
   const activeOrder = after.orders.at(-1);
+  if (activeOrder && sundarbansOrder(activeOrder) && activeOrder.witnessLink &&
+      activeOrder.witnessLink !== (admission.era === "E4" ? "instant" : "local")) return false;
   if (after.version === 7 || after.version === 8 || after.version === 9) {
     const contract = activeOrder?.kind === "field-prepare" ? earthFieldContract(activeOrder.contractId, activeOrder.argosDuel) : null;
+    if (activeOrder?.kind === "field-prepare" && contract?.pack &&
+        !!activeOrder.packTrial !== (admission.rank === "blooded" && admission.packCandidate === true)) return false;
+    if (activeOrder?.kind === "field-prepare" && activeOrder.contractId === EARTH_DRAY_CONTRACT && activeOrder.departureEra !== admission.era) return false;
     if (activeOrder?.kind === "field-prepare" && (!contract || earthFieldAdmissionBlocker(contract, admission))) return false;
     const surveyVersion = before && "surveyVersion" in before ? before.surveyVersion : before?.version ?? 2;
     const expectedVersion = fieldJournalVersion(before?.version, activeOrder);

@@ -1,0 +1,41 @@
+{
+  "version": "V212",
+  "baseV211": "cd201a3f738f1a72e5af8d788c7336bc75d57673",
+  "comparaisonV211": {
+    "contrats": 57,
+    "commandesRejouees": 1315,
+    "ecartsSurLesChampsHistoriques": 0
+  },
+  "lots": [
+    {
+      "domaine": "Hydre",
+      "largeursChromium": [
+        390,
+        1280
+      ],
+      "scenario": "Ciblage clavier, dégâts de la tête, interruption du jet et sauvegarde. Le banc de rendu assemble le bandeau de production et le bestiaire."
+    },
+    {
+      "domaine": "Température en Iakoutie",
+      "largeursChromium": [
+        390,
+        1280
+      ],
+      "scenario": "Parcours T-CT-18A depuis le dépôt, passage au brasero et au moteur. Trois images décodées. Réserve de 72 à 100 % sur ce trajet."
+    },
+    {
+      "domaine": "Registre terrestre",
+      "comptesRendus": [
+        "terre-biomask-v212/README.md",
+        "terre-extraction-v212/README.md",
+        "terre-gage-v212/README.md",
+        "terre-pack-v212/README.md",
+        "terre-ruche-v212/README.md",
+        "terre-temoin-v212/README.md",
+        "terre-traces-v212/README.md",
+        "terre-voix-v212/README.md",
+        "terre-archives-v211/README.md"
+      ]
+    }
+  ]
+}

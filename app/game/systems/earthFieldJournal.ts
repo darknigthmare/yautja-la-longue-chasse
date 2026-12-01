@@ -1,3 +1,6 @@
+import { drayPlateStatus, EARTH_DRAY_CONTRACT, type EarthFieldEra } from "./earthDrayGift";
+import { EARTH_HIVE_CONTRACT, EARTH_HIVE_FAILURE, EARTH_HIVE_SPREAD_COST } from "./earthHiveContainment";
+import { PACK_CONTRACTS } from "./earthPackOuting";
 import {
   advanceEarthField, createEarthFieldView, readEarthFieldCommand,
   type EarthFieldCommand, type EarthFieldContract, type EarthFieldRank, type EarthFieldView,
@@ -13,10 +16,12 @@ import { ELITE_FIELD_CONTRACTS } from "./earthFieldElite";
 import { THAR_KESH_SIGHTING } from "./earthFieldTharKesh";
 import { EARTH_FIELD_HUNT_CONTRACTS } from "./earthFieldHunts";
 
+import { PATIENT_PAGES, patientFieldContracts, patientPageRecovered } from "./earthPatientDossier";
+
 export const EARTH_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
   ...BLOODED_FIELD_CONTRACTS, ...ADJUTANT_FIELD_CONTRACTS, ...ELITE_FIELD_CONTRACTS, THAR_KESH_SIGHTING, ...ELDER_FIELD_CONTRACTS,
 ];
-const contracts = new Map([...EARTH_FIELD_CONTRACTS, ...EARTH_FIELD_HUNT_CONTRACTS].map(contract => [contract.id, contract]));
+const contracts = new Map([...EARTH_FIELD_CONTRACTS, ...EARTH_FIELD_HUNT_CONTRACTS, ...patientFieldContracts(EARTH_FIELD_CONTRACTS), ...PACK_CONTRACTS, EARTH_HIVE_CONTRACT].map(contract => [contract.id, contract]));
 export const EARTH_FIELD_ROUTES = Array.from(contracts.values(), contract =>
   contract.id === EARTH_ARGOS_CONTRACT_ID ? EARTH_FIELD_ARGOS_DUEL : contract);
 export const earthFieldContract = (id: string, argosDuel = false) =>
@@ -27,14 +32,22 @@ export type EarthFieldJournal = {
   last: FieldVisit | null;
   archives: Record<string, EarthFieldView>;
   indice: number;
+  peakIndice?: number;
+  packIncidents?: Record<string, number>;
+  yakutiaMineInfested?: true;
+  /** Remains recorded even when the hunter withdraws after handing over the plates. */
+  drayGift?: true;
+  hiveRetreat?: Pick<EarthFieldView, "completed" | "hivePressure">;
   argos: EarthArgosJournal;
 };
 export type EarthFieldOrder =
-  | { kind: "field-prepare"; contractId: string; argosCapture?: true; argosDuel?: true }
+  | { kind: "field-prepare"; contractId: string; argosCapture?: true; argosDuel?: true; departureEra?: EarthFieldEra; packTrial?: true }
+  | { kind: "field-gift"; gift: "dray-plates" }
   | EarthArgosOrder
   | { kind: "field-act"; command: EarthFieldCommand };
 export type EarthFieldAdmission = {
   rank: EarthFieldRank;
+  packCandidate?: true;
   era: "E1" | "E3" | "E4";
 };
 export const BLOODED_FIELD_ADMISSION: EarthFieldAdmission = { rank: "blooded", era: "E1" };
@@ -44,18 +57,24 @@ const rankLabels: Record<EarthFieldRank, string> = { blooded: "Blooded", adjutan
 
 export const createEarthFieldJournal = (): EarthFieldJournal => ({ active: null, last: null, archives: {}, indice: 0, argos: createEarthArgosJournal() });
 export const isEarthFieldOrder = (order: { kind: string }): order is EarthFieldOrder =>
-  order.kind === "field-prepare" || order.kind === "field-act" || order.kind === "field-argos";
+  order.kind === "field-gift" || order.kind === "field-prepare" || order.kind === "field-act" || order.kind === "field-argos";
 
 export function readEarthFieldOrder(raw: Record<string, unknown>): EarthFieldOrder | null {
   if (raw.kind === "field-prepare" && typeof raw.contractId === "string" && earthFieldContract(raw.contractId)) {
+    if (raw.packTrial !== undefined && (raw.packTrial !== true || !earthFieldContract(raw.contractId)?.pack)) return null;
+    if (raw.departureEra !== undefined && (raw.contractId !== EARTH_DRAY_CONTRACT ||
+        (raw.departureEra !== "E1" && raw.departureEra !== "E3" && raw.departureEra !== "E4"))) return null;
     if (raw.argosCapture !== undefined && (raw.argosCapture !== true || raw.contractId !== EARTH_ARGOS_CONTRACT_ID)) return null;
     if (raw.argosDuel !== undefined && (raw.argosDuel !== true || raw.argosCapture !== true)) return null;
     return {
       kind: "field-prepare", contractId: raw.contractId,
+      ...(raw.packTrial === true ? { packTrial: true as const } : {}),
+      ...(raw.departureEra ? { departureEra: raw.departureEra as EarthFieldEra } : {}),
       ...(raw.argosCapture === true ? { argosCapture: true as const } : {}),
       ...(raw.argosDuel === true ? { argosDuel: true as const } : {}),
     };
   }
+  if (raw.kind === "field-gift" && raw.gift === "dray-plates") return { kind: "field-gift", gift: "dray-plates" };
   if (raw.kind === "field-argos") {
     const action = readEarthArgosAction(raw.action);
     return action ? { kind: "field-argos", action } : null;
@@ -68,7 +87,7 @@ export function readEarthFieldOrder(raw: Record<string, unknown>): EarthFieldOrd
 }
 
 export function earthFieldAdmissionBlocker(contract: EarthFieldContract, admission: EarthFieldAdmission): string | null {
-  if (rankSequence.indexOf(admission.rank) < rankSequence.indexOf(contract.rank)) return "Rang requis · " + rankLabels[contract.rank];
+  if (!(contract.pack && admission.packCandidate) && rankSequence.indexOf(admission.rank) < rankSequence.indexOf(contract.rank)) return "Rang requis · " + rankLabels[contract.rank];
   if (contract.era && eraSequence.indexOf(admission.era) < eraSequence.indexOf(contract.era)) {
     return "La chronique doit attester l’ellipse " + contract.era + ".";
   }
@@ -82,6 +101,7 @@ export function earthFieldProgressBlocker(
   if (contract.id === EARTH_ARGOS_CONTRACT_ID && earthArgosRemainingGear(journal.argos.report).length) {
     return "Récupère d’abord la technologie retenue dans la base ARGOS.";
   }
+  if (contract.id === EARTH_HIVE_CONTRACT.id && journal.yakutiaMineInfested) return EARTH_HIVE_FAILURE;
   if (journal.archives[contract.id]) return "Le débrief a déjà été consigné.";
   if (contract.prerequisite && !journal.archives[contract.prerequisite] && !priorSurveys.includes(contract.prerequisite)) {
     return "Archive d’abord " + contract.prerequisite + ".";
@@ -94,7 +114,7 @@ export function earthFieldProgressBlocker(
   if (contract.requiresDiscretion === "counter-hunt" && journal.indice < 80) {
     return "Les transmissions enregistrées n’ont pas déclenché de contre-chasse (Indice 80).";
   }
-  if (contract.requiresDiscretion === "never-exposed" && journal.indice >= 40) {
+  if (contract.requiresDiscretion === "never-exposed" && Math.max(journal.peakIndice ?? 0, journal.indice) >= 40) {
     return "Cette piste exige que l’Indice soit toujours resté inférieur à 40.";
   }
   return null;
@@ -112,22 +132,58 @@ export function advanceEarthFieldJournal(
   if (order.kind === "field-prepare") {
     const contract = earthFieldContract(order.contractId, order.argosDuel);
     if (!contract || earthFieldProgressBlocker(journal, contract, priorSurveys)) return null;
-    return { ...journal, active: { contractId: contract.id, view: createEarthFieldView(contract, order.argosCapture) } };
+    const initial = createEarthFieldView(contract, order.argosCapture);
+    if (order.departureEra) initial.departureEra = order.departureEra;
+    if (contract.id === EARTH_HIVE_CONTRACT.id && journal.hiveRetreat) {
+      const { completed, hivePressure } = journal.hiveRetreat;
+      // The cleared nest stays clear; the report left behind on retreat must
+      // still be recovered in the gallery and carried to an extraction point.
+      initial.completed = completed.filter(id => id !== "nettoyage");
+      initial.hivePressure = hivePressure;
+    }
+    return { ...journal, active: { contractId: contract.id, view: initial } };
   }
   if (!journal.active) return null;
   const { contractId, view } = journal.active;
   const contract = earthFieldContract(contractId, view.argosDuel);
   if (!contract) return null;
+  if (order.kind === "field-gift") {
+    if (contract.id !== EARTH_ARGOS_CONTRACT_ID || contract.era !== "E4" || !view.argosDuel ||
+        view.hunt?.phase !== "decision" || drayPlateStatus(journal) !== "available") return null;
+    const honored = advanceEarthField(contract, view, { kind: "hunt-act", action: "spare" });
+    if (!honored) return null;
+    const lastEvent = "Mira reçoit les plaques d’Ossian Dray. Don au guerrier · Honneur +40.";
+    return { ...journal, drayGift: true, active: { contractId, view: { ...honored, drayPlatesGiven: true, lastEvent } } };
+  }
   const next = advanceEarthField(contract, view, order.command);
   if (!next) return null;
-  const indice = Math.min(100, journal.indice + (next.exposure - view.exposure) * 8);
+  const spread = next.hivePressure === 100 && view.hivePressure !== 100 && !journal.yakutiaMineInfested;
+  const indice = Math.min(100, journal.indice + (next.exposure - view.exposure) * 8 + (spread ? EARTH_HIVE_SPREAD_COST : 0));
   const visit = { contractId, view: next };
   if (next.stage === "captured") {
     return { ...journal, active: null, last: visit, indice, argos: startEarthArgosEscape(journal.argos, next.turn) };
   }
   if (next.stage === "archived") {
-    return { ...journal, active: null, last: visit, indice, archives: { ...journal.archives, [contractId]: { ...next, exitIndice: indice } } };
+    const archives = { ...journal.archives, [contractId]: { ...next, exitIndice: indice } };
+    const completesDossier = PATIENT_PAGES.some(page => page.id === contractId)
+      && PATIENT_PAGES.every(page => patientPageRecovered(archives, page.id));
+    const reduction = completesDossier ? 10 : contractId === EARTH_HIVE_CONTRACT.id ? 12 : 0;
+    if (reduction) {
+      const reduced = Math.max(0, indice - reduction);
+      archives[contractId].exitIndice = reduced;
+      return { ...journal, active: null, last: visit, indice: reduced, peakIndice: Math.max(journal.peakIndice ?? 0, indice), archives };
+    }
+    return { ...journal, active: null, last: visit, indice, archives };
   }
-  if (next.stage === "withdrawn") return { ...journal, active: null, last: visit, indice };
+  if (contract.pack && next.stage === "withdrawn" && next.pack?.disobedient != null && next.pack.warning === 0) {
+    return { ...journal, active: null, last: visit, indice,
+      packIncidents: { ...journal.packIncidents, [contractId]: next.pack.disobedient + 1 } };
+  }
+  if (next.stage === "withdrawn") {
+    const withdrawn = { ...journal, active: null, last: visit, indice };
+    if (spread) return { ...withdrawn, yakutiaMineInfested: true };
+    if (next.hivePressure !== undefined) return { ...withdrawn, hiveRetreat: { completed: next.completed, hivePressure: next.hivePressure } };
+    return withdrawn;
+  }
   return { ...journal, active: visit, indice };
 }

@@ -52,7 +52,7 @@ export default function DevEarthFieldExercise({ save, suspended }: { save: SaveG
       </div>
       {view.stage === "archived" ? <EarthFieldArchive contract={contract} view={view} /> :
         view.stage === "captured" ? <p role="status" data-dev-earth-captured>{view.lastEvent} Recommence ce terrain pour jouer une autre issue.</p> :
-        <EarthFieldPanel key={contract.id} contract={contract} view={view} appearance={save.appearance}
+        <EarthFieldPanel voiceVolume={save.settings.masterVolume * save.settings.effectsVolume} key={contract.id} contract={contract} view={view} appearance={save.appearance}
           loadout={save.loadout} blocked={suspended} onOrder={play} />}
     </section>
   );

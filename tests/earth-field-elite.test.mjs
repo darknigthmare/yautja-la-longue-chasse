@@ -62,3 +62,21 @@ test("Après le duel au col, les choix de Strand sont distincts et gouvernent le
     assert.equal(gate.choiceIds.includes(view.choices[gate.goalId]), choice !== "refus");
   }
 });
+
+test("Iakoutie conserve la réserve thermique entre les tours et distingue les deux abris du blizzard", () => {
+  const contract = ELITE_FIELD_CONTRACTS.find(item => item.id === "T-CT-18A");
+  const initial = createEarthFieldView(contract);
+  const wait = view => advanceEarthField(contract, view, { kind: "wait" });
+  assert.equal(initial.bodyHeat, 100);
+  assert.equal(wait(initial).bodyHeat, 96);
+  const cold = { ...initial, x: 2, lane: 0, bodyHeat: 50, turn: 2 };
+  assert.equal(wait(cold).bodyHeat, 34);
+  const fire = { ...cold, x: 3 };
+  const engineShelter = { ...cold, x: 7, lane: 1 };
+  assert.equal(wait(fire).bodyHeat, 74);
+  assert.equal(wait(engineShelter).bodyHeat, 66);
+  assert.equal(wait({ ...fire, bodyHeat: 99 }).bodyHeat, 100);
+  assert.equal(wait({ ...cold, bodyHeat: 4 }).bodyHeat, 0);
+  assert.equal(advanceEarthField(contract, cold, { kind: "mode", mode: "thermal" }).bodyHeat, 50);
+  assert.equal(createEarthFieldView(ELITE_FIELD_CONTRACTS[0]).bodyHeat, undefined);
+});

@@ -17,8 +17,10 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     start: at(0, 0), exits: [at(0, 0), at(10, 0)],
     goals: [
       { id: "cavaliers", label: "Herbe sur la crête", at: at(4, 1), action: "Compter les cavaliers à couvert",
+        contact: { name: "Ours du Gobi", mark: "protected", at: at(2, 2) },
         mode: "movement", crouched: true, report: "La patrouille passe par la crête, puis se scinde au poste." },
       { id: "ilic", label: "Falaise face au poste", at: at(7, 0), action: "Reconnaître la signature d’Ilić",
+        contact: { name: "Ilić", mark: "principal" },
         mode: "thermal", report: "Le relevé confirme Ilić et ses jumelles thermiques au poste." },
       { id: "signal", label: "Contrefort de sortie", at: at(10, 0), action: "Noter le signal aérien du poste",
         window: { label: "Relève de la patrouille", period: 4, open: [1, 2] },
@@ -38,6 +40,7 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     start: at(0, 0), exits: [at(10, 0)],
     goals: [
       { id: "flanc-ouest", label: "Ravin des hurlements", at: at(4, 2), action: "Repérer le premier flanc",
+        contact: { name: "Loup du Gobi", mark: "apex" },
         mode: "movement", crouched: true, report: "Le premier flanc longe le fond du ravin." },
       { id: "flanc-est", label: "Éperon de pierre", at: at(8, 0), action: "Repérer le second flanc",
         mode: "normal", window: { label: "Ouverture entre les deux flancs", period: 4, open: [0, 3] },
@@ -158,6 +161,7 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     start: at(0, 1), exits: [at(10, 1), at(0, 1)],
     goals: [
       { id: "gravures", label: "Paroi sacrée", at: at(5, 0), action: "Distinguer la gravure originale et les copies",
+        contact: { name: "Hanne Lund", mark: "civilian", at: at(6, 0) },
         mode: "normal", crouched: true, report: "La gravure originale reste en place. Les photos des pilleurs sont identifiées." },
       { id: "copies", label: "Bac des copies", at: at(8, 2), action: "Effacer les seules copies des pilleurs",
         window: { label: "Hanne Lund à l’écart", period: 5, open: [2, 3, 4] },
@@ -240,7 +244,7 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     ],
     gates: [{ at: at(7, 2), after: "coupure" }],
     hazards: [
-      { label: "Champ du relais d’images", cells: [at(4, 2), at(5, 2), at(6, 2)], period: 4, active: [2, 3],
+      { label: "Champ du relais d’images", device: "Relais vidéo W‑Y", cells: [at(4, 2), at(5, 2), at(6, 2)], period: 4, active: [2, 3],
         alert: 6, cover: true, discretionEvidence: true, until: "coupure" },
       { label: "Ronde des synthétiques", cells: [at(6, 1), at(7, 1), at(8, 1), at(8, 2)], period: 4, active: [0, 1], alert: 2, cover: true },
     ],
@@ -323,9 +327,9 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     lanes: iakoutie, tiles: ["+..+..#..+.", ".+..+..+...", "####+..+.+."],
     start: at(0, 0), exits: [at(10, 0), at(0, 0)],
     goals: [
-      { id: "feu", label: "Feu dans les mélèzes", at: at(3, 0), action: "Se réchauffer et repérer la machine du camp",
+      { id: "feu", heatSource: "brasero", label: "Feu dans les mélèzes", at: at(3, 0), action: "Se réchauffer et repérer la machine du camp",
         beforeTurn: 12, report: "Le premier feu donne le répit nécessaire pour rejoindre le camp." },
-      { id: "machine", label: "Abri d’une machine chaude", at: at(7, 1), action: "Se réchauffer à l’abri de la machine",
+      { id: "machine", heatSource: "machine", label: "Abri d’une machine chaude", at: at(7, 1), action: "Se réchauffer à l’abri de la machine",
         window: { label: "Accalmie au camp", period: 5, open: [0, 1, 2] },
         report: "La machine donne un deuxième refuge. Les traces convergent vers la vieille mine." },
       { id: "orlov", label: "Entrée de la mine d’or", at: at(9, 2), action: "Identifier la combinaison chauffée d’Orlov",
@@ -333,9 +337,9 @@ export const ELITE_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     ],
     gates: [{ at: at(8, 2), after: "machine" }],
     hazards: [
-      { label: "Refroidissement dans les mélèzes", cells: [at(2, 0), at(3, 0), at(4, 0), at(5, 0)],
+      { winterStorm: true, label: "Refroidissement dans les mélèzes", cells: [at(2, 0), at(3, 0), at(4, 0), at(5, 0)],
         period: 5, active: [3, 4], alert: 2, cover: true, until: "feu" },
-      { label: "Blizzard avant l’abri du camp", cells: [at(5, 1), at(6, 1), at(7, 1), at(8, 1)],
+      { winterStorm: true, label: "Blizzard avant l’abri du camp", cells: [at(5, 1), at(6, 1), at(7, 1), at(8, 1)],
         period: 5, active: [3, 4], alert: 2, cover: true, until: "machine" },
       { label: "Ronde à la mine chauffée", cells: [at(8, 2), at(9, 2), at(10, 2)], period: 4, active: [1, 2], alert: 1 },
     ],

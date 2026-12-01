@@ -80,3 +80,46 @@
   .instrumentMeter { border: 1px solid CanvasText; }
   .instrumentMeter > span { background: Highlight; forced-color-adjust: none; }
 }
+
+.grid[data-earth-field-mode="analysis"] { background: #453830; }
+.grid[data-earth-field-mode="analysis"] .tile:not([data-blocked="true"]) {
+  background-color: #302e29;
+  background-image: repeating-linear-gradient(0deg, transparent 0 5px, #c2a37810 5px 6px);
+}
+.grid[data-earth-field-mode="analysis"] .tile[data-cover="true"] {
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, #bea78022 6px 10px);
+}
+.scanContact { position: absolute; inset: auto auto 0 0; z-index: 1; pointer-events: none; }
+.analysis { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; padding: .8rem; background: #211f1b; border: 1px solid #7d6854; color: #f6ebdd; border-radius: .4rem; }
+.scanReadout { display: flex; flex: 1 1 16rem; align-items: center; gap: .55rem; }
+.scanReadout > div { display: grid; gap: .2rem; }
+.scanReadout span { font-size: .9rem; }
+.scanLegend { flex-basis: 100%; }
+.scanLegend summary { cursor: pointer; color: #eed2ad; }
+.scanLegend ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); list-style: none; gap: .2rem .7rem; padding: 0; margin: .45rem 0 0; }
+.scanLegend li { display: flex; gap: .3rem; align-items: center; font-size: .86rem; }
+
+.unreadContact { display: grid; place-items: center; width: 28px; height: 28px; color: #e9c6a1; font-size: 1.5rem; }
+
+.grid[data-earth-field-mode="em"] { background: #152724; }
+.grid[data-earth-field-mode="em"] .tile:not([data-blocked="true"]) {
+  background-color: #21302a;
+  background-image: repeating-linear-gradient(0deg, transparent 0 7px, #91c9a91a 7px 8px);
+}
+.grid[data-earth-field-mode="em"] .tile[data-target="true"] { background-color: #305044; }
+
+.traceList { min-width: 0; padding: .45rem .7rem; border: 1px solid #54665d; border-radius: .35rem; background: #18241f; color: #eef3e8; }
+.traceList summary { cursor: pointer; font-weight: 650; }
+.traceList ul { display: grid; gap: .3rem; padding: 0; margin: .35rem 0 0; list-style: none; }
+.traceList li { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.traceList li > span { display: grid; flex: 1 1 9rem; }
+.traceList small { color: #c5d3c8; }
+.traceList p { margin: .35rem 0 .15rem; }
+.heat { display:flex; align-items:stretch; gap:.55rem; color:#e6e7dc; background:#102226; border:1px solid #435454; overflow:hidden; }
+.thermalScene { flex:0 0 auto; width:3.05rem; height:4.3rem; align-self:center; object-fit:cover; }
+.heat > div { display:grid; align-content:center; justify-items:start; gap:.1rem; padding:.2rem .55rem .2rem 0; }
+.heat strong { display:flex; align-items:center; gap:.25rem; font-size:.83rem; }
+.heat strong img { width:22px; height:22px; }
+.heat span,.heat small { font-size:.77rem; }
+.heat[data-cold="true"] { border-color:#d7a162; }
+.heat small { color:#f5c386; }

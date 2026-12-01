@@ -1,0 +1,7 @@
+.upload { display: flex; align-items: center; gap: .65rem; min-width: 0; padding: .6rem .8rem; border: 1px solid #84694d; background: #191e1a; color: #efe3cb; border-radius: .4rem; }
+.upload > div { flex: 1; min-width: 0; }
+.upload p { margin: .15rem 0 0; }
+.readout { display: flex; align-items: center; gap: .6rem; }
+.meter { display: block; width: min(100%,12rem); height: .38rem; background: rgba(255,255,255,.2); }
+.meter span { display: block; height: 100%; background: #ff5a3c; }
+@media (forced-colors: active) { .meter { border: 1px solid CanvasText; } .meter span { background: Highlight; forced-color-adjust: none; } }

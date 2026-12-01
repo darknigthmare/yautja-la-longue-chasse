@@ -29,3 +29,10 @@
 .gifts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .45rem; padding: 0; margin: .6rem 0 0; list-style: none; }
 .gifts li { display: grid; align-content: start; gap: .25rem; color: #e6d3ae; font-size: .8rem; }
 .gifts img { display: block; width: 100%; height: auto; border: 1px solid #404a40; }
+.envelopes button {
+  display: grid; gap: .2rem; padding: .2rem; width: 100%; color: inherit; background: transparent;
+  border: 1px solid transparent; font: inherit; text-align: left; cursor: pointer;
+}
+.envelopes button[aria-pressed="true"] { border-color: var(--ink); }
+.envelopes button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.reward { color: var(--ink); margin: .7rem 0 0; }

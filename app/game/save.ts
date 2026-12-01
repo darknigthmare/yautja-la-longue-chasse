@@ -1,3 +1,4 @@
+import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import {
   HONOR_RANK_THRESHOLDS_V166,
@@ -6,7 +7,7 @@ import {
   resolveAcquiredRankV166,
 } from "./systems/honorProgressionV166";
 import { applyCampaignCoopGuestReward, projectCampaignCoopGuestReward, type CampaignCoopGuestReward, type CommittedCampaignCoopHunt } from "./systems/campaignCoopRewards";
-import { honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
+import { hasDrayGiftHonorReceipt, honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
 import { inspectMobilityLedger } from "./systems/mobility/ledger";
 import { isFutureResidenceV149, normalizeResidenceV149 } from "./systems/residenceV149";
 import { isFutureResidenceLifeV150, normalizeResidenceLifeV150 } from "./systems/residenceLifeV150";
@@ -81,6 +82,7 @@ import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
+import { earthPackInfraction, PACK_SITES } from "./systems/earthPackOuting";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
   inspectEarthOkavangoV171 } from "./systems/earthOkavangoV171";
 import { shipReceiptV161 } from "./systems/shipReceiptV161";
@@ -2538,6 +2540,9 @@ function persistCampaign(
   if (!replaceExisting) {
     const earth = requested.earthV171;
     const lastEarthOrder = earth?.orders.at(-1);
+    if (previous && earth && lastEarthOrder?.kind === "window-emergency" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1) {
+      snapshot = { ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, previous.profile.honor - EARTH_EMERGENCY_HONOR) } };
+    }
     if (previous && earth && lastEarthOrder?.kind === "field-argos" &&
         (lastEarthOrder.action.kind === "tick" || lastEarthOrder.action.kind === "exit") &&
         earth.orders.length !== previous.earthV171?.orders.length) {
@@ -2548,7 +2553,18 @@ function persistCampaign(
         ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, snapshot.profile.honor - honorLoss) },
       };
     }
+    if (previous && earth && lastEarthOrder?.kind === "field-act" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1) {
+      const lastDeparture = earth.orders.findLast(order => order.kind === "field-prepare");
+      if (lastDeparture?.kind === "field-prepare" && PACK_SITES.some(site => site.id === lastDeparture.contractId)) {
+        const journal = inspectEarthOkavangoV171(earth, requested.createdAt).view.field;
+        const evidence = !journal.active && earthPackInfraction(journal.last, requested.updatedAt);
+        const accusation = evidence && recordInfractionV147(snapshot.tribunalV147, evidence);
+        if (accusation) snapshot = { ...snapshot, tribunalV147: accusation.tribunal };
+      }
+    }
     snapshot = settleHonorSourcesV169(snapshot, previous);
+    if (previous && earth && lastEarthOrder?.kind === "field-gift" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1 &&
+        !hasDrayGiftHonorReceipt(snapshot.honorSourcesV169)) return failed("save-conflict", previous);
   }
   if (coopReward) {
     // Award only against the current, already persisted guest campaign.

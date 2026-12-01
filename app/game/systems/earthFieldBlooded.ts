@@ -3,11 +3,11 @@ import type { EarthFieldChoice, EarthFieldContract, EarthFieldGoal, EarthFieldHa
 const point = (x: number, lane: EarthFieldLane) => ({ x, lane });
 const phase = (label: string, period: number, ...open: number[]) => ({ label, period, open });
 const goal = (id: string, x: number, lane: EarthFieldLane, label: string, action: string, report: string,
-  requirements: Pick<EarthFieldGoal, "mode" | "crouched" | "window" | "beforeTurn" | "choices"> = {}): EarthFieldGoal =>
+  requirements: Pick<EarthFieldGoal, "mode" | "crouched" | "window" | "beforeTurn" | "choices" | "contact"> = {}): EarthFieldGoal =>
   ({ id, at: point(x, lane), label, action, report, ...requirements });
 const choice = (id: string, label: string, report: string): EarthFieldChoice => ({ id, label, report });
 const hazard = (label: string, cells: EarthFieldHazard["cells"], period: number, active: EarthFieldHazard["active"],
-  options: Partial<Pick<EarthFieldHazard, "alert" | "cover" | "until" | "discretionEvidence">> = {}): EarthFieldHazard =>
+  options: Partial<Pick<EarthFieldHazard, "alert" | "cover" | "until" | "discretionEvidence" | "device">> = {}): EarthFieldHazard =>
   ({ label, cells, period, active, alert: 1, ...options });
 
 const tides = phase("Attends que la marée recouvre le chenal (marée haute).", 6, 3, 4, 5);
@@ -104,8 +104,8 @@ export const BLOODED_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     goals: [
       goal("rope", 3, 1, "Rappel dans la gorge", "Installer le passage vers la crique", "Le passage rejoint les traces de cargaison."),
       goal("crates", 5, 2, "Empreintes des caisses", "Relever la cargaison", "Les traces convergent vers les flotteurs de Carver.", { mode: "movement" }),
-      goal("seaplane", 8, 2, "Flotteurs pendant le grain", "Aborder l’hydravion", "Carver lâche son arme sur les flotteurs.", { window: storm }),
-      goal("surrender", 10, 1, "Piste de Carver", "Accepter la reddition et confirmer les caisses", "Carver est épargné. Les caisses sont consignées.", { choices: [choice("spared", "Épargner Carver et emporter les caisses", "Les caisses restent la prise de ce contrat. Carver repart vivant.")] }),
+      goal("seaplane", 8, 2, "Flotteurs pendant le grain", "Aborder l’hydravion", "Carver lâche son arme sur les flotteurs.", { contact: { name: "Carver armé", mark: "principal" }, window: storm }),
+      goal("surrender", 10, 1, "Piste de Carver", "Accepter la reddition et confirmer les caisses", "Carver est épargné. Les caisses sont consignées.", { contact: { name: "Carver désarmé", mark: "civilian" }, choices: [choice("spared", "Épargner Carver et emporter les caisses", "Les caisses restent la prise de ce contrat. Carver repart vivant.")] }),
     ],
     gates: [{ at: point(5, 2), after: "rope" }],
     hazards: [hazard("Rafale sur la rive exposée", [point(6, 2), point(7, 2), point(8, 2)], 6, [4, 5], { cover: true })],
@@ -135,8 +135,8 @@ export const BLOODED_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
       goal("chief", 10, 1, "Route de la sécurité", "Identifier le chef de la sécurité", "Le relevé localise la ronde du chef de la sécurité.", { mode: "movement" }),
     ],
     hazards: [
-      hazard("Caméra de quai · image transmise", [point(3, 1), point(4, 1), point(5, 1)], 5, [1, 2], { until: "server", cover: true, discretionEvidence: true }),
-      hazard("Caméra de fret · image transmise", [point(6, 2), point(7, 2)], 5, [0, 3], { until: "server", cover: true, discretionEvidence: true }),
+      hazard("Caméra de quai · image transmise", [point(3, 1), point(4, 1), point(5, 1)], 5, [1, 2], { device: "Caméra de quai", until: "server", cover: true, discretionEvidence: true }),
+      hazard("Caméra de fret · image transmise", [point(6, 2), point(7, 2)], 5, [0, 3], { device: "Caméra de fret", until: "server", cover: true, discretionEvidence: true }),
     ],
     alertLimit: 1,
   },
@@ -152,7 +152,7 @@ export const BLOODED_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
       goal("tolliver", 9, 2, "Passage inondé du motel", "Intercepter Tolliver", "Tolliver est isolé au bord de l’eau. La piste de la panthère a été laissée libre.", { mode: "normal", crouched: true }),
     ],
     hazards: [
-      hazard("Caméra de la cabane · image transmise", [point(2, 0), point(3, 0)], 5, [2, 3], { cover: true, until: "hut", discretionEvidence: true }),
+      hazard("Caméra de la cabane · image transmise", [point(2, 0), point(3, 0)], 5, [2, 3], { device: "Caméra de chasse de la cabane", cover: true, until: "hut", discretionEvidence: true }),
       hazard("Témoin près du motel", [point(8, 1), point(9, 1), point(9, 2)], 4, [1, 2], { cover: true, discretionEvidence: true }),
     ],
   },
