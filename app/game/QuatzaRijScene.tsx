@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- world-space native sprites */
+import { fieldGlyphsV208 } from "./fieldGlyphsV208";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { SaveGame } from './types';
 import HunterRigPreview from './HunterRigPreview';
@@ -279,6 +280,12 @@ function Expedition({ save, mode, attempt, attempts, onCommand, suspended = fals
               backgroundImage: `url(${BEAST})`, backgroundSize: `${beastWidth * 4}px ${beastHeight * 2}px`,
               backgroundPosition: `${-(pose % 4) * beastWidth}px ${-Math.floor(pose / 4) * beastHeight}px`,
               transform: frame.beast.direction > 0 ? 'translate(-48%, -100%) scaleX(-1)' : undefined }} />
+          {frame.beast.stage === 'recover' && (mode === 'solo' ||
+            (frame.partnerOpeningEnds ?? 0) > frame.tick && frame.companions.every(ally => ally.health > 0)) && <img
+              src={mode === 'solo' ? fieldGlyphsV208.soloWindow : fieldGlyphsV208.partnerWindow}
+              alt={mode === 'solo' ? 'Ouverture solitaire' : 'Ouverture créée par les partenaires'}
+              width={42} height={42} style={{position: 'absolute', pointerEvents: 'none', left: frame.beast.x - 21,
+                top: QUATZA_FLOOR - beastHeight - 35}} />}
           {frame.beast.stage === 'dead' && !frame.skull && <img className={styles.proof} src={frame.hide ? SKULL : HIDE}
             style={{ left: frame.beast.x + 12, top: QUATZA_FLOOR }} alt={frame.hide ? 'Crâne à prélever' : 'Peau à prélever'} />}
         </>}

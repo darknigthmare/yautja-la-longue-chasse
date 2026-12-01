@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type KeyboardEvent } from "react";
+import { fieldGlyphsV208 } from "./fieldGlyphsV208";
 import HomeworldCivilianV72 from "./HomeworldCivilianV72";
 import { NURSERY_ART_MANIFEST } from "./nurseryArtManifest";
 import {
@@ -99,6 +100,9 @@ function TrainingSpace({ view }: { view: ChildhoodViewV175 }) {
       <span className={styles.path} style={{ gridColumn: "1 / 12" }} />
       {CHILDHOOD_TRAIL_SIGNS_V175.map((sign, index) =>
         <span key={sign.name} className={styles.sign} data-confirmed={(view.track?.signs ?? 0) > index} style={{ gridColumn: sign.x + 1 }} />)}
+      {view.track && view.track.signs > 0 && <img src={fieldGlyphsV208.lastSign} width={26} height={26}
+        alt="Dernier indice confirmé" style={{ gridRow: 2, justifySelf: "center", alignSelf: "end",
+          gridColumn: CHILDHOOD_TRAIL_SIGNS_V175[view.track.signs - 1].x + 1 }} />}
       <span className={styles.perch} style={{ gridColumn: 10 }} />
       <span className={styles.boundary} style={{ gridColumn: 11 }} />
       {view.track?.phase === "perched" && <span className={styles.prey} style={{ gridColumn: 11 }} />}

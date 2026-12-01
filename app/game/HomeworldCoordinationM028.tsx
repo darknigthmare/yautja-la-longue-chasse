@@ -2,6 +2,8 @@ import {
   COORDINATION_OFFICER_M028, COORDINATION_WORKSHOP_M028, homeworldCoordinationTeamsM028,
   type HomeworldCoordinationActionM028, type HomeworldCoordinationM028 as Trial,
 } from "./systems/homeworldCoordinationM028";
+import track from "./HomeworldCoordinationM028.module.css";
+import { CampaignSignalV208 } from "./CampaignSignalV208";
 import styles from "./HomeworldCity.module.css";
 
 const tasks = {
@@ -46,9 +48,15 @@ export default function HomeworldCoordinationM028({ trial, disabled, onAction }:
         <button type="button" disabled={disabled} onClick={() => onAction({ kind: "begin", role: "field" })}>Prendre le terrain</button>
         <button type="button" disabled={disabled} onClick={() => onAction({ kind: "begin", role: "delegate" })}>Confier le terrain à l’équipe</button>
       </> : <>
+        <div className={track.plot} aria-hidden="true">
+          <span className={track.route} />
+          <span className={track.team} style={{ left: ["briefed", "returned"].includes(trial.phase) ? "12%" : "50%" }}><CampaignSignalV208 id="equipe-passage" size={30} /></span>
+          <span className={track.recovery} style={{ left: trial.phase === "recovering" ? "86%" : "12%" }}><CampaignSignalV208 id="equipe-recuperation" size={30} /></span>
+          <span className={track.beacon} data-transmitting={trial.phase === "recovering"}><CampaignSignalV208 id="balise-convoi" size={24} /></span>
+        </div>
         <dl>
-          <dt>Équipe du passage</dt><dd>{location?.[0]}</dd>
-          <dt>Équipe de récupération</dt><dd>{location?.[1]}</dd>
+          <dt><CampaignSignalV208 id="equipe-passage" size={20} /> Équipe du passage</dt><dd>{location?.[0]}</dd>
+          <dt><CampaignSignalV208 id="equipe-recuperation" size={20} /> Équipe de récupération</dt><dd>{location?.[1]}</dd>
         </dl>
         <p>{tasks[trial.phase]}</p>
         {trial.delays > 0 && <p>Retards consignés · {trial.delays}</p>}

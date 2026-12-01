@@ -15,3 +15,26 @@
   border-color: #b3e18c;
   color: #dcf8ce;
 }
+
+.plot {
+  position: relative;
+  margin: .5rem 0;
+  width: min(100%, 22rem);
+  height: 5.4rem;
+  overflow: hidden;
+  border-block: 1px solid #80634c;
+  background: repeating-linear-gradient(0deg, transparent 0 9px, #b69b7418 10px), #12191a;
+}
+.route {
+  position: absolute;
+  inset: 50% 12% auto;
+  border-top: 1px solid #ac9170;
+}
+.team, .recovery, .beacon {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.team { bottom: 52%; }
+.recovery { top: 52%; }
+.beacon { left: 86%; bottom: 52%; opacity: .3; }
+.beacon[data-transmitting="true"] { opacity: 1; filter: drop-shadow(0 0 3px #e57450); }

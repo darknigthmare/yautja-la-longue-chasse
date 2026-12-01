@@ -40,6 +40,7 @@ import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
 import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
+import { HuntFieldReadout, HuntGlyph } from "./HuntFieldHud";
 import HuntCanopyHudV112 from "./HuntCanopyHudV112";
 import HuntRitualMeterV112 from "./HuntRitualMeterV112";
 import accessStyles from "./HuntAccessibilityV112.module.css";
@@ -767,6 +768,7 @@ function selectedHandWeapon(
 }
 
 interface AssetBank {
+  purgeGlyphAtlas?: HTMLImageElement | null;
   houndPortraitV147?: HTMLImageElement | null;
   houndPortraitEntryV147?: HoundCatalogueEntryV147;
   insertionShip?: HTMLImageElement | null;
@@ -5984,11 +5986,10 @@ function renderGame(
     context.restore();
   }
 
-  const purgeActive =
-    state.bossMechanics.missionId === "volcano-bad-blood" &&
-    state.bossMechanics.purgeSeconds !== null &&
-    !state.bossMechanics.purgeResolved;
-  if (purgeActive) {
+  const purgeSeconds = state.bossMechanics.missionId === "volcano-bad-blood" && !state.bossMechanics.purgeResolved
+    ? state.bossMechanics.purgeSeconds
+    : null;
+  if (purgeSeconds !== null) {
     for (const consoleNode of state.purgeConsoleNodes) {
       context.save();
       context.translate(consoleNode.x, consoleNode.y);
@@ -6005,6 +6006,19 @@ function renderGame(
       );
       context.fillStyle = consoleNode.recovered ? "#79c99b" : "#ff594a";
       context.fillRect(-12, -22, 24, 6);
+      if (!consoleNode.recovered) {
+        const seconds = String(Math.max(0, Math.ceil(purgeSeconds))).padStart(2, "0");
+        if (assets.purgeGlyphAtlas) {
+          for (let index = 0; index < seconds.length; index++) {
+            context.drawImage(assets.purgeGlyphAtlas, Number(seconds[index]) * 52, 0, 52, 88,
+              index * 11 - seconds.length * 5.5, -13, 11, 20);
+          }
+        } else {
+          context.font = "700 13px monospace";
+          context.textAlign = "center";
+          context.fillText(seconds, 0, 2);
+        }
+      }
       context.font = "700 11px system-ui, sans-serif";
       context.textAlign = "center";
       context.fillText(
@@ -12322,6 +12336,9 @@ export default function HuntCanvas({
       }
     };
     preloadEnvironmentAroundScreen(game.worldScreenId);
+    if (mission.id === "volcano-bad-blood") {
+      queueImage("/game/interface/v208/campaign-signals/chiffres-purge.webp", image => { assets.purgeGlyphAtlas = image; });
+    }
     if (mission.id === "volcano-bad-blood" && CINDER_FALLEN_HUNTER_MARKER_V19) {
       const { runtimeUrl } = CINDER_FALLEN_HUNTER_MARKER_V19;
       queueImage(runtimeUrl, (image) => { assets.environmentProps[runtimeUrl] = image; });
@@ -13283,6 +13300,7 @@ export default function HuntCanvas({
       data-screen-focus
       tabIndex={-1}
       aria-label={`Mission ${mission.title} sur ${mission.planetName}`}
+      data-hunt-hud={activeAccessibility.hudStyle ?? "biomask"}
       data-hunt-insertion-method={ui.insertion.method}
       data-hunt-insertion-team={ui.insertion.team}
       data-hunt-insertion-run-id={ui.insertion.runId}
@@ -13303,7 +13321,7 @@ export default function HuntCanvas({
       } as CSSProperties}
     >
       {/* Bloc : statut de mission et ressources du biomask. */}
-      <header className="hunt-top-bar" style={styles.topBar}>
+      <header className={`hunt-top-bar ${presentationStyles.fieldHeader}`} style={styles.topBar}>
         <div style={styles.identity}>
           <span style={{ ...styles.phaseTag, color: mission.palette.accent }}>
             {phaseLabel}
@@ -13320,18 +13338,21 @@ export default function HuntCanvas({
         >
           <ResourceMeter
             label="Intégrité"
+            glyph="integrity"
             value={ui.health}
             maximum={ui.maxHealth}
             color={mission.palette.danger}
           />
           <ResourceMeter
             label="Endurance"
+            glyph="endurance"
             value={ui.stamina}
             maximum={ui.maxStamina}
             color="#e4cf84"
           />
           <ResourceMeter
             label="Énergie"
+            glyph="energy"
             value={ui.energy}
             maximum={ui.maxEnergy}
             color={mission.palette.accent}
@@ -13349,11 +13370,15 @@ export default function HuntCanvas({
         </button>
       </header>
 
+      <HuntFieldReadout classic={activeAccessibility.hudStyle === "classic"} maskOn={ui.maskOn}
+        maskEquipped={!!appearance.biomaskId} cloaked={ui.cloaked} clock={formatTime(ui.elapsed)}
+        missionId={mission.id} playerX={ui.playerX} visits={ui.visitedScreenIds} pin={ui.wristcomp.pin} />
+
       {treatment && <section aria-label="Backpack Medicomp" data-hunt-medicomp-phase={treatment.phase}
         data-hunt-medicomp-interrupted={treatment.interrupted} data-hunt-medicomp-charges={ui.medicomps}
         className={presentationStyles.fieldLoadV112}>
         <div role="status" aria-atomic="true">
-          <strong>{treatment.interrupted ? "Soin interrompu" : treatment.phase === "preparation" ? "Préparation du Medicomp" : "Application du Medicomp"}</strong>
+          <HuntGlyph name="medicomp" /> <strong>{treatment.interrupted ? "Soin interrompu" : treatment.phase === "preparation" ? "Préparation du Medicomp" : "Application du Medicomp"}</strong>
           {" · "}{treatment.phase === "preparation" ? "Charge intacte" : "Dose engagée"}
           {" · "}{ui.medicomps} {ui.medicomps === 1 ? "charge restante" : "charges restantes"}
         </div>
@@ -13426,7 +13451,7 @@ export default function HuntCanvas({
           })}</span>
           {mission.id === ACHERON_VACUUM_MISSION && (
             <span style={styles.objectiveDetail} data-acheron-signal={ui.acheronSignal ?? "clear"}>
-              {ui.acheronSignal ? ACHERON_SIGNAL_LABELS[ui.acheronSignal]
+              <HuntGlyph name={`sentinel-${ui.acheronSignal ?? "clear"}`} /> {ui.acheronSignal ? ACHERON_SIGNAL_LABELS[ui.acheronSignal]
                 : "Vide d’Achéron · le sol transmet les appuis ; le scan et le plasma révèlent ta signature."}
             </span>
           )}
@@ -13555,7 +13580,7 @@ export default function HuntCanvas({
                   RITE {ui.trophyCueIndex + 1}/{ui.trophyCueCount} · ERREURS {ui.trophyMistakes}/{TROPHY_RITUAL_TIMING.maximumMistakes}
                 </span>
                 <strong className={activeAccessibility.largeGlyphs?accessStyles.glyph:undefined} style={{...styles.trophyCueLabel,fontSize:activeAccessibility.largeGlyphs?"clamp(22px, 4vw, 32px)":18}} aria-live="polite" aria-atomic="true">
-                  {ui.trophyCue==="left"?"← ":ui.trophyCue==="right"?"→ ":ui.trophyCue==="melee"?"✦ ":"◆ "}{trophyCueLabel(ui.trophyCue)}
+                  <HuntGlyph name={`rite-${ui.trophyCue}`} size={activeAccessibility.largeGlyphs ? 32 : 22} /> {trophyCueLabel(ui.trophyCue)}
                 </strong>
                 <span className={accessStyles.ritualHelp}>{activeAccessibility.ritualTiming==="unlimited"?"Sans limite par glyphe":activeAccessibility.ritualTiming==="generous"?"Fenêtre large · 0,36–1,68 s":"Fenêtre · 0,18–0,84 s"}. {activeAccessibility.ritualConfirm==="hold"?"Maintenir 0,35 s pour ce geste.":activeAccessibility.ritualConfirm==="toggle"?"Un appui arme ce geste ; le suivant le désarme.":"Appuyer dans la fenêtre ou utiliser la touche du glyphe."}</span>
                 <button type="button" className={accessStyles.confirm} disabled={ui.paused} aria-pressed={activeAccessibility.ritualConfirm==="toggle"?ui.trophyAssistArmedV112:undefined}
@@ -13727,7 +13752,7 @@ export default function HuntCanvas({
         ui.phase !== "dead" && ui.phase !== "finished" && (
           <div style={styles.plasmaReadout} role="group" aria-label="Visée du Plasmacaster"
             data-plasma-targeting={plasmaTargeting} data-plasma-target={ui.plasmaJammed ? undefined : ui.plasmaLock?.targetId}>
-            <strong role="status">{plasmaTargetingLabel}</strong>
+            <strong role="status"><HuntGlyph name={`target-${plasmaTargeting}`} /> {plasmaTargetingLabel}</strong>
             {!ui.plasmaJammed && <>
               <label>
                 Charge {Math.round(plasmaShot.chargeRatio * 100)} %
@@ -13962,6 +13987,7 @@ function HuntViewportDialogV79({ children }: { children: ReactNode }) {
 }
 
 function ResourceMeter({
+  glyph,
   label,
   value,
   maximum,
@@ -13971,14 +13997,15 @@ function ResourceMeter({
   value: number;
   maximum: number;
   color: string;
+  glyph: "integrity" | "endurance" | "energy";
 }) {
   return (
     <label style={styles.resource}>
       <span style={styles.resourceLabel}>
-        {label}
+        <span className={presentationStyles.resourceIdentity}><HuntGlyph name={glyph} size={16} />{label}</span>
         <span>{Math.ceil(value)}/{Math.ceil(maximum)}</span>
       </span>
-      <meter
+      <meter className={presentationStyles.fieldMeter}
         min={0}
         max={maximum}
         value={value}

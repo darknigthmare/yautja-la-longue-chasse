@@ -153,3 +153,11 @@
 .houndButtonsV147 button:disabled { opacity: .62; }
 .houndButtonsV147 button:focus-visible { outline: 2px solid #ebca83; outline-offset: 2px; }
 .houndButtonsV147 small { font-size: .75rem; }
+
+.resourceIdentity { display:inline-flex; align-items:center; gap:3px; }
+:global([data-hunt-hud="biomask"]) .fieldMeter { mask-image:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px); }
+@media (max-width: 760px) {
+  .fieldHeader { grid-template-columns:minmax(0,1fr) auto !important; }
+  .fieldHeader :global(.hunt-resource-grid) { grid-column:1 / -1; grid-row:2; grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  .fieldHeader :global(.hunt-pause-button) { grid-column:2; grid-row:1; }
+}

@@ -6,6 +6,7 @@ import {HOMEWORLD_ARCHIVIST_SCENE_SOURCES_V111} from './systems/homeworldArchivi
 
 /* eslint-disable @next/next/no-img-element -- local transparent whole-character plates and game props */
 
+import { fieldGlyphsV208 } from "./fieldGlyphsV208";
 import HomeworldArchiveComparisonV107,{HomeworldArchiveComparisonJournalV107} from './HomeworldArchiveComparisonV107';
 import HomeworldCargoV108,{HomeworldCargoJournalV108} from './HomeworldCargoV108';
 import {HomeworldArchivePlaqueJournalV109} from './HomeworldArchivePlaqueV109';
@@ -38,7 +39,7 @@ import { controlActionShortcut } from "./controlBindingLabels";
 import {
   acknowledgeYouthCityStopV172, actYouthCityStreetM003, advanceYouthCityGuideM003, completeYouthCityEncounterM003, nextYouthCityStopV172, startYouthCityErrandV172,
   visitYouthCityHearthM003, youthCityAdmissionReadyM003, youthCityCarriesPieceV172, youthCityGuidePendingM003, youthCityStreetPendingM003, youthCityStreetRecoveredM003,
-  youthCityDeliveryClearedV176, youthCityDeliveryPositionV176, walkYouthCityDeliveryV176, YOUTH_CITY_STOPS_V172,
+  youthCityDeliveryClearedV176, youthCityDeliveryPositionV176, walkYouthCityDeliveryV176, YOUTH_CITY_ROUTES_V172, YOUTH_CITY_STOPS_V172,
   type YouthCityDeliveryStepV176, type YouthCityRouteV172, type YouthCityStopV172,
 } from "./systems/youthCityErrandV172";
 import YouthCityForgeDetourV176 from "./YouthCityForgeDetourV176";
@@ -214,6 +215,12 @@ export interface HomeworldHubProps {
   onExpedition?(id: HomeworldPlayableRegionId): void;
   onNotify(message: string): void;
 }
+const cityWaymarksM003 = [
+  { stop: "kennel", glyph: "kennel", place: "Chenil" },
+  { stop: "memory-service", glyph: "archives", place: "Archives" },
+  { stop: "training-service", glyph: "hearth", place: "Foyer" },
+] as const;
+
 const sceneSourcesV77=[...HOMEWORLD_ARCHIVIST_SCENE_SOURCES_V111.map(source=>({...source,kind:'scene' as const})),...(archivePlaqueArtAdmittedV109()?[{src:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.src,sourceWidth:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.width,sourceHeight:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.height,kind:'scene' as const}]:[]),...HOMEWORLD_SCENE_ASSETS_V76,...HOMEWORLD_CONNECTOR_SCENE_SOURCES_V82,...HOMEWORLD_LIFT_CABIN_SCENE_SOURCES_V82,...HOMEWORLD_BACKDROP_SCENE_SOURCES_V82,...HOMEWORLD_CNTLIP_HOST_ASSETS_V77,...HOMEWORLD_CITY_NATIVE_SCENE_SOURCES_V78,...HOMEWORLD_CIVIC_SCENE_SOURCES_V80,...HOMEWORLD_NATIVE_SCENE_SOURCES_V81,...HOMEWORLD_STREET_DECOR_SCENE_SOURCES_V83,...HOMEWORLD_STREET_DECOR_SCENE_SOURCES_V84,...HOMEWORLD_LAVA_NATIVE_SOURCES_V77.map(source=>({src:source.src,sourceWidth:source.width,sourceHeight:source.height,kind:'scene' as const}))];
 
 function pointInCurrentSpace(actor: { x: number; y: number }, room: HomeworldInteriorV64 | null, levelId: HomeworldLevelV77): HomeworldPoint | null {
@@ -1898,7 +1905,12 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           </div>
           <span className={styles.saarGuideM003} data-r2-m003-sign={streetInView.marker.kind}
             style={{ left: streetSignal.x, top: streetSignal.y, zIndex: homeworldSceneDepthV78(streetInView.marker.point.y, elevationV77) }}>
-            <span className={styles.streetSignM003}>{streetInView.marker.name}</span>
+            <span className={styles.streetSignM003}>{streetInView.marker.name}
+              {streetInView.marker.kind === "square" && <span style={{ display: "flex", justifyContent: "center" }}>
+                {cityWaymarksM003.map(({ glyph, place }) => <img key={glyph} src={fieldGlyphsV208[glyph]}
+                  alt={place} title={place} width={28} height={28} />)}
+              </span>}
+            </span>
           </span>
         </>}
         {saarPose && saarProjected && <div className={styles.saarGuideM003} data-homeworld-saar-m003 data-x={saarPose.x} data-y={saarPose.y}
@@ -1970,6 +1982,15 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     </footer>
     {youthWelcome && youthCityErrand && !dialog && <section className={styles.youthHudV64} aria-label="Le chemin vers la cité" data-r2-m003={youthCityErrand.reached}>
       <strong>Le chemin vers la cité</strong>
+      <div aria-label="Panneaux de la cité" style={{display: "flex", flexWrap: "wrap", gap: 8}}>
+        {cityWaymarksM003.map(({stop, glyph, place}) => {
+          const discovered = YOUTH_CITY_ROUTES_V172[youthCityErrand.route].slice(0, youthCityErrand.reached).some(id => id === stop);
+          return <span key={stop} aria-current={youthCityStop === stop ? "step" : undefined}
+            style={{display: "inline-flex", alignItems: "center", gap: 2, fontSize: ".8rem", color: discovered ? "#fae4b9" : undefined}}>
+            <img alt="" src={fieldGlyphsV208[glyph]} width={24} height={24} />{place}{discovered && <span aria-label="Repéré"> ✓</span>}
+          </span>;
+        })}
+      </div>
       {streetPath && <p data-r2-m003-street={streetPath.marker.kind} data-r2-m003-separated={streetGuide?.waiting || undefined}>
         {!streetInView ? "Retrouve la rue et les repères au niveau de la Cité haute."
           : streetGuide?.waiting && !streetRecovered

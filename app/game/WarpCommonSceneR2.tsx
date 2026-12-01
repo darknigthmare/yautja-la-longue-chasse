@@ -10,6 +10,7 @@ import {
   type WarpInstallChoiceR2,
 } from "./systems/warpCommonRouteR2";
 import type { WarpSurveyActionR2, WarpSurveyR2 } from "./systems/warpEpochsV165";
+import { CampaignSignalV208 } from "./CampaignSignalV208";
 import styles from "./WarpCommonSceneR2.module.css";
 
 const rooms = {
@@ -39,20 +40,26 @@ export function WarpWalker({ identity, position, facing, limit = WARP_COMMON_LIM
   </div>;
 }
 
-function TuningControls({ label, dialReference, disabled, onCheck }: {
+function TuningControls({ label, dialReference, disabled, onCheck, showFailureLamp = false }: {
   label: string;
   dialReference: number;
   disabled: boolean;
   onCheck: (dial: number) => void;
+  showFailureLamp?: boolean;
 }) {
   const [dial, setDial] = useState(0);
+  const [failedDial, setFailedDial] = useState<number | null>(null);
   return <div className={styles.tuning}>
     <p>Repère indiqué par l’instrument <strong>{dialReference}</strong></p>
     <label>Réglage <select value={dial} disabled={disabled} data-warp-common-dial
-      onChange={event => setDial(Number(event.currentTarget.value))}>
+      onChange={event => { setFailedDial(null); setDial(Number(event.currentTarget.value)); }}>
       {[0, 1, 2, 3, 4].map(value => <option key={value} value={value}>{value}</option>)}
     </select></label>
-    <button type="button" disabled={disabled} onClick={() => onCheck(dial)} data-warp-common-check>{label}</button>
+    <button type="button" disabled={disabled} onClick={() => {
+      if (showFailureLamp) setFailedDial(dial !== dialReference ? dial : null);
+      onCheck(dial);
+    }} data-warp-common-check>{label}</button>
+    {showFailureLamp && failedDial !== null && <span role="status"><CampaignSignalV208 id="test-reprendre" size={20} /> Réglage à reprendre</span>}
   </div>;
 }
 
@@ -68,7 +75,7 @@ function WorkshopPanel({ at, disabled, view, onCommand }: {
   const method = selection && selection.partId === nearby?.id ? selection.method : "reparer";
   return <>
     <ul className={styles.checklist}>{WARP_COMMON_PARTS_R2.map(item => <li key={item.id}>
-      {item.title} · {view.parts[item.id]?.method ? "testée" : view.parts[item.id] ? "examinée" : "à examiner"}
+      <CampaignSignalV208 id={item.id} /> {item.title} {view.parts[item.id]?.method && <CampaignSignalV208 id="test-ok" size={18} />} · {view.parts[item.id]?.method ? "testée" : view.parts[item.id] ? "examinée" : "à examiner"}
     </li>)}</ul>
     {nearby && !part && <button type="button" disabled={disabled} data-warp-common-action="inspect"
       onClick={() => onCommand({ kind: "inspect", part: nearby.id, at })}>Examiner · {nearby.title}</button>}
@@ -78,7 +85,7 @@ function WorkshopPanel({ at, disabled, view, onCommand }: {
         <option value="reparer">Réparer l’original</option>
         <option value="variante">Tester une variante</option>
       </select></label>
-      <TuningControls key={nearby.id + ":" + method} label="Tester à l’établi" disabled={disabled}
+      <TuningControls key={nearby.id + ":" + method} label="Tester à l’établi" showFailureLamp disabled={disabled}
         dialReference={warpTestDialR2(nearby.id, method, view.survey!)}
         onCheck={dial => onCommand({ kind: "bench", part: nearby.id, choice: method, dial, at })} />
     </div>}

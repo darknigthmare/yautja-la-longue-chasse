@@ -2,6 +2,7 @@ import {
   YOUTH_WORKSHOP_REPORT, YOUTH_WORKSHOP_SURFACES, workshopSightBlocked, workshopTarget,
   type YouthWorkshop,
 } from "./systems/youthWorkshopV174";
+import { drawFieldGlyphV208 } from "./fieldGlyphsV208";
 import type { YouthActor } from "./systems/youthTraining";
 
 type Attempt = NonNullable<YouthWorkshop["active"]>;
@@ -36,6 +37,8 @@ export function drawYouthWorkshopV174(ctx: CanvasRenderingContext2D, a: Attempt,
       disc(target.x, target.y, 19, "#d5924d");
       if (a.stage === 2) { ctx.strokeStyle = "#f5df93"; ctx.lineWidth = 3; ctx.strokeRect(375, 324, 38, 55); }
     } else {
+      if (a.stage === 3) drawFieldGlyphV208(ctx, "scanner", 394, 275, 40);
+      if (a.notice === "certainty") drawFieldGlyphV208(ctx, "ambiguous", YOUTH_WORKSHOP_REPORT, 300, 48);
       const colors = ["#829391", "#4d9aab", "#dd8739", "#63956b"];
       for (const [index, surface] of YOUTH_WORKSHOP_SURFACES.entries()) {
         const x = surface.x, signal = colors[index];
@@ -109,7 +112,10 @@ export function drawYouthWorkshopV174(ctx: CanvasRenderingContext2D, a: Attempt,
     }
   } else if (a.tool) {
     line(a.tool.x - 23, a.tool.y + 7, a.tool.x + 16, a.tool.y - 6, "#e7d2af", 4);
-    if (!a.tool.flying) label(a.tool.x, a.tool.y - 26, "Récupérer");
+    if (!a.tool.flying) {
+      if (a.lesson === 3) drawFieldGlyphV208(ctx, "groundedTool", a.tool.x, a.tool.y - 55, 40);
+      label(a.tool.x, a.tool.y - 26, "Récupérer");
+    }
   }
   if (a.stage === [8, 4, 4, 5, 6, 5][a.lesson]) {
     board(YOUTH_WORKSHOP_REPORT - 17, 356, 34, 38, "#b9d692");

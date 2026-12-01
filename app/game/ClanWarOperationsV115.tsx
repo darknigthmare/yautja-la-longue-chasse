@@ -33,6 +33,7 @@ import {
 import {warOuterWeightedProgressV141} from "./systems/clanWarOuterWeightedProgressV141";
 import {warOuterRouteChoicesV142} from "./systems/clanWarOuterChoicesV142";
 import {issueWarAssaultFocusV142} from "./systems/clanWarFocusV142";
+import { assaultSightReadout, ClanWarAssaultSignal } from "./ClanWarAssaultSignal";
 import {WAR_ASSAULT_CLOAK_CAPACITY_V115, warAssaultCanSeeActorV141} from "./systems/clanWarAssaultContactV141";
 import {commandWarAssaultBraceV143} from "./systems/clanWarBraceV143";
 import {commandWarAssaultRegroupV144} from "./systems/clanWarRegroupV144";
@@ -644,11 +645,10 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
          {assault.actors.filter(u=>u.side==="ally"&&u.hp>0&&u.teamId).map(ally=>{
           const unit=rules.units.find(u=>u.id===ally.unitId);
           const range=Math.max(5,Math.min(22,(unit?.range??1)*2+3));
-          const foes=assault.actors.filter(enemy=>enemy.side==="rival"&&enemy.hp>0&&
-            Math.abs(enemy.x-ally.x)<=range&&
-            !assault.actors.some(other=>other.side==="rival"&&other.hp>0&&other.id!==enemy.id&&
-              Math.abs(other.x-ally.x)<Math.abs(enemy.x-ally.x)));
-          return <div key={"focus-"+ally.id}>{foes.map(enemy=><button type="button"
+          const sight = assaultSightReadout(assault, ally, range, current.tick);
+          return <div key={"focus-"+ally.id}>
+            <ClanWarAssaultSignal state={sight.state} target={sight.target} team={teamsById(ally.teamId!)} />
+            {sight.eligible.map(enemy=><button type="button"
            key={enemy.id} disabled={blocked||ally.assaultCloak?.active||assault.ap<12||
              (assault.focusUsedIds??[]).includes(ally.teamId!)}
            onClick={()=>commit(issueWarAssaultFocusV142(worldRef.current,ally.teamId!,enemy.id,rules))}>

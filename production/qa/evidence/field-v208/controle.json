@@ -1,0 +1,13 @@
+{
+  "missions": ["R2-M002","R2-M003","R2-M005","R2-M007","R2-M010","R2-M017","R2-M018","R2-M042","R2-M049"],
+  "signesNouveaux": 10,
+  "glyphesExistantsReutilises": ["parler-v200","objective-scanner-v202"],
+  "dimensionsSprites": [128,128],
+  "pngEtWebpPixelsVisiblesIdentiques": true,
+  "testsProjet": {"reussis":25,"echecs":0},
+  "rejeuTriade": {"entrees":549,"ticksFenetrePartenaire":94},
+  "rejeuSolo": {"entrees":672,"ticksOuverture":132},
+  "controlesConditionnelsDuDessinDesAteliers":6,
+  "captureAtelier": "Vue de contrôle Chromium du renderer natif sur trois états fournis. Les accessoires externes du niveau sont omis.",
+  "typescript": "Aucun diagnostic dans les fichiers modifiés. Dix diagnostics externes au lot se trouvent dans hunterDreadsV63.ts et hunterDreadColorsV145.ts sur cette copie."
+}

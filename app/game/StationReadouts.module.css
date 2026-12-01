@@ -1,0 +1,80 @@
+.roomMark {
+  display: block;
+  width: min(100%, 32px);
+  height: auto;
+  object-fit: contain;
+}
+
+.drawer, :global(.galaxy-v10-selection-card).mapDrawer, :global(.briefing-panel).briefingDrawer {
+  --station-rim: #ad8354;
+  --station-text: #e7d7b7;
+  border-inline-start: 2px solid var(--station-rim);
+  background-color: #11100e;
+  background-image: linear-gradient(100deg, #120e0b88, #0c1012ed 26%, #111315f7),
+    url("/game/interface/v200/drawer.webp");
+  background-size: cover;
+  background-position: left center;
+}
+
+.drawer {
+  padding: clamp(10px, 1.5vw, 20px);
+  min-width: 0;
+}
+
+:global(.galaxy-v10-selection-card).mapDrawer { pointer-events: auto; }
+
+.readout {
+  margin-block: .45rem;
+  color: var(--station-text, #e7d7b7);
+  text-align: start;
+}
+
+.readout > summary {
+  width: fit-content;
+  max-width: 100%;
+  padding: .28rem .5rem;
+  cursor: pointer;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  font-weight: 600;
+  color: #f0c99b;
+  border-inline-start: 2px solid transparent;
+}
+
+.readout > summary::marker { color: #ed7254; }
+.readout[open] > summary { border-color: #ed7254; }
+.readout > summary:focus-visible { outline: 2px solid #f88367; outline-offset: 2px; }
+.readout > p { margin: .45rem 0; line-height: 1.5; }
+.mapDrawer .readout { font-size: .76rem; }
+.mapDrawer .readout dl { display: grid; }
+
+@media (max-width: 640px), (pointer: coarse) {
+  .readout > summary { min-height: 44px; box-sizing: border-box; align-content: center; }
+  .mapDrawer:has(.readout[open]) { max-height: min(60svh, 100% - 16px); overflow-y: auto; }
+}
+
+@media (max-width: 850px) {
+  .roomColumns { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+.roomNav :global(.hub-action) { column-gap: .38rem; }
+.roomNav :global(.hub-action) strong { overflow-wrap: anywhere; letter-spacing: .045em; }
+
+@media (max-width: 760px) {
+  :global(.galaxy-v10-header).mapHeader {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .mapHeader :global(.galaxy-v10-title-row) h1 { max-width: none; }
+  .mapHeader :global(.galaxy-v10-header-tools) {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    gap: 4px;
+    padding: 3px;
+  }
+  .mapHeader :global(.galaxy-v10-header-tools) button { flex: 0 0 auto; min-height: 44px; }
+}

@@ -1,0 +1,17 @@
+.glyph { display:inline-block; vertical-align:middle; flex:none; background-position:center; background-size:contain; background-repeat:no-repeat; }
+.field { box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; gap:.15rem clamp(.6rem,2vw,1.5rem); min-width:0; padding:.38rem clamp(.6rem,1.6vw,1.15rem); border:1px solid #50413b; border-left:3px solid #eb7250; background:linear-gradient(110deg,#232020,#110f10 68%,#211a17); color:#f6dfd1; font-size:.78rem; font-weight:600; line-height:1.3; }
+.field[data-readout="wristcomp"] { border-left-color:#ceb486; background:linear-gradient(110deg,#28231e,#12110f); }
+.field[data-readout="classic"] { border-color:#3c534e; background:#101b1b; color:#d5e4df; }
+.instrument,.clock { display:inline-flex; align-items:center; gap:.28rem; white-space:nowrap; }
+.clock { font-variant-numeric:tabular-nums; }
+.map { min-width:0; margin-left:auto; display:flex; align-items:center; gap:.65rem; }
+.map small { max-width:18em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sectors { position:relative; display:block; width:clamp(6rem,16vw,13rem); height:24px; margin-inline:8px; }
+.sector { position:absolute; top:10px; height:6px; box-sizing:border-box; border-inline-end:2px solid #101b1b; background:#34433e; }
+.sector[data-visited="true"] { background:#8cafa2; }
+.sector[data-current="true"] { background:#e3caa6; }
+.pointer,.pin { position:absolute; display:grid; place-content:center; width:18px; height:18px; transform:translateX(-50%); }
+.pointer { top:-4px; }
+.pin { top:11px; }
+@media(max-width:700px) { .field { gap:.18rem .8rem; } .map { flex:1 1 100%; margin:.2rem 0 0; } .map small { max-width:calc(100% - 8rem); } }
+@media(prefers-contrast:more) { .sector { outline:1px solid #a3c5b8; } .field { color:white; } }

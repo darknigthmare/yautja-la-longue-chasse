@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="128" viewBox="0 0 512 128"><defs><linearGradient id="lamp" x2="0" y2="1"><stop stop-color="#ffd39e"/><stop offset=".28" stop-color="#ff9a57"/><stop offset="1" stop-color="#c13525"/></linearGradient></defs>
+<path d="M111 63H141L135 79H107Z" fill="url(#lamp)"/>
+<path d="M147 63H177L171 79H143Z" fill="url(#lamp)"/>
+<path d="M183 63H213L207 79H179Z" fill="url(#lamp)"/>
+<path d="M219 63H249L243 79H215Z" fill="url(#lamp)"/>
+<path d="M255 63H285L279 79H251Z" fill="url(#lamp)"/>
+<path d="M291 63H321L315 79H287Z" fill="url(#lamp)"/>
+<path d="M327 63H357L351 79H323Z" fill="url(#lamp)"/>
+<path d="M363 63H393L387 79H359Z" fill="url(#lamp)"/>
+<path d="M399 63H429L423 79H395Z" fill="url(#lamp)"/>
+<path d="M435 63H465L459 79H431Z" fill="url(#lamp)"/>
+</svg>

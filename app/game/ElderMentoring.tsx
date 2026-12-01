@@ -1,5 +1,6 @@
 "use client";
 
+import { fieldGlyphsV208 } from "./fieldGlyphsV208";
 import { useEffect, useRef, useState } from "react";
 import type { SaveGame } from "./types";
 import { GameAudio } from "./sound";
@@ -165,7 +166,9 @@ export default function ElderMentoring({ save, onCommand, onClose }: {
             data-terrain={terrain === "#" ? "wall" : row < 3 ? "cover" : "path"}
             data-marker={marker} data-ready={side && state.supports.includes(side) ? "" : undefined}
             data-player={player ? "" : undefined}>
-            {marker && <span className={styles.marker}>{marker === "support" ? "◇" : "◎"}</span>}
+            {marker && <span className={styles.marker}>{side && state.supports.includes(side)
+              ? <img src={fieldGlyphsV208.placedSupport} alt="" width={24} height={24} />
+              : marker === "support" ? "◇" : "◎"}</span>}
             {samePassagePoint(tile, frame.novice) &&
               <ChartSprite src={novice.src} rect={noviceFrame.rect} kind="novice" />}
             {samePassagePoint(tile, MENTORING_MENTOR) &&

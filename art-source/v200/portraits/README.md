@@ -14,13 +14,13 @@ Les illustrations originales suivent les fiches de `docs/art/v200-prompts-codex.
 | `memory-keeper` | Lentilles ambre, bandes métalliques, robe et tablette gravée |
 | `crew-cold-trace` | Kesh’var en biomask givré et fourrure d’épaule |
 
-## Portraits issus des dessins des acteurs en jeu
+## Dessins d’origine et fiches de costume des treize nouvelles illustrations
 
-Pour ces treize identités, le buste reprend les pixels de l’acteur que la cité ou le navire affiche déjà en jeu. Les images ont été cadrées, orientées vers la gauche et composées sur un décor du projet. Les costumes décrits dans la dernière colonne restent des demandes artistiques.
+Les treize nouveaux bustes ont été illustrés en prenant les anciens portraits comme références. Les tableaux conservent la provenance de ces modèles et les éléments repris dans les fiches de costume. Les PNG de production et les WebP en jeu restituent les mêmes pixels en 384 × 464.
 
-Les chemins V84 du tableau sont relatifs à `public/game/homeworld/v84/npcs/`. Les deux rôles d’histoire utilisent `public/game/homeworld/v72/civilian-roles-atlas.png`. La cité attribue ces images via `homeworldNpcVariantV84` et conserve les cellules d’histoire de `homeworldCivilianArtV72`. Les huit bustes de la cité partagent le décor recadré et assombri de `public/game/assets/v37/tribes/v2/interieur-lava-v2--6347615fe9b4cc70.webp`.
+Les chemins V84 du tableau sont relatifs à `public/game/homeworld/v84/npcs/`. Les deux rôles d’histoire utilisent `public/game/homeworld/v72/civilian-roles-atlas.png`. La cité attribue les dessins des acteurs via `homeworldNpcVariantV84` et conserve les cellules d’histoire de `homeworldCivilianArtV72`. Les huit bustes de la cité partagent le décor recadré et assombri de `public/game/assets/v37/tribes/v2/interieur-lava-v2--6347615fe9b4cc70.webp`.
 
-| Identifiant | Dessin affiché dans la cité | Éléments du costume V200 encore à illustrer ou à confirmer |
+| Identifiant | Dessin affiché dans la cité | Détails demandés dans la fiche V200 |
 |---|---|---|
 | `dock-officer` | `dock-officer/15.png` | Visière étroite et câbles du harnais |
 | `undercity-witness` | `witness/20.png` | Masque usé et lanières. Le dessin porte une cape bleu-gris |
@@ -33,10 +33,12 @@ Les chemins V84 du tableau sont relatifs à `public/game/homeworld/v84/npcs/`. L
 
 Le navire utilise les identités stables de `clanShipCrewArtIdentity`, leurs rôles de `app/game/clanShipCrew.ts` et le résolveur V84. Les décors d’équipage proviennent de `public/game/clan-ship/interiors/`.
 
-| Identifiant | Dessin V84 | Décor | Éléments du costume V202 encore à illustrer ou à confirmer |
+| Identifiant | Dessin V84 | Décor | Détails demandés dans la fiche V202 |
 |---|---|---|---|
 | `crew-ash-scar` | `instructor/01.png` | `entrainement-v1.webp` | Masque balafré et patine de cendre de Dhar’sek |
 | `crew-star-watch` | `dock-officer/13.png` | `conseil-v1.webp` | Lentilles bleutées et cartes stellaires d’Osh’veli |
 | `crew-iron-claw` | `forge-master/05.png` | `armurerie-v1.webp` | Gantelets massifs de Korr’dhak |
 | `crew-black-suture` | `healer/07.png` | `soins-v1.webp` | Medicomp et sutures de Nha’serk |
 | `crew-threshold-guard` | `guard/10.png` | `hangar-v1.webp` | Armure lourde de sas de Thar’zek |
+
+Les [portraits en jeu](../../../docs/art/v200/portraits.jpg) permettent de comparer les costumes. L’instructeur garde le visage découvert et porte son masque balafré à l’épaule. La soigneuse garde le visage visible au-dessus du masque abaissé.

@@ -21,3 +21,7 @@
 ## Principe retenu (V203)
 
 La roue d'action n'est employée que là où plusieurs actions de contexte se concurrencent (HUD du monde natal). Ailleurs, on garde les commandes existantes et on applique seulement les codes visuels communs : bronze noirci, coins taillés, focus rouge du tri-laser, descriptions repliées en bulles, interlocuteurs dans leur cadre. La barre des salles du vaisseau reste une barre (navigation fréquente), restylée.
+
+## Livraison du HUD et des interfaces de campagne
+
+Les deux affichages de chasse prévus par la bible sont disponibles dans les options. Le vaisseau, la carte et le briefing utilisent les relevés dépliables. La [fiche de livraison](art/hud-v208/README.md) localise les nouveaux graphismes, les états qui les activent et les captures aux deux tailles d’écran.

@@ -297,3 +297,13 @@ test('controlled ship progress must not subscribe to local storage conflict warn
   assert.equal(effect(), undefined);
   assert.equal(listeners.size, 0);
 });
+
+test("room description keeps the browser activation of a summary", () => {
+  const hub = fixture();
+  for (const [code, key] of [["Enter", "Enter"], ["Space", " "]]) {
+    const event = keyEvent(code, key, { target: { tagName: "SUMMARY" } });
+    hub.keyDown(event);
+    assert.equal(event.defaultPrevented, false);
+    assert.deepEqual(hub.events, []);
+  }
+});

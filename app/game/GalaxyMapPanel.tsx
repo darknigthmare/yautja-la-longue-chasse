@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- runtime art is generated and stored locally */
 
+import stationStyles from "./StationReadouts.module.css";
 import {
   useCallback,
   useEffect,
@@ -776,7 +777,7 @@ export default function GalaxyMapPanel({
         }
       }}>
       <div className="galaxy-v10-shell">
-        <header className="galaxy-v10-header">
+        <header className={`galaxy-v10-header ${stationStyles.mapHeader}`}>
           <div className="galaxy-v10-title-row">
             <button type="button" className="galaxy-v10-text-button" onClick={navigateBack}>
               Retour
@@ -1110,15 +1111,18 @@ function MapSelectionCard({
   const title = body?.name ?? system?.name ?? sector?.name ?? item.label;
   const description = body?.summary ?? system?.description ?? sector?.description ?? item.detail;
   return (
-    <aside className="galaxy-v10-selection-card" aria-live="polite">
+    <aside className={`galaxy-v10-selection-card ${stationStyles.mapDrawer}`} aria-live="polite">
       <p>{body ? GALAXY_BODY_KIND_LABELS[body.bodyKind] : system ? "Système" : "Secteur"}</p>
       <h2>{title}</h2>
-      <span>{description}</span>
-      <dl>
+      <details className={stationStyles.readout}>
+        <summary>Relevé orbital</summary>
+        <p>{description}</p>
+        <dl>
         {sector && !system ? <><div><dt>Systèmes</dt><dd>{sector.systems.length}</dd></div><div><dt>Mondes</dt><dd>{sector.systems.reduce((total, value) => total + value.planets.length, 0)}</dd></div></> : null}
         {system && !body ? <><div><dt>Corps</dt><dd>{system.bodies.length}</dd></div><div><dt>Étoile</dt><dd>{system.starClass}</dd></div></> : null}
         {body ? <><div><dt>Statut</dt><dd>{GALAXY_BODY_STATUS_LABELS[body.status]}</dd></div><div><dt>Danger</dt><dd>{body.hazard}</dd></div></> : null}
       </dl>
+      </details>
       <button type="button" onClick={onTravel}>{canEnter ? "Entrer" : "Tracer la route"}</button>
     </aside>
   );

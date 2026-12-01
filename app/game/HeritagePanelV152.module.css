@@ -15,3 +15,17 @@
 .proposed{color:#d0b58e;border-left:2px solid #b19263;padding-left:.6rem}
 .note{color:#8ca89d;font-size:.75rem}
 @media(max-width:600px){.panel{padding:1rem}.grid{grid-template-columns:1fr}}
+
+.livingArenaSignal {
+  position: relative;
+  isolation: isolate;
+}
+.livingArenaSignal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: center / 100% 100% no-repeat url("/game/interface/v208/campaign-signals/arene-interference.webp");
+  opacity: .48;
+  pointer-events: none;
+}
