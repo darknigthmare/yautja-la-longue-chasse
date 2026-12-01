@@ -1,5 +1,7 @@
 # V211 · Le registre, l’autel et le biomask
 
+![Râtelier de Verdant, Terre, autel, Hydre, saisons et nouvelles humaines](planche.webp)
+
 Cette passe ajoute 86 images WebP servies par le jeu. La planche des Anciens couvre en outre les dix-neuf lieux qui complètent la paroi du Mustang. Les états jouables ci-dessous sont ceux de cette branche.
 
 | Fiche | Où voir la livraison |
