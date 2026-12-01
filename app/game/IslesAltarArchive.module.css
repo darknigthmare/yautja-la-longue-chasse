@@ -1,0 +1,23 @@
+.chapter { margin-block: .5rem; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: .55rem;
+  list-style: none;
+  padding: 0;
+}
+.gallery .tile {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line, #525647);
+  border-radius: 4px;
+  background: #151b19;
+  color: #e1e1d8;
+}
+.tile figure { margin: 0; }
+.tile figure > img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.tile figcaption, .tile > span { display: block; padding: .65rem; font-size: .86rem; line-height: 1.5; }
+.tile strong, .tile small { display: block; }
+.tile small { color: #bdc8ba; margin: .15rem 0 .5rem; }
+.tile > span { color: #bac4b6; }

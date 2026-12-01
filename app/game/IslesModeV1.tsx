@@ -11,6 +11,7 @@ import rulesJson from "./data/islesReverseHuntV1.json";
 import freeRulesJson from "./data/islesFreeHuntV1.json";
 import verdantWorldJson from "./data/islesVerdantWorldV1.json";
 import modelsJson from "./data/islesModelsV1.json";
+import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAltarCount} from "./isles/islesAltarFragmentsV211";
 import archipelagoJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingJson from "./data/islesLivingWorldV1.json";
@@ -37,8 +38,8 @@ import {screenToWorldMoveV1, stepCameraLeadV1, viewBasisV1, type IslesCameraTuni
 import {heightAtV1, kindAtV1, markerV1, parseIslesMapV1, tileAtV1, tileCenterV1, type IslesMapSourceV1, type IslesMapV1} from "./isles/islesMapV1";
 import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloakTuningV1, type IslesMovementTuningV1} from "./isles/islesMovementV1";
 import {createReverseHuntV1, reversePhaseLabelV1, stepReverseHuntV1, type ReverseHuntRulesV1, type ReverseHuntStateV1, type ReverseRoleIdV1, type ReversePieceIdV1} from "./isles/islesReverseHuntV1";
-import {createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
-import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, saveIslesProfileV1, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
+import {atVerdantRack, prepareVerdantWeapon, createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
+import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type IslesViewEntityV1} from "./isles/islesSceneV1";
 import cloudConfigJson from "./data/cloudAccountConfigV71.json";
@@ -47,6 +48,8 @@ import {createIslesRealtimeClientV1, islesRoomChatV1, islesRoomChatViewV1, isles
   type IslesRoomChatLineV1, type IslesSocketV1} from "./isles/islesRealtimeV1";
 import styles from "./IslesModeV1.module.css";
 import IslesProfileAtlas from "./IslesProfileAtlas";
+import IslesSeasonAtlas from "./IslesSeasonAtlas";
+import IslesVerdantRack from "./IslesVerdantRack";
 import {IslesAlertMarks, IslesHudGlyph, type IslesMapTone} from "./IslesHudGlyph";
 
 type PlayKind = "view" | "reverse" | "free" | "world";
@@ -80,6 +83,7 @@ function storage(): IslesStorageV1 | null {
 }
 
 interface FreeHudV1 {
+  atRack: boolean; readyWeapon: IslesReadyWeapon;
   hour: number; day: number; night: boolean; moonless: boolean; alert: number; reputation: number; honor: number; health: number; heat: number; overheated: boolean;
   carried: string[]; trophyProgress: number | null; prompt: string; contracts: {text: string; reward: number; done: boolean; accepted: boolean}[];
   mission: string | null; trial: string | null; log: string[]; dead: boolean; lair: boolean; fragments: number; saved: string;
@@ -108,7 +112,7 @@ interface HudV1 {
     mission: string | null; fog: number; flash: boolean; altitude: number;
     stop: {label: string; distance: number; next: string[]} | null; riding: string | null; boardable: string | null; vehicles: number;
     /** G at a doorway: entering a place below or inside, or going out. */
-    doorway: string | null;
+    doorway: string | null; fragment: boolean;
     /** The room of the hunt with others (islesRealtimeV1): its code, its state and the hunters in it. */
     room: string | null;
     hunters: string[];
@@ -193,6 +197,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
   const [photoNotice, setPhotoNotice] = useState("");
   const [inviteNotice, setInviteNotice] = useState("");
   const captureRequested = useRef(false);
+  const prepareAtRack = useRef<(weapon: IslesReadyWeapon) => void>(() => {});
   const [mapMarks, setMapMarks] = useState<IslesMapMark[]>([]);
   const verdantMeters = verdantWorldJson.size * tuningJson.tileMeters;
   const [mapExtent, setMapExtent] = useState({x: verdantMeters, z: verdantMeters});
@@ -403,6 +408,9 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
     let lastSave = performance.now();
     // The whole archipelago shares the Isles profile of the free hunt: honor, faults and reputation are kept.
     const worldProfile = archipelago && loaded ? loaded.profile : null;
+    const visibleFragments = (range: number) => !worldProfile || inside ? [] : nearbyAltarFragments(worldProfile.fragments, actor, range);
+    const fragmentAtFeet = () => visibleFragments(freeRules.player.interactRange).find(f =>
+      Math.abs(heightAtV1(map, ...tileAtV1(map, f.x, f.z)) - actor.y) <= 2);
     const bossRules = bossesJson as unknown as IslesBossesRulesV1;
     const bossPoint = (wanted: {zone: string; place?: string; tile?: [number, number]; offset?: [number, number]}) => {
       const {zone, place, tile, offset = [0, 0]} = wanted;
@@ -430,6 +438,9 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       const ok = saveIslesProfileV1(readProfileStorage(), free.profile);
       saveNote = ok ? "" : "Progression non enregistrée (stockage local indisponible).";
       free.dirty = false; lastSave = performance.now();
+    };
+    prepareAtRack.current = weapon => {
+      if (free && prepareVerdantWeapon(free, map, weapon)) persist();
     };
     // The heat sources of Frost Isle, once (islesBossV1).
     const heatSources = islesHeatSourcesV1(bossRules.heat, zoneAt);
@@ -508,7 +519,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         actor = match.yautja.actor;
         if (match.yautja.jammedFor > 0) thermal = false;
       } else if (free && world) {
-        stepFreeHuntV1(free, {...input, strike: first && once("KeyE"), plasma: first && once("KeyF"), trophyHeld: held("KeyT"), interact: first && once("KeyG")},
+        stepFreeHuntV1(free, {...input, useReadyWeapon: first && once("KeyB"), strike: first && once("KeyE"), plasma: first && once("KeyF"), trophyHeld: held("KeyT"), interact: first && once("KeyG")},
           world, freeRules, {movement, cloak}, dt);
         actor = free.player.actor;
       } else if (archipelago && living) {
@@ -567,7 +578,13 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
             // A doorway (4 m) comes before a vehicle (reached from its whole length): an entrance often stands by a stop.
             const near = living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
             if (near) { living.riding = near.id; actor = {...actor, x: near.x, y: near.y + near.height, z: near.z, vx: 0, vy: 0, vz: 0, climbing: false, swimming: false}; }
-            else gFree = true;
+            else {
+              const fragment = living.deadFor <= 0 && living.health > 0 ? fragmentAtFeet() : undefined;
+              if (worldProfile && fragment && recordAltarFragment(worldProfile, fragment)) {
+                worldDirty = true;
+                eventLog(fragment.id + " · " + fragment.title + " · " + fragment.text);
+              } else gFree = true;
+            }
           }
         } else if (mine && was) {
           // Carried by the roof or the deck: the hunter keeps his place on a vehicle that moves and turns.
@@ -881,6 +898,10 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         list.push({id: "boss:" + b.boss, kind: "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
           color: b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting", moving: b.status === "fighting"});
       }
+      if (worldProfile) for (const f of visibleFragments(90)) {
+        list.push({id: "altar-" + f.id, kind: "piece", x: f.x, z: f.z,
+          y: heightAtV1(map, ...tileAtV1(map, f.x, f.z)), facing: 0});
+      }
       if (living) for (const spoil of bossSpoilsNear()) {
         if (!living.trophies.taken.includes(spoil.id)) list.push({id: "spoils:" + spoil.kind, kind: "piece", x: spoil.x, y: spoil.y, z: spoil.z,
           facing: 0, color: "#cca66d"});
@@ -1012,13 +1033,14 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         const c = freeHuntClockV1(free, freeRules), p = free.player, profile = free.profile;
         const missionText = free.mission.stage !== "none" ? MISSION_STEPS[free.mission.stage] : null;
         return {
+          atRack: atVerdantRack(free, map), readyWeapon: profile.readyWeapon,
           hour: c.hour, day: c.day + 1, night: c.night, moonless: c.moonless, alert: free.alert.level, reputation: freeHuntReputationV1(free, freeRules),
           honor: Math.round(profile.honor), health: p.health / freeRules.player.health, heat: p.heat / freeRules.player.plasmaOverheat, overheated: p.overheated,
           carried: free.carried.map(t => t.label), trophyProgress: p.trophy ? p.trophy.progress / freeRules.trophy.seconds : null, prompt: free.prompt,
           contracts: free.contractsToday.map(t => ({text: t.text, reward: t.reward, accepted: profile.contracts.accepted.includes(t.id), done: profile.contracts.done.includes(t.id)})),
           mission: missionText, trial: free.trial ? "Épreuve : anneau " + Math.min(free.trial.index + 1, map.markers.trialRings.length) + "/" + map.markers.trialRings.length +
             (free.trial.index > 0 ? " · " + (free.time - free.trial.start).toFixed(1) + " s" : "") : null,
-          log: free.log.slice(-5).map(l => l.text), dead: p.dead, lair: profile.lairs.includes("verdant-chutes"), fragments: profile.fragments.length, saved: saveNote,
+          log: free.log.slice(-5).map(l => l.text), dead: p.dead, lair: profile.lairs.includes("verdant-chutes"), fragments: freeRules.fragments.filter(f => profile.fragments.includes(f.id)).length, saved: saveNote,
         };
       })() : undefined;
       setHud({fps, actor: {cloaked: actor.cloaked, cloakEnergy: actor.cloakEnergy, climbing: actor.climbing, swimming: actor.swimming,
@@ -1043,6 +1065,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
             stop: stop && stop.distance < 400 ? {label: stop.stop.label, distance: stop.distance,
               next: stop.departures.slice(0, 3).map(d => label(d.kind) + " vers " + d.towards + " dans " + Math.max(0, Math.round(d.waitSeconds / 60)) + " min")} : null,
             riding: living?.riding ? label(living.vehicles.find(v => v.id === living.riding)?.kind ?? "") : null, boardable: board ? label(board.kind) : null, doorway: doorway()?.label ?? null,
+            fragment: !!living && living.deadFor <= 0 && living.health > 0 && !living.riding && !!fragmentAtFeet(),
             room: realtime ? "Salle " + realtime.code + " · " + ({connecting: "connexion…", open: realtime.hunters().length + " chasseur(s)" + (realtime.eldest() ? " · vous donnez l’heure" : ""),
               full: "salle pleine (6 chasseurs)", closed: "déconnectée", error: "connexion refusée"} as const)[realtime.status] : null,
             hunters: realtime?.hunters().map(hunter => hunter.name) ?? [],
@@ -1185,6 +1208,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
     }
     return () => {
       stopped = true;
+      prepareAtRack.current = () => {};
       window.clearTimeout(mapTimer);
       cancelAnimationFrame(raf);
       observer.disconnect();
@@ -1267,7 +1291,8 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         {w.taking !== null ? " · prise " + Math.round(w.taking * 100) + " %" : w.trophyHere ? " · maintenir T : prendre le trophée" : ""}</p> : null}
       {w?.riding ? <p className={styles.motion} data-isles-riding>À bord : {w.riding} · <kbd>G</kbd> descendre</p>
         : w?.doorway ? <p className={styles.motion} data-isles-doorway><kbd>G</kbd> {w.doorway}</p>
-        : w?.boardable ? <p className={styles.motion} data-isles-boardable><kbd>G</kbd> monter sur : {w.boardable}</p> : null}
+        : w?.boardable ? <p className={styles.motion} data-isles-boardable><kbd>G</kbd> monter sur : {w.boardable}</p>
+        : w?.fragment ? <p className={styles.motion} data-isles-altar-pickup><kbd>G</kbd> Relever le fragment gravé</p> : null}
       {w?.stop ? <p className={styles.motion} data-isles-stop>Arrêt {w.stop.label} à {Math.round(w.stop.distance)} m{w.stop.next.length ? " · " + w.stop.next.join(" · ") : ""}</p> : null}
       {w ? <p className={styles.motion}>Zones calculées en mémoire : {w.cached} · <kbd>M</kbd> carte et voyage</p> : null}
       {kind !== "reverse" ? <p className={styles.tech} data-isles-stats>{hud.stats.zones} zones chargées · {hud.stats.terrainTriangles} triangles · {hud.stats.instances} objets instanciés · {hud.stats.modelsReady} modèles · {hud.stats.drawCalls} appels · {hud.fps} i/s</p> : null}
@@ -1282,6 +1307,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       <p><IslesHudGlyph icon={`exit-${r.extraction}`}/> {r.extraction === "none" ? "Extraction pas appelée" : r.extraction === "calling" ? "Appel radio en cours" : r.extraction === "inbound" ? "Hydravion dans " + clock(r.eta) : r.extraction === "landed" ? "Hydravion posé sur le fleuve" : "Hydravion reparti"}</p>
     </aside> : null}
     {f ? <aside className={styles.team} aria-label="Contrats et objectifs">
+      {f.atRack && <IslesVerdantRack weapon={f.readyWeapon} onPrepare={weapon => { prepareAtRack.current(weapon); canvasRef.current?.focus({preventScroll: true}); }} />}
       {f.mission ? <><h3>Mission · L’appât</h3><p data-isles-mission>{f.mission}</p></> : null}
       {f.trial ? <><h3>Épreuve</h3><p>{f.trial}</p></> : null}
       <h3>Contrats de l’autel</h3>
@@ -1303,7 +1329,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         {f.saved ? <p className={styles.alert}>{f.saved}</p> : null}
         <ul className={styles.log}>{f.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
       </div> : null}
-      <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> thermique · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> plasma · <kbd>T</kbd> trophée</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p>
+      <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> thermique · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> plasma · <kbd>T</kbd> trophée</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>B</kbd> {f?.readyWeapon === "plasma" ? "canon préparé" : "lames préparées"} · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p>
     </footer>
     <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
       {kind === "world" ? <p className={styles.mapHint}><IslesHudGlyph icon="den-travel"/> Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}
@@ -1333,7 +1359,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
 function profileSummary(profile: IslesProfileV1): string {
   const level = islesReputationV1(profile, freeRules.reputation);
   return "Réputation " + level + " · honneur " + Math.round(profile.honor) + " · " + profile.trophies.length + " trophée(s) au repaire · " +
-    profile.fragments.length + "/" + freeRules.fragments.length + " fragments" + (profile.missions["I-MP-01"] ? " · L’appât réussie" : "");
+    recoveredAltarCount(profile.fragments) + "/" + altarFragments.length + " fragments" + (profile.missions["I-MP-01"] ? " · L’appât réussie" : "");
 }
 
 interface IslesModeProps {
@@ -1405,5 +1431,6 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
       </article>
     </div>
     {savedProfile && <IslesProfileAtlas profile={savedProfile}/>}
+    <IslesSeasonAtlas/>
   </section>;
 }
