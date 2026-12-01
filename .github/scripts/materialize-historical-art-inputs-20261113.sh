@@ -7,6 +7,7 @@ set -euo pipefail
 archived_commit=fc4252e3e50535ec1b7e3b7470c42d29dea51568
 archived_paths=(
   docs/campagne/BIBLE_DE_CAMPAGNE.md
+  docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md
   .github/workflows/biomask-candidates.yml
   .github/workflows/biomask-lots40-candidates.yml
   .github/workflows/dual-biomask-candidates.yml
