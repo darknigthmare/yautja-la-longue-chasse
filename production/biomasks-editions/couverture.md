@@ -125,3 +125,5 @@ Le contrôle des 46 profils BD V197 repère 39 profils avec une ou plusieurs pai
 | Figurines | 2 | 2 | 8 |
 
 Les six références A/B d’archives étaient déjà visibles dans la galerie. Leurs douze calques portés figurent dans [le registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).
+
+Pour les 63 paires OldSchool / jeu, les deux PNG portés utilisent exactement la même transparence, les mêmes dimensions et le même placement. Les masters HD conservent leur dessin propre à chaque édition. [Mesures et empreintes des calques portés](calques-portes.json).

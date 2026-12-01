@@ -38,3 +38,18 @@ test("archives keep their distinct medium, representations, source and actual im
   assert.equal(figurine?.category, "Figurines NECA");
   assert.ok(models.some(model => model.category === "Créations du jeu" && !model.id.startsWith("neca-")));
 });
+
+test("paired wearable editions share the same placement and raster canvas", () => {
+  const byModel = new Map(BIOMASK_EDITIONS.filter(item => item.edition === "oldschool")
+    .map(item => [item.id, item]));
+  assert.ok(byModel.size > 0);
+  for (const [id, homage] of byModel) {
+    const game = BIOMASK_EDITIONS.find(item => item.id === id && item.edition === "jeu");
+    assert.ok(game?.rig && homage.rig, id);
+    assert.deepEqual(game.placement, homage.placement, id);
+    const gameHeader = readFileSync("public" + game.rig).subarray(0, 26);
+    const homageHeader = readFileSync("public" + homage.rig).subarray(0, 26);
+    assert.equal(gameHeader.readUInt32BE(20), 192, id);
+    assert.deepEqual(gameHeader.subarray(16, 24), homageHeader.subarray(16, 24), id);
+  }
+});
