@@ -8,6 +8,7 @@
  * Source origin: publisher/developer patch logs, manufacturer catalog and clearly
  * labelled secondary catalog for AvP 2010 / NECA Lost Tribe details.
  */
+import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { getChromaticMaterialV113, maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
 import { maskMaterialAllowedV132 } from "./phgBiomaskStudiesV132";
 import { HUNTER_OFFICIAL_ADDITIONS_V182 } from "./hunterOfficialAdditionsV182";
@@ -2900,13 +2901,27 @@ export function hunterOfficialContinuityV184(
   return "licensed-figure";
 }
 
+export const HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181: readonly HunterOfficialVariantV181[] =
+  HUNTER_OFFICIAL_VARIANTS_V181.map((record): HunterOfficialVariantV181 => {
+    if (record.slot !== "biomask" || record.native) return record;
+    const edition = EQUIPPABLE_BIOMASK_EDITIONS.find(item =>
+      item.edition === "jeu" && item.officialIds?.includes(record.id));
+    if (!edition) return record;
+    return {
+      ...record,
+      integration: "reuse-module",
+      native: { field: "biomaskId", value: edition.key },
+      note: "Face illustrée et équipable. Les vues documentées et reconstituées sont détaillées dans le tiroir Masque.",
+    };
+  });
+
 export function officialVariantsOfSlotV181(slot: HunterOfficialSlotV181): HunterOfficialVariantV181[] {
-  return HUNTER_OFFICIAL_VARIANTS_V181.filter(item => item.slot === slot);
+  return HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181.filter(item => item.slot === slot);
 }
 
 export function officialVariantByIdV181(id: unknown): HunterOfficialVariantV181 | null {
   if (typeof id !== "string") return null;
-  return HUNTER_OFFICIAL_VARIANTS_V181.find(item => item.id === id) ?? null;
+  return HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181.find(item => item.id === id) ?? null;
 }
 
 export function normalizeOfficialSelectionsV181(source: unknown): HunterAppearance["officialSelectionsV181"] {

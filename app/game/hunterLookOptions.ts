@@ -1,3 +1,4 @@
+import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { PRESERVED_BIOMASKS_V62, REFERENCE_BIOMASKS_V62 } from "./biomaskCatalogueV62";
 import { Y_A_U_T_J_A_CONCEPT_MASKS_V133 } from "./conceptBiomasksV133.ts";
 import { HUNTER_ASSET_ROOT_V3, hunterMaskThumbnailPath } from "./hunterVisuals";
@@ -14,6 +15,10 @@ export const MASK_OPTIONS: ReadonlyArray<{ id: BiomaskId | null; label: string; 
   ...REFERENCE_BIOMASKS_V62.map((mask) => ({ id: mask.id, label: mask.label, detail: mask.work + " · recréation guidée par références", image: hunterMaskThumbnailPath(mask.id), preferImage: true })),
   { id: "elder", label: "Couronne des Ancêtres", detail: "Création originale du clan · aucun Ancien canonique attribué", image: hunterMaskThumbnailPath("elder"), preferImage: true },
   ...PRESERVED_BIOMASKS_V62.map((mask) => ({ id: mask.id, label: mask.label, detail: mask.detail, image: hunterMaskThumbnailPath(mask.id), preferImage: true })),
+  ...EQUIPPABLE_BIOMASK_EDITIONS.map(edition => ({
+    id: edition.key, label: `${edition.label} · ${edition.editionLabel}`,
+    detail: edition.work, image: edition.face, preferImage: true,
+  })),
   ...Y_A_U_T_J_A_CONCEPT_MASKS_V133.map(mask=>({
     id:mask.id as BiomaskId,label:mask.name,
     detail:"Étude conceptuelle originale V133 · forme non certifiée PHG 1:1",

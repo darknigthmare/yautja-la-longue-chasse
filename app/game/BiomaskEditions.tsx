@@ -1,0 +1,58 @@
+"use client";
+
+import { useId, useState } from "react";
+import { BIOMASK_EDITIONS, BIOMASK_VIEW_LABELS, findBiomaskEdition } from "./biomaskEditions";
+import type { BiomaskId } from "./types";
+import styles from "./BiomaskEditions.module.css";
+
+const models = BIOMASK_EDITIONS.filter((entry, index, entries) =>
+  entries.findIndex(other => other.id === entry.id) === index);
+
+export default function BiomaskEditions({ equipped, onEquip }: {
+  equipped: BiomaskId | null;
+  onEquip: (id: BiomaskId) => void;
+}) {
+  const fieldId = useId();
+  const equippedEdition = findBiomaskEdition(equipped);
+  const [selection, setSelection] = useState<string | null>(null);
+  const [angle, setAngle] = useState("F");
+  const edition = BIOMASK_EDITIONS.find(item => item.key === selection)
+    ?? equippedEdition ?? BIOMASK_EDITIONS[0];
+  if (!edition) return null;
+  const variants = BIOMASK_EDITIONS.filter(item => item.id === edition.id);
+  const frame = edition.views.find(item => item.view === angle) ?? edition.views[0];
+  if (!frame) return null;
+
+  return <details className={styles.inspector}>
+    <summary>Examiner les éditions de biomasks</summary>
+    <div className={styles.body}>
+      <label htmlFor={fieldId}>Modèle</label>
+      <select id={fieldId} value={edition.id} onChange={event => {
+        const next = BIOMASK_EDITIONS.find(item => item.id === event.currentTarget.value);
+        if (next) setSelection(next.key);
+      }}>
+        {models.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+      </select>
+      <div className={styles.controls} role="group" aria-label="Édition">
+        {variants.map(item => <button type="button" key={item.key}
+          aria-pressed={item.key === edition.key} onClick={() => setSelection(item.key)}>
+          {item.editionLabel}
+        </button>)}
+      </div>
+      <figure>
+        <img alt={`${edition.label}, ${edition.editionLabel}, ${BIOMASK_VIEW_LABELS[frame.view] ?? frame.view}`}
+          src={frame.file} loading="lazy" decoding="async" />
+        <figcaption>{frame.notes}</figcaption>
+      </figure>
+      {edition.views.length > 1 && <div className={styles.controls} role="group" aria-label="Vue du masque">
+        {edition.views.map(item => <button key={item.view} type="button" aria-pressed={item.view === frame.view}
+          onClick={() => setAngle(item.view)}>{BIOMASK_VIEW_LABELS[item.view] ?? item.view}</button>)}
+      </div>}
+      <div className={styles.controls}>
+        {edition.face && edition.placement && <button type="button" disabled={equipped === edition.key}
+          onClick={() => onEquip(edition.key)}>{equipped === edition.key ? "Édition équipée" : "Équiper cette édition"}</button>}
+        {edition.source && <a href={edition.source} target="_blank" rel="noreferrer">{edition.work || "Référence visuelle"}</a>}
+      </div>
+    </div>
+  </details>;
+}

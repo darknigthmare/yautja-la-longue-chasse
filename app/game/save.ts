@@ -1,3 +1,4 @@
+import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import {
   HONOR_RANK_THRESHOLDS_V166,
@@ -253,6 +254,7 @@ const HUNTER_ARMOR_STYLE_IDS = [
   "feral",
 ] as const;
 const BIOMASK_IDS = [
+  ...EQUIPPABLE_BIOMASK_EDITIONS.map(edition => edition.key),
   "jungle",
   "city",
   "elder",

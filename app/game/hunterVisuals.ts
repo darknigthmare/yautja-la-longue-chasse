@@ -1,3 +1,4 @@
+import { findBiomaskEdition } from "./biomaskEditions.ts";
 /**
  * Stable public paths for the layered Yautja hunter artwork.
  *
@@ -123,6 +124,8 @@ export function hunterNetPartPath(
 }
 
 export function hunterMaskThumbnailPath(maskId: BiomaskId): string {
+  const edition = findBiomaskEdition(maskId);
+  if (edition?.face) return edition.face;
   const concept=conceptBiomaskV133(maskId);
   if(concept)return concept.assetPath;
   const referencePath = referenceBiomaskPathV62(maskId);
@@ -133,6 +136,8 @@ export function hunterMaskThumbnailPath(maskId: BiomaskId): string {
 }
 
 export function hunterMaskRigPath(maskId: BiomaskId): string {
+  const edition = findBiomaskEdition(maskId);
+  if (edition?.face) return edition.face;
   const concept=conceptBiomaskV133(maskId);
   if(concept)return concept.assetPath;
   const referencePath = referenceBiomaskPathV62(maskId);
@@ -144,7 +149,8 @@ export function hunterMaskRigPath(maskId: BiomaskId): string {
 
 /** Native V62 alpha cutouts keep their original pixels; layout aligns them to the V3 head socket. */
 export function hunterMaskRigPlacement(maskId: BiomaskId) {
-  return conceptMaskRigPlacementV137(maskId)
+  return findBiomaskEdition(maskId)?.placement
+    ?? conceptMaskRigPlacementV137(maskId)
     ?? referenceBiomaskV62(maskId)?.placement
     ?? {x:0,y:0,width:256,height:384};
 }

@@ -239,6 +239,7 @@ export type HunterPresetId =
   | "hashori";
 
 export type BiomaskId =
+  | import("./biomaskEditions.ts").EquippedBiomaskEditionId
   | "jungle"
   | "city"
   | "elder"

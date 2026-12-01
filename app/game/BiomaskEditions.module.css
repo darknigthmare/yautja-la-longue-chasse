@@ -1,0 +1,9 @@
+.inspector { margin-block: .75rem; }
+.inspector summary { cursor: pointer; }
+.body { display: grid; gap: .65rem; padding-block: .75rem; }
+.body select { max-width: 100%; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.controls button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+.body figure { margin: 0; }
+.body img { display: block; width: 100%; height: clamp(12rem, 30vw, 19rem); object-fit: contain; background: #1b2024; }
+.body figcaption { margin-top: .35rem; }
