@@ -1,4 +1,4 @@
-export const WARP_CONTRACT_BRANCHES = ["W-03", "W-04"] as const;
+export const WARP_CONTRACT_BRANCHES = ["W-03", "W-04", "W-05", "W-GB"] as const;
 export type WarpContractBranch = typeof WARP_CONTRACT_BRANCHES[number];
 export const WARP_CONTRACT_ORDERS = ["forward", "back", "up", "down", "wait", "cover", "inspect", "return"] as const;
 export type WarpContractOrder = typeof WARP_CONTRACT_ORDERS[number];
@@ -30,6 +30,9 @@ export type WarpContractView = Point & {
 
 const harbor = ["Ponton bas", "Quai", "Hangars"] as const;
 const plains = ["Ravin", "Lisière", "Crête"] as const;
+// V209 — contrats rejouables étendus aux époques W-05 (aérodrome de 1942) et W-GB (crique de Greyback, *Predator 2*).
+const airfield = ["Piste", "Hangars", "Tour de contrôle"] as const;
+const cove = ["Grève", "Feux de camp", "Falaise"] as const;
 const routes: Record<WarpContractBranch, readonly [Route, Route, Route]> = {
   "W-03": [
     { title: "Les amarres du quai", lanes: harbor, posts: [
@@ -53,6 +56,28 @@ const routes: Record<WarpContractBranch, readonly [Route, Route, Route]> = {
       { x: 5, lane: 2, label: "Piste croisée dans l’herbe sèche" }, { x: 7, lane: 1, label: "Indices à la sortie du ravin" }],
       blocks: [{ x: 4, lane: 2 }, { x: 6, lane: 1 }], patrolOffset: 0 },
   ],
+  "W-05": [
+    { title: "Les traces sur la piste", lanes: airfield, posts: [
+      { x: 3, lane: 0, label: "Traces de roues dans la boue" }, { x: 7, lane: 2, label: "Horaire des sentinelles à la tour" }],
+      blocks: [{ x: 4, lane: 1 }, { x: 6, lane: 2 }], patrolOffset: 0 },
+    { title: "Le hangar du chasseur", lanes: airfield, posts: [
+      { x: 4, lane: 1, label: "Carburant déversé sous l’aile" }, { x: 8, lane: 0, label: "Douilles près du hangar" }],
+      blocks: [{ x: 3, lane: 0 }, { x: 6, lane: 1 }], patrolOffset: 1 },
+    { title: "La relève de la tour", lanes: airfield, posts: [
+      { x: 5, lane: 2, label: "Signal de lampe à la tour" }, { x: 7, lane: 1, label: "Câble de radio coupé" }],
+      blocks: [{ x: 4, lane: 2 }, { x: 6, lane: 0 }], patrolOffset: 2 },
+  ],
+  "W-GB": [
+    { title: "Les feux de la crique", lanes: cove, posts: [
+      { x: 3, lane: 1, label: "Braises encore chaudes" }, { x: 7, lane: 2, label: "Poudre renversée sur la falaise" }],
+      blocks: [{ x: 4, lane: 0 }, { x: 6, lane: 1 }], patrolOffset: 1 },
+    { title: "La grève à marée basse", lanes: cove, posts: [
+      { x: 4, lane: 0, label: "Empreintes de bottes dans le sable" }, { x: 8, lane: 1, label: "Chaloupe tirée au sec" }],
+      blocks: [{ x: 3, lane: 1 }, { x: 6, lane: 0 }], patrolOffset: 2 },
+    { title: "Le guet de la falaise", lanes: cove, posts: [
+      { x: 5, lane: 2, label: "Lanterne du guetteur" }, { x: 7, lane: 0, label: "Corde de descente" }],
+      blocks: [{ x: 4, lane: 2 }, { x: 6, lane: 1 }], patrolOffset: 0 },
+  ],
 };
 export const WARP_CONTRACT_LENGTH = 10;
 export const WARP_CONTRACT_ORDER_LIMIT = 52;
@@ -63,7 +88,7 @@ const initial: WarpContractView = { ...anchor, turn: 0, covered: false, observat
 const samePoint = (a: Point, b: Point) => a.x === b.x && a.lane === b.lane;
 
 export function isWarpContractBranch(value: unknown): value is WarpContractBranch {
-  return value === "W-03" || value === "W-04";
+  return (WARP_CONTRACT_BRANCHES as readonly unknown[]).includes(value);
 }
 
 export function warpContractRoute(run: Pick<WarpContractRun, "branch" | "serial">): Route {
@@ -137,7 +162,7 @@ export function advanceWarpContract(run: WarpContractRun, order: WarpContractOrd
 const shape = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value);
 const numberedTrip = /^warp-trip-([1-9][0-9]{0,6})$/;
-const eventPattern = /^trip:(warp-trip-[1-9][0-9]{0,6}):warp-contract-r2:(W-03|W-04):([1-9][0-9]{0,3}):(start|report)$/;
+const eventPattern = /^trip:(warp-trip-[1-9][0-9]{0,6}):warp-contract-r2:(W-03|W-04|W-05|W-GB):([1-9][0-9]{0,3}):(start|report)$/;
 const isOrder = (value: unknown): value is WarpContractOrder =>
   WARP_CONTRACT_ORDERS.some(order => order === value);
 const eventMarker = ":warp-contract-r2:";
@@ -195,7 +220,7 @@ export function readWarpContractBook(value: unknown, facts: LedgerFacts): WarpCo
   }
 
   const starts = new Map<string, { branch: WarpContractBranch; serial: number; index: number }>();
-  const serials = { "W-03": 0, "W-04": 0 };
+  const serials: Record<WarpContractBranch, number> = { "W-03": 0, "W-04": 0, "W-05": 0, "W-GB": 0 };
   const indices = new Map(facts.events.map((event, index) => [event, index]));
   let reportIndex = 0;
   let previousTrip = 0;

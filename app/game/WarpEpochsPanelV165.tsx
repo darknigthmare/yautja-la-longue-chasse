@@ -305,6 +305,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article> : <WarpAirfieldScene key={state.activeWarpTripId} record={airfield}
         identity={save} onAction={action => apply(advanceWarpAirfieldW05(state, action))} />}
       {renderEncounter(W05_AIRFIELD_JOURNAL.branch, airfield?.stage === "returned")}
+      {renderContracts("W-05")}
     </div>}
 
     {(inGreyback || greyback?.stage === "returned") && <div className={styles.section} data-warp-wgb>
@@ -315,6 +316,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article> : <WarpGreybackScene key={state.activeWarpTripId} record={greyback}
         identity={save} onAction={action => apply(advanceWarpGreybackWGB(state, action))} />}
       {renderEncounter(WGB_GREYBACK_JOURNAL.branch, greyback?.stage === "returned")}
+      {renderContracts("W-GB")}
     </div>}
 
     <div className={styles.section} data-warp-w02 data-visits={w02.visits}>
