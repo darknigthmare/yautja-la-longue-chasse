@@ -36,6 +36,6 @@ La peinture de la matriarche reprend le triptyque V211 comme référence visuell
 
 Les captures utilisent les composants du jeu dans Chromium. Pour l’Hydre, le banc initialise une confrontation, sélectionne Bile au clavier, applique les dégâts avec le moteur, recharge la sauvegarde et ouvre le bestiaire. Pour Iakoutie, le parcours traverse le contrat depuis le dépôt et utilise les commandes du terrain jusqu’à l’extraction. Sur les écrans de 390 et 1 280 pixels, les trois images thermiques ont été chargées et la réserve est passée de 100 à 72, puis est remontée à l’abri. Les autres fiches précisent leurs conditions de test et de déverrouillage.
 
-Les 175 tests d’intégration du lot passent. La comparaison avec la V211 rejoue 1 315 commandes sur 57 contrats et retrouve les mêmes positions, choix, alertes et dénouements historiques. TypeScript vérifie les 40 fichiers modifiés et leurs dépendances sans diagnostic.
+Les 175 tests d’intégration du lot passent. La comparaison avec la V211 rejoue 1 315 commandes sur 57 contrats et retrouve les mêmes positions, choix, alertes et dénouements historiques. TypeScript vérifie les 39 fichiers modifiés et leurs dépendances sans diagnostic.
 
 [Bible des interfaces Terre, §20](../../campagne/TERRE_PRODUCTION_COMPLETE_20261121.md) · [Règles de jeu Terre](../../campagne/TERRE_GAMEPLAY_MISSIONS_20261121.md) · [Vérifications de cette version](verification.json)

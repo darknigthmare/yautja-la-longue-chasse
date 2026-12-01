@@ -49,6 +49,8 @@
   "typescript": {
     "perimetre": "Fichiers TypeScript et TSX modifiés et leurs dépendances transitives, avec les options du projet et noEmit.",
     "fichiersEntree": 40,
-    "diagnostics": 0
+    "diagnostics": 0,
+    "fichiersModifies": 39,
+    "declarationProjetSupplementaire": "node_modules/next/types/global.d.ts"
   }
 }
