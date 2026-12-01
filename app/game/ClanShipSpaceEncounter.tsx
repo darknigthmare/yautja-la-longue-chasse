@@ -20,6 +20,7 @@ import {
   type ClanShipSpaceOrder,
   type ClanShipSpaceOrderPreview,
 } from './systems/clanShipSpaceEncounter';
+import SpaceBoardingV216 from './SpaceBoardingV216';
 import styles from './ClanShipSpaceEncounter.module.css';
 
 export interface ClanShipSpaceEncounterProps {
@@ -119,8 +120,11 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
   const active = encounter.status === 'active';
   const relay = useMemo(() => campaign ? readClanShipRelayDiagnostic(campaign) : null, [campaign]);
   const currentRelay = clanShipRelayDiagnosticMatches(relay, encounter) ? relay : null;
-  const issue = (order: ClanShipSpaceOrder) => {
+  // V216 : l'ordre d'abordage ouvre la mission à bord ; il n'est transmis qu'en cas de réussite.
+  const [boarding, setBoarding] = useState(false);
+  const issue = (order: ClanShipSpaceOrder, boarded = false) => {
     if (suspended || !active || issuedSnapshot.current === encounter) return;
+    if (order === 'board' && !boarded) { setBoarding(true); return; }
     const accepted = onCommand({ type: order, expectedTurn: encounter.turn });
     setFailedCommand(!accepted);
     if (accepted) issuedSnapshot.current = encounter;
@@ -180,7 +184,8 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
         </article>)}
       </div> : <p>Aucune suite de deux ordres sans interruption de l’opération n’est disponible. Consulte les ordres individuels et le repli.</p>}
     </details>}
-    {active ? <fieldset className={styles.commands} disabled={suspended}>
+    {active && boarding ? <SpaceBoardingV216 kind={encounter.kind} onDone={success => { setBoarding(false); if (success) issue('board', true); }} />
+    : active ? <fieldset className={styles.commands} disabled={suspended}>
       <legend>Ordres tactiques</legend>
       {CLAN_SHIP_SPACE_ORDERS.filter(order => !allowedOrders || allowedOrders.includes(order)).map(order => {
         const availability = clanShipSpaceOrderAvailability(encounter, order);
