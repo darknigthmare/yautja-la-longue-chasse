@@ -37,5 +37,18 @@
         "terre-archives-v211/README.md"
       ]
     }
-  ]
+  ],
+  "testsIntegres": {
+    "commande": "node --experimental-strip-types --test --test-concurrency=2 tests/earth-*.test.mjs tests/sundarbans-witness-hud.test.mjs tests/hydra-heads-v211.test.mjs tests/hunt-systems.test.mjs tests/homeworld-*m029.test.mjs tests/honor-sources-v169.test.mjs tests/honor-tribunal-v147.test.mjs tests/hunt-ground-checkpoint-20261129.test.mjs",
+    "total": 175,
+    "reussis": 175,
+    "echecs": 0,
+    "ignores": 0,
+    "annules": 0
+  },
+  "typescript": {
+    "perimetre": "Fichiers TypeScript et TSX modifiés et leurs dépendances transitives, avec les options du projet et noEmit.",
+    "fichiersEntree": 40,
+    "diagnostics": 0
+  }
 }

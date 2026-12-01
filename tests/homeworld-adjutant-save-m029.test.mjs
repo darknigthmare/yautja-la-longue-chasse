@@ -42,7 +42,13 @@ function prepareAdmission() {
     play("right"); play("right"); play("interact");
     if (index === 0) { play("interact"); play("lane"); }
     play("right");
-    if ("hunter" in room) { play("guard"); play("strike"); play("guard"); play("strike"); }
+    if ("hunter" in room) {
+      for (const attack of room.attacks) {
+        play(attack === "charge" ? "guard" : "dodge");
+        play("signal");
+        play("strike");
+      }
+    }
     if (index === 4) play("interact");
     play("right"); play("right"); play("next");
   }
