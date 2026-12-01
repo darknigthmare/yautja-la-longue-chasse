@@ -1,0 +1,43 @@
+{
+  "typescript": "Composants des Îles et leurs dépendances, zéro diagnostic.",
+  "tests": {
+    "command": "node --test tests/isles-{free-hunt-v1,reverse-hunt-v1,hud-glyphs}.test.mjs",
+    "executed": 40,
+    "passed": 40
+  },
+  "browser": {
+    "profile": {
+      "savedJournal": true,
+      "recoveredAndHiddenFragments": true
+    },
+    "free": {
+      "alertSlots": 3,
+      "terrainPixels": true,
+      "rotation": true,
+      "openMap": true,
+      "photoDownload": [
+        960,
+        640
+      ]
+    },
+    "reverse": {
+      "roles": 5,
+      "pieces": 3,
+      "inbound": true
+    },
+    "world": {
+      "alertSlots": 5,
+      "terrainPixels": true,
+      "rotation": true,
+      "openMap": true
+    },
+    "mobile": {
+      "panelsDoNotOverlap": true,
+      "alertSlots": 3,
+      "terrainPixels": true,
+      "rotation": true,
+      "openMap": true
+    }
+  },
+  "fixture": "Composant IslesModeV1 interactif avec WebGL logiciel, graine 29, profil de test local. Rendu de secours des modèles 3D pour cette recette ciblée sur les interfaces."
+}
