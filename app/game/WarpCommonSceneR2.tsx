@@ -10,6 +10,7 @@ import {
   type WarpInstallChoiceR2,
 } from "./systems/warpCommonRouteR2";
 import type { WarpSurveyActionR2, WarpSurveyR2 } from "./systems/warpEpochsV165";
+import { campaignInstrument } from "./campaignInstrumentsV210";
 import { CampaignSignalV208 } from "./CampaignSignalV208";
 import styles from "./WarpCommonSceneR2.module.css";
 
@@ -198,6 +199,11 @@ export function WarpSurveySceneR2({ survey, identity, onAction }: {
   return <section className={styles.scene} data-warp-survey-r2 data-warp-survey-position={at}>
     <h4>M033 · Premier relevé au col des cèdres</h4>
     <p>Pose le repère du passage. Tu peux visiter l’alcôve ou revenir par la fenêtre réservée.</p>
+    <div className={styles.windowStatus} data-warp-window={ready(0) ? "in-reach" : "reserved"}>
+      <img src={campaignInstrument.window} width="38" height="38" alt="" />
+      <span>Fenêtre de retour réservée · {ready(0) ? "seuil à portée" : at + " pas jusqu’au seuil"}</span>
+      {survey && <span data-warp-marker-anchored><CampaignSignalV208 id="repere-retour" /> Repère ancré</span>}
+    </div>
     <div className={styles.walkway} style={{ backgroundImage: "url(/game/warp/w02/cedar-pass-1629.webp)" }} tabIndex={0}
       role="group" aria-label="Sentier du col des cèdres" onKeyDown={event => {
         if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey) return;

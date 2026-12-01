@@ -8,6 +8,7 @@ import {
   advanceCradleApproach, buildCradleApproachReceipt, createCradleApproachRun, currentCradleApproachSite,
   CRADLE_APPROACH_SITES, CRADLE_APPROACH_TRACK, nearCradleApproachSite, type CradleApproachReceipt,
 } from './systems/buriedCradleApproach';
+import { campaignInstrument } from './campaignInstrumentsV210';
 import art from './data/buriedCradleArt.json';
 import styles from './BuriedCradleApproach.module.css';
 
@@ -23,6 +24,7 @@ export default function BuriedCradleApproach({ appearance, loadout, disabled, on
   const departure = buildCradleApproachReceipt(run);
   const lastObservation = CRADLE_APPROACH_SITES.find(item => item.id === run.observations.at(-1)?.id);
   const visibleSites = run.scouting ? CRADLE_APPROACH_SITES : CRADLE_APPROACH_SITES.slice(0, 3);
+  const observed = (id: typeof CRADLE_APPROACH_SITES[number]['id']) => run.observations.some(entry => entry.id === id);
   const move = (direction: 'left' | 'right') => setRun(current => advanceCradleApproach(current, direction));
   const observe = () => setRun(current => advanceCradleApproach(current, 'observe'));
   const complete = () => { if (!disabled && departure) onComplete(departure); };
@@ -46,7 +48,7 @@ export default function BuriedCradleApproach({ appearance, loadout, disabled, on
       <Image src={art.assets.BG02.src} alt="" fill unoptimized sizes="580px" className={styles.background} />
       <div className={styles.ground} aria-hidden="true" />
       {visibleSites.map(point => <div key={point.id} className={styles.station}
-        data-cradle-approach-point={point.id} data-done={run.observations.some(entry => entry.id === point.id)}
+        data-cradle-approach-point={point.id} data-done={observed(point.id)}
         style={{ left: left(point.x) }} aria-hidden="true">
         <Image src={art.assets[point.art].src} alt="" width={74} height={74} unoptimized />
       </div>)}
@@ -55,6 +57,15 @@ export default function BuriedCradleApproach({ appearance, loadout, disabled, on
           size={54} facing={run.facing} pose="idle" label="Ton chasseur" />
       </div>
     </div>
+    <ul className={styles.console} aria-label="Instruments de préparation">
+      <li data-cradle-risks={observed('risks')}><img width="38" height="38" src={campaignInstrument.risks} alt="" />
+        <span>{observed('risks') ? 'Résine et griffures repérées' : 'Risques à relever'}</span></li>
+      <li data-cradle-sealed={observed('container')}><img width="38" height="38"
+        src={observed('container') ? campaignInstrument.sealed : campaignInstrument.open} alt="" />
+        <span>{observed('container') ? 'Contenant scellé' : 'Contenant ouvert'}</span></li>
+      <li data-cradle-beacon={observed('beacon')}><img width="38" height="38"
+        src={campaignInstrument.beacon} alt="" /><span>{observed('beacon') ? 'Liaison de retour testée' : 'Balise à tester'}</span></li>
+    </ul>
     <p id="cradle-approach-status" role="status">
       {site ? canObserve ? `${site.label} à portée.` : `Rejoins le poste « ${site.label} ».` :
         run.scouting ? departure ? 'Reconnaissance terminée. Confirme le retour de ton relevé à la balise.' : 'Retourne à la balise avec le relevé.' :

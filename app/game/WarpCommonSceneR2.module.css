@@ -62,3 +62,6 @@
 
 .checklist { margin: 0; padding: 0; list-style-position: inside; }
 .clear { color: #a7e7b5; }
+
+.windowStatus { display: flex; gap: .4rem .65rem; flex-wrap: wrap; align-items: center; color: #e4d4b8; }
+.windowStatus[data-warp-window="in-reach"] { color: #b4f0df; }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { medicompPhase } from "./campaignInstrumentsV210";
 import { YOUTH_ART_MANIFEST } from "./youthArtManifest";
 import { drawYouthScene, drawYouthDemonstration, getYouthDemonstration, loadYouthArt, youthActorPose, youthActorSupport, type YouthArtBank } from "./youthTrainingRendering";
 import { youthActionUnavailableReason, youthGamepadHelp } from "./youthTrainingHelp";
@@ -231,6 +232,10 @@ export default function YouthTrainingScreen(props: YouthTrainingScreenProps) {
         </>}
       </aside> : null}
       {state.phase === "barracks" && !workshopActive && state.medicompV172 && !effectivePaused && <aside className={styles.fieldNotes} aria-label="Medicomp d’exercice" data-youth-medicomp-status>
+        <div className={styles.medicompPhase} data-medicomp-phase={state.medicompV172.stage}>
+          <img src={medicompPhase[state.medicompV172.stage][1]} width="30" height="30" alt="" />
+          <span>{medicompPhase[state.medicompV172.stage][0]}</span>
+        </div>
         <strong>Charges restantes · {youthMedicompCharges(state.medicompV172)} / 3</strong>
         <progress max={YOUTH_MEDICOMP.duration} value={state.medicompV172.treatedTicks} aria-label="Soin de la plaie d’exercice" />
         {state.medicompV172.route !== "unchecked" && <p>{state.medicompV172.route === "prepared" ? "Sortie préparée avant le soin." : "Sortie vérifiée pendant l’alerte."}</p>}

@@ -1,4 +1,5 @@
 /** Signs are cosmetic; the original scene owns interaction, timing and saves. */
+import { campaignInstrument } from './campaignInstrumentsV210';
 const root = '/game/hud/v208/field-signs';
 export const fieldGlyphsV208 = {
   speak: '/game/interface/v200/actions/parler.webp',
@@ -8,6 +9,9 @@ export const fieldGlyphsV208 = {
   hearth: root + '/civic-hearth.webp',
   lastSign: root + '/trail-last-sign.webp',
   ambiguous: root + '/mask-ambiguous.webp',
+  water: campaignInstrument.water,
+  stones: campaignInstrument.stones,
+  leaves: campaignInstrument.leaves,
   groundedTool: root + '/combistick-ground.webp',
   movement: root + '/temple-movement.webp',
   partnerWindow: root + '/quatza-partner.webp',
