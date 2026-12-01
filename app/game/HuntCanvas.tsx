@@ -1,5 +1,6 @@
 "use client";
 
+import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
@@ -767,6 +768,7 @@ function selectedHandWeapon(
 }
 
 interface AssetBank {
+  huntEffectsV209: HuntEffectSheetsV209;
   houndPortraitV147?: HTMLImageElement | null;
   houndPortraitEntryV147?: HoundCatalogueEntryV147;
   insertionShip?: HTMLImageElement | null;
@@ -848,6 +850,8 @@ interface InputHub {
 }
 
 interface GameState {
+  /** Cosmetic transient only; an impact is never replayed on checkpoint restore. */
+  lastBossHitAtV209?: number;
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
   houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
@@ -5603,6 +5607,17 @@ function renderGame(
   if (mission.id === PILOT_MISSION_ID) drawPilotBackdrop(context, cameraX);
   if (mission.id === ICE_MISSION_ID) drawIceRegionBackdrop(context, cameraX, assets.iceRegionTextures);
 
+  if (!reducedMotion) {
+    // Keep scattered motes attached to the landscape as the camera travels.
+    const spacing = 380;
+    const first = Math.floor(cameraX / spacing);
+    for (let i = first; i <= Math.ceil((cameraX + VIEW_WIDTH) / spacing); i++) {
+      const cycle = (state.elapsed * 0.55 + i * 0.27) % 1;
+      drawHuntEffectV209(context, assets.huntEffectsV209.ambiance, cycle,
+        (i + 0.5) * spacing, state.world.floorY - 115 - (i % 3) * 48, 210, 0.42);
+    }
+  }
+
   // World geometry and mission markers.
   context.fillStyle = palette.ground;
   context.fillRect(
@@ -6043,6 +6058,9 @@ function renderGame(
   }
 
   if (state.phase === "extraction") {
+    drawHuntEffectV209(context, assets.huntEffectsV209.extraction,
+      reducedMotion ? 0.5 : (state.elapsed * 0.8) % 1,
+      state.world.extraction.x, state.world.floorY - 78, 156, reducedMotion ? 0.28 : 0.62);
     drawDropShipExtraction(context, state, mission, palette, assets);
   }
 
@@ -6082,6 +6100,15 @@ function renderGame(
         );
         context.restore();
       }
+    }
+  }
+
+  if (!reducedMotion && state.bossDefeatedAt !== null) {
+    const age = state.elapsed - state.bossDefeatedAt;
+    if (age >= 0 && age < 0.85) {
+      drawHuntEffectV209(context, assets.huntEffectsV209["mort-boss"], age / 0.85,
+        state.boss.x + state.boss.width / 2, state.boss.y + state.boss.height / 2,
+        Math.max(120, state.boss.height * 1.7), 0.85);
     }
   }
 
@@ -6238,6 +6265,25 @@ function renderGame(
         enemy.facing,
       );
     }
+    if (enemy.boss && enemy.alive) {
+      const centerX = enemy.x + enemy.width / 2;
+      const centerY = enemy.y + enemy.height / 2;
+      const size = Math.max(95, enemy.height * 1.4);
+      if (enemy.telegraph > 0) {
+        const attack = mission.boss.attacks.find(entry => entry.id === enemy.pendingAttackId);
+        const duration = Math.max(0.12, (attack?.telegraphMs ?? 750) / 1000);
+        drawHuntEffectV209(context, assets.huntEffectsV209["annonce-attaque"],
+          reducedMotion ? 0.65 : 1 - enemy.telegraph / duration, centerX, centerY, size, 0.6 * alpha);
+      }
+      if (!reducedMotion && state.lastBossHitAtV209 !== undefined) {
+        const age = state.elapsed - state.lastBossHitAtV209;
+        if (age >= 0 && age < 0.32) {
+          drawHuntEffectV209(context, assets.huntEffectsV209.impact, age / 0.32,
+            centerX, centerY, size * 0.8, 0.78 * alpha);
+        }
+      }
+    }
+
     const decoy = enemy.boss ? state.bossMechanics.audioDecoy : undefined;
     if (enemy.alive && decoy?.target && decoy.untilSeconds > state.elapsed) {
       context.save();
@@ -7561,6 +7607,7 @@ function damageEnemy(
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
   enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source);
   enemy.health -= appliedAmount;
+  if (enemy.boss && appliedAmount > 0) state.lastBossHitAtV209 = state.elapsed;
   enemy.hitFlash = 0.12;
   spawnGore(state, enemy, "hit");
 
@@ -12174,6 +12221,7 @@ export default function HuntCanvas({
     let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     const assets: AssetBank = {
+      huntEffectsV209: {},
       hunterCoveredHead: null,
       background: null,
       farLake: null,
@@ -12293,6 +12341,7 @@ export default function HuntCanvas({
         }),
       );
     };
+    queueHuntEffectsV209(mission.id, assets.huntEffectsV209, queueImage);
     const environmentPropLoads = new Map<string, Promise<void>>();
     const worldScreenLayout = worldScreensFor(mission.id);
     let lastEnvironmentPreloadScreenId = "";
