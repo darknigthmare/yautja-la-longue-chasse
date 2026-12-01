@@ -1799,6 +1799,20 @@
       "hauteurOptique": 0.595,
       "largeurEnPose": 61,
       "mandibulesVisibles": false
+    },
+    {
+      "modele": "comics-assyma-chasseur-turquoise",
+      "centreOptiqueX": 0.51,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-1988-msx2-jungle-hunter",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.483,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
     }
   ]
 }

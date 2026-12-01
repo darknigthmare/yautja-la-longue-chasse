@@ -90,6 +90,12 @@ Les six finitions de la planche IllFonic gardent chacune leur motif et deux rend
 
 [Table des 115 identifiants](archives-115.json) · [Contrôle des calques et des vues](archives-115-qa.json) · [Écrans des trois portraits PHG](../../docs/art/biomasks/portraits-phg-2019.jpg) · [Écrans NES et Mega Drive](../../docs/art/biomasks/consoles-nes-mega-drive.jpg)
 
+## Hommages et éditions du jeu
+
+[Comparer les 15 modèles et les six finitions](../../docs/art/biomasks/biomasks-hommage-et-jeu.jpg) · [Voir six essayages en mission](../../docs/art/biomasks/biomasks-essayage-en-mission.jpg)
+
+Les portages NES et MSX2 ont chacun leur paire. L’édition MSX2 conserve aussi le trois-quarts visible à l’écran-titre. Pour *Predator: Cold War*, le chasseur turquoise à mentonnière plate et optiques rouges possède sa propre paire, à côté du chasseur de la scène du blizzard. Les deux études du prototype Kenner Night Recon sont consultables à l’angle des photographies de l’accessoire.
+
 ## Archives illustrées
 
 [Le catalogue d’archives](../../public/game/customisation/biomasks/archives.json) relie 115 fiches par support à trois représentations chacune. Les entrées comptent des études de support, un même personnage pouvant apparaître dans plusieurs œuvres ou éditions.

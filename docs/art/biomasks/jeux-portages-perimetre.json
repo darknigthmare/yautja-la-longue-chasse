@@ -25,11 +25,16 @@
       "label": "Predator (antagoniste)",
       "inventory": "V191",
       "status": "paire_livree",
-      "note": "Cyan et indigo sur le casque de Jungle Hunter. Le portrait de l’écran-titre est vu en trois-quarts vers la gauche et change de palette ; sa face est reconstituée à partir de la figurine NECA de 2014. L’édition porte sur le port NES. La fiche commune mentionne également MSX, dont la palette reste à documenter séparément.",
-      "modelId": "legacy-game-1989-nes-jungle-hunter",
+      "note": "NES : le portrait d’époque éclaire la silhouette et la palette cyan au trois-quarts. MSX2 : l’écran japonais présente un casque lavande distinct à côté de Dutch. Les deux faces portées sont des reconstitutions propres à chaque port.",
       "references": [
-        "https://archive.org/details/predator-1-nintendo-nes-pal-60-gameplay-full-game-longplay-recorded-by-archive"
-      ]
+        "https://archive.org/details/predator-1-nintendo-nes-pal-60-gameplay-full-game-longplay-recorded-by-archive",
+        "https://images.generation-msx.nl/software_loading/9cf56695.png",
+        "https://generation-msx.nl/software/pack-in-video/predator/release/1204"
+      ],
+      "platformModels": {
+        "NES": "legacy-game-1989-nes-jungle-hunter",
+        "MSX2": "legacy-game-1988-msx2-jungle-hunter"
+      }
     },
     {
       "id": "game-1990-predator2-pc",
@@ -111,12 +116,14 @@
       "label": "Predator jouable",
       "inventory": "V191",
       "status": "source_insuffisante",
-      "note": "Le manuel Jaguar documente le HUD et les modes de vision. La galerie consultée et le petit visuel de presse ne permettent pas de rattacher une nouvelle forme de coque extérieure au personnage jouable.",
+      "note": "L’écran de sélection Predator et le chargement montrent le joueur à visage découvert. Le manuel documente ses modes de vision. Les vues de chasseurs adverses ne donnent pas de coque extérieure attribuable au joueur.",
       "references": [
         "https://atariage.com/manual_html_page.php?SoftwareLabelID=1060",
         "https://atariage.com/screenshot_page.php?SoftwareLabelID=1060",
         "https://www.arcadeattack.co.uk/james-hampton/",
-        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/06/1994-atarientertainmentmag-avp-jaguar.pdf"
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/06/1994-atarientertainmentmag-avp-jaguar.pdf",
+        "https://www.youtube.com/watch?v=2tO0HULd4eQ&t=1475s",
+        "https://www.vizzed.com/vizzedboard/retro/user_screenshots/saves0/1/JAGUAR--Alien%20vs%20Predator_Jul3%2011_35_01.png"
       ]
     },
     {

@@ -10319,5 +10319,139 @@
       }
     ],
     "placement": null
+  },
+  {
+    "id": "comics-assyma-chasseur-turquoise",
+    "label": "Assyma · chasseur à la lance",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Cold War (Dark Horse, 1991)",
+    "source": "https://www.avpcentral.com/predator-cold-war",
+    "references": [
+      "https://www.avpcentral.com/images/predator-cold-war/predator-looms-over-fallen-soldier.webp",
+      "https://images.darkhorse.com/common/salestools/catalogs/DH_Backlist_2009.pdf#page=79"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Ron Randall, Predator: Cold War. Le nom de la variante décrit la scène du soldat soviétique.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/assyma-chasseur-turquoise/oldschool/F.png",
+        "notes": "Détourage de la case publiée, avec aplats et hachures d’origine. Le chasseur à la lance qui surplombe le soldat soviétique porte un dôme turquoise, un chevron blanc, des lentilles rouges et une longue mentonnière lisse taillée en facettes.",
+        "width": 286,
+        "height": 331
+      }
+    ],
+    "rig": "/game/customisation/biomasks/comics/assyma-chasseur-turquoise/oldschool/rig.png",
+    "placement": {
+      "x": 122.85,
+      "y": 16.14338,
+      "width": 65,
+      "height": 75.18072
+    }
+  },
+  {
+    "id": "comics-assyma-chasseur-turquoise",
+    "label": "Assyma · chasseur à la lance",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Cold War (Dark Horse, 1991)",
+    "source": "https://www.avpcentral.com/predator-cold-war",
+    "references": [
+      "https://www.avpcentral.com/images/predator-cold-war/predator-looms-over-fallen-soldier.webp",
+      "https://images.darkhorse.com/common/salestools/catalogs/DH_Backlist_2009.pdf#page=79"
+    ],
+    "referenceType": "illustration-publiee",
+    "referenceCaption": "Ron Randall, Predator: Cold War. Le nom de la variante décrit la scène du soldat soviétique.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/assyma-chasseur-turquoise/jeu/F.png",
+        "notes": "Relecture de la face dans les matières peintes de La Longue Chasse. Le chasseur à la lance qui surplombe le soldat soviétique porte un dôme turquoise, un chevron blanc, des lentilles rouges et une longue mentonnière lisse taillée en facettes.",
+        "width": 1140,
+        "height": 1324
+      }
+    ],
+    "rig": "/game/customisation/biomasks/comics/assyma-chasseur-turquoise/jeu/rig.png",
+    "placement": {
+      "x": 122.85,
+      "y": 16.14338,
+      "width": 65,
+      "height": 75.18072
+    }
+  },
+  {
+    "id": "legacy-game-1988-msx2-jungle-hunter",
+    "label": "Jungle Hunter · MSX2 japonais",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator (MSX2, KLON / Pack-In-Video, Japon, 1988)",
+    "source": "https://generation-msx.nl/software/klon/predator/media/1204",
+    "references": [
+      "https://images.generation-msx.nl/software_loading/9cf56695.png",
+      "https://generation-msx.nl/software/pack-in-video/predator/release/1204"
+    ],
+    "referenceCaption": "Écran-titre du MSX2 japonais, chasseur à droite de Dutch. Calotte gris lavande, arête argent oblique, lentille sombre, large plaque de joue et menton clair.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1988-msx2-jungle-hunter/oldschool/F.png",
+        "notes": "Reconstruction de face en pixel art d’après la vue oblique du titre. La cartouche montre le casque de trois-quarts.",
+        "width": 850,
+        "height": 930
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/legacy/game-1988-msx2-jungle-hunter/oldschool/angle-reference.png",
+        "source": "https://images.generation-msx.nl/software_loading/9cf56695.png",
+        "notes": "Détourage de la coque visible sur le véritable écran-titre MSX2 japonais, réduit à la grille de dessin puis agrandi au plus proche voisin. La tempe et la joue masquées par la perspective restent occultées.",
+        "width": 456,
+        "height": 636
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1988-msx2-jungle-hunter/oldschool/rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 28.17488,
+      "width": 61,
+      "height": 66.92571
+    }
+  },
+  {
+    "id": "legacy-game-1988-msx2-jungle-hunter",
+    "label": "Jungle Hunter · MSX2 japonais",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator (MSX2, KLON / Pack-In-Video, Japon, 1988)",
+    "source": "https://generation-msx.nl/software/klon/predator/media/1204",
+    "references": [
+      "https://images.generation-msx.nl/software_loading/9cf56695.png",
+      "https://generation-msx.nl/software/pack-in-video/predator/release/1204"
+    ],
+    "referenceCaption": "Écran-titre du MSX2 japonais, chasseur à droite de Dutch. Calotte gris lavande, arête argent oblique, lentille sombre, large plaque de joue et menton clair.",
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1988-msx2-jungle-hunter/jeu/F.png",
+        "notes": "Interprétation frontale pour la forge, d’après le casque de Jungle Hunter et les proportions visibles sur le portrait MSX2.",
+        "width": 696,
+        "height": 960
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/legacy/game-1988-msx2-jungle-hunter/oldschool/angle-reference.png",
+        "source": "https://images.generation-msx.nl/software_loading/9cf56695.png",
+        "notes": "Vue d’époque commune aux deux éditions pour comparaison avec la face reconstituée. Détourage du portrait sur l’écran-titre MSX2 japonais.",
+        "width": 456,
+        "height": 636
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1988-msx2-jungle-hunter/jeu/rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 28.17488,
+      "width": 61,
+      "height": 66.92571
+    }
   }
 ]

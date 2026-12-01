@@ -2094,5 +2094,38 @@
       192
     ],
     "sha": "5c309abdeea662bc28867e6d3fd3db06e7c0e0ea"
+  },
+  {
+    "id": "comics-assyma-chasseur-turquoise",
+    "dimensions": [
+      166,
+      192
+    ],
+    "placement": {
+      "x": 122.85,
+      "y": 16.14338,
+      "width": 65,
+      "height": 75.18072
+    },
+    "alphaCommun": true,
+    "sha": "95b77d1cf64fd5673b8fc6d136e63f1e0a1b5437",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/comics/assyma-chasseur-turquoise/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-1988-msx2-jungle-hunter",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-1988-msx2-jungle-hunter/jeu/rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 28.17488,
+      "width": 61,
+      "height": 66.92571
+    },
+    "dimensions": [
+      175,
+      192
+    ],
+    "sha": "c92a5e04070f42116e1c8bfedf10720962d726ef"
   }
 ]
