@@ -75,7 +75,7 @@ test("registered workshop animations have six distinct frames at the stated size
   assert.deepEqual(poses.actions.map(action => action.id), ["idle", "walk", "guard"]);
   assert.equal(new Set(frameNames).size, 6);
   assert.equal(new Set(poses.subjects).size, poses.subjects.length);
-  const registeredCharacters = new Set([...catalog.fighters, ...catalog.bosses].map(entry => entry.id));
+  const registeredCharacters = new Set([...catalog.fighters, ...catalog.enemies, ...catalog.bosses].map(entry => entry.id));
   for (const fighter of catalog.fighters) {
     assert.ok(poses.subjects.includes(fighter.id), fighter.id);
   }
