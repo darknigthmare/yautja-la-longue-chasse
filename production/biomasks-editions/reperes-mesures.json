@@ -933,6 +933,328 @@
       "mandibulesVisibles": false
     },
     {
+      "modele": "archive-phg-alpha",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.5,
+      "largeurEnPose": 69,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "archive-phg-captured",
+      "centreOptiqueX": 0.62,
+      "hauteurOptique": 0.51,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-cleopatra",
+      "centreOptiqueX": 0.52,
+      "hauteurOptique": 0.64,
+      "largeurEnPose": 59,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-cosmetic-arthos",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 67,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-cosmetic-ravager",
+      "centreOptiqueX": 0.51,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-cosmetic-vex",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-elder",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 68,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-exiled",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.66,
+      "largeurEnPose": 57,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-predator_11",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-predator_12",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.61,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-predator_16",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 67,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-predator_17",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-predator_21",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.61,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-predator_23",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-predator_detox",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 75,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-predator_14",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.64,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-predator_kawaii",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 72,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-lava-planet-series-10",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-hive-wars-series-10",
+      "centreOptiqueX": 0.6,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 69,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-clan-leader-toyfair-2016",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.68,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "archive-neca-viper-series-12",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 57,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-golden-angel-smooth-2018",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-stalker-kenner-series-16",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 59,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-ahab-ultimate-2017",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 67,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "archive-neca-ambush-convention-exclusive-2015",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.52,
+      "largeurEnPose": 57,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-ancient-warrior-series-15-2016",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 56,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-armored-combat-lost-series-11-2013",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-batman-vs-predator-2019",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-broken-tusk-series-18-2017",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 66,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-cracked-tusk-series-13-2015",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "archive-neca-dark-horse-25th-anniversary-2015",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-elder-avp-series-17-2016",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.56,
+      "largeurEnPose": 57,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-ghost-series-16-2016",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 57,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-guardian-lost-tribe-ultimate-2021",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-jungle-demon-quarter-scale-2017",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-machiko-series-18-2017",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 65,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-renegade-series-13-2015",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 72,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-scavage-series-13-2015",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.59,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-spiked-tail-series-16-2016",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "archive-neca-stalker-lost-tribe-ultimate-2021",
+      "centreOptiqueX": 0.55,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 62,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-temple-guard-series-15-2016",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.58,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-falconer-2021",
+      "centreOptiqueX": 0.54,
+      "hauteurOptique": 0.54,
+      "largeurEnPose": 58,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-phg-scar-huntingparty3",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.57,
+      "largeurEnPose": 59,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-golden-angel-horned-2018",
+      "centreOptiqueX": 0.48,
+      "hauteurOptique": 0.64,
+      "largeurEnPose": 71,
+      "mandibulesVisibles": true
+    },
+    {
+      "modele": "archive-neca-big-red-series-7-2012",
+      "centreOptiqueX": 0.54,
+      "hauteurOptique": 0.61,
+      "largeurEnPose": 60,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "archive-neca-wasp-dead-end-series-11-2013",
+      "centreOptiqueX": 0.58,
+      "hauteurOptique": 0.6,
+      "largeurEnPose": 61,
+      "mandibulesVisibles": false
+    },
+    {
       "modele": "comics-theta-berwick-or",
       "centreOptiqueX": 0.5,
       "hauteurOptique": 0.49,
@@ -1364,6 +1686,20 @@
       "centreOptiqueX": 0.5,
       "hauteurOptique": 0.55,
       "largeurEnPose": 80,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-1993-avp-gb",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.53,
+      "largeurEnPose": 64,
+      "mandibulesVisibles": false
+    },
+    {
+      "modele": "legacy-game-1993-avp-snes",
+      "centreOptiqueX": 0.5,
+      "hauteurOptique": 0.55,
+      "largeurEnPose": 67,
       "mandibulesVisibles": false
     }
   ]

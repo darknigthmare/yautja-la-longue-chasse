@@ -1,0 +1,834 @@
+[
+  {
+    "id": "archive-neca-lasershot-ultimate-2019",
+    "dimensions": [
+      156,
+      192
+    ],
+    "placement": {
+      "x": 120.25,
+      "y": 9.9,
+      "width": 71.5,
+      "height": 88.0
+    },
+    "alphaCommun": true,
+    "a": "af065a84e2d4c314c439704510d28eccc897860e",
+    "b": "6b2a805211ff9609ed99cd96400794057ffac6f5"
+  },
+  {
+    "id": "archive-neca-shaman-ultimate-2022",
+    "dimensions": [
+      135,
+      192
+    ],
+    "placement": {
+      "x": 121.97561,
+      "y": 7.57317,
+      "width": 68.04878,
+      "height": 96.78049
+    },
+    "alphaCommun": true,
+    "a": "e2271fc98acd32a9d4ca82d4390cd73423d57fd3",
+    "b": "4d3f52738445573c5e4df99f505b932388111988"
+  },
+  {
+    "id": "archive-neca-warrior-series-6",
+    "dimensions": [
+      136,
+      192
+    ],
+    "placement": {
+      "x": 123.64516,
+      "y": 7.11452,
+      "width": 64.70968,
+      "height": 91.35484
+    },
+    "alphaCommun": true,
+    "a": "04086058b6151ecc5698e39f48f8709a3a08b572",
+    "b": "eb52c1434c334aa9885cc720fd8cc91a2bc8d888"
+  },
+  {
+    "id": "archive-neca-scout-lost-tribe-series-6",
+    "dimensions": [
+      158,
+      192
+    ],
+    "placement": {
+      "x": 121.36986,
+      "y": 14.4726,
+      "width": 69.26027,
+      "height": 84.16438
+    },
+    "alphaCommun": true,
+    "a": "59bd2e3d1f759e9d879122f968cf6b1971010a98",
+    "b": "02992b039065072e85b06c2bd97fe605ba87c87c"
+  },
+  {
+    "id": "archive-phg-mr-black-2021",
+    "dimensions": [
+      133,
+      192
+    ],
+    "placement": {
+      "x": 121.37603,
+      "y": 3.01901,
+      "width": 69.24793,
+      "height": 99.96694
+    },
+    "alphaCommun": true,
+    "a": "278caadf3ecd9b34ed8ef3eac3119996dd86b857",
+    "b": "0018344e97d90a1aaf6b531b4d0e2efac8239ca9"
+  },
+  {
+    "id": "archive-neca-armored-lost-ultimate-2020",
+    "dimensions": [
+      217,
+      192
+    ],
+    "placement": {
+      "x": 118.95122,
+      "y": 20.95854,
+      "width": 74.09756,
+      "height": 65.56098
+    },
+    "alphaCommun": true,
+    "a": "2ba9e82a499dc843cee221aed2ea062e377d8963",
+    "b": "e99e79732809b467268bb325b4b76431336a2a86"
+  },
+  {
+    "id": "archive-phg-alpha",
+    "dimensions": [
+      147,
+      192
+    ],
+    "placement": {
+      "x": 121.5,
+      "y": 15.43878,
+      "width": 69.0,
+      "height": 90.12245
+    },
+    "alphaCommun": true,
+    "a": "898b85097a18779dc9d64a3347422287e2e0234b",
+    "b": "db672558924fe77e67788fdb25f50e9bba656669"
+  },
+  {
+    "id": "archive-phg-captured",
+    "dimensions": [
+      129,
+      192
+    ],
+    "placement": {
+      "x": 118.18,
+      "y": 14.19674,
+      "width": 61.0,
+      "height": 90.7907
+    },
+    "alphaCommun": true,
+    "a": "28c2b050c7a9178e61cd8e41d6d49723f60b0ddd",
+    "b": "aa7e7ad4f20070689c37f8f1591f6c9f400959a5"
+  },
+  {
+    "id": "archive-phg-cleopatra",
+    "dimensions": [
+      141,
+      192
+    ],
+    "placement": {
+      "x": 125.32,
+      "y": 9.08213,
+      "width": 59.0,
+      "height": 80.34043
+    },
+    "alphaCommun": true,
+    "a": "2e876acf03389bc2d7e8a2654890437db313db41",
+    "b": "8f95a166395df3008d3ed4641262c010e8ed8c7b"
+  },
+  {
+    "id": "archive-phg-cosmetic-arthos",
+    "dimensions": [
+      176,
+      192
+    ],
+    "placement": {
+      "x": 122.5,
+      "y": 18.83818,
+      "width": 67.0,
+      "height": 73.09091
+    },
+    "alphaCommun": true,
+    "a": "388ade6ea46b751f2ae0b144bcf56ee21c957fb6",
+    "b": "bdecbb9bc80d89b4ed9c568813097ab4dd6c3ed1"
+  },
+  {
+    "id": "archive-phg-cosmetic-ravager",
+    "dimensions": [
+      143,
+      192
+    ],
+    "placement": {
+      "x": 124.38,
+      "y": 11.38559,
+      "width": 62.0,
+      "height": 83.24476
+    },
+    "alphaCommun": true,
+    "a": "a436dc2a46ddec9098c3d0203f734c0f23306dad",
+    "b": "2e27d6eec1e8777a10206a3191560f2d9b49ad04"
+  },
+  {
+    "id": "archive-phg-cosmetic-vex",
+    "dimensions": [
+      164,
+      192
+    ],
+    "placement": {
+      "x": 124.0,
+      "y": 18.54098,
+      "width": 64.0,
+      "height": 74.92683
+    },
+    "alphaCommun": true,
+    "a": "83e6b9f1f5c46f815400ca8ae5cf87329d236192",
+    "b": "99bfb59c02405ec22931d3f3e323fb5a2973e443"
+  },
+  {
+    "id": "archive-phg-elder",
+    "dimensions": [
+      163,
+      192
+    ],
+    "placement": {
+      "x": 122.0,
+      "y": 13.24209,
+      "width": 68.0,
+      "height": 80.09816
+    },
+    "alphaCommun": true,
+    "a": "2d88dd0d700e6d136859850ac63eb8ebb68122bc",
+    "b": "118c18a8ff4725c4a87f87914f8053c7e5de5ba7"
+  },
+  {
+    "id": "archive-phg-exiled",
+    "dimensions": [
+      126,
+      192
+    ],
+    "placement": {
+      "x": 127.5,
+      "y": 3.17429,
+      "width": 57.0,
+      "height": 86.85714
+    },
+    "alphaCommun": true,
+    "a": "034230cd5ca7d59c1f3c1fdaaad4042cc1bb40b1",
+    "b": "05d2f9f384ce42f6a2cbf426fce1b63122708a85"
+  },
+  {
+    "id": "archive-predator_11",
+    "dimensions": [
+      148,
+      192
+    ],
+    "placement": {
+      "x": 122.59091,
+      "y": 8.31818,
+      "width": 67.27273,
+      "height": 87.27273
+    },
+    "alphaCommun": true,
+    "a": "6f2c25b52d68a51f9344408150fbcf82b0328a0b",
+    "b": "5c7c172ea1f3ba06cb918a2d3aa3c032cfe06f7d"
+  },
+  {
+    "id": "archive-predator_12",
+    "dimensions": [
+      152,
+      192
+    ],
+    "placement": {
+      "x": 123.13514,
+      "y": 10.30757,
+      "width": 65.72973,
+      "height": 83.02703
+    },
+    "alphaCommun": true,
+    "a": "d3f813962f3b2c3427c29f03b5ee3f6bf63de44e",
+    "b": "6a820242936bc2318b9ab9fe82cadd3e10eb2260"
+  },
+  {
+    "id": "archive-predator_16",
+    "dimensions": [
+      160,
+      192
+    ],
+    "placement": {
+      "x": 121.63548,
+      "y": 11.94445,
+      "width": 69.16129,
+      "height": 82.99355
+    },
+    "alphaCommun": true,
+    "a": "c8a05d93e2c78b72b66f1382a236401b8e8ae6b6",
+    "b": "b1239574bd95fb87408ead272be861baa713c41c"
+  },
+  {
+    "id": "archive-predator_17",
+    "dimensions": [
+      155,
+      192
+    ],
+    "placement": {
+      "x": 123.15232,
+      "y": 14.4751,
+      "width": 65.69536,
+      "height": 81.37748
+    },
+    "alphaCommun": true,
+    "a": "c21a46b2c066eaa9d4a66e7f31361fc84f7f64f0",
+    "b": "afa31d4a35413c533150d1b6ed783e8dd109fe50"
+  },
+  {
+    "id": "archive-predator_21",
+    "dimensions": [
+      160,
+      192
+    ],
+    "placement": {
+      "x": 122.66667,
+      "y": 11.88333,
+      "width": 66.66667,
+      "height": 80.0
+    },
+    "alphaCommun": true,
+    "a": "e2d620cd240f8cfbead96abfba8f7cd8b4f5198b",
+    "b": "5dd5ea8ed90125651f81e75a1cd714cb91e0f0f0"
+  },
+  {
+    "id": "archive-predator_23",
+    "dimensions": [
+      161,
+      192
+    ],
+    "placement": {
+      "x": 122.67197,
+      "y": 12.97134,
+      "width": 66.65605,
+      "height": 79.49045
+    },
+    "alphaCommun": true,
+    "a": "0e8e6649fc42ccffbc6cba3e1855cbd07b3fca85",
+    "b": "0f9f2ecbe7d2575dba2a100cb14603523006eeee"
+  },
+  {
+    "id": "archive-predator_detox",
+    "dimensions": [
+      171,
+      192
+    ],
+    "placement": {
+      "x": 117.6018,
+      "y": 15.6976,
+      "width": 76.79641,
+      "height": 86.22754
+    },
+    "alphaCommun": true,
+    "a": "c8cf5847d70af740e1821555c884387eef4e982d",
+    "b": "e3913a59bb52f36b04cd257d3041faa9284d129a"
+  },
+  {
+    "id": "archive-predator_14",
+    "dimensions": [
+      160,
+      192
+    ],
+    "placement": {
+      "x": 124.2,
+      "y": 11.828,
+      "width": 64.0,
+      "height": 76.8
+    },
+    "alphaCommun": true,
+    "a": "c98f3d2556c48d1dce1290bcdabe3ba948af53b4",
+    "b": "bbe243a708e6a595b0f8cebd4bc27afcf19d9733"
+  },
+  {
+    "id": "archive-predator_kawaii",
+    "dimensions": [
+      170,
+      192
+    ],
+    "placement": {
+      "x": 119.13253,
+      "y": 11.52265,
+      "width": 73.73494,
+      "height": 83.27711
+    },
+    "alphaCommun": true,
+    "a": "16d2bf15cc27135b6e0a7a9a9b61bac7052035e4",
+    "b": "8d97fbad6ed050ab6406cd9c4bc8b536e392f5fb"
+  },
+  {
+    "id": "archive-neca-lava-planet-series-10",
+    "dimensions": [
+      162,
+      192
+    ],
+    "placement": {
+      "x": 124.0,
+      "y": 16.50593,
+      "width": 64.0,
+      "height": 75.85185
+    },
+    "alphaCommun": true,
+    "a": "00b475400e16f082a345440422634296f787049e",
+    "b": "870e517e0f377580c302bed3d8a3df6e4c6b2d27"
+  },
+  {
+    "id": "archive-neca-hive-wars-series-10",
+    "dimensions": [
+      140,
+      192
+    ],
+    "placement": {
+      "x": 114.6,
+      "y": 6.56171,
+      "width": 69.0,
+      "height": 94.62857
+    },
+    "alphaCommun": true,
+    "a": "5f7adcda5ed696bd18812371252cb96081350599",
+    "b": "10ec2a4b444cefb84308fb52c3307b017d695828"
+  },
+  {
+    "id": "archive-neca-clan-leader-toyfair-2016",
+    "dimensions": [
+      103,
+      192
+    ],
+    "placement": {
+      "x": 125.0,
+      "y": -18.08951,
+      "width": 62.0,
+      "height": 115.57282
+    },
+    "alphaCommun": true,
+    "a": "6e6bee27f86e27db745b46532201c3639aadf89b",
+    "b": "6a3143ae178576a45a4e3d21817a6ec89688d1a6"
+  },
+  {
+    "id": "archive-neca-viper-series-12",
+    "dimensions": [
+      133,
+      192
+    ],
+    "placement": {
+      "x": 127.5,
+      "y": 15.24286,
+      "width": 57.0,
+      "height": 82.28571
+    },
+    "alphaCommun": true,
+    "a": "53056ef25be96ad777d01ab2544b0d00dcbb559e",
+    "b": "41e2313a705b336391256f3e188794838f3e44e4"
+  },
+  {
+    "id": "archive-neca-golden-angel-horned-2018",
+    "dimensions": [
+      156,
+      192
+    ],
+    "placement": {
+      "x": 121.45595,
+      "y": 3.60719,
+      "width": 72.39216,
+      "height": 89.09804
+    },
+    "alphaCommun": true,
+    "a": "1cbdfad514bf6488000a07df7797552c3b048bcb",
+    "b": "71c120084395a49ffe5926ea152131523df7b2fe"
+  },
+  {
+    "id": "archive-neca-golden-angel-smooth-2018",
+    "dimensions": [
+      142,
+      192
+    ],
+    "placement": {
+      "x": 125.5,
+      "y": 11.01268,
+      "width": 61.0,
+      "height": 82.47887
+    },
+    "alphaCommun": true,
+    "a": "25e85fa5dbe26144885c9ac20b669be12513cfc8",
+    "b": "b475b60d7e774017b48342a09656e55308a2d880"
+  },
+  {
+    "id": "archive-neca-stalker-kenner-series-16",
+    "dimensions": [
+      120,
+      192
+    ],
+    "placement": {
+      "x": 126.5,
+      "y": 6.692,
+      "width": 59.0,
+      "height": 94.4
+    },
+    "alphaCommun": true,
+    "a": "84b6bafdd6d49e6c0aaa05f92401e70c2710210b",
+    "b": "43e1e9dd239e9ac1dfcc870a4ce62f616d52e99a"
+  },
+  {
+    "id": "archive-neca-ahab-ultimate-2017",
+    "dimensions": [
+      147,
+      192
+    ],
+    "placement": {
+      "x": 122.5,
+      "y": 10.61918,
+      "width": 67.0,
+      "height": 87.5102
+    },
+    "alphaCommun": true,
+    "a": "8f48ab271ff42f9fd620ddd7b83f0656cfa690ba",
+    "b": "8985957a367dd1c1da0ce13ae6b576f1c4106986"
+  },
+  {
+    "id": "archive-neca-ambush-convention-exclusive-2015",
+    "dimensions": [
+      121,
+      192
+    ],
+    "placement": {
+      "x": 127.5,
+      "y": 13.46793,
+      "width": 57.0,
+      "height": 90.44628
+    },
+    "alphaCommun": true,
+    "a": "a8e4c7da53ef465ae2f54ca66632c31a4def5974",
+    "b": "9e892bc55518b466f0180ee503eb1967d4856d65"
+  },
+  {
+    "id": "archive-neca-ancient-warrior-series-15-2016",
+    "dimensions": [
+      126,
+      192
+    ],
+    "placement": {
+      "x": 128.0,
+      "y": 11.00667,
+      "width": 56.0,
+      "height": 85.33333
+    },
+    "alphaCommun": true,
+    "a": "ce916725b2dced14e1e033bb14b087126ca7d6fa",
+    "b": "16fe756898f5a876b60a696feb6e47debd9b70d5"
+  },
+  {
+    "id": "archive-neca-armored-combat-lost-series-11-2013",
+    "dimensions": [
+      155,
+      192
+    ],
+    "placement": {
+      "x": 126.0,
+      "y": 17.3929,
+      "width": 60.0,
+      "height": 74.32258
+    },
+    "alphaCommun": true,
+    "a": "61f7fb977631666c0993303bdafb2247be99a533",
+    "b": "5fd62a82b7feae92c12850d187bde8b11dd33d5c"
+  },
+  {
+    "id": "archive-neca-batman-vs-predator-2019",
+    "dimensions": [
+      135,
+      192
+    ],
+    "placement": {
+      "x": 124.0,
+      "y": 10.43778,
+      "width": 64.0,
+      "height": 91.02222
+    },
+    "alphaCommun": true,
+    "a": "f27462cfb9756d25a33a7b29b6084986ef73f89a",
+    "b": "34e05bffff1e86f39eef124e33c331868a135394"
+  },
+  {
+    "id": "archive-neca-big-red-series-7-2012",
+    "dimensions": [
+      128,
+      192
+    ],
+    "placement": {
+      "x": 122.62439,
+      "y": 3.58293,
+      "width": 62.43902,
+      "height": 93.65854
+    },
+    "alphaCommun": true,
+    "a": "60d75859e0912246a81b8b41ca1125963f5e6632",
+    "b": "ba7c596580a00e1cddd1def1ccf77f5588e9df7a"
+  },
+  {
+    "id": "archive-neca-broken-tusk-series-18-2017",
+    "dimensions": [
+      157,
+      192
+    ],
+    "placement": {
+      "x": 123.0,
+      "y": 14.49338,
+      "width": 66.0,
+      "height": 80.71338
+    },
+    "alphaCommun": true,
+    "a": "0fd9eaa3d776be19c84ddf01f0f36e520a811ff7",
+    "b": "6d1fc748f339c14c92216149f1fad5b7bfdd445e"
+  },
+  {
+    "id": "archive-neca-cracked-tusk-series-13-2015",
+    "dimensions": [
+      138,
+      192
+    ],
+    "placement": {
+      "x": 126.0,
+      "y": 13.75217,
+      "width": 60.0,
+      "height": 83.47826
+    },
+    "alphaCommun": true,
+    "a": "3425da58bcbccc6300f3e0d8f97f3493dc99ebf8",
+    "b": "3fb8d834909115eb365d9415d1298916976d2cbf"
+  },
+  {
+    "id": "archive-neca-dark-horse-25th-anniversary-2015",
+    "dimensions": [
+      189,
+      192
+    ],
+    "placement": {
+      "x": 120.5,
+      "y": 22.2727,
+      "width": 71.0,
+      "height": 72.12698
+    },
+    "alphaCommun": true,
+    "a": "9125adb9f33bea96a6f25b50a6df74335d9098d3",
+    "b": "4e55709b192eab37a02b548b8cb47fb266aee6fb"
+  },
+  {
+    "id": "archive-neca-elder-avp-series-17-2016",
+    "dimensions": [
+      133,
+      192
+    ],
+    "placement": {
+      "x": 127.5,
+      "y": 14.42,
+      "width": 57.0,
+      "height": 82.28571
+    },
+    "alphaCommun": true,
+    "a": "59117a0dc9ab0b12d259f48c0acce287de388b2d",
+    "b": "d156b22857721b516947a7ddbcc958ddca2d3910"
+  },
+  {
+    "id": "archive-neca-ghost-series-16-2016",
+    "dimensions": [
+      127,
+      192
+    ],
+    "placement": {
+      "x": 127.5,
+      "y": 9.6578,
+      "width": 57.0,
+      "height": 86.17323
+    },
+    "alphaCommun": true,
+    "a": "647ea082bb4452cc139695b4f7f1841019cf6097",
+    "b": "359ae41ef270a8ccbd2b175ba9cdaf13679a8717"
+  },
+  {
+    "id": "archive-neca-guardian-lost-tribe-ultimate-2021",
+    "dimensions": [
+      126,
+      192
+    ],
+    "placement": {
+      "x": 125.0,
+      "y": 3.81429,
+      "width": 62.0,
+      "height": 94.47619
+    },
+    "alphaCommun": true,
+    "a": "279ba4b8ce4e8f7a0dd7cbd7b34616786c825abb",
+    "b": "e11b7f73b105dd649ad0ef281013a89c71da2684"
+  },
+  {
+    "id": "archive-neca-jungle-demon-quarter-scale-2017",
+    "dimensions": [
+      142,
+      192
+    ],
+    "placement": {
+      "x": 123.5,
+      "y": 9.52535,
+      "width": 65.0,
+      "height": 87.88732
+    },
+    "alphaCommun": true,
+    "a": "dd7a5a3bac7eccbfea74ed83f8c1ae3fed8b2ca2",
+    "b": "e0fe23ff886a3ef0105e7216ed43fac48f15050e"
+  },
+  {
+    "id": "archive-neca-machiko-series-18-2017",
+    "dimensions": [
+      149,
+      192
+    ],
+    "placement": {
+      "x": 123.5,
+      "y": 12.75772,
+      "width": 65.0,
+      "height": 83.75839
+    },
+    "alphaCommun": true,
+    "a": "7e116cb1e431e448a362feffb6ac5c45004e9798",
+    "b": "98f026181643a7fe9c7483203b64afafd57daf2f"
+  },
+  {
+    "id": "archive-neca-renegade-series-13-2015",
+    "dimensions": [
+      171,
+      192
+    ],
+    "placement": {
+      "x": 120.0,
+      "y": 14.42,
+      "width": 72.0,
+      "height": 80.84211
+    },
+    "alphaCommun": true,
+    "a": "e17c518104b32fd3251cc2a9ffed3f0b5a789854",
+    "b": "f943235bd4431a21af303faaca80177950a05187"
+  },
+  {
+    "id": "archive-neca-scavage-series-13-2015",
+    "dimensions": [
+      143,
+      192
+    ],
+    "placement": {
+      "x": 125.5,
+      "y": 12.17776,
+      "width": 61.0,
+      "height": 81.9021
+    },
+    "alphaCommun": true,
+    "a": "9aaef0472d37ad4822676e830e53e1f0316c28c8",
+    "b": "3543d8587e4bddcdaf6ccd872d0471b6dfc62e03"
+  },
+  {
+    "id": "archive-neca-spiked-tail-series-16-2016",
+    "dimensions": [
+      115,
+      192
+    ],
+    "placement": {
+      "x": 125.0,
+      "y": -1.60783,
+      "width": 62.0,
+      "height": 103.51304
+    },
+    "alphaCommun": true,
+    "a": "297df0febfac6e715fd84bb7fa3aa3f256bb7418",
+    "b": "8c029b7d7b728c832d6b675b8d118e1d791e301a"
+  },
+  {
+    "id": "archive-neca-stalker-lost-tribe-ultimate-2021",
+    "dimensions": [
+      132,
+      192
+    ],
+    "placement": {
+      "x": 121.9,
+      "y": 9.09636,
+      "width": 62.0,
+      "height": 90.18182
+    },
+    "alphaCommun": true,
+    "a": "945fd5535ca94d185f63155500f7cf010ca070a7",
+    "b": "abc40d88acf93114aa3b1d3d1529ae69c07fd41e"
+  },
+  {
+    "id": "archive-neca-temple-guard-series-15-2016",
+    "dimensions": [
+      153,
+      192
+    ],
+    "placement": {
+      "x": 120.5,
+      "y": 8.82314,
+      "width": 71.0,
+      "height": 89.09804
+    },
+    "alphaCommun": true,
+    "a": "bd3ea071df7b1a0794570303ebc3cf8ddcdbd289",
+    "b": "1539637ccac73bd459db54b87de567f9a4da5c68"
+  },
+  {
+    "id": "archive-neca-wasp-dead-end-series-11-2013",
+    "dimensions": [
+      138,
+      192
+    ],
+    "placement": {
+      "x": 120.16815,
+      "y": 8.3563,
+      "width": 62.35556,
+      "height": 86.75556
+    },
+    "alphaCommun": true,
+    "a": "a8c05a25d35aa3f8f76512183ecc0405c2055dc5",
+    "b": "0cfa9605c10ec8debae2c59ad9c66ff38271212f"
+  },
+  {
+    "id": "archive-phg-falconer-2021",
+    "dimensions": [
+      136,
+      192
+    ],
+    "placement": {
+      "x": 124.68,
+      "y": 16.28353,
+      "width": 58.0,
+      "height": 81.88235
+    },
+    "alphaCommun": true,
+    "a": "074db1447ff8bea9f91d595c1b2a1ee4d32d5d59",
+    "b": "e12c82794f3d86706fe414fd3e5ccb7250714f2f"
+  },
+  {
+    "id": "archive-phg-scar-huntingparty3",
+    "dimensions": [
+      125,
+      192
+    ],
+    "placement": {
+      "x": 126.5,
+      "y": 8.84432,
+      "width": 59.0,
+      "height": 90.624
+    },
+    "alphaCommun": true,
+    "a": "86cc773d1bf518bfc4a1da1a4e3ad446f34e6796",
+    "b": "1a2938419d5fe0e0443c9cef98f69178b5b0ca19"
+  }
+]

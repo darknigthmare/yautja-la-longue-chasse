@@ -1,0 +1,588 @@
+{
+  "scope": "70 fiches jeux du projet. Révision relue 50f51578ddb5e3adda40e46a4a20a2d53e164ce3. Hunting Grounds dispose de son propre inventaire.",
+  "inventories": [
+    "app/game/gameCharacterPartsV191.ts",
+    "app/game/gameCharacterParts2000sV192.ts",
+    "app/game/gameCharacterParts2010sV194.ts"
+  ],
+  "counts": {
+    "V191": 15,
+    "V192": 20,
+    "V194": 35
+  },
+  "method": "Le statut indique la décision pour la coque, pas pour le personnage, le port ou toutes les textures de la distribution. Les références complémentaires permettent de distinguer cinématique de jeu et illustration de boîte. Les dimensions des PNG, angles observés et reconstitutions figurent dans les manifestes artistiques.",
+  "reference1993Manifest": "af5f06fea4a0f6bc1c8c4c535325e3e8e424318a",
+  "rows": [
+    {
+      "id": "game-1987-predator",
+      "label": "Predator (antagoniste)",
+      "inventory": "V191",
+      "status": "personnage_de_film",
+      "note": "Adaptation du chasseur du film correspondant. Les palettes et rendus peuvent changer selon le port. Aucune nouvelle coque identifiée dans cette fiche."
+    },
+    {
+      "id": "game-1988-predator-msx-nes",
+      "label": "Predator (antagoniste)",
+      "inventory": "V191",
+      "status": "source_insuffisante",
+      "note": "La fiche regroupe les versions MSX et NES. La géométrie du masque par plate-forme reste à documenter."
+    },
+    {
+      "id": "game-1990-predator2-pc",
+      "label": "City Hunter (antagoniste)",
+      "inventory": "V191",
+      "status": "personnage_de_film",
+      "note": "Adaptation du chasseur du film correspondant. Les palettes et rendus peuvent changer selon le port. Aucune nouvelle coque identifiée dans cette fiche."
+    },
+    {
+      "id": "game-1992-predator2-sega-ch",
+      "label": "City Hunter (boss)",
+      "inventory": "V191",
+      "status": "personnage_de_film",
+      "note": "Adaptation du chasseur du film correspondant. Les palettes et rendus peuvent changer selon le port. Aucune nouvelle coque identifiée dans cette fiche."
+    },
+    {
+      "id": "game-1992-predator2-sega-clan",
+      "label": "Membres du clan (boss)",
+      "inventory": "V191",
+      "status": "source_insuffisante",
+      "note": "Le jeu attribue une fonction de boss. La fiche ne rattache aucune nouvelle coque à un membre précis du clan ou à son Elder."
+    },
+    {
+      "id": "game-1992-predator2-sega-elder",
+      "label": "Elder (boss final)",
+      "inventory": "V191",
+      "status": "source_insuffisante",
+      "note": "Le jeu attribue une fonction de boss. La fiche ne rattache aucune nouvelle coque à un membre précis du clan ou à son Elder."
+    },
+    {
+      "id": "game-1993-avp-snes",
+      "label": "Vega 4 Predator",
+      "inventory": "V191",
+      "status": "paire_livree",
+      "note": "Vega 4, trois-quarts visible dans la cinématique. Face reconstruite. La palette internationale et celle rapportée pour le Japon divergent ; aucune autre forme établie.",
+      "references": [
+        "https://static.wikia.nocookie.net/avp/images/5/57/AvPScreenshot.png/revision/latest",
+        "https://avp.fandom.com/wiki/Alien_vs_Predator_(1993_video_game)"
+      ]
+    },
+    {
+      "id": "game-1993-avp-gb",
+      "label": "Dernier de son clan",
+      "inventory": "V191",
+      "status": "paire_livree",
+      "note": "Visage métallique visible de face dans l’introduction nord-américaine. Quatre valeurs sur écran Game Boy ; la teinte de l’acier de la DA du jeu est une interprétation.",
+      "references": [
+        "https://www.youtube.com/watch?v=CnZyo8mOe5g",
+        "https://www.game-boy-database.com/screens/117/03.png"
+      ]
+    },
+    {
+      "id": "game-1994-arcade-warrior",
+      "label": "Predator Warrior",
+      "inventory": "V191",
+      "status": "paire_livree",
+      "note": "Deux personnages jouables de Capcom, chacun avec son jeu de sprites et ses deux éditions."
+    },
+    {
+      "id": "game-1994-arcade-hunter",
+      "label": "Predator Hunter",
+      "inventory": "V191",
+      "status": "paire_livree",
+      "note": "Deux personnages jouables de Capcom, chacun avec son jeu de sprites et ses deux éditions."
+    },
+    {
+      "id": "game-1994-arcade-mad",
+      "label": "Mad Predator",
+      "inventory": "V191",
+      "status": "visage_decouvert",
+      "note": "Le boss présente son visage découvert."
+    },
+    {
+      "id": "game-1994-avp-jaguar",
+      "label": "Predator jouable",
+      "inventory": "V191",
+      "status": "source_insuffisante",
+      "note": "Le manuel Jaguar documente le HUD et les modes de vision. La galerie consultée et le petit visuel de presse ne permettent pas de rattacher une nouvelle forme de coque extérieure au personnage jouable.",
+      "references": [
+        "https://atariage.com/manual_html_page.php?SoftwareLabelID=1060",
+        "https://atariage.com/screenshot_page.php?SoftwareLabelID=1060",
+        "https://www.arcadeattack.co.uk/james-hampton/",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/06/1994-atarientertainmentmag-avp-jaguar.pdf"
+      ]
+    },
+    {
+      "id": "game-1994-avp-lynx",
+      "label": "Predator (version annulée)",
+      "inventory": "V191",
+      "status": "projet_annule",
+      "note": "Projet de jeu non commercialisé. Les prototypes ou documents recensés ne permettent pas d’attribuer une coque indépendante."
+    },
+    {
+      "id": "game-1999-avp-pc",
+      "label": "Predator sans nom",
+      "inventory": "V191",
+      "status": "paire_livree",
+      "note": "Chasseur du jeu de Rebellion de 1999."
+    },
+    {
+      "id": "game-1999-avp-pc-captive",
+      "label": "Pilote captif d'Area 52",
+      "inventory": "V191",
+      "status": "source_insuffisante",
+      "note": "La capture du pilote d’Area 52 ne fournit dans les éléments examinés aucune coque distincte attribuable."
+    },
+    {
+      "id": "game-2000-avp-gold",
+      "label": "Predator (Gold / Millennium)",
+      "inventory": "V192",
+      "status": "reprise",
+      "note": "Le personnage de l’édition Gold/Millennium renvoie au chasseur du jeu PC de 1999. Aucun changement de coque distinct documenté.",
+      "sameMask": "game-1999-avp-pc"
+    },
+    {
+      "id": "game-2001-avp2",
+      "label": "Predator jouable",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Prince, chasseur de la campagne de Monolith."
+    },
+    {
+      "id": "game-2002-avp2-primal-hunt",
+      "label": "Predator de Primal Hunt",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Ancient est aussi la classe supplémentaire du multijoueur Primal Hunt."
+    },
+    {
+      "id": "game-2003-ext-predgun",
+      "label": "PredGun (tourelle) et Shrine",
+      "inventory": "V192",
+      "status": "objet",
+      "note": "La tourelle et le Shrine sont des objets."
+    },
+    {
+      "id": "game-2004-avp-mobile",
+      "label": "Predator (mobile)",
+      "inventory": "V192",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2005-cj-scarface",
+      "label": "Scarface",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Scarface plus trois costumes à nouvelle coque : Dark Blade Clan, Ritual Armor, Bad Blood. Les tenues Jungle Hunter, City Hunter et Alien Hunter (Scar, Antarctique 2004) citent les films.",
+      "additionalAssets": [
+        "game-2005-cj-dark-blade",
+        "game-2005-cj-ritual",
+        "game-2005-cj-bad-blood"
+      ]
+    },
+    {
+      "id": "game-2005-cj-stone-heart",
+      "label": "Stone Heart",
+      "inventory": "V192",
+      "status": "implants",
+      "note": "Les implants et l’équipement cybernétique caractérisent Stone Heart. Aucune coque autonome identifiée."
+    },
+    {
+      "id": "game-2005-cj-long-spear",
+      "label": "Long Spear",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Long Spear a une pièce faciale documentée."
+    },
+    {
+      "id": "game-2005-cj-swift-knife",
+      "label": "Swift Knife",
+      "inventory": "V192",
+      "status": "source_insuffisante",
+      "note": "La fiche et la galerie examinée ne confirment aucune coque indépendante pour ce personnage."
+    },
+    {
+      "id": "game-2005-cj-hunter-borgia",
+      "label": "Hunter Borgia (hybride, boss final)",
+      "inventory": "V192",
+      "status": "source_insuffisante",
+      "note": "La fiche et la galerie examinée ne confirment aucune coque indépendante pour ce personnage."
+    },
+    {
+      "id": "game-2007-avpr-psp-wolf",
+      "label": "Wolf",
+      "inventory": "V192",
+      "status": "personnage_de_film",
+      "note": "Le jeu met en scène Wolf. Le ciblage ajouté sur PSP ne permet pas de distinguer une seconde coque de celle associée au film."
+    },
+    {
+      "id": "game-2007-avpr-2d-mobile",
+      "label": "Predator (mobile 2D)",
+      "inventory": "V192",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2003-ext-brawler",
+      "label": "Brawler",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Deux coques extérieurement distinctes recensées sur l’unité initiale et son amélioration."
+    },
+    {
+      "id": "game-2003-ext-hunter",
+      "label": "Hunter",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Deux coques extérieurement distinctes recensées sur l’unité initiale et son amélioration."
+    },
+    {
+      "id": "game-2003-ext-disc-master",
+      "label": "Disc Master",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Deux coques extérieurement distinctes recensées sur l’unité initiale et son amélioration."
+    },
+    {
+      "id": "game-2003-ext-spear-master",
+      "label": "Spear Master",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Deux coques extérieurement distinctes recensées sur l’unité initiale et son amélioration."
+    },
+    {
+      "id": "game-2003-ext-stalker",
+      "label": "Stalker",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Deux coques extérieurement distinctes recensées sur l’unité initiale et son amélioration."
+    },
+    {
+      "id": "game-2003-ext-hydra",
+      "label": "Hydra",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Deux coques extérieurement distinctes recensées sur l’unité initiale et son amélioration."
+    },
+    {
+      "id": "game-2003-ext-vanguard",
+      "label": "Vanguard",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Une coque commune sur les deux unités. Les pointes de la tenue avancée sont en dehors du masque."
+    },
+    {
+      "id": "game-2003-ext-blazer",
+      "label": "Blazer",
+      "inventory": "V192",
+      "status": "paire_livree",
+      "note": "Base et version avancée partagent respectivement les deux coques Hydra correspondantes.",
+      "assetId": "game-2003-ext-hydra"
+    },
+    {
+      "id": "game-1995-avp-jaguar-cd",
+      "label": "Predator (projet annulé)",
+      "inventory": "V194",
+      "status": "projet_annule",
+      "note": "Projet de jeu non commercialisé. Les prototypes ou documents recensés ne permettent pas d’attribuer une coque indépendante."
+    },
+    {
+      "id": "game-2001-avp2-mp-standard",
+      "label": "Standard Predator (classe MP)",
+      "inventory": "V194",
+      "status": "reprise",
+      "note": "Classe Standard rattachée au modèle du chasseur de campagne.",
+      "sameMask": "game-2001-avp2"
+    },
+    {
+      "id": "game-2001-avp2-mp-heavy",
+      "label": "Heavy Predator (classe MP)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Modèle du sélecteur multijoueur documenté.",
+      "assetId": "game-2001-avp2-heavy"
+    },
+    {
+      "id": "game-2001-avp2-mp-assault",
+      "label": "Assault Predator (classe MP)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Modèle du sélecteur multijoueur documenté.",
+      "assetId": "game-2001-avp2-assault"
+    },
+    {
+      "id": "game-2001-avp2-mp-light",
+      "label": "Light Predator (classe MP)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Modèle du sélecteur multijoueur documenté.",
+      "assetId": "game-2001-avp2-light"
+    },
+    {
+      "id": "game-2002-avp-gba",
+      "label": "Predator (projet annulé)",
+      "inventory": "V194",
+      "status": "projet_annule",
+      "note": "Projet de jeu non commercialisé. Les prototypes ou documents recensés ne permettent pas d’attribuer une coque indépendante."
+    },
+    {
+      "id": "game-2004-predator-mobile",
+      "label": "Predator (mobile)",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2004-avp-elite-mobile",
+      "label": "Predator (mobile)",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2005-avp-3d-mobile",
+      "label": "Predator (mobile 3D)",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2007-avpr-web",
+      "label": "Predator (jeux web promotionnels)",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2007-cr-avp",
+      "label": "Predator (machine japonaise)",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2008-predator-duel",
+      "label": "Predator (mobile)",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2010-avp-dark",
+      "label": "Dark",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Géométrie identifiée dans le jeu et son catalogue de personnages.",
+      "references": [
+        "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/"
+      ]
+    },
+    {
+      "id": "game-2010-avp-claw",
+      "label": "Claw (skin MP)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Géométrie identifiée dans le jeu et son catalogue de personnages.",
+      "references": [
+        "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/"
+      ]
+    },
+    {
+      "id": "game-2010-avp-stalker",
+      "label": "Stalker (skin MP)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Géométrie identifiée dans le jeu et son catalogue de personnages.",
+      "references": [
+        "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/"
+      ]
+    },
+    {
+      "id": "game-2010-avp-hunter",
+      "label": "Hunter (skin MP)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Géométrie identifiée dans le jeu et son catalogue de personnages.",
+      "references": [
+        "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/"
+      ]
+    },
+    {
+      "id": "game-2010-avp-wolf",
+      "label": "Wolf (skin MP)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Géométrie identifiée dans le jeu et son catalogue de personnages.",
+      "references": [
+        "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/"
+      ]
+    },
+    {
+      "id": "game-2010-avp-spartan",
+      "label": "Spartan (Ancien, skin MP)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Géométrie identifiée dans le jeu et son catalogue de personnages.",
+      "references": [
+        "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/"
+      ]
+    },
+    {
+      "id": "game-2010-avp-lord",
+      "label": "Lord (skin MP)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Géométrie identifiée dans le jeu et son catalogue de personnages.",
+      "references": [
+        "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/"
+      ]
+    },
+    {
+      "id": "game-2010-avp-alien-skin",
+      "label": "Alien (skin de précommande)",
+      "inventory": "V194",
+      "status": "paire_livree",
+      "note": "Skin de précommande Serpent/Alien.",
+      "references": [
+        "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/"
+      ]
+    },
+    {
+      "id": "game-2010-avp-elders",
+      "label": "Anciens du tutoriel",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Groupe des Anciens du didacticiel. Aucune autre coque individuellement attribuée et différenciée du sélectionneur dans les références examinées."
+    },
+    {
+      "id": "game-2010-predators-mobile",
+      "label": "Predator jouable",
+      "inventory": "V194",
+      "status": "alias_equipement",
+      "note": "Quatre équipements nommés : Classic, Mr. Black, Falconer, Tracker. Des aperçus de petite taille ne permettent pas de certifier la topologie de chaque rendu mobile.",
+      "equipment": [
+        "Classic",
+        "Mr. Black",
+        "Falconer",
+        "Tracker"
+      ]
+    },
+    {
+      "id": "game-2010-predators-other-mobile",
+      "label": "Predator (autres jeux mobiles/web Predators)",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2013-avp-evolution",
+      "label": "Predator (style Jungle Hunter)",
+      "inventory": "V194",
+      "status": "alias_equipement",
+      "note": "Sept masques d’équipement donnent des noms de designs de cinéma. Les images consultées ne séparent pas une géométrie mobile additionnelle de chacun de ces modèles.",
+      "equipment": [
+        "Classic",
+        "Wolf",
+        "Falconer",
+        "Tracker",
+        "Celtic",
+        "Chopper",
+        "Berserker"
+      ],
+      "references": [
+        "https://avp.fandom.com/wiki/AVP:_Evolution",
+        "https://weyland.fandom.com/wiki/AVP:_Evolution"
+      ]
+    },
+    {
+      "id": "game-2013-avp-evolution-supers",
+      "label": "Super Predators (antagonistes)",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Groupe adverse de Super Predators ; aucune autre coque individuelle attribuée dans cette fiche.",
+      "references": [
+        "https://avp.fandom.com/wiki/AVP:_Evolution",
+        "https://weyland.fandom.com/wiki/AVP:_Evolution"
+      ]
+    },
+    {
+      "id": "game-2014-cod-ghosts",
+      "label": "Predator (série d'élimination)",
+      "inventory": "V194",
+      "status": "personnage_de_film",
+      "note": "Apparition licenciée du chasseur ; la fiche ne décrit aucun masque inédit distinct."
+    },
+    {
+      "id": "game-2015-mkx",
+      "label": "Predator (Hish-Qu-Ten)",
+      "inventory": "V194",
+      "status": "personnage_de_film",
+      "note": "Variantes Hish-Qu-Ten, Hunter et Warrior principalement définies par les aptitudes et équipements ; aucune quatrième coque autonome nommée dans cette fiche."
+    },
+    {
+      "id": "game-2016-pinball-avp",
+      "label": "Jeune Prédateur",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Éléments de plateau et représentation du Jeune Prédateur. Aucune coque détachable distincte attribuée."
+    },
+    {
+      "id": "game-2017-wildlands",
+      "label": "Predator (boss)",
+      "inventory": "V194",
+      "status": "personnage_de_film",
+      "note": "Le Predator du film est le boss et son biomask est un équipement cosmétique. La présentation de la récompense peut inclure des dreadlocks, sans preuve d’une autre coque.",
+      "references": [
+        "https://news.ubisoft.com/en-us/article/5bMAmXswrJeBLSlnoResJT/ghost-recon-wildlands-legendary-movie-monster-the-predator-coming-in-free-dlc"
+      ]
+    },
+    {
+      "id": "game-2018-predator-vr",
+      "label": "Predator (VR)",
+      "inventory": "V194",
+      "status": "source_insuffisante",
+      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+    },
+    {
+      "id": "game-2021-fortnite",
+      "label": "Predator (Jungle Hunter)",
+      "inventory": "V194",
+      "status": "personnage_de_film",
+      "note": "Apparition de Jungle Hunter et option de révéler le visage."
+    },
+    {
+      "id": "game-2025-cod-bo6-predator",
+      "label": "Predator (Opérateur)",
+      "inventory": "V194",
+      "status": "personnage_de_film",
+      "note": "Les opérateurs représentent Jungle Hunter ou Feral et disposent de cosmétiques ; un habillage additionnel ne suffit pas à attester une nouvelle coque géométrique.",
+      "references": [
+        "https://www.callofduty.com/blog/2025/10/call-of-duty-black-ops-6-warzone-zombies-season-06"
+      ]
+    },
+    {
+      "id": "game-2025-cod-bo6-feral",
+      "label": "Feral Predator (Opérateur)",
+      "inventory": "V194",
+      "status": "personnage_de_film",
+      "note": "Les opérateurs représentent Jungle Hunter ou Feral et disposent de cosmétiques ; un habillage additionnel ne suffit pas à attester une nouvelle coque géométrique.",
+      "references": [
+        "https://www.callofduty.com/blog/2025/10/call-of-duty-black-ops-6-warzone-zombies-season-06"
+      ]
+    },
+    {
+      "id": "game-2025-cod-bo6-dek",
+      "label": "Dek (Ultra Skin)",
+      "inventory": "V194",
+      "status": "personnage_de_film",
+      "note": "Cosmétique attribué à Dek par la fiche du projet. Les états portant ou enlevant le casque n’établissent pas à eux seuls une nouvelle forme exclusive au port."
+    },
+    {
+      "id": "game-2026-fortnite-dek",
+      "label": "Dek",
+      "inventory": "V194",
+      "status": "personnage_de_film",
+      "note": "Cosmétique attribué à Dek par la fiche du projet. Les états portant ou enlevant le casque n’établissent pas à eux seuls une nouvelle forme exclusive au port."
+    }
+  ]
+}

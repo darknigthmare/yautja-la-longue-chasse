@@ -6252,6 +6252,134 @@
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-stalker-demi-masque-avp-2010/oldschool/rig.png"
   },
   {
+    "id": "legacy-game-1993-avp-gb",
+    "label": "Dernier de son clan (Game Boy)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Alien vs Predator: The Last of His Clan (Game Boy, 1993)",
+    "source": "https://www.youtube.com/watch?v=CnZyo8mOe5g",
+    "references": [
+      "https://i.ytimg.com/vi/CnZyo8mOe5g/maxres3.jpg",
+      "https://www.game-boy-database.com/screens/117/03.png",
+      "https://www.game-boy-database.com/game-A9-95-USA-1.html"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1993-avp-gb/jeu/F.png",
+        "notes": "Face observée dans l’introduction Game Boy. Acier patiné et couleur proposés par la direction artistique ; la cartouche documente quatre valeurs de gris.",
+        "width": 806,
+        "height": 771
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1993-avp-gb/jeu/rig.png",
+    "placement": {
+      "x": 122.66667,
+      "y": 26.66,
+      "width": 66.66667,
+      "height": 64.0
+    }
+  },
+  {
+    "id": "legacy-game-1993-avp-gb",
+    "label": "Dernier de son clan (Game Boy)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Alien vs Predator: The Last of His Clan (Game Boy, 1993)",
+    "source": "https://www.youtube.com/watch?v=CnZyo8mOe5g",
+    "references": [
+      "https://i.ytimg.com/vi/CnZyo8mOe5g/maxres3.jpg",
+      "https://www.game-boy-database.com/screens/117/03.png",
+      "https://www.game-boy-database.com/game-A9-95-USA-1.html"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1993-avp-gb/oldschool/F.png",
+        "notes": "Face observée dans l’introduction Game Boy. Les tons verts évoquent l’affichage de la Game Boy d’origine.",
+        "width": 806,
+        "height": 775
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1993-avp-gb/oldschool/rig.png",
+    "placement": {
+      "x": 122.66667,
+      "y": 26.66,
+      "width": 66.66667,
+      "height": 64.0
+    }
+  },
+  {
+    "id": "legacy-game-1993-avp-snes",
+    "label": "Vega 4 (Super Nintendo)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Alien vs Predator (Super Nintendo, 1993)",
+    "source": "https://avp.fandom.com/wiki/Alien_vs_Predator_(1993_video_game)",
+    "references": [
+      "https://static.wikia.nocookie.net/avp/images/5/57/AvPScreenshot.png/revision/latest",
+      "https://www.avpcentral.com/alien-vs-predator-snes"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1993-avp-snes/jeu/F.png",
+        "notes": "Face de présentation reconstruite à partir du trois-quarts de la cinématique. Bronze patiné retenu pour la direction artistique du jeu.",
+        "width": 541,
+        "height": 503
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/legacy/game-1993-avp-snes/jeu/angle-reference.png",
+        "notes": "Trois-quarts tourné vers la droite de l’image, d’après la cinématique SNES.  Bronze patiné retenu pour la direction artistique du jeu.",
+        "width": 541,
+        "height": 514
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1993-avp-snes/jeu/rig.png",
+    "placement": {
+      "x": 120.06995,
+      "y": 24.08394,
+      "width": 71.8601,
+      "height": 66.65285
+    }
+  },
+  {
+    "id": "legacy-game-1993-avp-snes",
+    "label": "Vega 4 (Super Nintendo)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Alien vs Predator (Super Nintendo, 1993)",
+    "source": "https://avp.fandom.com/wiki/Alien_vs_Predator_(1993_video_game)",
+    "references": [
+      "https://static.wikia.nocookie.net/avp/images/5/57/AvPScreenshot.png/revision/latest",
+      "https://www.avpcentral.com/alien-vs-predator-snes"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1993-avp-snes/oldschool/F.png",
+        "notes": "Face de présentation reconstruite à partir du trois-quarts de la cinématique. Palette bronze et pixels recréés pour l’hommage à l’édition internationale.",
+        "width": 541,
+        "height": 501
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/legacy/game-1993-avp-snes/oldschool/angle-reference.png",
+        "notes": "Trois-quarts tourné vers la droite de l’image, d’après la cinématique SNES.  Palette bronze et pixels recréés pour l’hommage à l’édition internationale.",
+        "width": 539,
+        "height": 511
+      }
+    ],
+    "rig": "/game/customisation/biomasks/legacy/game-1993-avp-snes/oldschool/rig.png",
+    "placement": {
+      "x": 120.06995,
+      "y": 24.08394,
+      "width": 71.8601,
+      "height": 66.65285
+    }
+  },
+  {
     "id": "legacy-game-1994-arcade-hunter",
     "label": "Hunter · Capcom",
     "edition": "jeu",

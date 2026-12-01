@@ -1,0 +1,1393 @@
+{
+  "totalArchiveRecords": 115,
+  "statuses": {
+    "existant": 48,
+    "documentaire": 20,
+    "ajout": 46,
+    "meme-coque-neca": 1
+  },
+  "newEditions": 92,
+  "totalFiles": 107,
+  "faces": [
+    {
+      "id": "archive-phg-alpha",
+      "edition": "archive-a",
+      "size": [
+        147,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        147,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-alpha",
+      "edition": "archive-b",
+      "size": [
+        147,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        147,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-captured",
+      "edition": "archive-a",
+      "size": [
+        129,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        129,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-captured",
+      "edition": "archive-b",
+      "size": [
+        130,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        130,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-cleopatra",
+      "edition": "archive-a",
+      "size": [
+        141,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        141,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-cleopatra",
+      "edition": "archive-b",
+      "size": [
+        140,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        140,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-cosmetic-arthos",
+      "edition": "archive-a",
+      "size": [
+        176,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        175,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-cosmetic-arthos",
+      "edition": "archive-b",
+      "size": [
+        174,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        173,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-cosmetic-ravager",
+      "edition": "archive-a",
+      "size": [
+        143,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        142,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-cosmetic-ravager",
+      "edition": "archive-b",
+      "size": [
+        138,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        138,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-cosmetic-vex",
+      "edition": "archive-a",
+      "size": [
+        164,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        164,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-cosmetic-vex",
+      "edition": "archive-b",
+      "size": [
+        165,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        165,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-elder",
+      "edition": "archive-a",
+      "size": [
+        163,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        163,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-elder",
+      "edition": "archive-b",
+      "size": [
+        160,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        160,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-exiled",
+      "edition": "archive-a",
+      "size": [
+        126,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        126,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-exiled",
+      "edition": "archive-b",
+      "size": [
+        125,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        125,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_11",
+      "edition": "archive-a",
+      "size": [
+        148,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        145,
+        189
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_11",
+      "edition": "archive-b",
+      "size": [
+        158,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        157,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_12",
+      "edition": "archive-a",
+      "size": [
+        152,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        150,
+        189
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_12",
+      "edition": "archive-b",
+      "size": [
+        147,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        147,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_16",
+      "edition": "archive-a",
+      "size": [
+        160,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        157,
+        189
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_16",
+      "edition": "archive-b",
+      "size": [
+        156,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        156,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_17",
+      "edition": "archive-a",
+      "size": [
+        155,
+        192
+      ],
+      "solidBounds": [
+        3,
+        2,
+        153,
+        189
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_17",
+      "edition": "archive-b",
+      "size": [
+        169,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        169,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_21",
+      "edition": "archive-a",
+      "size": [
+        160,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        157,
+        189
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_21",
+      "edition": "archive-b",
+      "size": [
+        146,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        146,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_23",
+      "edition": "archive-a",
+      "size": [
+        161,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        159,
+        190
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_23",
+      "edition": "archive-b",
+      "size": [
+        145,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        145,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_detox",
+      "edition": "archive-a",
+      "size": [
+        171,
+        192
+      ],
+      "solidBounds": [
+        3,
+        3,
+        168,
+        189
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_detox",
+      "edition": "archive-b",
+      "size": [
+        161,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        161,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_14",
+      "edition": "archive-a",
+      "size": [
+        160,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        157,
+        189
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_14",
+      "edition": "archive-b",
+      "size": [
+        141,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        141,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_kawaii",
+      "edition": "archive-a",
+      "size": [
+        170,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        167,
+        189
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-predator_kawaii",
+      "edition": "archive-b",
+      "size": [
+        165,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        165,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-lava-planet-series-10",
+      "edition": "archive-a",
+      "size": [
+        162,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        162,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-lava-planet-series-10",
+      "edition": "archive-b",
+      "size": [
+        163,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        162,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-hive-wars-series-10",
+      "edition": "archive-a",
+      "size": [
+        140,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        140,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-hive-wars-series-10",
+      "edition": "archive-b",
+      "size": [
+        140,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        140,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-clan-leader-toyfair-2016",
+      "edition": "archive-a",
+      "size": [
+        103,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        103,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-clan-leader-toyfair-2016",
+      "edition": "archive-b",
+      "size": [
+        107,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        106,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-viper-series-12",
+      "edition": "archive-a",
+      "size": [
+        133,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        133,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-viper-series-12",
+      "edition": "archive-b",
+      "size": [
+        133,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        133,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-golden-angel-horned-2018",
+      "edition": "archive-a",
+      "size": [
+        156,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        154,
+        190
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-golden-angel-horned-2018",
+      "edition": "archive-b",
+      "size": [
+        148,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        148,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-golden-angel-smooth-2018",
+      "edition": "archive-a",
+      "size": [
+        142,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        142,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-golden-angel-smooth-2018",
+      "edition": "archive-b",
+      "size": [
+        141,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        141,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-stalker-kenner-series-16",
+      "edition": "archive-a",
+      "size": [
+        120,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        120,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-stalker-kenner-series-16",
+      "edition": "archive-b",
+      "size": [
+        121,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        121,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-ahab-ultimate-2017",
+      "edition": "archive-a",
+      "size": [
+        147,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        147,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-ahab-ultimate-2017",
+      "edition": "archive-b",
+      "size": [
+        148,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        148,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-ambush-convention-exclusive-2015",
+      "edition": "archive-a",
+      "size": [
+        121,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        121,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-ambush-convention-exclusive-2015",
+      "edition": "archive-b",
+      "size": [
+        121,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        121,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-ancient-warrior-series-15-2016",
+      "edition": "archive-a",
+      "size": [
+        126,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        126,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-ancient-warrior-series-15-2016",
+      "edition": "archive-b",
+      "size": [
+        126,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        126,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-armored-combat-lost-series-11-2013",
+      "edition": "archive-a",
+      "size": [
+        155,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        154,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-armored-combat-lost-series-11-2013",
+      "edition": "archive-b",
+      "size": [
+        157,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        157,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-batman-vs-predator-2019",
+      "edition": "archive-a",
+      "size": [
+        135,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        135,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-batman-vs-predator-2019",
+      "edition": "archive-b",
+      "size": [
+        133,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        133,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-big-red-series-7-2012",
+      "edition": "archive-a",
+      "size": [
+        128,
+        192
+      ],
+      "solidBounds": [
+        2,
+        3,
+        125,
+        190
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-big-red-series-7-2012",
+      "edition": "archive-b",
+      "size": [
+        139,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        139,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-broken-tusk-series-18-2017",
+      "edition": "archive-a",
+      "size": [
+        157,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        157,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-broken-tusk-series-18-2017",
+      "edition": "archive-b",
+      "size": [
+        153,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        153,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-cracked-tusk-series-13-2015",
+      "edition": "archive-a",
+      "size": [
+        138,
+        192
+      ],
+      "solidBounds": [
+        1,
+        1,
+        138,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-cracked-tusk-series-13-2015",
+      "edition": "archive-b",
+      "size": [
+        138,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        137,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-dark-horse-25th-anniversary-2015",
+      "edition": "archive-a",
+      "size": [
+        189,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        189,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-dark-horse-25th-anniversary-2015",
+      "edition": "archive-b",
+      "size": [
+        188,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        188,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-elder-avp-series-17-2016",
+      "edition": "archive-a",
+      "size": [
+        133,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        133,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-elder-avp-series-17-2016",
+      "edition": "archive-b",
+      "size": [
+        132,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        132,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-ghost-series-16-2016",
+      "edition": "archive-a",
+      "size": [
+        127,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        127,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-ghost-series-16-2016",
+      "edition": "archive-b",
+      "size": [
+        132,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        132,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-guardian-lost-tribe-ultimate-2021",
+      "edition": "archive-a",
+      "size": [
+        126,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        126,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-guardian-lost-tribe-ultimate-2021",
+      "edition": "archive-b",
+      "size": [
+        126,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        126,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-jungle-demon-quarter-scale-2017",
+      "edition": "archive-a",
+      "size": [
+        142,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        142,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-jungle-demon-quarter-scale-2017",
+      "edition": "archive-b",
+      "size": [
+        143,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        142,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-machiko-series-18-2017",
+      "edition": "archive-a",
+      "size": [
+        149,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        149,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-machiko-series-18-2017",
+      "edition": "archive-b",
+      "size": [
+        150,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        150,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-renegade-series-13-2015",
+      "edition": "archive-a",
+      "size": [
+        171,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        170,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-renegade-series-13-2015",
+      "edition": "archive-b",
+      "size": [
+        168,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        168,
+        191
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-scavage-series-13-2015",
+      "edition": "archive-a",
+      "size": [
+        143,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        143,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-scavage-series-13-2015",
+      "edition": "archive-b",
+      "size": [
+        145,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        144,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-spiked-tail-series-16-2016",
+      "edition": "archive-a",
+      "size": [
+        115,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        114,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-spiked-tail-series-16-2016",
+      "edition": "archive-b",
+      "size": [
+        114,
+        192
+      ],
+      "solidBounds": [
+        1,
+        0,
+        114,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-stalker-lost-tribe-ultimate-2021",
+      "edition": "archive-a",
+      "size": [
+        132,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        132,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-stalker-lost-tribe-ultimate-2021",
+      "edition": "archive-b",
+      "size": [
+        130,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        130,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-temple-guard-series-15-2016",
+      "edition": "archive-a",
+      "size": [
+        153,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        153,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-temple-guard-series-15-2016",
+      "edition": "archive-b",
+      "size": [
+        152,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        152,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-wasp-dead-end-series-11-2013",
+      "edition": "archive-a",
+      "size": [
+        138,
+        192
+      ],
+      "solidBounds": [
+        2,
+        2,
+        136,
+        190
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-neca-wasp-dead-end-series-11-2013",
+      "edition": "archive-b",
+      "size": [
+        137,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        137,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-falconer-2021",
+      "edition": "archive-a",
+      "size": [
+        136,
+        192
+      ],
+      "solidBounds": [
+        0,
+        1,
+        136,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-falconer-2021",
+      "edition": "archive-b",
+      "size": [
+        134,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        134,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-scar-huntingparty3",
+      "edition": "archive-a",
+      "size": [
+        125,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        125,
+        192
+      ],
+      "medianAlpha": 255.0
+    },
+    {
+      "id": "archive-phg-scar-huntingparty3",
+      "edition": "archive-b",
+      "size": [
+        126,
+        192
+      ],
+      "solidBounds": [
+        0,
+        0,
+        126,
+        192
+      ],
+      "medianAlpha": 255.0
+    }
+  ]
+}

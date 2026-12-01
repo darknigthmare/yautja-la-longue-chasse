@@ -1184,6 +1184,22 @@
       135.02,
       57
     ],
+    "mask-edition-legacy-game-1993-avp-gb-jeu": [
+      133.517,
+      57
+    ],
+    "mask-edition-legacy-game-1993-avp-gb-oldschool": [
+      133.517,
+      57
+    ],
+    "mask-edition-legacy-game-1993-avp-snes-jeu": [
+      132.215,
+      57
+    ],
+    "mask-edition-legacy-game-1993-avp-snes-oldschool": [
+      132.215,
+      57
+    ],
     "mask-edition-legacy-game-1994-arcade-hunter-jeu": [
       130.731,
       57
@@ -1514,7 +1530,7 @@
     ],
     "mask-edition-archive-neca-lasershot-ultimate-2019-archive-b": [
       130.57,
-      58
+      59
     ],
     "mask-edition-archive-neca-shaman-ultimate-2022-archive-a": [
       133.99,
@@ -1554,6 +1570,374 @@
     ],
     "mask-edition-archive-neca-armored-lost-ultimate-2020-archive-b": [
       131.15,
+      57
+    ],
+    "mask-edition-archive-phg-alpha-archive-a": [
+      131.838,
+      57
+    ],
+    "mask-edition-archive-phg-alpha-archive-b": [
+      131.838,
+      57
+    ],
+    "mask-edition-archive-phg-captured-archive-a": [
+      127.429,
+      57
+    ],
+    "mask-edition-archive-phg-captured-archive-b": [
+      127.429,
+      57
+    ],
+    "mask-edition-archive-phg-cleopatra-archive-a": [
+      133.875,
+      57
+    ],
+    "mask-edition-archive-phg-cleopatra-archive-b": [
+      133.875,
+      57
+    ],
+    "mask-edition-archive-phg-cosmetic-arthos-archive-a": [
+      132.485,
+      57
+    ],
+    "mask-edition-archive-phg-cosmetic-arthos-archive-b": [
+      132.485,
+      57
+    ],
+    "mask-edition-archive-phg-cosmetic-ravager-archive-a": [
+      133.678,
+      57
+    ],
+    "mask-edition-archive-phg-cosmetic-ravager-archive-b": [
+      133.678,
+      57
+    ],
+    "mask-edition-archive-phg-cosmetic-vex-archive-a": [
+      133.28,
+      57
+    ],
+    "mask-edition-archive-phg-cosmetic-vex-archive-b": [
+      133.28,
+      57
+    ],
+    "mask-edition-archive-phg-elder-archive-a": [
+      131.86,
+      57
+    ],
+    "mask-edition-archive-phg-elder-archive-b": [
+      131.86,
+      57
+    ],
+    "mask-edition-archive-phg-exiled-archive-a": [
+      135.765,
+      57
+    ],
+    "mask-edition-archive-phg-exiled-archive-b": [
+      135.765,
+      57
+    ],
+    "mask-edition-archive-predator_11-archive-a": [
+      132.925,
+      57
+    ],
+    "mask-edition-archive-predator_11-archive-b": [
+      132.925,
+      57
+    ],
+    "mask-edition-archive-predator_12-archive-a": [
+      134.28,
+      56
+    ],
+    "mask-edition-archive-predator_12-archive-b": [
+      134.28,
+      56
+    ],
+    "mask-edition-archive-predator_16-archive-a": [
+      132.215,
+      57
+    ],
+    "mask-edition-archive-predator_16-archive-b": [
+      132.215,
+      57
+    ],
+    "mask-edition-archive-predator_17-archive-a": [
+      133.642,
+      57
+    ],
+    "mask-edition-archive-predator_17-archive-b": [
+      133.642,
+      57
+    ],
+    "mask-edition-archive-predator_21-archive-a": [
+      133.865,
+      57
+    ],
+    "mask-edition-archive-predator_21-archive-b": [
+      133.865,
+      57
+    ],
+    "mask-edition-archive-predator_23-archive-a": [
+      132.925,
+      57
+    ],
+    "mask-edition-archive-predator_23-archive-b": [
+      132.925,
+      57
+    ],
+    "mask-edition-archive-predator_detox-archive-a": [
+      129.694,
+      57
+    ],
+    "mask-edition-archive-predator_detox-archive-b": [
+      129.694,
+      57
+    ],
+    "mask-edition-archive-predator_14-archive-a": [
+      138.274,
+      57
+    ],
+    "mask-edition-archive-predator_14-archive-b": [
+      138.274,
+      57
+    ],
+    "mask-edition-archive-predator_kawaii-archive-a": [
+      134.377,
+      57
+    ],
+    "mask-edition-archive-predator_kawaii-archive-b": [
+      134.377,
+      57
+    ],
+    "mask-edition-archive-neca-lava-planet-series-10-archive-a": [
+      133.618,
+      57
+    ],
+    "mask-edition-archive-neca-lava-planet-series-10-archive-b": [
+      133.618,
+      57
+    ],
+    "mask-edition-archive-neca-hive-wars-series-10-archive-a": [
+      125.026,
+      57
+    ],
+    "mask-edition-archive-neca-hive-wars-series-10-archive-b": [
+      125.026,
+      57
+    ],
+    "mask-edition-archive-neca-clan-leader-toyfair-2016-archive-a": [
+      134.417,
+      57
+    ],
+    "mask-edition-archive-neca-clan-leader-toyfair-2016-archive-b": [
+      134.417,
+      57
+    ],
+    "mask-edition-archive-neca-viper-series-12-archive-a": [
+      135.765,
+      57
+    ],
+    "mask-edition-archive-neca-viper-series-12-archive-b": [
+      135.765,
+      57
+    ],
+    "mask-edition-archive-neca-golden-angel-horned-2018-archive-a": [
+      134.612,
+      57
+    ],
+    "mask-edition-archive-neca-golden-angel-horned-2018-archive-b": [
+      134.612,
+      57
+    ],
+    "mask-edition-archive-neca-golden-angel-smooth-2018-archive-a": [
+      135.345,
+      58
+    ],
+    "mask-edition-archive-neca-golden-angel-smooth-2018-archive-b": [
+      135.345,
+      58
+    ],
+    "mask-edition-archive-neca-stalker-kenner-series-16-archive-a": [
+      134.984,
+      57
+    ],
+    "mask-edition-archive-neca-stalker-kenner-series-16-archive-b": [
+      134.984,
+      57
+    ],
+    "mask-edition-archive-neca-ahab-ultimate-2017-archive-a": [
+      132.215,
+      57
+    ],
+    "mask-edition-archive-neca-ahab-ultimate-2017-archive-b": [
+      132.215,
+      57
+    ],
+    "mask-edition-archive-neca-ambush-convention-exclusive-2015-archive-a": [
+      135.765,
+      58
+    ],
+    "mask-edition-archive-neca-ambush-convention-exclusive-2015-archive-b": [
+      135.765,
+      58
+    ],
+    "mask-edition-archive-neca-ancient-warrior-series-15-2016-archive-a": [
+      137.12,
+      57
+    ],
+    "mask-edition-archive-neca-ancient-warrior-series-15-2016-archive-b": [
+      137.12,
+      57
+    ],
+    "mask-edition-archive-neca-armored-combat-lost-series-11-2013-archive-a": [
+      134.975,
+      57
+    ],
+    "mask-edition-archive-neca-armored-combat-lost-series-11-2013-archive-b": [
+      134.975,
+      57
+    ],
+    "mask-edition-archive-neca-batman-vs-predator-2019-archive-a": [
+      133.28,
+      57
+    ],
+    "mask-edition-archive-neca-batman-vs-predator-2019-archive-b": [
+      133.28,
+      57
+    ],
+    "mask-edition-archive-neca-big-red-series-7-2012-archive-a": [
+      132.646,
+      57
+    ],
+    "mask-edition-archive-neca-big-red-series-7-2012-archive-b": [
+      132.646,
+      57
+    ],
+    "mask-edition-archive-neca-broken-tusk-series-18-2017-archive-a": [
+      132.57,
+      57
+    ],
+    "mask-edition-archive-neca-broken-tusk-series-18-2017-archive-b": [
+      132.57,
+      57
+    ],
+    "mask-edition-archive-neca-cracked-tusk-series-13-2015-archive-a": [
+      135.009,
+      57
+    ],
+    "mask-edition-archive-neca-cracked-tusk-series-13-2015-archive-b": [
+      135.009,
+      57
+    ],
+    "mask-edition-archive-neca-dark-horse-25th-anniversary-2015-archive-a": [
+      131.062,
+      57
+    ],
+    "mask-edition-archive-neca-dark-horse-25th-anniversary-2015-archive-b": [
+      131.062,
+      57
+    ],
+    "mask-edition-archive-neca-elder-avp-series-17-2016-archive-a": [
+      135.765,
+      57
+    ],
+    "mask-edition-archive-neca-elder-avp-series-17-2016-archive-b": [
+      135.765,
+      57
+    ],
+    "mask-edition-archive-neca-ghost-series-16-2016-archive-a": [
+      136.765,
+      56
+    ],
+    "mask-edition-archive-neca-ghost-series-16-2016-archive-b": [
+      136.765,
+      56
+    ],
+    "mask-edition-archive-neca-guardian-lost-tribe-ultimate-2021-archive-a": [
+      136.411,
+      57
+    ],
+    "mask-edition-archive-neca-guardian-lost-tribe-ultimate-2021-archive-b": [
+      136.411,
+      57
+    ],
+    "mask-edition-archive-neca-jungle-demon-quarter-scale-2017-archive-a": [
+      133.25,
+      57
+    ],
+    "mask-edition-archive-neca-jungle-demon-quarter-scale-2017-archive-b": [
+      133.25,
+      57
+    ],
+    "mask-edition-archive-neca-machiko-series-18-2017-archive-a": [
+      132.925,
+      57
+    ],
+    "mask-edition-archive-neca-machiko-series-18-2017-archive-b": [
+      132.925,
+      57
+    ],
+    "mask-edition-archive-neca-renegade-series-13-2015-archive-a": [
+      130.739,
+      57
+    ],
+    "mask-edition-archive-neca-renegade-series-13-2015-archive-b": [
+      130.739,
+      57
+    ],
+    "mask-edition-archive-neca-scavage-series-13-2015-archive-a": [
+      134.345,
+      57
+    ],
+    "mask-edition-archive-neca-scavage-series-13-2015-archive-b": [
+      134.345,
+      57
+    ],
+    "mask-edition-archive-neca-spiked-tail-series-16-2016-archive-a": [
+      133.912,
+      57
+    ],
+    "mask-edition-archive-neca-spiked-tail-series-16-2016-archive-b": [
+      133.912,
+      57
+    ],
+    "mask-edition-archive-neca-stalker-lost-tribe-ultimate-2021-archive-a": [
+      130.89,
+      57
+    ],
+    "mask-edition-archive-neca-stalker-lost-tribe-ultimate-2021-archive-b": [
+      130.89,
+      57
+    ],
+    "mask-edition-archive-neca-temple-guard-series-15-2016-archive-a": [
+      130.795,
+      57
+    ],
+    "mask-edition-archive-neca-temple-guard-series-15-2016-archive-b": [
+      130.795,
+      57
+    ],
+    "mask-edition-archive-neca-wasp-dead-end-series-11-2013-archive-a": [
+      129.786,
+      57
+    ],
+    "mask-edition-archive-neca-wasp-dead-end-series-11-2013-archive-b": [
+      129.786,
+      57
+    ],
+    "mask-edition-archive-phg-falconer-2021-archive-a": [
+      133.09,
+      57
+    ],
+    "mask-edition-archive-phg-falconer-2021-archive-b": [
+      133.09,
+      57
+    ],
+    "mask-edition-archive-phg-scar-huntingparty3-archive-a": [
+      135.055,
+      57
+    ],
+    "mask-edition-archive-phg-scar-huntingparty3-archive-b": [
+      135.055,
       57
     ]
   }

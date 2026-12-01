@@ -40,10 +40,10 @@
       "biomask-necalaser-lasershot-kenner-neca"
     ],
     "placement": {
-      "x": 120.26897,
-      "y": 10.24897,
-      "width": 71.46207,
-      "height": 87.3931
+      "x": 120.25,
+      "y": 9.9,
+      "width": 71.5,
+      "height": 88.0
     },
     "views": [
       {
@@ -96,10 +96,10 @@
       "biomask-necaother-shaman-lost-tribe"
     ],
     "placement": {
-      "x": 122.0,
-      "y": 8.0,
-      "width": 68.0,
-      "height": 96.0
+      "x": 121.97561,
+      "y": 7.57317,
+      "width": 68.04878,
+      "height": 96.78049
     },
     "views": [
       {
@@ -152,10 +152,10 @@
       "biomask-necalost-warrior-lost-tribe"
     ],
     "placement": {
-      "x": 123.668,
-      "y": 7.5416,
-      "width": 64.664,
-      "height": 90.624
+      "x": 123.64516,
+      "y": 7.11452,
+      "width": 64.70968,
+      "height": 91.35484
     },
     "views": [
       {
@@ -208,10 +208,10 @@
       "biomask-necalost-scout-lost-tribe"
     ],
     "placement": {
-      "x": 121.35172,
-      "y": 14.15517,
-      "width": 69.29655,
-      "height": 84.74483
+      "x": 121.36986,
+      "y": 14.4726,
+      "width": 69.26027,
+      "height": 84.16438
     },
     "views": [
       {
@@ -264,10 +264,10 @@
       "official-v181-biomask-mr-black-forme-exacte-de-masque-phg"
     ],
     "placement": {
-      "x": 121.40164,
-      "y": 3.49016,
-      "width": 69.19672,
-      "height": 99.14754
+      "x": 121.37603,
+      "y": 3.01901,
+      "width": 69.24793,
+      "height": 99.96694
     },
     "views": [
       {
@@ -288,9 +288,6 @@
     "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/lostavp-attachment-68693-photo.jpg",
     "references": [],
     "rig": "/game/customisation/biomasks/archives/neca-armored-lost-ultimate-2020/a-rig.png",
-    "officialIds": [
-      "v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca"
-    ],
     "placement": {
       "x": 118.95122,
       "y": 20.95854,
@@ -316,20 +313,2395 @@
     "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/lostavp-attachment-68693-photo.jpg",
     "references": [],
     "rig": "/game/customisation/biomasks/archives/neca-armored-lost-ultimate-2020/b-rig.png",
-    "officialIds": [
-      "v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca"
-    ],
     "placement": {
-      "x": 118.9,
-      "y": 19.97,
-      "width": 74.2,
-      "height": 67.2
+      "x": 118.95122,
+      "y": 20.95854,
+      "width": 74.09756,
+      "height": 65.56098
     },
     "views": [
       {
         "view": "F",
         "file": "/game/biomasks-lots40-20261113/phg/neca-armored-lost-ultimate-2020.png",
         "notes": "Figurine NECA. Vue isolée de l’édition d’archive.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-alpha",
+    "label": "Alpha (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Alpha (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-alpha/a-rig.png",
+    "placement": {
+      "x": 121.5,
+      "y": 15.43878,
+      "width": 69.0,
+      "height": 90.12245
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/originals/phg-alpha.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-phg-alpha",
+    "label": "Alpha (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Alpha (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-alpha/b-rig.png",
+    "placement": {
+      "x": 121.5,
+      "y": 15.43878,
+      "width": 69.0,
+      "height": 90.12245
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/phg/phg-alpha.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-phg-captured",
+    "label": "Captured (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Captured (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-captured/a-rig.png",
+    "placement": {
+      "x": 118.18,
+      "y": 14.19674,
+      "width": 61.0,
+      "height": 90.7907
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/originals/phg-captured.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1199,
+        "height": 1312
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-captured",
+    "label": "Captured (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Captured (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-captured/b-rig.png",
+    "placement": {
+      "x": 118.18,
+      "y": 14.19674,
+      "width": 61.0,
+      "height": 90.7907
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/phg/phg-captured.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-cleopatra",
+    "label": "Cleopatra (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Cleopatra (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-cleopatra/a-rig.png",
+    "placement": {
+      "x": 125.32,
+      "y": 9.08213,
+      "width": 59.0,
+      "height": 80.34043
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/originals/phg-cleopatra.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1192,
+        "height": 1319
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-cleopatra",
+    "label": "Cleopatra (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Cleopatra (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-cleopatra/b-rig.png",
+    "placement": {
+      "x": 125.32,
+      "y": 9.08213,
+      "width": 59.0,
+      "height": 80.34043
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/phg/phg-cleopatra.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-cosmetic-arthos",
+    "label": "Arthos",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Arthos",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-cosmetic-arthos/a-rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 18.83818,
+      "width": 67.0,
+      "height": 73.09091
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/originals/phg-cosmetic-arthos.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-cosmetic-arthos",
+    "label": "Arthos",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Arthos",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-cosmetic-arthos/b-rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 18.83818,
+      "width": 67.0,
+      "height": 73.09091
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/phg/phg-cosmetic-arthos.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-cosmetic-ravager",
+    "label": "Ravager",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Ravager",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-cosmetic-ravager/a-rig.png",
+    "placement": {
+      "x": 124.38,
+      "y": 11.38559,
+      "width": 62.0,
+      "height": 83.24476
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/originals/phg-cosmetic-ravager.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-cosmetic-ravager",
+    "label": "Ravager",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Ravager",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-cosmetic-ravager/b-rig.png",
+    "placement": {
+      "x": 124.38,
+      "y": 11.38559,
+      "width": 62.0,
+      "height": 83.24476
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/phg/phg-cosmetic-ravager.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-cosmetic-vex",
+    "label": "Vex",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Vex",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-cosmetic-vex/a-rig.png",
+    "placement": {
+      "x": 124.0,
+      "y": 18.54098,
+      "width": 64.0,
+      "height": 74.92683
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/originals/phg-cosmetic-vex.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-cosmetic-vex",
+    "label": "Vex",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Vex",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-cosmetic-vex/b-rig.png",
+    "placement": {
+      "x": 124.0,
+      "y": 18.54098,
+      "width": 64.0,
+      "height": 74.92683
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/phg/phg-cosmetic-vex.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-elder",
+    "label": "Elder (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Elder (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-elder/a-rig.png",
+    "placement": {
+      "x": 122.0,
+      "y": 13.24209,
+      "width": 68.0,
+      "height": 80.09816
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/originals/phg-elder.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-elder",
+    "label": "Elder (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Elder (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-elder/b-rig.png",
+    "placement": {
+      "x": 122.0,
+      "y": 13.24209,
+      "width": 68.0,
+      "height": 80.09816
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/phg/phg-elder.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-exiled",
+    "label": "Exiled (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Exiled (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-exiled/a-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 3.17429,
+      "width": 57.0,
+      "height": 86.85714
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/originals/phg-exiled.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1069,
+        "height": 1472
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-exiled",
+    "label": "Exiled (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Exiled (PHG)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-exiled/b-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 3.17429,
+      "width": 57.0,
+      "height": 86.85714
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-dual-20261113/phg/phg-exiled.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_11",
+    "label": "Modern Predator",
+    "edition": "archive-a",
+    "editionLabel": "OldSchool · icône de portage",
+    "work": "Modern Predator",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_11.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_11/a-rig.png",
+    "placement": {
+      "x": 122.59091,
+      "y": 8.31818,
+      "width": 67.27273,
+      "height": 87.27273
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/predator_11/a-face.png",
+        "notes": "Silhouette découpée dans l’icône monochrome d’origine. Les dreadlocks et le fond noir de l’icône ont été retirés.",
+        "width": 136,
+        "height": 176
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_11",
+    "label": "Modern Predator",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Modern Predator",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_11.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_11/b-rig.png",
+    "placement": {
+      "x": 122.59091,
+      "y": 8.31818,
+      "width": 67.27273,
+      "height": 87.27273
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/predator_11.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_12",
+    "label": "Abyss",
+    "edition": "archive-a",
+    "editionLabel": "OldSchool · icône de portage",
+    "work": "Abyss",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_12.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_12/a-rig.png",
+    "placement": {
+      "x": 123.13514,
+      "y": 10.30757,
+      "width": 65.72973,
+      "height": 83.02703
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/predator_12/a-face.png",
+        "notes": "Silhouette découpée dans l’icône monochrome d’origine. Les dreadlocks et le fond noir de l’icône ont été retirés.",
+        "width": 137,
+        "height": 173
+      }
+    ],
+    "officialIds": [
+      "v184-masks-biomask-abyss-biomask-phg"
+    ]
+  },
+  {
+    "id": "archive-predator_12",
+    "label": "Abyss",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Abyss",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_12.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_12/b-rig.png",
+    "placement": {
+      "x": 123.13514,
+      "y": 10.30757,
+      "width": 65.72973,
+      "height": 83.02703
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/predator_12.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
+    "officialIds": [
+      "v184-masks-biomask-abyss-biomask-phg"
+    ]
+  },
+  {
+    "id": "archive-predator_16",
+    "label": "Cyclone",
+    "edition": "archive-a",
+    "editionLabel": "OldSchool · icône de portage",
+    "work": "Cyclone",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_16.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_16/a-rig.png",
+    "placement": {
+      "x": 121.63548,
+      "y": 11.94445,
+      "width": 69.16129,
+      "height": 82.99355
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/predator_16/a-face.png",
+        "notes": "Silhouette découpée dans l’icône monochrome d’origine. Les dreadlocks et le fond noir de l’icône ont été retirés.",
+        "width": 138,
+        "height": 166
+      }
+    ],
+    "officialIds": [
+      "v184-masks-biomask-cyclone-biomask-phg"
+    ]
+  },
+  {
+    "id": "archive-predator_16",
+    "label": "Cyclone",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Cyclone",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_16.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_16/b-rig.png",
+    "placement": {
+      "x": 121.63548,
+      "y": 11.94445,
+      "width": 69.16129,
+      "height": 82.99355
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/predator_16.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
+    "officialIds": [
+      "v184-masks-biomask-cyclone-biomask-phg"
+    ]
+  },
+  {
+    "id": "archive-predator_17",
+    "label": "Vapor",
+    "edition": "archive-a",
+    "editionLabel": "OldSchool · icône de portage",
+    "work": "Vapor",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_17.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_17/a-rig.png",
+    "placement": {
+      "x": 123.15232,
+      "y": 14.4751,
+      "width": 65.69536,
+      "height": 81.37748
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/predator_17/a-face.png",
+        "notes": "Silhouette découpée dans l’icône monochrome d’origine. Les dreadlocks et le fond noir de l’icône ont été retirés.",
+        "width": 135,
+        "height": 167
+      }
+    ],
+    "officialIds": [
+      "v184-masks-biomask-vapor-biomask-phg"
+    ]
+  },
+  {
+    "id": "archive-predator_17",
+    "label": "Vapor",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Vapor",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_17.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_17/b-rig.png",
+    "placement": {
+      "x": 123.15232,
+      "y": 14.4751,
+      "width": 65.69536,
+      "height": 81.37748
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/predator_17.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
+    "officialIds": [
+      "v184-masks-biomask-vapor-biomask-phg"
+    ]
+  },
+  {
+    "id": "archive-predator_21",
+    "label": "Fray",
+    "edition": "archive-a",
+    "editionLabel": "OldSchool · icône de portage",
+    "work": "Fray",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_21.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_21/a-rig.png",
+    "placement": {
+      "x": 122.66667,
+      "y": 11.88333,
+      "width": 66.66667,
+      "height": 80.0
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/predator_21/a-face.png",
+        "notes": "Silhouette découpée dans l’icône monochrome d’origine. Les dreadlocks et le fond noir de l’icône ont été retirés.",
+        "width": 158,
+        "height": 190
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_21",
+    "label": "Fray",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Fray",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_21.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_21/b-rig.png",
+    "placement": {
+      "x": 122.66667,
+      "y": 11.88333,
+      "width": 66.66667,
+      "height": 80.0
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/predator_21.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1246,
+        "height": 1262
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_23",
+    "label": "Remnant",
+    "edition": "archive-a",
+    "editionLabel": "OldSchool · icône de portage",
+    "work": "Remnant",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_23.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_23/a-rig.png",
+    "placement": {
+      "x": 122.67197,
+      "y": 12.97134,
+      "width": 66.65605,
+      "height": 79.49045
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/predator_23/a-face.png",
+        "notes": "Silhouette découpée dans l’icône monochrome d’origine. Les dreadlocks et le fond noir de l’icône ont été retirés.",
+        "width": 151,
+        "height": 180
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_23",
+    "label": "Remnant",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Remnant",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_23.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_23/b-rig.png",
+    "placement": {
+      "x": 122.67197,
+      "y": 12.97134,
+      "width": 66.65605,
+      "height": 79.49045
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/predator_23.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1247,
+        "height": 1261
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_detox",
+    "label": "Detox",
+    "edition": "archive-a",
+    "editionLabel": "OldSchool · icône de portage",
+    "work": "Detox",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_detox.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_detox/a-rig.png",
+    "placement": {
+      "x": 117.6018,
+      "y": 15.6976,
+      "width": 76.79641,
+      "height": 86.22754
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/predator_detox/a-face.png",
+        "notes": "Silhouette découpée dans l’icône monochrome d’origine. Les dreadlocks et le fond noir de l’icône ont été retirés.",
+        "width": 133,
+        "height": 149
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_detox",
+    "label": "Detox",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Detox",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_detox.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_detox/b-rig.png",
+    "placement": {
+      "x": 117.6018,
+      "y": 15.6976,
+      "width": 76.79641,
+      "height": 86.22754
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/predator_detox.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_14",
+    "label": "City Hunter of 97",
+    "edition": "archive-a",
+    "editionLabel": "OldSchool · icône de portage",
+    "work": "City Hunter of 97",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_14.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_14/a-rig.png",
+    "placement": {
+      "x": 124.2,
+      "y": 11.828,
+      "width": 64.0,
+      "height": 76.8
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/predator_14/a-face.png",
+        "notes": "Silhouette découpée dans l’icône monochrome d’origine. Les dreadlocks et le fond noir de l’icône ont été retirés.",
+        "width": 130,
+        "height": 156
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_14",
+    "label": "City Hunter of 97",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "City Hunter of 97",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_14.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_14/b-rig.png",
+    "placement": {
+      "x": 124.2,
+      "y": 11.828,
+      "width": 64.0,
+      "height": 76.8
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/predator_14.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_kawaii",
+    "label": "Kawaii Phoenix",
+    "edition": "archive-a",
+    "editionLabel": "OldSchool · icône de portage",
+    "work": "Kawaii Phoenix",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_kawaii.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_kawaii/a-rig.png",
+    "placement": {
+      "x": 119.13253,
+      "y": 11.52265,
+      "width": 73.73494,
+      "height": 83.27711
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/predator_kawaii/a-face.png",
+        "notes": "Silhouette découpée dans l’icône monochrome d’origine. Les dreadlocks et le fond noir de l’icône ont été retirés.",
+        "width": 164,
+        "height": 185
+      }
+    ]
+  },
+  {
+    "id": "archive-predator_kawaii",
+    "label": "Kawaii Phoenix",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Kawaii Phoenix",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_kawaii.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/predator_kawaii/b-rig.png",
+    "placement": {
+      "x": 119.13253,
+      "y": 11.52265,
+      "width": 73.73494,
+      "height": 83.27711
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/predator_kawaii.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-lava-planet-series-10",
+    "label": "Lava Planet · NECA Series10",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Lava Planet · NECA Series10",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/LP-pred-1.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-lava-planet-series-10/a-rig.png",
+    "placement": {
+      "x": 124.0,
+      "y": 16.50593,
+      "width": 64.0,
+      "height": 75.85185
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/originals/neca-lava-planet-series-10.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1266,
+        "height": 1243
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-lava-planet-series-10",
+    "label": "Lava Planet · NECA Series10",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Lava Planet · NECA Series10",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/LP-pred-1.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-lava-planet-series-10/b-rig.png",
+    "placement": {
+      "x": 124.0,
+      "y": 16.50593,
+      "width": 64.0,
+      "height": 75.85185
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/neca-lava-planet-series-10.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1266,
+        "height": 1243
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-hive-wars-series-10",
+    "label": "Hive Wars · NECA Series10",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Hive Wars · NECA Series10",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/HW-pred-3.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-hive-wars-series-10/a-rig.png",
+    "placement": {
+      "x": 114.6,
+      "y": 6.56171,
+      "width": 69.0,
+      "height": 94.62857
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/originals/neca-hive-wars-series-10.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1262,
+        "height": 1246
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-hive-wars-series-10",
+    "label": "Hive Wars · NECA Series10",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Hive Wars · NECA Series10",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/HW-pred-3.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-hive-wars-series-10/b-rig.png",
+    "placement": {
+      "x": 114.6,
+      "y": 6.56171,
+      "width": 69.0,
+      "height": 94.62857
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/neca-hive-wars-series-10.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1262,
+        "height": 1246
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-clan-leader-toyfair-2016",
+    "label": "Clan Leader · NECA ToyFair2016",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Clan Leader · NECA ToyFair2016",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/clan-leader-toyfair.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-clan-leader-toyfair-2016/a-rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": -18.08951,
+      "width": 62.0,
+      "height": 115.57282
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/originals/neca-clan-leader-toyfair-2016.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-clan-leader-toyfair-2016",
+    "label": "Clan Leader · NECA ToyFair2016",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Clan Leader · NECA ToyFair2016",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/clan-leader-toyfair.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-clan-leader-toyfair-2016/b-rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": -18.08951,
+      "width": 62.0,
+      "height": 115.57282
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/neca-clan-leader-toyfair-2016.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-viper-series-12",
+    "label": "Viper · NECA Series12",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Viper · NECA Series12",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/viper-catalog.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-viper-series-12/a-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 15.24286,
+      "width": 57.0,
+      "height": 82.28571
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/originals/neca-viper-series-12.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1122,
+        "height": 1402
+      }
+    ],
+    "officialIds": [
+      "v182-viper-masque-accessoire-viper-biomask-amovible"
+    ]
+  },
+  {
+    "id": "archive-neca-viper-series-12",
+    "label": "Viper · NECA Series12",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Viper · NECA Series12",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/viper-catalog.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-viper-series-12/b-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 15.24286,
+      "width": 57.0,
+      "height": 82.28571
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/neca-viper-series-12.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1122,
+        "height": 1402
+      }
+    ],
+    "officialIds": [
+      "v182-viper-masque-accessoire-viper-biomask-amovible"
+    ]
+  },
+  {
+    "id": "archive-neca-golden-angel-horned-2018",
+    "label": "Golden Angel · NECA2018 · coque cornue",
+    "edition": "archive-a",
+    "editionLabel": "Figurine · hommage",
+    "work": "Golden Angel · NECA2018 · coque cornue",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/golden-angel-3.jpg",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/89bc6542dc4626252c77cf5cd5f93f9db46b3569/public/game/biomasks-expansion-20261113/references/neca-golden-angel-horned-2018/golden-angel-4.jpg"
+    ],
+    "rig": "/game/customisation/biomasks/archives/neca-golden-angel-horned-2018/a-rig.png",
+    "placement": {
+      "x": 121.45595,
+      "y": 3.60719,
+      "width": 72.39216,
+      "height": 89.09804
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/neca-golden-angel-horned-2018/a-face.png",
+        "notes": "Découpe de la coque photographiée par le fabricant. Éclairage et angle du cliché conservés.",
+        "width": 197,
+        "height": 242
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-golden-angel-horned-2018",
+    "label": "Golden Angel · NECA2018 · coque cornue",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Golden Angel · NECA2018 · coque cornue",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/golden-angel-3.jpg",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/89bc6542dc4626252c77cf5cd5f93f9db46b3569/public/game/biomasks-expansion-20261113/references/neca-golden-angel-horned-2018/golden-angel-4.jpg"
+    ],
+    "rig": "/game/customisation/biomasks/archives/neca-golden-angel-horned-2018/b-rig.png",
+    "placement": {
+      "x": 121.45595,
+      "y": 3.60719,
+      "width": 72.39216,
+      "height": 89.09804
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/neca-golden-angel-horned-2018/b-face.png",
+        "notes": "Adaptation frontale réalisée d’après la photographie du fabricant. Les reflets et la profondeur ont été interprétés.",
+        "width": 928,
+        "height": 1202
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-golden-angel-smooth-2018",
+    "label": "Golden Angel · NECA2018 · coque lisse",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Golden Angel · NECA2018 · coque lisse",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/golden-angel-7.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-golden-angel-smooth-2018/a-rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 11.01268,
+      "width": 61.0,
+      "height": 82.47887
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/originals/neca-golden-angel-smooth-2018.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1198,
+        "height": 1313
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-golden-angel-smooth-2018",
+    "label": "Golden Angel · NECA2018 · coque lisse",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Golden Angel · NECA2018 · coque lisse",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/golden-angel-7.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-golden-angel-smooth-2018/b-rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 11.01268,
+      "width": 61.0,
+      "height": 82.47887
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-expansion-20261113/phg/neca-golden-angel-smooth-2018.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1198,
+        "height": 1313
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-stalker-kenner-series-16",
+    "label": "Stalker · NECA KennerSeries16",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Stalker · NECA KennerSeries16",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-neutral-20261113/references/neca/att-1200x-51534_stalker_predator1-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-stalker-kenner-series-16/a-rig.png",
+    "placement": {
+      "x": 126.5,
+      "y": 6.692,
+      "width": 59.0,
+      "height": 94.4
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-neutral-20261113/originals/neca-stalker-kenner-series-16.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1275,
+        "height": 1234
+      }
+    ],
+    "officialIds": [
+      "v185-stalker-kenner-glow-masque-accessoire-stalker-kenner-biomask-amovible"
+    ]
+  },
+  {
+    "id": "archive-neca-stalker-kenner-series-16",
+    "label": "Stalker · NECA KennerSeries16",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Stalker · NECA KennerSeries16",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-neutral-20261113/references/neca/att-1200x-51534_stalker_predator1-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-stalker-kenner-series-16/b-rig.png",
+    "placement": {
+      "x": 126.5,
+      "y": 6.692,
+      "width": 59.0,
+      "height": 94.4
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-neutral-20261113/phg/neca-stalker-kenner-series-16.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1275,
+        "height": 1233
+      }
+    ],
+    "officialIds": [
+      "v185-stalker-kenner-glow-masque-accessoire-stalker-kenner-biomask-amovible"
+    ]
+  },
+  {
+    "id": "archive-neca-ahab-ultimate-2017",
+    "label": "Ahab · NECA Ultimate2017",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Ahab · NECA Ultimate2017",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-neutral-20261113/references/neca/ahab-ultimate-front.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-ahab-ultimate-2017/a-rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 10.61918,
+      "width": 67.0,
+      "height": 87.5102
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-neutral-20261113/originals/neca-ahab-ultimate-2017.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1402,
+        "height": 1122
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-ahab-ultimate-2017",
+    "label": "Ahab · NECA Ultimate2017",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Ahab · NECA Ultimate2017",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-neutral-20261113/references/neca/ahab-ultimate-front.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-ahab-ultimate-2017/b-rig.png",
+    "placement": {
+      "x": 122.5,
+      "y": 10.61918,
+      "width": 67.0,
+      "height": 87.5102
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-neutral-20261113/phg/neca-ahab-ultimate-2017.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1402,
+        "height": 1122
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-ambush-convention-exclusive-2015",
+    "label": "Ambush · NECA Convention2015",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA licensed Kenner mail-away tribute",
+    "source": "https://store.necaonline.com/blogs/news/2015-summer-convention-and-retail-exclusives-roundup-1?_pos=1&_sid=98cb25021&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-ambush-convention-exclusive-2015/a-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 13.46793,
+      "width": 57.0,
+      "height": 90.44628
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-ambush-convention-exclusive-2015.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-ambush-convention-exclusive-2015",
+    "label": "Ambush · NECA Convention2015",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA licensed Kenner mail-away tribute",
+    "source": "https://store.necaonline.com/blogs/news/2015-summer-convention-and-retail-exclusives-roundup-1?_pos=1&_sid=98cb25021&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-ambush-convention-exclusive-2015/b-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 13.46793,
+      "width": 57.0,
+      "height": 90.44628
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-ambush-convention-exclusive-2015.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-ancient-warrior-series-15-2016",
+    "label": "Ancient Warrior · NECA Series15 2016",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Alien vs. Predator (2004)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/avp15-final-56080-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-ancient-warrior-series-15-2016/a-rig.png",
+    "placement": {
+      "x": 128.0,
+      "y": 11.00667,
+      "width": 56.0,
+      "height": 85.33333
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-ancient-warrior-series-15-2016.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-ancient-warrior-series-15-2016",
+    "label": "Ancient Warrior · NECA Series15 2016",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Alien vs. Predator (2004)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/avp15-final-56080-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-ancient-warrior-series-15-2016/b-rig.png",
+    "placement": {
+      "x": 128.0,
+      "y": 11.00667,
+      "width": 56.0,
+      "height": 85.33333
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-ancient-warrior-series-15-2016.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-armored-combat-lost-series-11-2013",
+    "label": "Armored Combat Lost · NECA Series11",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA original expansion of Lost Tribe Predator design",
+    "source": "https://store.necaonline.com/blogs/behind-the-scenes/predators-action-figure-extravaganza-series-11-photo-shoot-plus-news-on-s12-and-s13?_pos=1&_sid=07c8f9518&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-armored-combat-lost-series-11-2013/a-rig.png",
+    "placement": {
+      "x": 126.0,
+      "y": 17.3929,
+      "width": 60.0,
+      "height": 74.32258
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-armored-combat-lost-series-11-2013.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1388,
+        "height": 1133
+      }
+    ],
+    "officialIds": [
+      "v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca"
+    ]
+  },
+  {
+    "id": "archive-neca-armored-combat-lost-series-11-2013",
+    "label": "Armored Combat Lost · NECA Series11",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA original expansion of Lost Tribe Predator design",
+    "source": "https://store.necaonline.com/blogs/behind-the-scenes/predators-action-figure-extravaganza-series-11-photo-shoot-plus-news-on-s12-and-s13?_pos=1&_sid=07c8f9518&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-armored-combat-lost-series-11-2013/b-rig.png",
+    "placement": {
+      "x": 126.0,
+      "y": 17.3929,
+      "width": 60.0,
+      "height": 74.32258
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-armored-combat-lost-series-11-2013.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1388,
+        "height": 1133
+      }
+    ],
+    "officialIds": [
+      "v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca"
+    ]
+  },
+  {
+    "id": "archive-neca-batman-vs-predator-2019",
+    "label": "Batman vs. Predator · figurine NECA 2019",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Batman Versus Predator1991 DC/Dark Horse mini-series, explicitly named by publisher",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/batman-predator-18.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-batman-vs-predator-2019/a-rig.png",
+    "placement": {
+      "x": 124.0,
+      "y": 10.43778,
+      "width": 64.0,
+      "height": 91.02222
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-batman-vs-predator-2019.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1263,
+        "height": 1246
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-batman-vs-predator-2019",
+    "label": "Batman vs. Predator · figurine NECA 2019",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Batman Versus Predator1991 DC/Dark Horse mini-series, explicitly named by publisher",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/batman-predator-18.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-batman-vs-predator-2019/b-rig.png",
+    "placement": {
+      "x": 124.0,
+      "y": 10.43778,
+      "width": 64.0,
+      "height": 91.02222
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-batman-vs-predator-2019.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1059,
+        "height": 1485
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-big-red-series-7-2012",
+    "label": "Big Red · NECA Series7 2012",
+    "edition": "archive-a",
+    "editionLabel": "Figurine · hommage",
+    "work": "Batman: Dead End (2003)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/edition-6-photo.jpg",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/89bc6542dc4626252c77cf5cd5f93f9db46b3569/public/game/biomasks-lots40-20261113/references/neca-big-red-series-7-2012/01-edition-6-photo.jpg"
+    ],
+    "rig": "/game/customisation/biomasks/archives/neca-big-red-series-7-2012/a-rig.png",
+    "placement": {
+      "x": 122.62439,
+      "y": 3.58293,
+      "width": 62.43902,
+      "height": 93.65854
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/neca-big-red-series-7-2012/a-face.png",
+        "notes": "Découpe de la coque photographiée par le fabricant. Éclairage et angle du cliché conservés.",
+        "width": 104,
+        "height": 156
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-big-red-series-7-2012",
+    "label": "Big Red · NECA Series7 2012",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Batman: Dead End (2003)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/edition-6-photo.jpg",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/89bc6542dc4626252c77cf5cd5f93f9db46b3569/public/game/biomasks-lots40-20261113/references/neca-big-red-series-7-2012/01-edition-6-photo.jpg"
+    ],
+    "rig": "/game/customisation/biomasks/archives/neca-big-red-series-7-2012/b-rig.png",
+    "placement": {
+      "x": 122.62439,
+      "y": 3.58293,
+      "width": 62.43902,
+      "height": 93.65854
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/neca-big-red-series-7-2012/b-face.png",
+        "notes": "Adaptation frontale réalisée d’après la photographie du fabricant. Les reflets et la profondeur ont été interprétés.",
+        "width": 770,
+        "height": 1062
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-broken-tusk-series-18-2017",
+    "label": "Broken Tusk · figurine NECA série 18",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA Predator Series18 Broken Tusk 2017; licensed comic adaptation, not original panel proof",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/broken-pkg-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-broken-tusk-series-18-2017/a-rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 14.49338,
+      "width": 66.0,
+      "height": 80.71338
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-broken-tusk-series-18-2017.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-broken-tusk-series-18-2017",
+    "label": "Broken Tusk · figurine NECA série 18",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA Predator Series18 Broken Tusk 2017; licensed comic adaptation, not original panel proof",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/broken-pkg-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-broken-tusk-series-18-2017/b-rig.png",
+    "placement": {
+      "x": 123.0,
+      "y": 14.49338,
+      "width": 66.0,
+      "height": 80.71338
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-broken-tusk-series-18-2017.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-cracked-tusk-series-13-2015",
+    "label": "Cracked Tusk · NECA Series13 (2015)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA Kenner Expanded Universe tribute",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13?_pos=1&_sid=5b5e0f831&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-cracked-tusk-series-13-2015/a-rig.png",
+    "placement": {
+      "x": 126.0,
+      "y": 13.75217,
+      "width": 60.0,
+      "height": 83.47826
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-cracked-tusk-series-13-2015.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1426,
+        "height": 1103
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-cracked-tusk-series-13-2015",
+    "label": "Cracked Tusk · NECA Series13 (2015)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA Kenner Expanded Universe tribute",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13?_pos=1&_sid=5b5e0f831&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-cracked-tusk-series-13-2015/b-rig.png",
+    "placement": {
+      "x": 126.0,
+      "y": 13.75217,
+      "width": 60.0,
+      "height": 83.47826
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-cracked-tusk-series-13-2015.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1426,
+        "height": 1103
+      }
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-dark-horse-25th-anniversary-2015",
+    "label": "Predator Dark Horse · 25e anniversaire NECA",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA 25th Anniversary Dark Horse Comic Book Predator2015",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/comic25-book-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-dark-horse-25th-anniversary-2015/a-rig.png",
+    "placement": {
+      "x": 120.5,
+      "y": 22.2727,
+      "width": 71.0,
+      "height": 72.12698
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-dark-horse-25th-anniversary-2015.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1303,
+        "height": 1207
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-dark-horse-25th-anniversary-2015",
+    "label": "Predator Dark Horse · 25e anniversaire NECA",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA 25th Anniversary Dark Horse Comic Book Predator2015",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/comic25-book-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-dark-horse-25th-anniversary-2015/b-rig.png",
+    "placement": {
+      "x": 120.5,
+      "y": 22.2727,
+      "width": 71.0,
+      "height": 72.12698
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-dark-horse-25th-anniversary-2015.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1303,
+        "height": 1207
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-elder-avp-series-17-2016",
+    "label": "Elder AVP · NECA Series17 2016",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Alien vs. Predator (2004)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/elder-avp-att58246-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-elder-avp-series-17-2016/a-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 14.42,
+      "width": 57.0,
+      "height": 82.28571
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-elder-avp-series-17-2016.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-elder-avp-series-17-2016",
+    "label": "Elder AVP · NECA Series17 2016",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Alien vs. Predator (2004)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/elder-avp-att58246-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-elder-avp-series-17-2016/b-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 14.42,
+      "width": 57.0,
+      "height": 82.28571
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-elder-avp-series-17-2016.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-ghost-series-16-2016",
+    "label": "Ghost · NECA Series16 (2016)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA Kenner tribute",
+    "source": "http://necaonline.com/2016/10/closer-look-predator-series-16-action-figures-a-kenner-tribute/1200x-51535_ghost_predator1/",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-ghost-series-16-2016/a-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 9.6578,
+      "width": 57.0,
+      "height": 86.17323
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-ghost-series-16-2016.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1024,
+        "height": 1536
+      }
+    ],
+    "officialIds": [
+      "v185-ghost-kenner-series16-masque-accessoire-ghost-kenner-biomask-amovible"
+    ]
+  },
+  {
+    "id": "archive-neca-ghost-series-16-2016",
+    "label": "Ghost · NECA Series16 (2016)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA Kenner tribute",
+    "source": "http://necaonline.com/2016/10/closer-look-predator-series-16-action-figures-a-kenner-tribute/1200x-51535_ghost_predator1/",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-ghost-series-16-2016/b-rig.png",
+    "placement": {
+      "x": 127.5,
+      "y": 9.6578,
+      "width": 57.0,
+      "height": 86.17323
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-ghost-series-16-2016.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1312,
+        "height": 1199
+      }
+    ],
+    "officialIds": [
+      "v185-ghost-kenner-series16-masque-accessoire-ghost-kenner-biomask-amovible"
+    ]
+  },
+  {
+    "id": "archive-neca-guardian-lost-tribe-ultimate-2021",
+    "label": "Guardian/Gort · NECA Ultimate2021",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Predator 2 (1990)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/attachment-70142-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-guardian-lost-tribe-ultimate-2021/a-rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": 3.81429,
+      "width": 62.0,
+      "height": 94.47619
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-guardian-lost-tribe-ultimate-2021.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-guardian-lost-tribe-ultimate-2021",
+    "label": "Guardian/Gort · NECA Ultimate2021",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Predator 2 (1990)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/attachment-70142-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-guardian-lost-tribe-ultimate-2021/b-rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": 3.81429,
+      "width": 62.0,
+      "height": 94.47619
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-guardian-lost-tribe-ultimate-2021.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-jungle-demon-quarter-scale-2017",
+    "label": "Jungle Demon · NECA1/4 (2017)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Predator1987 film licensed30th Anniversary toy edition",
+    "source": "http://necaonline.com/2017/05/predator-14-scale-action-figure-jungle-demon-30th-anniversary/51568-jungle-demon1/",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-jungle-demon-quarter-scale-2017/a-rig.png",
+    "placement": {
+      "x": 123.5,
+      "y": 9.52535,
+      "width": 65.0,
+      "height": 87.88732
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-jungle-demon-quarter-scale-2017.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1261,
+        "height": 1247
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-jungle-demon-quarter-scale-2017",
+    "label": "Jungle Demon · NECA1/4 (2017)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Predator1987 film licensed30th Anniversary toy edition",
+    "source": "http://necaonline.com/2017/05/predator-14-scale-action-figure-jungle-demon-30th-anniversary/51568-jungle-demon1/",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-jungle-demon-quarter-scale-2017/b-rig.png",
+    "placement": {
+      "x": 123.5,
+      "y": 9.52535,
+      "width": 65.0,
+      "height": 87.88732
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-jungle-demon-quarter-scale-2017.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1261,
+        "height": 1247
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-machiko-series-18-2017",
+    "label": "Machiko · figurine NECA série 18",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA Predator Series18 Machiko 2017; licensed comic adaptation, not original panel proof",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/machiko-pkg-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-machiko-series-18-2017/a-rig.png",
+    "placement": {
+      "x": 123.5,
+      "y": 12.75772,
+      "width": 65.0,
+      "height": 83.75839
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-machiko-series-18-2017.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1264,
+        "height": 1244
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-machiko-series-18-2017",
+    "label": "Machiko · figurine NECA série 18",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA Predator Series18 Machiko 2017; licensed comic adaptation, not original panel proof",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/machiko-pkg-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-machiko-series-18-2017/b-rig.png",
+    "placement": {
+      "x": 123.5,
+      "y": 12.75772,
+      "width": 65.0,
+      "height": 83.75839
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-machiko-series-18-2017.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1265,
+        "height": 1244
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-renegade-series-13-2015",
+    "label": "Renegade — NECA Series13 2015",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA Series13 Renegade2015 retail catalogue edition, source-view only",
+    "source": "https://necaonline.com/wp-content/uploads/2015/03/1300x-Renegade1.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-renegade-series-13-2015/a-rig.png",
+    "placement": {
+      "x": 120.0,
+      "y": 14.42,
+      "width": 72.0,
+      "height": 80.84211
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-renegade-series-13-2015.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-renegade-series-13-2015",
+    "label": "Renegade — NECA Series13 2015",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA Series13 Renegade2015 retail catalogue edition, source-view only",
+    "source": "https://necaonline.com/wp-content/uploads/2015/03/1300x-Renegade1.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-renegade-series-13-2015/b-rig.png",
+    "placement": {
+      "x": 120.0,
+      "y": 14.42,
+      "width": 72.0,
+      "height": 80.84211
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-renegade-series-13-2015.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-scavage-series-13-2015",
+    "label": "Scavage · NECA Series13 (2015)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA Kenner Expanded Universe tribute",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13?_pos=1&_sid=5b5e0f831&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-scavage-series-13-2015/a-rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 12.17776,
+      "width": 61.0,
+      "height": 81.9021
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-scavage-series-13-2015.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
+    "officialIds": [
+      "v182-kenner13-masque-accessoire-scavage-biomask-amovible"
+    ]
+  },
+  {
+    "id": "archive-neca-scavage-series-13-2015",
+    "label": "Scavage · NECA Series13 (2015)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA Kenner Expanded Universe tribute",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13?_pos=1&_sid=5b5e0f831&_ss=r",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-scavage-series-13-2015/b-rig.png",
+    "placement": {
+      "x": 125.5,
+      "y": 12.17776,
+      "width": 61.0,
+      "height": 81.9021
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-scavage-series-13-2015.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
+    "officialIds": [
+      "v182-kenner13-masque-accessoire-scavage-biomask-amovible"
+    ]
+  },
+  {
+    "id": "archive-neca-spiked-tail-series-16-2016",
+    "label": "Spiked Tail · NECA Series16 (2016)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "NECA Kenner Expanded Universe tribute",
+    "source": "http://necaonline.com/2016/10/closer-look-predator-series-16-action-figures-a-kenner-tribute/1200x-51533_spiked-tail1/",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-spiked-tail-series-16-2016/a-rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": -1.60783,
+      "width": 62.0,
+      "height": 103.51304
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-spiked-tail-series-16-2016.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1129,
+        "height": 1393
+      }
+    ],
+    "officialIds": [
+      "v185-spiked-tail-kenner-masque-accessoire-spiked-tail-biomask-orne-de-pointes"
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-spiked-tail-series-16-2016",
+    "label": "Spiked Tail · NECA Series16 (2016)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "NECA Kenner Expanded Universe tribute",
+    "source": "http://necaonline.com/2016/10/closer-look-predator-series-16-action-figures-a-kenner-tribute/1200x-51533_spiked-tail1/",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-spiked-tail-series-16-2016/b-rig.png",
+    "placement": {
+      "x": 125.0,
+      "y": -1.60783,
+      "width": 62.0,
+      "height": 103.51304
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-spiked-tail-series-16-2016.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1129,
+        "height": 1393
+      }
+    ],
+    "officialIds": [
+      "v185-spiked-tail-kenner-masque-accessoire-spiked-tail-biomask-orne-de-pointes"
+    ],
+    "openMandibles": true
+  },
+  {
+    "id": "archive-neca-stalker-lost-tribe-ultimate-2021",
+    "label": "Stalker Lost Tribe · NECA Ultimate2021",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Predator 2 (1990)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/lostavp-attachment-70159-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-stalker-lost-tribe-ultimate-2021/a-rig.png",
+    "placement": {
+      "x": 121.9,
+      "y": 9.09636,
+      "width": 62.0,
+      "height": 90.18182
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-stalker-lost-tribe-ultimate-2021.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-stalker-lost-tribe-ultimate-2021",
+    "label": "Stalker Lost Tribe · NECA Ultimate2021",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Predator 2 (1990)",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/lostavp-attachment-70159-photo.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-stalker-lost-tribe-ultimate-2021/b-rig.png",
+    "placement": {
+      "x": 121.9,
+      "y": 9.09636,
+      "width": 62.0,
+      "height": 90.18182
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-stalker-lost-tribe-ultimate-2021.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-temple-guard-series-15-2016",
+    "label": "Temple Guard Predator",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Alien vs. Predator (2004)",
+    "source": "https://necaonline.com/2016/04/closer-look-predator-series-15-action-figures/",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-temple-guard-series-15-2016/a-rig.png",
+    "placement": {
+      "x": 120.5,
+      "y": 8.82314,
+      "width": 71.0,
+      "height": 89.09804
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/neca-temple-guard-series-15-2016.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-temple-guard-series-15-2016",
+    "label": "Temple Guard Predator",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Alien vs. Predator (2004)",
+    "source": "https://necaonline.com/2016/04/closer-look-predator-series-15-action-figures/",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/neca-temple-guard-series-15-2016/b-rig.png",
+    "placement": {
+      "x": 120.5,
+      "y": 8.82314,
+      "width": 71.0,
+      "height": 89.09804
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/neca-temple-guard-series-15-2016.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-wasp-dead-end-series-11-2013",
+    "label": "Wasp · NECA Series11",
+    "edition": "archive-a",
+    "editionLabel": "Figurine · hommage",
+    "work": "Batman: Dead End (fan film),licensed NECA adaptation",
+    "source": "https://store.necaonline.com/blogs/behind-the-scenes/predators-action-figure-extravaganza-series-11-photo-shoot-plus-news-on-s12-and-s13?_pos=1&_sid=07c8f9518&_ss=r",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/89bc6542dc4626252c77cf5cd5f93f9db46b3569/public/game/biomasks-lots40-20261113/references/neca-wasp-dead-end-series-11-2013/02-Wasp5.jpg"
+    ],
+    "rig": "/game/customisation/biomasks/archives/neca-wasp-dead-end-series-11-2013/a-rig.png",
+    "placement": {
+      "x": 120.16815,
+      "y": 8.3563,
+      "width": 62.35556,
+      "height": 86.75556
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/neca-wasp-dead-end-series-11-2013/a-face.png",
+        "notes": "Découpe de la coque photographiée par le fabricant. Éclairage et angle du cliché conservés.",
+        "width": 154,
+        "height": 214
+      }
+    ]
+  },
+  {
+    "id": "archive-neca-wasp-dead-end-series-11-2013",
+    "label": "Wasp · NECA Series11",
+    "edition": "archive-b",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Batman: Dead End (fan film),licensed NECA adaptation",
+    "source": "https://store.necaonline.com/blogs/behind-the-scenes/predators-action-figure-extravaganza-series-11-photo-shoot-plus-news-on-s12-and-s13?_pos=1&_sid=07c8f9518&_ss=r",
+    "references": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/89bc6542dc4626252c77cf5cd5f93f9db46b3569/public/game/biomasks-lots40-20261113/references/neca-wasp-dead-end-series-11-2013/02-Wasp5.jpg"
+    ],
+    "rig": "/game/customisation/biomasks/archives/neca-wasp-dead-end-series-11-2013/b-rig.png",
+    "placement": {
+      "x": 120.16815,
+      "y": 8.3563,
+      "width": 62.35556,
+      "height": 86.75556
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/archives/neca-wasp-dead-end-series-11-2013/b-face.png",
+        "notes": "Adaptation frontale réalisée d’après la photographie du fabricant. Les reflets et la profondeur ont été interprétés.",
+        "width": 850,
+        "height": 1194
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-falconer-2021",
+    "label": "Falconer — PHG2021 publisher view (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Predator:HuntingGrounds",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-falconer-2021-publisher.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-falconer-2021/a-rig.png",
+    "placement": {
+      "x": 124.68,
+      "y": 16.28353,
+      "width": 58.0,
+      "height": 81.88235
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/phg-falconer-2021.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1199,
+        "height": 1312
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-falconer-2021",
+    "label": "Falconer — PHG2021 publisher view (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Predator:HuntingGrounds",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-falconer-2021-publisher.jpg",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-falconer-2021/b-rig.png",
+    "placement": {
+      "x": 124.68,
+      "y": 16.28353,
+      "width": 58.0,
+      "height": 81.88235
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/phg-falconer-2021.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "width": 1199,
+        "height": 1312
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-scar-huntingparty3",
+    "label": "Scar — PHG HuntingParty3 publisher view (PHG)",
+    "edition": "archive-a",
+    "editionLabel": "Archive · étude A",
+    "work": "Predator:HuntingGrounds",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-hunting-party-3.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-scar-huntingparty3/a-rig.png",
+    "placement": {
+      "x": 126.5,
+      "y": 8.84432,
+      "width": 59.0,
+      "height": 90.624
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/originals/phg-scar-huntingparty3.png",
+        "notes": "Étude A de l’archive existante, silhouette détachée sur fond transparent.",
+        "width": 1254,
+        "height": 1254
+      }
+    ]
+  },
+  {
+    "id": "archive-phg-scar-huntingparty3",
+    "label": "Scar — PHG HuntingParty3 publisher view (PHG)",
+    "edition": "archive-b",
+    "editionLabel": "Archive · étude B",
+    "work": "Predator:HuntingGrounds",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-hunting-party-3.png",
+    "references": [],
+    "rig": "/game/customisation/biomasks/archives/phg-scar-huntingparty3/b-rig.png",
+    "placement": {
+      "x": 126.5,
+      "y": 8.84432,
+      "width": 59.0,
+      "height": 90.624
+    },
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/biomasks-lots40-20261113/phg/phg-scar-huntingparty3.png",
+        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
         "width": 1254,
         "height": 1254
       }

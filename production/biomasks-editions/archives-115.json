@@ -1,0 +1,1190 @@
+[
+  {
+    "archiveId": "concept-v133-glypic",
+    "label": "Biomask concept · Glypic",
+    "status": "existant",
+    "modelIds": [
+      "concept-v133-glypic"
+    ],
+    "reason": "Concept original V133, même identifiant de coque dans le jeu.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx"
+  },
+  {
+    "archiveId": "concept-v133-instinct",
+    "label": "Biomask concept · Instinct",
+    "status": "existant",
+    "modelIds": [
+      "concept-v133-instinct"
+    ],
+    "reason": "Concept original V133, même identifiant de coque dans le jeu.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx"
+  },
+  {
+    "archiveId": "concept-v133-nova",
+    "label": "Biomask concept · Nova",
+    "status": "existant",
+    "modelIds": [
+      "concept-v133-nova"
+    ],
+    "reason": "Concept original V133, même identifiant de coque dans le jeu.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx"
+  },
+  {
+    "archiveId": "concept-v133-paroxysm",
+    "label": "Biomask concept · Paroxysm",
+    "status": "existant",
+    "modelIds": [
+      "concept-v133-paroxysm"
+    ],
+    "reason": "Concept original V133, même identifiant de coque dans le jeu.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx"
+  },
+  {
+    "archiveId": "concept-v133-requiem",
+    "label": "Biomask concept · Requiem",
+    "status": "existant",
+    "modelIds": [
+      "concept-v133-requiem"
+    ],
+    "reason": "Concept original V133, même identifiant de coque dans le jeu.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx"
+  },
+  {
+    "archiveId": "concept-v133-tyrant",
+    "label": "Biomask concept · Tyrant",
+    "status": "existant",
+    "modelIds": [
+      "concept-v133-tyrant"
+    ],
+    "reason": "Concept original V133, même identifiant de coque dans le jeu.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx"
+  },
+  {
+    "archiveId": "concept-v133-warlord",
+    "label": "Biomask concept · Warlord",
+    "status": "existant",
+    "modelIds": [
+      "concept-v133-warlord"
+    ],
+    "reason": "Concept original V133, même identifiant de coque dans le jeu.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx"
+  },
+  {
+    "archiveId": "legacy-elder-project",
+    "label": "Elder V3 original",
+    "status": "existant",
+    "modelIds": [
+      "elder"
+    ],
+    "reason": "Même Elder original V3 du projet.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/production/Yautja_PHG_Personnalisation_Audit_Production_V137.xlsx"
+  },
+  {
+    "archiveId": "mask-feral-screen-original",
+    "label": "Crâne du Ravin",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Le crâne du Ravin est un original du projet. Le long museau et la mandibule visible sont représentés de trois quarts. Aucun frontal identifié dans cette archive.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/app/game/biomaskCatalogueV62.ts"
+  },
+  {
+    "archiveId": "mk-01-jungle",
+    "label": "Jungle Hunter",
+    "status": "existant",
+    "modelIds": [
+      "jungle"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-02-city",
+    "label": "City Hunter",
+    "status": "existant",
+    "modelIds": [
+      "city"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-03-scar",
+    "label": "Scar",
+    "status": "existant",
+    "modelIds": [
+      "scar"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-04-celtic",
+    "label": "Celtic",
+    "status": "existant",
+    "modelIds": [
+      "celtic"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-05-chopper",
+    "label": "Chopper",
+    "status": "existant",
+    "modelIds": [
+      "chopper"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-06-wolf",
+    "label": "Wolf",
+    "status": "existant",
+    "modelIds": [
+      "wolf"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-07-feral",
+    "label": "Feral",
+    "status": "existant",
+    "modelIds": [
+      "feral"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-08-boar",
+    "label": "Boar",
+    "status": "existant",
+    "modelIds": [
+      "boar"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-09-snake",
+    "label": "Snake",
+    "status": "existant",
+    "modelIds": [
+      "snake"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-10-falconer",
+    "label": "Falconer",
+    "status": "existant",
+    "modelIds": [
+      "falconer"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-11-berserker",
+    "label": "Berserker",
+    "status": "existant",
+    "modelIds": [
+      "berserker"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-12-fugitive",
+    "label": "Fugitive",
+    "status": "existant",
+    "modelIds": [
+      "fugitive"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-13-dek",
+    "label": "Dek",
+    "status": "existant",
+    "modelIds": [
+      "dek"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-14-enforcer",
+    "label": "Enforcer",
+    "status": "existant",
+    "modelIds": [
+      "enforcer"
+    ],
+    "reason": "Même modèle nommé dans le catalogue natif.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-23-samurai",
+    "label": "samurai",
+    "status": "existant",
+    "modelIds": [
+      "figure-biomask-necasamurai-samurai-phg-neca"
+    ],
+    "reason": "Samurai PHG/NECA est déjà proposé dans les deux éditions de figurine.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-24-viking",
+    "label": "viking",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Les deux rendus montrent le casque tourné. Le biomask du film Killer of Killers appartient à une autre œuvre.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-25-valkyrie",
+    "label": "valkyrie",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Valkyrie PHG est identifiable mais une branche de la couronne passe derrière le front en trois quarts. Le côté opposé ne peut pas être délimité sur ces deux études.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-30-emissary",
+    "label": "emissary",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Les protections jugales et la plaque centrale sont vues de trois quarts. La fiche PHG d’Emissary qualifie elle-même la vue de partielle.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "mk-35-mr-black",
+    "label": "mr black",
+    "status": "existant",
+    "modelIds": [
+      "archive-phg-mr-black-2021"
+    ],
+    "reason": "Mr. Black et Berserker désignent le même chasseur de Predators. La fiche PHG 2021 possède ses deux études portables.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-alpha",
+    "label": "Alpha (PHG)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-alpha"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-captured",
+    "label": "Captured (PHG)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-captured"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cleopatra",
+    "label": "Cleopatra (PHG)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-cleopatra"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-arthos",
+    "label": "Arthos",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-cosmetic-arthos"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-eclipse",
+    "label": "Eclipse",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-eclipse"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-immortal",
+    "label": "Immortal",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-immortal"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-inferno",
+    "label": "Inferno",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-inferno"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-journeyman",
+    "label": "Journeyman",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-journeyman"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-nocturne",
+    "label": "Nocturne",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-nocturne"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-phalanx",
+    "label": "Phalanx",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-phalanx"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-phoenix",
+    "label": "Phoenix",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-phoenix"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-plague",
+    "label": "Plague",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-plague"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-prophet",
+    "label": "Prophet",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg10-prophet"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-ravager",
+    "label": "Ravager",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-cosmetic-ravager"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-vex",
+    "label": "Vex",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-cosmetic-vex"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-cosmetic-wretch",
+    "label": "Wretch",
+    "status": "existant",
+    "modelIds": [
+      "phg-biomask-phg14-wretch"
+    ],
+    "reason": "Cosmétique PHG nommé, présent sous son identifiant de patch.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-elder",
+    "label": "Elder (PHG)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-elder"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "phg-exiled",
+    "label": "Exiled (PHG)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-exiled"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/docs/campagne/BIBLE_DE_CAMPAGNE.md"
+  },
+  {
+    "archiveId": "predator_11",
+    "label": "Modern Predator",
+    "status": "ajout",
+    "modelIds": [
+      "archive-predator_11"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_11.png"
+  },
+  {
+    "archiveId": "predator_12",
+    "label": "Abyss",
+    "status": "ajout",
+    "modelIds": [
+      "archive-predator_12"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_12.png"
+  },
+  {
+    "archiveId": "predator_16",
+    "label": "Cyclone",
+    "status": "ajout",
+    "modelIds": [
+      "archive-predator_16"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_16.png"
+  },
+  {
+    "archiveId": "predator_17",
+    "label": "Vapor",
+    "status": "ajout",
+    "modelIds": [
+      "archive-predator_17"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_17.png"
+  },
+  {
+    "archiveId": "predator_21",
+    "label": "Fray",
+    "status": "ajout",
+    "modelIds": [
+      "archive-predator_21"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_21.png"
+  },
+  {
+    "archiveId": "predator_23",
+    "label": "Remnant",
+    "status": "ajout",
+    "modelIds": [
+      "archive-predator_23"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_23.png"
+  },
+  {
+    "archiveId": "predator_detox",
+    "label": "Detox",
+    "status": "ajout",
+    "modelIds": [
+      "archive-predator_detox"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_detox.png"
+  },
+  {
+    "archiveId": "predator_14",
+    "label": "City Hunter of 97",
+    "status": "ajout",
+    "modelIds": [
+      "archive-predator_14"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_14.png",
+    "relatedModelIds": [
+      "city"
+    ]
+  },
+  {
+    "archiveId": "predator_kawaii",
+    "label": "Kawaii Phoenix",
+    "status": "ajout",
+    "modelIds": [
+      "archive-predator_kawaii"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/community/predator_kawaii.png",
+    "relatedModelIds": [
+      "phg-biomask-phg10-phoenix"
+    ]
+  },
+  {
+    "archiveId": "neca-kwei-prototype",
+    "label": "Kwei · prototype NECA",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Les deux photos du prototype Kwei présentent des trois quarts opposés. Le casque de cinéma dispose de sa propre édition. La sculpture du prototype demeure documentaire.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/kwei-2.jpg",
+    "relatedModelIds": [
+      "film-film-badlands-2025-biomask-kwei-casque-et-silhouette"
+    ]
+  },
+  {
+    "archiveId": "neca-ahab-sdcc-2014",
+    "label": "Ahab · NECA SDCC2014",
+    "status": "meme-coque-neca",
+    "modelIds": [
+      "archive-neca-ahab-ultimate-2017"
+    ],
+    "reason": "Les éditions NECA SDCC 2014 et Ultimate 2017 arborent le même demi-masque à trois entailles. Deux peintures de l’archive Ultimate sont portables. Les visuels SDCC d’origine sont conservés dans la galerie.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/ahab-sdcc-1.jpg",
+    "relatedModelIds": [
+      "comics-ahab"
+    ]
+  },
+  {
+    "archiveId": "neca-warrior-series-6",
+    "label": "Warrior · NECA Lost Tribe Series6",
+    "status": "existant",
+    "modelIds": [
+      "archive-neca-warrior-series-6"
+    ],
+    "reason": "Les deux fichiers A et B de cette archive disposent déjà de calques portés.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/warrior-direct.jpg"
+  },
+  {
+    "archiveId": "neca-scout-lost-tribe-series-6",
+    "label": "Scout · NECA Lost Tribe Series6",
+    "status": "existant",
+    "modelIds": [
+      "archive-neca-scout-lost-tribe-series-6"
+    ],
+    "reason": "Les deux fichiers A et B de cette archive disposent déjà de calques portés.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/scout-direct.jpg"
+  },
+  {
+    "archiveId": "neca-lava-planet-series-10",
+    "label": "Lava Planet · NECA Series10",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-lava-planet-series-10"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/LP-pred-1.jpg",
+    "relatedModelIds": [
+      "figure-kenner-lava-planet"
+    ]
+  },
+  {
+    "archiveId": "neca-hive-wars-series-10",
+    "label": "Hive Wars · NECA Series10",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-hive-wars-series-10"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/HW-pred-3.jpg",
+    "relatedModelIds": [
+      "figure-kenner-hive-wars-warrior",
+      "comics-hive-wars"
+    ]
+  },
+  {
+    "archiveId": "neca-nightstorm-series-10",
+    "label": "Nightstorm · NECA Series10 · vue partielle",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "La fiche qualifie la pièce de vue partielle. La symétrie des études ne prouve pas les contours cachés de la figurine NECA série 10. Les deux versions Kenner restent disponibles séparément.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/NS-pred-1.jpg",
+    "relatedModelIds": [
+      "figure-kenner-nightstorm"
+    ]
+  },
+  {
+    "archiveId": "neca-clan-leader-toyfair-2016",
+    "label": "Clan Leader · NECA ToyFair2016",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-clan-leader-toyfair-2016"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/clan-leader-toyfair.jpg",
+    "relatedModelIds": [
+      "figure-kenner-clan-leader"
+    ]
+  },
+  {
+    "archiveId": "neca-viper-series-12",
+    "label": "Viper · NECA Series12",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-viper-series-12"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/viper-catalog.jpg"
+  },
+  {
+    "archiveId": "neca-golden-angel-horned-2018",
+    "label": "Golden Angel · NECA2018 · coque cornue",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-golden-angel-horned-2018"
+    ],
+    "reason": "Le dossier contient une seconde référence offrant les deux côtés de la coque. Son hommage et son adaptation sont équipables.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/golden-angel-3.jpg",
+    "relatedModelIds": [
+      "comics-golden-angel-cover"
+    ]
+  },
+  {
+    "archiveId": "neca-golden-angel-smooth-2018",
+    "label": "Golden Angel · NECA2018 · coque lisse",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-golden-angel-smooth-2018"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/golden-angel-7.jpg",
+    "relatedModelIds": [
+      "comics-golden-angel-cover"
+    ]
+  },
+  {
+    "archiveId": "neca-scarface-concrete-jungle-2016",
+    "label": "Scarface · NECA ConcreteJungle2016",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "La balafre, le respirateur et la joue opposée du Scarface NECA sont vus de trois quarts. Le personnage du jeu dispose de sa paire Concrete Jungle, mais le moulage précis de la figurine n’est pas attesté de face.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-neutral-20261113/references/neca/att-1200x-scarfacepredator-photo.jpg",
+    "relatedModelIds": [
+      "legacy-game-2005-cj-scarface"
+    ]
+  },
+  {
+    "archiveId": "neca-stalker-kenner-series-16",
+    "label": "Stalker · NECA KennerSeries16",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-stalker-kenner-series-16"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-neutral-20261113/references/neca/att-1200x-51534_stalker_predator1-photo.jpg",
+    "relatedModelIds": [
+      "figure-kenner-stalker"
+    ]
+  },
+  {
+    "archiveId": "neca-ahab-ultimate-2017",
+    "label": "Ahab · NECA Ultimate2017",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-ahab-ultimate-2017"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-neutral-20261113/references/neca/ahab-ultimate-front.jpg",
+    "relatedModelIds": [
+      "comics-ahab"
+    ]
+  },
+  {
+    "archiveId": "neca-ambush-convention-exclusive-2015",
+    "label": "Ambush · NECA Convention2015",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-ambush-convention-exclusive-2015"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://store.necaonline.com/blogs/news/2015-summer-convention-and-retail-exclusives-roundup-1?_pos=1&_sid=98cb25021&_ss=r",
+    "relatedModelIds": [
+      "figure-kenner-ambush"
+    ]
+  },
+  {
+    "archiveId": "neca-ancient-warrior-series-15-2016",
+    "label": "Ancient Warrior · NECA Series15 2016",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-ancient-warrior-series-15-2016"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/avp15-final-56080-photo.jpg"
+  },
+  {
+    "archiveId": "neca-armored-combat-lost-series-11-2013",
+    "label": "Armored Combat Lost · NECA Series11",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-armored-combat-lost-series-11-2013"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://store.necaonline.com/blogs/behind-the-scenes/predators-action-figure-extravaganza-series-11-photo-shoot-plus-news-on-s12-and-s13?_pos=1&_sid=07c8f9518&_ss=r"
+  },
+  {
+    "archiveId": "neca-armored-lost-ultimate-2020",
+    "label": "Armored Lost/Borg · NECA Ultimate2020",
+    "status": "existant",
+    "modelIds": [
+      "archive-neca-armored-lost-ultimate-2020"
+    ],
+    "reason": "Les deux fichiers A et B de cette archive disposent déjà de calques portés.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/lostavp-attachment-68693-photo.jpg"
+  },
+  {
+    "archiveId": "neca-bad-blood-ultimate-2018",
+    "label": "NECA Ultimate Bad Blood vs Enforcer2-pack2018; newly masked Bad Blood head",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Le Bad Blood masqué du coffret est cadré quasiment de profil, également sur la photo du fabricant. Le masque d’Enforcer et le visage découvert de Bad Blood sont des pièces différentes.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/badblood-profile.jpg"
+  },
+  {
+    "archiveId": "neca-batman-vs-predator-2019",
+    "label": "Announced NECA DC/Dark Horse Batman vs Predator SDCC2019 publisher preview, May2019 pre-sale article",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-batman-vs-predator-2019"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/batman-predator-18.jpg",
+    "relatedModelIds": [
+      "comics-see-through-slasher"
+    ]
+  },
+  {
+    "archiveId": "neca-big-red-series-7-2012",
+    "label": "Big Red · NECA Series7 2012",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-big-red-series-7-2012"
+    ],
+    "reason": "Le dossier contient une seconde référence offrant les deux côtés de la coque. Son hommage et son adaptation sont équipables.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/edition-6-photo.jpg"
+  },
+  {
+    "archiveId": "neca-boar-ultimate-2022",
+    "label": "Boar · NECA Ultimate2022",
+    "status": "existant",
+    "modelIds": [
+      "boar"
+    ],
+    "reason": "Même modèle de biomask nommé. Le rendu natif représente sa coque. La lumière et le fini particuliers de cette photo restent dans la galerie.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/edition-attachment-73645-photo.jpg"
+  },
+  {
+    "archiveId": "neca-broken-tusk-series-18-2017",
+    "label": "NECA Predator Series18 Broken Tusk 2017; licensed comic adaptation, not original panel proof",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-broken-tusk-series-18-2017"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/broken-pkg-photo.jpg",
+    "relatedModelIds": [
+      "comics-dachande"
+    ]
+  },
+  {
+    "archiveId": "neca-celtic-series-14-2015",
+    "label": "Celtic · NECA Series14 2015",
+    "status": "existant",
+    "modelIds": [
+      "celtic"
+    ],
+    "reason": "Même modèle de biomask nommé. Le rendu natif représente sa coque. La lumière et le fini particuliers de cette photo restent dans la galerie.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/edition-attachment-54450-photo.jpg"
+  },
+  {
+    "archiveId": "neca-chopper-series-14-2015",
+    "label": "Chopper · NECA Series14 2015",
+    "status": "existant",
+    "modelIds": [
+      "chopper"
+    ],
+    "reason": "Même modèle de biomask nommé. Le rendu natif représente sa coque. La lumière et le fini particuliers de cette photo restent dans la galerie.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/edition-attachment-54457-photo.jpg"
+  },
+  {
+    "archiveId": "neca-cracked-tusk-series-13-2015",
+    "label": "Cracked Tusk · NECA Series13 (2015)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-cracked-tusk-series-13-2015"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13?_pos=1&_sid=5b5e0f831&_ss=r",
+    "relatedModelIds": [
+      "figure-kenner-cracked-tusk",
+      "comics-cracked-tusk"
+    ]
+  },
+  {
+    "archiveId": "neca-dark-horse-25th-anniversary-2015",
+    "label": "NECA 25th Anniversary Dark Horse Comic Book Predator2015",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-dark-horse-25th-anniversary-2015"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/comic25-book-photo.jpg"
+  },
+  {
+    "archiveId": "neca-elder-avp-series-17-2016",
+    "label": "Elder AVP · NECA Series17 2016",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-elder-avp-series-17-2016"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/elder-avp-att58246-photo.jpg"
+  },
+  {
+    "archiveId": "neca-enforcer-ultimate-2018",
+    "label": "NECA Ultimate Bad Blood vs Enforcer2-pack2018; masked Enforcer sculpture",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "La figurine Enforcer Ultimate porte une haute corne et se présente de trois quarts. Les éditions de la version BD et le modèle natif Enforcer documentent d’autres représentations.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/enforcer-profile.jpg",
+    "relatedModelIds": [
+      "enforcer",
+      "comics-enforcer-bad-blood"
+    ]
+  },
+  {
+    "archiveId": "neca-fugitive-ultimate-2018",
+    "label": "Fugitive · NECA Ultimate2018",
+    "status": "existant",
+    "modelIds": [
+      "fugitive"
+    ],
+    "reason": "Même modèle de biomask nommé. Le rendu natif représente sa coque. La lumière et le fini particuliers de cette photo restent dans la galerie.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/edition-attachment-64417-photo.jpg"
+  },
+  {
+    "archiveId": "neca-ghost-series-16-2016",
+    "label": "Ghost · NECA Series16 (2016)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-ghost-series-16-2016"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "http://necaonline.com/2016/10/closer-look-predator-series-16-action-figures-a-kenner-tribute/1200x-51535_ghost_predator1/"
+  },
+  {
+    "archiveId": "neca-guardian-lost-tribe-ultimate-2021",
+    "label": "Guardian/Gort · NECA Ultimate2021",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-guardian-lost-tribe-ultimate-2021"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/attachment-70142-photo.jpg"
+  },
+  {
+    "archiveId": "neca-jungle-demon-quarter-scale-2017",
+    "label": "Jungle Demon · NECA1/4 (2017)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-jungle-demon-quarter-scale-2017"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "http://necaonline.com/2017/05/predator-14-scale-action-figure-jungle-demon-30th-anniversary/51568-jungle-demon1/",
+    "relatedModelIds": [
+      "jungle"
+    ]
+  },
+  {
+    "archiveId": "neca-lasershot-ultimate-2019",
+    "label": "Lasershot · NECA Ultimate2019",
+    "status": "existant",
+    "modelIds": [
+      "archive-neca-lasershot-ultimate-2019"
+    ],
+    "reason": "Les deux fichiers A et B de cette archive disposent déjà de calques portés.",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1?_pos=1&_sid=c2a7e2742&_ss=r"
+  },
+  {
+    "archiveId": "neca-machiko-series-18-2017",
+    "label": "NECA Predator Series18 Machiko 2017; licensed comic adaptation, not original panel proof",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-machiko-series-18-2017"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/comics-novels/machiko-pkg-photo.jpg",
+    "relatedModelIds": [
+      "comics-machiko-war"
+    ]
+  },
+  {
+    "archiveId": "neca-renegade-series-13-2015",
+    "label": "Renegade — NECA Series13 2015",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-renegade-series-13-2015"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://necaonline.com/wp-content/uploads/2015/03/1300x-Renegade1.jpg",
+    "relatedModelIds": [
+      "figure-kenner-renegade"
+    ]
+  },
+  {
+    "archiveId": "neca-scar-masked-series-15-2016",
+    "label": "Scar masqué · NECA Series15 2016",
+    "status": "existant",
+    "modelIds": [
+      "scar"
+    ],
+    "reason": "Même modèle de biomask nommé. Le rendu natif représente sa coque. La lumière et le fini particuliers de cette photo restent dans la galerie.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/avp15-final-56088-photo.jpg"
+  },
+  {
+    "archiveId": "neca-scavage-series-13-2015",
+    "label": "Scavage · NECA Series13 (2015)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-scavage-series-13-2015"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13?_pos=1&_sid=5b5e0f831&_ss=r",
+    "relatedModelIds": [
+      "figure-kenner-scavage"
+    ]
+  },
+  {
+    "archiveId": "neca-shaman-ultimate-2022",
+    "label": "Shaman · NECA Ultimate2022",
+    "status": "existant",
+    "modelIds": [
+      "archive-neca-shaman-ultimate-2022"
+    ],
+    "reason": "Les deux fichiers A et B de cette archive disposent déjà de calques portés.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/shaman-ultimate-2022-photo.jpg"
+  },
+  {
+    "archiveId": "neca-snake-ultimate-2022",
+    "label": "Snake · NECA Ultimate2022",
+    "status": "existant",
+    "modelIds": [
+      "snake"
+    ],
+    "reason": "Même modèle de biomask nommé. Le rendu natif représente sa coque. La lumière et le fini particuliers de cette photo restent dans la galerie.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/snake-catalogue-74229-photo.jpg"
+  },
+  {
+    "archiveId": "neca-spiked-tail-series-16-2016",
+    "label": "Spiked Tail · NECA Series16 (2016)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-spiked-tail-series-16-2016"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "http://necaonline.com/2016/10/closer-look-predator-series-16-action-figures-a-kenner-tribute/1200x-51533_spiked-tail1/",
+    "relatedModelIds": [
+      "figure-kenner-spiked-tail"
+    ]
+  },
+  {
+    "archiveId": "neca-stalker-lost-tribe-ultimate-2021",
+    "label": "Stalker Lost Tribe · NECA Ultimate2021",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-stalker-lost-tribe-ultimate-2021"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/films/lostavp-attachment-70159-photo.jpg"
+  },
+  {
+    "archiveId": "neca-temple-guard-series-15-2016",
+    "label": "Temple Guard Predator",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-temple-guard-series-15-2016"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://necaonline.com/2016/04/closer-look-predator-series-15-action-figures/"
+  },
+  {
+    "archiveId": "neca-wasp-dead-end-series-11-2013",
+    "label": "Wasp · NECA Series11",
+    "status": "ajout",
+    "modelIds": [
+      "archive-neca-wasp-dead-end-series-11-2013"
+    ],
+    "reason": "Le dossier contient une seconde référence offrant les deux côtés de la coque. Son hommage et son adaptation sont équipables.",
+    "source": "https://store.necaonline.com/blogs/behind-the-scenes/predators-action-figure-extravaganza-series-11-photo-shoot-plus-news-on-s12-and-s13?_pos=1&_sid=07c8f9518&_ss=r"
+  },
+  {
+    "archiveId": "phg-amazon",
+    "label": "Amazon (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Les deux rendus et le portrait Hunting Party 2 montrent Amazon de trois quarts. La mâchoire à crocs et l’autre ouverture oculaire ne disposent pas d’un frontal vérifié.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-hunting-party-2.png"
+  },
+  {
+    "archiveId": "phg-celtic-huntingparty3",
+    "label": "Celtic — PHG HuntingParty3 publisher view (PHG)",
+    "status": "existant",
+    "modelIds": [
+      "celtic"
+    ],
+    "reason": "Même modèle de biomask nommé. Le rendu natif représente sa coque. La lumière et le fini particuliers de cette photo restent dans la galerie.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-hunting-party-3.png"
+  },
+  {
+    "archiveId": "phg-chopper-huntingparty3",
+    "label": "Chopper — PHG HuntingParty3 publisher view (PHG)",
+    "status": "existant",
+    "modelIds": [
+      "chopper"
+    ],
+    "reason": "Même modèle de biomask nommé. Le rendu natif représente sa coque. La lumière et le fini particuliers de cette photo restent dans la galerie.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-hunting-party-3.png"
+  },
+  {
+    "archiveId": "phg-falconer-2021",
+    "label": "Falconer — PHG2021 publisher view (PHG)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-falconer-2021"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-falconer-2021-publisher.jpg",
+    "relatedModelIds": [
+      "falconer"
+    ]
+  },
+  {
+    "archiveId": "phg-launch-portrait-04",
+    "label": "PHG2019preview — published photo04 (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Portrait de lancement numéroté sans nom de cosmétique dans la source. Une ressemblance ne suffit pas à déterminer une identité de modèle.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-launch-portrait-04-publisher-b.jpg"
+  },
+  {
+    "archiveId": "phg-launch-portrait-05",
+    "label": "PHG2019preview — published photo05 (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Portrait de lancement numéroté sans nom de cosmétique dans la source. Une ressemblance ne suffit pas à déterminer une identité de modèle.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-launch-portrait-05-publisher-b.jpg"
+  },
+  {
+    "archiveId": "phg-launch-portrait-06",
+    "label": "PHG2019preview — published photo06 (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Portrait de lancement numéroté sans nom de cosmétique dans la source. Une ressemblance ne suffit pas à déterminer une identité de modèle.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-launch-portrait-06-publisher-b.jpg"
+  },
+  {
+    "archiveId": "phg-mask-scars-2021-1",
+    "label": "PHG Mask Scars2021 — row1,column1 (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+  },
+  {
+    "archiveId": "phg-mask-scars-2021-2",
+    "label": "PHG Mask Scars2021 — row1,column2 (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+  },
+  {
+    "archiveId": "phg-mask-scars-2021-3",
+    "label": "PHG Mask Scars2021 — row1,column3 (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+  },
+  {
+    "archiveId": "phg-mask-scars-2021-4",
+    "label": "PHG Mask Scars2021 — row1,column4 (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+  },
+  {
+    "archiveId": "phg-mask-scars-2021-5",
+    "label": "PHG Mask Scars2021 — row1,column5 (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+  },
+  {
+    "archiveId": "phg-mask-scars-2021-6",
+    "label": "PHG Mask Scars2021 — row1,column6 (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "La position dans la planche Mask Scars désigne une démonstration de cicatrices. La source ne nomme pas de nouvelle coque distincte pour cette case.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mask-scars-2021-publisher.jpg"
+  },
+  {
+    "archiveId": "phg-mr-black-2021",
+    "label": "Mr.Black — PHG2021 publisher view (PHG)",
+    "status": "existant",
+    "modelIds": [
+      "archive-phg-mr-black-2021"
+    ],
+    "reason": "Les deux fichiers A et B de cette archive disposent déjà de calques portés.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-mr-black-2021-publisher.jpg"
+  },
+  {
+    "archiveId": "phg-pirate",
+    "label": "Pirate (PHG)",
+    "status": "documentaire",
+    "modelIds": [],
+    "reason": "Le Pirate est identifiable dans le portrait de groupe Hunting Party 2. Le demi-masque isolé présente surtout un seul côté, avec anneau et attache latérale. Sa largeur frontale reste incertaine.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-hunting-party-2.png"
+  },
+  {
+    "archiveId": "phg-scar-huntingparty3",
+    "label": "Scar — PHG HuntingParty3 publisher view (PHG)",
+    "status": "ajout",
+    "modelIds": [
+      "archive-phg-scar-huntingparty3"
+    ],
+    "reason": "Deux éditions frontales avec un calque d’équipement propre à chacune.",
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-lots40-20261113/references/games/phg-hunting-party-3.png",
+    "relatedModelIds": [
+      "scar"
+    ]
+  }
+]

@@ -1504,6 +1504,38 @@
     "sha": "2480584df5488759f2dad3a0c64c1a707a979b10"
   },
   {
+    "id": "legacy-game-1993-avp-gb",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-1993-avp-gb/jeu/rig.png",
+    "placement": {
+      "x": 122.66667,
+      "y": 26.66,
+      "width": 66.66667,
+      "height": 64.0
+    },
+    "dimensions": [
+      200,
+      192
+    ],
+    "sha": "ea1278d2d56fdb7b15b95bc064dddce8a83c8851"
+  },
+  {
+    "id": "legacy-game-1993-avp-snes",
+    "edition": "jeu",
+    "file": "public/game/customisation/biomasks/legacy/game-1993-avp-snes/jeu/rig.png",
+    "placement": {
+      "x": 120.06995,
+      "y": 24.08394,
+      "width": 71.8601,
+      "height": 66.65285
+    },
+    "dimensions": [
+      207,
+      192
+    ],
+    "sha": "9ad4aa0c53183a8a1df2f234a6fcb37c0c0b2892"
+  },
+  {
     "id": "legacy-game-1994-arcade-hunter",
     "edition": "jeu",
     "file": "public/game/customisation/biomasks/legacy/game-1994-arcade-hunter/jeu/rig.png",

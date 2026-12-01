@@ -73,7 +73,20 @@ Serpent et Alien désignent la même récompense de précommande. Abyss, Cyclone
 | [Abyss — biomask PHG](https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768) · `v184-masks-biomask-abyss-biomask-phg` | jeu | Lot antérieur | `predator_12` Abyss, Cyclone et Vapor avaient déjà reçu leur étude multivue. L’archive de portage donne une autre vue de cette entrée. |
 | [Cyclone — biomask PHG](https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768) · `v184-masks-biomask-cyclone-biomask-phg` | jeu | Lot antérieur | `predator_16` Abyss, Cyclone et Vapor avaient déjà reçu leur étude multivue. L’archive de portage donne une autre vue de cette entrée. |
 | [Vapor — biomask PHG](https://forum.predator.illfonic.com/t/three-new-predator-masks-available/16768) · `v184-masks-biomask-vapor-biomask-phg` | jeu | Lot antérieur | `predator_17` Abyss, Cyclone et Vapor avaient déjà reçu leur étude multivue. L’archive de portage donne une autre vue de cette entrée. |
-| [Armored Lost — nouveau biomask NECA](https://store.necaonline.com/blogs/news/shipping-predators-series-11-a-new-pacific-rim-action-figure-2-pack-and-tf2-blu-soldier-and-heavy) · `v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca` | figurine | Archive rendue équipable | `neca-armored-lost-ultimate-2020` Les deux rendus historiques A et B de cette référence sont équipables. |
+| [Armored Lost — nouveau biomask NECA](https://store.necaonline.com/blogs/news/shipping-predators-series-11-a-new-pacific-rim-action-figure-2-pack-and-tf2-blu-soldier-and-heavy) · `v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca` | figurine | Archive rendue équipable | `archive-neca-armored-combat-lost-series-11-2013` Les deux études portées correspondent à la figurine Series 11. Le tirage Ultimate 2020 a sa propre fiche. |
+
+## Recoupement des 115 fiches d’archives
+
+Les 115 identifiants du catalogue ont été vérifiés un à un. Les liens de chaque ligne mènent à la source et aux identifiants équipables correspondants.
+
+| Résultat de la revue | Fiches |
+|---|---:|
+| Correspondance déjà disponible | 48 |
+| Nouveau modèle équipé par cette revue | 46 |
+| Autre tirage du même masque NECA | 1 |
+| Étude ou accessoire conservé en documentation | 20 |
+
+[Table des 115 identifiants](archives-115.json) · [Contrôle des détourage et sources](archives-115-qa.json) · [Empreintes et ancrages des 52 paires A/B](calques-archives.json).
 
 ## Archives illustrées
 
@@ -115,7 +128,8 @@ Le contrôle des 46 profils BD V197 repère 39 profils avec une ou plusieurs pai
 
 ## Planches complémentaires
 
-- [Les quinze variantes Kenner, Warlord et Kwei](../../docs/art/biomasks/kenner-et-cinema.jpg)
+- [Les quinze variantes Kenner, Warlord et Kwei](../../docs/art/biomasks/kenner-et-cinema.jpg) · [Sources et variantes](../../docs/art/biomasks/kenner-et-cinema.md)
+- [Vega 4 sur Super Nintendo et Dernier de son clan sur Game Boy](../../docs/art/biomasks/jeux-1993.png) · [Revue des 70 fiches jeux et portages](../../docs/art/biomasks/jeux-portages-perimetre.json)
 - [Les treize versions de personnages d’Extinction](../../docs/art/biomasks/extinction-2003.png) · [Attribution par unité](../../docs/art/biomasks/extinction-2003.json)
 - [Warrior de Hive Wars · Kenner 1998](../../docs/art/biomasks/kenner-hive-wars.jpg)
 - [Costumes de Concrete Jungle et classes PC de 2001](../../docs/art/biomasks/jeux-costumes-et-classes.png)
@@ -126,18 +140,29 @@ Le contrôle des 46 profils BD V197 repère 39 profils avec une ou plusieurs pai
 - [Bandes dessinées supplémentaires · planche 3](../../docs/art/biomasks/bd-extension-3.jpg)
 - [Bandes dessinées supplémentaires · planche 4](../../docs/art/biomasks/bd-extension-4.jpg)
 
+- [Études A/B des archives · planche 1](../../docs/art/biomasks/comparaison-archives-1.jpg)
+- [Études A/B des archives · planche 2](../../docs/art/biomasks/comparaison-archives-2.jpg)
+- [Études A/B des archives · planche 3](../../docs/art/biomasks/comparaison-archives-3.jpg)
+- [Études A/B des archives · planche 4](../../docs/art/biomasks/comparaison-archives-4.jpg)
+- [Études A/B des archives · planche 5](../../docs/art/biomasks/comparaison-archives-5.jpg)
+- [Études A/B des archives · planche 6](../../docs/art/biomasks/comparaison-archives-6.jpg)
+
+- [Night Recon · prototype Kenner en vue documentée](../../docs/art/biomasks/night-recon-prototype.jpg)
+
+- [Trois figurines rapprochées de leurs photos de référence](../../docs/art/biomasks/comparaison-figurines-sources.jpg)
+
 ## Éditions disponibles dans la forge
 
 | Support | Modèles | Éditions | Vues de la fiche |
 |---|---:|---:|---:|
 | Hunting Grounds | 23 | 23 | 106 |
 | Bandes dessinées | 74 | 148 | 148 |
-| Autres jeux vidéo | 34 | 68 | 186 |
+| Autres jeux vidéo | 36 | 72 | 192 |
 | Films et animation | 7 | 8 | 26 |
 | Figurines | 17 | 32 | 68 |
 
-Les 12 éditions issues des archives disposent également de calques portés. [Registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).
+Les 104 éditions issues des archives disposent également de calques portés. [Registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).
 
-Les 123 paires OldSchool et jeu partagent les dimensions, la transparence et l’attache du calque porté. Les masters HD conservent le dessin propre à chaque édition. [Empreintes des calques](calques-portes.json).
+Les 125 paires OldSchool et jeu partagent les dimensions, la transparence et l’attache du calque porté. Les masters HD conservent le dessin propre à chaque édition. [Empreintes des calques](calques-portes.json).
 
 [Cadrages avant et après, méthode d’essayage et contrôles dans le moteur](essayage.md).

@@ -32,3 +32,62 @@ test('full shells fold the mandibles and open visors keep the uncovered head', (
   }
   assert.equal(hunterBodyPartPath('classic','head','reference','feral'), hunterBodyPartPath('classic','head'));
 });
+
+test('both wearable editions preserve byte-identical silhouettes and registered fingerprints', async () => {
+  const { default: sharp } = await import('sharp');
+  const { createHash } = await import('node:crypto');
+  const { readFile } = await import('node:fs/promises');
+  const records = JSON.parse(await readFile('production/biomasks-editions/calques-portes.json', 'utf8'));
+  const editions = new Map(EQUIPPABLE_BIOMASK_EDITIONS.map(item => [item.key, item]));
+  for (const record of records) {
+    const game = editions.get('mask-edition-' + record.id + '-jeu');
+    const old = editions.get('mask-edition-' + record.id + '-oldschool');
+    assert.ok(game && old, record.id);
+    assert.deepEqual(game.placement, old.placement, record.id);
+    assert.deepEqual(record.placement, game.placement, record.id);
+    const [gamePng, oldPng] = await Promise.all([readFile('public' + game.rig), readFile('public' + old.rig)]);
+    const [a, b] = await Promise.all([gamePng, oldPng].map(png => sharp(png).extractChannel('alpha').raw().toBuffer({resolveWithObject: true})));
+    assert.deepEqual([a.info.width,a.info.height], record.dimensions, record.id);
+    assert.equal(a.info.width, b.info.width, record.id);
+    assert.equal(a.info.height, b.info.height, record.id);
+    assert.ok(a.data.equals(b.data), record.id);
+    const digest = createHash('sha1').update('blob ' + gamePng.length + '\0').update(gamePng).digest('hex');
+    assert.equal(digest,record.sha,record.id);
+  }
+});
+
+test('restored comic helmets keep their painted metal instead of a bright chroma matte', async () => {
+  const { default: sharp } = await import('sharp');
+  for (const name of ['smiley','splitter','springheeled-jack','three-mandibled','top-knot','two-stripes','shorty','predator-x']) {
+    const filename = 'public/game/customisation/biomasks/comics/' + name + '/jeu/rig.png';
+    const pixels = await sharp(filename).ensureAlpha().raw().toBuffer();
+    let material = 0, matte = 0;
+    for (let i=0; i<pixels.length; i+=4) {
+      if (pixels[i+3] < 128) continue;
+      material++;
+      if (pixels[i+1] > 160 && pixels[i+1] > pixels[i]+72 && pixels[i+1] > pixels[i+2]+35) matte++;
+    }
+    assert.ok(material > 100 && matte/material < 0.02, name);
+  }
+});
+
+test('historical A/B releases retain their own provenance and identical worn alphas', async () => {
+  const { default: sharp } = await import('sharp');
+  const { readFile } = await import('node:fs/promises');
+  const { createHash } = await import('node:crypto');
+  const report = JSON.parse(await readFile('production/biomasks-editions/calques-archives.json','utf8'));
+  const editions = new Map(EQUIPPABLE_BIOMASK_EDITIONS.map(item => [item.key,item]));
+  for (const row of report) {
+    const masks = ['a','b'].map(side => editions.get('mask-edition-'+row.id+'-archive-'+side));
+    const pixels = [];
+    for (const [index, mask] of masks.entries()) {
+      assert.ok(mask.source && mask.views.length, row.id);
+      assert.deepEqual(mask.placement,row.placement,row.id);
+      const png = await readFile('public'+mask.rig);
+      const expected = index===0 ? row.a : row.b;
+      assert.equal(createHash('sha1').update('blob '+png.length+'\0').update(png).digest('hex'),expected,row.id);
+      pixels.push(await sharp(png).extractChannel('alpha').raw().toBuffer());
+    }
+    assert.ok(pixels[0].equals(pixels[1]),row.id);
+  }
+});
