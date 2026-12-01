@@ -1,0 +1,76 @@
+name: Vérifier l’archive Yautja Lignées
+on:
+  push:
+    branches:
+      - verify/chatgpt-yautja-archive-20261202
+    paths:
+      - '.github/workflows/verify-chatgpt-yautja-archive.yml'
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Reconstruire le ZIP depuis les objets publics et vérifier son SHA-256
+        shell: python
+        run: |
+          import concurrent.futures
+          import hashlib
+          import json
+          import pathlib
+          import tempfile
+          import time
+          import urllib.request
+          import zipfile
+          
+          base = 'https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/600782b489cb109e7224b574cefb7c79756d4e31/archives/chatgpt-sources-20261201/'
+          recipe_path = 'archives/YAUTJA_V5_10_LIGNEES_190_PNJ-1ab23471/recipe.json'
+          
+          def download(path):
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(base + path, timeout=45) as response:
+                          return response.read()
+                  except OSError:
+                      if attempt == 2:
+                          raise
+                      time.sleep(2 ** attempt)
+          
+          recipe = json.loads(download(recipe_path))
+          expected_sha = 'c894ff2fa3351a2295e4f631bf470c78440c1793dab1dfcfed30f2f6e5c508ed'
+          expected_size = 473650882
+          assert recipe['sha256'] == expected_sha and recipe['size'] == expected_size
+          with tempfile.TemporaryDirectory() as scratch:
+              scratch = pathlib.Path(scratch)
+              def fetch_one(path):
+                  name = pathlib.PurePosixPath(path)
+                  if name.is_absolute() or '..' in name.parts:
+                      raise ValueError(path)
+                  target = scratch / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  body = download(path)
+                  if name.parts[0] == 'assets':
+                      raw_sha = hashlib.sha1(f'blob {len(body)}\0'.encode() + body).hexdigest()
+                      assert raw_sha == name.stem, path
+                  target.write_bytes(body)
+              paths = sorted({row['path'] for row in recipe['sequence']})
+              with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+                  list(pool.map(fetch_one, paths))
+              result = scratch / 'restored.zip'
+              check = hashlib.sha256()
+              with result.open('wb') as output:
+                  for row in recipe['sequence']:
+                      assert set(row) <= {'path', 'size', 'offset'}
+                      with (scratch / row['path']).open('rb') as source:
+                          source.seek(row.get('offset', 0))
+                          data = source.read(row['size'])
+                      assert len(data) == row['size']
+                      output.write(data)
+                      check.update(data)
+              assert result.stat().st_size == expected_size
+              assert check.hexdigest() == expected_sha
+              with zipfile.ZipFile(result) as z:
+                  assert z.testzip() is None
+                  count = len([i for i in z.infolist() if not i.is_dir()])
+              print(f"SHA256={check.hexdigest()} BYTES={result.stat().st_size} ZIP_MEMBERS={count} OBJECTS={len(paths)}")
+          
