@@ -108,6 +108,7 @@ import { expeditionTrioReady, inspectExpeditionRoster } from "./systems/planetIn
 import { hasShipInsertionDebit, inspectShipInsertionEnergy } from "./systems/shipInsertionEnergy";
 import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipAppearance";
 import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
+import { normalizeClanLeaderV212 } from "./systems/clanLeaderV212";
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
@@ -1499,6 +1500,7 @@ export function normalizeSave(value: unknown): SaveGame {
     }),
     ...(source.shipAppearance === undefined ? {} : { shipAppearance: normalizeShipAppearance(source.shipAppearance) }),
     ...(source.playerAnchorage === undefined ? {} : { playerAnchorage: normalizePlayerAnchorage(source.playerAnchorage) }),
+    ...(normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) ? { clanLeaderV212: normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     codex: { unlockedEntryIds, scanCounts, discoveredEnemyIds },
     exploration: normalizeExplorationProgress(source.exploration),
     statistics: {

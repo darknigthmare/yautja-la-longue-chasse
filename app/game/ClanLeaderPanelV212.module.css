@@ -1,0 +1,11 @@
+.panel { margin: 1rem 0; padding: .9rem 1rem; border-top: 2px solid #b69251; background: linear-gradient(180deg, #0b1519f0, #050b0ef5); clip-path: polygon(0 14px, 14px 0, 100% 0, 100% 100%, 0 100%); }
+.panel h3 { margin: 0 0 .5rem; color: #ebd6b0; letter-spacing: .05em; text-transform: uppercase; }
+.locked { color: #9fb0aa; }
+.hives { display: grid; gap: 4px; padding-left: 1.2rem; color: #c5ceca; font-size: .85rem; }
+.hives li[data-crest="true"] { color: #e4c48a; }
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.paths button { display: grid; gap: 4px; padding: .7rem; text-align: left; color: #e6dcc6; background: #11191c; border: 1px solid #6d5a3a; clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px); cursor: pointer; }
+.paths button:hover:not(:disabled), .paths button:focus-visible { border-color: #e4472f; background: #3b1a12; }
+.paths small { color: #b69251; } .paths span { color: #9fb0aa; font-size: .78rem; }
+.foundation { display: grid; gap: 6px; margin-top: .6rem; }
+.foundation input { margin-left: .5rem; padding: .3rem .5rem; color: #ebd6b0; background: #050b0e; border: 1px solid #6d5a3a; }

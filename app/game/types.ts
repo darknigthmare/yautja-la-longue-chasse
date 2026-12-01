@@ -811,6 +811,8 @@ export interface SaveGame {
   shipInsertionEnergy?: import("./systems/shipInsertionEnergy").ShipInsertionEnergy | null;
   shipAppearance?: import("./systems/shipAppearance").ShipAppearance;
   playerAnchorage?: import("./systems/playerAnchorage").PlayerAnchorage;
+  /** V212 : ruches écrites et voie du clan (Clan Leader, bible L-08) ; absent des anciennes sauvegardes. */
+  clanLeaderV212?: import("./systems/clanLeaderV212").ClanLeaderV212;
   /** V134: versioned cosmetic gauntlet, research claims and owner binding; older saves may omit. */
   gauntletV134?: import("./systems/gauntletCampaignV134").GauntletCampaignV134 | null;
   /** V146: outfits, mode outfits, clan palette, earned cosmetics, heavy wear. */
