@@ -3,7 +3,7 @@ import styles from "./EarthFieldPanel.module.css";
 
 const base = "/game/interface/v210/earth-interface/";
 type Sign = "registre" | "briefing" | "orbite" | "cible" | "fenetre" | "indice" | "traces" | "trace-technologie"
-  | "achever" | "epargner" | "don" | "voix" | "debrief" | "anciens" | "patient";
+  | "achever" | "epargner" | "don" | "nouvelles" | "voix" | "debrief" | "anciens" | "patient";
 
 export function EarthSign({ id, size = 30 }: { id: Sign; size?: number }) {
   return <img className={styles.sign} src={base + id + ".webp"} width={size} height={size} alt="" draggable={false} />;

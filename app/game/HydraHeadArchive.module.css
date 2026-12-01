@@ -1,7 +1,25 @@
 .archive { max-width:30rem; min-width:0; margin:.6rem 0 .8rem; color:#e6dfcf; }
 .archive summary { width:fit-content; cursor:pointer; color:#e5c697; font-weight:650; padding:.35rem 0; }
 .archive > .instructions { color:#c2c8bb; margin:.3rem 0 .7rem; font-size:.82rem; line-height:1.4; }
-.study { display:grid; gap:.05rem; margin:.45rem 0; }
+.study {
+  display:grid;
+  grid-template-columns:clamp(3.75rem, 24%, 6.75rem) minmax(0, 1fr);
+  align-items:center;
+  gap:.65rem;
+  margin:.5rem 0;
+  border-top:1px solid #414940;
+  padding-top:.5rem;
+}
+.portrait { display:block; width:100%; height:auto; aspect-ratio:1; border:1px solid #41544b; border-radius:.15rem; }
+.controls { min-width:0; }
+.signature { display:flex; align-items:center; gap:.5rem; min-height:2.65rem; }
+.signatureArt { position:relative; flex:0 0 2.6rem; height:2.6rem; }
+.signatureArt img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.signatureArt .bile { visibility:hidden; }
+.signature[data-bile-incoming="true"] .bile { visibility:visible; border:1px solid #b7d77f; }
+.signature[data-bile-incoming="true"] .skull { visibility:hidden; }
+.signatureText { display:grid; gap:1px; font-size:12px; line-height:1.12; letter-spacing:.035em; }
+.warning { color:#d8f79d; font-weight:700; }
 .study label { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; font-size:.82rem; }
 .study label span:last-child { color:#c4c8ba; font-variant-numeric:tabular-nums; }
 .plate { display:block; position:relative; width:100%; aspect-ratio:380/60; }

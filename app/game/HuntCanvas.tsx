@@ -40,6 +40,7 @@ import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
 import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
+import { HydraBossSignature } from "./HydraHeadArchive";
 import { HuntFieldEdge, HuntFieldReadout, HuntGlyph, HuntWeaponIcon } from "./HuntFieldHud";
 import { drawSanctumPulse, type SanctumPulse } from "./sanctumPulse";
 import HuntCanopyHudV112 from "./HuntCanopyHudV112";
@@ -1052,6 +1053,7 @@ interface UiSnapshot {
   bossHealth: number;
   bossMaxHealth: number;
   bossPhase: string;
+  hydraBileIncoming: boolean;
   message: string;
   trophySeconds: number | null;
   elapsed: number;
@@ -1181,6 +1183,7 @@ const EMPTY_UI: UiSnapshot = {
   bossHealth: 0,
   bossMaxHealth: 1,
   bossPhase: "",
+  hydraBileIncoming: false,
   message: "",
   trophySeconds: null,
   elapsed: 0,
@@ -3498,6 +3501,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     bossHealth: Math.max(0, state.boss.health),
     bossMaxHealth: state.boss.maxHealth,
     bossPhase: bossPhase?.label ?? "",
+    hydraBileIncoming: mission.id === "swamp-hydra" && state.boss.active && state.boss.alive &&
+      state.boss.pendingAttackId === "hydra-spit" && state.boss.telegraph > 0,
     message: visibleHuntAnnouncementV78(state),
     trophySeconds,
     elapsed: state.elapsed,
@@ -13505,10 +13510,14 @@ export default function HuntCanvas({
 
       {ui.bossName ? (
         <div style={styles.bossBar} aria-label={`Cible Apex ${ui.bossName}`}>
-          <div style={styles.bossLabels}>
-            <strong>{ui.bossName}</strong>
-            <span>{ui.bossPhase}</span>
-          </div>
+          {mission.id === "swamp-hydra" ? (
+            <HydraBossSignature name={ui.bossName} phase={ui.bossPhase} bileIncoming={ui.hydraBileIncoming} />
+          ) : (
+            <div style={styles.bossLabels}>
+              <strong>{ui.bossName}</strong>
+              <span>{ui.bossPhase}</span>
+            </div>
+          )}
           <meter
             min={0}
             max={ui.bossMaxHealth}
