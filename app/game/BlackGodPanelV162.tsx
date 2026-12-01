@@ -109,7 +109,7 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
     <details><summary>Source</summary><ul>
       <li>{BLACK_GOD_SOURCE_V162.rank}</li><li>{BLACK_GOD_SOURCE_V162.threshold}</li><li>{BLACK_GOD_SOURCE_V162.canon}</li>
       <li>{BLACK_GOD_SOURCE_V162.heritage}</li><li>{BLACK_GOD_SOURCE_V162.epilogue}</li><li>{BLACK_GOD_SOURCE_V162.badBlood}</li>
-    </ul><p className={styles.note}>Proposé : rang Elder à la place de Philosopher (L7 → L9 absents du jeu) ; épreuve en texte (le combat 2,5D n’est pas produit) avec ses actions, ses parades et la limite de trois blessures ; accès depuis le Mausolée ; tentative non sauvegardée ; sauvegardes antérieures non chargeables après le sacrifice. Non implémenté : contrôle Bad Blood (le jeu n’a pas d’état Bad Blood du joueur), capacités de figure légendaire, scène d’épilogue, masque déposé au lieu de la fin de voie, défaite en Hardcore comme mort définitive.</p></details>
+    </ul><p className={styles.note}>Accès après le titre Philosopher (L9) ; épreuve en texte (le combat 2,5D n’est pas produit) avec ses actions, ses parades et la limite de trois blessures ; accès depuis le Mausolée ; tentative non sauvegardée ; sauvegardes antérieures non chargeables après le sacrifice. Non implémenté : contrôle Bad Blood (le jeu n’a pas d’état Bad Blood du joueur), capacités de figure légendaire, scène d’épilogue, masque déposé au lieu de la fin de voie, défaite en Hardcore comme mort définitive.</p></details>
   </section>;
 }
 

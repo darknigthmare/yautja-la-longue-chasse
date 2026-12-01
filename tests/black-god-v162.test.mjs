@@ -27,6 +27,7 @@ function legend(createdAt = owner, honor = 40_000) {
   const save = defaultSave(createdAt);
   save.profile = { ...save.profile, hunterName: "Kha’ra", honor, rankId: honor >= 1800 ? "elder" : "blooded" };
   save.appearance = { ...save.appearance, biomaskId: "wolf" };
+  save.endgameV213 = { philosopher: true };
   return save;
 }
 /** Plays a full winning run with the right answers. */
@@ -79,13 +80,15 @@ test("le tribunal et la voie Bad Blood contrôlent l’accès au Black God sans 
   assert.equal(BG.sacrificeBlackGodV162({ ...victoriousBadBlood, justice: recognized.justice }, choice, gone).ok, true);
 });
 
-test("accès refusé sans seuil d’honneur, sans rang Elder, après une mort Hardcore", () => {
+test("accès refusé sans seuil d’honneur, sans titre Philosopher, après une mort Hardcore", () => {
+  const noPhilo = BG.blackGodTrialAccessV162({ ...legend(), endgameV213: { philosopher: false } });
+  assert.equal(noPhilo.allowed, false);
+  assert.match(noPhilo.reasons.join(" "), /Philosopher/);
   const low = legend(owner, 39_999);
   const access = BG.blackGodTrialAccessV162(low);
   assert.equal(access.allowed, false);
   assert.match(access.reasons.join(" "), /39999 \/ 40000/);
   assert.equal(BG.startBlackGodTrialV162(low).ok, false);
-  assert.equal(BG.blackGodTrialAccessV162({ ...legend(), profile: { ...legend().profile, rankId: "elite" } }).allowed, false);
   const hc = { ...legend(), hardcoreV155: HC.createHardcoreStateV155(owner) };
   assert.equal(BG.blackGodTrialAccessV162(hc).allowed, true, "Hardcore vivant : accès");
   const dead = HC.recordHardcoreDeathV155(hc, "jungle-vey", won);

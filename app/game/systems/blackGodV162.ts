@@ -22,11 +22,10 @@
  * Classeur V6, STATE5-02 et STATE5-08 : enregistrer l'événement avant d'annoncer sa conséquence ; un
  * événement déjà consommé ne s'applique pas à nouveau.
  *
- * Le jeu n'a ni les rangs Clan Leader → Philosopher (L7 → L9) ni la Reine Mère : l'accès retient le seul
- * seuil d'honneur de la bible, plus le rang Elder du jeu (proposé). Tout le reste non fixé est « proposé ».
+ * V214 : l'accès exige le seuil d'honneur de la bible et le titre Philosopher (L9, endgameV213).
+ * Tout le reste non fixé est « proposé ».
  */
 import type { BiomaskId, SaveGame, WeaponId } from "../types";
-import { getChronicleRank } from "./clanChronicle";
 import { hardcoreDeathRecordedV155, isFutureHardcoreV155 } from "./hardcoreV155";
 import { BLACK_GOD_HONOR_THRESHOLD_V166 } from "./honorProgressionV166";
 import { rankTrialsBlockedV147 } from "./honorTribunalV147";
@@ -106,7 +105,7 @@ export const blackGodSacrificedV162 = (campaign: unknown): boolean => blackGodSt
 
 type JusticeSourceV162 = Partial<Pick<SaveGame, "justice" | "tribunalV147">>;
 type AccessSource = Pick<SaveGame, "createdAt" | "profile" | "prologue"> & JusticeSourceV162 &
-  { blackGodV162?: unknown; hardcoreV155?: unknown };
+  { blackGodV162?: unknown; hardcoreV155?: unknown; endgameV213?: { philosopher?: boolean } | null };
 
 function blackGodBadBloodV162(save: JusticeSourceV162): boolean {
   return save.justice?.declaration === "bad-blood" || Boolean(save.tribunalV147?.exile);
@@ -125,9 +124,9 @@ export function blackGodTrialAccessV162(save: AccessSource): { allowed: boolean;
     reasons.push("Le rang est gelé : termine la réparation avant l’épreuve du Black God.");
   if (save.profile.honor < BLACK_GOD_HONOR_THRESHOLD_V162)
     reasons.push(`Honneur cumulé : ${save.profile.honor} / ${BLACK_GOD_HONOR_THRESHOLD_V162} (seuil de la bible, valeur proposée).`);
-  const chronicle = save.prologue ? getChronicleRank(save.prologue.chronicle) : null;
-  if (save.profile.rankId !== "elder" && chronicle !== "elder" && chronicle !== "ancient")
-    reasons.push("Rang Elder requis (proposé : les rangs Clan Leader → Philosopher n’existent pas encore dans le jeu).");
+  // V214 : bible, Level 10 après Level 9 Philosopher (titre tenu par endgameV213).
+  if (!save.endgameV213?.philosopher)
+    reasons.push("Titre Philosopher requis (Level 9) : recevoir la vision après l’Adjudicator.");
   return { allowed: reasons.length === 0, reasons };
 }
 function readState(save: Pick<SaveGame, "createdAt"> & { blackGodV162?: unknown }): BlackGodStateV162 | null {
