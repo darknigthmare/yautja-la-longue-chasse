@@ -1,0 +1,198 @@
+{
+  "base": "a19aec9f6b470ac125db2a62279d2d67e9dbc68b",
+  "usage": "Galerie et fiche de distinction THE PIT. Gravures dérivées des poses natives, motifs originaux pour le Circuit et la Descente.",
+  "visuels": [
+    {
+      "id": "pit-palette-jungle-hunter-judgment",
+      "source": {
+        "source": "public/game/sprites/v5/film-plates/jungle-hunter.png",
+        "blob": "3f83d7f82a6285a0764971f2ca32e0b5842b0f26"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-jungle-hunter-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "0652ad7db358c0e923f7d670833f2dfebde876ee613be6307b9bafad673ef4ec"
+    },
+    {
+      "id": "pit-palette-city-hunter-judgment",
+      "source": {
+        "source": "public/game/sprites/v31/film-plates/city-hunter.png",
+        "blob": "6946e84239491bdc02a01e5cebb2ab114b2f7e44"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-city-hunter-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "245d7d15169f587b1d498eef92385cef26bc1ea9fce07ee2489095fd59c9f1ac"
+    },
+    {
+      "id": "pit-palette-scar-judgment",
+      "source": {
+        "source": "public/game/sprites/v5/film-plates/scar.png",
+        "blob": "2ee0aa1161635882f132203e0fac0f1db21d4881"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-scar-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "9945fab7885f227caa972dfca13337013fb7fcc4c8a58395672862accfded0e8"
+    },
+    {
+      "id": "pit-palette-celtic-judgment",
+      "source": {
+        "source": "public/game/sprites/v5/film-plates/celtic.png",
+        "blob": "740c2d2a86df24e16e86daf8ab040f703eb9d82e"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-celtic-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "28b40438f4dcb367111c9c39371dfcd7ad92fea4f2f9b6826372d9af07c240df"
+    },
+    {
+      "id": "pit-palette-wolf-judgment",
+      "source": {
+        "source": "public/game/sprites/v5/film-plates/wolf.png",
+        "blob": "5903cf9e44474d353b3152abfbb36f8a27e3efb5"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-wolf-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "a9df42d91161a2e052573a8af2bc841b608ebda2f7fa57c3644ec5f9b57fe778"
+    },
+    {
+      "id": "pit-palette-feral-hunter-judgment",
+      "source": {
+        "source": "public/game/sprites/v5/film-plates/feral-hunter.png",
+        "blob": "f48f1e078448f0969dc5023e03dea71ea995d2a2"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-feral-hunter-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "84f1c3d1204116a4959e302d86a177e6367c2456fa914b3708ab899c07658d28"
+    },
+    {
+      "id": "pit-palette-berserker-judgment",
+      "source": {
+        "source": "public/game/sprites/v5/film-plates/berserker.png",
+        "blob": "35fb16545ab811c97de135fd4dac634e6111e7a3"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-berserker-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "9047c53c1770b8e6f3522391a0b83713fa3aa8f31c359239c16e6687ea674974"
+    },
+    {
+      "id": "pit-palette-falconer-judgment",
+      "source": {
+        "source": "public/game/sprites/v5/film-plates/falconer.png",
+        "blob": "f3d342fea11ebf997aa438a6031863072477d73a"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-falconer-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "69118333ba038157302b0974eb60549735590a726717c2146dc2686bbae844b3"
+    },
+    {
+      "id": "pit-palette-scarface-judgment",
+      "source": {
+        "source": "public/game/sprites/v31/film-plates/scarface.png",
+        "blob": "2d67c312f15ff5c90cbf04a81cb2940e0a8e351c"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-scarface-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "fac01e2d9793bd88359b971f8db38b57d9974e9f2cc7a4f283c8ff8223892f4d"
+    },
+    {
+      "id": "pit-palette-valkyrie-judgment",
+      "source": {
+        "source": "public/game/sprites/v31/film-plates/valkyrie.png",
+        "blob": "80e7ef497834b0c5b2fbe6e7d7e11dce183de1bb"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-valkyrie-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "539432d8dc43bcc310b0768f46b767775a557da40f3090e10481efe1fbf28b14"
+    },
+    {
+      "id": "pit-palette-witch-judgment",
+      "source": {
+        "source": "public/game/sprites/v31/film-plates/witch.png",
+        "blob": "bed1980a10bd4229626d794921a7e315ef32bf46"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-witch-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "711452d49db44252448b1e22714ec26e6c7aef27b7f3402b2f6eb537fb4a2b17"
+    },
+    {
+      "id": "pit-palette-enforcer-judgment",
+      "source": {
+        "source": "public/game/sprites/v31/film-plates/enforcer.png",
+        "blob": "4b168bc4bd81113ac87b72d21ba8d792db2c5289"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-enforcer-judgment.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "8af02a4d5b463192a3bd3b3139c0912d09e158d387e260ec9367c946a64a0bee"
+    },
+    {
+      "id": "pit-emblem-circle-call",
+      "source": {
+        "source": "art-source/distinctions/pit-emblem-circle-call.svg"
+      },
+      "fichier": "public/game/interface/distinctions/pit-emblem-circle-call.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "5f9b171b610b145d6aa1d5544a89f3b06aca8c69d0e994abc63790487afef707"
+    },
+    {
+      "id": "pit-banner-three-paths",
+      "source": {
+        "source": "art-source/distinctions/pit-banner-three-paths.svg"
+      },
+      "fichier": "public/game/interface/distinctions/pit-banner-three-paths.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "93973fe4f9555dbdb4ad3dd242c5d9a4691df7af15c4e8843009294c88331db5"
+    },
+    {
+      "id": "pit-title-trophy-keeper",
+      "source": {
+        "source": "art-source/distinctions/pit-title-trophy-keeper.svg"
+      },
+      "fichier": "public/game/interface/distinctions/pit-title-trophy-keeper.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "63713847e8e82267d1d4143f17888e43b74405ec8143b6fafece390a09e7493b"
+    },
+    {
+      "id": "pit-palette-ashen-circle",
+      "source": {
+        "source": "art-source/distinctions/pit-palette-ashen-circle.svg"
+      },
+      "fichier": "public/game/interface/distinctions/pit-palette-ashen-circle.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "6d21f2b5be956fb6463c930a0ab1200eba7d43782d38a29a9e1f3012a867e0bf"
+    },
+    {
+      "id": "pit-intro-elder-verdict",
+      "source": {
+        "source": "art-source/distinctions/pit-intro-elder-verdict.svg"
+      },
+      "fichier": "public/game/interface/distinctions/pit-intro-elder-verdict.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "e067561c8f01b4f404e9f1f904f9991564a25f6a3eef71b06de1c1204d926fde"
+    },
+    {
+      "id": "pit-banner-descent-survivor",
+      "source": {
+        "source": "art-source/distinctions/pit-banner-descent-survivor.svg"
+      },
+      "fichier": "public/game/interface/distinctions/pit-banner-descent-survivor.webp",
+      "largeur": 248,
+      "hauteur": 164,
+      "sha256": "6409795d8e6980689050ce0db6a32d0748cd2c8c63c33001c254183b48f626a7"
+    }
+  ]
+}
