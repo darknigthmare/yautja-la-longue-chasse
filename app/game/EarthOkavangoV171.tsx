@@ -25,6 +25,7 @@ import {
 import { homeworldHeroPlate } from "./systems/homeworldCity";
 import HomeworldModularHunter from "./HomeworldModularHunter";
 import EarthFieldPanel, { EarthFieldRegistry } from "./EarthFieldPanel";
+import { EarthSign } from "./EarthInstrumentsV210";
 import EarthArgosEscape, { EarthArgosReportPanel } from "./EarthArgosEscape";
 import { BLOODED_FIELD_ADMISSION, earthFieldContract, type EarthFieldAdmission } from "./systems/earthFieldJournal";
 import { shipTopAssetPath } from "./shipCatalogue";
@@ -121,7 +122,7 @@ function EarthOrbitPanel({ orbit, blocked, onOrder }: {
     data-okavango-orbit-speed={flight.speed} data-okavango-orbit-setbacks={flight.setbacks} aria-label="Survol de Sol">
     <EarthGlobe />
     <div>
-      <h2>{stage === "return" ? "Approche de la balise de retour" : "Fenêtre d’observation de l’Okavango"}</h2>
+      <h2><EarthSign id="orbite" /> {stage === "return" ? "Approche de la balise de retour" : "Fenêtre d’observation de l’Okavango"}</h2>
       <div ref={consoleRef} className={styles.orbitConsole} tabIndex={blocked ? -1 : 0} onKeyDown={onPilotKey}
         role="group" aria-label="Poste de pilotage du survol">
         <div className={styles.orbitBeacon} aria-hidden="true" />
@@ -529,7 +530,7 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
         {activeField.view.argosHealth !== undefined && <p data-earth-argos-health={activeField.view.argosHealth}>
           Santé tactique · {activeField.view.argosHealth} / 100. Évite le feu de la patrouille ARGOS.
         </p>}
-        <EarthFieldPanel contract={activeContract} view={activeField.view} appearance={appearance} loadout={loadout} blocked={blocked} onOrder={onOrder} />
+        <EarthFieldPanel contract={activeContract} view={activeField.view} indice={view.field.indice} appearance={appearance} loadout={loadout} blocked={blocked} onOrder={onOrder} />
       </>
       : earthFieldAvailableAtRegistry(view) && <EarthFieldRegistry journal={view.field} admission={fieldAdmission}
         priorSurveys={earthPriorSurveyIds(view)} blocked={blocked} onOrder={onOrder} />}
@@ -558,7 +559,7 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
     {!ground && !returned && !view.orbit && <div className={styles.registry}>
       <EarthGlobe />
       <div>
-        <h2>Repérage · Okavango</h2>
+        <h2><EarthSign id="briefing" /> Repérage · Okavango</h2>
         <p>La réserve terrestre est ouverte. Observe les traces des chenaux avant de désigner une proie.</p>
         <p>Relève trois indices et rejoins ton dépôt pour remonter avec le relevé.</p>
         {water !== "historical" && <p>La montée des eaux modifie le gué pendant la marche. Repère la levée pour garder un retour.</p>}

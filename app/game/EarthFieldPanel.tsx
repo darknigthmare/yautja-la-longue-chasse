@@ -15,6 +15,7 @@ import {
   type EarthFieldAdmission, type EarthFieldJournal, type EarthFieldOrder,
 } from "./systems/earthFieldJournal";
 import { tharKeshWitnessFrame } from "./systems/earthFieldTharKesh";
+import { EarthIndexMeter, EarthSign, earthWindowReadout } from "./EarthInstrumentsV210";
 import styles from "./EarthFieldPanel.module.css";
 
 const directionKeys = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" } satisfies Record<string, EarthFieldDirection>;
@@ -29,7 +30,7 @@ for (const contract of EARTH_FIELD_ROUTES) {
 export function EarthFieldArchive({ contract, view }: { contract: EarthFieldContract; view: EarthFieldView }) {
   const id = useId();
   return <section className={styles.archive} aria-labelledby={id} data-earth-field-archive={contract.id}>
-    <h3 id={id}>{contract.id} · {contract.title} · Rapport scellé</h3>
+    <h3 id={id}><EarthSign id="debrief" /> {contract.id} · {contract.title} · Rapport scellé</h3>
     <ul>{contract.goals.map(goal => <li key={goal.id}>{goal.choices?.find(choice => choice.id === view.choices[goal.id])?.report ?? goal.report}</li>)}</ul>
     {view.hunt?.phase === "honored" && <p data-earth-field-honored={contract.id}>
       {contract.hunt?.target} · Honorée · Gage consigné
@@ -52,13 +53,22 @@ export function EarthFieldRegistry({ journal, admission, priorSurveys, blocked, 
   const last = journal.last && earthFieldContract(journal.last.contractId, journal.last.view.argosDuel);
   return <section className={styles.registry} aria-labelledby="earth-field-register-title" data-earth-field-registry>
     <div className={styles.summary}>
-      <h2 id="earth-field-register-title">Contrats de terrain</h2>
-      <p>Débriefs scellés {archived} / {EARTH_FIELD_ROUTES.length} · Indice des transmissions {journal.indice} / 100</p>
+      <h2 id="earth-field-register-title"><EarthSign id="registre" /> Contrats de terrain</h2>
+      <p>Débriefs scellés {archived} / {EARTH_FIELD_ROUTES.length}</p>
+      <EarthIndexMeter value={journal.indice} />
     </div>
     {last && journal.last?.view.stage === "archived" && <EarthFieldArchive contract={last} view={journal.last.view} />}
     {last && journal.last?.view.stage === "withdrawn" && <p role="status" data-earth-field-withdrawn={last.id}>
       {last.title} · Repli confirmé. {journal.last.view.lastEvent}
     </p>}
+    {journal.archives["T-CT-15B"]?.completed.includes("gravures") && <details className={styles.archive} data-earth-ancient-record>
+      <summary><EarthSign id="anciens" /> Registre des Anciens · Mustang</summary>
+      <p>Paroi sacrée · La gravure originale est restée dans la grotte. Relevé du contrat « Les gravures ».</p>
+    </details>}
+    {journal.archives["T-CT-09C"]?.completed.includes("patient") && <details className={styles.archive} data-earth-patient-record>
+      <summary><EarthSign id="patient" /> Dossier du Patient · Feuillet de Nouvelle-Guinée</summary>
+      <p>Copie du terminal ARGOS rapportée de la base dans la mine.</p>
+    </details>}
     <div className={styles.locations}>{Array.from(catalogue, ([region, contracts]) =>
       <details key={region} data-earth-field-region={region}>
         <summary>{region}</summary>
@@ -79,9 +89,10 @@ export function EarthFieldRegistry({ journal, admission, priorSurveys, blocked, 
   </section>;
 }
 
-export default function EarthFieldPanel({ contract, view, appearance, loadout, blocked, onOrder }: {
+export default function EarthFieldPanel({ contract, view, indice, appearance, loadout, blocked, onOrder }: {
   contract: EarthFieldContract;
   view: EarthFieldView;
+  indice?: number;
   appearance: SaveGame["appearance"];
   loadout: SaveGame["loadout"];
   blocked: boolean;
@@ -114,8 +125,15 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
   return <section className={styles.field} aria-labelledby="earth-field-active-title" data-earth-field-active={contract.id}
     data-earth-field-position={view.x + ":" + view.lane} data-earth-field-turn={view.turn} data-earth-field-stance={view.crouched ? "cover" : "standing"}>
     <div className={styles.summary}>
-      <div><h2 id="earth-field-active-title">{contract.id} · {contract.title}</h2><p>{contract.briefing}</p></div>
+      <div><h2 id="earth-field-active-title"><EarthSign id="briefing" /> {contract.id} · {contract.title}</h2><p>{contract.briefing}</p></div>
       <p>Tour {view.turn} · Alerte {view.alert} / {earthFieldAlertLimit(contract)} · {contract.lanes[view.lane]}</p>
+    </div>
+    <div className={styles.instruments}>
+      {indice !== undefined && <EarthIndexMeter value={indice} />}
+      {goal?.window && <span className={styles.instrument} data-earth-window><EarthSign id="fenetre" />{earthWindowReadout(goal.window, view.turn)}</span>}
+      {goal?.beforeTurn !== undefined && <span className={styles.instrument} data-earth-deadline>
+        <EarthSign id="fenetre" />Échéance · {Math.max(0, goal.beforeTurn - view.turn)} tours restants
+      </span>}
     </div>
     <div className={styles.terrain} aria-label="Terrain de chasse" role="group" tabIndex={blocked || huntPending ? -1 : 0} onKeyDown={step} ref={board}>
       <div className={styles.grid} style={position} data-earth-field-mode={view.mode}>
@@ -134,7 +152,7 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
             data-blocked={!reachable} data-cover={tile === "+"} data-target={target} data-exit={exit} data-danger={danger}>
             {target && <span title={goal.label}>◆</span>}{exit && <span title="Dépôt">⌂</span>}{danger && <span title="Danger au prochain tour">!</span>}
             {hunterContact && <span className={styles.contact} data-field-contact="hunter" title="Thar-Kesh">T</span>}
-            {quarryContact && <span className={styles.contact} data-field-contact="quarry" title="Proie">P</span>}
+            {quarryContact && <span className={styles.contact} data-field-contact="quarry" title="Proie"><EarthSign id="cible" size={20} /></span>}
             {here && <div className={styles.hunter} data-crouched={view.crouched}>
               <HomeworldModularHunter className={styles.hunterParts} appearance={appearance} morphId={appearance.bodyMorphId}
                 dreadStyleId={appearance.dreadStyleId} showArmor armorId={loadout.armorId} hasWristblades={loadout.weaponIds.includes("wristblades")} />
@@ -143,7 +161,7 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
         }))}
       </div>
     </div>
-    <p className={styles.legend}>◆ Objectif · ⌂ Dépôt · ! Danger au prochain tour{witness && " · T Thar-Kesh · P Proie"}</p>
+    <p className={styles.legend}>◆ Objectif · ⌂ Dépôt · ! Danger au prochain tour{witness && " · T Thar-Kesh · réticule rouge Proie"}</p>
     {witness && <p role="status" className={styles.legend}>{witness.cue}</p>}
     {huntPending && contract.hunt && view.hunt
       ? <EarthFieldHuntPanel hunt={contract.hunt} state={view.hunt} blocked={blocked}
@@ -165,11 +183,14 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
         </div>
         <section className={styles.objective} aria-label="Objectif de terrain" data-earth-field-goal={goal?.id}>
           <h3>{goal?.label ?? (view.hunt?.phase === "secured" || view.hunt?.phase === "honored" ? "Ramener la preuve au dépôt" : "Rejoindre un dépôt avec le relevé")}</h3>
+          {contract.id === "T-CT-07A" && goal?.id === "imitation" && view.completed.includes("radios-a") && view.completed.includes("radios-b") &&
+            <p data-earth-voice><EarthSign id="voix" /> Voix du guetteur · fréquences A et B identifiées</p>}
+          {goal?.id === "patient" && <p><EarthSign id="patient" /> Feuillet du terminal ARGOS</p>}
           <p>{goal ? (blocker ?? "Le geste est disponible ici.") : "L’extraction scelle le rapport et ouvre les suites applicables."}</p>
           <div className={styles.actions}>
             {goal?.choices ? goal.choices.map(choice =>
               <button type="button" className="alien-button" key={choice.id} data-earth-field-choice={choice.id} disabled={blocked || !!blocker}
-                onClick={() => send({ kind: "interact", choice: choice.id })}>{choice.label}</button>)
+                onClick={() => send({ kind: "interact", choice: choice.id })}>{choice.id === "honorer" && <EarthSign id="don" />} {choice.label}</button>)
               : goal && <button type="button" className="alien-button" data-earth-field-interact disabled={blocked || !!blocker}
                 onClick={() => send({ kind: "interact" })}>{goal.action}</button>}
             <button type="button" className="alien-button" data-earth-field-extract disabled={blocked || !earthFieldCanExtract(contract, view)}

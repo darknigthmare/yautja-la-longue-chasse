@@ -6,6 +6,7 @@ import {
   type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction,
 } from "./systems/earthFieldHunts";
 import type { EarthFieldJournal } from "./systems/earthFieldJournal";
+import { EarthSign } from "./EarthInstrumentsV210";
 import styles from "./EarthFieldPanel.module.css";
 
 export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, onWithdraw }: {
@@ -37,6 +38,8 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
     <div className={styles.actions}>
       {actions.map(action => <button type="button" key={action} className="alien-button"
         disabled={blocked} data-earth-hunt-action={action} onClick={() => onAction(action)}>
+        {action === "spare" && <><EarthSign id="epargner" /><EarthSign id="don" size={24} /></>}
+        {action === "finish" && <EarthSign id="achever" />}
         {action === "harvest" && !hunt.trophy ? "Sceller la preuve du duel" : EARTH_HUNT_ACTIONS[action]}
       </button>)}
       <button type="button" className="ghost-button" data-earth-field-withdraw disabled={blocked}

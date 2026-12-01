@@ -1,0 +1,157 @@
+{
+  "source": "docs/campagne/TERRE_PRODUCTION_COMPLETE_20261121.md#20-interface",
+  "gameplay": "docs/campagne/TERRE_GAMEPLAY_MISSIONS_20261121.md",
+  "sourceDirectory": "art-source/v210/earth-interface",
+  "runtimeDirectory": "public/game/interface/v210/earth-interface",
+  "sources": "SVG",
+  "runtimeFormat": "WebP RGBA sans perte",
+  "entries": [
+    {
+      "id": "T-UI-01",
+      "name": "Registre terrestre",
+      "assets": [
+        "registre"
+      ],
+      "status": "raccordé",
+      "note": "Registre des contrats de terrain. Le globe et ses repères proviennent déjà du jeu."
+    },
+    {
+      "id": "T-UI-02",
+      "name": "Briefing Terre",
+      "assets": [
+        "briefing"
+      ],
+      "status": "raccordé",
+      "note": "Fiche du delta et briefing d’un contrat actif."
+    },
+    {
+      "id": "T-UI-03",
+      "name": "Écran d’orbite",
+      "assets": [
+        "orbite"
+      ],
+      "status": "raccordé",
+      "note": "Poste de pilotage du survol. L’alignement et la distance existants gouvernent la fenêtre de scan."
+    },
+    {
+      "id": "T-UI-04",
+      "name": "HUD Terre",
+      "assets": [
+        "cible",
+        "fenetre",
+        "indice",
+        "envoi",
+        "chaleur",
+        "jauge-cadre",
+        "jauge-remplissage"
+      ],
+      "status": "partiel",
+      "note": "Le réticule suit le contact de proie de Thar-Kesh. L’Indice vient du journal. Le compteur en tours suit les fenêtres et échéances des objectifs. Le chronomètre des trois extractions, l’envoi progressif du témoin et la température corporelle attendent leurs systèmes."
+    },
+    {
+      "id": "T-UI-05",
+      "name": "Liste des traces",
+      "assets": [
+        "traces",
+        "trace-corps",
+        "trace-appareil",
+        "trace-technologie",
+        "trace-sang"
+      ],
+      "status": "partiel",
+      "note": "La liste ARGOS montre chaque équipement abandonné encore à récupérer. Corps, caméras et flaques de sang attendent l’inventaire sectoriel du nettoyage prévu au §12.1 du gameplay Terre."
+    },
+    {
+      "id": "T-UI-06",
+      "name": "Achever et épargner",
+      "assets": [
+        "achever",
+        "epargner"
+      ],
+      "status": "raccordé",
+      "note": "Le duel loyal de Norilsk présente les deux glyphes lorsque le système ouvre sa décision."
+    },
+    {
+      "id": "T-UI-07",
+      "name": "Don au guerrier",
+      "assets": [
+        "don",
+        "don-pistolet",
+        "don-sabre",
+        "don-plaque",
+        "don-montre",
+        "don-carnet"
+      ],
+      "status": "partiel",
+      "note": "Le signe du gage accompagne le choix qui honore Varga. Les cinq types de dons attendent un inventaire transmissible et un sélecteur d’objet."
+    },
+    {
+      "id": "T-UI-08",
+      "name": "Voix enregistrées",
+      "assets": [
+        "voix"
+      ],
+      "status": "partiel",
+      "note": "Au Congo, le signe accompagne l’imitation du guetteur après identification des deux fréquences. Les trois phrases enregistrables et leur sélection audio attendent une banque de prises."
+    },
+    {
+      "id": "T-UI-09",
+      "name": "Ordres au pack",
+      "assets": [
+        "suivre",
+        "attendre",
+        "encercler",
+        "cacher"
+      ],
+      "status": "prêt à intégrer",
+      "note": "Quatre ordres prévus par T-ANI-27. Une commande à un groupe d’Unblooded sur Terre requiert le système de pack terrestre."
+    },
+    {
+      "id": "T-UI-10",
+      "name": "Débrief Terre",
+      "assets": [
+        "debrief"
+      ],
+      "status": "raccordé",
+      "note": "Le rapport scellé relit les choix, les transmissions et l’alerte de sortie."
+    },
+    {
+      "id": "T-UI-11",
+      "name": "Nouvelles humaines",
+      "assets": [
+        "nouvelles"
+      ],
+      "status": "prêt à intégrer",
+      "note": "Signal de réception pour la grille de T-VO-08. Le journal des émissions, les enregistrements et la sélection selon l’époque et l’Indice restent à produire."
+    },
+    {
+      "id": "T-UI-12",
+      "name": "Registre des Anciens",
+      "assets": [
+        "anciens"
+      ],
+      "status": "partiel",
+      "note": "L’archive de la paroi sacrée du Mustang devient consultable après extraction du relevé T-CT-15B. Les vingt marques de T-AN-30 restent un autre suivi."
+    },
+    {
+      "id": "T-UI-13",
+      "name": "Dossier du Patient",
+      "assets": [
+        "patient"
+      ],
+      "status": "partiel",
+      "note": "Le lecteur dévoile le feuillet de Nouvelle-Guinée après extraction réussie de T-CT-09C. Les sept autres pages et l’effet final de T-AN-32 restent à produire."
+    },
+    {
+      "id": "T-UI-14",
+      "name": "Propagation de ruche",
+      "assets": [
+        "ruche",
+        "jauge-cadre",
+        "jauge-remplissage"
+      ],
+      "status": "prêt à intégrer",
+      "note": "Pictogramme et jauge composite à remplir selon la progression réelle de T-IA-26, quand la ruche terrestre aura un état de propagation."
+    }
+  ]
+}

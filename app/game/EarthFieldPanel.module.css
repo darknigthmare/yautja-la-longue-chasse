@@ -70,3 +70,13 @@
 .huntMeters { display: flex; flex-wrap: wrap; gap: 0.75rem 1.2rem; }
 .huntMeters label { display: grid; gap: 0.25rem; }
 .huntMeters meter { width: min(100%, 10rem); min-width: 6rem; }
+
+.sign { display: inline-block; object-fit: contain; vertical-align: middle; flex-shrink: 0; pointer-events: none; }
+.instruments { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; }
+.instrument { display: inline-flex; align-items: center; gap: .35rem; color: #ecd5ae; }
+.instrumentMeter { position: relative; display: inline-block; width: clamp(4rem, 15vw, 8.5rem); aspect-ratio: 8; background: url("/game/interface/v210/earth-interface/jauge-cadre.webp") center/100% 100% no-repeat; }
+.instrumentMeter > span { position: absolute; inset: 0; background: url("/game/interface/v210/earth-interface/jauge-remplissage.webp") center/100% 100% no-repeat; }
+@media (forced-colors: active) {
+  .instrumentMeter { border: 1px solid CanvasText; }
+  .instrumentMeter > span { background: Highlight; forced-color-adjust: none; }
+}
