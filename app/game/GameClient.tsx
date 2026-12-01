@@ -5806,7 +5806,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <Suspense fallback={<DeferredGameScreen />}>
             <PlayerAnchorage key={save.createdAt} state={save.playerAnchorage} appearance={save.appearance} loadout={save.loadout}
               suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
-              onAction={commandPlayerAnchorage} onBack={() => go("deck")} />
+              onAction={commandPlayerAnchorage} onBack={() => go("deck")}
+              onService={service => service === "forge" ? openStationScreen("armory", "deck") : service === "gallery" ? openStationScreen("trophies", "deck") : go("clan-ship")} />
           </Suspense>
         </div>
       </section>}
