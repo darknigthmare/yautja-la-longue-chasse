@@ -1,5 +1,9 @@
 # Interfaces de campagne et de chasse · V210
 
+Depuis V209, cette passe ajoute **123 fichiers graphiques** dans le dossier de ressources du jeu et en corrige **11**. Les sept portraits et les quatre atlas du prologue reprennent les chemins déjà utilisés par le jeu. L’atlas de Korthas contient neuf glyphes dans un seul fichier.
+
+[Sept écrans de campagne et de Terre](../../../production/qa/evidence/campagne-terre-hud-v210/planche.jpg) · [Recette des six missions et du contrat terrestre](../../../production/qa/evidence/campagne-terre-hud-v210/verification.json)
+
 | Écran | Ce que le joueur peut voir | Sources et vérification |
 | --- | --- | --- |
 | Galerie des distinctions de The PIT | 18 gravures et leurs états d’accès. Les douze palettes de combattants reprennent les poses du projet. La silhouette et le fermoir restent visibles avant acquisition. La fiche détaillée révèle la même gravure que la galerie. | [Sources des 18 gravures](../../../art-source/distinctions/provenance.json) · [Galerie avant acquisition](../../../production/qa/evidence/pit-honors-v210/distinctions-scellees-1440.jpg) |

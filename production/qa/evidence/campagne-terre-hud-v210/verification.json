@@ -1,0 +1,76 @@
+{
+  "navigateur": "Chromium 143.0.7499.0",
+  "fenetre_css_px": [
+    1024,
+    800
+  ],
+  "mouvement": "réduit",
+  "portee": "Montage isolé des composants du jeu. Les actions et les points de sauvegarde sont issus des simulateurs de la branche. Chaque capture est recadrée au composant.",
+  "captures": [
+    {
+      "fichier": "M009.webp",
+      "taille_px": [
+        1024,
+        800
+      ],
+      "composant": "YouthTrainingScreen",
+      "verification": "Point de sauvegarde de formation atteint dans le simulateur après la mise à l’épreuve dans l’eau. La note de l’atelier est affichée."
+    },
+    {
+      "fichier": "M013.webp",
+      "taille_px": [
+        1024,
+        800
+      ],
+      "composant": "YouthTrainingScreen",
+      "verification": "Point de sauvegarde du simulateur, phase d’alerte médicale active avec deux charges."
+    },
+    {
+      "fichier": "M025.webp",
+      "taille_px": [
+        868,
+        452
+      ],
+      "composant": "BuriedCradleApproach",
+      "verification": "Déplacement vers les risques, le contenant puis la balise. Le contenant est scellé et le retour est testé."
+    },
+    {
+      "fichier": "M033.webp",
+      "taille_px": [
+        868,
+        422
+      ],
+      "composant": "WarpSurveySceneR2",
+      "verification": "Départ W-02 après installation du module. Le seuil est à portée, quatre déplacements et l’ancrage du repère donnent une fenêtre de retour réservée."
+    },
+    {
+      "fichier": "M036.webp",
+      "taille_px": [
+        868,
+        941
+      ],
+      "composant": "WarCommandIntroR2M036Panel",
+      "verification": "Déploiement et couverture acceptés. Le déplacement de la deuxième formation trace une flèche et le rappel affiche le signe d’évacuation."
+    },
+    {
+      "fichier": "M053.webp",
+      "taille_px": [
+        868,
+        681
+      ],
+      "composant": "OserisReturnR2M053Panel",
+      "verification": "Le trajet emprunté suit la canopée. L’ancien relevé disparaît puis se superpose de nouveau après deux bascules."
+    },
+    {
+      "fichier": "Terre-T-CT-15B.webp",
+      "taille_px": [
+        868,
+        771
+      ],
+      "composant": "EarthFieldPanel",
+      "verification": "Les transmissions en Okavango portent l’Indice du journal à 32. Le débrief des Pilleurs ouvre Les gravures. Un tour d’attente est accepté sur le terrain."
+    }
+  ],
+  "exceptions_javascript": [],
+  "ressources_du_jeu_manquantes": []
+}
