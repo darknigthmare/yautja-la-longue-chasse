@@ -55,7 +55,7 @@ test("the archive reveals only recorded chapters and recovered engravings", () =
   const profile = defaultIslesProfileV1();
   const empty = renderToStaticMarkup(createElement(Atlas, {profile}));
   assert.ok(!empty.includes("pirogues"));
-  assert.equal((empty.match(/Gravure inconnue/g) ?? []).length, verdant.fragments.length);
+  assert.equal((empty.match(/Gravure inconnue/g) ?? []).length, 50);
   profile.fragments.push("F01");
   profile.missions["I-MP-01"] = "done";
   profile.honor = 1500;
@@ -64,4 +64,12 @@ test("the archive reveals only recorded chapters and recovered engravings", () =
   assert.match(saved, /L’appât · consigné/);
   assert.ok(!saved.includes(verdant.fragments[1].text));
   assert.match(saved, /Réputation 3 sur 10/);
+  assert.match(saved, /F01.webp/);
+  assert.doesNotMatch(saved, /F02.webp|F50.webp|La chasse ancienne est reconstituée/);
+  profile.fragments = Array.from({length: 50}, (_, i) => "F" + String(i + 1).padStart(2, "0"));
+  const complete = renderToStaticMarkup(createElement(Atlas, {profile}));
+  assert.match(complete, /La chasse ancienne est reconstituée/);
+  assert.match(complete, /Sœur-de-Pierre nous regarde/);
+  assert.equal((complete.match(/data-isles-fragment=/g) ?? []).length, 50);
+  assert.doesNotMatch(complete, /Gravure inconnue/);
 });

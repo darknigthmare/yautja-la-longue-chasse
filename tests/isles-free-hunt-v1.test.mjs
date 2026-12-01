@@ -112,7 +112,7 @@ test('islesV1 profile: own key, migration from nothing or damage, JSON round tri
   assert.deepEqual(migrated.missions, {'I-MP-01': 'done'});
   const profile = {...I.defaultIslesProfileV1(), honor: 1600, fragments: ['F02'], trialBestSeconds: 38.5};
   assert.ok(I.saveIslesProfileV1(storage, profile));
-  assert.deepEqual(I.loadIslesProfileV1(storage).profile, profile);
+  assert.deepEqual(I.loadIslesProfileV1(storage).profile, {...profile, codex: ['Fragment F02 — ' + rules.fragments[1].text]});
   assert.deepEqual([...store.keys()], [I.ISLES_PROFILE_KEY_V1], 'aucune autre clé, aucun emplacement de campagne');
   assert.equal(I.loadIslesProfileV1(null).profile.honor, 0);
 });
@@ -378,4 +378,24 @@ test('review: an animal on the ground cannot bite a hunter standing 7 m above it
   jaguar.fireTimer = 0;
   for (let i = 0; i < 40 && state.player.health === before; i++) { jaguar.x = state.player.actor.x + 1; jaguar.z = state.player.actor.z; jaguar.hurt = true; I.stepFreeHuntV1(state, idle, world, rules, T, DT); }
   assert.ok(state.player.health < before, 'au même niveau, le jaguar mord');
+});
+
+test('the rack behind the waterfall equips the action carried back into Verdant', () => {
+  const s = session();
+  assert.equal(I.migrateIslesProfileV1({readyWeapon: 'unknown'}).readyWeapon, 'blade');
+  assert.equal(I.prepareVerdantWeapon(s, map, 'plasma'), false);
+  place(s, at('repaireEntry'));
+  step(s);
+  assert.equal(I.prepareVerdantWeapon(s, map, 'plasma'), true);
+  const resumed = session(I.migrateIslesProfileV1(JSON.parse(JSON.stringify(s.profile))));
+  step(resumed, {...idle, useReadyWeapon: true});
+  assert.ok(resumed.player.heat > 0);
+  assert.equal(resumed.player.strikeTimer, 0);
+  assert.equal(I.prepareVerdantWeapon(resumed, map, 'blade'), false);
+  place(resumed, at('repaireEntry'));
+  assert.equal(I.prepareVerdantWeapon(resumed, map, 'blade'), true);
+  step(resumed, {...idle, useReadyWeapon: true});
+  assert.ok(resumed.player.strikeTimer > 0);
+  resumed.player.dead = true;
+  assert.equal(I.prepareVerdantWeapon(resumed, map, 'plasma'), false);
 });
