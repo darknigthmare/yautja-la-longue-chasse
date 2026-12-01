@@ -99,3 +99,6 @@ Eclipse, Immortal, Inferno, Journeyman, Nocturne, Phalanx, Plague, Phoenix, Prop
 - [Hunting Grounds · neuf modèles](../../docs/art/biomasks/phg-neuf-apercu.jpg)
 - [Cinéma, Hunting Grounds et figurines · quinze faces](../../docs/art/biomasks/forge-cinema-phg-neca.png)
 - [Concrete Jungle 2005 · Scarface et Long Spear](../../docs/art/biomasks/concrete-jungle-2005.png)
+- [Predators sur mobile · quatre correspondances avec le film](../../docs/art/biomasks/predators-mobile-2010.json)
+- [Dix biomasks de Hunting Grounds · capture nommée et face de la forge](../../docs/art/biomasks/phg-dix-sources-forge.jpg)
+- [Bandes dessinées · audit des 46 profils V197](../../docs/art/biomasks/audit-bd-v197.json)

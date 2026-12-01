@@ -14,6 +14,7 @@ test("each new edition preserves its own named views and only complete face spri
       assert.ok(existsSync("public" + frame.file), frame.file);
     }
     if (item.face && item.placement) {
+      assert.ok(existsSync("public" + item.face), item.face);
       assert.ok(item.placement.width > 0 && item.placement.height > 0);
       assert.equal(findBiomaskEdition(item.key), item);
     } else {

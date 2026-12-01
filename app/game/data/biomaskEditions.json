@@ -17,9 +17,9 @@
       }
     ],
     "placement": {
-      "x": 119.9142,
+      "x": 119.957,
       "y": 22,
-      "width": 60.1716,
+      "width": 60.0859,
       "height": 62
     },
     "rig": "/game/customisation/biomasks/comics/ahab/jeu/rig.png"
@@ -92,10 +92,10 @@
       }
     ],
     "placement": {
-      "x": 115.1623,
-      "y": 21.0659,
-      "width": 69.6755,
-      "height": 79.8682
+      "x": 118.2692,
+      "y": 21.3533,
+      "width": 63.4615,
+      "height": 79.2934
     },
     "rig": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/jeu/rig.png"
   },
@@ -116,36 +116,36 @@
         "view": "F",
         "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/F.png",
         "notes": "Hommage au rendu 3D PC de 2002. Coque frontale reconstruite.",
-        "width": 473,
-        "height": 591
+        "width": 456,
+        "height": 546
       },
       {
         "view": "SR",
         "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/SR.png",
         "notes": "Hommage au rendu 3D PC de 2002. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
-        "width": 467,
-        "height": 600
+        "width": 543,
+        "height": 509
       },
       {
         "view": "SL",
         "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/SL.png",
         "notes": "Hommage au rendu 3D PC de 2002. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
-        "width": 470,
-        "height": 614
+        "width": 554,
+        "height": 504
       },
       {
         "view": "interieur",
         "file": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/interieur.png",
         "notes": "Hommage au rendu 3D PC de 2002. Garniture intérieure reconstruite, sans référence directe.",
-        "width": 507,
-        "height": 600
+        "width": 475,
+        "height": 551
       }
     ],
     "placement": {
-      "x": 118.2692,
-      "y": 21.3533,
-      "width": 63.4615,
-      "height": 79.2934
+      "x": 116.7315,
+      "y": 21.1654,
+      "width": 66.537,
+      "height": 79.6693
     },
     "rig": "/game/customisation/biomasks/legacy/game-2002-avp2-primal-hunt/oldschool/rig.png"
   },
@@ -199,6 +199,208 @@
     ]
   },
   {
+    "id": "comics-big-game",
+    "label": "Big Game",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Big Game",
+    "source": "https://www.avpcentral.com/big-game-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/big-game/jeu/F.png",
+        "notes": "Bombé gris d’acier, double bourrelet orbital et surface centrale noire très large. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 503,
+        "height": 554
+      }
+    ],
+    "placement": {
+      "x": 115.9522,
+      "y": 23.5,
+      "width": 68.0957,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/big-game/jeu/rig.png"
+  },
+  {
+    "id": "comics-big-game",
+    "label": "Big Game",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Big Game",
+    "source": "https://www.avpcentral.com/big-game-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/big-game/oldschool/F.png",
+        "notes": "Bombé gris d’acier, double bourrelet orbital et surface centrale noire très large. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 506,
+        "height": 551
+      }
+    ],
+    "placement": {
+      "x": 115.5626,
+      "y": 23.5,
+      "width": 68.8748,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/big-game/oldschool/rig.png"
+  },
+  {
+    "id": "comics-big-mama",
+    "label": "Big Mama",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens/Predator: Deadliest of the Species",
+    "source": "https://www.avpcentral.com/big-mama-predator-female-yautja-profile",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/big-mama/jeu/F.png",
+        "notes": "Coque graphite avec trois larges étages frontaux et visières écarlates. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 507,
+        "height": 558
+      }
+    ],
+    "placement": {
+      "x": 115.9274,
+      "y": 23.5,
+      "width": 68.1452,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/big-mama/jeu/rig.png"
+  },
+  {
+    "id": "comics-big-mama",
+    "label": "Big Mama",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens/Predator: Deadliest of the Species",
+    "source": "https://www.avpcentral.com/big-mama-predator-female-yautja-profile",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/big-mama/oldschool/F.png",
+        "notes": "Coque graphite avec trois larges étages frontaux et visières écarlates. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 508,
+        "height": 558
+      }
+    ],
+    "placement": {
+      "x": 115.8602,
+      "y": 23.5,
+      "width": 68.2796,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/big-mama/oldschool/rig.png"
+  },
+  {
+    "id": "legacy-game-1999-avp-pc",
+    "label": "Chasseur de campagne (1999)",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens versus Predator (Rebellion, PC, 1999)",
+    "source": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/07/199905-pczone.pdf",
+    "references": [
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/07/199905-pczone.pdf",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3730/ss_b4af0f3b75f2b894e2f806de24fc9a9de2774870.1920x1080.jpg",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3730/ss_50b9afc19d60788b235ee809307657345561c03c.1920x1080.jpg",
+      "https://www.mogelpower.de/manuals/Aliens_versus_1999_Predator_Handbuch_Englisch.pdf"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1999-avp-pc/jeu/F.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Coque frontale reconstruite. Référence principale : gros plan de PC Zone de mai 1999, page 2 du PDF. Silhouette de profil recoupée avec la galerie officielle de la réédition Classic 2000.",
+        "width": 524,
+        "height": 553
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-1999-avp-pc/jeu/SR.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Référence principale : gros plan de PC Zone de mai 1999, page 2 du PDF. Silhouette de profil recoupée avec la galerie officielle de la réédition Classic 2000.",
+        "width": 534,
+        "height": 557
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-1999-avp-pc/jeu/SL.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Référence principale : gros plan de PC Zone de mai 1999, page 2 du PDF. Silhouette de profil recoupée avec la galerie officielle de la réédition Classic 2000.",
+        "width": 532,
+        "height": 564
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-1999-avp-pc/jeu/interieur.png",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Garniture intérieure reconstruite, sans référence directe. Référence principale : gros plan de PC Zone de mai 1999, page 2 du PDF. Silhouette de profil recoupée avec la galerie officielle de la réédition Classic 2000.",
+        "width": 542,
+        "height": 563
+      }
+    ],
+    "placement": {
+      "x": 112.2841,
+      "y": 21.1967,
+      "width": 75.4319,
+      "height": 79.6065
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-1999-avp-pc/jeu/rig.png"
+  },
+  {
+    "id": "legacy-game-1999-avp-pc",
+    "label": "Chasseur de campagne (1999)",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens versus Predator (Rebellion, PC, 1999)",
+    "source": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/07/199905-pczone.pdf",
+    "references": [
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/07/199905-pczone.pdf",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3730/ss_b4af0f3b75f2b894e2f806de24fc9a9de2774870.1920x1080.jpg",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3730/ss_50b9afc19d60788b235ee809307657345561c03c.1920x1080.jpg",
+      "https://www.mogelpower.de/manuals/Aliens_versus_1999_Predator_Handbuch_Englisch.pdf"
+    ],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/legacy/game-1999-avp-pc/oldschool/F.png",
+        "notes": "Hommage au modèle 3D PC de 1999. Coque frontale reconstruite. Référence principale : gros plan de PC Zone de mai 1999, page 2 du PDF. Silhouette de profil recoupée avec la galerie officielle de la réédition Classic 2000.",
+        "width": 513,
+        "height": 558
+      },
+      {
+        "view": "SR",
+        "file": "/game/customisation/biomasks/legacy/game-1999-avp-pc/oldschool/SR.png",
+        "notes": "Hommage au modèle 3D PC de 1999. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Référence principale : gros plan de PC Zone de mai 1999, page 2 du PDF. Silhouette de profil recoupée avec la galerie officielle de la réédition Classic 2000.",
+        "width": 523,
+        "height": 553
+      },
+      {
+        "view": "SL",
+        "file": "/game/customisation/biomasks/legacy/game-1999-avp-pc/oldschool/SL.png",
+        "notes": "Hommage au modèle 3D PC de 1999. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. Référence principale : gros plan de PC Zone de mai 1999, page 2 du PDF. Silhouette de profil recoupée avec la galerie officielle de la réédition Classic 2000.",
+        "width": 518,
+        "height": 548
+      },
+      {
+        "view": "interieur",
+        "file": "/game/customisation/biomasks/legacy/game-1999-avp-pc/oldschool/interieur.png",
+        "notes": "Hommage au modèle 3D PC de 1999. Garniture intérieure reconstruite, sans référence directe. Référence principale : gros plan de PC Zone de mai 1999, page 2 du PDF. Silhouette de profil recoupée avec la galerie officielle de la réédition Classic 2000.",
+        "width": 505,
+        "height": 552
+      }
+    ],
+    "placement": {
+      "x": 113.4268,
+      "y": 21.2186,
+      "width": 73.1464,
+      "height": 79.5627
+    },
+    "rig": "/game/customisation/biomasks/legacy/game-1999-avp-pc/oldschool/rig.png"
+  },
+  {
     "id": "comics-race-war",
     "label": "Chasseur de Race War",
     "edition": "jeu",
@@ -216,9 +418,9 @@
       }
     ],
     "placement": {
-      "x": 119.9506,
+      "x": 119.7687,
       "y": 23.5,
-      "width": 60.0988,
+      "width": 60.4626,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/race-war/jeu/rig.png"
@@ -298,6 +500,56 @@
     ]
   },
   {
+    "id": "comics-killer-clan",
+    "label": "Clan des Killers",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: Three World War",
+    "source": "https://www.avpcentral.com/killer-predator-clan",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/killer-clan/jeu/F.png",
+        "notes": "Coque lisse vert-noir, petite bouche menaçante gravée en dents et yeux rouges. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 396,
+        "height": 487
+      }
+    ],
+    "placement": {
+      "x": 119.5072,
+      "y": 23.5,
+      "width": 60.9856,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/killer-clan/jeu/rig.png"
+  },
+  {
+    "id": "comics-killer-clan",
+    "label": "Clan des Killers",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator: Three World War",
+    "source": "https://www.avpcentral.com/killer-predator-clan",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/killer-clan/oldschool/F.png",
+        "notes": "Coque lisse vert-noir, petite bouche menaçante gravée en dents et yeux rouges. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 397,
+        "height": 485
+      }
+    ],
+    "placement": {
+      "x": 119.3041,
+      "y": 23.5,
+      "width": 61.3918,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/killer-clan/oldschool/rig.png"
+  },
+  {
     "id": "legacy-biomask-avp2010-claw-avp-2010",
     "label": "Claw",
     "edition": "jeu",
@@ -306,44 +558,43 @@
     "source": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
     "references": [
       "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2010/02/skins_predator_claw.jpg",
-      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-020.jpg",
-      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-023.jpg"
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-020.jpg"
     ],
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/jeu/F.png",
-        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Coque frontale reconstruite.",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Coque frontale reconstruite. La seconde capture de la fiche Claw est également listée sous Dark. La vignette nommée et la capture 020 servent de références propres à Claw.",
         "width": 451,
         "height": 576
       },
       {
         "view": "SR",
         "file": "/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/jeu/SR.png",
-        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. La seconde capture de la fiche Claw est également listée sous Dark. La vignette nommée et la capture 020 servent de références propres à Claw.",
         "width": 396,
         "height": 570
       },
       {
         "view": "SL",
         "file": "/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/jeu/SL.png",
-        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. La seconde capture de la fiche Claw est également listée sous Dark. La vignette nommée et la capture 020 servent de références propres à Claw.",
         "width": 420,
         "height": 602
       },
       {
         "view": "interieur",
         "file": "/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/jeu/interieur.png",
-        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Garniture intérieure reconstruite, sans référence directe.",
+        "notes": "Réinterprétation dans la direction artistique de La Longue Chasse. Garniture intérieure reconstruite, sans référence directe. La seconde capture de la fiche Claw est également listée sous Dark. La vignette nommée et la capture 020 servent de références propres à Claw.",
         "width": 476,
         "height": 605
       }
     ],
     "placement": {
-      "x": 118.9108,
-      "y": 21.2941,
-      "width": 62.1783,
-      "height": 79.4118
+      "x": 119.7761,
+      "y": 21.2612,
+      "width": 60.4478,
+      "height": 79.4776
     },
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/jeu/rig.png",
     "officialIds": [
@@ -359,35 +610,34 @@
     "source": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
     "references": [
       "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2010/02/skins_predator_claw.jpg",
-      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-020.jpg",
-      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-023.jpg"
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-020.jpg"
     ],
     "views": [
       {
         "view": "F",
         "file": "/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/oldschool/F.png",
-        "notes": "Hommage au rendu 3D de 2010. Coque frontale reconstruite.",
+        "notes": "Hommage au rendu 3D de 2010. Coque frontale reconstruite. La seconde capture de la fiche Claw est également listée sous Dark. La vignette nommée et la capture 020 servent de références propres à Claw.",
         "width": 432,
         "height": 568
       },
       {
         "view": "SR",
         "file": "/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/oldschool/SR.png",
-        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. La seconde capture de la fiche Claw est également listée sous Dark. La vignette nommée et la capture 020 servent de références propres à Claw.",
         "width": 385,
         "height": 563
       },
       {
         "view": "SL",
         "file": "/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/oldschool/SL.png",
-        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
+        "notes": "Hommage au rendu 3D de 2010. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence. La seconde capture de la fiche Claw est également listée sous Dark. La vignette nommée et la capture 020 servent de références propres à Claw.",
         "width": 399,
         "height": 583
       },
       {
         "view": "interieur",
         "file": "/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/oldschool/interieur.png",
-        "notes": "Hommage au rendu 3D de 2010. Garniture intérieure reconstruite, sans référence directe.",
+        "notes": "Hommage au rendu 3D de 2010. Garniture intérieure reconstruite, sans référence directe. La seconde capture de la fiche Claw est également listée sous Dark. La vignette nommée et la capture 020 servent de références propres à Claw.",
         "width": 465,
         "height": 575
       }
@@ -418,9 +668,9 @@
       }
     ],
     "placement": {
-      "x": 122.9317,
+      "x": 122.4879,
       "y": 23.5,
-      "width": 54.1367,
+      "width": 55.0242,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/cracked-tusk/jeu/rig.png"
@@ -468,9 +718,9 @@
       }
     ],
     "placement": {
-      "x": 118.7204,
+      "x": 118.8018,
       "y": 23.5,
-      "width": 62.5592,
+      "width": 62.3964,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/dachande/jeu/rig.png"
@@ -543,10 +793,10 @@
       }
     ],
     "placement": {
-      "x": 122.1304,
-      "y": 21.1654,
-      "width": 55.7393,
-      "height": 79.6693
+      "x": 120,
+      "y": 21.5165,
+      "width": 60,
+      "height": 78.9669
     },
     "rig": "/game/customisation/biomasks/legacy/game-2010-avp-dark/jeu/rig.png"
   },
@@ -723,9 +973,9 @@
       }
     ],
     "placement": {
-      "x": 121.0189,
+      "x": 120.9772,
       "y": 23.5,
-      "width": 57.9621,
+      "width": 58.0457,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/djinn-hunters-ii/jeu/rig.png"
@@ -773,9 +1023,9 @@
       }
     ],
     "placement": {
-      "x": 123.4647,
+      "x": 123.2787,
       "y": 23.5,
-      "width": 53.0707,
+      "width": 53.4426,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/djinn-kandahar/jeu/rig.png"
@@ -841,6 +1091,13 @@
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
         "width": 346,
         "height": 408
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-eclipse/jeu/angle-reference.png",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 47,
+        "height": 63
       }
     ],
     "placement": {
@@ -872,9 +1129,9 @@
       }
     ],
     "placement": {
-      "x": 123.4834,
+      "x": 123.422,
       "y": 4,
-      "width": 53.0331,
+      "width": 53.1559,
       "height": 94
     },
     "rig": "/game/customisation/biomasks/comics/enforcer-bad-blood/jeu/rig.png"
@@ -1020,9 +1277,9 @@
       }
     ],
     "placement": {
-      "x": 119.8024,
+      "x": 119.7941,
       "y": 23.5,
-      "width": 60.3952,
+      "width": 60.4119,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/forest-devil/jeu/rig.png"
@@ -1119,9 +1376,9 @@
       }
     ],
     "placement": {
-      "x": 125.2066,
+      "x": 125.1815,
       "y": 23.5,
-      "width": 49.5868,
+      "width": 49.6369,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/golden-angel-cover/jeu/rig.png"
@@ -1150,6 +1407,56 @@
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/golden-angel-cover/oldschool/rig.png"
+  },
+  {
+    "id": "comics-graveyard",
+    "label": "Graveyard",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator Kills the Marvel Universe",
+    "source": "https://www.avpcentral.com/graveyard-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/graveyard/jeu/F.png",
+        "notes": "Casque fer et vert olive, haut front divisé par des arêtes courbes, partie basse composée d’une succession de bandes horizontales rouge corail. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 489,
+        "height": 522
+      }
+    ],
+    "placement": {
+      "x": 114.8707,
+      "y": 23.5,
+      "width": 70.2586,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/graveyard/jeu/rig.png"
+  },
+  {
+    "id": "comics-graveyard",
+    "label": "Graveyard",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator Kills the Marvel Universe",
+    "source": "https://www.avpcentral.com/graveyard-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/graveyard/oldschool/F.png",
+        "notes": "Casque fer et vert olive, haut front divisé par des arêtes courbes, partie basse composée d’une succession de bandes horizontales rouge corail. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 506,
+        "height": 526
+      }
+    ],
+    "placement": {
+      "x": 113.9259,
+      "y": 23.5,
+      "width": 72.1483,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/graveyard/oldschool/rig.png"
   },
   {
     "id": "film-film-kok-2025-biomask-chasseur-viking-masque",
@@ -1257,6 +1564,106 @@
     ]
   },
   {
+    "id": "comics-homeworld-elder",
+    "label": "Homeworld Elder",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Homeworld",
+    "source": "https://www.avpcentral.com/homeworld-elder",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/homeworld-elder/jeu/F.png",
+        "notes": "Coque rose terre, lignes tracées à la main sur le dôme, étroit masque de menton arrondi. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 478,
+        "height": 517
+      }
+    ],
+    "placement": {
+      "x": 115.3288,
+      "y": 23.5,
+      "width": 69.3424,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/homeworld-elder/jeu/rig.png"
+  },
+  {
+    "id": "comics-homeworld-elder",
+    "label": "Homeworld Elder",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Homeworld",
+    "source": "https://www.avpcentral.com/homeworld-elder",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/homeworld-elder/oldschool/F.png",
+        "notes": "Coque rose terre, lignes tracées à la main sur le dôme, étroit masque de menton arrondi. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 478,
+        "height": 515
+      }
+    ],
+    "placement": {
+      "x": 115.1942,
+      "y": 23.5,
+      "width": 69.6117,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/homeworld-elder/oldschool/rig.png"
+  },
+  {
+    "id": "comics-hook",
+    "label": "Hook",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Alien vs. Predator: Thicker Than Blood",
+    "source": "https://www.avpcentral.com/hook-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/hook/jeu/F.png",
+        "notes": "Dôme argenté haut, bord externe à double contour, très petites visières rouge orangé, petit nez sombre. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 401,
+        "height": 578
+      }
+    ],
+    "placement": {
+      "x": 123.9836,
+      "y": 23.5,
+      "width": 52.0329,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/hook/jeu/rig.png"
+  },
+  {
+    "id": "comics-hook",
+    "label": "Hook",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Alien vs. Predator: Thicker Than Blood",
+    "source": "https://www.avpcentral.com/hook-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/hook/oldschool/F.png",
+        "notes": "Dôme argenté haut, bord externe à double contour, très petites visières rouge orangé, petit nez sombre. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 398,
+        "height": 578
+      }
+    ],
+    "placement": {
+      "x": 124.1782,
+      "y": 23.5,
+      "width": 51.6436,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/hook/oldschool/rig.png"
+  },
+  {
     "id": "comics-hornhead",
     "label": "Hornhead",
     "edition": "jeu",
@@ -1274,9 +1681,9 @@
       }
     ],
     "placement": {
-      "x": 114.9809,
+      "x": 114.9746,
       "y": 23.5,
-      "width": 70.0382,
+      "width": 70.0508,
       "height": 75
     },
     "rig": "/game/customisation/biomasks/comics/hornhead/jeu/rig.png"
@@ -1348,10 +1755,10 @@
       }
     ],
     "placement": {
-      "x": 115.5296,
-      "y": 21.3456,
-      "width": 68.9408,
-      "height": 79.3088
+      "x": 114.442,
+      "y": 21.3571,
+      "width": 71.1161,
+      "height": 79.2857
     },
     "rig": "/game/customisation/biomasks/legacy/game-1994-arcade-hunter/jeu/rig.png"
   },
@@ -1447,10 +1854,10 @@
       }
     ],
     "placement": {
-      "x": 120.9139,
-      "y": 21.1789,
-      "width": 58.1721,
-      "height": 79.6422
+      "x": 122.0773,
+      "y": 21.3417,
+      "width": 55.8453,
+      "height": 79.3165
     },
     "rig": "/game/customisation/biomasks/legacy/game-2010-avp-hunter/jeu/rig.png"
   },
@@ -1540,6 +1947,13 @@
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
         "width": 365,
         "height": 407
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-immortal/jeu/angle-reference.png",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 51,
+        "height": 64
       }
     ],
     "placement": {
@@ -1589,6 +2003,13 @@
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
         "width": 348,
         "height": 420
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-inferno/jeu/angle-reference.png",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 46,
+        "height": 64
       }
     ],
     "placement": {
@@ -1687,6 +2108,13 @@
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
         "width": 352,
         "height": 415
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-journeyman/jeu/angle-reference.png",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 48,
+        "height": 63
       }
     ],
     "placement": {
@@ -1720,6 +2148,56 @@
     "placement": null
   },
   {
+    "id": "comics-light-stepper",
+    "label": "Light-Stepper",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: Blood Time",
+    "source": "https://www.avpcentral.com/light-stepper-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/light-stepper/jeu/F.png",
+        "notes": "Visière et coques bleu cyan en aplats, bec court et entailles latérales marquées. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 447,
+        "height": 481
+      }
+    ],
+    "placement": {
+      "x": 115.1507,
+      "y": 23.5,
+      "width": 69.6985,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/light-stepper/jeu/rig.png"
+  },
+  {
+    "id": "comics-light-stepper",
+    "label": "Light-Stepper",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator: Blood Time",
+    "source": "https://www.avpcentral.com/light-stepper-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/light-stepper/oldschool/F.png",
+        "notes": "Visière et coques bleu cyan en aplats, bec court et entailles latérales marquées. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 438,
+        "height": 478
+      }
+    ],
+    "placement": {
+      "x": 115.6381,
+      "y": 23.5,
+      "width": 68.7238,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/light-stepper/oldschool/rig.png"
+  },
+  {
     "id": "legacy-game-2005-cj-long-spear",
     "label": "Long Spear — Concrete Jungle (2005)",
     "edition": "jeu",
@@ -1744,9 +2222,9 @@
       }
     ],
     "placement": {
-      "x": 120.1061,
+      "x": 119.9882,
       "y": 22.9104,
-      "width": 59.7877,
+      "width": 60.0236,
       "height": 76.1792
     },
     "rig": "/game/customisation/biomasks/legacy/game-2005-cj-long-spear/jeu/rig.png"
@@ -1826,10 +2304,10 @@
       }
     ],
     "placement": {
-      "x": 119.7248,
-      "y": 21.2982,
-      "width": 60.5505,
-      "height": 79.4037
+      "x": 119.2062,
+      "y": 21.3102,
+      "width": 61.5876,
+      "height": 79.3796
     },
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-lord-avp-2010/jeu/rig.png",
     "officialIds": [
@@ -1885,6 +2363,356 @@
       "height": 79.3796
     },
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-lord-avp-2010/oldschool/rig.png"
+  },
+  {
+    "id": "comics-machiko-three-world-war",
+    "label": "Machiko Noguchi · Three World War",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: Three World War",
+    "source": "https://www.avpcentral.com/machiko-noguchi",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/machiko-three-world-war/jeu/F.png",
+        "notes": "Coque ocre des illustrations de Three World War, pointe centrale du front, deux verres rouges, pommettes et bas du visage fermé. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 505,
+        "height": 498
+      }
+    ],
+    "placement": {
+      "x": 111.9729,
+      "y": 23.5,
+      "width": 76.0542,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/machiko-three-world-war/jeu/rig.png"
+  },
+  {
+    "id": "comics-machiko-three-world-war",
+    "label": "Machiko Noguchi · Three World War",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator: Three World War",
+    "source": "https://www.avpcentral.com/machiko-noguchi",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/machiko-three-world-war/oldschool/F.png",
+        "notes": "Coque ocre des illustrations de Three World War, pointe centrale du front, deux verres rouges, pommettes et bas du visage fermé. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 505,
+        "height": 495
+      }
+    ],
+    "placement": {
+      "x": 111.7424,
+      "y": 23.5,
+      "width": 76.5152,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/machiko-three-world-war/oldschool/rig.png"
+  },
+  {
+    "id": "comics-machiko-war",
+    "label": "Machiko Noguchi · War",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Aliens vs. Predator: War",
+    "source": "https://www.avpcentral.com/machiko-noguchi",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/machiko-war/jeu/F.png",
+        "notes": "Version de War à casque ocre, visière noire continue, grandes joues droites et nervure sur le front. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 461,
+        "height": 495
+      }
+    ],
+    "placement": {
+      "x": 115.0758,
+      "y": 23.5,
+      "width": 69.8485,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/machiko-war/jeu/rig.png"
+  },
+  {
+    "id": "comics-machiko-war",
+    "label": "Machiko Noguchi · War",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Aliens vs. Predator: War",
+    "source": "https://www.avpcentral.com/machiko-noguchi",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/machiko-war/oldschool/F.png",
+        "notes": "Version de War à casque ocre, visière noire continue, grandes joues droites et nervure sur le front. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 457,
+        "height": 495
+      }
+    ],
+    "placement": {
+      "x": 115.3788,
+      "y": 23.5,
+      "width": 69.2424,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/machiko-war/oldschool/rig.png"
+  },
+  {
+    "id": "comics-meta-atom",
+    "label": "Meta-Predator · Atom",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-atom/jeu/F.png",
+        "notes": "Coque gris blanc à dôme graphite, orbites noires en amande et grille ventrale horizontale sombre. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 461,
+        "height": 530
+      }
+    ],
+    "placement": {
+      "x": 117.3821,
+      "y": 23.5,
+      "width": 65.2358,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-atom/jeu/rig.png"
+  },
+  {
+    "id": "comics-meta-atom",
+    "label": "Meta-Predator · Atom",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-atom/oldschool/F.png",
+        "notes": "Coque gris blanc à dôme graphite, orbites noires en amande et grille ventrale horizontale sombre. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 459,
+        "height": 526
+      }
+    ],
+    "placement": {
+      "x": 117.2766,
+      "y": 23.5,
+      "width": 65.4468,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-atom/oldschool/rig.png"
+  },
+  {
+    "id": "comics-meta-flash",
+    "label": "Meta-Predator · Flash",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-flash/jeu/F.png",
+        "notes": "Coque bordeaux, grande cavité frontale, deux plaques noires en amande et grille horizontale du bas du visage. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 456,
+        "height": 501
+      }
+    ],
+    "placement": {
+      "x": 115.8683,
+      "y": 23.5,
+      "width": 68.2635,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-flash/jeu/rig.png"
+  },
+  {
+    "id": "comics-meta-flash",
+    "label": "Meta-Predator · Flash",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-flash/oldschool/F.png",
+        "notes": "Coque bordeaux, grande cavité frontale, deux plaques noires en amande et grille horizontale du bas du visage. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 458,
+        "height": 496
+      }
+    ],
+    "placement": {
+      "x": 115.373,
+      "y": 23.5,
+      "width": 69.254,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-flash/oldschool/rig.png"
+  },
+  {
+    "id": "comics-meta-green-lantern",
+    "label": "Meta-Predator · Green Lantern",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-green-lantern/jeu/F.png",
+        "notes": "Casque jaune or lustré à dôme arrondi ponctué, visière sombre enveloppante et bord inférieur doré. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 442,
+        "height": 574
+      }
+    ],
+    "placement": {
+      "x": 121.1237,
+      "y": 23.5,
+      "width": 57.7526,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-green-lantern/jeu/rig.png"
+  },
+  {
+    "id": "comics-meta-green-lantern",
+    "label": "Meta-Predator · Green Lantern",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-green-lantern/oldschool/F.png",
+        "notes": "Casque jaune or lustré à dôme arrondi ponctué, visière sombre enveloppante et bord inférieur doré. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 431,
+        "height": 572
+      }
+    ],
+    "placement": {
+      "x": 121.7439,
+      "y": 23.5,
+      "width": 56.5122,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-green-lantern/oldschool/rig.png"
+  },
+  {
+    "id": "comics-meta-martian-manhunter",
+    "label": "Meta-Predator · Martian Manhunter",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-martian-manhunter/jeu/F.png",
+        "notes": "Masque bleu cobalt ponctué et fortement sculpté autour du dôme, petites pointes du bord inférieur visibles, capot bas. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 569,
+        "height": 519
+      }
+    ],
+    "placement": {
+      "x": 108.8873,
+      "y": 23.5,
+      "width": 82.2254,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-martian-manhunter/jeu/rig.png"
+  },
+  {
+    "id": "comics-meta-martian-manhunter",
+    "label": "Meta-Predator · Martian Manhunter",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-martian-manhunter/oldschool/F.png",
+        "notes": "Masque bleu cobalt ponctué et fortement sculpté autour du dôme, petites pointes du bord inférieur visibles, capot bas. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 553,
+        "height": 518
+      }
+    ],
+    "placement": {
+      "x": 109.9662,
+      "y": 23.5,
+      "width": 80.0676,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-martian-manhunter/oldschool/rig.png"
+  },
+  {
+    "id": "comics-meta-wonder-woman",
+    "label": "Meta-Predator · Wonder Woman",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-wonder-woman/jeu/F.png",
+        "notes": "Coque dorée du combat Wonder Woman, sourcils dorés proéminents, yeux foncés étroits. Attribution du modèle à la case de combat. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 494,
+        "height": 535
+      }
+    ],
+    "placement": {
+      "x": 115.3738,
+      "y": 23.5,
+      "width": 69.2523,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-wonder-woman/jeu/rig.png"
+  },
+  {
+    "id": "comics-meta-wonder-woman",
+    "label": "Meta-Predator · Wonder Woman",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "JLA versus Predator",
+    "source": "https://www.avpcentral.com/meta-predators",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/meta-wonder-woman/oldschool/F.png",
+        "notes": "Coque dorée du combat Wonder Woman, sourcils dorés proéminents, yeux foncés étroits. Attribution du modèle à la case de combat. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 503,
+        "height": 527
+      }
+    ],
+    "placement": {
+      "x": 114.2078,
+      "y": 23.5,
+      "width": 71.5844,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/meta-wonder-woman/oldschool/rig.png"
   },
   {
     "id": "phg-biomask-phg28-mors",
@@ -1971,6 +2799,13 @@
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
         "width": 330,
         "height": 383
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-nocturne/jeu/angle-reference.png",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 53,
+        "height": 64
       }
     ],
     "placement": {
@@ -2118,6 +2953,13 @@
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
         "width": 359,
         "height": 387
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phalanx/jeu/angle-reference.png",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 55,
+        "height": 65
       }
     ],
     "placement": {
@@ -2144,36 +2986,43 @@
         "view": "F",
         "file": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/F.png",
         "notes": "Reconstitution de la coque d’après une capture de Hunting Grounds identifiée au nom du modèle. La définition de la référence limite les microdétails.",
-        "width": 282,
-        "height": 422
+        "width": 502,
+        "height": 570
       },
       {
         "view": "SR",
         "file": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/SR.png",
         "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
-        "width": 311,
-        "height": 413
+        "width": 444,
+        "height": 578
       },
       {
         "view": "SL",
         "file": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/SL.png",
         "notes": "Volume latéral interprété à partir du modèle nommé en jeu.",
-        "width": 315,
-        "height": 413
+        "width": 475,
+        "height": 602
       },
       {
         "view": "interieur",
         "file": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/interieur.png",
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
-        "width": 290,
-        "height": 424
+        "width": 581,
+        "height": 612
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/angle-reference.png",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 61,
+        "height": 65
       }
     ],
     "placement": {
-      "x": 124.2073,
-      "y": 22.4024,
-      "width": 51.5854,
-      "height": 77.1951
+      "x": 116.2634,
+      "y": 22.6935,
+      "width": 67.4731,
+      "height": 76.6129
     },
     "rig": "/game/customisation/biomasks/phg/biomask-phg10-phoenix/jeu/rig.png",
     "officialIds": [
@@ -2216,6 +3065,13 @@
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
         "width": 309,
         "height": 414
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-plague/jeu/angle-reference.png",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 50,
+        "height": 61
       }
     ],
     "placement": {
@@ -2228,6 +3084,56 @@
     "officialIds": [
       "biomask-phg10-plague"
     ]
+  },
+  {
+    "id": "comics-primal",
+    "label": "Primal",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Primal",
+    "source": "https://www.avpcentral.com/primal-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/primal/jeu/F.png",
+        "notes": "Masque d’acier bleu moucheté, deux visières noires sous des arêtes massives, lobe nasal proéminent et longues barres latérales verticales. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 491,
+        "height": 523
+      }
+    ],
+    "placement": {
+      "x": 114.7945,
+      "y": 23.5,
+      "width": 70.4111,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/primal/jeu/rig.png"
+  },
+  {
+    "id": "comics-primal",
+    "label": "Primal",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Primal",
+    "source": "https://www.avpcentral.com/primal-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/primal/oldschool/F.png",
+        "notes": "Masque d’acier bleu moucheté, deux visières noires sous des arêtes massives, lobe nasal proéminent et longues barres latérales verticales. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 488,
+        "height": 513
+      }
+    ],
+    "placement": {
+      "x": 114.3275,
+      "y": 23.5,
+      "width": 71.345,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/primal/oldschool/rig.png"
   },
   {
     "id": "legacy-game-2001-avp2",
@@ -2272,10 +3178,10 @@
       }
     ],
     "placement": {
-      "x": 112.5721,
-      "y": 21.1923,
-      "width": 74.8558,
-      "height": 79.6154
+      "x": 118.9728,
+      "y": 21.2486,
+      "width": 62.0544,
+      "height": 79.5028
     },
     "rig": "/game/customisation/biomasks/legacy/game-2001-avp2/jeu/rig.png"
   },
@@ -2296,36 +3202,36 @@
         "view": "F",
         "file": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/F.png",
         "notes": "Hommage au rendu 3D PC de 2001. Coque frontale reconstruite.",
-        "width": 441,
-        "height": 565
+        "width": 516,
+        "height": 551
       },
       {
         "view": "SR",
         "file": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/SR.png",
         "notes": "Hommage au rendu 3D PC de 2001. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
-        "width": 427,
-        "height": 536
+        "width": 590,
+        "height": 496
       },
       {
         "view": "SL",
         "file": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/SL.png",
         "notes": "Hommage au rendu 3D PC de 2001. Vue latérale en trois quarts reconstruite, à rapprocher des angles de référence.",
-        "width": 427,
-        "height": 563
+        "width": 592,
+        "height": 520
       },
       {
         "view": "interieur",
         "file": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/interieur.png",
         "notes": "Hommage au rendu 3D PC de 2001. Garniture intérieure reconstruite, sans référence directe.",
-        "width": 452,
-        "height": 573
+        "width": 568,
+        "height": 546
       }
     ],
     "placement": {
-      "x": 118.9728,
-      "y": 21.2486,
-      "width": 62.0544,
-      "height": 79.5028
+      "x": 112.7168,
+      "y": 21.1879,
+      "width": 74.5665,
+      "height": 79.6243
     },
     "rig": "/game/customisation/biomasks/legacy/game-2001-avp2/oldschool/rig.png"
   },
@@ -2365,6 +3271,13 @@
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
         "width": 312,
         "height": 420
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg10-prophet/jeu/angle-reference.png",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 48,
+        "height": 64
       }
     ],
     "placement": {
@@ -2606,10 +3519,10 @@
       }
     ],
     "placement": {
-      "x": 122.2903,
-      "y": 22.9066,
-      "width": 55.4193,
-      "height": 76.1867
+      "x": 122.2268,
+      "y": 22.8883,
+      "width": 55.5465,
+      "height": 76.2235
     },
     "rig": "/game/customisation/biomasks/legacy/game-2005-cj-scarface/jeu/rig.png"
   },
@@ -2644,6 +3557,56 @@
       "height": 76.2235
     },
     "rig": "/game/customisation/biomasks/legacy/game-2005-cj-scarface/oldschool/rig.png"
+  },
+  {
+    "id": "comics-sea-hunter",
+    "label": "Sea Hunter",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator: Hell & Hot Water",
+    "source": "https://www.avpcentral.com/sea-hunter-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/sea-hunter/jeu/F.png",
+        "notes": "Grand casque brun rouge, panneau central supérieur triangulaire, trois étages oculaires foncés, calotte haute et évasée latéralement. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 544,
+        "height": 525
+      }
+    ],
+    "placement": {
+      "x": 111.1429,
+      "y": 23.5,
+      "width": 77.7143,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/sea-hunter/jeu/rig.png"
+  },
+  {
+    "id": "comics-sea-hunter",
+    "label": "Sea Hunter",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator: Hell & Hot Water",
+    "source": "https://www.avpcentral.com/sea-hunter-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/sea-hunter/oldschool/F.png",
+        "notes": "Grand casque brun rouge, panneau central supérieur triangulaire, trois étages oculaires foncés, calotte haute et évasée latéralement. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 543,
+        "height": 521
+      }
+    ],
+    "placement": {
+      "x": 110.9165,
+      "y": 23.5,
+      "width": 78.167,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/sea-hunter/oldschool/rig.png"
   },
   {
     "id": "legacy-biomask-avp2010-serpent-alien-avp-2010-precommande",
@@ -2688,10 +3651,10 @@
       }
     ],
     "placement": {
-      "x": 127.1442,
-      "y": 21.3102,
-      "width": 45.7117,
-      "height": 79.3796
+      "x": 127.8689,
+      "y": 21.3142,
+      "width": 44.2623,
+      "height": 79.3716
     },
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/jeu/rig.png",
     "officialIds": [
@@ -2750,6 +3713,106 @@
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/oldschool/rig.png"
   },
   {
+    "id": "comics-sister-midnight",
+    "label": "Sister Midnight",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Witchblade/Aliens/Darkness/Predator: Mindhunter",
+    "source": "https://www.avpcentral.com/sister-midnight-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/sister-midnight/jeu/F.png",
+        "notes": "Casque violet métallique, courbe supérieure en croissant et longue lame centrale de nez, fortes hautes lumières imprimées. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 403,
+        "height": 561
+      }
+    ],
+    "placement": {
+      "x": 123.0615,
+      "y": 23.5,
+      "width": 53.877,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/sister-midnight/jeu/rig.png"
+  },
+  {
+    "id": "comics-sister-midnight",
+    "label": "Sister Midnight",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Witchblade/Aliens/Darkness/Predator: Mindhunter",
+    "source": "https://www.avpcentral.com/sister-midnight-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/sister-midnight/oldschool/F.png",
+        "notes": "Casque violet métallique, courbe supérieure en croissant et longue lame centrale de nez, fortes hautes lumières imprimées. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 397,
+        "height": 557
+      }
+    ],
+    "placement": {
+      "x": 123.272,
+      "y": 23.5,
+      "width": 53.456,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/sister-midnight/oldschool/rig.png"
+  },
+  {
+    "id": "comics-skinner",
+    "label": "Skinner",
+    "edition": "jeu",
+    "editionLabel": "Direction artistique du jeu",
+    "work": "Predator vs. Spider-Man",
+    "source": "https://www.avpcentral.com/skinner-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/skinner/jeu/F.png",
+        "notes": "Casque vert-gris clair à bombé lisse et visière noire, numéro de la confrontation avec Kraven, attribution selon la légende du panneau. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 448,
+        "height": 520
+      }
+    ],
+    "placement": {
+      "x": 117.6923,
+      "y": 23.5,
+      "width": 64.6154,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/skinner/jeu/rig.png"
+  },
+  {
+    "id": "comics-skinner",
+    "label": "Skinner",
+    "edition": "oldschool",
+    "editionLabel": "Hommage OldSchool",
+    "work": "Predator vs. Spider-Man",
+    "source": "https://www.avpcentral.com/skinner-predator",
+    "references": [],
+    "views": [
+      {
+        "view": "F",
+        "file": "/game/customisation/biomasks/comics/skinner/oldschool/F.png",
+        "notes": "Casque vert-gris clair à bombé lisse et visière noire, numéro de la confrontation avec Kraven, attribution selon la légende du panneau. Vue de face reconstituée à partir de la case. Les angles non illustrés restent interprétés.",
+        "width": 446,
+        "height": 520
+      }
+    ],
+    "placement": {
+      "x": 117.8365,
+      "y": 23.5,
+      "width": 64.3269,
+      "height": 75
+    },
+    "rig": "/game/customisation/biomasks/comics/skinner/oldschool/rig.png"
+  },
+  {
     "id": "legacy-biomask-avp2010-spartan-avp-2010",
     "label": "Spartan",
     "edition": "jeu",
@@ -2792,10 +3855,10 @@
       }
     ],
     "placement": {
-      "x": 123.0906,
-      "y": 21.3686,
-      "width": 53.8188,
-      "height": 79.2629
+      "x": 122.6463,
+      "y": 21.3062,
+      "width": 54.7075,
+      "height": 79.3876
     },
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-spartan-avp-2010/jeu/rig.png",
     "officialIds": [
@@ -2895,10 +3958,10 @@
       }
     ],
     "placement": {
-      "x": 128.4088,
-      "y": 18.3066,
-      "width": 43.1825,
-      "height": 61.3869
+      "x": 127.1794,
+      "y": 18.2654,
+      "width": 45.6411,
+      "height": 61.4692
     },
     "rig": "/game/customisation/biomasks/legacy/biomask-avp2010-stalker-demi-masque-avp-2010/jeu/rig.png",
     "officialIds": [
@@ -3102,10 +4165,10 @@
       }
     ],
     "placement": {
-      "x": 115.2926,
-      "y": 21.3723,
-      "width": 69.4149,
-      "height": 79.2553
+      "x": 115.2296,
+      "y": 21.4203,
+      "width": 69.5407,
+      "height": 79.1594
     },
     "rig": "/game/customisation/biomasks/legacy/game-1994-arcade-warrior/jeu/rig.png"
   },
@@ -3201,10 +4264,10 @@
       }
     ],
     "placement": {
-      "x": 120.236,
-      "y": 21.4021,
-      "width": 59.528,
-      "height": 79.1958
+      "x": 121.5637,
+      "y": 21.286,
+      "width": 56.8727,
+      "height": 79.428
     },
     "rig": "/game/customisation/biomasks/legacy/game-2010-avp-wolf/jeu/rig.png"
   },
@@ -3343,6 +4406,14 @@
         "notes": "Rembourrage et structure interne interprétés pour le jeu.",
         "width": 373,
         "height": 421
+      },
+      {
+        "view": "angle-reference",
+        "file": "/game/customisation/biomasks/phg/biomask-phg14-wretch/jeu/angle-reference.png",
+        "source": "https://forum.predator.illfonic.com/t/predator-biomasks-design-tier-list/36126",
+        "notes": "Détourage des pixels du masque porté sur la capture nommée de Hunting Grounds. La définition native de cette vignette est conservée.",
+        "width": 56,
+        "height": 64
       }
     ],
     "placement": {

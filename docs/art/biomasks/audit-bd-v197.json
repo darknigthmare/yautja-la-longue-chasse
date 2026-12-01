@@ -1,0 +1,482 @@
+{
+  "version": "V197",
+  "catalogFile": "app/game/data/comicYautjaPartsV197.json",
+  "profiles": 46,
+  "profilesWithProducedPairs": 39,
+  "scope": "Les deux éditions sont des reconstructions de face. Les surfaces cachées ne sont pas confirmées par une seule case.",
+  "entries": [
+    {
+      "catalogId": "comic-ahab-predator-engineer-hunter-profile",
+      "profile": "https://www.avpcentral.com/ahab-predator-engineer-hunter-profile",
+      "listedBiomask": true,
+      "editionPairs": [
+        "ahab"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-big-game-predator",
+      "profile": "https://www.avpcentral.com/big-game-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "big-game"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-big-mama-predator-female-yautja-profile",
+      "profile": "https://www.avpcentral.com/big-mama-predator-female-yautja-profile",
+      "listedBiomask": false,
+      "editionPairs": [
+        "big-mama"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-captain-hunter",
+      "profile": "https://www.avpcentral.com/captain-hunter",
+      "listedBiomask": false,
+      "editionPairs": [
+        "captain-hunter"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-captive-predator",
+      "profile": "https://www.avpcentral.com/captive-predator",
+      "listedBiomask": true,
+      "editionPairs": [],
+      "status": "visage-nu",
+      "commentaire": "Visage nu tout au long de Predator: Captive. Les casques mentionnés dans les combats appartiennent aux humains."
+    },
+    {
+      "catalogId": "comic-cracked-tusk-predator",
+      "profile": "https://www.avpcentral.com/cracked-tusk-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "cracked-tusk"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-dachande-predator-broken-tusk-profile",
+      "profile": "https://www.avpcentral.com/dachande-predator-broken-tusk-profile",
+      "listedBiomask": true,
+      "editionPairs": [
+        "dachande"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-djinn-predator",
+      "profile": "https://www.avpcentral.com/djinn-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "djinn-kandahar",
+        "djinn-hunters-ii"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-enforcer-predator",
+      "profile": "https://www.avpcentral.com/enforcer-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "enforcer-bad-blood"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-forest-devil-predator",
+      "profile": "https://www.avpcentral.com/forest-devil-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "forest-devil"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-four-armed-predator",
+      "profile": "https://www.avpcentral.com/four-armed-predator",
+      "listedBiomask": true,
+      "editionPairs": [],
+      "status": "visage-nu",
+      "commentaire": "Le chasseur du comic apparaît sans casque. La figurine distincte Heavy Infantry porte un casque amovible."
+    },
+    {
+      "catalogId": "comic-gollywomp-predator",
+      "profile": "https://www.avpcentral.com/gollywomp-predator",
+      "listedBiomask": true,
+      "editionPairs": [],
+      "status": "visage-nu",
+      "commentaire": "La chasse dans Strange Roux se déroule à visage découvert."
+    },
+    {
+      "catalogId": "comic-graveyard-predator",
+      "profile": "https://www.avpcentral.com/graveyard-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "graveyard"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-hishinde-predator",
+      "profile": "https://www.avpcentral.com/hishinde-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "hishinde"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-hive-wars-predator-yautja-stranded-on-xenomorph-prime",
+      "profile": "https://www.avpcentral.com/hive-wars-predator-yautja-stranded-on-xenomorph-prime",
+      "listedBiomask": false,
+      "editionPairs": [
+        "hive-wars"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-homeworld-elder",
+      "profile": "https://www.avpcentral.com/homeworld-elder",
+      "listedBiomask": true,
+      "editionPairs": [
+        "homeworld-elder"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-hook-predator",
+      "profile": "https://www.avpcentral.com/hook-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "hook"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-hornhead-predator",
+      "profile": "https://www.avpcentral.com/hornhead-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "hornhead"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-infected-predator",
+      "profile": "https://www.avpcentral.com/infected-predator",
+      "listedBiomask": false,
+      "editionPairs": [],
+      "status": "reference-insuffisante",
+      "commentaire": "Un masque du chasseur avant sa mutation est mentionné. Après la mutation, les casques visibles appartiennent notamment à ses adversaires. Pas de vue isolable et attribuable de son masque antérieur."
+    },
+    {
+      "catalogId": "comic-killer-predator-clan",
+      "profile": "https://www.avpcentral.com/killer-predator-clan",
+      "listedBiomask": true,
+      "editionPairs": [
+        "killer-clan"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-lefty-predator",
+      "profile": "https://www.avpcentral.com/lefty-predator",
+      "listedBiomask": false,
+      "editionPairs": [],
+      "status": "reference-insuffisante",
+      "commentaire": "Les cases du profil de Lefty montrent son visage. Aucun masque isolable et attribuable à Lefty dans les cases examinées."
+    },
+    {
+      "catalogId": "comic-light-stepper-predator",
+      "profile": "https://www.avpcentral.com/light-stepper-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "light-stepper"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-lucky-boy-predator",
+      "profile": "https://www.avpcentral.com/lucky-boy-predator",
+      "listedBiomask": false,
+      "editionPairs": [],
+      "status": "reference-insuffisante",
+      "commentaire": "Lucky Boy porte ses peintures sur le visage nu. Les trois chasseurs qui le convoquent ont leurs propres équipements et ne sont pas Lucky Boy."
+    },
+    {
+      "catalogId": "comic-mega-city-one-predator",
+      "profile": "https://www.avpcentral.com/mega-city-one-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "mega-city-one"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-meta-predators",
+      "profile": "https://www.avpcentral.com/meta-predators",
+      "listedBiomask": true,
+      "editionPairs": [
+        "meta-flash",
+        "meta-atom",
+        "meta-green-lantern",
+        "meta-martian-manhunter",
+        "meta-wonder-woman"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Cinq casques identifiables dans les cases retenues. Aquaman est partiellement invisible, Plastic Man prend la forme d’un avion et les homologues de Batman et Superman apparaissent à visage découvert dans les vues retenues."
+    },
+    {
+      "catalogId": "comic-mystery-competitor-bloodshed-predator",
+      "profile": "https://www.avpcentral.com/mystery-competitor-bloodshed-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "mystery-competitor"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-north-am-predator",
+      "profile": "https://www.avpcentral.com/north-am-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "north-am"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-ozarks-predator",
+      "profile": "https://www.avpcentral.com/ozarks-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "ozarks"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-pig-iron-predator",
+      "profile": "https://www.avpcentral.com/pig-iron-predator",
+      "listedBiomask": true,
+      "editionPairs": [],
+      "status": "visage-nu",
+      "commentaire": "Il travaille à visage découvert à bord du vaisseau. Les autres chasseurs masqués de cette histoire sont Hook et Splitter."
+    },
+    {
+      "catalogId": "comic-predator-prince",
+      "profile": "https://www.avpcentral.com/predator-prince",
+      "listedBiomask": false,
+      "editionPairs": [
+        "predator-prince"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-predator-x",
+      "profile": "https://www.avpcentral.com/predator-x",
+      "listedBiomask": false,
+      "editionPairs": [
+        "predator-x"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-primal-predator",
+      "profile": "https://www.avpcentral.com/primal-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "primal"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-sea-hunter-predator",
+      "profile": "https://www.avpcentral.com/sea-hunter-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "sea-hunter"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-see-through-slasher-predator",
+      "profile": "https://www.avpcentral.com/see-through-slasher-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "see-through-slasher"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-shorty-predator",
+      "profile": "https://www.avpcentral.com/shorty-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "shorty"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-sister-midnight-predator",
+      "profile": "https://www.avpcentral.com/sister-midnight-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "sister-midnight"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-skinner-predator",
+      "profile": "https://www.avpcentral.com/skinner-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "skinner"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-sky-devil-predator",
+      "profile": "https://www.avpcentral.com/sky-devil-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "sky-devil"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-smiley-predator",
+      "profile": "https://www.avpcentral.com/smiley-predator",
+      "listedBiomask": false,
+      "editionPairs": [
+        "smiley"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-splitter-predator",
+      "profile": "https://www.avpcentral.com/splitter-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "splitter"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-springheeled-jack-predator",
+      "profile": "https://www.avpcentral.com/springheeled-jack-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "springheeled-jack"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-three-mandibled-predator",
+      "profile": "https://www.avpcentral.com/three-mandibled-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "three-mandibled"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-three-spot-predator",
+      "profile": "https://www.avpcentral.com/three-spot-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "three-spot"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-tichinde-predator",
+      "profile": "https://www.avpcentral.com/tichinde-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "tichinde"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-top-knot-predator",
+      "profile": "https://www.avpcentral.com/top-knot-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "top-knot"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    },
+    {
+      "catalogId": "comic-two-stripes-predator",
+      "profile": "https://www.avpcentral.com/two-stripes-predator",
+      "listedBiomask": true,
+      "editionPairs": [
+        "two-stripes"
+      ],
+      "status": "paire-produite",
+      "commentaire": "Forme et couleur observées dans le document référencé pour chaque édition."
+    }
+  ],
+  "additional": [
+    {
+      "pairIds": [
+        "machiko-war",
+        "machiko-three-world-war"
+      ],
+      "source": "https://www.avpcentral.com/machiko-noguchi",
+      "commentaire": "Deux publications, deux visières distinctes."
+    },
+    {
+      "pairIds": [
+        "golden-angel-cover",
+        "race-war"
+      ],
+      "commentaire": "Modèles extérieurs aux 46 profils V197, déjà documentés dans le premier manifeste."
+    },
+    {
+      "pairIds": [],
+      "source": "https://www.avpcentral.com/bad-blood-predator",
+      "commentaire": "Le fugitif de Bad Blood ne porte pas le casque de l’Enforcer. La paire est attribuée au poursuivant."
+    }
+  ]
+}

@@ -51,7 +51,7 @@ export default function BiomaskEditions({ equipped, onEquip }: {
       <div className={styles.controls}>
         {edition.face && edition.placement && <button type="button" disabled={equipped === edition.key}
           onClick={() => onEquip(edition.key)}>{equipped === edition.key ? "Édition équipée" : "Équiper cette édition"}</button>}
-        {edition.source && <a href={edition.source} target="_blank" rel="noreferrer">{edition.work || "Référence visuelle"}</a>}
+        {(frame.source || edition.source) && <a href={frame.source || edition.source} target="_blank" rel="noreferrer">{edition.work || "Référence visuelle"}</a>}
       </div>
     </div>
   </details>;

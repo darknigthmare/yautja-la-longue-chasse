@@ -15,7 +15,7 @@ interface EditionRecord {
   editionLabel: string;
   work: string;
   source: string;
-  views: { view: string; file: string; notes: string }[];
+  views: { view: string; file: string; source?: string; notes: string }[];
   rig?: string;
   officialIds?: string[];
   placement: { x: number; y: number; width: number; height: number } | null;
