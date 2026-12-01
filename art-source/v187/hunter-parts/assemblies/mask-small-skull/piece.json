@@ -1,0 +1,76 @@
+{
+  "pieceId": "mask-small-skull",
+  "slot": "assemblies",
+  "familyId": "trophees",
+  "source": "project-sprite",
+  "sourceRef": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+  "asymmetric": true,
+  "mirrorable": false,
+  "compatibleMorphs": [
+    "classic"
+  ],
+  "compatibleBuilds": [
+    "balanced"
+  ],
+  "views": {
+    "SR": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "f6bbd59421be137500c37f3540b7abbf2acdd9dd8f6f2b538d1cd78c89212020"
+    },
+    "SL": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "ddddee8f081a1424a53d2f39e495aad654203e68a92acde2bfd7184910c4ffa2"
+    },
+    "F": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "31f13a48ed8f381885a7eba702854b20c9350bfeb98477b0602e179b4fab344f"
+    },
+    "B": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "814127d0d440a1c3d79d73fa7723ce75f7c30429f8f78d1033398acf164d8273"
+    },
+    "CU-BACK": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "c4110923490b007968608f474d8ec631cb0960d6c7e83c16a2fb40fdc1cce9a4"
+    }
+  },
+  "zones": [
+    "primary"
+  ],
+  "visualCertified1to1": false
+}

@@ -38,6 +38,24 @@ const KIND_LABEL: Record<BeltItemKindV188, string> = {
   injector: "Injecteur", trap: "Piège", mine: "Mine",
 };
 
+const STUDY_LABELS: Readonly<Record<string, string>> = {
+  "mask-small-skull": "Petit crâne de proie", "belt-smart-disc": "Smart disc",
+  "belt-combistick": "Combistick replié", "caster-base": "Socle du canon",
+  "caster-articulation": "Articulation", "caster-segment-barrel": "Fût du canon",
+  "caster-segment-muzzle": "Émetteur", "wristblade-housing": "Boîtier de lames",
+  "wristblade-blade": "Lame individuelle",
+};
+
+function AssemblyStudies({ parts }: { parts: readonly string[] }) {
+  const available = [...new Set(parts)].filter(id => Object.prototype.hasOwnProperty.call(STUDY_LABELS, id));
+  return <>{available.map(id => <figure key={id} style={{ margin: ".5rem 0" }}>
+    <figcaption>{STUDY_LABELS[id]}</figcaption>
+    <img src={`/game/assets/v187/actors/yautja/hunter/assemblies/${id}/turnaround.webp`}
+      width={800} height={150} style={{ maxWidth: "100%", height: "auto" }}
+      alt={`${STUDY_LABELS[id]} de profil à droite et à gauche, de face, de dos et en détail`} />
+  </figure>)}</>;
+}
+
 function clean(a: HunterAssembliesV188): HunterAssembliesV188 | undefined {
   const out = Object.fromEntries(Object.entries(a).filter(([, v]) => v !== undefined && !(Array.isArray(v) && v.length === 0)));
   return Object.keys(out).length ? out as HunterAssembliesV188 : undefined;
@@ -107,6 +125,7 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
         {(["base", "articulation", "cannon", "energy"] as const).map(k => <label className={styles.control} key={k}>Couleur {k === "base" ? "du socle" : k === "articulation" ? "des articulations" : k === "cannon" ? "du canon" : "de l'énergie"}
           <input type="color" value={caster.colors?.[k] ?? "#7a7f73"}
             onChange={e => set({ caster: { ...caster, colors: { ...caster.colors, [k]: e.target.value as HexColorV188 } } })} /></label>)}
+        <AssemblyStudies parts={["caster-base", "caster-articulation", "caster-segment-barrel", "caster-segment-muzzle"]} />
       </>}
     </fieldset>}
 
@@ -116,6 +135,7 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
         <select value={blades(side)?.bladeIds.length ?? 0} onChange={e => setBlades(side, Number(e.target.value))}>
           <option value={0}>Par défaut</option>{range(4).map(n => <option key={n} value={n}>{n} lame{n > 1 ? "s" : ""}</option>)}
         </select></label>)}
+      {!!a.wristblades?.length && <AssemblyStudies parts={["wristblade-housing", "wristblade-blade"]} />}
     </fieldset>}
 
     {section === "pack" && <fieldset className={styles.group} disabled={disabled}>
@@ -137,6 +157,7 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
           return <option key={d.id} value={d.id} disabled={locked} title={locked ? unlockHintV199(d.unlock) : undefined}>{d.id}{locked ? " (verrouillé)" : ""}</option>;
         })}
       </select></label>)}
+      <AssemblyStudies parts={attachments.map(item => `mask-${item.attachmentId}`)} />
     </fieldset>}
 
     {section === "belt" && <fieldset className={styles.group} disabled={disabled}>
@@ -146,6 +167,7 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
         <option value="">Rien</option>
         {BELT_ITEM_KINDS_V188.filter(k => BELT_COMPAT_V188[k].includes(m.id)).map(k => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
       </select></label>)}
+      <AssemblyStudies parts={beltItems.map(item => `belt-${item.kind}`)} />
     </fieldset>}
 
     {section === "dreads" && <fieldset className={styles.group} disabled={disabled}>

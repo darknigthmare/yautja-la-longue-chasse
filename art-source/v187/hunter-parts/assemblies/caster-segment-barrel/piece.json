@@ -1,0 +1,78 @@
+{
+  "pieceId": "caster-segment-barrel",
+  "slot": "assemblies",
+  "familyId": "plasmacaster",
+  "source": "project-sprite",
+  "sourceRef": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+  "asymmetric": true,
+  "mirrorable": false,
+  "compatibleMorphs": [
+    "classic"
+  ],
+  "compatibleBuilds": [
+    "balanced"
+  ],
+  "views": {
+    "SR": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "e065cf94cb738766ae097b960a9ab723e682a3f34910048c816c3a6b0e60f0db"
+    },
+    "SL": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "a7ec2f889ddafaa67ebe95046dd97c59eee3c4cc16ff8ed7c67f0baa2cbe6300"
+    },
+    "F": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "1256c6bce5a294698d511c58ba61b889cbb152203d479a0b6a84364a42b5752e"
+    },
+    "B": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "a40c906deaa10007c0c3a1d0265c0ec656b716f1759dcbc1fdc60f47537ef158"
+    },
+    "CU-BACK": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "25a7cf3507af5096866a275a7ee13472f72e37119c17e6139d1ace48c51d0cbe"
+    }
+  },
+  "zones": [
+    "primary",
+    "secondary",
+    "accent"
+  ],
+  "visualCertified1to1": false
+}

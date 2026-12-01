@@ -1,0 +1,79 @@
+{
+  "pieceId": "belt-smart-disc",
+  "slot": "assemblies",
+  "familyId": "tabard",
+  "source": "project-sprite",
+  "sourceRef": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/smart-disc.webp",
+  "asymmetric": true,
+  "mirrorable": false,
+  "compatibleMorphs": [
+    "classic"
+  ],
+  "compatibleBuilds": [
+    "balanced"
+  ],
+  "views": {
+    "SR": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "5da90a090d5af3fe7e1ef127a5d2b54e6e603b6f284ab85d3da5ad29e9ac0172"
+    },
+    "SL": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "d7e27d9391760189c0a0dfdd89fd349361e4c72d19eda048d810cd99b166a502"
+    },
+    "F": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "cd01498dab42bf3237154ea73f20c13e941e6231a3ef3ee55c66f96373cfdd3b"
+    },
+    "B": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "f4b0cb27c3bf3190749aff242f0e09a913d7f7512d91b9563ac9657cee15f1de"
+    },
+    "CU-BACK": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "ae2c8d0fe09f15ff41a6a95f9f2b3627c1db418f08dda9a73a5be3c9409c84d9"
+    }
+  },
+  "zones": [
+    "primary",
+    "secondary",
+    "accent",
+    "emissive"
+  ],
+  "visualCertified1to1": false
+}

@@ -1,0 +1,79 @@
+{
+  "pieceId": "belt-combistick",
+  "slot": "assemblies",
+  "familyId": "tabard",
+  "source": "project-sprite",
+  "sourceRef": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+  "asymmetric": true,
+  "mirrorable": false,
+  "compatibleMorphs": [
+    "classic"
+  ],
+  "compatibleBuilds": [
+    "balanced"
+  ],
+  "views": {
+    "SR": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "3e002d4b9a79120e7f559940422e1fc2a00febe9ab59460eefa2ebcfea066d27"
+    },
+    "SL": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "65e23cfc0c8b0b4df5c77cd2ddbe47587cf8294ed3a0b1a61227b66377776e59"
+    },
+    "F": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "6434a4db3834acc574977c0ebc604b1251332723882ce9a8dd4a15d060000886"
+    },
+    "B": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "5efe0898a28830b130b1197344c858862c6aba7d4809709f60120e4669222806"
+    },
+    "CU-BACK": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "6b3fefbe1140cc64b1383d1e5e47ce87e85a1b3614ce7dab45ab760b6f5636c3"
+    }
+  },
+  "zones": [
+    "primary",
+    "secondary",
+    "accent",
+    "emissive"
+  ],
+  "visualCertified1to1": false
+}

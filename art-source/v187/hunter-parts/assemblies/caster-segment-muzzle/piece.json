@@ -1,0 +1,79 @@
+{
+  "pieceId": "caster-segment-muzzle",
+  "slot": "assemblies",
+  "familyId": "plasmacaster",
+  "source": "project-sprite",
+  "sourceRef": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+  "asymmetric": true,
+  "mirrorable": false,
+  "compatibleMorphs": [
+    "classic"
+  ],
+  "compatibleBuilds": [
+    "balanced"
+  ],
+  "views": {
+    "SR": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "7ff741846fb7184caf287c1deb11780b952618b179a23c1c8dafcd7415d2a297"
+    },
+    "SL": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "2fea14b4d09006e34120e22fd3f9cdaf8b69b718275bd7e14c87c956a1ce802b"
+    },
+    "F": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "fd748cb492fb7992ae00eb7b5e51cf1509948cad0db6c499b766b9cda86db3a9"
+    },
+    "B": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "448aba890631511f61f5c801b7555b17827ff25638e8fc54937963f169efe4e8"
+    },
+    "CU-BACK": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "1219777d29874ac2bd66694c7a7c751635fd840e2240180639c7deea6f9ecf34"
+    }
+  },
+  "zones": [
+    "primary",
+    "secondary",
+    "accent",
+    "emissive"
+  ],
+  "visualCertified1to1": false
+}
