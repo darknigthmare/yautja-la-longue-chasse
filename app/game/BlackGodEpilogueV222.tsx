@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import PrologueTerrainV224 from './PrologueTerrainV224';
 import { ORIGIN_PROLOGUE_LAYOUTS_V219 } from './systems/originPrologueLayoutsV219';
 import {
-  prologueActV219, prologueHazardActiveV219, prologueObjectAtV219, prologueRequiredV219, prologueStartV219,
+  prologueActV219, prologueRequiredV219, prologueStartV219,
   type PrologueActionV219, type PrologueRunV219,
 } from './systems/originProloguesV219';
 import type { BlackGodGestureV162 } from './systems/blackGodV162';
@@ -41,15 +42,7 @@ export default function BlackGodEpilogueV222({ gesture, initialRun = null }: { g
   return <div data-black-god-epilogue={run.phase}>
     <p>{layout.brief}</p>
     <p>{required.map(k => (run.done.includes(k) ? '✓ ' : '○ ') + layout.objects[k].label).join(' · ')} · puis ◎</p>
-    <div role="grid" aria-label="Épilogue" style={{ display: 'grid', gridTemplateColumns: `repeat(${layout.rows[0].length}, 2.4rem)`, gap: 2 }}>
-      {layout.rows.flatMap((row, y) => [...row].map((c, x) => {
-        const obj = prologueObjectAtV219(layout, x, y);
-        const glyph = run.x === x && run.y === y ? '◉' : obj && !run.done.includes(obj) ? '◆' : c === 'G' ? '◎'
-          : (c === '=' && !run.opened.includes('=')) ? '▤' : c === '~' && prologueHazardActiveV219(layout, x, run.turn) ? '≈' : '';
-        return <span key={x + '-' + y} role="gridcell" title={obj ? layout.objects[obj].label : undefined}
-          style={{ height: '2.4rem', display: 'grid', placeItems: 'center', border: '1px solid #3a4a52', background: c === '#' ? '#0a0c0d' : '#1a1f22' }}>{glyph}</span>;
-      }))}
-    </div>
+    <PrologueTerrainV224 id={id} layout={layout} run={run} required={required} label="Épilogue" showAllObjects />
     <p aria-live="polite">{run.phase === 'success' ? CLOSING[gesture] : run.log}</p>
     {run.phase === 'play' && <div>{(['left', 'up', 'down', 'right', 'act'] as const).map(a =>
       <button key={a} type="button" onClick={() => setRun(r => r && prologueActV219(r, a))}>{{ left: '←', up: '↑', down: '↓', right: '→', act: 'Geste (E)' }[a]}</button>)}</div>}

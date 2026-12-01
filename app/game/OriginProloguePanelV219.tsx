@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import PrologueTerrainV224 from './PrologueTerrainV224';
 import { ORIGIN_PROLOGUE_LAYOUTS_V219 } from './systems/originPrologueLayoutsV219';
 import {
-  PROLOGUE_LIMITS_V219, prologueActV219, prologueCurrentV219, prologueHazardActiveV219, prologueLinesV219, prologueMissionIdsV219,
-  prologueMissionStateV219, prologueObjectAtV219, prologuePatrolPosV219, prologueRequiredV219, prologueSceneV219, prologueStartV219,
+  PROLOGUE_LIMITS_V219, prologueActV219, prologueCurrentV219, prologueLinesV219, prologueMissionIdsV219,
+  prologueMissionStateV219, prologueRequiredV219, prologueSceneV219, prologueStartV219,
   type PrologueActionV219, type PrologueChoiceV219, type PrologueOriginV219, type PrologueRunV219,
 } from './systems/originProloguesV219';
 import type { OriginStateV151 } from './systems/originsV151';
@@ -69,22 +70,8 @@ export default function OriginProloguePanelV219({ origin, commonPrologueDone, di
       <p>{layout.brief}</p>
       <p>Objectifs : {required.map(k => (active.done.includes(k) ? '✓ ' : '○ ') + layout.objects[k].label).join(' · ')} · puis ◎ arrivée</p>
       <p>Alertes {active.alarms}/{PROLOGUE_LIMITS_V219.alarms} · coups {active.hits}/{PROLOGUE_LIMITS_V219.hits} · gestes {active.turn}/{PROLOGUE_LIMITS_V219.turns}</p>
-      <div ref={gridRef} tabIndex={0} role="grid" aria-label={'Terrain · ' + scene.title}
-        style={{ display: 'grid', gridTemplateColumns: `repeat(${layout.rows[0].length}, 2.4rem)`, gap: 2, outline: 'none' }}>
-        {layout.rows.flatMap((row, y) => [...row].map((c, x) => {
-          const me = active.x === x && active.y === y;
-          const patrol = Object.keys(layout.patrols ?? {}).find(id => !active.disabled.includes(id) &&
-            String(prologuePatrolPosV219(layout, id, active.turn)) === String([x, y]));
-          const obj = prologueObjectAtV219(layout, x, y);
-          const hot = c === '~' && prologueHazardActiveV219(layout, x, active.turn);
-          const closed = (c === '=' || c === '+') && !active.opened.includes(c);
-          const glyph = me ? '◉' : patrol ? '☗' : obj && !active.done.includes(obj) && (required.includes(obj) || layout.objects[obj].forbidden) ? '◆'
-            : c === 'G' ? '◎' : closed ? '▤' : c === '~' ? (hot ? '≈' : '·') : '';
-          return <span key={x + '-' + y} role="gridcell" title={obj ? layout.objects[obj].label : patrol ? layout.patrols![patrol].label : undefined}
-            style={{ height: '2.4rem', display: 'grid', placeItems: 'center', border: '1px solid #3a4a52',
-              background: c === '#' ? '#0a0c0d' : hot ? '#5a2a1a' : c === '~' ? '#2a2420' : '#1a1f22' }}>{glyph}</span>;
-        }))}
-      </div>
+      <PrologueTerrainV224 id={missionId} layout={layout} run={active} required={required}
+        label={'Terrain · ' + scene.title} gridRef={gridRef} />
       <p aria-live="polite">{active.log}</p>
       {active.phase === 'play' && <div>{(['left', 'up', 'down', 'right', 'act', 'wait'] as const).map(a =>
         <button key={a} type="button" disabled={disabled} onClick={() => setRun(r => r && prologueActV219(r, a))}>
