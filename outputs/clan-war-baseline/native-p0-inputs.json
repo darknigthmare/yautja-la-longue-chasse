@@ -1,0 +1,291 @@
+{
+  "sourceCommit": "62ada7b3081348fb2c751cf0037571a9c97e634d",
+  "sourceAppTree": "6724ce45494194a4908225bb6f2ef0b9d37e39c4",
+  "scope": "Existing P0 sprite bytes prepared for future pixel/browser checks; no new art review or browser execution claimed",
+  "files": 47,
+  "bytes": 71792918,
+  "entries": [
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-001.png",
+      "bytes": 970830,
+      "gitBlob": "6569dff666a3b08e687a2cb04a2d988298b83e6b",
+      "sha256": "fe7417b98b81a9416b2023363bbba2d70f45fcc730671134d051d420f89058e1"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-014-module-brazier-pillar.png",
+      "bytes": 614945,
+      "gitBlob": "0349667c161a8629fd38b3955115b37754252193",
+      "sha256": "5696b35476e509d4314739ca5dede7ceb0e74d713c217dde22b54f4d9e9c06fb"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-014-module-ritual-circle.png",
+      "bytes": 1702861,
+      "gitBlob": "2394106eca423c3ea74f3e843179aa14ad1a80c3",
+      "sha256": "c892cb05b3f4ef04d1796f96228c83052bef85cf49947e5caa419e0c1a3bdc82"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-019.png",
+      "bytes": 1199346,
+      "gitBlob": "20c95586d572355ef41695b93ea6f703b05f0a2c",
+      "sha256": "6fdee997e1183142ef9528693335a8d4ade41009c127eb077e37b2befccbd1d9"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-029-module-hanging-skull.png",
+      "bytes": 1037263,
+      "gitBlob": "b693ad5638eac3d1c7774d369fed5ace9840343b",
+      "sha256": "ce4b4c44b9095bbf4f325dddbcace16d25a67824a117a03b93d3be7d34210b86"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-029-module-trading-counter.png",
+      "bytes": 2005935,
+      "gitBlob": "91be24f67f8a21919a8e6a644d229890e1695c35",
+      "sha256": "cd98638a7ddad8ff4732a2e1c21e95272449ad98039f124b89f30c44ab963d29"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-032.png",
+      "bytes": 1759850,
+      "gitBlob": "eaf49ac366414df07fb054d9706e241763b60d49",
+      "sha256": "813ff1d2079fb280715dbb30c0896dc8a2b26c6618898c7fe9efaec2dcd4b0f8"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-040.png",
+      "bytes": 1494348,
+      "gitBlob": "e5254f5cf155f95680338748d5e9ef90b4683540",
+      "sha256": "548d7f226bc7603eee260cc5a391ce7da386a554085ae64f58aa2e4565ec5cea"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-064.png",
+      "bytes": 1560929,
+      "gitBlob": "0e13fda6907af451c8670c101e2b7d64f32113a5",
+      "sha256": "63fb0c824ab9a8da63a5bb73cb767f41abc3fa084f7435b6f0451ed990a4bc84"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-068.png",
+      "bytes": 1526929,
+      "gitBlob": "b667795e17070fdd26cb4a7226662cf7cba32ff9",
+      "sha256": "8aa5e5e9d8e50d33026609d44f3f64cc9fd4902715973ae94def6e9caa5bdadd"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-073.png",
+      "bytes": 1560197,
+      "gitBlob": "3adb7bc8035fb692783e8d69977a944638b510ed",
+      "sha256": "ff322ff76849cd1e6361feec51d56c915239c49916464879920e5a968eb2ea22"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-081.png",
+      "bytes": 1248600,
+      "gitBlob": "ff2caaed4f256beeefb4378aa92b78d2b3e88250",
+      "sha256": "d86b19f99988ab26250c1db3277b8c092f68383c5abbb13f6907c28188f9ce1f"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/homeworld/HWA160-084.png",
+      "bytes": 1992929,
+      "gitBlob": "fda7e48d6e3e3c9156afd7b0b463a5ce773ffe50",
+      "sha256": "a1ab78645450e0a1f38cb1b6add417d6427c49d2dd8f9a53eba82b5391440a7e"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/manifest.json",
+      "bytes": 1288580,
+      "gitBlob": "264d53102b8ea84d54980591f906e9eab37dd270",
+      "sha256": "f11cb10dae09c43d939ba4711ae08cc2ab6cde5d0f7e98dac40793e57e712a59"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/masks/alpha-front.png",
+      "bytes": 1591809,
+      "gitBlob": "dec65f57e0f5f513eeecd1530ac64e4d99574e29",
+      "sha256": "7d50dab62213520dbe50f126d4af03405e4b30f3dfdc903cf5a11dcb9d1d57e9"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/masks/mr-black-front.png",
+      "bytes": 916066,
+      "gitBlob": "382782d1e61854a4fa2158a27b7954ea03c004e0",
+      "sha256": "eac1bb5d969c2a2421b7064bcbe2d0d84c30d16db7768cbb883b1f8708a1f52b"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/masks/samurai-front.png",
+      "bytes": 844670,
+      "gitBlob": "d57cc825d3694bd6aa354edff6b28a0c1f910dea",
+      "sha256": "aeb8ab54027047c31316d20c7a3497265f7d3806351bc0abe46b94f23b91f232"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/masks/vex-front.png",
+      "bytes": 1437392,
+      "gitBlob": "94343e5235e9716dbce74ab85973ecab989ba4b1",
+      "sha256": "d045aacca71608b4af49a21c8f4770a42e49e45c73dcef9e668e8ba13f76e516"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/masks/viking-front.png",
+      "bytes": 1537978,
+      "gitBlob": "2e4f6c81f5fd11ed26f67107a9448d94e53b6d60",
+      "sha256": "1b4403348b632f1fadd9f4b0b737d87a32512835602ba7ca82578a2426dd22d9"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/masks/wretch-front.png",
+      "bytes": 1361371,
+      "gitBlob": "a955bb7715280f71625fc9f474fac2a98828ed06",
+      "sha256": "ffd3ad1a8060cad2ab2b84e39fdeb727ac71c7db19b1c1523f4889cba2782213"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-damaged.png",
+      "bytes": 1228587,
+      "gitBlob": "b50e5c2c098981491d68dcc24f2f2a7f2d9639a8",
+      "sha256": "aa9da0217b57f803989cdb2f9f06cec859f10956edfe3863b33c75c29508bf2d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-intact.png",
+      "bytes": 1206652,
+      "gitBlob": "4e59a2577000c4f44c7eb853ab3f5c8f8daf08c5",
+      "sha256": "bf9ce8dad88b208da09bc1d53a92e38fb4b5456c86163a4c3216dea7a30b5d72"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-active.png",
+      "bytes": 566002,
+      "gitBlob": "6617c75c43dc5efb41e5dae599c5ed5193ed2edd",
+      "sha256": "eb1ce7b5d03d7c4d3e99be48b2a7c5b011b2d273233a2bc770000cd5acfcf610"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-disabled.png",
+      "bytes": 527895,
+      "gitBlob": "24e9658fe5ee0d6356ae260daed881ae53892b44",
+      "sha256": "3e567489c3ab854bb3725e2be04f67939c731abd91f020aa186f71922e7ef13c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-active.png",
+      "bytes": 805650,
+      "gitBlob": "33ae324cb63ac0f43f5fbe0f57a9869b3432e866",
+      "sha256": "366dd0449f3c76b5c0ac1d5a4197b55b2117123b373ff74591749f293c447a6c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-disabled.png",
+      "bytes": 778204,
+      "gitBlob": "e96c1374ea49276052d6dccc5f10a50a446ce868",
+      "sha256": "c0b9b6e54c60cfbdd9955aa701c3ea4058d33cf6766a9c0e9819e8e28e363379"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-empty.png",
+      "bytes": 1026401,
+      "gitBlob": "2689bb6b50adfe9c4e240631242e1c361177a9ba",
+      "sha256": "debcde50c31a3e5cf3eb5cf4f57de77a3f344651bd8e53f4d744966889869097"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-stocked.png",
+      "bytes": 1104336,
+      "gitBlob": "7dfd7656cb0149db0cf3368c4a4c06f5f0dfd25a",
+      "sha256": "5d4972c4adf37f1860f63a4a8ad8945deb142b16dc3f5ecaec707a12d04053a3"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-active.png",
+      "bytes": 698686,
+      "gitBlob": "f3b38616038b7d8e586a7364937c6e98c0922a5a",
+      "sha256": "2edc08600786ea0abd2c15dacd4ad8d5db2837684cdae9211064d0164b63e06a"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-disabled.png",
+      "bytes": 691214,
+      "gitBlob": "f0b6ba6cb7c4dc4034c66e9240365938680a97d8",
+      "sha256": "5ed43ec3c3c5eabf0cc6ca9300ac50180b734aab628be1ea6135df14493702b9"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-open.png",
+      "bytes": 1346574,
+      "gitBlob": "894b64f1bf0b6019a80936158180eb2e689bf91b",
+      "sha256": "4a7606284619e071092b8ffaeb466529be3fceefadbe27725b6afe495e0ffddf"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-sealed.png",
+      "bytes": 1029189,
+      "gitBlob": "8341313a70bca309035201fefc441bcaacf1198c",
+      "sha256": "2e27cea37721bec79d5a8799dc1848adefcddb36b9010404dd123120f3696819"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/review.html",
+      "bytes": 1052490,
+      "gitBlob": "228d9a7ced9767f1948d7d1ce1859e4d99fb1f4a",
+      "sha256": "74456c421f68d166e2694cef73d64fb17a95b023e73fafa15e60a4ceb8da4c3a"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s01-s06.png",
+      "bytes": 2164707,
+      "gitBlob": "fc9d8fb0c57c429cbe8bf287fd7eea9dc95b668f",
+      "sha256": "8361836c3d7f6713a41a636a8be3c81af32c600bae55a2e74f02e694f32ea8cc"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s07-s12.png",
+      "bytes": 2272847,
+      "gitBlob": "d518dfc44b0bda2141fd6d43b555b382e169a268",
+      "sha256": "0314da26b2b08230b9804e5456c51bbf7f892d6aecd9a5d1922ec1ca6ea6a338"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s13-s18.png",
+      "bytes": 2490903,
+      "gitBlob": "edc72532b1fe996e25ee9cf6bf8225bc1860b36f",
+      "sha256": "7b0bc7d53ffd0b0b836e4726035bcdf5338fe3f3d7358cc84eda863f3cd7402d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06-left.png",
+      "bytes": 2214696,
+      "gitBlob": "43d75149753ed32edb99cd0f27988fae6c0852b0",
+      "sha256": "402d04833160683162f42f44baddc7793650c8d7935da4e38fe0ebe0ff5cead4"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06.png",
+      "bytes": 2174626,
+      "gitBlob": "9656ebbf1354f356a57c0c676a2a8b5c623a934c",
+      "sha256": "a893fccf7912c25fcc3d876adaacb638a73877cb4fc3a572c98d0ee5f79502de"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12-left.png",
+      "bytes": 2306932,
+      "gitBlob": "1119ca22de9178a8edb8292f0706aa5d2bf535a7",
+      "sha256": "7f5defd46fd003e318d072f662e15ca45e035713228c9e4aaf7d31f43b48dbfd"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12.png",
+      "bytes": 2302401,
+      "gitBlob": "968d5caad9ae57bf90ffc3833a39c74db29b2a41",
+      "sha256": "18441dc7d983b6c152ef1315de21c95ce889593de89631fa298f567d5514557f"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18-left.png",
+      "bytes": 2381255,
+      "gitBlob": "7a0f19246df8435e68d9b6f0f7f41a18d4fe6df4",
+      "sha256": "e6b0097a2e3c08662dcb63e27ab33988563ff4414e3013dfdac4098d1a62205c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18.png",
+      "bytes": 2392467,
+      "gitBlob": "c01259287701e0e7c582152c9137f1338087e409",
+      "sha256": "85efe6acec114fb8751703b5a75b0bdf9ef420dd08ede4a2b4f1a1b12ea83350"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24-left.png",
+      "bytes": 2136209,
+      "gitBlob": "32b9598518469507f1e53dcb1f0de2f3fc108e66",
+      "sha256": "9ec7c9a0db8a449b16742e0eef8f994414cb4aa8d9418d19bf61916d91ad1828"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24.png",
+      "bytes": 2300444,
+      "gitBlob": "659208c26cf3357d89e97011fbb9413ca8b0b2dd",
+      "sha256": "7090afba27038be0013b70b92a0eec00bd48c2edfbade7d5e7e57d1894bfb6ba"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30-left.png",
+      "bytes": 2111863,
+      "gitBlob": "41522b87657102727f65717704b3be11f3bbe540",
+      "sha256": "417013d552f1fd7dca4fcc674b2848753903eff8baa21cba5a73a96c2c59c7ba"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30.png",
+      "bytes": 2284126,
+      "gitBlob": "a2805b92c382a161c2a93f006af8f8c539a4d96d",
+      "sha256": "ceb96a95112dc896c4ed77336b939f7111a16bcf0cba4e4df1c940fc59e46f6d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/warp/warp-199-empty-bay.png",
+      "bytes": 2544734,
+      "gitBlob": "a227fed70f2e7356ecf6f832452bcfb28f068cd9",
+      "sha256": "c0ebe3051c4badaee28f8db1673da0c2ce901d431d06d10e51866f2d02b03087"
+    }
+  ]
+}

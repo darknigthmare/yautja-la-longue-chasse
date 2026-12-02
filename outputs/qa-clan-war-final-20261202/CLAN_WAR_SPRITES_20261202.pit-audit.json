@@ -1,0 +1,1722 @@
+{
+  "schemaVersion": 1,
+  "id": "sprites-pit-branch-audit-20261202",
+  "date": "2026-12-02",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourcePr": 236,
+  "sourceSha": "9b4927bfa0a4da636adf79023100ee296b6ad967",
+  "mainSha": "0a56eb56ed0a59a531c86ce228523ef9488e6b88",
+  "observedPrHead": "7382256e7e5d8f2580f4f36dbd16b80003d18568",
+  "observedHeadComparison": {
+    "publicTreeUnchanged": true,
+    "contentTreeUnchanged": true,
+    "publicTreeSha": "e0c67be287416c68db5dcb7b249fab38d437950c",
+    "contentTreeSha": "93bfb49bd95a085842f101477fef866b241f549e"
+  },
+  "sourceManifest": {
+    "path": "content/the-pit/les-masques-brises/poses.v209.json",
+    "gitBlobSha": "67bb85fde48a8753b24f52d2b6470472a2a27140"
+  },
+  "sourceDesign": {
+    "path": "content/the-pit/les-masques-brises/extension.v1.json",
+    "gitBlobSha": "70fd21041f9eb40b94a99606a4ec65f3eb1d9d6b"
+  },
+  "sourceArtIndex": {
+    "path": "content/the-pit/les-masques-brises/art-index.v1.json",
+    "gitBlobSha": "f04381ceab2ee4f244d7ddc3e638fc1c2a90558f"
+  },
+  "animationTree": {
+    "path": "public/game/review/the-pit/les-masques-brises-v1/animations",
+    "gitTreeSha": "c70cd5aa3481c1d123b7acea8d557cf72a3adbf9"
+  },
+  "mainReviewTree": {
+    "path": "public/game/review",
+    "gitTreeSha": "aed6f663a84d0b67370e7fc85f8f677db8f32842",
+    "lmbAnimationImageCount": 0
+  },
+  "counts": {
+    "identities": 16,
+    "fighters": 10,
+    "bosses": 5,
+    "faunaEnemies": 1,
+    "sourcePngs": 99,
+    "distinctSourceBlobShas": 99,
+    "twoFrameFamilies": 48,
+    "additionalThreePhaseActions": 1,
+    "previousBossPosesOnSourceStack": 24,
+    "additionalPosesDescribedByPr": 75,
+    "mainPoseFiles": 0,
+    "combatIntegratedByThisChange": 0,
+    "copiedSpritesByThisChange": 0,
+    "individuallyInspectedSourceImages": 10
+  },
+  "artReview": {
+    "agent": true,
+    "agentScope": "Lecture des contrats et métadonnées des 99 fichiers ; inspection visuelle individuelle de 10 images Silex/Treuil/Brouteur et d'une planche des dix chasseurs. Les autres dessins ne sont pas individuellement qualifiés.",
+    "humanValidated": false,
+    "canon": false,
+    "all99IndividuallyInspected": false,
+    "technicalDecodeAll99ExecutedByThisAudit": false
+  },
+  "runtimeIntegrated": false,
+  "copiedSprites": false,
+  "sourceBytesModified": false,
+  "status": "audited-reserve-not-combat-ready",
+  "outcome": "Réserve artistique utile de nouvelles identités originales incomplètes ; aucune greffe sur un combattant existant ni admission atlas automatique.",
+  "identities": [
+    {
+      "id": "lmb-boss-02",
+      "name": "Le Scelleur",
+      "category": "original-yautja-boss",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Armure noire étroite, boîtier double de liens et masque à arête centrale.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-02",
+      "sourceTreeSha": "5ef1ae168aabe316c6638e14bd4887f91d4afcdf",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-boss-02:idle",
+        "lmb-boss-02:walk",
+        "lmb-boss-02:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-boss-06",
+      "name": "La Maîtresse des Cendres",
+      "category": "original-yautja-boss",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Peau terre sombre, masque noir réparé, bras droit protégé et lourde lame patinée rouge ; aucun feu surnaturel.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-06",
+      "sourceTreeSha": "8f3ccb82c2fb464f25f5d07db4f98dbbcf8d7b3a",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-boss-06:idle",
+        "lmb-boss-06:walk",
+        "lmb-boss-06:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-boss-13",
+      "name": "Le Ravisseur",
+      "category": "original-yautja-boss",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Épaules lourdes, masque brun renforcé, liens épais et filet compact.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-13",
+      "sourceTreeSha": "e71e92f65a77d7c55a9f2034d656ffb59dac3a04",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-boss-13:idle",
+        "lmb-boss-13:walk",
+        "lmb-boss-13:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-boss-17",
+      "name": "Le Porte-Masques",
+      "category": "original-yautja-boss",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Yautja mince en bronze, masque sobre et trois masques distincts portés au harnais.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-17",
+      "sourceTreeSha": "58f618ed67d640f43b24dc37a893f97793b8f115",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-boss-17:idle",
+        "lmb-boss-17:walk",
+        "lmb-boss-17:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-cendre",
+      "name": "Cendre",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Yautja adulte athlétique, peau gris brun marquée cuivre, masque noir au front bas, deux avant-bras armés de lames ; cuir rouge sombre et armure légère. Aucun feu corporel.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-cendre",
+      "sourceTreeSha": "c28fda8c43d5a46fa9d181f1a58f096b7b4131d7",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-cendre:idle",
+        "lmb-cendre:walk",
+        "lmb-cendre:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-balafre",
+      "name": "Balafre",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Peau ocre sombre, cicatrice près de la mandibule droite, masque de bronze sobre, longue lame au dos, armure réparée et trois trophées discrets.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-balafre",
+      "sourceTreeSha": "5d0c4f36ec1108d8303c9bb89a75608ce479f5bf",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-balafre:idle",
+        "lmb-balafre:walk",
+        "lmb-balafre:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-sillage",
+      "name": "Sillage",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Yautja léger, peau gris bleu, masque ardoise à menton court, flancs peu armurés, lance courte et dreadlocks regroupées derrière le cou.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-sillage",
+      "sourceTreeSha": "a042917d9c939756fd126e46d418c0cccc66214c",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-sillage:idle",
+        "lmb-sillage:walk",
+        "lmb-sillage:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-rempart",
+      "name": "Rempart",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Carrure large verticale, masque ivoire à bords bronze, plaques asymétriques ; bouclier pliant à gauche et lance à droite. Masque sans copie du crâne de Feral.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-rempart",
+      "sourceTreeSha": "2c1b9782edfb002356d886ab0c3f0afeac5e97f0",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-rempart:idle",
+        "lmb-rempart:walk",
+        "lmb-rempart:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-suture",
+      "name": "Suture",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Peau brun froid, masque gris riveté, prothèse d’avant-bras gauche fonctionnelle, câbles courts protégés et outils au flanc. Pas de robe ou aile mécanique.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-suture",
+      "sourceTreeSha": "82812fac9325417a710ae7b1869a3e7d9cd2883b",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-suture:idle",
+        "lmb-suture:walk",
+        "lmb-suture:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-herse",
+      "name": "Herse",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Appuis bas, peau brun terre, masque trapézoïdal sans cornes, épaulière droite épaisse et hache à deux mains aux lames brèves ; silhouette utilitaire sans code nordique copié.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-herse",
+      "sourceTreeSha": "a320caf712849135b8ebd85c1c25fa2e8e981c50",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-herse:idle",
+        "lmb-herse:walk",
+        "lmb-herse:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-brisecroc",
+      "name": "Brisecroc",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Torse large, peau ocre tachetée, masque en fer gris patiné fendu à droite, mandibule inférieure marquée ; avant-bras gauche renforcé et filet compact. Trophées rares et lourds.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-brisecroc",
+      "sourceTreeSha": "93725e2da86eb37ca8c8db59efd626cd7902e7b7",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-brisecroc:idle",
+        "lmb-brisecroc:walk",
+        "lmb-brisecroc:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-eclat",
+      "name": "Éclat",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Masque argent brossé étroit, peau brun rouge, épaule droite dégagée, fourreau circulaire à la hanche gauche ; ornements métalliques réduits.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-eclat",
+      "sourceTreeSha": "6937551b284de70c8fdadad9a3773342de47dc5e",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-eclat:idle",
+        "lmb-eclat:walk",
+        "lmb-eclat:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-vigie",
+      "name": "Vigie",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Silhouette longue, masque étroit olive sans crête, peau ocre sur les épaules, arc pliant et carquois court ; trophées plats fixés contre le corps.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-vigie",
+      "sourceTreeSha": "6f625204cd3209abb67954a5d3d3880a7953387a",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-vigie:idle",
+        "lmb-vigie:walk",
+        "lmb-vigie:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity"
+    },
+    {
+      "id": "lmb-silex",
+      "name": "Silex",
+      "category": "original-yautja-fighter",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Yautja adulte de carrure moyenne ; masque triangulaire cuivre mat avec deux sillons courts, peau ocre mouchetée, épaulière gauche basse et sangles brunes. Aucune corne ni cape.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex",
+      "sourceTreeSha": "6fff737e0ce259b71c863f2dd22bd35553bac7fe",
+      "poseCount": 9,
+      "familyIds": [
+        "lmb-silex:idle",
+        "lmb-silex:walk",
+        "lmb-silex:guard"
+      ],
+      "additionalActionId": "lmb-silex-special-1",
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity",
+      "identityConstraint": "Personnage original Silex, sans lien d'identité avec le chien Silex ni jungle-hunter."
+    },
+    {
+      "id": "lmb-boss-04",
+      "name": "Treuil-Récolteur",
+      "category": "original-machine-boss",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Cabine protégée, bras lourd, grappin, poulies et disque industriel sur quatre appuis.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-04",
+      "sourceTreeSha": "ffba7add8e5b80caef8a7bb47da61408cc3a7b56",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-boss-04:idle",
+        "lmb-boss-04:walk",
+        "lmb-boss-04:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity",
+      "identityConstraint": "Boss machine sur quatre appuis ; ne pas assigner à un combattant bipède."
+    },
+    {
+      "id": "lmb-enemy-15",
+      "name": "Brouteur d’écaille",
+      "category": "original-fauna-enemy",
+      "continuity": "original-compatible",
+      "officialReference": false,
+      "canon": false,
+      "visualIdentity": "Quadrupède bas à carapace segmentée et tête large minérale.",
+      "sourceDirectory": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-enemy-15",
+      "sourceTreeSha": "95825caede13b3d8909f5a42a9963aea4077ae28",
+      "poseCount": 6,
+      "familyIds": [
+        "lmb-enemy-15:idle",
+        "lmb-enemy-15:walk",
+        "lmb-enemy-15:guard"
+      ],
+      "inMainPitFighterId": false,
+      "inMainPitFighters": false,
+      "auditedSourceRuntimeIntegrated": false,
+      "runtimeIntegrated": false,
+      "humanValidated": false,
+      "status": "reserved-incomplete-new-identity",
+      "identityConstraint": "Faune quadrupède ; ne pas assigner à un Yautja ou une identité canonique."
+    }
+  ],
+  "commonFamilies": [
+    {
+      "actionId": "idle",
+      "subjects": [
+        "lmb-boss-02",
+        "lmb-boss-06",
+        "lmb-boss-13",
+        "lmb-boss-17",
+        "lmb-cendre",
+        "lmb-balafre",
+        "lmb-sillage",
+        "lmb-rempart",
+        "lmb-suture",
+        "lmb-herse",
+        "lmb-brisecroc",
+        "lmb-eclat",
+        "lmb-vigie",
+        "lmb-silex",
+        "lmb-boss-04",
+        "lmb-enemy-15"
+      ],
+      "frames": [
+        "idle_00.png",
+        "idle_01.png"
+      ],
+      "count": 16
+    },
+    {
+      "actionId": "walk",
+      "subjects": [
+        "lmb-boss-02",
+        "lmb-boss-06",
+        "lmb-boss-13",
+        "lmb-boss-17",
+        "lmb-cendre",
+        "lmb-balafre",
+        "lmb-sillage",
+        "lmb-rempart",
+        "lmb-suture",
+        "lmb-herse",
+        "lmb-brisecroc",
+        "lmb-eclat",
+        "lmb-vigie",
+        "lmb-silex",
+        "lmb-boss-04",
+        "lmb-enemy-15"
+      ],
+      "frames": [
+        "walk_00.png",
+        "walk_01.png"
+      ],
+      "count": 16
+    },
+    {
+      "actionId": "guard",
+      "subjects": [
+        "lmb-boss-02",
+        "lmb-boss-06",
+        "lmb-boss-13",
+        "lmb-boss-17",
+        "lmb-cendre",
+        "lmb-balafre",
+        "lmb-sillage",
+        "lmb-rempart",
+        "lmb-suture",
+        "lmb-herse",
+        "lmb-brisecroc",
+        "lmb-eclat",
+        "lmb-vigie",
+        "lmb-silex",
+        "lmb-boss-04",
+        "lmb-enemy-15"
+      ],
+      "frames": [
+        "guard_00.png",
+        "guard_01.png"
+      ],
+      "count": 16
+    }
+  ],
+  "admissibleMapping": {
+    "status": "conditional-proposal-not-runtime-registration",
+    "preconditions": [
+      "Créer et implémenter chaque identité sous son propre id lmb-*.",
+      "Mesurer les pivots, la référence de hauteur du corps et les contacts dans le runtime existant.",
+      "Respecter les orientations natives et compléter celles nécessaires sans miroir qui inverse les attaches.",
+      "Qualifier les pages, pixels et clips ; préserver la séparation entre contrôle technique et revue humaine artistique.",
+      "Copier ultérieurement les blobs sous un chemin /game/sprites/ admis, sans modifier les sources, si le contrat artistique est rempli."
+    ],
+    "common": [
+      {
+        "sourceActionId": "idle",
+        "sourceFiles": [
+          "idle_00.png",
+          "idle_01.png"
+        ],
+        "candidateClipId": "idle",
+        "facing": "right",
+        "scope": "Repos uniquement."
+      },
+      {
+        "sourceActionId": "walk",
+        "sourceFiles": [
+          "walk_00.png",
+          "walk_01.png"
+        ],
+        "candidateClipId": "walk",
+        "facing": "right",
+        "scope": "Marche avant uniquement ; aucune preuve de marche arrière."
+      },
+      {
+        "sourceActionId": "guard",
+        "sourceFiles": [
+          "guard_00.png",
+          "guard_01.png"
+        ],
+        "candidateClipId": "high-guard",
+        "facing": "right",
+        "scope": "Candidat pour la garde debout à qualifier par identité ; ne certifie pas low-guard ni une réaction d'impact."
+      }
+    ],
+    "silexSpecial": {
+      "sourceActionId": "lmb-silex-special-1",
+      "subjectId": "lmb-silex",
+      "name": "Pointe de garde",
+      "facing": "right",
+      "phaseMap": [
+        {
+          "file": "special_1_00.png",
+          "phase": "startup",
+          "candidateClipId": "pit.stand.technique.lmb-silex-special-1.startup",
+          "designPhase": "armement"
+        },
+        {
+          "file": "special_1_01.png",
+          "phase": "active",
+          "candidateClipId": "pit.stand.technique.lmb-silex-special-1.active",
+          "designPhase": "estoc"
+        },
+        {
+          "file": "special_1_02.png",
+          "phase": "recovery",
+          "candidateClipId": "pit.stand.technique.lmb-silex-special-1.recovery",
+          "designPhase": "rappel"
+        }
+      ],
+      "actualTechniqueRegistered": false,
+      "balanceStatus": "to_tune_in_runtime",
+      "numericTimingRangeDamageProvidedByDesign": false,
+      "admissionContract": "Le moteur accepte une phase tenue seulement si le groupe startup/active/recovery est complet et possède au moins trois dessins distincts préparés ; le statut validated reste une décision de revue humaine."
+    }
+  },
+  "blockers": [
+    {
+      "id": "identity-not-registered",
+      "severity": "blocking",
+      "fact": "Aucune des 16 identités lmb-* n'appartient au PitFighterId/PIT_FIGHTERS de main.",
+      "consequence": "Le chargeur et la création du combat refusent ces identités ; aucun alias vers jungle-hunter ou une identité canonique."
+    },
+    {
+      "id": "no-runtime-admission-in-source",
+      "severity": "blocking",
+      "fact": "Les cinq modules moteur/registre/combat inspectés sont identiques entre main et source PR236 ; le raccordement des poses ne concerne que l'atelier.",
+      "consequence": "La présence d'une fiche ou d'un aperçu n'est pas une intégration en combat."
+    },
+    {
+      "id": "missing-atlas-and-metrics",
+      "severity": "blocking",
+      "fact": "poses.v209.json décrit fichiers, dimensions et groundY=366, sans atlas HunterSpriteAtlas, pivots X mesurés, bodyHeightPx ni durées de lecture.",
+      "consequence": "Ne pas dériver l'échelle de la hauteur entière 384, ni recentrer/ajuster chaque pose indépendamment."
+    },
+    {
+      "id": "review-path-not-admitted",
+      "severity": "blocking",
+      "fact": "Les PNG sont sous /game/review/... ; le chargeur PIT n'admet que les pages /game/sprites/... répondant aux contrats.",
+      "consequence": "Une copie de registre seule ne rend pas les pages admissibles."
+    },
+    {
+      "id": "human-art-review-unacquired",
+      "severity": "blocking",
+      "fact": "hunterSpriteAtlas.ts réserve validated à une revue artistique humaine, distincte du décodage ; le design indique humanArtReviewComplete=false.",
+      "consequence": "Ne pas déclarer ces pages/clips validated sur la base de cet audit agent."
+    },
+    {
+      "id": "native-left-facing-missing",
+      "severity": "blocking-for-bidirectional-combat",
+      "fact": "Les poses sont des profils droits ; aucun dessin gauche n'est livré dans ce manifeste.",
+      "consequence": "Respecter les côtés d'équipement/prothèse ; ne pas inventer une animation gauche par miroir automatique."
+    },
+    {
+      "id": "incomplete-action-coverage",
+      "severity": "blocking-for-complete-gameplay",
+      "fact": "Le lot fournit repos/marche/garde et un seul estoc de Silex ; le contrat demande 38 actions par acteur.",
+      "consequence": "Ne pas déclarer couverts marche arrière, sauts, attaques communes, impacts, capture, chute, KO ou victoire."
+    },
+    {
+      "id": "new-technique-not-balanced",
+      "severity": "blocking-for-silex-technique",
+      "fact": "Pointe de garde est conçue mais non implémentée ; dégâts, portée et timings restent to_tune_in_runtime.",
+      "consequence": "Créer la vraie technique et la vérifier avant de lui attribuer les trois phases."
+    },
+    {
+      "id": "non-humanoid-behavior",
+      "severity": "blocking-for-wrong-roster-assignment",
+      "fact": "Treuil-Récolteur est une machine sur quatre appuis ; Brouteur d'écaille est une faune quadrupède.",
+      "consequence": "Les conserver dans leurs propres rencontres et ne pas les présenter comme skins de chasseurs."
+    }
+  ],
+  "missingNativeStates": [
+    "left-facing",
+    "walk-backward",
+    "crouch",
+    "low-guard",
+    "jump-rise",
+    "jump-apex",
+    "jump-fall",
+    "common-normal-attacks",
+    "hitstun",
+    "knockdown",
+    "ko",
+    "throw",
+    "throw-tech",
+    "specials-other-than-silex-special-1",
+    "super",
+    "taunt",
+    "victory"
+  ],
+  "sourceRequiredActorActions": [
+    "selection_enter",
+    "selection_hold",
+    "selection_confirm",
+    "selection_cancel",
+    "intro",
+    "idle",
+    "walk_forward",
+    "walk_back",
+    "dash_forward",
+    "dash_back",
+    "jump_start",
+    "jump_rise",
+    "jump_apex",
+    "jump_fall",
+    "land",
+    "crouch",
+    "guard_standing",
+    "guard_crouching",
+    "normal_light",
+    "normal_medium",
+    "normal_heavy",
+    "normal_crouching",
+    "normal_air",
+    "throw",
+    "throw_tech",
+    "hit_light",
+    "hit_heavy",
+    "knockdown",
+    "wake_up",
+    "ko",
+    "special_1",
+    "special_2",
+    "special_3",
+    "super",
+    "taunt_enter",
+    "taunt_hold",
+    "taunt_exit",
+    "victory"
+  ],
+  "unchangedEngineSources": [
+    {
+      "path": "app/game/pitSpriteSheetAnimation.ts",
+      "gitBlobSha": "15941d95a5e4b68c7f988e620689f4d1070fe6dc",
+      "relevantLines": [
+        141,
+        219,
+        525
+      ]
+    },
+    {
+      "path": "app/game/pitCombatBitmapArt.ts",
+      "gitBlobSha": "774a6841cb71b4ec78485f2b0b489841aa6c46e2"
+    },
+    {
+      "path": "app/game/pitSpriteSheetRegistry.ts",
+      "gitBlobSha": "e7eb6eec5d89df97fdc401c0f7d8f0189a7aa5e6"
+    },
+    {
+      "path": "app/game/systems/pitCombat.ts",
+      "gitBlobSha": "c50e1e7d1475bab7793fbe434b75b258bbd0cb0c",
+      "relevantLines": [
+        62,
+        348,
+        524
+      ]
+    },
+    {
+      "path": "app/game/systems/pitRosterExpansion.ts",
+      "gitBlobSha": "f637c72b45c977fabd9fd172fb0e839b681d4bd8"
+    }
+  ],
+  "mainPrologue": {
+    "path": "app/game/PitMasksBrokenPrologue.tsx",
+    "gitBlobSha": "52b06a13c9435fa29fb11fb19dd4095914b032be",
+    "line": 50,
+    "practiceFighterId": "jungle-hunter",
+    "lmbCombatant": false
+  },
+  "visualEvidence": [
+    {
+      "path": "docs/art/qa/masques-brises-v209-poses.webp",
+      "gitBlobSha": "1df422b7974d49273995fb1df80f8324d456de1b",
+      "agentInspected": true,
+      "scope": "Planche de comparaison des dix chasseurs, profils droits."
+    },
+    {
+      "path": "docs/art/qa/masques-brises-v209-silex-treuil-brouteur.webp",
+      "gitBlobSha": "735a7be03189c3d227cbd0199c8bcfe9dd3232a0",
+      "agentInspected": false,
+      "scope": "Référence disponible ; les images individuelles de ces sujets ont été inspectées."
+    }
+  ],
+  "verification": {
+    "sourceMetadataAudited": true,
+    "manifestSubjectIdsResolve": true,
+    "all99ManifestImagesPresent": true,
+    "all99BlobShasDistinct": true,
+    "mainHasNoLmbAnimationFiles": true,
+    "engineFileShaComparison": true,
+    "runtimeTestsExecuted": false,
+    "browserCombatPlayed": false,
+    "performanceMeasured": false,
+    "humanArtValidation": false,
+    "environment": "L'environnement d'exécution sélectionné a échoué ; audit réalisé via les arbres et fichiers GitHub immuables.",
+    "sourcePrReportedChecks": "La description de PR236 rapporte 66 tests, TypeScript ciblé et 99 images décodées dans Chromium ; ces résultats appartiennent à cette branche et n'ont pas été reproduits par cet audit.",
+    "revisionScope": "Lecture de sourceSha contre mainSha ; pas d'affirmation sur des versions ultérieures."
+  },
+  "followUp": {
+    "status": "outside-this-change",
+    "firstCandidate": "lmb-silex",
+    "scope": "Créer une identité originale et une technique réelle, qualifier l'ancrage et les orientations, puis raccorder les dessins admissibles dans un combat vérifié. Les autres identités restent des réserves jusqu'à leur propre parcours."
+  },
+  "changeScope": {
+    "files": [
+      "docs/qa/sprites-pit-branch-audit-20261202.md",
+      "production/CLAN_WAR_SPRITES_20261202.pit-audit.json"
+    ],
+    "spriteCopies": 0,
+    "runtimeChanges": 0,
+    "branchRefsChanged": 0,
+    "workflowsChanged": 0
+  },
+  "images": [
+    {
+      "id": "lmb-balafre/guard_00.png",
+      "subjectId": "lmb-balafre",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-balafre/guard_00.png",
+      "gitBlobSha": "db8ceaef5f871bd5259ec2ca0e2bb34ac0688976",
+      "byteSize": 89709
+    },
+    {
+      "id": "lmb-balafre/guard_01.png",
+      "subjectId": "lmb-balafre",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-balafre/guard_01.png",
+      "gitBlobSha": "ed95b0afb06f04814335e23221c847d6f5bfa817",
+      "byteSize": 89663
+    },
+    {
+      "id": "lmb-balafre/idle_00.png",
+      "subjectId": "lmb-balafre",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-balafre/idle_00.png",
+      "gitBlobSha": "70cfaec842e00e08d04b1a67a52e4e4906b81f85",
+      "byteSize": 89881
+    },
+    {
+      "id": "lmb-balafre/idle_01.png",
+      "subjectId": "lmb-balafre",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-balafre/idle_01.png",
+      "gitBlobSha": "49a0af24a76aebc264a8c1fa5720bd28fc2981b8",
+      "byteSize": 91763
+    },
+    {
+      "id": "lmb-balafre/walk_00.png",
+      "subjectId": "lmb-balafre",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-balafre/walk_00.png",
+      "gitBlobSha": "061ad6cf8cf92d79bf6bb29ae80e4c971ccf6450",
+      "byteSize": 89507
+    },
+    {
+      "id": "lmb-balafre/walk_01.png",
+      "subjectId": "lmb-balafre",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-balafre/walk_01.png",
+      "gitBlobSha": "a4f8996a69426c7005b3c9986322f4fed8db7d28",
+      "byteSize": 90369
+    },
+    {
+      "id": "lmb-boss-02/guard_00.png",
+      "subjectId": "lmb-boss-02",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-02/guard_00.png",
+      "gitBlobSha": "f78649251359833a97500a7271944a1b34c4f8d0",
+      "byteSize": 88898
+    },
+    {
+      "id": "lmb-boss-02/guard_01.png",
+      "subjectId": "lmb-boss-02",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-02/guard_01.png",
+      "gitBlobSha": "d0ae7c5c3ff55ab6bb85c276b7d7b31846b3e6e3",
+      "byteSize": 92177
+    },
+    {
+      "id": "lmb-boss-02/idle_00.png",
+      "subjectId": "lmb-boss-02",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-02/idle_00.png",
+      "gitBlobSha": "bd87e3e0872668ad968288ad9ff14df64a98847d",
+      "byteSize": 86844
+    },
+    {
+      "id": "lmb-boss-02/idle_01.png",
+      "subjectId": "lmb-boss-02",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-02/idle_01.png",
+      "gitBlobSha": "c4be5f44d19ae6ffef03b5fd0f29ef799d86eff6",
+      "byteSize": 88034
+    },
+    {
+      "id": "lmb-boss-02/walk_00.png",
+      "subjectId": "lmb-boss-02",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-02/walk_00.png",
+      "gitBlobSha": "3fd569be1457e9a756b42dde81f7465fd30ba27a",
+      "byteSize": 91031
+    },
+    {
+      "id": "lmb-boss-02/walk_01.png",
+      "subjectId": "lmb-boss-02",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-02/walk_01.png",
+      "gitBlobSha": "0dc5beae1a5e37bedbec65611148e51fe8d2f5ef",
+      "byteSize": 92192
+    },
+    {
+      "id": "lmb-boss-04/guard_00.png",
+      "subjectId": "lmb-boss-04",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-04/guard_00.png",
+      "gitBlobSha": "92ce8b5c7fd451349b59723abc01e07b876c9a2e",
+      "byteSize": 67342,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Machine abaissée dans une pose distincte."
+    },
+    {
+      "id": "lmb-boss-04/guard_01.png",
+      "subjectId": "lmb-boss-04",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-04/guard_01.png",
+      "gitBlobSha": "d45a6d728a6c5c0ea02b1a55fdfd8cffcbf737d4",
+      "byteSize": 61849
+    },
+    {
+      "id": "lmb-boss-04/idle_00.png",
+      "subjectId": "lmb-boss-04",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-04/idle_00.png",
+      "gitBlobSha": "de34a6e1fd937d4e90b4c935126d4572abbbd67d",
+      "byteSize": 68088,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Machine sur quatre appuis, bras/grappin industriels ; ne pas assigner à un bipède."
+    },
+    {
+      "id": "lmb-boss-04/idle_01.png",
+      "subjectId": "lmb-boss-04",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-04/idle_01.png",
+      "gitBlobSha": "b213ccf4edc710149c89cb8ea4f4607c20a3770e",
+      "byteSize": 67248
+    },
+    {
+      "id": "lmb-boss-04/walk_00.png",
+      "subjectId": "lmb-boss-04",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-04/walk_00.png",
+      "gitBlobSha": "8a8b223237b4b469c30661a63155fd9167c8b698",
+      "byteSize": 66220,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Déplacement des appuis distinct du repos."
+    },
+    {
+      "id": "lmb-boss-04/walk_01.png",
+      "subjectId": "lmb-boss-04",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-04/walk_01.png",
+      "gitBlobSha": "e1f5a9d30ded7d79de809938f62939c174dcdae9",
+      "byteSize": 64315
+    },
+    {
+      "id": "lmb-boss-06/guard_00.png",
+      "subjectId": "lmb-boss-06",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-06/guard_00.png",
+      "gitBlobSha": "cd7bf15189f839fb3e8330c59eb666e041ab8b20",
+      "byteSize": 91415
+    },
+    {
+      "id": "lmb-boss-06/guard_01.png",
+      "subjectId": "lmb-boss-06",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-06/guard_01.png",
+      "gitBlobSha": "f3ad5341e31f4bafd1a22603c968c5fb57d33378",
+      "byteSize": 94107
+    },
+    {
+      "id": "lmb-boss-06/idle_00.png",
+      "subjectId": "lmb-boss-06",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-06/idle_00.png",
+      "gitBlobSha": "bce8a98187e31641a143a59d9a24dab5f93fa7ff",
+      "byteSize": 88240
+    },
+    {
+      "id": "lmb-boss-06/idle_01.png",
+      "subjectId": "lmb-boss-06",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-06/idle_01.png",
+      "gitBlobSha": "5fc41100a0d0a8033ba3c8bc2b5a7afb0eb26514",
+      "byteSize": 88247
+    },
+    {
+      "id": "lmb-boss-06/walk_00.png",
+      "subjectId": "lmb-boss-06",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-06/walk_00.png",
+      "gitBlobSha": "5ea1fb691d32c29979d192789cfb2f0f25f6ce1d",
+      "byteSize": 88679
+    },
+    {
+      "id": "lmb-boss-06/walk_01.png",
+      "subjectId": "lmb-boss-06",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-06/walk_01.png",
+      "gitBlobSha": "c0ef0e48af889f2c6e4dfcb73eaae6be6f3d272a",
+      "byteSize": 91636
+    },
+    {
+      "id": "lmb-boss-13/guard_00.png",
+      "subjectId": "lmb-boss-13",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-13/guard_00.png",
+      "gitBlobSha": "462bd83a12e66bb93a0c16e00cc12f308c8e8a28",
+      "byteSize": 91063
+    },
+    {
+      "id": "lmb-boss-13/guard_01.png",
+      "subjectId": "lmb-boss-13",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-13/guard_01.png",
+      "gitBlobSha": "aefd9e9d79b1f89c87f4cbaf2d60ab59b496287c",
+      "byteSize": 95354
+    },
+    {
+      "id": "lmb-boss-13/idle_00.png",
+      "subjectId": "lmb-boss-13",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-13/idle_00.png",
+      "gitBlobSha": "cc8480eb2313b892c2dd0f0fb318b5dbebcdae20",
+      "byteSize": 90735
+    },
+    {
+      "id": "lmb-boss-13/idle_01.png",
+      "subjectId": "lmb-boss-13",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-13/idle_01.png",
+      "gitBlobSha": "d336795eb38601b8e8f1690284e6a0ad5bd1bc5c",
+      "byteSize": 92818
+    },
+    {
+      "id": "lmb-boss-13/walk_00.png",
+      "subjectId": "lmb-boss-13",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-13/walk_00.png",
+      "gitBlobSha": "f21b321726ee10ee9f64ba01a371aabc1f8486fe",
+      "byteSize": 95798
+    },
+    {
+      "id": "lmb-boss-13/walk_01.png",
+      "subjectId": "lmb-boss-13",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-13/walk_01.png",
+      "gitBlobSha": "04612be455ba744a30cce963277b8156f079aa5f",
+      "byteSize": 92970
+    },
+    {
+      "id": "lmb-boss-17/guard_00.png",
+      "subjectId": "lmb-boss-17",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-17/guard_00.png",
+      "gitBlobSha": "0028bbf076cec6374d97899815456cb1efebcfb9",
+      "byteSize": 97799
+    },
+    {
+      "id": "lmb-boss-17/guard_01.png",
+      "subjectId": "lmb-boss-17",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-17/guard_01.png",
+      "gitBlobSha": "5c79c0054ef58f370566c5e91b2490c6af7ce979",
+      "byteSize": 104615
+    },
+    {
+      "id": "lmb-boss-17/idle_00.png",
+      "subjectId": "lmb-boss-17",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-17/idle_00.png",
+      "gitBlobSha": "72794f63f2c0f60acfd935176c267f78d7815fb5",
+      "byteSize": 97390
+    },
+    {
+      "id": "lmb-boss-17/idle_01.png",
+      "subjectId": "lmb-boss-17",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-17/idle_01.png",
+      "gitBlobSha": "343aa26922bf5dee57c6ef981ec2e12fc31bdfed",
+      "byteSize": 98135
+    },
+    {
+      "id": "lmb-boss-17/walk_00.png",
+      "subjectId": "lmb-boss-17",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-17/walk_00.png",
+      "gitBlobSha": "f898b83f6ec6b85de608fd6b3477ff5c9e25d4ad",
+      "byteSize": 100939
+    },
+    {
+      "id": "lmb-boss-17/walk_01.png",
+      "subjectId": "lmb-boss-17",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-boss-17/walk_01.png",
+      "gitBlobSha": "19c01cf65d23f1033b8c77614eeb2b87eb3d5aa6",
+      "byteSize": 93525
+    },
+    {
+      "id": "lmb-brisecroc/guard_00.png",
+      "subjectId": "lmb-brisecroc",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-brisecroc/guard_00.png",
+      "gitBlobSha": "47c150c1b7f9c6790c3abdc838ca831f692bc627",
+      "byteSize": 110346
+    },
+    {
+      "id": "lmb-brisecroc/guard_01.png",
+      "subjectId": "lmb-brisecroc",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-brisecroc/guard_01.png",
+      "gitBlobSha": "532d118caf7b4860ca07576e6e1e035353e28393",
+      "byteSize": 113650
+    },
+    {
+      "id": "lmb-brisecroc/idle_00.png",
+      "subjectId": "lmb-brisecroc",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-brisecroc/idle_00.png",
+      "gitBlobSha": "22513a3ff2dcfc720239c8b80e19ad30b1c64864",
+      "byteSize": 108470
+    },
+    {
+      "id": "lmb-brisecroc/idle_01.png",
+      "subjectId": "lmb-brisecroc",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-brisecroc/idle_01.png",
+      "gitBlobSha": "ec40a22da7750c163d7bb5252cdbe452889f5d09",
+      "byteSize": 110336
+    },
+    {
+      "id": "lmb-brisecroc/walk_00.png",
+      "subjectId": "lmb-brisecroc",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-brisecroc/walk_00.png",
+      "gitBlobSha": "412b86ba588dd04dcb8bb8f8eab445162266de5e",
+      "byteSize": 115509
+    },
+    {
+      "id": "lmb-brisecroc/walk_01.png",
+      "subjectId": "lmb-brisecroc",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-brisecroc/walk_01.png",
+      "gitBlobSha": "966021b088764b0389da1e6f687ddb597dd1d1c3",
+      "byteSize": 114286
+    },
+    {
+      "id": "lmb-cendre/guard_00.png",
+      "subjectId": "lmb-cendre",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-cendre/guard_00.png",
+      "gitBlobSha": "7176d6e4a0658298bf0d0a2c338f17e66474f97d",
+      "byteSize": 88941
+    },
+    {
+      "id": "lmb-cendre/guard_01.png",
+      "subjectId": "lmb-cendre",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-cendre/guard_01.png",
+      "gitBlobSha": "05d8e3cf9de6d545ea3dc5778de4eb4f7a01d4e4",
+      "byteSize": 91455
+    },
+    {
+      "id": "lmb-cendre/idle_00.png",
+      "subjectId": "lmb-cendre",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-cendre/idle_00.png",
+      "gitBlobSha": "73eb469dd497556ab38134116b69ab3cb32a7aa0",
+      "byteSize": 88878
+    },
+    {
+      "id": "lmb-cendre/idle_01.png",
+      "subjectId": "lmb-cendre",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-cendre/idle_01.png",
+      "gitBlobSha": "8e1b677f590da5d2aee69221354bdc6ff8d76267",
+      "byteSize": 90436
+    },
+    {
+      "id": "lmb-cendre/walk_00.png",
+      "subjectId": "lmb-cendre",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-cendre/walk_00.png",
+      "gitBlobSha": "309f301a5e20463e878eb7181bd2f3ca07027f24",
+      "byteSize": 85565
+    },
+    {
+      "id": "lmb-cendre/walk_01.png",
+      "subjectId": "lmb-cendre",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-cendre/walk_01.png",
+      "gitBlobSha": "1f405c42b023b0c7d45af2bd23c7ed5ddfc15753",
+      "byteSize": 86260
+    },
+    {
+      "id": "lmb-eclat/guard_00.png",
+      "subjectId": "lmb-eclat",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-eclat/guard_00.png",
+      "gitBlobSha": "60f868a12562c3385cf91287bd6e28c964c9c7f6",
+      "byteSize": 98408
+    },
+    {
+      "id": "lmb-eclat/guard_01.png",
+      "subjectId": "lmb-eclat",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-eclat/guard_01.png",
+      "gitBlobSha": "4f0a51d76e6f3555298ee5acfefe3195c7618435",
+      "byteSize": 102838
+    },
+    {
+      "id": "lmb-eclat/idle_00.png",
+      "subjectId": "lmb-eclat",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-eclat/idle_00.png",
+      "gitBlobSha": "15a1c6ecec507470785c0b29cd77e2be21123dc8",
+      "byteSize": 95435
+    },
+    {
+      "id": "lmb-eclat/idle_01.png",
+      "subjectId": "lmb-eclat",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-eclat/idle_01.png",
+      "gitBlobSha": "0ca08500e3ec3d24a642706e646489ef2a773f5d",
+      "byteSize": 98967
+    },
+    {
+      "id": "lmb-eclat/walk_00.png",
+      "subjectId": "lmb-eclat",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-eclat/walk_00.png",
+      "gitBlobSha": "e43397e326a71a7f384c24ba30a71b1fb0af8b8d",
+      "byteSize": 100422
+    },
+    {
+      "id": "lmb-eclat/walk_01.png",
+      "subjectId": "lmb-eclat",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-eclat/walk_01.png",
+      "gitBlobSha": "a08785ae0e13de0acc5d23c04c483e342f1ad372",
+      "byteSize": 95656
+    },
+    {
+      "id": "lmb-enemy-15/guard_00.png",
+      "subjectId": "lmb-enemy-15",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-enemy-15/guard_00.png",
+      "gitBlobSha": "2b99004c302bad7300115c9dfe03c4840d78da7b",
+      "byteSize": 59200,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Tête et corps abaissés, posture défensive distincte."
+    },
+    {
+      "id": "lmb-enemy-15/guard_01.png",
+      "subjectId": "lmb-enemy-15",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-enemy-15/guard_01.png",
+      "gitBlobSha": "7d442bbafc923feedae1aa7d3c4c6d0f46edf812",
+      "byteSize": 58193
+    },
+    {
+      "id": "lmb-enemy-15/idle_00.png",
+      "subjectId": "lmb-enemy-15",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-enemy-15/idle_00.png",
+      "gitBlobSha": "e038a901cc17475e9c1becbc01ccafe7859be30a",
+      "byteSize": 56842,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Faune quadrupède cuirassée, profil droit ; ne pas assigner à un Yautja."
+    },
+    {
+      "id": "lmb-enemy-15/idle_01.png",
+      "subjectId": "lmb-enemy-15",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-enemy-15/idle_01.png",
+      "gitBlobSha": "b5e1e498008aee6ebdc721c72294b5e98120e2d2",
+      "byteSize": 60055
+    },
+    {
+      "id": "lmb-enemy-15/walk_00.png",
+      "subjectId": "lmb-enemy-15",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-enemy-15/walk_00.png",
+      "gitBlobSha": "30e3b8d6f2e0d4ecf5d0d630c19cb7f023f76522",
+      "byteSize": 61194,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Pas de quadrupède distinct du repos."
+    },
+    {
+      "id": "lmb-enemy-15/walk_01.png",
+      "subjectId": "lmb-enemy-15",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-enemy-15/walk_01.png",
+      "gitBlobSha": "89ab3a481d1fc4e968c15b0295c179d920a05b24",
+      "byteSize": 62384
+    },
+    {
+      "id": "lmb-herse/guard_00.png",
+      "subjectId": "lmb-herse",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-herse/guard_00.png",
+      "gitBlobSha": "14e2b9856e968f34385183367f25aeba1ac5c9fb",
+      "byteSize": 104758
+    },
+    {
+      "id": "lmb-herse/guard_01.png",
+      "subjectId": "lmb-herse",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-herse/guard_01.png",
+      "gitBlobSha": "cfc5148ebd0f1865089cb7314a3f18317bf3fe61",
+      "byteSize": 104211
+    },
+    {
+      "id": "lmb-herse/idle_00.png",
+      "subjectId": "lmb-herse",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-herse/idle_00.png",
+      "gitBlobSha": "773681c072a371ff0b93da4e28f6e8071effcc1b",
+      "byteSize": 108156
+    },
+    {
+      "id": "lmb-herse/idle_01.png",
+      "subjectId": "lmb-herse",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-herse/idle_01.png",
+      "gitBlobSha": "9a88f9392b844303ebf4fac11deab209d16244c5",
+      "byteSize": 108999
+    },
+    {
+      "id": "lmb-herse/walk_00.png",
+      "subjectId": "lmb-herse",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-herse/walk_00.png",
+      "gitBlobSha": "aa7ac34833251bf8f154383f532f31bd6a9c51fb",
+      "byteSize": 98328
+    },
+    {
+      "id": "lmb-herse/walk_01.png",
+      "subjectId": "lmb-herse",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-herse/walk_01.png",
+      "gitBlobSha": "6bcf2e9237ff520957c20b2b8d009b33d0d55f03",
+      "byteSize": 99837
+    },
+    {
+      "id": "lmb-rempart/guard_00.png",
+      "subjectId": "lmb-rempart",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-rempart/guard_00.png",
+      "gitBlobSha": "855fe2dd4f5c02a93c49da30b783b08925930e6e",
+      "byteSize": 110468
+    },
+    {
+      "id": "lmb-rempart/guard_01.png",
+      "subjectId": "lmb-rempart",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-rempart/guard_01.png",
+      "gitBlobSha": "a5b2ea41d6f0cdc7bce02d5788b498dea314902c",
+      "byteSize": 114450
+    },
+    {
+      "id": "lmb-rempart/idle_00.png",
+      "subjectId": "lmb-rempart",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-rempart/idle_00.png",
+      "gitBlobSha": "d360008ca8c57d9a57551afc6531bcb279ceb759",
+      "byteSize": 107405
+    },
+    {
+      "id": "lmb-rempart/idle_01.png",
+      "subjectId": "lmb-rempart",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-rempart/idle_01.png",
+      "gitBlobSha": "0cf70ec44d16d7e05a477091ba9d375df2ddc870",
+      "byteSize": 111448
+    },
+    {
+      "id": "lmb-rempart/walk_00.png",
+      "subjectId": "lmb-rempart",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-rempart/walk_00.png",
+      "gitBlobSha": "af8690c2439946837ee446bc5af9731c5a64993c",
+      "byteSize": 100067
+    },
+    {
+      "id": "lmb-rempart/walk_01.png",
+      "subjectId": "lmb-rempart",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-rempart/walk_01.png",
+      "gitBlobSha": "5d2d1aacd03982f53c9452b05a4df70cbbb1fd9c",
+      "byteSize": 102029
+    },
+    {
+      "id": "lmb-silex/guard_00.png",
+      "subjectId": "lmb-silex",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/guard_00.png",
+      "gitBlobSha": "3284bed6882873443a7622c1fce8755f9726f01b",
+      "byteSize": 73854,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Garde avec lance diagonale, pieds conservés."
+    },
+    {
+      "id": "lmb-silex/guard_01.png",
+      "subjectId": "lmb-silex",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/guard_01.png",
+      "gitBlobSha": "3284505ab8890136afea22e017fff8541454c18b",
+      "byteSize": 71272
+    },
+    {
+      "id": "lmb-silex/idle_00.png",
+      "subjectId": "lmb-silex",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/idle_00.png",
+      "gitBlobSha": "ace9d30ee8f5f906578d6733355aa59b3c71f097",
+      "byteSize": 69902,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Repos entier avec combistick horizontal, profil droit."
+    },
+    {
+      "id": "lmb-silex/idle_01.png",
+      "subjectId": "lmb-silex",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/idle_01.png",
+      "gitBlobSha": "b39a2845337595328070b2eb27fa13ca2e55fbb8",
+      "byteSize": 70861
+    },
+    {
+      "id": "lmb-silex/special_1_00.png",
+      "subjectId": "lmb-silex",
+      "actionId": "lmb-silex-special-1",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_00.png",
+      "gitBlobSha": "b9fc89978651682ac98e1cece2ec2240516f40c0",
+      "byteSize": 73942
+    },
+    {
+      "id": "lmb-silex/special_1_01.png",
+      "subjectId": "lmb-silex",
+      "actionId": "lmb-silex-special-1",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_01.png",
+      "gitBlobSha": "1066c5686394bbba9f1f046bf6c6afec1402ff1f",
+      "byteSize": 69908,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Estoc à deux mains, canevas 384×384 ; corps penché, échelle commune à préserver."
+    },
+    {
+      "id": "lmb-silex/special_1_02.png",
+      "subjectId": "lmb-silex",
+      "actionId": "lmb-silex-special-1",
+      "frameIndex": 2,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_02.png",
+      "gitBlobSha": "a5a7e12785403080475700a47e76dc3174e49aba",
+      "byteSize": 72633
+    },
+    {
+      "id": "lmb-silex/walk_00.png",
+      "subjectId": "lmb-silex",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/walk_00.png",
+      "gitBlobSha": "550cd370dc66853ee3c9f24a9ad85cd54b9d72db",
+      "byteSize": 68212,
+      "agentImageInspected": true,
+      "agentVisualObservation": "Pas distinct du repos, profil droit."
+    },
+    {
+      "id": "lmb-silex/walk_01.png",
+      "subjectId": "lmb-silex",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/walk_01.png",
+      "gitBlobSha": "5432bc0000a247813e2c5e5748ee64c216114fa5",
+      "byteSize": 61083
+    },
+    {
+      "id": "lmb-sillage/guard_00.png",
+      "subjectId": "lmb-sillage",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-sillage/guard_00.png",
+      "gitBlobSha": "5552d7fe6053ead3f5cd181c3e7ade0afaf4b695",
+      "byteSize": 89692
+    },
+    {
+      "id": "lmb-sillage/guard_01.png",
+      "subjectId": "lmb-sillage",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-sillage/guard_01.png",
+      "gitBlobSha": "f6680e5e8ff0cf0777d83f1b513406173ce8247e",
+      "byteSize": 92164
+    },
+    {
+      "id": "lmb-sillage/idle_00.png",
+      "subjectId": "lmb-sillage",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-sillage/idle_00.png",
+      "gitBlobSha": "92cdadd9b77c6961292287f67fb5219e4882e28e",
+      "byteSize": 91483
+    },
+    {
+      "id": "lmb-sillage/idle_01.png",
+      "subjectId": "lmb-sillage",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-sillage/idle_01.png",
+      "gitBlobSha": "7364268da18a73e278f27672f4de174fc04ebd4e",
+      "byteSize": 91851
+    },
+    {
+      "id": "lmb-sillage/walk_00.png",
+      "subjectId": "lmb-sillage",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-sillage/walk_00.png",
+      "gitBlobSha": "3d633756f2a0c9368738dcecd64d6a5ca9a3ff70",
+      "byteSize": 91126
+    },
+    {
+      "id": "lmb-sillage/walk_01.png",
+      "subjectId": "lmb-sillage",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-sillage/walk_01.png",
+      "gitBlobSha": "be12dc3616d80d458da6e271a867032950d2ba09",
+      "byteSize": 91804
+    },
+    {
+      "id": "lmb-suture/guard_00.png",
+      "subjectId": "lmb-suture",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-suture/guard_00.png",
+      "gitBlobSha": "b5c66af16f9c4ac36d1c23400c743da43f57e22d",
+      "byteSize": 98261
+    },
+    {
+      "id": "lmb-suture/guard_01.png",
+      "subjectId": "lmb-suture",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-suture/guard_01.png",
+      "gitBlobSha": "32ae0aca84bbf633cad9fc5e786e32bf2ccfb760",
+      "byteSize": 97906
+    },
+    {
+      "id": "lmb-suture/idle_00.png",
+      "subjectId": "lmb-suture",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-suture/idle_00.png",
+      "gitBlobSha": "10a12de88b286f77addd2d521d10604b84ea6769",
+      "byteSize": 91884
+    },
+    {
+      "id": "lmb-suture/idle_01.png",
+      "subjectId": "lmb-suture",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-suture/idle_01.png",
+      "gitBlobSha": "21aee0d836e27e46218c0b9415c011a99fdc503d",
+      "byteSize": 93731
+    },
+    {
+      "id": "lmb-suture/walk_00.png",
+      "subjectId": "lmb-suture",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-suture/walk_00.png",
+      "gitBlobSha": "2fb72dbb6ba150218f6e72c3236c69df42108327",
+      "byteSize": 94058
+    },
+    {
+      "id": "lmb-suture/walk_01.png",
+      "subjectId": "lmb-suture",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-suture/walk_01.png",
+      "gitBlobSha": "98d9cf4de61fed33b4f4b114a1a78e7f91c07243",
+      "byteSize": 94637
+    },
+    {
+      "id": "lmb-vigie/guard_00.png",
+      "subjectId": "lmb-vigie",
+      "actionId": "guard",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-vigie/guard_00.png",
+      "gitBlobSha": "b08c8fdc6b491e382e117d4f1f2317785c35ad4a",
+      "byteSize": 83518
+    },
+    {
+      "id": "lmb-vigie/guard_01.png",
+      "subjectId": "lmb-vigie",
+      "actionId": "guard",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-vigie/guard_01.png",
+      "gitBlobSha": "68bf664010bd37de90b0f4ee1bfd52b91226b6fc",
+      "byteSize": 84238
+    },
+    {
+      "id": "lmb-vigie/idle_00.png",
+      "subjectId": "lmb-vigie",
+      "actionId": "idle",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-vigie/idle_00.png",
+      "gitBlobSha": "433d7cd45901a8d2558bef949010519be1fc5164",
+      "byteSize": 81823
+    },
+    {
+      "id": "lmb-vigie/idle_01.png",
+      "subjectId": "lmb-vigie",
+      "actionId": "idle",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-vigie/idle_01.png",
+      "gitBlobSha": "e1db53eb910c4b960f37824c321bdde6837236ce",
+      "byteSize": 82649
+    },
+    {
+      "id": "lmb-vigie/walk_00.png",
+      "subjectId": "lmb-vigie",
+      "actionId": "walk",
+      "frameIndex": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-vigie/walk_00.png",
+      "gitBlobSha": "493462630551cae61cefe137569cd83f68371692",
+      "byteSize": 85433
+    },
+    {
+      "id": "lmb-vigie/walk_01.png",
+      "subjectId": "lmb-vigie",
+      "actionId": "walk",
+      "frameIndex": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-vigie/walk_01.png",
+      "gitBlobSha": "623d2118c1ae19f18c3c205aba2802bded28df11",
+      "byteSize": 81305
+    }
+  ],
+  "sourceFrameDeclarations": {
+    "common": {
+      "width": 256,
+      "height": 384,
+      "groundY": 366
+    },
+    "silexSpecial1": {
+      "width": 384,
+      "height": 384,
+      "groundY": 366
+    },
+    "measurementStatus": "Dimensions et ancrage Y déclarés par le manifeste ; pivots X, hauteur de corps et métriques alpha non mesurés par cet audit."
+  },
+  "imageStatusDefaults": {
+    "humanValidated": false,
+    "canon": false,
+    "runtimeIntegrated": false,
+    "copiedByThisChange": false
+  }
+}
