@@ -1,5 +1,5 @@
 import { EARTH_CLOCK_STEP, earthExtractionClock } from "./earthExtractionWindows";
-import { EARTH_DRAY_CONTRACT } from "./earthDrayGift";
+import { isEarthGiftSource } from "./earthWarriorGifts";
 import { homeworldPackAdmissionM029 } from "./homeworldPackTrialM029";
 import { earthPackAtHome, PACK_SITES } from "./earthPackOuting";
 import type { ShipId } from "../shipCatalogue";
@@ -410,7 +410,7 @@ export function commitEarthOkavangoV171(value: unknown, order: EarthOkavangoOrde
   const tracksFisherman = parsedOrder?.kind === "sundarbans-land" || parsedOrder?.kind === "sundarbans-move" || parsedOrder?.kind === "sundarbans-wait";
   let clean = tracksFisherman && !parsed.view.sundarbans?.camera
     ? { ...parsedOrder, witnessLink: access.fieldAdmission?.era === "E4" ? "instant" as const : "local" as const }
-    : parsedOrder?.kind === "field-prepare" && parsedOrder.contractId === EARTH_DRAY_CONTRACT
+    : parsedOrder?.kind === "field-prepare" && isEarthGiftSource(parsedOrder.contractId)
     ? { ...parsedOrder, departureEra: (access.fieldAdmission ?? BLOODED_FIELD_ADMISSION).era }
     : parsedOrder?.kind === "field-prepare" && parsedOrder.contractId === EARTH_ARGOS_CONTRACT_ID
     ? { ...parsedOrder, argosCapture: true as const, argosDuel: true as const } : parsedOrder;
@@ -487,7 +487,7 @@ export function earthOkavangoSuccessorV171(before: EarthOkavangoStateV171 | null
     const contract = activeOrder?.kind === "field-prepare" ? earthFieldContract(activeOrder.contractId, activeOrder.argosDuel) : null;
     if (activeOrder?.kind === "field-prepare" && contract?.pack &&
         !!activeOrder.packTrial !== (admission.rank === "blooded" && admission.packCandidate === true)) return false;
-    if (activeOrder?.kind === "field-prepare" && activeOrder.contractId === EARTH_DRAY_CONTRACT && activeOrder.departureEra !== admission.era) return false;
+    if (activeOrder?.kind === "field-prepare" && isEarthGiftSource(activeOrder.contractId) && activeOrder.departureEra !== admission.era) return false;
     if (activeOrder?.kind === "field-prepare" && (!contract || earthFieldAdmissionBlocker(contract, admission))) return false;
     const surveyVersion = before && "surveyVersion" in before ? before.surveyVersion : before?.version ?? 2;
     const expectedVersion = fieldJournalVersion(before?.version, activeOrder);

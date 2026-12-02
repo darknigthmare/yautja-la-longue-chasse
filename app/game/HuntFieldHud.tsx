@@ -1,6 +1,8 @@
 import { explorationMapSnapshot } from "./systems/explorationMap";
 import { worldScreensFor } from "./worldScreens";
-import type { MissionId, WeaponId } from "./types";
+import { referenceBiomaskV62 } from "./biomaskCatalogueV62";
+import { hunterMaskThumbnailPath } from "./hunterVisuals";
+import type { BiomaskId, MissionId, WeaponId } from "./types";
 import type { AcheronSignalKind } from "./systems/acheronVacuum";
 import type { TrophyRitualAction } from "./systems/trophyRitual";
 import type { FieldEdgeHazard } from "./systems/worldBlueprints";
@@ -41,14 +43,17 @@ function FieldMinimap({ missionId, playerX, visits, pin }: {
   </div>;
 }
 
-export function HuntFieldReadout({ classic, maskOn, maskEquipped, cloaked, clock, missionId, playerX, visits, pin }: {
-  classic: boolean; maskOn: boolean; maskEquipped: boolean; cloaked: boolean; clock: string;
+export function HuntFieldReadout({ classic, maskOn, maskId, cloaked, clock, missionId, playerX, visits, pin }: {
+  classic: boolean; maskOn: boolean; maskId: BiomaskId | null; cloaked: boolean; clock: string;
   missionId: MissionId; playerX: number; visits: readonly string[]; pin: FieldPin | null;
 }) {
-  const visor = maskOn && maskEquipped;
+  const visor = maskOn && maskId !== null;
+  const reference = maskId && referenceBiomaskV62(maskId);
   return <div className={styles.field} data-readout={classic ? "classic" : visor ? "biomask" : "wristcomp"}>
-    <span className={styles.instrument}><HuntGlyph name={visor ? "mask-on" : "mask-off"} size={26} />
-      {visor ? "Biomask actif" : maskEquipped ? "Vision directe" : "Sans biomask"}</span>
+    <span className={styles.instrument}>{visor && maskId ? <img className={styles.maskPortrait} alt="" width={32} height={32}
+      data-field-mask={maskId} src={reference ? "/game/interface/v213/biomasks/" + reference.id + ".webp" : hunterMaskThumbnailPath(maskId)} />
+      : <HuntGlyph name="mask-off" size={26} />}
+      {visor ? "Biomask actif" : maskId ? "Vision directe" : "Sans biomask"}</span>
     <span className={styles.instrument}><HuntGlyph name={cloaked ? "cloak-on" : "cloak-off"} size={24} />
       {cloaked ? "Camouflé" : "Visible"}</span>
     <span className={styles.clock} aria-label={`Durée de chasse : ${clock}`}>

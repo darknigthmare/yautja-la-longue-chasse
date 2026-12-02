@@ -8,8 +8,13 @@ const ATTACK_BY_HEAD = {
   bile: "hydra-spit",
 } as const;
 
+export function hydraHeadForAttack(attackId: string | null): HydraHead | undefined {
+  return HYDRA_HEADS.find(head => ATTACK_BY_HEAD[head] === attackId);
+}
+
 export function hydraAttackAvailable(vitals: HydraVitals, attackId: string): boolean {
-  return HYDRA_HEADS.some(head => ATTACK_BY_HEAD[head] === attackId && vitals[head] > 0);
+  const head = hydraHeadForAttack(attackId);
+  return head !== undefined && vitals[head] > 0;
 }
 
 export function disabledHydraAttacks(vitals: HydraVitals): string[] {

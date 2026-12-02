@@ -11,7 +11,7 @@ async function huntRuntime() {
   const compiled = await build({
     stdin: {
       contents: source.replace("export default function HuntCanvas", "function HuntCanvas") +
-        '\nexport { makeGameState, updateBoss, snapshot, damageEnemy, targetHydraHead, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint }; export { MISSION_BY_ID } from "./data"; export { defaultSave } from "./save";',
+        '\nexport { makeGameState, updateBoss, updateObjectiveFlow, executeBossAttack, snapshot, damageEnemy, targetHydraHead, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint, renderGame, adultHydraCue, drawAdultHydra, adultHydraBileOrigin }; export { MISSION_BY_ID } from "./data"; export { defaultSave } from "./save";',
       loader: "tsx",
       resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)),
     },
@@ -118,4 +118,108 @@ test("cibler, interrompre, reprendre et vaincre les trois têtes de la matriarch
   assert.equal(game.boss.alive, false);
   assert.equal(game.kills, 1);
   assert.equal(game.phase, "trophy");
+});
+
+test("le terrain articule ses neuf mouvements, masque chaque cou sectionné et tire de la gueule de Bile", async () => {
+  const { defaultSave, MISSION_BY_ID, makeGameState, updateObjectiveFlow, updateBoss,
+    executeBossAttack, damageEnemy, targetHydraHead, adultHydraCue, drawAdultHydra, adultHydraBileOrigin } = await runtime;
+  const save = defaultSave("2026-12-02T00:00:00Z"), mission = MISSION_BY_ID["swamp-hydra"];
+  const game = makeGameState(mission, save.loadout, save.inventory, "hunter", save.appearance, false, false, 7, save.exploration);
+  const boss = game.boss;
+  const moves = new Set();
+  function currentCue() {
+    const windup = mission.boss.attacks.find(attack => attack.id === boss.pendingAttackId)?.telegraphMs ?? 0;
+    const cue = adultHydraCue(boss, game.elapsed, windup / 1000, game.bossDefeatedAt);
+    moves.add(cue.motion);
+    return cue;
+  }
+  function drawnCells() {
+    const cells = [];
+    const context = { globalAlpha: 1, save() {}, restore() {}, translate() {}, rotate() {}, scale() {},
+      drawImage(_atlas, sx, sy) { cells.push(sx / 600 + 3 * sy / 400); } };
+    drawAdultHydra(context, {}, boss, game.elapsed, currentCue(), 1, false);
+    return cells;
+  }
+  game.phase = "target";
+  game.enemies = [];
+  mission.objectives.forEach(obj => game.completedObjectives.add(obj.id));
+  updateObjectiveFlow(game, mission, "hunter");
+  assert.equal(boss.active, true);
+  assert.equal(currentCue().motion, "emergence");
+  game.elapsed += 1;
+  assert.equal(currentCue().motion, "veille");
+  boss.velocityX = boss.moveSpeed;
+  assert.equal(currentCue().motion, "nage");
+  assert.deepEqual(drawnCells(), [0,1,2,3,4,5]);
+  for (const [i, move] of ["jaillissement", "balayage", "jet"].entries()) {
+    const attack = mission.boss.attacks[i];
+    boss.pendingAttackId = attack.id;
+    boss.telegraph = attack.telegraphMs / 2000;
+    assert.equal(currentCue().motion, move);
+    assert.equal(currentCue().progress, .5);
+    assert.equal(currentCue().winding, true);
+    boss.telegraph = 0;
+    boss.pendingAttackId = null;
+    executeBossAttack(game, mission, "hunter", attack.id, 1);
+    assert.equal(currentCue().motion, move);
+    assert.equal(currentCue().winding, false);
+  }
+  for (const facing of [-1, 1]) {
+    boss.facing = facing;
+    executeBossAttack(game, mission, "hunter", "hydra-spit", 1);
+    const {x,y} = game.projectiles.at(-1), origin = adultHydraBileOrigin(boss, game.elapsed);
+    assert.equal(x, origin.x); assert.equal(y, origin.y);
+    assert.ok(y < boss.y + boss.height * .5);
+  }
+  targetHydraHead(game, mission, "bile");
+  damageEnemy(game, mission, boss, boss.maxHealth, "weapon");
+  assert.equal(currentCue().motion, "recul");
+  assert.deepEqual(drawnCells(), [0,1,2,3,5]);
+  targetHydraHead(game, mission, "feinte");
+  damageEnemy(game, mission, boss, boss.maxHealth / 7, "weapon");
+  game.elapsed += 1;
+  // The phase threshold raises a tide independently of mouth cooldowns.
+  boss.hitFlash = 0;
+  game.bossMechanics.attackCooldownSeconds = 4;
+  updateBoss(game, mission, "hunter", 1/60);
+  assert.equal(boss.hydraSurface.kind, "maree");
+  assert.equal(currentCue().motion, "maree");
+  damageEnemy(game, mission, boss, boss.maxHealth, "weapon");
+  assert.deepEqual(drawnCells(), [0,1,3,5]);
+  damageEnemy(game, mission, boss, boss.maxHealth, "weapon");
+  assert.equal(currentCue().motion, "mort");
+  assert.deepEqual(drawnCells(), [0,1,5]);
+  assert.equal(moves.size, 9);
+});
+
+test("le rendu de la mission et le passage au trophée consomment l’atlas adulte", async () => {
+  const { defaultSave, MISSION_BY_ID, makeGameState, damageEnemy, renderGame } = await runtime;
+  const save = defaultSave("2026-12-02T00:00:00Z"), mission = MISSION_BY_ID["swamp-hydra"];
+  const game = makeGameState(mission, save.loadout, save.inventory, "hunter", save.appearance, false, false, 7, save.exploration);
+  const boss = game.boss;
+  boss.active = true;
+  game.phase = "target";
+  game.enemies = [];
+  game.cameraX = boss.x - 500;
+  const adultHydra = {}, juvenile = {}, cells = [];
+  const assets = { adultHydra, enemyV8: { [boss.archetype]: juvenile }, enemyV4: {}, enemyV7: {}, enemyTrophies: {}, environmentProps: {}, hunterBodyParts: {}, hunterNetParts: {}, hunterArmor: {}, hunterWeapons: {}, hunterGear: {}, hunterGauntlet: {}, hunterPlasma: {}, hunterWristblades: {}, hunterTrophies: {}, iceRegionTextures: {}, expansionDeviceTextures: {} };
+  const surface = new Proxy({ globalAlpha: 1,
+    createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }),
+    measureText: () => ({ width: 20 }), drawImage(image, sx, sy) {
+      assert.notEqual(image, juvenile);
+      if (image === adultHydra) cells.push(sx / 600 + 3 * sy / 400);
+    },
+  }, { get(target, key) { return key in target ? target[key] : () => {}; } });
+  function draw() {
+    cells.length = 0;
+    renderGame(surface, game, mission, save.loadout, save.appearance, assets, 0, 1);
+    return [...cells];
+  }
+  assert.deepEqual(draw(), [0,1,2,3,4,5]);
+  damageEnemy(game, mission, boss, boss.maxHealth, "weapon");
+  assert.deepEqual(draw(), [0,1,2,4,5]);
+  damageEnemy(game, mission, boss, boss.maxHealth, "weapon");
+  damageEnemy(game, mission, boss, boss.maxHealth, "weapon");
+  assert.equal(game.phase, "trophy");
+  assert.deepEqual(draw(), [0,1,5]);
 });

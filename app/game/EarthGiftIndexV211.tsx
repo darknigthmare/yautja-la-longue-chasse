@@ -1,38 +1,40 @@
 "use client";
 
 import { useState } from "react";
-import { drayPlateStatus, EARTH_DRAY_CONTRACT } from "./systems/earthDrayGift";
+import { EARTH_GIFT_IDS, EARTH_WARRIOR_GIFTS, earthWarriorGiftStatus, type EarthWarriorGiftId } from "./systems/earthWarriorGifts";
 import type { EarthFieldJournal } from "./systems/earthFieldJournal";
 import styles from "./EarthArchiveReadersV211.module.css";
 
-const gifts = [
-  ["silex", "Pistolet à silex"], ["sabre", "Sabre"], ["plaque", "Plaque d’unité"],
-  ["montre", "Montre à gousset"], ["carnet", "Carnet"],
-] as const;
+const stateLabels = {
+  absent: "Aucune prise scellée",
+  undated: "Époque de provenance inconnue",
+  "same-era": "Même époque que Mira",
+  available: "Conservé dans la salle",
+  given: "Remis à Mira",
+};
 
 export default function EarthGiftIndexV211({ journal, blocked, onGive }: {
-  journal?: EarthFieldJournal; blocked?: boolean; onGive?(): boolean;
+  journal?: EarthFieldJournal; blocked?: boolean; onGive?(id: EarthWarriorGiftId): boolean;
 } = {}) {
-  const status = journal && drayPlateStatus(journal);
   const [open, setOpen] = useState(false);
   return <details className={styles.reader} data-earth-gift-index onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>Les objets du don au guerrier</summary>
     {open && <div className={styles.body}>
-      <p>Le don est un trophée humain ancien.</p>
-      {onGive && <section aria-label="Gage de la salle des trophées">
-        {status === "available" ? <>
-          <p>Plaques d’Ossian Dray · Congo · {journal?.archives[EARTH_DRAY_CONTRACT]?.departureEra}. Mira les emportera à Norilsk.</p>
-          <button type="button" className="alien-button" disabled={blocked} data-earth-gift-transfer="dray-plates"
-            onClick={onGive}>Épargner Mira et lui donner les plaques · +40 honneur</button>
-        </> : <p>{status === "undated" ? "Plaques de Dray au registre. Leur époque est inconnue." :
-          status === "same-era" ? "Les plaques de Dray proviennent de l’époque de Mira." :
-          status === "given" ? "Les plaques de Dray ont déjà été remises à Mira." :
-          "Aucun trophée humain d’une époque antérieure n’est disponible pour ce don."}</p>}
-      </section>}
-      <ul className={styles.gifts}>{gifts.map(([id, label]) => <li key={id}>
-        <img src={"/game/interface/v211/terre/gage-" + id + ".webp"} width={180} height={180} alt="" loading="lazy" />
-        <span>{label}</span>
-      </li>)}</ul>
+      <p>{onGive ? "Épargne Mira et laisse-lui un trophée humain d’une époque antérieure. Elle repartira avec ton gage." : "Le don est un trophée humain ancien."}</p>
+      <ul className={styles.gifts}>{EARTH_GIFT_IDS.map(id => {
+        const gift = EARTH_WARRIOR_GIFTS[id];
+        const status = journal && earthWarriorGiftStatus(journal, id);
+        const era = journal?.archives[gift.source]?.departureEra;
+        return <li key={id} data-earth-gift={id}>
+          <img src={"/game/interface/v211/terre/gage-" + gift.sign + ".webp"} width={180} height={180} alt="" loading="lazy" />
+          <strong>{gift.name}</strong>
+          <small>{gift.region} · {gift.location}</small>
+          {status && <small>{stateLabels[status]}{era && status !== "absent" ? " · " + era : ""}</small>}
+          {status === "available" && onGive && !journal?.miraGift && !journal?.drayGift &&
+            <button type="button" className="alien-button" disabled={blocked} data-earth-gift-transfer={id}
+              onClick={() => onGive(id)}>Donner à Mira · +40 honneur</button>}
+        </li>;
+      })}</ul>
     </div>}
   </details>;
 }

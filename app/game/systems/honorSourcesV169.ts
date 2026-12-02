@@ -1,5 +1,5 @@
 /** Honor earned outside the eight campaign hunts is credited with its saved receipt. */
-import { EARTH_DRAY_GIFT_HONOR } from "./earthDrayGift";
+import { EARTH_GIFT_HONOR, EARTH_WARRIOR_GIFTS, type EarthWarriorGiftId } from "./earthWarriorGifts";
 import { MISSIONS } from "../data";
 import type { SaveGame } from "../types";
 import { inspectBuriedCradleCampaign } from "./buriedCradleCampaign";
@@ -116,16 +116,19 @@ export function honorSourcesStatusV169(raw: unknown): "absent" | "future-version
   return readHonorSources(raw) ? "ok" : "invalid";
 }
 
-const drayGiftReceipt = "contract:earth-dray-plates";
-export function hasDrayGiftHonorReceipt(raw: unknown) {
-  return readHonorSources(raw)?.entries.some(entry => entry.id === drayGiftReceipt && entry.delta === EARTH_DRAY_GIFT_HONOR) === true;
+const earthGiftReceipt = (id: EarthWarriorGiftId) => "contract:earth-" + id;
+export function hasEarthGiftHonorReceipt(raw: unknown, gift: EarthWarriorGiftId) {
+  return readHonorSources(raw)?.entries.some(entry => entry.id === earthGiftReceipt(gift) && entry.delta === EARTH_GIFT_HONOR) === true;
 }
+
+export const hasDrayGiftHonorReceipt = (raw: unknown) => hasEarthGiftHonorReceipt(raw, "dray-plates");
 
 function collectHonorSourceEventsV169(save: SaveGame): HonorSourceEventV169[] {
   const events: HonorSourceEventV169[] = [];
   // Save validation has replayed the Earth journal before settling outside-campaign honor.
-  if (save.earthV171?.orders.some(order => order.kind === "field-gift" && order.gift === "dray-plates")) {
-    events.push({ id: drayGiftReceipt, source: "contract", label: "Plaques de Dray remises à Mira", delta: EARTH_DRAY_GIFT_HONOR });
+  const gift = save.earthV171?.orders.find(order => order.kind === "field-gift");
+  if (gift?.kind === "field-gift") {
+    events.push({ id: earthGiftReceipt(gift.gift), source: "contract", label: "Don à Mira · " + EARTH_WARRIOR_GIFTS[gift.gift].name, delta: EARTH_GIFT_HONOR });
   }
   if (save.prologue) {
     const chronicle = normalizeClanChronicle(save.prologue.chronicle);

@@ -1,4 +1,4 @@
-import type { EarthFieldEra } from "./earthDrayGift";
+import type { EarthFieldEra, EarthWarriorGiftId } from "./earthWarriorGifts";
 import { advanceEarthHive, EARTH_HIVE_CONTRACT } from "./earthHiveContainment.ts";
 import { EARTH_PACK_ORDERS, advanceEarthPack, createEarthPack, type EarthPackOrder, type EarthPackView, type PackSite } from "./earthPackOuting.ts";
 import { depositEarthResidue, earthResidueAt, EARTH_SOLVENT_DOSES, type EarthFieldResidue, type EarthResidue } from "./earthFieldTraces.ts";
@@ -84,6 +84,7 @@ export type EarthFieldView = EarthFieldPoint & {
   argosHealth?: number;
   departureEra?: EarthFieldEra;
   drayPlatesGiven?: true;
+  giftToMira?: EarthWarriorGiftId;
   argosDuel?: true;
   turn: number;
   mode: EarthFieldMode;
@@ -110,7 +111,7 @@ export type EarthFieldCommand =
   | { kind: "pack-order"; order: EarthPackOrder }
   | { kind: "hunt-act"; action: EarthHuntAction }
   | { kind: "dissolve"; residue: EarthResidue }
-  | { kind: "wait" | "crouch" | "extract" | "withdraw" | "scan-target" };
+  | { kind: "wait" | "crouch" | "extract" | "withdraw" | "scan-target" | "accept-lund-notebook" };
 
 export const EARTH_FIELD_MODES = {
   normal: "Vue normale",
@@ -182,6 +183,13 @@ export function earthFieldInteractionBlocker(contract: EarthFieldContract, view:
 
 export const earthFieldCanInteract = (contract: EarthFieldContract, view: EarthFieldView) =>
   earthFieldInteractionBlocker(contract, view) === null;
+
+export function earthLundNotebookOffered(contract: EarthFieldContract, view: EarthFieldView) {
+  if (contract.id !== "T-CT-15B" || view.stage !== "ready" || view.choices.copies ||
+      !view.completed.includes("copies")) return false;
+  const bench = contract.goals.find(goal => goal.id === "copies");
+  return !!bench && samePoint(bench.at, view);
+}
 
 export const earthFieldCanExtract = (contract: EarthFieldContract, view: EarthFieldView) =>
   view.stage === "ready" && (!contract.hunt || view.hunt?.phase === "secured" || view.hunt?.phase === "honored") &&
@@ -281,6 +289,10 @@ export function advanceEarthField(
       return advanceTurn(contract, { ...view, residue, solventUsed: doses + 1 }, { x: view.x, lane: view.lane },
         command.residue === "blood" ? "Le dissolvant a effacé la flaque." : "Le dissolvant a effacé la trace de la prise.");
     }
+    case "accept-lund-notebook":
+      if (!earthLundNotebookOffered(contract, view)) return null;
+      return advanceTurn(contract, { ...view, choices: { ...view.choices, copies: "accept-notebook" } },
+        { x: view.x, lane: view.lane }, "Hanne pose son carnet et s’écarte. Le chasseur l’emporte pour le retour.");
     case "scan-target": {
       const goal = earthFieldGoal(contract, view);
       const reading = earthTargetReading(goal, view);
@@ -342,7 +354,7 @@ export function readEarthFieldCommand(raw: unknown): EarthFieldCommand | null {
     const action = readEarthHuntAction(value.action);
     return action ? { kind: "hunt-act", action } : null;
   }
-  if (value.kind === "scan-target" || value.kind === "wait" || value.kind === "crouch" || value.kind === "extract" || value.kind === "withdraw") {
+  if (value.kind === "scan-target" || value.kind === "wait" || value.kind === "accept-lund-notebook" || value.kind === "crouch" || value.kind === "extract" || value.kind === "withdraw") {
     return { kind: value.kind };
   }
   return null;

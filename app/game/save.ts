@@ -7,7 +7,7 @@ import {
   resolveAcquiredRankV166,
 } from "./systems/honorProgressionV166";
 import { applyCampaignCoopGuestReward, projectCampaignCoopGuestReward, type CampaignCoopGuestReward, type CommittedCampaignCoopHunt } from "./systems/campaignCoopRewards";
-import { hasDrayGiftHonorReceipt, honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
+import { hasEarthGiftHonorReceipt, honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
 import { inspectMobilityLedger } from "./systems/mobility/ledger";
 import { isFutureResidenceV149, normalizeResidenceV149 } from "./systems/residenceV149";
 import { isFutureResidenceLifeV150, normalizeResidenceLifeV150 } from "./systems/residenceLifeV150";
@@ -2564,7 +2564,7 @@ function persistCampaign(
     }
     snapshot = settleHonorSourcesV169(snapshot, previous);
     if (previous && earth && lastEarthOrder?.kind === "field-gift" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1 &&
-        !hasDrayGiftHonorReceipt(snapshot.honorSourcesV169)) return failed("save-conflict", previous);
+        !hasEarthGiftHonorReceipt(snapshot.honorSourcesV169, lastEarthOrder.gift)) return failed("save-conflict", previous);
   }
   if (coopReward) {
     // Award only against the current, already persisted guest campaign.

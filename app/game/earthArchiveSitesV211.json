@@ -5,7 +5,9 @@
     "title": "La saison des hippopotames",
     "mark": "dents d'hippopotame gravées sous le baobab",
     "plate": "registre-01-okavango.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un jeune chasseur y apprit qu'une bête sans arme peut tuer un Yautja.",
+    "alt": "Des dents d’hippopotame gravées entre les racines d’un grand baobab."
   },
   {
     "site": 2,
@@ -13,7 +15,9 @@
     "title": "La marée de Tarak",
     "mark": "lame rouillée dans les racines",
     "plate": "registre-02-sundarbans.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un chasseur noyé par la marée, retrouvé par son frère trois saisons plus tard.",
+    "alt": "Une lame rouillée prise entre les racines d’un palétuvier."
   },
   {
     "site": 3,
@@ -21,7 +25,9 @@
     "title": "Le grand feu",
     "mark": "crâne noirci dans une termitière",
     "plate": "registre-03-pantanal.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un clan entier vit les Oomans brûler la plaine pour les chasser.",
+    "alt": "Un crâne noirci apparaît dans une termitière de terre rouge."
   },
   {
     "site": 4,
@@ -29,7 +35,9 @@
     "title": "Les peintures",
     "mark": "gravure dans l'abri sous roche (T-AN-04)",
     "plate": "registre-04-kimberley.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un chasseur grava ses chasses sur la roche à côté des peintures humaines, par respect.",
+    "alt": "Des figures gravées sur le grès à l’abri d’un surplomb."
   },
   {
     "site": 5,
@@ -37,7 +45,9 @@
     "title": "Le marais des pirates",
     "mark": "sabre ancien dans l'épave d'une barque",
     "plate": "registre-05-everglades.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Chasse contre des pirates armés de sabres.",
+    "alt": "Un sabre repose dans une barque à demi submergée parmi les roseaux."
   },
   {
     "site": 6,
@@ -45,7 +55,9 @@
     "title": "L'hiver du loup",
     "mark": "crâne de loup gravé dans la grotte",
     "plate": "registre-06-carpates.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un chasseur y passa un hiver entier, contre la règle de la chaleur.",
+    "alt": "Un crâne de loup gravé posé à l’entrée sombre d’une grotte."
   },
   {
     "site": 7,
@@ -53,7 +65,9 @@
     "title": "Les porteurs",
     "mark": "disque ancien dans le lit de la rivière",
     "plate": "registre-07-congo.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un Ancien refusa de toucher les porteurs d'une expédition et ne chassa que leurs gardes.",
+    "alt": "Un disque marqué de cercles repose sous l’eau de la rivière."
   },
   {
     "site": 8,
@@ -61,7 +75,9 @@
     "title": "La chasse sans sol",
     "mark": "marque taillée à la cime d'un arbre géant",
     "plate": "registre-08-borneo.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un chasseur traversa la forêt sans toucher terre.",
+    "alt": "Des entailles anguleuses sur le tronc, très haut au-dessus de la canopée."
   },
   {
     "site": 9,
@@ -69,7 +85,9 @@
     "title": "Les crêtes",
     "mark": "plaque d'unité ancienne dans la mine",
     "plate": "registre-09-nouvelle-guinee.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Chasse dans les nuages contre des soldats égarés.",
+    "alt": "Une plaque métallique pend à une traverse rouillée de la mine."
   },
   {
     "site": 10,
@@ -77,7 +95,9 @@
     "title": "Le chasseur et l'ours",
     "mark": "crâne d'ours gravé près des geysers",
     "plate": "registre-10-kamtchatka.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un Yautja et un ours se disputèrent la même proie.",
+    "alt": "Un crâne d’ours marqué se détache sur les fumerolles des geysers."
   },
   {
     "site": 11,
@@ -85,7 +105,9 @@
     "title": "Le naufrage",
     "mark": "trophée ancien dans l'épave (T-AN-11)",
     "plate": "registre-11-namib.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Chasse dans un navire échoué plein de marins armés.",
+    "alt": "Un trophée en forme de croc cerclé de métal sur les planches du cargo échoué."
   },
   {
     "site": 12,
@@ -93,7 +115,9 @@
     "title": "Les caravanes",
     "mark": "lance ancienne dans une grotte",
     "plate": "registre-12-tibesti.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Chasses contre des pillards de caravanes.",
+    "alt": "Une lance ancienne appuyée contre la paroi de la grotte."
   },
   {
     "site": 13,
@@ -101,7 +125,9 @@
     "title": "Les cavaliers",
     "mark": "pointe de flèche gardée dans un cairn",
     "plate": "registre-13-gobi.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un chasseur vaincu par un cavalier et épargné par lui.",
+    "alt": "Une pointe de flèche abritée sous les pierres plates d’un cairn."
   },
   {
     "site": 14,
@@ -109,7 +135,9 @@
     "title": "Le cimetière de navires",
     "mark": "rien : c'est au joueur d'y laisser la première marque",
     "plate": "registre-14-alang.webp",
-    "kind": "first-mark"
+    "kind": "first-mark",
+    "story": "Chasse récente, la plus moderne du Registre.",
+    "alt": "Des coques d’acier rouillées s’alignent sur l’estran du chantier."
   },
   {
     "site": 15,
@@ -117,7 +145,9 @@
     "title": "Les grottes peintes",
     "mark": "gravures (T-CT-15B)",
     "plate": "registre-15-mustang.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un chasseur passa un hiver dans les grottes ; les Oomans peignirent sa silhouette.",
+    "alt": "Des silhouettes peintes sur la paroi ocre des grottes."
   },
   {
     "site": 16,
@@ -125,7 +155,9 @@
     "title": "Le miroir",
     "mark": "lame plantée dans le salar",
     "plate": "registre-16-altiplano.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un chasseur vit son camouflage se refléter dans le sel et apprit à attendre les nuages.",
+    "alt": "Une lame est plantée verticalement dans la croûte blanche du salar."
   },
   {
     "site": 17,
@@ -133,7 +165,9 @@
     "title": "Le soleil qui ne se couche pas",
     "mark": "crâne de grizzly dans le lodge (T-AN-17)",
     "plate": "registre-17-brooks-range.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un chasseur sans sommeil pendant toute une saison.",
+    "alt": "Un crâne de grizzly gravé repose sur une table dans le lodge."
   },
   {
     "site": 18,
@@ -141,7 +175,9 @@
     "title": "Le grand froid",
     "mark": "son masque gelé dans le permafrost (récupérable en E4)",
     "plate": "registre-18-iakoutie.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "Un chasseur mort de froid, que son clan ne retrouva jamais.",
+    "alt": "Un masque yautja émerge de la glace bleue du pergélisol."
   },
   {
     "site": 19,
@@ -149,7 +185,9 @@
     "title": null,
     "mark": "—",
     "plate": "registre-19-norilsk.webp",
-    "kind": "no-record"
+    "kind": "no-record",
+    "story": "Site nouveau. Aucune chasse ancienne n’y figure au Registre.",
+    "alt": "Cheminées et bâtiments industriels dans la neige de Norilsk."
   },
   {
     "site": 20,
@@ -157,6 +195,8 @@
     "title": "La dernière chasse de l'Ancien",
     "mark": "sa marque au sommet du champ de glace (T-AN-20)",
     "plate": "registre-20-patagonie.webp",
-    "kind": "historical"
+    "kind": "historical",
+    "story": "L'Ancien du clan y a fait sa propre chasse ultime.",
+    "alt": "Au sommet du glacier, des entailles apparaissent dans la roche sombre."
   }
 ]

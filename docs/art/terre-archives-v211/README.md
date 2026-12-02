@@ -1,10 +1,10 @@
 # Terre · Archives et dons
 
-Le registre de terrain ouvre le lecteur du Mustang après extraction de sa gravure et celui du Patient après extraction du feuillet de Nouvelle-Guinée. Le terminal et la paroi gardent chacun leurs deux vues. Sept sorties supplémentaires donnent accès aux autres pièces du Patient. Le joueur peut consulter les emplacements de sa collection au clavier, à la souris et sur écran tactile.
+Le premier relevé ancien extrait ouvre le Registre des Anciens. Le feuillet de Nouvelle-Guinée ouvre le lecteur du Patient. Le terminal et la paroi gardent chacun leurs deux vues. Sept sorties supplémentaires donnent accès aux autres pièces du Patient. Le joueur peut consulter les emplacements de sa collection au clavier, à la souris et sur écran tactile.
 
 | Fiche | Visuels et comportement |
 | --- | --- |
-| T-UI-12 · Registre des Anciens | Les vingt sites du §3 ont chacun une illustration. Le lecteur présente le relevé du Mustang lorsque le rapport scellé de T-CT-15B contient l’objectif « gravures ». Son index distingue aussi le premier dépôt à effectuer à Alang et l’absence de chasse ancienne à Norilsk. Les autres illustrations sont disponibles sur la planche de production. |
+| T-UI-12 · Registre des Anciens | Les vingt illustrations du §3 se consultent depuis le lecteur. L’index ouvre les dix-huit chasses historiques au retour de leurs relevés, la première marque d’Alang au retour de son dépôt et la fiche géographique de Norilsk dès l’ouverture du registre. [Collection des dix-neuf marques](#collection-des-dix-neuf-marques) |
 | T-UI-13 · Dossier du Patient | Le terminal et son écran proviennent de la même illustration. L’extraction de T-CT-09C avec le feuillet consigne la copie dans le lecteur. Les sept chemises restent scellées jusqu’au retour de leur copie. Chaque feuillet rapporté ouvre sa pièce illustrée et sa transcription. La dernière extraction abaisse l’Indice de 10, avec un plancher de zéro. |
 | T-UI-07 · Don au guerrier | Les cinq objets humains de T-PRP-20 disposent de photographies individuelles. À Norilsk, le joueur peut ouvrir leur catalogue au moment où le duel propose le gage, dans les deux variantes de T-CT-19A. La sauvegarde consigne l’issue du duel. Depuis la V212, les plaques de Dray peuvent être remises à Mira lorsqu’elles proviennent d’une époque antérieure. Les quatre autres objets sont consultables dans le catalogue. [Provenance et transfert des plaques](../terre-gage-v212/README.md) |
 
@@ -45,3 +45,15 @@ Le parcours Chromium a ouvert chaque feuillet au clavier à 390 et 1 100 pixels.
 [Lecteur sur ordinateur](patient-huit-feuillets-1100.webp) · [Lecteur sur mobile](patient-huit-feuillets-390.webp)
 
 La [planche photographique originale](../../../art-source/v212/terre/patient-plaque-photographique.png) mesure 1 024 × 1 536 pixels. Elle contient deux colonnes et quatre rangées. La première case a servi de recherche de ton pour le terminal. Les sept suivantes donnent, dans l’ordre de lecture, les pages 02 à 08. Chaque case de 512 × 384 est recadrée de deux pixels par bord puis exportée à 508 × 380 en WebP. La page 01 réutilise le feuillet et le terminal V211 comme dans les premières parties.
+
+## Collection des dix-neuf marques
+
+Le §3 de la bible de level design nomme dix-huit chasses passées. À Alang, le joueur laisse la première marque sur le site. Norilsk est un site récent sans chasse ancienne. Le compteur distingue les **19 marques** des **20 sites**. La remise de l’arme ancienne et l’inscription de l’Ancien demandent vingt marques dans T-AN-30. Les sources actuelles laissent donc cette récompense en attente.
+
+Le registre des contrats propose dix-huit sorties de terrain qui reprennent les cartes et le rang du site. Chaque sortie conduit à l’objet ou au lieu décrit au §3. Le masque dans le pergélisol demande l’époque E4. La dix-neuvième entrée utilise la mission T-CT-15B du Mustang et son objectif « gravures », y compris dans une ancienne sauvegarde. Le détour de terrain, le nom des repères intermédiaires et leur position sur la carte sont des adaptations pour le jeu. Les identifiants T-AN-30-XX désignent les étapes jouables du fil T-AN-30.
+
+À la marque, le joueur voit la planche du site. Il peut rapporter le sabre des Everglades ou le laisser et en garder le relevé. Dans la cale du Namib, le relevé porte sur le trophée yautja. La montre humaine près de lui est une provenance proposée pour le don. Le retour au dépôt scelle le relevé. Un repli volontaire permet de repartir. Le lecteur garde les planches fermées jusqu’à l’extraction et préserve les deux vues du Mustang.
+
+Les deux captures sous Chromium présentent les composants du jeu et des rapports obtenus en jouant les sorties. Sur mobile, Alang est la première entrée de cette partie. Sur grand écran, les dix-neuf marques ont été consignées.
+
+[Alang sur mobile](registre-alang-390.webp) · [Index après les dix-neuf marques](registre-complet-1100.webp) · [Parcours et choix](../../../app/game/systems/earthAncientRegister.ts) · [Tests de collecte, d’import et de reprise](../../../tests/earth-ancient-register.test.mjs)

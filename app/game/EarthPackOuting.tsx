@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { EARTH_PACK_ORDERS, earthPackAtHome, earthPackInteraction, packStations, type PackSite } from "./systems/earthPackOuting";
 import type { EarthFieldCommand, EarthFieldView } from "./systems/earthFieldContracts";
+import { earthPackSprite } from "./earthPackSprites";
 import styles from "./EarthPackOuting.module.css";
 
 const art = "/game/interface/v212/terre-pack/";
@@ -10,6 +12,8 @@ export default function EarthPackOuting({site, view, blocked, send}: {
   site: PackSite; view: EarthFieldView; blocked: boolean; send(command: EarthFieldCommand): unknown;
 }) {
   const pack = view.pack!;
+  const [selected, setSelected] = useState<number | null>(null);
+  const recruit = selected === null ? undefined : pack.members[selected];
   const interaction = earthPackInteraction(site, view);
   const stations = packStations(site);
   const count = pack.members.filter(member => member.trophy).length;
@@ -23,13 +27,22 @@ export default function EarthPackOuting({site, view, blocked, send}: {
       {stations.map((station, index) => <li key={station} aria-current={view.x === index ? "location" : undefined}>
         <span>{station}</span><small>{view.x === index ? "Adjutant" : ""}</small>
         <div className={styles.members}>{pack.members.map((member, n) => member.station === index &&
-          <span key={n} className={styles.member} data-trophy={member.trophy} data-alert={pack.disobedient === n}
+          <button type="button" key={n} className={styles.member} aria-pressed={selected === n}
+            onClick={() => setSelected(selected === n ? null : n)} data-trophy={member.trophy} data-alert={pack.disobedient === n}
             aria-label={"Unblooded " + (n + 1) + (member.trophy ? ", trophée rapporté" : ", sans trophée")}>
-            <img src={art + (pack.order === "encercler" && index === 4 || count === site.size ? "unblooded-w.webp" : "unblooded-e.webp")} alt="" />
+            <img src={earthPackSprite(pack.order, member.station, view.x, count === site.size)} alt="" />
             <b>{n + 1}{member.trophy ? " ✓" : ""}</b>
-          </span>)}</div>
+          </button>)}</div>
       </li>)}
     </ol>
+    {recruit && selected !== null && <figure className={styles.detail} aria-label="Unblooded observé">
+      <img src={earthPackSprite(pack.order, recruit.station, view.x, count === site.size)} width={120} height={155} alt="" />
+      <figcaption><strong>Unblooded {selected + 1}</strong><span>{stations[recruit.station]}</span>
+        <span>{pack.disobedient === selected ? "Discipline rompue" : EARTH_PACK_ORDERS.find(order => order.id === pack.order)?.label}</span>
+        <span>{recruit.trophy ? "Trophée rapporté" : "Sans trophée"}</span>
+        <button type="button" onClick={() => setSelected(null)}>Fermer</button>
+      </figcaption>
+    </figure>}
     <div className={styles.orders} role="group" aria-label="Ordres au pack">{EARTH_PACK_ORDERS.map(order =>
       <button type="button" key={order.id} aria-pressed={order.id === pack.order}
         disabled={blocked || order.id === "encercler" && (!pack.safePassage || view.x !== 4)}

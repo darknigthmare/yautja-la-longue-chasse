@@ -30,3 +30,9 @@
 .controls { flex-wrap:wrap; }
 .controls button { padding:.4rem .7rem; }
 @media(max-width:480px) { .member img { height:1.8rem; } .members { min-height:5rem; } .trail li { font-size:.65rem; } }
+
+.panel .member { background:transparent; border:1px solid transparent; }
+.panel .member[aria-pressed="true"] { border-color:#e1c48e; }
+.panel .detail { display:flex; align-items:center; justify-content:center; gap:1rem; background:#18231f; margin:.5rem 0; }
+.detail > img { object-fit:contain; width:6rem; height:auto; }
+.panel .detail figcaption { display:grid; justify-items:start; gap:.18rem; background:transparent; }

@@ -1,5 +1,6 @@
-import { drayPlateStatus, EARTH_DRAY_CONTRACT, type EarthFieldEra } from "./earthDrayGift";
+import { EARTH_WARRIOR_GIFTS, earthWarriorGiftStatus, isEarthGiftSource, isEarthWarriorGift, type EarthFieldEra, type EarthWarriorGiftId } from "./earthWarriorGifts";
 import { EARTH_HIVE_CONTRACT, EARTH_HIVE_FAILURE, EARTH_HIVE_SPREAD_COST } from "./earthHiveContainment";
+import { ancientFieldContracts } from "./earthAncientRegister";
 import { PACK_CONTRACTS } from "./earthPackOuting";
 import {
   advanceEarthField, createEarthFieldView, readEarthFieldCommand,
@@ -21,7 +22,7 @@ import { PATIENT_PAGES, patientFieldContracts, patientPageRecovered } from "./ea
 export const EARTH_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
   ...BLOODED_FIELD_CONTRACTS, ...ADJUTANT_FIELD_CONTRACTS, ...ELITE_FIELD_CONTRACTS, THAR_KESH_SIGHTING, ...ELDER_FIELD_CONTRACTS,
 ];
-const contracts = new Map([...EARTH_FIELD_CONTRACTS, ...EARTH_FIELD_HUNT_CONTRACTS, ...patientFieldContracts(EARTH_FIELD_CONTRACTS), ...PACK_CONTRACTS, EARTH_HIVE_CONTRACT].map(contract => [contract.id, contract]));
+const contracts = new Map([...EARTH_FIELD_CONTRACTS, ...EARTH_FIELD_HUNT_CONTRACTS, ...patientFieldContracts(EARTH_FIELD_CONTRACTS), ...ancientFieldContracts(EARTH_FIELD_CONTRACTS), ...PACK_CONTRACTS, EARTH_HIVE_CONTRACT].map(contract => [contract.id, contract]));
 export const EARTH_FIELD_ROUTES = Array.from(contracts.values(), contract =>
   contract.id === EARTH_ARGOS_CONTRACT_ID ? EARTH_FIELD_ARGOS_DUEL : contract);
 export const earthFieldContract = (id: string, argosDuel = false) =>
@@ -37,12 +38,13 @@ export type EarthFieldJournal = {
   yakutiaMineInfested?: true;
   /** Remains recorded even when the hunter withdraws after handing over the plates. */
   drayGift?: true;
+  miraGift?: EarthWarriorGiftId;
   hiveRetreat?: Pick<EarthFieldView, "completed" | "hivePressure">;
   argos: EarthArgosJournal;
 };
 export type EarthFieldOrder =
   | { kind: "field-prepare"; contractId: string; argosCapture?: true; argosDuel?: true; departureEra?: EarthFieldEra; packTrial?: true }
-  | { kind: "field-gift"; gift: "dray-plates" }
+  | { kind: "field-gift"; gift: EarthWarriorGiftId }
   | EarthArgosOrder
   | { kind: "field-act"; command: EarthFieldCommand };
 export type EarthFieldAdmission = {
@@ -62,7 +64,7 @@ export const isEarthFieldOrder = (order: { kind: string }): order is EarthFieldO
 export function readEarthFieldOrder(raw: Record<string, unknown>): EarthFieldOrder | null {
   if (raw.kind === "field-prepare" && typeof raw.contractId === "string" && earthFieldContract(raw.contractId)) {
     if (raw.packTrial !== undefined && (raw.packTrial !== true || !earthFieldContract(raw.contractId)?.pack)) return null;
-    if (raw.departureEra !== undefined && (raw.contractId !== EARTH_DRAY_CONTRACT ||
+    if (raw.departureEra !== undefined && (!isEarthGiftSource(raw.contractId) ||
         (raw.departureEra !== "E1" && raw.departureEra !== "E3" && raw.departureEra !== "E4"))) return null;
     if (raw.argosCapture !== undefined && (raw.argosCapture !== true || raw.contractId !== EARTH_ARGOS_CONTRACT_ID)) return null;
     if (raw.argosDuel !== undefined && (raw.argosDuel !== true || raw.argosCapture !== true)) return null;
@@ -74,7 +76,7 @@ export function readEarthFieldOrder(raw: Record<string, unknown>): EarthFieldOrd
       ...(raw.argosDuel === true ? { argosDuel: true as const } : {}),
     };
   }
-  if (raw.kind === "field-gift" && raw.gift === "dray-plates") return { kind: "field-gift", gift: "dray-plates" };
+  if (raw.kind === "field-gift" && isEarthWarriorGift(raw.gift)) return { kind: "field-gift", gift: raw.gift };
   if (raw.kind === "field-argos") {
     const action = readEarthArgosAction(raw.action);
     return action ? { kind: "field-argos", action } : null;
@@ -149,11 +151,13 @@ export function advanceEarthFieldJournal(
   if (!contract) return null;
   if (order.kind === "field-gift") {
     if (contract.id !== EARTH_ARGOS_CONTRACT_ID || contract.era !== "E4" || !view.argosDuel ||
-        view.hunt?.phase !== "decision" || drayPlateStatus(journal) !== "available") return null;
+        view.hunt?.phase !== "decision" || journal.miraGift || journal.drayGift || earthWarriorGiftStatus(journal, order.gift) !== "available") return null;
     const honored = advanceEarthField(contract, view, { kind: "hunt-act", action: "spare" });
     if (!honored) return null;
-    const lastEvent = "Mira reçoit les plaques d’Ossian Dray. Don au guerrier · Honneur +40.";
-    return { ...journal, drayGift: true, active: { contractId, view: { ...honored, drayPlatesGiven: true, lastEvent } } };
+    const isDray = order.gift === "dray-plates";
+    const lastEvent = "Mira emporte le gage · " + EARTH_WARRIOR_GIFTS[order.gift].name + " · Honneur +40.";
+    return { ...journal, miraGift: order.gift, ...(isDray ? { drayGift: true as const } : {}),
+      active: { contractId, view: { ...honored, giftToMira: order.gift, ...(isDray ? { drayPlatesGiven: true as const } : {}), lastEvent } } };
   }
   const next = advanceEarthField(contract, view, order.command);
   if (!next) return null;

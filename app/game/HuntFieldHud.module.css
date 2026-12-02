@@ -41,3 +41,5 @@
 .weatherEdge[data-high-contrast="true"] { opacity: .32; }
 @media (prefers-contrast: more) { .weatherEdge { opacity: .32; } }
 @media (forced-colors: active) { .weatherEdge { display: none; } }
+
+.maskPortrait { width: 2rem; height: 2rem; object-fit: contain; flex: none; }

@@ -6,14 +6,14 @@ import {
   type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction,
 } from "./systems/earthFieldHunts";
 import type { EarthFieldJournal } from "./systems/earthFieldJournal";
-import { drayPlateStatus, EARTH_DRAY_CONTRACT } from "./systems/earthDrayGift";
+import { EARTH_GIFT_IDS, EARTH_WARRIOR_GIFTS, earthWarriorGiftStatus, type EarthWarriorGiftId } from "./systems/earthWarriorGifts";
 import EarthGiftIndexV211 from "./EarthGiftIndexV211";
 import { EarthSign } from "./EarthInstrumentsV210";
 import styles from "./EarthFieldPanel.module.css";
 
 export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, onWithdraw, journal, onGive }: {
   journal?: EarthFieldJournal;
-  onGive?(): boolean;
+  onGive?(id: EarthWarriorGiftId): boolean;
   hunt: EarthFieldHunt;
   state: EarthFieldHuntView;
   blocked: boolean;
@@ -56,16 +56,20 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
 export function EarthFieldTrophyCollection({ journal }: { journal: EarthFieldJournal }) {
   const id = useId();
   const trophies = earthFieldHuntTrophies(journal.archives);
-  const plates = drayPlateStatus(journal);
-  if (trophies.length === 0 && plates === "absent") return null;
+  const gifts = EARTH_GIFT_IDS.filter(id => earthWarriorGiftStatus(journal, id) !== "absent");
+  if (!trophies.length && !gifts.length) return null;
   return <section className={styles.archive} aria-labelledby={id} data-earth-field-trophy-collection>
     <h2 id={id}>Prises du Registre terrestre</h2>
     <ul>
-      {plates !== "absent" && <li data-earth-dray-provenance={plates}>
-        <img src="/game/interface/v211/terre/gage-plaque.webp" width={40} height={40} alt="" />
-        <strong>Plaques d’unité d’Ossian Dray</strong> · Congo · T-CT-07A · {journal.archives[EARTH_DRAY_CONTRACT].departureEra ?? "Époque non consignée"} ·
-        {plates === "given" ? " Données à Mira Varga-Echeverría, Norilsk · E4" : " Conservées dans la salle"}
-      </li>}
+      {gifts.map(giftId => {
+        const gift = EARTH_WARRIOR_GIFTS[giftId];
+        const status = earthWarriorGiftStatus(journal, giftId);
+        return <li key={giftId} data-earth-gift-provenance={giftId} data-earth-dray-provenance={giftId === "dray-plates" ? status : undefined}>
+          <img src={"/game/interface/v211/terre/gage-" + gift.sign + ".webp"} width={40} height={40} alt="" />
+          <strong>{gift.name}</strong> · {gift.region} · {gift.location} · {gift.source} · {journal.archives[gift.source].departureEra ?? "Époque non consignée"} ·
+          {status === "given" ? " Don à Mira Varga-Echeverría, Norilsk · E4" : " Dans la salle"}
+        </li>;
+      })}
       {trophies.map(trophy => <li key={trophy.id} data-earth-field-trophy={trophy.sourceId}>
         <strong>{trophy.title}</strong> · {trophy.region} · {trophy.sourceId} · Extraction confirmée
       </li>)}

@@ -40,6 +40,7 @@ import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
 import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
+import { ADULT_HYDRA_ATLAS, adultHydraBileOrigin, adultHydraCue, drawAdultHydra, hydraAttackMotion, type HydraMotionEvent, type HydraSurfaceEvent } from "./systems/adultHydraSprite";
 import { HydraBossSignature, HydraCombatHeads } from "./HydraHeadArchive";
 import { disabledHydraAttacks, hydraAttackAvailable, initialHydraVitals, strikeHydraHead, validHydraVitals, type HydraHead, type HydraVitals } from "./systems/hydraHeads";
 import { HuntFieldEdge, HuntFieldReadout, HuntGlyph, HuntWeaponIcon } from "./HuntFieldHud";
@@ -543,6 +544,9 @@ interface EnemyState extends Vec2 {
   telegraph: number;
   pendingAttackId: string | null;
   hydraHeads?: HydraVitals;
+  hydraMotion?: HydraMotionEvent;
+  hydraSurface?: HydraSurfaceEvent;
+  hydraHitHead?: HydraHead;
   pendingAttackTargetId?: 'hunter' | ExpeditionMemberId;
   restrainedUntil: number;
   hitFlash: number;
@@ -772,6 +776,7 @@ function selectedHandWeapon(
 }
 
 interface AssetBank {
+  adultHydra?: HTMLImageElement | null;
   purgeGlyphAtlas?: HTMLImageElement | null;
   houndPortraitV147?: HTMLImageElement | null;
   houndPortraitEntryV147?: HoundCatalogueEntryV147;
@@ -6082,8 +6087,11 @@ function renderGame(
     (state.phase === "trophy" || state.phase === "extraction")
   ) {
     const corpseImage = bossSprite(mission, assets);
-    if (corpseImage) {
-      const corpseAlpha = state.phase === "trophy" ? 0.82 : 0.48;
+    const corpseAlpha = state.phase === "trophy" ? 0.82 : 0.48;
+    if (mission.id === "swamp-hydra" && assets.adultHydra) {
+      drawAdultHydra(context, assets.adultHydra, state.boss, state.elapsed,
+        adultHydraCue(state.boss, state.elapsed, 0, state.bossDefeatedAt), corpseAlpha, reducedMotion);
+    } else if (corpseImage) {
       if (ecologyV8EnemyForId(state.boss.archetype)) {
         drawEnemySheetFrame(
           context,
@@ -6235,7 +6243,12 @@ function renderGame(
     const alpha =
       telegraphAlpha *
       (enemy.boss ? Math.max(0.18, state.bossThermalVisibility) : 1);
-    if (image && sheetImage) {
+    if (enemy.boss && mission.id === "swamp-hydra" && assets.adultHydra) {
+      const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
+      const cue = adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt);
+      drawAdultHydra(context, assets.adultHydra, enemy, state.elapsed, cue,
+        Math.max(0.18, state.bossThermalVisibility), reducedMotion);
+    } else if (image && sheetImage) {
       drawEnemySheetFrame(
         context,
         image,
@@ -7601,7 +7614,9 @@ function damageEnemy(
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
   enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source);
   if (enemy.boss && mission.id === "swamp-hydra") {
-    const heads = strikeHydraHead(enemy.hydraHeads ?? initialHydraVitals(enemy.health), appliedAmount);
+    const previousHeads = enemy.hydraHeads ?? initialHydraVitals(enemy.health);
+    enemy.hydraHitHead = previousHeads.target;
+    const heads = strikeHydraHead(previousHeads, appliedAmount);
     enemy.hydraHeads = heads;
     enemy.health = heads.morsure + heads.feinte + heads.bile;
     if (enemy.pendingAttackId && !hydraAttackAvailable(heads, enemy.pendingAttackId)) {
@@ -8936,6 +8951,7 @@ function updateObjectiveFlow(
   );
   if (supportReady && !waveSpawnsPending && !state.boss.active) {
     state.boss.active = true;
+    if (mission.id === "swamp-hydra") state.boss.hydraSurface = { kind: "emergence", at: state.elapsed };
     announce(
       state,
       `Cible Apex détectée : ${mission.boss.name}.`,
@@ -9779,9 +9795,10 @@ function fireHostileProjectile(
   source: "enemy" | "boss",
   vertical = 0,
   target: Vec2 = { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height * 0.4 },
+  origin?: Vec2,
 ): void {
-  const originX = enemy.x + enemy.width / 2;
-  const originY = enemy.y + enemy.height * 0.35;
+  const originX = origin?.x ?? enemy.x + enemy.width / 2;
+  const originY = origin?.y ?? enemy.y + enemy.height * 0.35;
   const targetX = target.x;
   const targetY = target.y;
   const angle = Math.atan2(targetY - originY, targetX - originX);
@@ -10322,6 +10339,7 @@ function executeBossAttack(
   const player = state.player;
   const attack = mission.boss.attacks.find((entry) => entry.id === attackId);
   if (!attack) return;
+  if (mission.id === "swamp-hydra") boss.hydraMotion = hydraAttackMotion(attackId, state.elapsed);
   const difficultyDef = DIFFICULTY_BY_ID[difficulty];
   const bossCenter = {
     x: boss.x + boss.width / 2,
@@ -10403,7 +10421,7 @@ function executeBossAttack(
       damage,
       attack.behavior === "disc" ? 720 : 650,
       attack.behavior === "plasma" ? "#ff4838" : mission.boss.color,
-      "boss",
+      "boss", 0, undefined, attackId === "hydra-spit" ? adultHydraBileOrigin(boss, state.elapsed) : undefined,
     );
   }
 }
@@ -10749,6 +10767,7 @@ function updateBoss(
         hurtPlayer(state, player.maxHealth * 2, mission);
         break;
       case "hydra-tidal-surge": {
+        boss.hydraSurface = { kind: "maree", at: state.elapsed };
         if (
           Math.abs(playerCenter.y - bossCenter.y) >= 205 ||
           bossCoverOcclusion >= 0.8
@@ -12727,6 +12746,9 @@ export default function HuntCanvas({
         .slice(0, plannedRegularSpawns)
         .map((enemy) => enemy.id),
     );
+    if (mission.id === "swamp-hydra") {
+      queueImage(ADULT_HYDRA_ATLAS, image => { assets.adultHydra = image; });
+    }
     const v8BossAssetId = ECOLOGY_V8_BOSS_ENEMY_IDS[mission.id];
     if (v8BossAssetId) ecologyAssetIds.add(v8BossAssetId);
     for (const enemyId of ecologyAssetIds) {
@@ -13422,7 +13444,7 @@ export default function HuntCanvas({
       </header>
 
       <HuntFieldReadout classic={activeAccessibility.hudStyle === "classic"} maskOn={ui.maskOn}
-        maskEquipped={!!appearance.biomaskId} cloaked={ui.cloaked} clock={formatTime(ui.elapsed)}
+        maskId={appearance.biomaskId} cloaked={ui.cloaked} clock={formatTime(ui.elapsed)}
         missionId={mission.id} playerX={ui.playerX} visits={ui.visitedScreenIds} pin={ui.wristcomp.pin} />
 
       {treatment && <section aria-label="Backpack Medicomp" data-hunt-medicomp-phase={treatment.phase}

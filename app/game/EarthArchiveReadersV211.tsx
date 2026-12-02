@@ -4,35 +4,71 @@ import { useState } from "react";
 import type { EarthFieldJournal } from "./systems/earthFieldJournal";
 import { PATIENT_PAGES, patientPageRecovered } from "./systems/earthPatientDossier";
 import { EarthSign } from "./EarthInstrumentsV210";
-import sites from "./earthArchiveSitesV211.json";
+import { ANCIENT_MARK_COUNT, ANCIENT_SITES as sites, ancientContractId, ancientMarkRecovered } from "./systems/earthAncientRegister";
 import styles from "./EarthArchiveReadersV211.module.css";
 
 const directory = "/game/interface/v211/terre/";
-const mustang = sites.find(entry => entry.site === 15)!;
+type AncientSite = typeof sites[number];
 
-function AncientReader() {
+export function EarthAncientFind({ contractId }: { contractId: string }) {
+  const site = sites.find(entry => entry.kind !== "no-record" && ancientContractId(entry.site) === contractId);
+  if (!site) return null;
+  return <figure className={styles.find} data-earth-ancient-find={site.site}>
+    <img src={directory + site.plate} alt={site.alt} width={112} height={112} decoding="async" />
+    <figcaption><small>Registre des Anciens</small>
+      {site.kind === "first-mark" ? "Cette coque attend ta première marque." : site.mark.split(" (")[0]}
+    </figcaption>
+  </figure>;
+}
+
+function siteStatus(site: AncientSite, found: boolean) {
+  if (site.kind === "no-record") return "Site récent · aucune chasse ancienne";
+  if (site.kind === "first-mark") return found ? "Première marque déposée" : "Première marque à déposer";
+  return found ? "Relevé consigné" : "Marque à retrouver";
+}
+
+function AncientReader({ recovered }: { recovered: AncientSite[] }) {
   const [open, setOpen] = useState(false);
-  const [detail, setDetail] = useState(false);
   const [index, setIndex] = useState(false);
+  const [selected, setSelected] = useState(recovered[0].site);
+  const [shelter, setShelter] = useState(false);
+  const site = sites.find(entry => entry.site === selected && (recovered.includes(entry) || entry.kind === "no-record")) ?? recovered[0];
+  const closeup = site.site === 15 && !shelter;
+  const count = recovered.length;
   return <details className={styles.reader} data-style="anciens" data-earth-ancient-record
     onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary><EarthSign id="anciens" size={32} /><span>Registre des Anciens<small>Mustang · 1 relevé consigné · 20 sites</small></span></summary>
+    <summary><EarthSign id="anciens" size={32} /><span>Registre des Anciens
+      <small>{count} marque{count > 1 ? "s consignées" : " consignée"} sur {ANCIENT_MARK_COUNT} · {sites.length} sites</small></span></summary>
     {open && <div className={styles.body}>
-      <figure className={styles.plate}>
-        <img src={directory + (detail ? mustang.plate : "mustang-paroi.webp")} width="1200" height="800" decoding="async"
-          alt={detail ? "Vue de la paroi gravée dans son abri sous roche." : "Entailles angulaires creusées dans la paroi ocre de la grotte."} />
-        <figcaption><div><small>T-CT-15B · Mustang</small><h3>Les grottes peintes</h3></div>
-          <p>La gravure originale est restée dans la grotte. Hanne Lund et ses notes sont intactes.</p></figcaption>
+      <figure className={styles.plate} aria-live="polite">
+        <img src={directory + (closeup ? "mustang-paroi.webp" : site.plate)} width={closeup ? 1200 : 610} height={closeup ? 800 : 610}
+          decoding="async" alt={closeup ? "Entailles angulaires creusées dans la paroi ocre de la grotte." : site.alt} />
+        <figcaption><div><small>{site.kind === "no-record" ? "Fiche de site" : ancientContractId(site.site)} · {site.region}</small>
+          <h3>{site.title ?? site.region}</h3></div><div><p>{site.story}</p>
+          {site.kind === "historical" && <p className={styles.mark}>Marque · {site.mark}</p>}
+          {site.site === 15 && <p>La paroi gravée est restée intacte dans la grotte.</p>}
+          {site.kind === "first-mark" && <p className={styles.mark}>Ta marque ouvre le registre de ce site.</p>}</div></figcaption>
       </figure>
       <div className={styles.controls}>
-        <button type="button" aria-pressed={detail} onClick={() => setDetail(!detail)}>{detail ? "Vue d’ensemble" : "Voir l’abri"}</button>
+        {site.site === 15 && <button type="button" aria-pressed={shelter} onClick={() => setShelter(!shelter)}>
+          {shelter ? "Voir la paroi gravée" : "Voir l’abri"}</button>}
         <button type="button" aria-expanded={index} onClick={() => setIndex(!index)}>Les 20 sites</button>
       </div>
-      {index && <ul className={styles.sites} aria-label="Sites du Registre des Anciens">{sites.map(site =>
-        <li key={site.site} className={site.site === mustang.site ? styles.recovered : undefined}>
-          <span>{site.region}</span><small>{site.site === mustang.site ? "Relevé consigné" : site.kind === "first-mark" ? "Première marque à déposer"
-            : site.kind === "no-record" ? "Site récent · aucune chasse ancienne" : "Aucun relevé consigné"}</small>
-        </li>)}</ul>}
+      {index && <ul className={styles.sites} aria-label="Sites du Registre des Anciens">{sites.map(entry => {
+        const found = recovered.includes(entry);
+        return <li key={entry.site} className={found ? styles.recovered : undefined}>
+          {found || entry.kind === "no-record"
+            ? <button type="button" aria-pressed={entry === site} onClick={() => { setSelected(entry.site); setShelter(false); }}>
+                <img src={directory + entry.plate} alt="" width={64} height={64} loading="lazy" decoding="async" />
+                <span>{entry.region}<small>{siteStatus(entry, found)}</small></span>
+              </button>
+            : <><span>{entry.region}</span><small>{siteStatus(entry, false)}</small></>}
+        </li>;
+      })}</ul>}
+      {count === ANCIENT_MARK_COUNT && <p className={styles.reward}>
+        Les 19 marques sont consignées. Norilsk est le vingtième site et ne possède aucune chasse ancienne.
+        L’Ancien remet son arme et inscrit son entrée à vingt marques.
+      </p>}
     </div>}
   </details>;
 }
@@ -78,10 +114,10 @@ function PatientReader({ recovered }: { recovered: PatientPage[] }) {
 }
 
 export default function EarthArchiveReadersV211({ journal }: { journal: EarthFieldJournal }) {
-  const ancient = journal.archives["T-CT-15B"];
+  const ancient = sites.filter(site => ancientMarkRecovered(journal.archives, site.site));
   const recovered = PATIENT_PAGES.filter(page => patientPageRecovered(journal.archives, page.id));
   return <>
-    {ancient?.stage === "archived" && ancient.completed.includes("gravures") && <AncientReader />}
+    {ancient.length > 0 && <AncientReader recovered={ancient} />}
     {recovered.length > 0 && <PatientReader recovered={recovered} />}
   </>;
 }

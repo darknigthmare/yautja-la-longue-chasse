@@ -1,13 +1,6 @@
 import type { EarthFieldJournal } from "./earthFieldJournal";
+import { EARTH_WARRIOR_GIFTS, earthWarriorGiftStatus } from "./earthWarriorGifts";
 
-export const EARTH_DRAY_CONTRACT = "T-CT-07A";
-export const EARTH_DRAY_GIFT_HONOR = 40;
-export type EarthFieldEra = "E1" | "E3" | "E4";
-
-export function drayPlateStatus(journal: EarthFieldJournal) {
-  const origin = journal.archives[EARTH_DRAY_CONTRACT];
-  if (origin?.stage !== "archived" || origin.choices.duel !== "vaincu") return "absent";
-  if (journal.drayGift) return "given";
-  if (!origin.departureEra) return "undated";
-  return origin.departureEra === "E4" ? "same-era" : "available";
-}
+export { EARTH_GIFT_HONOR as EARTH_DRAY_GIFT_HONOR, type EarthFieldEra } from "./earthWarriorGifts";
+export const EARTH_DRAY_CONTRACT = EARTH_WARRIOR_GIFTS["dray-plates"].source;
+export const drayPlateStatus = (journal: EarthFieldJournal) => earthWarriorGiftStatus(journal, "dray-plates");

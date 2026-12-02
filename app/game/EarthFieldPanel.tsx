@@ -14,7 +14,7 @@ import { earthTargetReading } from "./systems/earthTargetMarks";
 import type { SaveGame } from "./types";
 import {
   EARTH_FIELD_MODES, earthFieldVisorModes, earthFieldAlertLimit, earthFieldCanExtract, earthFieldDangerAt, earthFieldGoal,
-  earthFieldHuntPending, earthFieldInteractionBlocker, earthFieldMove,
+  earthFieldHuntPending, earthFieldInteractionBlocker, earthFieldMove, earthLundNotebookOffered,
   type EarthFieldCommand, type EarthFieldContract, type EarthFieldDirection, type EarthFieldLane,
   type EarthFieldView,
 } from "./systems/earthFieldContracts";
@@ -24,7 +24,8 @@ import {
 } from "./systems/earthFieldJournal";
 import { tharKeshWitnessFrame } from "./systems/earthFieldTharKesh";
 import EarthGiftIndexV211 from "./EarthGiftIndexV211";
-import EarthArchiveReadersV211 from "./EarthArchiveReadersV211";
+import { EARTH_WARRIOR_GIFTS } from "./systems/earthWarriorGifts";
+import EarthArchiveReadersV211, { EarthAncientFind } from "./EarthArchiveReadersV211";
 import { EarthBodyHeat, EarthIndexMeter, EarthSign, earthWindowReadout } from "./EarthInstrumentsV210";
 import styles from "./EarthFieldPanel.module.css";
 
@@ -42,8 +43,9 @@ export function EarthFieldArchive({ contract, view }: { contract: EarthFieldCont
   return <section className={styles.archive} aria-labelledby={id} data-earth-field-archive={contract.id}>
     <h3 id={id}><EarthSign id="debrief" /> {contract.id} · {contract.title} · Rapport scellé</h3>
     <ul>{contract.goals.map(goal => <li key={goal.id}>{goal.choices?.find(choice => choice.id === view.choices[goal.id])?.report ?? goal.report}</li>)}</ul>
+    {contract.id === "T-CT-15B" && view.choices.copies === "accept-notebook" && <p>Hanne Lund a confié son carnet au chasseur.</p>}
     {view.hunt?.phase === "honored" && <p data-earth-field-honored={contract.id}>
-      {contract.hunt?.target} · Honorée{view.drayPlatesGiven && " · Plaques de Dray remises · Honneur +40"}
+      {contract.hunt?.target} · Honorée{view.giftToMira && " · " + EARTH_WARRIOR_GIFTS[view.giftToMira].name + " · Honneur +40"}
     </p>}
     {contract.hunt && view.hunt?.phase === "secured" && <p data-earth-field-extracted-hunt={contract.hunt.sourceId}>
       {contract.hunt.trophy ?? "Duel de Thar-Kesh"} · {contract.region} · Extraction confirmée
@@ -200,7 +202,7 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
     {witness && <p role="status" className={styles.legend}>{witness.cue}</p>}
     {huntPending && contract.hunt && view.hunt
       ? <EarthFieldHuntPanel hunt={contract.hunt} state={view.hunt} blocked={blocked} journal={journal}
-          onGive={journal ? () => onOrder({ kind: "field-gift", gift: "dray-plates" }) : undefined}
+          onGive={journal ? gift => onOrder({ kind: "field-gift", gift }) : undefined}
           onAction={action => send({ kind: "hunt-act", action })} onWithdraw={() => send({ kind: "withdraw" })} />
       : <>
         <div className={styles.actions}>
@@ -224,6 +226,8 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
           {congo && <EarthCongoVoiceBank view={view} blocked={blocked} canTransmit={imitates && !blocker}
             volume={voiceVolume} transmitButton={transmitButton} onTransmit={choice => send({ kind: "interact", choice })} />}
           {contract.id === "T-CT-19A" && goal?.choices?.some(choice => choice.id === "honorer") && <EarthGiftIndexV211 />}
+          {(goal?.id === "marque" || goal?.id === "gravures") && goal.at.x === view.x && goal.at.lane === view.lane
+            && <EarthAncientFind contractId={contract.id} />}
           {goal?.id === "patient" && <p><EarthSign id="patient" /> Feuillet du terminal ARGOS</p>}
           <p>{goal ? (blocker ?? "Le geste est disponible ici.") : "L’extraction scelle le rapport et ouvre les suites applicables."}</p>
           <div className={styles.actions}>
@@ -232,6 +236,8 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
                 onClick={() => send({ kind: "interact", choice: choice.id })}>{choice.id === "honorer" && <EarthSign id="don" />} {choice.label}</button>)
               : goal && <button type="button" className="alien-button" data-earth-field-interact disabled={blocked || !!blocker}
                 onClick={() => send({ kind: "interact" })}>{goal.action}</button>}
+            {earthLundNotebookOffered(contract, view) && <button type="button" className="alien-button" data-earth-accept-notebook disabled={blocked}
+              onClick={() => send({ kind: "accept-lund-notebook" })}>Accepter le carnet offert par Hanne Lund</button>}
             <button type="button" className="alien-button" data-earth-field-extract disabled={blocked || !earthFieldCanExtract(contract, view)}
               onClick={() => send({ kind: "extract" })}>Extraire et sceller le rapport</button>
             <button type="button" className="ghost-button" data-earth-field-withdraw disabled={blocked}
