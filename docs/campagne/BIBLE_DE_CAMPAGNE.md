@@ -2,6 +2,10 @@
 
 Nov 5, 2026 · @darknigthmare
 
+## Le Serment des Trois Cendres
+
+[La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes de Sa’ren, les trois enquêtes et les neuf contrats facultatifs des maisons. Les 27 terrains annexes s’ouvrent dans le journal et prolongent le récit sur Orun-Kel, Néméthis et Varkhess. Les planches des personnages, des armes et des pièces à conviction figurent dans la [bible illustrée](trois-cendres/Bible-illustree.pdf). Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.
+
 ## Mode d'emploi
 
 **Culture et comportement des Yautja.** Pour écrire une quête, faire réagir un PNJ ou animer une chasse, retrouver la scène de référence, le clan qui en suit l’usage et le geste que le joueur peut lire. Le chapitre relie les neuf films, les récits sous licence et les cas du jeu. [Consulter le référentiel culturel](culture-yautja/README.md) · [Fiche de relecture des créations](culture-yautja/RELECTURE_DES_CREATIONS.md)
