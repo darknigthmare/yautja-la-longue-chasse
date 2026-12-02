@@ -223,46 +223,86 @@ try{
   assert.equal((beforeRecruit.pendingRecruits??[]).length,0);
   assert(beforeRecruit.rav>=recruitPrice);
   const queuedSequence=beforeRecruit.active.hero.sequence,queuedSnapshot=structuredClone(beforeRecruit.active.hero.checkpoint.snapshot);
-  const heldAt=await page.evaluate(()=>new Promise((resolve,reject)=>{
+  const recruitButton=recruitment.getByRole("button",{name:/^Recruter ·/});
+  await recruitButton.evaluate(button=>new Promise((resolve,reject)=>{
+    // Open the real connection before Playwright scrolls/waits for actionability.
+    // The transaction itself starts only in the trusted capture phase of its click.
     const request=indexedDB.open("yautja.clan-war.v94.fences");
     request.onerror=()=>reject(request.error);
     request.onsuccess=()=>{
-      const db=request.result,transaction=db.transaction("intents","readwrite"),store=transaction.objectStore("intents");
-      let active=true,started=false,heldAt=0;
+      const db=request.result;
+      let active=false,started=false,heldAt=0,transaction=null,resolveStarted;
+      window.__nativeArchiveProbeStarted=new Promise(done=>{resolveStarted=done;});
       window.__nativeArchiveProbeReceipt=null;
+      window.__nativeArchiveProbeError=null;
+      const detach=()=>{
+        document.removeEventListener("click",onRecruitClick,true);
+        window.removeEventListener("blur",onProbeBlur);
+        document.removeEventListener("visibilitychange",onProbeVisibility);
+      };
+      const fail=error=>{
+        const message=error instanceof Error?error.message:String(error);
+        window.__nativeArchiveProbeError=message;
+        active=false;detach();delete window.__releaseNativeArchiveProbe;
+        resolveStarted({error:message});db.close();
+      };
       const release=reason=>{
         if(!active)return;
         active=false;
         window.__nativeArchiveProbeReceipt={heldAt,releasedAt:Date.now(),reason};
-        window.removeEventListener("blur",onProbeBlur);
-        document.removeEventListener("visibilitychange",onProbeVisibility);
-        delete window.__releaseNativeArchiveProbe;
+        detach();delete window.__releaseNativeArchiveProbe;
       };
-      // HuntCanvas registered both native pause listeners before this transaction.
-      // Some headless Chromium tab switches deliver visibilitychange without blur.
-      // Release after either genuine native handler has enqueued the checkpoint,
-      // in that same browser event, without a remote CDP round trip in the hold.
+      // These listeners run after HuntCanvas's genuine native pause listeners.
       const onProbeBlur=event=>{if(event.isTrusted)release("trusted-blur");};
       const onProbeVisibility=event=>{if(event.isTrusted&&document.hidden)release("trusted-hidden");};
-      window.addEventListener("blur",onProbeBlur,{once:true});
+      const onRecruitClick=event=>{
+        if(!(event.target instanceof Node)||!button.contains(event.target))return;
+        document.removeEventListener("click",onRecruitClick,true);
+        const capture={trusted:event.isTrusted,phase:event.eventPhase,capturedAt:Date.now()};
+        if(!event.isTrusted){fail(new Error("The IDB probe requires the actual trusted recruitment click"));return;}
+        try{
+          // A document capture listener precedes the React production click
+          // handler. Do not cancel, replace or redispatch that original event.
+          transaction=db.transaction("intents","readwrite");
+          const store=transaction.objectStore("intents");
+          active=true;
+          transaction.onerror=()=>fail(transaction.error??new Error("QA IDB read lock failed"));
+          transaction.onabort=()=>fail(transaction.error??new Error("QA IDB read lock aborted"));
+          transaction.oncomplete=()=>{detach();db.close();};
+          const read=()=>{
+            const get=store.get("__qa_native_archive_read_only_probe__");
+            get.onerror=()=>fail(get.error??new Error("QA IDB read failed"));
+            get.onsuccess=()=>{
+              if(!started){started=true;heldAt=Date.now();resolveStarted({...capture,heldAt});}
+              if(active)read();
+            };
+          };
+          read();
+        }catch(error){fail(error);}
+      };
+      window.__releaseNativeArchiveProbe=()=>{
+        if(active)release("cleanup");
+        else{detach();delete window.__releaseNativeArchiveProbe;db.close();}
+      };
+      document.addEventListener("click",onRecruitClick,true);
+      window.addEventListener("blur",onProbeBlur);
       document.addEventListener("visibilitychange",onProbeVisibility);
-      transaction.onerror=()=>reject(transaction.error);
-      transaction.onabort=()=>reject(transaction.error??new Error("QA IDB read lock aborted"));
-      transaction.oncomplete=()=>{window.removeEventListener("blur",onProbeBlur);document.removeEventListener("visibilitychange",onProbeVisibility);db.close();};
-      window.__releaseNativeArchiveProbe=()=>release("cleanup");
-      const read=()=>{
-        const get=store.get("__qa_native_archive_read_only_probe__");
-        get.onerror=()=>reject(get.error);
-        get.onsuccess=()=>{if(!started){started=true;heldAt=Date.now();resolve(heldAt);}if(active)read();};
-      };read();
+      resolve(true);
     };
   }));
   try{
-    await recruitment.getByRole("button",{name:/^Recruter ·/}).click();
-    const beforeBlur=await page.evaluate(key=>({
+    await recruitButton.click();
+    const beforeBlur=await page.evaluate(async key=>({
+      started:await window.__nativeArchiveProbeStarted,
       world:JSON.parse(localStorage.getItem(key)),
+      error:window.__nativeArchiveProbeError,
       held:typeof window.__releaseNativeArchiveProbe==="function"&&window.__nativeArchiveProbeReceipt===null,
     }),key);
+    assert.equal(beforeBlur.error,null,"The real IDB holder must start without error");
+    assert.equal(beforeBlur.started.trusted,true,"The actual recruitment click must start the holder");
+    assert.equal(beforeBlur.started.phase,1,"The holder must start in document capture before the production click handler");
+    const heldAt=beforeBlur.started.heldAt;
+    assert(Number.isSafeInteger(heldAt)&&heldAt>=beforeBlur.started.capturedAt,"The hold clock starts at the first active real IDB get");
     assert.equal((beforeBlur.world.pendingRecruits??[]).length,0,"The actual recruitment writer must still await the held IDB transaction");
     assert.equal(beforeBlur.held,true,"The real IDB transaction must still be held before the genuine native pause event");
     await otherTab.bringToFront();
@@ -278,6 +318,7 @@ try{
       return world?.pendingRecruits?.length===1&&world.active?.hero?.sequence>sequence;
     },{key,sequence:queuedSequence});
     await waitCheckpoint(page,queuedSequence);
+    assert.equal(await page.evaluate(()=>window.__nativeArchiveProbeError),null,"The real holder must complete without aborting");
     const afterRecruit=await archive(page),order=afterRecruit.pendingRecruits[0];
     assert.equal(order.unitId,"W3-U09");assert.equal(order.paidRav,recruitPrice);
     assert.equal(afterRecruit.rav,beforeRecruit.rav-recruitPrice);
@@ -290,7 +331,7 @@ try{
     await page.waitForTimeout(150);const stableRecruit=await archive(page);
     assert.equal(stableRecruit.pendingRecruits.length,1);assert.equal(stableRecruit.rav,beforeRecruit.rav-recruitPrice);
     await shot(page,viewport.name+"-native-queued-checkpoint",recruitment);
-    pass(viewport.name+": a real recruitment writer queued by IDB preserves the later native blur checkpoint and one debit",{runId,heldForMs:heldFor,releaseReason:released.reason,recruitedUnit:order.unitId,paidRav:recruitPrice,sequenceBefore:queuedSequence,sequenceAfter:afterRecruit.active.hero.sequence,scope:"Actual local Web Lock/IDB/UI only; no terminal native result or remote MP."});
+    pass(viewport.name+": a real recruitment writer queued by IDB preserves the later native blur checkpoint and one debit",{runId,heldForMs:heldFor,holdStartedBy:"trusted-recruitment-click-capture",releaseReason:released.reason,recruitedUnit:order.unitId,paidRav:recruitPrice,sequenceBefore:queuedSequence,sequenceAfter:afterRecruit.active.hero.sequence,scope:"Actual local Web Lock/IDB/UI only; no terminal native result or remote MP."});
   }finally{
     await page.evaluate(()=>window.__releaseNativeArchiveProbe?.()).catch(()=>{});
     await otherTab.close();
