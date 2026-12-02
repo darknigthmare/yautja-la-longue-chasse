@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import sharp from "sharp";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 const qa = homeworldSceneSsrV78();
@@ -66,4 +67,27 @@ test("Every archetype has two distinct transparent full-body portraits at a comm
     hashes.add(hash);
   }
   assert.equal(hashes.size, 34);
+});
+
+test("The 34 exports put the illuminated brow and mandibles on the requested side", async () => {
+  for (const { key } of variants) for (const facing of ["left", "right"]) {
+    const path = sprite(key, "portrait", facing);
+    const image = readFileSync(new URL("../public" + path, import.meta.url));
+    // The faces are paler than the dark trailing dreadlocks in each native drawing.
+    const { data, info } = await sharp(image).extract({ left: 0, top: 30, width: 300, height: 60 })
+      .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    let count = 0;
+    let sumX = 0;
+    for (let pixel = 0; pixel < info.width * info.height; pixel++) {
+      const i = pixel * info.channels;
+      const [r, g, b, a] = data.subarray(i, i + 4);
+      if (a > 160 && r > 140 && g > 75 && b > 38 && r > g && r < g * 1.9) {
+        sumX += pixel % info.width;
+        count++;
+      }
+    }
+    assert.ok(count > 50, path + " contains visible facial highlights");
+    const centreX = sumX / count;
+    assert.ok(facing === "left" ? centreX < 140 : centreX > 160, path + " has the correct facing");
+  }
 });

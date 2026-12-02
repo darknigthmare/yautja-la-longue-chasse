@@ -78,9 +78,10 @@ def export(family, builds):
         seam = (row[0][2] + row[1][0]) // 2
         folder = DESTINATION / f"{family}-{build}"
         folder.mkdir(parents=True, exist_ok=True)
-        for side, (x0, y0, x1, y1) in zip(("left", "right"), row):
-            box = (max(x0 - 6, seam if side == "right" else 0), max(y0 - 6, cuts[index]),
-                   min(x1 + 6, seam if side == "left" else image.width), min(y1 + 6, cuts[index + 1]))
+        directions = ("right", "left") if family == "super" else ("left", "right")
+        for column, (side, (x0, y0, x1, y1)) in enumerate(zip(directions, row)):
+            box = (max(x0 - 6, seam if column else 0), max(y0 - 6, cuts[index]),
+                   min(x1 + 6, image.width if column else seam), min(y1 + 6, cuts[index + 1]))
             portrait(pixels, box).save(folder / f"portrait-{side}.png", optimize=True)
 
 
