@@ -1,0 +1,97 @@
+name: Native Git source · V89 checkout
+on:
+  push:
+    branches: [codex/clan-war-native-verify-20261202]
+permissions:
+  contents: read
+env:
+  SOURCE_COMMIT: ce43f7db79521dbe4130479395844c36c39da475
+jobs:
+  verify-native-checkout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout the exact source without public assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ce43f7db79521dbe4130479395844c36c39da475
+          fetch-depth: 8
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /tests/
+            /build/
+            /.openai/
+            /app/
+            /lib/
+            /types/
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Locked dependencies without install scripts
+        id: install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Preserve exact original guards and game source
+        id: guards
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          assert.equal(git(['rev-parse','HEAD']),process.env.SOURCE_COMMIT);
+          for(const [file,sha]of Object.entries({
+            'app':'6724ce45494194a4908225bb6f2ef0b9d37e39c4',
+            'scripts/vercel-native-origin-v89.mjs':'9424a7fb5b7de5584a8707fff8d92613f50dd840',
+            'scripts/compact-vercel-static-v87.mjs':'328a411e112358b9df25b4fe906b4e3c3f61fe94',
+          }))assert.equal(git(['rev-parse','HEAD:'+file]),sha,file);
+          assert.equal(git(['diff','--name-only','6a64877722ad5f85cb2fe14e35a64e56e1acf8e8','HEAD','--','app','public','package.json','package-lock.json','vercel.json']),'');
+          console.log(JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,appTree:'6724ce45494194a4908225bb6f2ef0b9d37e39c4',guards:'UNCHANGED'}));
+          NODE
+      - name: Genuine private Git fixtures and existing guards
+        id: tests
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          mkdir -p outputs/qa-self-contained-git-v89-20261202
+          set -o pipefail
+          node --experimental-strip-types --test --test-concurrency=1 tests/ensure-self-contained-git-v89.test.mjs tests/vercel-native-origin-v89.test.mjs tests/vercel-static-compaction-v87.test.mjs tests/production-pipeline-v94.test.mjs | tee outputs/qa-self-contained-git-v89-20261202/node.tap
+      - name: ESLint of changed source and regression tests
+        id: lint
+        if: always() && steps.install.outcome == 'success'
+        run: node_modules/.bin/eslint scripts/ensure-self-contained-git-v89.mjs scripts/build-production-v94.mjs tests/ensure-self-contained-git-v89.test.mjs tests/production-pipeline-v94.test.mjs
+      - name: Actual CLI skips the non-Vercel runner without changing its Git store
+        id: cli
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          node scripts/ensure-self-contained-git-v89.mjs
+          git diff --exit-code -- app public scripts tests .vercelignore
+      - name: Record actual validation outcomes
+        if: always()
+        env:
+          CHECK_guards: ${{ steps.guards.outcome }}
+          CHECK_tests: ${{ steps.tests.outcome }}
+          CHECK_lint: ${{ steps.lint.outcome }}
+          CHECK_cli: ${{ steps.cli.outcome }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const checks=['guards','tests','lint','cli'].map(id=>({id,outcome:process.env['CHECK_'+id]??'missing'}));
+          const status=checks.every(check=>check.outcome==='success')?'PASS':'FAIL';
+          const directory='outputs/qa-self-contained-git-v89-20261202';fs.mkdirSync(directory,{recursive:true});
+          fs.writeFileSync(directory+'/qualification.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,status,checks,scope:'Genuine private borrowed-clone fixtures and unchanged production guards. The actual Vercel checkout and publication still require a real deployment; no production origin approval is synthesized.'},null,2)+'\n');
+          console.log(JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,status,checks}));
+          NODE
+      - name: Preserve bounded test receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-git-v89-checkout-20261202
+          path: outputs/qa-self-contained-git-v89-20261202/
