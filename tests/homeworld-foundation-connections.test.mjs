@@ -101,7 +101,7 @@ test('the native backdrop draws exact clipped quads with solid backing and one t
   const backing=tags.find(tag=>tag.includes('data-homeworld-connected-foundation="'+face.id+'"'));assert(backing);
   assert(backing.includes('points="'+points+'"'),'the structural texture must keep the exact clipped quad');
   assert(backing.includes('data-homeworld-stone-backing-v90="true"'));
-  const paint=/fill="url\\(#([^")]+)\\)"/.exec(backing);assert(paint,'alpha pixels need the opaque native stone paint server');
+  const paint=/fill="url\(#([^")]+)\)"/.exec(backing);assert(paint,'alpha pixels need the opaque native stone paint server');
   assert(html.includes('id="'+paint[1]+'"'),'the structural paint reference must resolve');
   assert(paint[1].endsWith('-foundation-stone-0'));
   checked++;
