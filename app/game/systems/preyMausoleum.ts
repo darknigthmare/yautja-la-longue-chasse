@@ -1,7 +1,6 @@
-import type { MausoleumDlcAdapter, MausoleumReturnTicket } from "./mausoleum";
+import type { MausoleumDlcAdapter } from "./mausoleum";
 
 export const PREY_ROOT = "/game/dlc/prey-1719/";
-export const PREY_RETURN_KEY = "yautja.mausoleum.prey.return.v1";
 const chapterIds = (prefix: string, count: number) =>
   Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
 
@@ -25,22 +24,12 @@ export function preySaveKey(owner: string) {
   return "yautja.prey.2022.dlc.v06:" + encodeURIComponent(owner);
 }
 
-export function preyAdapter(completed: boolean, open: (url: string) => void): MausoleumDlcAdapter {
+export function preyAdapter(completed: boolean): MausoleumDlcAdapter {
   return {
     chronicleId: "prey", installed: true, owned: true, campaignVersion: "0.6.0",
     status: completed ? "completed" : "ready",
     async start(ticket) {
-      open(PREY_ROOT + "index.html#slot=" + encodeURIComponent(ticket.ownerCreatedAt));
-      return { started: true };
+      return { started: true, playerUrl: PREY_ROOT + "index.html#slot=" + encodeURIComponent(ticket.ownerCreatedAt) };
     },
   };
-}
-
-export function preyReturnTicket(raw: string | null, owner: string, source: "homeworld" | "menu"): MausoleumReturnTicket | null {
-  try {
-    const t = JSON.parse(raw ?? "null");
-    if (t?.ownerCreatedAt === owner && t.source === source && t.chronicleId === "prey" &&
-        t.galleryId === "first" && Number.isFinite(t.actorX) && t.actorX >= 40 && t.actorX <= 860) return t;
-  } catch { /* An invalid ticket cannot move the hunter. */ }
-  return null;
 }

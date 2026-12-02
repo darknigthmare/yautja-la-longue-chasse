@@ -62,6 +62,7 @@ export interface MausoleumProgress {
   consultedIds: string[];
   /** Absent from saves written before the archive cabinet was available. */
   cabinetReadIds?: string[];
+  lastCampaignReturn?: MausoleumReturnTicket;
   visited?: true;
   wallPages?: MausoleumAlcove[];
 }
@@ -92,6 +93,8 @@ export function normalizeMausoleumProgress(value: unknown): MausoleumProgress {
       clean.wallPages = pages;
     }
   }
+  const point = readMausoleumTicket(v.lastCampaignReturn);
+  if (point) clean.lastCampaignReturn = point;
   clean.examinedIds = [...new Set([...clean.examinedIds, ...clean.consultedIds])];
   return clean;
 }
@@ -167,9 +170,28 @@ export function recordMausoleumCabinetReading(
 export interface MausoleumDlcAdapter {
   chronicleId: string; installed: boolean; owned: boolean; campaignVersion: string;
   status: "ready" | "completed" | "mastered";
-  start(ticket: MausoleumReturnTicket): Promise<{ started: boolean; reason?: string }>;
+  start(ticket: MausoleumReturnTicket): Promise<{ started: boolean; reason?: string; playerUrl?: string }>;
 }
 export interface MausoleumReturnTicket { ownerCreatedAt: string; chronicleId: string; galleryId: string; actorX: number; source: "homeworld" | "menu" }
+function readMausoleumTicket(value: unknown): MausoleumReturnTicket | undefined {
+  if (!value || typeof value !== "object") return;
+  const { ownerCreatedAt, chronicleId, galleryId, actorX, source } = value as Partial<MausoleumReturnTicket>;
+  if (typeof ownerCreatedAt !== "string" || !ownerCreatedAt || typeof actorX !== "number" ||
+      !Number.isFinite(actorX) || actorX < 40 || actorX > 860 || (source !== "homeworld" && source !== "menu") ||
+      typeof chronicleId !== "string" || typeof galleryId !== "string" ||
+      !MAUSOLEUM_CHRONICLES.some(item => item.id === chronicleId && item.gallery === galleryId)) return;
+  return { ownerCreatedAt, chronicleId, galleryId, actorX, source };
+}
+
+export function mausoleumReturnPosition(progress: MausoleumProgress, owner: string | undefined,
+  source: MausoleumReturnTicket["source"], access: MausoleumAccess) {
+  const ticket = readMausoleumTicket(progress.lastCampaignReturn);
+  if (!ticket || ticket.ownerCreatedAt !== owner || ticket.source !== source || !canConsultMausoleum(access, ticket.chronicleId)) return;
+  const alcoveIndex = MAUSOLEUM_CHRONICLES.filter(item => item.gallery === ticket.galleryId)
+    .findIndex(item => item.id === ticket.chronicleId);
+  return { gallery: ticket.galleryId, page: Math.floor(alcoveIndex / MAUSOLEUM_ALCOVE_PAGE_SIZE), x: ticket.actorX };
+}
+
 export const MAUSOLEUM_INSTALLED_CAMPAIGNS: readonly MausoleumDlcAdapter[] = [];
 export const MAUSOLEUM_DLC_LABELS = {
   unavailable: "Campagne non installée",
@@ -183,7 +205,7 @@ export function mausoleumDlcState(id: string, adapters: readonly MausoleumDlcAda
 }
 export async function launchMausoleumChronicle(ticket: MausoleumReturnTicket, access: MausoleumAccess, persistReturn: (ticket: MausoleumReturnTicket) => boolean, adapters: readonly MausoleumDlcAdapter[] = MAUSOLEUM_INSTALLED_CAMPAIGNS) {
   const chronicle = MAUSOLEUM_CHRONICLES.find(item => item.id === ticket.chronicleId);
-  if (!chronicle || ticket.galleryId !== chronicle.gallery || !ticket.ownerCreatedAt || !Number.isFinite(ticket.actorX) || ticket.actorX < 40 || ticket.actorX > 860 || !canConsultMausoleum(access, ticket.chronicleId)) return { started: false, reason: "Accès ou point de retour invalide." };
+  if (!chronicle || !readMausoleumTicket(ticket) || !canConsultMausoleum(access, ticket.chronicleId)) return { started: false, reason: "Accès ou point de retour invalide." };
   const adapter = adapters.find(item => item.chronicleId === ticket.chronicleId);
   if (!adapter || mausoleumDlcState(ticket.chronicleId, adapters) === "unavailable") return { started: false, reason: chronicle.unavailableReason };
   if (!persistReturn({ ...ticket })) return { started: false, reason: "Point de retour non sauvegardé. Aucun DLC lancé." };

@@ -98,6 +98,20 @@ test("unavailable DLC and invalid access cannot even save a launch ticket", asyn
   assert.equal(saves, 0);
 });
 
+test("campaign return restores this hunter's allowed pedestal and ignores stale or invalid tickets", () => {
+  const point = { ...ticket, galleryId: "first", chronicleId: "prey", actorX: 180 };
+  const progress = museum.normalizeMausoleumProgress({ ...museum.defaultMausoleumProgress(), lastCampaignReturn: point });
+  assert.deepEqual(museum.mausoleumReturnPosition(progress, point.ownerCreatedAt, point.source, access()),
+    { gallery: "first", page: 0, x: 180 });
+  for (const [owner, source, visitor] of [
+    ["another", point.source, access()], [point.ownerCreatedAt, "menu", access()],
+    [point.ownerCreatedAt, point.source, access("youngling")],
+  ]) assert.equal(museum.mausoleumReturnPosition(progress, owner, source, visitor), undefined);
+  for (const bad of [null, { ...point, actorX: Infinity }, { ...point, galleryId: "great" }]) {
+    assert.equal(museum.normalizeMausoleumProgress({ ...progress, lastCampaignReturn: bad }).lastCampaignReturn, undefined);
+  }
+});
+
 test("future executable adapter starts only after durable return coordinates; storage failure refuses launch", async () => {
   const calls = [], adapter = { chronicleId: "predator", installed: true, owned: true, campaignVersion: "test-fixture-only", status: "ready", start: async value => { calls.push(["start", value]); return { started: true }; } };
   let result = await museum.launchMausoleumChronicle(ticket, access(), () => false, [adapter]);

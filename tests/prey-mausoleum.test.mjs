@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { hasPreyCampaigns, preyAdapter, preyCompleted, preyReturnTicket, preySaveKey } from "../app/game/systems/preyMausoleum.ts";
+import { hasPreyCampaigns, preyAdapter, preyCompleted, preySaveKey } from "../app/game/systems/preyMausoleum.ts";
 import { documentPolicy, CSP, APP_ORIGIN } from "../desktop/protocol.mjs";
 
 const ticket = { ownerCreatedAt: "2026-11-06T11:22:33.000Z", galleryId: "first", actorX: 180, chronicleId: "prey", source: "homeworld" };
@@ -13,10 +13,10 @@ test("the installed descriptor identifies the modular pack, version and save sch
 });
 
 test("an adapter opens the pack with this hunter's isolated save slot", async () => {
-  let target;
-  const adapter = preyAdapter(false, url => { target = url; });
-  assert.deepEqual(await adapter.start(ticket), { started: true });
-  const url = new URL(target, "https://example.test");
+  const adapter = preyAdapter(false);
+  const result = await adapter.start(ticket);
+  assert.equal(result.started, true);
+  const url = new URL(result.playerUrl, "https://example.test");
   assert.equal(url.pathname, "/game/dlc/prey-1719/index.html");
   assert.equal(new URLSearchParams(url.hash.slice(1)).get("slot"), ticket.ownerCreatedAt);
   assert.notEqual(preySaveKey(ticket.ownerCreatedAt), preySaveKey("second hunter"));
@@ -27,17 +27,9 @@ test("completion requires every human and Feral chapter in this V6 slot", () => 
   const chapters = (prefix, count) => Array.from({ length: count }, (_, index) => prefix + String(index + 1).padStart(2, "0"));
   const human = chapters("H", 22), feral = chapters("F", 15);
   const save = (human, feral, version = 6) => JSON.stringify({ version, completed: { human, feral } });
-  assert.equal(preyAdapter(preyCompleted(save(human, feral)), () => {}).status, "completed");
+  assert.equal(preyAdapter(preyCompleted(save(human, feral))).status, "completed");
   for (const bad of [null, "{", save(human, feral, 5), save(human, Array(15).fill("F01")), save(human.slice(1), feral), save(feral, human)]) {
     assert.equal(preyCompleted(bad), false);
-  }
-});
-
-test("recovery accepts only the matching hunter, source and valid pedestal position", () => {
-  const read = incoming => preyReturnTicket(JSON.stringify(incoming), ticket.ownerCreatedAt, ticket.source);
-  assert.deepEqual(read(ticket), ticket);
-  for (const invalid of [null, { ...ticket, ownerCreatedAt: "another" }, { ...ticket, actorX: 999 }, { ...ticket, source: "menu" }, { ...ticket, chronicleId: "avp" }]) {
-    assert.equal(read(invalid), null);
   }
 });
 
