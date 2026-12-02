@@ -1,7 +1,7 @@
 name: Homeworld verified before 20261202
 on:
   push:
-    branches: [codex/verify-homeworld-geometry-verified-before-20261202]
+    branches: [codex/verify-homeworld-geometry-full-before-20261202]
 permissions:
   contents: write
 jobs:
@@ -16,8 +16,7 @@ jobs:
       YAUTJA_QA_BASE_URL: http://127.0.0.1:3105
       YAUTJA_GEOMETRY_PHASE: before
       YAUTJA_QA_RUNTIME_COMMIT: 'a33d891e63d66c5b61fa9f9d85beb7fd7d695235'
-      HOMEWORLD_EVIDENCE_BRANCH: codex/evidence-homeworld-verified-before-20261202
-      YAUTJA_GEOMETRY_SCENARIOS: clan-lift-upper,market,mausoleum
+      HOMEWORLD_EVIDENCE_BRANCH: codex/evidence-homeworld-full-before-20261202
     steps:
       - name: Checkout exact baseline application plus independent driver
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
