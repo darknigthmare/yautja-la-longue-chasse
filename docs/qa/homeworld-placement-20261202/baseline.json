@@ -222,8 +222,8 @@
       "id": "exterior-v76-040",
       "table": "EXTERIOR",
       "proposed": {
-        "x": 3045,
-        "y": 939
+        "x": 3055,
+        "y": 959
       }
     },
     {
@@ -233,6 +233,15 @@
         "x": 4185,
         "y": 420
       }
+    },
+    {
+      "id": "urban-v81:lower-maintenance:case",
+      "table": "HOMEWORLD_AUTHORED_COURTS_V81",
+      "proposed": {
+        "x": 4350,
+        "y": 2885
+      },
+      "proposalEvidence": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46840208208"
     }
   ],
   "limitations": [
