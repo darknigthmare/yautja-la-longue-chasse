@@ -751,7 +751,7 @@
 .viewport { flex:1 1 auto; height:auto; min-height:0; }
 .sky { background:radial-gradient(ellipse at 70% 10%,#41311b44,transparent 60%),#080d0c; filter:none; }
 .touch { flex:none; padding:4px 10px; }
-.touch button { min-height:36px; height:36px; min-width:40px; }
+.touch button { min-height:44px; height:44px; min-width:44px; }
 .footer { flex:none; padding:6px 12px; min-height:45px; gap:8px; }
 .footer button { padding:7px 10px; font-size:11px; }
 .progress { font-size:11px; gap:3px; }
