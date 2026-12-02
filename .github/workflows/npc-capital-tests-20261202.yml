@@ -1,0 +1,31 @@
+name: NPC capital focused checks
+on:
+  push:
+    branches: [codex/npc-verify-capital-tests-20261202]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /lib/
+            /types/
+            /public/**/*.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/homeworld-native-occupations-v115.test.mjs tests/homeworld-capital-posts-v115.test.mjs tests/homeworld-street-contacts-v100.test.mjs tests/homeworld-urban-v78.test.mjs
+      - run: npx eslint app/game/HomeworldCivilianV72.tsx app/game/HomeworldWorldSceneV77.tsx app/game/systems/homeworldIdentityV72.ts app/game/systems/homeworldCapitalPopulationV115.ts app/game/systems/homeworldUrbanPopulationV78.ts app/game/systems/homeworldStreetContactsV100.ts app/game/systems/homeworldResidentVisibilityV100.ts
