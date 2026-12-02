@@ -261,28 +261,44 @@ async function outerCase(viewport,url,orderFirst="halt"){
  await tick(page,1000);
  const halt=()=>op(page).getByRole("button",{name:/^Halte de reconnaissance/});
  const detour=()=>op(page).getByRole("button",{name:/^Contourner · \+10 secondes/});
+ await halt().waitFor();await detour().waitFor();
  const action=async kind=>{
   const before=await read(page);
   if(kind==="halt")await halt().click();else await detour().click();
   await page.waitForFunction(({key,due})=>JSON.parse(localStorage.getItem(key)).outer[0]?.dueAt>due,{key,due:before.outer[0].dueAt});
+  // These labels are rendered from committed world state, after the IDB fence
+  // is confirmed; the localStorage mirror alone is an earlier write phase.
+  await op(page).getByText(kind==="halt"?/^Halte V137 : ancienne échéance/:/^Incident V143 traité sur/).waitFor();
   const after=await read(page);assert.equal(after.outer[0].dueAt-before.outer[0].dueAt,kind==="halt"?15000:10000);
   assert.equal(after.rav,before.rav);return after;
  };
- const first=await action(orderFirst);
- await tick(page,1000);
- if(orderFirst==="halt"){
-  assert.equal(await detour().count(),0,"No passage detour during a reconnaissance halt");
-  await tick(page,14000);
-  await action("detour");await tick(page,1000);
-  assert.equal(await halt().count(),0,"No reconnaissance halt during a route detour");
-  await tick(page,9000);
- }else{
-  assert.equal(await halt().count(),0,"No reconnaissance halt during a route detour");
-  await tick(page,9000);
-  await action("halt");await tick(page,1000);
-  assert.equal(await detour().count(),0,"No detour during the later reconnaissance halt");
-  await tick(page,14000);
- }
+ const completePhysicalPause=async(state,kind,nextControl)=>{
+  const order=state.outer[0],receipt=kind==="halt"?order.reconHalt:order.routeIncident;
+  assert(receipt&&Number.isSafeInteger(receipt.orderedAt));
+  const duration=kind==="halt"?15000:10000,endsAt=receipt.orderedAt+duration;
+  const absentControl=kind==="halt"?detour:halt;
+  await tick(page,1000);
+  await op(page).getByText(/^Pause physique du convoi :/).waitFor();
+  assert.equal(await absentControl().count(),0,"No second maneuver during the actual physical pause");
+  const progress=op(page).getByText(/^Progression simulée sur les passages V6 :/);
+  const stoppedProgress=await progress.textContent();
+  const now=await page.evaluate(()=>Date.now());assert(endsAt-now>1);
+  await tick(page,endsAt-now-1);
+  assert.equal(await page.evaluate(()=>Date.now()),endsAt-1);
+  assert.equal(await absentControl().count(),0,"No second maneuver one millisecond before the exact physical boundary");
+  assert.equal(await progress.textContent(),stoppedProgress,"The displayed native passage cannot progress during the pause");
+  await tick(page,1);assert.equal(await page.evaluate(()=>Date.now()),endsAt);
+  // OperationsV115 samples Date.now every 1000ms. Its interval phase precedes
+  // the click, so refresh one bounded UI cycle after reaching the exact end.
+  await tick(page,1000);
+  assert.equal(await op(page).getByText(/^Pause physique du convoi :/).count(),0);
+  if(nextControl)await nextControl().waitFor();
+  return {kind,orderedAt:receipt.orderedAt,endsAt,pausedThrough:endsAt-1,uiRefreshMs:1000,stoppedProgress};
+ };
+ const first=await action(orderFirst),secondKind=orderFirst==="halt"?"detour":"halt";
+ const pauseAudits=[await completePhysicalPause(first,orderFirst,secondKind==="halt"?halt:detour)];
+ const second=await action(secondKind);
+ pauseAudits.push(await completePhysicalPause(second,secondKind,null));
  const planned=await read(page);assert.equal(planned.outer[0].dueAt-started.outer[0].dueAt,25000);
  assert.equal(planned.outer[0].id,first.outer[0].id);assert.equal(planned.rav,origin.rav-1);
  await capture(page,viewport.name+"-outer-two-orders-"+orderFirst);
@@ -300,7 +316,7 @@ async function outerCase(viewport,url,orderFirst="halt"){
  await capture(page,viewport.name+"-outer-native-report-"+orderFirst,page.getByRole("dialog",{name:"Comptes rendus",exact:true}));
  await page.clock.resume();await page.reload({waitUntil:"domcontentloaded"});await op(page).locator('[data-war-command="briefing"]').waitFor();await freeze(page);
  assert.equal((await read(page)).reports.filter(item=>item.id===planned.outer[0].id).length,1);
- pass(viewport.name+": Outer Ops "+orderFirst+" and second order survive reload; the genuine timed report is emitted once",{missionId:planned.outer[0].id,orderFirst});
+ pass(viewport.name+": Outer Ops "+orderFirst+" and second order survive reload; the genuine timed report is emitted once",{missionId:planned.outer[0].id,orderFirst,pauseAudits});
  await closeCase(context,page);
 }
 async function assaultCase(viewport,url,kind){

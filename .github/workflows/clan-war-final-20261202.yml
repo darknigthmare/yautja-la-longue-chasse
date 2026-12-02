@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: bdb5d61a62fab20c9e09b012cb0b5953f047b63f
+  SOURCE_COMMIT: 8c7766159f5dc0adab6284ab5a91597bf0f4612a
 jobs:
   verify-core:
     runs-on: ubuntu-24.04
@@ -13,13 +13,13 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: bdb5d61a62fab20c9e09b012cb0b5953f047b63f
-      CLAN_WAR_SOURCE_COMMIT: bdb5d61a62fab20c9e09b012cb0b5953f047b63f
+      ASSET_RACCORDS_SOURCE_COMMIT: 8c7766159f5dc0adab6284ab5a91597bf0f4612a
+      CLAN_WAR_SOURCE_COMMIT: 8c7766159f5dc0adab6284ab5a91597bf0f4612a
     steps:
       - name: Checkout the immutable candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: bdb5d61a62fab20c9e09b012cb0b5953f047b63f
+          ref: 8c7766159f5dc0adab6284ab5a91597bf0f4612a
           fetch-depth: 64
           filter: blob:none
           persist-credentials: false
@@ -129,6 +129,10 @@ jobs:
             /public/game/backgrounds/swamp-depth-v8.png
             /public/game/homeworld/v70/temple-modules.png
             /public/game/planets/earth/ne_110m_land.geojson
+            /public/game/planets/v101/runtime/land-temperate.webp
+            /public/game/planets/v101/runtime/surface-water.webp
+            /public/game/planets/v101/runtime/clouds-cirrus.webp
+            /public/game/planets/v101/runtime/clouds-low.webp
             /public/game/prologue/v47/detached-blade.png
             /public/game/props/v4/root-platform.png
             /public/game/props/v4/ruin-platform.png
@@ -396,7 +400,7 @@ jobs:
           import {execFileSync} from 'node:child_process';
           import {createHash} from 'node:crypto';
           const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:12*1024*1024}).trim();
-          assert.equal(git(['rev-parse','HEAD']),'bdb5d61a62fab20c9e09b012cb0b5953f047b63f');
+          assert.equal(git(['rev-parse','HEAD']),'8c7766159f5dc0adab6284ab5a91597bf0f4612a');
           const entries=git(['ls-tree','-r','-z','HEAD','--','public/game/p0-sprites-20261113/']).split('\0').filter(Boolean).map(line=>{
             const at=line.indexOf('\t'),header=line.slice(0,at),file=line.slice(at+1);
             assert.match(header,/^100644 blob [a-f0-9]{40}$/);const bytes=fs.readFileSync(file);
@@ -405,8 +409,8 @@ jobs:
             return {path:file,bytes:bytes.length,gitBlob:blob,sha256:createHash('sha256').update(bytes).digest('hex')};
           });
           fs.mkdirSync('outputs/clan-war-baseline',{recursive:true});
-          fs.writeFileSync('outputs/clan-war-baseline/native-p0-inputs.json',JSON.stringify({sourceCommit:'bdb5d61a62fab20c9e09b012cb0b5953f047b63f',sourceAppTree:git(['rev-parse','HEAD:app']),scope:'Existing P0 sprite bytes prepared for future pixel/browser checks; no new art review or browser execution claimed',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),entries},null,2)+'\n');
-          console.log(JSON.stringify({sourceCommit:'bdb5d61a62fab20c9e09b012cb0b5953f047b63f',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),nativeBytesVerified:true,browserExecuted:false}));
+          fs.writeFileSync('outputs/clan-war-baseline/native-p0-inputs.json',JSON.stringify({sourceCommit:'8c7766159f5dc0adab6284ab5a91597bf0f4612a',sourceAppTree:git(['rev-parse','HEAD:app']),scope:'Existing P0 sprite bytes prepared for future pixel/browser checks; no new art review or browser execution claimed',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),entries},null,2)+'\n');
+          console.log(JSON.stringify({sourceCommit:'8c7766159f5dc0adab6284ab5a91597bf0f4612a',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),nativeBytesVerified:true,browserExecuted:false}));
           NODE
       - name: Targeted core baseline, added gameplay and native pixel regressions
         id: node

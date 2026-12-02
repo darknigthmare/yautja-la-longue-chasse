@@ -13,8 +13,9 @@ interface Props {
   run:WarHeroRunV116;targetName:string;enabled:boolean;
   onCommand:(command:WarHeroActionCommandV116)=>Promise<WarHeroCommandReplyV116>;
   onSound?:(sound:GameSfxId)=>void;onMusicContext?:(context:GameMusicContext|null)=>void;
+  onTerminalPendingChange?:(pending:boolean)=>void;
 }
-export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,onSound,onMusicContext}:Props){
+export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,onSound,onMusicContext,onTerminalPendingChange}:Props){
   const [feedback,setFeedback]=useState("");
   const [busy,setBusy]=useState(false);
   const resumed=async()=>{
@@ -37,12 +38,13 @@ export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,
     {run.suspended?<div className={styles.suspended}>
         <p>Dernier point confirmé : {Math.floor(run.elapsed)} s. Le combattant demeure affecté au même raid.</p>
         <button type="button" disabled={busy||!enabled} onClick={()=>void resumed()}>Reprendre le raid sauvegardé</button>
-      </div>:<RunningWarHeroV116 key={run.runId} initialRun={run} targetName={targetName} enabled={enabled} onCommand={onCommand} onSound={onSound} onMusicContext={onMusicContext}/>}
+      </div>:<RunningWarHeroV116 key={run.runId} initialRun={run} targetName={targetName} enabled={enabled} onCommand={onCommand} onSound={onSound} onMusicContext={onMusicContext} onTerminalPendingChange={onTerminalPendingChange}/>}
     {feedback&&<p role="status">{feedback}</p>}
   </section>;
 }
-function RunningWarHeroV116({initialRun,targetName,enabled,onCommand,onSound,onMusicContext}:{
+function RunningWarHeroV116({initialRun,targetName,enabled,onCommand,onSound,onMusicContext,onTerminalPendingChange}:{
   initialRun:WarHeroRunV116;targetName:string;enabled:boolean;onCommand:Props["onCommand"];onSound:Props["onSound"];onMusicContext:Props["onMusicContext"];
+  onTerminalPendingChange:Props["onTerminalPendingChange"];
 }){
   // Persisted checkpoints may re-render the parent; they never restart a live canvas.
   const [frozen]=useState(()=>({run:initialRun,mission:warHeroActionMissionV116(targetName)}));
@@ -51,8 +53,8 @@ function RunningWarHeroV116({initialRun,targetName,enabled,onCommand,onSound,onM
   const [feedback,setFeedback]=useState("");
   const alive=useRef(true),terminal=useRef(false),suspending=useRef(false),failed=useRef(false);
   const sequence=useRef(initialRun.sequence),queue=useRef(Promise.resolve());
-  const commandRef=useRef(onCommand);
-  useEffect(()=>{commandRef.current=onCommand;},[onCommand]);
+  const commandRef=useRef(onCommand),terminalPendingRef=useRef(onTerminalPendingChange);
+  useEffect(()=>{commandRef.current=onCommand;terminalPendingRef.current=onTerminalPendingChange;},[onCommand,onTerminalPendingChange]);
   useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
   const native=frozen.run.checkpoint;
   useEffect(()=>{
@@ -67,18 +69,29 @@ function RunningWarHeroV116({initialRun,targetName,enabled,onCommand,onSound,onM
   const send=(body:
     | {type:"checkpoint";payload:HuntPersistencePayload;suspended:boolean;now:number}
     | {type:"finish";result:MissionResult}|{type:"death"}|{type:"withdraw"})=>{
+    const endsRun=body.type!=="checkpoint";
+    // A terminal event has already happened in the native simulation. A previous
+    // checkpoint may suspend/unmount this canvas while its durable reply waits.
+    // Keep ownership until this already-observed event has drained through the queue.
+    if(endsRun)terminalPendingRef.current?.(true);
     queue.current=queue.current.then(async()=>{
-      if(!alive.current||failed.current)return;
+      if(failed.current){if(endsRun)terminalPendingRef.current?.(false);return;}
       const response=await commandRef.current({...body,operationId:frozen.run.operationId,
         runId:frozen.run.runId,expectedSequence:sequence.current});
-      if(!alive.current)return;
       if(response.accepted){
+        // Protocol state outlives the React view. Only presentation is fenced by alive.
         if(body.type==="checkpoint")sequence.current++;
-        if(body.type==="checkpoint"&&body.suspended)setHalted(true);
-      }else{failed.current=true;terminal.current=true;setHalted(true);}
-      setFeedback(response.message);
+        if(body.type==="checkpoint"&&body.suspended&&alive.current)setHalted(true);
+      }else{
+        failed.current=true;terminal.current=true;
+        if(alive.current)setHalted(true);
+      }
+      if(endsRun)terminalPendingRef.current?.(false);
+      if(alive.current)setFeedback(response.message);
     }).catch(()=>{
-      if(alive.current){failed.current=true;terminal.current=true;setHalted(true);setFeedback("Écriture du raid non confirmée. Le dernier point durable reste conservé.");}
+      failed.current=true;terminal.current=true;
+      if(endsRun)terminalPendingRef.current?.(false);
+      if(alive.current){setHalted(true);setFeedback("Écriture du raid non confirmée. Le dernier point durable reste conservé.");}
     });
   };
   const checkpoint=(payload:HuntPersistencePayload,suspended:boolean)=>{
