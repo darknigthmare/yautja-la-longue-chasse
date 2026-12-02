@@ -192,9 +192,23 @@ async function galleryCase(viewport,url){
  pass(viewport.name+": production components decode 12 props, 18 structure cells and 60 authored unit views",{uniqueNativeFiles:decoded.length,galleryOnly:true});
  await closeCase(context,page);
 }
+async function combatModalPause(page,mode){
+ const before=await read(page);
+ assert.equal(before.active.mode,mode);
+ await op(page).locator('[data-war-command="medical"]').click();
+ const modal=page.locator('dialog[data-command-overlay][open]');await modal.waitFor();
+ const paused=await raw(page);await tick(page,2100);
+ assert.equal(await raw(page),paused,"A management modal must freeze the real combat without an archive write or catch-up tick");
+ await page.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+ const after=await read(page);
+ assert.equal(after.active.id,before.active.id);assert.equal(after.active.tick,before.active.tick);
+ assert.equal(after.rav,before.rav);assert.equal(after.serial,before.serial);
+ pass(mode+": a real management modal freezes the same field and Escape restores command without spending or ticking",{missionId:before.active.id,tick:before.active.tick,pausedMs:2100});
+}
 async function rtsCase(viewport,url){
  const {context,page,journal}=await fresh(viewport,url,"rts-group-lock");
  const started=await launch(page,"rts",4);assert.deepEqual(started.active.teamIds,fourTeams);assert.equal(started.active.rts.realtime,true);
+ await combatModalPause(page,"rts");
  const group=page.getByTestId("war-rts-group-orders");await group.waitFor();
  const boxes=group.getByRole("checkbox"),column=group.getByRole("spinbutton",{name:"Colonne de rassemblement"}),row=group.getByRole("spinbutton",{name:"Ligne de rassemblement"});
  assert.equal(await boxes.count(),4);
@@ -259,8 +273,11 @@ async function outerCase(viewport,url,orderFirst="halt"){
  assert.equal(started.rav,origin.rav-1);assert.equal(started.outer[0].dueAt-started.outer[0].startedAt,40000);
  pass(viewport.name+": three Outer Ops preflight focuses are read-only and the selected source team costs one RAV",{first:orderFirst});
  await tick(page,1000);
- const halt=()=>op(page).getByRole("button",{name:/^Halte de reconnaissance/});
- const detour=()=>op(page).getByRole("button",{name:/^Contourner · \+10 secondes/});
+ await op(page).locator('[data-war-command="outer"]').click();
+ const outerDialog=page.getByRole("dialog",{name:"Transmissions des détachements",exact:true});await outerDialog.waitFor();
+ const dossier=()=>page.locator('[data-war-outer-active-dossier="'+started.outer[0].id+'"]');await dossier().waitFor();
+ const halt=()=>dossier().getByRole("button",{name:/^Halte de reconnaissance/});
+ const detour=()=>dossier().getByRole("button",{name:/^Contourner · \+10 secondes/});
  await halt().waitFor();await detour().waitFor();
  const action=async kind=>{
   const before=await read(page);
@@ -268,7 +285,11 @@ async function outerCase(viewport,url,orderFirst="halt"){
   await page.waitForFunction(({key,due})=>JSON.parse(localStorage.getItem(key)).outer[0]?.dueAt>due,{key,due:before.outer[0].dueAt});
   // These labels are rendered from committed world state, after the IDB fence
   // is confirmed; the localStorage mirror alone is an earlier write phase.
-  await op(page).getByText(kind==="halt"?/^Halte V137 : ancienne échéance/:/^Incident V143 traité sur/).waitFor();
+  // Date.now at the click can lead the UI's sampled clock. Advance one
+  // sampling interval inside the physical pause before waiting for its DOM.
+  // The exact endsAt-1/endsAt boundaries below remain unchanged.
+  await tick(page,1000);
+  await dossier().locator("[data-war-outer-physical-pause]").waitFor();
   const after=await read(page);assert.equal(after.outer[0].dueAt-before.outer[0].dueAt,kind==="halt"?15000:10000);
   assert.equal(after.rav,before.rav);return after;
  };
@@ -278,9 +299,9 @@ async function outerCase(viewport,url,orderFirst="halt"){
   const duration=kind==="halt"?15000:10000,endsAt=receipt.orderedAt+duration;
   const absentControl=kind==="halt"?detour:halt;
   await tick(page,1000);
-  await op(page).getByText(/^Pause physique du convoi :/).waitFor();
+  await dossier().locator("[data-war-outer-physical-pause]").waitFor();
   assert.equal(await absentControl().count(),0,"No second maneuver during the actual physical pause");
-  const progress=op(page).getByText(/^Progression simulée sur les passages V6 :/);
+  const progress=dossier().locator("[data-war-outer-progress]");
   const stoppedProgress=await progress.textContent();
   const now=await page.evaluate(()=>Date.now());assert(endsAt-now>1);
   await tick(page,endsAt-now-1);
@@ -291,7 +312,7 @@ async function outerCase(viewport,url,orderFirst="halt"){
   // OperationsV115 samples Date.now every 1000ms. Its interval phase precedes
   // the click, so refresh one bounded UI cycle after reaching the exact end.
   await tick(page,1000);
-  assert.equal(await op(page).getByText(/^Pause physique du convoi :/).count(),0);
+  assert.equal(await dossier().locator("[data-war-outer-physical-pause]").count(),0);
   if(nextControl)await nextControl().waitFor();
   return {kind,orderedAt:receipt.orderedAt,endsAt,pausedThrough:endsAt-1,uiRefreshMs:1000,stoppedProgress};
  };
@@ -301,7 +322,7 @@ async function outerCase(viewport,url,orderFirst="halt"){
  pauseAudits.push(await completePhysicalPause(second,secondKind,null));
  const planned=await read(page);assert.equal(planned.outer[0].dueAt-started.outer[0].dueAt,25000);
  assert.equal(planned.outer[0].id,first.outer[0].id);assert.equal(planned.rav,origin.rav-1);
- await capture(page,viewport.name+"-outer-two-orders-"+orderFirst);
+ await capture(page,viewport.name+"-outer-two-orders-"+orderFirst,outerDialog);
  await page.clock.resume();await page.reload({waitUntil:"domcontentloaded"});await op(page).locator('[data-war-command="briefing"]').waitFor();await freeze(page);
  const restored=await read(page);assert.equal(restored.outer[0].id,planned.outer[0].id);assert.equal(restored.rav,planned.rav);
  const now=await page.evaluate(()=>Date.now()),remaining=restored.outer[0].dueAt-now;
@@ -322,6 +343,7 @@ async function outerCase(viewport,url,orderFirst="halt"){
 async function assaultCase(viewport,url,kind){
  const seed=seeds[kind],{context,page}=await fresh(viewport,url,"assault-"+kind,seed.state);
  const before=await read(page);assert.equal(before.active.mode,"assault");
+ if(kind==="contact")await combatModalPause(page,"assault");
  await tick(page,700);
  await page.waitForFunction(({key,old})=>JSON.parse(localStorage.getItem(key)).active.tick>old,{key,old:before.active.tick});
  const after=await read(page);

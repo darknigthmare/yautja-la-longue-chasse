@@ -156,3 +156,74 @@ test("route endpoints must be finite integer cells inside the field",()=>{
  }
  assert.equal(war.warRtsGroupRoute(terrain,valid,{x:2,y:1},[{x:2,y:1}]),null);
 });
+
+test("cover doctrine maximizes reachable covered destinations without inventing protection or a new save format",()=>{
+ const {state,teamIds}=front(),before=JSON.stringify(state);
+ const sites=rules.territories.filter((site,index,list)=>list.findIndex(other=>other.region===site.region)===index);
+ assert.equal(sites.length,6);
+ // Each real region has a different wall layout. These explicit traversable
+ // rally points exercise cover allocation rather than expecting a wall to admit an order.
+ const rallyByRegion={
+  "W3-KR01":{x:4,y:2},"W3-KR02":{x:4,y:3},"W3-KR03":{x:4,y:2},
+  "W3-KR04":{x:4,y:2},"W3-KR05":{x:4,y:2},"W3-KR06":{x:3,y:3},
+ };
+ for(const groupIds of [[teamIds[1],teamIds[3]],[teamIds[0],teamIds[2],teamIds[3]],teamIds]){
+ for(const site of sites){
+  const battle=structuredClone(state);battle.active.targetId=site.id;
+  const terrain=war.warMissionTerrainV116(site.id,rules),target=rallyByRegion[site.region];
+  assert.ok(target,site.id+": explicit regional fixture");
+  assert.equal(terrain.walls.includes(at(target)),false,site.id+": rally fixture must be traversable");
+  const compact=war.planWarRtsGroupOrder(battle,groupIds,target,"advance",rules);
+  const cover=war.planWarRtsGroupOrder(battle,groupIds,target,"advance",rules,"cover");
+  assert.equal(compact.valid,true,site.id+": "+compact.message);
+  assert.equal(cover.valid,true,site.id+": "+cover.message);
+  const countCovered=orders=>orders.filter(order=>terrain.cover.includes(at(order.destination))).length;
+  assert.ok(countCovered(cover.orders)>=countCovered(compact.orders),site.id);
+  const actors=groupIds.map(id=>battle.active.rts.actors.find(actor=>actor.teamId===id));
+  const candidates=[];
+  for(let y=0;y<terrain.height;y++)for(let x=0;x<terrain.width;x++){
+   if(distance({x,y},target)<=2&&!terrain.walls.includes(x+","+y))candidates.push({x,y});
+  }
+  let maximum=-1;
+  function enumerate(index,used,total){
+   if(index===actors.length){maximum=Math.max(maximum,total);return;}
+   if(total+actors.length-index<=maximum)return;
+   const actor=actors[index],occupied=battle.active.rts.actors.filter(other=>other!==actor&&other.hp>0);
+   for(const candidate of candidates){
+    const key=at(candidate);
+    if(used.has(key)||!war.warRtsGroupRoute(terrain,actor,candidate,occupied))continue;
+    enumerate(index+1,new Set([...used,key]),total+Number(terrain.cover.includes(key)));
+   }
+  }
+  enumerate(0,new Set(),0);
+  assert.equal(countCovered(cover.orders),maximum,site.id+": coverage is globally optimal across a complete matching");
+  assert.equal(new Set(cover.orders.map(order=>at(order.destination))).size,groupIds.length);
+  assert.deepEqual(war.planWarRtsGroupOrder(battle,[...groupIds].reverse(),target,"advance",rules,"cover"),cover);
+  const issued=war.issueWarRtsGroupOrder(battle,groupIds,target,"advance",rules,"cover");
+  assert.equal(issued.accepted,true,issued.message);
+  assert.deepEqual(issued.state.active.rts.actors,battle.active.rts.actors);
+  assert.equal(issued.state.clock,battle.clock);assert.equal(issued.state.rav,battle.rav);
+  assert.equal(issued.state.active.tick,battle.active.tick);
+  for(const order of cover.orders)assert.deepEqual(issued.state.active.rts.orders[order.teamId],
+   {...order.destination,kind:"advance"},"The actual live battle receives the covered destination");
+ }
+ }
+ assert.equal(JSON.stringify(state),before);
+ const ordered=war.issueWarRtsGroupOrder(state,teamIds,{x:4,y:2},"advance",rules,"cover");
+ assert.deepEqual(war.readWarOperationsV115(JSON.stringify(ordered.state),rules),ordered.state);
+ assert.equal(war.issueWarRtsGroupOrder(ordered.state,teamIds,{x:4,y:2},"advance",rules,"cover").accepted,false);
+});
+test("cover doctrine cannot conjure cover in an exposed sector and hold still means the real current positions",()=>{
+ const {state,teamIds,terrain}=front(),target={x:0,y:0};
+ assert.equal(terrain.cover.some(id=>{const [x,y]=id.split(",").map(Number);return distance({x,y},target)<=2;}),false);
+ const plan=war.planWarRtsGroupOrder(state,teamIds,target,"advance",rules,"cover");
+ assert.equal(plan.valid,true,plan.message);
+ assert.equal(plan.orders.filter(order=>terrain.cover.includes(at(order.destination))).length,0);
+ assert.match(plan.message,/0 position/);
+ const held=war.issueWarRtsGroupOrder(state,teamIds,target,"hold",rules,"cover");
+ assert.equal(held.accepted,true);
+ for(const actor of state.active.rts.actors.filter(actor=>actor.side==="ally"))
+  assert.deepEqual(held.state.active.rts.orders[actor.teamId],{x:actor.x,y:actor.y,kind:"hold"});
+ assert.strictEqual(war.issueWarRtsGroupOrder(state,teamIds,target,"advance",rules,"imaginary").state,state);
+ assert.equal(war.issueWarRtsGroupOrder(state,teamIds,target,"advance",rules,"imaginary").accepted,false);
+});

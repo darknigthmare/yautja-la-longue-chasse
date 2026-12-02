@@ -14,8 +14,9 @@ export default function ClanWarOuterBriefingV115({
   state,rules,targetId,teamIds,selectedPassageIds,focus,onFocusChange,disabled=false,issue=null,
 }:Props){
   const briefing=buildWarOuterBriefingV115(state,rules,targetId,teamIds,selectedPassageIds);
+  const selectedFocus=briefing?.focuses.find(option=>option.focus===focus);
   return <section className={styles.briefing} aria-label="Préparation des opérations déléguées" data-war-outer-briefing>
-    <h4>Préparer le retour du détachement</h4>
+    <h4>Feuille de départ</h4>
     {!briefing?<p>Choisissez un théâtre et de une à quatre équipes pour comparer leurs mandats.</p>:<>
       <dl className={styles.summary}>
         <div><dt>Effectifs aptes</dt><dd>{briefing.fitMembers} / {briefing.fullMembers}</dd></div>
@@ -31,9 +32,11 @@ export default function ClanWarOuterBriefingV115({
           className={styles.focus} aria-pressed={focus===option.focus} disabled={disabled}
           onClick={()=>onFocusChange(option.focus)} data-war-outer-focus={option.focus}>
           <strong>{option.label}</strong><span>Capacité initiale du détachement : {option.capacity}</span>
-          <small>{option.basis}</small><small>{option.effect}</small>
+          <small>{focus===option.focus?"Consigne retenue":"Comparer cette consigne"}</small>
         </button>)}
       </div>
+      {selectedFocus&&<div className={styles.focusDetail}><p>{selectedFocus.basis}</p><p>{selectedFocus.effect}</p></div>}
+      <details className={styles.dossier}><summary>Effectifs et dossier de préparation</summary>
       <ul className={styles.teams}>{briefing.teamRows.map(team=><li key={team.id}>
         <strong>{team.name}</strong> · {team.fitMembers}/{team.fullMembers} aptes · fatigue {team.fatigue}
         {team.engaged&&<strong> · déjà engagé</strong>}
@@ -47,6 +50,7 @@ export default function ClanWarOuterBriefingV115({
         </li>)}</ul>
       </details>:briefing.selectedRouteId&&<p className={styles.note}>Aucun aléa consigné sur cet itinéraire ; cela ne garantit pas la réussite.</p>}
       <p className={styles.note}>Briefing disponible au départ : renseignements {briefing.briefing.intel?"confirmés":"non confirmés"}, relais {briefing.briefing.weakened?"affaibli":"non confirmé"}, escorte {briefing.briefing.escorted?"reconnue":"non reconnue"}, pression {briefing.briefing.pressure}. Ces informations seront figées au départ.</p>
+      </details>
       <p className={styles.note}>Les équipes restent engagées jusqu&apos;au retour. Un rappel conserve son délai ; le rapport final est reçu une seule fois dans cette session de guerre.</p>
     </>}
     {issue&&<p className={styles.issue} role="status">{issue}</p>}

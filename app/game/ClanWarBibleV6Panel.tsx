@@ -10,6 +10,8 @@ import {
 } from "./systems/clanWarBibleV6";
 import styles from "./ClanWarPanelV85.module.css";
 import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
+import ClanWarConsoleArt from "./ClanWarConsoleArt";
+import councilStyles from "./ClanWarCouncilV153.module.css";
 import ClanWarExerciseV6 from "./ClanWarExerciseV6";
 import ClanWarWorksV6 from "./ClanWarWorksV6";
 import ClanWarStructureSprite from "./ClanWarStructureSprite";
@@ -127,16 +129,17 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
     {privateRules && <div><p className={styles.positive} role="status">Import local actif : {importName} · {privateRules.entries.length} fiches. SHA de source déclaré concordant.</p><p>Le hash déclaré identifie le classeur source ; il ne certifie pas que le JSON a conservé chacun de ses octets.</p><button type="button" onClick={clearPrivateRules}>Retirer le fichier de ce panneau</button></div>}
   </aside>;
   if (WAR_BIBLE_ENTRIES_V6.length === 0) return <div><div className={styles.notice}><h3>Bible V6 · règles locales</h3><p>La source récupérée depuis votre Drive privé n’est pas incluse dans cette version publique. Chargez son JSON local ci-dessous pour utiliser les outils V6. Les exercices V3 restent accessibles dans leurs archives séparées.</p></div>{privateImport}</div>;
-  return <div data-war-bible="V6" data-war-bible-source-sha={WAR_BIBLE_V6.sha256}>
-    <header className={styles.councilHeader}>
-      <div><p className={styles.eyebrow}>MANDATS ACTUELS · TABLE DU CONSEIL</p><h3>Préparer la guerre</h3><p>Choisissez une opération ou ouvrez les dossiers de préparation.</p></div>
+  return <div className={councilStyles.root} data-war-bible="V6" data-war-bible-source-sha={WAR_BIBLE_V6.sha256}>
+    <header className={[styles.councilHeader,councilStyles.header].join(" ")}>
+      <ClanWarConsoleArt art={activeGroup.id==="forces"?"armory-rack":activeGroup.id==="cartography"?"berth-console":activeGroup.id==="archives"?"archive-terminal":"council-table"} decorative className={councilStyles.fixture}/>
+      <div className={councilStyles.heading}><p className={styles.eyebrow}>TABLE DU CONSEIL · {activeGroup.label.toUpperCase()}</p><h3>Préparer la guerre</h3><p>Établir les mandats, préparer les détachements, consulter les archives.</p></div>
       <div className={styles.councilSourceActions}><button type="button" data-command-open="council-rules" onClick={() => setRulesOpen(true)}>Règles du conseil</button><button type="button" data-command-open="council-source" onClick={() => setSourceOpen(true)}>Source locale</button></div>
     </header>
     {!sourceOpen&&operationTransitionIssue&&<p className={styles.warning} role="status">{operationTransitionIssue}</p>}
     <nav className={styles.councilGroups} aria-label="Domaines du conseil">
       {COUNCIL_TOOL_GROUPS.map(group => <button type="button" key={group.id} data-war-tool-group={group.id} aria-pressed={activeGroup.id === group.id} onClick={() => setSection(group.tools[0][0])}><small>{group.number}</small><span>{group.label}</span></button>)}
     </nav>
-    <div className={styles.councilSubmenu}>
+    <div className={[styles.councilSubmenu,councilStyles.submenu].join(" ")}>
       <p>{activeGroup.description}</p>
       <nav className={styles.councilTools} aria-label="Outils de guerre de la Bible V6">
         {activeGroup.tools.map(([id, label, title]) => <button type="button" key={id} data-war-tool-id={id} aria-label={label} aria-pressed={section === id} onClick={() => setSection(id)}>{title}<span aria-hidden="true">{section === id ? "●" : "+"}</span></button>)}

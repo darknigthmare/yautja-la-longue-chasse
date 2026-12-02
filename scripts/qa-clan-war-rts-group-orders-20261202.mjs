@@ -44,7 +44,7 @@ try{
  browser=await chromium.launch(process.env.AUDIT_CHROME_EXECUTABLE?
   {executablePath:process.env.AUDIT_CHROME_EXECUTABLE,headless:true}:
   {channel:process.env.AUDIT_CHROME_CHANNEL||"chrome",headless:true});
- for(const viewport of [{name:"desktop",width:1280,height:900},{name:"touch-320",width:320,height:740}]){
+ for(const viewport of [{name:"desktop",width:1280,height:900},{name:"touch-390",width:390,height:844},{name:"touch-320",width:320,height:740}]){
   const context=await browser.newContext({locale:"fr-FR",viewport:{width:viewport.width,height:viewport.height},
    ...(viewport.name.startsWith("touch")?{isMobile:true,hasTouch:true}:{})});
   const page=await context.newPage();page.setDefaultTimeout(20000);
@@ -64,6 +64,29 @@ try{
   assert.deepEqual(await read(page),origin,"Fractional preview cannot change live simulation");
   await column.fill("4");assert.equal(await confirm.isEnabled(),true);
   pass(viewport.name+": fractional coordinates are refused before confirmation");
+  const grid=group.getByRole("grid",{name:"Choisir le point de rassemblement"});
+  await grid.getByTestId("rts-rally-cell-4-2").click();
+  assert.equal(await column.inputValue(),"4");assert.equal(await row.inputValue(),"2");
+  assert.deepEqual(await read(page),origin,"A trusted tactical-map click is a preview, not an order");
+  await grid.getByTestId("rts-rally-cell-4-2").focus();
+  const scrollBeforeKeyboard=await page.evaluate(()=>({x:scrollX,y:scrollY}));
+  await page.keyboard.press("ArrowRight");
+  assert.deepEqual(await page.evaluate(()=>({x:scrollX,y:scrollY})),scrollBeforeKeyboard,"Grid navigation does not scroll the document");
+  assert.ok(Number(await column.inputValue())>4,"Directional keyboard input chooses the next traversable cell");
+  assert.deepEqual(await read(page),origin,"Arrow selection must not advance a tactical tick");
+  await grid.getByTestId("rts-rally-cell-4-2").click();
+  await boxes.nth(0).uncheck();await boxes.nth(2).uncheck();
+  assert.deepEqual((await grid.getByTestId("rts-destination-badge").allTextContents()).sort(),["2","4"],
+   "Destination badges keep the actual detachment numbers for a noncontiguous group");
+  assert.deepEqual(await read(page),origin,"Selecting a smaller group is still only planning");
+  await boxes.nth(0).check();await boxes.nth(2).check();
+  pass(viewport.name+": noncontiguous group destinations keep the roster's real numbers");
+  await group.getByRole("combobox",{name:"Doctrine de rassemblement"}).selectOption("cover");
+  assert.match(await group.getByRole("status").textContent(),/position.*couvert/);
+  assert.deepEqual(await read(page),origin,"Doctrine changes are local plans only");
+  pass(viewport.name+": trusted map selection, roving keyboard and cover doctrine only preview the order");
+  const previewDestinations=await group.locator("ol li strong").allTextContents();
+  const physicalCoverCells=await grid.locator('button[data-ground="cover"]').evaluateAll(items=>items.map(item=>item.dataset.cell));
   await confirm.click();
   await page.waitForFunction(()=>Object.keys(JSON.parse(document.querySelector('[data-testid="rts-native-state"]').textContent).active.rts.orders).length===4);
   const ordered=await read(page);
@@ -71,6 +94,11 @@ try{
   assert.equal(ordered.rav,origin.rav);assert.equal(ordered.serial,origin.serial);
   assert.deepEqual(ordered.active.rts.actors,origin.active.rts.actors);
   assert.equal(new Set(Object.values(ordered.active.rts.orders).map(xy)).size,4);
+  assert.match(await page.getByTestId("fixture-feedback").textContent(),/Rassemblement ordonné/);
+  assert.deepEqual(Object.values(ordered.active.rts.orders).map(order=>order.x+":"+order.y).sort(),previewDestinations.sort(),
+   "The exact previewed cover formation reaches the actual battle orders");
+  assert.ok(Object.values(ordered.active.rts.orders).some(order=>physicalCoverCells.includes(xy(order))),
+   "The source terrain actually supplies covered destinations, rather than only a cover label");
   assert.equal(await group.getByRole("img").count(),1);
   pass(viewport.name+": one group confirmation installs four distinct destinations without an extra tick or RAV debit");
   await page.getByRole("button",{name:"Avancer un vrai tick RTS"}).click();
@@ -88,6 +116,11 @@ try{
   await page.getByRole("button",{name:"Relire l’état sérialisé"}).click();
   assert.deepEqual(await read(page),advanced);
   pass(viewport.name+": native serializer roundtrip preserves the real group orders");
+  await page.getByRole("button",{name:"Verrouiller la préparation"}).click();
+  assert.equal(await grid.locator("button:not(:disabled)").count(),0,"Every rally cell respects the same read-only state");
+  assert.deepEqual(await read(page),advanced);
+  await page.getByRole("button",{name:"Déverrouiller la préparation"}).click();
+  pass(viewport.name+": the tactical map cannot change a read-only plan or bypass the field fence");
   await group.getByRole("combobox",{name:"Ordre",exact:true}).selectOption("hold");
   const defend=group.getByRole("button",{name:"Ordonner la défense du groupe"});
   assert.equal(await defend.isEnabled(),true);await defend.click();

@@ -10,11 +10,12 @@ import {
 
 export interface WarRtsGroupPoint {x:number;y:number}
 export type WarRtsGroupOrderKind="advance"|"hold";
+export type WarRtsGroupFormation="compact"|"cover";
 export interface WarRtsGroupDestination {
  teamId:string;unitId:string;destination:WarRtsGroupPoint;route:WarRtsGroupPoint[];
 }
 export interface WarRtsGroupPlan {
- valid:boolean;message:string;kind:WarRtsGroupOrderKind;
+ valid:boolean;message:string;kind:WarRtsGroupOrderKind;formation:WarRtsGroupFormation;
  target:WarRtsGroupPoint;orders:WarRtsGroupDestination[];
 }
 const at=(point:WarRtsGroupPoint)=>point.x+","+point.y;
@@ -54,19 +55,23 @@ export function warRtsGroupRoute(
  return null;
 }
 
-/** Assign a compact, collision-free set of goals to 2-4 deployed V115 teams.
+/** Assign a collision-free set of goals to 2-4 deployed V115 teams.
+ * Cover doctrine first maximizes actual traversable cover goals within two cells.
+ * It does not invent protection, alter damage or bypass the live movement loop.
  * The matching is complete for the thirteen cells within two of the rally:
  * a greedy first choice must not strand another selected team.
  * Paths remain proposals; normal realtime combat resolves every later step. */
 export function planWarRtsGroupOrder(
  state:WarOperationsStateV115,teamIds:readonly string[],target:WarRtsGroupPoint,
- kind:WarRtsGroupOrderKind,rules:WarRulesV6,
+ kind:WarRtsGroupOrderKind,rules:WarRulesV6,formation:WarRtsGroupFormation="compact",
 ):WarRtsGroupPlan {
- const failed=(message:string):WarRtsGroupPlan=>({valid:false,message,kind,
+ const failed=(message:string):WarRtsGroupPlan=>({valid:false,message,kind,formation,
   target:target?point(target):{x:-1,y:-1},orders:[]});
  const mission=state.active,field=mission?.rts;
  if(state.sourceSha!==rules.metadata.sha256||mission?.mode!=="rts"||!field?.realtime)
   return failed("Les ordres groupés demandent une bataille RTS en temps réel.");
+ if(!["compact","cover"].includes(formation))
+  return failed("Doctrine de rassemblement inconnue.");
  if(!["advance","hold"].includes(kind)||!Array.isArray(teamIds)||
     teamIds.length<2||teamIds.length>4||new Set(teamIds).size!==teamIds.length)
   return failed("Sélectionnez de deux à quatre détachements différents.");
@@ -86,7 +91,7 @@ export function planWarRtsGroupOrder(
  const terrain=warMissionTerrainV116(mission.targetId,rules);
  if(actors.some(actor=>!validPoint(terrain,actor)||warTerrainCellBlockedV116(terrain,actor.x,actor.y)))
   return failed("Un détachement ne se trouve pas sur une case traversable.");
- if(kind==="hold")return {valid:true,kind,target:point(actors[0]),
+ if(kind==="hold")return {valid:true,kind,formation,target:point(actors[0]),
   orders:actors.map(actor=>({teamId:actor.teamId!,unitId:actor.unitId,
    destination:point(actor),route:[point(actor)]})),
   message:"Le groupe défendra ses positions actuelles ; aucun déplacement ni tour immédiat."};
@@ -102,7 +107,8 @@ export function planWarRtsGroupOrder(
   const occupied=field.actors.filter(other=>other!==actor&&other.hp>0);
   const route=warRtsGroupRoute(terrain,actor,destination,occupied);
   return route?[{teamId:actor.teamId!,unitId:actor.unitId,destination,route,
-   cost:distance(destination,target)*100+route.length-1}]:[];
+   cost:(formation==="cover"&&!terrain.cover.includes(at(destination))?2000:0)+
+    distance(destination,target)*100+route.length-1}]:[];
  }).sort((a,b)=>a.cost-b.cost||a.destination.y-b.destination.y||a.destination.x-b.destination.x));
  if(options.some(list=>list.length===0))
   return failed("Un groupe est bloqué : choisissez un autre point ou libérez le passage.");
@@ -119,17 +125,20 @@ export function planWarRtsGroupOrder(
  }
  match(0,new Set(),[],0);
  if(!best)return failed("Pas assez de positions distinctes et accessibles autour de ce point.");
- return {valid:true,kind,target:point(target),orders:best,
-  message:"Positions de rassemblement distinctes. Les équipes suivront leurs ordres pendant les prochains échanges."};
+ const covered=(best as WarRtsGroupDestination[]).filter(order=>terrain.cover.includes(at(order.destination))).length;
+ return {valid:true,kind,formation,target:point(target),orders:best,
+  message:formation==="cover"?covered+" position(s) à couvert sur "+actors.length+
+   " ; les autres restent exposées. Les trajets suivent les prochains échanges.":
+   "Positions de rassemblement distinctes. Les équipes suivront leurs ordres pendant les prochains échanges."};
 }
 
 /** One state update for the existing fenced commit owner. Never writes storage,
  * spends upkeep, advances a tick, recruits a team or grants an objective. */
 export function issueWarRtsGroupOrder(
  state:WarOperationsStateV115,teamIds:readonly string[],target:WarRtsGroupPoint,
- kind:WarRtsGroupOrderKind,rules:WarRulesV6,
+ kind:WarRtsGroupOrderKind,rules:WarRulesV6,formation:WarRtsGroupFormation="compact",
 ):WarOperationsUpdateV115 {
- const plan=planWarRtsGroupOrder(state,teamIds,target,kind,rules);
+ const plan=planWarRtsGroupOrder(state,teamIds,target,kind,rules,formation);
  if(!plan.valid)return {state,accepted:false,message:plan.message};
  if(plan.orders.every(order=>{
   const current=state.active?.rts?.orders?.[order.teamId];

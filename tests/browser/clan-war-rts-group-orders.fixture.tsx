@@ -7,7 +7,7 @@ import {
  stepWarRtsRealtimeV115,readWarOperationsV115,warMissionEligibleV115,
  type WarOperationsStateV115,
 } from "../../app/game/systems/clanWarOperationsV115";
-import {issueWarRtsGroupOrder,type WarRtsGroupPoint,type WarRtsGroupOrderKind} from "../../app/game/systems/clanWarRtsGroupOrders";
+import {issueWarRtsGroupOrder,type WarRtsGroupPoint,type WarRtsGroupOrderKind,type WarRtsGroupFormation} from "../../app/game/systems/clanWarRtsGroupOrders";
 const rules=DEFAULT_WAR_RULES_V6;
 function initial():WarOperationsStateV115{
  const origin=createWarOperationsV115(rules),ids=origin.teams.slice(0,4).map(team=>team.id);
@@ -19,8 +19,8 @@ function initial():WarOperationsStateV115{
 }
 function Fixture(){
  const [world,setWorld]=useState(initial),[blocked,setBlocked]=useState(false),[message,setMessage]=useState("");
- const issue=(ids:readonly string[],target:WarRtsGroupPoint,kind:WarRtsGroupOrderKind)=>{
-  const result=issueWarRtsGroupOrder(world,ids,target,kind,rules);
+ const issue=(ids:readonly string[],target:WarRtsGroupPoint,kind:WarRtsGroupOrderKind,formation:WarRtsGroupFormation)=>{
+  const result=issueWarRtsGroupOrder(world,ids,target,kind,rules,formation);
   setMessage(result.message);if(result.accepted)setWorld(result.state);
  };
  return <main>

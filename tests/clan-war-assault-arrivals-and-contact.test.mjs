@@ -142,3 +142,93 @@ test("a fighter engages a formation OR its bastion in the same exchange, on both
   assert((attackSide==="ally"?following.rivalBaseDamage:following.ownBaseDamage)>0);
  }
 });
+
+
+test("real short-range formations meet on the line instead of crossing simultaneously",()=>{
+ const duelist=rules.units.find(unit=>unit.id==="W3-U08");assert(duelist);
+ assert.equal(duelist.range,1);assert.equal(duelist.mobility,5);
+ const left={id:"meeting-left",teamId:"meeting-team",side:"ally",unitId:duelist.id,x:40,hp:45};
+ const right={id:"meeting-right",teamId:null,side:"rival",unitId:duelist.id,x:46,hp:45};
+ const original=JSON.stringify([left,right]);
+ const met=api.warAssaultContactV141([left,right],rules,{},1);
+ const ally=met.actors.find(actor=>actor.id===left.id),enemy=met.actors.find(actor=>actor.id===right.id);
+ assert.equal(met.shots.length,0,"Both source formations begin outside their actual five-unit range");
+ assert(ally.x>=left.x&&enemy.x<=right.x,"No group is moved backwards");
+ assert(Math.abs(enemy.x-ally.x-.5)<1e-9,"One physical half-unit line gap remains");
+ assert.equal(ally.hp,left.hp);assert.equal(enemy.hp,right.hp);
+ assert.equal(met.ownBaseDamage+met.rivalBaseDamage,0);
+ assert.equal(JSON.stringify([left,right]),original);
+ const reverse=api.warAssaultContactV141([right,left],rules,{},1);
+ assert.deepEqual(reverse.actors.toSorted((a,b)=>a.id.localeCompare(b.id)),
+  met.actors.toSorted((a,b)=>a.id.localeCompare(b.id)));
+ assert.deepEqual(reverse.advancements,met.advancements);
+ const engaged=api.warAssaultContactV141(met.actors,rules,{},2);
+ assert.equal(engaged.shots.length,2,"The next real exchange engages both groups normally");
+ assert.equal(engaged.actors.find(actor=>actor.id===left.id).x,ally.x);
+ assert.equal(engaged.actors.find(actor=>actor.id===right.id).x,enemy.x);
+});
+
+test("approaching cloak and ordinary movement cannot exchange places across the same line",()=>{
+ const duelist=rules.units.find(unit=>unit.id==="W3-U08");assert(duelist);
+ for(const distance of [3,5.01,5.5,6,6.49]){
+  const left={id:"cloak-left",teamId:"cloaked-team",side:"ally",unitId:duelist.id,
+   x:40,hp:45,assaultCloak:{active:true,energy:5}};
+  const right={id:"cloak-right",teamId:null,side:"rival",unitId:duelist.id,x:40+distance,hp:45};
+  const met=api.warAssaultContactV141([left,right],rules,{},1);
+  const ally=met.actors.find(actor=>actor.id===left.id),enemy=met.actors.find(actor=>actor.id===right.id);
+  assert(enemy.x-ally.x>=.5-1e-9,"Cloak never grants physical passage through an opposing formation");
+  assert(ally.x-left.x<=3.25+1e-9&&right.x-enemy.x<=3.25+1e-9);
+  assert.equal(met.shots.length,0,"Cloak suppresses fire without inventing a hit or a target");
+ }
+});
+
+test("meeting trajectories preserve convoy blockers and deterministic source-unit speed limits",()=>{
+ const duelist=rules.units.find(unit=>unit.id==="W3-U08");assert(duelist);
+ for(const distance of [5.01,5.5,6,6.49,7,9]){
+  const actors=[
+   {id:"rear",teamId:"rear-team",side:"ally",unitId:duelist.id,x:37,hp:45},
+   {id:"front",teamId:"front-team",side:"ally",unitId:duelist.id,x:40,hp:45},
+   {id:"opponent",teamId:null,side:"rival",unitId:duelist.id,x:40+distance,hp:45},
+  ];
+  const met=api.warAssaultContactV141(actors,rules,{},1);
+  const byId=id=>met.actors.find(actor=>actor.id===id);
+  assert(byId("rear").x<byId("front").x,"A trailing ally cannot overtake its own front");
+  assert(byId("front").x<byId("opponent").x,"The front cannot cross the opposing army");
+  for(const before of actors){
+   const after=byId(before.id);
+   assert(Math.abs(after.x-before.x)<=3.25+1e-9);
+  }
+  const reverse=api.warAssaultContactV141([...actors].reverse(),rules,{},1);
+  assert.deepEqual(reverse.actors.toSorted((a,b)=>a.id.localeCompare(b.id)),
+   met.actors.toSorted((a,b)=>a.id.localeCompare(b.id)));
+ }
+});
+
+test("a physical meeting survives the real V115 archive without new AP or source-wave receipts",()=>{
+ const initial=api.createWarOperationsV115(rules);
+ const team=initial.teams.find(team=>team.unitId==="W3-U08");assert(team);
+ const target=rules.territories.find(site=>site.id!==initial.baseId&&
+  api.warMissionEligibleV115(initial,rules,site.id,[team.id])===null);assert(target);
+ const begun=api.beginWarOperationV115(initial,"assault",target.id,[team.id],rules,1000);
+ assert.equal(begun.accepted,true,begun.message);
+ const ready={...begun.state,active:{...begun.state.active,assault:{...begun.state.active.assault,ap:100}}};
+ const deployed=api.deployAssaultUnitV115(ready,team.id,rules);assert.equal(deployed.accepted,true);
+ const member=deployed.state.active.assault.actors.find(actor=>actor.teamId===team.id);assert(member);
+ const staged={...deployed.state,active:{...deployed.state.active,assault:{
+  ...deployed.state.active.assault,actors:[{...member,x:40},
+   {id:"rival-meeting",teamId:null,side:"rival",unitId:team.unitId,x:46,hp:member.hp}],
+ }}};
+ const before=JSON.stringify(staged),loaded=restored(staged);
+ const met=api.stepAssaultV115(loaded,rules);assert.equal(met.accepted,true);
+ assert.equal(met.state.active.tick,1);assert.equal(met.state.clock,loaded.clock+1);
+ assert.equal(met.state.active.assault.ap,Math.min(100,loaded.active.assault.ap+9));
+ assert.equal(met.state.rav,loaded.rav);
+ assert.deepEqual(met.state.teams,loaded.teams);
+ assert.deepEqual(met.state.active.assault.spawnedWaves,[]);
+ const ally=met.state.active.assault.actors.find(actor=>actor.side==="ally");
+ const enemy=met.state.active.assault.actors.find(actor=>actor.side==="rival");
+ assert(ally.x<enemy.x);assert(Math.abs(enemy.x-ally.x-.5)<1e-9);
+ const archive=restored(met.state);
+ assert.deepEqual(api.stepAssaultV115(archive,rules),api.stepAssaultV115(met.state,rules));
+ assert.equal(JSON.stringify(staged),before);
+});
