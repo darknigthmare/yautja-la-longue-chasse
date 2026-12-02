@@ -31,6 +31,7 @@ import {
   CLAN_SHIP_INTERIOR_ROOMS as ROOMS,
   canClanShipInteriorTransition,
   clanShipInteriorRoomRoute,
+  clanShipInteriorCrewPoint,
   clanShipInteriorSpawn,
   freshClanShipInteriorPad,
   nearbyClanShipInteriorInteraction,
@@ -615,9 +616,9 @@ function InteriorRoom(props: ClanShipInteriorProps & {
           const recruited = save.clanShipOperations?.recruitedNpcIds.includes(npc.id) ?? false;
           // Feet stand on the raised service gallery behind the walkable floor;
           // the player cannot cross a stationary actor's authored footprint.
-          const x = roomId === 'conseil' ? 1120 : Math.min(1160, room.servicePoint.x + 180);
+          const { x, y } = clanShipInteriorCrewPoint(roomId);
           return <div key={npc.id} className={styles.crewActor} data-clan-crew={npc.id}
-            data-clan-crew-recruited={recruited} style={{ left: x, top: 500, zIndex: 500 }}>
+            data-clan-crew-recruited={recruited} style={{ left: x, top: y, zIndex: Math.round(y) }}>
             <span className={styles.crewPlatform} aria-hidden="true" />
             <HomeworldNpcSpriteV84 npcId={clanShipCrewArtIdentity(npc.id)} role={CLAN_SHIP_CREW_ART_ROLES[npc.id]} height={190} facing={-1} />
             <button type="button" className={styles.crewLabel} disabled={blocked || !props.onOperations}
