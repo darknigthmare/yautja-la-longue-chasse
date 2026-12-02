@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3013,
-  "bytes": 1299484435,
+  "bytes": 1299484474,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1330,8 +1330,8 @@
     },
     {
       "path": "app/game/HomeworldFoundationStoneV90.tsx",
-      "bytes": 1627,
-      "sha256": "eba781e31bda3a3dfb591997c7f38b1d475721c580e45cd5416d933e53dfcd40"
+      "bytes": 1621,
+      "sha256": "96d6126d07adf553c391cfe6fc1ef1c4020e07870f1b48471c5eb763f35b487b"
     },
     {
       "path": "app/game/HomeworldFurnitureV72.tsx",
@@ -6370,8 +6370,8 @@
     },
     {
       "path": "app/game/systems/homeworldFoundationStoneV90.ts",
-      "bytes": 631,
-      "sha256": "3577fc073a7415a86523a0c194c19068114ab153a82b0a286c9c146da76348e0"
+      "bytes": 676,
+      "sha256": "c4de40419691a906ba1dda33849a888335c32de582752a426b964abba931d880"
     },
     {
       "path": "app/game/systems/homeworldFoundationSupportsV112.ts",

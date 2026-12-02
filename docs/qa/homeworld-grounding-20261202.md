@@ -4,7 +4,7 @@ La correction part de main `a33d891e63d66c5b61fa9f9d85beb7fd7d695235`. Les PR #2
 
 Le compilateur de parois suit les arêtes exposées du sol et coupe chaque face au premier pavage rencontré. Les dénivelés suivent les écarts entre les étages. Les petits raccords de sol conservent leurs segments.
 
-Le support des parois bâties et naturelles utilise une zone opaque de basalte mesurée dans la source native V81. Une répétition miroir raccorde les bords de ce motif à échelle uniforme. Ce support remplit les pentes et les grandes hauteurs sous la corniche d’origine. Les tests contrôlent les pixels natifs et rastérisent les raccords réels.
+Le support des parois bâties et naturelles compose un motif de basalte extrait de la source native V81 sur un fond minéral opaque. Une répétition miroir raccorde les bords de ce motif à échelle uniforme. Ce support remplit les pentes et les grandes hauteurs sous la corniche d’origine. Les tests contrôlent les pixels natifs et rastérisent les raccords réels.
 
 Depuis le palier haut, un bord d’occlusion commun aux deux sources natives de l’ascenseur place le puits sous la terrasse. L’élévation réelle anime progressivement l’horizon pendant le trajet. Les bords des plans lointains se fondent dans l’atmosphère.
 
@@ -12,6 +12,6 @@ Douze objets de décor ont reçu des emplacements vérifiés sur leur sol, avec 
 
 La géométrie est celle d’une capitale originale du projet. Les références du dépôt concernent la pierre sombre, le métal, les volumes monumentaux, les terrasses et le spatioport. La Bible et les catalogues V77/V81 qualifient ces plans d’adaptations compatibles avec le lore. Un plan canonique reproduit à l’identique n’est pas attesté. [Guide du projet](../GAMEDEV_AGENT_GUIDE.md)
 
-Les essais de rendu utilisent le Homeworld natif dans son enveloppe desktop. Les positions initiales sont des checkpoints déclarés. Les trajets d’ascenseur, sorties de cabine, déplacements, enregistrement et reprises utilisent les commandes de jeu. Le format tactile est émulé dans Chromium. La recette attend la stabilisation du rendu et compare le DOM avant et après chaque capture. [Pilote](https://github.com/darknigthmare/yautja-la-longue-chasse/blob/386c0ba3c84a0d7780220b7d10cb3ecc167c387a/scripts/qa-homeworld-geometry-20261202.mjs)
+Les essais de rendu utilisent le Homeworld natif dans son enveloppe desktop. Les positions initiales sont des checkpoints déclarés. Les trajets d’ascenseur, sorties de cabine, déplacements, enregistrement et reprises utilisent les commandes de jeu. Le format tactile est émulé dans Chromium. La recette attend la stabilisation du rendu et compare le DOM avant et après chaque capture. [Pilote](https://github.com/darknigthmare/yautja-la-longue-chasse/blob/73ea9ddac539e5965d00f83fad74efc5aad3846a/scripts/qa-homeworld-geometry-20261202.mjs)
 
 La qualification de livraison vérifie l’inventaire courant avec son générateur officiel, les tests de géométrie, de placement et de sauvegarde, le lint de tous les fichiers modifiés et le build Next de production. Les références des captures et de la recette de livraison sont fournies dans la PR associée.
