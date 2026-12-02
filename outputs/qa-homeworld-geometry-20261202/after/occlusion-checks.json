@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "domain": "Four observed Homeworld occlusion regressions",
+  "status": "PASS_4_TARGETED_DOM_OCCLUSION_GUARDS",
+  "appSourceCommit": "d285ce1c0dc559d0b14f62ac377e940dabee5bba",
+  "sourceCommit": "d285ce1c0dc559d0b14f62ac377e940dabee5bba",
+  "driver": {
+    "file": "scripts/qa-homeworld-geometry-20261202.mjs",
+    "bytes": 28176,
+    "sha256": "cabedf5c2442699ceb3ef5dd22f6c90c6c5f5712d4e3e94f8d574d89d138f66e",
+    "status": "present"
+  },
+  "scope": "Four DOM depth/fading guards against the previously observed boarding and descent defects, two viewports. Requires a passed native journey receipt. PNG visual review remains separate; no artistic or canon certificate.",
+  "prerequisites": {
+    "recipePassed": true,
+    "bothJourneys": true,
+    "fourteenQualifiedFrames": true
+  },
+  "checks": [
+    {
+      "name": "lift-return keeps the hunter above the cabin in the real boarding zone",
+      "status": "PASS",
+      "detail": {
+        "file": "lift-return-upper-return-to-landing.png",
+        "sha256": "3ec3c4f630f0e8042a947f3923a481cc54e38a60b1c520400b7d08c0e3463e71",
+        "actor": {
+          "x": 3250,
+          "y": 2346,
+          "level": "+1"
+        },
+        "physical": {
+          "level": "+1",
+          "elevation": 520,
+          "transit": null,
+          "liftPosition": 1
+        },
+        "heroZ": "1439",
+        "cabinZ": "1438"
+      }
+    },
+    {
+      "name": "lift-return fades the covering ground-floor facade during real descent",
+      "status": "PASS",
+      "detail": {
+        "file": "lift-return-transit-to-0.png",
+        "sha256": "741b2660251a25db872e2db911c89ab166b0ec748556d63dc152e2bfbc65c0d0",
+        "physical": {
+          "level": "+1",
+          "elevation": 304.765,
+          "transit": "clan-lift",
+          "liftPosition": 0.5861
+        },
+        "building": "clan-lodge",
+        "occluded": "true"
+      }
+    },
+    {
+      "name": "lift-return-touch keeps the hunter above the cabin in the real boarding zone",
+      "status": "PASS",
+      "detail": {
+        "file": "lift-return-touch-upper-return-to-landing.png",
+        "sha256": "a5e0164d0eab24a0444405945ec54e605d9ccd4905a75b93985b4b622f5f9509",
+        "actor": {
+          "x": 3250,
+          "y": 2346,
+          "level": "+1"
+        },
+        "physical": {
+          "level": "+1",
+          "elevation": 520,
+          "transit": null,
+          "liftPosition": 1
+        },
+        "heroZ": "1439",
+        "cabinZ": "1438"
+      }
+    },
+    {
+      "name": "lift-return-touch fades the covering ground-floor facade during real descent",
+      "status": "PASS",
+      "detail": {
+        "file": "lift-return-touch-transit-to-0.png",
+        "sha256": "16802327548cb5926b16fb7c07e1572e2575ac810570d9dc36b517ee40f684f4",
+        "physical": {
+          "level": "+1",
+          "elevation": 308.383,
+          "transit": "clan-lift",
+          "liftPosition": 0.593
+        },
+        "building": "clan-lodge",
+        "occluded": "true"
+      }
+    }
+  ]
+}
