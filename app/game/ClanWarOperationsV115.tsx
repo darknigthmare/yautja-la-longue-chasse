@@ -141,6 +141,12 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   const [commandPanel,setCommandPanel]=useState<"briefing"|"recruitment"|"medical"|"reports"|"archive"|null>(null);
   const [briefingStep,setBriefingStep]=useState<"mode"|"target"|"teams">("mode");
   const [hydrated,setHydrated]=useState(false),[blocked,setBlocked]=useState(false);
+  const [heroTerminalPendingV116,setHeroTerminalPendingV116]=useState(false);
+  function heroTerminalPendingChangeV116(pending:boolean){
+    setHeroTerminalPendingV116(pending);
+    // Fence a direct host exit in the same event that observed native death/finish.
+    if(pending)onHeroExitReadyChange?.(false);
+  }
   const [storageIssue,setStorageIssue]=useState(""),[message,setMessage]=useState("Choisissez votre théâtre, vos équipes, puis le type d'opération.");
   const [mode,setMode]=useState<WarMissionModeV115>(initialScenarioId?"rts":"assault"),[focus,setFocus]=useState<OuterFocusV115>("recon");
   const [nativeAction,setNativeAction]=useState(false);
@@ -539,7 +545,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     onHeroInputOwnerChange?.(heroOwnsInputV116);
     return()=>onHeroInputOwnerChange?.(false);
   },[onHeroInputOwnerChange,heroOwnsInputV116]);
-  const heroExitReadyV116=!current?.hero||current.hero.suspended;
+  const heroExitReadyV116=(!current?.hero||current.hero.suspended)&&!heroTerminalPendingV116;
   useEffect(()=>{
     onHeroExitReadyChange?.(heroExitReadyV116);
     return()=>onHeroExitReadyChange?.(true);
@@ -703,7 +709,8 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       {current.hero&&<ClanWarHeroActionV116 run={current.hero}
         targetName={rules.territories.find(site=>site.id===current.targetId)?.name??current.targetId}
         enabled={active&&hydrated&&!blocked&&commandPanel===null} onCommand={heroCommandV116}
-        onSound={onHeroSound} onMusicContext={onHeroMusicContext}/>}
+        onSound={onHeroSound} onMusicContext={onHeroMusicContext}
+        onTerminalPendingChange={heroTerminalPendingChangeV116}/>}
       {assault && <div data-war-field-mode="assault">
         <ClanWarFieldSprite id={assault.ownBase<40?"barrier-damaged":"barrier-intact"}
           label="Illustration originale du bastion : aucun nouvel obstacle de collision" size={72}/>

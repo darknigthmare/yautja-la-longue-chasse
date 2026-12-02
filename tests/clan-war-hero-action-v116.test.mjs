@@ -240,3 +240,96 @@ for(const kind of ["checkpoint","death","finish"]){
     assert.equal(nativeUpdate.accepted,true);
   });
 }
+
+
+/** Reuse the production queue and its parent exit predicate. These are synthetic
+ * native callbacks testing durable ownership, not a played native victory. */
+const runnerSource=await readFile("app/game/ClanWarHeroActionV116.tsx","utf8");
+const nativeQueueStart=runnerSource.indexOf("  const send=(body:");
+const nativeQueueEnd=runnerSource.indexOf("  const checkpoint=",nativeQueueStart);
+assert(nativeQueueStart>=0&&nativeQueueEnd>nativeQueueStart);
+const terminalOwnerStart=parentSource.indexOf("  function heroTerminalPendingChangeV116(");
+const terminalOwnerEnd=parentSource.indexOf("\n  const [storageIssue",terminalOwnerStart);
+const nativeExitPredicate=parentSource.match(/const heroExitReadyV116=([^;]+);/)?.[1];
+assert(terminalOwnerStart>=0&&terminalOwnerEnd>terminalOwnerStart&&nativeExitPredicate,
+  "The actual terminal ownership and host exit guard must be identifiable");
+const nativeQueueCode=transformSync(`export function createNativeQueue(onCommand,onTerminalPendingChange,initialRun){
+  const alive={current:true},failed={current:false},terminal={current:false};
+  const sequence={current:initialRun.sequence},queue={current:Promise.resolve()};
+  const frozen={run:initialRun},commandRef={current:onCommand},terminalPendingRef={current:onTerminalPendingChange};
+  const presentation=[];
+  const setHalted=value=>presentation.push(["halted",value]),setFeedback=value=>presentation.push(["feedback",value]);
+  ${runnerSource.slice(nativeQueueStart,nativeQueueEnd)}
+  return {send,settled(){return queue.current;},unmount(){alive.current=false;},presentation};
+}
+export function createNativeExitOwner(){
+  let heroTerminalPendingV116=false;
+  const notifications=[];
+  const setHeroTerminalPendingV116=value=>{heroTerminalPendingV116=value;};
+  const onHeroExitReadyChange=value=>notifications.push(value);
+  ${parentSource.slice(terminalOwnerStart,terminalOwnerEnd)}
+  return {observe:heroTerminalPendingChangeV116,ready(current){return ${nativeExitPredicate};},notifications};
+}`,{loader:"ts",format:"esm",target:"es2022"}).code;
+const {createNativeQueue,createNativeExitOwner}=await import("data:text/javascript;base64,"+Buffer.from(nativeQueueCode).toString("base64"));
+for(const kind of ["death","finish"]){
+  test("an already observed native "+kind+" drains after a preceding checkpoint suspends and unmounts its canvas",
+    {timeout:3000},async()=>{
+    const opened=begin(),originalWorld=opened.world,campaignBefore=JSON.stringify(opened.save);
+    let world=originalWorld,releaseCheckpoint,releaseTerminal,checkpointConfirmed,terminalStarted;
+    const checkpointDelay=new Promise(resolve=>{releaseCheckpoint=resolve;});
+    const terminalDelay=new Promise(resolve=>{releaseTerminal=resolve;});
+    const checkpointReady=new Promise(resolve=>{checkpointConfirmed=resolve;});
+    const terminalReady=new Promise(resolve=>{terminalStarted=resolve;});
+    const owner=createNativeExitOwner(),calls=[];
+    const queue=createNativeQueue(async command=>{
+      calls.push(command);
+      if(command.type==="checkpoint"){
+        await checkpointDelay;
+        // The real parent forces an established checkpoint suspended when its host is inactive.
+        const update=api.commandWarHeroActionV116(world,{...command,suspended:true},rules);
+        assert(update.accepted,update.message);world=update.state;
+        queue.unmount();checkpointConfirmed();
+        return {accepted:true,message:update.message};
+      }
+      terminalStarted();
+      await terminalDelay;
+      const update=api.commandWarHeroActionV116(world,command,rules);
+      assert(update.accepted,update.message);world=update.state;
+      return {accepted:true,message:update.message};
+    },owner.observe,world.active.hero);
+    queue.send({type:"checkpoint",payload:syntacticCheckpointFixture(world),now:stamp+2000,suspended:false});
+    queue.send(kind==="death"?{type:"death"}:{type:"finish",result:syntheticResult(world)});
+    assert.equal(owner.ready(world.active),false);
+    assert.deepEqual(owner.notifications,[false],"Terminal observation fences a direct parent exit synchronously");
+    releaseCheckpoint();
+    await checkpointReady;await terminalReady;
+    assert.equal(world.active.hero.suspended,true);
+    assert.equal(world.active.hero.sequence,1);
+    assert.equal(owner.ready(world.active),false,"A durable earlier suspension cannot release the pending terminal event");
+    assert.deepEqual(calls.map(command=>command.type),["checkpoint",kind]);
+    assert.equal(calls[1].expectedSequence,1,"The detached queue retains the acknowledged protocol sequence");
+    releaseTerminal();await queue.settled();
+    assert.equal(world.active,null);assert.equal(world.reports.length,1);
+    assert.equal(world.reports[0].outcome,kind==="death"?"defeat":"victory");
+    assert.equal(owner.ready(world.active),true);
+    assert.deepEqual(queue.presentation,[],"Detached queue settlement cannot update the unmounted React view");
+    assert.equal(JSON.stringify(opened.save),campaignBefore);
+    assert(api.readWarOperationsV115(JSON.stringify(world),rules));
+    assert.equal(api.commandWarHeroActionV116(world,calls[1],rules).accepted,false,"The terminal receipt still settles once");
+    const member=world.teams.find(team=>team.id===opened.teamId).members[0];
+    if(kind==="death")assert.equal(member.status,"wounded");
+    else assert.equal(member.xp,Math.min(rules.parameters.xp_transaction_cap,rules.parameters.xp_hero));
+  });
+}
+test("a genuinely refused native checkpoint halts the detached queue and releases its pending terminal owner",async()=>{
+  const {world}=begin(),owner=createNativeExitOwner(),calls=[];
+  const queue=createNativeQueue(async command=>{
+    calls.push(command.type);return {accepted:false,message:"Foreign archive changed"};
+  },owner.observe,world.active.hero);
+  queue.send({type:"checkpoint",payload:syntacticCheckpointFixture(world),now:stamp+2000,suspended:false});
+  queue.send({type:"death"});queue.unmount();
+  await queue.settled();
+  assert.deepEqual(calls,["checkpoint"],"A true archive refusal must not be bypassed by a queued terminal command");
+  assert.equal(owner.ready({hero:{suspended:true}}),true);
+  assert.deepEqual(queue.presentation,[]);
+});
