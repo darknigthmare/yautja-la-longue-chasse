@@ -333,3 +333,81 @@ test("a genuinely refused native checkpoint halts the detached queue and release
   assert.equal(owner.ready({hero:{suspended:true}}),true);
   assert.deepEqual(queue.presentation,[]);
 });
+
+
+/** Execute the real Bible context callbacks with controlled File.text() timing.
+ * Only React setters are replaced by synchronous observation sinks; the private
+ * source parser and the imported source data are the production implementations. */
+const bibleContextSource=await readFile("app/game/ClanWarBibleV6Panel.tsx","utf8");
+const contextBridgeStart=bibleContextSource.indexOf("  const reportHeroExitReadyV116=useCallback(");
+const contextBridgeEnd=bibleContextSource.indexOf("  const [rulesGeneration",contextBridgeStart);
+const contextResetStart=bibleContextSource.indexOf("  function resetForRules(");
+const contextHandlersEnd=bibleContextSource.indexOf("  function numberInput(",contextResetStart);
+assert(contextBridgeStart>=0&&contextBridgeEnd>contextBridgeStart&&contextResetStart>=0&&contextHandlersEnd>contextResetStart);
+const bibleContextCode=transformSync(`export function createBibleContext(api,initialPilot=null){
+  const DEFAULT_WAR_RULES_V6=api.DEFAULT_WAR_RULES_V6,WAR_PRIVATE_IMPORT_MAX_BYTES_V6=api.WAR_PRIVATE_IMPORT_MAX_BYTES_V6;
+  const parsePrivateWarRulesV6=api.parsePrivateWarRulesV6;
+  const heroExitReadyRef={current:true},importTicket={current:0},useCallback=callback=>callback;
+  let requestedRtsPilot=initialPilot;
+  const state={privateRules:null,importName:"",importError:"",busy:false,generation:0,pilot:initialPilot,section:"dossiers",issue:"",resets:0};
+  const notifications=[];
+  const onHeroExitReadyChange=value=>notifications.push(value);
+  const setPrivateRules=value=>{state.privateRules=value;},setImportName=value=>{state.importName=value;};
+  const setImportError=value=>{state.importError=value;},setImportBusy=value=>{state.busy=value;};
+  const setRulesGeneration=value=>{state.generation=typeof value==="function"?value(state.generation):value;};
+  const setRequestedRtsPilot=value=>{requestedRtsPilot=value;state.pilot=value;},setSection=value=>{state.section=value;};
+  const setOperationTransitionIssue=value=>{state.issue=value;};
+  const setHypothesis=value=>{state.hypothesis=value;state.resets++;};
+  const setFromId=value=>{state.fromId=value;},setToId=value=>{state.toId=value;};
+  const setCommandPoints=value=>{state.commandPoints=value;},setClosed=value=>{state.closed=value;};
+  const setRouteCargo=value=>{state.routeCargo=value;},setQuery=value=>{state.query=value;};
+  const setSheet=value=>{state.sheet=value;},setPage=value=>{state.page=value;},setEntryId=value=>{state.entryId=value;};
+  ${bibleContextSource.slice(contextBridgeStart,contextBridgeEnd)}
+  ${bibleContextSource.slice(contextResetStart,contextHandlersEnd)}
+  return {state,notifications,report:reportHeroExitReadyV116,load:loadPrivateRules,clear:clearPrivateRules,open:openOperationsPilotV116,ticket:importTicket};
+}`,{loader:"ts",format:"esm",target:"es2022"}).code;
+const {createBibleContext}=await import("data:text/javascript;base64,"+Buffer.from(bibleContextCode).toString("base64"));
+const privateRulesText=JSON.stringify({...rules.metadata,entries:rules.entries});
+assert(api.parsePrivateWarRulesV6(JSON.parse(privateRulesText)).rules,"The controlled file uses a genuinely valid production private source");
+function contextFile(text=()=>Promise.resolve(privateRulesText)){return {name:"clan-war-v6-source-private.json",size:Buffer.byteLength(privateRulesText),text};}
+test("a live native raid refuses a private rules import before any file read or key replacement",async()=>{
+  const context=createBibleContext(api);context.report(false);
+  let reads=0;
+  await context.load(contextFile(async()=>{reads++;return privateRulesText;}));
+  assert.equal(reads,0);assert.equal(context.state.generation,0);assert.equal(context.ticket.current,0);
+  assert.equal(context.state.privateRules,null);assert.equal(context.state.busy,false);
+  assert.match(context.state.issue,/Suspendre et sauvegarder/);assert.deepEqual(context.notifications,[false]);
+});
+test("a raid resumed during File.text keeps the existing rules and key when the asynchronous import returns",async()=>{
+  const context=createBibleContext(api);let release;
+  const text=new Promise(resolve=>{release=resolve;});
+  const pending=context.load(contextFile(()=>text));
+  assert.equal(context.state.busy,true);assert.equal(context.ticket.current,1);
+  context.report(false);release(privateRulesText);await pending;
+  assert.equal(context.state.generation,0);assert.equal(context.state.privateRules,null);
+  assert.equal(context.state.importName,"");assert.equal(context.state.resets,0);
+  assert.equal(context.state.busy,false);assert.match(context.state.issue,/Suspendre et sauvegarder/);
+});
+test("the Bible guards source removal and a different RTS key while permitting navigation to the same operation",()=>{
+  const context=createBibleContext(api,"W3-RTS01");context.report(false);
+  context.clear();assert.equal(context.state.generation,0);assert.equal(context.ticket.current,0);
+  context.open(null);assert.equal(context.state.pilot,"W3-RTS01");assert.equal(context.state.section,"dossiers");
+  assert.match(context.state.issue,/Suspendre et sauvegarder/);
+  context.open("W3-RTS01");assert.equal(context.state.section,"missions");assert.equal(context.state.generation,0);
+  context.report(true);context.open(null);
+  assert.equal(context.state.pilot,null);assert.equal(context.state.issue,"");
+  assert.deepEqual(context.notifications,[false,true]);
+});
+test("confirmed suspension allows real private rules parsing and removal, while cancelled file reads remain cancelled",async()=>{
+  const context=createBibleContext(api);await context.load(contextFile());
+  assert.equal(context.state.generation,1);assert.equal(context.state.resets,1);
+  assert.equal(context.state.privateRules.metadata.sha256,rules.metadata.sha256);
+  assert.equal(context.state.importName,"clan-war-v6-source-private.json");
+  assert.equal(context.state.busy,false);assert.equal(context.state.importError,"");
+  let release;const delay=new Promise(resolve=>{release=resolve;});
+  const pending=context.load(contextFile(()=>delay));assert.equal(context.state.busy,true);
+  context.clear();assert.equal(context.state.privateRules,null);assert.equal(context.state.generation,2);
+  release(privateRulesText);await pending;
+  assert.equal(context.state.privateRules,null);assert.equal(context.state.generation,2);
+  assert.equal(context.state.importName,"");assert.equal(context.state.busy,false);
+});
