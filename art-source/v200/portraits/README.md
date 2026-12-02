@@ -29,19 +29,19 @@ Les chemins V84 du tableau sont relatifs à `public/game/homeworld/v84/npcs/`. L
 | `clan-healer` | `healer/20.png` | La soigneuse consulte son medicomp, visage découvert. Le masque est accroché à la sangle. Deux plumes noires sont liées aux appendices. |
 | `arena-steward` | `arena-steward/17.png` | Biomasque lourd, épaulières à lames superposées et deux dents attachées aux anneaux de la tenue ocre. |
 | `rite-keeper` | `rite-keeper/03.png` | Les cornes sont liées à la plaque du masque par des attaches métalliques. La cendre grise marque l’épaule du manteau prune. |
-| `hunt-king` | Atlas V72, cellule 0, rectangle (0, 0, 384, 512) | La couronne de l’Ancien prend la forme de reliefs intégrés à la plaque de bronze. Le manteau conserve ses trophées. Un crâne xénomorphe se dessine au fond. L’attribution à une reine reste à confirmer. |
+| `hunt-king` | Atlas V72, cellule 0, rectangle (0, 0, 384, 512) | La couronne de l’Ancien prend la forme de reliefs intégrés à la plaque de bronze. Le manteau conserve ses trophées. Au mur, la large crête ajourée du crâne de reine reprend la silhouette du [trophée de reine du catalogue](../../../public/game/assets/v16/franchise-trophies/franchise-avp-jaguar-queen-skull.webp). |
 
 ## Cinq portraits de dialogue redessinés pour le vaisseau
 
 Le navire associe chaque membre à `clanShipCrewArtIdentity`, à un rôle de `app/game/clanShipCrew.ts` et à un dessin V84. Les bustes précédents combinaient ce dessin et un décor de `public/game/clan-ship/interiors/`. Les cinq nouvelles illustrations reprennent le cadrage, les vêtements, les accessoires et les couleurs de ces bustes. Les expressions changent pour les conversations au poste. Les acteurs en pied V84 conservent leur dessin propre.
 
-| Portrait | Dessin V84 et décor du buste précédent | Détail visible dans le nouveau portrait | Élément du costume V202 encore à illustrer ou à confirmer |
-|---|---|---|---|
-| `crew-ash-scar` · Dhar’sek | `instructor/01.png` · `entrainement-v1.webp` | Balafre sur la joue découverte, mandibules repliées et sangle gravée | Masque balafré et patine de cendre |
-| `crew-star-watch` · Osh’veli | `dock-officer/13.png` · `conseil-v1.webp` | Peau cuivrée, menton relevé et écharpe en travers du torse | Lentilles bleutées et cartes stellaires |
-| `crew-iron-claw` · Korr’dhak | `forge-master/05.png` · `armurerie-v1.webp` | Tablier de travail et pièce d’armurerie tenue en main | Gantelets massifs |
-| `crew-black-suture` · Nha’serk | `healer/07.png` · `soins-v1.webp` | Mandibules rapprochées, étoffe crème et turquoise, fioles portées en bandoulière | Medicomp et sutures |
-| `crew-threshold-guard` · Thar’zek | `guard/10.png` · `hangar-v1.webp` | Appendices clairs, cuirasse à écailles et hampe tenue verticale | Armure lourde de sas |
+| Portrait | Dessin V84 et décor du buste précédent | Équipement et geste visibles en dialogue |
+| --- | --- | --- |
+| Dhar’sek · `crew-ash-scar` | `instructor/01.png` · `entrainement-v1.webp` | Visage découvert, masque balafré et cendre sur la tenue d’entraînement. |
+| Osh’veli · `crew-star-watch` | `dock-officer/13.png` · `conseil-v1.webp` | L’optique bleutée et la carte stellaire apparaissent ensemble dans le portrait du navigateur. |
+| Korr’dhak · `crew-iron-claw` | `forge-master/05.png` · `armurerie-v1.webp` | Ses deux gantelets articulés tiennent une plaque d’armure incurvée par les bords. |
+| Nha’serk · `crew-black-suture` | `healer/07.png` · `soins-v1.webp` | Le medicomp ouvert contient une ampoule. Ses fioles turquoise et la suture sur son épaule restent visibles. |
+| Thar’zek · `crew-threshold-guard` | `guard/10.png` · `hangar-v1.webp` | Le garde tient sa hampe au seuil. Les plaques articulées du plastron et des épaulières laissent libres le cou et la main. |
 
 Les têtes de tournage de *Predator* montrent le front, l’implantation des appendices et l’articulation du visage découvert. Richard Landon, qui a construit la tête mécanique, décrit les deux paires de mandibules. Les portraits replient ces mandibules autour de la bouche pour montrer les membres du clan en conversation. Leurs couleurs, leurs vêtements et leur expression au poste appartiennent au jeu. [Photographies de Stan Winston Studio](https://www.stanwinstonschool.com/blog/predator-30th-anniversary-behind-the-scenes) · [Entretien avec Richard Landon](https://www.conancompletist.com/eatersofthedead/interviews/landon.htm)
 
