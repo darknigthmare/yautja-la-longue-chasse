@@ -68,7 +68,7 @@ jobs:
            await Promise.all(sessions.map(session=>session.send("Emulation.setFocusEmulationEnabled",{enabled:false})));
            await activate(a,"true-false-A-front");await activate(b,"true-false-B-front");
            const flags=await browserSession.send("Browser.getBrowserCommandLine");results.browserArguments=flags.arguments.filter(arg=>/focus|headless|background|occlu|automation/.test(arg));
-           const source=fs.readFileSync("node_modules/playwright-core/lib/server/chromium/crPage.js","utf8"),at=source.indexOf("Emulation.setFocusEmulationEnabled");
+           const candidates=["node_modules/playwright-core/lib/server/chromium/crPage.js","node_modules/playwright-core/lib/coreBundle.js"],installed=candidates.find(file=>fs.existsSync(file)),source=installed?fs.readFileSync(installed,"utf8"):"",at=source.indexOf("Emulation.setFocusEmulationEnabled");
            results.installedFocusSnippet=at>=0?source.slice(Math.max(0,at-200),at+250):"not-found";
            assert.equal(results.playwrightVersion,"1.63.0");
            const real=results.scenarios.filter(row=>/false.*front$/.test(row.label));
