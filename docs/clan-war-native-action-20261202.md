@@ -36,10 +36,14 @@ vérifie aussi le contenu complet de son snapshot avant de reprendre.
 Un panneau de commandement met en pause la même instance native, arrête ses entrées,
 conserve sa position/HP et transmet un checkpoint. Fermer le panneau ne relance pas
 automatiquement la simulation : le chasseur reprend depuis la pause native.
-Quitter la vue transforme le dernier checkpoint confirmé en suspension, sans nouveau coût.
+Quitter le conseil requiert une suspension durable ou un repli. La garde de sortie protège aussi
+les changements de règles et de théâtre qui remplaceraient l'instance des opérations, y compris
+une lecture de fichier encore en attente. Aucun nouveau coût n'est débité pour la reprise.
 Les callbacks terminaux et checkpoints d’un mandat établi peuvent clôturer leur propre
-transaction lorsqu’une vue vient de devenir inactive ; ils ne peuvent lancer ni reprendre
-une nouvelle mission depuis une vue cachée.
+transaction lorsqu’une vue vient de devenir inactive. La file déjà émise continue après le
+démontage interne du terrain : la séquence avance après chaque reçu et une mort ou fin déjà
+observée bloque la sortie jusqu'à sa réponse durable. Les refus d'archive restent bloquants.
+Ces callbacks ne peuvent lancer ni reprendre une nouvelle mission depuis une vue cachée.
 
 ## Vérification et limites
 
@@ -49,8 +53,9 @@ y sont synthétiques : ils ne constituent pas une preuve d’extraction dans le 
 
 `tests/browser/clan-war-hero-v116.fixture.tsx` monte les vrais composants, Web Locks et
 registre IDB avec un personnage de campagne synthétique explicitement identifié.
-Le script navigateur produit sa propre attestation de portée. Les résultats restent à
-lier au commit réellement exécuté ; aucun succès de navigateur n’est inféré du code seul.
+Le script navigateur produit sa propre attestation de portée. Le [bilan de qualification](qa/clan-war-sprites-integration-20261202.md)
+lie les résultats au commit exécuté, au vrai parcours GameClient et au classeur de suivi.
+L'entrée et la reprise natives restent distinctes d'une mission achevée.
 
 Ce lot ne livre pas un serveur de guerre multijoueur, toutes les scènes W3/W5 ni une
 certification artistique ou canonique 1:1. L’exercice local est un socle pour la partie

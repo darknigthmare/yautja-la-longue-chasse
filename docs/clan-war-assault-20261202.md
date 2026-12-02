@@ -1,6 +1,7 @@
 # Assaut de clans et silhouettes natives — 2 décembre 2026
 
 Base : `0a56eb56ed0a59a531c86ce228523ef9488e6b88`.
+Code intégré observé : `790a527257482179c157e15f0453bb028dcaacc6`.
 
 ## Raccord artistique
 
@@ -31,6 +32,22 @@ Le statut original `generated-candidate` et les réserves de cadrage du
 manifeste sont conservés. Une pose fixe déplacée par la simulation reste
 une pose fixe.
 
+Le raccord est présent dans les deux champs de bataille du panneau autonome
+`ClanWarOperationsV115` : la ligne d'assaut et la grille RTS V115. Les acteurs
+conservent leurs identifiants, leurs coordonnées de simulation et leur santé.
+Leur silhouette native est ancrée au sol ; les côtés allié et adverse utilisent
+respectivement les sources droite et gauche. La grille RTS garde ses cases,
+ses objectifs et ses commandes clavier. Un profil de source non reconnu
+conserve une représentation tactique explicite.
+
+Le commandement RTS propose également des ordres groupés pour deux à quatre
+détachements réellement présents. Le point de rassemblement attribue des
+destinations distinctes et accessibles ; l'ordre de défense conserve leurs
+positions actuelles. La confirmation écrit un seul état, sans déplacer
+immédiatement les acteurs ni avancer le combat. Les prochains ticks réels
+exécutent les déplacements et les échanges. Les ordres persistent dans
+l'archive V115 et restent soumis au verrou d'écriture du panneau.
+
 ## Renforts différés et défense du bastion
 
 Deux défauts du combat latéral sont corrigés :
@@ -59,13 +76,14 @@ passent par leurs propriétaires existants.
 
 ## Intégration et vérification
 
-Les fichiers centraux sont détenus par l'agent d'intégration.
-`production/clan-assault-20261202/integration-patches.json` fournit huit
-remplacements à ancre unique : modèle, validation, tick, import et rendu
-du panneau. Ils doivent être appliqués une seule fois après intégration
-des fichiers propres ; ce document n'affirme pas qu'ils sont déjà appliqués.
+Le modèle, son lecteur d'archive, le tick d'assaut et les deux rendus du
+panneau sont intégrés. Les renforts différés utilisent
+`clanWarAssaultWaveQueueV115.ts` ; la priorité de l'échange est résolue dans
+`clanWarAssaultContactV141.ts`. Le rendu commun repose sur
+`ClanWarUnitSprite.tsx` et la projection
+`app/game/data/clanWarUnitSprites.json`.
 
-Tests ajoutés :
+Régressions propres à ce lot :
 
 - `tests/clan-war-unit-sprites.test.mjs` : correspondance des 30 identités,
   60 cellules et dix fichiers, empreintes et alpha natifs, échelle commune,
@@ -74,15 +92,23 @@ Tests ajoutés :
   à l'entrée, plafond de sept groupes, arrivée après libération d'une place,
   conservation du budget, reprise sérialisée, admission des anciennes
   archives et priorité de cible symétrique aux deux bastions.
+- `tests/clan-war-four-modes-pr57-v144.test.mjs` : l'écran du bastion
+  dépense toujours 16 AP et absorbe exactement six points d'une véritable
+  frappe. Le défenseur reste près de sa base, hors de portée de l'attaquant
+  de mêlée ; le scénario ne dépend plus d'un double coup sur formation
+  et fortification.
+- `tests/clan-war-rts-group-orders.test.mjs` : destinations distinctes,
+  trajets bornés, confirmation atomique, mouvement au tick suivant,
+  reprise sérialisée et refus des groupes indisponibles.
 
-Commande prévue après application des fragments centraux :
+Commande de régression ciblée :
 
 ```sh
-node --experimental-strip-types --test --test-concurrency=1 tests/clan-war-unit-sprites.test.mjs tests/clan-war-assault-arrivals-and-contact.test.mjs tests/clan-war-four-modes-v141.test.mjs tests/clan-war-assault-special-v117.test.mjs tests/clan-war-assault-replay-v115.test.mjs tests/clan-war-assault-coop-v115.test.mjs
+node --experimental-strip-types --test --test-concurrency=1 tests/clan-war-unit-sprites.test.mjs tests/clan-war-assault-arrivals-and-contact.test.mjs tests/clan-war-four-modes-v141.test.mjs tests/clan-war-four-modes-pr57-v144.test.mjs tests/clan-war-assault-special-v117.test.mjs tests/clan-war-assault-replay-v115.test.mjs tests/clan-war-assault-coop-v115.test.mjs tests/clan-war-rts-group-orders.test.mjs
 ```
 
-Le contrôle nécessite les dix PNG et le manifeste historique. L'environnement
-sélectionné a échoué au démarrage ; aucune exécution locale ni interaction
-navigateur n'est déclarée. La qualification de l'intégration doit exécuter
-ces tests, le lint et le build, puis inspecter les silhouettes dans les
-vrais panneaux d'assaut et RTS, sur ordinateur et mobile.
+Le contrôle nécessite les dix PNG et le manifeste historique. La sélection complète,
+les vrais parcours d'assaut et de RTS sur ordinateur/mobile, leurs empreintes et leurs
+limites sont identifiés dans le [bilan de qualification](qa/clan-war-sprites-integration-20261202.md)
+et dans `production/CLAN_WAR_SPRITES_20261202.xlsx`. Les échecs des recettes antérieures
+y restent consultables ; aucun PASS n'est déduit de la présence du code.
