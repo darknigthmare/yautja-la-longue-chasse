@@ -78,6 +78,19 @@ export const ARRIVAL_SPRITES = Object.freeze({
   },
 });
 
+/** Local axes in the full 1536 × 1024 dorsal art, measured tail to nose.
+ * Only these surface-capable hulls have a matching dedicated artwork family. */
+export const ARRIVAL_DESCENT_HEADINGS: Readonly<Partial<Record<ShipId, number>>> = {
+  'classic-predator-spaceship': -19,
+  'avpr-scout-ship': -22,
+  'feral-spaceship': -15,
+  'fugitive-spaceship': -15,
+  'upgrade-spaceship': -18,
+  'wolf-ship': -23,
+};
+
+export const ARRIVAL_POD_REAR_HEADING = -17;
+
 /** Independent parts and two genuinely separate vapor phases; originals remain in V1. */
 export const ARRIVAL_COMPLETION_ART = Object.freeze({
   podDoor: '/game/planet-arrival/v2/pod-hatch.webp',

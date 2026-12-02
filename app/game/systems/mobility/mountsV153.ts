@@ -452,7 +452,7 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     if (command.type === 'adopt') {
       const cost = KHA_RHA_ADOPTION_MARKS_V153;
       if (profile.id !== 'kha_rha') return refuse('L’élevage ne propose pas cette monture à l’adoption.');
-      if (command.expectedCost !== cost || marks < cost || state.spentMarks + cost > 1e9) return refuse('Devis périmé ou marques insuffisantes pour l’adoption.');
+      if (command.expectedCost !== cost || marks < cost || state.spentMarks + cost > 1e9) return refuse('Estimation périmée ou marques insuffisantes pour l’adoption.');
       marks -= cost;
       state.spentMarks += cost;
       proof.adoptionMarks = cost;
@@ -519,7 +519,7 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     const m = state.mounts.find(v => v.id === command.mountId);
     if (!m) return refuse('Monture non recrutée.');
     const cost = mountCareQuoteV153(state, m.id);
-    if (cost === null || cost !== command.expectedCost || cost > marks || state.spentMarks + cost > 1e9) return refuse('Soins inutiles, séance ouverte, devis périmé ou marques insuffisantes.');
+    if (cost === null || cost !== command.expectedCost || cost > marks || state.spentMarks + cost > 1e9) return refuse('Soins inutiles, séance ouverte, estimation périmée ou marques insuffisantes.');
     marks -= cost; state.spentMarks += cost;
     m.injury = 0; m.fatigue = 0;
     message = 'Soins et repos confirmés : blessures et fatigue traitées. Aucun BOND gratuit ; ce n’est pas une réparation mécanique.';

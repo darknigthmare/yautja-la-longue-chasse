@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none" stroke-linecap="square" stroke-linejoin="bevel">
+ <defs><path id="mark" d="M11 22V16H21 M43 16H53V22 M11 42V48H21 M43 48H53V42 M15 32 23 26 32 23 41 26 49 32 40 38 32 41 23 38Z M32 28 36 32 32 36 28 32Z"/></defs>
+ <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#mark" stroke="#400e14" stroke-width="6"/>
+ <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#mark" stroke="#bb2e22" stroke-width="4"/>
+ <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#mark" stroke="#ffab70" stroke-width="1.8"/>
+</svg>

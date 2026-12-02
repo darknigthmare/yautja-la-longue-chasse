@@ -59,9 +59,11 @@
 @media(max-width:720px){.team{top:auto;bottom:120px;max-height:30vh}.status{width:200px}}
 @media(prefers-reduced-motion:reduce){.rain{animation:none}}
 .loading{position:absolute;inset:auto 16px 50% 16px;text-align:center;margin:0;font-family:var(--font-display);letter-spacing:.12em;text-transform:uppercase}
-.glyphs{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
-.glyphs i{display:inline-block;width:11px;height:11px;border:1px solid var(--glyph);transform:rotate(45deg)}
-.glyphs i[data-on=true]{background:var(--glyph)}
+.hudGlyph{display:inline-block;inline-size:1.55em;block-size:1.55em;vertical-align:-.4em;background-position:center;background-size:contain;background-repeat:no-repeat}
+.glyphs{display:inline-flex;gap:1px;margin-inline-start:4px;vertical-align:middle;line-height:1}
+.glyphs>span{filter:grayscale(1);opacity:.43}
+.glyphs>span[data-on=true]{filter:none;opacity:1}
+.mapMark .hudGlyph{inline-size:1.35em;block-size:1.35em;vertical-align:-.3em}
 .mapOverlay{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:16px;background:rgba(5,8,7,.82)}
 .mapOverlay[hidden]{display:none}
 .mapFrame{position:relative;width:min(80vh,calc(100vw - 32px));aspect-ratio:1}
@@ -98,3 +100,28 @@
 .embeddedPlay {
   height: clamp(560px, 78svh, 960px);
 }
+
+.play .miniMap{position:relative;justify-self:start;width:100px;height:64px;overflow:hidden;padding:0;border:1px solid #57483d;border-radius:3px;background:#101815}
+.miniMap canvas{position:absolute;top:50%;left:50%;width:80px;height:80px;image-rendering:pixelated}
+.miniMap .hudGlyph{position:absolute;top:50%;left:50%;width:17px;height:17px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 2px #000)}
+.searchArea{position:absolute;transform:translate(-50%,-50%);box-sizing:border-box;border:1px dashed #ff875f;border-radius:50%;background:repeating-linear-gradient(-45deg,transparent 0 6px,#ff704720 6px 8px);pointer-events:none}
+.mapFrame{overflow:hidden}
+.profileAtlas{max-width:1040px;margin:18px auto 0;padding:15px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.profileAtlas summary{cursor:pointer;font-weight:600}
+.profileAtlas details details{margin-left:12px}
+.profileAtlas ul{padding-left:22px}
+.profileAtlas li{margin:.35em 0}
+@media(max-width:720px){
+  .play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto}
+  .topbar,.status,.team,.footer{position:relative;inset:auto;grid-column:1}
+  .topbar{grid-row:1;margin:8px 10px 4px;gap:4px}
+  .status,.team{box-sizing:border-box;overflow:auto}
+  .status{grid-row:2;align-self:start;max-height:100%;width:min(220px,75vw);margin-inline-start:10px}
+  .team{grid-row:3;justify-self:end;width:min(300px,calc(100% - 20px));max-height:21svh;margin:3px 10px}
+  .footer{grid-row:4;margin:0 10px 6px;overflow:hidden;max-height:20svh}
+  .play .miniMap{width:66px;height:40px}.miniMap canvas{width:54px;height:54px}
+}
+
+.play[data-isles-photo=true] :is(.topbar,.status,.team,.labels,.footer){display:none}
+.photoControls{position:absolute;inset:auto 12px 10px;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.photoControls [role=status]{color:#f2eddb;background:var(--panel)}

@@ -417,7 +417,7 @@ export function buyMaterialV158(current: PathObjectsV158, clanMarks: number, ite
   if (!Number.isInteger(clanMarks) || clanMarks < MATERIAL_PRICE_V158) return refuse(`Marques de clan insuffisantes : ${MATERIAL_PRICE_V158} requises.`);
   const state = structuredClone(current);
   state.materials[item] = (state.materials[item] ?? 0) + 1;
-  return { ok: true, state, clanMarks: clanMarks - MATERIAL_PRICE_V158, message: `1 × ${item} acheté à ${house.title} (${MATERIAL_PRICE_V158} marques). Réserve : ${state.materials[item]}.` };
+  return { ok: true, state, clanMarks: clanMarks - MATERIAL_PRICE_V158, message: `1 × ${item} obtenu auprès de ${house.title} contre ${MATERIAL_PRICE_V158} marques. Réserve : ${state.materials[item]}.` };
 }
 
 export type SceneWithStockChangeV158 =

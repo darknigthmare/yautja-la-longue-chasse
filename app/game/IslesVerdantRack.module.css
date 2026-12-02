@@ -1,0 +1,5 @@
+.rack { margin-block: .25rem .75rem; padding-bottom: .65rem; border-bottom: 1px solid #536155; }
+.rack summary { cursor: pointer; color: #e5d8ae; font-weight: 650; }
+.scene { display: block; width: 100%; height: auto; margin-top: .5rem; border-radius: .25rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+.choices button[aria-pressed="true"] { border-color: #d4ac69; box-shadow: inset 0 -2px #d4ac69; }

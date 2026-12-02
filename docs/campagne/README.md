@@ -245,3 +245,7 @@ le contrat partagé des gestes de dépeçage/prélèvement, la navigation des ar
 et supports flexibles, les retours procéduraux et la reprise du sidecar réel.
 Les premières passes restent datées ; la qualification finale de cette tranche
 est distincte des huit Restant V112, des anciens classeurs et des essais humains.
+
+## Complément du 30 novembre 2026 : lexique lore
+
+[LEXIQUE_LORE_YAUTJA.md](LEXIQUE_LORE_YAUTJA.md) : vocabulaire de clan à employer à la place des termes administratifs ou marchands humains dans les textes yautja.

@@ -156,7 +156,7 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
   const currentIndex=selectable.indexOf(corpse);
   const nextCorpse=selectable.length?selectable[(currentIndex+1)%selectable.length]:undefined;
   const analysisLockedReason=riteAnalysisLockedReasonV77(state,corpse);
-  const flayLockedReason=corpse.flayed?'Dépeçage déjà terminé.':options.flayingToolOwned!==true?'Acheter le Flaying Tool à l’armurerie.':
+  const flayLockedReason=corpse.flayed?'Dépeçage déjà terminé.':options.flayingToolOwned!==true?'Obtenir le Flaying Tool à l’armurerie.':
     corpse.protectedPrey||!corpse.worthy?'Le Code protège cette proie.':ritePhysicalActionLockedReasonV77(state,corpse,'flay',options);
   const carrying=state.carryingCorpseId===corpse.id;
   const worksiteLockedReason=riteWorksiteLockedReasonV77(corpse,options);

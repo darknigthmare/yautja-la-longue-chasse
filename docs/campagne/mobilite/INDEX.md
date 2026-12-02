@@ -6,8 +6,8 @@ Les noms et identifiants restent ceux du pack. Tous les éléments sont des prop
 | --- | --- | --- | --- |
 | 01 | `blade_fighter_k93` | Blade Fighter K-93 | [Données complètes](catalogue/01-10.json) |
 | 02 | `blade_fighter_viper` | Blade Fighter Viper | [Données complètes](catalogue/01-10.json) |
-| 03 | `clan_hoverbike` | Moto antigrav de clan | [Données complètes](catalogue/01-10.json) |
-| 04 | `hunter_hoverbike` | Moto antigrav de chasse | [Données complètes](catalogue/01-10.json) |
+| 03 | `clan_hoverbike` | Glisseur antigrav de clan | [Données complètes](catalogue/01-10.json) |
+| 04 | `hunter_hoverbike` | Glisseur antigrav de chasse | [Données complètes](catalogue/01-10.json) |
 | 05 | `scout_grav_sled` | Grav-Sled éclaireur | [Données complètes](catalogue/01-10.json) |
 | 06 | `hunter_speeder` | Hunter Speeder | [Données complètes](catalogue/01-10.json) |
 | 07 | `thunder_fang_warbike` | Thunder Fang | [Données complètes](catalogue/01-10.json) |
@@ -32,7 +32,7 @@ Les noms et identifiants restent ceux du pack. Tous les éléments sont des prop
 | 26 | `bone_grinder` | Bone Grinder | [Données complètes](catalogue/21-30.json) |
 | 27 | `scavenger_raider` | Scavenger Raider | [Données complètes](catalogue/21-30.json) |
 | 28 | `trophy_thief_sled` | Sled du voleur de trophées | [Données complètes](catalogue/21-30.json) |
-| 29 | `enforcer_pursuit_bike` | Moto de poursuite Enforcer | [Données complètes](catalogue/21-30.json) |
+| 29 | `enforcer_pursuit_bike` | Glisseur de poursuite Enforcer | [Données complètes](catalogue/21-30.json) |
 | 30 | `enforcer_interceptor` | Interceptor Enforcer | [Données complètes](catalogue/21-30.json) |
 | 31 | `enforcer_prison_skiff` | Skiff-prison Enforcer | [Données complètes](catalogue/31-40.json) |
 | 32 | `arbiter_command_chariot` | Chariot de l’Arbitre | [Données complètes](catalogue/31-40.json) |

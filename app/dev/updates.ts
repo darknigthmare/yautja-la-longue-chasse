@@ -14,9 +14,9 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-vehicles", category: "exercises", kind: "exercise", exercise: "mobility",
-    label: "Véhicules · formation et achat",
-    description: "Le vrai garage des convois. Une réserve de 500 marques et un permis de test permettent de prendre le prêt ou d’acheter la moto du clan.",
-    walkthrough: ["Essaie un prêt et rends le véhicule au sas.", "Achète la moto, prends une sortie et vérifie le compteur de distance ainsi que l’état au retour."],
+    label: "Véhicules · apprentissage et échange",
+    description: "Le vrai hangar des convois. Une réserve de 500 marques et une marque de pilote de test permettent de recevoir l’engin d’apprentissage ou d’obtenir le glisseur du clan.",
+    walkthrough: ["Essaie l’engin d’apprentissage confié par le clan et rends-le au sas.", "Obtiens le glisseur du clan, prends une sortie et vérifie le compteur de distance ainsi que l’état au retour."],
   },
   {
     id: "dev-mounts", category: "exercises", kind: "exercise", exercise: "mobility",
@@ -47,8 +47,8 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-trophy-hall", category: "exercises", kind: "ship",
     label: "Porteur personnel · Salle des trophées",
-    description: "Un trophée préparé est exposé à bord et le permis des Forges est disponible pour tester l’agrandissement.",
-    walkthrough: ["Ouvre le plan du vaisseau, suis la galerie des trophées et utilise l’ascenseur. Approche le poste et confirme l’agrandissement.", "Vérifie les six places en quittant le panneau, puis ouvre le garage de l’essai et pilote le porteur personnel avec son coffre de 75 kg."],
+    description: "Un trophée préparé est exposé à bord et la marque de pilote des Forges est disponible pour tester l’agrandissement.",
+    walkthrough: ["Ouvre le plan du vaisseau, suis la galerie des trophées et utilise l’ascenseur. Approche le poste et confirme l’agrandissement.", "Vérifie les six places en quittant le panneau, puis ouvre le hangar de l’essai et pilote le porteur personnel avec son coffre de 75 kg."],
   },
   {
     id: "dev-warp", category: "exercises", kind: "exercise", exercise: "warp",

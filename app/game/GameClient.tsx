@@ -1,4 +1,5 @@
 "use client";
+import stationStyles from "./StationReadouts.module.css";
 import { applyResidenceActionV149, emptyResidenceV149, houseForBuildingV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149, type ResidenceActionV149 } from "./systems/residenceV149";
 import ResidencePanelV149 from "./ResidencePanelV149";
 import { residenceTrophiesR2M038 } from "./systems/trophyIntroductionR2M038";
@@ -76,6 +77,7 @@ import { applyHunterOfficialAssemblyV183, officialAssemblyByIdV183 } from "./hun
 import { applyHunterOfficialVariantV181, officialMaterialAvailableV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
+import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
@@ -1593,7 +1595,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         if (trophyTutorialOpen) closeTrophyTutorial();
         else if (newGamePhase === "identity") setSettingsOpen(true);
         else if (newGamePhase === "briefing") { setNewGamePhase("identity"); setScreen("customization"); }
-        else if (screen === "mobility" && saveRef.current.mobilityV1?.active) setToast("Mets la conduite en pause puis remise au garage ou retour de sécurité.");
+        else if (screen === "mobility" && saveRef.current.mobilityV1?.active) setToast("Mets la conduite en pause puis remise au hangar ou retour de sécurité.");
         else setScreen(hubLocation);
       } else if (event.key === "Tab") {
         const controls = Array.from(dialog.querySelectorAll<HTMLElement>(
@@ -3017,7 +3019,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen) => {
-      if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au garage ou retour de sécurité requis avant de quitter l’aire."); return; }
+      if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au hangar ou retour de sécurité requis avant de quitter l’aire."); return; }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez la sauvegarde du rite ou exportez son résultat avant de changer de lieu."); return; }
       const currentFirstTrip = saveRef.current;
       if (["homeworld", "map", "mission", "briefing", "game-reserve", "clan-ship", "wolf-castle"].includes(next) &&
@@ -3595,7 +3597,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       host:state.regionId===b.regionId&&state.zone==='village'?{id:b.npcId,present:true,alive:true,conscious:true}:null,
       table:state.regionId===b.regionId&&state.zone==='village'?{id:b.tableId,...b.table}:null});
     try{
-      if(!validRegion())return fail('Le trajet ou le propriétaire a changé ; aucun reçu remplacé.');
+      if(!validRegion())return fail('Le trajet ou le propriétaire a changé ; aucune preuve remplacée.');
       return createBibleSceneTransactionV86(()=>saveRef.current.homeworld.bibleScenesV86,context,next=>{
         if(!validRegion())return false;
         return persistSocialProgress({homeworldRegionV68:state,homeworld:{...saveRef.current.homeworld,bibleScenesV86:next}});
@@ -4076,7 +4078,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const launchMission = useCallback(() => {
     if (blackGodStatusV162(saveRef.current) === "sacrificed") return;
-    if(saveRef.current.mobilityV1?.active){setToast("Remise au garage requise avant une chasse : reprends la sortie depuis le comptoir des Forges.");return;}
+    if(saveRef.current.mobilityV1?.active){setToast("Remise au hangar requise avant une chasse : reprends la sortie depuis le comptoir des Forges.");return;}
     if (pendingTrophyCommitRef.current) { setToast("Confirmez le rite en attente avant de lancer une chasse."); return; }
     if (!sessionAliveRef.current) return;
     if (resumableHunt || activeHuntSessionRef.current) {
@@ -4586,11 +4588,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         ? "Cet outil de terrain est déjà acquis."
         : result.quote.failure === "insufficient-clan-marks"
           ? `Cet outil requiert ${result.quote.cost ?? 0} marques du clan.`
-          : "Achat indisponible : vérifie l’outil et le solde du clan.");
+          : "Échange indisponible : vérifie l’outil et le solde du clan.");
       return;
     }
     if (!persistSocialProgress({profile: result.save.profile, inventory: result.save.inventory})) {
-      setToast("Achat non confirmé : aucun outil accordé. Réessaie son enregistrement avant de poursuivre.");
+      setToast("Échange non confirmé : aucun outil accordé. Réessaie son enregistrement avant de poursuivre.");
       return;
     }
     setToast(`Outil de dépeçage acquis pour ${result.spentClanMarks} marques du clan.`);
@@ -4626,7 +4628,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       const displayedQuote = quoteUpgrade(save, request);
       const result = purchaseUpgrade(current, request);
       if (result.quote.nextLevel !== displayedQuote.nextLevel || result.quote.cost !== displayedQuote.cost) {
-        setToast("Le devis de forge a changé. Vérifie le niveau et le prix avant de confirmer.");
+        setToast("L’estimation du forgeron a changé. Vérifie le niveau et le coût avant de confirmer.");
         return;
       }
       if (!result.ok || result.newLevel === null) {
@@ -4640,7 +4642,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
 
       if (!persistSocialProgress({ profile: result.save.profile, inventory: result.save.inventory })) {
-        setToast("Amélioration non confirmée. Vérifie la sauvegarde et réessaie le même achat.");
+        setToast("Amélioration non confirmée. Vérifie la sauvegarde et réessaie le même échange.");
         return;
       }
       setToast(
@@ -4843,7 +4845,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return;
     }
     if (!persistSocialProgress({ mobilityV1: result.state, profile: { ...current.profile, clanMarks: result.clanMarks } })) {
-      setToast("Écriture non confirmée. Vérifie le devis et reprends la confirmation.");
+      setToast("Écriture non confirmée. Vérifie l’estimation et reprends la confirmation.");
       return;
     }
     setToast(result.message);
@@ -5785,6 +5787,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "earth-okavango-v171" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
           <EarthOkavangoV171 key={save.createdAt} view={earthViewV171} appearance={save.appearance} loadout={save.loadout}
+            voiceVolume={save.settings.masterVolume * save.settings.effectsVolume}
             fieldAdmission={earthAccessV171.allowed ? earthAccessV171.fieldAdmission : undefined}
             blocked={settingsOpen || !earthAccessV171.allowed || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
             notice={earthNoticeV171} onOrder={commandEarthV171}
@@ -6335,7 +6338,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <strong>{selectedMission.targetName}</strong>
                 </div>
               </div>
-              <div className="briefing-panel">
+              <div className={`briefing-panel ${stationStyles.briefingDrawer}`}>
                 <p className="mission-planet">{selectedMission.planetName}</p>
                 <h2 id="briefing-title">{selectedMission.title}</h2>
                 {newGamePhase === "briefing" && <section className="save-transfer" aria-label="Première chasse guidée" data-first-hunt-briefing>
@@ -6345,7 +6348,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <button type="button" className="alien-button" data-launch-mission onClick={launchMission}>Commencer la première chasse guidée</button>
                   <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Vérifier mes commandes</button>
                 </section>}
-                <details open={!newGamePhase} data-full-hunt-briefing>
+                <details key={selectedMission.id} className={stationStyles.readout} data-full-hunt-briefing>
                 <summary>Briefing complet, objectifs, code et équipement</summary>
                 <p>{selectedMission.briefing}</p>
                 {lineageField?.stage === "travel" && lineageField.missionId === selectedMission.id && (
@@ -6453,7 +6456,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   </div>
                 </div>
                 </details>
-                <InsertionPlanPanel plan={insertionPlan} missionId={selectedMission.id} shipId={selectedShipId}
+                <details className={stationStyles.readout}>
+                  <summary>Plan d’insertion et équipage</summary>
+                  <InsertionPlanPanel plan={insertionPlan} missionId={selectedMission.id} shipId={selectedShipId}
                   shipEnergy={save.shipInsertionEnergy} onRecharge={rechargeInsertionShip}
                   ownerCreatedAt={save.createdAt} roster={save.expeditionRoster} clanMarks={save.profile.clanMarks}
                   campaignAccess={evaluateClanShipAccess(save)}
@@ -6461,6 +6466,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   busy={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt}
                   onChange={setInsertionPlan} onRecruit={recruitExpeditionHunter} onAssign={assignExpeditionHunter}
                   onReserve={reserveExpeditionHunter} onCare={careForExpeditionHunter} />
+                </details>
                 {resumableHunt && <p role="status">Une chasse est suspendue. Reprends-la avant un nouveau départ.</p>}
                 <div className="briefing-actions">
                   {resumableHunt && <button type="button" className="alien-button" onClick={resumeActiveHunt}>
@@ -6843,6 +6849,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               onChange={confirmHunterLook}
               onInspectFace={() => { setPreviewMaskWorn(false); setPreviewViewV180("right"); }}
               onInspectRear={() => setPreviewViewV180("rear")}
+              assemblyProgressV188={progressFromSaveV196(save)}
             />
             <HunterOfficialAssemblyPickerV183
               appearance={save.appearance}
