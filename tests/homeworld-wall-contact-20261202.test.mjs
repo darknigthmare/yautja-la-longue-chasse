@@ -37,7 +37,7 @@ test('the unchanged native rock sample composites exactly onto its opaque struct
   assert.equal(actual.data[output+3],255,'the structural composite must be opaque');
   for(let channel=0;channel<3;channel++){
    const expected=Math.round(data[source+channel]*alpha+base[channel]*(1-alpha));
-   assert(Math.abs(actual.data[output+channel]-expected)<=1,'native RGBA must composite onto the declared support within one 8-bit rounding unit');
+   assert(Math.abs(actual.data[output+channel]-expected)<=1,JSON.stringify({x,y,channel,rgba:[...data.subarray(source,source+4)],actual:actual.data[output+channel],expected}));
   }
  }
 });
