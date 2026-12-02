@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3013,
-  "bytes": 1299484474,
+  "files": 3014,
+  "bytes": 1299486946,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1645,8 +1645,8 @@
     },
     {
       "path": "app/game/HomeworldWorldSceneV77.tsx",
-      "bytes": 27470,
-      "sha256": "1dbc6c23fd629b85cec3f1b9a944ce3db2b15d869943797c554592b96580ec39"
+      "bytes": 27684,
+      "sha256": "9a7318a988e4662d9f3b8d2a53852e2e64507667b4b9ef71ef81b1082ae65a31"
     },
     {
       "path": "app/game/HomeworldYouthMotionV72.tsx",
@@ -6475,8 +6475,8 @@
     },
     {
       "path": "app/game/systems/homeworldLiftCabinV82.ts",
-      "bytes": 2462,
-      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a"
+      "bytes": 3486,
+      "sha256": "0247dc288864bcd57e7788eb14656ba34f34efd3c9e6e72722ce13a7fb2779b0"
     },
     {
       "path": "app/game/systems/homeworldLiftPaintV82.ts",
@@ -6792,6 +6792,11 @@
       "path": "app/game/systems/homeworldTransitJourneyV82.ts",
       "bytes": 495,
       "sha256": "bb9d977c5a1f1eba50be4663b4e6dd1b26615a063b13c48e07aecf53942b1e5c"
+    },
+    {
+      "path": "app/game/systems/homeworldTransitOcclusionV82.ts",
+      "bytes": 1234,
+      "sha256": "a9d5c256db296bfa802e8ae96374227d940f636b1c01ed2aec67cc98bf60cffc"
     },
     {
       "path": "app/game/systems/homeworldTransitionsV110.ts",
