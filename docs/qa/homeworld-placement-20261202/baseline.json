@@ -214,8 +214,8 @@
       "id": "exterior-v76-039",
       "table": "EXTERIOR",
       "proposed": {
-        "x": 2925,
-        "y": 874
+        "x": 2900,
+        "y": 959
       }
     },
     {
@@ -247,5 +247,23 @@
   "limitations": [
     "Bounding-box alpha samples are geometry diagnostics; browser captures and artistic review are separate.",
     "The original Homeworld is an original layout compatible with selected lore references, not a documented canonical city map."
-  ]
+  ],
+  "residentClearanceDiagnostic": {
+    "run": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46842238452",
+    "sampleStep": 0.5,
+    "halfWidth": 32,
+    "halfDepth": 22,
+    "remainingBeforeLastCorrection": [
+      {
+        "id": "exterior-v76-039",
+        "residentId": "resident-v69-temple-3"
+      }
+    ],
+    "selectedCandidate": {
+      "id": "exterior-v76-039",
+      "x": 2900,
+      "y": 959,
+      "sampledCover": 0
+    }
+  }
 }
