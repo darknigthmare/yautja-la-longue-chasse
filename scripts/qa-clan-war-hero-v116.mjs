@@ -99,8 +99,12 @@ try{
   assert.equal(await archive(page),null);
   await ops(page).locator('[data-war-mode-card="stealth"]').click();
   const briefing=page.getByRole("dialog",{name:"Préparer un mandat",exact:true});await briefing.waitFor();
+  await briefing.locator('[data-war-briefing-step-button="mode"]').click();
   await briefing.locator('[data-war-hero-choice="native"]').click();
   await briefing.locator('[data-war-briefing-step-button="teams"]').click();
+  const teamPanel=briefing.locator('[data-war-briefing-panel="teams"]');
+  for(const choice of await teamPanel.getByRole("checkbox").all())if(await choice.isChecked())await choice.uncheck();
+  await teamPanel.getByRole("checkbox",{name:/W115-TEAM-02/}).check();
   const launch=briefing.getByRole("button",{name:/^Lancer : Action classique/});assert.equal(await launch.isEnabled(),true);
   await launch.click();await briefing.waitFor({state:"hidden"});
   await page.locator('[data-war-native-hunt-v116="volcano-bad-blood"]').waitFor();

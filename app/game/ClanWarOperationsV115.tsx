@@ -85,7 +85,7 @@ const focusLabels: Record<OuterFocusV115, string> = {
   recon: "Reconnaissance", intercept: "Interception", escort: "Protection de passage",
 };
 const formatTime = (seconds:number) => String(Math.floor(seconds / 60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
-type Props={rules:WarRulesV6;active?:boolean;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void};
+type Props={rules:WarRulesV6;active?:boolean;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void};
 
 const tacticalDirections = [
   { action: "up", label: "haut", dx: 0, dy: -1 },
@@ -115,7 +115,7 @@ function describeStealthNeighbors(
   }).join(", ");
 }
 
-export default function ClanWarOperationsV115({rules,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange}:Props) {
+export default function ClanWarOperationsV115({rules,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange}:Props) {
   const sourcePilotSiteId=(initialScenarioId==="W3-RTS05"||initialScenarioId==="W3-RTS06")?"W3-K13":
     (initialScenarioId==="W3-RTS03"||initialScenarioId==="W3-RTS04")?"W3-K07":"W3-K02";
   const [world,setWorld]=useState<WarOperationsStateV115>(()=>createWarOperationsV115(rules));
@@ -519,6 +519,11 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     onHeroInputOwnerChange?.(heroOwnsInputV116);
     return()=>onHeroInputOwnerChange?.(false);
   },[onHeroInputOwnerChange,heroOwnsInputV116]);
+  const heroExitReadyV116=!current?.hero||current.hero.suspended;
+  useEffect(()=>{
+    onHeroExitReadyChange?.(heroExitReadyV116);
+    return()=>onHeroExitReadyChange?.(true);
+  },[onHeroExitReadyChange,heroExitReadyV116]);
   const assault=current?.mode==="assault"?current.assault:undefined;
   const stealth=current?.mode==="stealth"&&!current.hero?current.stealth:undefined;
   const rts=current?.mode==="rts"?current.rts:undefined;

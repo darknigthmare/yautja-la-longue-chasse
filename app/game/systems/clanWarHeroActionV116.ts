@@ -21,15 +21,15 @@ export function warHeroActionMissionV116(targetName:string):MissionDefinition {
     debrief:{success:"Le relais neutralisé et le retour sont consignés dans la seule session de guerre.",
       failureHint:"Reconnais les accès, récupère les balises et préserve un chemin d’extraction. Une défaite conserve le blessé dans la session.",
       nextLead:null},
-    targetName:"Garde du relais · exercice",baseRewards:{honor:0,clanMarks:0},codexUnlockIds:[],
-    boss:{...template.boss,name:"Garde du relais",title:"Défense de la forge"},
+    targetName:"Garde renégat du relais · exercice",baseRewards:{honor:0,clanMarks:0},codexUnlockIds:[],
+    boss:{...template.boss,name:"Garde renégat du relais",title:"Défense de la forge"},
     objectives:template.objectives.map(objective=>({...objective,honorBonus:0,
       ...(objective.id==="scan-fallen-hunters"?{label:"Lire les trois traces du poste",description:"Relever physiquement les trois marques du terrain."}:{}),
       ...(objective.id==="recover-stolen-beacons"?{label:"Récupérer les trois balises",description:"Neutraliser les trois appareils du relais militaire."}:{}),
       ...(objective.id==="defeat-bad-blood"?{label:"Neutraliser la garde du relais",description:"Survivre à la défense du poste et au duel rapproché."}:{}),
       ...(objective.kind==="extract"?{label:"Empêcher la purge et rejoindre l’extraction",description:"Couper les consoles de purge puis franchir la sortie physique."}:{})})),
     honorRules:template.honorRules.map(rule=>({...rule,bonus:0,violationPenalty:0})),
-    trophy:{...template.trophy,name:"Masque du garde · exercice",targetName:"Garde du relais"},
+    trophy:{...template.trophy,name:"Masque du garde renégat · exercice",targetName:"Garde renégat du relais"},
   };
 }
 const reject=(state:WarOperationsStateV115,message:string):WarOperationsUpdateV115=>({state,accepted:false,message});

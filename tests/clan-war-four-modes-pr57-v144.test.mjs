@@ -49,9 +49,16 @@ function rts(){
 
 test("Assault V144: actual enemy hit consumes a real 16-AP base screen, never heals or recruits",()=>{
  const {s,id}=assault(),actor=s.active.assault.actors.find(u=>u.teamId===id);
+ // The screen formation remains physically near its bastion at x14.
+ // A source melee attacker at x6 has range5, so it strikes the base rather
+ // than also engaging the guarding formation in that same exchange.
+ const attacker=rules.units.find(unit=>unit.id==="W3-U08");
+ assert.ok(attacker,"Native close-range source unit required");
+ assert.equal(attacker.range,1);
+ assert.ok(14-6>Math.max(5,Math.min(22,attacker.range*2+3)));
  const defender={...s,active:{...s.active,assault:{...s.active.assault,
-  actors:[...s.active.assault.actors,{id:"rival-144",teamId:null,
-   unitId:actor.unitId,side:"rival",x:6,hp:45}]}}};
+  actors:[...s.active.assault.actors.map(unit=>unit.id===actor.id?{...unit,x:14}:unit),
+   {id:"rival-144",teamId:null,unitId:attacker.id,side:"rival",x:6,hp:45}]}}};
  const screened=api.commandWarAssaultBaseScreenV144(defender,id,rules);
  assert.equal(screened.accepted,true,screened.message);
  assert.equal(screened.state.active.assault.ap,defender.active.assault.ap-16);
@@ -62,6 +69,12 @@ test("Assault V144: actual enemy hit consumes a real 16-AP base screen, never he
  const protectedTurn=api.stepAssaultV115(screened.state,rules);
  assert.equal(ordinary.accepted,true,ordinary.message);
  assert.equal(protectedTurn.accepted,true,protectedTurn.message);
+ assert.ok(ordinary.state.active.assault.ownBase<defender.active.assault.ownBase,
+  "The unscreened melee attacker must actually damage the bastion");
+ assert.ok(protectedTurn.state.active.assault.ownBase<defender.active.assault.ownBase,
+  "The screen mitigates a real impact; it neither heals nor cancels all incoming damage");
+ assert.equal(protectedTurn.state.active.assault.actors.find(unit=>unit.teamId===id).x,14,
+  "The living screen formation remains physically near the bastion during impact");
  assert.equal(protectedTurn.state.active.assault.ownBase-
   ordinary.state.active.assault.ownBase,6,"screen absorbs exactly six real incoming base damage");
  assert.equal(protectedTurn.state.active.assault.baseScreen,undefined);
