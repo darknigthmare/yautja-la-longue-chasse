@@ -791,6 +791,7 @@ export interface SaveGame {
   /** Physical city/biome connector; separate from expedition evidence. */
   homeworldPassageV67?: HomeworldPassageStateV67 | null;
   gameReserveV66?: GameReserveV66State | null;
+  lastLooks?: import("./systems/lastLooks").LastLooksLedger;
   reserveSurvey?: import("./systems/reserveSurvey").ReserveSurveyRecord | null;
   /** Physical station inspections only; no hull acquisition or travel credit. */
   shipPreparationV88?: ShipPreparationStateV88 | null;

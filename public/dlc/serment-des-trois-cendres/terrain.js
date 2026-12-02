@@ -138,7 +138,7 @@ window.HuntTerrain = (() => {
         n.finalX=n.x;n.finalY=n.y;n.x=target.x;n.y=target.y;n.prepared=false;
       }
     }
-    return {seed,w,h,tiles,world,rooms,nodes,enemies,hazards,caches,exit,start,boss,echo};
+    return {q,s,seed,w,h,tiles,world,rooms,nodes,enemies,hazards,caches,exit,start,boss,echo};
   }
   function floor(map,x,y){const ix=Math.floor(x),iy=Math.floor(y);return ix>=0&&ix<map.w&&iy>=0&&iy<map.h&&map.tiles[iy*map.w+ix]===1;}
   function canStand(map,x,y,r=.23){return floor(map,x-r,y-r)&&floor(map,x+r,y-r)&&floor(map,x-r,y+r)&&floor(map,x+r,y+r);}

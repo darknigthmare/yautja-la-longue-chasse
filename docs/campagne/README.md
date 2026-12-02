@@ -2,7 +2,9 @@
 
 ## Le Serment des Trois Cendres
 
-[La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes, leurs dialogues et les trois planètes de Sa’ren. Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.
+[La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes principales, les trois enquêtes et les neuf contrats des maisons. Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.
+
+Pour une quête, un personnage, une animation ou un DLC, consulter le [référentiel de culture yautja](culture-yautja/README.md) et sa [fiche de relecture](culture-yautja/RELECTURE_DES_CREATIONS.md). Les sources sont rattachées à une œuvre, un individu ou un clan.
 
 ## Document principal et note de référence
 

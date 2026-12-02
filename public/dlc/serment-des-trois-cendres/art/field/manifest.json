@@ -1,0 +1,1475 @@
+{
+  "title": "Le Serment des Trois Cendres — objets et décors",
+  "version": 1,
+  "coordinates": {
+    "anchor": "centre du rectangle transparent",
+    "rotation": "radians horaires dans le canvas",
+    "vehicles": "proue orientée vers la droite dans le fichier"
+  },
+  "sprites": [
+    {
+      "id": "pilot-mask",
+      "name": "Biomask de la pilote",
+      "use": "équipement et récompenses",
+      "group": "equipment",
+      "file": "pilot-mask.webp",
+      "width": 290,
+      "height": 351,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        287,
+        348
+      ],
+      "sha256": "73163e476708de991081cb43259028b5b23b77b4dfdf3b9533295702992ccbfe"
+    },
+    {
+      "id": "wrist-gauntlet",
+      "name": "Gantelet de poignet",
+      "use": "équipement et récompenses",
+      "group": "equipment",
+      "file": "wrist-gauntlet.webp",
+      "width": 328,
+      "height": 291,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        325,
+        288
+      ],
+      "sha256": "3cc1744980bef2f6f0838820c90529def5743412929114133608a0efcb12005f"
+    },
+    {
+      "id": "wristblades",
+      "name": "Lames de poignet",
+      "use": "équipement et récompenses",
+      "group": "equipment",
+      "file": "wristblades.webp",
+      "width": 362,
+      "height": 328,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        359,
+        325
+      ],
+      "sha256": "112b545e62ef225e2383db5bf333bc2801601d539b344ce1720e16d776107c92"
+    },
+    {
+      "id": "saren-hilt",
+      "name": "Poignée du sabre de Sa’ren",
+      "use": "équipement et récompenses",
+      "group": "equipment",
+      "file": "saren-hilt.webp",
+      "width": 341,
+      "height": 345,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        338,
+        342
+      ],
+      "sha256": "b41143359f8c312f1c5f5900eb5d674cd4e4325834a3afbb7a38667e69f26d81"
+    },
+    {
+      "id": "vharak-hilt",
+      "name": "Poignée du sabre de Vharak",
+      "use": "équipement et récompenses",
+      "group": "equipment",
+      "file": "vharak-hilt.webp",
+      "width": 359,
+      "height": 350,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        356,
+        347
+      ],
+      "sha256": "9ee22eb5aa72778ab2372ec704097a7812711787074bfe4047dcfd39bf13c437"
+    },
+    {
+      "id": "keshra-hilt",
+      "name": "Poignée du sabre de Keshra",
+      "use": "équipement et récompenses",
+      "group": "equipment",
+      "file": "keshra-hilt.webp",
+      "width": 334,
+      "height": 320,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        331,
+        317
+      ],
+      "sha256": "89d005f5fffcaff6ccfaf47a4c2775e03c401983c24a30d5880fbfc07de77f9f"
+    },
+    {
+      "id": "medicomp",
+      "name": "Médicomp de terrain",
+      "use": "équipement et récompenses",
+      "group": "equipment",
+      "file": "medicomp.webp",
+      "width": 333,
+      "height": 378,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        330,
+        375
+      ],
+      "sha256": "441a4aa567573baf6ae7f2ed11a1c44b710215377d038609dd8b295888a566f5"
+    },
+    {
+      "id": "oath-ring",
+      "name": "Anneau des trois cendres",
+      "use": "équipement et récompenses",
+      "group": "equipment",
+      "file": "oath-ring.webp",
+      "width": 292,
+      "height": 382,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        289,
+        379
+      ],
+      "sha256": "e6f066f32d94b7fec22ca9a30b6bb3bca3277b31283b32110292af7a5cc7cc68"
+    },
+    {
+      "id": "plasmacaster",
+      "name": "Plasmacaster et bras de support",
+      "use": "équipement et récompenses",
+      "group": "equipment",
+      "file": "plasmacaster.webp",
+      "width": 341,
+      "height": 379,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        338,
+        376
+      ],
+      "sha256": "19e5681e7d35fd8d8fbf231a35d426b09dd1e5468aa2df383f47f97bbf173691"
+    },
+    {
+      "id": "register",
+      "name": "Registre des passagers",
+      "use": "objectifs de quête",
+      "group": "quest",
+      "file": "register.webp",
+      "width": 370,
+      "height": 301,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        367,
+        298
+      ],
+      "sha256": "be80ef2e75db4a3c09a796267daf936e9a922c21aae8279d404af048f1caa92c"
+    },
+    {
+      "id": "convoy-key",
+      "name": "Clef des convois",
+      "use": "objectifs de quête",
+      "group": "quest",
+      "file": "convoy-key.webp",
+      "width": 343,
+      "height": 293,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        340,
+        290
+      ],
+      "sha256": "cde99282bc7b528357741e24146853d3901e71e7e6c36da2f1c32d9263873245"
+    },
+    {
+      "id": "stamp-matrix",
+      "name": "Matrice d’un faux sceau",
+      "use": "objectifs de quête",
+      "group": "quest",
+      "file": "stamp-matrix.webp",
+      "width": 353,
+      "height": 300,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        350,
+        297
+      ],
+      "sha256": "e6d8e41e6304f1e5ac6aae87cb4ef55ebe96db008fe5af2b0c2a68e20ab4a21e"
+    },
+    {
+      "id": "net-cage",
+      "name": "Cage-filet de la nasse",
+      "use": "objectifs de quête",
+      "group": "quest",
+      "file": "net-cage.webp",
+      "width": 359,
+      "height": 369,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        356,
+        366
+      ],
+      "sha256": "4c70b34561e3fd4d321c082f0d58ee3369dfa2c20a11fa41c1415fed5871ab02"
+    },
+    {
+      "id": "relay",
+      "name": "Relais de répétition",
+      "use": "objectifs de quête",
+      "group": "quest",
+      "file": "relay.webp",
+      "width": 298,
+      "height": 358,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        295,
+        355
+      ],
+      "sha256": "323807c37fdbf044463b1be1bb4aaec6813752ac1a0920e7b1ad5544e60c3915"
+    },
+    {
+      "id": "beacon",
+      "name": "Balise de chenal",
+      "use": "objectifs de quête",
+      "group": "quest",
+      "file": "beacon.webp",
+      "width": 191,
+      "height": 370,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        188,
+        367
+      ],
+      "sha256": "26c8ba7984eedf4a0111f127835a9cc483693075c69446c1a491e85034ff9810"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal de clan",
+      "use": "objectifs de quête",
+      "group": "quest",
+      "file": "terminal.webp",
+      "width": 388,
+      "height": 339,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        385,
+        336
+      ],
+      "sha256": "73f2d4de04c2f6be6b151aa9c42197543ac1355beb6fba5c25224ebc376531a2"
+    },
+    {
+      "id": "brazier",
+      "name": "Brasier des passeurs",
+      "use": "objectifs de quête",
+      "group": "quest",
+      "file": "brazier.webp",
+      "width": 336,
+      "height": 361,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        333,
+        358
+      ],
+      "sha256": "7a678c0d9cc3ec0adf85e96bc19092c3cc02213f9b3ce7fd297064f33dde3a42"
+    },
+    {
+      "id": "valve",
+      "name": "Vanne de conduit",
+      "use": "objectifs de quête",
+      "group": "quest",
+      "file": "valve.webp",
+      "width": 353,
+      "height": 371,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        350,
+        368
+      ],
+      "sha256": "6a88083fbdfbec69b435f7b368583ae7fba515705797cbfdcbc79b6437aa0672"
+    },
+    {
+      "id": "tug",
+      "name": "Remorqueur des salines",
+      "use": "pilotage et navigation",
+      "group": "transit",
+      "file": "tug.webp",
+      "width": 372,
+      "height": 278,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        369,
+        275
+      ],
+      "sha256": "4d51dd996f99974f62be4122d6b5bc3d4054f7119273677de2f9fc80ebd5da64",
+      "forwardAxis": "+x"
+    },
+    {
+      "id": "ferry",
+      "name": "Bac de nuit des passeurs",
+      "use": "pilotage et navigation",
+      "group": "transit",
+      "file": "ferry.webp",
+      "width": 392,
+      "height": 160,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        389,
+        157
+      ],
+      "sha256": "f0520c580f7279db54b133de7702b965eb2666e64e044e4fd1a4a7c489dde98d",
+      "forwardAxis": "+x"
+    },
+    {
+      "id": "cargo-sled",
+      "name": "Traîneau du coffre de registre",
+      "use": "pilotage et navigation",
+      "group": "transit",
+      "file": "cargo-sled.webp",
+      "width": 371,
+      "height": 179,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        368,
+        176
+      ],
+      "sha256": "269d19fa6c922bbc454f30657ba81456b5b2f06f14c0405b8b377faa64d5bfd9",
+      "forwardAxis": "+x"
+    },
+    {
+      "id": "pontoon",
+      "name": "Ponton de débarquement",
+      "use": "pilotage et navigation",
+      "group": "transit",
+      "file": "pontoon.webp",
+      "width": 365,
+      "height": 253,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        362,
+        250
+      ],
+      "sha256": "e9021ddb039c63c87973a461e0c7bd75feedbf4099f463f35299c85c7d03300a"
+    },
+    {
+      "id": "watchpost",
+      "name": "Poste de veille",
+      "use": "pilotage et navigation",
+      "group": "transit",
+      "file": "watchpost.webp",
+      "width": 262,
+      "height": 393,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        259,
+        390
+      ],
+      "sha256": "1f92ff412e822d3e9c9570c6ef178f2673f2ee719d1722deebbba822f0f5538b"
+    },
+    {
+      "id": "dock-gate",
+      "name": "Portique de pesée",
+      "use": "pilotage et navigation",
+      "group": "transit",
+      "file": "dock-gate.webp",
+      "width": 395,
+      "height": 329,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        392,
+        326
+      ],
+      "sha256": "d1a3eda115c6898743320a5bf6b7dddb581d348a216c1489b4084523f8a97370"
+    },
+    {
+      "id": "wreck-slab",
+      "name": "Blindage d’épave",
+      "use": "pilotage et navigation",
+      "group": "transit",
+      "file": "wreck-slab.webp",
+      "width": 361,
+      "height": 292,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        358,
+        289
+      ],
+      "sha256": "18e4f365c42d2432f4bee5f8c9a28427a9ad12e5af56f25ab88d5dd75c5d3697"
+    },
+    {
+      "id": "mangrove-islet",
+      "name": "Îlot de racines",
+      "use": "pilotage et navigation",
+      "group": "transit",
+      "file": "mangrove-islet.webp",
+      "width": 350,
+      "height": 371,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        347,
+        368
+      ],
+      "sha256": "2805ee523a45e0b35fab8e4473410115280c819bcb599ddcce9f3b8c38c9b378"
+    },
+    {
+      "id": "dock-ramp",
+      "name": "Rampe de chargement",
+      "use": "pilotage et navigation",
+      "group": "transit",
+      "file": "dock-ramp.webp",
+      "width": 271,
+      "height": 366,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        268,
+        363
+      ],
+      "sha256": "2c4b61dbf41e9dc526d5673c9a7e52487aed2797a68053b893d2a9813dad1680"
+    },
+    {
+      "id": "salt-spire",
+      "name": "Aiguille de sel",
+      "use": "décor du terrain",
+      "group": "environment",
+      "file": "salt-spire.webp",
+      "width": 288,
+      "height": 357,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        285,
+        354
+      ],
+      "sha256": "c04014b695516810eb12b24c25966d1128fc8d0e515a5c2bb2241a4b0a0ce0e5"
+    },
+    {
+      "id": "hull-ribs",
+      "name": "Nervures de la nef",
+      "use": "décor du terrain",
+      "group": "environment",
+      "file": "hull-ribs.webp",
+      "width": 366,
+      "height": 328,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        363,
+        325
+      ],
+      "sha256": "a94486a31a14bf09ab99f90b7eb69addc53dbdf3de51995e92a22d917e22fd8d"
+    },
+    {
+      "id": "salt-crystals",
+      "name": "Éclats de halite",
+      "use": "décor du terrain",
+      "group": "environment",
+      "file": "salt-crystals.webp",
+      "width": 342,
+      "height": 253,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        339,
+        250
+      ],
+      "sha256": "879b9f12d52725d54f7195c65fffef74deecfc8bd950082a7542e7977aa1f7e5"
+    },
+    {
+      "id": "mangrove-arch",
+      "name": "Arche de mangrove",
+      "use": "décor du terrain",
+      "group": "environment",
+      "file": "mangrove-arch.webp",
+      "width": 383,
+      "height": 313,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        380,
+        310
+      ],
+      "sha256": "e44affb04ce75fcfa738c6fe3e0cca8ddd60939b1883ebf2c8af7a8a9c399b01"
+    },
+    {
+      "id": "root-knees",
+      "name": "Racines de mangrove",
+      "use": "décor du terrain",
+      "group": "environment",
+      "file": "root-knees.webp",
+      "width": 359,
+      "height": 316,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        356,
+        313
+      ],
+      "sha256": "d87a12fb66f25df40e49e003c8f762a9b815945ce5b21cd5447f4c216883c27d"
+    },
+    {
+      "id": "reeds",
+      "name": "Roseaux des eaux noires",
+      "use": "décor du terrain",
+      "group": "environment",
+      "file": "reeds.webp",
+      "width": 367,
+      "height": 346,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        364,
+        343
+      ],
+      "sha256": "ded021ceee2414f4a65475efba076f00c3271366b1ff477847d2a09fa2de5935"
+    },
+    {
+      "id": "furnace",
+      "name": "Four de Varkhess",
+      "use": "décor du terrain",
+      "group": "environment",
+      "file": "furnace.webp",
+      "width": 374,
+      "height": 361,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        371,
+        358
+      ],
+      "sha256": "029ac297904a3ac80b9e0e20a2c4192c2256f4eba5a538c83140e084c121c0ee"
+    },
+    {
+      "id": "crucible",
+      "name": "Creuset de fonte",
+      "use": "décor du terrain",
+      "group": "environment",
+      "file": "crucible.webp",
+      "width": 346,
+      "height": 357,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        343,
+        354
+      ],
+      "sha256": "60924f566a52b56678b94913c518f9c61beb268ef60ef58c09e64bca69fce40d"
+    },
+    {
+      "id": "bellows",
+      "name": "Soufflets jumeaux",
+      "use": "décor du terrain",
+      "group": "environment",
+      "file": "bellows.webp",
+      "width": 347,
+      "height": 366,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        344,
+        363
+      ],
+      "sha256": "022a6f2269390b5a53e59617071a94bcb8f3b8b628e117588cf1550f970cea9a"
+    },
+    {
+      "id": "salt-bucket",
+      "name": "Le puits à l’envers",
+      "use": "enquête annexe",
+      "group": "echoesA",
+      "file": "salt-bucket.webp",
+      "width": 297,
+      "height": 340,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        294,
+        337
+      ],
+      "sha256": "54b8133068dc11aef95c4dc70e2f0a5b2393031a4fc850130bd1b61a36874a24"
+    },
+    {
+      "id": "sealed-jar",
+      "name": "La jarre bouchée",
+      "use": "enquête annexe",
+      "group": "echoesA",
+      "file": "sealed-jar.webp",
+      "width": 260,
+      "height": 338,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        257,
+        335
+      ],
+      "sha256": "313e19cab9ebeb6e9a078ce2921c3990b9272235755b327979f948a9ba0f87c5"
+    },
+    {
+      "id": "tally-shard",
+      "name": "Le trait sous la table",
+      "use": "enquête annexe",
+      "group": "echoesA",
+      "file": "tally-shard.webp",
+      "width": 313,
+      "height": 290,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        310,
+        287
+      ],
+      "sha256": "7b7abeef8d3318cd308e704638eda7142e4d868237c8790283eb7699c0a31a6a"
+    },
+    {
+      "id": "salt-glove",
+      "name": "La paume sèche",
+      "use": "enquête annexe",
+      "group": "echoesA",
+      "file": "salt-glove.webp",
+      "width": 297,
+      "height": 350,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        294,
+        347
+      ],
+      "sha256": "c9e287392964ee5bfc3222bbb0cc9195a462d558c21835b64827ae8b9a2d8038"
+    },
+    {
+      "id": "notched-bowl",
+      "name": "Le chemin des bols",
+      "use": "enquête annexe",
+      "group": "echoesA",
+      "file": "notched-bowl.webp",
+      "width": 319,
+      "height": 304,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        316,
+        301
+      ],
+      "sha256": "16043f50836df6c155d58d3e57c71b0117e5096eb71d36728d414da6b6564d4d"
+    },
+    {
+      "id": "split-bell",
+      "name": "La cloche fendue",
+      "use": "enquête annexe",
+      "group": "echoesA",
+      "file": "split-bell.webp",
+      "width": 262,
+      "height": 341,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        259,
+        338
+      ],
+      "sha256": "f9913771541b437e2f7cec3501d626c6baae4e4eb6f5f7349784c48b7f700504"
+    },
+    {
+      "id": "soot-rope",
+      "name": "La corde de suie",
+      "use": "enquête annexe",
+      "group": "echoesA",
+      "file": "soot-rope.webp",
+      "width": 343,
+      "height": 308,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        340,
+        305
+      ],
+      "sha256": "c414414a19b79283b20708d3c3ea362dd4da6ea300224baec2671d64a2bafc87"
+    },
+    {
+      "id": "reed-whistle",
+      "name": "Le bâton creux",
+      "use": "enquête annexe",
+      "group": "echoesA",
+      "file": "reed-whistle.webp",
+      "width": 271,
+      "height": 345,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        268,
+        342
+      ],
+      "sha256": "e88469041a5d97a6cffbe680bfe0ed4d7570ed714202a06fb88ddb00b600f89a"
+    },
+    {
+      "id": "names-bench",
+      "name": "Le banc des noms",
+      "use": "enquête annexe",
+      "group": "echoesA",
+      "file": "names-bench.webp",
+      "width": 373,
+      "height": 290,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        370,
+        287
+      ],
+      "sha256": "c2e8089f0a449316a0468ccf5e2c3a6c42320a1b1b5dd3764432cbc8c1db9a41"
+    },
+    {
+      "id": "inverted-lantern",
+      "name": "La lampe retournée",
+      "use": "enquête annexe ou contrat de clan",
+      "group": "echoesB",
+      "file": "inverted-lantern.webp",
+      "width": 263,
+      "height": 360,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        260,
+        357
+      ],
+      "sha256": "18fc74fabf8fccd071e4046d320d1830fbd59bc3e5c9f5901153d1327f301c4d"
+    },
+    {
+      "id": "cold-punch",
+      "name": "Le poinçon froid",
+      "use": "enquête annexe ou contrat de clan",
+      "group": "echoesB",
+      "file": "cold-punch.webp",
+      "width": 161,
+      "height": 372,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        158,
+        369
+      ],
+      "sha256": "d5a9fff869f50dac30cfc2f2460141ba557b32f70fd657eb18315df7d521bbbc"
+    },
+    {
+      "id": "wax-apron",
+      "name": "Le tablier retourné",
+      "use": "enquête annexe ou contrat de clan",
+      "group": "echoesB",
+      "file": "wax-apron.webp",
+      "width": 369,
+      "height": 379,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        366,
+        376
+      ],
+      "sha256": "a9fd90967b8040b4bb445f7e3b6329ac2a57f791f8dcae644c38868cda9972d6"
+    },
+    {
+      "id": "wet-visor",
+      "name": "Le verre détrempé",
+      "use": "enquête annexe ou contrat de clan",
+      "group": "echoesB",
+      "file": "wet-visor.webp",
+      "width": 363,
+      "height": 284,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        360,
+        281
+      ],
+      "sha256": "c758d0b45d05407c8bd6b713bcbace3cbf1b0a896792bbf0cd46681742a105c4"
+    },
+    {
+      "id": "filed-gauge",
+      "name": "La marque limée",
+      "use": "enquête annexe ou contrat de clan",
+      "group": "echoesB",
+      "file": "filed-gauge.webp",
+      "width": 381,
+      "height": 250,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        378,
+        247
+      ],
+      "sha256": "ac91e2f76adf3b4fbdfad1d2e5c8754d59de435e5638d6417327127e66bc36f3"
+    },
+    {
+      "id": "watch-bench",
+      "name": "Le banc du veilleur",
+      "use": "enquête annexe ou contrat de clan",
+      "group": "echoesB",
+      "file": "watch-bench.webp",
+      "width": 375,
+      "height": 383,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        372,
+        380
+      ],
+      "sha256": "6ae6be2ef7643054a1f1465e87f4e99959b31e5a7ecc10b25f10df55bfaa60ce"
+    },
+    {
+      "id": "mask-plinth",
+      "name": "Piédestal du masque vide",
+      "use": "enquête annexe ou contrat de clan",
+      "group": "echoesB",
+      "file": "mask-plinth.webp",
+      "width": 368,
+      "height": 336,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        365,
+        333
+      ],
+      "sha256": "f33a724a3e82bfe6904f9cbe304919a60baecc98d1cbaf5ebd9e03cbd2d03919"
+    },
+    {
+      "id": "debt-token",
+      "name": "Jeton de dette",
+      "use": "enquête annexe ou contrat de clan",
+      "group": "echoesB",
+      "file": "debt-token.webp",
+      "width": 337,
+      "height": 339,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        334,
+        336
+      ],
+      "sha256": "6542d4ca7fe241de90378432adbda0ebe07ed45f7c8130dda2a86e4e6a5ff5bd"
+    },
+    {
+      "id": "track-cast",
+      "name": "Moulage de trace",
+      "use": "enquête annexe ou contrat de clan",
+      "group": "echoesB",
+      "file": "track-cast.webp",
+      "width": 371,
+      "height": 356,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        368,
+        353
+      ],
+      "sha256": "c19469b2463321a13635860863a1c9c56e781dd662385801231806ca488b198c"
+    },
+    {
+      "id": "blood-mark",
+      "name": "Marque du premier sang",
+      "use": "contrats C01–C09",
+      "group": "clan",
+      "file": "blood-mark.webp",
+      "width": 249,
+      "height": 385,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        246,
+        382
+      ],
+      "sha256": "baf1c9f1c5504e03a29d3d535f1878eb20e29dde2968af79a33ed72b8a295840"
+    },
+    {
+      "id": "lineage-tablet",
+      "name": "Tablette de lignée",
+      "use": "contrats C01–C09",
+      "group": "clan",
+      "file": "lineage-tablet.webp",
+      "width": 390,
+      "height": 280,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        387,
+        277
+      ],
+      "sha256": "f06cfb53e64e918aa0e216e66e3048d3ce0450d6fe7840cffe3e3c23d39dd172"
+    },
+    {
+      "id": "border-post",
+      "name": "Borne des deux rives",
+      "use": "contrats C01–C09",
+      "group": "clan",
+      "file": "border-post.webp",
+      "width": 247,
+      "height": 382,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        244,
+        379
+      ],
+      "sha256": "9ea28b40830a05904047464a308c93064f6449c8d8699510ae54f058f2ecbc7a"
+    },
+    {
+      "id": "snare",
+      "name": "Nasse à trois mâchoires",
+      "use": "contrats C01–C09",
+      "group": "clan",
+      "file": "snare.webp",
+      "width": 370,
+      "height": 317,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        367,
+        314
+      ],
+      "sha256": "7c450bd1d2ef8a09ac5bddc63d6ac117e6e8a028265cb3eb44abfad9728c8198"
+    },
+    {
+      "id": "lure",
+      "name": "Leurre de piste",
+      "use": "contrats C01–C09",
+      "group": "clan",
+      "file": "lure.webp",
+      "width": 360,
+      "height": 352,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        357,
+        349
+      ],
+      "sha256": "c0482177a67abea0ff88aeee81de93b116e09f2458d63e42241ec3b021c24cc9"
+    },
+    {
+      "id": "wake-bowl",
+      "name": "Coupe de veillée",
+      "use": "contrats C01–C09",
+      "group": "clan",
+      "file": "wake-bowl.webp",
+      "width": 335,
+      "height": 333,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        332,
+        330
+      ],
+      "sha256": "ffc4825c9b80262c6a321e62ad4a0934b9d7d373ffa36789cb70b141ea55f2e4"
+    },
+    {
+      "id": "ingots",
+      "name": "Lingots de trempe",
+      "use": "contrats C01–C09",
+      "group": "clan",
+      "file": "ingots.webp",
+      "width": 373,
+      "height": 328,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        370,
+        325
+      ],
+      "sha256": "97984715dbd54f24dace1f9a2bf5f52b56d01fc525a7f4ab98f6b83696f64ad7"
+    },
+    {
+      "id": "trial-blade",
+      "name": "Lame d’épreuve",
+      "use": "contrats C01–C09",
+      "group": "clan",
+      "file": "trial-blade.webp",
+      "width": 360,
+      "height": 378,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        357,
+        375
+      ],
+      "sha256": "cae850425ec4ebf2adfa53f8405eb313be2c122833af8417a9c193bf64c37ff4"
+    },
+    {
+      "id": "ancestor-mask",
+      "name": "Masque des ancêtres",
+      "use": "contrats C01–C09",
+      "group": "clan",
+      "file": "ancestor-mask.webp",
+      "width": 350,
+      "height": 393,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        347,
+        390
+      ],
+      "sha256": "d90b0f31e5a745f2d8dc3a933f9bbc15299a1059e17c6b6f6245c5670cabce06"
+    },
+    {
+      "id": "mooring",
+      "name": "Anneau d’amarre",
+      "use": "objectifs de quête",
+      "group": "expedition",
+      "file": "mooring.webp",
+      "width": 298,
+      "height": 370,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        295,
+        367
+      ],
+      "sha256": "55df6c954689b68571f333570c0b41cd4098decc5ea1de5430b08d40265c5ed6"
+    },
+    {
+      "id": "ferrules",
+      "name": "Ferrures de guidage",
+      "use": "objectifs de quête",
+      "group": "expedition",
+      "file": "ferrules.webp",
+      "width": 349,
+      "height": 310,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        346,
+        307
+      ],
+      "sha256": "a61190dec227a71dc6b609fbdb04a365a36975f1facc7d9dd9f5fb5dee242de8"
+    },
+    {
+      "id": "tow-hook",
+      "name": "Griffe de remorquage",
+      "use": "objectifs de quête",
+      "group": "expedition",
+      "file": "tow-hook.webp",
+      "width": 371,
+      "height": 342,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        368,
+        339
+      ],
+      "sha256": "c56305fd6ecce9d78dfd79fc9ff95a325d5ae0fb578d948691f64f2184f0226e"
+    },
+    {
+      "id": "bowl-rack",
+      "name": "Râteliers de bols",
+      "use": "objectifs de quête",
+      "group": "expedition",
+      "file": "bowl-rack.webp",
+      "width": 363,
+      "height": 338,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        360,
+        335
+      ],
+      "sha256": "d2a79f4007e8021b969acc09bab37efc3e1ced399138fadd5323a7e8f73eeed7"
+    },
+    {
+      "id": "bulkhead",
+      "name": "Cloison étanche",
+      "use": "objectifs de quête",
+      "group": "expedition",
+      "file": "bulkhead.webp",
+      "width": 313,
+      "height": 348,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        310,
+        345
+      ],
+      "sha256": "72d61dc16362c8a86b9edb2fc585b9497e2165dd7750541844b141cc1b9b147b"
+    },
+    {
+      "id": "rescue-lamp",
+      "name": "Lampe de secours",
+      "use": "objectifs de quête",
+      "group": "expedition",
+      "file": "rescue-lamp.webp",
+      "width": 207,
+      "height": 356,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        204,
+        353
+      ],
+      "sha256": "b413d370ba467382a04bfed55e15def2cd80783c4b427008e112d551b8323ffa"
+    },
+    {
+      "id": "depth-probe",
+      "name": "Sonde de profondeur",
+      "use": "objectifs de quête",
+      "group": "expedition",
+      "file": "depth-probe.webp",
+      "width": 219,
+      "height": 399,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        216,
+        396
+      ],
+      "sha256": "37d558ac21cd4e6bdaa704092b7a3e64b03d0b50b580ffb464662587d987a609"
+    },
+    {
+      "id": "name-roll",
+      "name": "Rouleau des noms",
+      "use": "objectifs de quête",
+      "group": "expedition",
+      "file": "name-roll.webp",
+      "width": 376,
+      "height": 320,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        373,
+        317
+      ],
+      "sha256": "2efac7aaa94fd583e1c2795dff71a9c1fbe0edefaecadebde2c3def4019e29ee"
+    },
+    {
+      "id": "counterweight",
+      "name": "Poulie de contrepoids",
+      "use": "objectifs de quête",
+      "group": "expedition",
+      "file": "counterweight.webp",
+      "width": 254,
+      "height": 388,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        251,
+        385
+      ],
+      "sha256": "1ad3ad142992b7805fb2197d95a747b902aa6fbc50f9e7842a9186f1532e77bc"
+    },
+    {
+      "id": "ferry-dark",
+      "name": "Bac des passeurs, fanal éteint",
+      "use": "variante d’éclairage du bac",
+      "group": "variants",
+      "file": "ferry-dark.webp",
+      "width": 392,
+      "height": 160,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        389,
+        157
+      ],
+      "sha256": "5f6cd823eb54484dead924c6a27336c5799f2a54fe4c8b8363cd7fa5a476fac2",
+      "forwardAxis": "+x"
+    }
+  ]
+}

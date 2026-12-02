@@ -8,8 +8,8 @@
   const saveKey='yautja.trois-cendres.v1.'+(validOwner?owner:'libre');
   const archives=params.get('archives')==='1'&&parent===window;
   const worldArt=['orun-kel','nemethis','varkhess'];
-  const whoArt={'sa’ren':'saren',vharak:'vharak',keshra:'keshra'};
-  const fresh=()=>({v:1,q:0,s:0,phase:'intro',ending:null,elapsed:0,field:null,log:[],rewards:[],echoes:[],codex:[]});
+  const whoArt={chasseur:'hunter','sa’ren':'saren',vharak:'vharak',keshra:'keshra',pilote:'actors/pilote',passeuse:'actors/passeuse',er:'actors/er',enforcer:'actors/enforcer',enforcers:'actors/enforcer'};
+  const fresh=()=>({v:1,q:0,s:0,phase:'intro',ending:null,elapsed:0,field:null,log:[],rewards:[],echoes:[],codex:[],contracts:{records:{}}});
   let data=fresh(),opts={assist:false,mute:true,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches};
   let storageOK=true;
   try{
@@ -78,7 +78,7 @@
     if(!stage||!map)return null;
     const {x,y,hp,energy,face}=stage.player;
     return {player:{x,y,hp,energy,face},nodes:map.nodes.map(n=>({done:n.done,prepared:!!n.prepared,delivered:!!n.delivered,x:n.x,y:n.y})),
-      echoCollected:!!map.echo?.collected,enemies:map.enemies.map(e=>({id:e.id,x:e.x,y:e.y,hp:e.hp})),caches:map.caches.map(c=>c.used),clock:stage.clock,bossPhase:stage.bossPhase,wardTriggered:stage.wardTriggered};
+      echoCollected:!!map.echo?.collected,enemies:map.enemies.map(e=>({id:e.id,x:e.x,y:e.y,hp:e.hp})),caches:map.caches.map(c=>c.used),clanUsed:[...stage.clanUsed],shroud:stage.shroud,clock:stage.clock,bossPhase:stage.bossPhase,wardTriggered:stage.wardTriggered};
   }
   function persist(){
     if(snapshotting)return;
@@ -104,16 +104,20 @@
   }
   function build(resume=false){
     const s=sector();map=terrain.build(data.q,data.s,s,mission().world);
-    stage={player:{...map.start,hp:100,energy:100,face:0},kind:s.kind,tracking:s.kind==='track',mentor:[0,8].includes(data.q)&&s.kind==='talk',unlocked:false,clock:0,scan:0,guard:0,immune:0,strike:0,shot:0,roll:0,hazard:0,quiet:6,fx:[],bullets:[],bossPhase:1,wardTriggered:false};
+    stage={player:{...map.start,hp:100,energy:100,face:0},kind:s.kind,tracking:s.kind==='track',mentor:[0,8].includes(data.q)&&s.kind==='talk',unlocked:false,clock:0,scan:0,guard:0,immune:0,strike:0,shot:0,roll:0,hazard:0,quiet:6,fx:[],bullets:[],clanUsed:[],shroud:0,bossPhase:1,wardTriggered:false};
     if(resume&&data.field){
       const f=data.field,p=f.player;
       if(p&&terrain.floor(map,p.x,p.y))Object.assign(stage.player,{x:p.x,y:p.y,hp:clamp(Number(p.hp)||1,1,100),energy:clamp(Number(p.energy)||0,0,100),face:Number(p.face)||0});
       if(Array.isArray(f.nodes))f.nodes.forEach((a,i)=>{const n=map.nodes[i];if(!n||!a)return;n.done=!!a.done;n.prepared=!!a.prepared;n.delivered=n.done&&!!a.delivered;if(terrain.floor(map,a.x,a.y)){n.x=a.x;n.y=a.y;}});
       if(Array.isArray(f.enemies))f.enemies.forEach((a,i)=>{const e=map.enemies[i];if(!e||!a)return;e.hp=Number.isFinite(a.hp)?clamp(a.hp,0,e.max):e.max;if(terrain.floor(map,a.x,a.y)){e.x=a.x;e.y=a.y;}});
       if(Array.isArray(f.caches))f.caches.forEach((v,i)=>{if(map.caches[i])map.caches[i].used=!!v;});
+      stage.clanUsed=Array.isArray(f.clanUsed)?f.clanUsed:[];stage.shroud=clamp(Number(f.shroud)||0,0,8);
       stage.clock=Number(f.clock)||0;stage.wardTriggered=!!f.wardTriggered;stage.bossPhase=clamp(Number(f.bossPhase)||1,1,3);
     }
     if(map.echo){map.echo.solved=data.echoes.includes(map.echo.i);map.echo.collected=map.echo.solved||(resume&&!!data.field?.echoCollected);}
+    stage.actorType=stage.mentor?'saren':s.kind==='rescue'?'passager':s.kind==='talk'?(data.q===3?'passeuse':'pilote'):null;
+    for(const n of map.nodes)if(stage.actorType)n.actorType=stage.actorType;
+    clanMarks();
     playerTile=-1;backdrop=paint.bake(map);unlock(false);panel();refreshHUD();draw();
   }
   function sequence(lines,onDone,caption){
@@ -122,7 +126,7 @@
       if(i>=script.length){close();onDone();return;}
       const row=script[i],box=open(caption||mission().title,'Transmission '+(i+1)+' / '+script.length);
       const panel=elt('div',undefined,'speaker');const label=row.who||'Journal';
-      const actor=whoArt[label.toLocaleLowerCase('fr').trim()];
+      const actor=whoArt[label.toLocaleLowerCase('fr').split('·')[0].trim()];
       if(actor)panel.append(photo(actor,'','Portrait de '+label));
       const copy=elt('div');copy.append(elt('strong',label),elt('p',row.text||row));panel.append(copy);box.append(panel);
       box.append(button(i+1===script.length?'Terminer la transmission':'Réplique suivante',()=>{i++;show();},true));
@@ -255,6 +259,8 @@
     if(n&&stage.kind==='duel')return ['ward',stage.scan>0?'Neutraliser le projecteur':'Scanner le projecteur',n];
     if(n&&n.finalX!==undefined&&!n.prepared)return ['prepare',window.HuntProcedures[data.q+'.'+data.s][1],n];
     if(n)return ['node',({talk:'Établir le contact',track:stage.scan>0?'Relever la trace':'Scanner la trace',relay:'Accorder le relais',rescue:'Délier le groupe',recover:'Extraire l’enregistrement',forge:'Purger le conduit'})[stage.kind],n];
+    const clan=nearest(map.clanMarks||[],1.3);
+    if(clan)return ['clan',clan.offer?'Entendre la maison':clan.outcome.use,clan];
     const c=nearest(map.caches.filter(c=>!c.used),1.3);if(c)return ['cache','Utiliser le médicomp',c];
     return null;
   }
@@ -322,6 +328,21 @@
     if(type==='ward'){
       if(stage.scan<=0){scan();return;}n.done=true;sound(450);panel();persist();
       notice(map.nodes.every(n=>n.done)?'Leurs signatures sont nettes. Les deux porteurs redeviennent vulnérables.':'Premier projecteur neutralisé. Rejoins l’autre côté de la halle.',4);return;
+    }
+    if(type==='clan'){
+      if(n.offer){contracts(close,n.contract.id);return;}
+      const box=open(n.contract.clan+' · '+n.contract.giver,n.outcome.mark);
+      box.append(elt('p',n.outcome.reply));
+      if(!stage.clanUsed.includes(n.contract.id))box.append(button(n.outcome.use,()=>{
+        const perk=n.outcome.perk,p=stage.player;
+        if(perk==='heal')p.hp=Math.min(100,p.hp+32);
+        if(perk==='cell')p.energy=100;
+        if(perk==='scan')stage.scan=14;
+        if(perk==='guard')stage.guard=4;
+        if(perk==='cover'){stage.shroud=8;for(const e of map.enemies){e.alert=0;e.wind=0;}}
+        stage.clanUsed.push(n.contract.id);persist();close();notice(({heal:'Médicomp de la maison utilisé.',cell:'Réserve du brassard rechargée.',scan:'Relevé thermique de la loge actif.',guard:'Garde du cercle active.',cover:'Route discrète active pendant huit secondes.'})[perk]);
+      },true));
+      box.append(button('Repartir',close));return;
     }
     if(type==='echo'){readEcho();return;}
     if(type==='prepare'){prepare(n);return;}
@@ -425,7 +446,7 @@
     for(const e of map.enemies){
       if(e.hp<=0)continue;
       e.cool=Math.max(0,e.cool-dt);e.stun=Math.max(0,e.stun-dt);
-      let d=distance(e,p);const sith=e.type==='vharak'||e.type==='keshra',visible=d<9&&terrain.sight(map,e,p);
+      let d=distance(e,p);const sith=e.type==='vharak'||e.type==='keshra',visible=stage.shroud<=0&&d<9&&terrain.sight(map,e,p);
       if(visible||sith)e.alert=6;else e.alert=Math.max(0,e.alert-dt);
       if(e.stun>0)continue;
       if(e.wind>0){
@@ -457,8 +478,9 @@
   }
   function update(dt){
     const p=stage.player,m=movement();data.elapsed+=dt;stage.clock+=dt;stage.quiet+=dt;
-    for(const k of ['guard','immune','scan','strike','shot','roll','hazard'])stage[k]=Math.max(0,stage[k]-dt);
-    if(m.x||m.y){
+    for(const k of ['guard','immune','scan','strike','shot','roll','hazard','shroud'])stage[k]=Math.max(0,stage[k]-dt);
+    p.moving=!!(m.x||m.y);
+    if(p.moving){
       p.face=Math.atan2(m.y,m.x);const mag=Math.hypot(m.x,m.y),speed=stage.guard>0?2.3:4.2;
       terrain.move(map,p,m.x/mag*speed*dt,m.y/mag*speed*dt);
     }
@@ -479,6 +501,7 @@
   }
   function refreshHUD(){
     const p=stage.player;$('hp').value=p.hp;$('energy').value=p.energy;$('scanMark').hidden=stage.scan<=0;
+    $('contracts').disabled=snapshotting;
     const action=contextAction(),prompt=$('prompt');prompt.hidden=!action;
     if(action)prompt.textContent='E · '+action[1];
     const boss=$('bossHud');boss.hidden=!map.boss;
@@ -514,6 +537,25 @@
     build(data.phase==='field');persist();close();
     if(data.phase==='ending')ending();else notice('Retour à la campagne.',3);
   }
+  function clanMarks(){
+    map.clanMarks=[];if(snapshotting||map.boss)return;
+    const quests=window.HuntContracts.filter(q=>q.world===map.world&&q.unlock<=data.q);
+    const points=[[2,0],[0,-2],[-2,0]];
+    quests.forEach((q,i)=>{
+      const rec=data.contracts?.records?.[q.id],ending=Number.isInteger(rec?.ending)?q.endings[rec.ending]:null;
+      const a=points[i];const x=map.start.x+a[0],y=map.start.y+a[1];
+      if(!terrain.floor(map,x,y))return;
+      map.clanMarks.push({x,y,label:ending?.mark||q.giver,actorType:ending?null:q.actor,objectType:ending?window.CinderFieldArt?.contract(q.id,rec.ending):null,contract:q,outcome:ending,offer:!ending});
+    });
+  }
+  function contracts(back=close,offered){
+    if(snapshotting)return;
+    data.contracts ||= {records:{}};
+    persist();close();
+    window.CinderContracts.open({state:data.contracts,chapter:data.phase==='ending'?8:data.q,
+      offered,assist:opts.assist,reduce:opts.reduce,sound,onSave:updated=>{data.contracts=updated;persist();},
+      onBack:()=>{clanMarks();draw();back();}});
+  }
   function journal(back=close){
     const box=open('ARCHIVES DU BRASSARD','Journal de l’expédition',back!==close);
     box.append(elt('p',terrain.names[mission().world]+' · '+mission().title+' · '+sector().name,'rewards'));
@@ -523,11 +565,12 @@
     if(data.codex?.length)box.append(elt('p','Notices complètes · '+data.codex.join(' · ')));
     if(data.rewards?.length)box.append(elt('p',data.rewards.join(' · ')));
     if(excursion)box.append(button('Retour à ma chronique',returnFromVisit,true));
-    else if(!snapshotting)box.append(button('Revisiter les secteurs',()=>visitOptions(()=>journal(back))));
+    else if(!snapshotting)box.append(button('Contrats des clans',()=>contracts(()=>journal(back))),button('Revisiter les secteurs',()=>visitOptions(()=>journal(back))));
+    window.CinderSceneArt?.equipment(box,data.q,data.s,data.ending);
     box.append(button('Fermer le journal',back,true));
   }
   function showMap(){
-    const box=open(terrain.names[mission().world]+' · TOPOGRAPHIE',sector().name,false);box.append(paint.mapImage(map,stage),elt('p','Point clair · ta position   /   losanges ambre · objectifs   /   carré vert · extraction   /   cercle violet · départ et abri  /  losange violet · enquête annexe facultative.'),elt('p',sector().hint||''),button('Revenir au terrain',close,true));
+    const box=open(terrain.names[mission().world]+' · TOPOGRAPHIE',sector().name,false);box.append(paint.mapImage(map,stage),elt('p','Point clair · ta position   /   losanges ambre · objectifs   /   carré vert · extraction   /   cercle violet · départ et abri  /  losange violet · enquête annexe facultative  /  cuivre · maison et marque de contrat.'),elt('p',sector().hint||''),button('Revenir au terrain',close,true));
   }
   const actionDefs=[
     ['interact','Interagir','E',interact],['attack','Lames','Espace',attack],['fire','Plasma','F',()=>fire()],
@@ -567,6 +610,7 @@
   for(const [id,name,key,fn] of actionDefs){
     const b=button(name,()=>doAction(fn));b.id='action-'+id;b.append(elt('kbd',key));$('controls').append(b);
   }
+  $('contracts').addEventListener('click',()=>doAction(()=>contracts()));
   $('journal').addEventListener('click',()=>doAction(()=>journal()));$('options').addEventListener('click',()=>doAction(()=>options()));$('map').addEventListener('click',()=>doAction(showMap));
   if(!Array.isArray(missions)||missions.length!==9){const box=open('CHRONIQUE','Données de mission indisponibles');box.append(elt('p','Ouvre la campagne depuis son dossier complet.'));return;}
   build(data.phase==='field');titleScreen();postVerdict();requestAnimationFrame(frame);

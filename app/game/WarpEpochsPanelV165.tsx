@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- keep the original transparent source image */
+import { LastLooksPanel } from "./LastLooksPanel";
 import React, { Suspense, useMemo, useRef, useState } from "react";
 import { useWarpPlayableV206 } from "./useWarpPlayableV206";
 import type { MissionResult, SaveGame } from "./types";
@@ -261,6 +262,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
         onAction={action => apply(advanceWarpSurveyR2(state, action))} />}
     </div>
 
+    {state.activeWarpTripId && state.activeTripBranchId && <LastLooksPanel sector="warp" site={state.activeTripBranchId} />}
     {(inW01 || fjord?.returned) && <div className={styles.section} data-warp-w01>
       <h3>W-01 · Scandinavie, 841</h3>
       {fjord?.returned ? <article data-warp-fjord-register data-route={fjord.route}>

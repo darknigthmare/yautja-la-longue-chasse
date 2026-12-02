@@ -52,6 +52,7 @@ window.CinderTransit = (() => {
     const canvas=el('canvas');canvas.width=VIEW_W;canvas.height=VIEW_H;canvas.tabIndex=0;
     canvas.setAttribute('aria-label','Carte de navigation. Flèches, ZQSD ou clic pour gouverner ; E pour accoster, R pour sonder, X pour changer de mode.');
     const g=canvas.getContext('2d');
+    const art=window.CinderFieldArt,illustration=window.CinderSceneArt;
     const hud=el('p',null,'transit-hud'), objective=el('strong'), functions=el('div',null,'transit-helm'),pad=el('div',null,'transit-cross');
     function button(label,action) {const b=el('button',label,'outline');b.type='button';b.onclick=action;return b;}
     const act=button('Accoster · E',dock), mode=button('',changeMode), sounding=button('Sonder · R',pulse);
@@ -120,15 +121,19 @@ window.CinderTransit = (() => {
         if(tug){for(let j=12;j<h+w;j+=24)line(g,[[x+j,y],[x+j-h,y+h]],'#454b41',2);g.strokeStyle='#c7bda4';g.strokeRect(x+w*.17,y+h*.2,w*.66,h*.59);}
         else{for(let j=0;j<Math.ceil(w*h/650);j++){const sx=x+(j*47+20)%w,sy=y+(j*61+13)%h;dot(g,sx,sy,13+j%11,j%2?'#456a50':'#345944');line(g,[[sx,sy],[sx-13,sy+12],[sx-25,sy+18]],'#638263',2);}}
         g.restore();
+        art.draw(g,tug?'wreck-slab':'mangrove-islet',x+w/2,y+h/2,w-4,h-4);
       }
-      if(!tug)route.lookouts.forEach(([x,y],i)=>{const a=Math.sin(tick*.48+i)*1.8+i;g.fillStyle='#e1cd7932';g.beginPath();g.moveTo(x,y);g.arc(x,y,182,a-.48,a+.48);g.closePath();g.fill();dot(g,x,y,8,'#ceb686');});
+      if(!tug)route.lookouts.forEach(([x,y],i)=>{const a=Math.sin(tick*.48+i)*1.8+i;g.fillStyle='#e1cd7932';g.beginPath();g.moveTo(x,y);g.arc(x,y,182,a-.48,a+.48);g.closePath();g.fill();dot(g,x,y,8,'#ceb686');art.draw(g,'watchpost',x,y-3,35,36);});
       route.stops.forEach(([x,y,,],i)=>{if(i>stop&&sonar<=0)return;
+        art.draw(g,tug?(i===route.stops.length-1?'dock-ramp':'dock-gate'):'pontoon',x+22,y-17,57,51);
         g.lineWidth=i===stop?3:1;g.strokeStyle=i===stop?'#f2c981':'#698779';g.beginPath();g.arc(x,y,47,0,Math.PI*2);g.stroke();
         g.fillStyle=i===stop?'#f2c981':'#a1b6a6';g.font='bold 19px sans-serif';g.fillText(String(i+1),x-5,y+7);});
       if(sonar>0){g.strokeStyle='#90d7bc87';g.lineWidth=2;g.beginPath();g.arc(vessel.x,vessel.y,20+(4-sonar)*49,0,Math.PI*2);g.stroke();}
-      if(tug){line(g,[[vessel.x,vessel.y],[load.x,load.y]],'#d5caaa',2);g.fillStyle='#b58d57';g.fillRect(load.x-8,load.y-6,16,12);g.strokeStyle='#ffdf99';g.strokeRect(load.x-8,load.y-6,16,12);}
-      g.save();g.translate(vessel.x,vessel.y);g.rotate(vessel.bearing);g.beginPath();g.moveTo(17,0);g.lineTo(1,-10);g.lineTo(-14,-9);g.lineTo(-18,0);g.lineTo(-14,9);g.lineTo(1,10);g.closePath();g.fillStyle='#d0cab0';g.fill();g.strokeStyle='#191f20';g.lineWidth=3;g.stroke();
-      g.fillStyle=tug?'#906d3e':'#4b725e';g.fillRect(-8,-5,16,10);dot(g,9,0,2,motorMode&&!tug?'#273a31':'#fbdaa0');g.restore();g.restore();
+      if(!tug && length(vessel.vx,vessel.vy)>18) illustration.effect(g,'wake',vessel.x-Math.cos(vessel.bearing)*24,vessel.y-Math.sin(vessel.bearing)*24,34,vessel.bearing+.64,.65);
+      if(tug){line(g,[[vessel.x,vessel.y],[load.x,load.y]],'#d5caaa',2);g.fillStyle='#b58d57';g.fillRect(load.x-8,load.y-6,16,12);g.strokeStyle='#ffdf99';g.strokeRect(load.x-8,load.y-6,16,12);art.draw(g,'cargo-sled',load.x,load.y,31,25,Math.atan2(vessel.y-load.y,vessel.x-load.x));}
+      g.save();g.translate(vessel.x,vessel.y);g.rotate(vessel.bearing);
+      if(!art.draw(g,tug?'tug':motorMode?'ferry-dark':'ferry',0,0,tug?51:63,tug?34:38)){g.beginPath();g.moveTo(17,0);g.lineTo(1,-10);g.lineTo(-14,-9);g.lineTo(-18,0);g.lineTo(-14,9);g.lineTo(1,10);g.closePath();g.fillStyle='#d0cab0';g.fill();g.strokeStyle='#191f20';g.lineWidth=3;g.stroke();
+      g.fillStyle=tug?'#906d3e':'#4b725e';g.fillRect(-8,-5,16,10);}if(tug)dot(g,14,0,2,'#fbdaa0');g.restore();g.restore();
       if(stop<route.stops.length){const [tx,ty]=route.stops[stop],ax=tx-cam.x,ay=ty-cam.y;
         if(ax<25||ax>VIEW_W-25||ay<25||ay>VIEW_H-25){const ux=clamp(ax,23,VIEW_W-23),uy=clamp(ay,23,VIEW_H-23);dot(g,ux,uy,14,'#202923');g.fillStyle=tint;g.font='bold 18px sans-serif';g.fillText(String(stop+1),ux-5,uy+6);}}
     }

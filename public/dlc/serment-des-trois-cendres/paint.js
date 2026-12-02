@@ -120,7 +120,16 @@ window.HuntPaint = (() => {
     else atlas.addEventListener('load',()=>textureMap(canvas,map),{once:true});
     return canvas;
   }
-  function hunter(g,x,y,type,angle,t,phase=0){
+  const tracks=new WeakMap();
+  const attacks=new WeakMap();
+  function moving(actor,t){
+    if(typeof actor.moving==='boolean')return actor.moving;
+    const was=tracks.get(actor),changed=was&&Math.hypot(actor.x-was.x,actor.y-was.y)>.001;
+    const until=changed?t+.15:(was?.until||0);
+    tracks.set(actor,{x:actor.x,y:actor.y,until});return t<until;
+  }
+  function hunter(g,x,y,type,angle,t,action='idle'){
+    if(window.CinderActors?.draw(g,x,y,type,angle,t,action))return;
     const art=portraits[type];
     if(art&&ready(art)){
       const hero=type==='player',master=type==='vharak',apprentice=type==='keshra',mentor=type==='saren';
@@ -153,9 +162,9 @@ window.HuntPaint = (() => {
     else{for(let d=0;d<2;d++)line(g,[[5,8+d*2],[15,8+d*2]],'#e2ddbd',1.3);}
     g.restore();
   }
-  function node(g,x,y,kind,active,t,isMentor=false){
+  function node(g,x,y,kind,active,t,actorType,walking=false){
     const ink=active?'#f4cc86':'#a4c2aa';
-    if(isMentor){hunter(g,x,y,'saren',.6,t);}
+    if(actorType){hunter(g,x,y,actorType,Math.PI,t,walking?'walk':actorType==='saren'?(active?'talk':'bow'):'idle');}
     else if(kind==='track'){for(let i=0;i<3;i++){ellipse(g,x-4+i*4,y-5+i*4,2.4,1.5,ink);}}
     else if(kind==='rescue'||kind==='talk'){
       ellipse(g,x,y+4,12,7,'#11191a77');poly(g,[[x-9,y+8],[x-5,y-5],[x+1,y-8],[x+8,y+7]],'#ac9d7f');ellipse(g,x,y-7,5,4,'#c6a281');
@@ -166,7 +175,7 @@ window.HuntPaint = (() => {
       if(kind==='forge'){ring(g,x,y,5,'#ff9472',2);line(g,[[x-7,y],[x+7,y]],'#c19e87',2);}
       else{g.fillStyle=ink;g.fillRect(x-3,y-3,7,4);}
     }
-    if(active){const dy=Math.sin(t*3)*1.5-(isMentor&&ready(portraits.saren)?58:0);poly(g,[[x,y-19+dy],[x+3.5,y-23+dy],[x,y-27+dy],[x-3.5,y-23+dy]],ink);}
+    if(active){const dy=Math.sin(t*3)*1.5-(actorType?50:0);poly(g,[[x,y-19+dy],[x+3.5,y-23+dy],[x,y-27+dy],[x-3.5,y-23+dy]],ink);}
   }
   function draw(g,canvas,m,stage,view,opts){
     const p=stage.player,t=opts.reduce?0:stage.clock,scale=Math.min(canvas.width/860,canvas.height/490)*unit;
@@ -177,7 +186,8 @@ window.HuntPaint = (() => {
     const onscreen=o=>X(o.x)>-80&&X(o.x)<canvas.width+80&&Y(o.y)>-80&&Y(o.y)<canvas.height+80;
     g.fillStyle=sets[m.world].deep;g.fillRect(0,0,canvas.width,canvas.height);
     g.drawImage(view,X(0),Y(0),m.w*scale,m.h*scale);
-    if(stage.scan>0){g.fillStyle='#063a4869';g.fillRect(0,0,canvas.width,canvas.height);ring(g,X(p.x),Y(p.y),(1-Math.max(0,stage.scan-5)/2)*260,'#89fce54d',2);}
+    window.CinderSceneArt?.landscape(g,m,stage,X,Y,onscreen);
+    if(stage.scan>0){g.fillStyle='#063a4869';g.fillRect(0,0,canvas.width,canvas.height);ring(g,X(p.x),Y(p.y),Math.max(0,1-Math.max(0,(stage.scan%7)-5)/2)*260,'#89fce54d',2);}
     for(const z of m.hazards){if(!onscreen(z))continue;const x=X(z.x),y=Y(z.y);ellipse(g,x,y,scale*.55,scale*.35,sets[m.world].water);ring(g,x,y,scale*.46,'#e3ad7960');}
     const ex=X(m.exit.x),ey=Y(m.exit.y);
     ring(g,ex,ey,18,stage.unlocked?'#baf0bd':'#66857d',2);line(g,[[ex-6,ey+5],[ex,ey-5],[ex+6,ey+5]],stage.unlocked?'#d9f2c1':'#66857d',2);
@@ -189,26 +199,60 @@ window.HuntPaint = (() => {
       if(mark&&onscreen(mark)){const x=X(mark.x),y=Y(mark.y);
         ellipse(g,x,y+2,11,5,'#1a132789');poly(g,[[x,y-12],[x+7,y-3],[x,y+5],[x-7,y-3]],'#261d31');
         line(g,[[x,y-12],[x+7,y-3],[x,y+5],[x-7,y-3],[x,y-12]],'#d9acff',2);
-        if(!m.echo.collected)ellipse(g,x,y-3,2,2,'#e9bfff');}
+        if(!m.echo.collected)ellipse(g,x,y-3,2,2,'#e9bfff');
+        window.CinderSceneArt?.echo(g,m,x,y);}
     }
-    for(const c of m.caches){if(c.used||!onscreen(c))continue;const x=X(c.x),y=Y(c.y);g.fillStyle='#3e5142';g.fillRect(x-6,y-5,12,10);line(g,[[x-4,y],[x+4,y]],'#a5d9ac',2);line(g,[[x,y-3],[x,y+3]],'#a5d9ac',2);}
+    for(const c of m.caches){if(c.used||!onscreen(c))continue;const x=X(c.x),y=Y(c.y);g.fillStyle='#3e5142';g.fillRect(x-6,y-5,12,10);line(g,[[x-4,y],[x+4,y]],'#a5d9ac',2);line(g,[[x,y-3],[x,y+3]],'#a5d9ac',2);window.CinderSceneArt?.cache(g,m,c,x,y);}
+    for(const mark of m.clanMarks||[]){
+      if(!onscreen(mark))continue;
+      const x=X(mark.x),y=Y(mark.y);
+      if(mark.actorType)hunter(g,x,y,mark.actorType,Math.PI,t,'talk');
+      else if(mark.objectType)window.CinderFieldArt?.draw(g,mark.objectType,x,y,28,28);
+      ring(g,x,y+3,10,'#dd9d69',1.5);
+    }
     for(const o of m.nodes){if(!onscreen(o)||o.delivered)continue;const seen=!stage.tracking||stage.scan>0||o.done;
-      if(seen)node(g,X(o.x),Y(o.y),stage.kind,!o.done,t,stage.mentor);
+      if(seen){
+        const actor=o.actorType||stage.actorType||(stage.mentor?'saren':null);
+        const x=X(o.x),y=Y(o.y);
+        if(actor||!window.CinderSceneArt?.objective(g,m,stage,o,x,y)){
+          const escort=stage.kind==='rescue'&&actor==='passager';
+          const walking=escort&&o.done&&moving(o,t);
+          if(escort){
+            const group=[[-23,-9],[14,-13],[-6,10],[31,10]];
+            for(let i=0;i<group.length;i++){
+              const [dx,dy]=group[i],role=m.s===1&&i===3?'er':'passager';
+              g.save();g.translate(x+dx,y+dy);g.scale(.7,.7);
+              hunter(g,0,0,role,i%2?Math.PI:0,t+i*.19,walking?'walk':i===1?'rest':'idle');g.restore();
+            }
+            if(!o.done)poly(g,[[x,y-59],[x+4,y-64],[x,y-69],[x-4,y-64]],'#f4cc86');
+          }else node(g,x,y,stage.kind,!o.done,t,actor,walking);
+        }
+      }
       else if(Math.hypot(o.x-p.x,o.y-p.y)<3)ring(g,X(o.x),Y(o.y),6,'#e9dbba70');
     }
     for(const e of m.enemies){
-      if(e.hp<=0||!onscreen(e))continue;
+      if(!onscreen(e))continue;
+      if(e.hp<=0){
+        if(e.type==='vharak'||e.type==='keshra')hunter(g,X(e.x),Y(e.y),e.type,e.face,t,'disarmed');
+        continue;
+      }
       const x=X(e.x),y=Y(e.y);
       if(e.wind>0){ring(g,x,y,(e.type==='vharak'?35:25)+5*Math.sin(t*11),'#fb8b67',3);line(g,[[x,y],[x+Math.cos(e.face)*38,y+Math.sin(e.face)*38]],'#ffbc73',2);}
-      hunter(g,x,y,e.type,e.face,t);
-      if(e.hp<e.max&&e.hp>0){const barY=y-(portraits[e.type]&&ready(portraits[e.type])?(e.type==='vharak'?91:79):22);g.fillStyle='#1c191c';g.fillRect(x-11,barY,22,3);g.fillStyle='#f28b74';g.fillRect(x-11,barY,22*e.hp/e.max,3);}
+      const prev=attacks.get(e),released=prev?.winding&&e.wind<=0&&!e.stun;
+      const until=released?stage.clock+.32:(prev?.until||0);
+      attacks.set(e,{winding:e.wind>0,until});
+      const action=e.stun>0?'hurt':e.wind>0?'prepare':stage.clock<until?'attack':moving(e,t)?'walk':'idle';
+      hunter(g,x,y,e.type,e.face,t,action);
+      if(e.hp<e.max&&e.hp>0){const barY=y-(portraits[e.type]&&ready(portraits[e.type])?(e.type==='vharak'?91:79 ):63);g.fillStyle='#1c191c';g.fillRect(x-11,barY,22,3);g.fillStyle='#f28b74';g.fillRect(x-11,barY,22*e.hp/e.max,3);}
       if(stage.scan>0)ring(g,x,y,15,'#ffab8b',1);
     }
-    for(const b of stage.bullets){const x=X(b.x),y=Y(b.y);line(g,[[x-b.dx*12,y-b.dy*12],[x,y]],b.color,3);}
-    hunter(g,X(p.x),Y(p.y),'player',p.face,t);
+    for(const b of stage.bullets){const x=X(b.x),y=Y(b.y);line(g,[[x-b.dx*12,y-b.dy*12],[x,y]],b.color,3);window.CinderSceneArt?.shot(g,b,x,y);}
+    const playerAction=stage.guard>0?'guard':stage.strike>.21?'prepare':stage.strike>0?'attack':stage.shot>.25?'aim':stage.roll>.75?'dodge':stage.immune>.2?'hurt':moving(p,t)?'walk':'idle';
+    hunter(g,X(p.x),Y(p.y),'player',p.face,t,playerAction);
     if(stage.guard>0)ring(g,X(p.x),Y(p.y),21,'#d2f9f1',3);
     if(stage.immune>.2)ring(g,X(p.x),Y(p.y),18,'#91b8b8');
     for(const f of stage.fx){if(f.time<=0)continue;g.globalAlpha=Math.min(1,f.time*4);ring(g,X(f.x),Y(f.y),f.radius*(1.2-f.time),f.color,2);g.globalAlpha=1;}
+    window.CinderSceneArt?.effects(g,m,stage,X,Y);
     const dest=stage.unlocked?m.exit:m.nodes.find(n=>!n.done)|| (stage.kind==='rescue'?m.start:null);
     if(dest&&!onscreen(dest)){
       const a=Math.atan2(Y(dest.y)-Y(p.y),X(dest.x)-X(p.x)),dx=Math.cos(a),dy=Math.sin(a);
@@ -225,6 +269,7 @@ window.HuntPaint = (() => {
       const mark=map.echo.collected?map.echo.terminal:map.echo.source;
       if(mark){const x=mark.x*n,y=mark.y*n;poly(g,[[x-4,y],[x,y-5],[x+4,y],[x,y+5]],'#d5a8fd');}
     }
+    for(const mark of map.clanMarks||[])ring(g,mark.x*n,mark.y*n,3,'#df9869',1.5);
     for(const e of map.enemies)if(map.boss&&e.hp>0)ring(g,e.x*n,e.y*n,4,'#f38f8e',2);
     const ex=map.exit.x*n,ey=map.exit.y*n;g.strokeStyle='#a5f2c4';g.lineWidth=2;g.strokeRect(ex-5,ey-5,10,10);
     ring(g,map.start.x*n,map.start.y*n,4,'#c3b2f4',2);ellipse(g,stage.player.x*n,stage.player.y*n,4,4,'#fff9df');return c;

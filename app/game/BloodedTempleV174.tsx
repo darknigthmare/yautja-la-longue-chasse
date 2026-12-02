@@ -1,5 +1,6 @@
 "use client";
 
+import { LastLooksPanel, useLastLooksAvailable } from "./LastLooksPanel";
 import { useEffect, useState } from "react";
 import type { SaveGame } from "./types";
 import { BLOODED_ROOMS, bloodedEncounterV174, bloodedHuntRecordM017, inspectBloodedTempleV174, templePassageLaneV174, type TempleActionV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
@@ -32,6 +33,7 @@ export function BloodedHuntReportM017({ record }: { record: ReturnType<typeof bl
 }
 
 export default function BloodedTempleV174({ save, suspended, onCommand, onClose }: Props) {
+  const lastLooksAvailable = useLastLooksAvailable();
   const temple = inspectBloodedTempleV174(save.bloodedTempleV174, save.createdAt);
   const { state, view } = temple;
   const huntRecord = bloodedHuntRecordM017(save, temple);
@@ -114,10 +116,12 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
       {view.stage === "temple" && view.room === 0 && view.column === 0 && !view.plate && <MaskCeremonyL03V211 named />}
       {view.stage === "temple" && <>
         <h4>{room.name}</h4>
+        {view.column === 2 && view.lane === room.lane && deadline === null && !suspended && <LastLooksPanel sector="temple" site={"temple-" + view.room} />}
         <p>{view.room === 4 ? "La reine captive force la grille. Prépare la console puis déclenche la purge derrière le verrou."
           : view.room === 5 ? "Prends le blessé au mécanisme et atteins le sas avant sa fermeture."
           : view.room === 0 && view.plate ? "La cloison a basculé. Le passage s’ouvre sur l’autre voie." :
             room.objective + ". La voie du mécanisme est marquée au sol."}</p>
+        {view.room === 5 && deadline !== null && lastLooksAvailable && <p>Deux signaux dans le sas. Passe la cloison avec le blessé pour examiner les masques à couvert.</p>}
         <p className={styles.report}>
           <span>Preuves des chasseurs · {view.proofs.length}/3</span>
           <span>Endurance · {view.vitality}/3</span>
@@ -179,6 +183,10 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
       </>}
       {view.stage === "mark" && <>
         <h4>Le retour et la marque</h4>
+        {lastLooksAvailable && !suspended && <div>
+          <p>Le blessé est à couvert. Les effets recueillis dans le sas reposent près de la civière.</p>
+          <LastLooksPanel sector="temple" site="temple-5" />
+        </div>}
         {view.marks.length === 3 ? button("return-tools", "Rendre les outils aux témoins") : <>
           <p>{view.marks.length === 1 ? "Trace le symbole du clan sur le masque. Relie au moins quatre points voisins."
             : "Reproduis sur le front le tracé du masque, dans le même ordre."}</p>
@@ -213,6 +221,11 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
           {view.witnessGreeted ? <p>{view.ceremony === "cohort" ? "La cohorte reprend le salut avec toi." :
             "Le témoin rend ton salut et laisse la galerie au silence."}</p> : view.courtPosition < 2 ?
             button("right", "Approcher des témoins") : button("greet-witness", "Saluer les témoins")}
+          {view.witnessGreeted && !suspended && lastLooksAvailable && <details>
+            <summary>Effets des chasseurs rapportés de la pyramide</summary>
+            <p>Les témoins ont scellé les trouvailles salle par salle. Tu peux examiner les masques laissés dans le Temple.</p>
+            {[0, 1, 2, 5].map(index => <LastLooksPanel key={index} sector="temple" site={"temple-" + index} />)}
+          </details>}
           {view.witnessGreeted && !view.huntRecordPresented && huntRecord && button("present-hunt-record", "Présenter les trois prises aux témoins")}
         </>}
       </section>}

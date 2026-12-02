@@ -1,5 +1,7 @@
 "use client";
 
+import { LastLooksPanel, useLastLooksAvailable } from "./LastLooksPanel";
+import { lastLooksEarthMarker } from "./systems/lastLooksFieldSites";
 import { useEffect, useId, useRef, type CSSProperties, type KeyboardEvent } from "react";
 import HomeworldModularHunter from "./HomeworldModularHunter";
 import EarthFieldHuntPanel from "./EarthFieldHuntPanel";
@@ -28,6 +30,7 @@ for (const contract of EARTH_FIELD_ROUTES) {
 
 export function EarthFieldArchive({ contract, view }: { contract: EarthFieldContract; view: EarthFieldView }) {
   const id = useId();
+  const mask = lastLooksEarthMarker(contract);
   return <section className={styles.archive} aria-labelledby={id} data-earth-field-archive={contract.id}>
     <h3 id={id}>{contract.id} · {contract.title} · Rapport scellé</h3>
     <ul>{contract.goals.map(goal => <li key={goal.id}>{goal.choices?.find(choice => choice.id === view.choices[goal.id])?.report ?? goal.report}</li>)}</ul>
@@ -37,6 +40,7 @@ export function EarthFieldArchive({ contract, view }: { contract: EarthFieldCont
     {contract.hunt && view.hunt?.phase === "secured" && <p data-earth-field-extracted-hunt={contract.hunt.sourceId}>
       {contract.hunt.trophy ?? "Duel de Thar-Kesh"} · {contract.region} · Extraction confirmée
     </p>}
+    {mask && <LastLooksPanel sector="earth" site={mask.site} />}
     <p>Alerte de sortie {view.alert} / {earthFieldAlertLimit(contract)} · Transmissions {view.exposure}</p>
   </section>;
 }
@@ -88,6 +92,8 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
   onOrder(order: EarthFieldOrder): boolean;
 }) {
   const board = useRef<HTMLDivElement>(null);
+  const mask = useLastLooksAvailable() ? lastLooksEarthMarker(contract) : null;
+  const nearMask = mask && view.lane === mask.lane && view.x === mask.x;
   const huntPending = earthFieldHuntPending(view);
   useEffect(() => { if (!blocked && !huntPending) board.current?.focus({ preventScroll: true }); }, [blocked, contract.id, huntPending]);
   const goal = earthFieldGoal(contract, view);
@@ -132,6 +138,7 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
           return <div className={styles.tile} key={x + ":" + lane} aria-hidden
             style={{ gridRow: lane + 1, gridColumn: x + 1 }}
             data-blocked={!reachable} data-cover={tile === "+"} data-target={target} data-exit={exit} data-danger={danger}>
+            {mask && lane === mask.lane && x === mask.x && <span title="Signal de biomasque">◎</span>}
             {target && <span title={goal.label}>◆</span>}{exit && <span title="Dépôt">⌂</span>}{danger && <span title="Danger au prochain tour">!</span>}
             {hunterContact && <span className={styles.contact} data-field-contact="hunter" title="Thar-Kesh">T</span>}
             {quarryContact && <span className={styles.contact} data-field-contact="quarry" title="Proie">P</span>}
@@ -144,6 +151,8 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
       </div>
     </div>
     <p className={styles.legend}>◆ Objectif · ⌂ Dépôt · ! Danger au prochain tour{witness && " · T Thar-Kesh · P Proie"}</p>
+    {mask && <p className={styles.legend}>◎ Signal de biomasque · {contract.lanes[mask.lane]}, case {mask.x + 1}.</p>}
+    {nearMask && !blocked && !huntPending && <LastLooksPanel sector="earth" site={mask.site} />}
     {witness && <p role="status" className={styles.legend}>{witness.cue}</p>}
     {huntPending && contract.hunt && view.hunt
       ? <EarthFieldHuntPanel hunt={contract.hunt} state={view.hunt} blocked={blocked}

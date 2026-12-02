@@ -1,0 +1,20 @@
+#clan-contracts{width:min(820px,96vw);max-width:96vw;max-height:94dvh}
+#clan-contracts article{padding:clamp(12px,2vw,26px)}
+#clan-contracts .dialogTitle{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:9px}
+.cc-list{border-top:1px solid #4c574a;margin:14px 0;padding:10px 0}
+.cc-list h3{color:var(--cyan);margin-bottom:4px}
+.cc-offer{display:flex;align-items:center;gap:18px}
+.cc-offer img{width:106px;height:128px;object-fit:contain;background:#131c15}
+.cc-leg,.cc-decision{border-left:2px solid #aa9169;padding:5px 10px;margin:9px 0}
+.cc-frame{position:relative;border:1px solid var(--edge);max-width:100%;margin:8px auto}
+.cc-frame canvas{width:100%;max-height:50dvh;object-fit:contain;display:block;touch-action:none;background:#1e2820}
+.cc-frame strong,.cc-frame small{position:absolute;left:7px;background:#132017db;padding:4px 8px;font-size:.8rem}
+.cc-frame strong{top:5px;color:#f6d79e}.cc-frame small{bottom:5px;color:#dcf5d9}
+#clan-contracts article p[role=status]{font-size:.85rem;color:#e9bf80}
+.cc-actions,.cc-toolbar,.cc-pad{display:flex;gap:5px;flex-wrap:wrap}
+#clan-contracts .cc-actions button,#clan-contracts .cc-toolbar button{padding:6px 10px;margin:4px 0}
+.cc-pad{display:none}.cc-work{padding:10px 12px;background:#132019}.cc-work canvas{display:block;max-width:100%}
+.cc-work progress{height:12px;width:min(100%,265px);display:block;accent-color:var(--amber)}
+@media(pointer:coarse){.cc-pad{display:grid;grid-template-columns:repeat(3,44px);justify-content:center;gap:2px}.cc-pad button{touch-action:none;margin:0;padding:5px}.cc-pad button:first-child{grid-column:2}.cc-pad button:nth-child(2){grid-column:1}}
+
+.cc-offer blockquote{margin:12px 0;padding-left:12px;border-left:2px solid #b5c8aa;font:italic 1.02rem/1.45 Georgia,serif;color:#ebe1c5}

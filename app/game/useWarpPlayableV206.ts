@@ -21,12 +21,16 @@ export function useWarpPlayableV206(rootRef: RefObject<HTMLElement | null>, enab
   useEffect(() => {
     if (!enabled) return;
     let held: -1 | 1 | 0 = 0, timer: number | null = null;
-    const step = () => { const root = rootRef.current; if (!root || !held) return; byAttr(root, "-walk", held < 0 ? "left" : "right")?.click(); };
     const stop = () => { held = 0; if (timer !== null) window.clearInterval(timer); timer = null; };
+    const step = () => {
+      const root = rootRef.current;
+      if (!root || !held || document.activeElement?.closest('dialog:modal')) { stop(); return; }
+      byAttr(root, "-walk", held < 0 ? "left" : "right")?.click();
+    };
     const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
     const down = (event: KeyboardEvent) => {
       const root = rootRef.current;
-      if (!root || typing(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (!root || document.activeElement?.closest('dialog:modal') || typing(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
       const k = event.key.toLowerCase();
       const dir = warpKeyDirectionV206(k);
       if (dir) {

@@ -1,0 +1,225 @@
+{
+  "cell": [
+    224,
+    224
+  ],
+  "ground": [
+    112,
+    220
+  ],
+  "format": "WEBP RGBA",
+  "sheets": {
+    "hunter": {
+      "columns": 8,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk-a",
+        "walk-passing",
+        "walk-b",
+        "prepare",
+        "attack",
+        "guard",
+        "hurt"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "vharak": {
+      "columns": 8,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk-a",
+        "walk-passing",
+        "walk-b",
+        "prepare",
+        "attack",
+        "hurt",
+        "disarmed"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "keshra": {
+      "columns": 8,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk-a",
+        "walk-passing",
+        "walk-b",
+        "prepare",
+        "attack",
+        "hurt",
+        "disarmed"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "pilote": {
+      "columns": 2,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "passeuse": {
+      "columns": 2,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "er": {
+      "columns": 2,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "enforcer": {
+      "columns": 3,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk",
+        "address"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "passager": {
+      "columns": 3,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk",
+        "rest"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "coureur": {
+      "columns": 4,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "step-a",
+        "step-b",
+        "forage"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "gueule": {
+      "columns": 4,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "step-a",
+        "step-b",
+        "forage"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "sentinel": {
+      "columns": 3,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk",
+        "guard"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "ranger": {
+      "columns": 3,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk",
+        "aim"
+      ],
+      "source": "poses illustrées originales"
+    },
+    "stalker": {
+      "columns": 8,
+      "rows": 7,
+      "frames": [
+        "idle-01",
+        "idle-02",
+        "idle-03",
+        "idle-04",
+        "idle-05",
+        "idle-06",
+        "idle-07",
+        "idle-08",
+        "walk-01",
+        "walk-02",
+        "walk-03",
+        "walk-04",
+        "walk-05",
+        "walk-06",
+        "walk-07",
+        "walk-08",
+        "guard-01",
+        "guard-02",
+        "guard-03",
+        "guard-04",
+        "guard-05",
+        "guard-06",
+        "guard-07",
+        "guard-08",
+        "light-01",
+        "light-02",
+        "light-03",
+        "light-04",
+        "light-05",
+        "light-06",
+        "light-07",
+        "light-08",
+        "hurt-01",
+        "hurt-02",
+        "hurt-03",
+        "hurt-04",
+        "hurt-05",
+        "hurt-06",
+        "hurt-07",
+        "hurt-08",
+        "heavy-01",
+        "heavy-02",
+        "heavy-03",
+        "heavy-04",
+        "heavy-05",
+        "heavy-06",
+        "heavy-07",
+        "heavy-08",
+        "crouch-01",
+        "crouch-02",
+        "crouch-03",
+        "crouch-04",
+        "crouch-05",
+        "crouch-06",
+        "crouch-07",
+        "crouch-08"
+      ],
+      "source": "animation v34 The PIT du jeu de base"
+    },
+    "saren": {
+      "columns": 8,
+      "rows": 1,
+      "frames": [
+        "idle",
+        "walk-a",
+        "walk-passing",
+        "walk-b",
+        "talk-a",
+        "talk-b",
+        "listen",
+        "bow"
+      ],
+      "source": "déformation articulée du modèle original"
+    }
+  }
+}

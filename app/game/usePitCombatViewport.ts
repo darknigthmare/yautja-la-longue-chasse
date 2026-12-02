@@ -99,7 +99,7 @@ export function usePitCombatViewport(
       const pad = readGamepad();
       const current = pad ? [Boolean(pad.buttons[9]?.pressed), Boolean(pad.buttons[12]?.pressed) || (pad.axes[1] ?? 0) < -.65,
         Boolean(pad.buttons[13]?.pressed) || (pad.axes[1] ?? 0) > .65, Boolean(pad.buttons[0]?.pressed), Boolean(pad.buttons[1]?.pressed)] : [false, false, false, false, false];
-      if (!pad || document.hidden) ready = false;
+      if (!pad || document.hidden || (pausedRef.current && menuRef.current?.querySelector("dialog:modal"))) ready = false;
       else if (!ready) ready = current.every(value => !value);
       else {
         if (current[0] && !previous[0]) { if (pausedRef.current) resume(); else openMenu(); }

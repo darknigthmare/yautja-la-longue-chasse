@@ -1,0 +1,91 @@
+# Les Derniers Regards
+
+Un quatrième patin pend au dernier chariot des Marches de Cendre. À la halte, quatre noms ont été entaillés pour les morts. Le masque que l’on ramasse sous la toile a enregistré trois coups, puis une réponse venue de sous le plateau. En allant chercher celle qui a répondu, le chasseur peut ramener une vivante que le clan compte déjà parmi ses morts.
+
+Le cycle répartit **40 enquêtes facultatives** entre huit lieux et modes de *La Longue Chasse*. Le joueur les découvre dans l’ordre de ses voyages et peut en mener plusieurs de front. Chaque biomasque livre le dernier événement que son optique et son micro ont capté. La mort est parfois attestée par la présence du corps. Dans d’autres affaires, le masque a été déposé, prêté, perdu ou placé en témoin. Il faut établir ce qui est arrivé au porteur avant de décider envers qui le clan a une dette.
+
+## Les quarante enquêtes
+
+Chaque annexe contient les scènes complètes, les trois fragments, les actes jouables, tous les choix et leurs preuves, les deux dénouements et la préparation de la scène. Les identifiants restent attachés à leur quête quand plusieurs découvertes partagent une salle.
+
+| Secteur et fiches | Regards | Première découverte dans la campagne | Durée complète visée |
+| --- | --- | --- | --- |
+| [Monde natal](monde-natal.md) | 01–05 | Approcher le signal sur la route ou au village de la région concernée. La première trace est sur la Corniche des convoyeurs dans les Marches de Cendre. | 1 h 34 à 2 h 12 |
+| [Terre](terre.md) | 06–10 | Gagner la case marquée ◎ sur la voie du contrat. La reconnaissance et la chasse associée conduisent au même dossier. Un rapport scellé permet de revenir aux effets trouvés. | 1 h 41 à 2 h 25 |
+| [Grande Réserve](reserve.md) | 11–15 | Entrer dans la zone centrale du secteur nommé sur Vharuun, Avar’Kesh, Khar-Duun ou Iskhel et ouvrir le carnet au signal. | 1 h 50 à 2 h 39 |
+| [Vaisseau de clan](vaisseau-de-clan.md) | 19–24 | Visiter la galerie des trophées, la baie médicale, le hangar ou le conseil dans la campagne. Une enquête peut renvoyer à une autre salle par le récit de son témoin. | 1 h 44 à 2 h 31 |
+| [Warp](warp.md) | 25–28 | Examiner les effets au cours du voyage actif en W-01, W-03, W-04 ou W-05. Les témoins décrivent les objets et les usages de leur époque. | 1 h 20 à 1 h 57 |
+| [The PIT](the-pit.md) | 29–32 | Ouvrir la pause dans l’arène 140, 142, 036 ou 076 pendant un combat. Les indices du lieu restent consultables sur place entre deux reprises. | 1 h 13 à 1 h 45 |
+| [Guerre des clans](guerre-des-clans.md) | 33–36 | À Korthas, examiner le rapport du Canyon des Deux Balises ou le panneau de commandement du territoire concerné. | 1 h 24 à 2 h 02 |
+| [Temple Blooded](temple.md) | 16–18 et 37–40 | Atteindre la colonne centrale sur la voie de la salle, en dehors d’une urgence chronométrée. Après la cérémonie et le salut, les témoins de la cour présentent les effets des quatre salles. | 2 h 24 à 3 h 27 |
+
+**Budget du cycle complet · 13 h 10 à 18 h 58.** C’est la somme des fourchettes de conception sur une première visite de chaque affaire avec un seul dénouement. Chaque fourchette inclut la recherche locale, la lecture, les trois épreuves prévues dans le décor et le retour au témoin. Les missions de campagne nécessaires pour ouvrir un secteur sont extérieures au budget. Le prototype fait progresser les quarante dossiers dans un lecteur et une partie seulement de ces gestes dispose d’une scène interactive dédiée. Son temps de jeu reste à mesurer séparément.
+
+## Référence et écriture du souvenir
+
+Dans la version longue de *Aliens vs. Predator: Requiem* (2007), Wolf arrive sur le vaisseau accidenté après avoir reçu un signal de détresse. Il échange son masque contre celui d’un congénère tombé et regarde l’enregistrement du bord. Sur la piste de commentaire de Colin et Greg Strause et de John Davis, le passage à **21 min 16 s** précise la fonction d’enregistrement et le geste d’échange. La référence est la scène de la version *Unrated*, publiée en DVD et Blu-ray en 2008. [Commentaire et transcription, passage à 21 min 16 s](https://secondtrack.org/commentary/aliens-vs-predator-requiem-2007)
+
+Les quarante porteurs, leurs histoires et les rites de restitution de ce cycle sont une création du jeu. Pour chaque plan, placer l’objectif au point d’attache du masque. Si la main le dépose, l’horizon bascule avec elle. Une fois posé, le masque garde son axe jusqu’au prochain contact. Une présence dans le dos peut s’entendre ou apparaître dans un reflet. Le joueur doit pouvoir désigner le son, la trace, le geste ou la surface qui lui a permis de conclure. Chaque révélation qui dépasse ce champ revient à un témoin ou à une preuve trouvée après le retrait.
+
+Le corps d’un congénère et ses trophées gardent leur identité. La preuve peut disculper un animal, faire entendre un captif, attribuer une prise à son propriétaire ou justifier un duel devant témoins. Le pilleur de l’Okavango peut tomber au cours de son second assaut ou être désarmé. Dans les Carpates, Rolk répond devant les siens de la prise de Tarvek. Éda peut indiquer où elle a vu le vol depuis sa scierie. Dans la quête 40, le dernier choix appartient à Rel, qui peut faire inscrire son service ou raconter lui-même son geste en gardant sa rature.
+
+Les gestes d’honneur, les décisions propres à ce clan et leurs références sont détaillés pour chaque quête. [Relecture des 40 quêtes](relecture-lore.md)
+
+## Ce que fait le joueur
+
+1. **Examiner la découverte.** Sur une scène accessible à sa campagne, le joueur observe la toile, le corps ou la pièce de mobilier, puis recueille le masque. La chronique ouvre un dossier au nom de son porteur.
+2. **Mettre le masque et lire.** L’action de pose ouvre le premier plan. Chaque avance révèle un autre moment du même enregistrement. Les fragments déjà lus restent consultables individuellement. Au troisième fragment, le joueur retire le masque du porteur et remet le sien pour reprendre la piste.
+3. **Mettre l’hypothèse à l’épreuve.** Le témoin d’ouverture donne le contexte. Trois objectifs demandent chacun une action précise. Une piste rejetée conserve l’étape et permet la relecture. Les options et la preuve attendue figurent intégralement dans la fiche de production.
+4. **Décider devant le témoin.** Le joueur entend la seconde réplique, choisit une des deux issues puis prend connaissance de sa conséquence et du souvenir conservé. Quatre des quatre-vingts voies de résolution demandent un duel avant le constat.
+5. **Revenir à la chronique du clan.** Elle conserve les plans ouverts, la décision et son souvenir. Un feu est représenté pour chaque secteur ayant au moins un verdict scellé. Au huitième secteur, le clan prononce les noms des témoins. À la quarantième affaire scellée s’ouvre **La veillée des quarante**, où les jeunes reproduisent le signal de la Corniche ou le salut de Ser et montrent le moment où ils auraient tiré leurs lames.
+
+Les souvenirs, les changements de garde, les restitutions et les autres suites écrites sont consignés dans la chronique de la campagne. Leur matérialisation dans l’inventaire, sur les PNJ et dans le décor relève des scènes de production décrites dans les fiches.
+
+### Cinq reconstitutions illustrées
+
+Quinze images fixes originales donnent trois plans distincts à chacune de ces enquêtes. Leur légende restitue ce que voit et entend le porteur. Les 35 autres affaires donnent leurs trois fragments en transcription optique. Les décors, animations et partitions de leurs fiches constituent la commande de production pour ces séquences.
+
+| Affaire | Trois plans | Manipulation en jeu |
+| --- | --- | --- |
+| 01 · La quatrième litière | Les patins du convoi, la toile dans la main d’Ulya, la réponse sous le plateau. | Placer la sonde sur le patin suspendu et frapper trois fois, à son rythme. Le métal et le compteur perceptibles à l’écran confirment le contact. Il faut encore choisir la pièce qui libérera la litière. |
+| 15 · Celui qui portait le crochet | La résine du crâne, la plaquette de Neri, le talon aux trois entailles. | Retourner puis orienter la plaquette contre le cuivre avant de décider du sort de la prise. |
+| 23 · Le poids du faux trophée | La dent qui reflète la forge, la rondelle sur l’établi de Tesh, le petit crâne sauvé de la chute. | Examiner quatre dents, comparer leur éclat et leur timbre, relever l’empreinte de la quatrième pour atteindre le moule de transport. |
+| 26 · Le registre à contre-jour | La main humaine qui tient la page devant Vashu, le coin plié sous le banc, la chaloupe qui heurte le pieu. | Incliner le papier pour relever les onze empreintes. La lecture des noms appartient au passeur ou à la commise. La fenêtre va de 65° à 85°. Confirmer le relevé avant de tester le pli. |
+| 37 · La dent manquante du contrepoids | Le creux poli, la dent qui tombe, la marque en croissant. | Sur un établi, essayer la dent en trois positions près d’un gant vide. Rhi peut ensuite rapprocher sa cicatrice du dernier plan de Korr. |
+
+### Défendre l’honneur en duel
+
+Ces séquences utilisent les postures du moteur de chasse terrestre. Le joueur lit l’intention de l’adversaire, ouvre sa garde et exploite l’ouverture. Le nombre ci-dessous correspond aux passes réussies contre son endurance. Une erreur peut allonger la rencontre ou mener à la défaite.
+
+| Affaire et issue | Adversaire | Déroulement | Constat |
+| --- | --- | --- | --- |
+| 06 · Issue 1 | Pilleur au brassard | Deux passes. Parer la charge, feinter la garde puis riposter lorsque le pilleur revient lame en avant. | Vess voit le pilleur tomber pendant son assaut. Le joueur rengaine. |
+| 06 · Issue 2 | Pilleur au brassard | Deux passes. Après la feinte, saisir l’ouverture pour désarmer le pilleur. | Le pilleur ouvre les mains. Le joueur rengaine et se retire. Mara appelle les siens. |
+| 08 · Issue 1 | Rolk | Trois passes. Garde fermée, balancier de scierie, bond sous le portique. | Rolk rend la prise de Tarvek devant les chasseurs. Éda est à l’abri dans la scierie. |
+| 29 · Issue 2 | Porteur de la broche brisée | Trois passes. Branche qui tombe, charge depuis le pin, garde contre l’écorce. | Ser voit le porteur saluer et le joueur lui rend son salut. La garde apporte les fragments aux Enforcers. |
+
+Une défaite laisse reprendre le défi. Fermer le lecteur ou quitter en plein duel ramène au verdict lors de la reprise. Le joueur choisit à nouveau son issue et rejoue le défi s’il poursuit cette voie. Le résultat devient durable après le geste de clôture propre à la passe et la confirmation de l’écriture.
+
+## Direction artistique et sonore
+
+- **Attache et échelle.** Prendre le modèle et l’édition documentés dans la forge. Raccorder le masque aux repères réels des yeux, des tempes et du menton, y compris lorsque le corps change de morphologie ou de sens de déplacement. Conserver l’asymétrie des dommages de la découverte sur les trois plans et pendant le retour au témoin. [Contrôle d’essayage de la forge](../../../production/biomasks-editions/essayage.md)
+- **Anatomie.** Sur une tête découverte, dessiner les quatre mandibules yautjas articulées et la bouche centrale. Garder la région faciale conforme à la tête de référence, sans nez humain. Pour un masque fermé, utiliser la pose de mandibules repliées. Un respirateur ouvert laisse visibles les pièces anatomiques exposées sur son modèle. Vérifier particulièrement les profils de jeunes et le bord du masque quand la tête tourne.
+- **Pose et retrait à produire.** Distinguer approche, agenouillement, prise aux tempes, dépose du masque personnel, pose du masque trouvé et immobilisation des mains. Au retour, faire apparaître la lumière du lieu avant de montrer le regard du joueur. Le contact matériel dépend de la scène, tissu de la litière, courroie du harnais, grille du sas ou surface d’établi. Décliner profil, trois-quarts et contrechamp lorsque le témoin doit recevoir l’objet. Dans le prototype, la commande, le changement de point de vue et les signaux de pose et retrait portent ce geste.
+- **Lecture du lieu.** Séparer le plan d’approche, le point d’interaction et la piste de sortie. Pour le masque au sol, vérifier le repérage en petit format et à l’ombre. Garder ensemble les éléments nécessaires au raisonnement, par exemple le crochet et sa brèche ou les bottes et leur reflet. Inclure une pose avant et après chaque animation de preuve.
+- **Son et accessibilité.** Les signaux de pose, retrait, examen et conclusion emploient le système audio du jeu. La partition propre à chaque lieu est indiquée dans sa fiche. Conserver une description textuelle des sons, positions, gestes et reflets. Les plans se lisent à la demande. Les boutons, les curseurs et les messages d’état permettent de compléter les manipulations au clavier et sans son. Le lecteur possède une commande de fermeture, Échap, et une présentation sans mouvement si la préférence correspondante est active.
+
+## Reprise et passage en production
+
+La campagne mémorise séparément l’identifiant et la dernière action confirmée de chaque affaire. Une sauvegarde antérieure au cycle commence avec un journal vide. Relire un fragment laisse le dossier à sa phase courante. Un mauvais indice, une interruption de lecture ou une écriture refusée laisse le dernier point confirmé accessible. Après un conflit entre deux onglets, reprendre la campagne à jour avant de poursuivre. Un verdict scellé reste consultable avec son souvenir après rechargement et transfert par export/import. [Tests de sauvegarde de campagne](../../../tests/last-looks-save.test.mjs)
+
+Pour passer du lecteur à la scène complète, commencer par le sauvetage de la quatrième litière. Placer le chariot et ses trois empreintes, installer le patin suspendu au point d’écoute, puis faire porter visiblement le plateau par le cric pendant que le joueur enlève la broche. Faire sortir Ulya et enregistrer la remise au témoin au moment où elle reprend sa marque ou confie le nœud de Teïr à sa maison. Chronométrer séparément l’approche, la lecture, l’intervention et le dénouement. Pour chaque affaire suivante, sa dernière rubrique définit un geste ou un raccord précis à fabriquer et à vérifier sur le terrain.
+
+Les écarts de fidélité se contrôlent sur les captures du masque porté, retiré et présenté au témoin, à taille de jeu. Pour les cinq manipulations illustrées, vérifier aussi le mode muet, la petite fenêtre et la continuité de la preuve entre le plan et le geste. Pour une scène longue, reprendre la partie après chaque preuve et après chaque issue sur une campagne distincte. [Fiches employées par le jeu](../../../app/game/data/lastLooks.json) · [Ancres de découverte](../../../app/game/systems/lastLooksFieldSites.ts) · [Duel et constat](../../../app/game/LastLooksDuel.tsx)
+
+## Parcours vérifiés dans le navigateur
+
+Sur Chromium, trois scènes de campagne ont été montées avec leurs composants de production et des états de départ préparés. Dans les Marches de Cendre, la marche au clavier fait apparaître la découverte à portée. Le terrain attend pendant la consultation. Sur Terre, la trace apparaît en atteignant la case des baobabs en Okavango. Dans le vaisseau, elle apparaît après l’approche, l’amarrage et l’entrée dans le hangar. Dans les trois scènes, la récupération, le premier fragment et le retour au terrain par Échap ont été exercés.
+
+La relecture du cycle a exercé le lecteur et la chronique de production dans dix-huit parcours Chromium, dont neuf à 390 pixels et neuf à 1 280 pixels. Onze quêtes ont été jouées, avec les deux issues des quêtes 06, 08, 10, 27, 29, 32 et 40, les trois manipulations illustrées et les quatre voies de défi. Les dix-huit décisions ont été retrouvées après rechargement. Dans la quête 26, le feuillet tenu à 90° cache les empreintes et à 85° elles deviennent lisibles. Dans les quatre défis, après le geste décisif, seule la clôture de la passe reste accessible. Les tests du catalogue parcourent en plus les deux branches de chacune des quarante quêtes. Le parcours continu depuis une nouvelle campagne et le chronométrage des scènes complètes restent à faire. [Marches de Cendre, découverte depuis le terrain](relecture-marches.webp) · [Lecteur mobile, premier plan au port](relecture-contre-jour.webp)
+
+Les 80 dénouements ont également été parcourus au clavier dans le lecteur sur deux largeurs d’écran (390 et 1 250 px), avec relecture des résultats après rechargement. À Vharuun, une approche depuis un point de sauvegarde a fait apparaître le masque de Keleth au Camp des Trophées. Au Temple, le parcours depuis le conseil a mené à celui de Korr à la deuxième colonne. Sur l’établi, une erreur de placement conserve l’étape. Dans un défi engagé, le joueur retrouve la relecture après le constat de l’issue. [Empreinte de Neri](empreinte-de-neri.webp) · [Établi de Drem](etabli-de-drem.webp)

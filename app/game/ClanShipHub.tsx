@@ -1,5 +1,6 @@
 "use client";
 
+import { LastLooksPanel } from "./LastLooksPanel";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import type { SaveGame } from "./types";
@@ -233,6 +234,7 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
         {aboard ? (
           <div className={styles.interior}>
             <div className={styles.routeHeading}><span className={styles.eyebrow}>Salles du Clan Ship</span><p>{targetName ? `Itinéraire vers ${targetName}` : "Choisis une salle pour t’y rendre à pied."}</p>{targetRoomId && <button type="button" disabled={suspended} onClick={clearTarget}>Arrêter le guidage</button>}</div>
+            {!temporarySession && !suspended && !operationsOpen && <LastLooksPanel sector="ship" site={state.roomId} />}
             <nav className={styles.roomNavigation} aria-label="Salles du Clan Ship">
               {ROOMS.map((entry) => <button key={entry.id} type="button" className={`${styles.roomButton} ${room.id === entry.id ? styles.roomSelected : ""} ${targetRoomId === entry.id ? styles.roomTarget : ""}`} disabled={suspended} aria-pressed={room.id === entry.id} aria-label={`${entry.name} · itinéraire à pied`} data-clan-ship-room-target={entry.id} onClick={() => setTargetRoomId(entry.id)}><span className={styles.roomNumber}>{entry.number}</span><span>{entry.name}</span><span className={styles.roomMarker} aria-hidden="true">{targetRoomId === entry.id ? "↗" : room.id === entry.id ? "●" : ""}</span></button>)}
             </nav>

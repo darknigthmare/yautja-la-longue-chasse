@@ -31,6 +31,16 @@ saves, combat feedback or performance work, start with
 - Keep the generated Next.js block above intact. Use the actual active-branch
   scripts: `build` (vinext), `build:production` (Next), and desktop are distinct.
 
+## Culture yautja dans les créations
+
+Pour écrire ou revoir une quête, une réaction de PNJ, une animation, un sprite,
+un dialogue ou un DLC yautja, consulter le [chapitre culturel de la bible](docs/campagne/culture-yautja/README.md)
+et utiliser sa [fiche de relecture](docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md).
+Rattacher le geste à une scène et à l’individu qui l’accomplit, ou nommer la
+coutume originale du clan. Respecter ce que le personnage peut percevoir et le
+code propre à la campagne. Pour une création graphique ou sonore, choisir la
+variante de référence avant de fixer les poses, les mandibules et la voix.
+
 <!-- BEGIN:shared-ai-tooling -->
 ## Outils de développement IA
 

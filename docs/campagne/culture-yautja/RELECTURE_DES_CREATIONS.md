@@ -1,0 +1,55 @@
+# Relire une création yautja
+
+[Culture et comportement](README.md) · [Règles et continuité de la campagne](../BIBLE_DE_CAMPAGNE.md)
+
+## Fiche courte à joindre à une scène
+
+| Question de production | Ce qu’il doit être possible de désigner dans la scène |
+| --- | --- |
+| Qui est ce Yautja, ici et maintenant ? | Nom, clan ou absence de clan, expérience, fonction du moment, lien avec l’autre personnage. Deux individus de même rang peuvent désirer des choses incompatibles. |
+| Pourquoi agit-il aujourd’hui ? | Une prise revendiquée, une promesse, un manque, une intrusion, un ordre ou un lien personnel. Qu’aurait-il fait si le joueur n’était jamais venu ? |
+| Que sait-il quand il agit ? | Un angle de vue, un bruit reconnu, une blessure, un témoin nommé ou une archive située. Préciser une chose qu’il ignore, même si le joueur la sait. |
+| Quel usage pèse sur sa décision ? | Une œuvre et sa scène, ou une coutume originale attribuée au clan. Qui peut contester l’interprétation qu’il en donne ? Qu’est-ce que cela lui coûterait ? |
+| Quel autre geste aurait été crédible ? | Une option qui change l’issue. L’adversaire dépose son arme, le novice réalise qu’il a suivi la mauvaise trace, un témoin rend au mort le mérite de sa prise. Choisir une réponse et montrer pourquoi. |
+| Comment le joueur lit-il ce choix ? | Un changement de posture, une distance, un objet dont la garde change, une phrase adressée à quelqu’un. En cas d’imitation, pouvoir retrouver qui a prononcé le fragment original. |
+| Qu’est-ce qui change après son geste ? | Une relation reconnue, un passage ouvert, une arme rendue, une place laissée vide, un corps ramené, une poursuite abandonnée. Si le moteur consigne seulement le fait, limiter le texte affiché à cette conséquence. |
+
+**Essai rapide.** Enlever les mots « honneur », « clan » et « trophée » de la réplique. Si la scène conserve un enjeu propre à ces personnages, les mots peuvent revenir là où ils comptent. Si un distributeur de contrats anonyme pourrait remplacer le chasseur sans que le geste ou l’issue changent, retravailler le motif et le rapport entre les protagonistes. Enlever ensuite la voix pour vérifier ce qui passe par la posture, puis remettre les sous-titres pour vérifier ce qu’ils ajoutent. [Gestes et voix](GESTES_ET_VOIX.md)
+
+## Trois dossiers des Derniers Regards passés au crible
+
+| Dossier existant | Ce que le porteur a effectivement capté | Réaction à conserver et dérive à surveiller |
+| --- | --- | --- |
+| **01 · La quatrième litière** | Teïr glisse son biomasque sous le brancard. Une main répond aux trois chocs. L’enregistrement permet de chercher une survivante. | Ulya peut nommer elle-même les morts. Dans l’autre issue, Ulya désigne sa maison et le joueur porte aux proches le nœud que Teïr avait serré autour du masque. L’attachement et le secours ont ici une cause matérielle. Une voix qui ordonnerait de venger quatre morts écraserait la découverte centrale. [Fiche 01](../derniers-regards/monde-natal.md) |
+| **06 · Le baobab aux deux marques** | L’empreinte peinte est inversée, Mara a les mains vides dans le miroir, le tireur porte un brassard. Vess reconnaît l’espacement habituel des marques de son frère. | Réserver le défi à celui qui le relève. Les deux issues du jeu passent par le duel. Dans la seconde, le pilleur ouvre les mains, le joueur replie ses lames et Mara attend leur retrait pour appeler les siens. Garder distincts la préoccupation de Vess pour la prise de son frère et le rôle de la conductrice humaine. [Fiche 06](../derniers-regards/terre.md) |
+| **29 · Le troisième chasseur** | Le reflet sur les lames repliées de Ser, le pin et la broche cassée placent un tiers dans la scène. Les cassures s’emboîtent. | Le rival apparent peut être lavé du soupçon. Le porteur peut suivre la garde ou offrir au joueur un défi volontaire. Même après sa reddition en duel, la garde apporte les fragments aux Enforcers. Le cercle garde le dernier salut de Rhas. Faire attaquer Ser dès la lecture supprimerait précisément la faute que le joueur découvre. [Fiche 29](../derniers-regards/the-pit.md) |
+
+La référence pour la caméra se trouve dans le montage long de *Requiem*. Le dernier son peut provenir de derrière le masque. Une image du dos du porteur demande un reflet, un autre capteur établi dans la scène ou un autre témoin. Une archive tronquée ne renseigne pas le personnage sur l’intention de celui qui l’a tronquée. [Quarante dossiers et point de vue du biomasque](../derniers-regards/README.md) · [Conduites détaillées des quarante quêtes](../derniers-regards/relecture-lore.md) · [Commentaire du montage long](https://secondtrack.org/commentary/aliens-vs-predator-requiem-2007)
+
+## Exemples de direction pour la prochaine création
+
+Les propositions de jeu et répliques suivantes servent à relire une scène. Les trois dossiers ci-dessus donnent, eux, les événements déjà écrits.
+
+### Un Ancien reçoit le vainqueur du duel
+
+**Première version trop générique.** « Tu as terminé ta mission. Voici ta récompense. »
+
+**Autre mise en scène.** Le vainqueur tend au clan le masque du mort, visière tournée vers les survivants. Un jeune avance sa lame. L’Ancien l’arrête d’une main. Il retire de son propre équipement l’anneau qui lui servait à fixer une prise et le pose dans la paume encore ouverte du vainqueur. Il attend que le jeune s’écarte pour lui rendre le passage. Une fois le joueur parti, c’est au jeune qu’il confie le masque. L’objet donné et le rôle du jeune sont inventés pour cette scène. Le précédent de Greyback autorise la reconnaissance d’un adversaire étranger. [Predator 2, coulisses du don](https://www.stanwinstonschool.com/blog/predator-2-making-the-predator-suits)
+
+### Une piste s’interrompt au bord d’eau
+
+**Pour l’IA et le level design.** Le gibier sort de la vue derrière une paroi. Le personnage s’arrête au dernier point qu’il pouvait voir. Une vibration sur la passerelle le fait se retourner, puis il découvre que la charge vient d’un compagnon blessé. Une éclaireuse qui reconnaît le signal peut interrompre la chasse. Un rival qui tient à son trophée peut la poursuivre, au risque d’abandonner l’autre. Dans les deux versions, le joueur doit pouvoir nommer l’indice entendu, le moment où la visière change d’axe et la conséquence de la décision. Si l’IA suit exactement la proie à travers la paroi, le décor contredit le jeu du chasseur. [Perception et méprise dans Prey](FILMS_ET_SCENES.md) · [Perte de contact et appuis](GESTES_ET_VOIX.md)
+
+### Un Jedi et deux Sith yautja dans le Warp
+
+Dans *Le Serment des Trois Cendres*, Sa’ren a garanti le passage d’un convoi. Il reconnaît la voix de sa pilote, mais la jugulaire de son masque fermé laisse une question que le joueur doit examiner. Son obligation envers les disparus explique qu’il remette ce masque au joueur. Sa formation Jedi explique la place de la Force dans son jugement. L’enlèvement et l’usurpation des marques motivent le mandat des Enforcers. L’habit et l’allégeance de Vharak et Keshra racontent autre chose que leurs actes. [Avenant du DLC et ses deux verdicts](https://github.com/darknigthmare/yautja-la-longue-chasse/blob/9938c5067ae8da7e8d18614600917dd4bcee8862/docs/campagne/LE_SERMENT_DES_TROIS_CENDRES.md)
+
+**Direction proposée.** Sa’ren tourne le masque pour rendre visible la fermeture. Il laisse une fois la voix se répéter avant de dire, en traduction française, « Je connais sa voix. Regarde la jugulaire. Qui a pu l’enlever ainsi ? » Pour la paire de Sith, écrire séparément ce que Vharak attend de son apprentie et ce que Keshra risque en lui désobéissant. Au verdict, donner à Keshra le temps d’accomplir ou de refuser son propre geste. On peut aimer un frère, épargner un rival, désobéir à un père ou croire un maître, tout en agissant de manière reconnaissable pour son clan. Les conflits entre Kwei, Dek et leur père donnent un précédent au coût de ces liens. Les serments du DLC et l’usage de la Force appartiennent à son crossover. [Dek, Kwei et les choix d’appartenance](FILMS_ET_SCENES.md)
+
+### Une chasseuse entre à la forge avec une prothèse
+
+**Pour la personnalisation et les dialogues.** L’armurière repère l’usure sur la face intérieure de l’attache et tend une pièce à la chasseuse. Celle-ci échange une seule phrase avec elle, puis vérifie elle-même son amplitude en retirant son masque. Un apprenti qui la connaît lui dégage le côté du banc où elle travaille. Cela suffit à établir une routine, une adaptation physique et une relation. Une autre blessure ou une autre prothèse demanderait un autre geste. Pour un sprite de dos, reporter le point d’ancrage, la masse du paquetage et le dégagement des dreads au même endroit entre les poses. [Bionic et les situations de retour](JEUX_RECITS_ET_CLANS.md) · [Contrôle du visage et des silhouettes](GESTES_ET_VOIX.md)
+
+## Décision de relecture
+
+**Garder** quand on peut retrouver le précédent ou l’invention locale, lire la perception du personnage et constater le coût ou la conséquence du choix. **Préciser** quand le résultat convient mais que le personnage sait quelque chose que la scène n’a jamais montré, ou que le clan qui impose l’usage reste indéterminé. **Réécrire** quand une espèce entière se résume à un stéréotype, qu’un rang remplace une motivation, ou que seule une réplique décorative distingue le Yautja d’un donneur de quête interchangeable.

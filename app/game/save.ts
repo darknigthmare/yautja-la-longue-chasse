@@ -1,3 +1,4 @@
+import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import {
@@ -1593,6 +1594,7 @@ export function normalizeSave(value: unknown): SaveGame {
     homeworldRegionV68: normalizeHomeworldRegionV68(source.homeworldRegionV68),
     homeworldPassageV67: normalizeHomeworldPassageV67(source.homeworldPassageV67),
     gameReserveV66: normalizeGameReserveV66(source.gameReserveV66),
+    ...(isLastLooksLedger(source.lastLooks) ? { lastLooks: source.lastLooks } : {}),
     ...(source.reserveSurvey === undefined ? {} : {
       reserveSurvey: normalizeReserveSurvey(source.reserveSurvey, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -2149,6 +2151,8 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   }
   if (isRecord(value.gameReserveV66) && Number(value.gameReserveV66.version) > 6) return { save: null, failure: "future-version" };
   if (!gameReserveV66Supported(value.gameReserveV66) || value.gameReserveV66 && isRecord(value.prologue)) return { save: null, failure: "invalid-save" };
+  if (isRecord(value.lastLooks) && Number(value.lastLooks.version) > 1) return { save: null, failure: "future-version" };
+  if (value.lastLooks !== undefined && !isLastLooksLedger(value.lastLooks)) return { save: null, failure: "invalid-save" };
   if (isRecord(value.reserveSurvey) && Number(value.reserveSurvey.version) > 1) return { save: null, failure: "future-version" };
   if (value.reserveSurvey != null && !normalizeReserveSurvey(value.reserveSurvey, campaignOwner)) {
     return { save: null, failure: "invalid-save" };
@@ -2472,6 +2476,7 @@ function persistCampaign(
         if (!requestedEarth || !access?.allowed ||
             !earthOkavangoSuccessorV171(previousEarth, requestedEarth, access.fieldAdmission)) return failed("save-conflict", previous);
       }
+      if (!lastLooksSuccessor(previous.lastLooks, requested.lastLooks)) return failed("save-conflict", previous);
       if (!reserveSurveySuccessor(previous.reserveSurvey, requested.reserveSurvey, previous.createdAt)) {
         return failed("save-conflict", previous);
       }

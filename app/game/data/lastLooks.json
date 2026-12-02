@@ -1,0 +1,3401 @@
+[
+  {
+    "id": "regard-01",
+    "title": "La quatrième litière",
+    "site": "Marches de Cendre · Corniche des convoyeurs",
+    "sector": "homeworld",
+    "discovery": "Dans une litière vide, le masque de Teïr tinte sous sa toile à chaque rafale. Au départ, la gardienne a compté trois brancards. À la halte, elle a entaillé quatre noms parmi les morts. Teïr fermait la marche. Son masque est le seul qui ait vu la queue du convoi.",
+    "owner": "Teïr, serre-file des Maisons des Braises",
+    "cast": [
+      "Ulya, convoyeuse yautja blessée",
+      "Gardienne du registre des Porte-Cendres"
+    ],
+    "memory": [
+      "La visière suit trois patins qui mordent la cendre. Un quatrième reste suspendu au flanc du dernier chariot.",
+      "Une main sans gantelet tire sur la toile. « Ulya, garde ton souffle. » Le porteur détache son masque et le pousse sous le brancard.",
+      "Au ras du sol, la caméra enregistre trois chocs contre le patin suspendu. Une main répond sous le plateau. La cendre couvre l’objectif."
+    ],
+    "clue": "Le quatrième patin n’a laissé aucune ornière. Les coups viennent du dessous du dernier chariot.",
+    "steps": [
+      {
+        "verb": "Reconstituer",
+        "goal": "Au col, les ornières se divisent. Où chercher le quatrième chargement ?",
+        "options": [
+          "Dans la trace de tête",
+          "Sur le flanc du dernier chariot",
+          "Dans le fossé du versant"
+        ],
+        "correct": 1,
+        "feedback": "Le patin supplémentaire a voyagé sans toucher le sol."
+      },
+      {
+        "verb": "Sonder",
+        "goal": "Au dépôt, trois chocs résonnent encore. Où plaquer l’écouteur ?",
+        "options": [
+          "Contre la roue de tête",
+          "À la balise du col",
+          "Sous le plateau arrière"
+        ],
+        "correct": 2,
+        "feedback": "Le bois du plateau a transmis la réponse sous le chargement."
+      },
+      {
+        "verb": "Dégager",
+        "goal": "Ulya peut respirer, mais la timonerie repose sur sa litière. Le cric de quai soutient déjà le plateau. Quelle pièce extraire ?",
+        "options": [
+          "La broche du patin suspendu",
+          "Le cric de quai",
+          "Le timon chargé"
+        ],
+        "correct": 0,
+        "feedback": "Une fois le plateau porté par le cric, la broche latérale libère la litière."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Céder la parole à Ulya",
+        "result": "Ulya nomme les trois compagnons qu’elle a vus tomber. Devant les autres porteurs, elle repasse le burin dans sa propre marque de route et reprend sa place parmi eux.",
+        "reward": "Empreinte de la marque d’Ulya"
+      },
+      {
+        "action": "Porter la toile à la famille",
+        "result": "Ulya dénoue la toile et désigne sa maison. Tu y portes le nœud que Teïr avait serré autour du masque. Ses proches apprennent de ta bouche qui est resté auprès d’elle.",
+        "reward": "Nœud des Porte-Cendres"
+      }
+    ],
+    "minutes": [
+      18,
+      25
+    ],
+    "props": [
+      "Patin suspendu à broche coudée",
+      "Toile cousue autour du masque",
+      "Registre à quatre encoches"
+    ],
+    "animation": [
+      "Décrocher le patin sous charge puis faire glisser la litière vers l’écran",
+      "Ulya rend le tissu, ses doigts restent un instant pris dans le nœud"
+    ],
+    "scenery": "Corniche de basalte, ornières au premier plan et roues nivelées de cendre sous l’auvent de la halte.",
+    "sound": "Deux coups métalliques courts et un long, repris dans les sous-titres. La toile étouffe les basses du moteur.",
+    "dialogue": [
+      "Ulya — J’ai frappé jusqu’à sentir le patin bouger.",
+      "Gardienne — Tiens le burin. Ta place, c’est à toi de la reprendre."
+    ]
+  },
+  {
+    "id": "regard-02",
+    "title": "Le reflet qui buvait",
+    "site": "Désert de Verre · Village des Citernes",
+    "sector": "homeworld",
+    "discovery": "Le masque de Dhek repose au fond d’une coupe sèche. Sa marque est encore sur le couvercle de la citerne qu’il gardait. Les porteurs ont retiré leurs gourdes de son crochet. Où le jaugeur a-t-il mené l’eau qu’on lui avait confiée ?",
+    "owner": "Dhek, jaugeur des citernes",
+    "cast": [
+      "Yéka, apprentie yautja de Dhek",
+      "Orr, porte-eau des arches"
+    ],
+    "memory": [
+      "La jauge de surface reste immobile. Sous elle, deux reflets du même disque se déplacent en sens inverse.",
+      "Dhek écarte sa main. Un filet d’eau traverse une fente au pied de la citerne, vers une rigole blanche de sel.",
+      "Sa lampe tombe. Le reflet inférieur continue à glisser. On entend une chaîne battre contre une échelle, puis un appel venu d’en bas."
+    ],
+    "clue": "Un miroir dans la coupe donne la ligne de fuite du reflet inférieur. La chaîne pend dans l’ancien réservoir.",
+    "steps": [
+      {
+        "verb": "Orienter",
+        "goal": "Depuis les arches, quel reflet suivre pour retrouver la fuite ?",
+        "options": [
+          "Celui du soleil",
+          "Celui de la margelle",
+          "Celui qui glisse sous le disque"
+        ],
+        "correct": 2,
+        "feedback": "La ligne de fuite du disque inférieur mène sous la dalle."
+      },
+      {
+        "verb": "Suivre",
+        "goal": "Le filet disparaît sous trois seuils. Quel dépôt continue la rigole du souvenir ?",
+        "options": [
+          "La suie sur le linteau",
+          "La poussière de verre sur la porte",
+          "Le sel blanc sous la dalle"
+        ],
+        "correct": 2,
+        "feedback": "Le sel s’est déposé en aval de la fente."
+      },
+      {
+        "verb": "Mesurer",
+        "goal": "Au pied de l’échelle, tu trouves le corps de Dhek, la main prise dans la chaîne de la vanne. Orr reconnaît sa rigole en contrebas. Où lire la quantité d’eau que Dhek y a envoyée ?",
+        "options": [
+          "Mesurer l’ombre des arches",
+          "Compter les jarres du marché",
+          "Comparer les deux lignes d’eau de la cuve basse"
+        ],
+        "correct": 2,
+        "feedback": "Les deux traits donnent les niveaux avant et après la dérivation."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Graver le niveau de la dérivation",
+        "result": "Tu reportes les deux niveaux sur la margelle. Orr y suspend sa gourde à la marque de Dhek. Les porteurs des arches y suspendent les leurs avant le prochain départ.",
+        "reward": "Empreinte des deux lignes d’eau"
+      },
+      {
+        "action": "Confier la coupe à Yéka",
+        "result": "Devant les porteurs, Yéka recueille le premier filet dans la coupe de Dhek. Orr part avec cette première mesure pour les arches. À la distribution suivante, il revient à son crochet.",
+        "reward": "Marque de jauge de Yéka"
+      }
+    ],
+    "minutes": [
+      17,
+      24
+    ],
+    "props": [
+      "Coupe à double reflet",
+      "Chaîne d’échelle",
+      "Dalle fendue à dépôt blanc"
+    ],
+    "animation": [
+      "Incliner la coupe pour séparer les deux disques",
+      "Yéka applique les doigts de chaque main sur les deux lignes de sel"
+    ],
+    "scenery": "Margelle ébréchée en plein soleil, plan inférieur froid et réfléchissant, échelle en silhouette.",
+    "sound": "Contrechant d’un filet d’eau et d’une chaîne qui bat trois fois contre l’échelle.",
+    "dialogue": [
+      "Yéka — Regarde la chaîne. Il est descendu avec la vanne encore ouverte.",
+      "Orr — Pour les miens. On croyait que l’eau venait de la pluie."
+    ]
+  },
+  {
+    "id": "regard-03",
+    "title": "Un perchoir pour deux",
+    "site": "Chaîne des Orages · Ponts des Trois Vents",
+    "sector": "homeworld",
+    "discovery": "Sous le perchoir fendu, Ashka porte encore son masque. Oru te tend le lien où il comptait nouer la plume du planeur après l’avoir tué. La plume est déjà là, coincée dans la fente. Avant d’accepter cette chasse, tu reprends le regard d’Ashka.",
+    "owner": "Ashka, veilleuse de crête",
+    "cast": [
+      "Oru, guetteur au bras en écharpe",
+      "Femelle planeur et son jeune"
+    ],
+    "memory": [
+      "À travers la visière, un adulte plane vers le poteau au moment où un sifflet retentit. Son ombre couvre le nid.",
+      "Ashka regarde Oru. Le sifflet pend à son bras blessé, pris dans la corde du pont. Chaque rafale tire sur le cordon.",
+      "Le bois casse avant que l’aile n’atteigne le perchoir. Sous l’extrémité tombée, une petite aile bat deux fois."
+    ],
+    "clue": "Le craquement précède le passage de l’aile. Le sifflet d’Oru rappelle la femelle au pont et une aile plus petite bat toujours sous le bois.",
+    "steps": [
+      {
+        "verb": "Écouter",
+        "goal": "Quel son date la rupture du perchoir ?",
+        "options": [
+          "Le retour du sifflet",
+          "Le craquement qui précède le passage d’aile",
+          "L’appel du guetteur après la chute"
+        ],
+        "correct": 1,
+        "feedback": "Au ralenti, le bois cède quand les ailes sont encore au-dessus du nid."
+      },
+      {
+        "verb": "Décrocher",
+        "goal": "L’adulte revient à chaque rafale. Quel objet décrocher pour lui rendre l’accès au nid ?",
+        "options": [
+          "Le fanion aval",
+          "Le sifflet pris dans la corde",
+          "La bague de la femelle"
+        ],
+        "correct": 1,
+        "feedback": "Le cordon se tend avant chaque retour de l’adulte."
+      },
+      {
+        "verb": "Soulever",
+        "goal": "Le jeune bat de l’aile sous la pointe. Quel côté du perchoir faut-il soutenir pour le dégager ?",
+        "options": [
+          "Le socle intact",
+          "La pointe tombée",
+          "La fourche du nid"
+        ],
+        "correct": 1,
+        "feedback": "Le mouvement du petit soulève seulement la pointe tombée."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Rendre la plume au nid",
+        "result": "Tu couches la plume sur le bord du nid. Oru regarde le petit rejoindre la femelle. Il reprend son lien vide et détache de la corde le reste du cordon qui la rappelait.",
+        "reward": "Lien de chasse laissé vide"
+      },
+      {
+        "action": "Conserver le bois rompu",
+        "result": "Tu apportes à la halte le bois qui a cédé sous Ashka. Oru en écarte les fibres devant les jeunes du guet. Ils dressent le prochain perchoir hors du pont, loin du nid.",
+        "reward": "Éclat du premier perchoir"
+      }
+    ],
+    "minutes": [
+      20,
+      29
+    ],
+    "props": [
+      "Plume raidie",
+      "Sifflet à cordon",
+      "Fourche rompue",
+      "Nid suspendu"
+    ],
+    "animation": [
+      "Faire monter et retomber une aile sous le bois",
+      "Incliner l’adulte vers le jeune puis faire disparaître les deux derrière la crête"
+    ],
+    "scenery": "Ponts étroits, perchoir hors du tablier, contre-jour permettant de dater la silhouette et la chute.",
+    "sound": "Sifflement intermittent à chaque tension du cordon. Le craquement précède nettement le froissement d’aile.",
+    "dialogue": [
+      "Oru — J’ai vu son ombre sur elle.",
+      "Oru — Le bois s’ouvre et elle est encore là-haut. Reprends mon lien."
+    ]
+  },
+  {
+    "id": "regard-04",
+    "title": "À marée renversée",
+    "site": "Côte des Léviathans · Port des Marées Longues",
+    "sector": "homeworld",
+    "discovery": "La marée rend Vrohn à la rampe. Nahé reconnaît sur le bord intérieur du masque la bague de corde de son équipage. Un bout du cordage s’est rompu tout récemment. La barque d’Irru manque encore à la flottille.",
+    "owner": "Vrohn, plongeur des équipages de la côte",
+    "cast": [
+      "Nahé, patronne du port",
+      "Irru, pilote de la barque à quille blanche"
+    ],
+    "memory": [
+      "Une barque chavire sous la visière. Sa quille blanche affleure devant l’entrée de deux grottes.",
+      "Au reflux, les algues dressées se couchent toutes vers la grotte basse. Vrohn y pousse le flotteur creux de la barque.",
+      "Deux coups répondent à l’intérieur de la quille. La caméra s’enfonce. Bien après la dernière respiration, le micro capte encore les coups."
+    ],
+    "clue": "Le flotteur marque le trajet du reflux et une poche d’air subsiste sous la quille. Les coups forment une réponse.",
+    "steps": [
+      {
+        "verb": "Repérer",
+        "goal": "À la renverse, où poster la barque de secours ?",
+        "options": [
+          "Devant la grotte haute",
+          "Devant la grotte basse",
+          "Sur le plateau"
+        ],
+        "correct": 1,
+        "feedback": "Le flotteur et les algues accompagnent le même courant vers la bouche basse."
+      },
+      {
+        "verb": "Communiquer",
+        "goal": "Un grondement remplit la coque. Comment distinguer un occupant du ressac ?",
+        "options": [
+          "Suivre les bulles au large",
+          "Frapper puis attendre la réponse de deux coups",
+          "Attendre le grondement le plus fort"
+        ],
+        "correct": 1,
+        "feedback": "Le ressac poursuit son rythme alors que l’occupant attend la fin de ton signal."
+      },
+      {
+        "verb": "Remorquer",
+        "goal": "Irru indique une poche d’air sous la quille. Nahé propose trois prises. Laquelle conserve cette poche en tirant la barque à plat ?",
+        "options": [
+          "La proue seule",
+          "Les deux anneaux de flanc à même hauteur",
+          "Le mât retourné"
+        ],
+        "correct": 1,
+        "feedback": "Les attaches latérales gardent la coque de niveau."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Rendre la bague à Irru",
+        "result": "Irru noue à son poignet le cordage dont Vrohn s’est servi. Au quai, il prend Vrohn à bord de sa propre barque pour le ramener aux siens.",
+        "reward": "Anneau de retour d’Irru"
+      },
+      {
+        "action": "Consacrer le flotteur au port",
+        "result": "Nahé suspend le flotteur de Vrohn à la rampe. Au départ suivant, elle confie sa corde au plus jeune plongeur. Irru, sous la coque, lui fait entendre la différence entre le ressac et la réponse d’un équipier.",
+        "reward": "Marque des plongeurs du quai"
+      }
+    ],
+    "minutes": [
+      18,
+      26
+    ],
+    "props": [
+      "Flotteur creux rayé",
+      "Deux anneaux de flanc",
+      "Bague tressée"
+    ],
+    "animation": [
+      "Basculer la quille au ralenti puis stabiliser sa ligne d’eau",
+      "Tendre ensemble les deux élingues et montrer Irru sortir par l’arrière"
+    ],
+    "scenery": "Rampe de halage en diagonale, deux bouches de grotte étagées et ligne d’algues à hauteur du regard.",
+    "sound": "Coups sourds sur bois transmis sous l’eau avec deux pulsations visuelles synchronisées.",
+    "dialogue": [
+      "Irru — J’entendais encore son flotteur cogner au-dessus de moi.",
+      "Nahé — Deux coups. C’est Vrohn qui les faisait répéter à mes plongeurs. Écoute qui répond."
+    ]
+  },
+  {
+    "id": "regard-05",
+    "title": "Une pierre à son nom",
+    "site": "Ruines de la Première Cité · Voie des Stèles",
+    "sector": "homeworld",
+    "discovery": "Un masque sans corps cale une stèle inclinée. À la veillée des tailleurs, quelqu’un a porté le nom de Serr parmi les morts en le lisant sur cette pierre. Tésha ramène son burin et te demande de regarder le dernier trait avant de prononcer son nom.",
+    "owner": "Serr, releveur des Archives Scellées",
+    "cast": [
+      "Tésha, sœur de Serr",
+      "Oren, gardien de la sentinelle"
+    ],
+    "memory": [
+      "La caméra descend le long de la pierre. La ligne au nom de Serr est déjà gravée tandis qu’il la touche.",
+      "Une sentinelle balaye la stèle, toujours à la même hauteur. Serr couche son masque sur le socle, l’objectif tourné vers un joint clair.",
+      "À travers le joint, une main pousse une tablette de chantier. Le revers porte le même nom, suivi d’un pictogramme de maçon."
+    ],
+    "clue": "Le tirage inverse de la tablette porte la suite de la ligne. L’inscription désigne l’auteur d’une réfection.",
+    "steps": [
+      {
+        "verb": "Comparer",
+        "goal": "Quel objet rend la partie effacée de la signature ?",
+        "options": [
+          "L’envers de la tablette de chantier",
+          "Le casque de la sentinelle",
+          "Le fanion du camp"
+        ],
+        "correct": 0,
+        "feedback": "L’empreinte est lisible en raccordant les deux lignes au joint."
+      },
+      {
+        "verb": "Approcher",
+        "goal": "Le balayage rase le sommet du socle à hauteur fixe. Par où ramener la tablette sans déplacer la stèle ?",
+        "options": [
+          "Par le joint au pied de la pierre",
+          "Sur la crête du monument",
+          "Devant l’œil de la sentinelle"
+        ],
+        "correct": 0,
+        "feedback": "Le joint reste en contrebas du faisceau sur toute la longueur du cycle."
+      },
+      {
+        "verb": "Lire",
+        "goal": "Tésha attend devant la pierre. Quelle part du parcours de Serr peux-tu lui rapporter d’après l’inscription et le masque ?",
+        "options": [
+          "Serr a signé la réparation de son vivant",
+          "Serr repose sous le socle",
+          "Le gardien a assisté à sa mort"
+        ],
+        "correct": 0,
+        "feedback": "La main qui touche la signature est celle de son auteur encore vivant."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Effacer la mention funéraire",
+        "result": "Tésha ôte le nom de Serr du chant des morts. Elle reprend son burin et part du dernier socle qu’il a touché pour suivre sa trace.",
+        "reward": "Dernier trait de Serr"
+      },
+      {
+        "action": "Restituer le crédit de l’ouvrage",
+        "result": "Oren pose le tirage à la hauteur de la main qui a repris le joint. Les tailleurs peuvent y lire la marque de Serr au travail. Tésha emporte le masque.",
+        "reward": "Estampage du tailleur de pierre"
+      }
+    ],
+    "minutes": [
+      21,
+      28
+    ],
+    "props": [
+      "Stèle en deux pièces",
+      "Tablette moulée en négatif",
+      "Bras de sentinelle"
+    ],
+    "animation": [
+      "Faire passer le faisceau sur le joint sans éblouissement plein écran",
+      "Tésha retourne l’estampage et raccorde la ligne du doigt"
+    ],
+    "scenery": "Socles séparés des tombes, lumière rasante sur inscription et cible de balayage.",
+    "sound": "Frottement de papier minéral, cliquet de la sentinelle, voix du gardien éteinte par le retour du bras.",
+    "dialogue": [
+      "Tésha — Il inversait son dernier trait. Même tout petit il le faisait déjà.",
+      "Oren — J’ai pris la signature du bâtisseur pour le nom d’un mort."
+    ]
+  },
+  {
+    "id": "regard-06",
+    "title": "Le baobab aux deux marques",
+    "site": "Okavango · Baobabs",
+    "sector": "earth",
+    "discovery": "Vess veille le corps d’Hekar entre les racines du baobab. Le biomasque est encore sur le visage de son frère. Vess te laisse le soulever et enveloppe Hekar pour le retour. Deux traits identiques à ceux du masque entourent un chargement de défenses sciées. Vess connaît ce signe. Hekar ne le posait que sur une prise qu’il avait lui-même affrontée.",
+    "owner": "Hekar, chasseur yautja de passage",
+    "cast": [
+      "Vess, frère d’Hekar",
+      "Mara Motsumi, conductrice humaine de la réserve",
+      "Pilleur au brassard en damier"
+    ],
+    "memory": [
+      "Un éléphant vivant passe derrière un chargement de défenses sciées. Hekar abaisse sa visée jusqu’au sol. Quand il relève la tête, le porteur d’un brassard en damier tient encore le gabarit taché de peinture.",
+      "Une bâche tombe du camion de queue. Sur le pare-boue, la peinture reproduit les marques du chasseur dans l’ordre inverse. Le même dessin se répète sur les ballots d’ivoire.",
+      "Dans le reflet du rétroviseur, Mara étend ses mains vides. Le porteur du brassard tire sur Hekar depuis le côté opposé."
+    ],
+    "clue": "Les marques peintes sèchent sur le pare-boue. Le reflet permet de séparer le pilleur de la conductrice.",
+    "steps": [
+      {
+        "verb": "Relever",
+        "goal": "Sur quelle surface recueillir la marque qui a valu l’accusation à Hekar ?",
+        "options": [
+          "Sur le pare-boue du camion de queue",
+          "Sur une défense",
+          "Sur l’écorce du baobab"
+        ],
+        "correct": 0,
+        "feedback": "Sur le métal, les deux traits ont été peints à travers un gabarit retourné."
+      },
+      {
+        "verb": "Identifier",
+        "goal": "Sur la scène enregistrée, quel détail relie le tireur au camion des pilleurs ?",
+        "options": [
+          "Le brassard en damier",
+          "Les mains vides dans le miroir",
+          "Le passage de l’éléphant"
+        ],
+        "correct": 0,
+        "feedback": "Le miroir montre à la fois les mains de Mara et la manche à damier du côté opposé."
+      },
+      {
+        "verb": "Confronter",
+        "goal": "Au dépôt, Mara se glisse derrière la portière. Tu dégages tes lames devant l’homme au brassard. Il s’avance de lui-même et lève la sienne vers toi. À qui Hekar a-t-il eu affaire ?",
+        "options": [
+          "Le porteur de la lame levée",
+          "Le troupeau sur la berge",
+          "La conductrice du camion"
+        ],
+        "correct": 0,
+        "feedback": "La manche correspond à celle du tireur. Aujourd’hui encore, c’est lui qui choisit de t’affronter. Vess a déjà reconnu la contrefaçon. Le sort de son frère ne donne aucun droit de prise sur Mara."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Relever le défi du pilleur au nom d’Hekar",
+        "result": "Le pilleur reprend l’assaut, lame en main. Il tombe en combattant. Vess racle le faux signe sur le camion et emporte le masque de son frère. Le troupeau passe au loin.",
+        "reward": "Fragment du brassard en damier"
+      },
+      {
+        "action": "Accepter la reddition",
+        "result": "Le pilleur perd sa lame sous ta dernière passe. Il ouvre les mains et s’écarte. Tu replies les tiennes. Mara attend votre retrait pour appeler les siens au camion chargé d’ivoire. Vess emporte le masque et le relevé de la peinture.",
+        "reward": "Relevé des marques inversées"
+      }
+    ],
+    "minutes": [
+      22,
+      32
+    ],
+    "props": [
+      "Brassard en damier",
+      "Pare-boue à deux marques inversées",
+      "Bâche de transport"
+    ],
+    "animation": [
+      "Tourner le masque de trois quarts pour redresser le reflet du miroir",
+      "Distinguer l’assaut lame en main et la reddition, lame lâchée, deux pas de retrait puis repli des lames du chasseur"
+    ],
+    "scenery": "Côté obscur du baobab, camion de queue, berge laissée libre pour le troupeau.",
+    "sound": "Souffle de trompe lointain, tôle du pare-boue, clic sec du rétroviseur basculant.",
+    "dialogue": [
+      "Vess — Il laissait toujours un espace entre ses marques. Regarde la boue entre ces deux traits.",
+      "Mara, à la radio — Je suis derrière la portière. Attendez que je vous appelle."
+    ]
+  },
+  {
+    "id": "regard-07",
+    "title": "Le batelier sans ombre",
+    "site": "Sundarbans · Ponton",
+    "sector": "earth",
+    "discovery": "Un pêcheur secoue un objet lourd de son casier et s’éloigne à la rame. Dans la vase, Orrek reconnaît le masque de Khé, sa guetteuse. Au large, le cri par lequel elle rappelle d’ordinaire son apprenti se répète sans changer d’un souffle.",
+    "owner": "Khé, guetteuse yautja des marées",
+    "cast": [
+      "Aïna, batelière humaine",
+      "Orrek, apprenti du guet",
+      "Balise vocale de Khé, emportée par la crue"
+    ],
+    "memory": [
+      "Un appel part du ponton. Neuf gouttes frappent la visière, puis un oiseau crie.",
+      "Le même appel revient depuis une barque vide, avec exactement les mêmes neuf gouttes et le même cri. Khé fixe une bobine sous le banc.",
+      "Une autre toux, irrégulière, vient des racines. Deux doigts soulèvent la natte d’une petite barque avant que le courant emporte le masque."
+    ],
+    "clue": "Le souffle d’un vivant varie. La séquence de neuf gouttes accompagne toujours la balise, même à couvert.",
+    "steps": [
+      {
+        "verb": "Isoler",
+        "goal": "Quelle piste représente cet appel répété jusque dans la barque vide ?",
+        "options": [
+          "La piste avec les neuf gouttes identiques",
+          "La toux irrégulière",
+          "L’eau qui frappe autour du casier"
+        ],
+        "correct": 0,
+        "feedback": "Le même oiseau se fait entendre à la même goutte dans chaque boucle."
+      },
+      {
+        "verb": "Accoster",
+        "goal": "Aïna ramène une barque prise dans ses filets. Elle recule en voyant une natte se soulever. D’après le dernier plan, où chercher ce qui a bougé ?",
+        "options": [
+          "Derrière la barque de service",
+          "Sous la natte prise dans les racines",
+          "À la balise du ponton"
+        ],
+        "correct": 1,
+        "feedback": "Le mouvement des doigts a soulevé le bord de la natte."
+      },
+      {
+        "verb": "Restituer",
+        "goal": "Tu trouves Khé sous la coque, sans masque et à bout de souffle. La copie de son appel détourne encore Orrek du ponton. Quelle pièce de leur guet faut-il emporter ?",
+        "options": [
+          "Le guide du casier",
+          "La natte du canot",
+          "La bobine sous le banc"
+        ],
+        "correct": 2,
+        "feedback": "L’écho s’écourte chaque fois que le courant soulève la bobine du banc."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Rendre le masque à Khé",
+        "result": "Khé remet son masque et efface la copie de son appel dans la bobine récupérée. Aïna repousse sa barque et rentre à la rame. Dans son sillage, Khé et Orrek passent le chenal sans croiser d’autres pêcheurs.",
+        "reward": "Trace du passage d’Aïna"
+      },
+      {
+        "action": "Présenter la bobine au guet",
+        "result": "Orrek rend le masque à Khé. À bord du vaisseau, elle garde la bobine pour le prochain guet. Quand son apprenti reconnaît les neuf gouttes dans le cri qu’elle diffuse, il la cherche ailleurs et la trouve au bout de la coursive.",
+        "reward": "Relevé des neuf gouttes"
+      }
+    ],
+    "minutes": [
+      16,
+      24
+    ],
+    "props": [
+      "Natte tressée",
+      "Bobine dans son berceau",
+      "Casier à poignée de cuivre"
+    ],
+    "animation": [
+      "Soulever la natte de deux doigts dans le souvenir puis de toute la main lors du sauvetage",
+      "La batelière fait pivoter la barque à la perche"
+    ],
+    "scenery": "Ponton de palétuviers, barques prises entre deux nappes de brume, bobine lisible sous le banc.",
+    "sound": "Deux boucles vocales strictement identiques puis une toux hors rythme. Neuf gouttes comptables en légende.",
+    "dialogue": [
+      "Aïna, au pêcheur qui s’éloigne — L’appel vient du large, mais ça bouge ici, sous mon banc.",
+      "Khé — C’était mon appel d’hier. Aujourd’hui j’avais besoin de souffle pour tenir."
+    ]
+  },
+  {
+    "id": "regard-08",
+    "title": "La dent d’acier",
+    "site": "Carpates · Gorge brumeuse",
+    "sector": "earth",
+    "discovery": "Un loup boiteux déterre la visière de Tarvek devant la scierie. Son corps repose sous le chariot. Rolk a rejoint les chasseurs de la gorge avec une prise qu’il dit avoir gagnée ici. À l’entrée, la chaîne d’un piège pend encore dans la sciure.",
+    "owner": "Tarvek, pisteur aux lames courtes",
+    "cast": [
+      "Éda, scieuse désarmée",
+      "Rolk, Yautja qui revendique la prise",
+      "Loup au jarret marqué"
+    ],
+    "memory": [
+      "Tarvek desserre un mors sur le jarret du loup. Une dent d’acier se détache contre son gantelet puis tombe dans la sciure.",
+      "Un autre chasseur, à la boucle de menton fendue, pousse Tarvek dans le chariot. La lame de la scierie s’immobilise et la visière se fend.",
+      "Depuis le sol, on distingue une main gantée qui emporte le trophée de Tarvek. L’autre main garde la boucle fendue en place."
+    ],
+    "clue": "Un morceau de dent dans la sciure corrobore le sauvetage du loup. La boucle fendue relie le vol au chasseur qui réclame le trophée. Les chasseurs de la gorge glissent Tarvek et son équipement sous leur toile de retour. Tu les rejoins avec sa visière.",
+    "steps": [
+      {
+        "verb": "Apparier",
+        "goal": "Tarvek est revenu ouvrir un piège alors qu’il portait déjà sa prise. Quelle pièce est tombée de ce piège contre son gantelet ?",
+        "options": [
+          "Une lame de scie intacte",
+          "La dent qui entre dans l’encoche du mors",
+          "Un clou de traverse"
+        ],
+        "correct": 1,
+        "feedback": "La dent s’ajuste au mors et sa sciure correspond au dépôt sur le gantelet."
+      },
+      {
+        "verb": "Identifier",
+        "goal": "Au poste des chasseurs, qui porte le défaut visible au dernier plan ?",
+        "options": [
+          "Le maître au masque lisse",
+          "Rolk et sa boucle de menton fendue",
+          "L’ouvrière au foulard"
+        ],
+        "correct": 1,
+        "feedback": "La lumière passe par la fente que le voleur devait tenir du pouce."
+      },
+      {
+        "verb": "Réclamer",
+        "goal": "Rolk exige qu’on désigne la prise disputée et ouvre le cercle près du rail. Éda a quitté le passage. Quel objet porte la marque de Tarvek ?",
+        "options": [
+          "La scie de l’ouvrière",
+          "Le trophée pris dans la main de Tarvek",
+          "Le collier du loup"
+        ],
+        "correct": 1,
+        "feedback": "Le signe aperçu dans le dernier plan est là, à la base de la prise. Rolk se découvre et attend ta réponse, face à toi."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Recevoir le défi de Rolk",
+        "result": "Rolk soutient le défi puis reconnaît sa défaite devant les chasseurs. Il rend la prise aux chasseurs qui ramènent Tarvek aux siens. Quand le cercle s’ouvre, Éda a déjà regagné l’atelier. Au retour, les aînés entendent Rolk sur le choc contre le chariot. Ils gardent le fragment où Tarvek tombe.",
+        "reward": "Entaille du duel à la veillée"
+      },
+      {
+        "action": "Conduire Rolk devant les siens",
+        "result": "Depuis la porte, Éda montre du doigt l’endroit où Rolk a ramassé la prise et tire le verrou. Tu rapportes son geste aux aînés. Rolk leur remet le trophée avec la dent du piège en attendant leur décision. Les aînés demandent aussi le plan du chariot pour examiner le coup porté à Tarvek.",
+        "reward": "Trace du geste d’Éda"
+      }
+    ],
+    "minutes": [
+      24,
+      34
+    ],
+    "props": [
+      "Mors ébréché",
+      "Dent d’acier dans la sciure",
+      "Boucle de menton fendue"
+    ],
+    "animation": [
+      "Dégager le jarret sans montrer de blessure ouverte",
+      "Faire tourner le menton de Rolk jusqu’à ce que la fente accroche la lumière"
+    ],
+    "scenery": "Scierie au bord de la gorge, chariot sur rail, lit de sciure qui garde les petites pièces.",
+    "sound": "Moteur de scie descendant jusqu’au silence et bref tintement de dent dans le chariot.",
+    "dialogue": [
+      "Éda, à un autre ouvrier — C’est là qu’il s’est baissé. Rentre. J’ai assez vu.",
+      "Rolk — Tu connais son signe ? Regarde-moi. Je répondrai de ce que je porte."
+    ]
+  },
+  {
+    "id": "regard-09",
+    "title": "Midi des deux soleils",
+    "site": "Gobi · Rangées de panneaux",
+    "sector": "earth",
+    "discovery": "Un éclat trahit la visière d’Osha au pied des panneaux. Khur devait reprendre sa route de crête après elle. Or deux silhouettes identiques bougent entre les cadres et l’équipe humaine va bientôt atteindre le rang où Osha manque à l’appel.",
+    "owner": "Osha, cartographe de crête",
+    "cast": [
+      "Tsel, technicienne humaine de la centrale",
+      "Khur, élève yautja d’Osha"
+    ],
+    "memory": [
+      "Deux disques blancs apparaissent dans le verre. L’un suit la tête d’Osha, l’autre reste au-dessus de la crête.",
+      "Une silhouette humaine traverse un rang. Ses pas vont vers l’est tandis que son reflet se déplace à l’ouest.",
+      "Dans le verre, Osha aperçoit sa propre épaule se soulever. Sa boucle de harnais s’est prise à un rail tordu. Au-dessous, les bottes de Tsel passent et le cadre suivant pivote d’un cran."
+    ],
+    "clue": "Le panneau aperçu par la caméra forme un second point de vue. Son orientation à midi restitue l’endroit où le harnais s’est pris.",
+    "steps": [
+      {
+        "verb": "Trier",
+        "goal": "Quel disque appartient au reflet du masque ?",
+        "options": [
+          "Le disque immobile au-dessus de la crête",
+          "Le voyant au sol",
+          "Celui qui suit la tête d’Osha"
+        ],
+        "correct": 2,
+        "feedback": "La course du disque mobile dépend du mouvement de la visière."
+      },
+      {
+        "verb": "Aligner",
+        "goal": "Khur cherche le rail dans le mauvais rang. Où reporter la marche réelle de la technicienne ?",
+        "options": [
+          "Vers l’ouest, dans le sens du reflet",
+          "En direction du second disque",
+          "Vers l’est, dans le sens de ses pas"
+        ],
+        "correct": 2,
+        "feedback": "Les bottes de Tsel ont tassé la poussière à l’est du cadre."
+      },
+      {
+        "verb": "Décrocher",
+        "goal": "La toile du harnais est encore tendue. Dans le reflet nettoyé, sa boucle pend au rail tordu. Que soutenir en premier pour rendre le corps au clan ?",
+        "options": [
+          "Le mât de la caméra humaine",
+          "La traverse du panneau voisin",
+          "Le harnais suspendu"
+        ],
+        "correct": 2,
+        "feedback": "Le miroir laisse voir le poids du harnais sur la boucle accrochée au rail."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Confier le relevé à Khur",
+        "result": "Khur ramène avec toi le corps, le masque et le harnais. Sur la carte d’Osha, il reprend de sa main le signe qu’elle donnait aux surfaces qui doublent une silhouette. Le prochain pisteur saura dans quel sens le lire.",
+        "reward": "Calque des deux soleils"
+      },
+      {
+        "action": "Laisser un passage à Tsel",
+        "result": "Vous emportez Osha et son équipement avant le retour de l’équipe. Tu laisses libre la travée latérale. Tsel y trouve les traces du rail qui plie et déplace d’elle-même le passage de maintenance.",
+        "reward": "Croquis du passage décalé"
+      }
+    ],
+    "minutes": [
+      17,
+      25
+    ],
+    "props": [
+      "Panneau à cadre fendu",
+      "Rail tordu",
+      "Harnais à boucle centrale"
+    ],
+    "animation": [
+      "Coupler l’inclinaison du visage à la course du reflet",
+      "Soutenir et décrocher un harnais en deux temps"
+    ],
+    "scenery": "Rangs parallèles alignés vers la crête, pieds réels sous le cadre et silhouette inversée dans le verre.",
+    "sound": "Vent sec en stéréo et pas toujours placés du côté du marcheur réel.",
+    "dialogue": [
+      "Khur — Sa carte met le rail à l’est. Je le vois à l’ouest.",
+      "Tsel, à son équipe — Restez dans mes traces. Au-dessus du cadre, vous voyez mes bottes partir de l’autre côté."
+    ]
+  },
+  {
+    "id": "regard-10",
+    "title": "Les mains sous la fresque",
+    "site": "Mustang · Galerie humide",
+    "sector": "earth",
+    "discovery": "Le masque d’Irhem affleure dans le limon. Aresh réserve dans la salle des prises une place pour un fragment d’ocre qu’elle aurait rapporté de la galerie. Il te confie son propre lien de trophée pour l’attacher. Une lamelle d’ocre est prise dans la couture du masque.",
+    "owner": "Irhem, éclaireuse des grottes",
+    "cast": [
+      "Dolma, gardienne humaine des grottes",
+      "Aresh, collectionneur yautja du clan"
+    ],
+    "memory": [
+      "Irhem suit une main ocre qui danse avec la lumière. Sa propre paume passe dessous sans laisser de trace.",
+      "Un éclat déjà détaché glisse de l’étagère d’un pilleur. Elle le rattrape face peinte vers le haut, près d’une niche à la lèvre blanche.",
+      "L’eau monte. Irhem cale l’éclat dans la niche et le couvre de sa main. La lampe d’une femme en hauteur dessine la moitié manquante de l’empreinte."
+    ],
+    "clue": "La niche protège le pigment. Le contour se raccorde à la moitié visible depuis le surplomb de Dolma.",
+    "steps": [
+      {
+        "verb": "Raccorder",
+        "goal": "Pour reconnaître la paroi d’origine, quel contour rapprocher du fragment ?",
+        "options": [
+          "La demi-empreinte éclairée depuis le surplomb",
+          "Les griffures du pilleur",
+          "L’ombre de la main du joueur"
+        ],
+        "correct": 0,
+        "feedback": "La ligne d’ocre traverse le bord de l’éclat et reprend sur la paroi."
+      },
+      {
+        "verb": "Traverser",
+        "goal": "De son surplomb, Dolma fait passer sa lampe sur une banquette sèche, puis sur l’eau qui monte. Par où Irhem pouvait-elle transporter la pierre sans en effacer l’ocre ?",
+        "options": [
+          "La banquette haute entre les poches d’air",
+          "Le courant au fond",
+          "Le siphon des galets"
+        ],
+        "correct": 0,
+        "feedback": "La ligne sèche dans la roche relie les poches d’air au-dessus de la galerie."
+      },
+      {
+        "verb": "Déposer",
+        "goal": "L’éclat arrivait face peinte vers le haut dans la mémoire. Quel support permet à Dolma de le recevoir sans couvrir le pigment ?",
+        "options": [
+          "Le lit de limon sec posé sous le revers",
+          "Le linge pressé contre la main peinte",
+          "La pince fixée sur les doigts d’ocre"
+        ],
+        "correct": 0,
+        "feedback": "Le revers nu peut porter tout le poids de l’éclat."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Rendre l’éclat à la gardienne",
+        "result": "Tu poses l’éclat là où Dolma peut le prendre et recules dans l’ombre avec le biomasque. Elle rapproche les deux mains peintes sous sa lampe. À bord, Aresh décroche son lien vide et écoute comment Irhem a rattrapé la pierre.",
+        "reward": "Contour des mains réunies"
+      },
+      {
+        "action": "Garder secrète la niche",
+        "result": "Tu laisses l’éclat dans sa niche et rapportes le biomasque à Aresh, sans tracer de chemin jusqu’à la peinture. Dolma ferme derrière elle la galerie. Aresh grave une paume ouverte sur le socle du masque.",
+        "reward": "Marque de la paume ouverte"
+      }
+    ],
+    "minutes": [
+      22,
+      30
+    ],
+    "props": [
+      "Fragment peint sur les deux tranches",
+      "Lampe à anse",
+      "Support de limon sec"
+    ],
+    "animation": [
+      "Soutenir l’éclat sur les doigts au-dessus de l’eau",
+      "Faire coïncider deux bords irréguliers en lumière rasante"
+    ],
+    "scenery": "Poches d’air disjointes, galerie humide et niche au-dessus de l’ancienne ligne d’eau.",
+    "sound": "Écho court près du pigment et bourdonnement sourd dans la section noyée.",
+    "dialogue": [
+      "Dolma, à mi-voix devant la peinture — C’est bien ta main. Je la reconnaîtrais dans le noir.",
+      "Aresh — Je raconterai celle qui l’a rattrapée."
+    ]
+  },
+  {
+    "id": "regard-11",
+    "title": "Le parachute recousu",
+    "site": "Vharuun · Jungle des Parachutes",
+    "sector": "reserve",
+    "discovery": "Une voile entoure le corps de Valek. Son second Urkev a trouvé du fil humain dans le harnais et croit que quelqu’un a préparé sa chute. Avant qu’il ne suive les traces de la couturière, tu détaches le masque resté au mort.",
+    "owner": "Valek, surveillant de largage",
+    "cast": [
+      "Maï, couturière parmi les captifs adultes",
+      "Urkev, second yautja de Valek"
+    ],
+    "memory": [
+      "Le regard de Valek oscille entre deux voiles. Trois coutures rouges barrent celle suspendue à l’envers.",
+      "La femme noue sa propre suspente à la branche. Puis elle se hisse au niveau de Valek et reprend sa sangle avec le fil de sa manche. Trois points rouges se tendent dans le champ du masque.",
+      "Valek pousse vers elle un paquet ouvert. Une ration humaine en dépasse. La femme tend les bras. À l’autre épaule de Valek, un mousqueton s’ouvre. La branche monte au-dessus de la visière et le cri de la femme s’éloigne."
+    ],
+    "clue": "Trois coutures retiennent du tissu encore sous tension. Le mousqueton ouvert appartient à une autre suspente.",
+    "steps": [
+      {
+        "verb": "Inspecter",
+        "goal": "Quelle voile a effectivement retenu du poids après la couture ?",
+        "options": [
+          "La housse vide du paquet",
+          "La voile sans fil au sol",
+          "La voile aux trois coutures tendues"
+        ],
+        "correct": 2,
+        "feedback": "Les trois points rouges portent encore l’empreinte d’un pli sous charge."
+      },
+      {
+        "verb": "Retrouver",
+        "goal": "Maï a reçu le paquet en contrebas. Où le tissu a-t-il pu se prendre selon sa trajectoire verticale ?",
+        "options": [
+          "Au sommet derrière Valek",
+          "Sur le promontoire voisin",
+          "Sur les branches sous sa position"
+        ],
+        "correct": 2,
+        "feedback": "La verticale du paquet rencontre la branche juste en dessous de la voile."
+      },
+      {
+        "verb": "Éprouver",
+        "goal": "Maï déplie la toile du paquet pour reprendre ses vivres. Une pièce roule dans le pli. Laquelle permet à Urkev de comprendre pourquoi son chef est tombé ?",
+        "options": [
+          "Le dé de couture de Maï",
+          "Une chute de fil rouge",
+          "Le mousqueton ouvert de l’autre suspente"
+        ],
+        "correct": 2,
+        "feedback": "Le crochet de l’autre suspente est ouvert alors que la reprise textile tient encore."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Rendre le paquet à Maï",
+        "result": "Tu déposes le paquet au pied de l’arbre et laisses Maï le reprendre. Urkev voit les trois points porter encore le poids du harnais. Il tourne le dos à la piste de la couturière et rentre avec le masque et le corps de Valek.",
+        "reward": "Trois points rouges du harnais"
+      },
+      {
+        "action": "Remettre la voile au surveillant",
+        "result": "Urkev étend la voile entre les racines. Maï lui montre le pli qui reste ferme sous la charge, puis repart avec son fil. Vous remontez Valek dans sa voile, le masque contre sa poitrine. Au prochain largage, Urkev remplace le crochet et éprouve les deux suspentes.",
+        "reward": "Chute de la voile aux trois points"
+      }
+    ],
+    "minutes": [
+      19,
+      28
+    ],
+    "props": [
+      "Double suspente",
+      "Aiguille sous manche",
+      "Paquet lesté",
+      "Voile à trois reprises"
+    ],
+    "animation": [
+      "Tirer sur le fil rouge puis relâcher la tension par à-coups",
+      "Faire passer le paquet d’une main gantée à des mains nues"
+    ],
+    "scenery": "Voiles étagées entre les branches, fenêtre verticale dégagée entre le point de chute et le paquet.",
+    "sound": "Claquement distinct de chaque voile et roulement très bref du mousqueton sur la boucle.",
+    "dialogue": [
+      "Maï, aux captifs en contrebas — Le fil a tenu. C’est l’autre côté que j’ai entendu lâcher.",
+      "Urkev — Elle pouvait descendre sans lui. Regarde où elle a noué sa corde avant de remonter."
+    ]
+  },
+  {
+    "id": "regard-12",
+    "title": "Le gué à rebours",
+    "site": "Avar’Kesh · Écluses Envahies",
+    "sector": "reserve",
+    "discovery": "Dans le passage qu’empruntent les petits du troupeau, une grille retient le masque de Vassa. Depuis son départ, Rhul maintient la barrière fermée. Sur chaque berge, un adulte répond au cri d’un jeune de l’autre côté. Les captifs d’aval reviennent dès qu’ils les entendent.",
+    "owner": "Vassa, gardienne yautja des brouteurs de l’enclos",
+    "cast": [
+      "Zéren, évadée adulte qui connaît le gué",
+      "Rhul, gardien yautja d’aval",
+      "Troupeau de brouteurs déplacés"
+    ],
+    "memory": [
+      "Une adulte fait signe depuis l’aval, ses pieds déjà dans l’eau. Des remous se forment en amont au moment où la grille d’évacuation s’ouvre.",
+      "Vassa pousse un petit brouteur vers la berge. Tous les adultes suivent son cri entre deux dalles pâles.",
+      "La tête de Vassa heurte la grille. Son dernier regard suit la main de Zéren qui rattrape le petit. Le groupe s’immobilise hors d’eau."
+    ],
+    "clue": "À l’ouverture de la grille, l’eau se retire entre les deux dalles. Dans le masque de Vassa, le troupeau suit le cri du petit. Sur la berge, Zéren répète le geste qui l’a retenu.",
+    "steps": [
+      {
+        "verb": "Observer",
+        "goal": "À quel signal relever le passage sur la berge ?",
+        "options": [
+          "À l’ouverture de la grille d’évacuation",
+          "À la tombée du jour",
+          "À la fermeture de la grille"
+        ],
+        "correct": 0,
+        "feedback": "La baisse du niveau suit immédiatement l’ouverture de la grille."
+      },
+      {
+        "verb": "Jalonner",
+        "goal": "Quelle paire de repères borne le passage emprunté par le petit ?",
+        "options": [
+          "Les deux dalles pâles",
+          "Les anneaux du garde-corps",
+          "Les filets sur la rive"
+        ],
+        "correct": 0,
+        "feedback": "Les flancs du petit frôlent successivement les deux dalles."
+      },
+      {
+        "verb": "Rassembler",
+        "goal": "Les brouteurs adultes cherchent le jeune sur la rive opposée. Qui est déjà parvenu à le calmer ?",
+        "options": [
+          "Zéren, la main tendue sur la berge",
+          "Le guetteur de la palissade",
+          "Le gardien en hauteur"
+        ],
+        "correct": 0,
+        "feedback": "Le jeune brouteur revient vers la main qu’il reconnaît."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Confier le passage à Zéren",
+        "result": "Rhul lève la barrière à la main levée de Zéren. Le troupeau suit son jeune et les évadés passent dans son sillage, jusqu’à l’autre rive. Au retour de l’eau, Rhul emporte le masque et laisse sur place le jalon qui marque leur passage.",
+        "reward": "Jalon gravé des deux rives"
+      },
+      {
+        "action": "Laisser le gué au troupeau",
+        "result": "Rhul réserve les dalles découvertes aux brouteurs et replie la barrière avant leur passage. Zéren fait monter les siens sur la passerelle libérée. Le gardien reprend le masque de Vassa quand le gué se vide.",
+        "reward": "Fragment de barrière déclassée"
+      }
+    ],
+    "minutes": [
+      20,
+      29
+    ],
+    "props": [
+      "Masque à grille colmatée",
+      "Dalles à balises courtes",
+      "Barrière repliable"
+    ],
+    "animation": [
+      "Glisser un brouteur hors d’eau avec la paume sous le poitrail",
+      "Animer les roulis du groupe adulte en décalé derrière le petit"
+    ],
+    "scenery": "Écluse végétalisée, deux rives visibles ensemble, marques d’eau sur la dalle et vanne fixe à l’arrière.",
+    "sound": "Rumeur de grille avant la baisse du courant et deux appels de timbre différent entre jeune et adultes.",
+    "dialogue": [
+      "Zéren, aux autres évadés — Attendez que le petit me suive. Si les adultes le voient, ils sortiront de l’eau.",
+      "Rhul — Vassa conduisait leurs petits par ce gué. J’ai fermé son passage sans regarder la rive."
+    ]
+  },
+  {
+    "id": "regard-13",
+    "title": "Les deux rives d’une dette",
+    "site": "Khar-Duun · Chantier des Arches",
+    "sector": "reserve",
+    "discovery": "À Khar-Duun, deux groupes ont arrêté leurs charges de part et d’autre de l’arche. Entre eux pend le masque de Tharek, le chasseur qui avait promis de tenir le passage tant qu’un porteur s’y trouverait encore. À quel moment a-t-il pu lâcher la corde ?",
+    "owner": "Tharek, garant yautja du passage de la caravane",
+    "cast": [
+      "Esmé, porte-parole des caravaniers",
+      "Buren, porte-parole des mineurs évadés"
+    ],
+    "memory": [
+      "Tharek noue une corde sombre à une plaquette de minerai. Buren la reçoit sur sa rive. À la corde claire pend une gourde vide. Esmé la lève en retour, puis fait signe aux porteurs de s’approcher.",
+      "Esmé tend une pierre de poids. Buren en pose une deuxième. Les deux montent ensemble quand la balance gagne son cran central.",
+      "Le contrepoids se disloque. Tharek le retient jusqu’au passage des deux derniers porteurs. Ses doigts glissent hors du champ. Les deux nœuds restent de part et d’autre de l’image tandis que les pas s’éloignent."
+    ],
+    "clue": "Les deux cordes ont des fonctions différentes. Le cran central et les deux pierres enregistrent l’accord conjoint des rives.",
+    "steps": [
+      {
+        "verb": "Séparer",
+        "goal": "Buren tend une main rugueuse de minerai et désigne la corde sombre. Quel gage Tharek lui a-t-il rendu avant d’ouvrir la voie ?",
+        "options": [
+          "La gourde de la corde claire",
+          "La plaquette prise à la corde sombre",
+          "Le pivot de la balance"
+        ],
+        "correct": 1,
+        "feedback": "Dans le masque, le pouce du mineur laisse sur la corde un dépôt du même minerai."
+      },
+      {
+        "verb": "Équilibrer",
+        "goal": "Les cordes sont de nouveau près du sol. Comment redresser le passage jusqu’au cran auquel les deux porteurs ont pu s’engager ?",
+        "options": [
+          "Le bras de balance plaqué au sol",
+          "Une pierre de chaque côté au cran central",
+          "Deux pierres sur le même plateau"
+        ],
+        "correct": 1,
+        "feedback": "Les marques d’appui du cran central s’alignent quand les deux poids se font face."
+      },
+      {
+        "verb": "Attester",
+        "goal": "Des nœuds marquent le passage des porteurs sur le bout de corde de Tharek. Que peux-tu attester de ses deux derniers nœuds ?",
+        "options": [
+          "Le passage d’un seul porteur",
+          "Deux passages au même cran d’équilibre",
+          "Une dette entière à charge des mineurs"
+        ],
+        "correct": 1,
+        "feedback": "La balance tient encore sur le cran quand les deux derniers porteurs traversent le champ du masque."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Lier les deux marques de passage",
+        "result": "Tu noues les deux marques de passage ensemble et reprends le masque de Tharek. Esmé et Buren ferment chacun un côté de la même sacoche. Ils auront besoin l’un de l’autre pour la rouvrir à la prochaine traversée.",
+        "reward": "Double marque de l’arche"
+      },
+      {
+        "action": "Partager le contrepoids",
+        "result": "Tu rapportes le masque et laisses à chaque rive une moitié du contrepoids. Esmé et Buren doivent à nouveau rapprocher les deux morceaux avant de donner le passage ensemble. Le geste de Tharek peut lui survivre.",
+        "reward": "Empreinte du contrepoids partagé"
+      }
+    ],
+    "minutes": [
+      24,
+      35
+    ],
+    "props": [
+      "Plaquette de minerai prise à la drisse",
+      "Gourde vide",
+      "Balance à cran central",
+      "Deux poids gravés"
+    ],
+    "animation": [
+      "Niveler la balance jusque dans le cran",
+      "Deux porteurs croisent le champ en sens opposés derrière les cordes"
+    ],
+    "scenery": "Arche ocre dominant le chantier, plateau clair et plateau d’ombre à hauteur différente.",
+    "sound": "Deux timbres de pierre, son mat à gauche et clair à droite. Le verrou central produit un troisième son.",
+    "dialogue": [
+      "Esmé, aux porteurs — Il a tenu la corde. Là, regarde, on distingue encore l’empreinte de ses doigts.",
+      "Buren, à Esmé — La prochaine fois, je prendrai ce côté. D’ici, je te vois quand tu lèves le poids."
+    ]
+  },
+  {
+    "id": "regard-14",
+    "title": "La marche sous le lac",
+    "site": "Iskhel · Lac de Verre Noir",
+    "sector": "reserve",
+    "discovery": "Le masque de Shor tourne dans une bouée au bord du brise-glace. Sous la surface, la même épaule apparaît en trois endroits à la fois. Khebb s’apprête à envoyer trois des siens sous la glace. Tu prends la bouée avant qu’ils quittent la rive.",
+    "owner": "Shor, guide de récupération",
+    "cast": [
+      "Erna, mécanicienne du brise-glace de la réserve",
+      "Khebb, veilleur yautja du lac"
+    ],
+    "memory": [
+      "Trois silhouettes descendent sous la surface. Elles ont exactement la même fente d’épaule et bougent d’un seul geste.",
+      "Shor tourne le visage. Une seule trace de crampon raye la neige, là où les trois images se rapprochent.",
+      "Shor glisse la visière dans l’anneau de la bouée. Désormais au ras de l’eau, l’objectif saisit trois éclats qui tournent avec le galet fendu. Près de l’étrave, des doigts gantés donnent au cordage deux tractions hors du rythme."
+    ],
+    "clue": "La glace multiplie les reflets. La traction qui échappe au rythme mécanique vient de quelqu’un accroché sous l’étrave.",
+    "steps": [
+      {
+        "verb": "Dénombrer",
+        "goal": "Sur quoi fonder le nombre de personnes passées en surface ?",
+        "options": [
+          "Le nombre de silhouettes",
+          "Le nombre d’éclats dans la glace",
+          "La piste unique de crampons"
+        ],
+        "correct": 2,
+        "feedback": "Sous les images démultipliées, la neige n’a reçu qu’une suite d’empreintes."
+      },
+      {
+        "verb": "Désaccoupler",
+        "goal": "Quelle pièce du treuil immobiliser pour isoler les tractions de l’occupant ?",
+        "options": [
+          "La main courante de proue",
+          "La roue arrière du chariot",
+          "Le galet fendu qui entraîne la bouée"
+        ],
+        "correct": 2,
+        "feedback": "L’éclat lumineux revient à chaque tour du galet et entraîne le cordage."
+      },
+      {
+        "verb": "Répondre",
+        "goal": "Sous l’étrave, la main s’arrête après deux secousses irrégulières. Que renvoyer pour confirmer le contact ?",
+        "options": [
+          "Le bruit de la cloche de quai",
+          "Le rythme permanent du treuil",
+          "Deux tractions suivies d’une pause"
+        ],
+        "correct": 2,
+        "feedback": "La main attend un retour avant de tirer de nouveau."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Ramener Shor à quai",
+        "result": "Tu ramènes Shor au quai avec son masque. Khebb rappelle les plongeurs qui se préparaient à suivre trois pistes. Shor prend le cordage et leur fait retrouver son unique trace sous les trois reflets.",
+        "reward": "Trace unique du lac"
+      },
+      {
+        "action": "Accompagner Erna jusqu’au refuge",
+        "result": "Shor récupère son masque et remonte à bord. Tu accompagnes le brise-glace d’Erna au refuge. Sur sa bouée de travail, la mécanicienne entaille trois repères et fait pivoter le galet devant son équipage.",
+        "reward": "Médaillon du galet fendu"
+      }
+    ],
+    "minutes": [
+      22,
+      31
+    ],
+    "props": [
+      "Bouée cerclée",
+      "Galet de treuil fendu",
+      "Crampon triangulaire",
+      "Coffre d’étrave"
+    ],
+    "animation": [
+      "Caler les trois silhouettes sur un même mouvement et les réunir en pivotant le masque",
+      "Des doigts émergent du coffre avec le cordage toujours en main"
+    ],
+    "scenery": "Glace noire en trois facettes sous l’étrave, neige mate autour de l’unique trace au premier plan.",
+    "sound": "Cycle mécanique constant, deux secousses irrégulières du cordage. Sous-titres distincts pour les deux rythmes.",
+    "dialogue": [
+      "Khebb — Trois épaules sous la glace. Fallait-il lancer mes trois plongeurs ?",
+      "Shor — Regarde l’accroc sur mon épaule. Maintenant tourne la bouée. Compte encore."
+    ]
+  },
+  {
+    "id": "regard-15",
+    "title": "Celui qui portait le crochet",
+    "site": "Vharuun · Camp des Trophées",
+    "sector": "reserve",
+    "discovery": "Une corde cède au camp de Vharuun. Tu rattrapes le biomasque de Keleth au pied d’un crochet vide. Plus loin, Thess lève un crâne et montre la brèche que son crochet aurait ouverte pendant sa chasse.",
+    "owner": "Keleth, juge des prises",
+    "cast": [
+      "Thess, chasseur au crochet de cuivre",
+      "Neri, humaine captive affectée à la préparation des prises",
+      "Porteur de la prise, présent à son premier accrochage"
+    ],
+    "memory": [
+      "Le cuivre du crochet remplit une vieille brèche du crâne. À quelques doigts du métal, la résine a déjà durci sur le bord cassé.",
+      "Keleth tourne le crâne. Au bord de la lame de préparation, les doigts de Neri pressent une plaquette souple sur le talon du crochet. Une fibre claire traverse le vieux joint.",
+      "Le porteur incline le crochet. Deux entailles courtes et une longue apparaissent sous le talon. L’optique tombe contre le pied du support. Une botte brise le bois dans le champ."
+    ],
+    "clue": "Si Thess avait ouvert la brèche aujourd’hui, son crochet aurait cassé le joint de résine. Neri a gardé l’empreinte de l’attache dont elle a autrefois déposé le crâne.",
+    "steps": [
+      {
+        "verb": "Dater",
+        "goal": "Quelle trace était déjà sèche avant l’emballage de la prise ?",
+        "options": [
+          "La résine sous la brèche",
+          "La ligne d’emballage récente",
+          "La poussière du support brisé"
+        ],
+        "correct": 0,
+        "feedback": "La résine remplit déjà la brèche sous les fibres récentes du paquet."
+      },
+      {
+        "verb": "Ajuster",
+        "goal": "Neri te tend l’empreinte du premier accrochage. Dans quel sens ses reliefs s’emboîtent-ils au talon de cuivre ?",
+        "options": [
+          "Reliefs vers le cuivre, longue marque en bas",
+          "Dos lisse vers le cuivre",
+          "Reliefs vers le cuivre, longue marque en haut"
+        ],
+        "correct": 0,
+        "feedback": "Le relief épouse le talon dans une seule position. Le premier porteur reconnaît la prise qu’il avait accrochée."
+      },
+      {
+        "verb": "Distinguer",
+        "goal": "Avant de laisser Thess suspendre le crâne, que peut-on réellement contester ?",
+        "options": [
+          "La brèche ancienne qu’il revendique comme marque de son duel",
+          "La mort de Keleth après la chute de l’optique",
+          "L’issue de toutes ses autres chasses"
+        ],
+        "correct": 0,
+        "feedback": "Le joint ancien et l’empreinte défont cette revendication. Le sort de Keleth reste inconnu."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Restituer au porteur d’origine",
+        "result": "Le premier porteur remboîte le crâne sur son crochet. Thess décroche sa griffe. Neri garde l’original de son empreinte.",
+        "reward": "Empreinte de l’ancienne attache"
+      },
+      {
+        "action": "Retirer la prise du camp",
+        "result": "Tu décroches le crâne avec son crochet et les rends à la réserve de la meute. Aucun chasseur ne le porte à sa ceinture. Neri serre sa plaquette dans sa paume.",
+        "reward": "Relevé des trois entailles de Neri"
+      }
+    ],
+    "minutes": [
+      25,
+      36
+    ],
+    "props": [
+      "Crochet de cuivre à trois entailles",
+      "Empreinte souple de l’ancien crochet",
+      "Crâne jointoyé à la résine",
+      "Support fendu"
+    ],
+    "animation": [
+      "Approcher le crochet sans entamer le vieux joint",
+      "Faire coïncider le relief sous le crochet et les trois entailles retournées dans l’empreinte"
+    ],
+    "scenery": "Camp en travers d’une clairière, râtelier de crochets au premier plan, paillasse de préparation derrière une toile.",
+    "sound": "Grincement du crochet en rotation et bruit sec de botte qui clôt le dernier plan.",
+    "dialogue": [
+      "Neri retourne sa plaquette. Elle pose un doigt sur le bord de la résine, puis sur les mêmes trois entailles.",
+      "Thess abaisse son crochet devant le porteur. La vieille résine tient toujours."
+    ]
+  },
+  {
+    "id": "regard-16",
+    "title": "La marche que l’on remonte",
+    "site": "Temple · Descente des Contrepoids",
+    "sector": "temple",
+    "discovery": "Dans le logement d’un contrepoids, tu trouves le masque d’Athal à l’envers. Au retour du rite, sa place au seuil était vide. Plusieurs porteurs ont détaché sa sangle du montant d’honneur.",
+    "owner": "Athal, gardien de la descente",
+    "cast": [
+      "Sek, dernier porteur de la cohorte",
+      "Urré, gardienne du seuil"
+    ],
+    "memory": [
+      "Les dalles descendent sous les porteurs. Dans le bronze poli d’un montant, l’optique d’Athal saisit la traverse d’une civière qui remonte à contre-sens.",
+      "Athal grimpe dans le logement vide. Sa main accrochée au rebord descend avec lui. La civière monte d’une marche. Sek passe une sangle autour des montants.",
+      "Le masque glisse à l’envers entre deux traverses. Son champ immobile garde le bout libre de la sangle et le seuil. La civière franchit la bande de lumière."
+    ],
+    "clue": "Athal a quitté la dalle pour peser sur le contrepoids. Une fois le plan remis à l’endroit, la sangle et le bronze gardent la trace de l’effort de Sek.",
+    "steps": [
+      {
+        "verb": "Redresser",
+        "goal": "Quel repère du plan à l’envers restitue le sens vertical ?",
+        "options": [
+          "La symétrie des dalles",
+          "Le bord du masque",
+          "La sangle qui pend entre les montants"
+        ],
+        "correct": 2,
+        "feedback": "Le segment libre de la sangle donne la verticale dans toutes les positions de l’objectif."
+      },
+      {
+        "verb": "Rejouer",
+        "goal": "Pour vérifier le trajet avec une civière vide, où placer le lest d’essai ?",
+        "options": [
+          "Sur le blessé figuré",
+          "Devant le seuil",
+          "Dans le logement occupé par Athal"
+        ],
+        "correct": 2,
+        "feedback": "Le logement lesté descend et fait monter la marche opposée."
+      },
+      {
+        "verb": "Reprendre la sangle",
+        "goal": "Quel vestige indique où Sek a pris le relais pour soutenir la remontée ?",
+        "options": [
+          "La charnière repeinte",
+          "L’ancienne fissure du tympan",
+          "La gorge polie par la sangle sur les montants"
+        ],
+        "correct": 2,
+        "feedback": "La gorge du bronze a exactement la largeur de la sangle de Sek."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Restituer sa garde à Athal",
+        "result": "Devant les porteurs, Urré raccroche la sangle d’Athal au montant du seuil. Son déplacement a permis le passage du blessé.",
+        "reward": "Attache de garde d’Athal"
+      },
+      {
+        "action": "Dédier la marche aux porteurs",
+        "result": "Sek passe une sangle neuve dans la gorge du bronze. Sa main déjà fermée laisse assez de place pour la poigne du porteur suivant.",
+        "reward": "Nœud du porteur de retour"
+      }
+    ],
+    "minutes": [
+      18,
+      25
+    ],
+    "props": [
+      "Logement de contrepoids",
+      "Civière à traverse basse",
+      "Montant poli",
+      "Lest d’essai"
+    ],
+    "animation": [
+      "Inverser lentement la vue jusqu’à ce que la sangle pende vers le bas",
+      "Faire monter une marche tandis que le gardien fléchit les genoux"
+    ],
+    "scenery": "Escalier de bronze brut, puits vertical visible à travers une grille, bande de lumière au seuil supérieur.",
+    "sound": "Claquement du cran sous chaque pas et glissement doux de la civière en sens opposé.",
+    "dialogue": [
+      "Sek — Il est descendu. Regarde où monte la traverse du blessé.",
+      "Urré tend la sangle entre ses griffes — La voici, sa place."
+    ]
+  },
+  {
+    "id": "regard-17",
+    "title": "L’œuf de pierre",
+    "site": "Temple · Galerie des Coques",
+    "sector": "temple",
+    "discovery": "À l’entrée de la Galerie des Coques, Netha porte encore son biomasque. Sarre a repris le corps du côté propre. De la poudre blanche couvre les mains de Yev. Avec quoi le novice a-t-il franchi la grille du rite ?",
+    "owner": "Netha, escorte d’une cohorte de l’épreuve Blooded",
+    "cast": [
+      "Yev, novice de retour",
+      "Sarre, gardienne de la grille intérieure"
+    ],
+    "memory": [
+      "Dans une cassure de la coque brillent des grains clairs. Un éclat tombe et tinte comme de la poterie.",
+      "Yev soulève la coque d’exercice sous les yeux de Netha. Par l’ouverture du moule, l’optique cadre la grille intérieure et une forme humide qui se contracte derrière elle.",
+      "Netha repousse Yev vers le sas propre. Les deux bords de la grille se rejoignent. Un filament se tend au-delà des barreaux et l’image bascule, côté propre."
+    ],
+    "clue": "L’objet emporté est un moulage d’exercice. Une forme vivante reste derrière la grille intérieure au moment de la fermeture.",
+    "steps": [
+      {
+        "verb": "Examiner",
+        "goal": "Sans rouvrir la galerie, quelle signature distingue le fragment apporté par Yev ?",
+        "options": [
+          "Les grains minéraux dans la cassure",
+          "La forme ovoïde",
+          "L’ombre projetée"
+        ],
+        "correct": 0,
+        "feedback": "Les paillettes minérales et le son sec se retrouvent sur les deux fragments du moule."
+      },
+      {
+        "verb": "Localiser",
+        "goal": "De quel côté Sarre doit-elle garder la grille sous surveillance ?",
+        "options": [
+          "Derrière la grille intérieure",
+          "Dans le sas propre",
+          "Dans les mains du novice"
+        ],
+        "correct": 0,
+        "feedback": "La forme vivante est restée du côté intérieur, après que Yev a transporté le moulage."
+      },
+      {
+        "verb": "Vérifier",
+        "goal": "Tu vas reprendre la garde de Netha. Qu’indique le dernier plan sur la position de la grille ?",
+        "options": [
+          "La résine tendue derrière les barreaux fermés",
+          "Le son du moule tombé au début",
+          "La chute du masque au sol"
+        ],
+        "correct": 0,
+        "feedback": "Le dernier intervalle entre les barreaux est fermé quand la résine se tend derrière eux."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Rendre l’insigne de témoin à Yev",
+        "result": "Sarre rend au novice l’insigne qu’elle lui avait repris. Il se tient à ses côtés pour la relève de Netha. Le rite de chasse l’attend encore.",
+        "reward": "Empreinte de l’insigne de témoin"
+      },
+      {
+        "action": "Donner le moulage à la gardienne",
+        "result": "Sarre garde les deux morceaux côté propre. À la prochaine cohorte, elle met l’un d’eux dans la main de chaque novice avant de montrer la vraie coque derrière la grille. Le masque retourne à ceux de Netha.",
+        "reward": "Éclat du moulage d’exercice"
+      }
+    ],
+    "minutes": [
+      22,
+      32
+    ],
+    "props": [
+      "Coque d’exercice en poudre minérale",
+      "Grille intérieure",
+      "Seau à fragments scellé"
+    ],
+    "animation": [
+      "Rouler l’éclat sec contre la lumière sans ouvrir de sas",
+      "Tendre puis relâcher un filament derrière les barreaux"
+    ],
+    "scenery": "Plan de service du côté propre, niche à moulages, profondeur interdite derrière deux plans de grille.",
+    "sound": "Timbre sec du moulage, râpe humide derrière la grille, choc plus lourd de l’objectif au sol.",
+    "dialogue": [
+      "Yev ouvre les mains — Regarde ce qu’elle a laissé entre mes griffes.",
+      "Sarre — Tiens l’éclat dans ce rai de lumière. D’ici, la grille reste close."
+    ]
+  },
+  {
+    "id": "regard-18",
+    "title": "La main restée ouverte",
+    "site": "Temple · Sas de Purge",
+    "sector": "temple",
+    "discovery": "Sira a dégagé le biomasque d’Ort d’une encoche du verrou. Kett a passé le seuil avec un blessé. Les chasseurs restés au-dehors ont vu Kett s’éloigner alors qu’Ort tenait toujours la grille.",
+    "owner": "Ort, vétéran chargé du retour",
+    "cast": [
+      "Kett, novice qui a franchi le seuil",
+      "Sira, porteuse de civière"
+    ],
+    "memory": [
+      "Au ras de la grille, une civière attend sur ses patins. La main d’Ort reste ouverte, paume vers le haut. Kett a déjà les doigts sur la traverse.",
+      "Deux doigts d’Ort se replient vers le blessé. Par la fente, Sira répète le geste. Kett pousse alors la civière dans l’ouverture.",
+      "Le métal fléchit sous la pression de la porte. Ort cale son masque dans l’encoche, l’optique de biais. Ses doigts sur le verrou et ceux de Sira autour de la traverse tiennent ensemble dans le champ."
+    ],
+    "clue": "Le geste précède le départ. La porteuse a vu la transmission de responsabilité depuis l’autre côté de la grille.",
+    "steps": [
+      {
+        "verb": "Ordonner",
+        "goal": "Pour dater le départ de Kett, à quel geste l’associer ?",
+        "options": [
+          "À la première image de la main immobile",
+          "Au deuxième doigt replié par Ort",
+          "À la découverte ultérieure du masque"
+        ],
+        "correct": 1,
+        "feedback": "En reprenant le plan depuis le début, le pied de Kett quitte le sol après le signe."
+      },
+      {
+        "verb": "Retrouver",
+        "goal": "Qui a senti le poids du blessé après le passage du seuil ?",
+        "options": [
+          "Le gardien resté au conseil",
+          "Sira, qui a reçu la civière",
+          "Le forgeron du verrou"
+        ],
+        "correct": 1,
+        "feedback": "Sira peut identifier le blessé qu’elle a pris en charge au sas."
+      },
+      {
+        "verb": "Rejouer",
+        "goal": "Pour refaire la relève devant la cohorte, dans quel ordre répartir les gestes ?",
+        "options": [
+          "Ort rejoint le conseil après l’épreuve",
+          "Le signe est donné, Kett traverse et Sira reçoit le blessé",
+          "Kett franchit le seuil avant le signe"
+        ],
+        "correct": 1,
+        "feedback": "Les trois gestes se succèdent tout en restant visibles depuis les deux côtés."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Présenter Kett aux proches du blessé",
+        "result": "Devant ceux qui attendaient le blessé, Kett tient la traverse et Sira reprend son poids. Une des mains qui repoussaient Kett vient se poser à côté de la sienne.",
+        "reward": "Nœud du portage de retour"
+      },
+      {
+        "action": "Inscrire le geste d’Ort au sas",
+        "result": "Au seuil, Sira grave la paume ouverte et les deux doigts repliés. Kett reprend le geste à la tête de la civière. Sa place de porteur est reconnue.",
+        "reward": "Plaquette des deux gestes"
+      }
+    ],
+    "minutes": [
+      19,
+      27
+    ],
+    "props": [
+      "Logement du verrou",
+      "Civière à patins",
+      "Plaquette à deux mains articulées"
+    ],
+    "animation": [
+      "Replier distinctement deux doigts depuis une paume ouverte",
+      "Passer la civière d’un porteur à l’autre à travers le cadre du sas"
+    ],
+    "scenery": "Jour étroit sous la grille, rouleaux sous les patins. Du côté propre, un décrochement du mur permet à Sira de tendre la main sans prendre la porte de face.",
+    "sound": "Souffles séparés de part et d’autre du sas et glissement des patins au moment du transfert.",
+    "dialogue": [
+      "Kett — J’attendais qu’il ferme le poing. Il a montré la traverse.",
+      "Sira — Regarde ma main dans la fente. Il a attendu que je lui rende son signe."
+    ]
+  },
+  {
+    "id": "regard-19",
+    "title": "Le trophée qui chantait faux",
+    "site": "Clan Ship · Galerie des trophées",
+    "sector": "ship",
+    "discovery": "Pendant la veillée de Niath, le socle d’un crâne rend sa note d’essai. Dans la fente de service, tu saisis le bord du masque coincé en biais dans deux garnitures. Derrière la cloison, plusieurs caisses demeurent fermées. Quel trophée Niath avait-elle mis à l’abri avant de mourir en transit ?",
+    "owner": "Niath, accordeuse de la galerie",
+    "cast": [
+      "Dru, gardien des vitrines",
+      "Elya, porteuse de retour"
+    ],
+    "memory": [
+      "Une goutte perle sur l’étagère. Niath soulève un vieux crâne fendu et le pose sur l’étoffe ouverte dans les mains d’Elya.",
+      "Au bord de l’étoffe apparaît la marque du premier porteur. Niath glisse le masque rigide de biais entre deux garnitures. La garniture luisante reflète encore les mains d’Elya. La note d’essai du masque fait vibrer le socle.",
+      "Dans ce reflet, Elya enveloppe le crâne dans l’étoffe et ferme une caisse cerclée de laiton. La note s’assourdit quand la caisse touche une cloison à deux traits."
+    ],
+    "clue": "La caisse appuyée contre la cloison amortit la note du socle creux. Elya peut refaire l’essai sans déplacer la rangée de trophées.",
+    "steps": [
+      {
+        "verb": "Localiser",
+        "goal": "Masque en main, où faire sonner à nouveau la note contre la cloison ?",
+        "options": [
+          "Dans le crâne remis sur étoffe",
+          "Derrière la cloison à deux traits",
+          "À la porte de la salle du conseil"
+        ],
+        "correct": 1,
+        "feedback": "Dru frappe à l’endroit du dernier contact. Le socle et la caisse lui répondent sur la même note sourde."
+      },
+      {
+        "verb": "Découpler",
+        "goal": "Quel élément suspendre pendant l’essai afin de couper la propagation du son jusqu’au crâne ?",
+        "options": [
+          "La barre du plafond",
+          "Le socle creux contre la cloison",
+          "Le rideau de la veillée"
+        ],
+        "correct": 1,
+        "feedback": "Le socle suspendu se tait. Derrière la cloison, la caisse rend encore sa note sourde sous le doigt."
+      },
+      {
+        "verb": "Ouvrir",
+        "goal": "Tu veux rendre au premier porteur le crâne qu’Elya a enveloppé. Dans quelle caisse le rechercher ?",
+        "options": [
+          "Le coffre à quatre broches",
+          "La caisse cerclée de laiton",
+          "L’étui plat à corde rouge"
+        ],
+        "correct": 1,
+        "feedback": "Le laiton du cerclage renvoyait un éclat jaune dans la garniture. L’étoffe marquée enveloppe toujours le crâne fendu."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Rejoindre le masque à la dépouille",
+        "result": "Dru replace le crâne sur son étoffe, marque du premier porteur en vue. Elya porte le masque aux proches de Niath pour leur veillée.",
+        "reward": "Ruban de veille de Niath"
+      },
+      {
+        "action": "Laisser une dernière note à la galerie",
+        "result": "Le crâne retrouve sa marque de chasse. Avant qu’Elya ne reprenne le masque pour la veillée, Dru en retient la note qu’il fera entendre au passage des proches de Niath.",
+        "reward": "Notation du chant d’essai"
+      }
+    ],
+    "minutes": [
+      17,
+      24
+    ],
+    "props": [
+      "Socle creux",
+      "Caisse à cerclage de laiton",
+      "Deux garnitures de portage",
+      "Étoffe de vitrine"
+    ],
+    "animation": [
+      "Suspendre le socle puis frapper doucement la cloison pour comparer les deux notes",
+      "Sortir le biomasque rigide de biais, puis déplier l’étoffe autour du crâne"
+    ],
+    "scenery": "Rang de niches, chambre technique derrière une cloison rayée, étagères sur supports souples.",
+    "sound": "Une note doublée traverse la cloison, avec un bref silence identique sur les deux enregistrements.",
+    "dialogue": [
+      "Dru — Écoute le socle vide. Il sonne encore tant que quelque chose porte sur son dos.",
+      "Elya — Sa griffe s’accrochait dans la fente du crâne. Elle m’a fait tenir l’étoffe bien à plat."
+    ]
+  },
+  {
+    "id": "regard-20",
+    "title": "La couchette vingt",
+    "site": "Clan Ship · Baie médicale",
+    "sector": "ship",
+    "discovery": "Khera relève le masque de Surh sur son drap mortuaire. Dix-neuf anneaux de brancard sont suspendus au mur de la baie. Sur la bande du soigneur, un autre souffle persiste derrière le dernier rideau.",
+    "owner": "Surh, soigneur de bord",
+    "cast": [
+      "Khera, aide de baie",
+      "Avo, ancien adversaire humain recueilli",
+      "Gardienne des anneaux de retour"
+    ],
+    "memory": [
+      "Dix-neuf brancards ont rejoint les anneaux du bord. Le dernier rouleau se coince sur la sangle de Surh. Une main humaine passe sous le rideau, tranche la sangle et libère le bras du soigneur.",
+      "L’humain blessé repousse sa lame du plat de la main. Surh la dépose dans un bac. Avec le brin libre de sa propre sangle, il soulève les épaules de celui qui l’a dégagé.",
+      "L’optique s’incline au ras de la couche sans anneau. Dans la cuvette polie, le reflet du rideau gonfle à chaque expiration. La main du patient garde la sangle au poignet."
+    ],
+    "clue": "L’entaille fraîche relie deux gestes. L’ancien adversaire a libéré le bras du soigneur, puis Surh lui a passé la même sangle sous les épaules. Khera reconnaît le nœud de Surh.",
+    "steps": [
+      {
+        "verb": "Compter",
+        "goal": "D’où vient le souffle qui s’ajoute aux dix-neuf couches marquées ?",
+        "options": [
+          "Le nombre de bacs de soins",
+          "Les deux canaux du micro",
+          "Le patient derrière le rideau sans anneau"
+        ],
+        "correct": 2,
+        "feedback": "Le rideau remue à chaque respiration qui dépasse le compte des couches marquées."
+      },
+      {
+        "verb": "Suivre",
+        "goal": "En changeant les lits de place, Khera a gardé chaque harnais avec son blessé. Que faut-il reconnaître ?",
+        "options": [
+          "Une couverture du lot commun",
+          "Un anneau de brancard",
+          "La sangle personnelle de Surh"
+        ],
+        "correct": 2,
+        "feedback": "La sangle de Surh garde un nœud de portage différent des attaches de baie."
+      },
+      {
+        "verb": "Rendre la garde",
+        "goal": "Avo montre le bac fermé. Quel geste te permet de lui rendre sa lame sans l’offrir comme prise de chasse ?",
+        "options": [
+          "Compter les anneaux au début de sa tournée",
+          "Fermer le rideau avant l’arrivée du corps",
+          "Recueillir la lame qu’Avo avait écartée"
+        ],
+        "correct": 2,
+        "feedback": "Surh avait rangé la lame qu’Avo lui avait confiée après l’avoir libéré. Avo reprend ce qui lui appartient."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Inscrire Avo parmi les retours",
+        "result": "Avo montre sa poitrine, dit son nom et accroche son anneau à côté de celui de Surh. Le clan entend sous quel nom celui qui a dégagé le soigneur veut être connu.",
+        "reward": "Empreinte de l’anneau d’Avo"
+      },
+      {
+        "action": "Préserver l’identité du patient",
+        "result": "Avo retourne l’anneau, face lisse en vue. Khera montre aux proches de Surh le même brin tranché qui a porté les deux adversaires. Ils laissent la face lisse.",
+        "reward": "Anneau sans inscription"
+      }
+    ],
+    "minutes": [
+      20,
+      28
+    ],
+    "props": [
+      "Dix-neuf anneaux de couche",
+      "Sangle de Surh entaillée au rouleau",
+      "Bac fermé contenant la lame d’Avo",
+      "Rideau du lit de fortune"
+    ],
+    "animation": [
+      "La main du soigneur passe une sangle sous les épaules et se détend",
+      "Le patient effleure le bord de son nouvel anneau avant de choisir son témoignage"
+    ],
+    "scenery": "Rang régulier de couchettes suspendues puis recoin derrière un rideau de récupération, accessible depuis l’allée de soins.",
+    "sound": "Souffles distincts, froissement léger du rideau et choc amorti de la lame au fond du bac.",
+    "dialogue": [
+      "Avo mime la sangle qui serre puis le geste qui la tranche. Il ouvre la main et recule de la lame.",
+      "Khera — Cette fois, c’est sa main qui a tenu Surh. Laisse-lui l’anneau."
+    ]
+  },
+  {
+    "id": "regard-21",
+    "title": "Les battements de la coque",
+    "site": "Clan Ship · hangar, berceau d’amarrage",
+    "sector": "ship",
+    "discovery": "Un berceau rentre au hangar sans sa navette. À bâbord, tu décroches du crochet de visite la sangle du biomasque de Saïr. La mâchoire bat encore alors que les turbines se taisent.",
+    "owner": "Saïr, gardienne d’amarrage",
+    "cast": [
+      "Irvak, pilote de relève",
+      "Nem, apprenti du hangar"
+    ],
+    "memory": [
+      "La coursive se vide. Saïr appuie le côté du masque contre la coque. Les turbines s’arrêtent. Trois coups secs passent encore dans le métal.",
+      "Dans une fente de visite, un gant poussiéreux frappe la paroi à la lune fendue. Le berceau pivote. La marque passe sous le plancher et le gant disparaît avec elle.",
+      "Saïr fait glisser son masque dans la mâchoire bâbord. Au ras du rail, l’objectif cadre son poing sur la poignée blanche. Le rail cède contre le rebord de l’optique."
+    ],
+    "clue": "Le gant répond moteur coupé. Quand la lune passe sous le plancher, la personne prisonnière du berceau disparaît avec elle. Trois coups résonnent encore à cet endroit.",
+    "steps": [
+      {
+        "verb": "Écouter",
+        "goal": "Trouve la prise de son qui isole le survivant.",
+        "options": [
+          "Le départ de turbine",
+          "Les trois coups pendant la coupure",
+          "Le souffle de Saïr"
+        ],
+        "correct": 1,
+        "feedback": "Une quatrième frappe répond depuis la coque actuelle."
+      },
+      {
+        "verb": "Orienter",
+        "goal": "Nem attend au treuil. À quelle hauteur faut-il ramener la marque du gant ?",
+        "options": [
+          "Lever le berceau jusqu’à la lune fendue",
+          "Centrer la proue sur la passerelle",
+          "Retourner la mâchoire tribord"
+        ],
+        "correct": 0,
+        "feedback": "Une trappe de visite apparaît sous la coursive basse."
+      },
+      {
+        "verb": "Relayer",
+        "goal": "Irvak tient la trappe tandis que Nem s’y glisse. Quel poste de Saïr reprendre pour dégager le porteur enfermé ?",
+        "options": [
+          "La grue haute",
+          "Le poste de vol",
+          "La poignée blanche du berceau"
+        ],
+        "correct": 2,
+        "feedback": "Nem ramène le porteur à travers la trappe. Sous ton poing, la poignée a le même jeu que sur la dernière image de Saïr."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Graver les coups dans le berceau",
+        "result": "Le porteur frappe sa réponse de l’intérieur, et la relève grave les trois coups près de la lune fendue. Les pilotes pourront reconnaître ce signal dans ce berceau.",
+        "reward": "Plaquette des trois coups"
+      },
+      {
+        "action": "Rendre le crochet au survivant",
+        "result": "Le porteur suspend le crochet de Saïr à portée de la trappe. Au prochain arrimage, c’est lui qui guide la main de Nem jusqu’à la poignée.",
+        "reward": "Inscription « Veille de Saïr »"
+      }
+    ],
+    "minutes": [
+      18,
+      26
+    ],
+    "props": [
+      "Crochet usé à lunule",
+      "Trappe à lune fendue",
+      "Poignée blanche à deux positions"
+    ],
+    "animation": [
+      "Taper trois fois, paume contre tôle",
+      "Soutenir la poignée, épaule basse",
+      "Ramper hors de la trappe sans masque"
+    ],
+    "scenery": "Rail inférieur dans l’ombre, ventre du berceau en contre-plongée, coursive jaune à l’arrière.",
+    "sound": "Trois coups secs décalés du cycle moteur, puis une quatrième frappe réelle.",
+    "dialogue": [
+      "Nem — Écoute. Quand tu coupes la turbine, il reste trois coups.",
+      "Irvak — Saïr a tenu cette poignée seule. Prends-la, je tiens la trappe."
+    ]
+  },
+  {
+    "id": "regard-22",
+    "title": "La chaise de la relève",
+    "site": "Clan Ship · baie médicale et archives",
+    "sector": "ship",
+    "discovery": "Rhel vide la couche d’Ush, mort au retour d’une chasse. Sur la chaise de la relève, son masque repose à l’envers. Qui a tenu la porte de quarantaine entre son dernier quart et le réveil de la baie ?",
+    "owner": "Ush, veilleur de quarantaine",
+    "cast": [
+      "Rhel, soigneuse",
+      "Kei, jeune aide malentendante"
+    ],
+    "memory": [
+      "Le filtre audio sature devant la porte de quarantaine. Kei s’accroupit près d’Ush, tous deux du côté propre. Elle lui présente deux lamelles, l’une lisse et l’autre striée.",
+      "Kei glisse la lamelle striée sous le pouce d’Ush. Dans le verre du sas se reflète sa seconde main, qui se pose sur le verrou. Le voyant passe au fixe.",
+      "De biais dans le poli de la chaise, l’optique saisit la petite main de Kei qui presse deux fois le poignet du veilleur. Les doigts d’Ush quittent le verrou. La dernière image reste tournée vers la vitre close."
+    ],
+    "clue": "L’alarme couvre les voix. Le reflet du verrou montre la main de Kei déjà en place lorsque Ush lâche prise. La strie et les deux pressions forment le signe qu’ils s’étaient donné.",
+    "steps": [
+      {
+        "verb": "Isoler",
+        "goal": "Le bruit couvre l’échange. Sur quelle surface peux-tu encore compter les deux pressions de Kei ?",
+        "options": [
+          "Le reflet sur le siège",
+          "La piste de l’alarme",
+          "Le chronomètre du sas"
+        ],
+        "correct": 0,
+        "feedback": "Dans le poli de la chaise, Kei prend le quart d’Ush avant qu’il lâche la garde."
+      },
+      {
+        "verb": "Identifier",
+        "goal": "Rhel présente les effets nettoyés. Choisis celui que le veilleur a reconnu sans le regarder.",
+        "options": [
+          "La lamelle lisse",
+          "Le voyant portatif",
+          "La lamelle striée"
+        ],
+        "correct": 2,
+        "feedback": "Le pouce de Kei retrouve aussitôt le relief de la relève."
+      },
+      {
+        "verb": "Prendre le quart",
+        "goal": "Kei maintient le verrou d’une main et te tend l’autre poignet. Comment lui signaler que tu prends le quart ?",
+        "options": [
+          "Faire clignoter la lampe trois fois",
+          "Donner deux pressions sur le poignet",
+          "Frapper la vitre du poing"
+        ],
+        "correct": 1,
+        "feedback": "Kei referme la main sur la strie puis rend les deux pressions. Tu as repris son quart sans desserrer le verrou."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Inscrire les deux noms",
+        "result": "Kei entaille sa marque à la suite de celle d’Ush sur le dos de la chaise. À la prochaine relève, Rhel voit qui a porté le poids du verrou cette nuit-là.",
+        "reward": "Relevé des deux marques de veille"
+      },
+      {
+        "action": "Confier les lamelles à la baie médicale",
+        "result": "Kei tend les lamelles à deux chasseurs encore sonnés par le retour. Pouce sur la strie, ils se passent la garde dans le vacarme de la baie.",
+        "reward": "Paire de lamelles de veille"
+      }
+    ],
+    "minutes": [
+      14,
+      21
+    ],
+    "props": [
+      "Masque retourné sur chaise basse",
+      "Lamelles lisse et striée",
+      "Vitre de quarantaine rayée"
+    ],
+    "animation": [
+      "Retourner le masque avec les deux mains",
+      "Fermer les doigts sur la strie",
+      "Presser le poignet et rendre la garde"
+    ],
+    "scenery": "Vitre de quarantaine au fond. Du côté propre, chaise basse et verrou sont à portée l’un de l’autre. L’optique peut saisir les deux paires de mains dans le métal poli.",
+    "sound": "Bourdonnement médical écrêté, deux légers frottements de peau sous le bruit.",
+    "dialogue": [
+      "Rhel — Je suis arrivée après. J’aimerais savoir qui avait la main sur ce verrou.",
+      "Kei te présente sa lamelle striée. De l’autre main, elle tient toujours le verrou."
+    ]
+  },
+  {
+    "id": "regard-23",
+    "title": "Le poids du faux trophée",
+    "site": "Clan Ship · salle des trophées et armurerie",
+    "sector": "ship",
+    "discovery": "Un crâne bascule de son socle et découvre le biomasque de Rauk dans la niche de service. Tesh, qui a veillé son corps au retour de l’atelier, demande qu’on respecte son dernier souhait et qu’on laisse ce grand socle vide.",
+    "owner": "Rauk, préparateur de prises",
+    "cast": [
+      "Tesh, chasseuse qui a confié sa prise à Rauk",
+      "Orak, peseur d’armurerie"
+    ],
+    "memory": [
+      "Un crâne lourd oscille sur une chaîne. Trois dents restent ternes. Sur la quatrième glisse un éclat du feu de l’atelier.",
+      "Rauk gratte la quatrième dent. Elle roule sur l’établi en tintant comme une rondelle. Il regarde le moule de transport marqué du signe de Tesh.",
+      "Un support cède. Rauk repousse du coude un petit crâne noir hors de la chute. Le grand crâne brise le socle et le champ s’éteint."
+    ],
+    "clue": "La quatrième dent porte l’éclat du métal coulé. Sous le grand gabarit, le coude de Rauk a mis une prise bien plus petite à l’abri de la chute.",
+    "steps": [
+      {
+        "verb": "Examiner",
+        "goal": "Quelle pièce livre un indice de fabrication ?",
+        "options": [
+          "Le maillon supérieur",
+          "Le petit crâne noir",
+          "La quatrième dent du grand crâne"
+        ],
+        "correct": 2,
+        "feedback": "Sous la dent, tu découvres une empreinte de coulée."
+      },
+      {
+        "verb": "Comparer",
+        "goal": "Orak dispose de trois pièces d’atelier. Où retrouver le jumeau de l’empreinte ?",
+        "options": [
+          "Dans le moule de transport de Tesh",
+          "Sur la chaîne du socle",
+          "Dans le registre des lames"
+        ],
+        "correct": 0,
+        "feedback": "Le lest servait à équilibrer la caisse pendant le voyage. Le grand crâne était un gabarit."
+      },
+      {
+        "verb": "Restituer",
+        "goal": "Quelle pièce comparer aux encoches laissées par Tesh au retour de sa chasse ?",
+        "options": [
+          "Le grand gabarit repoli",
+          "Le petit crâne noir sauvé de la chute",
+          "La dent retirée"
+        ],
+        "correct": 1,
+        "feedback": "Sous le petit crâne noir, une encoche s’ajuste à celle du bâton de piste de Tesh. C’est sa prise. Le geste du coude explique pourquoi Rauk l’a préservée."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Exposer le crâne à sa vraie taille",
+        "result": "Tesh suspend le petit crâne à sa hauteur, au bout de son bâton de piste. Du doigt elle suit les trois entailles des nuits passées à reprendre sa proie.",
+        "reward": "Empreinte des trois nuits de piste"
+      },
+      {
+        "action": "Conserver le gabarit à l’armurerie",
+        "result": "Tesh reprend son crâne noir. Orak réemploie le lest à l’armurerie et fait entendre aux préparateurs le son de la dent coulée.",
+        "reward": "Empreinte en négatif de la dent"
+      }
+    ],
+    "minutes": [
+      19,
+      28
+    ],
+    "props": [
+      "Gabarit lesté à dent brillante",
+      "Moule gravé de Tesh",
+      "Petit crâne poli couleur de suie",
+      "Bâton de piste de Tesh, à encoche appariée"
+    ],
+    "animation": [
+      "Balancer le crâne sur sa chaîne",
+      "Faire rouler la dent du bout de la griffe",
+      "Protéger la petite prise du coude"
+    ],
+    "scenery": "Socle monumental au premier plan, établi bas écrasé par sa silhouette.",
+    "sound": "Grondement sourd du lest, dent métallique qui tourne puis se couche.",
+    "dialogue": [
+      "Tesh — Ma chasse, je peux la tenir entre deux griffes.",
+      "Orak fait tinter la dent de métal — J’ai déjà entendu ce son en calant tes caisses."
+    ]
+  },
+  {
+    "id": "regard-24",
+    "title": "La carte qui tremble",
+    "site": "Clan Ship · conseil du clan, table holo",
+    "sector": "ship",
+    "discovery": "Le masque de Velh est revenu de patrouille dans une caisse de navigation. Sa coque optique est éraflée. Sur la table du conseil, un point orangé entraîne la route de sa meute hors des repères connus.",
+    "owner": "Velh, cartographe de quart",
+    "cast": [
+      "Kir, novice aux cartes",
+      "Yedra, doyenne des pilotes"
+    ],
+    "memory": [
+      "Velh pose la paume sur la table. La carte pivote, mais un point orangé reste au même endroit dans le cadre de l’optique.",
+      "Velh relève le menton. Les étoiles projetées glissent toutes dans le champ. Le point orangé, lui, demeure à la même distance du bord gauche. Une strie s’allume à cet endroit.",
+      "L’index de Velh décrit un arc autour de trois étoiles blanches et touche la balise du milieu. Un pan du plafond tombe devant l’optique avant la fin de l’envoi."
+    ],
+    "clue": "Sur l’image, la rayure reste à la même distance du bord gauche. Les trois étoiles blanches, elles, tournent avec la table. Kir peut s’en servir pour reconstruire l’arc de Velh.",
+    "steps": [
+      {
+        "verb": "Désigner",
+        "goal": "Quel témoin accompagne le mouvement du casque indépendamment de la table ?",
+        "options": [
+          "La balise centrale",
+          "Le point orangé",
+          "Le premier point blanc"
+        ],
+        "correct": 1,
+        "feedback": "Kir retrouve l’éraflure au bord du verre gauche."
+      },
+      {
+        "verb": "Recaler",
+        "goal": "À partir de quelles bornes Yedra peut-elle superposer le relevé actuel ?",
+        "options": [
+          "Les deux bords du verre",
+          "Le point orangé et son reflet",
+          "Les trois étoiles blanches"
+        ],
+        "correct": 2,
+        "feedback": "L’arc se referme autour d’un relais oublié des pilotes."
+      },
+      {
+        "verb": "Transmettre",
+        "goal": "Quelle adresse Velh a-t-il touchée avant la coupure ?",
+        "options": [
+          "La balise médiane de l’arc",
+          "La première étoile de l’arc",
+          "La régie du Clan Ship"
+        ],
+        "correct": 0,
+        "feedback": "Le relais restitue un appel et son repère d’émission. Une meute que l’on croyait partie a demandé un remorquage depuis son poste. Après l’appel, plus rien."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Présenter l’appel au conseil",
+        "result": "Yedra ouvre l’appel devant les pilotes assemblés. Ils replacent la marque de la meute à son dernier poste connu. La transmission s’y arrête.",
+        "reward": "Carte du relais des absents"
+      },
+      {
+        "action": "Porter l’appel aux proches",
+        "result": "Les proches entendent d’abord les voix dans la coursive des couchettes. Chacun peut faire résonner une seconde fois la voix qu’il reconnaît. Ils gardent le relevé parmi eux.",
+        "reward": "Empreinte privée du repère de Velh"
+      }
+    ],
+    "minutes": [
+      16,
+      24
+    ],
+    "props": [
+      "Vue de table holo à trois bornes",
+      "Visière gauche éraflée",
+      "Paquet scellé du relais"
+    ],
+    "animation": [
+      "Incliner la tête en gardant l’index sur table",
+      "Tracer un arc avec trois pauses",
+      "Fermer le poing sur la balise"
+    ],
+    "scenery": "Salle du conseil sombre, carte horizontale reflétée sous le rebord du casque.",
+    "sound": "Grésillement fixe du verre, trois notes montantes lorsque la carte se recale.",
+    "dialogue": [
+      "Kir incline le masque — La carte bouge sous la strie. La strie tient au verre.",
+      "Yedra — Garde les trois blanches sous ta griffe. Où l’a-t-il posée ?"
+    ]
+  },
+  {
+    "id": "regard-25",
+    "title": "La marée à hauteur d’œil",
+    "site": "Warp W-01 · quais et corniche du fjord",
+    "sector": "warp",
+    "discovery": "Au jusant, un biomasque apparaît dans une nasse sous les quais. Deux traits de sel traversent sa visière. Une fibre du harnais de Khejj reste tendue entre la nasse et un pieu. Sanna a déjà rangé sa barque le long du quai.",
+    "owner": "Khejj, éclaireur du fjord",
+    "cast": [
+      "Sanna, rameuse du fjord",
+      "Alrek, guetteur yautja resté en retrait du seuil"
+    ],
+    "memory": [
+      "Khejj descend sous les quais, le fil de son harnais à la main. Cinq avirons dépassent d’une barque échouée. Un sixième rai d’ombre bouge au milieu des autres.",
+      "Entre deux pieux apparaît une main qui lève un aviron dans la poche d’air. Le fil du harnais tire un bout de nasse en travers de sa hampe. Derrière, Sanna ramène déjà sa barque.",
+      "Khejj lève le regard. Au-dessus de la fente, les deux volets de la lanterne encadrent la corniche. L’eau recouvre l’optique et la ligne se tend."
+    ],
+    "clue": "L’aviron relie le pêcheur à une poche d’air. Le fil de Khejj l’entrave. Depuis la corniche, tu peux situer ce fil sous le quai pendant que Sanna manœuvre.",
+    "steps": [
+      {
+        "verb": "Compter",
+        "goal": "Qu’est-ce qui explique l’ombre surnuméraire ?",
+        "options": [
+          "Une seconde barque",
+          "L’aviron dressé sous le quai",
+          "Le reflet de la lanterne"
+        ],
+        "correct": 1,
+        "feedback": "La pagaie se déplace à contre-courant. Quelqu’un la manœuvre."
+      },
+      {
+        "verb": "Se placer",
+        "goal": "D’où repérer la fente par laquelle passe l’aviron avant de se glisser sous le quai ?",
+        "options": [
+          "Dans le bateau couché",
+          "Au fond de la nasse",
+          "À la lanterne de la corniche"
+        ],
+        "correct": 2,
+        "feedback": "Les volets encadrent la fente. Par-dessous le ponton, tu peux l’atteindre à l’abri des regards."
+      },
+      {
+        "verb": "Dégager",
+        "goal": "Sous la fente, quel objet faut-il soutenir pour en dégager le fil de Khejj pendant que Sanna tire ?",
+        "options": [
+          "L’aviron dressé",
+          "Le filet lâche",
+          "La lanterne éteinte"
+        ],
+        "correct": 0,
+        "feedback": "Tu décroches le fil yautja. À présent libre de pivoter, l’aviron porte le pêcheur vers la barque. Sanna le hisse à bord."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Effacer les traces du seuil",
+        "result": "À couvert, tu retires les fibres du harnais jusque sur la corniche, puis tu franchis le seuil avec le masque. En contrebas, Sanna enveloppe le pêcheur dans une toile.",
+        "reward": "Relevé de la lanterne"
+      },
+      {
+        "action": "Ramener le nœud de la nasse au clan",
+        "result": "Ta griffe délie le nœud qui retenait le harnais. Tu emportes le brin noué et le masque en franchissant le seuil. Sanna garde sa nasse, sa barque et son aviron.",
+        "reward": "Nœud de retour du fjord"
+      }
+    ],
+    "minutes": [
+      20,
+      30
+    ],
+    "props": [
+      "Biomasque marqué par le sel",
+      "Lanterne à deux volets inégaux",
+      "Aviron dressé au pommeau fendu",
+      "Fil de harnais yautja noué à la nasse"
+    ],
+    "animation": [
+      "Dégager la coque du masque au jusant",
+      "Prendre appui sur l’aviron pour détacher le fil du harnais sous le quai",
+      "Sanna hisse le pêcheur à bord tandis que la silhouette du chasseur reste cachée par les pieux"
+    ],
+    "scenery": "Quai noir sur fond d’eau grise, axe visuel continu de la fente à la lanterne.",
+    "sound": "Craquement de bois dans la houle, souffle bref audible sous le platelage.",
+    "dialogue": [
+      "Sanna, depuis sa barque — Cinq avirons là-haut. Qui tient le sixième ?",
+      "Alrek, par liaison de masque — Deux volets. Sous le pieu de gauche, je vois ton fil."
+    ]
+  },
+  {
+    "id": "regard-26",
+    "title": "Le registre à contre-jour",
+    "site": "Warp W-03 · port des Caraïbes, chaloupe",
+    "sector": "warp",
+    "discovery": "Dans le coffre d’une chaloupe, tu dégages le biomasque de Vashu d’un lambeau de voile. À quai, un marin s’apprête à jeter un registre à la mer. Hek guette la barque de la commise qui passait déjà ici avant la venue des chasseurs.",
+    "owner": "Vashu, lecteur de routes",
+    "cast": [
+      "Inés Lozano, commise aux écritures du port",
+      "Passeur d’Inés, marin du port",
+      "Hek, gardien yautja du retour"
+    ],
+    "memory": [
+      "Vashu suit un reflet d’encre à travers une page tenue devant le soleil. Des noms apparaissent dans les espaces entre les lignes officielles.",
+      "La main d’Inés reprend le feuillet. Elle replie le coin supérieur en triangle et glisse la page sous le banc ébréché.",
+      "La chaloupe heurte un pieu. De l’eau monte devant la visière. Vashu pousse le registre vide vers le quai pendant que le feuillet reste au sec."
+    ],
+    "clue": "Inés a préparé sa feuille et son rendez-vous avant l’arrivée du clan. Le registre poussé à quai est vide. Pour rendre le feuillet à la route qu’elle lui avait choisie, il faut d’abord le distinguer du leurre.",
+    "steps": [
+      {
+        "verb": "Chercher",
+        "goal": "Où le feuillet a-t-il échappé à l’eau ?",
+        "options": [
+          "Sous le banc ébréché",
+          "Dans le registre courant",
+          "Au fond de la chaloupe"
+        ],
+        "correct": 0,
+        "feedback": "Une pointe de papier sec dépasse encore du banc."
+      },
+      {
+        "verb": "Lire",
+        "goal": "Quel angle de lecture fait apparaître les marques entre les lignes sur la page récupérée ?",
+        "options": [
+          "Éclairer la tranche du livre",
+          "Poser la page sur une planche",
+          "Lever la feuille devant le soleil"
+        ],
+        "correct": 2,
+        "feedback": "Au soleil rasant, onze empreintes ressortent entre les lignes. Depuis l’autre bord de la chaloupe, le passeur d’Inés reconnaît aussi la marque du rendez-vous."
+      },
+      {
+        "verb": "Replier",
+        "goal": "Le passeur d’Inés reconnaît son signal depuis l’autre bord de la chaloupe. Quel geste restituer avant de te retirer à couvert ?",
+        "options": [
+          "Déchirer la marge basse",
+          "Plier le coin supérieur en triangle",
+          "Retourner le registre sur le banc"
+        ],
+        "correct": 1,
+        "feedback": "En retrouvant le triangle à sa place, le passeur présente le coin plié à Inés. Elle monte à bord et mène la chaloupe au rendez-vous qu’elle avait fixé."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Remettre le feuillet à la commise",
+        "result": "Sous le banc convenu, Inés reprend le feuillet. Elle choisit avec les proches quels noms dire au port. Pendant que le passeur écarte la chaloupe du quai, tu ramènes le biomasque à Hek.",
+        "reward": "Empreinte du coin plié"
+      },
+      {
+        "action": "Faire lire les noms derrière la voile",
+        "result": "Tu glisses le feuillet dans la main du passeur derrière la voile. Il rejoint Inés et, à sa demande, lit les onze noms aux proches à l’abri des regards. Tu repars avec le biomasque. Inés garde la main sur le leurre.",
+        "reward": "Onze nœuds sur un fil de voile"
+      }
+    ],
+    "minutes": [
+      17,
+      26
+    ],
+    "props": [
+      "Feuillet gaufré à coin plié",
+      "Coffre de chaloupe",
+      "Banc à entaille ancienne"
+    ],
+    "animation": [
+      "Déplier le feuillet au soleil puis l’incliner jusqu’à révéler les onze empreintes",
+      "Soulever le banc du talon et refaire le pli du coin supérieur",
+      "Le passeur et Inés rabattent la voile pour abriter la lecture"
+    ],
+    "scenery": "Chaloupe dans l’ombre du quai, lumière rasante utilisable derrière la voile.",
+    "sound": "Battement d’une voile molle et grattement du papier sec.",
+    "dialogue": [
+      "Inés, à un marin qui s’approche du quai — Compte les blancs, pas les lignes.",
+      "Hek, dans ton masque — Sa voile approche. Garde le banc entre elle et toi."
+    ]
+  },
+  {
+    "id": "regard-27",
+    "title": "L’herbe couchée deux fois",
+    "site": "Warp W-04 · sentier des Grandes Plaines",
+    "sector": "warp",
+    "discovery": "Tarrek est mort dans les hautes herbes. Son biomasque retient une corne brisée et un bout de tresse rouge, identique à la ligature de son harnais. Deux passages se croisent sous ses genoux.",
+    "owner": "Tarrek, lecteur des troupeaux",
+    "cast": [
+      "Ona, pisteuse des Grandes Plaines",
+      "Esh, observatrice yautja du seuil"
+    ],
+    "memory": [
+      "Une harde fuit vers la crête. L’optique quitte les flancs des adultes quand une petite ombre remonte leurs traces à rebours. Au bord du champ pend l’extrémité effilochée de la tresse de Tarrek.",
+      "Un jeune animal traîne à sa corne le brin rouge arraché au harnais. La tresse s’accroche au saule fendu. Le jeune tire encore et un morceau de corne casse.",
+      "La main de Tarrek se glisse sous le museau pour soulever le brin. Derrière le saule, les tiges du second passage penchent vers l’eau. Des sabots reviennent dans l’image, puis le champ s’abat."
+    ],
+    "clue": "La tresse du chasseur gênait la fuite du jeune. Reprendre ce qui reste dans le bois permet de suivre la sortie vers l’eau et de retrouver l’animal avant le passage des adultes.",
+    "steps": [
+      {
+        "verb": "Remonter",
+        "goal": "Quel animal a quitté le troupeau avant le second passage ?",
+        "options": [
+          "Le meneur de la harde",
+          "L’adulte qui ferme la marche",
+          "Le jeune qui revient sur ses pas"
+        ],
+        "correct": 2,
+        "feedback": "Les petites empreintes remontent le flux des grandes."
+      },
+      {
+        "verb": "Délier",
+        "goal": "Où la tresse a-t-elle retenu le jeune ?",
+        "options": [
+          "Au saule fendu",
+          "Sur la crête nue",
+          "Dans la boue du point d’eau"
+        ],
+        "correct": 0,
+        "feedback": "Un éclat resté dans la tresse s’emboîte avec celui du masque. En retirant le brin du saule, tu dégages la voie que Tarrek avait essayé de rouvrir."
+      },
+      {
+        "verb": "Guider",
+        "goal": "Ona voit revenir les adultes. Quelle sortie laisser libre pour que le jeune puisse rejoindre la harde sans passer devant eux ?",
+        "options": [
+          "Retour vers la crête",
+          "Passage couché vers l’eau",
+          "Trace des grands sabots"
+        ],
+        "correct": 1,
+        "feedback": "Tu restes en amont du passage. Le jeune gagne l’eau et répond à l’appel d’un adulte. Ona voit leurs deux traces se rejoindre. À couvert, Esh repasse le seuil avec le corps et le harnais de Tarrek. Tu gardes son masque et le brin que tu viens de dégager."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Faire constater le passage à Ona",
+        "result": "Tu t’écartes avec le masque et la ligature. Depuis le saule, Ona suit des yeux le jeune jusqu’à l’adulte et fait signe aux siens. Esh reproduit le nœud défait sur un brin du clan.",
+        "reward": "Tresse dénouée du passage d’Ona"
+      },
+      {
+        "action": "Rendre la corne à la terre",
+        "result": "Tu réunis les deux éclats de corne au pied du saule et reprends la tresse de Tarrek. Quand la meute demande à voir sa prise, tu ouvres ta paume vide. Esh leur montre l’endroit où les petites traces rejoignent les grandes. Tu emportes la tresse et le biomasque au seuil.",
+        "reward": "Empreinte de la petite corne"
+      }
+    ],
+    "minutes": [
+      21,
+      29
+    ],
+    "props": [
+      "Petite corne brisée",
+      "Ligature rouge de harnais yautja",
+      "Saule fendu à deux passages",
+      "Tiges couchées vers l’eau"
+    ],
+    "animation": [
+      "Flairer puis tourner à contresens",
+      "Dégager la tresse avec la paume",
+      "Marcher parallèle au jeune sans le toucher"
+    ],
+    "scenery": "Herbe en deux sens lisibles, crête sèche à gauche, corridor humide au pied du saule.",
+    "sound": "Grondement du troupeau et appel isolé depuis l’eau, doublés par le mouvement des herbes.",
+    "dialogue": [
+      "Ona, aux siens en regardant les petites empreintes — Celui-là est revenu dans les pas des grands.",
+      "Esh, dans la liaison du masque — Son harnais s’effiloche à cet endroit. Regarde sur la petite corne."
+    ]
+  },
+  {
+    "id": "regard-28",
+    "title": "L’aile qui ne décollait pas",
+    "site": "Warp W-05 · aérodrome de 1942",
+    "sector": "warp",
+    "discovery": "Un fragment d’aile pend au-dessus de l’ancre Warp. Dans son harnais l’éclaireur Jorv a laissé un masque filmant le sol de travers.",
+    "owner": "Jorv, guetteur aérien",
+    "cast": [
+      "Mae, mécanicienne de piste",
+      "Thal, pilote du seuil"
+    ],
+    "memory": [
+      "Deux silhouettes d’appareils s’allongent sur la piste. L’ombre du premier s’écarte de ses roues. La seconde reste attachée à un poteau.",
+      "La piste défile en biais. Une manche en toile bat sous la seconde aile. À travers le viseur de Jorv, son bord rigide reste soudé à l’ombre du poteau.",
+      "Des doigts nus passent par un trou dans le O blanc peint sur la toile. Le réticule s’en écarte. Une traverse cède et le champ devient noir."
+    ],
+    "clue": "Le second appareil est un leurre. Une personne se trouvait sous son bâti au moment de la chute.",
+    "steps": [
+      {
+        "verb": "Trier",
+        "goal": "Quel appareil est resté au sol malgré la perspective inclinée ?",
+        "options": [
+          "Celui à l’ombre détachée",
+          "Celui dont l’ombre rejoint le poteau",
+          "Celui que l’on entend au loin"
+        ],
+        "correct": 1,
+        "feedback": "Thal recale la vue sur le poteau. La seconde aile n’a jamais roulé."
+      },
+      {
+        "verb": "Localiser",
+        "goal": "Où laisser un signe à la craie que Mae pourra suivre depuis sa piste ?",
+        "options": [
+          "À la roue arrière du leurre",
+          "Au premier train d’atterrissage",
+          "À la lettre O blanche"
+        ],
+        "correct": 2,
+        "feedback": "Mae reconnaît la lettre depuis sa piste et aperçoit une main sous le bâti."
+      },
+      {
+        "verb": "Dégager",
+        "goal": "Le machiniste peut ramper sous ce qui battait librement sur l’enregistrement. Quelle partie lui indiquer ?",
+        "options": [
+          "La manche en toile",
+          "La traverse rigide",
+          "Le poteau peint"
+        ],
+        "correct": 0,
+        "feedback": "Mae soulève la toile. Le machiniste rampe vers elle, les mains vides. Depuis l’ombre de l’aile, tu peux reprendre le masque de Jorv."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Laisser Mae achever le dégagement",
+        "result": "À couvert, tu repasses le seuil avec le masque. Mae et son machiniste étayent ensemble le bâti qui menaçait de retomber.",
+        "reward": "Croquis de l’abri en toile"
+      },
+      {
+        "action": "Montrer les deux ombres à Thal",
+        "result": "Du côté yautja du seuil, Thal recale le regard de Jorv sur le poteau pour les guetteurs suivants. Mae ramène son machiniste à l’équipe de piste.",
+        "reward": "Relevé des ombres de piste"
+      }
+    ],
+    "minutes": [
+      22,
+      32
+    ],
+    "props": [
+      "Leurre de toile à O blanc",
+      "Harnais du guetteur",
+      "Fragment d’aile pendu"
+    ],
+    "animation": [
+      "Basculer la caméra de travers",
+      "Battre la manche sans bouger le bâti",
+      "Sortir sous la manche puis se redresser"
+    ],
+    "scenery": "Piste en lumière basse et appareil-leurre au premier plan, ombres fixées à des profondeurs différentes.",
+    "sound": "Départ lointain d’un moteur puis claquement de tissu sur une traverse.",
+    "dialogue": [
+      "Mae — J’ai peint ce O à la main. On distingue encore le trou.",
+      "Thal — Ton ombre reste au sol. La mienne a pris l’air."
+    ]
+  },
+  {
+    "id": "regard-29",
+    "title": "Le troisième chasseur",
+    "site": "The PIT · arène 140, Pine Barrens",
+    "sector": "pit",
+    "discovery": "Au pied du pin, la garde retrouve le biomasque de Rhas sous les aiguilles. Au cercle, certains comptent sa mort parmi les victoires de Ser. Ser refuse cette prise.",
+    "owner": "Rhas, chasseur des Pins",
+    "cast": [
+      "Ser, adversaire du dernier duel",
+      "La garde muette de Pine Barrens"
+    ],
+    "memory": [
+      "Ser replie ses lames et ouvre les mains. Sur le métal poli qui rentre au brassard, un éclat jaune passe au bord du pin fendu.",
+      "Huit battements après le salut, un choc sourd claque à l’arrière du masque. Le regard bascule contre le pin. Une écaille de résine fraîche roule devant l’optique.",
+      "À hauteur d’écorce, l’œil droit capte une épaule à broche jaune, puis une main qui ramasse un fragment. Son bord dentelé accroche la lumière. L’autre moitié reste dans la résine."
+    ],
+    "clue": "Ser avait déjà ouvert les paumes. Le masque a saisi une autre épaule au pin et une broche rompue. Le cercle doit encore savoir à qui appartenait cette pièce.",
+    "steps": [
+      {
+        "verb": "Reconstituer",
+        "goal": "À quel instant examiner le pin pour distinguer le coup du salut ?",
+        "options": [
+          "Au premier salut",
+          "Quand Ser ouvre la paume",
+          "Huit battements après le salut"
+        ],
+        "correct": 2,
+        "feedback": "Huit battements séparent les paumes ouvertes du choc qui fait basculer le regard de Rhas sur la résine fraîche."
+      },
+      {
+        "verb": "Prélever",
+        "goal": "Que rapporter du pin pour reconnaître l’autre moitié de la broche ?",
+        "options": [
+          "La manche de Ser",
+          "Le morceau de broche pris dans la résine",
+          "Une poignée d’aiguilles jaunes"
+        ],
+        "correct": 1,
+        "feedback": "La cassure garde une arête unique. La garde en prend l’empreinte."
+      },
+      {
+        "verb": "Confronter",
+        "goal": "Un chasseur apporte sa demi-broche. Comment savoir si elle s’est brisée sur celle du pin ?",
+        "options": [
+          "Emboîter les deux cassures",
+          "Comparer les teintes à la torche",
+          "Compter ses victoires"
+        ],
+        "correct": 0,
+        "feedback": "Les cassures se rejoignent jusque dans leurs dents. Le porteur dit devant Ser et la garde qu’il a porté le coup après le salut. Ser reste hors du cercle."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Confier le porteur aux Enforcers",
+        "result": "Le porteur replie ses lames et suit la garde avec les fragments jusqu’aux Enforcers. Ser est reconnu pour le salut qu’il avait rendu à Rhas. Aucun trophée ne revient au porteur.",
+        "reward": "Sceau du témoin des Pins"
+      },
+      {
+        "action": "Accepter le défi que le porteur offre au cercle",
+        "result": "Le porteur et toi entrez armés de votre plein gré. À sa reddition, tu abaisses ta garde et fais constater la fin de la passe devant Ser. Le cercle garde le dernier salut de Rhas. La garde porte les fragments aux Enforcers. Le salut referme cette passe. Les Enforcers entendront le porteur sur le coup donné à Rhas.",
+        "reward": "Lien de poignet du cercle"
+      }
+    ],
+    "minutes": [
+      20,
+      30
+    ],
+    "props": [
+      "Pin fendu à poche de résine",
+      "Deux demi-broches à cassure oblique",
+      "Linceul de masque en écorce"
+    ],
+    "animation": [
+      "Replier les lames avant d’ouvrir les paumes",
+      "Rotation de tête décalée au choc",
+      "Réunir les demi-broches sous les yeux de la garde"
+    ],
+    "scenery": "Cercle de sable sombre, pin décentré, passage derrière les cordes de l’arène.",
+    "sound": "Claquement des lames qui rentrent puis impact de dos, sans choc métallique de face.",
+    "dialogue": [
+      "Ser — J’avais déjà rentré les lames. Je ne prendrai rien de Rhas.",
+      "La garde, par signes — Ici. Quelqu’un attendait ici."
+    ]
+  },
+  {
+    "id": "regard-30",
+    "title": "La relève dans la ruelle",
+    "site": "The PIT · arène 142, Dead End Alley",
+    "sector": "pit",
+    "discovery": "Le drain de l’arène rend le masque d’Ishek à Sur. Elle cherchait son équipier au-dehors, certaine d’avoir vu sa cape franchir la grille après le combat.",
+    "owner": "Ishek, garde des issues",
+    "cast": [
+      "Sur, équipière de relève",
+      "Irr, jeune coursier retrouvé dans la ruelle"
+    ],
+    "memory": [
+      "Le dernier combattant s’éloigne. Deux silhouettes passent dans la flaque devant Ishek. La plus petite traîne le pied gauche, l’autre tient le passage libre.",
+      "Les griffes d’Ishek dégrafent sa cape dans le bas du champ. Le plus petit passe le tissu au-dessus de sa tête. Sous l’ourlet, son pied gauche est enveloppé d’une bande claire.",
+      "Le masque heurte les pavés, optique tournée vers la grille. Ishek pousse le verrou intérieur. Sous la cape, la jambe bandée suit Sur jusqu’à la rue. Le mur s’effondre devant l’optique."
+    ],
+    "clue": "La cape trompe la mémoire de Sur. Les démarches permettent de suivre chacun après l’échange.",
+    "steps": [
+      {
+        "verb": "Suivre",
+        "goal": "Quel reflet chercher après le départ des combattants ?",
+        "options": [
+          "Le reflet qui boite à gauche",
+          "Celui qui porte la plus longue lame",
+          "Celui qui se tient sur le mur"
+        ],
+        "correct": 0,
+        "feedback": "Une bande claire revient à chaque pas du plus petit."
+      },
+      {
+        "verb": "Attribuer",
+        "goal": "Qui Sur a-t-elle escorté sous la cape jusqu’à la rue ?",
+        "options": [
+          "Le combattant sortant",
+          "Ishek déjà blessé",
+          "Le coursier au pied bandé"
+        ],
+        "correct": 2,
+        "feedback": "Irr reconnaît l’ourlet rapiécé qu’il tenait entre ses doigts."
+      },
+      {
+        "verb": "Revenir",
+        "goal": "Où chercher le garde que Sur n’a pas vu ressortir ?",
+        "options": [
+          "Au bout de la rue",
+          "Du côté intérieur de la grille",
+          "Sous la cape du coursier"
+        ],
+        "correct": 1,
+        "feedback": "La bague de la main d’Ishek a laissé un creux dans la poussière du verrou, à l’intérieur. Sur dégage le corps et reprend la veille à la grille."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Laisser la cape au coursier",
+        "result": "Irr raccourcit l’ourlet et suit Sur à la ronde suivante. Au verrou, elle lui fait essayer le geste d’Ishek.",
+        "reward": "Pièce d’ourlet tressée par Irr"
+      },
+      {
+        "action": "Couvrir le garde de sa cape",
+        "result": "Sur couvre son équipier et reste à l’issue jusqu’à la relève. Sur la ronde suivante, Irr porte ses nouvelles au cercle.",
+        "reward": "Agrafe de relève d’Ishek"
+      }
+    ],
+    "minutes": [
+      15,
+      23
+    ],
+    "props": [
+      "Cape longue à ourlet repris",
+      "Pansement de marche clair",
+      "Grille à verrou intérieur"
+    ],
+    "animation": [
+      "Boiter sur la jambe gauche en reflet",
+      "Passer une cape sur de petites épaules",
+      "S’agenouiller auprès du garde"
+    ],
+    "scenery": "Pavés détrempés, miroir de flaque sans inversion du côté blessé, grille médiane lisible.",
+    "sound": "Pas réguliers superposés à un frottement de pied gauche, puis glissement du verrou.",
+    "dialogue": [
+      "Sur — Je connaissais sa cape mieux que son pas.",
+      "Irr — Quand elle traînait, il me disait de la relever."
+    ]
+  },
+  {
+    "id": "regard-31",
+    "title": "Quand les deux lunes se touchent",
+    "site": "The PIT · arène 036, Temple de la double lune",
+    "sector": "pit",
+    "discovery": "Arik dégage le biomasque de Zharr d’entre les disques. Quelqu’un a compté une défaite contre Nel. Son adversaire se souvient d’avoir salué au premier son du gong.",
+    "owner": "Zharr, maître du gong",
+    "cast": [
+      "Nel, combattante au dernier échange",
+      "Arik, officiant des lunes"
+    ],
+    "memory": [
+      "Nel a encore un genou au sol lorsque deux notes graves retentissent. Son adversaire salue et s’écarte.",
+      "Le regard de Zharr monte vers les disques au-dessus du gong. Leurs ombres se rejoignent et le métal chante encore. Dans le bronze du gong se reflètent ses deux mains serrées sur la mailloche, contre sa poitrine.",
+      "Il voit enfin la corde claire coincée dans le disque intérieur. Le fléau du décor l’arrache au cadre au moment où il tend le bras."
+    ],
+    "clue": "Le décor a fait sonner la fin de la passe. Au signal, les deux adversaires avaient tous deux baissé leur garde.",
+    "steps": [
+      {
+        "verb": "Synchroniser",
+        "goal": "Choisis l’image qui correspond aux deux notes.",
+        "options": [
+          "Les lunes séparées de face",
+          "Le contact des deux ombres",
+          "La mailloche au-dessus du gong"
+        ],
+        "correct": 1,
+        "feedback": "Un premier tintement précède le contact. La seconde vibration arrive quand les ombres se rejoignent."
+      },
+      {
+        "verb": "Dissocier",
+        "goal": "Comment voir si Zharr a lui-même frappé le gong ?",
+        "options": [
+          "Il ne regarde pas Nel",
+          "Sa visière reflète deux lunes",
+          "La mailloche est tenue à deux mains contre lui"
+        ],
+        "correct": 2,
+        "feedback": "Les mains de Zharr ne quittent pas sa poitrine avant que le son cesse."
+      },
+      {
+        "verb": "Rejouer",
+        "goal": "Sur le décor immobilisé, quel élément mène jusqu’au battant du gong ?",
+        "options": [
+          "La corde claire du disque intérieur",
+          "La chaîne de la lune extérieure",
+          "La ceinture de l’officiant"
+        ],
+        "correct": 0,
+        "feedback": "La corde soulève le battant au croisement. Nel et son adversaire acceptent la reconstitution."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Ouvrir une nouvelle passe aux deux adversaires",
+        "result": "Nel puis son adversaire rejoignent chacun leur marque. Ils échangent le salut devant Arik, qui immobilise les lunes avant de donner le premier coup de gong.",
+        "reward": "Jeton de reprise de Nel"
+      },
+      {
+        "action": "Laisser la passe sans vainqueur",
+        "result": "Les deux adversaires déposent leurs marques côte à côte sous le gong de Zharr. Arik laisse vide la place du vainqueur.",
+        "reward": "Tirage des deux sceaux"
+      }
+    ],
+    "minutes": [
+      20,
+      27
+    ],
+    "props": [
+      "Paire de disques lunaires",
+      "Mailloche à large poignée",
+      "Corde claire prise dans le disque"
+    ],
+    "animation": [
+      "Serrer la mailloche à deux mains",
+      "Croiser deux ombres sans déplacer le sol",
+      "Saluer puis revenir à sa marque"
+    ],
+    "scenery": "Fond de temple à disques décalés en parallaxe, gong suspendu entre les lignes de combat.",
+    "sound": "Double tintement grave puis frottement prolongé, marques visuelles au même rythme.",
+    "dialogue": [
+      "Nel — J’ai entendu la fin. Lui aussi.",
+      "Arik — Regardez les mains de Zharr pendant que le gong parle."
+    ]
+  },
+  {
+    "id": "regard-32",
+    "title": "Une voix derrière le voile",
+    "site": "The PIT · arène 076, Atrium des médiateurs",
+    "sector": "pit",
+    "discovery": "Ashrei détache le biomasque de Vekhan des plis de la tribune effondrée. Les porte-voix des deux maisons se disputent encore le sens d’un cri lancé après que les combattants avaient quitté le centre.",
+    "owner": "Vekhan, interprète de l’atrium",
+    "cast": [
+      "Ashrei, médiatrice du cercle",
+      "Lek, porte-voix d’une des maisons"
+    ],
+    "memory": [
+      "Une voix dit « reprenez » derrière le voile. Les deux combattants ont déjà quitté le centre.",
+      "Vekhan tourne la tête. À l’orée de la tenture, une soigneuse montre des bandes humides. Dans le reflet du bassin, elle pointe vers deux blessés.",
+      "La toile se lève. Le mot « souffle » parvient enfin distinctement au masque. Une poignée de brancard tressaute dans la main de Vekhan. Il la retient quand la tribune craque."
+    ],
+    "clue": "Séparée par l’écho, la consigne de soin a été entendue comme un ordre de reprise.",
+    "steps": [
+      {
+        "verb": "Recadrer",
+        "goal": "Vers qui la soigneuse pointe-t-elle dans le bassin ?",
+        "options": [
+          "Les deux porte-voix",
+          "Les deux combattants debout",
+          "Les deux blessés"
+        ],
+        "correct": 2,
+        "feedback": "On suit son doigt jusqu’au bord des brancards et aux bandes mouillées."
+      },
+      {
+        "verb": "Recoller",
+        "goal": "Quel mot ferme la phrase lorsque la toile se lève ?",
+        "options": [
+          "Souffle",
+          "Armes",
+          "Place"
+        ],
+        "correct": 0,
+        "feedback": "Le doigt de la soigneuse désigne toujours les blessés pendant les mots « reprenez souffle ». La lame de chacun des combattants reste baissée."
+      },
+      {
+        "verb": "Rendre audible",
+        "goal": "Quel obstacle expliquerait que Lek ait perdu le dernier mot ?",
+        "options": [
+          "La hauteur de la tribune",
+          "La tenture rabattue entre les voix",
+          "Le bord poli du bassin"
+        ],
+        "correct": 1,
+        "feedback": "Ashrei déploie la toile à nouveau. Depuis la place de Lek, la phrase est tronquée au même endroit."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Réunir les maisons dans l’atrium",
+        "result": "À la tribune relevée, les porte-voix reprennent leurs places et répètent de bouche en bouche l’appel entier. Ils y suspendent les bandes des soigneurs.",
+        "reward": "Suite des signes du souffle"
+      },
+      {
+        "action": "Confier l’enregistrement aux deux blessés",
+        "result": "Les deux blessés reconnaissent l’appel à l’abri du voile devant Ashrei. Chaque maison écoute ensuite son propre porte-voix retirer l’appel au combat.",
+        "reward": "Cordon de parole d’Ashrei"
+      }
+    ],
+    "minutes": [
+      18,
+      25
+    ],
+    "props": [
+      "Voile acoustique déchiré",
+      "Bassin réfléchissant",
+      "Brancard à poignée marquée"
+    ],
+    "animation": [
+      "Écarter la tenture de l’avant-bras",
+      "Montrer les blessés dans le reflet",
+      "Rattraper la poignée du brancard quand la tribune craque"
+    ],
+    "scenery": "Atrium en demi-cercle avec bassin bas et tenture entre la galerie et l’aire d’attente.",
+    "sound": "Phrase gauche puis droite, dernière syllabe nette après soulèvement du voile, sous-titrage par source.",
+    "dialogue": [
+      "Lek — Je l’ai entendue. J’ai répété ce que j’ai entendu.",
+      "Ashrei — Alors reprends ta place exacte. Écoute de là."
+    ]
+  },
+  {
+    "id": "regard-33",
+    "title": "Un convoi, deux ombres",
+    "site": "Korthas · Canyon des Deux Balises, refuge des porteurs",
+    "sector": "clan",
+    "discovery": "Selka apporte au passage le biomasque de Thorr, chef de ses porteurs. La seconde balise a vu passer des caisses vides. Ceux qui les attendaient s’en prennent aux gardiens du canyon.",
+    "owner": "Thorr, chef de portage",
+    "cast": [
+      "Selka, porteuse du refuge",
+      "Varr, contrôleur de la seconde balise"
+    ],
+    "memory": [
+      "La première balise éclaire un convoi haut. Chaque caisse projette en revanche deux ombres étroites de pieds nus.",
+      "Sous les caisses creuses pendent des nattes nouées. Les griffes de Thorr touchent deux fois celle du milieu. Trois petits doigts dépassent du bord et tapent en retour.",
+      "Son regard s’abaisse vers une porte basse frappée de deux encoches, à hauteur du refuge. Un longeron se brise. Le convoi vide franchit la lumière sans lui."
+    ],
+    "clue": "Les porteurs acheminaient des familles à couvert sous les caisses. Le chargement vide pouvait poursuivre sa route une fois les nattes détachées.",
+    "steps": [
+      {
+        "verb": "Retrouver",
+        "goal": "Quelle pièce du convoi porte la preuve d’une évacuation ?",
+        "options": [
+          "Le sceau du chef",
+          "Les nattes nouées sous les caisses",
+          "La plaque de pesée"
+        ],
+        "correct": 1,
+        "feedback": "Selka glisse son poignet dans une boucle. Sous la caisse creuse, les petits pouvaient s’y tenir pendant les cahots."
+      },
+      {
+        "verb": "Frapper",
+        "goal": "Quel signe doit recevoir la natte centrale pour répondre ?",
+        "options": [
+          "Trois appels de la balise",
+          "Une frappe longue",
+          "Deux touches de la main"
+        ],
+        "correct": 2,
+        "feedback": "Une porteuse du refuge reproduit la réponse de trois doigts."
+      },
+      {
+        "verb": "Rallier",
+        "goal": "Quelle issue figurait à hauteur des réfugiés dans le dernier plan ?",
+        "options": [
+          "Porte basse à deux encoches",
+          "Porte du dépôt supérieur",
+          "Rampe de la première balise"
+        ],
+        "correct": 0,
+        "feedback": "Selka retrouve les familles après les deux encoches. Varr tient encore la balise. Tu peux lui rendre compte de ce qui a traversé sans révéler la porte basse."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Donner à Varr le compte des nattes",
+        "result": "Varr ajoute au passage des caisses une encoche par natte portée. Il rend aux gardiens du canyon leur sceau. Les noms des familles restent auprès de Selka.",
+        "reward": "Empreinte du compte des nattes"
+      },
+      {
+        "action": "Donner la parole aux porteurs devant la balise",
+        "result": "Selka et les porteurs qui le désirent montrent comment ils détachaient les nattes. Le conseil reconnaît leur passage. Les enfants restent à couvert et l’emplacement du refuge reste aux porteurs.",
+        "reward": "Tresse des porteurs témoins"
+      }
+    ],
+    "minutes": [
+      24,
+      34
+    ],
+    "props": [
+      "Caisse évidée sur brancard",
+      "Natte à trois petites boucles",
+      "Plaque à double encoche"
+    ],
+    "animation": [
+      "Marcher au pas court sous la caisse",
+      "Répondre avec trois petits doigts",
+      "Détacher les nattes des caisses à hauteur de porte"
+    ],
+    "scenery": "Jonction des deux balises, refuge plus bas que la route, ombres séparées sur dalle claire.",
+    "sound": "Grincements du convoi, deux frappes puis trois ongles sur os.",
+    "dialogue": [
+      "Varr — Je dois compter ce qui traverse.",
+      "Selka — Ces nattes ont traversé sur nos dos. Nos petits y tenaient encore."
+    ]
+  },
+  {
+    "id": "regard-34",
+    "title": "L’eau jusqu’au genou",
+    "site": "Korthas · Jardin des Citernes, canal de délestage",
+    "sector": "clan",
+    "discovery": "Mel trouve le masque d’Orren près de la pompe. En aval, on se souvient de la gardienne qui ferma l’eau en pleine crue. Le limon de sa visière n’atteint pourtant pas l’ancien trait sur le mur.",
+    "owner": "Orren, gardienne de citerne",
+    "cast": [
+      "Mel, jardinier des bassins",
+      "Khir, déléguée du quartier aval"
+    ],
+    "memory": [
+      "Orren baisse les yeux. L’eau clapote à ses genoux, ses remous emportent la boue. Elle relève la tête vers une croûte sèche au mur, au-dessus du masque.",
+      "À travers la grille elle suit des pétales pâles. Ils sortent du jardin aval et remontent vers la pompe par le petit canal.",
+      "Ses griffes tirent le volet au poisson sans queue. Les pétales cessent de remonter. La dalle craque sous ses pieds, puis le masque plonge dans l’eau trouble."
+    ],
+    "clue": "Des pétales à contre-courant révèlent un retour sale vers l’eau potable. La gardienne a interrompu ce retour.",
+    "steps": [
+      {
+        "verb": "Dater",
+        "goal": "Quelle trace renseigne le niveau d’eau pendant l’acte d’Orren ?",
+        "options": [
+          "La ligne mobile à ses genoux",
+          "La vieille croûte au-dessus du casque",
+          "Les traces sur la margelle"
+        ],
+        "correct": 0,
+        "feedback": "La ligne mobile suit les jambes et se déforme à chaque pas."
+      },
+      {
+        "verb": "Suivre",
+        "goal": "D’où venait le courant portant les pétales ?",
+        "options": [
+          "Du bassin potable vers la cour",
+          "Du toit du poste",
+          "Du jardin aval vers la pompe"
+        ],
+        "correct": 2,
+        "feedback": "Mel refait le trajet à pied jusqu’à l’entrée de la pompe et ramasse les mêmes pétales."
+      },
+      {
+        "verb": "Identifier",
+        "goal": "Quel organe Orren a-t-elle fermé pour isoler le retour ?",
+        "options": [
+          "La grande roue du jardin",
+          "Le volet au poisson sans queue",
+          "La vanne du quartier amont"
+        ],
+        "correct": 1,
+        "feedback": "Khir gratte le limon là où les pétales rebroussaient chemin. Sous sa griffe reparaît le poisson au volet fermé. Les deux quartiers buvaient à cette citerne."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Porter le nom d’Orren au canal",
+        "result": "Khir nomme Orren devant les deux quartiers. À la prochaine crue, les gardiens se retrouveront au poisson sans queue pour reprendre son poste.",
+        "reward": "Estampe du poisson sans queue"
+      },
+      {
+        "action": "Confier la marque aux jardiniers",
+        "result": "Mel et Khir reportent la ligne mobile d’Orren sous l’ancienne croûte. Les jeunes qui accompagnent les jardiniers y apprendront à lire la montée d’eau.",
+        "reward": "Relevé des eaux communes"
+      }
+    ],
+    "minutes": [
+      17,
+      26
+    ],
+    "props": [
+      "Volet de délestage au poisson mutilé",
+      "Pétales pâles",
+      "Masque à ligne de limon"
+    ],
+    "animation": [
+      "S’avancer contre les pétales",
+      "Baisser le volet jusqu’à l’arrêt du courant",
+      "Reporter à la griffe le repère réel"
+    ],
+    "scenery": "Jardins habités en terrasses, deux niveaux de boue distincts, lumière diffuse sous la grille.",
+    "sound": "Clapot contre les jambes, faible retour d’eau qui s’éteint avec le volet.",
+    "dialogue": [
+      "Khir — Nous avons vu le volet tomber. Nous n’avons jamais vu l’eau de son côté.",
+      "Mel — Suis ces fleurs. Elles ne poussent qu’en bas."
+    ]
+  },
+  {
+    "id": "regard-35",
+    "title": "La dette se porte à gauche",
+    "site": "Korthas · Marché de la Poussière, salle d’arbitrage",
+    "sector": "clan",
+    "discovery": "Le biomasque de Shet arrive au Marché de la Poussière avec deux brassards de portage. Arra et Siin croyaient chacune avoir avancé une monture à Mor. Au prochain convoi, elles comptent toutes deux reprendre la même bête.",
+    "owner": "Shet, arbitre itinérant",
+    "cast": [
+      "Arra et Siin, sœurs convoyantes",
+      "Mor, muletier du hall marchand"
+    ],
+    "memory": [
+      "Les griffes de Shet serrent une lanière ocre au bras gauche d’Arra. L’entaille en V glisse contre la peau.",
+      "Siin reçoit le brassard de droite, le V tourné vers l’extérieur. Mor retourne sa bourse vide. Quand les sœurs se prennent par le poignet, leurs entailles composent un signe entier.",
+      "Le regard s’arrête à la tablette des convoyants. Un glyphe montre une longe tendue, l’autre une longe ramenée au poignet. Le masque les traduit par « confié » et « reçu ». Le pouce ocre de Shet touche le second. La passerelle bascule."
+    ],
+    "clue": "Dans ce hall les sœurs portaient aux bras les deux moitiés du même engagement envers Mor. Shet a marqué le retour du dû.",
+    "steps": [
+      {
+        "verb": "Associer",
+        "goal": "Quel brassard le premier plan attribue-t-il à Arra ?",
+        "options": [
+          "Brassard droit, entaille dehors",
+          "Brassard gauche, entaille dedans",
+          "Brassard gauche, entaille dehors"
+        ],
+        "correct": 1,
+        "feedback": "Une marque de peau sur le V valide le sens du premier brassard."
+      },
+      {
+        "verb": "Distinguer",
+        "goal": "Que montre le dernier geste de Shet ?",
+        "options": [
+          "Le prix d’une bête",
+          "Une seconde promesse orale",
+          "La colonne « reçu » tachée"
+        ],
+        "correct": 2,
+        "feedback": "Du pigment ocre emplit le glyphe « reçu », celui de la longe revenue au poignet. Shet avait vu Mor s’acquitter du dû."
+      },
+      {
+        "verb": "Réunir",
+        "goal": "Quel geste des sœurs scellait l’accord ?",
+        "options": [
+          "Réunir les poignets portant les deux brassards",
+          "Compter les pièces de la bourse",
+          "Échanger leurs montures"
+        ],
+        "correct": 0,
+        "feedback": "Les entailles complètent le signe gravé sur la tablette. Les deux sœurs reconnaissent le même engagement. Mor garde la longe pour le prochain convoi."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Suspendre le signe du dû rendu dans le hall",
+        "result": "Les deux sœurs réunissent leurs poignets devant les prochains convoyants. Elles laissent au hall une empreinte des brassards, lisible même après leur départ.",
+        "reward": "Frottis des brassards réunis"
+      },
+      {
+        "action": "Rendre les brassards devant les trois familles",
+        "result": "Mor emporte l’empreinte de son dû rendu. Arra et Siin reprennent chacune son brassard. Seules leurs familles ont vu le reste de la tablette.",
+        "reward": "Sceau des trois familles"
+      }
+    ],
+    "minutes": [
+      20,
+      29
+    ],
+    "props": [
+      "Brassards jumeaux à encoche en V",
+      "Tablette aux deux glyphes de longe alignés en colonnes",
+      "Bourse de cuir vide"
+    ],
+    "animation": [
+      "Enrouler une lanière côté peau",
+      "Saisir le poignet opposé",
+      "Faire coïncider les entailles devant témoins"
+    ],
+    "scenery": "Passerelle au-dessus du hall, salle d’arbitrage à hauteur des étals, poussière visible sur le pigment.",
+    "sound": "Frottement de la lanière et claquement unique de deux brassards joints.",
+    "dialogue": [
+      "Mor — Le bât a fait le retour sur son dos. Regarde où Shet a mis son pouce.",
+      "Arra — Montre-moi où son pouce a laissé de la couleur."
+    ]
+  },
+  {
+    "id": "regard-36",
+    "title": "La voix qui descend de la crête",
+    "site": "Korthas · Porte des Échos, salle d’écoute",
+    "sector": "clan",
+    "discovery": "La patrouille a trouvé Sorr mort, face contre la pierre, son biomasque appuyé au pavillon d’écoute. Elle ramène son corps et dépose le masque devant Dah. Un ordre prononcé avec sa voix aurait engagé deux clans dans une poursuite.",
+    "owner": "Sorr, messager de crête",
+    "cast": [
+      "Dah, gardienne du passage",
+      "Ven, coureur du clan poursuivi"
+    ],
+    "memory": [
+      "Dans le pavillon de bronze, le masque posé contre la pierre enregistre le reflet de Sorr à visage découvert. Ses mandibules restent immobiles tandis que la crête renvoie sa voix et les mots « En avant ».",
+      "Sorr reprend le masque. À chaque appel, le même raclement de gorge bute sur une brève coupure. La membrane du pavillon du milieu frémit avant celles des côtés.",
+      "Les griffes de Sorr dégagent une petite plaque au pied du pavillon central. L’appel crépite encore sous la poussière. Des pierres dévalent devant l’optique."
+    ],
+    "clue": "Une copie sonore a déclenché la poursuite. La plaque et son défaut permettent de rappeler les coureurs des deux camps.",
+    "steps": [
+      {
+        "verb": "Comparer",
+        "goal": "Quelle répétition distingue une copie d’un ordre renouvelé ?",
+        "options": [
+          "Le nombre d’échos dans la vallée",
+          "La hauteur de la crête",
+          "Le même raclement avec la même coupure"
+        ],
+        "correct": 2,
+        "feedback": "Les silences tombent au même battement sur les trois reprises."
+      },
+      {
+        "verb": "Localiser",
+        "goal": "Au pied de quel pavillon Sorr a-t-il vu la plaque ?",
+        "options": [
+          "Le central",
+          "Celui du versant est",
+          "Celui du versant ouest"
+        ],
+        "correct": 0,
+        "feedback": "Sous le premier rang de pierres, Ven retrouve l’empreinte et la plaque encore lisible."
+      },
+      {
+        "verb": "Convaincre",
+        "goal": "Quelles traces donner ensemble à voir et à entendre aux deux relèves ?",
+        "options": [
+          "La similitude des voix seule",
+          "La bouche immobile et le défaut de la plaque",
+          "Le dernier itinéraire de Ven"
+        ],
+        "correct": 1,
+        "feedback": "Aux signes de Dah et de Ven, les coureurs rompent la poursuite. Ils ont entendu la voix copiée. La plaque garde encore le secret de la main qui l’a posée."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Sceller la plaque devant le conseil",
+        "result": "Un pisteur du conseil prend la plaque intacte et remonte à la crête chercher la trace du porteur. Les deux relèves rendent à Sorr son signe de messager.",
+        "reward": "Empreinte du sceau de Sorr"
+      },
+      {
+        "action": "Donner une écoute commune au passage",
+        "result": "Dah fait entendre la coupure aux coureurs des deux versants. Chacun associe à son appel un geste que la relève devra pouvoir voir au passage. La plaque reste ensuite sous garde.",
+        "reward": "Signe des deux relèves"
+      }
+    ],
+    "minutes": [
+      23,
+      33
+    ],
+    "props": [
+      "Trois pavillons d’écoute",
+      "Plaque répétitrice ébréchée",
+      "Pierre polie à hauteur de mandibules"
+    ],
+    "animation": [
+      "Réorienter le pavillon central",
+      "Lever le masque du pavillon après le reflet des mandibules",
+      "Rappeler les coureurs, bras levé"
+    ],
+    "scenery": "Poste de passage en bas, chemin de crête visible entre les pavillons, pierres tombées côté centre.",
+    "sound": "Même raclement tronqué trois fois, ordre simultanément transcrit à l’écran.",
+    "dialogue": [
+      "Ven — Nous courions après sa voix. Lui ne courait plus.",
+      "Dah — Fais-moi entendre la cassure une seconde fois."
+    ]
+  },
+  {
+    "id": "regard-37",
+    "title": "La dent manquante du contrepoids",
+    "site": "Temple Blooded · Descente des Contrepoids",
+    "sector": "temple",
+    "discovery": "La première plate-forme remonte avec le biomasque de Korr, qui taillait les marches du Temple. Les cohortes ont continué de descendre depuis que la tailleuse a brisé la couronne. Drem se demande toujours pourquoi elle a choisi cette dent.",
+    "owner": "Korr, tailleuse des marches",
+    "cast": [
+      "Drem, maître des contrepoids",
+      "Rhi, apprentie à la main raide"
+    ],
+    "memory": [
+      "Le regard de Korr suit les dents. Au creux poli de l’une d’elles, quatre petits doigts cherchent un appui pendant que la pierre est encore immobile.",
+      "La couronne repart, le pouce reste pris. Korr quitte sa propre prise pour frapper juste sous le creux. La dent roule sur la marche. La main se dégage.",
+      "La couronne passe sur le gant de Korr. Au bord de l’image, le pouce libéré porte l’entaille fraîche que la dent vient d’y laisser. Elle dessine un croissant."
+    ],
+    "clue": "La lacune dans la pierre a libéré une main. L’usure du creux est plus ancienne que la cassure.",
+    "steps": [
+      {
+        "verb": "Lire",
+        "goal": "Quelle surface indique qu’on utilisait le creux avant l’accident ?",
+        "options": [
+          "Le fond poli où glisse la main",
+          "La cassure vive de la dent",
+          "Les débris sous la plate-forme"
+        ],
+        "correct": 0,
+        "feedback": "Les stries suivent une prise de main habituelle, interrompue au bord cassé."
+      },
+      {
+        "verb": "Replacer",
+        "goal": "Drem cale la couronne du Temple et pose un gant d’apprenti vide sur l’établi. À quel emplacement la dent de rechange rejoint-elle la fente du pouce ?",
+        "options": [
+          "Au-dessus de la barre haute",
+          "Sur la marche la plus basse",
+          "Sous le creux poli, au bord de la cassure"
+        ],
+        "correct": 2,
+        "feedback": "Sur l’établi, la dent épouse la cassure. Son arête vient contre la fente du gant vide, exactement à la place du pouce dans le dernier plan."
+      },
+      {
+        "verb": "Reconnaître",
+        "goal": "Quelle trace Rhi garde-t-elle de la blessure visible dans le dernier regard de Korr ?",
+        "options": [
+          "La longueur du gant de Korr",
+          "La cicatrice en croissant sur son pouce",
+          "Le nombre de marches du temple"
+        ],
+        "correct": 1,
+        "feedback": "Rhi tourne son pouce vers Drem. La cicatrice claire dessine le même croissant que l’entaille fraîche sur l’enregistrement."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Conserver la dent hors de la couronne",
+        "result": "Drem laisse la lacune visible et explique son origine aux cohortes suivantes.",
+        "reward": "Moulage de la dent absente"
+      },
+      {
+        "action": "Faire retailler un appui pour les plus petites mains",
+        "result": "Rhi fait essayer à Drem un appui fixe qu’elle a dessiné en dehors du passage des dents. Les jeunes devront toujours franchir la descente par leurs propres prises. Au revers, Drem grave le nom de la tailleuse.",
+        "reward": "Empreinte d’appui de Rhi"
+      }
+    ],
+    "minutes": [
+      18,
+      26
+    ],
+    "props": [
+      "Couronne de pierre au creux poli",
+      "Dent isolée et reproduction légère",
+      "Gant d’enfant à pouce ouvert"
+    ],
+    "animation": [
+      "Faire glisser le pouce sur la pierre",
+      "Ôter la dent en gardant la main en vue",
+      "Poser le pouce cicatrisé sur sa silhouette"
+    ],
+    "scenery": "Contrepoids en arrière-plan, rainure de la couronne à hauteur de jeune, échelle constante entre souvenir et site.",
+    "sound": "Roue sourde sur pierre, son clair de la seule dent qui chute.",
+    "dialogue": [
+      "Drem — Les cohortes sont passées devant ce trou. Aucun de nous ne savait ce que la pierre avait pris.",
+      "Rhi — Quand je referme ce pouce, il tire encore. Donne-moi la pierre à mesurer."
+    ]
+  },
+  {
+    "id": "regard-38",
+    "title": "La coque sans ombre",
+    "site": "Temple Blooded · Galerie des Coques",
+    "sector": "temple",
+    "discovery": "La main desséchée de Shedra serre son biomasque contre le volet du retour. La veille suivante avait bien compté trois coques. Nemra ne comprend toujours pas ce que la sentinelle a vu sortir de son rang.",
+    "owner": "Shedra, sentinelle des coques",
+    "cast": [
+      "Nemra, responsable de la galerie",
+      "Oth, pisteur de la cohorte"
+    ],
+    "memory": [
+      "La lampe de Shedra passe sur trois coques fermées. Deux ombres oscillent avec les chaînes du plafond. La troisième ombre reste collée au mur.",
+      "Quand la tête de Shedra s’incline, le bord de la troisième coque reste plaqué au mur. Une traînée de résine fraîche luit depuis ce relief jusqu’au seuil.",
+      "À hauteur de dalle, quatre doigts sombres s’agrippent à une grille du retour. Shedra ferme le volet du retour avant qu’une masse noire recouvre l’image."
+    ],
+    "clue": "Le troisième relief a trompé le comptage. De la résine fraîche et quatre traces au volet indiquent le passage de quelque chose de vivant. Son corps reste hors champ.",
+    "steps": [
+      {
+        "verb": "Inspecter",
+        "goal": "Quelle coque mérite un second passage de la lampe ?",
+        "options": [
+          "Celle dont l’ombre bascule avec la première chaîne",
+          "Celle dont l’ombre reste collée au mur",
+          "Celle qui touche la seconde chaîne"
+        ],
+        "correct": 1,
+        "feedback": "La lampe rasante révèle un relief d’à peine une griffe sur la paroi."
+      },
+      {
+        "verb": "Pister",
+        "goal": "Quelle trace mène hors de l’alignement des coques ?",
+        "options": [
+          "La marque de pas du pisteur",
+          "La chaîne tombant du plafond",
+          "La résine fraîche sous l’empreinte"
+        ],
+        "correct": 2,
+        "feedback": "La résine file jusqu’à la grille de retour. Le métal garde la trace d’une forte traction."
+      },
+      {
+        "verb": "Contenir",
+        "goal": "Quel passage conserver fermé pendant que Nemra recompte les alvéoles ?",
+        "options": [
+          "Le retour aux quatre traces",
+          "La galerie principale des chaînes",
+          "Le volet d’entrée de la cohorte"
+        ],
+        "correct": 0,
+        "feedback": "Un coup répond derrière le retour fermé. Nemra retire la cohorte du tronçon et maintient la grille close. Oth relève les quatre traces du côté de la sentinelle."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Rendre son appel de veille à Shedra devant la cohorte",
+        "result": "Nemra salue la sentinelle devant le volet scellé. Les guetteurs reprennent l’appel de Shedra en passant de main en main le signe de veille.",
+        "reward": "Empreinte du signe de veille"
+      },
+      {
+        "action": "Confier son relevé aux futurs pisteurs",
+        "result": "Oth donne aux aspirants les trois vues de Shedra. Depuis la salle de veille, ils suivent du doigt l’ombre immobile jusqu’au retour scellé.",
+        "reward": "Étude des trois silhouettes"
+      }
+    ],
+    "minutes": [
+      24,
+      34
+    ],
+    "props": [
+      "Masque dans une main desséchée",
+      "Empreinte plate de coque sur résine",
+      "Volet de retour à quatre marques"
+    ],
+    "animation": [
+      "Balayer trois coques à la lampe",
+      "Incliner la tête en gardant l’axe du seuil",
+      "Abaisser le volet avant l’impact"
+    ],
+    "scenery": "Galerie confinée, chaînes et lampes mobiles, ombre fixe alignée sur la troisième alvéole.",
+    "sound": "Claquements de chaînes en phase, frottement humide hors champ puis choc derrière le volet.",
+    "dialogue": [
+      "Nemra — Nous en comptions toujours trois.",
+      "Oth — Deux ont une ombre qui bouge. Marche encore d’un pas."
+    ]
+  },
+  {
+    "id": "regard-39",
+    "title": "L’ancre qui rend la corde",
+    "site": "Temple Blooded · Puits de Résine, perchoir de rappel",
+    "sector": "temple",
+    "discovery": "Vaï remonte l’ancienne corde de la cohorte. Deux biomasques pendent au même harnais. La sangle de tempe d’Odrek a rompu. Sa dragonne tient encore au crochet. Du sang a séché sur sa lentille. À bord, les deux places sont toujours vides.",
+    "owner": "Odrek, grimpeur de la cohorte",
+    "cast": [
+      "Erl, sœur d’Odrek",
+      "Vaï, maître du rappel"
+    ],
+    "memory": [
+      "Sous Odrek, un second grimpeur croise les jambes autour de la corde. Il ôte son masque et l’accroche à un anneau du harnais d’Odrek.",
+      "Deux coups montent de la paroi. Odrek rend volontairement de la corde à travers sa main ouverte. L’autre grimpeur atteint un rebord strié de blanc.",
+      "La résine cède sous Odrek. Dans le champ qui bascule, l’autre grimpeur atteint l’entaille en V. Il s’y engage à quatre pattes avant que l’optique ne heurte la paroi."
+    ],
+    "clue": "Deux masques sur une même corde ne prouvent qu’une seule chute. Une sortie reste à explorer.",
+    "steps": [
+      {
+        "verb": "Dénombrer",
+        "goal": "Quel geste explique la présence de deux masques dans le même harnais ?",
+        "options": [
+          "Odrek change de tresse",
+          "Le second grimpeur y accroche le sien",
+          "Le maître du rappel envoie deux visières"
+        ],
+        "correct": 1,
+        "feedback": "Le crochet droit reste dans l’image pendant toute la descente et retient les deux sangles."
+      },
+      {
+        "verb": "Descendre",
+        "goal": "À quelle halte Odrek a-t-il donné assez de corde au grimpeur ?",
+        "options": [
+          "Au rebord strié de blanc",
+          "Au fond du puits",
+          "À l’ouverture de la poche noire"
+        ],
+        "correct": 0,
+        "feedback": "Sous le rebord, Vaï retrouve une prise usée par une main nue."
+      },
+      {
+        "verb": "Rechercher",
+        "goal": "Par quelle ouverture prolonger les recherches au-delà du rebord ?",
+        "options": [
+          "La cheminée lisse",
+          "La rigole de résine",
+          "L’entaille en V"
+        ],
+        "correct": 2,
+        "feedback": "Dans l’abri, deux griffures rejoignent un glyphe de navire avec une date de départ. Erl pourra demander aux veilleurs du bord qui portait ce signe. La trace s’arrête ici."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Rapporter les deux masques à la famille",
+        "result": "Erl enveloppe les deux masques séparément. Les siens reconnaîtront celui d’Odrek. À bord, elle présentera l’autre aux grimpeurs de cette veille pour en trouver le porteur.",
+        "reward": "Nœud des deux grimpeurs"
+      },
+      {
+        "action": "Déposer le masque vide à l’abri",
+        "result": "Dans l’abri réservé à la cohorte, Vaï ferme le masque vide dans la niche des agrès. Une tablette de clan porte la route du navire. Erl reprend celui d’Odrek. Son compagnon pourra réclamer le sien.",
+        "reward": "Empreinte du V de sortie"
+      }
+    ],
+    "minutes": [
+      22,
+      31
+    ],
+    "props": [
+      "Harnais à deux crochets et niche à fermoir de cohorte",
+      "Deux masques, une seule lentille tachée",
+      "Ancre de rappel et rebord crayeux",
+      "Dragonne de rétention et sangle de tempe rompue"
+    ],
+    "animation": [
+      "Faire glisser la corde à main ouverte",
+      "Raccrocher son masque au grimpeur du haut",
+      "Ramper jusqu’à l’entaille en V"
+    ],
+    "scenery": "Puits vertical de résine mate, bande de craie sur un rebord et entaille latérale décentrée.",
+    "sound": "Deux coups de pied sur paroi, glissement continu de corde, craquement bref de résine.",
+    "dialogue": [
+      "Erl — Nous avions noué deux liens de deuil. Montre-moi où leurs prises se séparent.",
+      "Vaï — Regarde sa main ouverte. Il lui donnait de la longueur."
+    ]
+  },
+  {
+    "id": "regard-40",
+    "title": "Le nom qu’on emporte dehors",
+    "site": "Temple Blooded · Sas de Purge et cour de la cohorte",
+    "sector": "temple",
+    "discovery": "Dans le sas, Imra retrouve le masque de Dhelka sous le battant d’une civière de réserve. Une plaque a glissé avec lui. Sur les trois noms gravés pour le passage, un trait en traverse un. Deux ont été prononcés dans la cour.",
+    "owner": "Dhelka, portière du sas",
+    "cast": [
+      "Imra, graveuse de la cohorte",
+      "Rel, soigneur longtemps resté sans marque"
+    ],
+    "memory": [
+      "La main de Dhelka tient le battant du sas. Un brancard passe. Un bras blessé pend entre les pas de deux porteurs, l’un chaussé de métal, l’autre nu.",
+      "Au seuil, le porteur nu s’arrête. Une main laquée de remède raye un nom sur la plaque et la pousse vers la cour. Le brancard touche la dalle au-delà du battant. Le blessé respire encore.",
+      "Les pieds nus reviennent dans le champ. « Va, j’ai le battant. » Les griffes de Dhelka lâchent le vantail et glissent sur une seconde civière repliée près du sas. L’image ne bouge plus."
+    ],
+    "clue": "Deux personnes ont porté le blessé. L’une d’elles a rayé un des trois noms avant de relever Dhelka. La plaque seule ne dit pas qui tenait à garder cette ligne muette.",
+    "steps": [
+      {
+        "verb": "Reconstruire",
+        "goal": "Combien de personnes la scène distingue-t-elle autour du brancard, en dehors de Dhelka ?",
+        "options": [
+          "Deux porteurs et le blessé",
+          "Le blessé seul",
+          "Un porteur et le blessé"
+        ],
+        "correct": 0,
+        "feedback": "L’ombre du bras et les deux pas différents restent visibles dans la même image."
+      },
+      {
+        "verb": "Reconnaître",
+        "goal": "Quel indice relie l’auteur de la rature à la baie des soins ?",
+        "options": [
+          "Le métal d’une botte",
+          "La laque de remède sur sa main",
+          "La longueur du brancard"
+        ],
+        "correct": 1,
+        "feedback": "Imra retrouve de la laque dans les creux de la plaque et invite Rel à regarder la scène."
+      },
+      {
+        "verb": "Entendre",
+        "goal": "Que faisait la silhouette après avoir rayé le nom ?",
+        "options": [
+          "Elle quittait le temple en courant",
+          "Elle prenait la marque du blessé",
+          "Elle revenait tenir le battant pour Dhelka"
+        ],
+        "correct": 2,
+        "feedback": "Rel reconnaît la main qui a rayé son nom. Il a tenu le battant pendant qu’on reprenait le blessé dans la cour. Imra a retrouvé Dhelka morte près de la civière de réserve. Rel est là pour dire lui-même comment il veut être nommé."
+      }
+    ],
+    "endings": [
+      {
+        "action": "Restituer le nom avec l’accord de Rel",
+        "result": "Avec l’accord de Rel, Imra repasse son nom sur la ligne des porteurs. Sur la pierre du sas, elle grave celui de Dhelka entre les gardiens de la porte. La cohorte pourra dire ce que chacun a fait.",
+        "reward": "Estampe des deux services"
+      },
+      {
+        "action": "Respecter le souhait de Rel de garder la rature",
+        "result": "Rel raconte le passage aux jeunes de la cohorte et garde sa ligne barrée. Le masque de Dhelka rejoint la niche des gardiens à hauteur de brancard pour les prochaines veilles.",
+        "reward": "Témoin de la porte tenue"
+      }
+    ],
+    "minutes": [
+      21,
+      32
+    ],
+    "props": [
+      "Plaque à trois noms dont un rayé",
+      "Brancard de passage et civière de réserve repliée",
+      "Masque usé à hauteur de brancard"
+    ],
+    "animation": [
+      "Porter à deux avec un bras qui pend entre eux",
+      "Revenir au sas sur des pieds nus",
+      "Céder le battant du sas et s’affaisser contre la civière repliée"
+    ],
+    "scenery": "Sas étroit à bande claire au seuil, cour large pour laisser le soigneur choisir sa place et son nom.",
+    "sound": "Un pas métallique et un pas nu, respiration du blessé continue, voix de relève derrière l’épaule.",
+    "dialogue": [
+      "Imra — Je reconnais les trois noms. Qui a porté le blessé peut me dire pourquoi celui-ci est rayé.",
+      "Rel — La griffe qui a rayé la ligne, c’est la mienne."
+    ]
+  }
+]

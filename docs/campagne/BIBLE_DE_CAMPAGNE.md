@@ -4,9 +4,13 @@ Nov 5, 2026 · @darknigthmare
 
 ## Le Serment des Trois Cendres
 
-[La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes, leurs dialogues et les trois planètes de Sa’ren. Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.
+[La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes de Sa’ren, les trois enquêtes et les neuf contrats facultatifs des maisons. Les 27 terrains annexes s’ouvrent dans le journal et prolongent le récit sur Orun-Kel, Néméthis et Varkhess. Les planches des personnages, des armes et des pièces à conviction figurent dans la [bible illustrée](trois-cendres/Bible-illustree.pdf). Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.
 
 ## Mode d'emploi
+
+**Culture et comportement des Yautja.** Pour écrire une quête, faire réagir un PNJ ou animer une chasse, retrouver la scène de référence, le clan qui en suit l’usage et le geste que le joueur peut lire. Le chapitre relie les neuf films, les récits sous licence et les cas du jeu. [Consulter le référentiel culturel](culture-yautja/README.md) · [Fiche de relecture des créations](culture-yautja/RELECTURE_DES_CREATIONS.md)
+
+**2 décembre 2026 · Les Derniers Regards.** Quarante enquêtes de biomasques se découvrent sur le monde natal, sur Terre, dans la Grande Réserve, au vaisseau, dans le Warp, dans The PIT, sur le front des clans et au Temple Blooded. Les huit annexes détaillent les derniers plans enregistrés, les épreuves de terrain, les décisions d’honneur et les scènes à produire. [Chapitre de campagne et quarante fiches](derniers-regards/README.md) · [Honneur, conduites et provenance des rites](derniers-regards/relecture-lore.md)
 
 **Avenant du 21 novembre 2026 :** [Terre — Le Terrain de Chasse](TERRE_TERRAIN_DE_CHASSE_20261121.md) ouvre la Terre après R2-M023 : 20 sites réels hors des films, en quatre paliers (Blooded, Adjutant, Elite, Elder), datés au présent du joueur, avec un Indice de Discrétion persistant et la Division ARGOS, antagoniste distincte de l'OWLF. Le déroulé jouable des missions, phase par phase, et la liste de ce qu'il faut produire sont dans [Terre — Gameplay des missions](TERRE_GAMEPLAY_MISSIONS_20261121.md). L'inventaire complet de production (musiques MUS-74 → MUS-94, sons, PNJ, faune, IA, zones, bâtiments, props, textures, scènes, 54 contrats, missions annexes) est dans [Terre — Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121.md). Les 54 contrats sont écrits en fiches jouables, et les 21 scènes avec leurs répliques, dans [Terre — Fiches de mission et scènes écrites](TERRE_FICHES_MISSIONS_20261122.md). Lore, chronologie, monde humain par époque, level design des 20 sites et kits modulaires (terrain, bâtiments, PNJ, météo, époques) : [Terre — Lore, monde, level design et modularité](TERRE_MONDE_LEVEL_DESIGN_20261122.md). Première mission guidée, apprentissage, difficulté, accessibilité, succès et codex : [Terre — Accueil, difficulté, succès](TERRE_ACCUEIL_DIFFICULTE_SUCCES_20261122.md). Prompts d'image (gabarits, personnages, faune, décors des 20 sites, props, images clés) : [Terre — Catalogue de prompts d'image](TERRE_PROMPTS_IMAGE_20261122.md).
 
@@ -225,7 +229,7 @@ La chaîne de jeunesse va de la nurserie à l’accueil Unblooded sur le Homewor
 
 Chaque grande étape est confrontée au canon publié, avec la décision retenue. Le Quatza-Rij, que je croyais inventé, vient bien du lore officiel du masque cérémoniel Sideshow. La section « Campagne révisée lore 1:1 », plus bas, applique ces décisions et remplace l'ordre des rites des actes II à VII.
 
-| Étape | Ce que dit le canon | Décision retenue (5 novembre 2026) |
+| Étape | Précédent et portée dans son œuvre | Décision pour la campagne |
 | --- | --- | --- |
 | Pack d'Unblooded | Le Leader forme les jeunes et mène leur blooding ; l'Adjutant, second du Leader, supervise les élèves (*Hunter's Planet*) ; *Prey* : « chasser la viande molle est interdit aux unBlooded » | Packs de 12 à 40 Unblooded encadrés par des Adjutants et des Élites (effectif fixé par le projet, aucune source chiffrée trouvée) |
 | Quatza-Rij | Créature du monde natal yautja (lore Sideshow Collectibles du masque cérémoniel de Steve Wang) ; les jeunes chassent par trois ; tuer un Quatza-Rij fait d'eux des membres adultes du clan ; après des années, un chasseur peut en tuer un seul pour quitter le pack et chasser plus gros hors du monde | Trio contre Quatza-Rij → rang Young Blood ; Quatza-Rij seul plus tard → droit de chasser seul hors du monde |
@@ -234,10 +238,10 @@ Chaque grande étape est confrontée au canon publié, avec la décision retenue
 | Marque Blooded | Symbole tracé avec un doigt de Xénomorphe brisé ; forme propre au clan (éclair dans les comics, deux traits dans AVP 2004) | Symbole du clan du joueur à dessiner |
 | Elite | AVP (2010) : Dark passe les rites d'initiation et d'ascension sous le chef Spartan et le vétéran Wolf et obtient Elite | Rites du clan de type AVP 2010 + tuer une reine |
 | Reine | Aucun rang attaché dans le canon trouvé ; « l'un des plus hauts honneurs » ; crête = trophée majeur ; des rois en font des trônes | Condition d'Elite (choix du projet appuyé sur cet honneur) |
-| Fonder son clan | « Les Yautja ne suivent que le plus fort » ; défier le chef (Tichinde, *Prey*) ; succession d'un Élite après défis (*Hunter's Planet*) ; rupture et nouveau clan (Dek, *Badlands*) | Les trois voies, au choix du joueur |
-| Navire de clan | Jusqu'à 1 km, en forme de créatures marines ou d'oiseaux de proie ; les mâles y vivent | Acquis par la voie de clan choisie |
+| Fonder son clan | Défi d’autorité dans le roman *Aliens vs. Predator: Prey*, succession dans *Hunter’s Planet*, rupture familiale et appartenance choisie pour Dek dans *Badlands*. Les conditions de reconnaissance dépendent de l’histoire du groupe. | Les trois voies, au choix du joueur |
+| Navire de clan | Le vaisseau de *Predator 2* accueille plusieurs chasseurs et une galerie de trophées. *AvP Unleashed* décrit des rôles liés au sexe dans sa propre société. Les dimensions et les rôles à bord demandent une référence propre au vaisseau choisi. | Acquis par la voie de clan choisie |
 | Guerre des clans | Querelles idéologiques ou territoriales ; clans qui se disputent un terrain (*War*) ; Temple Guards diplomates ; le Conseil des Anciens oppose parfois des clans à leur insu | Ouverte une fois le clan dirigé par le joueur |
-| Code d'honneur | Pas d'enceintes ni d'enfants ; proies dignes ; rester caché ; armes égales ; récupérer matériel et frères ; petits groupes ; pas de meurtre de Yautja sauf Bad Blood ; pas d'hybridation | Règles d'honneur appliquées à toutes les chasses |
+| Code d'honneur | City Hunter épargne Leona après son scan. Greyback honore le vainqueur d’un congénère. Le Jungle Hunter accepte un duel découvert. *Predators* montre le conflit entre chasseurs et le film de 2018 une faction qui pratique l’augmentation génétique. [Scènes et portée](culture-yautja/FILMS_ET_SCENES.md) | Le clan jouable applique son code dans ses chasses. Il protège les enfants et les personnes enceintes, exige une proie digne, encadre armes, discrétion, format de chasse et duels, réclame le retour du matériel et des frères, et proscrit l’hybridation. Un autre clan peut juger différemment. |
 | Portail Warp | Aucun voyage dans le temps dans le canon ; chasses historiques en temps réel : 1715 (pistolet de *Predator 2*), 1719 (*Prey*), Vikings, Japon féodal et 1942 (*Predator: Killer of Killers*) | Gardé comme invention annoncée du projet, vers ces cadres d'époque, sans personnages des films |
 
 Sources : [AVP 2004 (Wikipedia)](<https://en.wikipedia.org/wiki/Alien_vs._Predator_(film)>), [Blooding](https://avpcentral.com/predator-blooding-ritual-becoming-a-blooded-yautja), [rangs et titres](https://www.avpcentral.com/predator-ranks-titles-and-hierarchy), [Young Bloods](https://avpcentral.com/young-blood-predators), [clans](https://avp.fandom.com/wiki/Clan), [reines tuées ou capturées](https://www.avpcentral.com/predator-vs-alien-queen-fights), [Dark, AVP 2010](https://www.avpcentral.com/dark-predator-elite-clan-yautja), [Predator: Badlands (Wikipedia)](https://en.wikipedia.org/wiki/Predator:_Badlands), [code d'honneur](https://www.avpcentral.com/predator-honor-code-yautja-rules-of-the-hunt). Ce sont des sites de fans qui compilent films, romans, comics et jeux ; ils mélangent plusieurs continuités.
@@ -404,17 +408,19 @@ O1 suit de près *Predator: Badlands* : un fils jugé trop faible par son père 
 
 Le joueur peut devenir Bad Blood par ses actes, ou chasser les Bad Bloods comme Enforcer. Conformément à JUST-19 du classeur, le statut dépend d'actes établis et d'un jugement, pas d'une jauge cachée.
 
-### Les infractions (code canon)
+### Les infractions du clan jouable
 
-| Infraction | Source canon | Gravité proposée |
+Les peines et la procédure JUST constituent les règles de *La Longue Chasse*. Les précédents indiquent comment un individu ou son groupe s’est conduit dans une œuvre. Une accusation dans la campagne doit établir le fait, la coutume locale applicable et les témoins. [Culture et conduite](culture-yautja/README.md) · [Faute et réparation dans les récits sous licence](culture-yautja/JEUX_RECITS_ET_CLANS.md)
+
+| Infraction | Précédent ou origine du choix | Gravité proposée |
 | --- | --- | --- |
-| Tuer une femme enceinte ou un enfant | code d'honneur | exil immédiat |
-| Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood | code d'honneur | exil immédiat |
-| Hybridation ou technologie interdite | code d'honneur ; Rogue Space Tribe (NECA) | exil immédiat |
-| Unblooded qui chasse des humains | *Prey* : la viande molle est interdite aux unBlooded | jugement |
-| Tuer une proie sans défense ou indigne | code d'honneur | jugement |
-| Laisser sa technologie ou un frère tombé à l'ennemi | code d'honneur | blâme, puis jugement si répété |
-| Autodestruction dans une zone habitée | exil de Scarface (100 ans) | jugement |
+| Tuer une femme enceinte ou un enfant | Dans *Predator 2*, Leona est épargnée après le scan. Au cimetière, City Hunter identifie le jouet d’un enfant. L’interdit et la peine sont ceux du clan jouable. | exil immédiat |
+| Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood | Interdit du clan jouable. *Predators* et *Badlands* montrent des conflits meurtriers internes sous d’autres autorités. | exil immédiat |
+| Hybridation ou technologie interdite | Choix du clan jouable. Le film de 2018 atteste l’augmentation dans une faction. Le vol de matériel renvoie aux bios de la Rogue Space Tribe (NECA). | exil immédiat |
+| Unblooded qui chasse des humains | Interdit des novices dans le roman *Aliens vs. Predator: Prey* (1994), repris pour la formation du clan jouable. | jugement |
+| Tuer une proie sans défense ou indigne | Code du clan jouable. Dutch interprète le sort d’Anna dans *Predator*. Feral laisse passer Naru immobilisée dans *Prey*. | jugement |
+| Laisser sa technologie ou un frère tombé à l'ennemi | Deux précédents distincts. *Concrete Jungle* met en cause la perte de technologie. Dans *AVP*, le clan emporte le corps de Scar. | blâme, puis jugement si répété |
+| Autodestruction dans une zone habitée | Interdit du clan jouable. Dans *Concrete Jungle*, la sanction de Scarface suit un échec qui a exposé la technologie des chasseurs aux humains. | jugement |
 | Voler un mérite ou un trophée | Two-Stripes devient Bad Blood pour une prise qui n'était pas la sienne | jugement |
 
 Chaque infraction est enregistrée avec ses témoins et ses traces. Au retour, un tribunal (JUST-06) décide : blâme, épreuve de réparation, ou exil.
@@ -424,7 +430,7 @@ Chaque infraction est enregistrée avec ses témoins et ses traces. Au retour, u
 - **Exil :** le joueur perd l'accès à la cité et au navire de clan ; ses rangs restent écrits mais il ne peut plus en gagner dans le clan.
 - **Traque :** des Enforcers apparaissent pendant ses chasses (rencontres aléatoires, puis un Enforcer nommé en boss).
 - **Ralliement :** il peut rejoindre la Rogue Space Tribe (Spiked Tail, Armored Lost, Lasershot, d'après les bios NECA), qui chasse des machines et des IA contre paiement, avec de la technologie volée. C'est une seconde porte vers le Warp (voir section suivante).
-- **Rédemption :** selon le code, l'honneur peut être restauré, plus souvent à partir d'Elite, avec une seule seconde chance après une punition sévère. Le joueur peut se rendre (JUST-09), subir l'épreuve imposée et revenir ; une seconde faute rend l'exil définitif.
+- **Rédemption :** dans la progression du clan jouable, l'honneur peut être restauré, plus souvent à partir d'Elite, avec une seule seconde chance après une punition sévère. Le joueur peut se rendre (JUST-09), subir l'épreuve imposée et revenir ; une seconde faute rend l'exil définitif.
 
 ### La voie Enforcer
 
@@ -975,7 +981,7 @@ Instrumental 90-second leitmotif for a mercenary alien hunter clan of assassins 
 | trophée prélevé et rapporté | + 20 % |
 | plasma caster sur une proie désarmée ou faible | gain annulé + infraction |
 | technologie yautja laissée sur place | − 50 par objet |
-| proie non digne (malade, enceinte, désarmée, enfant) | gain annulé + infraction (code canon) |
+| proie non digne (malade, enceinte, désarmée, enfant) | gain annulé + infraction au code du clan jouable |
 
 Les multiplicateurs se cumulent (mêlée sans être repéré : × 1,875). Repère : le pack et les sorties d'entraînement rapportent assez pour atteindre 500 (Young Blood) en une dizaine de missions.
 

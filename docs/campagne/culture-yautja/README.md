@@ -1,0 +1,63 @@
+# Culture et comportement des Yautja
+
+Chapitre de la [bible de campagne](../BIBLE_DE_CAMPAGNE.md) · 2 décembre 2026
+
+Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du congénère qu’il vient de tuer. Greyback s’avance et lui tend un vieux pistolet. Le groupe emporte son mort, Harrigan repart vivant. Pour écrire l’Ancien, il faut comprendre ce qu’il a reconnu chez l’adversaire. Remplacer « merci » par un grognement tout en lui faisant distribuer une prime raconterait une autre scène. [La scène expliquée par le studio de Stan Winston](https://www.stanwinstonschool.com/blog/predator-2-making-the-predator-suits)
+
+| Besoin de création | Où regarder |
+| --- | --- |
+| Choisir ce qu’un clan accepte, ce qu’un adversaire représente, ou ce qu’une mort exige | [Neuf films, scènes et contre-exemples](FILMS_ET_SCENES.md) |
+| Écrire un apprenti, une chasseuse, un vétéran, un renégat ou un Enforcer | [Jeux, romans, comics et figurines sous licence](JEUX_RECITS_ET_CLANS.md) |
+| Dessiner un visage ou une pose, animer un déplacement, enregistrer une voix | [Gestes, mouvement, jeu masqué, mandibules et voix](GESTES_ET_VOIX.md) |
+| Relire une quête, une réaction d’IA, une cinématique ou un crossover | [Fiche de création et cas du jeu](RELECTURE_DES_CREATIONS.md) |
+
+## Savoir à qui appartient une coutume
+
+| Ce que l’on sait | Comment le consigner dans la fiche de création |
+| --- | --- |
+| **Vu ou entendu dans une œuvre** | Donner son titre, le personnage et la scène. Distinguer ce que montre l’image de ce qu’un témoin croit comprendre. Dutch formule une hypothèse sur la sélection des proies. |
+| **Expliqué en production** | Nommer l’interprète, l’animateur, le linguiste ou le réalisateur. Une indication de jeu pour Feral ou Dek éclaire cet individu. |
+| **Établi dans un récit ou produit sous licence** | Préciser le support et sa continuité. Le roman *Aliens vs. Predator: Prey* et le film *Prey* racontent deux histoires différentes. Une classe multijoueur décrit un style jouable. |
+| **Déduit pour cette scène** | Nommer l’indice et laisser ouverte une autre lecture si l’image ne permet pas de trancher. Le silence d’un Ancien, à lui seul, ne prononce aucun verdict. |
+| **Créé pour La Longue Chasse** | Nommer le clan, le territoire, le témoin qui fait autorité et la conséquence jouable. Notre tribunal, nos Marques et les six origines relèvent de la campagne. |
+
+Deux œuvres peuvent faire autorité sur deux personnages différents. Conserver la provenance des deux versions. Un récit situé chez le clan de *Badlands* peut prendre sa propre dureté au sérieux. Un récit de Greyback peut prendre tout aussi au sérieux le respect accordé à Harrigan. Un crossover précise ce que le protagoniste a appris dans son clan et ce qu’il a acquis ailleurs. [Témoignage de Dan Trachtenberg sur la diversité de cette culture](https://www.slashfilm.com/1881588/predator-killer-of-killers-director-dan-trachtenberg-interview/)
+
+## Chasser, défendre, secourir, juger
+
+**Commencer par ce qui amène cet individu sur place.** Le Jungle Hunter observe un groupe de combattants. Les jeunes de la pyramide passent une épreuve. Wolf reçoit un signal de détresse. Le groupe de *Predators* organise une chasse sur une réserve. Dek cherche à prouver sa valeur et finit par devoir choisir avec qui il veut vivre. Ces motifs donnent des priorités différentes à un même signal ou à un même corps. [Scènes et sources par film](FILMS_ET_SCENES.md)
+
+| Situation dans le jeu | Décision à écrire et à montrer |
+| --- | --- |
+| Une silhouette entre dans le champ du masque | Donner au personnage un indice accessible, puis une décision. Le scan du City Hunter change le sort de Leona. Feral peut négliger Naru captive. La connaissance du joueur peut dépasser celle du chasseur. |
+| Une proie résiste ou change de statut | Préciser ce que le chasseur valorise et ce qui le ferait réviser son choix. Se mesurer à un adversaire, épargner une personne à présent désarmée, ou persister par orgueil racontent trois individus possibles. Choisir le précédent adapté. |
+| Un duel s’ouvre | Définir qui relève le défi, qui en est témoin, ce qui indique son début et comment il peut finir. Le Jungle Hunter choisit d’ôter son masque devant Dutch. Un autre Yautja peut conserver son équipement et chercher un autre type d’épreuve. |
+| Un rival tombe | Distinguer le résultat du duel, l’attribution du mérite et le sort du corps. Greyback peut laisser vivre le vainqueur. La parenté avec le mort ne suffit pas à motiver une vendetta. Une accusation exige un acte identifié. |
+| Un congénère disparaît | À la découverte d’un masque, demander ce que son porteur voyait au moment où l’objectif a basculé. Qui peut encore être vivant ? Qui a intérêt à taire un détail ? La restitution, le secours, le retrait ou une poursuite ont chacun un déclencheur distinct. |
+| Un chasseur est blessé ou dominé | Décider ce qu’il veut préserver. Une retraite pour se soigner, l’abandon d’une prise ou une dernière provocation ont des précédents distincts. Donner une conséquence visible à sa blessure et un coût au choix qu’il fait. |
+| Un étranger propose son aide | Lui faire accomplir un acte que le Yautja peut juger. Le registre peut évoluer d’une tolérance momentanée à une confiance durable. Lex avec Scar et Thia avec Dek offrent deux durées et deux formes d’alliance différentes. |
+| Une même preuve arrive devant deux Yautja | Un parent peut protéger le survivant, un rival contester à qui revient la prise, une Enforcer rechercher l’auteur d’une marque falsifiée. Donner à chacun un accès différent à l’information et quelque chose à perdre. |
+
+### Ce que le biomasque permet de percevoir
+
+Dans *Predator* (1987), Dutch couvert de boue reste immobile tout près du chasseur. Le spectateur peut le distinguer alors que la vision thermique du Jungle Hunter le laisse échapper. Dans l’abattoir de *Predator 2*, le City Hunter fait défiler plusieurs modes de vision avant de repérer les hommes de Keyes. Pour une scène de jeu, dessiner séparément l’image visible du joueur, celle obtenue avec le capteur actif et la conclusion que le chasseur en tire. Le choix du filtre peut être un geste à animer. [Point de vue du chasseur selon le superviseur sonore de Predator](https://designingsound.org/2010/08/06/predator-1987-exclusive-interview-with-david-stone/) · [Références des deux films](FILMS_ET_SCENES.md)
+
+Dans *Hunting Grounds*, un chasseur camouflé peut trahir sa présence par une distorsion, ses clics ou des traces de sang lumineux. La canopée donne de l’importance au regard vers le haut. Sur un terrain ouvert ou dans la coursive d’un navire, choisir d’autres indices et d’autres appuis. Un bon test consiste à cacher le marqueur d’objectif et à vérifier si l’image ou le son permet encore de comprendre ce que le Yautja vient de remarquer ou de perdre. Le joueur peut régler les aides visuelles et les sous-titres sans modifier ce que sait le personnage. [IllFonic, camouflage, indices sonores et déplacements](https://predator.illfonic.com/about/) · [Direction des poses et du son](GESTES_ET_VOIX.md)
+
+### Ce que l’honneur engage dans notre campagne
+
+Le clan jouable protège les enfants et les personnes enceintes, définit les prises permises, encadre les duels et traite la récupération du matériel et des disparus comme des devoirs. L’auteur d’une quête utilise le barème et le jugement prévus par la campagne lorsqu’ils s’appliquent. Pour une rencontre avec un autre groupe, préciser qui a imposé ces règles, qui les connaît et ce que le témoin peut établir. La réserve de *Predators*, les pratiques de modification du film de 2018 et le conflit familial de *Badlands* offrent des contre-exemples à l’uniformité des moyens ou des interdits. [Honneur et justice du jeu](../BIBLE_DE_CAMPAGNE.md#honneur-bad-blood-et-enforcer) · [Témoins dans les films](FILMS_ET_SCENES.md)
+
+Un trophée a une provenance, un porteur et parfois un destinataire. La mise à mort, le droit de garder la pièce et l’estime accordée par un témoin peuvent revenir à des personnes différentes. Pour le décor aussi, raconter cette histoire. Distinguer la pièce exposée dans la galerie du vaisseau, celle qu’on remet de la main à la main et celle qu’un usurpateur a déjà gravée à son nom. [Galerie de chasse de Predator 2](https://www.stanwinstonschool.com/blog/predator-2-making-the-predator-suits) · [Les trophées contestés du vaisseau de clan](../derniers-regards/vaisseau-de-clan.md)
+
+### Vivre ensemble en dehors de la chasse
+
+Les films donnent quelques scènes domestiques ou collectives précises. L’équipage de *Requiem* prépare une pièce pour la galerie. Dans *Predator 2*, plusieurs chasseurs partagent le navire et prennent en charge leur mort. *Badlands* met deux frères et leur père devant une décision qui les divise. Les liens affectifs y ont un coût. Cela donne matière à une relève, un apprentissage ou un deuil où une action ordinaire peut occuper toute la scène. [Commentaire de Requiem](https://secondtrack.org/commentary/aliens-vs-predator-requiem-2007) · [Présentation de Dek par l’équipe de Badlands](https://thewaltdisneycompany.com/news/predator-badlands/)
+
+Le monde natal jouable possède des métiers et des lieux conçus pour lui. Aux Citernes, une responsable qui interrompt le départ d’un convoi peut montrer au novice la réserve d’eau déjà entamée. Aux Forges Basses, un artisan peut reconnaître la main qui a réparé une pièce et lui rendre le crédit. Sur le navire, Suture Noire a besoin du passage encombré pour le prochain blessé. Pour chaque scène, noter l’objet qu’ils partagent et qui pourra en disposer ensuite. Ces trois exemples trouvent leur sens dans l’usage du lieu ; un serment ou un combat serait parfois de trop. [Cinq communautés et leurs métiers](../planetes-tribus/TRIBUS.md) · [Six voix du vaisseau](../QUETES_VIVANTES_20261109.md)
+
+**Restent ouverts d’un clan à l’autre** les usages du couple, l’éducation hors des rites montrés, les repas ordinaires, la répartition de l’autorité entre sexes, les croyances funéraires, les échanges entre mondes et le pouvoir politique au-dessus des clans. La présence d’une chasseuse jouable, d’un père autoritaire ou d’un ancien célébrant donne un personnage à écrire. Pour créer une matriarche, un foyer ou un atelier de *La Longue Chasse*, établir qui lui reconnaît son autorité, ce qu’elle sait faire et à quelle communauté appartient l’usage. [Chasseuse de Hunting Grounds présentée par IllFonic](https://blog.playstation.com/archive/2019/12/10/predator-hunting-grounds-launches-24th-april-2020-on-ps4) · [Continuités des récits sous licence](JEUX_RECITS_ET_CLANS.md)
+
+### Mettre à jour ce chapitre
+
+Quand une nouvelle œuvre ou une scène contredit un exemple, consigner **l’œuvre, sa version, la scène, les individus concernés et ce qu’elle permet d’affirmer** dans le dossier correspondant. Puis relire les quêtes qui employaient l’ancienne formulation. Une traduction de fan ou une biographie de figurine peut mener à une piste précise. Sa portée et son origine restent visibles jusqu’au texte utilisé en jeu. [Langue des dialogues](../LANGUE_YAUTJA.md) · [Noms yautja déjà retenus](../NOMS_YAUTJA.md) · [Lexique de la campagne](../LEXIQUE_LORE_YAUTJA.md)

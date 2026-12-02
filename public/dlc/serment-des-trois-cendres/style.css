@@ -12,3 +12,13 @@ aside{padding:clamp(13px,1.6vw,25px);border:1px solid var(--edge);background:lin
 
 .duelCover{width:100%;height:clamp(150px,28vh,235px);display:flex;align-items:flex-end;justify-content:center;gap:3%;overflow:hidden;border-bottom:2px solid #674539;background:linear-gradient(0deg,#26130e54,transparent),url('art/varkhess.webp') center 52%/cover}.duelCover img{height:96%;width:38%;object-fit:contain;filter:drop-shadow(0 3px 5px #160f12)}.duelCover img+img{height:83%}
 .bearing{display:block;margin:12px 0;width:min(100%,260px);height:auto;border:1px solid var(--edge)}
+
+.cinder-collection{margin:1rem 0;border-block:1px solid #597468;padding:.72rem 0}
+.cinder-collection summary{cursor:pointer;color:#e4cc9c;font-weight:600}
+.cinder-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.55rem;margin:.9rem 0}
+.cinder-items figure{display:flex;align-items:center;gap:.55rem;min-width:0;margin:0;padding:.4rem;background:#16241f;border-radius:4px}
+.cinder-items img{object-fit:contain;flex:0 0 62px}
+.cinder-items figcaption{display:grid;gap:.17rem;font-size:.8rem;line-height:1.35}
+.cinder-items .cinder-blade-trace{flex:0 0 30px;margin-left:auto}
+
+.cinder-speaker{float:right;width:clamp(80px,21vw,140px);height:auto;object-fit:contain;margin:0 0 .5rem .8rem}
