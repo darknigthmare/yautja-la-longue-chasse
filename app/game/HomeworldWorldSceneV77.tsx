@@ -32,6 +32,7 @@ import {HOMEWORLD_FURNITURE_ART_V72} from './systems/homeworldFurnitureV72';
 import {HOMEWORLD_GATEWAY_ART_V72,homeworldGatewayScaleV72} from './systems/homeworldRegionConnectionsV72';
 import {homeworldConnectorArtV82,homeworldConnectorPlacementV82,homeworldConnectorSourceStateV82} from './systems/homeworldConnectorArtV82';
 import {HOMEWORLD_LIFT_CABIN_ART_V82,homeworldLiftCabinPlacementV82,type HomeworldLiftStationV83} from './systems/homeworldLiftCabinV82';
+import {homeworldLiftPaintWindowV82,homeworldLiftPaintClipV82} from './systems/homeworldLiftPaintV82';
 import {homeworldBuildingSpritePlacementV64,homeworldProjectGroundV64,homeworldBuildingDoorwayV64,HOMEWORLD_GEOMETRY_V64} from './systems/homeworldGeometryV64';
 import {homeworldBuildingRenderDepthV76,shouldFadeHomeworldBuilding,shouldFadeHomeworldForeground} from './systems/homeworldCity';
 import styles from './HomeworldCity.module.css';
@@ -69,9 +70,9 @@ const visible=(box:{left:number;top:number;width:number;height:number},camera:Ca
 /** Replacement for the exterior draw pass only. Character/input/dialogue/rooms
  * remain in HomeworldHub. Every bitmap is an existing source without raster or
  * CSS camera alteration; all six ground planes use the same physical records. */
-export default memo(function HomeworldWorldSceneV77({actor,levelId,camera,seconds,archivePlaqueV109,archivistActiveV111=false,archivistPausedV111=true,archivistSequenceV111='',cargoV108,comparisonV107,archiveV106,archiveActiveV106=false,activeDoorId,activePointId,activeStreetContactV100=null,activeCartographyV104=false,cartographyHighPointV105=false,youthWelcome=false,skiffActive=false,reducedMotion=false,transit=null,liftStateV83=null}:{
+export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=homeworldLevelV77(levelId).elevation,camera,seconds,archivePlaqueV109,archivistActiveV111=false,archivistPausedV111=true,archivistSequenceV111='',cargoV108,comparisonV107,archiveV106,archiveActiveV106=false,activeDoorId,activePointId,activeStreetContactV100=null,activeCartographyV104=false,cartographyHighPointV105=false,youthWelcome=false,skiffActive=false,reducedMotion=false,transit=null,liftStateV83=null}:{
  archivePlaqueV109?:HomeworldArchivePlaqueV109;archivistActiveV111?:boolean;archivistPausedV111?:boolean;archivistSequenceV111?:string;
- cargoV108?:HomeworldCargoLedgerV108;comparisonV107?:HomeworldArchiveComparisonV107;archiveV106?:HomeworldArchiveLedgerV106;archiveActiveV106?:boolean;actor:{x:number;y:number};levelId:HomeworldLevelV77;camera:Camera;seconds:number;activeDoorId:string|null;activePointId:string|null;activeStreetContactV100?:string|null;activeCartographyV104?:boolean;cartographyHighPointV105?:boolean;youthWelcome?:boolean;skiffActive?:boolean;reducedMotion?:boolean;transit?:HomeworldTransitV77|null;liftStateV83?:HomeworldLiftStationV83|null;
+ cargoV108?:HomeworldCargoLedgerV108;comparisonV107?:HomeworldArchiveComparisonV107;archiveV106?:HomeworldArchiveLedgerV106;archiveActiveV106?:boolean;actor:{x:number;y:number};levelId:HomeworldLevelV77;elevation?:number;camera:Camera;seconds:number;activeDoorId:string|null;activePointId:string|null;activeStreetContactV100?:string|null;activeCartographyV104?:boolean;cartographyHighPointV105?:boolean;youthWelcome?:boolean;skiffActive?:boolean;reducedMotion?:boolean;transit?:HomeworldTransitV77|null;liftStateV83?:HomeworldLiftStationV83|null;
 }){
  const id=useId().replace(/:/g,'-'),d=HOMEWORLD_GEOMETRY_V64.depthScale;
  const paintedLevels=homeworldPaintedLevelsV78(levelId,transit),painted=(level:HomeworldLevelV77)=>paintedLevels.includes(level);
@@ -92,7 +93,7 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,camera,second
   {archiveV106&&<HomeworldArchiveWorldV106 levelId={levelId} seconds={seconds} ledger={archiveV106} active={archiveActiveV106}/>}
   <HomeworldCartographerV104 levelId={levelId} seconds={seconds} active={activeCartographyV104}/>
   {cartographyHighPointV105&&levelId==='+1'&&(()=>{const p=homeworldProjectGroundV64(HOMEWORLD_CARTOGRAPHY_V105.highPoint,homeworldLevelV77('+1').elevation);return <span data-homeworld-high-point-v105 style={{position:'absolute',left:p.x-64,top:p.y-30,width:128,height:60,border:'2px dashed #dcc68d',borderRadius:'50%',background:'#dcc68d18',pointerEvents:'none',zIndex:depth('+1',HOMEWORLD_CARTOGRAPHY_V105.highPoint.y)}}><span style={{position:'absolute',left:-48,top:-48,width:220,textAlign:'center',color:'#f4e1b3',background:'#12211fe8',padding:8,borderRadius:5,fontSize:13}}>Point d’observation du viaduc</span></span>;})()}
-  <HomeworldBackdropV81 camera={camera} levelId={levelId} paintedLevels={paintedLevels} seconds={seconds} reducedMotion={reducedMotion}/>
+  <HomeworldBackdropV81 camera={camera} levelId={levelId} elevation={elevation} paintedLevels={paintedLevels} seconds={seconds} reducedMotion={reducedMotion}/>
   <HomeworldLavaSceneV77 actor={actor} skiffActive={skiffActive} skiffPoint={actor} floor={levelId} camera={camera} seconds={seconds} reducedMotion={reducedMotion}/>
   {painted('0')&&<svg aria-hidden="true" data-homeworld-natural-ground-v77="true" data-natural-support-solid-v85="false" data-homeworld-natural-admission-v112={HOMEWORLD_NATURAL_MODULES_V112.length} width={camera.viewWidth} height={camera.viewHeight} viewBox={`${camera.x} ${camera.y} ${camera.viewWidth} ${camera.viewHeight}`} style={{position:'absolute',left:camera.x,top:camera.y,zIndex:-11001,pointerEvents:'none'}}>
    <defs>
@@ -192,16 +193,19 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,camera,second
    const nativeArt=homeworldConnectorArtV82(connector.id),nativeLayout=homeworldConnectorPlacementV82(connector);
    if(nativeArt&&nativeLayout){
     if(!visible(nativeLayout,camera))return null;
+    const liftWindow=homeworldLiftPaintWindowV82(connector,levelId,transit,nativeArt,nativeLayout),gantryPaint=homeworldLiftPaintClipV82(liftWindow,nativeLayout);
     return <span key={connector.id}>
      <img src={nativeArt.src} alt="" draggable={false}
      data-homeworld-vertical-connector-v77={connector.id} data-native-art-status={homeworldConnectorSourceStateV82(connector.id)}
      data-native-sha256={nativeArt.sha256} data-native-scale-v82={nativeLayout.scale} data-gameplay-qa-v82="NOT_PERFORMED"
-     style={{position:'absolute',left:nativeLayout.left,top:nativeLayout.top,width:nativeLayout.width,height:nativeLayout.height,maxWidth:'none',zIndex:HOMEWORLD_CONNECTOR_DRAW_DEPTH_V78,pointerEvents:'none'}}/>
-     {(()=>{const cabin=homeworldLiftCabinPlacementV82(connector,levelId,transit,liftStateV83);return cabin&&visible(cabin,camera)?<img src={HOMEWORLD_LIFT_CABIN_ART_V82.src} alt="" draggable={false}
+     data-homeworld-lift-paint-edge-v82={liftWindow?.bottom}
+     style={{position:'absolute',left:nativeLayout.left,top:nativeLayout.top,width:nativeLayout.width,height:nativeLayout.height,maxWidth:'none',clipPath:gantryPaint.clipPath,zIndex:HOMEWORLD_CONNECTOR_DRAW_DEPTH_V78,pointerEvents:'none'}}/>
+     {(()=>{const cabin=homeworldLiftCabinPlacementV82(connector,levelId,transit,liftStateV83),cabinPaint=cabin&&homeworldLiftPaintClipV82(liftWindow,cabin);return cabin&&cabinPaint?.visible&&visible(cabin,camera)?<img src={HOMEWORLD_LIFT_CABIN_ART_V82.src} alt="" draggable={false}
       data-homeworld-lift-cabin-v82={connector.id} data-native-sha256={HOMEWORLD_LIFT_CABIN_ART_V82.sha256}
       data-travel-fraction-v82={cabin.travelFraction} data-native-scale-v82={cabin.scale} data-authored-motion-clips="0"
+      data-homeworld-lift-paint-edge-v82={liftWindow?.bottom}
       data-lift-journey-v83={liftStateV83?.journey?.kind??'stationary'} data-lift-station-position-v83={liftStateV83?.position}
-      style={{position:'absolute',left:cabin.left,top:cabin.top,width:cabin.width,height:cabin.height,maxWidth:'none',zIndex:cabin.depth,pointerEvents:'none'}}/>:null;})()}
+      style={{position:'absolute',left:cabin.left,top:cabin.top,width:cabin.width,height:cabin.height,maxWidth:'none',clipPath:cabinPaint.clipPath,zIndex:cabin.depth,pointerEvents:'none'}}/>:null;})()}
     </span>;
    }
    const a=homeworldProjectGroundV64(connector.from.point,homeworldLevelV77(connector.from.levelId).elevation),b=homeworldProjectGroundV64(connector.to.point,homeworldLevelV77(connector.to.levelId).elevation);
