@@ -1,0 +1,68 @@
+name: Homeworld placement and occlusion qualification
+on:
+  push:
+    branches: [codex/homeworld-placement-20261202]
+  pull_request:
+    branches: [main]
+    paths:
+      - app/game/systems/homeworldDressing*
+      - app/game/systems/homeworldStreetComposition*
+      - app/game/data/homeworldDressing*
+      - app/game/data/homeworldStreetComposition*
+      - .github/workflows/homeworld-placement-20261202.yml
+permissions:
+  contents: read
+concurrency:
+  group: homeworld-placement-20261202
+  cancel-in-progress: true
+jobs:
+  placement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /public/**/manifest.json
+            /public/game/homeworld/v64/
+            /public/game/homeworld/v70/temple-modules.png
+            /public/game/homeworld/v72/civic-identity-atlas.png
+            /public/game/homeworld/v75/architecture/
+            /public/game/homeworld/v76/architecture/
+            /public/game/homeworld/v78/
+            /public/game/homeworld/v80/
+            /public/game/homeworld/v81/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit unchanged motor placements
+        run: |
+          mkdir -p /tmp/homeworld-placement
+          node scripts/audit-homeworld-overlaps-v113.mjs --out /tmp/homeworld-placement/overlaps.json
+          node scripts/audit-homeworld-occlusion-v113.mjs --out /tmp/homeworld-placement/occlusion.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          for (const name of ['overlaps','occlusion']) {
+            const data=JSON.parse(fs.readFileSync('/tmp/homeworld-placement/'+name+'.json'));
+            console.log(name, JSON.stringify(name==='overlaps'?{solids:data.solids,total:data.overlaps.length,findings:data.overlaps.slice(0,40)}:data));
+          }
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: homeworld-placement-20261202
+          path: /tmp/homeworld-placement/
+          if-no-files-found: warn
