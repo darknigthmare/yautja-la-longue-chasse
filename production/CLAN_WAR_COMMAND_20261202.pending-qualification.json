@@ -1,0 +1,105 @@
+{
+  "schema": "yautja.clan-war-command.pending-qualification.v1",
+  "date": "2026-12-02",
+  "candidateSourceCommit": "2b0980a63d357a453e23f8c007bbaeab6be6574d",
+  "candidateAppTree": "5976e0f3525f319c0d961dd93d7a9b5eab5784d7",
+  "status": "INTEGRATED_PENDING_REQUALIFICATION",
+  "pullRequest": 248,
+  "isolatedQualificationPullRequest": 250,
+  "lastExecuted": {
+    "sourceCommit": "3be24d0c90d2bf30f4ccabdf0f3698dd2fe51f8c",
+    "sourceAppTree": "ff2aaa40f10149a60d1ae8c830c867b76c730f98",
+    "runId": 46941055865,
+    "jobId": 143675371822,
+    "globalStatus": "FAIL",
+    "nodeTestsPassed": 557,
+    "nodeFailures": 0,
+    "nextBuild": "PASS",
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "nativeConsoleArt": "PASS",
+    "browserStepsPassed": 6,
+    "browserStepsFailed": 2,
+    "workbookReadback": "PASS",
+    "evidenceCommit": "a6e535b0c01b5955e31ba0ff61a2a7b1360dfa6b"
+  },
+  "correctionsAfterLastExecution": [
+    {
+      "path": "app/game/ClanWarCommandOverlay.tsx",
+      "change": "Explicit Tab/ShiftTab wrapping among visible enabled focus targets; native Escape/inert/close behavior preserved.",
+      "status": "IMPLEMENTED_PENDING_BROWSER_RETEST"
+    },
+    {
+      "path": "scripts/qa-clan-war-integration-20261202.mjs",
+      "change": "Advance one sampled UI-clock interval inside the physical Outer Ops pause before waiting for its DOM; exact end-minus-one/end assertions retained.",
+      "status": "IMPLEMENTED_PENDING_BROWSER_RETEST"
+    }
+  ],
+  "executionBlockers": [
+    {
+      "kind": "GitHub Actions/Webhooks",
+      "status": "PUBLIC_MAJOR_OUTAGE",
+      "source": "https://www.githubstatus.com/incidents/121bhnw0ptrb",
+      "observation": "Official unresolved incident observed on 2026-12-02 at 19:11 UTC. Newly pushed/PR qualification runs have not started; no PASS is inferred."
+    },
+    {
+      "kind": "Cloud executor",
+      "status": "UNAVAILABLE",
+      "observation": "Selected Cloud startup failed to query executor configuration capabilities; no usable local shell or browser. Available configuration tools expose no repair or restart operation."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "production/CLAN_WAR_COMMAND_20261202.json",
+      "from": "outputs/qa-clan-war-command-final-20261202/CLAN_WAR_COMMAND_20261202.json",
+      "gitBlob": "2dfcb087b30138f385fe474799ecd97f0c99df5e",
+      "bytes": 491410,
+      "executionSourceCommit": "3be24d0c90d2bf30f4ccabdf0f3698dd2fe51f8c"
+    },
+    {
+      "path": "production/CLAN_WAR_COMMAND_20261202.csv",
+      "from": "outputs/qa-clan-war-command-final-20261202/CLAN_WAR_COMMAND_20261202.csv",
+      "gitBlob": "f8c28b88c437dc8129593217da012fa8111cd68a",
+      "bytes": 250044,
+      "executionSourceCommit": "3be24d0c90d2bf30f4ccabdf0f3698dd2fe51f8c"
+    },
+    {
+      "path": "production/CLAN_WAR_COMMAND_20261202.xlsx",
+      "from": "outputs/qa-clan-war-command-final-20261202/CLAN_WAR_COMMAND_20261202.xlsx",
+      "gitBlob": "cb184d2c95e8554a40398bdac6e1bccc55175975",
+      "bytes": 71258,
+      "executionSourceCommit": "3be24d0c90d2bf30f4ccabdf0f3698dd2fe51f8c"
+    },
+    {
+      "path": "production/CLAN_WAR_COMMAND_20261202.first-attempt.qualification.json",
+      "from": "outputs/qa-clan-war-command-final-20261202/qualification.json",
+      "gitBlob": "85e59714158c4a70385e429a75898a2acbe018f5",
+      "bytes": 7147,
+      "executionSourceCommit": "3be24d0c90d2bf30f4ccabdf0f3698dd2fe51f8c"
+    },
+    {
+      "path": "production/CLAN_WAR_COMMAND_20261202.first-attempt.workbook-result.json",
+      "from": "outputs/qa-clan-war-command-final-20261202/workbook-result.json",
+      "gitBlob": "b45ed51fb5982153b8415101196440c1b8d45f04",
+      "bytes": 6082,
+      "executionSourceCommit": "3be24d0c90d2bf30f4ccabdf0f3698dd2fe51f8c"
+    }
+  ],
+  "production": {
+    "commit": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+    "appTree": "6724ce45494194a4908225bb6f2ef0b9d37e39c4",
+    "state": "READY",
+    "version": "1.6.1",
+    "canonicalUrl": "https://yautja-la-longue-chasse.vercel.app",
+    "newCommandInterfacePublished": false,
+    "scope": "Previous game/sprite integration plus optional-upstream fix. The new UI in PR248 remains separate."
+  },
+  "limits": {
+    "nativeFullVictoryQualified": false,
+    "remoteMultiplayerQualified": false,
+    "physicalControllerQualified": false,
+    "humanArtApprovalRecorded": false,
+    "canonicalOneToOneCertified": false
+  },
+  "scope": "Historical workbook is copied byte-for-byte from the last executed candidate. It retains FAIL/PENDING and cannot certify the corrected candidate or inherit its application tree."
+}
