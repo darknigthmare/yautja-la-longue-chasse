@@ -812,7 +812,7 @@ test('two returning hunters other than Karhek occupy separate medical sockets', 
 });
 
 test('a patient whose installed alcove is in the clan medical room is drawn once with the other patients', () => {
-  let save = refit(refit(recruitTriad(), 'karhek', CLAN, 'clan'), 'saketh', CLAN, 'clan');
+  let save = refit(refit(recruitTriad(mandate()), 'karhek', CLAN, 'clan'), 'saketh', CLAN, 'clan');
   assert.equal(presence(save, CLAN).find(entry => entry.id === 'saketh').roomId, 'soins');
   save = { ...save, expeditionRoster: { ...save.expeditionRoster,
     members: save.expeditionRoster.members.map(entry => ({ ...entry, availability: 'recovering' })) } };
