@@ -23,6 +23,9 @@ jobs:
             /scripts/
             /tests/fixtures/homeworld-npc-assignments-before-v115.json
             /docs/homeworld-clan-source-options-v115.json
+            /public/**/manifest.json
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
