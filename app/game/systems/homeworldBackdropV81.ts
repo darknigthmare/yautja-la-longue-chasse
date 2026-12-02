@@ -19,8 +19,8 @@ function cuts(a:Point,b:Point,c:Point,d:Point):number[]{
 /** Extract the REAL exposed front faces of the union, not a border around each
  * overlapping old rectangle. Ground remains unchanged. The ledges descend
  * beneath the exact projected floor edge and cannot become invisible solids. */
-export function homeworldExposedEdgesV81(level:HomeworldLevelV77):readonly Edge[]{
-  const polygons=grounds.filter(g=>g.levelId===level),all=polygons.flatMap(g=>g.polygon.map((a,i)=>({id:g.id+':'+i,a,b:g.polygon[(i+1)%g.polygon.length]})));
+export function homeworldExposedEdgesV81(level:HomeworldLevelV77,sourceGrounds:readonly {id:string;levelId:HomeworldLevelV77;polygon:readonly Point[]}[]=grounds):readonly Edge[]{
+  const polygons=sourceGrounds.filter(g=>g.levelId===level),all=polygons.flatMap(g=>g.polygon.map((a,i)=>({id:g.id+':'+i,a,b:g.polygon[(i+1)%g.polygon.length]})));
   const result:Edge[]=[];
   for(const edge of all){
     const dx=edge.b.x-edge.a.x,dy=edge.b.y-edge.a.y,len=Math.hypot(dx,dy);if(len<1e-6)continue;

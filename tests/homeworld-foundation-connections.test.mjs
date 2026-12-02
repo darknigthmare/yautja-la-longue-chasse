@@ -44,6 +44,14 @@ test('paving corners, slopes and crossings cut exact shared endpoints without pi
  assert.equal(hairline.length,1,'a sub-two-unit exposed joint must not become a sky hole');
 });
 
+test('union extraction retains a narrow exposed joint without inventing a wall on a shared interior seam',()=>{
+ const back=load('homeworldBackdropV81');
+ const grounds=[{id:'rear',levelId:'0',...rectangle(0,0,100,100)},{id:'front',levelId:'0',...rectangle(0,90,99.5,110)}];
+ const edges=back.homeworldExposedEdgesV81('0',grounds);
+ assert(edges.some(edge=>edge.a.y===100&&edge.b.y===100&&Math.abs(edge.a.x-edge.b.x)===.5),'the half-unit exposed end must remain covered');
+ assert(!edges.some(edge=>edge.a.y===100&&edge.b.y===100&&Math.min(edge.a.x,edge.b.x)<99.5),'overlapping floor interiors do not get a false wall');
+});
+
 test('wall depth follows the physical next storey rather than increasing with absolute elevation',()=>{
  const world=load('homeworldWorldV77'),back=load('homeworldBackdropV81');
  assert.deepEqual(Object.fromEntries(world.HOMEWORLD_LEVELS_V77.map(level=>[level.id,back.homeworldFoundationDepthV81(level.id)])),{
