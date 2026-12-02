@@ -98,7 +98,7 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
     const buildings = world.HOMEWORLD_BUILDINGS_V77.filter(b => b.levelId === level);
     const others = solids.filter(s => s.levelId === level && s.id !== id);
     const residents = world.HOMEWORLD_RESIDENTS_V77.filter(r => r.levelId === level).flatMap(r => r.path.length < 2 ? r.path : r.path.flatMap((a, i) => {
-      const b = r.path[(i + 1) % r.path.length], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 8));
+      const b = r.path[(i + 1) % r.path.length], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 2));
       return Array.from({length: n + 1}, (_, k) => ({x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n}));
     }));
     const doorways = buildings.map(b => geo.homeworldBuildingDoorwayV64(b)).filter(Boolean);
@@ -178,7 +178,8 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
         if (clash) break;
       }
       if (clash) continue;
-      if (residents.some(q => q.x + 24 > box.left && q.x - 24 < box.right && q.y + 14 > box.top && q.y - 14 < box.bottom)) continue;
+      const residentMargin = spec.layer === 'exterior-v76' ? {x: 34, y: 24} : {x: 26, y: 16};
+      if (residents.some(q => q.x + residentMargin.x > box.left && q.x - residentMargin.x < box.right && q.y + residentMargin.y > box.top && q.y - residentMargin.y < box.bottom)) continue;
       if (approaches.some(a => Math.max(box.left - a.x, a.x - box.right, 0) ** 2 + Math.max(box.top - a.y, a.y - box.bottom, 0) ** 2 < 56 * 56)) continue;
       if (doors.some(d => corners.concat([centre]).some(c => {const ax = c.x - d.threshold.x, ay = c.y - d.threshold.y, along = ax * d.normal.x + ay * d.normal.y; return along > -20 && along < 200 && Math.abs(-ax * d.normal.y + ay * d.normal.x) < 90;}))) continue;
       candidates.push({x: Math.round(cand.x * 10) / 10, y: Math.round(cand.y * 10) / 10, shift: Math.round(Math.hypot(dx, dy))});

@@ -5,6 +5,10 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - app/game/systems/homeworldLegacyPlacementsV81.ts
+      - app/game/systems/homeworldAuthoredLotsV81.ts
+      - scripts/solve-homeworld-visible-placement-v113.mjs
+      - tests/homeworld-visible-placements-20261202.test.mjs
       - app/game/systems/homeworldDressing*
       - app/game/systems/homeworldStreetComposition*
       - app/game/data/homeworldDressing*
@@ -64,6 +68,8 @@ jobs:
           }
           NODE
 
+      - name: Propose jars with native resident clearance
+        run: node scripts/solve-homeworld-visible-placement-v113.mjs exterior-v76-040 --radius 240 --limit 6
       - name: Verify native contacts, visible props and inherited routes
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
