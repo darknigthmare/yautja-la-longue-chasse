@@ -31,6 +31,31 @@ jobs:
           node-version: '22'
       - name: Locked install without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Measure native fully opaque rock bounds
+        run: |
+          node --input-type=module <<'NODE'
+          import sharp from 'sharp';
+          import fs from 'node:fs';
+          const {data,info}=await sharp('public/game/homeworld/v81/basalt-city-foundation.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+          const alpha=(x,y)=>data[(y*info.width+x)*info.channels+3];
+          const original={x:720,y:400,width:120,height:160};
+          let min=255,max=0,translucent=0;
+          for(let y=original.y;y<original.y+original.height;y++)for(let x=original.x;x<original.x+original.width;x++){const a=alpha(x,y);min=Math.min(min,a);max=Math.max(max,a);if(a!==255)translucent++;}
+          const region={x:600,y:280,width:470,height:400},heights=new Array(region.width).fill(0);
+          let best=null;
+          for(let y=region.y;y<region.y+region.height;y++){
+           for(let x=0;x<region.width;x++)heights[x]=alpha(x+region.x,y)===255?heights[x]+1:0;
+           const stack=[];
+           for(let x=0;x<=region.width;x++){
+            const h=x===region.width?0:heights[x];let start=x;
+            while(stack.length&&stack.at(-1).h>h){const cell=stack.pop(),width=x-cell.x,height=cell.h;start=cell.x;if(width>=32&&height>=32&&(!best||width*height>best.width*best.height))best={x:region.x+cell.x,y:y-height+1,width,height};}
+            if(!stack.length||stack.at(-1).h<h)stack.push({x:start,h});
+           }
+          }
+          const result={sourceWidth:info.width,sourceHeight:info.height,original,min,max,translucent,region,bestFullyOpaqueRock:best};console.log(JSON.stringify(result));
+          fs.mkdirSync('outputs/homeworld-wall-contact',{recursive:true});fs.writeFileSync('outputs/homeworld-wall-contact/native-alpha-measure.json',JSON.stringify(result,null,2));
+          
+          NODE
       - name: Verify actual native alpha, emitted SVG raster and inherited geometry
         run: |
           set -euo pipefail
