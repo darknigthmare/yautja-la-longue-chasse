@@ -29,10 +29,14 @@ const output=path.resolve(process.env.YAUTJA_GEOMETRY_OUTPUT??path.join(root,'ou
 // Import them only after the portable root and compiled-mode guards are known.
 process.chdir(root);
 const {firstTracksCompleted}=await import('../tests/helpers/solo-v67-campaign-route.mjs');
+// The identical source-played campaign is cloned into each isolated context.
+// This saves repeated reducer preparation without claiming browser play.
+const initialCampaign=firstTracksCompleted();
 await fs.mkdir(output,{recursive:true});assert.equal((await fs.readdir(output)).length,0,'Preserve every previous attempt');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const sourceFiles=['app/game/HomeworldWorldSceneV77.tsx','app/game/systems/homeworldWorldV77.ts','app/game/systems/homeworldVisualLayersV78.ts','app/game/systems/homeworldLiftCabinV82.ts','app/game/systems/homeworldNaturalRockFacesV112.ts','app/game/systems/homeworldRetainingAssembliesV82.ts','tests/helpers/solo-v67-campaign-route.mjs',driver];
-const snapshot=()=>Promise.all(sourceFiles.map(async file=>{const bytes=await fs.readFile(path.join(root,file));return{file,bytes:bytes.length,sha256:sha(bytes)};}));
+const optionalSources=['app/game/HomeworldBackdropV81.tsx','app/game/HomeworldBackdropV81.module.css','app/game/systems/homeworldBackdropV81.ts','app/game/systems/homeworldFoundationFaces.ts','app/game/systems/homeworldLiftPaintV82.ts'];
+const snapshot=()=>Promise.all([...sourceFiles,...optionalSources].map(async file=>{try{const bytes=await fs.readFile(path.join(root,file));return{file,bytes:bytes.length,sha256:sha(bytes),status:'present'};}catch(error){if(optionalSources.includes(file)&&error.code==='ENOENT')return{file,status:'absent'};throw error;}}));
 const sourceBefore=await snapshot();
 const driverPin=sourceBefore.find(row=>row.file===driver);
 // Next embeds the build token in escaped Flight strings as well as ordinary
@@ -80,7 +84,7 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
   await tick();check(name+' actual scene remains visible',await page.locator('[data-homeworld-hub]').isVisible()&&await page.getByText('Build Error',{exact:true}).count()===0);
   const file=name+'-'+label+'.png';await page.screenshot({path:path.join(output,file)});const bytes=await fs.readFile(path.join(output,file));
   const camera=await page.locator('[data-homeworld-camera-mode]').evaluate(e=>({zoom:e.dataset.homeworldCameraZoom,style:e.getAttribute('style')}));
-  const rendered=await page.locator('[data-homeworld-viewport]').evaluate(e=>({viewport:e.getBoundingClientRect().toJSON(),ground:[...e.querySelectorAll('[data-world-ground-id-v77]')].map(e=>e.getAttribute('data-world-ground-id-v77')),faces:e.querySelectorAll('[data-homeworld-natural-rock-face-v112]').length,hero:e.querySelector('[data-homeworld-actor]')?.getBoundingClientRect().toJSON(),depths:[...e.querySelectorAll('[data-building-id],[data-homeworld-actor],[data-homeworld-lift-cabin-v82]')].map(e=>({building:e.getAttribute('data-building-id'),actor:e.hasAttribute('data-homeworld-actor'),cabin:e.getAttribute('data-homeworld-lift-cabin-v82'),z:e.style.zIndex,occluded:e.getAttribute('data-occluded'),box:e.getBoundingClientRect().toJSON()})),backdrop:[...e.querySelectorAll('[data-homeworld-background-block-v81]')].map(e=>({id:e.getAttribute('data-homeworld-background-block-v81'),box:e.getBoundingClientRect().toJSON(),mask:getComputedStyle(e).maskImage}))}));
+  const rendered=await page.locator('[data-homeworld-viewport]').evaluate(e=>({viewport:e.getBoundingClientRect().toJSON(),ground:[...e.querySelectorAll('[data-world-ground-id-v77]')].map(e=>e.getAttribute('data-world-ground-id-v77')),faces:e.querySelectorAll('[data-homeworld-natural-rock-face-v112]').length,hero:e.querySelector('[data-homeworld-actor]')?.getBoundingClientRect().toJSON(),depths:[...e.querySelectorAll('[data-building-id],[data-homeworld-actor],[data-homeworld-lift-cabin-v82]')].map(e=>({building:e.getAttribute('data-building-id'),actor:e.hasAttribute('data-homeworld-actor'),cabin:e.getAttribute('data-homeworld-lift-cabin-v82'),z:e.style.zIndex,occluded:e.getAttribute('data-occluded'),clipPath:getComputedStyle(e).clipPath,liftPaintEdge:e.getAttribute('data-homeworld-lift-paint-edge-v82'),box:e.getBoundingClientRect().toJSON()})),backdrop:[...e.querySelectorAll('[data-homeworld-background-block-v81]')].map(e=>({id:e.getAttribute('data-homeworld-background-block-v81'),box:e.getBoundingClientRect().toJSON(),mask:getComputedStyle(e).maskImage}))}));
   captures.push({file,bytes:bytes.length,sha256:sha(bytes),camera,actor:await actor(),rendered});
  }
  async function steer(target,allowBlocked=false){let held=[],prior=null,stalled=0;await focus();try{for(let i=0;i<1800;i++){
@@ -101,7 +105,7 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
    if(!q.parseSaveImport(JSON.stringify(save)).save)throw Error('Invalid declared camera fixture');
    localStorage.setItem(q.SAVE_STORAGE_KEY,JSON.stringify(save));const migration=await q.migrateLegacyCampaignSlot();if(!migration.ok)throw Error(migration.message);
    const saved=await q.saveCampaignCheckpoint(1,{kind:'manual',index:1,location:'homeworld',expectedRevision:q.loadCampaignSlots().slots[0].revision});if(!saved.ok)throw Error(saved.message);
-  },{source:firstTracksCompleted(),point,name,levelId});
+  },{source:structuredClone(initialCampaign),point,name,levelId});
   fixtures.push({name,point,levelId,width,height,scope:'Declared normalized checkpoint only; not travel between cameras or played First Tracks'});
   await title();await page.getByRole('button',{name:/^Continuer/}).click();await page.locator('[data-homeworld-hub][data-homeworld-motion-ready="true"]').waitFor({timeout:120000});
   await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));await focus();
@@ -115,6 +119,12 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
   throw error;
  }finally{await context.close();}
 }
+const scenarioNames=['clan-lift-lower','clan-lift-upper','market','mausoleum','council','council-lower','slum','rites','rampart-rest','galleries','workshop','lift-return'];
+const selectedScenarios=process.env.YAUTJA_GEOMETRY_SCENARIOS?.split(',')??scenarioNames;
+assert(selectedScenarios.length&&new Set(selectedScenarios).size===selectedScenarios.length&&selectedScenarios.every(name=>scenarioNames.includes(name)),'Explicit known geometry scenario names are required');
+const fullSelection=scenarioNames.every(name=>selectedScenarios.includes(name));
+const expectedFixtures=selectedScenarios.filter(name=>name!=='lift-return').length*2+(selectedScenarios.includes('lift-return')?2:0);
+const expectedCaptures=selectedScenarios.filter(name=>name!=='lift-return').length*2+(selectedScenarios.includes('lift-return')?14:0);
 const lift=api.HOMEWORLD_CONNECTORS_V77.find(c=>c.id==='clan-lift');
 const nearest=(level,point)=>{for(let r=0;r<=300;r+=10)for(let i=0;i<32;i++){const p={x:point.x+Math.cos(i*Math.PI/16)*r,y:point.y+Math.sin(i*Math.PI/16)*r};if(api.homeworldCivicWalkableV80(level,p))return p;}throw Error('No supported camera around '+JSON.stringify({level,point}));};
 async function ride(f,to){
@@ -136,10 +146,10 @@ try{
   ['rites','+1',{x:3150,y:680}],['rampart-rest','0',{x:5810,y:2060}],
   ['galleries','-1B',{x:3890,y:2820}],['workshop','-1C',{x:2032,y:4301}],
  ];
- for(const [name,level,point]of cameras)for(const mobile of[false,true]){
+ for(const [name,level,point]of cameras.filter(([name])=>selectedScenarios.includes(name)))for(const mobile of[false,true]){
   try{await scenario(name+(mobile?'-touch':''),nearest(level,point),mobile?390:1440,mobile?844:1050,undefined,level);}catch(error){scenarioFailures.push({scenario:name+(mobile?'-touch':''),message:error.message});}
  }
- for(const mobile of[false,true])await scenario('lift-return'+(mobile?'-touch':''),nearest('0',lift.from.point),mobile?390:1440,mobile?844:1050,async f=>{
+ if(selectedScenarios.includes('lift-return'))for(const mobile of[false,true])await scenario('lift-return'+(mobile?'-touch':''),nearest('0',lift.from.point),mobile?390:1440,mobile?844:1050,async f=>{
   const origin=await f.actor();await ride(f,'+1');
   check('native lift outward floor is +1',(await f.actor()).level==='+1');
   await f.capture('upper-arrival');
@@ -171,13 +181,13 @@ finally{
   if(scenariosCompleted){
    check('no page error',errors.length===0,errors);check('no console.error',consoleErrors.length===0,consoleErrors);check('no Worker error',workerErrors.length===0,workerErrors);check('no failed request',requestsFailed.length===0,requestsFailed);check('no HTTP error',httpErrors.length===0,httpErrors);
   }
-  if(!failure){assert.equal(fixtures.length,24,'All desktop and touch fixtures must complete');assert.equal(captures.length,36,'All camera and traveled captures must complete');}
+  if(!failure){assert.equal(fixtures.length,expectedFixtures,'Every selected desktop and touch fixture must complete');assert.equal(captures.length,expectedCaptures,'Every selected camera and traveled capture must complete');if(fullSelection){assert.equal(fixtures.length,24);assert.equal(captures.length,36);}}
  }catch(error){failure??={message:error.message,stack:error.stack};}
  const result={schemaVersion:1,release:'20261202',domain:'Homeworld terrace, depth and landing geometry',completeRecipe:false,
-  status:failure?'FAIL':mode==='compiled-app'?'PASS_TARGETED_COMPILED_APP':'PASS_TARGETED_NATIVE_DESKTOP',phase,baseUrl,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+  status:failure?'FAIL':mode==='compiled-app'?(fullSelection?'PASS_TARGETED_COMPILED_APP':'PASS_TARGETED_COMPILED_APP_PARTIAL'):(fullSelection?'PASS_TARGETED_NATIVE_DESKTOP':'PASS_TARGETED_NATIVE_DESKTOP_PARTIAL'),phase,baseUrl,selectedScenarios,fullSelection,expectedFixtures,expectedCaptures,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   production:{mode,runtimeCommit,buildId,servedBuilds:responses},driver:driverPin,
-  invocation:{command:'node '+driver,environment:{YAUTJA_QA_MODE:mode,YAUTJA_QA_BASE_URL:baseUrl,YAUTJA_QA_BUILD_ID:buildId,YAUTJA_QA_RUNTIME_COMMIT:runtimeCommit,YAUTJA_GEOMETRY_PHASE:phase,YAUTJA_GEOMETRY_OUTPUT:output}},
-  scope:'Targeted renderer evidence at eleven named cameras on desktop and touch viewports, then native lift boarding, arrival, walking off and back, return, and ordinary Continue on both viewports. The initial completed First Tracks campaign and each camera are explicit fixtures, not a played campaign or travel between cameras. Lift interaction uses actual touchscreen taps on the mobile viewport, and its lower landing also checks a held trusted touch and return. Route steering uses real keyboard controls. Only subsequent real UI movement is measured. PNGs need independent visual inspection; this report cannot certify 1:1 canon fidelity.',
+  invocation:{command:'node '+driver,environment:{YAUTJA_QA_MODE:mode,YAUTJA_QA_BASE_URL:baseUrl,YAUTJA_QA_BUILD_ID:buildId,YAUTJA_QA_RUNTIME_COMMIT:runtimeCommit,YAUTJA_GEOMETRY_PHASE:phase,YAUTJA_GEOMETRY_OUTPUT:output,YAUTJA_GEOMETRY_SCENARIOS:selectedScenarios.join(',')}},
+  scope:'Targeted renderer evidence at the explicitly selected named cameras on desktop and touch viewports; the default runs all eleven cameras. When selected, the lift journey plays native boarding, arrival, walking off and back, return, and ordinary Continue on both viewports. The initial completed First Tracks campaign and each camera are explicit fixtures, not a played campaign or travel between cameras. Lift interaction uses actual touchscreen taps on the mobile viewport, and its lower landing also checks a held trusted touch and return. Route steering uses real keyboard controls. Only subsequent real UI movement is measured. PNGs need independent visual inspection; this report cannot certify 1:1 canon fidelity.',
   sourceObservationScope:'Targeted local scene/depth/wall/lift sources, model fixture and this driver are fingerprinted before and after. The exact source commit is recorded separately. Native Vite runs remain development evidence; no full production certificate is claimed.',
   sourceBefore,sourceAfter,fixtures,responses,checks,captures,scenarioFailures,errors,consoleErrors,workerErrors,requestsFailed,httpErrors,failure};
  await fs.writeFile(path.join(output,'result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({status:result.status,checks:checks.length,captures:captures.length,output,failure}));if(failure)process.exitCode=1;
