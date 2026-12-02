@@ -5,3 +5,8 @@
 .label { position: absolute; left: 0; top: 18px; transform: translateX(-50%); min-width: 170px; max-width: 300px; padding: 5px 10px; text-align: center; background: #0b151ae8; color: #e1eadc; border: 1px solid #658075; border-radius: 5px; font-size: 11px; line-height: 1.4; box-shadow: 0 4px 9px #0006; }
 .label strong { display: block; font-size: 13px; letter-spacing: .025em; }
 .label span { color: #b6c4b4; display: block; white-space: nowrap; }
+
+/* Medical bays center each real patient on a separate rear-gallery socket. */
+.medical .resident { left: 0; }
+.medical .label { width: 160px; min-width: 0; max-width: 160px; }
+.medical .label span { white-space: normal; }

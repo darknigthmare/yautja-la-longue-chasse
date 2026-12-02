@@ -2,7 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element -- native sprite pixels and measured foot anchors */
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import { homeworldNpcKeyV84, homeworldNpcVariantV84, type HomeworldNpcVariantRoleV84 } from './systems/homeworldNpcVariantsV84';
+import { homeworldNpcVariantV115 } from './systems/homeworldNpcCastingV115';
+import { homeworldNpcKeyV84, type HomeworldNpcVariantRoleV84 } from './systems/homeworldNpcVariantsV84';
 
 /** Stationary actors may use an individual preserved drawing. Existing native
  * walking actors retain their full motion source throughout the route and stops.
@@ -23,7 +24,7 @@ export default function HomeworldNpcSpriteV84({
 }) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const key = homeworldNpcKeyV84(npcId, regionId);
-  const variant = homeworldNpcVariantV84(key, role);
+  const variant = homeworldNpcVariantV115(key, role);
   if (preserveNativeMotion || moving || !variant || failedSource === variant.src) return <>{children}</>;
   const scale = (height ?? variant.heightWorld) / variant.alphaBounds.height;
   return <img
