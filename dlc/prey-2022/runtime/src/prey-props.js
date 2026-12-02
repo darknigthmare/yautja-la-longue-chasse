@@ -1,7 +1,8 @@
 // Draw the projectile tip and tomahawk tether knot at their simulation coordinates.
 (() => {
   const images = new Map();
-  for (const id of ['tomahawk', 'arrow', 'feral-bone-mask']) {
+  for (const id of ['tomahawk', 'arrow', 'feral-bone-mask', 'crossbolt', 'wood-cage', 'iron-trap',
+    'hide-lodge', 'canvas-tent', 'orange-flower']) {
     const image = new Image();
     const path = 'assets/props/' + id + '.webp';
     image.src = window.PREY_SPRITE_DATA?.[path] ?? path;
@@ -29,8 +30,9 @@
   }
 
   function projectile(ctx, shot, camera) {
-    if (shot.kind !== 'bow' && shot.kind !== 'arrow') return false;
-    return paint(ctx, 'arrow', shot.x - camera, shot.y, 39, 0.99, 0.5,
+    const bolt = shot.kind === 'crossbolt' || shot.kind === 'enemy-crossbolt';
+    if (!bolt && shot.kind !== 'bow' && shot.kind !== 'arrow') return false;
+    return paint(ctx, bolt ? 'crossbolt' : 'arrow', shot.x - camera, shot.y, bolt ? 34 : 39, 0.99, 0.5,
       Math.atan2(shot.vy || 0, shot.vx));
   }
 
@@ -46,5 +48,13 @@
       faceRight ? -0.12 : 0.12, faceRight);
   }
 
-  window.PreyProps = { tomahawk, projectile, pickup, mask };
+  // Keep an object's feet fixed and its aspect ratio intact on differently sized masters.
+  function stationary(ctx, id, x, ground, maxWidth, maxHeight) {
+    const image = images.get(id);
+    if (!image?.complete || !image.naturalWidth || !image.naturalHeight) return false;
+    const width = Math.min(maxWidth, maxHeight * image.naturalWidth / image.naturalHeight);
+    return paint(ctx, id, x, ground, width, 0.5, 1);
+  }
+
+  window.PreyProps = { tomahawk, projectile, pickup, mask, stationary };
 })();

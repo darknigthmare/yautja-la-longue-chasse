@@ -503,7 +503,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
       </div>
     </div>}
     {selected && playerUrl && <div className={styles.chroniclePlayer} inert={suspended} role="dialog" aria-modal="true" aria-label={selected.title}>
-      <div className={styles.playerBar}><strong>{selected.title} · {selected.era}</strong>{selected.id === "prey" && <small>Retour manette · touche Vue / Select</small>}
+      <div className={styles.playerBar}><strong>{selected.title} · {selected.era}</strong>{selected.id === "prey" && <small>LT / L2 · rappeler le tomahawk · RT / R2 · Sarii ou bouclier · Vue / Select · retour</small>}
         <button type="button" onClick={leavePlayer}>Revenir au piédestal</button></div>
       {playerError && <p role="alert">La chronique {selected.title} n’a pas pu démarrer. Tu peux revenir au piédestal.</p>}
       <iframe ref={playerFrame} title={selected.id === "prey" ? "Campagnes de PREY 1719" : selected.title} src={playerUrl}

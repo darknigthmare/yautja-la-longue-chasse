@@ -9,13 +9,19 @@ const read = name => readFile(new URL(name, dlc), 'utf8');
 const scenicScript = await read('runtime/src/prey-scenery.js');
 const game = await read('v0.6.0/src/prey-game-v06.js');
 const chaptersByLocation = {
-  'great-plains': 'H01 H17 F01 F02 F03 F07 F11',
-  'forest-day': 'H02 H03 H06 H10 H13 H18 F05',
-  'forest-night': 'H04 H09 H20 F06 F12 F13',
+  'great-plains': 'H01 H17 F01 F11',
+  'dry-prairie': 'F02 F03',
+  'bison-trail': 'F07',
+  'forest-day': 'H02 H06 H10 H13 H18 F05',
+  'cougar-lookout-day': 'H03',
+  'cougar-lookout-night': 'H04',
+  'forest-night': 'H20 F12 F13',
+  'red-woods': 'H09 F06',
   'comanche-village': 'H05 H22',
   'day-bog': 'H07',
   'bear-river': 'H08 F04',
-  'trapper-camp': 'H11 H14 H15 H16 H19 F10',
+  'trapper-camp': 'H11 H14',
+  'trapper-camp-ruined': 'H15 H16 H19 F10',
   'trapper-clearing': 'H12 F08 F09',
   'mud-pit': 'H21 F14 F15',
 };

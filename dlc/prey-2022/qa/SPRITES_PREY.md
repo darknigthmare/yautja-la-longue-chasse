@@ -13,7 +13,7 @@ Le moteur historique compte douze types d’entités. Les deux campagnes utilise
 
 La marche de Naru et la course de Sarii disposent chacune de quatre images à pivot constant. Le moteur choisit leur cycle à partir du déplacement réel, y compris au bord d'une zone. La frappe du Feral traverse la préparation, le contact et la récupération. Sa réaction à un coup utilise une autre séquence de quatre images. L’inventaire totalise 51 images dans les 33 fichiers des personnages, de la faune et du pistage.
 
-Le tomahawk dessiné de Naru tourne au bout de sa corde. La flèche s'oriente dans le sens du tir puis reste visible au sol. Le masque en os détaché apparaît dans les scènes de chute et de piège. Ces trois accessoires ont leurs propres [images de jeu](../runtime/assets/props/).
+Le tomahawk dessiné de Naru tourne au bout de sa corde. La flèche s'oriente dans le sens du tir puis reste visible au sol. Le masque en os détaché apparaît dans les scènes de chute et de piège. Le [dossier des neuf accessoires](../runtime/assets/props/) réunit également le carreau du Feral, le piège en fer, la cage, la loge comanche, la tente des voyageurs et la fleur orange. Les six nouveaux sprites viennent de la [planche de dessin transparente](../art-source/accessoires-1719.png). La fleur apparaît au premier objectif de H16, lorsque Naru soigne Raphael. Les [captures de contrôle](ACCESSOIRES_EN_JEU.jpg) montrent leur échelle dans le jeu.
 
 Les images complémentaires sont des interprétations graphiques destinées au jeu. Leur validation couvre l’occupation des cellules, la lisibilité sur fond sombre, le détourage, les pivots à l’écran et le branchement sur les états du moteur. La comparaison pixel par pixel avec les silhouettes de chaque plan du film reste ouverte.
 

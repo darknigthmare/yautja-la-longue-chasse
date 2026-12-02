@@ -76,3 +76,32 @@ test("keyboard traversal and pad selection work on the opening menu without a ru
   assert.equal(start, "feral");
   tap(8); assert.equal(exit, true);
 });
+
+test("campaign triggers recall the tomahawk and call Sarii or the Feral shield only in active play", async () => {
+  const { runInNewContext } = await import("node:vm");
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../dlc/prey-2022/runtime/src/prey-input.js", import.meta.url), "utf8");
+  const events = [];
+  const pad = { index: 0, axes: [0, 0], buttons: Array.from({ length: 16 }, () => ({ pressed: false })) };
+  let pause, menu = false;
+  const win = {
+    addEventListener(_, handler) { pause = handler; },
+    dispatchEvent(event) { events.push([event.type, event.code]); },
+  };
+  class KeyboardEvent {
+    constructor(type, { code }) { this.type = type; this.code = code; }
+  }
+  const doc = { body: {}, querySelectorAll: () => menu ? [{ querySelectorAll: () => [] }] : [] };
+  runInNewContext(source, { window: win, document: doc, navigator: { getGamepads: () => [pad] },
+    KeyboardEvent, HTMLSelectElement: class {} });
+  const poll = win.PreyInput.handlePad;
+  poll();
+  pad.buttons[6].pressed = true; poll(); poll();
+  assert.deepEqual(events, [["keydown","KeyT"], ["keyup","KeyT"]]);
+  menu = true; pad.buttons[7].pressed = true; poll();
+  menu = false; poll();
+  pause({ detail: true }); poll(); pause({ detail: false }); poll();
+  assert.equal(events.length, 2);
+  pad.buttons[7].pressed = false; poll(); pad.buttons[7].pressed = true; poll();
+  assert.deepEqual(events.slice(2), [["keydown","KeyF"], ["keyup","KeyF"]]);
+});

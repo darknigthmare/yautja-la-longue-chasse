@@ -6,13 +6,17 @@ Le DLC propose **22 chapitres avec Naru et Taabe** et **15 avec le Feral Predato
 
 Lancer le jeu avec `npm run dev` ou utiliser la version PC préparée par `npm run build:desktop`. La préparation du DLC fait partie de ces commandes. Dans une partie de rang **Young Blood** ou supérieur, entrer au **Mausolée des Grandes Chasses**, approcher le piédestal **Prey** dans la première galerie, examiner le masque, puis choisir **Lancer la chronique**. Le bouton **Revenir au piédestal** ramène le chasseur à sa position. L’aperçu du menu sans chasseur permet de visiter la galerie.
 
+À la manette, LT/L2 rappelle le tomahawk. RT/R2 appelle Sarii avec Naru ou active le bouclier avec le Feral. Vue/Select ramène le joueur au piédestal.
+
 Les deux campagnes conservent leurs checkpoints dans la sauvegarde PREY propre au chasseur. Le Mausolée affiche la chronique terminée lorsque les 22 identifiants humains et les 15 identifiants Feral figurent dans cette sauvegarde. Le build web public sur Vercel conserve son périmètre de distribution habituel.
 
 ## Personnages, animaux et décors
 
 La [planche des 33 sprites et trois accessoires](qa/PLANCHE_SPRITES_PREY.webp) montre les personnages, les animaux et les indices de piste. Le Feral masqué réutilise ses animations de repos et de marche du jeu. Les poses originales de Naru, Taabe et de la faune sont détaillées dans [l’inventaire graphique](qa/SPRITES_PREY.md). Les [planches et dessins sources](art-source/) permettent de retravailler les silhouettes.
 
-Les [captures en jeu](qa/APERCU_EN_JEU.jpg) montrent la clairière brûlée, la rivière, Taabe à cheval et le bourbier final. Les 37 chapitres se partagent [neuf décors](SCENERY.md), avec une version diurne du bourbier pour H07 et une version nocturne pour le duel final.
+Les [captures en jeu](qa/APERCU_EN_JEU.jpg) montrent la clairière brûlée, la rivière, Taabe à cheval et le bourbier final. Les 37 chapitres se partagent [quinze décors](SCENERY.md), avec une version diurne du bourbier pour H07 et une version nocturne pour le duel final.
+
+La piste aux bisons, les Bois rouges, le camp ravagé et l’arbre du cougar disposent de leurs propres vues. La [planche de captures des accessoires](qa/ACCESSOIRES_EN_JEU.jpg) montre le piège en fer, les cages, la loge, la tente des voyageurs et la fleur orange de Naru. Le carreau du Feral s’oriente dans le sens de son tir.
 
 ## Jouer hors ligne
 

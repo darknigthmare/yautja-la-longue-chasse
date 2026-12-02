@@ -19,12 +19,19 @@ runInNewContext(await read('runtime/src/prey-props.js'), { window, Image: TestIm
 const { projectile, tomahawk, pickup, mask } = window.PreyProps;
 assert.deepEqual(images.map(i => i.src), [
   'assets/props/tomahawk.webp', 'data:image/webp;base64,portable', 'assets/props/feral-bone-mask.webp',
+  ...['crossbolt','wood-cage','iron-trap','hide-lodge','canvas-tent','orange-flower'].map(id => 'assets/props/' + id + '.webp'),
 ]);
 const bow = { x: 150, y: 482, kind: 'bow', vx: 600, vy: 0 };
 assert.equal(projectile(ctx, bow, 10), false);
 assert.equal(calls.length, 0);
 for (const image of images) Object.assign(image, { complete: true, naturalWidth: 200, naturalHeight: 65 });
-assert.equal(projectile(ctx, { ...bow, kind: 'crossbolt' }, 10), false);
+assert.equal(projectile(ctx, { ...bow, kind: 'musket' }, 10), false);
+assert.equal(projectile(ctx, { ...bow, kind: 'crossbolt' }, 10), true);
+assert.deepEqual(calls.find(c => c[0] === 'drawImage')[1].src, 'assets/props/crossbolt.webp');
+calls.length = 0;
+assert.equal(projectile(ctx, { ...bow, kind: 'enemy-crossbolt', vx: -420 }, 10), true);
+assert.deepEqual(calls.find(c => c[0] === 'rotate'), ['rotate', Math.PI]);
+calls.length = 0;
 assert.equal(projectile(ctx, bow, 10), true);
 assert.deepEqual(calls.find(c => c[0] === 'translate'), ['translate', 140, 482]);
 assert.deepEqual(calls.find(c => c[0] === 'rotate'), ['rotate', 0]);
@@ -50,3 +57,41 @@ for (const right of [false, true]) {
   assert.equal(calls.at(-1)[0], 'restore');
 }
 console.log('PREY props: atlas paths, fallback, flight direction, retrieval, tether and both mask scenes passed.');
+
+// Exercise each placement through the patched drawing functions, including its loading fallback.
+const actors = { camera: 50, time: 2, step: 0, flags: {}, markers: [] };
+const chapter = { id: 'H12' };
+const scene = { window, ctx, chapter, state: actors, zoneCenter: i => 1000*i, currentStep: () => ({}) };
+runInNewContext(source.slice(source.indexOf('function drawSceneProps('), source.indexOf('function drawHuman(')), scene);
+function paintedIds() {
+  return calls.filter(([name]) => name === 'drawImage').map(([,image]) => image.src.split('/').at(-1));
+}
+calls.length = 0;
+scene.drawSceneProps(50, '');
+assert.deepEqual(paintedIds(), ['iron-trap.webp', 'wood-cage.webp', 'wood-cage.webp']);
+images.forEach(image => {image.complete = false;});
+calls.length = 0;
+scene.drawSceneProps(50, '');
+assert.deepEqual(paintedIds(), []);
+assert.ok(calls.some(([name]) => name === 'ellipse'));
+assert.equal(calls.filter(([name]) => name === 'strokeRect').length, 2);
+images.forEach(image => {image.complete = true;});
+
+chapter.id = 'H22';
+calls.length = 0;
+scene.drawSceneProps(50, '');
+assert.deepEqual(paintedIds(), ['hide-lodge.webp']);
+assert.deepEqual(calls.find(([name]) => name === 'translate'), ['translate', 1115, 630]);
+chapter.id = 'H16';
+calls.length = 0;
+scene.drawSceneProps(50, '');
+assert.deepEqual(paintedIds(), ['canvas-tent.webp', 'wood-cage.webp', 'wood-cage.webp']);
+actors.markers = [{kind:'interact', x:500,y:460}];
+calls.length = 0;
+scene.drawMarkers();
+assert.deepEqual(paintedIds(), ['orange-flower.webp']);
+assert.ok(calls.some(([name,text]) => name === 'fillText' && text === 'E'));
+actors.step = 1;
+calls.length = 0;
+scene.drawMarkers();
+assert.deepEqual(paintedIds(), []);

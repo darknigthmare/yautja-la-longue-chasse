@@ -2,6 +2,7 @@
 import os
 import subprocess
 from functools import partial
+from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -112,20 +113,38 @@ def exercise_portable(page, portable):
         page.locator(f"[data-start={campaign}]").click()
         move(page, page)
         page.locator("#btnMenu").click()
-    embedded = page.evaluate("""async () => {
-      const all = Object.entries(window.PREY_SPRITE_DATA);
-      for (const [, url] of all) {
+    expected = {}
+    portraits = []
+    for source, folder in ((DLC / "runtime", "assets"), (DLC / "v0.6.0", "assets/icons")):
+        for image in (source / folder).rglob("*"):
+            if image.suffix not in {".webp", ".png", ".svg"}:
+                continue
+            digest = sha256(image.read_bytes()).hexdigest()
+            if image.parent.name == "portraits":
+                portraits.append(digest)
+            else:
+                expected[image.relative_to(source).as_posix()] = digest
+
+    packed = page.evaluate("""async () => {
+      async function decodeAndHash(url) {
+        if (!url.startsWith("data:image/")) throw Error("Image non embarquée");
         const image = new Image(); image.src = url; await image.decode();
-        if (!image.naturalWidth || !image.naturalHeight) throw new Error('Image vide');
+        if (!image.naturalWidth || !image.naturalHeight) throw Error("Image vide");
+        const bytes = await (await fetch(url)).arrayBuffer();
+        const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+        return Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
       }
-      return all.map(([key]) => key).sort();
+      const files = {};
+      for (const [path, url] of Object.entries(window.PREY_SPRITE_DATA)) files[path] = await decodeAndHash(url);
+      for (const [name, url] of Object.entries(window.PREY_ICON_DATA)) files["assets/icons/" + name] = await decodeAndHash(url);
+      const portraits = [];
+      for (const image of document.querySelectorAll(".preyPortraits img")) portraits.push(await decodeAndHash(image.src));
+      return {files, portraits};
     }""")
-    expected = sorted("assets/" + p.relative_to(DLC / "runtime/assets").as_posix()
-                      for p in (DLC / "runtime/assets").rglob("*.webp")
-                      if p.parent.name != "portraits")
-    assert [key for key in embedded if not key.startswith("assets/portraits/")] == expected
-    assert not network
-    print(f"PASS · deux campagnes et {len(embedded)} ressources graphiques embarquées hors ligne", flush=True)
+    assert packed["files"] == expected, "Le contenu graphique du portable diffère des sources du DLC"
+    assert sorted(packed["portraits"]) == sorted(portraits), "Les portraits du menu diffèrent des sources"
+    assert not network, network
+    print(f"PASS · deux campagnes et {len(expected) + len(portraits)} images vérifiées hors ligne", flush=True)
 
 
 def main():
