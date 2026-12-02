@@ -1197,7 +1197,7 @@
     ],
     "memory": [
       "Le cuivre du crochet remplit une vieille brèche du crâne. À quelques doigts du métal, la résine a déjà durci sur le bord cassé.",
-      "Keleth tourne le crâne. Une fibre de l’emballage neuf se détache de la résine intacte. Le reflet de la lame de préparation montre Neri pressant une plaquette souple contre le talon du crochet.",
+      "Keleth tourne le crâne. Au bord de la lame de préparation, les doigts de Neri pressent une plaquette souple sur le talon du crochet. Une fibre claire traverse le vieux joint.",
       "Le porteur incline le crochet. Deux entailles courtes et une longue apparaissent sous le talon. L’optique tombe contre le pied du support. Une botte brise le bois dans le champ."
     ],
     "clue": "Si Thess avait ouvert la brèche aujourd’hui, son crochet aurait cassé le joint de résine. Neri a gardé l’empreinte de l’attache dont elle a autrefois déposé le crâne.",
@@ -1215,11 +1215,11 @@
       },
       {
         "verb": "Ajuster",
-        "goal": "Neri présente ce qu’elle a gardé du premier accrochage. Quelle pièce s’ajuste au talon de l’ancien crochet ?",
+        "goal": "Neri te tend l’empreinte du premier accrochage. Dans quel sens ses reliefs s’emboîtent-ils au talon de cuivre ?",
         "options": [
-          "L’empreinte des trois entailles",
-          "La toile du dernier paquet",
-          "Une écharde du support brisé"
+          "Reliefs vers le cuivre, longue marque en bas",
+          "Dos lisse vers le cuivre",
+          "Reliefs vers le cuivre, longue marque en haut"
         ],
         "correct": 0,
         "feedback": "Le relief épouse le talon dans une seule position. Le premier porteur reconnaît la prise qu’il avait accrochée."
@@ -1245,7 +1245,7 @@
       {
         "action": "Retirer la prise du camp",
         "result": "Tu décroches le crâne avec son crochet et les rends à la réserve de la meute. Aucun chasseur ne le porte à sa ceinture. Neri serre sa plaquette dans sa paume.",
-        "reward": "Plaquette aux trois entailles"
+        "reward": "Relevé des trois entailles de Neri"
       }
     ],
     "minutes": [
@@ -1798,7 +1798,7 @@
     "steps": [
       {
         "verb": "Isoler",
-        "goal": "Où retrouver l’échange des deux gardes lorsque le son sature ?",
+        "goal": "Le bruit couvre l’échange. Sur quelle surface peux-tu encore compter les deux pressions de Kei ?",
         "options": [
           "Le reflet sur le siège",
           "La piste de l’alarme",
@@ -1820,7 +1820,7 @@
       },
       {
         "verb": "Prendre le quart",
-        "goal": "À côté de Kei, comment lui rendre le salut que le reflet montre sur le poignet d’Ush ?",
+        "goal": "Kei maintient le verrou d’une main et te tend l’autre poignet. Comment lui signaler que tu prends le quart ?",
         "options": [
           "Faire clignoter la lampe trois fois",
           "Donner deux pressions sur le poignet",
@@ -1860,7 +1860,7 @@
     "sound": "Bourdonnement médical écrêté, deux légers frottements de peau sous le bruit.",
     "dialogue": [
       "Rhel — Je suis arrivée après. J’aimerais savoir qui avait la main sur ce verrou.",
-      "Kei présente son poignet, puis les deux lamelles. Elle laisse le joueur retrouver la strie du pouce."
+      "Kei te présente sa lamelle striée. De l’autre main, elle tient toujours le verrou."
     ]
   },
   {
@@ -1875,7 +1875,7 @@
       "Orak, peseur d’armurerie"
     ],
     "memory": [
-      "Un crâne lourd oscille sur une chaîne. Dans sa mâchoire, trois dents matent la lumière alors que la quatrième renvoie le feu de l’atelier.",
+      "Un crâne lourd oscille sur une chaîne. Trois dents restent ternes. Sur la quatrième glisse un éclat du feu de l’atelier.",
       "Rauk gratte la quatrième dent. Elle roule sur l’établi en tintant comme une rondelle. Il regarde le moule de transport marqué du signe de Tesh.",
       "Un support cède. Rauk repousse du coude un petit crâne noir hors de la chute. Le grand crâne brise le socle et le champ s’éteint."
     ],
@@ -1965,7 +1965,7 @@
       "Velh relève le menton. Les étoiles projetées glissent toutes dans le champ. Le point orangé, lui, demeure à la même distance du bord gauche. Une strie s’allume à cet endroit.",
       "L’index de Velh décrit un arc autour de trois étoiles blanches et touche la balise du milieu. Un pan du plafond tombe devant l’optique avant la fin de l’envoi."
     ],
-    "clue": "L’éraflure suit l’optique, comme on le vérifie en inclinant le masque au-dessus de la table. Pour retrouver ce que Velh cherchait à transmettre, Kir doit recaler les trois étoiles blanches.",
+    "clue": "Sur l’image, la rayure reste à la même distance du bord gauche. Les trois étoiles blanches, elles, tournent avec la table. Kir peut s’en servir pour reconstruire l’arc de Velh.",
     "steps": [
       {
         "verb": "Désigner",
@@ -2039,7 +2039,7 @@
     "title": "La marée à hauteur d’œil",
     "site": "Warp W-01 · quais et corniche du fjord",
     "sector": "warp",
-    "discovery": "Au jusant, un biomasque apparaît dans une nasse sous les quais. Khejj y a laissé une attache de son harnais. Son passage a mis en tension la ligne d’un pêcheur juste au-dessus d’une poche d’air. Sanna a déjà couché sa barque le long du quai.",
+    "discovery": "Au jusant, un biomasque apparaît dans une nasse sous les quais. Deux traits de sel traversent sa visière. Une fibre du harnais de Khejj reste tendue entre la nasse et un pieu. Sanna a déjà rangé sa barque le long du quai.",
     "owner": "Khejj, éclaireur du fjord",
     "cast": [
       "Sanna, rameuse du fjord",
@@ -2065,7 +2065,7 @@
       },
       {
         "verb": "Se placer",
-        "goal": "Depuis quelle hauteur suivre l’aviron de Sanna sans émerger devant la barque ?",
+        "goal": "D’où repérer la fente par laquelle passe l’aviron avant de se glisser sous le quai ?",
         "options": [
           "Dans le bateau couché",
           "Au fond de la nasse",
@@ -2089,7 +2089,7 @@
     "endings": [
       {
         "action": "Effacer les traces du seuil",
-        "result": "À couvert, tu reprends les fibres du harnais jusque sur la corniche. Sanna prévoit le prochain jusant au moyen de sa lanterne. Elle n’a vu que l’aviron pivoter dans ses mains.",
+        "result": "À couvert, tu retires les fibres du harnais jusque sur la corniche, puis tu franchis le seuil avec le masque. En contrebas, Sanna enveloppe le pêcheur dans une toile.",
         "reward": "Relevé de la lanterne"
       },
       {
@@ -2116,7 +2116,7 @@
     "scenery": "Quai noir sur fond d’eau grise, axe visuel continu de la fente à la lanterne.",
     "sound": "Craquement de bois dans la houle, souffle bref audible sous le platelage.",
     "dialogue": [
-      "Sanna, depuis sa barque — Cinq avirons là-haut. Je tiens le sixième !",
+      "Sanna, depuis sa barque — Cinq avirons là-haut. Qui tient le sixième ?",
       "Alrek, par liaison de masque — Deux volets. Sous le pieu de gauche, je vois ton fil."
     ]
   },
@@ -2159,7 +2159,7 @@
           "Lever la feuille devant le soleil"
         ],
         "correct": 2,
-        "feedback": "Entre 65° et 85°, onze empreintes et une indication de rendez-vous ressortent au soleil rasant. Le passeur humain reconnaît cette indication."
+        "feedback": "Au soleil rasant, onze empreintes ressortent entre les lignes. Depuis l’autre bord de la chaloupe, le passeur d’Inés reconnaît aussi la marque du rendez-vous."
       },
       {
         "verb": "Replier",
@@ -2203,7 +2203,7 @@
     "sound": "Battement d’une voile molle et grattement du papier sec.",
     "dialogue": [
       "Inés, à un marin qui s’approche du quai — Compte les blancs, pas les lignes.",
-      "Hek, dans la liaison du masque — Sa voile approche. Retire ta griffe du banc avant qu’elle accoste."
+      "Hek, dans ton masque — Sa voile approche. Garde le banc entre elle et toi."
     ]
   },
   {
@@ -2266,7 +2266,7 @@
       },
       {
         "action": "Rendre la corne à la terre",
-        "result": "Tu enfouis l’éclat au pied du saule et reprends la tresse de Tarrek. Quand la meute demande à voir sa prise, tu ouvres la paume vide et montres où la petite trace rejoint les grandes. Tu emportes la tresse et le biomasque au seuil.",
+        "result": "Tu réunis les deux éclats de corne au pied du saule et reprends la tresse de Tarrek. Quand la meute demande à voir sa prise, tu ouvres ta paume vide. Esh leur montre l’endroit où les petites traces rejoignent les grandes. Tu emportes la tresse et le biomasque au seuil.",
         "reward": "Empreinte de la petite corne"
       }
     ],
@@ -3071,7 +3071,7 @@
     "memory": [
       "Le regard de Korr suit les dents. Au creux poli de l’une d’elles, quatre petits doigts cherchent un appui pendant que la pierre est encore immobile.",
       "La couronne repart, le pouce reste pris. Korr quitte sa propre prise pour frapper juste sous le creux. La dent roule sur la marche. La main se dégage.",
-      "La couronne passe sur le gant de Korr. Avant que sa vue s’éteigne, le masque fixe une cicatrice en croissant au pouce libéré."
+      "La couronne passe sur le gant de Korr. Au bord de l’image, le pouce libéré porte l’entaille fraîche que la dent vient d’y laisser. Elle dessine un croissant."
     ],
     "clue": "La lacune dans la pierre a libéré une main. L’usure du creux est plus ancienne que la cassure.",
     "steps": [
@@ -3088,25 +3088,25 @@
       },
       {
         "verb": "Replacer",
-        "goal": "Drem te donne une reproduction de la dent. Quelle position restitue le danger ?",
+        "goal": "Drem cale la couronne du Temple et pose un gant d’apprenti vide sur l’établi. À quel emplacement la dent de rechange rejoint-elle la fente du pouce ?",
         "options": [
           "Au-dessus de la barre haute",
           "Sur la marche la plus basse",
-          "Sous le creux poli quand la couronne repart"
+          "Sous le creux poli, au bord de la cassure"
         ],
         "correct": 2,
-        "feedback": "À plat, mécanisme calé, la reproduction vient buter contre le pouce du gant vide. Le bord de sa fente s’aligne sur la cassure de la pierre."
+        "feedback": "Sur l’établi, la dent épouse la cassure. Son arête vient contre la fente du gant vide, exactement à la place du pouce dans le dernier plan."
       },
       {
         "verb": "Reconnaître",
-        "goal": "Quel détail du dernier regard Rhi peut-elle retrouver sur sa propre main ?",
+        "goal": "Quelle trace Rhi garde-t-elle de la blessure visible dans le dernier regard de Korr ?",
         "options": [
           "La longueur du gant de Korr",
           "La cicatrice en croissant sur son pouce",
           "Le nombre de marches du temple"
         ],
         "correct": 1,
-        "feedback": "Rhi retourne son pouce dans sa paume puis le montre à Drem. Le croissant de peau claire occupe la même place dans le regard de Korr."
+        "feedback": "Rhi tourne son pouce vers Drem. La cicatrice claire dessine le même croissant que l’entaille fraîche sur l’enregistrement."
       }
     ],
     "endings": [

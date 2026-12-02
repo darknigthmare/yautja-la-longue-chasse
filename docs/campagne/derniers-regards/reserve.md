@@ -301,9 +301,9 @@ Preuve retenue · **Deux tractions suivies d’une pause**. La main attend un re
 
 ### Ce que le masque a enregistré
 
-1. Le cuivre du crochet remplit une vieille brèche du crâne. À quelques doigts du métal, la résine a déjà durci sur le bord cassé.
-2. Keleth tourne le crâne. Une fibre de l’emballage neuf se détache de la résine intacte. Le reflet de la lame de préparation montre Neri pressant une plaquette souple contre le talon du crochet.
-3. Le porteur incline le crochet. Deux entailles courtes et une longue apparaissent sous le talon. L’optique tombe contre le pied du support. Une botte brise le bois dans le champ.
+1. Le cuivre du crochet remplit une vieille brèche du crâne. À quelques doigts du métal, la résine a déjà durci sur le bord cassé. [Image 1](../../../public/game/last-looks/regard-15-1.webp)
+2. Keleth tourne le crâne. Au bord de la lame de préparation, les doigts de Neri pressent une plaquette souple sur le talon du crochet. Une fibre claire traverse le vieux joint. [Image 2](../../../public/game/last-looks/regard-15-2.webp)
+3. Le porteur incline le crochet. Deux entailles courtes et une longue apparaissent sous le talon. L’optique tombe contre le pied du support. Une botte brise le bois dans le champ. [Image 3](../../../public/game/last-looks/regard-15-3.webp)
 
 **Indice au retrait du masque.** Si Thess avait ouvert la brèche aujourd’hui, son crochet aurait cassé le joint de résine. Neri a gardé l’empreinte de l’attache dont elle a autrefois déposé le crâne.
 
@@ -319,13 +319,15 @@ La résine sous la brèche | La ligne d’emballage récente | La poussière du 
 
 Preuve retenue · **La résine sous la brèche**. La résine remplit déjà la brèche sous les fibres récentes du paquet.
 
-**2. Ajuster.** Neri présente ce qu’elle a gardé du premier accrochage. Quelle pièce s’ajuste au talon de l’ancien crochet ?
+**Manipulation jouable.** Retourner l’empreinte de Neri et la faire pivoter par quarts de tour. La face en relief doit présenter la longue marque en bas. Un mauvais contact laisse le joint intact.
+
+**2. Ajuster.** Neri te tend l’empreinte du premier accrochage. Dans quel sens ses reliefs s’emboîtent-ils au talon de cuivre ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-L’empreinte des trois entailles | La toile du dernier paquet | Une écharde du support brisé
+Reliefs vers le cuivre, longue marque en bas | Dos lisse vers le cuivre | Reliefs vers le cuivre, longue marque en haut
 
-Preuve retenue · **L’empreinte des trois entailles**. Le relief épouse le talon dans une seule position. Le premier porteur reconnaît la prise qu’il avait accrochée.
+Preuve retenue · **Reliefs vers le cuivre, longue marque en bas**. Le relief épouse le talon dans une seule position. Le premier porteur reconnaît la prise qu’il avait accrochée.
 
 **3. Distinguer.** Avant de laisser Thess suspendre le crâne, que peut-on réellement contester ?
 
@@ -339,7 +341,7 @@ Preuve retenue · **La brèche ancienne qu’il revendique comme marque de son d
 
 **Issue 1 · Restituer au porteur d’origine.** Le premier porteur remboîte le crâne sur son crochet. Thess décroche sa griffe. Neri garde l’original de son empreinte. Souvenir inscrit au mémorial · *Empreinte de l’ancienne attache*.
 
-**Issue 2 · Retirer la prise du camp.** Tu décroches le crâne avec son crochet et les rends à la réserve de la meute. Aucun chasseur ne le porte à sa ceinture. Neri serre sa plaquette dans sa paume. Souvenir inscrit au mémorial · *Plaquette aux trois entailles*.
+**Issue 2 · Retirer la prise du camp.** Tu décroches le crâne avec son crochet et les rends à la réserve de la meute. Aucun chasseur ne le porte à sa ceinture. Neri serre sa plaquette dans sa paume. Souvenir inscrit au mémorial · *Relevé des trois entailles de Neri*.
 
 ### Mise en scène et production
 
@@ -359,4 +361,4 @@ Preuve retenue · **La brèche ancienne qu’il revendique comme marque de son d
 
 **Partition sonore.** Grincement du crochet en rotation et bruit sec de botte qui clôt le dernier plan.
 
-**Prochaine scène de terrain.** Reporter les deux entailles courtes et la longue sur le talon du crochet. Retourner l’empreinte de Neri devant le joint ancien au moment de l’ajuster. Vérifier que seule une orientation ferme le relief et que la vieille résine reste intacte.
+**Prochaine scène de terrain.** Animer le retour de la prise au premier porteur et son retrait du râtelier de la meute. Neri garde sa plaquette dans les deux issues.

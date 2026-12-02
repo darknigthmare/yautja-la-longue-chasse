@@ -240,7 +240,7 @@ Preuve retenue · **La poignée blanche du berceau**. Nem ramène le porteur à 
 
 > Rhel — Je suis arrivée après. J’aimerais savoir qui avait la main sur ce verrou.
 
-**1. Isoler.** Où retrouver l’échange des deux gardes lorsque le son sature ?
+**1. Isoler.** Le bruit couvre l’échange. Sur quelle surface peux-tu encore compter les deux pressions de Kei ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -256,7 +256,7 @@ La lamelle lisse | Le voyant portatif | La lamelle striée
 
 Preuve retenue · **La lamelle striée**. Le pouce de Kei retrouve aussitôt le relief de la relève.
 
-**3. Prendre le quart.** À côté de Kei, comment lui rendre le salut que le reflet montre sur le poignet d’Ush ?
+**3. Prendre le quart.** Kei maintient le verrou d’une main et te tend l’autre poignet. Comment lui signaler que tu prends le quart ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -264,7 +264,7 @@ Faire clignoter la lampe trois fois | Donner deux pressions sur le poignet | Fra
 
 Preuve retenue · **Donner deux pressions sur le poignet**. Kei referme la main sur la strie puis rend les deux pressions. Tu as repris son quart sans desserrer le verrou.
 
-> Kei présente son poignet, puis les deux lamelles. Elle laisse le joueur retrouver la strie du pouce.
+> Kei te présente sa lamelle striée. De l’autre main, elle tient toujours le verrou.
 
 **Issue 1 · Inscrire les deux noms.** Kei entaille sa marque à la suite de celle d’Ush sur le dos de la chaise. À la prochaine relève, Rhel voit qui a porté le poids du verrou cette nuit-là. Souvenir inscrit au mémorial · *Relevé des deux marques de veille*.
 
@@ -302,7 +302,7 @@ Preuve retenue · **Donner deux pressions sur le poignet**. Kei referme la main 
 
 ### Ce que le masque a enregistré
 
-1. Un crâne lourd oscille sur une chaîne. Dans sa mâchoire, trois dents matent la lumière alors que la quatrième renvoie le feu de l’atelier. [Image 1](../../../public/game/last-looks/regard-23-1.webp)
+1. Un crâne lourd oscille sur une chaîne. Trois dents restent ternes. Sur la quatrième glisse un éclat du feu de l’atelier. [Image 1](../../../public/game/last-looks/regard-23-1.webp)
 2. Rauk gratte la quatrième dent. Elle roule sur l’établi en tintant comme une rondelle. Il regarde le moule de transport marqué du signe de Tesh. [Image 2](../../../public/game/last-looks/regard-23-2.webp)
 3. Un support cède. Rauk repousse du coude un petit crâne noir hors de la chute. Le grand crâne brise le socle et le champ s’éteint. [Image 3](../../../public/game/last-looks/regard-23-3.webp)
 
@@ -381,7 +381,7 @@ Preuve retenue · **Le petit crâne noir sauvé de la chute**. Sous le petit cr�
 2. Velh relève le menton. Les étoiles projetées glissent toutes dans le champ. Le point orangé, lui, demeure à la même distance du bord gauche. Une strie s’allume à cet endroit.
 3. L’index de Velh décrit un arc autour de trois étoiles blanches et touche la balise du milieu. Un pan du plafond tombe devant l’optique avant la fin de l’envoi.
 
-**Indice au retrait du masque.** L’éraflure suit l’optique, comme on le vérifie en inclinant le masque au-dessus de la table. Pour retrouver ce que Velh cherchait à transmettre, Kir doit recaler les trois étoiles blanches.
+**Indice au retrait du masque.** Sur l’image, la rayure reste à la même distance du bord gauche. Les trois étoiles blanches, elles, tournent avec la table. Kir peut s’en servir pour reconstruire l’arc de Velh.
 
 ### Enquête et dénouements
 

@@ -7,6 +7,8 @@ import { lastLooksFieldSite } from "./systems/lastLooksFieldSites";
 import { LastLooksDuel } from "./LastLooksDuel";
 import { lastLookDuel } from "./systems/lastLooksDuels";
 import styles from "./LastLooksPanel.module.css";
+import { LastLooksCounterweight } from "./LastLooksCounterweight";
+import { LastLooksHookImprint } from "./LastLooksHookImprint";
 
 export type { LastLooksSector };
 export function useLastLooksAvailable() { return useContext(LastLooksContext) !== null; }
@@ -28,7 +30,7 @@ function phaseLabel(phase?: LookPhase) {
 
 /** A paused optical record remains legible without sound or animation. */
 function MemoryFrame({ quest, frame }: { quest: LookQuest; frame: number }) {
-  const illustrated = ["regard-01", "regard-23", "regard-26"].includes(quest.id);
+  const illustrated = ["regard-01", "regard-15", "regard-23", "regard-26", "regard-37"].includes(quest.id);
   return <figure className={styles.frame} aria-label={`Fragment ${frame + 1} sur 3`}>
     {illustrated && <img key={frame} className={styles.frameArt} src={`/game/last-looks/${quest.id}-${frame + 1}.webp`} alt="" />}
     <div className={styles.readout}>OPTIQUE &nbsp;·&nbsp; {String(frame + 1).padStart(2, "0")} / 03</div>
@@ -158,8 +160,12 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
           {stepIndex === 0 && <blockquote>{quest.dialogue[0]}</blockquote>}
           {!archive && <>{isSurvey && !located ? <LitterSignal onLocated={() => {
             setLocated(true); setMessage("Trois chocs. Une main vous répond sous le plateau.");
-          }} /> : quest.id === "regard-23" && stepIndex === 0
+          }} /> : quest.id === "regard-15" && stepIndex === 1
+            ? <LastLooksHookImprint onFit={() => change("proof", quest.steps[1].feedback)} />
+            : quest.id === "regard-23" && stepIndex === 0
             ? <CompareTeeth onIdentified={() => change("trail", quest.steps[0].feedback)} />
+            : quest.id === "regard-37" && stepIndex === 1
+            ? <LastLooksCounterweight onFit={() => change("proof", quest.steps[1].feedback)} />
             : quest.id === "regard-26" && stepIndex === 1
             ? <PaperLight onRead={() => change("proof", quest.steps[1].feedback)} />
             : <div className={styles.choices}>{quest.steps[stepIndex].options.map((option, i) =>
@@ -180,7 +186,7 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
         {ending >= 0 && <><small>La chronique du clan garde ce geste</small><h3>{quest.endings[ending].action}</h3>
           <p>{quest.endings[ending].result}</p><p className={styles.clue}><small>Trace gardée au mémorial</small>{quest.endings[ending].reward}</p></>}
         {archive && ending < 0 && <p>Pour poursuivre, retrouvez la trace sur place · {quest.site}.</p>}
-        {knownFrames > 0 && <button type="button" className={styles.replay} onClick={() => { setMessage(""); setReplay(0); }}>Revoir les fragments disponibles</button>}
+        {knownFrames > 0 && !(phase === "verdict" && duel) && <button type="button" className={styles.replay} onClick={() => { setMessage(""); setReplay(0); }}>Revoir les fragments disponibles</button>}
         <p role="status" className={styles.response}>{message}</p>
       </>}
     </div>

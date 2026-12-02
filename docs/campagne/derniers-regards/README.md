@@ -41,15 +41,17 @@ Les gestes d’honneur, les décisions propres à ce clan et leurs références 
 
 Les souvenirs, les changements de garde, les restitutions et les autres suites écrites sont consignés dans la chronique de la campagne. Leur matérialisation dans l’inventaire, sur les PNJ et dans le décor relève des scènes de production décrites dans les fiches.
 
-### Trois reconstitutions illustrées
+### Cinq reconstitutions illustrées
 
-Neuf images fixes originales donnent trois plans distincts à chacune de ces enquêtes. Leur légende restitue ce que voit et entend le porteur. Les 37 autres affaires donnent leurs trois fragments en transcription optique. Les décors, animations et partitions de leurs fiches constituent la commande de production pour ces séquences.
+Quinze images fixes originales donnent trois plans distincts à chacune de ces enquêtes. Leur légende restitue ce que voit et entend le porteur. Les 35 autres affaires donnent leurs trois fragments en transcription optique. Les décors, animations et partitions de leurs fiches constituent la commande de production pour ces séquences.
 
 | Affaire | Trois plans | Manipulation en jeu |
 | --- | --- | --- |
 | 01 · La quatrième litière | Les patins du convoi, la toile dans la main d’Ulya, la réponse sous le plateau. | Placer la sonde sur le patin suspendu et frapper trois fois, à son rythme. Le métal et le compteur perceptibles à l’écran confirment le contact. Il faut encore choisir la pièce qui libérera la litière. |
+| 15 · Celui qui portait le crochet | La résine du crâne, la plaquette de Neri, le talon aux trois entailles. | Retourner puis orienter la plaquette contre le cuivre avant de décider du sort de la prise. |
 | 23 · Le poids du faux trophée | La dent qui reflète la forge, la rondelle sur l’établi de Tesh, le petit crâne sauvé de la chute. | Examiner quatre dents, comparer leur éclat et leur timbre, relever l’empreinte de la quatrième pour atteindre le moule de transport. |
 | 26 · Le registre à contre-jour | La main humaine qui tient la page devant Vashu, le coin plié sous le banc, la chaloupe qui heurte le pieu. | Incliner le papier pour relever les onze empreintes. La lecture des noms appartient au passeur ou à la commise. La fenêtre va de 65° à 85°. Confirmer le relevé avant de tester le pli. |
+| 37 · La dent manquante du contrepoids | Le creux poli, la dent qui tombe, la marque en croissant. | Sur un établi, essayer la dent en trois positions près d’un gant vide. Rhi peut ensuite rapprocher sa cicatrice du dernier plan de Korr. |
 
 ### Défendre l’honneur en duel
 
@@ -78,10 +80,12 @@ La campagne mémorise séparément l’identifiant et la dernière action confir
 
 Pour passer du lecteur à la scène complète, commencer par le sauvetage de la quatrième litière. Placer le chariot et ses trois empreintes, installer le patin suspendu au point d’écoute, puis faire porter visiblement le plateau par le cric pendant que le joueur enlève la broche. Faire sortir Ulya et enregistrer la remise au témoin au moment où elle reprend sa marque ou confie le nœud de Teïr à sa maison. Chronométrer séparément l’approche, la lecture, l’intervention et le dénouement. Pour chaque affaire suivante, sa dernière rubrique définit un geste ou un raccord précis à fabriquer et à vérifier sur le terrain.
 
-Les écarts de fidélité se contrôlent sur les captures du masque porté, retiré et présenté au témoin, à taille de jeu. Pour les trois manipulations illustrées, vérifier aussi le mode muet, la petite fenêtre et la continuité de la preuve entre le plan et le geste. Pour une scène longue, reprendre la partie après chaque preuve et après chaque issue sur une campagne distincte. [Fiches employées par le jeu](../../../app/game/data/lastLooks.json) · [Ancres de découverte](../../../app/game/systems/lastLooksFieldSites.ts) · [Duel et constat](../../../app/game/LastLooksDuel.tsx)
+Les écarts de fidélité se contrôlent sur les captures du masque porté, retiré et présenté au témoin, à taille de jeu. Pour les cinq manipulations illustrées, vérifier aussi le mode muet, la petite fenêtre et la continuité de la preuve entre le plan et le geste. Pour une scène longue, reprendre la partie après chaque preuve et après chaque issue sur une campagne distincte. [Fiches employées par le jeu](../../../app/game/data/lastLooks.json) · [Ancres de découverte](../../../app/game/systems/lastLooksFieldSites.ts) · [Duel et constat](../../../app/game/LastLooksDuel.tsx)
 
 ## Parcours vérifiés dans le navigateur
 
 Sur Chromium, trois scènes de campagne ont été montées avec leurs composants de production et des états de départ préparés. Dans les Marches de Cendre, la marche au clavier fait apparaître la découverte à portée. Le terrain attend pendant la consultation. Sur Terre, la trace apparaît en atteignant la case des baobabs en Okavango. Dans le vaisseau, elle apparaît après l’approche, l’amarrage et l’entrée dans le hangar. Dans les trois scènes, la récupération, le premier fragment et le retour au terrain par Échap ont été exercés.
 
 La relecture du cycle a exercé le lecteur et la chronique de production dans dix-huit parcours Chromium, dont neuf à 390 pixels et neuf à 1 280 pixels. Onze quêtes ont été jouées, avec les deux issues des quêtes 06, 08, 10, 27, 29, 32 et 40, les trois manipulations illustrées et les quatre voies de défi. Les dix-huit décisions ont été retrouvées après rechargement. Dans la quête 26, le feuillet tenu à 90° cache les empreintes et à 85° elles deviennent lisibles. Dans les quatre défis, après le geste décisif, seule la clôture de la passe reste accessible. Les tests du catalogue parcourent en plus les deux branches de chacune des quarante quêtes. Le parcours continu depuis une nouvelle campagne et le chronométrage des scènes complètes restent à faire. [Marches de Cendre, découverte depuis le terrain](relecture-marches.webp) · [Lecteur mobile, premier plan au port](relecture-contre-jour.webp)
+
+Les 80 dénouements ont également été parcourus au clavier dans le lecteur sur deux largeurs d’écran (390 et 1 250 px), avec relecture des résultats après rechargement. À Vharuun, une approche depuis un point de sauvegarde a fait apparaître le masque de Keleth au Camp des Trophées. Au Temple, le parcours depuis le conseil a mené à celui de Korr à la deuxième colonne. Sur l’établi, une erreur de placement conserve l’étape. Dans un défi engagé, le joueur retrouve la relecture après le constat de l’issue. [Empreinte de Neri](empreinte-de-neri.webp) · [Établi de Drem](etabli-de-drem.webp)

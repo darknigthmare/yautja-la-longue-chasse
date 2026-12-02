@@ -228,9 +228,9 @@ Preuve retenue · **Le signe est donné, Kett traverse et Sira reçoit le bless�
 
 ### Ce que le masque a enregistré
 
-1. Le regard de Korr suit les dents. Au creux poli de l’une d’elles, quatre petits doigts cherchent un appui pendant que la pierre est encore immobile.
-2. La couronne repart, le pouce reste pris. Korr quitte sa propre prise pour frapper juste sous le creux. La dent roule sur la marche. La main se dégage.
-3. La couronne passe sur le gant de Korr. Avant que sa vue s’éteigne, le masque fixe une cicatrice en croissant au pouce libéré.
+1. Le regard de Korr suit les dents. Au creux poli de l’une d’elles, quatre petits doigts cherchent un appui pendant que la pierre est encore immobile. [Image 1](../../../public/game/last-looks/regard-37-1.webp)
+2. La couronne repart, le pouce reste pris. Korr quitte sa propre prise pour frapper juste sous le creux. La dent roule sur la marche. La main se dégage. [Image 2](../../../public/game/last-looks/regard-37-2.webp)
+3. La couronne passe sur le gant de Korr. Au bord de l’image, le pouce libéré porte l’entaille fraîche que la dent vient d’y laisser. Elle dessine un croissant. [Image 3](../../../public/game/last-looks/regard-37-3.webp)
 
 **Indice au retrait du masque.** La lacune dans la pierre a libéré une main. L’usure du creux est plus ancienne que la cassure.
 
@@ -246,21 +246,23 @@ Le fond poli où glisse la main | La cassure vive de la dent | Les débris sous 
 
 Preuve retenue · **Le fond poli où glisse la main**. Les stries suivent une prise de main habituelle, interrompue au bord cassé.
 
-**2. Replacer.** Drem te donne une reproduction de la dent. Quelle position restitue le danger ?
+**Manipulation jouable.** Couronne calée, poser la dent légère sur l’un des trois appuis de l’établi et éprouver le contact avec le gant vide. L’arête de la dent doit rejoindre la fente du pouce sous le creux poli.
+
+**2. Replacer.** Drem cale la couronne du Temple et pose un gant d’apprenti vide sur l’établi. À quel emplacement la dent de rechange rejoint-elle la fente du pouce ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Au-dessus de la barre haute | Sur la marche la plus basse | Sous le creux poli quand la couronne repart
+Au-dessus de la barre haute | Sur la marche la plus basse | Sous le creux poli, au bord de la cassure
 
-Preuve retenue · **Sous le creux poli quand la couronne repart**. À plat, mécanisme calé, la reproduction vient buter contre le pouce du gant vide. Le bord de sa fente s’aligne sur la cassure de la pierre.
+Preuve retenue · **Sous le creux poli, au bord de la cassure**. Sur l’établi, la dent épouse la cassure. Son arête vient contre la fente du gant vide, exactement à la place du pouce dans le dernier plan.
 
-**3. Reconnaître.** Quel détail du dernier regard Rhi peut-elle retrouver sur sa propre main ?
+**3. Reconnaître.** Quelle trace Rhi garde-t-elle de la blessure visible dans le dernier regard de Korr ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 La longueur du gant de Korr | La cicatrice en croissant sur son pouce | Le nombre de marches du temple
 
-Preuve retenue · **La cicatrice en croissant sur son pouce**. Rhi retourne son pouce dans sa paume puis le montre à Drem. Le croissant de peau claire occupe la même place dans le regard de Korr.
+Preuve retenue · **La cicatrice en croissant sur son pouce**. Rhi tourne son pouce vers Drem. La cicatrice claire dessine le même croissant que l’entaille fraîche sur l’enregistrement.
 
 > Rhi — Quand je referme ce pouce, il tire encore. Donne-moi la pierre à mesurer.
 
@@ -286,7 +288,7 @@ Preuve retenue · **La cicatrice en croissant sur son pouce**. Rhi retourne son 
 
 **Partition sonore.** Roue sourde sur pierre, son clair de la seule dent qui chute.
 
-**Prochaine scène de terrain.** Polir le fond du creux et garder la cassure à vif. Caler la couronne pour l’essai avec un gant vide. À la restitution, cadrer la cicatrice que Rhi montre de sa propre main. L’appui qu’elle retaille avec Drem doit rester hors de la course des dents.
+**Prochaine scène de terrain.** Animer la remise en place du dispositif dans la salle et les deux héritages possibles de Korr. Rhi présente elle-même son appui fixe à la cohorte.
 
 ## 38 · La coque sans ombre
 

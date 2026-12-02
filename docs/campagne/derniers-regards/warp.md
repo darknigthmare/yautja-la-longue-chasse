@@ -6,7 +6,7 @@ Examiner les traces pendant le voyage actif dans la branche temporelle indiquée
 
 **Warp W-01 · quais et corniche du fjord** · 20 à 30 min visées en scène complète. Ancre terrain `W-01`. Identifiant de sauvegarde `regard-25`.
 
-**Découverte.** Au jusant, un biomasque apparaît dans une nasse sous les quais. Khejj y a laissé une attache de son harnais. Son passage a mis en tension la ligne d’un pêcheur juste au-dessus d’une poche d’air. Sanna a déjà couché sa barque le long du quai.
+**Découverte.** Au jusant, un biomasque apparaît dans une nasse sous les quais. Deux traits de sel traversent sa visière. Une fibre du harnais de Khejj reste tendue entre la nasse et un pieu. Sanna a déjà rangé sa barque le long du quai.
 
 **Porteur.** Khejj, éclaireur du fjord.
 
@@ -22,7 +22,7 @@ Examiner les traces pendant le voyage actif dans la branche temporelle indiquée
 
 ### Enquête et dénouements
 
-> Sanna, depuis sa barque — Cinq avirons là-haut. Je tiens le sixième !
+> Sanna, depuis sa barque — Cinq avirons là-haut. Qui tient le sixième ?
 
 **1. Compter.** Qu’est-ce qui explique l’ombre surnuméraire ?
 
@@ -32,7 +32,7 @@ Une seconde barque | L’aviron dressé sous le quai | Le reflet de la lanterne
 
 Preuve retenue · **L’aviron dressé sous le quai**. La pagaie se déplace à contre-courant. Quelqu’un la manœuvre.
 
-**2. Se placer.** Depuis quelle hauteur suivre l’aviron de Sanna sans émerger devant la barque ?
+**2. Se placer.** D’où repérer la fente par laquelle passe l’aviron avant de se glisser sous le quai ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -50,7 +50,7 @@ Preuve retenue · **L’aviron dressé**. Tu décroches le fil yautja. À prése
 
 > Alrek, par liaison de masque — Deux volets. Sous le pieu de gauche, je vois ton fil.
 
-**Issue 1 · Effacer les traces du seuil.** À couvert, tu reprends les fibres du harnais jusque sur la corniche. Sanna prévoit le prochain jusant au moyen de sa lanterne. Elle n’a vu que l’aviron pivoter dans ses mains. Souvenir inscrit au mémorial · *Relevé de la lanterne*.
+**Issue 1 · Effacer les traces du seuil.** À couvert, tu retires les fibres du harnais jusque sur la corniche, puis tu franchis le seuil avec le masque. En contrebas, Sanna enveloppe le pêcheur dans une toile. Souvenir inscrit au mémorial · *Relevé de la lanterne*.
 
 **Issue 2 · Ramener le nœud de la nasse au clan.** Ta griffe délie le nœud qui retenait le harnais. Tu emportes le brin noué et le masque en franchissant le seuil. Sanna garde sa nasse, sa barque et son aviron. Souvenir inscrit au mémorial · *Nœud de retour du fjord*.
 
@@ -113,7 +113,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Éclairer la tranche du livre | Poser la page sur une planche | Lever la feuille devant le soleil
 
-Preuve retenue · **Lever la feuille devant le soleil**. Entre 65° et 85°, onze empreintes et une indication de rendez-vous ressortent au soleil rasant. Le passeur humain reconnaît cette indication.
+Preuve retenue · **Lever la feuille devant le soleil**. Au soleil rasant, onze empreintes ressortent entre les lignes. Depuis l’autre bord de la chaloupe, le passeur d’Inés reconnaît aussi la marque du rendez-vous.
 
 **3. Replier.** Le passeur d’Inés reconnaît son signal depuis l’autre bord de la chaloupe. Quel geste restituer avant de te retirer à couvert ?
 
@@ -123,7 +123,7 @@ Déchirer la marge basse | Plier le coin supérieur en triangle | Retourner le r
 
 Preuve retenue · **Plier le coin supérieur en triangle**. En retrouvant le triangle à sa place, le passeur présente le coin plié à Inés. Elle monte à bord et mène la chaloupe au rendez-vous qu’elle avait fixé.
 
-> Hek, dans la liaison du masque — Sa voile approche. Retire ta griffe du banc avant qu’elle accoste.
+> Hek, dans ton masque — Sa voile approche. Garde le banc entre elle et toi.
 
 **Issue 1 · Remettre le feuillet à la commise.** Sous le banc convenu, Inés reprend le feuillet. Elle choisit avec les proches quels noms dire au port. Pendant que le passeur écarte la chaloupe du quai, tu ramènes le biomasque à Hek. Souvenir inscrit au mémorial · *Empreinte du coin plié*.
 
@@ -199,7 +199,7 @@ Preuve retenue · **Passage couché vers l’eau**. Tu restes en amont du passag
 
 **Issue 1 · Faire constater le passage à Ona.** Tu t’écartes avec le masque et la ligature. Depuis le saule, Ona suit des yeux le jeune jusqu’à l’adulte et fait signe aux siens. Esh reproduit le nœud défait sur un brin du clan. Souvenir inscrit au mémorial · *Tresse dénouée du passage d’Ona*.
 
-**Issue 2 · Rendre la corne à la terre.** Tu enfouis l’éclat au pied du saule et reprends la tresse de Tarrek. Quand la meute demande à voir sa prise, tu ouvres la paume vide et montres où la petite trace rejoint les grandes. Tu emportes la tresse et le biomasque au seuil. Souvenir inscrit au mémorial · *Empreinte de la petite corne*.
+**Issue 2 · Rendre la corne à la terre.** Tu réunis les deux éclats de corne au pied du saule et reprends la tresse de Tarrek. Quand la meute demande à voir sa prise, tu ouvres ta paume vide. Esh leur montre l’endroit où les petites traces rejoignent les grandes. Tu emportes la tresse et le biomasque au seuil. Souvenir inscrit au mémorial · *Empreinte de la petite corne*.
 
 ### Mise en scène et production
 
