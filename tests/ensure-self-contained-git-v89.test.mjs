@@ -271,12 +271,12 @@ test('same-volume, escaped and exact .git mounts are refused by actual mount par
 test('shared metadata, grafts and packed replacement refs are refused',linux,async t=>{
   for(const marker of ['worktrees','modules']){
     const f=await fixture(t);await fs.mkdir(path.join(f.root,'.git',marker));
-    await assert.rejects(normalize(f),/shared, replaced, grafted or locked/);
+    await assert.rejects(normalize(f),new RegExp('shared, replaced, grafted or locked Git metadata: '+marker+'$'));
     assert.deepEqual(await fs.readFile(f.alternate),f.originalPointer);
   }
   {
     const f=await fixture(t);await fs.writeFile(path.join(f.root,'.git','info','grafts'),'');
-    await assert.rejects(normalize(f),/shared, replaced, grafted or locked/);
+    await assert.rejects(normalize(f),/shared, replaced, grafted or locked Git metadata: info\/grafts$/);
   }
   {
     const f=await fixture(t);await git(f.root,['replace',f.sha,(await git(f.root,['rev-parse','HEAD~1'])).trim()]);
