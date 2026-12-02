@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "release": "20261202",
+  "domain": "Supplementary Homeworld ritual props and maintenance stock",
+  "completeRecipe": false,
+  "status": "FAIL",
+  "phase": "after",
+  "baseUrl": "http://127.0.0.1:3105",
+  "selectedScenarios": [
+    "rites-east",
+    "maintenance"
+  ],
+  "fullSelection": false,
+  "expectedFixtures": 4,
+  "expectedCaptures": 4,
+  "sourceCommit": "a0c2bd1b9dd513af42ba9c7c5c1a7df9ebbfae67",
+  "appSourceCommit": "8f44699accd997365b04ef0f334b73c91159aa1f",
+  "overlayScope": "Only this additional QA driver differs from the frozen application; runtime modules and native art remain from appSourceCommit.",
+  "production": {
+    "mode": "development",
+    "runtimeCommit": "8f44699accd997365b04ef0f334b73c91159aa1f",
+    "buildId": null,
+    "servedBuilds": [
+      {
+        "scenario": "rites-east",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "rites-east",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "rites-east-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "rites-east-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "maintenance",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "maintenance",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "maintenance-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "maintenance-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      }
+    ]
+  },
+  "driver": {
+    "file": "scripts/qa-homeworld-prop-details-20261202.mjs",
+    "bytes": 21074,
+    "sha256": "6eb515074bb5de9aa1362ea8dccb81d973d2483f608d6151fe9e99fc4a1a1ee1",
+    "status": "present"
+  },
+  "invocation": {
+    "command": "node scripts/qa-homeworld-prop-details-20261202.mjs",
+    "environment": {
+      "YAUTJA_QA_MODE": "development",
+      "YAUTJA_QA_BASE_URL": "http://127.0.0.1:3105",
+      "YAUTJA_QA_BUILD_ID": null,
+      "YAUTJA_QA_RUNTIME_COMMIT": "8f44699accd997365b04ef0f334b73c91159aa1f",
+      "YAUTJA_GEOMETRY_PHASE": "after",
+      "YAUTJA_GEOMETRY_OUTPUT": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-homeworld-geometry-20261202/after",
+      "YAUTJA_GEOMETRY_SCENARIOS": "rites-east,maintenance"
+    }
+  },
+  "scope": "Supplementary renderer evidence at rites-east and maintenance on desktop and touch viewports. This separate QA-only overlay does not replace the frozen full geometry recipe. When selected, the lift journey plays native boarding, arrival, walking off and back, return, and ordinary Continue on both viewports. The initial completed First Tracks campaign and each camera are explicit fixtures, not a played campaign or travel between cameras. Lift interaction uses actual touchscreen taps on the mobile viewport, and its lower landing also checks a held trusted touch and return. Route steering uses real keyboard controls. Only subsequent real UI movement is measured. PNGs need independent visual inspection; this report cannot certify 1:1 canon fidelity.",
+  "sourceObservationScope": "Targeted local scene/depth/wall/lift sources, model fixture and this driver are fingerprinted before and after. The exact source commit is recorded separately. Native Vite runs remain development evidence; no full production certificate is claimed.",
+  "sourceBefore": [
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "bytes": 27275,
+      "sha256": "1b1fb8208e7d11c289b9ee5c364cb39f5dc02341503ef6e78c139c42acd4c9fd",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldWorldV77.ts",
+      "bytes": 37071,
+      "sha256": "d86a4790b7d9bcb723f96b7ac0dee614af1f55fbc584a31f48b9265551a6877c",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldVisualLayersV78.ts",
+      "bytes": 1613,
+      "sha256": "105bf2abd131189299676bd770f490c6e7a1d30b026896b4eb53ca59f5a34320",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftCabinV82.ts",
+      "bytes": 2462,
+      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldNaturalRockFacesV112.ts",
+      "bytes": 4188,
+      "sha256": "b1a4fab55394f022a4c5a7b45c69bcb3a7c2e940a0bef5fafce9bb2f1f17f033",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldRetainingAssembliesV82.ts",
+      "bytes": 5620,
+      "sha256": "d8ad6e047c97d49387401613840cffc707f5f24c4ed3fbf88684fcb6752ed9d2",
+      "status": "present"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411",
+      "status": "present"
+    },
+    {
+      "file": "scripts/qa-homeworld-prop-details-20261202.mjs",
+      "bytes": 21074,
+      "sha256": "6eb515074bb5de9aa1362ea8dccb81d973d2483f608d6151fe9e99fc4a1a1ee1",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.tsx",
+      "bytes": 6927,
+      "sha256": "6882b7005ec501308e41bd0ce82b5543d6843b9a7f6ee9a99672e7df042b4b8a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.module.css",
+      "bytes": 799,
+      "sha256": "94d8e02aef3793dff73e7a438dabc25476f7aa1252a492c9bd5820582e3c4992",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldBackdropV81.ts",
+      "bytes": 6354,
+      "sha256": "eb1136c11bd114bd726c69af139f7cf3536c63ec95fca7dc8ea8e3eadbf7f436",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldFoundationFaces.ts",
+      "bytes": 4038,
+      "sha256": "3a26507e9e23ea1f4332705badd4ff5af002c64f6dade91db780c98b7dcfb121",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftPaintV82.ts",
+      "bytes": 2237,
+      "sha256": "704740ba99d26b0e95f45c38473b095475dd36bda67b46b3806c5e8cd884f862",
+      "status": "present"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "bytes": 27275,
+      "sha256": "1b1fb8208e7d11c289b9ee5c364cb39f5dc02341503ef6e78c139c42acd4c9fd",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldWorldV77.ts",
+      "bytes": 37071,
+      "sha256": "d86a4790b7d9bcb723f96b7ac0dee614af1f55fbc584a31f48b9265551a6877c",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldVisualLayersV78.ts",
+      "bytes": 1613,
+      "sha256": "105bf2abd131189299676bd770f490c6e7a1d30b026896b4eb53ca59f5a34320",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftCabinV82.ts",
+      "bytes": 2462,
+      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldNaturalRockFacesV112.ts",
+      "bytes": 4188,
+      "sha256": "b1a4fab55394f022a4c5a7b45c69bcb3a7c2e940a0bef5fafce9bb2f1f17f033",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldRetainingAssembliesV82.ts",
+      "bytes": 5620,
+      "sha256": "d8ad6e047c97d49387401613840cffc707f5f24c4ed3fbf88684fcb6752ed9d2",
+      "status": "present"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411",
+      "status": "present"
+    },
+    {
+      "file": "scripts/qa-homeworld-prop-details-20261202.mjs",
+      "bytes": 21074,
+      "sha256": "6eb515074bb5de9aa1362ea8dccb81d973d2483f608d6151fe9e99fc4a1a1ee1",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.tsx",
+      "bytes": 6927,
+      "sha256": "6882b7005ec501308e41bd0ce82b5543d6843b9a7f6ee9a99672e7df042b4b8a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.module.css",
+      "bytes": 799,
+      "sha256": "94d8e02aef3793dff73e7a438dabc25476f7aa1252a492c9bd5820582e3c4992",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldBackdropV81.ts",
+      "bytes": 6354,
+      "sha256": "eb1136c11bd114bd726c69af139f7cf3536c63ec95fca7dc8ea8e3eadbf7f436",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldFoundationFaces.ts",
+      "bytes": 4038,
+      "sha256": "3a26507e9e23ea1f4332705badd4ff5af002c64f6dade91db780c98b7dcfb121",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftPaintV82.ts",
+      "bytes": 2237,
+      "sha256": "704740ba99d26b0e95f45c38473b095475dd36bda67b46b3806c5e8cd884f862",
+      "status": "present"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "rites-east",
+      "point": {
+        "x": 4039.7545161008065,
+        "y": 849.0392640201616
+      },
+      "levelId": "+1",
+      "width": 1440,
+      "height": 1050,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "rites-east-touch",
+      "point": {
+        "x": 4039.7545161008065,
+        "y": 849.0392640201616
+      },
+      "levelId": "+1",
+      "width": 390,
+      "height": 844,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "maintenance",
+      "point": {
+        "x": 4350,
+        "y": 2940
+      },
+      "levelId": "-1A",
+      "width": 1440,
+      "height": 1050,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "maintenance-touch",
+      "point": {
+        "x": 4350,
+        "y": 2940
+      },
+      "levelId": "-1A",
+      "width": 390,
+      "height": 844,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    }
+  ],
+  "responses": [
+    {
+      "scenario": "rites-east",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "rites-east",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "rites-east-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "rites-east-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "maintenance",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "maintenance",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "maintenance-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "maintenance-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "all declared camera checkpoints complete",
+      "status": "FAIL",
+      "detail": [
+        {
+          "scenario": "rites-east",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        },
+        {
+          "scenario": "rites-east-touch",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        },
+        {
+          "scenario": "maintenance",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        },
+        {
+          "scenario": "maintenance-touch",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "rites-east-failed-state.png",
+      "bytes": 1716172,
+      "sha256": "62c7db4fa548cda07e4000b68636e6a5f98c3cd5b42dcbce3f078f42d4fe8a38",
+      "failureState": true
+    },
+    {
+      "file": "rites-east-touch-failed-state.png",
+      "bytes": 354295,
+      "sha256": "bcca6e0746478461877daa4bf0a0ad9c82c2d3fb01d739b42a390019a9318583",
+      "failureState": true
+    },
+    {
+      "file": "maintenance-failed-state.png",
+      "bytes": 1715480,
+      "sha256": "8648a655cdf4d35b4732b43783549a1e4b5253c69038154c1a31a1420e27910a",
+      "failureState": true
+    },
+    {
+      "file": "maintenance-touch-failed-state.png",
+      "bytes": 354253,
+      "sha256": "0e55a2fe47f9669623ce5798ca2511c556eaceb2b9a576d937b1a0733f159e50",
+      "failureState": true
+    }
+  ],
+  "scenarioFailures": [
+    {
+      "scenario": "rites-east",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    },
+    {
+      "scenario": "rites-east-touch",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    },
+    {
+      "scenario": "maintenance",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    },
+    {
+      "scenario": "maintenance-touch",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [
+    {
+      "scenario": "rites-east",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "workerErrors": [],
+  "requestsFailed": [],
+  "httpErrors": [],
+  "failure": {
+    "message": "all declared camera checkpoints complete",
+    "stack": "AssertionError [ERR_ASSERTION]: all declared camera checkpoints complete\n    at check (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-homeworld-prop-details-20261202.mjs:52:83)\n    at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-homeworld-prop-details-20261202.mjs:167:2"
+  }
+}
