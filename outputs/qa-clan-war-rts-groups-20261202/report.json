@@ -1,0 +1,131 @@
+{
+  "sourceCommit": "551357eba8fc547a42eeb67c42f98fbf73e2a474",
+  "scope": "Native group-order component, real V115 simulation and serializer; in-memory fixture, no GameClient or archive-fence claim.",
+  "humanArtReview": "not-recorded",
+  "canonicalOneToOne": "not-certified",
+  "checks": [
+    {
+      "name": "desktop: four actual source-budgeted teams are selected",
+      "status": "PASS",
+      "detail": {
+        "teams": [
+          "W115-TEAM-01",
+          "W115-TEAM-02",
+          "W115-TEAM-03",
+          "W115-TEAM-04"
+        ]
+      }
+    },
+    {
+      "name": "desktop: fractional coordinates are refused before confirmation",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: one group confirmation installs four distinct destinations without an extra tick or RAV debit",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: next real tactical tick moves the ordered formations one cell at most",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: native serializer roundtrip preserves the real group orders",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: group defence refers to actual current positions without free movement",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: read-only group controls cannot confirm or alter the field",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: controls and route preview fit the viewport",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: four actual source-budgeted teams are selected",
+      "status": "PASS",
+      "detail": {
+        "teams": [
+          "W115-TEAM-01",
+          "W115-TEAM-02",
+          "W115-TEAM-03",
+          "W115-TEAM-04"
+        ]
+      }
+    },
+    {
+      "name": "touch-320: fractional coordinates are refused before confirmation",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: one group confirmation installs four distinct destinations without an extra tick or RAV debit",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: next real tactical tick moves the ordered formations one cell at most",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: native serializer roundtrip preserves the real group orders",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: group defence refers to actual current positions without free movement",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: read-only group controls cannot confirm or alter the field",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: controls and route preview fit the viewport",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "No browser page errors",
+      "status": "PASS",
+      "detail": {}
+    }
+  ],
+  "captures": [
+    {
+      "path": "desktop-confirmed-native-group.png",
+      "sha256": "b73af3045ad143de7f5c90c4525f260d46dd9009eeb8f1857ba4409cf8c27d93",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "touch-320-confirmed-native-group.png",
+      "sha256": "8febdd9a91f2b6fc2724df30ad1b938387106de52196043254b71e661f49f590",
+      "viewport": {
+        "name": "touch-320",
+        "width": 320,
+        "height": 740
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

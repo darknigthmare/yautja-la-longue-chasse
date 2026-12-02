@@ -1,0 +1,89 @@
+{
+  "schema": 152,
+  "runKind": "actual V115 RTS in two cooperating Chromium tabs",
+  "artOneToOneApproved": 0,
+  "otherDevicesTested": false,
+  "cloudTested": false,
+  "fullGameClientTested": false,
+  "nativeAssets": [
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-empty.png",
+      "bytes": 1026401,
+      "sha256": "debcde50c31a3e5cf3eb5cf4f57de77a3f344651bd8e53f4d744966889869097"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06-left.png",
+      "bytes": 2214696,
+      "sha256": "402d04833160683162f42f44baddc7793650c8d7935da4e38fe0ebe0ff5cead4"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06.png",
+      "bytes": 2174626,
+      "sha256": "a893fccf7912c25fcc3d876adaacb638a73877cb4fc3a572c98d0ee5f79502de"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-active.png",
+      "bytes": 566002,
+      "sha256": "eb1ce7b5d03d7c4d3e99be48b2a7c5b011b2d273233a2bc770000cd5acfcf610"
+    }
+  ],
+  "nativeHttpErrors": [],
+  "checks": [
+    {
+      "name": "Two actual V115 panels mount with one independent V6 archive",
+      "status": "PASS",
+      "detail": {
+        "tabs": 2
+      }
+    },
+    {
+      "name": "Real RTS auto-start activates genuine realtime combat and spends RAV once",
+      "status": "PASS",
+      "detail": {
+        "serial": 1,
+        "target": "W3-K02",
+        "team": "W115-TEAM-01",
+        "rav": 119
+      }
+    },
+    {
+      "name": "Realtime RTS timer cannot write even one tick while sibling holds Web Lock",
+      "status": "PASS",
+      "detail": {
+        "frozenTick": 0,
+        "durationMs": 2500
+      }
+    },
+    {
+      "name": "After lock release RTS advances from same run and keeps exact initial RAV debit",
+      "status": "PASS",
+      "detail": {
+        "serial": 1,
+        "fromTick": 0,
+        "toTick": 1,
+        "reports": 0
+      }
+    },
+    {
+      "name": "Switching to alternating orders persists with the same RTS mission",
+      "status": "PASS",
+      "detail": {
+        "mode": "rts",
+        "realtime": false
+      }
+    },
+    {
+      "name": "Stale RTS tab reloads authoritative alternating-mode archive without reset",
+      "status": "PASS",
+      "detail": {
+        "sameArchive": true
+      }
+    }
+  ],
+  "sourceSha": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+  "mode": "rts",
+  "target": "W3-K02",
+  "team": "W115-TEAM-01",
+  "campaingSaveUnchanged": true,
+  "errors": []
+}
