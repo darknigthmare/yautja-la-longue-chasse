@@ -182,6 +182,73 @@ try{
   const final=await archive(page);assert.equal(final.rav,startingRav);assert.equal(final.serial,serial);assert.equal(final.reports.length,0);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),campaignKey),originalCampaign);
   pass(viewport.name+": actual suspension, page reload and resume preserve position, HP, run, equipment and single RAV debit",{runId,sequence:continued.sequence,rav:startingRav,campaignSha256,nativeMissionCompleted:false});
+  // Deliberately queue a genuine archive writer behind a real, read-only-in-effect
+  // IDB readwrite transaction, then let native blur deliver a checkpoint while busy.
+  // This is a bounded local concurrency probe, not a remote multiplayer simulation.
+  await paused.getByRole("button",{name:"Reprendre",exact:true}).click();await paused.waitFor({state:"hidden"});
+  await page.waitForTimeout(120);
+  const beforeRecruitModal=await hero(page);
+  await ops(page).locator('[data-war-command="recruitment"]').click();
+  const recruitment=page.getByRole("dialog",{name:"Renforts de clan",exact:true});await recruitment.waitFor();
+  await waitCheckpoint(page,beforeRecruitModal.sequence);
+  const recruitChoice=recruitment.getByRole("combobox",{name:"Former un nouveau détachement",exact:true});
+  await recruitChoice.selectOption("W3-U09");
+  const optionText=await recruitChoice.locator('option:checked').innerText();
+  const priceMatch=/·\s*(\d+)\s*RAV\s*$/.exec(optionText);assert(priceMatch,"Real source recruitment cost must be visible");
+  const recruitPrice=Number(priceMatch[1]),beforeRecruit=await archive(page);
+  assert.equal((beforeRecruit.pendingRecruits??[]).length,0);
+  assert(beforeRecruit.rav>=recruitPrice);
+  const queuedSequence=beforeRecruit.active.hero.sequence,queuedSnapshot=structuredClone(beforeRecruit.active.hero.checkpoint.snapshot);
+  const heldAt=await page.evaluate(()=>new Promise((resolve,reject)=>{
+    const request=indexedDB.open("yautja.clan-war.v94.fences");
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>{
+      const db=request.result,transaction=db.transaction("intents","readwrite"),store=transaction.objectStore("intents");
+      let active=true,started=false;
+      transaction.onerror=()=>reject(transaction.error);
+      transaction.onabort=()=>reject(transaction.error??new Error("QA IDB read lock aborted"));
+      transaction.oncomplete=()=>db.close();
+      window.__releaseNativeArchiveProbe=()=>{active=false;delete window.__releaseNativeArchiveProbe;};
+      const read=()=>{
+        const get=store.get("__qa_native_archive_read_only_probe__");
+        get.onerror=()=>reject(get.error);
+        get.onsuccess=()=>{if(!started){started=true;resolve(Date.now());}if(active)read();};
+      };read();
+    };
+  }));
+  let otherTab;
+  try{
+    await recruitment.getByRole("button",{name:/^Recruter ·/}).click();
+    assert.equal(((await archive(page)).pendingRecruits??[]).length,0,"The actual recruitment writer must still await the held IDB transaction");
+    otherTab=await context.newPage();await otherTab.bringToFront();
+    await page.evaluate(()=>{if(typeof window.__releaseNativeArchiveProbe!=="function")throw new Error("Missing real IDB holder");window.__releaseNativeArchiveProbe();});
+    const heldFor=await page.evaluate(start=>Date.now()-start,heldAt);
+    assert(heldFor<1500,"Release the real IDB transaction before the production writer timeout");
+    await page.bringToFront();
+    await page.waitForFunction(({key,sequence})=>{
+      const raw=JSON.parse(localStorage.getItem(key)||"null"),world=raw?.payload??raw;
+      return world?.pendingRecruits?.length===1&&world.active?.hero?.sequence>sequence;
+    },{key,sequence:queuedSequence});
+    const afterRecruit=await archive(page),order=afterRecruit.pendingRecruits[0];
+    assert.equal(order.unitId,"W3-U09");assert.equal(order.paidRav,recruitPrice);
+    assert.equal(afterRecruit.rav,beforeRecruit.rav-recruitPrice);
+    assert.equal(afterRecruit.active.hero.runId,runId);assert.deepEqual(afterRecruit.active.hero.hunter,hunter);
+    assert(afterRecruit.active.hero.sequence>queuedSequence,"Native blur checkpoint must survive the occupied local writer");
+    assert(afterRecruit.active.hero.elapsed>=beforeRecruit.active.hero.elapsed);
+    assert.deepEqual(afterRecruit.active.hero.checkpoint.snapshot.checkpoint.player,queuedSnapshot.checkpoint.player);
+    assert.equal(afterRecruit.reports.length,0);
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),campaignKey),originalCampaign);
+    await page.waitForTimeout(150);const stableRecruit=await archive(page);
+    assert.equal(stableRecruit.pendingRecruits.length,1);assert.equal(stableRecruit.rav,beforeRecruit.rav-recruitPrice);
+    await shot(page,viewport.name+"-native-queued-checkpoint",recruitment);
+    pass(viewport.name+": a real recruitment writer queued by IDB preserves the later native blur checkpoint and one debit",{runId,heldForMs:heldFor,recruitedUnit:order.unitId,paidRav:recruitPrice,sequenceBefore:queuedSequence,sequenceAfter:afterRecruit.active.hero.sequence,scope:"Actual local Web Lock/IDB/UI only; no terminal native result or remote MP."});
+  }finally{
+    await page.evaluate(()=>window.__releaseNativeArchiveProbe?.()).catch(()=>{});
+    await otherTab?.close();
+  }
+  await recruitment.getByRole("button",{name:"Fermer : Renforts de clan",exact:true}).click();
+  await paused.waitFor();await paused.getByRole("button",{name:"Suspendre et sauvegarder",exact:true}).click();
+  await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).active.hero.suspended===true,key);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,"Native component host overflows viewport");
   scenarioRecords.push({viewport,campaignSha256,runId,operationId,startingRav,serial,savedSequence:saved.sequence,resumedSequence:continued.sequence,fixture:"synthetic-read-only-save",nativeCompletionQualified:false});
   await context.close();

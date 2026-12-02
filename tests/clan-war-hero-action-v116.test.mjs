@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {build} from "esbuild";
+import {build,transformSync} from "esbuild";
+import {readFile} from "node:fs/promises";
 
 const bundle=await build({
   stdin:{contents:"export * from './app/game/systems/clanWarHeroActionV116'; export * from './app/game/systems/clanWarHeroContractV116'; export * from './app/game/systems/clanWarOperationsV115'; export * from './app/game/systems/clanWarBibleV6'; export {defaultSave} from './app/game/save';",resolveDir:process.cwd()},
@@ -178,3 +179,64 @@ test("legacy tactical saves have no action field and remain round-trip compatibl
   assert(restored);assert.equal(restored.active.hero,undefined);
   assert.equal(api.commandWarHeroActionV116(restored,{...identity({...restored,active:{...restored.active,hero:{runId:"no-run",sequence:0}}}),type:"death"},rules).accepted,false);
 });
+
+/** Execute the actual parent writer in its explicit in-memory mode.
+ * This exercises its await/ownership path, not IndexedDB or a server lock.
+ * The browser case separately delays the real IDB fence without replacing it. */
+const parentSource=await readFile("app/game/ClanWarOperationsV115.tsx","utf8");
+const writerStart=parentSource.indexOf("  async function writeV115(");
+const writerEnd=parentSource.indexOf("\n\n  async function persistWorld",writerStart);
+assert(writerStart>=0&&writerEnd>writerStart,"The actual parent writer must be identifiable");
+const writerFunction=parentSource.slice(writerStart,writerEnd);
+const controllerCode=transformSync(`export function createMemoryWriter(){
+  const persist=false,writingV115Ref={current:false},mountedV115Ref={current:true},activeV115Ref={current:true};
+  const writeSettledV115Ref={current:Promise.resolve()};
+  const messages=[];
+  const setMessage=value=>messages.push(value),setStorageIssue=value=>messages.push(value),setBlocked=value=>messages.push(value);
+  ${writerFunction}
+  return {write:writeV115,messages,setActive(value){activeV115Ref.current=value;},isWriting(){return writingV115Ref.current;}};
+}`,{loader:"ts",format:"esm",target:"es2022"}).code;
+const {createMemoryWriter}=await import("data:text/javascript;base64,"+Buffer.from(controllerCode).toString("base64"));
+for(const kind of ["checkpoint","death","finish"]){
+  test("the actual in-memory V115 writer retains a native "+kind+" behind a real deferred recruitment",async()=>{
+    let world=begin().world;
+    const controller=createMemoryWriter(),captured=identity(world),ravBefore=world.rav;
+    let release;const delay=new Promise(resolve=>{release=resolve;});
+    let nativeStarted=false,nativeUpdate=null;
+    const recruiting=controller.write(async()=>{
+      await delay;
+      const actual=api.queueWarRecruitmentV115(world,"W3-U09",stamp+1000,rules);
+      assert(actual.accepted,actual.message);world=actual.state;return true;
+    });
+    const native=controller.write(()=>{
+      nativeStarted=true;
+      const command=kind==="checkpoint"?{...captured,type:"checkpoint",payload:syntacticCheckpointFixture(world),now:stamp+2000,suspended:true}:
+        kind==="finish"?{...captured,type:"finish",result:syntheticResult(world)}:{...captured,type:"death"};
+      nativeUpdate=api.commandWarHeroActionV116(world,command,rules);
+      assert(nativeUpdate.accepted,nativeUpdate.message);world=nativeUpdate.state;return true;
+    },true);
+    await Promise.resolve();
+    assert.equal(nativeStarted,false,"The native producer cannot run from a stale pre-recruitment copy");
+    assert.equal(controller.isWriting(),true);
+    let ordinaryRan=false;
+    assert.equal(await controller.write(()=>{ordinaryRan=true;return true;}),false);
+    assert.equal(ordinaryRan,false,"Unrelated commands retain their existing immediate busy refusal");
+    if(kind==="death")controller.setActive(false);
+    release();
+    assert.equal(await recruiting,true);assert.equal(await native,true);
+    assert.equal(nativeStarted,true);
+    assert.equal(controller.isWriting(),false);
+    assert.equal(world.pendingRecruits.length,1,"The queued callback must retain the real preceding recruitment");
+    assert.equal(world.pendingRecruits[0].unitId,"W3-U09");
+    assert.equal(world.rav,ravBefore-rules.units.find(unit=>unit.id==="W3-U09").recruitmentRav);
+    assert(api.readWarOperationsV115(JSON.stringify(world),rules),"The combined actual reducer state must remain readable");
+    if(kind==="checkpoint"){
+      assert.equal(world.active.hero.sequence,1);assert.equal(world.active.hero.suspended,true);
+    }else{
+      assert.equal(world.active,null);assert.equal(world.reports.length,1);
+      assert.equal(world.reports[0].outcome,kind==="death"?"defeat":"victory");
+      if(kind==="death")assert.equal(world.reports[0].woundedIds.length,1);
+    }
+    assert.equal(nativeUpdate.accepted,true);
+  });
+}
