@@ -14,7 +14,7 @@ jobs:
           - label: baseline
             ref: a33d891e63d66c5b61fa9f9d85beb7fd7d695235
           - label: candidate
-            ref: c62ee9ac1a8a7aea9fdc31fc5dceabef66b4af2d
+            ref: eba6cd8f7149a664661d3be2db1679e9e5ebb911
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
