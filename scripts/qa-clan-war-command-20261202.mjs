@@ -204,7 +204,28 @@ async function commandConsoleRoute(label){
  await assertModalKeyboard(forces,label+"/forces");
  await screenshot("command-"+label+"-03-forces.png");
  await forces.getByRole("button",{name:"Fermer : Forces et garnisons",exact:true}).click();await forces.waitFor({state:"hidden"});
- record(label+": permanent deployment shortcut opens actual forces and garrisons",{layout:forcesLayout});
+ await page.waitForFunction(()=>{
+  const focused=document.activeElement;
+  return focused instanceof HTMLButtonElement&&focused.matches('[data-war-room-shortcut="forces"],[data-war-room-action="deployment"],[data-command-open="stations"]')&&
+   Boolean(focused.closest('[data-clan-war-v85="free-profile"]'))&&!focused.closest('dialog:not([open]),[hidden],[inert]')&&focused.getClientRects().length>0;
+ },null,{timeout:5000});
+ const restoredFocus=await page.evaluate(()=>{
+  const focused=document.activeElement;
+  return {name:focused.getAttribute("aria-label")||focused.textContent?.trim(),
+   action:focused.getAttribute("data-war-room-action"),shortcut:focused.getAttribute("data-war-room-shortcut"),open:focused.getAttribute("data-command-open")};
+ });
+ assert.equal(await shell().getAttribute("data-game-screen"),"clan-war");
+ await page.keyboard.press("Tab");await settleFrames();
+ const nextFocus=await page.evaluate(()=>{
+  const focused=document.activeElement,rect=focused?.getBoundingClientRect();
+  return {name:focused?.getAttribute("aria-label")||focused?.textContent?.trim()?.slice(0,100),tag:focused?.tagName,
+   inShell:Boolean(focused?.closest('main.game-shell[data-game-screen="clan-war"]')),
+   hidden:Boolean(focused?.closest('dialog:not([open]),[hidden],[inert]')),
+   visible:Boolean(rect&&rect.width>0&&rect.height>0&&rect.left>=-1&&rect.right<=innerWidth+1&&rect.top>=-1&&rect.bottom<=innerHeight+1)};
+ });
+ assert.notEqual(nextFocus.tag,"BODY",label+": keyboard focus must not fall back to the document body");
+ assert.ok(nextFocus.inShell&&!nextFocus.hidden&&nextFocus.visible,label+": Tab after closing forces must reach a visible live game control "+JSON.stringify(nextFocus));
+ record(label+": permanent deployment shortcut opens actual forces and garrisons",{layout:forcesLayout,restoredFocus,nextFocus});
  const records=warPanel().locator('[data-war-room-action="records"]');
  assert.equal(await records.isVisible(),true);await records.click();await command.waitFor();
  assert.equal(await command.locator('[data-war-room-station="records"]').getAttribute("aria-pressed"),"true");
