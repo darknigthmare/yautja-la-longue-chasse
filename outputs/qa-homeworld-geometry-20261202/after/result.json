@@ -1,0 +1,1352 @@
+{
+  "schemaVersion": 1,
+  "release": "20261202",
+  "domain": "Supplementary ritual east and maintenance cameras",
+  "completeRecipe": false,
+  "status": "PASS_TARGETED_NATIVE_DESKTOP_PARTIAL",
+  "phase": "after",
+  "baseUrl": "http://127.0.0.1:3105",
+  "selectedScenarios": [
+    "rites-east",
+    "maintenance"
+  ],
+  "viewportSelection": "both",
+  "fullSelection": false,
+  "expectedFixtures": 4,
+  "expectedCaptures": 4,
+  "sourceCommit": "a21e11e313260b7a60788c0a29b64c62617a3a96",
+  "appSourceCommit": "d409278b94952086c30d946d10b9d3249c5efe56",
+  "production": {
+    "mode": "development",
+    "runtimeCommit": "d409278b94952086c30d946d10b9d3249c5efe56",
+    "buildId": null,
+    "servedBuilds": [
+      {
+        "scenario": "rites-east",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "rites-east",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "rites-east-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "rites-east-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "maintenance",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "maintenance",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "maintenance-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "maintenance-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      }
+    ]
+  },
+  "driver": {
+    "file": "scripts/qa-homeworld-prop-details-20261202.mjs",
+    "bytes": 21489,
+    "sha256": "f1fd5cb061b1edb324c6061ede34161350987a453e8a1aeb9ff94e998237b976",
+    "status": "present"
+  },
+  "invocation": {
+    "command": "node scripts/qa-homeworld-prop-details-20261202.mjs",
+    "environment": {
+      "YAUTJA_QA_MODE": "development",
+      "YAUTJA_QA_BASE_URL": "http://127.0.0.1:3105",
+      "YAUTJA_QA_BUILD_ID": null,
+      "YAUTJA_QA_RUNTIME_COMMIT": "d409278b94952086c30d946d10b9d3249c5efe56",
+      "YAUTJA_GEOMETRY_PHASE": "after",
+      "YAUTJA_GEOMETRY_OUTPUT": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-homeworld-geometry-20261202/after",
+      "YAUTJA_GEOMETRY_SCENARIOS": "rites-east,maintenance",
+      "YAUTJA_GEOMETRY_VIEWPORTS": "both"
+    }
+  },
+  "scope": "Targeted renderer evidence at the explicitly selected named cameras on desktop and touch viewports; the default runs all eleven cameras. When selected, the lift journey plays native boarding, arrival, walking off and back, return, and ordinary Continue on both viewports. The initial completed First Tracks campaign and each camera are explicit fixtures, not a played campaign or travel between cameras. Lift interaction uses actual touchscreen taps on the mobile viewport, and its lower landing also checks a held trusted touch and return. Route steering uses real keyboard controls. Only subsequent real UI movement is measured. PNGs need independent visual inspection; this report cannot certify 1:1 canon fidelity.",
+  "sourceObservationScope": "Targeted local scene/depth/wall/lift sources, model fixture and this driver are fingerprinted before and after. The exact source commit is recorded separately. Native Vite runs remain development evidence; no full production certificate is claimed.",
+  "sourceBefore": [
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "bytes": 27275,
+      "sha256": "1b1fb8208e7d11c289b9ee5c364cb39f5dc02341503ef6e78c139c42acd4c9fd",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldWorldV77.ts",
+      "bytes": 37071,
+      "sha256": "d86a4790b7d9bcb723f96b7ac0dee614af1f55fbc584a31f48b9265551a6877c",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldVisualLayersV78.ts",
+      "bytes": 1613,
+      "sha256": "105bf2abd131189299676bd770f490c6e7a1d30b026896b4eb53ca59f5a34320",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftCabinV82.ts",
+      "bytes": 2462,
+      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldNaturalRockFacesV112.ts",
+      "bytes": 4188,
+      "sha256": "b1a4fab55394f022a4c5a7b45c69bcb3a7c2e940a0bef5fafce9bb2f1f17f033",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldRetainingAssembliesV82.ts",
+      "bytes": 5620,
+      "sha256": "d8ad6e047c97d49387401613840cffc707f5f24c4ed3fbf88684fcb6752ed9d2",
+      "status": "present"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411",
+      "status": "present"
+    },
+    {
+      "file": "scripts/qa-homeworld-prop-details-20261202.mjs",
+      "bytes": 21489,
+      "sha256": "f1fd5cb061b1edb324c6061ede34161350987a453e8a1aeb9ff94e998237b976",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.tsx",
+      "bytes": 6927,
+      "sha256": "6882b7005ec501308e41bd0ce82b5543d6843b9a7f6ee9a99672e7df042b4b8a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.module.css",
+      "bytes": 799,
+      "sha256": "94d8e02aef3793dff73e7a438dabc25476f7aa1252a492c9bd5820582e3c4992",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldBackdropV81.ts",
+      "bytes": 6361,
+      "sha256": "a33eab6214b2dabe1d85549a469a7329396789214b1fe58fd9117fadd516dcbd",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldFoundationFaces.ts",
+      "bytes": 4038,
+      "sha256": "3a26507e9e23ea1f4332705badd4ff5af002c64f6dade91db780c98b7dcfb121",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftPaintV82.ts",
+      "bytes": 2237,
+      "sha256": "704740ba99d26b0e95f45c38473b095475dd36bda67b46b3806c5e8cd884f862",
+      "status": "present"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "bytes": 27275,
+      "sha256": "1b1fb8208e7d11c289b9ee5c364cb39f5dc02341503ef6e78c139c42acd4c9fd",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldWorldV77.ts",
+      "bytes": 37071,
+      "sha256": "d86a4790b7d9bcb723f96b7ac0dee614af1f55fbc584a31f48b9265551a6877c",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldVisualLayersV78.ts",
+      "bytes": 1613,
+      "sha256": "105bf2abd131189299676bd770f490c6e7a1d30b026896b4eb53ca59f5a34320",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftCabinV82.ts",
+      "bytes": 2462,
+      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldNaturalRockFacesV112.ts",
+      "bytes": 4188,
+      "sha256": "b1a4fab55394f022a4c5a7b45c69bcb3a7c2e940a0bef5fafce9bb2f1f17f033",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldRetainingAssembliesV82.ts",
+      "bytes": 5620,
+      "sha256": "d8ad6e047c97d49387401613840cffc707f5f24c4ed3fbf88684fcb6752ed9d2",
+      "status": "present"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411",
+      "status": "present"
+    },
+    {
+      "file": "scripts/qa-homeworld-prop-details-20261202.mjs",
+      "bytes": 21489,
+      "sha256": "f1fd5cb061b1edb324c6061ede34161350987a453e8a1aeb9ff94e998237b976",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.tsx",
+      "bytes": 6927,
+      "sha256": "6882b7005ec501308e41bd0ce82b5543d6843b9a7f6ee9a99672e7df042b4b8a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.module.css",
+      "bytes": 799,
+      "sha256": "94d8e02aef3793dff73e7a438dabc25476f7aa1252a492c9bd5820582e3c4992",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldBackdropV81.ts",
+      "bytes": 6361,
+      "sha256": "a33eab6214b2dabe1d85549a469a7329396789214b1fe58fd9117fadd516dcbd",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldFoundationFaces.ts",
+      "bytes": 4038,
+      "sha256": "3a26507e9e23ea1f4332705badd4ff5af002c64f6dade91db780c98b7dcfb121",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftPaintV82.ts",
+      "bytes": 2237,
+      "sha256": "704740ba99d26b0e95f45c38473b095475dd36bda67b46b3806c5e8cd884f862",
+      "status": "present"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "rites-east",
+      "point": {
+        "x": 4039.7545161008065,
+        "y": 849.0392640201616
+      },
+      "levelId": "+1",
+      "width": 1440,
+      "height": 1050,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "rites-east-touch",
+      "point": {
+        "x": 4039.7545161008065,
+        "y": 849.0392640201616
+      },
+      "levelId": "+1",
+      "width": 390,
+      "height": 844,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "maintenance",
+      "point": {
+        "x": 4350,
+        "y": 2940
+      },
+      "levelId": "-1A",
+      "width": 1440,
+      "height": 1050,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "maintenance-touch",
+      "point": {
+        "x": 4350,
+        "y": 2940
+      },
+      "levelId": "-1A",
+      "width": 390,
+      "height": 844,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    }
+  ],
+  "responses": [
+    {
+      "scenario": "rites-east",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "rites-east",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "rites-east-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "rites-east-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "maintenance",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "maintenance",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "maintenance-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "maintenance-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "rites-east restores exact declared physical checkpoint",
+      "status": "PASS",
+      "detail": {
+        "expected": {
+          "x": 4039.7545161008065,
+          "y": 849.0392640201616
+        },
+        "actual": {
+          "x": 4040,
+          "y": 849,
+          "level": "+1"
+        }
+      }
+    },
+    {
+      "name": "rites-east restores requested floor",
+      "status": "PASS",
+      "detail": {
+        "levelId": "+1",
+        "actual": {
+          "x": 4040,
+          "y": 849,
+          "level": "+1"
+        }
+      }
+    },
+    {
+      "name": "rites-east actual scene remains visible",
+      "status": "PASS"
+    },
+    {
+      "name": "rites-east-touch restores exact declared physical checkpoint",
+      "status": "PASS",
+      "detail": {
+        "expected": {
+          "x": 4039.7545161008065,
+          "y": 849.0392640201616
+        },
+        "actual": {
+          "x": 4040,
+          "y": 849,
+          "level": "+1"
+        }
+      }
+    },
+    {
+      "name": "rites-east-touch restores requested floor",
+      "status": "PASS",
+      "detail": {
+        "levelId": "+1",
+        "actual": {
+          "x": 4040,
+          "y": 849,
+          "level": "+1"
+        }
+      }
+    },
+    {
+      "name": "rites-east-touch actual scene remains visible",
+      "status": "PASS"
+    },
+    {
+      "name": "maintenance restores exact declared physical checkpoint",
+      "status": "PASS",
+      "detail": {
+        "expected": {
+          "x": 4350,
+          "y": 2940
+        },
+        "actual": {
+          "x": 4350,
+          "y": 2940,
+          "level": "-1A"
+        }
+      }
+    },
+    {
+      "name": "maintenance restores requested floor",
+      "status": "PASS",
+      "detail": {
+        "levelId": "-1A",
+        "actual": {
+          "x": 4350,
+          "y": 2940,
+          "level": "-1A"
+        }
+      }
+    },
+    {
+      "name": "maintenance actual scene remains visible",
+      "status": "PASS"
+    },
+    {
+      "name": "maintenance-touch restores exact declared physical checkpoint",
+      "status": "PASS",
+      "detail": {
+        "expected": {
+          "x": 4350,
+          "y": 2940
+        },
+        "actual": {
+          "x": 4350,
+          "y": 2940,
+          "level": "-1A"
+        }
+      }
+    },
+    {
+      "name": "maintenance-touch restores requested floor",
+      "status": "PASS",
+      "detail": {
+        "levelId": "-1A",
+        "actual": {
+          "x": 4350,
+          "y": 2940,
+          "level": "-1A"
+        }
+      }
+    },
+    {
+      "name": "maintenance-touch actual scene remains visible",
+      "status": "PASS"
+    },
+    {
+      "name": "all declared camera checkpoints complete",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no page error",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no console.error",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no Worker error",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no failed request",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no HTTP error",
+      "status": "PASS",
+      "detail": []
+    }
+  ],
+  "captures": [
+    {
+      "file": "rites-east-camera.png",
+      "bytes": 2219776,
+      "sha256": "032db77d821eb093d672a63df6087ee128cfe038c342c33a880722efa3459509",
+      "camera": {
+        "zoom": "0.820",
+        "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-2592.6px, 569.569px) scale(0.82);"
+      },
+      "actor": {
+        "x": 4040,
+        "y": 849,
+        "level": "+1"
+      },
+      "rendered": {
+        "viewport": {
+          "x": 0,
+          "y": 56.5,
+          "width": 1440,
+          "height": 875,
+          "top": 56.5,
+          "right": 1440,
+          "bottom": 931.5,
+          "left": 0
+        },
+        "ground": [
+          "enforcers",
+          "temple",
+          "forecourt-v76:rite-sanctum",
+          "resident-terrace:resident-enforcers-1:0:0",
+          "resident-terrace:resident-enforcers-2:0:0",
+          "resident-terrace:resident-enforcers-3:0:0",
+          "resident-terrace:resident-enforcers-4:0:0",
+          "resident-terrace:resident-temple-1:0:0",
+          "resident-terrace:resident-temple-2:0:0",
+          "resident-terrace:resident-temple-3:0:0",
+          "resident-terrace:resident-temple-4:0:0",
+          "resident-terrace:resident-v69-enforcers-1:0:0",
+          "resident-terrace:resident-v69-enforcers-2:0:0",
+          "resident-terrace:resident-v69-enforcers-3:0:0",
+          "resident-terrace:resident-v69-temple-1:0:0",
+          "resident-terrace:resident-v69-temple-2:0:0",
+          "resident-terrace:resident-v69-temple-3:0:0",
+          "connection-v72:storm-chain:0",
+          "connection-v72:storm-chain:1",
+          "connection-v72:storm-chain:2",
+          "connection-v72:storm-chain:3",
+          "connection-v72:storm-chain:4",
+          "connection-v72:storm-chain:5",
+          "connection-v72:storm-chain:aperture",
+          "connection-v72:forbidden-reserve:0",
+          "connection-v72:forbidden-reserve:1",
+          "connection-v72:forbidden-reserve:2",
+          "connection-v72:forbidden-reserve:aperture",
+          "council-stair-upper-terrace:0",
+          "council-storm-rejoin:0",
+          "council-storm-rejoin:1",
+          "council-storm-rejoin:2",
+          "reserve-high-viaduct:0",
+          "reserve-high-viaduct:1",
+          "reserve-high-viaduct:2",
+          "council-gallery-ground",
+          "native-landing-v82:acropolis-stair:lower",
+          "native-landing-v82:clan-lift:upper"
+        ],
+        "faces": 0,
+        "hero": {
+          "x": 720,
+          "y": 599,
+          "width": 0,
+          "height": 0,
+          "top": 599,
+          "right": 720,
+          "bottom": 599,
+          "left": 720
+        },
+        "depths": [
+          {
+            "building": "enforcer-bastion",
+            "actor": false,
+            "cabin": null,
+            "z": "1062",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 872.234375,
+              "y": 834.56689453125,
+              "width": 483.12109375,
+              "height": 322.08056640625,
+              "top": 834.56689453125,
+              "right": 1355.35546875,
+              "bottom": 1156.6474609375,
+              "left": 872.234375
+            }
+          },
+          {
+            "building": "rite-sanctum",
+            "actor": false,
+            "cabin": null,
+            "z": "-182",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": -303.81201171875,
+              "y": -46.06182861328125,
+              "width": 1173.022705078125,
+              "height": 782.0109252929688,
+              "top": -46.06182861328125,
+              "right": 869.210693359375,
+              "bottom": 735.9490966796875,
+              "left": -303.81201171875
+            }
+          },
+          {
+            "building": "residence-enforcers-1",
+            "actor": false,
+            "cabin": null,
+            "z": "1448",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 935.15673828125,
+              "y": 916.541259765625,
+              "width": 373.996826171875,
+              "height": 436.496337890625,
+              "top": 916.541259765625,
+              "right": 1309.153564453125,
+              "bottom": 1353.03759765625,
+              "left": 935.15673828125
+            }
+          },
+          {
+            "building": "residence-temple-1",
+            "actor": false,
+            "cabin": null,
+            "z": "433",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": -32.443359375,
+              "y": 439.16033935546875,
+              "width": 373.996826171875,
+              "height": 436.49627685546875,
+              "top": 439.16033935546875,
+              "right": 341.553466796875,
+              "bottom": 875.6566162109375,
+              "left": -32.443359375
+            }
+          },
+          {
+            "building": "residence-temple-2",
+            "actor": false,
+            "cabin": null,
+            "z": "393",
+            "occluded": "true",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 438.3134765625,
+              "y": 435.431884765625,
+              "width": 284.949951171875,
+              "height": 427.4378662109375,
+              "top": 435.431884765625,
+              "right": 723.263427734375,
+              "bottom": 862.8697509765625,
+              "left": 438.3134765625
+            }
+          },
+          {
+            "building": null,
+            "actor": true,
+            "cabin": null,
+            "z": "-58",
+            "occluded": null,
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 720,
+              "y": 599,
+              "width": 0,
+              "height": 0,
+              "top": 599,
+              "right": 720,
+              "bottom": 599,
+              "left": 720
+            }
+          }
+        ],
+        "backdrop": [
+          {
+            "id": "west-ceremonial-ridge",
+            "box": {
+              "x": 43.7783203125,
+              "y": 283.0784606933594,
+              "width": 1156.199951171875,
+              "height": 770.7999267578125,
+              "top": 283.0784606933594,
+              "right": 1199.978271484375,
+              "bottom": 1053.8783874511719,
+              "left": 43.7783203125
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          },
+          {
+            "id": "secondary-central-quarter",
+            "box": {
+              "x": 472.971435546875,
+              "y": 876.0153198242188,
+              "width": 1500.599853515625,
+              "height": 1000.3999633789062,
+              "top": 876.0153198242188,
+              "right": 1973.5712890625,
+              "bottom": 1876.415283203125,
+              "left": 472.971435546875
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          }
+        ]
+      }
+    },
+    {
+      "file": "rites-east-touch-camera.png",
+      "bytes": 449717,
+      "sha256": "afdda0e01f602dde789e9fa78958f097887a18e153a326cbc5c771018420e4c9",
+      "camera": {
+        "zoom": "0.820",
+        "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-3117.6px, 406.509px) scale(0.82);"
+      },
+      "actor": {
+        "x": 4040,
+        "y": 849,
+        "level": "+1"
+      },
+      "rendered": {
+        "viewport": {
+          "x": 0,
+          "y": 86,
+          "width": 390,
+          "height": 612,
+          "top": 86,
+          "right": 390,
+          "bottom": 698,
+          "left": 0
+        },
+        "ground": [
+          "enforcers",
+          "temple",
+          "forecourt-v76:rite-sanctum",
+          "resident-terrace:resident-enforcers-1:0:0",
+          "resident-terrace:resident-enforcers-2:0:0",
+          "resident-terrace:resident-enforcers-3:0:0",
+          "resident-terrace:resident-enforcers-4:0:0",
+          "resident-terrace:resident-temple-1:0:0",
+          "resident-terrace:resident-temple-2:0:0",
+          "resident-terrace:resident-temple-3:0:0",
+          "resident-terrace:resident-temple-4:0:0",
+          "resident-terrace:resident-v69-enforcers-1:0:0",
+          "resident-terrace:resident-v69-enforcers-2:0:0",
+          "resident-terrace:resident-v69-enforcers-3:0:0",
+          "resident-terrace:resident-v69-temple-1:0:0",
+          "resident-terrace:resident-v69-temple-2:0:0",
+          "resident-terrace:resident-v69-temple-3:0:0",
+          "connection-v72:storm-chain:0",
+          "connection-v72:storm-chain:1",
+          "connection-v72:storm-chain:2",
+          "connection-v72:storm-chain:3",
+          "connection-v72:storm-chain:4",
+          "connection-v72:storm-chain:5",
+          "connection-v72:storm-chain:aperture",
+          "connection-v72:forbidden-reserve:0",
+          "connection-v72:forbidden-reserve:1",
+          "connection-v72:forbidden-reserve:2",
+          "connection-v72:forbidden-reserve:aperture",
+          "council-stair-upper-terrace:0",
+          "council-storm-rejoin:0",
+          "council-storm-rejoin:1",
+          "council-storm-rejoin:2",
+          "reserve-high-viaduct:0",
+          "reserve-high-viaduct:1",
+          "reserve-high-viaduct:2",
+          "council-gallery-ground",
+          "native-landing-v82:acropolis-stair:lower",
+          "native-landing-v82:clan-lift:upper"
+        ],
+        "faces": 0,
+        "hero": {
+          "x": 195,
+          "y": 465.44000244140625,
+          "width": 0,
+          "height": 0,
+          "top": 465.44000244140625,
+          "right": 195,
+          "bottom": 465.44000244140625,
+          "left": 195
+        },
+        "depths": [
+          {
+            "building": "enforcer-bastion",
+            "actor": false,
+            "cabin": null,
+            "z": "1062",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 347.234375,
+              "y": 701.0068969726562,
+              "width": 483.12109375,
+              "height": 322.08062744140625,
+              "top": 701.0068969726562,
+              "right": 830.35546875,
+              "bottom": 1023.0875244140625,
+              "left": 347.234375
+            }
+          },
+          {
+            "building": "rite-sanctum",
+            "actor": false,
+            "cabin": null,
+            "z": "-182",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": -828.81201171875,
+              "y": -179.621826171875,
+              "width": 1173.022705078125,
+              "height": 782.0109252929688,
+              "top": -179.621826171875,
+              "right": 344.210693359375,
+              "bottom": 602.3890991210938,
+              "left": -828.81201171875
+            }
+          },
+          {
+            "building": "residence-enforcers-1",
+            "actor": false,
+            "cabin": null,
+            "z": "1448",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 410.15673828125,
+              "y": 782.9813232421875,
+              "width": 373.996826171875,
+              "height": 436.4962158203125,
+              "top": 782.9813232421875,
+              "right": 784.153564453125,
+              "bottom": 1219.4775390625,
+              "left": 410.15673828125
+            }
+          },
+          {
+            "building": "residence-temple-2",
+            "actor": false,
+            "cabin": null,
+            "z": "393",
+            "occluded": "true",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": -86.6865234375,
+              "y": 301.87188720703125,
+              "width": 284.949951171875,
+              "height": 427.43780517578125,
+              "top": 301.87188720703125,
+              "right": 198.263427734375,
+              "bottom": 729.3096923828125,
+              "left": -86.6865234375
+            }
+          },
+          {
+            "building": null,
+            "actor": true,
+            "cabin": null,
+            "z": "-58",
+            "occluded": null,
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 195,
+              "y": 465.44000244140625,
+              "width": 0,
+              "height": 0,
+              "top": 465.44000244140625,
+              "right": 195,
+              "bottom": 465.44000244140625,
+              "left": 195
+            }
+          }
+        ],
+        "backdrop": [
+          {
+            "id": "west-ceremonial-ridge",
+            "box": {
+              "x": -139.9609375,
+              "y": 255.5034637451172,
+              "width": 1156.2001953125,
+              "height": 770.7999877929688,
+              "top": 255.5034637451172,
+              "right": 1016.2392578125,
+              "bottom": 1026.303451538086,
+              "left": -139.9609375
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          }
+        ]
+      }
+    },
+    {
+      "file": "maintenance-camera.png",
+      "bytes": 2003100,
+      "sha256": "a597b3bc6455d90f08c18f8731cf8ea9d34498f8fe164851c118e5292ec01ca8",
+      "camera": {
+        "zoom": "0.940",
+        "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-3369px, -1381.04px) scale(0.94);"
+      },
+      "actor": {
+        "x": 4350,
+        "y": 2940,
+        "level": "-1A"
+      },
+      "rendered": {
+        "viewport": {
+          "x": 0,
+          "y": 56.5,
+          "width": 1440,
+          "height": 875,
+          "top": 56.5,
+          "right": 1440,
+          "bottom": 931.5,
+          "left": 0
+        },
+        "ground": [
+          "low-quarter-a-ground",
+          "native-landing-v82:slum-slope:lower",
+          "native-landing-v82:lower-gallery-stair:upper",
+          "native-landing-v82:industrial-ramp:upper",
+          "urban-v78:lower-main:0",
+          "urban-v78:lower-main:1",
+          "urban-v78:lower-main:2",
+          "urban-v78:lower-main:3",
+          "urban-v78:lower-main:4",
+          "urban-v78:lower-gallery:0",
+          "urban-v78:lower-gallery:1",
+          "urban-v78:lower-loop:0",
+          "urban-v78:lower-loop:1",
+          "urban-v78:lower-loop:2",
+          "urban-v78:lower-loop:3"
+        ],
+        "faces": 0,
+        "hero": {
+          "x": 720,
+          "y": 598.9998779296875,
+          "width": 0,
+          "height": 0,
+          "top": 598.9998779296875,
+          "right": 720,
+          "bottom": 598.9998779296875,
+          "left": 720
+        },
+        "depths": [
+          {
+            "building": "urban-v78:lower-exchange-north:facade",
+            "actor": false,
+            "cabin": null,
+            "z": "4067",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": -126.293701171875,
+              "y": 539.880615234375,
+              "width": 500.65283203125,
+              "height": 333.7587890625,
+              "top": 539.880615234375,
+              "right": 374.359130859375,
+              "bottom": 873.639404296875,
+              "left": -126.293701171875
+            }
+          },
+          {
+            "building": "urban-v78:lower-work-north:facade",
+            "actor": false,
+            "cabin": null,
+            "z": "4033",
+            "occluded": "true",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 469.813232421875,
+              "y": 530.847900390625,
+              "width": 540.514404296875,
+              "height": 360.343017578125,
+              "top": 530.847900390625,
+              "right": 1010.32763671875,
+              "bottom": 891.19091796875,
+              "left": 469.813232421875
+            }
+          },
+          {
+            "building": "urban-v78:lower-shelter-east:facade",
+            "actor": false,
+            "cabin": null,
+            "z": "4173",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 876.67138671875,
+              "y": 588.525634765625,
+              "width": 522.0673828125,
+              "height": 417.800537109375,
+              "top": 588.525634765625,
+              "right": 1398.73876953125,
+              "bottom": 1006.326171875,
+              "left": 876.67138671875
+            }
+          },
+          {
+            "building": "urban-v78:lower-halt-west:facade",
+            "actor": false,
+            "cabin": null,
+            "z": "4499",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": -187.658203125,
+              "y": 869.48291015625,
+              "width": 471.439453125,
+              "height": 314.2978515625,
+              "top": 869.48291015625,
+              "right": 283.78125,
+              "bottom": 1183.78076171875,
+              "left": -187.658203125
+            }
+          },
+          {
+            "building": "urban-v78:lower-stock-east:facade",
+            "actor": false,
+            "cabin": null,
+            "z": "4837",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 842.75830078125,
+              "y": 1062.873046875,
+              "width": 491.26708984375,
+              "height": 327.5166015625,
+              "top": 1062.873046875,
+              "right": 1334.025390625,
+              "bottom": 1390.3896484375,
+              "left": 842.75830078125
+            }
+          },
+          {
+            "building": null,
+            "actor": true,
+            "cabin": null,
+            "z": "3568",
+            "occluded": null,
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 720,
+              "y": 598.9998779296875,
+              "width": 0,
+              "height": 0,
+              "top": 598.9998779296875,
+              "right": 720,
+              "bottom": 598.9998779296875,
+              "left": 720
+            }
+          }
+        ],
+        "backdrop": [
+          {
+            "id": "west-ceremonial-ridge",
+            "box": {
+              "x": -88.75244140625,
+              "y": -321.21807861328125,
+              "width": 1325.39990234375,
+              "height": 883.6000366210938,
+              "top": -321.21807861328125,
+              "right": 1236.6474609375,
+              "bottom": 562.3819580078125,
+              "left": -88.75244140625
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          },
+          {
+            "id": "secondary-central-quarter",
+            "box": {
+              "x": 264.291015625,
+              "y": -353.38372802734375,
+              "width": 1720.19970703125,
+              "height": 1146.800048828125,
+              "top": -353.38372802734375,
+              "right": 1984.49072265625,
+              "bottom": 793.4163208007812,
+              "left": 264.291015625
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          }
+        ]
+      }
+    },
+    {
+      "file": "maintenance-touch-camera.png",
+      "bytes": 394939,
+      "sha256": "910279d22158d620fd5f3b83c041f2ea7b50772c34689f860252e1370ec50fef",
+      "camera": {
+        "zoom": "0.940",
+        "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-3894px, -1544.1px) scale(0.94);"
+      },
+      "actor": {
+        "x": 4350,
+        "y": 2940,
+        "level": "-1A"
+      },
+      "rendered": {
+        "viewport": {
+          "x": 0,
+          "y": 86,
+          "width": 390,
+          "height": 612,
+          "top": 86,
+          "right": 390,
+          "bottom": 698,
+          "left": 0
+        },
+        "ground": [
+          "low-quarter-a-ground",
+          "native-landing-v82:slum-slope:lower",
+          "native-landing-v82:lower-gallery-stair:upper",
+          "native-landing-v82:industrial-ramp:upper",
+          "urban-v78:lower-main:0",
+          "urban-v78:lower-main:1",
+          "urban-v78:lower-main:2",
+          "urban-v78:lower-main:3",
+          "urban-v78:lower-main:4",
+          "urban-v78:lower-gallery:0",
+          "urban-v78:lower-gallery:1",
+          "urban-v78:lower-loop:0",
+          "urban-v78:lower-loop:1",
+          "urban-v78:lower-loop:2",
+          "urban-v78:lower-loop:3"
+        ],
+        "faces": 0,
+        "hero": {
+          "x": 195,
+          "y": 465.43994140625,
+          "width": 0,
+          "height": 0,
+          "top": 465.43994140625,
+          "right": 195,
+          "bottom": 465.43994140625,
+          "left": 195
+        },
+        "depths": [
+          {
+            "building": "urban-v78:lower-work-north:facade",
+            "actor": false,
+            "cabin": null,
+            "z": "4033",
+            "occluded": "true",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": -55.186767578125,
+              "y": 397.2879638671875,
+              "width": 540.514404296875,
+              "height": 360.343017578125,
+              "top": 397.2879638671875,
+              "right": 485.32763671875,
+              "bottom": 757.6309814453125,
+              "left": -55.186767578125
+            }
+          },
+          {
+            "building": "urban-v78:lower-shelter-east:facade",
+            "actor": false,
+            "cabin": null,
+            "z": "4173",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 351.67138671875,
+              "y": 454.9656982421875,
+              "width": 522.0673828125,
+              "height": 417.800537109375,
+              "top": 454.9656982421875,
+              "right": 873.73876953125,
+              "bottom": 872.7662353515625,
+              "left": 351.67138671875
+            }
+          },
+          {
+            "building": null,
+            "actor": true,
+            "cabin": null,
+            "z": "3568",
+            "occluded": null,
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 195,
+              "y": 465.43994140625,
+              "width": 0,
+              "height": 0,
+              "top": 465.43994140625,
+              "right": 195,
+              "bottom": 465.43994140625,
+              "left": 195
+            }
+          }
+        ],
+        "backdrop": [
+          {
+            "id": "west-ceremonial-ridge",
+            "box": {
+              "x": -272.503173828125,
+              "y": -348.7783203125,
+              "width": 1325.400146484375,
+              "height": 883.5999755859375,
+              "top": -348.7783203125,
+              "right": 1052.89697265625,
+              "bottom": 534.8216552734375,
+              "left": -272.503173828125
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          },
+          {
+            "id": "secondary-central-quarter",
+            "box": {
+              "x": -103.200439453125,
+              "y": -438.01959228515625,
+              "width": 1720.199951171875,
+              "height": 1146.800048828125,
+              "top": -438.01959228515625,
+              "right": 1616.99951171875,
+              "bottom": 708.7804565429688,
+              "left": -103.200439453125
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          }
+        ]
+      }
+    }
+  ],
+  "scenarioFailures": [],
+  "errors": [],
+  "consoleErrors": [],
+  "workerErrors": [],
+  "requestsFailed": [],
+  "httpErrors": [],
+  "failure": null
+}
