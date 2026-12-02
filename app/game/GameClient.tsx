@@ -87,7 +87,8 @@ import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
   DREAD_TINT_OPTIONS, MASK_OPTIONS,
 } from "./hunterLookOptions";
-import { HOUND_KENNEL_LOCATION_V147 } from "./systems/huntingHoundsV147";
+import { HOUND_KENNEL_LOCATION_V147, activeHoundV147, houndAptitudeV147 } from "./systems/huntingHoundsV147";
+import { CLAN_SHIP_CREW_NAMES } from "./systems/clanShipCrewNames";
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
 import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
@@ -3417,6 +3418,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (arrival) acknowledgeSkiffReceiptW3S09(arrival);
     setHubLocation("homeworld"); setScreen("homeworld-region-v68"); return true;
   }, [entry.ownerCreatedAt, persistSocialProgress]);
+  // V225 : traversée du monde natal depuis les Forges ; les portes ouvrent la vraie région.
+  const activeHoundForTravel = activeHoundV147(save.houndsV147);
+  const mobilityOpenWorldV225 = useMemo(() => ({
+    companions: [
+      ...(activeHoundForTravel ? [{ kind: "hound" as const, id: activeHoundForTravel.id, name: activeHoundForTravel.name, bond: activeHoundForTravel.bond,
+        aptitude: houndAptitudeV147(activeHoundForTravel.catalogueId) }] : []),
+      ...(save.clanShipOperations?.recruitedNpcIds ?? []).slice(0, 2).map(id => ({ kind: "recruit" as const, id, name: CLAN_SHIP_CREW_NAMES[id], bond: 100 })),
+    ],
+    expeditions: save.homeworld.expeditions as Readonly<Record<string, unknown>>,
+    onEnterRegion: (regionId: HomeworldRegionIdV68) => openHomeworldRegionV68(regionId),
+  }), [activeHoundForTravel, save.clanShipOperations?.recruitedNpcIds, save.homeworld.expeditions, openHomeworldRegionV68]);
   /** V150: guests set out / go home and absence is counted with each region checkpoint (same write). */
   const settleResidenceLifeForRegionV150 = useCallback((current: SaveGame, state: HomeworldRegionStateV68): { residenceLifeV150?: SaveGame["residenceLifeV150"] } => {
     if (isFutureResidenceLifeV150(current.residenceLifeV150) || isFutureResidenceV149(current.residenceV149)) return {};
@@ -6239,7 +6251,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               Réglages
             </button>
           </div>}
-      {screen === "mobility" && (<Suspense fallback={<DeferredGameScreen />}><MobilityGarage key={save.createdAt} save={save} suspended={settingsOpen || Boolean(trophyWorkshop) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy} onCommand={commitMobility} onMountCommand={commitMounts} onRideCommand={commitMountRide} onClose={() => go("homeworld")} onSound={playGameplaySound} createSceneAudio={createSceneAudio} /></Suspense>)}
+      {screen === "mobility" && (<Suspense fallback={<DeferredGameScreen />}><MobilityGarage key={save.createdAt} save={save} openWorld={mobilityOpenWorldV225} suspended={settingsOpen || Boolean(trophyWorkshop) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy} onCommand={commitMobility} onMountCommand={commitMounts} onRideCommand={commitMountRide} onClose={() => go("homeworld")} onSound={playGameplaySound} createSceneAudio={createSceneAudio} /></Suspense>)}
       {screen === "justice" && (
         <Suspense fallback={<DeferredGameScreen />}>
           <JusticePanel progress={save.justice} jurisdictionId={justiceJurisdiction}
