@@ -9,6 +9,7 @@
   const pictures = globalThis.BADLANDS_PICTURES;
   const frames = Object.assign({}, ...pictures.map(sheet => sheet.frames));
   const sources = {};
+  const backgrounds = {};
   let state = null, paused = false, last = performance.now(), autosave = 0, storageStatus = 'Sauvegarde locale indépendante';
   const clearInput = () => Object.keys(input).forEach(k => delete input[k]);
   const key = (cid, kind = 'auto') => `${storagePrefix}.${cid}.${kind}`;
@@ -20,7 +21,12 @@
       await img.decode();
       for (const name of Object.keys(sheet.frames)) sources[name] = img;
     }));
-    renderCodex();
+    await Promise.all(Object.entries(globalThis.BADLANDS_BACKDROPS).map(async ([name, data]) => {
+      const img = new Image();
+      img.src = data;
+      await img.decode();
+      backgrounds[name] = img;
+    }));
   }
   function candidates(cid) {
     const all = [];
@@ -51,15 +57,18 @@
     $('storage').textContent = storageStatus;
   }
   window.addEventListener('pagehide', () => persist());
-  window.addEventListener('message', event => {
-    if (event.source !== window.parent || event.origin !== location.origin ||
-        event.data !== 'yautja:badlands:suspend') return;
+  function suspendSession() {
     clearInput();
-    if (state) {
+    if (state && !paused) {
       paused = true;
       persist();
       showEvent();
     }
+  }
+  document.addEventListener('freeze', suspendSession);
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.origin === location.origin &&
+        event.data === 'yautja:badlands:suspend') suspendSession();
   });
   function start(cid, resume) {
     const saved = resume ? candidates(cid)[0] : null;
@@ -111,11 +120,19 @@
     for (const [name, frame] of Object.entries(frames)) {
       const figure = document.createElement('figure');
       const icon = document.createElement('canvas');
-      icon.width = 168; icon.height = 116;
+      icon.className = 'codex-thumb';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.width = 168;
+      icon.height = 116;
       drawIcon(icon, name);
       const caption = document.createElement('figcaption');
       caption.textContent = frame.label;
       figure.append(icon, caption);
+      if (frame.notes) {
+        const note = document.createElement('small');
+        note.textContent = frame.notes;
+        figure.append(note);
+      }
       $('artGrid').append(figure);
     }
     $('chapters').replaceChildren();
@@ -141,53 +158,31 @@
     ctx.drawImage(sources[name], sx, sy, width, sh, -width * scale / 2, -sh * scale, width * scale, sh * scale);
     ctx.restore();
   }
-  const groupedEnemies = {
-    bone_bison_boss: 'bone_bison', dek_boss: 'dek_organic', dek_target: 'dek',
-    kalisk_ally: 'kalisk', kalisk_boss: 'kalisk', kwei_spar: 'kwei',
-    luna_bug_boss: 'luna_bug', njohrr_boss: 'njohrr', njohrr_script: 'njohrr',
-    tessa_loader_boss: 'power_loader'
-  };
-  const windupArt = {
-    bone_bison: 'bison_charge', genna_vulture: 'vulture_dive', kalisk: 'kalisk_strike',
-    spike_pod: 'spike_pod_active', explosive_grub: 'explosive_grub_weapon',
-    imbre_anguis: 'squirt_cannon'
-  };
-  const calmArt = {tree_vine: 'vine_rest', luna_bug: 'luna_rest'};
-  function enemyArt(enemy) {
-    const base = groupedEnemies[enemy.id] || enemy.id;
-    return (enemy.windup > 0 ? windupArt[base] : calmArt[base]) || base;
-  }
-  const chapters = Object.fromEntries(D.campaigns.flatMap(c => c.scenes.map(s => [s.id, s.chapter])));
-  function playerArt(spec, moving, carrying) {
-    if (state.campaign === 'weyland') {
-      if (state.gear.includes('power_loader')) return 'power_loader';
-      return moving ? 'tessa_walk' : 'tessa';
-    }
-    if (spec.id === 'pred_pod') return 'escape_pod';
-    if (spec.environment === 'SPACE') return 'kwei_ship';
-    if (carrying) return 'dek_carries_thia';
-    if (spec.chapter >= chapters.pred_return) return 'dek_final';
-    if (spec.chapter >= chapters.pred_organic) return 'dek_organic';
-    return 'dek';
-  }
-  function drawnCompanion(companion, spec, moving) {
-    if (companion.id === 'Bud') {
-      if (spec.chapter >= chapters.pred_return) return 'bud_poncho';
-      return moving ? 'bud_run' : 'bud';
-    }
-    if (companion.id === 'Thia') return spec.chapter < chapters.pred_rescue ? 'thia_torso' : 'thia';
-    return 'containment_drones';
-  }
+  const {chapters, enemyArt, playerArt, drawnCompanion, nodeArt} = globalThis.BADLANDS_ROLES;
   // These are dressing, not combat targets or extra objectives.
+  const sceneProps = {
+    wy_recovery: [['injecteur_bleu_tessa', 690, 352, 28]],
+    wy_transfer: [['conteneur_sas_wy', 950, 391, 112]],
+    wy_experiment: [['raccord_sondes', 620, 367, 36]],
+    wy_decommission: [['bracelet_contention_wy', 585, 364, 28]],
+    wy_breach: [['lecteur_oculaire_wy', 1220, 280, 46]],
+    pred_spike_field: [['ossements_puffer', 445, 430, 49], ['vulture_au_nid', 1100, 340, 98]],
+    pred_gear_check: [['boitier_dek_ouvert', 760, 385, 65]],
+    pred_salvage: [['boitier_dek_ouvert', 830, 385, 65]],
+    pred_organic: [['nourriture_squirt', 600, 405, 36]],
+    pred_njohrr: [['petits_os_desert', 1020, 416, 28]],
+    pred_free_kalisk: [['cage_wy', 1040, 397, 144]],
+    pred_approach: [['fleur_noire_bouton', 585, 410, 48]]
+  };
   function drawScenery(spec, cam) {
     const slide = (worldX, factor = .34) => worldX - cam * factor;
-    if (spec.environment === 'GENNA') {
+    if (spec.environment === 'GENNA' && !backgrounds.genna) {
       for (let i = 0; i < 8; ++i) {
         const x = slide(i * 303 - 100);
         sprite(i % 3 === 0 ? 'genna_shrub' : 'genna_tree', x, 395 + (i % 3) * 10, 170 + (i % 3) * 50);
       }
     }
-    if (spec.environment === 'LAB' || spec.environment === 'BASE') {
+    if ((spec.environment === 'LAB' || spec.environment === 'BASE') && !backgrounds.lab) {
       for (let i = 0; i < 5; ++i) {
         sprite('wy_light', slide(i * 410 + 120), 153, 38);
         sprite(i % 2 ? 'lab_console' : 'rack_wy', slide(i * 410 + 240), 372, 100);
@@ -201,22 +196,23 @@
     };
     const decor = sceneDecor[spec.id];
     if (decor) sprite(decor, slide(935), decor === 'mother_ship' ? 278 : 395, decor === 'mother_ship' ? 230 : 112);
-  }
-  function nodeArt(spec, index) {
-    if (spec.environment === 'SPACE') return 'ship_controls';
-    if (spec.environment === 'SHIP') return spec.objectiveType === 'collect' ? 'gear_case' : 'ship_controls';
-    if (spec.environment === 'GENNA') {
-      if (spec.id === 'pred_imbre') return 'imbre_anguis';
-      return spec.objectiveType === 'collect' ? (index % 2 ? 'antidote' : 'gear_case') : 'scanner_yautja';
+    for (const [name, worldX, bottom, height] of sceneProps[spec.id] || []) {
+      if (frames[name]) sprite(name, slide(worldX), bottom, height);
     }
-    if (spec.environment === 'YAUTJA') return spec.objectiveType === 'collect' ? 'gear_case' : 'scanner_yautja';
-    return spec.objectiveType === 'collect' ? 'scanner' : 'relay_wy';
   }
   function draw() {
     const spec = state ? G.scene(state) : {environment: 'GENNA', width: 2600}, env = spec.environment;
     const bg = ctx.createLinearGradient(0,0,0,720); bg.addColorStop(0,env === 'YAUTJA' ? '#3d221e' : env === 'SPACE' ? '#0c132d' : '#203a30'); bg.addColorStop(1,'#030b07'); ctx.fillStyle = bg; ctx.fillRect(0,0,1280,720);
     const cam = state ? Math.max(0, Math.min(spec.width - 1280,state.player.x - 420)) : 0;
-    for(let i=0;i<28;i++) {const x = i*150 - (cam*.3)%150; ctx.fillStyle = i%2 ? '#10271ddd' : '#142e2388'; if(env === 'GENNA') {ctx.beginPath();ctx.moveTo(x,600);ctx.lineTo(x+25,100+(i%5)*35);ctx.lineTo(x+95,600);ctx.fill();} else if(env === 'SPACE') {ctx.fillStyle='#d2d7cb';ctx.fillRect(x,(i*83)%430,2,2);} else {ctx.fillRect(x,180+(i%3)*70,110,380);ctx.strokeStyle='#476053';ctx.strokeRect(x+20,240+(i%3)*70,70,110);}}
+    const backdrop = backgrounds[{GENNA: 'genna', LAB: 'lab', BASE: 'lab', YAUTJA: 'clan'}[env]];
+    if (backdrop) {
+      const scale = Math.max(1280 / backdrop.width, 720 / backdrop.height);
+      const width = backdrop.width * scale, height = backdrop.height * scale;
+      const progress = Math.min(1, cam / Math.max(1, spec.width - 1280));
+      ctx.drawImage(backdrop, -(width - 1280) * progress, (720 - height) / 2, width, height);
+      ctx.fillStyle = 'rgba(5,15,12,.23)';
+      ctx.fillRect(0,0,1280,720);
+    } else for(let i=0;i<28;i++) {const x = i*150 - (cam*.3)%150; ctx.fillStyle = i%2 ? '#10271ddd' : '#142e2388'; if(env === 'GENNA') {ctx.beginPath();ctx.moveTo(x,600);ctx.lineTo(x+25,100+(i%5)*35);ctx.lineTo(x+95,600);ctx.fill();} else if(env === 'SPACE') {ctx.fillStyle='#d2d7cb';ctx.fillRect(x,(i*83)%430,2,2);} else {ctx.fillRect(x,180+(i%3)*70,110,380);ctx.strokeStyle='#476053';ctx.strokeRect(x+20,240+(i%3)*70,70,110);}}
     if (!state) return;
     drawScenery(spec, cam);
     ctx.font='13px system-ui';
@@ -239,7 +235,7 @@
         } else {
           const p = state.player;
           const carrying = carryThia && state.companions.some(c => c.id === 'Thia');
-          const name = playerArt(spec, Boolean(input.left || input.right), carrying);
+          const name = playerArt(state, spec, Boolean(input.left || input.right), carrying);
           sprite(name, x, y - p.z, name === 'power_loader' ? 142 : spec.environment === 'SPACE' ? 120 : 108, p.facing);
         }
       }
@@ -275,7 +271,7 @@
   $('confirm').onclick=()=>{if(paused){paused=false;showEvent();canvas.focus();return;}if(state.phase==='finished'){openMenu();return;}run(state.phase==='dead'?'retry':'confirm');canvas.focus();};
   $('save').onclick=()=>persist('manual');$('pause').onclick=pauseGame;$('menuButton').onclick=openMenu;
   $('closeMenu').onclick=()=>{$('menu').hidden=true;clearInput();showEvent();canvas.focus();};
-  $('codex').onclick=()=>{clearInput();$('codexPanel').hidden=false;$('closeCodex').focus();};
+  $('codex').onclick=()=>{if (!$('artGrid').childElementCount) renderCodex(); clearInput();$('codexPanel').hidden=false;$('closeCodex').focus();};
   $('closeCodex').onclick=()=>{$('codexPanel').hidden=true;clearInput();showEvent();canvas.focus();};
 
   if(query.get('qa')==='1') {globalThis.BADLANDS_DEBUG={snapshot:()=>state?JSON.parse(G.serialize(state)):null,input:()=>({...input})};const cid=query.get('campaign'),sid=query.get('scene');try{if(cid&&sid){state=G.create(cid,sid);$('menu').hidden=true;showEvent();}}catch{storageStatus='Paramètres de scène invalides : retour au menu.';}}

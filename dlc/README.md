@@ -6,7 +6,7 @@ Les sous-dossiers conservent les prototypes et livraisons historiques retrouvés
 | --- | --- | --- |
 | [`predator-1987/`](predator-1987/) | V0.3 et archives V0.1–V0.3 | Import antérieur conservé. |
 | [`prey-2022/`](prey-2022/) | V0.6 | Import antérieur conservé, avec ses limites documentées. |
-| [Predator Badlands](predator-badlands/RECOVERY_20261117.md) | V0.1 et V0.2 reconstruite | 79 fichiers source conservés. Les campagnes Weyland-Yutani et Dek sont jouables au Mausolée. |
+| [Predator Badlands](predator-badlands/runtime/README.md) | V0.1 et V0.2 reconstruite | 79 fichiers source conservés. Les campagnes Weyland-Yutani et Dek sont jouables au Mausolée. |
 | [`avp-2004-predator/`](avp-2004-predator/) | V0.5 | 108 originaux inchangés, provenant du prototype Tantalus. |
 | [`avpr-wolf/`](avpr-wolf/) | V0.7.0-candidate.1 | 139 originaux inchangés, provenant du prototype Tantalus. |
 

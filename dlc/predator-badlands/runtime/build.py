@@ -36,9 +36,17 @@ def build():
             raise ValueError(f"Duplicate sprite keys in {name}")
         keys.update(frames)
         data = base64.b64encode(image.read_bytes()).decode("ascii")
-        sheets.append({"frames": {k: {"rect": f["rect"], "label": f["label"]} for k, f in frames.items()},
+        sheets.append({"frames": {k: {field: f[field] for field in ("rect", "label", "notes") if field in f} for k, f in frames.items()},
                        "image": "data:image/webp;base64," + data})
     code = "globalThis.BADLANDS_PICTURES = " + json.dumps(sheets, ensure_ascii=False) + ";\n"
+    backdrops = {}
+    for name in ["genna", "lab", "clan"]:
+        image = RUNTIME / "backdrops" / f"{name}.webp"
+        if image.exists():
+            data = base64.b64encode(image.read_bytes()).decode("ascii")
+            backdrops[name] = "data:image/webp;base64," + data
+    code += "globalThis.BADLANDS_BACKDROPS = " + json.dumps(backdrops) + ";\n"
+    code += (RUNTIME / "roles.js").read_text() + "\n"
     code += (RUNTIME / "browser.js").read_text()
     marker = '<script src="src/browser.js"></script>'
     if html.count(marker) != 1:
