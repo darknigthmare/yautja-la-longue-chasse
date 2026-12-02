@@ -50,10 +50,6 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
     huntRecord?.hunts.find(hunt => hunt.role === role)?.hunter;
   const hunter = "hunter" in room ? nameFor(room.hunter) : null;
   const encounter = state?.version === 2 ? bloodedEncounterV174(view) : null;
-  const formation = encounter ? (["pisteur", "garde"] as const).map((role, index) => {
-    const deployed = view.supportReady && (role === encounter.support || role === encounter.fighter);
-    return { role, lane: 1 - room.lane, column: deployed ? role === encounter.support ? 3 : 4 : index + 1 };
-  }) : [];
   const deadline = view.deadline;
   useEffect(() => {
     if (deadline === null) return;
@@ -84,6 +80,16 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
   const playerPose = view.carriesWounded ? "porter-blessé" : walking ? "avancer" :
     striking && ("hunter" in room && (state?.version === 1 || room.hunter === "joueur")) ? "frappe" :
     action === "dodge" ? "esquive" : action === "guard" || view.guarded ? "garde" : "idle";
+  const showStrike = currentGesture?.hit === true;
+  // Hold both hunters at their posts through impact, including the room's closing blow.
+  const combatRoom = state?.version === 2 && "hunter" in room && (encounter || showStrike) ? room : null;
+  const inPosition = view.supportReady || showStrike;
+  const formation = combatRoom ? (["pisteur", "garde"] as const).map((role, index) => {
+    const atTarget = inPosition && role === combatRoom.hunter;
+    const column = atTarget ? 4 : inPosition && role === combatRoom.support ? 3 : index + 1;
+    // Within cell four the fighter stands just left of the creature, facing it.
+    return { role, lane: atTarget ? room.lane : 1 - room.lane, column, spriteColumn: atTarget ? column - 0.4 : column };
+  }) : [];
   const tracing = view.marks.at(-1) ?? [];
   return (
     <section className={styles.temple} aria-labelledby="blooded-temple-title"
@@ -130,9 +136,9 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
         <TempleArenaV205 roomName={room.name} purge={deadline !== null}
           player={{ column: view.column, lane: view.lane, carriesWounded: view.carriesWounded, pose: playerPose }}
           allies={formation.map(member => ({
-            ...member, name: nameFor(member.role) ?? undefined,
-            pose: member.role === "garde" && striking && encounter?.fighter === "garde" ? "frappe" :
-              view.supportReady && member.role === encounter?.support ? "appui" : walking ? "avancer" : "idle",
+            role: member.role, lane: member.lane, column: member.spriteColumn, name: nameFor(member.role) ?? undefined,
+            pose: showStrike && member.role === combatRoom?.hunter ? "frappe" :
+              inPosition && member.role === combatRoom?.support ? "appui" : walking ? "avancer" : "idle",
           }))}
           sealedPassage={view.room === 0 && !view.plate}
           woundedWaiting={view.room === 5 && !view.carriesWounded}

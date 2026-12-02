@@ -16,6 +16,17 @@
 
 **Essai rapide.** Enlever les mots « honneur », « clan » et « trophée » de la réplique. Si la scène conserve un enjeu propre à ces personnages, les mots peuvent revenir là où ils comptent. Si un distributeur de contrats anonyme pourrait remplacer le chasseur sans que le geste ou l’issue changent, retravailler le motif et le rapport entre les protagonistes. Enlever ensuite la voix pour vérifier ce qui passe par la posture, puis remettre les sous-titres pour vérifier ce qu’ils ajoutent. [Gestes et voix](GESTES_ET_VOIX.md)
 
+## Visuels en jeu
+
+| Scène | Ce qui doit se lire dans le dessin |
+| --- | --- |
+| Dialogues de Yautja Prime | L’instructeur tient son masque balafré devant sa tenue d’entraînement. La soigneuse accroche le sien à sa sangle pour consulter son medicomp. Le héraut porte son masque à crête pendant qu’il examine une mâchoire. [Huit portraits avant et après](portraits-cite.webp) |
+| Conversations à bord | Chez la soigneuse Nha’serk, les deux paires de mandibules se replient autour de la bouche et les fioles restent à portée de main. Les cinq visages découverts gardent la peau et l’équipement propres à chaque interlocuteur. Kesh’var porte son biomasque. [Cinq portraits avant et après](portraits-equipage.webp) |
+| Temple des Trois Ombres | Le profil du jeune chasseur laisse voir le sommet du biomasque dans chacune des six poses. Dans ce rite du jeu, il combat aux lames de poignet et son épaule reste libre du canon. Au Puits de Résine, le joueur donne le signal et le pisteur porte le coup qui lui vaut sa preuve. Le garde couvre l’autre voie. [Poses du rite et frappe du pisteur](temple-poses.webp) |
+| Enregistrements de Rauk, Vashu et Korr | La quatrième dent de métal reste sur l’établi lorsque Rauk écarte du coude la petite prise de Tesh. Inés présente elle-même le feuillet à Vashu, dont la main repose sur le plat-bord. Dans le dernier plan de Korr, on distingue le pouce libéré de Rhi et le gant vide pris sous la couronne. [Trois fragments avant et après](gestes-du-biomasque.webp) |
+
+Les têtes de tournage de *Predator* fournissent les repères pour le biomasque, les appendices et les mandibules. Les costumes de *Predator 2* montrent comment varier la peau, le masque et la parure entre membres d’un même groupe. Les visages de l’équipage, les épreuves du trio et les gestes de ces trois porteurs appartiennent à la campagne. [Têtes de tournage de 1987](https://www.stanwinstonschool.com/blog/predator-30th-anniversary-behind-the-scenes) · [Costumes du groupe de 1990](https://www.stanwinstonschool.com/blog/predator-2-making-the-predator-suits) · [Relecture de l’enregistrement de bord dans le montage long de Requiem, 21 min 16 s](https://secondtrack.org/commentary/aliens-vs-predator-requiem-2007)
+
 ## Quatre scènes des Derniers Regards
 
 | Dossier existant | Ce que le porteur a effectivement capté | Réaction à conserver et dérive à surveiller |

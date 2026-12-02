@@ -14,29 +14,35 @@ Les illustrations originales suivent les fiches de `docs/art/v200-prompts-codex.
 | `memory-keeper` | Lentilles ambre, bandes métalliques, robe et tablette gravée |
 | `crew-cold-trace` | Kesh’var en biomask givré et fourrure d’épaule |
 
-## Portraits issus des dessins des acteurs en jeu
+## Huit interlocuteurs de Yautja Prime
 
-Pour ces treize identités, le buste reprend les pixels de l’acteur que la cité ou le navire affiche déjà en jeu. Les images ont été cadrées, orientées vers la gauche et composées sur un décor du projet. Les costumes décrits dans la dernière colonne restent des demandes artistiques.
+Le buste d’origine reprenait le dessin de l’acteur en pied. Chaque portrait de dialogue garde son cadrage, sa palette et des éléments de tenue. Le masque peut être porté, tenu en main ou abaissé selon ce que le personnage fait pendant la conversation. [Comparaison des huit habitants](../../../docs/campagne/culture-yautja/portraits-cite.webp)
 
-Les chemins V84 du tableau sont relatifs à `public/game/homeworld/v84/npcs/`. Les deux rôles d’histoire utilisent `public/game/homeworld/v72/civilian-roles-atlas.png`. La cité attribue ces images via `homeworldNpcVariantV84` et conserve les cellules d’histoire de `homeworldCivilianArtV72`. Les huit bustes de la cité partagent le décor recadré et assombri de `public/game/assets/v37/tribes/v2/interieur-lava-v2--6347615fe9b4cc70.webp`.
+Les chemins V84 du tableau sont relatifs à `public/game/homeworld/v84/npcs/`. Les deux rôles d’histoire utilisent `public/game/homeworld/v72/civilian-roles-atlas.png`. La cité attribue ces images via `homeworldNpcVariantV84` et conserve les cellules d’histoire de `homeworldCivilianArtV72`. La composition des huit bustes d’origine employait le décor recadré et assombri de `public/game/assets/v37/tribes/v2/interieur-lava-v2--6347615fe9b4cc70.webp`.
 
-| Identifiant | Dessin affiché dans la cité | Éléments du costume V200 encore à illustrer ou à confirmer |
-|---|---|---|
-| `dock-officer` | `dock-officer/15.png` | Visière étroite et câbles du harnais |
-| `undercity-witness` | `witness/20.png` | Masque usé et lanières. Le dessin porte une cape bleu-gris |
-| `trophy-herald` | `herald/14.png` | Masque à crête et colliers de crânes |
-| `terrace-instructor` | Atlas V72, cellule 6, rectangle (768, 512, 384, 512) | Balafres du masque et ornements d’os gravé. Le visage de l’instructeur est découvert |
-| `clan-healer` | `healer/20.png` | Masque bas, medicomp et plumes noires |
-| `arena-steward` | `arena-steward/17.png` | Masque lourd, épaulières massives et dents de bête |
-| `rite-keeper` | `rite-keeper/03.png` | Masque cornu et ornements d’os et de cendre |
-| `hunt-king` | Atlas V72, cellule 0, rectangle (0, 0, 384, 512) | Masque couronné et crânes de reines. Le dessin conserve le manteau cérémoniel et sa garniture d’os |
+| Identifiant | Dessin employé pour le buste d’origine | Détails visibles en dialogue |
+| --- | --- | --- |
+| `dock-officer` | `dock-officer/15.png` | Visière étroite et deux câbles attachés au harnais de quai. Les anneaux de bronze distinguent les appendices des câbles. |
+| `undercity-witness` | `witness/20.png` | Plaque rayée, lanières de cuir latérales, cape bleu-gris tenue à la broche. |
+| `trophy-herald` | `herald/14.png` | Le héraut examine une mâchoire. Il porte un masque à crête, trois petits crânes au collier et des anneaux dorés. |
+| `terrace-instructor` | Atlas V72, cellule 6, rectangle (768, 512, 384, 512) | Le vétéran présente le sillon qui traverse son biomasque. Le visage découvert et les pièces gravées de son harnais restent visibles ensemble. |
+| `clan-healer` | `healer/20.png` | La soigneuse consulte son medicomp, visage découvert. Le masque est accroché à la sangle. Deux plumes noires sont liées aux appendices. |
+| `arena-steward` | `arena-steward/17.png` | Biomasque lourd, épaulières à lames superposées et deux dents attachées aux anneaux de la tenue ocre. |
+| `rite-keeper` | `rite-keeper/03.png` | Les cornes sont liées à la plaque du masque par des attaches métalliques. La cendre grise marque l’épaule du manteau prune. |
+| `hunt-king` | Atlas V72, cellule 0, rectangle (0, 0, 384, 512) | La couronne de l’Ancien prend la forme de reliefs intégrés à la plaque de bronze. Le manteau conserve ses trophées. Un crâne xénomorphe se dessine au fond. L’attribution à une reine reste à confirmer. |
 
-Le navire utilise les identités stables de `clanShipCrewArtIdentity`, leurs rôles de `app/game/clanShipCrew.ts` et le résolveur V84. Les décors d’équipage proviennent de `public/game/clan-ship/interiors/`.
+## Cinq portraits de dialogue redessinés pour le vaisseau
 
-| Identifiant | Dessin V84 | Décor | Éléments du costume V202 encore à illustrer ou à confirmer |
+Le navire associe chaque membre à `clanShipCrewArtIdentity`, à un rôle de `app/game/clanShipCrew.ts` et à un dessin V84. Les bustes précédents combinaient ce dessin et un décor de `public/game/clan-ship/interiors/`. Les cinq nouvelles illustrations reprennent le cadrage, les vêtements, les accessoires et les couleurs de ces bustes. Les expressions changent pour les conversations au poste. Les acteurs en pied V84 conservent leur dessin propre.
+
+| Portrait | Dessin V84 et décor du buste précédent | Détail visible dans le nouveau portrait | Élément du costume V202 encore à illustrer ou à confirmer |
 |---|---|---|---|
-| `crew-ash-scar` | `instructor/01.png` | `entrainement-v1.webp` | Masque balafré et patine de cendre de Dhar’sek |
-| `crew-star-watch` | `dock-officer/13.png` | `conseil-v1.webp` | Lentilles bleutées et cartes stellaires d’Osh’veli |
-| `crew-iron-claw` | `forge-master/05.png` | `armurerie-v1.webp` | Gantelets massifs de Korr’dhak |
-| `crew-black-suture` | `healer/07.png` | `soins-v1.webp` | Medicomp et sutures de Nha’serk |
-| `crew-threshold-guard` | `guard/10.png` | `hangar-v1.webp` | Armure lourde de sas de Thar’zek |
+| `crew-ash-scar` · Dhar’sek | `instructor/01.png` · `entrainement-v1.webp` | Balafre sur la joue découverte, mandibules repliées et sangle gravée | Masque balafré et patine de cendre |
+| `crew-star-watch` · Osh’veli | `dock-officer/13.png` · `conseil-v1.webp` | Peau cuivrée, menton relevé et écharpe en travers du torse | Lentilles bleutées et cartes stellaires |
+| `crew-iron-claw` · Korr’dhak | `forge-master/05.png` · `armurerie-v1.webp` | Tablier de travail et pièce d’armurerie tenue en main | Gantelets massifs |
+| `crew-black-suture` · Nha’serk | `healer/07.png` · `soins-v1.webp` | Mandibules rapprochées, étoffe crème et turquoise, fioles portées en bandoulière | Medicomp et sutures |
+| `crew-threshold-guard` · Thar’zek | `guard/10.png` · `hangar-v1.webp` | Appendices clairs, cuirasse à écailles et hampe tenue verticale | Armure lourde de sas |
+
+Les têtes de tournage de *Predator* montrent le front, l’implantation des appendices et l’articulation du visage découvert. Richard Landon, qui a construit la tête mécanique, décrit les deux paires de mandibules. Les portraits replient ces mandibules autour de la bouche pour montrer les membres du clan en conversation. Leurs couleurs, leurs vêtements et leur expression au poste appartiennent au jeu. [Photographies de Stan Winston Studio](https://www.stanwinstonschool.com/blog/predator-30th-anniversary-behind-the-scenes) · [Entretien avec Richard Landon](https://www.conancompletist.com/eatersofthedead/interviews/landon.htm)
+
+Chaque nouveau PNG est cadré depuis l’illustration à haute résolution, puis exporté en WebP sans perte. La comparaison des pixels décodés porte sur les deux fichiers de 384 × 464 px. Les dialogues affichent les portraits à 96 × 116 px sur grand écran et à 68 × 82 px sur mobile. [Planche des dix-huit interlocuteurs](../../../docs/art/v200/portraits.jpg)
