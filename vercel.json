@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "node scripts/build-production-v94.mjs"
+  "buildCommand": "node scripts/build-production-v94.mjs",
+  "git": {
+    "deploymentEnabled": {
+      "codex/npc-*": false
+    }
+  }
 }
