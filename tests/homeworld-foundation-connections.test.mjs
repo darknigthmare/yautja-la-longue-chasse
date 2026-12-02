@@ -93,11 +93,17 @@ test('real foundations on all six floors and vertical journeys never intersect a
 test('the native backdrop draws exact clipped quads with solid backing and one texture phase per source edge',()=>{
  const camera={x:-3000,y:-3000,viewWidth:18000,viewHeight:14000},back=load('homeworldBackdropV81');
  const html=qa.render('app/game/HomeworldBackdropV81.tsx',{camera,levelId:'0',paintedLevels:['0'],seconds:0,reducedMotion:true});
+ const tags=[...html.matchAll(/<polygon\b[^>]*>/g)].map(match=>match[0]);
  let checked=0;
  for(const edge of back.HOMEWORLD_EXPOSED_EDGES_V81['0'])for(const face of back.homeworldFoundationFacesV81(edge,['0'])){
   assert(html.includes('data-homeworld-connected-foundation="'+face.id+'"'));
   const points=face.polygon.map(p=>`${p.x},${p.y}`).join(' ');
-  assert(html.includes('points="'+points+'" fill="#1c1510"'),'alpha pixels must not punch a structural hole');
+  const backing=tags.find(tag=>tag.includes('data-homeworld-connected-foundation="'+face.id+'"'));assert(backing);
+  assert(backing.includes('points="'+points+'"'),'the structural texture must keep the exact clipped quad');
+  assert(backing.includes('data-homeworld-stone-backing-v90="true"'));
+  const paint=/fill="url\\(#([^")]+)\\)"/.exec(backing);assert(paint,'alpha pixels need the opaque native stone paint server');
+  assert(html.includes('id="'+paint[1]+'"'),'the structural paint reference must resolve');
+  assert(paint[1].endsWith('-foundation-stone-0'));
   checked++;
  }
  assert(checked>100);
