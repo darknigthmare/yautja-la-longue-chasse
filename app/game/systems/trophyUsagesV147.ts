@@ -159,14 +159,14 @@ export interface RevelationLeadV147 {
 }
 
 /**
- * Registre alimenté uniquement par ce que la bible nomme (L-10 « Le Warp,
- * époques canon » et « Missions du Warp »). Aucune quête ni aucun lieu caché
+ * Registre alimenté uniquement par ce que la bible nomme (L-10 « Le Warp et
+ * les époques de ses expéditions » et « Missions du Warp »). Aucune quête ni aucun lieu caché
  * n'est nommé comme piste de trophée : ces familles restent vides.
  */
 export const REVELATION_LEADS_V147: readonly RevelationLeadV147[] = Object.freeze([
   { id: "W-01", kind: "warp-epoch", label: "Scandinavie viking, 841", source: "Bible L-10", trophyDefinitionIds: [] },
   { id: "W-02", kind: "warp-epoch", label: "Japon féodal, 1629", source: "Bible L-10", trophyDefinitionIds: [] },
-  { id: "W-03", kind: "warp-epoch", label: "1715 (pistolet de Predator 2)", source: "Bible L-10", trophyDefinitionIds: [] },
+  { id: "W-03", kind: "warp-epoch", label: "Port des Caraïbes, 1715 (expédition originale)", source: "Bible L-10", trophyDefinitionIds: [] },
   { id: "W-04", kind: "warp-epoch", label: "Grandes Plaines, 1719", source: "Bible L-10", trophyDefinitionIds: [] },
   { id: "W-05", kind: "warp-epoch", label: "1942", source: "Bible L-10", trophyDefinitionIds: [] },
   { id: "W-XVIII", kind: "warp-epoch", label: "Branche XVIIIe siècle, piste de Greyback", source: "Bible, Missions du Warp", trophyDefinitionIds: [] },

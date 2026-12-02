@@ -108,17 +108,17 @@ export interface WarpBranchV165 {
 }
 
 export const WARP_BRANCHES_V165: readonly WarpBranchV165[] = [
-  { id: "W-01", label: "Scandinavie viking, 841", canonFrame: "Scandinavie viking, 841 (Killer of Killers)", proposedScene: "fjord en hiver, chasse d'un guerrier champion", year: 841,
+  { id: "W-01", label: "Scandinavie viking, 841", canonFrame: "Le récit d’Ursa dans Killer of Killers se déroule en 841. Le fjord scandinave est un lieu créé pour cette expédition.", proposedScene: "fjord en hiver, chasse d'un guerrier champion", year: 841,
     canonHeroes: [{ id: "ursa", name: "Ursa", year: 841, killable: false }], status: "jouable" },
   { id: "W-02", label: "Japon féodal, 1629", canonFrame: "Japon féodal, 1629 (duel des frères en 1609) (Killer of Killers)", proposedScene: "château de nuit, duel au sabre", year: 1629,
     canonHeroes: [{ id: "kenji", name: "Kenji", year: 1629, killable: false }], status: "jouable" },
-  { id: W03_HARBOR_BRANCH, label: "Le port des Caraïbes, 1715", canonFrame: "1715 (pistolet de Predator 2)", proposedScene: "première reconnaissance du quai et des registres du port", year: 1715,
+  { id: W03_HARBOR_BRANCH, label: "Le port des Caraïbes, 1715", canonFrame: "Le port est une création du jeu. Son année reprend la date gravée sur le pistolet de Predator 2.", proposedScene: "première reconnaissance du quai et des registres du port", year: 1715,
     canonHeroes: [], status: "jouable" },
   { id: W04_PLAINS_BRANCH, label: "Grandes Plaines, 1719", canonFrame: "Grandes Plaines, 1719 (Prey)", proposedScene: "première reconnaissance de la coulée et de la lisière, sans équipement lourd", year: 1719,
     canonHeroes: [{ id: "naru", name: "Naru", year: 1719, killable: false }], status: "jouable" },
   { id: "W-05", label: "Le hangar et la piste, 1942", canonFrame: "1942 (Killer of Killers)", proposedScene: "reconnaissance du hangar, de la piste et des couloirs de vol", year: 1942,
     canonHeroes: [{ id: "torres", name: "Torres", year: 1942, killable: false }], status: "jouable" },
-  { id: "W-GB", label: "XVIIIe siècle, piste de Greyback", canonFrame: "Greyback sur Terre au XVIIIe siècle contre des pirates (bio NECA, résumée par la bible)", proposedScene: "reconnaissance de la crique des Deux Feux et du signe de Greyback", year: null,
+  { id: "W-GB", label: "XVIIIe siècle, piste de Greyback", canonFrame: "La crique s’inspire du récit de pirates Predator: 1718. NECA identifie son chasseur au jeune Greyback dans l’édition Golden Angel.", proposedScene: "reconnaissance de la crique des Deux Feux et du signe de Greyback", year: null,
     canonHeroes: [], status: "jouable" },
   // Exception du 20 novembre 2026 : seule destination future du Warp. Le
   // classeur V6 n'a pas d'époque 2204 ; le cadre vient de la section

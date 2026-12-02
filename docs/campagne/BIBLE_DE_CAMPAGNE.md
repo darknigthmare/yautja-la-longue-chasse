@@ -238,7 +238,7 @@ Chaque grande étape est confrontée au canon publié, avec la décision retenue
 | Navire de clan | Le vaisseau de *Predator 2* accueille plusieurs chasseurs et une galerie de trophées. *AvP Unleashed* décrit des rôles liés au sexe dans sa propre société. Les dimensions et les rôles à bord demandent une référence propre au vaisseau choisi. | Acquis par la voie de clan choisie |
 | Guerre des clans | Querelles idéologiques ou territoriales ; clans qui se disputent un terrain (*War*) ; Temple Guards diplomates ; le Conseil des Anciens oppose parfois des clans à leur insu | Ouverte une fois le clan dirigé par le joueur |
 | Code d'honneur | City Hunter épargne Leona après son scan. Greyback honore le vainqueur d’un congénère. Le Jungle Hunter accepte un duel découvert. *Predators* montre le conflit entre chasseurs et le film de 2018 une faction qui pratique l’augmentation génétique. [Scènes et portée](culture-yautja/FILMS_ET_SCENES.md) | Le clan jouable applique son code dans ses chasses. Il protège les enfants et les personnes enceintes, exige une proie digne, encadre armes, discrétion, format de chasse et duels, réclame le retour du matériel et des frères, et proscrit l’hybridation. Un autre clan peut juger différemment. |
-| Portail Warp | Aucun voyage dans le temps dans le canon ; chasses historiques en temps réel : 1715 (pistolet de *Predator 2*), 1719 (*Prey*), Vikings, Japon féodal et 1942 (*Predator: Killer of Killers*) | Gardé comme invention annoncée du projet, vers ces cadres d'époque, sans personnages des films |
+| Portail Warp | Les récits terrestres de *Killer of Killers* et les Grandes Plaines de *Prey* fournissent plusieurs cadres. La gravure du pistolet de *Predator 2* inspire la date de W-03. | Le prototype reprend la tradition sous licence de la Rogue Space Tribe. Le portail pédestre, le port de Mateo Vela et ses rencontres appartiennent au jeu. [Cadres du Warp](WARP_UNIVERSE.md) |
 
 Sources : [AVP 2004 (Wikipedia)](<https://en.wikipedia.org/wiki/Alien_vs._Predator_(film)>), [Blooding](https://avpcentral.com/predator-blooding-ritual-becoming-a-blooded-yautja), [rangs et titres](https://www.avpcentral.com/predator-ranks-titles-and-hierarchy), [Young Bloods](https://avpcentral.com/young-blood-predators), [clans](https://avp.fandom.com/wiki/Clan), [reines tuées ou capturées](https://www.avpcentral.com/predator-vs-alien-queen-fights), [Dark, AVP 2010](https://www.avpcentral.com/dark-predator-elite-clan-yautja), [Predator: Badlands (Wikipedia)](https://en.wikipedia.org/wiki/Predator:_Badlands), [code d'honneur](https://www.avpcentral.com/predator-honor-code-yautja-rules-of-the-hunt). Ce sont des sites de fans qui compilent films, romans, comics et jeux ; ils mélangent plusieurs continuités.
 
@@ -326,21 +326,21 @@ Nouvelle chaîne : Youngling → Unblooded en pack → **Young Blood** par le Qu
 
 **Production :** silhouette du navire, Temple Guards (sprites), salle diplomatique ; MUS-45, MUS-46.
 
-### L-10 — Le Warp, époques canon
+### L-10 — Le Warp et les époques de ses expéditions
 
-Technologie du vaisseau prototype de la Rogue Space Tribe (voir « Warp gate d'après le lore NECA »). Les destinations suivent les époques où le canon place des chasses, sans y faire paraître les personnages des films :
+Le vaisseau prototype de la Rogue Space Tribe ouvre les expéditions du jeu. Certaines empruntent leur époque à un film, d’autres partent d’un objet ou d’un récit sous licence. La table indique l’origine de chaque cadre. [Sources et continuités du Warp](WARP_UNIVERSE.md)
 
-| Branche | Cadre canon | Scène proposée |
+| Branche | Origine du cadre | Scène de campagne |
 | --- | --- | --- |
-| W-01 | Scandinavie viking, 841 (*Killer of Killers*) | fjord en hiver, chasse d'un guerrier champion |
+| W-01 | Le récit d’Ursa en 841 dans *Killer of Killers* situe sa forteresse près de l’actuelle Saint-Pétersbourg. | Le fjord scandinave est un lieu créé pour l’expédition du jeu. |
 | W-02 | Japon féodal, 1629 (duel des frères en 1609) (*Killer of Killers*) | château de nuit, duel au sabre |
-| W-03 | 1715 (pistolet de *Predator 2*) | Première reconnaissance du port et archivage du relevé jouables. Chasse et trophée du capitaine à produire. |
-| W-04 | Grandes Plaines, 1719 (*Prey*) | Première reconnaissance jouable. La chasse finale et le contrat rejouable restent à produire. |
-| W-05 | 1942 (*Killer of Killers*) | Reconnaissance de l’aérodrome et relevé en vol jouables. La chasse du champion garde son suivi. |
+| W-03 | Port des Caraïbes imaginé pour 1715, année gravée sur le pistolet de *Predator 2* | Après la reconnaissance, le capitaine Mateo Vela cède le passage et remet la plaque de sa chaloupe. La prise est scellée au retour. |
+| W-04 | Grandes Plaines en 1719, époque de Naru dans *Prey* | La reconnaissance mène à un second voyage. L’éclaireur de la lisière dépose sa pointe de défi. |
+| W-05 | Au large de Casablanca en 1942 pour le chapitre aérien de *Killer of Killers*. L’arène appartient à une séquence ultérieure dont la date reste ouverte. | Au retour sur l’aérodrome du jeu, le duel contre Marcel Duret donne l’insigne de sa patrouille. |
 
 Règles du classeur conservées (WARP-R01 → R24). Musique : MUS-43, MUS-44.
 
-Sources ajoutées : [Quatza-Rij (Alien Species Wiki)](https://aliens.fandom.com/wiki/Quatza-Rij), [masque cérémoniel Sideshow](https://dailydead.com/sideshow-reveal-predator-ceremonial-mask/), [« soft meat » interdit aux unBlooded](https://avp.fandom.com/wiki/%27Aseigan). Dates vérifiées le 6 novembre 2026 : 841 (Scandinavie) et 1942 (Afrique du Nord) d'après AvP Central ; 1629 pour le Japon d'après la fiche de Kenji Kawakami ; 1715 est la date gravée sur le pistolet de Raphael Adolini (Predator 2), remis en 1719 dans Prey.
+Sources ajoutées : [Quatza-Rij (Alien Species Wiki)](https://aliens.fandom.com/wiki/Quatza-Rij), [masque cérémoniel Sideshow](https://dailydead.com/sideshow-reveal-predator-ceremonial-mask/), [« soft meat » interdit aux unBlooded](https://avp.fandom.com/wiki/%27Aseigan). Dates vérifiées le 6 novembre 2026 : 841 (Scandinavie) et 1942 (Afrique du Nord) d'après AvP Central ; 1629 pour le Japon d'après la fiche de Kenji Kawakami ; 1715 est la date gravée sur le pistolet de Raphael Adolini. Pour le port, la rencontre de Naru et la scène de l’arène, voir le [dossier de l’objet](culture-yautja/PROVENANCE_DES_TROPHEES.md).
 
 ## Échelle des rangs (note du 27 juin 2022, complétée)
 
@@ -449,7 +449,7 @@ Le Warp n'est plus une invention isolée : il s'appuie sur les bios des figurine
 - **Armored Lost Predator :** maître d'armes, ancien de l'équipage de Greyback (la Lost Tribe). Entraîné par ruse dans le vol de technologie expérimentale sur Yautja Prime par Spiked Tail et Lasershot, il est condamné comme complice ; renié par le conseil des Anciens et poursuivi par ses Enforcers, il fuit avec ces deux complices, dont il se méfie désormais, à bord d'un vaisseau prototype volé.
 - **Spiked Tail :** chef de la Rogue Space Tribe, exilé pour méthodes non orthodoxes et armes illégales ; allié d'Armored Lost et de Lasershot.
 - **Lasershot :** Bad Blood obsédé par la technologie, en partie cybernétique.
-- **Greyback :** Ancien venu sur Terre au XVIIIe siècle contre des pirates, revenu en 1997 avec la Lost Tribe (dont le City Hunter de *Predator 2*).
+- **Greyback.** Dans *Predator 2*, l’Ancien remet le pistolet Adolini à Harrigan en 1997. Le jeune chasseur du récit pirate de 1718 est identifié à Greyback dans l’édition *Golden Angel* de NECA. Cette version nourrit la crique de notre campagne. [Dons et provenance du pistolet](culture-yautja/PROVENANCE_DES_TROPHEES.md)
 
 ### La storyline *(proposée)*
 
@@ -458,7 +458,7 @@ Le Warp n'est plus une invention isolée : il s'appuie sur les bios des figurine
    - **Enforcer :** traquer la Space Tribe, récupérer le module de portail sur le prototype et le faire installer dans son vaisseau avec l'accord du conseil (R2-M031, M032). Le joueur peut découvrir qu'Armored Lost a été entraîné par ruse et choisir de plaider sa cause ; il devient alors l'allié méfiant du joueur.
    - **Bad Blood :** rejoindre la Space Tribe et utiliser le module volé, sans protection du conseil ; chaque portail ouvert attire les Enforcers. (Décision du 6 novembre : Spiked Tail et Lasershot restent les antagonistes de l'arc ; en voie Bad Blood, ils trahissent le joueur à la fin de l'arc \*(proposé)\*, et Armored Lost choisit son camp.)
 3. **Les portails :** le module crée un portail sur place ; le joueur le traverse à pied (règles WARP-R01 → R24 conservées).
-4. **Les époques :** celles où le canon place des chasses (W-01 → W-05), plus une branche XVIIIe siècle sur la piste de Greyback et des pirates.
+4. **Les époques.** W-01 à W-05 emmènent le joueur dans trois périodes de *Killer of Killers*, sur les Grandes Plaines de *Prey* et dans le port original de 1715. Une branche distincte suit Greyback au XVIIIe siècle.
 5. **Fin de l'arc :** le prototype est détruit, rendu au conseil ou gardé par le clan du joueur ; ce choix décide si le Warp reste ouvert.
 
 **Conditions d'accès mises à jour :** Blooded, vaisseau personnel, rang Adjutant (Level 4), module installé, et soit un mandat d'Enforcer, soit l'appartenance à la Space Tribe.
@@ -780,7 +780,7 @@ Les noms yautja de ce tableau sont des propositions, à valider ; aucun n'est un
 **Ellipses — décision :** un mélange cohérent des trois logiques, selon la situation.
 
 - **Âge affiché partout :** chaque ellipse affiche l'âge du Yautja et le temps écoulé (« 40 ans plus tard »).
-- **Dates terrestres quand la mission touche la Terre ou une époque des films :** chasses sur Terre, arc Warp, crossover Tantalus. Elles se calent sur les dates des films (1718, 1987, 1997, 2004, 2010, 2022, 2025…).
+- **Dates terrestres.** Pour une chasse sur Terre, l’arc Warp ou le crossover Tantalus, dater l’action dans son récit. Le comic des pirates se déroule en 1718, *Prey* en 1719 et *Predator 2* en 1997. La station de Tantalus et le port de Mateo Vela ont leurs propres dates de campagne. [Repères de chronologie](culture-yautja/PROVENANCE_DES_TROPHEES.md)
 - **Durée variable pour les contrats et les chasses libres :** chaque contrat consomme du temps (*proposé :* de quelques mois à 10 ans selon la distance et le type), plafonné par rang pour que le Yautja ne vieillisse pas avant d'avoir passé les épreuves principales.
 - **Cohérence :** l'âge ne recule jamais, sauf par le Warp ; dans ce cas l'âge du Yautja continue d'avancer, seule la date de destination change.
 
@@ -990,6 +990,8 @@ Les multiplicateurs se cumulent (mêlée sans être repéré : × 1,875). Repèr
 **The Pit — décision :** un mode à part, construit comme un jeu de combat (écran de sélection, roster, arènes, tournois). Le roster a une case de plus : le Yautja de sa campagne, avec son apparence et son équipement. *(proposé : en classé en ligne, ses statistiques sont ramenées à l'équilibre du roster ; en local et en partie libre, il garde celles de sa campagne.)*
 
 **Guerre des clans en multijoueur — décision :** toute la guerre des clans, avec tous ses sous-gameplays, se joue dans une partie dédiée en multijoueur : escarmouches en 2,5D, phases RTS, raids sur dépôt, sièges, duel des chefs dans The Pit, diplomatie et arbitrage des Matriarches. *(proposé : 2 à 4 clans de joueurs, de 1 à 3 joueurs par clan, sur la carte de Korthas du classeur V6 — 36 territoires et 70 passages ; une partie se joue en plusieurs sessions et se sauvegarde.)* Chaque joueur y entre avec son Yautja et son clan de campagne ; le résultat ne modifie pas sa campagne.
+
+Pour écrire une trêve dans la partie dédiée, préciser qui a obtenu le passage et qui garde l’objet disputé à la fin de la session. [Exemple de Korthas et précédents de Machiko](culture-yautja/CLANS_EN_CONFLIT.md)
 
 **The Isles — avenant du 21 novembre 2026 :** un mode de chasse en monde ouvert, en 3D isométrique, sur un archipel fictif de la Terre où chaque île a son biome ; présent fixe (années 2020), carte de 12 × 12 km sous three.js avec Calder et Dustwater ; seul ou en ligne jusqu'à 8 joueurs ; sans effet sur la campagne ; mode phare **Chasse inversée** (1 Yautja contre 4 à 6 humains joués, qui gagnent en fuyant l'île ou en tenant). Détail dans [Mode The Isles](MODE_THE_ISLES_20261121.md). Inventaire complet de production (musiques MUS-95 → MUS-123, sons, PNJ, faune, IA, lieux, bâtiments, véhicules, tuiles, arc Hale, 30 annexes, Chasse inversée, saisons) : [The Isles — Inventaire complet de production](ISLES_PRODUCTION_COMPLETE_20261121.md). Arc Hale, annexes, cartes de Chasse inversée et scènes écrites : [The Isles — Fiches de mission et scènes écrites](ISLES_FICHES_MISSIONS_20261122.md). Histoire de l'archipel, factions, level design isométrique et modularité (tuiles, bâtiments, quartiers, PNJ, peuplement, météo) : [The Isles — Lore, monde, level design et modularité](ISLES_MONDE_LEVEL_DESIGN_20261122.md). **Révision du 22 novembre :** Calder devient une métropole type New York avec Eastbank (Maple Hollow, Bayview, stades, Gull Pier et sa fête foraine), métro à 4 lignes, autoroutes, tunnels, train régional ; Grayhaven, île en quarantaine ravagée par l'autodestruction d'un Yautja en 2003, ouverte après l'arc Hale ; biomes complétés. Détail : [Métropole, transports, zone de quarantaine](ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md) ; missions et récit de Grayhaven : [Grayhaven](ISLES_GRAYHAVEN_FICHES_20261122.md). Première heure, économie du mode, cosmétiques, difficulté, accessibilité, règles en ligne, succès et codex : [The Isles — Première heure, économie, succès](ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md). Prompts d'image isométriques (rotations, îles, quartiers, kits de bâtiments, tuiles, véhicules, Grayhaven) : [The Isles — Catalogue de prompts d'image](ISLES_PROMPTS_IMAGE_20261122.md).
 
@@ -1847,7 +1849,7 @@ Comparaison du catalogue avec les index d'AvP Central (armes, technologie, équi
 | OT-49 harpoons | *Fire and Stone* ; *Killer of Killers* ; *Predator vs. Judge Dredd* | vérifié | Ahab's harpoon gun, sometimes tethered; ground harpoon turret worked by one Yautja; harpoon on a cable pulled back by a drone; handheld launcher with a barbed head on a cable. |
 | OT-50 plasma pistol | *Aliens vs. Predator* (jeux PC) | vérifié (fonction) | Pistol firing an electric charge, no ammunition (energy). |
 | OT-51 scout sniper rifle | Scout, Lost Tribe (NECA) | vérifié | Long-range plasma rifle shaped like the Lost Tribe ship, much longer. |
-| OT-52 flintlock pistol | Greyback, *Predator 2* ; *Killer of Killers* | vérifié | 1715 Raphael Adolini flintlock pistol, human trophy. |
+| OT-52 flintlock pistol | Greyback et Harrigan dans *Predator 2*, Naru dans *Prey*, Torres dans *Killer of Killers* | objet et remises à l’écran | Le pistolet porte la gravure « Raphael Adolini 1715 ». Le mérite que Greyback reconnaît à Harrigan se lit dans leur rencontre. [Provenance selon chaque œuvre](culture-yautja/PROVENANCE_DES_TROPHEES.md) |
 | OT-53 trophy wear | *AvP* (2010) ; *Predator vs. Magnus Robot Fighter* ; arcade | vérifié | Skull trophy necklace (Spartan); vertebrae necklace (North Am); skeleton necklace (Mad). |
 | OT-54 grendel king weapons | Grendel King, *Killer of Killers* | vérifié | Massive axe, combistick and a curved scimitar-like blade. |
 | OT-55 oni KoK combistick | Samurai Killer, *Killer of Killers* | vérifié | Combistick whose blades extend under force. |

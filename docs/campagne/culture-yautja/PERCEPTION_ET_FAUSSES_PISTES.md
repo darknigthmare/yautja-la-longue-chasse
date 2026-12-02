@@ -1,0 +1,30 @@
+# Ce que le biomasque permet de savoir
+
+[Retour au référentiel culturel](README.md)
+
+Un chasseur peut avoir parfaitement entendu une voix et se tromper sur la personne qui vient de parler. Il peut aussi choisir un filtre pertinent, apercevoir son compagnon et manquer l’événement qui se produit à côté de lui. Avant d’écrire son jugement, préciser **ce qui était à portée de ses sens, ce que son équipement a rendu visible et ce qu’il en a conclu**. Une décision injuste peut ainsi rester intelligible pour le joueur, qui disposera parfois d’un autre point de vue.
+
+## Les modes dépendent de l’œuvre
+
+| Référence | Ce que la source établit | Conséquence pour le jeu |
+| --- | --- | --- |
+| *Predator* (1987), plans subjectifs | Joel Hynek explique avoir combiné l’image thermique avec un fond optique où l’on distingue encore les arbres. Le décor aidait le spectateur à comprendre où regardait la créature. | Préserver quelques repères de profondeur dans le filtre du jeu. Une couleur du film ne suffit pas à fixer le spectre naturel des yeux yautja ou le fonctionnement interne de chaque modèle de masque. [Entretien avec le superviseur des effets visuels](https://vfxblog.com/2017/06/12/predator-vfx-optical-red-suit-thermal-camera/) |
+| *Predator 2* (1990), abattoir | Le City Hunter change de spectre et distingue les faisceaux des lampes. L’équipe de Keyes connaissait une partie de ses capacités. | Une première lecture infructueuse peut conduire le personnage à essayer une autre vue. L’intérêt dramatique vient du détail qu’il reconnaît ensuite. [Film de Stephen Hopkins](https://www.20thcenturystudios.com/movies/predator-2) |
+| *Aliens versus Predator Classic 2000*, manuel PC | Le casque permet de changer de mode et de zoomer. Les modes de vision ne consomment pas l’énergie de champ dans cette édition. Le manuel décrit la possibilité de manquer un Alien lorsque l’attention et le réglage privilégient les humains. | Renseigner le mode de l’archive avant de mettre en scène un indice manqué. Une panne de batterie inventée pour cette quête demanderait une justification distincte. [Manuel distribué sur Steam, « Predator / Equipment / Vision Modes »](https://cdn.akamai.steamstatic.com/steam/apps/3730/manuals/Aliens%20Versus%20Predator%20Classic%202000%20Manual.pdf#page=7) |
+| *Aliens versus Predator 2* (2001), manuel PC, p. 33 | Le thermique privilégie les humains, l’électromagnétique les Aliens. Le mode PredTech privilégie les Predators et éclaire les zones sombres. Le manuel précise que les deux autres espèces deviennent plus difficiles à distinguer. | Une silhouette discrète peut demeurer dans l’image. Les héros qui la remarquent au second visionnage peuvent décrire sa présence tout en restant incertains sur son identité. [Manuel Fox Interactive / Monolith, « Predator Equipment / Mask »](https://manuals.plus/m/80b7f8b338cc0a93dfd1de5b751b4d6e271e91eed31f934119d52710179952f2) |
+
+**Le son possède aussi un point de vue.** Pour *Predator*, David Stone raconte que l’équipe traitait les dialogues, les pas et les autres sons lors du passage en vue subjective. Elle a volontairement laissé ouverte la part respective du corps et de l’équipement. Les fragments de voix humaines ont fait l’objet d’un travail spécifique de répétition et de transformation. Dans une quête, noter séparément la voix reconnue et l’origine de sa diffusion. Entendre la voix d’un défunt peut motiver une recherche, même si le fragment a été reproduit ailleurs. [Entretien avec David Stone, équipe sonore du film](https://designingsound.org/2010/08/06/predator-1987-exclusive-interview-with-david-stone/)
+
+## Une preuve discutable dans les quêtes de mémoire
+
+**Scène originale pour le jeu.** À bord d’un transport, un biomasque se décroche et reste coincé de biais au pied d’une cloison. L’archive montre les bottes d’un jeune reculant hors du cadre. On entend ensuite le choc d’une porte. Son aînée juge qu’il a abandonné son poste. À cet instant, afficher dans le journal « Le jeune sort du champ avant la fermeture ». L’accusation appartient au dialogue de l’aînée.
+
+Sur place, le joueur replace le masque contre la nervure où il s’était bloqué. Une marque sur le vantail et cette perspective révèlent un second passage derrière la cloison. Un témoin présent de ce côté rapporte ensuite que le jeune y a reçu le blessé. Cette déposition peut être discutée. Le réexamen du masque établit déjà qu’une autre issue existait et que le premier enregistrement ne couvrait pas le poste entier. Le clan peut suspendre son jugement avant de connaître l’intention du jeune.
+
+**Contrôle de continuité.** Si l’archive saute alors que l’horodatage continue, préciser quelle piste a été perdue et comment le personnage le constate. Si l’image demeure nette mais inclinée, faire percevoir cette inclinaison dans le décor. Pour la relecture, autoriser l’arrêt, le zoom et les seuls canaux effectivement conservés par ce modèle fictif. Une prise extérieure nouvelle doit venir d’un témoin, d’un reflet déjà visible ou d’une autre archive identifiée. [Épisodes et conventions des *Derniers Regards*](../derniers-regards/README.md)
+
+## Accessibilité et connaissance des PNJ
+
+Pour cette scène, les sous-titres peuvent indiquer « choc métallique, hors champ » et l’audiodescription « deux bottes quittent l’image ». Une palette à contraste renforcé ou une forme de contour peut rendre le même détail perceptible aux joueurs ayant du mal à distinguer les couleurs. Ces aides doivent permettre de résoudre l’enquête avec les mêmes éléments. Nommer d’office le porteur du blessé dévoilerait la réponse.
+
+Le comportement du PNJ dépend de l’indice auquel il a eu accès. Un témoin resté sur le pont peut contester la trajectoire des bottes après avoir vu l’archive. Il ne peut nommer le blessé qu’après un témoignage ou une observation supplémentaire. Vérifier la scène en lecture muette, puis avec le son et les sous-titres seuls. Dans les trois cas, le joueur doit pouvoir distinguer l’observation de l’accusation et savoir où chercher leur éventuelle confirmation.

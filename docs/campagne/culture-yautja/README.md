@@ -13,6 +13,9 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Écrire une formation, une filiation ou l’admission d’un étranger | [Parenté, transmission et signes de famille](PARENTE_ET_TRANSMISSION.md) |
 | Rendre crédibles un dispensaire, une halte, un chenil ou une réserve de vivres | [Corps, soins, repos et compagnons](CORPS_SOINS_ET_COMPAGNONS.md) |
 | Évoquer le Premier Chasseur dans les forges, la réserve ou The PIT | [Kaail, les Amengi et la mémoire de la révolte](ALPHA_ET_AMENGI.md) |
+| Déterminer ce qu’un chasseur a pu voir, entendre ou manquer | [Les modes du biomasque et les fausses pistes](PERCEPTION_ET_FAUSSES_PISTES.md) |
+| Attribuer une prise, dater une relique ou écrire le geste de celui qui la donne | [Le parcours du pistolet Adolini et les droits sur un trophée](PROVENANCE_DES_TROPHEES.md) |
+| Négocier le passage d’un rival, une restitution ou une alliance avec des humains | [Les engagements de deux clans et le rôle de Machiko](CLANS_EN_CONFLIT.md) |
 | Relire une quête, une réaction d’IA, une cinématique ou un crossover | [Fiche de création et cas du jeu](RELECTURE_DES_CREATIONS.md) |
 
 ## Savoir à qui appartient une coutume
