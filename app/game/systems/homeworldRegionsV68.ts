@@ -98,11 +98,22 @@ function makeResidents(regionId: HomeworldRegionIdV68, guideName: string, index:
     ['watcher-b', names['watcher-b'], 'Veilleuse', 450, 2850, 'classic', 'classic', 'La corniche revient à la cité. La traversée se fait à pied, dans les deux sens.'],
   ] as const;
   const buildings = makeBuildings(index);
-  return roles.map(([id, name, role, x, y, morphId, dreadStyleId, greeting], n) => ({
-    id, name, role, ...(n < 4 ? { x: buildings[n].x + (n % 2 ? 50 : 0), y: buildings[n].y + 270 } : { x, y }), morphId, dreadStyleId, greeting,
-    route: n === 4 ? [{ x: 1300, y: 1850 }, { x: 2750, y: 1850 }] : n === 5 ? [{ x: 2600, y: 2200 }, { x: 3550, y: 2200 }] : n === 8 || n === 9 ? [{ x, y }, { x: x + 240, y }] : [{ x, y }],
-    speed: n === 4 || n === 5 ? 38 : 18,
-  }));
+  return roles.map(([id, name, role, x, y, morphId, dreadStyleId, greeting], n) => {
+    // These native routines previously crossed the archive's foundation or
+    // stood inside a sheltered house. Keep identity, motion art and save keys.
+    // A short yielding walk avoids adding a new fixed collider on saved floor.
+    const shelteredHunter = id === 'hunter-b' && (regionId === 'thermal-caves' || regionId === 'cold-crown');
+    const archivePorter = id === 'porter-b' && (regionId === 'ash-marches' || regionId === 'first-city-ruins');
+    const point = shelteredHunter ? { x: 3650, y: 3200 } : archivePorter ? { x: 2600, y: 2650 }
+      : n < 4 ? { x: buildings[n].x + (n % 2 ? 50 : 0), y: buildings[n].y + 270 } : { x, y };
+    return {
+      id, name, role, ...point, morphId, dreadStyleId, greeting,
+      route: shelteredHunter ? [{ x: 3650, y: 3200 }, { x: 3820, y: 3200 }]
+        : archivePorter ? [{ x: 2600, y: 2650 }, { x: 3550, y: 2650 }]
+        : n === 4 ? [{ x: 1300, y: 1850 }, { x: 2750, y: 1850 }] : n === 5 ? [{ x: 2600, y: 2200 }, { x: 3550, y: 2200 }] : n === 8 || n === 9 ? [{ x, y }, { x: x + 240, y }] : [{ x, y }],
+      speed: n === 4 || n === 5 ? 38 : 18,
+    };
+  });
 }
 const routeNames = ['Parvis extérieur', 'Corniche du clan', 'Premier ouvrage', 'Balcon du territoire', 'Second ouvrage', 'Lisière du village'];
 const animalTraceNotes: Partial<Record<HomeworldRegionIdV68, readonly [string, string, string]>> = {

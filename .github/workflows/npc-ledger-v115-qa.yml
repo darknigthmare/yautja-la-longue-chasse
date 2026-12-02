@@ -1,0 +1,48 @@
+name: V115 NPC ledger exporter verification
+on:
+  push:
+    branches: [codex/npc-qa-ledger-20261202]
+permissions:
+  contents: read
+jobs:
+  workbook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - name: Checkout the actual casting modules and scene registries
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/fixtures/homeworld-npc-assignments-before-v115.json
+            /docs/homeworld-clan-source-options-v115.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install exact project and spreadsheet dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python -m pip install openpyxl==3.1.5
+      - name: Lint export source
+        run: node node_modules/eslint/bin/eslint.js --max-warnings=0 scripts/export-homeworld-npc-casting-v115.mjs
+      - name: Generate the ledger from fifty actual scene bindings
+        run: node scripts/export-homeworld-npc-casting-v115.mjs --output production/INTEGRATION_PNJ_20261202.json --require-mounted
+      - name: Create and independently reopen the six-sheet workbook and 684-row CSV
+        run: |
+          python scripts/build-homeworld-npc-workbook-v115.py --input production/INTEGRATION_PNJ_20261202.json
+          python scripts/build-homeworld-npc-workbook-v115.py --input production/INTEGRATION_PNJ_20261202.json --check
+      - name: Preserve generated review artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: npc-ledger-v115
+          path: production/INTEGRATION_PNJ_20261202.*
+          if-no-files-found: warn

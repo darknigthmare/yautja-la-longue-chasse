@@ -10,6 +10,7 @@ import type {HomeworldArchiveLedgerV106} from './systems/homeworldArchiveLedgerV
 import {memo,useId} from 'react';
 import HomeworldNativePropV64 from './HomeworldNativePropV64';
 import HomeworldCivilianV72 from './HomeworldCivilianV72';
+import {homeworldCapitalVariantRoleV115} from './systems/homeworldCapitalPopulationV115';
 import HomeworldPointVisualV64 from './HomeworldPointVisualV64';
 import HomeworldLavaSceneV77 from './HomeworldLavaSceneV77';
 import HomeworldBackdropV81 from './HomeworldBackdropV81';
@@ -189,7 +190,7 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=hom
     data-x={pose.x} data-y={pose.y} data-moving={pose.moving} style={{left:p.x,top:p.y,zIndex:depth(resident.levelId,pose.y)}}>
     <span className={styles.residentShadowV68} aria-hidden="true" data-homeworld-ground-contact-v92={resident.id}/>
     {resident.id===activeStreetContactV100&&<><span className={streetContactStylesV100.ring} aria-hidden="true"/><span className={streetContactStylesV100.label} aria-hidden="true" data-homeworld-street-label-v100={resident.id}>{resident.role}</span></>}
-    <HomeworldCivilianV72 npcId={resident.id} role={homeworldUrbanExtraRoleV78(resident)} facing={pose.facing} height={resident.morphId==='young'?82:100} moving={pose.moving} seconds={pose.motionSeconds} reducedMotion={reducedMotion} speed={resident.speed}/>
+    <HomeworldCivilianV72 npcId={resident.id} role={homeworldUrbanExtraRoleV78(resident)} variantRole={homeworldCapitalVariantRoleV115(resident.id)} facing={pose.facing} height={resident.morphId==='young'?82:100} moving={pose.moving} seconds={pose.motionSeconds} reducedMotion={reducedMotion} speed={resident.speed}/>
    </span>;
   })}
   {HOMEWORLD_CONNECTORS_V77.filter(connector=>painted(connector.from.levelId)||painted(connector.to.levelId)).map(connector=>{
