@@ -13,5 +13,7 @@
 .content{padding:22px 24px;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-color:#a16e45 #170f0a}
 .overlay button:focus-visible,.overlay input:focus-visible,.overlay select:focus-visible,.overlay summary:focus-visible,.overlay a:focus-visible{outline:2px solid #f4c38a;outline-offset:3px}
 @keyframes reveal{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
-@media(max-width:600px){.overlay[data-command-overlay=drawer],.overlay[data-command-overlay=dialog]{width:100%;height:100dvh;max-height:100dvh;margin:0;border-width:1px 0;padding-top:env(safe-area-inset-top)}.header{padding:18px 16px;gap:10px}.header::after{inset-inline:16px}.content{padding:18px 16px calc(18px + env(safe-area-inset-bottom))}.header h3{overflow-wrap:anywhere}.header p{font-size:9px}}
+/* Full-width touch panels have no outer margin for the desktop slide. */
+@keyframes revealNarrow{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){.overlay[open]{animation-name:revealNarrow}.overlay[data-command-overlay=drawer],.overlay[data-command-overlay=dialog]{width:100%;height:100dvh;max-height:100dvh;margin:0;border-width:1px 0;padding-top:env(safe-area-inset-top)}.header{padding:18px 16px;gap:10px}.header::after{inset-inline:16px}.content{padding:18px 16px calc(18px + env(safe-area-inset-bottom))}.header h3{overflow-wrap:anywhere}.header p{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.overlay[open]{animation:none}.overlay::backdrop{backdrop-filter:none}}

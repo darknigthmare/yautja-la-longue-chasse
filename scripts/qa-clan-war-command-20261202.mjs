@@ -52,7 +52,7 @@ const report={
  sourceCommit:execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim(),
  sourceAppTree:execFileSync("git",["rev-parse","HEAD:app"],{cwd:root,encoding:"utf8"}).trim(),
  scope:"Actual production Next GameClient, three declared desktop/touch browser contexts, command console navigation/dialog focus and native raid mandate/pause/durable exit. Exact historical campaign fixture; no full mission victory, physical device/controller, remote multiplayer or human/canonical approval.",
- originalHeroScope:recipe.scope,fixture:{...recipe,sha256:sha(fixtureRaw)},physicalGamepad:false,physicalTouchDevice:false,mobileContexts:[],servedNativeArt:[],
+ originalHeroScope:recipe.scope,fixture:{...recipe,sha256:sha(fixtureRaw)},physicalGamepad:false,physicalTouchDevice:false,mobileContexts:[],mobileFailures:[],layoutSamples:[],servedNativeArt:[],
  humanArtValidated:false,canonCertified:false,errors:[],httpErrors:[],requestFailures:[],servedScripts:[],
  sourceBefore:await source(),buildIdBefore:(await fs.readFile(path.join(root,".next/BUILD_ID"),"utf8")).trim(),
 };
@@ -122,24 +122,43 @@ async function seedProfile(targetContext){
 }
 async function assertLayout(label,dialog=null){
  const layout=await page.evaluate(()=>{
-  const active=document.querySelector("dialog[open]");
-  const boundary=active?.getBoundingClientRect();
+  const rectValue=rect=>rect?{x:rect.x,y:rect.y,left:rect.left,right:rect.right,top:rect.top,bottom:rect.bottom,width:rect.width,height:rect.height}:null;
+  const dialogValue=element=>{
+   const style=getComputedStyle(element),bounds=element.getBoundingClientRect();
+   return {clientWidth:element.clientWidth,scrollWidth:element.scrollWidth,
+    ...rectValue(bounds),title:element.getAttribute("aria-label")||element.getAttribute("aria-labelledby")?.split(/\s+/).map(id=>document.getElementById(id)?.textContent?.trim()).filter(Boolean).join(" ")||"",
+    kind:element.getAttribute("data-command-overlay"),
+    computed:{position:style.position,inset:style.inset,left:style.left,right:style.right,top:style.top,bottom:style.bottom,
+     width:style.width,minWidth:style.minWidth,maxWidth:style.maxWidth,boxSizing:style.boxSizing,
+     margin:style.margin,padding:style.padding,borderWidth:style.borderWidth,transform:style.transform,
+     animationName:style.animationName,animationDuration:style.animationDuration,animationDelay:style.animationDelay},
+    animations:element.getAnimations().map(animation=>({name:animation.animationName??null,id:animation.id,
+     playState:animation.playState,currentTime:animation.currentTime,startTime:animation.startTime,
+     playbackRate:animation.playbackRate,timing:animation.effect?.getComputedTiming()??null}))};
+  };
+  const openDialogs=[...document.querySelectorAll("dialog[open]")];
+  const active=openDialogs[0],boundary=active?.getBoundingClientRect();
   const controls=active?[...active.querySelectorAll("button,a[href],input,select,textarea,[tabindex]")]:[];
   const clippedControls=controls.filter(element=>{
    const style=getComputedStyle(element),rect=element.getBoundingClientRect();
    if(!rect.width||!rect.height||style.visibility==="hidden"||style.display==="none"||element.closest("[hidden],[inert]"))return false;
    return rect.left < Math.max(0,boundary.left)-1||rect.right > Math.min(innerWidth,boundary.right)+1;
-  }).map(element=>({name:element.getAttribute("aria-label")||element.textContent?.trim().slice(0,100)||element.tagName}));
-  return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,
-   dialog:active?{clientWidth:active.clientWidth,scrollWidth:active.scrollWidth,left:boundary.left,right:boundary.right}:null,clippedControls};
+  }).map(element=>({name:element.getAttribute("aria-label")||element.textContent?.trim().slice(0,100)||element.tagName,
+   rect:rectValue(element.getBoundingClientRect())}));
+  return {viewport:innerWidth,viewportHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,
+   scroll:{x:scrollX,y:scrollY},deviceScale:devicePixelRatio,
+   visualViewport:visualViewport?{width:visualViewport.width,height:visualViewport.height,offsetLeft:visualViewport.offsetLeft,offsetTop:visualViewport.offsetTop,pageLeft:visualViewport.pageLeft,pageTop:visualViewport.pageTop,scale:visualViewport.scale}:null,
+   dialog:active?dialogValue(active):null,openDialogs:openDialogs.map(dialogValue),clippedControls};
  });
- assert.ok(layout.documentWidth<=layout.viewport+1,label+": global horizontal overflow "+JSON.stringify(layout));
- assert.ok(layout.bodyWidth<=layout.viewport+1,label+": body horizontal overflow "+JSON.stringify(layout));
+ report.layoutSamples.push({label,configuredViewport:page.viewportSize(),layout});
+ const diagnostic=JSON.stringify(layout);
+ assert.ok(layout.documentWidth<=layout.viewport+1,label+": global horizontal overflow "+diagnostic);
+ assert.ok(layout.bodyWidth<=layout.viewport+1,label+": body horizontal overflow "+diagnostic);
  if(dialog){
-  assert.ok(layout.dialog,label+": expected an open modal");
-  assert.ok(layout.dialog.left>=-1&&layout.dialog.right<=layout.viewport+1,label+": modal escapes viewport");
-  assert.ok(layout.dialog.scrollWidth<=layout.dialog.clientWidth+1,label+": modal horizontal overflow");
-  assert.deepEqual(layout.clippedControls,[],label+": interactive controls clipped horizontally");
+  assert.ok(layout.dialog,label+": expected an open modal "+diagnostic);
+  assert.ok(layout.dialog.left>=-1&&layout.dialog.right<=layout.viewport+1,label+": modal escapes viewport "+diagnostic);
+  assert.ok(layout.dialog.scrollWidth<=layout.dialog.clientWidth+1,label+": modal horizontal overflow "+diagnostic);
+  assert.deepEqual(layout.clippedControls,[],label+": interactive controls clipped horizontally "+diagnostic);
  }
  return layout;
 }
@@ -242,9 +261,10 @@ async function mobileCommandRoutes(){
  const desktopPage=page,desktopContext=context;
  for(const width of [390,320]){
   const mobile=await browser.newContext({locale:"fr-FR",viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  const label="touch-"+width;let mobilePage=null;
   try{
-   context=mobile;await seedProfile(mobile);page=await mobile.newPage();page.setDefaultTimeout(30000);
-   const label="touch-"+width;trackPage(page,label);
+   context=mobile;await seedProfile(mobile);page=await mobile.newPage();mobilePage=page;page.setDefaultTimeout(30000);
+   trackPage(page,label);
    await page.goto(origin,{waitUntil:"networkidle",timeout:120000});
    const input=await page.evaluate(()=>({maxTouchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia("(pointer: coarse)").matches}));
    assert.ok(input.maxTouchPoints>0&&input.coarsePointer,"A real Playwright touch context is required");
@@ -253,6 +273,19 @@ async function mobileCommandRoutes(){
    await commandConsoleRoute(label);
    report.mobileContexts.push({width,height:844,isMobile:true,hasTouch:true,input,route:"Real Continue → physical clan-ship council → clan war",fixtureSourceBlob:recipe.sourceBlob,archiveAbsentBeforeMission:true});
    await Promise.all(pendingScripts);
+  }catch(error){
+   const diagnostic={label,configuredViewport:{width,height:844},viewport:mobilePage?.viewportSize()??null,
+    lastLayout:report.layoutSamples.filter(sample=>sample.label.startsWith(label+"/")).at(-1)??null,
+    message:error instanceof Error?error.message:String(error),capture:null};
+   report.mobileFailures.push(diagnostic);
+   // Preserve this still-open mobile context before restoring the desktop page.
+   // Capturing after finally would falsely show a desktop scene for a mobile fault.
+   if(mobilePage&&!mobilePage.isClosed()){
+    page=mobilePage;
+    await screenshot("failure-"+label+".png").then(()=>{diagnostic.capture="failure-"+label+".png";})
+     .catch(captureError=>{diagnostic.captureError=captureError instanceof Error?captureError.message:String(captureError);});
+   }
+   throw error;
   }finally{await mobile.close();page=desktopPage;context=desktopContext;}
  }
  await desktopPage.bringToFront();await settleFrames();
@@ -510,7 +543,7 @@ try{
 }catch(error){
  report.status="FAIL";
  report.failure=error instanceof Error?{message:error.message,stack:error.stack}:String(error);
- if(page)await screenshot("failure.png").catch(()=>{});throw error;
+ if(page&&report.mobileFailures.length===0)await screenshot("failure.png").catch(()=>{});throw error;
 }finally{
  await Promise.all(pendingScripts);
  await fs.writeFile(path.join(out,"report.json"),JSON.stringify(report,null,2)+"\n");
