@@ -1,0 +1,149 @@
+name: NPC V115 · Native production delivery
+on:
+  push:
+    branches: [codex/npc-prepare-light-20261202]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      delivery: ${{ steps.delivery.outputs.delivery }}
+    steps:
+      - name: Checkout only the immutable manifest generator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0a56eb56ed0a59a531c86ce228523ef9488e6b88
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/native-asset-origin-v1.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Generate the proven source-light delivery, never rewrite main
+        id: delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createNativeAssetManifestV1,externalNativeBitmapV1} from './scripts/native-asset-origin-v1.mjs';
+          const source='0a56eb56ed0a59a531c86ce228523ef9488e6b88',parent='d86e9e3cb0443d98c01d964f3f718c9b3963025e';
+          const repository='darknigthmare/yautja-la-longue-chasse',branch='codex/npc-production-light-20261202';
+          const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:12*1024*1024}).trim();
+          const request=async(endpoint,method='GET',body)=>{
+           const response=await fetch('https://api.github.com/repos/'+repository+'/'+endpoint,{
+            method,headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},
+            ...(body?{body:JSON.stringify(body)}:{})
+           });
+           const value=await response.json();if(!response.ok)throw new Error('GitHub '+method+' '+endpoint+' '+response.status+' '+value.message);
+           return value;
+          };
+          assert.equal(git(['rev-parse','HEAD']),source);
+          const manifest=createNativeAssetManifestV1({sourceCommit:source});
+          assert.equal(manifest.entries.length,10003);
+          const retained=manifest.entries.filter(entry=>!externalNativeBitmapV1(entry.path));assert.equal(retained.length,601);
+          const sourceRoot=await request('git/trees/'+manifest.sourceTree);
+          const root=new Map(sourceRoot.tree.map(entry=>[entry.path,entry]));
+          assert.equal(root.get('app').sha,'1a7006aabc4b832260c43441a642837bbd8bab0e','Qualified application tree must remain exact');
+          const blob=async content=>(await request('git/blobs','POST',{encoding:'utf-8',content})).sha;
+          const manifestBlob=await blob(JSON.stringify(manifest,null,2)+'\n');
+          const game=await request('git/trees','POST',{tree:retained.map(entry=>({path:entry.path,mode:entry.mode,type:'blob',sha:entry.blob}))});
+          assert.equal(game.sha,manifest.retainedGameTree);
+          const scripts=await request('git/trees','POST',{base_tree:root.get('scripts').sha,tree:[{path:'native-asset-origin-v1.json',mode:'100644',type:'blob',sha:manifestBlob}]});
+          const publicTree=await request('git/trees','POST',{base_tree:manifest.sourcePublicTree,tree:[{path:'game',mode:'040000',type:'tree',sha:game.sha}]});
+          const ignore=git(['show',source+':.vercelignore'])+'\n\n# Source-light delivery only; originals remain at the proven immutable commit.\n/public/game/**/*.png\n/public/game/**/*.webp\n/public/game/**/*.jpg\n/archives\n/production\n/.external-sources\n/.gitmodules\n';
+          const excluded=['docs','art-source','production','archives','.external-sources','.gitmodules'];
+          const receipt={schema:'yautja.npc-delivery.v115',sourceCommit:source,sourceApplicationTree:root.get('app').sha,sourceGameTree:manifest.sourceGameTree,retainedGameTree:game.sha,sourceEntries:10003,retainedFiles:601,externalNativeBitmaps:9402,omittedArchives:excluded,codePolicy:'All other source blobs and trees retained exactly; delivery-only manifest, ignore file, provenance and clone preparation added.',sourcePullRequest:240};
+          const entries=[
+           ...excluded.filter(name=>root.has(name)).map(name=>({path:name,mode:root.get(name).mode,type:root.get(name).type,sha:null})),
+           {path:'scripts',mode:'040000',type:'tree',sha:scripts.sha},
+           {path:'public',mode:'040000',type:'tree',sha:publicTree.sha},
+           {path:'.vercelignore',mode:'100644',type:'blob',sha:await blob(ignore)},
+           {path:'prepare-native-git-v115.mjs',mode:'100644',type:'blob',sha:'0a62e50af3f9255f9728d75610eaa14bc6833502'},
+           {path:'delivery-native-v115.json',mode:'100644',type:'blob',sha:await blob(JSON.stringify(receipt,null,2)+'\n')}
+          ];
+          const tree=await request('git/trees','POST',{base_tree:manifest.sourceTree,tree:entries});
+          const deliveryRoot=await request('git/trees/'+tree.sha);
+          const delivery=new Map(deliveryRoot.tree.map(entry=>[entry.path,entry]));
+          for(const entry of sourceRoot.tree)if(![...excluded,'scripts','public','.vercelignore'].includes(entry.path))assert.deepEqual(delivery.get(entry.path),entry,'Original tree entry changed: '+entry.path);
+          const originalScripts=await request('git/trees/'+root.get('scripts').sha),deliveredScripts=await request('git/trees/'+scripts.sha);
+          for(const entry of originalScripts.tree)assert.deepEqual(deliveredScripts.tree.find(item=>item.path===entry.path),entry,'Original script changed: '+entry.path);
+          const originalPublic=await request('git/trees/'+manifest.sourcePublicTree),deliveredPublic=await request('git/trees/'+publicTree.sha);
+          for(const entry of originalPublic.tree)if(entry.path!=='game')assert.deepEqual(deliveredPublic.tree.find(item=>item.path===entry.path),entry,'Original public input changed: '+entry.path);
+          const commit=await request('git/commits','POST',{message:'Livrer les PNJ qualifiés depuis main avec leurs sources natives immuables',tree:tree.sha,parents:[parent]});
+          await request('git/refs','POST',{ref:'refs/heads/'+branch,sha:commit.sha});
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'delivery='+commit.sha+'\n');
+          fs.writeFileSync('delivery-result.json',JSON.stringify({...receipt,deliveryCommit:commit.sha,deliveryTree:tree.sha,deliveryBranch:branch},null,2)+'\n');
+          console.log(JSON.stringify({source,delivery:commit.sha,branch,retained:retained.length,bitmaps:manifest.entries.length-retained.length,appTreeExact:true,allOtherCodeExact:true}));
+          
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: npc-native-production-delivery
+          path: delivery-result.json
+  qualify:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Independently clone only the light delivery
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.prepare.outputs.delivery }}
+          fetch-depth: 2
+          submodules: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify native clone independence
+        run: node prepare-native-git-v115.mjs
+      - name: Verify a real borrowed clone is independent after dissociation
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import os from 'node:os';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {prepareNativeGitV115} from './prepare-native-git-v115.mjs';
+          const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'npc-clone-v115-'));
+          const original=path.join(temporary,'original'),shared=path.join(temporary,'shared');
+          const git=(cwd,args)=>execFileSync('git',args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+          fs.mkdirSync(original);
+          git(original,['init','-q']);
+          git(original,['config','user.name','NPC delivery verification']);
+          git(original,['config','user.email','npc-delivery@users.noreply.github.com']);
+          for(const file of ['scripts/native-asset-origin-v1.json','prepare-native-git-v115.mjs']){
+            const target=path.join(original,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(file,target);
+          }
+          fs.mkdirSync(path.join(original,'public/game'),{recursive:true});
+          fs.writeFileSync(path.join(original,'public/game/fixture.txt'),'unchanged fixture');
+          git(original,['add','.']);git(original,['commit','-qm','Shared clone independence fixture']);
+          git(temporary,['clone','--shared',original,shared]);
+          const alternate=path.join(shared,'.git/objects/info/alternates');
+          assert(fs.existsSync(alternate));const before=fs.readFileSync(alternate);
+          assert.throws(()=>prepareNativeGitV115({root:shared,expectedSha:'0'.repeat(40)}),/Actual delivery HEAD/);
+          assert.deepEqual(fs.readFileSync(alternate),before,'Failed identity check must preserve clone');
+          prepareNativeGitV115({root:shared});
+          assert(!fs.existsSync(alternate));
+          fs.renameSync(path.join(original,'.git/objects'),path.join(original,'.git/objects-unavailable'));
+          git(shared,['fsck','--full','--strict','--no-dangling']);
+          assert.equal(git(shared,['show','HEAD:public/game/fixture.txt']),'unchanged fixture');
+          fs.rmSync(temporary,{recursive:true});
+          console.log('Real shared clone remains valid with original object store unavailable');
+          NODE
+      - name: Install exact locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Native origin, compaction and production pipeline regressions
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/vercel-native-origin-v89.test.mjs tests/vercel-static-compaction-v87.test.mjs tests/production-pipeline-v94.test.mjs
+      - name: Build exact qualified application from the light tree
+        run: node scripts/build-production-v94.mjs
