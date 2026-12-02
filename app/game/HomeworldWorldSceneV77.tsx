@@ -203,7 +203,7 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=hom
      data-native-sha256={nativeArt.sha256} data-native-scale-v82={nativeLayout.scale} data-gameplay-qa-v82="NOT_PERFORMED"
      data-homeworld-lift-paint-edge-v82={liftWindow?.bottom}
      style={{position:'absolute',left:nativeLayout.left,top:nativeLayout.top,width:nativeLayout.width,height:nativeLayout.height,maxWidth:'none',clipPath:gantryPaint.clipPath,zIndex:HOMEWORLD_CONNECTOR_DRAW_DEPTH_V78,pointerEvents:'none'}}/>
-     {(()=>{const cabin=homeworldLiftCabinPlacementV82(connector,levelId,transit,liftStateV83),cabinPaint=cabin&&homeworldLiftPaintClipV82(liftWindow,cabin),cabinDepth=cabin&&homeworldLiftCabinDepthV82(connector,levelId,actor,elevation,transit,liftStateV83,cabin.depth);return cabin&&cabinPaint?.visible&&visible(cabin,camera)?<img src={HOMEWORLD_LIFT_CABIN_ART_V82.src} alt="" draggable={false}
+     {(()=>{const cabin=homeworldLiftCabinPlacementV82(connector,levelId,transit,liftStateV83),cabinPaint=cabin&&homeworldLiftPaintClipV82(liftWindow,cabin),cabinDepth=cabin?homeworldLiftCabinDepthV82(connector,levelId,actor,elevation,transit,liftStateV83,cabin.depth):undefined;return cabin&&cabinPaint?.visible&&visible(cabin,camera)?<img src={HOMEWORLD_LIFT_CABIN_ART_V82.src} alt="" draggable={false}
       data-homeworld-lift-cabin-v82={connector.id} data-native-sha256={HOMEWORLD_LIFT_CABIN_ART_V82.sha256}
       data-travel-fraction-v82={cabin.travelFraction} data-native-scale-v82={cabin.scale} data-authored-motion-clips="0"
       data-homeworld-lift-paint-edge-v82={liftWindow?.bottom}
