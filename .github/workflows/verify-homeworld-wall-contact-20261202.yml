@@ -1,0 +1,43 @@
+name: Homeworld native opaque wall contact
+on:
+  push:
+    branches: [codex/verify-homeworld-wall-contact-20261202]
+permissions:
+  contents: read
+jobs:
+  contact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Checkout the exact native wall implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ad9756a32a45897228f2d3c4e3244410940d904a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /lib/
+            /tests/
+            /scripts/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /public/game/homeworld/v81/basalt-city-foundation.png
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Locked install without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify actual native alpha, emitted SVG raster and inherited geometry
+        run: |
+          mkdir -p outputs/homeworld-wall-contact
+          git rev-parse HEAD > outputs/homeworld-wall-contact/source.txt
+          node --test tests/homeworld-wall-contact-20261202.test.mjs tests/homeworld-foundations-v90.test.mjs tests/homeworld-natural-rock-faces-v112.test.mjs | tee outputs/homeworld-wall-contact/tests.txt
+      - name: Preserve exact raster qualification result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: homeworld-native-wall-contact
+          path: outputs/homeworld-wall-contact
