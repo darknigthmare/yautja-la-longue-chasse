@@ -51,6 +51,11 @@ import {planWarStealthStepV142,commandWarStealthStepV142} from "./systems/clanWa
 import {auditWarOperationsDebriefsV144} from "./systems/clanWarDebriefV144";
 import {buildWarCouncilAuditV147} from "./systems/clanWarCouncilReviewV147";
 import ClanWarFieldSprite from "./ClanWarFieldSprite";
+import ClanWarRtsGroupOrders from "./ClanWarRtsGroupOrders";
+import {issueWarRtsGroupOrder} from "./systems/clanWarRtsGroupOrders";
+import ClanWarOuterBriefingV115 from "./ClanWarOuterBriefingV115";
+import ClanWarUnitSprite from "./ClanWarUnitSprite";
+import {clanWarUnitSpriteSource} from "./systems/clanWarUnitSprites";
 import {fieldKeyboardAction,fieldKeyboardTargetBlocked,fieldShortcutAttributes,fieldShortcutKeys,fieldShortcutLabel,type FieldAction} from "./systems/clanWarFieldControls";
 import ClanWarFieldShortcuts,{useClanWarFieldShortcuts} from "./ClanWarFieldShortcuts";
 import { createWarFencePortV94 } from "./systems/clanWarFenceV94";
@@ -714,6 +719,10 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         })}</div>
         <p className={styles.explain}>Écran V144 : protège jusqu&apos;à 6 PV d&apos;un seul choc réel au bastion, durant trois tours maximum. Aucun soin ni nouvelle arme, une fois par équipe.</p>
         <p>Points d&apos;assaut <strong>{assault.ap} AP</strong> · Cadence <strong>niveau {assault.apLevel??1}/3</strong> · Réserve maximale <strong>{100+((assault.apLevel??1)-1)*35} AP</strong> · Rempart allié <strong>{assault.ownBase}/80</strong> · Rempart adverse <strong>{assault.rivalBase}/80</strong>. Les équipes avancent et engagent automatiquement ; vous décidez du moment du déploiement.</p>
+        {(assault.spawnedWaves!==undefined&&planWarAssaultWavesV140(current.targetId,rules).some(wave=>
+          wave.turn>=(assault.reinforcementsSinceTick??current.tick+1)&&wave.turn<=current.tick&&
+          !assault.spawnedWaves?.some(issued=>issued.id===wave.id)))&&
+          <p role="status">Des renforts attendent une ouverture sur leur ligne d&apos;arrivée.</p>}
         <p className={styles.explain}>Renforts d&apos;opposition source V6 :
           <strong> {assault.spawnedWaves?.length??0} / {planWarAssaultWavesV140(current.targetId,rules).length} vagues budgétées</strong>.
           Chaque arrivée est rattachée aux unités W3-U et aux PC de garnison du territoire ; les générations illimitées sont interdites.</p>
@@ -730,11 +739,28 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           {Array.from({length:12},(_,index)=><path key={index} d={"M"+(index*88)+" 175 l35 -50 l26 50"} stroke="#486057" strokeWidth="1.5" fill="none"/>)}
           <rect x="8" y="72" width="45" height="103" fill="#667c76" stroke="#d0d3a8" strokeWidth="3"/>
           <rect x="947" y="72" width="45" height="103" fill="#805b50" stroke="#e7ae87" strokeWidth="3"/>
-          {assault.actors.map(actor=><g key={actor.id} opacity={actor.assaultCloak?.active ? 0.45 : 1} transform={"translate("+(18+actor.x*9.6)+",142)"}>
-            <circle r="15" fill={actor.side==="ally"?"#8aa79b":"#ba7a69"} stroke="#f0e4c6" strokeWidth="2"/>
-            <path d="M-8 13 L-12 29 M8 13 L12 29 M-15 -5 L-26 2 M15 -5 L26 2" stroke="#eee1bd" strokeWidth="4"/>
-            <title>{actor.side==="ally"?teamsById(actor.teamId??""):"Opposition d'exercice"} · vie {Math.max(0,actor.hp)}</title>
-          </g>)}
+          {assault.actors.map(actor=>{
+            const unit=rules.units.find(item=>item.id===actor.unitId);
+            const facing=actor.side==="ally"?"right":"left";
+            const source=clanWarUnitSpriteSource(actor.unitId,facing,unit?.name);
+            const name=actor.side==="ally"?teamsById(actor.teamId??""):(unit?.name??actor.unitId);
+            return <g key={actor.id} opacity={actor.assaultCloak?.active ? 0.45 : 1}
+              data-war-assault-actor={actor.id} data-war-assault-unit={actor.unitId}
+              data-war-assault-hp={actor.hp}>
+              {source?<ClanWarUnitSprite unitId={actor.unitId}
+                facing={facing} bodyHeight={78} expectedSourceLabel={unit?.name}
+                ground={{x:18+actor.x*9.6,y:175}}
+                label={name+" · "+(unit?.role??"")+" · vie "+Math.max(0,actor.hp)}/>:
+                <g transform={"translate("+(18+actor.x*9.6)+",142)"}>
+                  <circle r="15" fill={actor.side==="ally"?"#8aa79b":"#ba7a69"}/>
+                  <title>{name} · représentation tactique</title>
+                </g>}
+              <circle cx={18+actor.x*9.6} cy={184} r={3}
+                fill={actor.side==="ally"?"#a8d7c6":"#edaa8c"}/>
+              <text x={18+actor.x*9.6} y={204} textAnchor="middle"
+                fill="#eee7ca" fontSize="12">{Math.max(0,actor.hp)}</text>
+            </g>;
+          })}
           <text x="14" y="24" fill="#e9e2b8" fontSize="19">HALTE</text><text x="887" y="24" fill="#e9c9b4" fontSize="19">RELAIS</text>
         </svg>
         <div className={styles.cards}>{current.teamIds.map(id=>{
@@ -806,7 +832,6 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         <p className={styles.explain}>V139 : retour progressif sur la même voie, sans traverser les adversaires. Une fois au bastion, l&apos;extraction vivante V137 reste possible pour 10 AP.</p>
         <p className={styles.explain}>Un soldat déjà déployé doit revenir près du bastion pour être extrait. Son identité reste réservée et il ne peut pas être redéployé gratuitement pendant cette bataille.</p>
         <p className={styles.explain}>Action coordonnée limitée à une fois par détachement survivant, uniquement si une cible adverse se trouve dans sa portée V6. Aucun nouveau projectile ou équipement n&apos;est créé.</p>
-        <p className={styles.explain}>Art temporaire schématique : aucun sprite de film ou de Predator: Hunting Grounds n&apos;est faussement déclaré intégré.</p>
       </div>}
 
       {stealth && missionTerrain && <div data-war-field-mode="stealth">
@@ -978,6 +1003,8 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           {rts.realtime?"Passer en ordres alternés":"Activer la bataille en temps réel"}
         </button>
         <span className={styles.explain}>Tenue <strong>{rts.hold}/{rts.realtime?3:2}</strong> · {rts.realtime?"Simulation active toutes les secondes":"Une réponse par commande"}</span></div>
+        <ClanWarRtsGroupOrders world={world} rules={rules} blocked={blocked||!active}
+          onIssue={(ids,target,kind)=>commit(issueWarRtsGroupOrder(worldRef.current,ids,target,kind,rules))}/>
         <div className={styles.cards}>
           {rts.actors.filter(unit=>unit.side==="ally").map(unit=><button type="button" key={unit.id}
             aria-pressed={rtsTeamId===unit.teamId} disabled={blocked||unit.hp<=0}
@@ -1118,11 +1145,11 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         {order.fieldSignal&&<p className={styles.explain}>Transmission V138 : <strong>{order.fieldSignal.assessment}</strong> · {order.fieldSignal.passages} passage(s) connus, {order.fieldSignal.fitMembers} membre(s) aptes. Ceci ne dévoile ni garnison cachée, ni résultat de combat.</p>}
         {!order.recall&&!order.fieldSignal&&now>=order.startedAt+
           Math.ceil(((order.reconHalt?.originalDueAt??order.routeIncident?.originalDueAt??order.dueAt)-order.startedAt)/2)&&
-          now<order.dueAt&&(!order.forcedPace||transit.legProgress>=.5)&&<button type="button" disabled={blocked}
+          now<order.dueAt&&transit.legProgress>=.5&&<button type="button" disabled={blocked}
            onClick={()=>commit(requestWarOuterSignalV138(worldRef.current,order.id,Date.now(),rules))}>
            Obtenir le bulletin de terrain · aucune résolution anticipée
           </button>}
-        {!order.recall&&!order.forcedPace&&!order.reconHalt&&(order.focus==="recon"||order.focus==="escort")&&
+        {!order.recall&&!order.forcedPace&&!order.reconHalt&&travelLedger.workable&&(order.focus==="recon"||order.focus==="escort")&&
           now>=order.startedAt&&2*(now-order.startedAt)<order.dueAt-order.startedAt&&
           <button type="button" disabled={blocked}
            onClick={()=>commit(orderWarOuterReconHaltV137(worldRef.current,order.id,Date.now(),rules))}>
@@ -1228,6 +1255,11 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         {briefingStep!=="mode"&&<button type="button" onClick={()=>setBriefingStep(briefingStep==="teams"?"target":"mode")}>Étape précédente</button>}
         {briefingStep!=="teams"&&<button type="button" className={styles.primaryCommand} onClick={()=>setBriefingStep(briefingStep==="mode"?"target":"teams")}>Continuer : {briefingStep==="mode"?"choisir le théâtre":"affecter le détachement"} <span aria-hidden="true">→</span></button>}
       </div>
+    {mode==="outer"&&briefingStep==="teams"&&<ClanWarOuterBriefingV115
+      state={world} rules={rules} targetId={targetId} teamIds={selectedIds}
+      selectedPassageIds={selectedOuterRoute?.passageIds} focus={focus}
+      onFocusChange={setFocus} disabled={blocked}
+      issue={requestIssue??(world.outer.length>=3?"Trois mandats sont déjà engagés. Attendez un retour avant ce départ.":null)}/>}
     <div className={styles.launch} hidden={briefingStep!=="teams"}>
       <p>{requestIssue ?? "Ordre admissible : RAV débités une seule fois, détachements immobilisés jusqu'au rapport."}
         {routePreview && <small className={styles.path}>Passages V6 : {routePreview.passageIds.join(" → ")||"sur place"} · coût de mouvement {routePreview.cost} · {missionPc} PC</small>}</p>

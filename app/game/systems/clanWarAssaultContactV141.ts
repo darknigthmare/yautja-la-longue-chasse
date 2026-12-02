@@ -106,10 +106,14 @@ export function warAssaultContactV141(
   to=(to-actor.x)*dir>0?to:actor.x;
   amendments.set(actor.id,to);reserved.add(to);
  }
+ // Each fighter chooses a formation OR its fortification in this exchange.
+ // A defender on the arrival line cannot be shot while its bastion is struck
+ // by that same actor as an additional attack, including simultaneous kills.
+ const fired=new Set(shots.map(shot=>shot.attackerId));
  let ownBaseDamage=0,rivalBaseDamage=0;
  for(const actor of next){
   if(amendments.has(actor.id))actor.x=amendments.get(actor.id)!;
-  if(actor.hp<=0)continue;
+  if(actor.hp<=0||fired.has(actor.id))continue;
   const unit=sourceUnit(rules,actor.unitId);
   const damage=clamp(Math.ceil((unit?.attack??3)/3),2,15)*3;
   // Existing base-contact rule. The 1D edge cannot be crossed.

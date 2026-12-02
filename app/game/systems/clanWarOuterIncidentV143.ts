@@ -1,6 +1,7 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115,WarOuterMissionV115} from "./clanWarOperationsV115";
 import {warOuterWeightedProgressV141} from "./clanWarOuterWeightedProgressV141";
+import {warOuterTravelLedgerV145} from "./clanWarTravelLedgerV145";
 
 /** Incident strings are PUBLIC and copied from the exact V6 passage.
  * Never guess enemy counts, create off-world cities or leak a hidden
@@ -16,6 +17,7 @@ export function warOuterIncidentV143(
 ):WarOuterIncidentVisibleV143|null {
  if(order.recall||order.forcedPace||order.routeIncident||!Number.isSafeInteger(now)||
     now<=order.startedAt||now>=order.dueAt)return null;
+ if(!warOuterTravelLedgerV145(order,now,rules).workable)return null;
  const progress=warOuterWeightedProgressV141(order,now,rules);
  if(progress.phase!=="outbound"||!progress.currentPassageId)return null;
  const passage=rules.passages.find(p=>p.id===progress.currentPassageId&&

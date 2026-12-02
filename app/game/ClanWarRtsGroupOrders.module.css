@@ -1,0 +1,21 @@
+.root{margin:1rem 0;padding:1rem;border:1px solid #718a72;border-radius:12px;background:#102019;color:#edf0dc}
+.root h4{margin:0 0 .6rem;font-size:1.1rem}
+.root p{line-height:1.5}
+.controls{margin:0;padding:.75rem;border:1px solid #566e5c;border-radius:8px;min-width:0}
+.controls legend{padding:0 .4rem}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.5rem}
+.teams label{display:flex;align-items:center;gap:.65rem;min-height:44px;padding:.5rem;background:#1a3025;border:1px solid #48614e;border-radius:6px;cursor:pointer}
+.teams input{width:20px;height:20px;flex-shrink:0;accent-color:#e4d58c}
+.teams small{display:block;margin-top:.25rem;color:#c4cfb8}
+.actions{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem;margin-top:.9rem}
+.actions label{display:flex;flex-direction:column;gap:.35rem;flex:1 1 145px}
+.actions input,.actions select,.actions button{min-height:44px;border:1px solid #99ae87;border-radius:6px;background:#172b20;color:#f2f2dc;padding:.5rem;font:inherit;max-width:100%}
+.actions input{width:100%;box-sizing:border-box}
+.actions button{font-weight:700;cursor:pointer;background:#375139;flex:1 1 220px}
+.root button:disabled,.controls:disabled{opacity:.6;cursor:not-allowed}
+.root :is(input,select,button):focus-visible{outline:3px solid #f4dc8c;outline-offset:3px}
+.status{padding:.5rem .7rem;border-left:3px solid #ddca7f}
+.preview{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:1rem;align-items:start}
+.preview svg{width:100%;height:auto;border:1px solid #526c56}
+.preview ol{padding-left:1.4rem;line-height:1.6}
+@media(max-width:640px){.root{padding:.7rem}.preview{grid-template-columns:1fr}.actions>*{flex-basis:100%}}
