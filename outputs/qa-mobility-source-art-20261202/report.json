@@ -1,0 +1,3331 @@
+{
+  "schema": "yautja.mobility-source-browser.20261202",
+  "sourceCommit": "2b0980a63d357a453e23f8c007bbaeab6be6574d",
+  "scope": "Native garage component + real campaign writer fixture; desktop and Chromium touch. No complete Homeworld approach or human art approval.",
+  "sourceArtCommit": "0a56eb56ed0a59a531c86ce228523ef9488e6b88",
+  "checks": [
+    {
+      "name": "native source hash blade_fighter_viper",
+      "passed": true
+    },
+    {
+      "name": "native source hash clan_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "native source hash hunter_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "native source hash scout_grav_sled",
+      "passed": true
+    },
+    {
+      "name": "native source hash thunder_fang_warbike",
+      "passed": true
+    },
+    {
+      "name": "native source hash sand_skimmer",
+      "passed": true
+    },
+    {
+      "name": "native source hash swamp_skimmer",
+      "passed": true
+    },
+    {
+      "name": "native source hash ice_skimmer",
+      "passed": true
+    },
+    {
+      "name": "native source hash jungle_strider",
+      "passed": true
+    },
+    {
+      "name": "native source hash cliff_crawler",
+      "passed": true
+    },
+    {
+      "name": "native source hash burrower_tunnel_rig",
+      "passed": true
+    },
+    {
+      "name": "native source hash river_manta",
+      "passed": true
+    },
+    {
+      "name": "native source hash canopy_glider",
+      "passed": true
+    },
+    {
+      "name": "native source hash hunt_deployment_skiff",
+      "passed": true
+    },
+    {
+      "name": "native source hash war_skiff",
+      "passed": true
+    },
+    {
+      "name": "native source hash siege_crawler",
+      "passed": true
+    },
+    {
+      "name": "native source hash trophy_carrier",
+      "passed": true
+    },
+    {
+      "name": "native source hash grand_trophy_hauler",
+      "passed": true
+    },
+    {
+      "name": "native source hash mobile_forge",
+      "passed": true
+    },
+    {
+      "name": "native source hash medivac_scarab",
+      "passed": true
+    },
+    {
+      "name": "native source hash drop_spear_capsule",
+      "passed": true
+    },
+    {
+      "name": "native source hash escape_orb",
+      "passed": true
+    },
+    {
+      "name": "native source hash blood_runner",
+      "passed": true
+    },
+    {
+      "name": "native source hash bone_grinder",
+      "passed": true
+    },
+    {
+      "name": "native source hash scavenger_raider",
+      "passed": true
+    },
+    {
+      "name": "native source hash trophy_thief_sled",
+      "passed": true
+    },
+    {
+      "name": "native source hash enforcer_pursuit_bike",
+      "passed": true
+    },
+    {
+      "name": "native source hash enforcer_interceptor",
+      "passed": true
+    },
+    {
+      "name": "native source hash enforcer_prison_skiff",
+      "passed": true
+    },
+    {
+      "name": "native source hash arbiter_command_chariot",
+      "passed": true
+    },
+    {
+      "name": "native source hash tracker_drone_sled",
+      "passed": true
+    },
+    {
+      "name": "native source hash barrier_carrier",
+      "passed": true
+    },
+    {
+      "name": "native source hash kha_rha",
+      "passed": true
+    },
+    {
+      "name": "native source hash war_kha_rha",
+      "passed": true
+    },
+    {
+      "name": "native source hash forest_stalker_mount",
+      "passed": true
+    },
+    {
+      "name": "native source hash sand_mauler",
+      "passed": true
+    },
+    {
+      "name": "native source hash stoneback",
+      "passed": true
+    },
+    {
+      "name": "native source hash ice_fang",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source blade_fighter_viper",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame blade_fighter_viper",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected blade_fighter_viper",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation blade_fighter_viper",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source clan_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame clan_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected clan_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation clan_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source hunter_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame hunter_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected hunter_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation hunter_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source scout_grav_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame scout_grav_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected scout_grav_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation scout_grav_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source thunder_fang_warbike",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame thunder_fang_warbike",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected thunder_fang_warbike",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation thunder_fang_warbike",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source sand_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame sand_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected sand_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation sand_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source swamp_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame swamp_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected swamp_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation swamp_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source ice_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame ice_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected ice_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation ice_skimmer",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source jungle_strider",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame jungle_strider",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected jungle_strider",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation jungle_strider",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source cliff_crawler",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame cliff_crawler",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected cliff_crawler",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation cliff_crawler",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source burrower_tunnel_rig",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame burrower_tunnel_rig",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected burrower_tunnel_rig",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation burrower_tunnel_rig",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source river_manta",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame river_manta",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected river_manta",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation river_manta",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source canopy_glider",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame canopy_glider",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected canopy_glider",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation canopy_glider",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source hunt_deployment_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame hunt_deployment_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected hunt_deployment_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation hunt_deployment_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source war_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame war_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected war_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation war_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source siege_crawler",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame siege_crawler",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected siege_crawler",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation siege_crawler",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source trophy_carrier",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame trophy_carrier",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected trophy_carrier",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation trophy_carrier",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source grand_trophy_hauler",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame grand_trophy_hauler",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected grand_trophy_hauler",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation grand_trophy_hauler",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source mobile_forge",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame mobile_forge",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected mobile_forge",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation mobile_forge",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source medivac_scarab",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame medivac_scarab",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected medivac_scarab",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation medivac_scarab",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source drop_spear_capsule",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame drop_spear_capsule",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected drop_spear_capsule",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation drop_spear_capsule",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source escape_orb",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame escape_orb",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected escape_orb",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation escape_orb",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source blood_runner",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame blood_runner",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected blood_runner",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation blood_runner",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source bone_grinder",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame bone_grinder",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected bone_grinder",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation bone_grinder",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source scavenger_raider",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame scavenger_raider",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected scavenger_raider",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation scavenger_raider",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source trophy_thief_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame trophy_thief_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected trophy_thief_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation trophy_thief_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source enforcer_pursuit_bike",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame enforcer_pursuit_bike",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected enforcer_pursuit_bike",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation enforcer_pursuit_bike",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source enforcer_interceptor",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame enforcer_interceptor",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected enforcer_interceptor",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation enforcer_interceptor",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source enforcer_prison_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame enforcer_prison_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected enforcer_prison_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation enforcer_prison_skiff",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source arbiter_command_chariot",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame arbiter_command_chariot",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected arbiter_command_chariot",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation arbiter_command_chariot",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source tracker_drone_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame tracker_drone_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected tracker_drone_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation tracker_drone_sled",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source barrier_carrier",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame barrier_carrier",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected barrier_carrier",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation barrier_carrier",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source kha_rha",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame kha_rha",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected kha_rha",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation kha_rha",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source war_kha_rha",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame war_kha_rha",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected war_kha_rha",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation war_kha_rha",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source forest_stalker_mount",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame forest_stalker_mount",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected forest_stalker_mount",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation forest_stalker_mount",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source sand_mauler",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame sand_mauler",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected sand_mauler",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation sand_mauler",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source stoneback",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame stoneback",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected stoneback",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation stoneback",
+      "passed": true
+    },
+    {
+      "name": "desktop exact decoded source ice_fang",
+      "passed": true
+    },
+    {
+      "name": "desktop complete proportional frame ice_fang",
+      "passed": true
+    },
+    {
+      "name": "desktop original model selected ice_fang",
+      "passed": true
+    },
+    {
+      "name": "desktop no campaign mutation ice_fang",
+      "passed": true
+    },
+    {
+      "name": "desktop source correction retained blade_fighter_k93",
+      "passed": true
+    },
+    {
+      "name": "desktop exclusion does not mutate campaign blade_fighter_k93",
+      "passed": true
+    },
+    {
+      "name": "desktop source correction retained hunter_speeder",
+      "passed": true
+    },
+    {
+      "name": "desktop exclusion does not mutate campaign hunter_speeder",
+      "passed": true
+    },
+    {
+      "name": "desktop failed source stays with selected model",
+      "passed": true
+    },
+    {
+      "name": "desktop retry restores the same original source",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source blade_fighter_viper",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame blade_fighter_viper",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected blade_fighter_viper",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation blade_fighter_viper",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source clan_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame clan_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected clan_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation clan_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source hunter_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame hunter_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected hunter_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation hunter_hoverbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source scout_grav_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame scout_grav_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected scout_grav_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation scout_grav_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source thunder_fang_warbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame thunder_fang_warbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected thunder_fang_warbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation thunder_fang_warbike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source sand_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame sand_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected sand_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation sand_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source swamp_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame swamp_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected swamp_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation swamp_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source ice_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame ice_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected ice_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation ice_skimmer",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source jungle_strider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame jungle_strider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected jungle_strider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation jungle_strider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source cliff_crawler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame cliff_crawler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected cliff_crawler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation cliff_crawler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source burrower_tunnel_rig",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame burrower_tunnel_rig",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected burrower_tunnel_rig",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation burrower_tunnel_rig",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source river_manta",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame river_manta",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected river_manta",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation river_manta",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source canopy_glider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame canopy_glider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected canopy_glider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation canopy_glider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source hunt_deployment_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame hunt_deployment_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected hunt_deployment_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation hunt_deployment_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source war_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame war_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected war_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation war_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source siege_crawler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame siege_crawler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected siege_crawler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation siege_crawler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source trophy_carrier",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame trophy_carrier",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected trophy_carrier",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation trophy_carrier",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source grand_trophy_hauler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame grand_trophy_hauler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected grand_trophy_hauler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation grand_trophy_hauler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source mobile_forge",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame mobile_forge",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected mobile_forge",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation mobile_forge",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source medivac_scarab",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame medivac_scarab",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected medivac_scarab",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation medivac_scarab",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source drop_spear_capsule",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame drop_spear_capsule",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected drop_spear_capsule",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation drop_spear_capsule",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source escape_orb",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame escape_orb",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected escape_orb",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation escape_orb",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source blood_runner",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame blood_runner",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected blood_runner",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation blood_runner",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source bone_grinder",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame bone_grinder",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected bone_grinder",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation bone_grinder",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source scavenger_raider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame scavenger_raider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected scavenger_raider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation scavenger_raider",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source trophy_thief_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame trophy_thief_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected trophy_thief_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation trophy_thief_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source enforcer_pursuit_bike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame enforcer_pursuit_bike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected enforcer_pursuit_bike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation enforcer_pursuit_bike",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source enforcer_interceptor",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame enforcer_interceptor",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected enforcer_interceptor",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation enforcer_interceptor",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source enforcer_prison_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame enforcer_prison_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected enforcer_prison_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation enforcer_prison_skiff",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source arbiter_command_chariot",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame arbiter_command_chariot",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected arbiter_command_chariot",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation arbiter_command_chariot",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source tracker_drone_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame tracker_drone_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected tracker_drone_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation tracker_drone_sled",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source barrier_carrier",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame barrier_carrier",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected barrier_carrier",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation barrier_carrier",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source kha_rha",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame kha_rha",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected kha_rha",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation kha_rha",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source war_kha_rha",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame war_kha_rha",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected war_kha_rha",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation war_kha_rha",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source forest_stalker_mount",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame forest_stalker_mount",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected forest_stalker_mount",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation forest_stalker_mount",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source sand_mauler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame sand_mauler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected sand_mauler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation sand_mauler",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source stoneback",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame stoneback",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected stoneback",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation stoneback",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exact decoded source ice_fang",
+      "passed": true
+    },
+    {
+      "name": "touch-390 complete proportional frame ice_fang",
+      "passed": true
+    },
+    {
+      "name": "touch-390 original model selected ice_fang",
+      "passed": true
+    },
+    {
+      "name": "touch-390 no campaign mutation ice_fang",
+      "passed": true
+    },
+    {
+      "name": "touch-390 source correction retained blade_fighter_k93",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exclusion does not mutate campaign blade_fighter_k93",
+      "passed": true
+    },
+    {
+      "name": "touch-390 source correction retained hunter_speeder",
+      "passed": true
+    },
+    {
+      "name": "touch-390 exclusion does not mutate campaign hunter_speeder",
+      "passed": true
+    },
+    {
+      "name": "touch-390 failed source stays with selected model",
+      "passed": true
+    },
+    {
+      "name": "touch-390 retry restores the same original source",
+      "passed": true
+    },
+    {
+      "name": "no browser exceptions",
+      "passed": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "desktop:blade_fighter_viper",
+      "modelId": "blade_fighter_viper",
+      "source": "/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+      "sourceBlob": "b40e1b96e071e8905d122baedfe3924825238e54",
+      "sha256": "c4073073694ff57948c76b4e6dcb37da4b5da6b83def1cb560d03bbbcbacbbd6",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 599,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-02-blade_fighter_viper.png",
+        "sha256": "f0518e4c73cb8fef35142d3b2dbc98a9aa0b7923efb7f9287f64176fab11c190",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:clan_hoverbike",
+      "modelId": "clan_hoverbike",
+      "source": "/game/mobility/v1/03_clan_hoverbike__3q_left.png",
+      "sourceBlob": "871a59611f8ce667a0103e0ac2d0bf0da9c343af",
+      "sha256": "5d2cf7d95a54de403f39a65233426a707ae628a547f1f5d5c23296ace2b97965",
+      "observed": {
+        "path": "/game/mobility/v1/03_clan_hoverbike__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 599,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "desktop:hunter_hoverbike",
+      "modelId": "hunter_hoverbike",
+      "source": "/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+      "sourceBlob": "408db8193c3a78672dae4e8216f8e8356c7c0c10",
+      "sha256": "75b9fc8a73aa28550127255d13377d5b8bf72789b71e7e7adcce8b429e94300e",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 599,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-04-hunter_hoverbike.png",
+        "sha256": "eeae7b1d82b50a132e1b35c8c43c681a0ef3e4ea1e1688a54a0224e8f277ada7",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:scout_grav_sled",
+      "modelId": "scout_grav_sled",
+      "source": "/game/mobility/v1/05_scout_grav_sled__3q_left.png",
+      "sourceBlob": "ac96114c5bffec443ccd2b9e891ba983996dcb67",
+      "sha256": "7772c50e75aa0935f71b7161c7ada3a9d40ad58e9618248d94b45215badc6929",
+      "observed": {
+        "path": "/game/mobility/v1/05_scout_grav_sled__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 599,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "desktop:thunder_fang_warbike",
+      "modelId": "thunder_fang_warbike",
+      "source": "/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+      "sourceBlob": "c8304233d555a26152e38aa8911e7207d0089f4c",
+      "sha256": "23efde709293a261cbc3bd9426cbb029271d13e3ee60eb23d0858754d63d5b9c",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-07-thunder_fang_warbike.png",
+        "sha256": "79db886222426523ef9e3d26bc278413cd0e6e9ea3659be02739f8351691e280",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:sand_skimmer",
+      "modelId": "sand_skimmer",
+      "source": "/game/mobility/v1/08_sand_skimmer__3q_left.png",
+      "sourceBlob": "f889496eee1de02d0eaac95abedba6eb0660c677",
+      "sha256": "b3eb867d37355b6ea1f79f4f69e391981481431bee21dd9243abc97e04499dea",
+      "observed": {
+        "path": "/game/mobility/v1/08_sand_skimmer__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "desktop:swamp_skimmer",
+      "modelId": "swamp_skimmer",
+      "source": "/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+      "sourceBlob": "b7466445e879b8d84133b61f9e24e2f0212359f9",
+      "sha256": "6bc3f2d9f77ce2a71477575152884a2908f42f4caa42af9b4fa0c8eb344debf3",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-09-swamp_skimmer.png",
+        "sha256": "9175c0a2aa7bf09fef6fc7a86c311e4501ed4c9a7857740d0d6dca2cab97698f",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:ice_skimmer",
+      "modelId": "ice_skimmer",
+      "source": "/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+      "sourceBlob": "68378aa342e61d47549ee315f81e50ebb54d3207",
+      "sha256": "4f7e9eebad2c36899d93b1bcb5915071043666976688e9c15d219b6c15bf38dc",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-10-ice_skimmer.png",
+        "sha256": "0b052f73c2b7f5f09b77cb6b9b36f1ddc3291017922cabada8a671c45dc97f61",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:jungle_strider",
+      "modelId": "jungle_strider",
+      "source": "/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+      "sourceBlob": "c5ad8ed8258d43e38e57c1dfc4901ca1c3ed16c0",
+      "sha256": "3b1268c957e0d5f665d639b38238947f367c4c40469e89a21cc1efc0d3c8e96d",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-11-jungle_strider.png",
+        "sha256": "f7a7606bc718209df9a9ee73af2967971d0211ff60b5ed8dcdebfaa8ec6c3f16",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:cliff_crawler",
+      "modelId": "cliff_crawler",
+      "source": "/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+      "sourceBlob": "93fa2f085a5a2d35dc488e81712b95853dc4ef75",
+      "sha256": "054063dd4e4a633e85fa212aced4f1da17c5f0f885db43eeefb01ef49d21256d",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-12-cliff_crawler.png",
+        "sha256": "5dc86ae3f0f3e05145a740dd671ace2226cf94f4545d193e4634a8d5e19852e1",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:burrower_tunnel_rig",
+      "modelId": "burrower_tunnel_rig",
+      "source": "/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+      "sourceBlob": "c145bb0eb8c1fc13212c5e2372a30861ee216ae0",
+      "sha256": "7a98bd2abd22b8df52f997ae3976a81d4740b69692efbfa7ed33f8efc3f8d208",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-13-burrower_tunnel_rig.png",
+        "sha256": "49ab06499079d16b4ded2e2a2b82885eeb02a008f5eb9336a54608e405e0072d",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:river_manta",
+      "modelId": "river_manta",
+      "source": "/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+      "sourceBlob": "4ab5d3ad29731af32904d74d67493867f9321122",
+      "sha256": "3d59eb2058c28ac5c3d995b884ccbfe5565ce46398afafc382ff6cdb34a27a23",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-14-river_manta.png",
+        "sha256": "58d7bfa443ade0efa62111c5f2b0e8999e5da09ef899adee2440ec100e9e4d05",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:canopy_glider",
+      "modelId": "canopy_glider",
+      "source": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+      "sourceBlob": "61aaf1723615c0f4238dbd42db0307fa1cc6a2d8",
+      "sha256": "ee286988c8bb01097857a699c93044ab1b3a604a04fe73e6404c141825b47273",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-15-canopy_glider.png",
+        "sha256": "c7a0c9682b433e6b2089576457d11545373555aa0658d0c4f5ea3fb36fbbbc3b",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:hunt_deployment_skiff",
+      "modelId": "hunt_deployment_skiff",
+      "source": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "sourceBlob": "bed00c1bd8409795adc92ce6f488f1edbf55485d",
+      "sha256": "117d55d89029fc89f6ac3910154258903129654e94ca4bbc87b566523d616cc8",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-16-hunt_deployment_skiff.png",
+        "sha256": "19090317d531dfab9ee6e441dc6f589c8245a7778ba6ccf328f5ef3f0e9ea266",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:war_skiff",
+      "modelId": "war_skiff",
+      "source": "/game/mobility/v2/catalogue/17_war_skiff__3q_left.png",
+      "sourceBlob": "c94ffb821b0d42fa23d13916d3d03362ab2fd264",
+      "sha256": "3c94aba4ee2ead95e98cd30e131b4081c84b59975406c148e8e7a08b475a45da",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/17_war_skiff__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-17-war_skiff.png",
+        "sha256": "8feabb1cd0b32478b28cb7adbe880253c820d916c31ba909247fe0e20f05ebe3",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:siege_crawler",
+      "modelId": "siege_crawler",
+      "source": "/game/mobility/v2/catalogue/18_siege_crawler__3q_left.png",
+      "sourceBlob": "396caaccbe1a65a2b778f4976e018bbe09a0628c",
+      "sha256": "780c81a8eac673fb61e298b34fc85ec87597ea0a4e3045a3eaef5243a5f6985a",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/18_siege_crawler__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-18-siege_crawler.png",
+        "sha256": "09e7035c6644a1111173b7c4083d03f5e68f88febb7494d7840f5a678917d84d",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:trophy_carrier",
+      "modelId": "trophy_carrier",
+      "source": "/game/mobility/v1/19_trophy_carrier__3q_left.png",
+      "sourceBlob": "e2823920944c251bd8b80e07e61f6391e4871a91",
+      "sha256": "9138a40528770b21e6a216f56bbcf12065e0045cb9e44dc1912dbac6cc48fcb4",
+      "observed": {
+        "path": "/game/mobility/v1/19_trophy_carrier__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "desktop:grand_trophy_hauler",
+      "modelId": "grand_trophy_hauler",
+      "source": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "sourceBlob": "30286ff7c160f2b7a31c8b10633fc1fc12e34f3c",
+      "sha256": "9209c1bd0b2d5a3849570d449a36756df125716a8e2f4602df8bfc86b42a1798",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-20-grand_trophy_hauler.png",
+        "sha256": "523299eb9469c9a95993d7a0db2960ba3c6a8d4ca3e7cd889f8bbba9fd069a0b",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:mobile_forge",
+      "modelId": "mobile_forge",
+      "source": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "sourceBlob": "32873a5059d9714a2625dd81ec45d18240dbb314",
+      "sha256": "6c68ec362ccf883bfb8a604ca4c4b25bcb883dc088c8773464a2dc819f16fa4e",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-21-mobile_forge.png",
+        "sha256": "a60abfa69ca843b4ad8365c13330e757ed516705effc3633cd9962f22f0a252f",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:medivac_scarab",
+      "modelId": "medivac_scarab",
+      "source": "/game/mobility/v2/catalogue/22_medivac_scarab__3q_left.png",
+      "sourceBlob": "3680974979514bcbb0dd68e200b19933556fde98",
+      "sha256": "2df5697c7225b338d8d76569e89bac950c056e36475c8ab8fe0546fb8f9cdca9",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/22_medivac_scarab__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-22-medivac_scarab.png",
+        "sha256": "81ae460331c92ae0dc8f2363e02618f49412374b0d45ecc0088f6c2054803841",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:drop_spear_capsule",
+      "modelId": "drop_spear_capsule",
+      "source": "/game/mobility/v2/catalogue/23_drop_spear_capsule__3q_left.png",
+      "sourceBlob": "84d97777e92e0c3b1d979c2985db8597b4a33560",
+      "sha256": "2e9b202c96e27581c32b072fce8a66e8fec2054d77e1351a54c3bf1de8529540",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/23_drop_spear_capsule__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-23-drop_spear_capsule.png",
+        "sha256": "d66694a7efb58635bcc4b36595260198a1cf53e295c20e75261835c4a7489e5b",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:escape_orb",
+      "modelId": "escape_orb",
+      "source": "/game/mobility/v2/catalogue/24_escape_orb__3q_left.png",
+      "sourceBlob": "3b0b9babb3730f6bdd1e2c993ae2666c0b3bf65e",
+      "sha256": "a37a791ca8f7932ead2420212fcd420b6ee7ef85958a070cba93eb5ecea61363",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/24_escape_orb__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-24-escape_orb.png",
+        "sha256": "3c97ceeecfa1ccd5198afae531fbf97314fd3409dae56770cc14568dc0a263c1",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:blood_runner",
+      "modelId": "blood_runner",
+      "source": "/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+      "sourceBlob": "b931be32b895f1b0ef2c2790be33f4e4eaa2170b",
+      "sha256": "c78c583b0846e1ebc3879a0bb88b80cfa59b57084e0e0f31d9b433bc7c8505e4",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-25-blood_runner.png",
+        "sha256": "7b027ffe4f5a30abbba315d17d457990cf26084150f68fbdc9c9aaa66f667dfa",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:bone_grinder",
+      "modelId": "bone_grinder",
+      "source": "/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+      "sourceBlob": "5d2afdadcbc81376a65f7826f638c13f6d52accb",
+      "sha256": "a8719c18387a788b730a22102b104551b0b1f704d3ae7608cd43e28318710c67",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-26-bone_grinder.png",
+        "sha256": "95a643d2807bbc952dd31161070e76086b57bbea52d9594dd4864d313b980eaa",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:scavenger_raider",
+      "modelId": "scavenger_raider",
+      "source": "/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+      "sourceBlob": "e6c7333b57207ac74eb87a4c15d3b319dab657cb",
+      "sha256": "20fc93d9f65f562ed93d1d2ee7956f5b2239221d6a029c192b730ce46394ce99",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-27-scavenger_raider.png",
+        "sha256": "271b150a2ebea58660c56e99e32603fbd6e5018e3b5f3e10c69a17dfc3c6409f",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:trophy_thief_sled",
+      "modelId": "trophy_thief_sled",
+      "source": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "sourceBlob": "760b8f61e13eecfdac5da60fcade84ef15d3cffc",
+      "sha256": "d1e9eeafbd891c9484e97891c1c3966803b0127dffbf9cbf469f8cef05e632bb",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-28-trophy_thief_sled.png",
+        "sha256": "f11b5c14efe8b06a4b50a0677d37be4db13373ae99bec87ab543ca40336725e1",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:enforcer_pursuit_bike",
+      "modelId": "enforcer_pursuit_bike",
+      "source": "/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+      "sourceBlob": "f04861162b1ae48be6c80ce358eddfcde2237090",
+      "sha256": "030b6c5c60fa438ad9c0e0a06836872f7a68c7ee80fd45140ec3fdf7ca9c5145",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-29-enforcer_pursuit_bike.png",
+        "sha256": "f1d62bec67041342caa7159c21fb5508bc481d721201a94c70102ed03a8605bb",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:enforcer_interceptor",
+      "modelId": "enforcer_interceptor",
+      "source": "/game/mobility/v2/catalogue/30_enforcer_interceptor__3q_left.png",
+      "sourceBlob": "721dc6bbb8739705b9c90d3d38b569f9c233322b",
+      "sha256": "9267ce20171050fa3006bf1880e2fc1e355738ba154a6bff5b525a346df32402",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/30_enforcer_interceptor__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-30-enforcer_interceptor.png",
+        "sha256": "69f51f2d8d63f296beb4eb05621171e5008c7133789ae3c5715cc93d82988322",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:enforcer_prison_skiff",
+      "modelId": "enforcer_prison_skiff",
+      "source": "/game/mobility/v2/catalogue/31_enforcer_prison_skiff__3q_left.png",
+      "sourceBlob": "86f581b565221f42b0a11de7d3989cce0476f83a",
+      "sha256": "e7bcdab1e00d5ecece898d3d6fb9ec8b9dd1ed8ecdc3c15f79a34ef695e8802f",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/31_enforcer_prison_skiff__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-31-enforcer_prison_skiff.png",
+        "sha256": "14daed55996cea9e5ff28525138b048d7c5a3970bf47e266b85ef405f2210bbd",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:arbiter_command_chariot",
+      "modelId": "arbiter_command_chariot",
+      "source": "/game/mobility/v2/catalogue/32_arbiter_command_chariot__3q_left.png",
+      "sourceBlob": "402c6d9978135fab260e1fb5408a9f65213e8a5d",
+      "sha256": "3e880802fdf9492f11151ad334d85a9f1745ff5884ed2ed6d44ba24ae92a286a",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/32_arbiter_command_chariot__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-32-arbiter_command_chariot.png",
+        "sha256": "82b284afe3184f077eca7cf4212cfc0b2251de6cee3ff5e3f5ba4fcbed77ce4f",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:tracker_drone_sled",
+      "modelId": "tracker_drone_sled",
+      "source": "/game/mobility/v2/catalogue/33_tracker_drone_sled__3q_left.png",
+      "sourceBlob": "1648a48a5454735a0e4dfaaedeff700557d6ed27",
+      "sha256": "f018c09a129cf9f0874ef15112291a3ef47ada227f06b9a86c5ab70e8d92e64b",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/33_tracker_drone_sled__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-33-tracker_drone_sled.png",
+        "sha256": "c8d3379b48a3ad5cc8cc59437a9a5a585930c803f872040a444d172938430dbe",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:barrier_carrier",
+      "modelId": "barrier_carrier",
+      "source": "/game/mobility/v2/catalogue/34_barrier_carrier__3q_left.png",
+      "sourceBlob": "7df3bd3b608b4a8d45e11806f1eed0221733541f",
+      "sha256": "c3f8dd96d25bb7c21518705f50c826cc3e56ed3f28b4d64f286e61fafc7d5b8e",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/34_barrier_carrier__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": {
+        "path": "desktop-34-barrier_carrier.png",
+        "sha256": "60fea84d916dde8a37d35bc4808f893f32c480b3636a208763e2f511bea90afc",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "desktop:kha_rha",
+      "modelId": "kha_rha",
+      "source": "/game/mobility/mounts/35_kha_rha__3q_left.png",
+      "sourceBlob": "2b625b1f9a349bf13554dfdbf0f42169a47fd012",
+      "sha256": "d28942498b701a72ff56fbfafb6957f420e70ab4d6b67fc105a75cbb201e6381",
+      "observed": {
+        "path": "/game/mobility/mounts/35_kha_rha__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "desktop:war_kha_rha",
+      "modelId": "war_kha_rha",
+      "source": "/game/mobility/mounts/36_war_kha_rha__3q_left.png",
+      "sourceBlob": "9b4a796d3eb82341e33369feb4610dea337f7218",
+      "sha256": "32d270f3fec9fb69beb787cd27f7702c667589291d41e1ce29ed18ddecae0b11",
+      "observed": {
+        "path": "/game/mobility/mounts/36_war_kha_rha__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "desktop:forest_stalker_mount",
+      "modelId": "forest_stalker_mount",
+      "source": "/game/mobility/mounts/37_forest_stalker_mount__3q_left.png",
+      "sourceBlob": "49d68bfb7bb98115fb5990f7f2e13ec5ac1a18e7",
+      "sha256": "5e5a93a837378d1a97ca221afe91e693863b6a33decdaa5e1e6d228dbb45979d",
+      "observed": {
+        "path": "/game/mobility/mounts/37_forest_stalker_mount__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "desktop:sand_mauler",
+      "modelId": "sand_mauler",
+      "source": "/game/mobility/mounts/38_sand_mauler__3q_left.png",
+      "sourceBlob": "ebb946602b61537a22a53de068c0deb1a2561447",
+      "sha256": "98dec4e3bfabc04f2ebdcb8e2e008f8ff40c0b67c3e41e221e73a7a1d36c62bd",
+      "observed": {
+        "path": "/game/mobility/mounts/38_sand_mauler__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "desktop:stoneback",
+      "modelId": "stoneback",
+      "source": "/game/mobility/mounts/39_stoneback__3q_left.png",
+      "sourceBlob": "3cf4f45172f29bf0f266c15c02d446cd6a4264ce",
+      "sha256": "225c494c7273afb1ada426a5f49f66d3681f03afc80d779992ce5f390ea98c69",
+      "observed": {
+        "path": "/game/mobility/mounts/39_stoneback__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "desktop:ice_fang",
+      "modelId": "ice_fang",
+      "source": "/game/mobility/mounts/40_ice_fang__3q_left.png",
+      "sourceBlob": "d314c1de0a41e0b2fba178a79e106c8a6fc30bde",
+      "sha256": "5d33ad71ca0991fcafb33100992257c0012bde4736186d5f4a02f151c4d6a0bc",
+      "observed": {
+        "path": "/game/mobility/mounts/40_ice_fang__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 370,
+          "y": 249,
+          "width": 844,
+          "height": 310
+        },
+        "viewportWidth": 1280
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:blade_fighter_viper",
+      "modelId": "blade_fighter_viper",
+      "source": "/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+      "sourceBlob": "b40e1b96e071e8905d122baedfe3924825238e54",
+      "sha256": "c4073073694ff57948c76b4e6dcb37da4b5da6b83def1cb560d03bbbcbacbbd6",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-02-blade_fighter_viper.png",
+        "sha256": "7d3cda1ab1a7163e94e60a20d060d5e6f57c9d45d5953536692bfdd7e5846580",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:clan_hoverbike",
+      "modelId": "clan_hoverbike",
+      "source": "/game/mobility/v1/03_clan_hoverbike__3q_left.png",
+      "sourceBlob": "871a59611f8ce667a0103e0ac2d0bf0da9c343af",
+      "sha256": "5d2cf7d95a54de403f39a65233426a707ae628a547f1f5d5c23296ace2b97965",
+      "observed": {
+        "path": "/game/mobility/v1/03_clan_hoverbike__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:hunter_hoverbike",
+      "modelId": "hunter_hoverbike",
+      "source": "/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+      "sourceBlob": "408db8193c3a78672dae4e8216f8e8356c7c0c10",
+      "sha256": "75b9fc8a73aa28550127255d13377d5b8bf72789b71e7e7adcce8b429e94300e",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-04-hunter_hoverbike.png",
+        "sha256": "b1e61072dc5aa8df36200b1cf4487fbb9621fd8cf1e071625557df623684bd32",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:scout_grav_sled",
+      "modelId": "scout_grav_sled",
+      "source": "/game/mobility/v1/05_scout_grav_sled__3q_left.png",
+      "sourceBlob": "ac96114c5bffec443ccd2b9e891ba983996dcb67",
+      "sha256": "7772c50e75aa0935f71b7161c7ada3a9d40ad58e9618248d94b45215badc6929",
+      "observed": {
+        "path": "/game/mobility/v1/05_scout_grav_sled__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:thunder_fang_warbike",
+      "modelId": "thunder_fang_warbike",
+      "source": "/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+      "sourceBlob": "c8304233d555a26152e38aa8911e7207d0089f4c",
+      "sha256": "23efde709293a261cbc3bd9426cbb029271d13e3ee60eb23d0858754d63d5b9c",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 558.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-07-thunder_fang_warbike.png",
+        "sha256": "3cdffe179f5bf68c8f239356a5ae218b57f483173f0113d3232682d1a61efe2c",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:sand_skimmer",
+      "modelId": "sand_skimmer",
+      "source": "/game/mobility/v1/08_sand_skimmer__3q_left.png",
+      "sourceBlob": "f889496eee1de02d0eaac95abedba6eb0660c677",
+      "sha256": "b3eb867d37355b6ea1f79f4f69e391981481431bee21dd9243abc97e04499dea",
+      "observed": {
+        "path": "/game/mobility/v1/08_sand_skimmer__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:swamp_skimmer",
+      "modelId": "swamp_skimmer",
+      "source": "/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+      "sourceBlob": "b7466445e879b8d84133b61f9e24e2f0212359f9",
+      "sha256": "6bc3f2d9f77ce2a71477575152884a2908f42f4caa42af9b4fa0c8eb344debf3",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-09-swamp_skimmer.png",
+        "sha256": "8bf30c142ee37ad7729032e107fabc570b8ba064c21b84403d6a6f2891ce2549",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:ice_skimmer",
+      "modelId": "ice_skimmer",
+      "source": "/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+      "sourceBlob": "68378aa342e61d47549ee315f81e50ebb54d3207",
+      "sha256": "4f7e9eebad2c36899d93b1bcb5915071043666976688e9c15d219b6c15bf38dc",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-10-ice_skimmer.png",
+        "sha256": "52446e89bb613ed7ecac8f88a5a85b175c5c6c0f1e80116eec248bd55a22c0d9",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:jungle_strider",
+      "modelId": "jungle_strider",
+      "source": "/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+      "sourceBlob": "c5ad8ed8258d43e38e57c1dfc4901ca1c3ed16c0",
+      "sha256": "3b1268c957e0d5f665d639b38238947f367c4c40469e89a21cc1efc0d3c8e96d",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-11-jungle_strider.png",
+        "sha256": "286bbdf37e6359421ee1649dc60d1f5ef3a42f9043aee1caebce10cef2f55719",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:cliff_crawler",
+      "modelId": "cliff_crawler",
+      "source": "/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+      "sourceBlob": "93fa2f085a5a2d35dc488e81712b95853dc4ef75",
+      "sha256": "054063dd4e4a633e85fa212aced4f1da17c5f0f885db43eeefb01ef49d21256d",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-12-cliff_crawler.png",
+        "sha256": "a33bdc69139ce1963dda72f90a99247cc75968e5a1a56de1abdeafcb3f97f0e4",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:burrower_tunnel_rig",
+      "modelId": "burrower_tunnel_rig",
+      "source": "/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+      "sourceBlob": "c145bb0eb8c1fc13212c5e2372a30861ee216ae0",
+      "sha256": "7a98bd2abd22b8df52f997ae3976a81d4740b69692efbfa7ed33f8efc3f8d208",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 558.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-13-burrower_tunnel_rig.png",
+        "sha256": "08fd8473e6710a64e65ef2449d74ee3b031f9ab55ea956d04033fa24f221eb91",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:river_manta",
+      "modelId": "river_manta",
+      "source": "/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+      "sourceBlob": "4ab5d3ad29731af32904d74d67493867f9321122",
+      "sha256": "3d59eb2058c28ac5c3d995b884ccbfe5565ce46398afafc382ff6cdb34a27a23",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 558.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-14-river_manta.png",
+        "sha256": "c6731a1e9c7336b299c69e5456a2998a758a3b823136bfc662c28fd9df2cc66b",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:canopy_glider",
+      "modelId": "canopy_glider",
+      "source": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+      "sourceBlob": "61aaf1723615c0f4238dbd42db0307fa1cc6a2d8",
+      "sha256": "ee286988c8bb01097857a699c93044ab1b3a604a04fe73e6404c141825b47273",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 558.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-15-canopy_glider.png",
+        "sha256": "5dcae8b103093ccbb8212f1cefcd22fedc09d68be6fffcf16c33d961f53999c5",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:hunt_deployment_skiff",
+      "modelId": "hunt_deployment_skiff",
+      "source": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "sourceBlob": "bed00c1bd8409795adc92ce6f488f1edbf55485d",
+      "sha256": "117d55d89029fc89f6ac3910154258903129654e94ca4bbc87b566523d616cc8",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-16-hunt_deployment_skiff.png",
+        "sha256": "ed409e24c4dda900dbd38233cd6ed5c1671090596447dccf41db94662a24a3df",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:war_skiff",
+      "modelId": "war_skiff",
+      "source": "/game/mobility/v2/catalogue/17_war_skiff__3q_left.png",
+      "sourceBlob": "c94ffb821b0d42fa23d13916d3d03362ab2fd264",
+      "sha256": "3c94aba4ee2ead95e98cd30e131b4081c84b59975406c148e8e7a08b475a45da",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/17_war_skiff__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-17-war_skiff.png",
+        "sha256": "f037278e0c3b33899378fe0cb528c3d33794cee9187d22a2321f02cdcfe23528",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:siege_crawler",
+      "modelId": "siege_crawler",
+      "source": "/game/mobility/v2/catalogue/18_siege_crawler__3q_left.png",
+      "sourceBlob": "396caaccbe1a65a2b778f4976e018bbe09a0628c",
+      "sha256": "780c81a8eac673fb61e298b34fc85ec87597ea0a4e3045a3eaef5243a5f6985a",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/18_siege_crawler__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-18-siege_crawler.png",
+        "sha256": "6158ff5d59dad66e33b12fcf3c71c362f091492174351a5499a28278a8cab27e",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:trophy_carrier",
+      "modelId": "trophy_carrier",
+      "source": "/game/mobility/v1/19_trophy_carrier__3q_left.png",
+      "sourceBlob": "e2823920944c251bd8b80e07e61f6391e4871a91",
+      "sha256": "9138a40528770b21e6a216f56bbcf12065e0045cb9e44dc1912dbac6cc48fcb4",
+      "observed": {
+        "path": "/game/mobility/v1/19_trophy_carrier__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 558.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:grand_trophy_hauler",
+      "modelId": "grand_trophy_hauler",
+      "source": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "sourceBlob": "30286ff7c160f2b7a31c8b10633fc1fc12e34f3c",
+      "sha256": "9209c1bd0b2d5a3849570d449a36756df125716a8e2f4602df8bfc86b42a1798",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-20-grand_trophy_hauler.png",
+        "sha256": "b5a626e9abfca9bdf2b383da12c41b176a580db660d3dcd9fdce3f196cce8511",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:mobile_forge",
+      "modelId": "mobile_forge",
+      "source": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "sourceBlob": "32873a5059d9714a2625dd81ec45d18240dbb314",
+      "sha256": "6c68ec362ccf883bfb8a604ca4c4b25bcb883dc088c8773464a2dc819f16fa4e",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-21-mobile_forge.png",
+        "sha256": "0a3dbfca204c106b6259b7dc97efa7a28eba6bf6653e1b51b5c0d18a070e4cc2",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:medivac_scarab",
+      "modelId": "medivac_scarab",
+      "source": "/game/mobility/v2/catalogue/22_medivac_scarab__3q_left.png",
+      "sourceBlob": "3680974979514bcbb0dd68e200b19933556fde98",
+      "sha256": "2df5697c7225b338d8d76569e89bac950c056e36475c8ab8fe0546fb8f9cdca9",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/22_medivac_scarab__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-22-medivac_scarab.png",
+        "sha256": "6e4975943bf62e20e58a5193c460bc928ffc08c0b79e1937f8932e58c42c9be5",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:drop_spear_capsule",
+      "modelId": "drop_spear_capsule",
+      "source": "/game/mobility/v2/catalogue/23_drop_spear_capsule__3q_left.png",
+      "sourceBlob": "84d97777e92e0c3b1d979c2985db8597b4a33560",
+      "sha256": "2e9b202c96e27581c32b072fce8a66e8fec2054d77e1351a54c3bf1de8529540",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/23_drop_spear_capsule__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 558.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-23-drop_spear_capsule.png",
+        "sha256": "fc7a38ab34c409aa4628840781f566a3166e17dd306f9ae5c8dc6e8b0b01f76e",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:escape_orb",
+      "modelId": "escape_orb",
+      "source": "/game/mobility/v2/catalogue/24_escape_orb__3q_left.png",
+      "sourceBlob": "3b0b9babb3730f6bdd1e2c993ae2666c0b3bf65e",
+      "sha256": "a37a791ca8f7932ead2420212fcd420b6ee7ef85958a070cba93eb5ecea61363",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/24_escape_orb__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 607.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-24-escape_orb.png",
+        "sha256": "54ab2cc8cc3922ebfd795f7f23567d3e0b514ef12e81e3cf8e1a280b4ddb0029",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:blood_runner",
+      "modelId": "blood_runner",
+      "source": "/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+      "sourceBlob": "b931be32b895f1b0ef2c2790be33f4e4eaa2170b",
+      "sha256": "c78c583b0846e1ebc3879a0bb88b80cfa59b57084e0e0f31d9b433bc7c8505e4",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 532.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-25-blood_runner.png",
+        "sha256": "a860038593a29fa498141e52bc9087e287a3e0cb81e2e6d2fdd6b65121cdde43",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:bone_grinder",
+      "modelId": "bone_grinder",
+      "source": "/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+      "sourceBlob": "5d2afdadcbc81376a65f7826f638c13f6d52accb",
+      "sha256": "a8719c18387a788b730a22102b104551b0b1f704d3ae7608cd43e28318710c67",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 532.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-26-bone_grinder.png",
+        "sha256": "9cd92f9074936839c5187fb8387b6ece75f88770722d4c5d346d60034a680eb0",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:scavenger_raider",
+      "modelId": "scavenger_raider",
+      "source": "/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+      "sourceBlob": "e6c7333b57207ac74eb87a4c15d3b319dab657cb",
+      "sha256": "20fc93d9f65f562ed93d1d2ee7956f5b2239221d6a029c192b730ce46394ce99",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 581.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-27-scavenger_raider.png",
+        "sha256": "cb8d2c146e2bc320f3250547a94377b601d71a609395c23b19b4be10cad57e50",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:trophy_thief_sled",
+      "modelId": "trophy_thief_sled",
+      "source": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "sourceBlob": "760b8f61e13eecfdac5da60fcade84ef15d3cffc",
+      "sha256": "d1e9eeafbd891c9484e97891c1c3966803b0127dffbf9cbf469f8cef05e632bb",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 581.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-28-trophy_thief_sled.png",
+        "sha256": "70e7704126bae067c83a2c14decc7f41d646edda6571c63bac80288c1492dc72",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:enforcer_pursuit_bike",
+      "modelId": "enforcer_pursuit_bike",
+      "source": "/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+      "sourceBlob": "f04861162b1ae48be6c80ce358eddfcde2237090",
+      "sha256": "030b6c5c60fa438ad9c0e0a06836872f7a68c7ee80fd45140ec3fdf7ca9c5145",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 581.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-29-enforcer_pursuit_bike.png",
+        "sha256": "6db63ebc8cb5c4a78e1451c33b00c80b96bcd996f9c06c26dbb567e34b42cb30",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:enforcer_interceptor",
+      "modelId": "enforcer_interceptor",
+      "source": "/game/mobility/v2/catalogue/30_enforcer_interceptor__3q_left.png",
+      "sourceBlob": "721dc6bbb8739705b9c90d3d38b569f9c233322b",
+      "sha256": "9267ce20171050fa3006bf1880e2fc1e355738ba154a6bff5b525a346df32402",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/30_enforcer_interceptor__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 581.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-30-enforcer_interceptor.png",
+        "sha256": "ed3a7d6160b607cf11766bd488009e2073c6c81db940d9975182c7ed8a380ff9",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:enforcer_prison_skiff",
+      "modelId": "enforcer_prison_skiff",
+      "source": "/game/mobility/v2/catalogue/31_enforcer_prison_skiff__3q_left.png",
+      "sourceBlob": "86f581b565221f42b0a11de7d3989cce0476f83a",
+      "sha256": "e7bcdab1e00d5ecece898d3d6fb9ec8b9dd1ed8ecdc3c15f79a34ef695e8802f",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/31_enforcer_prison_skiff__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 581.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-31-enforcer_prison_skiff.png",
+        "sha256": "11b2908b102c418be05bdd67d1d97707b8806e9ce8ddd5f299028fc42f3c2ba6",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:arbiter_command_chariot",
+      "modelId": "arbiter_command_chariot",
+      "source": "/game/mobility/v2/catalogue/32_arbiter_command_chariot__3q_left.png",
+      "sourceBlob": "402c6d9978135fab260e1fb5408a9f65213e8a5d",
+      "sha256": "3e880802fdf9492f11151ad334d85a9f1745ff5884ed2ed6d44ba24ae92a286a",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/32_arbiter_command_chariot__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 581.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-32-arbiter_command_chariot.png",
+        "sha256": "7280a7bf6d5514df6ae72f97c978727edcb9943fc95af77b71be7112b75682c1",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:tracker_drone_sled",
+      "modelId": "tracker_drone_sled",
+      "source": "/game/mobility/v2/catalogue/33_tracker_drone_sled__3q_left.png",
+      "sourceBlob": "1648a48a5454735a0e4dfaaedeff700557d6ed27",
+      "sha256": "f018c09a129cf9f0874ef15112291a3ef47ada227f06b9a86c5ab70e8d92e64b",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/33_tracker_drone_sled__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 581.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-33-tracker_drone_sled.png",
+        "sha256": "63ec67e78206d32b3a70546c96557360d26a6c7d2918faea12261201ed75dd34",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:barrier_carrier",
+      "modelId": "barrier_carrier",
+      "source": "/game/mobility/v2/catalogue/34_barrier_carrier__3q_left.png",
+      "sourceBlob": "7df3bd3b608b4a8d45e11806f1eed0221733541f",
+      "sha256": "c3f8dd96d25bb7c21518705f50c826cc3e56ed3f28b4d64f286e61fafc7d5b8e",
+      "observed": {
+        "path": "/game/mobility/v2/catalogue/34_barrier_carrier__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 581.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": {
+        "path": "touch-390-34-barrier_carrier.png",
+        "sha256": "563ff5502a4a2e57863308b7bfc19f9c3d2b62fe20e177990e25f04988bd0f2a",
+        "status": "CAPTURED_UNREVIEWED_ART"
+      }
+    },
+    {
+      "id": "touch-390:kha_rha",
+      "modelId": "kha_rha",
+      "source": "/game/mobility/mounts/35_kha_rha__3q_left.png",
+      "sourceBlob": "2b625b1f9a349bf13554dfdbf0f42169a47fd012",
+      "sha256": "d28942498b701a72ff56fbfafb6957f420e70ab4d6b67fc105a75cbb201e6381",
+      "observed": {
+        "path": "/game/mobility/mounts/35_kha_rha__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 532.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:war_kha_rha",
+      "modelId": "war_kha_rha",
+      "source": "/game/mobility/mounts/36_war_kha_rha__3q_left.png",
+      "sourceBlob": "9b4a796d3eb82341e33369feb4610dea337f7218",
+      "sha256": "32d270f3fec9fb69beb787cd27f7702c667589291d41e1ce29ed18ddecae0b11",
+      "observed": {
+        "path": "/game/mobility/mounts/36_war_kha_rha__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 581.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:forest_stalker_mount",
+      "modelId": "forest_stalker_mount",
+      "source": "/game/mobility/mounts/37_forest_stalker_mount__3q_left.png",
+      "sourceBlob": "49d68bfb7bb98115fb5990f7f2e13ec5ac1a18e7",
+      "sha256": "5e5a93a837378d1a97ca221afe91e693863b6a33decdaa5e1e6d228dbb45979d",
+      "observed": {
+        "path": "/game/mobility/mounts/37_forest_stalker_mount__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 532.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:sand_mauler",
+      "modelId": "sand_mauler",
+      "source": "/game/mobility/mounts/38_sand_mauler__3q_left.png",
+      "sourceBlob": "ebb946602b61537a22a53de068c0deb1a2561447",
+      "sha256": "98dec4e3bfabc04f2ebdcb8e2e008f8ff40c0b67c3e41e221e73a7a1d36c62bd",
+      "observed": {
+        "path": "/game/mobility/mounts/38_sand_mauler__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 532.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:stoneback",
+      "modelId": "stoneback",
+      "source": "/game/mobility/mounts/39_stoneback__3q_left.png",
+      "sourceBlob": "3cf4f45172f29bf0f266c15c02d446cd6a4264ce",
+      "sha256": "225c494c7273afb1ada426a5f49f66d3681f03afc80d779992ce5f390ea98c69",
+      "observed": {
+        "path": "/game/mobility/mounts/39_stoneback__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 532.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    },
+    {
+      "id": "touch-390:ice_fang",
+      "modelId": "ice_fang",
+      "source": "/game/mobility/mounts/40_ice_fang__3q_left.png",
+      "sourceBlob": "d314c1de0a41e0b2fba178a79e106c8a6fc30bde",
+      "sha256": "5d33ad71ca0991fcafb33100992257c0012bde4736186d5f4a02f151c4d6a0bc",
+      "observed": {
+        "path": "/game/mobility/mounts/40_ice_fang__3q_left.png",
+        "width": 1536,
+        "height": 1024,
+        "objectFit": "contain",
+        "box": {
+          "x": 18,
+          "y": 532.75,
+          "width": 354,
+          "height": 236
+        },
+        "viewportWidth": 390
+      },
+      "passed": true,
+      "capture": null
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "artValidated": false,
+  "canonValidated": false,
+  "browserVersion": "158.0.8127.88"
+}
