@@ -1,0 +1,22 @@
+name: NPC ship placement verification 20261202
+on:
+  push:
+    branches:
+      - codex/npc-verify-ships-20261202
+permissions:
+  contents: read
+jobs:
+  targeted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Recovering hunters, physical crew and residence ownership
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/companion-residence.test.mjs tests/clan-ship-interior.test.mjs tests/clan-ship-crew-dialogue-ui.test.mjs tests/clan-ship-trophy-hearing-presentation.test.mjs
+      - name: Changed scene and geometry lint
+        run: npx eslint app/game/CompanionQuartersScene.tsx app/game/ClanShipInterior.tsx app/game/systems/clanShipInterior.ts
