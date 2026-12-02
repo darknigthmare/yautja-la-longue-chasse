@@ -1,12 +1,13 @@
 import { TRIAD_SIGNALS } from "./triadRoleSignals";
-import { YOUTH_ART_MANIFEST } from './youthArtManifest';
+import { trainingYouthArtV214 } from './trainingActorArtV214';
+import type { TrainingArchetypeKeyV214 } from './trainingArchetypesV214';
 import { TEMPLE_MODULAR_ATLAS_V70, drawTempleModuleV70 } from './templeModularArtV70';
 import { loadYouthArt, youthClipFrame, type YouthArtBank, type YouthArtPose, type YouthPropSprite } from './youthTrainingRendering';
 import { getSpriteContact, drawActorContactShadow } from './spriteContact';
 import { SOLO_V90_POSTS, SOLO_V90_WORLD_WIDTH, SOLO_V92_EVASION, soloV90Objective, soloV90ObservationPostReady, soloV90CompanionTarget, soloV90AcceptedPlan, soloV90PartnerActivity, soloV90PartnerActivities, soloV90SupportIndex, soloV90RehearsalPending, SOLO_V90_ACTIVITY_TICKS, SOLO_V90_REHEARSAL, type SoloV90State } from './systems/firstHuntSoloV90';
 export const TRAINING_DRONE_V90 = '/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png';
-export async function loadTrainingArtV90(): Promise<YouthArtBank> {
-  const bank = await loadYouthArt(YOUTH_ART_MANIFEST), images = new Map(bank.images);
+export async function loadTrainingArtV90(trainingKey?: TrainingArchetypeKeyV214): Promise<YouthArtBank> {
+  const bank = await loadYouthArt(trainingYouthArtV214(trainingKey)), images = new Map(bank.images);
   await Promise.all([TEMPLE_MODULAR_ATLAS_V70.src, TRAINING_DRONE_V90].map(src => new Promise<void>((resolve, reject) => {
     const image = new Image(); image.onload = () => { images.set(src, image); resolve(); };
     image.onerror = () => reject(new Error('Image native de l’entraînement indisponible : ' + src)); image.src = src;

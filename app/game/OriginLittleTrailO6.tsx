@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { controlActionShortcut } from "./controlBindingLabels";
 import HomeworldCivilianV72 from "./HomeworldCivilianV72";
+import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
 import HomeworldYouthMotionV72 from "./HomeworldYouthMotionV72";
 import { drawLittleTrailO6, loadLittleTrailArtO6, type LittleTrailImagesO6, type LittleTrailPreyMotionO6 } from "./littleTrailArtO6";
 import { controlKeyCodeFromInput, type ControlBindings } from "./systems/controlBindings";
@@ -13,6 +14,7 @@ import { littleTrailViewO6, type LittleTrailRecordO6 } from "./systems/originLit
 import styles from "./OriginLittleTrailO6.module.css";
 
 interface Props {
+  trainingKey?: TrainingArchetypeKeyV214;
   record: LittleTrailRecordO6;
   bindings: ControlBindings;
   paused: boolean;
@@ -74,7 +76,7 @@ function mark(view: LittleTrailViewO6) {
   }
 }
 
-export default function OriginLittleTrailO6({ record, bindings, paused, onOrder, onCue }: Props) {
+export default function OriginLittleTrailO6({ trainingKey, record, bindings, paused, onOrder, onCue }: Props) {
   const root = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   const [art, setArt] = useState<LittleTrailImagesO6 | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
@@ -233,7 +235,7 @@ export default function OriginLittleTrailO6({ record, bindings, paused, onOrder,
         </div>
       </>}
       <div className={styles.actor} style={{ left: px(travel ? route.climb : x), top: py(poseY) }}>
-        <HomeworldYouthMotionV72 seconds={draft.steps * .12} moving={draft.entry === entry || travel !== null} facing={facing} height={65} />
+        <HomeworldYouthMotionV72 trainingKey={trainingKey} seconds={travel ? climbFrame / 60 : draft.steps * .12} moving={draft.entry === entry || travel !== null} facing={facing} height={65} />
       </div>
     </div>
     <div className={styles.instructions}>
