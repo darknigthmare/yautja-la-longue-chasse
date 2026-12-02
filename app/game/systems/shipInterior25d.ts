@@ -168,7 +168,7 @@ export const SHIP_INTERIOR_25D_ROOMS: Readonly<Record<ShipInterior25dRoomId, Shi
   ], { x: 600, y: 405 }),
   'medical-bay': room('medical-bay', 'lower', 'machinery', '#91d5b6', [
     fixture('medical-bed', 'medbayBed', 600, 345, 225, 120, 205, 70),
-    fixture('medical-terminal', 'archiveTerminal', 950, 280, 125, 230, 80, 55),
+    fixture('medical-terminal', 'archiveTerminal', 950, 650, 125, 230, 80, 55),
   ], { x: 600, y: 395 }),
   'training-arena': room('training-arena', 'lower', 'sanctum', '#d9bf86', [
     fixture('training-emitter', 'trainingEmitter', 950, 320, 170, 210, 100, 75),

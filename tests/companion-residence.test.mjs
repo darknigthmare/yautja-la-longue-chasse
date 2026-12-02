@@ -823,6 +823,24 @@ test('a patient whose installed alcove is in the clan medical room is drawn once
   }
   assert.equal((html.match(/data-companion-module="saketh"/g) ?? []).length, 1, 'the installed alcove remains visible without a second body');
   assert.equal(presence(save, CLAN).every(entry => !entry.serviceAvailable), true);
+  assert.match(html, /data-companion-module-status="reserved-during-care"/);
+  assert.match(html, /data-companion-reserved-label="saketh"/);
+  assert.equal((html.match(/<strong>Sa’keth<\/strong>/g) ?? []).length, 1, 'only the real patient label names Saketh');
+  for (const id of ['karhek', 'saketh']) {
+    const label = html.match(new RegExp('data-companion-medical-label="' + id + '" style="([^"]*)"'));
+    assert.ok(label, 'the actual React patient exposes its own label');
+    assert.ok(Number(label[1].match(/top:([-0-9.]+)px/)[1]) < -200, 'the patient label stays above its full body');
+  }
+  const treated = triad.careForExpeditionMember(save.expeditionRoster, OWNER, 'saketh', save.profile.clanMarks, 'recovering');
+  assert.ok(treated);
+  const recovered = { ...save, expeditionRoster: treated.roster, profile: { ...save.profile, clanMarks: treated.clanMarks } };
+  const recoveredHtml = qa.render('app/game/CompanionQuartersScene.tsx',
+    { save: recovered, site: 'clan', shipId: CLAN.shipId, roomId: 'soins' });
+  assert.doesNotMatch(recoveredHtml, /data-companion-(?:medical|reserved-label)="saketh"/);
+  assert.equal((recoveredHtml.match(/data-companion-avatar="saketh"/g) ?? []).length, 1);
+  assert.equal(presence(recovered, CLAN).find(entry => entry.id === 'saketh').serviceAvailable, true);
+  assert.equal(presence(recovered, CLAN).find(entry => entry.id === 'karhek').serviceAvailable, false);
+
 });
 
 test('medical galleries keep the full recovering roster separated from doors, the walkable floor and the attendant', () => {

@@ -43,10 +43,11 @@ export function companionMedicalSocket(site: 'personal' | 'clan', id: string, pa
   // other than Ka’rhek as the same second person.
   const index = Math.max(0, patientIds.indexOf(id));
   const count = Math.max(1, patientIds.length);
-  const first = site === 'personal' ? 310 : 230;
+  const first = site === 'personal' ? 310 : 270;
   const last = site === 'personal' ? 890 : 960;
   return { x: count === 1 ? (first + last) / 2 : first + (last - first) * index / (count - 1),
-    y: site === 'personal' ? 20 : 470, width: 160 };
+    y: site === 'personal' ? 20 : 470, width: 160,
+    labelTop: -(site === 'personal' ? 147 : 168) - 96 };
 }
 const point = (site: 'personal' | 'clan', x: number, y: number) => site === 'personal'
   ? { x, y: 240 + projectShipInterior25d({ x, y }).y } : { x, y };
@@ -67,14 +68,20 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
     const socket = companionQuarterSocket(site, entry.installation.berth);
     const position = point(site, socket.x, socket.y);
     const art = quarterArt[entry.installation.module];
+    const reservedForCare = entry.location === 'medical' && !isResidentHoundIdV147(entry.id);
     return <div key={`quarter:${entry.id}`} className={styles.quarter} data-companion-module={entry.id} data-companion-hull={shipId}
       data-companion-host-kind={site} data-companion-location={entry.location} data-companion-berth={entry.installation.berth}
+      data-companion-module-status={reservedForCare ? 'reserved-during-care' : undefined}
+      aria-label={reservedForCare ? `${entry.definition.name} · alcôve réservée pendant les soins` : undefined}
       style={{ left: position.x, top: position.y, zIndex: site === 'personal' ? 30 : 470 }}>
       <span className={styles.gallery} aria-hidden="true" style={{ width: socket.width + 28 }} />
       {art && <NativeBitmap asset={art} width={socket.width} height={socket.height} />}
       {entry.avatarVisible && entry.avatarRoomId === roomId && (entry.location !== 'medical' || isResidentHoundIdV147(entry.id)) &&
         !suppressedAvatarIds.includes(entry.id) && <ResidentActor entry={entry} site={site} />}
-      <div className={styles.label}><strong>{entry.definition.name}</strong><span>{entry.definition.moduleLabel} · {locationLabel[entry.location]}</span></div>
+      {reservedForCare
+        ? <div className={styles.reservedLabel} data-companion-reserved-label={entry.id}
+          style={{ top: -socket.height - 85 }}>Alcôve réservée</div>
+        : <div className={styles.label}><strong>{entry.definition.name}</strong><span>{entry.definition.moduleLabel} · {locationLabel[entry.location]}</span></div>}
     </div>;
   })}
     {patients.map(entry => {
@@ -84,7 +91,10 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
         style={{ left: position.x, top: position.y, zIndex: site === 'personal' ? 31 : 471 }}>
         <span className={styles.gallery} style={{ width: socket.width }} aria-hidden="true" />
         <ResidentActor entry={entry} site={site} />
-        <div className={styles.label}><strong>{entry.definition.name}</strong><span>En soins · services suspendus</span></div>
+        <div className={styles.label} data-companion-medical-label={entry.id}
+          style={{ top: socket.labelTop }} title={`${entry.definition.name} · En soins · services suspendus`}>
+          <strong>{entry.definition.name}</strong><span>En soins · indisponible</span>
+        </div>
       </div>;
     })}
   </>;

@@ -484,6 +484,7 @@
     "public/game/homeworld/v84/npcs/guide/17.png",
     "public/game/homeworld/v84/npcs/healer/07.png",
     "public/game/homeworld/v84/npcs/guard/10.png",
-    "public/game/homeworld/v81/prime-sky.png"
+    "public/game/homeworld/v81/prime-sky.png",
+    "tests/companion-medical-paint-clearance-v115.test.mjs"
   ]
 }

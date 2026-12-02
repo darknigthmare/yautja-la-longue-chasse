@@ -105,9 +105,11 @@ export const CLAN_SHIP_INTERIOR_ROOMS: Readonly<Record<ClanShipRoomId, ClanShipI
   soins: {
     id: 'soins', label: 'Baie médicale', subtitle: 'Soins · récupération entre les chasses',
     serviceLabel: 'Accéder aux soins', accent: '#8ce5bd', servicePoint: { x: 740, y: 655 }, doors: doorsFor('soins'),
+    // Native painted silhouettes begin below the rear patient gallery. The
+    // same translation moves the physical furniture; service reach stays clear.
     fixtures: [
-      { id: 'medical-bed', art: 'bed', x: 730, y: 585, width: 315, height: 175, footprint: { x: 590, y: 530, width: 280, height: 55 } },
-      { id: 'medical-terminal', art: 'terminal', x: 1030, y: 550, width: 105, height: 205, footprint: { x: 990, y: 520, width: 80, height: 30 } },
+      { id: 'medical-bed', art: 'bed', x: 730, y: 615, width: 315, height: 175, footprint: { x: 590, y: 560, width: 280, height: 55 } },
+      { id: 'medical-terminal', art: 'terminal', x: 1030, y: 700, width: 105, height: 205, footprint: { x: 990, y: 670, width: 80, height: 30 } },
     ],
   },
 };
