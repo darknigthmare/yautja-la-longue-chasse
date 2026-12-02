@@ -14,9 +14,9 @@ Atteindre le milieu du secteur de la grande traque. Au signal de biomasque, ouvr
 
 ### Ce que le masque a enregistré
 
-1. Le regard de Valek oscille entre deux voiles. Trois coutures rouges barrent celle suspendue à l’envers.
+1. Le regard de Valek oscille entre deux voiles. Il tient d’une main la sangle de la voile suspendue à l’envers. Trois trous vides s’ouvrent sur la déchirure de son bord.
 2. La femme noue sa propre suspente à la branche. Puis elle se hisse au niveau de Valek et reprend sa sangle avec le fil de sa manche. Trois points rouges se tendent dans le champ du masque.
-3. Valek pousse vers elle un paquet ouvert. Une ration humaine en dépasse. La femme tend les bras. À l’autre épaule de Valek, un mousqueton s’ouvre. La branche monte au-dessus de la visière et le cri de la femme s’éloigne.
+3. Valek pousse vers la femme un paquet ouvert sur une ration humaine. Elle le coince dans la fourche près d’eux. Un cliquetis fait tourner Valek vers son autre épaule. Le crochet tombe de cette suspente dans le paquet ouvert. La branche monte au-dessus de la visière.
 
 **Indice au retrait du masque.** Trois coutures retiennent du tissu encore sous tension. Le mousqueton ouvert appartient à une autre suspente.
 
@@ -32,21 +32,21 @@ La housse vide du paquet | La voile sans fil au sol | La voile aux trois couture
 
 Preuve retenue · **La voile aux trois coutures tendues**. Les trois points rouges portent encore l’empreinte d’un pli sous charge.
 
-**2. Retrouver.** Maï a reçu le paquet en contrebas. Où le tissu a-t-il pu se prendre selon sa trajectoire verticale ?
+**2. Retrouver.** Réunis les deux côtés du harnais. Quand Valek est tombé, Maï a lâché le paquet de vivres. Où rechercher le paquet aperçu dans la fourche ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Au sommet derrière Valek | Sur le promontoire voisin | Sur les branches sous sa position
 
-Preuve retenue · **Sur les branches sous sa position**. La verticale du paquet rencontre la branche juste en dessous de la voile.
+Preuve retenue · **Sur les branches sous sa position**. Le paquet s’est pris dans la branche juste sous la fourche. Quand Maï se hisse jusqu’au tissu, le métal roule encore dans le pli.
 
-**3. Éprouver.** Maï déplie la toile du paquet pour reprendre ses vivres. Une pièce roule dans le pli. Laquelle permet à Urkev de comprendre pourquoi son chef est tombé ?
+**3. Éprouver.** Maï dépose le paquet au pied de la voile et en soulève un coin du bout de son aiguille. Quelle pièce Urkev peut-il rapprocher de l’attache restée libre de l’autre côté du harnais ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le dé de couture de Maï | Une chute de fil rouge | Le mousqueton ouvert de l’autre suspente
 
-Preuve retenue · **Le mousqueton ouvert de l’autre suspente**. Le crochet de l’autre suspente est ouvert alors que la reprise textile tient encore.
+Preuve retenue · **Le mousqueton ouvert de l’autre suspente**. Le mousqueton ouvert s’ajuste à la boucle libre de l’autre suspente. Urkev rend le fil rouge à Maï. La toile qu’elle a réparée a tenu.
 
 > Urkev — Elle pouvait descendre sans lui. Regarde où elle a noué sa corde avant de remonter.
 
@@ -72,13 +72,13 @@ Preuve retenue · **Le mousqueton ouvert de l’autre suspente**. Le crochet de 
 
 **Partition sonore.** Claquement distinct de chaque voile et roulement très bref du mousqueton sur la boucle.
 
-**Prochaine scène de terrain.** Séparer les deux suspentes de Valek. La reprise rouge reste tendue lorsque le mousqueton de l’autre côté s’ouvre.
+**Prochaine scène de terrain.** Montrer les trois trous avant la reprise au fil rouge. Garder ses coutures sous tension quand s’ouvre le crochet opposé. Raccorder sa chute au paquet ouvert, puis au dépliage de la toile par Maï au pied de l’arbre.
 
 ## 12 · Le gué à rebours
 
 **Avar’Kesh · Écluses Envahies** · 20 à 29 min visées en scène complète. Ancre terrain `Écluses Envahies`. Identifiant de sauvegarde `regard-12`.
 
-**Découverte.** Dans le passage qu’empruntent les petits du troupeau, une grille retient le masque de Vassa. Depuis son départ, Rhul maintient la barrière fermée. Sur chaque berge, un adulte répond au cri d’un jeune de l’autre côté. Les captifs d’aval reviennent dès qu’ils les entendent.
+**Découverte.** Dans le passage des petits, une grille retient le masque de Vassa. Rhul a maintenu la barrière fermée depuis son départ. En aval, des adultes du troupeau répondent au cri d’un petit resté sur l’autre rive. Derrière eux, Zéren attend avec les évadés, leurs perches pour franchir le gué.
 
 **Porteur.** Vassa, gardienne yautja des brouteurs de l’enclos.
 
@@ -88,7 +88,7 @@ Preuve retenue · **Le mousqueton ouvert de l’autre suspente**. Le crochet de 
 
 1. Une adulte fait signe depuis l’aval, ses pieds déjà dans l’eau. Des remous se forment en amont au moment où la grille d’évacuation s’ouvre.
 2. Vassa pousse un petit brouteur vers la berge. Tous les adultes suivent son cri entre deux dalles pâles.
-3. La tête de Vassa heurte la grille. Son dernier regard suit la main de Zéren qui rattrape le petit. Le groupe s’immobilise hors d’eau.
+3. Le bord de la visière de Vassa heurte la grille. À travers les barreaux, la femme dépose sa perche, abaisse la main et retient le petit avant qu’il glisse dans le courant. Le groupe s’immobilise hors d’eau.
 
 **Indice au retrait du masque.** À l’ouverture de la grille, l’eau se retire entre les deux dalles. Dans le masque de Vassa, le troupeau suit le cri du petit. Sur la berge, Zéren répète le geste qui l’a retenu.
 
@@ -112,13 +112,13 @@ Les deux dalles pâles | Les anneaux du garde-corps | Les filets sur la rive
 
 Preuve retenue · **Les deux dalles pâles**. Les flancs du petit frôlent successivement les deux dalles.
 
-**3. Rassembler.** Les brouteurs adultes cherchent le jeune sur la rive opposée. Qui est déjà parvenu à le calmer ?
+**3. Rassembler.** Le petit s’arc-boute quand Rhul s’approche du bord. Zéren pose sa perche sur la dalle. Quel geste, déjà visible dans le masque de Vassa, permet de conduire le troupeau sans le rabattre sur les évadés ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Zéren, la main tendue sur la berge | Le guetteur de la palissade | Le gardien en hauteur
+Laisser le petit revenir de lui-même à la main basse de Zéren | Appeler depuis la palissade pour faire pivoter tous les adultes | Amener les adultes sur la dalle avant le petit
 
-Preuve retenue · **Zéren, la main tendue sur la berge**. Le jeune brouteur revient vers la main qu’il reconnaît.
+Preuve retenue · **Laisser le petit revenir de lui-même à la main basse de Zéren**. Le petit approche le museau de la paume ouverte, puis avance entre les dalles. Les adultes suivent son appel. Rhul tient la barrière et laisse les humains choisir leur rive.
 
 > Rhul — Vassa conduisait leurs petits par ce gué. J’ai fermé son passage sans regarder la rive.
 
@@ -149,7 +149,7 @@ Preuve retenue · **Zéren, la main tendue sur la berge**. Le jeune brouteur rev
 
 **Khar-Duun · Chantier des Arches** · 24 à 35 min visées en scène complète. Ancre terrain `Chantier des Arches`. Identifiant de sauvegarde `regard-13`.
 
-**Découverte.** À Khar-Duun, deux groupes ont arrêté leurs charges de part et d’autre de l’arche. Entre eux pend le masque de Tharek, le chasseur qui avait promis de tenir le passage tant qu’un porteur s’y trouverait encore. À quel moment a-t-il pu lâcher la corde ?
+**Découverte.** Deux groupes ont arrêté leurs charges de part et d’autre de l’arche. Le masque de Tharek pend entre leurs cordes. À l’aller, les mineurs et les caravaniers avaient tenu le contrepoids pendant que sa meute franchissait l’arche. Au retour, Tharek a pris leur place. Les derniers porteurs ont-ils pu passer ?
 
 **Porteur.** Tharek, garant yautja du passage de la caravane.
 
@@ -159,7 +159,7 @@ Preuve retenue · **Zéren, la main tendue sur la berge**. Le jeune brouteur rev
 
 1. Tharek noue une corde sombre à une plaquette de minerai. Buren la reçoit sur sa rive. À la corde claire pend une gourde vide. Esmé la lève en retour, puis fait signe aux porteurs de s’approcher.
 2. Esmé tend une pierre de poids. Buren en pose une deuxième. Les deux montent ensemble quand la balance gagne son cran central.
-3. Le contrepoids se disloque. Tharek le retient jusqu’au passage des deux derniers porteurs. Ses doigts glissent hors du champ. Les deux nœuds restent de part et d’autre de l’image tandis que les pas s’éloignent.
+3. Le contrepoids se fend. Le bras descend jusqu’au poignet de Tharek et s’y arrête. Entre ses doigts tendus, deux talons chargés de poussière atteignent les dalles de rives opposées. Ses doigts glissent hors du champ au moment où le bras retombe.
 
 **Indice au retrait du masque.** Les deux cordes ont des fonctions différentes. Le cran central et les deux pierres enregistrent l’accord conjoint des rives.
 
@@ -183,13 +183,13 @@ Le bras de balance plaqué au sol | Une pierre de chaque côté au cran central 
 
 Preuve retenue · **Une pierre de chaque côté au cran central**. Les marques d’appui du cran central s’alignent quand les deux poids se font face.
 
-**3. Attester.** Des nœuds marquent le passage des porteurs sur le bout de corde de Tharek. Que peux-tu attester de ses deux derniers nœuds ?
+**3. Tenir.** Esmé et Buren se postent aux deux cordes. Pour leur rendre le passage tel que Tharek l’a tenu, à quel moment relâcher le cran central ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le passage d’un seul porteur | Deux passages au même cran d’équilibre | Une dette entière à charge des mineurs
+Au moment où le premier porteur pose le pied sur le tablier | Quand les deux derniers porteurs ont pris appui sur les rives opposées | Dès que la charge des mineurs descend sur la première dalle
 
-Preuve retenue · **Deux passages au même cran d’équilibre**. La balance tient encore sur le cran quand les deux derniers porteurs traversent le champ du masque.
+Preuve retenue · **Quand les deux derniers porteurs ont pris appui sur les rives opposées**. La seconde charge atteint la rive. Tu laisses descendre le bras. Les pas que le masque captait au-delà du cran étaient bien ceux des deux porteurs sortis avant que Tharek lâche prise.
 
 > Buren, à Esmé — La prochaine fois, je prendrai ce côté. D’ici, je te vois quand tu lèves le poids.
 
@@ -239,13 +239,13 @@ Preuve retenue · **Deux passages au même cran d’équilibre**. La balance tie
 
 > Khebb — Trois épaules sous la glace. Fallait-il lancer mes trois plongeurs ?
 
-**1. Dénombrer.** Sur quoi fonder le nombre de personnes passées en surface ?
+**1. Dénombrer.** Khebb écarte trois cordes pour trois reflets. Quelle trace suivre sur la neige afin d’établir si ces trois mouvements viennent d’un seul passage ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le nombre de silhouettes | Le nombre d’éclats dans la glace | La piste unique de crampons
 
-Preuve retenue · **La piste unique de crampons**. Sous les images démultipliées, la neige n’a reçu qu’une suite d’empreintes.
+Preuve retenue · **La piste unique de crampons**. Le même crampon triangulaire a imprimé la neige au-dessus de chaque reflet. Au bord, sa dernière marque glisse vers l’étrave.
 
 **2. Désaccoupler.** Quelle pièce du treuil immobiliser pour isoler les tractions de l’occupant ?
 
@@ -261,7 +261,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le bruit de la cloche de quai | Le rythme permanent du treuil | Deux tractions suivies d’une pause
 
-Preuve retenue · **Deux tractions suivies d’une pause**. Tu rends les deux tractions et laisses du mou. Quelqu’un saisit le bout et vient à ta rencontre. Khebb reconnaît Shor quand sa tête émerge. Le guide tend la main vers son masque. Tu le lui rends.
+Preuve retenue · **Deux tractions suivies d’une pause**. Erna arrête son treuil. Tu rends les deux tractions et laisses du mou. Un gant saisit le bout. Quand Erna ouvre le coffre, Khebb reconnaît Shor. Shor est vivant et reprend son masque.
 
 > Shor remet son masque et désigne l’étrave — De là-dessous, je ne voyais que le bout d’Erna. Elle l’a tenu.
 
@@ -297,7 +297,7 @@ Preuve retenue · **Deux tractions suivies d’une pause**. Tu rends les deux tr
 
 **Porteur.** Keleth, juge des prises.
 
-**Témoins et protagonistes.** Thess, chasseur au crochet de cuivre · Neri, humaine captive affectée à la préparation des prises · Porteur de la prise, présent à son premier accrochage.
+**Témoins et protagonistes.** Thess, chasseur au crochet de cuivre · Neri, humaine captive affectée à la préparation des prises · Porteur de la meute qui occupait ce râtelier au premier accrochage, chargé de la prise.
 
 ### Ce que le masque a enregistré
 
@@ -309,7 +309,7 @@ Preuve retenue · **Deux tractions suivies d’une pause**. Tu rends les deux tr
 
 ### Enquête et dénouements
 
-> Neri retourne sa plaquette. Elle pose un doigt sur le bord de la résine, puis sur les mêmes trois entailles.
+> Neri garde la plaquette sous sa paume tant que Thess brandit son crochet. Le premier porteur fait pivoter l’établi vers elle. De son côté du bois, elle te montre les trois entailles.
 
 **1. Dater.** Quelle trace était déjà sèche avant l’emballage de la prise ?
 
@@ -327,7 +327,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Reliefs vers le cuivre, longue marque en bas | Dos lisse vers le cuivre | Reliefs vers le cuivre, longue marque en haut
 
-Preuve retenue · **Reliefs vers le cuivre, longue marque en bas**. Le relief épouse le talon dans une seule position. Le premier porteur reconnaît la prise qu’il avait accrochée.
+Preuve retenue · **Reliefs vers le cuivre, longue marque en bas**. Les trois reliefs entrent ensemble dans les entailles du talon. Le porteur montre où il suspendait ce crochet avant l’arrivée de Thess au camp.
 
 **3. Distinguer.** Avant de laisser Thess suspendre le crâne, que peut-on réellement contester ?
 
@@ -339,9 +339,9 @@ Preuve retenue · **La brèche ancienne qu’il revendique comme marque de son d
 
 > Thess abaisse son crochet devant le porteur. La vieille résine tient toujours.
 
-**Issue 1 · Restituer au porteur d’origine.** Le premier porteur remboîte le crâne sur son crochet. Thess décroche sa griffe. Neri garde l’original de son empreinte. Souvenir inscrit au mémorial · *Empreinte de l’ancienne attache*.
+**Issue 1 · Restituer au porteur d’origine.** Thess rend le crochet. Le premier porteur remboîte le crâne et le suspend avec les pièces que sa meute lui a confiées. Il laisse vide la place où Thess voulait graver sa marque de chasse. Neri range sa plaquette. Souvenir inscrit au mémorial · *Empreinte de l’ancienne attache*.
 
-**Issue 2 · Retirer la prise du camp.** Tu décroches le crâne avec son crochet et les rends à la réserve de la meute. Aucun chasseur ne le porte à sa ceinture. Neri serre sa plaquette dans sa paume. Souvenir inscrit au mémorial · *Relevé des trois entailles de Neri*.
+**Issue 2 · Retirer la prise du camp.** Le premier porteur te dégage un passage derrière la toile. Tu y déposes le crâne avec son crochet, parmi les pièces que sa meute garde hors du râtelier. À ton retour, la place qu’avait choisie Thess est vide. Souvenir inscrit au mémorial · *Relevé des trois entailles de Neri*.
 
 ### Mise en scène et production
 
@@ -358,7 +358,8 @@ Preuve retenue · **La brèche ancienne qu’il revendique comme marque de son d
 
 - Approcher le crochet sans entamer le vieux joint
 - Faire coïncider le relief sous le crochet et les trois entailles retournées dans l’empreinte
+- Neri attend que le crochet recule avant d’avancer la plaquette sur le bois
 
 **Partition sonore.** Grincement du crochet en rotation et bruit sec de botte qui clôt le dernier plan.
 
-**Prochaine scène de terrain.** Animer le retour de la prise au premier porteur et son retrait du râtelier de la meute. Neri garde sa plaquette dans les deux issues.
+**Prochaine scène de terrain.** Au râtelier, laisser Neri présenter depuis son établi la plaquette qui s’ajuste au crochet. Dans la première issue, animer le premier porteur qui remboîte puis suspend le crâne parmi les pièces confiées à sa garde. Dans l’autre, il ouvre la toile de cette même meute pour y remiser le crâne et son crochet. L’emplacement voulu par Thess reste sans sa marque dans les deux issues.

@@ -6,7 +6,7 @@ Gagner la colonne centrale du couloir et la voie de la salle. Après le rite, le
 
 **Temple · Descente des Contrepoids** · 18 à 25 min visées en scène complète. Ancre terrain `temple-0`. Identifiant de sauvegarde `regard-16`.
 
-**Découverte.** Dans le logement d’un contrepoids, tu trouves le masque d’Athal à l’envers. Au retour du rite, sa place au seuil était vide. Plusieurs porteurs ont détaché sa sangle du montant d’honneur.
+**Découverte.** Dans le logement d’un contrepoids, tu trouves le masque d’Athal à l’envers. À la remontée de la cohorte, sa sangle pendait au seuil et sa dalle était vide. Urré a détaché la sangle pour dégager la prise du porteur suivant. Sek refuse qu’on la range avant d’avoir soulevé la marche.
 
 **Porteur.** Athal, gardien de la descente.
 
@@ -52,7 +52,7 @@ Preuve retenue · **La gorge polie par la sangle sur les montants**. La gorge du
 
 **Issue 1 · Restituer sa garde à Athal.** Devant les porteurs, Urré raccroche la sangle d’Athal au montant du seuil. Son déplacement a permis le passage du blessé. Souvenir inscrit au mémorial · *Attache de garde d’Athal*.
 
-**Issue 2 · Dédier la marche aux porteurs.** Sek passe une sangle neuve dans la gorge du bronze. Sa main déjà fermée laisse assez de place pour la poigne du porteur suivant. Souvenir inscrit au mémorial · *Nœud du porteur de retour*.
+**Issue 2 · Dédier la marche aux porteurs.** Sek passe une sangle neuve dans la gorge du bronze. Il attend que le porteur suivant en ait pris le poids pour ouvrir les doigts. La prochaine civière trouvera cette prise en haut de la marche. Souvenir inscrit au mémorial · *Nœud du porteur de retour*.
 
 ### Mise en scène et production
 
@@ -78,7 +78,7 @@ Preuve retenue · **La gorge polie par la sangle sur les montants**. La gorge du
 
 **Temple · Galerie des Coques** · 22 à 32 min visées en scène complète. Ancre terrain `temple-1`. Identifiant de sauvegarde `regard-17`.
 
-**Découverte.** À l’entrée de la Galerie des Coques, Netha porte encore son biomasque. Sarre a repris le corps du côté propre. De la poudre blanche couvre les mains de Yev. Avec quoi le novice a-t-il franchi la grille du rite ?
+**Découverte.** Sarre a ramené le corps de Netha du côté propre de la galerie. Sur la traverse repose l’insigne qu’elle a repris à Yev en voyant la poussière sur ses mains. Avant de le laisser reprendre son poste, elle t’ouvre les attaches du biomasque de Netha. Yev garde l’éclat qu’il portait au passage de la grille.
 
 **Porteur.** Netha, escorte d’une cohorte de l’épreuve Blooded.
 
@@ -104,7 +104,7 @@ Les grains minéraux dans la cassure | La forme ovoïde | L’ombre projetée
 
 Preuve retenue · **Les grains minéraux dans la cassure**. Les paillettes minérales et le son sec se retrouvent sur les deux fragments du moule.
 
-**2. Localiser.** De quel côté Sarre doit-elle garder la grille sous surveillance ?
+**2. Localiser.** Du côté propre, Sarre reprend la garde. Où l’optique a-t-elle fixé le dernier mouvement vivant ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -124,7 +124,7 @@ Preuve retenue · **La résine tendue derrière les barreaux fermés**. Le derni
 
 **Issue 1 · Rendre l’insigne de témoin à Yev.** Sarre rend au novice l’insigne qu’elle lui avait repris. Il se tient à ses côtés pour la relève de Netha. Le rite de chasse l’attend encore. Souvenir inscrit au mémorial · *Empreinte de l’insigne de témoin*.
 
-**Issue 2 · Donner le moulage à la gardienne.** Sarre garde les deux morceaux côté propre. À la prochaine cohorte, elle met l’un d’eux dans la main de chaque novice avant de montrer la vraie coque derrière la grille. Le masque retourne à ceux de Netha. Souvenir inscrit au mémorial · *Éclat du moulage d’exercice*.
+**Issue 2 · Donner le moulage à la gardienne.** Sarre garde les deux morceaux côté propre. À la prochaine cohorte, elle fait passer l’un des éclats de main en main. Les novices éprouvent son grain avant d’observer la vraie coque à travers les barreaux. Le masque retourne à ceux de Netha. Souvenir inscrit au mémorial · *Éclat du moulage d’exercice*.
 
 ### Mise en scène et production
 
@@ -161,7 +161,7 @@ Preuve retenue · **La résine tendue derrière les barreaux fermés**. Le derni
 2. Deux doigts d’Ort se replient vers le blessé. Par la fente, Sira répète le geste. Kett pousse alors la civière dans l’ouverture.
 3. Le métal fléchit sous la pression de la porte. Ort cale son masque dans l’encoche, l’optique de biais. Ses doigts sur le verrou et ceux de Sira autour de la traverse tiennent ensemble dans le champ.
 
-**Indice au retrait du masque.** Le geste précède le départ. La porteuse a vu la transmission de responsabilité depuis l’autre côté de la grille.
+**Indice au retrait du masque.** Au seuil, Kett voyait la main d’Ort. Du côté propre, Sira a reconnu les deux doigts qu’Ort lui montrait à chaque relève de civière. Les porteurs demeurés dehors n’ont aperçu que les patins au sortir du sas.
 
 ### Enquête et dénouements
 
@@ -189,11 +189,11 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Ort rejoint le conseil après l’épreuve | Le signe est donné, Kett traverse et Sira reçoit le blessé | Kett franchit le seuil avant le signe
 
-Preuve retenue · **Le signe est donné, Kett traverse et Sira reçoit le blessé**. Les trois gestes se succèdent tout en restant visibles depuis les deux côtés.
+Preuve retenue · **Le signe est donné, Kett traverse et Sira reçoit le blessé**. Kett retrouve l’angle de la traverse. Au signal d’Ort, les patins s’engagent sous la grille et les mains de Sira se referment de l’autre côté.
 
 > Sira — Regarde ma main dans la fente. Il a attendu que je lui rende son signe.
 
-**Issue 1 · Présenter Kett aux proches du blessé.** Devant ceux qui attendaient le blessé, Kett tient la traverse et Sira reprend son poids. Une des mains qui repoussaient Kett vient se poser à côté de la sienne. Souvenir inscrit au mémorial · *Nœud du portage de retour*.
+**Issue 1 · Présenter Kett aux proches du blessé.** Devant les proches, Sira et Kett ramènent la civière vide au seuil. Sira reproduit le signe d’Ort et reçoit le poids sur l’épaule. Un porteur qui avait écarté Kett lui fait une place à la tête de la prochaine civière. Souvenir inscrit au mémorial · *Nœud du portage de retour*.
 
 **Issue 2 · Inscrire le geste d’Ort au sas.** Au seuil, Sira grave la paume ouverte et les deux doigts repliés. Kett reprend le geste à la tête de la civière. Sa place de porteur est reconnue. Souvenir inscrit au mémorial · *Plaquette des deux gestes*.
 
@@ -214,7 +214,7 @@ Preuve retenue · **Le signe est donné, Kett traverse et Sira reçoit le bless�
 
 **Partition sonore.** Souffles séparés de part et d’autre du sas et glissement des patins au moment du transfert.
 
-**Prochaine scène de terrain.** Animer les deux doigts d’Ort avant le premier déplacement du brancard. Faire passer les mains de Sira dans l’axe du seuil.
+**Prochaine scène de terrain.** Dans l’enregistrement, replier les deux doigts d’Ort avant le déplacement du blessé et cadrer la réponse de Sira. Dans la scène présente, les mêmes mains reprennent le geste avec une traverse vide. Pour le retour aux proches, faire reprendre le poids de la civière vide à Sira au seuil.
 
 ## 37 · La dent manquante du contrepoids
 
@@ -288,13 +288,13 @@ Preuve retenue · **La cicatrice en croissant sur son pouce**. Rhi tourne son po
 
 **Partition sonore.** Roue sourde sur pierre, son clair de la seule dent qui chute.
 
-**Prochaine scène de terrain.** Animer la remise en place du dispositif dans la salle et les deux héritages possibles de Korr. Rhi présente elle-même son appui fixe à la cohorte.
+**Prochaine scène de terrain.** Reproduire sur l’établi la dent au bord du creux et la fente du gant vide. Le mécanisme reste calé pendant cet essai. Au retour, Drem laisse la lacune visible ou reçoit de Rhi l’appui fixe qu’elle a dessiné hors de la course des dents. Montrer le croissant sur son pouce quand elle le présente elle-même.
 
 ## 38 · La coque sans ombre
 
 **Temple Blooded · Galerie des Coques** · 24 à 34 min visées en scène complète. Ancre terrain `temple-1`. Identifiant de sauvegarde `regard-38`.
 
-**Découverte.** La main desséchée de Shedra serre son biomasque contre le volet du retour. La veille suivante avait bien compté trois coques. Nemra ne comprend toujours pas ce que la sentinelle a vu sortir de son rang.
+**Découverte.** La main desséchée de Shedra serre son biomasque contre le volet du retour. Derrière Nemra, les pisteurs de la relève attendent le passage. Ils comptent trois silhouettes sous les chaînes. Nemra garde la main sur le verrou et te fait reprendre la lampe de Shedra.
 
 **Porteur.** Shedra, sentinelle des coques.
 
@@ -338,9 +338,9 @@ Preuve retenue · **Le retour aux quatre traces**. Un coup répond derrière le 
 
 > Oth — Deux ont une ombre qui bouge. Marche encore d’un pas.
 
-**Issue 1 · Rendre son appel de veille à Shedra devant la cohorte.** Nemra salue la sentinelle devant le volet scellé. Les guetteurs reprennent l’appel de Shedra en passant de main en main le signe de veille. Souvenir inscrit au mémorial · *Empreinte du signe de veille*.
+**Issue 1 · Rendre son appel de veille à Shedra devant la cohorte.** Devant la cohorte, Nemra rend l’appel de Shedra en posant la main sur le volet fermé. La relève prend la veille de ce côté. Le premier guetteur reçoit le signe qu’employait la sentinelle. Souvenir inscrit au mémorial · *Empreinte du signe de veille*.
 
-**Issue 2 · Confier son relevé aux futurs pisteurs.** Oth donne aux aspirants les trois vues de Shedra. Depuis la salle de veille, ils suivent du doigt l’ombre immobile jusqu’au retour scellé. Souvenir inscrit au mémorial · *Étude des trois silhouettes*.
+**Issue 2 · Confier son relevé aux futurs pisteurs.** Oth donne aux aspirants les trois vues de Shedra. Depuis la salle de veille, ils reconnaissent le relief à son ombre fixe, puis suivent du doigt la traînée de résine jusqu’au volet scellé. Souvenir inscrit au mémorial · *Étude des trois silhouettes*.
 
 ### Mise en scène et production
 
@@ -480,9 +480,9 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Elle quittait le temple en courant | Elle prenait la marque du blessé | Elle revenait tenir le battant pour Dhelka
 
-Preuve retenue · **Elle revenait tenir le battant pour Dhelka**. Rel reconnaît la main qui a rayé son nom. Il a tenu le battant pendant qu’on reprenait le blessé dans la cour. Imra a retrouvé Dhelka morte près de la civière de réserve. Rel est là pour dire lui-même comment il veut être nommé.
+Preuve retenue · **Elle revenait tenir le battant pour Dhelka**. Rel reconnaît la main qui a rayé son nom. Il a quitté les porteurs au seuil pour tenir le battant. Dans la cour, d’autres mains ont repris le blessé. Imra raconte qu’elle a retrouvé Dhelka morte auprès de la civière de réserve.
 
-> Rel — La griffe qui a rayé la ligne, c’est la mienne.
+> Rel — J’ai lâché la traverse au seuil. Je n’ai pas porté le blessé jusqu’au bout de la cour. Voilà pourquoi j’ai rayé mon nom.
 
 **Issue 1 · Restituer le nom avec l’accord de Rel.** Avec l’accord de Rel, Imra repasse son nom sur la ligne des porteurs. Sur la pierre du sas, elle grave celui de Dhelka entre les gardiens de la porte. La cohorte pourra dire ce que chacun a fait. Souvenir inscrit au mémorial · *Estampe des deux services*.
 

@@ -2,7 +2,7 @@
 
 Le dernier plan indique où reprendre une piste. Le chasseur doit encore décider s’il a devant lui une proie digne, une prise qui appartient à un autre, un frère à ramener ou quelqu’un qu’il doit laisser passer. Si le sort du porteur est inconnu, la chronique conserve sa dernière trace. Le joueur peut fermer une piste sans annoncer sa mort.
 
-Pour comparer un verdict à d’autres clans, consulter le [référentiel culturel commun](../culture-yautja/README.md). Les [trois dossiers commentés](../culture-yautja/RELECTURE_DES_CREATIONS.md) reprennent ici les regards 01, 06 et 29.
+Pour comparer un verdict à d’autres clans, consulter le [référentiel culturel commun](../culture-yautja/README.md). Les [exemples commentés](../culture-yautja/RELECTURE_DES_CREATIONS.md) reprennent ici les regards 01, 06 et 29.
 
 ## D’où viennent ces choix
 
@@ -14,47 +14,51 @@ Pour comparer un verdict à d’autres clans, consulter le [référentiel cultur
 
 | Regard | Ce qui engage le chasseur dans la scène |
 | --- | --- |
-| 01 · La quatrième litière | Reconnaître le signal du serre-file, dégager Ulya et lui laisser reprendre sa marque de vivante ou confier le nœud de Teïr aux siens. |
-| 02 · Le reflet qui buvait | Suivre la dérivation de Dhek à travers deux niveaux d’eau. Le geste des gourdes à son crochet dit si les porteurs lui rendent leur confiance. |
+| 01 · La quatrième litière | Ulya répond sous le dernier chariot. Une fois dégagée, elle reprend sa marque parmi les vivants ou confie au chasseur le nœud que Teïr avait serré pour elle. |
+| 02 · Le reflet qui buvait | Quand l’eau de Dhek revient aux arches, Orr peut suspendre sa gourde à son crochet ou repartir avec la première mesure que Yéka tire de la dérivation. |
 | 03 · Un perchoir pour deux | Le bois casse avant l’arrivée de la femelle. Oru retire le sifflet, laisse libre l’approche du jeune et reprend Ashka avec les siens. La plume trouvée dans la cassure ne lui vaut aucune chasse. |
-| 04 · À marée renversée | Ramener le pilote vivant, reconnaître à la quille son signal et rendre le corps de Vrohn aux siens depuis le quai. |
-| 05 · Une pierre à son nom | Reconnaître une marque de tailleur laissée du vivant de Serr. Sa sœur dispose d’un point de départ pour ses recherches, même si personne ne l’a revu. |
-| 06 · Le baobab aux deux marques | Le gabarit inversé disculpe Hekar. Vess ramène son frère. La conductrice et la manche se voient dans deux champs distincts. Seul le porteur du gabarit lève la lame au dépôt. Les deux issues se séparent à l’ouverture de sa garde. Mara décide du moment où elle appelle. |
-| 07 · Le batelier sans ombre | Les neuf gouttes dénoncent le leurre vocal. La toux irrégulière mène à Khé. Elle récupère son équipement et décide de l’usage de sa voix enregistrée. |
-| 08 · La dent d’acier | Le signe de Tarvek désigne le véritable propriétaire. Rolk peut céder sa prise dans le cercle ou la remettre aux aînés. Éda indique le lieu du vol depuis sa scierie. Dans les deux issues, les aînés gardent à examiner le coup porté à Tarvek. |
-| 09 · Midi des deux soleils | Khur lit le rail et son reflet, puis ramène Osha et son harnais. La technicienne choisit le passage de son équipe. |
-| 10 · Les mains sous la fresque | La main d’Irhem a retenu l’éclat de pierre. Aresh renonce à l’accrocher comme prise. La gardienne humaine retrouve l’éclat ou en ferme la niche. |
-| 11 · Le parachute recousu | Éprouver sous charge les trois points de Maï. Urkev prend soin du corps de Valek et tourne le dos à la piste de la couturière. |
-| 12 · Le gué à rebours | Retrouver le passage ouvert par Vassa. Le gardien écarte sa barrière et les évadés choisissent leur traversée. Le troupeau garde la sienne. |
-| 13 · Les deux rives d’une dette | Établir jusqu’à quel pas Tharek a tenu le passage. Les deux rives reprennent sa promesse par un nœud partagé ou deux moitiés du contrepoids. |
+| 04 · À marée renversée | Sous la quille, Irru répond au signal de Vrohn. Une fois ramené à quai, il peut prendre le corps de Vrohn à bord ou faire entendre au prochain plongeur une réponse à travers la coque. |
+| 05 · Une pierre à son nom | La tablette garde la marque d’un joint refait par Serr. Tésha peut le retirer du chant des morts et reprendre sa piste. Les tailleurs peuvent aussi lui rendre le crédit de l’ouvrage. |
+| 06 · Le baobab aux deux marques | Le gabarit inversé disculpe Hekar. Vess ramène son frère. Le miroir montre les mains de Mara, le bord du masque une manche. Le coup s’entend hors champ. Seul le porteur du gabarit lève la lame au dépôt. Les deux issues se séparent à l’ouverture de sa garde. Mara décide du moment où elle appelle. |
+| 07 · Le batelier sans ombre | Dans la barque, le cri de l’oiseau coupe deux fois la neuvième goutte. Aux racines, le souffle change et Khé vit encore. Elle reprend son masque et choisit d’effacer son appel ou d’en tirer une leçon pour le guet. |
+| 08 · La dent d’acier | Rolk peut rendre la prise de Tarvek au terme du défi ou la remettre aux aînés. Ceux-ci doivent encore l’entendre sur le coup porté à Tarvek contre le chariot. |
+| 09 · Midi des deux soleils | Khur retrouve Osha sous le rail en distinguant le reflet de sa silhouette. Il peut transmettre son signe aux pisteurs. Si la travée reste libre, Tsel y lit elle-même le danger pour son équipe. |
+| 10 · Les mains sous la fresque | Irhem a rattrapé l’éclat de la fresque. Aresh décroche son lien de chasse. Dolma peut reprendre la pierre ou fermer la galerie sur la niche dont le chasseur garde le chemin secret. |
+| 11 · Le parachute recousu | Les trois points de Maï tiennent quand on remet le harnais en charge. Urkev renonce à suivre la couturière et ramène Valek. Il peut réemployer la voile et éprouver ses deux suspentes. |
+| 12 · Le gué à rebours | Rhul tient la barrière, Zéren conduit les évadés. À son signe ils peuvent suivre le troupeau sur les dalles. Si les dalles sont réservées aux brouteurs, Zéren choisit la passerelle. |
+| 13 · Les deux rives d’une dette | À l’aller, les deux rives ont tenu le contrepoids pour la meute. Tharek leur rend ce service au retour. Nouer leurs marques ou partager le poids leur donne une prise commune pour la prochaine traversée. |
 | 14 · La marche sous le lac | La boucle ancienne indique où chercher. La corde immobilisée transmet la réponse de Shor. Il reprend sa visière avant de gagner le quai ou de prêter sa main à Erna sur le trajet du refuge. |
-| 15 · Celui qui portait le crochet | Neri reconnaît son ouvrage par l’empreinte. Rapprocher la prise du premier accrochage permet de la restituer ou de la réserver à la meute. |
-| 16 · La marche que l’on remonte | Retrouver la sangle déplacée par Athal pour laisser passer le blessé. Les porteurs peuvent en garder la trace ou transmettre la prise de main. |
-| 17 · L’œuf de pierre | La cassure et son timbre distinguent le moulage de l’objet demeuré derrière la grille. Yev peut retrouver sa place à la relève. Le Blooding exige encore sa propre épreuve. |
-| 18 · La main restée ouverte | Faire reprendre le poids de la civière à deux porteurs. La cohorte comprend pourquoi Kett avait ouvert la main. |
-| 19 · Le trophée qui chantait faux | La vibration du socle révèle un masque pris dans sa garniture. Dru remet le crâne sous sa marque de chasse et Elya rapporte le masque aux proches de Niath. |
-| 20 · La couchette vingt | Avo dégage Surh puis dépose sa lame. Le brin tranché atteste leur dette. Avo choisit de donner son nom aux proches du soigneur ou de garder l’anneau retourné. |
-| 21 · Les battements de la coque | Répondre au porteur encore enfermé dans le berceau. Saïr laisse à l’équipage un signal qu’un rescapé peut montrer à la prochaine relève. |
-| 22 · La chaise de la relève | Les appuis de doigts et le mouvement du poignet de Kei passent à travers la vitre. Les deux veilleurs se relaient sans franchir la séparation. |
-| 23 · Le poids du faux trophée | La quatrième dent appartient au lest moulé. Tesh a gagné le petit crâne au terme de trois nuits de piste. Elle choisit comment en montrer la difficulté. |
-| 24 · La carte qui tremble | Séparer le mouvement de la table et les repères fixes du ciel. Les pilotes peuvent transmettre la veille de la patrouille aux familles avec ce qu’ils ont effectivement vu. |
-| 25 · La marée à hauteur d’œil | La ligne de Khejj retient un aviron. Le joueur reprend le matériel du clan depuis le couvert. Sanna manœuvre la barque et hisse elle-même le pêcheur. |
-| 26 · Le registre à contre-jour | Le joueur relève onze empreintes. Le pli permet au passeur d’Inés de reconnaître son rendez-vous. Les gens du port portent leurs noms et leurs mots aux familles. |
-| 27 · L’herbe couchée deux fois | Reprendre la tresse de Tarrek qui entravait le jeune et remettre le corps à l’expédition. Une corne brisée dans une entrave ne vaut aucun trophée. |
-| 28 · L’aile qui ne décollait pas | La visée de Jorv s’écarte des mains nues. Mae libère le machiniste. Le chasseur récupère le masque pendant que les humains étayent l’aile. |
-| 29 · Le troisième chasseur | Ser refuse une mort survenue après son salut. Les cassures et l’aveu identifient l’auteur du coup. Les Enforcers en répondent, même si un nouveau défi volontaire s’est terminé par une reddition. |
-| 30 · La relève dans la ruelle | Reconnaître la démarche du coursier sous la cape d’Ishek. Irr peut porter la cape et garder son rôle de messager. La garde tient toujours le verrou. |
-| 31 · Quand les deux lunes se touchent | Vérifier dans le bronze le geste du maître du gong. Une nouvelle passe suppose un salut de chacun. Les deux adversaires peuvent aussi laisser la place du vainqueur vide. |
-| 32 · Une voix derrière le voile | Refaire le trajet de l’appel depuis la tribune de Vekhan. Les porte-voix peuvent reprendre les mots ensemble ou retirer leur appel devant leurs maisons. |
-| 33 · Un convoi, deux ombres | Les encoches et les nattes attestent le portage. Le passage peut être reconnu tandis que les enfants et l’entrée du refuge restent à couvert. |
-| 34 · L’eau jusqu’au genou | Reprendre le poste d’Orren depuis la marque de crue. Les gardiens et les jardiniers peuvent y transmettre chacun le geste de leur relève. |
-| 35 · La dette se porte à gauche | Reconnaître le dû de Mor aux deux brassards joints. Les sœurs peuvent laisser une empreinte aux convoyants ou garder leur tablette dans les familles. |
-| 36 · La voix qui descend de la crête | La même coupure sonore revient sur deux pavillons. La plaque trouvée sous l’un d’eux ouvre une piste. Seule une recherche sur la crête pourra en identifier le porteur. |
-| 37 · La dent manquante du contrepoids | Préserver la difficulté de la descente. Rhi peut montrer l’appui qu’elle a taillé. Chaque jeune garde le franchissement à accomplir par ses propres prises. |
-| 38 · La coque sans ombre | Suivre l’ombre jusqu’au retour scellé, puis maintenir la veille de Shedra. Les aspirants s’exercent du côté protégé de la galerie. |
+| 15 · Celui qui portait le crochet | Neri attend que Thess baisse son crochet pour présenter son empreinte. Le premier porteur peut reprendre le crâne ou le garder hors du râtelier. Le crochet établit qui en avait la garde. |
+| 16 · La marche que l’on remonte | Athal a lesté le contrepoids de son propre corps. Urré peut raccrocher sa sangle au seuil. Sek peut aussi montrer au porteur suivant à quel moment prendre le poids de la civière. |
+| 17 · L’œuf de pierre | Le grain et le timbre de la cassure identifient le moulage dans les mains de Yev. Sarre peut lui rendre sa place de témoin ou prendre l’éclat pour instruire la relève. Son épreuve de chasse reste à venir. |
+| 18 · La main restée ouverte | Ort ouvre la main puis replie deux doigts vers le blessé. Kett pousse seulement après ce signe et Sira reçoit la civière. Ils peuvent refaire la relève devant les proches ou en graver le geste au sas. |
+| 19 · Le trophée qui chantait faux | Dru reconnaît la note du socle, Elya la caisse où elle a enveloppé le crâne. Elya rapporte le masque de Niath aux proches, avec la possibilité de laisser à Dru sa dernière note d’essai. |
+| 20 · La couchette vingt | Avo tranche la sangle qui retient son ancien adversaire. Surh se sert du brin pour le porter. Avo reprend sa lame à la rampe et choisit de donner son nom ou de retourner l’anneau. |
+| 21 · Les battements de la coque | Une quatrième frappe répond depuis la coque. Nem extrait le porteur pendant que les autres tiennent la trappe et le berceau. Le survivant peut transmettre les trois coups ou accrocher lui-même le crochet de Saïr. |
+| 22 · La chaise de la relève | Kei et Ush se tiennent du côté propre. Deux pressions sur le poignet passent la garde, une main restant sur le verrou. Kei peut y laisser leurs deux noms ou apprendre le signal à la relève. |
+| 23 · Le poids du faux trophée | La quatrième dent vient d’un lest coulé. Le petit crâne appartient à Tesh, qui l’a gagné au bout de trois nuits. Elle peut le suspendre elle-même ou le reprendre pendant qu’Orak conserve le gabarit. |
+| 24 · La carte qui tremble | Le point orangé suit la visière. Les trois étoiles blanches ramènent à l’appel des absents depuis leur poste. Yedra peut le présenter au conseil ou confier aux proches la bande des voix, en gardant la route sur la table des pilotes. |
+| 25 · La marée à hauteur d’œil | Le fil de Khejj entrave l’aviron au même jusant. Alrek garde le dernier pieu où il a vu l’éclaireur. Le joueur dégage la hampe à couvert et Sanna hisse le pêcheur dans sa barque. |
+| 26 · Le registre à contre-jour | Le joueur peut relever onze empreintes au soleil. Le passeur reconnaît le signe puis le pli d’Inés. La feuille revient à la commise ou passe derrière la voile pour être lue aux proches par le passeur. |
+| 27 · L’herbe couchée deux fois | La tresse de Tarrek retenait le jeune par la corne. Esh ramène son corps derrière la crête. Le joueur peut laisser Ona constater le passage du jeune ou rendre les éclats de corne à la terre avant de rentrer. |
+| 28 · L’aile qui ne décollait pas | Le masque de Jorv est déjà recueilli lorsque Mae soulève la toile. Elle dégage le machiniste. Le chasseur se retire avec le masque ou rejoint Thal pour montrer pourquoi Jorv avait écarté sa visée. |
+| 29 · Le troisième chasseur | Ser avait déjà salué quand Rhas a reçu le coup. Le porteur de la broche reconnaît son geste. Les Enforcers l’entendront sur ce coup, qu’il suive la garde directement ou qu’il salue après une nouvelle passe. |
+| 30 · La relève dans la ruelle | Sous la cape d’Ishek, Sur reconnaît le pas d’Irr. Elle peut lui montrer le verrou lors de la prochaine ronde ou couvrir son équipier de la cape, tandis qu’Irr reprend ses nouvelles pour le cercle. |
+| 31 · Quand les deux lunes se touchent | La corde du décor a soulevé le battant. Zharr tenait encore la mailloche contre sa poitrine. Arik attend le salut des deux combattants pour relancer la passe, ou la clôt sans vainqueur. |
+| 32 · Une voix derrière le voile | Le voile coupe « reprenez souffle » après le premier mot. Les maisons peuvent écouter la consigne à la place de la soigneuse. Dans l’autre issue, les blessés reconnaissent l’appel et chaque porte-voix retire son ordre de combattre. |
+| 33 · Un convoi, deux ombres | Compter les nattes ou refaire leur déchargement permet aux gardiens de reprendre leur sceau. Selka garde les noms des familles et l’entrée de leur refuge. |
+| 34 · L’eau jusqu’au genou | La crue ramenait l’eau souillée vers l’eau potable. Khir peut nommer Orren au canal. Avec Mel, il peut aussi montrer aux jeunes la marque qui permet de reprendre son poste à la prochaine crue. |
+| 35 · La dette se porte à gauche | Les deux brassards s’emboîtent et Shet a marqué le dû rendu. Arra et Siin peuvent en laisser l’empreinte aux convois ou reprendre leurs brassards devant les seules familles concernées. |
+| 36 · La voix qui descend de la crête | Sur trois reprises, la voix de Sorr se coupe au même battement. La membrane centrale vibre la première. La plaque trouvée à son pied permet de rappeler les coureurs. Son porteur reste à identifier. |
+| 37 · La dent manquante du contrepoids | Dans le dernier plan, le pouce que Korr a libéré porte la même entaille en croissant que la cicatrice de Rhi. Drem peut garder la lacune visible ou essayer l’appui fixe que Rhi a dessiné. Chaque novice franchit la descente par ses propres prises. |
+| 38 · La coque sans ombre | L’ombre immobile révèle une coque sculptée sur le mur. La résine fraîche mène au volet, où quatre traces subsistent. Nemra maintient le retour fermé. Le signe de veille ou le relevé peut passer à la relève. |
 | 39 · L’ancre qui rend la corde | Les visières étaient retenues par deux crochets. Le glyphe du navire et la date donnent à Erl une piste. Vaï ou le joueur poursuit la recherche sous la paroi. Le lieu de garde de chaque masque reste connu. |
-| 40 · Le nom qu’on emporte dehors | Le portage et la garde de la porte ont chacun leur témoin. Dhelka revient aux gardiens. Rel décide comment transmettre sa part du passage aux jeunes. |
+| 40 · Le nom qu’on emporte dehors | Rel a porté le blessé puis tenu le battant à la place de Dhelka. Sa propre main a rayé son nom. Imra attend son accord pour le regraver ou laisse Rel raconter le passage avec la ligne barrée. |
 
 ## Pour l’animation, le son et le contrôle en jeu
 
-En 06, le bras armé repart vers le chasseur dans la première issue. Dans la seconde, la lame touche le sol, les mains s’ouvrent et le seul geste final est de rengainer. En 08 et 29, le dernier geste répond à la cession de la prise ou au salut. Aucun de ces états de fin ne présente une nouvelle attaque. Au port, la main humaine dans le premier plan illustré tient le feuillet devant Vashu. La manipulation du joueur porte sur l’éclairage et le relief du papier. La chronique garde le récit des porteurs et les preuves rapportées. Les masques remis à leurs propriétaires restent dans les lieux indiqués par leur dénouement. [Duels jouables](../../../app/game/systems/lastLooksDuels.ts) · [Fiches de terrain et de production](README.md)
+Dans le lecteur du regard 06, le joueur entre à découvert dans un même défi. À la dernière ouverture, le pilleur tient encore sa lame. Une riposte peut le faire tomber au cours de sa seconde attaque. Le désarmement le laisse vivant, mains ouvertes. Le joueur rengaine avant que Mara n’approche. Dans les défis de Rolk et du porteur de la broche, la dernière commande reçoit la prise restituée ou rend le salut. [Commandes et issues des défis](../../../app/game/systems/lastLooksDuels.ts)
+
+Au ponton du regard 07, le joueur oriente son masque vers la barque, les racines ou le casier. Deux écoutes au même endroit permettent d’éprouver la répétition. Sous le banc, les neuf gouttes et l’oiseau reviennent ensemble. Aux racines, le souffle de Khé change. Les transcriptions donnent ces mêmes indices lorsque le son est coupé. [Écoute du ponton](../../../app/game/LastLooksListening.tsx)
+
+Le lecteur permet aussi de faire répondre la litière (01), d’examiner séparément le miroir et le bord de la visière d’Hekar (06), d’ajuster l’empreinte de Neri (15), de comparer les quatre dents (23), d’incliner le feuillet (26) et d’essayer la dent du contrepoids sur l’établi (37). Les autres épreuves de terrain se jouent par choix proposés. Les fiches indiquent les décors, gestes et scènes à produire pour le terrain. [Lecteur de terrain](../../../app/game/LastLooksPanel.tsx) · [Fiches de production](README.md)

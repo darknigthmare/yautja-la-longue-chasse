@@ -89,7 +89,7 @@ Preuve retenue · **La broche du patin suspendu**. Une fois le plateau porté pa
 
 1. La jauge de surface reste immobile. Sous elle, deux reflets du même disque se déplacent en sens inverse.
 2. Dhek écarte sa main. Un filet d’eau traverse une fente au pied de la citerne, vers une rigole blanche de sel.
-3. Sa lampe tombe. Le reflet inférieur continue à glisser. On entend une chaîne battre contre une échelle, puis un appel venu d’en bas.
+3. Dhek couche son masque dans la coupe et descend l’échelle en emportant sa lampe. Une dernière lueur glisse sous le disque. La chaîne bat contre un barreau et, en contrebas, une voix crie que l’eau arrive.
 
 **Indice au retrait du masque.** Un miroir dans la coupe donne la ligne de fuite du reflet inférieur. La chaîne pend dans l’ancien réservoir.
 
@@ -113,15 +113,15 @@ La suie sur le linteau | La poussière de verre sur la porte | Le sel blanc sous
 
 Preuve retenue · **Le sel blanc sous la dalle**. Le sel s’est déposé en aval de la fente.
 
-**3. Mesurer.** Au pied de l’échelle, tu trouves le corps de Dhek, la main prise dans la chaîne de la vanne. Orr reconnaît sa rigole en contrebas. Où lire la quantité d’eau que Dhek y a envoyée ?
+**3. Mesurer.** Au pied de l’échelle, la main morte de Dhek tient encore la vanne ouverte. Orr reconnaît la rigole qui mène aux siens. Yéka a gravé le niveau de la cuve basse avant le départ des porteurs. Comment lui faire constater où l’eau est passée ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Mesurer l’ombre des arches | Compter les jarres du marché | Comparer les deux lignes d’eau de la cuve basse
 
-Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Les deux traits donnent les niveaux avant et après la dérivation.
+Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Yéka pose un doigt sur son ancienne entaille, l’autre sur la laisse d’eau fraîche au-dessus. La rigole des arches a bien rempli cette cuve. Orr descend avec toi pour dégager Dhek de la chaîne.
 
-> Orr — Pour les miens. On croyait que l’eau venait de la pluie.
+> Orr — Ma gourde s’est remplie cette nuit-là. Sous les arches, on n’a jamais vu sa main sur la vanne.
 
 **Issue 1 · Graver le niveau de la dérivation.** Tu reportes les deux niveaux sur la margelle. Orr y suspend sa gourde à la marque de Dhek. Les porteurs des arches y suspendent les leurs avant le prochain départ. Souvenir inscrit au mémorial · *Empreinte des deux lignes d’eau*.
 
@@ -144,7 +144,7 @@ Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Les deu
 
 **Partition sonore.** Contrechant d’un filet d’eau et d’une chaîne qui bat trois fois contre l’échelle.
 
-**Prochaine scène de terrain.** Monter deux surfaces d’eau indépendantes dans la coupe. Le reflet inférieur doit conduire la caméra à la rigole lisible sous la dalle.
+**Prochaine scène de terrain.** Monter les deux surfaces d’eau dans la coupe. Cadrer le reflet inférieur quand le masque se couche sur son bord. Garder l’optique fixe pendant que la lampe de Dhek descend et que la chaîne bat contre l’échelle. Au retour, distinguer l’ancienne entaille de Yéka de la laisse fraîche.
 
 ## 03 · Un perchoir pour deux
 
@@ -184,13 +184,13 @@ Le fanion aval | Le sifflet pris dans la corde | La bague de la femelle
 
 Preuve retenue · **Le sifflet pris dans la corde**. Le sifflet décroché se tait. La femelle fait un passage au-dessus du petit, puis se pose sur la crête tant qu’Oru reste près du nid.
 
-**3. Soulever.** Le jeune bat de l’aile sous la pointe. Quel côté du perchoir faut-il soutenir pour le dégager ?
+**3. Soulever.** L’adulte attend au-dessus du nid. Le petit bat d’une aile sous la pointe du perchoir. Quel geste permet de le dégager et de laisser l’adulte venir à lui ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le socle intact | La pointe tombée | La fourche du nid
+Passer sous le socle et se hisser devant l’entrée du nid | Soutenir la pointe tombée depuis le pont, puis reculer | Écarter la fourche du nid depuis le côté où l’adulte se pose
 
-Preuve retenue · **La pointe tombée**. Tu soutiens la pointe. Le petit se dégage et se tasse au fond du nid. Oru replie ses lames et recule avec toi. Alors seulement, l’adulte redescend.
+Preuve retenue · **Soutenir la pointe tombée depuis le pont, puis reculer**. Tu soutiens la pointe. Le petit se dégage et se tasse au fond du nid. Oru replie ses lames et recule avec toi sur le pont. La femelle peut rejoindre le perchoir.
 
 > Oru — J’ai vu son aile. Je n’avais pas entendu le bois. Rends-moi le lien.
 
@@ -212,7 +212,7 @@ Preuve retenue · **La pointe tombée**. Tu soutiens la pointe. Le petit se dég
 **Animations à produire**
 
 - Faire monter et retomber une aile sous le bois
-- Incliner l’adulte vers le jeune puis faire disparaître les deux derrière la crête
+- Laisser un temps entre le recul du chasseur sur le pont et le retour de l’adulte auprès du jeune
 
 **Partition sonore.** Sifflement intermittent à chaque tension du cordon. Le craquement précède nettement le froissement d’aile.
 
@@ -230,9 +230,9 @@ Preuve retenue · **La pointe tombée**. Tu soutiens la pointe. Le petit se dég
 
 ### Ce que le masque a enregistré
 
-1. Une barque chavire sous la visière. Sa quille blanche affleure devant l’entrée de deux grottes.
+1. Une barque chavire devant Vrohn. Deux traits blancs bordent sa quille à fleur d’eau. Derrière la coque apparaissent les entrées de deux grottes.
 2. Au reflux, les algues dressées se couchent toutes vers la grotte basse. Vrohn y pousse le flotteur creux de la barque.
-3. Deux coups répondent à l’intérieur de la quille. La caméra s’enfonce. Bien après la dernière respiration, le micro capte encore les coups.
+3. Deux coups se répondent de part et d’autre de la quille. Quand le regard de Vrohn sombre, son souffle cesse de saturer le micro. À travers le bois, deux coups plus sourds se font encore entendre.
 
 **Indice au retrait du masque.** Le flotteur marque le trajet du reflux et une poche d’air subsiste sous la quille. Les coups forment une réponse.
 
@@ -256,13 +256,13 @@ Suivre les bulles au large | Frapper puis attendre la réponse de deux coups | A
 
 Preuve retenue · **Frapper puis attendre la réponse de deux coups**. Le ressac poursuit son rythme alors que l’occupant attend la fin de ton signal.
 
-**3. Remorquer.** Irru indique une poche d’air sous la quille. Nahé propose trois prises. Laquelle conserve cette poche en tirant la barque à plat ?
+**3. Remorquer.** Irru reste sous la quille. Nahé veut la ramener à plat. Dans le masque, les deux traits blancs des flancs sont restés à fleur d’eau pendant que les coups répondaient. Où Nahé doit-elle mettre ses élingues ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 La proue seule | Les deux anneaux de flanc à même hauteur | Le mât retourné
 
-Preuve retenue · **Les deux anneaux de flanc à même hauteur**. Les attaches latérales gardent la coque de niveau.
+Preuve retenue · **Les deux anneaux de flanc à même hauteur**. Les lignes blanches restent au même niveau. Nahé tire jusqu’au haut-fond. À l’arrière de la quille, deux doigts sortent de l’eau, puis Irru reprend appui sur la rampe.
 
 > Nahé — Deux coups. C’est Vrohn qui les faisait répéter à mes plongeurs. Écoute qui répond.
 
@@ -301,7 +301,7 @@ Preuve retenue · **Les deux anneaux de flanc à même hauteur**. Les attaches l
 
 ### Ce que le masque a enregistré
 
-1. La caméra descend le long de la pierre. La ligne au nom de Serr est déjà gravée tandis qu’il la touche.
+1. La main de Serr chasse la poussière du joint de réparation. Son burin revient à rebours pour fermer le dernier trait d’une marque déjà presque entière. Des éclats frais sautent dans le bas de la visière.
 2. Une sentinelle balaye la stèle, toujours à la même hauteur. Serr couche son masque sur le socle, l’objectif tourné vers un joint clair.
 3. À travers le joint, une main pousse une tablette de chantier. Le revers porte le même nom, suivi d’un pictogramme de maçon.
 
@@ -333,7 +333,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Serr a signé la réparation de son vivant | Serr repose sous le socle | Le gardien a assisté à sa mort
 
-Preuve retenue · **Serr a signé la réparation de son vivant**. La main qui touche la signature est celle de son auteur encore vivant.
+Preuve retenue · **Serr a signé la réparation de son vivant**. Le pictogramme de maçon prolonge la marque sur le tirage. Tésha reconnaît dans le dernier coup de burin le retour du poignet de son frère. Après le passage de la sentinelle, l’optique reste au pied du socle.
 
 > Oren — J’ai pris la signature du bâtisseur pour le nom d’un mort.
 
@@ -358,4 +358,4 @@ Preuve retenue · **Serr a signé la réparation de son vivant**. La main qui to
 
 **Partition sonore.** Frottement de papier minéral, cliquet de la sentinelle, voix du gardien éteinte par le retour du bras.
 
-**Prochaine scène de terrain.** Placer un pivot sur la tablette et un éclairage rasant sur le joint. La fin de la signature doit rester lisible à la taille du chasseur.
+**Prochaine scène de terrain.** Éclairer le joint en lumière rasante pour rendre lisibles le dernier coup de burin à rebours et les éclats frais. Après la dépose du masque, garder le joint dans le champ pendant le passage de la sentinelle. Sur le tirage au revers, raccorder le nom au pictogramme de maçon.

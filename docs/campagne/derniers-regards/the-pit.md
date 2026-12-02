@@ -6,7 +6,7 @@ Ouvrir la pause du combat dans l’arène indiquée. Le signal appartient au com
 
 **The PIT · arène 140, Pine Barrens** · 20 à 30 min visées en scène complète. Ancre terrain `arena-140-bad-blood-pine-barrens`. Identifiant de sauvegarde `regard-29`.
 
-**Découverte.** Au pied du pin, la garde retrouve le biomasque de Rhas sous les aiguilles. Au cercle, certains comptent sa mort parmi les victoires de Ser. Ser refuse cette prise.
+**Découverte.** Au pied du pin, la garde retrouve le biomasque de Rhas sous les aiguilles. Quelqu’un a posé la marque de Ser à la place du vainqueur. Ser la retourne contre le sable. Il avait déjà replié ses lames quand Rhas est tombé.
 
 **Porteur.** Rhas, chasseur des Pins.
 
@@ -22,7 +22,7 @@ Ouvrir la pause du combat dans l’arène indiquée. Le signal appartient au com
 
 ### Enquête et dénouements
 
-> Ser — J’avais déjà rentré les lames. Je ne prendrai rien de Rhas.
+> Ser — J’ai vu Rhas tomber. Mes lames étaient rentrées. Regardez où je les tenais.
 
 **1. Reconstituer.** À quel instant examiner le pin pour distinguer le coup du salut ?
 
@@ -46,13 +46,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Emboîter les deux cassures | Comparer les teintes à la torche | Compter ses victoires
 
-Preuve retenue · **Emboîter les deux cassures**. Les cassures se rejoignent jusque dans leurs dents. Le porteur dit devant Ser et la garde qu’il a porté le coup après le salut. Ser reste hors du cercle.
+Preuve retenue · **Emboîter les deux cassures**. La broche se referme jusque dans ses dents. Le porteur montre le pin derrière lequel il a attendu le salut, puis reconnaît le coup devant la garde. « À toi, je ferai face », dit-il en te proposant une passe. Ser reste auprès de la garde.
 
 > La garde, par signes — Ici. Quelqu’un attendait ici.
 
-**Issue 1 · Confier le porteur aux Enforcers.** Le porteur replie ses lames et suit la garde avec les fragments jusqu’aux Enforcers. Ser est reconnu pour le salut qu’il avait rendu à Rhas. Aucun trophée ne revient au porteur. Souvenir inscrit au mémorial · *Sceau du témoin des Pins*.
+**Issue 1 · Confier le porteur aux Enforcers.** Tu laisses les lames au brassard. Le porteur replie les siennes et suit la garde avec les deux fragments jusqu’aux Enforcers. Ser reprend sa marque dans le sable. Le cercle garde la place du vainqueur vide. Souvenir inscrit au mémorial · *Sceau du témoin des Pins*.
 
-**Issue 2 · Accepter le défi que le porteur offre au cercle.** Le porteur et toi entrez armés de votre plein gré. À sa reddition, tu abaisses ta garde et fais constater la fin de la passe devant Ser. Le cercle garde le dernier salut de Rhas. La garde porte les fragments aux Enforcers. Le salut referme cette passe. Les Enforcers entendront le porteur sur le coup donné à Rhas. Souvenir inscrit au mémorial · *Lien de poignet du cercle*.
+**Issue 2 · Accepter le défi que le porteur offre au cercle.** Le porteur baisse les lames et salue. Tu rends le salut devant Ser. La garde ferme cette passe et porte les deux fragments aux Enforcers, qui entendront le porteur sur le coup donné à Rhas. Ser reprend sa marque dans le sable. Souvenir inscrit au mémorial · *Lien de poignet du cercle*.
 
 ### Mise en scène et production
 
@@ -72,7 +72,7 @@ Preuve retenue · **Emboîter les deux cassures**. Les cassures se rejoignent ju
 
 **Partition sonore.** Claquement des lames qui rentrent puis impact de dos, sans choc métallique de face.
 
-**Prochaine scène de terrain.** Faire coïncider les cassures sur la broche et dans la résine. Compter huit battements entre les paumes ouvertes de Ser et la bascule du masque. Devant la garde, prévoir le départ sans passe vers les Enforcers ou l’entrée volontaire des deux combattants. Immobiliser leurs armes dès que le porteur cède.
+**Prochaine scène de terrain.** Emboîter les demi-broches et laisser huit battements entre le salut de Ser et le choc. Préparer la marque de Ser, retournée dans le sable puis reprise dans chaque issue. Si le porteur offre la passe, rendre les deux saluts visibles et immobiliser les armes à la reddition. Dans les deux issues, les fragments repartent avec la garde vers les Enforcers.
 
 ## 30 · La relève dans la ruelle
 
@@ -190,13 +190,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 La corde claire du disque intérieur | La chaîne de la lune extérieure | La ceinture de l’officiant
 
-Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le battant au croisement. Nel et son adversaire acceptent la reconstitution.
+Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le battant au croisement. L’adversaire de Nel indique où il s’était arrêté pour saluer. Arik pose la mailloche entre eux. Il attend que chacun ait vu les mains de Zharr.
 
 > Arik — Regardez les mains de Zharr pendant que le gong parle.
 
-**Issue 1 · Ouvrir une nouvelle passe aux deux adversaires.** Nel puis son adversaire rejoignent chacun leur marque. Ils échangent le salut devant Arik, qui immobilise les lunes avant de donner le premier coup de gong. Souvenir inscrit au mémorial · *Jeton de reprise de Nel*.
+**Issue 1 · Montrer le signal et proposer une nouvelle passe.** Nel touche la mailloche puis regagne sa marque. Son adversaire fait de même. Arik immobilise le disque et, quand les deux lui rendent le salut, donne le premier coup de gong. Souvenir inscrit au mémorial · *Jeton de reprise de Nel*.
 
-**Issue 2 · Laisser la passe sans vainqueur.** Les deux adversaires déposent leurs marques côte à côte sous le gong de Zharr. Arik laisse vide la place du vainqueur. Souvenir inscrit au mémorial · *Tirage des deux sceaux*.
+**Issue 2 · Demander à Arik de clore la passe sans vainqueur.** Les deux adversaires déposent leurs marques côte à côte sous le gong de Zharr. Arik laisse vide la place du vainqueur. Souvenir inscrit au mémorial · *Tirage des deux sceaux*.
 
 ### Mise en scène et production
 
@@ -222,7 +222,7 @@ Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le
 
 **The PIT · arène 076, Atrium des médiateurs** · 18 à 25 min visées en scène complète. Ancre terrain `arena-076-atrium-des-mediateurs`. Identifiant de sauvegarde `regard-32`.
 
-**Découverte.** Ashrei détache le biomasque de Vekhan des plis de la tribune effondrée. Les porte-voix des deux maisons se disputent encore le sens d’un cri lancé après que les combattants avaient quitté le centre.
+**Découverte.** Ashrei détache le biomasque de Vekhan de la tribune effondrée. Dans cet atrium chaque maison rappelle son propre combattant par la voix d’un des siens. Lek a répété un mot venu du voile. Les deux maisons attendent encore de savoir qui voulait les remettre face à face.
 
 **Porteur.** Vekhan, interprète de l’atrium.
 
@@ -238,7 +238,7 @@ Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le
 
 ### Enquête et dénouements
 
-> Lek — Je l’ai entendue. J’ai répété ce que j’ai entendu.
+> Lek — J’ai rappelé le nôtre au centre. D’ici, j’aurais juré que le cri venait de chez nous.
 
 **1. Recadrer.** Vers qui la soigneuse pointe-t-elle dans le bassin ?
 
@@ -266,7 +266,7 @@ Preuve retenue · **La tenture rabattue entre les voix**. Ashrei déploie la toi
 
 > Ashrei — Alors reprends ta place exacte. Écoute de là.
 
-**Issue 1 · Réunir les maisons dans l’atrium.** À la tribune relevée, les porte-voix reprennent leurs places et répètent de bouche en bouche l’appel entier. Ils y suspendent les bandes des soigneurs. Souvenir inscrit au mémorial · *Suite des signes du souffle*.
+**Issue 1 · Réunir les maisons dans l’atrium.** À la tribune relevée, les deux maisons écoutent les mots de la soigneuse depuis sa place. Leurs porte-voix accrochent ses bandes du côté des brancards. Lek fait reprendre l’appel entier aux siens depuis le voile. Souvenir inscrit au mémorial · *Suite des signes du souffle*.
 
 **Issue 2 · Confier l’enregistrement aux deux blessés.** Les deux blessés reconnaissent l’appel à l’abri du voile devant Ashrei. Chaque maison écoute ensuite son propre porte-voix retirer l’appel au combat. Souvenir inscrit au mémorial · *Cordon de parole d’Ashrei*.
 
@@ -288,4 +288,4 @@ Preuve retenue · **La tenture rabattue entre les voix**. Ashrei déploie la toi
 
 **Partition sonore.** Phrase gauche puis droite, dernière syllabe nette après soulèvement du voile, sous-titrage par source.
 
-**Prochaine scène de terrain.** Doubler chaque voix par le mouvement visible d’un blessé. Rabattre la tenture et conserver une respiration perceptible de chaque côté.
+**Prochaine scène de terrain.** Placer la soigneuse, son doigt et les deux blessés ensemble dans le reflet du bassin. Depuis Lek, la tenture rabat le dernier mot de l’appel. Depuis les brancards, la même phrase s’entend entière. Animer le rappel de Lek vers son propre combattant et garder les bandes humides du côté des soins.

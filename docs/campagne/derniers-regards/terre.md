@@ -22,7 +22,7 @@ Rejoindre la voie du contrat terrestre. Un contrat déjà consigné conserve l�
 
 ### Enquête et dénouements
 
-> Vess — Il laissait toujours un espace entre ses marques. Regarde la boue entre ces deux traits.
+> Vess — Il laissait la largeur de cette griffe entre les traits. L’écart est juste. Le trait court, lui, est du mauvais côté.
 
 **1. Relever.** Sur quelle surface recueillir la marque qui a valu l’accusation à Hekar ?
 
@@ -42,15 +42,17 @@ Au porteur du brassard aperçu avec le gabarit | À Mara, visible au volant | À
 
 Preuve retenue · **Au porteur du brassard aperçu avec le gabarit**. Les deux mains de Mara sont visibles dans le reflet. À droite du miroir, la manche porte le damier du premier plan. Vess sait maintenant à qui demander compte de la marque copiée.
 
-**3. Confronter.** Au dépôt, tu reconnais le camion et la manche au damier. Mara se tient derrière la portière. Vers qui présenter la marque d’Hekar ?
+**3. Attendre.** Au dépôt, tu présentes la marque près du gabarit. La manche au damier disparaît derrière la portière. À quel moment peux-tu entrer dans le défi ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le porteur du gabarit | Le troupeau qui gagne la berge | Mara derrière la portière
+Quand Mara s’est mise à couvert et que le pilleur avance vers toi, lame levée | Quand une silhouette remue derrière la portière | Quand le brassard réapparaît au milieu du troupeau
 
-Preuve retenue · **Le porteur du gabarit**. Tu places le gabarit près des deux traits. Vess désigne le plus court, du mauvais côté. Mara recule à couvert. Le porteur te fait face. Sa main se ferme sur sa lame.
+Preuve retenue · **Quand Mara s’est mise à couvert et que le pilleur avance vers toi, lame levée**. Vess reconnaît le trait inversé. Mara reste derrière la portière. Le pilleur sort seul du passage, te montre sa lame et la relève. Son geste, ici, t’est adressé.
 
 > Mara, à la radio — Je suis derrière la portière. Attendez que je vous appelle.
+
+**Manipulation jouable.** La même entrée à découvert ouvre les deux fins. La seconde ouverture présente une main découverte et une lame qui revient en avant. Le joueur peut riposter ou désarmer à cet instant. Après la reddition, seule la commande pour rengainer et laisser approcher Mara reste disponible.
 
 **Issue 1 · Riposter au nouvel assaut du pilleur.** Le pilleur revient sur toi, lame en avant. Il tombe pendant l’assaut. Vess prend le gabarit, racle le faux signe et rejoint les porteurs auprès du corps de son frère, le biomasque sur l’avant-bras. Sur la berge, le troupeau poursuit sa route. Souvenir inscrit au mémorial · *Relevé du gabarit taché*.
 
@@ -79,7 +81,7 @@ Preuve retenue · **Le porteur du gabarit**. Tu places le gabarit près des deux
 
 **Sundarbans · Ponton** · 16 à 24 min visées en scène complète. Ancre terrain `T-CT-02B:1`. Identifiant de sauvegarde `regard-07`.
 
-**Découverte.** Un pêcheur secoue un objet lourd de son casier et s’éloigne à la rame. Dans la vase, Orrek reconnaît le masque de Khé, sa guetteuse. Au large, le cri par lequel elle rappelle d’ordinaire son apprenti se répète sans changer d’un souffle.
+**Découverte.** Un pêcheur secoue un objet lourd de son casier et s’éloigne à la rame. Dans la vase, Orrek reconnaît le masque de Khé, sa guetteuse. Entre les racines et les coques, il entend le cri qu’elle emploie pour le rappeler et porte les doigts à sa gorge pour lui répondre.
 
 **Porteur.** Khé, guetteuse yautja des marées.
 
@@ -88,22 +90,24 @@ Preuve retenue · **Le porteur du gabarit**. Tu places le gabarit près des deux
 ### Ce que le masque a enregistré
 
 1. Un appel part du ponton. Neuf gouttes frappent la visière, puis un oiseau crie.
-2. Le même appel revient depuis une barque vide, avec exactement les mêmes neuf gouttes et le même cri. Khé fixe une bobine sous le banc.
-3. Une autre toux, irrégulière, vient des racines. Deux doigts soulèvent la natte d’une petite barque avant que le courant emporte le masque.
+2. La brume se referme entre les pieux. La voix revient avec les neuf frappes et le cri de l’oiseau. Khé tourne le visage d’un côté puis de l’autre. On ne voit bouger qu’une natte entre les racines.
+3. Khé dépose le masque sur la natte pour passer sous la coque. Ses deux doigts en soulèvent le bord, tout près de l’objectif. Un toussotement part de cet endroit. La natte se retourne et l’eau emporte le masque.
 
-**Indice au retrait du masque.** Le souffle d’un vivant varie. La séquence de neuf gouttes accompagne toujours la balise, même à couvert.
+**Indice au retrait du masque.** La voix familière a déjà trompé Khé dans la brume. Les sons du ponton courent d’une coque à l’autre. Orrek peut comparer ce que chaque endroit émet à deux instants successifs.
 
 ### Enquête et dénouements
 
 > Aïna, au pêcheur qui s’éloigne — L’appel vient du large, mais ça bouge ici, sous mon banc.
 
-**1. Isoler.** Quelle piste représente cet appel répété jusque dans la barque vide ?
+**Manipulation jouable.** Sur le ponton, écouter deux passages à la barque, aux racines ou au casier. Chaque poste garde ses deux descriptions à l’écran. La barque répète exactement le même appel, les neuf impacts et le cri. Indiquer cette source à Orrek pour poursuivre vers la natte. Les deux autres postes permettent de mettre l’hypothèse à l’épreuve. La bobine se trouve plus tard, sous le banc.
+
+**1. Isoler.** Au ponton, retiens Orrek avant qu’il rappelle sa guetteuse. Choisis un poste d’écoute et compare deux instants successifs. Tu peux changer de poste. Où la même suite revient-elle ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-La piste avec les neuf gouttes identiques | La toux irrégulière | L’eau qui frappe autour du casier
+À la barque, neuf gouttes et le même cri d’oiseau deux fois | Aux racines, une toux puis un souffle irrégulier | Au casier, deux clapotis espacés différemment
 
-Preuve retenue · **La piste avec les neuf gouttes identiques**. Le même oiseau se fait entendre à la même goutte dans chaque boucle.
+Preuve retenue · **À la barque, neuf gouttes et le même cri d’oiseau deux fois**. À chaque passage près de la barque, l’oiseau coupe la neuvième goutte à la même place. Orrek retire les doigts de sa gorge. Aux racines, la toux a laissé place à un souffle court.
 
 **2. Accoster.** Aïna ramène une barque prise dans ses filets. Elle recule en voyant une natte se soulever. D’après le dernier plan, où chercher ce qui a bougé ?
 
@@ -111,17 +115,17 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Derrière la barque de service | Sous la natte prise dans les racines | À la balise du ponton
 
-Preuve retenue · **Sous la natte prise dans les racines**. Le mouvement des doigts a soulevé le bord de la natte.
+Preuve retenue · **Sous la natte prise dans les racines**. Le bord de la natte se soulève de nouveau. Tu le soulèves depuis le côté des racines, à couvert du ponton. Orrek reconnaît la tresse de poignet de Khé. Sa guetteuse respire toujours.
 
-**3. Restituer.** Tu trouves Khé sous la coque, sans masque et à bout de souffle. La copie de son appel détourne encore Orrek du ponton. Quelle pièce de leur guet faut-il emporter ?
+**3. Restituer.** Le souffle de Khé est court. Orrek la soutient sous la coque. La voix copiée part de la barque et s’interrompt chaque fois qu’une vague en soulève le banc. Quelle pièce faut-il emporter avant de repartir ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le guide du casier | La natte du canot | La bobine sous le banc
 
-Preuve retenue · **La bobine sous le banc**. L’écho s’écourte chaque fois que le courant soulève la bobine du banc.
+Preuve retenue · **La bobine sous le banc**. Le bord du banc découvre une bobine de guet, coincée dans son berceau. Une fois en main, elle vibre à la neuvième goutte. Tu la coupes et le prochain appel se tait.
 
-> Khé — C’était mon appel d’hier. Aujourd’hui j’avais besoin de souffle pour tenir.
+> Khé — Hier, j’appelais du ponton. Sous la coque, tu n’aurais pas pu m’entendre d’aussi loin.
 
 **Issue 1 · Rendre le masque à Khé.** Khé remet son masque et efface la copie de son appel dans la bobine récupérée. Aïna repousse sa barque et rentre à la rame. Dans son sillage, Khé et Orrek passent le chenal sans croiser d’autres pêcheurs. Souvenir inscrit au mémorial · *Trace du passage d’Aïna*.
 
@@ -142,9 +146,9 @@ Preuve retenue · **La bobine sous le banc**. L’écho s’écourte chaque fois
 - Soulever la natte de deux doigts dans le souvenir puis de toute la main lors du sauvetage
 - La batelière fait pivoter la barque à la perche
 
-**Partition sonore.** Deux boucles vocales strictement identiques puis une toux hors rythme. Neuf gouttes comptables en légende.
+**Partition sonore.** Sur le terrain, deux instants par poste. À la barque, les mêmes neuf gouttes et le même cri. Sous les racines, une toux puis un souffle. Au casier, deux clapotis de durée différente. Chaque son a sa transcription.
 
-**Prochaine scène de terrain.** Produire la boucle des neuf gouttes et une toux indépendante. En jeu muet, les impulsions et le mouvement de la natte doivent donner les deux mêmes pistes.
+**Prochaine scène de terrain.** Au ponton, faire comparer deux moments à la barque, aux racines et au casier. Conserver le même cri sur la neuvième goutte à la barque. Aux racines, la toux devient un souffle court. Reprendre ces variations dans les descriptions sans son. Garder la tresse de Khé masquée jusqu’au soulèvement de la natte par le joueur. Orrek peut alors la reconnaître.
 
 ## 08 · La dent d’acier
 
@@ -158,9 +162,9 @@ Preuve retenue · **La bobine sous le banc**. L’écho s’écourte chaque fois
 
 ### Ce que le masque a enregistré
 
-1. Tarvek desserre un mors sur le jarret du loup. Une dent d’acier se détache contre son gantelet puis tombe dans la sciure.
+1. Une défense de sanglier pend au lien de Tarvek. En se penchant sur le loup, il la retient de sa main libre. Son signe est entaillé dans la racine claire. Du mors qu’il desserre tombe une dent d’acier, dans la sciure.
 2. Un autre chasseur, à la boucle de menton fendue, pousse Tarvek dans le chariot. La lame de la scierie s’immobilise et la visière se fend.
-3. Depuis le sol, on distingue une main gantée qui emporte le trophée de Tarvek. L’autre main garde la boucle fendue en place.
+3. Depuis le sol, la visière cadre le chariot. Une main gantée arrache au lien la défense de sanglier. La racine tourne et montre le signe entaillé. L’autre main tient toujours la boucle fendue sous le menton.
 
 **Indice au retrait du masque.** Un morceau de dent dans la sciure corrobore le sauvetage du loup. La boucle fendue relie le vol au chasseur qui réclame le trophée. Les chasseurs de la gorge glissent Tarvek et son équipement sous leur toile de retour. Tu les rejoins avec sa visière.
 
@@ -184,13 +188,13 @@ Le maître au masque lisse | Rolk et sa boucle de menton fendue | L’ouvrière 
 
 Preuve retenue · **Rolk et sa boucle de menton fendue**. La lumière passe par la fente que le voleur devait tenir du pouce.
 
-**3. Réclamer.** Rolk exige qu’on désigne la prise disputée et ouvre le cercle près du rail. Éda a quitté le passage. Quel objet porte la marque de Tarvek ?
+**3. Retourner.** Rolk présente la prise, pointe en avant, aux chasseurs rassemblés près du rail. Éda a quitté le passage. Quelle pièce faut-il lui faire retourner avant de répondre au défi ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-La scie de l’ouvrière | Le trophée pris dans la main de Tarvek | Le collier du loup
+La dent d’acier tombée du piège | La défense que Rolk tient par sa racine claire | Le mors qui retenait le loup
 
-Preuve retenue · **Le trophée pris dans la main de Tarvek**. Le signe aperçu dans le dernier plan est là, à la base de la prise. Rolk se découvre et attend ta réponse, face à toi.
+Preuve retenue · **La défense que Rolk tient par sa racine claire**. Rolk découvre le signe gravé dans la racine. Le même signe passait sous la main de Tarvek avant sa chute. Rolk pose la défense entre vous, rejoint sa place et te fait face.
 
 > Rolk — Tu connais son signe ? Regarde-moi. Je répondrai de ce que je porte.
 
@@ -207,15 +211,17 @@ Preuve retenue · **Le trophée pris dans la main de Tarvek**. Le signe aperçu 
 - Mors ébréché
 - Dent d’acier dans la sciure
 - Boucle de menton fendue
+- Défense de sanglier à racine marquée et lien arraché
 
 **Animations à produire**
 
 - Dégager le jarret sans montrer de blessure ouverte
 - Faire tourner le menton de Rolk jusqu’à ce que la fente accroche la lumière
+- Rolk tourne la racine vers les siens, dépose sa revendication au sol puis entre dans le cercle
 
 **Partition sonore.** Moteur de scie descendant jusqu’au silence et bref tintement de dent dans le chariot.
 
-**Prochaine scène de terrain.** Emboîter la dent dans le mors et garder l’orientation de la boucle fendue identique dans les deux scènes. Lors du défi offert par Rolk, laisser Éda regagner l’atelier. Pour la remise aux aînés, placer Éda au verrou, d’où elle montre l’endroit de la prise.
+**Prochaine scène de terrain.** Poser deux pièces distinctes dans la sciure et sur le lien de Tarvek. La dent d’acier s’emboîte dans le mors du loup. La défense de sanglier tourne sous la main de Rolk pour révéler la même marque à la racine que dans le regard de Tarvek. Éda regagne l’atelier pendant le défi ou désigne le lieu du vol depuis son verrou. Garder le plan du choc pour les aînés dans les deux issues.
 
 ## 09 · Midi des deux soleils
 
@@ -230,7 +236,7 @@ Preuve retenue · **Le trophée pris dans la main de Tarvek**. Le signe aperçu 
 ### Ce que le masque a enregistré
 
 1. Deux disques blancs apparaissent dans le verre. L’un suit la tête d’Osha, l’autre reste au-dessus de la crête.
-2. Une silhouette humaine traverse un rang. Ses pas vont vers l’est tandis que son reflet se déplace à l’ouest.
+2. Tsel traverse le rang en suivant une flèche peinte vers l’est sur le rail. Son pied soulève la poussière au passage. Dans le verre, la flèche pointe vers l’ouest et le pas de la même botte se dédouble.
 3. Dans le verre, Osha aperçoit sa propre épaule se soulever. Sa boucle de harnais s’est prise à un rail tordu. Au-dessous, les bottes de Tsel passent et le cadre suivant pivote d’un cran.
 
 **Indice au retrait du masque.** Le panneau aperçu par la caméra forme un second point de vue. Son orientation à midi restitue l’endroit où le harnais s’est pris.
@@ -247,13 +253,13 @@ Le disque immobile au-dessus de la crête | Le voyant au sol | Celui qui suit la
 
 Preuve retenue · **Celui qui suit la tête d’Osha**. La course du disque mobile dépend du mouvement de la visière.
 
-**2. Aligner.** Khur cherche le rail dans le mauvais rang. Où reporter la marche réelle de la technicienne ?
+**2. Aligner.** Khur montre la silhouette dans le verre et s’apprête à passer devant l’équipe de Tsel. Où le guider pour retrouver les pas réels sans couper la route des ouvriers ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Vers l’ouest, dans le sens du reflet | En direction du second disque | Vers l’est, dans le sens de ses pas
+Vers l’ouest devant la silhouette réfléchie | Dans l’allée où Tsel travaille encore | Vers l’est, derrière les cadres déjà dépassés par Tsel
 
-Preuve retenue · **Vers l’est, dans le sens de ses pas**. Les bottes de Tsel ont tassé la poussière à l’est du cadre.
+Preuve retenue · **Vers l’est, derrière les cadres déjà dépassés par Tsel**. Les pas ont levé de la poussière de ce côté de la flèche. Khur te suit derrière les panneaux jusqu’au rail tordu. Tsel a déjà emmené son équipe dans le rang suivant.
 
 **3. Décrocher.** La toile du harnais est encore tendue. Dans le reflet nettoyé, sa boucle pend au rail tordu. Que soutenir en premier pour rendre le corps au clan ?
 
@@ -286,7 +292,7 @@ Preuve retenue · **Le harnais suspendu**. Le miroir laisse voir le poids du har
 
 **Partition sonore.** Vent sec en stéréo et pas toujours placés du côté du marcheur réel.
 
-**Prochaine scène de terrain.** Animer en parallèle les pieds de Tsel et leur réflexion inverse. La caméra doit pouvoir cadrer le rail tordu sans cacher le sens des pas.
+**Prochaine scène de terrain.** Sur le rail, garder ensemble la flèche peinte vers l’est, la poussière levée par la botte et la flèche renversée dans le panneau. Dégager le passage derrière les cadres quand l’équipe de Tsel gagne le rang suivant. Depuis cet abri, le reflet doit toujours montrer la boucle d’Osha prise au rail.
 
 ## 10 · Les mains sous la fresque
 
@@ -301,7 +307,7 @@ Preuve retenue · **Le harnais suspendu**. Le miroir laisse voir le poids du har
 ### Ce que le masque a enregistré
 
 1. Irhem suit une main ocre qui danse avec la lumière. Sa propre paume passe dessous sans laisser de trace.
-2. Un éclat déjà détaché glisse de l’étagère d’un pilleur. Elle le rattrape face peinte vers le haut, près d’une niche à la lèvre blanche.
+2. Une caisse ouverte porte les traces récentes d’un outil étroit. Un morceau de paroi bascule de son rebord. Irhem le rattrape, côté peint vers le haut. Une niche à la lèvre blanche reste au-dessus de l’eau.
 3. L’eau monte. Irhem cale l’éclat dans la niche et le couvre de sa main. La lampe d’une femme en hauteur dessine la moitié manquante de l’empreinte.
 
 **Indice au retrait du masque.** La niche protège le pigment. Le contour se raccorde à la moitié visible depuis le surplomb de Dolma.
@@ -326,13 +332,13 @@ La banquette haute entre les poches d’air | Le courant au fond | Le siphon des
 
 Preuve retenue · **La banquette haute entre les poches d’air**. La ligne sèche dans la roche relie les poches d’air au-dessus de la galerie.
 
-**3. Déposer.** L’éclat arrivait face peinte vers le haut dans la mémoire. Quel support permet à Dolma de le recevoir sans couvrir le pigment ?
+**3. Déposer.** Tu arrives au sec avec l’éclat à plat sur les doigts. Sous la lampe de Dolma, l’ocre se défait au moindre frottement. Sur quoi poser la pierre pendant que tu décides qui en aura la garde ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le lit de limon sec posé sous le revers | Le linge pressé contre la main peinte | La pince fixée sur les doigts d’ocre
 
-Preuve retenue · **Le lit de limon sec posé sous le revers**. Le revers nu peut porter tout le poids de l’éclat.
+Preuve retenue · **Le lit de limon sec posé sous le revers**. La face peinte reste intacte. De ce replat, tu peux glisser l’éclat jusqu’à la gardienne ou le remettre au sec dans sa niche.
 
 > Aresh — Je raconterai celle qui l’a rattrapée.
 

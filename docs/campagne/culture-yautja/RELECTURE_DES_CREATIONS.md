@@ -16,13 +16,14 @@
 
 **Essai rapide.** Enlever les mots « honneur », « clan » et « trophée » de la réplique. Si la scène conserve un enjeu propre à ces personnages, les mots peuvent revenir là où ils comptent. Si un distributeur de contrats anonyme pourrait remplacer le chasseur sans que le geste ou l’issue changent, retravailler le motif et le rapport entre les protagonistes. Enlever ensuite la voix pour vérifier ce qui passe par la posture, puis remettre les sous-titres pour vérifier ce qu’ils ajoutent. [Gestes et voix](GESTES_ET_VOIX.md)
 
-## Trois dossiers des Derniers Regards passés au crible
+## Quatre scènes des Derniers Regards
 
 | Dossier existant | Ce que le porteur a effectivement capté | Réaction à conserver et dérive à surveiller |
 | --- | --- | --- |
 | **01 · La quatrième litière** | Teïr glisse son biomasque sous le brancard. Une main répond aux trois chocs. L’enregistrement permet de chercher une survivante. | Ulya peut nommer elle-même les morts. Dans l’autre issue, Ulya désigne sa maison et le joueur porte aux proches le nœud que Teïr avait serré autour du masque. L’attachement et le secours ont ici une cause matérielle. Une voix qui ordonnerait de venger quatre morts écraserait la découverte centrale. [Fiche 01](../derniers-regards/monde-natal.md) |
 | **06 · Le baobab aux deux marques** | L’empreinte peinte est inversée, Mara a les mains vides dans le miroir, le porteur du gabarit porte un brassard hors du miroir. L’arme reste hors champ. Vess reconnaît l’espacement habituel des marques de son frère. | Le joueur se découvre devant le porteur du gabarit. La lame levée ouvre le défi. À la dernière ouverture, il peut riposter ou désarmer. Après le désarmement, le pilleur ouvre les mains, le joueur replie ses lames et Mara attend leur retrait pour appeler les siens. Garder distincts la préoccupation de Vess pour la prise de son frère et le rôle de la conductrice humaine. [Fiche 06](../derniers-regards/terre.md) |
-| **29 · Le troisième chasseur** | Le reflet sur les lames repliées de Ser, le pin et la broche cassée placent un tiers dans la scène. Les cassures s’emboîtent. | Le rival apparent peut être lavé du soupçon. Le porteur peut suivre la garde ou offrir au joueur un défi volontaire. Même après sa reddition en duel, la garde apporte les fragments aux Enforcers. Le cercle garde le dernier salut de Rhas. Faire attaquer Ser dès la lecture supprimerait précisément la faute que le joueur découvre. [Fiche 29](../derniers-regards/the-pit.md) |
+| **07 · Le batelier sans ombre** | Sous le banc, le cri d’oiseau coupe la neuvième goutte à deux instants successifs. Aux racines, l’intervalle des souffles varie. | Orrek retient son propre appel. La copie justifie d’abandonner une piste. Seul le contact sous la natte permet ensuite de reconnaître Khé. [Fiche 07](../derniers-regards/terre.md#07--le-batelier-sans-ombre) |
+| **29 · Le troisième chasseur** | Le reflet sur les lames repliées de Ser, le pin et la broche cassée placent un tiers dans la scène. Les cassures s’emboîtent. | Ser retourne la marque de victoire qu’on lui a attribuée. Les deux fragments et l’aveu portent sur le coup donné après son salut. Le porteur peut suivre la garde ou offrir au joueur un défi volontaire. Même après sa reddition en duel, la garde apporte les fragments aux Enforcers. Le cercle garde le dernier salut de Rhas. Faire attaquer Ser dès la lecture supprimerait précisément la faute que le joueur découvre. [Fiche 29](../derniers-regards/the-pit.md) |
 
 La référence pour la caméra se trouve dans le montage long de *Requiem*. Le dernier son peut provenir de derrière le masque. Une image du dos du porteur demande un reflet, un autre capteur établi dans la scène ou un autre témoin. Une archive tronquée ne renseigne pas le personnage sur l’intention de celui qui l’a tronquée. [Quarante dossiers et point de vue du biomasque](../derniers-regards/README.md) · [Conduites détaillées des quarante quêtes](../derniers-regards/relecture-lore.md) · [Commentaire du montage long](https://secondtrack.org/commentary/aliens-vs-predator-requiem-2007)
 
@@ -38,7 +39,7 @@ Le signe sur l’ivoire avait un sens parce que **Hekar** l’apposait sur une p
 
 ## Exemples de direction pour la prochaine création
 
-Les propositions de jeu et répliques suivantes servent à relire une scène. Les trois dossiers ci-dessus donnent, eux, les événements déjà écrits.
+Les propositions de jeu et répliques suivantes servent à relire une scène. Les quatre dossiers ci-dessus donnent, eux, les événements déjà écrits.
 
 ### Un Ancien reçoit le vainqueur du duel
 

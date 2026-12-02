@@ -6,7 +6,7 @@ Gagner la salle indiquée dans le vaisseau de la campagne. Fermer les opération
 
 **Clan Ship · Galerie des trophées** · 17 à 24 min visées en scène complète. Ancre terrain `trophees`. Identifiant de sauvegarde `regard-19`.
 
-**Découverte.** Pendant la veillée de Niath, le socle d’un crâne rend sa note d’essai. Dans la fente de service, tu saisis le bord du masque coincé en biais dans deux garnitures. Derrière la cloison, plusieurs caisses demeurent fermées. Quel trophée Niath avait-elle mis à l’abri avant de mourir en transit ?
+**Découverte.** En préparant la veillée de Niath, Dru soulève un socle pour chasser l’eau qui ruisselle dans la galerie. Il reconnaît la note d’essai du masque. Elya aperçoit sa tranche entre deux garnitures. Elle tient la fente ouverte pour te le laisser retirer. Dans quelle caisse la prise de l’étagère a-t-elle fini, avant la mort de Niath en transit ?
 
 **Porteur.** Niath, accordeuse de la galerie.
 
@@ -22,7 +22,7 @@ Gagner la salle indiquée dans le vaisseau de la campagne. Fermer les opération
 
 ### Enquête et dénouements
 
-> Dru — Écoute le socle vide. Il sonne encore tant que quelque chose porte sur son dos.
+> Dru — Je tenais les socles quand les caisses ont glissé derrière la cloison. Écoute celui-là.
 
 **1. Localiser.** Masque en main, où faire sonner à nouveau la note contre la cloison ?
 
@@ -40,7 +40,7 @@ La barre du plafond | Le socle creux contre la cloison | Le rideau de la veillé
 
 Preuve retenue · **Le socle creux contre la cloison**. Le socle suspendu se tait. Derrière la cloison, la caisse rend encore sa note sourde sous le doigt.
 
-**3. Ouvrir.** Tu veux rendre au premier porteur le crâne qu’Elya a enveloppé. Dans quelle caisse le rechercher ?
+**3. Ouvrir.** Pour retrouver l’étoffe marquée du premier porteur, quelle caisse Elya et Dru doivent-ils ramener du fond de la galerie ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -52,7 +52,7 @@ Preuve retenue · **La caisse cerclée de laiton**. Le laiton du cerclage renvoy
 
 **Issue 1 · Rejoindre le masque à la dépouille.** Dru replace le crâne sur son étoffe, marque du premier porteur en vue. Elya porte le masque aux proches de Niath pour leur veillée. Souvenir inscrit au mémorial · *Ruban de veille de Niath*.
 
-**Issue 2 · Laisser une dernière note à la galerie.** Le crâne retrouve sa marque de chasse. Avant qu’Elya ne reprenne le masque pour la veillée, Dru en retient la note qu’il fera entendre au passage des proches de Niath. Souvenir inscrit au mémorial · *Notation du chant d’essai*.
+**Issue 2 · Laisser une dernière note à la galerie.** Le crâne retrouve son étoffe et sa marque de chasse. Elya place un instant le masque entre les mains de Dru pour qu’il reprenne sa note. Elle le rapporte ensuite à la veillée. Quand les proches de Niath entrent dans la galerie, Dru fait sonner le socle. Souvenir inscrit au mémorial · *Notation du chant d’essai*.
 
 ### Mise en scène et production
 
@@ -78,7 +78,7 @@ Preuve retenue · **La caisse cerclée de laiton**. Le laiton du cerclage renvoy
 
 **Clan Ship · Baie médicale** · 20 à 28 min visées en scène complète. Ancre terrain `soins`. Identifiant de sauvegarde `regard-20`.
 
-**Découverte.** Khera relève le masque de Surh sur son drap mortuaire. Dix-neuf anneaux de brancard sont suspendus au mur de la baie. Sur la bande du soigneur, un autre souffle persiste derrière le dernier rideau.
+**Découverte.** À la baie de retour, Khera relève le masque de Surh sur son drap mortuaire et l’incline vers toi. Dix-neuf anneaux de brancard pendent au mur. Près de la rampe, l’humain que Surh avait affronté porte encore au poignet la sangle du soigneur. Sur la bande, un souffle persiste derrière le dernier rideau.
 
 **Porteur.** Surh, soigneur de bord.
 
@@ -86,8 +86,8 @@ Preuve retenue · **La caisse cerclée de laiton**. Le laiton du cerclage renvoy
 
 ### Ce que le masque a enregistré
 
-1. Dix-neuf brancards ont rejoint les anneaux du bord. Le dernier rouleau se coince sur la sangle de Surh. Une main humaine passe sous le rideau, tranche la sangle et libère le bras du soigneur.
-2. L’humain blessé repousse sa lame du plat de la main. Surh la dépose dans un bac. Avec le brin libre de sa propre sangle, il soulève les épaules de celui qui l’a dégagé.
+1. Du bord de la rampe, l’optique de Surh suit les dix-neuf brancards jusqu’aux anneaux de la baie. Le dernier rouleau coince sa sangle. Derrière le rideau de la rampe, l’humain blessé tend sa lame vers le brin qui serre le bras du soigneur. Le brin cède.
+2. Surh saisit le poignet armé. L’humain ouvre les doigts. Surh relâche son poignet et l’homme écarte la lame du plat de la main. Le soigneur la fait glisser dans le bac de la rampe et soulève le blessé avec le brin libre, jusqu’à la couche sans anneau.
 3. L’optique s’incline au ras de la couche sans anneau. Dans la cuvette polie, le reflet du rideau gonfle à chaque expiration. La main du patient garde la sangle au poignet.
 
 **Indice au retrait du masque.** L’entaille fraîche relie deux gestes. L’ancien adversaire a libéré le bras du soigneur, puis Surh lui a passé la même sangle sous les épaules. Khera reconnaît le nœud de Surh.
@@ -118,17 +118,17 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Compter les anneaux au début de sa tournée | Fermer le rideau avant l’arrivée du corps | Recueillir la lame qu’Avo avait écartée
 
-Preuve retenue · **Recueillir la lame qu’Avo avait écartée**. Surh avait rangé la lame qu’Avo lui avait confiée après l’avoir libéré. Avo reprend ce qui lui appartient.
+Preuve retenue · **Recueillir la lame qu’Avo avait écartée**. Khera dépose le bac au bord de la rampe et se retire. Avo fait glisser vers lui la lame qu’il avait écartée devant Surh. Il la remet à sa ceinture.
 
 > Khera — Cette fois, c’est sa main qui a tenu Surh. Laisse-lui l’anneau.
 
-**Issue 1 · Inscrire Avo parmi les retours.** Avo montre sa poitrine, dit son nom et accroche son anneau à côté de celui de Surh. Le clan entend sous quel nom celui qui a dégagé le soigneur veut être connu. Souvenir inscrit au mémorial · *Empreinte de l’anneau d’Avo*.
+**Issue 1 · Inscrire Avo parmi les retours.** Avo presse l’anneau sur sa poitrine et dit son nom. Khera le répète en lui montrant la marque de Surh. Au dernier signe de l’humain, elle suspend l’anneau dans la baie. Avo sort par la rampe avec sa lame. Souvenir inscrit au mémorial · *Empreinte de l’anneau d’Avo*.
 
-**Issue 2 · Préserver l’identité du patient.** Avo retourne l’anneau, face lisse en vue. Khera montre aux proches de Surh le même brin tranché qui a porté les deux adversaires. Ils laissent la face lisse. Souvenir inscrit au mémorial · *Anneau sans inscription*.
+**Issue 2 · Préserver l’identité du patient.** Avo retourne l’anneau, face lisse en vue. Khera le laisse à cette place. L’humain dénoue lui-même le brin de Surh et le pose sur le bac avant de repartir par la rampe. Khera peut montrer aux proches exactement où sa lame a tranché. Souvenir inscrit au mémorial · *Anneau sans inscription*.
 
 ### Mise en scène et production
 
-**Décor.** Rang régulier de couchettes suspendues puis recoin derrière un rideau de récupération, accessible depuis l’allée de soins.
+**Décor.** Les dix-neuf couchettes portent des anneaux. Un rideau de récupération ferme l’entrée de la rampe. La couche sans anneau et le bac à lame se trouvent dans ce recoin, accessible avant les coursives.
 
 **Accessoires à placer**
 
@@ -139,12 +139,13 @@ Preuve retenue · **Recueillir la lame qu’Avo avait écartée**. Surh avait ra
 
 **Animations à produire**
 
-- La main du soigneur passe une sangle sous les épaules et se détend
-- Le patient effleure le bord de son nouvel anneau avant de choisir son témoignage
+- Surh interrompt son mouvement devant la lame puis engage sa sangle sous l’épaule blessée quand la lame est au fond du bac
+- Khera retire la main du bac avant qu’Avo n’y reprenne sa lame
+- Avo retourne l’anneau ou en presse la face marquée sur sa poitrine
 
 **Partition sonore.** Souffles distincts, froissement léger du rideau et choc amorti de la lame au fond du bac.
 
-**Prochaine scène de terrain.** Faire voir les dix-neuf anneaux et le rideau qui respire dans le reflet de la cuvette, son coupé. Préparer le geste d’Avo qui écarte la lame après avoir libéré Surh et le retournement de l’anneau qui lui permet de garder son nom.
+**Prochaine scène de terrain.** Placer la couche sans anneau, le rideau et le bac à lame au même bord de rampe. Vérifier le vingtième souffle dans le reflet, son coupé. Quand Khera s’écarte, Avo reprend lui-même la lame. Animer la sortie par la rampe dans les deux issues, avec l’anneau suspendu au nom d’Avo ou retourné face lisse.
 
 ## 21 · Les battements de la coque
 
@@ -194,7 +195,7 @@ Preuve retenue · **La poignée blanche du berceau**. Nem ramène le porteur à 
 
 > Irvak — Saïr a tenu cette poignée seule. Prends-la, je tiens la trappe.
 
-**Issue 1 · Graver les coups dans le berceau.** Le porteur frappe sa réponse de l’intérieur, et la relève grave les trois coups près de la lune fendue. Les pilotes pourront reconnaître ce signal dans ce berceau. Souvenir inscrit au mémorial · *Plaquette des trois coups*.
+**Issue 1 · Graver les coups dans le berceau.** Assis au bord de la trappe ouverte, le rescapé passe le bras à l’intérieur et répète ses trois coups sur la tôle. Depuis son siège, Irvak lève trois doigts en réponse. La relève grave la séquence près de la lune fendue. Souvenir inscrit au mémorial · *Plaquette des trois coups*.
 
 **Issue 2 · Rendre le crochet au survivant.** Le porteur suspend le crochet de Saïr à portée de la trappe. Au prochain arrimage, c’est lui qui guide la main de Nem jusqu’à la poignée. Souvenir inscrit au mémorial · *Inscription « Veille de Saïr »*.
 
@@ -234,7 +235,7 @@ Preuve retenue · **La poignée blanche du berceau**. Nem ramène le porteur à 
 2. Kei glisse la lamelle striée sous le pouce d’Ush. Dans le verre du sas se reflète sa seconde main, qui se pose sur le verrou. Le voyant passe au fixe.
 3. De biais dans le poli de la chaise, l’optique saisit la petite main de Kei qui presse deux fois le poignet du veilleur. Les doigts d’Ush quittent le verrou. La dernière image reste tournée vers la vitre close.
 
-**Indice au retrait du masque.** L’alarme couvre les voix. Le reflet du verrou montre la main de Kei déjà en place lorsque Ush lâche prise. La strie et les deux pressions forment le signe qu’ils s’étaient donné.
+**Indice au retrait du masque.** L’alarme couvre les voix. Le reflet du verrou montre la main de Kei déjà en place lorsqu’Ush lâche prise. La strie et les deux pressions forment le signe qu’ils s’étaient donné.
 
 ### Enquête et dénouements
 
@@ -268,7 +269,7 @@ Preuve retenue · **Donner deux pressions sur le poignet**. Kei referme la main 
 
 **Issue 1 · Inscrire les deux noms.** Kei entaille sa marque à la suite de celle d’Ush sur le dos de la chaise. À la prochaine relève, Rhel voit qui a porté le poids du verrou cette nuit-là. Souvenir inscrit au mémorial · *Relevé des deux marques de veille*.
 
-**Issue 2 · Confier les lamelles à la baie médicale.** Kei tend les lamelles à deux chasseurs encore sonnés par le retour. Pouce sur la strie, ils se passent la garde dans le vacarme de la baie. Souvenir inscrit au mémorial · *Paire de lamelles de veille*.
+**Issue 2 · Confier les lamelles à la baie médicale.** Kei suspend les deux lamelles au poste où elle prenait la relève d’Ush. Un veilleur les essaie les yeux sur la vitre. Il reconnaît la strie au pouce et donne les deux pressions à Kei. Alors seulement elle lui laisse le verrou. Souvenir inscrit au mémorial · *Paire de lamelles de veille*.
 
 ### Mise en scène et production
 
@@ -288,7 +289,7 @@ Preuve retenue · **Donner deux pressions sur le poignet**. Kei referme la main 
 
 **Partition sonore.** Bourdonnement médical écrêté, deux légers frottements de peau sous le bruit.
 
-**Prochaine scène de terrain.** Animer la relève des doigts et la réponse du poignet sans déplacer la caméra du siège. Une seconde lecture doit suffire à dénombrer les pressions.
+**Prochaine scène de terrain.** Depuis la chaise, cadrer le contact du pouce sur la lamelle striée puis les deux pressions au poignet. Ush et Kei se touchent du côté propre. La vitre peut en donner le reflet. À la relève, les deux mains doivent se partager le poids du verrou avant de se séparer.
 
 ## 23 · Le poids du faux trophée
 
@@ -340,7 +341,7 @@ Preuve retenue · **Le petit crâne noir sauvé de la chute**. Sous le petit cr�
 
 > Orak fait tinter la dent de métal — J’ai déjà entendu ce son en calant tes caisses.
 
-**Issue 1 · Exposer le crâne à sa vraie taille.** Tesh suspend le petit crâne à sa hauteur, au bout de son bâton de piste. Du doigt elle suit les trois entailles des nuits passées à reprendre sa proie. Souvenir inscrit au mémorial · *Empreinte des trois nuits de piste*.
+**Issue 1 · Exposer le crâne à sa vraie taille.** Tu tiens le petit socle à portée de Tesh. Elle y engage elle-même son bâton et y suspend le crâne. Du doigt, elle suit les trois entailles des nuits passées à reprendre sa proie. Le grand socle de Rauk reste vide. Souvenir inscrit au mémorial · *Empreinte des trois nuits de piste*.
 
 **Issue 2 · Conserver le gabarit à l’armurerie.** Tesh reprend son crâne noir. Orak réemploie le lest à l’armurerie et fait entendre aux préparateurs le son de la dent coulée. Souvenir inscrit au mémorial · *Empreinte en négatif de la dent*.
 
@@ -415,7 +416,7 @@ Preuve retenue · **La balise médiane de l’arc**. Le relais restitue un appel
 
 **Issue 1 · Présenter l’appel au conseil.** Yedra ouvre l’appel devant les pilotes assemblés. Ils replacent la marque de la meute à son dernier poste connu. La transmission s’y arrête. Souvenir inscrit au mémorial · *Carte du relais des absents*.
 
-**Issue 2 · Porter l’appel aux proches.** Les proches entendent d’abord les voix dans la coursive des couchettes. Chacun peut faire résonner une seconde fois la voix qu’il reconnaît. Ils gardent le relevé parmi eux. Souvenir inscrit au mémorial · *Empreinte privée du repère de Velh*.
+**Issue 2 · Porter l’appel aux proches.** Yedra laisse le tracé sur la table des pilotes et te confie la bande des voix. Dans la coursive des couchettes, les proches peuvent écouter une seconde fois celui qu’ils reconnaissent avant de ranger la bande parmi eux. Souvenir inscrit au mémorial · *Empreinte de l’appel retrouvé par Velh*.
 
 ### Mise en scène et production
 

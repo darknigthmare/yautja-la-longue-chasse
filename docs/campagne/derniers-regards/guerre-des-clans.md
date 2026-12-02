@@ -6,7 +6,7 @@
 
 **Korthas · Canyon des Deux Balises, refuge des porteurs** · 24 à 34 min visées en scène complète. Ancre terrain `CON-T09`. Identifiant de sauvegarde `regard-33`.
 
-**Découverte.** Selka apporte au passage le biomasque de Thorr, chef de ses porteurs. La seconde balise a vu passer des caisses vides. Ceux qui les attendaient s’en prennent aux gardiens du canyon.
+**Découverte.** À la seconde balise, Varr retient le sceau des gardiens du canyon. Ils ont laissé passer les caisses de Thorr sous leur marque et les convoyants les ont trouvées vides à l’arrivée. Selka t’apporte le biomasque de son chef. Elle sait ce que les porteurs tenaient sous les caisses.
 
 **Porteur.** Thorr, chef de portage.
 
@@ -22,7 +22,7 @@
 
 ### Enquête et dénouements
 
-> Varr — Je dois compter ce qui traverse.
+> Varr — C’est leur sceau sur le bois. Qu’avaient-ils sous les yeux quand ils ont laissé passer ces caisses ?
 
 **1. Retrouver.** Quelle pièce du convoi porte la preuve d’une évacuation ?
 
@@ -52,7 +52,7 @@ Preuve retenue · **Porte basse à deux encoches**. Selka retrouve les familles 
 
 **Issue 1 · Donner à Varr le compte des nattes.** Varr ajoute au passage des caisses une encoche par natte portée. Il rend aux gardiens du canyon leur sceau. Les noms des familles restent auprès de Selka. Souvenir inscrit au mémorial · *Empreinte du compte des nattes*.
 
-**Issue 2 · Donner la parole aux porteurs devant la balise.** Selka et les porteurs qui le désirent montrent comment ils détachaient les nattes. Le conseil reconnaît leur passage. Les enfants restent à couvert et l’emplacement du refuge reste aux porteurs. Souvenir inscrit au mémorial · *Tresse des porteurs témoins*.
+**Issue 2 · Accompagner Selka à la balise.** Selka noue une natte sous une caisse vide, puis refait le geste qui libère la charge à couvert. Les porteurs qui l’accompagnent en montrent les attaches usées. Devant le conseil, les gardiens reprennent leur sceau. Les familles gardent leur refuge. Souvenir inscrit au mémorial · *Tresse des porteurs témoins*.
 
 ### Mise en scène et production
 
@@ -150,7 +150,7 @@ Preuve retenue · **Le volet au poisson sans queue**. Khir gratte le limon là o
 
 **Korthas · Marché de la Poussière, salle d’arbitrage** · 20 à 29 min visées en scène complète. Ancre terrain `CON-T12`. Identifiant de sauvegarde `regard-35`.
 
-**Découverte.** Le biomasque de Shet arrive au Marché de la Poussière avec deux brassards de portage. Arra et Siin croyaient chacune avoir avancé une monture à Mor. Au prochain convoi, elles comptent toutes deux reprendre la même bête.
+**Découverte.** Avant le départ du convoi, Arra et Siin ont retenu la longe de la monture de Mor. Arra reconnaît sur les deux brassards le V de leur maison et réclame encore une charge. Siin porte son V à l’envers et se souvient d’avoir reçu Mor au retour. Les sœurs te tendent le biomasque de Shet, leur témoin.
 
 **Porteur.** Shet, arbitre itinérant.
 
@@ -166,7 +166,7 @@ Preuve retenue · **Le volet au poisson sans queue**. Khir gratte le limon là o
 
 ### Enquête et dénouements
 
-> Mor — Le bât a fait le retour sur son dos. Regarde où Shet a mis son pouce.
+> Mor — Siin tenait la longe quand j’ai déchargé. Arra, de quel côté portait-elle le V ?
 
 **1. Associer.** Quel brassard le premier plan attribue-t-il à Arra ?
 
@@ -190,7 +190,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Réunir les poignets portant les deux brassards | Compter les pièces de la bourse | Échanger leurs montures
 
-Preuve retenue · **Réunir les poignets portant les deux brassards**. Les entailles complètent le signe gravé sur la tablette. Les deux sœurs reconnaissent le même engagement. Mor garde la longe pour le prochain convoi.
+Preuve retenue · **Réunir les poignets portant les deux brassards**. Les deux V composent le glyphe de la tablette. Arra rapproche de sa propre main le poignet de sa sœur et reconnaît le signe de leur maison. Elle rend la longe à Mor pour le prochain convoi.
 
 > Arra — Montre-moi où son pouce a laissé de la couleur.
 
@@ -222,7 +222,7 @@ Preuve retenue · **Réunir les poignets portant les deux brassards**. Les entai
 
 **Korthas · Porte des Échos, salle d’écoute** · 23 à 33 min visées en scène complète. Ancre terrain `CON-T18`. Identifiant de sauvegarde `regard-36`.
 
-**Découverte.** La patrouille a trouvé Sorr mort, face contre la pierre, son biomasque appuyé au pavillon d’écoute. Elle ramène son corps et dépose le masque devant Dah. Un ordre prononcé avec sa voix aurait engagé deux clans dans une poursuite.
+**Découverte.** La patrouille ramène Sorr, trouvé mort face contre la pierre, et remet son biomasque à Dah. Les coureurs de son versant ont pris la crête à l’appel du messager. Ven, de l’autre clan, les a vus fondre sur les siens et les a fait courir avant le premier contact.
 
 **Porteur.** Sorr, messager de crête.
 
@@ -238,7 +238,7 @@ Preuve retenue · **Réunir les poignets portant les deux brassards**. Les entai
 
 ### Enquête et dénouements
 
-> Ven — Nous courions après sa voix. Lui ne courait plus.
+> Ven — J’ai vu leurs coureurs descendre sur nous. Je n’ai entendu Sorr qu’ici, dans ce pavillon.
 
 **1. Comparer.** Quelle répétition distingue une copie d’un ordre renouvelé ?
 
@@ -262,7 +262,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 La similitude des voix seule | La bouche immobile et le défaut de la plaque | Le dernier itinéraire de Ven
 
-Preuve retenue · **La bouche immobile et le défaut de la plaque**. Aux signes de Dah et de Ven, les coureurs rompent la poursuite. Ils ont entendu la voix copiée. La plaque garde encore le secret de la main qui l’a posée.
+Preuve retenue · **La bouche immobile et le défaut de la plaque**. Dah rappelle les coureurs de son versant. Ven attend de les voir rebrousser chemin avant d’aller arrêter les siens. Il reconnaît la voix de Sorr sur la plaque. Aucun des deux n’a vu qui l’a portée sur la crête.
 
 > Dah — Fais-moi entendre la cassure une seconde fois.
 

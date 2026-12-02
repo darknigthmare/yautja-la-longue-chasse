@@ -34,7 +34,7 @@ const challenges: Record<string, LookDuel | undefined> = {
     lastOpening: "Le brassard s’écarte. Le pilleur repart à l’assaut, lame en avant. Sa main armée dépasse du brassard.",
     outcomes: [
       { ending: 0, lastAction: "Riposter à la seconde attaque", closeAction: "Rengainer devant Vess" },
-      { ending: 1, lastAction: "Désarmer le pilleur", event: "La lame tombe. Le pilleur ouvre les mains. Mara sort de derrière le camion.",
+      { ending: 1, lastAction: "Désarmer le pilleur", event: "La lame tombe. Le pilleur ouvre les mains. Mara attend derrière la portière.",
         closeAction: "Rengainer et laisser Mara approcher" },
     ],
   },

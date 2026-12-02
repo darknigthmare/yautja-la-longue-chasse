@@ -5512,7 +5512,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   );
 
   return (
-    <LastLooksContext.Provider value={{ ledger: save.lastLooks, commit: commitLastLook, playSound: playGameplaySound }}>
+    <LastLooksContext.Provider value={{ ledger: save.lastLooks, commit: commitLastLook, playSound: playGameplaySound,
+      effectsLevel: save.settings.masterVolume * save.settings.effectsVolume }}>
     <main
       ref={gameShellRef}
       className="game-shell"

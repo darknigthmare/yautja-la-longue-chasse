@@ -6,7 +6,7 @@ Examiner les traces pendant le voyage actif dans la branche temporelle indiquée
 
 **Warp W-01 · quais et corniche du fjord** · 20 à 30 min visées en scène complète. Ancre terrain `W-01`. Identifiant de sauvegarde `regard-25`.
 
-**Découverte.** Au jusant, un biomasque apparaît dans une nasse sous les quais. Deux traits de sel traversent sa visière. Une fibre du harnais de Khejj reste tendue entre la nasse et un pieu. Sanna a déjà rangé sa barque le long du quai.
+**Découverte.** Au jusant, Alrek frappe deux fois le pieu depuis ton côté du quai. Il vient de voir le biomasque de Khejj choir dans une nasse, à quelques pas de là. Tu le dégages par sa jugulaire encore mouillée. Deux traits de sel traversent la visière. Une fibre du harnais reste tendue pendant que Sanna accoste.
 
 **Porteur.** Khejj, éclaireur du fjord.
 
@@ -18,7 +18,7 @@ Examiner les traces pendant le voyage actif dans la branche temporelle indiquée
 2. Entre deux pieux apparaît une main qui lève un aviron dans la poche d’air. Le fil du harnais tire un bout de nasse en travers de sa hampe. Derrière, Sanna ramène déjà sa barque.
 3. Khejj lève le regard. Au-dessus de la fente, les deux volets de la lanterne encadrent la corniche. L’eau recouvre l’optique et la ligne se tend.
 
-**Indice au retrait du masque.** L’aviron relie le pêcheur à une poche d’air. Le fil de Khejj l’entrave. Depuis la corniche, tu peux situer ce fil sous le quai pendant que Sanna manœuvre.
+**Indice au retrait du masque.** La fente sous la lanterne donne sur la poche d’air. Le sixième aviron y remue encore. Alrek garde le dernier pieu où il a vu Khejj remonter, tandis que tu cherches où son fil entrave la hampe.
 
 ### Enquête et dénouements
 
@@ -48,7 +48,7 @@ L’aviron dressé | Le filet lâche | La lanterne éteinte
 
 Preuve retenue · **L’aviron dressé**. Tu décroches le fil yautja. À présent libre de pivoter, l’aviron porte le pêcheur vers la barque. Sanna le hisse à bord.
 
-> Alrek, par liaison de masque — Deux volets. Sous le pieu de gauche, je vois ton fil.
+> Alrek, par liaison de masque — Le fil sort de la nasse, sous le pieu de gauche. D’ici, la barque me cache la main.
 
 **Issue 1 · Effacer les traces du seuil.** À couvert, tu retires les fibres du harnais jusque sur la corniche, puis tu franchis le seuil avec le masque. En contrebas, Sanna enveloppe le pêcheur dans une toile. Souvenir inscrit au mémorial · *Relevé de la lanterne*.
 
@@ -79,7 +79,7 @@ Preuve retenue · **L’aviron dressé**. Tu décroches le fil yautja. À prése
 
 **Warp W-03 · port des Caraïbes, chaloupe** · 17 à 26 min visées en scène complète. Ancre terrain `W-03`. Identifiant de sauvegarde `regard-26`.
 
-**Découverte.** Dans le coffre d’une chaloupe, tu dégages le biomasque de Vashu d’un lambeau de voile. À quai, un marin s’apprête à jeter un registre à la mer. Hek guette la barque de la commise qui passait déjà ici avant la venue des chasseurs.
+**Découverte.** La chaloupe roule encore contre le pieu que Hek vient de l’entendre heurter. Sous un lambeau de voile, tu dégages le biomasque de Vashu resté dans son coffre. À quai, un marin se penche pour jeter un registre. Hek, à couvert, te montre la voile d’Inés qui revient vers le banc.
 
 **Porteur.** Vashu, lecteur de routes.
 
@@ -91,7 +91,7 @@ Preuve retenue · **L’aviron dressé**. Tu décroches le fil yautja. À prése
 2. La main d’Inés reprend le feuillet. Elle replie le coin supérieur en triangle et glisse la page sous le banc ébréché. [Image 2](../../../public/game/last-looks/regard-26-2.webp)
 3. La chaloupe heurte un pieu. De l’eau monte devant la visière. Vashu pousse le registre vide vers le quai pendant que le feuillet reste au sec. [Image 3](../../../public/game/last-looks/regard-26-3.webp)
 
-**Indice au retrait du masque.** Inés a préparé sa feuille et son rendez-vous avant l’arrivée du clan. Le registre poussé à quai est vide. Pour rendre le feuillet à la route qu’elle lui avait choisie, il faut d’abord le distinguer du leurre.
+**Indice au retrait du masque.** Inés avait déjà plié puis caché le feuillet quand la chaloupe a heurté le pieu. Le registre poussé vers le quai n’a plus cette page. Sous le banc, son abri est encore sec.
 
 ### Enquête et dénouements
 
@@ -113,7 +113,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Éclairer la tranche du livre | Poser la page sur une planche | Lever la feuille devant le soleil
 
-Preuve retenue · **Lever la feuille devant le soleil**. Au soleil rasant, onze empreintes ressortent entre les lignes. Depuis l’autre bord de la chaloupe, le passeur d’Inés reconnaît aussi la marque du rendez-vous.
+Preuve retenue · **Lever la feuille devant le soleil**. Le feuillet levé dépasse de la voile qui te cache. Onze empreintes apparaissent à contre-jour. Depuis l’autre bord, le passeur reconnaît le dernier signe et désigne à Inés le mouillage qu’ils avaient choisi.
 
 **3. Replier.** Le passeur d’Inés reconnaît son signal depuis l’autre bord de la chaloupe. Quel geste restituer avant de te retirer à couvert ?
 
@@ -121,13 +121,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Déchirer la marge basse | Plier le coin supérieur en triangle | Retourner le registre sur le banc
 
-Preuve retenue · **Plier le coin supérieur en triangle**. En retrouvant le triangle à sa place, le passeur présente le coin plié à Inés. Elle monte à bord et mène la chaloupe au rendez-vous qu’elle avait fixé.
+Preuve retenue · **Plier le coin supérieur en triangle**. Tu replaces le coin plié au bord du banc et retires la main. De l’autre côté de la voile, le passeur montre le triangle à Inés. Elle le reconnaît et amène son embarcation bord à bord.
 
 > Hek, dans ton masque — Sa voile approche. Garde le banc entre elle et toi.
 
-**Issue 1 · Remettre le feuillet à la commise.** Sous le banc convenu, Inés reprend le feuillet. Elle choisit avec les proches quels noms dire au port. Pendant que le passeur écarte la chaloupe du quai, tu ramènes le biomasque à Hek. Souvenir inscrit au mémorial · *Empreinte du coin plié*.
+**Issue 1 · Remettre le feuillet à la commise.** Tu laisses le feuillet sous le banc convenu. Inés l’y reprend et gagne le rendez-vous pour décider avec les proches quels noms dire au port. Quand la chaloupe s’écarte, tu rejoins Hek et franchis le seuil avec le masque. Souvenir inscrit au mémorial · *Empreinte du coin plié*.
 
-**Issue 2 · Faire lire les noms derrière la voile.** Tu glisses le feuillet dans la main du passeur derrière la voile. Il rejoint Inés et, à sa demande, lit les onze noms aux proches à l’abri des regards. Tu repars avec le biomasque. Inés garde la main sur le leurre. Souvenir inscrit au mémorial · *Onze nœuds sur un fil de voile*.
+**Issue 2 · Faire lire les noms derrière la voile.** Tu glisses la page dans le pli de la voile, là où le passeur vient de poser deux doigts, puis retires la main. Il recueille le feuillet et rejoint Inés au rendez-vous. Derrière la voile baissée, c’est lui qu’elle charge de lire les onze noms aux proches. Hek couvre ton retour à pied avec le masque. Souvenir inscrit au mémorial · *Onze nœuds sur un fil de voile*.
 
 ### Mise en scène et production
 
@@ -153,7 +153,7 @@ Preuve retenue · **Plier le coin supérieur en triangle**. En retrouvant le tri
 
 **Warp W-04 · sentier des Grandes Plaines** · 21 à 29 min visées en scène complète. Ancre terrain `W-04`. Identifiant de sauvegarde `regard-27`.
 
-**Découverte.** Tarrek est mort dans les hautes herbes. Son biomasque retient une corne brisée et un bout de tresse rouge, identique à la ligature de son harnais. Deux passages se croisent sous ses genoux.
+**Découverte.** Dans les hautes herbes, Esh couvre le corps de Tarrek de sa cape. Son biomasque retient une corne brisée et un bout rouge arraché au harnais. La boue remonte encore dans les petites empreintes derrière lui. De l’autre côté du saule, les sabots des adultes reprennent.
 
 **Porteur.** Tarrek, lecteur des troupeaux.
 
@@ -193,13 +193,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Retour vers la crête | Passage couché vers l’eau | Trace des grands sabots
 
-Preuve retenue · **Passage couché vers l’eau**. Tu restes en amont du passage. Le jeune gagne l’eau et répond à l’appel d’un adulte. Ona voit leurs deux traces se rejoindre. À couvert, Esh repasse le seuil avec le corps et le harnais de Tarrek. Tu gardes son masque et le brin que tu viens de dégager.
+Preuve retenue · **Passage couché vers l’eau**. Tu restes au-dessus du sentier. Le jeune gagne l’eau et répond à l’appel d’un adulte. Du côté d’Ona, les deux pistes se rejoignent. À couvert derrière la crête, Esh franchit le seuil avec le corps et le harnais de Tarrek. Tu gardes son masque et la tresse.
 
 > Esh, dans la liaison du masque — Son harnais s’effiloche à cet endroit. Regarde sur la petite corne.
 
-**Issue 1 · Faire constater le passage à Ona.** Tu t’écartes avec le masque et la ligature. Depuis le saule, Ona suit des yeux le jeune jusqu’à l’adulte et fait signe aux siens. Esh reproduit le nœud défait sur un brin du clan. Souvenir inscrit au mémorial · *Tresse dénouée du passage d’Ona*.
+**Issue 1 · Faire constater le passage à Ona.** Tu te retires du saule. Ona suit du regard le jeune jusqu’à l’adulte et désigne leurs deux pistes aux siens. Quand le groupe s’éloigne, tu regagnes le seuil avec le masque et la ligature. Au retour, Esh refait le nœud de Tarrek sur un brin du clan. Souvenir inscrit au mémorial · *Tresse dénouée du passage d’Ona*.
 
-**Issue 2 · Rendre la corne à la terre.** Tu réunis les deux éclats de corne au pied du saule et reprends la tresse de Tarrek. Quand la meute demande à voir sa prise, tu ouvres ta paume vide. Esh leur montre l’endroit où les petites traces rejoignent les grandes. Tu emportes la tresse et le biomasque au seuil. Souvenir inscrit au mémorial · *Empreinte de la petite corne*.
+**Issue 2 · Rendre la corne à la terre.** Tu réunis les deux éclats de corne dans la terre au pied du saule, puis repasses le seuil avec le masque et la tresse. Devant les chasseurs qui attendent Tarrek, tu montres la ligature effilochée et ouvres l’autre main. Esh reprend la tresse et l’ajuste au harnais qu’elle a ramené. Souvenir inscrit au mémorial · *Empreinte de la petite corne*.
 
 ### Mise en scène et production
 
@@ -226,7 +226,7 @@ Preuve retenue · **Passage couché vers l’eau**. Tu restes en amont du passag
 
 **Warp W-05 · aérodrome de 1942** · 22 à 32 min visées en scène complète. Ancre terrain `W-05`. Identifiant de sauvegarde `regard-28`.
 
-**Découverte.** Un fragment d’aile pend au-dessus de l’ancre Warp. Dans son harnais l’éclaireur Jorv a laissé un masque filmant le sol de travers.
+**Découverte.** Avant de franchir le seuil, Thal avait envoyé Jorv reconnaître les ailes qui passaient au-dessus de l’ancre. Un fragment de toile pend encore devant l’ouverture. Tu dégages le biomasque de son harnais. Depuis la piste, on entend Mae appeler son machiniste.
 
 **Porteur.** Jorv, guetteur aérien.
 
@@ -260,15 +260,15 @@ Option 1 | Option 2 | Option 3
 
 Preuve retenue · **À la lettre O blanche**. Mae reconnaît la lettre depuis sa piste et aperçoit une main sous le bâti.
 
-**3. Dégager.** Le machiniste peut ramper sous ce qui battait librement sur l’enregistrement. Quelle partie lui indiquer ?
+**3. Dégager.** À travers le O, le machiniste voit la main de Mae. De quelle pièce peut-elle soulever le bord pour lui ouvrir une sortie ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 La manche en toile | La traverse rigide | Le poteau peint
 
-Preuve retenue · **La manche en toile**. Mae soulève la toile. Le machiniste rampe vers elle, les mains vides. Depuis l’ombre de l’aile, tu peux reprendre le masque de Jorv.
+Preuve retenue · **La manche en toile**. Mae soulève la toile. Le machiniste rampe vers elle, les mains vides. Tu recules sous l’aile avec le biomasque de Jorv.
 
-> Thal — Ton ombre reste au sol. La mienne a pris l’air.
+> Thal — J’attendais le passage de deux ailes avant d’engager le seuil. Qu’est-ce que Jorv a vu décoller ?
 
 **Issue 1 · Laisser Mae achever le dégagement.** À couvert, tu repasses le seuil avec le masque. Mae et son machiniste étayent ensemble le bâti qui menaçait de retomber. Souvenir inscrit au mémorial · *Croquis de l’abri en toile*.
 

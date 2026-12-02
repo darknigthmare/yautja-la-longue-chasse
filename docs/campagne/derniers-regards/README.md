@@ -27,7 +27,7 @@ Dans la version longue de *Aliens vs. Predator: Requiem* (2007), Wolf arrive sur
 
 Les quarante porteurs, leurs histoires et les rites de restitution de ce cycle sont une création du jeu. Pour chaque plan, placer l’objectif au point d’attache du masque. Si la main le dépose, l’horizon bascule avec elle. Une fois posé, le masque garde son axe jusqu’au prochain contact. Une présence dans le dos peut s’entendre ou apparaître dans un reflet. Le joueur doit pouvoir désigner le son, la trace, le geste ou la surface qui lui a permis de conclure. Chaque révélation qui dépasse ce champ revient à un témoin ou à une preuve trouvée après le retrait.
 
-Le corps d’un congénère et ses trophées gardent leur identité. La preuve peut disculper un animal, faire entendre un captif, attribuer une prise à son propriétaire ou justifier un duel devant témoins. Le pilleur de l’Okavango peut tomber au cours de son second assaut ou être désarmé. Dans les Carpates, Rolk répond devant les siens de la prise de Tarvek. Éda peut indiquer où elle a vu le vol depuis sa scierie. Dans la quête 40, le dernier choix appartient à Rel, qui peut faire inscrire son service ou raconter lui-même son geste en gardant sa rature.
+Le corps d’un congénère et ses trophées gardent leur identité. La preuve peut disculper un animal, faire entendre un captif, attribuer une prise à son propriétaire ou justifier un duel devant témoins. Vess reconnaît son frère avant le combat. Le joueur ouvre le même défi dans les deux issues. Quand le brassard dévie et que la lame revient, il peut riposter ou désarmer le pilleur. Dans les Carpates, Rolk répond devant les siens de la prise de Tarvek. Éda peut indiquer où elle a vu le vol depuis sa scierie. Dans la quête 40, le dernier choix appartient à Rel, qui peut faire inscrire son service ou raconter lui-même son geste en gardant sa rature.
 
 Les gestes d’honneur, les décisions propres à ce clan et leurs références sont détaillés pour chaque quête. [Relecture des 40 quêtes](relecture-lore.md)
 
@@ -53,6 +53,10 @@ Dix-huit images fixes originales donnent trois plans distincts à chacune de ces
 | 23 · Le poids du faux trophée | La dent qui reflète la forge, la rondelle sur l’établi de Tesh, le petit crâne sauvé de la chute. | Examiner quatre dents, comparer leur éclat et leur timbre, relever l’empreinte de la quatrième pour atteindre le moule de transport. |
 | 26 · Le registre à contre-jour | La main humaine qui tient la page devant Vashu, le coin plié sous le banc, la chaloupe qui heurte le pieu. | Incliner le papier pour relever les onze empreintes. La lecture des noms appartient au passeur ou à la commise. La fenêtre va de 65° à 85°. Confirmer le relevé avant de tester le pli. |
 | 37 · La dent manquante du contrepoids | Le creux poli, la dent qui tombe, la marque en croissant. | Sur un établi, essayer la dent en trois positions près d’un gant vide. Rhi peut ensuite rapprocher sa cicatrice du dernier plan de Korr. |
+
+### Reconnaître un appel copié au ponton
+
+Aux Sundarbans, Orrek risque de répondre à une imitation de sa guetteuse. Après le retrait du masque, orienter le sien vers le banc de la barque, les racines ou l’osier du casier. Chaque poste fournit deux instants successifs. Le calage du cri d’oiseau sur la neuvième goutte se répète à l’identique sous le banc. Aux racines, deux secousses de gorge font place à une expiration plus longue. Le contact sous la natte révélera ensuite qui respire. Cinq sons originaux et leurs légendes donnent les mêmes indices. La comparaison se fait au rythme du joueur. [Scène des Sundarbans](terre.md#07--le-batelier-sans-ombre)
 
 ### Défendre l’honneur en duel
 

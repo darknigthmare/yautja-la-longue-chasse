@@ -7,6 +7,7 @@ import { lastLooksFieldSite } from "./systems/lastLooksFieldSites";
 import { LastLooksDuel } from "./LastLooksDuel";
 import { lastLookDuel } from "./systems/lastLooksDuels";
 import styles from "./LastLooksPanel.module.css";
+import { LastLooksListening } from "./LastLooksListening";
 import { LastLooksMirrorEvidence } from "./LastLooksMirrorEvidence";
 import { LastLooksCounterweight } from "./LastLooksCounterweight";
 import { LastLooksHookImprint } from "./LastLooksHookImprint";
@@ -162,7 +163,9 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
           {stepIndex === 0 && <blockquote>{quest.dialogue[0]}</blockquote>}
           {!archive && <>{isSurvey && !located ? <LitterSignal onLocated={() => {
             setLocated(true); setMessage("Trois chocs. Une main vous répond sous le plateau.");
-          }} /> : quest.id === "regard-06" && stepIndex === 1
+          }} /> : quest.id === "regard-07" && stepIndex === 0
+            ? <LastLooksListening onLocated={() => change("trail", quest.steps[0].feedback)} />
+            : quest.id === "regard-06" && stepIndex === 1
             ? <LastLooksMirrorEvidence onIdentified={() => change("proof", quest.steps[1].feedback)} />
             : quest.id === "regard-15" && stepIndex === 1
             ? <LastLooksHookImprint onFit={() => change("proof", quest.steps[1].feedback)} />
@@ -179,7 +182,7 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
               else setMessage("Cette piste ne concorde pas avec le relevé. Vous pouvez revoir les trois fragments.");
             }}>{option}</button>)}</div>}</>}
         </>}
-        {phase === "verdict" && <><h3>Quel geste ferez-vous devant le témoin&nbsp;?</h3><blockquote>{quest.dialogue[1]}</blockquote>
+        {phase === "verdict" && <><blockquote>{quest.dialogue[1]}</blockquote>
           {!archive && (duel
             ? <LastLooksDuel duel={duel} onClaim={index => change(index === 0 ? "first-ending" : "second-ending")} />
             : challenge?.challengeAction
