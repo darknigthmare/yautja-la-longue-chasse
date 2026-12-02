@@ -13,13 +13,14 @@ const visibility = renderer.load('app/game/systems/homeworldResidentVisibilityV1
 const civic = renderer.load('app/game/systems/homeworldCivicWorldV80.ts');
 const geometry = renderer.load('app/game/systems/homeworldGeometryV64.ts');
 const actors = api.HOMEWORLD_STREET_CONTACTS_V100;
+const posts = renderer.load('app/game/systems/homeworldCapitalPopulationV115.ts');
 const context = (contact, seconds = 0) => {
   const pose = world.homeworldResidentPoseV77(contact, seconds);
-  return { actor: { x: pose.x, y: pose.y + 40 }, levelId: contact.levelId, seconds };
+  return { actor: posts.homeworldCapitalPostV115(contact.id)?.approach ?? { x: pose.x, y: pose.y + 40 }, levelId: contact.levelId, seconds };
 };
 
-test('V100: sixteen existing drawn people have a real supported approach, without admitting rejected candidates or modifying their identities', () => {
-  assert.equal(actors.length, 16);
+test('V100: twenty-two accepted drawn people have a real supported approach, without admitting rejected candidates or modifying their identities', () => {
+  assert.equal(actors.length, 22);
   assert.deepEqual(actors, urban.HOMEWORLD_URBAN_EXTRAS_V78);
   const before = JSON.stringify(actors);
   for (const contact of actors) {
@@ -53,13 +54,13 @@ test('V100: contact positions follow the same moving and waiting source as the r
     for (const seconds of [0, 2, 7, 13, 23, 41, 67]) {
       const pose = world.homeworldResidentPoseV77(contact, seconds);
       phases.add(pose.phase); moved ||= pose.x !== first.x || pose.y !== first.y;
-      assert(api.homeworldStreetConversationV100(contact, 'rhythm', seconds, true).startsWith(pose.phaseLabel));
+      assert(api.homeworldStreetConversationV100(contact, 'rhythm', seconds, true).startsWith(contact.speed === 0 ? 'Poste de travail' : pose.phaseLabel));
       const at = context(contact, seconds);
       if (!visibility.homeworldResidentOccludedV100(contact.levelId, pose) && civic.homeworldCivicWalkableV80(at.levelId, at.actor))
         assert.equal(api.homeworldStreetContactReachedV100(contact.id, at), contact);
     }
-    assert(moved, contact.id);
-    assert(phases.size >= 2, contact.id);
+    if (contact.speed === 0) { assert.equal(moved, false, contact.id); assert.equal(phases.size, 1, contact.id); }
+    else { assert(moved, contact.id); assert(phases.size >= 2, contact.id); }
   }
 });
 

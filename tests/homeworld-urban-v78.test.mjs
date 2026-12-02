@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {homeworldQaModelV64} from '../scripts/homeworld-qa-model-v64.mjs';
-const api=homeworldQaModelV64(process.cwd(),['homeworldWorldV77.ts','homeworldGeometryV64.ts','homeworldIdentityV72.ts','homeworldUrbanLayoutV78.ts','homeworldStreetModulesV78.ts','homeworldUrbanPopulationV78.ts','homeworldUrbanNavigationV78.ts','homeworldUrbanFacadesV78.ts','homeworldUrbanCodexV78.ts','homeworldAuthoredLotsV81.ts','homeworldCity.ts']);
+const api=homeworldQaModelV64(process.cwd(),['homeworldWorldV77.ts','homeworldGeometryV64.ts','homeworldIdentityV72.ts','homeworldUrbanLayoutV78.ts','homeworldStreetModulesV78.ts','homeworldUrbanPopulationV78.ts','homeworldUrbanNavigationV78.ts','homeworldUrbanFacadesV78.ts','homeworldUrbanCodexV78.ts','homeworldAuthoredLotsV81.ts','homeworldCity.ts','homeworldCapitalPopulationV115.ts']);
 const body={halfWidth:24,halfDepth:14};
 const npcAdditions=JSON.parse(readFileSync('app/game/data/homeworldNpcAdditionsV84.json','utf8'));
 test('authored V81 court density preserves whole native assets and every refused candidate',()=>{
@@ -48,11 +48,11 @@ test('same legacy motor walks continuously into genuinely added port court suppo
  assert.equal(api.homeworldUrbanTerrainV78('0',actor,body),true);
  const stopped=api.stepHomeworldUrbanActorV78(actor,{moveX:1,climb:1,jumpPressed:false},0,'0');assert.equal(stopped,actor);
 });
-test('all 18 original courtyard and V84 attendant candidates retain their personas, with 16 safe routines and both explicit refusals',()=>{
+test('original courtyards retain their personas with ten supported fixed work posts and both explicit refusals',()=>{
  assert.equal(npcAdditions.urban.length,4);
  assert.equal(api.HOMEWORLD_URBAN_EXTRA_CANDIDATES_V78.filter(r=>r.id.startsWith('urban-v78:extra:')).length,14);
- assert.equal(api.HOMEWORLD_URBAN_EXTRA_CANDIDATES_V78.length,14+npcAdditions.urban.length);
- assert.equal(api.HOMEWORLD_URBAN_EXTRAS_V78.length,16);
+ assert.equal(api.HOMEWORLD_URBAN_EXTRA_CANDIDATES_V78.length,14+npcAdditions.urban.length+6);
+ assert.equal(api.HOMEWORLD_URBAN_EXTRAS_V78.length,22);
  assert.deepEqual(api.HOMEWORLD_URBAN_EXTRA_REJECTIONS_V78,[
   {id:'urban-v78:extra:lower-1',reason:'urban-v78:lower-work-north:pending-facade'},
   {id:'urban-v78:extra:lower-4',reason:'urban-v78:lower-halt-west:pending-facade'},
@@ -68,15 +68,17 @@ test('all 18 original courtyard and V84 attendant candidates retain their person
  for(const seed of npcAdditions.urban){
   const resident=api.HOMEWORLD_URBAN_EXTRAS_V78.find(r=>r.id===seed.id);
   assert(resident,seed.id+' source attendant remains present');
-  assert.equal(resident.levelId,seed.levelId);assert.deepEqual(resident.path,seed.path);
+  assert.equal(resident.levelId,seed.levelId);const post=api.homeworldCapitalPostV115(seed.id);assert(post);assert.deepEqual(resident.path,[post.point,post.point]);assert.equal(resident.speed,0);assert.equal(resident.role,seed.label);
   assert.equal(api.homeworldUrbanExtraRoleV78(resident),seed.fallbackRole);
  }
  const oldIds=new Set(api.HOMEWORLD_RESIDENTS_V77.map(r=>r.id));
  for(const r of api.HOMEWORLD_URBAN_EXTRAS_V78){
-  assert(oldIds.has(r.sourceResidentId));assert(!oldIds.has(r.id));
+  assert(!oldIds.has(r.id));
+  if(r.id.startsWith('capital-v115:')){assert.equal(r.sourceResidentId,r.id);assert.equal(r.civilianRole,api.homeworldCapitalPostV115(r.id).fallbackRole);}
+  else assert(oldIds.has(r.sourceResidentId));
   assert.equal(r.interactive,false);assert.equal(r.saveVisit,false);assert.equal(r.solid,false);
   const source=api.HOMEWORLD_RESIDENTS_V77.find(s=>s.id===r.sourceResidentId);
-  assert.equal(api.homeworldUrbanExtraRoleV78(r),api.homeworldResidentRoleV72(source));
+  if(source)assert.equal(api.homeworldUrbanExtraRoleV78(r),api.homeworldResidentLegacyRoleV72(source));
   for(let t=0;t<=60;t+=.25){const p=api.homeworldResidentPoseV77(r,t);assert(api.homeworldUrbanWalkableV78(r.levelId,p,{halfWidth:36,halfDepth:26}));}
  }
  assert.equal(api.HOMEWORLD_RESIDENTS_V77.length,98);

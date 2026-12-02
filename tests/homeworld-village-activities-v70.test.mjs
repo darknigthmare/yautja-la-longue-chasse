@@ -98,7 +98,7 @@ test('runtime local services preserve youth rendering and never call the contrac
   assert.match(source, /youthWelcome \? HOMEWORLD_YOUTH_PLATE_V69 : homeworldHeroPlate/);
   assert.match(source, /youthWelcome \? HOMEWORLD_YOUTH_PLATE_V69\.physicalHeight : 100/);
   assert.match(source, /contractsValue\?: unknown/); assert.match(source, /contractRegionNarrativesV70\(props\.contractsValue/);
-  assert.match(source, /interact: !activity && !villageResident/);
+  assert.match(source, /interact: !activity && !specialist && !villageResident && confirm/);
   const choices = source.slice(source.indexOf('data-village-activity-choice-v70'), source.indexOf('data-village-service-route-v70'));
   assert.match(choices, /stepVillageActivityV70/); assert.doesNotMatch(choices, /onFieldEvent|onCheckpoint|greeted|eventReceipts/);
 });

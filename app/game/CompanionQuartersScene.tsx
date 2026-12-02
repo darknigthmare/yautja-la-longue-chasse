@@ -37,9 +37,17 @@ export function companionQuarterSocket(site: 'personal' | 'clan', berth: number)
   return site === 'personal' ? { x: 600, y: 20, width: 350, height: 180 }
     : { x: 300 + Math.floor(berth / 6) * 410, y: 470, width: 310, height: 210 };
 }
-export function companionMedicalSocket(site: 'personal' | 'clan', id: string) {
-  return site === 'personal' ? { x: id === 'karhek' ? 420 : 780, y: 20 }
-    : { x: id === 'karhek' ? 260 : 650, y: 470 };
+export function companionMedicalSocket(site: 'personal' | 'clan', id: string, patientIds: readonly string[] = [id]) {
+  // At most four installed personal residents or five field hunters can need
+  // this gallery. Place the actual patients rather than treating every ally
+  // other than Ka’rhek as the same second person.
+  const index = Math.max(0, patientIds.indexOf(id));
+  const count = Math.max(1, patientIds.length);
+  const first = site === 'personal' ? 310 : 270;
+  const last = site === 'personal' ? 890 : 960;
+  return { x: count === 1 ? (first + last) / 2 : first + (last - first) * index / (count - 1),
+    y: site === 'personal' ? 20 : 470, width: 160,
+    labelTop: -(site === 'personal' ? 147 : 168) - 96 };
 }
 const point = (site: 'personal' | 'clan', x: number, y: number) => site === 'personal'
   ? { x, y: 240 + projectShipInterior25d({ x, y }).y } : { x, y };
@@ -52,26 +60,41 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
 }) {
   const entries = useMemo(() => companionResidencePresence(save, site === 'personal'
     ? { kind: 'personal', shipId } : { kind: 'clan', shipId: 'avp-predator-mothership' }), [save, site, shipId]);
+  const patients = entries.filter(entry => entry.avatarVisible && entry.location === 'medical' &&
+    !isResidentHoundIdV147(entry.id) && entry.avatarRoomId === roomId && !suppressedAvatarIds.includes(entry.id))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const patientIds = patients.map(entry => entry.id);
   return <>{entries.filter(entry => entry.quarterVisible && entry.roomId === roomId).map(entry => {
     const socket = companionQuarterSocket(site, entry.installation.berth);
     const position = point(site, socket.x, socket.y);
     const art = quarterArt[entry.installation.module];
+    const reservedForCare = entry.location === 'medical' && !isResidentHoundIdV147(entry.id);
     return <div key={`quarter:${entry.id}`} className={styles.quarter} data-companion-module={entry.id} data-companion-hull={shipId}
       data-companion-host-kind={site} data-companion-location={entry.location} data-companion-berth={entry.installation.berth}
+      data-companion-module-status={reservedForCare ? 'reserved-during-care' : undefined}
+      aria-label={reservedForCare ? `${entry.definition.name} · alcôve réservée pendant les soins` : undefined}
       style={{ left: position.x, top: position.y, zIndex: site === 'personal' ? 30 : 470 }}>
       <span className={styles.gallery} aria-hidden="true" style={{ width: socket.width + 28 }} />
       {art && <NativeBitmap asset={art} width={socket.width} height={socket.height} />}
-      {entry.avatarVisible && entry.avatarRoomId === roomId && !suppressedAvatarIds.includes(entry.id) && <ResidentActor entry={entry} site={site} />}
-      <div className={styles.label}><strong>{entry.definition.name}</strong><span>{entry.definition.moduleLabel} · {locationLabel[entry.location]}</span></div>
+      {entry.avatarVisible && entry.avatarRoomId === roomId && (entry.location !== 'medical' || isResidentHoundIdV147(entry.id)) &&
+        !suppressedAvatarIds.includes(entry.id) && <ResidentActor entry={entry} site={site} />}
+      {reservedForCare
+        ? <div className={styles.reservedLabel} data-companion-reserved-label={entry.id}
+          style={{ top: -socket.height - 85 }}>Alcôve réservée</div>
+        : <div className={styles.label}><strong>{entry.definition.name}</strong><span>{entry.definition.moduleLabel} · {locationLabel[entry.location]}</span></div>}
     </div>;
   })}
-    {entries.filter(entry => entry.avatarVisible && entry.location === 'medical' && entry.avatarRoomId === roomId && entry.roomId !== roomId).map(entry => {
-      const socket = companionMedicalSocket(site, entry.id), position = point(site, socket.x, socket.y);
-      return <div key={`medical:${entry.id}`} className={styles.quarter} data-companion-medical={entry.id}
+    {patients.map(entry => {
+      const socket = companionMedicalSocket(site, entry.id, patientIds), position = point(site, socket.x, socket.y);
+      return <div key={`medical:${entry.id}`} className={`${styles.quarter} ${styles.medical}`} data-companion-medical={entry.id}
+        data-companion-medical-x={socket.x} data-companion-medical-y={socket.y}
         style={{ left: position.x, top: position.y, zIndex: site === 'personal' ? 31 : 471 }}>
-        <span className={styles.gallery} style={{ width: 190 }} aria-hidden="true" />
-        {!suppressedAvatarIds.includes(entry.id) && <ResidentActor entry={entry} site={site} />}
-        <div className={styles.label}><strong>{entry.definition.name}</strong><span>En soins · services suspendus</span></div>
+        <span className={styles.gallery} style={{ width: socket.width }} aria-hidden="true" />
+        <ResidentActor entry={entry} site={site} />
+        <div className={styles.label} data-companion-medical-label={entry.id}
+          style={{ top: socket.labelTop }} title={`${entry.definition.name} · En soins · services suspendus`}>
+          <strong>{entry.definition.name}</strong><span>En soins · indisponible</span>
+        </div>
       </div>;
     })}
   </>;

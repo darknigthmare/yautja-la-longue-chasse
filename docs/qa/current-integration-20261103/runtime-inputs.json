@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3014,
-  "bytes": 1299486946,
+  "files": 3083,
+  "bytes": 1350427215,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -335,8 +335,8 @@
     },
     {
       "path": "app/game/ClanShipInterior.tsx",
-      "bytes": 49194,
-      "sha256": "2e4974a688933c7f92419b72ff570363213c1f34850aad85ab63e2cf094ba7ba"
+      "bytes": 49200,
+      "sha256": "7423d293d63e1de85ea29234df591cc21632f9b9645ba2400b0f11b85d402b7f"
     },
     {
       "path": "app/game/ClanShipOperationsPanel.module.css",
@@ -675,13 +675,13 @@
     },
     {
       "path": "app/game/CompanionQuartersScene.module.css",
-      "bytes": 1042,
-      "sha256": "cd1dccabd39175a23d791daa78220109b0a000c4e05c97fbc82705aa544edfc3"
+      "bytes": 1586,
+      "sha256": "1239bc0163979ec508a548163b52200475666b10c3b8482b081972c0866d6ce8"
     },
     {
       "path": "app/game/CompanionQuartersScene.tsx",
-      "bytes": 7436,
-      "sha256": "abf27df4d82e404f716321c66be18cf8a40de1b450af96c53caf421121e93d0c"
+      "bytes": 8956,
+      "sha256": "38fe6084c14554d75997771831cf53ba314a58cc1f75978c5c347fa453ab45e6"
     },
     {
       "path": "app/game/CompanionResidencePanel.module.css",
@@ -1235,8 +1235,13 @@
     },
     {
       "path": "app/game/HomeworldCivilianV72.tsx",
-      "bytes": 3087,
-      "sha256": "29cdf4b7cf6ecd5f78ec3cf6a75e8671a92d896c4ffce624d6af37d6403ca686"
+      "bytes": 3229,
+      "sha256": "c17f2f291f6ea142d369702aaf33f942cbcd068ed7ff4ec3825f5eacff8d3c1d"
+    },
+    {
+      "path": "app/game/HomeworldClanNpcSpriteV115.tsx",
+      "bytes": 2358,
+      "sha256": "ed83fb994a3c224603d0477aca86bc63f54a2dc1c7ebe1a1635fc7daa4592195"
     },
     {
       "path": "app/game/HomeworldCntlipHostsV77.tsx",
@@ -1390,8 +1395,8 @@
     },
     {
       "path": "app/game/HomeworldNpcSpriteV84.tsx",
-      "bytes": 2405,
-      "sha256": "e6a069be9e16f09e63c254880e4d8d529757dd0e30386781539df150b13ef8bc"
+      "bytes": 2459,
+      "sha256": "6a7cda5b10dd00aa5f0123f42240e0fa322c8a85f2cfedc53e6660ceefb5c0af"
     },
     {
       "path": "app/game/HomeworldOutskirtsV71.module.css",
@@ -1455,13 +1460,13 @@
     },
     {
       "path": "app/game/HomeworldRegionV68.module.css",
-      "bytes": 6109,
-      "sha256": "2137e062937246c7fe7a0d51544c1c10bcda6989e62fed7033a8335d00685035"
+      "bytes": 6458,
+      "sha256": "3da06816abca1dd6964ea58f2fe59d9ea81d0913f090025d5d3609c7f23c4700"
     },
     {
       "path": "app/game/HomeworldRegionV68.tsx",
-      "bytes": 57976,
-      "sha256": "75adef6478878d17b38eb04416ad7ad554cc3d41ea431080ca0591ead04ae3ad"
+      "bytes": 62154,
+      "sha256": "a740c2fea89db53e083435c4bda68f1f9751bbbc8fc8cd78362153dbb2799270"
     },
     {
       "path": "app/game/HomeworldRegionalLoopM014.module.css",
@@ -1645,8 +1650,8 @@
     },
     {
       "path": "app/game/HomeworldWorldSceneV77.tsx",
-      "bytes": 27684,
-      "sha256": "9a7318a988e4662d9f3b8d2a53852e2e64507667b4b9ef71ef81b1082ae65a31"
+      "bytes": 27833,
+      "sha256": "5856ad4227f472f482b1d2b5623f545e1f9f4528f019be9042a686b8f5077cee"
     },
     {
       "path": "app/game/HomeworldYouthMotionV72.tsx",
@@ -3124,6 +3129,11 @@
       "sha256": "c23c46b23ee42e581050e47d48f84b74c9b22957d94f0f788a3dc101adaf069b"
     },
     {
+      "path": "app/game/data/homeworldClanCastingV115.json",
+      "bytes": 15793,
+      "sha256": "967b04f41dfd3104aba4e67eafd86897310ea1601ab9aca30f34f7d849ba1baa"
+    },
+    {
       "path": "app/game/data/homeworldConceptRefsV77.json",
       "bytes": 948,
       "sha256": "b6a782c3f558c250e34f346e87044632b382de3d1c849b0ea34b4467b230607e"
@@ -3232,6 +3242,11 @@
       "path": "app/game/data/homeworldNpcAdditionsV84.json",
       "bytes": 3323,
       "sha256": "7bbb19d2d539137dd96cbb7b77d175a8af5d11bb01bdf19eb10e2fdfe70b5897"
+    },
+    {
+      "path": "app/game/data/homeworldNpcCastV115.json",
+      "bytes": 22325,
+      "sha256": "1fc95850abcd16d777db8827091639cdb53f256ab1ebe29b70a3a7296ca786da"
     },
     {
       "path": "app/game/data/homeworldNpcCastV84.json",
@@ -4945,8 +4960,8 @@
     },
     {
       "path": "app/game/systems/clanShipInterior.ts",
-      "bytes": 18389,
-      "sha256": "4f8cbf8512dd88e19d36659d73a560615ce48cb13ae2498304372305cb944096"
+      "bytes": 18978,
+      "sha256": "ba70ff9a5279b62b2cf3f67d753c1f9d664a13e5fda537bbf9ece774e0699165"
     },
     {
       "path": "app/game/systems/clanShipMaintenanceDiagnostics.ts",
@@ -6094,6 +6109,11 @@
       "sha256": "eb556e7ef12c64df52b09bbacae42472091f9a1b0e41cead2d024f27ea6b452e"
     },
     {
+      "path": "app/game/systems/homeworldCapitalPopulationV115.ts",
+      "bytes": 7664,
+      "sha256": "84cedb539e24ddffe7231eb01322bdda0766af109b3f6d6dc8b779229cbd0f7a"
+    },
+    {
       "path": "app/game/systems/homeworldCargoArrivalV108.ts",
       "bytes": 6751,
       "sha256": "7719dd88541ed4a15d5ea20cbdea909ab0378c69c6321bcf1f463d3a14105ef8"
@@ -6237,6 +6257,11 @@
       "path": "app/game/systems/homeworldCivilianRoutinesV84.ts",
       "bytes": 9049,
       "sha256": "222261902a3fb2c270ca77b63915d42ef5ce09459044a98ead3df1588a01ce9e"
+    },
+    {
+      "path": "app/game/systems/homeworldClanCastingV115.ts",
+      "bytes": 6549,
+      "sha256": "78b2825bfd9410b3a1ed12d7c3a3092b3ac4529188eefcefc6d5fd410acaa9b6"
     },
     {
       "path": "app/game/systems/homeworldCntlipPhysicalV77.ts",
@@ -6415,8 +6440,8 @@
     },
     {
       "path": "app/game/systems/homeworldIdentityV72.ts",
-      "bytes": 4438,
-      "sha256": "415c58c301d7ca3589136f4bfb306ae51c23577375fff0bbe9a3c85b6c2e5605"
+      "bytes": 5348,
+      "sha256": "8d6b95e433ce8d8dd7f5bd97a45f9a766b50652a12d974343370c607f6b2d05f"
     },
     {
       "path": "app/game/systems/homeworldInput.ts",
@@ -6554,6 +6579,11 @@
       "sha256": "709fdaf1c2fe5cd040f9bcb0e6ef465ae6cb402131988299979509cdf76a45fd"
     },
     {
+      "path": "app/game/systems/homeworldNpcCastingV115.ts",
+      "bytes": 3476,
+      "sha256": "fc3d051406f570b67f42b5662734435c41c0ee470ed2ed08dd4ddf0b86becc2c"
+    },
+    {
       "path": "app/game/systems/homeworldNpcMissionsV66.ts",
       "bytes": 13601,
       "sha256": "d7e1afd9fad30c3f37f0c7167759877eedb123d49a02fc06ef0319a2efd7018c"
@@ -6660,8 +6690,8 @@
     },
     {
       "path": "app/game/systems/homeworldRegionsV68.ts",
-      "bytes": 56928,
-      "sha256": "67318e7f06fe9d6569311021c171dd3c8976e083ee958099bae16e7f2042f38b"
+      "bytes": 57663,
+      "sha256": "c85b2853aa505579f1323c2bbf4adfe50f55fc89a5e571b7fc2ed63411f0e723"
     },
     {
       "path": "app/game/systems/homeworldResidentContactsV110.ts",
@@ -6680,8 +6710,8 @@
     },
     {
       "path": "app/game/systems/homeworldResidentVisibilityV100.ts",
-      "bytes": 1247,
-      "sha256": "2d5031f1306470892fc2aa0ccba00df2490db5d33c0ec93e67d605fc10644d32"
+      "bytes": 1521,
+      "sha256": "1fab57d6e11a825b96f12e26429314ff4663d825ef01cdc5e7497042732cde1f"
     },
     {
       "path": "app/game/systems/homeworldRetainingAssembliesV82.ts",
@@ -6755,8 +6785,8 @@
     },
     {
       "path": "app/game/systems/homeworldStreetContactsV100.ts",
-      "bytes": 7374,
-      "sha256": "f2dfe7f551f2e621e4b1320f7526ed9b49992ef1a2a94ed9c44284ce75dd7d95"
+      "bytes": 7881,
+      "sha256": "38aa91a834c3d3ef62bd399a7402fabb5b3a6e4a2a69479f10be84f4376593b5"
     },
     {
       "path": "app/game/systems/homeworldStreetDecorCodexV83.ts",
@@ -6835,8 +6865,8 @@
     },
     {
       "path": "app/game/systems/homeworldUrbanPopulationV78.ts",
-      "bytes": 5379,
-      "sha256": "22462e16d86617b9d626de0fbc76fdac488b6b44b01875e4ac0407a8134fbd31"
+      "bytes": 6180,
+      "sha256": "28eba86f82df775244db839f74fb913bfa0d1878deabbfb0562c4e88138819d3"
     },
     {
       "path": "app/game/systems/homeworldUsageEnvelopesV81.ts",
@@ -6867,6 +6897,11 @@
       "path": "app/game/systems/homeworldVillageRoutesV70.ts",
       "bytes": 5843,
       "sha256": "b1b9ba2b8e4971b347483c515c4194d63076bc1aca2f259bb93059d041147264"
+    },
+    {
+      "path": "app/game/systems/homeworldVillageServiceNpcsV115.ts",
+      "bytes": 5878,
+      "sha256": "54c47b041ea66c24a3f39604a3900e1c61e3c4f6313fb0fc95fa0b455720cea7"
     },
     {
       "path": "app/game/systems/homeworldVisualLayersV78.ts",
@@ -7971,7 +8006,7 @@
     {
       "path": "app/game/systems/shipInterior25d.ts",
       "bytes": 22737,
-      "sha256": "7305c70173cb2963f78bd527340384fc3b49fee32b8625cadd323706b94367a8"
+      "sha256": "3b01f103a599ebd2152c47700be7f2f838c0403adfb2c7534d0b3cafc9f9a9c1"
     },
     {
       "path": "app/game/systems/shipLevelLayout.ts",
@@ -8722,6 +8757,26 @@
       "path": "content/the-pit/les-masques-brises/extension.v1.json",
       "bytes": 282979,
       "sha256": "d13c0601a9063c84992849f90004d5c22818a0713c636b318f44f28f9b4990a1"
+    },
+    {
+      "path": "docs/homeworld-clan-source-options-v115.json",
+      "bytes": 165583,
+      "sha256": "326820bb6dd2db67c74b53a67778acaf5431855b59b2b6e072b6a13ab89c4078"
+    },
+    {
+      "path": "docs/qa/homeworld-clan-casting-v115-metrology.json",
+      "bytes": 33989,
+      "sha256": "46f653cb154ea60e7408b5ef6e249a6899a14786db60916f9b0c621900932042"
+    },
+    {
+      "path": "docs/qa/homeworld-clan-casting-v115-visual-anchors.json",
+      "bytes": 13404,
+      "sha256": "e405217d769d0d964a1cd35b9cce4b9d3a04c919939c3c651c08c075ee21d862"
+    },
+    {
+      "path": "docs/qa/homeworld-npc-browser-sources-v115.json",
+      "bytes": 2793,
+      "sha256": "9b9151766a8fcca2e3f8bf1e5d5309be440e5adff38290b03994c8fb872bc6d8"
     },
     {
       "path": "docs/qa/v110-homeworld/k17-02-native-carried-plaque.png",
@@ -10144,9 +10199,79 @@
       "sha256": "6138072ab42178bb616cb5ad403ed201180c2ee949037a19ea807a0822268a64"
     },
     {
+      "path": "public/game/clan-ship/interiors/archives-v1.webp",
+      "bytes": 269652,
+      "sha256": "49ebe43415f47dd338034964f8533c12585eef0e69c6441c28c9d14019d042fb"
+    },
+    {
+      "path": "public/game/clan-ship/interiors/armurerie-v1.webp",
+      "bytes": 210174,
+      "sha256": "a11bb2ea4c9427b661c177691cd0b53df1c5ad15bde5afbfadceadcd4d58abe3"
+    },
+    {
+      "path": "public/game/clan-ship/interiors/conseil-v1.webp",
+      "bytes": 253562,
+      "sha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1"
+    },
+    {
+      "path": "public/game/clan-ship/interiors/entrainement-v1.webp",
+      "bytes": 227810,
+      "sha256": "aad83f111beef4da543368d926b83410813ab76388c40da5b6474c316e4c233d"
+    },
+    {
+      "path": "public/game/clan-ship/interiors/hangar-v1.webp",
+      "bytes": 244498,
+      "sha256": "1bf116bf19693f5828d5a63695ecea335c0c5208e2fc1e360df9a7282a861907"
+    },
+    {
+      "path": "public/game/clan-ship/interiors/soins-v1.webp",
+      "bytes": 220874,
+      "sha256": "7143eee60290235d76a1fa054e85d5b8f3db2950401861aea55953a0e8866c4d"
+    },
+    {
       "path": "public/game/clan-ship/interiors/trophees-v1.webp",
       "bytes": 234882,
       "sha256": "85ee3c53ec09468bf56732d92faf2f7c456c562a18256529ea8ed33aaaba407e"
+    },
+    {
+      "path": "public/game/clan-ship/props/archive-terminal-v1.webp",
+      "bytes": 144098,
+      "sha256": "a8f2e997c3b1c5023f703dfa8f8b5c678387a14f66a7943e9ab7cef406bb767b"
+    },
+    {
+      "path": "public/game/clan-ship/props/armory-forge-v1.webp",
+      "bytes": 217542,
+      "sha256": "d4d2f985ecede36d12d5138047a215e2b524133dbbf5aaa14c505cba9198588e"
+    },
+    {
+      "path": "public/game/clan-ship/props/armory-rack-v1.webp",
+      "bytes": 213156,
+      "sha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae"
+    },
+    {
+      "path": "public/game/clan-ship/props/berth-console-v1.webp",
+      "bytes": 174630,
+      "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7"
+    },
+    {
+      "path": "public/game/clan-ship/props/council-table-v1.webp",
+      "bytes": 144870,
+      "sha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a"
+    },
+    {
+      "path": "public/game/clan-ship/props/medical-bed-v1.webp",
+      "bytes": 137336,
+      "sha256": "b291617187af6d05b33fd8740621ede91d1856b9058db85ca0cc17847026de0f"
+    },
+    {
+      "path": "public/game/clan-ship/props/training-station-v1.webp",
+      "bytes": 177044,
+      "sha256": "32e7ed6b4d3b612f1317cbd3265d71fa030c5bb1efb81f5b63ceb6f72a13f037"
+    },
+    {
+      "path": "public/game/clan-ship/props/trophy-workbench-v1.webp",
+      "bytes": 160024,
+      "sha256": "b3d0241516aa530ebd60a9c74e7aca05115ac1bc97535cbb6274f6b3e9e63aed"
     },
     {
       "path": "public/game/companions/actors-v1/breche.png",
@@ -10167,6 +10292,11 @@
       "path": "public/game/companions/actors-v1/silex.png",
       "bytes": 2040456,
       "sha256": "1c40d5fb26cd7ea4b0c50a8c6b0aac8fa7d0816bd57302e967fa7270de66e0da"
+    },
+    {
+      "path": "public/game/companions/quarters-v1/hunter-alcove.png",
+      "bytes": 2336667,
+      "sha256": "394df35db0eee8d07c70c604c3aa884238665b86e4d95f993b0b06df078343d6"
     },
     {
       "path": "public/game/dialogues/v85/bible-dialogues.json",
@@ -10634,6 +10764,11 @@
       "sha256": "1d2dc8daa50aa157f4861f581faab1e5a4ed82184898dc8ac68b84ba11eb5666"
     },
     {
+      "path": "public/game/homeworld/v84/npcs/dock-officer/13.png",
+      "bytes": 2214699,
+      "sha256": "f141467282af538a58072f16ee80479dfd0bac71131d8acaf4cc4bf5b023093d"
+    },
+    {
       "path": "public/game/homeworld/v84/npcs/dock-officer/15.png",
       "bytes": 2151575,
       "sha256": "2cdaa7b65d285cfdc5459e29662206ae17324eba707dde7663af466493917bd1"
@@ -10642,6 +10777,31 @@
       "path": "public/game/homeworld/v84/npcs/dock-officer/16.png",
       "bytes": 2106811,
       "sha256": "ec7c483bc60d1996edda79396d63207092d38fe1cf1356cc4ce6cfa7682462a4"
+    },
+    {
+      "path": "public/game/homeworld/v84/npcs/forge-master/05.png",
+      "bytes": 2226217,
+      "sha256": "dd06e20ec327d1303b8bf5da63572c8604ab68b3ba30172762e0f54b0717061a"
+    },
+    {
+      "path": "public/game/homeworld/v84/npcs/guard/10.png",
+      "bytes": 2297091,
+      "sha256": "5be9a2dfc5f4ffb49119ccbff675b96884f5e84684638f2c3a7adbe968f69e8e"
+    },
+    {
+      "path": "public/game/homeworld/v84/npcs/guide/17.png",
+      "bytes": 2162015,
+      "sha256": "376d3c7fae52e7e58c8f9aaa681b3b0371124775a9397e1b62dedbca713164eb"
+    },
+    {
+      "path": "public/game/homeworld/v84/npcs/healer/07.png",
+      "bytes": 2322347,
+      "sha256": "dc792af1b9c348796e5f65e1d8e1374e201b17d0b5e592809e2ce235bf3742f8"
+    },
+    {
+      "path": "public/game/homeworld/v84/npcs/instructor/01.png",
+      "bytes": 2140901,
+      "sha256": "474f1a3dca5c80ac69224f20c69942e3a85d41d390bf320c3a28eb2b345ca4c6"
     },
     {
       "path": "public/game/homeworld/v84/npcs/instructor/03.png",
@@ -10674,14 +10834,64 @@
       "sha256": "25ff327482e87e9fc5fa73edb223a74612290521a5d25842e4de89ea97a627d4"
     },
     {
+      "path": "public/game/imports/v85/library/23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74.png",
+      "bytes": 2426212,
+      "sha256": "23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74"
+    },
+    {
+      "path": "public/game/imports/v85/library/451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a.png",
+      "bytes": 2486224,
+      "sha256": "451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a"
+    },
+    {
+      "path": "public/game/imports/v85/library/4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4.png",
+      "bytes": 2753604,
+      "sha256": "4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4"
+    },
+    {
       "path": "public/game/imports/v85/library/60175f86b4e44625b8c24c592456756abcb6822a898308f719604f16735c6a96.png",
       "bytes": 1826212,
       "sha256": "60175f86b4e44625b8c24c592456756abcb6822a898308f719604f16735c6a96"
     },
     {
+      "path": "public/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png",
+      "bytes": 2500860,
+      "sha256": "74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a"
+    },
+    {
+      "path": "public/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png",
+      "bytes": 2409929,
+      "sha256": "809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60"
+    },
+    {
+      "path": "public/game/imports/v85/library/889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf.png",
+      "bytes": 2932191,
+      "sha256": "889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf"
+    },
+    {
       "path": "public/game/imports/v85/library/99d1175afdb9d368692c902b138a462bb6db44908986cfafa8193c610e78594d.png",
       "bytes": 1737911,
       "sha256": "99d1175afdb9d368692c902b138a462bb6db44908986cfafa8193c610e78594d"
+    },
+    {
+      "path": "public/game/imports/v85/library/a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22.png",
+      "bytes": 2489019,
+      "sha256": "a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22"
+    },
+    {
+      "path": "public/game/imports/v85/library/ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564.png",
+      "bytes": 2658958,
+      "sha256": "ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564"
+    },
+    {
+      "path": "public/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png",
+      "bytes": 2376050,
+      "sha256": "c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553"
+    },
+    {
+      "path": "public/game/imports/v85/library/e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3.png",
+      "bytes": 2339601,
+      "sha256": "e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3"
     },
     {
       "path": "public/game/mobility/mounts/35_kha_rha__3q_left.png",
@@ -11799,9 +12009,24 @@
       "sha256": "3cd834ad4097567f202f8610253531e8162669447691e30c459b61a8a9d4727f"
     },
     {
+      "path": "public/game/ship-interior/v21/wall-observatory.webp",
+      "bytes": 156540,
+      "sha256": "77f00d9a01f4a829eb64efb2721bc8b215ba05f09ad178d8e5ad9986ccd6ff87"
+    },
+    {
       "path": "public/game/ship-interior/v21/wall-sanctum.webp",
       "bytes": 304676,
       "sha256": "46e0b0fbcb4f04b4c0db7592d96c232ddbc2f93f4beb81c3d15b3a828bf73e25"
+    },
+    {
+      "path": "public/game/ship-interior/v22/archive-terminal.webp",
+      "bytes": 153362,
+      "sha256": "b05026ffcb7e52fa1b4792cfda820e8ae6e7ed072359ac3e02762bacd5a34ef6"
+    },
+    {
+      "path": "public/game/ship-interior/v22/armory-rack.webp",
+      "bytes": 169014,
+      "sha256": "b4a7f41b836e3d8db98311e87bce348b54b4831024d84141aab41dbc0e295d2f"
     },
     {
       "path": "public/game/ship-interior/v22/floor-edge.webp",
@@ -11817,6 +12042,31 @@
       "path": "public/game/ship-interior/v22/service-ladder.webp",
       "bytes": 51858,
       "sha256": "a546957d714c7d9b4813b3f639cd41e1662310f2434a8525478d73d324b8c4d6"
+    },
+    {
+      "path": "public/game/ship-interior/v23/floor-panel.png",
+      "bytes": 2849410,
+      "sha256": "414e75e8c33ffda7b31a382163bceeef1cf680324ef27d5a8d75f68ac9e088b4"
+    },
+    {
+      "path": "public/game/ship-interior/v23/medbay-bed.webp",
+      "bytes": 956502,
+      "sha256": "36d2acae1f8d0d4eefa91bf334430d6a84ef928a65b74f7e03b22b1cda42ad95"
+    },
+    {
+      "path": "public/game/ship-interior/v23/navigation-console.webp",
+      "bytes": 1326022,
+      "sha256": "863ffedfa629e0e9e90538469a858d46fe20249a01a5bce51da7b6ea910ad1af"
+    },
+    {
+      "path": "public/game/ship-interior/v23/trophy-plinth.webp",
+      "bytes": 766328,
+      "sha256": "a92dc32d62fcea1c0494e3d870cceb35888d676d2966c3790f4790fc77f9f7f4"
+    },
+    {
+      "path": "public/game/ships/v12/classic-predator-spaceship.webp",
+      "bytes": 154650,
+      "sha256": "bb374f95f28dad53ce8ed745dde6f6a18c4f9038e0181b1714eec2f6c5991f7a"
     },
     {
       "path": "public/game/ships/v13/classic-predator-spaceship-top.webp",
@@ -13249,6 +13499,11 @@
       "sha256": "f0f9de97887ce167684b840933fcb275255fd234b936e29d6caa70a3997d45e2"
     },
     {
+      "path": "scripts/build-homeworld-npc-workbook-v115.py",
+      "bytes": 15164,
+      "sha256": "0ea5bd145f7ce06b9ae53dea4c3058e7aff26ea45f9c87cc0ca68f394cd0ba12"
+    },
+    {
       "path": "scripts/build-hunt-mechanics-workbook-v112.mjs",
       "bytes": 22307,
       "sha256": "318770138bae171139d0ac1d6d6bd72d3f9017efd226df1fef275462e36c5a56"
@@ -13324,6 +13579,11 @@
       "sha256": "b3d57049f9b63d19d5b7abdf07ff65e65e1fcdd9c8608b79a63aeacded4fe659"
     },
     {
+      "path": "scripts/export-homeworld-npc-casting-v115.mjs",
+      "bytes": 19881,
+      "sha256": "3c6c758b6186ad4dd71969f18abce953a75fcb2263ad724bb1bbbb49d29b03ac"
+    },
+    {
       "path": "scripts/generate-m006-ceremony-score.mjs",
       "bytes": 10180,
       "sha256": "53282094b14ed46b98f1b29a16b066e47ba5d0853c8769d280dd8bfe00b5e44f"
@@ -13349,6 +13609,16 @@
       "sha256": "d418c35f1e3f69c7e6409671fd3d972c74c685d79685b18e1173734e39c251ae"
     },
     {
+      "path": "scripts/helpers/npc-medical-fixture-v115.mjs",
+      "bytes": 3344,
+      "sha256": "6204830dae87216141e83197df844b08ab4cd41f0121d374235a075a8e7936fd"
+    },
+    {
+      "path": "scripts/helpers/npc-medical-view-v115.tsx",
+      "bytes": 2592,
+      "sha256": "0c9de470643cb3d1ad016f093b9f4023e999f185dd45806d166cb430c09c3f99"
+    },
+    {
       "path": "scripts/historical-excel-context-homeworld-v112.mjs",
       "bytes": 3312,
       "sha256": "cdbe7c2b59e6ea4660deb0a5f10e2ba11cb517c49bf349f6726ae91faf8de618"
@@ -13362,6 +13632,11 @@
       "path": "scripts/homeworld-navigation-browser-v77.mjs",
       "bytes": 3972,
       "sha256": "d50e90c4c32c26f255c718e13ee2ea7d61d7fe9cd4e38a60c4a310dd7a466f95"
+    },
+    {
+      "path": "scripts/homeworld-npc-browser-evidence-v115.mjs",
+      "bytes": 14938,
+      "sha256": "fb3e7bb67f461126d59d199fc93a297c5c837c290742742f95092e165c134531"
     },
     {
       "path": "scripts/homeworld-qa-model-v64.mjs",
@@ -13452,6 +13727,11 @@
       "path": "scripts/lib/workbook-ooxml.mjs",
       "bytes": 13972,
       "sha256": "ac034b7e6dd2c110959ec62566578632bf6469f004da1e22a800d74a16d2e238"
+    },
+    {
+      "path": "scripts/materialize-homeworld-npc-browser-v115.mjs",
+      "bytes": 4951,
+      "sha256": "453c409ce528c7a173e13aaf9bb069850b2d4fe7b03a160023cd636315ccbe6c"
     },
     {
       "path": "scripts/mobility-qa-driver.mjs",
@@ -13604,6 +13884,11 @@
       "sha256": "21a884251f0791a9234db485278a899147e072fb50a1e0dbaf25bbea93743d6b"
     },
     {
+      "path": "scripts/qa-homeworld-capital-v115.mjs",
+      "bytes": 15224,
+      "sha256": "eb528b77f62ab3892cf1fe927d9360739b6dd08abbb66285a20a828137616523"
+    },
+    {
       "path": "scripts/qa-homeworld-childhood-v175.mjs",
       "bytes": 17730,
       "sha256": "e29a0a7a5347d2e2e29c287ecc1482a7a5be6064e4f05413686be93b85a9c23e"
@@ -13637,6 +13922,11 @@
       "path": "scripts/qa-homeworld-marsh-ground-joints-v113.mjs",
       "bytes": 16875,
       "sha256": "16a6f92f2b43128dc5a8e89058ce77c109ca63124aa4e7781e1e316098cc0282"
+    },
+    {
+      "path": "scripts/qa-homeworld-npcs-v115-20261202.mjs",
+      "bytes": 33604,
+      "sha256": "1da8d81f37aedaeb103e3c43dcfc00063bf32f07b48389a36fc3b810d17ba7b2"
     },
     {
       "path": "scripts/qa-homeworld-plaque-v109.mjs",
@@ -13712,6 +14002,16 @@
       "path": "scripts/qa-mycora-loaded-canopy-v112.mjs",
       "bytes": 12120,
       "sha256": "832dfad119050c4ca36d813686df926511fa4b11f068897bc7f4de6280d38f67"
+    },
+    {
+      "path": "scripts/qa-npc-medical-v115-20261202.mjs",
+      "bytes": 21335,
+      "sha256": "31a8a0b7d472779d79bea69f46c5b1dd12a4eae760df4214a8ae8cb1dfa7d50d"
+    },
+    {
+      "path": "scripts/qa-npc-medical-v115-inputs.json",
+      "bytes": 2346,
+      "sha256": "6d3cfa2e94163e5056afb1687992f6ce90c064732be03b4a9074705be67cf995"
     },
     {
       "path": "scripts/qa-o6-novice-departure-r2.mjs",
@@ -13905,8 +14205,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 22884,
-      "sha256": "d5cdfe4735cb8f5c771670c4f9447de73b0666caaa2df1d3038f7ea3d3ee1fa9"
+      "bytes": 27289,
+      "sha256": "daf4215429d15325b66391e28d6d7716a6d613a34fa970bcad6d8271eb4ed9b0"
     },
     {
       "path": "scripts/snapshot-runtime-v107.mjs",
@@ -14089,9 +14389,14 @@
       "sha256": "8899081075d17bbe7a75d6bf04889b8295dc0e96484e4423c94c7cc1ff272abd"
     },
     {
+      "path": "tests/companion-medical-paint-clearance-v115.test.mjs",
+      "bytes": 6654,
+      "sha256": "4c647e62b1b672cea558a83e2877172e7c8e269b4b274adddbcb169acfb51981"
+    },
+    {
       "path": "tests/companion-residence.test.mjs",
-      "bytes": 55275,
-      "sha256": "73a4427ef75b7b87f3a1f4606610134304c467bebef5dcee51fed6b8ac60843d"
+      "bytes": 60745,
+      "sha256": "24257bf45f5551386f3435d6e3e3b75be96326cd237f12da1a0210b33f182134"
     },
     {
       "path": "tests/conservation-persistence-ui-v112.test.mjs",
@@ -14152,6 +14457,11 @@
       "path": "tests/fixtures/homeworld-connector-detour-03cf-v113.test.mjs.txt",
       "bytes": 15933,
       "sha256": "a94b30426247c0a44f321df89f00dd3307fa108fded61e1a17ed7308c7c4216e"
+    },
+    {
+      "path": "tests/fixtures/homeworld-npc-assignments-before-v115.json",
+      "bytes": 36820,
+      "sha256": "825ffa29b8ad9cb7b807c4e3a67bdeb5e6445906844b3474581870f8dff07bdf"
     },
     {
       "path": "tests/fixtures/homeworld-publication-r7-v113.json.gz",
@@ -14569,6 +14879,11 @@
       "sha256": "34ea359f2de040706caf2453bae90206e5508e85f955a4c3bb4b332fab3266db"
     },
     {
+      "path": "tests/homeworld-capital-posts-v115.test.mjs",
+      "bytes": 6310,
+      "sha256": "443229c935fbf4a2283031d5779ac87f6ee3497e0ac8c20111e1ed482b0d4b6b"
+    },
+    {
       "path": "tests/homeworld-childhood-v175.test.mjs",
       "bytes": 16517,
       "sha256": "66b8863efc40553772560af69c389813905d4b031375ccdf1be49ca5a00bd90b"
@@ -14679,6 +14994,11 @@
       "sha256": "c8d43ad3a66edacd767af2f1d95d013e7c170496ad5b2b2f23efb0b8bd7c5ce4"
     },
     {
+      "path": "tests/homeworld-native-occupations-v115.test.mjs",
+      "bytes": 6567,
+      "sha256": "1cc9961e04993624a8027d13771ea191322981159122494dca610098ce73fda1"
+    },
+    {
       "path": "tests/homeworld-natural-placements-v112.test.mjs",
       "bytes": 6475,
       "sha256": "5a92c1feae273cd50874d5e8d220f7f6a06ca50e3e8c96cc901c5fa0f5e0df03"
@@ -14694,14 +15014,34 @@
       "sha256": "7e840e864d905671e1941eae7e7de122224e49004ad2bd2649b9c43282e459b8"
     },
     {
+      "path": "tests/homeworld-npc-browser-evidence-v115.test.mjs",
+      "bytes": 8220,
+      "sha256": "92d365f293ef158f8986f9f2bbd9b14aea6e893c9a2f29476f30c2a8a0aebc8b"
+    },
+    {
+      "path": "tests/homeworld-npc-casting-v115.test.mjs",
+      "bytes": 12406,
+      "sha256": "6e19a8e9b40d6983e98105a4de789be8765ec5ee29c765a1e224e71736e77ecf"
+    },
+    {
+      "path": "tests/homeworld-npc-renderer-v115.test.mjs",
+      "bytes": 15025,
+      "sha256": "80da3cff533d603872cef771f5df574f64d9abed2e9627a7bdf2e56a0323f9b6"
+    },
+    {
       "path": "tests/homeworld-public-life-v112.test.mjs",
-      "bytes": 8743,
-      "sha256": "9f64846eb196fc88fd76b56c37ca605f829de12169dd59151cc0b51c05e08925"
+      "bytes": 9670,
+      "sha256": "dff28afb10174ec042ae6262e928c4db258d3afec9172077e79021b993f28b89"
     },
     {
       "path": "tests/homeworld-public-places-v112.test.mjs",
       "bytes": 9252,
       "sha256": "4477669e0f31c37ed9bddea561751e1ea47d6b011ede4076a136a52381c30d57"
+    },
+    {
+      "path": "tests/homeworld-resident-dressing-occlusion-20261202.test.mjs",
+      "bytes": 5680,
+      "sha256": "3730b3dc3430ee1b4e1e4b0a6d24ae104ae75ba35991871868b67c529a8fcdf2"
     },
     {
       "path": "tests/homeworld-route-cancellation-v113.test.mjs",
@@ -14722,6 +15062,11 @@
       "path": "tests/homeworld-village-life-v69.test.mjs",
       "bytes": 6645,
       "sha256": "411b161b75285e01dbaa4e86977d083158d0731736e5c048542ebfbc8796bfa3"
+    },
+    {
+      "path": "tests/homeworld-village-service-npcs-v115.test.mjs",
+      "bytes": 8077,
+      "sha256": "6cf71038698b43966ad64ea9d38e795bbf0c3de545dee25f11d72b42192fd3d9"
     },
     {
       "path": "tests/homeworld-world-checkpoint-v77.test.mjs",
@@ -15075,8 +15420,8 @@
     },
     {
       "path": "vercel.json",
-      "bytes": 141,
-      "sha256": "44b24d4bc42b0cc93cb94ecda1530d397ffc49990658efb93c0e5051210037ad"
+      "bytes": 217,
+      "sha256": "083d70b5bb265f61e0fe6ed13948283313a650f0b0b696db86a542ff245015b3"
     }
   ]
 }

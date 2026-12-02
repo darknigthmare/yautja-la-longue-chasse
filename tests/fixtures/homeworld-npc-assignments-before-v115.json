@@ -1,0 +1,1782 @@
+{
+  "baseCommit": "ff7db2a16bccde1ac51fb1f90ec80a1eaeed2574",
+  "castCount": 444,
+  "assignments": [
+    {
+      "id": "arena-steward",
+      "variantId": "arena-steward-17"
+    },
+    {
+      "id": "ash-marches-life-1",
+      "variantId": "porter-12"
+    },
+    {
+      "id": "ash-marches-life-10",
+      "variantId": "resident-16"
+    },
+    {
+      "id": "ash-marches-life-11",
+      "variantId": "resident-17"
+    },
+    {
+      "id": "ash-marches-life-12",
+      "variantId": "resident-18"
+    },
+    {
+      "id": "ash-marches-life-13",
+      "variantId": "apprentice-05"
+    },
+    {
+      "id": "ash-marches-life-14",
+      "variantId": "apprentice-06"
+    },
+    {
+      "id": "ash-marches-life-15",
+      "variantId": "resident-19"
+    },
+    {
+      "id": "ash-marches-life-16",
+      "variantId": "resident-20"
+    },
+    {
+      "id": "ash-marches-life-17",
+      "variantId": "instructor-17"
+    },
+    {
+      "id": "ash-marches-life-18",
+      "variantId": "instructor-18"
+    },
+    {
+      "id": "ash-marches-life-2",
+      "variantId": "porter-13"
+    },
+    {
+      "id": "ash-marches-life-3",
+      "variantId": "artisan-12"
+    },
+    {
+      "id": "ash-marches-life-4",
+      "variantId": "artisan-13"
+    },
+    {
+      "id": "ash-marches-life-5",
+      "variantId": "archivist-13"
+    },
+    {
+      "id": "ash-marches-life-6",
+      "variantId": "archivist-14"
+    },
+    {
+      "id": "ash-marches-life-7",
+      "variantId": "guard-17"
+    },
+    {
+      "id": "ash-marches-life-8",
+      "variantId": "guard-18"
+    },
+    {
+      "id": "ash-marches-life-9",
+      "variantId": "resident-01"
+    },
+    {
+      "id": "ash-marches:apprentice-a",
+      "variantId": "apprentice-07"
+    },
+    {
+      "id": "ash-marches:apprentice-b",
+      "variantId": "apprentice-08"
+    },
+    {
+      "id": "ash-marches:artisan",
+      "variantId": "artisan-14"
+    },
+    {
+      "id": "ash-marches:guide",
+      "variantId": "guide-14"
+    },
+    {
+      "id": "ash-marches:healer",
+      "variantId": "healer-07"
+    },
+    {
+      "id": "ash-marches:hunter-a",
+      "variantId": "hunter-10"
+    },
+    {
+      "id": "ash-marches:hunter-b",
+      "variantId": "hunter-11"
+    },
+    {
+      "id": "ash-marches:keeper",
+      "variantId": "archivist-15"
+    },
+    {
+      "id": "ash-marches:porter-a",
+      "variantId": "porter-14"
+    },
+    {
+      "id": "ash-marches:porter-b",
+      "variantId": "porter-15"
+    },
+    {
+      "id": "ash-marches:watcher-a",
+      "variantId": "guard-19"
+    },
+    {
+      "id": "ash-marches:watcher-b",
+      "variantId": "guard-20"
+    },
+    {
+      "id": "clan-healer",
+      "variantId": "healer-20"
+    },
+    {
+      "id": "clan-table-healer",
+      "variantId": "healer-01"
+    },
+    {
+      "id": "cold-crown-life-1",
+      "variantId": "porter-08"
+    },
+    {
+      "id": "cold-crown-life-10",
+      "variantId": "resident-12"
+    },
+    {
+      "id": "cold-crown-life-11",
+      "variantId": "resident-13"
+    },
+    {
+      "id": "cold-crown-life-12",
+      "variantId": "resident-14"
+    },
+    {
+      "id": "cold-crown-life-13",
+      "variantId": "apprentice-13"
+    },
+    {
+      "id": "cold-crown-life-14",
+      "variantId": "apprentice-14"
+    },
+    {
+      "id": "cold-crown-life-15",
+      "variantId": "resident-15"
+    },
+    {
+      "id": "cold-crown-life-16",
+      "variantId": "resident-16"
+    },
+    {
+      "id": "cold-crown-life-17",
+      "variantId": "instructor-01"
+    },
+    {
+      "id": "cold-crown-life-18",
+      "variantId": "instructor-02"
+    },
+    {
+      "id": "cold-crown-life-2",
+      "variantId": "porter-09"
+    },
+    {
+      "id": "cold-crown-life-3",
+      "variantId": "artisan-08"
+    },
+    {
+      "id": "cold-crown-life-4",
+      "variantId": "artisan-09"
+    },
+    {
+      "id": "cold-crown-life-5",
+      "variantId": "archivist-17"
+    },
+    {
+      "id": "cold-crown-life-6",
+      "variantId": "archivist-18"
+    },
+    {
+      "id": "cold-crown-life-7",
+      "variantId": "guard-05"
+    },
+    {
+      "id": "cold-crown-life-8",
+      "variantId": "guard-06"
+    },
+    {
+      "id": "cold-crown-life-9",
+      "variantId": "resident-17"
+    },
+    {
+      "id": "cold-crown:apprentice-a",
+      "variantId": "apprentice-15"
+    },
+    {
+      "id": "cold-crown:apprentice-b",
+      "variantId": "apprentice-16"
+    },
+    {
+      "id": "cold-crown:artisan",
+      "variantId": "artisan-10"
+    },
+    {
+      "id": "cold-crown:guide",
+      "variantId": "guide-18"
+    },
+    {
+      "id": "cold-crown:healer",
+      "variantId": "healer-03"
+    },
+    {
+      "id": "cold-crown:hunter-a",
+      "variantId": "hunter-10"
+    },
+    {
+      "id": "cold-crown:hunter-b",
+      "variantId": "hunter-11"
+    },
+    {
+      "id": "cold-crown:keeper",
+      "variantId": "archivist-19"
+    },
+    {
+      "id": "cold-crown:porter-a",
+      "variantId": "porter-10"
+    },
+    {
+      "id": "cold-crown:porter-b",
+      "variantId": "porter-11"
+    },
+    {
+      "id": "cold-crown:watcher-a",
+      "variantId": "guard-07"
+    },
+    {
+      "id": "cold-crown:watcher-b",
+      "variantId": "guard-08"
+    },
+    {
+      "id": "council-v81-archivist",
+      "variantId": "archivist-20"
+    },
+    {
+      "id": "council-v81-herald",
+      "variantId": "herald-01"
+    },
+    {
+      "id": "council-v81-rite-observer",
+      "variantId": "elder-council-17"
+    },
+    {
+      "id": "council-v84-elder-east",
+      "variantId": "elder-council-18"
+    },
+    {
+      "id": "council-v84-elder-west",
+      "variantId": "elder-council-19"
+    },
+    {
+      "id": "court-table-herald",
+      "variantId": "royal-court-08"
+    },
+    {
+      "id": "dock-officer",
+      "variantId": "dock-officer-15"
+    },
+    {
+      "id": "enforcer-captain",
+      "variantId": "guard-20"
+    },
+    {
+      "id": "first-city-ruins-life-1",
+      "variantId": "porter-16"
+    },
+    {
+      "id": "first-city-ruins-life-10",
+      "variantId": "resident-20"
+    },
+    {
+      "id": "first-city-ruins-life-11",
+      "variantId": "resident-01"
+    },
+    {
+      "id": "first-city-ruins-life-12",
+      "variantId": "resident-02"
+    },
+    {
+      "id": "first-city-ruins-life-13",
+      "variantId": "apprentice-05"
+    },
+    {
+      "id": "first-city-ruins-life-14",
+      "variantId": "apprentice-06"
+    },
+    {
+      "id": "first-city-ruins-life-15",
+      "variantId": "resident-03"
+    },
+    {
+      "id": "first-city-ruins-life-16",
+      "variantId": "resident-04"
+    },
+    {
+      "id": "first-city-ruins-life-17",
+      "variantId": "instructor-09"
+    },
+    {
+      "id": "first-city-ruins-life-18",
+      "variantId": "instructor-10"
+    },
+    {
+      "id": "first-city-ruins-life-2",
+      "variantId": "porter-17"
+    },
+    {
+      "id": "first-city-ruins-life-3",
+      "variantId": "artisan-08"
+    },
+    {
+      "id": "first-city-ruins-life-4",
+      "variantId": "artisan-09"
+    },
+    {
+      "id": "first-city-ruins-life-5",
+      "variantId": "archivist-05"
+    },
+    {
+      "id": "first-city-ruins-life-6",
+      "variantId": "archivist-06"
+    },
+    {
+      "id": "first-city-ruins-life-7",
+      "variantId": "guard-17"
+    },
+    {
+      "id": "first-city-ruins-life-8",
+      "variantId": "guard-18"
+    },
+    {
+      "id": "first-city-ruins-life-9",
+      "variantId": "resident-05"
+    },
+    {
+      "id": "first-city-ruins:apprentice-a",
+      "variantId": "apprentice-07"
+    },
+    {
+      "id": "first-city-ruins:apprentice-b",
+      "variantId": "apprentice-08"
+    },
+    {
+      "id": "first-city-ruins:artisan",
+      "variantId": "artisan-10"
+    },
+    {
+      "id": "first-city-ruins:guide",
+      "variantId": "guide-14"
+    },
+    {
+      "id": "first-city-ruins:healer",
+      "variantId": "healer-11"
+    },
+    {
+      "id": "first-city-ruins:hunter-a",
+      "variantId": "hunter-02"
+    },
+    {
+      "id": "first-city-ruins:hunter-b",
+      "variantId": "hunter-03"
+    },
+    {
+      "id": "first-city-ruins:keeper",
+      "variantId": "archivist-07"
+    },
+    {
+      "id": "first-city-ruins:porter-a",
+      "variantId": "porter-18"
+    },
+    {
+      "id": "first-city-ruins:porter-b",
+      "variantId": "porter-19"
+    },
+    {
+      "id": "first-city-ruins:watcher-a",
+      "variantId": "guard-19"
+    },
+    {
+      "id": "first-city-ruins:watcher-b",
+      "variantId": "guard-20"
+    },
+    {
+      "id": "forbidden-reserve-life-1",
+      "variantId": "porter-10"
+    },
+    {
+      "id": "forbidden-reserve-life-10",
+      "variantId": "resident-18"
+    },
+    {
+      "id": "forbidden-reserve-life-11",
+      "variantId": "resident-19"
+    },
+    {
+      "id": "forbidden-reserve-life-12",
+      "variantId": "resident-20"
+    },
+    {
+      "id": "forbidden-reserve-life-13",
+      "variantId": "apprentice-19"
+    },
+    {
+      "id": "forbidden-reserve-life-14",
+      "variantId": "apprentice-20"
+    },
+    {
+      "id": "forbidden-reserve-life-15",
+      "variantId": "resident-01"
+    },
+    {
+      "id": "forbidden-reserve-life-16",
+      "variantId": "resident-02"
+    },
+    {
+      "id": "forbidden-reserve-life-17",
+      "variantId": "instructor-03"
+    },
+    {
+      "id": "forbidden-reserve-life-18",
+      "variantId": "instructor-04"
+    },
+    {
+      "id": "forbidden-reserve-life-2",
+      "variantId": "porter-11"
+    },
+    {
+      "id": "forbidden-reserve-life-3",
+      "variantId": "artisan-14"
+    },
+    {
+      "id": "forbidden-reserve-life-4",
+      "variantId": "artisan-15"
+    },
+    {
+      "id": "forbidden-reserve-life-5",
+      "variantId": "archivist-15"
+    },
+    {
+      "id": "forbidden-reserve-life-6",
+      "variantId": "archivist-16"
+    },
+    {
+      "id": "forbidden-reserve-life-7",
+      "variantId": "guard-19"
+    },
+    {
+      "id": "forbidden-reserve-life-8",
+      "variantId": "guard-20"
+    },
+    {
+      "id": "forbidden-reserve-life-9",
+      "variantId": "resident-03"
+    },
+    {
+      "id": "forbidden-reserve:apprentice-a",
+      "variantId": "apprentice-01"
+    },
+    {
+      "id": "forbidden-reserve:apprentice-b",
+      "variantId": "apprentice-02"
+    },
+    {
+      "id": "forbidden-reserve:artisan",
+      "variantId": "artisan-16"
+    },
+    {
+      "id": "forbidden-reserve:guide",
+      "variantId": "guide-08"
+    },
+    {
+      "id": "forbidden-reserve:healer",
+      "variantId": "healer-01"
+    },
+    {
+      "id": "forbidden-reserve:hunter-a",
+      "variantId": "hunter-20"
+    },
+    {
+      "id": "forbidden-reserve:hunter-b",
+      "variantId": "hunter-01"
+    },
+    {
+      "id": "forbidden-reserve:keeper",
+      "variantId": "archivist-17"
+    },
+    {
+      "id": "forbidden-reserve:porter-a",
+      "variantId": "porter-12"
+    },
+    {
+      "id": "forbidden-reserve:porter-b",
+      "variantId": "porter-13"
+    },
+    {
+      "id": "forbidden-reserve:watcher-a",
+      "variantId": "guard-01"
+    },
+    {
+      "id": "forbidden-reserve:watcher-b",
+      "variantId": "guard-02"
+    },
+    {
+      "id": "forge-artisan",
+      "variantId": "forge-master-19"
+    },
+    {
+      "id": "glass-desert-life-1",
+      "variantId": "porter-10"
+    },
+    {
+      "id": "glass-desert-life-10",
+      "variantId": "resident-14"
+    },
+    {
+      "id": "glass-desert-life-11",
+      "variantId": "resident-15"
+    },
+    {
+      "id": "glass-desert-life-12",
+      "variantId": "resident-16"
+    },
+    {
+      "id": "glass-desert-life-13",
+      "variantId": "apprentice-07"
+    },
+    {
+      "id": "glass-desert-life-14",
+      "variantId": "apprentice-08"
+    },
+    {
+      "id": "glass-desert-life-15",
+      "variantId": "resident-17"
+    },
+    {
+      "id": "glass-desert-life-16",
+      "variantId": "resident-18"
+    },
+    {
+      "id": "glass-desert-life-17",
+      "variantId": "instructor-15"
+    },
+    {
+      "id": "glass-desert-life-18",
+      "variantId": "instructor-16"
+    },
+    {
+      "id": "glass-desert-life-2",
+      "variantId": "porter-11"
+    },
+    {
+      "id": "glass-desert-life-3",
+      "variantId": "artisan-02"
+    },
+    {
+      "id": "glass-desert-life-4",
+      "variantId": "artisan-03"
+    },
+    {
+      "id": "glass-desert-life-5",
+      "variantId": "archivist-15"
+    },
+    {
+      "id": "glass-desert-life-6",
+      "variantId": "archivist-16"
+    },
+    {
+      "id": "glass-desert-life-7",
+      "variantId": "guard-07"
+    },
+    {
+      "id": "glass-desert-life-8",
+      "variantId": "guard-08"
+    },
+    {
+      "id": "glass-desert-life-9",
+      "variantId": "resident-19"
+    },
+    {
+      "id": "glass-desert:apprentice-a",
+      "variantId": "apprentice-09"
+    },
+    {
+      "id": "glass-desert:apprentice-b",
+      "variantId": "apprentice-10"
+    },
+    {
+      "id": "glass-desert:artisan",
+      "variantId": "artisan-04"
+    },
+    {
+      "id": "glass-desert:guide",
+      "variantId": "guide-12"
+    },
+    {
+      "id": "glass-desert:healer",
+      "variantId": "healer-05"
+    },
+    {
+      "id": "glass-desert:hunter-a",
+      "variantId": "hunter-12"
+    },
+    {
+      "id": "glass-desert:hunter-b",
+      "variantId": "hunter-13"
+    },
+    {
+      "id": "glass-desert:keeper",
+      "variantId": "archivist-17"
+    },
+    {
+      "id": "glass-desert:porter-a",
+      "variantId": "porter-12"
+    },
+    {
+      "id": "glass-desert:porter-b",
+      "variantId": "porter-13"
+    },
+    {
+      "id": "glass-desert:watcher-a",
+      "variantId": "guard-09"
+    },
+    {
+      "id": "glass-desert:watcher-b",
+      "variantId": "guard-10"
+    },
+    {
+      "id": "hunt-king",
+      "variantId": null
+    },
+    {
+      "id": "lava-ferryman-v77",
+      "variantId": "dock-officer-16"
+    },
+    {
+      "id": "leviathan-coast-life-1",
+      "variantId": "porter-03"
+    },
+    {
+      "id": "leviathan-coast-life-10",
+      "variantId": "resident-15"
+    },
+    {
+      "id": "leviathan-coast-life-11",
+      "variantId": "resident-16"
+    },
+    {
+      "id": "leviathan-coast-life-12",
+      "variantId": "resident-17"
+    },
+    {
+      "id": "leviathan-coast-life-13",
+      "variantId": "apprentice-02"
+    },
+    {
+      "id": "leviathan-coast-life-14",
+      "variantId": "apprentice-03"
+    },
+    {
+      "id": "leviathan-coast-life-15",
+      "variantId": "resident-18"
+    },
+    {
+      "id": "leviathan-coast-life-16",
+      "variantId": "resident-19"
+    },
+    {
+      "id": "leviathan-coast-life-17",
+      "variantId": "instructor-06"
+    },
+    {
+      "id": "leviathan-coast-life-18",
+      "variantId": "instructor-07"
+    },
+    {
+      "id": "leviathan-coast-life-2",
+      "variantId": "porter-04"
+    },
+    {
+      "id": "leviathan-coast-life-3",
+      "variantId": "artisan-01"
+    },
+    {
+      "id": "leviathan-coast-life-4",
+      "variantId": "artisan-02"
+    },
+    {
+      "id": "leviathan-coast-life-5",
+      "variantId": "archivist-20"
+    },
+    {
+      "id": "leviathan-coast-life-6",
+      "variantId": "archivist-01"
+    },
+    {
+      "id": "leviathan-coast-life-7",
+      "variantId": "guard-04"
+    },
+    {
+      "id": "leviathan-coast-life-8",
+      "variantId": "guard-05"
+    },
+    {
+      "id": "leviathan-coast-life-9",
+      "variantId": "resident-20"
+    },
+    {
+      "id": "leviathan-coast:apprentice-a",
+      "variantId": "apprentice-04"
+    },
+    {
+      "id": "leviathan-coast:apprentice-b",
+      "variantId": "apprentice-05"
+    },
+    {
+      "id": "leviathan-coast:artisan",
+      "variantId": "artisan-03"
+    },
+    {
+      "id": "leviathan-coast:guide",
+      "variantId": "guide-11"
+    },
+    {
+      "id": "leviathan-coast:healer",
+      "variantId": "healer-12"
+    },
+    {
+      "id": "leviathan-coast:hunter-a",
+      "variantId": "hunter-17"
+    },
+    {
+      "id": "leviathan-coast:hunter-b",
+      "variantId": "hunter-18"
+    },
+    {
+      "id": "leviathan-coast:keeper",
+      "variantId": "archivist-02"
+    },
+    {
+      "id": "leviathan-coast:porter-a",
+      "variantId": "porter-05"
+    },
+    {
+      "id": "leviathan-coast:porter-b",
+      "variantId": "porter-06"
+    },
+    {
+      "id": "leviathan-coast:watcher-a",
+      "variantId": "guard-06"
+    },
+    {
+      "id": "leviathan-coast:watcher-b",
+      "variantId": "guard-07"
+    },
+    {
+      "id": "luminous-marshes-life-1",
+      "variantId": "porter-08"
+    },
+    {
+      "id": "luminous-marshes-life-10",
+      "variantId": "resident-08"
+    },
+    {
+      "id": "luminous-marshes-life-11",
+      "variantId": "resident-09"
+    },
+    {
+      "id": "luminous-marshes-life-12",
+      "variantId": "resident-10"
+    },
+    {
+      "id": "luminous-marshes-life-13",
+      "variantId": "apprentice-13"
+    },
+    {
+      "id": "luminous-marshes-life-14",
+      "variantId": "apprentice-14"
+    },
+    {
+      "id": "luminous-marshes-life-15",
+      "variantId": "resident-11"
+    },
+    {
+      "id": "luminous-marshes-life-16",
+      "variantId": "resident-12"
+    },
+    {
+      "id": "luminous-marshes-life-17",
+      "variantId": "instructor-09"
+    },
+    {
+      "id": "luminous-marshes-life-18",
+      "variantId": "instructor-10"
+    },
+    {
+      "id": "luminous-marshes-life-2",
+      "variantId": "porter-09"
+    },
+    {
+      "id": "luminous-marshes-life-3",
+      "variantId": "artisan-08"
+    },
+    {
+      "id": "luminous-marshes-life-4",
+      "variantId": "artisan-09"
+    },
+    {
+      "id": "luminous-marshes-life-5",
+      "variantId": "archivist-05"
+    },
+    {
+      "id": "luminous-marshes-life-6",
+      "variantId": "archivist-06"
+    },
+    {
+      "id": "luminous-marshes-life-7",
+      "variantId": "guard-01"
+    },
+    {
+      "id": "luminous-marshes-life-8",
+      "variantId": "guard-02"
+    },
+    {
+      "id": "luminous-marshes-life-9",
+      "variantId": "resident-13"
+    },
+    {
+      "id": "luminous-marshes:apprentice-a",
+      "variantId": "apprentice-15"
+    },
+    {
+      "id": "luminous-marshes:apprentice-b",
+      "variantId": "apprentice-16"
+    },
+    {
+      "id": "luminous-marshes:artisan",
+      "variantId": "artisan-10"
+    },
+    {
+      "id": "luminous-marshes:guide",
+      "variantId": "guide-18"
+    },
+    {
+      "id": "luminous-marshes:healer",
+      "variantId": "healer-15"
+    },
+    {
+      "id": "luminous-marshes:hunter-a",
+      "variantId": "hunter-18"
+    },
+    {
+      "id": "luminous-marshes:hunter-b",
+      "variantId": "hunter-19"
+    },
+    {
+      "id": "luminous-marshes:keeper",
+      "variantId": "archivist-07"
+    },
+    {
+      "id": "luminous-marshes:porter-a",
+      "variantId": "porter-10"
+    },
+    {
+      "id": "luminous-marshes:porter-b",
+      "variantId": "porter-11"
+    },
+    {
+      "id": "luminous-marshes:watcher-a",
+      "variantId": "guard-03"
+    },
+    {
+      "id": "luminous-marshes:watcher-b",
+      "variantId": "guard-04"
+    },
+    {
+      "id": "market-artisan",
+      "variantId": "artisan-17"
+    },
+    {
+      "id": "market-table-artisan",
+      "variantId": "artisan-18"
+    },
+    {
+      "id": "memory-keeper",
+      "variantId": "archivist-01"
+    },
+    {
+      "id": "palace-v81-guard-east",
+      "variantId": "guard-01"
+    },
+    {
+      "id": "palace-v81-guard-west",
+      "variantId": "guard-02"
+    },
+    {
+      "id": "palace-v84-court-attendant",
+      "variantId": "royal-court-09"
+    },
+    {
+      "id": "palace-v84-court-envoy",
+      "variantId": "royal-court-10"
+    },
+    {
+      "id": "palace-v84-court-registrar",
+      "variantId": "royal-court-11"
+    },
+    {
+      "id": "palace-v84-court-seals",
+      "variantId": "royal-court-12"
+    },
+    {
+      "id": "pillar-jungle-life-1",
+      "variantId": "porter-12"
+    },
+    {
+      "id": "pillar-jungle-life-10",
+      "variantId": "resident-08"
+    },
+    {
+      "id": "pillar-jungle-life-11",
+      "variantId": "resident-09"
+    },
+    {
+      "id": "pillar-jungle-life-12",
+      "variantId": "resident-10"
+    },
+    {
+      "id": "pillar-jungle-life-13",
+      "variantId": "apprentice-17"
+    },
+    {
+      "id": "pillar-jungle-life-14",
+      "variantId": "apprentice-18"
+    },
+    {
+      "id": "pillar-jungle-life-15",
+      "variantId": "resident-11"
+    },
+    {
+      "id": "pillar-jungle-life-16",
+      "variantId": "resident-12"
+    },
+    {
+      "id": "pillar-jungle-life-17",
+      "variantId": "instructor-05"
+    },
+    {
+      "id": "pillar-jungle-life-18",
+      "variantId": "instructor-06"
+    },
+    {
+      "id": "pillar-jungle-life-2",
+      "variantId": "porter-13"
+    },
+    {
+      "id": "pillar-jungle-life-3",
+      "variantId": "artisan-04"
+    },
+    {
+      "id": "pillar-jungle-life-4",
+      "variantId": "artisan-05"
+    },
+    {
+      "id": "pillar-jungle-life-5",
+      "variantId": "archivist-05"
+    },
+    {
+      "id": "pillar-jungle-life-6",
+      "variantId": "archivist-06"
+    },
+    {
+      "id": "pillar-jungle-life-7",
+      "variantId": "guard-13"
+    },
+    {
+      "id": "pillar-jungle-life-8",
+      "variantId": "guard-14"
+    },
+    {
+      "id": "pillar-jungle-life-9",
+      "variantId": "resident-13"
+    },
+    {
+      "id": "pillar-jungle:apprentice-a",
+      "variantId": "apprentice-19"
+    },
+    {
+      "id": "pillar-jungle:apprentice-b",
+      "variantId": "apprentice-20"
+    },
+    {
+      "id": "pillar-jungle:artisan",
+      "variantId": "artisan-06"
+    },
+    {
+      "id": "pillar-jungle:guide",
+      "variantId": "guide-14"
+    },
+    {
+      "id": "pillar-jungle:healer",
+      "variantId": "healer-03"
+    },
+    {
+      "id": "pillar-jungle:hunter-a",
+      "variantId": "hunter-10"
+    },
+    {
+      "id": "pillar-jungle:hunter-b",
+      "variantId": "hunter-11"
+    },
+    {
+      "id": "pillar-jungle:keeper",
+      "variantId": "archivist-07"
+    },
+    {
+      "id": "pillar-jungle:porter-a",
+      "variantId": "porter-14"
+    },
+    {
+      "id": "pillar-jungle:porter-b",
+      "variantId": "porter-15"
+    },
+    {
+      "id": "pillar-jungle:watcher-a",
+      "variantId": "guard-15"
+    },
+    {
+      "id": "pillar-jungle:watcher-b",
+      "variantId": "guard-16"
+    },
+    {
+      "id": "pit-table-attendant",
+      "variantId": "arena-steward-18"
+    },
+    {
+      "id": "resident-arenas-1",
+      "variantId": "hunter-01"
+    },
+    {
+      "id": "resident-arenas-2",
+      "variantId": "guard-03"
+    },
+    {
+      "id": "resident-arenas-3",
+      "variantId": "herald-02"
+    },
+    {
+      "id": "resident-arenas-4",
+      "variantId": "apprentice-02"
+    },
+    {
+      "id": "resident-citadel-1",
+      "variantId": "hunter-02"
+    },
+    {
+      "id": "resident-citadel-2",
+      "variantId": "guard-04"
+    },
+    {
+      "id": "resident-citadel-3",
+      "variantId": "herald-03"
+    },
+    {
+      "id": "resident-citadel-4",
+      "variantId": "apprentice-03"
+    },
+    {
+      "id": "resident-clans-1",
+      "variantId": "herald-04"
+    },
+    {
+      "id": "resident-clans-2",
+      "variantId": "resident-11"
+    },
+    {
+      "id": "resident-clans-3",
+      "variantId": "apprentice-04"
+    },
+    {
+      "id": "resident-clans-4",
+      "variantId": "archivist-02"
+    },
+    {
+      "id": "resident-convoy-works-1",
+      "variantId": "hunter-03"
+    },
+    {
+      "id": "resident-convoy-works-2",
+      "variantId": "guard-05"
+    },
+    {
+      "id": "resident-convoy-works-3",
+      "variantId": "herald-05"
+    },
+    {
+      "id": "resident-convoy-works-4",
+      "variantId": "apprentice-05"
+    },
+    {
+      "id": "resident-enforcers-1",
+      "variantId": "hunter-04"
+    },
+    {
+      "id": "resident-enforcers-2",
+      "variantId": "guard-06"
+    },
+    {
+      "id": "resident-enforcers-3",
+      "variantId": "herald-06"
+    },
+    {
+      "id": "resident-enforcers-4",
+      "variantId": "apprentice-06"
+    },
+    {
+      "id": "resident-esplanade-1",
+      "variantId": "hunter-05"
+    },
+    {
+      "id": "resident-esplanade-2",
+      "variantId": "guard-07"
+    },
+    {
+      "id": "resident-esplanade-3",
+      "variantId": "herald-07"
+    },
+    {
+      "id": "resident-esplanade-4",
+      "variantId": "apprentice-07"
+    },
+    {
+      "id": "resident-forges-1",
+      "variantId": "apprentice-08"
+    },
+    {
+      "id": "resident-forges-2",
+      "variantId": "artisan-19"
+    },
+    {
+      "id": "resident-forges-3",
+      "variantId": "porter-07"
+    },
+    {
+      "id": "resident-forges-4",
+      "variantId": "forge-master-20"
+    },
+    {
+      "id": "resident-market-1",
+      "variantId": "artisan-20"
+    },
+    {
+      "id": "resident-market-2",
+      "variantId": "courier-02"
+    },
+    {
+      "id": "resident-market-3",
+      "variantId": "resident-12"
+    },
+    {
+      "id": "resident-market-4",
+      "variantId": "artisan-01"
+    },
+    {
+      "id": "resident-memory-1",
+      "variantId": "archivist-03"
+    },
+    {
+      "id": "resident-memory-2",
+      "variantId": "archivist-04"
+    },
+    {
+      "id": "resident-memory-3",
+      "variantId": "archivist-05"
+    },
+    {
+      "id": "resident-memory-4",
+      "variantId": "courier-03"
+    },
+    {
+      "id": "resident-port-1",
+      "variantId": "porter-08"
+    },
+    {
+      "id": "resident-port-2",
+      "variantId": "dock-officer-17"
+    },
+    {
+      "id": "resident-port-3",
+      "variantId": "porter-09"
+    },
+    {
+      "id": "resident-port-4",
+      "variantId": "guide-11"
+    },
+    {
+      "id": "resident-rampart-walk-1",
+      "variantId": "hunter-06"
+    },
+    {
+      "id": "resident-rampart-walk-2",
+      "variantId": "guard-08"
+    },
+    {
+      "id": "resident-rampart-walk-3",
+      "variantId": "herald-08"
+    },
+    {
+      "id": "resident-rampart-walk-4",
+      "variantId": "apprentice-09"
+    },
+    {
+      "id": "resident-temple-1",
+      "variantId": "hunter-07"
+    },
+    {
+      "id": "resident-temple-2",
+      "variantId": "guard-09"
+    },
+    {
+      "id": "resident-temple-3",
+      "variantId": "herald-09"
+    },
+    {
+      "id": "resident-temple-4",
+      "variantId": "apprentice-10"
+    },
+    {
+      "id": "resident-terraces-1",
+      "variantId": "hunter-08"
+    },
+    {
+      "id": "resident-terraces-2",
+      "variantId": "guard-10"
+    },
+    {
+      "id": "resident-terraces-3",
+      "variantId": "herald-10"
+    },
+    {
+      "id": "resident-terraces-4",
+      "variantId": "apprentice-11"
+    },
+    {
+      "id": "resident-undercity-1",
+      "variantId": "hunter-09"
+    },
+    {
+      "id": "resident-undercity-2",
+      "variantId": "guard-11"
+    },
+    {
+      "id": "resident-undercity-3",
+      "variantId": "herald-11"
+    },
+    {
+      "id": "resident-undercity-4",
+      "variantId": "apprentice-12"
+    },
+    {
+      "id": "resident-v69-arenas-1",
+      "variantId": "arena-steward-19"
+    },
+    {
+      "id": "resident-v69-arenas-2",
+      "variantId": "resident-13"
+    },
+    {
+      "id": "resident-v69-arenas-3",
+      "variantId": "apprentice-13"
+    },
+    {
+      "id": "resident-v69-citadel-1",
+      "variantId": "herald-12"
+    },
+    {
+      "id": "resident-v69-citadel-2",
+      "variantId": "porter-10"
+    },
+    {
+      "id": "resident-v69-citadel-3",
+      "variantId": "witness-18"
+    },
+    {
+      "id": "resident-v69-clans-1",
+      "variantId": "herald-13"
+    },
+    {
+      "id": "resident-v69-clans-2",
+      "variantId": "apprentice-14"
+    },
+    {
+      "id": "resident-v69-clans-3",
+      "variantId": "porter-11"
+    },
+    {
+      "id": "resident-v69-convoy-works-1",
+      "variantId": "dock-officer-18"
+    },
+    {
+      "id": "resident-v69-convoy-works-2",
+      "variantId": "porter-12"
+    },
+    {
+      "id": "resident-v69-convoy-works-3",
+      "variantId": "apprentice-15"
+    },
+    {
+      "id": "resident-v69-enforcers-1",
+      "variantId": "archivist-06"
+    },
+    {
+      "id": "resident-v69-enforcers-2",
+      "variantId": "guard-12"
+    },
+    {
+      "id": "resident-v69-enforcers-3",
+      "variantId": "courier-04"
+    },
+    {
+      "id": "resident-v69-esplanade-1",
+      "variantId": "resident-14"
+    },
+    {
+      "id": "resident-v69-esplanade-2",
+      "variantId": "apprentice-16"
+    },
+    {
+      "id": "resident-v69-esplanade-3",
+      "variantId": "archivist-07"
+    },
+    {
+      "id": "resident-v69-forges-1",
+      "variantId": "artisan-02"
+    },
+    {
+      "id": "resident-v69-forges-2",
+      "variantId": "artisan-03"
+    },
+    {
+      "id": "resident-v69-forges-3",
+      "variantId": "apprentice-17"
+    },
+    {
+      "id": "resident-v69-market-1",
+      "variantId": "artisan-04"
+    },
+    {
+      "id": "resident-v69-market-2",
+      "variantId": "artisan-05"
+    },
+    {
+      "id": "resident-v69-market-3",
+      "variantId": "courier-05"
+    },
+    {
+      "id": "resident-v69-memory-1",
+      "variantId": "archivist-08"
+    },
+    {
+      "id": "resident-v69-memory-2",
+      "variantId": "archivist-09"
+    },
+    {
+      "id": "resident-v69-memory-3",
+      "variantId": "apprentice-18"
+    },
+    {
+      "id": "resident-v69-port-1",
+      "variantId": "dock-officer-19"
+    },
+    {
+      "id": "resident-v69-port-2",
+      "variantId": "porter-13"
+    },
+    {
+      "id": "resident-v69-port-3",
+      "variantId": "apprentice-19"
+    },
+    {
+      "id": "resident-v69-rampart-walk-1",
+      "variantId": "guard-13"
+    },
+    {
+      "id": "resident-v69-rampart-walk-2",
+      "variantId": "artisan-06"
+    },
+    {
+      "id": "resident-v69-rampart-walk-3",
+      "variantId": "courier-06"
+    },
+    {
+      "id": "resident-v69-temple-1",
+      "variantId": "guard-14"
+    },
+    {
+      "id": "resident-v69-temple-2",
+      "variantId": "porter-14"
+    },
+    {
+      "id": "resident-v69-temple-3",
+      "variantId": "rite-keeper-02"
+    },
+    {
+      "id": "resident-v69-terraces-1",
+      "variantId": "instructor-18"
+    },
+    {
+      "id": "resident-v69-terraces-2",
+      "variantId": "apprentice-20"
+    },
+    {
+      "id": "resident-v69-terraces-3",
+      "variantId": "instructor-19"
+    },
+    {
+      "id": "resident-v69-undercity-1",
+      "variantId": "artisan-07"
+    },
+    {
+      "id": "resident-v69-undercity-2",
+      "variantId": "witness-19"
+    },
+    {
+      "id": "resident-v69-undercity-3",
+      "variantId": "porter-15"
+    },
+    {
+      "id": "rite-keeper",
+      "variantId": "rite-keeper-03"
+    },
+    {
+      "id": "storm-chain-life-1",
+      "variantId": "porter-15"
+    },
+    {
+      "id": "storm-chain-life-10",
+      "variantId": "resident-11"
+    },
+    {
+      "id": "storm-chain-life-11",
+      "variantId": "resident-12"
+    },
+    {
+      "id": "storm-chain-life-12",
+      "variantId": "resident-13"
+    },
+    {
+      "id": "storm-chain-life-13",
+      "variantId": "apprentice-18"
+    },
+    {
+      "id": "storm-chain-life-14",
+      "variantId": "apprentice-19"
+    },
+    {
+      "id": "storm-chain-life-15",
+      "variantId": "resident-14"
+    },
+    {
+      "id": "storm-chain-life-16",
+      "variantId": "resident-15"
+    },
+    {
+      "id": "storm-chain-life-17",
+      "variantId": "instructor-02"
+    },
+    {
+      "id": "storm-chain-life-18",
+      "variantId": "instructor-03"
+    },
+    {
+      "id": "storm-chain-life-2",
+      "variantId": "porter-16"
+    },
+    {
+      "id": "storm-chain-life-3",
+      "variantId": "artisan-09"
+    },
+    {
+      "id": "storm-chain-life-4",
+      "variantId": "artisan-10"
+    },
+    {
+      "id": "storm-chain-life-5",
+      "variantId": "archivist-12"
+    },
+    {
+      "id": "storm-chain-life-6",
+      "variantId": "archivist-13"
+    },
+    {
+      "id": "storm-chain-life-7",
+      "variantId": "guard-16"
+    },
+    {
+      "id": "storm-chain-life-8",
+      "variantId": "guard-17"
+    },
+    {
+      "id": "storm-chain-life-9",
+      "variantId": "resident-16"
+    },
+    {
+      "id": "storm-chain:apprentice-a",
+      "variantId": "apprentice-20"
+    },
+    {
+      "id": "storm-chain:apprentice-b",
+      "variantId": "apprentice-01"
+    },
+    {
+      "id": "storm-chain:artisan",
+      "variantId": "artisan-11"
+    },
+    {
+      "id": "storm-chain:guide",
+      "variantId": "guide-19"
+    },
+    {
+      "id": "storm-chain:healer",
+      "variantId": "healer-04"
+    },
+    {
+      "id": "storm-chain:hunter-a",
+      "variantId": "hunter-09"
+    },
+    {
+      "id": "storm-chain:hunter-b",
+      "variantId": "hunter-10"
+    },
+    {
+      "id": "storm-chain:keeper",
+      "variantId": "archivist-14"
+    },
+    {
+      "id": "storm-chain:porter-a",
+      "variantId": "porter-17"
+    },
+    {
+      "id": "storm-chain:porter-b",
+      "variantId": "porter-18"
+    },
+    {
+      "id": "storm-chain:watcher-a",
+      "variantId": "guard-18"
+    },
+    {
+      "id": "storm-chain:watcher-b",
+      "variantId": "guard-19"
+    },
+    {
+      "id": "terrace-instructor",
+      "variantId": null
+    },
+    {
+      "id": "thermal-caves-life-1",
+      "variantId": "porter-18"
+    },
+    {
+      "id": "thermal-caves-life-10",
+      "variantId": "resident-14"
+    },
+    {
+      "id": "thermal-caves-life-11",
+      "variantId": "resident-15"
+    },
+    {
+      "id": "thermal-caves-life-12",
+      "variantId": "resident-16"
+    },
+    {
+      "id": "thermal-caves-life-13",
+      "variantId": "apprentice-19"
+    },
+    {
+      "id": "thermal-caves-life-14",
+      "variantId": "apprentice-20"
+    },
+    {
+      "id": "thermal-caves-life-15",
+      "variantId": "resident-17"
+    },
+    {
+      "id": "thermal-caves-life-16",
+      "variantId": "resident-18"
+    },
+    {
+      "id": "thermal-caves-life-17",
+      "variantId": "instructor-15"
+    },
+    {
+      "id": "thermal-caves-life-18",
+      "variantId": "instructor-16"
+    },
+    {
+      "id": "thermal-caves-life-2",
+      "variantId": "porter-19"
+    },
+    {
+      "id": "thermal-caves-life-3",
+      "variantId": "artisan-14"
+    },
+    {
+      "id": "thermal-caves-life-4",
+      "variantId": "artisan-15"
+    },
+    {
+      "id": "thermal-caves-life-5",
+      "variantId": "archivist-07"
+    },
+    {
+      "id": "thermal-caves-life-6",
+      "variantId": "archivist-08"
+    },
+    {
+      "id": "thermal-caves-life-7",
+      "variantId": "guard-11"
+    },
+    {
+      "id": "thermal-caves-life-8",
+      "variantId": "guard-12"
+    },
+    {
+      "id": "thermal-caves-life-9",
+      "variantId": "resident-19"
+    },
+    {
+      "id": "thermal-caves:apprentice-a",
+      "variantId": "apprentice-01"
+    },
+    {
+      "id": "thermal-caves:apprentice-b",
+      "variantId": "apprentice-02"
+    },
+    {
+      "id": "thermal-caves:artisan",
+      "variantId": "artisan-16"
+    },
+    {
+      "id": "thermal-caves:guide",
+      "variantId": "guide-08"
+    },
+    {
+      "id": "thermal-caves:healer",
+      "variantId": "healer-05"
+    },
+    {
+      "id": "thermal-caves:hunter-a",
+      "variantId": "hunter-20"
+    },
+    {
+      "id": "thermal-caves:hunter-b",
+      "variantId": "hunter-01"
+    },
+    {
+      "id": "thermal-caves:keeper",
+      "variantId": "archivist-09"
+    },
+    {
+      "id": "thermal-caves:porter-a",
+      "variantId": "porter-20"
+    },
+    {
+      "id": "thermal-caves:porter-b",
+      "variantId": "porter-01"
+    },
+    {
+      "id": "thermal-caves:watcher-a",
+      "variantId": "guard-13"
+    },
+    {
+      "id": "thermal-caves:watcher-b",
+      "variantId": "guard-14"
+    },
+    {
+      "id": "trophy-herald",
+      "variantId": "herald-14"
+    },
+    {
+      "id": "undercity-witness",
+      "variantId": "witness-20"
+    },
+    {
+      "id": "urban-v78:extra:lower-0",
+      "variantId": "witness-01"
+    },
+    {
+      "id": "urban-v78:extra:lower-1",
+      "variantId": "artisan-08"
+    },
+    {
+      "id": "urban-v78:extra:lower-2",
+      "variantId": "forge-master-01"
+    },
+    {
+      "id": "urban-v78:extra:lower-3",
+      "variantId": "witness-02"
+    },
+    {
+      "id": "urban-v78:extra:lower-4",
+      "variantId": "courier-07"
+    },
+    {
+      "id": "urban-v78:extra:lower-5",
+      "variantId": "artisan-09"
+    },
+    {
+      "id": "urban-v78:extra:lower-6",
+      "variantId": "healer-02"
+    },
+    {
+      "id": "urban-v78:extra:quay-0",
+      "variantId": "dock-officer-20"
+    },
+    {
+      "id": "urban-v78:extra:quay-1",
+      "variantId": "courier-08"
+    },
+    {
+      "id": "urban-v78:extra:quay-2",
+      "variantId": "artisan-10"
+    },
+    {
+      "id": "urban-v78:extra:quay-3",
+      "variantId": "courier-09"
+    },
+    {
+      "id": "urban-v78:extra:quay-4",
+      "variantId": "dock-officer-01"
+    },
+    {
+      "id": "urban-v78:extra:quay-5",
+      "variantId": "courier-10"
+    },
+    {
+      "id": "urban-v78:extra:quay-6",
+      "variantId": "artisan-11"
+    },
+    {
+      "id": "urban-v84:kennel-care",
+      "variantId": "kennel-handler-03"
+    },
+    {
+      "id": "urban-v84:kennel-return",
+      "variantId": "kennel-handler-04"
+    },
+    {
+      "id": "urban-v84:stable-harness",
+      "variantId": "stable-keeper-15"
+    },
+    {
+      "id": "urban-v84:stable-supplies",
+      "variantId": "stable-keeper-16"
+    }
+  ]
+}

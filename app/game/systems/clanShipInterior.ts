@@ -105,12 +105,21 @@ export const CLAN_SHIP_INTERIOR_ROOMS: Readonly<Record<ClanShipRoomId, ClanShipI
   soins: {
     id: 'soins', label: 'Baie médicale', subtitle: 'Soins · récupération entre les chasses',
     serviceLabel: 'Accéder aux soins', accent: '#8ce5bd', servicePoint: { x: 740, y: 655 }, doors: doorsFor('soins'),
+    // Native painted silhouettes begin below the rear patient gallery. The
+    // same translation moves the physical furniture; service reach stays clear.
     fixtures: [
-      { id: 'medical-bed', art: 'bed', x: 730, y: 585, width: 315, height: 175, footprint: { x: 590, y: 530, width: 280, height: 55 } },
-      { id: 'medical-terminal', art: 'terminal', x: 1030, y: 550, width: 105, height: 205, footprint: { x: 990, y: 520, width: 80, height: 30 } },
+      { id: 'medical-bed', art: 'bed', x: 730, y: 615, width: 315, height: 175, footprint: { x: 590, y: 560, width: 280, height: 55 } },
+      { id: 'medical-terminal', art: 'terminal', x: 1030, y: 700, width: 105, height: 205, footprint: { x: 990, y: 670, width: 80, height: 30 } },
     ],
   },
 };
+
+/** The care attendant has a separate post to the right of the patient gallery.
+ * Like the other stationary crew, this raised socket creates no floor obstacle. */
+export function clanShipInteriorCrewPoint(roomId: ClanShipRoomId): ClanShipInteriorPoint {
+  const room = CLAN_SHIP_INTERIOR_ROOMS[roomId];
+  return { x: roomId === 'soins' ? 1160 : roomId === 'conseil' ? 1120 : Math.min(1160, room.servicePoint.x + 180), y: 500 };
+}
 
 const finitePoint = (point: ClanShipInteriorPoint): boolean => Number.isFinite(point?.x) && Number.isFinite(point?.y);
 const validRoom = (roomId: ClanShipRoomId): boolean => Object.prototype.hasOwnProperty.call(CLAN_SHIP_INTERIOR_ROOMS, roomId);
