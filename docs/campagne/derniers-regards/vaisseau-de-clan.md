@@ -329,7 +329,9 @@ Preuve retenue · **Donner deux pressions sur le poignet**. Le verrou reste à s
 
 **Prochaine scène de terrain.** Mettre le poignet bandé du blessé en vue de Kei. Au verrou, rapprocher les repères du cadre et de la poignée avant de montrer les deux pressions sur le poignet libre. Faire glisser la chaise hors de la voie du brancard. Les deux veilleurs, la chaise et le brancard restent du côté des soins.
 
-## 23 · Le poids du faux trophée
+<a id="23--le-poids-du-faux-trophée"></a>
+
+## 23 · Le socle de Rauk
 
 **Clan Ship · salle des trophées et armurerie** · 19 à 28 min visées en scène complète. Ancre terrain `trophees`. Identifiant de sauvegarde `regard-23`.
 

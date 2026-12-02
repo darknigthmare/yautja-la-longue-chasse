@@ -2180,7 +2180,7 @@
   },
   {
     "id": "regard-23",
-    "title": "Le poids du faux trophée",
+    "title": "Le socle de Rauk",
     "site": "Clan Ship · salle des trophées et armurerie",
     "sector": "ship",
     "discovery": "Un crâne bascule de son socle et découvre le biomasque de Rauk dans la niche de service. Tesh, qui a veillé son corps au retour de l’atelier, demande qu’on respecte son dernier souhait et qu’on laisse ce grand socle vide.",
@@ -2774,10 +2774,10 @@
   },
   {
     "id": "regard-29",
-    "title": "Le troisième chasseur",
+    "title": "La marque retournée",
     "site": "The PIT · arène 140, Pine Barrens",
     "sector": "pit",
-    "discovery": "Au pied du pin, la garde retrouve le biomasque de Rhas sous les aiguilles. Quelqu’un a posé la marque de Ser à la place du vainqueur. Ser la retourne contre le sable. Il avait déjà replié ses lames quand Rhas est tombé.",
+    "discovery": "Au pied du pin, la garde retrouve le biomasque de Rhas sous les aiguilles. La marque de Ser repose à la place du vainqueur. Ser la retourne contre le sable. Devant la garde, il présente ses poignets et replie lentement ses lames. La garde te tend le masque.",
     "owner": "Rhas, chasseur des Pins",
     "cast": [
       "Ser, adversaire du dernier duel",

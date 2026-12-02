@@ -2,11 +2,13 @@
 
 Ouvrir la pause du combat dans l’arène indiquée. Le signal appartient au combat en cours. [Chapitre et règles de reprise](README.md)
 
-## 29 · Le troisième chasseur
+<a id="29--le-troisième-chasseur"></a>
+
+## 29 · La marque retournée
 
 **The PIT · arène 140, Pine Barrens** · 20 à 30 min visées en scène complète. Ancre terrain `arena-140-bad-blood-pine-barrens`. Identifiant de sauvegarde `regard-29`.
 
-**Découverte.** Au pied du pin, la garde retrouve le biomasque de Rhas sous les aiguilles. Quelqu’un a posé la marque de Ser à la place du vainqueur. Ser la retourne contre le sable. Il avait déjà replié ses lames quand Rhas est tombé.
+**Découverte.** Au pied du pin, la garde retrouve le biomasque de Rhas sous les aiguilles. La marque de Ser repose à la place du vainqueur. Ser la retourne contre le sable. Devant la garde, il présente ses poignets et replie lentement ses lames. La garde te tend le masque.
 
 **Porteur.** Rhas, chasseur des Pins.
 

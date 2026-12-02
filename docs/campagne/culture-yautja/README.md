@@ -7,6 +7,7 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Besoin de création | Où regarder |
 | --- | --- |
 | Choisir ce qu’un clan accepte, ce qu’un adversaire représente, ou ce qu’une mort exige | [Neuf films, scènes et contre-exemples](FILMS_ET_SCENES.md) |
+| Faire réagir celui qui porte le corps, le survivant ou l’Ancien qui les reçoit | [Qui a vu tomber le chasseur ?](RITES_ET_MEMOIRE.md#ceux-qui-ont-vu-tomber-le-chasseur) |
 | Écrire un renoncement, une reddition ou un témoin qui reparaît | [Quand le Yautja renonce à la prise](RENONCER_A_LA_PRISE.md) |
 | Écrire un apprenti, une chasseuse, un vétéran, un renégat ou un Enforcer | [Jeux, romans, comics et figurines sous licence](JEUX_RECITS_ET_CLANS.md) |
 | Dessiner un visage ou une pose, animer un déplacement, enregistrer une voix | [Gestes, mouvement, jeu masqué, mandibules et voix](GESTES_ET_VOIX.md) |
