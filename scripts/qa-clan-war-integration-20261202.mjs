@@ -285,6 +285,10 @@ async function outerCase(viewport,url,orderFirst="halt"){
   await page.waitForFunction(({key,due})=>JSON.parse(localStorage.getItem(key)).outer[0]?.dueAt>due,{key,due:before.outer[0].dueAt});
   // These labels are rendered from committed world state, after the IDB fence
   // is confirmed; the localStorage mirror alone is an earlier write phase.
+  // Date.now at the click can lead the UI's sampled clock. Advance one
+  // sampling interval inside the physical pause before waiting for its DOM.
+  // The exact endsAt-1/endsAt boundaries below remain unchanged.
+  await tick(page,1000);
   await dossier().locator("[data-war-outer-physical-pause]").waitFor();
   const after=await read(page);assert.equal(after.outer[0].dueAt-before.outer[0].dueAt,kind==="halt"?15000:10000);
   assert.equal(after.rav,before.rav);return after;
