@@ -58,7 +58,10 @@ test("Carver's surrender allows only mercy; crates enter the register after extr
   assert.deepEqual(earthHuntActions(state, duel), ["spare"]);
   assert.equal(advanceEarthField(contract, ready, { kind: "hunt-act", action: "finish" }), null);
   const panel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt: duel, state, blocked: false });
+  assert.match(panel, /href="\/game\/earth\/hunts\/T-CT-04A\/reddition\.webp"/);
+  assert.match(panel, /aria-label="Carver désarmé, les mains levées"/);
   assert.match(panel, /Épargner Carver et emporter les caisses/);
+  assert.match(panel, /L’arme de Carver tombe sur le flotteur. Il lève les mains et s’écarte des caisses/);
   assert.doesNotMatch(panel, /data-earth-hunt-action="finish"|E conclure|cheffe|gage/);
   const spared = advanceEarthField(contract, ready, { kind: "hunt-act", action: "spare" });
   assert.equal(spared.hunt.phase, "honored");
@@ -72,6 +75,8 @@ test("Carver's surrender allows only mercy; crates enter the register after extr
   assert.doesNotMatch(report, /Honorée|Gage consigné/);
   const strand = earthFieldContract("T-CT-17A-chasse");
   assert.deepEqual(earthHuntActions(state, strand.hunt), ["spare", "finish"]);
+  const strandPanel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt: strand.hunt, state, blocked: false });
+  assert.match(strandPanel, /href="\/game\/earth\/hunts\/T-CT-17A\/idle\.webp"/);
   assert.deepEqual(earthFieldHuntTrophies({ [strand.id]: archived }), []);
   const slain = advanceEarthHunt(strand.hunt, state, "finish");
   const identified = advanceEarthHunt(strand.hunt, slain, "identify");

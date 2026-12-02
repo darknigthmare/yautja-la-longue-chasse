@@ -20,7 +20,8 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
   actions: readonly string[]; blocked: boolean; onAction: (action: string) => void; spareLabel?: string;
 }) {
   const onGround = phase === "down" || phase === "identified" || phase === "secured";
-  const pose = onGround ? "a-terre" : phase === "escaped" ? "fuite" : cueSprite ?? (cue === "guard" ? "garde" : cue === "escape" ? "fuite" : cue ?? "idle");
+  const carverSurrenders = sourceId === "T-CT-04A" && phase === "decision";
+  const pose = carverSurrenders ? "reddition" : onGround ? "a-terre" : phase === "escaped" ? "fuite" : cueSprite ?? (cue === "guard" ? "garde" : cue === "escape" ? "fuite" : cue ?? "idle");
   const hasSprite = sourceId && EARTH_TARGET_SPRITES.has(sourceId);
   const live = useRef({ actions, blocked, onAction });
   useEffect(() => { live.current = { actions, blocked, onAction }; });
@@ -36,7 +37,7 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
     return () => window.removeEventListener("keydown", key);
   }, []);
   return <div className={styles.stage} data-earth-duel-v208={cue ?? "none"} data-opening={opening}>
-    <svg viewBox="0 0 600 180" role="img" aria-label={"Affrontement avec " + target}>
+    <svg viewBox="0 0 600 180" role="img" aria-label={carverSurrenders ? "Carver désarmé, les mains levées" : "Affrontement avec " + target}>
       <rect width="600" height="180" className={styles.bg} /><path d="M0 150 L600 150 L600 180 L0 180 Z" className={styles.ground} />
       <g transform="translate(170 150)" className={styles.hunter}><path d="M-11 0 L-8 -44 L-15 -78 Q0 -94 15 -78 L8 -44 L11 0 Z" />
         <path d="M-14 -78 Q0 -104 14 -78 Z" className={styles.mask} />
