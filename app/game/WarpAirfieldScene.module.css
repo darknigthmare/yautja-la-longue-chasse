@@ -1,0 +1,83 @@
+.hangar {
+  background:
+    linear-gradient(90deg, #07131bd9 0%, #07131b35 35%, #07131b77 100%),
+    url("/game/warp-universe/20261109-p1/185_1942_hangar_fond.png") center 63% / cover,
+    linear-gradient(#132c37, #0a171d);
+}
+
+.floor, .generator, .beam {
+  position: absolute;
+  pointer-events: none;
+}
+
+.floor {
+  inset: auto 10% 22%;
+  height: 2px;
+  background: #a5c5bc;
+  box-shadow: 0 3px 9px #031117;
+}
+
+.generator {
+  left: 39%;
+  bottom: 22%;
+  width: min(22%, 9rem);
+  height: 39%;
+  background: url("/game/warp-universe/20261109-p1/197_1942_generatrice.png") center bottom / contain no-repeat;
+}
+
+.beam {
+  inset: 0 14% 22% 69%;
+  background: linear-gradient(156deg, #f2dca984, #f3e6ab14 80%, transparent);
+  clip-path: polygon(0 0, 28% 0, 100% 100%, 12% 100%);
+  opacity: 0;
+}
+
+.beam[data-lit="true"] {
+  opacity: 1;
+}
+
+.sky {
+  background:
+    radial-gradient(ellipse at 15% 66%, #c5cec733, transparent 43%),
+    linear-gradient(156deg, #243944 7%, #0c2032 57%, #081723 89%);
+}
+
+.lanes {
+  position: absolute;
+  inset: 8% 8%;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: .35rem;
+}
+
+.lane {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: .45rem;
+  border-bottom: 1px dashed #a5c5bc67;
+  color: #f0f8f2;
+  font-size: .82rem;
+}
+
+.lane[data-corridor="true"] {
+  border-bottom: 2px solid #d4efab;
+}
+
+.flightIcon {
+  position: absolute;
+  left: 48%;
+  border: 1px solid #bcefe9;
+  border-radius: 999px;
+  padding: .2rem .5rem;
+  background: #102d39;
+  line-height: 1.2;
+}
+
+@media (max-width: 400px) {
+  .flightIcon {
+    left: 41%;
+    font-size: .73rem;
+  }
+}
