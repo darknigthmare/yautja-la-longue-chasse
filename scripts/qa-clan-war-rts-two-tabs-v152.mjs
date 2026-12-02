@@ -73,6 +73,14 @@ const pass=(name,detail)=>{checks.push({name,status:"PASS",detail});console.log(
 const op=page=>page.locator('[data-testid="clan-operations-v115"]');
 const read=page=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)||"null"),key);
 const raw=page=>page.evaluate(key=>localStorage.getItem(key),key);
+async function openArchive(page){
+  await page.bringToFront();
+  await op(page).locator('[data-war-command="archive"]').click();
+  const dialog=page.getByRole("dialog",{name:"Archives et règles",exact:true});
+  await dialog.waitFor({state:"visible"});
+  await dialog.evaluate(element=>Promise.all(element.getAnimations({subtree:true}).map(animation=>animation.finished.catch(()=>{}))));
+  return dialog;
+}
 let browser,online=false,held=false;
 try{
   await mkdir(output,{recursive:true});
@@ -174,7 +182,8 @@ try{
       {mode:"rts",realtime:false});
     await b.bringToFront();
     await op(b).getByRole("alert").filter({hasText:/Front V115 modifié/}).waitFor({timeout:15000});
-    assert.equal(await op(b).getByRole("button",{name:"Réinitialiser V115 uniquement"}).isDisabled(),true);
+    const staleArchive=await openArchive(b);
+    assert.equal(await staleArchive.getByRole("button",{name:"Réinitialiser V115 uniquement",exact:true}).isDisabled(),true);
     const latestBytes=await raw(b);
     await b.reload({waitUntil:"domcontentloaded"});
     await op(b).waitFor();
@@ -184,7 +193,8 @@ try{
         area?.textContent?.includes("Activer la bataille en temps réel");
     },null,{timeout:12000});
     assert.equal(await raw(b),latestBytes);
-    assert.equal(await op(b).getByRole("button",{name:"Réinitialiser V115 uniquement"}).isEnabled(),true);
+    const restoredArchive=await openArchive(b);
+    assert.equal(await restoredArchive.getByRole("button",{name:"Réinitialiser V115 uniquement",exact:true}).isEnabled(),true);
     pass("Stale RTS tab reloads authoritative alternating-mode archive without reset",
       {sameArchive:true});
     await b.screenshot({path:resolve(output,"04-rts-stale-reload.png"),fullPage:false});

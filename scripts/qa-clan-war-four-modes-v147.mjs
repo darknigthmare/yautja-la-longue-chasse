@@ -139,7 +139,12 @@ try{
      const root=document.querySelector('[data-testid="clan-operations-gauntlet-v133"]');
      return root?.getAttribute("data-current-mode")===id;
    },plan.id,{timeout:25000});
-   assert.equal(await op.getByRole("combobox",{name:"Territoire de la Bible V6"}).inputValue(),targetId);
+   await op.locator('[data-war-command="briefing"]').click();
+   const resumedBriefing=page.getByRole("dialog",{name:"Préparer un mandat",exact:true});await resumedBriefing.waitFor();
+   await resumedBriefing.locator('[data-war-briefing-step-button="target"]').click();
+   assert.equal(await resumedBriefing.getByRole("combobox",{name:"Territoire de la Bible V6",exact:true}).inputValue(),targetId);
+   await resumedBriefing.getByRole("button",{name:"Fermer : Préparer un mandat",exact:true}).click();
+   await resumedBriefing.waitFor({state:"hidden"});
    const resumed=await readArchive(page);
    assert.equal(resumed.serial,1);
    assert.equal(resumed.rav,saved.rav);

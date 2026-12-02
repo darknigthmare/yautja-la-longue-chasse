@@ -213,7 +213,9 @@ async function rtsCase(viewport,url){
   pass(viewport.name+": "+count+" RTS formations receive distinct orders in one durable commit",{clock:after.clock,rav:after.rav});
  }
  const beforeLock=await raw(page),lockHolder=await context.newPage();
- await lockHolder.goto(url+"/?inactive=1",{waitUntil:"domcontentloaded"});await op(lockHolder).waitFor();
+ await lockHolder.goto(url+"/?inactive=1",{waitUntil:"domcontentloaded"});await lockHolder.getByTestId("native-war-host").waitFor();
+ // The inactive host deliberately does not hydrate OperationsV115. The origin
+ // is fully loaded and its actual Web Locks API is the only holder needed.
  await lockHolder.evaluate(name=>new Promise(resolve=>{
   void navigator.locks.request(name,async()=>{let release;const held=new Promise(done=>{release=done;});window.__releaseClanWarLock=release;resolve(true);await held;});
  }),lockName);

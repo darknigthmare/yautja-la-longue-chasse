@@ -19,7 +19,7 @@ const sha=raw=>createHash("sha256").update(raw).digest("hex");
 const key="yautja.clan-war.v115.operations.fenced.v2";
 const campaignKey="yautja-long-hunt.save";
 const sourcePaths=[
- "app/game/GameClient.tsx","app/game/ClanWarPanelV85.tsx","app/game/ClanWarBibleV6Panel.tsx",
+ "app/game/GameClient.tsx","app/game/CampaignMainMenu.tsx","app/game/ClanWarPanelV85.tsx","app/game/ClanWarBibleV6Panel.tsx",
  "app/game/ClanWarOperationsV115.tsx","app/game/ClanWarHeroActionV116.tsx",
  "app/game/systems/clanWarHeroActionV116.ts","app/game/systems/clanWarHeroContractV116.ts",
  "app/game/HuntCanvas.tsx","app/game/useMenuGamepad.ts",
@@ -245,7 +245,7 @@ try{
  record("Native suspend confirms a real checkpoint and releases ownership without a second debit or fake outcome",{runId,sequence:suspended.active.hero.sequence});
  await screenshot("03-durable-suspended-native-raid.png");
  await page.locator(".top-bar").getByRole("button",{name:"Réglages",exact:true}).click();await settings.waitFor();
- await settings.getByRole("button",{name:"Menu principal · parties et sauvegardes",exact:true}).click();
+ await settings.locator("[data-campaign-save-panel]").getByRole("button",{name:"Sauvegarder et revenir au menu principal",exact:true}).click();
  await page.locator("[data-campaign-menu]").waitFor({timeout:60000});
  assert.equal(await page.locator('main.game-shell[data-game-screen]').count(),0);
  assert.equal((await readWar()).active.hero.runId,runId);
