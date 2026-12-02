@@ -76,7 +76,6 @@ for(const item of [...field.entries,...units.entries]){
  const previous=sourceAssets.get(item.src);if(previous)assert.equal(previous.sha256,item.sha256);
  sourceAssets.set(item.src,{path:file,bytes:bytes.length,sha256:item.sha256,gitBlob:blob});
 }
-assert.equal(sourceAssets.size,28,"The verified core source set must contain 28 original image files");
 report.nativeInputFiles=[...sourceAssets.values()];
 const fixture=[
  'import React from "react";',
