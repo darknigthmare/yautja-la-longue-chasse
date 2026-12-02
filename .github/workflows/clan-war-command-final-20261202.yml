@@ -1,6 +1,7 @@
 name: Clan war · Diegetic command integration 20261202
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [codex/clan-war-command-20261202]
 permissions:
   contents: read
