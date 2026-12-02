@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "ff7db2a16bccde1ac51fb1f90ec80a1eaeed2574",
+  "technicalEvidenceCommit": "168ad05f867016832de31b7c2fe8ba509fc80154",
+  "sourceRegistry": "app/game/data/recentSpriteLibraryV85.json",
+  "selection": {
+    "packId": "clans-v5",
+    "role": "Chefs de clan",
+    "expected": 10
+  },
+  "sourceMethod": "alpha16-and-visual-estimate",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "units": "native-source-pixels",
+    "canvasWidth": 1024,
+    "canvasHeight": 1536,
+    "pivotX": "midpoint of the two visually estimated foot contact centers",
+    "pivotY": "lowest sole at alpha >= 16",
+    "bodyTopY": "highest point of skull or biomask excluding independent weapons",
+    "bodyHeightPixels": "pivotPixels.y - bodyTopY; coordinate distance, not inclusive pixel count"
+  },
+  "estimation": {
+    "visualXAndTopTolerancePixels": 12,
+    "confidence": "approximate visual anchors for scene grounding; not anatomical metrology",
+    "soleY": "exact alpha16 bottom measured from unchanged native PNG",
+    "inspectionEvidence": [
+      "native first chief at full source canvas",
+      "all ten chiefs at uniform 1:6 full-canvas contact sheet"
+    ],
+    "pixelAlteration": false
+  },
+  "sheet": {
+    "path": "docs/qa/homeworld-clan-casting-v115-contact.png",
+    "sha256": "43b186b51ea330c61382012a1f9172d448e017ad86bf27a800fdba271fd522b0"
+  },
+  "records": [
+    {
+      "identityId": "maisons-des-braises--clan-leaders-01",
+      "groupId": "maisons-des-braises",
+      "groupLabel": "Maisons des Braises",
+      "regionId": "ash-marches",
+      "src": "/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png",
+      "sourcePath": "public/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png",
+      "sha256": "74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a",
+      "bytes": 2500860,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 88,
+        "y": 21,
+        "width": 805,
+        "height": 1493,
+        "right": 892,
+        "bottom": 1513,
+        "pixels": 629241
+      },
+      "bodyTopY": 24,
+      "bodyHeightPixels": 1489,
+      "pivotPixels": {
+        "x": 552,
+        "y": 1513
+      },
+      "footContactCenterXEstimate": {
+        "front": 338,
+        "rear": 766
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "peuple-des-citernes--clan-leaders-01",
+      "groupId": "peuple-des-citernes",
+      "groupLabel": "Peuple des Citernes",
+      "regionId": "glass-desert",
+      "src": "/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png",
+      "sourcePath": "public/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png",
+      "sha256": "809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60",
+      "bytes": 2409929,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 234,
+        "y": 12,
+        "width": 659,
+        "height": 1503,
+        "right": 892,
+        "bottom": 1514,
+        "pixels": 555186
+      },
+      "bodyTopY": 12,
+      "bodyHeightPixels": 1502,
+      "pivotPixels": {
+        "x": 567,
+        "y": 1514
+      },
+      "footContactCenterXEstimate": {
+        "front": 372,
+        "rear": 762
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "gardiens-des-hautes-branches--clan-leaders-01",
+      "groupId": "gardiens-des-hautes-branches",
+      "groupLabel": "Gardiens des Hautes Branches",
+      "regionId": "pillar-jungle",
+      "src": "/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png",
+      "sourcePath": "public/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png",
+      "sha256": "c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553",
+      "bytes": 2376050,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 203,
+        "y": 9,
+        "width": 711,
+        "height": 1499,
+        "right": 913,
+        "bottom": 1507,
+        "pixels": 579416
+      },
+      "bodyTopY": 9,
+      "bodyHeightPixels": 1498,
+      "pivotPixels": {
+        "x": 552,
+        "y": 1507
+      },
+      "footContactCenterXEstimate": {
+        "front": 348,
+        "rear": 756
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "veilleurs-des-eaux-calmes--clan-leaders-01",
+      "groupId": "veilleurs-des-eaux-calmes",
+      "groupLabel": "Veilleurs des Eaux Calmes",
+      "regionId": "luminous-marshes",
+      "src": "/game/imports/v85/library/a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22.png",
+      "sourcePath": "public/game/imports/v85/library/a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22.png",
+      "sha256": "a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22",
+      "bytes": 2489019,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 191,
+        "y": 8,
+        "width": 739,
+        "height": 1513,
+        "right": 929,
+        "bottom": 1520,
+        "pixels": 645348
+      },
+      "bodyTopY": 8,
+      "bodyHeightPixels": 1512,
+      "pivotPixels": {
+        "x": 588,
+        "y": 1520
+      },
+      "footContactCenterXEstimate": {
+        "front": 384,
+        "rear": 792
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "veilleurs-des-cretes--clan-leaders-01",
+      "groupId": "veilleurs-des-cretes",
+      "groupLabel": "Veilleurs des Crêtes",
+      "regionId": "storm-chain",
+      "src": "/game/imports/v85/library/23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74.png",
+      "sourcePath": "public/game/imports/v85/library/23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74.png",
+      "sha256": "23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74",
+      "bytes": 2426212,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 87,
+        "y": 7,
+        "width": 811,
+        "height": 1507,
+        "right": 897,
+        "bottom": 1513,
+        "pixels": 628738
+      },
+      "bodyTopY": 28,
+      "bodyHeightPixels": 1485,
+      "pivotPixels": {
+        "x": 555,
+        "y": 1513
+      },
+      "footContactCenterXEstimate": {
+        "front": 360,
+        "rear": 750
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "maisons-du-rivage--clan-leaders-01",
+      "groupId": "maisons-du-rivage",
+      "groupLabel": "Maisons du Rivage",
+      "regionId": "leviathan-coast",
+      "src": "/game/imports/v85/library/451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a.png",
+      "sourcePath": "public/game/imports/v85/library/451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a.png",
+      "sha256": "451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a",
+      "bytes": 2486224,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 183,
+        "y": 16,
+        "width": 710,
+        "height": 1505,
+        "right": 892,
+        "bottom": 1520,
+        "pixels": 646881
+      },
+      "bodyTopY": 16,
+      "bodyHeightPixels": 1504,
+      "pivotPixels": {
+        "x": 534,
+        "y": 1520
+      },
+      "footContactCenterXEstimate": {
+        "front": 336,
+        "rear": 732
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "artisans-de-la-roche-chaude--clan-leaders-01",
+      "groupId": "artisans-de-la-roche-chaude",
+      "groupLabel": "Artisans de la Roche Chaude",
+      "regionId": "thermal-caves",
+      "src": "/game/imports/v85/library/ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564.png",
+      "sourcePath": "public/game/imports/v85/library/ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564.png",
+      "sha256": "ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564",
+      "bytes": 2658958,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 73,
+        "y": 6,
+        "width": 866,
+        "height": 1514,
+        "right": 938,
+        "bottom": 1519,
+        "pixels": 766821
+      },
+      "bodyTopY": 30,
+      "bodyHeightPixels": 1489,
+      "pivotPixels": {
+        "x": 513,
+        "y": 1519
+      },
+      "footContactCenterXEstimate": {
+        "front": 318,
+        "rear": 708
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "maisons-du-givre--clan-leaders-01",
+      "groupId": "maisons-du-givre",
+      "groupLabel": "Maisons du Givre",
+      "regionId": "cold-crown",
+      "src": "/game/imports/v85/library/889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf.png",
+      "sourcePath": "public/game/imports/v85/library/889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf.png",
+      "sha256": "889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf",
+      "bytes": 2932191,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 89,
+        "y": 10,
+        "width": 902,
+        "height": 1504,
+        "right": 990,
+        "bottom": 1513,
+        "pixels": 817888
+      },
+      "bodyTopY": 15,
+      "bodyHeightPixels": 1498,
+      "pivotPixels": {
+        "x": 546,
+        "y": 1513
+      },
+      "footContactCenterXEstimate": {
+        "front": 288,
+        "rear": 804
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "conservateurs-des-anciennes-pierres--clan-leaders-01",
+      "groupId": "conservateurs-des-anciennes-pierres",
+      "groupLabel": "Conservateurs des Anciennes Pierres",
+      "regionId": "first-city-ruins",
+      "src": "/game/imports/v85/library/4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4.png",
+      "sourcePath": "public/game/imports/v85/library/4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4.png",
+      "sha256": "4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4",
+      "bytes": 2753604,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 165,
+        "y": 12,
+        "width": 768,
+        "height": 1509,
+        "right": 932,
+        "bottom": 1520,
+        "pixels": 729070
+      },
+      "bodyTopY": 24,
+      "bodyHeightPixels": 1496,
+      "pivotPixels": {
+        "x": 591,
+        "y": 1520
+      },
+      "footContactCenterXEstimate": {
+        "front": 378,
+        "rear": 804
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "gardiens-du-confinement--clan-leaders-01",
+      "groupId": "gardiens-du-confinement",
+      "groupLabel": "Gardiens du Confinement",
+      "regionId": "forbidden-reserve",
+      "src": "/game/imports/v85/library/e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3.png",
+      "sourcePath": "public/game/imports/v85/library/e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3.png",
+      "sha256": "e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3",
+      "bytes": 2339601,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds16": {
+        "x": 198,
+        "y": 12,
+        "width": 687,
+        "height": 1504,
+        "right": 884,
+        "bottom": 1515,
+        "pixels": 583627
+      },
+      "bodyTopY": 12,
+      "bodyHeightPixels": 1503,
+      "pivotPixels": {
+        "x": 591,
+        "y": 1515
+      },
+      "footContactCenterXEstimate": {
+        "front": 414,
+        "rear": 768
+      },
+      "sourceMethod": "alpha16-and-visual-estimate",
+      "pose": "single-pose-static",
+      "sourcePixelsModified": false,
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ]
+}
