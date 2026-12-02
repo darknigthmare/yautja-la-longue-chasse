@@ -1,0 +1,39 @@
+name: NPC villages V115 focused verification
+on:
+  push:
+    branches: [codex/npc-verify-villages-20261202]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /lib/
+            /types/
+            /public/**/*.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Read installed client component guidance
+        run: |
+          set -euo pipefail
+          find node_modules/next/dist/docs -iname '*use-client*' -print -exec cat {} \;
+      - name: Focused native model checks
+        run: |
+          set -euo pipefail
+          if test -f tests/homeworld-village-service-npcs-v115.test.mjs; then
+            node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/homeworld-village-service-npcs-v115.test.mjs
+          fi
