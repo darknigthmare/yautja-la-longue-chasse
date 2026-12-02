@@ -97,9 +97,8 @@ export default function ElderMentoring({ save, onCommand, onClose }: {
     if (operation.type === "watch" && state.attempt && state.attempt.observed < 2) {
       const stage = state.attempt.observed === 0 ? 0 : 1;
       const frames = mentoringFrames(state, stage);
-      const audio = audioRef.current;
-      void audio?.unlock().then(() => {
-        if (frames[0].noviceMoving) audio.footstep(0.45);
+      void audioRef.current?.unlock().then(() => {
+        if (frames[0].noviceMoving) audioRef.current?.footstep(0.45);
       });
       setMessage("");
       setPlayback({ command, frames, index: 0 });
