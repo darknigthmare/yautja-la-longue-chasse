@@ -67,7 +67,7 @@ jobs:
            await Promise.all(sessions.map(session=>session.send("Emulation.setFocusEmulationEnabled",{enabled:true})));
            await Promise.all(sessions.map(session=>session.send("Emulation.setFocusEmulationEnabled",{enabled:false})));
            await activate(a,"true-false-A-front");await activate(b,"true-false-B-front");
-           const flags=await browserSession.send("Browser.getBrowserCommandLine");results.browserArguments=flags.arguments.filter(arg=>/focus|headless|background|occlu|automation/.test(arg));
+           try{const flags=await browserSession.send("Browser.getBrowserCommandLine");results.browserArguments=flags.arguments.filter(arg=>/focus|headless|background|occlu|automation/.test(arg));}catch(error){results.browserArgumentsUnavailable=error.message;}
            const candidates=["node_modules/playwright-core/lib/server/chromium/crPage.js","node_modules/playwright-core/lib/coreBundle.js"],installed=candidates.find(file=>fs.existsSync(file)),source=installed?fs.readFileSync(installed,"utf8"):"",at=source.indexOf("Emulation.setFocusEmulationEnabled");
            results.installedFocusSnippet=at>=0?source.slice(Math.max(0,at-200),at+250):"not-found";
            assert.equal(results.playwrightVersion,"1.63.0");
@@ -75,6 +75,9 @@ jobs:
            results.realBlurObserved=real.some(row=>[row.A,row.B].some(page=>page.events.some(event=>event.type==="blur"&&event.trusted)));
            results.distinctFocusObserved=real.some(row=>row.A.hasFocus!==row.B.hasFocus);
            results.distinctVisibilityObserved=real.some(row=>row.A.hidden!==row.B.hidden);
+          assert.equal(results.realBlurObserved,true,"Actual browser focus transitions must emit trusted blur");
+          assert.equal(results.distinctFocusObserved,true,"Only the foreground target should have actual focus");
+          results.status="PASS";
            await context.close();
           }finally{
            fs.mkdirSync("outputs",{recursive:true});fs.writeFileSync("outputs/focus-probe.json",JSON.stringify(results,null,2)+"\n");
