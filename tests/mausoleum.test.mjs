@@ -16,9 +16,9 @@ test("nine requested DLC have distinct authored records, visible representations
   assert.equal(new Set(museum.MAUSOLEUM_CHRONICLES.map(item => item.id)).size, 9);
   assert.equal(museum.MAUSOLEUM_INSTALLED_CAMPAIGNS.length, 0);
   for (const item of museum.MAUSOLEUM_CHRONICLES) {
-    assert.equal(item.production, "not-produced");
+    assert.equal(item.production, item.id === "prey" ? "prototype" : "not-produced");
     assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
-    assert.match(item.unavailableReason, /non produite et non installée/);
+    assert.match(item.unavailableReason, item.id === "prey" ? /PREY 1719/ : /non produite et non installée/);
     for (const mask of item.masks) if (mask.src) assert(existsSync("public" + mask.src), mask.src);
   }
   const records = Object.fromEntries(museum.MAUSOLEUM_CHRONICLES.map(item => [item.id, item]));

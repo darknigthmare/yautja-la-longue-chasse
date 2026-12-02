@@ -25,6 +25,15 @@ export const CSP = [
   "form-action 'none'",
 ].join("; ");
 
+/** Permit only the embedded, bundled PREY document to be framed by the game shell. */
+export function documentPolicy(value) {
+  if (!isAppUrl(value)) return CSP;
+  const page = new URL(value).pathname;
+  if (page === "/game/dlc/prey-1719/index.html") return CSP.replace("frame-ancestors 'none'", "frame-ancestors 'self'");
+  if (page === "/") return CSP.replace("frame-src 'none'", "frame-src yautja://game/game/dlc/prey-1719/index.html");
+  return CSP;
+}
+
 export function isAppUrl(value) {
   try {
     const url = new URL(value);

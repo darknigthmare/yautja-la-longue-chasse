@@ -10,12 +10,15 @@ export interface MausoleumMask { id: string; name: string; src: string | null; n
 export interface MausoleumChronicle {
   id: string; title: string; gallery: "first" | "great" | "forbidden" | "temporal";
   era: string; summary: string; masks: readonly MausoleumMask[]; archive: readonly string[];
-  production: "not-produced"; unavailableReason: string;
+  production: "not-produced" | "prototype"; unavailableReason: string;
 }
 const m = (id: string, name: string, src: string | null = mask(id)): MausoleumMask => ({ id, name, src, note: src ? "Bitmap du projet ; fidélité intégrale non certifiée." : "Représentation propre à produire ; aucun autre masque ne lui est substitué." });
 const entry = (value: Omit<MausoleumChronicle, "production" | "unavailableReason">): MausoleumChronicle => ({ ...value, production: "not-produced", unavailableReason: "Campagne DLC non produite et non installée. Les arènes THE PIT ne constituent pas cette campagne." });
 export const MAUSOLEUM_CHRONICLES: readonly MausoleumChronicle[] = [
-  entry({ id: "prey", title: "Prey", gallery: "first", era: "Chasses anciennes", summary: "Dossier de Naru et du Feral Predator. La consultation reste distincte d’une future campagne humaine et Yautja.", masks: [m("feral", "Feral Predator")], archive: ["Biomask osseux", "Reconstitution de la proie à produire", "Journal du chasseur à produire"] }),
+  { id: "prey", title: "Prey", gallery: "first", era: "Grandes Plaines · 1719", production: "prototype",
+    summary: "Retrouve Naru, Taabe et Sarii dans les Grandes Plaines, puis revis la chasse du point de vue du Feral Predator.",
+    masks: [m("feral", "Feral Predator")], archive: ["Biomask osseux", "Naru et Taabe · 22 chapitres", "Feral Predator · 15 chapitres"],
+    unavailableReason: "Le pack PREY 1719 V0.6 est disponible dans les éditions locale et PC du jeu." },
   entry({ id: "predator", title: "Predator", gallery: "first", era: "1987 · jungle", summary: "La chasse de Jungle Hunter et le groupe de Dutch. Le lieu précis et les faits de la campagne devront être documentés lors de sa production.", masks: [m("jungle", "Jungle Hunter")], archive: ["Dutch et son groupe", "Données du biomask", "Traces environnementales à reconstituer"] }),
   entry({ id: "predator-2", title: "Predator 2", gallery: "first", era: "Chasse urbaine", summary: "Le dossier de City Hunter et de Harrigan, séparé de la collection des trophées réellement acquis par ton chasseur.", masks: [m("city", "City Hunter")], archive: ["Harrigan", "Équipement de City Hunter", "Archives du vaisseau à produire"] }),
   entry({ id: "avp", title: "Alien vs. Predator", gallery: "great", era: "Rite antarctique", summary: "Trois niches pour Scar, Celtic et Chopper autour de la même chronique ; aucun des trois n’est réduit à une variante de l’autre.", masks: [m("celtic", "Celtic"), m("scar", "Scar"), m("chopper", "Chopper")], archive: ["Lex", "Épreuve du temple", "Les trois chasseurs"] }),

@@ -21,9 +21,10 @@ import {
   MAUSOLEUM_CHRONICLES, MAUSOLEUM_GALLERIES, MAUSOLEUM_PHASE_LABELS, MAUSOLEUM_RITUAL_PHASES,
   canConsultMausoleum, canVisitMausoleumGallery, defaultMausoleumProgress, mausoleumAccess, mausoleumAlcoveEntries,
   atMausoleumWall, canReadMausoleumWall, hasReadMausoleumWall, mausoleumDlcState,
-  recordMausoleumCabinetReading, recordMausoleumVisit, recordMausoleumWallVisit,
+  launchMausoleumChronicle, MAUSOLEUM_INSTALLED_CAMPAIGNS, recordMausoleumCabinetReading, recordMausoleumVisit, recordMausoleumWallVisit,
   type MausoleumChronicle, type MausoleumProgress, type MausoleumRitualPhase,
 } from "./systems/mausoleum";
+import { PREY_ROOT, PREY_RETURN_KEY, hasPreyCampaigns, preyAdapter, preyCompleted, preyReturnTicket, preySaveKey } from "./systems/preyMausoleum";
 import styles from "./Mausoleum.module.css";
 import { createHeldDirectionV94 } from "./systems/heldDirectionV94";
 import { createPhaseClockV94 } from "./systems/phaseClockV94";
@@ -91,11 +92,51 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
   const [selected, setSelected] = useState<MausoleumChronicle | null>(null), [maskIndex, setMaskIndex] = useState(0), [phase, setPhase] = useState<MausoleumRitualPhase | null>(null), [notice, setNotice] = useState("");
   const [cabinetOpen, setCabinetOpen] = useState(false), [cabinetId, setCabinetId] = useState<string | null>(null);
   const [cinemaMaskHeld, setCinemaMaskHeld] = useState(false), [cinemaOpen, setCinemaOpen] = useState(false);
+  const [preyUrl, setPreyUrl] = useState<string | null>(null);
+  const [preyInstalled, setPreyInstalled] = useState(false), [preyFinished, setPreyFinished] = useState(false);
+  const [preyBootError, setPreyBootError] = useState(false);
+  const preyFrame = useRef<HTMLIFrameElement>(null);
+  const owner = save?.createdAt;
+  useEffect(() => {
+    // Published web builds omit this local content. Avoid probing the remote sprite fallback.
+    if (window.location.protocol !== "yautja:" && !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname) &&
+        process.env.NODE_ENV !== "development") return;
+    const abort = new AbortController();
+    fetch(PREY_ROOT + "installed.json", { signal: abort.signal, cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (!abort.signal.aborted) setPreyInstalled(hasPreyCampaigns(data)); })
+      .catch(() => { if (!abort.signal.aborted) setPreyInstalled(false); });
+    return () => abort.abort();
+  }, []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      try { setPreyFinished(!!owner && preyCompleted(localStorage.getItem(preySaveKey(owner)))); }
+      catch { setPreyFinished(false); }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [owner, preyUrl]);
+  const adapters = useMemo(() => preyInstalled
+    ? [...MAUSOLEUM_INSTALLED_CAMPAIGNS, preyAdapter(preyFinished, setPreyUrl)]
+    : MAUSOLEUM_INSTALLED_CAMPAIGNS, [preyFinished, preyInstalled]);
   const [wallOpen, setWallOpen] = useState(false);
   const [lineageOpen, setLineageOpen] = useState(false);
   const activeDialog = !!selected || cabinetOpen || cinemaOpen || wallOpen || lineageOpen;
   const root = useRef<HTMLElement>(null), scene = useRef<HTMLDivElement>(null), dialog = useRef<HTMLDivElement>(null), held = useRef(0), xRef = useRef(90), returnX = useRef(90), readArchive = useRef(false), trigger = useRef<HTMLElement | null>(null), progressRef = useRef(progress);
   useEffect(() => { progressRef.current = progress; }, [progress]);
+  // A reload in the DLC leaves a return ticket scoped to this tab and this hunter.
+  useEffect(() => {
+    if (!owner) return;
+    const frame = requestAnimationFrame(() => {
+      try {
+        const ticket = preyReturnTicket(sessionStorage.getItem(PREY_RETURN_KEY), owner, source);
+        if (!ticket) return;
+        xRef.current = target.current = returnX.current = ticket.actorX;
+        setGallery(ticket.galleryId); setPage(0); setX(ticket.actorX);
+        sessionStorage.removeItem(PREY_RETURN_KEY);
+      } catch { /* The normal entrance remains available without session storage. */ }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [owner, source]);
   const stopMovement = useCallback(() => {
     heldKeys.current.reset(); held.current = 0; target.current = xRef.current;
   }, []);
@@ -109,7 +150,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
   const alcove = { galleryId: gallery, page }, wallAccess = canReadMausoleumWall(alcove, access);
   const wallRegistered = hasReadMausoleumWall(progress, alcove);
   const nearWall = atMausoleumWall({ ...alcove, actorX: x }, access);
-  const heritageRecord = save?.heritageV152, owner = save?.createdAt;
+  const heritageRecord = save?.heritageV152;
   const inheritance = useMemo(() => owner ? normalizeHeritageV152(heritageRecord, owner)?.inheritance : null, [heritageRecord, owner]);
   const lineageGallery = gallery === "lineage";
   const inquiry = useMemo(() => inheritance ? heritageLineageInquiryV152(inheritance) : null, [inheritance]);
@@ -142,6 +183,35 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
     setSelected(null); setPhase(null); setCabinetOpen(false); setCabinetId(null); setCinemaOpen(false); setWallOpen(false); setLineageOpen(false); setNotice("");
     requestAnimationFrame(() => (trigger.current?.isConnected ? trigger.current : scene.current)?.focus());
   }, [resetPosition, setPhase]);
+  const launchCampaign = async () => {
+    if (!selected || !owner || paused || preyUrl) return;
+    setPreyBootError(false);
+    const result = await launchMausoleumChronicle(
+      { ownerCreatedAt: owner, chronicleId: selected.id, galleryId: gallery, actorX: xRef.current, source }, access,
+      ticket => {
+        try { sessionStorage.setItem(PREY_RETURN_KEY, JSON.stringify(ticket)); return true; }
+        catch { return false; }
+      }, adapters,
+    );
+    if (!result.started) setNotice(result.reason ?? "Impossible de lancer la chronique.");
+  };
+  const finishPrey = useCallback(() => {
+    try { sessionStorage.removeItem(PREY_RETURN_KEY); } catch { /* Returning in memory still works. */ }
+    setPreyUrl(null);
+    close();
+  }, [close]);
+  useEffect(() => {
+    if (!preyUrl) return;
+    const leave = (event: MessageEvent) => {
+      if (event.source === preyFrame.current?.contentWindow && event.data === "prey-1719:return") finishPrey();
+    };
+    window.addEventListener("message", leave);
+    return () => window.removeEventListener("message", leave);
+  }, [preyUrl, finishPrey]);
+  const syncPreyPause = useCallback(() => {
+    preyFrame.current?.contentWindow?.dispatchEvent(new CustomEvent("prey-1719:pause", { detail: paused }));
+  }, [paused]);
+  useEffect(syncPreyPause, [syncPreyPause]);
   const remove = useCallback(() => { if (paused || phase === "remove" || phase === "replace") return; if (phase) { ritualClock.current.pause(performance.now()); setPhase("remove"); } else close(); }, [phase, close, paused, setPhase]);
   const examine = () => {
     if (!nearest || blocked) return;
@@ -296,7 +366,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
     if (paused) return;
     if (activeDialog) remove(); else onExit();
   }, [activeDialog, remove, onExit, paused]);
-  useMenuGamepad(root, !paused, `${gallery}:${page}:${selected?.id}:${phase}:${cabinetOpen}:${cabinetId}:${cinemaOpen}:${wallOpen}:${lineageOpen}:${inquiry?.chapter}`, gamepadBack);
+  useMenuGamepad(root, !paused && !preyUrl, `${gallery}:${page}:${selected?.id}:${phase}:${cabinetOpen}:${cabinetId}:${cinemaOpen}:${wallOpen}:${lineageOpen}:${inquiry?.chapter}`, gamepadBack);
   const galleryLabel = lineageGallery ? "Galerie des lignées" : MAUSOLEUM_GALLERIES.find(entry => entry.id === gallery)?.name;
   const interactLabel = save ? controlActionShortcut("hunt.interact", save.settings.controlBindings) : "Entrée";
   return <section className={styles.root} ref={root} data-mausoleum data-mausoleum-source={source} data-mausoleum-phase={phase ?? "visit"} data-mausoleum-visited={progress.visited === true} aria-labelledby="mausoleum-title" onKeyDown={event => { if (isBack(event) && !event.defaultPrevented && !activeDialog && !paused) { event.preventDefault(); event.stopPropagation(); onExit(); } }}>
@@ -329,10 +399,10 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
       {wallAccess && <button type="button" className={styles.wallMarker} style={{ left: MAUSOLEUM_WALL_X / 9 + "%" }}
         data-mausoleum-wall data-wall-registered={wallRegistered} aria-label="Approcher le Mur des Chasses"
         onClick={() => approach(MAUSOLEUM_WALL_X)}>{wallRegistered ? "Visite inscrite" : "Registre de visite"}</button>}
-      {visible.map((entry, index) => <button type="button" key={entry.id} className={styles.pedestal} style={{ left: `${positions[index] / 9}%` }} aria-label={`Approcher le piédestal ${entry.title}`} data-mausoleum-pedestal={entry.id} data-mausoleum-dlc={entry.id} data-dlc-state={mausoleumDlcState(entry.id)} onClick={() => approach(positions[index])}>
+      {visible.map((entry, index) => <button type="button" key={entry.id} className={styles.pedestal} style={{ left: `${positions[index] / 9}%` }} aria-label={`Approcher le piédestal ${entry.title}`} data-mausoleum-pedestal={entry.id} data-mausoleum-dlc={entry.id} data-dlc-state={mausoleumDlcState(entry.id, adapters)} onClick={() => approach(positions[index])}>
         <img className={styles.stone} src="/game/homeworld/v56/mask-pedestal.png" alt="" draggable={false} />
         <span className={styles.masks}>{entry.masks.map(item => item.src ? <img key={item.id} src={item.src} alt={item.name} draggable={false} data-mausoleum-mask={item.id} /> : <span className={styles.missingMask} key={item.id} title={item.note}>Archive scellée</span>)}</span>
-        <span className={styles.caption}><strong>{entry.title}</strong><small>{MAUSOLEUM_DLC_LABELS[mausoleumDlcState(entry.id)]}</small>{progress.consultedIds.includes(entry.id) && <em>Dossier étudié</em>}</span>
+        <span className={styles.caption}><strong>{entry.title}</strong><small>{MAUSOLEUM_DLC_LABELS[mausoleumDlcState(entry.id, adapters)]}</small>{progress.consultedIds.includes(entry.id) && <em>Dossier étudié</em>}</span>
       </button>)}
       {cinemaGallery && <>
         <button type="button" className={styles.pedestal} style={{ left: `${CINEMA_MASK_X_M058 / 9}%` }}
@@ -406,7 +476,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
         <p>{galleryLabel} · Alcôve {page + 1}</p>
         <dl className={styles.wallLedger}>
           {visible.map(entry => {
-            const state = mausoleumDlcState(entry.id);
+            const state = mausoleumDlcState(entry.id, adapters);
             return <div key={entry.id} data-wall-title={entry.id} data-dlc-state={state}>
               <dt>{entry.title}</dt>
               <dd>{MAUSOLEUM_DLC_LABELS[state]}{progress.consultedIds.includes(entry.id) && " · Dossier étudié"}</dd>
@@ -432,7 +502,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
         </div>
         {cabinetEntry && <>
           <CabinetTranscript key={cabinetEntry.id} chronicle={cabinetEntry} paused={paused} />
-          <p className={styles.unavailable}>{cabinetEntry.unavailableReason}</p>
+          {mausoleumDlcState(cabinetEntry.id, adapters) === "unavailable" && <p className={styles.unavailable}>{cabinetEntry.unavailableReason}</p>}
         </>}
         <p role="status" aria-live="polite">{notice}</p>
         <div className={styles.actions}>
@@ -442,14 +512,29 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
         </div>
       </div>
     </div>}
-    {selected && <div className={styles.backdrop} inert={paused}><div className={styles.dossier} role="dialog" aria-modal="true" aria-labelledby="mausoleum-dossier-title" ref={dialog} tabIndex={-1} onKeyDown={onDialogKey}>
+    {preyUrl && <div className={styles.chroniclePlayer} inert={suspended} role="dialog" aria-modal="true" aria-label="PREY — La chasse de 1719">
+      <div className={styles.playerBar}><strong>PREY · 1719</strong><small>Retour manette · touche Vue / Select</small>
+        <button type="button" onClick={finishPrey}>Revenir au piédestal</button></div>
+      {preyBootError && <p role="alert">Le jeu PREY n’a pas pu démarrer. Tu peux revenir au piédestal.</p>}
+      <iframe ref={preyFrame} title="Campagnes de PREY 1719" src={preyUrl}
+        onError={() => setPreyBootError(true)} onLoad={() => {
+          const frame = preyFrame.current;
+          if (!frame?.contentDocument?.querySelector("#game") ||
+              !(frame.contentWindow as (Window & { __PREY_QA__?: unknown }) | null)?.__PREY_QA__) { setPreyBootError(true); return; }
+          syncPreyPause();
+          frame.focus();
+        }} />
+    </div>}
+    {selected && !preyUrl && <div className={styles.backdrop} inert={paused}><div className={styles.dossier} role="dialog" aria-modal="true" aria-labelledby="mausoleum-dossier-title" ref={dialog} tabIndex={-1} onKeyDown={onDialogKey}>
       <p className={styles.eyebrow}>{phase ? MAUSOLEUM_PHASE_LABELS[phase] : "EXAMINER LA CHASSE"}</p><h2 id="mausoleum-dossier-title">{selected.title}</h2>
       <div className={styles.inspect} data-ritual-pose={phase ?? "inspect"}>{displayedMask?.src ? <img src={displayedMask.src} alt={`${displayedMask.name} · reproduction d’étude`} draggable={false} style={{ animationPlayState: paused ? "paused" : "running" }} /> : <p>{displayedMask?.note}</p>}</div>
       <p>{displayedMask?.name} · {selected.era}</p>
       {!phase && selected.masks.length > 1 && <div className={styles.maskChoices}>{selected.masks.map((item, index) => <button type="button" key={item.id} aria-pressed={maskIndex === index} onClick={() => setMaskIndex(index)}>{item.name}</button>)}</div>}
-      {(!phase || phase === "archive") && <><p>{selected.summary}</p><ul>{selected.archive.map(value => <li key={value}>{value}</li>)}</ul><p className={styles.lore}>Données tactiques, capteurs, témoignages et scans peuvent servir à une reconstitution. Ton chasseur ne devient pas littéralement la proie. Ce dispositif de consultation est une adaptation du projet, pas une technologie déclarée canonique.</p><p className={styles.unavailable}>{selected.unavailableReason}</p></>}
+      {(!phase || phase === "archive") && <><p>{selected.summary}</p><ul>{selected.archive.map(value => <li key={value}>{value}</li>)}</ul><p className={styles.lore}>Données tactiques, capteurs, témoignages et scans peuvent servir à une reconstitution. Ton chasseur ne devient pas littéralement la proie. Ce dispositif de consultation est une adaptation du projet, pas une technologie déclarée canonique.</p>{mausoleumDlcState(selected.id, adapters) === "unavailable" && <p className={styles.unavailable}>{selected.unavailableReason}</p>}</>}
       <p role="status" aria-live="polite">{notice}</p>{notice && <button type="button" onClick={close}>Quitter sans enregistrer cette consultation</button>}
-      <div className={styles.actions}>{!phase ? <><button type="button" disabled={!displayedMask?.src || !canConsultMausoleum(access, selected.id)} onClick={() => { readArchive.current = false; ritualClock.current.reset(); setPhase("take"); }}>Revêtir une reproduction d’étude</button><button type="button" disabled title={selected.unavailableReason}>Lancer la chronique · non installée</button><button type="button" onClick={close}>Reposer / fermer</button></> : <button type="button" onClick={remove} disabled={phase === "remove" || phase === "replace"}>{phase === "archive" ? "Retirer le masque et revenir" : "Interrompre le rituel"}</button>}</div>
+      <div className={styles.actions}>{!phase ? <><button type="button" disabled={!displayedMask?.src || !canConsultMausoleum(access, selected.id)} onClick={() => { readArchive.current = false; ritualClock.current.reset(); setPhase("take"); }}>Revêtir une reproduction d’étude</button>{mausoleumDlcState(selected.id, adapters) === "unavailable"
+        ? <button type="button" disabled title={selected.unavailableReason}>Lancer la chronique · non installée</button>
+        : <button type="button" disabled={!canConsultMausoleum(access, selected.id)} onClick={() => void launchCampaign()}>Lancer la chronique</button>}<button type="button" onClick={close}>Reposer / fermer</button></> : <button type="button" onClick={remove} disabled={phase === "remove" || phase === "replace"}>{phase === "archive" ? "Retirer le masque et revenir" : "Interrompre le rituel"}</button>}</div>
       <p className={styles.lore}>Visualisation animée du masque en 2D. La cinématique corporelle de saisie et de port, ainsi que l’examen 3D, restent à produire.</p>
       {!phase && !canConsultMausoleum(access, selected.id) && <p>Étude rituelle : rang Young Blood et galerie autorisée requis. La visite ne change jamais le rang.</p>}
     </div></div>}
