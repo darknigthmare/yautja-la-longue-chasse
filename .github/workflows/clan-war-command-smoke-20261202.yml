@@ -1,0 +1,92 @@
+name: Clan war command · focused smoke
+on:
+  push:
+    branches: [codex/clan-war-command-smoke-20261202]
+permissions:
+  contents: read
+env:
+  SOURCE_COMMIT: ab1362be6ed257ea10fb3bacf419c4da22ea724d
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ab1362be6ed257ea10fb3bacf419c4da22ea724d
+          fetch-depth: 16
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /types/
+            /scripts/
+            /tests/
+            /build/
+            /.openai/
+            /public/game/clan-ship/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/clan-ship/interiors/conseil-v1.webp
+            /public/game/clan-ship/props/council-table-v1.webp
+            /public/game/clan-ship/props/archive-terminal-v1.webp
+            /public/game/clan-ship/props/berth-console-v1.webp
+            /public/game/clan-ship/props/armory-rack-v1.webp
+            /public/game/clan-ship/props/medical-bed-v1.webp
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        id: install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Read installed Next client contract
+        run: cat node_modules/next/dist/docs/01-app/03-api-reference/01-directives/use-client.md
+      - name: Actual tactical reducers and native hero protocol
+        id: node
+        if: always() && steps.install.outcome == 'success'
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/clan-war-assault-arrivals-and-contact.test.mjs tests/clan-war-assault-v106.test.mjs tests/clan-war-assault-replay-v115.test.mjs tests/clan-war-rts-group-orders.test.mjs tests/clan-war-hero-action-v116.test.mjs
+      - name: Exact existing console image bytes and source admission
+        id: art
+        if: always() && steps.install.outcome == 'success'
+        run: node scripts/audit-clan-war-console-art-20261202.mjs
+      - name: Clan war TypeScript contract
+        id: typecheck
+        if: always() && steps.install.outcome == 'success'
+        run: node node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v147.json
+      - name: Changed production and regression source ESLint
+        id: lint
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          const files=execFileSync('git',['diff','--name-only','d6769303a07b81a4012b6baf1f7ef8f1432f94c7','HEAD','--','app','scripts','tests'],{encoding:'utf8'}).trim().split('\n').filter(file=>/\.(ts|tsx|mjs)$/.test(file));
+          if(files.length)execFileSync('node_modules/.bin/eslint',files,{stdio:'inherit'});
+          NODE
+      - name: Record actual smoke outcomes
+        if: always()
+        env:
+          CHECK_node: ${{ steps.node.outcome }}
+          CHECK_art: ${{ steps.art.outcome }}
+          CHECK_typecheck: ${{ steps.typecheck.outcome }}
+          CHECK_lint: ${{ steps.lint.outcome }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const checks=['node','art','typecheck','lint'].map(id=>({id,outcome:process.env['CHECK_'+id]??'missing'}));
+          fs.mkdirSync('outputs/qa-clan-war-command-smoke',{recursive:true});
+          fs.writeFileSync('outputs/qa-clan-war-command-smoke/qualification.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,status:checks.every(c=>c.outcome==='success')?'PASS':'FAIL',checks,scope:'Focused early Node, native art, lint and TS only; no browser, full build or canonical approval.'},null,2)+'\n');
+          console.log(JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,checks}));
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: clan-war-command-smoke-20261202
+          path: |
+            outputs/qa-clan-war-command-smoke/
+            outputs/qa-clan-war-console-art-20261202/
