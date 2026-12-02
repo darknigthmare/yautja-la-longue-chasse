@@ -5,10 +5,13 @@ import { mobilityDefinition, type MobilityLevels } from './systems/mobility/cata
 import { MobilityHeldControls } from './systems/mobility/controls';
 import {
   CAPITAL_PLACES_V225, FRONTIER_TRAILS_V225, OPEN_CONVOYS_V225, OPEN_HERDS_V225, OPEN_REGIONS_V225, OPEN_WORLD_V225,
+  OPEN_FOOT_ID_V227, encodeTravelInputV227, enemyDefV227, lifeAnchorV227, travellerPositionV227,
+  type OpenTravelSegmentV227, type OpenTravelSetupV227,
   createOpenWorldV225, hazardActiveV225, herdPositionV225, obstaclesInCellV225, openRoadsV225, openTrailV225, orderHoundV225,
   regionAtV225, stepOpenWorldV225, type OpenCompanionV225, type OpenConvoyIdV225, type OpenEventV225, type OpenWorldStateV225,
 } from './systems/homeworldOpenWorldV225';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
+import { LIFE_POIS_V227, LIFE_TRAVELLERS_V227 } from './systems/openWorldLifeV227';
 import type { HoundOrderIdV147 } from './systems/huntingHoundsV147';
 
 const KEYMAP: Record<string, ('forward' | 'reverse' | 'left' | 'right' | 'brake' | 'boost' | 'interact')[]> = {
@@ -18,7 +21,9 @@ const KEYMAP: Record<string, ('forward' | 'reverse' | 'left' | 'right' | 'brake'
 };
 const HOUND_KEYS: Record<string, HoundOrderIdV147> = { Digit1: 'recall', Digit2: 'track', Digit3: 'drive', Digit4: 'attack' };
 
-export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered: OpenConvoyIdV225 | null; condition: number; energy: number; distance: number; houndKills: number }
+export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered: OpenConvoyIdV225 | null; condition: number; energy: number; distance: number; houndKills: number;
+  /** V227 : relevé à rejouer par le registre (engin ou monture), prises et lieux découverts. */
+  segments: OpenTravelSegmentV227[]; setup: OpenTravelSetupV227; kills: number; discovered: string[] }
 
 /**
  * V225 · Traversée du monde natal : conduite ou monte libre de la capitale aux dix régions, sentiers de
@@ -37,8 +42,11 @@ export default function HomeworldOpenWorldV225({ modelId, isMount = false, level
   const [hud, setHud] = useState(initial);
   const [feed, setFeed] = useState<string[]>([]);
   const def = mobilityDefinition(modelId);
+  const segments = useRef<OpenTravelSegmentV227[]>([]);
+  const setup: OpenTravelSetupV227 = { companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]) };
   const summary = (s: OpenWorldStateV225): OpenWorldExitV225 => ({ visited: s.visited, delivered: s.convoy?.delivered ? s.convoy.id : null,
-    condition: s.condition, energy: s.energy, distance: s.distance, houndKills: s.hound?.down.length ?? 0 });
+    condition: s.condition, energy: s.energy, distance: s.distance, houndKills: s.hound?.down.length ?? 0,
+    segments: segments.current.map(x => [...x] as OpenTravelSegmentV227), setup, kills: s.kills, discovered: s.discovered });
   const push = (line: string) => setFeed(f => [line, ...f].slice(0, 5));
 
   useEffect(() => {
@@ -54,7 +62,9 @@ export default function HomeworldOpenWorldV225({ modelId, isMount = false, level
       acc = Math.min(.25, acc + (now - last) / 1000); last = now;
       const events: OpenEventV225[] = [];
       while (acc >= OPEN_WORLD_V225.step) {
-        const r = stepOpenWorldV225(stateRef.current, controls.current.resolve(), levels);
+        const input = controls.current.resolve();
+        encodeTravelInputV227(segments.current, input);
+        const r = stepOpenWorldV225(stateRef.current, input, levels);
         stateRef.current = r.state; events.push(...r.events); acc -= OPEN_WORLD_V225.step;
       }
       for (const ev of events) {
@@ -64,7 +74,10 @@ export default function HomeworldOpenWorldV225({ modelId, isMount = false, level
         else if (ev.type === 'hazard') push(ev.label);
         else if (ev.type === 'spotted') push(ev.by + ' repère une harde (' + OPEN_HERDS_V225.find(h => h.id === ev.herd)!.name + ').');
         else if (ev.type === 'hound') push(ev.text);
-        else push(ev.type === 'convoy-loaded' ? 'Chargement arrimé.' : 'Convoi livré.');
+        else if (ev.type === 'threat' || ev.type === 'poi' || ev.type === 'npc' || ev.type === 'raid' || ev.type === 'rest') push(ev.text);
+        else if (ev.type === 'enemy-down') push(ev.label + ' abattu' + (ev.by === 'toi' ? '.' : ' (' + ev.by + ').'));
+        else if (ev.type === 'down') { push(isMount ? 'Ta monture s’effondre : retour de sécurité.' : modelId === OPEN_FOOT_ID_V227 ? 'Tu t’effondres : les tiens te ramènent.' : 'L’engin est hors d’usage : retour de sécurité.'); onExit(summary(stateRef.current)); return; }
+        else if (ev.type === 'convoy-loaded' || ev.type === 'convoy-delivered') push(ev.type === 'convoy-loaded' ? 'Chargement arrimé.' : 'Convoi livré.');
       }
       drawOpenWorldV225(canvasRef.current, stateRef.current);
       if (++frame % 6 === 0) setHud(stateRef.current);
@@ -79,12 +92,13 @@ export default function HomeworldOpenWorldV225({ modelId, isMount = false, level
   const region = regionAtV225(hud);
   const conv = hud.convoy ? OPEN_CONVOYS_V225.find(c => c.id === hud.convoy!.id) : null;
   return <section data-homeworld-open-world-v225={modelId} aria-label="Traversée du monde natal">
-    <header><strong>{def?.name ?? modelId}</strong> · {region ? region.name : 'Capitale'} · {Math.round(Math.abs(hud.speed))} u/s ·
-      {isMount ? ' endurance ' : ' énergie '}{Math.round(hud.energy)} · état {Math.round(hud.condition)} · chaleur {Math.round(hud.heat)}
+    <header><strong>{modelId === OPEN_FOOT_ID_V227 ? 'À pied' : def?.name ?? modelId}</strong> · {region ? region.name : 'Capitale'} · {Math.round(Math.abs(hud.speed))} u/s ·
+      {hud.mode === 'foot' ? <> santé {Math.round(hud.health)} · souffle {Math.round(hud.energy)}</> : <>{isMount ? ' endurance ' : ' énergie '}{Math.round(hud.energy)} · état {Math.round(hud.condition)} · chaleur {Math.round(hud.heat)}</>}
+      {' · prises '}{hud.kills} · lieux {hud.discovered.length}{hud.raid === 'active' ? ' · PILLARDS' : ''}
       {conv && <> · convoi : {conv.label} ({hud.convoy!.delivered ? 'livré' : hud.convoy!.loaded ? conv.kg + ' kg à bord' : 'à charger'})</>}</header>
     <canvas ref={canvasRef} width={960} height={540} style={{ width: '100%', maxWidth: 960, background: '#11161a' }}
       aria-label="Monde natal : capitale au centre, routes vers les dix régions, sentiers de frontière" />
-    <p>Diriger : flèches / ZQSD · frein : Espace · poussée : Maj · porte, chargement, capitale : E{hud.hound ? ' · chien : 1 revenir, 2 pister, 3 rabattre, 4 attaquer' : ''}</p>
+    <p>Diriger : flèches / ZQSD · frein : Espace · poussée : Maj · E : porte, chargement, repos au village, parler, frapper (à pied){hud.hound ? ' · chien : 1 revenir, 2 pister, 3 rabattre, 4 attaquer' : ''}</p>
     <ul aria-live="polite">{feed.map((l, i) => <li key={i}>{l}</li>)}</ul>
     <button type="button" onClick={() => onExit(summary(stateRef.current))}>Rentrer à la capitale</button>
   </section>;
@@ -133,6 +147,25 @@ export function drawOpenWorldV225(canvas: HTMLCanvasElement | null, s: OpenWorld
     const p = herdPositionV225(h, s.tick, s.hound?.driven[h.id] ?? null);
     g.fillStyle = s.hound?.marked === h.id ? '#ffcf4a' : '#d8d1c0';
     for (let i = 0; i < h.count; i++) { g.beginPath(); g.ellipse(p.x - ox + (i % 3) * 22, p.y - oy + Math.floor(i / 3) * 18, 9, 6, 0, 0, Math.PI * 2); g.fill(); }
+  }
+  g.font = '13px sans-serif';
+  for (const p of LIFE_POIS_V227) {
+    const a = lifeAnchorV227(p.region, p.at); if (Math.abs(a.x - s.x) > cw || Math.abs(a.y - s.y) > ch) continue;
+    const known = s.discovered.includes(p.id);
+    g.fillStyle = known ? '#f3d27a' : 'rgba(243,210,122,.35)'; g.beginPath(); g.moveTo(a.x - ox, a.y - oy - 14); g.lineTo(a.x - ox + 12, a.y - oy + 8); g.lineTo(a.x - ox - 12, a.y - oy + 8); g.fill();
+    if (known) g.fillText(p.label, a.x - ox + 14, a.y - oy);
+  }
+  for (const t of LIFE_TRAVELLERS_V227) {
+    const p = travellerPositionV227(t.id, s.tick); if (Math.abs(p.x - s.x) > cw || Math.abs(p.y - s.y) > ch) continue;
+    g.fillStyle = '#9ec7e8'; g.fillRect(p.x - ox - 7, p.y - oy - 7, 14, 14);
+  }
+  for (const [key, e] of Object.entries(s.enemies)) {
+    if (e.phase === 'down' || Math.abs(e.x - s.x) > cw || Math.abs(e.y - s.y) > ch) continue;
+    const beh = key.startsWith('pillard#') ? 'pack' : enemyDefV227(key).behavior;
+    const hidden = e.phase === 'dormant' && (beh === 'burrow' || beh === 'submerged' || beh === 'ambush' || beh === 'dive' || beh === 'surge');
+    if (e.phase === 'warning') { g.strokeStyle = 'rgba(255,90,60,.8)'; g.lineWidth = 3; g.beginPath(); g.arc(e.x - ox, e.y - oy, 40 + (e.t % 20), 0, Math.PI * 2); g.stroke(); }
+    if (hidden) continue;
+    g.fillStyle = e.phase === 'retreat' ? '#8c5a4a' : '#d4462f'; g.beginPath(); g.arc(e.x - ox, e.y - oy, beh === 'pack' ? 10 : 20, 0, Math.PI * 2); g.fill();
   }
   for (const c of s.companions) { g.fillStyle = c.kind === 'hound' ? '#c2733e' : '#7fb0a6'; g.beginPath(); g.arc(c.x - ox, c.y - oy, c.kind === 'hound' ? 8 : 11, 0, Math.PI * 2); g.fill(); }
   for (const v of OPEN_CONVOYS_V225) if (s.convoy?.id === v.id) {

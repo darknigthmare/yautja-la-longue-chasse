@@ -10,7 +10,7 @@ import {mobilityUpgradePreview,MOBILITY_STAT_LABELS} from './systems/mobility/wo
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
 import HomeworldOpenWorldV225, { type OpenWorldExitV225 } from './HomeworldOpenWorldV225';
-import { OPEN_CONVOYS_V225, type OpenCompanionV225, type OpenConvoyIdV225 } from './systems/homeworldOpenWorldV225';
+import { OPEN_CONVOYS_V225, OPEN_FOOT_ID_V227, type OpenCompanionV225, type OpenConvoyIdV225 } from './systems/homeworldOpenWorldV225';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
 import MobilityMountsV153 from './MobilityMountsV153';
 import type {MountWriterV153} from './systems/mobility/mountsV153';
@@ -26,6 +26,12 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
  const [travelPick,setTravelPick]=useState(''),[travelConvoy,setTravelConvoy]=useState('');
  const [selected,setSelected]=useState(FORGE_DELIVERY_MODEL),[filter,setFilter]=useState('all'),[message,setMessage]=useState('');
  const ledger=useMemo(()=>save.mobilityV1??createMobilityLedger(save.createdAt),[save.mobilityV1,save.createdAt]);
+ // V227 : la traversée est rejouée par le registre de l’engin ou de la monture (usure, énergie, fatigue).
+ const reportTravel=(exit:OpenWorldExitV225)=>{if(!travel||!exit.segments.length||travel.modelId===OPEN_FOOT_ID_V227)return;
+  const mounts=save.mountsV153;
+  const r=travel.isMount?(mounts&&onMountCommand?onMountCommand({type:'open-ride',mountId:travel.modelId,setup:exit.setup,segments:exit.segments,ownerCreatedAt:save.createdAt,expectedRevision:mounts.revision}):null)
+   :onCommand({type:'open-travel',modelId:travel.modelId,setup:exit.setup,segments:exit.segments,ownerCreatedAt:save.createdAt,expectedRevision:ledger.revision});
+  if(r)setMessage(r.message);};
  const model=MOBILITY_CATALOGUE.find(d=>d.id===selected)!;
  const owned=ledger.owned.find(v=>v.id===model.id);
  const stats=owned?mobilityStats(model.id,owned.upgrades,owned.condition):mobilityStats(model.id);
@@ -57,10 +63,11 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   {travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
      levels={ledger.owned.find(v=>v.id===travel.modelId)?.upgrades} energy={ledger.owned.find(v=>v.id===travel.modelId)?.energy}
      condition={ledger.owned.find(v=>v.id===travel.modelId)?.condition} companions={openWorld.companions} expeditions={openWorld.expeditions} suspended={suspended}
-     onEnterRegion={(id,exit)=>openWorld.onEnterRegion(id,exit)} onExit={exit=>{setTravel(null);setMessage('Retour à la capitale · '+Math.round(exit.distance)+' u parcourues'+(exit.delivered?' · convoi livré':'')+(exit.visited.length?' · régions traversées : '+exit.visited.length:'')+'.');}}/>
+     onEnterRegion={(id,exit)=>{reportTravel(exit);return openWorld.onEnterRegion(id,exit);}} onExit={exit=>{reportTravel(exit);setTravel(null);setMessage('Retour à la capitale · '+Math.round(exit.distance)+' u parcourues'+(exit.delivered?' · convoi livré':'')+(exit.visited.length?' · régions traversées : '+exit.visited.length:'')+'.');}}/>
   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>
    {openWorld&&(()=>{const choices=[...ledger.owned.filter(v=>v.condition>=25&&v.energy>=10&&mobilityDefinition(v.id)).map(v=>({id:v.id,isMount:false,label:mobilityDefinition(v.id)!.name+' · état '+Math.round(v.condition)})),
-     ...(save.mountsV153?.mounts??[]).filter(m=>m.bond>=50&&m.injury<50&&mobilityDefinition(m.id)).map(m=>({id:m.id,isMount:true,label:mobilityDefinition(m.id)!.name+' (monture, lien '+m.bond+')'}))];
+     ...(save.mountsV153?.mounts??[]).filter(m=>m.bond>=50&&m.injury<50&&mobilityDefinition(m.id)).map(m=>({id:m.id,isMount:true,label:mobilityDefinition(m.id)!.name+' (monture, lien '+m.bond+', fatigue '+m.fatigue+')'})),
+     {id:OPEN_FOOT_ID_V227,isMount:false,label:'À pied (mêmes routes et sentiers)'}];
     const pick=choices.find(c=>c.id===travelPick)??choices[0];
     return <section className={styles.notice} aria-label="Traversée du monde natal" data-open-world-entry-v225>
      <strong>Traversée du monde natal</strong>

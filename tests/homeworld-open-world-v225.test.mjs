@@ -56,7 +56,7 @@ test("V225 : convoi des Forges chargé puis livré aux Grottes Thermiques", () =
 test("V225 : chien — ordres selon le lien, pister puis attaquer une harde", () => {
   const hound = { kind: "hound", id: "breche", name: "Brèche", bond: 80 };
   let s = W.createOpenWorldV225(SKIMMER, { companions: [hound] });
-  const herd = W.OPEN_HERDS_V225.find(h => h.region === "glass-desert");
+  const herd = W.OPEN_HERDS_V225.find(h => h.region === "leviathan-coast");
   s = driveTo(s, herd.anchor);
   s = W.orderHoundV225(s, "track");
   assert.ok(s.hound.marked);

@@ -29,6 +29,7 @@
  */
 import { hasAnimalAppearance, normalizeAnimalAppearance, type AnimalAppearance } from "../animalAppearance.ts";
 import { MOBILITY_CATALOGUE, mobilityDefinition, mobilityRankIndex } from './catalogue.ts';
+import { replayOpenTravelV227, validTravelSegmentsV227, validTravelSetupV227, type OpenTravelSegmentV227, type OpenTravelSetupV227 } from '../homeworldOpenWorldV225';
 import { inspectMobilityLedger, mobilityCampaignEligible, type MobilityLedger } from './ledger.ts';
 import type { SaveGame } from '../../types';
 import { mountExpeditionV153, mountExpeditionPrestigeRefusalV153 } from './mountExpeditionsV153.ts';
@@ -219,7 +220,9 @@ export type MountOrderV153 =
   | { type: 'exercise'; sessionId: string; exerciseId: string; condition: MountConditionV153; eventId: string }
   | { type: 'close-session'; sessionId: string }
   | { type: 'care'; mountId: string; expectedCost: number }
-  | { type: 'customize'; mountId: string; appearance: AnimalAppearance };
+  | { type: 'customize'; mountId: string; appearance: AnimalAppearance }
+  /** V227 : chevauchée libre du monde natal rejouée ; fatigue et blessures inscrites (proposé). */
+  | { type: 'open-ride'; mountId: string; setup: OpenTravelSetupV227; segments: OpenTravelSegmentV227[] };
 export type MountCommandV153 = MountOrderV153 & { ownerCreatedAt: string; expectedRevision: number };
 export type MountOutcomeV153 = 'recorded' | 'passed' | 'interrupted' | 'completed' | 'refused' | 'panic';
 export interface MountResultV153 { accepted: boolean; message: string; state: MountsV153 | null; clanMarks: number; outcome: MountOutcomeV153 | null }
@@ -515,6 +518,16 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     if (hasAnimalAppearance(appearance)) mount.appearance = appearance;
     else delete mount.appearance;
     message = 'Apparence de la monture enregistrée.';
+  } else if (command.type === 'open-ride') {
+    const m = state.mounts.find(v => v.id === command.mountId);
+    if (!m) return refuse('Monture non recrutée.');
+    if (m.bond < 50 || m.injury >= 50) return refuse('Lien de 50 requis et blessures soignées pour monter en traversée.');
+    if (!validTravelSetupV227(command.setup) || !validTravelSegmentsV227(command.segments)) return refuse('Relevé de chevauchée invalide.');
+    const end = replayOpenTravelV227(command.mountId, { isMount: true, energy: 100 - m.fatigue, condition: 100 - m.injury }, command.setup, command.segments);
+    // Proposé : 1 point de fatigue par 400 u parcourues (au plus 60 par sortie) ; les coups reçus deviennent des blessures.
+    m.fatigue = Math.min(100, m.fatigue + Math.min(60, Math.round(end.distance / 400)));
+    m.injury = Math.min(100, Math.max(m.injury, Math.round(100 - end.condition)));
+    message = 'Chevauchée consignée : ' + Math.round(end.distance) + ' u, fatigue ' + m.fatigue + ', blessures ' + m.injury + '.';
   } else if (command.type === 'care') {
     const m = state.mounts.find(v => v.id === command.mountId);
     if (!m) return refuse('Monture non recrutée.');
