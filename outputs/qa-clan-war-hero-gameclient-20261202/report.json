@@ -1,0 +1,451 @@
+{
+  "schema": "yautja.clan-war.hero-gameclient-browser.20261202",
+  "passed": false,
+  "checks": [
+    {
+      "name": "Production GameClient reaches clan war through Continue and the physical clan-ship council",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "Real briefing launches one native raid with a real campaign hunter and one source upkeep debit",
+      "passed": true,
+      "detail": {
+        "runId": "W115-OPS-0001:hero:1796223866082",
+        "rav": 119,
+        "team": "W115-TEAM-02"
+      }
+    },
+    {
+      "name": "The actual GameClient delegates input and disables its menu gamepad binding",
+      "passed": true,
+      "detail": {
+        "physicalGamepad": false,
+        "evidence": "Runtime DOM ownership mirrors the boolean passed to useMenuGamepad; no simulated or physical pad"
+      }
+    },
+    {
+      "name": "A real keyboard movement reaches HuntCanvas inside clan war without navigating the parent",
+      "passed": true,
+      "detail": {
+        "before": {
+          "elapsed": "0.55",
+          "x": "261",
+          "y": "566",
+          "health": "160"
+        },
+        "after": {
+          "elapsed": "1.100000000000001",
+          "x": "283.66658760023995",
+          "y": "566",
+          "health": "160"
+        }
+      }
+    },
+    {
+      "name": "An active unsuspended native raid cannot be left through the real council exit",
+      "passed": true,
+      "detail": {
+        "actualButtonAttempt": true,
+        "buttonDisabled": false,
+        "runId": "W115-OPS-0001:hero:1796223866082"
+      }
+    },
+    {
+      "name": "Escape opens the native pause, freezes the real avatar and never runs GameClient back navigation",
+      "passed": true,
+      "detail": {
+        "paused": {
+          "elapsed": "2.8499999999999948",
+          "x": "283.66946515394284",
+          "y": "566",
+          "health": "160"
+        }
+      }
+    },
+    {
+      "name": "Host settings reclaim menu input and pause the actual native simulation or its confirmed checkpoint",
+      "passed": true,
+      "detail": {
+        "hostPaused": {
+          "kind": "durable-native-checkpoint",
+          "runId": "W115-OPS-0001:hero:1796223866082",
+          "elapsed": 3.7999999999999914,
+          "sequence": 4,
+          "checkpoint": "c8b2de01fde103181fa26bdaf861b3284cafb584c26277df0f785c74458f0944"
+        }
+      }
+    },
+    {
+      "name": "Closing host settings restores the native input owner without leaving clan war",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "Native suspend confirms a real checkpoint and releases ownership without a second debit or fake outcome",
+      "passed": true,
+      "detail": {
+        "runId": "W115-OPS-0001:hero:1796223866082",
+        "sequence": 7
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "01-native-escape-pause.png",
+      "sha256": "762f24c97e78abd5e86fae63cb54b07fef9b0bbb4e6ea0dc71658fa03a687a78",
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "02-host-settings-paused-raid.png",
+      "sha256": "aef0dced59fdd460707bc71aa5b988c7d64f14663ca02f8fa12092ab9bc5541c",
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "03-durable-suspended-native-raid.png",
+      "sha256": "ca6b3211e7b1b1619162cb52183e8850f42c7dc5706575482e2df76c011c6861",
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "failure.png",
+      "sha256": "f568f2f40c56c6dc50c3b3dde35236f029f8b6582e29318bf4c62d849b558cf2",
+      "status": "CAPTURED_UNREVIEWED_ART"
+    }
+  ],
+  "sourceCommit": "790a527257482179c157e15f0453bb028dcaacc6",
+  "scope": "Real production Next menu, GameClient and physical council route. Input ownership, native pause and host settings; no complete raid victory, physical gamepad or human art certification.",
+  "fixture": {
+    "schema": "yautja.clan-war.hero-gameclient-fixture.20261202",
+    "sourceCommit": "0a56eb56ed0a59a531c86ce228523ef9488e6b88",
+    "sourcePath": "production/crew-dialogue-20261109/qa/native/attempt-1/initial-agreement.json",
+    "sourceBlob": "bdb009d0c13db5b45cd19fe19338f8b73a8619b3",
+    "declaredPrerequisites": [
+      "Historical B05 adult Blooded QA profile",
+      "Clan ship already aboard in hangar",
+      "Original inventory/loadout and progression from the existing fixture"
+    ],
+    "campaignFixturePlayedEndToEnd": false,
+    "missionResultInjected": false,
+    "sourceTeamId": "W115-TEAM-02",
+    "sourceUnitId": "W3-U02",
+    "forgeRegion": "W3-KR05",
+    "forgeTargetId": "W3-K25",
+    "expectedTemplateMissionId": "volcano-bad-blood",
+    "scope": "Real production Next menu, GameClient and physical council route. Input ownership, native pause and host settings; no complete raid victory, physical gamepad or human art certification.",
+    "integrationBaseline": "d91e993d940d5bdf89a2d7dc09fa31d74d281aa8",
+    "sha256": "c29685d009e57a3d5bdc768da63cf69f668988887adaf5628288d4d8ad4b63b4"
+  },
+  "physicalGamepad": false,
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "errors": [],
+  "httpErrors": [
+    {
+      "url": "http://127.0.0.1:46191/game/planets/v101/runtime/land-temperate.webp",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:46191/game/planets/v101/runtime/surface-water.webp",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:46191/game/planets/v101/runtime/clouds-cirrus.webp",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:46191/game/planets/v101/runtime/clouds-low.webp",
+      "status": 404
+    }
+  ],
+  "requestFailures": [],
+  "servedScripts": [
+    {
+      "path": "/_next/static/chunks/webpack-97fdc2b2e755366d.js",
+      "sha256": "1ea7ceeac192c5e0a9b3e3063945be9d0af51f78143a25c7ab6694ead6c784e2",
+      "builtSha256": "1ea7ceeac192c5e0a9b3e3063945be9d0af51f78143a25c7ab6694ead6c784e2",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "sha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5",
+      "builtSha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "sha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f",
+      "builtSha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/4941-38985bcb651a949f.js",
+      "sha256": "f2afc3fc464d973db1fd0188df1af21e28208512842e3b73e634a62a26da07c2",
+      "builtSha256": "f2afc3fc464d973db1fd0188df1af21e28208512842e3b73e634a62a26da07c2",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "sha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+      "builtSha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/3794-6cecce02b123eb1f.js",
+      "sha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42",
+      "builtSha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/334-370e506a88d7c13c.js",
+      "sha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04",
+      "builtSha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/3143-942bc3cc8cc317a8.js",
+      "sha256": "b5ed956f71c51b198f3040a42339051b6464d357f72fa9f8932b843762e0344b",
+      "builtSha256": "b5ed956f71c51b198f3040a42339051b6464d357f72fa9f8932b843762e0344b",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/7268-d33de5f6d694fa5a.js",
+      "sha256": "b47f200b13aff37e5d621a4ea86734bdb42c29682d4d5ad6044ee2045b01d65f",
+      "builtSha256": "b47f200b13aff37e5d621a4ea86734bdb42c29682d4d5ad6044ee2045b01d65f",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "sha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303",
+      "builtSha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/236-c0a65ce5db6684c0.js",
+      "sha256": "8889919808ae31bba55fc7ab7c5d5d50eec2fb01fbb42a7b7a40b8dd5649c32f",
+      "builtSha256": "8889919808ae31bba55fc7ab7c5d5d50eec2fb01fbb42a7b7a40b8dd5649c32f",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/8234-5d751e5816453093.js",
+      "sha256": "7d5eae4d39eca3457cbd8e268838087f804aceaf015ce0b284a00a41d64bcfc5",
+      "builtSha256": "7d5eae4d39eca3457cbd8e268838087f804aceaf015ce0b284a00a41d64bcfc5",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/366-c64118e3f43d0dc6.js",
+      "sha256": "aea480f86e2a46efd6a029bae3b64dd4c31b0ee90d78e323488699c0d629d5d7",
+      "builtSha256": "aea480f86e2a46efd6a029bae3b64dd4c31b0ee90d78e323488699c0d629d5d7",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/7178-8a8048d2f1076f41.js",
+      "sha256": "f1a0599dbf47b06ddf578cf084826591b5f4b53d0e4062cfbd0667cbbda7b4bd",
+      "builtSha256": "f1a0599dbf47b06ddf578cf084826591b5f4b53d0e4062cfbd0667cbbda7b4bd",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/49-3535b09b6e5c79c7.js",
+      "sha256": "0daaaa1f73916e8f24d857bd19bd296ef654b1081bb408cd5f88dd63bc5d143d",
+      "builtSha256": "0daaaa1f73916e8f24d857bd19bd296ef654b1081bb408cd5f88dd63bc5d143d",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/3013-63a46e0b0cf7fb3b.js",
+      "sha256": "d08fbbd362d8e8779df8cacb68603b860a0abeada51b72e233a810ee50bc92f7",
+      "builtSha256": "d08fbbd362d8e8779df8cacb68603b860a0abeada51b72e233a810ee50bc92f7",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/5821-5523530d2ba44d50.js",
+      "sha256": "33886a57b11b4ace6add30a24dd47855cb781144294fb6ca107d14faed40978d",
+      "builtSha256": "33886a57b11b4ace6add30a24dd47855cb781144294fb6ca107d14faed40978d",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/3549-bdf899aafc7e5fe7.js",
+      "sha256": "e844e0d05ec843a525d189594fa493b7b9130ee969225aa2e5d3c072c8dff455",
+      "builtSha256": "e844e0d05ec843a525d189594fa493b7b9130ee969225aa2e5d3c072c8dff455",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/7555-fffbd3262df775d9.js",
+      "sha256": "8c7c34a7e354a20a599923bf2470db4925bfea75d35a4ad0ad88f06890bf6130",
+      "builtSha256": "8c7c34a7e354a20a599923bf2470db4925bfea75d35a4ad0ad88f06890bf6130",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/3681-1f49ff8c20467be8.js",
+      "sha256": "1aad88f1bdad6e531ed7c802cc2411009873de49f2bb50847533641a8cac6e96",
+      "builtSha256": "1aad88f1bdad6e531ed7c802cc2411009873de49f2bb50847533641a8cac6e96",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/8355-0040066feca50cf4.js",
+      "sha256": "3b411d62186a0bee60c361ef21a4b91b9b73b0936976fdc25a0ccb013d6ffc64",
+      "builtSha256": "3b411d62186a0bee60c361ef21a4b91b9b73b0936976fdc25a0ccb013d6ffc64",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/8426-c613da5c6f24cfd1.js",
+      "sha256": "074a8bbdf011d2469c749bec90c229f29ba60274790dfdcc304c48fe2da26224",
+      "builtSha256": "074a8bbdf011d2469c749bec90c229f29ba60274790dfdcc304c48fe2da26224",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/9131-3f576e6f62fcdae1.js",
+      "sha256": "c90928d1150f7abf442abec18c3c4e6487ad34cb4fa43b53622d8d1eed85d3cc",
+      "builtSha256": "c90928d1150f7abf442abec18c3c4e6487ad34cb4fa43b53622d8d1eed85d3cc",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/7497-e844d77b7e94d710.js",
+      "sha256": "3e1b4fee8cf4f1b959cf9563aac35a6d1cf16053acc94601f7d1ecc687729923",
+      "builtSha256": "3e1b4fee8cf4f1b959cf9563aac35a6d1cf16053acc94601f7d1ecc687729923",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/89-d2a0d904980f1f21.js",
+      "sha256": "7b75d51ee1f9f45489fd0df5587b332f48b83cb8036254d366895c409fa891ce",
+      "builtSha256": "7b75d51ee1f9f45489fd0df5587b332f48b83cb8036254d366895c409fa891ce",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/1352-b0b09d5f1c6ef373.js",
+      "sha256": "2294e05c1ce9ba482b9328c167ee0ea070def3356fb2d938999d94670a7d8c43",
+      "builtSha256": "2294e05c1ce9ba482b9328c167ee0ea070def3356fb2d938999d94670a7d8c43",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/app/page-37197cbcfa76e314.js",
+      "sha256": "8a7cba81330e72aeb7a0927d868f2c1f830489bbb8a398c9839dd846898c9ee2",
+      "builtSha256": "8a7cba81330e72aeb7a0927d868f2c1f830489bbb8a398c9839dd846898c9ee2",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/84-fac66f2a5ef0339b.js",
+      "sha256": "3e05044d9b03a1d7b3720f44d89f2d4f6299e571983ccc7340404f5ac8b7c9e1",
+      "builtSha256": "3e05044d9b03a1d7b3720f44d89f2d4f6299e571983ccc7340404f5ac8b7c9e1",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/9123-a658c9ad25ac228b.js",
+      "sha256": "80de0df562dd64bcc41eb8e656e536e063beacd5d2c47a2a9f6ea8c5a99b6f3f",
+      "builtSha256": "80de0df562dd64bcc41eb8e656e536e063beacd5d2c47a2a9f6ea8c5a99b6f3f",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/3663.1754f2a9509768e9.js",
+      "sha256": "a3f7d72f1e8259a8cc9de77d361c2f5bf7a85ebe6a70b5bed7ebacb793afd081",
+      "builtSha256": "a3f7d72f1e8259a8cc9de77d361c2f5bf7a85ebe6a70b5bed7ebacb793afd081",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/3234-7bf357212b3f4dbc.js",
+      "sha256": "118fb1039d41af590142697d15c3ffade884c8518cc7a927e2b28c6a05e4708e",
+      "builtSha256": "118fb1039d41af590142697d15c3ffade884c8518cc7a927e2b28c6a05e4708e",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/6709.6a1e78a64c373f9a.js",
+      "sha256": "16966cfc37b29b20715ddac77ab2c991821183f70c16531ddd04fd0b46fadcac",
+      "builtSha256": "16966cfc37b29b20715ddac77ab2c991821183f70c16531ddd04fd0b46fadcac",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/2478-c5af2a6210c901b2.js",
+      "sha256": "6f83d3f97ab604d7d025f2a0db073f30ee5258a9814fe711c1be2f2c752d3b2e",
+      "builtSha256": "6f83d3f97ab604d7d025f2a0db073f30ee5258a9814fe711c1be2f2c752d3b2e",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/5772-ddd18c0d4b7715e5.js",
+      "sha256": "57650f80c624bc13bdf76a7fc29504847558e468de88ba3b24154959e944a740",
+      "builtSha256": "57650f80c624bc13bdf76a7fc29504847558e468de88ba3b24154959e944a740",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/6001-966fd0a56b6ce9bf.js",
+      "sha256": "ff996c1a2f826bda9e621ec9cd1c106c2733f9fd6701fc5bdb4eec8dd4f33b58",
+      "builtSha256": "ff996c1a2f826bda9e621ec9cd1c106c2733f9fd6701fc5bdb4eec8dd4f33b58",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/5803-29960c7239e27d59.js",
+      "sha256": "ba8f4c297e8b179f38c325390023d17b77d4cde4ffc86c7d4565fb3db830bc2f",
+      "builtSha256": "ba8f4c297e8b179f38c325390023d17b77d4cde4ffc86c7d4565fb3db830bc2f",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/5565-73d9b42521fb4b2c.js",
+      "sha256": "6b76a781b0b34c1279a8f58e037f591beb013433aa2bf5a933ece9e7e352ef72",
+      "builtSha256": "6b76a781b0b34c1279a8f58e037f591beb013433aa2bf5a933ece9e7e352ef72",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/416-3f6be5dcd6bbd5cc.js",
+      "sha256": "5e2f30b3f357feb84ca25f35f0587d476bc6eff988b6fdd8fbb93f5728ed7856",
+      "builtSha256": "5e2f30b3f357feb84ca25f35f0587d476bc6eff988b6fdd8fbb93f5728ed7856",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/2633-bf22934bf35404c0.js",
+      "sha256": "ca16f5425f8dd9c2775d43049b1dd3b2f672c83d37ff820c34ae424f2a44661d",
+      "builtSha256": "ca16f5425f8dd9c2775d43049b1dd3b2f672c83d37ff820c34ae424f2a44661d",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/9212-b2601df3411adb78.js",
+      "sha256": "44808f360cb94400b4117555b8dd6997bb60c0c82e6520c7c9d860b198de39c7",
+      "builtSha256": "44808f360cb94400b4117555b8dd6997bb60c0c82e6520c7c9d860b198de39c7",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/1073-d0f5d5656604a1a8.js",
+      "sha256": "fe7c71a841855ffc356154276af54cd0f1f843a1ebcb43897db4cd033e0a7866",
+      "builtSha256": "fe7c71a841855ffc356154276af54cd0f1f843a1ebcb43897db4cd033e0a7866",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/5007.f7af4c9d0fdc303b.js",
+      "sha256": "fbf484baa3915c66192d381254917fbbb577b1fde3acfb458eab0f5cd93faa60",
+      "builtSha256": "fbf484baa3915c66192d381254917fbbb577b1fde3acfb458eab0f5cd93faa60",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/6936.f53b31349ef3eb06.js",
+      "sha256": "537b32885a94d8e067bce03785ee22fb05d49687b95994325a4e7fb611ac62ac",
+      "builtSha256": "537b32885a94d8e067bce03785ee22fb05d49687b95994325a4e7fb611ac62ac",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/5908.3ff3dd004db96759.js",
+      "sha256": "4e60a10c0c49d8ac279491f2cb3004797d703e1f294df877647c3daea208fbbb",
+      "builtSha256": "4e60a10c0c49d8ac279491f2cb3004797d703e1f294df877647c3daea208fbbb",
+      "matches": true
+    },
+    {
+      "path": "/_next/static/chunks/910.974a5ff94f63ddbf.js",
+      "sha256": "dea9eaf24d39d627901e023a9ce36d8337098f98c08557a55d8515387c6fa68b",
+      "builtSha256": "dea9eaf24d39d627901e023a9ce36d8337098f98c08557a55d8515387c6fa68b",
+      "matches": true
+    }
+  ],
+  "sourceBefore": {
+    "app/game/GameClient.tsx": "e75feeb4927c83e0303e2061ef2b4b903cb5d30d11249ec44c4b86b38e9848b8",
+    "app/game/ClanWarPanelV85.tsx": "522e85869974951395e531a9e7d66554b865bb399295dc2783f8a47a3d095143",
+    "app/game/ClanWarBibleV6Panel.tsx": "084031efe94a0ff979b27f8ab227c5ac9ef94e2f3076b8c149e8611b40ccccef",
+    "app/game/ClanWarOperationsV115.tsx": "6a98d611b3083c0cba8fa605f63ef0cf280b41cdd1bee2dfec156bb6c6ddcdad",
+    "app/game/ClanWarHeroActionV116.tsx": "830f2a3180958a7e0e36eb30dc9258495420c3ae60758563092b2b6cea9d70a1",
+    "app/game/systems/clanWarHeroActionV116.ts": "9bfeb754b723523c5a9248e659e0d56c6bb94319633c8e12cb649ea482c3c05f",
+    "app/game/systems/clanWarHeroContractV116.ts": "8be591c8c89336549796676d80fe45f8b3fdd410e79c5bd6094cf37e492a85ac",
+    "app/game/HuntCanvas.tsx": "aaa8d923bb1215f2246f46bda3b44c196c9d16d73a3b47672186499627e9b99c",
+    "app/game/useMenuGamepad.ts": "602879e33e5c0ecd1ceba063e28ce9c7c82e8a36e54d9d87f7f0e2f7d589cd35"
+  },
+  "buildIdBefore": "kp_brtZNUiOseGRuD1Kqj",
+  "origin": "http://127.0.0.1:46191",
+  "browserVersion": "158.0.8127.88",
+  "failure": {
+    "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Réglages du biomask', exact: true }).getByRole('button', { name: 'Menu principal · parties et sauvegardes', exact: true })\n",
+    "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Réglages du biomask', exact: true }).getByRole('button', { name: 'Menu principal · parties et sauvegardes', exact: true })\n\n    at /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-clan-war-hero-gameclient-20261202.mjs:248:97"
+  }
+}

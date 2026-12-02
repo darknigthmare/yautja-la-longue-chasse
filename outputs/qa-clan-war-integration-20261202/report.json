@@ -1,0 +1,370 @@
+{
+  "schema": "yautja.clan-war-integration-browser.v1",
+  "sourceCommit": "790a527257482179c157e15f0453bb028dcaacc6",
+  "sourceAppTree": "5a1b0e6788af5222ad00f1412c1455a92fd980b2",
+  "status": "FAIL",
+  "scope": "Production OperationsV115 components, native W3 images, real reducers, localStorage/IDB fencing and two cooperating Chromium tabs. Explicit component host, no full GameClient or remote multiplayer.",
+  "fixtures": {
+    "assault": "Two explicitly prepared non-terminal checkpoints: occupied arrival before its scheduled wave, and two native formations in contact near the bastion. Exact source HP and native serializer; no MissionResult injected.",
+    "clock": "Playwright browser clock controls Date and actual browser timers. No reducer, archive writer or Web Lock API is replaced. Pauses allow deterministic single-order commit counts and exact Outer Ops boundaries.",
+    "gallery": "Production image components in a separate declared gallery. Gallery coverage is not a claim that all units or structures were used in combat."
+  },
+  "humanArtReview": "not-recorded",
+  "canonicalOneToOne": "not-certified",
+  "remoteMultiplayerTested": false,
+  "checks": [
+    {
+      "name": "desktop: production components decode 12 props, 18 structure cells and 60 authored unit views",
+      "status": "PASS",
+      "detail": {
+        "uniqueNativeFiles": 25,
+        "galleryOnly": true
+      }
+    },
+    {
+      "name": "desktop: 2 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "desktop: 3 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "desktop: 4 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "desktop-gallery-props.png",
+      "sha256": "5a17fdd61cca1a5419f239925d38b63d38b82c9ecd59c6f6adbc798895e434e5",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-gallery-structures.png",
+      "sha256": "16b1e54a36b34d177952e17cb09d132c0aa1425cbd73e62b5289df482860c9f4",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-gallery-units.png",
+      "sha256": "18972f6df7db9826123ef5775301717c82dba93b6f5b857fc6f1522fab34b9c6",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "servedNativeAssets": [
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-empty.png",
+      "bytes": 1026401,
+      "sha256": "debcde50c31a3e5cf3eb5cf4f57de77a3f344651bd8e53f4d744966889869097"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-disabled.png",
+      "bytes": 691214,
+      "sha256": "5ed43ec3c3c5eabf0cc6ca9300ac50180b734aab628be1ea6135df14493702b9"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-active.png",
+      "bytes": 698686,
+      "sha256": "2edc08600786ea0abd2c15dacd4ad8d5db2837684cdae9211064d0164b63e06a"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-active.png",
+      "bytes": 566002,
+      "sha256": "eb1ce7b5d03d7c4d3e99be48b2a7c5b011b2d273233a2bc770000cd5acfcf610"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-disabled.png",
+      "bytes": 527895,
+      "sha256": "3e567489c3ab854bb3725e2be04f67939c731abd91f020aa186f71922e7ef13c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-sealed.png",
+      "bytes": 1029189,
+      "sha256": "2e27cea37721bec79d5a8799dc1848adefcddb36b9010404dd123120f3696819"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-open.png",
+      "bytes": 1346574,
+      "sha256": "4a7606284619e071092b8ffaeb466529be3fceefadbe27725b6afe495e0ffddf"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-intact.png",
+      "bytes": 1206652,
+      "sha256": "bf9ce8dad88b208da09bc1d53a92e38fb4b5456c86163a4c3216dea7a30b5d72"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-active.png",
+      "bytes": 805650,
+      "sha256": "366dd0449f3c76b5c0ac1d5a4197b55b2117123b373ff74591749f293c447a6c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-disabled.png",
+      "bytes": 778204,
+      "sha256": "c0b9b6e54c60cfbdd9955aa701c3ea4058d33cf6766a9c0e9819e8e28e363379"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-damaged.png",
+      "bytes": 1228587,
+      "sha256": "aa9da0217b57f803989cdb2f9f06cec859f10956edfe3863b33c75c29508bf2d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-stocked.png",
+      "bytes": 1104336,
+      "sha256": "5d4972c4adf37f1860f63a4a8ad8945deb142b16dc3f5ecaec707a12d04053a3"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s01-s06.png",
+      "bytes": 2164707,
+      "sha256": "8361836c3d7f6713a41a636a8be3c81af32c600bae55a2e74f02e694f32ea8cc"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s07-s12.png",
+      "bytes": 2272847,
+      "sha256": "0314da26b2b08230b9804e5456c51bbf7f892d6aecd9a5d1922ec1ca6ea6a338"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s13-s18.png",
+      "bytes": 2490903,
+      "sha256": "7b0bc7d53ffd0b0b836e4726035bcdf5338fe3f3d7358cc84eda863f3cd7402d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06.png",
+      "bytes": 2174626,
+      "sha256": "a893fccf7912c25fcc3d876adaacb638a73877cb4fc3a572c98d0ee5f79502de"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06-left.png",
+      "bytes": 2214696,
+      "sha256": "402d04833160683162f42f44baddc7793650c8d7935da4e38fe0ebe0ff5cead4"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12.png",
+      "bytes": 2302401,
+      "sha256": "18441dc7d983b6c152ef1315de21c95ce889593de89631fa298f567d5514557f"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12-left.png",
+      "bytes": 2306932,
+      "sha256": "7f5defd46fd003e318d072f662e15ca45e035713228c9e4aaf7d31f43b48dbfd"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18.png",
+      "bytes": 2392467,
+      "sha256": "85efe6acec114fb8751703b5a75b0bdf9ef420dd08ede4a2b4f1a1b12ea83350"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18-left.png",
+      "bytes": 2381255,
+      "sha256": "e6b0097a2e3c08662dcb63e27ab33988563ff4414e3013dfdac4098d1a62205c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24.png",
+      "bytes": 2300444,
+      "sha256": "7090afba27038be0013b70b92a0eec00bd48c2edfbade7d5e7e57d1894bfb6ba"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24-left.png",
+      "bytes": 2136209,
+      "sha256": "9ec7c9a0db8a449b16742e0eef8f994414cb4aa8d9418d19bf61916d91ad1828"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30.png",
+      "bytes": 2284126,
+      "sha256": "ceb96a95112dc896c4ed77336b939f7111a16bcf0cba4e4df1c940fc59e46f6d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30-left.png",
+      "bytes": 2111863,
+      "sha256": "417013d552f1fd7dca4fcc674b2848753903eff8baa21cba5a73a96c2c59c7ba"
+    }
+  ],
+  "nativeInputFiles": [
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-damaged.png",
+      "bytes": 1228587,
+      "sha256": "aa9da0217b57f803989cdb2f9f06cec859f10956edfe3863b33c75c29508bf2d",
+      "gitBlob": "b50e5c2c098981491d68dcc24f2f2a7f2d9639a8"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-intact.png",
+      "bytes": 1206652,
+      "sha256": "bf9ce8dad88b208da09bc1d53a92e38fb4b5456c86163a4c3216dea7a30b5d72",
+      "gitBlob": "4e59a2577000c4f44c7eb853ab3f5c8f8daf08c5"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-active.png",
+      "bytes": 566002,
+      "sha256": "eb1ce7b5d03d7c4d3e99be48b2a7c5b011b2d273233a2bc770000cd5acfcf610",
+      "gitBlob": "6617c75c43dc5efb41e5dae599c5ed5193ed2edd"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-disabled.png",
+      "bytes": 527895,
+      "sha256": "3e567489c3ab854bb3725e2be04f67939c731abd91f020aa186f71922e7ef13c",
+      "gitBlob": "24e9658fe5ee0d6356ae260daed881ae53892b44"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-active.png",
+      "bytes": 805650,
+      "sha256": "366dd0449f3c76b5c0ac1d5a4197b55b2117123b373ff74591749f293c447a6c",
+      "gitBlob": "33ae324cb63ac0f43f5fbe0f57a9869b3432e866"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-disabled.png",
+      "bytes": 778204,
+      "sha256": "c0b9b6e54c60cfbdd9955aa701c3ea4058d33cf6766a9c0e9819e8e28e363379",
+      "gitBlob": "e96c1374ea49276052d6dccc5f10a50a446ce868"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-empty.png",
+      "bytes": 1026401,
+      "sha256": "debcde50c31a3e5cf3eb5cf4f57de77a3f344651bd8e53f4d744966889869097",
+      "gitBlob": "2689bb6b50adfe9c4e240631242e1c361177a9ba"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-stocked.png",
+      "bytes": 1104336,
+      "sha256": "5d4972c4adf37f1860f63a4a8ad8945deb142b16dc3f5ecaec707a12d04053a3",
+      "gitBlob": "7dfd7656cb0149db0cf3368c4a4c06f5f0dfd25a"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-active.png",
+      "bytes": 698686,
+      "sha256": "2edc08600786ea0abd2c15dacd4ad8d5db2837684cdae9211064d0164b63e06a",
+      "gitBlob": "f3b38616038b7d8e586a7364937c6e98c0922a5a"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-disabled.png",
+      "bytes": 691214,
+      "sha256": "5ed43ec3c3c5eabf0cc6ca9300ac50180b734aab628be1ea6135df14493702b9",
+      "gitBlob": "f0b6ba6cb7c4dc4034c66e9240365938680a97d8"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-open.png",
+      "bytes": 1346574,
+      "sha256": "4a7606284619e071092b8ffaeb466529be3fceefadbe27725b6afe495e0ffddf",
+      "gitBlob": "894b64f1bf0b6019a80936158180eb2e689bf91b"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-sealed.png",
+      "bytes": 1029189,
+      "sha256": "2e27cea37721bec79d5a8799dc1848adefcddb36b9010404dd123120f3696819",
+      "gitBlob": "8341313a70bca309035201fefc441bcaacf1198c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s01-s06.png",
+      "bytes": 2164707,
+      "sha256": "8361836c3d7f6713a41a636a8be3c81af32c600bae55a2e74f02e694f32ea8cc",
+      "gitBlob": "fc9d8fb0c57c429cbe8bf287fd7eea9dc95b668f"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s07-s12.png",
+      "bytes": 2272847,
+      "sha256": "0314da26b2b08230b9804e5456c51bbf7f892d6aecd9a5d1922ec1ca6ea6a338",
+      "gitBlob": "d518dfc44b0bda2141fd6d43b555b382e169a268"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s13-s18.png",
+      "bytes": 2490903,
+      "sha256": "7b0bc7d53ffd0b0b836e4726035bcdf5338fe3f3d7358cc84eda863f3cd7402d",
+      "gitBlob": "edc72532b1fe996e25ee9cf6bf8225bc1860b36f"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06.png",
+      "bytes": 2174626,
+      "sha256": "a893fccf7912c25fcc3d876adaacb638a73877cb4fc3a572c98d0ee5f79502de",
+      "gitBlob": "9656ebbf1354f356a57c0c676a2a8b5c623a934c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06-left.png",
+      "bytes": 2214696,
+      "sha256": "402d04833160683162f42f44baddc7793650c8d7935da4e38fe0ebe0ff5cead4",
+      "gitBlob": "43d75149753ed32edb99cd0f27988fae6c0852b0"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12.png",
+      "bytes": 2302401,
+      "sha256": "18441dc7d983b6c152ef1315de21c95ce889593de89631fa298f567d5514557f",
+      "gitBlob": "968d5caad9ae57bf90ffc3833a39c74db29b2a41"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12-left.png",
+      "bytes": 2306932,
+      "sha256": "7f5defd46fd003e318d072f662e15ca45e035713228c9e4aaf7d31f43b48dbfd",
+      "gitBlob": "1119ca22de9178a8edb8292f0706aa5d2bf535a7"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18.png",
+      "bytes": 2392467,
+      "sha256": "85efe6acec114fb8751703b5a75b0bdf9ef420dd08ede4a2b4f1a1b12ea83350",
+      "gitBlob": "c01259287701e0e7c582152c9137f1338087e409"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18-left.png",
+      "bytes": 2381255,
+      "sha256": "e6b0097a2e3c08662dcb63e27ab33988563ff4414e3013dfdac4098d1a62205c",
+      "gitBlob": "7a0f19246df8435e68d9b6f0f7f41a18d4fe6df4"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24.png",
+      "bytes": 2300444,
+      "sha256": "7090afba27038be0013b70b92a0eec00bd48c2edfbade7d5e7e57d1894bfb6ba",
+      "gitBlob": "659208c26cf3357d89e97011fbb9413ca8b0b2dd"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24-left.png",
+      "bytes": 2136209,
+      "sha256": "9ec7c9a0db8a449b16742e0eef8f994414cb4aa8d9418d19bf61916d91ad1828",
+      "gitBlob": "32b9598518469507f1e53dcb1f0de2f3fc108e66"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30.png",
+      "bytes": 2284126,
+      "sha256": "ceb96a95112dc896c4ed77336b939f7111a16bcf0cba4e4df1c940fc59e46f6d",
+      "gitBlob": "a2805b92c382a161c2a93f006af8f8c539a4d96d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30-left.png",
+      "bytes": 2111863,
+      "sha256": "417013d552f1fd7dca4fcc674b2848753903eff8baa21cba5a73a96c2c59c7ba",
+      "gitBlob": "41522b87657102727f65717704b3be11f3bbe540"
+    }
+  ],
+  "bundle": {
+    "jsSha256": "c728068bf30f72e54a57bbeb22bd6f417def9377d74a1bf62f7bd35c764bb7a8",
+    "cssSha256": "1a55566bac916500ea242244f0f881fd1efdb50ca793e5fab2b2bf7b6dae1968",
+    "fixtureSha256": "2cd6d5d4e4f8779083bea3eeef353f30030847c66eba3ae4d8998183e6462553"
+  },
+  "browserVersion": "158.0.8127.88",
+  "failure": {
+    "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByTestId('clan-operations-v115') to be visible\n",
+    "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByTestId('clan-operations-v115') to be visible\n\n    at rtsCase (/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-clan-war-integration-20261202.mjs:216:96)\n    at async file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-clan-war-integration-20261202.mjs:343:3"
+  },
+  "finishedAt": "2026-12-02T14:58:33.679Z"
+}

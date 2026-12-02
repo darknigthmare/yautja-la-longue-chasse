@@ -1,0 +1,15 @@
+import React from "react";
+import {createRoot} from "react-dom/client";
+import ClanWarOperationsV115 from "./app/game/ClanWarOperationsV115";
+import ClanWarFieldSprite,{FIELD_SPRITE_IDS} from "./app/game/ClanWarFieldSprite";
+import ClanWarStructureSprite from "./app/game/ClanWarStructureSprite";
+import ClanWarUnitSprite from "./app/game/ClanWarUnitSprite";
+import {CLAN_WAR_FIELD_ART} from "./app/game/systems/clanWarFieldArt";
+import {CLAN_WAR_UNIT_SPRITES} from "./app/game/systems/clanWarUnitSprites";
+import {DEFAULT_WAR_RULES_V6} from "./app/game/systems/clanWarBibleV6";
+const gallery=new URL(location.href).searchParams.has("gallery");
+function Gallery(){return <main data-testid="native-war-gallery"><h1>Galerie technique des composants natifs</h1><p>Cette galerie vérifie les composants et leurs cellules. Elle ne simule pas trente unités combattantes.</p>
+<section data-native-gallery="props"><h2>12 objets et états</h2><div className="native-grid">{FIELD_SPRITE_IDS.map(id=><figure key={id}><ClanWarFieldSprite id={id} label={id} size={80}/><figcaption>{id}</figcaption></figure>)}</div></section>
+<section data-native-gallery="structures"><h2>18 cellules de structure</h2><div className="native-grid">{CLAN_WAR_FIELD_ART.filter(item=>item.kind==="structures").map(item=><figure key={item.id}><ClanWarStructureSprite id={item.id} label={item.label} sourceLabel={item.label} size={112}/><figcaption>{item.id} · {item.label}</figcaption></figure>)}</div></section>
+<section data-native-gallery="units"><h2>30 unités, deux orientations dessinées</h2><div className="unit-grid">{Array.from(new Set(CLAN_WAR_UNIT_SPRITES.entries.map(item=>item.unitId))).map(id=><figure key={id}><div className="pair">{(["right","left"]).map(facing=><ClanWarUnitSprite key={facing} unitId={id} facing={facing} bodyHeight={96}/>)}</div><figcaption>{id} · {CLAN_WAR_UNIT_SPRITES.entries.find(item=>item.unitId===id)?.label}</figcaption></figure>)}</div></section></main>;}
+createRoot(document.getElementById("root")).render(gallery?<Gallery/>:<main data-testid="native-war-host"><h1>Composant de guerre et archive dédiée</h1><ClanWarOperationsV115 rules={DEFAULT_WAR_RULES_V6} active={!new URL(location.href).searchParams.has("inactive")} persist/></main>);

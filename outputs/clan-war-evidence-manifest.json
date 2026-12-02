@@ -1,0 +1,38 @@
+{
+  "schema": "yautja.clan-war-integration-evidence.v1",
+  "sourceCommit": "790a527257482179c157e15f0453bb028dcaacc6",
+  "sourceAppTree": "5a1b0e6788af5222ad00f1412c1455a92fd980b2",
+  "reports": [
+    {
+      "id": "combined",
+      "kind": "combined-browser-v1",
+      "path": "outputs/qa-clan-war-integration-20261202/report.json",
+      "sha256": "f0d8cdef7a09a614eb619530154a0131d04525e301f63b490082d7741b49b825"
+    },
+    {
+      "id": "hero",
+      "kind": "hero-browser-v116",
+      "path": "outputs/qa-clan-war-hero-v116/report.json",
+      "sha256": "1a769322bf9fc8144708a27bce075127bd8fee73bbdf68ee62bfcaad5978e09e"
+    },
+    {
+      "id": "mobility",
+      "kind": "mobility-browser-20261202",
+      "path": "outputs/qa-mobility-source-art-20261202/report.json",
+      "sha256": "6956ebe7e50a68e0b66a47a4f2c6eb472d5cb4d4fd0b2f9a08c1cf0544bd924b"
+    },
+    {
+      "id": "qualification",
+      "kind": "qualification-v1",
+      "path": "outputs/qa-clan-war-final-20261202/qualification.json",
+      "sha256": "ff03afcc857ac94fd481144bff04b973befe56e4668d5238167ef343983a0e80"
+    }
+  ],
+  "missingReports": [],
+  "links": [
+    {
+      "label": "Actual final qualification run",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46908138870"
+    }
+  ]
+}
