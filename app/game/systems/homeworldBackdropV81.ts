@@ -2,6 +2,7 @@ import {HOMEWORLD_GROUND_V77,HOMEWORLD_CONNECTOR_PADS_V82,homeworldLevelV77,type
 import {HOMEWORLD_URBAN_GROUND_V78} from './homeworldUrbanLayoutV78';
 import {pointInHomeworldPolygon} from './homeworldCity';
 import {HOMEWORLD_GEOMETRY_V64} from './homeworldGeometryV64';
+import {homeworldFoundationFaces,type HomeworldFoundationFace} from './homeworldFoundationFaces';
 
 type Point={x:number;y:number};
 type Edge={id:string;levelId:HomeworldLevelV77;a:Point;b:Point};
@@ -18,14 +19,14 @@ function cuts(a:Point,b:Point,c:Point,d:Point):number[]{
 /** Extract the REAL exposed front faces of the union, not a border around each
  * overlapping old rectangle. Ground remains unchanged. The ledges descend
  * beneath the exact projected floor edge and cannot become invisible solids. */
-export function homeworldExposedEdgesV81(level:HomeworldLevelV77):readonly Edge[]{
-  const polygons=grounds.filter(g=>g.levelId===level),all=polygons.flatMap(g=>g.polygon.map((a,i)=>({id:g.id+':'+i,a,b:g.polygon[(i+1)%g.polygon.length]})));
+export function homeworldExposedEdgesV81(level:HomeworldLevelV77,sourceGrounds:readonly {id:string;levelId:HomeworldLevelV77;polygon:readonly Point[]}[]=grounds):readonly Edge[]{
+  const polygons=sourceGrounds.filter(g=>g.levelId===level),all=polygons.flatMap(g=>g.polygon.map((a,i)=>({id:g.id+':'+i,a,b:g.polygon[(i+1)%g.polygon.length]})));
   const result:Edge[]=[];
   for(const edge of all){
-    const dx=edge.b.x-edge.a.x,dy=edge.b.y-edge.a.y,len=Math.hypot(dx,dy);if(len<1)continue;
+    const dx=edge.b.x-edge.a.x,dy=edge.b.y-edge.a.y,len=Math.hypot(dx,dy);if(len<1e-6)continue;
     const ts=[0,1,...all.flatMap(other=>cuts(edge.a,edge.b,other.a,other.b))].sort((a,b)=>a-b).filter((t,i,a)=>!i||t-a[i-1]>1e-6);
     for(let i=1;i<ts.length;i++){
-      const at=(t:number)=>({x:edge.a.x+dx*t,y:edge.a.y+dy*t}),a=at(ts[i-1]),b=at(ts[i]);if(Math.hypot(b.x-a.x,b.y-a.y)<2)continue;
+      const at=(t:number)=>({x:edge.a.x+dx*t,y:edge.a.y+dy*t}),a=at(ts[i-1]),b=at(ts[i]);if(Math.hypot(b.x-a.x,b.y-a.y)<1e-6)continue;
       const m=at((ts[i-1]+ts[i])/2),normal={x:-dy/len,y:dx/len};
       const covered=(sign:number)=>polygons.some(p=>pointInHomeworldPolygon({x:m.x+normal.x*sign*.6,y:m.y+normal.y*sign*.6},p.polygon));
       const plus=covered(1),negative=covered(-1);if(plus===negative)continue;
@@ -61,11 +62,38 @@ export const HOMEWORLD_DISTANT_BLOCKS_V81=[
   {id:'secondary-east-logistics',x:6450,y:600,width:1950,layer:3},
   {id:'outer-east-complex',x:10010,y:430,width:1470,layer:3},
 ] as const;
-export function homeworldBackdropPositionV81(item:{x:number;y:number;layer:3|4},camera:{x:number;y:number;viewHeight:number},level:HomeworldLevelV77){
+export function homeworldBackdropPositionV81(item:{x:number;y:number;layer:3|4},camera:{x:number;y:number;viewHeight:number},level:HomeworldLevelV77,elevation:number=homeworldLevelV77(level).elevation){
   const ratio=HOMEWORLD_DEPTH_LAYERS_V81[item.layer].parallax;
   // Elevation shifts the distant horizon gradually during physical transit.
-  const lift=homeworldLevelV77(level).elevation*.09;
+  const lift=elevation*.09;
   return{left:item.x+camera.x*(1-ratio),top:item.y+camera.y*(1-ratio)-lift};
 }
-export const homeworldFoundationDepthV81=(level:HomeworldLevelV77)=>Math.max(220,Math.abs(homeworldLevelV77(level).elevation)/2+300);
+/** Retaining walls reach the next physical storey. The former absolute-
+ * elevation formula left level 0 sixty units short and made deeper floors
+ * taller even though their actual separation remains 360 units. */
+export function homeworldFoundationDepthV81(level:HomeworldLevelV77){
+ const elevation=homeworldLevelV77(level).elevation;
+ const below=(['0','+1','+2','-1A','-1B','-1C'] as const).map(id=>homeworldLevelV77(id).elevation).filter(z=>z<elevation);
+ return below.length?elevation-Math.max(...below):300;
+}
 export const homeworldProjectEdgeV81=(edge:Edge)=>[edge.a,edge.b].map(p=>({x:p.x,y:p.y*HOMEWORLD_GEOMETRY_V64.depthScale-homeworldLevelV77(edge.levelId).elevation}));
+
+
+const projectedGrounds=grounds.map(ground=>({levelId:ground.levelId,polygon:ground.polygon.map(p=>({
+ x:p.x,y:p.y*HOMEWORLD_GEOMETRY_V64.depthScale-homeworldLevelV77(ground.levelId).elevation,
+}))}));
+const foundationFacesCache=new Map<string,Map<string,readonly HomeworldFoundationFace[]>>();
+/** Cache by the actual painted floors, independent of camera/actor motion.
+ * A wall must stop at a visible pavement and cannot resume below that deck. */
+export function homeworldFoundationFacesV81(edge:Edge,paintedLevels:readonly HomeworldLevelV77[]){
+ const key=[...new Set(paintedLevels)].sort().join(','),cache=foundationFacesCache.get(key)??new Map<string,readonly HomeworldFoundationFace[]>();
+ if(!foundationFacesCache.has(key))foundationFacesCache.set(key,cache);
+ const edgeKey=edge.levelId+':'+edge.id;
+ let faces=cache.get(edgeKey);
+ if(!faces){
+  const [a,b]=homeworldProjectEdgeV81(edge);
+  faces=homeworldFoundationFaces({id:edge.id,a,b},projectedGrounds.filter(ground=>paintedLevels.includes(ground.levelId)),homeworldFoundationDepthV81(edge.levelId));
+  cache.set(edgeKey,faces);
+ }
+ return faces;
+}

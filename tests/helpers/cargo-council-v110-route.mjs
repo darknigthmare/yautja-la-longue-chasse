@@ -29,8 +29,24 @@ export function createBlockedCouncilArrivalV110(owner = '2026-10-26T10:00:00.000
     }
     assert(Math.hypot(point.x - actor.x, point.y - actor.y) <= 2);
   }
+  // Route waypoints permit a 2u arrival tolerance; this geometry fixture
+  // needs the load exactly on the stair socket. Finish through the same
+  // physical motor and durable walk sampler instead of snapping coordinates.
+  let settling = 60;
+  while (Math.hypot(target.x - actor.x, target.y - actor.y) > 1e-8 && settling-- > 0) {
+    const before = actor;
+    const span = Math.max(Math.abs(target.x - actor.x) / 330, Math.abs(target.y - actor.y) / 260, 1 / 60);
+    actor = f.api.stepHomeworldCargoActorV108(actor, {
+      moveX: (target.x - actor.x) / (330 * span), climb: (target.y - actor.y) / (260 * span), jumpPressed: false,
+    }, 1 / 60, '0', ledger);
+    const sampled = f.api.sampleCargoWalkV108(ledger, before, actor, 1 / 60, f.context(actor));
+    assert.equal(sampled.invalid, false, 'final socket alignment is admitted native walking');
+    assert(Math.hypot(actor.x - before.x, actor.y - before.y) > 1e-9, 'native final alignment continues');
+    ledger = sampled.ledger; ticks++;
+  }
+  assert(Math.hypot(target.x - actor.x, target.y - actor.y) <= 1e-8, 'real walking reaches the precise parking socket');
   f.restore({ actor, ledger }); f.action('interrupt'); f.action('park');
-  const result = { ...structuredClone(f.state()), ticks, distance: route.distance, council: structuredClone(council) };
+  const result = { ...structuredClone(f.state()), ticks, distance: route.distance, routePointCount: route.points.length, council: structuredClone(council) };
   assert(f.schema.normalizeHomeworldCargoV108(result.ledger));
   return result;
 }

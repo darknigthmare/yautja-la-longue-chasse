@@ -32,13 +32,19 @@ test('the observed lower market bridge now samples native rock, not a second glo
  near(p.y,1929.2243436667434);near(p.x,1250);
 });
 
-test('actual market face retains its exact V81 quad, floor-edge stroke, depth and immutable native pixels',()=>{
+test('actual market face keeps its floor edge, immutable native pixels and a connected structural backing',()=>{
  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),foundation.sha256);
  assert.equal(bytes.readUInt32BE(16),1774);assert.equal(bytes.readUInt32BE(20),887);
  const html=render(camera),node=group(html,'market:4:1');assert(node);
- const points='2230,2000.3478217742731 1250,1929.2243436667434 1250,2229.224343666743 2230,2300.347821774273';
- assert.equal((node.match(new RegExp('points="'+points+'"','g'))??[]).length,2);
- assert(node.includes('fill="#1c1510"'));assert(node.includes('d="M2230 2000.3478217742731L1250 1929.2243436667434"'));
+ const edge=back.HOMEWORLD_EXPOSED_EDGES_V81['0'].find(edge=>edge.id==='market:4:1');
+ const faces=back.homeworldFoundationFacesV81(edge,['0']);assert(faces.length);
+ for(const face of faces){
+  const points=face.polygon.map(p=>`${p.x},${p.y}`).join(' ');
+  assert.equal(html.split('points="'+points+'"').length-1,2);
+  assert(html.includes('data-homeworld-connected-foundation="'+face.id+'"'));
+ }
+ assert(node.includes('data-homeworld-stone-backing-v90="true"'));
+ assert(node.includes('-foundation-stone-0)'));
  assert(html.includes('z-index:-11500'));
 });
 
@@ -73,7 +79,8 @@ test('a moving observation camera neither scrolls nor rephases the same native f
 test('the actual SSR paint server rasterizes its locally anchored source rock at the captured lower-bridge point',async()=>{
  const html=render(camera),pattern=patterns(html).find(p=>p.id==='market:4:1'),face=group(html,'market:4:1');assert(pattern&&face);
  const dataUrl='data:image/png;base64,'+bytes.toString('base64');
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="1375 2100 200 100"><defs>${pattern.node.replace(foundation.src,dataUrl)}</defs>${face}</svg>`;
+ const stone=[...html.matchAll(/<pattern\b[^>]*data-homeworld-opaque-stone-pattern-v90="true"[^>]*>[\s\S]*?<\/pattern>/g)][0]?.[0];assert(stone);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="1375 2100 200 100"><defs>${(stone+pattern.node).replaceAll(foundation.src,dataUrl)}</defs>${face}</svg>`;
  // This is a librsvg raster of the real emitted SVG, not a browser screenshot.
  const {data,info}=await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  assert.equal(info.width,200);assert.equal(info.height,100);

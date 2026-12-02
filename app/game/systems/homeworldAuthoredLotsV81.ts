@@ -42,7 +42,7 @@ export const HOMEWORLD_AUTHORED_COURTS_V81:readonly HomeworldAuthoredCourtV81[]=
   props:[item('canopy','merchant-canopy-diagonal',3290,2950,'Vendeur abrité ; face ouverte sur la cour',.7),item('stock','logistics-container-rack',2870,2995,'Stock à l’écart des clients',.75),item('light','court-native-v80:amber-lamp-post',2845,3255,'Entrée secondaire du marché')]},
  {id:'lower-maintenance',levelId:'-1A',districtId:'undercity',label:'Cour de maintenance',use:'work',density:4,x:4150,y:3020,
   polygon:[p(3840,2810),p(4460,2850),p(4465,3120),p(4310,3145),p(3900,3105)],focus:'outils et pièces contre le soutènement',composition:'WORK_POCKET',pedestrian:[p(4120,3020),p(4170,3060)],
-  props:[item('rack','court-native-v80:maintenance-rack',3920,2920,'Outils de l’atelier en retrait de la voie'),item('case','court-native-v80:sealed-cargo-case-left',4400,2980,'Réserves de maintenance au revers de la cour')]},
+  props:[item('rack','court-native-v80:maintenance-rack',3920,2920,'Outils de l’atelier en retrait de la voie'),item('case','court-native-v80:sealed-cargo-case-left',4350,2885,'Réserves de maintenance dans la poche visible du soutènement, hors de la voie piétonne')]},
  {id:'lower-west-rest',levelId:'-1A',districtId:'undercity',label:'Halte de la rue basse',use:'rest',density:2,x:3070,y:4150,
   polygon:[p(2750,4010),p(3215,3995),p(3210,4510),p(2910,4550),p(2740,4320)],focus:'assise au revers du refuge',composition:'REST_POCKET',pedestrian:[p(3045,4150),p(3105,4180)],
   props:[item('bench','terrace-bench-right',2880,4210,'Assise avec approche côté rue',.75),item('basin','court-native-v80:mineral-basin-right',2810,4410,'Bac dans le retour du mur')]},

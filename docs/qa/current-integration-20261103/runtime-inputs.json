@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3009,
-  "bytes": 1299468874,
+  "files": 3014,
+  "bytes": 1299486946,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1165,13 +1165,13 @@
     },
     {
       "path": "app/game/HomeworldBackdropV81.module.css",
-      "bytes": 457,
-      "sha256": "d2e51b4e27fa1e7408c3c8b3f9d11f32b6600d4177b47b1a3af35f05ce2d355f"
+      "bytes": 799,
+      "sha256": "94d8e02aef3793dff73e7a438dabc25476f7aa1252a492c9bd5820582e3c4992"
     },
     {
       "path": "app/game/HomeworldBackdropV81.tsx",
-      "bytes": 6706,
-      "sha256": "1213e733a517f03c6edd7fc9a6e7be7880baa3b7623454f74b282aa92a388331"
+      "bytes": 7143,
+      "sha256": "3b542af79a7d4c23166a0d3f89bdeb1eed825b54d6b7777145c07a26b5a6ed8f"
     },
     {
       "path": "app/game/HomeworldBibleCultureHostV86.tsx",
@@ -1226,7 +1226,7 @@
     {
       "path": "app/game/HomeworldCity.module.css",
       "bytes": 24676,
-      "sha256": "6e75de5e47c9c508fb7c467ad43389958732a756f7aa7cf784e89b0e12d0ca81"
+      "sha256": "2d23bddfd2b5366bbdc02c151b702dbc097528462587e85dbb256b5da4d3d158"
     },
     {
       "path": "app/game/HomeworldCityScene.tsx",
@@ -1329,6 +1329,11 @@
       "sha256": "a111ca1df93324314d102a0e8a83e616c4a9836cbccdf7c9e2dfb1384d911751"
     },
     {
+      "path": "app/game/HomeworldFoundationStoneV90.tsx",
+      "bytes": 1621,
+      "sha256": "96d6126d07adf553c391cfe6fc1ef1c4020e07870f1b48471c5eb763f35b487b"
+    },
+    {
       "path": "app/game/HomeworldFurnitureV72.tsx",
       "bytes": 1125,
       "sha256": "0ef88deeaea287501dbf8b59a129dbccda14f69b063714e451bed2d474b1d50a"
@@ -1340,8 +1345,8 @@
     },
     {
       "path": "app/game/HomeworldHub.tsx",
-      "bytes": 241128,
-      "sha256": "9bdbace79b26880e1ebafa6617820c1f59d71f04e183a3833a741f128a8d756a"
+      "bytes": 241153,
+      "sha256": "b46cebc699889136cd2a93f574670069f9550b64a49ea4957af2e865d61e2ad1"
     },
     {
       "path": "app/game/HomeworldInteriorDecorV76.tsx",
@@ -1640,8 +1645,8 @@
     },
     {
       "path": "app/game/HomeworldWorldSceneV77.tsx",
-      "bytes": 26657,
-      "sha256": "a5a67c966aa81947e2275f96c292f963fb216585040b598fc1cdcc93b133164f"
+      "bytes": 27684,
+      "sha256": "9a7318a988e4662d9f3b8d2a53852e2e64507667b4b9ef71ef81b1082ae65a31"
     },
     {
       "path": "app/game/HomeworldYouthMotionV72.tsx",
@@ -6065,8 +6070,8 @@
     },
     {
       "path": "app/game/systems/homeworldAuthoredLotsV81.ts",
-      "bytes": 15263,
-      "sha256": "bde4ad0ee3243997bd61a72b502feab4c095bdef5af50ee3d63683d6e6009d9a"
+      "bytes": 15307,
+      "sha256": "77866537fafd5ccf2082c97addb6330dec3ecb5ba0854d8217ce5b3502e3a893"
     },
     {
       "path": "app/game/systems/homeworldBackdropArtV82.ts",
@@ -6075,8 +6080,8 @@
     },
     {
       "path": "app/game/systems/homeworldBackdropV81.ts",
-      "bytes": 4629,
-      "sha256": "0c13ce472f42924453bc95431f558812b8a155af96a8454ed0b8ec9be29949f8"
+      "bytes": 6361,
+      "sha256": "a33eab6214b2dabe1d85549a469a7329396789214b1fe58fd9117fadd516dcbd"
     },
     {
       "path": "app/game/systems/homeworldBuildingPlacementsV76.ts",
@@ -6354,9 +6359,19 @@
       "sha256": "2039b8d16a6ea5f099b8741a9ff8e1814340ae90365a475b9b90ed2936d61922"
     },
     {
+      "path": "app/game/systems/homeworldFoundationFaces.ts",
+      "bytes": 4038,
+      "sha256": "3a26507e9e23ea1f4332705badd4ff5af002c64f6dade91db780c98b7dcfb121"
+    },
+    {
       "path": "app/game/systems/homeworldFoundationPaintV90.ts",
       "bytes": 876,
       "sha256": "56fadbd50d5cd93e455b6c4378ca43fa00dadf3de04c17e03e9671e93845ca84"
+    },
+    {
+      "path": "app/game/systems/homeworldFoundationStoneV90.ts",
+      "bytes": 676,
+      "sha256": "c4de40419691a906ba1dda33849a888335c32de582752a426b964abba931d880"
     },
     {
       "path": "app/game/systems/homeworldFoundationSupportsV112.ts",
@@ -6445,8 +6460,8 @@
     },
     {
       "path": "app/game/systems/homeworldLegacyPlacementsV81.ts",
-      "bytes": 12340,
-      "sha256": "41535b6936de437d66522bdd2446364f3228437c3590be67a844da89b204de92"
+      "bytes": 14733,
+      "sha256": "368f190f47e44c20054710d9694b09888bfaf78c98c1361893b0b20d935335cc"
     },
     {
       "path": "app/game/systems/homeworldLifeV68.ts",
@@ -6460,8 +6475,13 @@
     },
     {
       "path": "app/game/systems/homeworldLiftCabinV82.ts",
-      "bytes": 2462,
-      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a"
+      "bytes": 3486,
+      "sha256": "0247dc288864bcd57e7788eb14656ba34f34efd3c9e6e72722ce13a7fb2779b0"
+    },
+    {
+      "path": "app/game/systems/homeworldLiftPaintV82.ts",
+      "bytes": 2237,
+      "sha256": "704740ba99d26b0e95f45c38473b095475dd36bda67b46b3806c5e8cd884f862"
     },
     {
       "path": "app/game/systems/homeworldLiftStationV83.ts",
@@ -6772,6 +6792,11 @@
       "path": "app/game/systems/homeworldTransitJourneyV82.ts",
       "bytes": 495,
       "sha256": "bb9d977c5a1f1eba50be4663b4e6dd1b26615a063b13c48e07aecf53942b1e5c"
+    },
+    {
+      "path": "app/game/systems/homeworldTransitOcclusionV82.ts",
+      "bytes": 1234,
+      "sha256": "a9d5c256db296bfa802e8ae96374227d940f636b1c01ed2aec67cc98bf60cffc"
     },
     {
       "path": "app/game/systems/homeworldTransitionsV110.ts",
@@ -14320,8 +14345,8 @@
     },
     {
       "path": "tests/helpers/cargo-council-v110-route.mjs",
-      "bytes": 2228,
-      "sha256": "260b39c329604951797b4f429f5629388fde8be15c76301af050c14fe3a357b2"
+      "bytes": 3392,
+      "sha256": "232d4f0b4412ea21cdc46e53d76f221b7de0ebc954b083ed13e4011d6db4f8b8"
     },
     {
       "path": "tests/helpers/cargo-doorway-v110-route.mjs",
@@ -14660,8 +14685,8 @@
     },
     {
       "path": "tests/homeworld-natural-rock-faces-v112.test.mjs",
-      "bytes": 5398,
-      "sha256": "7ea0622b080fec7c74d2f2e795b1f9d1d5af7ac54eef18da83fb1f335ee77a34"
+      "bytes": 5476,
+      "sha256": "5df978550fb8287306471d93298e84c32399f6977538ad6e357ab46b99897c78"
     },
     {
       "path": "tests/homeworld-navigation-cost-v113.test.mjs",
