@@ -24,66 +24,22 @@ n'est greffé sur un combattant existant.
 | Assaut | Résolution simultanée empêchant des adversaires de se traverser au même tick. | Mobilités, camouflage, AP, vagues et dégâts sans double frappe sur bastion. |
 | Raid classique | Dossier Objectifs / Équipement / Commandes et dernier état durable. | Même canvas et même run gelés ; vrai équipement acquis et commandes importées ; reprise native explicite. |
 
-## Vérification exécutée et attente actuelle
+## Vérification finale exécutée
 
-Le [run 46941055865](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46941055865)
-a exécuté le candidat `3be24d0c90d2bf30f4ccabdf0f3698dd2fe51f8c` :
-557 tests Node réussis, Next/TypeScript/ESLint/audit des six sources réussis,
-six parcours navigateur réussis et deux en échec. Le premier échec attendait
-le DOM d'une pause Outer Ops sans laisser avancer son horloge échantillonnée ;
-le second révélait une sortie du focus par Tab à la borne du modal.
+Le [run 46960872516](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46960872516) qualifie réellement `3bedc5c03712a5b842b2fc08c5a64f21cf3aaa1b`, arbre app `379f7629aeda8bfc4663907419a6e3a1c47561ea` : **560 tests Node, 15 contrôles et huit parcours navigateur PASS**, sans échec ni test ignoré. Next/TypeScript/ESLint, audit des sources, gel des entrées et export/relecture du classeur sont réussis.
 
-Ces deux points sont corrigés dans `2b0980a63d357a453e23f8c007bbaeab6be6574d`.
-Le clavier boucle explicitement entre les commandes accessibles. La recette
-Outer avance un intervalle UI pendant la pause physique, sans relâcher les
-assertions à la milliseconde de sa fin. Leur qualification après correction
-reste **PENDING** : la [panne GitHub Webhooks/Actions](https://www.githubstatus.com/incidents/121bhnw0ptrb)
-empêche les nouveaux départs ; l'executor Cloud sélectionné échoue aussi au
-démarrage. Aucun outil de réparation de cet executor n'est exposé.
+Le parcours réel Next / GameClient couvre 36 points et fournit 24 captures. Il ouvre les trois postes de commandement et cinq services, vérifie le clavier, Échap et la restauration du focus, puis les vrais contextes tactiles navigateur 390/320 px et le bureau 1440 px. Aucun débordement horizontal, contrôle rogné, erreur de page, HTTP ou requête n'est constaté. Les 127 scripts servis correspondent à la compilation ; les six images natives sont comparées exactement. La consultation des services ne modifie ni campagne ni archive.
 
-Le [classeur joint](../../production/CLAN_WAR_COMMAND_20261202.xlsx) est
-le passage historique réellement généré et relu, conservé avec ses FAIL/PENDING.
-Il ne certifie pas l'arbre corrigé. Le
-[reçu courant](../../production/CLAN_WAR_COMMAND_20261202.pending-qualification.json)
-et son [guide](../../production/CLAN_WAR_COMMAND_20261202.README.md) séparent
-explicitement les deux révisions. PR248 reste en brouillon ; PR250 contient
-seulement la recette de qualification et ne doit pas être fusionnée.
+Les parcours existants restent actifs : quatre modes et persistance, archives et événements avec deux onglets, verrous RTS, ordres groupés avec formations non contiguës, mobilité et contrôle natif du héros. Les modales médicales figent Assaut/RTS ; la pause physique Outer Ops conserve ses bornes exactes et son délai réel. Le dossier natif conserve la même instance, le même run et le même canvas, puis impose la reprise native explicite. La victoire complète n'est pas qualifiée par ces vérifications.
 
+Trois défauts observés ont été corrigés sans relâcher les assertions : confinement explicite de Tab/Maj+Tab ; avance d'un intervalle d'horloge UI lors de la recette de pause Outer ; entrée mobile du volet par fondu pour éviter sa translation temporaire hors écran. La recette conserve son contrôle strict des rectangles et capture les échecs mobiles avant fermeture du contexte.
 
-La qualification doit utiliser le code et les images exacts du candidat. Les
-contrôles précoces ne remplacent pas les parcours du jeu compilé.
-
-- Suites Node de combat, ordres groupés, archives et protocole du héros.
-- TypeScript et ESLint des fichiers modifiés.
-- Audit binaire des six sources natives, incluant les vrais pixels et l'alpha.
-- Recettes intégrées existantes des quatre modes, conflits de deux onglets et reprise.
-- Nouveau parcours réel Next / GameClient via Continuer puis le conseil physique.
-- Poste de commandement en 1440 px et véritables contextes navigateur tactiles
-  390/320 px : navigation, confinement du focus, Échap, retour depuis Forces,
-  absence de débordement et images servies identiques aux sources.
-- Consultation native du mandat : gel, conservation de l'instance, commandes
-  personnalisées et reprise explicite ; suspension durable et sortie ensuite.
-- Export JSON/CSV, génération XLSX et relecture de chaque cellule/formule.
-
-Les résultats et captures du premier passage sont conservés au commit d’évidence
-`a6e535b0c01b5955e31ba0ff61a2a7b1360dfa6b`. Aucun PASS global du candidat
-corrigé n’est déduit de ces résultats historiques.
+Le [classeur final](../../production/CLAN_WAR_COMMAND_20261202.xlsx) est copié à l'identique du run, puis relié à son [reçu](../../production/CLAN_WAR_COMMAND_20261202.receipt.json). Le [commit de preuves eb26bc13](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/eb26bc13f0a0eb2314f3dd2849453f850cb54777/outputs) conserve rapports, captures, recettes et entrées exactes. Le premier passage en échec demeure au commit `a6e535b0c01b5955e31ba0ff61a2a7b1360dfa6b` et dans les fichiers `first-attempt.*`. Le reçu provisoire a le statut SUPERSEDED_BY_PASS. La PR250 est uniquement un support CI et ne doit pas être fusionnée.
 
 ## Suivi et limites
 
-Le nouvel avenant production/CLAN_WAR_COMMAND_20261202 complète les sept feuilles
-du précédent suivi sans écraser ses fichiers historiques. Les fiches de sprites de
-combat, les aperçus mobilité et la réserve PIT gardent leurs catégories distinctes.
-Les six images du conseil ne constituent pas six nouvelles unités.
+L'avenant complète les sept feuilles du précédent suivi sans écraser ses fichiers historiques : 90 fiches de sprites, 40 modèles mobilité et 99 poses PIT réservées. Les sept exigences historiques partielles restent partielles. Les six sources du conseil sont des illustrations de services existantes, sans nouvelle unité, recoloration, miroir, alphabet inventé ou binaire ajouté.
 
-Les sept exigences historiques partielles restent partielles. Cette tranche ne
-certifie ni une victoire complète dans le raid natif, ni le multijoueur distant,
-une manette physique ou une validation artistique/canonique humaine. Les visuels
-du pont sont des adaptations déjà présentes dans le jeu, pas une certification 1:1.
+Cette tranche ne certifie ni victoire complète dans le raid natif, multijoueur distant, manette/appareil tactile physique, ni validation artistique/canonique humaine. Les visuels du pont sont des adaptations déjà présentes dans le jeu, sans certification 1:1.
 
-La référence de production `ccef5165cb912dc63100bc022006b06a9f2d61ee` est
-READY après #249, avec les deux gardes inchangées et un vrai clone autonome.
-Les 28 images mobilité, les six WebP existants du vaisseau et un échantillon
-V85 externalisé répondent HTTP 200 avec types, préfixes de signatures et tailles
-attendus. Cela ne constitue ni une qualification navigateur ni la publication
-des nouveaux usages de la console PR248. Aucun réglage Vercel n’est assoupli.
+La précédente production `ccef5165cb912dc63100bc022006b06a9f2d61ee` est READY après #249, avec les deux gardes inchangées et un vrai clone autonome. Ses 35 contrôles d'images HTTP sont conservés dans le [reçu distinct](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/a2feb0ffaa75273a5439ca604c399a5c30622783/outputs/qa-optional-upstreams-v89-20261202). La publication du nouveau main se vérifie séparément après fusion ; aucun réglage Vercel n'est assoupli.
