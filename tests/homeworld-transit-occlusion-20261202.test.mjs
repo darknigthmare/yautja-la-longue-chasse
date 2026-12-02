@@ -33,16 +33,18 @@ test('native transparent holes and unrelated facades remain opaque during the sa
  assert.equal(api.homeworldBuildingOccludesActorV82(lodge,actor,'+1',NaN,transit),false);
 });
 
-test('the real forge residence also fades when its native painting covers the lower part of the same descent',()=>{
+test('the captured forge residence stays opaque because its native transparent edge does not cover the passenger',()=>{
  const residence=api.HOMEWORLD_BUILDINGS_V77.find(row=>row.id==='residence-forges-2');
  assert(residence);assert.equal(residence.levelId,'0');
- let coveringElevation=null;
- for(let elevation=1;elevation<520;elevation++){
-  const virtual={x:actor.x,y:actor.y-elevation/api.HOMEWORLD_GEOMETRY_V64.depthScale};
-  if(api.shouldFadeHomeworldBuilding(residence,virtual)){coveringElevation=elevation;break;}
+ const elevation=304.765,virtual={x:actor.x,y:actor.y-elevation/api.HOMEWORLD_GEOMETRY_V64.depthScale};
+ const projected=api.homeworldProjectGroundV64(virtual),image=api.homeworldBuildingSpritePlacementV64(residence);
+ assert(projected.x+api.HOMEWORLD_ACTOR.halfWidth>image.left&&projected.x-api.HOMEWORLD_ACTOR.halfWidth<image.left+image.width);
+ assert(projected.y>image.top&&projected.y-api.HOMEWORLD_ACTOR.height<image.top+image.height,'the captured source rectangle overlaps the hunter');
+ assert.equal(api.homeworldBuildingCoversPaintV76(residence,virtual,api.HOMEWORLD_ACTOR),false,'the native alpha edge is transparent over the actual hunter');
+ assert.equal(api.homeworldBuildingOccludesActorV82(residence,actor,'+1',elevation,transit),false);
+ for(let height=0;height<=520;height++){
+  assert.equal(api.homeworldBuildingOccludesActorV82(residence,actor,'+1',height,transit),false,'no false fade anywhere along the captured shaft at elevation '+height);
  }
- assert.notEqual(coveringElevation,null,'the real residence covers part of the captured shaft corridor');
- assert(api.homeworldBuildingOccludesActorV82(residence,actor,'+1',coveringElevation,transit));
 });
 
 test('all painted levels in both lift directions use their own physical native projection',()=>{
