@@ -605,6 +605,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     return result.accepted;
   }
   function reset() {
+    if(writingV115Ref.current){setMessage("Une écriture V115 est en cours ; réessayez.");return;}
     if(!hydrated||blocked||!active||!verifyOwnV115ArchiveV148())return;
     if(!window.confirm("Remplacer uniquement les mandats d'exercice V115 ? Les archives V3, V6 et la campagne ne seront pas modifiées."))return;
     // Recheck after confirmation, then again inside the shared lock.
