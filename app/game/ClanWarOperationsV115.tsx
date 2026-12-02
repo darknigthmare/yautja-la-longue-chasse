@@ -133,6 +133,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   const [archiveRepair,setArchiveRepair]=useState(false);
   const [legacyReview,setLegacyReview]=useState<{snapshot:WarOperationsLegacySnapshot;available:boolean;reason:string}|null>(null);
   const writingV115Ref=useRef(false);
+  const writeSettledV115Ref=useRef<Promise<void>>(Promise.resolve());
   const mountedV115Ref=useRef(false);
   const activeV115Ref=useRef(active);
   useEffect(()=>{activeV115Ref.current=active;},[active]);
@@ -249,8 +250,13 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
 
   useEffect(()=>{
     if(!persist||!hydrated) return;
+    let cancelled=false;
     const verifyOnReturn=()=>{
-      if(!active||document.visibilityState!=="visible")return;
+      if(cancelled||!mountedV115Ref.current||!activeV115Ref.current||document.visibilityState!=="visible")return;
+      if(writingV115Ref.current){
+        void writeSettledV115Ref.current.then(()=>verifyOnReturn());
+        return;
+      }
       try {
         if(window.localStorage.getItem(WAR_OPERATIONS_STORAGE_V115)!==knownArchiveBytesRef.current){
           setBlocked(true);
@@ -269,6 +275,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     window.addEventListener("focus",verifyOnReturn);
     document.addEventListener("visibilitychange",verifyOnReturn);
     return ()=>{
+      cancelled=true;
       window.removeEventListener("storage",externalChange);
       window.removeEventListener("focus",verifyOnReturn);
       document.removeEventListener("visibilitychange",verifyOnReturn);
@@ -278,17 +285,25 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   // All cooperating V115 writers, including timers and reset, use one origin-wide
   // lock. Never fall back to an unsafe read-then-write when Web Locks is absent.
   async function writeV115(operation:()=>boolean|void|Promise<boolean|void>,allowInactive=false):Promise<boolean> {
-    if(writingV115Ref.current){setMessage("Une écriture V115 est en cours ; réessayez.");return false;}
+    while(writingV115Ref.current){
+      if(!allowInactive){setMessage("Une écriture V115 est en cours ; réessayez.");return false;}
+      // Established native callbacks retain their captured payload until the same
+      // local owner has finished. Their factory still runs only inside the lock.
+      await writeSettledV115Ref.current;
+    }
     if(!mountedV115Ref.current||(!activeV115Ref.current&&!allowInactive))return false;
     if(persist&&typeof navigator.locks?.request!=="function"){
       setBlocked(true);
       setStorageIssue("Verrouillage sécurisé indisponible : archive V115 conservée en lecture seule.");
       return false;
     }
+    let settleCurrentWrite=()=>{};
+    writeSettledV115Ref.current=new Promise<void>(resolve=>{settleCurrentWrite=resolve;});
     writingV115Ref.current=true;
     try{
       if(!persist)return (await operation())!==false;
-      return await navigator.locks.request(`${WAR_OPERATIONS_STORAGE_V115}.write`, {mode:"exclusive",ifAvailable:true}, async lock=>{
+      const options:LockOptions=allowInactive?{mode:"exclusive"}:{mode:"exclusive",ifAvailable:true};
+      return await navigator.locks.request(`${WAR_OPERATIONS_STORAGE_V115}.write`, options, async lock=>{
         if(!mountedV115Ref.current||(!activeV115Ref.current&&!allowInactive))return false;
         if(!lock){setMessage("Une autre écriture V115 est en cours ; réessayez.");return false;}
         return (await operation())!==false;
@@ -296,7 +311,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     }catch{
       if(mountedV115Ref.current){setBlocked(true);setStorageIssue("Verrouillage V115 indisponible : archive conservée sans écriture.");}
       return false;
-    }finally{writingV115Ref.current=false;}
+    }finally{writingV115Ref.current=false;settleCurrentWrite();}
   }
 
   async function persistWorld(next:WarOperationsStateV115):Promise<boolean> {
@@ -402,7 +417,11 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
    * The caller may announce success only after the durable mirror and state agree. */
   async function commitHeroV116(factory:(state:WarOperationsStateV115)=>WarOperationsUpdateV115,allowInactive=false):Promise<WarHeroCommandReplyV116> {
     let reply:WarHeroCommandReplyV116={accepted:false,message:"Ordre du raid non confirmé ; le dernier point durable reste conservé."};
-    if(blocked||!hydrated||(!activeV115Ref.current&&!allowInactive)||!verifyOwnV115ArchiveV148())return reply;
+    if(blocked||!hydrated||(!activeV115Ref.current&&!allowInactive))return reply;
+    if(!allowInactive&&writingV115Ref.current){setMessage("Une écriture V115 est en cours ; réessayez.");return reply;}
+    // An established callback must not inspect our own unconfirmed mirror while
+    // another local writer is between its mirror and fence confirmation.
+    if(!allowInactive&&!verifyOwnV115ArchiveV148())return reply;
     const committed=await writeV115(async()=>{
       if(!verifyOwnV115ArchiveV148())return false;
       const update=factory(worldRef.current);
@@ -434,6 +453,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   }
   function commit(update:WarOperationsUpdateV115) {
     if(!update.accepted){setMessage(update.message);return;}
+    if(writingV115Ref.current){setMessage("Une écriture V115 est en cours ; réessayez.");return;}
     if(blocked||!hydrated||!active||!verifyOwnV115ArchiveV148())return;
     const openingStealth=update.state.active?.mode==="stealth"&&worldRef.current.active?.id!==update.state.active.id;
     if(openingStealth||(update.listenCue&&listenAudible.current)){

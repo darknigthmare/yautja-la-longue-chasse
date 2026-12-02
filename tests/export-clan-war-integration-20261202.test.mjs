@@ -149,3 +149,22 @@ test("browser captures resolve relative to their report and must contain genuine
     assert.throws(()=>buildClanWarIntegration20261202({sourceCommit,evidencePath:file}),/PNG capture bytes required/);
   });
 });
+
+test("staged, unstaged and untracked application changes cannot inherit a tested commit",()=>{
+  withEvidence({},(_file,directory)=>{
+    const app=path.join(directory,"app");fs.mkdirSync(app);
+    const file=path.join(app,"proof.ts");fs.writeFileSync(file,"export const original = true;\n");
+    const git=args=>execFileSync("git",args,{cwd:directory,encoding:"utf8",stdio:["ignore","pipe","pipe"]}).trim();
+    git(["init","-q"]);git(["config","user.name","Yautja exporter fixture"]);
+    git(["config","user.email","fixture@localhost"]);git(["add","app"]);
+    git(["-c","commit.gpgsign=false","commit","-qm","Immutable exporter fixture"]);
+    const fixtureCommit=git(["rev-parse","HEAD"]);
+    fs.writeFileSync(file,"export const original = false;\n");git(["add","app/proof.ts"]);
+    assert.equal(git(["diff","--name-only","--","app"]),"","The staged regression must exercise the old blind spot");
+    assert.throws(()=>buildClanWarIntegration20261202({root:directory,sourceCommit:fixtureCommit}),/Uncommitted application changes/);
+    git(["restore","--staged","app/proof.ts"]);
+    assert.throws(()=>buildClanWarIntegration20261202({root:directory,sourceCommit:fixtureCommit}),/Uncommitted application changes/);
+    git(["restore","app/proof.ts"]);fs.writeFileSync(path.join(app,"untracked.ts"),"export const newRoute = true;\n");
+    assert.throws(()=>buildClanWarIntegration20261202({root:directory,sourceCommit:fixtureCommit}),/Untracked application sources/);
+  });
+});

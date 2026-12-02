@@ -69,7 +69,8 @@ L'exporteur ne lance pas ces commandes et ne fabrique pas leur réussite.
 
 Chaque rapport est relu, haché et attaché au commit exact. L'arbre app courant
 et les octets Git des trois registres doivent correspondre à ce commit ; les
-changements app non commités sont refusés. Les trois formats
+changements app non commités (indexés ou non), ainsi que les sources non suivies,
+sont refusés. Les trois formats
 navigateur ont des adaptateurs distincts. Un rapport inconnu, altéré ou d'un autre
 commit est refusé. Les captures PNG et leurs SHA256 sont relus, avec les chemins relatifs résolus
 depuis le dossier de leur rapport. Les anciens chemins absolus ne sont admis que

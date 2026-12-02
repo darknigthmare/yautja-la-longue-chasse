@@ -92,7 +92,7 @@ function loadEvidence(root,file,sourceCommit,sourceAppTree){
       assert.equal(typeof report.passed,"boolean");passed=report.passed&&errors.length===0;
       for(const check of array(report.checks,"Mobility checks")){
         assert.equal(typeof check.name,"string");assert.equal(typeof check.passed,"boolean");
-        checks.push({id:entry.id+":"+check.name,label:check.name,status:check.passed?"PASS":"FAIL",
+        checks.push({id:entry.id+":"+String(++checkSerial).padStart(4,"0")+":"+check.name,label:check.name,status:check.passed?"PASS":"FAIL",
           qualified:passed&&check.passed,reportId:entry.id,sourceCommit,report:input.path,detail:"Native garage component"});
       }
       for(const scenario of array(report.scenarios,"Mobility scenarios")){
@@ -105,7 +105,7 @@ function loadEvidence(root,file,sourceCommit,sourceAppTree){
       assert(["PASS","FAIL"].includes(report.status));passed=report.status==="PASS"&&errors.length===0;
       for(const check of array(report.checks,"Qualification checks")){
         assert.equal(typeof check.name,"string");assert(["PASS","FAIL","PENDING"].includes(check.status));
-        checks.push({id:entry.id+":"+check.name,label:check.name,status:check.status,
+        checks.push({id:entry.id+":"+String(++checkSerial).padStart(4,"0")+":"+check.name,label:check.name,status:check.status,
           qualified:passed&&check.status==="PASS",reportId:entry.id,sourceCommit,report:input.path,detail:text(check.command??check.detail)});
       }
       if(passed)assert(report.checks.length>0&&report.checks.every(check=>check.status==="PASS"),"CI success requires every declared command to pass");
@@ -153,7 +153,8 @@ export function buildClanWarIntegration20261202({root=process.cwd(),sourceCommit
   const sourceAppTree=git(["rev-parse",sourceCommit+":app"]);
   assert(SHA.test(sourceAppTree),"Tested application tree required");
   assert.equal(git(["rev-parse","HEAD:app"]),sourceAppTree,"Export checkout application differs from the tested source");
-  assert.equal(git(["diff","--name-only","--","app"]),"","Uncommitted application changes cannot inherit prior evidence");
+  assert.equal(git(["diff","HEAD","--name-only","--","app"]),"","Uncommitted application changes cannot inherit prior evidence");
+  assert.equal(git(["ls-files","--others","--exclude-standard","--","app"]),"","Untracked application sources cannot inherit prior evidence");
   const inputs=[read(root,INPUTS.units),read(root,INPUTS.field),read(root,INPUTS.mobility)];
   const [unitInput,fieldInput,mobilityInput]=inputs;
   const units=unitInput.data,field=fieldInput.data,mobility=mobilityInput.data;
