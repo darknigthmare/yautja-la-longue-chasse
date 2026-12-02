@@ -1,0 +1,57 @@
+name: Homeworld prop access comparison (read-only)
+on:
+  push:
+    branches: [diagnostic/homeworld-access-props-20261202]
+permissions:
+  contents: read
+jobs:
+  access:
+    name: Access ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: baseline
+            ref: a33d891e63d66c5b61fa9f9d85beb7fd7d695235
+          - label: candidate
+            ref: c62ee9ac1a8a7aea9fdc31fc5dceabef66b4af2d
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /public/**/manifest.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit native hunter access with unchanged interaction radii
+        run: |
+          mkdir -p /tmp/homeworld-access
+          git rev-parse HEAD > /tmp/homeworld-access/source-sha.txt
+          node scripts/audit-homeworld-access-v113.mjs --step 16 --out /tmp/homeworld-access/access.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('/tmp/homeworld-access/access.json'));
+          console.log('ACCESS_RESULT', JSON.stringify(d));
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: homeworld-prop-access-${{ matrix.label }}
+          path: /tmp/homeworld-access/
+          if-no-files-found: warn
