@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "b2f7ab18026c4290cf118e2d5427e86b1d9ab968",
+  "status": "FAIL",
+  "scope": "Consult each real command outcome and each browser report. Reproducible workbook checks are a separate step; human art and unfinished campaign/MP remain open.",
+  "manifestOutcome": "success",
+  "workbookOutcome": "success",
+  "nativeMissionCompletionQualified": false,
+  "fullCampaignQualified": false,
+  "remoteMultiplayerQualified": false,
+  "physicalGamepadQualified": false,
+  "artApproved": false,
+  "canonicalOneToOneCertified": false
+}
