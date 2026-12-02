@@ -1,0 +1,90 @@
+name: Clan war native focus diagnostic
+on:
+  push:
+    branches: [codex/clan-war-focus-probe-20261202]
+permissions:
+  contents: read
+jobs:
+  focus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      AUDIT_CHROME_EXECUTABLE: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install exact existing dependencies without scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Observe actual focus and visibility without game code
+        run: |
+          node --input-type=module <<'PROBE'
+          import assert from "node:assert/strict";
+          import fs from "node:fs";
+          import { chromium } from "playwright-core";
+          const browser=await chromium.launch({executablePath:process.env.AUDIT_CHROME_EXECUTABLE||"/usr/bin/google-chrome",headless:true,args:["--no-sandbox"]});
+          const results={schema:"yautja.chromium-native-focus-probe.v1",sourceCommit:"551357eba8fc547a42eeb67c42f98fbf73e2a474",browserVersion:browser.version(),playwrightVersion:JSON.parse(fs.readFileSync("node_modules/playwright-core/package.json","utf8")).version,scenarios:[]};
+          try{
+           const context=await browser.newContext();
+           const a=await context.newPage(),b=await context.newPage();
+           for(const [name,page]of [["A",a],["B",b]]){
+            await page.goto("data:text/html,"+encodeURIComponent('<!doctype html><title>Native focus '+name+'</title><h1>Native focus '+name+'</h1><input aria-label="Plain input">'));
+            await page.evaluate(()=>{
+             window.__events=[];
+             const record=event=>{window.__events.push({type:event.type,trusted:event.isTrusted,hidden:document.hidden,visibility:document.visibilityState,hasFocus:document.hasFocus(),at:Math.round(performance.now())});};
+             for(const name of ["focus","blur"])window.addEventListener(name,record);
+             document.addEventListener("visibilitychange",record);
+            });
+           }
+           const sessions=await Promise.all([context.newCDPSession(a),context.newCDPSession(b)]);
+           const browserSession=await browser.newBrowserCDPSession();
+           results.windows=[];
+           for(let i=0;i<2;i++){
+            try{const info=await sessions[i].send("Target.getTargetInfo");const bounds=await browserSession.send("Browser.getWindowForTarget",{targetId:info.targetInfo.targetId});results.windows.push({page:i?"B":"A",targetId:info.targetInfo.targetId,...bounds});}
+            catch(error){results.windows.push({page:i?"B":"A",error:error.message});}
+           }
+           const snapshot=async(label)=>{
+            const pages=await Promise.all([a,b].map(page=>page.evaluate(()=>({hidden:document.hidden,visibility:document.visibilityState,hasFocus:document.hasFocus(),events:window.__events.slice(-24)}))));
+            const entry={label,A:pages[0],B:pages[1]};results.scenarios.push(entry);console.log("FOCUS "+JSON.stringify(entry));
+           };
+           const activate=async(page,label)=>{await page.bringToFront();await new Promise(resolve=>setTimeout(resolve,150));await snapshot(label);};
+           await snapshot("default-initial");
+           await activate(a,"default-A-front");await activate(b,"default-B-front");
+           await Promise.all(sessions.map(session=>session.send("Emulation.setFocusEmulationEnabled",{enabled:false})));
+           await activate(a,"false-only-A-front");await activate(b,"false-only-B-front");
+           await Promise.all(sessions.map(session=>session.send("Emulation.setFocusEmulationEnabled",{enabled:true})));
+           await Promise.all(sessions.map(session=>session.send("Emulation.setFocusEmulationEnabled",{enabled:false})));
+           await activate(a,"true-false-A-front");await activate(b,"true-false-B-front");
+           const flags=await browserSession.send("Browser.getBrowserCommandLine");results.browserArguments=flags.arguments.filter(arg=>/focus|headless|background|occlu|automation/.test(arg));
+           const source=fs.readFileSync("node_modules/playwright-core/lib/server/chromium/crPage.js","utf8"),at=source.indexOf("Emulation.setFocusEmulationEnabled");
+           results.installedFocusSnippet=at>=0?source.slice(Math.max(0,at-200),at+250):"not-found";
+           assert.equal(results.playwrightVersion,"1.63.0");
+           const real=results.scenarios.filter(row=>/false.*front$/.test(row.label));
+           results.realBlurObserved=real.some(row=>[row.A,row.B].some(page=>page.events.some(event=>event.type==="blur"&&event.trusted)));
+           results.distinctFocusObserved=real.some(row=>row.A.hasFocus!==row.B.hasFocus);
+           results.distinctVisibilityObserved=real.some(row=>row.A.hidden!==row.B.hidden);
+           await context.close();
+          }finally{
+           fs.mkdirSync("outputs",{recursive:true});fs.writeFileSync("outputs/focus-probe.json",JSON.stringify(results,null,2)+"\n");
+           console.log("FOCUS SUMMARY "+JSON.stringify(results));
+           await browser.close();
+          }
+          
+          PROBE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: clan-war-native-focus-diagnostic
+          path: outputs/focus-probe.json
