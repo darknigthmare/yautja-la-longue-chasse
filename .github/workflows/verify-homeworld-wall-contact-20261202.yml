@@ -23,6 +23,7 @@ jobs:
             /package.json
             /package-lock.json
             /tsconfig.json
+            /public/**/*.json
             /public/game/homeworld/v81/basalt-city-foundation.png
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -32,6 +33,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify actual native alpha, emitted SVG raster and inherited geometry
         run: |
+          set -euo pipefail
           mkdir -p outputs/homeworld-wall-contact
           git rev-parse HEAD > outputs/homeworld-wall-contact/source.txt
           node --test tests/homeworld-foundation-connections.test.mjs tests/homeworld-wall-contact-20261202.test.mjs tests/homeworld-foundations-v90.test.mjs tests/homeworld-natural-rock-faces-v112.test.mjs | tee outputs/homeworld-wall-contact/tests.txt
