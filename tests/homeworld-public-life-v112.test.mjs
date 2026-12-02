@@ -9,6 +9,12 @@ const api=homeworldQaModelV64(process.cwd(),['homeworldPublicLifeV112.ts','homew
 const inhabitants=api.HOMEWORLD_PUBLIC_LIFE_V112,body={halfWidth:36,halfDepth:26};
 const expectedIds=['causeway-return','causeway-maintenance','causeway-relay','quay-approach','rampart-watch','marsh-watch','reserve-viaduct'].map(id=>'public-life-v112:'+id);
 const close=(actual,expected)=>assert(Math.abs(actual-expected)<1e-8,`${actual} differs from ${expected}`);
+const distanceToSegment=(point,a,b)=>{
+ const dx=b.x-a.x,dy=b.y-a.y,denominator=dx*dx+dy*dy;
+ const ratio=denominator?Math.max(0,Math.min(1,((point.x-a.x)*dx+(point.y-a.y)*dy)/denominator)):0;
+ return Math.hypot(point.x-a.x-dx*ratio,point.y-a.y-dy*ratio);
+};
+const neighbours=[...api.HOMEWORLD_RESIDENTS_V77,...api.HOMEWORLD_URBAN_EXTRAS_V78];
 
 test('V112 seven short public-link circuits have supported visible full bodies without moving existing citizens or operation sockets',()=>{
  assert.deepEqual(inhabitants.map(r=>r.id),expectedIds);assert.deepEqual(api.HOMEWORLD_PUBLIC_LIFE_REFUSALS_V112,[]);
@@ -20,10 +26,18 @@ test('V112 seven short public-link circuits have supported visible full bodies w
    const p={x:a.x+(b.x-a.x)*i/count,y:a.y+(b.y-a.y)*i/count};
    assert(api.homeworldCivicWalkableV80(r.levelId,p,body),r.id+' '+JSON.stringify(p));
    assert.equal(api.homeworldResidentOccludedV100(r.levelId,p),false,r.id+' must not fill a gap behind an opaque facade');
+   // The original 250u observation concerned moving neighbours. V115 work
+   // posts are stationary; retain the production 100u separation from them.
+   // In particular causeway-return passes 235.37u from the fixed harness post.
+   for(const other of neighbours.filter(other=>other.levelId===r.levelId))for(let k=1;k<other.path.length;k++){
+    const minimum=other.speed>0?250:100;
+    assert(distanceToSegment(p,other.path[k-1],other.path[k])>=minimum,
+     r.id+' '+JSON.stringify(p)+' must retain '+minimum+'u from '+other.id);
+   }
   }
  }
  for(const observation of api.HOMEWORLD_PUBLIC_LIFE_OBSERVATIONS_V112){
-  assert(observation.samples>=91);assert(observation.minimumExistingRouteDistance>=250,observation.id);
+  assert(observation.samples>=91);assert(observation.minimumExistingRouteDistance>=100,observation.id+' current mobile/fixed neighbour clearance');
   assert(observation.minimumProtectedPointDistance>200,observation.id);
  }
 });
