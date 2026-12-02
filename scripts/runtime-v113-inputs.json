@@ -444,6 +444,9 @@
     "scripts/export-homeworld-npc-casting-v115.mjs",
     "scripts/build-homeworld-npc-workbook-v115.py",
     "scripts/qa-homeworld-capital-v115.mjs",
-    "scripts/qa-homeworld-npcs-v115-20261202.mjs"
+    "scripts/qa-homeworld-npcs-v115-20261202.mjs",
+    "scripts/qa-npc-medical-v115-20261202.mjs",
+    "scripts/helpers/npc-medical-fixture-v115.mjs",
+    "scripts/helpers/npc-medical-view-v115.tsx"
   ]
 }
