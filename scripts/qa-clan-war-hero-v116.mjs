@@ -77,7 +77,7 @@ async function shot(page,name,locator=hunt(page)){
  captures.push({path:file,sha256:sha(bytes),status:"CAPTURED_UNREVIEWED_ART",viewport:page.viewportSize()});
 }
 async function waitCheckpoint(page,sequence=-1){
- await page.waitForFunction(({key,sequence})=>{try{const run=JSON.parse(localStorage.getItem(key)).active.hero;return run.sequence>sequence&&!!run.checkpoint?.snapshot?.checkpoint?.player;}catch{return false;}},{key,sequence},{timeout:30000});
+ await page.waitForFunction(({key,sequence})=>{try{const run=JSON.parse(localStorage.getItem(key)).active.hero;const node=document.querySelector("[data-war-hero-run]");return run.sequence>sequence&&!!run.checkpoint?.snapshot?.checkpoint?.player&&node?.getAttribute("data-war-hero-run")===run.runId&&Number(node.getAttribute("data-war-hero-sequence"))>=run.sequence;}catch{return false;}},{key,sequence},{timeout:30000});
  return hero(page);
 }
 try{
@@ -157,6 +157,7 @@ try{
   pass(viewport.name+": native blade and scan controls are exercised; the real cloak state and equipment are persisted",{cloaked:true,sequence:persisted.sequence,elapsed:persisted.elapsed});
   await paused.getByRole("button",{name:"Suspendre et sauvegarder",exact:true}).click();
   await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).active.hero.suspended===true,key);
+  await page.getByRole("button",{name:"Reprendre le raid sauvegardé",exact:true}).waitFor();
   const suspended=await archive(page),saved=suspended.active.hero,savedSnapshot=structuredClone(saved.checkpoint.snapshot);
   assert.equal(suspended.rav,startingRav);assert.equal(suspended.serial,serial);assert.deepEqual(saved.hunter,hunter);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),campaignKey),originalCampaign);
@@ -171,7 +172,8 @@ try{
   const resumed=await archive(page);assert.equal(resumed.active.hero.runId,runId);assert.equal(resumed.rav,startingRav);assert.equal(resumed.serial,serial);
   assert.deepEqual(resumed.active.hero.checkpoint.snapshot,savedSnapshot);
   const restoredPosition=await live(page),expected=savedSnapshot.checkpoint.player;
-  assert(Math.abs(restoredPosition.x-expected.x)<.01);assert(Math.abs(restoredPosition.y-expected.y)<.01);
+  assert(Number.isFinite(expected.width)&&Number.isFinite(expected.height),"The checkpoint must contain the actual native actor dimensions");
+  assert(Math.abs(restoredPosition.x-(expected.x+expected.width/2))<.01);assert(Math.abs(restoredPosition.y-(expected.y+expected.height/2))<.01);
   assert.equal(restoredPosition.health,expected.health);assert.equal(restoredPosition.elapsed,saved.elapsed);
   await shot(page,viewport.name+"-native-restored-paused",paused);
   await paused.getByRole("button",{name:"Reprendre",exact:true}).click();await paused.waitFor({state:"hidden"});
@@ -229,6 +231,7 @@ try{
       const raw=JSON.parse(localStorage.getItem(key)||"null"),world=raw?.payload??raw;
       return world?.pendingRecruits?.length===1&&world.active?.hero?.sequence>sequence;
     },{key,sequence:queuedSequence});
+    await waitCheckpoint(page,queuedSequence);
     const afterRecruit=await archive(page),order=afterRecruit.pendingRecruits[0];
     assert.equal(order.unitId,"W3-U09");assert.equal(order.paidRav,recruitPrice);
     assert.equal(afterRecruit.rav,beforeRecruit.rav-recruitPrice);
@@ -249,6 +252,7 @@ try{
   await recruitment.getByRole("button",{name:"Fermer : Renforts de clan",exact:true}).click();
   await paused.waitFor();await paused.getByRole("button",{name:"Suspendre et sauvegarder",exact:true}).click();
   await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).active.hero.suspended===true,key);
+  await page.getByRole("button",{name:"Reprendre le raid sauvegardé",exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,"Native component host overflows viewport");
   scenarioRecords.push({viewport,campaignSha256,runId,operationId,startingRav,serial,savedSequence:saved.sequence,resumedSequence:continued.sequence,fixture:"synthetic-read-only-save",nativeCompletionQualified:false});
   await context.close();

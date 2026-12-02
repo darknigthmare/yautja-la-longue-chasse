@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: 790a527257482179c157e15f0453bb028dcaacc6
+  SOURCE_COMMIT: bdb5d61a62fab20c9e09b012cb0b5953f047b63f
 jobs:
   verify-core:
     runs-on: ubuntu-24.04
@@ -13,13 +13,13 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: 790a527257482179c157e15f0453bb028dcaacc6
-      CLAN_WAR_SOURCE_COMMIT: 790a527257482179c157e15f0453bb028dcaacc6
+      ASSET_RACCORDS_SOURCE_COMMIT: bdb5d61a62fab20c9e09b012cb0b5953f047b63f
+      CLAN_WAR_SOURCE_COMMIT: bdb5d61a62fab20c9e09b012cb0b5953f047b63f
     steps:
       - name: Checkout the immutable candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 790a527257482179c157e15f0453bb028dcaacc6
+          ref: bdb5d61a62fab20c9e09b012cb0b5953f047b63f
           fetch-depth: 64
           filter: blob:none
           persist-credentials: false
@@ -117,7 +117,7 @@ jobs:
             /public/game/assets/v136/
             /public/game/p0-sprites-20261113/
             /production/CLAN_WAR_HERO_GAMECLIENT_20261202.fixture.json
-            /production/CLAN_WAR_SPRITES_20261202.pit-audit.jsonwarp/
+            /production/CLAN_WAR_SPRITES_20261202.pit-audit.json
             /public/game/warp-universe/20261109/
             /public/game/warp/w02/
             /public/game/prologue/v47/
@@ -396,7 +396,7 @@ jobs:
           import {execFileSync} from 'node:child_process';
           import {createHash} from 'node:crypto';
           const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:12*1024*1024}).trim();
-          assert.equal(git(['rev-parse','HEAD']),'790a527257482179c157e15f0453bb028dcaacc6');
+          assert.equal(git(['rev-parse','HEAD']),'bdb5d61a62fab20c9e09b012cb0b5953f047b63f');
           const entries=git(['ls-tree','-r','-z','HEAD','--','public/game/p0-sprites-20261113/']).split('\0').filter(Boolean).map(line=>{
             const at=line.indexOf('\t'),header=line.slice(0,at),file=line.slice(at+1);
             assert.match(header,/^100644 blob [a-f0-9]{40}$/);const bytes=fs.readFileSync(file);
@@ -405,8 +405,8 @@ jobs:
             return {path:file,bytes:bytes.length,gitBlob:blob,sha256:createHash('sha256').update(bytes).digest('hex')};
           });
           fs.mkdirSync('outputs/clan-war-baseline',{recursive:true});
-          fs.writeFileSync('outputs/clan-war-baseline/native-p0-inputs.json',JSON.stringify({sourceCommit:'790a527257482179c157e15f0453bb028dcaacc6',sourceAppTree:git(['rev-parse','HEAD:app']),scope:'Existing P0 sprite bytes prepared for future pixel/browser checks; no new art review or browser execution claimed',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),entries},null,2)+'\n');
-          console.log(JSON.stringify({sourceCommit:'790a527257482179c157e15f0453bb028dcaacc6',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),nativeBytesVerified:true,browserExecuted:false}));
+          fs.writeFileSync('outputs/clan-war-baseline/native-p0-inputs.json',JSON.stringify({sourceCommit:'bdb5d61a62fab20c9e09b012cb0b5953f047b63f',sourceAppTree:git(['rev-parse','HEAD:app']),scope:'Existing P0 sprite bytes prepared for future pixel/browser checks; no new art review or browser execution claimed',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),entries},null,2)+'\n');
+          console.log(JSON.stringify({sourceCommit:'bdb5d61a62fab20c9e09b012cb0b5953f047b63f',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),nativeBytesVerified:true,browserExecuted:false}));
           NODE
       - name: Targeted core baseline, added gameplay and native pixel regressions
         id: node

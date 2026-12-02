@@ -337,7 +337,7 @@ export function buildClanWarIntegration20261202({root=process.cwd(),sourceCommit
     policy:{humanArtValidated:false,canonCertified:false,remoteMultiplayerValidated:false,physicalControllerValidated:false,
       productionPublished:false,campaignEffectsGranted:false,staticPosesAreAnimations:false,pitReserveIntegrated:false},
     counts:summaryCounts,inputs:inputs.map(({path,sha256,gitBlob,bytes})=>({path,sha256,gitBlob,bytes:bytes.length})),
-    evidence:{reports:evidence.reports.map(({raw,...record})=>record),captures:evidence.captures,links:evidence.links},
+    evidence:{reports:evidence.reports.map(report=>{const record={...report};delete record.raw;return record;}),captures:evidence.captures,links:evidence.links},
     nativeSources:[...native.values()].sort((a,b)=>a.src.localeCompare(b.src,"en")),sheets};
 }
 const CSV_COLUMNS=["section","id","label","category","status","technicalStatus","sourceCommit","sourcePath","sourceSha256","consumer","proofIds","notes"];
