@@ -188,7 +188,7 @@ async function verifyLocalPacks(root,context,required){
     if(!packStat)fail('local pack index has no private local pack');
     const output=await command(root,['verify-pack','-v',index],context);
     for(const line of output.split('\n')){
-      const match=/^([a-f0-9]{40}) (blob|tree|commit|tag) \d+ \d+ \d+(?: \d+ [a-f0-9]{40})?$/.exec(line);
+      const match=/^([a-f0-9]{40})[ \t]+(blob|tree|commit|tag)[ \t]+\d+[ \t]+\d+[ \t]+\d+(?:[ \t]+\d+[ \t]+[a-f0-9]{40})?[ \t]*$/.exec(line);
       if(match){verified.add(match[1]);if(verified.size>context.limits.maxObjects)fail('verified object count limit');}
     }
     proof.set(index,stat);proof.set(pack,packStat);
