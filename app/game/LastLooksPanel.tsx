@@ -10,6 +10,9 @@ import styles from "./LastLooksPanel.module.css";
 import { LastLooksListening } from "./LastLooksListening";
 import { LastLooksMirrorEvidence } from "./LastLooksMirrorEvidence";
 import { LastLooksCounterweight } from "./LastLooksCounterweight";
+import { LastLooksTusk } from "./LastLooksTusk";
+import { LastLooksRope } from "./LastLooksRope";
+import { LastLooksRelief } from "./LastLooksRelief";
 import { LastLooksHookImprint } from "./LastLooksHookImprint";
 
 export type { LastLooksSector };
@@ -56,7 +59,7 @@ function LitterSignal({ onLocated }: { onLocated: () => void }) {
     <button type="button" onClick={() => {
       audio.playSound("ceremony-rack");
       if (position !== 2) { setReport(position === 0 ? "La cendre étouffe le choc." : "L’essieu résonne à vide."); return; }
-      const count = taps + 1;
+      const count = Math.min(3, taps + 1);
       setTaps(count);
       if (count === 3) onLocated();
       else setReport(`Le métal porte le son. ${count} choc${count > 1 ? "s" : ""}.`);
@@ -92,6 +95,32 @@ function CompareTeeth({ onIdentified }: { onIdentified: () => void }) {
   </fieldset>;
 }
 
+function FieldAction({ quest, phase, stepIndex, onAdvance, onObservation }: {
+  quest: LookQuest; phase: LookPhase; stepIndex: number;
+  onAdvance: (next: LookPhase) => void; onObservation: (observation: string) => void;
+}) {
+  const step = quest.steps[stepIndex];
+  const complete = () => onAdvance((["trail", "proof", "verdict"] as const)[stepIndex]);
+  switch (quest.id + "/" + phase) {
+    case "regard-01/trail": return <LitterSignal onLocated={complete} />;
+    case "regard-06/trail": return <LastLooksMirrorEvidence onIdentified={complete} />;
+    case "regard-07/lead": return <LastLooksListening onLocated={complete} />;
+    case "regard-08/proof": return <LastLooksTusk onMatched={complete} />;
+    case "regard-15/trail": return <LastLooksHookImprint onFit={complete} />;
+    case "regard-22/proof": return <LastLooksRelief onRelieved={complete} />;
+    case "regard-23/lead": return <CompareTeeth onIdentified={complete} />;
+    case "regard-26/trail": return <PaperLight onRead={complete} />;
+    case "regard-37/trail": return <LastLooksCounterweight onFit={complete} />;
+    case "regard-39/trail": return <LastLooksRope onReached={complete} />;
+  }
+  return <div className={styles.choices}>{step.options.map((option, i) =>
+    <button type="button" key={option} onClick={() => {
+      const action = lookDecision(quest, phase, i);
+      if (action) onAdvance(action.to);
+      else if (step.reactions?.[i]) onObservation(step.reactions[i]);
+    }}>{option}</button>)}</div>;
+}
+
 function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: boolean; onClose: () => void }) {
   const context = useContext(LastLooksContext)!;
   const phase = context.ledger?.records[quest.id];
@@ -100,7 +129,6 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
   const heading = useRef<HTMLHeadingElement>(null);
   const [message, setMessage] = useState("");
   const [replay, setReplay] = useState<number | null>(null);
-  const [located, setLocated] = useState(false);
   const [duelStarted, setDuelStarted] = useState(false);
   const challenge = lastLookDuel(quest.id);
   const duel = duelStarted ? challenge : undefined;
@@ -118,9 +146,9 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
   const frame = memoryPhases.findIndex(p => p === phase);
   const stepIndex = phase ? fieldPhases.indexOf(phase) : -1;
   const ending = endingIndex(phase);
-  const change = (to: LookPhase, feedback = "") => {
+  const change = (to: LookPhase) => {
     const ok = context.commit({ id: quest.id, from: phase, to });
-    setMessage(ok ? feedback : "Sauvegarde non confirmée. Vous pouvez réessayer cette action.");
+    setMessage(ok ? "" : "Sauvegarde non confirmée. Vous pouvez réessayer cette action.");
     if (ok) {
       if (to === "first-frame") context.playSound("mask-on");
       if (to === "lead") {
@@ -132,7 +160,7 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
     }
   };
   const knownFrames = !phase || phase === "held" ? 0 : frame >= 0 ? frame + 1 : 3;
-  const isSurvey = quest.id === "regard-01" && stepIndex === 2;
+  const previousStep = phase === "verdict" ? quest.steps[2] : stepIndex > 0 ? quest.steps[stepIndex - 1] : undefined;
   return <dialog ref={ref} aria-label={quest.title} className={styles.dialog}
     onCancel={e => { e.preventDefault(); e.stopPropagation(); onClose(); }}
     onKeyDown={e => e.stopPropagation()} onKeyUp={e => e.stopPropagation()}>
@@ -158,29 +186,11 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
           {!archive && <button type="button" onClick={() => change(frame < 2 ? memoryPhases[frame + 1] : "lead")}>
             {frame < 2 ? "Lire le fragment suivant" : "Retirer le masque et suivre l’indice"}
           </button>}</>}
-        {stepIndex >= 0 && <><p className={styles.clue}><small>Indice enregistré</small>{quest.clue}</p>
+        {previousStep && <p className={styles.clue} aria-live="polite"><small>Sur la piste</small>{previousStep.feedback}</p>}
+        {stepIndex >= 0 && <>{stepIndex === 0 && <><p className={styles.clue}><small>Au retrait du masque</small>{quest.clue}</p>
+          <blockquote>{quest.dialogue[0]}</blockquote></>}
           <h3>{quest.steps[stepIndex].verb}</h3><p>{quest.steps[stepIndex].goal}</p>
-          {stepIndex === 0 && <blockquote>{quest.dialogue[0]}</blockquote>}
-          {!archive && <>{isSurvey && !located ? <LitterSignal onLocated={() => {
-            setLocated(true); setMessage("Trois chocs. Une main vous répond sous le plateau.");
-          }} /> : quest.id === "regard-07" && stepIndex === 0
-            ? <LastLooksListening onLocated={() => change("trail", quest.steps[0].feedback)} />
-            : quest.id === "regard-06" && stepIndex === 1
-            ? <LastLooksMirrorEvidence onIdentified={() => change("proof", quest.steps[1].feedback)} />
-            : quest.id === "regard-15" && stepIndex === 1
-            ? <LastLooksHookImprint onFit={() => change("proof", quest.steps[1].feedback)} />
-            : quest.id === "regard-23" && stepIndex === 0
-            ? <CompareTeeth onIdentified={() => change("trail", quest.steps[0].feedback)} />
-            : quest.id === "regard-37" && stepIndex === 1
-            ? <LastLooksCounterweight onFit={() => change("proof", quest.steps[1].feedback)} />
-            : quest.id === "regard-26" && stepIndex === 1
-            ? <PaperLight onRead={() => change("proof", quest.steps[1].feedback)} />
-            : <div className={styles.choices}>{quest.steps[stepIndex].options.map((option, i) =>
-            <button type="button" key={option} onClick={() => {
-              const action = lookDecision(quest, phase!, i);
-              if (action) change(action.to, quest.steps[stepIndex].feedback);
-              else setMessage("Cette piste ne concorde pas avec le relevé. Vous pouvez revoir les trois fragments.");
-            }}>{option}</button>)}</div>}</>}
+          {!archive && <FieldAction quest={quest} phase={phase!} stepIndex={stepIndex} onAdvance={change} onObservation={setMessage} />}
         </>}
         {phase === "verdict" && <><blockquote>{quest.dialogue[1]}</blockquote>
           {!archive && (duel

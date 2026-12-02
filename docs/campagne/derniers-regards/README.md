@@ -35,7 +35,7 @@ Les gestes d’honneur, les décisions propres à ce clan et leurs références 
 
 1. **Examiner la découverte.** Sur une scène accessible à sa campagne, le joueur observe la toile, le corps ou la pièce de mobilier, puis recueille le masque. La chronique ouvre un dossier au nom de son porteur.
 2. **Mettre le masque et lire.** L’action de pose ouvre le premier plan. Chaque avance révèle un autre moment du même enregistrement. Les fragments déjà lus restent consultables individuellement. Au troisième fragment, le joueur retire le masque du porteur et remet le sien pour reprendre la piste.
-3. **Mettre l’hypothèse à l’épreuve.** Le témoin d’ouverture donne le contexte. Trois objectifs demandent chacun une action précise. Une piste rejetée conserve l’étape et permet la relecture. Les options et la preuve attendue figurent intégralement dans la fiche de production.
+3. **Mettre l’hypothèse à l’épreuve.** Au retrait, la scène décrit ce qui se trouve à portée du chasseur. À l’étape suivante, il retrouve le résultat de son dernier geste, y compris après avoir fermé le dossier. À la Corniche, la gardienne parle au col. Ulya ne prend la parole qu’une fois sa litière dégagée. Les 110 étapes à options ont chacune deux observations propres aux essais infructueux. Les fiches les placent sous la preuve de chaque étape.
 4. **Décider devant le témoin.** Le témoin réagit à la preuve. Le geste du chasseur détermine la suite et la trace que la chronique en conserve. À l’Okavango, les deux issues partagent un même engagement jusqu’à la dernière ouverture. Quatre des quatre-vingts voies de résolution demandent un duel avant le constat.
 5. **Revenir à la chronique du clan.** Elle conserve les plans ouverts, la décision et son souvenir. Un feu est représenté pour chaque secteur ayant au moins un verdict scellé. Au huitième secteur, le clan prononce les noms des témoins. À la quarantième affaire scellée s’ouvre **La veillée des quarante**, où les jeunes reproduisent le signal de la Corniche ou le salut de Ser et montrent le moment où ils auraient tiré leurs lames.
 
@@ -55,6 +55,14 @@ Dix-huit images fixes originales donnent trois plans distincts à chacune de ces
 | 37 · La dent manquante du contrepoids | Le creux poli, la dent qui tombe, la marque en croissant. | Sur un établi, essayer la dent en trois positions près d’un gant vide. Rhi peut ensuite rapprocher sa cicatrice du dernier plan de Korr. |
 
 ### Reconnaître un appel copié au ponton
+
+En plus des six affaires illustrées, quatre autres font manipuler la preuve dans le lecteur. Au ponton des Sundarbans, on écoute deux passages. Les trois scènes suivantes mettent en jeu le contact entre les personnes et les objets.
+
+| Lieu | Geste du joueur | Ce que le témoin peut en faire |
+| --- | --- | --- |
+| [Carpates · La dent d’acier](terre.md#08--la-dent-dacier) | Orienter l’acier du mors ou la défense devant le jour du rail. Comparer le bord des entailles au masque de Tarvek. | Les chasseurs reconnaissent à qui appartenait la défense. Rolk peut la remettre ou soutenir son défi. Le coup qui a fait tomber Tarvek devra être examiné séparément. |
+| [Vaisseau · La chaise de la relève](vaisseau-de-clan.md#22--la-chaise-de-la-relève) | Porter le verrou d’une main et rendre deux pressions sur le poignet de Kei avec l’autre. Une variation de l’appui lui fait reprendre le poids. | Kei sent quand elle peut lâcher la poignée et déplacer la chaise. Elle peut rejoindre le blessé qu’elle a bandé. Les deux pressions viennent des quarts qu’elle partageait avec Ush. |
+| [Temple · L’ancre qui rend la corde](temple.md#39--lancre-qui-rend-la-corde) | Sous la garde de Vaï, donner du mou et traverser pour que le pied atteigne la lèvre blanche. On peut approcher du dessus ou remonter après avoir buté sous la pierre. | La main libérée du poids trouve une prise polie. Erl rejoint le joueur sur le rebord. Le signe de navire aperçu plus loin lui donne des veilleurs à interroger au sujet des absents. |
 
 Aux Sundarbans, Orrek risque de répondre à une imitation de sa guetteuse. Après le retrait du masque, orienter le sien vers le banc de la barque, les racines ou l’osier du casier. Chaque poste fournit deux instants successifs. Le calage du cri d’oiseau sur la neuvième goutte se répète à l’identique sous le banc. Aux racines, deux secousses de gorge font place à une expiration plus longue. Le contact sous la natte révélera ensuite qui respire. Cinq sons originaux et leurs légendes donnent les mêmes indices. La comparaison se fait au rythme du joueur. [Scène des Sundarbans](terre.md#07--le-batelier-sans-ombre)
 

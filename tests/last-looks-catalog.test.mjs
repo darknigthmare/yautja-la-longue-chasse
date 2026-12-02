@@ -25,6 +25,27 @@ test("chaque découverte a son texte, sa durée, ses deux issues et son inventai
   }
 });
 
+test("chaque fausse piste jouable renvoie son propre constat et laisse la preuve ouverte", () => {
+  const manipulations = new Set(["01/2", "06/2", "07/1", "08/3", "15/2", "22/3", "23/1", "26/2", "37/2", "39/2"]);
+  const observations = new Set();
+  for (const q of catalog) {
+    q.steps.forEach((step, index) => {
+      if (manipulations.has(q.id.slice(-2) + "/" + (index + 1))) {
+        assert.equal(step.reactions, undefined, q.id);
+        return;
+      }
+      assert.equal(step.reactions?.length, step.options.length, q.id);
+      step.reactions.forEach((text, choice) => {
+        if (choice === step.correct) return assert.equal(text, null, q.id);
+        assert.ok(typeof text === "string" && text.trim(), q.id);
+        assert.ok(!observations.has(text), q.id + " · " + text);
+        observations.add(text);
+      });
+    });
+  }
+  assert.equal(observations.size, 220);
+});
+
 for (const quest of catalog) {
   test(quest.title + " · trois fragments, fausses pistes et deux dénouements exclusifs", () => {
     let state;
@@ -71,7 +92,7 @@ test("chaque fiche de production restitue les plans, actes et issues du même po
     const section = doc.split(/^## /m).find(text => text.startsWith(number + " · " + q.title + "\n"));
     assert.ok(section, q.id);
     const lines = [q.id, q.owner, q.discovery, ...q.memory, q.clue, ...q.dialogue,
-      ...q.steps.flatMap(step => [step.goal, step.options.join(" | "), step.feedback]),
+      ...q.steps.flatMap(step => [step.goal, step.options.join(" | "), step.feedback, ...(step.reactions ?? []).filter(Boolean)]),
       ...q.endings.flatMap(ending => [ending.action, ending.result, ending.reward]), ...q.props, ...q.animation];
     for (const line of lines) assert.ok(section.includes(line), q.id + " · " + line);
   }

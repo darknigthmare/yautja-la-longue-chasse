@@ -9,7 +9,7 @@ export type LastLooksSector = "homeworld" | "earth" | "reserve" | "ship" | "warp
 export interface LookQuest {
   id: string; title: string; site: string; sector: LastLooksSector; discovery: string; owner: string;
   cast: string[]; memory: string[]; clue: string;
-  steps: { verb: string; goal: string; options: string[]; correct: number; feedback: string }[];
+  steps: { verb: string; goal: string; options: string[]; correct: number; reactions?: (string | null)[]; feedback: string }[];
   endings: { action: string; result: string; reward: string }[];
   minutes: number[]; props: string[]; animation: string[]; scenery: string; sound: string; dialogue: string[];
 }

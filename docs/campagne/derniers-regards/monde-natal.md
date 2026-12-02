@@ -18,13 +18,13 @@ Sur la route ou dans le village régional, approcher la trace jusqu’à faire a
 2. Une main sans gantelet tire sur la toile. « Ulya, garde ton souffle. » Le porteur détache son masque et le pousse sous le brancard. [Image 2](../../../public/game/last-looks/regard-01-2.webp)
 3. Au ras du sol, la caméra enregistre trois chocs contre le patin suspendu. Une main répond sous le plateau. La cendre couvre l’objectif. [Image 3](../../../public/game/last-looks/regard-01-3.webp)
 
-**Indice au retrait du masque.** Le quatrième patin n’a laissé aucune ornière. Les coups viennent du dessous du dernier chariot.
+**Indice au retrait du masque.** Au col, la cendre remplit déjà les ornières. La gardienne a encore le burin à la main. Elle te montre de quelle halte les chariots sont partis.
 
 ### Enquête et dénouements
 
-> Ulya — J’ai frappé jusqu’à sentir le patin bouger.
+> La gardienne ramasse une poignée de cendre au bord de la dernière ornière. « Trois sillons au départ. Montre-moi par où la quatrième a pu passer. »
 
-**Manipulation jouable.** Avant la troisième décision, déplacer la sonde entre le patin dans la cendre, l’essieu et le patin suspendu. À ce dernier emplacement, frapper trois fois. Ulya répond. Le choix de la pièce à retirer devient accessible.
+**Manipulation jouable.** Au dépôt, déplacer la sonde entre les deux patins et l’essieu. Trois chocs portés au patin suspendu font répondre Ulya. La recherche du signal est terminée. La dernière étape commence lorsque la gardienne a distingué le visage de la convoyeuse et que le cric porte le plateau.
 
 **1. Reconstituer.** Au col, les ornières se divisent. Où chercher le quatrième chargement ?
 
@@ -32,15 +32,18 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Dans la trace de tête | Sur le flanc du dernier chariot | Dans le fossé du versant
 
-Preuve retenue · **Sur le flanc du dernier chariot**. Le patin supplémentaire a voyagé sans toucher le sol.
+Preuve retenue · **Sur le flanc du dernier chariot**. Les trois sillons atteignent le dépôt. Le quatrième patin est toujours pendu au chariot de queue. Sous le plateau, la toile se soulève à peine.
 
-**2. Sonder.** Au dépôt, trois chocs résonnent encore. Où plaquer l’écouteur ?
+- **Dans la trace de tête.** L’ornière de tête garde la même largeur jusqu’au col. Dans le masque, le quatrième patin oscille au-dessus de la cendre.
+- **Dans le fossé du versant.** La cendre du fossé monte en petites crêtes intactes. Aucune ne porte le bord d’un patin.
+
+**2. Sonder.** La toile touche presque le sol. De quel côté le métal porte-t-il les coups de Teïr jusque sous le plateau ? Déplace la sonde et attends qu’on te réponde.
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Contre la roue de tête | À la balise du col | Sous le plateau arrière
+Patin dans la cendre | Essieu du dernier chariot | Patin suspendu
 
-Preuve retenue · **Sous le plateau arrière**. Le bois du plateau a transmis la réponse sous le chargement.
+Preuve retenue · **Patin suspendu**. Au troisième coup, une main frappe en retour. La gardienne se couche dans la cendre. Par le jour entre deux traverses, elle voit enfin le visage d’Ulya.
 
 **3. Dégager.** Ulya peut respirer, mais la timonerie repose sur sa litière. Le cric de quai soutient déjà le plateau. Quelle pièce extraire ?
 
@@ -48,7 +51,10 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 La broche du patin suspendu | Le cric de quai | Le timon chargé
 
-Preuve retenue · **La broche du patin suspendu**. Une fois le plateau porté par le cric, la broche latérale libère la litière.
+Preuve retenue · **La broche du patin suspendu**. Le cric porte le plateau. Tu retires la broche et la gardienne tire la litière vers elle. Ulya ouvre les doigts. « J’ai frappé jusqu’à sentir le patin bouger. »
+
+- **Le cric de quai.** La platine du cric marque déjà le bois. Elle porte tout le plateau au-dessus d’Ulya.
+- **Le timon chargé.** Le timon tire encore sur la traverse. En suivant sa tension du regard, tu la retrouves au-dessus de la litière.
 
 > Gardienne — Tiens le burin. Ta place, c’est à toi de la reprendre.
 
@@ -68,7 +74,7 @@ Preuve retenue · **La broche du patin suspendu**. Une fois le plateau porté pa
 
 **Animations à produire**
 
-- Décrocher le patin sous charge puis faire glisser la litière vers l’écran
+- Prendre le poids du plateau sur le cric, retirer la broche et faire glisser la litière vers la gardienne
 - Ulya rend le tissu, ses doigts restent un instant pris dans le nœud
 
 **Partition sonore.** Deux coups métalliques courts et un long, repris dans les sous-titres. La toile étouffe les basses du moteur.
@@ -91,11 +97,11 @@ Preuve retenue · **La broche du patin suspendu**. Une fois le plateau porté pa
 2. Dhek écarte sa main. Un filet d’eau traverse une fente au pied de la citerne, vers une rigole blanche de sel.
 3. Dhek couche son masque dans la coupe et descend l’échelle en emportant sa lampe. Une dernière lueur glisse sous le disque. La chaîne bat contre un barreau et, en contrebas, une voix crie que l’eau arrive.
 
-**Indice au retrait du masque.** Un miroir dans la coupe donne la ligne de fuite du reflet inférieur. La chaîne pend dans l’ancien réservoir.
+**Indice au retrait du masque.** La coupe est assez polie pour renvoyer la lumière des arches. À côté, les gourdes vides pendent au même niveau, à portée de ta main.
 
 ### Enquête et dénouements
 
-> Yéka — Regarde la chaîne. Il est descendu avec la vanne encore ouverte.
+> Yéka laisse sa gourde au crochet. « C’est là que Dhek me faisait tenir la coupe. Essaie depuis ma place. »
 
 **1. Orienter.** Depuis les arches, quel reflet suivre pour retrouver la fuite ?
 
@@ -105,6 +111,9 @@ Celui du soleil | Celui de la margelle | Celui qui glisse sous le disque
 
 Preuve retenue · **Celui qui glisse sous le disque**. La ligne de fuite du disque inférieur mène sous la dalle.
 
+- **Celui du soleil.** Le soleil se découpe sur le bord de la coupe. Il reste là quand le filet change de direction.
+- **Celui de la margelle.** Le trait de la margelle épouse le bord de pierre. Il finit au premier angle de la citerne.
+
 **2. Suivre.** Le filet disparaît sous trois seuils. Quel dépôt continue la rigole du souvenir ?
 
 Option 1 | Option 2 | Option 3
@@ -113,6 +122,9 @@ La suie sur le linteau | La poussière de verre sur la porte | Le sel blanc sous
 
 Preuve retenue · **Le sel blanc sous la dalle**. Le sel s’est déposé en aval de la fente.
 
+- **La suie sur le linteau.** La suie noircit le dessus de l’ouverture. Le filet passe bien plus bas, au ras de la dalle.
+- **La poussière de verre sur la porte.** Le verre crisse à sec sur le seuil. Au-dessous, l’humidité a laissé une pellicule qui adhère à la pierre.
+
 **3. Mesurer.** Au pied de l’échelle, la main morte de Dhek tient encore la vanne ouverte. Orr reconnaît la rigole qui mène aux siens. Yéka a gravé le niveau de la cuve basse avant le départ des porteurs. Comment lui faire constater où l’eau est passée ?
 
 Option 1 | Option 2 | Option 3
@@ -120,6 +132,9 @@ Option 1 | Option 2 | Option 3
 Mesurer l’ombre des arches | Compter les jarres du marché | Comparer les deux lignes d’eau de la cuve basse
 
 Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Yéka pose un doigt sur son ancienne entaille, l’autre sur la laisse d’eau fraîche au-dessus. La rigole des arches a bien rempli cette cuve. Orr descend avec toi pour dégager Dhek de la chaîne.
+
+- **Mesurer l’ombre des arches.** L’ombre a déjà raccourci pendant ta descente. L’encoche de Yéka reste à hauteur d’eau.
+- **Compter les jarres du marché.** Les jarres arrivent aux arches par plusieurs marches. Depuis le marché, leur nombre ne dit rien de la cuve qui les a remplies.
 
 > Orr — Ma gourde s’est remplie cette nuit-là. Sous les arches, on n’a jamais vu sa main sur la vanne.
 
@@ -162,7 +177,7 @@ Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Yéka p
 2. Ashka regarde Oru. Le sifflet pend à son bras blessé. Une rafale tend son cordon, pris dans la corde du pont, et tourne l’embouchure face au vent. La note retentit de nouveau.
 3. Le bois casse avant que l’aile n’atteigne le perchoir. Sous l’extrémité tombée, une petite aile bat deux fois.
 
-**Indice au retrait du masque.** Le bois casse avant l’arrivée de l’aile. Au pont, la femelle vire vers le nid au son du sifflet. Sous le bois, une aile plus petite bat encore. Oru attend de savoir sur quelle piste porter ses lames.
+**Indice au retrait du masque.** Oru a passé le lien autour de son poignet. Au-dessus du pont, tu entends à la fois le bois travailler et les ailes du planeur dans les rafales.
 
 ### Enquête et dénouements
 
@@ -176,6 +191,9 @@ Le retour du sifflet | Le craquement qui précède le passage d’aile | L’app
 
 Preuve retenue · **Le craquement qui précède le passage d’aile**. Au ralenti, le bois cède quand les ailes sont encore au-dessus du nid.
 
+- **Le retour du sifflet.** Le sifflet retentit à chaque rafale, même sur le bois encore entier. Il te donne plusieurs instants possibles.
+- **L’appel du guetteur après la chute.** Quand Oru appelle, la pointe du perchoir est déjà au sol. Reprends le son juste avant le passage de l’aile.
+
 **2. Décrocher.** L’adulte revient à chaque rafale. Quel objet décrocher pour lui rendre l’accès au nid ?
 
 Option 1 | Option 2 | Option 3
@@ -183,6 +201,9 @@ Option 1 | Option 2 | Option 3
 Le fanion aval | Le sifflet pris dans la corde | La bague de la femelle
 
 Preuve retenue · **Le sifflet pris dans la corde**. Le sifflet décroché se tait. La femelle fait un passage au-dessus du petit, puis se pose sur la crête tant qu’Oru reste près du nid.
+
+- **Le fanion aval.** Le fanion claque en aval. La note qui rappelle la femelle part du pont.
+- **La bague de la femelle.** La bague passe au-dessus de toi avec la femelle. Le sifflement s’élève encore de la corde tendue.
 
 **3. Soulever.** L’adulte attend au-dessus du nid. Le petit bat d’une aile sous la pointe du perchoir. Quel geste permet de le dégager et de laisser l’adulte venir à lui ?
 
@@ -192,7 +213,10 @@ Passer sous le socle et se hisser devant l’entrée du nid | Soutenir la pointe
 
 Preuve retenue · **Soutenir la pointe tombée depuis le pont, puis reculer**. Tu soutiens la pointe. Le petit se dégage et se tasse au fond du nid. Oru replie ses lames et recule avec toi sur le pont. La femelle peut rejoindre le perchoir.
 
-> Oru — J’ai vu son aile. Je n’avais pas entendu le bois. Rends-moi le lien.
+- **Passer sous le socle et se hisser devant l’entrée du nid.** Depuis le socle, ton épaule viendrait fermer l’entrée du nid. L’adulte reste en vol au-dessus du pont.
+- **Écarter la fourche du nid depuis le côté où l’adulte se pose.** La femelle présente ses pattes à cette fourche pour se poser. Ta main y occuperait son seul appui.
+
+> Oru replie ses lames. « J’ai vu son aile. Je n’avais pas entendu le bois. » Il dénoue son lien de chasse et reste sur le pont.
 
 **Issue 1 · Rendre la plume au nid.** Quand la femelle repart vers la crête, tu déposes la plume au bord du nid et te retires. Oru passe son lien vide autour de la toile d’Ashka. Les guetteurs la ramènent avec son masque. Souvenir inscrit au mémorial · *Lien de chasse laissé vide*.
 
@@ -234,11 +258,11 @@ Preuve retenue · **Soutenir la pointe tombée depuis le pont, puis reculer**. T
 2. Au reflux, les algues dressées se couchent toutes vers la grotte basse. Vrohn y pousse le flotteur creux de la barque.
 3. Deux coups se répondent de part et d’autre de la quille. Quand le regard de Vrohn sombre, son souffle cesse de saturer le micro. À travers le bois, deux coups plus sourds se font encore entendre.
 
-**Indice au retrait du masque.** Le flotteur marque le trajet du reflux et une poche d’air subsiste sous la quille. Les coups forment une réponse.
+**Indice au retrait du masque.** La marée tourne. Nahé a poussé sa barque au bas de la rampe. D’ici, les deux bouches de grotte sont encore visibles.
 
 ### Enquête et dénouements
 
-> Irru — J’entendais encore son flotteur cogner au-dessus de moi.
+> Nahé — Dans ma barque. De la rampe, on perdra le flotteur quand l’eau tournera.
 
 **1. Repérer.** À la renverse, où poster la barque de secours ?
 
@@ -248,6 +272,9 @@ Devant la grotte haute | Devant la grotte basse | Sur le plateau
 
 Preuve retenue · **Devant la grotte basse**. Le flotteur et les algues accompagnent le même courant vers la bouche basse.
 
+- **Devant la grotte haute.** L’eau s’est retirée de la lèvre haute. Une bande de roche sèche la sépare déjà du flotteur.
+- **Sur le plateau.** Le plateau affleure avant la renverse. Les algues se plient vers l’entrée de la côte, loin de ce haut-fond.
+
 **2. Communiquer.** Un grondement remplit la coque. Comment distinguer un occupant du ressac ?
 
 Option 1 | Option 2 | Option 3
@@ -255,6 +282,9 @@ Option 1 | Option 2 | Option 3
 Suivre les bulles au large | Frapper puis attendre la réponse de deux coups | Attendre le grondement le plus fort
 
 Preuve retenue · **Frapper puis attendre la réponse de deux coups**. Le ressac poursuit son rythme alors que l’occupant attend la fin de ton signal.
+
+- **Suivre les bulles au large.** Les bulles s’éloignent de la coque au gré du courant. Dans le bois, les deux chocs restent au même endroit.
+- **Attendre le grondement le plus fort.** Le grondement enfle à chaque vague. Entre deux vagues, la coque se tait assez longtemps pour qu’on lui réponde.
 
 **3. Remorquer.** Irru reste sous la quille. Nahé veut la ramener à plat. Dans le masque, les deux traits blancs des flancs sont restés à fleur d’eau pendant que les coups répondaient. Où Nahé doit-elle mettre ses élingues ?
 
@@ -264,7 +294,10 @@ La proue seule | Les deux anneaux de flanc à même hauteur | Le mât retourné
 
 Preuve retenue · **Les deux anneaux de flanc à même hauteur**. Les lignes blanches restent au même niveau. Nahé tire jusqu’au haut-fond. À l’arrière de la quille, deux doigts sortent de l’eau, puis Irru reprend appui sur la rampe.
 
-> Nahé — Deux coups. C’est Vrohn qui les faisait répéter à mes plongeurs. Écoute qui répond.
+- **La proue seule.** À la proue, l’anneau sort déjà de l’eau alors que les deux traits de flanc affleurent encore. Nahé garde l’élingue lâche.
+- **Le mât retourné.** Le mât plonge de biais sous la coque. Dans l’axe de cette prise, la ligne des traits blancs basculerait sur un seul flanc.
+
+> Irru ferme les doigts sur le bord de la rampe. « J’entendais son flotteur au-dessus de moi. Quand vous avez attendu après les deux coups, j’ai pu vous répondre. »
 
 **Issue 1 · Rendre la bague à Irru.** Irru noue à son poignet le cordage dont Vrohn s’est servi. Au quai, il prend Vrohn à bord de sa propre barque pour le ramener aux siens. Souvenir inscrit au mémorial · *Anneau de retour d’Irru*.
 
@@ -305,19 +338,22 @@ Preuve retenue · **Les deux anneaux de flanc à même hauteur**. Les lignes bla
 2. Une sentinelle balaye la stèle, toujours à la même hauteur. Serr couche son masque sur le socle, l’objectif tourné vers un joint clair.
 3. À travers le joint, une main pousse une tablette de chantier. Le revers porte le même nom, suivi d’un pictogramme de maçon.
 
-**Indice au retrait du masque.** Le tirage inverse de la tablette porte la suite de la ligne. L’inscription désigne l’auteur d’une réfection.
+**Indice au retrait du masque.** Tésha chasse la poussière du joint avec le dos du burin. La ligne du nom disparaît à l’endroit où deux pierres se touchent.
 
 ### Enquête et dénouements
 
 > Tésha — Il inversait son dernier trait. Même tout petit il le faisait déjà.
 
-**1. Comparer.** Quel objet rend la partie effacée de la signature ?
+**1. Comparer.** Tésha cale son burin au bout de la ligne effacée. Qu’est-ce que tu peux lui présenter contre le joint pour en retrouver le tracé ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-L’envers de la tablette de chantier | Le casque de la sentinelle | Le fanion du camp
+Retourner la tablette de chantier contre le joint | Chercher la ligne dans le casque de la sentinelle | Suivre le trait jusqu’au fanion du camp
 
-Preuve retenue · **L’envers de la tablette de chantier**. L’empreinte est lisible en raccordant les deux lignes au joint.
+Preuve retenue · **Retourner la tablette de chantier contre le joint**. L’empreinte est lisible en raccordant les deux lignes au joint.
+
+- **Chercher la ligne dans le casque de la sentinelle.** Le casque renvoie le faisceau de la sentinelle. Son métal poli ne garde aucune empreinte du joint.
+- **Suivre le trait jusqu’au fanion du camp.** Le vent retourne librement le fanion. Les deux traits effacés se rejoignaient sur un relief rigide.
 
 **2. Approcher.** Le balayage rase le sommet du socle à hauteur fixe. Par où ramener la tablette sans déplacer la stèle ?
 
@@ -327,6 +363,9 @@ Par le joint au pied de la pierre | Sur la crête du monument | Devant l’œil 
 
 Preuve retenue · **Par le joint au pied de la pierre**. Le joint reste en contrebas du faisceau sur toute la longueur du cycle.
 
+- **Sur la crête du monument.** La lueur de balayage parcourt la crête d’un bout à l’autre. Le bord de la tablette reste sous la pierre.
+- **Devant l’œil de la sentinelle.** L’œil passe devant ta main à chaque cycle. Du côté du joint, un angle de la tablette dépasse sous sa ligne.
+
 **3. Lire.** Tésha attend devant la pierre. Quelle part du parcours de Serr peux-tu lui rapporter d’après l’inscription et le masque ?
 
 Option 1 | Option 2 | Option 3
@@ -334,6 +373,9 @@ Option 1 | Option 2 | Option 3
 Serr a signé la réparation de son vivant | Serr repose sous le socle | Le gardien a assisté à sa mort
 
 Preuve retenue · **Serr a signé la réparation de son vivant**. Le pictogramme de maçon prolonge la marque sur le tirage. Tésha reconnaît dans le dernier coup de burin le retour du poignet de son frère. Après le passage de la sentinelle, l’optique reste au pied du socle.
+
+- **Serr repose sous le socle.** Le socle livre une tablette et de la poussière de taille. Rien dans ce que Tésha peut toucher ici n’établit que son frère y repose.
+- **Le gardien a assisté à sa mort.** Dans le dernier plan, la sentinelle balaie la pierre. Ni la mort de Serr ni un témoin de cette mort n’entrent dans le champ.
 
 > Oren — J’ai pris la signature du bâtisseur pour le nom d’un mort.
 

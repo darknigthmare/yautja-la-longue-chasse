@@ -18,19 +18,22 @@ Gagner la colonne centrale du couloir et la voie de la salle. Après le rite, le
 2. Athal grimpe dans le logement vide. Sa main accrochée au rebord descend avec lui. La civière monte d’une marche. Sek passe une sangle autour des montants.
 3. Le masque glisse à l’envers entre deux traverses. Son champ immobile garde le bout libre de la sangle et le seuil. La civière franchit la bande de lumière.
 
-**Indice au retrait du masque.** Athal a quitté la dalle pour peser sur le contrepoids. Une fois le plan remis à l’endroit, la sangle et le bronze gardent la trace de l’effort de Sek.
+**Indice au retrait du masque.** Depuis le seuil, tu peux voir le bronze du montant. Sek prend la traverse à l’épaule comme au retour du blessé. Urré garde la sangle à la main.
 
 ### Enquête et dénouements
 
 > Sek — Il est descendu. Regarde où monte la traverse du blessé.
 
-**1. Redresser.** Quel repère du plan à l’envers restitue le sens vertical ?
+**1. Redresser.** Le masque d’Athal a basculé entre les traverses. Sek te laisse tourner la visière. Sur quoi régler ton regard pour retrouver le haut de la marche ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-La symétrie des dalles | Le bord du masque | La sangle qui pend entre les montants
+Aligner les deux rangs de dalles | Maintenir le bord de la visière à plat | Faire pendre la sangle dans le même axe que sur le montant
 
-Preuve retenue · **La sangle qui pend entre les montants**. Le segment libre de la sangle donne la verticale dans toutes les positions de l’objectif.
+Preuve retenue · **Faire pendre la sangle dans le même axe que sur le montant**. Le segment libre de la sangle donne la verticale dans toutes les positions de l’objectif.
+
+- **Aligner les deux rangs de dalles.** Tu retournes l’image. Les deux rangs de dalles dessinent encore le même escalier.
+- **Maintenir le bord de la visière à plat.** La visière tourne avec le cadre. Son bord occupe toujours le bas de l’image.
 
 **2. Rejouer.** Pour vérifier le trajet avec une civière vide, où placer le lest d’essai ?
 
@@ -40,6 +43,9 @@ Sur le blessé figuré | Devant le seuil | Dans le logement occupé par Athal
 
 Preuve retenue · **Dans le logement occupé par Athal**. Le logement lesté descend et fait monter la marche opposée.
 
+- **Sur le blessé figuré.** Le mannequin s’enfonce dans la toile. De l’autre côté de la grille, la marche ne bouge pas.
+- **Devant le seuil.** Le lest repose sur la dalle fixe du seuil. Sek garde tout le poids au bout des bras.
+
 **3. Reprendre la sangle.** Quel vestige indique où Sek a pris le relais pour soutenir la remontée ?
 
 Option 1 | Option 2 | Option 3
@@ -47,6 +53,9 @@ Option 1 | Option 2 | Option 3
 La charnière repeinte | L’ancienne fissure du tympan | La gorge polie par la sangle sur les montants
 
 Preuve retenue · **La gorge polie par la sangle sur les montants**. La gorge du bronze a exactement la largeur de la sangle de Sek.
+
+- **La charnière repeinte.** La peinture de la charnière couvre encore chaque arête. La sangle de Sek glisse dessus.
+- **L’ancienne fissure du tympan.** La corde passe bien en dessous de la fissure. En tirant dessus, Sek la ramène contre le montant.
 
 > Urré tend la sangle entre ses griffes — La voici, sa place.
 
@@ -90,7 +99,7 @@ Preuve retenue · **La gorge polie par la sangle sur les montants**. La gorge du
 2. Yev soulève la coque d’exercice sous les yeux de Netha. Par l’ouverture du moule, l’optique cadre la grille intérieure et une forme humide qui se contracte derrière elle.
 3. Netha repousse Yev vers le sas propre. Les deux bords de la grille se rejoignent. Un filament se tend au-delà des barreaux et l’image bascule, côté propre.
 
-**Indice au retrait du masque.** L’objet emporté est un moulage d’exercice. Une forme vivante reste derrière la grille intérieure au moment de la fermeture.
+**Indice au retrait du masque.** De ce côté de la grille, Yev a toujours de la poussière aux doigts. Une bande de jour passe sur sa paume. Sarre attend près de la traverse.
 
 ### Enquête et dénouements
 
@@ -104,6 +113,9 @@ Les grains minéraux dans la cassure | La forme ovoïde | L’ombre projetée
 
 Preuve retenue · **Les grains minéraux dans la cassure**. Les paillettes minérales et le son sec se retrouvent sur les deux fragments du moule.
 
+- **La forme ovoïde.** Yev approche l’éclat du moulage. Les deux courbes décrivent le même œuf.
+- **L’ombre projetée.** En déplaçant la lampe, tu agrandis l’ombre de l’éclat sans changer ce que tes griffes tiennent.
+
 **2. Localiser.** Du côté propre, Sarre reprend la garde. Où l’optique a-t-elle fixé le dernier mouvement vivant ?
 
 Option 1 | Option 2 | Option 3
@@ -112,6 +124,9 @@ Derrière la grille intérieure | Dans le sas propre | Dans les mains du novice
 
 Preuve retenue · **Derrière la grille intérieure**. La forme vivante est restée du côté intérieur, après que Yev a transporté le moulage.
 
+- **Dans le sas propre.** Sarre suit ton regard dans le sas propre. Sur les dalles, seules les ombres du novice et des barreaux bougent.
+- **Dans les mains du novice.** Les mains de Yev portent une coque rigide. Dans l’ouverture du moule, quelque chose d’humide se contracte plus loin.
+
 **3. Vérifier.** Tu vas reprendre la garde de Netha. Qu’indique le dernier plan sur la position de la grille ?
 
 Option 1 | Option 2 | Option 3
@@ -119,6 +134,9 @@ Option 1 | Option 2 | Option 3
 La résine tendue derrière les barreaux fermés | Le son du moule tombé au début | La chute du masque au sol
 
 Preuve retenue · **La résine tendue derrière les barreaux fermés**. Le dernier intervalle entre les barreaux est fermé quand la résine se tend derrière eux.
+
+- **Le son du moule tombé au début.** Le tintement retentit alors que Yev porte encore le moulage. Les deux bords de la grille sont séparés.
+- **La chute du masque au sol.** À la chute de l’optique, la dalle remplit le champ. Reviens juste avant le choc pour voir les barreaux.
 
 > Sarre — Tiens l’éclat dans ce rai de lumière. D’ici, la grille reste close.
 
@@ -161,19 +179,22 @@ Preuve retenue · **La résine tendue derrière les barreaux fermés**. Le derni
 2. Deux doigts d’Ort se replient vers le blessé. Par la fente, Sira répète le geste. Kett pousse alors la civière dans l’ouverture.
 3. Le métal fléchit sous la pression de la porte. Ort cale son masque dans l’encoche, l’optique de biais. Ses doigts sur le verrou et ceux de Sira autour de la traverse tiennent ensemble dans le champ.
 
-**Indice au retrait du masque.** Au seuil, Kett voyait la main d’Ort. Du côté propre, Sira a reconnu les deux doigts qu’Ort lui montrait à chaque relève de civière. Les porteurs demeurés dehors n’ont aperçu que les patins au sortir du sas.
+**Indice au retrait du masque.** Depuis le seuil, la fente du verrou laisse juste voir la traverse. Sira et Kett reprennent chacun la place d’où ils ont vu la main d’Ort.
 
 ### Enquête et dénouements
 
 > Kett — J’attendais qu’il ferme le poing. Il a montré la traverse.
 
-**1. Ordonner.** Pour dater le départ de Kett, à quel geste l’associer ?
+**1. Ordonner.** Au seuil, Kett a repris la traverse. Indique-lui à quel moment son pied a quitté le sol dans le masque d’Ort.
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-À la première image de la main immobile | Au deuxième doigt replié par Ort | À la découverte ultérieure du masque
+Arrêter le plan sur la paume encore immobile | Laisser Ort replier le deuxième doigt | Attendre que Sira ressorte le masque de son encoche
 
-Preuve retenue · **Au deuxième doigt replié par Ort**. En reprenant le plan depuis le début, le pied de Kett quitte le sol après le signe.
+Preuve retenue · **Laisser Ort replier le deuxième doigt**. En reprenant le plan depuis le début, le pied de Kett quitte le sol après le signe.
+
+- **Arrêter le plan sur la paume encore immobile.** Kett garde les deux pieds plantés tandis que la paume d’Ort reste ouverte.
+- **Attendre que Sira ressorte le masque de son encoche.** Sira montre l’encoche vide. Elle n’a dégagé le masque qu’une fois la civière de l’autre côté.
 
 **2. Retrouver.** Qui a senti le poids du blessé après le passage du seuil ?
 
@@ -183,6 +204,9 @@ Le gardien resté au conseil | Sira, qui a reçu la civière | Le forgeron du ve
 
 Preuve retenue · **Sira, qui a reçu la civière**. Sira peut identifier le blessé qu’elle a pris en charge au sas.
 
+- **Le gardien resté au conseil.** Du conseil, le gardien ne pouvait toucher ni la traverse ni les patins.
+- **Le forgeron du verrou.** Le forgeron connaît le poids du verrou. Sur la civière, c’est une autre épaule qui a marqué la sangle.
+
 **3. Rejouer.** Pour refaire la relève devant la cohorte, dans quel ordre répartir les gestes ?
 
 Option 1 | Option 2 | Option 3
@@ -190,6 +214,9 @@ Option 1 | Option 2 | Option 3
 Ort rejoint le conseil après l’épreuve | Le signe est donné, Kett traverse et Sira reçoit le blessé | Kett franchit le seuil avant le signe
 
 Preuve retenue · **Le signe est donné, Kett traverse et Sira reçoit le blessé**. Kett retrouve l’angle de la traverse. Au signal d’Ort, les patins s’engagent sous la grille et les mains de Sira se referment de l’autre côté.
+
+- **Ort rejoint le conseil après l’épreuve.** Sira demeure à la fente et attend la traverse. Dans le dernier plan, la main d’Ort tient encore le verrou.
+- **Kett franchit le seuil avant le signe.** Kett refait un pas avant le signe. De l’autre côté, Sira a encore la main levée et la traverse reste sans appui.
 
 > Sira — Regarde ma main dans la fente. Il a attendu que je lui rende son signe.
 
@@ -232,7 +259,7 @@ Preuve retenue · **Le signe est donné, Kett traverse et Sira reçoit le bless�
 2. La couronne repart, le pouce reste pris. Korr quitte sa propre prise pour frapper juste sous le creux. La dent roule sur la marche. La main se dégage. [Image 2](../../../public/game/last-looks/regard-37-2.webp)
 3. La couronne passe sur le gant de Korr. Au bord de l’image, le pouce libéré porte l’entaille fraîche que la dent vient d’y laisser. Elle dessine un croissant. [Image 3](../../../public/game/last-looks/regard-37-3.webp)
 
-**Indice au retrait du masque.** La lacune dans la pierre a libéré une main. L’usure du creux est plus ancienne que la cassure.
+**Indice au retrait du masque.** La plate-forme s’est arrêtée à la hauteur de l’établi. Sur le bord cassé, le jour accroche la pierre. Drem te présente le gant vide.
 
 ### Enquête et dénouements
 
@@ -245,6 +272,9 @@ Option 1 | Option 2 | Option 3
 Le fond poli où glisse la main | La cassure vive de la dent | Les débris sous la plate-forme
 
 Preuve retenue · **Le fond poli où glisse la main**. Les stries suivent une prise de main habituelle, interrompue au bord cassé.
+
+- **La cassure vive de la dent.** Le bord vif accroche la fibre du gant d’essai là où le fond du creux le laisse glisser.
+- **Les débris sous la plate-forme.** Drem ramasse un débris sous la plate-forme et sa tranche porte la même cassure récente que la dent.
 
 **Manipulation jouable.** Couronne calée, poser la dent légère sur l’un des trois appuis de l’établi et éprouver le contact avec le gant vide. L’arête de la dent doit rejoindre la fente du pouce sous le creux poli.
 
@@ -263,6 +293,9 @@ Option 1 | Option 2 | Option 3
 La longueur du gant de Korr | La cicatrice en croissant sur son pouce | Le nombre de marches du temple
 
 Preuve retenue · **La cicatrice en croissant sur son pouce**. Rhi tourne son pouce vers Drem. La cicatrice claire dessine le même croissant que l’entaille fraîche sur l’enregistrement.
+
+- **La longueur du gant de Korr.** Rhi regarde le gant de Korr passer dans l’image et garde encore son propre pouce dans la paume.
+- **Le nombre de marches du temple.** Rhi regarde les marches descendre, puis revient au seul détail que la visière a gardé de sa main.
 
 > Rhi — Quand je referme ce pouce, il tire encore. Donne-moi la pierre à mesurer.
 
@@ -306,7 +339,7 @@ Preuve retenue · **La cicatrice en croissant sur son pouce**. Rhi tourne son po
 2. Quand la tête de Shedra s’incline, le bord de la troisième coque reste plaqué au mur. Une traînée de résine fraîche luit depuis ce relief jusqu’au seuil.
 3. À hauteur de dalle, quatre doigts sombres s’agrippent à une grille du retour. Shedra ferme le volet du retour avant qu’une masse noire recouvre l’image.
 
-**Indice au retrait du masque.** Le troisième relief a trompé le comptage. De la résine fraîche et quatre traces au volet indiquent le passage de quelque chose de vivant. Son corps reste hors champ.
+**Indice au retrait du masque.** Nemra retient la relève devant le verrou. La flamme de Shedra tremble dans ta main. Au mur, les ombres des chaînes s’allongent.
 
 ### Enquête et dénouements
 
@@ -320,6 +353,9 @@ Celle dont l’ombre bascule avec la première chaîne | Celle dont l’ombre re
 
 Preuve retenue · **Celle dont l’ombre reste collée au mur**. La lampe rasante révèle un relief d’à peine une griffe sur la paroi.
 
+- **Celle dont l’ombre bascule avec la première chaîne.** En suivant la première chaîne, on voit l’ombre quitter puis retrouver le bord de la coque.
+- **Celle qui touche la seconde chaîne.** La seconde chaîne oscille et le contour de cette coque se déplace avec elle.
+
 **2. Pister.** Quelle trace mène hors de l’alignement des coques ?
 
 Option 1 | Option 2 | Option 3
@@ -327,6 +363,9 @@ Option 1 | Option 2 | Option 3
 La marque de pas du pisteur | La chaîne tombant du plafond | La résine fraîche sous l’empreinte
 
 Preuve retenue · **La résine fraîche sous l’empreinte**. La résine file jusqu’à la grille de retour. Le métal garde la trace d’une forte traction.
+
+- **La marque de pas du pisteur.** Oth pose son pied dans la trace de sa relève et la résine luit encore plus loin.
+- **La chaîne tombant du plafond.** La chaîne s’arrête à son dernier maillon, au-dessus des dalles sèches.
 
 **3. Contenir.** Quel passage conserver fermé pendant que Nemra recompte les alvéoles ?
 
@@ -336,7 +375,10 @@ Le retour aux quatre traces | La galerie principale des chaînes | Le volet d’
 
 Preuve retenue · **Le retour aux quatre traces**. Un coup répond derrière le retour fermé. Nemra retire la cohorte du tronçon et maintient la grille close. Oth relève les quatre traces du côté de la sentinelle.
 
-> Oth — Deux ont une ombre qui bouge. Marche encore d’un pas.
+- **La galerie principale des chaînes.** Depuis la galerie des chaînes, Oth entend le choc venir du passage que Shedra avait fermé.
+- **Le volet d’entrée de la cohorte.** Nemra garde les aspirants en retrait et montre les quatre marques au volet opposé.
+
+> À l’abri du volet refermé, Oth passe la lampe à la relève. Nemra, toujours au verrou, attend que le dernier pisteur ait gagné la salle de veille.
 
 **Issue 1 · Rendre son appel de veille à Shedra devant la cohorte.** Devant la cohorte, Nemra rend l’appel de Shedra en posant la main sur le volet fermé. La relève prend la veille de ce côté. Le premier guetteur reçoit le signe qu’employait la sentinelle. Souvenir inscrit au mémorial · *Empreinte du signe de veille*.
 
@@ -378,11 +420,13 @@ Preuve retenue · **Le retour aux quatre traces**. Un coup répond derrière le 
 2. Deux coups montent de la paroi. Odrek rend volontairement de la corde à travers sa main ouverte. L’autre grimpeur atteint un rebord strié de blanc.
 3. La résine cède sous Odrek. Dans le champ qui bascule, l’autre grimpeur atteint l’entaille en V. Il s’y engage à quatre pattes avant que l’optique ne heurte la paroi.
 
-**Indice au retrait du masque.** La sangle d’Odrek est rompue. Son compagnon avait déjà gagné le rebord lorsque l’image a basculé. Deux places restent vides. Vaï reprend la corde à l’endroit du choc pendant qu’Erl cherche une sortie sur le côté.
+**Indice au retrait du masque.** L’ancre tire encore sur le harnais que Vaï vient de ramener. Deux visières s’entrechoquent. À la tempe de celle d’Odrek, le bord de la sangle est déchiré.
 
 ### Enquête et dénouements
 
 > Erl — Nous avions noué deux liens de deuil. Montre-moi où leurs prises se séparent.
+
+**Manipulation jouable.** Vaï assure le joueur depuis le perchoir. Faire descendre le harnais et traverser vers le rebord strié, en déplaçant la boucle ou avec les commandes. Depuis le dessous, la lèvre de pierre arrête le pied. On peut remonter ou traverser au-dessus puis rejoindre l’appui. Quand le pied porte le poids, la main peut lâcher le brin et lire la prise polie. Erl rejoint le joueur sur le rebord pour chercher le passage en V.
 
 **1. Dénombrer.** Quel geste explique la présence de deux masques dans le même harnais ?
 
@@ -392,15 +436,18 @@ Odrek change de tresse | Le second grimpeur y accroche le sien | Le maître du r
 
 Preuve retenue · **Le second grimpeur y accroche le sien**. Au décrochement de la paroi, le compagnon passe sa visière au crochet droit. En retournant le harnais, Vaï trouve la dragonne d’Odrek sur l’autre crochet. La sangle de tempe, elle, a cédé.
 
-**2. Descendre.** À quelle halte Odrek a-t-il donné assez de corde au grimpeur ?
+- **Odrek change de tresse.** Erl suit la main d’Odrek et voit la tresse rester sur le même harnais.
+- **Le maître du rappel envoie deux visières.** Vaï suit le crochet dans le plan et voit la visière venir de la main tendue sous Odrek.
+
+**2. Descendre.** Vaï passe un brin neuf dans l’ancre et Erl attend au perchoir. Descends à la place du grimpeur qu’Odrek retenait pour trouver où il a pu quitter la corde.
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Au rebord strié de blanc | Au fond du puits | À l’ouverture de la poche noire
 
-Preuve retenue · **Au rebord strié de blanc**. Sous le rebord, Vaï retrouve une prise usée par une main nue.
+Preuve retenue · **Au rebord strié de blanc**. La pierre prend ton poids. Sous le rebord crayeux, tes doigts rencontrent une prise polie. Tu fais signe à Erl de te rejoindre pour chercher où elle mène.
 
-**3. Rechercher.** Par quelle ouverture prolonger les recherches au-delà du rebord ?
+**3. Rechercher.** Erl te rejoint sur le rebord. Dans le dernier plan, la visière d’Odrek basculait pendant que son compagnon rampait. Par quelle ouverture reprendre sa trace ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -408,7 +455,10 @@ La cheminée lisse | La rigole de résine | L’entaille en V
 
 Preuve retenue · **L’entaille en V**. Dans l’abri, deux griffures rejoignent un glyphe de navire et une date de départ. Erl reconnaît le signe du bord où elle montait la garde. La date lui indique quels veilleurs interroger. Aucune marque personnelle n’accompagne le glyphe.
 
-> Vaï — Regarde sa main ouverte. Il lui donnait de la longueur.
+- **La cheminée lisse.** Erl éclaire la cheminée lisse et le rebord du masque ne retrouve aucune des deux arêtes du dernier plan.
+- **La rigole de résine.** Dans la rigole la résine descend sous tes pieds tandis que le compagnon rampait sur le côté.
+
+> Erl garde une griffe sur le signe du bord. « J’y ai monté la garde. J’emporte le masque d’Odrek. Où son compagnon retrouvera-t-il le sien ? »
 
 **Issue 1 · Porter les deux masques à bord avec Erl.** Erl prend le masque d’Odrek. Tu portes l’autre, enveloppé à part, jusqu’aux veilleurs du vaisseau dont elle a reconnu le signe. Erl leur montre les deux griffures et demande qui est remonté à cette date. Au puits, Vaï poursuit la recherche sous la paroi qui a cédé. Souvenir inscrit au mémorial · *Nœud des deux grimpeurs*.
 
@@ -424,23 +474,25 @@ Preuve retenue · **L’entaille en V**. Dans l’abri, deux griffures rejoignen
 - Deux masques, une seule lentille tachée
 - Ancre de rappel et rebord crayeux
 - Dragonne de rétention et sangle de tempe rompue
-- Glyphe de navire incisé à hauteur du rebord
+- Glyphe de navire et date incisés dans l’abri, au-delà de l’entaille en V
+- Brin neuf de Vaï passé dans l’ancre du perchoir
 
 **Animations à produire**
 
 - Faire glisser la corde à main ouverte
 - Raccrocher son masque au grimpeur du haut
 - Ramper jusqu’à l’entaille en V
+- Rendre la corde, déplacer les pieds de côté et transférer le poids du harnais sur le rebord
 
 **Partition sonore.** Deux coups de pied sur paroi, glissement continu de corde, craquement bref de résine.
 
-**Prochaine scène de terrain.** Montrer pourquoi la visière gêne le passage, son transfert au crochet droit et la dragonne d’Odrek sur le second crochet. Pendant qu’Erl suit la piste du navire, garder Vaï ou le joueur en recherche sous la paroi.
+**Prochaine scène de terrain.** Montrer la seconde visière qui bute dans le passage puis passe au crochet droit. Au présent, Vaï tient la corde de remplacement. Sous le surplomb, conserver la bande de pierre blanche au-dessus de l’épaule du joueur. À l’appui du pied, détendre le harnais et laisser la main parcourir la prise polie. Garder séparément la dragonne d’Odrek et la seconde visière au moment du choix.
 
 ## 40 · Le nom qu’on emporte dehors
 
 **Temple Blooded · Sas de Purge et cour de la cohorte** · 21 à 32 min visées en scène complète. Ancre terrain `temple-5`. Identifiant de sauvegarde `regard-40`.
 
-**Découverte.** Dans le sas, Imra retrouve le masque de Dhelka sous le battant d’une civière de réserve. Une plaque a glissé avec lui. Sur les trois noms gravés pour le passage, un trait en traverse un. Deux ont été prononcés dans la cour.
+**Découverte.** Dans le sas, Imra retrouve le masque de Dhelka sous le cadre de la civière de réserve. Une plaque a glissé avec lui. Sur les trois noms gravés pour le passage, un trait en traverse un. Deux ont été prononcés dans la cour.
 
 **Porteur.** Dhelka, portière du sas.
 
@@ -452,19 +504,22 @@ Preuve retenue · **L’entaille en V**. Dans l’abri, deux griffures rejoignen
 2. Au seuil, le porteur nu s’arrête. Une main laquée de remède raye un nom sur la plaque et la pousse vers la cour. Le brancard touche la dalle au-delà du battant. Le blessé respire encore.
 3. Les pieds nus reviennent dans le champ. « Va, j’ai le battant. » Les griffes de Dhelka lâchent le vantail et glissent sur une seconde civière repliée près du sas. L’image ne bouge plus.
 
-**Indice au retrait du masque.** Deux personnes ont porté le blessé. L’une d’elles a rayé un des trois noms avant de relever Dhelka. La plaque seule ne dit pas qui tenait à garder cette ligne muette.
+**Indice au retrait du masque.** Imra glisse la plaque dans la lumière du sas. Le trait qui traverse le nom est assez profond pour accrocher sa griffe. La civière de réserve est encore là.
 
 ### Enquête et dénouements
 
 > Imra — Je reconnais les trois noms. Qui a porté le blessé peut me dire pourquoi celui-ci est rayé.
 
-**1. Reconstruire.** Combien de personnes la scène distingue-t-elle autour du brancard, en dehors de Dhelka ?
+**1. Reconstruire.** Imra te rejoint au battant avec la plaque aux trois noms. Dans la visière de Dhelka, que peux-tu lui montrer au passage du brancard ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Deux porteurs et le blessé | Le blessé seul | Un porteur et le blessé
+Suivre ensemble le pas nu, la botte et le bras qui pend | Arrêter le plan sur le bras du blessé | Garder le blessé et la botte dans le cadre
 
-Preuve retenue · **Deux porteurs et le blessé**. L’ombre du bras et les deux pas différents restent visibles dans la même image.
+Preuve retenue · **Suivre ensemble le pas nu, la botte et le bras qui pend**. L’ombre du bras et les deux pas différents restent visibles dans la même image.
+
+- **Arrêter le plan sur le bras du blessé.** En plus du bras pendant du blessé, deux rythmes de pas franchissent le seuil.
+- **Garder le blessé et la botte dans le cadre.** Le pas nu s’arrête pendant que la botte de métal avance encore sous le brancard.
 
 **2. Reconnaître.** Quel indice relie l’auteur de la rature à la baie des soins ?
 
@@ -474,6 +529,9 @@ Le métal d’une botte | La laque de remède sur sa main | La longueur du branc
 
 Preuve retenue · **La laque de remède sur sa main**. Imra retrouve de la laque dans les creux de la plaque et invite Rel à regarder la scène.
 
+- **Le métal d’une botte.** La botte résonne sur la dalle, déjà loin de la plaque quand la main approche de la ligne gravée.
+- **La longueur du brancard.** Le brancard touche la dalle de la cour sans laisser sur son flanc la trace brillante de la main.
+
 **3. Entendre.** Que faisait la silhouette après avoir rayé le nom ?
 
 Option 1 | Option 2 | Option 3
@@ -481,6 +539,9 @@ Option 1 | Option 2 | Option 3
 Elle quittait le temple en courant | Elle prenait la marque du blessé | Elle revenait tenir le battant pour Dhelka
 
 Preuve retenue · **Elle revenait tenir le battant pour Dhelka**. Rel reconnaît la main qui a rayé son nom. Il a quitté les porteurs au seuil pour tenir le battant. Dans la cour, d’autres mains ont repris le blessé. Imra raconte qu’elle a retrouvé Dhelka morte auprès de la civière de réserve.
+
+- **Elle quittait le temple en courant.** Le bruit des pieds nus revient vers l’optique pendant que la respiration du blessé s’éloigne.
+- **Elle prenait la marque du blessé.** Imra incline la plaque et voit que la main la repousse vers la cour avant de revenir au battant.
 
 > Rel — J’ai lâché la traverse au seuil. Je n’ai pas porté le blessé jusqu’au bout de la cour. Voilà pourquoi j’ai rayé mon nom.
 

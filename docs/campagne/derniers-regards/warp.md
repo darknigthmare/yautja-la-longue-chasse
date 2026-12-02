@@ -18,7 +18,7 @@ Examiner les traces pendant le voyage actif dans la branche temporelle indiquée
 2. Entre deux pieux apparaît une main qui lève un aviron dans la poche d’air. Le fil du harnais tire un bout de nasse en travers de sa hampe. Derrière, Sanna ramène déjà sa barque.
 3. Khejj lève le regard. Au-dessus de la fente, les deux volets de la lanterne encadrent la corniche. L’eau recouvre l’optique et la ligne se tend.
 
-**Indice au retrait du masque.** La fente sous la lanterne donne sur la poche d’air. Le sixième aviron y remue encore. Alrek garde le dernier pieu où il a vu Khejj remonter, tandis que tu cherches où son fil entrave la hampe.
+**Indice au retrait du masque.** Sanna retient sa barque contre le quai. Au-dessous de la lanterne, les lames d’eau montent et descendent sur les pieux. Alrek attend près de celui où Khejj a disparu.
 
 ### Enquête et dénouements
 
@@ -32,6 +32,9 @@ Une seconde barque | L’aviron dressé sous le quai | Le reflet de la lanterne
 
 Preuve retenue · **L’aviron dressé sous le quai**. La pagaie se déplace à contre-courant. Quelqu’un la manœuvre.
 
+- **Une seconde barque.** Entre les pieux, une seule quille se soulève. L’ombre supplémentaire pivote alors que cette quille redescend.
+- **Le reflet de la lanterne.** Les volets de la lanterne restent fixes. Entre deux vagues, l’ombre tourne sur les planches.
+
 **2. Se placer.** D’où repérer la fente par laquelle passe l’aviron avant de se glisser sous le quai ?
 
 Option 1 | Option 2 | Option 3
@@ -39,6 +42,9 @@ Option 1 | Option 2 | Option 3
 Dans le bateau couché | Au fond de la nasse | À la lanterne de la corniche
 
 Preuve retenue · **À la lanterne de la corniche**. Les volets encadrent la fente. Par-dessous le ponton, tu peux l’atteindre à l’abri des regards.
+
+- **Dans le bateau couché.** Depuis le plat-bord de la barque couchée, les pieux se superposent. Ils te cachent la fente du ponton.
+- **Au fond de la nasse.** La nasse ballotte au ras de l’eau. Ses mailles te masquent l’alignement des volets.
 
 **3. Dégager.** Sous la fente, quel objet faut-il soutenir pour en dégager le fil de Khejj pendant que Sanna tire ?
 
@@ -48,7 +54,10 @@ L’aviron dressé | Le filet lâche | La lanterne éteinte
 
 Preuve retenue · **L’aviron dressé**. Tu décroches le fil yautja. À présent libre de pivoter, l’aviron porte le pêcheur vers la barque. Sanna le hisse à bord.
 
-> Alrek, par liaison de masque — Le fil sort de la nasse, sous le pieu de gauche. D’ici, la barque me cache la main.
+- **Le filet lâche.** À peine soutenu, le filet se replie dans ta paume. Le fil tendu continue de tirer sur le bois.
+- **La lanterne éteinte.** La lanterne roule sur le flanc. À travers la fente, la main du pêcheur reste fermée sur une autre hampe.
+
+> Alrek, dans ton masque — Il est à bord. Sanna le tient. Depuis mon pieu, je vois encore le fil de Khejj dans sa nasse.
 
 **Issue 1 · Effacer les traces du seuil.** À couvert, tu retires les fibres du harnais jusque sur la corniche, puis tu franchis le seuil avec le masque. En contrebas, Sanna enveloppe le pêcheur dans une toile. Souvenir inscrit au mémorial · *Relevé de la lanterne*.
 
@@ -91,7 +100,7 @@ Preuve retenue · **L’aviron dressé**. Tu décroches le fil yautja. À prése
 2. La main d’Inés reprend le feuillet. Elle replie le coin supérieur en triangle et glisse la page sous le banc ébréché. [Image 2](../../../public/game/last-looks/regard-26-2.webp)
 3. La chaloupe heurte un pieu. De l’eau monte devant la visière. Vashu pousse le registre vide vers le quai pendant que le feuillet reste au sec. [Image 3](../../../public/game/last-looks/regard-26-3.webp)
 
-**Indice au retrait du masque.** Inés avait déjà plié puis caché le feuillet quand la chaloupe a heurté le pieu. Le registre poussé vers le quai n’a plus cette page. Sous le banc, son abri est encore sec.
+**Indice au retrait du masque.** La chaloupe roule contre le pieu. Le banc passe de l’ombre au soleil à chaque roulis. Depuis la voile où Hek se tient, tu peux atteindre son bord.
 
 ### Enquête et dénouements
 
@@ -106,6 +115,9 @@ Option 1 | Option 2 | Option 3
 Sous le banc ébréché | Dans le registre courant | Au fond de la chaloupe
 
 Preuve retenue · **Sous le banc ébréché**. Une pointe de papier sec dépasse encore du banc.
+
+- **Dans le registre courant.** La reliure s’ouvre sur des pages humides. Au passage du pouce, leurs bords collent ensemble.
+- **Au fond de la chaloupe.** Dans le fond de la chaloupe, l’eau clapote contre tes doigts. Une mèche de toile y trempe tout entière.
 
 **2. Lire.** Quel angle de lecture fait apparaître les marques entre les lignes sur la page récupérée ?
 
@@ -123,7 +135,10 @@ Déchirer la marge basse | Plier le coin supérieur en triangle | Retourner le r
 
 Preuve retenue · **Plier le coin supérieur en triangle**. Tu replaces le coin plié au bord du banc et retires la main. De l’autre côté de la voile, le passeur montre le triangle à Inés. Elle le reconnaît et amène son embarcation bord à bord.
 
-> Hek, dans ton masque — Sa voile approche. Garde le banc entre elle et toi.
+- **Déchirer la marge basse.** Tu effleures la marge sans la déchirer. Le papier y reste plat, même à contre-jour.
+- **Retourner le registre sur le banc.** Le registre retourné heurte le banc. Depuis l’autre bord, le passeur suit toujours des yeux le coin du feuillet.
+
+> Hek, dans ton masque — Les coques se touchent. Reste derrière la voile. Le passeur tend la main.
 
 **Issue 1 · Remettre le feuillet à la commise.** Tu laisses le feuillet sous le banc convenu. Inés l’y reprend et gagne le rendez-vous pour décider avec les proches quels noms dire au port. Quand la chaloupe s’écarte, tu rejoins Hek et franchis le seuil avec le masque. Souvenir inscrit au mémorial · *Empreinte du coin plié*.
 
@@ -165,7 +180,7 @@ Preuve retenue · **Plier le coin supérieur en triangle**. Tu replaces le coin 
 2. Un jeune animal traîne à sa corne le brin rouge arraché au harnais. La tresse s’accroche au saule fendu. Le jeune tire encore et un morceau de corne casse.
 3. La main de Tarrek se glisse sous le museau pour soulever le brin. Derrière le saule, les tiges du second passage penchent vers l’eau. Des sabots reviennent dans l’image, puis le champ s’abat.
 
-**Indice au retrait du masque.** La tresse du chasseur gênait la fuite du jeune. Reprendre ce qui reste dans le bois permet de suivre la sortie vers l’eau et de retrouver l’animal avant le passage des adultes.
+**Indice au retrait du masque.** Au pied du saule, deux largeurs de sabots ont couché l’herbe. Esh a couvert Tarrek. De l’autre côté de l’arbre, les adultes se rapprochent.
 
 ### Enquête et dénouements
 
@@ -179,6 +194,9 @@ Le meneur de la harde | L’adulte qui ferme la marche | Le jeune qui revient su
 
 Preuve retenue · **Le jeune qui revient sur ses pas**. Les petites empreintes remontent le flux des grandes.
 
+- **Le meneur de la harde.** Les grands sabots du meneur pointent tous vers la crête. La trace qui remonte entre eux tient dans ta paume.
+- **L’adulte qui ferme la marche.** Tu longes la dernière empreinte de l’adulte. Elle recouvre une petite trace tournée en sens inverse.
+
 **2. Délier.** Où la tresse a-t-elle retenu le jeune ?
 
 Option 1 | Option 2 | Option 3
@@ -186,6 +204,9 @@ Option 1 | Option 2 | Option 3
 Au saule fendu | Sur la crête nue | Dans la boue du point d’eau
 
 Preuve retenue · **Au saule fendu**. Un éclat resté dans la tresse s’emboîte avec celui du masque. En retirant le brin du saule, tu dégages la voie que Tarrek avait essayé de rouvrir.
+
+- **Sur la crête nue.** Au sommet, le vent couche l’herbe d’un seul tenant. Aucun brin rouge n’est pris dans les tiges.
+- **Dans la boue du point d’eau.** La boue garde des empreintes larges et nettes. Ta griffe n’y rencontre ni tresse ni éclat de corne.
 
 **3. Guider.** Ona voit revenir les adultes. Quelle sortie laisser libre pour que le jeune puisse rejoindre la harde sans passer devant eux ?
 
@@ -195,7 +216,10 @@ Retour vers la crête | Passage couché vers l’eau | Trace des grands sabots
 
 Preuve retenue · **Passage couché vers l’eau**. Tu restes au-dessus du sentier. Le jeune gagne l’eau et répond à l’appel d’un adulte. Du côté d’Ona, les deux pistes se rejoignent. À couvert derrière la crête, Esh franchit le seuil avec le corps et le harnais de Tarrek. Tu gardes son masque et la tresse.
 
-> Esh, dans la liaison du masque — Son harnais s’effiloche à cet endroit. Regarde sur la petite corne.
+- **Retour vers la crête.** Les premières têtes reparaissent au sommet. Tu t’arrêtes avant de faire remonter le jeune vers elles.
+- **Trace des grands sabots.** Les grands sabots reprennent le sentier. Tu retires le pied avant d’engager le jeune dans leur passage.
+
+> Au pied du saule, Ona s’accroupit devant les petites empreintes qui rejoignent celles d’un adulte. Tu l’aperçois entre les branches. Elle laisse ses compagnons la rejoindre.
 
 **Issue 1 · Faire constater le passage à Ona.** Tu te retires du saule. Ona suit du regard le jeune jusqu’à l’adulte et désigne leurs deux pistes aux siens. Quand le groupe s’éloigne, tu regagnes le seuil avec le masque et la ligature. Au retour, Esh refait le nœud de Tarrek sur un brin du clan. Souvenir inscrit au mémorial · *Tresse dénouée du passage d’Ona*.
 
@@ -238,7 +262,7 @@ Preuve retenue · **Passage couché vers l’eau**. Tu restes au-dessus du senti
 2. La piste défile en biais. Une manche en toile bat sous la seconde aile. À travers le viseur de Jorv, son bord rigide reste soudé à l’ombre du poteau.
 3. Des doigts nus passent par un trou dans le O blanc peint sur la toile. Le réticule s’en écarte. Une traverse cède et le champ devient noir.
 
-**Indice au retrait du masque.** Le second appareil est un leurre. Une personne se trouvait sous son bâti au moment de la chute.
+**Indice au retrait du masque.** Du seuil, le poteau de piste se détache entre les deux ailes. Le vent soulève un coin de la toile devant toi. Depuis la piste, Mae appelle encore son machiniste.
 
 ### Enquête et dénouements
 
@@ -252,6 +276,9 @@ Celui à l’ombre détachée | Celui dont l’ombre rejoint le poteau | Celui q
 
 Preuve retenue · **Celui dont l’ombre rejoint le poteau**. Thal recale la vue sur le poteau. La seconde aile n’a jamais roulé.
 
+- **Celui à l’ombre détachée.** Un filet de ciel passe déjà sous les roues de cet appareil quand Thal redresse le regard.
+- **Celui que l’on entend au loin.** Le moteur s’éloigne avant que la seconde aile bouge dans le champ.
+
 **2. Localiser.** Où laisser un signe à la craie que Mae pourra suivre depuis sa piste ?
 
 Option 1 | Option 2 | Option 3
@@ -259,6 +286,9 @@ Option 1 | Option 2 | Option 3
 À la roue arrière du leurre | Au premier train d’atterrissage | À la lettre O blanche
 
 Preuve retenue · **À la lettre O blanche**. Mae reconnaît la lettre depuis sa piste et aperçoit une main sous le bâti.
+
+- **À la roue arrière du leurre.** À la roue arrière, Mae ne voit que la toile opaque du ventre du leurre.
+- **Au premier train d’atterrissage.** Sous le premier train, il ne reste sur la piste que la trace du départ.
 
 **3. Dégager.** À travers le O, le machiniste voit la main de Mae. De quelle pièce peut-elle soulever le bord pour lui ouvrir une sortie ?
 
@@ -268,7 +298,10 @@ La manche en toile | La traverse rigide | Le poteau peint
 
 Preuve retenue · **La manche en toile**. Mae soulève la toile. Le machiniste rampe vers elle, les mains vides. Tu recules sous l’aile avec le biomasque de Jorv.
 
-> Thal — J’attendais le passage de deux ailes avant d’engager le seuil. Qu’est-ce que Jorv a vu décoller ?
+- **La traverse rigide.** Mae éprouve la traverse du bout des doigts et tout le bâti gémit.
+- **Le poteau peint.** Mae touche le poteau fixé au sol et la toile continue de battre au-dessus de sa main.
+
+> À couvert sous l’aile, Thal rejoint ta liaison. Tu entends Mae appeler son équipe et, tout près d’elle cette fois, une seconde voix lui répondre.
 
 **Issue 1 · Laisser Mae achever le dégagement.** À couvert, tu repasses le seuil avec le masque. Mae et son machiniste étayent ensemble le bâti qui menaçait de retomber. Souvenir inscrit au mémorial · *Croquis de l’abri en toile*.
 

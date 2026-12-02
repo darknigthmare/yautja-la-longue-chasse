@@ -18,7 +18,7 @@
 2. Sous les caisses creuses pendent des nattes nouées. Les griffes de Thorr touchent deux fois celle du milieu. Trois petits doigts dépassent du bord et tapent en retour.
 3. Son regard s’abaisse vers une porte basse frappée de deux encoches, à hauteur du refuge. Un longeron se brise. Le convoi vide franchit la lumière sans lui.
 
-**Indice au retrait du masque.** Les porteurs acheminaient des familles à couvert sous les caisses. Le chargement vide pouvait poursuivre sa route une fois les nattes détachées.
+**Indice au retrait du masque.** Varr a posé le sceau sur une caisse vide. Selka passe le bras dessous. Les nœuds du dessous sont assez larges pour qu’elle y glisse le poignet.
 
 ### Enquête et dénouements
 
@@ -32,13 +32,19 @@ Le sceau du chef | Les nattes nouées sous les caisses | La plaque de pesée
 
 Preuve retenue · **Les nattes nouées sous les caisses**. Selka glisse son poignet dans une boucle. Sous la caisse creuse, les petits pouvaient s’y tenir pendant les cahots.
 
-**2. Frapper.** Quel signe doit recevoir la natte centrale pour répondre ?
+- **Le sceau du chef.** Le sceau marque le bois de la caisse, bien au-dessus des petites ombres.
+- **La plaque de pesée.** Varr retourne la plaque de pesée et ne trouve dessus aucune attache à hauteur de main.
+
+**2. Frapper.** Selka a passé son bras sous la natte vide, comme les petits sous la caisse de Thorr. Quel appel leur rendait-il à travers le tressage ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Trois appels de la balise | Une frappe longue | Deux touches de la main
+Reprendre les trois appels de la balise | Faire vibrer la natte d’une frappe longue | Toucher deux fois la natte du bout des doigts
 
-Preuve retenue · **Deux touches de la main**. Une porteuse du refuge reproduit la réponse de trois doigts.
+Preuve retenue · **Toucher deux fois la natte du bout des doigts**. Selka répond de trois doigts par-dessous la natte. Puis elle dénoue l’attache du longeron. La natte descend dans l’ombre de la caisse. Elle te mène à la balise par laquelle on pouvait quitter le convoi à couvert.
+
+- **Reprendre les trois appels de la balise.** Aux trois appels de la balise, la porteuse garde ses doigts serrés sous la natte.
+- **Faire vibrer la natte d’une frappe longue.** Une longue frappe fait osciller les boucles sans reproduire le geste bref de Thorr.
 
 **3. Rallier.** Quelle issue figurait à hauteur des réfugiés dans le dernier plan ?
 
@@ -47,6 +53,9 @@ Option 1 | Option 2 | Option 3
 Porte basse à deux encoches | Porte du dépôt supérieur | Rampe de la première balise
 
 Preuve retenue · **Porte basse à deux encoches**. Selka retrouve les familles après les deux encoches. Varr tient encore la balise. Tu peux lui rendre compte de ce qui a traversé sans révéler la porte basse.
+
+- **Porte du dépôt supérieur.** Depuis le dépôt supérieur, Selka doit lever la tête pour voir le passage des caisses.
+- **Rampe de la première balise.** Depuis la première rampe, la lumière tombe derrière les porteurs et le dernier plan en montre encore devant eux.
 
 > Selka — Ces nattes ont traversé sur nos dos. Nos petits y tenaient encore.
 
@@ -90,7 +99,7 @@ Preuve retenue · **Porte basse à deux encoches**. Selka retrouve les familles 
 2. À travers la grille elle suit des pétales pâles. Ils sortent du jardin aval et remontent vers la pompe par le petit canal.
 3. Ses griffes tirent le volet au poisson sans queue. Les pétales cessent de remonter. La dalle craque sous ses pieds, puis le masque plonge dans l’eau trouble.
 
-**Indice au retrait du masque.** Des pétales à contre-courant révèlent un retour sale vers l’eau potable. La gardienne a interrompu ce retour.
+**Indice au retrait du masque.** Khir pose la paume sur l’ancienne croûte du mur. De l’autre côté de la grille, le limon est encore mou sous les pieds de Mel.
 
 ### Enquête et dénouements
 
@@ -104,6 +113,9 @@ La ligne mobile à ses genoux | La vieille croûte au-dessus du casque | Les tra
 
 Preuve retenue · **La ligne mobile à ses genoux**. La ligne mobile suit les jambes et se déforme à chaque pas.
 
+- **La vieille croûte au-dessus du casque.** Mel effleure la vieille croûte et un peu de limon sec tombe avant même que l’eau l’atteigne.
+- **Les traces sur la margelle.** Au passage d’Orren, les taches sur la margelle restent fixes au-dessus des remous.
+
 **2. Suivre.** D’où venait le courant portant les pétales ?
 
 Option 1 | Option 2 | Option 3
@@ -111,6 +123,9 @@ Option 1 | Option 2 | Option 3
 Du bassin potable vers la cour | Du toit du poste | Du jardin aval vers la pompe
 
 Preuve retenue · **Du jardin aval vers la pompe**. Mel refait le trajet à pied jusqu’à l’entrée de la pompe et ramasse les mêmes pétales.
+
+- **Du bassin potable vers la cour.** Près du bassin potable, les pétales viennent heurter l’entrée de la pompe au lieu de s’en éloigner.
+- **Du toit du poste.** Mel monte sur la dalle du poste et y trouve les rigoles du toit sèches.
 
 **3. Identifier.** Quel organe Orren a-t-elle fermé pour isoler le retour ?
 
@@ -120,7 +135,10 @@ La grande roue du jardin | Le volet au poisson sans queue | La vanne du quartier
 
 Preuve retenue · **Le volet au poisson sans queue**. Khir gratte le limon là où les pétales rebroussaient chemin. Sous sa griffe reparaît le poisson au volet fermé. Les deux quartiers buvaient à cette citerne.
 
-> Mel — Suis ces fleurs. Elles ne poussent qu’en bas.
+- **La grande roue du jardin.** Mel pose la main sur la grande roue et désigne les pétales arrêtés bien plus bas, contre la grille.
+- **La vanne du quartier amont.** Khir dégage la face de la vanne amont et sa marque est restée entière.
+
+> Khir mouille sa griffe et suit sur la pierre le contour du poisson. Mel laisse flotter dans l’eau basse l’un des pétales qu’elle a rapportés.
 
 **Issue 1 · Porter le nom d’Orren au canal.** Khir nomme Orren devant les deux quartiers. À la prochaine crue, les gardiens se retrouveront au poisson sans queue pour reprendre son poste. Souvenir inscrit au mémorial · *Estampe du poisson sans queue*.
 
@@ -162,19 +180,22 @@ Preuve retenue · **Le volet au poisson sans queue**. Khir gratte le limon là o
 2. Siin reçoit le brassard de droite, le V tourné vers l’extérieur. Mor retourne sa bourse vide. Quand les sœurs se prennent par le poignet, leurs entailles composent un signe entier.
 3. Le regard s’arrête à la tablette des convoyants. Un glyphe montre une longe tendue, l’autre une longe ramenée au poignet. Le masque les traduit par « confié » et « reçu ». Le pouce ocre de Shet touche le second. La passerelle bascule.
 
-**Indice au retrait du masque.** Dans ce hall les sœurs portaient aux bras les deux moitiés du même engagement envers Mor. Shet a marqué le retour du dû.
+**Indice au retrait du masque.** Arra et Siin se tiennent de part et d’autre de la longe. Les deux V se ressemblent quand les sœurs te présentent leurs bras de face.
 
 ### Enquête et dénouements
 
 > Mor — Siin tenait la longe quand j’ai déchargé. Arra, de quel côté portait-elle le V ?
 
-**1. Associer.** Quel brassard le premier plan attribue-t-il à Arra ?
+**1. Associer.** Les sœurs te présentent leur V de face. Pour que Mor revoie le poignet que Shet a noué en premier, quel bras demandes-tu à Arra de tourner ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Brassard droit, entaille dehors | Brassard gauche, entaille dedans | Brassard gauche, entaille dehors
+Présenter le bras droit, entaille vers l’extérieur | Tourner le poignet gauche, entaille contre la peau | Tourner le poignet gauche, entaille au-dehors
 
-Preuve retenue · **Brassard gauche, entaille dedans**. Une marque de peau sur le V valide le sens du premier brassard.
+Preuve retenue · **Tourner le poignet gauche, entaille contre la peau**. Arra dégage le cuir de son bras gauche. L’entaille a laissé un V sur sa peau. Siin approche sa propre lanière pour compléter le signe.
+
+- **Présenter le bras droit, entaille vers l’extérieur.** Quand Arra tend sa main gauche, la lanière de droite reste au poignet de Siin.
+- **Tourner le poignet gauche, entaille au-dehors.** Arra retourne le cuir et l’empreinte du V apparaît sur sa peau.
 
 **2. Distinguer.** Que montre le dernier geste de Shet ?
 
@@ -184,6 +205,9 @@ Le prix d’une bête | Une seconde promesse orale | La colonne « reçu » tach
 
 Preuve retenue · **La colonne « reçu » tachée**. Du pigment ocre emplit le glyphe « reçu », celui de la longe revenue au poignet. Shet avait vu Mor s’acquitter du dû.
 
+- **Le prix d’une bête.** Mor suit du doigt les deux glyphes de longe et cherche en vain un nombre sous le pouce de Shet.
+- **Une seconde promesse orale.** Dans le dernier plan, le pouce de Shet laisse une tache sans que les sœurs prononcent un mot.
+
 **3. Réunir.** Quel geste des sœurs scellait l’accord ?
 
 Option 1 | Option 2 | Option 3
@@ -192,7 +216,10 @@ Réunir les poignets portant les deux brassards | Compter les pièces de la bour
 
 Preuve retenue · **Réunir les poignets portant les deux brassards**. Les deux V composent le glyphe de la tablette. Arra rapproche de sa propre main le poignet de sa sœur et reconnaît le signe de leur maison. Elle rend la longe à Mor pour le prochain convoi.
 
-> Arra — Montre-moi où son pouce a laissé de la couleur.
+- **Compter les pièces de la bourse.** Mor retourne à nouveau la bourse et son fond vide s’aplatit sur la table.
+- **Échanger leurs montures.** À la longe, la même bête secoue le bât pendant que les deux sœurs avancent leurs poignets.
+
+> Arra garde son poignet contre celui de Siin un instant. Puis elle ouvre les doigts. Mor a déjà repris la longe.
 
 **Issue 1 · Suspendre le signe du dû rendu dans le hall.** Les deux sœurs réunissent leurs poignets devant les prochains convoyants. Elles laissent au hall une empreinte des brassards, lisible même après leur départ. Souvenir inscrit au mémorial · *Frottis des brassards réunis*.
 
@@ -234,7 +261,7 @@ Preuve retenue · **Réunir les poignets portant les deux brassards**. Les deux 
 2. Sorr reprend le masque. À chaque appel, le même raclement de gorge bute sur une brève coupure. La membrane du pavillon du milieu frémit avant celles des côtés.
 3. Les griffes de Sorr dégagent une petite plaque au pied du pavillon central. L’appel crépite encore sous la poussière. Des pierres dévalent devant l’optique.
 
-**Indice au retrait du masque.** Une copie sonore a déclenché la poursuite. La plaque et son défaut permettent de rappeler les coureurs des deux camps.
+**Indice au retrait du masque.** Dah reçoit la visière de Sorr. Ven reprend sa place au pavillon. Dès qu’il appelle les coureurs de son versant, la crête lui renvoie le dernier mot.
 
 ### Enquête et dénouements
 
@@ -248,6 +275,9 @@ Le nombre d’échos dans la vallée | La hauteur de la crête | Le même raclem
 
 Preuve retenue · **Le même raclement avec la même coupure**. Les silences tombent au même battement sur les trois reprises.
 
+- **Le nombre d’échos dans la vallée.** La vallée renvoie plus d’échos d’un versant que de l’autre, même quand l’appel commence de la même façon.
+- **La hauteur de la crête.** Dah se déplace sur la pente et la voix de Sorr garde exactement le même accroc.
+
 **2. Localiser.** Au pied de quel pavillon Sorr a-t-il vu la plaque ?
 
 Option 1 | Option 2 | Option 3
@@ -256,6 +286,9 @@ Le central | Celui du versant est | Celui du versant ouest
 
 Preuve retenue · **Le central**. Sous le premier rang de pierres, Ven retrouve l’empreinte et la plaque encore lisible.
 
+- **Celui du versant est.** La membrane du versant est frémit alors que celle du milieu a déjà renvoyé l’appel.
+- **Celui du versant ouest.** À l’ouest le son arrive de biais, après la première vibration dans le bronze.
+
 **3. Convaincre.** Quelles traces donner ensemble à voir et à entendre aux deux relèves ?
 
 Option 1 | Option 2 | Option 3
@@ -263,6 +296,9 @@ Option 1 | Option 2 | Option 3
 La similitude des voix seule | La bouche immobile et le défaut de la plaque | Le dernier itinéraire de Ven
 
 Preuve retenue · **La bouche immobile et le défaut de la plaque**. Dah rappelle les coureurs de son versant. Ven attend de les voir rebrousser chemin avant d’aller arrêter les siens. Il reconnaît la voix de Sorr sur la plaque. Aucun des deux n’a vu qui l’a portée sur la crête.
+
+- **La similitude des voix seule.** Dah reconnaît la voix dès la première syllabe, puis te demande qui pouvait l’entendre sans voir Sorr.
+- **Le dernier itinéraire de Ven.** Ven remonte ses pas jusqu’à l’endroit d’où il a vu courir l’autre clan, loin du pavillon d’écoute.
 
 > Dah — Fais-moi entendre la cassure une seconde fois.
 

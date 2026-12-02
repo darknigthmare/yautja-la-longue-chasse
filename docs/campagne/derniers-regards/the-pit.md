@@ -18,7 +18,7 @@ Ouvrir la pause du combat dans l’arène indiquée. Le signal appartient au com
 2. Huit battements après le salut, un choc sourd claque à l’arrière du masque. Le regard bascule contre le pin. Une écaille de résine fraîche roule devant l’optique.
 3. À hauteur d’écorce, l’œil droit capte une épaule à broche jaune, puis une main qui ramasse un fragment. Son bord dentelé accroche la lumière. L’autre moitié reste dans la résine.
 
-**Indice au retrait du masque.** Ser avait déjà ouvert les paumes. Le masque a saisi une autre épaule au pin et une broche rompue. Le cercle doit encore savoir à qui appartenait cette pièce.
+**Indice au retrait du masque.** Ser écarte ses mains de la marque qu’on lui a donnée. Au pied du pin, la résine est encore molle. La garde te laisse approcher.
 
 ### Enquête et dénouements
 
@@ -32,6 +32,9 @@ Au premier salut | Quand Ser ouvre la paume | Huit battements après le salut
 
 Preuve retenue · **Huit battements après le salut**. Huit battements séparent les paumes ouvertes du choc qui fait basculer le regard de Rhas sur la résine fraîche.
 
+- **Au premier salut.** Au premier salut, la résine tient encore sur le pin.
+- **Quand Ser ouvre la paume.** Les paumes de Ser s’ouvrent dans une image qui reste droite.
+
 **2. Prélever.** Que rapporter du pin pour reconnaître l’autre moitié de la broche ?
 
 Option 1 | Option 2 | Option 3
@@ -39,6 +42,9 @@ Option 1 | Option 2 | Option 3
 La manche de Ser | Le morceau de broche pris dans la résine | Une poignée d’aiguilles jaunes
 
 Preuve retenue · **Le morceau de broche pris dans la résine**. La cassure garde une arête unique. La garde en prend l’empreinte.
+
+- **La manche de Ser.** Ser retourne sa manche devant la garde et le tissu glisse sans rien accrocher.
+- **Une poignée d’aiguilles jaunes.** La poignée d’aiguilles se défait entre les griffes de la garde.
 
 **3. Confronter.** Un chasseur apporte sa demi-broche. Comment savoir si elle s’est brisée sur celle du pin ?
 
@@ -48,7 +54,10 @@ Emboîter les deux cassures | Comparer les teintes à la torche | Compter ses vi
 
 Preuve retenue · **Emboîter les deux cassures**. La broche se referme jusque dans ses dents. Le porteur montre le pin derrière lequel il a attendu le salut, puis reconnaît le coup devant la garde. « À toi, je ferai face », dit-il en te proposant une passe. Ser reste auprès de la garde.
 
-> La garde, par signes — Ici. Quelqu’un attendait ici.
+- **Comparer les teintes à la torche.** Sous la torche les deux pièces brillent du même jaune, même quand leurs bords se tournent le dos.
+- **Compter ses victoires.** Ser laisse les marques de victoire au sol et tend à nouveau le fragment pris dans l’écorce.
+
+> Ser laisse sa marque retournée. La garde recueille les deux moitiés de la broche. Le porteur qui a reconnu le coup attend ta réponse au milieu du cercle.
 
 **Issue 1 · Confier le porteur aux Enforcers.** Tu laisses les lames au brassard. Le porteur replie les siennes et suit la garde avec les deux fragments jusqu’aux Enforcers. Ser reprend sa marque dans le sable. Le cercle garde la place du vainqueur vide. Souvenir inscrit au mémorial · *Sceau du témoin des Pins*.
 
@@ -90,7 +99,7 @@ Preuve retenue · **Emboîter les deux cassures**. La broche se referme jusque d
 2. Les griffes d’Ishek dégrafent sa cape dans le bas du champ. Le plus petit passe le tissu au-dessus de sa tête. Sous l’ourlet, son pied gauche est enveloppé d’une bande claire.
 3. Le masque heurte les pavés, optique tournée vers la grille. Ishek pousse le verrou intérieur. Sous la cape, la jambe bandée suit Sur jusqu’à la rue. Le mur s’effondre devant l’optique.
 
-**Indice au retrait du masque.** La cape trompe la mémoire de Sur. Les démarches permettent de suivre chacun après l’échange.
+**Indice au retrait du masque.** Sur s’arrête à la première flaque. La grille s’y reflète entre les pavés. De son côté de la ruelle, on voit passer les pieds avant de voir les épaules.
 
 ### Enquête et dénouements
 
@@ -104,6 +113,9 @@ Le reflet qui boite à gauche | Celui qui porte la plus longue lame | Celui qui 
 
 Preuve retenue · **Le reflet qui boite à gauche**. Une bande claire revient à chaque pas du plus petit.
 
+- **Celui qui porte la plus longue lame.** La lame quitte la flaque avec le combattant, mais deux pas y remuent encore l’eau.
+- **Celui qui se tient sur le mur.** Le reflet du mur reste immobile quand les silhouettes passent.
+
 **2. Attribuer.** Qui Sur a-t-elle escorté sous la cape jusqu’à la rue ?
 
 Option 1 | Option 2 | Option 3
@@ -112,6 +124,9 @@ Le combattant sortant | Ishek déjà blessé | Le coursier au pied bandé
 
 Preuve retenue · **Le coursier au pied bandé**. Irr reconnaît l’ourlet rapiécé qu’il tenait entre ses doigts.
 
+- **Le combattant sortant.** La cape apparaît dans la flaque après que le combattant a déjà quitté la ruelle.
+- **Ishek déjà blessé.** Sur serre l’ourlet et regarde de nouveau le pied gauche qui dépassait du tissu.
+
 **3. Revenir.** Où chercher le garde que Sur n’a pas vu ressortir ?
 
 Option 1 | Option 2 | Option 3
@@ -119,6 +134,9 @@ Option 1 | Option 2 | Option 3
 Au bout de la rue | Du côté intérieur de la grille | Sous la cape du coursier
 
 Preuve retenue · **Du côté intérieur de la grille**. La bague de la main d’Ishek a laissé un creux dans la poussière du verrou, à l’intérieur. Sur dégage le corps et reprend la veille à la grille.
+
+- **Au bout de la rue.** Au bout de la rue, Sur reconnaît ses propres pas à côté de la petite empreinte qui traîne.
+- **Sous la cape du coursier.** Irr te montre la cape vide et le pan de grille qu’Ishek tenait encore quand il est sorti.
 
 > Irr — Quand elle traînait, il me disait de la relever.
 
@@ -162,19 +180,22 @@ Preuve retenue · **Du côté intérieur de la grille**. La bague de la main d�
 2. Le regard de Zharr monte vers les disques au-dessus du gong. Leurs ombres se rejoignent et le métal chante encore. Dans le bronze du gong se reflètent ses deux mains serrées sur la mailloche, contre sa poitrine.
 3. Il voit enfin la corde claire coincée dans le disque intérieur. Le fléau du décor l’arrache au cadre au moment où il tend le bras.
 
-**Indice au retrait du masque.** Le décor a fait sonner la fin de la passe. Au signal, les deux adversaires avaient tous deux baissé leur garde.
+**Indice au retrait du masque.** Arik retient les disques d’une griffe. Quand il les relâche, leurs ombres glissent sur le bronze. Nel revient à sa marque. En face, son adversaire montre où il s’est arrêté pour la saluer.
 
 ### Enquête et dénouements
 
 > Nel — J’ai entendu la fin. Lui aussi.
 
-**1. Synchroniser.** Choisis l’image qui correspond aux deux notes.
+**1. Écouter le gong.** Arik fait tourner les disques devant toi. Quand lui faire retenir le cadre pour retrouver la position qui donne la seconde note ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Les lunes séparées de face | Le contact des deux ombres | La mailloche au-dessus du gong
+Retenir les deux lunes encore séparées | Arrêter les disques au contact de leurs ombres | Guetter la mailloche au-dessus du gong
 
-Preuve retenue · **Le contact des deux ombres**. Un premier tintement précède le contact. La seconde vibration arrive quand les ombres se rejoignent.
+Preuve retenue · **Arrêter les disques au contact de leurs ombres**. Un premier tintement précède le contact. La seconde vibration arrive quand les ombres se rejoignent.
+
+- **Retenir les deux lunes encore séparées.** Avec deux ombres entières au sol, la corde du disque intérieur pend encore libre.
+- **Guetter la mailloche au-dessus du gong.** Dans le bronze, le poing de Zharr reste bas au moment où résonne la seconde note.
 
 **2. Dissocier.** Comment voir si Zharr a lui-même frappé le gong ?
 
@@ -184,6 +205,9 @@ Il ne regarde pas Nel | Sa visière reflète deux lunes | La mailloche est tenue
 
 Preuve retenue · **La mailloche est tenue à deux mains contre lui**. Les mains de Zharr ne quittent pas sa poitrine avant que le son cesse.
 
+- **Il ne regarde pas Nel.** Nel baisse puis relève la tête devant le gong, sans faire bouger le battant.
+- **Sa visière reflète deux lunes.** Les deux disques brillent sur la visière pendant que le premier son se prolonge.
+
 **3. Rejouer.** Sur le décor immobilisé, quel élément mène jusqu’au battant du gong ?
 
 Option 1 | Option 2 | Option 3
@@ -191,6 +215,9 @@ Option 1 | Option 2 | Option 3
 La corde claire du disque intérieur | La chaîne de la lune extérieure | La ceinture de l’officiant
 
 Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le battant au croisement. L’adversaire de Nel indique où il s’était arrêté pour saluer. Arik pose la mailloche entre eux. Il attend que chacun ait vu les mains de Zharr.
+
+- **La chaîne de la lune extérieure.** Arik retient la chaîne extérieure et la corde intérieure continue de tirer au passage des ombres.
+- **La ceinture de l’officiant.** Quand Arik s’écarte avec sa ceinture, le battant reste relié au décor.
 
 > Arik — Regardez les mains de Zharr pendant que le gong parle.
 
@@ -234,7 +261,7 @@ Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le
 2. Vekhan tourne la tête. À l’orée de la tenture, une soigneuse montre des bandes humides. Dans le reflet du bassin, elle pointe vers deux blessés.
 3. La toile se lève. Le mot « souffle » parvient enfin distinctement au masque. Une poignée de brancard tressaute dans la main de Vekhan. Il la retient quand la tribune craque.
 
-**Indice au retrait du masque.** Séparée par l’écho, la consigne de soin a été entendue comme un ordre de reprise.
+**Indice au retrait du masque.** Depuis le bord du bassin, on entend le voile claquer. Lek indique la place d’où il a rappelé le combattant de sa maison.
 
 ### Enquête et dénouements
 
@@ -248,6 +275,9 @@ Les deux porte-voix | Les deux combattants debout | Les deux blessés
 
 Preuve retenue · **Les deux blessés**. On suit son doigt jusqu’au bord des brancards et aux bandes mouillées.
 
+- **Les deux porte-voix.** Au bord du bassin, les porte-voix se tiennent derrière la main tendue de la soigneuse.
+- **Les deux combattants debout.** Le reflet des combattants quitte le centre tandis que le doigt reste dirigé vers le sol.
+
 **2. Recoller.** Quel mot ferme la phrase lorsque la toile se lève ?
 
 Option 1 | Option 2 | Option 3
@@ -255,6 +285,9 @@ Option 1 | Option 2 | Option 3
 Souffle | Armes | Place
 
 Preuve retenue · **Souffle**. Le doigt de la soigneuse désigne toujours les blessés pendant les mots « reprenez souffle ». La lame de chacun des combattants reste baissée.
+
+- **Armes.** Lek reprend « armes » à voix basse et la dernière expiration du masque continue après son mot.
+- **Place.** Lek essaie de répéter « place », puis se tait pour entendre le souffle prolongé au bout de la phrase.
 
 **3. Rendre audible.** Quel obstacle expliquerait que Lek ait perdu le dernier mot ?
 
@@ -264,7 +297,10 @@ La hauteur de la tribune | La tenture rabattue entre les voix | Le bord poli du 
 
 Preuve retenue · **La tenture rabattue entre les voix**. Ashrei déploie la toile à nouveau. Depuis la place de Lek, la phrase est tronquée au même endroit.
 
-> Ashrei — Alors reprends ta place exacte. Écoute de là.
+- **La hauteur de la tribune.** Ashrei garde les pieds à la même hauteur et le dernier mot revient dès qu’elle soulève la toile.
+- **Le bord poli du bassin.** Au bord poli du bassin le doigt se reflète toujours, même quand la voix s’étouffe derrière Lek.
+
+> Lek s’écarte du bord de la toile. « À ma place j’ai entendu de quoi lever la lame. De la sienne, j’ai entendu ce qu’il fallait aux blessés. »
 
 **Issue 1 · Réunir les maisons dans l’atrium.** À la tribune relevée, les deux maisons écoutent les mots de la soigneuse depuis sa place. Leurs porte-voix accrochent ses bandes du côté des brancards. Lek fait reprendre l’appel entier aux siens depuis le voile. Souvenir inscrit au mémorial · *Suite des signes du souffle*.
 
