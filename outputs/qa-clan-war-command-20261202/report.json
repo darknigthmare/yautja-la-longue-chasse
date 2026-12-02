@@ -1,0 +1,1049 @@
+{
+  "schema": "yautja.clan-war.command-console-browser.20261202",
+  "status": "FAIL",
+  "passed": false,
+  "checks": [
+    {
+      "name": "Production GameClient reaches clan war through Continue and the physical clan-ship council",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "desktop: real command stations, native art and modal keyboard confinement",
+      "passed": true,
+      "detail": {
+        "stations": [
+          {
+            "station": "conduct",
+            "layout": {
+              "viewport": 1440,
+              "documentWidth": 1440,
+              "bodyWidth": 1440,
+              "dialog": {
+                "clientWidth": 798,
+                "scrollWidth": 798,
+                "left": 320,
+                "right": 1120
+              },
+              "clippedControls": []
+            },
+            "images": [
+              {
+                "src": "/game/clan-ship/props/council-table-v1.webp",
+                "complete": true,
+                "width": 1024,
+                "height": 614
+              }
+            ]
+          },
+          {
+            "station": "deployment",
+            "layout": {
+              "viewport": 1440,
+              "documentWidth": 1440,
+              "bodyWidth": 1440,
+              "dialog": {
+                "clientWidth": 798,
+                "scrollWidth": 798,
+                "left": 320,
+                "right": 1120
+              },
+              "clippedControls": []
+            },
+            "images": [
+              {
+                "src": "/game/clan-ship/props/council-table-v1.webp",
+                "complete": true,
+                "width": 1024,
+                "height": 614
+              }
+            ]
+          },
+          {
+            "station": "records",
+            "layout": {
+              "viewport": 1440,
+              "documentWidth": 1440,
+              "bodyWidth": 1440,
+              "dialog": {
+                "clientWidth": 798,
+                "scrollWidth": 798,
+                "left": 320,
+                "right": 1120
+              },
+              "clippedControls": []
+            },
+            "images": [
+              {
+                "src": "/game/clan-ship/props/council-table-v1.webp",
+                "complete": true,
+                "width": 1024,
+                "height": 614
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop: Escape closes only the command modal and restores focus",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "desktop: front order reaches the actual strategic theater",
+      "passed": true,
+      "detail": {
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "bodyWidth": 1440,
+          "dialog": null,
+          "clippedControls": []
+        }
+      }
+    },
+    {
+      "name": "desktop: permanent deployment shortcut opens actual forces and garrisons",
+      "passed": true,
+      "detail": {
+        "layout": {
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "bodyWidth": 1440,
+          "dialog": {
+            "clientWidth": 588,
+            "scrollWidth": 588,
+            "left": 850,
+            "right": 1440
+          },
+          "clippedControls": []
+        },
+        "restoredFocus": {
+          "name": "Déploiement",
+          "action": "deployment",
+          "shortcut": "deployment",
+          "open": null
+        },
+        "nextFocus": {
+          "name": "Dossiers",
+          "tag": "BUTTON",
+          "inShell": true,
+          "hidden": false,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "desktop: records shortcut, independent archives and campaign preservation",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "touch-390: real command stations, native art and modal keyboard confinement",
+      "passed": true,
+      "detail": {
+        "stations": [
+          {
+            "station": "conduct",
+            "layout": {
+              "viewport": 390,
+              "documentWidth": 390,
+              "bodyWidth": 390,
+              "dialog": {
+                "clientWidth": 390,
+                "scrollWidth": 390,
+                "left": 0,
+                "right": 390
+              },
+              "clippedControls": []
+            },
+            "images": [
+              {
+                "src": "/game/clan-ship/props/council-table-v1.webp",
+                "complete": true,
+                "width": 1024,
+                "height": 614
+              }
+            ]
+          },
+          {
+            "station": "deployment",
+            "layout": {
+              "viewport": 390,
+              "documentWidth": 390,
+              "bodyWidth": 390,
+              "dialog": {
+                "clientWidth": 390,
+                "scrollWidth": 390,
+                "left": 0,
+                "right": 390
+              },
+              "clippedControls": []
+            },
+            "images": [
+              {
+                "src": "/game/clan-ship/props/council-table-v1.webp",
+                "complete": true,
+                "width": 1024,
+                "height": 614
+              }
+            ]
+          },
+          {
+            "station": "records",
+            "layout": {
+              "viewport": 390,
+              "documentWidth": 390,
+              "bodyWidth": 390,
+              "dialog": {
+                "clientWidth": 390,
+                "scrollWidth": 390,
+                "left": 0,
+                "right": 390
+              },
+              "clippedControls": []
+            },
+            "images": [
+              {
+                "src": "/game/clan-ship/props/council-table-v1.webp",
+                "complete": true,
+                "width": 1024,
+                "height": 614
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "touch-390: Escape closes only the command modal and restores focus",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "touch-390: front order reaches the actual strategic theater",
+      "passed": true,
+      "detail": {
+        "layout": {
+          "viewport": 390,
+          "documentWidth": 390,
+          "bodyWidth": 390,
+          "dialog": null,
+          "clippedControls": []
+        }
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "command-desktop-01-front.png",
+      "sha256": "ad30afa74e51367c983cf271e7856ab2674491a9aa45acaa2decbc46e8978ce4",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "command-desktop-02-conduct.png",
+      "sha256": "dc0556b5b8a657ef1be918f03cc1b56e0e82d5654314c953c166d63504a040d5",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "command-desktop-02-deployment.png",
+      "sha256": "2a440fedc3f3771e4052481ccd2ba12951884aeea959189f6c6aef86ef452f3a",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "command-desktop-02-records.png",
+      "sha256": "4cc3be20a7e174970c5274973f38bf8d7ce4c631bc7eb590e833ac34517e7a68",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "command-desktop-03-forces.png",
+      "sha256": "f7eb0eca6a78364f2e393dd662430828d0446ee8f6c6e0a90f1251c64e9ebad0",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "command-touch-390-01-front.png",
+      "sha256": "c346f2f17e743fcdec30694d75de8b17830f6d48347575cbbf493b66ffb6e163",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "command-touch-390-02-conduct.png",
+      "sha256": "c05c67fe40a910a42644fa9cc8eacc23023b9aaf4a963c3a418db59e3d48a103",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "command-touch-390-02-deployment.png",
+      "sha256": "07fb2886e08fcbca3813932396083cb14003e2564b1a9bffd30ef7858d90e935",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "command-touch-390-02-records.png",
+      "sha256": "dbf4a984234b17a46ee1ea343f6b5340c665b9857df657e6c548d352b6a4ab5b",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "failure.png",
+      "sha256": "e2378eef12f987b85cb987df96ff4869e949e526764e130a4c0324d0e542b820",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    }
+  ],
+  "sourceCommit": "2b0980a63d357a453e23f8c007bbaeab6be6574d",
+  "sourceAppTree": "5976e0f3525f319c0d961dd93d7a9b5eab5784d7",
+  "scope": "Actual production Next GameClient, three declared desktop/touch browser contexts, command console navigation/dialog focus and native raid mandate/pause/durable exit. Exact historical campaign fixture; no full mission victory, physical device/controller, remote multiplayer or human/canonical approval.",
+  "originalHeroScope": "Real production Next menu, GameClient and physical council route. Input ownership, native pause and host settings; no complete raid victory, physical gamepad or human art certification.",
+  "fixture": {
+    "schema": "yautja.clan-war.hero-gameclient-fixture.20261202",
+    "sourceCommit": "0a56eb56ed0a59a531c86ce228523ef9488e6b88",
+    "sourcePath": "production/crew-dialogue-20261109/qa/native/attempt-1/initial-agreement.json",
+    "sourceBlob": "bdb009d0c13db5b45cd19fe19338f8b73a8619b3",
+    "declaredPrerequisites": [
+      "Historical B05 adult Blooded QA profile",
+      "Clan ship already aboard in hangar",
+      "Original inventory/loadout and progression from the existing fixture"
+    ],
+    "campaignFixturePlayedEndToEnd": false,
+    "missionResultInjected": false,
+    "sourceTeamId": "W115-TEAM-02",
+    "sourceUnitId": "W3-U02",
+    "forgeRegion": "W3-KR05",
+    "forgeTargetId": "W3-K25",
+    "expectedTemplateMissionId": "volcano-bad-blood",
+    "scope": "Real production Next menu, GameClient and physical council route. Input ownership, native pause and host settings; no complete raid victory, physical gamepad or human art certification.",
+    "integrationBaseline": "d91e993d940d5bdf89a2d7dc09fa31d74d281aa8",
+    "sha256": "c29685d009e57a3d5bdc768da63cf69f668988887adaf5628288d4d8ad4b63b4"
+  },
+  "physicalGamepad": false,
+  "physicalTouchDevice": false,
+  "mobileContexts": [],
+  "servedNativeArt": [
+    {
+      "viewport": "desktop",
+      "id": "berth-console",
+      "path": "/game/clan-ship/props/berth-console-v1.webp",
+      "bytes": 174630,
+      "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7",
+      "sourceSha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7",
+      "builtSha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "id": "armory-rack",
+      "path": "/game/clan-ship/props/armory-rack-v1.webp",
+      "bytes": 213156,
+      "sha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae",
+      "sourceSha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae",
+      "builtSha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "id": "council-room",
+      "path": "/game/clan-ship/interiors/conseil-v1.webp",
+      "bytes": 253562,
+      "sha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1",
+      "sourceSha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1",
+      "builtSha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "id": "council-table",
+      "path": "/game/clan-ship/props/council-table-v1.webp",
+      "bytes": 144870,
+      "sha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a",
+      "sourceSha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a",
+      "builtSha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "id": "berth-console",
+      "path": "/game/clan-ship/props/berth-console-v1.webp",
+      "bytes": 174630,
+      "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7",
+      "sourceSha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7",
+      "builtSha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "id": "armory-rack",
+      "path": "/game/clan-ship/props/armory-rack-v1.webp",
+      "bytes": 213156,
+      "sha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae",
+      "sourceSha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae",
+      "builtSha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "id": "council-room",
+      "path": "/game/clan-ship/interiors/conseil-v1.webp",
+      "bytes": 253562,
+      "sha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1",
+      "sourceSha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1",
+      "builtSha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "id": "council-table",
+      "path": "/game/clan-ship/props/council-table-v1.webp",
+      "bytes": 144870,
+      "sha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a",
+      "sourceSha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a",
+      "builtSha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a",
+      "matches": true
+    }
+  ],
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "errors": [],
+  "httpErrors": [],
+  "requestFailures": [],
+  "servedScripts": [
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "sha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5",
+      "builtSha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/webpack-12c868ea4446aef4.js",
+      "sha256": "62cc9819aa034ac25035753ded937b7a5c5f0f5c198df94b9c5748f1e77a2248",
+      "builtSha256": "62cc9819aa034ac25035753ded937b7a5c5f0f5c198df94b9c5748f1e77a2248",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "sha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f",
+      "builtSha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/4941-38985bcb651a949f.js",
+      "sha256": "f2afc3fc464d973db1fd0188df1af21e28208512842e3b73e634a62a26da07c2",
+      "builtSha256": "f2afc3fc464d973db1fd0188df1af21e28208512842e3b73e634a62a26da07c2",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "sha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+      "builtSha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/3143-942bc3cc8cc317a8.js",
+      "sha256": "b5ed956f71c51b198f3040a42339051b6464d357f72fa9f8932b843762e0344b",
+      "builtSha256": "b5ed956f71c51b198f3040a42339051b6464d357f72fa9f8932b843762e0344b",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/334-370e506a88d7c13c.js",
+      "sha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04",
+      "builtSha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/3794-6cecce02b123eb1f.js",
+      "sha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42",
+      "builtSha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/236-c0a65ce5db6684c0.js",
+      "sha256": "8889919808ae31bba55fc7ab7c5d5d50eec2fb01fbb42a7b7a40b8dd5649c32f",
+      "builtSha256": "8889919808ae31bba55fc7ab7c5d5d50eec2fb01fbb42a7b7a40b8dd5649c32f",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/7268-d33de5f6d694fa5a.js",
+      "sha256": "b47f200b13aff37e5d621a4ea86734bdb42c29682d4d5ad6044ee2045b01d65f",
+      "builtSha256": "b47f200b13aff37e5d621a4ea86734bdb42c29682d4d5ad6044ee2045b01d65f",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "sha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303",
+      "builtSha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/8234-5d751e5816453093.js",
+      "sha256": "7d5eae4d39eca3457cbd8e268838087f804aceaf015ce0b284a00a41d64bcfc5",
+      "builtSha256": "7d5eae4d39eca3457cbd8e268838087f804aceaf015ce0b284a00a41d64bcfc5",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/7178-8a8048d2f1076f41.js",
+      "sha256": "f1a0599dbf47b06ddf578cf084826591b5f4b53d0e4062cfbd0667cbbda7b4bd",
+      "builtSha256": "f1a0599dbf47b06ddf578cf084826591b5f4b53d0e4062cfbd0667cbbda7b4bd",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/49-3535b09b6e5c79c7.js",
+      "sha256": "0daaaa1f73916e8f24d857bd19bd296ef654b1081bb408cd5f88dd63bc5d143d",
+      "builtSha256": "0daaaa1f73916e8f24d857bd19bd296ef654b1081bb408cd5f88dd63bc5d143d",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/366-c64118e3f43d0dc6.js",
+      "sha256": "aea480f86e2a46efd6a029bae3b64dd4c31b0ee90d78e323488699c0d629d5d7",
+      "builtSha256": "aea480f86e2a46efd6a029bae3b64dd4c31b0ee90d78e323488699c0d629d5d7",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/3013-63a46e0b0cf7fb3b.js",
+      "sha256": "d08fbbd362d8e8779df8cacb68603b860a0abeada51b72e233a810ee50bc92f7",
+      "builtSha256": "d08fbbd362d8e8779df8cacb68603b860a0abeada51b72e233a810ee50bc92f7",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/5821-5523530d2ba44d50.js",
+      "sha256": "33886a57b11b4ace6add30a24dd47855cb781144294fb6ca107d14faed40978d",
+      "builtSha256": "33886a57b11b4ace6add30a24dd47855cb781144294fb6ca107d14faed40978d",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/3681-1f49ff8c20467be8.js",
+      "sha256": "1aad88f1bdad6e531ed7c802cc2411009873de49f2bb50847533641a8cac6e96",
+      "builtSha256": "1aad88f1bdad6e531ed7c802cc2411009873de49f2bb50847533641a8cac6e96",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/8355-0040066feca50cf4.js",
+      "sha256": "3b411d62186a0bee60c361ef21a4b91b9b73b0936976fdc25a0ccb013d6ffc64",
+      "builtSha256": "3b411d62186a0bee60c361ef21a4b91b9b73b0936976fdc25a0ccb013d6ffc64",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/3549-bdf899aafc7e5fe7.js",
+      "sha256": "e844e0d05ec843a525d189594fa493b7b9130ee969225aa2e5d3c072c8dff455",
+      "builtSha256": "e844e0d05ec843a525d189594fa493b7b9130ee969225aa2e5d3c072c8dff455",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/7555-fffbd3262df775d9.js",
+      "sha256": "8c7c34a7e354a20a599923bf2470db4925bfea75d35a4ad0ad88f06890bf6130",
+      "builtSha256": "8c7c34a7e354a20a599923bf2470db4925bfea75d35a4ad0ad88f06890bf6130",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/8426-c613da5c6f24cfd1.js",
+      "sha256": "074a8bbdf011d2469c749bec90c229f29ba60274790dfdcc304c48fe2da26224",
+      "builtSha256": "074a8bbdf011d2469c749bec90c229f29ba60274790dfdcc304c48fe2da26224",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/7497-e844d77b7e94d710.js",
+      "sha256": "3e1b4fee8cf4f1b959cf9563aac35a6d1cf16053acc94601f7d1ecc687729923",
+      "builtSha256": "3e1b4fee8cf4f1b959cf9563aac35a6d1cf16053acc94601f7d1ecc687729923",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/9131-3f576e6f62fcdae1.js",
+      "sha256": "c90928d1150f7abf442abec18c3c4e6487ad34cb4fa43b53622d8d1eed85d3cc",
+      "builtSha256": "c90928d1150f7abf442abec18c3c4e6487ad34cb4fa43b53622d8d1eed85d3cc",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/89-d2a0d904980f1f21.js",
+      "sha256": "7b75d51ee1f9f45489fd0df5587b332f48b83cb8036254d366895c409fa891ce",
+      "builtSha256": "7b75d51ee1f9f45489fd0df5587b332f48b83cb8036254d366895c409fa891ce",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/1352-b0b09d5f1c6ef373.js",
+      "sha256": "2294e05c1ce9ba482b9328c167ee0ea070def3356fb2d938999d94670a7d8c43",
+      "builtSha256": "2294e05c1ce9ba482b9328c167ee0ea070def3356fb2d938999d94670a7d8c43",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/app/page-9fe68895b92e4fe5.js",
+      "sha256": "e168c78363c240a1785458999afb592366930abe0cc7a2fa15bd4d3541f742da",
+      "builtSha256": "e168c78363c240a1785458999afb592366930abe0cc7a2fa15bd4d3541f742da",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/9123-a658c9ad25ac228b.js",
+      "sha256": "80de0df562dd64bcc41eb8e656e536e063beacd5d2c47a2a9f6ea8c5a99b6f3f",
+      "builtSha256": "80de0df562dd64bcc41eb8e656e536e063beacd5d2c47a2a9f6ea8c5a99b6f3f",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/84-fac66f2a5ef0339b.js",
+      "sha256": "3e05044d9b03a1d7b3720f44d89f2d4f6299e571983ccc7340404f5ac8b7c9e1",
+      "builtSha256": "3e05044d9b03a1d7b3720f44d89f2d4f6299e571983ccc7340404f5ac8b7c9e1",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/3234-7bf357212b3f4dbc.js",
+      "sha256": "118fb1039d41af590142697d15c3ffade884c8518cc7a927e2b28c6a05e4708e",
+      "builtSha256": "118fb1039d41af590142697d15c3ffade884c8518cc7a927e2b28c6a05e4708e",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/3663.1754f2a9509768e9.js",
+      "sha256": "a3f7d72f1e8259a8cc9de77d361c2f5bf7a85ebe6a70b5bed7ebacb793afd081",
+      "builtSha256": "a3f7d72f1e8259a8cc9de77d361c2f5bf7a85ebe6a70b5bed7ebacb793afd081",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/6709.6a1e78a64c373f9a.js",
+      "sha256": "16966cfc37b29b20715ddac77ab2c991821183f70c16531ddd04fd0b46fadcac",
+      "builtSha256": "16966cfc37b29b20715ddac77ab2c991821183f70c16531ddd04fd0b46fadcac",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/2478-c5af2a6210c901b2.js",
+      "sha256": "6f83d3f97ab604d7d025f2a0db073f30ee5258a9814fe711c1be2f2c752d3b2e",
+      "builtSha256": "6f83d3f97ab604d7d025f2a0db073f30ee5258a9814fe711c1be2f2c752d3b2e",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/5772-ddd18c0d4b7715e5.js",
+      "sha256": "57650f80c624bc13bdf76a7fc29504847558e468de88ba3b24154959e944a740",
+      "builtSha256": "57650f80c624bc13bdf76a7fc29504847558e468de88ba3b24154959e944a740",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/6001-966fd0a56b6ce9bf.js",
+      "sha256": "ff996c1a2f826bda9e621ec9cd1c106c2733f9fd6701fc5bdb4eec8dd4f33b58",
+      "builtSha256": "ff996c1a2f826bda9e621ec9cd1c106c2733f9fd6701fc5bdb4eec8dd4f33b58",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/5803-29960c7239e27d59.js",
+      "sha256": "ba8f4c297e8b179f38c325390023d17b77d4cde4ffc86c7d4565fb3db830bc2f",
+      "builtSha256": "ba8f4c297e8b179f38c325390023d17b77d4cde4ffc86c7d4565fb3db830bc2f",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/5565-73d9b42521fb4b2c.js",
+      "sha256": "6b76a781b0b34c1279a8f58e037f591beb013433aa2bf5a933ece9e7e352ef72",
+      "builtSha256": "6b76a781b0b34c1279a8f58e037f591beb013433aa2bf5a933ece9e7e352ef72",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/416-985e00d8e8a91627.js",
+      "sha256": "34c0ba184c35ca4090daef525693b1a4c6f09a6405eca7f2c83a18e5423dd8c2",
+      "builtSha256": "34c0ba184c35ca4090daef525693b1a4c6f09a6405eca7f2c83a18e5423dd8c2",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/2633-bf22934bf35404c0.js",
+      "sha256": "ca16f5425f8dd9c2775d43049b1dd3b2f672c83d37ff820c34ae424f2a44661d",
+      "builtSha256": "ca16f5425f8dd9c2775d43049b1dd3b2f672c83d37ff820c34ae424f2a44661d",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/262-c3a9fb41e4295c21.js",
+      "sha256": "46cabfb7d0289a51e2487aa689e53f491cbb836e8e4e00508b83f83ea992a382",
+      "builtSha256": "46cabfb7d0289a51e2487aa689e53f491cbb836e8e4e00508b83f83ea992a382",
+      "matches": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/_next/static/chunks/1073-d0f5d5656604a1a8.js",
+      "sha256": "fe7c71a841855ffc356154276af54cd0f1f843a1ebcb43897db4cd033e0a7866",
+      "builtSha256": "fe7c71a841855ffc356154276af54cd0f1f843a1ebcb43897db4cd033e0a7866",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/webpack-12c868ea4446aef4.js",
+      "sha256": "62cc9819aa034ac25035753ded937b7a5c5f0f5c198df94b9c5748f1e77a2248",
+      "builtSha256": "62cc9819aa034ac25035753ded937b7a5c5f0f5c198df94b9c5748f1e77a2248",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "sha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5",
+      "builtSha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "sha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f",
+      "builtSha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/3794-6cecce02b123eb1f.js",
+      "sha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42",
+      "builtSha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/4941-38985bcb651a949f.js",
+      "sha256": "f2afc3fc464d973db1fd0188df1af21e28208512842e3b73e634a62a26da07c2",
+      "builtSha256": "f2afc3fc464d973db1fd0188df1af21e28208512842e3b73e634a62a26da07c2",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/334-370e506a88d7c13c.js",
+      "sha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04",
+      "builtSha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "sha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+      "builtSha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/7268-d33de5f6d694fa5a.js",
+      "sha256": "b47f200b13aff37e5d621a4ea86734bdb42c29682d4d5ad6044ee2045b01d65f",
+      "builtSha256": "b47f200b13aff37e5d621a4ea86734bdb42c29682d4d5ad6044ee2045b01d65f",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/3143-942bc3cc8cc317a8.js",
+      "sha256": "b5ed956f71c51b198f3040a42339051b6464d357f72fa9f8932b843762e0344b",
+      "builtSha256": "b5ed956f71c51b198f3040a42339051b6464d357f72fa9f8932b843762e0344b",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "sha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303",
+      "builtSha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/236-c0a65ce5db6684c0.js",
+      "sha256": "8889919808ae31bba55fc7ab7c5d5d50eec2fb01fbb42a7b7a40b8dd5649c32f",
+      "builtSha256": "8889919808ae31bba55fc7ab7c5d5d50eec2fb01fbb42a7b7a40b8dd5649c32f",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/8234-5d751e5816453093.js",
+      "sha256": "7d5eae4d39eca3457cbd8e268838087f804aceaf015ce0b284a00a41d64bcfc5",
+      "builtSha256": "7d5eae4d39eca3457cbd8e268838087f804aceaf015ce0b284a00a41d64bcfc5",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/7178-8a8048d2f1076f41.js",
+      "sha256": "f1a0599dbf47b06ddf578cf084826591b5f4b53d0e4062cfbd0667cbbda7b4bd",
+      "builtSha256": "f1a0599dbf47b06ddf578cf084826591b5f4b53d0e4062cfbd0667cbbda7b4bd",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/366-c64118e3f43d0dc6.js",
+      "sha256": "aea480f86e2a46efd6a029bae3b64dd4c31b0ee90d78e323488699c0d629d5d7",
+      "builtSha256": "aea480f86e2a46efd6a029bae3b64dd4c31b0ee90d78e323488699c0d629d5d7",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/49-3535b09b6e5c79c7.js",
+      "sha256": "0daaaa1f73916e8f24d857bd19bd296ef654b1081bb408cd5f88dd63bc5d143d",
+      "builtSha256": "0daaaa1f73916e8f24d857bd19bd296ef654b1081bb408cd5f88dd63bc5d143d",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/3013-63a46e0b0cf7fb3b.js",
+      "sha256": "d08fbbd362d8e8779df8cacb68603b860a0abeada51b72e233a810ee50bc92f7",
+      "builtSha256": "d08fbbd362d8e8779df8cacb68603b860a0abeada51b72e233a810ee50bc92f7",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/5821-5523530d2ba44d50.js",
+      "sha256": "33886a57b11b4ace6add30a24dd47855cb781144294fb6ca107d14faed40978d",
+      "builtSha256": "33886a57b11b4ace6add30a24dd47855cb781144294fb6ca107d14faed40978d",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/8355-0040066feca50cf4.js",
+      "sha256": "3b411d62186a0bee60c361ef21a4b91b9b73b0936976fdc25a0ccb013d6ffc64",
+      "builtSha256": "3b411d62186a0bee60c361ef21a4b91b9b73b0936976fdc25a0ccb013d6ffc64",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/7555-fffbd3262df775d9.js",
+      "sha256": "8c7c34a7e354a20a599923bf2470db4925bfea75d35a4ad0ad88f06890bf6130",
+      "builtSha256": "8c7c34a7e354a20a599923bf2470db4925bfea75d35a4ad0ad88f06890bf6130",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/3681-1f49ff8c20467be8.js",
+      "sha256": "1aad88f1bdad6e531ed7c802cc2411009873de49f2bb50847533641a8cac6e96",
+      "builtSha256": "1aad88f1bdad6e531ed7c802cc2411009873de49f2bb50847533641a8cac6e96",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/3549-bdf899aafc7e5fe7.js",
+      "sha256": "e844e0d05ec843a525d189594fa493b7b9130ee969225aa2e5d3c072c8dff455",
+      "builtSha256": "e844e0d05ec843a525d189594fa493b7b9130ee969225aa2e5d3c072c8dff455",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/8426-c613da5c6f24cfd1.js",
+      "sha256": "074a8bbdf011d2469c749bec90c229f29ba60274790dfdcc304c48fe2da26224",
+      "builtSha256": "074a8bbdf011d2469c749bec90c229f29ba60274790dfdcc304c48fe2da26224",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/9131-3f576e6f62fcdae1.js",
+      "sha256": "c90928d1150f7abf442abec18c3c4e6487ad34cb4fa43b53622d8d1eed85d3cc",
+      "builtSha256": "c90928d1150f7abf442abec18c3c4e6487ad34cb4fa43b53622d8d1eed85d3cc",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/7497-e844d77b7e94d710.js",
+      "sha256": "3e1b4fee8cf4f1b959cf9563aac35a6d1cf16053acc94601f7d1ecc687729923",
+      "builtSha256": "3e1b4fee8cf4f1b959cf9563aac35a6d1cf16053acc94601f7d1ecc687729923",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/89-d2a0d904980f1f21.js",
+      "sha256": "7b75d51ee1f9f45489fd0df5587b332f48b83cb8036254d366895c409fa891ce",
+      "builtSha256": "7b75d51ee1f9f45489fd0df5587b332f48b83cb8036254d366895c409fa891ce",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/1352-b0b09d5f1c6ef373.js",
+      "sha256": "2294e05c1ce9ba482b9328c167ee0ea070def3356fb2d938999d94670a7d8c43",
+      "builtSha256": "2294e05c1ce9ba482b9328c167ee0ea070def3356fb2d938999d94670a7d8c43",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/app/page-9fe68895b92e4fe5.js",
+      "sha256": "e168c78363c240a1785458999afb592366930abe0cc7a2fa15bd4d3541f742da",
+      "builtSha256": "e168c78363c240a1785458999afb592366930abe0cc7a2fa15bd4d3541f742da",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/9123-a658c9ad25ac228b.js",
+      "sha256": "80de0df562dd64bcc41eb8e656e536e063beacd5d2c47a2a9f6ea8c5a99b6f3f",
+      "builtSha256": "80de0df562dd64bcc41eb8e656e536e063beacd5d2c47a2a9f6ea8c5a99b6f3f",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/84-fac66f2a5ef0339b.js",
+      "sha256": "3e05044d9b03a1d7b3720f44d89f2d4f6299e571983ccc7340404f5ac8b7c9e1",
+      "builtSha256": "3e05044d9b03a1d7b3720f44d89f2d4f6299e571983ccc7340404f5ac8b7c9e1",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/3234-7bf357212b3f4dbc.js",
+      "sha256": "118fb1039d41af590142697d15c3ffade884c8518cc7a927e2b28c6a05e4708e",
+      "builtSha256": "118fb1039d41af590142697d15c3ffade884c8518cc7a927e2b28c6a05e4708e",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/3663.1754f2a9509768e9.js",
+      "sha256": "a3f7d72f1e8259a8cc9de77d361c2f5bf7a85ebe6a70b5bed7ebacb793afd081",
+      "builtSha256": "a3f7d72f1e8259a8cc9de77d361c2f5bf7a85ebe6a70b5bed7ebacb793afd081",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/6709.6a1e78a64c373f9a.js",
+      "sha256": "16966cfc37b29b20715ddac77ab2c991821183f70c16531ddd04fd0b46fadcac",
+      "builtSha256": "16966cfc37b29b20715ddac77ab2c991821183f70c16531ddd04fd0b46fadcac",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/2478-c5af2a6210c901b2.js",
+      "sha256": "6f83d3f97ab604d7d025f2a0db073f30ee5258a9814fe711c1be2f2c752d3b2e",
+      "builtSha256": "6f83d3f97ab604d7d025f2a0db073f30ee5258a9814fe711c1be2f2c752d3b2e",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/5772-ddd18c0d4b7715e5.js",
+      "sha256": "57650f80c624bc13bdf76a7fc29504847558e468de88ba3b24154959e944a740",
+      "builtSha256": "57650f80c624bc13bdf76a7fc29504847558e468de88ba3b24154959e944a740",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/6001-966fd0a56b6ce9bf.js",
+      "sha256": "ff996c1a2f826bda9e621ec9cd1c106c2733f9fd6701fc5bdb4eec8dd4f33b58",
+      "builtSha256": "ff996c1a2f826bda9e621ec9cd1c106c2733f9fd6701fc5bdb4eec8dd4f33b58",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/5565-73d9b42521fb4b2c.js",
+      "sha256": "6b76a781b0b34c1279a8f58e037f591beb013433aa2bf5a933ece9e7e352ef72",
+      "builtSha256": "6b76a781b0b34c1279a8f58e037f591beb013433aa2bf5a933ece9e7e352ef72",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/5803-29960c7239e27d59.js",
+      "sha256": "ba8f4c297e8b179f38c325390023d17b77d4cde4ffc86c7d4565fb3db830bc2f",
+      "builtSha256": "ba8f4c297e8b179f38c325390023d17b77d4cde4ffc86c7d4565fb3db830bc2f",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/2633-bf22934bf35404c0.js",
+      "sha256": "ca16f5425f8dd9c2775d43049b1dd3b2f672c83d37ff820c34ae424f2a44661d",
+      "builtSha256": "ca16f5425f8dd9c2775d43049b1dd3b2f672c83d37ff820c34ae424f2a44661d",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/416-985e00d8e8a91627.js",
+      "sha256": "34c0ba184c35ca4090daef525693b1a4c6f09a6405eca7f2c83a18e5423dd8c2",
+      "builtSha256": "34c0ba184c35ca4090daef525693b1a4c6f09a6405eca7f2c83a18e5423dd8c2",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/262-c3a9fb41e4295c21.js",
+      "sha256": "46cabfb7d0289a51e2487aa689e53f491cbb836e8e4e00508b83f83ea992a382",
+      "builtSha256": "46cabfb7d0289a51e2487aa689e53f491cbb836e8e4e00508b83f83ea992a382",
+      "matches": true
+    },
+    {
+      "viewport": "touch-390",
+      "path": "/_next/static/chunks/1073-d0f5d5656604a1a8.js",
+      "sha256": "fe7c71a841855ffc356154276af54cd0f1f843a1ebcb43897db4cd033e0a7866",
+      "builtSha256": "fe7c71a841855ffc356154276af54cd0f1f843a1ebcb43897db4cd033e0a7866",
+      "matches": true
+    }
+  ],
+  "sourceBefore": {
+    "app/game/GameClient.tsx": "e75feeb4927c83e0303e2061ef2b4b903cb5d30d11249ec44c4b86b38e9848b8",
+    "app/game/CampaignMainMenu.tsx": "1956255b5ec9b7da82c40960ba39d9297494f6c7bd73a5bf31b82626dda3a7a5",
+    "app/game/ClanWarPanelV85.tsx": "8b27b013c6be6b7c57669cdf3dadebbc297a5e3d694c26667f0c639130ebd5c0",
+    "app/game/ClanWarBibleV6Panel.tsx": "044ce84505e176fc5fb696b47393cb0cd06f43f2fccb7d795ed2a0a114073c95",
+    "app/game/ClanWarOperationsV115.tsx": "f2365fc0198f4f82077d100c2b998c834f4844f2577bbd8e4507a8fbdfae9fbc",
+    "app/game/ClanWarHeroActionV116.tsx": "d64fb12969247eeaf7b1ab6f5a1e9aa6fff85b530c6b9895005f304e83f3cb75",
+    "app/game/systems/clanWarHeroActionV116.ts": "9bfeb754b723523c5a9248e659e0d56c6bb94319633c8e12cb649ea482c3c05f",
+    "app/game/systems/clanWarHeroContractV116.ts": "8be591c8c89336549796676d80fe45f8b3fdd410e79c5bd6094cf37e492a85ac",
+    "app/game/HuntCanvas.tsx": "aaa8d923bb1215f2246f46bda3b44c196c9d16d73a3b47672186499627e9b99c",
+    "app/game/useMenuGamepad.ts": "602879e33e5c0ecd1ceba063e28ce9c7c82e8a36e54d9d87f7f0e2f7d589cd35",
+    "app/game/ClanWarPanelV85.module.css": "2f1ca2389b30a44edf5a38250f693f71728e6554f817e621d2b93a0bb61756d2",
+    "app/game/ClanWarOperationsV115.module.css": "ead0d04d9abd74133a5090a78a356d25f9500209fc0bb961ef5cfc1bbb5a93ae",
+    "app/game/ClanWarCommandOverlay.tsx": "4955f98ea5ed13fcc9fa0ddca346908e91f7d178fa4aa0572aac960ee2f31757",
+    "app/game/ClanWarCommandOverlay.module.css": "7df6246a2f257e9f351e27f287dc1b64ac3c779f2fc6eabbde601811f03ea99d",
+    "app/game/ClanWarHeroActionV116.module.css": "ebd73ebb6d987c034be16395c604b111c5d2864565c08b93b5db89b1ad758cb1",
+    "app/game/ClanWarConsoleArt.tsx": "7f4d9caca54acf37bf80d71bba0578c37a0085d3dc79058b296de603390ed7c6",
+    "app/game/ClanWarConsoleArt.module.css": "12211ea0b976f40d5e1d3f85ee8925d988ad01baea3849805687c510f7590f60",
+    "app/game/data/clanWarConsoleArt.json": "73340434114d9249fe13279906e8066bee249a53b4c9b7923b5866371104dc1c",
+    "app/game/systems/clanWarConsoleArt.ts": "0014b0d7287dea0fc4a52a02042639955212f4aea60d1eefdebab238946c7b4a"
+  },
+  "buildIdBefore": "STBgfmPuSF8Xv0qnHh_en",
+  "origin": "http://127.0.0.1:33951",
+  "browserVersion": "158.0.8127.36",
+  "failure": {
+    "message": "touch-390/forces: modal escapes viewport",
+    "stack": "AssertionError [ERR_ASSERTION]: touch-390/forces: modal escapes viewport\n    at assertLayout (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-clan-war-command-20261202.mjs:140:10)\n    at async commandConsoleRoute (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-clan-war-command-20261202.mjs:203:21)\n    at async mobileCommandRoutes (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-clan-war-command-20261202.mjs:253:4)\n    at async file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-clan-war-command-20261202.mjs:372:2"
+  }
+}

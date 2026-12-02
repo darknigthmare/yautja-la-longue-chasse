@@ -1,0 +1,20 @@
+{
+  "schema": "yautja.clan-war.hero-gameclient-fixture.20261202",
+  "sourceCommit": "0a56eb56ed0a59a531c86ce228523ef9488e6b88",
+  "sourcePath": "production/crew-dialogue-20261109/qa/native/attempt-1/initial-agreement.json",
+  "sourceBlob": "bdb009d0c13db5b45cd19fe19338f8b73a8619b3",
+  "declaredPrerequisites": [
+    "Historical B05 adult Blooded QA profile",
+    "Clan ship already aboard in hangar",
+    "Original inventory/loadout and progression from the existing fixture"
+  ],
+  "campaignFixturePlayedEndToEnd": false,
+  "missionResultInjected": false,
+  "sourceTeamId": "W115-TEAM-02",
+  "sourceUnitId": "W3-U02",
+  "forgeRegion": "W3-KR05",
+  "forgeTargetId": "W3-K25",
+  "expectedTemplateMissionId": "volcano-bad-blood",
+  "scope": "Real production Next menu, GameClient and physical council route. Input ownership, native pause and host settings; no complete raid victory, physical gamepad or human art certification.",
+  "integrationBaseline": "d91e993d940d5bdf89a2d7dc09fa31d74d281aa8"
+}

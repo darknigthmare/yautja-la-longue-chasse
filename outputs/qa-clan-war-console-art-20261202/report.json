@@ -1,0 +1,129 @@
+{
+  "schema": "yautja.clan-war-console-art-check.v1",
+  "status": "PASS",
+  "sourceBaseCommit": "d6769303a07b81a4012b6baf1f7ef8f1432f94c7",
+  "assetCount": 6,
+  "totalNativeBytes": 1067652,
+  "newBinaryFiles": 0,
+  "nativeBytesUnchanged": true,
+  "humanArtApprovalRecorded": false,
+  "canonicalOneToOneCertified": false,
+  "scope": "Native binary identity, source role, dimensions, alpha and source-manifest consistency only. In-menu layout and interaction require separate browser evidence.",
+  "entries": [
+    {
+      "id": "council-room",
+      "path": "public/game/clan-ship/interiors/conseil-v1.webp",
+      "bytes": 253562,
+      "gitBlob": "edf6e600d69527228782825a3dc18d6c22c6bf29",
+      "sha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1",
+      "width": 1440,
+      "height": 800,
+      "alpha": null
+    },
+    {
+      "id": "council-table",
+      "path": "public/game/clan-ship/props/council-table-v1.webp",
+      "bytes": 144870,
+      "gitBlob": "7b56f261d66c75c7b478040c2fdb6dc99c08fe1f",
+      "sha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a",
+      "width": 1024,
+      "height": 614,
+      "alpha": {
+        "threshold": 16,
+        "visiblePixels": 212238,
+        "transparentPixels": 408495,
+        "edgeVisiblePixels": 0,
+        "bounds": [
+          34,
+          122,
+          957,
+          351
+        ]
+      }
+    },
+    {
+      "id": "archive-terminal",
+      "path": "public/game/clan-ship/props/archive-terminal-v1.webp",
+      "bytes": 144098,
+      "gitBlob": "ae0b6fa29dadfe62134e2c679a661fec31053cb9",
+      "sha256": "a8f2e997c3b1c5023f703dfa8f8b5c678387a14f66a7943e9ab7cef406bb767b",
+      "width": 533,
+      "height": 1024,
+      "alpha": {
+        "threshold": 16,
+        "visiblePixels": 234910,
+        "transparentPixels": 303894,
+        "edgeVisiblePixels": 0,
+        "bounds": [
+          70,
+          29,
+          395,
+          969
+        ]
+      }
+    },
+    {
+      "id": "berth-console",
+      "path": "public/game/clan-ship/props/berth-console-v1.webp",
+      "bytes": 174630,
+      "gitBlob": "998391edfd7afa386c379116fb97f02a46c51e42",
+      "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7",
+      "width": 1024,
+      "height": 614,
+      "alpha": {
+        "threshold": 16,
+        "visiblePixels": 275961,
+        "transparentPixels": 342403,
+        "edgeVisiblePixels": 0,
+        "bounds": [
+          34,
+          93,
+          961,
+          453
+        ]
+      }
+    },
+    {
+      "id": "armory-rack",
+      "path": "public/game/clan-ship/props/armory-rack-v1.webp",
+      "bytes": 213156,
+      "gitBlob": "5f645fc544bb266015733e6c889c3bfb8e192b7f",
+      "sha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae",
+      "width": 1024,
+      "height": 614,
+      "alpha": {
+        "threshold": 16,
+        "visiblePixels": 359227,
+        "transparentPixels": 261901,
+        "edgeVisiblePixels": 0,
+        "bounds": [
+          59,
+          14,
+          906,
+          575
+        ]
+      }
+    },
+    {
+      "id": "medical-bed",
+      "path": "public/game/clan-ship/props/medical-bed-v1.webp",
+      "bytes": 137336,
+      "gitBlob": "878c3513dec0c327367d90f21c501c4813d556eb",
+      "sha256": "b291617187af6d05b33fd8740621ede91d1856b9058db85ca0cc17847026de0f",
+      "width": 1024,
+      "height": 538,
+      "alpha": {
+        "threshold": 16,
+        "visiblePixels": 205998,
+        "transparentPixels": 334995,
+        "edgeVisiblePixels": 0,
+        "bounds": [
+          24,
+          101,
+          977,
+          333
+        ]
+      }
+    }
+  ]
+}
