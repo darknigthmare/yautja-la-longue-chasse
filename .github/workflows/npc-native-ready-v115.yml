@@ -1,0 +1,93 @@
+name: NPC V115 · Verify prepared native delivery
+on:
+  push:
+    branches: [codex/npc-verify-native-ready-20261202]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout the exact prepared delivery
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 40084b0adfc1fd87ff3c3d1be53b16db8664b8ea
+          fetch-depth: 2
+          submodules: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify the signed source proof and complete retained tree
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {randomUUID} from 'node:crypto';
+          import {readNativeAssetOriginV1,nativeAssetDestinationV1} from './scripts/native-asset-origin-v1.mjs';
+          import {sourceLightOriginFixtureV89} from './scripts/vercel-native-origin-v89.mjs';
+          const source=readNativeAssetOriginV1(process.cwd());assert(source);assert.equal(source.entries.length,10003);
+          assert.equal(source.sourceCommit,'0a56eb56ed0a59a531c86ce228523ef9488e6b88');
+          const retained=source.entries.filter(entry=>!/\.(png|webp|jpg)$/i.test(entry.path));assert.equal(retained.length,601);
+          const root=path.join(process.cwd(),'work-local/v89/native-origin-fixture-'+randomUUID());
+          fs.mkdirSync(path.dirname(root),{recursive:true});
+          execFileSync('git',['clone','--no-local','--no-hardlinks','--depth','2','file://'+process.cwd(),root],{stdio:'inherit'});
+          fs.mkdirSync(path.join(root,'.next/output/static'),{recursive:true});
+          fs.cpSync(path.join(root,'public/game'),path.join(root,'.next/output/static/game'),{recursive:true});
+          fs.writeFileSync(path.join(root,'.next/routes-manifest.json'),JSON.stringify({rewrites:{afterFiles:[{source:'/game/:path*',destination:nativeAssetDestinationV1(source)}]}}));
+          const result=await sourceLightOriginFixtureV89({fixtureRoot:root,sha:'40084b0adfc1fd87ff3c3d1be53b16db8664b8ea'});
+          assert.equal(result.retainedFiles,601);assert.equal(result.verifiedOutputFiles,601);
+          assert.equal(result.generatedFilesRemoved,0);assert.equal(result.originalSourcesPreserved,true);
+          console.log(JSON.stringify(result));
+          fs.rmSync(root,{recursive:true});
+          NODE
+      - name: Verify real shared clone dissociation and failure rollback
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import os from 'node:os';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {prepareNativeGitV115} from './prepare-native-git-v115.mjs';
+          const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'npc-clone-v115-'));
+          const original=path.join(temporary,'original'),shared=path.join(temporary,'shared');
+          const git=(cwd,args)=>execFileSync('/usr/bin/git',args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+          fs.mkdirSync(original);git(original,['init','-q']);
+          git(original,['config','user.name','NPC delivery verification']);git(original,['config','user.email','npc-delivery@users.noreply.github.com']);
+          for(const file of ['scripts/native-asset-origin-v1.json','prepare-native-git-v115.mjs']){
+            const target=path.join(original,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(file,target);
+          }
+          fs.mkdirSync(path.join(original,'public/game'),{recursive:true});fs.writeFileSync(path.join(original,'public/game/fixture.txt'),'unchanged fixture');
+          git(original,['add','.']);git(original,['commit','-qm','Shared clone independence fixture']);
+          git(temporary,['clone','--shared',original,shared]);
+          const alternate=path.join(shared,'.git/objects/info/alternates'),before=fs.readFileSync(alternate);
+          assert.throws(()=>prepareNativeGitV115({root:shared,fixture:true,expectedSha:'0'.repeat(40)}),/Actual delivery HEAD/);
+          assert.deepEqual(fs.readFileSync(alternate),before);
+          const pack=path.join(shared,'.git/objects/pack'),external=path.join(temporary,'external-pack');
+          fs.renameSync(pack,external);fs.symlinkSync(external,pack,'dir');
+          assert.throws(()=>prepareNativeGitV115({root:shared,fixture:true}),/Linked object refused/);
+          assert.deepEqual(fs.readFileSync(alternate),before);fs.unlinkSync(pack);fs.renameSync(external,pack);
+          const wrapper=path.join(temporary,'commands');fs.mkdirSync(wrapper);
+          fs.writeFileSync(path.join(wrapper,'git'),'#!/bin/sh\nif [ "$1" = fsck ]; then exit 23; fi\nexec /usr/bin/git "$@"\n',{mode:0o755});
+          const previous=process.env.PATH;process.env.PATH=wrapper+path.delimiter+previous;
+          try{assert.throws(()=>prepareNativeGitV115({root:shared,fixture:true}),/fsck/);}finally{process.env.PATH=previous;}
+          assert.deepEqual(fs.readFileSync(alternate),before,'Failure must restore borrowed-object configuration');
+          assert(!fs.existsSync(alternate+'.dissociate-v115'));
+          prepareNativeGitV115({root:shared,fixture:true});assert(!fs.existsSync(alternate));
+          fs.renameSync(path.join(original,'.git/objects'),path.join(original,'.git/objects-unavailable'));
+          git(shared,['fsck','--full','--strict','--no-dangling']);assert.equal(git(shared,['show','HEAD:public/game/fixture.txt']),'unchanged fixture');
+          fs.rmSync(temporary,{recursive:true});
+          console.log('Shared clone verified without its source store; failed checks restore alternates');
+          NODE
+      - name: Install exact locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Native origin, compaction and production pipeline regressions
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/vercel-native-origin-v89.test.mjs tests/vercel-static-compaction-v87.test.mjs tests/production-pipeline-v94.test.mjs
+      - name: Build the unchanged qualified application with source-light routing
+        run: node scripts/build-production-v94.mjs
