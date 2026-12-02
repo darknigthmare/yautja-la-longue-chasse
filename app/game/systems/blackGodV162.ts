@@ -1,9 +1,9 @@
 /**
  * V162 · Black God (Level 10) : épreuve finale, statut quasi divin et sacrifice au choix.
  *
- * HORS CANON. Le canon ne prévoit pas qu'un Yautja devienne le Black Warrior (Cetanu) ; la bible du
- * projet le dit elle-même et demande d'annoncer le statut « hors canon ». Rien ici n'est présenté comme
- * canon.
+ * Le rang, l’épreuve finale et le sacrifice sont des choix propres à La Longue Chasse.
+ * La portée des sources sur le Guerrier noir est documentée dans
+ * docs/campagne/culture-yautja/RITES_ET_MEMOIRE.md.
  *
  * Source : docs/campagne/BIBLE_DE_CAMPAGNE.md
  * - « Échelle des rangs », Level 10 : « épreuve finale jouable : une chasse mythique digne du Black
@@ -43,7 +43,7 @@ export const BLACK_GOD_SOURCE_V162 = {
   document: "docs/campagne/BIBLE_DE_CAMPAGNE.md · Échelle des rangs, Seuils d’honneur, Combat du Black God",
   rank: "Level 10 · Black God : épreuve finale jouable, une chasse mythique digne du Black Warrior ; la victoire donne un statut quasi divin (hors canon, annoncé comme tel) ; ensuite, quand le joueur le décide, le sacrifice ultime : il est « réclamé » par le Black Warrior.",
   threshold: "Seuil d’honneur cumulé (proposé dans la bible) : 40 000 ; atteindre le seuil débloque l’épreuve, seule l’épreuve réussie fait monter.",
-  canon: "Black Warrior (Cetanu) : dieu de la chasse, de la mort et de l’honneur, qui « réclame » les morts honorables ; le canon ne prévoit pas qu’un Yautja le devienne.",
+  canon: "Dans la tradition du clan jouable, le Black Warrior réclame le chasseur qui choisit le sacrifice. Le nom Cetanu apparaît dans une présentation espagnole de Partida de Caza. Le rang Black God et son épilogue sont propres à La Longue Chasse.",
   prey: "La proie mythique : une Ancienne déchue qui a modifié son propre ADN ; elle tient deux reines en laisse. Une ruche devenue planète vivante et télépathe est une invention du projet.",
   heritage: "Héritage vers la partie suivante : les quatre, après le sacrifice ou une mort en hardcore.",
   epilogue: "R2-M060 · La longue chasse demeure : traverser son lieu actuel ; un dernier geste. Choix : partir, accueillir ou transmettre.",

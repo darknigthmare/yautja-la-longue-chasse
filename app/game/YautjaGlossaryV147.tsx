@@ -36,7 +36,12 @@ export default function YautjaGlossaryV147() {
       </ul>
       {archive.length > 0 && <details className={styles.rules} open={query.trim() ? true : undefined}>
         <summary>Archive de la Bible de campagne</summary>
-        <p>Les fiches d’origine conservent les variantes et les sens recensés à l’époque de leur rédaction.</p>
+        <p>Ces fiches conservent les sens attribués dans le registre V147. Le feuillet de la figurine Alpha donne à Kaail le sens de « rage ». L’équivalence entre Cetanu et le Guerrier noir figure dans une présentation commerciale espagnole de Partida de Caza. Son attribution aux romans reste à vérifier.</p>
+        <p>
+          <a href="https://www.oafe.net/blog/wp-content/uploads/2020/12/necapredalpha9.jpg" target="_blank" rel="noreferrer">Feuillet NECA de Kaail</a>
+          {" · "}
+          <a href="https://www.kaburi.es/predator-partida-de-caza.html" target="_blank" rel="noreferrer">Présentation espagnole de Partida de Caza</a>
+        </p>
         <ul className={styles.list}>
           {archive.map(entry => (
             <li key={entry.id}>

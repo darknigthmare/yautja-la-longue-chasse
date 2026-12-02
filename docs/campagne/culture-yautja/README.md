@@ -9,6 +9,10 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Choisir ce qu’un clan accepte, ce qu’un adversaire représente, ou ce qu’une mort exige | [Neuf films, scènes et contre-exemples](FILMS_ET_SCENES.md) |
 | Écrire un apprenti, une chasseuse, un vétéran, un renégat ou un Enforcer | [Jeux, romans, comics et figurines sous licence](JEUX_RECITS_ET_CLANS.md) |
 | Dessiner un visage ou une pose, animer un déplacement, enregistrer une voix | [Gestes, mouvement, jeu masqué, mandibules et voix](GESTES_ET_VOIX.md) |
+| Monter un rite à trois, faire revenir un corps, décider du sort d’un disparu | [Quatza-Rij, soins possibles, mémoire et croyances du clan](RITES_ET_MEMOIRE.md) |
+| Écrire une formation, une filiation ou l’admission d’un étranger | [Parenté, transmission et signes de famille](PARENTE_ET_TRANSMISSION.md) |
+| Rendre crédibles un dispensaire, une halte, un chenil ou une réserve de vivres | [Corps, soins, repos et compagnons](CORPS_SOINS_ET_COMPAGNONS.md) |
+| Évoquer le Premier Chasseur dans les forges, la réserve ou The PIT | [Kaail, les Amengi et la mémoire de la révolte](ALPHA_ET_AMENGI.md) |
 | Relire une quête, une réaction d’IA, une cinématique ou un crossover | [Fiche de création et cas du jeu](RELECTURE_DES_CREATIONS.md) |
 
 ## Savoir à qui appartient une coutume

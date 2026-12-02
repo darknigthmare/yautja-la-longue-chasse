@@ -360,7 +360,7 @@ Règle de la note : le rang monte avec l'histoire et la professionnalisation ; c
 | 9 | Philosopher | *(proposé)* L'épreuve de la longue mémoire (R2-M055) et un successeur formé (M054) ; le titre d'âge Ancient est reconnu à ce stade | *(proposé)* guide spirituel du clan sur le modèle du Shaman de la Lost Tribe (NECA) : visions, bénédiction des chasses et des rites, conseil aux chefs ; ouverture du mausolée et des chroniques |
 | 10 | Black God | *(proposé)* épreuve finale jouable : une chasse mythique digne du Black Warrior ; la victoire donne un statut quasi divin (hors canon, annoncé comme tel) ; ensuite, quand le joueur le décide, le sacrifice ultime : il est « réclamé » par le Black Warrior | *(proposé)* après la victoire : capacités de figure légendaire (hors canon) ; après le sacrifice : épilogue (R2-M060), masque au mausolée, héritage transmis à la partie suivante |
 
-**Repères canon.** Adjutant : second d'un Leader qui supervise les élèves (*Hunter's Planet*). Reine Mère : la « San Drad Queen Mother » tuée dans *Alien vs. Predator* (arcade, 1994). Black Warrior (*Cetanu*, « Destructeur ») : dieu de la chasse, de la mort et de l'honneur, qui « réclame » les morts honorables (*Prey*, *War*, AVP 2010) ; le canon ne prévoit pas qu'un Yautja le devienne. Adjudicator et Philosopher : aucune source canon trouvée, ce sont des rangs du projet. Elder remplace Ancient au Level 6 (décision du 5 novembre 2026) ; Ancient devient un titre d'âge reconnu au Level 9. Shaman : guide spirituel de la Lost Tribe (bio NECA).
+**Repères des œuvres et choix de campagne.** Adjutant : second d'un Leader qui supervise les élèves (*Hunter's Planet*). Reine Mère : la « San Drad Queen Mother » tuée dans *Alien vs. Predator* (arcade, 1994). Dans notre campagne, le Black Warrior réclame le chasseur au terme du sacrifice du Black God. L’équivalence du nom « Cetanu » et du Guerrier noir se retrouve dans une présentation commerciale espagnole de *Partida de Caza*. Son attribution aux romans des Perry et le sens « Destructeur » demandent encore un passage primaire précis. [Portée des sources et croyances du clan](culture-yautja/RITES_ET_MEMOIRE.md) Adjudicator et Philosopher : aucune source canon trouvée, ce sont des rangs du projet. Elder remplace Ancient au Level 6 (décision du 5 novembre 2026) ; Ancient devient un titre d'âge reconnu au Level 9. Shaman : guide spirituel de la Lost Tribe (bio NECA).
 
 **Ce que la note change dans la campagne révisée :**
 
@@ -1151,7 +1151,7 @@ Le français s’affiche dès l’ouverture des dialogues. Une annotation en car
 
 #### Repères historiques du registre V147
 
-Ce tableau conserve les choix du registre de production. Leur emploi dans le jeu suit les attestations du codex.
+Ce tableau conserve les quatorze lignes du registre historique V147 avec le sens qu’on leur attribuait à l’époque. Pour réutiliser une forme, consulter le [registre des attestations](LANGUE_YAUTJA.md). Les précisions sur [Cetanu](culture-yautja/RITES_ET_MEMOIRE.md) et [Kaail](culture-yautja/ALPHA_ET_AMENGI.md) indiquent à quelle source et à quel usage ils se rattachent.
 
 | Forme recensée | Sens attribué | Contexte prévu |
 | --- | --- | --- |
@@ -1174,7 +1174,7 @@ Ce tableau conserve les choix du registre de production. Leur emploi dans le jeu
 
 Les noms des personnages du clan, des habitants et des animaux du chenil suivent le [registre des noms yautja du projet](NOMS_YAUTJA.md). Les noms d’auteur y restent distincts des noms issus des œuvres.
 
-**Passe de vérification (6 novembre 2026) :** les 68 noms composés de la bible (clans, communautés, régions, personnages proposés) ont été comparés au dictionnaire ci-dessus. Aucun nom inventé ne reprend un mot canon ; les seuls mots canon présents sont ceux employés volontairement dans ce tableau. Dans le dépôt, le système `system-kaail` porte un mot canon (*Kaail*, « rage ») : compatible comme nom de lieu, à garder.
+**Vérification des noms, 6 novembre 2026.** Les 68 noms composés du projet ont été comparés à la recension employée à cette date. Le système `system-kaail` conserve son nom. Le feuillet de la figurine Alpha nomme le Premier Chasseur Kaail et donne à ce nom le sens de « rage ». Cette attestation est propre à l’histoire NECA. [Notice photographiée et raccord à la réserve](culture-yautja/ALPHA_ET_AMENGI.md)
 
 ### Combat du Black God : déroulé
 
