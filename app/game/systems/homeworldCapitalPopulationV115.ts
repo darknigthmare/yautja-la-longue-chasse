@@ -41,7 +41,7 @@ export const HOMEWORLD_CAPITAL_POSTS_V115: readonly HomeworldCapitalPostV115[] =
     variantRole: 'kennel-handler', fallbackRole: 'healer', morphId: 'classic', source: 'app/game/data/homeworldNpcAdditionsV84.json',
     work: 'Je reçois les besoins des chiens de chasse avant leur prochain départ. Le calme et le passage libre permettent aux responsables de travailler auprès d’eux.' },
   { id: 'capital-v115:slums-mechanic', label: 'Mécanicienne · Cour des Forges Basses', levelId: '-1A', districtId: 'undercity',
-    point: { x: 4150, y: 3000 }, approach: { x: 4080, y: 3000 }, origin: 'Cour des Forges Basses', status: 'local-workstation',
+    point: { x: 4150, y: 2980 }, approach: { x: 4080, y: 2980 }, origin: 'Cour des Forges Basses', status: 'local-workstation',
     variantRole: 'tribe-slums-mechanic', fallbackRole: 'artisan', morphId: 'huntress', source: tribes,
     work: 'Je travaille à la Cour des Forges Basses. Je relève les pièces à reprendre pour les passerelles et les équipements de ces rues basses. La cour de maintenance laisse les charges et les accès dégagés.' },
   { id: 'capital-v115:slums-trader', label: 'Négociant · Cour des Forges Basses', levelId: '-1A', districtId: 'undercity',
@@ -61,7 +61,7 @@ export const HOMEWORLD_CAPITAL_POSTS_V115: readonly HomeworldCapitalPostV115[] =
     variantRole: 'tribe-darkjungle-botanist', fallbackRole: 'healer', morphId: 'classic', source: tribes,
     work: 'Je viens du Refuge des Veilleurs, dans les cavernes boisées. J’échange ici les observations de notre pépinière et les besoins des cultures souterraines, puis rapporte ces relevés au refuge. Ce lieu public des galeries reste distinct de notre communauté.' },
   { id: 'capital-v115:watchers-guide', label: 'Guide en visite · Refuge des Veilleurs', levelId: '-1C', districtId: 'convoy-works',
-    point: { x: 2521.221641027005, y: 4217.810704860716 }, approach: { x: 2591.221641027005, y: 4217.810704860716 }, origin: 'Refuge des Veilleurs', status: 'professional-visitor',
+    point: { x: 2441.221641027005, y: 4157.810704860716 }, approach: { x: 2371.221641027005, y: 4157.810704860716 }, origin: 'Refuge des Veilleurs', status: 'professional-visitor',
     variantRole: 'tribe-darkjungle-guide', fallbackRole: 'courier', morphId: 'classic', source: tribes,
     work: 'Je viens du Refuge des Veilleurs préparer un retour par les galeries avec les équipes des convois. Je vérifie les accès publics et les consignes du trajet avant de rentrer. Notre refuge souterrain n’est pas le poste de la réserve.' },
 ];
