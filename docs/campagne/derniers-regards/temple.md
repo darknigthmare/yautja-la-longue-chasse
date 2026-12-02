@@ -374,11 +374,11 @@ Preuve retenue · **Le retour aux quatre traces**. Un coup répond derrière le 
 
 ### Ce que le masque a enregistré
 
-1. Sous Odrek, un second grimpeur croise les jambes autour de la corde. Il ôte son masque et l’accroche à un anneau du harnais d’Odrek.
+1. Sous Odrek, le second grimpeur tente de passer la tête entre la corde et la paroi. Le rebord de sa visière bute deux fois. Il l’ôte, la pend au crochet droit du harnais d’Odrek et repasse l’épaule dans le creux.
 2. Deux coups montent de la paroi. Odrek rend volontairement de la corde à travers sa main ouverte. L’autre grimpeur atteint un rebord strié de blanc.
 3. La résine cède sous Odrek. Dans le champ qui bascule, l’autre grimpeur atteint l’entaille en V. Il s’y engage à quatre pattes avant que l’optique ne heurte la paroi.
 
-**Indice au retrait du masque.** Deux masques sur une même corde ne prouvent qu’une seule chute. Une sortie reste à explorer.
+**Indice au retrait du masque.** La sangle d’Odrek est rompue. Son compagnon avait déjà gagné le rebord lorsque l’image a basculé. Deux places restent vides. Vaï reprend la corde à l’endroit du choc pendant qu’Erl cherche une sortie sur le côté.
 
 ### Enquête et dénouements
 
@@ -390,7 +390,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Odrek change de tresse | Le second grimpeur y accroche le sien | Le maître du rappel envoie deux visières
 
-Preuve retenue · **Le second grimpeur y accroche le sien**. Le crochet droit reste dans l’image pendant toute la descente et retient les deux sangles.
+Preuve retenue · **Le second grimpeur y accroche le sien**. Au décrochement de la paroi, le compagnon passe sa visière au crochet droit. En retournant le harnais, Vaï trouve la dragonne d’Odrek sur l’autre crochet. La sangle de tempe, elle, a cédé.
 
 **2. Descendre.** À quelle halte Odrek a-t-il donné assez de corde au grimpeur ?
 
@@ -406,13 +406,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 La cheminée lisse | La rigole de résine | L’entaille en V
 
-Preuve retenue · **L’entaille en V**. Dans l’abri, deux griffures rejoignent un glyphe de navire avec une date de départ. Erl pourra demander aux veilleurs du bord qui portait ce signe. La trace s’arrête ici.
+Preuve retenue · **L’entaille en V**. Dans l’abri, deux griffures rejoignent un glyphe de navire et une date de départ. Erl reconnaît le signe du bord où elle montait la garde. La date lui indique quels veilleurs interroger. Aucune marque personnelle n’accompagne le glyphe.
 
 > Vaï — Regarde sa main ouverte. Il lui donnait de la longueur.
 
-**Issue 1 · Rapporter les deux masques à la famille.** Erl enveloppe les deux masques séparément. Les siens reconnaîtront celui d’Odrek. À bord, elle présentera l’autre aux grimpeurs de cette veille pour en trouver le porteur. Souvenir inscrit au mémorial · *Nœud des deux grimpeurs*.
+**Issue 1 · Porter les deux masques à bord avec Erl.** Erl prend le masque d’Odrek. Tu portes l’autre, enveloppé à part, jusqu’aux veilleurs du vaisseau dont elle a reconnu le signe. Erl leur montre les deux griffures et demande qui est remonté à cette date. Au puits, Vaï poursuit la recherche sous la paroi qui a cédé. Souvenir inscrit au mémorial · *Nœud des deux grimpeurs*.
 
-**Issue 2 · Déposer le masque vide à l’abri.** Dans l’abri réservé à la cohorte, Vaï ferme le masque vide dans la niche des agrès. Une tablette de clan porte la route du navire. Erl reprend celui d’Odrek. Son compagnon pourra réclamer le sien. Souvenir inscrit au mémorial · *Empreinte du V de sortie*.
+**Issue 2 · Garder le second masque au relais de la cohorte.** Erl part avec le masque d’Odrek suivre la piste du navire. Tu confies l’autre à Vaï, qui le ferme dans la niche de la cohorte et prend le premier tour de veille. Si le grimpeur revient par le V, il trouvera Vaï et sa visière au même relais. Tu reprends la recherche sous la paroi. Souvenir inscrit au mémorial · *Empreinte du V de sortie*.
 
 ### Mise en scène et production
 
@@ -424,6 +424,7 @@ Preuve retenue · **L’entaille en V**. Dans l’abri, deux griffures rejoignen
 - Deux masques, une seule lentille tachée
 - Ancre de rappel et rebord crayeux
 - Dragonne de rétention et sangle de tempe rompue
+- Glyphe de navire incisé à hauteur du rebord
 
 **Animations à produire**
 
@@ -433,7 +434,7 @@ Preuve retenue · **L’entaille en V**. Dans l’abri, deux griffures rejoignen
 
 **Partition sonore.** Deux coups de pied sur paroi, glissement continu de corde, craquement bref de résine.
 
-**Prochaine scène de terrain.** Distinguer les deux crochets et le rebord blanc. Montrer la sangle de tempe rompue et la dragonne qui retient la visière après le choc. Synchroniser la corde rendue avec la traversée du second grimpeur. À l’abri de la cohorte, faire lire la marque de départ du navire et montrer le fermoir de la niche si l’on y laisse la visière vide.
+**Prochaine scène de terrain.** Montrer pourquoi la visière gêne le passage, son transfert au crochet droit et la dragonne d’Odrek sur le second crochet. Pendant qu’Erl suit la piste du navire, garder Vaï ou le joueur en recherche sous la paroi.
 
 ## 40 · Le nom qu’on emporte dehors
 

@@ -16,10 +16,10 @@ Pour comparer un verdict à d’autres clans, consulter le [référentiel cultur
 | --- | --- |
 | 01 · La quatrième litière | Reconnaître le signal du serre-file, dégager Ulya et lui laisser reprendre sa marque de vivante ou confier le nœud de Teïr aux siens. |
 | 02 · Le reflet qui buvait | Suivre la dérivation de Dhek à travers deux niveaux d’eau. Le geste des gourdes à son crochet dit si les porteurs lui rendent leur confiance. |
-| 03 · Un perchoir pour deux | La cassure du bois précède l’impact de l’aile. Le planeur qui protège son jeune ne doit aucune prise au compagnon d’Ashka. |
+| 03 · Un perchoir pour deux | Le bois casse avant l’arrivée de la femelle. Oru retire le sifflet, laisse libre l’approche du jeune et reprend Ashka avec les siens. La plume trouvée dans la cassure ne lui vaut aucune chasse. |
 | 04 · À marée renversée | Ramener le pilote vivant, reconnaître à la quille son signal et rendre le corps de Vrohn aux siens depuis le quai. |
 | 05 · Une pierre à son nom | Reconnaître une marque de tailleur laissée du vivant de Serr. Sa sœur dispose d’un point de départ pour ses recherches, même si personne ne l’a revu. |
-| 06 · Le baobab aux deux marques | Le gabarit inversé disculpe Hekar avant le duel. Vess prend en charge le corps. La riposte vise le pilleur pendant son nouvel assaut. Si sa lame tombe, le joueur rengaine. Mara et le troupeau restent hors du défi. |
+| 06 · Le baobab aux deux marques | Le gabarit inversé disculpe Hekar. Vess ramène son frère. La conductrice et la manche se voient dans deux champs distincts. Seul le porteur du gabarit lève la lame au dépôt. Les deux issues se séparent à l’ouverture de sa garde. Mara décide du moment où elle appelle. |
 | 07 · Le batelier sans ombre | Les neuf gouttes dénoncent le leurre vocal. La toux irrégulière mène à Khé. Elle récupère son équipement et décide de l’usage de sa voix enregistrée. |
 | 08 · La dent d’acier | Le signe de Tarvek désigne le véritable propriétaire. Rolk peut céder sa prise dans le cercle ou la remettre aux aînés. Éda indique le lieu du vol depuis sa scierie. Dans les deux issues, les aînés gardent à examiner le coup porté à Tarvek. |
 | 09 · Midi des deux soleils | Khur lit le rail et son reflet, puis ramène Osha et son harnais. La technicienne choisit le passage de son équipe. |
@@ -27,7 +27,7 @@ Pour comparer un verdict à d’autres clans, consulter le [référentiel cultur
 | 11 · Le parachute recousu | Éprouver sous charge les trois points de Maï. Urkev prend soin du corps de Valek et tourne le dos à la piste de la couturière. |
 | 12 · Le gué à rebours | Retrouver le passage ouvert par Vassa. Le gardien écarte sa barrière et les évadés choisissent leur traversée. Le troupeau garde la sienne. |
 | 13 · Les deux rives d’une dette | Établir jusqu’à quel pas Tharek a tenu le passage. Les deux rives reprennent sa promesse par un nœud partagé ou deux moitiés du contrepoids. |
-| 14 · La marche sous le lac | Distinguer un grimpeur de ses trois reflets et remettre son masque à Shor vivant. Il peut transmettre lui-même le signe aux plongeurs. |
+| 14 · La marche sous le lac | La boucle ancienne indique où chercher. La corde immobilisée transmet la réponse de Shor. Il reprend sa visière avant de gagner le quai ou de prêter sa main à Erna sur le trajet du refuge. |
 | 15 · Celui qui portait le crochet | Neri reconnaît son ouvrage par l’empreinte. Rapprocher la prise du premier accrochage permet de la restituer ou de la réserver à la meute. |
 | 16 · La marche que l’on remonte | Retrouver la sangle déplacée par Athal pour laisser passer le blessé. Les porteurs peuvent en garder la trace ou transmettre la prise de main. |
 | 17 · L’œuf de pierre | La cassure et son timbre distinguent le moulage de l’objet demeuré derrière la grille. Yev peut retrouver sa place à la relève. Le Blooding exige encore sa propre épreuve. |
@@ -52,7 +52,7 @@ Pour comparer un verdict à d’autres clans, consulter le [référentiel cultur
 | 36 · La voix qui descend de la crête | La même coupure sonore revient sur deux pavillons. La plaque trouvée sous l’un d’eux ouvre une piste. Seule une recherche sur la crête pourra en identifier le porteur. |
 | 37 · La dent manquante du contrepoids | Préserver la difficulté de la descente. Rhi peut montrer l’appui qu’elle a taillé. Chaque jeune garde le franchissement à accomplir par ses propres prises. |
 | 38 · La coque sans ombre | Suivre l’ombre jusqu’au retour scellé, puis maintenir la veille de Shedra. Les aspirants s’exercent du côté protégé de la galerie. |
-| 39 · L’ancre qui rend la corde | Deux masques au même harnais et une route de sortie laissent deux porteurs à rechercher. Le clan garde l’équipement à bord ou dans une niche réservée à la cohorte. |
+| 39 · L’ancre qui rend la corde | Les visières étaient retenues par deux crochets. Le glyphe du navire et la date donnent à Erl une piste. Vaï ou le joueur poursuit la recherche sous la paroi. Le lieu de garde de chaque masque reste connu. |
 | 40 · Le nom qu’on emporte dehors | Le portage et la garde de la porte ont chacun leur témoin. Dhelka revient aux gardiens. Rel décide comment transmettre sa part du passage aux jeunes. |
 
 ## Pour l’animation, le son et le contrôle en jeu

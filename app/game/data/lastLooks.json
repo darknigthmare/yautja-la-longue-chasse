@@ -172,7 +172,7 @@
     "title": "Un perchoir pour deux",
     "site": "Chaîne des Orages · Ponts des Trois Vents",
     "sector": "homeworld",
-    "discovery": "Sous le perchoir fendu, Ashka porte encore son masque. Oru te tend le lien où il comptait nouer la plume du planeur après l’avoir tué. La plume est déjà là, coincée dans la fente. Avant d’accepter cette chasse, tu reprends le regard d’Ashka.",
+    "discovery": "Sous le perchoir fendu, les guetteurs ont enveloppé le corps d’Ashka. Oru tient son lien de chasse ouvert devant une plume qui dépasse du bois cassé. Il voulait la nouer après avoir abattu le planeur. Avant de partir sur la piste de l’adulte, il te laisse soulever le biomasque de sa compagne.",
     "owner": "Ashka, veilleuse de crête",
     "cast": [
       "Oru, guetteur au bras en écharpe",
@@ -180,10 +180,10 @@
     ],
     "memory": [
       "À travers la visière, un adulte plane vers le poteau au moment où un sifflet retentit. Son ombre couvre le nid.",
-      "Ashka regarde Oru. Le sifflet pend à son bras blessé, pris dans la corde du pont. Chaque rafale tire sur le cordon.",
+      "Ashka regarde Oru. Le sifflet pend à son bras blessé. Une rafale tend son cordon, pris dans la corde du pont, et tourne l’embouchure face au vent. La note retentit de nouveau.",
       "Le bois casse avant que l’aile n’atteigne le perchoir. Sous l’extrémité tombée, une petite aile bat deux fois."
     ],
-    "clue": "Le craquement précède le passage de l’aile. Le sifflet d’Oru rappelle la femelle au pont et une aile plus petite bat toujours sous le bois.",
+    "clue": "Le bois casse avant l’arrivée de l’aile. Au pont, la femelle vire vers le nid au son du sifflet. Sous le bois, une aile plus petite bat encore. Oru attend de savoir sur quelle piste porter ses lames.",
     "steps": [
       {
         "verb": "Écouter",
@@ -205,7 +205,7 @@
           "La bague de la femelle"
         ],
         "correct": 1,
-        "feedback": "Le cordon se tend avant chaque retour de l’adulte."
+        "feedback": "Le sifflet décroché se tait. La femelle fait un passage au-dessus du petit, puis se pose sur la crête tant qu’Oru reste près du nid."
       },
       {
         "verb": "Soulever",
@@ -216,18 +216,18 @@
           "La fourche du nid"
         ],
         "correct": 1,
-        "feedback": "Le mouvement du petit soulève seulement la pointe tombée."
+        "feedback": "Tu soutiens la pointe. Le petit se dégage et se tasse au fond du nid. Oru replie ses lames et recule avec toi. Alors seulement, l’adulte redescend."
       }
     ],
     "endings": [
       {
         "action": "Rendre la plume au nid",
-        "result": "Tu couches la plume sur le bord du nid. Oru regarde le petit rejoindre la femelle. Il reprend son lien vide et détache de la corde le reste du cordon qui la rappelait.",
+        "result": "Quand la femelle repart vers la crête, tu déposes la plume au bord du nid et te retires. Oru passe son lien vide autour de la toile d’Ashka. Les guetteurs la ramènent avec son masque.",
         "reward": "Lien de chasse laissé vide"
       },
       {
         "action": "Conserver le bois rompu",
-        "result": "Tu apportes à la halte le bois qui a cédé sous Ashka. Oru en écarte les fibres devant les jeunes du guet. Ils dressent le prochain perchoir hors du pont, loin du nid.",
+        "result": "Tu remets le masque d’Ashka aux guetteurs qui la portent et tu rapportes le bois rompu. À la halte, Oru en écarte les fibres devant les jeunes du guet. Leur prochain perchoir sera dressé de l’autre côté du pont.",
         "reward": "Éclat du premier perchoir"
       }
     ],
@@ -249,7 +249,7 @@
     "sound": "Sifflement intermittent à chaque tension du cordon. Le craquement précède nettement le froissement d’aile.",
     "dialogue": [
       "Oru — J’ai vu son ombre sur elle.",
-      "Oru — Le bois s’ouvre et elle est encore là-haut. Reprends mon lien."
+      "Oru — J’ai vu son aile. Je n’avais pas entendu le bois. Rends-moi le lien."
     ]
   },
   {
@@ -435,9 +435,9 @@
     "memory": [
       "Un éléphant vivant passe derrière un chargement de défenses sciées. Hekar abaisse sa visée jusqu’au sol. Quand il relève la tête, le porteur d’un brassard en damier tient encore le gabarit taché de peinture.",
       "Une bâche tombe du camion de queue. Sur le pare-boue, la peinture reproduit les marques du chasseur dans l’ordre inverse. Le même dessin se répète sur les ballots d’ivoire.",
-      "Dans le reflet du rétroviseur, Mara étend ses mains vides. Le porteur du brassard tire sur Hekar depuis le côté opposé."
+      "Dans le rétroviseur, Mara lève ses deux mains vides. Hors du miroir, la manche à damier passe au bord droit. Une lueur éclate plus loin. Le son du tir sature le masque et l’image bascule."
     ],
-    "clue": "Les marques peintes sèchent sur le pare-boue. Le reflet permet de séparer le pilleur de la conductrice.",
+    "clue": "La peinture inversée contredit la marque d’Hekar. Dans le premier plan, le porteur du brassard tient le gabarit. Le dernier plan montre les mains de Mara et la manche dans deux directions distinctes. L’arme reste hors champ.",
     "steps": [
       {
         "verb": "Relever",
@@ -452,36 +452,36 @@
       },
       {
         "verb": "Identifier",
-        "goal": "Sur la scène enregistrée, quel détail relie le tireur au camion des pilleurs ?",
+        "goal": "Vess suit la bordure du rétroviseur d’un doigt. À qui peux-tu rattacher le gabarit après avoir examiné le reflet et le bord du cadre ?",
         "options": [
-          "Le brassard en damier",
-          "Les mains vides dans le miroir",
-          "Le passage de l’éléphant"
+          "Au porteur du brassard aperçu avec le gabarit",
+          "À Mara, visible au volant",
+          "À la personne qui a tiré hors champ"
         ],
         "correct": 0,
-        "feedback": "Le miroir montre à la fois les mains de Mara et la manche à damier du côté opposé."
+        "feedback": "Les deux mains de Mara sont visibles dans le reflet. À droite du miroir, la manche porte le damier du premier plan. Vess sait maintenant à qui demander compte de la marque copiée."
       },
       {
         "verb": "Confronter",
-        "goal": "Au dépôt, Mara se glisse derrière la portière. Tu dégages tes lames devant l’homme au brassard. Il s’avance de lui-même et lève la sienne vers toi. À qui Hekar a-t-il eu affaire ?",
+        "goal": "Au dépôt, tu reconnais le camion et la manche au damier. Mara se tient derrière la portière. Vers qui présenter la marque d’Hekar ?",
         "options": [
-          "Le porteur de la lame levée",
-          "Le troupeau sur la berge",
-          "La conductrice du camion"
+          "Le porteur du gabarit",
+          "Le troupeau qui gagne la berge",
+          "Mara derrière la portière"
         ],
         "correct": 0,
-        "feedback": "La manche correspond à celle du tireur. Aujourd’hui encore, c’est lui qui choisit de t’affronter. Vess a déjà reconnu la contrefaçon. Le sort de son frère ne donne aucun droit de prise sur Mara."
+        "feedback": "Tu places le gabarit près des deux traits. Vess désigne le plus court, du mauvais côté. Mara recule à couvert. Le porteur te fait face. Sa main se ferme sur sa lame."
       }
     ],
     "endings": [
       {
-        "action": "Relever le défi du pilleur au nom d’Hekar",
-        "result": "Le pilleur reprend l’assaut, lame en main. Il tombe en combattant. Vess racle le faux signe sur le camion et emporte le masque de son frère. Le troupeau passe au loin.",
-        "reward": "Fragment du brassard en damier"
+        "action": "Riposter au nouvel assaut du pilleur",
+        "result": "Le pilleur revient sur toi, lame en avant. Il tombe pendant l’assaut. Vess prend le gabarit, racle le faux signe et rejoint les porteurs auprès du corps de son frère, le biomasque sur l’avant-bras. Sur la berge, le troupeau poursuit sa route.",
+        "reward": "Relevé du gabarit taché"
       },
       {
-        "action": "Accepter la reddition",
-        "result": "Le pilleur perd sa lame sous ta dernière passe. Il ouvre les mains et s’écarte. Tu replies les tiennes. Mara attend votre retrait pour appeler les siens au camion chargé d’ivoire. Vess emporte le masque et le relevé de la peinture.",
+        "action": "Rengainer devant le pilleur désarmé",
+        "result": "La lame du pilleur touche la terre. Il ouvre les mains et recule. Tes lames rentrent. Vess reprend le masque et le relevé de la peinture pour ramener Hekar aux siens. Mara attend le départ des chasseurs avant d’appeler son équipe à la radio.",
         "reward": "Relevé des marques inversées"
       }
     ],
@@ -495,7 +495,7 @@
       "Bâche de transport"
     ],
     "animation": [
-      "Tourner le masque de trois quarts pour redresser le reflet du miroir",
+      "Suivre le bord du rétroviseur, marquer une halte sur les paumes de Mara, puis tourner la visière jusqu’au brassard dans le champ direct",
       "Distinguer l’assaut lame en main et la reddition, lame lâchée, deux pas de retrait puis repli des lames du chasseur"
     ],
     "scenery": "Côté obscur du baobab, camion de queue, berge laissée libre pour le troupeau.",
@@ -1110,11 +1110,11 @@
       "Khebb, veilleur yautja du lac"
     ],
     "memory": [
-      "Trois silhouettes descendent sous la surface. Elles ont exactement la même fente d’épaule et bougent d’un seul geste.",
+      "Dans la glace noire, trois épaules portent la même fente. Chaque fois que Shor lève son gantelet gauche au bord de l’image, les trois bras montent ensemble.",
       "Shor tourne le visage. Une seule trace de crampon raye la neige, là où les trois images se rapprochent.",
       "Shor glisse la visière dans l’anneau de la bouée. Désormais au ras de l’eau, l’objectif saisit trois éclats qui tournent avec le galet fendu. Près de l’étrave, des doigts gantés donnent au cordage deux tractions hors du rythme."
     ],
-    "clue": "La glace multiplie les reflets. La traction qui échappe au rythme mécanique vient de quelqu’un accroché sous l’étrave.",
+    "clue": "Le dernier enregistrement s’arrête après deux secousses. Maintenant, au-dessus de l’étrave, le cordage se tend encore entre deux tours du galet. Khebb retient ses plongeurs sur la rive.",
     "steps": [
       {
         "verb": "Dénombrer",
@@ -1136,7 +1136,7 @@
           "Le galet fendu qui entraîne la bouée"
         ],
         "correct": 2,
-        "feedback": "L’éclat lumineux revient à chaque tour du galet et entraîne le cordage."
+        "feedback": "Erna immobilise le galet. Les trois éclats s’arrêtent ensemble. Sous l’étrave, le cordage tire deux fois de plus."
       },
       {
         "verb": "Répondre",
@@ -1147,18 +1147,18 @@
           "Deux tractions suivies d’une pause"
         ],
         "correct": 2,
-        "feedback": "La main attend un retour avant de tirer de nouveau."
+        "feedback": "Tu rends les deux tractions et laisses du mou. Quelqu’un saisit le bout et vient à ta rencontre. Khebb reconnaît Shor quand sa tête émerge. Le guide tend la main vers son masque. Tu le lui rends."
       }
     ],
     "endings": [
       {
         "action": "Ramener Shor à quai",
-        "result": "Tu ramènes Shor au quai avec son masque. Khebb rappelle les plongeurs qui se préparaient à suivre trois pistes. Shor prend le cordage et leur fait retrouver son unique trace sous les trois reflets.",
+        "result": "Shor choisit le quai. Tu le soutiens jusqu’à Khebb. Assis au bord, il lève son gantelet devant les trois facettes pour montrer aux plongeurs ce qui les a trompés.",
         "reward": "Trace unique du lac"
       },
       {
         "action": "Accompagner Erna jusqu’au refuge",
-        "result": "Shor récupère son masque et remonte à bord. Tu accompagnes le brise-glace d’Erna au refuge. Sur sa bouée de travail, la mécanicienne entaille trois repères et fait pivoter le galet devant son équipage.",
+        "result": "Shor remonte sur le brise-glace d’Erna. Le galet fendu ne peut plus porter sa bouée. Tu gardes le bout avec Shor jusqu’au refuge, où Erna peut remplacer la pièce.",
         "reward": "Médaillon du galet fendu"
       }
     ],
@@ -1174,13 +1174,13 @@
     ],
     "animation": [
       "Caler les trois silhouettes sur un même mouvement et les réunir en pivotant le masque",
-      "Des doigts émergent du coffre avec le cordage toujours en main"
+      "Après l’arrêt du galet, tendre deux fois le cordage, puis faire apparaître le gantelet et le visage de Shor. Shor remet lui-même son masque."
     ],
     "scenery": "Glace noire en trois facettes sous l’étrave, neige mate autour de l’unique trace au premier plan.",
     "sound": "Cycle mécanique constant, deux secousses irrégulières du cordage. Sous-titres distincts pour les deux rythmes.",
     "dialogue": [
       "Khebb — Trois épaules sous la glace. Fallait-il lancer mes trois plongeurs ?",
-      "Shor — Regarde l’accroc sur mon épaule. Maintenant tourne la bouée. Compte encore."
+      "Shor remet son masque et désigne l’étrave — De là-dessous, je ne voyais que le bout d’Erna. Elle l’a tenu."
     ]
   },
   {
@@ -3239,11 +3239,11 @@
       "Vaï, maître du rappel"
     ],
     "memory": [
-      "Sous Odrek, un second grimpeur croise les jambes autour de la corde. Il ôte son masque et l’accroche à un anneau du harnais d’Odrek.",
+      "Sous Odrek, le second grimpeur tente de passer la tête entre la corde et la paroi. Le rebord de sa visière bute deux fois. Il l’ôte, la pend au crochet droit du harnais d’Odrek et repasse l’épaule dans le creux.",
       "Deux coups montent de la paroi. Odrek rend volontairement de la corde à travers sa main ouverte. L’autre grimpeur atteint un rebord strié de blanc.",
       "La résine cède sous Odrek. Dans le champ qui bascule, l’autre grimpeur atteint l’entaille en V. Il s’y engage à quatre pattes avant que l’optique ne heurte la paroi."
     ],
-    "clue": "Deux masques sur une même corde ne prouvent qu’une seule chute. Une sortie reste à explorer.",
+    "clue": "La sangle d’Odrek est rompue. Son compagnon avait déjà gagné le rebord lorsque l’image a basculé. Deux places restent vides. Vaï reprend la corde à l’endroit du choc pendant qu’Erl cherche une sortie sur le côté.",
     "steps": [
       {
         "verb": "Dénombrer",
@@ -3254,7 +3254,7 @@
           "Le maître du rappel envoie deux visières"
         ],
         "correct": 1,
-        "feedback": "Le crochet droit reste dans l’image pendant toute la descente et retient les deux sangles."
+        "feedback": "Au décrochement de la paroi, le compagnon passe sa visière au crochet droit. En retournant le harnais, Vaï trouve la dragonne d’Odrek sur l’autre crochet. La sangle de tempe, elle, a cédé."
       },
       {
         "verb": "Descendre",
@@ -3276,18 +3276,18 @@
           "L’entaille en V"
         ],
         "correct": 2,
-        "feedback": "Dans l’abri, deux griffures rejoignent un glyphe de navire avec une date de départ. Erl pourra demander aux veilleurs du bord qui portait ce signe. La trace s’arrête ici."
+        "feedback": "Dans l’abri, deux griffures rejoignent un glyphe de navire et une date de départ. Erl reconnaît le signe du bord où elle montait la garde. La date lui indique quels veilleurs interroger. Aucune marque personnelle n’accompagne le glyphe."
       }
     ],
     "endings": [
       {
-        "action": "Rapporter les deux masques à la famille",
-        "result": "Erl enveloppe les deux masques séparément. Les siens reconnaîtront celui d’Odrek. À bord, elle présentera l’autre aux grimpeurs de cette veille pour en trouver le porteur.",
+        "action": "Porter les deux masques à bord avec Erl",
+        "result": "Erl prend le masque d’Odrek. Tu portes l’autre, enveloppé à part, jusqu’aux veilleurs du vaisseau dont elle a reconnu le signe. Erl leur montre les deux griffures et demande qui est remonté à cette date. Au puits, Vaï poursuit la recherche sous la paroi qui a cédé.",
         "reward": "Nœud des deux grimpeurs"
       },
       {
-        "action": "Déposer le masque vide à l’abri",
-        "result": "Dans l’abri réservé à la cohorte, Vaï ferme le masque vide dans la niche des agrès. Une tablette de clan porte la route du navire. Erl reprend celui d’Odrek. Son compagnon pourra réclamer le sien.",
+        "action": "Garder le second masque au relais de la cohorte",
+        "result": "Erl part avec le masque d’Odrek suivre la piste du navire. Tu confies l’autre à Vaï, qui le ferme dans la niche de la cohorte et prend le premier tour de veille. Si le grimpeur revient par le V, il trouvera Vaï et sa visière au même relais. Tu reprends la recherche sous la paroi.",
         "reward": "Empreinte du V de sortie"
       }
     ],
@@ -3299,7 +3299,8 @@
       "Harnais à deux crochets et niche à fermoir de cohorte",
       "Deux masques, une seule lentille tachée",
       "Ancre de rappel et rebord crayeux",
-      "Dragonne de rétention et sangle de tempe rompue"
+      "Dragonne de rétention et sangle de tempe rompue",
+      "Glyphe de navire incisé à hauteur du rebord"
     ],
     "animation": [
       "Faire glisser la corde à main ouverte",

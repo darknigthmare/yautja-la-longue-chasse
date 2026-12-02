@@ -66,28 +66,65 @@ test("ship, temple, clan, Warp and PIT sites exist in their shipped runtime cata
   assert.equal(hasLastLooksFieldSite("W-02"), false);
 });
 
-test("les quatre défis des masques respectent la passe choisie et s’arrêtent au constat", () => {
-  const { lastLookDuel } = system("lastLooksDuels");
-  const { createEarthHunt, advanceEarthHunt } = system("earthFieldHunts");
-  assert.equal(lastLookDuel("regard-08", 1), undefined);
-  assert.equal(lastLookDuel("regard-29", 0), undefined);
+test("le pilleur présente sa lame avant que le chasseur puisse choisir une riposte ou le désarmement", () => {
+  const { lastLookDuel, advanceLookDuel, lastLookDuelOpening } = system("lastLooksDuels");
+  const { createEarthHunt } = system("earthFieldHunts");
+  const duel = lastLookDuel("regard-06");
+  const initial = createEarthHunt(duel.hunt);
+  assert.ok(duel.challengeAction);
+  assert.match(duel.hunt.rule, /lève sa lame/);
+  assert.equal(advanceLookDuel(duel, initial, 0), null);
+  assert.equal(advanceLookDuel(duel, initial, 1), null);
+  const firstParry = advanceLookDuel(duel, initial, "parry");
+  assert.equal(advanceLookDuel(duel, firstParry, 0), null);
+  const nextPass = advanceLookDuel(duel, firstParry, "strike");
+  assert.equal(nextPass.ending, undefined);
+  const opening = advanceLookDuel(duel, nextPass, "feint");
+  assert.equal(lastLookDuelOpening(opening), true);
+  assert.match(duel.lastOpening, /lame en avant/);
+  assert.deepEqual(duel.outcomes.map(choice => choice.lastAction), ["Riposter à la seconde attaque", "Désarmer le pilleur"]);
+  assert.equal(advanceLookDuel(duel, opening, "strike"), null);
+  const missed = advanceLookDuel(duel, opening, "dodge");
+  assert.equal(lastLookDuelOpening(missed), false);
+  assert.equal(advanceLookDuel(duel, missed, 1), null);
+  for (const [ending, result] of [[0, /la lame à la main/], [1, /ouvre les mains/]]) {
+    const resolved = advanceLookDuel(duel, opening, ending);
+    assert.equal(resolved.phase, "decision");
+    assert.equal(resolved.ending, ending);
+    assert.match(resolved.lastEvent, result);
+    for (const action of [0, 1, "strike", "spare", "finish"]) assert.equal(advanceLookDuel(duel, resolved, action), null);
+  }
+  let defeated = initial;
+  for (let i = 0; i < initial.playerHealth; i++) defeated = advanceLookDuel(duel, defeated, "strike");
+  assert.equal(defeated.phase, "defeated");
+  assert.equal(defeated.ending, undefined);
+  assert.equal(advanceLookDuel(duel, defeated, 1), null);
+});
+
+test("Rolk et le porteur de la broche offrent chacun un seul dénouement en combat", () => {
+  const { lastLookDuel, advanceLookDuel } = system("lastLooksDuels");
+  const { createEarthHunt } = system("earthFieldHunts");
+  assert.equal(lastLookDuel("regard-01"), undefined);
   const cases = [
-    ["regard-06", 0, ["parry", "feint"], "Riposter à la seconde attaque", /la lame à la main/],
-    ["regard-06", 1, ["parry", "feint"], "Désarmer le pilleur", /ouvre les mains/],
-    ["regard-08", 0, ["feint", "dodge", "parry"], "Écarter Rolk du trophée", /renonce à sa prise/],
-    ["regard-29", 1, ["dodge", "parry", "feint"], "Forcer le porteur à rompre", /abaisse ses lames et salue/],
+    ["regard-08", 0, ["feint", "dodge", "parry"], /renonce à sa prise/],
+    ["regard-29", 1, ["dodge", "parry", "feint"], /abaisse ses lames et salue/],
   ];
-  for (const [id, ending, counters, lastAction, close] of cases) {
-    const duel = lastLookDuel(id, ending);
-    assert.equal(duel.lastAction, lastAction);
+  for (const [id, ending, counters, result] of cases) {
+    const duel = lastLookDuel(id);
+    assert.equal(duel.challengeAction, undefined);
+    assert.deepEqual(duel.outcomes.map(choice => choice.ending), [ending]);
     let state = createEarthHunt(duel.hunt);
-    for (const counter of counters) {
-      state = advanceEarthHunt(duel.hunt, state, counter);
+    for (const [i, counter] of counters.entries()) {
+      state = advanceLookDuel(duel, state, counter);
       assert.ok(state.opening);
-      state = advanceEarthHunt(duel.hunt, state, "strike");
+      if (i === counters.length - 1) {
+        assert.equal(advanceLookDuel(duel, state, 1 - ending), null);
+        state = advanceLookDuel(duel, state, ending);
+      } else state = advanceLookDuel(duel, state, "strike");
     }
     assert.equal(state.phase, "decision");
-    assert.match(state.lastEvent, close);
-    assert.equal(advanceEarthHunt(duel.hunt, state, "strike"), null);
+    assert.equal(state.ending, ending);
+    assert.match(state.lastEvent, result);
+    assert.equal(advanceLookDuel(duel, state, "strike"), null);
   }
 });

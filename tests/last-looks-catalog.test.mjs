@@ -55,10 +55,10 @@ for (const quest of catalog) {
   });
 }
 
-test("les quinze fragments de production sont des WebP distincts", () => {
-  const fragments = ["01", "15", "23", "26", "37"].flatMap(id => [1, 2, 3].map(frame =>
+test("les dix-huit fragments de production sont des WebP distincts", () => {
+  const fragments = ["01", "06", "15", "23", "26", "37"].flatMap(id => [1, 2, 3].map(frame =>
     readFileSync(`public/game/last-looks/regard-${id}-${frame}.webp`)));
-  assert.equal(new Set(fragments.map(b => b.toString("base64"))).size, 15);
+  assert.equal(new Set(fragments.map(b => b.toString("base64"))).size, 18);
   for (const data of fragments) assert.equal(data.subarray(8, 12).toString(), "WEBP");
 });
 

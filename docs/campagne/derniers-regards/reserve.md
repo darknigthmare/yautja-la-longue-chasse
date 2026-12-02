@@ -229,11 +229,11 @@ Preuve retenue · **Deux passages au même cran d’équilibre**. La balance tie
 
 ### Ce que le masque a enregistré
 
-1. Trois silhouettes descendent sous la surface. Elles ont exactement la même fente d’épaule et bougent d’un seul geste.
+1. Dans la glace noire, trois épaules portent la même fente. Chaque fois que Shor lève son gantelet gauche au bord de l’image, les trois bras montent ensemble.
 2. Shor tourne le visage. Une seule trace de crampon raye la neige, là où les trois images se rapprochent.
 3. Shor glisse la visière dans l’anneau de la bouée. Désormais au ras de l’eau, l’objectif saisit trois éclats qui tournent avec le galet fendu. Près de l’étrave, des doigts gantés donnent au cordage deux tractions hors du rythme.
 
-**Indice au retrait du masque.** La glace multiplie les reflets. La traction qui échappe au rythme mécanique vient de quelqu’un accroché sous l’étrave.
+**Indice au retrait du masque.** Le dernier enregistrement s’arrête après deux secousses. Maintenant, au-dessus de l’étrave, le cordage se tend encore entre deux tours du galet. Khebb retient ses plongeurs sur la rive.
 
 ### Enquête et dénouements
 
@@ -253,7 +253,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 La main courante de proue | La roue arrière du chariot | Le galet fendu qui entraîne la bouée
 
-Preuve retenue · **Le galet fendu qui entraîne la bouée**. L’éclat lumineux revient à chaque tour du galet et entraîne le cordage.
+Preuve retenue · **Le galet fendu qui entraîne la bouée**. Erna immobilise le galet. Les trois éclats s’arrêtent ensemble. Sous l’étrave, le cordage tire deux fois de plus.
 
 **3. Répondre.** Sous l’étrave, la main s’arrête après deux secousses irrégulières. Que renvoyer pour confirmer le contact ?
 
@@ -261,13 +261,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le bruit de la cloche de quai | Le rythme permanent du treuil | Deux tractions suivies d’une pause
 
-Preuve retenue · **Deux tractions suivies d’une pause**. La main attend un retour avant de tirer de nouveau.
+Preuve retenue · **Deux tractions suivies d’une pause**. Tu rends les deux tractions et laisses du mou. Quelqu’un saisit le bout et vient à ta rencontre. Khebb reconnaît Shor quand sa tête émerge. Le guide tend la main vers son masque. Tu le lui rends.
 
-> Shor — Regarde l’accroc sur mon épaule. Maintenant tourne la bouée. Compte encore.
+> Shor remet son masque et désigne l’étrave — De là-dessous, je ne voyais que le bout d’Erna. Elle l’a tenu.
 
-**Issue 1 · Ramener Shor à quai.** Tu ramènes Shor au quai avec son masque. Khebb rappelle les plongeurs qui se préparaient à suivre trois pistes. Shor prend le cordage et leur fait retrouver son unique trace sous les trois reflets. Souvenir inscrit au mémorial · *Trace unique du lac*.
+**Issue 1 · Ramener Shor à quai.** Shor choisit le quai. Tu le soutiens jusqu’à Khebb. Assis au bord, il lève son gantelet devant les trois facettes pour montrer aux plongeurs ce qui les a trompés. Souvenir inscrit au mémorial · *Trace unique du lac*.
 
-**Issue 2 · Accompagner Erna jusqu’au refuge.** Shor récupère son masque et remonte à bord. Tu accompagnes le brise-glace d’Erna au refuge. Sur sa bouée de travail, la mécanicienne entaille trois repères et fait pivoter le galet devant son équipage. Souvenir inscrit au mémorial · *Médaillon du galet fendu*.
+**Issue 2 · Accompagner Erna jusqu’au refuge.** Shor remonte sur le brise-glace d’Erna. Le galet fendu ne peut plus porter sa bouée. Tu gardes le bout avec Shor jusqu’au refuge, où Erna peut remplacer la pièce. Souvenir inscrit au mémorial · *Médaillon du galet fendu*.
 
 ### Mise en scène et production
 
@@ -283,11 +283,11 @@ Preuve retenue · **Deux tractions suivies d’une pause**. La main attend un re
 **Animations à produire**
 
 - Caler les trois silhouettes sur un même mouvement et les réunir en pivotant le masque
-- Des doigts émergent du coffre avec le cordage toujours en main
+- Après l’arrêt du galet, tendre deux fois le cordage, puis faire apparaître le gantelet et le visage de Shor. Shor remet lui-même son masque.
 
 **Partition sonore.** Cycle mécanique constant, deux secousses irrégulières du cordage. Sous-titres distincts pour les deux rythmes.
 
-**Prochaine scène de terrain.** Produire trois facettes qui reflètent une seule silhouette. Vérifier que la piste unique et le galet du treuil restent dénombrables au premier plan.
+**Prochaine scène de terrain.** Arrêter le galet avant la réponse en direct. Montrer Shor reprenant sa visière avant le départ vers le quai ou le refuge.
 
 ## 15 · Celui qui portait le crochet
 

@@ -7,6 +7,7 @@ import { lastLooksFieldSite } from "./systems/lastLooksFieldSites";
 import { LastLooksDuel } from "./LastLooksDuel";
 import { lastLookDuel } from "./systems/lastLooksDuels";
 import styles from "./LastLooksPanel.module.css";
+import { LastLooksMirrorEvidence } from "./LastLooksMirrorEvidence";
 import { LastLooksCounterweight } from "./LastLooksCounterweight";
 import { LastLooksHookImprint } from "./LastLooksHookImprint";
 
@@ -30,7 +31,7 @@ function phaseLabel(phase?: LookPhase) {
 
 /** A paused optical record remains legible without sound or animation. */
 function MemoryFrame({ quest, frame }: { quest: LookQuest; frame: number }) {
-  const illustrated = ["regard-01", "regard-15", "regard-23", "regard-26", "regard-37"].includes(quest.id);
+  const illustrated = ["regard-01", "regard-06", "regard-15", "regard-23", "regard-26", "regard-37"].includes(quest.id);
   return <figure className={styles.frame} aria-label={`Fragment ${frame + 1} sur 3`}>
     {illustrated && <img key={frame} className={styles.frameArt} src={`/game/last-looks/${quest.id}-${frame + 1}.webp`} alt="" />}
     <div className={styles.readout}>OPTIQUE &nbsp;·&nbsp; {String(frame + 1).padStart(2, "0")} / 03</div>
@@ -99,8 +100,9 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
   const [message, setMessage] = useState("");
   const [replay, setReplay] = useState<number | null>(null);
   const [located, setLocated] = useState(false);
-  const [duelEnding, setDuelEnding] = useState<number | null>(null);
-  const duel = duelEnding === null ? undefined : lastLookDuel(quest.id, duelEnding);
+  const [duelStarted, setDuelStarted] = useState(false);
+  const challenge = lastLookDuel(quest.id);
+  const duel = duelStarted ? challenge : undefined;
   useEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
@@ -160,7 +162,9 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
           {stepIndex === 0 && <blockquote>{quest.dialogue[0]}</blockquote>}
           {!archive && <>{isSurvey && !located ? <LitterSignal onLocated={() => {
             setLocated(true); setMessage("Trois chocs. Une main vous répond sous le plateau.");
-          }} /> : quest.id === "regard-15" && stepIndex === 1
+          }} /> : quest.id === "regard-06" && stepIndex === 1
+            ? <LastLooksMirrorEvidence onIdentified={() => change("proof", quest.steps[1].feedback)} />
+            : quest.id === "regard-15" && stepIndex === 1
             ? <LastLooksHookImprint onFit={() => change("proof", quest.steps[1].feedback)} />
             : quest.id === "regard-23" && stepIndex === 0
             ? <CompareTeeth onIdentified={() => change("trail", quest.steps[0].feedback)} />
@@ -177,10 +181,12 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
         </>}
         {phase === "verdict" && <><h3>Quel geste ferez-vous devant le témoin&nbsp;?</h3><blockquote>{quest.dialogue[1]}</blockquote>
           {!archive && (duel
-            ? <LastLooksDuel duel={duel} onClaim={() => change(duelEnding === 0 ? "first-ending" : "second-ending")} />
+            ? <LastLooksDuel duel={duel} onClaim={index => change(index === 0 ? "first-ending" : "second-ending")} />
+            : challenge?.challengeAction
+            ? <button type="button" onClick={() => setDuelStarted(true)}>{challenge.challengeAction}</button>
             : <div className={styles.choices}>{quest.endings.map((e, i) =>
               <button type="button" key={e.action} onClick={() => {
-                if (lastLookDuel(quest.id, i)) setDuelEnding(i);
+                if (challenge?.outcomes.some(outcome => outcome.ending === i)) setDuelStarted(true);
                 else change(i === 0 ? "first-ending" : "second-ending");
               }}>{e.action}</button>)}</div>)}</>}
         {ending >= 0 && <><small>La chronique du clan garde ce geste</small><h3>{quest.endings[ending].action}</h3>

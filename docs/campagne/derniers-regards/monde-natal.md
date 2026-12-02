@@ -150,7 +150,7 @@ Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Les deu
 
 **Chaîne des Orages · Ponts des Trois Vents** · 20 à 29 min visées en scène complète. Ancre terrain `storm-chain:passage`. Identifiant de sauvegarde `regard-03`.
 
-**Découverte.** Sous le perchoir fendu, Ashka porte encore son masque. Oru te tend le lien où il comptait nouer la plume du planeur après l’avoir tué. La plume est déjà là, coincée dans la fente. Avant d’accepter cette chasse, tu reprends le regard d’Ashka.
+**Découverte.** Sous le perchoir fendu, les guetteurs ont enveloppé le corps d’Ashka. Oru tient son lien de chasse ouvert devant une plume qui dépasse du bois cassé. Il voulait la nouer après avoir abattu le planeur. Avant de partir sur la piste de l’adulte, il te laisse soulever le biomasque de sa compagne.
 
 **Porteur.** Ashka, veilleuse de crête.
 
@@ -159,10 +159,10 @@ Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Les deu
 ### Ce que le masque a enregistré
 
 1. À travers la visière, un adulte plane vers le poteau au moment où un sifflet retentit. Son ombre couvre le nid.
-2. Ashka regarde Oru. Le sifflet pend à son bras blessé, pris dans la corde du pont. Chaque rafale tire sur le cordon.
+2. Ashka regarde Oru. Le sifflet pend à son bras blessé. Une rafale tend son cordon, pris dans la corde du pont, et tourne l’embouchure face au vent. La note retentit de nouveau.
 3. Le bois casse avant que l’aile n’atteigne le perchoir. Sous l’extrémité tombée, une petite aile bat deux fois.
 
-**Indice au retrait du masque.** Le craquement précède le passage de l’aile. Le sifflet d’Oru rappelle la femelle au pont et une aile plus petite bat toujours sous le bois.
+**Indice au retrait du masque.** Le bois casse avant l’arrivée de l’aile. Au pont, la femelle vire vers le nid au son du sifflet. Sous le bois, une aile plus petite bat encore. Oru attend de savoir sur quelle piste porter ses lames.
 
 ### Enquête et dénouements
 
@@ -182,7 +182,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le fanion aval | Le sifflet pris dans la corde | La bague de la femelle
 
-Preuve retenue · **Le sifflet pris dans la corde**. Le cordon se tend avant chaque retour de l’adulte.
+Preuve retenue · **Le sifflet pris dans la corde**. Le sifflet décroché se tait. La femelle fait un passage au-dessus du petit, puis se pose sur la crête tant qu’Oru reste près du nid.
 
 **3. Soulever.** Le jeune bat de l’aile sous la pointe. Quel côté du perchoir faut-il soutenir pour le dégager ?
 
@@ -190,13 +190,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le socle intact | La pointe tombée | La fourche du nid
 
-Preuve retenue · **La pointe tombée**. Le mouvement du petit soulève seulement la pointe tombée.
+Preuve retenue · **La pointe tombée**. Tu soutiens la pointe. Le petit se dégage et se tasse au fond du nid. Oru replie ses lames et recule avec toi. Alors seulement, l’adulte redescend.
 
-> Oru — Le bois s’ouvre et elle est encore là-haut. Reprends mon lien.
+> Oru — J’ai vu son aile. Je n’avais pas entendu le bois. Rends-moi le lien.
 
-**Issue 1 · Rendre la plume au nid.** Tu couches la plume sur le bord du nid. Oru regarde le petit rejoindre la femelle. Il reprend son lien vide et détache de la corde le reste du cordon qui la rappelait. Souvenir inscrit au mémorial · *Lien de chasse laissé vide*.
+**Issue 1 · Rendre la plume au nid.** Quand la femelle repart vers la crête, tu déposes la plume au bord du nid et te retires. Oru passe son lien vide autour de la toile d’Ashka. Les guetteurs la ramènent avec son masque. Souvenir inscrit au mémorial · *Lien de chasse laissé vide*.
 
-**Issue 2 · Conserver le bois rompu.** Tu apportes à la halte le bois qui a cédé sous Ashka. Oru en écarte les fibres devant les jeunes du guet. Ils dressent le prochain perchoir hors du pont, loin du nid. Souvenir inscrit au mémorial · *Éclat du premier perchoir*.
+**Issue 2 · Conserver le bois rompu.** Tu remets le masque d’Ashka aux guetteurs qui la portent et tu rapportes le bois rompu. À la halte, Oru en écarte les fibres devant les jeunes du guet. Leur prochain perchoir sera dressé de l’autre côté du pont. Souvenir inscrit au mémorial · *Éclat du premier perchoir*.
 
 ### Mise en scène et production
 
@@ -216,7 +216,7 @@ Preuve retenue · **La pointe tombée**. Le mouvement du petit soulève seulemen
 
 **Partition sonore.** Sifflement intermittent à chaque tension du cordon. Le craquement précède nettement le froissement d’aile.
 
-**Prochaine scène de terrain.** Enregistrer le craquement du bois avant le passage de l’aile. Garder la corde et le sifflet au bras d’Oru dans le champ d’Ashka. Après la découverte, montrer la plume prise dans la fente puis le lien de chasse qu’Oru rapporte vide.
+**Prochaine scène de terrain.** Après le retrait du sifflet, garder l’adulte sur la crête jusqu’au recul d’Oru. Cadrer le retour du masque et de la toile d’Ashka avant le départ des guetteurs.
 
 ## 04 · À marée renversée
 

@@ -14,11 +14,11 @@ Rejoindre la voie du contrat terrestre. Un contrat déjà consigné conserve l�
 
 ### Ce que le masque a enregistré
 
-1. Un éléphant vivant passe derrière un chargement de défenses sciées. Hekar abaisse sa visée jusqu’au sol. Quand il relève la tête, le porteur d’un brassard en damier tient encore le gabarit taché de peinture.
-2. Une bâche tombe du camion de queue. Sur le pare-boue, la peinture reproduit les marques du chasseur dans l’ordre inverse. Le même dessin se répète sur les ballots d’ivoire.
-3. Dans le reflet du rétroviseur, Mara étend ses mains vides. Le porteur du brassard tire sur Hekar depuis le côté opposé.
+1. Un éléphant vivant passe derrière un chargement de défenses sciées. Hekar abaisse sa visée jusqu’au sol. Quand il relève la tête, le porteur d’un brassard en damier tient encore le gabarit taché de peinture. [Image 1](../../../public/game/last-looks/regard-06-1.webp)
+2. Une bâche tombe du camion de queue. Sur le pare-boue, la peinture reproduit les marques du chasseur dans l’ordre inverse. Le même dessin se répète sur les ballots d’ivoire. [Image 2](../../../public/game/last-looks/regard-06-2.webp)
+3. Dans le rétroviseur, Mara lève ses deux mains vides. Hors du miroir, la manche à damier passe au bord droit. Une lueur éclate plus loin. Le son du tir sature le masque et l’image bascule. [Image 3](../../../public/game/last-looks/regard-06-3.webp)
 
-**Indice au retrait du masque.** Les marques peintes sèchent sur le pare-boue. Le reflet permet de séparer le pilleur de la conductrice.
+**Indice au retrait du masque.** La peinture inversée contredit la marque d’Hekar. Dans le premier plan, le porteur du brassard tient le gabarit. Le dernier plan montre les mains de Mara et la manche dans deux directions distinctes. L’arme reste hors champ.
 
 ### Enquête et dénouements
 
@@ -32,27 +32,29 @@ Sur le pare-boue du camion de queue | Sur une défense | Sur l’écorce du baob
 
 Preuve retenue · **Sur le pare-boue du camion de queue**. Sur le métal, les deux traits ont été peints à travers un gabarit retourné.
 
-**2. Identifier.** Sur la scène enregistrée, quel détail relie le tireur au camion des pilleurs ?
+**Manipulation jouable.** Examiner séparément le rétroviseur et la manche visible hors du miroir. Rapprocher le brassard du premier plan avant d’attribuer le gabarit. Le coup de feu s’entend hors du champ.
+
+**2. Identifier.** Vess suit la bordure du rétroviseur d’un doigt. À qui peux-tu rattacher le gabarit après avoir examiné le reflet et le bord du cadre ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le brassard en damier | Les mains vides dans le miroir | Le passage de l’éléphant
+Au porteur du brassard aperçu avec le gabarit | À Mara, visible au volant | À la personne qui a tiré hors champ
 
-Preuve retenue · **Le brassard en damier**. Le miroir montre à la fois les mains de Mara et la manche à damier du côté opposé.
+Preuve retenue · **Au porteur du brassard aperçu avec le gabarit**. Les deux mains de Mara sont visibles dans le reflet. À droite du miroir, la manche porte le damier du premier plan. Vess sait maintenant à qui demander compte de la marque copiée.
 
-**3. Confronter.** Au dépôt, Mara se glisse derrière la portière. Tu dégages tes lames devant l’homme au brassard. Il s’avance de lui-même et lève la sienne vers toi. À qui Hekar a-t-il eu affaire ?
+**3. Confronter.** Au dépôt, tu reconnais le camion et la manche au damier. Mara se tient derrière la portière. Vers qui présenter la marque d’Hekar ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le porteur de la lame levée | Le troupeau sur la berge | La conductrice du camion
+Le porteur du gabarit | Le troupeau qui gagne la berge | Mara derrière la portière
 
-Preuve retenue · **Le porteur de la lame levée**. La manche correspond à celle du tireur. Aujourd’hui encore, c’est lui qui choisit de t’affronter. Vess a déjà reconnu la contrefaçon. Le sort de son frère ne donne aucun droit de prise sur Mara.
+Preuve retenue · **Le porteur du gabarit**. Tu places le gabarit près des deux traits. Vess désigne le plus court, du mauvais côté. Mara recule à couvert. Le porteur te fait face. Sa main se ferme sur sa lame.
 
 > Mara, à la radio — Je suis derrière la portière. Attendez que je vous appelle.
 
-**Issue 1 · Relever le défi du pilleur au nom d’Hekar.** Le pilleur reprend l’assaut, lame en main. Il tombe en combattant. Vess racle le faux signe sur le camion et emporte le masque de son frère. Le troupeau passe au loin. Souvenir inscrit au mémorial · *Fragment du brassard en damier*.
+**Issue 1 · Riposter au nouvel assaut du pilleur.** Le pilleur revient sur toi, lame en avant. Il tombe pendant l’assaut. Vess prend le gabarit, racle le faux signe et rejoint les porteurs auprès du corps de son frère, le biomasque sur l’avant-bras. Sur la berge, le troupeau poursuit sa route. Souvenir inscrit au mémorial · *Relevé du gabarit taché*.
 
-**Issue 2 · Accepter la reddition.** Le pilleur perd sa lame sous ta dernière passe. Il ouvre les mains et s’écarte. Tu replies les tiennes. Mara attend votre retrait pour appeler les siens au camion chargé d’ivoire. Vess emporte le masque et le relevé de la peinture. Souvenir inscrit au mémorial · *Relevé des marques inversées*.
+**Issue 2 · Rengainer devant le pilleur désarmé.** La lame du pilleur touche la terre. Il ouvre les mains et recule. Tes lames rentrent. Vess reprend le masque et le relevé de la peinture pour ramener Hekar aux siens. Mara attend le départ des chasseurs avant d’appeler son équipe à la radio. Souvenir inscrit au mémorial · *Relevé des marques inversées*.
 
 ### Mise en scène et production
 
@@ -66,12 +68,12 @@ Preuve retenue · **Le porteur de la lame levée**. La manche correspond à cell
 
 **Animations à produire**
 
-- Tourner le masque de trois quarts pour redresser le reflet du miroir
+- Suivre le bord du rétroviseur, marquer une halte sur les paumes de Mara, puis tourner la visière jusqu’au brassard dans le champ direct
 - Distinguer l’assaut lame en main et la reddition, lame lâchée, deux pas de retrait puis repli des lames du chasseur
 
 **Partition sonore.** Souffle de trompe lointain, tôle du pare-boue, clic sec du rétroviseur basculant.
 
-**Prochaine scène de terrain.** Composer le reflet du camion avec les mains ouvertes de Mara et la manche en damier à l’autre bord. Au constat, prévoir deux poses incompatibles du pilleur, lame haute quand il repart au combat ou lame abandonnée au sol quand il rompt la distance. Vess reste hors de la passe.
+**Prochaine scène de terrain.** Animer Vess abaissant la toile sur Hekar, puis le retour du corps avec les siens. Au dépôt, garder la portière dans le champ quand le pilleur s’avance. Le désarmement doit rendre visibles la chute de la lame, les mains ouvertes et le retrait de Mara avant son appel.
 
 ## 07 · Le batelier sans ombre
 
