@@ -12,7 +12,7 @@ Neuf films ou longs métrages d’animation, de 1987 à 2025, fournissent des pr
 
 ## Predator 2 (1990) · City Hunter et Greyback
 
-**Trois décisions distinctes.** Au cimetière, City Hunter examine l’objet qu’un enfant braque sur lui. Il reconnaît le jouet et passe son chemin. Dans le métro, il saisit Leona, détecte la présence du fœtus et la relâche. Ces deux séquences permettent de montrer une décision qui change *après* perception d’un renseignement. Enfin, dans le vaisseau, les chasseurs entourent Harrigan après sa victoire. L’Ancien lui confie un pistolet à silex. Le studio des créatures identifie ce don comme un témoignage de respect pour sa valeur au combat.
+**Trois décisions distinctes.** Au cimetière, le scénario du 16 janvier détaille l’ordre des gestes. La visée du City Hunter parcourt le jouet d’Anthony et s’éteint. L’enfant baisse son jouet, offre son bonbon, puis rejoint ses parents à l’appel de sa mère. Dans le métro, il saisit Leona, détecte la présence du fœtus et la relâche. Ces deux séquences permettent de montrer une décision qui change *après* perception d’un renseignement. Enfin, dans le vaisseau, les chasseurs entourent Harrigan après sa victoire. L’Ancien lui confie un pistolet à silex. Le studio des créatures identifie ce don comme un témoignage de respect pour sa valeur au combat.
 
 **Pour le jeu.** Quand une quête débute par la mort d’un membre du clan, prévoir la possibilité que le vainqueur ait gagné le respect des survivants. Le geste de Greyback offre un modèle pour clore la rencontre. Un objet ayant déjà une histoire passe de sa main à celle de Harrigan, puis le groupe repart. En milieu urbain, la traque change de silhouette avec le passage des branches aux toits, rebords et structures de l’abattoir.
 
@@ -26,7 +26,7 @@ Neuf films ou longs métrages d’animation, de 1987 à 2025, fournissent des pr
 
 [Synopsis du studio sur le rite et l’alliance](https://www.20thcenturystudios.com/movies/alien-vs-predator) · [Paul W. S. Anderson sur les origines du film](https://www.forbes.com/sites/joshweiss/2025/04/23/paul-ws-anderson-talks-alien-vs-predator-20-years-later--shares-his-advice-for-eventual-reboot-just-have-fun-with-it/)
 
-## Aliens vs. Predator: Requiem (2007) · Wolf, l’épave et le biomask
+## Aliens vs. Predator: Requiem (2007) · Wolf, l’épave et le biomasque
 
 **Le précédent de la quête du masque.** Dans le montage long (*Unrated*), Wolf répond à un signal de détresse. Dans l’épave, il retire son propre masque et met celui d’un chasseur mort. L’enregistrement lui révèle l’attaque à bord. Les frères Strause expliquent ce changement de masque dans le commentaire audio, vers la 22ᵉ minute. Dans le montage cinéma, l’information arrive sur le monde natal. Wolf a ensuite une mission de nettoyage et de confinement. Plus tôt, dans le vaisseau encore en activité, on voit aussi un membre de l’équipage préparer un crâne destiné à la salle des trophées.
 
@@ -52,11 +52,11 @@ Neuf films ou longs métrages d’animation, de 1987 à 2025, fournissent des pr
 
 ## Prey (2022) · Feral apprend à lire un terrain inconnu
 
-**Ce que montre le film.** Feral oppose progressivement sa force à celle des prédateurs locaux, du serpent au loup puis à l’ours. Il délaisse Naru lorsqu’elle est immobilisée par un piège. Elle observe ses décisions, comprend qu’il sous-estime ses capacités et exploite cette erreur. Trachtenberg explique qu’il recherche l’adversaire qu’il estime le plus menaçant. Il s’agit de la première visite de *cet individu* sur Terre.
+**Ce que montre le film.** Feral oppose progressivement sa force à celle des prédateurs locaux, du serpent au loup puis à l’ours. Il délaisse Naru, immobilisée par un piège. Plus tard, c’est elle qui explique à Taabe que Feral l’a vue et l’a jugée inoffensive. Elle exploite ensuite la manière dont elle pense être perçue. Trachtenberg explique qu’il recherche l’adversaire qu’il estime le plus menaçant. Il s’agit de la première visite de *cet individu* sur Terre.
 
 **Pour le jeu.** Conserver une différence entre le danger réel, ce que le chasseur peut percevoir et l’importance qu’il donne à ce qu’il a perçu. Ce décalage rend possible une surprise crédible. Feral offre aussi une référence physique singulière. Son interprète, Dane DiLiegro, a travaillé les franchissements en forêt pour qu’ils paraissent naturels. Ce jeu plus mobile peut convenir à un jeune chasseur audacieux, tandis qu’un autre personnage peut se distinguer par de longues attentes.
 
-[Dossier de production de Prey, 20th Century Studios](https://lumiere-a.akamaihd.net/v1/documents/prey_final_production_notes_bios_59_82be4e25.pdf) · [Trachtenberg sur la première visite de Feral](https://www.thewrap.com/prey-predator-prequel-dan-trachtenberg-interview/) · [Dane DiLiegro sur ses déplacements](https://www.starburstmagazine.com/features/dane-diliegro-prey/)
+[Le piège de Naru, le jouet d’Anthony et la radio de Carl](RENONCER_A_LA_PRISE.md) · [Dossier de production de Prey, 20th Century Studios](https://lumiere-a.akamaihd.net/v1/documents/prey_final_production_notes_bios_59_82be4e25.pdf) · [Trachtenberg sur la première visite de Feral](https://www.thewrap.com/prey-predator-prequel-dan-trachtenberg-interview/) · [Dane DiLiegro sur ses déplacements](https://www.starburstmagazine.com/features/dane-diliegro-prey/)
 
 ## Predator: Killer of Killers (2025) · Trois chasses et une arène
 
