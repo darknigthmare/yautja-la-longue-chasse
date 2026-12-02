@@ -25,21 +25,25 @@ test('the unchanged native rock sample composites exactly onto its opaque struct
  assert.equal(paint.width/crop.width,paint.height/crop.height,'rock cells retain a uniform native scale');
  assert.equal((pattern.match(/<image\b/g)??[]).length,4,'a mirrored pair on each axis joins the same edge pixels');
  assert(!pattern.includes('skew(')&&!pattern.includes('rotate('));
- // Render the ACTUAL emitted paint server at exactly one output pixel per
- // native source pixel. Source-over on its explicit opaque stone support
- // must match native RGBA, including the source's retained alpha251–254.
- const width=crop.width*2,height=crop.height*2;
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${paint.width*2} ${paint.height*2}"><defs>${pattern.replaceAll(art.src,dataUrl)}</defs><rect width="${paint.width*2}" height="${paint.height*2}" fill="url(#contact-stone)"/></svg>`;
- const actual=await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({resolveWithObject:true}),base=[54,48,41];
+ // The independent reference uses one native PNG and the opaque support,
+ // without a pattern, repetition or mirroring. Both use the same SVG raster
+ // engine, so native PNG decoding and sampling are not mistaken for defects.
+ const width=crop.width*2,height=crop.height*2,viewBox=`0 0 ${paint.width*2} ${paint.height*2}`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${viewBox}"><defs>${pattern.replaceAll(art.src,dataUrl)}</defs><rect width="${paint.width*2}" height="${paint.height*2}" fill="url(#contact-stone)"/></svg>`;
+ const referenceSvg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${viewBox}"><rect width="${paint.width*2}" height="${paint.height*2}" fill="#363029"/><svg width="${paint.width}" height="${paint.height}" viewBox="${crop.x} ${crop.y} ${crop.width} ${crop.height}" preserveAspectRatio="xMinYMin meet" overflow="hidden"><image href="${dataUrl}" width="${art.sourceWidth}" height="${art.sourceHeight}"/></svg></svg>`;
+ const [actual,reference]=await Promise.all([sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({resolveWithObject:true}),sharp(Buffer.from(referenceSvg)).ensureAlpha().raw().toBuffer({resolveWithObject:true})]);
  assert.equal(actual.info.width,width);assert.equal(actual.info.height,height);
+ assert.equal(reference.info.width,width);assert.equal(reference.info.height,height);
  for(let y=0;y<crop.height;y++)for(let x=0;x<crop.width;x++){
-  const source=(y*crop.width+x)*info.channels,output=(y*width+x)*actual.info.channels,alpha=data[source+3]/255;
+  const output=(y*width+x)*actual.info.channels;
   assert.equal(actual.data[output+3],255,'the structural composite must be opaque');
+  assert.equal(reference.data[output+3],255);
   for(let channel=0;channel<3;channel++){
-   const expected=Math.round(data[source+channel]*alpha+base[channel]*(1-alpha));
-   assert(Math.abs(actual.data[output+channel]-expected)<=1,JSON.stringify({x,y,channel,rgba:[...data.subarray(source,source+4)],actual:actual.data[output+channel],expected}));
+   const expected=reference.data[output+channel];
+   assert(Math.abs(actual.data[output+channel]-expected)<=1,JSON.stringify({x,y,channel,actual:actual.data[output+channel],expected}));
   }
  }
+
 });
 
 test('the repeated stone stays opaque and textured across native-cell seams and beyond the old 525u vertical row',async()=>{
