@@ -31,6 +31,11 @@ jobs:
         run: |
           set -euo pipefail
           find node_modules/next/dist/docs -iname '*use-client*' -print -exec cat {} \;
+      - name: Parse scene and lint owned runtime files
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/esbuild app/game/HomeworldRegionV68.tsx --outfile=/tmp/npc-villages-scene.js
+          ./node_modules/.bin/eslint app/game/HomeworldRegionV68.tsx app/game/systems/homeworldRegionsV68.ts app/game/systems/homeworldVillageServiceNpcsV115.ts
       - name: Focused native model checks
         run: |
           set -euo pipefail

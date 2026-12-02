@@ -94,7 +94,7 @@ test('four corrected native routines keep stable identities and clear every acto
     for (let tick = 0; tick <= cycle; tick += 7) {
       const p = api.regionResidentPositionV68(npc, tick);
       assert(api.isHomeworldRegionWalkableV68(regionId, 'village', p, tick), `${regionId}:${npcId} at ${tick} ${JSON.stringify(p)}`);
-      assert(!api.villagePaintOccludedV70(api.HOMEWORLD_REGIONS_V68[regionId].buildings, p, p), 'Corrected routine remains in front of native facades');
+      assert(!api.villagePaintOccludedV70(api.HOMEWORLD_REGIONS_V68[regionId].buildings, p, p), `${regionId}:${npcId} at ${tick} stays in front of native facades: ${JSON.stringify(p)}`);
     }
     let saved = api.createHomeworldRegionV68(regionId, 'routine-saved-floor', true);
     saved.actor = { ...saved.actor, ...npc.route[0] };

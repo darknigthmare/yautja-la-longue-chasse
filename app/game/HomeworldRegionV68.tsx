@@ -25,6 +25,8 @@ import BibleSceneCulturalV86 from './BibleSceneCulturalV86';
 import {BIBLE_CULTURAL_BINDING_V86,bibleCulturalContextV86,bibleCulturalNearbyV86,defaultBibleSceneLedgerV86,type BibleSceneActionV86,type BibleSceneResultV86} from './systems/bibleSceneCulturalV86';
 import HomeworldNpcSpriteV84 from './HomeworldNpcSpriteV84';
 import HomeworldClanNpcSpriteV115 from './HomeworldClanNpcSpriteV115';
+import { homeworldClanNpcSourceV115 } from './systems/homeworldClanCastingV115';
+import { homeworldNpcVariantV115 } from './systems/homeworldNpcCastingV115';
 import { HOMEWORLD_VILLAGE_SERVICE_NPCS_V115, HOMEWORLD_VILLAGE_SPECIALISTS_V115, homeworldVillageServiceNpcV115, nearestHomeworldVillageSpecialistV115, type VillageServiceNpcV115, type VillageSpecialistV115 } from './systems/homeworldVillageServiceNpcsV115';
 import HomeworldVillageLifeV69 from './HomeworldVillageLifeV69';
 import { HOMEWORLD_VILLAGE_LIFE_V69, nearestHomeworldVillageResidentV69 } from './systems/homeworldVillageLifeV69';
@@ -193,9 +195,19 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   }, []);
   useEffect(() => {
     readyRef.current = false;
-    const urls = [...new Set([definition.panorama, youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69.src : undefined, HOMEWORLD_GROUND_ART_V64.src, HOMEWORLD_INTERIOR_ART_V64.north.src, HOMEWORLD_PASSAGE_BRIDGE_V67.src, ...Object.values(HOMEWORLD_BUILDING_ART_V64).map(a => a.src), ...Object.values(HOMEWORLD_PROP_ART_V64).map(a => a.src), REGION_FAUNA_ART_V68[regionId]?.src, ...homeworldFaunaSourceUrlsV77(regionId), ...Array.from(scene.current?.querySelectorAll('img') ?? [], img => img.src)].filter((s): s is string => !!s))];
+    const supplementalArt = [...HOMEWORLD_VILLAGE_SERVICE_NPCS_V115, ...HOMEWORLD_VILLAGE_SPECIALISTS_V115]
+      .filter(npc => npc.regionId === regionId).flatMap(npc => {
+        const clan = 'buildingId' in npc && npc.buildingId === 'hall' ? homeworldClanNpcSourceV115(npc.id, regionId) : null;
+        const body = homeworldNpcVariantV115(npc.id, npc.role);
+        return [...(clan ? [clan] : []), ...(body ? [body] : [])];
+      });
+    const urls = [...new Set([definition.panorama, youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69.src : undefined, HOMEWORLD_GROUND_ART_V64.src, HOMEWORLD_INTERIOR_ART_V64.north.src, HOMEWORLD_PASSAGE_BRIDGE_V67.src, ...Object.values(HOMEWORLD_BUILDING_ART_V64).map(a => a.src), ...Object.values(HOMEWORLD_PROP_ART_V64).map(a => a.src), REGION_FAUNA_ART_V68[regionId]?.src, ...homeworldFaunaSourceUrlsV77(regionId), ...supplementalArt.map(art => art.src), ...Array.from(scene.current?.querySelectorAll('img') ?? [], img => img.src)].filter((s): s is string => !!s))];
     const preload = preloadSceneImagesV94({ urls, reload: artAttempt > 0,
-      validateDimensions: homeworldFaunaDimensionsV77,
+      validateDimensions: (src, width, height) => {
+        const pathname = new URL(src, 'https://local.invalid').pathname;
+        const art = supplementalArt.find(source => source.src === pathname);
+        return (!art || width === art.sourceWidth && height === art.sourceHeight) && homeworldFaunaDimensionsV77(src, width, height);
+      },
       onProgress: progress => {
         readyRef.current = progress.ready;
         setReady(progress.ready); setArtError(progress.error ?? '');
