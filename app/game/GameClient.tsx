@@ -1,4 +1,5 @@
 "use client";
+import {importWarHeroHunterV116} from "./systems/clanWarHeroContractV116";
 import { applyResidenceActionV149, emptyResidenceV149, houseForBuildingV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149, type ResidenceActionV149 } from "./systems/residenceV149";
 import ResidencePanelV149 from "./ResidencePanelV149";
 import { residenceTrophiesR2M038 } from "./systems/trophyIntroductionR2M038";
@@ -1065,6 +1066,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [campaignSaveMessage, setCampaignSaveMessage] = useState<string | null>(null);
   const campaignOperationRef = useRef(false);
   const [huntMusicContext, setHuntMusicContext] = useState<GameMusicContext | null>("exploration");
+  const [warHeroMusicContext,setWarHeroMusicContext]=useState<GameMusicContext|null>(null);
   const [hubLocation, setHubLocation] = useState<HubLocation>(entry.location === "homeworld" ? "homeworld" : entry.location === "clan-ship" ? "clan-ship" : "deck");
   const [justiceReturnScreen, setJusticeReturnScreen] = useState<HubLocation | "map">("deck");
   const [justiceJurisdiction, setJusticeJurisdiction] = useState<JusticeJurisdictionId>("homeworld");
@@ -1459,6 +1461,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       : settingsOpen || littleTrailListening || (screen === "buried-cradle-briefing" && cradleReturnPending) || screen === "planet-arrival" || screen === "prologue" || screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90" ? null
       : screen === "title" ? "menu"
       : screen === "mission" ? huntMusicContext
+      : screen === "clan-war" && warHeroMusicContext ? warHeroMusicContext
       : screen === 'buried-cradle' ? 'exploration'
       : screen === "homeworld-regional-loop-m014" || screen === "homeworld-region-v68" || screen === "homeworld-passage-v67" || screen === "game-reserve" || screen === "homeworld-expedition" || screen === "glass-desert-expedition" ? "exploration"
       : screen === "map" ? "galaxy"
@@ -1471,7 +1474,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     apply();
     document.addEventListener("visibilitychange", apply);
     return () => document.removeEventListener("visibilitychange", apply);
-  }, [screen, settingsOpen, huntMusicContext, hubLocation, shipStationOpen, cradleReturnOnDeck, cradleReturnPending, littleTrailListening, ceremonyMusic, ceremonyPaused]);
+  }, [screen, settingsOpen, huntMusicContext, warHeroMusicContext, hubLocation, shipStationOpen, cradleReturnOnDeck, cradleReturnPending, littleTrailListening, ceremonyMusic, ceremonyPaused]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -5410,6 +5413,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "clan-war" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
           <ClanWarPanelV85 save={save} createSceneAudio={createSceneAudio} onClose={() => go(archiveReturnV85)}
+            suspended={settingsOpen}
+            heroHunter={importWarHeroHunterV116(save,campaignAppearanceV146(save),null,save.gauntletV134?.equippedId??null)}
+            onHeroSound={playGameplaySound} onHeroMusicContext={setWarHeroMusicContext}
             onGauntletSound={playGauntletSignal} onEquipGauntlet={equipGauntletCampaignV134} onClaimGauntletStudy={claimGauntletResearchV134}
             onNarrativeCommand={archiveReturnV85 === "clan-ship" ? onWarNarrativeCommandR2M035 : undefined}
             onConquestCommand={["deck", "clan-ship"].includes(archiveReturnV85) ? onConquestCommandR2M037 : undefined}

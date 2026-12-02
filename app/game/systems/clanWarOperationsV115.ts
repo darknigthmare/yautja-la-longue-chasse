@@ -33,6 +33,7 @@ export const WAR_OPERATIONS_LEGACY_STORAGE_V115 = "yautja.clan-war.v115.operatio
  * which cannot participate in the current Web Lock/IDB fence protocol. */
 export const WAR_OPERATIONS_STORAGE_V115 = "yautja.clan-war.v115.operations.fenced.v2";
 export type WarMissionModeV115 = "assault" | "outer" | "stealth" | "rts";
+import { validWarHeroStateV116, type WarHeroRunV116 } from "./clanWarHeroContractV116";
 export type WarMissionOutcomeV115 = "victory" | "defeat" | "retreat";
 export type OuterFocusV115 = "recon" | "intercept" | "escort";
 type Side = "ally" | "rival";
@@ -97,6 +98,8 @@ export interface WarRtsV115 {
 export interface WarPlayableMissionV115 {
   id: string; mode: "assault" | "stealth" | "rts"; targetId: string; teamIds: string[];
   tick: number; assault?: WarAssaultV115; stealth?: WarStealthV115; rts?: WarRtsV115;
+  /** Optional native action run, isolated from campaign progression. */
+  hero?: WarHeroRunV116;
 }
 export interface WarOuterMissionV115 {
   id: string; targetId: string; teamIds: string[]; focus: OuterFocusV115;
@@ -445,6 +448,7 @@ function recordOutcome(
     outer:state.outer.filter(item=>item.id!==id),
     reports:[...state.reports,report].slice(-MAX_REPORTS)};
 }
+export {recordOutcome as recordWarOperationOutcomeV116};
 export function leaveWarOperationV115(state:WarOperationsStateV115, rules:WarRulesV6):WarOperationsUpdateV115 {
   const mission=state.active;
   if(!mission) return reject(state,"Aucune mission jouable à interrompre.");
@@ -630,6 +634,7 @@ export type StealthCommandV115 = "up"|"down"|"left"|"right"|"cloak"|"interact"|"
 export function commandStealthV115(state:WarOperationsStateV115,command:StealthCommandV115,rules:WarRulesV6):WarOperationsUpdateV115 {
  const mission=state.active, stealth=mission?.stealth;
  if(mission?.mode!=="stealth" || !stealth)return reject(state,"Aucune infiltration active.");
+ if(mission.hero)return reject(state,"Le raid d’action emploie les commandes natives du chasseur, pas la grille tactique.");
  if(stealth.reinforcementMode===undefined&&!stealth.supportGuard&&!stealth.reinforcementIssued)
   return reject(state,"Choisissez la règle de renfort pour reprendre cette archive.");
  if(state.sourceSha!==rules.metadata.sha256)return reject(state,"Bible de l'infiltration incompatible.");
@@ -1162,8 +1167,9 @@ export function warOuterSecondsRemainingV115(order:WarOuterMissionV115,now:numbe
 }
 export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperationsStateV115|null {
   try {
-    if(raw.length>450000) return null;
+    if(raw.length>1048576) return null;
     const v=JSON.parse(raw) as WarOperationsStateV115;
+    if(raw.length>450000&&!v?.active?.hero)return null;
     if(!v || v.version!==1 || v.context!=="free" || v.sourceSha!==rules.metadata.sha256 || v.baseId!==rules.territories[0]?.id) return null;
     if(!Number.isSafeInteger(v.serial)||v.serial<0||v.serial>100000 ||
       !Number.isSafeInteger(v.clock)||v.clock<0||v.clock>1000000 ||
@@ -1342,6 +1348,7 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
       (active.mode==="assault" && (!active.assault||!Array.isArray(active.assault.actors)))||
       (active.mode==="stealth" && (!active.stealth||!Number.isInteger(active.stealth.x)))||
       (active.mode==="rts" && (!active.rts||!Array.isArray(active.rts.actors))))) return null;
+    if(active?.hero!==undefined&&!validWarHeroStateV116(v,rules))return null;
     if(active?.mode==="assault"){
       const a=active.assault!;
       const apLevel=a.apLevel??1;

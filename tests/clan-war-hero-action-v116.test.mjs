@@ -1,0 +1,169 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {build} from "esbuild";
+
+const bundle=await build({
+  stdin:{contents:"export * from './app/game/systems/clanWarHeroActionV116'; export * from './app/game/systems/clanWarHeroContractV116'; export * from './app/game/systems/clanWarOperationsV115'; export * from './app/game/systems/clanWarBibleV6'; export {defaultSave} from './app/game/save';",resolveDir:process.cwd()},
+  bundle:true,write:false,format:"esm",platform:"node",target:"es2022",logLevel:"silent",
+});
+const api=await import("data:text/javascript;base64,"+Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+const rules=api.DEFAULT_WAR_RULES_V6,stamp=Date.parse("2026-12-02T13:00:00.000Z");
+const campaign=()=>api.defaultSave("2026-12-01T10:00:00.000Z");
+function fixture(){
+  const state=api.createWarOperationsV115(rules),save=campaign();
+  const hunter=api.importWarHeroHunterV116(save,save.appearance,"CL01","jungle-hunter");
+  assert(hunter,"Normal campaign can be projected read-only");
+  for(const team of state.teams)for(const site of rules.territories){
+    if(api.warHeroActionIssueV116(state,rules,site.id,[team.id],hunter)===null&&
+      api.warMissionEligibleV115(state,rules,site.id,[team.id])===null)
+      return {state,save,hunter,targetId:site.id,teamId:team.id};
+  }
+  throw Error("No authored forge target reachable by a real solo formation");
+}
+function begin(f=fixture()){
+  const response=api.beginWarHeroActionV116(f.state,rules,f.targetId,[f.teamId],f.hunter,stamp);
+  assert(response.accepted,response.message);return {...f,world:response.state};
+}
+const identity=world=>({operationId:world.active.id,runId:world.active.hero.runId,expectedSequence:world.active.hero.sequence});
+function syntacticCheckpointFixture(world,elapsed=2){
+  // Deliberately only an envelope fixture. It is not a HuntCanvas gameplay or artistic proof.
+  const nativeRun=api.WAR_HERO_TEMPLATE_V116+":"+world.active.hero.encounterRun;
+  return {elapsed,retryCheckpoint:null,snapshot:{version:1,nextCheckpointIndex:0,checksum:"fixture",
+    checkpoint:{phase:"tracking",elapsed,bossMechanics:{missionId:api.WAR_HERO_TEMPLATE_V116},
+      huntRites:{missionId:api.WAR_HERO_TEMPLATE_V116,runId:nativeRun},insertion:{runId:nativeRun}}}};
+}
+function syntheticResult(world,outcome="success"){
+  // A synthetic callback tests settlement only; no native mission completion is inferred.
+  return {missionId:api.WAR_HERO_TEMPLATE_V116,difficultyId:world.active.hero.hunter.difficulty,outcome,
+    score:100,elapsedSeconds:120,completedObjectiveIds:api.warHeroActionMissionV116("").objectives.filter(item=>item.required).map(item=>item.id),
+    honorEvents:[],trophyQuality:null,trophyClaims:[],kills:1,scans:3,secondWindUsed:false,
+    completedAt:new Date(stamp+120000).toISOString()};
+}
+
+test("native action import freezes the acquired character and never mutates the campaign",()=>{
+  const f=fixture(),before=JSON.stringify(f.save),opened=begin(f);
+  assert.equal(JSON.stringify(f.save),before);
+  f.save.loadout.weaponIds[0]="combistick";
+  assert.notEqual(opened.world.active.hero.hunter.loadout.weaponIds[0],"combistick");
+  const unit=rules.units.find(item=>item.id===f.state.teams.find(team=>team.id===f.teamId).unitId);
+  assert.equal(opened.world.rav,f.state.rav-unit.upkeepRav);
+  assert.equal(opened.world.assignments[f.teamId],opened.world.active.id);
+  assert.equal(opened.world.active.teamIds.length,1);
+  assert.equal(opened.world.active.hero.participantId,f.state.teams.find(team=>team.id===f.teamId).members[0].id);
+  assert.equal(api.beginWarHeroActionV116(opened.world,rules,f.targetId,[f.teamId],f.hunter,stamp).accepted,false);
+});
+test("unsupported terrain, phantom squads and unowned equipment are refused without debit",()=>{
+  const f=fixture();
+  const notForge=rules.territories.find(item=>item.region!==api.WAR_HERO_FORGE_REGION_V116);
+  const twoPeople=f.state.teams.find(team=>team.members.length>1);
+  for(const response of [
+    api.beginWarHeroActionV116(f.state,rules,notForge.id,[f.teamId],f.hunter,stamp),
+    api.beginWarHeroActionV116(f.state,rules,f.targetId,[twoPeople.id],f.hunter,stamp),
+    api.beginWarHeroActionV116(f.state,rules,f.targetId,[f.teamId,twoPeople.id],f.hunter,stamp),
+    api.beginWarHeroActionV116(f.state,rules,f.targetId,[f.teamId],{...f.hunter,loadout:{...f.hunter.loadout,armorId:"invented"}},stamp),
+  ]){assert.equal(response.accepted,false);assert.equal(response.state,f.state);}
+});
+test("the native adapter retains objective/extraction IDs but does not rename a campaign territory",()=>{
+  const mission=api.warHeroActionMissionV116("Forge Éteinte");
+  assert.equal(mission.id,"volcano-bad-blood");
+  assert.equal(mission.biome,"volcano");
+  assert.equal(mission.prerequisiteMissionId,null);
+  assert.deepEqual(mission.baseRewards,{honor:0,clanMarks:0});
+  assert.deepEqual(mission.codexUnlockIds,[]);
+  assert.equal(mission.objectives.filter(item=>item.kind==="extract"&&item.required).length,1);
+  assert.match(mission.briefing,/adaptation originale/);
+  assert.match(mission.planetName,/Théâtre d’exercice/);
+});
+test("a bounded source-bound checkpoint suspends and reloads the same operation",()=>{
+  const {world}=begin();
+  const update=api.commandWarHeroActionV116(world,{...identity(world),type:"checkpoint",
+    payload:syntacticCheckpointFixture(world),now:stamp+2000,suspended:true},rules);
+  assert(update.accepted,update.message);
+  assert.equal(update.state.active.hero.sequence,1);
+  assert.equal(update.state.active.hero.suspended,true);
+  const restored=api.readWarOperationsV115(JSON.stringify(update.state),rules);
+  assert(restored,"Actual V115 archive accepts the bounded action state");
+  assert.deepEqual(restored.active.hero,update.state.active.hero);
+  const resumed=api.commandWarHeroActionV116(restored,{...identity(restored),type:"resume"},rules);
+  assert(resumed.accepted,resumed.message);assert.equal(resumed.state.active.hero.suspended,false);
+  assert.equal(resumed.state.rav,world.rav);assert.equal(resumed.state.active.id,world.active.id);
+  assert.equal(resumed.state.active.hero.runId,world.active.hero.runId);
+});
+test("a present falsy native-run marker cannot downgrade an action raid into the tactical grid",()=>{
+  const {world}=begin();
+  for(const marker of [null,false,0,""]){
+    const changed=structuredClone(world);changed.active.hero=marker;
+    assert.equal(api.validWarHeroStateV116(changed,rules),false);
+    assert.equal(api.readWarOperationsV115(JSON.stringify(changed),rules),null);
+  }
+});
+test("foreign run/source/participant and oversized checkpoint archives remain unreadable",()=>{
+  const {world}=begin();
+  const changed=mutate=>{const next=structuredClone(world);mutate(next.active.hero,next);return next;};
+  for(const invalid of [
+    changed(hero=>{hero.runId+=":other";}),
+    changed(hero=>{hero.sourceSha="f".repeat(64);}),
+    changed(hero=>{hero.participantId="not-a-member";}),
+    changed(hero=>{hero.hunter.inventory.weaponUpgrades["wristblades"]=999;}),
+  ])assert.equal(api.readWarOperationsV115(JSON.stringify(invalid),rules),null);
+  const payload=syntacticCheckpointFixture(world);
+  payload.snapshot.checkpoint.huntRites.runId="another-mission:1";
+  assert.equal(api.commandWarHeroActionV116(world,{...identity(world),type:"checkpoint",payload,now:stamp+2000,suspended:false},rules).accepted,false);
+  const huge=syntacticCheckpointFixture(world);huge.snapshot.unbounded="x".repeat(600000);
+  assert.equal(api.commandWarHeroActionV116(world,{...identity(world),type:"checkpoint",payload:huge,now:stamp+2000,suspended:false},rules).accepted,false);
+});
+test("out-of-range checkpoint dates are refused immutably without throwing",()=>{
+  const {world}=begin();let update;
+  assert.doesNotThrow(()=>{update=api.commandWarHeroActionV116(world,{...identity(world),type:"checkpoint",
+    payload:syntacticCheckpointFixture(world),now:Number.MAX_SAFE_INTEGER,suspended:false},rules);});
+  assert.equal(update.accepted,false);assert.equal(update.state,world);
+});
+test("stale callbacks and incomplete success cannot settle a raid",()=>{
+  const {world}=begin();
+  const incomplete=syntheticResult(world);incomplete.completedObjectiveIds.pop();
+  assert.equal(api.commandWarHeroActionV116(world,{...identity(world),type:"finish",result:incomplete},rules).accepted,false);
+  assert.equal(api.commandWarHeroActionV116(world,{...identity(world),expectedSequence:99,type:"death"},rules).accepted,false);
+  const foreign=syntheticResult(world);foreign.missionId="jungle-vey";
+  assert.equal(api.commandWarHeroActionV116(world,{...identity(world),type:"finish",result:foreign},rules).accepted,false);
+  assert.equal(world.reports.length,0);
+});
+test("synthetic native success settles only the actual participant once in the war archive",()=>{
+  const {world,save,teamId,targetId}=begin(),campaignBefore=JSON.stringify(save);
+  const done=api.commandWarHeroActionV116(world,{...identity(world),type:"finish",result:syntheticResult(world)},rules);
+  assert(done.accepted,done.message);
+  assert.equal(done.state.active,null);
+  assert.equal(done.state.assignments[teamId],undefined);
+  assert(done.state.intelIds.includes(targetId));assert(done.state.weakenedIds.includes(targetId));
+  const affected=done.state.teams.find(team=>team.id===teamId);
+  assert.equal(affected.resultReceipts.length,1);
+  assert.equal(affected.members[0].xp,Math.min(rules.parameters.xp_transaction_cap,rules.parameters.xp_hero));
+  assert.deepEqual(done.state.teams.filter(team=>team.id!==teamId),world.teams.filter(team=>team.id!==teamId));
+  assert.equal(JSON.stringify(save),campaignBefore);
+  assert.equal(done.state.reports.length,1);
+  assert(done.state.reports[0].sourceIds.includes("V116-NATIVE-HERO"));
+  assert.equal(api.commandWarHeroActionV116(done.state,{...identity(world),type:"finish",result:syntheticResult(world)},rules).accepted,false);
+  assert.equal(api.readWarOperationsV115(JSON.stringify(done.state),rules)?.reports.length,1);
+});
+test("a native death preserves one real war casualty; an immediate withdrawal earns nothing",()=>{
+  const {world,teamId}=begin();
+  const dead=api.commandWarHeroActionV116(world,{...identity(world),type:"death"},rules);
+  assert(dead.accepted,dead.message);
+  const original=world.teams.find(team=>team.id===teamId).members[0];
+  const wounded=dead.state.teams.find(team=>team.id===teamId).members[0];
+  assert.equal(wounded.id,original.id);assert.equal(wounded.status,"wounded");
+  assert.deepEqual(dead.state.reports[0].woundedIds,[original.id]);
+  assert.equal(dead.state.weakenedIds.length,0);
+  const fresh=begin().world;
+  const retreat=api.commandWarHeroActionV116(fresh,{...identity(fresh),type:"withdraw"},rules);
+  assert(retreat.accepted,retreat.message);
+  assert.deepEqual(retreat.state.teams,fresh.teams);
+  assert.equal(retreat.state.reports[0].outcome,"retreat");
+});
+test("legacy tactical saves have no action field and remain round-trip compatible",()=>{
+  const f=fixture();
+  const legacy=api.beginWarOperationV115(f.state,"stealth",f.targetId,[f.teamId],rules,stamp);
+  assert(legacy.accepted);
+  const restored=api.readWarOperationsV115(JSON.stringify(legacy.state),rules);
+  assert(restored);assert.equal(restored.active.hero,undefined);
+  assert.equal(api.commandWarHeroActionV116(restored,{...identity({...restored,active:{...restored.active,hero:{runId:"no-run",sequence:0}}}),type:"death"},rules).accepted,false);
+});
