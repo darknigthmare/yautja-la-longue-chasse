@@ -50,7 +50,7 @@ test('V115: static source families render at their actual floor and remain fixed
    const pose=world.homeworldResidentPoseV77(actor,seconds);assert.equal(pose.moving,false);assert.equal(pose.x,post.point.x);assert.equal(pose.y,post.point.y);
    const html=qa.render('app/game/HomeworldWorldSceneV77.tsx',{actor:post.approach,levelId:post.levelId,seconds,activeDoorId:null,activePointId:null,activeStreetContactV100:post.id,camera:{x:p.x-350,y:p.y-350,viewWidth:700,viewHeight:700}});
    assert(html.includes('data-homeworld-resident="'+post.id+'"'),post.id);
-   assert(html.includes('data-npc-role-v84="'+post.variantRole+'"'),post.id+' family');
+   assert(html.includes('data-homeworld-npc-role-v84="'+post.variantRole+'"'),post.id+' family');
    assert(html.includes('data-homeworld-street-label-v100="'+post.id+'"'),post.id+' label');
    assert(!html.includes('data-homeworld-resident="'+post.id+'" data-moving="true"'));
   }
