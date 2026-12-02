@@ -2,7 +2,7 @@ import { ARMORS, GEAR, WEAPONS } from "../data";
 import { normalizeHunterAppearanceV146 } from "../save";
 import type { DifficultyId, HunterAppearance, Loadout, PlayerInventory, SaveGame } from "../types";
 import { gauntletByIdV132 } from "./clanWarGauntletCatalogV132";
-import { normalizeHarvestInventoryV112 } from "./harvestInventoryV112";
+import { emptyHarvestInventoryV112, normalizeHarvestInventoryV112 } from "./harvestInventoryV112";
 import { normalizeControlBindings, type ControlBindings } from "./controlBindings";
 import { normalizeHuntAccessibilityV112, type HuntAccessibilityV112 } from "./huntAccessibilityV112";
 import { normalizeActiveHuntSave, ACTIVE_HUNT_RUNTIME_REVISION,
@@ -97,9 +97,13 @@ export function normalizeWarHeroHunterV116(value:unknown):WarHeroHunterV116|null
 export function importWarHeroHunterV116(
   save:SaveGame, appearance:HunterAppearance, clanId:string|null=null, gauntletVariantId:string|null=null,
 ):WarHeroHunterV116|null {
+  const sourceHarvest=normalizeHarvestInventoryV112(save.inventory.harvestV112);
+  if(!sourceHarvest)return null;
+  const inventory:PlayerInventory={...clone(save.inventory),harvestV112:{...emptyHarvestInventoryV112(),
+    toolCondition:sourceHarvest.toolCondition,...(sourceHarvest.reinforcedTool?{reinforcedTool:true as const}:{})}};
   return normalizeWarHeroHunterV116({
     ownerCreatedAt:save.createdAt,hunterName:save.profile.hunterName,clanId,
-    appearance:normalizeHunterAppearanceV146(appearance),loadout:clone(save.loadout),inventory:clone(save.inventory),
+    appearance:normalizeHunterAppearanceV146(appearance),loadout:clone(save.loadout),inventory,
     difficulty:save.settings.difficultyId,controlBindings:normalizeControlBindings(save.settings.controlBindings).bindings,
     huntAccessibility:normalizeHuntAccessibilityV112(save.settings.huntAccessibility),
     reducedGore:save.settings.reducedGore,screenShake:save.settings.screenShake,

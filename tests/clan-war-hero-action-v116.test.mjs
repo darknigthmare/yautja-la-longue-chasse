@@ -43,14 +43,25 @@ function syntheticResult(world,outcome="success"){
 test("native action import freezes the acquired character and never mutates the campaign",()=>{
   const f=fixture(),before=JSON.stringify(f.save),opened=begin(f);
   assert.equal(JSON.stringify(f.save),before);
-  f.save.loadout.weaponIds[0]="combistick";
-  assert.notEqual(opened.world.active.hero.hunter.loadout.weaponIds[0],"combistick");
+  const importedWeapon=opened.world.active.hero.hunter.loadout.weaponIds[0];
+  f.save.loadout.weaponIds[0]=importedWeapon==="combistick"?"plasma-caster":"combistick";
+  assert.equal(opened.world.active.hero.hunter.loadout.weaponIds[0],importedWeapon);
   const unit=rules.units.find(item=>item.id===f.state.teams.find(team=>team.id===f.teamId).unitId);
   assert.equal(opened.world.rav,f.state.rav-unit.upkeepRav);
   assert.equal(opened.world.assignments[f.teamId],opened.world.active.id);
   assert.equal(opened.world.active.teamIds.length,1);
   assert.equal(opened.world.active.hero.participantId,f.state.teams.find(team=>team.id===f.teamId).members[0].id);
   assert.equal(api.beginWarHeroActionV116(opened.world,rules,f.targetId,[f.teamId],f.hunter,stamp).accepted,false);
+});
+test("the war imports tool condition and reinforcement but never clones the campaign depot",()=>{
+  const save=campaign();save.inventory.harvestV112.toolCondition=37;save.inventory.harvestV112.reinforcedTool=true;
+  save.inventory.harvestV112.archive=[{speciesId:"creature",partId:"skin",label:"Peau",count:2,qualityTotal:150}];
+  const before=JSON.stringify(save);
+  const hunter=api.importWarHeroHunterV116(save,save.appearance);
+  assert(hunter);assert.equal(hunter.inventory.harvestV112.toolCondition,37);
+  assert.equal(hunter.inventory.harvestV112.reinforcedTool,true);
+  assert.deepEqual(hunter.inventory.harvestV112.specimens,[]);assert.deepEqual(hunter.inventory.harvestV112.archive,[]);
+  assert.deepEqual(hunter.inventory.harvestV112.jobs,[]);assert.equal(JSON.stringify(save),before);
 });
 test("unsupported terrain, phantom squads and unowned equipment are refused without debit",()=>{
   const f=fixture();

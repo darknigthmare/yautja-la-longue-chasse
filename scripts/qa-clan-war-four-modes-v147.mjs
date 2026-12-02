@@ -83,7 +83,7 @@ try{
  started=true;
  const addr=server.address();assert.ok(addr&&typeof addr==="object");
  const url=`http://127.0.0.1:${addr.port}/`;
- browser=await chromium.launch({channel:process.env.AUDIT_CHROME_CHANNEL||"chrome",headless:true});
+ browser=await chromium.launch(process.env.AUDIT_CHROME_EXECUTABLE?{executablePath:process.env.AUDIT_CHROME_EXECUTABLE,headless:true}:{channel:process.env.AUDIT_CHROME_CHANNEL||"chrome",headless:true});
  for(const plan of modes){
    const context=await browser.newContext({locale:"fr-FR",viewport:{width:1280,height:850}});
    const page=await context.newPage();page.setDefaultTimeout(30000);
@@ -99,18 +99,21 @@ try{
    await page.evaluate(key=>localStorage.setItem(key,"campaign-stays-unchanged"),sentinel);
    assert.equal(await readArchive(page),null);
    await op.getByRole("button",{name:plan.button}).click();
-   await op.getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(targetId);
-   const members=op.locator('input[type="checkbox"]');
+   const briefing=page.getByRole("dialog",{name:"Préparer un mandat",exact:true});await briefing.waitFor();
+   await briefing.locator('[data-war-briefing-step-button="target"]').click();
+   await briefing.getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(targetId);
+   await briefing.locator('[data-war-briefing-step-button="teams"]').click();
+   const members=briefing.locator('[data-war-briefing-panel="teams"] input[type="checkbox"]');
    const count=await members.count();
    assert.ok(count>=1,`Missing team roster in ${plan.id}`);
    for(let index=count-1;index>=1;index--){
      if(await members.nth(index).isChecked())await members.nth(index).uncheck();
    }
    if(!await members.first().isChecked())await members.first().check();
-   const launch=op.getByRole("button",{name:/^Lancer :/});
+   const launch=briefing.getByRole("button",{name:/^Lancer :/});
    assert.equal(await launch.isEnabled(),true,`Invalid real V6 route for ${plan.id}`);
    assert.equal(await op.locator('[data-testid="clan-operations-gauntlet-v133"]').getAttribute("data-current-mode"),plan.id);
-   await launch.click();
+   await launch.click();await briefing.waitFor({state:"hidden"});
    await page.waitForFunction(({id,key})=>{
       const raw=localStorage.getItem(key);
       if(!raw)return false;

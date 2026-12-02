@@ -1067,6 +1067,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const campaignOperationRef = useRef(false);
   const [huntMusicContext, setHuntMusicContext] = useState<GameMusicContext | null>("exploration");
   const [warHeroMusicContext,setWarHeroMusicContext]=useState<GameMusicContext|null>(null);
+  const [warHeroInputOwner,setWarHeroInputOwner]=useState(false);
   const [hubLocation, setHubLocation] = useState<HubLocation>(entry.location === "homeworld" ? "homeworld" : entry.location === "clan-ship" ? "clan-ship" : "deck");
   const [justiceReturnScreen, setJusticeReturnScreen] = useState<HubLocation | "map">("deck");
   const [justiceJurisdiction, setJusticeJurisdiction] = useState<JusticeJurisdictionId>("homeworld");
@@ -5278,8 +5279,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     else if (newGamePhase === "briefing") { setNewGamePhase("identity"); setScreen("customization"); }
     else if (screen !== "title") go(hubLocation);
   }, [archiveRecoveryIssue, archiveTransferBusy, go, hubLocation, pendingHuntResult, trophyTutorialOpen, closeTrophyTutorial, screen, settingsOpen, newGamePhase, returnToMainMenu, chronicleReturnScreen, closeLegacyFinaleR2, archiveReturnV85]);
+  const warHeroOwnsInput=screen==="clan-war"&&warHeroInputOwner;
   useEffect(() => {
-    if (!["clan-chronicle", "clan-war", "sprite-library"].includes(screen) || settingsOpen) return;
+    if (!["clan-chronicle", "clan-war", "sprite-library"].includes(screen) || settingsOpen || warHeroOwnsInput) return;
     const onBack = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.repeat || event.defaultPrevented) return;
       event.preventDefault();
@@ -5287,12 +5289,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     };
     document.addEventListener("keydown", onBack);
     return () => document.removeEventListener("keydown", onBack);
-  }, [screen, settingsOpen, menuBack]);
+  }, [screen, settingsOpen, menuBack, warHeroOwnsInput]);
   const menuGamepadEnabled = Boolean(archiveRecoveryIssue) || (!trophyWorkshop && !trophyTutorialOpen && (settingsOpen || Boolean(pendingHuntResult) ||
     !["prologue", "youth-training", "solo-v66", "solo-v67", "solo-v68", "solo-v69", "solo-v70", "solo-v90", "homeworld-region-v68", "homeworld-passage-v67", "game-reserve", "mobility", "mission", "deck", "ship", "clan-ship", "wolf-castle", "planet-arrival", "buried-cradle", "map", "medbay", "training", "pit", "pit-narrative", "mausoleum", "homeworld", "homeworld-expedition", "glass-desert-expedition"].includes(screen)));
   const conservationPadButtonsV112=normalizeHuntAccessibilityV112(save.settings.huntAccessibility).gamepadButtons;
   const conservationPadActiveV112=!trophyTutorialOpen&&!settingsOpen&&!pendingHuntResult&&!archiveRecoveryIssue&&(screen==="armory"||screen==="trophies");
-  useMenuGamepad(gameShellRef, menuGamepadEnabled, `${screen}:${settingsOpen}:${Boolean(pendingHuntResult)}:${Boolean(archiveRecoveryIssue)}`, menuBack,
+  useMenuGamepad(gameShellRef, menuGamepadEnabled&&!warHeroOwnsInput, `${screen}:${settingsOpen}:${Boolean(pendingHuntResult)}:${Boolean(archiveRecoveryIssue)}:${warHeroOwnsInput}`, menuBack,
     conservationPadActiveV112?{confirmButton:conservationPadButtonsV112.jump,backButton:conservationPadButtonsV112.interact}:undefined);
 
   const primaryWeapon =
@@ -5357,7 +5359,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   if (!hydrated && !archiveRecoveryIssue) return <DeferredGameScreen />;
 
   if (archiveRecoveryIssue) return (
-    <main className="game-shell" ref={gameShellRef} data-game-content-version={GAME_CONTENT_VERSION}>
+    <main className="game-shell" ref={gameShellRef} data-game-screen={screen}
+      data-menu-gamepad-enabled={menuGamepadEnabled&&!warHeroOwnsInput} data-war-hero-input-owner={warHeroOwnsInput} data-game-content-version={GAME_CONTENT_VERSION}>
       <section className="screen panel-screen" role="alertdialog" aria-modal="true" aria-labelledby="archive-recovery-title">
         <div className="screen-safe">
           <h1 id="archive-recovery-title">Archives protégées</h1>
@@ -5378,7 +5381,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // V155: after a Hardcore death nothing else is played; the hunt screen stays until its death report.
   const hardcoreStatus = hardcoreStatusV155(save);
   if ((hardcoreStatus === "death-pending" || hardcoreStatus === "closed") && screen !== "mission") return (
-    <main className="game-shell" ref={gameShellRef} data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
+    <main className="game-shell" ref={gameShellRef} data-game-screen={screen}
+      data-menu-gamepad-enabled={menuGamepadEnabled&&!warHeroOwnsInput} data-war-hero-input-owner={warHeroOwnsInput} data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
       <HardcoreChroniclePanelV155 save={save} busy={campaignSaveBusy} onClose={closeHardcoreChronicleSession} onMainMenu={() => { void returnToMainMenu(); }} />
       {campaignSaveMessage && <p role="status">{campaignSaveMessage}</p>}
     </main>
@@ -5386,7 +5390,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // V162: a chronicle closed by the Black God sacrifice is read-only; nothing else is played.
   if (blackGodStatusV162(save) === "sacrificed") return (
-    <main className="game-shell" ref={gameShellRef} data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
+    <main className="game-shell" ref={gameShellRef} data-game-screen={screen}
+      data-menu-gamepad-enabled={menuGamepadEnabled&&!warHeroOwnsInput} data-war-hero-input-owner={warHeroOwnsInput} data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
       <BlackGodChronicleClosedV162 save={save} busy={campaignSaveBusy} onMainMenu={() => { void returnToMainMenu(); }} />
       {campaignSaveMessage && <p role="status">{campaignSaveMessage}</p>}
     </main>
@@ -5394,7 +5399,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   return (
     <main
-      ref={gameShellRef}
+      ref={gameShellRef} data-game-screen={screen}
+      data-menu-gamepad-enabled={menuGamepadEnabled&&!warHeroOwnsInput} data-war-hero-input-owner={warHeroOwnsInput}
       className="game-shell"
       data-game-shell="yautja-long-hunt"
       data-high-contrast={
@@ -5416,6 +5422,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             suspended={settingsOpen}
             heroHunter={importWarHeroHunterV116(save,campaignAppearanceV146(save),null,save.gauntletV134?.equippedId??null)}
             onHeroSound={playGameplaySound} onHeroMusicContext={setWarHeroMusicContext}
+            onHeroInputOwnerChange={setWarHeroInputOwner}
             onGauntletSound={playGauntletSignal} onEquipGauntlet={equipGauntletCampaignV134} onClaimGauntletStudy={claimGauntletResearchV134}
             onNarrativeCommand={archiveReturnV85 === "clan-ship" ? onWarNarrativeCommandR2M035 : undefined}
             onConquestCommand={["deck", "clan-ship"].includes(archiveReturnV85) ? onConquestCommandR2M037 : undefined}

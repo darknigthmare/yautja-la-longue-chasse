@@ -13,7 +13,7 @@ Les personnages et événements d’une campagne ne sont pas ressuscités par ce
 ## Propriétaires des données
 
 - `SaveGame` est une source en lecture seule : apparence, équipement réellement acquis,
-  améliorations, accessibilité et commandes sont copiés à l’entrée.
+  améliorations, accessibilité et commandes sont copiés à l’entrée. Le couteau conserve son usure et son renfort ; les matériaux, spécimens et travaux du dépôt de campagne ne sont pas clonés dans la partie.
 - Une formation V6 d’une seule personne apte est réservée par le mécanisme existant.
   Son entretien RAV est débité une seule fois ; aucun équipier invisible n’est récompensé.
 - Le mandat, son avatar gelé, sa séquence et son enveloppe de reprise sont dans

@@ -102,13 +102,16 @@ try{
   const team=await lab.getAttribute("data-legal-team");
   assert.ok(target&&team);
   await op(a).getByRole("button",{name:/^Bataille totale/}).click();
-  await op(a).getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(target);
-  const choices=op(a).locator('input[type="checkbox"]');
+  const briefing=a.getByRole("dialog",{name:"Préparer un mandat",exact:true});await briefing.waitFor();
+  await briefing.locator('[data-war-briefing-step-button="target"]').click();
+  await briefing.getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(target);
+  await briefing.locator('[data-war-briefing-step-button="teams"]').click();
+  const choices=briefing.locator('[data-war-briefing-panel="teams"] input[type="checkbox"]');
   for(let i=await choices.count()-1;i>=1;i--)if(await choices.nth(i).isChecked())await choices.nth(i).uncheck();
   if(!await choices.first().isChecked())await choices.first().check();
-  const launch=op(a).getByRole("button",{name:/^Lancer :/});
+  const launch=briefing.getByRole("button",{name:/^Lancer :/});
   assert.equal(await launch.isEnabled(),true,"Actual W3/V6 route is required");
-  await launch.click();
+  await launch.click();await briefing.waitFor({state:"hidden"});
   await a.waitForFunction(k=>{
     const s=JSON.parse(localStorage.getItem(k)||"null");
     return s?.serial===1&&s.active?.mode==="rts"&&s.active?.rts?.realtime===true;
