@@ -6,7 +6,7 @@ export const EARTH_HUNT_ACTIONS = {
   dodge: "Esquiver",
   feint: "Feinter la garde",
   pursue: "Couper la fuite",
-  spare: "Épargner la cheffe et offrir un gage",
+  spare: "Épargner la cheffe",
   finish: "Conclure le duel loyal",
   identify: "Identifier la prise",
   harvest: "Prélever et sceller",
@@ -48,7 +48,7 @@ export const NORILSK_DUEL_HUNT = {
   ],
   duel: {
     yield: "Mira tombe à genoux et lâche son couteau. Tu peux lui offrir le salut ou conclure le duel.",
-    spare: "Mira repart vivante avec le gage. Ramène le rapport « Honorée » au dépôt.",
+    spare: "Mira repart vivante après le salut. Ramène le rapport « Honorée » au dépôt.",
     defeat: "Mira te désarme. L’équipe ARGOS t’emporte en cellule.",
   },
 } satisfies EarthFieldHunt;

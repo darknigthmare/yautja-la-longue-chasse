@@ -556,6 +556,16 @@
   border-color: #c2a96e88;
 }
 
+.mapCivicLandmark {
+  position: absolute;
+  width: clamp(12px, 2vw, 16px);
+  height: auto;
+  border-radius: 50%;
+  outline: 1px solid #d2ad70;
+  background: #122020;
+  transform: translate(-50%, -50%);
+}
+
 .mapActor {
   position: absolute;
   width: 6px;

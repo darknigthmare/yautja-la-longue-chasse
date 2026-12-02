@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none" stroke-linejoin="miter" stroke-linecap="square">
+<defs><linearGradient id="trace" x1="0" y1="0" x2="12" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe2b1"/><stop offset=".24" stop-color="#ff9470"/><stop offset=".72" stop-color="#ff5339"/><stop offset="1" stop-color="#e42e30"/></linearGradient><path id="mark" d="M9 37H16L21 22 27 45 33 14 39 41 44 27 48 35H55 M13 47 20 52H44L51 47"/></defs>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#mark" stroke="#780d18" stroke-width="6.2" opacity="0.44"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#mark" stroke="#bc1921" stroke-width="4" opacity="1"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#mark" stroke="#ff704b" stroke-width="2.2" opacity="1"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#mark" stroke="url(#trace)" stroke-width="1.15" opacity="1"/>
+</svg>

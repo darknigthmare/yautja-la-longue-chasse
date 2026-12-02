@@ -1,4 +1,5 @@
 "use client";
+import stationStyles from "./StationReadouts.module.css";
 import { applyResidenceActionV149, emptyResidenceV149, houseForBuildingV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149, type ResidenceActionV149 } from "./systems/residenceV149";
 import ResidencePanelV149 from "./ResidencePanelV149";
 import { residenceTrophiesR2M038 } from "./systems/trophyIntroductionR2M038";
@@ -5786,6 +5787,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "earth-okavango-v171" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
           <EarthOkavangoV171 key={save.createdAt} view={earthViewV171} appearance={save.appearance} loadout={save.loadout}
+            voiceVolume={save.settings.masterVolume * save.settings.effectsVolume}
             fieldAdmission={earthAccessV171.allowed ? earthAccessV171.fieldAdmission : undefined}
             blocked={settingsOpen || !earthAccessV171.allowed || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
             notice={earthNoticeV171} onOrder={commandEarthV171}
@@ -6336,7 +6338,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <strong>{selectedMission.targetName}</strong>
                 </div>
               </div>
-              <div className="briefing-panel">
+              <div className={`briefing-panel ${stationStyles.briefingDrawer}`}>
                 <p className="mission-planet">{selectedMission.planetName}</p>
                 <h2 id="briefing-title">{selectedMission.title}</h2>
                 {newGamePhase === "briefing" && <section className="save-transfer" aria-label="Première chasse guidée" data-first-hunt-briefing>
@@ -6346,7 +6348,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <button type="button" className="alien-button" data-launch-mission onClick={launchMission}>Commencer la première chasse guidée</button>
                   <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Vérifier mes commandes</button>
                 </section>}
-                <details open={!newGamePhase} data-full-hunt-briefing>
+                <details key={selectedMission.id} className={stationStyles.readout} data-full-hunt-briefing>
                 <summary>Briefing complet, objectifs, code et équipement</summary>
                 <p>{selectedMission.briefing}</p>
                 {lineageField?.stage === "travel" && lineageField.missionId === selectedMission.id && (
@@ -6454,7 +6456,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   </div>
                 </div>
                 </details>
-                <InsertionPlanPanel plan={insertionPlan} missionId={selectedMission.id} shipId={selectedShipId}
+                <details className={stationStyles.readout}>
+                  <summary>Plan d’insertion et équipage</summary>
+                  <InsertionPlanPanel plan={insertionPlan} missionId={selectedMission.id} shipId={selectedShipId}
                   shipEnergy={save.shipInsertionEnergy} onRecharge={rechargeInsertionShip}
                   ownerCreatedAt={save.createdAt} roster={save.expeditionRoster} clanMarks={save.profile.clanMarks}
                   campaignAccess={evaluateClanShipAccess(save)}
@@ -6462,6 +6466,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   busy={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt}
                   onChange={setInsertionPlan} onRecruit={recruitExpeditionHunter} onAssign={assignExpeditionHunter}
                   onReserve={reserveExpeditionHunter} onCare={careForExpeditionHunter} />
+                </details>
                 {resumableHunt && <p role="status">Une chasse est suspendue. Reprends-la avant un nouveau départ.</p>}
                 <div className="briefing-actions">
                   {resumableHunt && <button type="button" className="alien-button" onClick={resumeActiveHunt}>
