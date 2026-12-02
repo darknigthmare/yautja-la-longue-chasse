@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {homeworldQaModelV64} from './homeworld-qa-model-v64.mjs';
+import {loadBrowserEvidenceV115, browserEvidenceColumnsV115, browserEvidenceQaRowsV115} from './homeworld-npc-browser-evidence-v115.mjs';
 
 const root = process.cwd();
 const readJson = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
@@ -201,10 +202,11 @@ const report = {
 };
 
 const args = process.argv.slice(2);
-let output = 'production/INTEGRATION_PNJ_20261202.json', stdout = false, requireMounted = false;
+let output = 'production/INTEGRATION_PNJ_20261202.json', stdout = false, requireMounted = false, browserEvidenceManifest = null;
 for (let index = 0; index < args.length; index++) {
   if (args[index] === '--json-stdout') stdout = true;
   else if (args[index] === '--require-mounted') requireMounted = true;
+  else if (args[index] === '--browser-evidence' && args[index + 1]) browserEvidenceManifest = args[++index];
   else if (args[index] === '--output' && args[index + 1]) output = args[++index];
   else throw new Error('Unsupported or incomplete argument: ' + args[index]);
 }
@@ -212,6 +214,34 @@ if (requireMounted) {
   assert.equal(mountedActors, 50, 'All 50 scene bindings must be assembled before final integration export');
   assert.equal(historicalPosts.length, 4, 'All four existing animal-workstation records must remain present');
   assert.equal(mountedHistoricalPosts, 4, 'All four existing animal-workstation IDs must remain in the compiled urban population');
+}
+if (browserEvidenceManifest) {
+  const evidenceActors = [...newActors, ...historical].map(actor => ({
+    ...actor, fallbackSourceSha256: variantById.get(actor.fallbackSourceId)?.sha256 ?? '',
+  }));
+  const records = loadBrowserEvidenceV115({root, manifestFile: browserEvidenceManifest, actors: evidenceActors});
+  for (const actor of [...newActors, ...historical]) {
+    Object.assign(actor, browserEvidenceColumnsV115(records, actor.npcId));
+  }
+  for (const option of clanOptions) if (option.npcId) {
+    Object.assign(option, browserEvidenceColumnsV115(records, option.npcId));
+  }
+  qa.push(...browserEvidenceQaRowsV115(records));
+  const pending = newActors.filter(actor => actor.browserQa === 'pending-scenarios-at-recorded-source').length;
+  Object.assign(report.summary, {
+    browserQa: 'individual-scenario-evidence-recorded; no-global-pass-inferred',
+    browserEvidenceManifest,
+    browserQaPassedNewActors: newActors.filter(actor => actor.browserQa === 'passed-scenarios-at-recorded-source').length,
+    browserQaPendingNewActors: pending,
+    browserQaUnrecordedNewActors: newActors.filter(actor => actor.browserQa === 'not-recorded-by-this-export').length,
+    browserQaPassedHistoricalActors: historical.filter(actor => actor.browserQa === 'passed-scenarios-at-recorded-source').length,
+  });
+  const browser = qa.find(row => row.id === 'browser');
+  Object.assign(browser, {
+    status: 'individual-scenario-evidence-recorded', scope: 'Source commits and each scenario retained in the following QA rows',
+    evidence: browserEvidenceManifest,
+    limits: pending + ' new actors still have an incomplete supplied scenario; no overall report pass, production, human-art or canonical approval inferred.',
+  });
 }
 const text = JSON.stringify(report, null, 2) + '\n';
 if (stdout) process.stdout.write(text);

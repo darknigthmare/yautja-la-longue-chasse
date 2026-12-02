@@ -485,6 +485,9 @@
     "public/game/homeworld/v84/npcs/healer/07.png",
     "public/game/homeworld/v84/npcs/guard/10.png",
     "public/game/homeworld/v81/prime-sky.png",
-    "tests/companion-medical-paint-clearance-v115.test.mjs"
+    "tests/companion-medical-paint-clearance-v115.test.mjs",
+    "scripts/materialize-homeworld-npc-browser-v115.mjs",
+    "docs/qa/homeworld-npc-browser-sources-v115.json",
+    "tests/homeworld-npc-browser-evidence-v115.test.mjs"
   ]
 }
