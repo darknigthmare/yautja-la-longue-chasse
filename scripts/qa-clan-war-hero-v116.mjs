@@ -93,9 +93,20 @@ try{
   // gesture is not expected to emit a gameplay checkpoint.
   const otherTab=await context.newPage();await otherTab.waitForLoadState("domcontentloaded");
   await otherTab.bringToFront();await page.bringToFront();
+  const focusSessions=await Promise.all([context.newCDPSession(page),context.newCDPSession(otherTab)]);
+  const useRealTabVisibility=async()=>{
+    // Playwright 1.63 enables focus emulation for main frames. Restore Chromium's
+    // real tab lifecycle so the production blur/hidden handlers can be exercised.
+    // Keep these sessions attached: detaching could reset a protocol override.
+    await Promise.all(focusSessions.map(session=>session.send("Emulation.setFocusEmulationEnabled",{enabled:false})));
+    await page.bringToFront();
+    assert.equal(await page.evaluate(()=>document.hidden),false,"The actual native tab must be visible before gameplay");
+    assert.equal(await otherTab.evaluate(()=>document.hidden),true,"The actual secondary tab must be hidden before the real pause event");
+  };
   page.on("pageerror",error=>errors.push({viewport:viewport.name,message:error.message}));
   page.on("response",response=>{if(new URL(response.url()).origin===url&&response.status()>=400)httpErrors.push({viewport:viewport.name,url:response.url(),status:response.status()});});
   await page.goto(url+"/",{waitUntil:"domcontentloaded"});
+  await useRealTabVisibility();
   await page.getByTestId("native-war-fixture-v116").waitFor();
   await ops(page).locator('[data-war-command="briefing"]').waitFor();
   const originalCampaign=await page.evaluate(key=>localStorage.getItem(key),campaignKey);assert(originalCampaign);
@@ -167,6 +178,7 @@ try{
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),campaignKey),originalCampaign);
   await shot(page,viewport.name+"-native-suspended",page.locator('[data-war-hero-run]'));
   await page.reload({waitUntil:"domcontentloaded"});
+  await useRealTabVisibility();
   const resume=page.getByRole("button",{name:"Reprendre le raid sauvegardé",exact:true});await resume.waitFor();
   const reloaded=await archive(page);assert.equal(reloaded.active.hero.runId,runId);assert.equal(reloaded.active.id,operationId);
   assert.equal(reloaded.rav,startingRav);assert.equal(reloaded.serial,serial);
