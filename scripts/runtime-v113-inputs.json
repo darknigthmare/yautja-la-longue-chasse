@@ -436,6 +436,12 @@
     "tests/fixtures/homeworld-npc-assignments-before-v115.json",
     "docs/homeworld-clan-source-options-v115.json",
     "docs/qa/homeworld-clan-casting-v115-metrology.json",
-    "docs/qa/homeworld-clan-casting-v115-visual-anchors.json"
+    "docs/qa/homeworld-clan-casting-v115-visual-anchors.json",
+    "tests/homeworld-npc-renderer-v115.test.mjs",
+    "tests/homeworld-capital-posts-v115.test.mjs",
+    "tests/homeworld-native-occupations-v115.test.mjs",
+    "tests/homeworld-resident-dressing-occlusion-20261202.test.mjs",
+    "scripts/export-homeworld-npc-casting-v115.mjs",
+    "scripts/build-homeworld-npc-workbook-v115.py"
   ]
 }

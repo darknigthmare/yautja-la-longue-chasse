@@ -23,28 +23,30 @@ const fromPixel=(building,x,y)=>{
 // a copied implementation of the new facade registry. These are native paint
 // witnesses; terrain admission for an actual resident remains a separate check.
 function witness({opaque}){
- for(const building of dressing){
-  const art=building.art,bounds=art.alphaBounds,rows=art.opaqueRowsV76;
-  assert(rows,'the real V113 source supplies native opacity runs');
-  for(let row=bounds.y;row<bounds.y+bounds.height;row+=8){
-   const runs=rows[row]??[],xs=[];
-   if(opaque){
-    for(let i=0;i<runs.length;i+=2)xs.push((runs[i]+runs[i+1])/2);
-   }else{
-    let start=bounds.x;
-    for(let i=0;i<runs.length;i+=2){
-     if(runs[i]>start+1)xs.push((start+runs[i])/2);
-     start=Math.max(start,runs[i+1]);
-    }
-    if(start<bounds.x+bounds.width-1)xs.push((start+bounds.x+bounds.width)/2);
+ // V113 also reuses legacy V64 volumes without optional native alpha runs.
+ // Pin the V81 clan residence so both witnesses exercise measured source paint.
+ const building=dressing.find(candidate=>candidate.sourceBuildingId==='residence-clans-1');
+ assert(building,'the actual V113 V81 clan-residence volume must be mounted');
+ const art=building.art,bounds=art.alphaBounds,rows=art.opaqueRowsV76;
+ assert(rows,'the real V113 clan-residence source supplies native opacity runs');
+ for(let row=bounds.y;row<bounds.y+bounds.height;row+=8){
+  const runs=rows[row]??[],xs=[];
+  if(opaque){
+   for(let i=0;i<runs.length;i+=2)xs.push((runs[i]+runs[i+1])/2);
+  }else{
+   let start=bounds.x;
+   for(let i=0;i<runs.length;i+=2){
+    if(runs[i]>start+1)xs.push((start+runs[i])/2);
+    start=Math.max(start,runs[i+1]);
    }
-   for(const x of xs){
-    const point=fromPixel(building,x,row+.5),level=building.levelId;
-    if(point.y>=api.homeworldBuildingRenderDepthV76(building,point))continue;
-    if(api.homeworldBuildingCoversPaintV76(building,point)!==opaque||former(level,point))continue;
-    if(!opaque&&all.some(candidate=>covered(candidate,level,point)))continue;
-    return{building,level,point,sourcePixel:{x,y:row+.5}};
-   }
+   if(start<bounds.x+bounds.width-1)xs.push((start+bounds.x+bounds.width)/2);
+  }
+  for(const x of xs){
+   const point=fromPixel(building,x,row+.5),level=building.levelId;
+   if(point.y>=api.homeworldBuildingRenderDepthV76(building,point))continue;
+   if(api.homeworldBuildingCoversPaintV76(building,point)!==opaque||former(level,point))continue;
+   if(!opaque&&all.some(candidate=>covered(candidate,level,point)))continue;
+   return{building,level,point,sourcePixel:{x,y:row+.5}};
   }
  }
  return null;
