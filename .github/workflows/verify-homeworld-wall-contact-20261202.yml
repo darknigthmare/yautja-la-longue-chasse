@@ -12,7 +12,7 @@ jobs:
       - name: Checkout the exact native wall implementation
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ad9756a32a45897228f2d3c4e3244410940d904a
+          ref: 8466cb0f1df5efe4a46f04536b43efc9682dedfd
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p outputs/homeworld-wall-contact
           git rev-parse HEAD > outputs/homeworld-wall-contact/source.txt
-          node --test tests/homeworld-wall-contact-20261202.test.mjs tests/homeworld-foundations-v90.test.mjs tests/homeworld-natural-rock-faces-v112.test.mjs | tee outputs/homeworld-wall-contact/tests.txt
+          node --test tests/homeworld-foundation-connections.test.mjs tests/homeworld-wall-contact-20261202.test.mjs tests/homeworld-foundations-v90.test.mjs tests/homeworld-natural-rock-faces-v112.test.mjs | tee outputs/homeworld-wall-contact/tests.txt
       - name: Preserve exact raster qualification result
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
