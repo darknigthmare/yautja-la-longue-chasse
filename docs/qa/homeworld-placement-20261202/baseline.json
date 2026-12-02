@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a33d891e63d66c5b61fa9f9d85beb7fd7d695235",
+  "run": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46838683485",
+  "baselineDiagnosticCommit": "32e58c2ecedb0e5ddba0719bc2f9eed1695172cc",
+  "method": "Scene prop() sprite boxes against the real alpha of buildings and closed facades (V78, V113) painted later (prop y < building front-edge depth). Bounding-box cover; confirm on screen.",
+  "observed": {
+    "schemaVersion": 1,
+    "release": "V113",
+    "minCover": 0.6,
+    "method": "Scene prop() sprite boxes against the real alpha of buildings and closed facades (V78, V113) painted later (prop y < building front-edge depth). Bounding-box cover; confirm on screen.",
+    "props": 465,
+    "findings": [
+      {
+        "layer": "prop-v77",
+        "id": "life-v69-brazier-temple",
+        "label": "brazier-v69",
+        "levelId": "+1",
+        "x": 2970,
+        "y": 583.5,
+        "building": "rite-sanctum",
+        "buildingFrontY": 958,
+        "cover": 1
+      },
+      {
+        "layer": "prop-v77",
+        "id": "beacon-v64-rite-sanctum",
+        "label": "beacon",
+        "levelId": "+1",
+        "x": 3900.7737637261766,
+        "y": 926.1102060526193,
+        "building": "residence-temple-2",
+        "buildingFrontY": 1300,
+        "cover": 1
+      },
+      {
+        "layer": "frontage-v75",
+        "id": "v75-frontage:rite-sanctum:1",
+        "label": "clan-banner",
+        "levelId": "+1",
+        "x": 3493.0842254010854,
+        "y": 1020.2921594209467,
+        "building": "residence-temple-1",
+        "buildingFrontY": 1340,
+        "cover": 1
+      },
+      {
+        "layer": "connection-v72",
+        "id": "connection-furniture-v72:storm-chain:1",
+        "label": "sealed-jars",
+        "levelId": "+1",
+        "x": 3710,
+        "y": 280,
+        "building": "rite-sanctum",
+        "buildingFrontY": 839,
+        "cover": 1
+      },
+      {
+        "layer": "exterior-v76",
+        "id": "exterior-v76-039",
+        "label": "Jardin des rites · Lanterne de résine",
+        "levelId": "+1",
+        "x": 3090,
+        "y": 504,
+        "building": "rite-sanctum",
+        "buildingFrontY": 958,
+        "cover": 1
+      },
+      {
+        "layer": "exterior-v76",
+        "id": "exterior-v76-040",
+        "label": "Jardin des rites · Jarres scellées",
+        "levelId": "+1",
+        "x": 2990,
+        "y": 519,
+        "building": "rite-sanctum",
+        "buildingFrontY": 958,
+        "cover": 1
+      },
+      {
+        "layer": "exterior-v76",
+        "id": "exterior-v76-047",
+        "label": "Repos des remparts · Banc de terrasse · orientation droite",
+        "levelId": "0",
+        "x": 5810,
+        "y": 2060,
+        "building": "residence-rampart-walk-1",
+        "buildingFrontY": 2380,
+        "cover": 1
+      },
+      {
+        "layer": "exterior-v76",
+        "id": "exterior-v76-055",
+        "label": "Halte de la galerie · Lanterne de résine",
+        "levelId": "-1B",
+        "x": 4035,
+        "y": 2848,
+        "building": "residence-undercity-2",
+        "buildingFrontY": 3261,
+        "cover": 1
+      },
+      {
+        "layer": "court-v78",
+        "id": "urban-v81:lower-maintenance:case",
+        "label": "Réserves de maintenance au revers de la cour",
+        "levelId": "-1A",
+        "x": 4400,
+        "y": 2980,
+        "building": "urban-v78:lower-work-north:facade",
+        "buildingFrontY": 3385,
+        "cover": 0.94
+      },
+      {
+        "layer": "prop-v77",
+        "id": "beacon-v64-convoy-workshop",
+        "label": "beacon",
+        "levelId": "-1C",
+        "x": 2031.8473548992672,
+        "y": 4301.046929453081,
+        "building": "residence-convoy-works-1",
+        "buildingFrontY": 4981,
+        "cover": 0.92
+      },
+      {
+        "layer": "exterior-v76",
+        "id": "exterior-v76-015",
+        "label": "Halte de la galerie · Lanterne de résine",
+        "levelId": "-1B",
+        "x": 3772,
+        "y": 2792,
+        "building": "residence-undercity-2",
+        "buildingFrontY": 3183,
+        "cover": 0.82
+      },
+      {
+        "layer": "prop-v77",
+        "id": "beacon-v64-undercity-refuge",
+        "label": "beacon",
+        "levelId": "-1B",
+        "x": 4675,
+        "y": 3318.5,
+        "building": "residence-undercity-1",
+        "buildingFrontY": 3625,
+        "cover": 0.78
+      }
+    ]
+  },
+  "correctionTargets": [
+    {
+      "id": "life-v69-brazier-temple",
+      "table": "PROP",
+      "proposed": {
+        "x": 2860,
+        "y": 813.5
+      }
+    },
+    {
+      "id": "beacon-v64-rite-sanctum",
+      "table": "PROP",
+      "proposed": {
+        "x": 4020.8,
+        "y": 1026.1
+      }
+    },
+    {
+      "id": "exterior-v76-047",
+      "table": "EXTERIOR",
+      "proposed": {
+        "x": 5940,
+        "y": 2095
+      }
+    },
+    {
+      "id": "exterior-v76-055",
+      "table": "EXTERIOR",
+      "proposed": {
+        "x": 4175,
+        "y": 2893
+      }
+    },
+    {
+      "id": "exterior-v76-015",
+      "table": "EXTERIOR",
+      "proposed": {
+        "x": 3857,
+        "y": 2692
+      }
+    },
+    {
+      "id": "beacon-v64-convoy-workshop",
+      "table": "PROP",
+      "proposed": {
+        "x": 2066.8,
+        "y": 4296
+      }
+    },
+    {
+      "id": "beacon-v64-undercity-refuge",
+      "table": "PROP",
+      "proposed": {
+        "x": 4705,
+        "y": 3318.5
+      }
+    },
+    {
+      "id": "v75-frontage:rite-sanctum:1",
+      "table": "FRONTAGE",
+      "proposed": {
+        "x": 3558.1,
+        "y": 1005.3
+      }
+    },
+    {
+      "id": "exterior-v76-039",
+      "table": "EXTERIOR",
+      "proposed": {
+        "x": 2925,
+        "y": 874
+      }
+    },
+    {
+      "id": "exterior-v76-040",
+      "table": "EXTERIOR",
+      "proposed": {
+        "x": 3045,
+        "y": 939
+      }
+    },
+    {
+      "id": "connection-furniture-v72:storm-chain:1",
+      "table": "PROP",
+      "proposed": {
+        "x": 4185,
+        "y": 420
+      }
+    }
+  ],
+  "limitations": [
+    "Bounding-box alpha samples are geometry diagnostics; browser captures and artistic review are separate.",
+    "The original Homeworld is an original layout compatible with selected lore references, not a documented canonical city map."
+  ]
+}

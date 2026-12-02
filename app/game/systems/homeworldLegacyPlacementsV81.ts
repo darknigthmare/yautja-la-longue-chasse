@@ -2,6 +2,7 @@
  * dimensions, colliders and native facing; translated port coordinates must
  * not be translated a second time after an authored world placement. */
 export const HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81:Readonly<Record<string,{x:number;y:number;reason:string}>>={
+ 'connection-furniture-v72:storm-chain:1':{x:4185,y:420,reason:"2026-12-02 : Jarres de la Chaîne des Orages déplacées sur la rive publique orientale du sanctuaire : la source était intégralement cachée par sa façade. Appui et dimensions natifs conservés, accès régional libre."},
  'beacon-v64-undercity-refuge':{x:4705,y:3318.5,reason:"2026-12-02 : Balise du refuge décalée de trente unités sur le même sol pour sortir de la silhouette qui la masquait à 78 %, sans modifier l’accès au refuge."},
  'beacon-v64-convoy-workshop':{x:2066.8,y:4296,reason:"2026-12-02 : Balise de l’atelier déplacée sur la rive de sa voie, hors de la silhouette domestique qui masquait 92 % du dessin ; source, échelle et contact inchangés."},
  'beacon-v64-rite-sanctum':{x:4020.8,y:1026.1,reason:"2026-12-02 : Balise du sanctuaire sur le revers oriental visible du parvis ; la maison voisine masquait entièrement la source. Même étage et contact natif, hors des accès."},
@@ -30,6 +31,7 @@ export const HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81:Readonly<Record<string,{x:numb
 };
 
 export const HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82:Readonly<Record<string,{x:number;y:number;reason:string}>>={
+ 'exterior-v76-039':{x:2925,y:874,reason:"2026-12-02 : Lanterne du parvis rituel replacée au bord occidental visible, séparée du brasier, des jarres et des patrouilles ; source, échelle, étage et contact conservés."},
  'exterior-v76-015':{x:3857,y:2692,reason:"2026-12-02 : Lanterne de la galerie replacée dans la poche pavée au nord de la façade : elle était masquée à 82 %. Étage, art, échelle et collision natifs conservés."},
  'exterior-v76-055':{x:4175,y:2893,reason:"2026-12-02 : Lanterne de la galerie déplacée dans la poche pavée orientale, visible au bord de la maison, avec les dégagements V76 et les trajectoires des habitants conservés."},
  'exterior-v76-047':{x:5940,y:2095,reason:"2026-12-02 : Assise des remparts dégagée de la silhouette de la maison voisine, sur le pavement existant et hors de ses seuils, du mobilier et des circuits piétons ; source et orientation conservées."},
@@ -41,7 +43,7 @@ export const HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82:Readonly<Record<string,{x:
  'exterior-v76-023':{x:3640,y:2586,reason:'Jarres des délégations dans la poche pavée au sud de leur maison, hors de sa fondation et du rack des artisans ; ID, source, échelle et volume inchangés.'},
  'exterior-v76-029':{x:1520,y:1290,reason:'Bac minéral revenu dans la poche du jardin des marques près de son ancrage source, hors de la maison des terrasses et de son mobilier frontal ; orientation gauche et volume natifs conservés.'},
  'exterior-v76-034':{x:2035,y:1109,reason:'Assise du cercle reculée de vingt unités sur son pavement, pour conserver le passage entre sa base native et la maison voisine ; aucune réduction de son volume. V113 : déplacé de 136u ; à son ancre il était peint derrière un bâtiment qui masquait 61% de son sprite. Position la plus proche sur sol public, hors des solides, trajets et seuils, conforme aux écarts V76, visible depuis la rue, sans couper d’accès aux portes ni aux régions.'},
- 'exterior-v76-040':{x:2990,y:519,reason:'Jarres rituelles dans la poche nord-ouest du sanctuaire sur son vrai étage, hors de la fondation oblique et des patrouilles ; source et collision natives inchangées.'},
+ 'exterior-v76-040':{x:3045,y:939,reason:"2026-12-02 : Jarres rituelles replacées sur le parvis pavé visible, séparées du foyer et des lanternes ; leur volume natif conserve le dégagement des accès."},
  'exterior-v76-042':{x:5120,y:518,reason:'Première lanterne de l’audience sur la rive orientale pavée de l’acropole, après la fondation du palais et hors de la patrouille ; fixture entière conservée.'},
  'exterior-v76-044':{x:2970,y:4485,reason:'Caisses dans la travée orientale du stockage industriel, hors de la face de chargement du rack.'},
  'exterior-v76-058':{x:4805,y:2339,reason:'Lanterne du bastion décalée de trente unités vers le bord oriental de sa desserte, avec le dégagement complet de la maison ; art, échelle et collision conservés.'},

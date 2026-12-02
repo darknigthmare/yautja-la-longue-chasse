@@ -40,6 +40,9 @@ jobs:
             /public/game/homeworld/v72/civic-identity-atlas.png
             /public/game/homeworld/v75/architecture/
             /public/game/homeworld/v76/architecture/
+            /public/game/homeworld/v76/*.png
+            /public/game/homeworld/v83/*.png
+            /public/game/homeworld/v84/*.png
             /public/game/homeworld/v78/
             /public/game/homeworld/v80/
             /public/game/homeworld/v81/
@@ -61,9 +64,14 @@ jobs:
           }
           NODE
 
-      - name: Check relocated legacy anchors and remaining ritual fittings
-        run: |
-          node scripts/solve-homeworld-visible-placement-v113.mjs exterior-v76-039 exterior-v76-040 connection-furniture-v72:storm-chain:1 --radius 700 --limit 3
+      - name: Verify native contacts, visible props and inherited routes
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/homeworld-visible-placements-20261202.test.mjs
+          tests/homeworld-exterior-decor-v76.test.mjs
+          tests/homeworld-placement-grammar-v81.test.mjs
+          tests/homeworld-dressing-v113.test.mjs
+          tests/homeworld-street-compositions-v92.test.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
