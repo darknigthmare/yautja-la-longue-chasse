@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
 import ts from 'typescript';
+import { build } from 'esbuild';
+const { outputFiles } = await build({ entryPoints: ['app/game/systems/killerOfKillersDlc.ts'], bundle: true, write: false, format: 'esm', platform: 'node' });
+const killerOfKillers = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
 
 const source=fs.readFileSync('app/game/CampaignMainMenu.tsx','utf8');
 const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
@@ -11,7 +14,8 @@ const fresh=()=>({activeSlotId:null,slots:[1,2,3,4,5].map(id=>({id,status:'empty
 function menu(initialEntry){
  const values=[],refs=[],calls=[];let stateIndex=0,refIndex=0,padBack;
  const exports={},jsx=(type,props)=>({type,props});
- vm.runInNewContext(compiled,{exports,require(name){
+ vm.runInNewContext(compiled,{exports,window:{location:{assign: href => calls.push(['navigate', href])}},require(name){
+  if(name.endsWith('/killerOfKillersDlc'))return killerOfKillers;
   if(name==='react')return{useState(initial){const index=stateIndex++;if(!(index in values))values[index]=initial;return[values[index],next=>{values[index]=typeof next==='function'?next(values[index]):next;}];},useRef(initial){return refs[refIndex++]??={current:initial};},useSyncExternalStore:(_subscribe,_snapshot,serverSnapshot)=>serverSnapshot(),useCallback:fn=>fn,useLayoutEffect(){}};
   if(name==='react/jsx-runtime')return{jsx,jsxs:jsx};
   if(name.includes('useMenuGamepad'))return{useMenuGamepad(_root,_enabled,_key,back){padBack=back;}};
@@ -125,4 +129,14 @@ test('a campaign launch replaces an earlier mode return target before the sessio
   const resumed=menu(returnTo);assert.equal(resumed.render().props['data-campaign-menu'],'campaign');
   assert(resumed.find('data-menu-action',action));assert.deepEqual(resumed.calls,[]);
  }
+});
+
+test('Killer of Killers opens from Archives without a campaign or save mutation', () => {
+ const ui=menu(), before=structuredClone(ui.props.catalog);
+ ui.props.onMausoleum=undefined;
+ ui.props.onOpenSprites=undefined;
+ ui.click('data-menu-section','archives');
+ ui.click('data-menu-action','killer-of-killers');
+ assert.deepEqual(ui.calls,[['navigate','/game/dlc/killer-of-killers/index.html?host=yautja']]);
+ assert.deepEqual(ui.props.catalog,before);
 });
