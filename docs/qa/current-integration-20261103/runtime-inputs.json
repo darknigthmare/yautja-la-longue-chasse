@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3011,
-  "bytes": 1299481681,
+  "bytes": 1299481688,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -6075,8 +6075,8 @@
     },
     {
       "path": "app/game/systems/homeworldBackdropV81.ts",
-      "bytes": 6354,
-      "sha256": "eb1136c11bd114bd726c69af139f7cf3536c63ec95fca7dc8ea8e3eadbf7f436"
+      "bytes": 6361,
+      "sha256": "a33eab6214b2dabe1d85549a469a7329396789214b1fe58fd9117fadd516dcbd"
     },
     {
       "path": "app/game/systems/homeworldBuildingPlacementsV76.ts",
@@ -6451,7 +6451,7 @@
     {
       "path": "app/game/systems/homeworldLegacyPlacementsV81.ts",
       "bytes": 14733,
-      "sha256": "134bc8c9b2a556dbf51bce5e321065f1fba18fd4067d37d24e5112116376fc94"
+      "sha256": "368f190f47e44c20054710d9694b09888bfaf78c98c1361893b0b20d935335cc"
     },
     {
       "path": "app/game/systems/homeworldLifeV68.ts",
