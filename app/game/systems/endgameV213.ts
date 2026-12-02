@@ -82,6 +82,8 @@ export interface EndgameV213 {
   philosopher: boolean;
   /** V221 : proies prises vivantes pendant les chasses planétaires, par chasse (≤ réussites de la chasse). */
   huntCaptures?: Partial<Record<string, number>>;
+  /** V229 : bêtes du monde natal capturées au filet et lâchées dans la réserve. */
+  wildReserve?: string[];
 }
 
 export interface EndgameContextV213 {
@@ -168,7 +170,7 @@ export function actEndgameV213(raw: EndgameV213 | null | undefined, cmd: Endgame
         unworthy ? "Le captif est lâché, mais les Anciens jugent cette proie indigne de la réserve." : "Le captif est lâché dans la Roche-Voilée.");
     }
     case "defend-start": {
-      if (!ctx.reserveCeded || s.reserve.length === 0) return no("Il faut une réserve peuplée pour attirer les intrus.");
+      if (!ctx.reserveCeded || s.reserve.length + (s.wildReserve?.length ?? 0) === 0) return no("Il faut une réserve peuplée pour attirer les intrus.");
       if (s.capture || s.intrusion || s.arena) return no("Une traque est déjà en cours.");
       if (!RESERVE_TERRITORIES_V213.some(t => t.id === cmd.territory)) return no("Territoire inconnu.");
       const index = (s.held[cmd.territory] ?? 0) % INTRUDERS_V213.length;

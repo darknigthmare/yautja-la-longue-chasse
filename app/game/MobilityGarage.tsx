@@ -10,6 +10,7 @@ import {mobilityUpgradePreview,MOBILITY_STAT_LABELS} from './systems/mobility/wo
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
 import HomeworldOpenWorldV225, { type OpenWorldExitV225 } from './HomeworldOpenWorldV225';
+import type { HomeworldWildsV229 } from './systems/homeworldWildsV229';
 import { OPEN_CONVOYS_V225, OPEN_FOOT_ID_V227, type OpenCompanionV225, type OpenConvoyIdV225 } from './systems/homeworldOpenWorldV225';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
 import MobilityMountsV153 from './MobilityMountsV153';
@@ -18,7 +19,9 @@ import MountRidingYardV156 from './MountRidingYardV156';
 import type {MountRideWriterV156} from './systems/mobility/mountRidingV156';
 import styles from './MobilityGarage.module.css';
 /** V225 : traversée libre du monde natal (portes des régions, sentiers, compagnons). */
-export interface MobilityOpenWorldPortV225 { companions: OpenCompanionV225[]; expeditions: Readonly<Record<string, unknown>>; onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean }
+export interface MobilityOpenWorldPortV225 { companions: OpenCompanionV225[]; expeditions: Readonly<Record<string, unknown>>; onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean;
+  /** V229 : règlement des terres sauvages (honneur, matériaux, trophées, captures), avant l’écriture du registre de l’engin. */
+  onWildsReport?: (exit: OpenWorldExitV225, travel: { modelId: string; isMount: boolean }) => string[]; net?: boolean; wilds?: HomeworldWildsV229 }
 export interface MobilityGarageProps {openWorld?:MobilityOpenWorldPortV225;save:SaveGame;suspended?:boolean;onCommand:MobilityWriter;onMountCommand?:MountWriterV153;onRideCommand?:MountRideWriterV156;onClose:()=>void;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
 const modeLabels:Record<string,string>={purchase:'Échange aux Forges',quest:'Quête / recrutement',craft:'Fabrication',faction:'Réservé à une faction','training-loan':'Formation / remise du clan','clan-service':'Service du clan',insertion:'Insertion',narrative:'Narration','non-pilotable':'Non pilotable'};
 export default function MobilityGarage({openWorld,save,suspended=false,onCommand,onMountCommand,onRideCommand,onClose,onSound,createSceneAudio}:MobilityGarageProps){
@@ -27,11 +30,13 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
  const [selected,setSelected]=useState(FORGE_DELIVERY_MODEL),[filter,setFilter]=useState('all'),[message,setMessage]=useState('');
  const ledger=useMemo(()=>save.mobilityV1??createMobilityLedger(save.createdAt),[save.mobilityV1,save.createdAt]);
  // V227 : la traversée est rejouée par le registre de l’engin ou de la monture (usure, énergie, fatigue).
- const reportTravel=(exit:OpenWorldExitV225)=>{if(!travel||!exit.segments.length||travel.modelId===OPEN_FOOT_ID_V227)return;
+ const reportTravel=(exit:OpenWorldExitV225)=>{if(!travel||!exit.segments.length)return;
+  const wildLines=openWorld?.onWildsReport?.(exit,travel)??[];if(wildLines.length)setMessage(wildLines.join(' '));
+  if(travel.modelId===OPEN_FOOT_ID_V227)return;
   const mounts=save.mountsV153;
   const r=travel.isMount?(mounts&&onMountCommand?onMountCommand({type:'open-ride',mountId:travel.modelId,setup:exit.setup,segments:exit.segments,ownerCreatedAt:save.createdAt,expectedRevision:mounts.revision}):null)
    :onCommand({type:'open-travel',modelId:travel.modelId,setup:exit.setup,segments:exit.segments,ownerCreatedAt:save.createdAt,expectedRevision:ledger.revision});
-  if(r)setMessage(r.message);};
+  if(r)setMessage([r.message,...wildLines].join(' '));};
  const model=MOBILITY_CATALOGUE.find(d=>d.id===selected)!;
  const owned=ledger.owned.find(v=>v.id===model.id);
  const stats=owned?mobilityStats(model.id,owned.upgrades,owned.condition):mobilityStats(model.id);
@@ -61,6 +66,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   <header className={styles.heading}><div><small>FORGES · COMPTOIR DES CONVOIS</small><h2 id="mobility-title">Registre de mobilité</h2><p>Échanges, entretien et aire de conduite du clan</p></div><div className={styles.balance}><strong>{save.profile.clanMarks.toLocaleString('fr-FR')}</strong><span>marques de clan</span><span>Marque de pilote : {ledger.circulationPermit?'gravée':'à obtenir'}</span><span data-mobility-owned-count={ledger.owned.length}>{ledger.owned.length} engin(s) au hangar</span></div></header>
   {ledger.recoveryDebt>0&&<section className={styles.notice} aria-label="Dû de remorquage"><strong>Récupération à régler · {ledger.recoveryDebt} marques</strong><p>Le retour de sécurité conserve les dommages et la réserve. Les sorties personnelles et l’atelier sont suspendus jusqu’au règlement ; les chasses à pied restent accessibles.</p><button disabled={!allowed||save.profile.clanMarks<ledger.recoveryDebt} onClick={()=>order({type:'settle-recovery',expectedCost:ledger.recoveryDebt})}>Régler le remorquage · {ledger.recoveryDebt} marques</button></section>}
   {travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
+     net={!!openWorld.net} mountBond={save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
      levels={ledger.owned.find(v=>v.id===travel.modelId)?.upgrades} energy={ledger.owned.find(v=>v.id===travel.modelId)?.energy}
      condition={ledger.owned.find(v=>v.id===travel.modelId)?.condition} companions={openWorld.companions} expeditions={openWorld.expeditions} suspended={suspended}
      onEnterRegion={(id,exit)=>{reportTravel(exit);return openWorld.onEnterRegion(id,exit);}} onExit={exit=>{reportTravel(exit);setTravel(null);setMessage('Retour à la capitale · '+Math.round(exit.distance)+' u parcourues'+(exit.delivered?' · convoi livré':'')+(exit.visited.length?' · régions traversées : '+exit.visited.length:'')+'.');}}/>
@@ -69,7 +75,12 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
      ...(save.mountsV153?.mounts??[]).filter(m=>m.bond>=50&&m.injury<50&&mobilityDefinition(m.id)).map(m=>({id:m.id,isMount:true,label:mobilityDefinition(m.id)!.name+' (monture, lien '+m.bond+', fatigue '+m.fatigue+')'})),
      {id:OPEN_FOOT_ID_V227,isMount:false,label:'À pied (mêmes routes et sentiers)'}];
     const pick=choices.find(c=>c.id===travelPick)??choices[0];
+    const w=openWorld.wilds;
     return <section className={styles.notice} aria-label="Traversée du monde natal" data-open-world-entry-v225>
+     {w&&<details data-wilds-v229><summary>Registre des terres sauvages · honneur gagné {w.honorEarned} · {w.trophies.length} trophée(s) · {w.discovered.length} lieu(x)</summary>
+      <p>Prises dignes : {w.tally.worthy} · partagées (recrues, patrouilles) : {w.tally.shared} · Bad Bloods : {w.tally.badBloods} · captures : {w.tally.captures} · relâchées : {w.tally.released}</p>
+      {w.trophies.length>0&&<ul>{w.trophies.map(t=><li key={t.id+t.runId}>{t.label}{t.by==='hound'?' (chien)':''}</li>)}</ul>}
+      <p>Matériaux : {Object.entries(w.materials).map(([m,n])=>m+' ×'+n).join(', ')||'aucun'}</p></details>}
      <strong>Traversée du monde natal</strong>
      <p>Sors par la porte des Forges : routes vers les dix régions, sentiers de frontière ouverts par tes expéditions, convois livrés aux vrais lieux.{openWorld.companions.length?' Avec toi : '+openWorld.companions.map(c=>c.name).join(', ')+'.':''}</p>
      {choices.length===0?<p>Aucun engin en état (25 % et 10 d’énergie) ni monture à 50 de lien.</p>:<>

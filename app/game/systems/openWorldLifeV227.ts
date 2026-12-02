@@ -8,8 +8,11 @@
 import type { HomeworldRegionIdV68 } from "./homeworldRegionsV68";
 
 export type LifeBehaviorV227 = "burrow" | "ambush" | "pack" | "dive" | "submerged" | "camp" | "surge" | "herd-guard";
+export type LifeTierV229 = "commun" | "meute" | "élite" | "nommé";
 export interface LifeEnemyV227 {
   id: string; region: HomeworldRegionIdV68; label: string; behavior: LifeBehaviorV227;
+  /** V229 : niveau de zone (plus haut près des portes, loin de la capitale), rang, butin, trophée, capture, réapparition. */
+  level?: number; tier?: LifeTierV229; materials?: string[]; capturable?: boolean; respawn?: number;
   /** Position relative à la porte de région, vers la capitale (f = 0 porte, 1 capitale) et décalage latéral. */
   at: { f: number; side: number }; count: number; hp: number; damage: number; speed: number; aggro: number;
   warning: string; tell: number;
@@ -34,9 +37,85 @@ export const LIFE_ENEMIES_V227: readonly LifeEnemyV227[] = Object.freeze([
   E("rivage-houle", "leviathan-coast", "Houle du léviathan", "surge", .06, -300, 1, 9999, 22, 0, 500, "La mer se retire d’un coup.", 150),
   E("givre-meute", "cold-crown", "Meute de pisteurs des neiges", "pack", .25, 400, 3, 70, 8, 220, 520, "Des hurlements dans le blizzard."),
   E("thermes-ver", "thermal-caves", "Ver thermique", "burrow", .08, 300, 1, 180, 16, 140, 360, "Un geyser fuse hors de son rythme."),
-  E("ruines-badbloods", "first-city-ruins", "Camp de Bad Bloods", "camp", .5, 450, 2, 120, 15, 200, 480, "Des trophées volés pendent aux colonnes : un camp de renégats."),
+  E("ruines-badbloods", "first-city-ruins", "Camp de Bad Bloods", "camp", .3, -700, 2, 120, 15, 200, 480, "Des trophées volés pendent aux colonnes : un camp de renégats."),
   E("reserve-echappe", "forbidden-reserve", "Spécimen échappé du confinement", "ambush", .25, 0, 1, 260, 24, 240, 360, "Les balises du confinement clignotent en rouge."),
 ]);
+
+// ——— V229 · Bestiaire régional et camps de réapparition (densité de monde partagé, côté PNJ) ———
+/**
+ * Pour chaque région : une espèce commune, une meute, une élite et une bête nommée (rare, unique au
+ * registre des trophées). Ce sont des créatures du monde natal (aucune espèce de film) ; tout est proposé.
+ * Règle du code : la proie doit pouvoir se défendre — aucune bête inoffensive n'est listée comme ennemie.
+ */
+interface SpeciesV229 { key: string; label: string; behavior: LifeBehaviorV227; tier: LifeTierV229; count: number; hp: number; damage: number; speed: number; aggro: number; warning: string; materials: string[]; capturable: boolean }
+const S = (key: string, label: string, behavior: LifeBehaviorV227, tier: LifeTierV229, count: number, hp: number, damage: number, speed: number, aggro: number, warning: string, materials: string[], capturable = tier !== "nommé"): SpeciesV229 =>
+  ({ key, label, behavior, tier, count, hp, damage, speed, aggro, warning, materials, capturable });
+export const BESTIARY_V229: Readonly<Record<HomeworldRegionIdV68, SpeciesV229[]>> = Object.freeze({
+  "glass-desert": [S("rampeur-verre", "Rampeur de verre", "burrow", "commun", 1, 90, 9, 170, 300, "Une ride court sous le sable.", ["écailles de verre", "os"]),
+    S("scorpe-dunes", "Scorpes des dunes", "pack", "meute", 3, 45, 6, 200, 380, "Des cliquetis montent des dunes.", ["chitine", "dard"]),
+    S("fouisseur-ancien", "Fouisseur ancien", "burrow", "élite", 1, 360, 22, 140, 420, "Le désert entier gronde.", ["crâne", "mâchoire", "écailles de verre"]),
+    S("reine-des-sables", "Vhel-sakh, reine des sables", "burrow", "nommé", 1, 700, 30, 150, 460, "Les citernes se vident d’un coup : elle remonte.", ["crâne", "dents de reine"])],
+  "ash-marches": [S("charognard-cendre", "Charognard des cendres", "pack", "meute", 3, 55, 7, 210, 480, "Des cris rauques au-dessus des coulées.", ["plumes de cendre", "os"]),
+    S("salamandre-basalte", "Salamandre de basalte", "ambush", "commun", 1, 110, 12, 180, 280, "Une roche se met à respirer.", ["peau ignifuge", "os"]),
+    S("brouteur-furieux", "Brouteur cuirassé furieux", "herd-guard", "élite", 1, 320, 22, 150, 300, "Le mâle baisse les cornes.", ["cornes", "plaques dorsales", "crâne"]),
+    S("seigneur-coulees", "Ash’gor, seigneur des coulées", "camp", "nommé", 1, 650, 28, 170, 500, "La lave s’ouvre sur une silhouette cornue.", ["crâne", "cornes noires"])],
+  "pillar-jungle": [S("traqueur-piliers", "Traqueur des piliers", "ambush", "commun", 1, 140, 16, 230, 300, "Une branche craque juste au-dessus.", ["crocs", "peau tachetée"]),
+    S("lianes-vivantes", "Vipères des lianes", "pack", "meute", 3, 40, 6, 190, 300, "Les lianes se mettent à onduler.", ["venin", "écailles"]),
+    S("traqueur-alpha", "Traqueur alpha", "ambush", "élite", 1, 340, 24, 250, 340, "Le silence tombe sur la canopée.", ["crâne", "crocs"]),
+    S("dhu-saal", "Dhu’saal, l’ombre des piliers", "ambush", "nommé", 1, 620, 30, 260, 380, "Les Gardiens ont gravé son nom sur trois piliers.", ["crâne", "griffes noires"])],
+  "luminous-marshes": [S("sangsues", "Nuée de sangsues lumineuses", "pack", "meute", 4, 25, 4, 160, 380, "L’eau se met à briller autour de toi.", ["glande lumineuse"]),
+    S("carapace-marais", "Carapace des marais", "submerged", "commun", 1, 200, 16, 110, 300, "Les lueurs de l’eau s’éteignent.", ["carapace", "os"]),
+    S("mere-carapace", "Mère-carapace", "submerged", "élite", 1, 420, 22, 100, 340, "Une île de lumière s’éteint et se soulève.", ["crâne", "carapace"]),
+    S("neth-yra", "Neth-yra, la lanterne noire", "submerged", "nommé", 1, 640, 28, 120, 380, "Toutes les lanternes de la Confluence s’éteignent.", ["crâne", "glande lumineuse"])],
+  "storm-chain": [S("planeur-cretes", "Planeur des crêtes", "dive", "commun", 1, 90, 14, 260, 520, "Une ombre passe entre deux éclairs.", ["membranes", "os creux"]),
+    S("griffons-orage", "Griffes d’orage", "pack", "meute", 3, 50, 7, 230, 460, "Des sifflements tournent au-dessus du col.", ["plumes chargées"]),
+    S("planeur-roi", "Planeur roi", "dive", "élite", 1, 330, 24, 270, 560, "La foudre semble le suivre.", ["crâne", "membranes"]),
+    S("krav-ul", "Krav’ul, le briseur de tours", "dive", "nommé", 1, 600, 30, 280, 600, "Les Tours du Vent sonnent l’alerte.", ["crâne", "aile foudroyée"])],
+  "leviathan-coast": [S("crabes-rivage", "Crabes du rivage", "pack", "meute", 3, 60, 6, 150, 300, "Le sable claque de pinces.", ["chitine"]),
+    S("carapace-rivage", "Carapace du rivage", "herd-guard", "commun", 1, 240, 16, 120, 260, "La carapace se dresse et claque des pinces.", ["carapace", "pinces"]),
+    S("leviathan-juvenile", "Jeune léviathan échoué", "surge", "élite", 1, 9999, 22, 0, 480, "La mer se retire d’un coup.", ["fanons"], false),
+    S("thal-meq", "Thal-meq, le dos-de-récif", "herd-guard", "nommé", 1, 700, 30, 110, 320, "Un récif se lève et marche.", ["crâne", "carapace de récif"])],
+  "cold-crown": [S("pisteurs-neige", "Pisteurs des neiges", "pack", "meute", 3, 70, 8, 220, 520, "Des hurlements dans le blizzard.", ["fourrure", "crocs"]),
+    S("ours-givre", "Fouisseur de givre", "burrow", "commun", 1, 180, 15, 150, 300, "La glace craque en étoile.", ["fourrure", "griffes"]),
+    S("meneuse-meute", "Meneuse de meute", "pack", "élite", 1, 300, 20, 240, 560, "Un hurlement plus grave que les autres.", ["crâne", "fourrure blanche"]),
+    S("ysk-aru", "Ysk’aru, la dent du givre", "ambush", "nommé", 1, 640, 30, 230, 400, "Les Feux Bas vacillent sans vent.", ["crâne", "croc de givre"])],
+  "thermal-caves": [S("vers-thermiques", "Ver thermique", "burrow", "commun", 1, 160, 15, 140, 340, "Un geyser fuse hors de son rythme.", ["peau thermique", "os"]),
+    S("rongeurs-soufre", "Rongeurs de soufre", "pack", "meute", 4, 30, 5, 200, 320, "Des yeux jaunes dans la vapeur.", ["dents", "glande de soufre"]),
+    S("ver-matriarche", "Ver matriarche", "burrow", "élite", 1, 380, 22, 130, 380, "Toutes les sources bouillonnent ensemble.", ["crâne", "anneaux de chitine"]),
+    S("ghur-eth", "Ghur’eth, la gorge de forge", "burrow", "nommé", 1, 660, 30, 140, 420, "Les Artisans ferment leurs portes.", ["crâne", "cœur de braise"])],
+  "first-city-ruins": [S("rodeurs-ruines", "Rôdeurs des ruines", "ambush", "commun", 1, 110, 12, 210, 300, "Une pierre roule seule.", ["peau", "griffes"]),
+    S("bad-bloods", "Bad Bloods renégats", "camp", "meute", 2, 120, 15, 200, 480, "Des trophées volés pendent aux colonnes.", ["armes volées"], false),
+    S("chef-renegat", "Chef renégat", "camp", "élite", 1, 360, 24, 200, 500, "Un renégat porte les masques de trois clans.", ["masque volé"], false),
+    S("oth-kesar", "Oth’kesar, le gardien de pierre", "herd-guard", "nommé", 1, 700, 30, 110, 320, "Les Pierres Levées tremblent.", ["crâne", "plaques de pierre"])],
+  "forbidden-reserve": [S("specimen", "Spécimen échappé", "ambush", "commun", 1, 220, 22, 240, 340, "Les balises passent au rouge.", ["chitine", "os"], true),
+    S("meute-confinement", "Meute du confinement", "pack", "meute", 3, 80, 9, 230, 460, "Plusieurs balises s’éteignent à la suite.", ["chitine"]),
+    S("specimen-alpha", "Spécimen alpha", "ambush", "élite", 1, 420, 26, 250, 380, "Les Gardiens sonnent la retraite.", ["crâne", "chitine"]),
+    S("zhar-vos", "Zhar’vos, l’ancien captif", "ambush", "nommé", 1, 720, 32, 260, 420, "Le Seuil du Confinement s’est ouvert de l’intérieur.", ["crâne", "griffes anciennes"])],
+});
+/** Camps : 3 bandes (près de la porte, mi-chemin, vers la capitale), niveau décroissant vers la capitale. */
+function spawnCamps(): LifeEnemyV227[] {
+  const out: LifeEnemyV227[] = [];
+  for (const [region, species] of Object.entries(BESTIARY_V229) as [HomeworldRegionIdV68, SpeciesV229[]][]) {
+    // Les Ruines de la Première Cité bordent la capitale : seulement leur camp écrit et leur bête nommée.
+    const bands = region === "first-city-ruins" ? [] : [{ f: .06, lvl: 10 }, { f: .2, lvl: 7 }, { f: .36, lvl: 4 }];
+    bands.forEach((b, bi) => [-1300, -850, 850, 1300].forEach((side, si) => {
+      const sp = species[(bi + si) % 3];  // commun, meute, élite (l'élite seulement loin de la capitale)
+      const pick = sp.tier === "élite" && bi === 2 ? species[0] : sp;
+      out.push({ id: "camp-" + region + "-" + bi + "-" + si, region, label: pick.label, behavior: pick.behavior, at: { f: b.f + si * .012, side },
+        count: pick.count, hp: pick.hp + b.lvl * 8, damage: pick.damage + Math.floor(b.lvl / 2), speed: pick.speed, aggro: pick.aggro,
+        warning: pick.warning, tell: 75, level: b.lvl + (pick.tier === "élite" ? 2 : 0), tier: pick.tier, materials: pick.materials,
+        capturable: pick.capturable, respawn: pick.tier === "élite" ? 60 * 600 : 60 * 180 });
+    }));
+    const named = species[3];
+    out.push({ id: "nomme-" + named.key, region, label: named.label, behavior: named.behavior, at: { f: .03, side: 1400 }, count: 1, hp: named.hp,
+      damage: named.damage, speed: named.speed, aggro: named.aggro, warning: named.warning, tell: 120, level: 14, tier: "nommé",
+      materials: named.materials, capturable: false, respawn: 60 * 1800 });
+  }
+  return out;
+}
+export const SPAWN_CAMPS_V229: readonly LifeEnemyV227[] = Object.freeze(spawnCamps());
+/** Patrouilles de guerriers des clans régionaux : elles chassent les mêmes menaces (alliés PNJ). */
+export const CLAN_PATROLS_V229 = Object.freeze((Object.keys(BESTIARY_V229) as HomeworldRegionIdV68[]).map(region => ({ id: "patrouille-" + region, region, label: "Patrouille du clan" })));
 
 const P = (id: string, region: HomeworldRegionIdV68, kind: LifePoiV227["kind"], label: string, f: number, side: number, line: string): LifePoiV227 => ({ id, region, kind, label, at: { f, side }, line });
 /** Lieux : un village ou camp du clan régional (repos), un sanctuaire, une cache ou une vigie. */

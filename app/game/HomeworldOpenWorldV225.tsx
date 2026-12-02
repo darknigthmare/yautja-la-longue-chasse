@@ -29,21 +29,21 @@ export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered:
  * V225 · Traversée du monde natal : conduite ou monte libre de la capitale aux dix régions, sentiers de
  * frontière, convois réels, chien et recrues qui suivent. Les portes ouvrent la région par onEnterRegion.
  */
-export default function HomeworldOpenWorldV225({ modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState }: {
-  modelId: string; isMount?: boolean; levels?: MobilityLevels; energy?: number; condition?: number; companions: OpenCompanionV225[];
+export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState }: {
+  net?: boolean; mountBond?: number; modelId: string; isMount?: boolean; levels?: MobilityLevels; energy?: number; condition?: number; companions: OpenCompanionV225[];
   convoy?: OpenConvoyIdV225; expeditions: Readonly<Record<string, unknown>>; suspended?: boolean;
   onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean; onExit: (exit: OpenWorldExitV225) => void;
   initialState?: OpenWorldStateV225;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [initial] = useState<OpenWorldStateV225>(() => initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions }));
+  const [initial] = useState<OpenWorldStateV225>(() => initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond }));
   const stateRef = useRef<OpenWorldStateV225>(initial);
   const controls = useRef(new MobilityHeldControls());
   const [hud, setHud] = useState(initial);
   const [feed, setFeed] = useState<string[]>([]);
   const def = mobilityDefinition(modelId);
   const segments = useRef<OpenTravelSegmentV227[]>([]);
-  const setup: OpenTravelSetupV227 = { companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]) };
+  const setup: OpenTravelSetupV227 = { companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]), net, mountBond };
   const summary = (s: OpenWorldStateV225): OpenWorldExitV225 => ({ visited: s.visited, delivered: s.convoy?.delivered ? s.convoy.id : null,
     condition: s.condition, energy: s.energy, distance: s.distance, houndKills: s.hound?.down.length ?? 0,
     segments: segments.current.map(x => [...x] as OpenTravelSegmentV227), setup, kills: s.kills, discovered: s.discovered });
@@ -98,7 +98,7 @@ export default function HomeworldOpenWorldV225({ modelId, isMount = false, level
       {conv && <> · convoi : {conv.label} ({hud.convoy!.delivered ? 'livré' : hud.convoy!.loaded ? conv.kg + ' kg à bord' : 'à charger'})</>}</header>
     <canvas ref={canvasRef} width={960} height={540} style={{ width: '100%', maxWidth: 960, background: '#11161a' }}
       aria-label="Monde natal : capitale au centre, routes vers les dix régions, sentiers de frontière" />
-    <p>Diriger : flèches / ZQSD · frein : Espace · poussée : Maj · E : porte, chargement, repos au village, parler, frapper (à pied){hud.hound ? ' · chien : 1 revenir, 2 pister, 3 rabattre, 4 attaquer' : ''}</p>
+    <p>Diriger : flèches / ZQSD · frein : Espace · poussée : Maj · E : porte, chargement, repos au village, parler, fouiller une cache, honorer un sanctuaire, frapper (à pied), filet sur une bête blessée qui fuit{hud.hound ? ' · chien : 1 revenir, 2 pister, 3 rabattre, 4 attaquer' : ''}</p>
     <ul aria-live="polite">{feed.map((l, i) => <li key={i}>{l}</li>)}</ul>
     <button type="button" onClick={() => onExit(summary(stateRef.current))}>Rentrer à la capitale</button>
   </section>;
@@ -167,6 +167,7 @@ export function drawOpenWorldV225(canvas: HTMLCanvasElement | null, s: OpenWorld
     if (hidden) continue;
     g.fillStyle = e.phase === 'retreat' ? '#8c5a4a' : '#d4462f'; g.beginPath(); g.arc(e.x - ox, e.y - oy, beh === 'pack' ? 10 : 20, 0, Math.PI * 2); g.fill();
   }
+  for (const p of Object.values(s.patrols)) { if (Math.abs(p.x - s.x) > cw || Math.abs(p.y - s.y) > ch) continue; g.fillStyle = '#e0b04a'; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(p.x - ox + i * 18, p.y - oy, 8, 0, Math.PI * 2); g.fill(); } }
   for (const c of s.companions) { g.fillStyle = c.kind === 'hound' ? '#c2733e' : '#7fb0a6'; g.beginPath(); g.arc(c.x - ox, c.y - oy, c.kind === 'hound' ? 8 : 11, 0, Math.PI * 2); g.fill(); }
   for (const v of OPEN_CONVOYS_V225) if (s.convoy?.id === v.id) {
     const p = s.convoy.loaded ? v.to : v.from; g.strokeStyle = '#ffcf4a'; g.lineWidth = 4; g.beginPath(); g.arc(p.x - ox, p.y - oy, 60, 0, Math.PI * 2); g.stroke();

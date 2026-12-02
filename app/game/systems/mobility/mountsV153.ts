@@ -527,7 +527,10 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     // Proposé : 1 point de fatigue par 400 u parcourues (au plus 60 par sortie) ; les coups reçus deviennent des blessures.
     m.fatigue = Math.min(100, m.fatigue + Math.min(60, Math.round(end.distance / 400)));
     m.injury = Math.min(100, Math.max(m.injury, Math.round(100 - end.condition)));
-    message = 'Chevauchée consignée : ' + Math.round(end.distance) + ' u, fatigue ' + m.fatigue + ', blessures ' + m.injury + '.';
+    // V229 : le lien monte avec la sortie (au plus 5 par séance, règle du « Lien des montures » du V6).
+    const bondGain = Math.min(5, MOUNT_BOND_MAX_V153 - m.bond, (end.distance > 2000 ? 2 : end.distance > 500 ? 1 : 0) + Math.min(3, end.takes.filter(t => t.by === "player").length));
+    m.bond += Math.max(0, bondGain);
+    message = 'Chevauchée consignée : ' + Math.round(end.distance) + ' u, fatigue ' + m.fatigue + ', blessures ' + m.injury + ', lien ' + m.bond + '.';
   } else if (command.type === 'care') {
     const m = state.mounts.find(v => v.id === command.mountId);
     if (!m) return refuse('Monture non recrutée.');
