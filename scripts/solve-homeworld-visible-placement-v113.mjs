@@ -143,9 +143,10 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
       let worst = 0;
       for (const b of buildings) {
         if (!(cand.y < city.homeworldBuildingRenderDepthV76(b, cand))) continue;
-        const v = city.homeworldBuildingVisibleBoundsV72(b);
+        const elevation = world.homeworldLevelV77(b.levelId).elevation;
+        const sourceBounds = city.homeworldBuildingVisibleBoundsV72(b), v = {...sourceBounds, top: sourceBounds.top - elevation};
         if (box.left > v.left + v.width || box.left + box.width < v.left || box.top > v.top + v.height || box.top + box.height < v.top) continue;
-        const place = geo.homeworldBuildingSpritePlacementV64(b), a = b.art, rect = a.sourceRect ?? {x: 0, y: 0, width: a.sourceWidth, height: a.sourceHeight};
+        const sourcePlace = geo.homeworldBuildingSpritePlacementV64(b), place = {...sourcePlace, top: sourcePlace.top - elevation}, a = b.art, rect = a.sourceRect ?? {x: 0, y: 0, width: a.sourceWidth, height: a.sourceHeight};
         const s = place.width / rect.width, {data, info} = await alphaOf(root, a.src);
         let opaque = 0;
         for (let gy = 0; gy < 10; gy++) for (let gx = 0; gx < 10; gx++) {
