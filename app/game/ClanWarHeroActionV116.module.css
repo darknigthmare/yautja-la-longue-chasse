@@ -1,6 +1,6 @@
 .panel{--raid-ink:#0c0d0c;--raid-metal:#302e29;--raid-text:#e5dccb;--raid-muted:#afa799;--raid-amber:#e3b46c;display:grid;gap:12px;min-width:0;color:var(--raid-text);background:linear-gradient(120deg,#23221f,#0e1110 52%,#161613);border:1px solid #656054;border-radius:2px;padding:16px;box-shadow:inset 0 1px #c6ba8d22,0 8px 24px #0005}
 .header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #7b6a4c55}
-.header h3,.header p{margin:0}.header h3{font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:550;line-height:1.25;color:#f1e6d1;letter-spacing:.01em}
+.header>div:first-child{min-width:0;flex:1 1 240px}.header h3,.header p{margin:0;overflow-wrap:anywhere}.header h3{font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:550;line-height:1.25;color:#f1e6d1;letter-spacing:.01em}
 .eyebrow,.header .eyebrow{margin:0 0 7px;font:10px/1.5 ui-monospace,monospace;letter-spacing:.15em;color:var(--raid-amber)}
 .header .identity{margin-top:7px;line-height:1.45;color:#c1b7a4;font-size:.88rem}
 .headerActions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.difficulty{font:11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#cbb98f}
@@ -15,7 +15,7 @@
 .suspended{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px;border:1px solid #75684e;border-radius:2px;background:linear-gradient(110deg,#322c20,#151715)}
 .suspended h4{margin:0;font-size:1.1rem;font-weight:500}.suspended p:not(.eyebrow){margin:6px 0 0;font-size:.9rem;line-height:1.5;color:#c9beaa}
 .feedback{margin:0;padding:10px 12px;border-left:2px solid #c29254;line-height:1.5;background:#29251c;color:#e4c99f}
-.dossier{--raid-amber:#e3b46c;color:#ded5c3;min-width:0}.dossierNav{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 20px;border-bottom:1px solid #75654466}
+.dossier{--raid-amber:#e3b46c;color:#ded5c3;min-width:0;overflow-wrap:anywhere}.dossierNav{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 20px;border-bottom:1px solid #75654466}
 .dossierNav button{flex:1;min-width:100px;background:#161612;color:#bcb09a;border-color:#5c5342}.dossierNav button[aria-pressed=true]{background:#4a3623;border-color:#d4a160;color:#ffe1ad;box-shadow:inset 0 -2px #e5b06c}
 .dossierSection{padding:24px 0 6px;min-width:0}.dossierLead{margin-bottom:20px}.dossierLead h4{font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.25;font-weight:500;margin:0;color:#f0e1c9}
 .dossierLead p:not(.eyebrow){font-size:.9rem;line-height:1.6;color:#bfb5a2;margin:10px 0 0}
@@ -25,6 +25,7 @@
 .objectives li[data-confirmed=true] .objectiveState{color:#c8cb94}.objectives li[data-confirmed=true] .objectiveIndex{color:#c8cb94}
 .warning{padding:12px 14px;border-left:2px solid #ce8052;background:#38231b;color:#efc3a1;font-size:.85rem;line-height:1.6;margin:16px 0}
 .scope{font-size:.78rem;line-height:1.65;color:#ad9f87;margin:14px 0}
+.commandHeading{margin:24px 0 12px;font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#d8b87e}
 .kit,.controls{margin:0;padding:0}.kit>div,.controls>div{display:grid;grid-template-columns:minmax(110px,.75fr) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #70634c55}
 .kit dt,.controls dt{font-size:.85rem;line-height:1.5;color:#b5a98e}.kit dd,.controls dd{margin:0;font-size:.9rem;line-height:1.5;color:#ead8b6;overflow-wrap:anywhere}
 .kit dd small,.controls dt small{display:block;font-size:.75rem;line-height:1.5;color:#a99d87;margin-top:5px}.controls dd{font:11px/1.7 ui-monospace,monospace;color:#e4bf84}

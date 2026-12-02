@@ -111,7 +111,7 @@ export default function ClanWarRtsGroupOrders({world,rules,blocked,onIssue}:Clan
            (actor?" · "+(actor.side==="rival"?"adversaire":"allié"):"")}
           onKeyDown={event=>navigate(event,{x,y})} onClick={()=>chooseTarget({x,y})}>
           {actor?<span className={styles.actor} data-side={actor.side} aria-hidden="true">{actor.side==="rival"?"×":"●"}</span>:cover?<span aria-hidden="true">⌜</span>:null}
-          {member>=0&&<span className={styles.destination} aria-hidden="true">{member+1}</span>}
+          {member>=0&&<span className={styles.destination} data-testid="rts-destination-badge" aria-hidden="true">{roster.findIndex(item=>item.teamId===plan.orders[member].teamId)+1}</span>}
           {active&&<span className={styles.targetMark} aria-hidden="true">+</span>}
          </button>
         </div>;

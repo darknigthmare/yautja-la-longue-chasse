@@ -5,6 +5,7 @@ import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
 import { ARMOR_BY_ID, DIFFICULTY_BY_ID, GEAR_BY_ID, WEAPON_BY_ID } from "./data";
 import { controlActionShortcut } from "./controlBindingLabels";
 import { controlBindingsForContext } from "./systems/controlBindings";
+import { HUNT_GAMEPAD_LABELS_V112 } from "./systems/huntAccessibilityV112";
 import type { HuntPersistencePayload } from "./HuntCanvas";
 import type { GameSfxId, GameMusicContext } from "./sound";
 import type { MissionResult } from "./types";
@@ -12,6 +13,11 @@ import { warHeroActionMissionV116, type WarHeroActionCommandV116 } from "./syste
 import type { WarHeroRunV116 } from "./systems/clanWarHeroContractV116";
 import styles from "./ClanWarHeroActionV116.module.css";
 type NativeRuntimeV116=typeof import("./HuntCanvas");
+const RAID_GAMEPAD_ACTIONS_V116=[
+  ["jump","Sauter"],["melee","Attaque de mêlée"],["weapon","Utiliser l’arme"],["weaponNext","Arme suivante"],
+  ["scan","Scanner"],["cloak","Camouflage"],["heal","Medicomp"],["interact","Interagir"],
+  ["gearOne","Équipement 1"],["gearTwo","Équipement 2"],["aim","Viser"],["pause","Pause"],
+] as const;
 export interface WarHeroCommandReplyV116 { accepted:boolean;message:string }
 interface Props {
   run:WarHeroRunV116;targetName:string;enabled:boolean;
@@ -92,21 +98,31 @@ export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,
           <div className={styles.dossierLead}><p className={styles.eyebrow}>COMBATTANT AFFECTÉ · {run.hunter.clanId??"DÉTACHEMENT"}</p>
             <h4 id="war-hero-v116-kit">{run.hunter.hunterName}</h4><p>Équipement acquis importé au départ du raid. Les réserves actuellement consommées restent visibles sur le terrain.</p></div>
           <dl className={styles.kit}>
-            <div><dt>Armure</dt><dd>{ARMOR_BY_ID[run.hunter.loadout.armorId].name}</dd></div>
+            <div><dt>Armure</dt><dd>{ARMOR_BY_ID[run.hunter.loadout.armorId].name}<small>Amélioration {run.hunter.inventory.armorUpgrades[run.hunter.loadout.armorId]} / 2</small></dd></div>
             {run.hunter.loadout.weaponIds.map((id,index)=><div key={index}><dt>Arme {index+1}</dt>
-              <dd>{WEAPON_BY_ID[id].name}<small>{WEAPON_BY_ID[id].role}</small></dd></div>)}
+              <dd>{WEAPON_BY_ID[id].name}<small>{WEAPON_BY_ID[id].role} · Amélioration {run.hunter.inventory.weaponUpgrades[id]} / 2</small></dd></div>)}
             {run.hunter.loadout.gearIds.map((id,index)=><div key={index}><dt>Équipement {index+1}</dt>
-              <dd>{GEAR_BY_ID[id].name}<small>{GEAR_BY_ID[id].role}</small></dd></div>)}
+              <dd>{GEAR_BY_ID[id].name}<small>{GEAR_BY_ID[id].role} · Amélioration {run.hunter.inventory.gearUpgrades[id]} / 2</small></dd></div>)}
           </dl>
           <p className={styles.scope}>L’apparence, les réglages et les améliorations importés restent ceux de ce mandat. Consulter ce dossier ne remplace aucune arme et n’écrit pas dans la campagne.</p>
         </section>}
         {dossier==="commandes"&&<section className={styles.dossierSection} aria-labelledby="war-hero-v116-controls">
           <div className={styles.dossierLead}><p className={styles.eyebrow}>PROFIL DE COMMANDES IMPORTÉ</p>
             <h4 id="war-hero-v116-controls">Maîtriser le terrain</h4><p>Les raccourcis sont ceux du chasseur engagé. Les commandes tactiles du terrain restent disponibles sur mobile.</p></div>
+          <h5 className={styles.commandHeading}>Clavier</h5>
           <dl className={styles.controls}>{controls.map(control=><div key={control.actionId}>
-            <dt>{control.label}<small>{control.behavior==="hold"?"Maintenir":"Appuyer"}</small></dt>
+            <dt>{control.label}<small>{control.actionId==="hunt.aim"&&run.hunter.huntAccessibility.aimInput==="toggle"?"Appuyer pour basculer":
+              control.actionId==="hunt.moveUp"&&run.hunter.huntAccessibility.gripInput==="toggle"?"Appuyer pour basculer la prise":
+              control.behavior==="hold"?"Maintenir":"Appuyer"}</small></dt>
             <dd>{controlActionShortcut(control.actionId,run.hunter.controlBindings)}</dd>
           </div>)}</dl>
+          <h5 className={styles.commandHeading}>Manette</h5>
+          <dl className={styles.controls}>{RAID_GAMEPAD_ACTIONS_V116.map(([id,label])=><div key={id}>
+            <dt>{label}</dt><dd>{HUNT_GAMEPAD_LABELS_V112[run.hunter.huntAccessibility.gamepadButtons[id]]}</dd>
+          </div>)}</dl>
+          <p className={styles.scope}>Visée : {run.hunter.huntAccessibility.aimInput==="toggle"?"bascule par appui":"maintenir"}.
+            {" "}Prise en hauteur : {run.hunter.huntAccessibility.gripInput==="toggle"?"bascule par appui":"maintenir"}.
+            {" "}Les sticks et commandes tactiles conservent le fonctionnement du terrain.</p>
         </section>}
         <footer className={styles.dossierFooter}>
           <p>La consultation gèle le même terrain. Après fermeture, reprendre l’action depuis la pause du terrain.</p>

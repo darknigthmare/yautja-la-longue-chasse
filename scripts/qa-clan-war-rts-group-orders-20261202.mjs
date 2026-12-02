@@ -69,10 +69,18 @@ try{
   assert.equal(await column.inputValue(),"4");assert.equal(await row.inputValue(),"2");
   assert.deepEqual(await read(page),origin,"A trusted tactical-map click is a preview, not an order");
   await grid.getByTestId("rts-rally-cell-4-2").focus();
+  const scrollBeforeKeyboard=await page.evaluate(()=>({x:scrollX,y:scrollY}));
   await page.keyboard.press("ArrowRight");
+  assert.deepEqual(await page.evaluate(()=>({x:scrollX,y:scrollY})),scrollBeforeKeyboard,"Grid navigation does not scroll the document");
   assert.ok(Number(await column.inputValue())>4,"Directional keyboard input chooses the next traversable cell");
   assert.deepEqual(await read(page),origin,"Arrow selection must not advance a tactical tick");
   await grid.getByTestId("rts-rally-cell-4-2").click();
+  await boxes.nth(0).uncheck();await boxes.nth(2).uncheck();
+  assert.deepEqual((await grid.getByTestId("rts-destination-badge").allTextContents()).sort(),["2","4"],
+   "Destination badges keep the actual detachment numbers for a noncontiguous group");
+  assert.deepEqual(await read(page),origin,"Selecting a smaller group is still only planning");
+  await boxes.nth(0).check();await boxes.nth(2).check();
+  pass(viewport.name+": noncontiguous group destinations keep the roster's real numbers");
   await group.getByRole("combobox",{name:"Doctrine de rassemblement"}).selectOption("cover");
   assert.match(await group.getByRole("status").textContent(),/position.*couvert/);
   assert.deepEqual(await read(page),origin,"Doctrine changes are local plans only");

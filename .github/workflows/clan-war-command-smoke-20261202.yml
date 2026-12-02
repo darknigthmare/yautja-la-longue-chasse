@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: ab1362be6ed257ea10fb3bacf419c4da22ea724d
+  SOURCE_COMMIT: d7118303464dd0c4f714db01b6c336b366ab1d88
 jobs:
   smoke:
     runs-on: ubuntu-24.04
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ab1362be6ed257ea10fb3bacf419c4da22ea724d
+          ref: d7118303464dd0c4f714db01b6c336b366ab1d88
           fetch-depth: 16
           filter: blob:none
           persist-credentials: false
@@ -31,6 +31,7 @@ jobs:
             /tests/
             /build/
             /.openai/
+            /public/**/*.json
             /public/game/clan-ship/manifest.json
             /public/game/clan-ship/props/manifest.json
             /public/game/clan-ship/interiors/conseil-v1.webp
