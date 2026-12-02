@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '08ca9604dcd7a9b7d1b91832dff3c2151607159f'
+          ref: '065c3a8c637a0ef6b123f142249cbcea5d77dbb0'
           fetch-depth: 64
           filter: blob:none
           persist-credentials: false
@@ -29,6 +29,10 @@ jobs:
             /tests/
             /scripts/
             /docs/
+            /public/**/*.json
+            /desktop/
+            /build/
+            /.github/workflows/
             /public/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png
             /public/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png
             /public/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png
@@ -44,7 +48,7 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Native casting, source bytes, village routines and services
-        run: node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-npc-casting-v115.test.mjs tests/homeworld-village-service-npcs-v115.test.mjs
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-npc-casting-v115.test.mjs tests/homeworld-village-service-npcs-v115.test.mjs tests/homeworld-native-occupations-v115.test.mjs tests/homeworld-resident-dressing-occlusion-20261202.test.mjs
       - name: TypeScript integration
         run: node_modules/.bin/tsc --noEmit
       - name: Lint every changed TSX, TS and module
