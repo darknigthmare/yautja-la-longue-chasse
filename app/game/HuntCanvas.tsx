@@ -789,6 +789,7 @@ interface AssetBank {
   farLake: HTMLImageElement | null;
   hunterBodyFull: HTMLImageElement | null;
   hunterBodyParts: Record<HunterBodyPartId, HTMLImageElement | null>;
+  hunterCoveredHead: HTMLImageElement | null;
   hunterNetParts: Record<HunterBodyPartId, HTMLImageElement | null>;
   hunterDreads: HTMLImageElement | null;
   hunterMask: HTMLImageElement | null;
@@ -4156,17 +4157,19 @@ function drawAtomicBodyPart(
   frame: HunterRigFrame,
   appearance: HunterAppearance,
   partId: HunterBodyPartId,
+  coveredHead?: HTMLImageElement | null,
 ): void {
   const boneId = HUNTER_BODY_PART_BONES[partId];
+  const source = coveredHead ?? assets.hunterBodyParts[partId];
   drawRegisteredLayer(
     context,
-    assets.hunterBodyParts[partId],
+    source,
     frame,
     boneId,
     { filter: hunterBodyPartColorV62(appearance.bodyMorphId, partId, bodyFilter(appearance)), placement: hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), clip: hunterBodyPartClipV62(appearance.bodyMorphId, partId), chromatics: { appearance, channel: "skin", piece: "skin" },
       decalZone:partId==="head"?"face":partId==="torso"?"body":undefined },
   );
-  drawSkinPatternV146(context, assets.hunterBodyParts[partId], frame, boneId, appearance,
+  drawSkinPatternV146(context, source, frame, boneId, appearance,
     hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), hunterBodyPartClipV62(appearance.bodyMorphId, partId));
   if (!hunterBodyPartHasNet(appearance.bodyMorphId, partId)) return;
   drawRegisteredLayer(
@@ -4626,7 +4629,8 @@ function drawHunterLayered(
   for (const plate of frontLegPlates) drawRegisteredLayer(context, plate.image, frame, plate.bone, plate.options);
 
   if (atomicBodyReady) {
-    drawAtomicBodyPart(context, assets, frame, appearance, "head");
+    drawAtomicBodyPart(context, assets, frame, appearance, "head",
+      player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
     }
@@ -4748,7 +4752,7 @@ function drawHunterLayered(
       frame,
       "head",
       {
-        placement: hunterMaskRigPlacement(appearance.biomaskId),
+        placement: hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId),
         chromatics: {
           appearance: { ...appearance,
             chromaticsV113: maskChromaticsForAppearanceV131(appearance) },
@@ -4760,14 +4764,14 @@ function drawHunterLayered(
     );
   }
   // V146 earned marks: skin marks always, biomask marks only on the worn mask.
-  drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle"));
+  drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId));
   if (player.maskOn && appearance.biomaskId) {
-    drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId));
+    drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId));
     if (assets.hunterMask) {
       context.save();
       context.fillStyle = hunterLaserHex(appearance);
       context.globalAlpha *= player.aiming ? 0.92 : 0.64;
-      for (const port of hunterLaserEmitter(frame, appearance.biomaskId)) {
+      for (const port of hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId)) {
         context.beginPath();
         context.arc(port.x, port.y, 1.2, 0, Math.PI * 2);
         context.fill();
@@ -4826,7 +4830,7 @@ function drawAimAssist(
   context.save();
   if (player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
     const frame = solvePlayerRigFrame(state, player, activeWeaponId === "yautja-bow" ? player.aimAngle : undefined);
-    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId), target);
+    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId), target);
     context.strokeStyle = color;
     context.fillStyle = color;
     context.lineWidth = 1.25;
@@ -12248,6 +12252,7 @@ export default function HuntCanvas({
     let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     const assets: AssetBank = {
+      hunterCoveredHead: null,
       background: null,
       farLake: null,
       hunterBodyFull: null,
@@ -12440,6 +12445,13 @@ export default function HuntCanvas({
       );
     }
 
+    function queueCoveredHead(look: HunterAppearance, bank: AssetBank) {
+      if (!look.biomaskId) return;
+      const open = hunterBodyPartPath(look.bodyMorphId, "head", look.headStyleId);
+      const covered = hunterBodyPartPath(look.bodyMorphId, "head", look.headStyleId, look.biomaskId);
+      if (covered !== open) queueImage(covered, image => { bank.hunterCoveredHead = image; });
+    }
+    queueCoveredHead(appearance, assets);
     queueImage(hunterBodyFullPath(appearance.bodyMorphId), (image) => {
       assets.hunterBodyFull = image;
     });
@@ -12486,10 +12498,11 @@ export default function HuntCanvas({
     assets.insertionCompanions = {};
     for (const member of game.insertion.companions) {
       const look = expeditionMemberAppearance(member.id), kit = expeditionMemberLoadout(member.id);
-      const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterMask: null, hunterDreads: null,
+      const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterCoveredHead: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
         hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null } };
       assets.insertionCompanions[member.id] = { appearance: look, loadout: kit, assets: bank };
+      queueCoveredHead(look, bank);
       queueImage(hunterBodyFullPath(look.bodyMorphId), image => { bank.hunterBodyFull = image; });
       for (const partId of HUNTER_BODY_PART_IDS) {
         queueImage(hunterBodyPartPath(look.bodyMorphId, partId, look.headStyleId), image => { bank.hunterBodyParts[partId] = image; });

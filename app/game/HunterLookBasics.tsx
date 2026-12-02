@@ -15,6 +15,8 @@ import {
 } from "./hunterCustomizationV180";
 import { DECAL_FIELDS_V133, DECAL_ZONES_V133, yautjaDecalV133 } from "./yautjaDecalsV133";
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
+import BiomaskEditions from "./BiomaskEditions";
+import BiomaskArchive from "./BiomaskArchive";
 import styles from "./HunterLookBasics.module.css";
 
 interface LookOption<Id> {
@@ -257,6 +259,8 @@ export default function HunterLookBasics({
         {panel("mask", "Masque et décalcomanies", <>
           <LookSelect label="Biomask" value={appearance.biomaskId} options={MASK_OPTIONS}
             onSelect={value => choose("biomaskId", value)} />
+          <BiomaskArchive />
+          <BiomaskEditions equipped={appearance.biomaskId} onEquip={id => choose("biomaskId", id)} />
           <ul className={styles.chips} aria-label="Décalcomanies posées">
             {decals.length ? decals.map(label => <li key={label}>{label}</li>) : <li>Aucune décalcomanie</li>}
           </ul>
