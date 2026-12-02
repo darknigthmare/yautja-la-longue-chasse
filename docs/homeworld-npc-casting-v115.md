@@ -6,7 +6,7 @@ Le lot ajoute 50 postes : quatre hôtes dans chacun des dix villages, quatre pro
 
 ## Identités et images
 
-Le registre historique V84 conserve ses 444 acteurs et leurs affectations. Le registre complémentaire V115 se compile indépendamment, dans des groupes `region-service:*`, `region-specialists:*` et `city:*`. Les deux identités narratives protégées, les appels non enregistrés et les six membres du vaisseau de clan conservent leur sélection antérieure.
+Le registre historique V84 conserve ses 444 acteurs et leurs affectations. Le registre complémentaire V115 se compile indépendamment, dans des groupes `region-service:*`, `region-specialists:*` et `city:*`. Le choix des nouveaux corps évite les fichiers déjà attribués à une personne du même village et du même métier quand le pool le permet ; il reste déterministe et ne modifie aucune attribution antérieure. Les deux identités narratives protégées, les appels non enregistrés et les six membres du vaisseau de clan conservent leur sélection antérieure.
 
 Les 640 dessins V84 couvrent 32 familles de 20 fichiers. Cette quantité mesure une bibliothèque de variantes, pas 640 habitants nommés. Les dix professions tribales disposent chacune d'un poste explicite dans ce lot ; leurs autres variantes restent disponibles sans multiplier artificiellement les habitants.
 

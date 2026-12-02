@@ -77,6 +77,23 @@ test('50 explicit new actors compile separately: 40 village hosts and one profes
   }
 });
 
+test('new same-role actors avoid historical settlement files while assignments remain independent of authored input order', () => {
+  const reordered = api.compileHomeworldNpcSupplementalCastingV115([...supplemental.cast].reverse());
+  for (const actor of supplemental.cast) {
+    const assigned = api.homeworldNpcVariantV115(actor.id);
+    assert.equal(reordered.assignments.get(actor.id)?.id, assigned.id);
+    const groupId = actor.regionId === 'capital' ? 'city' : 'region:' + actor.regionId;
+    for (const previous of api.HOMEWORLD_NPC_CAST_V84.filter(old => old.groupId === groupId && old.role === actor.role)) {
+      const oldImage = api.homeworldNpcVariantV84(previous.id);
+      if (oldImage) assert.notEqual(assigned.src, oldImage.src, actor.id + ' should use a free same-role drawing');
+    }
+    for (const other of supplemental.cast.filter(other => other.id !== actor.id
+      && other.regionId === actor.regionId && other.role === actor.role)) {
+      assert.notEqual(assigned.src, api.homeworldNpcVariantV115(other.id).src);
+    }
+  }
+});
+
 test('190 distinct V5 sources are options: exactly ten own-clan hall appearances are bound, with 180 reserved', () => {
   const originals = library.assets.filter(asset => asset.packId === 'clans-v5');
   assert.equal(originals.length, 190);
