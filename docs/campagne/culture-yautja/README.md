@@ -16,6 +16,9 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Déterminer ce qu’un chasseur a pu voir, entendre ou manquer | [Les modes du biomasque et les fausses pistes](PERCEPTION_ET_FAUSSES_PISTES.md) |
 | Attribuer une prise, dater une relique ou écrire le geste de celui qui la donne | [Le parcours du pistolet Adolini et les droits sur un trophée](PROVENANCE_DES_TROPHEES.md) |
 | Négocier le passage d’un rival, une restitution ou une alliance avec des humains | [Les engagements de deux clans et le rôle de Machiko](CLANS_EN_CONFLIT.md) |
+| Donner à trois chasseurs trois raisons de réagir au même imprévu | [Le captif, le Fauconnier et le rappel de la meute dans Predators](GROUPE_ET_RIVALITES.md) |
+| Dessiner un porteur et son compagnon de profil ou de dos, ou jouer une halte à deux | [Les appuis et les regards de Dek et Thia](PORTER_ET_SE_DEPLACER_ENSEMBLE.md) |
+| Écrire une dette, un service ambigu ou le moment où un guide redevient libre | [Ahab et Galgo dans Fire and Stone et Life and Death](DETTE_ET_RECIPROCITE.md) |
 | Relire une quête, une réaction d’IA, une cinématique ou un crossover | [Fiche de création et cas du jeu](RELECTURE_DES_CREATIONS.md) |
 
 ## Savoir à qui appartient une coutume
