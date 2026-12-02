@@ -154,7 +154,7 @@ async function preflight(root,context){
   const common=(await command(root,['rev-parse','--git-common-dir'],context)).trim();
   if(path.resolve(gitDir)!==git||path.resolve(root,common)!==git)fail('shared Git metadata');
   for(const name of ['worktrees','commondir','modules','reftable','info/grafts','refs/replace','index.lock','config.lock','HEAD.lock','shallow.lock'])
-    if(await literal(root,path.join(git,name),{optional:true}))fail('shared, replaced, grafted or locked Git metadata');
+    if(await literal(root,path.join(git,name),{optional:true}))fail('shared, replaced, grafted or locked Git metadata: '+name);
   const refs=await command(root,['for-each-ref','--format=%(refname)'],context);
   if(refs.split('\n').some(ref=>ref.startsWith('refs/replace/')))fail('replacement refs');
   const config=await command(root,['config','--list','--null','--includes'],context);
