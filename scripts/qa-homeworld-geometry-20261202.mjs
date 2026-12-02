@@ -53,7 +53,7 @@ const check=(name,ok,detail)=>{checks.push({name,status:ok?'PASS':'FAIL',detail}
 let server=null;
 if(process.env.YAUTJA_GEOMETRY_EXTERNAL_SERVER!=='1'){
  assert.equal(mode,'development','The native Vite driver is a development renderer');
- server=await createServer({configFile:path.join(root,'desktop/vite.config.ts'),server:{host:'127.0.0.1',port:Number(new URL(baseUrl).port),strictPort:true}});await server.listen();
+ server=await createServer({configFile:path.join(root,'desktop/vite.config.ts'),plugins:[{name:'homeworld-qa-native-icon',transformIndexHtml(html){return html.replace('</head>','<link rel="icon" type="image/png" href="/game/homeworld/v81/prime-sky.png"/></head>');}}],server:{host:'127.0.0.1',port:Number(new URL(baseUrl).port),strictPort:true}});await server.listen();
 }
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE??'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage','--mute-audio']});
 let failure=null,scenariosCompleted=false;
@@ -61,7 +61,7 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
  assert(api.homeworldCivicWalkableV80(levelId,point),'Supported declared camera fixture: '+JSON.stringify({name,levelId,point}));
  const context=await browser.newContext({viewport:{width,height},hasTouch:width<500,isMobile:width<500,reducedMotion:'reduce'}),page=await context.newPage();page.setDefaultTimeout(45000);
  page.on('pageerror',e=>errors.push({scenario:name,message:e.message}));
- page.on('console',m=>{if(m.type()==='error')consoleErrors.push({scenario:name,message:m.text()});});
+ page.on('console',m=>{if(m.type()==='error')consoleErrors.push({scenario:name,message:m.text(),location:m.location()});});
  page.on('requestfailed',r=>requestsFailed.push({scenario:name,url:r.url(),failure:r.failure()}));
  page.on('response',r=>{if(r.status()>=400)httpErrors.push({scenario:name,url:r.url(),status:r.status()});});
  await page.exposeFunction('__geometryWorkerError20261202',e=>workerErrors.push({scenario:name,...e}));
