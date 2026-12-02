@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: ce43f7db79521dbe4130479395844c36c39da475
+  SOURCE_COMMIT: 327222d439def8062780315d95b0087cfd4018be
 jobs:
   verify-native-checkout:
     runs-on: ubuntu-24.04
@@ -17,7 +17,7 @@ jobs:
       - name: Checkout the exact source without public assets
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ce43f7db79521dbe4130479395844c36c39da475
+          ref: 327222d439def8062780315d95b0087cfd4018be
           fetch-depth: 8
           filter: blob:none
           persist-credentials: false
