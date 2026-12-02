@@ -19,7 +19,7 @@ Le dernier plan indique où reprendre une piste. Le chasseur doit encore décide
 | 05 · Une pierre à son nom | Reconnaître une marque de tailleur laissée du vivant de Serr. Sa sœur dispose d’un point de départ pour ses recherches, même si personne ne l’a revu. |
 | 06 · Le baobab aux deux marques | Le gabarit inversé disculpe Hekar avant le duel. Vess prend en charge le corps. La riposte vise le pilleur pendant son nouvel assaut. Si sa lame tombe, le joueur rengaine. Mara et le troupeau restent hors du défi. |
 | 07 · Le batelier sans ombre | Les neuf gouttes dénoncent le leurre vocal. La toux irrégulière mène à Khé. Elle récupère son équipement et décide de l’usage de sa voix enregistrée. |
-| 08 · La dent d’acier | Le signe de Tarvek désigne le véritable propriétaire. Rolk peut céder sa prise dans le cercle ou la remettre aux aînés. Éda indique le lieu du vol depuis sa scierie. |
+| 08 · La dent d’acier | Le signe de Tarvek désigne le véritable propriétaire. Rolk peut céder sa prise dans le cercle ou la remettre aux aînés. Éda indique le lieu du vol depuis sa scierie. Dans les deux issues, les aînés gardent à examiner le coup porté à Tarvek. |
 | 09 · Midi des deux soleils | Khur lit le rail et son reflet, puis ramène Osha et son harnais. La technicienne choisit le passage de son équipe. |
 | 10 · Les mains sous la fresque | La main d’Irhem a retenu l’éclat de pierre. Aresh renonce à l’accrocher comme prise. La gardienne humaine retrouve l’éclat ou en ferme la niche. |
 | 11 · Le parachute recousu | Éprouver sous charge les trois points de Maï. Urkev prend soin du corps de Valek et tourne le dos à la piste de la couturière. |

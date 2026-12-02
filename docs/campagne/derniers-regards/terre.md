@@ -192,9 +192,9 @@ Preuve retenue · **Le trophée pris dans la main de Tarvek**. Le signe aperçu 
 
 > Rolk — Tu connais son signe ? Regarde-moi. Je répondrai de ce que je porte.
 
-**Issue 1 · Recevoir le défi de Rolk.** Rolk soutient le défi puis reconnaît sa défaite devant les chasseurs. Il rend la prise aux chasseurs qui ramènent Tarvek aux siens. Quand le cercle s’ouvre, Éda a déjà regagné l’atelier. Souvenir inscrit au mémorial · *Entaille du duel à la veillée*.
+**Issue 1 · Recevoir le défi de Rolk.** Rolk soutient le défi puis reconnaît sa défaite devant les chasseurs. Il rend la prise aux chasseurs qui ramènent Tarvek aux siens. Quand le cercle s’ouvre, Éda a déjà regagné l’atelier. Au retour, les aînés entendent Rolk sur le choc contre le chariot. Ils gardent le fragment où Tarvek tombe. Souvenir inscrit au mémorial · *Entaille du duel à la veillée*.
 
-**Issue 2 · Conduire Rolk devant les siens.** Depuis la porte, Éda montre du doigt l’endroit où Rolk a ramassé la prise et tire le verrou. Tu rapportes son geste aux aînés. Rolk leur remet le trophée avec la dent du piège en attendant leur décision. Souvenir inscrit au mémorial · *Trace du geste d’Éda*.
+**Issue 2 · Conduire Rolk devant les siens.** Depuis la porte, Éda montre du doigt l’endroit où Rolk a ramassé la prise et tire le verrou. Tu rapportes son geste aux aînés. Rolk leur remet le trophée avec la dent du piège en attendant leur décision. Les aînés demandent aussi le plan du chariot pour examiner le coup porté à Tarvek. Souvenir inscrit au mémorial · *Trace du geste d’Éda*.
 
 ### Mise en scène et production
 
