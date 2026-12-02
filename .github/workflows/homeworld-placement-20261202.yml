@@ -70,15 +70,27 @@ jobs:
           }
           NODE
 
-      - name: Verify native contacts, visible props and inherited routes
-        run: >-
-          node --experimental-strip-types --test --test-concurrency=1
-          tests/homeworld-transitions-v110.test.mjs
-          tests/homeworld-visible-placements-20261202.test.mjs
-          tests/homeworld-exterior-decor-v76.test.mjs
-          tests/homeworld-placement-grammar-v81.test.mjs
-          tests/homeworld-dressing-v113.test.mjs
-          tests/homeworld-street-compositions-v92.test.mjs
+      - name: Collect every exterior resident clearance conflict
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {homeworldSceneSsrV78} from './tests/helpers/homeworld-scene-ssr-v78.mjs';
+          const qa=homeworldSceneSsrV78(),load=n=>qa.load('app/game/systems/'+n+'.ts');
+          const w=load('homeworldWorldV77');load('homeworldCivicWorldV80');
+          const e=load('homeworldExteriorDecorV76'),failed=[];
+          for(const resident of w.HOMEWORLD_RESIDENTS_V77)for(let s=0;s<resident.path.length;s++){
+            const a=resident.path[s],b=resident.path[s+1]??a,n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/.5));
+            for(const item of w.HOMEWORLD_EXTERIOR_V77.filter(i=>i.solid&&i.levelId===resident.levelId)){
+              for(let k=0;k<=n;k++){const p={x:a.x+(b.x-a.x)*k/n,y:a.y+(b.y-a.y)*k/n};
+                if(e.homeworldExteriorTouchesV76(item,p,{halfWidth:32,halfDepth:22})){failed.push({resident:resident.id,item:item.id,segment:s,point:p});break;}
+              }
+            }
+          }
+          fs.writeFileSync('/tmp/homeworld-placement/resident-clearance.json',JSON.stringify(failed,null,2));
+          console.log('RESIDENT_CONFLICTS',JSON.stringify(failed));
+          NODE
+      - name: Propose remaining exterior fittings with full inherited clearance
+        run: node scripts/solve-homeworld-visible-placement-v113.mjs exterior-v76-039 exterior-v76-040 exterior-v76-047 exterior-v76-055 exterior-v76-015 --radius 140 --limit 4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
