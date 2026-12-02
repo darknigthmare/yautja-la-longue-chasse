@@ -115,7 +115,7 @@ import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./syst
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
 import { mainMenuShipContextV81 } from "./systems/mainMenuModesV81";
-import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
+import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpConditionsV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
@@ -2406,6 +2406,18 @@ function persistCampaign(
       if (!keepsFirstLessonO6(previous, requested) ||
           !legacyFinaleSuccessorR2(previous.legacyFinaleR2, requested.legacyFinaleR2) ||
           !keepsHeritageLineageV152(previous.heritageV152, requested.heritageV152)) {
+        return failed("save-conflict", previous);
+      }
+      const previousVerdict = previous.warpEpochsV165?.cinderVerdict;
+      const requestedVerdict = requested.warpEpochsV165?.cinderVerdict;
+      const previousChapter = previous.warpEpochsV165?.cinderChapter ?? 0;
+      const requestedChapter = requested.warpEpochsV165?.cinderChapter ?? 0;
+      if ((previousVerdict && requestedVerdict !== previousVerdict) || requestedChapter < previousChapter) {
+        return failed("save-conflict", previous);
+      }
+      if ((previousVerdict !== requestedVerdict || requestedChapter > previousChapter) && (
+          previous.warpEpochsV165?.activeWarpTripId || warpConditionsV165(previous.warpEpochsV165 ?? null,
+            warpAccessContextFromSaveV165(previous, mainMenuShipContextV81(previous, storage))).length > 0)) {
         return failed("save-conflict", previous);
       }
       const previousWarp = previous.warpEpochsV165?.commonRouteR2;

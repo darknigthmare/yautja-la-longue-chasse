@@ -42,7 +42,13 @@ function prepareAdmission() {
     play("right"); play("right"); play("interact");
     if (index === 0) { play("interact"); play("lane"); }
     play("right");
-    if ("hunter" in room) { play("guard"); play("strike"); play("guard"); play("strike"); }
+    if ("hunter" in room) {
+      for (const attack of room.attacks) {
+        play(attack === "charge" ? "guard" : "dodge");
+        play("signal");
+        play("strike");
+      }
+    }
     if (index === 4) play("interact");
     play("right"); play("right"); play("next");
   }
@@ -228,6 +234,9 @@ test("M029 and the common Warp route validate their atomic receipts, checkpoints
   };
   updateWarp(warp.selectWarpBranchV165(save.warpEpochsV165, "W-02"));
   updateWarp(warp.departWarpV165(save.warpEpochsV165, ctx));
+  // A field trip already in progress must not accept a crossover chapter.
+  const earlyCinder = { ...save, warpEpochsV165: { ...save.warpEpochsV165, cinderChapter: 1 } };
+  assert.equal(saves.writeSaveWithStatus(earlyCinder, disk).failure, "save-conflict");
   const survey = (kind, at) => warp.advanceWarpSurveyR2(save.warpEpochsV165, { kind, at });
   assert.equal(survey("marker", 0).accepted, false);
   assert.equal(survey("return", 0).accepted, false);
@@ -243,4 +252,19 @@ test("M029 and the common Warp route validate their atomic receipts, checkpoints
   assert.deepEqual(roundTrip.firstSurveyR2, { tripId: "warp-trip-2", stage: "complete", nicheVisited: true });
   assert.equal(roundTrip.activeWarpTripId, null);
   assert.equal(roundTrip.warpReturnReservation, "utilisee");
+
+  // Chapter restoration and the final ship souvenir travel with the ordinary campaign export.
+  const beforeCinders = save;
+  persist({ ...save, warpEpochsV165: { ...save.warpEpochsV165, cinderChapter: 4 } });
+  assert.equal(saves.writeSaveWithStatus(beforeCinders, disk).failure, "save-conflict");
+  for (const verdict of ["mercy", "enforcers"]) {
+    const portable = saves.parseSaveImport(saves.exportSave({
+      ...save, warpEpochsV165: { ...save.warpEpochsV165, cinderChapter: 8, cinderVerdict: verdict },
+    }));
+    assert.equal(portable.save?.warpEpochsV165?.cinderVerdict, verdict);
+  }
+  persist({ ...save, warpEpochsV165: { ...save.warpEpochsV165, cinderChapter: 8, cinderVerdict: "mercy" } });
+  assert.equal(saves.writeSaveWithStatus({
+    ...save, warpEpochsV165: { ...save.warpEpochsV165, cinderVerdict: "enforcers" },
+  }, disk).failure, "save-conflict");
 });

@@ -1,5 +1,9 @@
 # Bible de campagne
 
+## Le Serment des Trois Cendres
+
+[La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes, leurs dialogues et les trois planètes de Sa’ren. Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.
+
 ## Document principal et note de référence
 
 - [BIBLE_DE_CAMPAGNE.md](BIBLE_DE_CAMPAGNE.md) : export du 5 novembre 2026 du document vivant

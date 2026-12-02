@@ -239,7 +239,10 @@ export interface WarpBranchVisitV165 {
 export interface WarpEchoV165 { id: string; fromBranchId: WarpBranchIdV165; toBranchId: WarpBranchIdV165; text: string; effect: string }
 export type WarpSurveyR2 = { tripId: string; stage: "marker" | "complete"; nicheVisited: boolean };
 export type WarpSurveyActionR2 = { kind: "marker" | "niche" | "return"; at: number };
+export type CinderVerdict = "mercy" | "enforcers";
 export interface WarpEpochsStateV165 {
+  cinderChapter?: number;
+  cinderVerdict?: CinderVerdict;
   version: 1;
   ownerCreatedAt: string;
   /** STATE5-25 */
@@ -399,6 +402,10 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
       !(value.activeTripBranchId === null || branchId(value.activeTripBranchId)) ||
       !oneOf(value.warpReturnReservation, ["inactive", "reservee", "utilisee"] as const) ||
       !count(value.tripCount) || !record(value.components) || !record(value.branchVisitState) || !Array.isArray(value.echoes)) return null;
+  const chapter = value.cinderChapter;
+  if (chapter !== undefined && (typeof chapter !== "number" || !Number.isInteger(chapter) || chapter < 1 || chapter > 8 || !value.warpModuleInstalled)) return null;
+  const verdict = value.cinderVerdict;
+  if (verdict !== undefined && (!oneOf(verdict, ["mercy", "enforcers"] as const) || chapter !== 8)) return null;
   const consumedEventIds = idList(value.consumedEventIds, 2000);
   if (!consumedEventIds) return null;
   const components: WarpEpochsStateV165["components"] = {};
@@ -601,6 +608,8 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
   }
   return {
     version: WARP_EPOCHS_V165_VERSION, ownerCreatedAt,
+    ...(chapter ? { cinderChapter: chapter } : {}),
+    ...(verdict ? { cinderVerdict: verdict } : {}),
     warpQuestOutcome: value.warpQuestOutcome, questStartChoice: value.questStartChoice as WarpEpochsStateV165["questStartChoice"],
     components, installChoice: value.installChoice as WarpEpochsStateV165["installChoice"],
     warpModuleInstalled: value.warpModuleInstalled, warpBranchId: value.warpBranchId as WarpBranchIdV165 | null,

@@ -1,0 +1,8 @@
+.card { border: 1px solid #74634c; background: #171c19; padding: 16px; border-radius: 8px; }
+.card h3 { color: #f5d9a3; margin-top: 0; }
+.card p { line-height: 1.5; }
+.dialog { position: fixed; inset: 0; width: min(100%, 1600px); height: 100dvh; max-width: 100%; max-height: 100dvh; margin: auto; padding: 0; border: 0; background: #101714; color: #eadfc9; }
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog::backdrop { background: #080d0c; }
+.dialog iframe { display: block; flex: 1; width: 100%; min-height: 0; border: 0; }
+.toolbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 6px 12px; font-size: .85rem; }

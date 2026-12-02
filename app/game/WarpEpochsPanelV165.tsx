@@ -37,6 +37,7 @@ import { readWarpFieldRecord, W05_AIRFIELD_JOURNAL, WGB_GREYBACK_JOURNAL } from 
 import { W04_PLAINS_BRANCH } from "./systems/warpPlainsW04";
 import { cliffView } from "./systems/warpCliffW01";
 import { W01_FJORD_BRANCH, W01_FJORD_ROUTES } from "./systems/warpFjordW01";
+import TroisCendresExpedition from "./TroisCendresExpedition";
 import styles from "./WarpEpochsPanelV165.module.css";
 
 const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
@@ -204,6 +205,14 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
         })}
       </ul>
     </div>
+
+    <TroisCendresExpedition key={save.createdAt} owner={save.createdAt}
+      available={conditions.length === 0 && !state.activeWarpTripId} chapter={state.cinderChapter ?? 0} verdict={state.cinderVerdict}
+      onProgress={(chapter, verdict) => {
+        if (state.cinderVerdict) return state.cinderVerdict === verdict;
+        if (conditions.length || state.activeWarpTripId) return false;
+        return onPersist({ ...state, cinderChapter: chapter, ...(verdict ? { cinderVerdict: verdict } : {}) }, merged.importedLegacy);
+      }} />
 
     <div className={styles.section} data-warp-common-quest>
       <h3>Quête commune (R2-M030 → R2-M032)</h3>
