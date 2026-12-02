@@ -89,6 +89,10 @@ try{
  for(const viewport of [{name:"desktop",width:1280,height:900},{name:"touch-390",width:390,height:844,touch:true}]){
   const context=await browser.newContext({locale:"fr-FR",viewport:{width:viewport.width,height:viewport.height},...(viewport.touch?{isMobile:true,hasTouch:true}:{})});
   const page=await context.newPage();page.setDefaultTimeout(25000);
+  // Prepare the browser target before any native runtime mounts. This setup
+  // gesture is not expected to emit a gameplay checkpoint.
+  const otherTab=await context.newPage();await otherTab.waitForLoadState("domcontentloaded");
+  await otherTab.bringToFront();await page.bringToFront();
   page.on("pageerror",error=>errors.push({viewport:viewport.name,message:error.message}));
   page.on("response",response=>{if(new URL(response.url()).origin===url&&response.status()>=400)httpErrors.push({viewport:viewport.name,url:response.url(),status:response.status()});});
   await page.goto(url+"/",{waitUntil:"domcontentloaded"});
@@ -184,11 +188,6 @@ try{
   const final=await archive(page);assert.equal(final.rav,startingRav);assert.equal(final.serial,serial);assert.equal(final.reports.length,0);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),campaignKey),originalCampaign);
   pass(viewport.name+": actual suspension, page reload and resume preserve position, HP, run, equipment and single RAV debit",{runId,sequence:continued.sequence,rav:startingRav,campaignSha256,nativeMissionCompleted:false});
-  // Warm the actual second browser tab before entering the bounded IDB section.
-  // Browser target creation and native asset work do not belong inside a fence hold.
-  const otherTab=await context.newPage();await otherTab.waitForLoadState("domcontentloaded");
-  await otherTab.bringToFront();await page.bringToFront();
-  await waitCheckpoint(page,continued.sequence);
   // Deliberately queue a genuine archive writer behind a real, read-only-in-effect
   // IDB readwrite transaction, then let native blur deliver a checkpoint while busy.
   // This is a bounded local concurrency probe, not a remote multiplayer simulation.
@@ -218,16 +217,20 @@ try{
         active=false;
         window.__nativeArchiveProbeReceipt={heldAt,releasedAt:Date.now(),reason};
         window.removeEventListener("blur",onProbeBlur);
+        document.removeEventListener("visibilitychange",onProbeVisibility);
         delete window.__releaseNativeArchiveProbe;
       };
-      // HuntCanvas registered its genuine blur listener before this transaction.
-      // Release in the same trusted browser event, immediately after it enqueues
-      // the checkpoint; no remote CDP round trip may extend the production hold.
+      // HuntCanvas registered both native pause listeners before this transaction.
+      // Some headless Chromium tab switches deliver visibilitychange without blur.
+      // Release after either genuine native handler has enqueued the checkpoint,
+      // in that same browser event, without a remote CDP round trip in the hold.
       const onProbeBlur=event=>{if(event.isTrusted)release("trusted-blur");};
+      const onProbeVisibility=event=>{if(event.isTrusted&&document.hidden)release("trusted-hidden");};
       window.addEventListener("blur",onProbeBlur,{once:true});
+      document.addEventListener("visibilitychange",onProbeVisibility);
       transaction.onerror=()=>reject(transaction.error);
       transaction.onabort=()=>reject(transaction.error??new Error("QA IDB read lock aborted"));
-      transaction.oncomplete=()=>{window.removeEventListener("blur",onProbeBlur);db.close();};
+      transaction.oncomplete=()=>{window.removeEventListener("blur",onProbeBlur);document.removeEventListener("visibilitychange",onProbeVisibility);db.close();};
       window.__releaseNativeArchiveProbe=()=>release("cleanup");
       const read=()=>{
         const get=store.get("__qa_native_archive_read_only_probe__");
@@ -238,13 +241,16 @@ try{
   }));
   try{
     await recruitment.getByRole("button",{name:/^Recruter ·/}).click();
-    assert.equal(((await archive(page)).pendingRecruits??[]).length,0,"The actual recruitment writer must still await the held IDB transaction");
-    assert.equal(await page.evaluate(()=>typeof window.__releaseNativeArchiveProbe==="function"&&window.__nativeArchiveProbeReceipt===null),true,
-      "The real IDB transaction must still be held before the genuine blur");
+    const beforeBlur=await page.evaluate(key=>({
+      world:JSON.parse(localStorage.getItem(key)),
+      held:typeof window.__releaseNativeArchiveProbe==="function"&&window.__nativeArchiveProbeReceipt===null,
+    }),key);
+    assert.equal((beforeBlur.world.pendingRecruits??[]).length,0,"The actual recruitment writer must still await the held IDB transaction");
+    assert.equal(beforeBlur.held,true,"The real IDB transaction must still be held before the genuine native pause event");
     await otherTab.bringToFront();
     await page.waitForFunction(()=>window.__nativeArchiveProbeReceipt!==null,null,{polling:50,timeout:3000});
     const released=await page.evaluate(()=>window.__nativeArchiveProbeReceipt);
-    assert.equal(released.reason,"trusted-blur","Only the actual browser blur may release the exercised transaction");
+    assert(["trusted-blur","trusted-hidden"].includes(released.reason),"Only the actual browser blur or hidden visibility event may release the exercised transaction");
     assert.equal(released.heldAt,heldAt);
     const heldFor=released.releasedAt-released.heldAt;
     assert(heldFor>=0&&heldFor<1500,"Release the real IDB transaction before the production writer timeout; actual hold "+heldFor+" ms");
@@ -266,7 +272,7 @@ try{
     await page.waitForTimeout(150);const stableRecruit=await archive(page);
     assert.equal(stableRecruit.pendingRecruits.length,1);assert.equal(stableRecruit.rav,beforeRecruit.rav-recruitPrice);
     await shot(page,viewport.name+"-native-queued-checkpoint",recruitment);
-    pass(viewport.name+": a real recruitment writer queued by IDB preserves the later native blur checkpoint and one debit",{runId,heldForMs:heldFor,recruitedUnit:order.unitId,paidRav:recruitPrice,sequenceBefore:queuedSequence,sequenceAfter:afterRecruit.active.hero.sequence,scope:"Actual local Web Lock/IDB/UI only; no terminal native result or remote MP."});
+    pass(viewport.name+": a real recruitment writer queued by IDB preserves the later native blur checkpoint and one debit",{runId,heldForMs:heldFor,releaseReason:released.reason,recruitedUnit:order.unitId,paidRav:recruitPrice,sequenceBefore:queuedSequence,sequenceAfter:afterRecruit.active.hero.sequence,scope:"Actual local Web Lock/IDB/UI only; no terminal native result or remote MP."});
   }finally{
     await page.evaluate(()=>window.__releaseNativeArchiveProbe?.()).catch(()=>{});
     await otherTab.close();
