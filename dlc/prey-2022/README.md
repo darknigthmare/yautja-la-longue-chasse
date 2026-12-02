@@ -10,9 +10,9 @@ Les deux campagnes conservent leurs checkpoints dans la sauvegarde PREY propre a
 
 ## Personnages, animaux et décors
 
-La [planche des 30 sprites](qa/PLANCHE_SPRITES_PREY.webp) montre les personnages, les animaux et les indices de piste. Le Feral masqué réutilise ses animations de repos et de marche du jeu. Les poses originales de Naru, Taabe et de la faune sont détaillées dans [l’inventaire graphique](qa/SPRITES_PREY.md). Les [dix planches et dessins sources](art-source/) permettent de retravailler les silhouettes.
+La [planche des 33 sprites et trois accessoires](qa/PLANCHE_SPRITES_PREY.webp) montre les personnages, les animaux et les indices de piste. Le Feral masqué réutilise ses animations de repos et de marche du jeu. Les poses originales de Naru, Taabe et de la faune sont détaillées dans [l’inventaire graphique](qa/SPRITES_PREY.md). Les [planches et dessins sources](art-source/) permettent de retravailler les silhouettes.
 
-Les [captures en jeu](qa/APERCU_EN_JEU.jpg) montrent la clairière brûlée, la rivière, Taabe à cheval et le bourbier final. Huit chapitres retrouvent le [décor correspondant aux arènes PREY du jeu](SCENERY.md).
+Les [captures en jeu](qa/APERCU_EN_JEU.jpg) montrent la clairière brûlée, la rivière, Taabe à cheval et le bourbier final. Les 37 chapitres se partagent [neuf décors](SCENERY.md), avec une version diurne du bourbier pour H07 et une version nocturne pour le duel final.
 
 ## Jouer hors ligne
 
@@ -32,8 +32,9 @@ Après `npm ci`, exécuter les tests de l’hôte. La recette navigateur utilise
 
 ```sh
 node --experimental-strip-types --test tests/mausoleum.test.mjs tests/prey-mausoleum.test.mjs tests/desktop-protocol.test.mjs
-node --test dlc/prey-2022/tools/test-sprites.mjs dlc/prey-2022/tools/qa-scenery.mjs
+node --test dlc/prey-2022/tools/test-sprites.mjs dlc/prey-2022/tools/qa-scenery.mjs dlc/prey-2022/tools/test-props.mjs
 python3 dlc/prey-2022/tools/qa-playable.py
+python3 dlc/prey-2022/tools/qa-opening-chapters.py
 ```
 
 ## Sources historiques de la V0.6

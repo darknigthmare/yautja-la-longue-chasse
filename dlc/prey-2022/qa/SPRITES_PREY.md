@@ -1,6 +1,6 @@
 # Identité visuelle de PREY — La chasse de 1719
 
-[Planche des 30 sprites](PLANCHE_SPRITES_PREY.webp) · [Dimensions, images par cycle et empreintes SHA-256](SPRITES_PREY.json)
+[Planche des 33 sprites](PLANCHE_SPRITES_PREY.webp) · [Dimensions, images par cycle et empreintes SHA-256](SPRITES_PREY.json)
 
 Le moteur historique compte douze types d’entités. Les deux campagnes utilisent également Sarii, le cheval et deux indices de pistage. La distribution jouable ajoute leurs silhouettes et les poses déclenchées par la sélection d’arme, les attaques, le passage en posture basse, la monte et les événements de perte du biomask et de l’avant-bras. Les silhouettes s’alignent sur les coordonnées de collision du jeu. Les pieds restent sur le même plan lorsque le joueur s’accroupit.
 
@@ -11,6 +11,10 @@ Le moteur historique compte douze types d’entités. Les deux campagnes utilise
 | Variantes originales du Feral | Postures debout et basse après la perte du biomask. Une troisième silhouette représente la perte de l’avant-bras. Le camouflage et les signaux thermiques conservent les effets du moteur. |
 | Dessins originaux de la faune et des indices | Sarii, cheval, cerf, cougar, ours, loup, crotale, empreinte de cougar au H02 et restes de crotale au H06. |
 
+La marche de Naru et la course de Sarii disposent chacune de quatre images à pivot constant. Le moteur choisit leur cycle à partir du déplacement réel, y compris au bord d'une zone. La frappe du Feral traverse la préparation, le contact et la récupération. Sa réaction à un coup utilise une autre séquence de quatre images. L’inventaire totalise 51 images dans les 33 fichiers des personnages, de la faune et du pistage.
+
+Le tomahawk dessiné de Naru tourne au bout de sa corde. La flèche s'oriente dans le sens du tir puis reste visible au sol. Le masque en os détaché apparaît dans les scènes de chute et de piège. Ces trois accessoires ont leurs propres [images de jeu](../runtime/assets/props/).
+
 Les images complémentaires sont des interprétations graphiques destinées au jeu. Leur validation couvre l’occupation des cellules, la lisibilité sur fond sombre, le détourage, les pivots à l’écran et le branchement sur les états du moteur. La comparaison pixel par pixel avec les silhouettes de chaque plan du film reste ouverte.
 
 Les images d’origine du Feral masqué et leur description machine se trouvent dans [les planches V34](../../../public/game/sprites/v34/pit/feral-hunter/) et [leur atlas](../../../art-source/v34/pit/feral-hunter/feral-hunter-runtime-atlas-v34.json).
@@ -19,4 +23,4 @@ Les références visuelles comprennent la [galerie officielle du film](https://w
 
 Depuis la racine du dépôt, exécuter `node --test dlc/prey-2022/tools/test-sprites.mjs` pour vérifier la résolution des images, la sélection des poses et le raccord au moteur source.
 
-Pour reconstruire les 30 WebP dans un dossier vide, exécuter `python dlc/prey-2022/tools/export-sprites.py /tmp/prey-sprites`. La recette lit les [masters PNG](../art-source/) et les cinq planches V34 employées par le runtime. Elle vérifie chaque SHA-256 publié. La version livrée utilise Pillow 13.0.0, libwebp 1.6.0 et NumPy 2.3.5.
+Pour reconstruire les 33 WebP dans un dossier vide, exécuter `python dlc/prey-2022/tools/export-sprites.py /tmp/prey-sprites`. La recette lit les [masters PNG](../art-source/) et les six planches V34 employées par le runtime. Elle vérifie chaque SHA-256 publié. La version livrée utilise Pillow 13.0.0, libwebp 1.6.0 et NumPy 2.3.5.

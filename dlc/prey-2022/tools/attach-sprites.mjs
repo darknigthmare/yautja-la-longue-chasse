@@ -13,14 +13,16 @@ export function attachPreySprites(source) {
   replaceOnce(entityEnd, entityEnd.replace('if(state.vision)', '}if(state.vision)'));
 
   const playerStart = "if(campaign==='feral')drawFeral(x,y,alpha);";
-  const moving = "['KeyA','KeyQ','ArrowLeft','PADL','KeyD','ArrowRight','PADR'].some(key=>keys.has(key))";
+  // Measure actual displacement after world bounds for every input device.
+  replaceOnce('state.x=Math.max(40,Math.min(state.worldW-40,state.x+dx*speed*dt));',
+    'const oldX=state.x;state.x=Math.max(40,Math.min(state.worldW-40,state.x+dx*speed*dt));state.travel=Math.sign(state.x-oldX);');
   replaceOnce(playerStart,
-    'if(!window.PreySprites?.player(ctx,state,chapter,x,alpha,currentWeapons()[state.weapon]?.id,' + moving + ',campaignState().legInjured)){' + playerStart);
+    'if(!window.PreySprites?.player(ctx,state,chapter,x,alpha,currentWeapons()[state.weapon]?.id,state.travel,campaignState().legInjured)){' + playerStart);
   const playerEnd = "drawHuman(x,y,chapter.playable,alpha);if(chapter.playable==='Naru')drawSarii(x-52,y+6)}";
   replaceOnce(playerEnd, "drawHuman(x,y,chapter.playable,alpha)}}if(chapter.playable==='Naru')drawSarii(x-52,state.y+6);");
 
   const dog = 'function drawSarii(x,y){';
-  replaceOnce(dog, dog + "if(window.PreySprites?.paint(ctx,'sarii',x,y+35))return;");
+  replaceOnce(dog, dog + "if(window.PreySprites?.dog(ctx,x,y+35,state.travel,state.time))return;");
   const horse = 'function drawHorse(x,y,alpha=1){';
   replaceOnce(horse, horse + "if(window.PreySprites?.paint(ctx,'horse',x,y+47,alpha))return;");
   const marker = 'const x=m.x-state.camera,y=m.y;ctx.strokeStyle=';

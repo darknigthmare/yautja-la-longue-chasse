@@ -112,16 +112,20 @@ def exercise_portable(page, portable):
         page.locator(f"[data-start={campaign}]").click()
         move(page, page)
         page.locator("#btnMenu").click()
-    counts = page.evaluate("""async () => {
+    embedded = page.evaluate("""async () => {
       const all = Object.entries(window.PREY_SPRITE_DATA);
       for (const [, url] of all) {
         const image = new Image(); image.src = url; await image.decode();
         if (!image.naturalWidth || !image.naturalHeight) throw new Error('Image vide');
       }
-      return ['sprites','scenery'].map(group => all.filter(([key]) => key.startsWith('assets/' + group + '/')).length);
+      return all.map(([key]) => key).sort();
     }""")
-    assert counts == [30, 3] and not network
-    print("PASS · deux campagnes et 33 ressources graphiques hors ligne", flush=True)
+    expected = sorted("assets/" + p.relative_to(DLC / "runtime/assets").as_posix()
+                      for p in (DLC / "runtime/assets").rglob("*.webp")
+                      if p.parent.name != "portraits")
+    assert [key for key in embedded if not key.startswith("assets/portraits/")] == expected
+    assert not network
+    print(f"PASS · deux campagnes et {len(embedded)} ressources graphiques embarquées hors ligne", flush=True)
 
 
 def main():

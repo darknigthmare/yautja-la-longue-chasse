@@ -65,6 +65,20 @@ test('poses follow actual chapter and player state', () => {
   assert.equal(feral('F15'), 'feral-injured');
   assert.equal(pose(entity, {type:'feral',x:21,y:20}, {...state,flags:{feralArmSevered:true}}, {id:'H21'}, 0, 1), 'feral-injured');
 });
+test('locomotion follows displacement and combat reactions use local action time', () => {
+  const hunter = {id: 'F01', playable: 'Feral Predator'};
+  const human = {id: 'H01', playable: 'Naru'};
+  assert.equal(pose(player, state, human, 10, 1, 'bow', -1, false), 'naru-walk');
+  assert.equal(scale, -1);
+  assert.equal(pose(player, {...state, rangedCd: 0.5}, human, 10, 1, 'bow', -1, false), 'naru-bow');
+  assert.equal(pose(window.PreySprites.dog, 10, 45, -1, 0.2), 'sarii-run');
+  assert.equal(scale, -1);
+  assert.equal(pose(window.PreySprites.dog, 10, 45, 0, 0.2), 'sarii');
+  assert.equal(pose(player, {...state, damageCd: 0.43}, hunter, 10, 1, 'wrist', 0, false), 'feral-hit');
+  assert.equal(draw[1], 0);
+  assert.equal(pose(player, {...state, attackCd: 0.03}, hunter, 10, 1, 'wrist', 0, false), 'feral-attack');
+  assert.equal(draw[1], 288);
+});
 test('hooks preserve a compilable distribution and reject a source mismatch', () => {
   const source = readFileSync(new URL('v0.6.0/src/prey-game-v06.js', root), 'utf8');
   new vm.Script(attachPreySprites(source));

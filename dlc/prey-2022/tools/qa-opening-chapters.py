@@ -22,8 +22,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def play_opening(page, url, campaign, chapter, next_chapter):
-    page.goto(url)
+def play_opening(page, campaign, chapter, next_chapter):
     start = page.locator(f'[data-start="{campaign}"]')
     start.click()
     expect(page.locator("#stageTitle")).to_contain_text(chapter)
@@ -41,7 +40,7 @@ def play_opening(page, url, campaign, chapter, next_chapter):
                 objective = page.locator("#objective").inner_text()
                 raise AssertionError(f"{chapter} timed out at {objective!r}")
             if campaign == "human" and not called_sarii:
-                if "Couloir de chasse" in page.locator("#zoneTag").inner_text():
+                if "Couloir de chasse" in page.locator("#zoneTag").text_content():
                     page.keyboard.press("f")
                     called_sarii = True
             page.keyboard.press("e")
@@ -74,8 +73,10 @@ def main():
                     page = browser.new_page(viewport={"width": 1000, "height": 720}, reduced_motion="reduce")
                     errors = []
                     page.on("pageerror", lambda error: errors.append(str(error)))
-                    play_opening(page, url, "human", "H01", "H02")
-                    play_opening(page, url, "feral", "F01", "F02")
+                    page.goto(url)
+                    play_opening(page, "human", "H01", "H02")
+                    page.locator("#btnMenu").click()
+                    play_opening(page, "feral", "F01", "F02")
                     save = page.evaluate("(key) => JSON.parse(localStorage.getItem(key))", SAVE_KEY)
                     assert save["completed"] == {"human": ["H01"], "feral": ["F01"]}
                     assert not errors, errors

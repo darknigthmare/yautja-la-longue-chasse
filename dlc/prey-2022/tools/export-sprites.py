@@ -60,6 +60,33 @@ def export_pit(clip, indices, output):
     strip.save(output, quality=87, method=6)
 
 
+def export_locomotion(output):
+    with Image.open(MASTER / "naru-marche.png") as master:
+        source = master.convert("RGBA")
+    strip = Image.new("RGBA", (1024, 336))
+    # Center the hip in each pose, anchoring the lowest sole to the same floor.
+    for i, hip in enumerate((312, 283, 313, 283)):
+        x, y = i % 2 * 618, i // 2 * 636
+        cell = source.crop((x, y, x + 618, y + 636))
+        alpha = cell.getchannel("A").point(lambda a: a if a > 8 else 0)
+        cell.putalpha(alpha)
+        box = alpha.point(lambda a: 255 if a > 128 else 0).getbbox()
+        scale = 320 / (box[3] - box[1])
+        cell = cell.resize((round(618 * scale), round(636 * scale)), Image.Resampling.LANCZOS)
+        strip.alpha_composite(cell, (i * 256 + 128 - round(hip * scale), 330 - round(box[3] * scale)))
+    strip.save(output / "naru-walk.webp", quality=95, method=6)
+
+    with Image.open(MASTER / "sarii-course.png") as master:
+        source = master.convert("RGBA")
+    strip = Image.new("RGBA", (1536, 256))
+    for i in range(4):
+        x, y = i % 2 * 768, i // 2 * 512
+        cell = source.crop((x, y, x + 768, y + 512))
+        cell.putalpha(cell.getchannel("A").point(lambda a: max(0, min(255, round((a - 4) * 255 / 250)))))
+        strip.paste(cell.resize((384, 256), Image.Resampling.LANCZOS), (i * 384, 0))
+    strip.save(output / "sarii-run.webp", quality=94, method=6)
+
+
 def export(output):
     output.mkdir(parents=True, exist_ok=True)
     # The masters use irregular gutters in a few rows. Keep each subject's tail or spear.
@@ -93,14 +120,20 @@ def export(output):
         with Image.open(MASTER / f"{source}.png") as im:
             save_cutout(im.convert("RGBA"), output / f"{name}.webp")
 
+    export_locomotion(output)
+
     clips = json.loads(ATLAS.read_text())["atlas"]["clips"]
     right = {clip["id"]: clip for clip in clips if clip["facing"] == "right"}
     for motion, name, poses in [
         ("idle", "feral", [0, 1, 2, 3]), ("walk", "feral-walk", [0, 1, 2, 3]),
         ("crouch", "feral-crouch", [2]), ("high-guard", "feral-guard", [3]),
-        ("pit.stand.light.active", "feral-attack", [0]),
+        ("pit.stand.hitstun", "feral-hit", [0, 1, 2, 3]),
     ]:
         export_pit(right[motion], poses, output / f"{name}.webp")
+
+    attack = {"frames": [frame for phase in ("startup", "active", "recovery")
+                         for frame in right["pit.stand.light." + phase]["frames"]]}
+    export_pit(attack, [0, 1, 2, 3], output / "feral-attack.webp")
 
 
 if __name__ == "__main__":

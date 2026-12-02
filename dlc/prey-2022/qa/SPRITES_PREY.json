@@ -20,17 +20,17 @@
       "frames": 1,
       "sha256": "cba341a5aefe75454a71d2498a23d0ccb66cd708333887c2416db639a07bab8f"
     },
-    "cougar-track": {
-      "width": 310,
-      "height": 288,
-      "frames": 1,
-      "sha256": "2a6a182288d0aa4eb1437f78cabd0da50965b406c3a9632fcfba16f35706721f"
-    },
     "cougar": {
       "width": 324,
       "height": 170,
       "frames": 1,
       "sha256": "8a96b6425b1f9c419fbf860091930b8e8c51523456d3afb605b4e0b74aca180a"
+    },
+    "cougar-track": {
+      "width": 310,
+      "height": 288,
+      "frames": 1,
+      "sha256": "2a6a182288d0aa4eb1437f78cabd0da50965b406c3a9632fcfba16f35706721f"
     },
     "deer": {
       "width": 291,
@@ -38,11 +38,17 @@
       "frames": 1,
       "sha256": "5627ad21b0307aa349d9289a9790a28fb1d4ff57916be8d7b58cacd9c0ca5d92"
     },
-    "feral-attack": {
-      "width": 384,
+    "feral": {
+      "width": 1536,
       "height": 336,
-      "frames": 1,
-      "sha256": "ce251e09eaa75b421902cc6be3b6ffdf535e88efab012082634148d38ea6af46"
+      "frames": 4,
+      "sha256": "edbc831c3813fa64a54e1a3104bf04ce6810af6e97967cc9fd550a2982e48772"
+    },
+    "feral-attack": {
+      "width": 1536,
+      "height": 336,
+      "frames": 4,
+      "sha256": "11864cfcbdac07b04d677695a05aaf4bd3310e3789cecc91571e1210e6848ca8"
     },
     "feral-crouch": {
       "width": 384,
@@ -56,17 +62,17 @@
       "frames": 1,
       "sha256": "303a53dd77f62e9123e5b377ea3c0c5d77909839c3365a80a9fcbf85afca07ef"
     },
+    "feral-hit": {
+      "width": 1536,
+      "height": 336,
+      "frames": 4,
+      "sha256": "7fcd6664e0cdc677321889a617e255a3b113238041bbce896046e1e2646546f7"
+    },
     "feral-injured": {
       "width": 147,
       "height": 324,
       "frames": 1,
       "sha256": "c8debb5aeb8e8495afd6411920b511d1addb7538dccecf6f7296290ff57e1d11"
-    },
-    "feral-unmasked-crouch": {
-      "width": 324,
-      "height": 308,
-      "frames": 1,
-      "sha256": "92339be4123bd0d29617e4f2f353f99a84b8cb864d95b0c51b0a132c925bef49"
     },
     "feral-unmasked": {
       "width": 252,
@@ -74,23 +80,29 @@
       "frames": 1,
       "sha256": "d84e76e12ec33896dc111ba54afc7ec10b1dc136e92fb7519b4f92ab6afe82ba"
     },
+    "feral-unmasked-crouch": {
+      "width": 324,
+      "height": 308,
+      "frames": 1,
+      "sha256": "92339be4123bd0d29617e4f2f353f99a84b8cb864d95b0c51b0a132c925bef49"
+    },
     "feral-walk": {
       "width": 1536,
       "height": 336,
       "frames": 4,
       "sha256": "d6f729177f8261b37dfa73ad66a9032cd0e86674fc5e191dea909168a6058e39"
     },
-    "feral": {
-      "width": 1536,
-      "height": 336,
-      "frames": 4,
-      "sha256": "edbc831c3813fa64a54e1a3104bf04ce6810af6e97967cc9fd550a2982e48772"
-    },
     "horse": {
       "width": 324,
       "height": 277,
       "frames": 1,
       "sha256": "66a11d8ad81d54a863bf80dae9bed1c558444a4192766b8077260b5752f4263e"
+    },
+    "naru": {
+      "width": 111,
+      "height": 324,
+      "frames": 1,
+      "sha256": "e6d1809353c20a483fdc1ae17799650e472cb05cdd491205e94a81f95a082079"
     },
     "naru-bow": {
       "width": 294,
@@ -116,11 +128,11 @@
       "frames": 1,
       "sha256": "56660520b0bcc4e751a96332400275f43ac78abfc68195637fd562769bec5d67"
     },
-    "naru": {
-      "width": 111,
-      "height": 324,
-      "frames": 1,
-      "sha256": "e6d1809353c20a483fdc1ae17799650e472cb05cdd491205e94a81f95a082079"
+    "naru-walk": {
+      "width": 1024,
+      "height": 336,
+      "frames": 4,
+      "sha256": "7d9925c0947240e52378fcd911b18444547a1a3b93a15b0036348eb18f07fe53"
     },
     "raphael": {
       "width": 113,
@@ -134,11 +146,11 @@
       "frames": 1,
       "sha256": "a2e989526e320df846e3e3db0a4a1e49c373307186815cd2e123266cb0724b0e"
     },
-    "snake-remains": {
-      "width": 324,
-      "height": 110,
-      "frames": 1,
-      "sha256": "9a41ba84f45d75b6352e561f4093542ce6cd00fb4abd748a00b0b45a44e0d633"
+    "sarii-run": {
+      "width": 1536,
+      "height": 256,
+      "frames": 4,
+      "sha256": "b9974d5d45659751c3a021c2811c54f09bb79ffd478a758f93bc1aea4dadbb1f"
     },
     "snake": {
       "width": 324,
@@ -146,17 +158,23 @@
       "frames": 1,
       "sha256": "2caad9de42ba1d2115a3c6f76bf45860387a185764bffc8f14a96887ffe5b663"
     },
+    "snake-remains": {
+      "width": 324,
+      "height": 110,
+      "frames": 1,
+      "sha256": "9a41ba84f45d75b6352e561f4093542ce6cd00fb4abd748a00b0b45a44e0d633"
+    },
+    "taabe": {
+      "width": 104,
+      "height": 324,
+      "frames": 1,
+      "sha256": "b22da47d74e713ebf04fd9fc7ba1375015ceb73c5955c055a483671224508cc0"
+    },
     "taabe-crouch": {
       "width": 324,
       "height": 294,
       "frames": 1,
       "sha256": "2046fe6ae720be8f430cbbbd2211654d623e9d95d4200cd52cf0edb8ca52ed4a"
-    },
-    "taabe-mounted-spear": {
-      "width": 324,
-      "height": 218,
-      "frames": 1,
-      "sha256": "7e9ca464f1e0aaea4f1bfd982d36a1199c51960dd5bf171a23d31413e8fabe72"
     },
     "taabe-mounted": {
       "width": 289,
@@ -164,11 +182,11 @@
       "frames": 1,
       "sha256": "4f53911fa2b43bd552c9309d7d6b1011f0ce8ac624b53fde7e8d9364f627c876"
     },
-    "taabe": {
-      "width": 104,
-      "height": 324,
+    "taabe-mounted-spear": {
+      "width": 324,
+      "height": 218,
       "frames": 1,
-      "sha256": "b22da47d74e713ebf04fd9fc7ba1375015ceb73c5955c055a483671224508cc0"
+      "sha256": "7e9ca464f1e0aaea4f1bfd982d36a1199c51960dd5bf171a23d31413e8fabe72"
     },
     "trappers": {
       "width": 132,

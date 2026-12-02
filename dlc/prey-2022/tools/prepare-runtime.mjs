@@ -65,6 +65,12 @@ game = replaceOnce(game, "last=now;update(dt);draw();", `last=now;
 game = replaceOnce(game, "addEventListener('keydown',keyDown);", `addEventListener('blur',()=>keys.clear());
 addEventListener('prey-1719:pause',event=>{if(event.detail===true)keys.clear()});
 addEventListener('keydown',event=>{if(!document.hidden && !window.PreyInput.paused() && !window.PreyInput.menuKeys(event))keyDown(event)});`);
+// The mask-loss rule applies to keyboard, gamepad and touch in both distributions.
+const visionGuard = "if(campaign==='feral'&&state.flags.maskLost){showToast('Biomask absent : vision thermique indisponible');return}state.vision=!state.vision";
+game = replaceOnce(game, 'function useSarii(){', 'function toggleVision(){' + visionGuard + '}\nfunction useSarii(){');
+game = replaceOnce(game, 'KeyV:()=>{' + visionGuard + '}', 'KeyV:toggleVision');
+game = replaceOnce(game, "[4,'lb',()=>{if(campaign==='feral'&&state.flags.maskLost){showToast('Biomask absent');return}state.vision=!state.vision}]", "[4,'lb',toggleVision]");
+game = replaceOnce(game, "if(a==='vision')state.vision=!state.vision", "if(a==='vision')toggleVision()");
 files.set(gameName, game);
 const template = await readFile(join(source, "JOUER_PREY_DLC_V0_6.html"), "utf8");
 let html = replaceOnce(template, ">Chronique 1:1<", ">Chronique de 1719<");
