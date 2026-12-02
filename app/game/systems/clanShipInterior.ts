@@ -116,7 +116,7 @@ export const CLAN_SHIP_INTERIOR_ROOMS: Readonly<Record<ClanShipRoomId, ClanShipI
  * Like the other stationary crew, this raised socket creates no floor obstacle. */
 export function clanShipInteriorCrewPoint(roomId: ClanShipRoomId): ClanShipInteriorPoint {
   const room = CLAN_SHIP_INTERIOR_ROOMS[roomId];
-  return { x: roomId === 'soins' ? 1190 : roomId === 'conseil' ? 1120 : Math.min(1160, room.servicePoint.x + 180), y: 500 };
+  return { x: roomId === 'soins' ? 1160 : roomId === 'conseil' ? 1120 : Math.min(1160, room.servicePoint.x + 180), y: 500 };
 }
 
 const finitePoint = (point: ClanShipInteriorPoint): boolean => Number.isFinite(point?.x) && Number.isFinite(point?.y);
