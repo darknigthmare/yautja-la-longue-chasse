@@ -86,6 +86,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const clanLabel = names ? yautjaLocalLabel(names.clan) : definition.clan;
   const youthWelcome = usesHomeworldYouthAppearanceV69(save), hero = youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69 : homeworldHeroPlate(save.appearance.presetId);
   const [state, setState] = useState(() => props.checkpoint == null ? createHomeworldRegionV68(regionId, `${regionId}-${Date.now()}`, props.startAtVillage) : normalizeHomeworldRegionV68(props.checkpoint));
+  const artZone = state?.zone, artBuildingId = state?.buildingId;
   const current = useRef(state), latest = useRef(props), held = useRef(new Set<string>()), touch = useRef(new Set<Move>()), interact = useRef(false), gamepad = useRef(createHomeworldGamepadState());
   const [paused, setPaused] = useState(true), pauseRef = useRef(true), [ready, setReady] = useState(false), readyRef = useRef(false);
   const [notice, setNotice] = useState(''), noticeRef = useRef(''), [error, setError] = useState(''), [artError, setArtError] = useState(''), [artAttempt, setArtAttempt] = useState(0);
@@ -195,12 +196,14 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   }, []);
   useEffect(() => {
     readyRef.current = false;
-    const supplementalArt = [...HOMEWORLD_VILLAGE_SERVICE_NPCS_V115, ...HOMEWORLD_VILLAGE_SPECIALISTS_V115]
-      .filter(npc => npc.regionId === regionId).flatMap(npc => {
-        const clan = 'buildingId' in npc && npc.buildingId === 'hall' ? homeworldClanNpcSourceV115(npc.id, regionId) : null;
-        const body = homeworldNpcVariantV115(npc.id, npc.role);
-        return [...(clan ? [clan] : []), ...(body ? [body] : [])];
-      });
+    const host = artZone === 'interior' ? homeworldVillageServiceNpcV115(regionId, artBuildingId ?? null) : null;
+    const supplementalNpcs = host ? [host] : artZone === 'village'
+      ? HOMEWORLD_VILLAGE_SPECIALISTS_V115.filter(npc => npc.regionId === regionId) : [];
+    const supplementalArt = supplementalNpcs.flatMap(npc => {
+      const clan = 'buildingId' in npc && npc.buildingId === 'hall' ? homeworldClanNpcSourceV115(npc.id, regionId) : null;
+      const source = clan ?? homeworldNpcVariantV115(npc.id, npc.role);
+      return source ? [source] : [];
+    });
     const urls = [...new Set([definition.panorama, youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69.src : undefined, HOMEWORLD_GROUND_ART_V64.src, HOMEWORLD_INTERIOR_ART_V64.north.src, HOMEWORLD_PASSAGE_BRIDGE_V67.src, ...Object.values(HOMEWORLD_BUILDING_ART_V64).map(a => a.src), ...Object.values(HOMEWORLD_PROP_ART_V64).map(a => a.src), REGION_FAUNA_ART_V68[regionId]?.src, ...homeworldFaunaSourceUrlsV77(regionId), ...supplementalArt.map(art => art.src), ...Array.from(scene.current?.querySelectorAll('img') ?? [], img => img.src)].filter((s): s is string => !!s))];
     const preload = preloadSceneImagesV94({ urls, reload: artAttempt > 0,
       validateDimensions: (src, width, height) => {
@@ -214,7 +217,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
       },
     });
     return () => { readyRef.current = false; preload.cancel(); };
-  }, [definition.panorama, youthWelcome, regionId, artAttempt]);
+  }, [definition.panorama, youthWelcome, regionId, artAttempt, artZone, artBuildingId]);
   useEffect(() => {
     const blur = () => {setFocused(false);pause();}, focus=()=>setFocused(!document.hidden&&document.hasFocus()), hidden = () => { if (document.hidden) blur();else focus(); };
     focus();window.addEventListener('focus',focus);
