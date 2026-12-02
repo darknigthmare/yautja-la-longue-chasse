@@ -61,7 +61,7 @@ export const HOMEWORLD_DISTANT_BLOCKS_V81=[
   {id:'secondary-east-logistics',x:6450,y:600,width:1950,layer:3},
   {id:'outer-east-complex',x:10010,y:430,width:1470,layer:3},
 ] as const;
-export function homeworldBackdropPositionV81(item:{x:number;y:number;layer:3|4},camera:{x:number;y:number;viewHeight:number},level:HomeworldLevelV77,elevation=homeworldLevelV77(level).elevation){
+export function homeworldBackdropPositionV81(item:{x:number;y:number;layer:3|4},camera:{x:number;y:number;viewHeight:number},level:HomeworldLevelV77,elevation:number=homeworldLevelV77(level).elevation){
   const ratio=HOMEWORLD_DEPTH_LAYERS_V81[item.layer].parallax;
   // Elevation shifts the distant horizon gradually during physical transit.
   const lift=elevation*.09;
