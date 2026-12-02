@@ -1,0 +1,59 @@
+name: NPC V115 · Integrated preflight
+on:
+  push:
+    branches: [codex/npc-verify-integrated-preflight-20261202]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '08ca9604dcd7a9b7d1b91832dff3c2151607159f'
+          fetch-depth: 64
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /types/
+            /worker/
+            /tests/
+            /scripts/
+            /docs/
+            /public/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png
+            /public/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png
+            /public/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png
+            /public/game/imports/v85/library/a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22.png
+            /public/game/imports/v85/library/23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74.png
+            /public/game/imports/v85/library/451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a.png
+            /public/game/imports/v85/library/ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564.png
+            /public/game/imports/v85/library/889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf.png
+            /public/game/imports/v85/library/4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4.png
+            /public/game/imports/v85/library/e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3.png
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Native casting, source bytes, village routines and services
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-npc-casting-v115.test.mjs tests/homeworld-village-service-npcs-v115.test.mjs
+      - name: TypeScript integration
+        run: node_modules/.bin/tsc --noEmit
+      - name: Lint every changed TSX, TS and module
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const changed=execFileSync('git',['diff','--name-only','e14f1ed5cd44c3436ffad63dea6bc4b9540b0402','HEAD','--','app','scripts','tests'],{encoding:'utf8'}).trim().split('\n').filter(file=>/\.(ts|tsx|mjs)$/.test(file));
+          assert(changed.length>0);
+          console.log(JSON.stringify({files:changed}));
+          execFileSync('node_modules/.bin/eslint',changed,{stdio:'inherit'});
+          NODE
