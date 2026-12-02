@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": 1,
+  "release": "20261202",
+  "domain": "Supplementary acropolis public connector landing",
+  "completeRecipe": false,
+  "status": "PASS_TARGETED_NATIVE_DESKTOP_PARTIAL",
+  "phase": "after",
+  "baseUrl": "http://127.0.0.1:3105",
+  "selectedScenarios": [
+    "acropolis-arrival"
+  ],
+  "viewportSelection": "both",
+  "fullSelection": false,
+  "expectedFixtures": 2,
+  "expectedCaptures": 2,
+  "sourceCommit": "31d765d13ef6d2d35ead47362544347377406f51",
+  "appSourceCommit": "386c0ba3c84a0d7780220b7d10cb3ecc167c387a",
+  "production": {
+    "mode": "development",
+    "runtimeCommit": "386c0ba3c84a0d7780220b7d10cb3ecc167c387a",
+    "buildId": null,
+    "servedBuilds": [
+      {
+        "scenario": "acropolis-arrival",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "acropolis-arrival",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "acropolis-arrival-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "acropolis-arrival-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      }
+    ]
+  },
+  "driver": {
+    "file": "scripts/qa-homeworld-acropolis-20261202.mjs",
+    "bytes": 23374,
+    "sha256": "5f875e2d68d8ff7457f295f54751a599f5af8d0dc086523301c7d8c53eddfc14",
+    "status": "present"
+  },
+  "invocation": {
+    "command": "node scripts/qa-homeworld-acropolis-20261202.mjs",
+    "environment": {
+      "YAUTJA_QA_MODE": "development",
+      "YAUTJA_QA_BASE_URL": "http://127.0.0.1:3105",
+      "YAUTJA_QA_BUILD_ID": null,
+      "YAUTJA_QA_RUNTIME_COMMIT": "386c0ba3c84a0d7780220b7d10cb3ecc167c387a",
+      "YAUTJA_GEOMETRY_PHASE": "after",
+      "YAUTJA_GEOMETRY_OUTPUT": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-homeworld-geometry-20261202/after",
+      "YAUTJA_GEOMETRY_SCENARIOS": "acropolis-arrival",
+      "YAUTJA_GEOMETRY_VIEWPORTS": "both"
+    }
+  },
+  "scope": "Supplementary renderer evidence at the real authored +2 public connector landing on desktop and touch viewports. Its nearest walkable initial checkpoint is explicitly declared; this is not a played ascent. When selected, the lift journey plays native boarding, arrival, walking off and back, return, and ordinary Continue on both viewports. The initial completed First Tracks campaign and each camera are explicit fixtures, not a played campaign or travel between cameras. Lift interaction uses actual touchscreen taps on the mobile viewport, and its lower landing also checks a held trusted touch and return. Route steering uses real keyboard controls. Only subsequent real UI movement is measured. PNGs need independent visual inspection; this report cannot certify 1:1 canon fidelity.",
+  "sourceObservationScope": "Targeted local scene/depth/wall/lift sources, model fixture and this driver are fingerprinted before and after. The exact source commit is recorded separately. Native Vite runs remain development evidence; no full production certificate is claimed.",
+  "sourceBefore": [
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "bytes": 27470,
+      "sha256": "1dbc6c23fd629b85cec3f1b9a944ce3db2b15d869943797c554592b96580ec39",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldWorldV77.ts",
+      "bytes": 37071,
+      "sha256": "d86a4790b7d9bcb723f96b7ac0dee614af1f55fbc584a31f48b9265551a6877c",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldVisualLayersV78.ts",
+      "bytes": 1613,
+      "sha256": "105bf2abd131189299676bd770f490c6e7a1d30b026896b4eb53ca59f5a34320",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftCabinV82.ts",
+      "bytes": 2462,
+      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldNaturalRockFacesV112.ts",
+      "bytes": 4188,
+      "sha256": "b1a4fab55394f022a4c5a7b45c69bcb3a7c2e940a0bef5fafce9bb2f1f17f033",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldRetainingAssembliesV82.ts",
+      "bytes": 5620,
+      "sha256": "d8ad6e047c97d49387401613840cffc707f5f24c4ed3fbf88684fcb6752ed9d2",
+      "status": "present"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411",
+      "status": "present"
+    },
+    {
+      "file": "scripts/qa-homeworld-acropolis-20261202.mjs",
+      "bytes": 23374,
+      "sha256": "5f875e2d68d8ff7457f295f54751a599f5af8d0dc086523301c7d8c53eddfc14",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.tsx",
+      "bytes": 7143,
+      "sha256": "3b542af79a7d4c23166a0d3f89bdeb1eed825b54d6b7777145c07a26b5a6ed8f",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.module.css",
+      "bytes": 799,
+      "sha256": "94d8e02aef3793dff73e7a438dabc25476f7aa1252a492c9bd5820582e3c4992",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldBackdropV81.ts",
+      "bytes": 6361,
+      "sha256": "a33eab6214b2dabe1d85549a469a7329396789214b1fe58fd9117fadd516dcbd",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldFoundationFaces.ts",
+      "bytes": 4038,
+      "sha256": "3a26507e9e23ea1f4332705badd4ff5af002c64f6dade91db780c98b7dcfb121",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftPaintV82.ts",
+      "bytes": 2237,
+      "sha256": "704740ba99d26b0e95f45c38473b095475dd36bda67b46b3806c5e8cd884f862",
+      "status": "present"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "bytes": 27470,
+      "sha256": "1dbc6c23fd629b85cec3f1b9a944ce3db2b15d869943797c554592b96580ec39",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldWorldV77.ts",
+      "bytes": 37071,
+      "sha256": "d86a4790b7d9bcb723f96b7ac0dee614af1f55fbc584a31f48b9265551a6877c",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldVisualLayersV78.ts",
+      "bytes": 1613,
+      "sha256": "105bf2abd131189299676bd770f490c6e7a1d30b026896b4eb53ca59f5a34320",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftCabinV82.ts",
+      "bytes": 2462,
+      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldNaturalRockFacesV112.ts",
+      "bytes": 4188,
+      "sha256": "b1a4fab55394f022a4c5a7b45c69bcb3a7c2e940a0bef5fafce9bb2f1f17f033",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldRetainingAssembliesV82.ts",
+      "bytes": 5620,
+      "sha256": "d8ad6e047c97d49387401613840cffc707f5f24c4ed3fbf88684fcb6752ed9d2",
+      "status": "present"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411",
+      "status": "present"
+    },
+    {
+      "file": "scripts/qa-homeworld-acropolis-20261202.mjs",
+      "bytes": 23374,
+      "sha256": "5f875e2d68d8ff7457f295f54751a599f5af8d0dc086523301c7d8c53eddfc14",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.tsx",
+      "bytes": 7143,
+      "sha256": "3b542af79a7d4c23166a0d3f89bdeb1eed825b54d6b7777145c07a26b5a6ed8f",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.module.css",
+      "bytes": 799,
+      "sha256": "94d8e02aef3793dff73e7a438dabc25476f7aa1252a492c9bd5820582e3c4992",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldBackdropV81.ts",
+      "bytes": 6361,
+      "sha256": "a33eab6214b2dabe1d85549a469a7329396789214b1fe58fd9117fadd516dcbd",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldFoundationFaces.ts",
+      "bytes": 4038,
+      "sha256": "3a26507e9e23ea1f4332705badd4ff5af002c64f6dade91db780c98b7dcfb121",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftPaintV82.ts",
+      "bytes": 2237,
+      "sha256": "704740ba99d26b0e95f45c38473b095475dd36bda67b46b3806c5e8cd884f862",
+      "status": "present"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "acropolis-arrival",
+      "point": {
+        "x": 4880,
+        "y": 1610
+      },
+      "levelId": "+2",
+      "width": 1440,
+      "height": 1050,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "acropolis-arrival-touch",
+      "point": {
+        "x": 4880,
+        "y": 1610
+      },
+      "levelId": "+2",
+      "width": 390,
+      "height": 844,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    }
+  ],
+  "responses": [
+    {
+      "scenario": "acropolis-arrival",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "acropolis-arrival",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "acropolis-arrival-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "acropolis-arrival-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "acropolis-arrival restores exact declared physical checkpoint",
+      "status": "PASS",
+      "detail": {
+        "expected": {
+          "x": 4880,
+          "y": 1610
+        },
+        "actual": {
+          "x": 4880,
+          "y": 1610,
+          "level": "+2"
+        }
+      }
+    },
+    {
+      "name": "acropolis-arrival restores requested floor",
+      "status": "PASS",
+      "detail": {
+        "levelId": "+2",
+        "actual": {
+          "x": 4880,
+          "y": 1610,
+          "level": "+2"
+        }
+      }
+    },
+    {
+      "name": "acropolis-arrival actual scene remains visible",
+      "status": "PASS"
+    },
+    {
+      "name": "acropolis-arrival camera capture freezes the same DOM before and after screenshot",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "level": "+2",
+          "elevation": 1080,
+          "transit": null,
+          "liftPosition": 0
+        },
+        "after": {
+          "level": "+2",
+          "elevation": 1080,
+          "transit": null,
+          "liftPosition": 0
+        }
+      }
+    },
+    {
+      "name": "acropolis-arrival-touch restores exact declared physical checkpoint",
+      "status": "PASS",
+      "detail": {
+        "expected": {
+          "x": 4880,
+          "y": 1610
+        },
+        "actual": {
+          "x": 4880,
+          "y": 1610,
+          "level": "+2"
+        }
+      }
+    },
+    {
+      "name": "acropolis-arrival-touch restores requested floor",
+      "status": "PASS",
+      "detail": {
+        "levelId": "+2",
+        "actual": {
+          "x": 4880,
+          "y": 1610,
+          "level": "+2"
+        }
+      }
+    },
+    {
+      "name": "acropolis-arrival-touch actual scene remains visible",
+      "status": "PASS"
+    },
+    {
+      "name": "acropolis-arrival-touch camera capture freezes the same DOM before and after screenshot",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "level": "+2",
+          "elevation": 1080,
+          "transit": null,
+          "liftPosition": 0
+        },
+        "after": {
+          "level": "+2",
+          "elevation": 1080,
+          "transit": null,
+          "liftPosition": 0
+        }
+      }
+    },
+    {
+      "name": "all declared camera checkpoints complete",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no page error",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no console.error",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no Worker error",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no failed request",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no HTTP error",
+      "status": "PASS",
+      "detail": []
+    }
+  ],
+  "captures": [
+    {
+      "file": "acropolis-arrival-camera.png",
+      "bytes": 2189667,
+      "sha256": "63b37ba99b14b5fba0149742396f297399f0d27c44b7585e90d03f6ef147cc8a",
+      "camera": {
+        "zoom": "0.760",
+        "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-2988.8px, 656.512px) scale(0.76);"
+      },
+      "rendered": {
+        "viewport": {
+          "x": 0,
+          "y": 56.5,
+          "width": 1440,
+          "height": 867,
+          "top": 56.5,
+          "right": 1440,
+          "bottom": 923.5,
+          "left": 0
+        },
+        "ground": [
+          "citadel",
+          "resident-terrace:resident-citadel-1:0:0",
+          "resident-terrace:resident-citadel-2:0:0",
+          "resident-terrace:resident-citadel-3:0:0",
+          "resident-terrace:resident-citadel-4:0:0",
+          "resident-terrace:resident-v69-citadel-1:0:0",
+          "resident-terrace:resident-v69-citadel-2:0:0",
+          "resident-terrace:resident-v69-citadel-3:0:0",
+          "connection-v72:cold-crown:0",
+          "connection-v72:cold-crown:1",
+          "connection-v72:cold-crown:2",
+          "connection-v72:cold-crown:aperture",
+          "acropolis-ground",
+          "native-landing-v82:acropolis-stair:upper"
+        ],
+        "faces": 0,
+        "hero": {
+          "x": 720,
+          "y": 594.0400390625,
+          "width": 0,
+          "height": 0,
+          "top": 594.0400390625,
+          "right": 720,
+          "bottom": 594.0400390625,
+          "left": 720
+        },
+        "depths": [
+          {
+            "building": "throne-audience",
+            "actor": false,
+            "cabin": null,
+            "z": "-906",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 18.876220703125,
+              "y": -208.6424560546875,
+              "width": 839.82373046875,
+              "height": 559.8824462890625,
+              "top": -208.6424560546875,
+              "right": 858.699951171875,
+              "bottom": 351.239990234375,
+              "left": 18.876220703125
+            }
+          },
+          {
+            "building": "residence-citadel-1",
+            "actor": false,
+            "cabin": null,
+            "z": "-478",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 230.2392578125,
+              "y": 204.67877197265625,
+              "width": 279.359375,
+              "height": 324.2349853515625,
+              "top": 204.67877197265625,
+              "right": 509.5986328125,
+              "bottom": 528.9137573242188,
+              "left": 230.2392578125
+            }
+          },
+          {
+            "building": null,
+            "actor": true,
+            "cabin": null,
+            "z": "-273",
+            "occluded": null,
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 720,
+              "y": 594.0400390625,
+              "width": 0,
+              "height": 0,
+              "top": 594.0400390625,
+              "right": 720,
+              "bottom": 594.0400390625,
+              "left": 720
+            }
+          }
+        ],
+        "backdrop": [
+          {
+            "id": "west-ceremonial-ridge",
+            "box": {
+              "x": -164.485595703125,
+              "y": 273.20941162109375,
+              "width": 1071.599853515625,
+              "height": 714.3999633789062,
+              "top": 273.20941162109375,
+              "right": 907.1142578125,
+              "bottom": 987.609375,
+              "left": -164.485595703125
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          },
+          {
+            "id": "royal-foundation-city",
+            "box": {
+              "x": 1271.914306640625,
+              "y": 189.60943603515625,
+              "width": 1375.60009765625,
+              "height": 917.0587768554688,
+              "top": 189.60943603515625,
+              "right": 2647.514404296875,
+              "bottom": 1106.668212890625,
+              "left": 1271.914306640625
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          },
+          {
+            "id": "secondary-central-quarter",
+            "box": {
+              "x": 28.233642578125,
+              "y": 867.77880859375,
+              "width": 1390.7998046875,
+              "height": 927.199951171875,
+              "top": 867.77880859375,
+              "right": 1419.033447265625,
+              "bottom": 1794.978759765625,
+              "left": 28.233642578125
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          }
+        ]
+      },
+      "physical": {
+        "level": "+2",
+        "elevation": 1080,
+        "transit": null,
+        "liftPosition": 0
+      },
+      "actor": {
+        "x": 4880,
+        "y": 1610,
+        "level": "+2"
+      },
+      "domBeforeScreenshot": {
+        "camera": {
+          "zoom": "0.760",
+          "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-2988.8px, 656.512px) scale(0.76);"
+        },
+        "rendered": {
+          "viewport": {
+            "x": 0,
+            "y": 56.5,
+            "width": 1440,
+            "height": 867,
+            "top": 56.5,
+            "right": 1440,
+            "bottom": 923.5,
+            "left": 0
+          },
+          "ground": [
+            "citadel",
+            "resident-terrace:resident-citadel-1:0:0",
+            "resident-terrace:resident-citadel-2:0:0",
+            "resident-terrace:resident-citadel-3:0:0",
+            "resident-terrace:resident-citadel-4:0:0",
+            "resident-terrace:resident-v69-citadel-1:0:0",
+            "resident-terrace:resident-v69-citadel-2:0:0",
+            "resident-terrace:resident-v69-citadel-3:0:0",
+            "connection-v72:cold-crown:0",
+            "connection-v72:cold-crown:1",
+            "connection-v72:cold-crown:2",
+            "connection-v72:cold-crown:aperture",
+            "acropolis-ground",
+            "native-landing-v82:acropolis-stair:upper"
+          ],
+          "faces": 0,
+          "hero": {
+            "x": 720,
+            "y": 594.0400390625,
+            "width": 0,
+            "height": 0,
+            "top": 594.0400390625,
+            "right": 720,
+            "bottom": 594.0400390625,
+            "left": 720
+          },
+          "depths": [
+            {
+              "building": "throne-audience",
+              "actor": false,
+              "cabin": null,
+              "z": "-906",
+              "occluded": "false",
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": 18.876220703125,
+                "y": -208.6424560546875,
+                "width": 839.82373046875,
+                "height": 559.8824462890625,
+                "top": -208.6424560546875,
+                "right": 858.699951171875,
+                "bottom": 351.239990234375,
+                "left": 18.876220703125
+              }
+            },
+            {
+              "building": "residence-citadel-1",
+              "actor": false,
+              "cabin": null,
+              "z": "-478",
+              "occluded": "false",
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": 230.2392578125,
+                "y": 204.67877197265625,
+                "width": 279.359375,
+                "height": 324.2349853515625,
+                "top": 204.67877197265625,
+                "right": 509.5986328125,
+                "bottom": 528.9137573242188,
+                "left": 230.2392578125
+              }
+            },
+            {
+              "building": null,
+              "actor": true,
+              "cabin": null,
+              "z": "-273",
+              "occluded": null,
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": 720,
+                "y": 594.0400390625,
+                "width": 0,
+                "height": 0,
+                "top": 594.0400390625,
+                "right": 720,
+                "bottom": 594.0400390625,
+                "left": 720
+              }
+            }
+          ],
+          "backdrop": [
+            {
+              "id": "west-ceremonial-ridge",
+              "box": {
+                "x": -164.485595703125,
+                "y": 273.20941162109375,
+                "width": 1071.599853515625,
+                "height": 714.3999633789062,
+                "top": 273.20941162109375,
+                "right": 907.1142578125,
+                "bottom": 987.609375,
+                "left": -164.485595703125
+              },
+              "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+            },
+            {
+              "id": "royal-foundation-city",
+              "box": {
+                "x": 1271.914306640625,
+                "y": 189.60943603515625,
+                "width": 1375.60009765625,
+                "height": 917.0587768554688,
+                "top": 189.60943603515625,
+                "right": 2647.514404296875,
+                "bottom": 1106.668212890625,
+                "left": 1271.914306640625
+              },
+              "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+            },
+            {
+              "id": "secondary-central-quarter",
+              "box": {
+                "x": 28.233642578125,
+                "y": 867.77880859375,
+                "width": 1390.7998046875,
+                "height": 927.199951171875,
+                "top": 867.77880859375,
+                "right": 1419.033447265625,
+                "bottom": 1794.978759765625,
+                "left": 28.233642578125
+              },
+              "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+            }
+          ]
+        },
+        "physical": {
+          "level": "+2",
+          "elevation": 1080,
+          "transit": null,
+          "liftPosition": 0
+        },
+        "actor": {
+          "x": 4880,
+          "y": 1610,
+          "level": "+2"
+        }
+      },
+      "domAfterScreenshot": {
+        "camera": {
+          "zoom": "0.760",
+          "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-2988.8px, 656.512px) scale(0.76);"
+        },
+        "rendered": {
+          "viewport": {
+            "x": 0,
+            "y": 56.5,
+            "width": 1440,
+            "height": 867,
+            "top": 56.5,
+            "right": 1440,
+            "bottom": 923.5,
+            "left": 0
+          },
+          "ground": [
+            "citadel",
+            "resident-terrace:resident-citadel-1:0:0",
+            "resident-terrace:resident-citadel-2:0:0",
+            "resident-terrace:resident-citadel-3:0:0",
+            "resident-terrace:resident-citadel-4:0:0",
+            "resident-terrace:resident-v69-citadel-1:0:0",
+            "resident-terrace:resident-v69-citadel-2:0:0",
+            "resident-terrace:resident-v69-citadel-3:0:0",
+            "connection-v72:cold-crown:0",
+            "connection-v72:cold-crown:1",
+            "connection-v72:cold-crown:2",
+            "connection-v72:cold-crown:aperture",
+            "acropolis-ground",
+            "native-landing-v82:acropolis-stair:upper"
+          ],
+          "faces": 0,
+          "hero": {
+            "x": 720,
+            "y": 594.0400390625,
+            "width": 0,
+            "height": 0,
+            "top": 594.0400390625,
+            "right": 720,
+            "bottom": 594.0400390625,
+            "left": 720
+          },
+          "depths": [
+            {
+              "building": "throne-audience",
+              "actor": false,
+              "cabin": null,
+              "z": "-906",
+              "occluded": "false",
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": 18.876220703125,
+                "y": -208.6424560546875,
+                "width": 839.82373046875,
+                "height": 559.8824462890625,
+                "top": -208.6424560546875,
+                "right": 858.699951171875,
+                "bottom": 351.239990234375,
+                "left": 18.876220703125
+              }
+            },
+            {
+              "building": "residence-citadel-1",
+              "actor": false,
+              "cabin": null,
+              "z": "-478",
+              "occluded": "false",
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": 230.2392578125,
+                "y": 204.67877197265625,
+                "width": 279.359375,
+                "height": 324.2349853515625,
+                "top": 204.67877197265625,
+                "right": 509.5986328125,
+                "bottom": 528.9137573242188,
+                "left": 230.2392578125
+              }
+            },
+            {
+              "building": null,
+              "actor": true,
+              "cabin": null,
+              "z": "-273",
+              "occluded": null,
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": 720,
+                "y": 594.0400390625,
+                "width": 0,
+                "height": 0,
+                "top": 594.0400390625,
+                "right": 720,
+                "bottom": 594.0400390625,
+                "left": 720
+              }
+            }
+          ],
+          "backdrop": [
+            {
+              "id": "west-ceremonial-ridge",
+              "box": {
+                "x": -164.485595703125,
+                "y": 273.20941162109375,
+                "width": 1071.599853515625,
+                "height": 714.3999633789062,
+                "top": 273.20941162109375,
+                "right": 907.1142578125,
+                "bottom": 987.609375,
+                "left": -164.485595703125
+              },
+              "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+            },
+            {
+              "id": "royal-foundation-city",
+              "box": {
+                "x": 1271.914306640625,
+                "y": 189.60943603515625,
+                "width": 1375.60009765625,
+                "height": 917.0587768554688,
+                "top": 189.60943603515625,
+                "right": 2647.514404296875,
+                "bottom": 1106.668212890625,
+                "left": 1271.914306640625
+              },
+              "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+            },
+            {
+              "id": "secondary-central-quarter",
+              "box": {
+                "x": 28.233642578125,
+                "y": 867.77880859375,
+                "width": 1390.7998046875,
+                "height": 927.199951171875,
+                "top": 867.77880859375,
+                "right": 1419.033447265625,
+                "bottom": 1794.978759765625,
+                "left": 28.233642578125
+              },
+              "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+            }
+          ]
+        },
+        "physical": {
+          "level": "+2",
+          "elevation": 1080,
+          "transit": null,
+          "liftPosition": 0
+        },
+        "actor": {
+          "x": 4880,
+          "y": 1610,
+          "level": "+2"
+        }
+      }
+    },
+    {
+      "file": "acropolis-arrival-touch-camera.png",
+      "bytes": 442210,
+      "sha256": "677d0dab0671c142247dd3b883278acdd8d0ad5461baeba4dcf9617e1808d118",
+      "camera": {
+        "zoom": "0.760",
+        "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-3513.8px, 493.452px) scale(0.76);"
+      },
+      "rendered": {
+        "viewport": {
+          "x": 0,
+          "y": 86,
+          "width": 390,
+          "height": 604,
+          "top": 86,
+          "right": 390,
+          "bottom": 690,
+          "left": 0
+        },
+        "ground": [
+          "citadel",
+          "resident-terrace:resident-citadel-1:0:0",
+          "resident-terrace:resident-citadel-2:0:0",
+          "resident-terrace:resident-citadel-3:0:0",
+          "resident-terrace:resident-citadel-4:0:0",
+          "resident-terrace:resident-v69-citadel-1:0:0",
+          "resident-terrace:resident-v69-citadel-2:0:0",
+          "resident-terrace:resident-v69-citadel-3:0:0",
+          "connection-v72:cold-crown:0",
+          "connection-v72:cold-crown:1",
+          "connection-v72:cold-crown:2",
+          "connection-v72:cold-crown:aperture",
+          "acropolis-ground",
+          "native-landing-v82:acropolis-stair:upper"
+        ],
+        "faces": 0,
+        "hero": {
+          "x": 195,
+          "y": 460.4800109863281,
+          "width": 0,
+          "height": 0,
+          "top": 460.4800109863281,
+          "right": 195,
+          "bottom": 460.4800109863281,
+          "left": 195
+        },
+        "depths": [
+          {
+            "building": "throne-audience",
+            "actor": false,
+            "cabin": null,
+            "z": "-906",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": -506.123779296875,
+              "y": -342.2024841308594,
+              "width": 839.82373046875,
+              "height": 559.8824462890625,
+              "top": -342.2024841308594,
+              "right": 333.699951171875,
+              "bottom": 217.67996215820312,
+              "left": -506.123779296875
+            }
+          },
+          {
+            "building": "residence-citadel-1",
+            "actor": false,
+            "cabin": null,
+            "z": "-478",
+            "occluded": "false",
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": -294.7607421875,
+              "y": 71.11874389648438,
+              "width": 279.359375,
+              "height": 324.2350158691406,
+              "top": 71.11874389648438,
+              "right": -15.4013671875,
+              "bottom": 395.353759765625,
+              "left": -294.7607421875
+            }
+          },
+          {
+            "building": null,
+            "actor": true,
+            "cabin": null,
+            "z": "-273",
+            "occluded": null,
+            "clipPath": "none",
+            "liftPaintEdge": null,
+            "box": {
+              "x": 195,
+              "y": 460.4800109863281,
+              "width": 0,
+              "height": 0,
+              "top": 460.4800109863281,
+              "right": 195,
+              "bottom": 460.4800109863281,
+              "left": 195
+            }
+          }
+        ],
+        "backdrop": [
+          {
+            "id": "west-ceremonial-ridge",
+            "box": {
+              "x": -348.23388671875,
+              "y": 245.6456298828125,
+              "width": 1071.599853515625,
+              "height": 714.4000244140625,
+              "top": 245.6456298828125,
+              "right": 723.365966796875,
+              "bottom": 960.045654296875,
+              "left": -348.23388671875
+            },
+            "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+          }
+        ]
+      },
+      "physical": {
+        "level": "+2",
+        "elevation": 1080,
+        "transit": null,
+        "liftPosition": 0
+      },
+      "actor": {
+        "x": 4880,
+        "y": 1610,
+        "level": "+2"
+      },
+      "domBeforeScreenshot": {
+        "camera": {
+          "zoom": "0.760",
+          "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-3513.8px, 493.452px) scale(0.76);"
+        },
+        "rendered": {
+          "viewport": {
+            "x": 0,
+            "y": 86,
+            "width": 390,
+            "height": 604,
+            "top": 86,
+            "right": 390,
+            "bottom": 690,
+            "left": 0
+          },
+          "ground": [
+            "citadel",
+            "resident-terrace:resident-citadel-1:0:0",
+            "resident-terrace:resident-citadel-2:0:0",
+            "resident-terrace:resident-citadel-3:0:0",
+            "resident-terrace:resident-citadel-4:0:0",
+            "resident-terrace:resident-v69-citadel-1:0:0",
+            "resident-terrace:resident-v69-citadel-2:0:0",
+            "resident-terrace:resident-v69-citadel-3:0:0",
+            "connection-v72:cold-crown:0",
+            "connection-v72:cold-crown:1",
+            "connection-v72:cold-crown:2",
+            "connection-v72:cold-crown:aperture",
+            "acropolis-ground",
+            "native-landing-v82:acropolis-stair:upper"
+          ],
+          "faces": 0,
+          "hero": {
+            "x": 195,
+            "y": 460.4800109863281,
+            "width": 0,
+            "height": 0,
+            "top": 460.4800109863281,
+            "right": 195,
+            "bottom": 460.4800109863281,
+            "left": 195
+          },
+          "depths": [
+            {
+              "building": "throne-audience",
+              "actor": false,
+              "cabin": null,
+              "z": "-906",
+              "occluded": "false",
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": -506.123779296875,
+                "y": -342.2024841308594,
+                "width": 839.82373046875,
+                "height": 559.8824462890625,
+                "top": -342.2024841308594,
+                "right": 333.699951171875,
+                "bottom": 217.67996215820312,
+                "left": -506.123779296875
+              }
+            },
+            {
+              "building": "residence-citadel-1",
+              "actor": false,
+              "cabin": null,
+              "z": "-478",
+              "occluded": "false",
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": -294.7607421875,
+                "y": 71.11874389648438,
+                "width": 279.359375,
+                "height": 324.2350158691406,
+                "top": 71.11874389648438,
+                "right": -15.4013671875,
+                "bottom": 395.353759765625,
+                "left": -294.7607421875
+              }
+            },
+            {
+              "building": null,
+              "actor": true,
+              "cabin": null,
+              "z": "-273",
+              "occluded": null,
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": 195,
+                "y": 460.4800109863281,
+                "width": 0,
+                "height": 0,
+                "top": 460.4800109863281,
+                "right": 195,
+                "bottom": 460.4800109863281,
+                "left": 195
+              }
+            }
+          ],
+          "backdrop": [
+            {
+              "id": "west-ceremonial-ridge",
+              "box": {
+                "x": -348.23388671875,
+                "y": 245.6456298828125,
+                "width": 1071.599853515625,
+                "height": 714.4000244140625,
+                "top": 245.6456298828125,
+                "right": 723.365966796875,
+                "bottom": 960.045654296875,
+                "left": -348.23388671875
+              },
+              "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+            }
+          ]
+        },
+        "physical": {
+          "level": "+2",
+          "elevation": 1080,
+          "transit": null,
+          "liftPosition": 0
+        },
+        "actor": {
+          "x": 4880,
+          "y": 1610,
+          "level": "+2"
+        }
+      },
+      "domAfterScreenshot": {
+        "camera": {
+          "zoom": "0.760",
+          "style": "pointer-events: none; width: 10400px; height: 3670.89px; transform: translate(-3513.8px, 493.452px) scale(0.76);"
+        },
+        "rendered": {
+          "viewport": {
+            "x": 0,
+            "y": 86,
+            "width": 390,
+            "height": 604,
+            "top": 86,
+            "right": 390,
+            "bottom": 690,
+            "left": 0
+          },
+          "ground": [
+            "citadel",
+            "resident-terrace:resident-citadel-1:0:0",
+            "resident-terrace:resident-citadel-2:0:0",
+            "resident-terrace:resident-citadel-3:0:0",
+            "resident-terrace:resident-citadel-4:0:0",
+            "resident-terrace:resident-v69-citadel-1:0:0",
+            "resident-terrace:resident-v69-citadel-2:0:0",
+            "resident-terrace:resident-v69-citadel-3:0:0",
+            "connection-v72:cold-crown:0",
+            "connection-v72:cold-crown:1",
+            "connection-v72:cold-crown:2",
+            "connection-v72:cold-crown:aperture",
+            "acropolis-ground",
+            "native-landing-v82:acropolis-stair:upper"
+          ],
+          "faces": 0,
+          "hero": {
+            "x": 195,
+            "y": 460.4800109863281,
+            "width": 0,
+            "height": 0,
+            "top": 460.4800109863281,
+            "right": 195,
+            "bottom": 460.4800109863281,
+            "left": 195
+          },
+          "depths": [
+            {
+              "building": "throne-audience",
+              "actor": false,
+              "cabin": null,
+              "z": "-906",
+              "occluded": "false",
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": -506.123779296875,
+                "y": -342.2024841308594,
+                "width": 839.82373046875,
+                "height": 559.8824462890625,
+                "top": -342.2024841308594,
+                "right": 333.699951171875,
+                "bottom": 217.67996215820312,
+                "left": -506.123779296875
+              }
+            },
+            {
+              "building": "residence-citadel-1",
+              "actor": false,
+              "cabin": null,
+              "z": "-478",
+              "occluded": "false",
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": -294.7607421875,
+                "y": 71.11874389648438,
+                "width": 279.359375,
+                "height": 324.2350158691406,
+                "top": 71.11874389648438,
+                "right": -15.4013671875,
+                "bottom": 395.353759765625,
+                "left": -294.7607421875
+              }
+            },
+            {
+              "building": null,
+              "actor": true,
+              "cabin": null,
+              "z": "-273",
+              "occluded": null,
+              "clipPath": "none",
+              "liftPaintEdge": null,
+              "box": {
+                "x": 195,
+                "y": 460.4800109863281,
+                "width": 0,
+                "height": 0,
+                "top": 460.4800109863281,
+                "right": 195,
+                "bottom": 460.4800109863281,
+                "left": 195
+              }
+            }
+          ],
+          "backdrop": [
+            {
+              "id": "west-ceremonial-ridge",
+              "box": {
+                "x": -348.23388671875,
+                "y": 245.6456298828125,
+                "width": 1071.599853515625,
+                "height": 714.4000244140625,
+                "top": 245.6456298828125,
+                "right": 723.365966796875,
+                "bottom": 960.045654296875,
+                "left": -348.23388671875
+              },
+              "mask": "linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 12%, rgb(0, 0, 0) 72%, rgba(0, 0, 0, 0))"
+            }
+          ]
+        },
+        "physical": {
+          "level": "+2",
+          "elevation": 1080,
+          "transit": null,
+          "liftPosition": 0
+        },
+        "actor": {
+          "x": 4880,
+          "y": 1610,
+          "level": "+2"
+        }
+      }
+    }
+  ],
+  "scenarioFailures": [],
+  "errors": [],
+  "consoleErrors": [],
+  "workerErrors": [],
+  "requestsFailed": [],
+  "httpErrors": [],
+  "failure": null
+}
