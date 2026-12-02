@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element -- immutable owned game bitmap layers */
-import {memo,useId} from 'react';
+import {memo,useId,Fragment} from 'react';
 import {HOMEWORLD_NATIVE_CATALOGUE_V81} from './systems/homeworldNativeArchitectureV81';
 import {HOMEWORLD_DEPTH_LAYERS_V81,HOMEWORLD_DISTANT_BLOCKS_V81,HOMEWORLD_EXPOSED_EDGES_V81,
- homeworldBackdropPositionV81,homeworldFoundationDepthV81,homeworldProjectEdgeV81} from './systems/homeworldBackdropV81';
+ homeworldBackdropPositionV81,homeworldFoundationDepthV81,homeworldProjectEdgeV81,homeworldFoundationFacesV81} from './systems/homeworldBackdropV81';
 import {homeworldLevelV77,type HomeworldLevelV77} from './systems/homeworldWorldV77';
 import {HOMEWORLD_OUTSKIRTS_ART_V71} from './systems/homeworldOutskirtsArtV71';
 import {HOMEWORLD_TRANSPORT_ART_V64} from './systems/homeworldArtV64';
@@ -59,11 +59,16 @@ export default memo(function HomeworldBackdropV81({camera,levelId,paintedLevels,
         patternTransform={paint.transform} overflow="hidden" data-native-vertical-rows-v90="1">
         <image href={foundation.src} x="0" y="0" width={paint.width} height={paint.imageHeight} preserveAspectRatio="xMidYMin meet"/>
        </pattern>;})}</defs>
-      {edges.map(edge=>{const[a,b]=homeworldProjectEdgeV81(edge);return <g key={edge.id} data-homeworld-exposed-ground-edge-v81={edge.id}>
-        <polygon points={`${a.x},${a.y} ${b.x},${b.y} ${b.x},${b.y+drop} ${a.x},${a.y+drop}`} fill="#1c1510"/>
-        <polygon points={`${a.x},${a.y} ${b.x},${b.y} ${b.x},${b.y+drop} ${a.x},${a.y+drop}`} fill={`url(#${uid}-foundation-${level}-${edge.id})`}/>
-        <path d={`M${a.x} ${a.y}L${b.x} ${b.y}`} stroke="#9b7950" strokeWidth="3" opacity=".65"/>
-       </g>;})}
+      {edges.map(edge=><g key={edge.id} data-homeworld-exposed-ground-edge-v81={edge.id}>
+       {homeworldFoundationFacesV81(edge,paintedLevels).map(face=>{
+        const [a,b]=face.top,points=face.polygon.map(p=>`${p.x},${p.y}`).join(' ');
+        return <Fragment key={face.id}>
+         <polygon points={points} fill="#1c1510" data-homeworld-connected-foundation={face.id}/>
+         <polygon points={points} fill={`url(#${uid}-foundation-${level}-${edge.id})`}/>
+         <path d={`M${a.x} ${a.y}L${b.x} ${b.y}`} stroke="#9b7950" strokeWidth="3" opacity=".65"/>
+        </Fragment>;
+       })}
+      </g>)}
     </svg>;
   })}
   {[0,1,2].map(i=>{
