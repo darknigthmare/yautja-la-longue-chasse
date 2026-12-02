@@ -186,6 +186,8 @@ Preuve retenue · **Du côté intérieur de la grille**. La bague de la main d�
 
 > Nel — J’ai entendu la fin. Lui aussi.
 
+**Manipulation jouable.** Arik dépose la mailloche. Faire courir les deux lunes avec la corde engagée, puis avec la corde libre, ou dans l’ordre inverse. Les combattants entendent le double coup dans un cas et retrouvent le même croisement en silence dans l’autre. La mailloche peut alors revenir à Arik.
+
 **1. Écouter le gong.** Arik fait tourner les disques devant toi. Quand lui faire retenir le cadre pour retrouver la position qui donne la seconde note ?
 
 Option 1 | Option 2 | Option 3
@@ -208,16 +210,13 @@ Preuve retenue · **La mailloche est tenue à deux mains contre lui**. Les mains
 - **Il ne regarde pas Nel.** Nel baisse puis relève la tête devant le gong, sans faire bouger le battant.
 - **Sa visière reflète deux lunes.** Les deux disques brillent sur la visière pendant que le premier son se prolonge.
 
-**3. Rejouer.** Sur le décor immobilisé, quel élément mène jusqu’au battant du gong ?
+**3. Faire courir les lunes.** Arik te confie les disques. Laisse-les se croiser avec la corde engagée puis libre, dans l’ordre de ton choix. Les combattants doivent entendre ce qui fait lever le battant.
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-La corde claire du disque intérieur | La chaîne de la lune extérieure | La ceinture de l’officiant
+Laisser la corde engagée puis la dégager | Retenir la chaîne de la lune extérieure | Suivre la ceinture de l’officiant
 
-Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le battant au croisement. L’adversaire de Nel indique où il s’était arrêté pour saluer. Arik pose la mailloche entre eux. Il attend que chacun ait vu les mains de Zharr.
-
-- **La chaîne de la lune extérieure.** Arik retient la chaîne extérieure et la corde intérieure continue de tirer au passage des ombres.
-- **La ceinture de l’officiant.** Quand Arik s’écarte avec sa ceinture, le battant reste relié au décor.
+Preuve retenue · **Laisser la corde engagée puis la dégager**. Quand la corde accroche, le battant sonne deux fois. Libre du guide, elle laisse les mêmes lunes se croiser en silence. Tu rapportes la mailloche à Arik. Les deux combattants peuvent retrouver l’instant où ils se sont salués.
 
 > Arik — Regardez les mains de Zharr pendant que le gong parle.
 
@@ -243,7 +242,7 @@ Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le
 
 **Partition sonore.** Double tintement grave puis frottement prolongé, marques visuelles au même rythme.
 
-**Prochaine scène de terrain.** Animer les disques, les deux tintements et le contact des ombres. Vérifier au même instant que le bronze montre les mains de Zharr tenant toujours sa mailloche contre lui. Les combattants saluent chacun depuis leur marque avant toute nouvelle passe.
+**Prochaine scène de terrain.** Mettre la mailloche au sol dans les deux essais. Au même angle des ombres, montrer d’abord le mouvement du battant, puis son repos quand la corde est dégagée. Les combattants voient à qui appartient le prochain signal.
 
 ## 32 · Une voix derrière le voile
 
@@ -278,7 +277,7 @@ Preuve retenue · **Les deux blessés**. On suit son doigt jusqu’au bord des b
 - **Les deux porte-voix.** Au bord du bassin, les porte-voix se tiennent derrière la main tendue de la soigneuse.
 - **Les deux combattants debout.** Le reflet des combattants quitte le centre tandis que le doigt reste dirigé vers le sol.
 
-**2. Recoller.** Quel mot ferme la phrase lorsque la toile se lève ?
+**2. Recoller.** Depuis la place de Vekhan, soulève le bord du voile. Quel mot peux-tu maintenant rendre au combattant de Lek pour qu’il sache si on lui a demandé de revenir au centre ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -300,7 +299,7 @@ Preuve retenue · **La tenture rabattue entre les voix**. Ashrei déploie la toi
 - **La hauteur de la tribune.** Ashrei garde les pieds à la même hauteur et le dernier mot revient dès qu’elle soulève la toile.
 - **Le bord poli du bassin.** Au bord poli du bassin le doigt se reflète toujours, même quand la voix s’étouffe derrière Lek.
 
-> Lek s’écarte du bord de la toile. « À ma place j’ai entendu de quoi lever la lame. De la sienne, j’ai entendu ce qu’il fallait aux blessés. »
+> Lek rejoint son combattant à la lisière de la toile. À l’emplacement du dernier appel, il pose lui-même ses lames au sol. Les combattants de l’autre maison peuvent voir ce que le voile leur cachait.
 
 **Issue 1 · Réunir les maisons dans l’atrium.** À la tribune relevée, les deux maisons écoutent les mots de la soigneuse depuis sa place. Leurs porte-voix accrochent ses bandes du côté des brancards. Lek fait reprendre l’appel entier aux siens depuis le voile. Souvenir inscrit au mémorial · *Suite des signes du souffle*.
 

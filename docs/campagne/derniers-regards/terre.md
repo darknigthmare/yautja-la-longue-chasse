@@ -247,7 +247,7 @@ Preuve retenue · **La défense déposée par Rolk au bord du rail**. Les chasse
 
 **Gobi · Rangées de panneaux** · 17 à 25 min visées en scène complète. Ancre terrain `T-CT-13C:1`. Identifiant de sauvegarde `regard-09`.
 
-**Découverte.** Un éclat trahit la visière d’Osha au pied des panneaux. Khur devait reprendre sa route de crête après elle. Or deux silhouettes identiques bougent entre les cadres et l’équipe humaine va bientôt atteindre le rang où Osha manque à l’appel.
+**Découverte.** Une rafale fait rouler la visière d’Osha entre deux rangs de panneaux. Khur l’arrête du pied. Son aînée devait le rejoindre sur la crête avant midi. Une botte passe derrière le dernier cadre, puis repasse en sens inverse. Khur entrouvre ses lames. Il croit voir quelqu’un tourner autour d’elle.
 
 **Porteur.** Osha, cartographe de crête.
 
@@ -255,73 +255,76 @@ Preuve retenue · **La défense déposée par Rolk au bord du rail**. Les chasse
 
 ### Ce que le masque a enregistré
 
-1. Deux disques blancs apparaissent dans le verre. L’un suit la tête d’Osha, l’autre reste au-dessus de la crête.
-2. Tsel traverse le rang en suivant une flèche peinte vers l’est sur le rail. Son pied soulève la poussière au passage. Dans le verre, la flèche pointe vers l’ouest et le pas de la même botte se dédouble.
-3. Dans le verre, Osha aperçoit sa propre épaule se soulever. Sa boucle de harnais s’est prise à un rail tordu. Au-dessous, les bottes de Tsel passent et le cadre suivant pivote d’un cran.
+1. Dans le verre, un disque blanc reste au-dessus de la crête et un autre suit le visage d’Osha. Deux silhouettes en bottes se croisent sous ces soleils. Un seul pas crisse dans le sable.
+2. Osha se hisse sur la traverse pour prendre son relèvement. À portée de sa griffe, le jour traverse déjà une fente dans le rail. Le vent couche les herbes. Le rail plie sous sa boucle. À travers le cadre, une technicienne en gilet ocre a encore les deux mains sur un câble roulé.
+3. Sa main tente de reprendre le montant. La traverse bascule et l’optique heurte le pied du panneau. Au ras du sable passent les bottes du gilet ocre. Dans le verre au-dessus, leur reflet se déplace en sens inverse. Entre les deux images, un brin du harnais d’Osha pend au rail.
 
-**Indice au retrait du masque.** Le vent rabat du sable sur les bottes de Khur. Dans les panneaux qui vous font face, leurs reflets se couvrent de la même poussière.
+**Indice au retrait du masque.** Une rafale retourne le sable sous les panneaux. Deux bottes avancent dans le verre tandis qu’au-dessous, un seul talon soulève la poussière. Khur tient son poignet près de sa cuisse.
 
 ### Enquête et dénouements
 
-> Khur — Sa carte met le rail à l’est. Je le vois à l’ouest.
+> Khur, sans quitter le verre des yeux — L’un est parti. Pourquoi l’autre revient-il ?
 
-**1. Trier.** Quel disque appartient au reflet du masque ?
+**Manipulation jouable.** Prendre le harnais avec Khur. Lire le mouvement des cadres et conduire la civière sur le côté qui se lève. À la pile ocre, une racine retient le tissu du côté sable. Une mauvaise avancée ramène la traverse à couvert. Déposer la charge à la crête avant de choisir qui accompagner.
 
-Option 1 | Option 2 | Option 3
---- | --- | ---
-Le disque immobile au-dessus de la crête | Le voyant au sol | Celui qui suit la tête d’Osha
-
-Preuve retenue · **Celui qui suit la tête d’Osha**. La course du disque mobile dépend du mouvement de la visière.
-
-- **Le disque immobile au-dessus de la crête.** Le disque au-dessus de la crête garde le même repère rocheux. Osha tourne déjà le visage.
-- **Le voyant au sol.** Le voyant reste vissé au pied du cadre. Du coin de la visière, tu revois l’autre éclat courir dans le verre.
-
-**2. Aligner.** Khur montre la silhouette dans le verre et s’apprête à passer devant l’équipe de Tsel. Où le guider pour retrouver les pas réels sans couper la route des ouvriers ?
+**1. Distinguer les pas.** Khur se tourne vers la silhouette qui revient. Avant qu’il quitte ton flanc, où poser sa main pour lui faire sentir le passage réel ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Vers l’ouest devant la silhouette réfléchie | Dans l’allée où Tsel travaille encore | Vers l’est, derrière les cadres déjà dépassés par Tsel
+Sur le sable qui vient de retomber derrière une semelle | Sur le second pas dans le verre | Sur la traverse qui vibre au vent
 
-Preuve retenue · **Vers l’est, derrière les cadres déjà dépassés par Tsel**. Les pas ont levé de la poussière de ce côté de la flèche. Khur te suit derrière les panneaux jusqu’au rail tordu. Tsel a déjà emmené son équipe dans le rang suivant.
+Preuve retenue · **Sur le sable qui vient de retomber derrière une semelle**. Le pouce de Khur entre dans une empreinte fraîche. Sous l’autre botte, le sable est lisse. Il replie ses lames. Vous laissez Tsel rejoindre son équipe et remontez la seule piste réelle jusqu’au rail.
 
-- **Vers l’ouest devant la silhouette réfléchie.** À l’ouest, les bottes passent au-dessus d’une flèche inversée. La poussière sous le panneau reste lisse.
-- **Dans l’allée où Tsel travaille encore.** Le cadre pivote au passage de Tsel. Des semelles fraîches arrivent derrière elle dans cette même allée.
+- **Sur le second pas dans le verre.** Sa main rencontre le panneau. Sous cette botte renversée, la croûte de sable reste entière.
+- **Sur la traverse qui vibre au vent.** Le cadre frémit jusque dans ses doigts. Une nouvelle rafale le secoue alors même que Tsel a cessé de marcher.
 
-**3. Décrocher.** La toile du harnais est encore tendue. Dans le reflet nettoyé, sa boucle pend au rail tordu. Que soutenir en premier pour rendre le corps au clan ?
+**2. Dégager le harnais.** Le corps d’Osha repose sous la traverse, le cou écrasé contre son col. La boucle de son harnais est encore prise dans le métal fendu. Par où faire passer la toile pour que Khur puisse reprendre son poids ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le mât de la caméra humaine | La traverse du panneau voisin | Le harnais suspendu
+Dans les câbles lovés près du chariot de Tsel | Sous les épaules d’Osha, entre le harnais et le sable | Autour de la traverse qui pend librement
 
-Preuve retenue · **Le harnais suspendu**. Le miroir laisse voir le poids du harnais sur la boucle accrochée au rail.
+Preuve retenue · **Sous les épaules d’Osha, entre le harnais et le sable**. Khur reçoit les épaules. La boucle sort du métal, juste à la fente qui s’ouvrait déjà dans le masque. Le bord cassé du rail épouse l’enfoncement du col. Tu enveloppes Osha avec son équipement. Trois panneaux oscillent entre vous et l’abri de la crête.
 
-- **Le mât de la caméra humaine.** Le mât est ancré au sol, à part du rail tordu. La sangle reste tendue dans son reflet.
-- **La traverse du panneau voisin.** La traverse voisine porte son propre cadre. Une bande de jour la sépare du harnais.
+- **Dans les câbles lovés près du chariot de Tsel.** Les câbles suivent le chariot de maintenance. Le brin du harnais disparaît sous les épaules, à l’autre bout de la travée.
+- **Autour de la traverse qui pend librement.** Tu soulèves le bout libre. Il tourne au vent et la boucle d’Osha reste en charge au pied de la traverse.
 
-> Tsel, à son équipe — Restez dans mes traces. Au-dessus du cadre, vous voyez mes bottes partir de l’autre côté.
+**3. Porter Osha.** À chaque pile, laisse le cadre dévoiler de quel côté vos épaules pourront passer. Khur voit la toile accrocher avant toi. La racine de la pile ocre oblige à changer de côté.
 
-**Issue 1 · Confier le relevé à Khur.** Khur ramène avec toi le corps, le masque et le harnais. Sur la carte d’Osha, il reprend de sa main le signe qu’elle donnait aux surfaces qui doublent une silhouette. Le prochain pisteur saura dans quel sens le lire. Souvenir inscrit au mémorial · *Calque des deux soleils*.
+Option 1 | Option 2 | Option 3
+--- | --- | ---
+Suivre le même versant sous les trois cadres | Traverser à découvert devant le chariot | Franchir chaque cadre par le bord qui laisse passer la civière
 
-**Issue 2 · Laisser un passage à Tsel.** Vous emportez Osha et son équipement avant le retour de l’équipe. Tu laisses libre la travée latérale. Tsel y trouve les traces du rail qui plie et déplace d’elle-même le passage de maintenance. Souvenir inscrit au mémorial · *Croquis du passage décalé*.
+Preuve retenue · **Franchir chaque cadre par le bord qui laisse passer la civière**. À l’abri de la crête, Khur referme la toile sur la visière d’Osha. Les chasseurs de retour reprennent la civière entre eux. Dans le rang suivant Tsel agite son gilet. Ses ouvriers reviennent vers le rail fendu.
+
+> Khur resserre le lien de la toile — Je leur montrerai l’endroit. Elle avait choisi cette traverse pour y voir plus loin.
+
+**Issue 1 · Confier à Khur le retour par la crête.** Khur prend la tête des porteurs. Sur la carte d’Osha, il replace le point de retour sur le vrai versant. À bord, il dénoue lui-même la toile devant les proches de sa guide et leur montre où le rail a cédé. Souvenir inscrit au mémorial · *Dernier relèvement d’Osha, porté par Khur*.
+
+**Issue 2 · Laisser à Tsel la vue sur la cassure.** Khur repart avec les porteurs. À la dernière pile, tu fais pivoter dans le sable le tronçon cassé du rail. Sa face claire se voit depuis la travée de Tsel. Elle s’arrête devant la fracture et rappelle les ouvriers d’un signe. Quand elle a fermé l’allée, tu rejoins les tiens avec la carte d’Osha. Souvenir inscrit au mémorial · *Relevé de l’allée fermée par Tsel*.
 
 ### Mise en scène et production
 
-**Décor.** Rangs parallèles alignés vers la crête, pieds réels sous le cadre et silhouette inversée dans le verre.
+**Décor.** Au premier plan, l’empreinte réelle est orientée vers la maintenance. Le rail cassé borde une allée en pente entre la crête et le sable. Les trois piles sous les panneaux offrent chacune un repos à hauteur de civière.
 
 **Accessoires à placer**
 
-- Panneau à cadre fendu
-- Rail tordu
-- Harnais à boucle centrale
+- Masque de relevé d’Osha et toile de retour
+- Boucle prise dans le rail fendu
+- Trois cadres oscillants et leurs piles distinctes
+- Racine de tamaris à la pile ocre
+- Gilet ocre et chariot de câbles de Tsel
 
 **Animations à produire**
 
-- Coupler l’inclinaison du visage à la course du reflet
-- Soutenir et décrocher un harnais en deux temps
+- Dans le verre, inverser le déplacement des bottes et garder une seule projection de sable sous la semelle réelle
+- Faire céder le rail déjà fendu sous la boucle puis basculer la visière au niveau du sable
+- Faire reprendre le poids d’Osha par Khur, envelopper la visière avec le corps et reprendre la civière à deux
+- Lever les deux épaules sous le bord haut, laisser la toile toucher la racine du côté sable à la pile ocre
 
-**Partition sonore.** Vent sec en stéréo et pas toujours placés du côté du marcheur réel.
+**Partition sonore.** Un pas pour deux silhouettes dans le verre. Sifflement du premier cadre, raclement du panneau à plat, toile qui frotte le bois à la pile ocre.
 
-**Prochaine scène de terrain.** Sur le rail, garder ensemble la flèche peinte vers l’est, la poussière levée par la botte et la flèche renversée dans le panneau. Dégager le passage derrière les cadres quand l’équipe de Tsel gagne le rang suivant. Depuis cet abri, le reflet doit toujours montrer la boucle d’Osha prise au rail.
+**Prochaine scène de terrain.** Tenir dans le même cadre la fracture déjà ouverte, le vent puis la rupture sous la boucle d’Osha. Sur le retour, le harnais porte toujours le masque. Montrer Tsel arrêtant son équipe devant la fracture dans la seconde issue.
 
 ## 10 · Les mains sous la fresque
 

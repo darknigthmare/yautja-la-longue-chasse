@@ -1,3 +1,4 @@
+import { outlawEchoDuel } from "./lastLooksOutlawDuels";
 import { advanceEarthHunt, type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction } from "./earthFieldHunts";
 
 type LookEnding = 0 | 1;
@@ -9,6 +10,7 @@ type DuelOutcome = {
 };
 export type LookDuel = {
   hunt: EarthFieldHunt;
+  sceneLabel?: string;
   challengeAction?: string;
   lastOpening: string;
   outcomes: DuelOutcome[];
@@ -66,7 +68,27 @@ const challenges: Record<string, LookDuel | undefined> = {
   },
 };
 
-export function lastLookDuel(id: string): LookDuel | undefined {
+const stoneHunter: LookDuel = {
+  sceneLabel: "Chasse dans la passe",
+  challengeAction: "Reprendre avec Tésha la chasse de Serr",
+  hunt: {
+    sourceId: "regard-05", target: "Rôdeur à la griffe brisée", vitality: 2,
+    rule: "Tésha tient l’autre bout de la passe. Une pierre roule devant ta stèle. La bête choisit le moment de sortir.",
+    cues: [
+      { kind: "danger", line: "Des cailloux roulent devant toi. L’ombre de la bête descend derrière eux." },
+      { kind: "charge", line: "La patte au sillon court entre dans le rai. Le rôdeur se jette sur ta garde." },
+    ],
+    duel: { yield: "Le rôdeur termine sa charge dans la passe.", spare: "Tésha reprend la piste.", defeat: "La bête regagne les stèles. Tésha te ramène près du socle pour reprendre ton souffle." },
+  },
+  lastOpening: "Le rôdeur s’engage entre vos deux lances. Tésha attend de savoir si tu vas tenir le passage pour elle.",
+  outcomes: [
+    { ending: 0, lastAction: "Recevoir la charge sur ta lance", event: "Ta lance arrête la bête. Tésha retire la sienne et te laisse approcher le premier.", closeAction: "Prendre la griffe devant Tésha" },
+    { ending: 1, lastAction: "Tenir la passe pour Tésha", event: "Tu contiens le rôdeur dans la passe. Tésha soutient son bond et le tue avec sa lance.", closeAction: "Laisser Tésha relever sa prise" },
+  ],
+};
+export function lastLookDuel(id: string, edition?: 2): LookDuel | undefined {
+  if (edition === 2 && id === "regard-05") return stoneHunter;
+  if (edition === 2 && id === "regard-36") return outlawEchoDuel;
   return Object.hasOwn(challenges, id) ? challenges[id] : undefined;
 }
 

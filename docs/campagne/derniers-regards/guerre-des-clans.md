@@ -1,87 +1,89 @@
 # Les Derniers Regards · Guerre des clans
 
-À Korthas, lire le rapport du canyon pour CON-T09. Pour les trois autres territoires, ouvrir « Commander ce site » à l’appui correspondant. [Chapitre et règles de reprise](README.md)
+Sur la carte de Korthas, sélectionner le territoire voulu ou ouvrir « Commander ce site » depuis l’appui sélectionné. Pour retrouver Thorr, choisir **T09 · Passage des Lames Plates**. Le refuge des porteurs se trouve dans le Canyon des Deux Balises, à l’intérieur de ce territoire. Le débrief de l’exercice du canyon donne accès à la même trace et reprend le même geste sauvegardé. [Chapitre et règles de reprise](README.md)
 
-## 33 · Un convoi, deux ombres
+## 33 · La dernière natte de Thorr
 
 **Korthas · Canyon des Deux Balises, refuge des porteurs** · 24 à 34 min visées en scène complète. Ancre terrain `CON-T09`. Identifiant de sauvegarde `regard-33`.
 
-**Découverte.** À la seconde balise, Varr retient le sceau des gardiens du canyon. Ils ont laissé passer les caisses de Thorr sous leur marque et les convoyants les ont trouvées vides à l’arrivée. Selka t’apporte le biomasque de son chef. Elle sait ce que les porteurs tenaient sous les caisses.
+**Découverte.** Au porche de la seconde balise, Selka a tiré son frère Thorr hors du trait de plasma. Sous tes doigts, sa gorge est immobile. Selka dégage les attaches du biomasque de son frère mort. Sur le chemin creux, il manque la natte de queue. Les petits qui y voyageaient ont cessé de répondre à Selka.
 
-**Porteur.** Thorr, chef de portage.
+**Porteur.** Thorr, chef des porteurs du canyon.
 
-**Témoins et protagonistes.** Selka, porteuse du refuge · Varr, contrôleur de la seconde balise.
+**Témoins et protagonistes.** Selka, porteuse et sœur de Thorr · Varr, gardien de la seconde balise · Lhess, Bad Blood banni des porteurs · Nerr, Enforcer chargé de reprendre Lhess.
 
 ### Ce que le masque a enregistré
 
-1. La première balise éclaire un convoi haut. Chaque caisse projette en revanche deux ombres étroites de pieds nus.
-2. Sous les caisses creuses pendent des nattes nouées. Les griffes de Thorr touchent deux fois celle du milieu. Trois petits doigts dépassent du bord et tapent en retour.
-3. Son regard s’abaisse vers une porte basse frappée de deux encoches, à hauteur du refuge. Un longeron se brise. Le convoi vide franchit la lumière sans lui.
+1. Au flanc du convoi, Thorr soulève une natte. Trois petites griffes touchent les siennes. En relevant la tête, il voit un chasseur qui a noué trois bracelets de novice à son harnais. Selka appelle « Lhess ! ». Lhess referme le poing sur le bracelet que l’un des petits vient de tendre hors du tressage.
+2. Thorr arrache le quatrième bracelet de la griffe de Lhess. Il le laisse retomber dans la natte et rabat le couvercle sur les petits. Dans le poli de la balise, le canon de Lhess pivote avec son épaule. Une brûlure traverse le bois à la hauteur du bracelet. Thorr tire la natte derrière le premier pilier.
+3. Sur la roue à portée de sa griffe, Thorr ramène un arc de lueur sur le timon. Un nouveau trait de plasma se disperse dessus. Au revers de la pierre, Lhess apparaît, sa lame à un doigt de la visière. Le champ bascule. Dans la poussière, les patins de la natte creusent encore deux sillons.
 
-**Indice au retrait du masque.** Varr a posé le sceau sur une caisse vide. Selka passe le bras dessous. Les nœuds du dessous sont assez larges pour qu’elle y glisse le poignet.
+**Indice au retrait du masque.** Selka a ramené le corps sous le porche. Varr retient la roue meurtrie de la seconde balise. Trois bouts de rappel passent à ses pieds avant de disparaître au revers des piliers.
 
 ### Enquête et dénouements
 
-> Varr — C’est leur sceau sur le bois. Qu’avaient-ils sous les yeux quand ils ont laissé passer ces caisses ?
+> Selka montre le bracelet de novice qu’elle porte encore au cou. « Mon frère me l’a rendu quand j’ai gagné le mien. J’ai entendu celui des petits tinter sous son dernier patin. »
 
-**1. Retrouver.** Quelle pièce du convoi porte la preuve d’une évacuation ?
+**Manipulation jouable.** Abriter les porteurs en faisant tourner la roue de l’écran de balise. Rappeler la natte sur une ou deux longueurs selon la portée de la lumière. Si le bout sort de la lueur, les porteurs regagnent le pilier précédent. Prendre la main du dernier novice pour fermer le refuge.
 
-Option 1 | Option 2 | Option 3
---- | --- | ---
-Le sceau du chef | Les nattes nouées sous les caisses | La plaque de pesée
-
-Preuve retenue · **Les nattes nouées sous les caisses**. Selka glisse son poignet dans une boucle. Sous la caisse creuse, les petits pouvaient s’y tenir pendant les cahots.
-
-- **Le sceau du chef.** Le sceau marque le bois de la caisse, bien au-dessus des petites ombres.
-- **La plaque de pesée.** Varr retourne la plaque de pesée et ne trouve dessus aucune attache à hauteur de main.
-
-**2. Frapper.** Selka a passé son bras sous la natte vide, comme les petits sous la caisse de Thorr. Quel appel leur rendait-il à travers le tressage ?
+**1. Lire le sillon.** Au porche, les trois bouts partent dans la poussière. Lequel conduit à la natte que Thorr a fait passer sous l’écran ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Reprendre les trois appels de la balise | Faire vibrer la natte d’une frappe longue | Toucher deux fois la natte du bout des doigts
+Remonter le câble raide de la balise | Suivre les deux sillons jusqu’au bout de rappel | Fouiller la traîne du brancard de Thorr
 
-Preuve retenue · **Toucher deux fois la natte du bout des doigts**. Selka répond de trois doigts par-dessous la natte. Puis elle dénoue l’attache du longeron. La natte descend dans l’ombre de la caisse. Elle te mène à la balise par laquelle on pouvait quitter le convoi à couvert.
+Preuve retenue · **Suivre les deux sillons jusqu’au bout de rappel**. Un fil de la natte s’est pris dans le bout au fond du second sillon. Selka fait vibrer la corde deux fois. Trois petites griffes lui rendent trois coups depuis le creux du chemin.
 
-- **Reprendre les trois appels de la balise.** Aux trois appels de la balise, la porteuse garde ses doigts serrés sous la natte.
-- **Faire vibrer la natte d’une frappe longue.** Une longue frappe fait osciller les boucles sans reproduire le geste bref de Thorr.
+- **Remonter le câble raide de la balise.** Le câble remonte au haut de la balise. Quand Varr le touche, c’est la roue qui frémit.
+- **Fouiller la traîne du brancard de Thorr.** Sous le brancard, la toile a effacé ses propres traces. Les rainures des deux patins restent nettes à côté.
 
-**3. Rallier.** Quelle issue figurait à hauteur des réfugiés dans le dernier plan ?
+**2. Reconnaître le porteur des bracelets.** Nerr est arrivé avec le mandat du conseil. Selka a reconnu une voix. À quel instant du passage peut-elle encore reconnaître celui qui portait les trois bracelets ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Porte basse à deux encoches | Porte du dépôt supérieur | Rampe de la première balise
+Lui faire examiner les bracelets de novice seuls | Revenir au chasseur qui se retourne à son appel | Arrêter le dernier plan sur la lame
 
-Preuve retenue · **Porte basse à deux encoches**. Selka retrouve les familles après les deux encoches. Varr tient encore la balise. Tu peux lui rendre compte de ce qui a traversé sans révéler la porte basse.
+Preuve retenue · **Revenir au chasseur qui se retourne à son appel**. Au son de son nom, Lhess s’était retourné à découvert. Selka montre la mandibule fendue de celui qui lui avait pris ces trois bracelets lors de son bannissement. Nerr reconnaît son ancien compagnon de chasse. En haut des piliers, le même harnais cliquette. Selka se glisse auprès de la natte, dans le creux du chemin, pendant que tu rejoins la roue par l’intérieur du refuge.
 
-- **Porte du dépôt supérieur.** Depuis le dépôt supérieur, Selka doit lever la tête pour voir le passage des caisses.
-- **Rampe de la première balise.** Depuis la première rampe, la lumière tombe derrière les porteurs et le dernier plan en montre encore devant eux.
+- **Lui faire examiner les bracelets de novice seuls.** Selka a tressé des bracelets semblables pour toute une portée. Elle referme la main sur celui de son cou.
+- **Arrêter le dernier plan sur la lame.** Le tranchant remplit le dernier plan. Aucun visage ne tient encore dans le cadre.
 
-> Selka — Ces nattes ont traversé sur nos dos. Nos petits y tenaient encore.
+**3. Passer sous l’écran.** La dernière natte est encore dans le creux du chemin de rappel. Depuis la porte basse, déplace l’écran de Thorr. Ramène les petits avec Selka pendant que Lhess tire sur le passage.
 
-**Issue 1 · Donner à Varr le compte des nattes.** Varr ajoute au passage des caisses une encoche par natte portée. Il rend aux gardiens du canyon leur sceau. Les noms des familles restent auprès de Selka. Souvenir inscrit au mémorial · *Empreinte du compte des nattes*.
+Option 1 | Option 2 | Option 3
+--- | --- | ---
+Laisser l’écran contre la porte | Tirer derrière la lueur de la plaque | Tendre le bout au-dessus des piliers
 
-**Issue 2 · Accompagner Selka à la balise.** Selka noue une natte sous une caisse vide, puis refait le geste qui libère la charge à couvert. Les porteurs qui l’accompagnent en montrent les attaches usées. Devant le conseil, les gardiens reprennent leur sceau. Les familles gardent leur refuge. Souvenir inscrit au mémorial · *Tresse des porteurs témoins*.
+Preuve retenue · **Tirer derrière la lueur de la plaque**. Tu fais passer le dernier novice sous le battant. Varr voit le harnais refluer sur la crête. Au porche, les porteurs peuvent enfin fermer la toile sur Thorr. À la balise, Nerr t’attend pour reprendre la piste de Lhess.
+
+> Derrière la porte basse, Selka ouvre la natte. Un novice se redresse contre elle et tient à deux mains le bracelet retombé sous le couvercle. Du haut du refuge, Varr voit Lhess remonter le bras sec du canyon. Nerr attend ton signe à la balise.
+
+**Issue 1 · Porter le mandat avec Nerr.** Tu rejoins Nerr sur le bras sec. Varr vous montre du haut de la roche le harnais aux trois bracelets qui franchit la limite de son versant. Tu portes le mandat au guetteur de l’autre rive. Il ouvre sa barrière à Nerr et te laisse la refermer derrière lui. Selka emporte Thorr. Lhess est encore en fuite quand les porteurs partent. Souvenir inscrit au mémorial · *Entaille de passage du mandat de Lhess*.
+
+**Issue 2 · Porter Thorr en tête du convoi.** Tu prends avec Selka le poids de Thorr. Au porche, le plus jeune glisse le bracelet sauvé dans la main de celui qui le lui a rendu. Varr garde la piste de Lhess en vue jusqu’à l’arrivée de Nerr. L’Enforcer emporte le mandat et le relevé du versant. Les enfants franchissent la seconde balise avec les porteurs. Souvenir inscrit au mémorial · *Boucle de retour du porteur Thorr*.
 
 ### Mise en scène et production
 
-**Décor.** Jonction des deux balises, refuge plus bas que la route, ombres séparées sur dalle claire.
+**Décor.** Deux balises du canyon de Korthas. Un passage de service relie le porche à la roue du refuge derrière les piliers. Le bout de rappel longe quatre intervalles exposés. Chaque retour de pilier peut recevoir la natte entière. Un bras sec remonte derrière la seconde balise.
 
 **Accessoires à placer**
 
-- Caisse évidée sur brancard
-- Natte à trois petites boucles
-- Plaque à double encoche
+- Biomasque de Thorr éraflé à la tempe
+- Natte suspendue à deux patins et bout de rappel
+- Trois bracelets de novice sur le harnais de Lhess
+- Roue de l’écran d’éboulis
+- Marque de mandat de Nerr
 
 **Animations à produire**
 
-- Marcher au pas court sous la caisse
-- Répondre avec trois petits doigts
-- Détacher les nattes des caisses à hauteur de porte
+- Thorr rabat le bois sur les petites griffes et présente sa propre épaule
+- Selka sent la corde puis reprend le timon sous chaque pilier
+- L’écran se décale sur les dalles et renvoie un éclat de plasma
+- Le plus jeune rend le bracelet à Thorr ou referme sa main dessus au refuge
 
-**Partition sonore.** Grincements du convoi, deux frappes puis trois ongles sur os.
+**Partition sonore.** Trois bracelets entrechoqués, deux coups sur le bout et trois réponses sous le bois. Souffle du plasma amorti dans l’écran, frottement des deux patins puis silence à la porte.
 
-**Prochaine scène de terrain.** Évider les caisses pour laisser voir les nattes et les deux encoches à hauteur de porteur. Au retour, cadrer les encoches de compte sur la balise de Varr ou la démonstration de Selka avec les nattes. Garder la porte du refuge hors du champ de ceux qui gardent le canyon.
+**Prochaine scène de terrain.** Garder la silhouette du novice sous la natte. Déplacer le bord lumineux de l’écran avant de tendre le bout. Selka et Varr suivent le dernier passage depuis leur abri. Pour la seconde fin, le novice doit pouvoir rendre son propre bracelet.
 
 ## 34 · L’eau jusqu’au genou
 
@@ -127,7 +129,7 @@ Preuve retenue · **Du jardin aval vers la pompe**. Mel refait le trajet à pied
 - **Du bassin potable vers la cour.** Près du bassin potable, les pétales viennent heurter l’entrée de la pompe au lieu de s’en éloigner.
 - **Du toit du poste.** Mel monte sur la dalle du poste et y trouve les rigoles du toit sèches.
 
-**3. Identifier.** Quel organe Orren a-t-elle fermé pour isoler le retour ?
+**3. Identifier.** Khir garde le passage des deux quartiers. Derrière la grille, les pétales reviennent vers la bouche de la pompe. Sur quel volet lui faire poser la main pour retrouver le geste d’Orren ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -219,11 +221,11 @@ Preuve retenue · **Réunir les poignets portant les deux brassards**. Les deux 
 - **Compter les pièces de la bourse.** Mor retourne à nouveau la bourse et son fond vide s’aplatit sur la table.
 - **Échanger leurs montures.** À la longe, la même bête secoue le bât pendant que les deux sœurs avancent leurs poignets.
 
-> Arra garde son poignet contre celui de Siin un instant. Puis elle ouvre les doigts. Mor a déjà repris la longe.
+> Arra dénoue la longe qu’elle retenait. Mor revient chercher la monture lui-même. Les deux sœurs gardent leurs poignets réunis jusqu’à ce qu’il ait repris la boucle.
 
-**Issue 1 · Suspendre le signe du dû rendu dans le hall.** Les deux sœurs réunissent leurs poignets devant les prochains convoyants. Elles laissent au hall une empreinte des brassards, lisible même après leur départ. Souvenir inscrit au mémorial · *Frottis des brassards réunis*.
+**Issue 1 · Repartir avec Mor en tête de sa charge.** Mor place la longe autour de son propre poignet, comme au retour de sa première traversée. Les sœurs retirent leur marque de la charge. Tu accompagnes le premier départ pendant lequel il conduit de nouveau sa monture devant les siens. Souvenir inscrit au mémorial · *Trace des trois marcheurs au départ*.
 
-**Issue 2 · Rendre les brassards devant les trois familles.** Mor emporte l’empreinte de son dû rendu. Arra et Siin reprennent chacune son brassard. Seules leurs familles ont vu le reste de la tablette. Souvenir inscrit au mémorial · *Sceau des trois familles*.
+**Issue 2 · Rendre à chaque sœur son brassard devant Mor.** Tu poses les deux lanières sur la selle. Mor en prend une dans chaque main et les présente aux sœurs qui lui avaient confié leur bête. Siin et Arra les rattachent chacune à leur manière. Mor peut ensuite repartir avec la longe libre. Souvenir inscrit au mémorial · *Témoin de la longe rendue*.
 
 ### Mise en scène et production
 
@@ -239,89 +241,93 @@ Preuve retenue · **Réunir les poignets portant les deux brassards**. Les deux 
 
 - Enrouler une lanière côté peau
 - Saisir le poignet opposé
-- Faire coïncider les entailles devant témoins
+- Écarter les poignets quand Mor tient la longe. Pour la seconde issue, faire passer les deux lanières par ses mains.
 
 **Partition sonore.** Frottement de la lanière et claquement unique de deux brassards joints.
 
-**Prochaine scène de terrain.** Préparer le V intérieur du brassard gauche et le V extérieur du brassard droit. Depuis l’optique de Shet, vérifier qu’ils forment un signe entier au contact des poignets et que son pouce ocre se pose sur le glyphe de la longe revenue. Réserver la tablette entière à la scène entre familles.
+**Prochaine scène de terrain.** Montrer Mor ramenant sa monture et reprenant sa longe en personne. Distinguer la marque pressée sur la peau d’Arra et le V à l’extérieur du bras de Siin.
 
-## 36 · La voix qui descend de la crête
+## 36 · Celui qui portait la voix de Sorr
 
 **Korthas · Porte des Échos, salle d’écoute** · 23 à 33 min visées en scène complète. Ancre terrain `CON-T18`. Identifiant de sauvegarde `regard-36`.
 
-**Découverte.** La patrouille ramène Sorr, trouvé mort face contre la pierre, et remet son biomasque à Dah. Les coureurs de son versant ont pris la crête à l’appel du messager. Ven, de l’autre clan, les a vus fondre sur les siens et les a fait courir avant le premier contact.
+**Découverte.** Les coureurs ramènent Sorr sur sa propre cape. Sous la mâchoire du masque, Dah trouve la marque fraîche d’une lame. Des deux côtés de la porte on entend encore Sorr appeler à la charge. Ven tient les siens derrière la pierre. Dah défait elle-même le masque du mort pour te le remettre.
 
-**Porteur.** Sorr, messager de crête.
+**Porteur.** Sorr, messager de la Porte des Échos.
 
-**Témoins et protagonistes.** Dah, gardienne du passage · Ven, coureur du clan poursuivi.
+**Témoins et protagonistes.** Dah, gardienne de la Porte des Échos · Ven, coureur du versant opposé · Khelt, ancien veilleur de la crête déclaré Bad Blood · Urr, Enforcer portant le mandat de Khelt.
 
 ### Ce que le masque a enregistré
 
-1. Dans le pavillon de bronze, le masque posé contre la pierre enregistre le reflet de Sorr à visage découvert. Ses mandibules restent immobiles tandis que la crête renvoie sa voix et les mots « En avant ».
-2. Sorr reprend le masque. À chaque appel, le même raclement de gorge bute sur une brève coupure. La membrane du pavillon du milieu frémit avant celles des côtés.
-3. Les griffes de Sorr dégagent une petite plaque au pied du pavillon central. L’appel crépite encore sous la poussière. Des pierres dévalent devant l’optique.
+1. Dans le bronze poli du pavillon, le masque posé de travers enregistre le reflet de Sorr à visage découvert. Ses mandibules se referment après « Venez à moi ». Les mêmes trois syllabes reviennent avec une coupure au milieu de son souffle. Cette fois, sa bouche reste close. Par l’ouverture derrière lui, les coureurs de Ven descendent la crête.
+2. Sorr reprend sa visière. Sur la pierre, le pavillon du milieu frémit avant les deux autres. Un chasseur écarte le bronze. Deux plaques tintent. Il en fixe une sous le rebord et referme le poing sur l’autre. Sorr reconnaît la longue marque sous sa mandibule et prononce « Khelt ». Khelt quitte son camouflage et sort sa lame au lieu de lui rendre la plaque.
+3. L’image suit la main de Sorr sur le volet de bronze qu’il rabat vers les coureurs. Le tranchant de Khelt raye la mâchoire de la visière. Le volet touche la dalle, le masque heurte la pierre. Au ras du sol, des pieds s’arrêtent de chaque côté. Le cri de Sorr reprend depuis le pavillon.
 
-**Indice au retrait du masque.** Dah reçoit la visière de Sorr. Ven reprend sa place au pavillon. Dès qu’il appelle les coureurs de son versant, la crête lui renvoie le dernier mot.
+**Indice au retrait du masque.** La crête répète l’appel tandis que le corps de Sorr repose sous la cape. Ven garde les siens derrière le volet rabattu. Du côté de Dah, on ne voit que leurs pieds.
 
 ### Enquête et dénouements
 
-> Ven — J’ai vu leurs coureurs descendre sur nous. Je n’ai entendu Sorr qu’ici, dans ce pavillon.
+> Dah applique deux doigts au volet que Sorr a fermé. « Si je lève ça maintenant, les miens vont courir sur les siens. Fais-moi entendre où il appelait. »
 
-**1. Comparer.** Quelle répétition distingue une copie d’un ordre renouvelé ?
+**Manipulation jouable.** Rejouer l’appel et identifier le revenant avec Urr. À la nouvelle attaque, entrer dans la passe. La riposte fatale reste possible tant que la lame revient. Si le joueur brise l’arme, Urr reçoit le fugitif désarmé et garde la plaque.
 
-Option 1 | Option 2 | Option 3
---- | --- | ---
-Le nombre d’échos dans la vallée | La hauteur de la crête | Le même raclement avec la même coupure
-
-Preuve retenue · **Le même raclement avec la même coupure**. Les silences tombent au même battement sur les trois reprises.
-
-- **Le nombre d’échos dans la vallée.** La vallée renvoie plus d’échos d’un versant que de l’autre, même quand l’appel commence de la même façon.
-- **La hauteur de la crête.** Dah se déplace sur la pente et la voix de Sorr garde exactement le même accroc.
-
-**2. Localiser.** Au pied de quel pavillon Sorr a-t-il vu la plaque ?
+**1. Rappeler les coureurs.** Ven lève déjà le bras pour répondre à la voix de Sorr. Depuis le volet, quel moment du masque peux-tu présenter à Dah pour qu’elle rappelle les siens ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le central | Celui du versant est | Celui du versant ouest
+Lui montrer les pieds qui descendent la crête | Lui faire entendre le nom de Khelt seul | Rejouer le souffle coupé devant les mandibules closes
 
-Preuve retenue · **Le central**. Sous le premier rang de pierres, Ven retrouve l’empreinte et la plaque encore lisible.
+Preuve retenue · **Rejouer le souffle coupé devant les mandibules closes**. Dah reconnaît la coupure répétée à l’identique devant la bouche close du messager. Elle rappelle ses coureurs avec ses deux mains au-dessus du volet. De l’autre côté, Ven attend que leurs pieds s’éloignent pour rappeler les siens.
 
-- **Celui du versant est.** La membrane du versant est frémit alors que celle du milieu a déjà renvoyé l’appel.
-- **Celui du versant ouest.** À l’ouest le son arrive de biais, après la première vibration dans le bronze.
+- **Lui montrer les pieds qui descendent la crête.** Dah distingue les mêmes pas derrière la pierre au présent. Elle ignore encore ce qui leur a fait quitter la crête.
+- **Lui faire entendre le nom de Khelt seul.** Khelt était autrefois veilleur avec eux. Son nom ne dit pas qui appelait au moment où les deux bandes se sont mises à courir.
 
-**3. Convaincre.** Quelles traces donner ensemble à voir et à entendre aux deux relèves ?
+**2. Suivre la vibration.** La voix continue depuis le col. Ven rapproche ton poignet des trois pavillons. Quel appui te ramène au premier son que les coureurs ont entendu ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-La similitude des voix seule | La bouche immobile et le défaut de la plaque | Le dernier itinéraire de Ven
+Toucher le bronze qui frémit avant l’écho | Remonter au versant de Ven | Suivre l’écho le plus long derrière soi
 
-Preuve retenue · **La bouche immobile et le défaut de la plaque**. Dah rappelle les coureurs de son versant. Ven attend de les voir rebrousser chemin avant d’aller arrêter les siens. Il reconnaît la voix de Sorr sur la plaque. Aucun des deux n’a vu qui l’a portée sur la crête.
+Preuve retenue · **Toucher le bronze qui frémit avant l’écho**. Sous le pavillon central, tes griffes rencontrent la plaque fixée sous le rebord. Elle rejoue le souffle de Sorr dès que le volet tremble. Tu la soulèves. Enfin le silence. Au revers du bronze, une bande de camouflage se détache de la poussière et file vers le seuil où Ven ramène les derniers coureurs.
 
-- **La similitude des voix seule.** Dah reconnaît la voix dès la première syllabe, puis te demande qui pouvait l’entendre sans voir Sorr.
-- **Le dernier itinéraire de Ven.** Ven remonte ses pas jusqu’à l’endroit d’où il a vu courir l’autre clan, loin du pavillon d’écoute.
+- **Remonter au versant de Ven.** Ven te montre où il s’est arrêté lorsque la voix est revenue de derrière son épaule. Son versant n’est plus dans cet axe.
+- **Suivre l’écho le plus long derrière soi.** Au fond du passage, tu réentends les syllabes après que le pavillon a cessé de vibrer.
 
-> Dah — Fais-moi entendre la cassure une seconde fois.
+**3. Nommer celui qui revient.** Une Enforcer atteint la porte en poursuivant Khelt depuis l’autre versant. Sous vos yeux, le manteau du fugitif réapparaît au seuil. Quelle preuve proposer à Urr avant de le séparer de Ven ?
 
-**Issue 1 · Sceller la plaque devant le conseil.** Un pisteur du conseil prend la plaque intacte et remonte à la crête chercher la trace du porteur. Les deux relèves rendent à Sorr son signe de messager. Souvenir inscrit au mémorial · *Empreinte du sceau de Sorr*.
+Option 1 | Option 2 | Option 3
+--- | --- | ---
+Lui montrer le glyphe du clan de Ven | Présenter le visage découvert au moment où Sorr l’a nommé | Lui remettre uniquement la copie de la voix
 
-**Issue 2 · Donner une écoute commune au passage.** Dah fait entendre la coupure aux coureurs des deux versants. Chacun associe à son appel un geste que la relève devra pouvoir voir au passage. La plaque reste ensuite sous garde. Souvenir inscrit au mémorial · *Signe des deux relèves*.
+Preuve retenue · **Présenter le visage découvert au moment où Sorr l’a nommé**. Urr reconnaît sur le visage du revenant la longue marque de Khelt, son ancien veilleur. Sorr l’a nommé quand le camouflage a cédé. À présent Khelt déploie la même lame vers le dernier coureur, à portée de ta main. Ven le tire derrière lui. Urr garde la sortie.
+
+- **Lui montrer le glyphe du clan de Ven.** Le glyphe est porté par toute une file de coureurs, jusqu’au plus jeune derrière Ven.
+- **Lui remettre uniquement la copie de la voix.** La plaque tient dans la paume d’Urr. Elle pourrait la faire porter à n’importe qui. Le fugitif, lui, est encore au seuil.
+
+> Urr — Le conseil m’a confié Khelt. Ramène ces coureurs à leurs maisons. S’il te rend ses lames, je les prendrai.
+
+**Issue 1 · Venger Sorr pendant le nouvel assaut de Khelt.** Khelt tombe dans son nouvel assaut. Urr vérifie le corps et referme elle-même le mandat. Tu apportes la visière du messager à Dah. Elle en suit la rayure puis l’attache contre la poitrine de Sorr. Les coureurs des deux versants se joignent au retour, à la voix de leurs propres gardiens. Souvenir inscrit au mémorial · *Marque de Sorr rendue à la crête*.
+
+**Issue 2 · Livrer Khelt vivant à Urr.** Après la rupture de sa lame, Khelt a ouvert les mains. Urr noue le lien et garde avec lui la plaque portant la voix de Sorr. Ven relève le volet pour laisser passer l’Enforcer et son captif. Tu portes le masque auprès du corps. Dah éteint les pavillons pendant que les proches de Sorr soulèvent sa cape. Souvenir inscrit au mémorial · *Éclat de bronze de la Porte des Échos*.
 
 ### Mise en scène et production
 
-**Décor.** Poste de passage en bas, chemin de crête visible entre les pavillons, pierres tombées côté centre.
+**Décor.** Porte des Échos à Korthas. La salle d’écoute ouvre sur deux versants qui ne se voient qu’au seuil. Le pavillon central est à portée du volet. La vasque fendue et le revers du bronze ménagent un passage entre la crête et le dernier coureur.
 
 **Accessoires à placer**
 
-- Trois pavillons d’écoute
-- Plaque répétitrice ébréchée
-- Pierre polie à hauteur de mandibules
+- Biomasque de Sorr rayé sous la mâchoire
+- Deux plaques de voix à souffle coupé
+- Trois pavillons de bronze et volet de seuil
+- Mandat de Khelt et lien de garde d’Urr
 
 **Animations à produire**
 
-- Réorienter le pavillon central
-- Lever le masque du pavillon après le reflet des mandibules
-- Rappeler les coureurs, bras levé
+- Reflet de Sorr posant le masque puis fermant les mandibules avant le second appel
+- Éclair du camouflage levé sur la marque de Khelt
+- Ven tire le dernier coureur derrière son épaule
+- Khelt tombe pendant son assaut ou lâche sa lame brisée et tend les mains à Urr
 
-**Partition sonore.** Même raclement tronqué trois fois, ordre simultanément transcrit à l’écran.
+**Partition sonore.** Voix originale de Sorr puis reprise avec la même coupure de souffle. Vibration de trois membranes espacées, silence à la levée de la plaque, roulement du bronze au retour de Khelt.
 
-**Prochaine scène de terrain.** Poser le masque contre la pierre, cadrer les mandibules découvertes de Sorr dans le bronze, puis animer sa reprise du masque. Rejouer le raclement avec la même coupure trois fois. La membrane centrale doit frémir avant les deux autres, y compris en mode muet.
+**Prochaine scène de terrain.** Synchroniser voix copiée, silence des mandibules et mouvement du pavillon. Donner à Khelt une même marque identifiable par les témoins à courte portée. Après la rupture de sa lame, refermer le lien d’Urr avant de rapporter le masque.

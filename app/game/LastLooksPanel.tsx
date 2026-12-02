@@ -1,8 +1,9 @@
 "use client";
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import originals from "./data/lastLooksOriginal.json";
 import catalog from "./data/lastLooks.json";
 import { LastLooksContext } from "./LastLooksContext";
-import { endingIndex, lookDecision, type LastLooksSector, type LookPhase, type LookQuest } from "./systems/lastLooks";
+import { encounterForSave, endingIndex, lookDecision, type LastLooksSector, type LookPhase, type LookQuest } from "./systems/lastLooks";
 import { lastLooksFieldSite } from "./systems/lastLooksFieldSites";
 import { LastLooksDuel } from "./LastLooksDuel";
 import { lastLookDuel } from "./systems/lastLooksDuels";
@@ -13,11 +14,18 @@ import { LastLooksCounterweight } from "./LastLooksCounterweight";
 import { LastLooksTusk } from "./LastLooksTusk";
 import { LastLooksRope } from "./LastLooksRope";
 import { LastLooksRelief } from "./LastLooksRelief";
+import { LastLooksShutter } from "./LastLooksShutter";
+import { LastLooksGong } from "./LastLooksGong";
+import { LastLooksStoneTrack } from "./LastLooksStoneTrack";
+import { LastLooksGobiCarry, LastLooksTempleLift } from "./LastLooksRecovery";
+import { LastLooksOutlawConvoy } from "./LastLooksOutlawConvoy";
+import { LastLooksPreyHunt } from "./LastLooksPreyHunt";
 import { LastLooksHookImprint } from "./LastLooksHookImprint";
 
 export type { LastLooksSector };
 export function useLastLooksAvailable() { return useContext(LastLooksContext) !== null; }
 const quests = catalog as LookQuest[];
+const originalEncounters = new Map((originals as LookQuest[]).map(q => [q.id, q]));
 const sectorNames: Record<LastLooksSector, string> = {
   homeworld: "Monde natal", earth: "Terre", reserve: "Réserve", ship: "Vaisseau de clan",
   warp: "Warp", pit: "The PIT", clan: "Guerre des clans", temple: "Temple",
@@ -101,6 +109,12 @@ function FieldAction({ quest, phase, stepIndex, onAdvance, onObservation }: {
 }) {
   const step = quest.steps[stepIndex];
   const complete = () => onAdvance((["trail", "proof", "verdict"] as const)[stepIndex]);
+  if (quest.edition === 2) {
+    if (quest.id === "regard-05" && phase === "trail") return <LastLooksStoneTrack onTracked={complete} />;
+    if (quest.id === "regard-09" && phase === "proof") return <LastLooksGobiCarry onRecovered={complete} />;
+    if (quest.id === "regard-16" && phase === "proof") return <LastLooksTempleLift onRecovered={complete} />;
+    if (quest.id === "regard-33" && phase === "proof") return <LastLooksOutlawConvoy onSheltered={complete} />;
+  }
   switch (quest.id + "/" + phase) {
     case "regard-01/trail": return <LitterSignal onLocated={complete} />;
     case "regard-06/trail": return <LastLooksMirrorEvidence onIdentified={complete} />;
@@ -110,7 +124,9 @@ function FieldAction({ quest, phase, stepIndex, onAdvance, onObservation }: {
     case "regard-22/proof": return <LastLooksRelief onRelieved={complete} />;
     case "regard-23/lead": return <CompareTeeth onIdentified={complete} />;
     case "regard-26/trail": return <PaperLight onRead={complete} />;
+    case "regard-31/proof": return <LastLooksGong onHeard={complete} />;
     case "regard-37/trail": return <LastLooksCounterweight onFit={complete} />;
+    case "regard-38/proof": return <LastLooksShutter onSecured={complete} />;
     case "regard-39/trail": return <LastLooksRope onReached={complete} />;
   }
   return <div className={styles.choices}>{step.options.map((option, i) =>
@@ -130,7 +146,9 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
   const [message, setMessage] = useState("");
   const [replay, setReplay] = useState<number | null>(null);
   const [duelStarted, setDuelStarted] = useState(false);
-  const challenge = lastLookDuel(quest.id);
+  const [trackingPrey, setTrackingPrey] = useState(false);
+  const preyQuest = quest.edition === 2 && (quest.id === "regard-11" || quest.id === "regard-12") ? quest.id : undefined;
+  const challenge = lastLookDuel(quest.id, quest.edition);
   const duel = duelStarted ? challenge : undefined;
   useEffect(() => {
     const dialog = ref.current!;
@@ -193,19 +211,22 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
           {!archive && <FieldAction quest={quest} phase={phase!} stepIndex={stepIndex} onAdvance={change} onObservation={setMessage} />}
         </>}
         {phase === "verdict" && <><blockquote>{quest.dialogue[1]}</blockquote>
-          {!archive && (duel
+          {!archive && (preyQuest && trackingPrey
+            ? <LastLooksPreyHunt questId={preyQuest} onClaim={() => change("first-ending")} />
+            : duel
             ? <LastLooksDuel duel={duel} onClaim={index => change(index === 0 ? "first-ending" : "second-ending")} />
             : challenge?.challengeAction
             ? <button type="button" onClick={() => setDuelStarted(true)}>{challenge.challengeAction}</button>
             : <div className={styles.choices}>{quest.endings.map((e, i) =>
               <button type="button" key={e.action} onClick={() => {
-                if (challenge?.outcomes.some(outcome => outcome.ending === i)) setDuelStarted(true);
+                if (preyQuest && i === 0) setTrackingPrey(true);
+                else if (challenge?.outcomes.some(outcome => outcome.ending === i)) setDuelStarted(true);
                 else change(i === 0 ? "first-ending" : "second-ending");
               }}>{e.action}</button>)}</div>)}</>}
         {ending >= 0 && <><small>La chronique du clan garde ce geste</small><h3>{quest.endings[ending].action}</h3>
           <p>{quest.endings[ending].result}</p><p className={styles.clue}><small>Trace gardée au mémorial</small>{quest.endings[ending].reward}</p></>}
         {archive && ending < 0 && <p>Pour poursuivre, retrouvez la trace sur place · {quest.site}.</p>}
-        {knownFrames > 0 && !(phase === "verdict" && duel) && <button type="button" className={styles.replay} onClick={() => { setMessage(""); setReplay(0); }}>Revoir les fragments disponibles</button>}
+        {knownFrames > 0 && !(phase === "verdict" && (duel || trackingPrey)) && <button type="button" className={styles.replay} onClick={() => { setMessage(""); setReplay(0); }}>Revoir les fragments disponibles</button>}
         <p role="status" className={styles.response}>{message}</p>
       </>}
     </div>
@@ -216,10 +237,11 @@ function LookList({ rows, archive }: { rows: LookQuest[]; archive: boolean }) {
   const context = useContext(LastLooksContext);
   const [selected, setSelected] = useState("");
   const opener = useRef<HTMLButtonElement | null>(null);
-  const quest = rows.find(q => q.id === selected);
+  const visible = rows.map(q => encounterForSave(q, context?.ledger, originalEncounters));
+  const quest = visible.find(q => q.id === selected);
   if (!context || !rows.length) return null;
   return <div className={styles.list}>
-    {rows.map(q => <button type="button" className={styles.entry} key={q.id} onClick={e => { opener.current = e.currentTarget; setSelected(q.id); }}>
+    {visible.map(q => <button type="button" className={styles.entry} key={q.id} onClick={e => { opener.current = e.currentTarget; setSelected(q.id); }}>
       <strong>{q.title}</strong><small>{phaseLabel(context.ledger?.records[q.id])} · {q.site}</small>
     </button>)}
     {quest && <LookReader key={quest.id} quest={quest} archive={archive} onClose={() => {

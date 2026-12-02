@@ -10,7 +10,7 @@ export function LastLooksDuel({ duel, onClaim }: { duel: LookDuel; onClaim: (end
   const lastOpening = lastLookDuelOpening(state);
   const outcome = duel.outcomes.find(candidate => candidate.ending === state.ending);
   return <fieldset className={styles.signal}>
-    <legend>Défi devant témoins · {hunt.target}</legend><p>{hunt.rule}</p>
+    <legend>{duel.sceneLabel ?? "Défi devant témoins"} · {hunt.target}</legend><p>{hunt.rule}</p>
     <p>Endurance du chasseur · {state.playerHealth}/3 &nbsp; Adversaire · {state.targetHealth}/{hunt.vitality}</p>
     <p role="status">{state.lastEvent}</p>
     {state.phase === "duel" && <><p className={styles.clue}>{lastOpening ? duel.lastOpening : earthHuntCue(hunt, state)}</p>

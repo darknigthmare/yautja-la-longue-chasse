@@ -6,7 +6,7 @@ Gagner la colonne centrale du couloir et la voie de la salle. Après le rite, le
 
 **Temple · Descente des Contrepoids** · 18 à 25 min visées en scène complète. Ancre terrain `temple-0`. Identifiant de sauvegarde `regard-16`.
 
-**Découverte.** Dans le logement d’un contrepoids, tu trouves le masque d’Athal à l’envers. À la remontée de la cohorte, sa sangle pendait au seuil et sa dalle était vide. Urré a détaché la sangle pour dégager la prise du porteur suivant. Sek refuse qu’on la range avant d’avoir soulevé la marche.
+**Découverte.** Les porteurs ont regagné le seuil avec leur blessé. Sek revient seul. Athal, qui redescendait chercher sa sangle, manque à la file. Entre les traverses, Urré recueille son masque par le bord des tempes. Du fond du puits lui revient un bruit de bronze à chaque mouvement de la marche.
 
 **Porteur.** Athal, gardien de la descente.
 
@@ -14,74 +14,76 @@ Gagner la colonne centrale du couloir et la voie de la salle. Après le rite, le
 
 ### Ce que le masque a enregistré
 
-1. Les dalles descendent sous les porteurs. Dans le bronze poli d’un montant, l’optique d’Athal saisit la traverse d’une civière qui remonte à contre-sens.
-2. Athal grimpe dans le logement vide. Sa main accrochée au rebord descend avec lui. La civière monte d’une marche. Sek passe une sangle autour des montants.
-3. Le masque glisse à l’envers entre deux traverses. Son champ immobile garde le bout libre de la sangle et le seuil. La civière franchit la bande de lumière.
+1. Les talons du dernier porteur franchissent la bande de jour. Athal se retourne. Sa sangle pend sous la marche de service. Il pose le pied dessus. Dans le bronze poli se reflète Sek, déjà immobile de l’autre côté du seuil.
+2. Un bord du sabot de bronze se sépare sous la semelle d’Athal. Une écaille sombre puis un éclat clair plongent entre les traverses. La marche se dérobe. Sa main passe à côté du montant.
+3. La visière se coince à l’envers entre deux traverses. Une boucle de sangle tombe dans son champ. Après un choc sourd au fond du puits, le sabot cassé se balance encore devant l’objectif.
 
-**Indice au retrait du masque.** Depuis le seuil, tu peux voir le bronze du montant. Sek prend la traverse à l’épaule comme au retour du blessé. Urré garde la sangle à la main.
+**Indice au retrait du masque.** Urré retient la marche avec le frein de visite. La sangle d’Athal pend à portée de main. Derrière elle, la lumière du seuil s’arrête au bord d’un trou dans le sabot.
 
 ### Enquête et dénouements
 
-> Sek — Il est descendu. Regarde où monte la traverse du blessé.
+> Urré pose le masque dans tes mains. « Sek marchait devant lui. Il n’a pas vu ce qui a cédé. Regarde sous sa semelle. »
 
-**1. Redresser.** Le masque d’Athal a basculé entre les traverses. Sek te laisse tourner la visière. Sur quoi régler ton regard pour retrouver le haut de la marche ?
+**Manipulation jouable.** À deux avec Sek, monter le brancard par les treuils à crans. Le frein mord si le palier penche. Essayer le passage sur le fer cassé laisse le brancard sous garde. Reprendre un cran, remettre les traverses à hauteur puis engager le brancard dans la rainure du palier fixe.
 
-Option 1 | Option 2 | Option 3
---- | --- | ---
-Aligner les deux rangs de dalles | Maintenir le bord de la visière à plat | Faire pendre la sangle dans le même axe que sur le montant
-
-Preuve retenue · **Faire pendre la sangle dans le même axe que sur le montant**. Le segment libre de la sangle donne la verticale dans toutes les positions de l’objectif.
-
-- **Aligner les deux rangs de dalles.** Tu retournes l’image. Les deux rangs de dalles dessinent encore le même escalier.
-- **Maintenir le bord de la visière à plat.** La visière tourne avec le cadre. Son bord occupe toujours le bas de l’image.
-
-**2. Rejouer.** Pour vérifier le trajet avec une civière vide, où placer le lest d’essai ?
+**1. Retrouver le point de rupture.** Depuis le seuil, quelle surface rapprocher de l’éclat qui se détachait sous le pied d’Athal ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Sur le blessé figuré | Devant le seuil | Dans le logement occupé par Athal
+Le mors du frein qu’Urré vient de fermer | Le talon intact de Sek | Le bord du sabot suspendu sous la marche
 
-Preuve retenue · **Dans le logement occupé par Athal**. Le logement lesté descend et fait monter la marche opposée.
+Preuve retenue · **Le bord du sabot suspendu sous la marche**. Au bord du sabot, la moitié de la cassure est noircie, l’autre brille. Urré ramène le fragment pendu à la sangle. Les deux arêtes s’emboîtent. Sek était déjà au seuil lorsque le dernier pont de bronze a cédé sous le pied d’Athal.
 
-- **Sur le blessé figuré.** Le mannequin s’enfonce dans la toile. De l’autre côté de la grille, la marche ne bouge pas.
-- **Devant le seuil.** Le lest repose sur la dalle fixe du seuil. Sek garde tout le poids au bout des bras.
+- **Le mors du frein qu’Urré vient de fermer.** Le frein serre maintenant une roue entière. Ses deux mors portent le même poli ancien.
+- **Le talon intact de Sek.** Sek retourne le pied. Sa sandale porte de la poussière du seuil, aucune arête de bronze.
 
-**3. Reprendre la sangle.** Quel vestige indique où Sek a pris le relais pour soutenir la remontée ?
+**2. Atteindre la niche.** Sous la marche, un tour de sangle apparaît au bord de la niche de visite. Par où Sek peut-il rejoindre son gardien avec le brancard vide ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-La charnière repeinte | L’ancienne fissure du tympan | La gorge polie par la sangle sur les montants
+Par la trappe du palier fixe, du côté de la sangle | Dans le logement du contrepoids encore suspendu | Par la file des porteurs déjà au seuil
 
-Preuve retenue · **La gorge polie par la sangle sur les montants**. La gorge du bronze a exactement la largeur de la sangle de Sek.
+Preuve retenue · **Par la trappe du palier fixe, du côté de la sangle**. Depuis le palier fixe, tu passes le brancard à Sek. Dans la niche, il retrouve Athal, mort au pied de la marche tombée. Sa main tient encore le bout de la sangle. Sek étend le gardien sur la toile avec son masque et prend place dans le renfoncement, auprès du brancard.
 
-- **La charnière repeinte.** La peinture de la charnière couvre encore chaque arête. La sangle de Sek glisse dessus.
-- **L’ancienne fissure du tympan.** La corde passe bien en dessous de la fissure. En tirant dessus, Sek la ramène contre le montant.
+- **Dans le logement du contrepoids encore suspendu.** Le poids oscille encore derrière la grille. Entre lui et la niche, la paroi reste pleine.
+- **Par la file des porteurs déjà au seuil.** Du haut de la file, le bronze cache la niche. Urré te rend le brancard au bord du palier.
 
-> Urré tend la sangle entre ses griffes — La voici, sa place.
+**3. Remonter le gardien.** Les deux brins du treuil de visite répondent séparément. Garde la civière à plat devant la rainure pour soustraire son patin au rail cassé, puis remonte Athal jusqu’à Urré.
 
-**Issue 1 · Restituer sa garde à Athal.** Devant les porteurs, Urré raccroche la sangle d’Athal au montant du seuil. Son déplacement a permis le passage du blessé. Souvenir inscrit au mémorial · *Attache de garde d’Athal*.
+Option 1 | Option 2 | Option 3
+--- | --- | ---
+Relever les pieds seuls jusqu’au seuil | Accorder les deux brins et passer par la voie latérale | Traîner la toile sur la marche cassée
 
-**Issue 2 · Dédier la marche aux porteurs.** Sek passe une sangle neuve dans la gorge du bronze. Il attend que le porteur suivant en ait pris le poids pour ouvrir les doigts. La prochaine civière trouvera cette prise en haut de la marche. Souvenir inscrit au mémorial · *Nœud du porteur de retour*.
+Preuve retenue · **Accorder les deux brins et passer par la voie latérale**. La civière arrive à plat sur la dalle. Urré ramène Athal sous la lumière et tient sa toile pendant que Sek remonte par la trappe. L’écaille ancienne reste sur le palier. Au-dessus, la prochaine cohorte attend qu’Urré lui montre où passer.
+
+> Sek tend la sangle d’Athal à Urré. « Il était revenu la chercher. C’est moi qui lui avais dit où elle pendait. »
+
+**Issue 1 · Prendre la veille du puits avec Urré.** Sek emporte Athal et son masque chez les siens. Tu restes avec Urré. Elle laisse le sabot fendu sur la marche condamnée et conduit la prochaine cohorte au palier fixe. Le dernier novice te rend le poids du barrage de sa paume avant que tu puisses quitter la veille. Souvenir inscrit au mémorial · *Trace du sabot fendu gardée au seuil*.
+
+**Issue 2 · Partager avec Sek le portage jusqu’aux proches.** Urré ferme l’accès à la marche rompue. Tu reprends l’arrière de la civière avec Sek. Chez les proches d’Athal, Sek remet le masque au frère d’Athal. Quand on lui demande quand il l’a vu vivant pour la dernière fois, il désigne dans le reflet son propre talon déjà posé sur le seuil. Souvenir inscrit au mémorial · *Retour d’Athal par le palier fixe*.
 
 ### Mise en scène et production
 
-**Décor.** Escalier de bronze brut, puits vertical visible à travers une grille, bande de lumière au seuil supérieur.
+**Décor.** Trois crans de visite courent du fond du puits au palier fixe. Au premier, la traverse latérale mène derrière le rail saillant. La marche rompue et son logement de contrepoids restent à l’écart de la voie du brancard.
 
 **Accessoires à placer**
 
-- Logement de contrepoids
-- Civière à traverse basse
-- Montant poli
-- Lest d’essai
+- Sabot de marche portant une fracture sombre et une lèvre claire
+- Sangle de garde accrochée à l’écaille
+- Biomasque retourné entre deux traverses
+- Brancard de visite à deux brins et deux patins
+- Niche latérale au premier cran
 
 **Animations à produire**
 
-- Inverser lentement la vue jusqu’à ce que la sangle pende vers le bas
-- Faire monter une marche tandis que le gardien fléchit les genoux
+- Faire passer le dernier talon sur le seuil avant le demi-tour d’Athal
+- Détacher l’écaille sous sa semelle, basculer l’optique et maintenir la fracture dans le champ inversé
+- Envelopper Athal dans la toile de visite et poser son masque avec lui
+- Faire pencher le brancard d’un cran, déplacer les deux patins ensemble devant la niche, puis relever la toile à plat jusqu’aux mains d’Urré
 
-**Partition sonore.** Claquement du cran sous chaque pas et glissement doux de la civière en sens opposé.
+**Partition sonore.** L’écaille frappe deux traverses avant le choc au fond du puits. Plus tard, un cran mat répond à chaque brin du treuil. La toile frotte dès que le brancard se met de biais.
 
-**Prochaine scène de terrain.** Faire jouer la descente du lest en même temps que la montée de la civière. Tester la lecture normale puis la visière retournée avec la même sangle.
+**Prochaine scène de terrain.** Animer l’écaille ancienne et la fracture neuve au moment où le sabot cède. À la remontée, faire mordre le frein sur un palier de biais. Relier le poids sur le rail fixe au moment où Urré reprend la civière.
 
 ## 17 · L’œuf de pierre
 
@@ -345,6 +347,8 @@ Preuve retenue · **La cicatrice en croissant sur son pouce**. Rhi tourne son po
 
 > Nemra — Nous en comptions toujours trois.
 
+**Manipulation jouable.** Tenir le volet du retour avec Nemra tandis que la cohorte recule. Observer ce qui pousse la grille et confirmer le passage du dernier pisteur avant de remettre la garde.
+
 **1. Inspecter.** Quelle coque mérite un second passage de la lampe ?
 
 Option 1 | Option 2 | Option 3
@@ -367,16 +371,13 @@ Preuve retenue · **La résine fraîche sous l’empreinte**. La résine file ju
 - **La marque de pas du pisteur.** Oth pose son pied dans la trace de sa relève et la résine luit encore plus loin.
 - **La chaîne tombant du plafond.** La chaîne s’arrête à son dernier maillon, au-dessus des dalles sèches.
 
-**3. Contenir.** Quel passage conserver fermé pendant que Nemra recompte les alvéoles ?
+**3. Contenir.** Le volet fléchit sous une traction. Nemra garde les mains au verrou. À tes pieds, Shedra avait laissé une traverse sur pivot. Fais-la porter où le métal plie, le temps que les jeunes puis Oth puissent se retirer.
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le retour aux quatre traces | La galerie principale des chaînes | Le volet d’entrée de la cohorte
+Étayer le côté qui plie, puis couvrir le passage | Étayer le montant qui reste droit | Appeler la cohorte avant que la traverse porte
 
-Preuve retenue · **Le retour aux quatre traces**. Un coup répond derrière le retour fermé. Nemra retire la cohorte du tronçon et maintient la grille close. Oth relève les quatre traces du côté de la sentinelle.
-
-- **La galerie principale des chaînes.** Depuis la galerie des chaînes, Oth entend le choc venir du passage que Shedra avait fermé.
-- **Le volet d’entrée de la cohorte.** Nemra garde les aspirants en retrait et montre les quatre marques au volet opposé.
+Preuve retenue · **Étayer le côté qui plie, puis couvrir le passage**. Deux tractions successives ont fait plier le volet fermé. Oth passe le coude avec le relevé des quatre marques. Quand le métal revient à sa place, Nemra engage le verrou à fond. Au-delà de la tôle, le passage reste dans l’ombre.
 
 > À l’abri du volet refermé, Oth passe la lampe à la relève. Nemra, toujours au verrou, attend que le dernier pisteur ait gagné la salle de veille.
 
@@ -393,16 +394,18 @@ Preuve retenue · **Le retour aux quatre traces**. Un coup répond derrière le 
 - Masque dans une main desséchée
 - Empreinte plate de coque sur résine
 - Volet de retour à quatre marques
+- Traverse sur pivot au revers du volet, côté gardé
 
 **Animations à produire**
 
 - Balayer trois coques à la lampe
 - Incliner la tête en gardant l’axe du seuil
 - Abaisser le volet avant l’impact
+- Déformer le bord côté chaînes, puis côté dalle. Faire porter la traverse au nouvel appui et retirer en deux temps les silhouettes de la cohorte
 
-**Partition sonore.** Claquements de chaînes en phase, frottement humide hors champ puis choc derrière le volet.
+**Partition sonore.** Claquements de chaînes en phase, frottement humide hors champ puis choc derrière le volet. Le cliquetis des chaînes cède à un frottement au ras de la dalle. Chaque déplacement de la tôle reste visible dans la lumière.
 
-**Prochaine scène de terrain.** Faire osciller deux ombres avec les chaînes et coller la troisième au mur. Suivre la résine jusqu’aux quatre traces depuis le côté gardé. Le coup peut ébranler le volet scellé, l’organisme reste hors champ. Montrer aux novices les vues conservées de la veille.
+**Prochaine scène de terrain.** Placer la cohorte du côté de la veille et garder le battant entre elle et le danger. Les vibrations, le jour sous la grille et la position des retardataires doivent rester lisibles sans son.
 
 ## 39 · L’ancre qui rend la corde
 

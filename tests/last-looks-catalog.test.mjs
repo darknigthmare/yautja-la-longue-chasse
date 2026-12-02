@@ -26,7 +26,7 @@ test("chaque découverte a son texte, sa durée, ses deux issues et son inventai
 });
 
 test("chaque fausse piste jouable renvoie son propre constat et laisse la preuve ouverte", () => {
-  const manipulations = new Set(["01/2", "06/2", "07/1", "08/3", "15/2", "22/3", "23/1", "26/2", "37/2", "39/2"]);
+  const manipulations = new Set(["05/2", "09/3", "16/3", "31/3", "33/3", "38/3", "01/2", "06/2", "07/1", "08/3", "15/2", "22/3", "23/1", "26/2", "37/2", "39/2"]);
   const observations = new Set();
   for (const q of catalog) {
     q.steps.forEach((step, index) => {
@@ -43,7 +43,7 @@ test("chaque fausse piste jouable renvoie son propre constat et laisse la preuve
       });
     });
   }
-  assert.equal(observations.size, 220);
+  assert.equal(observations.size, 2 * (catalog.length * 3 - manipulations.size));
 });
 
 for (const quest of catalog) {
@@ -95,5 +95,21 @@ test("chaque fiche de production restitue les plans, actes et issues du même po
       ...q.steps.flatMap(step => [step.goal, step.options.join(" | "), step.feedback, ...(step.reactions ?? []).filter(Boolean)]),
       ...q.endings.flatMap(ending => [ending.action, ending.result, ending.reward]), ...q.props, ...q.animation];
     for (const line of lines) assert.ok(section.includes(line), q.id + " · " + line);
+  }
+});
+
+test("un porteur déjà découvert garde ses propres fragments et dénouements dans les deux lecteurs", async () => {
+  const { encounterForSave } = await import("../app/game/systems/lastLooks.ts");
+  const originals = JSON.parse(readFileSync("app/game/data/lastLooksOriginal.json", "utf8"));
+  const originalById = new Map(originals.map(q => [q.id, q]));
+  assert.deepEqual(originals.map(q => q.id), catalog.filter(q => q.edition === 2).map(q => q.id));
+  for (const quest of catalog) {
+    const legacy = originalById.get(quest.id) ?? quest;
+    for (const phase of ["held", "second-frame", "trail", "verdict", "first-ending", "second-ending"]) {
+      assert.equal(encounterForSave(quest, { version: 1, records: { [quest.id]: phase } }, originalById), legacy);
+    }
+    const started = advanceLook(undefined, { id: quest.id, to: "held" });
+    assert.equal(started.editions?.[quest.id], quest.edition);
+    assert.equal(encounterForSave(quest, started, originalById), quest);
   }
 });

@@ -136,7 +136,7 @@ Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Yéka p
 - **Mesurer l’ombre des arches.** L’ombre a déjà raccourci pendant ta descente. L’encoche de Yéka reste à hauteur d’eau.
 - **Compter les jarres du marché.** Les jarres arrivent aux arches par plusieurs marches. Depuis le marché, leur nombre ne dit rien de la cuve qui les a remplies.
 
-> Orr — Ma gourde s’est remplie cette nuit-là. Sous les arches, on n’a jamais vu sa main sur la vanne.
+> Orr reçoit sur l’épaule le poids de Dhek que tu viens de dégager. Yéka reprend la chaîne. À deux, vous ramenez son maître jusqu’au crochet où sa gourde attend encore.
 
 **Issue 1 · Graver le niveau de la dérivation.** Tu reportes les deux niveaux sur la margelle. Orr y suspend sa gourde à la marque de Dhek. Les porteurs des arches y suspendent les leurs avant le prochain départ. Souvenir inscrit au mémorial · *Empreinte des deux lignes d’eau*.
 
@@ -322,82 +322,84 @@ Preuve retenue · **Les deux anneaux de flanc à même hauteur**. Les lignes bla
 
 **Prochaine scène de terrain.** Montrer la flottaison d’une coque retournée en coupe, poser les deux élingues, puis vérifier que la poche d’air reste au-dessus de l’eau.
 
-## 05 · Une pierre à son nom
+## 05 · La griffe restée dans la pierre
 
 **Ruines de la Première Cité · Voie des Stèles** · 21 à 28 min visées en scène complète. Ancre terrain `first-city-ruins:passage`. Identifiant de sauvegarde `regard-05`.
 
-**Découverte.** Un masque sans corps cale une stèle inclinée. À la veillée des tailleurs, quelqu’un a porté le nom de Serr parmi les morts en le lisant sur cette pierre. Tésha ramène son burin et te demande de regarder le dernier trait avant de prononcer son nom.
+**Découverte.** Au pied des stèles, Tésha tient sur ses genoux le corps de Serr. Elle dégrafe le masque de son frère et te le tend. La spalière gauche est ouverte. Entre les lèvres du bronze, quelque chose de noir a cassé net. Oren, qui gardait la sentinelle, a vu Serr entrer seul. Il ignore ce qui est ressorti de l’autre côté.
 
-**Porteur.** Serr, releveur des Archives Scellées.
+**Porteur.** Serr, pisteur des Conservateurs des Anciennes Pierres.
 
-**Témoins et protagonistes.** Tésha, sœur de Serr · Oren, gardien de la sentinelle.
+**Témoins et protagonistes.** Tésha, sœur et ancienne compagne de chasse de Serr · Oren, gardien de la sentinelle · Rôdeur des ruines, adulte à la griffe extérieure brisée.
 
 ### Ce que le masque a enregistré
 
-1. La main de Serr chasse la poussière du joint de réparation. Son burin revient à rebours pour fermer le dernier trait d’une marque déjà presque entière. Des éclats frais sautent dans le bas de la visière.
-2. Une sentinelle balaye la stèle, toujours à la même hauteur. Serr couche son masque sur le socle, l’objectif tourné vers un joint clair.
-3. À travers le joint, une main pousse une tablette de chantier. Le revers porte le même nom, suivi d’un pictogramme de maçon.
+1. Une pierre roule seule entre les socles. Serr lève le regard au-dessus de sa course. Quatre griffes noires se referment sur sa spalière gauche. Dans le bas de la visière, la pointe extérieure casse entre deux plaques de bronze.
+2. La bête traverse le rai de la sentinelle. Elle repose la même patte dans la poussière. Trois sillons profonds et une amorce de quatrième marquent son passage. La lance de Serr heurte le socle et lui échappe.
+3. Le regard retombe sur le joint blanc, à hauteur du sol. Le rai passe une fois sur la hampe. Un souffle rauque décroît vers les Pierres Levées. La visière reste immobile quand le rai revient.
 
-**Indice au retrait du masque.** Tésha chasse la poussière du joint avec le dos du burin. La ligne du nom disparaît à l’endroit où deux pierres se touchent.
+**Indice au retrait du masque.** La poussière du socle est encore humide du sang de Serr. Une pierre dévale le joint à quelques pas de Tésha. Elle attend, lance basse, que cesse le roulement.
 
 ### Enquête et dénouements
 
-> Tésha — Il inversait son dernier trait. Même tout petit il le faisait déjà.
+> Tésha — Mon frère se retournait toujours au premier caillou. Cette fois, je veux voir ce qui vient après.
 
-**1. Comparer.** Tésha cale son burin au bout de la ligne effacée. Qu’est-ce que tu peux lui présenter contre le joint pour en retrouver le tracé ?
+**Manipulation jouable.** Orienter le masque depuis le socle. Laisser le rai éclairer le caillou puis la patte sur la dalle des Pierres Levées. Après le retour de la lance, entrer à deux dans la passe. À la dernière charge, le joueur peut prendre la bête ou tenir sa ligne pour Tésha.
 
-Option 1 | Option 2 | Option 3
---- | --- | ---
-Retourner la tablette de chantier contre le joint | Chercher la ligne dans le casque de la sentinelle | Suivre le trait jusqu’au fanion du camp
-
-Preuve retenue · **Retourner la tablette de chantier contre le joint**. L’empreinte est lisible en raccordant les deux lignes au joint.
-
-- **Chercher la ligne dans le casque de la sentinelle.** Le casque renvoie le faisceau de la sentinelle. Son métal poli ne garde aucune empreinte du joint.
-- **Suivre le trait jusqu’au fanion du camp.** Le vent retourne librement le fanion. Les deux traits effacés se rejoignaient sur un relief rigide.
-
-**2. Approcher.** Le balayage rase le sommet du socle à hauteur fixe. Par où ramener la tablette sans déplacer la stèle ?
+**1. Rejoindre la voie basse.** Deux pistes partent du corps. Oren s’est approché à pied pour ramener Serr. Où rechercher ce qui s’est dégagé de sa spalière ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Par le joint au pied de la pierre | Sur la crête du monument | Devant l’œil de la sentinelle
+Suivre les pas de retour d’Oren | Remonter les sillons qui quittent le joint blanc | Descendre avec le caillou qui roule
 
-Preuve retenue · **Par le joint au pied de la pierre**. Le joint reste en contrebas du faisceau sur toute la longueur du cycle.
+Preuve retenue · **Remonter les sillons qui quittent le joint blanc**. Dans le joint blanc, trois traits profonds se prolongent au-delà des pas d’Oren. Le quatrième s’interrompt presque aussitôt. La piste disparaît au pied du socle balayé par la lumière.
 
-- **Sur la crête du monument.** La lueur de balayage parcourt la crête d’un bout à l’autre. Le bord de la tablette reste sous la pierre.
-- **Devant l’œil de la sentinelle.** L’œil passe devant ta main à chaque cycle. Du côté du joint, un angle de la tablette dépasse sous sa ligne.
+- **Suivre les pas de retour d’Oren.** Les sandales ont écrasé le bord des sillons au retour. Oren te montre sa propre semelle.
+- **Descendre avec le caillou qui roule.** Le gravier arrive dans un creux rempli de cailloux. Aucun d’eux n’a déplacé la poussière au-delà.
 
-**3. Lire.** Tésha attend devant la pierre. Quelle part du parcours de Serr peux-tu lui rapporter d’après l’inscription et le masque ?
+**2. Prendre le passage dans la visière.** Depuis l’abri du socle, oriente ton masque. Le premier bruit fait rouler la pierre. Attends le passage de la patte pour voir de quel côté repart le rôdeur.
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Serr a signé la réparation de son vivant | Serr repose sous le socle | Le gardien a assisté à sa mort
+Le gravier sous la pente | La colonne où oscille la lampe | La dalle où le quatrième sillon avorte
 
-Preuve retenue · **Serr a signé la réparation de son vivant**. Le pictogramme de maçon prolonge la marque sur le tirage. Tésha reconnaît dans le dernier coup de burin le retour du poignet de son frère. Après le passage de la sentinelle, l’optique reste au pied du socle.
+Preuve retenue · **La dalle où le quatrième sillon avorte**. Dans la poussière de la dalle, trois sillons s’ouvrent et le quatrième s’arrête court. Ils s’orientent vers les Pierres Levées. Tésha aperçoit la patte se dérober derrière la dernière stèle.
 
-- **Serr repose sous le socle.** Le socle livre une tablette et de la poussière de taille. Rien dans ce que Tésha peut toucher ici n’établit que son frère y repose.
-- **Le gardien a assisté à sa mort.** Dans le dernier plan, la sentinelle balaie la pierre. Ni la mort de Serr ni un témoin de cette mort n’entrent dans le champ.
+**3. Rendre sa lance à Serr.** La bête est passée derrière les pierres. La lance de Serr repose au pied du joint. Tésha porte déjà la sienne. À qui confier celle de son frère avant de reprendre ensemble sa chasse ?
 
-> Oren — J’ai pris la signature du bâtisseur pour le nom d’un mort.
+Option 1 | Option 2 | Option 3
+--- | --- | ---
+La glisser dans les liens de retour de Serr | La suspendre à la place d’une prise | La laisser à l’endroit où le gravier s’arrête
 
-**Issue 1 · Effacer la mention funéraire.** Tésha ôte le nom de Serr du chant des morts. Elle reprend son burin et part du dernier socle qu’il a touché pour suivre sa trace. Souvenir inscrit au mémorial · *Dernier trait de Serr*.
+Preuve retenue · **La glisser dans les liens de retour de Serr**. Oren serre la hampe dans la toile de Serr et garde le mort derrière le socle. Tu rattrapes Tésha. À la lisière des pierres, la patte amputée de sa pointe se pose à nouveau en pleine lumière.
 
-**Issue 2 · Restituer le crédit de l’ouvrage.** Oren pose le tirage à la hauteur de la main qui a repris le joint. Les tailleurs peuvent y lire la marque de Serr au travail. Tésha emporte le masque. Souvenir inscrit au mémorial · *Estampage du tailleur de pierre*.
+- **La suspendre à la place d’une prise.** Oren a étendu la toile de retour. Aucun chasseur ne s’est encore mesuré à la bête depuis la mort de Serr.
+- **La laisser à l’endroit où le gravier s’arrête.** Au creux de la pente, les cailloux recouvrent déjà la marque du talon de la lance.
+
+> Tésha prend place à l’autre bout de la passe pendant qu’Oren ramène Serr derrière la stèle. Elle te laisse voir la pointe de sa lance. Le rôdeur revient de lui-même dans l’ouverture.
+
+**Issue 1 · Répondre à la dernière charge du rôdeur.** Le rôdeur tombe au bout de ta passe, devant Tésha. Elle ramène son frère avec sa lance. Aux Conservateurs, elle montre d’abord le fragment resté dans la spalière de Serr. Tu montres ensuite ta prise. Les deux chasses ont chacune leur témoin. Souvenir inscrit au mémorial · *Empreinte de la patte rapportée avec la prise*.
+
+**Issue 2 · Tenir la passe pour Tésha.** Tu soutiens la dernière passe. Tésha rejoint le rôdeur à découvert et l’abat avec sa propre lance. Elle prend une griffe à la bête qu’elle a affrontée. Près de Serr, tu lui rends le masque. Au retour elle dit qui a tenu la passe pour elle. Souvenir inscrit au mémorial · *Marque de la chasse partagée avec Tésha*.
 
 ### Mise en scène et production
 
-**Décor.** Socles séparés des tombes, lumière rasante sur inscription et cible de balayage.
+**Décor.** Voie des Stèles des Ruines de la Première Cité. La pente de gravier et le joint blanc mènent au socle, puis à une passe entre les Pierres Levées.
 
 **Accessoires à placer**
 
-- Stèle en deux pièces
-- Tablette moulée en négatif
-- Bras de sentinelle
+- Spalière de Serr avec la pointe noire prisonnière
+- Lance et toile de retour de Serr
+- Dalle poudreuse à quatre sillons inégaux
+- Rai mobile de la sentinelle entre les stèles
 
 **Animations à produire**
 
-- Faire passer le faisceau sur le joint sans éblouissement plein écran
-- Tésha retourne l’estampage et raccorde la ligne du doigt
+- Faire rouler une pierre avant l’entrée de la patte dans le champ
+- Distinguer la patte qui repousse la poussière de la pierre qui descend la pente
+- Oren noue la hampe dans la toile pendant que les deux pisteurs prennent position
+- Animer la dernière charge et ses deux résolutions, Tésha gardant sa propre lance
 
-**Partition sonore.** Frottement de papier minéral, cliquet de la sentinelle, voix du gardien éteinte par le retour du bras.
+**Partition sonore.** Roulement sec au premier passage, frottement de patte au second. Le souffle repart vers les pierres. Chaque bruit a son équivalent écrit et visible.
 
-**Prochaine scène de terrain.** Éclairer le joint en lumière rasante pour rendre lisibles le dernier coup de burin à rebours et les éclats frais. Après la dépose du masque, garder le joint dans le champ pendant le passage de la sentinelle. Sur le tirage au revers, raccorder le nom au pictogramme de maçon.
+**Prochaine scène de terrain.** Animer séparément la pierre roulée, la griffe brisée et l’ombre du rôdeur. Tésha voit le dernier assaut. Pour la seconde fin, laisser sa propre lance porter le dernier coup tandis que le joueur tient la passe. Le corps de Serr demeure sous la garde d’Oren.

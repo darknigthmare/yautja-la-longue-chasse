@@ -57,7 +57,7 @@ Preuve retenue · **La caisse cerclée de laiton**. Le laiton du cerclage renvoy
 - **Le coffre à quatre broches.** Elya passe le doigt sur les quatre broches. Aucun cerclage ne fait le tour de ce coffre.
 - **L’étui plat à corde rouge.** La corde rouge fléchit sous la griffe. Dans le reflet du dernier plan, la bande qui borde la caisse reste rigide.
 
-> Elya — Sa griffe s’accrochait dans la fente du crâne. Elle m’a fait tenir l’étoffe bien à plat.
+> Elya déplie l’étoffe en gardant la marque de chasse au-dessus du crâne. Dru a déjà tendu son propre lien. Quand il reconnaît le signe du premier porteur, il replie le lien vide et lui fait place.
 
 **Issue 1 · Rejoindre le masque à la dépouille.** Dru replace le crâne sur son étoffe, marque du premier porteur en vue. Elya porte le masque aux proches de Niath pour leur veillée. Souvenir inscrit au mémorial · *Ruban de veille de Niath*.
 
@@ -454,7 +454,7 @@ Preuve retenue · **Les trois étoiles blanches**. L’arc se referme autour d�
 - **Les deux bords du verre.** Les bords se superposent même quand Kir fait tourner la carte dessous. L’arc prend une autre direction.
 - **Le point orangé et son reflet.** Yedra incline la visière. Les deux lueurs orangées suivent le verre sans accrocher un seul repère du ciel.
 
-**3. Transmettre.** Quelle adresse Velh a-t-il touchée avant la coupure ?
+**3. Transmettre.** Sur le dernier plan, la griffe de Velh quitte les étoiles et se pose sur une balise de l’arc. Quel poste rappeler depuis la table pour que les pilotes puissent reprendre sa veille ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---

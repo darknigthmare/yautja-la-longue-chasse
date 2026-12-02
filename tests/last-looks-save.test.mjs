@@ -173,3 +173,25 @@ test("un journal illisible ou plus récent ne remplace jamais la campagne à l'i
     assert.deepEqual([...storage.bytes], before);
   }
 });
+
+test("la chronique garde l’édition de chaque rencontre au retour, à l’import et entre deux onglets", () => {
+  const old = { ...defaultSave(owner), lastLooks: { version: 1, records: { "regard-11": "trail", "regard-36": "second-ending" } } };
+  const storage = tab();
+  const imported = importSaveWithStatus(exportSave(old), storage, key);
+  assert.equal(imported.persisted, true);
+  const resumed = applyAction(storage, imported.save, { id: "regard-11", from: "trail", to: "proof" });
+  const started = applyAction(storage, resumed, { id: "regard-12", to: "held" });
+  const later = applyAction(storage, started, { id: "regard-12", from: "held", to: "first-frame" });
+  const saved = loadSaveWithStatus(storage, key).save;
+  assert.deepEqual(saved.lastLooks, later.lastLooks);
+  assert.deepEqual(parseSaveImport(exportSave(saved)).save.lastLooks.editions, { "regard-12": 2 });
+  for (const editions of [undefined, { "regard-11": 2, "regard-12": 2 }]) {
+    const forged = { ...saved, lastLooks: { version: 1, records: saved.lastLooks.records, ...(editions && { editions }) } };
+    assert.equal(writeSaveWithStatus(forged, storage, key).failure, "save-conflict");
+  }
+  for (const editions of [{ "regard-12": 3 }, { "regard-10": 2 }, { "regard-33": 2 }]) {
+    const forged = { ...saved, lastLooks: { ...saved.lastLooks, editions } };
+    assert.equal(parseSaveImport(JSON.stringify(forged)).failure, "invalid-save");
+  }
+  assert.deepEqual(loadSaveWithStatus(storage, key).save.lastLooks, saved.lastLooks);
+});

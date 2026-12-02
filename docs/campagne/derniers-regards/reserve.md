@@ -2,166 +2,175 @@
 
 Atteindre le milieu du secteur de la grande traque. Au signal de biomasque, ouvrir le carnet pendant que la chasse est suspendue. [Chapitre et règles de reprise](README.md)
 
-## 11 · Le parachute recousu
+## 11 · La lame aux trois trous
 
 **Vharuun · Jungle des Parachutes** · 19 à 28 min visées en scène complète. Ancre terrain `Jungle des Parachutes`. Identifiant de sauvegarde `regard-11`.
 
-**Découverte.** Une voile entoure le corps de Valek. Son second Urkev a trouvé du fil humain dans le harnais et croit que quelqu’un a préparé sa chute. Avant qu’il ne suive les traces de la couturière, tu détaches le masque resté au mort.
+**Découverte.** Valek gît dans une voile au pied de la fourche des largages. Son second Urkev ramasse un bout de fil rouge sur la sangle. Sous les branches, une humaine remet du même fil dans son aiguille. Urkev tourne déjà la tête vers elle. Tu lui fais tenir la voile pendant que tu retires le biomasque du mort.
 
 **Porteur.** Valek, surveillant de largage.
 
-**Témoins et protagonistes.** Maï, couturière parmi les captifs adultes · Urkev, second yautja de Valek.
+**Témoins et protagonistes.** Maï, couturière parmi les captifs adultes · Urkev, second yautja de Valek · Enna, combattante adulte évadée de Vharuun.
 
 ### Ce que le masque a enregistré
 
-1. Le regard de Valek oscille entre deux voiles. Il tient d’une main la sangle de la voile suspendue à l’envers. Trois trous vides s’ouvrent sur la déchirure de son bord.
-2. La femme noue sa propre suspente à la branche. Puis elle se hisse au niveau de Valek et reprend sa sangle avec le fil de sa manche. Trois points rouges se tendent dans le champ du masque.
-3. Valek pousse vers la femme un paquet ouvert sur une ration humaine. Elle le coince dans la fourche près d’eux. Un cliquetis fait tourner Valek vers son autre épaule. Le crochet tombe de cette suspente dans le paquet ouvert. La branche monte au-dessus de la visière.
+1. Les bottes d’une humaine quittent le sol à hauteur de la visière. Elle grimpe sur la fourche et tire une lame percée de trois trous. En contrebas, une autre main ferme trois points rouges dans la suspente de la voile. Valek passe devant la couturière et rejoint la femme armée.
+2. La femme à la lame met sa main libre à plat contre la branche. Valek y pose la sienne. Elle recule jusqu’à l’autre bout de la fourche. Il fait jaillir ses lames. Les trois trous passent devant la lentille sur le premier choc.
+3. La toile revient dans le champ. Une seconde, les trois trous se découpent sur son tissu clair. La lame frappe sous le bord du plastron de Valek. Son sang éclabousse la couture rouge encore tendue. La visière tombe avec lui et se tourne vers le ciel.
 
-**Indice au retrait du masque.** Le harnais de Valek pend à hauteur de griffe. Urkev tend l’oreille vers les captifs. Tu peux encore examiner la toile avant qu’il parte sur leurs traces.
+**Indice au retrait du masque.** Urkev a la suspente d’une main et le fil dans l’autre. Une goutte verte sèche à cheval sur deux des points rouges. Dans les branches, une toile se gonfle, puis retombe.
 
 ### Enquête et dénouements
 
-> Maï, aux captifs en contrebas — Le fil a tenu. C’est l’autre côté que j’ai entendu lâcher.
+> Urkev referme le poing sur le fil. « Elle a touché son harnais. » À ses pieds, la main de Valek serre encore sa propre sangle.
 
-**1. Inspecter.** Urkev t’attend au pied des suspentes. Sur quelle toile lui montrer que le fil a porté la charge ?
+**Manipulation jouable.** Après l’acceptation du défi, passer le vide au retour de la voile haute ou de la voile basse. Elles atteignent la fourche à des moments différents. Un saut manqué ramène à la suspente. Soutenir ensuite les passes d’Enna jusqu’au moment où sa lame revient. Le joueur peut aussi reconnaître sa première victoire et repartir avec Valek.
 
-Option 1 | Option 2 | Option 3
---- | --- | ---
-Déplier la housse du paquet | Étendre la voile sans fil au sol | Suivre du pouce les trois coutures tendues
-
-Preuve retenue · **Suivre du pouce les trois coutures tendues**. Les trois points rouges portent encore l’empreinte d’un pli sous charge.
-
-- **Déplier la housse du paquet.** La housse pend souple autour du paquet. Ses bords ne montrent aucun pli tiré par un harnais.
-- **Étendre la voile sans fil au sol.** La toile au sol est entière. Les trois ouvertures de la reprise ne se retrouvent nulle part sur son bord.
-
-**2. Retrouver.** Réunis les deux côtés du harnais. Quand Valek est tombé, Maï a lâché le paquet de vivres. Où rechercher le paquet aperçu dans la fourche ?
+**1. Mettre la voile en charge.** Urkev tire sur le fil de Maï. La boucle du harnais est encore fermée. Où faire porter le poids pour voir si la couture a cédé avant la chute ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Au sommet derrière Valek | Sur le promontoire voisin | Sur les branches sous sa position
+Tendre la corde du paquet de Maï | Soulever le bord recousu par sa boucle | Ouvrir la voile libre au vent
 
-Preuve retenue · **Sur les branches sous sa position**. Le paquet s’est pris dans la branche juste sous la fourche. Quand Maï se hisse jusqu’au tissu, le métal roule encore dans le pli.
+Preuve retenue · **Soulever le bord recousu par sa boucle**. Au poids du harnais, les trois points tiennent. Le sang s’est posé sur le fil déjà serré. Urkev ouvre les doigts. Maï y reprend le bout de fil. Elle indique du menton la fourche au-dessus du lieu de la chute.
 
-- **Au sommet derrière Valek.** Le paquet quitte les mains de Maï sous la fourche. Le sommet est au-dessus du dernier point où il touche la branche.
-- **Sur le promontoire voisin.** Une trouée sépare le promontoire de l’arbre. Sur la branche au-dessous de la fourche, un bout de tissu pend contre l’écorce.
+- **Tendre la corde du paquet de Maï.** Le paquet monte seul. La sangle de Valek reste sur le sol.
+- **Ouvrir la voile libre au vent.** Le vent gonfle la voile libre. Dans ta main, le bord taché reste mou.
 
-**3. Éprouver.** Maï dépose le paquet au pied de la voile et en soulève un coin du bout de son aiguille. Quelle pièce Urkev peut-il rapprocher de l’attache restée libre de l’autre côté du harnais ?
+**2. Reprendre la piste en hauteur.** Du pied de la fourche, trois silhouettes passent derrière les voiles. Au vent, chacune apparaît un instant à contre-jour. Que cherches-tu au passage de la toile claire ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le dé de couture de Maï | Une chute de fil rouge | Le mousqueton ouvert de l’autre suspente
+Le bout rouge d’une manche | Les trois points de la voile | Les trois jours alignés dans une lame
 
-Preuve retenue · **Le mousqueton ouvert de l’autre suspente**. Le mousqueton ouvert s’ajuste à la boucle libre de l’autre suspente. Urkev rend le fil rouge à Maï. La toile qu’elle a réparée a tenu.
+Preuve retenue · **Les trois jours alignés dans une lame**. Trois jours découpent la même ligne qu’au dernier assaut de Valek. La femme porte toujours sa lame. Du pied de l’arbre, Maï l’appelle « Enna ! ». Elle se retourne et attend que les derniers évadés aient passé la fourche.
 
-- **Le dé de couture de Maï.** Le dé couvre le bout du pouce de Maï. L’attache libre du harnais garde la courbe d’un crochet.
-- **Une chute de fil rouge.** Le morceau de fil a le même rouge que la reprise. Sur la sangle, les trois points se tendent encore ensemble.
+- **Le bout rouge d’une manche.** Maï porte la même couleur et reste avec son paquet. Plusieurs manches ont été coupées dans cette toile.
+- **Les trois points de la voile.** Les points suivent la toile quand la branche revient vide.
 
-> Urkev — Elle pouvait descendre sans lui. Regarde où elle a noué sa corde avant de remonter.
+**3. Lire sa réponse.** Urkev garde le corps sous la voile. Toi seul remontes jusqu’à la branche où Valek avait posé sa main. Comment reprendre contact sans engager les évadés qui s’en vont ?
 
-**Issue 1 · Rendre le paquet à Maï.** Tu déposes le paquet au pied de l’arbre et laisses Maï le reprendre. Urkev voit les trois points porter encore le poids du harnais. Il tourne le dos à la piste de la couturière et rentre avec le masque et le corps de Valek. Souvenir inscrit au mémorial · *Trois points rouges du harnais*.
+Option 1 | Option 2 | Option 3
+--- | --- | ---
+Poser ta paume en vue sur la branche de Valek | Faire sonner la boucle près de Maï | Suivre le paquet sur la piste des évadés
 
-**Issue 2 · Remettre la voile au surveillant.** Urkev étend la voile entre les racines. Maï lui montre le pli qui reste ferme sous la charge, puis repart avec son fil. Vous remontez Valek dans sa voile, le masque contre sa poitrine. Au prochain largage, Urkev remplace le crochet et éprouve les deux suspentes. Souvenir inscrit au mémorial · *Chute de la voile aux trois points*.
+Preuve retenue · **Poser ta paume en vue sur la branche de Valek**. Enna te voit poser la paume. Elle reprend son propre appui au bout de la branche et lève sa lame à trois trous devant ton masque. En bas, Maï et les derniers évadés ont quitté les voiles.
+
+- **Faire sonner la boucle près de Maï.** C’est Maï qui relève la tête au bruit de sa boucle. Enna la regarde depuis la fourche.
+- **Suivre le paquet sur la piste des évadés.** Les traces du paquet repartent vers la zone de largage. La femme à la lame se tient encore au-dessus de toi.
+
+> Urkev, sur la liaison du masque — J’ai enveloppé Valek. D’ici, je vois celle qui l’a vaincu te présenter la même lame.
+
+**Issue 1 · Relever le défi d’Enna dans les voiles.** Enna tombe au terme de votre passe. Tu poses sa lame à trois trous sur sa paume et tu redescends. Urkev t’attend auprès du corps. Devant la meute, il nomme celle qui a abattu Valek, puis celui qui est allé la rejoindre à découvert. Le masque de Valek revient sur sa poitrine. Souvenir inscrit au mémorial · *Empreinte des trois trous de la lame*.
+
+**Issue 2 · Rendre la branche à la gagnante.** Tu retires ta paume et replies tes lames. Enna attend que tu sois redescendu avant de rejoindre les siens. Urkev porte Valek dans la voile recousue. À la prochaine veillée il montre où tient encore le fil et lève trois doigts en nommant celle qui a remporté la passe. Souvenir inscrit au mémorial · *Trois points rouges de la voile de retour*.
 
 ### Mise en scène et production
 
-**Décor.** Voiles étagées entre les branches, fenêtre verticale dégagée entre le point de chute et le paquet.
+**Décor.** Branches basses de Vharuun au premier plan, fourche dominante et voiles des largages qui se gonflent au-dessus des chemins des captifs.
 
 **Accessoires à placer**
 
-- Double suspente
-- Aiguille sous manche
-- Paquet lesté
-- Voile à trois reprises
+- Voile à trois points rouges et boucle restée fermée
+- Lame de récupération percée de trois trous
+- Deux fourches, deux pans de voile tendus au vent
+- Toile de retour de Valek
 
 **Animations à produire**
 
-- Tirer sur le fil rouge puis relâcher la tension par à-coups
-- Faire passer le paquet d’une main gantée à des mains nues
+- Faire porter le harnais par les trois points pendant que la main d’Urkev rend l’aiguille
+- Faire osciller les voiles entre les deux paumes posées sur la même branche
+- Animer la réapparition de la lame à travers la toile et garder la main armée en vue au dernier assaut
+- Varier le retour de la lame dans la paume d’Enna et son départ avec les évadés
 
-**Partition sonore.** Claquement distinct de chaque voile et roulement très bref du mousqueton sur la boucle.
+**Partition sonore.** La couture tire, le vent fait claquer deux pans qui tapent à des hauteurs différentes, la lame résonne sur le bois avant le cri de Maï.
 
-**Prochaine scène de terrain.** Montrer les trois trous avant la reprise au fil rouge. Garder ses coutures sous tension quand s’ouvre le crochet opposé. Raccorder sa chute au paquet ouvert, puis au dépliage de la toile par Maï au pied de l’arbre.
+**Prochaine scène de terrain.** Placer Maï sous la toile et Enna sur la fourche. Éclairer les trois trous de la lame dans les trois plans. Raccorder la pose de la paume à la décision d’Enna de relever le défi. Garder sa lame visible dans chaque passe.
 
-## 12 · Le gué à rebours
+## 12 · La corne blanche du gué
 
 **Avar’Kesh · Écluses Envahies** · 20 à 29 min visées en scène complète. Ancre terrain `Écluses Envahies`. Identifiant de sauvegarde `regard-12`.
 
-**Découverte.** Dans le passage des petits, une grille retient le masque de Vassa. Rhul a maintenu la barrière fermée depuis son départ. En aval, des adultes du troupeau répondent au cri d’un petit resté sur l’autre rive. Derrière eux, Zéren attend avec les évadés, leurs perches pour franchir le gué.
+**Découverte.** À l’écluse d’Avar’Kesh, Rhul a tiré Vassa sur la berge. Sa poitrine ne bouge plus. De l’autre côté de la grille, une corne sort de l’eau, puis disparaît derrière les roseaux. Avant de dénouer la sangle du masque de Vassa, Rhul te montre le troupeau serré contre la passerelle. Il veut savoir lequel a chargé.
 
 **Porteur.** Vassa, gardienne yautja des brouteurs de l’enclos.
 
-**Témoins et protagonistes.** Zéren, évadée adulte qui connaît le gué · Rhul, gardien yautja d’aval · Troupeau de brouteurs déplacés.
+**Témoins et protagonistes.** Zéren, évadée adulte qui connaît les passages du gué · Rhul, gardien yautja d’aval · Troupeau de brouteurs et vieux mâle à corne blanche.
 
 ### Ce que le masque a enregistré
 
-1. Une adulte fait signe depuis l’aval, ses pieds déjà dans l’eau. Des remous se forment en amont au moment où la grille d’évacuation s’ouvre.
-2. Vassa pousse un petit brouteur vers la berge. Tous les adultes suivent son cri entre deux dalles pâles.
-3. Le bord de la visière de Vassa heurte la grille. À travers les barreaux, la femme dépose sa perche, abaisse la main et retient le petit avant qu’il glisse dans le courant. Le groupe s’immobilise hors d’eau.
+1. La visière suit un petit brouteur jusqu’à la main basse de Zéren sur la rive. Les adultes le suivent. Vassa se retourne au bruit d’un sabot sur la pierre. Un grand mâle vient seul de l’autre bras de l’écluse. Sa corne gauche est blanche, fendue en deux à la pointe.
+2. Les dalles se découvrent. Vassa descend dans le gué, les deux lames sorties. Le grand mâle gratte la pierre et présente sa corne blanche. Le troupeau et les évadés ont déjà gagné la rive haute.
+3. La corne fendue grossit dans le champ. Le choc soulève Vassa et la rejette contre la grille. Au niveau de l’eau, la visière saisit les quatre sabots du mâle qui remontent vers le bassin. Du sang vert se mêle aux remous au bord de la dalle.
 
-**Indice au retrait du masque.** Rhul se tient contre la grille. De ta rive tu entends le cri du petit et, de l’autre côté, le remous des adultes qui se retournent.
+**Indice au retrait du masque.** Rhul étend sur Vassa la natte de la relève. Une rainure double fend encore la vase à côté de la grille. Des pas plus petits se pressent autour des dalles.
 
 ### Enquête et dénouements
 
-> Zéren, aux autres évadés — Attendez que le petit me suive. Si les adultes le voient, ils sortiront de l’eau.
+> Rhul — J’ai entendu la grille. Quand je l’ai atteinte, elle était déjà tombée. Toi, regarde ce qu’elle avait devant elle.
 
-**1. Observer.** À quel signal relever le passage sur la berge ?
+**Manipulation jouable.** Choisir le passage d’une dalle à l’autre au rythme du niveau de l’eau. Le premier remous précède la vraie charge. Une approche interrompue laisse le choix de retrouver son appui. La branche de chasse demande de ramener la pointe blanche, celle du retrait ramène Vassa.
 
-Option 1 | Option 2 | Option 3
---- | --- | ---
-À l’ouverture de la grille d’évacuation | À la tombée du jour | À la fermeture de la grille
-
-Preuve retenue · **À l’ouverture de la grille d’évacuation**. La baisse du niveau suit immédiatement l’ouverture de la grille.
-
-- **À la tombée du jour.** La lumière tombe sur toute la berge à la fois. Sur la dalle, le trait d’eau reste haut tant que le métal ne bouge pas.
-- **À la fermeture de la grille.** À la fermeture, le courant enfle contre le bord des dalles. Le masque avait vu le passage se découvrir.
-
-**2. Jalonner.** Quelle paire de repères borne le passage emprunté par le petit ?
+**1. Retrouver la charge.** Le passage porte les traces de tout le troupeau. Depuis le point où Rhul a trouvé Vassa, quel sillon reprendre à rebours ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Les deux dalles pâles | Les anneaux du garde-corps | Les filets sur la rive
+Les petites empreintes mêlées sur la berge | Le double sillon à hauteur de la corne | Le trait du flotteur de l’écluse
 
-Preuve retenue · **Les deux dalles pâles**. Tu retrouves sur les deux dalles les frottements à hauteur du petit qui bordaient sa piste dans le masque de Vassa. Entre elles, la barrière de Rhul est encore abaissée.
+Preuve retenue · **Le double sillon à hauteur de la corne**. Les deux stries finissent ensemble sous la marque du choc sur la grille. À quelques pas de là, la même fourche a labouré la dalle avant la charge. L’empreinte d’un grand sabot repart vers le bassin.
 
-- **Les anneaux du garde-corps.** Les anneaux se suivent le long du garde-corps. Le petit de Vassa passait entre deux pierres au ras de l’eau.
-- **Les filets sur la rive.** Les filets s’étirent sur une seule rive. Dans la visière, le jeune frôlait un repère de chaque côté du gué.
+- **Les petites empreintes mêlées sur la berge.** Les petites empreintes courent vers la main de Zéren, à l’opposé du choc.
+- **Le trait du flotteur de l’écluse.** Le flotteur racle la grille à chaque vague. Sa tige a laissé un trait unique.
 
-**3. Rassembler.** Le petit s’arc-boute quand Rhul s’approche du bord. Zéren pose sa perche sur la dalle. Quel geste, déjà visible dans le masque de Vassa, permet de conduire le troupeau sans le rabattre sur les évadés ?
+**2. Laisser sortir le troupeau.** Les jeunes et les adultes ont regagné le bas de la rive pour boire. Zéren s’est mise en vue du petit. À quel endroit Rhul peut-il leur rendre le passage sans les envoyer vers le mâle ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Laisser le petit revenir de lui-même à la main basse de Zéren | Appeler depuis la palissade pour faire pivoter tous les adultes | Amener les adultes sur la dalle avant le petit
+Au chenal du bassin | Devant la grille heurtée | À la passerelle de la rive haute
 
-Preuve retenue · **Laisser le petit revenir de lui-même à la main basse de Zéren**. Le petit pose son museau contre la paume de Zéren, au bord des dalles. Les adultes tournent les oreilles à son appel. Rhul garde une main sur la barrière basse et regarde où Zéren emmène les siens.
+Preuve retenue · **À la passerelle de la rive haute**. Rhul relève la barrière de la passerelle. Zéren s’écarte et les adultes montent derrière le petit. Les évadés passent à leur suite. Il reste au gué un mâle, de l’eau libre vers le bassin et deux dalles à découvert.
 
-- **Appeler depuis la palissade pour faire pivoter tous les adultes.** Au bord de la palissade, les évadés attendent déjà derrière les adultes. De là, leur lancer un appel tournerait le troupeau vers eux.
-- **Amener les adultes sur la dalle avant le petit.** Les adultes se pressent à l’amont de la première dalle. Si l’un s’y engage, le petit perd le passage libre vers la perche posée.
+- **Au chenal du bassin.** Les grands sabots reviennent du chenal. Le petit recule dès que Rhul le regarde de ce côté.
+- **Devant la grille heurtée.** La grille rejoint la dalle rayée et le bruit du sabot qui la frappe à nouveau.
 
-> Rhul — Vassa conduisait leurs petits par ce gué. J’ai fermé son passage sans regarder la rive.
+**3. Reconnaître le mâle libre.** Depuis ta rive, où te placer pour voir la pointe de sa corne lorsque le remous baisse ?
 
-**Issue 1 · Confier le passage à Zéren.** Rhul lève la barrière à la main levée de Zéren. Le troupeau suit son jeune et les évadés passent dans son sillage, jusqu’à l’autre rive. Au retour de l’eau, Rhul emporte le masque et laisse sur place le jalon qui marque leur passage. Souvenir inscrit au mémorial · *Jalon gravé des deux rives*.
+Option 1 | Option 2 | Option 3
+--- | --- | ---
+Devant la dalle basse, au ras de son reflet | Sous les pieds des jeunes sur la passerelle | Derrière la grille dans l’angle mort
 
-**Issue 2 · Laisser le gué au troupeau.** Rhul réserve les dalles découvertes aux brouteurs et replie la barrière avant leur passage. Zéren fait monter les siens sur la passerelle libérée. Le gardien reprend le masque de Vassa quand le gué se vide. Souvenir inscrit au mémorial · *Fragment de barrière déclassée*.
+Preuve retenue · **Devant la dalle basse, au ras de son reflet**. La vague tombe. La corne blanche est fendue à gauche comme dans le masque. Le mâle aurait pu reprendre le chenal ouvert. Il revient vers toi, frappe la même dalle et baisse la tête. Rhul attend sur la berge auprès de Vassa.
+
+- **Sous les pieds des jeunes sur la passerelle.** Les jeunes ont déjà passé la barrière. De là-haut, les roseaux masquent la surface du bassin.
+- **Derrière la grille dans l’angle mort.** Les barreaux se doublent dans l’eau. D’ici, ils cachent la pointe chaque fois que le mâle tourne.
+
+> Rhul maintient la natte contre le poitrail de Vassa. « Si tu rentres avec elle, je prends la tête. Si tu reprends sa chasse, je l’attends ici. »
+
+**Issue 1 · Reprendre la chasse de Vassa au gué.** Le mâle tombe au terme de sa charge dans le bassin ouvert. Tu rapportes la pointe blanche. Rhul referme les doigts de Vassa sur sa sangle et reprend le brancard. Quand tes compagnons suspendent la corne, ils nomment Vassa pour la première rencontre. C’est à toi qu’ils demandent de montrer la dernière. Souvenir inscrit au mémorial · *Pointe fendue du brouteur du gué*.
+
+**Issue 2 · Laisser au mâle son passage et porter Vassa.** Tu remontes derrière la natte. Le mâle traverse les dalles, puis reprend le bassin. Rhul et toi ramenez Vassa, sa visière attachée à son harnais. Aux jeunes du poste, Rhul fait écouter ses derniers pas vers le gué et le galop de celui qui en est revenu. Souvenir inscrit au mémorial · *Sangle du brancard de Vassa*.
 
 ### Mise en scène et production
 
-**Décor.** Écluse végétalisée, deux rives visibles ensemble, marques d’eau sur la dalle et vanne fixe à l’arrière.
+**Décor.** Rive haute ouverte sur la passerelle, chenal latéral libre, deux dalles et grille qui séparent le bassin du poste de Rhul.
 
 **Accessoires à placer**
 
-- Masque à grille colmatée
-- Dalles à balises courtes
-- Barrière repliable
+- Corne gauche blanche à pointe fendue
+- Deux dalles découvertes à la baisse et grille de retour
+- Barrière de passerelle et natte de relève
+- Double sillon en amont du choc
 
 **Animations à produire**
 
-- Glisser un brouteur hors d’eau avec la paume sous le poitrail
-- Animer les roulis du groupe adulte en décalé derrière le petit
+- Chasser l’eau sur la dalle au passage des sabots, puis laisser le sillon double à la grille
+- Dégager la rive du petit et rendre le chenal au mâle avant son retour
+- Faire découvrir le dos et la corne à chaque reflux puis accumuler l’écume au départ de la charge
+- Après le choix, emporter la pointe et la natte ou lever la natte à deux tandis que le mâle s’éloigne
 
-**Partition sonore.** Rumeur de grille avant la baisse du courant et deux appels de timbre différent entre jeune et adultes.
+**Partition sonore.** Bruit de la grille qui rythme les poussées d’eau. Un choc de sabot distinct précède le grondement de la charge. Les variations de niveau et le départ du mâle se lisent aussi sur la pierre.
 
-**Prochaine scène de terrain.** Synchroniser la baisse de l’eau et le passage du jeune brouteur entre les deux dalles, les adultes à sa suite. Prévoir le croisement distinct des évadés dans le sillage du troupeau ou sur la passerelle, selon l’issue.
+**Prochaine scène de terrain.** Garder la corne ébréchée du même côté dans le souvenir et le gué présent. Distinguer le premier remous et l’entrée de la corne dans le chenal. Laisser le petit et les évadés hors de la passe.
 
 ## 13 · Les deux rives d’une dette
 
@@ -218,11 +227,11 @@ Preuve retenue · **Quand les deux derniers porteurs ont pris appui sur les rive
 - **Au moment où le premier porteur pose le pied sur le tablier.** Le premier pied est sur l’arche. Les deux cordes tirent encore vers les porteurs en marche.
 - **Dès que la charge des mineurs descend sur la première dalle.** La charge des mineurs touche sa dalle mais la corde d’Esmé reste tendue. Son dernier porteur est encore sur le tablier.
 
-> Buren, à Esmé — La prochaine fois, je prendrai ce côté. D’ici, je te vois quand tu lèves le poids.
+> Buren pose sa charge à côté de celle d’Esmé. Sur l’autre rive, elle garde sa corde en main. Il te montre la boucle de Tharek. « Qui prend son côté pour le retour ? »
 
-**Issue 1 · Lier les deux marques de passage.** Tu noues les deux marques de passage ensemble et reprends le masque de Tharek. Esmé et Buren ferment chacun un côté de la même sacoche. Ils auront besoin l’un de l’autre pour la rouvrir à la prochaine traversée. Souvenir inscrit au mémorial · *Double marque de l’arche*.
+**Issue 1 · Prendre le poids pendant que les porteurs traversent.** Tu passes le bras dans la corde où Tharek avait tenu. Buren traverse avec la charge d’Esmé, puis revient prendre la sienne. Sur l’autre rive, Esmé cale le bras à son tour pour que tu puisses rentrer avec la visière de Tharek. Souvenir inscrit au mémorial · *Nœud laissé par Esmé sur le lien de retour*.
 
-**Issue 2 · Partager le contrepoids.** Tu rapportes le masque et laisses à chaque rive une moitié du contrepoids. Esmé et Buren doivent à nouveau rapprocher les deux morceaux avant de donner le passage ensemble. Le geste de Tharek peut lui survivre. Souvenir inscrit au mémorial · *Empreinte du contrepoids partagé*.
+**Issue 2 · Passer le masque de Tharek à Buren pour la traversée.** Buren reconnaît la boucle de Tharek et y passe le bras. Esmé tient le cran depuis sa rive. Tu portes la dernière charge. De l’autre côté, Buren te rend le masque de celui qui avait tenu leur passage. Le contrepoids reste à l’arche. Souvenir inscrit au mémorial · *Marque de Buren au cran du passage*.
 
 ### Mise en scène et production
 
@@ -238,11 +247,11 @@ Preuve retenue · **Quand les deux derniers porteurs ont pris appui sur les rive
 **Animations à produire**
 
 - Niveler la balance jusque dans le cran
-- Deux porteurs croisent le champ en sens opposés derrière les cordes
+- Changer le poids d’épaule au passage de la charge. Desserrer les doigts quand la rive opposée a repris le cran.
 
 **Partition sonore.** Deux timbres de pierre, son mat à gauche et clair à droite. Le verrou central produit un troisième son.
 
-**Prochaine scène de terrain.** Suspendre les deux poids à une même balance et réserver un point d’arrêt au cran central. Les deux porteurs doivent pouvoir se croiser en champ.
+**Prochaine scène de terrain.** Garder le contrepoids en place. Suivre le bras qui reçoit le poids avant le passage des charges. La visière de Tharek change de main uniquement durant la traversée puis revient au chasseur.
 
 ## 14 · La marche sous le lac
 
