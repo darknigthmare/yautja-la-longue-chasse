@@ -40,6 +40,6 @@ export function makeMedicalFixture() {
   scope:'Recruitment, paid refits, real huntInsertion damage/boarding/extraction and expedition outcome reducers executed in Node; declared component fixtures, not a browser-played campaign mission'};
 }
 `;
- const module=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
- return module.makeMedicalFixture();
+ const fixtureModule=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+ return fixtureModule.makeMedicalFixture();
 }

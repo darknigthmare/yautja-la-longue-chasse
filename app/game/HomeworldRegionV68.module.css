@@ -20,3 +20,12 @@
 @media(prefers-reduced-motion:reduce){.building{transition:none}}
 .dialog :global([data-yautja-translation-v67]){display:block}
 .localRoute{position:absolute;left:0;top:0;z-index:1;pointer-events:none}.atlasDialog{max-width:850px}.serviceInstruction{border-left:3px solid var(--region-accent);padding:10px 14px;background:#091914}.serviceChoices{display:flex;flex-wrap:wrap;gap:8px}.serviceChoices button{margin:0}.dialog [data-village-service-v70]>small{display:block;line-height:1.5;font-size:11px;opacity:.75}.dialog [data-village-service-v70]>p[role=status]:empty{display:none}
+
+/* Supplemental V115 job captions wrap without changing any actor anchor. */
+@media(max-width:650px){
+  .actor[data-region-service-host]>.waypoint,
+  .actor[data-region-specialist]>.waypoint{
+    box-sizing:border-box;width:112px;max-width:112px;white-space:normal;
+    overflow-wrap:anywhere;font-size:12px;line-height:1.25;padding:4px 8px;
+  }
+}

@@ -34,6 +34,8 @@ const hosts=api.HOMEWORLD_VILLAGE_SERVICE_NPCS_V115,specialists=api.HOMEWORLD_VI
 assert.equal(hosts.length,40);assert.equal(specialists.length,4);
 const requested=process.env.YAUTJA_NPC_QA_REGIONS?.split(',')??api.HOMEWORLD_REGION_IDS_V68;
 assert(requested.length&&new Set(requested).size===requested.length&&requested.every(id=>api.HOMEWORLD_REGION_IDS_V68.includes(id)));
+const caseIds=process.env.YAUTJA_NPC_QA_CASE_IDS===undefined?null:process.env.YAUTJA_NPC_QA_CASE_IDS.split(',');
+if(caseIds){const knownIds=new Set([...hosts,...specialists].map(npc=>npc.id));assert(caseIds.length&&new Set(caseIds).size===caseIds.length&&caseIds.every(id=>knownIds.has(id)),'CASE_IDS must contain distinct authored supplemental NPC IDs');}
 const cases=[];
 if(formats!=='touch'){
  for(const npc of hosts.filter(n=>requested.includes(n.regionId)))cases.push({npc,touch:false});
@@ -45,6 +47,7 @@ if(formats!=='desktop'){
  for(const npc of specialists.filter(n=>requested.includes(n.regionId)))cases.push({npc,touch:true});
 }
 if(formats!=='touch'&&requested.includes('ash-marches'))cases.push({npc:hosts.find(n=>n.regionId==='ash-marches'&&n.buildingId==='hall'),touch:false,fault:true});
+if(caseIds){const selectedIds=new Set(caseIds);for(let n=cases.length-1;n>=0;n--)if(!selectedIds.has(cases[n].npc.id))cases.splice(n,1);assert(caseIds.every(id=>cases.some(selected=>selected.npc.id===id)),'Every CASE_ID must have a scenario in the selected regions and viewport format');}
 assert(cases.length,'The explicit selection includes at least one supported mobile or desktop case');
 const selectedSources=cases.map(({npc,fault=false})=>{
  const clan=!fault&&'buildingId' in npc&&npc.buildingId==='hall'?api.homeworldClanNpcSourceV115(npc.id,npc.regionId):null;
@@ -83,7 +86,7 @@ const initialCampaign=firstTracksCompleted();
 const bootstrap=await build({stdin:{contents:"import * as save from './app/game/save';import * as slots from './app/game/systems/campaignSlots';import * as regions from './app/game/systems/homeworldRegionsV68';window.__npcFixtureV115={...save,...slots,...regions};",resolveDir:root,loader:'ts'},bundle:true,write:false,platform:'browser',format:'iife',target:'es2022',logLevel:'silent'});
 await fs.mkdir(output,{recursive:true});
 assert.equal((await fs.readdir(output)).length,0,'Never overwrite evidence from an earlier attempt');
-const checks=[],captures=[],diagnostics=[],fixtures=[],journeys=[],scenarioResults=[],findings=[],scenarioFailures=[],networkErrors=[],pageErrors=[],consoleErrors=[],workerErrors=[];
+const checks=[],captures=[],diagnostics=[],fixtures=[],journeys=[],scenarioResults=[],findings=[],clockAcquisitions=[],scenarioFailures=[],networkErrors=[],pageErrors=[],consoleErrors=[],workerErrors=[];
 const check=(scenario,name,ok,detail)=>{checks.push({scenario,name,status:ok?'PASS':'FAIL',sourceCommit,detail});assert(ok,scenario+': '+name);};
 const rewards=save=>({profile:save.profile,inventory:save.inventory,appearance:save.appearance,contracts:save.homeworld.contractsV68,expeditions:save.homeworld.expeditions});
 const evidence=state=>({greeted:state.greeted,traces:state.traces,eventReceipts:state.eventReceipts,recovered:state.recovered,reported:state.reported,protectedPosts:state.protectedPosts});
@@ -119,13 +122,34 @@ async function scenario({npc,touch,fault=false}){
   check(name,'local application HTML is served',response?.ok(),{url:response?.url(),status:response?.status()});
   await page.locator('[data-campaign-menu="main"]').waitFor({timeout:120000});
  };
+ const pauseClock=async()=>{
+  // The regional scene is still paused here. Do not race a 150ms CDP
+  // round trip against its advancing wall clock on a busy CI runner.
+  const snapshot=()=>scene().evaluate(root=>({tick:root.getAttribute('data-state-tick'),actor:{x:Number(root.querySelector('[data-region-player]').dataset.x),y:Number(root.querySelector('[data-region-player]').dataset.y)}}));
+  const before=await snapshot(),attempts=[];
+  for(const marginMs of [1000,5000,15000]){
+   const timing=await page.evaluate(margin=>({observed:Date.now(),target:Date.now()+margin}),marginMs);
+   assert(timing.target>timing.observed,'Clock target must point into the future');
+   try{
+    await page.clock.pauseAt(timing.target);
+    const after=await snapshot();
+    check(name,'clock acquisition preserves the paused native checkpoint',JSON.stringify(before)===JSON.stringify(after),{before,after,marginMs});
+    clockAcquisitions.push({scenario:name,sourceCommit,status:'PASS',marginMs,timing,attempts,before,after});
+    return;
+   }catch(error){
+    if(!String(error.message).includes('Cannot fast-forward to the past'))throw error;
+    attempts.push({marginMs,timing,message:error.message});
+   }
+  }
+  throw Error('Could not acquire the browser clock within three bounded future targets');
+ };
  const continueCampaign=async()=>{
   const campaign=page.locator('[data-menu-section="campaign"]');if(await campaign.isVisible())await campaign.click();
   await page.locator('[data-menu-action="continue"]').click();
   await scene().waitFor({timeout:120000});
-  if(fault){await host().locator('img[data-homeworld-npc-variant-v84]').waitFor();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+150));return;}
+  if(fault){await host().locator('img[data-homeworld-npc-variant-v84]').waitFor();await pauseClock();return;}
   await scene().locator('[data-region-resume]').waitFor({timeout:120000});
-  await page.clock.pauseAt(await page.evaluate(()=>Date.now()+150));await resume();
+  await pauseClock();await resume();
  };
  const observed=()=>page.evaluate(id=>{
   const actor=document.querySelector('[data-region-player]'),root=document.querySelector('[data-homeworld-region-v68]');
@@ -138,6 +162,7 @@ async function scenario({npc,touch,fault=false}){
     identity:image.dataset.homeworldNpcIdentityV115??image.dataset.homeworldNpcIdentityV84,clanId:image.dataset.homeworldNpcClanV115??null,
     left:parseFloat(image.style.left),top:parseFloat(image.style.top),width:parseFloat(image.style.width),height:parseFloat(image.style.height),
     animationName:style.animationName,box:image.getBoundingClientRect().toJSON()}:null,
+   caption:owner?.querySelector('b')?{text:owner.querySelector('b').textContent.trim(),box:owner.querySelector('b').getBoundingClientRect().toJSON(),fontSize:parseFloat(getComputedStyle(owner.querySelector('b')).fontSize),whiteSpace:getComputedStyle(owner.querySelector('b')).whiteSpace,scrollWidth:owner.querySelector('b').scrollWidth,clientWidth:owner.querySelector('b').clientWidth}:null,
    viewport:root?.querySelector('[aria-label^="Explorer "]')?.getBoundingClientRect().toJSON()};
  },npc.id);
  async function inspectBody(label){
@@ -152,6 +177,10 @@ async function scenario({npc,touch,fault=false}){
   if(isService&&npc.buildingId==='hall'&&!fault)check(name,label+' binds exactly its own authored clan',dom.image.clanId===npc.clanId,{expected:npc.clanId,actual:dom.image.clanId});
   const r=dom.image.box,v=dom.viewport;
   check(name,label+' body rectangle fits the actual scene viewport',!!v&&r.left>=v.left-1&&r.right<=v.right+1&&r.top>=v.top-1&&r.bottom<=v.bottom+1,{body:r,viewport:v});
+  if(touch){
+   const caption=dom.caption,c=caption?.box;
+   check(name,label+' complete NPC job caption fits the mobile viewport',!!c&&caption.text===npc.displayName&&c.left>=v.left-1&&c.right<=v.right+1&&c.top>=v.top-1&&c.bottom<=v.bottom+1&&caption.scrollWidth<=caption.clientWidth+1,{caption,viewport:v});
+  }
   return dom;
  }
  async function capture(label,bodyRequired=true){
@@ -286,14 +315,14 @@ finally{
  let sourceAfter=[];
  try{sourceAfter=await snapshot();assert.deepEqual(sourceAfter,sourceBefore,'QA source/native inputs changed during execution');}catch(error){failure??={message:error.message,stack:error.stack};}
  const completed=scenarioResults.filter(j=>j.status.startsWith('PASS_')).length;
- const fullSelection=requested.length===10&&formats==='both';
+ const fullSelection=caseIds===null&&requested.length===10&&formats==='both';
  const result={schemaVersion:1,domain:'V115 Homeworld village physical NPCs and native civilian trades',sourceCommit,expectedCommit,driverCommit,
   status:failure||scenarioFailures.length?'FAIL':fullSelection?'PASS_TARGETED_NATIVE_DEVELOPMENT':'PASS_TARGETED_NATIVE_DEVELOPMENT_PARTIAL',
   executionMode:'native-vite-development',accessibilityStatus:findings.length?'OPEN_FINDINGS':'NO_TOUCH_TARGET_FINDINGS',productionValidation:'NOT_EXECUTED',artisticReview:'NOT_REVIEWED',canonicalFidelity:'NOT_CERTIFIED_1_TO_1',
-  plannedCases:cases.length,completedCases:completed,selection:{regions:requested,viewports:formats},sourceBefore,sourceAfter,nativeSources,
-  fixtures,checks,scenarioResults,findings,journeys,captures,diagnostics,scenarioFailures,pageErrors,consoleErrors,workerErrors,networkErrors,failure,
-  scope:'All default desktop fixtures cover ten clan halls, thirty other service rooms and four regional specialists, plus one explicit network-failure fallback case. Mobile samples cover four service families and all four specialists at 390×844. Initial room/village checkpoints are explicit normalized fixtures. Subsequent walks, native interactions, three-choice trades, exits, Pause writes and selected ordinary Continue returns use real UI input. New civilian posts intentionally grant no durable reward; the recipe checks unchanged inventory, rank and contracts. The declared network fault checks registered static fallback plus frozen readiness and never claims uninterrupted gameplay. Captures certify source identity, pivots, dimensions, framing and stable DOM only; native PNGs still require independent visual inspection. Existing touch targets below 44px are reported as open ergonomic findings without replacing their controls. No production, complete campaign, earned admission or 1:1 canon approval is claimed.',
-  invocation:{command:'node '+driver,baseUrl,output,YAUTJA_NPC_QA_SOURCE_COMMIT:expectedCommit,YAUTJA_NPC_QA_DRIVER_COMMIT:driverCommit,YAUTJA_NPC_QA_VIEWPORTS:formats,YAUTJA_NPC_QA_REGIONS:requested.join(',')}};
+  plannedCases:cases.length,completedCases:completed,selection:{regions:requested,viewports:formats,caseIds},sourceBefore,sourceAfter,nativeSources,
+  fixtures,checks,scenarioResults,findings,clockAcquisitions,journeys,captures,diagnostics,scenarioFailures,pageErrors,consoleErrors,workerErrors,networkErrors,failure,
+  scope:'All default desktop fixtures cover ten clan halls, thirty other service rooms and four regional specialists, plus one explicit network-failure fallback case. Mobile samples cover four service families and all four specialists at 390×844. Any CASE_IDS filter is always a partial recipe, even if it happens to contain every NPC. Initial room/village checkpoints are explicit normalized fixtures. Subsequent walks, native interactions, three-choice trades, exits, Pause writes and selected ordinary Continue returns use real UI input. New civilian posts intentionally grant no durable reward; the recipe checks unchanged inventory, rank and contracts. The declared network fault checks registered static fallback plus frozen readiness and never claims uninterrupted gameplay. Captures certify source identity, pivots, dimensions, body and mobile job-caption framing and stable DOM only; native PNGs still require independent visual inspection. Existing touch targets below 44px are reported as open ergonomic findings without replacing their controls. No production, complete campaign, earned admission or 1:1 canon approval is claimed.',
+  invocation:{command:'node '+driver,baseUrl,output,YAUTJA_NPC_QA_SOURCE_COMMIT:expectedCommit,YAUTJA_NPC_QA_DRIVER_COMMIT:driverCommit,YAUTJA_NPC_QA_VIEWPORTS:formats,YAUTJA_NPC_QA_REGIONS:requested.join(','),YAUTJA_NPC_QA_CASE_IDS:caseIds?.join(',')??null}};
  await fs.writeFile(path.join(output,'result.json'),JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify({status:result.status,sourceCommit,planned:cases.length,completed,checks:checks.length,captures:captures.length,output}));
  if(failure||scenarioFailures.length)process.exitCode=1;

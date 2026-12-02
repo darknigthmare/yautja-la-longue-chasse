@@ -26,7 +26,7 @@ const fixtures=await npcMedicalFixturesV115(root);
 await fs.writeFile(path.join(output,'source-played-fixtures.json'),JSON.stringify(fixtures,null,2));
 const report={scope:'Actual native ClanShipInterior and ShipInterior25D mounted in a development-only fixture host. Recruitment, refits and wounded extraction source-played in Node; native room navigation browser-operated. Services, real GameClient campaign routing, production deployment and artistic canon fidelity are not certified.',
  checkoutCommit,sourceFingerprint:fingerprint(before),sources:before,fixtures:{scope:fixtures.scope,receipt:fixtures.receipt,runId:fixtures.runId,plan:fixtures.plan},
- browser:null,checks:[],captures:[],observations:[],diagnostics:[],errors:[],consoleErrors:[],missingAssets:[],failedRequests:[],imageResponses:[],complete:false};
+ browser:null,capturePolicy:{scope:'viewport screenshots; browser clock paused only after native navigation stops',geometryToleranceCssPixels:.01,physicalToleranceWorldUnits:0},checks:[],captures:[],captureAttempts:[],observations:[],diagnostics:[],errors:[],consoleErrors:[],missingAssets:[],failedRequests:[],imageResponses:[],complete:false};
 let server,browser,page,observe,failure;const responseTasks=[],pendingImages=new Set();
 const check=(name,ok,details)=>{report.checks.push({name,status:ok?'PASS':'FAIL',details});assert(ok,name);console.log('PASS '+name);};
 try{
@@ -42,6 +42,7 @@ try{
  report.browser=browser.version();
  const context=await browser.newContext({viewport:{width:1540,height:1100},reducedMotion:'reduce'});page=await context.newPage();
  page.setDefaultTimeout(45000);
+ await page.clock.install();
  await page.addInitScript(()=>{
   window.__npcMedicalImageStateV115=image=>{
    const rect=image.getBoundingClientRect(),style=getComputedStyle(image);
@@ -94,7 +95,15 @@ try{
  };
  const observation=observe=()=>page.locator('[data-qa-native-scene]').evaluate(scene=>{
   const box=e=>e?.getBoundingClientRect().toJSON()??null;
+  const owner=scene.querySelector('[data-clan-interior]')??scene.querySelector('[data-ship-interior]');
   return{scenario:scene.getAttribute('data-qa-native-scene'),
+   scroll:{x:window.scrollX,y:window.scrollY},browserViewport:{width:innerWidth,height:innerHeight},
+   clock:{wallTime:Date.now(),performanceTime:performance.now()},
+   physical:owner?{room:owner.getAttribute('data-interior-room')??owner.getAttribute('data-ship-room'),
+    x:owner.getAttribute('data-interior-actor-x')??owner.getAttribute('data-player-x'),
+    y:owner.getAttribute('data-interior-actor-y')??owner.getAttribute('data-player-y'),
+    moving:owner.getAttribute('data-interior-moving')??owner.querySelector('[data-ship-actor]')?.getAttribute('data-actor-moving'),
+    navigation:owner.getAttribute('data-ship-navigation'),target:owner.getAttribute('data-interior-target-room')}:null,
    viewport:box(scene.querySelector('[data-interior-viewport]')??scene.querySelector('[data-ship-interior]')),
    room:scene.querySelector('[data-clan-interior]')?.getAttribute('data-interior-room')??scene.querySelector('[data-ship-interior]')?.getAttribute('data-ship-room'),
    world:[...scene.querySelectorAll('[data-interior-world],[data-ship-world]')].map(e=>({box:box(e),transform:getComputedStyle(e).transform})),
@@ -107,12 +116,86 @@ try{
    images:[...scene.querySelectorAll('img')].map(window.__npcMedicalImageStateV115),
    canvases:[...scene.querySelectorAll('canvas')].map(e=>({width:e.width,height:e.height,box:box(e)}))};
  });
- async function capture(name){
-  await settle(name);const prior=await observation(),file=name+'.png';
-  await page.locator('[data-qa-native-scene]').screenshot({path:path.join(output,file),animations:'disabled'});
+ const compareObservation=(a,b)=>{
+  if(typeof a==='number'&&typeof b==='number')return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=.01;
+  if(Object.is(a,b))return true;
+  if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;
+  const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(key=>Object.hasOwn(b,key)&&compareObservation(a[key],b[key]));
+ };
+ const captureFacts=state=>({scenario:state.scenario,scroll:state.scroll,browserViewport:state.browserViewport,
+  viewport:state.viewport,room:state.room,world:state.world,actor:state.actor,physical:state.physical,
+  patients:state.patients,crew:state.crew,images:state.images,canvases:state.canvases});
+ const physicalFacts=state=>({room:state.room,physical:state.physical,scroll:state.scroll,
+  world:state.world.map(entry=>({transform:entry.transform})),patients:state.patients.map(patient=>({id:patient.id,x:patient.x,y:patient.y})),
+  crew:state.crew.map(actor=>({id:actor.id,style:actor.style}))});
+ const summarize=state=>({scroll:state.scroll,clock:state.clock,physical:state.physical,world:state.world,
+  patients:state.patients.map(patient=>({id:patient.id,x:patient.x,y:patient.y,platform:patient.platform,label:patient.label,body:patient.body})),
+  crew:state.crew.map(actor=>({id:actor.id,box:actor.box}))});
+ const firstDifference=(a,b,key='')=>{
+  if(compareObservation(a,b))return null;
+  if(!a||!b||typeof a!=='object'||typeof b!=='object')return{path:key,before:a,after:b};
+  for(const field of new Set([...Object.keys(a),...Object.keys(b)])){
+   const difference=firstDifference(a[field],b[field],key?key+'.'+field:field);if(difference)return difference;
+  }
+  return{path:key,before:a,after:b};
+ };
+ async function stableObservation(name,phase){
+  let prior=await observation(),stableSamples=0;const samples=[summarize(prior)];
+  for(let index=0;index<60&&stableSamples<3;index++){
+   await new Promise(resolve=>setTimeout(resolve,50));const current=await observation();
+   stableSamples=compareObservation(captureFacts(prior),captureFacts(current))?stableSamples+1:0;
+   prior=current;samples.push(summarize(current));
+  }
+  report.observations.push({name,phase,stableSamples,samples,state:prior});
+  check(name+' '+phase+' has three stable DOM samples',stableSamples>=3,{stableSamples,readings:samples.length,last:samples.at(-1)});
+  return prior;
+ }
+ async function viewportPaint(name,file,purpose,qualified=false){
+  const before=await observation();
+  // A page screenshot preserves the reviewed viewport. Locator screenshots can
+  // scroll the whole scene during capture, invalidating every client coordinate.
+  await page.screenshot({path:path.join(output,file),animations:'disabled'});
   const after=await observation(),bytes=await fs.readFile(path.join(output,file));
-  check(name+' stable rendered patient and crew positions',JSON.stringify(prior.patients)===JSON.stringify(after.patients)&&JSON.stringify(prior.crew)===JSON.stringify(after.crew));
-  report.captures.push({file,sha256:sha(bytes),bytes:bytes.length,before:prior,after});return after;
+  const attempt={name,file,purpose,qualified,scope:'current browser viewport',sha256:sha(bytes),bytes:bytes.length,before,after,
+   geometryStable:compareObservation(captureFacts(before),captureFacts(after)),
+   physicalStable:JSON.stringify(physicalFacts(before))===JSON.stringify(physicalFacts(after)),
+   clockFrozen:before.clock.wallTime===after.clock.wallTime&&before.clock.performanceTime===after.clock.performanceTime};
+  // Always retain both DOM snapshots and the PNG identity before asserting.
+  report.captureAttempts.push(attempt);return attempt;
+ }
+ async function capture(name){
+  await settle(name);
+  await page.waitForFunction(()=>{
+   const scene=document.querySelector('[data-qa-native-scene]');
+   const clan=scene.querySelector('[data-clan-interior]'),ship=scene.querySelector('[data-ship-interior]');
+   return clan?clan.getAttribute('data-interior-moving')==='false':
+    ship?.getAttribute('data-ship-navigation')==='false'&&ship.querySelector('[data-ship-actor]')?.getAttribute('data-actor-moving')==='false';
+  });
+  const beforePause=await stableObservation(name,'before-clock-pause');
+  let paused=false;
+  try{
+   await page.clock.pauseAt(await page.evaluate(()=>Date.now()+100));paused=true;
+   // Let two known frames publish the paused idle scene, then keep the clock
+   // frozen for preparation, settling and qualified image capture.
+   await page.clock.runFor(34);
+   const frozen=await observation();
+   report.observations.push({name,phase:'clock-paused',requestedPauseAheadMilliseconds:100,explicitFrameAdvanceMilliseconds:34,observedWallTimeAdvance:frozen.clock.wallTime-beforePause.clock.wallTime,before:beforePause,after:frozen});
+   check(name+' pausing the idle capture clock preserves native physical state',
+    JSON.stringify(physicalFacts(beforePause))===JSON.stringify(physicalFacts(frozen)),
+    {before:physicalFacts(beforePause),after:physicalFacts(frozen)});
+   await stableObservation(name,'paused-before-first-paint');
+   const preparation=await viewportPaint(name,name+'-paint-preparation.png','Diagnostic first paint; never certifies this point');
+   check(name+' preparatory viewport paint preserves native physical state',preparation.physicalStable&&preparation.clockFrozen,
+    {difference:firstDifference(physicalFacts(preparation.before),physicalFacts(preparation.after)),beforeClock:preparation.before.clock,afterClock:preparation.after.clock});
+   await stableObservation(name,'paused-after-first-paint');
+   const attempt=await viewportPaint(name,name+'.png','Qualified viewport candidate');
+   check(name+' stable rendered patient and crew positions',attempt.geometryStable&&attempt.physicalStable&&attempt.clockFrozen,
+    {difference:firstDifference(captureFacts(attempt.before),captureFacts(attempt.after)),
+     physicalStable:attempt.physicalStable,beforeClock:attempt.before.clock,afterClock:attempt.after.clock});
+   attempt.qualified=true;report.captures.push(attempt);return attempt.after;
+  }finally{
+   if(paused){await page.clock.resume();report.observations.push({name,phase:'clock-resumed-after-capture'});}
+  }
  }
  function patients(name,state){
   check(name+' two visible patients',state.patients.length===2);

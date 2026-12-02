@@ -31,7 +31,6 @@ assert.equal((await fs.readdir(output)).length,0,'Preserve prior attempts');
 const qa=homeworldSceneSsrV78();
 const population=qa.load('app/game/systems/homeworldCapitalPopulationV115.ts');
 const street=qa.load('app/game/systems/homeworldStreetContactsV100.ts');
-const world=qa.load('app/game/systems/homeworldWorldV77.ts');
 const variants=qa.load('app/game/systems/homeworldNpcCastingV115.ts');
 const posts=population.HOMEWORLD_CAPITAL_POSTS_V115;
 assert.equal(posts.length,10);
