@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: d7d490a97260322e44a1526078a90b16b5c636c0
+  SOURCE_COMMIT: b66aeef21da746b0c6dc149d7f13bf7c62a6eff3
 jobs:
   verify-core:
     runs-on: ubuntu-24.04
@@ -13,13 +13,13 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: d7d490a97260322e44a1526078a90b16b5c636c0
-      CLAN_WAR_SOURCE_COMMIT: d7d490a97260322e44a1526078a90b16b5c636c0
+      ASSET_RACCORDS_SOURCE_COMMIT: b66aeef21da746b0c6dc149d7f13bf7c62a6eff3
+      CLAN_WAR_SOURCE_COMMIT: b66aeef21da746b0c6dc149d7f13bf7c62a6eff3
     steps:
       - name: Checkout the immutable candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: d7d490a97260322e44a1526078a90b16b5c636c0
+          ref: b66aeef21da746b0c6dc149d7f13bf7c62a6eff3
           fetch-depth: 64
           filter: blob:none
           persist-credentials: false
@@ -133,6 +133,40 @@ jobs:
             /public/game/planets/v101/runtime/surface-water.webp
             /public/game/planets/v101/runtime/clouds-cirrus.webp
             /public/game/planets/v101/runtime/clouds-low.webp
+            /public/game/assets/v15/trophies/trophy-bad-blood.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-aiguille-d-obsidienne.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-bobine-monofilament.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-collier-de-prises-volees.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-corne-de-basalte.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-vitrifies.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-intact.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-nageoire-basaltique.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-mnesique-vitrifie.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-affectation.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-catalytique.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-de-magma.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-parasitaire.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-basalt-column-01-straight.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-basalt-column-03-forked.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-basalt-column-04-interrupted.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-ritual-ladder-01-straight.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-ritual-ladder-05-paired.webp
+            /public/game/assets/v19/biome-decor/volcano/cov/cov-obsidian-pylon-02-broad.webp
+            /public/game/assets/v19/biome-decor/volcano/haz/haz-lava-seam-02-linear.webp
+            /public/game/assets/v19/biome-decor/volcano/orn/orn-ember-brazier-01-single.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-02-high-narrow.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-03-forked.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-04-broken.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-05-tiered.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-chain-bridge-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-chain-bridge-02-high-narrow.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-chain-bridge-05-tiered.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-obsidian-altar-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-obsidian-altar-03-forked.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-obsidian-altar-05-tiered.webp
+            /public/game/assets/v19/biome-decor/volcano/srf/srf-ash-track-02-trail.webp
+            /public/game/assets/v19/biome-decor/volcano/srf/srf-cooled-lava-crust-05-transition.webp
             /public/game/prologue/v47/detached-blade.png
             /public/game/props/v4/root-platform.png
             /public/game/props/v4/ruin-platform.png
@@ -400,7 +434,7 @@ jobs:
           import {execFileSync} from 'node:child_process';
           import {createHash} from 'node:crypto';
           const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:12*1024*1024}).trim();
-          assert.equal(git(['rev-parse','HEAD']),'d7d490a97260322e44a1526078a90b16b5c636c0');
+          assert.equal(git(['rev-parse','HEAD']),'b66aeef21da746b0c6dc149d7f13bf7c62a6eff3');
           const entries=git(['ls-tree','-r','-z','HEAD','--','public/game/p0-sprites-20261113/']).split('\0').filter(Boolean).map(line=>{
             const at=line.indexOf('\t'),header=line.slice(0,at),file=line.slice(at+1);
             assert.match(header,/^100644 blob [a-f0-9]{40}$/);const bytes=fs.readFileSync(file);
@@ -409,8 +443,8 @@ jobs:
             return {path:file,bytes:bytes.length,gitBlob:blob,sha256:createHash('sha256').update(bytes).digest('hex')};
           });
           fs.mkdirSync('outputs/clan-war-baseline',{recursive:true});
-          fs.writeFileSync('outputs/clan-war-baseline/native-p0-inputs.json',JSON.stringify({sourceCommit:'d7d490a97260322e44a1526078a90b16b5c636c0',sourceAppTree:git(['rev-parse','HEAD:app']),scope:'Existing P0 sprite bytes prepared for future pixel/browser checks; no new art review or browser execution claimed',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),entries},null,2)+'\n');
-          console.log(JSON.stringify({sourceCommit:'d7d490a97260322e44a1526078a90b16b5c636c0',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),nativeBytesVerified:true,browserExecuted:false}));
+          fs.writeFileSync('outputs/clan-war-baseline/native-p0-inputs.json',JSON.stringify({sourceCommit:'b66aeef21da746b0c6dc149d7f13bf7c62a6eff3',sourceAppTree:git(['rev-parse','HEAD:app']),scope:'Existing P0 sprite bytes prepared for future pixel/browser checks; no new art review or browser execution claimed',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),entries},null,2)+'\n');
+          console.log(JSON.stringify({sourceCommit:'b66aeef21da746b0c6dc149d7f13bf7c62a6eff3',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),nativeBytesVerified:true,browserExecuted:false}));
           NODE
       - name: Targeted core baseline, added gameplay and native pixel regressions
         id: node
@@ -454,34 +488,34 @@ jobs:
           console.log(JSON.stringify({files:files.length}));
           if(files.length)execFileSync('node_modules/.bin/eslint',files,{stdio:'inherit'});
           NODE
-      - name: Native integrated components, gallery, actual archive and browser controls
-        id: combined
-        if: always() && steps.install.outcome == 'success'
-        run: node scripts/qa-clan-war-integration-20261202.mjs
-      - name: Original four-mode persistence with native public images
-        id: legacy147
-        if: always() && steps.install.outcome == 'success'
-        run: node scripts/qa-clan-war-four-modes-v147.mjs
-      - name: Original two-tab archive and due events with native public images
-        id: legacy151
-        if: always() && steps.install.outcome == 'success'
-        run: node scripts/qa-clan-war-v115-multitab-v151.mjs
-      - name: Original real-time RTS two-tab lock with native public images
-        id: legacy152
-        if: always() && steps.install.outcome == 'success'
-        run: node scripts/qa-clan-war-rts-two-tabs-v152.mjs
-      - name: Native grouped RTS component on desktop and touch
-        id: rtsgroup
-        if: always() && steps.install.outcome == 'success'
-        run: node scripts/qa-clan-war-rts-group-orders-20261202.mjs
-      - name: Real mobility garage and existing source-art campaign writer fixture
-        id: mobility
-        if: always() && steps.install.outcome == 'success'
-        run: node scripts/qa-mobility-source-art-20261202.mjs
       - name: Actual native HuntCanvas entry, controls, host pause and same-run resume
         id: hero
         if: always() && steps.install.outcome == 'success'
         run: node scripts/qa-clan-war-hero-v116.mjs
+      - name: Native integrated components, gallery, actual archive and browser controls
+        id: combined
+        if: always() && steps.install.outcome == 'success' && steps.hero.outcome == 'success'
+        run: node scripts/qa-clan-war-integration-20261202.mjs
+      - name: Original four-mode persistence with native public images
+        id: legacy147
+        if: always() && steps.install.outcome == 'success' && steps.hero.outcome == 'success'
+        run: node scripts/qa-clan-war-four-modes-v147.mjs
+      - name: Original two-tab archive and due events with native public images
+        id: legacy151
+        if: always() && steps.install.outcome == 'success' && steps.hero.outcome == 'success'
+        run: node scripts/qa-clan-war-v115-multitab-v151.mjs
+      - name: Original real-time RTS two-tab lock with native public images
+        id: legacy152
+        if: always() && steps.install.outcome == 'success' && steps.hero.outcome == 'success'
+        run: node scripts/qa-clan-war-rts-two-tabs-v152.mjs
+      - name: Native grouped RTS component on desktop and touch
+        id: rtsgroup
+        if: always() && steps.install.outcome == 'success' && steps.hero.outcome == 'success'
+        run: node scripts/qa-clan-war-rts-group-orders-20261202.mjs
+      - name: Real mobility garage and existing source-art campaign writer fixture
+        id: mobility
+        if: always() && steps.install.outcome == 'success' && steps.hero.outcome == 'success'
+        run: node scripts/qa-mobility-source-art-20261202.mjs
       - name: Materialize exact native inputs actually requested by the browser recipes
         id: hydrate
         if: always() && steps.install.outcome == 'success'
@@ -527,7 +561,7 @@ jobs:
         run: node node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v147.json
       - name: Production Next build of the immutable candidate
         id: build
-        if: success() || failure()
+        if: always() && steps.install.outcome == 'success' && steps.hero.outcome == 'success'
         run: node scripts/build-production-v94.mjs
       - name: Actual Next production GameClient ownership, native action and durable exit
         id: gameclient

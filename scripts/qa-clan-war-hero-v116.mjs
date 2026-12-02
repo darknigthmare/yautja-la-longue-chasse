@@ -97,15 +97,17 @@ try{
   const restoreRealTabVisibility=async()=>{
     // Playwright 1.63 enables focus emulation for main frames. Restore Chromium's
     // real tab lifecycle so the production blur/hidden handlers can be exercised.
-    // Keep these sessions attached: detaching could reset a protocol override.
+    // Headless Chrome can keep both pages visible; exclusive focus is the actual
+    // prerequisite. Keep sessions attached so their override remains installed.
     await Promise.all(focusSessions.map(session=>session.send("Emulation.setFocusEmulationEnabled",{enabled:false})));
     await page.bringToFront();
     await Promise.all([
-      page.waitForFunction(()=>!document.hidden,null,{polling:50,timeout:5000}),
-      otherTab.waitForFunction(()=>document.hidden,null,{polling:50,timeout:5000}),
+      page.waitForFunction(()=>document.hasFocus(),null,{polling:50,timeout:5000}),
+      otherTab.waitForFunction(()=>!document.hasFocus(),null,{polling:50,timeout:5000}),
     ]);
     assert.equal(await page.evaluate(()=>document.hidden),false,"The actual native tab must be visible before gameplay");
-    assert.equal(await otherTab.evaluate(()=>document.hidden),true,"The actual secondary tab must be hidden before the real pause event");
+    assert.equal(await page.evaluate(()=>document.hasFocus()),true,"The actual native tab must own input focus before gameplay");
+    assert.equal(await otherTab.evaluate(()=>document.hasFocus()),false,"The actual secondary tab must not own input focus before the real pause event");
   };
   page.on("pageerror",error=>errors.push({viewport:viewport.name,message:error.message}));
   page.on("response",response=>{if(new URL(response.url()).origin===url&&response.status()>=400)httpErrors.push({viewport:viewport.name,url:response.url(),status:response.status()});});
