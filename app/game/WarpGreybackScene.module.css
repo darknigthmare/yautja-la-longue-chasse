@@ -1,0 +1,109 @@
+.terrain {
+  background:
+    radial-gradient(ellipse at 80% 34%, #dbbc792e, transparent 37%),
+    linear-gradient(179deg, #152334, #3f5865 57%, #192f3a 58%, #0f232c);
+}
+
+.headland, .water, .dock, .cover, .coveLights, .boat, .lanterns {
+  position: absolute;
+  pointer-events: none;
+}
+
+.headland {
+  inset: 0;
+  background:
+    repeating-linear-gradient(160deg, transparent 0 13px, #0c1a2420 14px 19px),
+    linear-gradient(173deg, #576474 10%, #343942 58%, #17262b 77%);
+  clip-path: polygon(0 33%, 10% 43%, 17% 38%, 24% 54%, 33% 63%, 56% 62%, 71% 68%, 83% 55%, 93% 44%, 100% 40%, 100% 100%, 0 100%);
+}
+
+.water {
+  inset: 61% 0 0;
+  background:
+    repeating-linear-gradient(176deg, transparent 0 8px, #c0d4cf36 9px 10px, transparent 12px 21px),
+    linear-gradient(162deg, #426c76, #172b35 63%);
+  clip-path: polygon(24% 18%, 38% 9%, 53% 13%, 69% 4%, 84% 17%, 100% 11%, 100% 100%, 0 100%, 0 64%);
+}
+
+.coveLights {
+  right: 1%;
+  bottom: 33%;
+  width: 36%;
+  height: 24%;
+  background: radial-gradient(ellipse at 73% 48%, #ebbd7242, transparent 65%);
+}
+
+.dock {
+  left: 47%;
+  right: 2%;
+  bottom: 29%;
+  height: 19%;
+  background:
+    repeating-linear-gradient(90deg, #2b2729 0 5px, #6d5846 6px 8px, transparent 9px 23px),
+    linear-gradient(0deg, transparent 18%, #4c3c34 20% 47%, transparent 50% 82%, #77634d 84%);
+  transform: skewX(-7deg);
+}
+
+.cover {
+  right: 10%;
+  bottom: 25%;
+  height: 26%;
+  background: linear-gradient(178deg, #25323b24, #0c181aa8);
+  clip-path: polygon(0 36%, 14% 20%, 35% 30%, 48% 14%, 73% 12%, 85% 28%, 100% 14%, 100% 100%, 0 100%);
+}
+
+.boat {
+  right: 3%;
+  bottom: 2%;
+  width: min(39%, 23rem);
+  height: auto;
+  filter: brightness(.76) drop-shadow(0 3px 7px #111f2d);
+}
+
+.path {
+  background: linear-gradient(90deg, #d1b88a, #d1b88a 48%, #8ca4a2 49%, #8ca4a2);
+  box-shadow: 0 2px 6px #182128;
+}
+
+.lanterns {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: .35rem;
+  bottom: 33%;
+  translate: -50%;
+}
+
+.lanterns span {
+  display: block;
+  width: .36rem;
+  height: .4rem;
+  border-radius: .12rem;
+  background: #ffe4a5;
+  box-shadow: 0 0 9px #d9914b;
+}
+
+.lanterns span[data-flash="long"] {
+  height: .62rem;
+}
+
+.anchor {
+  max-width: 16%;
+  overflow-wrap: anywhere;
+}
+
+.report {
+  min-height: 1.5em;
+  padding-inline-start: .7rem;
+  border-inline-start: 2px solid #789a94;
+  color: #cae1da;
+}
+
+.signalControls {
+  padding-block: .2rem;
+}
+
+@media (max-width: 36rem) {
+  .dock { right: 0; }
+  .anchor { max-width: 23%; }
+}

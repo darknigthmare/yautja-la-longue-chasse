@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "version": "42acdd04545c0fc425b07b6a3b54934f12016e2a011039b92af7986833366abf",
+  "entries": [
+    {
+      "id": "ui",
+      "category": "sfx",
+      "folder": "sfx/ui",
+      "sources": [
+        {
+          "url": "/audio/sfx/ui/v54.wav?v=05830b46be4e5976",
+          "mime": "audio/wav",
+          "bytes": 8610,
+          "sha256": "05830b46be4e59761024d276b6bec18a4025964a819d188ed68304fe92b40bed"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "select",
+      "category": "sfx",
+      "folder": "sfx/select",
+      "sources": [
+        {
+          "url": "/audio/sfx/select/v54.wav?v=68771760d2a5810f",
+          "mime": "audio/wav",
+          "bytes": 47584,
+          "sha256": "68771760d2a5810f9f020ee00be44f97dcbc989ef251e6b03a2049b4e02ab8c3"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "jump",
+      "category": "sfx",
+      "folder": "sfx/jump",
+      "sources": [
+        {
+          "url": "/audio/sfx/jump/v54.wav?v=b07f7f28dbe2b6eb",
+          "mime": "audio/wav",
+          "bytes": 58346,
+          "sha256": "b07f7f28dbe2b6ebef4508f0fb3b45f1b2c8d909ca4d7659773b1e32529aeb16"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "footstep",
+      "category": "sfx",
+      "folder": "sfx/footstep",
+      "sources": [
+        {
+          "url": "/audio/sfx/footstep/v54.wav?v=d7c8ed478556cf7c",
+          "mime": "audio/wav",
+          "bytes": 23770,
+          "sha256": "d7c8ed478556cf7c747bcee2f85136438dea0b4c8926ee0450b100c03758fbac"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "slash",
+      "category": "sfx",
+      "folder": "sfx/slash",
+      "sources": [
+        {
+          "url": "/audio/sfx/slash/v54.wav?v=dd4efed6463c40b7",
+          "mime": "audio/wav",
+          "bytes": 52922,
+          "sha256": "dd4efed6463c40b749a4c832f501f7af6fbc5423164ccf0e09992e1f3ece0dd4"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "plasma",
+      "category": "sfx",
+      "folder": "sfx/plasma",
+      "sources": [
+        {
+          "url": "/audio/sfx/plasma/v54.wav?v=d336712da21eea79",
+          "mime": "audio/wav",
+          "bytes": 59724,
+          "sha256": "d336712da21eea798974387a7bcf2520878317044f5182806947252184e86a4c"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "scan",
+      "category": "sfx",
+      "folder": "sfx/scan",
+      "sources": [
+        {
+          "url": "/audio/sfx/scan/v54.wav?v=86e2562187736d34",
+          "mime": "audio/wav",
+          "bytes": 33560,
+          "sha256": "86e2562187736d346c8fac42eeeeb87ff3e77fd75fb8ede2ee562f2a8632907d"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "cloak-on",
+      "category": "sfx",
+      "folder": "sfx/cloak-on",
+      "sources": [
+        {
+          "url": "/audio/sfx/cloak-on/v54.wav?v=c20114f57d3fb83b",
+          "mime": "audio/wav",
+          "bytes": 84188,
+          "sha256": "c20114f57d3fb83b7a5fde25ea6787644519f0d80fbd34bf5c079bfdb31681f0"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "cloak-off",
+      "category": "sfx",
+      "folder": "sfx/cloak-off",
+      "sources": [
+        {
+          "url": "/audio/sfx/cloak-off/v54.wav?v=d1b347e76fe796e4",
+          "mime": "audio/wav",
+          "bytes": 84136,
+          "sha256": "d1b347e76fe796e4776bf235eb49b2c5becb3e868dfd9bd7045eefdcfe773815"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "pod-arm",
+      "category": "sfx",
+      "folder": "sfx/pod-arm",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "pod-cancel",
+      "category": "sfx",
+      "folder": "sfx/pod-cancel",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "pod-detonate",
+      "category": "sfx",
+      "folder": "sfx/pod-detonate",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "mask-on",
+      "category": "sfx",
+      "folder": "sfx/mask-on",
+      "sources": [
+        {
+          "url": "/audio/sfx/mask-on/v54.wav?v=b29adbb030624b3c",
+          "mime": "audio/wav",
+          "bytes": 23092,
+          "sha256": "b29adbb030624b3c904fc38e9f0f40ec10dec8f82547a490a34eafe7f8eb625f"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "mask-off",
+      "category": "sfx",
+      "folder": "sfx/mask-off",
+      "sources": [
+        {
+          "url": "/audio/sfx/mask-off/v54.wav?v=6e7cef893466b939",
+          "mime": "audio/wav",
+          "bytes": 39366,
+          "sha256": "6e7cef893466b939a2bcf7bb1705b85447cbc6f1fce44dc350f8575dba8ec516"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "weapon-switch",
+      "category": "sfx",
+      "folder": "sfx/weapon-switch",
+      "sources": [
+        {
+          "url": "/audio/sfx/weapon-switch/v54.wav?v=ae907ea016243a48",
+          "mime": "audio/wav",
+          "bytes": 39366,
+          "sha256": "ae907ea016243a4853bd6f430a109a24c7e03ca81fbf45106f1f9dacee1e9814"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "medicomp",
+      "category": "sfx",
+      "folder": "sfx/medicomp",
+      "sources": [
+        {
+          "url": "/audio/sfx/medicomp/v54.wav?v=94f68331a930ddf1",
+          "mime": "audio/wav",
+          "bytes": 30408,
+          "sha256": "94f68331a930ddf1658f7fa7601cfd6bc8f12a7ec9da6ce88f268ee6f238d8f5"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "armor-repair",
+      "category": "sfx",
+      "folder": "sfx/armor-repair",
+      "sources": [
+        {
+          "url": "/audio/sfx/armor-repair/berceau.wav?v=3cc5a366f816f310",
+          "mime": "audio/wav",
+          "bytes": 60044,
+          "sha256": "3cc5a366f816f310e2ce0317a119f38defcbb790489615f7e40baa79ce141f23"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "netgun",
+      "category": "sfx",
+      "folder": "sfx/netgun",
+      "sources": [
+        {
+          "url": "/audio/sfx/netgun/v54.wav?v=2cd320068b282e8e",
+          "mime": "audio/wav",
+          "bytes": 24740,
+          "sha256": "2cd320068b282e8e2cba7a2758d5d76f913a905426bb06e2ab5b696d651aca00"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "snare",
+      "category": "sfx",
+      "folder": "sfx/snare",
+      "sources": [
+        {
+          "url": "/audio/sfx/snare/v54.wav?v=3e1304aff0657366",
+          "mime": "audio/wav",
+          "bytes": 63770,
+          "sha256": "3e1304aff0657366b8fafdfb3e5295b0840265253b08c176d28ef4aadc172b6e"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "enemy-alert",
+      "category": "sfx",
+      "folder": "sfx/enemy-alert",
+      "sources": [
+        {
+          "url": "/audio/sfx/enemy-alert/v54.wav?v=8ed0cbb863886386",
+          "mime": "audio/wav",
+          "bytes": 29114,
+          "sha256": "8ed0cbb86388638679a2b6e9d7ff5970bd6a4084a875a331de1cd4061019a97d"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "objective",
+      "category": "sfx",
+      "folder": "sfx/objective",
+      "sources": [
+        {
+          "url": "/audio/sfx/objective/v54.wav?v=371d585b27834066",
+          "mime": "audio/wav",
+          "bytes": 43298,
+          "sha256": "371d585b2783406698c4a9e94cb1acc2a8c00e006a40ecae51d1e7b3a359e07e"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "ceremony-rack",
+      "category": "sfx",
+      "folder": "sfx/ceremony-rack",
+      "sources": [
+        {
+          "url": "/audio/sfx/ceremony-rack/threshold-metal.wav?v=6f01cdf4a4b69e33",
+          "mime": "audio/wav",
+          "bytes": 52082,
+          "sha256": "6f01cdf4a4b69e330904dac05efd18a96a7f83e4fe8a581120673f2f4c330767"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "ceremony-cohort-response",
+      "category": "sfx",
+      "folder": "sfx/ceremony-cohort-response",
+      "sources": [
+        {
+          "url": "/audio/sfx/ceremony-cohort-response/cohort-response.wav?v=58736e8a659cf8fe",
+          "mime": "audio/wav",
+          "bytes": 62666,
+          "sha256": "58736e8a659cf8fed348d95d8e7830aff92c02cb550ae3366d15259b1a1de97c"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "hit",
+      "category": "sfx",
+      "folder": "sfx/hit",
+      "sources": [
+        {
+          "url": "/audio/sfx/hit/v54.wav?v=c9fab9d00656beaa",
+          "mime": "audio/wav",
+          "bytes": 36654,
+          "sha256": "c9fab9d00656beaaaed4d150a574742b04fea3ccb988fd35cf51365e56fcb0c7"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "trophy",
+      "category": "sfx",
+      "folder": "sfx/trophy",
+      "sources": [
+        {
+          "url": "/audio/sfx/trophy/v54.wav?v=f58c1995dd144316",
+          "mime": "audio/wav",
+          "bytes": 105884,
+          "sha256": "f58c1995dd144316b8474448a621440c6c8a58f4a077ace922b6d8360c1c97a4"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "field-work",
+      "category": "sfx",
+      "folder": "sfx/field-work",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "field-secure",
+      "category": "sfx",
+      "folder": "sfx/field-secure",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "canopy-grab",
+      "category": "sfx",
+      "folder": "sfx/canopy-grab",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "canopy-release",
+      "category": "sfx",
+      "folder": "sfx/canopy-release",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "victory",
+      "category": "sfx",
+      "folder": "sfx/victory",
+      "sources": [
+        {
+          "url": "/audio/sfx/victory/v54.wav?v=c13708e8a33adaa0",
+          "mime": "audio/wav",
+          "bytes": 141164,
+          "sha256": "c13708e8a33adaa0f988aab76671bf39b7b5c4e80177d3f496437e1eb219575a"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "defeat",
+      "category": "sfx",
+      "folder": "sfx/defeat",
+      "sources": [
+        {
+          "url": "/audio/sfx/defeat/v54.wav?v=e302f3ee18a421d1",
+          "mime": "audio/wav",
+          "bytes": 123524,
+          "sha256": "e302f3ee18a421d1940a80a4f35bb61826c546dcade2359ad8822e38f989a35c"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "vacuum-step",
+      "category": "sfx",
+      "folder": "sfx/vacuum-step",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "vacuum-impact",
+      "category": "sfx",
+      "folder": "sfx/vacuum-impact",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "vacuum-energy",
+      "category": "sfx",
+      "folder": "sfx/vacuum-energy",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "vacuum-field-warning",
+      "category": "sfx",
+      "folder": "sfx/vacuum-field-warning",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "vacuum-field-active",
+      "category": "sfx",
+      "folder": "sfx/vacuum-field-active",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "vacuum-field-clear",
+      "category": "sfx",
+      "folder": "sfx/vacuum-field-clear",
+      "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "ship",
+      "category": "ambience",
+      "folder": "ambience/ship",
+      "sources": [
+        {
+          "url": "/audio/ambience/ship/v54.wav?v=b2ed760f17352aca",
+          "mime": "audio/wav",
+          "bytes": 418994,
+          "sha256": "b2ed760f17352aca514eb2a7aa6f6295127188bf2e7b02390a25ec12295d3371"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "jungle",
+      "category": "ambience",
+      "folder": "ambience/jungle",
+      "sources": [
+        {
+          "url": "/audio/ambience/jungle/surface-v173.ogg?v=4e15beac4a1ccc4b",
+          "mime": "audio/ogg",
+          "bytes": 121544,
+          "sha256": "4e15beac4a1ccc4b082d4a151a743d94a4a6b5f499339ce224ec09a12e920760"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "ice",
+      "category": "ambience",
+      "folder": "ambience/ice",
+      "sources": [
+        {
+          "url": "/audio/ambience/ice/surface-v173.ogg?v=809465ecc03f37db",
+          "mime": "audio/ogg",
+          "bytes": 120163,
+          "sha256": "809465ecc03f37db989135e95c04811dd8fdfd749d9a212a7139fcc09fcb756c"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "volcano",
+      "category": "ambience",
+      "folder": "ambience/volcano",
+      "sources": [
+        {
+          "url": "/audio/ambience/volcano/surface-v173.ogg?v=b066b0410616e507",
+          "mime": "audio/ogg",
+          "bytes": 119395,
+          "sha256": "b066b0410616e50746208fa772565ff3ceef2159d45d37a90ce5386efbbc2993"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "swamp",
+      "category": "ambience",
+      "folder": "ambience/swamp",
+      "sources": [
+        {
+          "url": "/audio/ambience/swamp/surface-v173.ogg?v=011f54359798f06f",
+          "mime": "audio/ogg",
+          "bytes": 120382,
+          "sha256": "011f54359798f06f64e6de6ce92c338dda5cd635adf78fe2916fbc552d867059"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "desert",
+      "category": "ambience",
+      "folder": "ambience/desert",
+      "sources": [
+        {
+          "url": "/audio/ambience/desert/surface-v173.ogg?v=12a201acd4107b3f",
+          "mime": "audio/ogg",
+          "bytes": 128163,
+          "sha256": "12a201acd4107b3f3b781303b8cee9e9a2090840a8225994a2ec96efded1abf1"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "ocean",
+      "category": "ambience",
+      "folder": "ambience/ocean",
+      "sources": [
+        {
+          "url": "/audio/ambience/ocean/surface-v173.ogg?v=400009765739ee3f",
+          "mime": "audio/ogg",
+          "bytes": 128519,
+          "sha256": "400009765739ee3fc01aff7e896ecbba93be689dac79d77f0602c8428b492ad7"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "fungal",
+      "category": "ambience",
+      "folder": "ambience/fungal",
+      "sources": [
+        {
+          "url": "/audio/ambience/fungal/surface-v173.ogg?v=bcc43dac95899a09",
+          "mime": "audio/ogg",
+          "bytes": 121046,
+          "sha256": "bcc43dac95899a09254d6d9ea5420eddd916e97748f2b9078e7d2a605c834616"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "ruins",
+      "category": "ambience",
+      "folder": "ambience/ruins",
+      "sources": [
+        {
+          "url": "/audio/ambience/ruins/surface-v173.ogg?v=bc83ec4d2861e234",
+          "mime": "audio/ogg",
+          "bytes": 111819,
+          "sha256": "bc83ec4d2861e234fbc709cec52ecef4227e6534a36581bda540266b35dd94e9"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "ceremony-brazier",
+      "category": "ambience",
+      "folder": "ambience/ceremony-brazier",
+      "sources": [
+        {
+          "url": "/audio/ambience/ceremony-brazier/embers.wav?v=5c33ee612d22d190",
+          "mime": "audio/wav",
+          "bytes": 192044,
+          "sha256": "5c33ee612d22d190853174a450838a57f840eb3f0eebdc80f10b58c32a8f8b4b"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "menu",
+      "category": "music",
+      "folder": "music/menu",
+      "sources": [
+        {
+          "url": "/audio/music/menu/mus-01.ogg?v=767b69508a2f0096",
+          "mime": "audio/ogg",
+          "bytes": 1364078,
+          "sha256": "767b69508a2f00967627027113d9c2f18072665dace201977fb00438dfc48da0"
+        }
+      ],
+      "fallback": "silence"
+    },
+    {
+      "id": "ship",
+      "category": "music",
+      "folder": "music/ship",
+      "sources": [
+        {
+          "url": "/audio/music/ship/MUS-02-veille.mp3?v=22782bef14c6127c",
+          "mime": "audio/mpeg",
+          "bytes": 1080288,
+          "sha256": "22782bef14c6127cb2b4b8569ba9a6cb48120d8c64a3b64ed2be719f150f9980"
+        }
+      ],
+      "fallback": "silence"
+    },
+    {
+      "id": "galaxy",
+      "category": "music",
+      "folder": "music/galaxy",
+      "sources": [],
+      "fallback": "silence"
+    },
+    {
+      "id": "exploration",
+      "category": "music",
+      "folder": "music/exploration",
+      "sources": [],
+      "fallback": "silence"
+    },
+    {
+      "id": "combat",
+      "category": "music",
+      "folder": "music/combat",
+      "sources": [],
+      "fallback": "silence"
+    },
+    {
+      "id": "boss",
+      "category": "music",
+      "folder": "music/boss",
+      "sources": [],
+      "fallback": "silence"
+    },
+    {
+      "id": "homeworld",
+      "category": "music",
+      "folder": "music/homeworld",
+      "sources": [],
+      "fallback": "silence"
+    },
+    {
+      "id": "cradle-return",
+      "category": "music",
+      "folder": "music/cradle-return",
+      "sources": [
+        {
+          "url": "/audio/music/cradle-return/MUS-15-retour.mp3?v=4ed54892d66a86a6",
+          "mime": "audio/mpeg",
+          "bytes": 540288,
+          "sha256": "4ed54892d66a86a6bbeafaeed58ec759a1447a1ad3f87b26c59704a45f8f8291"
+        }
+      ],
+      "fallback": "silence"
+    },
+    {
+      "id": "ceremony-m006",
+      "category": "music",
+      "folder": "music/ceremony-m006",
+      "sources": [
+        {
+          "url": "/audio/music/ceremony-m006/mus-06-clan-ceremonie.ogg?v=6c04950f3712a1f3",
+          "mime": "audio/ogg",
+          "bytes": 323294,
+          "sha256": "6c04950f3712a1f34c89a242466ef4ac66e6bb1b7f0395cb09985f8f6c9e3035"
+        }
+      ],
+      "fallback": "silence"
+    }
+  ]
+}

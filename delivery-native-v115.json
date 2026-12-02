@@ -1,0 +1,20 @@
+{
+  "schema": "yautja.npc-delivery.v115",
+  "sourceCommit": "0a56eb56ed0a59a531c86ce228523ef9488e6b88",
+  "sourceApplicationTree": "1a7006aabc4b832260c43441a642837bbd8bab0e",
+  "sourceGameTree": "a86e4a45b04f16da10ddb1bcc8d4cb138a685f7b",
+  "retainedGameTree": "dc9f38a73c70cd5b442d14d1583fc11f5cc925d9",
+  "sourceEntries": 10003,
+  "retainedFiles": 601,
+  "externalNativeBitmaps": 9402,
+  "omittedArchives": [
+    "docs",
+    "art-source",
+    "production",
+    "archives",
+    ".external-sources",
+    ".gitmodules"
+  ],
+  "codePolicy": "All other original trees and blobs retained exactly. Delivery-only manifest, ignore file, provenance and clone preparation added.",
+  "sourcePullRequest": 240
+}

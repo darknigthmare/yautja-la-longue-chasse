@@ -1,0 +1,97 @@
+{
+ "note": "combats de boss de l'arc Hale (docs/campagne/ISLES_FICHES_MISSIONS_20261122.md : I-MP-07 Rhea Kost, I-MP-08 Augustin Hale) et jauge de chaleur de Frost Isle ; moteur : app/game/isles/islesBossV1.ts. Distances en mètres, durées en secondes, `cadence` = secondes entre deux attaques, `accuracy` = chance de toucher (multipliée par `cloakedFactor` si le chasseur est camouflé et par `movingFactor` s'il bouge). `until` : la phase finit quand la vie (fraction) descend à `health`, après `seconds`, ou quand la pièce `part` est détruite. `sight.cloakedRange` : portée à laquelle le boss voit le chasseur camouflé et immobile ; `cloakedMovingRange` : camouflé et en mouvement. `holdHealth` : la vie ne descend pas sous cette fraction pendant la phase. `gas.safeHeight` : hauteur au-dessus du sol de l'arène où le gaz ne blesse pas.",
+ "bosses": {
+  "kost": {
+   "id": "kost", "label": "Rhea Kost", "mission": "I-MP-07", "health": 420, "leash": 26,
+   "parts": [],
+   "phases": [
+    {"id": "thermal", "label": "La vision thermique",
+     "text": "Rhea Kost porte un viseur thermique : de près, elle voit à travers le camouflage.",
+     "until": {"health": 0.6},
+     "sight": {"range": 40, "cloakedRange": 10, "cloakedMovingRange": 14},
+     "speed": 3.2, "keepRange": 14, "damageTaken": {"blade": 1, "plasma": 1},
+     "attacks": [
+      {"id": "fusil", "label": "fusil d'assaut", "range": 35, "damage": 14, "cadence": 1.2, "accuracy": 0.55, "cloakedFactor": 0.7, "movingFactor": 0.8}
+     ]},
+    {"id": "gas", "label": "Les portes et le gaz",
+     "text": "Les portes se ferment. Du gaz envahit le sous-sol : montez sur un socle.",
+     "exitText": "Le gaz retombe. Les portes se rouvrent.",
+     "until": {"health": 0.3, "seconds": 30},
+     "doors": true,
+     "gas": {"offset": [0, 0], "radius": 30, "dps": 6, "safeHeight": 0.9, "shelters": []},
+     "sight": {"range": 30, "cloakedRange": 10, "cloakedMovingRange": 14},
+     "speed": 2.6, "keepRange": 10, "damageTaken": {"blade": 1, "plasma": 1},
+     "attacks": [
+      {"id": "pistolet", "label": "pistolet", "range": 25, "damage": 10, "cadence": 1.5, "accuracy": 0.4, "cloakedFactor": 0.7, "movingFactor": 0.8}
+     ]},
+    {"id": "knife", "label": "Le couteau",
+     "text": "Kost jette son arme vide et sort un couteau.",
+     "until": {"health": 0},
+     "sight": {"range": 30, "cloakedRange": 10, "cloakedMovingRange": 14},
+     "speed": 4.6, "keepRange": 1.2, "damageTaken": {"blade": 1, "plasma": 1},
+     "attacks": [
+      {"id": "couteau", "label": "couteau", "range": 2, "damage": 22, "cadence": 1, "accuracy": 0.75, "cloakedFactor": 1, "movingFactor": 0.9}
+     ]}
+   ],
+   "defeat": {"honor": 150, "trophy": {"kind": "kost", "label": "Kost", "honor": 150}, "text": "Rhea Kost tombe. Son viseur thermique s'éteint."}
+  },
+  "hale": {
+   "id": "hale", "label": "Augustin Hale", "mission": "I-MP-08", "health": 600, "leash": 150,
+   "parts": [
+    {"id": "shoulderGun", "label": "l'arme yautja d'épaule", "health": 150, "damageTaken": {"blade": 1, "plasma": 1}}
+   ],
+   "phases": [
+    {"id": "hunter", "label": "Le chasseur",
+     "text": "Hale porte un masque yautja volé : il voit votre camouflage. Détruisez l'arme de son épaule.",
+     "line": {"speaker": "Hale", "text": "Toute ma vie, j'ai attendu ce moment. Ne me déçois pas."},
+     "until": {"part": "shoulderGun"},
+     "sight": {"range": 60, "cloakedRange": 60, "cloakedMovingRange": 60},
+     "speed": 2.8, "keepRange": 30, "damageTaken": {"blade": 0.25, "plasma": 0.25}, "holdHealth": 0.7,
+     "attacks": [
+      {"id": "canon-epaule", "label": "canon à plasma d'épaule", "range": 55, "damage": 28, "cadence": 2.5, "accuracy": 0.6, "cloakedFactor": 1, "movingFactor": 0.75}
+     ]},
+    {"id": "broken", "label": "L'armure brisée",
+     "text": "L'arme d'épaule éclate. Hale prend ses armes d'Ooman.",
+     "until": {"health": 0.25},
+     "sight": {"range": 45, "cloakedRange": 45, "cloakedMovingRange": 45},
+     "speed": 3.2, "keepRange": 12, "damageTaken": {"blade": 1, "plasma": 1}, "holdHealth": 0.25,
+     "attacks": [
+      {"id": "fusil-a-pompe", "label": "fusil à pompe", "range": 10, "damage": 26, "cadence": 1.4, "accuracy": 0.7, "cloakedFactor": 1, "movingFactor": 0.85},
+      {"id": "fusil", "label": "fusil de chasse", "range": 40, "damage": 12, "cadence": 0.9, "accuracy": 0.5, "cloakedFactor": 1, "movingFactor": 0.8}
+     ]},
+    {"id": "old-man", "label": "Le vieil homme",
+     "text": "L'armure tombe. Un vieil homme, seul dans la neige, sans arme.",
+     "line": {"speaker": "Hale", "text": "Fais-le. Prends-moi. Mets-moi dans ta collection…"},
+     "until": {},
+     "disarmed": true,
+     "sight": null,
+     "speed": 0, "keepRange": 0, "damageTaken": {"blade": 0, "plasma": 0}, "holdHealth": 0.25,
+     "attacks": []}
+   ],
+   "choice": {
+    "leaveMeters": 80,
+    "reward": {"honor": 0, "reputation": 0, "fault": false, "badBlood": false, "codex": ["L’arme rendue"],
+     "trophies": [{"kind": "hale-mask", "label": "Le masque volé de Hale", "honor": 0}], "flags": ["weaponRecovered"]},
+    "options": {
+     "finish": {"label": "L’achever", "honor": -100, "reputation": -3, "fault": true, "badBlood": true, "codex": ["La fin de Hale : achevé"], "trophies": [], "flags": [],
+      "text": "À l'autel, Sœur-de-Pierre vous tourne le dos : « Un vieillard sans arme. Tu sais ce que tu es devenu. »"},
+     "cold": {"label": "Le laisser au froid", "honor": 0, "reputation": 0, "fault": false, "badBlood": false, "codex": ["La fin de Hale : le froid"], "trophies": [], "flags": [],
+      "line": {"speaker": "Hale", "text": "Tu me dois ça… Tu me le dois…"},
+      "text": "Hale crie dans la tempête, puis se tait. À l'autel : « Le froid l'a jugé. Pas toi. »"},
+     "argos": {"label": "Le laisser à ARGOS", "honor": 0, "reputation": 0, "fault": false, "badBlood": false, "codex": ["La fin de Hale : ARGOS"], "trophies": [], "flags": ["cordonDown", "ironhookEarly"],
+      "text": "L'hélicoptère d'ARGOS descend. On emmène Hale. À l'autel : « Les Oomans jugeront l'un des leurs. C'est bien ainsi. »"}
+    }
+   }
+  }
+ },
+ "heat": {
+  "note": "jauge de chaleur du chasseur à Frost Isle : elle baisse dehors dans les zones de `zones`, plus vite par les temps de `blizzardWeather`, remonte près d'une source, et blesse quand elle est vide",
+  "island": "frost-isle", "zones": ["13.3"], "blizzardWeather": ["blizzard"],
+  "max": 100, "start": 100, "low": 25,
+  "lossPerSecond": 1.2, "blizzardLossPerSecond": 1.3, "gainPerSecond": 8, "restGainPerSecond": 0, "damagePerSecond": 4,
+  "sources": [
+   {"zone": "13.2", "offset": [0, 0], "radius": 25, "label": "le chauffage de la station"},
+   {"zone": "13.3", "offset": [-60, 40], "radius": 8, "label": "le moteur encore chaud de l'hélicoptère de Hale"}
+  ]
+ }
+}

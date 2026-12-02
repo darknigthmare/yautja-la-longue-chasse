@@ -1,0 +1,22 @@
+# Preserve the two user-provided source briefs without newline conversion.
+docs/specifications/homeworld-v81/*.txt -text
+
+# Keep this archived image-generation prompt byte-identical, including its final space.
+art-source/v100/pit/scar/specials-presentations/intake/scar-special-s3-attempt-11-left.prompt.txt -text -whitespace
+
+# Keep the captured post-consolidation audit logs byte-exact.
+docs/qa/current-integration-20261103/logs/*.log -text -whitespace
+docs/qa/current-integration-20261103/*.log -text -whitespace
+
+# Preserve the delivered Xeno inventory's UTF-8 BOM and CRLF line endings.
+art-source/xeno-prime/berceau-enfoui/v2.3/INVENTAIRE.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# --- Claude Code Game Studios (CCGS) workflow ---
+*.sh text eol=lf
+*.awk text eol=lf
+.worktreeinclude text eol=lf
+*.tsv text eol=lf
+.claude/**/*.md text eol=lf
+
+# Recovered source packs retain their original bytes, including historical CRLF.
+art-source/project-recovery-20261117/corpus/** -text -whitespace

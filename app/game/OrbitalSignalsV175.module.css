@@ -1,0 +1,86 @@
+.marker {
+  position: absolute;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 34%;
+  min-height: 44px;
+  transform: translate(-50%, -50%);
+  padding: 0.3rem 0.45rem;
+  border: 1px solid #c9a56e;
+  border-radius: 0.2rem;
+  background: #171911;
+  color: #f4e2bb;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.marker[data-near="true"] {
+  border-color: #a0dfc9;
+  color: #dcf8ea;
+}
+
+.marker:focus-visible,
+.log button:focus-visible {
+  outline: 2px solid #fff1be;
+  outline-offset: 3px;
+}
+
+.log {
+  padding: 0.85rem;
+  border: 1px solid #42706a;
+  background: #101e1b;
+  color: #e1eeea;
+}
+
+.log h2,
+.log p {
+  margin: 0;
+}
+
+.log h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.log ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log li {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.6rem;
+  border: 1px solid #35524c;
+}
+
+.log p {
+  font-size: 0.84rem;
+}
+
+.log button {
+  min-height: 44px;
+  border: 1px solid #9dc7b8;
+  border-radius: 0.2rem;
+  padding: 0.35rem 0.55rem;
+  background: #213a33;
+  color: inherit;
+}
+.log button:disabled,
+.marker:disabled {
+  opacity: 0.65;
+}
+
+.log p[role="status"] {
+  margin-top: 0.5rem;
+  color: #f4e2bb;
+}

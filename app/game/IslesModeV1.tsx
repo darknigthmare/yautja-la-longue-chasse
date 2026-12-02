@@ -1,0 +1,1328 @@
+"use client";
+/** The Isles V1 · open-world mode (docs/campagne/MODE_THE_ISLES_20261121.md, section 15.2):
+ * the view prototype on the test island, the reverse hunt on Verdant, solo against the AI,
+ * and Verdant in free hunt (step 4). The free hunt keeps its progress in its own `islesV1`
+ * profile; nothing here touches the campaign. */
+import {useEffect, useRef, useState, type CSSProperties} from "react";
+import tuningJson from "./data/islesTuningV1.json";
+import testMapJson from "./data/islesMapTestV1.json";
+import verdantMapJson from "./data/islesMapVerdantV1.json";
+import rulesJson from "./data/islesReverseHuntV1.json";
+import freeRulesJson from "./data/islesFreeHuntV1.json";
+import verdantWorldJson from "./data/islesVerdantWorldV1.json";
+import modelsJson from "./data/islesModelsV1.json";
+import archipelagoJson from "./data/islesArchipelagoV1.json";
+import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
+import livingJson from "./data/islesLivingWorldV1.json";
+import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
+import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "./isles/islesBossSpoilsV1";
+import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, recordIslesKillV1, stepIslesTrophyV1} from "./isles/islesTrophyV1";
+import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaRemoteDeathV1, islesFaunaLegendaryDayV1, islesFaunaSpawnLegendaryV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaLegendaryV1,
+  type IslesFaunaRulesV1} from "./isles/islesFaunaV1";
+import missionsJson from "./data/islesMissionsV1.json";
+import bossesJson from "./data/islesBossesV1.json";
+import {createIslesBossV1, createIslesHeatV1, islesBossChoiceV1, islesHeatBlizzardV1, islesHeatExposedV1, islesHeatNearSourceV1, islesHeatSourcesV1, stepIslesBossV1,
+  stepIslesHeatV1, type IslesBossEffectsV1, type IslesBossesRulesV1, type IslesBossStateV1, type IslesBossWeaponV1} from "./isles/islesBossV1";
+import {createIslesMissionStateV1, islesMissionBossV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionTargetIdV1, stepIslesMissionV1,
+  type IslesMissionsRulesV1} from "./isles/islesMissionsV1";
+import {ISLES_UNDERGROUND_REACH_V1, islesUndergroundPlacesV1} from "./isles/islesUndergroundRegistryV1";
+import {islesUndergroundEntrancesV1, islesUndergroundOriginV1, islesUndergroundSpawnV1, type IslesUndergroundKindV1} from "./isles/islesUndergroundV1";
+import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEventWeatherV1, islesPeopleRulesWithEventsV1, type IslesActiveEventV1,
+  type IslesEventsRulesV1} from "./isles/islesEventsV1";
+import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
+  type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
+import {nearestWalkableV1} from "./isles/islesPathV1";
+import {screenToWorldMoveV1, stepCameraLeadV1, viewBasisV1, type IslesCameraTuningV1} from "./isles/islesCameraV1";
+import {heightAtV1, kindAtV1, markerV1, parseIslesMapV1, tileAtV1, tileCenterV1, type IslesMapSourceV1, type IslesMapV1} from "./isles/islesMapV1";
+import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloakTuningV1, type IslesMovementTuningV1} from "./isles/islesMovementV1";
+import {createReverseHuntV1, reversePhaseLabelV1, stepReverseHuntV1, type ReverseHuntRulesV1, type ReverseHuntStateV1} from "./isles/islesReverseHuntV1";
+import {createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
+import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, saveIslesProfileV1, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
+import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
+import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type IslesViewEntityV1} from "./isles/islesSceneV1";
+import cloudConfigJson from "./data/cloudAccountConfigV71.json";
+import {createIslesRealtimeClientV1, islesRoomChatV1, islesRoomChatViewV1, islesRoomCodeParseV1, islesRoomCodeV1, islesRoomMarkersV1, islesRoomMissionV1, islesRoomSeedV1,
+  islesRoomTrophyShareV1, ISLES_REALTIME_TIMING_V1, ISLES_ROOM_NO_MISSION_V1, ISLES_ROOM_RULES_V1, type IslesRealtimeClientV1,
+  type IslesRoomChatLineV1, type IslesSocketV1} from "./isles/islesRealtimeV1";
+import styles from "./IslesModeV1.module.css";
+
+type PlayKind = "view" | "reverse" | "free" | "world";
+const movement = tuningJson.movement as IslesMovementTuningV1;
+const cloak = tuningJson.cloak as IslesCloakTuningV1;
+const cameraTuning = tuningJson.camera as IslesCameraTuningV1;
+const rules = rulesJson as unknown as ReverseHuntRulesV1;
+const freeRules = freeRulesJson as unknown as FreeHuntRulesV1;
+const models = modelsJson.models as Record<string, IslesModelSpecV1>;
+const SIM_DT = 1 / 60;
+
+const clock = (seconds: number) => {
+  const s = Math.max(0, Math.ceil(seconds));
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+};
+const hourText = (hour: number) => String(Math.floor(hour)).padStart(2, "0") + " h " + String(Math.floor((hour % 1) * 60)).padStart(2, "0");
+const STATUS_LABELS: Record<string, string> = {active: "debout", downed: "à terre", dead: "mort", trophy: "trophée pris", escaped: "parti"};
+const OUTCOME_LABELS: Record<string, string> = {
+  fuite: "Les humains ont fui l’île.", tenir: "Les humains ont tenu jusqu’à la fin.", abattu: "Le Yautja a été abattu.",
+  autodestruction: "L’autodestruction a emporté des membres de l’équipe.", "autodestruction-parfaite": "Tous les humains sont sortis du rayon.",
+  chasse: "Aucun humain n’a quitté l’île.", "chasse-parfaite": "Chasse parfaite : tous les trophées pris.", faute: "Faute grave : un humain rendu a été frappé.",
+  duel: "Le dernier humain a gagné le duel et s’enfuit.",
+};
+const MISSION_STEPS: Record<string, string> = {
+  camp: "Rejoindre le camp des braconniers, à l’ouest du fleuve.", traces: "Lire les trois traces du camp (G).", radio: "Écouter la radio du camp sans être vu.",
+  chief: "Tuer le chef du camp (à la lame pour l’honneur).", contract: "Fouiller le corps du chef (G).",
+};
+
+function storage(): IslesStorageV1 | null {
+  try { return typeof window !== "undefined" ? window.localStorage : null; } catch { return null; }
+}
+
+interface FreeHudV1 {
+  hour: number; day: number; night: boolean; moonless: boolean; alert: number; reputation: number; honor: number; health: number; heat: number; overheated: boolean;
+  carried: string[]; trophyProgress: number | null; prompt: string; contracts: {text: string; reward: number; done: boolean; accepted: boolean}[];
+  mission: string | null; trial: string | null; log: string[]; dead: boolean; lair: boolean; fragments: number; saved: string;
+}
+
+interface HudV1 {
+  fps: number;
+  actor: Pick<IslesActorV1, "cloaked" | "cloakEnergy" | "climbing" | "swimming" | "wading" | "running" | "y">;
+  rotation: number;
+  zoom: number;
+  thermal: boolean;
+  stats: {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number};
+  reverse?: {
+    remaining: number; phase: string; night: boolean; rain: boolean; health: number; heat: number; overheated: boolean; honor: number;
+    jammed: boolean; trophy: number | null; selfDestruct: string; selfDestructTimer: number; duel: string; canTrophy: boolean;
+    humans: {id: string; name: string; role: string; status: string; armed: boolean; surrendered: boolean; carrying: string | null; health: number}[];
+    pieces: {name: string; found: boolean; carried: boolean}[];
+    extraction: string; eta: number; log: string[]; outcome: ReverseHuntStateV1["outcome"]; seed: number;
+  };
+  free?: FreeHudV1;
+  world?: {island: string; biome: string; zone: string | null; east: number; south: number; sizeKm: [number, number]; cached: number;
+    hour: number; night: boolean; weather: string; weatherId: string;
+    /** Events under way on the island of the hunter. */
+    events: string[];
+    /** The mission under way: its title, the text of its step and the distance to its point. */
+    mission: string | null; fog: number; flash: boolean; altitude: number;
+    stop: {label: string; distance: number; next: string[]} | null; riding: string | null; boardable: string | null; vehicles: number;
+    /** G at a doorway: entering a place below or inside, or going out. */
+    doorway: string | null;
+    /** The room of the hunt with others (islesRealtimeV1): its code, its state and the hunters in it. */
+    room: string | null;
+    /** The boss under way: name, phase, health; and the warmth of the hunter on Frost Isle (0..1), null elsewhere. */
+    boss: string | null; heat: number | null;
+    /** The last phrases of the room (author, text). */
+    chat: {name: string; text: string}[];
+    animals: number; people: number; alert: number; carried: number; kept: number; taking: number | null; trophyHere: boolean; honor: number; reputation: number; saved: string; health: number; log: string[]};
+}
+
+declare global {
+  interface Window { __islesV1?: Record<string, unknown> }
+}
+
+/** Metres an aircraft in flight keeps above the ground under it. */
+const AIR_CLEARANCE = 60;
+
+/** Hull colour of a vehicle volume by transport class. */
+const VEHICLE_COLORS: Record<string, string> = {rail: "#7d8794", route: "#c9a23a", mer: "#e8e6df", air: "#f2f2f2", "câble": "#b5483a"};
+
+const MAP_COLORS: Record<string, [number, number, number]> = {
+  water: [36, 84, 112], ford: [86, 126, 108], sand: [210, 190, 132], grass: [104, 146, 70], jungle: [58, 100, 48], mud: [118, 96, 66], road: [134, 124, 110],
+  bush: [70, 116, 52], crate: [134, 102, 56], rock: [134, 132, 122], tree: [32, 66, 28], wall: [180, 168, 146], roof: [150, 76, 50], pillar: [164, 158, 146], ruin: [196, 186, 146],
+  snow: [238, 244, 248], lava: [226, 84, 32], savanna: [194, 178, 100], pine: [28, 68, 52], palm: [84, 150, 74], building: [112, 116, 128],
+  rail: [60, 54, 50], cactus: [70, 120, 70], deadtree: [60, 52, 46], reed: [150, 160, 90], crop: [190, 176, 80],
+};
+
+/** The island seen from above, for the map key (M). */
+function drawIslandMap(canvas: HTMLCanvasElement, map: IslesMapV1, step: number, sampleKind: (tx: number, tz: number) => string = (tx, tz) => kindAtV1(map, tx, tz)) {
+  const size = Math.ceil(map.width / step);
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const image = ctx.createImageData(size, size);
+  for (let z = 0; z < size; z++) for (let x = 0; x < size; x++) {
+    const c = MAP_COLORS[sampleKind(Math.min(map.width - 1, x * step), Math.min(map.depth - 1, z * step))] ?? [0, 0, 0], o = (z * size + x) * 4;
+    image.data[o] = c[0]; image.data[o + 1] = c[1]; image.data[o + 2] = c[2]; image.data[o + 3] = 255;
+  }
+  ctx.putImageData(image, 0, 0);
+}
+
+/** A hunt with others: the code of the room and the name of this hunter. */
+interface IslesRoomV1 { code: string; name: string }
+
+function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
+  kind: PlayKind;
+  seed: number;
+  room?: IslesRoomV1;
+  onQuit: () => void;
+  readProfileStorage: () => IslesStorageV1 | null;
+  embedded: boolean;
+}) {
+  const roomCode = room?.code, roomName = room?.name ?? "";
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const labelsRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLCanvasElement>(null);
+  const [hud, setHud] = useState<HudV1 | null>(null);
+  const [failure, setFailure] = useState("");
+  const [restart, setRestart] = useState(0);
+  const [mapOpen, setMapOpen] = useState(false);
+  const [mapMarks, setMapMarks] = useState<{x: number; z: number; label: string; tone: string}[]>([]);
+  const [worldMeters, setWorldMeters] = useState(verdantWorldJson.size * tuningJson.tileMeters);
+  const travelRef = useRef<(x: number, z: number) => void>(() => undefined);
+
+  useEffect(() => {
+    const canvas = canvasRef.current, labelLayer = labelsRef.current;
+    if (!canvas || !labelLayer) return;
+    let world: FreeHuntWorldV1 | null = null;
+    if (kind === "free") world = generateIslesWorldV1(verdantWorldJson as unknown as IslesWorldSourceV1, tuningJson.tileMeters);
+    const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900, livingJson as unknown as IslesLivingSourceV1,
+      islesUndergroundPlacesV1()) : null;
+    const map = archipelago?.map ?? world?.map ?? parseIslesMapV1((kind === "reverse" ? verdantMapJson : testMapJson) as unknown as IslesMapSourceV1, tuningJson.tileMeters);
+    queueMicrotask(() => setWorldMeters(map.width * map.tileMeters));
+    let scene: IslesSceneV1;
+    try { scene = createIslesSceneV1(canvas, map, archipelago ? {...cameraTuning, distance: cameraTuning.distance * 3} : cameraTuning, {models, streamRadius: 3, undergroundStartTz: archipelago?.surfaceDepth}); } catch {
+      queueMicrotask(() => setFailure("WebGL indisponible : le mode The Isles demande WebGL2."));
+      return;
+    }
+    /** Dry, walkable spot nearest to a world point (the archipelago's anchors may sit on a roof or a tree). */
+    const landing = (x: number, z: number) => {
+      const [tx, tz] = tileAtV1(map, x, z);
+      const spot = nearestWalkableV1(map, tx, tz, 40);
+      return spot ? tileCenterV1(map, spot[0], spot[1]) : {x, z};
+    };
+    const spawn = archipelago ? landing(markerV1(map, "spawn").x, markerV1(map, "spawn").z) : markerV1(map, "spawn" in map.markers ? "spawn" : "yautjaDrop");
+    let actor = createIslesActorV1(map, spawn.x, spawn.z, cloak);
+    travelRef.current = (x, z) => {
+      if (!archipelago) return;
+      inside = null;
+      const site = [...archipelago.sites].sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
+      const to = landing(site.x, site.z);
+      actor = createIslesActorV1(map, to.x, to.z, cloak);
+      setMapOpen(false);
+    };
+    // Places below and inside (islesUndergroundV1): their entrances on the surface, and the place the hunter is in.
+    let inside: {placeId: string; kind: IslesUndergroundKindV1; entrance: {x: number; z: number}} | null = null;
+    const zoneCentre = (zoneId: string) => { const site = archipelago?.sites.find(item => item.id === zoneId); return site ? {x: site.x, z: site.z} : null; };
+    const entrances = archipelago?.underground ? islesUndergroundEntrancesV1(archipelago.underground, zoneCentre) : [];
+    /** Where a mission step sees the hunter: inside a place, a step of a surface zone sees him at the entrance he came by
+     * (the place lies far south, in its band: "leave the lodge" must not be done by going in). */
+    const missionHunter = (step: {place?: string} | undefined) => inside && !step?.place
+      ? {x: inside.entrance.x, y: actor.y, z: inside.entrance.z} : {x: actor.x, y: actor.y, z: actor.z};
+    /** The entrance within reach of the hunter on the surface, or the way out within reach inside. */
+    const doorway = () => {
+      if (!archipelago?.underground) return null;
+      if (inside) {
+        const spawn = islesUndergroundSpawnV1(archipelago.underground, inside.placeId, map.tileMeters);
+        return spawn && Math.hypot(actor.x - spawn.x, actor.z - spawn.z) <= ISLES_UNDERGROUND_REACH_V1.exit ? {out: true as const, label: "sortir"} : null;
+      }
+      const near = entrances.find(item => Math.hypot(actor.x - item.x, actor.z - item.z) <= ISLES_UNDERGROUND_REACH_V1.entrance);
+      return near ? {out: false as const, label: "entrer : " + near.label, entrance: near} : null;
+    };
+    /** G at a doorway: in (to the place) or out (back to the entrance used). */
+    const passDoorway = (): boolean => {
+      const door = doorway();
+      if (!door || !archipelago?.underground) return false;
+      if (door.out && inside) { const back = landing(inside.entrance.x + 2, inside.entrance.z + 2); inside = null; actor = createIslesActorV1(map, back.x, back.z, cloak); return true; }
+      if (!door.out && door.entrance) {
+        const spawn = islesUndergroundSpawnV1(archipelago.underground, door.entrance.place.id, map.tileMeters);
+        if (!spawn) return false;
+        inside = {placeId: door.entrance.place.id, kind: door.entrance.place.kind, entrance: {x: door.entrance.x, z: door.entrance.z}};
+        actor = createIslesActorV1(map, spawn.x, spawn.z, cloak);
+        return true;
+      }
+      return false;
+    };
+    // Living world of the archipelago: weather by climate, transport lines on their real ways.
+    const weatherRules = livingJson as unknown as IslesWeatherRulesV1;
+    const climates = new Map<string, string>(archipelagoJson.islands.map(island => [island.id, island.climate]));
+    const faunaRules = livingJson as unknown as IslesFaunaRulesV1;
+    // Trophies of the archipelago follow the rules of the free hunt of Verdant.
+    const trophyRules = {...freeRules.trophy, deliveredBonus: freeRules.honor.deliveredBonus};
+    const placeLabel = () => archipelago?.placeAt(actor.x, actor.z)?.zone ?? archipelago?.placeAt(actor.x, actor.z)?.island ?? "en mer";
+    const eventsRules = livingJson.events as unknown as IslesEventsRulesV1;
+    const missionRules = missionsJson as unknown as IslesMissionsRulesV1;
+    /** People rules with the populations of the events under way and of the mission (as one more event). */
+    const peopleRulesFor = (events: IslesActiveEventV1[], mission: ReturnType<typeof createIslesMissionStateV1>) => {
+      const extra = islesMissionPopulationV1(missionRules, mission);
+      const all = extra ? [...events, {rule: {id: "mission", label: "", island: extra.island, chance: 0, startHour: 0, hours: 0, start: "", end: "", zones: extra.zones},
+        from: 0, to: 0, forced: true}] : events;
+      return islesPeopleRulesWithEventsV1(peopleRules, all) as typeof peopleRules;
+    };
+    /** A point of a place below or inside: its spawn, or the centre of its tile (u, v). */
+    const placePoint = (placeId: string, tile?: [number, number]) => {
+      const registry = archipelago?.underground, index = registry ? registry.places.findIndex(place => place.id === placeId) : -1;
+      if (!registry || index < 0) return null;
+      const origin = islesUndergroundOriginV1(registry, index), [u, v] = tile ?? registry.places[index].spawn;
+      return {x: (origin.tx + u + 0.5) * map.tileMeters, z: (origin.tz + v + 0.5) * map.tileMeters};
+    };
+    const zoneAt = (zoneId: string) => { const site = archipelago?.sites.find(item => item.id === zoneId); return site ? {x: site.x, z: site.z} : null; };
+    /** The centre of a tile of a place below or inside, in metres (the missions played in a place). */
+    const missionPlaceAt = (placeId: string, u: number, v: number) => placePoint(placeId, [u, v]);
+    const peopleRules = livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
+      restricted: {radiusMeters: number; zones: Record<string, number>}};
+    const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
+      const site = archipelago.sites.find(item => item.id === id);
+      return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
+    }) : [];
+    let trespassing: string | null = null;
+    const lairSites = archipelago ? Object.entries(peopleRules.lairs.zones).flatMap(([id, text]) => {
+      const site = archipelago.sites.find(item => item.id === id);
+      return site ? [{...landing(site.x, site.z), text}] : [];
+    }).concat(Object.entries(peopleRules.lairs.places ?? {}).flatMap(([placeId, lair]) => {
+      // A lair inside a cave: its room, below the island.
+      const at = placePoint(placeId, lair.tile);
+      return at ? [{...at, text: lair.text}] : [];
+    })) : [];
+    const worldHour = () => freeRules.clock.startHour + seconds / freeRules.clock.realSecondsPerHour;
+    const living = archipelago ? (() => {
+      const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
+      let network = createIslesTransportNetworkV1(livingJson as unknown as IslesLivingTransportV1, archipelagoJson as unknown as IslesArchipelagoSourceV1, ground);
+      // Boats, ferries and the cargo ship follow their sea routes, from quay to quay (scripts/build-isles-sea-routes-v1.mjs).
+      for (const [lineId, points] of Object.entries(livingJson.seaRoutes.lines as unknown as Record<string, [number, number][]>)) network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => ({x, z, y: 0})));
+      // Planes and helicopters follow their air corridors, round the ground higher than their cruise (scripts/build-isles-air-routes-v1.mjs).
+      for (const [lineId, points] of Object.entries(livingJson.airRoutes.lines as unknown as Record<string, [number, number][]>)) network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => ({x, z})));
+      for (const [lineId, points] of Object.entries(archipelago.linePaths)) {
+        // A terminus inside a building keeps the level of the street that leads to it.
+        let level = 0;
+        network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => { const t = ground(x, z); if (t.kind !== "building") level = Math.max(0, t.height); return {x, z, y: level}; }));
+      }
+      return {mission: createIslesMissionStateV1(), events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
+        bossDefeated: [] as string[], bossChoice: null as string | null, boss: null as IslesBossStateV1 | null,
+        heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: livingJson.hunter.health, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
+    })() : null;
+    // The room of the hunt with others: the same world (its seed comes from the code), the other hunters, the shared deaths and clock.
+    const hunterId = (globalThis.crypto?.randomUUID?.() ?? String(Math.random()).slice(2)).slice(0, 36);
+    const realtime: IslesRealtimeClientV1 | null = living && roomCode ? createIslesRealtimeClientV1({projectUrl: cloudConfigJson.url, publishableKey: cloudConfigJson.publishableKey,
+      code: roomCode, id: hunterId, name: roomName, open: url => new WebSocket(url) as unknown as IslesSocketV1, clock: () => performance.now()}) : null;
+    let roomStateAt = 0, roomClockAt = 0, roomMission = ISLES_ROOM_NO_MISSION_V1, roomChat: IslesRoomChatLineV1[] = [], roomHunters = 0;
+    const missionSteps = Object.fromEntries((missionsJson as unknown as IslesMissionsRulesV1).list.map(item => [item.id, item.steps.length]));
+    /** Sends where this hunter stands in its mission, and keeps it as the room's mission seen from here. */
+    const shareMission = (status: "started" | "step" | "done" | "failed") => {
+      if (!living?.mission.id && status !== "done") return;
+      const mission = living?.mission.id ?? roomMission.mission;
+      if (!mission) return;
+      roomMission = {mission, step: status === "done" ? Math.max(0, (missionSteps[mission] ?? 1) - 1) : living?.mission.step ?? 0, status};
+      realtime?.send({type: "mission", mission, step: roomMission.step, status});
+    };
+    /** The honour this hunter keeps of a kill: all of it alone; with companions in range, the killer's share (islesRealtimeV1). */
+    const shareKill = (target: string, kind: "person" | "animal", honor: number, fault: boolean) => {
+      if (!realtime || realtime.status !== "open") return honor;
+      const near = realtime.remotes(performance.now()).filter(other => other.state.inside === (inside?.placeId ?? null))
+        .map(other => ({id: other.id, meters: Math.hypot(other.state.x - actor.x, other.state.z - actor.z)}))
+        .filter(item => item.meters <= ISLES_ROOM_RULES_V1.trophy.rangeMeters).slice(0, 5);
+      realtime.send({type: "trophy", target, kind, honor, fault, near});
+      if (fault || honor <= 0) return honor;
+      return islesRoomTrophyShareV1({by: hunterId, honor, fault, near}, realtime.hunters()).shares.find(item => item.id === hunterId)?.honor ?? honor;
+    };
+    /** Says a phrase of the closed list (keys 1 to 8 in a room). */
+    const say = (index: number) => {
+      const phrase = ISLES_ROOM_RULES_V1.say.phrases[index];
+      if (!realtime || !phrase || !realtime.send({type: "say", phrase: phrase.id})) return;
+      roomChat = islesRoomChatV1(roomChat, [{type: "say", from: hunterId, phrase: phrase.id}], performance.now(), realtime.hunters());
+    };
+    /** Sends this hunter's state, takes the messages of the others: kills, clock of the eldest, forced events. */
+    const syncRoom = () => {
+      if (!realtime || !living || realtime.status !== "open") return;
+      if (seconds - roomStateAt >= ISLES_REALTIME_TIMING_V1.stateSeconds) {
+        roomStateAt = seconds;
+        realtime.send({type: "state", t: seconds, state: {x: actor.x, y: actor.y, z: actor.z, facing: actor.facing, cloaked: actor.cloaked,
+          health: Math.max(0, living.health), riding: living.riding, inside: inside?.placeId ?? null}});
+      }
+      if (realtime.eldest() && seconds - roomClockAt >= ISLES_REALTIME_TIMING_V1.clockSeconds) { roomClockAt = seconds; realtime.send({type: "clock", seconds}); }
+      const note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
+      const taken = realtime.take(), hunters = realtime.hunters();
+      // The room's mission: the eldest leads, a companion can only move it forward (islesRoomMissionV1).
+      const followed = islesRoomMissionV1(roomMission, taken, {self: hunterId, hunters, steps: missionSteps});
+      if (followed.changed && worldProfile) {
+        const next = followed.mission;
+        roomMission = next;
+        if (next.mission && (next.status === "started" || next.status === "step") && (living.mission.id !== next.mission || living.mission.step !== next.step)) {
+          living.mission = {...createIslesMissionStateV1(), id: next.mission, step: next.step};
+          living.eventPeopleRules = peopleRulesFor(living.events, living.mission);
+          note("Mission de la salle : " + (missionRules.list.find(item => item.id === next.mission)?.title ?? next.mission) + ", étape " + (next.step + 1) + ".");
+        }
+        if (followed.completed && worldProfile.missions[followed.completed] !== "done") {
+          const done = missionRules.list.find(item => item.id === followed.completed);
+          worldProfile.missions[followed.completed] = "done";
+          if (done && !worldProfile.codex.includes(done.reward.codex)) worldProfile.codex.push(done.reward.codex);
+          if (done) { worldProfile.honor += done.reward.honor; living.honor += done.reward.honor; }
+          worldDirty = true; living.mission = createIslesMissionStateV1(); living.eventPeopleRules = peopleRulesFor(living.events, living.mission);
+          note("Mission de la salle accomplie : " + (done?.title ?? followed.completed) + (done ? " · honneur + " + done.reward.honor : ""));
+        }
+        if (followed.failed) { living.mission = createIslesMissionStateV1(); living.eventPeopleRules = peopleRulesFor(living.events, living.mission); note("Mission de la salle abandonnée."); }
+      }
+      // The eldest tells the room's mission again to whoever comes in.
+      if (realtime.eldest() && hunters.length > roomHunters && living.mission.id) shareMission("step");
+      roomHunters = hunters.length;
+      roomChat = islesRoomChatV1(roomChat, taken, performance.now(), hunters);
+      for (const message of taken) {
+        if (message.type === "trophy" && !message.fault && message.honor > 0) {
+          const mine = islesRoomTrophyShareV1(message, hunters).shares.find(item => item.id === hunterId && item.role === "companion");
+          if (mine?.honor) { living.honor += mine.honor; if (worldProfile) { worldProfile.honor += mine.honor; worldDirty = true; } note("Part d’une chasse commune · honneur + " + mine.honor); }
+        }
+        if (message.type === "kill" && message.kind === "person") living.people = islesPeopleRemoteDeathV1(living.people, message.target);
+        else if (message.type === "kill") living.fauna = islesFaunaRemoteDeathV1(living.fauna, message.target);
+        else if (message.type === "clock" && !realtime.eldest() && Math.abs(message.seconds - seconds) > 0.5) seconds = message.seconds;
+        else if (message.type === "event") living.forcedEvents = {...living.forcedEvents, [message.id]: worldHour()};
+      }
+    };
+    const match = kind === "reverse" ? createReverseHuntV1(map, rules, {movement, cloak}, seed) : null;
+    if (match) actor = match.yautja.actor;
+    const loaded = kind === "free" || kind === "world" ? loadIslesProfileV1(readProfileStorage()) : null;
+    const free: FreeHuntStateV1 | null = world && loaded ? createFreeHuntV1(world, freeRules, {movement, cloak}, loaded.profile, seed) : null;
+    if (free) actor = free.player.actor;
+    let saveNote = loaded?.warning ?? "";
+    let lastSave = performance.now();
+    // The whole archipelago shares the Isles profile of the free hunt: honor, faults and reputation are kept.
+    const worldProfile = archipelago && loaded ? loaded.profile : null;
+    const bossRules = bossesJson as unknown as IslesBossesRulesV1;
+    const bossPoint = (wanted: {zone: string; place?: string; tile?: [number, number]; offset?: [number, number]}) => {
+      const {zone, place, tile, offset = [0, 0]} = wanted;
+      const center = zoneAt(zone);
+      const point = place && tile ? missionPlaceAt(place, tile[0], tile[1]) : center && {x: center.x + offset[0], z: center.z + offset[1]};
+      return point && {...point, y: heightAtV1(map, ...tileAtV1(map, point.x, point.z))};
+    };
+    let worldDirty = false;
+    if (living && worldProfile) {
+      worldDirty = restoreIslesBossSpoilsV1(worldProfile, (mission, boss) => {
+        const step = missionRules.list.find(item => item.id === mission)?.steps.find(item => item.kind === "boss" && item.boss === boss);
+        return step?.kind === "boss" ? bossPoint(step) : null;
+      });
+      living.trophies = registerIslesBossSpoilKillsV1(worldProfile, living.trophies, bossRules);
+    }
+    const bossSpoilsNear = () => worldProfile ? visibleIslesBossSpoilsV1(worldProfile, actor, inside?.placeId ?? null) : [];
+    const nearbyTrophyBodies = () => living ? [
+      ...[...islesPeopleViewV1(living.people), ...islesFaunaViewV1(living.fauna)]
+        .filter(item => item.dead && Math.hypot(item.x - actor.x, item.z - actor.z) < 12),
+      ...bossSpoilsNear(),
+    ] : [];
+    const persist = () => {
+      if (worldProfile) { const kept = saveIslesProfileV1(readProfileStorage(), worldProfile); saveNote = kept ? "" : "Progression non enregistrée (stockage local indisponible)."; worldDirty = false; lastSave = performance.now(); return; }
+      if (!free) return;
+      const ok = saveIslesProfileV1(readProfileStorage(), free.profile);
+      saveNote = ok ? "" : "Progression non enregistrée (stockage local indisponible).";
+      free.dirty = false; lastSave = performance.now();
+    };
+    // The heat sources of Frost Isle, once (islesBossV1).
+    const heatSources = islesHeatSourcesV1(bossRules.heat, zoneAt);
+    /** The final choice over Hale: honour, reputation, fault, codex and trophies (islesBossV1 gives the effects). */
+    const applyBossChoice = (choice: string, effects: IslesBossEffectsV1) => {
+      if (!living || !worldProfile) return;
+      living.bossChoice = choice;
+      living.honor += effects.honor; worldProfile.honor = Math.max(0, worldProfile.honor + effects.honor);
+      if (effects.reputation < 0) worldProfile.reputationPenalty = Math.min(9, worldProfile.reputationPenalty - effects.reputation);
+      if (effects.fault) worldProfile.faults += 1;
+      for (const entry of effects.codex) if (!worldProfile.codex.includes(entry)) worldProfile.codex.push(entry);
+      if (living.boss) for (const trophy of effects.trophies) {
+        if (isIslesBossSpoilKindV1(trophy.kind)) rememberIslesBossSpoilV1(worldProfile, trophy.kind, living.boss);
+      }
+      living.trophies = registerIslesBossSpoilKillsV1(worldProfile, living.trophies, bossRules);
+      worldDirty = true;
+      living.log.push(effects.text ?? "Le choix est fait."); if (living.log.length > 4) living.log.shift();
+    };
+    if (world && mapRef.current) drawIslandMap(mapRef.current, map, 2);
+    // The whole archipelago is drawn once, from one tile in forty (about 600 × 615 points).
+    const mapTimer = archipelago && mapRef.current ? window.setTimeout(() => { if (mapRef.current) drawIslandMap(mapRef.current, map, 40, (tx, tz) => archipelago.tileAt(tx, tz).kind); }, 300) : 0;
+    const keys = new Set<string>(), pressed = new Set<string>();
+    let rotation = 0, zoom = cameraTuning.defaultZoom, yaw = viewBasisV1(0, cameraTuning).yaw, zoomShown = cameraTuning.zoomHalfHeights[zoom];
+    let lead = {x: 0, z: 0}, thermal = false, frames = 0, fps = 0, fpsAt = performance.now(), lastHud = 0;
+    let acc = 0, last = performance.now(), raf = 0, stopped = false, seconds = 0;
+
+    const down = (event: KeyboardEvent) => {
+      if ((event.target as HTMLElement)?.closest?.("input,textarea,button")) return;
+      if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.code)) event.preventDefault();
+      if (!keys.has(event.code)) pressed.add(event.code);
+      keys.add(event.code);
+      if (event.code === "KeyR") rotation = (rotation + (event.shiftKey ? 3 : 1)) % 4;
+      if (event.code === "KeyV") zoom = (zoom + 1) % cameraTuning.zoomHalfHeights.length;
+      if (event.code === "KeyX" && !(match && match.yautja.jammedFor > 0)) thermal = !thermal;
+      if (event.code === "KeyM" && (world || archipelago)) setMapOpen(open => !open);
+      // In a room, 1 to 8: a phrase of the closed list.
+      if (realtime && /^Digit[1-8]$/.test(event.code)) say(Number(event.code.slice(5)) - 1);
+    };
+    const up = (event: KeyboardEvent) => keys.delete(event.code);
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault();
+      zoom = Math.min(cameraTuning.zoomHalfHeights.length - 1, Math.max(0, zoom + (event.deltaY > 0 ? 1 : -1)));
+    };
+    const blur = () => { keys.clear(); pressed.clear(); };
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", blur);
+    canvas.addEventListener("wheel", wheel, {passive: false});
+    const resize = () => scene.resize(canvas.clientWidth, canvas.clientHeight, window.devicePixelRatio || 1);
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    resize();
+    canvas.focus({preventScroll: true});
+
+    const held = (...codes: string[]) => codes.some(code => keys.has(code));
+    const once = (code: string) => pressed.has(code);
+    const moveInput = () => {
+      const ix = (held("KeyD", "ArrowRight") ? 1 : 0) - (held("KeyA", "ArrowLeft") ? 1 : 0);
+      const iy = (held("KeyW", "ArrowUp") ? 1 : 0) - (held("KeyS", "ArrowDown") ? 1 : 0);
+      const length = Math.hypot(ix, iy) || 1;
+      const move = screenToWorldMoveV1(ix / length, iy / length, viewBasisV1(rotation, cameraTuning));
+      return {moveX: move.x, moveZ: move.z, run: held("ShiftLeft", "ShiftRight"), jump: once("Space"), cloak: once("KeyC")};
+    };
+
+    // Milliseconds spent per part of the frame since the last QA reset (scripts/perf-isles-archipelago-v1.mjs).
+    const timing: Record<string, number> = {};
+    const nowMs = () => performance.now();
+    const spent = (part: string, since: number) => { timing[part] = (timing[part] ?? 0) + nowMs() - since; };
+    const simulate = (dt: number, first: boolean) => {
+      const simulateFrom = nowMs();
+      const input = moveInput();
+      if (!first) { input.jump = false; input.cloak = false; }
+      if (match) {
+        stepReverseHuntV1(match, {...input, strike: first && once("KeyE"), plasma: first && once("KeyF"), trophyHeld: held("KeyT"),
+          selfDestruct: first && once("Enter"), acceptDuel: first && once("KeyY")}, map, rules, {movement, cloak}, dt);
+        actor = match.yautja.actor;
+        if (match.yautja.jammedFor > 0) thermal = false;
+      } else if (free && world) {
+        stepFreeHuntV1(free, {...input, strike: first && once("KeyE"), plasma: first && once("KeyF"), trophyHeld: held("KeyT"), interact: first && once("KeyG")},
+          world, freeRules, {movement, cloak}, dt);
+        actor = free.player.actor;
+      } else if (archipelago && living) {
+        // Weather of the island under the hunter: it drains the cloak, slows the pace and stops boats and aircraft.
+        const place = archipelago.placeAt(actor.x, actor.z), islandId = place?.islandId ?? "";
+        // Events of the archipelago (escape, eruption, drives): their people, their weather, their lava bombs.
+        // Per step: G free of the vehicles, kills and wounds of the hunter, reports (read by the mission under way).
+        let gFree = false, missionCivilianHurt = false, missionReported = false, bossHit = false;
+        const bossHits: {damage: number; weapon: IslesBossWeaponV1; target?: string}[] = [];
+        const missionKills: {id: string; type: string}[] = [];
+        const eventLog = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
+        const events = islesActiveEventsV1(eventsRules, seed, worldHour(), living.forcedEvents), eventsKey = islesEventsKeyV1(events);
+        if (eventsKey !== living.eventsKey) {
+          const was = new Set(living.events.map(event => event.rule.id)), now = new Set(events.map(event => event.rule.id));
+          for (const event of events) if (!was.has(event.rule.id)) eventLog(event.rule.start);
+          for (const event of living.events) if (!now.has(event.rule.id)) eventLog(event.rule.end);
+          // The zones of the events that start or end are peopled again with their new tables (their calm people leave).
+          const changed = [...events.filter(event => !was.has(event.rule.id)), ...living.events.filter(event => !now.has(event.rule.id))];
+          const zones = changed.flatMap(event => Object.keys(event.rule.zones ?? {}));
+          living.events = events; living.eventsKey = eventsKey;
+          living.eventPeopleRules = peopleRulesFor(events, living.mission);
+          living.people = islesPeopleRepopulateZonesV1(living.people, zones);
+        }
+        living.weather = islesWeatherAtV1(weatherRules, climates.get(islandId) ?? "", worldHour(), seed,
+          {altitude: actor.y, snowLine: livingJson.relief.islands[islandId as keyof typeof livingJson.relief.islands]?.snowLine,
+            // Below or inside, no rain nor wind: the air is still.
+            forceType: inside ? "clair" : islesEventWeatherV1(living.events, islandId)});
+        const w = living.weather;
+        const before = living.vehicles;
+        // Drivers who saw the hunter: a frightened one speeds away, one who fights or lies dead at the wheel stops (an aircraft flies on).
+        const reactions: Record<string, "flee" | "stop" | "hold"> = islesDriverReactionsV1(living.people);
+        for (const v of before) if (v.cls === "air" && reactions[v.id] === "stop") delete reactions[v.id];
+        // Weather: a boat or an aircraft under way goes on to its next stop, then waits there until it clears (it never jumps).
+        for (const v of before) if (islesWeatherStopsV1(w, v.kind) && v.stopped && v.stopId) reactions[v.id] = "hold";
+        for (const [id, reaction] of Object.entries(reactions)) if (living.reacting[id] !== reaction) {
+          const v = before.find(item => item.id === id), name = v ? livingJson.transports[v.kind as keyof typeof livingJson.transports]?.label ?? v.kind : "véhicule";
+          if (reaction === "hold" && id !== living.riding) continue;
+          living.log.push(reaction === "flee" ? "Le conducteur du " + name + " prend peur et accélère." : reaction === "hold" ? "Le " + name + " attend à quai la fin du mauvais temps." : "Le " + name + " s’arrête.");
+          if (living.log.length > 4) living.log.shift();
+        }
+        living.reacting = reactions;
+        if (peopleRules.crews?.reactions) living.delays = islesVehicleDelaysStepV1(living.delays, reactions, peopleRules.crews.reactions, dt);
+        const vehiclesFrom = nowMs();
+        living.vehicles = islesVehiclesAtV1(living.network, seconds + dt, {x: actor.x, z: actor.z, radius: 420}, {delays: living.delays})
+          // Aircraft keep clear of the relief between two stops, whatever their cruise altitude.
+          .map(v => v.cls === "air" && !v.stopped ? {...v, y: Math.max(v.y, Math.min(v.y + AIR_CLEARANCE, archipelago.tileAt(Math.floor(v.x / map.tileMeters), Math.floor(v.z / map.tileMeters)).height + AIR_CLEARANCE * Math.min(1, v.speed / 20)))} : v);
+        spent("vehicles", vehiclesFrom);
+        const mine = living.riding ? living.vehicles.find(v => v.id === living.riding) : undefined;
+        const was = living.riding ? before.find(v => v.id === living.riding) : undefined;
+        if (first && once("KeyG")) {
+          if (living.riding) {
+            // Step off: down to the nearest ground beside the vehicle.
+            const to = landing(actor.x + 4, actor.z + 4);
+            actor = createIslesActorV1(map, to.x, to.z, cloak); living.riding = null;
+          } else if (!passDoorway()) {
+            // A doorway (4 m) comes before a vehicle (reached from its whole length): an entrance often stands by a stop.
+            const near = living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
+            if (near) { living.riding = near.id; actor = {...actor, x: near.x, y: near.y + near.height, z: near.z, vx: 0, vy: 0, vz: 0, climbing: false, swimming: false}; }
+            else gFree = true;
+          }
+        } else if (mine && was) {
+          // Carried by the roof or the deck: the hunter keeps his place on a vehicle that moves and turns.
+          const to = islesRideStepV1(was, mine, actor);
+          // The hunter walks on the roof or the deck at a walking pace, and stays on it: G steps off.
+          const pace = movement.walkSpeed * w.moveFactor * dt, wx = to.x + input.moveX * pace, wz = to.z + input.moveZ * pace;
+          const stay = islesVehicleDeckV1(mine, wx, wz).inside ? {x: wx, z: wz} : to;
+          const moving = stay !== to && Math.hypot(input.moveX, input.moveZ) > 0.1;
+          actor = {...actor, x: stay.x, y: islesVehicleDeckV1(mine, stay.x, stay.z).deckY, z: stay.z, vx: moving ? input.moveX * movement.walkSpeed : 0, vy: 0,
+            vz: moving ? input.moveZ * movement.walkSpeed : 0, facing: moving ? Math.atan2(input.moveX, input.moveZ) : actor.facing};
+          if (input.cloak) actor = {...actor, cloaked: !actor.cloaked && actor.cloakEnergy >= cloak.minToEngage};
+          // The cloak keeps its own life on a roof: it drains with the weather, gives out when empty, recovers when off.
+          const energy = actor.cloaked ? actor.cloakEnergy - cloak.drainPerSecond * w.cloakDrain * dt : Math.min(cloak.capacity, actor.cloakEnergy + cloak.regenPerSecond * dt);
+          actor = {...actor, cloakEnergy: Math.max(0, energy), cloaked: actor.cloaked && energy > 0};
+        } else {
+          if (living.riding) living.riding = null;
+          if (living.deadFor <= 0) actor = stepIslesActorV1(actor, input, map, {...movement, walkSpeed: movement.walkSpeed * w.moveFactor, runSpeed: movement.runSpeed * w.moveFactor},
+            {...cloak, drainPerSecond: cloak.drainPerSecond * w.cloakDrain, runDrainPerSecond: cloak.runDrainPerSecond * w.cloakDrain}, dt).actor;
+        }
+        // Rain, storms and ash make the cloak shimmer: it is seen from further away.
+        const cloakSight = w.cloakFlicker ? livingJson.weatherRules.cloakFlickerSight : 1;
+        // Wildlife of the island: it flees, charges or hunts; the wrist blades and the plasma caster answer.
+        const h = livingJson.hunter, note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
+        // Lava bombs of an eruption around the summit.
+        const lava = living.deadFor <= 0 && !living.riding ? islesEventHazardDamageV1(living.events, zoneAt, actor, seconds, seconds + dt, seed) : 0;
+        if (lava > 0) { living.health -= lava; living.hurtAt = seconds; note("Bombe de lave : − " + lava); }
+        const fired = first && once("KeyF") && seconds - living.plasmaAt >= h.plasmaSeconds && living.deadFor <= 0;
+        if (fired) living.plasmaAt = seconds;
+        const faunaFrom = nowMs();
+        const stepped = stepIslesFaunaV1(living.fauna, faunaRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
+          noise: fired ? h.plasmaNoise : undefined}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight}, dt);
+        living.fauna = stepped.state;
+        // The legendary of the island, on the days it is met, once the hunter comes near its zone (once per game).
+        if (worldProfile) (livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]).forEach((legend, index) => {
+          if (legend.island !== islandId || worldProfile.legendariesTaken.includes(legend.id) || !islesFaunaLegendaryDayV1(legend, index, Math.floor(worldHour() / 24), seed)) return;
+          const at = zoneAt(legend.zone);
+          if (at && Math.hypot(actor.x - at.x, actor.z - at.z) < 300 && !living.fauna.animals.some(animal => animal.id === "leg:" + legend.id)) {
+            living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
+            note("Une présence rôde : " + legend.name + ".");
+          }
+        });
+        spent("fauna", faunaFrom);
+        const peopleFrom = nowMs();
+        for (const event of stepped.events) {
+          if (event.type === "attack" && living.deadFor <= 0 && !living.riding) { living.health -= event.damage; living.hurtAt = seconds; }
+          if (event.type === "flushed") note("Envol : " + (livingJson.species[event.species as keyof typeof livingJson.species]?.label ?? event.species));
+          if (event.type === "preyKilled") note("Un " + (livingJson.species[event.predator as keyof typeof livingJson.species]?.label ?? event.predator) + " abat un "
+            + (livingJson.species[event.prey as keyof typeof livingJson.species]?.label ?? event.prey) + ".");
+        }
+        // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
+        const lived = stepIslesPeopleV1(living.people, living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
+          noise: fired ? h.plasmaNoise : undefined, riding: living.riding}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast}, dt,
+          living.vehicles);
+        living.people = lived.state;
+        spent("people", peopleFrom);
+        for (const event of lived.events) {
+          if (event.type === "shot" && event.hit && living.deadFor <= 0) { living.health -= event.damage; living.hurtAt = seconds; }
+          if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; }
+          if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
+          if (event.type === "lost") note("Ils ont perdu votre trace.");
+          if (event.type === "armed") {
+            const who = living.people.people.find(person => person.id === event.by);
+            note((who?.label ?? "Quelqu’un") + (who?.aboard ? " (à bord)" : "") + " prend son arme" + (event.provoked === "struck" ? " pour se défendre" : " : c’est une proie"));
+          }
+        }
+        // Restricted zones raise the alert at once, the first time the hunter crosses into them.
+        const restricted = living.deadFor <= 0 ? restrictedSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.restricted.radiusMeters) : undefined;
+        if (restricted && trespassing !== restricted.id) {
+          living.people = islesPeopleTrespassV1(living.people, peopleRules, restricted.level, actor.x, actor.z);
+          note("Zone interdite : " + restricted.label + " · alerte " + islesPeopleAlertV1(living.people).level);
+        }
+        trespassing = restricted?.id ?? null;
+        // Back alive at a lair: every mark of the alert is cleared, level 5 included.
+        if (living.deadFor <= 0 && islesPeopleAlertV1(living.people).level > 0) {
+          const lair = lairSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.lairs.radiusMeters);
+          if (lair) { living.people = islesPeopleClearAlertV1(living.people, peopleRules); note("Rentré vivant au repaire : " + lair.text + ". Les marques s’effacent."); }
+        }
+        // Trophies: hold T beside an animal or an armed adversary brought down; bring them back alive to a lair.
+        if (living.deadFor <= 0) {
+          const bodies = nearbyTrophyBodies();
+          const atLair = lairSites.some(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.lairs.radiusMeters);
+          const taken = stepIslesTrophyV1(living.trophies, trophyRules, {held: held("KeyT"), x: actor.x, z: actor.z, time: seconds, atLair,
+            worldSeconds: worldProfile?.worldSeconds ?? seconds}, bodies, dt);
+          living.trophies = worldProfile
+            ? openExpiredIslesBossSpoilsV1(worldProfile, living.trophies, taken.state, seconds) : taken.state;
+          if (taken.revealing && actor.cloaked) actor = {...actor, cloaked: false};
+          for (const event of taken.events) {
+            if (event.type === "taken") note("Trophée pris : " + event.trophy.label + ". Rapportez-le à un repaire pour le garder.");
+            if (event.type === "picked") note("Trophées retrouvés : " + event.count + ".");
+            if (event.type === "lost") note("Trophées perdus : " + event.count + ".");
+            if (event.type === "delivered") {
+              const delivered = deliverIslesTrophiesV1(living.trophies);
+              living.trophies = delivered.state; living.honor += event.bonus;
+              if (worldProfile) {
+                worldProfile.trophies.push(...delivered.trophies);
+                clearDeliveredIslesBossSpoilsV1(worldProfile, delivered.trophies);
+                worldProfile.honor += event.bonus;
+                worldDirty = true;
+              }
+              note("Trophées rapportés au repaire : " + event.count + " · honneur + " + event.bonus + ".");
+            }
+          }
+        }
+        const strike = first && once("KeyE") && living.deadFor <= 0;
+        // A boss of the Hale arc in front of the hunter takes the blow (plasma aims at the weapon on Hale's shoulder while it stands).
+        const fighting = living.boss && (living.boss.status === "fighting" || living.boss.status === "awaitingChoice") ? living.boss : null;
+        if ((strike || fired) && fighting) {
+          const dx = fighting.x - actor.x, dz = fighting.z - actor.z, d = Math.hypot(dx, dz), reachB = strike ? h.strikeRange : h.plasmaRange;
+          if (d <= reachB && (d <= 1 || (dx * Math.sin(actor.facing) + dz * Math.cos(actor.facing)) / d >= (strike ? 0.3 : 0.85)) && Math.abs(fighting.y - actor.y) < (strike ? 3 : 30)) {
+            const part = Object.entries(fighting.parts).find(([, left]) => left > 0)?.[0];
+            bossHits.push({damage: strike ? h.strikeDamage : h.plasmaDamage, weapon: strike ? "blade" : "plasma", ...(!strike && part ? {target: part} : {})});
+            bossHit = true;
+          }
+        }
+        if ((strike || fired) && !bossHit) {
+          const reachP = strike ? h.strikeRange : h.plasmaRange, px = Math.sin(actor.facing), pz = Math.cos(actor.facing);
+          let human: {id: string; d: number} | null = null;
+          for (const person of islesPeopleViewV1(living.people)) {
+            if (person.dead) continue;
+            const dx = person.x - actor.x, dz = person.z - actor.z, d = Math.hypot(dx, dz);
+            if (d > reachP || (d > 1 && (dx * px + dz * pz) / d < (strike ? 0.3 : 0.85)) || Math.abs(person.y - actor.y) > (strike ? 3 : 30)) continue;
+            if (!lineOfSightFreeV1(map, {x: actor.x, y: actor.y + 1.6, z: actor.z}, {x: person.x, y: person.y + 1.2, z: person.z}, freeRules.perception.bushCover)) continue;
+            if (!human || d < human.d) human = {id: person.id, d};
+          }
+          if (human) {
+            const victim = living.people.people.find(person => person.id === human?.id);
+            const hit = damageIslesPeopleV1(living.people, peopleRules, human.id, strike ? h.strikeDamage : h.plasmaDamage, {blade: strike});
+            living.people = hit.state;
+            if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog) missionCivilianHurt = true;
+            if (hit.killed) missionKills.push({id: human.id, type: hit.type ?? ""});
+            if (hit.killed) realtime?.send({type: "kill", target: human.id, kind: "person"});
+            if (hit.killed) {
+              const gained = shareKill(human.id, "person", hit.honor, !!hit.fault);
+              living.honor += gained;
+              if (!hit.fault && hit.honor > 0) living.trophies = recordIslesKillV1(living.trophies, human.id, {kind: hit.type ?? "humain", label: hit.label ?? "adversaire", honor: hit.honor, place: placeLabel()});
+              if (worldProfile) {
+                worldProfile.honor = Math.max(0, worldProfile.honor + gained);
+                if (hit.fault) { worldProfile.faults += 1; worldProfile.reputationPenalty += 1; }
+                worldDirty = true;
+              }
+              note(hit.fault ? "Faute grave : " + hit.label + " n’était pas armé · honneur " + hit.honor
+                : hit.honor > 0 ? hit.label + " abattu · honneur + " + gained
+                : peopleRules.types[hit.type ?? ""]?.dog ? hit.label + " abattu · ni honneur ni faute" : hit.label + " abattu : il se défendait, aucun honneur");
+            } else note(hit.label + " touché");
+          }
+        }
+        if ((strike || fired) && !bossHit && !islesPeopleViewV1(living.people).some(person => !person.dead && Math.hypot(person.x - actor.x, person.z - actor.z) < (strike ? h.strikeRange : 6))) {
+          const reach = strike ? h.strikeRange : h.plasmaRange, fx = Math.sin(actor.facing), fz = Math.cos(actor.facing);
+          let target: {id: string; d: number} | null = null;
+          for (const animal of islesFaunaViewV1(living.fauna)) {
+            if (animal.dead) continue;
+            const dx = animal.x - actor.x, dz = animal.z - actor.z, d = Math.hypot(dx, dz);
+            if (d > reach || (d > 1 && (dx * fx + dz * fz) / d < (strike ? 0.3 : 0.85)) || Math.abs(animal.y - actor.y) > (strike ? 3 : 30)) continue;
+            // A shot or a blow needs a clear line: no kill through a tree, a wall or a ridge.
+            if (!lineOfSightFreeV1(map, {x: actor.x, y: actor.y + 1.6, z: actor.z}, {x: animal.x, y: animal.y + 0.8, z: animal.z}, freeRules.perception.bushCover)) continue;
+            if (!target || d < target.d) target = {id: animal.id, d};
+          }
+          if (target) {
+            const hit = damageIslesFaunaV1(living.fauna, target.id, strike ? h.strikeDamage : h.plasmaDamage);
+            living.fauna = hit.state;
+            const legend = target.id.startsWith("leg:") ? (livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]).find(item => "leg:" + item.id === target?.id) : undefined;
+            const name = legend ? legend.name : hit.species ? livingJson.species[hit.species as keyof typeof livingJson.species]?.label ?? hit.species : "";
+            if (hit.killed && legend && worldProfile && !worldProfile.legendariesTaken.includes(legend.id)) { worldProfile.legendariesTaken.push(legend.id); worldDirty = true; note("Légendaire abattu : " + legend.name + "."); }
+            const gained = hit.killed ? shareKill(target.id, "animal", hit.honor, false) : 0;
+            if (hit.killed && worldProfile && gained) { worldProfile.honor = Math.max(0, worldProfile.honor + gained); worldDirty = true; }
+            if (hit.killed) living.trophies = recordIslesKillV1(living.trophies, target.id, {kind: hit.species ?? "animal", label: name, honor: hit.honor, place: placeLabel()});
+            if (hit.killed) realtime?.send({type: "kill", target: target.id, kind: "animal"});
+            if (hit.killed) { living.honor += gained; note(name + " abattu" + (gained ? " · honneur + " + gained : " · aucun honneur")); } else note(name + " touché");
+          }
+        }
+        // The bosses of the Hale arc (islesBossV1): set when their step comes, fought, then the final choice.
+        if (worldProfile) {
+          const wanted = islesMissionBossV1(missionRules, living.mission);
+          if (!wanted) living.boss = null;
+          else if (!living.boss || living.boss.boss !== wanted.boss) {
+            if (wanted.kind === "boss" && !living.bossDefeated.includes(wanted.boss)) {
+              const point = bossPoint(wanted);
+              const near = point && (!wanted.place || inside?.placeId === wanted.place) && Math.hypot(point.x - actor.x, point.z - actor.z) < 200;
+              if (point && near) {
+                let hash = seed;
+                for (const char of wanted.boss) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
+                living.boss = createIslesBossV1(bossRules, wanted.boss, point, hash);
+              }
+            }
+          }
+          if (living.boss && living.deadFor <= 0 && (living.boss.status === "fighting" || living.boss.status === "awaitingChoice")) {
+            const b = living.boss, moving = Math.hypot(actor.vx, actor.vz) > 0.5;
+            // ARGOS is called by G once Hale is down; walking far leaves him to the cold, a blow finishes him (islesBossV1).
+            if (b.status === "awaitingChoice" && gFree) {
+              const chosen = islesBossChoiceV1(bossRules, b, "argos");
+              living.boss = chosen.state; gFree = false;
+              if (chosen.effects) applyBossChoice("argos", chosen.effects);
+            } else {
+              const out = stepIslesBossV1(bossRules, b, {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving, hits: bossHits,
+                lineOfSight: lineOfSightFreeV1(map, {x: b.x, y: b.y + 1.7, z: b.z}, {x: actor.x, y: actor.y + 1.6, z: actor.z}, freeRules.perception.bushCover),
+                canStand: (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5}, dt);
+              living.boss = out.state;
+              if (out.hunterDamage > 0) { living.health -= out.hunterDamage; living.hurtAt = seconds; }
+              for (const event of out.events) {
+                if (event.type === "phase") note(bossRules.bosses[event.boss]?.label + " · " + event.label + (event.text ? " : " + event.text : ""));
+                else if (event.type === "line") note(event.speaker + " : « " + event.text + " »");
+                else if (event.type === "doors") note(event.closed ? "Les portes se ferment." : "Les portes s’ouvrent.");
+                else if (event.type === "gas") note(event.on ? "Du gaz monte : grimpez sur un socle." : "Le gaz se dissipe.");
+                else if (event.type === "partDestroyed") note("Détruite : " + event.label + ".");
+                else if (event.type === "defeated") {
+                  living.bossDefeated = [...living.bossDefeated, event.boss];
+                  living.honor += event.honor;
+                  if (isIslesBossSpoilKindV1(event.trophy.kind)) {
+                    rememberIslesBossSpoilV1(worldProfile, event.trophy.kind, out.state);
+                    living.trophies = registerIslesBossSpoilKillsV1(worldProfile, living.trophies, bossRules);
+                  }
+                  worldProfile.honor += event.honor; worldDirty = true;
+                  note((event.text ?? bossRules.bosses[event.boss]?.label + " tombe.") + " · honneur + " + event.honor);
+                } else if (event.type === "choiceAwaited") {
+                  living.bossDefeated = [...living.bossDefeated, event.boss];
+                  note("Hale à terre : E l’achever · G appeler ARGOS · s’éloigner le laisse au froid.");
+                } else if (event.type === "choice") applyBossChoice(event.choice, event.effects);
+              }
+            }
+          }
+        }
+        // Frost Isle: the warmth of the hunter outside on the glacier (islesBossV1, heat).
+        {
+          const heatRules = (bossesJson as unknown as IslesBossesRulesV1).heat, zoneId = archipelago.placeAt(actor.x, actor.z)?.zone?.split(" ")[0] ?? null;
+          const exposed = islesHeatExposedV1(heatRules, islandId, zoneId, !!inside);
+          if (exposed || living.heat.heat < heatRules.max) {
+            const warmed = stepIslesHeatV1(heatRules, living.heat, {exposed, blizzard: islesHeatBlizzardV1(heatRules, living.weather?.type ?? null),
+              nearSource: islesHeatNearSourceV1(heatSources, actor.x, actor.z), dt});
+            living.heat = warmed.state;
+            if (warmed.damage > 0 && living.deadFor <= 0) { living.health -= warmed.damage; living.hurtAt = seconds; }
+            for (const event of warmed.events) note(event.type === "heatLow" ? "Le froid gagne : rejoignez une source de chaleur." : event.type === "heatEmpty" ? "Gelé : le froid blesse." : "La chaleur revient.");
+          }
+        }
+        // The mission of the Hale arc under way on this island (islesMissionsV1.ts).
+        if (worldProfile && living.deadFor <= 0) {
+          const before = living.mission.id, current = missionRules.list.find(item => item.id === before);
+          const stepNow = current?.steps[living.mission.step];
+          // The named target of a step is placed once the hunter comes near its zone.
+          let target: {id: string; x: number; z: number; calm: boolean; dead: boolean} | null = null;
+          if (current && stepNow?.kind === "target") {
+            const id = islesMissionTargetIdV1(current, living.mission.step), at = zoneAt(stepNow.zone);
+            if (at && Math.hypot(actor.x - at.x, actor.z - at.z) < 250) living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, {id, type: stepNow.type, x: at.x, z: at.z});
+            const person = living.people.people.find(item => item.id === id);
+            if (person) target = {id, x: person.x, z: person.z, calm: person.state === "idle" || person.state === "walk", dead: person.dead};
+          }
+          const hourNow = worldHour() % 24;
+          const stepped = stepIslesMissionV1(missionRules, living.mission, islesReputationV1(worldProfile, freeRules.reputation), worldProfile.missions, {
+            hunter: missionHunter(stepNow as {place?: string} | undefined), islandId, inside: inside?.placeId ?? null, placeAt: missionPlaceAt,
+            bossDefeated: living.bossDefeated, choice: living.bossChoice ?? undefined, night: hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo,
+            interact: gFree, interactHeld: held("KeyG") && !living.riding, dt, zoneAt, killed: missionKills, civilianHurt: missionCivilianHurt,
+            alert: islesPeopleAlertV1(living.people).level, reported: missionReported, target});
+          living.mission = stepped.state;
+          for (const event of stepped.events) {
+            if (event.type === "started") shareMission("started");
+            else if (event.type === "step" && event.step > 0) shareMission("step");
+            if (event.type === "done") {
+              roomMission = {mission: event.mission, step: Math.max(0, (missionSteps[event.mission] ?? 1) - 1), status: "done"};
+              realtime?.send({type: "mission", mission: event.mission, step: roomMission.step, status: "done"});
+              worldProfile.missions[event.mission] = "done";
+              if (!worldProfile.codex.includes(event.codex)) worldProfile.codex.push(event.codex);
+              worldProfile.honor += event.honor; living.honor += event.honor; worldDirty = true;
+              note("Mission accomplie : " + (missionRules.list.find(item => item.id === event.mission)?.title ?? event.mission) + " · honneur + " + event.honor
+                + (event.kept ? " (" + event.kept + " objectif" + (event.kept > 1 ? "s" : "") + " tenu" + (event.kept > 1 ? "s" : "") + ")" : ""));
+            } else note(event.text);
+          }
+          // The mission starts or ends: its zones are peopled again with or without its guards.
+          if (living.mission.id !== before) {
+            const zones = Object.keys(islesMissionPopulationV1(missionRules, living.mission)?.zones ?? current?.population ?? {});
+            living.eventPeopleRules = peopleRulesFor(living.events, living.mission);
+            if (zones.length) living.people = islesPeopleRepopulateZonesV1(living.people, zones);
+          }
+        }
+        if (living.deadFor > 0) {
+          living.deadFor -= dt;
+          if (living.deadFor <= 0) { const to = landing(actor.x, actor.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.health = h.health; }
+        } else if (living.health <= 0) {
+          living.deadFor = h.respawnSeconds; living.people = islesPeopleAfterDeathV1(living.people, peopleRules);
+          // A boss fight lost starts again from its first phase.
+          if (living.boss && living.boss.status === "fighting") living.boss = null;
+          if (living.trophies.carried.length) note("Trophées tombés sur place : allez les reprendre.");
+          living.trophies = dropIslesTrophiesV1(living.trophies, trophyRules, actor.x, actor.z, seconds);
+          note("Le chasseur tombe. Il se relève plus loin" + (islesPeopleAlertV1(living.people).level ? " ; ARGOS se souvient de lui." : "."));
+        }
+        else if (seconds - living.hurtAt > h.regenDelay) living.health = Math.min(h.health, living.health + h.regenPerSecond * dt);
+      } else {
+        actor = stepIslesActorV1(actor, input, map, movement, cloak, dt).actor;
+      }
+      seconds += dt;
+      syncRoom();
+      spent("simulate", simulateFrom);
+      timing.steps = (timing.steps ?? 0) + 1;
+    };
+
+    // Fixed scenery of the free hunt: the altar on the pyramid and Sœur-de-Pierre.
+    const altar = world?.sites.find(site => site.id === "autel");
+    const fixed: IslesViewEntityV1[] = altar ? [
+      {id: "autel", kind: "decor", model: "autel", x: altar.x, y: 9, z: altar.z - 12 * map.tileMeters, facing: 0},
+      {id: "soeur-de-pierre", kind: "yautja", x: markerV1(map, "altarFront").x + 3, y: 0, z: markerV1(map, "altarFront").z - 3, facing: Math.PI, color: "#6f6f80"},
+    ] : [];
+    const markerPoint = (name: string, index: number) => { const [x, z] = map.markers[name][index]; return tileCenterV1(map, x, z); };
+
+    const entities = (): IslesViewEntityV1[] => {
+      const list: IslesViewEntityV1[] = [];
+      const hunterDown = (match && match.yautja.health <= 0) || free?.player.dead;
+      // Under rain the cloak shimmers: the hunter shows for an instant several times a second.
+      const shimmer = actor.cloaked && !!living?.weather?.cloakFlicker && Math.sin(seconds * 23) + Math.sin(seconds * 7.3) > 1.2;
+      list.push({id: "me", kind: "yautja", x: actor.x, y: actor.y, z: actor.z, facing: actor.facing, cloaked: actor.cloaked && !shimmer, opacity: hunterDown ? 0.3 : 1});
+      // A boss of the Hale arc: Kost, or Hale in his armour (a person of a strong colour until their models exist).
+      if (living?.boss && living.boss.status !== "resolved") {
+        const b = living.boss;
+        list.push({id: "boss:" + b.boss, kind: "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
+          color: b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting", moving: b.status === "fighting"});
+      }
+      if (living) for (const spoil of bossSpoilsNear()) {
+        if (!living.trophies.taken.includes(spoil.id)) list.push({id: "spoils:" + spoil.kind, kind: "piece", x: spoil.x, y: spoil.y, z: spoil.z,
+          facing: 0, color: "#cca66d"});
+      }
+      // The other hunters of the room, in the same place (on the surface or in the same place below or inside).
+      for (const other of realtime?.remotes(performance.now()) ?? []) {
+        if (other.state.inside !== (inside?.placeId ?? null)) continue;
+        list.push({id: "remote:" + other.id, kind: "yautja", x: other.state.x, y: other.state.y, z: other.state.z, facing: other.state.facing,
+          cloaked: other.state.cloaked, opacity: other.state.health > 0 ? 1 : 0.3, color: "#8fb0a0"});
+      }
+      if (match) {
+        for (const h of match.humans) {
+          if (h.status === "escaped" || h.status === "trophy") continue;
+          list.push({id: h.id, kind: "human", x: h.x, y: 0, z: h.z, facing: h.facing, color: rules.roles[h.role].color,
+            downed: h.status === "downed" || h.status === "dead", surrendered: !h.armed});
+        }
+        for (const p of match.pieces) if (!p.carrier && (p.found || thermal)) list.push({id: "piece-" + p.id, kind: "piece", x: p.x, y: 0, z: p.z, facing: 0});
+        const ext = match.extraction;
+        if (ext.phase === "landed") list.push({id: "plane", kind: "plane", x: ext.x, y: -0.4, z: ext.z, facing: Math.PI / 2});
+        if (ext.phase === "calling" || ext.phase === "inbound") list.push({id: "beacon", kind: "beacon", x: match.mast.x, y: 0, z: match.mast.z, facing: 0});
+        for (const beast of match.wildlife) if (beast.health > 0) list.push({id: beast.id, kind: "prey", x: beast.x, y: 0, z: beast.z, facing: beast.facing, color: "#c9a23a"});
+      }
+      if (living) for (const v of living.vehicles) list.push({id: v.id, kind: "vehicle", model: livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
+        facing: v.yaw, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
+      if (living) for (const person of islesPeopleViewV1(living.people)) {
+        if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
+        list.push({id: person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
+          color: person.armed ? "#5a3a34" : "#9fb0bd", downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
+          running: person.state === "flee" || person.state === "combat"});
+      }
+      if (living) for (const animal of islesFaunaViewV1(living.fauna)) {
+        if (Math.hypot(animal.x - actor.x, animal.z - actor.z) > 140) continue;
+        const models = livingJson.speciesModels;
+        list.push({id: animal.id, kind: "animal", model: models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
+          color: models.tints[animal.species as keyof typeof models.tints], downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
+          running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge"});
+      }
+      if (free) {
+        list.push(...fixed);
+        const near = (p: {x: number; z: number}) => Math.hypot(p.x - actor.x, p.z - actor.z) < 120;
+        for (const npc of free.npcs) {
+          if (!near(npc)) continue;
+          if (npc.role === "helicopter") { list.push({id: npc.id, kind: "beacon", x: npc.x, y: 0, z: npc.z, facing: 0}); continue; }
+          if (npc.state === "dead" && npc.trophyTaken && npc.role === "animal") continue;
+          const human = freeRules.humans[npc.type], animal = freeRules.animals[npc.type];
+          list.push({id: npc.id, kind: npc.role === "human" ? "npc" : "animal", model: human?.model ?? animal?.model, x: npc.x, y: 0, z: npc.z, facing: npc.facing,
+            color: npc.unique === "bounty" ? freeRules.bounty.color : npc.unique === "chief" ? freeRules.mission.chief.color : human?.color,
+            downed: npc.state === "dead", moving: npc.moving, running: npc.running, scale: npc.scale});
+        }
+        freeRules.fragments.forEach((fragment, i) => {
+          const p = markerPoint("fragments", i);
+          if (!free.profile.fragments.includes(fragment.id) && near(p)) list.push({id: "fragment-" + i, kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#ffb547"});
+        });
+        const m = free.mission;
+        if (m.stage === "traces") m.traces.forEach((done, i) => { if (!done) { const p = markerPoint("traces", i); list.push({id: "trace-" + i, kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#7fe3ff"}); } });
+        if (m.stage === "radio") { const p = markerPoint("radio", 0); list.push({id: "radio", kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#ff5a3c"}); }
+        if (m.stage !== "none") m.carcasses.forEach((done, i) => {
+          if (!done) { const p = markerPoint("carcassCircle", i); list.push({id: "carcass-" + i, kind: "animal", model: "sanglier", x: p.x, y: 0, z: p.z, facing: i, downed: true}); }
+        });
+        if (free.trial) {
+          const p = markerPoint("trialRings", Math.min(free.trial.index, map.markers.trialRings.length - 1));
+          list.push({id: "ring", kind: "marker", x: p.x, y: 7.2, z: p.z, facing: 0, color: "#7dff8a"});
+        } else if (near(markerPoint("site:epreuve", 0))) {
+          const p = markerPoint("site:epreuve", 0); list.push({id: "trial-start", kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#7dff8a"});
+        }
+        const lair = markerPoint("repaireEntry", 0);
+        if (near(lair)) list.push({id: "lair", kind: "marker", x: lair.x, y: 0, z: lair.z, facing: 0, color: "#b48cff"});
+        free.drops.forEach((drop, i) => list.push({id: "drop-" + i, kind: "marker", x: drop.x, y: 0, z: drop.z, facing: 0, color: "#ff5a3c"}));
+      }
+      return list;
+    };
+
+    const labels = () => {
+      const wanted: {id: string; text: string; x: number; y: number; tone: string}[] = [];
+      if (match) for (const h of match.humans) {
+        if (h.status === "escaped" || h.status === "trophy" || h.status === "dead") continue;
+        const at = scene.project(h.x, 2.3, h.z);
+        if (at.visible) wanted.push({id: h.id, text: h.name + " · " + rules.roles[h.role].name + (h.armed ? "" : " · rendu") + (h.status === "downed" ? " · à terre" : ""),
+          x: at.x, y: at.y, tone: h.armed ? "human" : "surrendered"});
+      }
+      if (free) {
+        for (const npc of free.npcs) {
+          if (!npc.name || npc.state === "dead") continue;
+          const at = scene.project(npc.x, 2.6 * (npc.scale ?? 1), npc.z);
+          if (at.visible) wanted.push({id: npc.id, text: npc.name, x: at.x, y: at.y, tone: "human"});
+        }
+        const sister = fixed.find(item => item.id === "soeur-de-pierre");
+        if (sister && Math.hypot(sister.x - actor.x, sister.z - actor.z) < 40) {
+          const at = scene.project(sister.x, 2.8, sister.z);
+          if (at.visible) wanted.push({id: "soeur", text: "Sœur-de-Pierre", x: at.x, y: at.y, tone: "remote"});
+        }
+      }
+      while (labelLayer.children.length < wanted.length) labelLayer.appendChild(document.createElement("span"));
+      [...labelLayer.children].forEach((node, i) => {
+        const span = node as HTMLSpanElement, label = wanted[i];
+        if (!label) { span.hidden = true; return; }
+        span.hidden = false; span.textContent = label.text; span.dataset.tone = label.tone;
+        span.style.transform = `translate(${label.x.toFixed(1)}px, ${label.y.toFixed(1)}px) translate(-50%, -100%)`;
+      });
+    };
+
+    const publish = (now: number) => {
+      const reverse = match ? (() => {
+        const a = match.yautja.actor;
+        return {
+          remaining: rules.durationSeconds - match.time, phase: reversePhaseLabelV1(match, rules), night: match.night, rain: match.rain,
+          health: match.yautja.health / rules.yautja.health, heat: match.yautja.heat / rules.yautja.plasmaOverheat, overheated: match.yautja.overheated,
+          honor: match.yautja.honor, jammed: match.yautja.jammedFor > 0,
+          trophy: match.yautja.trophy ? match.yautja.trophy.progress / match.yautja.trophy.needed : null,
+          selfDestruct: match.yautja.selfDestruct.phase, selfDestructTimer: match.yautja.selfDestruct.timer, duel: match.yautja.duel.phase,
+          canTrophy: match.humans.some(h => h.status === "downed" && Math.hypot(h.x - a.x, h.z - a.z) < rules.trophy.range),
+          humans: match.humans.map(h => ({id: h.id, name: h.name, role: rules.roles[h.role].name, status: h.status, armed: h.armed,
+            surrendered: h.disarmedFor > 0, carrying: h.carrying ? match.pieces.find(p => p.id === h.carrying)!.name : null, health: h.health})),
+          pieces: match.pieces.map(p => ({name: p.name, found: p.found, carried: Boolean(p.carrier)})),
+          extraction: match.extraction.phase, eta: match.extraction.eta, log: match.log.slice(-5).map(l => clock(l.at) + " · " + l.text),
+          outcome: match.outcome, seed: match.seed,
+        };
+      })() : undefined;
+      const freeHud: FreeHudV1 | undefined = free ? (() => {
+        const c = freeHuntClockV1(free, freeRules), p = free.player, profile = free.profile;
+        const missionText = free.mission.stage !== "none" ? MISSION_STEPS[free.mission.stage] : null;
+        return {
+          hour: c.hour, day: c.day + 1, night: c.night, moonless: c.moonless, alert: free.alert.level, reputation: freeHuntReputationV1(free, freeRules),
+          honor: Math.round(profile.honor), health: p.health / freeRules.player.health, heat: p.heat / freeRules.player.plasmaOverheat, overheated: p.overheated,
+          carried: free.carried.map(t => t.label), trophyProgress: p.trophy ? p.trophy.progress / freeRules.trophy.seconds : null, prompt: free.prompt,
+          contracts: free.contractsToday.map(t => ({text: t.text, reward: t.reward, accepted: profile.contracts.accepted.includes(t.id), done: profile.contracts.done.includes(t.id)})),
+          mission: missionText, trial: free.trial ? "Épreuve : anneau " + Math.min(free.trial.index + 1, map.markers.trialRings.length) + "/" + map.markers.trialRings.length +
+            (free.trial.index > 0 ? " · " + (free.time - free.trial.start).toFixed(1) + " s" : "") : null,
+          log: free.log.slice(-5).map(l => l.text), dead: p.dead, lair: profile.lairs.includes("verdant-chutes"), fragments: profile.fragments.length, saved: saveNote,
+        };
+      })() : undefined;
+      setHud({fps, actor: {cloaked: actor.cloaked, cloakEnergy: actor.cloakEnergy, climbing: actor.climbing, swimming: actor.swimming,
+        wading: actor.wading, running: actor.running, y: actor.y}, rotation, zoom, thermal, stats: scene.stats(), reverse, free: freeHud,
+        world: archipelago ? (() => {
+          const place = archipelago.placeAt(actor.x, actor.z);
+          const hour = worldHour() % 24, w = living?.weather, stop = living ? islesNearestStopV1(living.network, actor.x, actor.z, seconds) : null;
+          const board = living && !living.riding ? living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16) : undefined;
+          const label = (kindOf: string) => livingJson.transports[kindOf as keyof typeof livingJson.transports]?.label ?? kindOf;
+          return {island: place?.island ?? "En mer", biome: place?.biome ?? "", zone: place?.zone ?? null, east: actor.x / 1000, south: actor.z / 1000,
+            sizeKm: [map.width * map.tileMeters / 1000, archipelago.surfaceDepth * map.tileMeters / 1000] as [number, number], cached: archipelago.cachedZones(),
+            hour, night: hour >= freeRules.clock.nightFrom || hour < freeRules.clock.nightTo, weather: w?.label ?? "", weatherId: w?.type ?? "clair", fog: w?.fog ?? 0,
+            events: (living?.events ?? []).filter(event => event.rule.island === place?.islandId).map(event => event.rule.label),
+            mission: (() => {
+              const current = living ? missionRules.list.find(item => item.id === living.mission.id) : undefined;
+              if (!current || !living) return null;
+              const step = current.steps[living.mission.step], point = islesMissionPointV1(step, living.mission, zoneAt, missionPlaceAt);
+              const far = point ? Math.round(Math.hypot(point.x - actor.x, point.z - actor.z)) : null;
+              return current.id + " " + current.title + " · " + step.text + (far !== null && step.kind !== "leave" ? " · " + far + " m" : "");
+            })(),
+            flash: !!w && islesLightningAtV1(w, worldHour(), seed), altitude: actor.y,
+            stop: stop && stop.distance < 400 ? {label: stop.stop.label, distance: stop.distance,
+              next: stop.departures.slice(0, 3).map(d => label(d.kind) + " vers " + d.towards + " dans " + Math.max(0, Math.round(d.waitSeconds / 60)) + " min")} : null,
+            riding: living?.riding ? label(living.vehicles.find(v => v.id === living.riding)?.kind ?? "") : null, boardable: board ? label(board.kind) : null, doorway: doorway()?.label ?? null,
+            room: realtime ? "Salle " + realtime.code + " · " + ({connecting: "connexion…", open: realtime.hunters().length + " chasseur(s)" + (realtime.eldest() ? " · vous donnez l’heure" : ""),
+              full: "salle pleine (6 chasseurs)", closed: "déconnectée", error: "connexion refusée"} as const)[realtime.status] : null,
+            chat: islesRoomChatViewV1(roomChat, performance.now()).map(line => ({name: line.name, text: line.text})),
+            boss: living?.boss && living.boss.status !== "resolved" ? (() => {
+              const b = living.boss, def = (bossesJson as unknown as IslesBossesRulesV1).bosses[b.boss];
+              return def.label + " · " + (def.phases[b.phase]?.label ?? "") + " · " + Math.round(100 * b.health / def.health) + " %"
+                + Object.entries(b.parts).map(([id, left]) => " · " + (def.parts?.find(part => part.id === id)?.label ?? id) + " " + Math.max(0, Math.round(left))).join("")
+                + (b.gas ? " · GAZ" : "") + (b.status === "awaitingChoice" ? " · E achever · G ARGOS · partir : le froid" : "");
+            })() : null,
+            heat: living && living.heat.heat < (bossesJson as unknown as IslesBossesRulesV1).heat.max ? living.heat.heat / (bossesJson as unknown as IslesBossesRulesV1).heat.max : null,
+            carried: living?.trophies.carried.length ?? 0, kept: worldProfile?.trophies.length ?? 0,
+            taking: living?.trophies.taking ? living.trophies.taking.progress / trophyRules.seconds : null,
+            trophyHere: living && !living.trophies.taking ? !!islesTrophyTargetV1(living.trophies, trophyRules, nearbyTrophyBodies(), actor) : false,
+            vehicles: living?.vehicles.length ?? 0, people: living ? islesPeopleViewV1(living.people).filter(person => !person.dead).length : 0,
+            alert: living ? islesPeopleAlertV1(living.people).level : 0, animals: living ? islesFaunaViewV1(living.fauna).filter(a => !a.dead).length : 0,
+            honor: Math.round(worldProfile?.honor ?? living?.honor ?? 0), reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, saved: saveNote, health: living ? Math.max(0, living.health) / livingJson.hunter.health : 1, log: living?.log.slice() ?? []};
+        })() : undefined});
+      if (archipelago) {
+        const names = new Map<string, {x: number; z: number; n: number}>();
+        for (const site of archipelago.sites) { const e = names.get(site.island) ?? {x: 0, z: 0, n: 0}; e.x += site.x; e.z += site.z; e.n++; names.set(site.island, e); }
+        // The companions of the room: where they are, or at the entrance of the place they are in.
+        const companions = realtime ? islesRoomMarkersV1(realtime.remotes(performance.now()), placeId => entrances.find(item => item.place.id === placeId) ?? null) : [];
+        const self = inside ? {x: inside.entrance.x, z: inside.entrance.z} : actor;
+        setMapMarks([...[...names].map(([label, e]) => ({x: e.x / e.n, z: e.z / e.n, label, tone: "site"})),
+          ...companions.map(mark => ({x: mark.x, z: mark.z, label: mark.label, tone: "companion"})), {x: self.x, z: self.z, label: "Vous", tone: "player"}]);
+      }
+      if (free && world) {
+        const marks = world.sites.filter(site => site.id !== "chutes").map(site => ({x: site.x, z: site.z, label: site.label, tone: site.id === "repaire" ? "lair" : "site"}));
+        marks.push({x: actor.x, z: actor.z, label: "Vous", tone: "player"});
+        if (free.alert.level) marks.push({x: free.alert.x, z: free.alert.z, label: "Zone de recherche", tone: "alert"});
+        setMapMarks(marks);
+      }
+      lastHud = now;
+    };
+
+    const frame = (now: number) => {
+      if (stopped) return;
+      const dt = Math.min(0.25, (now - last) / 1000);
+      last = now; acc += dt;
+      let first = true;
+      while (acc >= SIM_DT) { simulate(SIM_DT, first); first = false; acc -= SIM_DT; }
+      if (!first) pressed.clear();
+      if (free && (free.dirty ? now - lastSave > 2000 : now - lastSave > 15000)) persist();
+      if (worldProfile && worldDirty && now - lastSave > 2000) persist();
+      lead = stepCameraLeadV1(lead, {x: actor.vx, z: actor.vz}, actor.running, cameraTuning, dt);
+      const wantYaw = viewBasisV1(rotation, cameraTuning).yaw;
+      let turn = wantYaw - yaw; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      yaw += turn * Math.min(1, dt * 10);
+      zoomShown += (cameraTuning.zoomHalfHeights[zoom] - zoomShown) * Math.min(1, dt * 8);
+      const renderFrom = nowMs();
+      const list = entities();
+      const hourNow = worldHour() % 24;
+      const night = match?.night ?? (free ? freeHuntClockV1(free, freeRules).night : archipelago ? hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo : undefined);
+      scene.render({target: {x: actor.x + lead.x, y: archipelago ? actor.y : Math.max(0, actor.y) * 0.85, z: actor.z + lead.z}, feet: {x: actor.x, y: actor.y, z: actor.z},
+        yaw, zoomHalfHeight: zoomShown, entities: list, thermal, night, seconds,
+        // Below or inside: dark background, a lamp on the hunter, walls cut 4 m above his floor (islesSceneV1).
+        underground: inside ? {kind: inside.kind, floor: heightAtV1(map, ...tileAtV1(map, actor.x, actor.z))} : null});
+      spent("render", renderFrom);
+      labels();
+      frames++;
+      if (now - fpsAt >= 1000) { fps = Math.round(frames * 1000 / (now - fpsAt)); frames = 0; fpsAt = now; }
+      if (now - lastHud > 100) publish(now);
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+
+    if (process.env.NEXT_PUBLIC_ISLES_V1_QA === "1" && navigator.webdriver) {
+      // Browser QA hooks (scripts/qa-isles-browser-v1.mjs); absent for players.
+      window.__islesV1 = {
+        kind, actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(),
+        timing: (reset = false) => { const copy = {...timing}; if (reset) for (const key of Object.keys(timing)) delete timing[key]; return copy; }, rotation: () => rotation,
+        archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},
+        travel: (x: number, z: number) => travelRef.current(x, z),
+        fauna: () => living ? islesFaunaViewV1(living.fauna) : [],
+        people: () => living ? islesPeopleViewV1(living.people) : [],
+        alert: () => living ? islesPeopleAlertV1(living.people) : null,
+        profile: () => worldProfile,
+        trophies: () => living?.trophies ?? null,
+        // The mission under way, and a mission forced to start (recipe).
+        mission: () => living ? {...living.mission} : null,
+        missionStart: (id: string, step = 0) => { if (living && missionRules.list.some(item => item.id === id)) {
+          living.mission = {...createIslesMissionStateV1(), id, step}; living.eventPeopleRules = peopleRulesFor(living.events, living.mission);
+          living.people = islesPeopleRepopulateZonesV1(living.people, Object.keys(islesMissionPopulationV1(missionRules, living.mission)?.zones ?? {}));
+          shareMission("started"); } },
+        missionPoint: () => { const current = living ? missionRules.list.find(item => item.id === living.mission.id) : undefined;
+          return current && living ? islesMissionPointV1(current.steps[living.mission.step], living.mission, zoneAt, missionPlaceAt) : null; },
+        // Places below and inside: the entrances on the surface, the place the hunter is in, and G at a doorway (recipe).
+        entrances: () => entrances.map(item => ({place: item.place.id, kind: item.place.kind, label: item.label, x: item.x, z: item.z})),
+        inside: () => inside ? {...inside} : null,
+        doorway: () => passDoorway(),
+        // Forces an event of `events.forceable` from now (recipe).
+        event: (id: string) => { if (living) { living.forcedEvents = {...living.forcedEvents, [id]: worldHour()}; realtime?.send({type: "event", id}); } },
+        // The room of the hunt with others (recipe and tests).
+        room: () => realtime && {code: realtime.code, id: hunterId, status: realtime.status, eldest: realtime.eldest(), hunters: realtime.hunters(),
+          remotes: realtime.remotes(performance.now()), mission: roomMission, chat: islesRoomChatViewV1(roomChat, performance.now())},
+        say: (index: number) => say(index),
+        // The boss of the Hale arc and the warmth of Frost Isle (recipe).
+        boss: () => living?.boss ? {...living.boss, defeated: living.bossDefeated.slice(), choice: living.bossChoice} : null,
+        heat: () => living ? {...living.heat} : null,
+        events: () => living ? living.events.map(event => ({id: event.rule.id, from: event.from, to: event.to, forced: event.forced})) : [],
+        calm: () => { if (living) { living.people = islesPeopleClearAlertV1(living.people, peopleRules); living.health = livingJson.hunter.health; living.deadFor = 0; } },
+        living: () => living && {honor: living.honor, health: living.health, log: living.log, vehicles: living.vehicles, riding: living.riding, weather: living.weather, hour: worldHour(), stops: living.network.stops, lines: living.network.lines.map(l => ({id: l.id, kind: l.kind, vehicles: l.vehicles}))},
+        vehiclesAt: (time: number, x: number, z: number, radius: number) => living ? islesVehiclesAtV1(living.network, time, {x, z, radius}) : [],
+        clock: (to: number) => { seconds = to; },
+        // The next game day (from `fromDay`) when a legendary is met (recipe).
+        legendaryDay: (id: string, fromDay: number) => {
+          const list = livingJson.legendaries as unknown as IslesFaunaLegendaryV1[], index = list.findIndex(item => item.id === id);
+          for (let day = fromDay; index >= 0 && day < fromDay + 200; day++) if (islesFaunaLegendaryDayV1(list[index], index, day, seed)) return day;
+          return null;
+        },
+        cutaway: (enabled: boolean) => scene.setCutaway(enabled), project: (x: number, y: number, z: number) => scene.project(x, y, z),
+        place: (x: number, z: number, y = 0) => {
+          actor = {...actor, x, y, z, vx: 0, vy: 0, vz: 0};
+          if (match) match.yautja.actor = actor;
+          if (free) free.player.actor = actor;
+        },
+        advance: (secondsToRun: number) => { for (let i = 0; i < Math.round(secondsToRun / SIM_DT); i++) simulate(SIM_DT, false); },
+        save: () => persist(),
+      };
+    }
+    return () => {
+      stopped = true;
+      window.clearTimeout(mapTimer);
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", blur);
+      canvas.removeEventListener("wheel", wheel);
+      persist();
+      realtime?.close();
+      scene.dispose();
+      delete window.__islesV1;
+    };
+  }, [kind, seed, restart, readProfileStorage, roomCode, roomName]);
+
+  const r = hud?.reverse, f = hud?.free, w = hud?.world;
+  const ariaLabel = kind === "reverse" ? "Verdant, vue isométrique de la Chasse inversée" : kind === "free" ? "Verdant en chasse libre, vue isométrique" : kind === "world" ? "Archipel entier, vue isométrique" : "Île de test, vue isométrique";
+  return <div className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-thermal={hud?.thermal ? "on" : "off"}>
+    <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel} />
+    {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
+      style={{"--isles-fog": String(hud.world.fog)} as CSSProperties} /> : null}
+    <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
+    {r?.rain ? <div className={styles.rain} aria-hidden="true" /> : null}
+    {r?.jammed ? <div className={styles.jam} aria-hidden="true" /> : null}
+    {failure ? <p role="alert" className={styles.failure}>{failure}</p> : null}
+    {!hud && !failure ? <p role="status" className={styles.loading}>{kind === "free" ? "Génération de Verdant…" : kind === "world" ? "Ouverture de l’archipel…" : "Chargement…"}</p> : null}
+    <header className={styles.topbar}>
+      <button type="button" className={styles.quit} onClick={onQuit}>Quitter</button>
+      {r ? <>
+        <span className={styles.chip} data-isles-timer><b>{clock(r.remaining)}</b> {r.phase}</span>
+        <span className={styles.chip}>{r.night ? "Nuit" : "Jour"}{r.rain ? " · pluie" : ""}</span>
+        <span className={styles.chip}>Honneur <b>{r.honor}</b></span>
+      </> : null}
+      {f ? <>
+        <span className={styles.chip} data-isles-clock>Jour {f.day} · <b>{hourText(f.hour)}</b>{f.night ? (f.moonless ? " · nuit sans lune" : " · nuit") : ""}</span>
+        <span className={styles.chip} data-isles-alert={f.alert} aria-label={"Alerte " + f.alert}>Alerte <span className={styles.glyphs}>{[1, 2, 3].map(level => <i key={level} data-on={f.alert >= level} />)}</span></span>
+        <span className={styles.chip}>Réputation <b data-isles-reputation>{f.reputation}</b> · honneur {f.honor}</span>
+      </> : null}
+      {w ? <>
+        <span className={styles.chip} data-isles-place><b>{w.island}</b>{w.biome ? " · " + w.biome : ""}{w.zone ? " · " + w.zone : ""}</span>
+        <span className={styles.chip} data-isles-position>{w.east.toFixed(2)} km est · {w.south.toFixed(2)} km sud · carte de {w.sizeKm[0].toFixed(0)} × {w.sizeKm[1].toFixed(0)} km</span>
+      </> : null}
+      {hud ? <span className={styles.chip} data-isles-camera>Vue {["N-E", "S-E", "S-O", "N-O"][hud.rotation]} · {cameraTuning.zoomNames[hud.zoom]}{hud.thermal ? " · thermique" : ""}</span> : null}
+    </header>
+    {hud ? <aside className={styles.status} aria-label="État du chasseur">
+      {r ? <><label>Santé<meter min={0} max={1} value={r.health} /></label>
+        <label>Plasma{r.overheated ? " (surchauffe)" : ""}<meter min={0} max={1} value={r.heat} high={0.8} /></label></> : null}
+      {f ? <><label>Santé<meter min={0} max={1} value={f.health} low={0.3} /></label>
+        <label>Plasma{f.overheated ? " (surchauffe)" : ""}<meter min={0} max={1} value={f.heat} high={0.8} /></label></> : null}
+      <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
+      <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m</p>
+      {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
+      {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather} · altitude {Math.round(w.altitude)} m</p> : null}
+      {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
+      {w?.mission ? <p className={styles.motion} data-isles-mission>Mission {w.mission}</p> : null}
+      {w?.boss ? <p className={styles.motion} data-isles-boss>{w.boss}</p> : null}
+      {w?.heat !== null && w?.heat !== undefined ? <p className={styles.motion} data-isles-heat>Chaleur {Math.round(w.heat * 100)} %</p> : null}
+      {w?.room ? <p className={styles.motion} data-isles-room>{w.room} · <kbd>1</kbd>–<kbd>8</kbd> phrases</p> : null}
+      {w?.chat.length ? <ul className={styles.motion} data-isles-chat>{w.chat.map((line, i) => <li key={i}><b>{line.name}</b> : {line.text}</li>)}</ul> : null}
+      {w ? <p className={styles.motion} data-isles-hunt>Vie {Math.round(w.health * 100)} % · honneur {w.honor} · réputation {w.reputation} · alerte {w.alert} · {w.people} personnes · {w.animals} animaux · {w.vehicles} véhicules{w.log.length ? " · " + w.log[w.log.length - 1] : ""}</p> : null}
+      {w && (w.carried || w.kept || w.taking !== null || w.trophyHere) ? <p className={styles.motion} data-isles-trophies={w.carried}>Trophées portés : {w.carried} · gardés : {w.kept}
+        {w.taking !== null ? " · prise " + Math.round(w.taking * 100) + " %" : w.trophyHere ? " · maintenir T : prendre le trophée" : ""}</p> : null}
+      {w?.riding ? <p className={styles.motion} data-isles-riding>À bord : {w.riding} · <kbd>G</kbd> descendre</p>
+        : w?.doorway ? <p className={styles.motion} data-isles-doorway><kbd>G</kbd> {w.doorway}</p>
+        : w?.boardable ? <p className={styles.motion} data-isles-boardable><kbd>G</kbd> monter sur : {w.boardable}</p> : null}
+      {w?.stop ? <p className={styles.motion} data-isles-stop>Arrêt {w.stop.label} à {Math.round(w.stop.distance)} m{w.stop.next.length ? " · " + w.stop.next.join(" · ") : ""}</p> : null}
+      {w ? <p className={styles.motion}>Zones calculées en mémoire : {w.cached} · <kbd>M</kbd> carte et voyage</p> : null}
+      {kind !== "reverse" ? <p className={styles.tech} data-isles-stats>{hud.stats.zones} zones chargées · {hud.stats.terrainTriangles} triangles · {hud.stats.instances} objets instanciés · {hud.stats.modelsReady} modèles · {hud.stats.drawCalls} appels · {hud.fps} i/s</p> : null}
+    </aside> : null}
+    {r ? <aside className={styles.team} aria-label="Équipe humaine">
+      <h3>Équipe ({r.humans.filter(h => h.status === "active" || h.status === "downed").length} en vie)</h3>
+      <ul>{r.humans.map(h => <li key={h.id} data-status={h.status}>
+        <b>{h.name}</b> {h.role} · {STATUS_LABELS[h.status]}{h.surrendered ? " · rendu" : ""}{h.carrying ? " · porte " + h.carrying : ""}
+      </li>)}</ul>
+      <h3>Sortie</h3>
+      <ul>{r.pieces.map(p => <li key={p.name} data-found={p.found}>{p.name} : {p.carried ? "portée" : p.found ? "au sol" : "introuvable"}</li>)}</ul>
+      <p>{r.extraction === "none" ? "Extraction pas appelée" : r.extraction === "calling" ? "Appel radio en cours" : r.extraction === "inbound" ? "Hydravion dans " + clock(r.eta) : r.extraction === "landed" ? "Hydravion posé sur le fleuve" : "Hydravion reparti"}</p>
+    </aside> : null}
+    {f ? <aside className={styles.team} aria-label="Contrats et objectifs">
+      {f.mission ? <><h3>Mission · L’appât</h3><p data-isles-mission>{f.mission}</p></> : null}
+      {f.trial ? <><h3>Épreuve</h3><p>{f.trial}</p></> : null}
+      <h3>Contrats de l’autel</h3>
+      <ul>{f.contracts.map(c => <li key={c.text} data-found={c.done}>{c.done ? "✓ " : c.accepted ? "" : "(à lire) "}{c.text} · {c.reward}</li>)}</ul>
+      <p>Fragments de l’autel : {f.fragments}/{freeRules.fragments.length} · <kbd>M</kbd> carte</p>
+    </aside> : null}
+    <footer className={styles.footer}>
+      {r ? <div className={styles.prompts} role="status">
+        {r.trophy !== null ? <p>Prélèvement du trophée… <meter min={0} max={1} value={r.trophy} /></p> : r.canTrophy ? <p>Maintenir <kbd>T</kbd> : prendre le trophée</p> : null}
+        {r.selfDestruct === "offered" ? <p className={styles.alert}><kbd>Entrée</kbd> : déclencher l’autodestruction</p> : null}
+        {r.selfDestruct === "counting" ? <p className={styles.alert}>Autodestruction dans {Math.ceil(r.selfDestructTimer)} s</p> : null}
+        {r.duel === "offered" ? <p className={styles.alert}><kbd>Y</kbd> : accepter le duel (masque et armes à distance retirés)</p> : null}
+        {r.jammed ? <p className={styles.alert}>Biomask brouillé</p> : null}
+        <ul className={styles.log}>{r.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
+      </div> : null}
+      {f ? <div className={styles.prompts} role="status">
+        {f.dead ? <p className={styles.alert}>Le chasseur est tombé. Retour au {f.lair ? "repaire" : "pied de l’autel"}…</p> : null}
+        {f.trophyProgress !== null ? <p>Prélèvement du trophée… <meter min={0} max={1} value={f.trophyProgress} /></p> : f.prompt ? <p data-isles-prompt>{f.prompt.startsWith("Maintenir") ? f.prompt : <><kbd>G</kbd> : {f.prompt}</>}</p> : null}
+        {f.saved ? <p className={styles.alert}>{f.saved}</p> : null}
+        <ul className={styles.log}>{f.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
+      </div> : null}
+      <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> thermique · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> plasma · <kbd>T</kbd> trophée</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p>
+    </footer>
+    <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
+      {kind === "world" ? <p className={styles.mapHint}>Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}
+      <div className={styles.mapFrame} data-isles-map-frame onClick={kind === "world" ? event => {
+        const box = event.currentTarget.getBoundingClientRect();
+        travelRef.current((event.clientX - box.left) / box.width * worldMeters, (event.clientY - box.top) / box.height * worldMeters);
+      } : undefined}>
+        <canvas ref={mapRef} className={styles.mapCanvas} />
+        {mapMarks.map((mark, i) => <span key={i} className={styles.mapMark} data-tone={mark.tone}
+          style={{left: (mark.x / worldMeters * 100) + "%", top: (mark.z / worldMeters * 100) + "%"}}>{mark.label}</span>)}
+      </div>
+      <button type="button" onClick={() => setMapOpen(false)}>Fermer la carte <kbd>M</kbd></button>
+    </div>
+    {r?.outcome ? <div className={styles.outcome} role="dialog" aria-modal="true" aria-labelledby="isles-outcome-title" data-isles-outcome={r.outcome.kind}>
+      <h2 id="isles-outcome-title">{r.outcome.winner === "humans" ? "Victoire des humains" : "Victoire du Yautja"}</h2>
+      <p>{OUTCOME_LABELS[r.outcome.kind]}</p>
+      <p>Honneur {r.outcome.honor} · humains partis {r.outcome.escaped} · en vie {r.outcome.alive} · score humain {r.outcome.humanScore}</p>
+      <div><button type="button" onClick={() => setRestart(value => value + 1)}>Rejouer</button><button type="button" onClick={onQuit}>Retour aux Îles</button></div>
+    </div> : null}
+  </div>;
+}
+
+/** Saved progress of the free hunt, shown on the hub. */
+function profileSummary(profile: IslesProfileV1): string {
+  const level = islesReputationV1(profile, freeRules.reputation);
+  return "Réputation " + level + " · honneur " + Math.round(profile.honor) + " · " + profile.trophies.length + " trophée(s) au repaire · " +
+    profile.fragments.length + "/" + freeRules.fragments.length + " fragments" + (profile.missions["I-MP-01"] ? " · L’appât réussie" : "");
+}
+
+interface IslesModeProps {
+  onExit: () => void;
+  readProfileStorage?: () => IslesStorageV1 | null;
+  embedded?: boolean;
+  initialSeed?: number;
+}
+
+const randomSeed = () => 1 + Math.floor(Math.random() * 99999);
+
+/** Hub of the mode, then the chosen prototype. */
+export default function IslesModeV1({onExit, readProfileStorage = storage, embedded = false, initialSeed}: IslesModeProps) {
+  const [play, setPlay] = useState<{kind: PlayKind; seed: number; room?: IslesRoomV1} | null>(null);
+  const [hunterName, setHunterName] = useState("Chasseur");
+  const [roomCode, setRoomCode] = useState("");
+  const joinCode = islesRoomCodeParseV1(roomCode);
+  const startRoom = (code: string) => setPlay({kind: "world", seed: islesRoomSeedV1(code), room: {code, name: hunterName.trim() || "Chasseur"}});
+  const [seed, setSeed] = useState(() => initialSeed ?? randomSeed());
+  const [summary, setSummary] = useState("");
+  useEffect(() => {
+    if (play) return;
+    const {profile, warning} = loadIslesProfileV1(readProfileStorage());
+    queueMicrotask(() => setSummary(warning ?? profileSummary(profile)));
+  }, [play, readProfileStorage]);
+  if (play) return <IslesPlayV1 {...play} readProfileStorage={readProfileStorage} embedded={embedded} onQuit={() => {
+    setPlay(null);
+    if (initialSeed === undefined) setSeed(randomSeed());
+  }} />;
+  return <section className={embedded ? `${styles.hub} ${styles.embeddedHub}` : styles.hub}
+    aria-labelledby="isles-title" data-isles-hub-v1="true">
+    <header>
+      <p className={styles.eyebrow}>Mode de jeu · prototype</p>
+      <h2 id="isles-title">The Isles</h2>
+      <p>Un archipel du présent, en vue isométrique. Ce mode n’a aucun effet sur la campagne.</p>
+      <button type="button" className={styles.back} onClick={onExit}>{embedded ? "Retour aux essais" : "Retour au menu"}</button>
+    </header>
+    <div className={styles.cards}>
+      <article>
+        <h3>Verdant · chasse libre</h3>
+        <p>Une île de 2 km : autel, fleuve et chutes, camp des braconniers, fouilles, piste cachée, village. Contrats de l’autel, prime du Prédicateur, Roi-de-Verdant les nuits sans lune, mission « L’appât », épreuve de la canopée, fragments. Rapportez vos trophées au repaire.</p>
+        <p className={styles.warning} data-isles-profile>{summary}</p>
+        <button type="button" data-isles-start="free" onClick={() => setPlay({kind: "free", seed})}>Partir sur Verdant</button>
+      </article>
+      <article>
+        <h3>L’archipel entier</h3>
+        <p>Les quatorze îles à l’échelle réelle : 48 × 49 km, chargés en continu autour du chasseur. Côtes naturelles, climats du nord polaire au sud tropical, métropole de Calder, volcan d’Ember, atolls des Shallows. Carte et voyage en vaisseau avec <kbd>M</kbd>.</p>
+        <button type="button" data-isles-start="world" onClick={() => setPlay({kind: "world", seed})}>Explorer l’archipel</button>
+      </article>
+      <article data-isles-room-card>
+        <h3>À plusieurs dans l’archipel</h3>
+        <p>De 2 à 6 chasseurs dans le même archipel. Créez une salle et donnez son code à vos compagnons. Le code fixe le monde ; le premier entré donne l’heure. Les morts sont partagées. Honneur et trophées restent à chacun. Pas de tir ami.</p>
+        <label>Votre nom <input type="text" maxLength={24} value={hunterName} data-isles-room-name onChange={event => setHunterName(event.target.value)} /></label>
+        <button type="button" data-isles-room-create onClick={() => startRoom(islesRoomCodeV1(Math.random))}>Créer une salle</button>
+        <label>Code de la salle <input type="text" maxLength={8} value={roomCode} data-isles-room-code placeholder="ex. K7M2QX" onChange={event => setRoomCode(event.target.value.toUpperCase())} /></label>
+        <button type="button" data-isles-room-join disabled={!joinCode} onClick={() => joinCode && startRoom(joinCode)}>Rejoindre</button>
+      </article>
+      <article>
+        <h3>Prototype de vue</h3>
+        <p>Île de test : course, saut, escalade des falaises, arbres et murs, nage, camouflage. Caméra isométrique à 35°, 4 rotations, 3 zooms, anticipation à la course et découpe du décor devant le chasseur.</p>
+        <button type="button" data-isles-start="view" onClick={() => setPlay({kind: "view", seed})}>Explorer l’île de test</button>
+      </article>
+      <article>
+        <h3>Chasse inversée · Verdant</h3>
+        <p>Vous êtes le Yautja. Cinq humains pilotés par l’IA cherchent la radio, la batterie et les fusées, appellent l’hydravion et tentent de fuir en 15 minutes. Code d’honneur appliqué.</p>
+        <label>Graine de la partie <input type="number" min={1} max={99999} value={seed} onChange={event => setSeed(Math.max(1, Math.min(99999, Number(event.target.value) || 1)))} /></label>
+        <button type="button" data-isles-start="reverse" onClick={() => setPlay({kind: "reverse", seed})}>Lancer la chasse</button>
+      </article>
+    </div>
+  </section>;
+}

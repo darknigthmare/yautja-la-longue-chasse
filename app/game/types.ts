@@ -1,3 +1,11 @@
+import type {FieldSpecimenV112,HarvestInventoryV112} from "./systems/harvestInventoryV112";
+import type { HuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
+import type { HunterChromaticsV113 } from "./hunterChromaticsV113";
+import type { HunterArmorPlateStyles } from "./hunterArmorAppearance";
+import type { HunterSkinToneId } from "./hunterSkinTones";
+import type { HunterPieceColorsV146, HunterLightsV146, HunterPieceIdV146 } from "./hunterPiecesV146";
+import type { HunterMarksDisplayV146, SkinPatternIdV146, CustomizationV146 } from "./systems/hunterCustomizationV146";
+import type { HoundHuntReportV147, HuntingHoundsV147 } from "./systems/huntingHoundsV147";
 /**
  * Shared game contracts.
  *
@@ -6,6 +14,23 @@
  * definitions into its own mutable simulation state.
  */
 
+import type { ControlBindings } from "./systems/controlBindings";
+import type { HomeworldProgress } from "./systems/homeworld";
+import type { SoloV66Campaign } from "./systems/campaignSoloV66";
+import type { SoloV67Campaign } from "./systems/campaignSoloV67";
+import type { SoloV68Campaign } from "./systems/campaignSoloV68";
+import type { SoloV69Campaign } from "./systems/campaignSoloV69";
+import type { SoloV70Campaign } from "./systems/campaignSoloV70";
+import type { SoloV90Campaign } from "./systems/campaignSoloV90";
+import type { HomeworldRegionStateV68 } from "./systems/homeworldRegionsV68";
+import type { HomeworldPassageStateV67 } from "./systems/homeworldPassageV67";
+import type { GameReserveV66State } from "./systems/gameReserveV66";
+import type { YouthCampaignProgress } from "./systems/youthCampaign";
+import type { NurseryCampaignProgress } from "./systems/nurseryCampaign";
+import type { JusticeProgress } from "./systems/justice";
+import type { ShipPreparationStateV88 } from "./systems/shipPreparationV88";
+import type { ShipAcquisitionStateV89 } from "./systems/shipAcquisitionV89";
+
 // ---------------------------------------------------------------------------
 // Stable content identifiers
 // ---------------------------------------------------------------------------
@@ -13,9 +38,22 @@
 export type MissionId =
   | "jungle-vey"
   | "ice-cryostalker"
-  | "volcano-bad-blood";
+  | "volcano-bad-blood"
+  | "swamp-hydra"
+  | "desert-sandmaw"
+  | "ocean-leviathan"
+  | "fungal-hivemind"
+  | "ruins-ancient-guardian";
 
-export type BiomeId = "jungle" | "ice" | "volcano";
+export type BiomeId =
+  | "jungle"
+  | "ice"
+  | "volcano"
+  | "swamp"
+  | "desert"
+  | "ocean"
+  | "fungal"
+  | "ruins";
 
 export type WeaponId =
   | "wristblades"
@@ -23,6 +61,9 @@ export type WeaponId =
   | "plasma-caster"
   | "smart-disc"
   | "yautja-bow";
+
+/** Permanent field tools are carried independently of the two charged gear slots. */
+export type FieldToolId = "flaying-tool";
 
 export type GearId =
   | "netgun"
@@ -45,7 +86,17 @@ export type CodexEntryId =
   | "nivalis-ice"
   | "cryostalker"
   | "cinder-volcano"
-  | "bad-blood";
+  | "bad-blood"
+  | "naraka-swamp"
+  | "mire-hydra"
+  | "serekh-desert"
+  | "sandmaw"
+  | "pelagos-ocean"
+  | "abyss-leviathan"
+  | "mycora-fungal"
+  | "hivemind"
+  | "acheron-ruins"
+  | "ancient-guardian";
 
 export type TrophyQuality = "worthy" | "blooded" | "elite" | "flawless";
 
@@ -55,6 +106,160 @@ export type MissionProgressStatus = "locked" | "available" | "completed";
 
 export type UpgradeLevel = 0 | 1 | 2;
 
+/** Permanent traversal unlocks, independent of mission scores and equipment. */
+export type ExplorationAbilityId =
+  | "aerial-boost"
+  | "thermal-resistance"
+  | "acid-protection"
+  | "cutting-blade"
+  | "aquatic-respirator"
+  | "spore-vision"
+  | "ancient-tech-detection";
+
+export interface ExplorationProgress {
+  abilityIds: ExplorationAbilityId[];
+  openedGateIds: string[];
+  secretIds: string[];
+  discoveredRoomIds: string[];
+}
+
+export type HunterSkinId = HunterSkinToneId;
+
+export type HunterBodyMorphId =
+  | "classic"
+  | "elder"
+  | "super"
+  | "feral"
+  | "huntress"
+  | "young";
+
+export type HunterArmorStyleId =
+  | "classic"
+  | "city"
+  | "avp"
+  | "super"
+  | "feral";
+
+export type HunterPresetId =
+  | "custom"
+  | "jungle-hunter"
+  | "city-hunter"
+  | "greyback"
+  | "boar"
+  | "shaman"
+  | "lost-borg"
+  | "snake"
+  | "warrior"
+  | "guardian"
+  | "lost-scout"
+  | "lost-stalker"
+  | "scar"
+  | "celtic"
+  | "chopper"
+  | "avp-elder"
+  | "ancient-warrior"
+  | "temple-guard"
+  | "youngblood"
+  | "wolf"
+  | "bull"
+  | "bonegrill"
+  | "classic-captive"
+  | "berserker"
+  | "falconer"
+  | "tracker"
+  | "fugitive"
+  | "assassin"
+  | "emissary-one"
+  | "emissary-two"
+  | "feral-hunter"
+  | "kok-jotun"
+  | "kok-oni"
+  | "kok-pilot"
+  | "kok-warlord"
+  | "kok-captive"
+  | "kok-arena-guard"
+  | "dek"
+  | "kwei"
+  | "dek-father"
+  | "scarface"
+  | "stone-heart"
+  | "alpha"
+  | "samurai"
+  | "valkyrie"
+  | "cleopatra"
+  | "bionic"
+  | "witch"
+  | "broken-tusk"
+  | "ahab"
+  | "big-mama"
+  | "enforcer"
+  | "bad-blood-comic"
+  | "hashori";
+
+export type BiomaskId =
+  | "jungle"
+  | "city"
+  | "elder"
+  | "scar"
+  | "celtic"
+  | "chopper"
+  | "wolf"
+  | "feral"
+  | "boar"
+  | "snake"
+  | "falconer"
+  | "berserker"
+  | "fugitive"
+  | "dek"
+  | "enforcer"
+  | "clan-voile-argent"
+  | "clan-cuivre-remparts"
+  | "clan-entrelacs-forge"
+  | "clan-os-grave"
+  | "clan-cendre-balafree"
+  | "clan-arete-acier"
+  | "clan-veilleur-cendres"
+  | "clan-carapace-sombre"
+  | "clan-filigrane-cuivre"
+  | "clan-patine-dunes"
+  | "clan-gardien-ivoire"
+  | "concept-v133-requiem"
+  | "concept-v133-nova"
+  | "concept-v133-instinct"
+  | "concept-v133-glypic"
+  | "concept-v133-tyrant"
+  | "concept-v133-warlord"
+  | "concept-v133-paroxysm";
+
+export type DreadStyleId =
+  | "classic"
+  | "ringed"
+  | "braided"
+  | "veteran"
+  | "elder"
+  | "temple"
+  | "feral"
+  | "huntress";
+
+export type DreadTintId = "obsidian" | "umber" | "ashen";
+
+/** The preserved V3 head is an original clan design, not a named film likeness. */
+export type HunterHeadStyleId = "reference" | "legacy-clan";
+
+export type ArmorTintId = "gunmetal" | "bronze" | "obsidian";
+
+export type LaserColorId = "crimson" | "electric" | "amber" | "violet" | "cyan";
+
+export type TrophyAdornmentId = "none" | "skull-spine";
+
+export type TrophyPartId =
+  | "skull"
+  | "skull-and-spine"
+  | "mask"
+  | "insignia";
+
+export type TrophyCondition = "damaged" | "intact" | "pristine";
+
 // ---------------------------------------------------------------------------
 // Player loadout and equipment definitions
 // ---------------------------------------------------------------------------
@@ -63,6 +268,35 @@ export interface Loadout {
   armorId: ArmorId;
   weaponIds: [WeaponId, WeaponId];
   gearIds: [GearId, GearId];
+}
+
+export interface HunterAppearance {
+  presetId: HunterPresetId;
+  bodyMorphId: HunterBodyMorphId;
+  headStyleId?: HunterHeadStyleId;
+  skinId: HunterSkinId;
+  biomaskId: BiomaskId | null;
+  dreadStyleId: DreadStyleId;
+  dreadTintId: DreadTintId;
+  armorStyleId: HunterArmorStyleId;
+  /** Optional silhouette overrides; the actual equipped armor lives in Loadout. */
+  armorPlateStyles?: HunterArmorPlateStyles;
+  armorTintId: ArmorTintId;
+  trophyAdornmentId: TrophyAdornmentId;
+  /** Optional on legacy/preset objects; persistence always supplies a value. */
+  laserColorId?: LaserColorId;
+  /** Optional for legacy V1-V112 saves; normalized by save.ts. */
+  chromaticsV113?: HunterChromaticsV113;
+  /** V146: per-piece colours in three zones plus light; absent = channel colours. */
+  piecesV146?: HunterPieceColorsV146;
+  /** V146: recoloured glowing effects (laser, plasma, display...). */
+  lightsV146?: HunterLightsV146;
+  /** V146: earned marks the player chose to show, with their colour. */
+  marksV146?: HunterMarksDisplayV146;
+  /** V146: skin pattern layer (earned), null = none. */
+  skinPatternIdV146?: SkinPatternIdV146 | null;
+  /** V177: PHG reference only; selected existing silhouette is still an approximation. */
+  phgBodyReferenceIdV177?: string;
 }
 
 export interface ContentUnlock {
@@ -180,11 +414,23 @@ export type HonorRuleKind =
   | "accept-duel"
   | "no-second-wind";
 
+export type HonorRuleCondition =
+  | "target-scanned-before-strike"
+  | "scan-objective-complete"
+  | "recover-objective-complete"
+  | "no-plasma-on-regular-prey"
+  | "environmental-armor-break"
+  | "duel-kept"
+  | "purge-stopped"
+  | "no-second-wind";
+
 export interface HonorRuleDefinition {
   id: string;
   label: string;
   description: string;
   kind: HonorRuleKind;
+  /** Runtime fact that resolves this authored rule. */
+  condition: HonorRuleCondition;
   bonus: number;
   violationPenalty: number;
 }
@@ -256,7 +502,15 @@ export interface TrophyDefinition {
   name: string;
   description: string;
   targetName: string;
+  /** Physical object removed during the mission and carried to extraction. */
+  partId: TrophyPartId;
   icon: string;
+}
+
+export interface MissionDebriefDefinition {
+  success: string;
+  failureHint: string;
+  nextLead: string | null;
 }
 
 export interface MissionDefinition {
@@ -269,6 +523,12 @@ export interface MissionDefinition {
   targetName: string;
   targetKind: "human" | "beast" | "yautja";
   briefing: string;
+  debrief: MissionDebriefDefinition;
+  presentation?: {
+    backgroundPath: string;
+    backgroundLayout: "single";
+    revealAnnouncement?: string;
+  };
   threatLevel: 1 | 2 | 3 | 4;
   prerequisiteMissionId: MissionId | null;
   recommendedArmorId: ArmorId;
@@ -295,7 +555,23 @@ export interface HonorEvent {
   kind: "honorable-kill" | "scan" | "objective" | "violation" | "duel";
 }
 
+export interface TrophyClaim {
+  /** Unique physical-claim identifier supplied by the mission runtime. */
+  id: string;
+  /** Stable content definition used to select the trophy artwork/model. */
+  definitionId: string;
+  /** Enemy-roster identity for secondary V18 claims; absent on Apex trophies. */
+  sourceEnemyId?: string;
+  targetName: string;
+  targetKind: "human" | "beast" | "yautja";
+  partId: TrophyPartId;
+  condition: TrophyCondition;
+  quality: TrophyQuality;
+}
+
 export interface MissionResult {
+  /** Actual companion extraction, bound to the live mission lease. */
+  insertionOutcome?: import("./systems/huntInsertion").HuntInsertionOutcome;
   missionId: MissionId;
   difficultyId: DifficultyId;
   outcome: MissionOutcome;
@@ -303,10 +579,27 @@ export interface MissionResult {
   elapsedSeconds: number;
   completedObjectiveIds: string[];
   honorEvents: HonorEvent[];
+  /** Legacy aggregate quality remains authoritative for scoring. */
   trophyQuality: TrophyQuality | null;
+  /** Empty when no removable trophy part was claimed. */
+  trophyClaims: TrophyClaim[];
+  /** Finite anatomical specimens are delivered only after successful extraction. */
+  specimensV112?: FieldSpecimenV112[];
+  /** IDs of actual completed operations; wear is applied once, including failed hunts. */
+  toolUseIdsV112?: string[];
+  /** Monotone actual encounter index, matching missionProgress.attempts at launch. */
+  harvestEncounterRunV112?: number;
   kills: number;
   scans: number;
+  /** Stable V7/V8 roster identities encountered during this hunt. */
+  discoveredEnemyIds?: string[];
+  /** Permanent discoveries survive success, death and voluntary extraction. */
+  exploration?: ExplorationProgress;
   secondWindUsed: boolean;
+  /** V146: armour pieces cracked by heavy hits; applied once to the campaign. */
+  wearV146?: { heavyPieces: HunterPieceIdV146[] };
+  /** V147: the hound that joined this hunt (orders carried out, wound, death). */
+  houndV147?: HoundHuntReportV147;
   completedAt: string;
 }
 
@@ -314,14 +607,17 @@ export interface MissionResult {
 // Versioned persistence model
 // ---------------------------------------------------------------------------
 
-export interface TrophyRecord {
-  id: string;
+export interface TrophyRecord extends TrophyClaim {
   missionId: MissionId;
-  targetName: string;
-  quality: TrophyQuality;
   difficultyId: DifficultyId;
   score: number;
   claimedAt: string;
+  /** Ritual work is persisted only after at least one workshop mini-game. */
+  workshop?: {
+    completedActions: Array<"clean" | "prepare" | "display" | "rite">;
+    bestScore: number;
+    lastCompletedAt: string;
+  };
 }
 
 export interface MissionProgress {
@@ -338,12 +634,23 @@ export interface MissionProgress {
 export interface PlayerProfile {
   hunterName: string;
   rankId: RankId;
+  /**
+   * V166 : rang acquis, jamais perdu quand l'honneur redescend (bible). Absent
+   * d'une sauvegarde antérieure : la migration garde le rang qu'elle affichait.
+   */
+  acquiredRankIdV166?: RankId;
+  /** Preserved pilot receipts pending support for their narrative rites. */
+  rankTrialsV168?: unknown;
   honor: number;
   clanMarks: number;
   playTimeSeconds: number;
 }
 
 export interface PlayerInventory {
+  /** Additive V112 ledger; missing old data migrates to an empty depot and sharp tool. */
+  harvestV112?: HarvestInventoryV112;
+  /** Purchased once at the armory; absence in an older save grants nothing. */
+  fieldToolIds: FieldToolId[];
   unlockedWeaponIds: WeaponId[];
   unlockedGearIds: GearId[];
   unlockedArmorIds: ArmorId[];
@@ -355,6 +662,8 @@ export interface PlayerInventory {
 export interface CodexProgress {
   unlockedEntryIds: CodexEntryId[];
   scanCounts: Partial<Record<CodexEntryId, number>>;
+  /** Validated V7/V8 roster identities permanently revealed in the bestiary. */
+  discoveredEnemyIds: string[];
 }
 
 export interface GameStatistics {
@@ -369,6 +678,8 @@ export interface GameStatistics {
 }
 
 export interface GameSettings {
+  /** Optional on legacy saves; normalizer supplies a complete, versioned profile. */
+  huntAccessibility?: HuntAccessibilityV112;
   difficultyId: DifficultyId;
   masterVolume: number;
   musicVolume: number;
@@ -376,19 +687,134 @@ export interface GameSettings {
   screenShake: boolean;
   reducedGore: boolean;
   highContrastVision: boolean;
+  controlBindings: ControlBindings;
 }
 
 export interface SaveGame {
+  /** Optional pedagogical workshop; never a harvested trophy or promotion. */
+  trophyTutorialV6?: import("./systems/trophyTutorialV6").TrophyTutorialStateV6 | null;
+  /** Physical PLAN08 expedition, with distinct victory, crest and debrief receipts. */
+  buriedCradle?: import("./systems/buriedCradleCampaign").BuriedCradleCampaign | null;
+  elderPassageJudgmentV168?: import("./systems/elderPassageJudgmentV168").ElderPassageJudgmentV168 | null;
+  elderMentoringV168?: import("./systems/elderMentoringV168").ElderMentoringV168 | null;
+  elderAssemblyV168?: import("./systems/elderAssemblyV168").ElderAssemblyV168 | null;
+  elderWorkshopV172?: import("./systems/elderWorkshopV172").ElderWorkshopV172 | null;
+  eliteMasteryV170?: import("./systems/eliteMasteryV170").EliteMasteryV170 | null;
+  /** Explicit residence, installed quarters and physical presence of recruited companions. */
+  companionResidence?: import("./systems/companionResidence").CompanionResidenceState | null;
+  /** Replayed physical incidents at the existing clan terminals, OPS-B01/B02/B03. */
+  clanShipIncidents?: import("./systems/clanShipIncidents").ClanShipIncidentsState | null;
+  /** Optional C-37 invitations and common hearing; historical incident receipts stay unchanged. */
+  clanShipTrophyHearing?: import("./systems/clanShipTrophyHearing").ClanShipTrophyHearingState | null;
+  /** Optional physical OPS-B04 return; existing incident/audience journals keep their meaning. */
+  clanShipReturnEscort?: import("./systems/clanShipReturnEscort").ClanShipReturnEscortState | null;
+  /** Optional owner-bound mobility register; legacy saves receive no property or permit. */
+  mobilityV1?: import("./systems/mobility/ledger").MobilityLedger | null;
+  /** Optional MOB-012 mount register (V153), separate from mobilityV1; written only once a mount action is confirmed. */
+  mountsV153?: import("./systems/mobility/mountsV153").MountsV153 | null;
+  /** Optional V156 mounted rides on the convoy yard, separate from mobilityV1; mountsV153 changes only on return. */
+  mountRidesV156?: import("./systems/mobility/mountRidingV156").MountRidesV156 | null;
+  /** Null preserves pre-prologue adult campaigns without retroactive narrative proof. */
+  prologue: NurseryCampaignProgress | null;
+  /** Actual Unblooded exercises and equipment; never the adult starter loadout. */
+  youthTraining: YouthCampaignProgress | null;
+  soloV66?: SoloV66Campaign | null;
+  /** The unaccompanied trial is independent of the earlier supervised tracks. */
+  soloV67?: SoloV67Campaign | null;
+  soloV68?: SoloV68Campaign | null;
+  soloV69?: SoloV69Campaign | null;
+  /** First act of the original clan temple; independent of the later Blooded rite. */
+  soloV70?: SoloV70Campaign | null;
+  /** Local preparation only; never substitutes for a Blooded rite. */
+  soloV90?: SoloV90Campaign | null;
+  bloodedTempleV174?: import("./systems/bloodedTempleV174").BloodedTempleV174 | null;
+  eliteRecognitionV174?: import("./systems/eliteRecognitionV174").EliteRecognitionV174 | null;
+  quatzaRij?: import("./systems/quatzaRij").QuatzaRijCampaign | null;
+  homeworldRegionV68?: HomeworldRegionStateV68 | null;
+  /** Physical city/biome connector; separate from expedition evidence. */
+  homeworldPassageV67?: HomeworldPassageStateV67 | null;
+  gameReserveV66?: GameReserveV66State | null;
+  reserveSurvey?: import("./systems/reserveSurvey").ReserveSurveyRecord | null;
+  /** Physical station inspections only; no hull acquisition or travel credit. */
+  shipPreparationV88?: ShipPreparationStateV88 | null;
+  /** Owner-bound physical shipyard work; no ownership without real rights. */
+  shipAcquisitionV89?: ShipAcquisitionStateV89 | null;
+  /** Visit to the AVP clan mothership; independent from the player's selected hull. */
+  clanShipDocking?: import("./systems/clanShipDocking").ClanShipDockingState | null;
+  /** Clan mandate, accepted contracts and recruited crew share the campaign transaction. */
+  clanShipOperations?: import("./systems/clanShipOperations").ClanShipOperationsState | null;
+  clanHullProjectV171?: import("./systems/clanHullProjectV171").ClanHullProjectV171 | null;
+  /** Separate orbital castle visit, bound to this campaign and its personal hull. */
+  wolfCastle?: import("./systems/wolfCastle").WolfCastleVisit | null;
+  /** Arrival and frozen start configuration are written in one campaign transaction. */
+  planetArrival?: import("./systems/planetArrival").PlanetArrivalState | null;
+  planetArrivalRun?: import("./systems/planetArrivalRun").PlanetArrivalRun | null;
+  /** Explicit campaign recruitment and readiness; never the tutorial's Saar/Vek duo. */
+  expeditionRoster?: import("./systems/planetInsertion").ExpeditionRoster | null;
+  shipInsertionEnergy?: import("./systems/shipInsertionEnergy").ShipInsertionEnergy | null;
+  shipAppearance?: import("./systems/shipAppearance").ShipAppearance;
+  playerAnchorage?: import("./systems/playerAnchorage").PlayerAnchorage;
+  /** V134: versioned cosmetic gauntlet, research claims and owner binding; older saves may omit. */
+  gauntletV134?: import("./systems/gauntletCampaignV134").GauntletCampaignV134 | null;
+  /** V146: outfits, mode outfits, clan palette, earned cosmetics, heavy wear. */
+  customizationV146?: CustomizationV146 | null;
+  warNarrativeR2M035?: import("./systems/warNarrativeR2M035").WarNarrativeR2M035 | null;
+  warConquestR2M037?: import("./systems/warConquestR2M037").WarConquestR2M037 | null;
+  /** V147: trophy usages (display, worn, exchange ledger, studies); written after a first usage. */
+  trophyUsagesV147?: import("./systems/trophyUsagesV147").TrophyUsagesV147 | null;
+  /** V147: recruited hunting hounds, bond, wounds and permanent deaths. */
+  houndsV147?: HuntingHoundsV147 | null;
+  /** V147: infractions, played trials, verdicts, rank freeze and exile; older saves may omit. */
+  tribunalV147?: import("./systems/honorTribunalV147").HonorTribunalV147 | null;
+  /** V149: first residence, local respect, moves (BUILD5-07). Absent until first used. */
+  residenceV149?: import("./systems/residenceV149").ResidenceStateV149 | null;
+  /** V150: guests, room states and reminders of the residence (BUILD5-08). Absent until first used. */
+  residenceLifeV150?: import("./systems/residenceLifeV150").ResidenceLifeV150 | null;
+  /** V151 / STATE5-01: player origin O1..O6, set at character creation, plus origin transitions and relations. */
+  originV151?: import("./systems/originsV151").OriginStateV151 | null;
+  legacyFinaleR2?: import("./systems/legacyFinaleR2").LegacyFinaleR2 | null;
+  /** V154: residence scenes S1–S3 played (gestures, decision, material use inscribed). Absent until first used. */
+  residenceScenesV154?: import("./systems/residenceScenesV154").ResidenceScenesV154 | null;
+  /** V158: voie originals (owner, single location, provenance mission) and the house material reserve. Absent until first used. */
+  pathObjectsV158?: import("./systems/pathObjectsV158").PathObjectsV158 | null;
+  /** V152: legs scellé (partie qui transmet) et héritage reçu (nouvelle partie). Absent tant qu'il n'est pas utilisé. */
+  heritageV152?: import("./systems/heritageV152").HeritageStateV152 | null;
+  /** V155: mode Hardcore choisi à la création (fixé) et mort définitive. Absent sur une partie normale. */
+  hardcoreV155?: import("./systems/hardcoreV155").HardcoreStateV155 | null;
+  /** V162: épreuve finale Black God (hors canon), victoire et sacrifice qui clôt la chronique. Absent tant qu'il n'est pas utilisé. */
+  blackGodV162?: import("./systems/blackGodV162").BlackGodStateV162 | null;
+  /** V159: routes spatiales typées, voyage engagé et position du vaisseau (STATE5-18/19); absent des anciennes sauvegardes. */
+  spaceRoutesV159?: import("./systems/spaceRoutesV159").SpaceRoutesStateV159 | null;
+  /** Owner-bound journal of the independent first interstellar journey. */
+  firstInterstellarV173?: import("./systems/firstInterstellarV173").FirstInterstellarStateV173 | null;
+  /** Optional survey journal tied to the registered hull and R2-M023 return. */
+  earthV171?: import("./systems/earthOkavangoV171").EarthOkavangoStateV171 | null;
+  /** V160 : mini-arcs Lost Tribe / Serpent Clan, champ additif créé à la première épreuve acceptée. */
+  minorArcsV160?: import("./systems/minorArcsV160").MinorArcsV160 | null;
+  /** V163: contrats Queen Hunt et jalon firstQueenResolved ; champ additif, absent des anciennes sauvegardes. */
+  queenHuntV163?: import("./systems/queenHuntV163").QueenHuntStateV163 | null;
+  /** V165 : quête commune, module, branches Warp, voyage engagé et état de branche ; absent sur les anciennes sauvegardes. */
+  warpEpochsV165?: import("./systems/warpEpochsV165").WarpEpochsStateV165 | null;
+  /** V164 : branche Warp Tantalus 2204 (voyage, retour réservé, choix Echo-8) ; absente des anciennes sauvegardes. */
+  tantalusV164?: import("./systems/tantalusV164").TantalusLedgerV164 | null;
   version: number;
   createdAt: string;
   updatedAt: string;
   profile: PlayerProfile;
   inventory: PlayerInventory;
   loadout: Loadout;
+  appearance: HunterAppearance;
   missionProgress: Record<MissionId, MissionProgress>;
   trophies: TrophyRecord[];
   codex: CodexProgress;
+  exploration: ExplorationProgress;
   statistics: GameStatistics;
   settings: GameSettings;
   storyCompleted: boolean;
+  /** Homeworld is a separate social destination; it does not replace campaign hunts. */
+  homeworld: HomeworldProgress;
+  /** Evidence and warrants are independent of honor and versus matches. */
+  justice: JusticeProgress;
+  /** Receipts for honour settled with its owning campaign. Unknown archives stay intact until inspected. */
+  honorSourcesV169?: unknown;
 }
