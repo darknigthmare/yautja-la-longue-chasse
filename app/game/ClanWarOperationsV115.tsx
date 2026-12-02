@@ -1252,9 +1252,10 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         <div className={styles.outerPhase}>
           <span>{order.recall?"Retour au clan":"Rapport de mission"} dans <strong>{formatTime(warOuterSecondsRemainingV115(order,now))}</strong></span>
           <progress max={1} value={Math.max(0,Math.min(1,transit.legProgress))} aria-label="Progression du trajet courant"/>
-          <span>{transit.phase==="returning"?"Retour":transit.phase==="outbound"?"Aller":transit.phase==="arrived"?"Arrivé":"En attente"} · {Math.floor(transit.legProgress*100)} % du trajet courant</span>
+          <p data-war-outer-progress>{transit.phase==="returning"?"Retour":transit.phase==="outbound"?"Aller":transit.phase==="arrived"?"Arrivé":"En attente"} · {Math.floor(transit.legProgress*100)} % du trajet courant
+            {transit.currentMovementCost!==null&&<> · passage actuel : {Math.floor(transit.currentPassageProgress*100)} %</>}</p>
           <strong>{transit.currentPassageName??"Entre deux étapes"}</strong>
-          {travelLedger.pauseReasons.length>0&&<p className={styles.outerPause} role="status">
+          {travelLedger.pauseReasons.length>0&&<p className={styles.outerPause} role="status" data-war-outer-physical-pause>
             Manœuvre : {travelLedger.pauseReasons.join(", ")}. Le convoi reste sur place pendant cette manœuvre.
           </p>}
         </div>

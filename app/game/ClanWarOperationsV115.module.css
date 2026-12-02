@@ -208,3 +208,5 @@ button.cell{min-height:0;border-radius:0}button.cell:hover{background:#95826c}bu
 .root .consoleFixture{display:block;inline-size:100%;max-inline-size:none;block-size:76px;max-block-size:76px;overflow:hidden;opacity:.8;pointer-events:none;margin:0 0 14px;border-bottom:1px solid #75604445;padding-bottom:8px}.root .consoleFixture img{inline-size:100%;block-size:68px;max-block-size:68px;object-fit:contain;object-position:center bottom}.root .delegated:has(.consoleFixture)>.explain{font-size:.72rem}.root .fieldDoctrine p{font-size:.7rem;line-height:1.6;color:#b6a385}.root .fieldDoctrine>summary{font-size:.7rem}
 
 .root .tacticalPauseNotice{padding:9px 11px;margin:0 0 12px;border-inline-start:2px solid #e6b572;background:#3b2b1d70;color:#d9bd91;font-size:.71rem;line-height:1.6}
+
+.root .outerPhase>[data-war-outer-progress]{margin:0;font-size:.74rem;line-height:1.6;color:#bda98b}

@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: d7118303464dd0c4f714db01b6c336b366ab1d88
+  SOURCE_COMMIT: ac0ebd797952c849df458a65f461a5af0b721595
 jobs:
   smoke:
     runs-on: ubuntu-24.04
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: d7118303464dd0c4f714db01b6c336b366ab1d88
+          ref: ac0ebd797952c849df458a65f461a5af0b721595
           fetch-depth: 16
           filter: blob:none
           persist-credentials: false
