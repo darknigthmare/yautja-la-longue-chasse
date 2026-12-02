@@ -1,0 +1,188 @@
+/** Bounded real Homeworld renderer comparison. Initial campaign checkpoints
+ * are declared fixtures. Subsequent lift and walking actions use the native UI.
+ * Development Vite evidence is never relabeled as production or canon approval. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+import {chromium} from 'playwright-core';
+import {execFileSync} from 'node:child_process';
+import {createServer} from 'vite';
+import {homeworldQaModelV64} from './homeworld-qa-model-v64.mjs';
+
+const driver='scripts/qa-homeworld-prop-details-20261202.mjs';
+const root=fileURLToPath(new URL('..',import.meta.url)),baseUrl=process.env.YAUTJA_QA_BASE_URL??'http://127.0.0.1:3105';
+assert(['127.0.0.1','localhost'].includes(new URL(baseUrl).hostname));
+const requestedMode=process.env.YAUTJA_QA_MODE??'development';
+assert(['compiled-app','development','exploratory'].includes(requestedMode),'Unknown QA mode');
+const mode=requestedMode==='compiled-app'?'compiled-app':'development';
+const buildId=process.env.YAUTJA_QA_BUILD_ID??null,runtimeCommit=process.env.YAUTJA_QA_RUNTIME_COMMIT??null;
+if(mode==='compiled-app'){
+ assert(typeof buildId==='string'&&buildId.trim()===buildId&&buildId.length>0&&buildId!=='development','Compiled QA requires the real non-development Build ID');
+ assert.match(runtimeCommit??'',/^[a-f0-9]{40}$/,'Compiled QA requires the exact runtime commit');
+}
+const phase=process.env.YAUTJA_GEOMETRY_PHASE??'after';assert(['before','after'].includes(phase));
+const output=path.resolve(process.env.YAUTJA_GEOMETRY_OUTPUT??path.join(root,'outputs/qa-homeworld-geometry-20261202/'+phase));
+// Legacy played-route fixture modules resolve their local TS inputs from cwd.
+// Import them only after the portable root and compiled-mode guards are known.
+process.chdir(root);
+const {firstTracksCompleted}=await import('../tests/helpers/solo-v67-campaign-route.mjs');
+// The identical source-played campaign is cloned into each isolated context.
+// This saves repeated reducer preparation without claiming browser play.
+const initialCampaign=firstTracksCompleted();
+await fs.mkdir(output,{recursive:true});assert.equal((await fs.readdir(output)).length,0,'Preserve every previous attempt');
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const sourceFiles=['app/game/HomeworldWorldSceneV77.tsx','app/game/systems/homeworldWorldV77.ts','app/game/systems/homeworldVisualLayersV78.ts','app/game/systems/homeworldLiftCabinV82.ts','app/game/systems/homeworldNaturalRockFacesV112.ts','app/game/systems/homeworldRetainingAssembliesV82.ts','tests/helpers/solo-v67-campaign-route.mjs',driver];
+const optionalSources=['app/game/HomeworldBackdropV81.tsx','app/game/HomeworldBackdropV81.module.css','app/game/systems/homeworldBackdropV81.ts','app/game/systems/homeworldFoundationFaces.ts','app/game/systems/homeworldLiftPaintV82.ts'];
+const snapshot=()=>Promise.all([...sourceFiles,...optionalSources].map(async file=>{try{const bytes=await fs.readFile(path.join(root,file));return{file,bytes:bytes.length,sha256:sha(bytes),status:'present'};}catch(error){if(optionalSources.includes(file)&&error.code==='ENOENT')return{file,status:'absent'};throw error;}}));
+const sourceBefore=await snapshot();
+const driverPin=sourceBefore.find(row=>row.file===driver);
+// Next embeds the build token in escaped Flight strings as well as ordinary
+// JSON. Match its complete value, rather than a substring or a build label.
+function htmlBuildIdentity(html){
+ const observedBuildIds=[...new Set([...html.matchAll(/(?:\\)*"(?:buildId|b)(?:\\)*"\s*:\s*(?:\\)*"([^"\\]+)(?:\\)*"/g)].map(row=>row[1]))];
+ return{expectedBuildId:buildId,observedBuildIds,observedBuildId:observedBuildIds.length===1?observedBuildIds[0]:null,
+  foundInHtml:!!buildId&&html.includes(buildId),buildIdVerified:!!buildId&&observedBuildIds.length===1&&observedBuildIds[0]===buildId&&html.includes(buildId)};
+}
+const api=homeworldQaModelV64(root,['homeworldCivicWorldV80.ts','homeworldGeometryV64.ts','homeworldWorldV77.ts','homeworldNavigationV109.ts','homeworldInteriorsV64.ts','homeworldPublicLifeV112.ts']);
+const bootstrap=await build({stdin:{contents:"import * as save from './app/game/save';import * as slots from './app/game/systems/campaignSlots';import * as location from './app/game/systems/homeworldLocationV77';window.__geometryFixture20261202={...save,...slots,...location};",resolveDir:root,loader:'ts'},bundle:true,write:false,format:'iife',platform:'browser',target:'es2022',logLevel:'silent'});
+const checks=[],captures=[],fixtures=[],responses=[],scenarioFailures=[],errors=[],consoleErrors=[],workerErrors=[],requestsFailed=[],httpErrors=[];
+const check=(name,ok,detail)=>{checks.push({name,status:ok?'PASS':'FAIL',detail});assert(ok,name);console.log('PASS '+name);};
+let server=null;
+if(process.env.YAUTJA_GEOMETRY_EXTERNAL_SERVER!=='1'){
+ assert.equal(mode,'development','The native Vite driver is a development renderer');
+ server=await createServer({configFile:path.join(root,'desktop/vite.config.ts'),server:{host:'127.0.0.1',port:Number(new URL(baseUrl).port),strictPort:true}});await server.listen();
+}
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE??'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage','--mute-audio']});
+let failure=null,scenariosCompleted=false;
+async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
+ assert(api.homeworldCivicWalkableV80(levelId,point),'Supported declared camera fixture: '+JSON.stringify({name,levelId,point}));
+ const context=await browser.newContext({viewport:{width,height},hasTouch:width<500,isMobile:width<500,reducedMotion:'reduce'}),page=await context.newPage();page.setDefaultTimeout(45000);
+ page.on('pageerror',e=>errors.push({scenario:name,message:e.message}));
+ page.on('console',m=>{if(m.type()==='error')consoleErrors.push({scenario:name,message:m.text()});});
+ page.on('requestfailed',r=>requestsFailed.push({scenario:name,url:r.url(),failure:r.failure()}));
+ page.on('response',r=>{if(r.status()>=400)httpErrors.push({scenario:name,url:r.url(),status:r.status()});});
+ await page.exposeFunction('__geometryWorkerError20261202',e=>workerErrors.push({scenario:name,...e}));
+ await context.addInitScript(()=>{const WorkerClass=window.Worker;window.Worker=class extends WorkerClass{
+  constructor(url,options){try{super(url,options);}catch(e){void window.__geometryWorkerError20261202({kind:'constructor',url:String(url),message:String(e)});throw e;}
+   this.addEventListener('error',e=>void window.__geometryWorkerError20261202({kind:'event',message:e.message}));}
+ };});
+ await page.clock.install();
+ const tick=async(ms=60)=>{await page.clock.runFor(ms);await new Promise(resolve=>setTimeout(resolve,2));};
+ const actor=()=>page.locator('[data-homeworld-actor]').evaluate(e=>({x:Number(e.dataset.x),y:Number(e.dataset.y),level:e.dataset.homeworldLevelV77}));
+ const focus=async()=>{await page.locator('[data-homeworld-viewport]').focus();await tick(35);};
+ async function title(){
+  const response=await page.goto(baseUrl,{waitUntil:'domcontentloaded',timeout:120000});assert(response?.ok());
+  const html=await response.text(),identity=htmlBuildIdentity(html);
+  responses.push({scenario:name,url:response.url(),status:response.status(),htmlSha256:sha(html),...identity});
+  if(mode==='compiled-app')assert(identity.buildIdVerified,'Served HTML must identify the exact requested compiled build');
+  await page.locator('[data-campaign-menu="main"]').waitFor({timeout:120000});
+ }
+ async function capture(label){
+  await tick();check(name+' actual scene remains visible',await page.locator('[data-homeworld-hub]').isVisible()&&await page.getByText('Build Error',{exact:true}).count()===0);
+  const file=name+'-'+label+'.png';await page.screenshot({path:path.join(output,file)});const bytes=await fs.readFile(path.join(output,file));
+  const camera=await page.locator('[data-homeworld-camera-mode]').evaluate(e=>({zoom:e.dataset.homeworldCameraZoom,style:e.getAttribute('style')}));
+  const rendered=await page.locator('[data-homeworld-viewport]').evaluate(e=>({viewport:e.getBoundingClientRect().toJSON(),ground:[...e.querySelectorAll('[data-world-ground-id-v77]')].map(e=>e.getAttribute('data-world-ground-id-v77')),faces:e.querySelectorAll('[data-homeworld-natural-rock-face-v112]').length,hero:e.querySelector('[data-homeworld-actor]')?.getBoundingClientRect().toJSON(),depths:[...e.querySelectorAll('[data-building-id],[data-homeworld-actor],[data-homeworld-lift-cabin-v82]')].map(e=>({building:e.getAttribute('data-building-id'),actor:e.hasAttribute('data-homeworld-actor'),cabin:e.getAttribute('data-homeworld-lift-cabin-v82'),z:e.style.zIndex,occluded:e.getAttribute('data-occluded'),clipPath:getComputedStyle(e).clipPath,liftPaintEdge:e.getAttribute('data-homeworld-lift-paint-edge-v82'),box:e.getBoundingClientRect().toJSON()})),backdrop:[...e.querySelectorAll('[data-homeworld-background-block-v81]')].map(e=>({id:e.getAttribute('data-homeworld-background-block-v81'),box:e.getBoundingClientRect().toJSON(),mask:getComputedStyle(e).maskImage}))}));
+  captures.push({file,bytes:bytes.length,sha256:sha(bytes),camera,actor:await actor(),rendered});
+ }
+ async function steer(target,allowBlocked=false){let held=[],prior=null,stalled=0;await focus();try{for(let i=0;i<1800;i++){
+  const p=await actor(),dx=target.x-p.x,dy=target.y-p.y;if(Math.hypot(dx,dy)<=5)return{...p,arrived:true,steps:i};
+  stalled=prior&&Math.hypot(p.x-prior.x,p.y-prior.y)<.05?stalled+1:0;prior=p;
+  if(stalled>90){if(allowBlocked)return{...p,arrived:false,blocked:true,steps:i};throw Error('Real native crossing is blocked: '+JSON.stringify({target,p}));}
+  const keys=[...(Math.abs(dx)>1?[dx>0?'ArrowRight':'ArrowLeft']:[]),...(Math.abs(dy)>1?[dy>0?'ArrowDown':'ArrowUp']:[])];
+  for(const key of held)if(!keys.includes(key))await page.keyboard.up(key);for(const key of keys)if(!held.includes(key))await page.keyboard.down(key);held=keys;
+  await tick(Math.hypot(dx,dy)<30?17:10);if(Math.hypot(dx,dy)<30){for(const key of held)await page.keyboard.up(key);held=[];await tick(45);}
+ }throw Error('Bounded native lane walk timed out');}finally{for(const key of held)await page.keyboard.up(key);await tick(45);}}
+
+ try{
+  await title();await page.addScriptTag({content:bootstrap.outputFiles[0].text});
+  await page.evaluate(async({source,point,name,levelId})=>{
+   const q=window.__geometryFixture20261202,defaults=q.defaultSave(source.createdAt),save=q.normalizeSave({...defaults,...source,inventory:{...defaults.inventory,...source.inventory,fieldToolIds:['flaying-tool']}});
+   save.profile.hunterName=('Geometry '+name).slice(0,32);save.settings.masterVolume=0;save.homeworld.visitedDistrictIds=['port','market','forges','memory','terraces','temple','enforcers','citadel','undercity'];
+   save.homeworld.locationV77=q.createHomeworldCheckpointV77(save.createdAt,levelId,point,null,point);
+   if(!q.parseSaveImport(JSON.stringify(save)).save)throw Error('Invalid declared camera fixture');
+   localStorage.setItem(q.SAVE_STORAGE_KEY,JSON.stringify(save));const migration=await q.migrateLegacyCampaignSlot();if(!migration.ok)throw Error(migration.message);
+   const saved=await q.saveCampaignCheckpoint(1,{kind:'manual',index:1,location:'homeworld',expectedRevision:q.loadCampaignSlots().slots[0].revision});if(!saved.ok)throw Error(saved.message);
+  },{source:structuredClone(initialCampaign),point,name,levelId});
+  fixtures.push({name,point,levelId,width,height,scope:'Declared normalized checkpoint only; not travel between cameras or played First Tracks'});
+  await title();await page.getByRole('button',{name:/^Continuer/}).click();await page.locator('[data-homeworld-hub][data-homeworld-motion-ready="true"]').waitFor({timeout:120000});
+  await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));await focus();
+  const p=await actor();check(name+' restores exact declared physical checkpoint',Math.hypot(p.x-point.x,p.y-point.y)<=2,{expected:point,actual:p});
+  check(name+' restores requested floor',p.level===levelId,{levelId,actual:p});
+  const interact=async()=>{if(width<500)await page.getByRole('button',{name:'Interagir avec le point proche',exact:true}).tap();else{await focus();await page.keyboard.press('KeyE');}await tick(60);};
+  const touchWalk=async(label,ms)=>{const button=page.getByRole('button',{name:label,exact:true}),box=await button.boundingBox();assert(box&&box.width>=44&&box.height>=44,'Touch walking target must remain >=44px');const cdp=await context.newCDPSession(page);try{await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});await tick(ms);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await tick(60);}finally{await cdp.detach();}};
+  await capture('camera');if(run)await run({page,tick,actor,focus,capture,steer,context,interact,touchWalk});
+ }catch(error){
+  try{const file=name+'-failed-state.png';await page.screenshot({path:path.join(output,file)});const bytes=await fs.readFile(path.join(output,file));captures.push({file,bytes:bytes.length,sha256:sha(bytes),failureState:true});}catch{}
+  throw error;
+ }finally{await context.close();}
+}
+const scenarioNames=['rites-east','maintenance'];
+const selectedScenarios=process.env.YAUTJA_GEOMETRY_SCENARIOS?.split(',')??scenarioNames;
+assert(selectedScenarios.length&&new Set(selectedScenarios).size===selectedScenarios.length&&selectedScenarios.every(name=>scenarioNames.includes(name)),'Explicit known geometry scenario names are required');
+const fullSelection=false; // Explicit supplementary QA overlay: never the full 36-capture recipe.
+const expectedFixtures=selectedScenarios.filter(name=>name!=='lift-return').length*2+(selectedScenarios.includes('lift-return')?2:0);
+const expectedCaptures=selectedScenarios.filter(name=>name!=='lift-return').length*2+(selectedScenarios.includes('lift-return')?14:0);
+const lift=api.HOMEWORLD_CONNECTORS_V77.find(c=>c.id==='clan-lift');
+const nearest=(level,point)=>{for(let r=0;r<=300;r+=10)for(let i=0;i<32;i++){const p={x:point.x+Math.cos(i*Math.PI/16)*r,y:point.y+Math.sin(i*Math.PI/16)*r};if(api.homeworldCivicWalkableV80(level,p))return p;}throw Error('No supported camera around '+JSON.stringify({level,point}));};
+async function ride(f,to){
+ await f.interact();await f.tick(100);
+ const hub=f.page.locator('[data-homeworld-hub]');let middle=false;
+ for(let n=0;n<500;n++){
+  const state=await hub.evaluate(e=>({level:e.dataset.homeworldLevelV77,transit:e.dataset.homeworldTransitV77,motion:e.dataset.homeworldLiftMotionV83,position:Number(e.dataset.homeworldLiftPositionV83)}));
+  if(!middle&&state.transit&&state.position>=.4&&state.position<=.6){await f.capture('transit-to-'+to);middle=true;}
+  if(state.level===to&&!state.transit)return;
+  if(state.motion==='docked'&&!state.transit)await f.interact();
+  await f.tick(45);
+ }throw Error('Lift did not arrive at '+to);
+}
+try{
+ const cameras=[['rites-east','+1',{x:4030,y:800}],['maintenance','-1A',{x:4350,y:2940}]];
+ for(const [name,level,point]of cameras.filter(([name])=>selectedScenarios.includes(name)))for(const mobile of[false,true]){
+  try{await scenario(name+(mobile?'-touch':''),nearest(level,point),mobile?390:1440,mobile?844:1050,undefined,level);}catch(error){scenarioFailures.push({scenario:name+(mobile?'-touch':''),message:error.message});}
+ }
+ if(selectedScenarios.includes('lift-return'))for(const mobile of[false,true])await scenario('lift-return'+(mobile?'-touch':''),nearest('0',lift.from.point),mobile?390:1440,mobile?844:1050,async f=>{
+  const origin=await f.actor();await ride(f,'+1');
+  check('native lift outward floor is +1',(await f.actor()).level==='+1');
+  await f.capture('upper-arrival');
+  // Walk off the upper landing and back using the real movement controller.
+  const exit=nearest('+1',{x:lift.to.point.x,y:lift.to.point.y-80});
+  await f.steer(exit);await f.steer(lift.to.point);await f.capture('upper-return-to-landing');
+  await ride(f,'0');
+  check('native lift return floor is 0',(await f.actor()).level==='0');
+  await f.capture('lower-return');
+  if(mobile){const start=await f.actor();await f.touchWalk('Marcher vers l’avant',180);const down=await f.actor();check('real browser touch moves on lower landing',down.y>start.y+8,{start,down});await f.touchWalk('Marcher vers le fond',180);check('real browser touch returns on lower landing',Math.abs((await f.actor()).y-start.y)<=8,{start,after:await f.actor()});}
+  await f.steer({x:origin.x,y:origin.y+45});const before=await f.actor();
+  await f.tick(500);await f.page.clock.resume();
+  await f.page.reload({waitUntil:'domcontentloaded'});
+  await f.page.locator('[data-campaign-menu="main"]').waitFor({timeout:120000});
+  await f.page.getByRole('button',{name:/^Continuer/}).click();
+  await f.page.locator('[data-homeworld-hub][data-homeworld-motion-ready="true"]').waitFor({timeout:120000});
+  await f.page.clock.pauseAt(await f.page.evaluate(()=>Date.now()+1000));await f.focus();
+  const after=await f.actor();check('ordinary Continue preserves native walked return',after.level===before.level&&Math.hypot(after.x-before.x,after.y-before.y)<=2,{before,after});
+  await f.capture('continued');
+ },'0');
+ check('all declared camera checkpoints complete',scenarioFailures.length===0,scenarioFailures);
+ scenariosCompleted=true;
+}catch(error){failure={message:error.message,stack:error.stack};}
+finally{
+ try{await browser.close();await server?.close();}catch(error){failure??={message:error.message,stack:error.stack};}
+ let sourceAfter=[];
+ try{
+  sourceAfter=await snapshot();assert.deepEqual(sourceBefore,sourceAfter,'Observed local QA inputs changed during the recipe');
+  if(scenariosCompleted){
+   check('no page error',errors.length===0,errors);check('no console.error',consoleErrors.length===0,consoleErrors);check('no Worker error',workerErrors.length===0,workerErrors);check('no failed request',requestsFailed.length===0,requestsFailed);check('no HTTP error',httpErrors.length===0,httpErrors);
+  }
+  if(!failure){assert.equal(fixtures.length,expectedFixtures,'Every selected desktop and touch fixture must complete');assert.equal(captures.length,expectedCaptures,'Every selected camera and traveled capture must complete');if(fullSelection){assert.equal(fixtures.length,24);assert.equal(captures.length,36);}}
+ }catch(error){failure??={message:error.message,stack:error.stack};}
+ const result={schemaVersion:1,release:'20261202',domain:'Supplementary Homeworld ritual props and maintenance stock',completeRecipe:false,
+  status:failure?'FAIL':mode==='compiled-app'?(fullSelection?'PASS_TARGETED_COMPILED_APP':'PASS_TARGETED_COMPILED_APP_PARTIAL'):(fullSelection?'PASS_TARGETED_NATIVE_DESKTOP':'PASS_TARGETED_NATIVE_DESKTOP_PARTIAL'),phase,baseUrl,selectedScenarios,fullSelection,expectedFixtures,expectedCaptures,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),appSourceCommit:'8f44699accd997365b04ef0f334b73c91159aa1f',overlayScope:'Only this additional QA driver differs from the frozen application; runtime modules and native art remain from appSourceCommit.',
+  production:{mode,runtimeCommit,buildId,servedBuilds:responses},driver:driverPin,
+  invocation:{command:'node '+driver,environment:{YAUTJA_QA_MODE:mode,YAUTJA_QA_BASE_URL:baseUrl,YAUTJA_QA_BUILD_ID:buildId,YAUTJA_QA_RUNTIME_COMMIT:runtimeCommit,YAUTJA_GEOMETRY_PHASE:phase,YAUTJA_GEOMETRY_OUTPUT:output,YAUTJA_GEOMETRY_SCENARIOS:selectedScenarios.join(',')}},
+  scope:'Supplementary renderer evidence at rites-east and maintenance on desktop and touch viewports. This separate QA-only overlay does not replace the frozen full geometry recipe. When selected, the lift journey plays native boarding, arrival, walking off and back, return, and ordinary Continue on both viewports. The initial completed First Tracks campaign and each camera are explicit fixtures, not a played campaign or travel between cameras. Lift interaction uses actual touchscreen taps on the mobile viewport, and its lower landing also checks a held trusted touch and return. Route steering uses real keyboard controls. Only subsequent real UI movement is measured. PNGs need independent visual inspection; this report cannot certify 1:1 canon fidelity.',
+  sourceObservationScope:'Targeted local scene/depth/wall/lift sources, model fixture and this driver are fingerprinted before and after. The exact source commit is recorded separately. Native Vite runs remain development evidence; no full production certificate is claimed.',
+  sourceBefore,sourceAfter,fixtures,responses,checks,captures,scenarioFailures,errors,consoleErrors,workerErrors,requestsFailed,httpErrors,failure};
+ await fs.writeFile(path.join(output,'result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({status:result.status,checks:checks.length,captures:captures.length,output,failure}));if(failure)process.exitCode=1;
+}
