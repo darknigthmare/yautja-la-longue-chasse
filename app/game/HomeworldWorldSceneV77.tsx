@@ -13,6 +13,7 @@ import HomeworldCivilianV72 from './HomeworldCivilianV72';
 import HomeworldPointVisualV64 from './HomeworldPointVisualV64';
 import HomeworldLavaSceneV77 from './HomeworldLavaSceneV77';
 import HomeworldBackdropV81 from './HomeworldBackdropV81';
+import HomeworldFoundationStoneV90 from './HomeworldFoundationStoneV90';
 import HomeworldRetainingSupportV82 from './HomeworldRetainingSupportV82';
 import HomeworldEcotonesV112 from './HomeworldEcotonesV112';
 import HomeworldForgeFireV113 from './HomeworldForgeFireV113';
@@ -97,6 +98,7 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=hom
   <HomeworldLavaSceneV77 actor={actor} skiffActive={skiffActive} skiffPoint={actor} floor={levelId} camera={camera} seconds={seconds} reducedMotion={reducedMotion}/>
   {painted('0')&&<svg aria-hidden="true" data-homeworld-natural-ground-v77="true" data-natural-support-solid-v85="false" data-homeworld-natural-admission-v112={HOMEWORLD_NATURAL_MODULES_V112.length} width={camera.viewWidth} height={camera.viewHeight} viewBox={`${camera.x} ${camera.y} ${camera.viewWidth} ${camera.viewHeight}`} style={{position:'absolute',left:camera.x,top:camera.y,zIndex:-11001,pointerEvents:'none'}}>
    <defs>
+    <HomeworldFoundationStoneV90 id={`${id}-natural-stone`}/>
     <pattern id={`${id}-natural`} width="300" height={300*d} patternUnits="userSpaceOnUse"><image href={HOMEWORLD_OUTSKIRTS_GROUND_V71.src} width="300" height={300*d} preserveAspectRatio="none"/></pattern>
     {[...naturalRockFacesV112.values()].flat().map(face=>{
      const art=HOMEWORLD_NATIVE_CATALOGUE_V81.assets['basalt-city-foundation'].art;
@@ -117,7 +119,7 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=hom
    <g mask={`url(#${id}-natural-outside)`}>
     {HOMEWORLD_NATURAL_SUPPORT_TERRACES_V112.map(terrace=><g key={terrace.id} data-homeworld-natural-formation-v85={terrace.id} data-homeworld-natural-formation-v112={terrace.id} data-natural-ground-anchor-v85={terrace.groundId}>
      {naturalRockFacesV112.get(terrace.id)!.map(face=><g key={face.id}>
-      <polygon data-natural-rock-underlay-v112={face.id} points={face.polygon.map(point=>`${point.x},${point.y}`).join(' ')} fill="#1c1510"/>
+      <polygon data-natural-rock-underlay-v112={face.id} points={face.polygon.map(point=>`${point.x},${point.y}`).join(' ')} fill={`url(#${id}-natural-stone)`} data-homeworld-stone-backing-v90="true"/>
       <polygon data-natural-rock-face-v85="true" data-natural-rock-face-v112={face.id} data-natural-face-connected-v112="true"
        points={face.polygon.map(point=>`${point.x},${point.y}`).join(' ')} fill={`url(#${id}-natural-rock-${face.id})`}/>
      </g>)}

@@ -9,6 +9,7 @@ import {HOMEWORLD_TRANSPORT_ART_V64} from './systems/homeworldArtV64';
 import HomeworldNativePropV64 from './HomeworldNativePropV64';
 import {homeworldBackdropArtV82} from './systems/homeworldBackdropArtV82';
 import {homeworldFoundationPaintV90} from './systems/homeworldFoundationPaintV90';
+import HomeworldFoundationStoneV90 from './HomeworldFoundationStoneV90';
 import styles from './HomeworldBackdropV81.module.css';
 
 type Camera={x:number;y:number;viewWidth:number;viewHeight:number};
@@ -53,7 +54,7 @@ export default memo(function HomeworldBackdropV81({camera,levelId,elevation=home
     return <svg key={level} aria-hidden="true" data-homeworld-depth-layer-v81="2" data-homeworld-real-foundations-v81={level}
       width={camera.viewWidth} height={camera.viewHeight} viewBox={`${camera.x} ${camera.y} ${camera.viewWidth} ${camera.viewHeight}`}
       style={{position:'absolute',left:camera.x,top:camera.y,zIndex:-11500+homeworldLevelV77(level).elevation,pointerEvents:'none'}}>
-      <defs>{edges.map(edge=>{const[a,b]=homeworldProjectEdgeV81(edge),paint=homeworldFoundationPaintV90(a,b,drop,foundation);
+      <defs><HomeworldFoundationStoneV90 id={`${uid}-foundation-stone-${level}`}/>{edges.map(edge=>{const[a,b]=homeworldProjectEdgeV81(edge),paint=homeworldFoundationPaintV90(a,b,drop,foundation);
        return <pattern key={edge.id} id={`${uid}-foundation-${level}-${edge.id}`} data-homeworld-foundation-paint-v90={edge.id}
         x="0" y="0" width={paint.width} height={paint.rowHeight} patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse"
         patternTransform={paint.transform} overflow="hidden" data-native-vertical-rows-v90="1">
@@ -63,7 +64,7 @@ export default memo(function HomeworldBackdropV81({camera,levelId,elevation=home
        {homeworldFoundationFacesV81(edge,paintedLevels).map(face=>{
         const [a,b]=face.top,points=face.polygon.map(p=>`${p.x},${p.y}`).join(' ');
         return <Fragment key={face.id}>
-         <polygon points={points} fill="#1c1510" data-homeworld-connected-foundation={face.id}/>
+         <polygon points={points} fill={`url(#${uid}-foundation-stone-${level})`} data-homeworld-connected-foundation={face.id} data-homeworld-stone-backing-v90="true"/>
          <polygon points={points} fill={`url(#${uid}-foundation-${level}-${edge.id})`}/>
          <path d={`M${a.x} ${a.y}L${b.x} ${b.y}`} stroke="#9b7950" strokeWidth="3" opacity=".65"/>
         </Fragment>;

@@ -43,7 +43,8 @@ test('actual market face keeps its floor edge, immutable native pixels and a con
   assert.equal(html.split('points="'+points+'"').length-1,2);
   assert(html.includes('data-homeworld-connected-foundation="'+face.id+'"'));
  }
- assert(node.includes('fill="#1c1510"'));
+ assert(node.includes('data-homeworld-stone-backing-v90="true"'));
+ assert(node.includes('-foundation-stone-0)'));
  assert(html.includes('z-index:-11500'));
 });
 
@@ -78,7 +79,8 @@ test('a moving observation camera neither scrolls nor rephases the same native f
 test('the actual SSR paint server rasterizes its locally anchored source rock at the captured lower-bridge point',async()=>{
  const html=render(camera),pattern=patterns(html).find(p=>p.id==='market:4:1'),face=group(html,'market:4:1');assert(pattern&&face);
  const dataUrl='data:image/png;base64,'+bytes.toString('base64');
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="1375 2100 200 100"><defs>${pattern.node.replace(foundation.src,dataUrl)}</defs>${face}</svg>`;
+ const stone=[...html.matchAll(/<pattern\b[^>]*data-homeworld-opaque-stone-pattern-v90="true"[^>]*>[\s\S]*?<\/pattern>/g)][0]?.[0];assert(stone);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="1375 2100 200 100"><defs>${(stone+pattern.node).replaceAll(foundation.src,dataUrl)}</defs>${face}</svg>`;
  // This is a librsvg raster of the real emitted SVG, not a browser screenshot.
  const {data,info}=await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  assert.equal(info.width,200);assert.equal(info.height,100);
