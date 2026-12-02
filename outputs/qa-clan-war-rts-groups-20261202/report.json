@@ -1,0 +1,233 @@
+{
+  "sourceCommit": "3be24d0c90d2bf30f4ccabdf0f3698dd2fe51f8c",
+  "scope": "Native group-order component, real V115 simulation and serializer; in-memory fixture, no GameClient or archive-fence claim.",
+  "humanArtReview": "not-recorded",
+  "canonicalOneToOne": "not-certified",
+  "checks": [
+    {
+      "name": "desktop: four actual source-budgeted teams are selected",
+      "status": "PASS",
+      "detail": {
+        "teams": [
+          "W115-TEAM-01",
+          "W115-TEAM-02",
+          "W115-TEAM-03",
+          "W115-TEAM-04"
+        ]
+      }
+    },
+    {
+      "name": "desktop: fractional coordinates are refused before confirmation",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: noncontiguous group destinations keep the roster's real numbers",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: trusted map selection, roving keyboard and cover doctrine only preview the order",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: one group confirmation installs four distinct destinations without an extra tick or RAV debit",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: next real tactical tick moves the ordered formations one cell at most",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: native serializer roundtrip preserves the real group orders",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: the tactical map cannot change a read-only plan or bypass the field fence",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: group defence refers to actual current positions without free movement",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: read-only group controls cannot confirm or alter the field",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: controls and route preview fit the viewport",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: four actual source-budgeted teams are selected",
+      "status": "PASS",
+      "detail": {
+        "teams": [
+          "W115-TEAM-01",
+          "W115-TEAM-02",
+          "W115-TEAM-03",
+          "W115-TEAM-04"
+        ]
+      }
+    },
+    {
+      "name": "touch-390: fractional coordinates are refused before confirmation",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: noncontiguous group destinations keep the roster's real numbers",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: trusted map selection, roving keyboard and cover doctrine only preview the order",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: one group confirmation installs four distinct destinations without an extra tick or RAV debit",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: next real tactical tick moves the ordered formations one cell at most",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: native serializer roundtrip preserves the real group orders",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: the tactical map cannot change a read-only plan or bypass the field fence",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: group defence refers to actual current positions without free movement",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: read-only group controls cannot confirm or alter the field",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: controls and route preview fit the viewport",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: four actual source-budgeted teams are selected",
+      "status": "PASS",
+      "detail": {
+        "teams": [
+          "W115-TEAM-01",
+          "W115-TEAM-02",
+          "W115-TEAM-03",
+          "W115-TEAM-04"
+        ]
+      }
+    },
+    {
+      "name": "touch-320: fractional coordinates are refused before confirmation",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: noncontiguous group destinations keep the roster's real numbers",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: trusted map selection, roving keyboard and cover doctrine only preview the order",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: one group confirmation installs four distinct destinations without an extra tick or RAV debit",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: next real tactical tick moves the ordered formations one cell at most",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: native serializer roundtrip preserves the real group orders",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: the tactical map cannot change a read-only plan or bypass the field fence",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: group defence refers to actual current positions without free movement",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: read-only group controls cannot confirm or alter the field",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: controls and route preview fit the viewport",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "No browser page errors",
+      "status": "PASS",
+      "detail": {}
+    }
+  ],
+  "captures": [
+    {
+      "path": "desktop-confirmed-native-group.png",
+      "sha256": "b3152ee2690352c58cd17ef1c4e1f69329f000b482bde01732cf30c7a5851a64",
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "touch-390-confirmed-native-group.png",
+      "sha256": "935761f9ebee51088a89e0d241b815d0b45f8033da9566534a416d9dd93dc6f6",
+      "viewport": {
+        "name": "touch-390",
+        "width": 390,
+        "height": 844
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    },
+    {
+      "path": "touch-320-confirmed-native-group.png",
+      "sha256": "965a16d067935282cac1e62a4203419dc3da86d2b9409d49233e91194668cc96",
+      "viewport": {
+        "name": "touch-320",
+        "width": 320,
+        "height": 740
+      },
+      "status": "CAPTURED_UNREVIEWED_ART"
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}
