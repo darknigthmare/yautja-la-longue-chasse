@@ -1,4 +1,4 @@
-name: Homeworld prop access comparison (read-only)
+name: Homeworld prop access comparison (8-unit refinement)
 on:
   push:
     branches: [diagnostic/homeworld-access-props-20261202]
@@ -43,7 +43,7 @@ jobs:
         run: |
           mkdir -p /tmp/homeworld-access
           git rev-parse HEAD > /tmp/homeworld-access/source-sha.txt
-          node scripts/audit-homeworld-access-v113.mjs --step 16 --out /tmp/homeworld-access/access.json
+          node scripts/audit-homeworld-access-v113.mjs --step 8 --out /tmp/homeworld-access/access.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const d=JSON.parse(fs.readFileSync('/tmp/homeworld-access/access.json'));
