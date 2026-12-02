@@ -442,6 +442,8 @@
     "tests/homeworld-native-occupations-v115.test.mjs",
     "tests/homeworld-resident-dressing-occlusion-20261202.test.mjs",
     "scripts/export-homeworld-npc-casting-v115.mjs",
-    "scripts/build-homeworld-npc-workbook-v115.py"
+    "scripts/build-homeworld-npc-workbook-v115.py",
+    "scripts/qa-homeworld-capital-v115.mjs",
+    "scripts/qa-homeworld-npcs-v115-20261202.mjs"
   ]
 }

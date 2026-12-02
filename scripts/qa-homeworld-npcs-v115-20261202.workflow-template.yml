@@ -1,0 +1,105 @@
+# Review this template, replace DRIVER_SHA through workflow input, then copy to
+# .github/workflows/npc-village-browser-v115.yml on a codex/npc-* QA branch.
+# This file in scripts/ is inert and starts no workflow.
+name: NPC V115 native village browser evidence
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact reviewed integrated application commit
+        required: true
+        default: '065c3a8c637a0ef6b123f142249cbcea5d77dbb0'
+      driver_sha:
+        description: Exact commit containing the reviewed scripts-only recipe
+        required: true
+      publish_evidence:
+        description: Preserve inspectable PNG and JSON on an isolated codex/npc-* branch
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  native-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: runtime
+        shell: bash
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+      YAUTJA_NPC_QA_SOURCE_COMMIT: ${{ inputs.source_sha }}
+      YAUTJA_NPC_QA_DRIVER_COMMIT: ${{ inputs.driver_sha }}
+      YAUTJA_NPC_QA_URL: http://127.0.0.1:3106
+      YAUTJA_NPC_QA_VIEWPORTS: both
+      YAUTJA_NPC_QA_OUTPUT: outputs/qa-homeworld-npcs-v115-20261202
+    steps:
+      - name: Checkout exact application source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.source_sha }}
+          path: runtime
+          persist-credentials: true
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+      - name: Checkout the independent reviewed driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.driver_sha }}
+          path: driver
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/qa-homeworld-npcs-v115-20261202.mjs
+            /scripts/qa-homeworld-npcs-v115-20261202.sparse.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore reviewed native QA assets without changing application HEAD
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$YAUTJA_NPC_QA_SOURCE_COMMIT"
+          git sparse-checkout set --no-cone --stdin < ../driver/scripts/qa-homeworld-npcs-v115-20261202.sparse.txt
+          cp ../driver/scripts/qa-homeworld-npcs-v115-20261202.mjs scripts/qa-homeworld-npcs-v115-20261202.mjs
+          node scripts/materialize-asset-raccords-20261120.mjs runtime
+      - name: Install locked dependencies and check driver syntax
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --check scripts/qa-homeworld-npcs-v115-20261202.mjs
+      - name: Exercise all selected native NPC scenes and Continue
+        run: |
+          set -euo pipefail
+          node scripts/qa-homeworld-npcs-v115-20261202.mjs
+      - name: Retain every original JSON and PNG
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: npc-villages-v115-${{ github.run_id }}-${{ github.run_attempt }}
+          path: runtime/outputs/qa-homeworld-npcs-v115-20261202/
+          if-no-files-found: warn
+      - name: Publish inspectable evidence only on its isolated QA branch
+        if: always() && inputs.publish_evidence
+        env:
+          QA_RUN_ID: ${{ github.run_id }}
+          QA_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          if test -f outputs/qa-homeworld-npcs-v115-20261202/result.json; then
+            qa_evidence_branch="codex/npc-evidence-villages-${QA_RUN_ID}-${QA_RUN_ATTEMPT}"
+            git config user.name "Codex QA"
+            git config user.email "codex-qa@users.noreply.github.com"
+            git switch -c "$qa_evidence_branch"
+            git add --sparse -f outputs/qa-homeworld-npcs-v115-20261202/
+            git commit -m "test(homeworld): preserve native NPC browser receipts"
+            git push origin "HEAD:refs/heads/$qa_evidence_branch"
+          fi
