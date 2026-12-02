@@ -1,0 +1,3232 @@
+{
+  "mode": "development",
+  "buildId": null,
+  "runtimeCommit": null,
+  "sourceCommit": "209a3b19b5d4d30a3401668f9b8d60b5601fe642",
+  "scope": "Ten declared capital checkpoints; real native walking, local conversations, static images, pause, kennel panel and rewards guard. No browser journey between checkpoints or canon/artist approval claimed.",
+  "sourceBefore": [
+    {
+      "file": "scripts/qa-homeworld-capital-v115.mjs",
+      "sha256": "0f1467027c166d20502207d86e71ba11c4575c87ddebed75a1a240336b73abfb"
+    },
+    {
+      "file": "app/game/systems/homeworldCapitalPopulationV115.ts",
+      "sha256": "84cedb539e24ddffe7231eb01322bdda0766af109b3f6d6dc8b779229cbd0f7a"
+    },
+    {
+      "file": "app/game/systems/homeworldUrbanPopulationV78.ts",
+      "sha256": "28eba86f82df775244db839f74fb913bfa0d1878deabbfb0562c4e88138819d3"
+    },
+    {
+      "file": "app/game/systems/homeworldStreetContactsV100.ts",
+      "sha256": "38aa91a834c3d3ef62bd399a7402fabb5b3a6e4a2a69479f10be84f4376593b5"
+    },
+    {
+      "file": "app/game/systems/homeworldResidentVisibilityV100.ts",
+      "sha256": "1fab57d6e11a825b96f12e26429314ff4663d825ef01cdc5e7497042732cde1f"
+    },
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "sha256": "5856ad4227f472f482b1d2b5623f545e1f9f4528f019be9042a686b8f5077cee"
+    },
+    {
+      "file": "app/game/HomeworldCivilianV72.tsx",
+      "sha256": "c17f2f291f6ea142d369702aaf33f942cbcd068ed7ff4ec3825f5eacff8d3c1d"
+    },
+    {
+      "file": "app/game/HomeworldNpcSpriteV84.tsx",
+      "sha256": "6a7cda5b10dd00aa5f0123f42240e0fa322c8a85f2cfedc53e6660ceefb5c0af"
+    },
+    {
+      "file": "app/game/systems/homeworldNpcCastingV115.ts",
+      "sha256": "fc3d051406f570b67f42b5662734435c41c0ee470ed2ed08dd4ddf0b86becc2c"
+    },
+    {
+      "file": "app/game/data/homeworldNpcCastV115.json",
+      "sha256": "1fc95850abcd16d777db8827091639cdb53f256ab1ebe29b70a3a7296ca786da"
+    }
+  ],
+  "checks": [
+    {
+      "name": "urban-v84:stable-supplies restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 3560,
+        "y": 4985,
+        "level": "0"
+      }
+    },
+    {
+      "name": "urban-v84:stable-supplies paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 3490,
+        "y": 4985,
+        "level": "0",
+        "moving": "false",
+        "role": "stable-keeper",
+        "src": "/game/homeworld/v84/npcs/stable-keeper/16.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 657,
+          "y": 594.0284423828125,
+          "width": 0,
+          "height": 0,
+          "top": 594.0284423828125,
+          "right": 657,
+          "bottom": 594.0284423828125,
+          "left": 657
+        },
+        "body": {
+          "x": 625.2890625,
+          "y": 500.9346923828125,
+          "width": 63.421875,
+          "height": 95.1328125,
+          "top": 500.9346923828125,
+          "right": 688.7109375,
+          "bottom": 596.0675048828125,
+          "left": 625.2890625
+        }
+      }
+    },
+    {
+      "name": "urban-v84:stable-supplies source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 3490,
+          "y": 4985,
+          "level": "0",
+          "moving": "false",
+          "role": "stable-keeper",
+          "src": "/game/homeworld/v84/npcs/stable-keeper/16.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 657,
+            "y": 594.0284423828125,
+            "width": 0,
+            "height": 0,
+            "top": 594.0284423828125,
+            "right": 657,
+            "bottom": 594.0284423828125,
+            "left": 657
+          },
+          "body": {
+            "x": 625.2890625,
+            "y": 500.9346923828125,
+            "width": 63.421875,
+            "height": 95.1328125,
+            "top": 500.9346923828125,
+            "right": 688.7109375,
+            "bottom": 596.0675048828125,
+            "left": 625.2890625
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.9,
+          "scale": 0.9
+        },
+        "expectedBodyHeight": 95.14108740536821,
+        "sourceFootY": 594.0236358642578,
+        "expectedSource": {
+          "id": "stable-keeper-16",
+          "role": "stable-keeper",
+          "slot": 16,
+          "src": "/game/homeworld/v84/npcs/stable-keeper/16.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 189,
+            "y": 50,
+            "width": 719,
+            "height": 1453
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1503
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "b8061e453dbaca3de8c247d4e6ae91e425bd9e9305d02320a243e576ea55db19",
+          "pixelSha256": "76b17f699671d8ce9e27ba4fb6f10f3a448516292663a163708941b110d863c4",
+          "sizeBytes": 2324563,
+          "transparentPixelRatio": 0.5691,
+          "facialReview": {
+            "status": "approved",
+            "face": "visible-four-mandibles"
+          }
+        }
+      }
+    },
+    {
+      "name": "Native pause preserves exact specialist pose/frame",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:stable-supplies native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 3486,
+        "y": 4985,
+        "level": "0"
+      }
+    },
+    {
+      "name": "urban-v84:stable-supplies native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:stable-supplies dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Équipe locale des montures. Je reste à ce poste pour recevoir mon équipe et laisse libre la circulation."
+      }
+    },
+    {
+      "name": "urban-v84:stable-supplies native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:stable-supplies dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:stable-harness restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 4300,
+        "y": 5320,
+        "level": "0"
+      }
+    },
+    {
+      "name": "urban-v84:stable-harness paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 4300,
+        "y": 5250,
+        "level": "0",
+        "moving": "false",
+        "role": "stable-keeper",
+        "src": "/game/homeworld/v84/npcs/stable-keeper/15.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 557.89501953125,
+          "width": 0,
+          "height": 0,
+          "top": 557.89501953125,
+          "right": 720,
+          "bottom": 557.89501953125,
+          "left": 720
+        },
+        "body": {
+          "x": 689.160888671875,
+          "y": 466.51708984375,
+          "width": 61.677978515625,
+          "height": 92.51708984375,
+          "top": 466.51708984375,
+          "right": 750.8388671875,
+          "bottom": 559.0341796875,
+          "left": 689.160888671875
+        }
+      }
+    },
+    {
+      "name": "urban-v84:stable-harness source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 4300,
+          "y": 5250,
+          "level": "0",
+          "moving": "false",
+          "role": "stable-keeper",
+          "src": "/game/homeworld/v84/npcs/stable-keeper/15.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 720,
+            "y": 557.89501953125,
+            "width": 0,
+            "height": 0,
+            "top": 557.89501953125,
+            "right": 720,
+            "bottom": 557.89501953125,
+            "left": 720
+          },
+          "body": {
+            "x": 689.160888671875,
+            "y": 466.51708984375,
+            "width": 61.677978515625,
+            "height": 92.51708984375,
+            "top": 466.51708984375,
+            "right": 750.8388671875,
+            "bottom": 559.0341796875,
+            "left": 689.160888671875
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.9,
+          "scale": 0.9
+        },
+        "expectedBodyHeight": 92.53012048192771,
+        "sourceFootY": 557.8897625605265,
+        "expectedSource": {
+          "id": "stable-keeper-15",
+          "role": "stable-keeper",
+          "slot": 15,
+          "src": "/game/homeworld/v84/npcs/stable-keeper/15.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 286,
+            "y": 23,
+            "width": 489,
+            "height": 1494
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1517
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "a3ccbcb0091f468ee95e273d16808c5d6b7769638936819704b71f9ae8acae9f",
+          "pixelSha256": "ffe8fb6cb88177fc3712916c17ec203c6abb7d81953863b8feae32c0320f04d5",
+          "sizeBytes": 1988574,
+          "transparentPixelRatio": 0.6945,
+          "facialReview": {
+            "status": "approved",
+            "face": "visible-four-mandibles"
+          }
+        }
+      }
+    },
+    {
+      "name": "urban-v84:stable-harness native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 4300,
+        "y": 5253,
+        "level": "0"
+      }
+    },
+    {
+      "name": "urban-v84:stable-harness native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:stable-harness dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Équipe locale des montures. Je reste à ce poste pour recevoir mon équipe et laisse libre la circulation."
+      }
+    },
+    {
+      "name": "urban-v84:stable-harness native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:stable-harness dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:kennel-return restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 7450,
+        "y": 5500,
+        "level": "0"
+      }
+    },
+    {
+      "name": "urban-v84:kennel-return paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 7380,
+        "y": 5500,
+        "level": "0",
+        "moving": "false",
+        "role": "kennel-handler",
+        "src": "/game/homeworld/v84/npcs/kennel-handler/04.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 657,
+          "y": 594.027099609375,
+          "width": 0,
+          "height": 0,
+          "top": 594.027099609375,
+          "right": 657,
+          "bottom": 594.027099609375,
+          "left": 657
+        },
+        "body": {
+          "x": 625.78125,
+          "y": 502.086669921875,
+          "width": 62.4375,
+          "height": 93.65625,
+          "top": 502.086669921875,
+          "right": 688.21875,
+          "bottom": 595.742919921875,
+          "left": 625.78125
+        }
+      }
+    },
+    {
+      "name": "urban-v84:kennel-return source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 7380,
+          "y": 5500,
+          "level": "0",
+          "moving": "false",
+          "role": "kennel-handler",
+          "src": "/game/homeworld/v84/npcs/kennel-handler/04.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 657,
+            "y": 594.027099609375,
+            "width": 0,
+            "height": 0,
+            "top": 594.027099609375,
+            "right": 657,
+            "bottom": 594.027099609375,
+            "left": 657
+          },
+          "body": {
+            "x": 625.78125,
+            "y": 502.086669921875,
+            "width": 62.4375,
+            "height": 93.65625,
+            "top": 502.086669921875,
+            "right": 688.21875,
+            "bottom": 595.742919921875,
+            "left": 625.78125
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.9,
+          "scale": 0.9
+        },
+        "expectedBodyHeight": 93.65853658536585,
+        "sourceFootY": 594.03564453125,
+        "expectedSource": {
+          "id": "kennel-handler-04",
+          "role": "kennel-handler",
+          "slot": 4,
+          "src": "/game/homeworld/v84/npcs/kennel-handler/04.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 208,
+            "y": 32,
+            "width": 714,
+            "height": 1476
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1508
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "5431db8d2534e446bdcfd904e66237b443fe9404eccaf6ea6259bdd7a7a5d4d2",
+          "pixelSha256": "b360f0d1d0bc9457a28889d8d88349008ef1a0702918235ea5e433a7434c6e74",
+          "sizeBytes": 2126464,
+          "transparentPixelRatio": 0.6433,
+          "facialReview": {
+            "status": "approved",
+            "face": "visible-four-mandibles"
+          }
+        }
+      }
+    },
+    {
+      "name": "urban-v84:kennel-return native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 7381,
+        "y": 5500,
+        "level": "0"
+      }
+    },
+    {
+      "name": "urban-v84:kennel-return native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:kennel-return dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Équipe locale du chenil. Je reste à ce poste pour recevoir mon équipe et laisse libre la circulation."
+      }
+    },
+    {
+      "name": "urban-v84:kennel-return preserves the existing kennel service panel",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:kennel-return native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:kennel-return dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:kennel-care restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 7475,
+        "y": 5500,
+        "level": "0"
+      }
+    },
+    {
+      "name": "urban-v84:kennel-care paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 7545,
+        "y": 5500,
+        "level": "0",
+        "moving": "false",
+        "role": "kennel-handler",
+        "src": "/game/homeworld/v84/npcs/kennel-handler/03.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 783,
+          "y": 594.027099609375,
+          "width": 0,
+          "height": 0,
+          "top": 594.027099609375,
+          "right": 783,
+          "bottom": 594.027099609375,
+          "left": 783
+        },
+        "body": {
+          "x": 752.287109375,
+          "y": 502.649169921875,
+          "width": 61.439453125,
+          "height": 92.1513671875,
+          "top": 502.649169921875,
+          "right": 813.7265625,
+          "bottom": 594.800537109375,
+          "left": 752.287109375
+        }
+      }
+    },
+    {
+      "name": "urban-v84:kennel-care source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 7545,
+          "y": 5500,
+          "level": "0",
+          "moving": "false",
+          "role": "kennel-handler",
+          "src": "/game/homeworld/v84/npcs/kennel-handler/03.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 783,
+            "y": 594.027099609375,
+            "width": 0,
+            "height": 0,
+            "top": 594.027099609375,
+            "right": 783,
+            "bottom": 594.027099609375,
+            "left": 783
+          },
+          "body": {
+            "x": 752.287109375,
+            "y": 502.649169921875,
+            "width": 61.439453125,
+            "height": 92.1513671875,
+            "top": 502.649169921875,
+            "right": 813.7265625,
+            "bottom": 594.800537109375,
+            "left": 752.287109375
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.9,
+          "scale": 0.9
+        },
+        "expectedBodyHeight": 92.16000000000001,
+        "sourceFootY": 594.0206101735433,
+        "expectedSource": {
+          "id": "kennel-handler-03",
+          "role": "kennel-handler",
+          "slot": 3,
+          "src": "/game/homeworld/v84/npcs/kennel-handler/03.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 116,
+            "y": 23,
+            "width": 883,
+            "height": 1500
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1523
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "f4cd3e2bfb75058198ed4bbe1d76d5355513794563a0412f2be83ed75b94a61d",
+          "pixelSha256": "76fa58503acb903dec18646c4bbb4538d57d3077b78fa97fabe673fae093dcfc",
+          "sizeBytes": 2515876,
+          "transparentPixelRatio": 0.5311,
+          "facialReview": {
+            "status": "approved",
+            "face": "covered"
+          }
+        }
+      }
+    },
+    {
+      "name": "urban-v84:kennel-care native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 7544,
+        "y": 5500,
+        "level": "0"
+      }
+    },
+    {
+      "name": "urban-v84:kennel-care native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:kennel-care dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Équipe locale du chenil. Je reste à ce poste pour recevoir mon équipe et laisse libre la circulation."
+      }
+    },
+    {
+      "name": "urban-v84:kennel-care preserves the existing kennel service panel",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:kennel-care native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "urban-v84:kennel-care dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:slums-mechanic restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 4080,
+        "y": 2980,
+        "level": "-1A"
+      }
+    },
+    {
+      "name": "capital-v115:slums-mechanic paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 4150,
+        "y": 2980,
+        "level": "-1A",
+        "moving": "false",
+        "role": "tribe-slums-mechanic",
+        "src": "/game/homeworld/v84/npcs/tribe-slums-mechanic/05.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 785.800048828125,
+          "y": 594.03271484375,
+          "width": 0,
+          "height": 0,
+          "top": 594.03271484375,
+          "right": 785.800048828125,
+          "bottom": 594.03271484375,
+          "left": 785.800048828125
+        },
+        "body": {
+          "x": 749.991943359375,
+          "y": 493.1148681640625,
+          "width": 71.6162109375,
+          "height": 107.4244384765625,
+          "top": 493.1148681640625,
+          "right": 821.608154296875,
+          "bottom": 600.539306640625,
+          "left": 749.991943359375
+        }
+      }
+    },
+    {
+      "name": "capital-v115:slums-mechanic source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 4150,
+          "y": 2980,
+          "level": "-1A",
+          "moving": "false",
+          "role": "tribe-slums-mechanic",
+          "src": "/game/homeworld/v84/npcs/tribe-slums-mechanic/05.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 785.800048828125,
+            "y": 594.03271484375,
+            "width": 0,
+            "height": 0,
+            "top": 594.03271484375,
+            "right": 785.800048828125,
+            "bottom": 594.03271484375,
+            "left": 785.800048828125
+          },
+          "body": {
+            "x": 749.991943359375,
+            "y": 493.1148681640625,
+            "width": 71.6162109375,
+            "height": 107.4244384765625,
+            "top": 493.1148681640625,
+            "right": 821.608154296875,
+            "bottom": 600.539306640625,
+            "left": 749.991943359375
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.94,
+          "scale": 0.94
+        },
+        "expectedBodyHeight": 107.42857142857143,
+        "sourceFootY": 594.0350925922394,
+        "expectedSource": {
+          "id": "tribe-slums-mechanic-05",
+          "role": "tribe-slums-mechanic",
+          "slot": 5,
+          "src": "/game/homeworld/v84/npcs/tribe-slums-mechanic/05.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 283,
+            "y": 99,
+            "width": 572,
+            "height": 1344
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1443
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "5860309ea10f784cf35cd7f98595fb41d78b624c6704c5a486b3719cbdfdd186",
+          "pixelSha256": "8ef02972a7dace7321bead5fbeaebe18194bcaa573421d61b8df154fd3b454da",
+          "sizeBytes": 1919237,
+          "transparentPixelRatio": 0.7221,
+          "facialReview": {
+            "status": "approved",
+            "face": "covered"
+          }
+        }
+      }
+    },
+    {
+      "name": "capital-v115:slums-mechanic native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 4149,
+        "y": 2980,
+        "level": "-1A"
+      }
+    },
+    {
+      "name": "capital-v115:slums-mechanic native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:slums-mechanic dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Cour des Forges Basses. Je reste à ce poste pour recevoir mon équipe et laisse libre la circulation."
+      }
+    },
+    {
+      "name": "capital-v115:slums-mechanic native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:slums-mechanic dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:slums-trader restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 3250,
+        "y": 3220,
+        "level": "-1A"
+      }
+    },
+    {
+      "name": "capital-v115:slums-trader paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 3250,
+        "y": 3150,
+        "level": "-1A",
+        "moving": "false",
+        "role": "tribe-slums-trader",
+        "src": "/game/homeworld/v84/npcs/tribe-slums-trader/03.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 556.2984619140625,
+          "width": 0,
+          "height": 0,
+          "top": 556.2984619140625,
+          "right": 720,
+          "bottom": 556.2984619140625,
+          "left": 720
+        },
+        "body": {
+          "x": 687.48193359375,
+          "y": 460.139404296875,
+          "width": 65.0361328125,
+          "height": 97.554443359375,
+          "top": 460.139404296875,
+          "right": 752.51806640625,
+          "bottom": 557.69384765625,
+          "left": 687.48193359375
+        }
+      }
+    },
+    {
+      "name": "capital-v115:slums-trader source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 3250,
+          "y": 3150,
+          "level": "-1A",
+          "moving": "false",
+          "role": "tribe-slums-trader",
+          "src": "/game/homeworld/v84/npcs/tribe-slums-trader/03.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 720,
+            "y": 556.2984619140625,
+            "width": 0,
+            "height": 0,
+            "top": 556.2984619140625,
+            "right": 720,
+            "bottom": 556.2984619140625,
+            "left": 720
+          },
+          "body": {
+            "x": 687.48193359375,
+            "y": 460.139404296875,
+            "width": 65.0361328125,
+            "height": 97.554443359375,
+            "top": 460.139404296875,
+            "right": 752.51806640625,
+            "bottom": 557.69384765625,
+            "left": 687.48193359375
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.94,
+          "scale": 0.94
+        },
+        "expectedBodyHeight": 97.55675675675676,
+        "sourceFootY": 556.2965834935507,
+        "expectedSource": {
+          "id": "tribe-slums-trader-03",
+          "role": "tribe-slums-trader",
+          "slot": 3,
+          "src": "/game/homeworld/v84/npcs/tribe-slums-trader/03.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 191,
+            "y": 34,
+            "width": 669,
+            "height": 1480
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1514
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "3033998bc7b06fcf216b494b29ec86e38b57c48845f3d4c2906d28891e3668b4",
+          "pixelSha256": "baa95654f9ac1e8780fb6db71a937c452b7761af0c34bd38f2461ed1d83f61f7",
+          "sizeBytes": 2358905,
+          "transparentPixelRatio": 0.5854,
+          "facialReview": {
+            "status": "approved",
+            "face": "visible-four-mandibles"
+          }
+        }
+      }
+    },
+    {
+      "name": "capital-v115:slums-trader native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 3250,
+        "y": 3153,
+        "level": "-1A"
+      }
+    },
+    {
+      "name": "capital-v115:slums-trader native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:slums-trader dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Cour des Forges Basses. Je reste à ce poste pour recevoir mon équipe et laisse libre la circulation."
+      }
+    },
+    {
+      "name": "capital-v115:slums-trader native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:slums-trader dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:caldera-smelter restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 2196,
+        "y": 4156,
+        "level": "-1C"
+      }
+    },
+    {
+      "name": "capital-v115:caldera-smelter paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 2126.121377800654,
+        "y": 4156.44361879196,
+        "level": "-1C",
+        "moving": "false",
+        "role": "tribe-lava-smelter",
+        "src": "/game/homeworld/v84/npcs/tribe-lava-smelter/02.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 658.389404296875,
+          "y": 594.033935546875,
+          "width": 0,
+          "height": 0,
+          "top": 594.033935546875,
+          "right": 658.389404296875,
+          "bottom": 594.033935546875,
+          "left": 658.389404296875
+        },
+        "body": {
+          "x": 628.26318359375,
+          "y": 504.6865234375,
+          "width": 60.2662353515625,
+          "height": 90.40625,
+          "top": 504.6865234375,
+          "right": 688.5294189453125,
+          "bottom": 595.0927734375,
+          "left": 628.26318359375
+        }
+      }
+    },
+    {
+      "name": "capital-v115:caldera-smelter source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 2126.121377800654,
+          "y": 4156.44361879196,
+          "level": "-1C",
+          "moving": "false",
+          "role": "tribe-lava-smelter",
+          "src": "/game/homeworld/v84/npcs/tribe-lava-smelter/02.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 658.389404296875,
+            "y": 594.033935546875,
+            "width": 0,
+            "height": 0,
+            "top": 594.033935546875,
+            "right": 658.389404296875,
+            "bottom": 594.033935546875,
+            "left": 658.389404296875
+          },
+          "body": {
+            "x": 628.26318359375,
+            "y": 504.6865234375,
+            "width": 60.2662353515625,
+            "height": 90.40625,
+            "top": 504.6865234375,
+            "right": 688.5294189453125,
+            "bottom": 595.0927734375,
+            "left": 628.26318359375
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.88,
+          "scale": 0.88
+        },
+        "expectedBodyHeight": 90.4133779264214,
+        "sourceFootY": 594.0333251953125,
+        "expectedSource": {
+          "id": "tribe-lava-smelter-02",
+          "role": "tribe-lava-smelter",
+          "slot": 2,
+          "src": "/game/homeworld/v84/npcs/tribe-lava-smelter/02.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 260,
+            "y": 23,
+            "width": 662,
+            "height": 1495
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1518
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "f322a89e7537f09ef33a23579b35d49fb2140db59d7ea17c29029226fb04ac54",
+          "pixelSha256": "954f9ad1974619f2b6c9b475c253cbc5ab24865a85eff511ce7d4c6a2cc46f86",
+          "sizeBytes": 2115183,
+          "transparentPixelRatio": 0.6643,
+          "facialReview": {
+            "status": "approved",
+            "face": "visible-four-mandibles"
+          }
+        }
+      }
+    },
+    {
+      "name": "capital-v115:caldera-smelter native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 2127,
+        "y": 4156,
+        "level": "-1C"
+      }
+    },
+    {
+      "name": "capital-v115:caldera-smelter native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:caldera-smelter dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Forges de la Caldeira. Je reste à ce point de rencontre pendant ma visite professionnelle, avant mon retour dans ma communauté."
+      }
+    },
+    {
+      "name": "capital-v115:caldera-smelter native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:caldera-smelter dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:caldera-medic restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 3250,
+        "y": 2047,
+        "level": "0"
+      }
+    },
+    {
+      "name": "capital-v115:caldera-medic paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 3250,
+        "y": 1976.5,
+        "level": "0",
+        "moving": "false",
+        "role": "tribe-lava-medic",
+        "src": "/game/homeworld/v84/npcs/tribe-lava-medic/12.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 557.9029541015625,
+          "width": 0,
+          "height": 0,
+          "top": 557.9029541015625,
+          "right": 720,
+          "bottom": 557.9029541015625,
+          "left": 720
+        },
+        "body": {
+          "x": 689.203125,
+          "y": 466.41229248046875,
+          "width": 61.59375,
+          "height": 92.40472412109375,
+          "top": 466.41229248046875,
+          "right": 750.796875,
+          "bottom": 558.8170166015625,
+          "left": 689.203125
+        }
+      }
+    },
+    {
+      "name": "capital-v115:caldera-medic source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 3250,
+          "y": 1976.5,
+          "level": "0",
+          "moving": "false",
+          "role": "tribe-lava-medic",
+          "src": "/game/homeworld/v84/npcs/tribe-lava-medic/12.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 720,
+            "y": 557.9029541015625,
+            "width": 0,
+            "height": 0,
+            "top": 557.9029541015625,
+            "right": 720,
+            "bottom": 557.9029541015625,
+            "left": 720
+          },
+          "body": {
+            "x": 689.203125,
+            "y": 466.41229248046875,
+            "width": 61.59375,
+            "height": 92.40472412109375,
+            "top": 466.41229248046875,
+            "right": 750.796875,
+            "bottom": 558.8170166015625,
+            "left": 689.203125
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.9,
+          "scale": 0.9
+        },
+        "expectedBodyHeight": 92.40641711229947,
+        "sourceFootY": 557.9146267175674,
+        "expectedSource": {
+          "id": "tribe-lava-medic-12",
+          "role": "tribe-lava-medic",
+          "slot": 12,
+          "src": "/game/homeworld/v84/npcs/tribe-lava-medic/12.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 277,
+            "y": 25,
+            "width": 565,
+            "height": 1496
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1521
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "0af74161e7a441f48f4a10b25a4cdd4d567b5e6bfa9e194e8fe7a6c49a8a7b25",
+          "pixelSha256": "946048b63c399243d2d5090978fd8c39508ec1eade84bd84e6d753a21f341056",
+          "sizeBytes": 2141081,
+          "transparentPixelRatio": 0.6544,
+          "facialReview": {
+            "status": "approved",
+            "face": "visible-four-mandibles"
+          }
+        }
+      }
+    },
+    {
+      "name": "capital-v115:caldera-medic native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 3250,
+        "y": 1980,
+        "level": "0"
+      }
+    },
+    {
+      "name": "capital-v115:caldera-medic native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:caldera-medic dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Forges de la Caldeira. Je reste à ce point de rencontre pendant ma visite professionnelle, avant mon retour dans ma communauté."
+      }
+    },
+    {
+      "name": "capital-v115:caldera-medic native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:caldera-medic dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:watchers-botanist restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 4320,
+        "y": 3469,
+        "level": "-1B"
+      }
+    },
+    {
+      "name": "capital-v115:watchers-botanist paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 4320,
+        "y": 3398.5,
+        "level": "-1B",
+        "moving": "false",
+        "role": "tribe-darkjungle-botanist",
+        "src": "/game/homeworld/v84/npcs/tribe-darkjungle-botanist/14.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 556.2962646484375,
+          "width": 0,
+          "height": 0,
+          "top": 556.2962646484375,
+          "right": 720,
+          "bottom": 556.2962646484375,
+          "left": 720
+        },
+        "body": {
+          "x": 687.74609375,
+          "y": 461.5469970703125,
+          "width": 64.507568359375,
+          "height": 96.76123046875,
+          "top": 461.5469970703125,
+          "right": 752.253662109375,
+          "bottom": 558.3082275390625,
+          "left": 687.74609375
+        }
+      }
+    },
+    {
+      "name": "capital-v115:watchers-botanist source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 4320,
+          "y": 3398.5,
+          "level": "-1B",
+          "moving": "false",
+          "role": "tribe-darkjungle-botanist",
+          "src": "/game/homeworld/v84/npcs/tribe-darkjungle-botanist/14.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 720,
+            "y": 556.2962646484375,
+            "width": 0,
+            "height": 0,
+            "top": 556.2962646484375,
+            "right": 720,
+            "bottom": 556.2962646484375,
+            "left": 720
+          },
+          "body": {
+            "x": 687.74609375,
+            "y": 461.5469970703125,
+            "width": 64.507568359375,
+            "height": 96.76123046875,
+            "top": 461.5469970703125,
+            "right": 752.253662109375,
+            "bottom": 558.3082275390625,
+            "left": 687.74609375
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.94,
+          "scale": 0.94
+        },
+        "expectedBodyHeight": 96.77211796246648,
+        "sourceFootY": 556.2923685709635,
+        "expectedSource": {
+          "id": "tribe-darkjungle-botanist-14",
+          "role": "tribe-darkjungle-botanist",
+          "slot": 14,
+          "src": "/game/homeworld/v84/npcs/tribe-darkjungle-botanist/14.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 262,
+            "y": 12,
+            "width": 587,
+            "height": 1492
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1504
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "b8f6de35184aa2de060391a00d8f564142d1fcdd794b9f4196a32350923933d0",
+          "pixelSha256": "56402fbb3e6cd32aaf9ae1a61c5889dcaeaf79953ce02dc4d39f0ac7d4277c85",
+          "sizeBytes": 2078513,
+          "transparentPixelRatio": 0.6835,
+          "facialReview": {
+            "status": "approved",
+            "face": "visible-four-mandibles"
+          }
+        }
+      }
+    },
+    {
+      "name": "capital-v115:watchers-botanist native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 4320,
+        "y": 3402,
+        "level": "-1B"
+      }
+    },
+    {
+      "name": "capital-v115:watchers-botanist native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:watchers-botanist dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Refuge des Veilleurs. Je reste à ce point de rencontre pendant ma visite professionnelle, avant mon retour dans ma communauté."
+      }
+    },
+    {
+      "name": "capital-v115:watchers-botanist native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:watchers-botanist dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:watchers-guide restores its declared approach",
+      "passed": true,
+      "detail": {
+        "x": 2371,
+        "y": 4158,
+        "level": "-1C"
+      }
+    },
+    {
+      "name": "capital-v115:watchers-guide paints its real static source on the right floor",
+      "passed": true,
+      "detail": {
+        "x": 2441.221641027005,
+        "y": 4157.810704860716,
+        "level": "-1C",
+        "moving": "false",
+        "role": "tribe-darkjungle-guide",
+        "src": "/game/homeworld/v84/npcs/tribe-darkjungle-guide/14.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 781.597412109375,
+          "y": 594.03125,
+          "width": 0,
+          "height": 0,
+          "top": 594.03125,
+          "right": 781.597412109375,
+          "bottom": 594.03125,
+          "left": 781.597412109375
+        },
+        "body": {
+          "x": 751.5537109375,
+          "y": 504.57373046875,
+          "width": 60.101318359375,
+          "height": 90.158935546875,
+          "top": 504.57373046875,
+          "right": 811.655029296875,
+          "bottom": 594.732666015625,
+          "left": 751.5537109375
+        }
+      }
+    },
+    {
+      "name": "capital-v115:watchers-guide source proportions follow the actual scene camera",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "x": 2441.221641027005,
+          "y": 4157.810704860716,
+          "level": "-1C",
+          "moving": "false",
+          "role": "tribe-darkjungle-guide",
+          "src": "/game/homeworld/v84/npcs/tribe-darkjungle-guide/14.png",
+          "width": 1024,
+          "frame": "0",
+          "motion": "single-pose-static",
+          "foot": {
+            "x": 781.597412109375,
+            "y": 594.03125,
+            "width": 0,
+            "height": 0,
+            "top": 594.03125,
+            "right": 781.597412109375,
+            "bottom": 594.03125,
+            "left": 781.597412109375
+          },
+          "body": {
+            "x": 751.5537109375,
+            "y": 504.57373046875,
+            "width": 60.101318359375,
+            "height": 90.158935546875,
+            "top": 504.57373046875,
+            "right": 811.655029296875,
+            "bottom": 594.732666015625,
+            "left": 751.5537109375
+          }
+        },
+        "camera": {
+          "mode": "follow",
+          "declaredZoom": 0.88,
+          "scale": 0.88
+        },
+        "expectedBodyHeight": 90.17211474316211,
+        "sourceFootY": 594.028299331665,
+        "expectedSource": {
+          "id": "tribe-darkjungle-guide-14",
+          "role": "tribe-darkjungle-guide",
+          "slot": 14,
+          "src": "/game/homeworld/v84/npcs/tribe-darkjungle-guide/14.png",
+          "sourceWidth": 1024,
+          "sourceHeight": 1536,
+          "alphaBounds": {
+            "x": 268,
+            "y": 25,
+            "width": 550,
+            "height": 1499
+          },
+          "pivot": {
+            "x": 512,
+            "y": 1524
+          },
+          "heightWorld": 100,
+          "nativeFacing": 1,
+          "status": "ready",
+          "motionStatus": "single-pose-static",
+          "sha256": "897cd0540fef4dc3cb1915f10192a9d787eb64d30b530789a138b6c67cfb6c2e",
+          "pixelSha256": "0b705109961ea4e58dcf108105416a23f6c760d8b5c733743207102778b2a050",
+          "sizeBytes": 2027375,
+          "transparentPixelRatio": 0.69,
+          "facialReview": {
+            "status": "approved",
+            "face": "visible-four-mandibles"
+          }
+        }
+      }
+    },
+    {
+      "name": "capital-v115:watchers-guide native body can reach its non-solid post",
+      "passed": true,
+      "detail": {
+        "x": 2440,
+        "y": 4158,
+        "level": "-1C"
+      }
+    },
+    {
+      "name": "capital-v115:watchers-guide native E opens the correct worker conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:watchers-guide dialogue describes its stationary original work",
+      "passed": true,
+      "detail": {
+        "rhythm": "Poste de travail · Refuge des Veilleurs. Je reste à ce point de rencontre pendant ma visite professionnelle, avant mon retour dans ma communauté."
+      }
+    },
+    {
+      "name": "capital-v115:watchers-guide native Escape closes only its conversation",
+      "passed": true
+    },
+    {
+      "name": "capital-v115:watchers-guide dialogue adds no profile, inventory, trophy or hound reward",
+      "passed": true
+    },
+    {
+      "name": "All ten source scenarios completed",
+      "passed": true
+    },
+    {
+      "name": "No page or console error",
+      "passed": true,
+      "detail": {
+        "page": [],
+        "console": []
+      }
+    },
+    {
+      "name": "No failed native asset request",
+      "passed": true,
+      "detail": {
+        "http": [],
+        "requests": []
+      }
+    },
+    {
+      "name": "QA preserves product sources",
+      "passed": true
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "urban-v84:stable-supplies",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital stable-supplies",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 3560,
+        "y": 4985
+      },
+      "levelId": "0",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    },
+    {
+      "id": "urban-v84:stable-harness",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital stable-harness",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 4300,
+        "y": 5320
+      },
+      "levelId": "0",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    },
+    {
+      "id": "urban-v84:kennel-return",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital kennel-return",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 7450,
+        "y": 5500
+      },
+      "levelId": "0",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    },
+    {
+      "id": "urban-v84:kennel-care",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital kennel-care",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 7475,
+        "y": 5500
+      },
+      "levelId": "0",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    },
+    {
+      "id": "capital-v115:slums-mechanic",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital slums-mechanic",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 4080,
+        "y": 2980
+      },
+      "levelId": "-1A",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    },
+    {
+      "id": "capital-v115:slums-trader",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital slums-trader",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 3250,
+        "y": 3220
+      },
+      "levelId": "-1A",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    },
+    {
+      "id": "capital-v115:caldera-smelter",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital caldera-smelter",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 2196.121377800654,
+        "y": 4156.44361879196
+      },
+      "levelId": "-1C",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    },
+    {
+      "id": "capital-v115:caldera-medic",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital caldera-medic",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 3250,
+        "y": 2046.5
+      },
+      "levelId": "0",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    },
+    {
+      "id": "capital-v115:watchers-botanist",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital watchers-botanist",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 4320,
+        "y": 3468.5
+      },
+      "levelId": "-1B",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    },
+    {
+      "id": "capital-v115:watchers-guide",
+      "storageKey": "yautja-long-hunt.save",
+      "owner": "2026-09-20T10:00:00.000Z",
+      "profile": {
+        "hunterName": "Capital watchers-guide",
+        "rankId": "young-blood",
+        "acquiredRankIdV166": "young-blood",
+        "honor": 0,
+        "clanMarks": 0,
+        "playTimeSeconds": 138
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "smart-disc": 0,
+          "yautja-bow": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "trophies": [],
+      "hounds": null,
+      "point": {
+        "x": 2371.221641027005,
+        "y": 4157.810704860716
+      },
+      "levelId": "-1C",
+      "description": "Declared normalized checkpoint; not browser travel or played First Tracks."
+    }
+  ],
+  "observations": [
+    {
+      "id": "urban-v84:stable-supplies",
+      "source": {
+        "x": 3490,
+        "y": 4985,
+        "level": "0",
+        "moving": "false",
+        "role": "stable-keeper",
+        "src": "/game/homeworld/v84/npcs/stable-keeper/16.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 657,
+          "y": 594.0284423828125,
+          "width": 0,
+          "height": 0,
+          "top": 594.0284423828125,
+          "right": 657,
+          "bottom": 594.0284423828125,
+          "left": 657
+        },
+        "body": {
+          "x": 625.2890625,
+          "y": 500.9346923828125,
+          "width": 63.421875,
+          "height": 95.1328125,
+          "top": 500.9346923828125,
+          "right": 688.7109375,
+          "bottom": 596.0675048828125,
+          "left": 625.2890625
+        }
+      },
+      "after": {
+        "x": 3490,
+        "y": 4985,
+        "level": "0",
+        "moving": "false",
+        "role": "stable-keeper",
+        "src": "/game/homeworld/v84/npcs/stable-keeper/16.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 661.751953125,
+          "y": 594.0284423828125,
+          "width": 0,
+          "height": 0,
+          "top": 594.0284423828125,
+          "right": 661.751953125,
+          "bottom": 594.0284423828125,
+          "left": 661.751953125
+        },
+        "body": {
+          "x": 630.041015625,
+          "y": 500.9346923828125,
+          "width": 63.421875,
+          "height": 95.1328125,
+          "top": 500.9346923828125,
+          "right": 693.462890625,
+          "bottom": 596.0675048828125,
+          "left": 630.041015625
+        }
+      },
+      "actor": {
+        "x": 3555,
+        "y": 4985,
+        "level": "0"
+      },
+      "origin": "Équipe locale des montures",
+      "status": "local-workstation"
+    },
+    {
+      "id": "urban-v84:stable-harness",
+      "source": {
+        "x": 4300,
+        "y": 5250,
+        "level": "0",
+        "moving": "false",
+        "role": "stable-keeper",
+        "src": "/game/homeworld/v84/npcs/stable-keeper/15.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 557.89501953125,
+          "width": 0,
+          "height": 0,
+          "top": 557.89501953125,
+          "right": 720,
+          "bottom": 557.89501953125,
+          "left": 720
+        },
+        "body": {
+          "x": 689.160888671875,
+          "y": 466.51708984375,
+          "width": 61.677978515625,
+          "height": 92.51708984375,
+          "top": 466.51708984375,
+          "right": 750.8388671875,
+          "bottom": 559.0341796875,
+          "left": 689.160888671875
+        }
+      },
+      "after": {
+        "x": 4300,
+        "y": 5250,
+        "level": "0",
+        "moving": "false",
+        "role": "stable-keeper",
+        "src": "/game/homeworld/v84/npcs/stable-keeper/15.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 560.04248046875,
+          "width": 0,
+          "height": 0,
+          "top": 560.04248046875,
+          "right": 720,
+          "bottom": 560.04248046875,
+          "left": 720
+        },
+        "body": {
+          "x": 689.160888671875,
+          "y": 468.66455078125,
+          "width": 61.677978515625,
+          "height": 92.51708984375,
+          "top": 468.66455078125,
+          "right": 750.8388671875,
+          "bottom": 561.181640625,
+          "left": 689.160888671875
+        }
+      },
+      "actor": {
+        "x": 4300,
+        "y": 5316,
+        "level": "0"
+      },
+      "origin": "Équipe locale des montures",
+      "status": "local-workstation"
+    },
+    {
+      "id": "urban-v84:kennel-return",
+      "source": {
+        "x": 7380,
+        "y": 5500,
+        "level": "0",
+        "moving": "false",
+        "role": "kennel-handler",
+        "src": "/game/homeworld/v84/npcs/kennel-handler/04.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 657,
+          "y": 594.027099609375,
+          "width": 0,
+          "height": 0,
+          "top": 594.027099609375,
+          "right": 657,
+          "bottom": 594.027099609375,
+          "left": 657
+        },
+        "body": {
+          "x": 625.78125,
+          "y": 502.086669921875,
+          "width": 62.4375,
+          "height": 93.65625,
+          "top": 502.086669921875,
+          "right": 688.21875,
+          "bottom": 595.742919921875,
+          "left": 625.78125
+        }
+      },
+      "after": {
+        "x": 7380,
+        "y": 5500,
+        "level": "0",
+        "moving": "false",
+        "role": "kennel-handler",
+        "src": "/game/homeworld/v84/npcs/kennel-handler/04.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 661.751953125,
+          "y": 594.027099609375,
+          "width": 0,
+          "height": 0,
+          "top": 594.027099609375,
+          "right": 661.751953125,
+          "bottom": 594.027099609375,
+          "left": 661.751953125
+        },
+        "body": {
+          "x": 630.533203125,
+          "y": 502.086669921875,
+          "width": 62.4375,
+          "height": 93.65625,
+          "top": 502.086669921875,
+          "right": 692.970703125,
+          "bottom": 595.742919921875,
+          "left": 630.533203125
+        }
+      },
+      "actor": {
+        "x": 7445,
+        "y": 5500,
+        "level": "0"
+      },
+      "origin": "Équipe locale du chenil",
+      "status": "local-workstation"
+    },
+    {
+      "id": "urban-v84:kennel-care",
+      "source": {
+        "x": 7545,
+        "y": 5500,
+        "level": "0",
+        "moving": "false",
+        "role": "kennel-handler",
+        "src": "/game/homeworld/v84/npcs/kennel-handler/03.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 783,
+          "y": 594.027099609375,
+          "width": 0,
+          "height": 0,
+          "top": 594.027099609375,
+          "right": 783,
+          "bottom": 594.027099609375,
+          "left": 783
+        },
+        "body": {
+          "x": 752.287109375,
+          "y": 502.649169921875,
+          "width": 61.439453125,
+          "height": 92.1513671875,
+          "top": 502.649169921875,
+          "right": 813.7265625,
+          "bottom": 594.800537109375,
+          "left": 752.287109375
+        }
+      },
+      "after": {
+        "x": 7545,
+        "y": 5500,
+        "level": "0",
+        "moving": "false",
+        "role": "kennel-handler",
+        "src": "/game/homeworld/v84/npcs/kennel-handler/03.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 778.248046875,
+          "y": 594.027099609375,
+          "width": 0,
+          "height": 0,
+          "top": 594.027099609375,
+          "right": 778.248046875,
+          "bottom": 594.027099609375,
+          "left": 778.248046875
+        },
+        "body": {
+          "x": 747.53515625,
+          "y": 502.649169921875,
+          "width": 61.439453125,
+          "height": 92.1513671875,
+          "top": 502.649169921875,
+          "right": 808.974609375,
+          "bottom": 594.800537109375,
+          "left": 747.53515625
+        }
+      },
+      "actor": {
+        "x": 7480,
+        "y": 5500,
+        "level": "0"
+      },
+      "origin": "Équipe locale du chenil",
+      "status": "local-workstation"
+    },
+    {
+      "id": "capital-v115:slums-mechanic",
+      "source": {
+        "x": 4150,
+        "y": 2980,
+        "level": "-1A",
+        "moving": "false",
+        "role": "tribe-slums-mechanic",
+        "src": "/game/homeworld/v84/npcs/tribe-slums-mechanic/05.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 785.800048828125,
+          "y": 594.03271484375,
+          "width": 0,
+          "height": 0,
+          "top": 594.03271484375,
+          "right": 785.800048828125,
+          "bottom": 594.03271484375,
+          "left": 785.800048828125
+        },
+        "body": {
+          "x": 749.991943359375,
+          "y": 493.1148681640625,
+          "width": 71.6162109375,
+          "height": 107.4244384765625,
+          "top": 493.1148681640625,
+          "right": 821.608154296875,
+          "bottom": 600.539306640625,
+          "left": 749.991943359375
+        }
+      },
+      "after": {
+        "x": 4150,
+        "y": 2980,
+        "level": "-1A",
+        "moving": "false",
+        "role": "tribe-slums-mechanic",
+        "src": "/game/homeworld/v84/npcs/tribe-slums-mechanic/05.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 780.8369140625,
+          "y": 594.03271484375,
+          "width": 0,
+          "height": 0,
+          "top": 594.03271484375,
+          "right": 780.8369140625,
+          "bottom": 594.03271484375,
+          "left": 780.8369140625
+        },
+        "body": {
+          "x": 745.02880859375,
+          "y": 493.1148681640625,
+          "width": 71.6162109375,
+          "height": 107.4244384765625,
+          "top": 493.1148681640625,
+          "right": 816.64501953125,
+          "bottom": 600.539306640625,
+          "left": 745.02880859375
+        }
+      },
+      "actor": {
+        "x": 4085,
+        "y": 2980,
+        "level": "-1A"
+      },
+      "origin": "Cour des Forges Basses",
+      "status": "local-workstation"
+    },
+    {
+      "id": "capital-v115:slums-trader",
+      "source": {
+        "x": 3250,
+        "y": 3150,
+        "level": "-1A",
+        "moving": "false",
+        "role": "tribe-slums-trader",
+        "src": "/game/homeworld/v84/npcs/tribe-slums-trader/03.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 556.2984619140625,
+          "width": 0,
+          "height": 0,
+          "top": 556.2984619140625,
+          "right": 720,
+          "bottom": 556.2984619140625,
+          "left": 720
+        },
+        "body": {
+          "x": 687.48193359375,
+          "y": 460.139404296875,
+          "width": 65.0361328125,
+          "height": 97.554443359375,
+          "top": 460.139404296875,
+          "right": 752.51806640625,
+          "bottom": 557.69384765625,
+          "left": 687.48193359375
+        }
+      },
+      "after": {
+        "x": 3250,
+        "y": 3150,
+        "level": "-1A",
+        "moving": "false",
+        "role": "tribe-slums-trader",
+        "src": "/game/homeworld/v84/npcs/tribe-slums-trader/03.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 558.5413818359375,
+          "width": 0,
+          "height": 0,
+          "top": 558.5413818359375,
+          "right": 720,
+          "bottom": 558.5413818359375,
+          "left": 720
+        },
+        "body": {
+          "x": 687.48193359375,
+          "y": 462.38232421875,
+          "width": 65.0361328125,
+          "height": 97.554443359375,
+          "top": 462.38232421875,
+          "right": 752.51806640625,
+          "bottom": 559.936767578125,
+          "left": 687.48193359375
+        }
+      },
+      "actor": {
+        "x": 3250,
+        "y": 3216,
+        "level": "-1A"
+      },
+      "origin": "Cour des Forges Basses",
+      "status": "local-workstation"
+    },
+    {
+      "id": "capital-v115:caldera-smelter",
+      "source": {
+        "x": 2126.121377800654,
+        "y": 4156.44361879196,
+        "level": "-1C",
+        "moving": "false",
+        "role": "tribe-lava-smelter",
+        "src": "/game/homeworld/v84/npcs/tribe-lava-smelter/02.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 658.389404296875,
+          "y": 594.033935546875,
+          "width": 0,
+          "height": 0,
+          "top": 594.033935546875,
+          "right": 658.389404296875,
+          "bottom": 594.033935546875,
+          "left": 658.389404296875
+        },
+        "body": {
+          "x": 628.26318359375,
+          "y": 504.6865234375,
+          "width": 60.2662353515625,
+          "height": 90.40625,
+          "top": 504.6865234375,
+          "right": 688.5294189453125,
+          "bottom": 595.0927734375,
+          "left": 628.26318359375
+        }
+      },
+      "after": {
+        "x": 2126.121377800654,
+        "y": 4156.44361879196,
+        "level": "-1C",
+        "moving": "false",
+        "role": "tribe-lava-smelter",
+        "src": "/game/homeworld/v84/npcs/tribe-lava-smelter/02.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 658.389404296875,
+          "y": 594.033935546875,
+          "width": 0,
+          "height": 0,
+          "top": 594.033935546875,
+          "right": 658.389404296875,
+          "bottom": 594.033935546875,
+          "left": 658.389404296875
+        },
+        "body": {
+          "x": 628.26318359375,
+          "y": 504.6865234375,
+          "width": 60.2662353515625,
+          "height": 90.40625,
+          "top": 504.6865234375,
+          "right": 688.5294189453125,
+          "bottom": 595.0927734375,
+          "left": 628.26318359375
+        }
+      },
+      "actor": {
+        "x": 2196,
+        "y": 4156,
+        "level": "-1C"
+      },
+      "origin": "Forges de la Caldeira",
+      "status": "professional-visitor"
+    },
+    {
+      "id": "capital-v115:caldera-medic",
+      "source": {
+        "x": 3250,
+        "y": 1976.5,
+        "level": "0",
+        "moving": "false",
+        "role": "tribe-lava-medic",
+        "src": "/game/homeworld/v84/npcs/tribe-lava-medic/12.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 557.9029541015625,
+          "width": 0,
+          "height": 0,
+          "top": 557.9029541015625,
+          "right": 720,
+          "bottom": 557.9029541015625,
+          "left": 720
+        },
+        "body": {
+          "x": 689.203125,
+          "y": 466.41229248046875,
+          "width": 61.59375,
+          "height": 92.40472412109375,
+          "top": 466.41229248046875,
+          "right": 750.796875,
+          "bottom": 558.8170166015625,
+          "left": 689.203125
+        }
+      },
+      "after": {
+        "x": 3250,
+        "y": 1976.5,
+        "level": "0",
+        "moving": "false",
+        "role": "tribe-lava-medic",
+        "src": "/game/homeworld/v84/npcs/tribe-lava-medic/12.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 560.0504150390625,
+          "width": 0,
+          "height": 0,
+          "top": 560.0504150390625,
+          "right": 720,
+          "bottom": 560.0504150390625,
+          "left": 720
+        },
+        "body": {
+          "x": 689.203125,
+          "y": 468.55975341796875,
+          "width": 61.59375,
+          "height": 92.40472412109375,
+          "top": 468.55975341796875,
+          "right": 750.796875,
+          "bottom": 560.9644775390625,
+          "left": 689.203125
+        }
+      },
+      "actor": {
+        "x": 3250,
+        "y": 2042,
+        "level": "0"
+      },
+      "origin": "Forges de la Caldeira",
+      "status": "professional-visitor"
+    },
+    {
+      "id": "capital-v115:watchers-botanist",
+      "source": {
+        "x": 4320,
+        "y": 3398.5,
+        "level": "-1B",
+        "moving": "false",
+        "role": "tribe-darkjungle-botanist",
+        "src": "/game/homeworld/v84/npcs/tribe-darkjungle-botanist/14.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 556.2962646484375,
+          "width": 0,
+          "height": 0,
+          "top": 556.2962646484375,
+          "right": 720,
+          "bottom": 556.2962646484375,
+          "left": 720
+        },
+        "body": {
+          "x": 687.74609375,
+          "y": 461.5469970703125,
+          "width": 64.507568359375,
+          "height": 96.76123046875,
+          "top": 461.5469970703125,
+          "right": 752.253662109375,
+          "bottom": 558.3082275390625,
+          "left": 687.74609375
+        }
+      },
+      "after": {
+        "x": 4320,
+        "y": 3398.5,
+        "level": "-1B",
+        "moving": "false",
+        "role": "tribe-darkjungle-botanist",
+        "src": "/game/homeworld/v84/npcs/tribe-darkjungle-botanist/14.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 720,
+          "y": 558.5391845703125,
+          "width": 0,
+          "height": 0,
+          "top": 558.5391845703125,
+          "right": 720,
+          "bottom": 558.5391845703125,
+          "left": 720
+        },
+        "body": {
+          "x": 687.74609375,
+          "y": 463.7899169921875,
+          "width": 64.507568359375,
+          "height": 96.76123046875,
+          "top": 463.7899169921875,
+          "right": 752.253662109375,
+          "bottom": 560.5511474609375,
+          "left": 687.74609375
+        }
+      },
+      "actor": {
+        "x": 4320,
+        "y": 3464,
+        "level": "-1B"
+      },
+      "origin": "Refuge des Veilleurs",
+      "status": "professional-visitor"
+    },
+    {
+      "id": "capital-v115:watchers-guide",
+      "source": {
+        "x": 2441.221641027005,
+        "y": 4157.810704860716,
+        "level": "-1C",
+        "moving": "false",
+        "role": "tribe-darkjungle-guide",
+        "src": "/game/homeworld/v84/npcs/tribe-darkjungle-guide/14.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 781.597412109375,
+          "y": 594.03125,
+          "width": 0,
+          "height": 0,
+          "top": 594.03125,
+          "right": 781.597412109375,
+          "bottom": 594.03125,
+          "left": 781.597412109375
+        },
+        "body": {
+          "x": 751.5537109375,
+          "y": 504.57373046875,
+          "width": 60.101318359375,
+          "height": 90.158935546875,
+          "top": 504.57373046875,
+          "right": 811.655029296875,
+          "bottom": 594.732666015625,
+          "left": 751.5537109375
+        }
+      },
+      "after": {
+        "x": 2441.221641027005,
+        "y": 4157.810704860716,
+        "level": "-1C",
+        "moving": "false",
+        "role": "tribe-darkjungle-guide",
+        "src": "/game/homeworld/v84/npcs/tribe-darkjungle-guide/14.png",
+        "width": 1024,
+        "frame": "0",
+        "motion": "single-pose-static",
+        "foot": {
+          "x": 781.597412109375,
+          "y": 594.03125,
+          "width": 0,
+          "height": 0,
+          "top": 594.03125,
+          "right": 781.597412109375,
+          "bottom": 594.03125,
+          "left": 781.597412109375
+        },
+        "body": {
+          "x": 751.5537109375,
+          "y": 504.57373046875,
+          "width": 60.101318359375,
+          "height": 90.158935546875,
+          "top": 504.57373046875,
+          "right": 811.655029296875,
+          "bottom": 594.732666015625,
+          "left": 751.5537109375
+        }
+      },
+      "actor": {
+        "x": 2371,
+        "y": 4158,
+        "level": "-1C"
+      },
+      "origin": "Refuge des Veilleurs",
+      "status": "professional-visitor"
+    }
+  ],
+  "captures": [
+    {
+      "id": "urban-v84:stable-supplies",
+      "file": "urban-v84-stable-supplies-native-source.png",
+      "sha256": "f456ff8b198145a5111d26763a290f6c1bed31c8f6c491a150896be10dda01d0",
+      "bytes": 1999111
+    },
+    {
+      "id": "urban-v84:stable-supplies",
+      "file": "urban-v84-stable-supplies-conversation.png",
+      "sha256": "6af24a4f4dad1f1cc99cc04a8748874ebdccfe488f77dcafe90766f10162d45d",
+      "bytes": 395140
+    },
+    {
+      "id": "urban-v84:stable-harness",
+      "file": "urban-v84-stable-harness-native-source.png",
+      "sha256": "2f27703e38cfc2dfb5472bc31b455735ec3117519ed296f9805a58a4ac6c175f",
+      "bytes": 1922476
+    },
+    {
+      "id": "urban-v84:stable-harness",
+      "file": "urban-v84-stable-harness-conversation.png",
+      "sha256": "a5be1869d3c397a428eb5e4580be37eb86ae383ed3fdd1764ba1801897d56df9",
+      "bytes": 387339
+    },
+    {
+      "id": "urban-v84:kennel-return",
+      "file": "urban-v84-kennel-return-native-source.png",
+      "sha256": "4af138004607d1046f95972b97e7ff41fa1b602a833446933f85d3df0e12a6a8",
+      "bytes": 1977090
+    },
+    {
+      "id": "urban-v84:kennel-return",
+      "file": "urban-v84-kennel-return-conversation.png",
+      "sha256": "5c14bc1492166395bed3e34e4e72b538584e0ab783850c896b8b13dc3107b652",
+      "bytes": 567509
+    },
+    {
+      "id": "urban-v84:kennel-care",
+      "file": "urban-v84-kennel-care-native-source.png",
+      "sha256": "3f3043ec6ab558f5aa15d14da4368abee79222f5515dd01197d92a3421f48e51",
+      "bytes": 1930630
+    },
+    {
+      "id": "urban-v84:kennel-care",
+      "file": "urban-v84-kennel-care-conversation.png",
+      "sha256": "9c32ab0cb8c985cb04a78e2af754a29f1100dc51bff0e05a59bf9311dd955782",
+      "bytes": 569153
+    },
+    {
+      "id": "capital-v115:slums-mechanic",
+      "file": "capital-v115-slums-mechanic-native-source.png",
+      "sha256": "2b6ef4466849f494b21159005a3f4dbfa194d7161773b412864fbefaf4bcc202",
+      "bytes": 1978976
+    },
+    {
+      "id": "capital-v115:slums-mechanic",
+      "file": "capital-v115-slums-mechanic-conversation.png",
+      "sha256": "4f9d3674dc3f0783fecbe42d90a3e3c82e1719df9184879c2da54c849169e326",
+      "bytes": 391752
+    },
+    {
+      "id": "capital-v115:slums-trader",
+      "file": "capital-v115-slums-trader-native-source.png",
+      "sha256": "8b81c2fa31433ffbd4ece90551e61a32410f5b928c1d2c708e663454e9621c15",
+      "bytes": 2026314
+    },
+    {
+      "id": "capital-v115:slums-trader",
+      "file": "capital-v115-slums-trader-conversation.png",
+      "sha256": "b160e602d0f4bc53bfc52857d840c91361c1cbd7a0cf9ec10d312f2e4ed88cb4",
+      "bytes": 398630
+    },
+    {
+      "id": "capital-v115:caldera-smelter",
+      "file": "capital-v115-caldera-smelter-native-source.png",
+      "sha256": "217598bb0b154eb6e3783fa7ce305a1689e8e6acd25140407140bf1235b60773",
+      "bytes": 2124737
+    },
+    {
+      "id": "capital-v115:caldera-smelter",
+      "file": "capital-v115-caldera-smelter-conversation.png",
+      "sha256": "43231a2a7cd0e80ea914a18f3c69b15d209ef6926ed75782a0dbb77c9680e94f",
+      "bytes": 441788
+    },
+    {
+      "id": "capital-v115:caldera-medic",
+      "file": "capital-v115-caldera-medic-native-source.png",
+      "sha256": "537ebe14c96f99a27a5c994124aaf1ac33b4d6efd790040ec2cf864ca3e07d56",
+      "bytes": 2107724
+    },
+    {
+      "id": "capital-v115:caldera-medic",
+      "file": "capital-v115-caldera-medic-conversation.png",
+      "sha256": "c9ca10a60d95e8ee32d5175069db67141f6e9869263503ae4d1d335c2b9b679a",
+      "bytes": 448023
+    },
+    {
+      "id": "capital-v115:watchers-botanist",
+      "file": "capital-v115-watchers-botanist-native-source.png",
+      "sha256": "80306ff8a0012f3cccdc6f09c69bcfb5a2608b2d536bfac920bca0ba349a53ba",
+      "bytes": 2284856
+    },
+    {
+      "id": "capital-v115:watchers-botanist",
+      "file": "capital-v115-watchers-botanist-conversation.png",
+      "sha256": "ba0ddf5580b31ab3d7c4036e36a6aac3e7cfd0863cf0cadc06d60df08d06684f",
+      "bytes": 438029
+    },
+    {
+      "id": "capital-v115:watchers-guide",
+      "file": "capital-v115-watchers-guide-native-source.png",
+      "sha256": "26e6ef9545dd13b47e7cf611890932a9b3c71e633767671f736f919c4b182468",
+      "bytes": 2173731
+    },
+    {
+      "id": "capital-v115:watchers-guide",
+      "file": "capital-v115-watchers-guide-conversation.png",
+      "sha256": "2a79cbb33a750770fad9aeb1fef1625f3189f96d27ce6698b679bacc67899f3d",
+      "bytes": 451305
+    }
+  ],
+  "served": [
+    {
+      "id": "urban-v84:stable-supplies",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "urban-v84:stable-supplies",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "urban-v84:stable-harness",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "urban-v84:stable-harness",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "urban-v84:kennel-return",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "urban-v84:kennel-return",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "urban-v84:kennel-care",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "urban-v84:kennel-care",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:slums-mechanic",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:slums-mechanic",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:slums-trader",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:slums-trader",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:caldera-smelter",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:caldera-smelter",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:caldera-medic",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:caldera-medic",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:watchers-botanist",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:watchers-botanist",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:watchers-guide",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    },
+    {
+      "id": "capital-v115:watchers-guide",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "bcd7adda2850a1a42364de627ee6e16caa689df291b9ebd85cbc79160e6d7779",
+      "observedBuildIds": [],
+      "expectedBuildId": null
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "passed": true,
+  "sourceAfter": [
+    {
+      "file": "scripts/qa-homeworld-capital-v115.mjs",
+      "sha256": "0f1467027c166d20502207d86e71ba11c4575c87ddebed75a1a240336b73abfb"
+    },
+    {
+      "file": "app/game/systems/homeworldCapitalPopulationV115.ts",
+      "sha256": "84cedb539e24ddffe7231eb01322bdda0766af109b3f6d6dc8b779229cbd0f7a"
+    },
+    {
+      "file": "app/game/systems/homeworldUrbanPopulationV78.ts",
+      "sha256": "28eba86f82df775244db839f74fb913bfa0d1878deabbfb0562c4e88138819d3"
+    },
+    {
+      "file": "app/game/systems/homeworldStreetContactsV100.ts",
+      "sha256": "38aa91a834c3d3ef62bd399a7402fabb5b3a6e4a2a69479f10be84f4376593b5"
+    },
+    {
+      "file": "app/game/systems/homeworldResidentVisibilityV100.ts",
+      "sha256": "1fab57d6e11a825b96f12e26429314ff4663d825ef01cdc5e7497042732cde1f"
+    },
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "sha256": "5856ad4227f472f482b1d2b5623f545e1f9f4528f019be9042a686b8f5077cee"
+    },
+    {
+      "file": "app/game/HomeworldCivilianV72.tsx",
+      "sha256": "c17f2f291f6ea142d369702aaf33f942cbcd068ed7ff4ec3825f5eacff8d3c1d"
+    },
+    {
+      "file": "app/game/HomeworldNpcSpriteV84.tsx",
+      "sha256": "6a7cda5b10dd00aa5f0123f42240e0fa322c8a85f2cfedc53e6660ceefb5c0af"
+    },
+    {
+      "file": "app/game/systems/homeworldNpcCastingV115.ts",
+      "sha256": "fc3d051406f570b67f42b5662734435c41c0ee470ed2ed08dd4ddf0b86becc2c"
+    },
+    {
+      "file": "app/game/data/homeworldNpcCastV115.json",
+      "sha256": "1fc95850abcd16d777db8827091639cdb53f256ab1ebe29b70a3a7296ca786da"
+    }
+  ]
+}
