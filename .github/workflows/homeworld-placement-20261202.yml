@@ -61,9 +61,9 @@ jobs:
           }
           NODE
 
-      - name: Propose nearby visible legacy anchors
+      - name: Check relocated legacy anchors and remaining ritual fittings
         run: |
-          node scripts/solve-homeworld-visible-placement-v113.mjs life-v69-brazier-temple beacon-v64-rite-sanctum connection-furniture-v72:storm-chain:1 exterior-v76-039 exterior-v76-040 exterior-v76-047 exterior-v76-055 exterior-v76-015 beacon-v64-convoy-workshop beacon-v64-undercity-refuge v75-frontage:rite-sanctum:1 --radius 450 --limit 3
+          node scripts/solve-homeworld-visible-placement-v113.mjs exterior-v76-039 exterior-v76-040 connection-furniture-v72:storm-chain:1 --radius 700 --limit 3
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
