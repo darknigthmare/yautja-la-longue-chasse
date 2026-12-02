@@ -28,7 +28,7 @@ export function homeworldExposedEdgesV81(level:HomeworldLevelV77,sourceGrounds:r
     for(let i=1;i<ts.length;i++){
       const at=(t:number)=>({x:edge.a.x+dx*t,y:edge.a.y+dy*t}),a=at(ts[i-1]),b=at(ts[i]);if(Math.hypot(b.x-a.x,b.y-a.y)<1e-6)continue;
       const m=at((ts[i-1]+ts[i])/2),normal={x:-dy/len,y:dx/len};
-      const covered=(sign:number)=>polygons.some(p=>pointInHomeworldPolygon({x:m.x+normal.x*sign*.001,y:m.y+normal.y*sign*.001},p.polygon));
+      const covered=(sign:number)=>polygons.some(p=>pointInHomeworldPolygon({x:m.x+normal.x*sign*.6,y:m.y+normal.y*sign*.6},p.polygon));
       const plus=covered(1),negative=covered(-1);if(plus===negative)continue;
       const out=plus?{x:-normal.x,y:-normal.y}:normal;
       if(out.y<.1)continue; // Rear faces cannot be seen from this camera.

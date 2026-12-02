@@ -44,7 +44,7 @@ function htmlBuildIdentity(html){
 }
 const api=homeworldQaModelV64(root,['homeworldCivicWorldV80.ts','homeworldGeometryV64.ts','homeworldWorldV77.ts','homeworldNavigationV109.ts','homeworldInteriorsV64.ts','homeworldPublicLifeV112.ts']);
 const bootstrap=await build({stdin:{contents:"import * as save from './app/game/save';import * as slots from './app/game/systems/campaignSlots';import * as location from './app/game/systems/homeworldLocationV77';window.__geometryFixture20261202={...save,...slots,...location};",resolveDir:root,loader:'ts'},bundle:true,write:false,format:'iife',platform:'browser',target:'es2022',logLevel:'silent'});
-const checks=[],captures=[],fixtures=[],responses=[],errors=[],consoleErrors=[],workerErrors=[],requestsFailed=[],httpErrors=[];
+const checks=[],captures=[],fixtures=[],responses=[],scenarioFailures=[],errors=[],consoleErrors=[],workerErrors=[],requestsFailed=[],httpErrors=[];
 const check=(name,ok,detail)=>{checks.push({name,status:ok?'PASS':'FAIL',detail});assert(ok,name);console.log('PASS '+name);};
 let server=null;
 if(process.env.YAUTJA_GEOMETRY_EXTERNAL_SERVER!=='1'){
@@ -80,7 +80,7 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
   await tick();check(name+' actual scene remains visible',await page.locator('[data-homeworld-hub]').isVisible()&&await page.getByText('Build Error',{exact:true}).count()===0);
   const file=name+'-'+label+'.png';await page.screenshot({path:path.join(output,file)});const bytes=await fs.readFile(path.join(output,file));
   const camera=await page.locator('[data-homeworld-camera-mode]').evaluate(e=>({zoom:e.dataset.homeworldCameraZoom,style:e.getAttribute('style')}));
-  const rendered=await page.locator('[data-homeworld-viewport]').evaluate(e=>({viewport:e.getBoundingClientRect().toJSON(),ground:[...e.querySelectorAll('[data-world-ground-id-v77]')].map(e=>e.getAttribute('data-world-ground-id-v77')),faces:e.querySelectorAll('[data-homeworld-natural-rock-face-v112]').length,hero:e.querySelector('[data-homeworld-actor]')?.getBoundingClientRect().toJSON()}));
+  const rendered=await page.locator('[data-homeworld-viewport]').evaluate(e=>({viewport:e.getBoundingClientRect().toJSON(),ground:[...e.querySelectorAll('[data-world-ground-id-v77]')].map(e=>e.getAttribute('data-world-ground-id-v77')),faces:e.querySelectorAll('[data-homeworld-natural-rock-face-v112]').length,hero:e.querySelector('[data-homeworld-actor]')?.getBoundingClientRect().toJSON(),depths:[...e.querySelectorAll('[data-building-id],[data-homeworld-actor],[data-homeworld-lift-cabin-v82]')].map(e=>({building:e.getAttribute('data-building-id'),actor:e.hasAttribute('data-homeworld-actor'),cabin:e.getAttribute('data-homeworld-lift-cabin-v82'),z:e.style.zIndex,occluded:e.getAttribute('data-occluded'),box:e.getBoundingClientRect().toJSON()})),backdrop:[...e.querySelectorAll('[data-homeworld-background-block-v81]')].map(e=>({id:e.getAttribute('data-homeworld-background-block-v81'),box:e.getBoundingClientRect().toJSON(),mask:getComputedStyle(e).maskImage}))}));
   captures.push({file,bytes:bytes.length,sha256:sha(bytes),camera,actor:await actor(),rendered});
  }
  async function steer(target,allowBlocked=false){let held=[],prior=null,stalled=0;await focus();try{for(let i=0;i<1800;i++){
@@ -95,7 +95,7 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
  try{
   await title();await page.addScriptTag({content:bootstrap.outputFiles[0].text});
   await page.evaluate(async({source,point,name,levelId})=>{
-   const q=window.__marshFixtureV113,defaults=q.defaultSave(source.createdAt),save=q.normalizeSave({...defaults,...source,inventory:{...defaults.inventory,...source.inventory,fieldToolIds:['flaying-tool']}});
+   const q=window.__geometryFixture20261202,defaults=q.defaultSave(source.createdAt),save=q.normalizeSave({...defaults,...source,inventory:{...defaults.inventory,...source.inventory,fieldToolIds:['flaying-tool']}});
    save.profile.hunterName=('Geometry '+name).slice(0,32);save.settings.masterVolume=0;save.homeworld.visitedDistrictIds=['port','market','forges','memory','terraces','temple','enforcers','citadel','undercity'];
    save.homeworld.locationV77=q.createHomeworldCheckpointV77(save.createdAt,levelId,point,null,point);
    if(!q.parseSaveImport(JSON.stringify(save)).save)throw Error('Invalid declared camera fixture');
@@ -107,7 +107,9 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
   await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));await focus();
   const p=await actor();check(name+' restores exact declared physical checkpoint',Math.hypot(p.x-point.x,p.y-point.y)<=2,{expected:point,actual:p});
   check(name+' restores requested floor',p.level===levelId,{levelId,actual:p});
-  await capture('camera');if(run)await run({page,tick,actor,focus,capture,steer,context});
+  const interact=async()=>{if(width<500)await page.getByRole('button',{name:'Interagir avec le point proche',exact:true}).tap();else{await focus();await page.keyboard.press('KeyE');}await tick(60);};
+  const touchWalk=async(label,ms)=>{const button=page.getByRole('button',{name:label,exact:true}),box=await button.boundingBox();assert(box&&box.width>=44&&box.height>=44,'Touch walking target must remain >=44px');const cdp=await context.newCDPSession(page);try{await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});await tick(ms);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await tick(60);}finally{await cdp.detach();}};
+  await capture('camera');if(run)await run({page,tick,actor,focus,capture,steer,context,interact,touchWalk});
  }catch(error){
   try{const file=name+'-failed-state.png';await page.screenshot({path:path.join(output,file)});const bytes=await fs.readFile(path.join(output,file));captures.push({file,bytes:bytes.length,sha256:sha(bytes),failureState:true});}catch{}
   throw error;
@@ -116,23 +118,26 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
 const lift=api.HOMEWORLD_CONNECTORS_V77.find(c=>c.id==='clan-lift');
 const nearest=(level,point)=>{for(let r=0;r<=300;r+=10)for(let i=0;i<32;i++){const p={x:point.x+Math.cos(i*Math.PI/16)*r,y:point.y+Math.sin(i*Math.PI/16)*r};if(api.homeworldCivicWalkableV80(level,p))return p;}throw Error('No supported camera around '+JSON.stringify({level,point}));};
 async function ride(f,to){
- await f.focus();await f.page.keyboard.press('KeyE');await f.tick(100);
- const hub=f.page.locator('[data-homeworld-hub]');
+ await f.interact();await f.tick(100);
+ const hub=f.page.locator('[data-homeworld-hub]');let middle=false;
  for(let n=0;n<500;n++){
-  const state=await hub.evaluate(e=>({level:e.dataset.homeworldLevelV77,transit:e.dataset.homeworldTransitV77,motion:e.dataset.homeworldLiftMotionV83}));
+  const state=await hub.evaluate(e=>({level:e.dataset.homeworldLevelV77,transit:e.dataset.homeworldTransitV77,motion:e.dataset.homeworldLiftMotionV83,position:Number(e.dataset.homeworldLiftPositionV83)}));
+  if(!middle&&state.transit&&state.position>=.4&&state.position<=.6){await f.capture('transit-to-'+to);middle=true;}
   if(state.level===to&&!state.transit)return;
-  if(state.motion==='docked'&&!state.transit){await f.focus();await f.page.keyboard.press('KeyE');}
+  if(state.motion==='docked'&&!state.transit)await f.interact();
   await f.tick(45);
  }throw Error('Lift did not arrive at '+to);
 }
 try{
  const cameras=[
-  ['market','0',{x:3500,y:2800}],['clan-lift-lower','0',lift.from.point],
-  ['clan-lift-upper','+1',lift.to.point],['council','+1',{x:4500,y:2500}],
+  ['clan-lift-lower','0',lift.from.point],['clan-lift-upper','+1',lift.to.point],
+  ['market','0',{x:1750,y:3350}],['mausoleum','0',{x:415,y:2120}],['council','+1',{x:4500,y:2500}],
   ['council-lower','0',{x:4500,y:2900}],['slum','-1A',{x:3000,y:4100}],
+  ['rites','+1',{x:3150,y:680}],['rampart-rest','0',{x:5810,y:2060}],
+  ['galleries','-1B',{x:3890,y:2820}],['workshop','-1C',{x:2032,y:4301}],
  ];
  for(const [name,level,point]of cameras)for(const mobile of[false,true]){
-  await scenario(name+(mobile?'-touch':''),nearest(level,point),mobile?390:1440,mobile?844:1050,undefined,level);
+  try{await scenario(name+(mobile?'-touch':''),nearest(level,point),mobile?390:1440,mobile?844:1050,undefined,level);}catch(error){scenarioFailures.push({scenario:name+(mobile?'-touch':''),message:error.message});}
  }
  for(const mobile of[false,true])await scenario('lift-return'+(mobile?'-touch':''),nearest('0',lift.from.point),mobile?390:1440,mobile?844:1050,async f=>{
   const origin=await f.actor();await ride(f,'+1');
@@ -144,6 +149,7 @@ try{
   await ride(f,'0');
   check('native lift return floor is 0',(await f.actor()).level==='0');
   await f.capture('lower-return');
+  if(mobile){const start=await f.actor();await f.touchWalk('Marcher vers l’avant',180);const down=await f.actor();check('real browser touch moves on lower landing',down.y>start.y+8,{start,down});await f.touchWalk('Marcher vers le fond',180);check('real browser touch returns on lower landing',Math.abs((await f.actor()).y-start.y)<=8,{start,after:await f.actor()});}
   await f.steer({x:origin.x,y:origin.y+45});const before=await f.actor();
   await f.tick(500);await f.page.clock.resume();
   await f.page.reload({waitUntil:'domcontentloaded'});
@@ -154,6 +160,7 @@ try{
   const after=await f.actor();check('ordinary Continue preserves native walked return',after.level===before.level&&Math.hypot(after.x-before.x,after.y-before.y)<=2,{before,after});
   await f.capture('continued');
  },'0');
+ check('all declared camera checkpoints complete',scenarioFailures.length===0,scenarioFailures);
  scenariosCompleted=true;
 }catch(error){failure={message:error.message,stack:error.stack};}
 finally{
@@ -164,14 +171,14 @@ finally{
   if(scenariosCompleted){
    check('no page error',errors.length===0,errors);check('no console.error',consoleErrors.length===0,consoleErrors);check('no Worker error',workerErrors.length===0,workerErrors);check('no failed request',requestsFailed.length===0,requestsFailed);check('no HTTP error',httpErrors.length===0,httpErrors);
   }
-  if(!failure){assert.equal(fixtures.length,14,'All desktop and touch fixtures must complete');assert.equal(captures.length,22,'All camera and traveled captures must complete');}
+  if(!failure){assert.equal(fixtures.length,24,'All desktop and touch fixtures must complete');assert.equal(captures.length,36,'All camera and traveled captures must complete');}
  }catch(error){failure??={message:error.message,stack:error.stack};}
  const result={schemaVersion:1,release:'20261202',domain:'Homeworld terrace, depth and landing geometry',completeRecipe:false,
   status:failure?'FAIL':mode==='compiled-app'?'PASS_TARGETED_COMPILED_APP':'PASS_TARGETED_NATIVE_DESKTOP',phase,baseUrl,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   production:{mode,runtimeCommit,buildId,servedBuilds:responses},driver:driverPin,
   invocation:{command:'node '+driver,environment:{YAUTJA_QA_MODE:mode,YAUTJA_QA_BASE_URL:baseUrl,YAUTJA_QA_BUILD_ID:buildId,YAUTJA_QA_RUNTIME_COMMIT:runtimeCommit,YAUTJA_GEOMETRY_PHASE:phase,YAUTJA_GEOMETRY_OUTPUT:output}},
-  scope:'Targeted renderer evidence at six named cameras on desktop and touch viewports, then native lift boarding, arrival, walking off and back, return, and ordinary Continue on both viewports. The initial completed First Tracks campaign and each camera are explicit fixtures, not a played campaign or travel between cameras. Only subsequent real UI movement is measured. PNGs need independent visual inspection; this report cannot certify 1:1 canon fidelity.',
+  scope:'Targeted renderer evidence at eleven named cameras on desktop and touch viewports, then native lift boarding, arrival, walking off and back, return, and ordinary Continue on both viewports. The initial completed First Tracks campaign and each camera are explicit fixtures, not a played campaign or travel between cameras. Lift interaction uses actual touchscreen taps on the mobile viewport, and its lower landing also checks a held trusted touch and return. Route steering uses real keyboard controls. Only subsequent real UI movement is measured. PNGs need independent visual inspection; this report cannot certify 1:1 canon fidelity.',
   sourceObservationScope:'Targeted local scene/depth/wall/lift sources, model fixture and this driver are fingerprinted before and after. The exact source commit is recorded separately. Native Vite runs remain development evidence; no full production certificate is claimed.',
-  sourceBefore,sourceAfter,fixtures,responses,checks,captures,errors,consoleErrors,workerErrors,requestsFailed,httpErrors,failure};
+  sourceBefore,sourceAfter,fixtures,responses,checks,captures,scenarioFailures,errors,consoleErrors,workerErrors,requestsFailed,httpErrors,failure};
  await fs.writeFile(path.join(output,'result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({status:result.status,checks:checks.length,captures:captures.length,output,failure}));if(failure)process.exitCode=1;
 }

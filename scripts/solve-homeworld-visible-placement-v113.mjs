@@ -76,6 +76,8 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
   };
   const propArt = load('homeworldArtV64').HOMEWORLD_PROP_ART_V64, furnitureArt = furniture.HOMEWORLD_FURNITURE_ART_V72, courtArt = load('homeworldCourtArtV80').HOMEWORLD_COURT_ART_V80;
   const solids = collectHomeworldSolidsV113(root).map(s => ({...s, box: boxOf(s.polygon)}));
+  const painters = [...world.HOMEWORLD_BUILDINGS_V77, ...load('homeworldUrbanFacadesV78').HOMEWORLD_URBAN_FACADES_V78,
+    ...load('homeworldDressingV113').HOMEWORLD_DRESSING_FACADES_V113];
   const layerOf = id => {
     const prop = world.HOMEWORLD_PROPS_V77.find(p => p.id === id);
     if (prop) return {layer: 'prop-v77', table: 'HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81', item: prop, art: propArt[prop.artId], height: () => prop.height,
@@ -141,11 +143,12 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
       const p = geo.homeworldProjectGroundV64(cand, world.homeworldLevelV77(level).elevation), scale = spec.height() / art.alphaBounds.height;
       const box = {left: p.x + (art.alphaBounds.x - art.pivot.x) * scale, top: p.y + (art.alphaBounds.y - art.pivot.y) * scale, width: art.alphaBounds.width * scale, height: art.alphaBounds.height * scale};
       let worst = 0;
-      for (const b of buildings) {
-        if (!(cand.y < city.homeworldBuildingRenderDepthV76(b, cand))) continue;
-        const v = city.homeworldBuildingVisibleBoundsV72(b);
+      for (const b of painters) {
+        if (b.levelId !== level || !(cand.y < city.homeworldBuildingRenderDepthV76(b, cand))) continue;
+        const elevation = world.homeworldLevelV77(b.levelId).elevation;
+        const sourceBounds = city.homeworldBuildingVisibleBoundsV72(b), v = {...sourceBounds, top: sourceBounds.top - elevation};
         if (box.left > v.left + v.width || box.left + box.width < v.left || box.top > v.top + v.height || box.top + box.height < v.top) continue;
-        const place = geo.homeworldBuildingSpritePlacementV64(b), a = b.art, rect = a.sourceRect ?? {x: 0, y: 0, width: a.sourceWidth, height: a.sourceHeight};
+        const sourcePlace = geo.homeworldBuildingSpritePlacementV64(b), place = {...sourcePlace, top: sourcePlace.top - elevation}, a = b.art, rect = a.sourceRect ?? {x: 0, y: 0, width: a.sourceWidth, height: a.sourceHeight};
         const s = place.width / rect.width, {data, info} = await alphaOf(root, a.src);
         let opaque = 0;
         for (let gy = 0; gy < 10; gy++) for (let gx = 0; gx < 10; gx++) {

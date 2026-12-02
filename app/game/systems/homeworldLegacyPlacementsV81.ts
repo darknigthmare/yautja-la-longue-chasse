@@ -2,6 +2,10 @@
  * dimensions, colliders and native facing; translated port coordinates must
  * not be translated a second time after an authored world placement. */
 export const HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81:Readonly<Record<string,{x:number;y:number;reason:string}>>={
+ 'beacon-v64-undercity-refuge':{x:4705,y:3318.5,reason:"2026-12-02 : Balise du refuge décalée de trente unités sur le même sol pour sortir de la silhouette qui la masquait à 78 %, sans modifier l’accès au refuge."},
+ 'beacon-v64-convoy-workshop':{x:2066.8,y:4296,reason:"2026-12-02 : Balise de l’atelier déplacée sur la rive de sa voie, hors de la silhouette domestique qui masquait 92 % du dessin ; source, échelle et contact inchangés."},
+ 'beacon-v64-rite-sanctum':{x:4020.8,y:1026.1,reason:"2026-12-02 : Balise du sanctuaire sur le revers oriental visible du parvis ; la maison voisine masquait entièrement la source. Même étage et contact natif, hors des accès."},
+ 'life-v69-brazier-temple':{x:2860,y:813.5,reason:"2026-12-02 : Brasier du sanctuaire placé sur la rive publique occidentale : la façade le masquait entièrement. Même source, échelle, étage et volume ; seuils et patrouilles dégagés."},
  'connection-furniture-v72:storm-chain:3':{x:4100,y:960,reason:'Caisses préservées sur la poche pavée orientale du Conseil, hors de sa fondation native et des parcours corporels ; source V72, ID, orientation, échelle et collision inchangés.'},
  'life-v69-brazier-citadel':{x:4110,y:1100,reason:'V89 : brasier préservé sur la terrasse réelle de l’acropole,56u après la fondation avant du palais et hors de son axe d’entrée ; la pose source reste archivée, aucun pixel ni volume n’est réduit.'},
  'life-v68-28-1':{x:1400,y:1915,reason:'Halte occidentale de la promenade ; le seuil de la nouvelle maison du clan reste traversable.'},
@@ -26,6 +30,9 @@ export const HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81:Readonly<Record<string,{x:numb
 };
 
 export const HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82:Readonly<Record<string,{x:number;y:number;reason:string}>>={
+ 'exterior-v76-015':{x:3857,y:2692,reason:"2026-12-02 : Lanterne de la galerie replacée dans la poche pavée au nord de la façade : elle était masquée à 82 %. Étage, art, échelle et collision natifs conservés."},
+ 'exterior-v76-055':{x:4175,y:2893,reason:"2026-12-02 : Lanterne de la galerie déplacée dans la poche pavée orientale, visible au bord de la maison, avec les dégagements V76 et les trajectoires des habitants conservés."},
+ 'exterior-v76-047':{x:5940,y:2095,reason:"2026-12-02 : Assise des remparts dégagée de la silhouette de la maison voisine, sur le pavement existant et hors de ses seuils, du mobilier et des circuits piétons ; source et orientation conservées."},
  'exterior-v76-009':{x:3845,y:2565,reason:'Rack des matières sur la poche pavée orientale des artisans, hors du socle de la maison du clan et des jarres ; fixture native entière, ID, échelle et volume conservés.'},
  'exterior-v76-010':{x:3840,y:2860,reason:'Jarres de refroidissement à l’écart de la face du banc artisan.'},
  'exterior-v76-011':{x:3750,y:3120,reason:'Fret des ateliers dans une travée séparée du rack de finition.'},
@@ -49,6 +56,7 @@ export const HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82:Readonly<Record<string,{x:
  'exterior-v76-033':{x:1570,y:1181,reason:'V113 : déplacé de 280u ; à son ancre il était peint derrière un bâtiment qui masquait 100% de son sprite. Position la plus proche sur sol public, hors des solides, trajets et seuils, conforme aux écarts V76, visible depuis la rue, sans couper d’accès aux portes ni aux régions.'},
 };
 export const HOMEWORLD_LEGACY_FRONTAGE_PLACEMENTS_V82:Readonly<Record<string,{x:number;y:number;reason:string}>>={
+ 'v75-frontage:rite-sanctum:1':{x:3558.1,y:1005.3,reason:"2026-12-02 : Bannière du sanctuaire visible dans la poche latérale du parvis, à l’écart de la façade domestique qui la masquait entièrement ; taille et orientation natives inchangées."},
  'v75-frontage:pit-gate:1':{x:2585,y:1045,reason:'Le gong devient le repère de l’aile orientale du cercle ; il ne partage plus la face de l’assise oblique occidentale. V113 : déplacé de 95u ; à son ancre il était peint derrière un bâtiment qui masquait 100% de son sprite. Position la plus proche sur sol public, hors des solides, trajets et seuils, conforme aux écarts V76, visible depuis la rue, sans couper d’accès aux portes ni aux régions.'},
  'v75-frontage:market-armory:2':{x:1675.2,y:2880.8,reason:'V113 : déplacé de 150u ; à son ancre il était peint derrière un bâtiment qui masquait 100% de son sprite. Position la plus proche sur sol public, hors des solides, trajets et seuils, visible depuis la rue.'},
  'v75-frontage:rampart-north-lodge:2':{x:5995.2,y:1827.5,reason:'V113 : déplacé de 140u ; à son ancre il était peint derrière un bâtiment qui masquait 97% de son sprite. Position la plus proche sur sol public, hors des solides, trajets et seuils, visible depuis la rue.'},
