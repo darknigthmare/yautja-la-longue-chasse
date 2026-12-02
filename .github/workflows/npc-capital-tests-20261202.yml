@@ -28,5 +28,5 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/probe-npc-capital-20261202.mjs
-      - run: node --test tests/homeworld-native-occupations-v115.test.mjs tests/homeworld-capital-posts-v115.test.mjs tests/homeworld-street-contacts-v100.test.mjs tests/homeworld-urban-v78.test.mjs
+      - run: node --test tests/homeworld-native-occupations-v115.test.mjs tests/homeworld-capital-posts-v115.test.mjs tests/homeworld-street-contacts-v100.test.mjs tests/homeworld-urban-v78.test.mjs tests/homeworld-resident-dressing-occlusion-20261202.test.mjs tests/homeworld-placement-grammar-v81.test.mjs
       - run: npx eslint app/game/HomeworldCivilianV72.tsx app/game/HomeworldWorldSceneV77.tsx app/game/systems/homeworldIdentityV72.ts app/game/systems/homeworldCapitalPopulationV115.ts app/game/systems/homeworldUrbanPopulationV78.ts app/game/systems/homeworldStreetContactsV100.ts app/game/systems/homeworldResidentVisibilityV100.ts
