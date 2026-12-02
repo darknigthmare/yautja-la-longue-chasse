@@ -31,7 +31,7 @@ export const HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81:Readonly<Record<string,{x:numb
 };
 
 export const HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82:Readonly<Record<string,{x:number;y:number;reason:string}>>={
- 'exterior-v76-039':{x:2925,y:874,reason:"2026-12-02 : Lanterne du parvis rituel replacée au bord occidental visible, séparée du brasier, des jarres et des patrouilles ; source, échelle, étage et contact conservés."},
+ 'exterior-v76-039':{x:2900,y:959,reason:"2026-12-02 : Lanterne du parvis rituel replacée au bord occidental visible, séparée du brasier, des jarres et des patrouilles ; source, échelle, étage et contact conservés."},
  'exterior-v76-015':{x:3857,y:2692,reason:"2026-12-02 : Lanterne de la galerie replacée dans la poche pavée au nord de la façade : elle était masquée à 82 %. Étage, art, échelle et collision natifs conservés."},
  'exterior-v76-055':{x:4175,y:2893,reason:"2026-12-02 : Lanterne de la galerie déplacée dans la poche pavée orientale, visible au bord de la maison, avec les dégagements V76 et les trajectoires des habitants conservés."},
  'exterior-v76-047':{x:5940,y:2095,reason:"2026-12-02 : Assise des remparts dégagée de la silhouette de la maison voisine, sur le pavement existant et hors de ses seuils, du mobilier et des circuits piétons ; source et orientation conservées."},
