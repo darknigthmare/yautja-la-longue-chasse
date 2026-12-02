@@ -6,7 +6,7 @@ Ouvrir la pause du combat dans l’arène indiquée. Le signal appartient au com
 
 **The PIT · arène 140, Pine Barrens** · 20 à 30 min visées en scène complète. Ancre terrain `arena-140-bad-blood-pine-barrens`. Identifiant de sauvegarde `regard-29`.
 
-**Découverte.** Après la dispersion du cercle, une garde anonyme déterre le biomask de Rhas au pied d’un pin. Son adversaire porte encore le poids de sa mort en duel.
+**Découverte.** Au pied du pin, la garde retrouve le biomasque de Rhas sous les aiguilles. Au cercle, certains comptent sa mort parmi les victoires de Ser. Ser refuse cette prise.
 
 **Porteur.** Rhas, chasseur des Pins.
 
@@ -14,15 +14,15 @@ Ouvrir la pause du combat dans l’arène indiquée. Le signal appartient au com
 
 ### Ce que le masque a enregistré
 
-1. Ser ouvre les deux mains. Ses lames repliées reflètent un bref éclat jaune qui vient de derrière le pin fendu.
-2. Le choc atteint Rhas dans le dos. La résine du pin se creuse huit battements après le salut de Ser.
-3. Dans l’œil droit de la visière, un tiers ramasse une broche jaune tombée de son épaule gauche. Une moitié reste collée à l’écorce.
+1. Ser replie ses lames et ouvre les mains. Sur le métal poli qui rentre au brassard, un éclat jaune passe au bord du pin fendu.
+2. Huit battements après le salut, un choc sourd claque à l’arrière du masque. Le regard bascule contre le pin. Une écaille de résine fraîche roule devant l’optique.
+3. À hauteur d’écorce, l’œil droit capte une épaule à broche jaune, puis une main qui ramasse un fragment. Son bord dentelé accroche la lumière. L’autre moitié reste dans la résine.
 
-**Indice au retrait du masque.** Deux combattants avaient salué. Un troisième, marqué d’une broche rompue, a frappé depuis la lisière.
+**Indice au retrait du masque.** Ser avait déjà ouvert les paumes. Le masque a saisi une autre épaule au pin et une broche rompue. Le cercle doit encore savoir à qui appartenait cette pièce.
 
 ### Enquête et dénouements
 
-> Ser — Il m’a vu ouvrir les mains.
+> Ser — J’avais déjà rentré les lames. Je ne prendrai rien de Rhas.
 
 **1. Reconstituer.** À quel instant examiner le pin pour distinguer le coup du salut ?
 
@@ -30,9 +30,9 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Au premier salut | Quand Ser ouvre la paume | Huit battements après le salut
 
-Preuve retenue · **Huit battements après le salut**. Le choc sur l’écorce arrive au moment où Rhas tombe vers l’avant.
+Preuve retenue · **Huit battements après le salut**. Huit battements séparent les paumes ouvertes du choc qui fait basculer le regard de Rhas sur la résine fraîche.
 
-**2. Prélever.** Quel objet permet d’éprouver le témoignage sans accuser un passant sur sa couleur ?
+**2. Prélever.** Que rapporter du pin pour reconnaître l’autre moitié de la broche ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -40,19 +40,19 @@ La manche de Ser | Le morceau de broche pris dans la résine | Une poignée d’
 
 Preuve retenue · **Le morceau de broche pris dans la résine**. La cassure garde une arête unique. La garde en prend l’empreinte.
 
-**3. Confronter.** Un porteur de broche s’avance. Quel contrôle établit que sa pièce et celle de la scène n’en faisaient qu’une ?
+**3. Confronter.** Un chasseur apporte sa demi-broche. Comment savoir si elle s’est brisée sur celle du pin ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Emboîter les deux cassures | Comparer les teintes à la torche | Compter ses victoires
 
-Preuve retenue · **Emboîter les deux cassures**. Les deux morceaux ferment un anneau. Le porteur reconnaît son embuscade devant Ser.
+Preuve retenue · **Emboîter les deux cassures**. Les cassures se rejoignent jusque dans leurs dents. Le porteur dit devant Ser et la garde qu’il a porté le coup après le salut. Ser reste hors du cercle.
 
 > La garde, par signes — Ici. Quelqu’un attendait ici.
 
-**Issue 1 · Réclamer le jugement des Enforcers.** La garde emmène l’auteur de l’embuscade avec les deux fragments. Le nom de Ser est lavé devant le cercle. Souvenir inscrit au mémorial · *Sceau du témoin des Pins*.
+**Issue 1 · Confier le porteur aux Enforcers.** Le porteur replie ses lames et suit la garde avec les fragments jusqu’aux Enforcers. Ser est reconnu pour le salut qu’il avait rendu à Rhas. Aucun trophée ne revient au porteur. Souvenir inscrit au mémorial · *Sceau du témoin des Pins*.
 
-**Issue 2 · Accepter le défi du coupable devant témoins.** Trois passes contre le porteur de la broche brisée, devant Ser. À l’issue d’une reprise arbitrée, la garde inscrit la reddition du responsable. Le dernier duel légitime de Rhas conserve son résultat. Souvenir inscrit au mémorial · *Lien de poignet du cercle*.
+**Issue 2 · Accepter le défi que le porteur offre au cercle.** Le porteur et toi entrez armés de votre plein gré. À sa reddition, tu abaisses ta garde et fais constater la fin de la passe devant Ser. Le cercle garde le dernier salut de Rhas. La garde porte les fragments aux Enforcers. Le salut referme cette passe. Les Enforcers entendront le porteur sur le coup donné à Rhas. Souvenir inscrit au mémorial · *Lien de poignet du cercle*.
 
 ### Mise en scène et production
 
@@ -66,19 +66,19 @@ Preuve retenue · **Emboîter les deux cassures**. Les deux morceaux ferment un 
 
 **Animations à produire**
 
-- Désarmer le salut, paumes ouvertes
+- Replier les lames avant d’ouvrir les paumes
 - Rotation de tête décalée au choc
 - Réunir les demi-broches sous les yeux de la garde
 
 **Partition sonore.** Claquement des lames qui rentrent puis impact de dos, sans choc métallique de face.
 
-**Prochaine scène de terrain.** Fixer les deux demi-broches à un gabarit commun, puis vérifier leur emboîtement en gros plan et sur l’épaule du troisième chasseur.
+**Prochaine scène de terrain.** Faire coïncider les cassures sur la broche et dans la résine. Compter huit battements entre les paumes ouvertes de Ser et la bascule du masque. Devant la garde, prévoir le départ sans passe vers les Enforcers ou l’entrée volontaire des deux combattants. Immobiliser leurs armes dès que le porteur cède.
 
 ## 30 · La relève dans la ruelle
 
 **The PIT · arène 142, Dead End Alley** · 15 à 23 min visées en scène complète. Ancre terrain `arena-142-dead-end-alley`. Identifiant de sauvegarde `regard-30`.
 
-**Découverte.** Le drain de la ruelle recrache le masque d’Ishek, un des gardes de relève. Son équipière affirme l’avoir vu quitter son poste après le combat où il a disparu.
+**Découverte.** Le drain de l’arène rend le masque d’Ishek à Sur. Elle cherchait son équipier au-dehors, certaine d’avoir vu sa cape franchir la grille après le combat.
 
 **Porteur.** Ishek, garde des issues.
 
@@ -86,9 +86,9 @@ Preuve retenue · **Emboîter les deux cassures**. Les deux morceaux ferment un 
 
 ### Ce que le masque a enregistré
 
-1. Un combattant s’éloigne. Deux gardes avancent ensemble, mais dans la flaque l’un des reflets boite du pied gauche.
-2. Ishek enlève sa cape et la passe au plus petit, dont le pied gauche est bandé. Son propre reflet devient clair et sans cape.
-3. Dans la visière tombée au sol, Ishek ferme la grille depuis l’intérieur et le petit s’éloigne avec Sur. Un pan de mur tombe devant l’objectif.
+1. Le dernier combattant s’éloigne. Deux silhouettes passent dans la flaque devant Ishek. La plus petite traîne le pied gauche, l’autre tient le passage libre.
+2. Les griffes d’Ishek dégrafent sa cape dans le bas du champ. Le plus petit passe le tissu au-dessus de sa tête. Sous l’ourlet, son pied gauche est enveloppé d’une bande claire.
+3. Le masque heurte les pavés, optique tournée vers la grille. Ishek pousse le verrou intérieur. Sous la cape, la jambe bandée suit Sur jusqu’à la rue. Le mur s’effondre devant l’optique.
 
 **Indice au retrait du masque.** La cape trompe la mémoire de Sur. Les démarches permettent de suivre chacun après l’échange.
 
@@ -118,13 +118,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Au bout de la rue | Du côté intérieur de la grille | Sous la cape du coursier
 
-Preuve retenue · **Du côté intérieur de la grille**. La main d’Ishek est restée près du verrou. Sur reconnaît la bague de son équipier et lui ferme les yeux.
+Preuve retenue · **Du côté intérieur de la grille**. La bague de la main d’Ishek a laissé un creux dans la poussière du verrou, à l’intérieur. Sur dégage le corps et reprend la veille à la grille.
 
 > Irr — Quand elle traînait, il me disait de la relever.
 
-**Issue 1 · Laisser la cape au coursier.** Irr fait la prochaine ronde avec Sur, la cape reprise à sa taille. Souvenir inscrit au mémorial · *Écusson de relève cousu par Irr*.
+**Issue 1 · Laisser la cape au coursier.** Irr raccourcit l’ourlet et suit Sur à la ronde suivante. Au verrou, elle lui fait essayer le geste d’Ishek. Souvenir inscrit au mémorial · *Pièce d’ourlet tressée par Irr*.
 
-**Issue 2 · Couvrir le garde de sa cape.** Sur veille son équipier dans la ruelle fermée avant de reprendre la ronde avec le coursier. Souvenir inscrit au mémorial · *Agrafe de relève d’Ishek*.
+**Issue 2 · Couvrir le garde de sa cape.** Sur couvre son équipier et reste à l’issue jusqu’à la relève. Sur la ronde suivante, Irr porte ses nouvelles au cercle. Souvenir inscrit au mémorial · *Agrafe de relève d’Ishek*.
 
 ### Mise en scène et production
 
@@ -150,7 +150,7 @@ Preuve retenue · **Du côté intérieur de la grille**. La main d’Ishek est r
 
 **The PIT · arène 036, Temple de la double lune** · 20 à 27 min visées en scène complète. Ancre terrain `arena-036-temple-de-la-double-lune`. Identifiant de sauvegarde `regard-31`.
 
-**Découverte.** Un officiant découvre un biomask pris entre les deux disques du décor. Une combattante a perdu son dernier match au signal de fin que personne d’autre ne se rappelle avoir entendu.
+**Découverte.** Arik dégage le biomasque de Zharr d’entre les disques. Quelqu’un a compté une défaite contre Nel. Son adversaire se souvient d’avoir salué au premier son du gong.
 
 **Porteur.** Zharr, maître du gong.
 
@@ -159,10 +159,10 @@ Preuve retenue · **Du côté intérieur de la grille**. La main d’Ishek est r
 ### Ce que le masque a enregistré
 
 1. Nel a encore un genou au sol lorsque deux notes graves retentissent. Son adversaire salue et s’écarte.
-2. Zharr regarde les disques au-dessus du gong. Leurs ombres se touchent et le métal chante. Ses deux mains tiennent encore la mailloche contre sa poitrine.
+2. Le regard de Zharr monte vers les disques au-dessus du gong. Leurs ombres se rejoignent et le métal chante encore. Dans le bronze du gong se reflètent ses deux mains serrées sur la mailloche, contre sa poitrine.
 3. Il voit enfin la corde claire coincée dans le disque intérieur. Le fléau du décor l’arrache au cadre au moment où il tend le bras.
 
-**Indice au retrait du masque.** La fin de reprise a été sonnée par le décor. Les deux combattants se sont arrêtés de bonne foi.
+**Indice au retrait du masque.** Le décor a fait sonner la fin de la passe. Au signal, les deux adversaires avaient tous deux baissé leur garde.
 
 ### Enquête et dénouements
 
@@ -176,7 +176,7 @@ Les lunes séparées de face | Le contact des deux ombres | La mailloche au-dess
 
 Preuve retenue · **Le contact des deux ombres**. Un premier tintement précède le contact. La seconde vibration arrive quand les ombres se rejoignent.
 
-**2. Dissocier.** Quelle observation innocente le maître du gong ?
+**2. Dissocier.** Comment voir si Zharr a lui-même frappé le gong ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -194,9 +194,9 @@ Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le
 
 > Arik — Regardez les mains de Zharr pendant que le gong parle.
 
-**Issue 1 · Convoquer une reprise à zéro.** Les adversaires se saluent sous une lune immobilisée et commencent un nouveau compte. Souvenir inscrit au mémorial · *Jeton de reprise de Nel*.
+**Issue 1 · Ouvrir une nouvelle passe aux deux adversaires.** Nel puis son adversaire rejoignent chacun leur marque. Ils échangent le salut devant Arik, qui immobilise les lunes avant de donner le premier coup de gong. Souvenir inscrit au mémorial · *Jeton de reprise de Nel*.
 
-**Issue 2 · Inscrire un combat sans décision.** Les deux combattants déposent leurs marques côte à côte sous le gong de Zharr. Souvenir inscrit au mémorial · *Tirage des deux sceaux*.
+**Issue 2 · Laisser la passe sans vainqueur.** Les deux adversaires déposent leurs marques côte à côte sous le gong de Zharr. Arik laisse vide la place du vainqueur. Souvenir inscrit au mémorial · *Tirage des deux sceaux*.
 
 ### Mise en scène et production
 
@@ -216,23 +216,23 @@ Preuve retenue · **La corde claire du disque intérieur**. La corde soulève le
 
 **Partition sonore.** Double tintement grave puis frottement prolongé, marques visuelles au même rythme.
 
-**Prochaine scène de terrain.** Animer les deux disques à des vitesses distinctes et arrêter la répétition quand leurs ombres se touchent. Tester l’alignement sans couleur.
+**Prochaine scène de terrain.** Animer les disques, les deux tintements et le contact des ombres. Vérifier au même instant que le bronze montre les mains de Zharr tenant toujours sa mailloche contre lui. Les combattants saluent chacun depuis leur marque avant toute nouvelle passe.
 
 ## 32 · Une voix derrière le voile
 
 **The PIT · arène 076, Atrium des médiateurs** · 18 à 25 min visées en scène complète. Ancre terrain `arena-076-atrium-des-mediateurs`. Identifiant de sauvegarde `regard-32`.
 
-**Découverte.** Dans une tenture décrochée, la médiatrice retrouve le biomask de Vek, mort pendant l’effondrement d’une tribune. Deux maisons se reprochent d’avoir ordonné la reprise du duel.
+**Découverte.** Ashrei détache le biomasque de Vekhan des plis de la tribune effondrée. Les porte-voix des deux maisons se disputent encore le sens d’un cri lancé après que les combattants avaient quitté le centre.
 
-**Porteur.** Vek, interprète de l’atrium.
+**Porteur.** Vekhan, interprète de l’atrium.
 
-**Témoins et protagonistes.** Asha, médiatrice du cercle · Lek, porte-voix d’une des maisons.
+**Témoins et protagonistes.** Ashrei, médiatrice du cercle · Lek, porte-voix d’une des maisons.
 
 ### Ce que le masque a enregistré
 
 1. Une voix dit « reprenez » derrière le voile. Les deux combattants ont déjà quitté le centre.
-2. Vek tourne la tête. À l’orée de la tenture, une soigneuse montre des bandes humides. Dans le reflet du bassin, elle pointe vers deux blessés.
-3. Le pan de toile se lève et le dernier mot arrive sans écho : « souffle ». Vek entoure de ses bras un brancard au pied de la tribune qui tombe.
+2. Vekhan tourne la tête. À l’orée de la tenture, une soigneuse montre des bandes humides. Dans le reflet du bassin, elle pointe vers deux blessés.
+3. La toile se lève. Le mot « souffle » parvient enfin distinctement au masque. Une poignée de brancard tressaute dans la main de Vekhan. Il la retient quand la tribune craque.
 
 **Indice au retrait du masque.** Séparée par l’écho, la consigne de soin a été entendue comme un ordre de reprise.
 
@@ -254,7 +254,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Souffle | Armes | Place
 
-Preuve retenue · **Souffle**. La phrase complète est adressée aux blessés : « Reprenez souffle. »
+Preuve retenue · **Souffle**. Le doigt de la soigneuse désigne toujours les blessés pendant les mots « reprenez souffle ». La lame de chacun des combattants reste baissée.
 
 **3. Rendre audible.** Quel obstacle expliquerait que Lek ait perdu le dernier mot ?
 
@@ -262,13 +262,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 La hauteur de la tribune | La tenture rabattue entre les voix | Le bord poli du bassin
 
-Preuve retenue · **La tenture rabattue entre les voix**. Asha déploie la toile à nouveau. Depuis la place de Lek, la phrase est tronquée au même endroit.
+Preuve retenue · **La tenture rabattue entre les voix**. Ashrei déploie la toile à nouveau. Depuis la place de Lek, la phrase est tronquée au même endroit.
 
-> Asha — Alors reprends ta place exacte. Écoute de là.
+> Ashrei — Alors reprends ta place exacte. Écoute de là.
 
-**Issue 1 · Réunir les maisons dans l’atrium.** Elles reconnaissent ensemble la phrase entière et dédient la tribune réparée aux soigneurs. Souvenir inscrit au mémorial · *Transcription commune du souffle*.
+**Issue 1 · Réunir les maisons dans l’atrium.** À la tribune relevée, les porte-voix reprennent leurs places et répètent de bouche en bouche l’appel entier. Ils y suspendent les bandes des soigneurs. Souvenir inscrit au mémorial · *Suite des signes du souffle*.
 
-**Issue 2 · Confier l’enregistrement aux deux blessés.** Ils choisissent de témoigner à huis clos. Les maisons retirent leurs accusations devant la médiatrice. Souvenir inscrit au mémorial · *Cordon de parole d’Asha*.
+**Issue 2 · Confier l’enregistrement aux deux blessés.** Les deux blessés reconnaissent l’appel à l’abri du voile devant Ashrei. Chaque maison écoute ensuite son propre porte-voix retirer l’appel au combat. Souvenir inscrit au mémorial · *Cordon de parole d’Ashrei*.
 
 ### Mise en scène et production
 
@@ -284,7 +284,7 @@ Preuve retenue · **La tenture rabattue entre les voix**. Asha déploie la toile
 
 - Écarter la tenture de l’avant-bras
 - Montrer les blessés dans le reflet
-- Entourer le brancard au premier craquement
+- Rattraper la poignée du brancard quand la tribune craque
 
 **Partition sonore.** Phrase gauche puis droite, dernière syllabe nette après soulèvement du voile, sous-titrage par source.
 

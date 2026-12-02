@@ -61,3 +61,18 @@ test("les neuf fragments de production sont des WebP distincts", () => {
   assert.equal(new Set(fragments.map(b => b.toString("base64"))).size, 9);
   for (const data of fragments) assert.equal(data.subarray(8, 12).toString(), "WEBP");
 });
+
+test("chaque fiche de production restitue les plans, actes et issues du même porteur", () => {
+  const sectors = { homeworld: "monde-natal", earth: "terre", reserve: "reserve", ship: "vaisseau-de-clan",
+    warp: "warp", pit: "the-pit", clan: "guerre-des-clans", temple: "temple" };
+  for (const q of catalog) {
+    const doc = readFileSync(`docs/campagne/derniers-regards/${sectors[q.sector]}.md`, "utf8");
+    const number = q.id.slice(-2);
+    const section = doc.split(/^## /m).find(text => text.startsWith(number + " · " + q.title + "\n"));
+    assert.ok(section, q.id);
+    const lines = [q.id, q.owner, q.discovery, ...q.memory, q.clue, ...q.dialogue,
+      ...q.steps.flatMap(step => [step.goal, step.options.join(" | "), step.feedback]),
+      ...q.endings.flatMap(ending => [ending.action, ending.result, ending.reward]), ...q.props, ...q.animation];
+    for (const line of lines) assert.ok(section.includes(line), q.id + " · " + line);
+  }
+});

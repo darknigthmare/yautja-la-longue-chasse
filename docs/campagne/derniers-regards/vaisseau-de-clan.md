@@ -6,7 +6,7 @@ Gagner la salle indiquée dans le vaisseau de la campagne. Fermer les opération
 
 **Clan Ship · Galerie des trophées** · 17 à 24 min visées en scène complète. Ancre terrain `trophees`. Identifiant de sauvegarde `regard-19`.
 
-**Découverte.** Pendant la veillée, un crâne de vitrine émet le signal du masque de Niath. La préparatrice est morte en transit et son biomasque manque au retour de la dépouille.
+**Découverte.** Pendant la veillée de Niath, le socle d’un crâne rend sa note d’essai. Dans la fente de service, tu saisis le bord du masque coincé en biais dans deux garnitures. Derrière la cloison, plusieurs caisses demeurent fermées. Quel trophée Niath avait-elle mis à l’abri avant de mourir en transit ?
 
 **Porteur.** Niath, accordeuse de la galerie.
 
@@ -14,23 +14,23 @@ Gagner la salle indiquée dans le vaisseau de la campagne. Fermer les opération
 
 ### Ce que le masque a enregistré
 
-1. Une goutte perle sur l’étagère. Niath soulève un vieux crâne fendu et le pose sur l’étoffe d’Elya.
-2. Sous le socle, elle plie sa visière de biais entre deux garnitures de transport. Son chant d’essai garde une note vibrante et un silence bref.
-3. Elya referme une caisse cerclée de laiton. La note revient étouffée quand la caisse roule contre une cloison marquée de deux traits.
+1. Une goutte perle sur l’étagère. Niath soulève un vieux crâne fendu et le pose sur l’étoffe ouverte dans les mains d’Elya.
+2. Au bord de l’étoffe apparaît la marque du premier porteur. Niath glisse le masque rigide de biais entre deux garnitures. La garniture luisante reflète encore les mains d’Elya. La note d’essai du masque fait vibrer le socle.
+3. Dans ce reflet, Elya enveloppe le crâne dans l’étoffe et ferme une caisse cerclée de laiton. La note s’assourdit quand la caisse touche une cloison à deux traits.
 
-**Indice au retrait du masque.** Le son vient de la caisse derrière la cloison. La galerie entière résonne par l’intermédiaire du socle creux.
+**Indice au retrait du masque.** La caisse appuyée contre la cloison amortit la note du socle creux. Elya peut refaire l’essai sans déplacer la rangée de trophées.
 
 ### Enquête et dénouements
 
-> Dru — Je connais la voix de chaque support. Celui-là sonnait plus grave depuis le retour.
+> Dru — Écoute le socle vide. Il sonne encore tant que quelque chose porte sur son dos.
 
-**1. Localiser.** Au lieu de déplacer les trophées, où écouter à nouveau la note étouffée ?
+**1. Localiser.** Masque en main, où faire sonner à nouveau la note contre la cloison ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Dans le crâne remis sur étoffe | Derrière la cloison à deux traits | À la porte de la salle du conseil
 
-Preuve retenue · **Derrière la cloison à deux traits**. La cloison à deux traits est le dernier point où la caisse est venue au contact.
+Preuve retenue · **Derrière la cloison à deux traits**. Dru frappe à l’endroit du dernier contact. Le socle et la caisse lui répondent sur la même note sourde.
 
 **2. Découpler.** Quel élément suspendre pendant l’essai afin de couper la propagation du son jusqu’au crâne ?
 
@@ -38,21 +38,21 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 La barre du plafond | Le socle creux contre la cloison | Le rideau de la veillée
 
-Preuve retenue · **Le socle creux contre la cloison**. Une fois le socle suspendu, la caisse s’entend encore derrière la cloison.
+Preuve retenue · **Le socle creux contre la cloison**. Le socle suspendu se tait. Derrière la cloison, la caisse rend encore sa note sourde sous le doigt.
 
-**3. Ouvrir.** Les caisses portent trois marques d’attache. Quel contenant Elya a-t-elle fermé dans le dernier plan ?
+**3. Ouvrir.** Tu veux rendre au premier porteur le crâne qu’Elya a enveloppé. Dans quelle caisse le rechercher ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le coffre à quatre broches | La caisse cerclée de laiton | L’étui plat à corde rouge
 
-Preuve retenue · **La caisse cerclée de laiton**. Dans le reflet de la garniture, le cerclage de la dernière caisse est jaune.
+Preuve retenue · **La caisse cerclée de laiton**. Le laiton du cerclage renvoyait un éclat jaune dans la garniture. L’étoffe marquée enveloppe toujours le crâne fendu.
 
-> Elya — Elle disait que le laiton tient même quand la toile lâche.
+> Elya — Sa griffe s’accrochait dans la fente du crâne. Elle m’a fait tenir l’étoffe bien à plat.
 
-**Issue 1 · Rejoindre le masque à la dépouille.** Elya rend le biomasque à la famille pour la veillée avant le passage du convoi. Dru règle en silence le socle vide. Souvenir inscrit au mémorial · *Ruban de veille de Niath*.
+**Issue 1 · Rejoindre le masque à la dépouille.** Dru replace le crâne sur son étoffe, marque du premier porteur en vue. Elya porte le masque aux proches de Niath pour leur veillée. Souvenir inscrit au mémorial · *Ruban de veille de Niath*.
 
-**Issue 2 · Laisser une dernière note à la galerie.** La famille reprend le masque après avoir confié la note d’essai à Dru. Elle sonne une fois quand la galerie commémore Niath. Souvenir inscrit au mémorial · *Notation du chant d’essai*.
+**Issue 2 · Laisser une dernière note à la galerie.** Le crâne retrouve sa marque de chasse. Avant qu’Elya ne reprenne le masque pour la veillée, Dru en retient la note qu’il fera entendre au passage des proches de Niath. Souvenir inscrit au mémorial · *Notation du chant d’essai*.
 
 ### Mise en scène et production
 
@@ -67,36 +67,36 @@ Preuve retenue · **La caisse cerclée de laiton**. Dans le reflet de la garnitu
 
 **Animations à produire**
 
-- Suspendre le socle puis laisser décroître sa vibration
-- Déloger la visière en deux temps pour respecter son angle de transport
+- Suspendre le socle puis frapper doucement la cloison pour comparer les deux notes
+- Sortir le biomasque rigide de biais, puis déplier l’étoffe autour du crâne
 
 **Partition sonore.** Une note doublée traverse la cloison, avec un bref silence identique sur les deux enregistrements.
 
-**Prochaine scène de terrain.** Faire disparaître la résonance du socle lorsqu’on le soulève et conserver la note étouffée derrière la cloison.
+**Prochaine scène de terrain.** Faire vibrer le socle, puis étouffer la note lorsque la caisse cerclée atteint la cloison à deux traits. Tester le champ du masque rigide dans les garnitures. Le spectateur doit pouvoir suivre les mains d’Elya dans le reflet jusqu’à la fermeture de la caisse.
 
 ## 20 · La couchette vingt
 
 **Clan Ship · Baie médicale** · 20 à 28 min visées en scène complète. Ancre terrain `soins`. Identifiant de sauvegarde `regard-20`.
 
-**Découverte.** L’inventaire livre le masque de Surh avec son drap mortuaire. Sur son registre, dix-neuf blessés sont rentrés au bord. Sur la bande de sa visière, on entend vingt souffles.
+**Découverte.** Khera relève le masque de Surh sur son drap mortuaire. Dix-neuf anneaux de brancard sont suspendus au mur de la baie. Sur la bande du soigneur, un autre souffle persiste derrière le dernier rideau.
 
 **Porteur.** Surh, soigneur de bord.
 
-**Témoins et protagonistes.** Khera, aide de baie · Avo, ancien adversaire recueilli · Greffière des retours.
+**Témoins et protagonistes.** Khera, aide de baie · Avo, ancien adversaire humain recueilli · Gardienne des anneaux de retour.
 
 ### Ce que le masque a enregistré
 
-1. Le regard suit dix-neuf anneaux, chacun autour d’un brancard. Sous la dernière couchette un rideau bouge encore.
-2. Surh colle son oreille au rideau. Un blessé humain adulte écarte de lui sa lame. Surh la glisse dans un bac puis passe sa propre sangle sous les épaules du blessé.
-3. Le soigneur ferme le rideau. Son reflet pâlit dans la cuvette. La seule main qui tire encore sur sa sangle appartient au patient sans anneau.
+1. Dix-neuf brancards ont rejoint les anneaux du bord. Le dernier rouleau se coince sur la sangle de Surh. Une main humaine passe sous le rideau, tranche la sangle et libère le bras du soigneur.
+2. L’humain blessé repousse sa lame du plat de la main. Surh la dépose dans un bac. Avec le brin libre de sa propre sangle, il soulève les épaules de celui qui l’a dégagé.
+3. L’optique s’incline au ras de la couche sans anneau. Dans la cuvette polie, le reflet du rideau gonfle à chaque expiration. La main du patient garde la sangle au poignet.
 
-**Indice au retrait du masque.** Le vingtième souffle suit le rideau et une sangle dont les autres couchettes sont dépourvues. Le blessé désarmé avait reçu les soins de Surh.
+**Indice au retrait du masque.** L’entaille fraîche relie deux gestes. L’ancien adversaire a libéré le bras du soigneur, puis Surh lui a passé la même sangle sous les épaules. Khera reconnaît le nœud de Surh.
 
 ### Enquête et dénouements
 
-> Avo — J’ai déposé ma lame. Je ne savais pas que c’était la dernière chose qu’il regarderait de moi.
+> Avo mime la sangle qui serre puis le geste qui la tranche. Il ouvre la main et recule de la lame.
 
-**1. Compter.** Quel élément explique la différence entre le registre et la bande sonore ?
+**1. Compter.** D’où vient le souffle qui s’ajoute aux dix-neuf couches marquées ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -112,19 +112,19 @@ Une couverture du lot commun | Un anneau de brancard | La sangle personnelle de 
 
 Preuve retenue · **La sangle personnelle de Surh**. La sangle de Surh garde un nœud de portage différent des attaches de baie.
 
-**3. Recevoir.** Avo tend le bac qui garde la lame. Quel geste du soigneur confirme qu’Avo lui avait confié sa garde ?
+**3. Rendre la garde.** Avo montre le bac fermé. Quel geste te permet de lui rendre sa lame sans l’offrir comme prise de chasse ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Compter les anneaux au début de sa tournée | Fermer le rideau avant l’arrivée du corps | Recueillir la lame qu’Avo avait écartée
 
-Preuve retenue · **Recueillir la lame qu’Avo avait écartée**. Le dernier plan de la lame la place au fond du bac, hors des mains du patient.
+Preuve retenue · **Recueillir la lame qu’Avo avait écartée**. Surh avait rangé la lame qu’Avo lui avait confiée après l’avoir libéré. Avo reprend ce qui lui appartient.
 
-> Khera — Il t’a regardé après. Est-ce que je peux écrire ton nom ?
+> Khera — Cette fois, c’est sa main qui a tenu Surh. Laisse-lui l’anneau.
 
-**Issue 1 · Inscrire Avo parmi les retours.** Avo autorise la greffière à prononcer son nom. La liste du dernier quart de Surh compte désormais vingt vivants recueillis. Souvenir inscrit au mémorial · *Feuillet du vingtième retour*.
+**Issue 1 · Inscrire Avo parmi les retours.** Avo montre sa poitrine, dit son nom et accroche son anneau à côté de celui de Surh. Le clan entend sous quel nom celui qui a dégagé le soigneur veut être connu. Souvenir inscrit au mémorial · *Empreinte de l’anneau d’Avo*.
 
-**Issue 2 · Préserver l’identité du patient.** Le registre reçoit un vingtième anneau sans nom à la demande d’Avo. Khera rapporte à la famille de Surh la sangle qui a servi à le porter. Souvenir inscrit au mémorial · *Anneau sans inscription*.
+**Issue 2 · Préserver l’identité du patient.** Avo retourne l’anneau, face lisse en vue. Khera montre aux proches de Surh le même brin tranché qui a porté les deux adversaires. Ils laissent la face lisse. Souvenir inscrit au mémorial · *Anneau sans inscription*.
 
 ### Mise en scène et production
 
@@ -132,10 +132,10 @@ Preuve retenue · **Recueillir la lame qu’Avo avait écartée**. Le dernier pl
 
 **Accessoires à placer**
 
-- Anneaux de lit
-- Sangle de soigneur
-- Bac à lame fermé
-- Rideau de lit de fortune
+- Dix-neuf anneaux de couche
+- Sangle de Surh entaillée au rouleau
+- Bac fermé contenant la lame d’Avo
+- Rideau du lit de fortune
 
 **Animations à produire**
 
@@ -144,13 +144,13 @@ Preuve retenue · **Recueillir la lame qu’Avo avait écartée**. Le dernier pl
 
 **Partition sonore.** Souffles distincts, froissement léger du rideau et choc amorti de la lame au fond du bac.
 
-**Prochaine scène de terrain.** Prévoir dix-neuf anneaux lisibles au plan large et une couchette distincte derrière le rideau. Le joueur doit pouvoir suivre le vingtième souffle sans audio.
+**Prochaine scène de terrain.** Faire voir les dix-neuf anneaux et le rideau qui respire dans le reflet de la cuvette, son coupé. Préparer le geste d’Avo qui écarte la lame après avoir libéré Surh et le retournement de l’anneau qui lui permet de garder son nom.
 
 ## 21 · Les battements de la coque
 
 **Clan Ship · hangar, berceau d’amarrage** · 18 à 26 min visées en scène complète. Ancre terrain `hangar`. Identifiant de sauvegarde `regard-21`.
 
-**Découverte.** Un berceau rentre au hangar sans navette. Dans la mâchoire bâbord est resté le masque de Saïr, sa sangle encore nouée au crochet de visite.
+**Découverte.** Un berceau rentre au hangar sans sa navette. À bâbord, tu décroches du crochet de visite la sangle du biomasque de Saïr. La mâchoire bat encore alors que les turbines se taisent.
 
 **Porteur.** Saïr, gardienne d’amarrage.
 
@@ -158,15 +158,15 @@ Preuve retenue · **Recueillir la lame qu’Avo avait écartée**. Le dernier pl
 
 ### Ce que le masque a enregistré
 
-1. La coursive se vide. Saïr colle la tempe à la coque et les machines s’arrêtent. Trois petits coups persistent.
-2. Un gant couvert de poussière répond derrière une paroi marquée d’une lune fendue. Le berceau pivote, la lune disparaît sous le plancher.
-3. Saïr laisse glisser son masque dans la mâchoire bâbord. Au ras du sol, on voit son poing maintenir la poignée blanche tandis que le rail s’effondre.
+1. La coursive se vide. Saïr appuie le côté du masque contre la coque. Les turbines s’arrêtent. Trois coups secs passent encore dans le métal.
+2. Dans une fente de visite, un gant poussiéreux frappe la paroi à la lune fendue. Le berceau pivote. La marque passe sous le plancher et le gant disparaît avec elle.
+3. Saïr fait glisser son masque dans la mâchoire bâbord. Au ras du rail, l’objectif cadre son poing sur la poignée blanche. Le rail cède contre le rebord de l’optique.
 
-**Indice au retrait du masque.** Les coups persistent pendant le silence du moteur. Saïr entendait quelqu’un dans le berceau.
+**Indice au retrait du masque.** Le gant répond moteur coupé. Quand la lune passe sous le plancher, la personne prisonnière du berceau disparaît avec elle. Trois coups résonnent encore à cet endroit.
 
 ### Enquête et dénouements
 
-> Nem — La tôle bat encore quand tu coupes tout.
+> Nem — Écoute. Quand tu coupes la turbine, il reste trois coups.
 
 **1. Écouter.** Trouve la prise de son qui isole le survivant.
 
@@ -176,7 +176,7 @@ Le départ de turbine | Les trois coups pendant la coupure | Le souffle de Saïr
 
 Preuve retenue · **Les trois coups pendant la coupure**. Une quatrième frappe répond depuis la coque actuelle.
 
-**2. Orienter.** Remets la marque à hauteur du gant avant d’envoyer Nem.
+**2. Orienter.** Nem attend au treuil. À quelle hauteur faut-il ramener la marque du gant ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -184,19 +184,19 @@ Lever le berceau jusqu’à la lune fendue | Centrer la proue sur la passerelle 
 
 Preuve retenue · **Lever le berceau jusqu’à la lune fendue**. Une trappe de visite apparaît sous la coursive basse.
 
-**3. Relayer.** Irvak tient la trappe. Quel poste de Saïr dois-tu reprendre pour dégager l’apprenti coincé ?
+**3. Relayer.** Irvak tient la trappe tandis que Nem s’y glisse. Quel poste de Saïr reprendre pour dégager le porteur enfermé ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 La grue haute | Le poste de vol | La poignée blanche du berceau
 
-Preuve retenue · **La poignée blanche du berceau**. Nem ressort avec le survivant. Saïr a maintenu le berceau à la main jusqu’à la rupture du rail.
+Preuve retenue · **La poignée blanche du berceau**. Nem ramène le porteur à travers la trappe. Sous ton poing, la poignée a le même jeu que sur la dernière image de Saïr.
 
-> Irvak — À deux, cette fois. Elle l’a tenu seule.
+> Irvak — Saïr a tenu cette poignée seule. Prends-la, je tiens la trappe.
 
-**Issue 1 · Graver les coups dans le berceau.** La relève apprend un signal de sauvetage que le bruit des moteurs couvrait. Souvenir inscrit au mémorial · *Plaquette des trois coups*.
+**Issue 1 · Graver les coups dans le berceau.** Le porteur frappe sa réponse de l’intérieur, et la relève grave les trois coups près de la lune fendue. Les pilotes pourront reconnaître ce signal dans ce berceau. Souvenir inscrit au mémorial · *Plaquette des trois coups*.
 
-**Issue 2 · Rendre le crochet au survivant.** Le survivant le suspend à son poste et demande à former lui-même la prochaine équipe. Souvenir inscrit au mémorial · *Inscription « Veille de Saïr »*.
+**Issue 2 · Rendre le crochet au survivant.** Le porteur suspend le crochet de Saïr à portée de la trappe. Au prochain arrimage, c’est lui qui guide la main de Nem jusqu’à la poignée. Souvenir inscrit au mémorial · *Inscription « Veille de Saïr »*.
 
 ### Mise en scène et production
 
@@ -222,7 +222,7 @@ Preuve retenue · **La poignée blanche du berceau**. Nem ressort avec le surviv
 
 **Clan Ship · baie médicale et archives** · 14 à 21 min visées en scène complète. Ancre terrain `soins`. Identifiant de sauvegarde `regard-22`.
 
-**Découverte.** Une aide vide la couche d’un veilleur mort au retour d’une chasse. Son masque repose à l’envers sur une chaise trop petite pour lui.
+**Découverte.** Rhel vide la couche d’Ush, mort au retour d’une chasse. Sur la chaise de la relève, son masque repose à l’envers. Qui a tenu la porte de quarantaine entre son dernier quart et le réveil de la baie ?
 
 **Porteur.** Ush, veilleur de quarantaine.
 
@@ -230,23 +230,23 @@ Preuve retenue · **La poignée blanche du berceau**. Nem ressort avec le surviv
 
 ### Ce que le masque a enregistré
 
-1. Le filtre audio sature devant la porte des soins. Ush suit des yeux une petite main qui lui présente deux lamelles, l’une lisse et l’autre striée.
-2. La main pose la lamelle striée sous le pouce d’Ush. Ses épaules se relâchent. Derrière la vitre, un voyant passe au fixe.
-3. Au reflet de la chaise, la petite main prend le relais du veilleur. Ush ferme les yeux quand il sent deux pressions sur son poignet.
+1. Le filtre audio sature devant la porte de quarantaine. Kei s’accroupit près d’Ush, tous deux du côté propre. Elle lui présente deux lamelles, l’une lisse et l’autre striée.
+2. Kei glisse la lamelle striée sous le pouce d’Ush. Dans le verre du sas se reflète sa seconde main, qui se pose sur le verrou. Le voyant passe au fixe.
+3. De biais dans le poli de la chaise, l’optique saisit la petite main de Kei qui presse deux fois le poignet du veilleur. Les doigts d’Ush quittent le verrou. La dernière image reste tournée vers la vitre close.
 
-**Indice au retrait du masque.** Un registre sonore a omis la présence de l’aide. Sa manière de relever le veilleur reste visible.
+**Indice au retrait du masque.** L’alarme couvre les voix. Le reflet du verrou montre la main de Kei déjà en place lorsque Ush lâche prise. La strie et les deux pressions forment le signe qu’ils s’étaient donné.
 
 ### Enquête et dénouements
 
-> Rhel — J’ai signé pour lui. La seconde ligne est restée vide.
+> Rhel — Je suis arrivée après. J’aimerais savoir qui avait la main sur ce verrou.
 
-**1. Isoler.** Quel canal conserve l’échange malgré la saturation ?
+**1. Isoler.** Où retrouver l’échange des deux gardes lorsque le son sature ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le reflet sur le siège | La piste de l’alarme | Le chronomètre du sas
 
-Preuve retenue · **Le reflet sur le siège**. La main de Kei rend la garde avant l’arrêt du masque.
+Preuve retenue · **Le reflet sur le siège**. Dans le poli de la chaise, Kei prend le quart d’Ush avant qu’il lâche la garde.
 
 **2. Identifier.** Rhel présente les effets nettoyés. Choisis celui que le veilleur a reconnu sans le regarder.
 
@@ -256,23 +256,23 @@ La lamelle lisse | Le voyant portatif | La lamelle striée
 
 Preuve retenue · **La lamelle striée**. Le pouce de Kei retrouve aussitôt le relief de la relève.
 
-**3. Attester.** Rejoue le salut que Kei peut reconnaître depuis l’autre côté de la vitre.
+**3. Prendre le quart.** À côté de Kei, comment lui rendre le salut que le reflet montre sur le poignet d’Ush ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Faire clignoter la lampe trois fois | Donner deux pressions sur le poignet | Frapper la vitre du poing
 
-Preuve retenue · **Donner deux pressions sur le poignet**. Kei termine le geste et accepte de témoigner du passage de garde.
+Preuve retenue · **Donner deux pressions sur le poignet**. Kei referme la main sur la strie puis rend les deux pressions. Tu as repris son quart sans desserrer le verrou.
 
-> Kei — Mets ton poignet là. Tu comprendras.
+> Kei présente son poignet, puis les deux lamelles. Elle laisse le joueur retrouver la strie du pouce.
 
-**Issue 1 · Inscrire les deux noms.** Les archives créditent la relève complète et Kei reçoit sa première ligne de service. Souvenir inscrit au mémorial · *Fac-similé du registre corrigé*.
+**Issue 1 · Inscrire les deux noms.** Kei entaille sa marque à la suite de celle d’Ush sur le dos de la chaise. À la prochaine relève, Rhel voit qui a porté le poids du verrou cette nuit-là. Souvenir inscrit au mémorial · *Relevé des deux marques de veille*.
 
-**Issue 2 · Confier les lamelles à la baie médicale.** Kei en fait un outil de relève tactile pour les gardes épuisés. Souvenir inscrit au mémorial · *Paire de lamelles de veille*.
+**Issue 2 · Confier les lamelles à la baie médicale.** Kei tend les lamelles à deux chasseurs encore sonnés par le retour. Pouce sur la strie, ils se passent la garde dans le vacarme de la baie. Souvenir inscrit au mémorial · *Paire de lamelles de veille*.
 
 ### Mise en scène et production
 
-**Décor.** Deux espaces séparés par la vitre, reflet bas réservé à la main de l’aide.
+**Décor.** Vitre de quarantaine au fond. Du côté propre, chaise basse et verrou sont à portée l’un de l’autre. L’optique peut saisir les deux paires de mains dans le métal poli.
 
 **Accessoires à placer**
 
@@ -294,11 +294,11 @@ Preuve retenue · **Donner deux pressions sur le poignet**. Kei termine le geste
 
 **Clan Ship · salle des trophées et armurerie** · 19 à 28 min visées en scène complète. Ancre terrain `trophees`. Identifiant de sauvegarde `regard-23`.
 
-**Découverte.** Un crâne bascule de son socle et découvre le biomask de son préparateur dans une niche de service. Le mort avait demandé qu’on laisse ce socle vide.
+**Découverte.** Un crâne bascule de son socle et découvre le biomasque de Rauk dans la niche de service. Tesh, qui a veillé son corps au retour de l’atelier, demande qu’on respecte son dernier souhait et qu’on laisse ce grand socle vide.
 
 **Porteur.** Rauk, préparateur de prises.
 
-**Témoins et protagonistes.** Tesh, donatrice du trophée · Orak, peseur d’armurerie.
+**Témoins et protagonistes.** Tesh, chasseuse qui a confié sa prise à Rauk · Orak, peseur d’armurerie.
 
 ### Ce que le masque a enregistré
 
@@ -306,7 +306,7 @@ Preuve retenue · **Donner deux pressions sur le poignet**. Kei termine le geste
 2. Rauk gratte la quatrième dent. Elle roule sur l’établi en tintant comme une rondelle. Il regarde le moule de transport marqué du signe de Tesh. [Image 2](../../../public/game/last-looks/regard-23-2.webp)
 3. Un support cède. Rauk repousse du coude un petit crâne noir hors de la chute. Le grand crâne brise le socle et le champ s’éteint. [Image 3](../../../public/game/last-looks/regard-23-3.webp)
 
-**Indice au retrait du masque.** Rauk soupçonnait une pièce de transport lestée. Le petit crâne qu’il a sauvé n’a jamais été pesé.
+**Indice au retrait du masque.** La quatrième dent porte l’éclat du métal coulé. Sous le grand gabarit, le coude de Rauk a mis une prise bien plus petite à l’abri de la chute.
 
 ### Enquête et dénouements
 
@@ -330,19 +330,19 @@ Dans le moule de transport de Tesh | Sur la chaîne du socle | Dans le registre 
 
 Preuve retenue · **Dans le moule de transport de Tesh**. Le lest servait à équilibrer la caisse pendant le voyage. Le grand crâne était un gabarit.
 
-**3. Restituer.** Quelle pièce Rauk avait-il choisie pour témoigner de la chasse ?
+**3. Restituer.** Quelle pièce comparer aux encoches laissées par Tesh au retour de sa chasse ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le grand gabarit repoli | Le petit crâne noir sauvé de la chute | La dent retirée
 
-Preuve retenue · **Le petit crâne noir sauvé de la chute**. Une entaille sous le petit crâne correspond à celle du carnet de Tesh. Sa prise tenait dans une paume.
+Preuve retenue · **Le petit crâne noir sauvé de la chute**. Sous le petit crâne noir, une encoche s’ajuste à celle du bâton de piste de Tesh. C’est sa prise. Le geste du coude explique pourquoi Rauk l’a préservée.
 
-> Orak — Alors ce grand-là, qui l’a pesé ?
+> Orak fait tinter la dent de métal — J’ai déjà entendu ce son en calant tes caisses.
 
-**Issue 1 · Exposer le crâne à sa vraie taille.** Tesh accepte le petit socle et raconte comment une proie minuscule a tenu sa piste trois nuits. Souvenir inscrit au mémorial · *Cartel de la chasse des trois nuits*.
+**Issue 1 · Exposer le crâne à sa vraie taille.** Tesh suspend le petit crâne à sa hauteur, au bout de son bâton de piste. Du doigt elle suit les trois entailles des nuits passées à reprendre sa proie. Souvenir inscrit au mémorial · *Empreinte des trois nuits de piste*.
 
-**Issue 2 · Conserver le gabarit à l’armurerie.** Tesh emporte sa prise. Orak garde le lest pour former les préparateurs à vérifier les caisses. Souvenir inscrit au mémorial · *Empreinte en négatif de la dent*.
+**Issue 2 · Conserver le gabarit à l’armurerie.** Tesh reprend son crâne noir. Orak réemploie le lest à l’armurerie et fait entendre aux préparateurs le son de la dent coulée. Souvenir inscrit au mémorial · *Empreinte en négatif de la dent*.
 
 ### Mise en scène et production
 
@@ -353,6 +353,7 @@ Preuve retenue · **Le petit crâne noir sauvé de la chute**. Une entaille sous
 - Gabarit lesté à dent brillante
 - Moule gravé de Tesh
 - Petit crâne poli couleur de suie
+- Bâton de piste de Tesh, à encoche appariée
 
 **Animations à produire**
 
@@ -362,13 +363,13 @@ Preuve retenue · **Le petit crâne noir sauvé de la chute**. Une entaille sous
 
 **Partition sonore.** Grondement sourd du lest, dent métallique qui tourne puis se couche.
 
-**Prochaine scène de terrain.** Animer le démoulage de la quatrième dent et la restitution du petit crâne. La brillance doit rester localisée à la dent identifiée dans la manipulation.
+**Prochaine scène de terrain.** Animer le démoulage de la quatrième dent et la chute du grand moulage. L’éclat de forge reste sur la dent coulée. Suivre le petit crâne noir jusqu’aux mains de Tesh dans les deux issues et garder ses trois entailles visibles quand elle l’expose.
 
 ## 24 · La carte qui tremble
 
 **Clan Ship · conseil du clan, table holo** · 16 à 24 min visées en scène complète. Ancre terrain `conseil`. Identifiant de sauvegarde `regard-24`.
 
-**Découverte.** Le masque de Velh est revenu de sa dernière patrouille dans une caisse de navigation. Sur la table du conseil, sa dernière route semble traverser une constellation disparue.
+**Découverte.** Le masque de Velh est revenu de patrouille dans une caisse de navigation. Sa coque optique est éraflée. Sur la table du conseil, un point orangé entraîne la route de sa meute hors des repères connus.
 
 **Porteur.** Velh, cartographe de quart.
 
@@ -376,15 +377,15 @@ Preuve retenue · **Le petit crâne noir sauvé de la chute**. Une entaille sous
 
 ### Ce que le masque a enregistré
 
-1. Les étoiles bougent toutes ensemble quand Velh pose la paume sur la table. Une seule, orangée, reste immobile au bord de l’image.
-2. Velh relève le menton. L’étoile orangée se décale avec sa visière, devant la carte. Une éraflure prend la lumière sous son orbite gauche.
-3. La main de Velh dessine un arc autour de trois étoiles blanches et touche la balise du milieu. Le plafond tombe avant que l’envoi s’achève.
+1. Velh pose la paume sur la table. La carte pivote, mais un point orangé reste au même endroit dans le cadre de l’optique.
+2. Velh relève le menton. Les étoiles projetées glissent toutes dans le champ. Le point orangé, lui, demeure à la même distance du bord gauche. Une strie s’allume à cet endroit.
+3. L’index de Velh décrit un arc autour de trois étoiles blanches et touche la balise du milieu. Un pan du plafond tombe devant l’optique avant la fin de l’envoi.
 
-**Indice au retrait du masque.** Le point orangé appartient à la visière. La route doit être reconstruite à partir des trois repères blancs.
+**Indice au retrait du masque.** L’éraflure suit l’optique, comme on le vérifie en inclinant le masque au-dessus de la table. Pour retrouver ce que Velh cherchait à transmettre, Kir doit recaler les trois étoiles blanches.
 
 ### Enquête et dénouements
 
-> Kir — Cette étoile vient de bouger avec moi.
+> Kir incline le masque — La carte bouge sous la strie. La strie tient au verre.
 
 **1. Désigner.** Quel témoin accompagne le mouvement du casque indépendamment de la table ?
 
@@ -408,13 +409,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 La balise médiane de l’arc | La première étoile de l’arc | La régie du Clan Ship
 
-Preuve retenue · **La balise médiane de l’arc**. Le relais rend un paquet ancien. Une patrouille présumée déserte avait demandé un remorquage.
+Preuve retenue · **La balise médiane de l’arc**. Le relais restitue un appel et son repère d’émission. Une meute que l’on croyait partie a demandé un remorquage depuis son poste. Après l’appel, plus rien.
 
-> Yedra — Garde son verre. Je vais chercher ses étoiles.
+> Yedra — Garde les trois blanches sous ta griffe. Où l’a-t-il posée ?
 
-**Issue 1 · Présenter le paquet au conseil.** Les familles apprennent publiquement que la patrouille tenait encore son poste. Souvenir inscrit au mémorial · *Carte du relais des absents*.
+**Issue 1 · Présenter l’appel au conseil.** Yedra ouvre l’appel devant les pilotes assemblés. Ils replacent la marque de la meute à son dernier poste connu. La transmission s’y arrête. Souvenir inscrit au mémorial · *Carte du relais des absents*.
 
-**Issue 2 · Apporter le paquet aux familles.** Elles choisissent ensemble les noms qu’elles autorisent à rendre publics. Souvenir inscrit au mémorial · *Cachet privé des navigateurs*.
+**Issue 2 · Porter l’appel aux proches.** Les proches entendent d’abord les voix dans la coursive des couchettes. Chacun peut faire résonner une seconde fois la voix qu’il reconnaît. Ils gardent le relevé parmi eux. Souvenir inscrit au mémorial · *Empreinte privée du repère de Velh*.
 
 ### Mise en scène et production
 
@@ -434,4 +435,4 @@ Preuve retenue · **La balise médiane de l’arc**. Le relais rend un paquet an
 
 **Partition sonore.** Grésillement fixe du verre, trois notes montantes lorsque la carte se recale.
 
-**Prochaine scène de terrain.** Animer séparément le bougé du plateau et les trois étoiles de référence. La projection de la balise doit conserver sa place quand on immobilise la table.
+**Prochaine scène de terrain.** Au mouvement de la table, puis de la tête de Velh, suivre les trois étoiles du plan de carte. Le point orangé doit rester à la même distance du bord gauche de la visière. Ne faire entendre les voix de la meute qu’après le rappel du relais médian.

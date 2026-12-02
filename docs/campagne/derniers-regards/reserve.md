@@ -6,23 +6,23 @@ Atteindre le milieu du secteur de la grande traque. Au signal de biomasque, ouvr
 
 **Vharuun · Jungle des Parachutes** · 19 à 28 min visées en scène complète. Ancre terrain `Jungle des Parachutes`. Identifiant de sauvegarde `regard-11`.
 
-**Découverte.** Une voile de parachute est nouée autour d’un mort yautja. La sangle accolée au masque a été réparée avec du fil humain. Les surveillants pensent avoir retrouvé un piège.
+**Découverte.** Une voile entoure le corps de Valek. Son second Urkev a trouvé du fil humain dans le harnais et croit que quelqu’un a préparé sa chute. Avant qu’il ne suive les traces de la couturière, tu détaches le masque resté au mort.
 
 **Porteur.** Valek, surveillant de largage.
 
-**Témoins et protagonistes.** Maï, couturière parmi les captifs · Urkev, second surveillant.
+**Témoins et protagonistes.** Maï, couturière parmi les captifs adultes · Urkev, second yautja de Valek.
 
 ### Ce que le masque a enregistré
 
 1. Le regard de Valek oscille entre deux voiles. Trois coutures rouges barrent celle suspendue à l’envers.
-2. Une humaine monte jusqu’à lui, sort une aiguille de sa manche et referme la sangle de son harnais. Un grain de pluie reste pris dans la boucle.
-3. Valek jette son paquet à la femme. Un mousqueton ouvert décroche sa propre voile. Elle reste à la branche et crie son nom.
+2. La femme noue sa propre suspente à la branche. Puis elle se hisse au niveau de Valek et reprend sa sangle avec le fil de sa manche. Trois points rouges se tendent dans le champ du masque.
+3. Valek pousse vers elle un paquet ouvert. Une ration humaine en dépasse. La femme tend les bras. À l’autre épaule de Valek, un mousqueton s’ouvre. La branche monte au-dessus de la visière et le cri de la femme s’éloigne.
 
 **Indice au retrait du masque.** Trois coutures retiennent du tissu encore sous tension. Le mousqueton ouvert appartient à une autre suspente.
 
 ### Enquête et dénouements
 
-> Maï — J’avais du fil pour un côté. Il m’a dit de remonter avec le reste.
+> Maï, aux captifs en contrebas — Le fil a tenu. C’est l’autre côté que j’ai entendu lâcher.
 
 **1. Inspecter.** Quelle voile a effectivement retenu du poids après la couture ?
 
@@ -40,7 +40,7 @@ Au sommet derrière Valek | Sur le promontoire voisin | Sur les branches sous sa
 
 Preuve retenue · **Sur les branches sous sa position**. La verticale du paquet rencontre la branche juste en dessous de la voile.
 
-**3. Exempter.** Maï rapporte la pièce tombée dans le paquet. Quel élément expliquerait la chute malgré la réparation ?
+**3. Éprouver.** Maï déplie la toile du paquet pour reprendre ses vivres. Une pièce roule dans le pli. Laquelle permet à Urkev de comprendre pourquoi son chef est tombé ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -48,11 +48,11 @@ Le dé de couture de Maï | Une chute de fil rouge | Le mousqueton ouvert de l�
 
 Preuve retenue · **Le mousqueton ouvert de l’autre suspente**. Le crochet de l’autre suspente est ouvert alors que la reprise textile tient encore.
 
-> Urkev — Maintenant je vois lequel des deux a lâché.
+> Urkev — Elle pouvait descendre sans lui. Regarde où elle a noué sa corde avant de remonter.
 
-**Issue 1 · Rendre le paquet à Maï.** Le surveillant laisse à Maï les vivres confiés par Valek. Son nom figure sur la déposition qui la disculpe. Souvenir inscrit au mémorial · *Reçu marqué de trois points*.
+**Issue 1 · Rendre le paquet à Maï.** Tu déposes le paquet au pied de l’arbre et laisses Maï le reprendre. Urkev voit les trois points porter encore le poids du harnais. Il tourne le dos à la piste de la couturière et rentre avec le masque et le corps de Valek. Souvenir inscrit au mémorial · *Trois points rouges du harnais*.
 
-**Issue 2 · Remettre la voile au surveillant.** Urkev recoud la voile à côté de Maï. Chaque nouveau largage commence par le contrôle des deux suspentes. Souvenir inscrit au mémorial · *Chute de voile contresignée*.
+**Issue 2 · Remettre la voile au surveillant.** Urkev étend la voile entre les racines. Maï lui montre le pli qui reste ferme sous la charge, puis repart avec son fil. Vous remontez Valek dans sa voile, le masque contre sa poitrine. Au prochain largage, Urkev remplace le crochet et éprouve les deux suspentes. Souvenir inscrit au mémorial · *Chute de la voile aux trois points*.
 
 ### Mise en scène et production
 
@@ -78,11 +78,11 @@ Preuve retenue · **Le mousqueton ouvert de l’autre suspente**. Le crochet de 
 
 **Avar’Kesh · Écluses Envahies** · 20 à 29 min visées en scène complète. Ancre terrain `Écluses Envahies`. Identifiant de sauvegarde `regard-12`.
 
-**Découverte.** Une grille retient le masque de Vassa à hauteur d’épaule. À travers la vanne on distingue un groupe de captifs qui, chaque soir, revient au même endroit.
+**Découverte.** Dans le passage qu’empruntent les petits du troupeau, une grille retient le masque de Vassa. Depuis son départ, Rhul maintient la barrière fermée. Sur chaque berge, un adulte répond au cri d’un jeune de l’autre côté. Les captifs d’aval reviennent dès qu’ils les entendent.
 
-**Porteur.** Vassa, conductrice d’enclos.
+**Porteur.** Vassa, gardienne yautja des brouteurs de l’enclos.
 
-**Témoins et protagonistes.** Zéren, évadée adulte · Rhul, gardien d’aval · Troupeau de brouteurs déplacés.
+**Témoins et protagonistes.** Zéren, évadée adulte qui connaît le gué · Rhul, gardien yautja d’aval · Troupeau de brouteurs déplacés.
 
 ### Ce que le masque a enregistré
 
@@ -90,11 +90,11 @@ Preuve retenue · **Le mousqueton ouvert de l’autre suspente**. Le crochet de 
 2. Vassa pousse un petit brouteur vers la berge. Tous les adultes suivent son cri entre deux dalles pâles.
 3. La tête de Vassa heurte la grille. Son dernier regard suit la main de Zéren qui rattrape le petit. Le groupe s’immobilise hors d’eau.
 
-**Indice au retrait du masque.** Le gué entre les deux dalles émerge quand la grille d’évacuation s’ouvre. Le groupe attend d’y réunir le troupeau divisé.
+**Indice au retrait du masque.** À l’ouverture de la grille, l’eau se retire entre les deux dalles. Dans le masque de Vassa, le troupeau suit le cri du petit. Sur la berge, Zéren répète le geste qui l’a retenu.
 
 ### Enquête et dénouements
 
-> Zéren — Tous les soirs ils attendent qu’on leur rende cette rive.
+> Zéren, aux autres évadés — Attendez que le petit me suive. Si les adultes le voient, ils sortiront de l’eau.
 
 **1. Observer.** À quel signal relever le passage sur la berge ?
 
@@ -120,11 +120,11 @@ Zéren, la main tendue sur la berge | Le guetteur de la palissade | Le gardien e
 
 Preuve retenue · **Zéren, la main tendue sur la berge**. Le jeune brouteur revient vers la main qu’il reconnaît.
 
-> Rhul — J’ouvrais pour compter les captifs. Elle ouvrait aussi pour eux.
+> Rhul — Vassa conduisait leurs petits par ce gué. J’ai fermé son passage sans regarder la rive.
 
-**Issue 1 · Confier le passage à Zéren.** Les captifs ont voix au tour d’eau. Le troupeau franchit les dalles au signal de Zéren, qui redonne le masque à Rhul. Souvenir inscrit au mémorial · *Jalon gravé des deux rives*.
+**Issue 1 · Confier le passage à Zéren.** Rhul lève la barrière à la main levée de Zéren. Le troupeau suit son jeune et les évadés passent dans son sillage, jusqu’à l’autre rive. Au retour de l’eau, Rhul emporte le masque et laisse sur place le jalon qui marque leur passage. Souvenir inscrit au mémorial · *Jalon gravé des deux rives*.
 
-**Issue 2 · Laisser le gué au troupeau.** Rhul replie les barrières aux heures de décrue. Zéren et les adultes disposent d’un autre retour par la passerelle. Souvenir inscrit au mémorial · *Fragment de barrière déclassée*.
+**Issue 2 · Laisser le gué au troupeau.** Rhul réserve les dalles découvertes aux brouteurs et replie la barrière avant leur passage. Zéren fait monter les siens sur la passerelle libérée. Le gardien reprend le masque de Vassa quand le gué se vide. Souvenir inscrit au mémorial · *Fragment de barrière déclassée*.
 
 ### Mise en scène et production
 
@@ -143,39 +143,39 @@ Preuve retenue · **Zéren, la main tendue sur la berge**. Le jeune brouteur rev
 
 **Partition sonore.** Rumeur de grille avant la baisse du courant et deux appels de timbre différent entre jeune et adultes.
 
-**Prochaine scène de terrain.** Synchroniser l’ouverture de l’écluse avec la baisse de l’eau et le dégagement des dalles, puis faire franchir le gué au jeune avant les adultes.
+**Prochaine scène de terrain.** Synchroniser la baisse de l’eau et le passage du jeune brouteur entre les deux dalles, les adultes à sa suite. Prévoir le croisement distinct des évadés dans le sillage du troupeau ou sur la passerelle, selon l’issue.
 
 ## 13 · Les deux rives d’une dette
 
 **Khar-Duun · Chantier des Arches** · 24 à 35 min visées en scène complète. Ancre terrain `Chantier des Arches`. Identifiant de sauvegarde `regard-13`.
 
-**Découverte.** Le masque de Tharek pend au milieu d’une arche, attaché par deux cordes de couleurs différentes. Chaque rive soutient qu’il a scellé sa sentence chez elle.
+**Découverte.** À Khar-Duun, deux groupes ont arrêté leurs charges de part et d’autre de l’arche. Entre eux pend le masque de Tharek, le chasseur qui avait promis de tenir le passage tant qu’un porteur s’y trouverait encore. À quel moment a-t-il pu lâcher la corde ?
 
-**Porteur.** Tharek, arbitre de caravane.
+**Porteur.** Tharek, garant yautja du passage de la caravane.
 
-**Témoins et protagonistes.** Esmé, porte-parole des caravaniers · Buren, représentant des mineurs évadés.
+**Témoins et protagonistes.** Esmé, porte-parole des caravaniers · Buren, porte-parole des mineurs évadés.
 
 ### Ce que le masque a enregistré
 
-1. Tharek fixe une corde sombre à un reçu de minerai, puis une corde claire à une gourde vide. Chacune retourne vers sa rive.
+1. Tharek noue une corde sombre à une plaquette de minerai. Buren la reçoit sur sa rive. À la corde claire pend une gourde vide. Esmé la lève en retour, puis fait signe aux porteurs de s’approcher.
 2. Esmé tend une pierre de poids. Buren en pose une deuxième. Les deux montent ensemble quand la balance gagne son cran central.
-3. Le contrepoids se disloque. Tharek le retient jusqu’au passage des deux derniers porteurs. Son masque demeure entre les deux nœuds.
+3. Le contrepoids se disloque. Tharek le retient jusqu’au passage des deux derniers porteurs. Ses doigts glissent hors du champ. Les deux nœuds restent de part et d’autre de l’image tandis que les pas s’éloignent.
 
 **Indice au retrait du masque.** Les deux cordes ont des fonctions différentes. Le cran central et les deux pierres enregistrent l’accord conjoint des rives.
 
 ### Enquête et dénouements
 
-> Esmé — Il m’a rendu la gourde avant de prendre mon poids.
+> Esmé, aux porteurs — Il a tenu la corde. Là, regarde, on distingue encore l’empreinte de ses doigts.
 
-**1. Séparer.** Quel élément restituer d’abord aux mineurs qui demandent leur bordereau ?
+**1. Séparer.** Buren tend une main rugueuse de minerai et désigne la corde sombre. Quel gage Tharek lui a-t-il rendu avant d’ouvrir la voie ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-La gourde de la corde claire | Le reçu pris à la corde sombre | Le pivot de la balance
+La gourde de la corde claire | La plaquette prise à la corde sombre | Le pivot de la balance
 
-Preuve retenue · **Le reçu pris à la corde sombre**. Le bordereau porte une fibre sombre en dessous du nœud.
+Preuve retenue · **La plaquette prise à la corde sombre**. Dans le masque, le pouce du mineur laisse sur la corde un dépôt du même minerai.
 
-**2. Équilibrer.** Les deux témoins réclament la dernière position consentie. Quelle disposition reproduire ?
+**2. Équilibrer.** Les cordes sont de nouveau près du sol. Comment redresser le passage jusqu’au cran auquel les deux porteurs ont pu s’engager ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -183,19 +183,19 @@ Le bras de balance plaqué au sol | Une pierre de chaque côté au cran central 
 
 Preuve retenue · **Une pierre de chaque côté au cran central**. Les marques d’appui du cran central s’alignent quand les deux poids se font face.
 
-**3. Arbitrer.** Les deux derniers porteurs ont traversé après l’accord. Que marquer sur le duplicata ?
+**3. Attester.** Des nœuds marquent le passage des porteurs sur le bout de corde de Tharek. Que peux-tu attester de ses deux derniers nœuds ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le droit de passage d’un seul porteur | Deux passages acquittés au même cran | Une dette entière à charge des mineurs
+Le passage d’un seul porteur | Deux passages au même cran d’équilibre | Une dette entière à charge des mineurs
 
-Preuve retenue · **Deux passages acquittés au même cran**. Les deux derniers porteurs sont entrés dans le champ après l’équilibre de la balance.
+Preuve retenue · **Deux passages au même cran d’équilibre**. La balance tient encore sur le cran quand les deux derniers porteurs traversent le champ du masque.
 
-> Buren — Il m’a rendu le reçu aussi. J’ai cru des années que c’était sa dernière parole.
+> Buren, à Esmé — La prochaine fois, je prendrai ce côté. D’ici, je te vois quand tu lèves le poids.
 
-**Issue 1 · Lier les deux reçus.** Les deux rives confient leurs originaux à une même sacoche. Esmé et Buren en gardent chacun une clef. Souvenir inscrit au mémorial · *Double reçu de l’arche*.
+**Issue 1 · Lier les deux marques de passage.** Tu noues les deux marques de passage ensemble et reprends le masque de Tharek. Esmé et Buren ferment chacun un côté de la même sacoche. Ils auront besoin l’un de l’autre pour la rouvrir à la prochaine traversée. Souvenir inscrit au mémorial · *Double marque de l’arche*.
 
-**Issue 2 · Partager le contrepoids.** Chaque rive reçoit un morceau ajustable à l’autre. Seule la réunion des deux pièces permet de réviser l’accord de Tharek. Souvenir inscrit au mémorial · *Empreinte du contrepoids partagé*.
+**Issue 2 · Partager le contrepoids.** Tu rapportes le masque et laisses à chaque rive une moitié du contrepoids. Esmé et Buren doivent à nouveau rapprocher les deux morceaux avant de donner le passage ensemble. Le geste de Tharek peut lui survivre. Souvenir inscrit au mémorial · *Empreinte du contrepoids partagé*.
 
 ### Mise en scène et production
 
@@ -203,7 +203,7 @@ Preuve retenue · **Deux passages acquittés au même cran**. Les deux derniers 
 
 **Accessoires à placer**
 
-- Reçu pris à la drisse
+- Plaquette de minerai prise à la drisse
 - Gourde vide
 - Balance à cran central
 - Deux poids gravés
@@ -221,23 +221,23 @@ Preuve retenue · **Deux passages acquittés au même cran**. Les deux derniers 
 
 **Iskhel · Lac de Verre Noir** · 22 à 31 min visées en scène complète. Ancre terrain `Lac de Verre Noir`. Identifiant de sauvegarde `regard-14`.
 
-**Découverte.** Sous la glace noire, une silhouette avance encore dans la visière de Shor. Le masque, figé dans une bouée, tourne lentement au rythme d’un vieux treuil.
+**Découverte.** Le masque de Shor tourne dans une bouée au bord du brise-glace. Sous la surface, la même épaule apparaît en trois endroits à la fois. Khebb s’apprête à envoyer trois des siens sous la glace. Tu prends la bouée avant qu’ils quittent la rive.
 
 **Porteur.** Shor, guide de récupération.
 
-**Témoins et protagonistes.** Erna, mécanicienne du brise-glace · Khebb, veilleur du lac.
+**Témoins et protagonistes.** Erna, mécanicienne du brise-glace de la réserve · Khebb, veilleur yautja du lac.
 
 ### Ce que le masque a enregistré
 
 1. Trois silhouettes descendent sous la surface. Elles ont exactement la même fente d’épaule et bougent d’un seul geste.
 2. Shor tourne le visage. Une seule trace de crampon raye la neige, là où les trois images se rapprochent.
-3. Dans le dernier plan, trois éclats font un seul tour avec le galet fendu du treuil. Une main vivante donne deux tractions irrégulières près de l’étrave.
+3. Shor glisse la visière dans l’anneau de la bouée. Désormais au ras de l’eau, l’objectif saisit trois éclats qui tournent avec le galet fendu. Près de l’étrave, des doigts gantés donnent au cordage deux tractions hors du rythme.
 
 **Indice au retrait du masque.** La glace multiplie les reflets. La traction qui échappe au rythme mécanique vient de quelqu’un accroché sous l’étrave.
 
 ### Enquête et dénouements
 
-> Khebb — J’ai compté trois corps. J’ai déjà appelé trois familles.
+> Khebb — Trois épaules sous la glace. Fallait-il lancer mes trois plongeurs ?
 
 **1. Dénombrer.** Sur quoi fonder le nombre de personnes passées en surface ?
 
@@ -263,11 +263,11 @@ Le bruit de la cloche de quai | Le rythme permanent du treuil | Deux tractions s
 
 Preuve retenue · **Deux tractions suivies d’une pause**. La main attend un retour avant de tirer de nouveau.
 
-> Shor — Alors donne-moi le relais. Elles entendront ma voix toutes les trois.
+> Shor — Regarde l’accroc sur mon épaule. Maintenant tourne la bouée. Compte encore.
 
-**Issue 1 · Ramener Shor à quai.** Shor sort du coffre d’étrave où il avait trouvé de l’air. Le veilleur efface trois silhouettes de sa liste et inscrit un retour. Souvenir inscrit au mémorial · *Relevé corrigé du lac*.
+**Issue 1 · Ramener Shor à quai.** Tu ramènes Shor au quai avec son masque. Khebb rappelle les plongeurs qui se préparaient à suivre trois pistes. Shor prend le cordage et leur fait retrouver son unique trace sous les trois reflets. Souvenir inscrit au mémorial · *Trace unique du lac*.
 
-**Issue 2 · Accompagner Erna jusqu’au refuge.** Shor embarque au chaud et confie sa bouée à Erna. Elle en marque les reflets pour que son équipage sache les reconnaître. Souvenir inscrit au mémorial · *Médaillon du galet fendu*.
+**Issue 2 · Accompagner Erna jusqu’au refuge.** Shor récupère son masque et remonte à bord. Tu accompagnes le brise-glace d’Erna au refuge. Sur sa bouée de travail, la mécanicienne entaille trois repères et fait pivoter le galet devant son équipage. Souvenir inscrit au mémorial · *Médaillon du galet fendu*.
 
 ### Mise en scène et production
 
@@ -285,7 +285,7 @@ Preuve retenue · **Deux tractions suivies d’une pause**. La main attend un re
 - Caler les trois silhouettes sur un même mouvement et les réunir en pivotant le masque
 - Des doigts émergent du coffre avec le cordage toujours en main
 
-**Partition sonore.** Cycle mécanique constant, deux secousses humaines asymétriques. Sous-titres distincts pour les deux rythmes.
+**Partition sonore.** Cycle mécanique constant, deux secousses irrégulières du cordage. Sous-titres distincts pour les deux rythmes.
 
 **Prochaine scène de terrain.** Produire trois facettes qui reflètent une seule silhouette. Vérifier que la piste unique et le galet du treuil restent dénombrables au premier plan.
 
@@ -293,23 +293,23 @@ Preuve retenue · **Deux tractions suivies d’une pause**. La main attend un re
 
 **Vharuun · Camp des Trophées** · 25 à 36 min visées en scène complète. Ancre terrain `Camp des Trophées`. Identifiant de sauvegarde `regard-15`.
 
-**Découverte.** Une corde lâche et fait tomber un biomasque dans tes mains. Le support de Keleth a été vidé, mais le crâne qui s’y trouvait vient d’être présenté comme la prise d’un autre.
+**Découverte.** Une corde cède au camp de Vharuun. Tu rattrapes le biomasque de Keleth au pied d’un crochet vide. Plus loin, Thess lève un crâne et montre la brèche que son crochet aurait ouverte pendant sa chasse.
 
 **Porteur.** Keleth, juge des prises.
 
-**Témoins et protagonistes.** Thess, chasseur au crochet de cuivre · Neri, préparatrice humaine captive · Porteur de la prise.
+**Témoins et protagonistes.** Thess, chasseur au crochet de cuivre · Neri, humaine captive affectée à la préparation des prises · Porteur de la prise, présent à son premier accrochage.
 
 ### Ce que le masque a enregistré
 
-1. Un crochet de cuivre entre dans le champ. Son ombre sur la nuque du crâne reproduit exactement la brèche que Thess appelle sa marque de duel.
-2. Keleth pivote vers le porteur. Sous la brèche il n’y a qu’une vieille couche de résine sèche. Une ligne d’emballage récente entoure tout le crâne.
-3. La caméra est arrachée du support. Ses dernières images montrent Neri recopiant le numéro du crochet sur une plaquette. Une botte broie le support puis le noir tombe.
+1. Le cuivre du crochet remplit une vieille brèche du crâne. À quelques doigts du métal, la résine a déjà durci sur le bord cassé.
+2. Keleth tourne le crâne. Une fibre de l’emballage neuf se détache de la résine intacte. Le reflet de la lame de préparation montre Neri pressant une plaquette souple contre le talon du crochet.
+3. Le porteur incline le crochet. Deux entailles courtes et une longue apparaissent sous le talon. L’optique tombe contre le pied du support. Une botte brise le bois dans le champ.
 
-**Indice au retrait du masque.** La brèche et la marque de duel sont une seule blessure ancienne. La couche de résine et le registre de Neri permettent de restituer la provenance de la prise.
+**Indice au retrait du masque.** Si Thess avait ouvert la brèche aujourd’hui, son crochet aurait cassé le joint de résine. Neri a gardé l’empreinte de l’attache dont elle a autrefois déposé le crâne.
 
 ### Enquête et dénouements
 
-> Neri — C’est moi qui réparais les fentes. Je reconnais mon mélange.
+> Neri retourne sa plaquette. Elle pose un doigt sur le bord de la résine, puis sur les mêmes trois entailles.
 
 **1. Dater.** Quelle trace était déjà sèche avant l’emballage de la prise ?
 
@@ -319,27 +319,27 @@ La résine sous la brèche | La ligne d’emballage récente | La poussière du 
 
 Preuve retenue · **La résine sous la brèche**. La résine remplit déjà la brèche sous les fibres récentes du paquet.
 
-**2. Recouper.** Neri présente trois fiches. Laquelle attache cette prise au registre antérieur ?
+**2. Ajuster.** Neri présente ce qu’elle a gardé du premier accrochage. Quelle pièce s’ajuste au talon de l’ancien crochet ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-Le numéro du crochet copié sur la plaquette | La couleur du paquet | Le nombre de bottes du groupe
+L’empreinte des trois entailles | La toile du dernier paquet | Une écharde du support brisé
 
-Preuve retenue · **Le numéro du crochet copié sur la plaquette**. Neri a recopié les mêmes chiffres que ceux qui se trouvent sous le crochet.
+Preuve retenue · **L’empreinte des trois entailles**. Le relief épouse le talon dans une seule position. Le premier porteur reconnaît la prise qu’il avait accrochée.
 
-**3. Distinguer.** Le masque a cessé d’enregistrer au coup de botte. Quel fait peut-on reprocher à Thess devant témoins ?
+**3. Distinguer.** Avant de laisser Thess suspendre le crâne, que peut-on réellement contester ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
-L’attribution d’une prise ancienne sous une fausse marque | La mort de Keleth hors champ | La disparition de toute la réserve
+La brèche ancienne qu’il revendique comme marque de son duel | La mort de Keleth après la chute de l’optique | L’issue de toutes ses autres chasses
 
-Preuve retenue · **L’attribution d’une prise ancienne sous une fausse marque**. Le registre permet de contester la revendication. La piste de Keleth s’interrompt au coup de botte.
+Preuve retenue · **La brèche ancienne qu’il revendique comme marque de son duel**. Le joint ancien et l’empreinte défont cette revendication. Le sort de Keleth reste inconnu.
 
-> Thess — Lis le numéro devant eux si tu crois encore à cette ligne.
+> Thess abaisse son crochet devant le porteur. La vieille résine tient toujours.
 
-**Issue 1 · Restituer au porteur d’origine.** Neri et le porteur présentent le registre au conseil de la réserve. Le nom d’origine reprend place sous la prise en attendant l’enquête sur Keleth. Souvenir inscrit au mémorial · *Copie du registre de provenance*.
+**Issue 1 · Restituer au porteur d’origine.** Le premier porteur remboîte le crâne sur son crochet. Thess décroche sa griffe. Neri garde l’original de son empreinte. Souvenir inscrit au mémorial · *Empreinte de l’ancienne attache*.
 
-**Issue 2 · Retirer la prise du camp.** Le crochet et le crâne restent ensemble sous garde. Thess perd sa revendication et Neri conserve la seule copie du numéro. Souvenir inscrit au mémorial · *Plaquette au numéro du crochet*.
+**Issue 2 · Retirer la prise du camp.** Tu décroches le crâne avec son crochet et les rends à la réserve de la meute. Aucun chasseur ne le porte à sa ceinture. Neri serre sa plaquette dans sa paume. Souvenir inscrit au mémorial · *Plaquette aux trois entailles*.
 
 ### Mise en scène et production
 
@@ -347,16 +347,16 @@ Preuve retenue · **L’attribution d’une prise ancienne sous une fausse marqu
 
 **Accessoires à placer**
 
-- Crochet de cuivre numéroté
-- Plaquette en résine
-- Crâne à ligne d’emballage
+- Crochet de cuivre à trois entailles
+- Empreinte souple de l’ancien crochet
+- Crâne jointoyé à la résine
 - Support fendu
 
 **Animations à produire**
 
-- Décaler l’ombre du crochet sur la brèche à mesure qu’on l’approche
-- Raccrocher le trophée à deux avant de replacer son cartouche
+- Approcher le crochet sans entamer le vieux joint
+- Faire coïncider le relief sous le crochet et les trois entailles retournées dans l’empreinte
 
 **Partition sonore.** Grincement du crochet en rotation et bruit sec de botte qui clôt le dernier plan.
 
-**Prochaine scène de terrain.** Conserver le défaut de la brèche et le numéro du crochet entre la paillasse, la mémoire et le support de présentation.
+**Prochaine scène de terrain.** Reporter les deux entailles courtes et la longue sur le talon du crochet. Retourner l’empreinte de Neri devant le joint ancien au moment de l’ajuster. Vérifier que seule une orientation ferme le relief et que la vieille résine reste intacte.

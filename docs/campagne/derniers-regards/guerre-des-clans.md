@@ -6,7 +6,7 @@
 
 **Korthas · Canyon des Deux Balises, refuge des porteurs** · 24 à 34 min visées en scène complète. Ancre terrain `CON-T09`. Identifiant de sauvegarde `regard-33`.
 
-**Découverte.** À la jonction de caravane, une porteuse te remet le biomask de son chef, mort sous un chargement. Le conseil impute la disparition d’un convoi à la faction qui tenait le passage.
+**Découverte.** Selka apporte au passage le biomasque de Thorr, chef de ses porteurs. La seconde balise a vu passer des caisses vides. Ceux qui les attendaient s’en prennent aux gardiens du canyon.
 
 **Porteur.** Thorr, chef de portage.
 
@@ -15,10 +15,10 @@
 ### Ce que le masque a enregistré
 
 1. La première balise éclaire un convoi haut. Chaque caisse projette en revanche deux ombres étroites de pieds nus.
-2. La seconde balise révèle des nattes nouées sous les caisses vides. Thorr touche deux fois la natte du milieu ; trois petites mains répondent.
+2. Sous les caisses creuses pendent des nattes nouées. Les griffes de Thorr touchent deux fois celle du milieu. Trois petits doigts dépassent du bord et tapent en retour.
 3. Son regard s’abaisse vers une porte basse frappée de deux encoches, à hauteur du refuge. Un longeron se brise. Le convoi vide franchit la lumière sans lui.
 
-**Indice au retrait du masque.** Des familles se déplaçaient à l’abri des porteurs. Ce que le registre juge perdu est la fausse cargaison.
+**Indice au retrait du masque.** Les porteurs acheminaient des familles à couvert sous les caisses. Le chargement vide pouvait poursuivre sa route une fois les nattes détachées.
 
 ### Enquête et dénouements
 
@@ -30,7 +30,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le sceau du chef | Les nattes nouées sous les caisses | La plaque de pesée
 
-Preuve retenue · **Les nattes nouées sous les caisses**. Selka reconnaît l’attache qu’elle avait confectionnée pour de petits poignets.
+Preuve retenue · **Les nattes nouées sous les caisses**. Selka glisse son poignet dans une boucle. Sous la caisse creuse, les petits pouvaient s’y tenir pendant les cahots.
 
 **2. Frapper.** Quel signe doit recevoir la natte centrale pour répondre ?
 
@@ -46,13 +46,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Porte basse à deux encoches | Porte du dépôt supérieur | Rampe de la première balise
 
-Preuve retenue · **Porte basse à deux encoches**. Les familles sont déjà à l’abri derrière cette porte. Varr peut rendre compte du passage sans changer le contrôle du canyon.
+Preuve retenue · **Porte basse à deux encoches**. Selka retrouve les familles après les deux encoches. Varr tient encore la balise. Tu peux lui rendre compte de ce qui a traversé sans révéler la porte basse.
 
-> Selka — Compte-les vivants. Pour les noms, tu nous demanderas.
+> Selka — Ces nattes ont traversé sur nos dos. Nos petits y tenaient encore.
 
-**Issue 1 · Remettre un manifeste sans les noms.** Varr enregistre le passage des familles et préserve leur anonymat. Le faux chargement est rayé des pertes. Souvenir inscrit au mémorial · *Duplicata du manifeste anonyme*.
+**Issue 1 · Donner à Varr le compte des nattes.** Varr ajoute au passage des caisses une encoche par natte portée. Il rend aux gardiens du canyon leur sceau. Les noms des familles restent auprès de Selka. Souvenir inscrit au mémorial · *Empreinte du compte des nattes*.
 
-**Issue 2 · Laisser les porteurs témoigner.** Selka choisit des adultes volontaires pour une audience. Les enfants gardent leur refuge hors des cartes publiques. Souvenir inscrit au mémorial · *Tresse des porteurs témoins*.
+**Issue 2 · Donner la parole aux porteurs devant la balise.** Selka et les porteurs qui le désirent montrent comment ils détachaient les nattes. Le conseil reconnaît leur passage. Les enfants restent à couvert et l’emplacement du refuge reste aux porteurs. Souvenir inscrit au mémorial · *Tresse des porteurs témoins*.
 
 ### Mise en scène et production
 
@@ -68,17 +68,17 @@ Preuve retenue · **Porte basse à deux encoches**. Les familles sont déjà à 
 
 - Marcher au pas court sous la caisse
 - Répondre avec trois petits doigts
-- Détacher les porteurs à hauteur de porte
+- Détacher les nattes des caisses à hauteur de porte
 
 **Partition sonore.** Grincements du convoi, deux frappes puis trois ongles sur os.
 
-**Prochaine scène de terrain.** Évider la caisse et rendre les nattes visibles en contre-plongée. La porte basse doit se reconnaître à ses deux encoches pendant le portage.
+**Prochaine scène de terrain.** Évider les caisses pour laisser voir les nattes et les deux encoches à hauteur de porteur. Au retour, cadrer les encoches de compte sur la balise de Varr ou la démonstration de Selka avec les nattes. Garder la porte du refuge hors du champ de ceux qui gardent le canyon.
 
 ## 34 · L’eau jusqu’au genou
 
 **Korthas · Jardin des Citernes, canal de délestage** · 17 à 26 min visées en scène complète. Ancre terrain `CON-T20`. Identifiant de sauvegarde `regard-34`.
 
-**Découverte.** Dans le limon de la pompe, un jardinier trouve le masque d’Orren, accusée d’avoir détourné l’eau du clan adverse. Une marque de boue reste bien plus haut sur le mur que sur le masque.
+**Découverte.** Mel trouve le masque d’Orren près de la pompe. En aval, on se souvient de la gardienne qui ferma l’eau en pleine crue. Le limon de sa visière n’atteint pourtant pas l’ancien trait sur le mur.
 
 **Porteur.** Orren, gardienne de citerne.
 
@@ -86,15 +86,15 @@ Preuve retenue · **Porte basse à deux encoches**. Les familles sont déjà à 
 
 ### Ce que le masque a enregistré
 
-1. Orren se tient dans l’eau jusqu’aux genoux. Sur le mur, le trait de crue monte déjà au-dessus de sa tête ; c’est un ancien dépôt sec.
+1. Orren baisse les yeux. L’eau clapote à ses genoux, ses remous emportent la boue. Elle relève la tête vers une croûte sèche au mur, au-dessus du masque.
 2. À travers la grille elle suit des pétales pâles. Ils sortent du jardin aval et remontent vers la pompe par le petit canal.
-3. Elle abaisse un volet orné d’un poisson sans queue. Les pétales s’arrêtent. Derrière elle, la dalle du poste cède dans la citerne.
+3. Ses griffes tirent le volet au poisson sans queue. Les pétales cessent de remonter. La dalle craque sous ses pieds, puis le masque plonge dans l’eau trouble.
 
 **Indice au retrait du masque.** Des pétales à contre-courant révèlent un retour sale vers l’eau potable. La gardienne a interrompu ce retour.
 
 ### Enquête et dénouements
 
-> Khir — Ici, on a cru qu’elle nous prenait notre eau.
+> Khir — Nous avons vu le volet tomber. Nous n’avons jamais vu l’eau de son côté.
 
 **1. Dater.** Quelle trace renseigne le niveau d’eau pendant l’acte d’Orren ?
 
@@ -118,13 +118,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 La grande roue du jardin | Le volet au poisson sans queue | La vanne du quartier amont
 
-Preuve retenue · **Le volet au poisson sans queue**. Khir retrouve le poisson effacé sous les dépôts. Sa position confirme la protection de la citerne commune.
+Preuve retenue · **Le volet au poisson sans queue**. Khir gratte le limon là où les pétales rebroussaient chemin. Sous sa griffe reparaît le poisson au volet fermé. Les deux quartiers buvaient à cette citerne.
 
 > Mel — Suis ces fleurs. Elles ne poussent qu’en bas.
 
-**Issue 1 · Accorder le nom d’Orren au canal.** Les deux quartiers se retrouvent au poisson sans queue lors de la prochaine crue. Souvenir inscrit au mémorial · *Estampe du poisson sans queue*.
+**Issue 1 · Porter le nom d’Orren au canal.** Khir nomme Orren devant les deux quartiers. À la prochaine crue, les gardiens se retrouveront au poisson sans queue pour reprendre son poste. Souvenir inscrit au mémorial · *Estampe du poisson sans queue*.
 
-**Issue 2 · Confier la marque aux jardiniers.** Mel et Khir gardent le nom usuel du passage et y gravent les repères de niveau d’Orren pour les enfants. Souvenir inscrit au mémorial · *Relevé des eaux communes*.
+**Issue 2 · Confier la marque aux jardiniers.** Mel et Khir reportent la ligne mobile d’Orren sous l’ancienne croûte. Les jeunes qui accompagnent les jardiniers y apprendront à lire la montée d’eau. Souvenir inscrit au mémorial · *Relevé des eaux communes*.
 
 ### Mise en scène et production
 
@@ -150,7 +150,7 @@ Preuve retenue · **Le volet au poisson sans queue**. Khir retrouve le poisson e
 
 **Korthas · Marché de la Poussière, salle d’arbitrage** · 20 à 29 min visées en scène complète. Ancre terrain `CON-T12`. Identifiant de sauvegarde `regard-35`.
 
-**Découverte.** Le biomask d’un arbitre tombé d’une passerelle arrive au marché avec deux brassards identiques. Deux sœurs revendiquent la même créance sur un muletier et menacent de saisir sa monture.
+**Découverte.** Le biomasque de Shet arrive au Marché de la Poussière avec deux brassards de portage. Arra et Siin croyaient chacune avoir avancé une monture à Mor. Au prochain convoi, elles comptent toutes deux reprendre la même bête.
 
 **Porteur.** Shet, arbitre itinérant.
 
@@ -158,15 +158,15 @@ Preuve retenue · **Le volet au poisson sans queue**. Khir retrouve le poisson e
 
 ### Ce que le masque a enregistré
 
-1. De son point de vue, Shet enroule une lanière ocre au bras gauche d’Arra. Une entaille en V se trouve à l’intérieur, contre la peau.
-2. Siin reçoit l’autre brassard à droite, entaille visible vers l’extérieur. Mor pose entre les sœurs une bourse vide et elles se serrent le poignet.
-3. Shet tourne sa tête vers l’écritoire. La tablette porte deux colonnes, « prêt » et « reçu ». Son doigt tache de pigment la colonne « reçu » avant que le sol bascule.
+1. Les griffes de Shet serrent une lanière ocre au bras gauche d’Arra. L’entaille en V glisse contre la peau.
+2. Siin reçoit le brassard de droite, le V tourné vers l’extérieur. Mor retourne sa bourse vide. Quand les sœurs se prennent par le poignet, leurs entailles composent un signe entier.
+3. Le regard s’arrête à la tablette des convoyants. Un glyphe montre une longe tendue, l’autre une longe ramenée au poignet. Le masque les traduit par « confié » et « reçu ». Le pouce ocre de Shet touche le second. La passerelle bascule.
 
-**Indice au retrait du masque.** Les brassards formaient le prêt et sa quittance. Deux faces d’une transaction ont été prises pour deux dettes.
+**Indice au retrait du masque.** Dans ce hall les sœurs portaient aux bras les deux moitiés du même engagement envers Mor. Shet a marqué le retour du dû.
 
 ### Enquête et dénouements
 
-> Mor — Cette bête a déjà porté leur paiement.
+> Mor — Le bât a fait le retour sur son dos. Regarde où Shet a mis son pouce.
 
 **1. Associer.** Quel brassard le premier plan attribue-t-il à Arra ?
 
@@ -182,7 +182,7 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le prix d’une bête | Une seconde promesse orale | La colonne « reçu » tachée
 
-Preuve retenue · **La colonne « reçu » tachée**. La tache a la forme du pouce de l’arbitre. Le versement avait été reconnu.
+Preuve retenue · **La colonne « reçu » tachée**. Du pigment ocre emplit le glyphe « reçu », celui de la longe revenue au poignet. Shet avait vu Mor s’acquitter du dû.
 
 **3. Réunir.** Quel geste des sœurs scellait l’accord ?
 
@@ -190,13 +190,13 @@ Option 1 | Option 2 | Option 3
 --- | --- | ---
 Réunir les poignets portant les deux brassards | Compter les pièces de la bourse | Échanger leurs montures
 
-Preuve retenue · **Réunir les poignets portant les deux brassards**. Les deux entailles se rencontrent comme les moitiés d’un même signe. Mor reprend la longe de sa monture.
+Preuve retenue · **Réunir les poignets portant les deux brassards**. Les entailles complètent le signe gravé sur la tablette. Les deux sœurs reconnaissent le même engagement. Mor garde la longe pour le prochain convoi.
 
 > Arra — Montre-moi où son pouce a laissé de la couleur.
 
-**Issue 1 · Afficher la quittance dans le hall.** Les courriers disposent d’une référence publique, et les sœurs expliquent leur système au marché. Souvenir inscrit au mémorial · *Frottis de quittance publique*.
+**Issue 1 · Suspendre le signe du dû rendu dans le hall.** Les deux sœurs réunissent leurs poignets devant les prochains convoyants. Elles laissent au hall une empreinte des brassards, lisible même après leur départ. Souvenir inscrit au mémorial · *Frottis des brassards réunis*.
 
-**Issue 2 · Rendre les brassards autour d’une audience privée.** Mor obtient sa quittance sans exposer les comptes des sœurs. La médiation reste entre les trois familles. Souvenir inscrit au mémorial · *Scellé d’arbitrage privé*.
+**Issue 2 · Rendre les brassards devant les trois familles.** Mor emporte l’empreinte de son dû rendu. Arra et Siin reprennent chacune son brassard. Seules leurs familles ont vu le reste de la tablette. Souvenir inscrit au mémorial · *Sceau des trois familles*.
 
 ### Mise en scène et production
 
@@ -205,7 +205,7 @@ Preuve retenue · **Réunir les poignets portant les deux brassards**. Les deux 
 **Accessoires à placer**
 
 - Brassards jumeaux à encoche en V
-- Tablette à deux colonnes
+- Tablette aux deux glyphes de longe alignés en colonnes
 - Bourse de cuir vide
 
 **Animations à produire**
@@ -216,13 +216,13 @@ Preuve retenue · **Réunir les poignets portant les deux brassards**. Les deux 
 
 **Partition sonore.** Frottement de la lanière et claquement unique de deux brassards joints.
 
-**Prochaine scène de terrain.** Retourner les brassards en gros plan avant de rapprocher les deux poignets. L’entaille doit se trouver du côté intérieur de la main gauche.
+**Prochaine scène de terrain.** Préparer le V intérieur du brassard gauche et le V extérieur du brassard droit. Depuis l’optique de Shet, vérifier qu’ils forment un signe entier au contact des poignets et que son pouce ocre se pose sur le glyphe de la longe revenue. Réserver la tablette entière à la scène entre familles.
 
 ## 36 · La voix qui descend de la crête
 
 **Korthas · Porte des Échos, salle d’écoute** · 23 à 33 min visées en scène complète. Ancre terrain `CON-T18`. Identifiant de sauvegarde `regard-36`.
 
-**Découverte.** Une patrouille a rapporté le corps de Sorr face contre pierre, son biomask plaqué contre un pavillon d’écoute. Un ordre prononcé avec sa voix aurait engagé deux clans dans une poursuite.
+**Découverte.** La patrouille a trouvé Sorr mort, face contre la pierre, son biomasque appuyé au pavillon d’écoute. Elle ramène son corps et dépose le masque devant Dah. Un ordre prononcé avec sa voix aurait engagé deux clans dans une poursuite.
 
 **Porteur.** Sorr, messager de crête.
 
@@ -230,9 +230,9 @@ Preuve retenue · **Réunir les poignets portant les deux brassards**. Les deux 
 
 ### Ce que le masque a enregistré
 
-1. Sorr entend sa propre voix appeler « En avant » depuis la crête alors que ses mandibules restent immobiles dans le reflet d’un pavillon poli.
-2. Le même raclement de gorge précède chaque appel, jusque dans un court défaut de lecture. Le son gagne le pavillon du milieu avant ceux des côtés.
-3. Sorr dégage une petite plaque répétitrice au pied du pavillon central. Une coulée de pierres l’enfouit avant qu’il puisse la montrer à Dah.
+1. Dans le pavillon de bronze, le masque posé contre la pierre enregistre le reflet de Sorr à visage découvert. Ses mandibules restent immobiles tandis que la crête renvoie sa voix et les mots « En avant ».
+2. Sorr reprend le masque. À chaque appel, le même raclement de gorge bute sur une brève coupure. La membrane du pavillon du milieu frémit avant celles des côtés.
+3. Les griffes de Sorr dégagent une petite plaque au pied du pavillon central. L’appel crépite encore sous la poussière. Des pierres dévalent devant l’optique.
 
 **Indice au retrait du masque.** Une copie sonore a déclenché la poursuite. La plaque et son défaut permettent de rappeler les coureurs des deux camps.
 
@@ -256,19 +256,19 @@ Le central | Celui du versant est | Celui du versant ouest
 
 Preuve retenue · **Le central**. Sous le premier rang de pierres, Ven retrouve l’empreinte et la plaque encore lisible.
 
-**3. Convaincre.** Dah connaît le messager. Quelle paire de preuves présenter aux deux clans ?
+**3. Convaincre.** Quelles traces donner ensemble à voir et à entendre aux deux relèves ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 La similitude des voix seule | La bouche immobile et le défaut de la plaque | Le dernier itinéraire de Ven
 
-Preuve retenue · **La bouche immobile et le défaut de la plaque**. Les coureurs reviennent avant de se rencontrer. L’origine du faux reste ouverte et aucun clan n’est accusé sur un écho.
+Preuve retenue · **La bouche immobile et le défaut de la plaque**. Aux signes de Dah et de Ven, les coureurs rompent la poursuite. Ils ont entendu la voix copiée. La plaque garde encore le secret de la main qui l’a posée.
 
 > Dah — Fais-moi entendre la cassure une seconde fois.
 
-**Issue 1 · Sceller la plaque au conseil.** Un enquêteur reçoit le support intact et cherchera qui l’a déposé. Le nom du messager est rétabli dans les deux registres. Souvenir inscrit au mémorial · *Reçu de dépôt du faux ordre*.
+**Issue 1 · Sceller la plaque devant le conseil.** Un pisteur du conseil prend la plaque intacte et remonte à la crête chercher la trace du porteur. Les deux relèves rendent à Sorr son signe de messager. Souvenir inscrit au mémorial · *Empreinte du sceau de Sorr*.
 
-**Issue 2 · Donner une écoute commune au passage.** Dah fait entendre le défaut aux deux relèves avant de confier la plaque aux archives. Les messagers apprennent à se répondre en personne. Souvenir inscrit au mémorial · *Attestation des deux relèves*.
+**Issue 2 · Donner une écoute commune au passage.** Dah fait entendre la coupure aux coureurs des deux versants. Chacun associe à son appel un geste que la relève devra pouvoir voir au passage. La plaque reste ensuite sous garde. Souvenir inscrit au mémorial · *Signe des deux relèves*.
 
 ### Mise en scène et production
 
@@ -283,9 +283,9 @@ Preuve retenue · **La bouche immobile et le défaut de la plaque**. Les coureur
 **Animations à produire**
 
 - Réorienter le pavillon central
-- Maintenir la mâchoire immobile au reflet
+- Lever le masque du pavillon après le reflet des mandibules
 - Rappeler les coureurs, bras levé
 
 **Partition sonore.** Même raclement tronqué trois fois, ordre simultanément transcrit à l’écran.
 
-**Prochaine scène de terrain.** Répéter exactement la même coupure sur deux pavillons, puis isoler le central. Faire paraître le défaut de la plaque pendant que la bouche reste immobile.
+**Prochaine scène de terrain.** Poser le masque contre la pierre, cadrer les mandibules découvertes de Sorr dans le bronze, puis animer sa reprise du masque. Rejouer le raclement avec la même coupure trois fois. La membrane centrale doit frémir avant les deux autres, y compris en mode muet.

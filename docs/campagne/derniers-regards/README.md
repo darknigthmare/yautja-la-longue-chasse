@@ -1,6 +1,6 @@
 # Les Derniers Regards
 
-Un quatrième patin pend au dernier chariot des Marches de Cendre. Trois litières figurent au registre. Le masque que l’on ramasse sous la toile a enregistré trois coups, puis une réponse venue de sous le plateau. En allant chercher celle qui a répondu, le chasseur peut ramener une vivante que le clan compte déjà parmi ses morts.
+Un quatrième patin pend au dernier chariot des Marches de Cendre. À la halte, quatre noms ont été entaillés pour les morts. Le masque que l’on ramasse sous la toile a enregistré trois coups, puis une réponse venue de sous le plateau. En allant chercher celle qui a répondu, le chasseur peut ramener une vivante que le clan compte déjà parmi ses morts.
 
 Le cycle répartit **40 enquêtes facultatives** entre huit lieux et modes de *La Longue Chasse*. Le joueur les découvre dans l’ordre de ses voyages et peut en mener plusieurs de front. Chaque biomasque livre le dernier événement que son optique et son micro ont capté. La mort est parfois attestée par la présence du corps. Dans d’autres affaires, le masque a été déposé, prêté, perdu ou placé en témoin. Il faut établir ce qui est arrivé au porteur avant de décider envers qui le clan a une dette.
 
@@ -27,15 +27,17 @@ Dans la version longue de *Aliens vs. Predator: Requiem* (2007), Wolf arrive sur
 
 Les quarante porteurs, leurs histoires et les rites de restitution de ce cycle sont une création du jeu. Pour chaque plan, placer l’objectif au point d’attache du masque. Si la main le dépose, l’horizon bascule avec elle. Une fois posé, le masque garde son axe jusqu’au prochain contact. Une présence dans le dos peut s’entendre ou apparaître dans un reflet. Le joueur doit pouvoir désigner le son, la trace, le geste ou la surface qui lui a permis de conclure. Chaque révélation qui dépasse ce champ revient à un témoin ou à une preuve trouvée après le retrait.
 
-Le corps d’un congénère et ses trophées gardent leur identité. La preuve peut disculper un animal, faire entendre un captif, attribuer une prise à son propriétaire ou justifier un duel devant témoins. Les issues 06.2 et 08.2 donnent un rôle à la reddition et à la déposition. Dans la quête 40, le dernier choix appartient à Rel, qui peut faire inscrire son service ou raconter lui-même son geste en gardant sa rature.
+Le corps d’un congénère et ses trophées gardent leur identité. La preuve peut disculper un animal, faire entendre un captif, attribuer une prise à son propriétaire ou justifier un duel devant témoins. Le pilleur de l’Okavango peut tomber au cours de son second assaut ou être désarmé. Dans les Carpates, Rolk répond devant les siens de la prise de Tarvek. Éda peut indiquer où elle a vu le vol depuis sa scierie. Dans la quête 40, le dernier choix appartient à Rel, qui peut faire inscrire son service ou raconter lui-même son geste en gardant sa rature.
+
+Les gestes d’honneur, les décisions propres à ce clan et leurs références sont détaillés pour chaque quête. [Relecture des 40 quêtes](relecture-lore.md)
 
 ## Ce que fait le joueur
 
 1. **Examiner la découverte.** Sur une scène accessible à sa campagne, le joueur observe la toile, le corps ou la pièce de mobilier, puis recueille le masque. La chronique ouvre un dossier au nom de son porteur.
-2. **Mettre le masque et lire.** L’action de pose ouvre le premier plan. Chaque avance révèle un autre moment du même enregistrement. Les fragments déjà lus restent consultables individuellement. Le retrait après le troisième ramène au lieu et donne l’indice exploitable.
+2. **Mettre le masque et lire.** L’action de pose ouvre le premier plan. Chaque avance révèle un autre moment du même enregistrement. Les fragments déjà lus restent consultables individuellement. Au troisième fragment, le joueur retire le masque du porteur et remet le sien pour reprendre la piste.
 3. **Mettre l’hypothèse à l’épreuve.** Le témoin d’ouverture donne le contexte. Trois objectifs demandent chacun une action précise. Une piste rejetée conserve l’étape et permet la relecture. Les options et la preuve attendue figurent intégralement dans la fiche de production.
 4. **Décider devant le témoin.** Le joueur entend la seconde réplique, choisit une des deux issues puis prend connaissance de sa conséquence et du souvenir conservé. Quatre des quatre-vingts voies de résolution demandent un duel avant le constat.
-5. **Revenir à la chronique du clan.** Elle conserve les plans ouverts, la décision et son souvenir. Un feu est représenté pour chaque secteur ayant au moins un verdict scellé. Au huitième secteur, le clan prononce les noms des témoins. À la quarantième affaire scellée s’ouvre **La veillée des quarante**, où les novices choisissent un porteur et racontent sa décision.
+5. **Revenir à la chronique du clan.** Elle conserve les plans ouverts, la décision et son souvenir. Un feu est représenté pour chaque secteur ayant au moins un verdict scellé. Au huitième secteur, le clan prononce les noms des témoins. À la quarantième affaire scellée s’ouvre **La veillée des quarante**, où les jeunes reproduisent le signal de la Corniche ou le salut de Ser et montrent le moment où ils auraient tiré leurs lames.
 
 Les souvenirs, les changements de garde, les restitutions et les autres suites écrites sont consignés dans la chronique de la campagne. Leur matérialisation dans l’inventaire, sur les PNJ et dans le décor relève des scènes de production décrites dans les fiches.
 
@@ -47,7 +49,7 @@ Neuf images fixes originales donnent trois plans distincts à chacune de ces enq
 | --- | --- | --- |
 | 01 · La quatrième litière | Les patins du convoi, la toile dans la main d’Ulya, la réponse sous le plateau. | Placer la sonde sur le patin suspendu et frapper trois fois, à son rythme. Le métal et le compteur perceptibles à l’écran confirment le contact. Il faut encore choisir la pièce qui libérera la litière. |
 | 23 · Le poids du faux trophée | La dent qui reflète la forge, la rondelle sur l’établi de Tesh, le petit crâne sauvé de la chute. | Examiner quatre dents, comparer leur éclat et leur timbre, relever l’empreinte de la quatrième pour atteindre le moule de transport. |
-| 26 · Le registre à contre-jour | Les noms en creux au soleil, le coin plié sous le banc, la chaloupe qui heurte le pieu. | Incliner le papier jusqu’à lire les onze empreintes. La fenêtre va de 65° à 85°. Confirmer le relevé avant de tester le pli. |
+| 26 · Le registre à contre-jour | La main humaine qui tient la page devant Vashu, le coin plié sous le banc, la chaloupe qui heurte le pieu. | Incliner le papier pour relever les onze empreintes. La lecture des noms appartient au passeur ou à la commise. La fenêtre va de 65° à 85°. Confirmer le relevé avant de tester le pli. |
 
 ### Défendre l’honneur en duel
 
@@ -55,12 +57,12 @@ Ces séquences utilisent les postures du moteur de chasse terrestre. Le joueur l
 
 | Affaire et issue | Adversaire | Déroulement | Constat |
 | --- | --- | --- | --- |
-| 06 · Issue 1 | Pilleur au brassard | Deux passes. Charge depuis le camion, puis repli derrière le brassard. | Vess assiste à l’issue du défi d’Hekar. |
-| 06 · Issue 2 | Pilleur au brassard | Les deux mêmes passes mènent à la lame déposée. | Mara reçoit le pilleur qui se rend. |
-| 08 · Issue 1 | Rolk | Trois passes. Garde fermée, balancier de scierie, bond sous le portique. | Rolk cède le trophée revendiqué et Éda peut témoigner. |
-| 29 · Issue 2 | Porteur de la broche brisée | Trois passes. Branche qui tombe, charge depuis le pin, garde contre l’écorce. | Ser et la garde assistent à la reconnaissance de la défaite. |
+| 06 · Issue 1 | Pilleur au brassard | Deux passes. Parer la charge, feinter la garde puis riposter lorsque le pilleur revient lame en avant. | Vess voit le pilleur tomber pendant son assaut. Le joueur rengaine. |
+| 06 · Issue 2 | Pilleur au brassard | Deux passes. Après la feinte, saisir l’ouverture pour désarmer le pilleur. | Le pilleur ouvre les mains. Le joueur rengaine et se retire. Mara appelle les siens. |
+| 08 · Issue 1 | Rolk | Trois passes. Garde fermée, balancier de scierie, bond sous le portique. | Rolk rend la prise de Tarvek devant les chasseurs. Éda est à l’abri dans la scierie. |
+| 29 · Issue 2 | Porteur de la broche brisée | Trois passes. Branche qui tombe, charge depuis le pin, garde contre l’écorce. | Ser voit le porteur saluer et le joueur lui rend son salut. La garde apporte les fragments aux Enforcers. |
 
-Une défaite laisse reprendre le défi. Fermer le lecteur ou quitter en plein duel ramène au verdict lors de la reprise. Le joueur choisit à nouveau son issue et rejoue le défi s’il poursuit cette voie. Le résultat devient durable après « Faire constater l’issue » et confirmation de l’écriture.
+Une défaite laisse reprendre le défi. Fermer le lecteur ou quitter en plein duel ramène au verdict lors de la reprise. Le joueur choisit à nouveau son issue et rejoue le défi s’il poursuit cette voie. Le résultat devient durable après le geste de clôture propre à la passe et la confirmation de l’écriture.
 
 ## Direction artistique et sonore
 
@@ -74,7 +76,7 @@ Une défaite laisse reprendre le défi. Fermer le lecteur ou quitter en plein du
 
 La campagne mémorise séparément l’identifiant et la dernière action confirmée de chaque affaire. Une sauvegarde antérieure au cycle commence avec un journal vide. Relire un fragment laisse le dossier à sa phase courante. Un mauvais indice, une interruption de lecture ou une écriture refusée laisse le dernier point confirmé accessible. Après un conflit entre deux onglets, reprendre la campagne à jour avant de poursuivre. Un verdict scellé reste consultable avec son souvenir après rechargement et transfert par export/import. [Tests de sauvegarde de campagne](../../../tests/last-looks-save.test.mjs)
 
-Pour passer du lecteur à la scène complète, commencer par le sauvetage de la quatrième litière. Placer le chariot et ses trois empreintes, installer le patin suspendu au point d’écoute, puis faire porter visiblement le plateau par le cric pendant que le joueur enlève la broche. Faire sortir Ulya et enregistrer la remise au témoin au moment où elle signe ou rend la toile. Chronométrer séparément l’approche, la lecture, l’intervention et le dénouement. Pour chaque affaire suivante, sa dernière rubrique définit un geste ou un raccord précis à fabriquer et à vérifier sur le terrain.
+Pour passer du lecteur à la scène complète, commencer par le sauvetage de la quatrième litière. Placer le chariot et ses trois empreintes, installer le patin suspendu au point d’écoute, puis faire porter visiblement le plateau par le cric pendant que le joueur enlève la broche. Faire sortir Ulya et enregistrer la remise au témoin au moment où elle reprend sa marque ou confie le nœud de Teïr à sa maison. Chronométrer séparément l’approche, la lecture, l’intervention et le dénouement. Pour chaque affaire suivante, sa dernière rubrique définit un geste ou un raccord précis à fabriquer et à vérifier sur le terrain.
 
 Les écarts de fidélité se contrôlent sur les captures du masque porté, retiré et présenté au témoin, à taille de jeu. Pour les trois manipulations illustrées, vérifier aussi le mode muet, la petite fenêtre et la continuité de la preuve entre le plan et le geste. Pour une scène longue, reprendre la partie après chaque preuve et après chaque issue sur une campagne distincte. [Fiches employées par le jeu](../../../app/game/data/lastLooks.json) · [Ancres de découverte](../../../app/game/systems/lastLooksFieldSites.ts) · [Duel et constat](../../../app/game/LastLooksDuel.tsx)
 
@@ -82,4 +84,4 @@ Les écarts de fidélité se contrôlent sur les captures du masque porté, reti
 
 Sur Chromium, trois scènes de campagne ont été montées avec leurs composants de production et des états de départ préparés. Dans les Marches de Cendre, la marche au clavier fait apparaître la découverte à portée. Le terrain attend pendant la consultation. Sur Terre, la trace apparaît en atteignant la case des baobabs en Okavango. Dans le vaisseau, elle apparaît après l’approche, l’amarrage et l’entrée dans le hangar. Dans les trois scènes, la récupération, le premier fragment et le retour au terrain par Échap ont été exercés.
 
-Huit parcours supplémentaires ont traversé le lecteur jusqu’au dénouement aux largeurs de 390 et 1 280 pixels. Ils couvrent les trois manipulations illustrées, les quatre voies de défi des affaires 06, 08 et 29, et une affaire transcrite du Temple. Après rechargement, la chronique a restitué le dénouement choisi et les fragments. Le test des quarante dossiers vérifie aussi les deux branches de chacun. Un parcours continu depuis une nouvelle campagne et le chronométrage des scènes complètes restent à faire. [Marches de Cendre, découverte depuis le terrain](relecture-marches.webp) · [Lecteur mobile, feuillet du port](relecture-contre-jour.webp)
+La relecture du cycle a exercé le lecteur et la chronique de production dans dix-huit parcours Chromium, dont neuf à 390 pixels et neuf à 1 280 pixels. Onze quêtes ont été jouées, avec les deux issues des quêtes 06, 08, 10, 27, 29, 32 et 40, les trois manipulations illustrées et les quatre voies de défi. Les dix-huit décisions ont été retrouvées après rechargement. Dans la quête 26, le feuillet tenu à 90° cache les empreintes et à 85° elles deviennent lisibles. Dans les quatre défis, après le geste décisif, seule la clôture de la passe reste accessible. Les tests du catalogue parcourent en plus les deux branches de chacune des quarante quêtes. Le parcours continu depuis une nouvelle campagne et le chronométrage des scènes complètes restent à faire. [Marches de Cendre, découverte depuis le terrain](relecture-marches.webp) · [Lecteur mobile, premier plan au port](relecture-contre-jour.webp)

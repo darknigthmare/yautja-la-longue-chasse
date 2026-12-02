@@ -6,16 +6,16 @@ Rejoindre la voie du contrat terrestre. Un contrat déjà consigné conserve l�
 
 **Okavango · Baobabs** · 22 à 32 min visées en scène complète. Ancre terrain `T-CT-01A:0`. Identifiant de sauvegarde `regard-06`.
 
-**Découverte.** Dans le creux du baobab, le masque d’Hekar porte deux marques de chasse à quelques millimètres l’une de l’autre. Un éclaireur croit que son frère est mort en braconnant.
+**Découverte.** Vess veille le corps d’Hekar entre les racines du baobab. Le biomasque est encore sur le visage de son frère. Vess te laisse le soulever et enveloppe Hekar pour le retour. Deux traits identiques à ceux du masque entourent un chargement de défenses sciées. Vess connaît ce signe. Hekar ne le posait que sur une prise qu’il avait lui-même affrontée.
 
-**Porteur.** Hekar, chasseur en visite.
+**Porteur.** Hekar, chasseur yautja de passage.
 
-**Témoins et protagonistes.** Vess, frère d’Hekar · Mara, conductrice de la réserve · Pilleur au brassard en damier.
+**Témoins et protagonistes.** Vess, frère d’Hekar · Mara Motsumi, conductrice humaine de la réserve · Pilleur au brassard en damier.
 
 ### Ce que le masque a enregistré
 
-1. Un éléphant passe entre les défenses déjà coupées. Le réticule d’Hekar glisse hors de l’animal et se pose sur un brassard en damier.
-2. Une bâche tombe du camion de queue. Sur le pare-boue, la peinture reproduit les marques du chasseur dans l’ordre inverse.
+1. Un éléphant vivant passe derrière un chargement de défenses sciées. Hekar abaisse sa visée jusqu’au sol. Quand il relève la tête, le porteur d’un brassard en damier tient encore le gabarit taché de peinture.
+2. Une bâche tombe du camion de queue. Sur le pare-boue, la peinture reproduit les marques du chasseur dans l’ordre inverse. Le même dessin se répète sur les ballots d’ivoire.
 3. Dans le reflet du rétroviseur, Mara étend ses mains vides. Le porteur du brassard tire sur Hekar depuis le côté opposé.
 
 **Indice au retrait du masque.** Les marques peintes sèchent sur le pare-boue. Le reflet permet de séparer le pilleur de la conductrice.
@@ -40,19 +40,19 @@ Le brassard en damier | Les mains vides dans le miroir | Le passage de l’élé
 
 Preuve retenue · **Le brassard en damier**. Le miroir montre à la fois les mains de Mara et la manche à damier du côté opposé.
 
-**3. Confronter.** Au dépôt, Mara s’écarte tandis que le porteur du brassard accepte le défi d’Hekar en levant sa lame. Qui peut répondre de ce défi ?
+**3. Confronter.** Au dépôt, Mara se glisse derrière la portière. Tu dégages tes lames devant l’homme au brassard. Il s’avance de lui-même et lève la sienne vers toi. À qui Hekar a-t-il eu affaire ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 Le porteur de la lame levée | Le troupeau sur la berge | La conductrice du camion
 
-Preuve retenue · **Le porteur de la lame levée**. Mara s’est écartée du cercle. Celui qui a porté le brassard a repris sa lame.
+Preuve retenue · **Le porteur de la lame levée**. La manche correspond à celle du tireur. Aujourd’hui encore, c’est lui qui choisit de t’affronter. Vess a déjà reconnu la contrefaçon. Le sort de son frère ne donne aucun droit de prise sur Mara.
 
-> Mara — J’ai tenu le volant. J’ai vu la manche qui a tiré.
+> Mara, à la radio — Je suis derrière la portière. Attendez que je vous appelle.
 
-**Issue 1 · Achever le duel d’Hekar.** Deux passes contre le pilleur au brassard. Le pilleur tombe dans le cercle qu’il a lui-même accepté. Vess efface la fausse marque de son frère sous les yeux de Mara. Souvenir inscrit au mémorial · *Fragment du brassard en damier*.
+**Issue 1 · Relever le défi du pilleur au nom d’Hekar.** Le pilleur reprend l’assaut, lame en main. Il tombe en combattant. Vess racle le faux signe sur le camion et emporte le masque de son frère. Le troupeau passe au loin. Souvenir inscrit au mémorial · *Fragment du brassard en damier*.
 
-**Issue 2 · Faire valoir la reddition.** Deux passes contre le pilleur avant sa reddition. À terre, le pilleur laisse sa lame dans la poussière. Mara l’emmène avec la peinture et les défenses comme pièces à conviction. Souvenir inscrit au mémorial · *Relevé des marques inversées*.
+**Issue 2 · Accepter la reddition.** Le pilleur perd sa lame sous ta dernière passe. Il ouvre les mains et s’écarte. Tu replies les tiennes. Mara attend votre retrait pour appeler les siens au camion chargé d’ivoire. Vess emporte le masque et le relevé de la peinture. Souvenir inscrit au mémorial · *Relevé des marques inversées*.
 
 ### Mise en scène et production
 
@@ -67,21 +67,21 @@ Preuve retenue · **Le porteur de la lame levée**. Mara s’est écartée du ce
 **Animations à produire**
 
 - Tourner le masque de trois quarts pour redresser le reflet du miroir
-- Perdre la prise de la lame et écarter la main sur le sol au dénouement de reddition
+- Distinguer l’assaut lame en main et la reddition, lame lâchée, deux pas de retrait puis repli des lames du chasseur
 
 **Partition sonore.** Souffle de trompe lointain, tôle du pare-boue, clic sec du rétroviseur basculant.
 
-**Prochaine scène de terrain.** Peindre le gabarit retourné sur le pare-boue et poser Mara et le brassard de deux côtés différents dans un seul reflet.
+**Prochaine scène de terrain.** Composer le reflet du camion avec les mains ouvertes de Mara et la manche en damier à l’autre bord. Au constat, prévoir deux poses incompatibles du pilleur, lame haute quand il repart au combat ou lame abandonnée au sol quand il rompt la distance. Vess reste hors de la passe.
 
 ## 07 · Le batelier sans ombre
 
 **Sundarbans · Ponton** · 16 à 24 min visées en scène complète. Ancre terrain `T-CT-02B:1`. Identifiant de sauvegarde `regard-07`.
 
-**Découverte.** Un pêcheur laisse remonter, accroché à son casier vide, le masque de Khé. À la tombée du jour, un appel de détresse emprunte exactement sa voix.
+**Découverte.** Un pêcheur secoue un objet lourd de son casier et s’éloigne à la rame. Dans la vase, Orrek reconnaît le masque de Khé, sa guetteuse. Au large, le cri par lequel elle rappelle d’ordinaire son apprenti se répète sans changer d’un souffle.
 
-**Porteur.** Khé, guetteuse des marées.
+**Porteur.** Khé, guetteuse yautja des marées.
 
-**Témoins et protagonistes.** Aïna, batelière · Orrek, apprenti du guet · Balise vocale abandonnée.
+**Témoins et protagonistes.** Aïna, batelière humaine · Orrek, apprenti du guet · Balise vocale de Khé, emportée par la crue.
 
 ### Ce que le masque a enregistré
 
@@ -93,7 +93,7 @@ Preuve retenue · **Le porteur de la lame levée**. Mara s’est écartée du ce
 
 ### Enquête et dénouements
 
-> Aïna — Cette voix m’appelle même quand je bouche la bobine avec mon pouce.
+> Aïna, au pêcheur qui s’éloigne — L’appel vient du large, mais ça bouge ici, sous mon banc.
 
 **1. Isoler.** Quelle piste représente cet appel répété jusque dans la barque vide ?
 
@@ -103,7 +103,7 @@ La piste avec les neuf gouttes identiques | La toux irrégulière | L’eau qui 
 
 Preuve retenue · **La piste avec les neuf gouttes identiques**. Le même oiseau se fait entendre à la même goutte dans chaque boucle.
 
-**2. Accoster.** Aïna offre trois abris. Où chercher la personne entendue une seule fois ?
+**2. Accoster.** Aïna ramène une barque prise dans ses filets. Elle recule en voyant une natte se soulever. D’après le dernier plan, où chercher ce qui a bougé ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -111,7 +111,7 @@ Derrière la barque de service | Sous la natte prise dans les racines | À la ba
 
 Preuve retenue · **Sous la natte prise dans les racines**. Le mouvement des doigts a soulevé le bord de la natte.
 
-**3. Restituer.** Khé s’était délestée de son masque pour ramper sous la coque. Elle respire encore. Que retirer pour que sa voix cesse d’appeler d’autres chasseurs au large ?
+**3. Restituer.** Tu trouves Khé sous la coque, sans masque et à bout de souffle. La copie de son appel détourne encore Orrek du ponton. Quelle pièce de leur guet faut-il emporter ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -121,9 +121,9 @@ Preuve retenue · **La bobine sous le banc**. L’écho s’écourte chaque fois
 
 > Khé — C’était mon appel d’hier. Aujourd’hui j’avais besoin de souffle pour tenir.
 
-**Issue 1 · Rendre le masque à Khé.** La guetteuse efface elle-même l’appel copié avant de remonter à bord. Aïna lui laisse le banc arrière. Souvenir inscrit au mémorial · *Accord de passage d’Aïna*.
+**Issue 1 · Rendre le masque à Khé.** Khé remet son masque et efface la copie de son appel dans la bobine récupérée. Aïna repousse sa barque et rentre à la rame. Dans son sillage, Khé et Orrek passent le chenal sans croiser d’autres pêcheurs. Souvenir inscrit au mémorial · *Trace du passage d’Aïna*.
 
-**Issue 2 · Présenter la bobine au guet.** Khé choisit de témoigner devant Orrek. La balise devient un exercice de reconnaissance pour les guetteurs. Souvenir inscrit au mémorial · *Relevé des neuf gouttes*.
+**Issue 2 · Présenter la bobine au guet.** Orrek rend le masque à Khé. À bord du vaisseau, elle garde la bobine pour le prochain guet. Quand son apprenti reconnaît les neuf gouttes dans le cri qu’elle diffuse, il la cherche ailleurs et la trouve au bout de la coursive. Souvenir inscrit au mémorial · *Relevé des neuf gouttes*.
 
 ### Mise en scène et production
 
@@ -148,7 +148,7 @@ Preuve retenue · **La bobine sous le banc**. L’écho s’écourte chaque fois
 
 **Carpates · Gorge brumeuse** · 24 à 34 min visées en scène complète. Ancre terrain `T-CT-06A:1`. Identifiant de sauvegarde `regard-08`.
 
-**Découverte.** Un loup boiteux déterre la visière de Tarvek devant la scierie. Un cran manque aux deux mors du piège qui retenait autrefois la bête.
+**Découverte.** Un loup boiteux déterre la visière de Tarvek devant la scierie. Son corps repose sous le chariot. Rolk a rejoint les chasseurs de la gorge avec une prise qu’il dit avoir gagnée ici. À l’entrée, la chaîne d’un piège pend encore dans la sciure.
 
 **Porteur.** Tarvek, pisteur aux lames courtes.
 
@@ -160,13 +160,13 @@ Preuve retenue · **La bobine sous le banc**. L’écho s’écourte chaque fois
 2. Un autre chasseur, à la boucle de menton fendue, pousse Tarvek dans le chariot. La lame de la scierie s’immobilise et la visière se fend.
 3. Depuis le sol, on distingue une main gantée qui emporte le trophée de Tarvek. L’autre main garde la boucle fendue en place.
 
-**Indice au retrait du masque.** Un morceau de dent dans la sciure corrobore le sauvetage du loup. La boucle fendue relie le vol au chasseur qui réclame le trophée.
+**Indice au retrait du masque.** Un morceau de dent dans la sciure corrobore le sauvetage du loup. La boucle fendue relie le vol au chasseur qui réclame le trophée. Les chasseurs de la gorge glissent Tarvek et son équipement sous leur toile de retour. Tu les rejoins avec sa visière.
 
 ### Enquête et dénouements
 
-> Éda — Le loup a repassé la rivière depuis. Je reconnais sa démarche.
+> Éda, à un autre ouvrier — C’est là qu’il s’est baissé. Rentre. J’ai assez vu.
 
-**1. Apparier.** Au pied du chariot, quelle pièce rapproche les trois témoins matériels du sauvetage ?
+**1. Apparier.** Tarvek est revenu ouvrir un piège alors qu’il portait déjà sa prise. Quelle pièce est tombée de ce piège contre son gantelet ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -182,19 +182,19 @@ Le maître au masque lisse | Rolk et sa boucle de menton fendue | L’ouvrière 
 
 Preuve retenue · **Rolk et sa boucle de menton fendue**. La lumière passe par la fente que le voleur devait tenir du pouce.
 
-**3. Réclamer.** Rolk exige le nom du propriétaire avant de sortir dans le cercle. Quel objet lui faire reconnaître devant Éda ?
+**3. Réclamer.** Rolk exige qu’on désigne la prise disputée et ouvre le cercle près du rail. Éda a quitté le passage. Quel objet porte la marque de Tarvek ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
 La scie de l’ouvrière | Le trophée pris dans la main de Tarvek | Le collier du loup
 
-Preuve retenue · **Le trophée pris dans la main de Tarvek**. Le signe de propriété se voit sur la prise emportée à l’écran.
+Preuve retenue · **Le trophée pris dans la main de Tarvek**. Le signe aperçu dans le dernier plan est là, à la base de la prise. Rolk se découvre et attend ta réponse, face à toi.
 
-> Rolk — Tu apportes un nom devant tout le monde. Alors dis-le assez fort pour moi.
+> Rolk — Tu connais son signe ? Regarde-moi. Je répondrai de ce que je porte.
 
-**Issue 1 · Recevoir le défi de Rolk.** Trois passes contre Rolk, devant Éda. Rolk perd le duel et cède le trophée. Sa revendication est rayée lors de la veillée de Tarvek. Souvenir inscrit au mémorial · *Entaille de duel sur le registre*.
+**Issue 1 · Recevoir le défi de Rolk.** Rolk soutient le défi puis reconnaît sa défaite devant les chasseurs. Il rend la prise aux chasseurs qui ramènent Tarvek aux siens. Quand le cercle s’ouvre, Éda a déjà regagné l’atelier. Souvenir inscrit au mémorial · *Entaille du duel à la veillée*.
 
-**Issue 2 · Faire comparaître Rolk.** Éda dépose son récit de la nuit de la panne. Le conseil garde le trophée sous scellés avec la dent d’acier. Souvenir inscrit au mémorial · *Déposition de la scieuse*.
+**Issue 2 · Conduire Rolk devant les siens.** Depuis la porte, Éda montre du doigt l’endroit où Rolk a ramassé la prise et tire le verrou. Tu rapportes son geste aux aînés. Rolk leur remet le trophée avec la dent du piège en attendant leur décision. Souvenir inscrit au mémorial · *Trace du geste d’Éda*.
 
 ### Mise en scène et production
 
@@ -213,23 +213,23 @@ Preuve retenue · **Le trophée pris dans la main de Tarvek**. Le signe de propr
 
 **Partition sonore.** Moteur de scie descendant jusqu’au silence et bref tintement de dent dans le chariot.
 
-**Prochaine scène de terrain.** Aligner la cassure physique de la dent sur le mors du piège. Puis afficher la boucle du menton de Rolk dans le même sens que dans la visière.
+**Prochaine scène de terrain.** Emboîter la dent dans le mors et garder l’orientation de la boucle fendue identique dans les deux scènes. Lors du défi offert par Rolk, laisser Éda regagner l’atelier. Pour la remise aux aînés, placer Éda au verrou, d’où elle montre l’endroit de la prise.
 
 ## 09 · Midi des deux soleils
 
 **Gobi · Rangées de panneaux** · 17 à 25 min visées en scène complète. Ancre terrain `T-CT-13C:1`. Identifiant de sauvegarde `regard-09`.
 
-**Découverte.** Une visière brûlée renvoie un éclat depuis une rangée solaire. Osha y est morte en passant pour une silhouette qui marchait au milieu des ouvriers.
+**Découverte.** Un éclat trahit la visière d’Osha au pied des panneaux. Khur devait reprendre sa route de crête après elle. Or deux silhouettes identiques bougent entre les cadres et l’équipe humaine va bientôt atteindre le rang où Osha manque à l’appel.
 
 **Porteur.** Osha, cartographe de crête.
 
-**Témoins et protagonistes.** Tsel, technicienne de la centrale · Khur, élève cartographe.
+**Témoins et protagonistes.** Tsel, technicienne humaine de la centrale · Khur, élève yautja d’Osha.
 
 ### Ce que le masque a enregistré
 
 1. Deux disques blancs apparaissent dans le verre. L’un suit la tête d’Osha, l’autre reste au-dessus de la crête.
 2. Une silhouette humaine traverse un rang. Ses pas vont vers l’est tandis que son reflet se déplace à l’ouest.
-3. La visée thermique passe sur le corps d’Osha dans un panneau. Un rail tordu accroche son harnais. Au-dessous, Tsel continue d’aligner les cadres sans l’avoir vue.
+3. Dans le verre, Osha aperçoit sa propre épaule se soulever. Sa boucle de harnais s’est prise à un rail tordu. Au-dessous, les bottes de Tsel passent et le cadre suivant pivote d’un cran.
 
 **Indice au retrait du masque.** Le panneau aperçu par la caméra forme un second point de vue. Son orientation à midi restitue l’endroit où le harnais s’est pris.
 
@@ -261,11 +261,11 @@ Le mât de la caméra humaine | La traverse du panneau voisin | Le harnais suspe
 
 Preuve retenue · **Le harnais suspendu**. Le miroir laisse voir le poids du harnais sur la boucle accrochée au rail.
 
-> Tsel — Regarde mes bottes en bas du cadre, les vraies prennent la poussière.
+> Tsel, à son équipe — Restez dans mes traces. Au-dessus du cadre, vous voyez mes bottes partir de l’autre côté.
 
-**Issue 1 · Confier le relevé à Khur.** L’élève complète la carte au nom d’Osha. Les passages réfléchissants reçoivent le pictogramme de sa dernière leçon. Souvenir inscrit au mémorial · *Calque des deux soleils*.
+**Issue 1 · Confier le relevé à Khur.** Khur ramène avec toi le corps, le masque et le harnais. Sur la carte d’Osha, il reprend de sa main le signe qu’elle donnait aux surfaces qui doublent une silhouette. Le prochain pisteur saura dans quel sens le lire. Souvenir inscrit au mémorial · *Calque des deux soleils*.
 
-**Issue 2 · Laisser un passage à Tsel.** Une fois le corps emporté, Tsel retrouve le rail redressé. Elle déplace le chemin de maintenance qu’Osha observait. Souvenir inscrit au mémorial · *Croquis du passage décalé*.
+**Issue 2 · Laisser un passage à Tsel.** Vous emportez Osha et son équipement avant le retour de l’équipe. Tu laisses libre la travée latérale. Tsel y trouve les traces du rail qui plie et déplace d’elle-même le passage de maintenance. Souvenir inscrit au mémorial · *Croquis du passage décalé*.
 
 ### Mise en scène et production
 
@@ -290,11 +290,11 @@ Preuve retenue · **Le harnais suspendu**. Le miroir laisse voir le poids du har
 
 **Mustang · Galerie humide** · 22 à 30 min visées en scène complète. Ancre terrain `T-CT-15C:1`. Identifiant de sauvegarde `regard-10`.
 
-**Découverte.** Un biomasque s’est soudé au limon sous des empreintes peintes. Le clan voudrait rendre à Irhem son dernier trophée, une main d’ocre découpée dans la paroi.
+**Découverte.** Le masque d’Irhem affleure dans le limon. Aresh réserve dans la salle des prises une place pour un fragment d’ocre qu’elle aurait rapporté de la galerie. Il te confie son propre lien de trophée pour l’attacher. Une lamelle d’ocre est prise dans la couture du masque.
 
 **Porteur.** Irhem, éclaireuse des grottes.
 
-**Témoins et protagonistes.** Dolma, gardienne des grottes · Aresh, collectionneur du clan.
+**Témoins et protagonistes.** Dolma, gardienne humaine des grottes · Aresh, collectionneur yautja du clan.
 
 ### Ce que le masque a enregistré
 
@@ -306,7 +306,7 @@ Preuve retenue · **Le harnais suspendu**. Le miroir laisse voir le poids du har
 
 ### Enquête et dénouements
 
-> Dolma — Celle qui a tendu cette main n’a jamais vu nos lampes.
+> Dolma, à mi-voix devant la peinture — C’est bien ta main. Je la reconnaîtrais dans le noir.
 
 **1. Raccorder.** Pour reconnaître la paroi d’origine, quel contour rapprocher du fragment ?
 
@@ -316,7 +316,7 @@ La demi-empreinte éclairée depuis le surplomb | Les griffures du pilleur | L�
 
 Preuve retenue · **La demi-empreinte éclairée depuis le surplomb**. La ligne d’ocre traverse le bord de l’éclat et reprend sur la paroi.
 
-**2. Traverser.** La galerie est noyée en bas. Dolma indique que les pigments se conservent au sec. Par où transporter l’éclat ?
+**2. Traverser.** De son surplomb, Dolma fait passer sa lampe sur une banquette sèche, puis sur l’eau qui monte. Par où Irhem pouvait-elle transporter la pierre sans en effacer l’ocre ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -334,9 +334,9 @@ Preuve retenue · **Le lit de limon sec posé sous le revers**. Le revers nu peu
 
 > Aresh — Je raconterai celle qui l’a rattrapée.
 
-**Issue 1 · Rendre l’éclat à la gardienne.** Dolma conserve ensemble les deux moitiés de la main et rend la visière vide à Aresh. Le clan reçoit le récit du geste d’Irhem. Souvenir inscrit au mémorial · *Empreinte dessinée par Dolma*.
+**Issue 1 · Rendre l’éclat à la gardienne.** Tu poses l’éclat là où Dolma peut le prendre et recules dans l’ombre avec le biomasque. Elle rapproche les deux mains peintes sous sa lampe. À bord, Aresh décroche son lien vide et écoute comment Irhem a rattrapé la pierre. Souvenir inscrit au mémorial · *Contour des mains réunies*.
 
-**Issue 2 · Garder secrète la niche.** Dolma referme l’accès et Aresh renonce à exposer l’objet. Le clan grave une paume ouverte sur le socle du masque d’Irhem. Souvenir inscrit au mémorial · *Marque de la paume ouverte*.
+**Issue 2 · Garder secrète la niche.** Tu laisses l’éclat dans sa niche et rapportes le biomasque à Aresh, sans tracer de chemin jusqu’à la peinture. Dolma ferme derrière elle la galerie. Aresh grave une paume ouverte sur le socle du masque. Souvenir inscrit au mémorial · *Marque de la paume ouverte*.
 
 ### Mise en scène et production
 
@@ -355,4 +355,4 @@ Preuve retenue · **Le lit de limon sec posé sous le revers**. Le revers nu peu
 
 **Partition sonore.** Écho court près du pigment et bourdonnement sourd dans la section noyée.
 
-**Prochaine scène de terrain.** Monter le fragment sur un support transportable par la banquette haute. À la niche, les deux contours d’ocre doivent se raccorder à l’écran.
+**Prochaine scène de terrain.** Au raccord des deux contours d’ocre, conserver la lèvre blanche de la niche et la lampe de Dolma. Mettre le retrait du biomasque à couvert dans les deux sorties. Sur le vaisseau, le lien de trophée d’Aresh doit pouvoir se décrocher vide.

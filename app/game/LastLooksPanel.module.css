@@ -20,8 +20,6 @@
 .readout { font: 650 .72rem monospace; color: #f2d6a5; }
 .clue { border-left: .2rem solid #d4a760; padding: .45rem .8rem; background: #242c25; }
 .actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0; }
-.discovery { display: flex; align-items: center; gap: 1rem; }
-.discovery img { width: 18%; max-width: 6rem; object-fit: contain; }
 .dialog blockquote, .panel blockquote { border-left: 2px solid #718773; margin: .8rem 0; padding: .4rem .85rem; font-style: italic; }
 .signal { padding: .7rem; margin: .8rem 0; border: 1px solid #6d785d; }
 .signal label, .signal input { display: block; width: 100%; margin: .5rem 0; }

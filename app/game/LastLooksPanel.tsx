@@ -4,7 +4,8 @@ import catalog from "./data/lastLooks.json";
 import { LastLooksContext } from "./LastLooksContext";
 import { endingIndex, lookDecision, type LastLooksSector, type LookPhase, type LookQuest } from "./systems/lastLooks";
 import { lastLooksFieldSite } from "./systems/lastLooksFieldSites";
-import { LastLooksDuel, lookHasDuel } from "./LastLooksDuel";
+import { LastLooksDuel } from "./LastLooksDuel";
+import { lastLookDuel } from "./systems/lastLooksDuels";
 import styles from "./LastLooksPanel.module.css";
 
 export type { LastLooksSector };
@@ -16,14 +17,13 @@ const sectorNames: Record<LastLooksSector, string> = {
 };
 const memoryPhases = ["first-frame", "second-frame", "third-frame"] as const;
 const fieldPhases: LookPhase[] = ["lead", "trail", "proof"];
-const maskImage = "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-biomask-fendu.webp";
 
 function phaseLabel(phase?: LookPhase) {
   if (!phase) return "Examiner la trace";
   if (endingIndex(phase) !== -1) return "Témoignage scellé";
   if (phase === "held") return "Biomasque récupéré";
-  if (phase === "verdict") return "Honneur à rendre";
-  return fieldPhases.includes(phase) ? "Enquête ouverte" : "Enregistrement en cours";
+  if (phase === "verdict") return "Geste à accomplir";
+  return fieldPhases.includes(phase) ? "Piste ouverte" : "Enregistrement en cours";
 }
 
 /** A paused optical record remains legible without sound or animation. */
@@ -69,9 +69,9 @@ function PaperLight({ onRead }: { onRead: () => void }) {
     <label>Inclinaison du papier · {angle}°
       <input aria-label="Inclinaison du papier" type="range" min="0" max="90" step="5" value={angle}
         onChange={e => { setAngle(Number(e.target.value)); setFeedback(""); }} /></label>
-    <p aria-live="polite">{readable ? "Onze empreintes entre les lignes. Le lieu de rendez-vous apparaît." :
+    <p aria-live="polite">{readable ? "Onze empreintes et un signe en creux ressortent entre les lignes." :
       angle > 85 ? "Le soleil frappe la tranche du feuillet." : angle > 35 ? "Des creux se dessinent. La feuille reste dans son ombre." : "L’encre du registre masque les creux."}</p>
-    <button type="button" onClick={() => readable ? onRead() : setFeedback("Il faut voir les empreintes pour en prendre le relevé.")}>Relever les noms</button>
+    <button type="button" onClick={() => readable ? onRead() : setFeedback("Il faut voir les empreintes pour en prendre le relevé.")}>Relever les empreintes</button>
     <span role="status">{feedback}</span>
   </fieldset>;
 }
@@ -98,6 +98,7 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
   const [replay, setReplay] = useState<number | null>(null);
   const [located, setLocated] = useState(false);
   const [duelEnding, setDuelEnding] = useState<number | null>(null);
+  const duel = duelEnding === null ? undefined : lastLookDuel(quest.id, duelEnding);
   useEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
@@ -117,8 +118,11 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
     setMessage(ok ? feedback : "Sauvegarde non confirmée. Vous pouvez réessayer cette action.");
     if (ok) {
       if (to === "first-frame") context.playSound("mask-on");
-      if (to === "lead") context.playSound("mask-off");
-      if (endingIndex(to) >= 0) context.playSound("trophy");
+      if (to === "lead") {
+        context.playSound("mask-off");
+        setMessage("Vous remettez votre propre masque. La piste reprend ici.");
+      }
+      if (endingIndex(to) >= 0) context.playSound("ceremony-rack");
       setReplay(null); scroll.current?.scrollTo(0, 0);
     }
   };
@@ -136,13 +140,13 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
         <MemoryFrame quest={quest} frame={replay} />
         <div className={styles.actions}>{Array.from({ length: knownFrames }, (_, i) =>
           <button type="button" key={i} aria-pressed={replay === i} onClick={() => setReplay(i)}>Fragment {i + 1}</button>)}</div>
-        <button type="button" onClick={() => setReplay(null)}>Revenir au dossier</button>
+        <button type="button" onClick={() => setReplay(null)}>Revenir à la piste</button>
       </> : <>
         {!phase && !archive && <>
-          <div className={styles.discovery}><img src={maskImage} alt="" /><p>{quest.discovery}</p></div>
+          <p>{quest.discovery}</p>
           <button type="button" onClick={() => change("held")}>Recueillir le biomasque</button>
         </>}
-        {phase === "held" && <><p>{quest.discovery}</p><p><strong>Porteur identifié</strong> · {quest.owner}</p>
+        {phase === "held" && <><p>{quest.discovery}</p><p><strong>Porteur du masque</strong> · {quest.owner}</p>
           {!archive && <button type="button" onClick={() => change("first-frame")}>Porter le masque et ouvrir son enregistrement</button>}
         </>}
         {frame >= 0 && <><MemoryFrame quest={quest} frame={frame} />
@@ -165,16 +169,16 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
               else setMessage("Cette piste ne concorde pas avec le relevé. Vous pouvez revoir les trois fragments.");
             }}>{option}</button>)}</div>}</>}
         </>}
-        {phase === "verdict" && <><h3>À qui rendre cet honneur&nbsp;?</h3><blockquote>{quest.dialogue[1]}</blockquote>
-          {!archive && (duelEnding !== null
-            ? <LastLooksDuel id={quest.id} onClaim={() => change(duelEnding === 0 ? "first-ending" : "second-ending")} />
+        {phase === "verdict" && <><h3>Quel geste ferez-vous devant le témoin&nbsp;?</h3><blockquote>{quest.dialogue[1]}</blockquote>
+          {!archive && (duel
+            ? <LastLooksDuel duel={duel} onClaim={() => change(duelEnding === 0 ? "first-ending" : "second-ending")} />
             : <div className={styles.choices}>{quest.endings.map((e, i) =>
               <button type="button" key={e.action} onClick={() => {
-                if (lookHasDuel(quest.id, i)) setDuelEnding(i);
+                if (lastLookDuel(quest.id, i)) setDuelEnding(i);
                 else change(i === 0 ? "first-ending" : "second-ending");
               }}>{e.action}</button>)}</div>)}</>}
-        {ending >= 0 && <><small>Décision inscrite dans la chronique</small><h3>{quest.endings[ending].action}</h3>
-          <p>{quest.endings[ending].result}</p><p className={styles.clue}><small>Souvenir consigné</small>{quest.endings[ending].reward}</p></>}
+        {ending >= 0 && <><small>La chronique du clan garde ce geste</small><h3>{quest.endings[ending].action}</h3>
+          <p>{quest.endings[ending].result}</p><p className={styles.clue}><small>Trace gardée au mémorial</small>{quest.endings[ending].reward}</p></>}
         {archive && ending < 0 && <p>Pour poursuivre, retrouvez la trace sur place · {quest.site}.</p>}
         {knownFrames > 0 && <button type="button" className={styles.replay} onClick={() => { setMessage(""); setReplay(0); }}>Revoir les fragments disponibles</button>}
         <p role="status" className={styles.response}>{message}</p>
@@ -219,9 +223,9 @@ export function LastLooksArchive() {
   const sectors = new Set(sealed.map(q => q.sector)).size;
   return <details className={styles.panel}><summary>Les Derniers Regards · chronique du clan ({sealed.length}/40)</summary>
     {rows.length === 0 && <p>La chronique attend son premier témoin. Dans les Marches de Cendre, gagnez la Corniche des convoyeurs et examinez la trace près de la halte.</p>}
-    {rows.length > 0 && <p>{rows.length} dossier{rows.length > 1 ? "s" : ""} retrouvé{rows.length > 1 ? "s" : ""} · {sectors} secteur{sectors > 1 ? "s" : ""} représenté{sectors > 1 ? "s" : ""} au mémorial.</p>}
+    {rows.length > 0 && <p>{rows.length} trace{rows.length > 1 ? "s" : ""} retrouvée{rows.length > 1 ? "s" : ""} · {sectors} secteur{sectors > 1 ? "s" : ""} représenté{sectors > 1 ? "s" : ""} au mémorial.</p>}
     {sectors === 8 && <blockquote>« Huit feux brûlent dans la salle. Des guerriers, des passeurs, des témoins. Le clan prononce leurs noms avant celui de leurs proies. »</blockquote>}
     {sealed.length === 40 && <section className={styles.clue}><h3>La veillée des quarante</h3>
-      <p>Le gardien retourne les quarante masques face au banc des jeunes. Chaque novice choisit un porteur, ouvre son dossier et raconte la décision prise en son nom. La première leçon de chasse se donne assis.</p></section>}
+      <p>Le gardien dégage le sol devant les jeunes. Une novice y frappe les trois coups de la Corniche. Un autre reproduit le salut de Ser. Chacun doit montrer à quel instant il aurait gardé ses lames au poignet ou les aurait tirées. Les témoins encore vivants peuvent le corriger.</p></section>}
     <LookList rows={rows} archive /></details>;
 }

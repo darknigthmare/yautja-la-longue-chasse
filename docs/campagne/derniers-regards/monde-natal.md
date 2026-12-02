@@ -6,11 +6,11 @@ Sur la route ou dans le village régional, approcher la trace jusqu’à faire a
 
 **Marches de Cendre · Corniche des convoyeurs** · 18 à 25 min visées en scène complète. Ancre terrain `ash-marches:passage`. Identifiant de sauvegarde `regard-01`.
 
-**Découverte.** Dans une litière vide, un biomasque enveloppé de toile tinte à chaque rafale. Le registre de la halte compte trois litières et quatre morts.
+**Découverte.** Dans une litière vide, le masque de Teïr tinte sous sa toile à chaque rafale. Au départ, la gardienne a compté trois brancards. À la halte, elle a entaillé quatre noms parmi les morts. Teïr fermait la marche. Son masque est le seul qui ait vu la queue du convoi.
 
 **Porteur.** Teïr, serre-file des Maisons des Braises.
 
-**Témoins et protagonistes.** Ulya, convoyeuse blessée · Gardienne du registre des Porte-Cendres.
+**Témoins et protagonistes.** Ulya, convoyeuse yautja blessée · Gardienne du registre des Porte-Cendres.
 
 ### Ce que le masque a enregistré
 
@@ -52,9 +52,9 @@ Preuve retenue · **La broche du patin suspendu**. Une fois le plateau porté pa
 
 > Gardienne — Tiens le burin. Ta place, c’est à toi de la reprendre.
 
-**Issue 1 · Faire témoigner Ulya.** Ulya donne elle-même les trois noms des morts. La quatrième place au registre porte désormais sa signature de vivante. Souvenir inscrit au mémorial · *Feuillet du convoi corrigé*.
+**Issue 1 · Céder la parole à Ulya.** Ulya nomme les trois compagnons qu’elle a vus tomber. Devant les autres porteurs, elle repasse le burin dans sa propre marque de route et reprend sa place parmi eux. Souvenir inscrit au mémorial · *Empreinte de la marque d’Ulya*.
 
-**Issue 2 · Porter la toile à la famille.** Ulya reçoit des soins. Sa famille conserve le dernier mot de Teïr dans la doublure de sa litière. Souvenir inscrit au mémorial · *Nœud des Porte-Cendres*.
+**Issue 2 · Porter la toile à la famille.** Ulya dénoue la toile et désigne sa maison. Tu y portes le nœud que Teïr avait serré autour du masque. Ses proches apprennent de ta bouche qui est resté auprès d’elle. Souvenir inscrit au mémorial · *Nœud des Porte-Cendres*.
 
 ### Mise en scène et production
 
@@ -73,17 +73,17 @@ Preuve retenue · **La broche du patin suspendu**. Une fois le plateau porté pa
 
 **Partition sonore.** Deux coups métalliques courts et un long, repris dans les sous-titres. La toile étouffe les basses du moteur.
 
-**Prochaine scène de terrain.** Animer le brancard qui sort par le flanc. En vue latérale, le cric doit continuer à porter le plateau pendant le retrait de la broche.
+**Prochaine scène de terrain.** Animer le brancard qui sort par le flanc et garder le cric en charge jusqu’au retrait de la broche. Prévoir deux gestes d’Ulya après sa sortie, reprendre sa marque au burin devant les porteurs ou désigner sa maison en confiant le nœud de Teïr.
 
 ## 02 · Le reflet qui buvait
 
 **Désert de Verre · Village des Citernes** · 17 à 24 min visées en scène complète. Ancre terrain `glass-desert:village`. Identifiant de sauvegarde `regard-02`.
 
-**Découverte.** Le masque de Dhek repose au fond d’une coupe parfaitement sèche. Des familles accusent le jaugeur d’avoir détourné leur eau avant sa disparition.
+**Découverte.** Le masque de Dhek repose au fond d’une coupe sèche. Sa marque est encore sur le couvercle de la citerne qu’il gardait. Les porteurs ont retiré leurs gourdes de son crochet. Où le jaugeur a-t-il mené l’eau qu’on lui avait confiée ?
 
 **Porteur.** Dhek, jaugeur des citernes.
 
-**Témoins et protagonistes.** Yéka, apprentie jaugeuse · Orr, porte-eau des arches.
+**Témoins et protagonistes.** Yéka, apprentie yautja de Dhek · Orr, porte-eau des arches.
 
 ### Ce que le masque a enregistré
 
@@ -95,7 +95,7 @@ Preuve retenue · **La broche du patin suspendu**. Une fois le plateau porté pa
 
 ### Enquête et dénouements
 
-> Yéka — De la place, là-dessous ? Pour qui a-t-il ouvert ?
+> Yéka — Regarde la chaîne. Il est descendu avec la vanne encore ouverte.
 
 **1. Orienter.** Depuis les arches, quel reflet suivre pour retrouver la fuite ?
 
@@ -113,7 +113,7 @@ La suie sur le linteau | La poussière de verre sur la porte | Le sel blanc sous
 
 Preuve retenue · **Le sel blanc sous la dalle**. Le sel s’est déposé en aval de la fente.
 
-**3. Répartir.** Dhek est mort dans le réservoir en ouvrant l’issue d’un quartier en contrebas. Quel relevé établir pour reconstituer la quantité reçue par ce quartier ?
+**3. Mesurer.** Au pied de l’échelle, tu trouves le corps de Dhek, la main prise dans la chaîne de la vanne. Orr reconnaît sa rigole en contrebas. Où lire la quantité d’eau que Dhek y a envoyée ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -123,9 +123,9 @@ Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Les deu
 
 > Orr — Pour les miens. On croyait que l’eau venait de la pluie.
 
-**Issue 1 · Inscrire la dérivation.** Les deux quartiers inscrivent ensemble le volume reçu. Le nom de Dhek revient sur le registre des jaugeurs. Souvenir inscrit au mémorial · *Copie des deux lignes d’eau*.
+**Issue 1 · Graver le niveau de la dérivation.** Tu reportes les deux niveaux sur la margelle. Orr y suspend sa gourde à la marque de Dhek. Les porteurs des arches y suspendent les leurs avant le prochain départ. Souvenir inscrit au mémorial · *Empreinte des deux lignes d’eau*.
 
-**Issue 2 · Confier la coupe à Yéka.** Yéka reprend la mesure devant les familles. À chaque distribution, la coupe rappelle le quartier secouru. Souvenir inscrit au mémorial · *Sceau de l’apprentie jaugeuse*.
+**Issue 2 · Confier la coupe à Yéka.** Devant les porteurs, Yéka recueille le premier filet dans la coupe de Dhek. Orr part avec cette première mesure pour les arches. À la distribution suivante, il revient à son crochet. Souvenir inscrit au mémorial · *Marque de jauge de Yéka*.
 
 ### Mise en scène et production
 
@@ -150,7 +150,7 @@ Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Les deu
 
 **Chaîne des Orages · Ponts des Trois Vents** · 20 à 29 min visées en scène complète. Ancre terrain `storm-chain:passage`. Identifiant de sauvegarde `regard-03`.
 
-**Découverte.** Sous un perchoir fendu, le corps d’Ashka garde son biomasque. Une plume rigide barre la fente. Les chasseurs de crête attendent que tu désignes le planeur responsable.
+**Découverte.** Sous le perchoir fendu, Ashka porte encore son masque. Oru te tend le lien où il comptait nouer la plume du planeur après l’avoir tué. La plume est déjà là, coincée dans la fente. Avant d’accepter cette chasse, tu reprends le regard d’Ashka.
 
 **Porteur.** Ashka, veilleuse de crête.
 
@@ -162,7 +162,7 @@ Preuve retenue · **Comparer les deux lignes d’eau de la cuve basse**. Les deu
 2. Ashka regarde Oru. Le sifflet pend à son bras blessé, pris dans la corde du pont. Chaque rafale tire sur le cordon.
 3. Le bois casse avant que l’aile n’atteigne le perchoir. Sous l’extrémité tombée, une petite aile bat deux fois.
 
-**Indice au retrait du masque.** L’ordre des sons innocente le planeur. Le sifflet se déclenche encore au vent et le petit reste sous le bois.
+**Indice au retrait du masque.** Le craquement précède le passage de l’aile. Le sifflet d’Oru rappelle la femelle au pont et une aile plus petite bat toujours sous le bois.
 
 ### Enquête et dénouements
 
@@ -176,7 +176,7 @@ Le retour du sifflet | Le craquement qui précède le passage d’aile | L’app
 
 Preuve retenue · **Le craquement qui précède le passage d’aile**. Au ralenti, le bois cède quand les ailes sont encore au-dessus du nid.
 
-**2. Apaiser.** L’adulte revient à chaque rafale. Quel objet décrocher pour lui rendre l’accès au nid ?
+**2. Décrocher.** L’adulte revient à chaque rafale. Quel objet décrocher pour lui rendre l’accès au nid ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -192,11 +192,11 @@ Le socle intact | La pointe tombée | La fourche du nid
 
 Preuve retenue · **La pointe tombée**. Le mouvement du petit soulève seulement la pointe tombée.
 
-> Oru — Je n’avais jamais écouté ce qui arrivait avant.
+> Oru — Le bois s’ouvre et elle est encore là-haut. Reprends mon lien.
 
-**Issue 1 · Rendre la plume au nid.** Oru assiste au retour du jeune. Il dépose son sifflet à la halte et retire sa demande de chasse. Souvenir inscrit au mémorial · *Témoignage d’Oru*.
+**Issue 1 · Rendre la plume au nid.** Tu couches la plume sur le bord du nid. Oru regarde le petit rejoindre la femelle. Il reprend son lien vide et détache de la corde le reste du cordon qui la rappelait. Souvenir inscrit au mémorial · *Lien de chasse laissé vide*.
 
-**Issue 2 · Conserver le bois rompu.** Le clan expose la rupture de fatigue au refuge. Le perchoir d’Ashka est reconstruit à distance du pont. Souvenir inscrit au mémorial · *Éclat du premier perchoir*.
+**Issue 2 · Conserver le bois rompu.** Tu apportes à la halte le bois qui a cédé sous Ashka. Oru en écarte les fibres devant les jeunes du guet. Ils dressent le prochain perchoir hors du pont, loin du nid. Souvenir inscrit au mémorial · *Éclat du premier perchoir*.
 
 ### Mise en scène et production
 
@@ -216,15 +216,15 @@ Preuve retenue · **La pointe tombée**. Le mouvement du petit soulève seulemen
 
 **Partition sonore.** Sifflement intermittent à chaque tension du cordon. Le craquement précède nettement le froissement d’aile.
 
-**Prochaine scène de terrain.** Caler le craquement avant le passage de l’aile et garder ensemble l’adulte, le sifflet et le pont dans le plan d’accusation.
+**Prochaine scène de terrain.** Enregistrer le craquement du bois avant le passage de l’aile. Garder la corde et le sifflet au bras d’Oru dans le champ d’Ashka. Après la découverte, montrer la plume prise dans la fente puis le lien de chasse qu’Oru rapporte vide.
 
 ## 04 · À marée renversée
 
 **Côte des Léviathans · Port des Marées Longues** · 18 à 26 min visées en scène complète. Ancre terrain `leviathan-coast:village`. Identifiant de sauvegarde `regard-04`.
 
-**Découverte.** La marée dépose un corps dans la rampe de halage. Sur le bord intérieur du biomasque, une bague de corde porte la marque d’une barque qui a cessé de répondre.
+**Découverte.** La marée rend Vrohn à la rampe. Nahé reconnaît sur le bord intérieur du masque la bague de corde de son équipage. Un bout du cordage s’est rompu tout récemment. La barque d’Irru manque encore à la flottille.
 
-**Porteur.** Vrohn, plongeur de quai.
+**Porteur.** Vrohn, plongeur des équipages de la côte.
 
 **Témoins et protagonistes.** Nahé, patronne du port · Irru, pilote de la barque à quille blanche.
 
@@ -264,11 +264,11 @@ La proue seule | Les deux anneaux de flanc à même hauteur | Le mât retourné
 
 Preuve retenue · **Les deux anneaux de flanc à même hauteur**. Les attaches latérales gardent la coque de niveau.
 
-> Nahé — Si tu as besoin de répondre, frappe. Tout le quai t’entend.
+> Nahé — Deux coups. C’est Vrohn qui les faisait répéter à mes plongeurs. Écoute qui répond.
 
-**Issue 1 · Rendre la bague à Irru.** Le pilote porte à son poignet le cordage dont Vrohn s’est servi. Sa barque ramène le corps au quai. Souvenir inscrit au mémorial · *Anneau de retour d’Irru*.
+**Issue 1 · Rendre la bague à Irru.** Irru noue à son poignet le cordage dont Vrohn s’est servi. Au quai, il prend Vrohn à bord de sa propre barque pour le ramener aux siens. Souvenir inscrit au mémorial · *Anneau de retour d’Irru*.
 
-**Issue 2 · Consacrer le flotteur au port.** Nahé suspend le flotteur à la rampe où l’on entend le mieux les appels de coque. Irru y raconte son sauvetage. Souvenir inscrit au mémorial · *Marque des sauveteurs du port*.
+**Issue 2 · Consacrer le flotteur au port.** Nahé suspend le flotteur de Vrohn à la rampe. Au départ suivant, elle confie sa corde au plus jeune plongeur. Irru, sous la coque, lui fait entendre la différence entre le ressac et la réponse d’un équipier. Souvenir inscrit au mémorial · *Marque des plongeurs du quai*.
 
 ### Mise en scène et production
 
@@ -293,7 +293,7 @@ Preuve retenue · **Les deux anneaux de flanc à même hauteur**. Les attaches l
 
 **Ruines de la Première Cité · Voie des Stèles** · 21 à 28 min visées en scène complète. Ancre terrain `first-city-ruins:passage`. Identifiant de sauvegarde `regard-05`.
 
-**Découverte.** Un masque sans corps est calé sous une stèle inclinée. Le nom de Serr a été ajouté au monument. Sa sœur affirme que personne ne l’a vu mourir ici.
+**Découverte.** Un masque sans corps cale une stèle inclinée. À la veillée des tailleurs, quelqu’un a porté le nom de Serr parmi les morts en le lisant sur cette pierre. Tésha ramène son burin et te demande de regarder le dernier trait avant de prononcer son nom.
 
 **Porteur.** Serr, releveur des Archives Scellées.
 
@@ -327,7 +327,7 @@ Par le joint au pied de la pierre | Sur la crête du monument | Devant l’œil 
 
 Preuve retenue · **Par le joint au pied de la pierre**. Le joint reste en contrebas du faisceau sur toute la longueur du cycle.
 
-**3. Établir.** Dans le registre, quelle conclusion la gravure et l’enregistrement permettent-ils ?
+**3. Lire.** Tésha attend devant la pierre. Quelle part du parcours de Serr peux-tu lui rapporter d’après l’inscription et le masque ?
 
 Option 1 | Option 2 | Option 3
 --- | --- | ---
@@ -337,9 +337,9 @@ Preuve retenue · **Serr a signé la réparation de son vivant**. La main qui to
 
 > Oren — J’ai pris la signature du bâtisseur pour le nom d’un mort.
 
-**Issue 1 · Effacer la mention funéraire.** Tésha fait corriger la liste des morts. Le dossier de son frère reste ouvert, avec sa dernière position attestée. Souvenir inscrit au mémorial · *Transcription signée de Tésha*.
+**Issue 1 · Effacer la mention funéraire.** Tésha ôte le nom de Serr du chant des morts. Elle reprend son burin et part du dernier socle qu’il a touché pour suivre sa trace. Souvenir inscrit au mémorial · *Dernier trait de Serr*.
 
-**Issue 2 · Restituer le crédit de l’ouvrage.** Oren installe le tirage sur un socle de chantier. La réfection reprend le nom de son auteur et Tésha emporte le masque. Souvenir inscrit au mémorial · *Estampage du tailleur de pierre*.
+**Issue 2 · Restituer le crédit de l’ouvrage.** Oren pose le tirage à la hauteur de la main qui a repris le joint. Les tailleurs peuvent y lire la marque de Serr au travail. Tésha emporte le masque. Souvenir inscrit au mémorial · *Estampage du tailleur de pierre*.
 
 ### Mise en scène et production
 

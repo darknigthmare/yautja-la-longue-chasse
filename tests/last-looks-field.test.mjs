@@ -65,3 +65,29 @@ test("ship, temple, clan, Warp and PIT sites exist in their shipped runtime cata
   assert.equal(siteFor("constructor"), undefined);
   assert.equal(hasLastLooksFieldSite("W-02"), false);
 });
+
+test("les quatre défis des masques respectent la passe choisie et s’arrêtent au constat", () => {
+  const { lastLookDuel } = system("lastLooksDuels");
+  const { createEarthHunt, advanceEarthHunt } = system("earthFieldHunts");
+  assert.equal(lastLookDuel("regard-08", 1), undefined);
+  assert.equal(lastLookDuel("regard-29", 0), undefined);
+  const cases = [
+    ["regard-06", 0, ["parry", "feint"], "Riposter à la seconde attaque", /la lame à la main/],
+    ["regard-06", 1, ["parry", "feint"], "Désarmer le pilleur", /ouvre les mains/],
+    ["regard-08", 0, ["feint", "dodge", "parry"], "Écarter Rolk du trophée", /renonce à sa prise/],
+    ["regard-29", 1, ["dodge", "parry", "feint"], "Forcer le porteur à rompre", /abaisse ses lames et salue/],
+  ];
+  for (const [id, ending, counters, lastAction, close] of cases) {
+    const duel = lastLookDuel(id, ending);
+    assert.equal(duel.lastAction, lastAction);
+    let state = createEarthHunt(duel.hunt);
+    for (const counter of counters) {
+      state = advanceEarthHunt(duel.hunt, state, counter);
+      assert.ok(state.opening);
+      state = advanceEarthHunt(duel.hunt, state, "strike");
+    }
+    assert.equal(state.phase, "decision");
+    assert.match(state.lastEvent, close);
+    assert.equal(advanceEarthHunt(duel.hunt, state, "strike"), null);
+  }
+});
