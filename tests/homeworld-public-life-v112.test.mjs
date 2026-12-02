@@ -12,7 +12,7 @@ const close=(actual,expected)=>assert(Math.abs(actual-expected)<1e-8,`${actual} 
 
 test('V112 seven short public-link circuits have supported visible full bodies without moving existing citizens or operation sockets',()=>{
  assert.deepEqual(inhabitants.map(r=>r.id),expectedIds);assert.deepEqual(api.HOMEWORLD_PUBLIC_LIFE_REFUSALS_V112,[]);
- assert.equal(api.HOMEWORLD_RESIDENTS_V77.length,98);assert.equal(api.HOMEWORLD_URBAN_EXTRAS_V78.length,16);
+ assert.equal(api.HOMEWORLD_RESIDENTS_V77.length,98);assert.equal(api.HOMEWORLD_URBAN_EXTRAS_V78.length,22);
  assert.deepEqual(api.HOMEWORLD_PUBLIC_LIFE_BODY_V112,body);
  for(const r of inhabitants)for(let s=1;s<r.path.length;s++){
   const a=r.path[s-1],b=r.path[s],count=Math.ceil(Math.hypot(a.x-b.x,a.y-b.y));
