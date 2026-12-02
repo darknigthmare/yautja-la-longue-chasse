@@ -206,7 +206,7 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
     for (const c of candidates) {
       if (visible.length >= limit) break;
       if (!contractsOk(spec, {...item, x: c.x, y: c.y})) continue;
-      const cover = await occluded({...item, x: c.x, y: c.y}); if (cover >= .25) continue;
+      const cover = await occluded({...item, x: c.x, y: c.y}); if (cover >= .05) continue;
       if (sealsPocket(c)) continue;
       visible.push({...c, cover});
     }
