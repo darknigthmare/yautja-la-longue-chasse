@@ -1,0 +1,45 @@
+{
+  "schema": "yautja.clan-war-production-attempt.v1",
+  "recordedAt": "2026-12-02T17:53:14Z",
+  "gamePullRequest": 246,
+  "gameMergeCommit": "6a64877722ad5f85cb2fe14e35a64e56e1acf8e8",
+  "normalizerPullRequest": 247,
+  "productionCommit": "d6769303a07b81a4012b6baf1f7ef8f1432f94c7",
+  "appTree": "6724ce45494194a4908225bb6f2ef0b9d37e39c4",
+  "gameQualification": {
+    "status": "PASS",
+    "runId": 46925972793,
+    "nodeTests": 517,
+    "browserSteps": 8,
+    "nativeFullVictoryQualified": false,
+    "remoteMultiplayerQualified": false,
+    "humanCanonicalApprovalRecorded": false
+  },
+  "normalizerQualification": {
+    "status": "PASS",
+    "sourceCommit": "327222d439def8062780315d95b0087cfd4018be",
+    "runId": 46934197255,
+    "jobId": 143651204520,
+    "nodeTests": 73,
+    "newGenuineGitFixtures": 23,
+    "failures": 0,
+    "skips": 0,
+    "guardsUnchanged": true
+  },
+  "production": {
+    "deploymentId": "dpl_3bN84w1pb8pUSW9iT6jXCKuGKU6Z",
+    "url": "https://yautja-la-longue-chasse-i6pz4em4x-darknigthmares-projects.vercel.app",
+    "state": "ERROR",
+    "cloneDuration": "8:12.366",
+    "failedStage": "native-git",
+    "error": "Self-contained Git refused: shared, replaced, grafted or locked Git metadata",
+    "errorCode": "BUILD_UTILS_SPAWN_1",
+    "refusedBeforeRepack": true,
+    "exactMarkerKnown": false,
+    "laterStagesExecuted": false,
+    "guardsRelaxed": false,
+    "settingsChanged": false,
+    "newGamePublished": false
+  },
+  "scope": "Actual deployment observation is separate from passing game and genuine-clone fixtures. No assertion identifies a specific grouped preflight marker. Existing canonical web alias is not certified to contain these changes."
+}

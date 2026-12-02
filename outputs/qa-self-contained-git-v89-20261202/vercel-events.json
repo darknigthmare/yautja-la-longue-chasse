@@ -1,0 +1,447 @@
+{
+  "result": {
+    "events": [
+      {
+        "created": 1796233887643,
+        "date": 1796233887643,
+        "type": "stdout",
+        "text": "Cloning completed: 8:12.366 (m:ss.mmm)",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233888378,
+        "date": 1796233888378,
+        "type": "stdout",
+        "text": "Found .vercelignore",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "Removed 15182 ignored files defined in .vercelignore",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/3dviz-pro-max/SKILL.md",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/audio-design/SKILL.md",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/codegraph/SKILL.md",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/create-game-assets/SKILL.md",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/game-ai/SKILL.md",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/game-feel/SKILL.md",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/game-ui-ux/SKILL.md",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/input-systems/SKILL.md",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/level-design/SKILL.md",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233889893,
+        "date": 1796233889893,
+        "type": "stdout",
+        "text": "  /.agents/skills/obscura/LICENSE",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233890152,
+        "date": 1796233890152,
+        "type": "stdout",
+        "text": "Restored build cache from previous deployment (HEviCaaAXPdzkJd5EpiFcKEqegDy)",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233891062,
+        "date": 1796233891062,
+        "type": "stdout",
+        "text": "Running \"vercel build\"",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233891076,
+        "date": 1796233891076,
+        "type": "stderr",
+        "text": "Vercel CLI 68.0.0",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233893055,
+        "date": 1796233893055,
+        "type": "stderr",
+        "text": "Warning: Due to \"engines\": { \"node\": \">=22.13.0\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"24.x\") will not apply, Node.js Version \"26.x\" will be used instead. Learn More: https://vercel.link/node-version",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233893055,
+        "date": 1796233893055,
+        "type": "stderr",
+        "text": "Warning: Detected \"engines\": { \"node\": \">=22.13.0\" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233893075,
+        "date": 1796233893075,
+        "type": "stdout",
+        "text": "Installing dependencies...",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233893641,
+        "date": 1796233893641,
+        "type": "stderr",
+        "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894409,
+        "date": 1796233894409,
+        "type": "stdout",
+        "text": "",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894409,
+        "date": 1796233894409,
+        "type": "stdout",
+        "text": "up to date in 1s",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894409,
+        "date": 1796233894409,
+        "type": "stdout",
+        "text": "",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894410,
+        "date": 1796233894410,
+        "type": "stdout",
+        "text": "175 packages are looking for funding",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894410,
+        "date": 1796233894410,
+        "type": "stdout",
+        "text": "  run `npm fund` for details",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894410,
+        "date": 1796233894410,
+        "type": "stderr",
+        "text": "npm warn install-scripts 5 packages have install scripts not yet covered by allowScripts:",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894411,
+        "date": 1796233894411,
+        "type": "stderr",
+        "text": "npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894411,
+        "date": 1796233894411,
+        "type": "stderr",
+        "text": "npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894411,
+        "date": 1796233894411,
+        "type": "stderr",
+        "text": "npm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894411,
+        "date": 1796233894411,
+        "type": "stderr",
+        "text": "npm warn install-scripts   unrs-resolver@1.11.1 (postinstall: napi-postinstall unrs-resolver 1.11.1 check)",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894411,
+        "date": 1796233894411,
+        "type": "stderr",
+        "text": "npm warn install-scripts   workerd@1.20260911.1 (postinstall: node install.js)",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894411,
+        "date": 1796233894411,
+        "type": "stderr",
+        "text": "npm warn install-scripts",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894411,
+        "date": 1796233894411,
+        "type": "stderr",
+        "text": "npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894439,
+        "date": 1796233894439,
+        "type": "stdout",
+        "text": "Detected Next.js version: 16.3.5",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894516,
+        "date": 1796233894516,
+        "type": "stdout",
+        "text": "Running \"node scripts/build-production-v94.mjs\"",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894572,
+        "date": 1796233894572,
+        "type": "stdout",
+        "text": "[production] native-git",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894638,
+        "date": 1796233894638,
+        "type": "stderr",
+        "text": "Self-contained Git refused: shared, replaced, grafted or locked Git metadata",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894643,
+        "date": 1796233894643,
+        "type": "stdout",
+        "text": "[production] Échec de native-git; les étapes suivantes ne seront pas exécutées.",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796233894656,
+        "date": 1796233894656,
+        "type": "stderr",
+        "text": "Error: [BUILD_UTILS_SPAWN_1] Command \"node scripts/build-production-v94.mjs\" exited with 1",
+        "level": "error",
+        "info": {
+          "type": "build",
+          "name": "bld_og0yuvudi",
+          "entrypoint": "."
+        }
+      }
+    ]
+  }
+}
