@@ -19,7 +19,7 @@ jobs:
       - name: Checkout exact baseline application plus independent driver
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '05a3afbbc528f2eba2f8446076a91f2f463f0884'
+          ref: '9bbd46145594a7bd5fc2a742857d31dd79b67718'
           persist-credentials: true
           fetch-depth: 1
           filter: blob:none
@@ -375,8 +375,8 @@ jobs:
           if [ -f outputs/qa-homeworld-geometry-20261202/before/result.json ]; then
             git config user.name "Codex QA"
             git config user.email "codex-qa@users.noreply.github.com"
-            git switch -c codex/evidence-homeworld-before-20261202
-            git add -f outputs/qa-homeworld-geometry-20261202/before/
+            git switch -c codex/evidence-homeworld-before-20261202-r2
+            git add --sparse -f outputs/qa-homeworld-geometry-20261202/before/
             git commit -m "test(homeworld): preserve original baseline geometry captures"
-            git push origin HEAD:refs/heads/codex/evidence-homeworld-before-20261202
+            git push origin HEAD:refs/heads/codex/evidence-homeworld-before-20261202-r2
           fi
