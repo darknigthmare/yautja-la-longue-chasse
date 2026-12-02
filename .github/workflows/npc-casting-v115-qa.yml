@@ -1,0 +1,50 @@
+name: V115 supplemental NPC casting contracts
+on:
+  push:
+    branches: [codex/npc-qa-casting-20261202]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout casting modules and ten exact PNG sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /docs/homeworld-clan-source-options-v115.json
+            /docs/qa/homeworld-clan-casting-v115-metrology.json
+            /docs/qa/homeworld-clan-casting-v115-visual-anchors.json
+            /public/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png
+            /public/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png
+            /public/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png
+            /public/game/imports/v85/library/a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22.png
+            /public/game/imports/v85/library/23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74.png
+            /public/game/imports/v85/library/451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a.png
+            /public/game/imports/v85/library/ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564.png
+            /public/game/imports/v85/library/889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf.png
+            /public/game/imports/v85/library/4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4.png
+            /public/game/imports/v85/library/e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3.png
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Preserve old assignments, test new bindings and verify original PNG bytes
+        run: node --experimental-strip-types --test --test-reporter=spec tests/homeworld-npc-casting-v115.test.mjs tests/homeworld-npc-variants-v84.test.mjs
+      - name: Strict types for the modified portable modules
+        run: node node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution bundler --resolveJsonModule --allowSyntheticDefaultImports app/game/systems/homeworldNpcCastingV115.ts app/game/systems/homeworldClanCastingV115.ts
+      - name: Lint the implementation and contract test
+        run: node node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/systems/homeworldNpcCastingV115.ts app/game/systems/homeworldClanCastingV115.ts tests/homeworld-npc-casting-v115.test.mjs
