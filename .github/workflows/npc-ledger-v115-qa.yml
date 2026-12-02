@@ -4,6 +4,9 @@ on:
     branches: [codex/npc-qa-ledger-20261202]
 permissions:
   contents: read
+concurrency:
+  group: npc-ledger-v115-qa
+  cancel-in-progress: true
 jobs:
   workbook:
     runs-on: ubuntu-24.04

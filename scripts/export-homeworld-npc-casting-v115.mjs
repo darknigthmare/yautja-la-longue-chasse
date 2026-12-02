@@ -130,6 +130,8 @@ const historical = history.assignments.map(previous => {
     location: post ? 'Capitale / ' + post.districtId : '', levelId: post?.levelId ?? '',
     positionX: post?.point?.x ?? null, positionY: post?.point?.y ?? null,
     workstationStatus: post ? 'existing-actor-post-updated-v115' : 'no-relocation-recorded-by-this-export',
+    workstationIntegrationStatus: post ? capitalActorIds.has(previous.id) && nativeVariantConnected
+      ? 'code-mounted' : 'not-in-compiled-urban-population' : 'not-reassigned-by-v115',
     sourceId: variant?.id ?? '', sourcePath: variant?.src ?? '', sourceSha256: source?.sha256 ?? '',
     sourceUrl: publicSourceUrl(variant?.src), frozenVariantId: previous.variantId ?? '',
     historicalAllocationUnchanged: true,
@@ -171,10 +173,13 @@ const rules = [
   {id: 'R10', scope: 'canonical-fidelity', rule: 'The ten cultural clans and new civic actors are original project material; no canonical 1:1 certification is inferred from filenames, poses or QA passes.', status: 'not-certified-1-to-1', evidence: loreReference},
 ];
 const mountedActors = newActors.filter(actor => actor.integrationStatus === 'code-mounted').length;
+const historicalPosts = historical.filter(actor => actor.workstationStatus === 'existing-actor-post-updated-v115');
+const mountedHistoricalPosts = historicalPosts.filter(actor => actor.workstationIntegrationStatus === 'code-mounted').length;
 const qa = [
   {id: 'registry-contracts', level: 'automated-rules', status: 'passed', scope: registryQaCommit, evidence: registryQaUrl, limits: '16 tests, strict types and lint for registry modules; scene/browser behavior is a separate qualification.'},
   {id: 'source-pixels-10', level: 'native-pixels', status: 'passed', scope: 'ten-selected-V5-PNGs', evidence: registryQaUrl, limits: 'Original SHA256, dimensions and alpha16; anatomical X/top remain visual estimates, without human art approval.'},
   {id: 'scene-mounting', level: 'static-code-inspection', status: mountedActors === 50 ? 'passed' : 'pending', scope: sourceCommit, evidence: villageModule + '; ' + capitalModule, limits: mountedActors + '/50 IDs found with matching profession/region and renderer wiring; static code evidence does not certify browser behavior.'},
+  {id: 'historical-workstations', level: 'static-code-inspection', status: historicalPosts.length === 4 && mountedHistoricalPosts === 4 ? 'passed' : 'pending', scope: sourceCommit, evidence: capitalModule, limits: mountedHistoricalPosts + '/4 existing animal-workstation IDs retained in the compiled urban population; no new actors counted.'},
   {id: 'browser', level: 'browser', status: 'not-recorded', scope: 'V115-scenes', evidence: '', limits: 'This export does not infer a browser pass from a registry or static renderer check.'},
   {id: 'human-art', level: 'human-art-review', status: 'not-recorded', scope: 'source-art-and-world-placement', evidence: '', limits: 'Technical alpha/socket checks and agent visual inspection are not a recorded human approval.'},
   {id: 'canonical-1-to-1', level: 'canonical-fidelity', status: 'not-certified', scope: 'original-project-clans-and-civic-actors', evidence: loreReference, limits: 'Original lore expansions remain declared original; no source claims full canonical certification.'},
@@ -184,6 +189,7 @@ const report = {
   summary: {
     historicalActors: 444, historicalAllocationsUnchanged: historical.length,
     newActors: 50, codeMountedNewActors: mountedActors, pendingSceneActors: 50 - mountedActors,
+    historicalWorkstationPosts: historicalPosts.length, codeMountedHistoricalWorkstations: mountedHistoricalPosts,
     clanOptions: 190, activeClanBindings: 10, reservedClanOptions: 180,
     v84VariantFiles: variantManifest.variants.length, v84RoleFamilies: api.HOMEWORLD_NPC_VARIANT_ROLES_V84.length,
     existingPublicActorsOutsideV84: publicLife.inhabitants.length,
@@ -202,7 +208,11 @@ for (let index = 0; index < args.length; index++) {
   else if (args[index] === '--output' && args[index + 1]) output = args[++index];
   else throw new Error('Unsupported or incomplete argument: ' + args[index]);
 }
-if (requireMounted) assert.equal(mountedActors, 50, 'All 50 scene bindings must be assembled before final integration export');
+if (requireMounted) {
+  assert.equal(mountedActors, 50, 'All 50 scene bindings must be assembled before final integration export');
+  assert.equal(historicalPosts.length, 4, 'All four existing animal-workstation records must remain present');
+  assert.equal(mountedHistoricalPosts, 4, 'All four existing animal-workstation IDs must remain in the compiled urban population');
+}
 const text = JSON.stringify(report, null, 2) + '\n';
 if (stdout) process.stdout.write(text);
 else {
