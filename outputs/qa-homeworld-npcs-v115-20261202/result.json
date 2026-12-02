@@ -1,0 +1,3988 @@
+{
+  "schemaVersion": 1,
+  "domain": "V115 Homeworld village physical NPCs and native civilian trades",
+  "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+  "expectedCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+  "driverCommit": "2f58d61ffff0c219207edbc3a9a09fabe8411767",
+  "status": "PASS_TARGETED_NATIVE_DEVELOPMENT_PARTIAL",
+  "executionMode": "native-vite-development",
+  "accessibilityStatus": "NO_TOUCH_TARGET_FINDINGS",
+  "productionValidation": "NOT_EXECUTED",
+  "artisticReview": "NOT_REVIEWED",
+  "canonicalFidelity": "NOT_CERTIFIED_1_TO_1",
+  "plannedCases": 3,
+  "completedCases": 3,
+  "selection": {
+    "regions": [
+      "ash-marches",
+      "glass-desert",
+      "pillar-jungle",
+      "luminous-marshes",
+      "storm-chain",
+      "leviathan-coast",
+      "thermal-caves",
+      "cold-crown",
+      "first-city-ruins",
+      "forbidden-reserve"
+    ],
+    "viewports": "desktop",
+    "caseIds": [
+      "pillar-jungle:service:forge",
+      "luminous-marshes:service:archive",
+      "thermal-caves:service:forge"
+    ]
+  },
+  "sourceBefore": [
+    {
+      "file": "app/game/HomeworldRegionV68.module.css",
+      "bytes": 6458,
+      "sha256": "3da06816abca1dd6964ea58f2fe59d9ea81d0913f090025d5d3609c7f23c4700"
+    },
+    {
+      "file": "app/game/systems/homeworldArtV64.ts",
+      "bytes": 16055,
+      "sha256": "a2a6e9609b65d4cdd99f69390459ca9795d48dd7d4372ed2d1b448072be294ac"
+    },
+    {
+      "file": "app/game/systems/homeworldGeometryV64.ts",
+      "bytes": 13103,
+      "sha256": "2ba2b827f2b541e3cc276825de339bcd9a51e9c723bd6116c7a5b0ab419ccbf3"
+    },
+    {
+      "file": "app/game/systems/homeworldCharacterPlacementV64.ts",
+      "bytes": 1422,
+      "sha256": "eb23358af96d6f4f2efad9df0d79bbc5f38960dad53799129bf8ead5b7372c9e"
+    },
+    {
+      "file": "app/game/systems/nativeImagePreloadV94.ts",
+      "bytes": 5493,
+      "sha256": "c9c5ebf0a7942c71e99fff8a39f74d7a24956e74e7792ef6a4615cc7af192c75"
+    },
+    {
+      "file": "app/game/HomeworldRegionV68.tsx",
+      "bytes": 62154,
+      "sha256": "a740c2fea89db53e083435c4bda68f1f9751bbbc8fc8cd78362153dbb2799270"
+    },
+    {
+      "file": "app/game/HomeworldNpcSpriteV84.tsx",
+      "bytes": 2459,
+      "sha256": "6a7cda5b10dd00aa5f0123f42240e0fa322c8a85f2cfedc53e6660ceefb5c0af"
+    },
+    {
+      "file": "app/game/HomeworldClanNpcSpriteV115.tsx",
+      "bytes": 2358,
+      "sha256": "ed83fb994a3c224603d0477aca86bc63f54a2dc1c7ebe1a1635fc7daa4592195"
+    },
+    {
+      "file": "app/game/systems/homeworldRegionsV68.ts",
+      "bytes": 57663,
+      "sha256": "c85b2853aa505579f1323c2bbf4adfe50f55fc89a5e571b7fc2ed63411f0e723"
+    },
+    {
+      "file": "app/game/systems/homeworldVillageServiceNpcsV115.ts",
+      "bytes": 5878,
+      "sha256": "54c47b041ea66c24a3f39604a3900e1c61e3c4f6313fb0fc95fa0b455720cea7"
+    },
+    {
+      "file": "app/game/systems/homeworldVillageActivitiesV70.ts",
+      "bytes": 8593,
+      "sha256": "2bd164a1d921e1bef9a7a7f37bcd93c9eef342914d308bdfea49d9911af9c046"
+    },
+    {
+      "file": "app/game/systems/homeworldNpcCastingV115.ts",
+      "bytes": 3476,
+      "sha256": "fc3d051406f570b67f42b5662734435c41c0ee470ed2ed08dd4ddf0b86becc2c"
+    },
+    {
+      "file": "app/game/systems/homeworldClanCastingV115.ts",
+      "bytes": 6549,
+      "sha256": "78b2825bfd9410b3a1ed12d7c3a3092b3ac4529188eefcefc6d5fd410acaa9b6"
+    },
+    {
+      "file": "app/game/data/homeworldNpcCastV84.json",
+      "bytes": 106005,
+      "sha256": "0d6346b6b0a9f44898d8a837f3da8be090e8664d7b08912a7121218e793955d8"
+    },
+    {
+      "file": "app/game/data/homeworldNpcCastV115.json",
+      "bytes": 22325,
+      "sha256": "1fc95850abcd16d777db8827091639cdb53f256ab1ebe29b70a3a7296ca786da"
+    },
+    {
+      "file": "app/game/data/homeworldNpcVariantsV84.json",
+      "bytes": 550770,
+      "sha256": "a61de4c3c0b52aa19a485209b4b94beceec54c46bfc3d7f39053e351efe1c0f7"
+    },
+    {
+      "file": "app/game/data/homeworldClanCastingV115.json",
+      "bytes": 15793,
+      "sha256": "967b04f41dfd3104aba4e67eafd86897310ea1601ab9aca30f34f7d849ba1baa"
+    },
+    {
+      "file": "desktop/vite.config.ts",
+      "bytes": 871,
+      "sha256": "9841936593273e14d4d246856412c8ad81ad386be15cab7aa8f82d37058ed2be"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411"
+    },
+    {
+      "file": "public/game/homeworld/v84/npcs/forge-master/18.png",
+      "bytes": 2071069,
+      "sha256": "07d44f5ed5d844490d9d7050c73f685c3d4cfb15dc62e26f58f5d42cafe80069"
+    },
+    {
+      "file": "public/game/homeworld/v84/npcs/archivist/19.png",
+      "bytes": 2154218,
+      "sha256": "873bbd94d330bfd7034a29208c33a81abcdc857f26f79e99d0be689e9275bbb4"
+    },
+    {
+      "file": "public/game/homeworld/v84/npcs/forge-master/12.png",
+      "bytes": 2053843,
+      "sha256": "a28d8f5b2d2bbe5f5cbb2a0580e5ccfdba878570aaffce74f6a7079282abd71b"
+    },
+    {
+      "file": "scripts/qa-homeworld-npcs-v115-20261202.mjs",
+      "bytes": 33604,
+      "sha256": "1da8d81f37aedaeb103e3c43dcfc00063bf32f07b48389a36fc3b810d17ba7b2"
+    },
+    {
+      "file": "scripts/homeworld-region-navigation-v68.mjs",
+      "bytes": 6997,
+      "sha256": "38a3cb4f6bee1981861077d9016a91c92806a200d373ca7305e3f771cc76709a"
+    },
+    {
+      "file": "scripts/homeworld-qa-model-v64.mjs",
+      "bytes": 1923,
+      "sha256": "85441450063cf646ec6e778368ad685f54c3e9b7fc4515d669ce98018c83d283"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "file": "app/game/HomeworldRegionV68.module.css",
+      "bytes": 6458,
+      "sha256": "3da06816abca1dd6964ea58f2fe59d9ea81d0913f090025d5d3609c7f23c4700"
+    },
+    {
+      "file": "app/game/systems/homeworldArtV64.ts",
+      "bytes": 16055,
+      "sha256": "a2a6e9609b65d4cdd99f69390459ca9795d48dd7d4372ed2d1b448072be294ac"
+    },
+    {
+      "file": "app/game/systems/homeworldGeometryV64.ts",
+      "bytes": 13103,
+      "sha256": "2ba2b827f2b541e3cc276825de339bcd9a51e9c723bd6116c7a5b0ab419ccbf3"
+    },
+    {
+      "file": "app/game/systems/homeworldCharacterPlacementV64.ts",
+      "bytes": 1422,
+      "sha256": "eb23358af96d6f4f2efad9df0d79bbc5f38960dad53799129bf8ead5b7372c9e"
+    },
+    {
+      "file": "app/game/systems/nativeImagePreloadV94.ts",
+      "bytes": 5493,
+      "sha256": "c9c5ebf0a7942c71e99fff8a39f74d7a24956e74e7792ef6a4615cc7af192c75"
+    },
+    {
+      "file": "app/game/HomeworldRegionV68.tsx",
+      "bytes": 62154,
+      "sha256": "a740c2fea89db53e083435c4bda68f1f9751bbbc8fc8cd78362153dbb2799270"
+    },
+    {
+      "file": "app/game/HomeworldNpcSpriteV84.tsx",
+      "bytes": 2459,
+      "sha256": "6a7cda5b10dd00aa5f0123f42240e0fa322c8a85f2cfedc53e6660ceefb5c0af"
+    },
+    {
+      "file": "app/game/HomeworldClanNpcSpriteV115.tsx",
+      "bytes": 2358,
+      "sha256": "ed83fb994a3c224603d0477aca86bc63f54a2dc1c7ebe1a1635fc7daa4592195"
+    },
+    {
+      "file": "app/game/systems/homeworldRegionsV68.ts",
+      "bytes": 57663,
+      "sha256": "c85b2853aa505579f1323c2bbf4adfe50f55fc89a5e571b7fc2ed63411f0e723"
+    },
+    {
+      "file": "app/game/systems/homeworldVillageServiceNpcsV115.ts",
+      "bytes": 5878,
+      "sha256": "54c47b041ea66c24a3f39604a3900e1c61e3c4f6313fb0fc95fa0b455720cea7"
+    },
+    {
+      "file": "app/game/systems/homeworldVillageActivitiesV70.ts",
+      "bytes": 8593,
+      "sha256": "2bd164a1d921e1bef9a7a7f37bcd93c9eef342914d308bdfea49d9911af9c046"
+    },
+    {
+      "file": "app/game/systems/homeworldNpcCastingV115.ts",
+      "bytes": 3476,
+      "sha256": "fc3d051406f570b67f42b5662734435c41c0ee470ed2ed08dd4ddf0b86becc2c"
+    },
+    {
+      "file": "app/game/systems/homeworldClanCastingV115.ts",
+      "bytes": 6549,
+      "sha256": "78b2825bfd9410b3a1ed12d7c3a3092b3ac4529188eefcefc6d5fd410acaa9b6"
+    },
+    {
+      "file": "app/game/data/homeworldNpcCastV84.json",
+      "bytes": 106005,
+      "sha256": "0d6346b6b0a9f44898d8a837f3da8be090e8664d7b08912a7121218e793955d8"
+    },
+    {
+      "file": "app/game/data/homeworldNpcCastV115.json",
+      "bytes": 22325,
+      "sha256": "1fc95850abcd16d777db8827091639cdb53f256ab1ebe29b70a3a7296ca786da"
+    },
+    {
+      "file": "app/game/data/homeworldNpcVariantsV84.json",
+      "bytes": 550770,
+      "sha256": "a61de4c3c0b52aa19a485209b4b94beceec54c46bfc3d7f39053e351efe1c0f7"
+    },
+    {
+      "file": "app/game/data/homeworldClanCastingV115.json",
+      "bytes": 15793,
+      "sha256": "967b04f41dfd3104aba4e67eafd86897310ea1601ab9aca30f34f7d849ba1baa"
+    },
+    {
+      "file": "desktop/vite.config.ts",
+      "bytes": 871,
+      "sha256": "9841936593273e14d4d246856412c8ad81ad386be15cab7aa8f82d37058ed2be"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411"
+    },
+    {
+      "file": "public/game/homeworld/v84/npcs/forge-master/18.png",
+      "bytes": 2071069,
+      "sha256": "07d44f5ed5d844490d9d7050c73f685c3d4cfb15dc62e26f58f5d42cafe80069"
+    },
+    {
+      "file": "public/game/homeworld/v84/npcs/archivist/19.png",
+      "bytes": 2154218,
+      "sha256": "873bbd94d330bfd7034a29208c33a81abcdc857f26f79e99d0be689e9275bbb4"
+    },
+    {
+      "file": "public/game/homeworld/v84/npcs/forge-master/12.png",
+      "bytes": 2053843,
+      "sha256": "a28d8f5b2d2bbe5f5cbb2a0580e5ccfdba878570aaffce74f6a7079282abd71b"
+    },
+    {
+      "file": "scripts/qa-homeworld-npcs-v115-20261202.mjs",
+      "bytes": 33604,
+      "sha256": "1da8d81f37aedaeb103e3c43dcfc00063bf32f07b48389a36fc3b810d17ba7b2"
+    },
+    {
+      "file": "scripts/homeworld-region-navigation-v68.mjs",
+      "bytes": 6997,
+      "sha256": "38a3cb4f6bee1981861077d9016a91c92806a200d373ca7305e3f771cc76709a"
+    },
+    {
+      "file": "scripts/homeworld-qa-model-v64.mjs",
+      "bytes": 1923,
+      "sha256": "85441450063cf646ec6e778368ad685f54c3e9b7fc4515d669ce98018c83d283"
+    }
+  ],
+  "nativeSources": [
+    {
+      "npcId": "pillar-jungle:service:forge",
+      "regionId": "pillar-jungle",
+      "kind": "variant",
+      "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+      "sourceId": "forge-master-18",
+      "bytes": 2071069,
+      "sha256": "07d44f5ed5d844490d9d7050c73f685c3d4cfb15dc62e26f58f5d42cafe80069",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "pivot": {
+        "x": 512,
+        "y": 1496
+      },
+      "bodyHeightPixels": 1481,
+      "clanId": null,
+      "actorIdentityStatus": "original-project-supplemental-cast",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "motionStatus": "single-pose-static"
+    },
+    {
+      "npcId": "luminous-marshes:service:archive",
+      "regionId": "luminous-marshes",
+      "kind": "variant",
+      "src": "/game/homeworld/v84/npcs/archivist/19.png",
+      "sourceId": "archivist-19",
+      "bytes": 2154218,
+      "sha256": "873bbd94d330bfd7034a29208c33a81abcdc857f26f79e99d0be689e9275bbb4",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "pivot": {
+        "x": 512,
+        "y": 1481
+      },
+      "bodyHeightPixels": 1441,
+      "clanId": null,
+      "actorIdentityStatus": "original-project-supplemental-cast",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "motionStatus": "single-pose-static"
+    },
+    {
+      "npcId": "thermal-caves:service:forge",
+      "regionId": "thermal-caves",
+      "kind": "variant",
+      "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+      "sourceId": "forge-master-12",
+      "bytes": 2053843,
+      "sha256": "a28d8f5b2d2bbe5f5cbb2a0580e5ccfdba878570aaffce74f6a7079282abd71b",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "pivot": {
+        "x": 512,
+        "y": 1468
+      },
+      "bodyHeightPixels": 1444,
+      "clanId": null,
+      "actorIdentityStatus": "original-project-supplemental-cast",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "motionStatus": "single-pose-static"
+    }
+  ],
+  "fixtures": [
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "npcId": "pillar-jungle:service:forge",
+      "regionId": "pillar-jungle",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "state": {
+        "version": 1,
+        "regionId": "pillar-jungle",
+        "runId": "npc-v115-pillar-jungle-service-forge-desktop",
+        "tick": 0,
+        "walked": 0,
+        "zone": "interior",
+        "direction": "outbound",
+        "actor": {
+          "x": 380,
+          "y": 620,
+          "vx": 0,
+          "vy": 0,
+          "grounded": true,
+          "facing": 1
+        },
+        "routeVisited": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "villageEntered": true,
+        "buildingId": "forge",
+        "visitedBuildings": [
+          "forge"
+        ],
+        "greeted": [],
+        "traces": [],
+        "recovered": false,
+        "reported": false,
+        "evaded": 0,
+        "hazardArmed": false,
+        "observedTicks": 0,
+        "protectedPosts": [],
+        "fauna": {
+          "x": 7450,
+          "y": 1940,
+          "phase": "quiet",
+          "ticks": 0,
+          "targetY": 1940,
+          "evaded": 0,
+          "touches": 0,
+          "touchedThisRecovery": false,
+          "hitThisCharge": false
+        },
+        "pendingFieldEvent": null,
+        "eventReceipts": [],
+        "status": "walking"
+      },
+      "scope": "Declared normalized initial checkpoint; not browser travel into this community or earned campaign admission",
+      "reserveAdmission": null
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "npcId": "luminous-marshes:service:archive",
+      "regionId": "luminous-marshes",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "state": {
+        "version": 1,
+        "regionId": "luminous-marshes",
+        "runId": "npc-v115-luminous-marshes-service-archive-desktop",
+        "tick": 0,
+        "walked": 0,
+        "zone": "interior",
+        "direction": "outbound",
+        "actor": {
+          "x": 380,
+          "y": 620,
+          "vx": 0,
+          "vy": 0,
+          "grounded": true,
+          "facing": 1
+        },
+        "routeVisited": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "villageEntered": true,
+        "buildingId": "archive",
+        "visitedBuildings": [
+          "archive"
+        ],
+        "greeted": [],
+        "traces": [],
+        "recovered": false,
+        "reported": false,
+        "evaded": 0,
+        "hazardArmed": false,
+        "observedTicks": 0,
+        "protectedPosts": [],
+        "fauna": {
+          "x": 7450,
+          "y": 1940,
+          "phase": "quiet",
+          "ticks": 0,
+          "targetY": 1940,
+          "evaded": 0,
+          "touches": 0,
+          "touchedThisRecovery": false,
+          "hitThisCharge": false
+        },
+        "pendingFieldEvent": null,
+        "eventReceipts": [],
+        "status": "walking"
+      },
+      "scope": "Declared normalized initial checkpoint; not browser travel into this community or earned campaign admission",
+      "reserveAdmission": null
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "npcId": "thermal-caves:service:forge",
+      "regionId": "thermal-caves",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "state": {
+        "version": 1,
+        "regionId": "thermal-caves",
+        "runId": "npc-v115-thermal-caves-service-forge-desktop",
+        "tick": 0,
+        "walked": 0,
+        "zone": "interior",
+        "direction": "outbound",
+        "actor": {
+          "x": 380,
+          "y": 620,
+          "vx": 0,
+          "vy": 0,
+          "grounded": true,
+          "facing": 1
+        },
+        "routeVisited": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "villageEntered": true,
+        "buildingId": "forge",
+        "visitedBuildings": [
+          "forge"
+        ],
+        "greeted": [],
+        "traces": [],
+        "recovered": false,
+        "reported": false,
+        "evaded": 0,
+        "hazardArmed": false,
+        "observedTicks": 0,
+        "protectedPosts": [],
+        "fauna": {
+          "x": 7450,
+          "y": 1940,
+          "phase": "quiet",
+          "ticks": 0,
+          "targetY": 1940,
+          "evaded": 0,
+          "touches": 0,
+          "touchedThisRecovery": false,
+          "hitThisCharge": false
+        },
+        "pendingFieldEvent": null,
+        "eventReceipts": [],
+        "status": "walking"
+      },
+      "scope": "Declared normalized initial checkpoint; not browser travel into this community or earned campaign admission",
+      "reserveAdmission": null
+    }
+  ],
+  "checks": [
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "local application HTML is served",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "url": "http://127.0.0.1:3106/",
+        "status": 200
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "local application HTML is served",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "url": "http://127.0.0.1:3106/",
+        "status": 200
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "clock acquisition preserves the paused native checkpoint",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "before": {
+          "tick": "0",
+          "actor": {
+            "x": 380,
+            "y": 620
+          }
+        },
+        "after": {
+          "tick": "0",
+          "actor": {
+            "x": 380,
+            "y": 620
+          }
+        },
+        "marginMs": 1000
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "ordinary campaign menu resumes the exact declared scene",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "native-body uses the exact registered native file",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "expected": "/game/homeworld/v84/npcs/forge-master/18.png",
+        "actual": {
+          "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "pillar-jungle:service:forge",
+          "clanId": null,
+          "left": -34.5712,
+          "top": -101.013,
+          "width": 69.1425,
+          "height": 103.714,
+          "animationName": "none",
+          "box": {
+            "x": 553.8287353515625,
+            "y": 352.93170166015625,
+            "width": 67.7578125,
+            "height": 101.62908935546875,
+            "top": 352.93170166015625,
+            "right": 621.5865478515625,
+            "bottom": 454.560791015625,
+            "left": 553.8287353515625
+          }
+        }
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "native-body is the correct explicit actor identity",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+        "naturalWidth": 1024,
+        "naturalHeight": 1536,
+        "complete": true,
+        "clip": "idle",
+        "frame": "0",
+        "motion": "single-pose-static",
+        "moving": "false",
+        "identity": "pillar-jungle:service:forge",
+        "clanId": null,
+        "left": -34.5712,
+        "top": -101.013,
+        "width": 69.1425,
+        "height": 103.714,
+        "animationName": "none",
+        "box": {
+          "x": 553.8287353515625,
+          "y": 352.93170166015625,
+          "width": 67.7578125,
+          "height": 101.62908935546875,
+          "top": 352.93170166015625,
+          "right": 621.5865478515625,
+          "bottom": 454.560791015625,
+          "left": 553.8287353515625
+        }
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "native-body remains a static native pose",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+        "naturalWidth": 1024,
+        "naturalHeight": 1536,
+        "complete": true,
+        "clip": "idle",
+        "frame": "0",
+        "motion": "single-pose-static",
+        "moving": "false",
+        "identity": "pillar-jungle:service:forge",
+        "clanId": null,
+        "left": -34.5712,
+        "top": -101.013,
+        "width": 69.1425,
+        "height": 103.714,
+        "animationName": "none",
+        "box": {
+          "x": 553.8287353515625,
+          "y": 352.93170166015625,
+          "width": 67.7578125,
+          "height": 101.62908935546875,
+          "top": 352.93170166015625,
+          "right": 621.5865478515625,
+          "bottom": 454.560791015625,
+          "left": 553.8287353515625
+        }
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "native-body has complete native dimensions",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+        "naturalWidth": 1024,
+        "naturalHeight": 1536,
+        "complete": true,
+        "clip": "idle",
+        "frame": "0",
+        "motion": "single-pose-static",
+        "moving": "false",
+        "identity": "pillar-jungle:service:forge",
+        "clanId": null,
+        "left": -34.5712,
+        "top": -101.013,
+        "width": 69.1425,
+        "height": 103.714,
+        "animationName": "none",
+        "box": {
+          "x": 553.8287353515625,
+          "y": 352.93170166015625,
+          "width": 67.7578125,
+          "height": 101.62908935546875,
+          "top": 352.93170166015625,
+          "right": 621.5865478515625,
+          "bottom": 454.560791015625,
+          "left": 553.8287353515625
+        }
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "native-body sole pivot is on its declared ground point",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "dom": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 308
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "pillar-jungle:service:forge",
+            "clanId": null,
+            "left": -34.5712,
+            "top": -101.013,
+            "width": 69.1425,
+            "height": 103.714,
+            "animationName": "none",
+            "box": {
+              "x": 553.8287353515625,
+              "y": 352.93170166015625,
+              "width": 67.7578125,
+              "height": 101.62908935546875,
+              "top": 352.93170166015625,
+              "right": 621.5865478515625,
+              "bottom": 454.560791015625,
+              "left": 553.8287353515625
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        },
+        "expectedPivot": {
+          "x": 512,
+          "y": 1496
+        },
+        "scale": 0.0675219446320054
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "native-body body rectangle fits the actual scene viewport",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "body": {
+          "x": 553.8287353515625,
+          "y": 352.93170166015625,
+          "width": 67.7578125,
+          "height": 101.62908935546875,
+          "top": 352.93170166015625,
+          "right": 621.5865478515625,
+          "bottom": 454.560791015625,
+          "left": 553.8287353515625
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "native-body capture preserves exact DOM and physical state",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "before": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 308
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "pillar-jungle:service:forge",
+            "clanId": null,
+            "left": -34.5712,
+            "top": -101.013,
+            "width": 69.1425,
+            "height": 103.714,
+            "animationName": "none",
+            "box": {
+              "x": 553.8287353515625,
+              "y": 352.93170166015625,
+              "width": 67.7578125,
+              "height": 101.62908935546875,
+              "top": 352.93170166015625,
+              "right": 621.5865478515625,
+              "bottom": 454.560791015625,
+              "left": 553.8287353515625
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        },
+        "after": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 308
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "pillar-jungle:service:forge",
+            "clanId": null,
+            "left": -34.5712,
+            "top": -101.013,
+            "width": 69.1425,
+            "height": 103.714,
+            "animationName": "none",
+            "box": {
+              "x": 553.8287353515625,
+              "y": 352.93170166015625,
+              "width": 67.7578125,
+              "height": 101.62908935546875,
+              "top": 352.93170166015625,
+              "right": 621.5865478515625,
+              "bottom": 454.560791015625,
+              "left": 553.8287353515625
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        }
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "exactly one supplemental host owns this room",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "native service dialogue names the physical host",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "service-dialogue capture preserves exact DOM and physical state",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "before": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 308
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "pillar-jungle:service:forge",
+            "clanId": null,
+            "left": -34.5712,
+            "top": -101.013,
+            "width": 69.1425,
+            "height": 103.714,
+            "animationName": "none",
+            "box": {
+              "x": 553.8287353515625,
+              "y": 352.93170166015625,
+              "width": 67.7578125,
+              "height": 101.62908935546875,
+              "top": 352.93170166015625,
+              "right": 621.5865478515625,
+              "bottom": 454.560791015625,
+              "left": 553.8287353515625
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        },
+        "after": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 308
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "pillar-jungle:service:forge",
+            "clanId": null,
+            "left": -34.5712,
+            "top": -101.013,
+            "width": 69.1425,
+            "height": 103.714,
+            "animationName": "none",
+            "box": {
+              "x": 553.8287353515625,
+              "y": 352.93170166015625,
+              "width": 67.7578125,
+              "height": 101.62908935546875,
+              "top": 352.93170166015625,
+              "right": 621.5865478515625,
+              "bottom": 454.560791015625,
+              "left": 553.8287353515625
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        }
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "native south threshold returns to the village",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "service and return preserve inventory, rank, appearance and contract rewards",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "expectedReward": "none"
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "name": "supplemental civilian interaction creates no historic witness or field proof",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "local application HTML is served",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "url": "http://127.0.0.1:3106/",
+        "status": 200
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "local application HTML is served",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "url": "http://127.0.0.1:3106/",
+        "status": 200
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "clock acquisition preserves the paused native checkpoint",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "before": {
+          "tick": "0",
+          "actor": {
+            "x": 380,
+            "y": 620
+          }
+        },
+        "after": {
+          "tick": "0",
+          "actor": {
+            "x": 380,
+            "y": 620
+          }
+        },
+        "marginMs": 1000
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "ordinary campaign menu resumes the exact declared scene",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "native-body uses the exact registered native file",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "expected": "/game/homeworld/v84/npcs/archivist/19.png",
+        "actual": {
+          "src": "/game/homeworld/v84/npcs/archivist/19.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "luminous-marshes:service:archive",
+          "clanId": null,
+          "left": -35.5309,
+          "top": -102.776,
+          "width": 71.0618,
+          "height": 106.593,
+          "animationName": "none",
+          "box": {
+            "x": 552.8947143554688,
+            "y": 351.201416015625,
+            "width": 69.62591552734375,
+            "height": 104.446533203125,
+            "top": 351.201416015625,
+            "right": 622.5206298828125,
+            "bottom": 455.64794921875,
+            "left": 552.8947143554688
+          }
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "native-body is the correct explicit actor identity",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "src": "/game/homeworld/v84/npcs/archivist/19.png",
+        "naturalWidth": 1024,
+        "naturalHeight": 1536,
+        "complete": true,
+        "clip": "idle",
+        "frame": "0",
+        "motion": "single-pose-static",
+        "moving": "false",
+        "identity": "luminous-marshes:service:archive",
+        "clanId": null,
+        "left": -35.5309,
+        "top": -102.776,
+        "width": 71.0618,
+        "height": 106.593,
+        "animationName": "none",
+        "box": {
+          "x": 552.8947143554688,
+          "y": 351.201416015625,
+          "width": 69.62591552734375,
+          "height": 104.446533203125,
+          "top": 351.201416015625,
+          "right": 622.5206298828125,
+          "bottom": 455.64794921875,
+          "left": 552.8947143554688
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "native-body remains a static native pose",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "src": "/game/homeworld/v84/npcs/archivist/19.png",
+        "naturalWidth": 1024,
+        "naturalHeight": 1536,
+        "complete": true,
+        "clip": "idle",
+        "frame": "0",
+        "motion": "single-pose-static",
+        "moving": "false",
+        "identity": "luminous-marshes:service:archive",
+        "clanId": null,
+        "left": -35.5309,
+        "top": -102.776,
+        "width": 71.0618,
+        "height": 106.593,
+        "animationName": "none",
+        "box": {
+          "x": 552.8947143554688,
+          "y": 351.201416015625,
+          "width": 69.62591552734375,
+          "height": 104.446533203125,
+          "top": 351.201416015625,
+          "right": 622.5206298828125,
+          "bottom": 455.64794921875,
+          "left": 552.8947143554688
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "native-body has complete native dimensions",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "src": "/game/homeworld/v84/npcs/archivist/19.png",
+        "naturalWidth": 1024,
+        "naturalHeight": 1536,
+        "complete": true,
+        "clip": "idle",
+        "frame": "0",
+        "motion": "single-pose-static",
+        "moving": "false",
+        "identity": "luminous-marshes:service:archive",
+        "clanId": null,
+        "left": -35.5309,
+        "top": -102.776,
+        "width": 71.0618,
+        "height": 106.593,
+        "animationName": "none",
+        "box": {
+          "x": 552.8947143554688,
+          "y": 351.201416015625,
+          "width": 69.62591552734375,
+          "height": 104.446533203125,
+          "top": 351.201416015625,
+          "right": 622.5206298828125,
+          "bottom": 455.64794921875,
+          "left": 552.8947143554688
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "native-body sole pivot is on its declared ground point",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "dom": {
+          "zone": "interior",
+          "buildingId": "archive",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/archivist/19.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "luminous-marshes:service:archive",
+            "clanId": null,
+            "left": -35.5309,
+            "top": -102.776,
+            "width": 71.0618,
+            "height": 106.593,
+            "animationName": "none",
+            "box": {
+              "x": 552.8947143554688,
+              "y": 351.201416015625,
+              "width": 69.62591552734375,
+              "height": 104.446533203125,
+              "top": 351.201416015625,
+              "right": 622.5206298828125,
+              "bottom": 455.64794921875,
+              "left": 552.8947143554688
+            }
+          },
+          "caption": {
+            "text": "Responsable des récits",
+            "box": {
+              "x": 506.73516845703125,
+              "y": 465.6317138671875,
+              "width": 161.9296875,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 668.6648559570312,
+              "bottom": 496.501708984375,
+              "left": 506.73516845703125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 165,
+            "clientWidth": 165
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        },
+        "expectedPivot": {
+          "x": 512,
+          "y": 1481
+        },
+        "scale": 0.06939625260235947
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "native-body body rectangle fits the actual scene viewport",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "body": {
+          "x": 552.8947143554688,
+          "y": 351.201416015625,
+          "width": 69.62591552734375,
+          "height": 104.446533203125,
+          "top": 351.201416015625,
+          "right": 622.5206298828125,
+          "bottom": 455.64794921875,
+          "left": 552.8947143554688
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "native-body capture preserves exact DOM and physical state",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "before": {
+          "zone": "interior",
+          "buildingId": "archive",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/archivist/19.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "luminous-marshes:service:archive",
+            "clanId": null,
+            "left": -35.5309,
+            "top": -102.776,
+            "width": 71.0618,
+            "height": 106.593,
+            "animationName": "none",
+            "box": {
+              "x": 552.8947143554688,
+              "y": 351.201416015625,
+              "width": 69.62591552734375,
+              "height": 104.446533203125,
+              "top": 351.201416015625,
+              "right": 622.5206298828125,
+              "bottom": 455.64794921875,
+              "left": 552.8947143554688
+            }
+          },
+          "caption": {
+            "text": "Responsable des récits",
+            "box": {
+              "x": 506.73516845703125,
+              "y": 465.6317138671875,
+              "width": 161.9296875,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 668.6648559570312,
+              "bottom": 496.501708984375,
+              "left": 506.73516845703125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 165,
+            "clientWidth": 165
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        },
+        "after": {
+          "zone": "interior",
+          "buildingId": "archive",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/archivist/19.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "luminous-marshes:service:archive",
+            "clanId": null,
+            "left": -35.5309,
+            "top": -102.776,
+            "width": 71.0618,
+            "height": 106.593,
+            "animationName": "none",
+            "box": {
+              "x": 552.8947143554688,
+              "y": 351.201416015625,
+              "width": 69.62591552734375,
+              "height": 104.446533203125,
+              "top": 351.201416015625,
+              "right": 622.5206298828125,
+              "bottom": 455.64794921875,
+              "left": 552.8947143554688
+            }
+          },
+          "caption": {
+            "text": "Responsable des récits",
+            "box": {
+              "x": 506.73516845703125,
+              "y": 465.6317138671875,
+              "width": 161.9296875,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 668.6648559570312,
+              "bottom": 496.501708984375,
+              "left": 506.73516845703125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 165,
+            "clientWidth": 165
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "exactly one supplemental host owns this room",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "native service dialogue names the physical host",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "service-dialogue capture preserves exact DOM and physical state",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "before": {
+          "zone": "interior",
+          "buildingId": "archive",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/archivist/19.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "luminous-marshes:service:archive",
+            "clanId": null,
+            "left": -35.5309,
+            "top": -102.776,
+            "width": 71.0618,
+            "height": 106.593,
+            "animationName": "none",
+            "box": {
+              "x": 552.8947143554688,
+              "y": 351.201416015625,
+              "width": 69.62591552734375,
+              "height": 104.446533203125,
+              "top": 351.201416015625,
+              "right": 622.5206298828125,
+              "bottom": 455.64794921875,
+              "left": 552.8947143554688
+            }
+          },
+          "caption": {
+            "text": "Responsable des récits",
+            "box": {
+              "x": 506.73516845703125,
+              "y": 465.6317138671875,
+              "width": 161.9296875,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 668.6648559570312,
+              "bottom": 496.501708984375,
+              "left": 506.73516845703125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 165,
+            "clientWidth": 165
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        },
+        "after": {
+          "zone": "interior",
+          "buildingId": "archive",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/archivist/19.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "luminous-marshes:service:archive",
+            "clanId": null,
+            "left": -35.5309,
+            "top": -102.776,
+            "width": 71.0618,
+            "height": 106.593,
+            "animationName": "none",
+            "box": {
+              "x": 552.8947143554688,
+              "y": 351.201416015625,
+              "width": 69.62591552734375,
+              "height": 104.446533203125,
+              "top": 351.201416015625,
+              "right": 622.5206298828125,
+              "bottom": 455.64794921875,
+              "left": 552.8947143554688
+            }
+          },
+          "caption": {
+            "text": "Responsable des récits",
+            "box": {
+              "x": 506.73516845703125,
+              "y": 465.6317138671875,
+              "width": 161.9296875,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 668.6648559570312,
+              "bottom": 496.501708984375,
+              "left": 506.73516845703125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 165,
+            "clientWidth": 165
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "native south threshold returns to the village",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "service and return preserve inventory, rank, appearance and contract rewards",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "expectedReward": "none"
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "name": "supplemental civilian interaction creates no historic witness or field proof",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "local application HTML is served",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "url": "http://127.0.0.1:3106/",
+        "status": 200
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "local application HTML is served",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "url": "http://127.0.0.1:3106/",
+        "status": 200
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "clock acquisition preserves the paused native checkpoint",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "before": {
+          "tick": "0",
+          "actor": {
+            "x": 380,
+            "y": 620
+          }
+        },
+        "after": {
+          "tick": "0",
+          "actor": {
+            "x": 380,
+            "y": 620
+          }
+        },
+        "marginMs": 1000
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "ordinary campaign menu resumes the exact declared scene",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "native-body uses the exact registered native file",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "expected": "/game/homeworld/v84/npcs/forge-master/12.png",
+        "actual": {
+          "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "thermal-caves:service:forge",
+          "clanId": null,
+          "left": -35.4571,
+          "top": -101.662,
+          "width": 70.9141,
+          "height": 106.371,
+          "animationName": "none",
+          "box": {
+            "x": 552.9559326171875,
+            "y": 352.28857421875,
+            "width": 69.4881591796875,
+            "height": 104.23220825195312,
+            "top": 352.28857421875,
+            "right": 622.444091796875,
+            "bottom": 456.5207824707031,
+            "left": 552.9559326171875
+          }
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "native-body is the correct explicit actor identity",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+        "naturalWidth": 1024,
+        "naturalHeight": 1536,
+        "complete": true,
+        "clip": "idle",
+        "frame": "0",
+        "motion": "single-pose-static",
+        "moving": "false",
+        "identity": "thermal-caves:service:forge",
+        "clanId": null,
+        "left": -35.4571,
+        "top": -101.662,
+        "width": 70.9141,
+        "height": 106.371,
+        "animationName": "none",
+        "box": {
+          "x": 552.9559326171875,
+          "y": 352.28857421875,
+          "width": 69.4881591796875,
+          "height": 104.23220825195312,
+          "top": 352.28857421875,
+          "right": 622.444091796875,
+          "bottom": 456.5207824707031,
+          "left": 552.9559326171875
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "native-body remains a static native pose",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+        "naturalWidth": 1024,
+        "naturalHeight": 1536,
+        "complete": true,
+        "clip": "idle",
+        "frame": "0",
+        "motion": "single-pose-static",
+        "moving": "false",
+        "identity": "thermal-caves:service:forge",
+        "clanId": null,
+        "left": -35.4571,
+        "top": -101.662,
+        "width": 70.9141,
+        "height": 106.371,
+        "animationName": "none",
+        "box": {
+          "x": 552.9559326171875,
+          "y": 352.28857421875,
+          "width": 69.4881591796875,
+          "height": 104.23220825195312,
+          "top": 352.28857421875,
+          "right": 622.444091796875,
+          "bottom": 456.5207824707031,
+          "left": 552.9559326171875
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "native-body has complete native dimensions",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+        "naturalWidth": 1024,
+        "naturalHeight": 1536,
+        "complete": true,
+        "clip": "idle",
+        "frame": "0",
+        "motion": "single-pose-static",
+        "moving": "false",
+        "identity": "thermal-caves:service:forge",
+        "clanId": null,
+        "left": -35.4571,
+        "top": -101.662,
+        "width": 70.9141,
+        "height": 106.371,
+        "animationName": "none",
+        "box": {
+          "x": 552.9559326171875,
+          "y": 352.28857421875,
+          "width": 69.4881591796875,
+          "height": 104.23220825195312,
+          "top": 352.28857421875,
+          "right": 622.444091796875,
+          "bottom": 456.5207824707031,
+          "left": 552.9559326171875
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "native-body sole pivot is on its declared ground point",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "dom": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "thermal-caves:service:forge",
+            "clanId": null,
+            "left": -35.4571,
+            "top": -101.662,
+            "width": 70.9141,
+            "height": 106.371,
+            "animationName": "none",
+            "box": {
+              "x": 552.9559326171875,
+              "y": 352.28857421875,
+              "width": 69.4881591796875,
+              "height": 104.23220825195312,
+              "top": 352.28857421875,
+              "right": 622.444091796875,
+              "bottom": 456.5207824707031,
+              "left": 552.9559326171875
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        },
+        "expectedPivot": {
+          "x": 512,
+          "y": 1468
+        },
+        "scale": 0.06925207756232687
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "native-body body rectangle fits the actual scene viewport",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "body": {
+          "x": 552.9559326171875,
+          "y": 352.28857421875,
+          "width": 69.4881591796875,
+          "height": 104.23220825195312,
+          "top": 352.28857421875,
+          "right": 622.444091796875,
+          "bottom": 456.5207824707031,
+          "left": 552.9559326171875
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "native-body capture preserves exact DOM and physical state",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "before": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "thermal-caves:service:forge",
+            "clanId": null,
+            "left": -35.4571,
+            "top": -101.662,
+            "width": 70.9141,
+            "height": 106.371,
+            "animationName": "none",
+            "box": {
+              "x": 552.9559326171875,
+              "y": 352.28857421875,
+              "width": 69.4881591796875,
+              "height": 104.23220825195312,
+              "top": 352.28857421875,
+              "right": 622.444091796875,
+              "bottom": 456.5207824707031,
+              "left": 552.9559326171875
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        },
+        "after": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "thermal-caves:service:forge",
+            "clanId": null,
+            "left": -35.4571,
+            "top": -101.662,
+            "width": 70.9141,
+            "height": 106.371,
+            "animationName": "none",
+            "box": {
+              "x": 552.9559326171875,
+              "y": 352.28857421875,
+              "width": 69.4881591796875,
+              "height": 104.23220825195312,
+              "top": 352.28857421875,
+              "right": 622.444091796875,
+              "bottom": 456.5207824707031,
+              "left": 552.9559326171875
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "exactly one supplemental host owns this room",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "native service dialogue names the physical host",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "service-dialogue capture preserves exact DOM and physical state",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "before": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "thermal-caves:service:forge",
+            "clanId": null,
+            "left": -35.4571,
+            "top": -101.662,
+            "width": 70.9141,
+            "height": 106.371,
+            "animationName": "none",
+            "box": {
+              "x": 552.9559326171875,
+              "y": 352.28857421875,
+              "width": 69.4881591796875,
+              "height": 104.23220825195312,
+              "top": 352.28857421875,
+              "right": 622.444091796875,
+              "bottom": 456.5207824707031,
+              "left": 552.9559326171875
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        },
+        "after": {
+          "zone": "interior",
+          "buildingId": "forge",
+          "actor": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "host": {
+            "x": 245,
+            "y": 220,
+            "z": 220,
+            "solid": "false",
+            "box": {
+              "x": 587.7000122070312,
+              "y": 451.9117126464844,
+              "width": 0,
+              "height": 0,
+              "top": 451.9117126464844,
+              "right": 587.7000122070312,
+              "bottom": 451.9117126464844,
+              "left": 587.7000122070312
+            }
+          },
+          "image": {
+            "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+            "naturalWidth": 1024,
+            "naturalHeight": 1536,
+            "complete": true,
+            "clip": "idle",
+            "frame": "0",
+            "motion": "single-pose-static",
+            "moving": "false",
+            "identity": "thermal-caves:service:forge",
+            "clanId": null,
+            "left": -35.4571,
+            "top": -101.662,
+            "width": 70.9141,
+            "height": 106.371,
+            "animationName": "none",
+            "box": {
+              "x": 552.9559326171875,
+              "y": 352.28857421875,
+              "width": 69.4881591796875,
+              "height": 104.23220825195312,
+              "top": 352.28857421875,
+              "right": 622.444091796875,
+              "bottom": 456.5207824707031,
+              "left": 552.9559326171875
+            }
+          },
+          "caption": {
+            "text": "Responsable de la forge",
+            "box": {
+              "x": 504.26983642578125,
+              "y": 465.6317138671875,
+              "width": 166.86029052734375,
+              "height": 30.8699951171875,
+              "top": 465.6317138671875,
+              "right": 671.130126953125,
+              "bottom": 496.501708984375,
+              "left": 504.26983642578125
+            },
+            "fontSize": 13,
+            "whiteSpace": "nowrap",
+            "scrollWidth": 170,
+            "clientWidth": 170
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 1050,
+            "top": 0,
+            "right": 1440,
+            "bottom": 1050,
+            "left": 0
+          }
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "native south threshold returns to the village",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "service and return preserve inventory, rank, appearance and contract rewards",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": {
+        "expectedReward": "none"
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "name": "supplemental civilian interaction creates no historic witness or field proof",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6"
+    },
+    {
+      "scenario": "global",
+      "name": "all selected native scenarios completed",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": []
+    },
+    {
+      "scenario": "global",
+      "name": "no active page errors",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": []
+    },
+    {
+      "scenario": "global",
+      "name": "no active console errors",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": []
+    },
+    {
+      "scenario": "global",
+      "name": "no active worker errors",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": []
+    },
+    {
+      "scenario": "global",
+      "name": "no active network errors",
+      "status": "PASS",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "detail": []
+    }
+  ],
+  "scenarioResults": [
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "npcId": "pillar-jungle:service:forge",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "PASS_BEHAVIORAL_NATIVE_DEVELOPMENT"
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "npcId": "luminous-marshes:service:archive",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "PASS_BEHAVIORAL_NATIVE_DEVELOPMENT"
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "npcId": "thermal-caves:service:forge",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "PASS_BEHAVIORAL_NATIVE_DEVELOPMENT"
+    }
+  ],
+  "findings": [],
+  "clockAcquisitions": [
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "PASS",
+      "marginMs": 1000,
+      "timing": {
+        "observed": 1796213020398,
+        "target": 1796213021398
+      },
+      "attempts": [],
+      "before": {
+        "tick": "0",
+        "actor": {
+          "x": 380,
+          "y": 620
+        }
+      },
+      "after": {
+        "tick": "0",
+        "actor": {
+          "x": 380,
+          "y": 620
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "PASS",
+      "marginMs": 1000,
+      "timing": {
+        "observed": 1796213034606,
+        "target": 1796213035606
+      },
+      "attempts": [],
+      "before": {
+        "tick": "0",
+        "actor": {
+          "x": 380,
+          "y": 620
+        }
+      },
+      "after": {
+        "tick": "0",
+        "actor": {
+          "x": 380,
+          "y": 620
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "PASS",
+      "marginMs": 1000,
+      "timing": {
+        "observed": 1796213045749,
+        "target": 1796213046749
+      },
+      "attempts": [],
+      "before": {
+        "tick": "0",
+        "actor": {
+          "x": 380,
+          "y": 620
+        }
+      },
+      "after": {
+        "tick": "0",
+        "actor": {
+          "x": 380,
+          "y": 620
+        }
+      }
+    }
+  ],
+  "journeys": [
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "npcId": "pillar-jungle:service:forge",
+      "status": "PASS_NATIVE_INTERACTION_AND_RETURN",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "routes": [
+        {
+          "id": "pillar-jungle",
+          "zone": "interior",
+          "from": {
+            "x": 380,
+            "y": 620
+          },
+          "to": {
+            "x": 380,
+            "y": 308
+          },
+          "points": [
+            {
+              "x": 380,
+              "y": 620
+            },
+            {
+              "x": 380,
+              "y": 310
+            }
+          ]
+        },
+        {
+          "id": "pillar-jungle",
+          "zone": "interior",
+          "from": {
+            "x": 380,
+            "y": 308
+          },
+          "to": {
+            "x": 380,
+            "y": 624.3333333333334
+          },
+          "points": [
+            {
+              "x": 380,
+              "y": 308
+            },
+            {
+              "x": 380,
+              "y": 620
+            }
+          ]
+        }
+      ],
+      "dialogueText": "Responsable de la forge · Saal’veth · Gardiens des Hautes Branches\n\nLes balises et les outils demeurent aux ateliers. Le poste de calibration extérieur permet de comparer les lectures avant une sortie.\n\nDanger du territoire : Rafale dans les branchages. Les avertissements concernent le poste extérieur, pas les services civils.\n\nRessors par le seuil au sud, puis consulte le plan du village pour préparer ton chemin.",
+      "rewardContract": {
+        "expected": "none",
+        "actual": "unchanged durable inventory/rank/contracts",
+        "beforeSha256": "aa404886ec63180c178483339ba7de29e0f8065236f7f263ab15c7f9ab86a1d0",
+        "afterSha256": "aa404886ec63180c178483339ba7de29e0f8065236f7f263ab15c7f9ab86a1d0"
+      },
+      "beforeEvidence": {
+        "greeted": [],
+        "traces": [],
+        "eventReceipts": [],
+        "recovered": false,
+        "reported": false,
+        "protectedPosts": []
+      },
+      "afterEvidence": {
+        "greeted": [],
+        "traces": [],
+        "eventReceipts": [],
+        "recovered": false,
+        "reported": false,
+        "protectedPosts": []
+      },
+      "artisticReview": "NOT_REVIEWED"
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "npcId": "luminous-marshes:service:archive",
+      "status": "PASS_NATIVE_INTERACTION_AND_RETURN",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "routes": [
+        {
+          "id": "luminous-marshes",
+          "zone": "interior",
+          "from": {
+            "x": 380,
+            "y": 620
+          },
+          "to": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "points": [
+            {
+              "x": 380,
+              "y": 620
+            },
+            {
+              "x": 380,
+              "y": 310
+            }
+          ]
+        },
+        {
+          "id": "luminous-marshes",
+          "zone": "interior",
+          "from": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "to": {
+            "x": 380,
+            "y": 620
+          },
+          "points": [
+            {
+              "x": 380,
+              "y": 312.3333333333333
+            },
+            {
+              "x": 380,
+              "y": 620
+            }
+          ]
+        }
+      ],
+      "dialogueText": "Responsable des récits · Yra’thol · Veilleurs des Eaux Calmes\n\nLes récits gardent leurs auteurs. Une préparation au village ne vaut ni trophée, ni preuve de terrain ; le guide ne confirme que les relevés réellement remis.\n\nDanger du territoire : Montée soudaine de l’eau. Les avertissements concernent le poste extérieur, pas les services civils.\n\nRessors par le seuil au sud, puis consulte le plan du village pour préparer ton chemin.",
+      "rewardContract": {
+        "expected": "none",
+        "actual": "unchanged durable inventory/rank/contracts",
+        "beforeSha256": "cb09a99b634726cd8dd9315d3d8935538de2b5376a119796c1889db973bd8b81",
+        "afterSha256": "cb09a99b634726cd8dd9315d3d8935538de2b5376a119796c1889db973bd8b81"
+      },
+      "beforeEvidence": {
+        "greeted": [],
+        "traces": [],
+        "eventReceipts": [],
+        "recovered": false,
+        "reported": false,
+        "protectedPosts": []
+      },
+      "afterEvidence": {
+        "greeted": [],
+        "traces": [],
+        "eventReceipts": [],
+        "recovered": false,
+        "reported": false,
+        "protectedPosts": []
+      },
+      "artisticReview": "NOT_REVIEWED"
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "npcId": "thermal-caves:service:forge",
+      "status": "PASS_NATIVE_INTERACTION_AND_RETURN",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "routes": [
+        {
+          "id": "thermal-caves",
+          "zone": "interior",
+          "from": {
+            "x": 380,
+            "y": 620
+          },
+          "to": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "points": [
+            {
+              "x": 380,
+              "y": 620
+            },
+            {
+              "x": 380,
+              "y": 310
+            }
+          ]
+        },
+        {
+          "id": "thermal-caves",
+          "zone": "interior",
+          "from": {
+            "x": 380,
+            "y": 312.3333333333333
+          },
+          "to": {
+            "x": 380,
+            "y": 620
+          },
+          "points": [
+            {
+              "x": 380,
+              "y": 312.3333333333333
+            },
+            {
+              "x": 380,
+              "y": 620
+            }
+          ]
+        }
+      ],
+      "dialogueText": "Responsable de la forge · Ghur’aval · Artisans de la Roche Chaude\n\nLes balises et les outils demeurent aux ateliers. Le poste de calibration extérieur permet de comparer les lectures avant une sortie.\n\nDanger du territoire : Jet de vapeur. Les avertissements concernent le poste extérieur, pas les services civils.\n\nRessors par le seuil au sud, puis consulte le plan du village pour préparer ton chemin.",
+      "rewardContract": {
+        "expected": "none",
+        "actual": "unchanged durable inventory/rank/contracts",
+        "beforeSha256": "392e995744a75105101de1471f669c958aa9203e64631037d1bbe9989589ea80",
+        "afterSha256": "392e995744a75105101de1471f669c958aa9203e64631037d1bbe9989589ea80"
+      },
+      "beforeEvidence": {
+        "greeted": [],
+        "traces": [],
+        "eventReceipts": [],
+        "recovered": false,
+        "reported": false,
+        "protectedPosts": []
+      },
+      "afterEvidence": {
+        "greeted": [],
+        "traces": [],
+        "eventReceipts": [],
+        "recovered": false,
+        "reported": false,
+        "protectedPosts": []
+      },
+      "artisticReview": "NOT_REVIEWED"
+    }
+  ],
+  "captures": [
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "label": "native-body",
+      "file": "pillar-jungle-service-forge-desktop-native-body.png",
+      "sha256": "88f2ec2fbaa3c5b0a74753fa473e81c224d8c34a1853ab4ed22d041b7016abf8",
+      "bytes": 1787508,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "driverCommit": "2f58d61ffff0c219207edbc3a9a09fabe8411767",
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "technicalStatus": "PASS_DOM_STABILITY",
+      "before": {
+        "zone": "interior",
+        "buildingId": "forge",
+        "actor": {
+          "x": 380,
+          "y": 308
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "pillar-jungle:service:forge",
+          "clanId": null,
+          "left": -34.5712,
+          "top": -101.013,
+          "width": 69.1425,
+          "height": 103.714,
+          "animationName": "none",
+          "box": {
+            "x": 553.8287353515625,
+            "y": 352.93170166015625,
+            "width": 67.7578125,
+            "height": 101.62908935546875,
+            "top": 352.93170166015625,
+            "right": 621.5865478515625,
+            "bottom": 454.560791015625,
+            "left": 553.8287353515625
+          }
+        },
+        "caption": {
+          "text": "Responsable de la forge",
+          "box": {
+            "x": 504.26983642578125,
+            "y": 465.6317138671875,
+            "width": 166.86029052734375,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 671.130126953125,
+            "bottom": 496.501708984375,
+            "left": 504.26983642578125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      },
+      "after": {
+        "zone": "interior",
+        "buildingId": "forge",
+        "actor": {
+          "x": 380,
+          "y": 308
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "pillar-jungle:service:forge",
+          "clanId": null,
+          "left": -34.5712,
+          "top": -101.013,
+          "width": 69.1425,
+          "height": 103.714,
+          "animationName": "none",
+          "box": {
+            "x": 553.8287353515625,
+            "y": 352.93170166015625,
+            "width": 67.7578125,
+            "height": 101.62908935546875,
+            "top": 352.93170166015625,
+            "right": 621.5865478515625,
+            "bottom": 454.560791015625,
+            "left": 553.8287353515625
+          }
+        },
+        "caption": {
+          "text": "Responsable de la forge",
+          "box": {
+            "x": 504.26983642578125,
+            "y": 465.6317138671875,
+            "width": 166.86029052734375,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 671.130126953125,
+            "bottom": 496.501708984375,
+            "left": 504.26983642578125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      }
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "label": "service-dialogue",
+      "file": "pillar-jungle-service-forge-desktop-service-dialogue.png",
+      "sha256": "d383641c5b78127b1caf4e852fc99ae4d6bd2e4b7d29a72135d677f8a8398bd4",
+      "bytes": 760692,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "driverCommit": "2f58d61ffff0c219207edbc3a9a09fabe8411767",
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "technicalStatus": "PASS_DOM_STABILITY",
+      "before": {
+        "zone": "interior",
+        "buildingId": "forge",
+        "actor": {
+          "x": 380,
+          "y": 308
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "pillar-jungle:service:forge",
+          "clanId": null,
+          "left": -34.5712,
+          "top": -101.013,
+          "width": 69.1425,
+          "height": 103.714,
+          "animationName": "none",
+          "box": {
+            "x": 553.8287353515625,
+            "y": 352.93170166015625,
+            "width": 67.7578125,
+            "height": 101.62908935546875,
+            "top": 352.93170166015625,
+            "right": 621.5865478515625,
+            "bottom": 454.560791015625,
+            "left": 553.8287353515625
+          }
+        },
+        "caption": {
+          "text": "Responsable de la forge",
+          "box": {
+            "x": 504.26983642578125,
+            "y": 465.6317138671875,
+            "width": 166.86029052734375,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 671.130126953125,
+            "bottom": 496.501708984375,
+            "left": 504.26983642578125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      },
+      "after": {
+        "zone": "interior",
+        "buildingId": "forge",
+        "actor": {
+          "x": 380,
+          "y": 308
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/forge-master/18.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "pillar-jungle:service:forge",
+          "clanId": null,
+          "left": -34.5712,
+          "top": -101.013,
+          "width": 69.1425,
+          "height": 103.714,
+          "animationName": "none",
+          "box": {
+            "x": 553.8287353515625,
+            "y": 352.93170166015625,
+            "width": 67.7578125,
+            "height": 101.62908935546875,
+            "top": 352.93170166015625,
+            "right": 621.5865478515625,
+            "bottom": 454.560791015625,
+            "left": 553.8287353515625
+          }
+        },
+        "caption": {
+          "text": "Responsable de la forge",
+          "box": {
+            "x": 504.26983642578125,
+            "y": 465.6317138671875,
+            "width": 166.86029052734375,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 671.130126953125,
+            "bottom": 496.501708984375,
+            "left": 504.26983642578125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "label": "native-body",
+      "file": "luminous-marshes-service-archive-desktop-native-body.png",
+      "sha256": "94d830f5040e6c0b79586498d24ee3afdb23f644a610a69b15ab4aae2502d679",
+      "bytes": 1588705,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "driverCommit": "2f58d61ffff0c219207edbc3a9a09fabe8411767",
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "technicalStatus": "PASS_DOM_STABILITY",
+      "before": {
+        "zone": "interior",
+        "buildingId": "archive",
+        "actor": {
+          "x": 380,
+          "y": 312.3333333333333
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/archivist/19.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "luminous-marshes:service:archive",
+          "clanId": null,
+          "left": -35.5309,
+          "top": -102.776,
+          "width": 71.0618,
+          "height": 106.593,
+          "animationName": "none",
+          "box": {
+            "x": 552.8947143554688,
+            "y": 351.201416015625,
+            "width": 69.62591552734375,
+            "height": 104.446533203125,
+            "top": 351.201416015625,
+            "right": 622.5206298828125,
+            "bottom": 455.64794921875,
+            "left": 552.8947143554688
+          }
+        },
+        "caption": {
+          "text": "Responsable des récits",
+          "box": {
+            "x": 506.73516845703125,
+            "y": 465.6317138671875,
+            "width": 161.9296875,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 668.6648559570312,
+            "bottom": 496.501708984375,
+            "left": 506.73516845703125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 165,
+          "clientWidth": 165
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      },
+      "after": {
+        "zone": "interior",
+        "buildingId": "archive",
+        "actor": {
+          "x": 380,
+          "y": 312.3333333333333
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/archivist/19.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "luminous-marshes:service:archive",
+          "clanId": null,
+          "left": -35.5309,
+          "top": -102.776,
+          "width": 71.0618,
+          "height": 106.593,
+          "animationName": "none",
+          "box": {
+            "x": 552.8947143554688,
+            "y": 351.201416015625,
+            "width": 69.62591552734375,
+            "height": 104.446533203125,
+            "top": 351.201416015625,
+            "right": 622.5206298828125,
+            "bottom": 455.64794921875,
+            "left": 552.8947143554688
+          }
+        },
+        "caption": {
+          "text": "Responsable des récits",
+          "box": {
+            "x": 506.73516845703125,
+            "y": 465.6317138671875,
+            "width": 161.9296875,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 668.6648559570312,
+            "bottom": 496.501708984375,
+            "left": 506.73516845703125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 165,
+          "clientWidth": 165
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      }
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "label": "service-dialogue",
+      "file": "luminous-marshes-service-archive-desktop-service-dialogue.png",
+      "sha256": "e254f332477c292acc3cf0f228c63966fc46774e250d76aefb4c5711d55b98c6",
+      "bytes": 623673,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "driverCommit": "2f58d61ffff0c219207edbc3a9a09fabe8411767",
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "technicalStatus": "PASS_DOM_STABILITY",
+      "before": {
+        "zone": "interior",
+        "buildingId": "archive",
+        "actor": {
+          "x": 380,
+          "y": 312.3333333333333
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/archivist/19.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "luminous-marshes:service:archive",
+          "clanId": null,
+          "left": -35.5309,
+          "top": -102.776,
+          "width": 71.0618,
+          "height": 106.593,
+          "animationName": "none",
+          "box": {
+            "x": 552.8947143554688,
+            "y": 351.201416015625,
+            "width": 69.62591552734375,
+            "height": 104.446533203125,
+            "top": 351.201416015625,
+            "right": 622.5206298828125,
+            "bottom": 455.64794921875,
+            "left": 552.8947143554688
+          }
+        },
+        "caption": {
+          "text": "Responsable des récits",
+          "box": {
+            "x": 506.73516845703125,
+            "y": 465.6317138671875,
+            "width": 161.9296875,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 668.6648559570312,
+            "bottom": 496.501708984375,
+            "left": 506.73516845703125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 165,
+          "clientWidth": 165
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      },
+      "after": {
+        "zone": "interior",
+        "buildingId": "archive",
+        "actor": {
+          "x": 380,
+          "y": 312.3333333333333
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/archivist/19.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "luminous-marshes:service:archive",
+          "clanId": null,
+          "left": -35.5309,
+          "top": -102.776,
+          "width": 71.0618,
+          "height": 106.593,
+          "animationName": "none",
+          "box": {
+            "x": 552.8947143554688,
+            "y": 351.201416015625,
+            "width": 69.62591552734375,
+            "height": 104.446533203125,
+            "top": 351.201416015625,
+            "right": 622.5206298828125,
+            "bottom": 455.64794921875,
+            "left": 552.8947143554688
+          }
+        },
+        "caption": {
+          "text": "Responsable des récits",
+          "box": {
+            "x": 506.73516845703125,
+            "y": 465.6317138671875,
+            "width": 161.9296875,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 668.6648559570312,
+            "bottom": 496.501708984375,
+            "left": 506.73516845703125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 165,
+          "clientWidth": 165
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "label": "native-body",
+      "file": "thermal-caves-service-forge-desktop-native-body.png",
+      "sha256": "970e57a3b956bec8a68bb9bbb3fb9dd6c3d9a524d6d2a48c8173509a95fce5fa",
+      "bytes": 1695992,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "driverCommit": "2f58d61ffff0c219207edbc3a9a09fabe8411767",
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "technicalStatus": "PASS_DOM_STABILITY",
+      "before": {
+        "zone": "interior",
+        "buildingId": "forge",
+        "actor": {
+          "x": 380,
+          "y": 312.3333333333333
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "thermal-caves:service:forge",
+          "clanId": null,
+          "left": -35.4571,
+          "top": -101.662,
+          "width": 70.9141,
+          "height": 106.371,
+          "animationName": "none",
+          "box": {
+            "x": 552.9559326171875,
+            "y": 352.28857421875,
+            "width": 69.4881591796875,
+            "height": 104.23220825195312,
+            "top": 352.28857421875,
+            "right": 622.444091796875,
+            "bottom": 456.5207824707031,
+            "left": 552.9559326171875
+          }
+        },
+        "caption": {
+          "text": "Responsable de la forge",
+          "box": {
+            "x": 504.26983642578125,
+            "y": 465.6317138671875,
+            "width": 166.86029052734375,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 671.130126953125,
+            "bottom": 496.501708984375,
+            "left": 504.26983642578125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      },
+      "after": {
+        "zone": "interior",
+        "buildingId": "forge",
+        "actor": {
+          "x": 380,
+          "y": 312.3333333333333
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "thermal-caves:service:forge",
+          "clanId": null,
+          "left": -35.4571,
+          "top": -101.662,
+          "width": 70.9141,
+          "height": 106.371,
+          "animationName": "none",
+          "box": {
+            "x": 552.9559326171875,
+            "y": 352.28857421875,
+            "width": 69.4881591796875,
+            "height": 104.23220825195312,
+            "top": 352.28857421875,
+            "right": 622.444091796875,
+            "bottom": 456.5207824707031,
+            "left": 552.9559326171875
+          }
+        },
+        "caption": {
+          "text": "Responsable de la forge",
+          "box": {
+            "x": 504.26983642578125,
+            "y": 465.6317138671875,
+            "width": 166.86029052734375,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 671.130126953125,
+            "bottom": 496.501708984375,
+            "left": 504.26983642578125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      }
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "label": "service-dialogue",
+      "file": "thermal-caves-service-forge-desktop-service-dialogue.png",
+      "sha256": "943cb59ea446cb8c91fa98d1d1f0399c0197e96f3b7d668bf8eb3174fd74d61e",
+      "bytes": 701903,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "driverCommit": "2f58d61ffff0c219207edbc3a9a09fabe8411767",
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "technicalStatus": "PASS_DOM_STABILITY",
+      "before": {
+        "zone": "interior",
+        "buildingId": "forge",
+        "actor": {
+          "x": 380,
+          "y": 312.3333333333333
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "thermal-caves:service:forge",
+          "clanId": null,
+          "left": -35.4571,
+          "top": -101.662,
+          "width": 70.9141,
+          "height": 106.371,
+          "animationName": "none",
+          "box": {
+            "x": 552.9559326171875,
+            "y": 352.28857421875,
+            "width": 69.4881591796875,
+            "height": 104.23220825195312,
+            "top": 352.28857421875,
+            "right": 622.444091796875,
+            "bottom": 456.5207824707031,
+            "left": 552.9559326171875
+          }
+        },
+        "caption": {
+          "text": "Responsable de la forge",
+          "box": {
+            "x": 504.26983642578125,
+            "y": 465.6317138671875,
+            "width": 166.86029052734375,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 671.130126953125,
+            "bottom": 496.501708984375,
+            "left": 504.26983642578125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      },
+      "after": {
+        "zone": "interior",
+        "buildingId": "forge",
+        "actor": {
+          "x": 380,
+          "y": 312.3333333333333
+        },
+        "host": {
+          "x": 245,
+          "y": 220,
+          "z": 220,
+          "solid": "false",
+          "box": {
+            "x": 587.7000122070312,
+            "y": 451.9117126464844,
+            "width": 0,
+            "height": 0,
+            "top": 451.9117126464844,
+            "right": 587.7000122070312,
+            "bottom": 451.9117126464844,
+            "left": 587.7000122070312
+          }
+        },
+        "image": {
+          "src": "/game/homeworld/v84/npcs/forge-master/12.png",
+          "naturalWidth": 1024,
+          "naturalHeight": 1536,
+          "complete": true,
+          "clip": "idle",
+          "frame": "0",
+          "motion": "single-pose-static",
+          "moving": "false",
+          "identity": "thermal-caves:service:forge",
+          "clanId": null,
+          "left": -35.4571,
+          "top": -101.662,
+          "width": 70.9141,
+          "height": 106.371,
+          "animationName": "none",
+          "box": {
+            "x": 552.9559326171875,
+            "y": 352.28857421875,
+            "width": 69.4881591796875,
+            "height": 104.23220825195312,
+            "top": 352.28857421875,
+            "right": 622.444091796875,
+            "bottom": 456.5207824707031,
+            "left": 552.9559326171875
+          }
+        },
+        "caption": {
+          "text": "Responsable de la forge",
+          "box": {
+            "x": 504.26983642578125,
+            "y": 465.6317138671875,
+            "width": 166.86029052734375,
+            "height": 30.8699951171875,
+            "top": 465.6317138671875,
+            "right": 671.130126953125,
+            "bottom": 496.501708984375,
+            "left": 504.26983642578125
+          },
+          "fontSize": 13,
+          "whiteSpace": "nowrap",
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1050,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1050,
+          "left": 0
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "file": "pillar-jungle-service-forge-desktop-native-body-paint-preparation.png",
+      "sha256": "88f2ec2fbaa3c5b0a74753fa473e81c224d8c34a1853ab4ed22d041b7016abf8",
+      "bytes": 1787508,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "DIAGNOSTIC_FIRST_PAINT"
+    },
+    {
+      "scenario": "pillar-jungle-service-forge-desktop",
+      "file": "pillar-jungle-service-forge-desktop-service-dialogue-paint-preparation.png",
+      "sha256": "0bf7e29cb8384dee321aa95735472c684d3dab96fd9a661bdb3c360cb241c0bd",
+      "bytes": 760361,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "DIAGNOSTIC_FIRST_PAINT"
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "file": "luminous-marshes-service-archive-desktop-native-body-paint-preparation.png",
+      "sha256": "94d830f5040e6c0b79586498d24ee3afdb23f644a610a69b15ab4aae2502d679",
+      "bytes": 1588705,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "DIAGNOSTIC_FIRST_PAINT"
+    },
+    {
+      "scenario": "luminous-marshes-service-archive-desktop",
+      "file": "luminous-marshes-service-archive-desktop-service-dialogue-paint-preparation.png",
+      "sha256": "e254f332477c292acc3cf0f228c63966fc46774e250d76aefb4c5711d55b98c6",
+      "bytes": 623673,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "DIAGNOSTIC_FIRST_PAINT"
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "file": "thermal-caves-service-forge-desktop-native-body-paint-preparation.png",
+      "sha256": "970e57a3b956bec8a68bb9bbb3fb9dd6c3d9a524d6d2a48c8173509a95fce5fa",
+      "bytes": 1695992,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "DIAGNOSTIC_FIRST_PAINT"
+    },
+    {
+      "scenario": "thermal-caves-service-forge-desktop",
+      "file": "thermal-caves-service-forge-desktop-service-dialogue-paint-preparation.png",
+      "sha256": "a4e3c591120264be5853d372c40c2dd2af22c311bbeb912dcbcb6871478c0d44",
+      "bytes": 701562,
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "status": "DIAGNOSTIC_FIRST_PAINT"
+    }
+  ],
+  "scenarioFailures": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "workerErrors": [],
+  "networkErrors": [],
+  "failure": null,
+  "scope": "All default desktop fixtures cover ten clan halls, thirty other service rooms and four regional specialists, plus one explicit network-failure fallback case. Mobile samples cover four service families and all four specialists at 390×844. Any CASE_IDS filter is always a partial recipe, even if it happens to contain every NPC. Initial room/village checkpoints are explicit normalized fixtures. Subsequent walks, native interactions, three-choice trades, exits, Pause writes and selected ordinary Continue returns use real UI input. New civilian posts intentionally grant no durable reward; the recipe checks unchanged inventory, rank and contracts. The declared network fault checks registered static fallback plus frozen readiness and never claims uninterrupted gameplay. Captures certify source identity, pivots, dimensions, body and mobile job-caption framing and stable DOM only; native PNGs still require independent visual inspection. Existing touch targets below 44px are reported as open ergonomic findings without replacing their controls. No production, complete campaign, earned admission or 1:1 canon approval is claimed.",
+  "invocation": {
+    "command": "node scripts/qa-homeworld-npcs-v115-20261202.mjs",
+    "baseUrl": "http://127.0.0.1:3106",
+    "output": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-homeworld-npcs-v115-20261202",
+    "YAUTJA_NPC_QA_SOURCE_COMMIT": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+    "YAUTJA_NPC_QA_DRIVER_COMMIT": "2f58d61ffff0c219207edbc3a9a09fabe8411767",
+    "YAUTJA_NPC_QA_VIEWPORTS": "desktop",
+    "YAUTJA_NPC_QA_REGIONS": "ash-marches,glass-desert,pillar-jungle,luminous-marshes,storm-chain,leviathan-coast,thermal-caves,cold-crown,first-city-ruins,forbidden-reserve",
+    "YAUTJA_NPC_QA_CASE_IDS": "pillar-jungle:service:forge,luminous-marshes:service:archive,thermal-caves:service:forge"
+  }
+}
