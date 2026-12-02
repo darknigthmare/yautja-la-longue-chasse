@@ -80,22 +80,21 @@ de processus Linux. Une erreur peut utiliser cinq secondes supplémentaires
 uniquement pour restaurer le pointeur, puis le build reste en échec.
 Un clone déjà autonome est laissé intact.
 
-## Intégration à effectuer par le responsable du lot
+## Intégration au pipeline
 
-Insérer l'appel node scripts/ensure-self-contained-git-v89.mjs dans le
-pipeline de production avant la garde native-origin, avec le même arrêt
-sur erreur que les autres étapes. Le placer avant Next évite une compilation
-inutile lorsque le clone ne peut pas être normalisé. Conserver intégralement
-les étapes audio, Next, PIT CSS, native-origin et static-output, puis ajouter
-l'exception de ce nouveau script dans .vercelignore et adapter les assertions
-d'ordre du pipeline.
+Le pipeline de production appelle maintenant
+node scripts/ensure-self-contained-git-v89.mjs en première étape native-git.
+Tout échec arrête la construction. Les cinq étapes audio, Next, PIT CSS,
+native-origin et static-output conservent leur ordre et leurs commandes.
+.vercelignore admet uniquement le nouveau script supplémentaire ; ses
+exclusions privées, de tests, de variables et d'art restent en place.
 
-Ce document et ce sous-lot ne modifient pas le pipeline, les gardes, les
-références Git, les réglages Vercel ou un déploiement.
+Le code du jeu, les assets, le verrou de dépendances, vercel.json, les deux
+gardes existantes et les réglages Vercel ne sont pas modifiés par ce correctif.
 
-## Vérification préparée et limites
+## Vérification exécutée et limites
 
-Commande ciblée à exécuter sur le candidat intégré :
+Commande ciblée exécutée sur le candidat intégré :
 
     node --experimental-strip-types --test --test-concurrency=1 tests/ensure-self-contained-git-v89.test.mjs tests/vercel-native-origin-v89.test.mjs tests/vercel-static-compaction-v87.test.mjs tests/production-pipeline-v94.test.mjs
 
@@ -110,9 +109,24 @@ les remplacements packed et les configurations/variables externes.
 Une modification de pack avec mtime exactement restauré vérifie aussi le
 refus fondé sur ctime avant retrait du pointeur.
 
-État de ce sous-lot à sa livraison : syntaxe du corps des modules analysée
-dans V8 ; aucun test Node ni build exécuté, faute d'environnement shell.
-Les tests sont préparés pour la CI du responsable. Aucun nouvel état READY
-ni contrôle HTTP du code publié n'est attesté. Une réussite de ces fixtures
-ne prouve pas encore que le clone Vercel observé satisfait leurs préconditions,
-dispose de l'espace requis ou termine le repack dans les limites.
+Validation GitHub Actions du candidat
+327222d439def8062780315d95b0087cfd4018be :
+[run 46934197255](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46934197255),
+job 143651204520. Les 73 tests passent, dont 23 nouvelles fixtures réelles,
+sans échec, abandon ni test ignoré. ESLint passe. Le CLI réel hors Vercel
+retourne skipped sans modifier Git. Les empreintes des deux gardes existantes
+et de l'arbre app 6724ce45494194a4908225bb6f2ef0b9d37e39c4 sont inchangées.
+Le reçu qualification.json et le TAP sont conservés dans l'artifact
+native-git-v89-checkout-20261202 (15636916633).
+
+Le premier passage a détecté le remplissage de colonne de git verify-pack :
+Git utilise notamment %-6s pour le type, donc blob/tree/tag sont alignés.
+Le parseur final accepte espaces et tabulations entre champs en conservant
+les ancres, identifiants, types et nombres stricts. Les 23 tests restent
+inchangés ; aucune assertion n'a été retirée pour obtenir ce résultat.
+
+Cette réussite ne prouve pas encore que le clone Vercel observé satisfait
+les préconditions, dispose de l'espace requis ou termine le repack dans
+les limites. Aucun nouvel état READY ni contrôle HTTP du code publié n'est
+attesté par les fixtures. Le résultat réel doit être lu dans le déploiement
+de production suivant la fusion.
