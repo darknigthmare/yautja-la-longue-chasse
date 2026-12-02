@@ -44,9 +44,9 @@ export function companionMedicalSocket(site: 'personal' | 'clan', id: string, pa
   const index = Math.max(0, patientIds.indexOf(id));
   const count = Math.max(1, patientIds.length);
   const first = site === 'personal' ? 310 : 230;
-  const last = site === 'personal' ? 890 : 990;
+  const last = site === 'personal' ? 890 : 960;
   return { x: count === 1 ? (first + last) / 2 : first + (last - first) * index / (count - 1),
-    y: site === 'personal' ? 20 : 470, width: 180 };
+    y: site === 'personal' ? 20 : 470, width: 160 };
 }
 const point = (site: 'personal' | 'clan', x: number, y: number) => site === 'personal'
   ? { x, y: 240 + projectShipInterior25d({ x, y }).y } : { x, y };

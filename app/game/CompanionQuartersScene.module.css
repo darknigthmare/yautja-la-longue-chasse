@@ -8,5 +8,5 @@
 
 /* Medical bays center each real patient on a separate rear-gallery socket. */
 .medical .resident { left: 0; }
-.medical .label { width: 180px; min-width: 0; max-width: 180px; }
+.medical .label { width: 160px; min-width: 0; max-width: 160px; }
 .medical .label span { white-space: normal; }
