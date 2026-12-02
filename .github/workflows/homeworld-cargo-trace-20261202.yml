@@ -1,0 +1,48 @@
+name: Homeworld current cargo trace comparison
+on:
+  push:
+    branches: [diagnostic/homeworld-cargo-trace-20261202]
+permissions:
+  contents: read
+jobs:
+  cargo:
+    strategy:
+      matrix:
+        include:
+          - label: baseline
+            ref: a33d891e63d66c5b61fa9f9d85beb7fd7d695235
+          - label: placed-props
+            ref: c62ee9ac1a8a7aea9fdc31fc5dceabef66b4af2d
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /public/**/manifest.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Play actual current cargo fixture
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {cargoRouteV108} from './tests/helpers/cargo-v108-route.mjs';
+          import {createBlockedCouncilArrivalV110} from './tests/helpers/cargo-council-v110-route.mjs';
+          const f=cargoRouteV108('2026-10-26T10:00:00.000Z');
+          const played=createBlockedCouncilArrivalV110(f.owner,f);
+          console.log(JSON.stringify({ticks:played.ticks,distance:played.distance,council:played.council,phase:played.ledger.receipt.phase,load:played.ledger.receipt.lots[0],actor:played.actor}));
+          NODE
