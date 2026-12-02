@@ -83,12 +83,12 @@ export default function ClanWarRtsGroupOrders({world,rules,blocked,onIssue}:Clan
       strokeWidth="3" strokeLinejoin="round" strokeDasharray={index%2?"7 3":undefined}/>}
      <rect x={order.destination.x*40+7} y={order.destination.y*40+7} width="26" height="26" rx="4" strokeWidth="2"/>
      <text x={order.destination.x*40+20} y={order.destination.y*40+26} textAnchor="middle"
-      fill={colors[index%colors.length]} stroke="none" fontSize="18" fontWeight="700">{index+1}</text>
+      fill={colors[index%colors.length]} stroke="none" fontSize="18" fontWeight="700">{roster.findIndex(actor=>actor.teamId===order.teamId)+1}</text>
     </g>)}
    </svg>
    <div>
     <p id={id+"-map-help"}>Trajets accessibles à cet instant. Les tirs, les déplacements adverses et les autres équipes peuvent interrompre la progression ; les objectifs demandent toujours leurs actions habituelles.</p>
-    <ol>{plan.orders.map(order=><li key={order.teamId}>
+    <ol>{plan.orders.map(order=><li key={order.teamId} value={roster.findIndex(actor=>actor.teamId===order.teamId)+1}>
      {names(order.unitId)} : ({order.destination.x},{order.destination.y}) · {order.route.length-1} case(s)
     </li>)}</ol>
     <p>Aucun tour supplémentaire ne passe lors de la confirmation.</p>

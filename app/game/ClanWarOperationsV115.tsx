@@ -1034,6 +1034,9 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           }}>
           {Array.from({length:54},(_,index)=>{
             const x=index%9,y=Math.floor(index/9),actor=rts.actors.find(item=>item.x===x&&item.y===y);
+            const actorDefinition=actor?rules.units.find(unit=>unit.id===actor.unitId):undefined;
+            const actorFacing=actor?.side==="rival"?"left":"right";
+            const nativeActor=actor&&clanWarUnitSpriteSource(actor.unitId,actorFacing,actorDefinition?.name);
             const objective=x===7&&y===3,wall=Boolean(missionTerrain?.walls.includes(x+","+y)),
               cover=Boolean(missionTerrain?.cover.includes(x+","+y)),
               cargo=rts.scripted?.kind==="cargo-escort"||rts.scripted?.kind==="filter-repair"?rts.scripted.cargo:null,
@@ -1057,15 +1060,23 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
               className={styles.cell} data-wall={wall} data-actor={actor?.side??""} data-objective={objective} data-cover={cover}
               title={"Position "+x+","+y+(actor?" · "+actor.unitId+" · PV "+actor.hp:"")}
               aria-label={"Case "+x+","+y+" · "+(actor?.side==="ally"?(carrying?"porteur allié":"allié"):
-                actor?.side==="rival"?"adversaire":cargoOnGround||beaconGround?"objet réel au sol":decoy?"leurre":isShip?"coque de retour":isRidge?"arête à reconnaître":isExit?"sortie":isFilter?"filtre à réparer":isLever?"levier du circuit":objective?"objectif":wall?"obstacle":cover?"couvert":"libre")}
-              onClick={()=>orderRtsCell(rtsTeamId,x,y)}>{mark}</button>;
+                actor?.side==="rival"?"adversaire":cargoOnGround||beaconGround?"objet réel au sol":decoy?"leurre":isShip?"coque de retour":isRidge?"arête à reconnaître":isExit?"sortie":isFilter?"filtre à réparer":isLever?"levier du circuit":objective?"objectif":wall?"obstacle":cover?"couvert":"libre")+(actor?" · "+(actorDefinition?.name??actor.unitId)+" · "+actor.hp+" PV":"")}
+              onClick={()=>orderRtsCell(rtsTeamId,x,y)}>
+                {actor&&nativeActor?<span className={styles.tileArt}>
+                  <ClanWarUnitSprite unitId={actor.unitId} facing={actorFacing} bodyHeight={48}
+                    expectedSourceLabel={actorDefinition?.name} decorative className={styles.tileUnit}/>
+                  {(carrying||beaconOnAlly||beaconOnEnemy)&&<span className={styles.tileBadge}>◆</span>}
+                </span>:cargoOnGround?<ClanWarFieldSprite id="supply-sealed" label="Charge au sol" size={40}/>:
+                  beaconGround||isExit||(objective&&!isFilter&&!isLever)?<ClanWarFieldSprite
+                    id="beacon-active" label={isExit?"Extraction":"Balise"} size={40}/>:mark}
+              </button>;
           })}
         </div>
         <p id={rtsMapId + "-keys"}>Depuis la carte, {movementKeys}. Tenir la position avec {shortcutText("wait")}.</p>
         <p id={rtsMapId + "-status"} role="status" aria-atomic="true">{rtsActor
           ? `${teamsById(rtsTeamId)} sélectionné en (${rtsActor.x}, ${rtsActor.y}), ${rtsActor.hp} PV.`
           : "Aucun détachement apte sur la carte."}</p>
-        <p className={styles.explain}>Y = allié, R = opposition d&apos;exercice, ◎ = balise, ▤ = couvert, ▥ = obstacle, ◆ = charge, ⇥ = sortie, ✚ = filtre, ⚙ = levier, ⌂ = coque, ▲ = arête à reconnaître, ? = signal suspect.
+        <p className={styles.explain}>Silhouettes sur fond vert = alliés, fond rouge = opposition d&apos;exercice. Y/R restent les repères des unités sans vue correspondante ; ◎ = balise, ▤ = couvert, ▥ = obstacle, ◆ = charge, ⇥ = sortie, ✚ = filtre, ⚙ = levier, ⌂ = coque, ▲ = arête à reconnaître, ? = signal suspect.
           Ces objectifs W3 utilisent une adaptation tactique 9 × 6 : les décors narratifs et les cartes sources complètes W3-MAP01/02 restent à développer.</p>
       </div>}
     </section>}
