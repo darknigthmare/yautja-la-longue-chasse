@@ -13,17 +13,33 @@ const bytes=fs.readFileSync('public'+art.src),dataUrl='data:image/png;base64,'+b
 const pattern=qa.render('app/game/HomeworldFoundationStoneV90.tsx',{id:'contact-stone'});
 const raster=async(body,{x=0,y=0,width=160,height=160}={})=>sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${x} ${y} ${width} ${height}"><defs>${pattern.replaceAll(art.src,dataUrl)}</defs>${body}</svg>`)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
 
-test('the structural rock sample is fully opaque native basalt and leaves the original source bytes intact',async()=>{
+test('the unchanged native rock sample composites exactly onto its opaque structural support',async()=>{
  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),art.sha256);
  const crop=stone.HOMEWORLD_FOUNDATION_STONE_CROP_V90;
  const {data,info}=await sharp(bytes).extract({left:crop.x,top:crop.y,width:crop.width,height:crop.height}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
- const colours=new Set();
- for(let i=0;i<data.length;i+=info.channels){assert.equal(data[i+3],255,'a translucent skyline/arch pixel cannot be structural rock');colours.add(data.subarray(i,i+3).toString('hex'));}
+ const colours=new Set();let translucent=0;
+ for(let i=0;i<data.length;i+=info.channels){if(data[i+3]!==255)translucent++;colours.add(data.subarray(i,i+3).toString('hex'));}
+ assert(translucent>0,'exercise the retained native source alpha instead of assuming every rock pixel is opaque');
  assert(colours.size>100,'the backing must contain measured native rock detail');
  const paint=stone.homeworldFoundationStonePaintV90(art);
  assert.equal(paint.width/crop.width,paint.height/crop.height,'rock cells retain a uniform native scale');
  assert.equal((pattern.match(/<image\b/g)??[]).length,4,'a mirrored pair on each axis joins the same edge pixels');
  assert(!pattern.includes('skew(')&&!pattern.includes('rotate('));
+ // Render the ACTUAL emitted paint server at exactly one output pixel per
+ // native source pixel. Source-over on its explicit opaque stone support
+ // must match native RGBA, including the source's retained alpha251–254.
+ const width=crop.width*2,height=crop.height*2;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${paint.width*2} ${paint.height*2}"><defs>${pattern.replaceAll(art.src,dataUrl)}</defs><rect width="${paint.width*2}" height="${paint.height*2}" fill="url(#contact-stone)"/></svg>`;
+ const actual=await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({resolveWithObject:true}),base=[54,48,41];
+ assert.equal(actual.info.width,width);assert.equal(actual.info.height,height);
+ for(let y=0;y<crop.height;y++)for(let x=0;x<crop.width;x++){
+  const source=(y*crop.width+x)*info.channels,output=(y*width+x)*actual.info.channels,alpha=data[source+3]/255;
+  assert.equal(actual.data[output+3],255,'the structural composite must be opaque');
+  for(let channel=0;channel<3;channel++){
+   const expected=Math.round(data[source+channel]*alpha+base[channel]*(1-alpha));
+   assert(Math.abs(actual.data[output+channel]-expected)<=1,'native RGBA must composite onto the declared support within one 8-bit rounding unit');
+  }
+ }
 });
 
 test('the repeated stone stays opaque and textured across native-cell seams and beyond the old 525u vertical row',async()=>{

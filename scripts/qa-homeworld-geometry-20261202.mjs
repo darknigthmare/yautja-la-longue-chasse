@@ -70,7 +70,7 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
    this.addEventListener('error',e=>void window.__geometryWorkerError20261202({kind:'event',message:e.message}));}
  };});
  await page.clock.install();
- const tick=async(ms=60)=>{await page.clock.runFor(ms);await new Promise(resolve=>setTimeout(resolve,2));};
+ const tick=async(ms=60)=>{await page.clock.runFor(ms);await new Promise(resolve=>setTimeout(resolve,30));};
  const actor=()=>page.locator('[data-homeworld-actor]').evaluate(e=>({x:Number(e.dataset.x),y:Number(e.dataset.y),level:e.dataset.homeworldLevelV77}));
  const focus=async()=>{await page.locator('[data-homeworld-viewport]').focus();await tick(35);};
  async function resumeCampaign(){const menu=page.locator('[data-menu-section="campaign"]');if(await menu.isVisible())await menu.click();await page.locator('[data-menu-action="continue"]').click();}
@@ -82,11 +82,23 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
   await page.locator('[data-campaign-menu="main"]').waitFor({timeout:120000});
  }
  async function capture(label){
-  await tick();check(name+' actual scene remains visible',await page.locator('[data-homeworld-hub]').isVisible()&&await page.getByText('Build Error',{exact:true}).count()===0);
-  const file=name+'-'+label+'.png';await page.screenshot({path:path.join(output,file)});const bytes=await fs.readFile(path.join(output,file));
+  await tick(17);await new Promise(resolve=>setTimeout(resolve,100));
+  await tick(17);await new Promise(resolve=>setTimeout(resolve,100));
+  check(name+' actual scene remains visible',await page.locator('[data-homeworld-hub]').isVisible()&&await page.getByText('Build Error',{exact:true}).count()===0);
+  const observe=async()=>{
   const camera=await page.locator('[data-homeworld-camera-mode]').evaluate(e=>({zoom:e.dataset.homeworldCameraZoom,style:e.getAttribute('style')}));
   const rendered=await page.locator('[data-homeworld-viewport]').evaluate(e=>({viewport:e.getBoundingClientRect().toJSON(),ground:[...e.querySelectorAll('[data-world-ground-id-v77]')].map(e=>e.getAttribute('data-world-ground-id-v77')),faces:e.querySelectorAll('[data-homeworld-natural-rock-face-v112]').length,hero:e.querySelector('[data-homeworld-actor]')?.getBoundingClientRect().toJSON(),depths:[...e.querySelectorAll('[data-building-id],[data-homeworld-actor],[data-homeworld-lift-cabin-v82]')].map(e=>({building:e.getAttribute('data-building-id'),actor:e.hasAttribute('data-homeworld-actor'),cabin:e.getAttribute('data-homeworld-lift-cabin-v82'),z:e.style.zIndex,occluded:e.getAttribute('data-occluded'),clipPath:getComputedStyle(e).clipPath,liftPaintEdge:e.getAttribute('data-homeworld-lift-paint-edge-v82'),box:e.getBoundingClientRect().toJSON()})),backdrop:[...e.querySelectorAll('[data-homeworld-background-block-v81]')].map(e=>({id:e.getAttribute('data-homeworld-background-block-v81'),box:e.getBoundingClientRect().toJSON(),mask:getComputedStyle(e).maskImage}))}));
-  captures.push({file,bytes:bytes.length,sha256:sha(bytes),camera,actor:await actor(),rendered});
+
+   const physical=await page.locator('[data-homeworld-hub]').evaluate(e=>({level:e.dataset.homeworldLevelV77,elevation:Number(e.dataset.homeworldElevationV77),transit:e.dataset.homeworldTransitV77??null,liftPosition:Number(e.dataset.homeworldLiftPositionV83)}));
+   return{camera,rendered,physical,actor:await actor()};
+  };
+  const domBeforeScreenshot=await observe();
+  const file=name+'-'+label+'.png';await page.screenshot({path:path.join(output,file)});
+  await new Promise(resolve=>setTimeout(resolve,100));
+  const domAfterScreenshot=await observe(),bytes=await fs.readFile(path.join(output,file));
+  captures.push({file,bytes:bytes.length,sha256:sha(bytes),...domAfterScreenshot,domBeforeScreenshot,domAfterScreenshot});
+  check(name+' '+label+' capture freezes the same DOM before and after screenshot',JSON.stringify(domBeforeScreenshot)===JSON.stringify(domAfterScreenshot),{before:domBeforeScreenshot.physical,after:domAfterScreenshot.physical});
+  if(label.startsWith('transit-to-'))check(name+' '+label+' is a real physical mid-ride',domBeforeScreenshot.physical.elevation>100&&domBeforeScreenshot.physical.elevation<400&&domBeforeScreenshot.physical.transit==='clan-lift',domBeforeScreenshot.physical);
  }
  async function steer(target,allowBlocked=false){let held=[],prior=null,stalled=0;await focus();try{for(let i=0;i<1800;i++){
   const p=await actor(),dx=target.x-p.x,dy=target.y-p.y;if(Math.hypot(dx,dy)<=5)return{...p,arrived:true,steps:i};
@@ -134,9 +146,9 @@ async function ride(f,to){
  await f.interact();await f.tick(100);
  const hub=f.page.locator('[data-homeworld-hub]');let middle=false;
  for(let n=0;n<500;n++){
-  const state=await hub.evaluate(e=>({level:e.dataset.homeworldLevelV77,transit:e.dataset.homeworldTransitV77,motion:e.dataset.homeworldLiftMotionV83,position:Number(e.dataset.homeworldLiftPositionV83)}));
-  if(!middle&&state.transit&&state.position>=.4&&state.position<=.6){await f.capture('transit-to-'+to);middle=true;}
-  if(state.level===to&&!state.transit)return;
+  const state=await hub.evaluate(e=>({level:e.dataset.homeworldLevelV77,transit:e.dataset.homeworldTransitV77,motion:e.dataset.homeworldLiftMotionV83,position:Number(e.dataset.homeworldLiftPositionV83),elevation:Number(e.dataset.homeworldElevationV77)}));
+  if(!middle&&state.transit&&state.position>=.4&&state.position<=.6&&state.elevation>100&&state.elevation<400){await f.capture('transit-to-'+to);middle=true;}
+  if(state.level===to&&!state.transit){for(let frame=0;frame<4;frame++)await f.tick(17);return;}
   if(state.motion==='docked'&&!state.transit)await f.interact();
   await f.tick(45);
  }throw Error('Lift did not arrive at '+to);
@@ -164,13 +176,16 @@ try{
   await f.capture('lower-return');
   if(mobile){const start=await f.actor();await f.touchWalk('Marcher vers l’avant',180);const down=await f.actor();check('real browser touch moves on lower landing',down.y>start.y+8,{start,down});await f.touchWalk('Marcher vers le fond',180);check('real browser touch returns on lower landing',Math.abs((await f.actor()).y-start.y)<=8,{start,after:await f.actor()});}
   await f.steer({x:origin.x,y:origin.y+45});const before=await f.actor();
+  await f.page.getByRole('button',{name:'Enregistrer la position',exact:true}).click();await f.tick(200);
+  const written=await f.page.evaluate(()=>JSON.parse(localStorage.getItem('yautja-long-hunt.save')).homeworld.locationV77);
+  check('native position button writes the actual walked checkpoint',written.levelId===before.level&&Math.hypot(written.exterior.x-before.x,written.exterior.y-before.y)<=2,{before,written});
   await f.tick(500);await f.page.clock.resume();
   await f.page.reload({waitUntil:'domcontentloaded'});
   await f.page.locator('[data-campaign-menu="main"]').waitFor({timeout:120000});
   await f.resumeCampaign();
   await f.page.locator('[data-homeworld-hub][data-homeworld-motion-ready="true"]').waitFor({timeout:120000});
   await f.page.clock.pauseAt(await f.page.evaluate(()=>Date.now()+1000));await f.focus();
-  const after=await f.actor();check('ordinary Continue preserves native walked return',after.level===before.level&&Math.hypot(after.x-before.x,after.y-before.y)<=2,{before,after});
+  const after=await f.actor();check('ordinary Continue preserves explicitly recorded walked return',after.level===before.level&&Math.hypot(after.x-before.x,after.y-before.y)<=2,{before,after});
   await f.capture('continued');
  },'0');
  check('all declared camera checkpoints complete',scenarioFailures.length===0,scenarioFailures);

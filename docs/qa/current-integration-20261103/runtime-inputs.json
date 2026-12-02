@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3011,
-  "bytes": 1299481688,
+  "files": 3013,
+  "bytes": 1299484435,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1170,8 +1170,8 @@
     },
     {
       "path": "app/game/HomeworldBackdropV81.tsx",
-      "bytes": 6927,
-      "sha256": "6882b7005ec501308e41bd0ce82b5543d6843b9a7f6ee9a99672e7df042b4b8a"
+      "bytes": 7143,
+      "sha256": "3b542af79a7d4c23166a0d3f89bdeb1eed825b54d6b7777145c07a26b5a6ed8f"
     },
     {
       "path": "app/game/HomeworldBibleCultureHostV86.tsx",
@@ -1226,7 +1226,7 @@
     {
       "path": "app/game/HomeworldCity.module.css",
       "bytes": 24676,
-      "sha256": "6e75de5e47c9c508fb7c467ad43389958732a756f7aa7cf784e89b0e12d0ca81"
+      "sha256": "2d23bddfd2b5366bbdc02c151b702dbc097528462587e85dbb256b5da4d3d158"
     },
     {
       "path": "app/game/HomeworldCityScene.tsx",
@@ -1327,6 +1327,11 @@
       "path": "app/game/HomeworldForgeFireV113.tsx",
       "bytes": 2608,
       "sha256": "a111ca1df93324314d102a0e8a83e616c4a9836cbccdf7c9e2dfb1384d911751"
+    },
+    {
+      "path": "app/game/HomeworldFoundationStoneV90.tsx",
+      "bytes": 1627,
+      "sha256": "eba781e31bda3a3dfb591997c7f38b1d475721c580e45cd5416d933e53dfcd40"
     },
     {
       "path": "app/game/HomeworldFurnitureV72.tsx",
@@ -1640,8 +1645,8 @@
     },
     {
       "path": "app/game/HomeworldWorldSceneV77.tsx",
-      "bytes": 27275,
-      "sha256": "1b1fb8208e7d11c289b9ee5c364cb39f5dc02341503ef6e78c139c42acd4c9fd"
+      "bytes": 27470,
+      "sha256": "1dbc6c23fd629b85cec3f1b9a944ce3db2b15d869943797c554592b96580ec39"
     },
     {
       "path": "app/game/HomeworldYouthMotionV72.tsx",
@@ -6362,6 +6367,11 @@
       "path": "app/game/systems/homeworldFoundationPaintV90.ts",
       "bytes": 876,
       "sha256": "56fadbd50d5cd93e455b6c4378ca43fa00dadf3de04c17e03e9671e93845ca84"
+    },
+    {
+      "path": "app/game/systems/homeworldFoundationStoneV90.ts",
+      "bytes": 631,
+      "sha256": "3577fc073a7415a86523a0c194c19068114ab153a82b0a286c9c146da76348e0"
     },
     {
       "path": "app/game/systems/homeworldFoundationSupportsV112.ts",
@@ -14670,8 +14680,8 @@
     },
     {
       "path": "tests/homeworld-natural-rock-faces-v112.test.mjs",
-      "bytes": 5398,
-      "sha256": "7ea0622b080fec7c74d2f2e795b1f9d1d5af7ac54eef18da83fb1f335ee77a34"
+      "bytes": 5476,
+      "sha256": "5df978550fb8287306471d93298e84c32399f6977538ad6e357ab46b99897c78"
     },
     {
       "path": "tests/homeworld-navigation-cost-v113.test.mjs",

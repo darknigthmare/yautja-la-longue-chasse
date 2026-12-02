@@ -11,7 +11,7 @@ export default function HomeworldFoundationStoneV90({id}:{id:string}){
   patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse" overflow="hidden"
   data-homeworld-opaque-stone-pattern-v90="true" data-native-source-v90={art.src}
   data-native-rock-crop-v90={`${crop.x} ${crop.y} ${crop.width} ${crop.height}`}>
-  {/* Only the fractional cell clipping seam uses this rock-coloured fallback. */}
+  {/* Native source alpha and fractional cell seams sit on opaque stone. */}
   <rect x="0" y="0" width={width*2} height={height*2} fill="#363029"/>
   {[{x:0,y:0,sx:1,sy:1},{x:width*2,y:0,sx:-1,sy:1},
     {x:0,y:height*2,sx:1,sy:-1},{x:width*2,y:height*2,sx:-1,sy:-1}].map((cell,index)=>
