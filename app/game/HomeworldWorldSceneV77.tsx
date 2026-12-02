@@ -32,10 +32,11 @@ import {HOMEWORLD_GROUND_ART_V64,HOMEWORLD_PROP_ART_V64,HOMEWORLD_TRANSPORT_ART_
 import {HOMEWORLD_FURNITURE_ART_V72} from './systems/homeworldFurnitureV72';
 import {HOMEWORLD_GATEWAY_ART_V72,homeworldGatewayScaleV72} from './systems/homeworldRegionConnectionsV72';
 import {homeworldConnectorArtV82,homeworldConnectorPlacementV82,homeworldConnectorSourceStateV82} from './systems/homeworldConnectorArtV82';
-import {HOMEWORLD_LIFT_CABIN_ART_V82,homeworldLiftCabinPlacementV82,type HomeworldLiftStationV83} from './systems/homeworldLiftCabinV82';
+import {HOMEWORLD_LIFT_CABIN_ART_V82,homeworldLiftCabinPlacementV82,homeworldLiftCabinDepthV82,type HomeworldLiftStationV83} from './systems/homeworldLiftCabinV82';
 import {homeworldLiftPaintWindowV82,homeworldLiftPaintClipV82} from './systems/homeworldLiftPaintV82';
+import {homeworldBuildingOccludesActorV82} from './systems/homeworldTransitOcclusionV82';
 import {homeworldBuildingSpritePlacementV64,homeworldProjectGroundV64,homeworldBuildingDoorwayV64,HOMEWORLD_GEOMETRY_V64} from './systems/homeworldGeometryV64';
-import {homeworldBuildingRenderDepthV76,shouldFadeHomeworldBuilding,shouldFadeHomeworldForeground} from './systems/homeworldCity';
+import {homeworldBuildingRenderDepthV76,shouldFadeHomeworldForeground} from './systems/homeworldCity';
 import styles from './HomeworldCity.module.css';
 import streetContactStylesV100 from './HomeworldStreetConversationV100.module.css';
 import {homeworldResidentOccludedV100} from './systems/homeworldResidentVisibilityV100';
@@ -146,7 +147,7 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=hom
     data-native-facade-state-v83={'nativeStatus' in building?building.nativeStatus:undefined}
     data-building-decoration-v78={'interactive' in building&&!building.interactive&&!('placementPurpose' in building&&building.nativeStatus==='EXISTING_NATIVE_VOLUME_REUSE_V113')?'CLOSED_SCENERY_FACADE':undefined}
     data-building-decoration-v113={'nativeStatus' in building&&building.nativeStatus==='EXISTING_NATIVE_VOLUME_REUSE_V113'?'CLOSED_SCENERY_FACADE':undefined}
-    data-occluded={building.levelId===levelId&&shouldFadeHomeworldBuilding(building,actor)}
+    data-occluded={homeworldBuildingOccludesActorV82(building,actor,levelId,elevation,transit)}
     style={{...box,zIndex:depth(building.levelId,homeworldBuildingRenderDepthV76(building,actor))}}>
     {building.art.sourceRect?<span style={{display:'block',width:'100%',height:'100%',backgroundImage:`url('${building.art.src}')`,backgroundRepeat:'no-repeat',
      backgroundSize:`${building.art.sourceWidth*image.width/building.art.sourceRect.width}px ${building.art.sourceHeight*image.height/building.art.sourceRect.height}px`,
@@ -202,12 +203,12 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=hom
      data-native-sha256={nativeArt.sha256} data-native-scale-v82={nativeLayout.scale} data-gameplay-qa-v82="NOT_PERFORMED"
      data-homeworld-lift-paint-edge-v82={liftWindow?.bottom}
      style={{position:'absolute',left:nativeLayout.left,top:nativeLayout.top,width:nativeLayout.width,height:nativeLayout.height,maxWidth:'none',clipPath:gantryPaint.clipPath,zIndex:HOMEWORLD_CONNECTOR_DRAW_DEPTH_V78,pointerEvents:'none'}}/>
-     {(()=>{const cabin=homeworldLiftCabinPlacementV82(connector,levelId,transit,liftStateV83),cabinPaint=cabin&&homeworldLiftPaintClipV82(liftWindow,cabin);return cabin&&cabinPaint?.visible&&visible(cabin,camera)?<img src={HOMEWORLD_LIFT_CABIN_ART_V82.src} alt="" draggable={false}
+     {(()=>{const cabin=homeworldLiftCabinPlacementV82(connector,levelId,transit,liftStateV83),cabinPaint=cabin&&homeworldLiftPaintClipV82(liftWindow,cabin),cabinDepth=cabin&&homeworldLiftCabinDepthV82(connector,levelId,actor,elevation,transit,liftStateV83,cabin.depth);return cabin&&cabinPaint?.visible&&visible(cabin,camera)?<img src={HOMEWORLD_LIFT_CABIN_ART_V82.src} alt="" draggable={false}
       data-homeworld-lift-cabin-v82={connector.id} data-native-sha256={HOMEWORLD_LIFT_CABIN_ART_V82.sha256}
       data-travel-fraction-v82={cabin.travelFraction} data-native-scale-v82={cabin.scale} data-authored-motion-clips="0"
       data-homeworld-lift-paint-edge-v82={liftWindow?.bottom}
       data-lift-journey-v83={liftStateV83?.journey?.kind??'stationary'} data-lift-station-position-v83={liftStateV83?.position}
-      style={{position:'absolute',left:cabin.left,top:cabin.top,width:cabin.width,height:cabin.height,maxWidth:'none',clipPath:cabinPaint.clipPath,zIndex:cabin.depth,pointerEvents:'none'}}/>:null;})()}
+      style={{position:'absolute',left:cabin.left,top:cabin.top,width:cabin.width,height:cabin.height,maxWidth:'none',clipPath:cabinPaint.clipPath,zIndex:cabinDepth,pointerEvents:'none'}}/>:null;})()}
     </span>;
    }
    const a=homeworldProjectGroundV64(connector.from.point,homeworldLevelV77(connector.from.levelId).elevation),b=homeworldProjectGroundV64(connector.to.point,homeworldLevelV77(connector.to.levelId).elevation);
