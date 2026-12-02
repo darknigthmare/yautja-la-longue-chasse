@@ -32,6 +32,7 @@ import {
 import styles from "./ClanWarPanelV85.module.css";
 import ClanWarBibleV6Panel from "./ClanWarBibleV6Panel";
 import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
+import ClanWarConsoleArt from "./ClanWarConsoleArt";
 import { importedYautjaArtVariantsV85 } from "./systems/recentSpriteLibraryV85";
 import { createWarSessionV85 } from "./systems/clanWarSessionV85";
 import {DEFAULT_WAR_RULES_V6} from "./systems/clanWarBibleV6";
@@ -68,7 +69,13 @@ import {
 } from "./systems/clanWarViewV131";
 
 type WarPanelTab = "bible" | "canyon" | "composition" | "korthas" | "operations" | "dossier" | "m035" | "m037";
-type CommandLayer = "worlds" | "settings" | "archives" | "help" | "territory" | "orders" | "forces" | "convoy" | "journal" | "sources";
+type CommandLayer = "worlds" | "settings" | "archives" | "help" | "territory" | "orders" | "forces" | "convoy" | "journal" | "sources" | "stations";
+type CommandStation = "conduct" | "deployment" | "records";
+const WAR_COMMAND_POST_LABELS: Record<WarPanelTab, string> = {
+  korthas: "Carte du front", bible: "Mandats du clan", operations: "Opérations",
+  canyon: "Exercice du canyon", composition: "Formations", dossier: "Dossiers historiques",
+  m035: "L’éclaireur du canyon", m037: "Passage des Lames Plates",
+};
 
 function CommandMark({ kind }: { kind: string }) {
   return <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
@@ -107,7 +114,10 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
   const pageActive = useSyncExternalStore(subscribePageActivityV94, pageActivitySnapshotV94, serverPageActivityV94);
   const [tab, setTab] = useState<WarPanelTab>("korthas");
   const [commandLayer, setCommandLayer] = useState<CommandLayer | null>(initialPlanetId ? "worlds" : null);
+  const [commandStation, setCommandStation] = useState<CommandStation>("conduct");
   const closeCommandLayer = () => setCommandLayer(null);
+  function openFrontCommand(layer: CommandLayer) { setTab("korthas"); setRunning(false); setCommandLayer(layer); }
+  function openCommandStation(station: CommandStation) { setCommandStation(station); setCommandLayer("stations"); }
   function navigateCommand(next: WarPanelTab) { setTab(next); setRunning(false); setCommandLayer(null); }
   // Presentation is independent from the war archive. Server and first client render match.
   const [presentation, setPresentation] = useState<ClanWarPresentationV131>(DEFAULT_WAR_PRESENTATION_V131);
@@ -516,8 +526,9 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
 
   return <section className={`${styles.panel} ${styles.commandShell} ${presentation === "gauntlet" ? gauntletStyles.holoPanel : ""}`} aria-labelledby="clan-war-v85-title" data-clan-war-v85="free-profile" data-war-campaign-write={tab === "m035" && onNarrativeCommand ? "narrative" : tab === "m037" && onConquestCommand ? "conquest" : "none"} data-war-presentation={presentation} inert={suspended} ref={root}>
     <header className={styles.commandHeader}>
-      <div className={styles.commandIdentity}><span className={styles.commandSigil} aria-hidden="true">╱╲<br/>╲╱</span><div><p className={styles.eyebrow}>CONSEIL DE GUERRE · LIAISON DU CLAN</p><h2 id="clan-war-v85-title">Guerres de territoire</h2></div></div>
+      <div className={styles.commandIdentity}><span className={styles.commandSigil} aria-hidden="true"><CommandMark kind="operations"/></span><div><p className={styles.eyebrow}>CONSEIL DE GUERRE · LIAISON DU CLAN</p><h2 id="clan-war-v85-title">Guerres de territoire</h2></div></div>
       <div className={styles.commandOperator}><strong>{save.profile.hunterName}</strong><span>{save.profile.rankId} · {persistedWar ? "Archive locale confirmée" : pendingWrites > 0 ? "Transmission…" : "Front en mémoire"}</span></div>
+      <button type="button" className={styles.stationTrigger} data-command-open="stations" aria-expanded={commandLayer === "stations"} aria-haspopup="dialog" onClick={() => openCommandStation("conduct")}><CommandMark kind="operations"/><span>Poste de commandement<small>Conduite · déploiement · registres</small></span></button>
       <button type="button" className={styles.exitCommand} onClick={onClose}><span aria-hidden="true">↶</span> Quitter le conseil</button>
     </header>
     <div className={styles.commandLayout}>
@@ -540,6 +551,15 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
         <div className={styles.railSignal}><i aria-hidden="true"/><span>FRONT LOCAL<br/><small>Campagne indépendante</small></span></div>
       </nav>
       <div className={styles.commandViewport} data-command-viewport>
+        <div className={styles.instrumentBar} data-war-room-context>
+          <div className={styles.instrumentCaption}><span>POSTE ACTIF</span><strong>{WAR_COMMAND_POST_LABELS[tab]}</strong></div>
+          <p className={styles.instrumentTheater}>{planet.name}<span>CYCLE {String(simulation.turn).padStart(2, "0")}</span></p>
+          <div className={styles.instrumentActions} role="group" aria-label="Commandes rapides du conseil">
+            <button type="button" data-war-room-shortcut="forces" onClick={() => openFrontCommand("forces")}>Forces <strong>{warFitCombatantsV85(simulation).length}</strong></button>
+            <button type="button" data-war-room-action="deployment" data-war-room-shortcut="deployment" aria-haspopup="dialog" onClick={() => openCommandStation("deployment")}>Déploiement</button>
+            <button type="button" data-war-room-action="records" data-war-room-shortcut="records" aria-haspopup="dialog" onClick={() => openCommandStation("records")}>Dossiers</button>
+          </div>
+        </div>
       {["canyon", "composition", "dossier"].includes(tab) && <div className={styles.archiveBanner}><span>ARCHIVES TACTIQUES · V3</span><button type="button" onClick={() => navigateCommand("korthas")}>Revenir au front</button></div>}
     {tab !== "korthas" && commandStatus}
     {storageMessage && <p className={styles.storage} role="status">{storageMessage}</p>}
@@ -680,6 +700,41 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
     </div>}
       </div>
     </div>
+    <ClanWarCommandOverlay open={commandLayer === "stations"} onClose={closeCommandLayer} title="Poste de commandement" eyebrow="CONSEIL DU CLAN · LIAISON TACTIQUE" kind="dialog">
+      <section className={styles.commandStations} data-testid="clan-war-command-stations">
+        <div className={styles.stationLead}>
+          <div><p className={styles.eyebrow}>THÉÂTRE EN LIAISON</p><h4>{planet.name}</h4><p>Cycle {simulation.turn} · {controlled.length}/{definitions.length} sites sous contrôle · {warFitCombatantsV85(simulation).length} combattants aptes.</p><span className={styles.stationArchiveState}>{pendingWrites > 0 ? "Écriture des ordres en cours" : persistedWar ? "Front archivé sur cet appareil" : "Confirmation de sauvegarde attendue"}</span></div>
+          <ClanWarConsoleArt art="council-table" decorative className={styles.stationArt}/>
+        </div>
+        <div className={styles.stationSelectors} role="group" aria-label="Postes du commandement">
+          {([["conduct", "01", "Conduite"], ["deployment", "02", "Déploiement"], ["records", "03", "Registres"]] as const).map(([id, number, label]) => <button key={id} type="button" data-war-room-station={id} aria-pressed={commandStation === id} onClick={() => setCommandStation(id)}><small>{number}</small><span>{label}</span></button>)}
+        </div>
+        <div className={styles.stationEntries} data-war-room-station-content={commandStation}>
+          {commandStation === "conduct" && <>
+            <p className={styles.stationBrief}>Choisissez l’échelle de commandement. Le théâtre et les détachements conservent leurs archives.</p>
+            <button type="button" data-war-room-action="front" onClick={() => navigateCommand("korthas")}><CommandMark kind="korthas"/><span><strong>Carte du front</strong><small>Reconnaissance, territoires et ordres réservés.</small></span><span aria-hidden="true">›</span></button>
+            <button type="button" onClick={() => navigateCommand("bible")}><CommandMark kind="bible"/><span><strong>Mandats du clan</strong><small>Assaut, RTS, opérations extérieures et raid du chasseur.</small></span><span aria-hidden="true">›</span></button>
+            <button type="button" onClick={() => navigateCommand("operations")}><CommandMark kind="operations"/><span><strong>Opérations du théâtre</strong><small>Préparer une mission depuis les positions du front.</small></span><span aria-hidden="true">›</span></button>
+            {onNarrativeCommand && <button type="button" onClick={() => navigateCommand("m035")}><CommandMark kind="operations"/><span><strong>L’éclaireur du canyon</strong><small>Reprendre le mandat de campagne.</small></span><span aria-hidden="true">›</span></button>}
+            {onConquestCommand && <button type="button" onClick={() => navigateCommand("m037")}><CommandMark kind="korthas"/><span><strong>Passage des Lames Plates</strong><small>Conquête de campagne et décisions du conseil.</small></span><span aria-hidden="true">›</span></button>}
+          </>}
+          {commandStation === "deployment" && <>
+            <p className={styles.stationBrief}>Consultez les moyens présents et leurs liaisons avant de réserver une action.</p>
+            <button type="button" data-war-room-action="forces" onClick={() => openFrontCommand("forces")}><CommandMark kind="bible"/><span><strong>Forces et garnisons</strong><small>{warFitCombatantsV85(simulation).length} aptes · effectifs présents, blessures et vétérans.</small></span><span aria-hidden="true">›</span></button>
+            <button type="button" onClick={() => openFrontCommand("convoy")}><CommandMark kind="operations"/><span><strong>Convois et routes</strong><small>Liaisons, ravitaillement et détachements en transit.</small></span><span aria-hidden="true">›</span></button>
+            <button type="button" onClick={() => openFrontCommand("orders")}><CommandMark kind="archive"/><span><strong>Ordres réservés</strong><small>{simulation.orders.length} ordre(s) · relire avant toute clôture du cycle.</small></span><span aria-hidden="true">›</span></button>
+            <button type="button" onClick={() => setCommandLayer("settings")}><CommandMark kind="bible"/><span><strong>Projection et gauntlet</strong><small>Équiper le dispositif et choisir sa présentation.</small></span><span aria-hidden="true">›</span></button>
+          </>}
+          {commandStation === "records" && <>
+            <p className={styles.stationBrief}>Relisez les rapports et les doctrines. Les exercices historiques restent distincts des mandats actuels.</p>
+            <button type="button" onClick={() => openFrontCommand("journal")}><CommandMark kind="archive"/><span><strong>Journal et mémorial</strong><small>Événements du front, pertes et décisions archivées.</small></span><span aria-hidden="true">›</span></button>
+            {planet.id === "korthas" && <button type="button" onClick={() => openFrontCommand("sources")}><CommandMark kind="archive"/><span><strong>Sources des mandats</strong><small>Origine des rapports et rapprochement des exercices.</small></span><span aria-hidden="true">›</span></button>}
+            <button type="button" onClick={() => setCommandLayer("archives")}><CommandMark kind="archive"/><span><strong>Archives du conseil</strong><small>Canyon, formations et dossiers historiques.</small></span><span aria-hidden="true">›</span></button>
+            <button type="button" onClick={() => setCommandLayer("help")}><CommandMark kind="bible"/><span><strong>Doctrine du conseil</strong><small>Objectifs, règles du théâtre et préparation du tour.</small></span><span aria-hidden="true">›</span></button>
+          </>}
+        </div>
+      </section>
+    </ClanWarCommandOverlay>
     <ClanWarCommandOverlay open={commandLayer === "archives"} onClose={closeCommandLayer} title="Archives du conseil" eyebrow="EXERCICES TACTIQUES ANTÉRIEURS">
       <p className={styles.drawerLead}>Les anciennes doctrines restent consultables et jouables dans leurs exercices propres. Elles ne remplacent pas les mandats actuels.</p>
       <nav className={styles.archiveChoices} aria-label="Exercices et fiches V3">

@@ -106,6 +106,26 @@ export function warAssaultContactV141(
   to=(to-actor.x)*dir>0?to:actor.x;
   amendments.set(actor.id,to);reserved.add(to);
  }
+ // Reserve the physical interval shared by two approaching armies. Testing
+ // only against the OTHER actor's old position lets two short-range groups
+ // cross in one simultaneous tick (e.g. W3-U08 at 40 and 46). Clip each
+ // opposing trajectory at its fraction of the same 0.5-unit line gap. Neither
+ // group travels backwards or faster; no damage, AP or archived identity is
+ // changed. Existing crossed legacy positions are never teleported apart.
+ for(const left of alive){
+  if(left.side!=="ally")continue;
+  for(const right of alive){
+   if(right.side!=="rival"||left.x>=right.x)continue;
+   const leftTravel=Math.max(0,(amendments.get(left.id)??left.x)-left.x);
+   const rightTravel=Math.max(0,right.x-(amendments.get(right.id)??right.x));
+   const travel=leftTravel+rightTravel;
+   const available=Math.max(0,right.x-left.x-.5);
+   if(travel<=available||travel===0)continue;
+   const fraction=available/travel;
+   if(leftTravel>0)amendments.set(left.id,left.x+leftTravel*fraction);
+   if(rightTravel>0)amendments.set(right.id,right.x-rightTravel*fraction);
+  }
+ }
  // Each fighter chooses a formation OR its fortification in this exchange.
  // A defender on the arrival line cannot be shot while its bastion is struck
  // by that same actor as an additional attack, including simultaneous kills.

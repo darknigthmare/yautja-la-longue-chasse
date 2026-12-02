@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
+import { ARMOR_BY_ID, DIFFICULTY_BY_ID, GEAR_BY_ID, WEAPON_BY_ID } from "./data";
+import { controlActionShortcut } from "./controlBindingLabels";
+import { controlBindingsForContext } from "./systems/controlBindings";
 import type { HuntPersistencePayload } from "./HuntCanvas";
 import type { GameSfxId, GameMusicContext } from "./sound";
 import type { MissionResult } from "./types";
@@ -18,6 +22,21 @@ interface Props {
 export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,onSound,onMusicContext,onTerminalPendingChange}:Props){
   const [feedback,setFeedback]=useState("");
   const [busy,setBusy]=useState(false);
+  const [dossier,setDossier]=useState<"mandat"|"equipement"|"commandes"|null>(null);
+  const mission=useMemo(()=>warHeroActionMissionV116(targetName),[targetName]);
+  const controls=useMemo(()=>controlBindingsForContext("hunt",run.hunter.controlBindings),[run.hunter.controlBindings]);
+  const saved=run.checkpoint?.snapshot.checkpoint;
+  const objectiveIds=mission.objectives.map(objective=>objective.id);
+  // This is a read-only view of the last acknowledged archive, never live
+  // telemetry or an alternative to the native resume/terminal validation.
+  const savedObjectives=saved&&typeof saved==="object"&&!Array.isArray(saved)?saved.completedObjectives:null;
+  const completed=Array.isArray(savedObjectives)&&savedObjectives.every(id=>typeof id==="string"&&objectiveIds.includes(id))&&
+    new Set(savedObjectives).size===savedObjectives.length?new Set(savedObjectives as string[]):null;
+  const savedPhase=saved&&typeof saved==="object"&&!Array.isArray(saved)?saved.phase:null;
+  const phaseLabel=savedPhase==="tracking"?"Reconnaissance":savedPhase==="target"?"Contact":
+    savedPhase==="trophy"?"Récupération":savedPhase==="extraction"?"Extraction":run.checkpoint?"Point enregistré":"Insertion";
+  const required=mission.objectives.filter(objective=>objective.required);
+  const confirmed=completed?required.filter(objective=>completed.has(objective.id)).length:0;
   const resumed=async()=>{
     if(!enabled||busy)return;
     setBusy(true);
@@ -26,20 +45,75 @@ export default function ClanWarHeroActionV116({run,targetName,enabled,onCommand,
     finally{setBusy(false);}
   };
   return <section className={styles.panel} aria-labelledby="war-hero-v116-title" data-war-hero-run={run.runId}
-    data-war-hero-operation={run.operationId} data-war-hero-sequence={run.sequence} data-war-hero-suspended={run.suspended}>
+    data-war-hero-operation={run.operationId} data-war-hero-sequence={run.sequence} data-war-hero-suspended={run.suspended}
+    data-war-hero-dossier={dossier??"closed"}>
     <header className={styles.header}>
-      <div><h3 id="war-hero-v116-title">Raid du relais de forge</h3>
-        <p>{run.hunter.hunterName} · {targetName} · {run.hunter.clanId??"Détachement de la session"}</p></div>
-      <span>Action en 2D · {run.hunter.difficulty}</span>
+      <div><p className={styles.eyebrow}>MANDAT DU CLAN · ACTION DIRECTE</p><h3 id="war-hero-v116-title">Raid du relais de forge</h3>
+        <p className={styles.identity}>{run.hunter.hunterName} · {targetName}</p></div>
+      <div className={styles.headerActions}><span className={styles.difficulty}>{DIFFICULTY_BY_ID[run.hunter.difficulty].name}</span>
+        <button type="button" className={styles.dossierButton} disabled={!enabled} aria-haspopup="dialog"
+          onClick={()=>setDossier("mandat")}>Consulter le mandat</button></div>
     </header>
-    <p className={styles.notice}>Relever les trois traces, récupérer les trois balises, neutraliser le poste et rejoindre
-      l’extraction. L’apparence et l’équipement du chasseur sont importés pour cette partie ; le résultat reste dans la guerre.</p>
-    {!enabled&&<p role="status">Action en pause : le terrain conserve le chasseur, sa position et ses ressources.</p>}
+    <div className={styles.telemetry} aria-label="Dernier état confirmé du raid">
+      <span><small>Point durable</small><strong>{run.checkpoint?Math.floor(run.elapsed)+" s":"Non établi"}</strong></span>
+      <span><small>Phase enregistrée</small><strong>{phaseLabel}</strong></span>
+      <span><small>Objectifs enregistrés</small><strong>{run.checkpoint&&!completed?"Indisponibles":confirmed+" / "+required.length}</strong></span>
+    </div>
+    {!enabled&&<p className={styles.notice} role="status">Action en pause : le terrain conserve le chasseur, sa position et ses ressources.</p>}
     {run.suspended?<div className={styles.suspended}>
-        <p>Dernier point confirmé : {Math.floor(run.elapsed)} s. Le combattant demeure affecté au même raid.</p>
+        <div><p className={styles.eyebrow}>LIAISON CONSERVÉE</p><h4>Raid suspendu</h4>
+          <p>Dernier point confirmé : {Math.floor(run.elapsed)} s. Le combattant demeure affecté au même raid.</p></div>
         <button type="button" disabled={busy||!enabled} onClick={()=>void resumed()}>Reprendre le raid sauvegardé</button>
-      </div>:<RunningWarHeroV116 key={run.runId} initialRun={run} targetName={targetName} enabled={enabled} onCommand={onCommand} onSound={onSound} onMusicContext={onMusicContext} onTerminalPendingChange={onTerminalPendingChange}/>}
-    {feedback&&<p role="status">{feedback}</p>}
+      </div>:<RunningWarHeroV116 key={run.runId} initialRun={run} targetName={targetName} enabled={enabled&&dossier===null} onCommand={onCommand} onSound={onSound} onMusicContext={onMusicContext} onTerminalPendingChange={onTerminalPendingChange}/>}
+    {feedback&&<p className={styles.feedback} role="status">{feedback}</p>}
+    <ClanWarCommandOverlay open={dossier!==null} onClose={()=>setDossier(null)} title="Mandat du relais de forge"
+      eyebrow="CONSEIL DU CLAN · DOSSIER D’ACTION" kind="dialog">
+      <div className={styles.dossier} data-war-hero-dossier-content>
+        <nav className={styles.dossierNav} aria-label="Rubriques du mandat">
+          {([["mandat","Objectifs"],["equipement","Équipement"],["commandes","Commandes"]] as const).map(([id,label])=>
+            <button type="button" key={id} aria-pressed={dossier===id} onClick={()=>setDossier(id)}>{label}</button>)}
+        </nav>
+        {dossier==="mandat"&&<section className={styles.dossierSection} aria-labelledby="war-hero-v116-objectives">
+          <div className={styles.dossierLead}><p className={styles.eyebrow}>THÉÂTRE D’EXERCICE · {targetName}</p>
+            <h4 id="war-hero-v116-objectives">Neutraliser le relais, revenir vivant</h4>
+            <p>Un seul combattant est engagé : {run.hunter.hunterName}. Les traces, balises, garde et sortie se traitent sur le terrain.</p></div>
+          <ol className={styles.objectives}>
+            {mission.objectives.map((objective,index)=><li key={objective.id} data-war-hero-objective={objective.id}
+              data-confirmed={completed?.has(objective.id)??false}>
+              <span className={styles.objectiveIndex} aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
+              <div><h5>{objective.label}</h5><p>{objective.description}</p></div>
+              <span className={styles.objectiveState}>{completed?.has(objective.id)?"Confirmé":run.checkpoint&&!completed?"Non lu":"À accomplir"}</span>
+            </li>)}
+          </ol>
+          <p className={styles.warning}>Après le duel, interrompre les trois consoles de purge avant la fin des 45 secondes. Préserver ensuite un accès à l’extraction.</p>
+          <p className={styles.scope}>Les états ci-dessus viennent du dernier point durable, pas de la simulation en direct. Ce mandat est un exercice original sur le terrain volcanique du jeu ; ses résultats restent dans la seule session de guerre.</p>
+        </section>}
+        {dossier==="equipement"&&<section className={styles.dossierSection} aria-labelledby="war-hero-v116-kit">
+          <div className={styles.dossierLead}><p className={styles.eyebrow}>COMBATTANT AFFECTÉ · {run.hunter.clanId??"DÉTACHEMENT"}</p>
+            <h4 id="war-hero-v116-kit">{run.hunter.hunterName}</h4><p>Équipement acquis importé au départ du raid. Les réserves actuellement consommées restent visibles sur le terrain.</p></div>
+          <dl className={styles.kit}>
+            <div><dt>Armure</dt><dd>{ARMOR_BY_ID[run.hunter.loadout.armorId].name}</dd></div>
+            {run.hunter.loadout.weaponIds.map((id,index)=><div key={index}><dt>Arme {index+1}</dt>
+              <dd>{WEAPON_BY_ID[id].name}<small>{WEAPON_BY_ID[id].role}</small></dd></div>)}
+            {run.hunter.loadout.gearIds.map((id,index)=><div key={index}><dt>Équipement {index+1}</dt>
+              <dd>{GEAR_BY_ID[id].name}<small>{GEAR_BY_ID[id].role}</small></dd></div>)}
+          </dl>
+          <p className={styles.scope}>L’apparence, les réglages et les améliorations importés restent ceux de ce mandat. Consulter ce dossier ne remplace aucune arme et n’écrit pas dans la campagne.</p>
+        </section>}
+        {dossier==="commandes"&&<section className={styles.dossierSection} aria-labelledby="war-hero-v116-controls">
+          <div className={styles.dossierLead}><p className={styles.eyebrow}>PROFIL DE COMMANDES IMPORTÉ</p>
+            <h4 id="war-hero-v116-controls">Maîtriser le terrain</h4><p>Les raccourcis sont ceux du chasseur engagé. Les commandes tactiles du terrain restent disponibles sur mobile.</p></div>
+          <dl className={styles.controls}>{controls.map(control=><div key={control.actionId}>
+            <dt>{control.label}<small>{control.behavior==="hold"?"Maintenir":"Appuyer"}</small></dt>
+            <dd>{controlActionShortcut(control.actionId,run.hunter.controlBindings)}</dd>
+          </div>)}</dl>
+        </section>}
+        <footer className={styles.dossierFooter}>
+          <p>La consultation gèle le même terrain. Après fermeture, reprendre l’action depuis la pause du terrain.</p>
+          <button type="button" onClick={()=>setDossier(null)}>Retour au terrain</button>
+        </footer>
+      </div>
+    </ClanWarCommandOverlay>
   </section>;
 }
 function RunningWarHeroV116({initialRun,targetName,enabled,onCommand,onSound,onMusicContext,onTerminalPendingChange}:{
