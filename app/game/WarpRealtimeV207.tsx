@@ -25,6 +25,7 @@ export function useWarpRealtimeV207(key: WarpSceneKeyV207, at: number, crouched:
     if (!active) return;
     const key = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
+      if (document.activeElement?.closest("dialog:modal")) return;
       if (e.key === " " && !e.repeat && !(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "BUTTON"))) { e.preventDefault(); jump(); }
     };
     window.addEventListener("keydown", key);
@@ -35,6 +36,7 @@ export function useWarpRealtimeV207(key: WarpSceneKeyV207, at: number, crouched:
     let raf = 0, last = performance.now();
     const tick = (now: number) => {
       const dt = Math.min(.1, (now - last) / 1000); last = now;
+      if (document.activeElement?.closest("dialog:modal")) { raf = requestAnimationFrame(tick); return; }
       const s = state.current; s.t += dt;
       const out = warpAlertStepV207(key, s.alert, s.t, dt, s.at, s.crouched);
       s.alert = out.spotted ? 0 : out.alert;

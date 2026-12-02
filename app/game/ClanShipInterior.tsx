@@ -221,7 +221,8 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     const touch = new Set<Direction>();
 
     const available = () => !pendingTransition && !latestRef.current.suspended && !document.hidden && document.hasFocus() &&
-      !!rootRef.current && !rootRef.current.closest('[inert],[aria-hidden="true"],[hidden]');
+      !!rootRef.current && !document.activeElement?.closest('dialog:modal') &&
+      !rootRef.current.closest('[inert],[aria-hidden="true"],[hidden]');
     const escortBlocked = () => escortFailed || !!latestRef.current.returnEscort?.checkpointFailed && confirmedEscort?.phase === 'escorting';
     const active = () => available() && !escortBlocked();
     const syncEscort = () => {

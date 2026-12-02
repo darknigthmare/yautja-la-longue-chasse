@@ -12,6 +12,8 @@ Les fonctionnalités de campagne, du mausolée et de THE PIT ont des niveaux de
 complétude différents : un catalogue ou une fiche ne constitue pas une campagne
 jouable. Les validations automatisées ne remplacent pas une partie complète.
 
+[Les Derniers Regards](docs/campagne/derniers-regards/README.md) réunit 40 enquêtes de biomasques dans huit secteurs de campagne. La première piste se trouve dans les Marches de Cendre, sur la Corniche des convoyeurs. Les témoignages recueillis se relisent dans la Chronique du clan.
+
 La [bible du Pit](docs/the-pit/BIBLE_THE_PIT.md) relie le guide commun de combat
 et ses deux extensions aux systèmes existants. Les [manquants du guide](docs/the-pit/TRACEABILITE_GUIDES_20261127.md),
 le [prélude des Masques Brisés](docs/the-pit/MASQUES_BRISES_PRELUDE_V1.md)

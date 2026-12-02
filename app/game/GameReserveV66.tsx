@@ -1,5 +1,7 @@
 "use client";
 
+import { LastLooksPanel, useLastLooksAvailable } from "./LastLooksPanel";
+import { hasLastLooksFieldSite } from "./systems/lastLooksFieldSites";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { ControlActionId, ControlBindings } from "./systems/controlBindings";
 import { controlActionShortcut } from "./controlBindingLabels";
@@ -67,6 +69,7 @@ export default function GameReserveV66(props: GameReserveV66Props) {
     if (stateRef.current?.status === "active") stateRef.current = { ...stateRef.current, inputArmed: false, previous: { jump: false, attack: false, melee: false, cloak: false } };
   } }, [props.externallyPaused, clear]);
   useEffect(() => {
+    if (document.querySelector("dialog:modal")) return;
     if (paused || state?.status !== "active" || artError) {
       const summary = panel.current?.querySelector<HTMLElement>("[data-reserve-notebook-summary]");
       // Closing the native disclosure must keep its keyboard focus, so Space can reopen it.
@@ -76,7 +79,7 @@ export default function GameReserveV66(props: GameReserveV66Props) {
   }, [paused, state?.status, artError, notebookShown]);
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (latest.current.externallyPaused || e.target instanceof HTMLElement && e.target.closest("input,textarea,select,[contenteditable=true]")) return;
+      if (latest.current.externallyPaused || document.querySelector("dialog:modal") || e.target instanceof HTMLElement && e.target.closest("input,textarea,select,[contenteditable=true]")) return;
       if (latest.current.bindings[ACTIONS.pause].includes(e.code)) { e.preventDefault(); if (!e.repeat) { if (pausedRef.current) resume(); else pause(); } return; }
       if (e.target instanceof HTMLElement && e.target.closest("button,summary,a,[role=button]")) return;
       if (Object.values(ACTIONS).some(a => latest.current.bindings[a].includes(e.code))) { e.preventDefault();
@@ -97,7 +100,7 @@ export default function GameReserveV66(props: GameReserveV66Props) {
       try { pad = Array.from(navigator.getGamepads?.() ?? []).find(p => p?.connected && p.mapping === "standard") ?? null; } catch { /* Input is still available through keyboard/touch. */ }
       if (hadPad && !pad) pause(); hadPad = !!pad;
       const button = (n: number) => pad?.buttons[n]?.pressed === true;
-      const pressingPause = button(9); if (pressingPause && !padPause) { if (pausedRef.current) resume(); else pause(); } padPause = pressingPause;
+      const pressingPause = button(9); if (pressingPause && !padPause && !document.querySelector("dialog:modal")) { if (pausedRef.current) resume(); else pause(); } padPause = pressingPause;
       const has = (a: TouchAction) => touch.current.has(a) || latest.current.bindings[ACTIONS[a]].some(k => keys.current.has(k));
       const left = has("left") || button(14) || (pad?.axes[0] ?? 0) < -.35, right = has("right") || button(15) || (pad?.axes[0] ?? 0) > .35;
       const input: GameReserveV66Input = { move: left === right ? 0 : left ? -1 : 1, jump: has("jump") || button(0), melee: has("melee") || button(2),
@@ -145,6 +148,10 @@ export default function GameReserveV66(props: GameReserveV66Props) {
   const sectors = state ? gameReserveV66Sectors(state).length : 3, extended = state?.version === 2, transect = !!state && state.version >= 3, kesh = state?.version === 4, grand = state?.version === 6;
   const biome = gameReserveV109Definition(state ?? undefined), reserveName = gameReserveV66Name(state ?? undefined);
   const people = gameReserveV66People(state ?? undefined), ships = gameReserveV66Ships(state ?? undefined);
+  const maskAvailable = useLastLooksAvailable();
+  const maskSector = state && gameReserveV66Sector(state.player.x, state);
+  const maskNearby = maskAvailable && maskSector && hasLastLooksFieldSite(maskSector.name)
+    && state && Math.abs(state.player.x - (maskSector.left + maskSector.right) / 2) <= 180;
   const modal = paused || !state || terminal || !!artError;
   const shortcut = (a: keyof typeof ACTIONS) => controlActionShortcut(ACTIONS[a], props.bindings);
   return <section className={styles.screen} data-game-reserve-v66 data-reserve-state={state?.status ?? "unsupported"}>
@@ -153,6 +160,7 @@ export default function GameReserveV66(props: GameReserveV66Props) {
       {state && <div className={styles.hud} aria-label="État du chasseur"><div><span>Vitalité {Math.ceil(state.player.hp)}</span><meter min={0} max={100} value={state.player.hp} aria-label="Vitalité" /></div><div><span>Énergie {Math.floor(state.player.energy)} · {state.player.cloak ? "Camouflé" : "Visible"}</span><meter min={0} max={100} value={state.player.energy} aria-label="Énergie" /></div><span>{result!.secured} prises · {result!.escaped} évadés · {minute(result!.seconds)}</span></div>}
       {!modal && state && <p className={styles.notice} role="status">{state.log.at(-1)?.message}</p>}
       {!modal && tactical && <div className={styles.fieldStatus} aria-label="Repères de traque" data-reserve-field-status>
+        {maskNearby && !terminal && <span>Signal de biomasque · examiner depuis le carnet</span>}
         <span>{tactical.sectors.find(sector => sector.current)?.name} · {state!.visited.length}/{sectors} secteurs</span>
         {extended && state?.version === 2 && <span data-reserve-survey-field>Balises : {state.lookout.recordedAt === null ? "poste haut à relever" : "relevé consigné · retour à l’ouest"}</span>}
         {state && (state.version === 3 || state.version === 4 || state.version === 5 || state.version === 6) && <span data-reserve-route-field>{(state.version === 5 || state.version === 6 ? state.routeV109 : state.version === 4 ? state.routeV108 : state.routeV107).siteRecords.filter(site => site.recordedAt !== null).length}/{gameReserveV66Sites(state).length} relevés · retour à l’ouest</span>}
@@ -175,6 +183,7 @@ export default function GameReserveV66(props: GameReserveV66Props) {
         {!terminal && biome && <><p>{biome.introduction} Chaque relevé demande deux secondes immobiles à son poste, sans blessure. Le retour reste possible même si les objectifs secondaires ne sont pas tous accomplis.</p><p>Les corniches et terrasses forment la route haute du chasseur ; les équipes humaines travaillent dans le passage bas continu. Les parois arrêtent les vues et les projectiles.</p></>}
         {!terminal && transect && !kesh && !biome && <p>Après les Balises, rejoins le Bassin des Racines, les Serres Renversées, la Carrière des Échos et le Quai des Brumes. Les racines, étais et pontons constituent des routes physiques différentes. Consigne quatre relevés à leurs postes, en restant immobile deux secondes sans blessure, puis retourne à l’extraction de départ. Les huit nouveaux adultes ont des vitesses, observations, délais de tir et capacités de réparation propres.</p>}
         {result && <div className={styles.results}><span><b>{result.secured}</b> prises sécurisées</span><span><b>{result.abandoned}</b> prises laissées</span><span><b>{result.escaped}</b> évadés</span><span><b>{result.remaining + result.aboard}</b> encore dans la réserve</span></div>}
+        {maskNearby && !terminal && !props.externallyPaused && <LastLooksPanel sector="reserve" site={maskSector.name} />}
         <details open={notebookShown} onToggle={event => setNotebookShown(event.currentTarget.open)}><summary data-reserve-notebook-summary>Carnet de traque · secteurs, contacts et évasions</summary><GameReserveTacticalV98 state={state} /></details>
         <p className={styles.scope}>{grand ? `${biome?.title ?? reserveName} : douze secteurs reliés, vingt-quatre adultes combattants armés, six appareils et des dangers actifs au sol. Les relevés restent dans le bilan de cette sortie.` : transect ? `${reserveName} : huit secteurs originaux reliés, seize adultes combattants armés et quatre appareils. Les relevés restent dans le bilan de cette sortie.` : extended ? "Expédition des Balises : 4 secteurs reliés et huit combattants armés." : "Première expédition : 3 secteurs reliés et huit combattants armés."} Aucun rang, honneur, équipement ou trophée de campagne n’est accordé par ce mode.</p>
         {!terminal && <details><summary>Commandes et règles</summary><ul><li>Déplacement {shortcut("left")} / {shortcut("right")} · Saut {shortcut("jump")}.</li><li>Lames {shortcut("melee")} · Plasma {shortcut("attack")} : le tir consomme de l’énergie et révèle les témoins proches.</li><li>Camouflage {shortcut("cloak")} · Maintenir Observer {shortcut("scan")} pour identifier les rôles visibles.</li><li>Maintenir Interagir {shortcut("interact")} près d’un corps, d’un dépôt, d’un circuit en réparation ou du point d’extraction à gauche.</li><li>Dépôt : reste au sol 2 s, sans bouger ni subir de blessure, pour neutraliser un lot. Les pièces déjà emportées restent sur leur porteur, même abattu ; un allié qui le découvre à proximité peut récupérer son lot après 1,5 s sans menace ni blessure.</li><li>Sabotage : reste au sol à la rampe 1,5 s, sans bouger ni subir de blessure. Pendant l’embarquement, il coupe les moteurs ; les passagers ressortent à leur position et défendent l’appareil. Après le départ, ils ne peuvent plus être rattrapés.</li><li>{biome ? 'Les parois de roche ou de glace bloquent les vues et les projectiles. Les corniches permettent un autre itinéraire.' : 'Les fougères bloquent les vues et les projectiles. Les branches permettent un autre itinéraire.'} Un témoin transmet sa dernière observation aux alliés proches seulement.</li><li>Manette standard : stick/croix, A saut, X lames, RT plasma, B camouflage, LT observation, LB interaction, Start pause.</li></ul></details>}
