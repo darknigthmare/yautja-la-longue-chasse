@@ -47,7 +47,7 @@ let server,browser,failure;
 try{
  if(process.env.YAUTJA_CAPITAL_EXTERNAL_SERVER!=='1'){
   assert.equal(mode,'development');
-  server=await createServer({configFile:path.join(root,'desktop/vite.config.ts'),server:{host:'127.0.0.1',port:Number(new URL(baseUrl).port),strictPort:true}});
+  server=await createServer({configFile:path.join(root,'desktop/vite.config.ts'),plugins:[{name:'capital-native-icon-v115',transformIndexHtml(html){return html.replace('</head>','<link rel="icon" type="image/png" href="/game/homeworld/v81/prime-sky.png"/></head>');}}],server:{host:'127.0.0.1',port:Number(new URL(baseUrl).port),strictPort:true}});
   await server.listen();
  }
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE??'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--mute-audio']});

@@ -90,3 +90,18 @@ test('adding the V113 painter families preserves prior native facade masks',()=>
  }
  assert(checked>=10,'preserve a varied set of existing native volumes');
 });
+
+test('a V113 legacy source without optional alpha runs retains its authentic visible-bounds fallback',()=>{
+ const building=dressing.find(candidate=>candidate.sourceBuildingId==='residence-undercity-1');
+ assert(building,'the actual legacy V64 dressing volume is mounted');
+ assert.equal(building.art.opaqueRowsV76,undefined,'no invented opacity profile');
+ const bounds=api.homeworldBuildingVisibleBoundsV72(building),scale=api.HOMEWORLD_GEOMETRY_V64.depthScale;
+ let point=null;
+ for(let fy=.1;fy<1&&!point;fy+=.1)for(let fx=.1;fx<1;fx+=.1){
+  const p={x:bounds.left+bounds.width*fx,y:(bounds.top+bounds.height*fy)/scale};
+  if(p.y<api.homeworldBuildingRenderDepthV76(building,p)&&!former(building.levelId,p)){point=p;break;}
+ }
+ assert(point,'a real V113-only interior of the existing legacy paint bounds is required');
+ assert.equal(former(building.levelId,point),false);
+ assert.equal(api.homeworldResidentOccludedV100(building.levelId,point),true);
+});
