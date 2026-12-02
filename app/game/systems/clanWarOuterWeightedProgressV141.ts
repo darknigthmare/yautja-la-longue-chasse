@@ -47,7 +47,8 @@ export function warOuterWeightedProgressV141(
  if(order.recall&&now<order.recall.orderedAt)return warOuterWeightedProgressV141(
   {...order,recall:undefined,dueAt:order.recall.originalDueAt},now,rules);
  const base=warOuterRouteProgressV140(order,now,rules);
- const full=order.routeIds;
+ const full=order.routeDiversion&&now<order.routeDiversion.changedAt?
+  order.routeDiversion.fromPassageIds:order.routeIds;
  // On recall, the team reverses only those passages it actually reached,
  // not the entire untraversed advertised outbound itinerary.
  const outbound=order.recall?

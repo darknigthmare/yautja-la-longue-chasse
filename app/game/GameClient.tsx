@@ -1,4 +1,5 @@
 "use client";
+import {importWarHeroHunterV116} from "./systems/clanWarHeroContractV116";
 import { applyResidenceActionV149, emptyResidenceV149, houseForBuildingV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149, type ResidenceActionV149 } from "./systems/residenceV149";
 import ResidencePanelV149 from "./ResidencePanelV149";
 import { residenceTrophiesR2M038 } from "./systems/trophyIntroductionR2M038";
@@ -1065,6 +1066,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [campaignSaveMessage, setCampaignSaveMessage] = useState<string | null>(null);
   const campaignOperationRef = useRef(false);
   const [huntMusicContext, setHuntMusicContext] = useState<GameMusicContext | null>("exploration");
+  const [warHeroMusicContext,setWarHeroMusicContext]=useState<GameMusicContext|null>(null);
+  const [warHeroInputOwner,setWarHeroInputOwner]=useState(false);
+  const [warHeroExitReady,setWarHeroExitReady]=useState(true);
+  const warHeroExitReadyRef=useRef(true);
+  const reportWarHeroExitReady=useCallback((ready:boolean)=>{
+    warHeroExitReadyRef.current=ready;setWarHeroExitReady(ready);
+  },[]);
   const [hubLocation, setHubLocation] = useState<HubLocation>(entry.location === "homeworld" ? "homeworld" : entry.location === "clan-ship" ? "clan-ship" : "deck");
   const [justiceReturnScreen, setJusticeReturnScreen] = useState<HubLocation | "map">("deck");
   const [justiceJurisdiction, setJusticeJurisdiction] = useState<JusticeJurisdictionId>("homeworld");
@@ -1459,6 +1467,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       : settingsOpen || littleTrailListening || (screen === "buried-cradle-briefing" && cradleReturnPending) || screen === "planet-arrival" || screen === "prologue" || screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90" ? null
       : screen === "title" ? "menu"
       : screen === "mission" ? huntMusicContext
+      : screen === "clan-war" && warHeroInputOwner ? warHeroMusicContext
       : screen === 'buried-cradle' ? 'exploration'
       : screen === "homeworld-regional-loop-m014" || screen === "homeworld-region-v68" || screen === "homeworld-passage-v67" || screen === "game-reserve" || screen === "homeworld-expedition" || screen === "glass-desert-expedition" ? "exploration"
       : screen === "map" ? "galaxy"
@@ -1471,7 +1480,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     apply();
     document.addEventListener("visibilitychange", apply);
     return () => document.removeEventListener("visibilitychange", apply);
-  }, [screen, settingsOpen, huntMusicContext, hubLocation, shipStationOpen, cradleReturnOnDeck, cradleReturnPending, littleTrailListening, ceremonyMusic, ceremonyPaused]);
+  }, [screen, settingsOpen, huntMusicContext, warHeroMusicContext, warHeroInputOwner, hubLocation, shipStationOpen, cradleReturnOnDeck, cradleReturnPending, littleTrailListening, ceremonyMusic, ceremonyPaused]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -3009,6 +3018,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen) => {
+      if(next!=="clan-war"){if(screen==="clan-war"&&!warHeroExitReadyRef.current){setToast("Mets le raid en pause puis sauvegarde-le, ou ordonne son repli, avant de quitter la guerre.");return;}}
       if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au garage ou retour de sécurité requis avant de quitter l’aire."); return; }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez la sauvegarde du rite ou exportez son résultat avant de changer de lieu."); return; }
       const currentFirstTrip = saveRef.current;
@@ -5240,6 +5250,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return () => window.clearTimeout(timer);
   }, [campaignLocation, hydrated]);
   const returnToMainMenu = useCallback(async () => {
+    if(screen==="clan-war"&&!warHeroExitReadyRef.current){setToast("Mets le raid en pause puis sauvegarde-le, ou ordonne son repli, avant de quitter la guerre.");return;}
     if (pendingTrophyCommitRef.current) { setCampaignSaveMessage("Rite non confirmé : réessayez sa sauvegarde ou exportez son résultat avant de quitter."); return; }
     if (!sessionAliveRef.current) { onMainMenu(); return; }
     if (checkpointBlockedReason && !((screen === "prologue" || screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90") && nurseryPersistenceHealthyRef.current)) { setCampaignSaveMessage(checkpointBlockedReason); return; }
@@ -5275,8 +5286,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     else if (newGamePhase === "briefing") { setNewGamePhase("identity"); setScreen("customization"); }
     else if (screen !== "title") go(hubLocation);
   }, [archiveRecoveryIssue, archiveTransferBusy, go, hubLocation, pendingHuntResult, trophyTutorialOpen, closeTrophyTutorial, screen, settingsOpen, newGamePhase, returnToMainMenu, chronicleReturnScreen, closeLegacyFinaleR2, archiveReturnV85]);
+  const warHeroOwnsInput=screen==="clan-war"&&warHeroInputOwner;
   useEffect(() => {
-    if (!["clan-chronicle", "clan-war", "sprite-library"].includes(screen) || settingsOpen) return;
+    if (!["clan-chronicle", "clan-war", "sprite-library"].includes(screen) || settingsOpen || warHeroOwnsInput) return;
     const onBack = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.repeat || event.defaultPrevented) return;
       event.preventDefault();
@@ -5284,12 +5296,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     };
     document.addEventListener("keydown", onBack);
     return () => document.removeEventListener("keydown", onBack);
-  }, [screen, settingsOpen, menuBack]);
+  }, [screen, settingsOpen, menuBack, warHeroOwnsInput]);
   const menuGamepadEnabled = Boolean(archiveRecoveryIssue) || (!trophyWorkshop && !trophyTutorialOpen && (settingsOpen || Boolean(pendingHuntResult) ||
     !["prologue", "youth-training", "solo-v66", "solo-v67", "solo-v68", "solo-v69", "solo-v70", "solo-v90", "homeworld-region-v68", "homeworld-passage-v67", "game-reserve", "mobility", "mission", "deck", "ship", "clan-ship", "wolf-castle", "planet-arrival", "buried-cradle", "map", "medbay", "training", "pit", "pit-narrative", "mausoleum", "homeworld", "homeworld-expedition", "glass-desert-expedition"].includes(screen)));
   const conservationPadButtonsV112=normalizeHuntAccessibilityV112(save.settings.huntAccessibility).gamepadButtons;
   const conservationPadActiveV112=!trophyTutorialOpen&&!settingsOpen&&!pendingHuntResult&&!archiveRecoveryIssue&&(screen==="armory"||screen==="trophies");
-  useMenuGamepad(gameShellRef, menuGamepadEnabled, `${screen}:${settingsOpen}:${Boolean(pendingHuntResult)}:${Boolean(archiveRecoveryIssue)}`, menuBack,
+  useMenuGamepad(gameShellRef, menuGamepadEnabled&&!warHeroOwnsInput, `${screen}:${settingsOpen}:${Boolean(pendingHuntResult)}:${Boolean(archiveRecoveryIssue)}:${warHeroOwnsInput}`, menuBack,
     conservationPadActiveV112?{confirmButton:conservationPadButtonsV112.jump,backButton:conservationPadButtonsV112.interact}:undefined);
 
   const primaryWeapon =
@@ -5354,7 +5366,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   if (!hydrated && !archiveRecoveryIssue) return <DeferredGameScreen />;
 
   if (archiveRecoveryIssue) return (
-    <main className="game-shell" ref={gameShellRef} data-game-content-version={GAME_CONTENT_VERSION}>
+    <main className="game-shell" ref={gameShellRef} data-game-screen={screen}
+      data-menu-gamepad-enabled={menuGamepadEnabled&&!warHeroOwnsInput} data-war-hero-input-owner={warHeroOwnsInput} data-war-hero-exit-ready={warHeroExitReady} data-game-content-version={GAME_CONTENT_VERSION}>
       <section className="screen panel-screen" role="alertdialog" aria-modal="true" aria-labelledby="archive-recovery-title">
         <div className="screen-safe">
           <h1 id="archive-recovery-title">Archives protégées</h1>
@@ -5375,7 +5388,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // V155: after a Hardcore death nothing else is played; the hunt screen stays until its death report.
   const hardcoreStatus = hardcoreStatusV155(save);
   if ((hardcoreStatus === "death-pending" || hardcoreStatus === "closed") && screen !== "mission") return (
-    <main className="game-shell" ref={gameShellRef} data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
+    <main className="game-shell" ref={gameShellRef} data-game-screen={screen}
+      data-menu-gamepad-enabled={menuGamepadEnabled&&!warHeroOwnsInput} data-war-hero-input-owner={warHeroOwnsInput} data-war-hero-exit-ready={warHeroExitReady} data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
       <HardcoreChroniclePanelV155 save={save} busy={campaignSaveBusy} onClose={closeHardcoreChronicleSession} onMainMenu={() => { void returnToMainMenu(); }} />
       {campaignSaveMessage && <p role="status">{campaignSaveMessage}</p>}
     </main>
@@ -5383,7 +5397,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // V162: a chronicle closed by the Black God sacrifice is read-only; nothing else is played.
   if (blackGodStatusV162(save) === "sacrificed") return (
-    <main className="game-shell" ref={gameShellRef} data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
+    <main className="game-shell" ref={gameShellRef} data-game-screen={screen}
+      data-menu-gamepad-enabled={menuGamepadEnabled&&!warHeroOwnsInput} data-war-hero-input-owner={warHeroOwnsInput} data-war-hero-exit-ready={warHeroExitReady} data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
       <BlackGodChronicleClosedV162 save={save} busy={campaignSaveBusy} onMainMenu={() => { void returnToMainMenu(); }} />
       {campaignSaveMessage && <p role="status">{campaignSaveMessage}</p>}
     </main>
@@ -5391,7 +5406,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   return (
     <main
-      ref={gameShellRef}
+      ref={gameShellRef} data-game-screen={screen}
+      data-menu-gamepad-enabled={menuGamepadEnabled&&!warHeroOwnsInput} data-war-hero-input-owner={warHeroOwnsInput} data-war-hero-exit-ready={warHeroExitReady}
       className="game-shell"
       data-game-shell="yautja-long-hunt"
       data-high-contrast={
@@ -5410,6 +5426,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "clan-war" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
           <ClanWarPanelV85 save={save} createSceneAudio={createSceneAudio} onClose={() => go(archiveReturnV85)}
+            suspended={settingsOpen}
+            heroHunter={importWarHeroHunterV116(save,appearanceForModeV147(save,"multiplayer",normalizeHunterAppearanceV146).appearance,null,save.gauntletV134?.equippedId??null)}
+            onHeroSound={playGameplaySound} onHeroMusicContext={setWarHeroMusicContext}
+            onHeroInputOwnerChange={setWarHeroInputOwner} onHeroExitReadyChange={reportWarHeroExitReady}
             onGauntletSound={playGauntletSignal} onEquipGauntlet={equipGauntletCampaignV134} onClaimGauntletStudy={claimGauntletResearchV134}
             onNarrativeCommand={archiveReturnV85 === "clan-ship" ? onWarNarrativeCommandR2M035 : undefined}
             onConquestCommand={["deck", "clan-ship"].includes(archiveReturnV85) ? onConquestCommandR2M037 : undefined}

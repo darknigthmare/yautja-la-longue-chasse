@@ -51,6 +51,11 @@ import {planWarStealthStepV142,commandWarStealthStepV142} from "./systems/clanWa
 import {auditWarOperationsDebriefsV144} from "./systems/clanWarDebriefV144";
 import {buildWarCouncilAuditV147} from "./systems/clanWarCouncilReviewV147";
 import ClanWarFieldSprite from "./ClanWarFieldSprite";
+import ClanWarRtsGroupOrders from "./ClanWarRtsGroupOrders";
+import {issueWarRtsGroupOrder} from "./systems/clanWarRtsGroupOrders";
+import ClanWarOuterBriefingV115 from "./ClanWarOuterBriefingV115";
+import ClanWarUnitSprite from "./ClanWarUnitSprite";
+import {clanWarUnitSpriteSource} from "./systems/clanWarUnitSprites";
 import {fieldKeyboardAction,fieldKeyboardTargetBlocked,fieldShortcutAttributes,fieldShortcutKeys,fieldShortcutLabel,type FieldAction} from "./systems/clanWarFieldControls";
 import ClanWarFieldShortcuts,{useClanWarFieldShortcuts} from "./ClanWarFieldShortcuts";
 import { createWarFencePortV94 } from "./systems/clanWarFenceV94";
@@ -59,6 +64,11 @@ import { readWarOperationsArchive, writeWarOperationsArchive, repairWarOperation
   type WarOperationsArchiveBaseline, type WarOperationsLegacySnapshot } from "./systems/clanWarOperationsArchive";
 import type { RecordedSceneAudioPort } from "./systems/sceneAudio";
 import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
+import ClanWarHeroActionV116, {type WarHeroCommandReplyV116} from "./ClanWarHeroActionV116";
+import {beginWarHeroActionV116,commandWarHeroActionV116,warHeroActionIssueV116,
+  type WarHeroActionCommandV116} from "./systems/clanWarHeroActionV116";
+import type {WarHeroHunterV116} from "./systems/clanWarHeroContractV116";
+import type {GameSfxId,GameMusicContext} from "./sound";
 import styles from "./ClanWarOperationsV115.module.css";
 
 const modeLabels: Record<WarMissionModeV115, string> = {
@@ -75,7 +85,7 @@ const focusLabels: Record<OuterFocusV115, string> = {
   recon: "Reconnaissance", intercept: "Interception", escort: "Protection de passage",
 };
 const formatTime = (seconds:number) => String(Math.floor(seconds / 60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
-type Props={rules:WarRulesV6;active?:boolean;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null};
+type Props={rules:WarRulesV6;active?:boolean;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void};
 
 const tacticalDirections = [
   { action: "up", label: "haut", dx: 0, dy: -1 },
@@ -105,7 +115,7 @@ function describeStealthNeighbors(
   }).join(", ");
 }
 
-export default function ClanWarOperationsV115({rules,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio}:Props) {
+export default function ClanWarOperationsV115({rules,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange}:Props) {
   const sourcePilotSiteId=(initialScenarioId==="W3-RTS05"||initialScenarioId==="W3-RTS06")?"W3-K13":
     (initialScenarioId==="W3-RTS03"||initialScenarioId==="W3-RTS04")?"W3-K07":"W3-K02";
   const [world,setWorld]=useState<WarOperationsStateV115>(()=>createWarOperationsV115(rules));
@@ -123,6 +133,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   const [archiveRepair,setArchiveRepair]=useState(false);
   const [legacyReview,setLegacyReview]=useState<{snapshot:WarOperationsLegacySnapshot;available:boolean;reason:string}|null>(null);
   const writingV115Ref=useRef(false);
+  const writeSettledV115Ref=useRef<Promise<void>>(Promise.resolve());
   const mountedV115Ref=useRef(false);
   const activeV115Ref=useRef(active);
   useEffect(()=>{activeV115Ref.current=active;},[active]);
@@ -130,8 +141,15 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   const [commandPanel,setCommandPanel]=useState<"briefing"|"recruitment"|"medical"|"reports"|"archive"|null>(null);
   const [briefingStep,setBriefingStep]=useState<"mode"|"target"|"teams">("mode");
   const [hydrated,setHydrated]=useState(false),[blocked,setBlocked]=useState(false);
+  const [heroTerminalPendingV116,setHeroTerminalPendingV116]=useState(false);
+  function heroTerminalPendingChangeV116(pending:boolean){
+    setHeroTerminalPendingV116(pending);
+    // Fence a direct host exit in the same event that observed native death/finish.
+    if(pending)onHeroExitReadyChange?.(false);
+  }
   const [storageIssue,setStorageIssue]=useState(""),[message,setMessage]=useState("Choisissez votre théâtre, vos équipes, puis le type d'opération.");
   const [mode,setMode]=useState<WarMissionModeV115>(initialScenarioId?"rts":"assault"),[focus,setFocus]=useState<OuterFocusV115>("recon");
+  const [nativeAction,setNativeAction]=useState(false);
   const [targetId,setTargetId]=useState(initialScenarioId?
     rules.territories.find(item=>item.id===sourcePilotSiteId)?.id??rules.territories[1]?.id??"":
     rules.territories[1]?.id??"");
@@ -238,8 +256,13 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
 
   useEffect(()=>{
     if(!persist||!hydrated) return;
+    let cancelled=false;
     const verifyOnReturn=()=>{
-      if(!active||document.visibilityState!=="visible")return;
+      if(cancelled||!mountedV115Ref.current||!activeV115Ref.current||document.visibilityState!=="visible")return;
+      if(writingV115Ref.current){
+        void writeSettledV115Ref.current.then(()=>verifyOnReturn());
+        return;
+      }
       try {
         if(window.localStorage.getItem(WAR_OPERATIONS_STORAGE_V115)!==knownArchiveBytesRef.current){
           setBlocked(true);
@@ -258,6 +281,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     window.addEventListener("focus",verifyOnReturn);
     document.addEventListener("visibilitychange",verifyOnReturn);
     return ()=>{
+      cancelled=true;
       window.removeEventListener("storage",externalChange);
       window.removeEventListener("focus",verifyOnReturn);
       document.removeEventListener("visibilitychange",verifyOnReturn);
@@ -266,22 +290,34 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
 
   // All cooperating V115 writers, including timers and reset, use one origin-wide
   // lock. Never fall back to an unsafe read-then-write when Web Locks is absent.
-  function writeV115(operation:()=>void|Promise<void>) {
-    if(!persist){void operation();return;}
-    if(writingV115Ref.current){setMessage("Une écriture V115 est en cours ; réessayez.");return;}
-    if(typeof navigator.locks?.request!=="function"){
+  async function writeV115(operation:()=>boolean|void|Promise<boolean|void>,allowInactive=false):Promise<boolean> {
+    while(writingV115Ref.current){
+      if(!allowInactive){setMessage("Une écriture V115 est en cours ; réessayez.");return false;}
+      // Established native callbacks retain their captured payload until the same
+      // local owner has finished. Their factory still runs only inside the lock.
+      await writeSettledV115Ref.current;
+    }
+    if(!mountedV115Ref.current||(!activeV115Ref.current&&!allowInactive))return false;
+    if(persist&&typeof navigator.locks?.request!=="function"){
       setBlocked(true);
       setStorageIssue("Verrouillage sécurisé indisponible : archive V115 conservée en lecture seule.");
-      return;
+      return false;
     }
+    let settleCurrentWrite=()=>{};
+    writeSettledV115Ref.current=new Promise<void>(resolve=>{settleCurrentWrite=resolve;});
     writingV115Ref.current=true;
-    void navigator.locks.request(`${WAR_OPERATIONS_STORAGE_V115}.write`, {mode:"exclusive",ifAvailable:true}, async lock=>{
-      if(!mountedV115Ref.current||!activeV115Ref.current)return;
-      if(!lock){setMessage("Une autre écriture V115 est en cours ; réessayez.");return;}
-      await operation();
-    }).catch(()=>{
+    try{
+      if(!persist)return (await operation())!==false;
+      const options:LockOptions=allowInactive?{mode:"exclusive"}:{mode:"exclusive",ifAvailable:true};
+      return await navigator.locks.request(`${WAR_OPERATIONS_STORAGE_V115}.write`, options, async lock=>{
+        if(!mountedV115Ref.current||(!activeV115Ref.current&&!allowInactive))return false;
+        if(!lock){setMessage("Une autre écriture V115 est en cours ; réessayez.");return false;}
+        return (await operation())!==false;
+      });
+    }catch{
       if(mountedV115Ref.current){setBlocked(true);setStorageIssue("Verrouillage V115 indisponible : archive conservée sans écriture.");}
-    }).finally(()=>{writingV115Ref.current=false;});
+      return false;
+    }finally{writingV115Ref.current=false;settleCurrentWrite();}
   }
 
   async function persistWorld(next:WarOperationsStateV115):Promise<boolean> {
@@ -373,17 +409,57 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     }catch{if(mountedV115Ref.current)setMessage("Export indisponible : les octets d’origine restent conservés. Réessayez après rétablissement du stockage.");}
   }
 
+  const heroActiveV116=Boolean(world.active?.hero);
   useEffect(()=>{
-    listenAudible.current=active&&!blocked&&commandPanel===null&&world.active?.mode==="stealth";
+    listenAudible.current=active&&!blocked&&commandPanel===null&&world.active?.mode==="stealth"&&!heroActiveV116;
     if(!listenAudible.current)listenAudio.current?.stop();
-  },[active,blocked,commandPanel,world.active?.mode]);
+  },[active,blocked,commandPanel,world.active?.mode,heroActiveV116]);
   useEffect(()=>()=>{
     listenAudio.current?.dispose();
     listenAudio.current=null;
   },[createSceneAudio]);
 
+  /** Native actions are computed from the current state inside the same V115 lock.
+   * The caller may announce success only after the durable mirror and state agree. */
+  async function commitHeroV116(factory:(state:WarOperationsStateV115)=>WarOperationsUpdateV115,allowInactive=false):Promise<WarHeroCommandReplyV116> {
+    let reply:WarHeroCommandReplyV116={accepted:false,message:"Ordre du raid non confirmé ; le dernier point durable reste conservé."};
+    if(blocked||!hydrated||(!activeV115Ref.current&&!allowInactive))return reply;
+    if(!allowInactive&&writingV115Ref.current){setMessage("Une écriture V115 est en cours ; réessayez.");return reply;}
+    // An established callback must not inspect our own unconfirmed mirror while
+    // another local writer is between its mirror and fence confirmation.
+    if(!allowInactive&&!verifyOwnV115ArchiveV148())return reply;
+    const committed=await writeV115(async()=>{
+      if(!verifyOwnV115ArchiveV148())return false;
+      const update=factory(worldRef.current);
+      reply={accepted:false,message:update.message};
+      if(!update.accepted){setMessage(update.message);return false;}
+      if(!await persistWorld(update.state))return false;
+      worldRef.current=update.state;
+      if(mountedV115Ref.current){setWorld(update.state);setMessage(update.message);}
+      reply={accepted:true,message:update.message};return true;
+    },allowInactive);
+    return committed?reply:{accepted:false,message:reply.message};
+  }
+  function heroCommandV116(command:WarHeroActionCommandV116):Promise<WarHeroCommandReplyV116> {
+    const establishedCallback=command.type==="checkpoint"||command.type==="finish"||command.type==="death";
+    return commitHeroV116(state=>{
+      const currentCommand=command.type==="checkpoint"&&!activeV115Ref.current?{...command,suspended:true}:command;
+      return commandWarHeroActionV116(state,currentCommand,rules);
+    },establishedCallback);
+  }
+  function retreatCurrentV116(){
+    const current=worldRef.current.active;
+    if(!current?.hero){commit(leaveWarOperationV115(worldRef.current,rules));return;}
+    void commitHeroV116(state=>{
+      const mission=state.active,run=mission?.hero;
+      return run&&mission?commandWarHeroActionV116(state,{
+        type:"withdraw",operationId:mission.id,runId:run.runId,expectedSequence:run.sequence,
+      },rules):{state,accepted:false,message:"Le raid actif a changé."};
+    });
+  }
   function commit(update:WarOperationsUpdateV115) {
     if(!update.accepted){setMessage(update.message);return;}
+    if(writingV115Ref.current){setMessage("Une écriture V115 est en cours ; réessayez.");return;}
     if(blocked||!hydrated||!active||!verifyOwnV115ArchiveV148())return;
     const openingStealth=update.state.active?.mode==="stealth"&&worldRef.current.active?.id!==update.state.active.id;
     if(openingStealth||(update.listenCue&&listenAudible.current)){
@@ -443,8 +519,9 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     warRtsScriptedEligibilityV119(rtsScenarioId,rules,targetId,
       selectedIds.map(id=>world.teams.find(team=>team.id===id)?.unitId??"")):null;
   const scenarioBrief=mode==="rts"&&rtsScenarioId!=="free"?warSourceRtsScenarioV119(rtsScenarioId,rules):null;
+  const nativeIssue=mode==="stealth"&&nativeAction?warHeroActionIssueV116(world,rules,targetId,selectedIds,heroHunter):null;
   const requestIssue=hydrated?
-    warMissionEligibleV115(world,rules,targetId,selectedIds)??scenarioIssue:"Chargement de l'archive";
+    warMissionEligibleV115(world,rules,targetId,selectedIds)??scenarioIssue??nativeIssue:"Chargement de l'archive";
   const target=rules.territories.find(site=>site.id===targetId);
   const recruitUnit=rules.units.find(unit=>unit.id===recruitUnitId);
   const woundedMembers=world.teams.flatMap(team=>team.members.filter(member=>member.status==="wounded")
@@ -463,8 +540,18 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     routeOptions.find(item=>item.isPrimary);
   const councilV147=useMemo(()=>buildWarCouncilAuditV147(world,null,rules),[world,rules]);
   const current=world.active;
+  const heroOwnsInputV116=Boolean(current?.hero&&!current.hero.suspended&&active&&!blocked&&commandPanel===null);
+  useEffect(()=>{
+    onHeroInputOwnerChange?.(heroOwnsInputV116);
+    return()=>onHeroInputOwnerChange?.(false);
+  },[onHeroInputOwnerChange,heroOwnsInputV116]);
+  const heroExitReadyV116=(!current?.hero||current.hero.suspended)&&!heroTerminalPendingV116;
+  useEffect(()=>{
+    onHeroExitReadyChange?.(heroExitReadyV116);
+    return()=>onHeroExitReadyChange?.(true);
+  },[onHeroExitReadyChange,heroExitReadyV116]);
   const assault=current?.mode==="assault"?current.assault:undefined;
-  const stealth=current?.mode==="stealth"?current.stealth:undefined;
+  const stealth=current?.mode==="stealth"&&!current.hero?current.stealth:undefined;
   const rts=current?.mode==="rts"?current.rts:undefined;
   const rtsActor = selectedRtsActor(rts, rtsSelectedId);
   const rtsTeamId = rtsActor?.teamId ?? "";
@@ -507,7 +594,12 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       : commandRtsV115(state, teamId, x, y, rules));
   }
 
-  function start(atTime:number) {
+  async function start(atTime:number):Promise<boolean> {
+    if(mode==="stealth"&&nativeAction){
+      const imported=heroHunter,ids=[...selectedIds],siteId=targetId;
+      const reply=await commitHeroV116(state=>beginWarHeroActionV116(state,rules,siteId,ids,imported,atTime));
+      return reply.accepted;
+    }
     const result=beginWarOperationV115(worldRef.current,mode,targetId,selectedIds,rules,atTime,focus,
       mode==="rts"&&rtsScenarioId!=="free"?rtsScenarioId:null,
       mode==="outer"?selectedOuterRoute?.passageIds:undefined);
@@ -516,8 +608,10 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       const enabled=toggleWarRtsRealtimeV115(result.state,true);
       commit(enabled.accepted?{...enabled,message:"Déploiement RTS confirmé. Le temps réel est actif : donnez vos ordres."}:result);
     } else commit(result);
+    return result.accepted;
   }
   function reset() {
+    if(writingV115Ref.current){setMessage("Une écriture V115 est en cours ; réessayez.");return;}
     if(!hydrated||blocked||!active||!verifyOwnV115ArchiveV148())return;
     if(!window.confirm("Remplacer uniquement les mandats d'exercice V115 ? Les archives V3, V6 et la campagne ne seront pas modifiées."))return;
     // Recheck after confirmation, then again inside the shared lock.
@@ -548,6 +642,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   </section>;
   return <section ref={fieldRoot} className={styles.root} data-testid="clan-operations-v115" data-war-campaign-write="none" data-war-operation-active={Boolean(current)} tabIndex={0}
     onKeyDown={event=>{
+      if(worldRef.current.active?.hero)return;
       const actor=worldRef.current.active?.stealth;
       const command=fieldKeyboardAction({key:event.key,repeat:event.repeat,
         ctrlKey:event.ctrlKey,metaKey:event.metaKey,altKey:event.altKey,
@@ -604,13 +699,18 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     {current && <section className={styles.battle} aria-label="Mission jouable active" data-mode={current.mode}>
       <div className={styles.battleHeader}><div><span className={styles.overline}>{current.id} · {current.targetId} · action {current.tick}</span>
         <h4>{modeLabels[current.mode]}</h4></div>
-        <button type="button" disabled={blocked} onClick={()=>commit(leaveWarOperationV115(worldRef.current,rules))}>Ordonner le repli</button></div>
+        <button type="button" disabled={blocked} onClick={retreatCurrentV116}>Ordonner le repli</button></div>
       <div className={styles.combatReadout} aria-label="État actuel du champ de bataille">
         {assault&&<><span>Bastion <strong>{assault.ownBase}</strong></span><span>Déploiement <strong>{Math.floor(assault.ap)} AP</strong></span><span>Front adverse <strong>{assault.rivalBase}</strong></span></>}
         {stealth&&<><span>Alerte <strong>{stealth.alarm}</strong></span><span>Énergie <strong>{stealth.energy}</strong></span><span>Relais <strong>{stealth.sabotaged?"Neutralisé":"Actif"}</strong></span></>}
         {rts&&<><span>Escouades <strong>{rts.actors.filter(actor=>actor.side==="ally"&&actor.hp>0).length}</strong></span><span>Tenue <strong>{rts.hold}/{rts.realtime?3:2}</strong></span><span>Commandement <strong>{rts.realtime?"Temps réel":"Alterné"}</strong></span></>}
       </div>
 
+      {current.hero&&<ClanWarHeroActionV116 run={current.hero}
+        targetName={rules.territories.find(site=>site.id===current.targetId)?.name??current.targetId}
+        enabled={active&&hydrated&&!blocked&&commandPanel===null} onCommand={heroCommandV116}
+        onSound={onHeroSound} onMusicContext={onHeroMusicContext}
+        onTerminalPendingChange={heroTerminalPendingChangeV116}/>}
       {assault && <div data-war-field-mode="assault">
         <ClanWarFieldSprite id={assault.ownBase<40?"barrier-damaged":"barrier-intact"}
           label="Illustration originale du bastion : aucun nouvel obstacle de collision" size={72}/>
@@ -714,6 +814,10 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         })}</div>
         <p className={styles.explain}>Écran V144 : protège jusqu&apos;à 6 PV d&apos;un seul choc réel au bastion, durant trois tours maximum. Aucun soin ni nouvelle arme, une fois par équipe.</p>
         <p>Points d&apos;assaut <strong>{assault.ap} AP</strong> · Cadence <strong>niveau {assault.apLevel??1}/3</strong> · Réserve maximale <strong>{100+((assault.apLevel??1)-1)*35} AP</strong> · Rempart allié <strong>{assault.ownBase}/80</strong> · Rempart adverse <strong>{assault.rivalBase}/80</strong>. Les équipes avancent et engagent automatiquement ; vous décidez du moment du déploiement.</p>
+        {(assault.spawnedWaves!==undefined&&planWarAssaultWavesV140(current.targetId,rules).some(wave=>
+          wave.turn>=(assault.reinforcementsSinceTick??current.tick+1)&&wave.turn<=current.tick&&
+          !assault.spawnedWaves?.some(issued=>issued.id===wave.id)))&&
+          <p role="status">Des renforts attendent une ouverture sur leur ligne d&apos;arrivée.</p>}
         <p className={styles.explain}>Renforts d&apos;opposition source V6 :
           <strong> {assault.spawnedWaves?.length??0} / {planWarAssaultWavesV140(current.targetId,rules).length} vagues budgétées</strong>.
           Chaque arrivée est rattachée aux unités W3-U et aux PC de garnison du territoire ; les générations illimitées sont interdites.</p>
@@ -730,11 +834,28 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           {Array.from({length:12},(_,index)=><path key={index} d={"M"+(index*88)+" 175 l35 -50 l26 50"} stroke="#486057" strokeWidth="1.5" fill="none"/>)}
           <rect x="8" y="72" width="45" height="103" fill="#667c76" stroke="#d0d3a8" strokeWidth="3"/>
           <rect x="947" y="72" width="45" height="103" fill="#805b50" stroke="#e7ae87" strokeWidth="3"/>
-          {assault.actors.map(actor=><g key={actor.id} opacity={actor.assaultCloak?.active ? 0.45 : 1} transform={"translate("+(18+actor.x*9.6)+",142)"}>
-            <circle r="15" fill={actor.side==="ally"?"#8aa79b":"#ba7a69"} stroke="#f0e4c6" strokeWidth="2"/>
-            <path d="M-8 13 L-12 29 M8 13 L12 29 M-15 -5 L-26 2 M15 -5 L26 2" stroke="#eee1bd" strokeWidth="4"/>
-            <title>{actor.side==="ally"?teamsById(actor.teamId??""):"Opposition d'exercice"} · vie {Math.max(0,actor.hp)}</title>
-          </g>)}
+          {assault.actors.map(actor=>{
+            const unit=rules.units.find(item=>item.id===actor.unitId);
+            const facing=actor.side==="ally"?"right":"left";
+            const source=clanWarUnitSpriteSource(actor.unitId,facing,unit?.name);
+            const name=actor.side==="ally"?teamsById(actor.teamId??""):(unit?.name??actor.unitId);
+            return <g key={actor.id} opacity={actor.assaultCloak?.active ? 0.45 : 1}
+              data-war-assault-actor={actor.id} data-war-assault-unit={actor.unitId}
+              data-war-assault-hp={actor.hp}>
+              {source?<ClanWarUnitSprite unitId={actor.unitId}
+                facing={facing} bodyHeight={78} expectedSourceLabel={unit?.name}
+                ground={{x:18+actor.x*9.6,y:175}}
+                label={name+" · "+(unit?.role??"")+" · vie "+Math.max(0,actor.hp)}/>:
+                <g transform={"translate("+(18+actor.x*9.6)+",142)"}>
+                  <circle r="15" fill={actor.side==="ally"?"#8aa79b":"#ba7a69"}/>
+                  <title>{name} · représentation tactique</title>
+                </g>}
+              <circle cx={18+actor.x*9.6} cy={184} r={3}
+                fill={actor.side==="ally"?"#a8d7c6":"#edaa8c"}/>
+              <text x={18+actor.x*9.6} y={204} textAnchor="middle"
+                fill="#eee7ca" fontSize="12">{Math.max(0,actor.hp)}</text>
+            </g>;
+          })}
           <text x="14" y="24" fill="#e9e2b8" fontSize="19">HALTE</text><text x="887" y="24" fill="#e9c9b4" fontSize="19">RELAIS</text>
         </svg>
         <div className={styles.cards}>{current.teamIds.map(id=>{
@@ -806,7 +927,6 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         <p className={styles.explain}>V139 : retour progressif sur la même voie, sans traverser les adversaires. Une fois au bastion, l&apos;extraction vivante V137 reste possible pour 10 AP.</p>
         <p className={styles.explain}>Un soldat déjà déployé doit revenir près du bastion pour être extrait. Son identité reste réservée et il ne peut pas être redéployé gratuitement pendant cette bataille.</p>
         <p className={styles.explain}>Action coordonnée limitée à une fois par détachement survivant, uniquement si une cible adverse se trouve dans sa portée V6. Aucun nouveau projectile ou équipement n&apos;est créé.</p>
-        <p className={styles.explain}>Art temporaire schématique : aucun sprite de film ou de Predator: Hunting Grounds n&apos;est faussement déclaré intégré.</p>
       </div>}
 
       {stealth && missionTerrain && <div data-war-field-mode="stealth">
@@ -978,6 +1098,8 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           {rts.realtime?"Passer en ordres alternés":"Activer la bataille en temps réel"}
         </button>
         <span className={styles.explain}>Tenue <strong>{rts.hold}/{rts.realtime?3:2}</strong> · {rts.realtime?"Simulation active toutes les secondes":"Une réponse par commande"}</span></div>
+        <ClanWarRtsGroupOrders world={world} rules={rules} blocked={blocked||!active}
+          onIssue={(ids,target,kind)=>commit(issueWarRtsGroupOrder(worldRef.current,ids,target,kind,rules))}/>
         <div className={styles.cards}>
           {rts.actors.filter(unit=>unit.side==="ally").map(unit=><button type="button" key={unit.id}
             aria-pressed={rtsTeamId===unit.teamId} disabled={blocked||unit.hp<=0}
@@ -1007,6 +1129,9 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           }}>
           {Array.from({length:54},(_,index)=>{
             const x=index%9,y=Math.floor(index/9),actor=rts.actors.find(item=>item.x===x&&item.y===y);
+            const actorDefinition=actor?rules.units.find(unit=>unit.id===actor.unitId):undefined;
+            const actorFacing=actor?.side==="rival"?"left":"right";
+            const nativeActor=actor&&clanWarUnitSpriteSource(actor.unitId,actorFacing,actorDefinition?.name);
             const objective=x===7&&y===3,wall=Boolean(missionTerrain?.walls.includes(x+","+y)),
               cover=Boolean(missionTerrain?.cover.includes(x+","+y)),
               cargo=rts.scripted?.kind==="cargo-escort"||rts.scripted?.kind==="filter-repair"?rts.scripted.cargo:null,
@@ -1030,15 +1155,23 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
               className={styles.cell} data-wall={wall} data-actor={actor?.side??""} data-objective={objective} data-cover={cover}
               title={"Position "+x+","+y+(actor?" · "+actor.unitId+" · PV "+actor.hp:"")}
               aria-label={"Case "+x+","+y+" · "+(actor?.side==="ally"?(carrying?"porteur allié":"allié"):
-                actor?.side==="rival"?"adversaire":cargoOnGround||beaconGround?"objet réel au sol":decoy?"leurre":isShip?"coque de retour":isRidge?"arête à reconnaître":isExit?"sortie":isFilter?"filtre à réparer":isLever?"levier du circuit":objective?"objectif":wall?"obstacle":cover?"couvert":"libre")}
-              onClick={()=>orderRtsCell(rtsTeamId,x,y)}>{mark}</button>;
+                actor?.side==="rival"?"adversaire":cargoOnGround||beaconGround?"objet réel au sol":decoy?"leurre":isShip?"coque de retour":isRidge?"arête à reconnaître":isExit?"sortie":isFilter?"filtre à réparer":isLever?"levier du circuit":objective?"objectif":wall?"obstacle":cover?"couvert":"libre")+(actor?" · "+(actorDefinition?.name??actor.unitId)+" · "+actor.hp+" PV":"")}
+              onClick={()=>orderRtsCell(rtsTeamId,x,y)}>
+                {actor&&nativeActor?<span className={styles.tileArt}>
+                  <ClanWarUnitSprite unitId={actor.unitId} facing={actorFacing} bodyHeight={48}
+                    expectedSourceLabel={actorDefinition?.name} decorative className={styles.tileUnit}/>
+                  {(carrying||beaconOnAlly||beaconOnEnemy)&&<span className={styles.tileBadge}>◆</span>}
+                </span>:cargoOnGround?<ClanWarFieldSprite id="supply-sealed" label="Charge au sol" size={40}/>:
+                  beaconGround||isExit||(objective&&!isFilter&&!isLever)?<ClanWarFieldSprite
+                    id="beacon-active" label={isExit?"Extraction":"Balise"} size={40}/>:mark}
+              </button>;
           })}
         </div>
         <p id={rtsMapId + "-keys"}>Depuis la carte, {movementKeys}. Tenir la position avec {shortcutText("wait")}.</p>
         <p id={rtsMapId + "-status"} role="status" aria-atomic="true">{rtsActor
           ? `${teamsById(rtsTeamId)} sélectionné en (${rtsActor.x}, ${rtsActor.y}), ${rtsActor.hp} PV.`
           : "Aucun détachement apte sur la carte."}</p>
-        <p className={styles.explain}>Y = allié, R = opposition d&apos;exercice, ◎ = balise, ▤ = couvert, ▥ = obstacle, ◆ = charge, ⇥ = sortie, ✚ = filtre, ⚙ = levier, ⌂ = coque, ▲ = arête à reconnaître, ? = signal suspect.
+        <p className={styles.explain}>Silhouettes sur fond vert = alliés, fond rouge = opposition d&apos;exercice. Y/R restent les repères des unités sans vue correspondante ; ◎ = balise, ▤ = couvert, ▥ = obstacle, ◆ = charge, ⇥ = sortie, ✚ = filtre, ⚙ = levier, ⌂ = coque, ▲ = arête à reconnaître, ? = signal suspect.
           Ces objectifs W3 utilisent une adaptation tactique 9 × 6 : les décors narratifs et les cartes sources complètes W3-MAP01/02 restent à développer.</p>
       </div>}
     </section>}
@@ -1118,11 +1251,11 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         {order.fieldSignal&&<p className={styles.explain}>Transmission V138 : <strong>{order.fieldSignal.assessment}</strong> · {order.fieldSignal.passages} passage(s) connus, {order.fieldSignal.fitMembers} membre(s) aptes. Ceci ne dévoile ni garnison cachée, ni résultat de combat.</p>}
         {!order.recall&&!order.fieldSignal&&now>=order.startedAt+
           Math.ceil(((order.reconHalt?.originalDueAt??order.routeIncident?.originalDueAt??order.dueAt)-order.startedAt)/2)&&
-          now<order.dueAt&&(!order.forcedPace||transit.legProgress>=.5)&&<button type="button" disabled={blocked}
+          now<order.dueAt&&transit.legProgress>=.5&&<button type="button" disabled={blocked}
            onClick={()=>commit(requestWarOuterSignalV138(worldRef.current,order.id,Date.now(),rules))}>
            Obtenir le bulletin de terrain · aucune résolution anticipée
           </button>}
-        {!order.recall&&!order.forcedPace&&!order.reconHalt&&(order.focus==="recon"||order.focus==="escort")&&
+        {!order.recall&&!order.forcedPace&&!order.reconHalt&&travelLedger.workable&&(order.focus==="recon"||order.focus==="escort")&&
           now>=order.startedAt&&2*(now-order.startedAt)<order.dueAt-order.startedAt&&
           <button type="button" disabled={blocked}
            onClick={()=>commit(orderWarOuterReconHaltV137(worldRef.current,order.id,Date.now(),rules))}>
@@ -1161,12 +1294,26 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         <legend>1. Choisir un mode</legend>
         <div className={styles.modes}>{(Object.keys(modeLabels) as WarMissionModeV115[]).map(key=>
           <button key={key} type="button" aria-pressed={mode===key} onClick={()=>setMode(key)}>{modeLabels[key]}</button>)}</div>
+        {mode==="stealth"&&<fieldset>
+          <legend>Approche du chasseur</legend>
+          <label><input type="radio" name="war-stealth-view-v116" data-war-hero-choice="grid"
+            checked={!nativeAction} onChange={()=>setNativeAction(false)}/> Grille tactique</label>
+          <label><input type="radio" name="war-stealth-view-v116" data-war-hero-choice="native"
+            checked={nativeAction} disabled={!heroHunter} onChange={()=>{
+              setNativeAction(true);
+              if(rules.territories.find(site=>site.id===targetId)?.region!=="W3-KR05")
+                setTargetId(rules.territories.find(site=>site.region==="W3-KR05"&&site.id!==world.baseId)?.id??targetId);
+            }}/> Action classique en 2D · raid de forge</label>
+          <p>Le raid emploie le moteur de chasse, un combattant réel et l’équipement importé.
+            Ses points de reprise et son résultat restent dans la partie de guerre.</p>
+          {!heroHunter&&<p>Entre depuis ton Yautja de campagne pour importer son apparence et son équipement en lecture seule.</p>}
+        </fieldset>}
       </fieldset>
       <fieldset disabled={blocked} hidden={briefingStep!=="target"} data-war-briefing-panel="target">
         <legend>2. Mandat territorial et renseignements</legend>
         <label>Territoire de la Bible V6
           <select value={targetId} onChange={event=>setTargetId(event.target.value)}>
-            {rules.territories.filter(site=>site.id!==world.baseId).map(site=><option key={site.id} value={site.id}>{site.id} · {site.name}</option>)}
+            {rules.territories.filter(site=>site.id!==world.baseId&&(!(mode==="stealth"&&nativeAction)||site.region==="W3-KR05")).map(site=><option key={site.id} value={site.id}>{site.id} · {site.name}</option>)}
           </select>
         </label>
         {target && <><p className={styles.explain}><strong>{target.name}</strong> · {target.region} · défense de terrain {target.terrainDefense} · renseignement {world.intelIds.includes(target.id)?"obtenu":"non confirmé"} · pression d&apos;exercice {world.pressure[target.id]??0}.</p>
@@ -1207,14 +1354,14 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         </div>}
       </fieldset>
       <fieldset disabled={blocked} hidden={briefingStep!=="teams"} data-war-briefing-panel="teams">
-        <legend>3. Affecter jusqu&apos;à {mode==="stealth"?"deux":"quatre"} équipes existantes</legend>
+        <legend>{mode==="stealth"&&nativeAction?"3. Affecter un combattant identifié":<>3. Affecter jusqu&apos;à {mode==="stealth"?"deux":"quatre"} équipes existantes</>}</legend>
         <div className={styles.roster}>
           {world.teams.map(team=>{
             const unit=rules.units.find(item=>item.id===team.unitId);
             const engaged=world.assignments[team.id],chosen=selectedIds.includes(team.id);
             const fit=team.members.filter(member=>member.status==="fit").length;
             return <label key={team.id} className={styles.team} data-engaged={Boolean(engaged)}>
-              <span><input type="checkbox" checked={chosen} disabled={(!chosen&&Boolean(engaged))||(!chosen&&fit===0)} onChange={event=>setSelectedIds(list=>event.target.checked?[...list,team.id]:list.filter(id=>id!==team.id))}/>
+              <span><input type="checkbox" checked={chosen} disabled={(!chosen&&Boolean(engaged))||(!chosen&&fit===0)||(!chosen&&mode==="stealth"&&nativeAction&&(unit?.fullMembers!==1||team.members.length!==1||selectedIds.length>=1))} onChange={event=>setSelectedIds(list=>event.target.checked?[...list,team.id]:list.filter(id=>id!==team.id))}/>
                 <strong>{unit?.name??team.unitId}</strong><small>{team.id} · {unit?.commandPoints} PC · {unit?.upkeepRav} RAV</small></span>
               <small>{unit?.role} · ATQ {unit?.attack} · DEF {unit?.defense} · MOB {unit?.mobility}</small>
               <small>{fit}/{team.members.length} aptes · fatigue {team.fatigue} · {engaged?"engagé "+engaged:"disponible"}</small>
@@ -1228,10 +1375,15 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         {briefingStep!=="mode"&&<button type="button" onClick={()=>setBriefingStep(briefingStep==="teams"?"target":"mode")}>Étape précédente</button>}
         {briefingStep!=="teams"&&<button type="button" className={styles.primaryCommand} onClick={()=>setBriefingStep(briefingStep==="mode"?"target":"teams")}>Continuer : {briefingStep==="mode"?"choisir le théâtre":"affecter le détachement"} <span aria-hidden="true">→</span></button>}
       </div>
+    {mode==="outer"&&briefingStep==="teams"&&<ClanWarOuterBriefingV115
+      state={world} rules={rules} targetId={targetId} teamIds={selectedIds}
+      selectedPassageIds={selectedOuterRoute?.passageIds} focus={focus}
+      onFocusChange={setFocus} disabled={blocked}
+      issue={requestIssue??(world.outer.length>=3?"Trois mandats sont déjà engagés. Attendez un retour avant ce départ.":null)}/>}
     <div className={styles.launch} hidden={briefingStep!=="teams"}>
       <p>{requestIssue ?? "Ordre admissible : RAV débités une seule fois, détachements immobilisés jusqu'au rapport."}
         {routePreview && <small className={styles.path}>Passages V6 : {routePreview.passageIds.join(" → ")||"sur place"} · coût de mouvement {routePreview.cost} · {missionPc} PC</small>}</p>
-      <button type="button" disabled={blocked||Boolean(requestIssue)||((mode!=="outer")&&Boolean(current))||(mode==="outer"&&world.outer.length>=3)||(mode==="stealth"&&selectedIds.length>2)} onClick={()=>{start(Date.now());setCommandPanel(null);window.requestAnimationFrame(()=>fieldRoot.current?.focus({preventScroll:true}));}}>Lancer : {modeLabels[mode]}</button>
+      <button type="button" disabled={blocked||Boolean(requestIssue)||((mode!=="outer")&&Boolean(current))||(mode==="outer"&&world.outer.length>=3)||(mode==="stealth"&&selectedIds.length>2)} onClick={()=>{void start(Date.now()).then(accepted=>{if(accepted){setCommandPanel(null);window.requestAnimationFrame(()=>fieldRoot.current?.focus({preventScroll:true}));}});}}>Lancer : {mode==="stealth"&&nativeAction?"Action classique · raid de forge":modeLabels[mode]}</button>
     </div>
 
     </ClanWarCommandOverlay>

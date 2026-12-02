@@ -1,6 +1,8 @@
 "use client";
+import type {WarHeroHunterV116} from "./systems/clanWarHeroContractV116";
+import type {GameSfxId,GameMusicContext} from "./sound";
 
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   DEFAULT_WAR_RULES_V6, WAR_PRIVATE_IMPORT_MAX_BYTES_V6,
   estimateWarTeamV6, parsePrivateWarRulesV6, planWarRouteV6, warTeamTierV6,
@@ -10,6 +12,7 @@ import styles from "./ClanWarPanelV85.module.css";
 import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
 import ClanWarExerciseV6 from "./ClanWarExerciseV6";
 import ClanWarWorksV6 from "./ClanWarWorksV6";
+import ClanWarStructureSprite from "./ClanWarStructureSprite";
 import ClanWarSpecializedV107 from "./ClanWarSpecializedV107";
 import ClanSupplyRouteV109 from "./ClanSupplyRouteV109";
 import ClanWarOperationsV115 from "./ClanWarOperationsV115";
@@ -41,10 +44,21 @@ type CouncilSection = typeof COUNCIL_TOOL_GROUPS[number]["tools"][number][0];
 
 const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 /** Latest workbook figures and route planning, without invented campaign acquisitions. */
-export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungle-hunter", holographic = false, createSceneAudio, campaignRoutesPanel, campaignOwnerCreatedAt, w3S10Campaign }: { active?: boolean; gauntletId?: string; holographic?: boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; campaignRoutesPanel?: ReactNode; campaignOwnerCreatedAt?: string; w3S10Campaign?: W3S10MountCampaign }) {
+export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungle-hunter", holographic = false, createSceneAudio, campaignRoutesPanel, campaignOwnerCreatedAt, w3S10Campaign,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { active?: boolean; gauntletId?: string; holographic?: boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; campaignRoutesPanel?: ReactNode; campaignOwnerCreatedAt?: string; w3S10Campaign?: W3S10MountCampaign;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
   const [privateRules, setPrivateRules] = useState<WarRulesV6 | null>(null);
   const [importName, setImportName] = useState(""), [importError, setImportError] = useState(""), [importBusy, setImportBusy] = useState(false);
   const importTicket = useRef(0);
+  const heroExitReadyRef=useRef(true);
+  const [operationTransitionIssue,setOperationTransitionIssue]=useState("");
+  const reportHeroExitReadyV116=useCallback((ready:boolean)=>{
+    heroExitReadyRef.current=ready;
+    onHeroExitReadyChange?.(ready);
+  },[onHeroExitReadyChange]);
+  function canReplaceOperationsV116(){
+    if(heroExitReadyRef.current){setOperationTransitionIssue("");return true;}
+    setOperationTransitionIssue("Mets le raid en pause puis choisis « Suspendre et sauvegarder », ou ordonne son repli, avant de remplacer son théâtre ou ses règles.");
+    return false;
+  }
   const [rulesGeneration, setRulesGeneration] = useState(0);
   const [requestedRtsPilot,setRequestedRtsPilot]=useState<WarSourceRtsScenarioIdV119|null>(null);
   const rules = privateRules ?? DEFAULT_WAR_RULES_V6;
@@ -71,6 +85,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
     setEntryId(next.entries[0] ? `${next.entries[0].sheet}:${next.entries[0].id}` : "");
   }
   async function loadPrivateRules(file: File) {
+    if(!canReplaceOperationsV116())return;
     const ticket = ++importTicket.current;
     setImportBusy(true); setImportError("");
     try {
@@ -81,6 +96,8 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
       const parsed = parsePrivateWarRulesV6(value);
       if (!parsed.rules) throw new Error(parsed.error ?? "Les règles V6 sont invalides.");
       if (ticket !== importTicket.current) return;
+      // A raid may have resumed while File.text() was pending.
+      if(!canReplaceOperationsV116())return;
       setPrivateRules(parsed.rules); setImportName(file.name); setRulesGeneration(current => current + 1); resetForRules(parsed.rules);
     } catch (error) {
       if (ticket === importTicket.current) setImportError(error instanceof Error ? error.message : "Le fichier n’a pas pu être lu.");
@@ -89,7 +106,12 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
     }
   }
   function clearPrivateRules() {
+    if(!canReplaceOperationsV116())return;
     importTicket.current += 1; setPrivateRules(null); setImportName(""); setImportError(""); setImportBusy(false); setRulesGeneration(current => current + 1); resetForRules(DEFAULT_WAR_RULES_V6);
+  }
+  function openOperationsPilotV116(next:WarSourceRtsScenarioIdV119|null){
+    if(next!==requestedRtsPilot&&!canReplaceOperationsV116())return;
+    setRequestedRtsPilot(next);setSection("missions");
   }
   function numberInput(key: keyof Omit<WarTeamHypothesisV6, "unitId">, label: string, max: number) {
     return <label>{label}<input type="number" min={0} max={max} value={hypothesis[key]} onChange={event => setHypothesis(current => ({ ...current, [key]: Math.max(0, Math.min(max, Math.floor(Number(event.target.value) || 0))) }))}/></label>;
@@ -99,6 +121,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
     <p>La Bible V6 est active par défaut. Vous pouvez aussi choisir <code>clan-war-v6-source-private.json</code> sur votre ordinateur pour utiliser une copie locale. Ce fichier reste en mémoire dans ce panneau : aucun envoi, aucun stockage et aucun gain de campagne.</p>
     <p>Changer de source remet l’exercice V6 au départ. Fermer la table des mandats efface son exercice en mémoire et le fichier local chargé.</p>
     <label>Fichier JSON des règles de guerre V6<input type="file" accept=".json,application/json" disabled={importBusy} onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (file) void loadPrivateRules(file); }}/></label>
+    {operationTransitionIssue&&<p className={styles.warning} role="status">{operationTransitionIssue}</p>}
     {importBusy && <p role="status">Lecture du fichier local…</p>}
     {importError && <p className={styles.warning} role="alert">{importError} Les règles déjà affichées restent inchangées.</p>}
     {privateRules && <div><p className={styles.positive} role="status">Import local actif : {importName} · {privateRules.entries.length} fiches. SHA de source déclaré concordant.</p><p>Le hash déclaré identifie le classeur source ; il ne certifie pas que le JSON a conservé chacun de ses octets.</p><button type="button" onClick={clearPrivateRules}>Retirer le fichier de ce panneau</button></div>}
@@ -109,6 +132,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
       <div><p className={styles.eyebrow}>MANDATS ACTUELS · TABLE DU CONSEIL</p><h3>Préparer la guerre</h3><p>Choisissez une opération ou ouvrez les dossiers de préparation.</p></div>
       <div className={styles.councilSourceActions}><button type="button" data-command-open="council-rules" onClick={() => setRulesOpen(true)}>Règles du conseil</button><button type="button" data-command-open="council-source" onClick={() => setSourceOpen(true)}>Source locale</button></div>
     </header>
+    {!sourceOpen&&operationTransitionIssue&&<p className={styles.warning} role="status">{operationTransitionIssue}</p>}
     <nav className={styles.councilGroups} aria-label="Domaines du conseil">
       {COUNCIL_TOOL_GROUPS.map(group => <button type="button" key={group.id} data-war-tool-group={group.id} aria-pressed={activeGroup.id === group.id} onClick={() => setSection(group.tools[0][0])}><small>{group.number}</small><span>{group.label}</span></button>)}
     </nav>
@@ -121,15 +145,16 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
     <div hidden={section !== "missions"}><ClanWarOperationsV115
       key={rulesGeneration+":"+(requestedRtsPilot??"free")}
       rules={rules} active={active && section === "missions" && !sourceOpen && !rulesOpen}
-      persist={rules === DEFAULT_WAR_RULES_V6} initialScenarioId={requestedRtsPilot} gauntletId={gauntletId} holographic={holographic} createSceneAudio={createSceneAudio}/></div>
-    {section === "variants" && <ClanWarVariantAtlasV120 onOpenPrototype={()=>{setRequestedRtsPilot(null);setSection("missions");}}/>}
+      persist={rules === DEFAULT_WAR_RULES_V6} initialScenarioId={requestedRtsPilot} gauntletId={gauntletId} holographic={holographic} createSceneAudio={createSceneAudio}
+      heroHunter={heroHunter} onHeroSound={onHeroSound} onHeroMusicContext={onHeroMusicContext} onHeroInputOwnerChange={onHeroInputOwnerChange} onHeroExitReadyChange={reportHeroExitReadyV116}/></div>
+    {section === "variants" && <ClanWarVariantAtlasV120 onOpenPrototype={()=>openOperationsPilotV116(null)}/>}
     {section === "geoai" && <ClanWarGeoAiV126/>}
     {section === "w3maps" && <ClanWarSourceMapStudyV128 rules={rules}/>}
     {section === "rts24" && <ClanWarRtsMissionStudyV129 rules={rules}/>}
      {section === "rtsSquads" && <ClanWarRtsSquadsV133 key={rulesGeneration} rules={rules}/>}
     {section === "dossiers" && <ClanWarMissionDossiersV117 rules={rules}
-      onOpenSandbox={()=>{setRequestedRtsPilot(null);setSection("missions");}}
-      onOpenSourceRts={id=>{setRequestedRtsPilot(id);setSection("missions");}}/>}
+      onOpenSandbox={()=>openOperationsPilotV116(null)}
+      onOpenSourceRts={openOperationsPilotV116}/>}
     <div hidden={section !== "exercise"}><ClanWarExerciseV6 key={rulesGeneration} rules={rules}/></div>
     <div hidden={section !== "works"}><ClanWarWorksV6 key={rulesGeneration} rules={rules}/></div>
     <div hidden={section !== "specialized"}><ClanWarSpecializedV107 key={rulesGeneration} rules={rules} w3S10Campaign={w3S10Campaign} active={active && section === "specialized" && !sourceOpen && !rulesOpen}/></div>
@@ -153,7 +178,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
     </div>}
     {section === "library" && <div>
       <div className={styles.controlGrid}><label>Rechercher<input type="search" maxLength={120} value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} placeholder="W3-K01, W5-SP, doctrine, foyer…"/></label><label>Feuille<select value={sheet} onChange={event => { setSheet(event.target.value); setPage(0); }}><option>Toutes les feuilles</option>{WAR_BIBLE_SECTIONS_V6.map(name => <option key={name}>{name}</option>)}</select></label></div><p>{filtered.length} fiche(s).</p>
-      <div className={styles.library}><div className={styles.entryList}>{filtered.slice(page * 24, page * 24 + 24).map(item => <button type="button" key={`${item.sheet}-${item.id}`} aria-pressed={entryId === `${item.sheet}:${item.id}`} onClick={() => setEntryId(`${item.sheet}:${item.id}`)}><small>{item.id} · {item.sheet}</small><strong>{item.title}</strong></button>)}<div className={styles.actions}><button type="button" disabled={page === 0} onClick={() => setPage(current => current - 1)}>Précédent</button><span>{page + 1}/{Math.max(1, Math.ceil(filtered.length / 24))}</span><button type="button" disabled={(page + 1) * 24 >= filtered.length} onClick={() => setPage(current => current + 1)}>Suivant</button></div></div><div>{entry && <article className={styles.entry}><p className={styles.eyebrow}>{entry.id} · {entry.sheet} · ligne {entry.row}</p><h3>{entry.title}</h3><dl>{entry.fields.map(item => <div key={item.cell}><dt>{item.label}</dt><dd>{String(item.value)}</dd></div>)}</dl></article>}</div></div>
+      <div className={styles.library}><div className={styles.entryList}>{filtered.slice(page * 24, page * 24 + 24).map(item => <button type="button" key={`${item.sheet}-${item.id}`} aria-pressed={entryId === `${item.sheet}:${item.id}`} onClick={() => setEntryId(`${item.sheet}:${item.id}`)}><small>{item.id} · {item.sheet}</small><strong>{item.title}</strong></button>)}<div className={styles.actions}><button type="button" disabled={page === 0} onClick={() => setPage(current => current - 1)}>Précédent</button><span>{page + 1}/{Math.max(1, Math.ceil(filtered.length / 24))}</span><button type="button" disabled={(page + 1) * 24 >= filtered.length} onClick={() => setPage(current => current + 1)}>Suivant</button></div></div><div>{entry && <article className={styles.entry}><p className={styles.eyebrow}>{entry.id} · {entry.sheet} · ligne {entry.row}</p><h3>{entry.title}</h3>{entry.sheet==="Structures de guerre"&&<ClanWarStructureSprite id={entry.id} sourceLabel={String(entry.title)} label={String(entry.title)} size={160}/>}<dl>{entry.fields.map(item => <div key={item.cell}><dt>{item.label}</dt><dd>{String(item.value)}</dd></div>)}</dl></article>}</div></div>
     </div>}
     <ClanWarCommandOverlay open={sourceOpen} onClose={() => setSourceOpen(false)} title="Source locale des règles" eyebrow="ARCHIVES DU CONSEIL">
       {privateImport}

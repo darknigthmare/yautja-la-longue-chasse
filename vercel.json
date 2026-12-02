@@ -4,7 +4,8 @@
   "buildCommand": "node scripts/build-production-v94.mjs",
   "git": {
     "deploymentEnabled": {
-      "codex/npc-*": false
+      "codex/npc-*": false,
+      "codex/clan-war-*": false
     }
   }
 }

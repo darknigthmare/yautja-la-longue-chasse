@@ -164,3 +164,9 @@ button.cell{min-height:0;border-radius:0}button.cell:hover{background:#658f7d}bu
 .shortcutEditor fieldset{min-width:0;margin:7px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
 .shortcutEditor label{display:grid;gap:3px;min-width:0}
 .shortcutEditor select{width:100%}
+
+/* Authored native cells fit their tactical tile; collision and clicks remain on the button. */
+.tileArt{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;pointer-events:none}
+.tileUnit{display:block;width:100%;height:100%;max-width:64px;max-height:64px}
+.tileBadge{position:absolute;right:1px;bottom:1px;border-radius:3px;padding:1px 3px;background:#10221deb;color:#fff4af;font-size:.7rem;line-height:1}
+.cell>svg{max-width:100%;max-height:100%}

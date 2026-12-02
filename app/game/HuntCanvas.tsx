@@ -362,6 +362,8 @@ import type {
 
 interface HuntCanvasProps {
   firstHuntGuideEnabled?: boolean;
+  /** A host overlay freezes the same live simulation and persists it; release never auto-resumes. */
+  externallyPaused?: boolean;
   mission: MissionDefinition;
   encounterRun: number;
   insertionPlan?: PlanetInsertionPlan;
@@ -11814,6 +11816,7 @@ function stepGame(
 
 export default function HuntCanvas({
   firstHuntGuideEnabled = false,
+  externallyPaused = false,
   mission,
   encounterRun,
   insertionPlan,
@@ -11861,6 +11864,8 @@ export default function HuntCanvas({
   const [frozenInsertionShipId] = useState(insertionShipId);
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
+  const externallyPausedRef=useRef(externallyPaused);
+  const pauseForHostRef=useRef<()=>void>(()=>undefined);
   const huntRootRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const huntDialogRef = useRef<HTMLDivElement | null>(null);
@@ -11910,10 +11915,14 @@ export default function HuntCanvas({
   const [openingHint, setOpeningHint] = useState<FirstHuntHint | null>(null);
   const [openingGuideCollapsed, setOpeningGuideCollapsed] = useState(true);
 
+  useEffect(()=>{
+    externallyPausedRef.current=externallyPaused;
+    if(externallyPaused)pauseForHostRef.current();
+  },[externallyPaused]);
   // Audio observes simulation snapshots; no combat or timing depends on playback.
   useEffect(() => {
-    onMusicContext?.(missionOpeningOpen || ui.paused || ui.phase === "dead" || ui.phase === "finished" ? null : ui.musicContext);
-  }, [onMusicContext, ui.musicContext, ui.paused, ui.phase, missionOpeningOpen]);
+    onMusicContext?.(externallyPaused || missionOpeningOpen || ui.paused || ui.phase === "dead" || ui.phase === "finished" ? null : ui.musicContext);
+  }, [onMusicContext, ui.musicContext, ui.paused, ui.phase, missionOpeningOpen, externallyPaused]);
 
   useEffect(() => {
     finishRef.current = onFinish;
@@ -11954,10 +11963,10 @@ export default function HuntCanvas({
     soundRef.current = onSound;
   }, [onSound]);
 
-  const huntDialogOpen =
+  const huntDialogOpen = !externallyPaused && (
     (missionOpeningOpen && assetsReady) ||
     (ui.paused && ui.phase !== "dead" && ui.phase !== "finished") ||
-    ui.phase === "dead";
+    ui.phase === "dead");
 
   useEffect(() => {
     if (!huntDialogOpen) return;
@@ -12935,6 +12944,8 @@ export default function HuntCanvas({
       }
       emitPersistence(persistHuntRef.current);
     };
+    pauseForHostRef.current=onBlur;
+    if(externallyPausedRef.current)onBlur();
     const onVisibility = () => {
       if (document.hidden) onBlur();
     };
@@ -12946,7 +12957,7 @@ export default function HuntCanvas({
     };
     // Native briefing buttons own Enter/Space/Tab; bindings resume after consent.
     const onGameplayKeyDown = (event: KeyboardEvent) => {
-      if (!openingActive) onKeyDown(event);
+      if (!externallyPausedRef.current && !openingActive) onKeyDown(event);
     };
     window.addEventListener("keydown", onGameplayKeyDown, { passive: false });
     window.addEventListener("keyup", onKeyUp);
@@ -12962,6 +12973,13 @@ export default function HuntCanvas({
         lastTime = time;
         frameId = requestAnimationFrame(frame);
         return;
+      }
+      if(externallyPausedRef.current){
+        // The host keeps this canvas mounted. No simulation/input polling runs beneath its overlay.
+        lastTime=time;accumulator=0;
+        input.pressed.clear();input.gamepadDialogActions.length=0;
+        renderGame(context,game,mission,loadout,appearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear);
+        frameId=requestAnimationFrame(frame);return;
       }
       if (openingActive) {
         // Keep the authored insertion visible, but freeze AI, damage and all clocks.
@@ -13082,6 +13100,7 @@ export default function HuntCanvas({
       reportFailureRef.current = () => undefined;
       requestAbortRef.current = () => undefined;
       requestSuspendRef.current = () => undefined;
+      pauseForHostRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
       podCommandRef.current = () => undefined;
       wristcompPinRef.current = () => undefined;
@@ -13258,6 +13277,11 @@ export default function HuntCanvas({
     <section
       ref={huntRootRef}
       className="screen hunt-screen"
+      data-hunt-host-paused={externallyPaused}
+      data-hunt-native-elapsed={ui.elapsed}
+      data-hunt-native-x={ui.playerX}
+      data-hunt-native-y={ui.playerY}
+      data-hunt-native-health={ui.health}
       data-screen-focus
       tabIndex={-1}
       aria-label={`Mission ${mission.title} sur ${mission.planetName}`}
@@ -13552,7 +13576,7 @@ export default function HuntCanvas({
           </div>
         ) : null}
 
-        {ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
+        {!externallyPaused && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
           <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
             <div
@@ -13633,7 +13657,7 @@ export default function HuntCanvas({
           </HuntViewportDialogV79>
         ) : null}
 
-        {ui.phase === "dead" ? (
+        {!externallyPaused && ui.phase === "dead" ? (
           <div style={styles.modalBackdrop} data-hunt-dialog-backdrop>
             <div
               ref={huntDialogRef}
@@ -13905,7 +13929,7 @@ export default function HuntCanvas({
       </footer>
       </details>
 
-      {missionOpeningOpen && assetsReady ? (
+      {!externallyPaused && missionOpeningOpen && assetsReady ? (
         <HuntViewportDialogV79>
         <div className={presentationStyles.openingBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop data-mission-opening-v78>
           <div ref={huntDialogRef} className={presentationStyles.openingPanel}

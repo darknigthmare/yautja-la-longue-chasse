@@ -1,5 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOuterMissionV115} from "./clanWarOperationsV115";
+import {warOuterOriginalDeadlineV115,warOuterPausedMillisecondsV115} from "./clanWarOuterTimelineV115";
 
 /** V140 segment timeline. This is a simulation estimate across REAL V6
  * passage IDs, not GPS, hidden enemy sightings or a server-side clock. */
@@ -28,21 +29,11 @@ function outboundFraction(order:WarOuterMissionV115,now:number):number {
   return fraction(before+(1-before)*(now-orderedAt)/
    Math.max(1,originalDueAt-savedMs-orderedAt));
  }
- // A V144 re-route costs a real 5-second maneuver. Its original deadline
- // is the earliest available source clock before later V137/V143 holds.
- const original=order.routeDiversion?.originalDueAt??
-   order.reconHalt?.originalDueAt??order.routeIncident?.originalDueAt??
-   order.recall?.originalDueAt??order.dueAt;
+ // The earliest source clock is established by the actual command chain,
+ // not by a fixed priority between halt and incident fields.
+ const original=warOuterOriginalDeadlineV115(order);
  const total=Math.max(1,original-order.startedAt);
- // A V137 halt truly consumes 15 seconds without moving along a passage.
- const reconPause=order.reconHalt&&now>order.reconHalt.orderedAt?
-  Math.min(order.reconHalt.extraMs,now-order.reconHalt.orderedAt):0;
- const incidentPause=order.routeIncident?.kind==="detour"&&
-   now>order.routeIncident.orderedAt?
-   Math.min(10000,now-order.routeIncident.orderedAt):0;
- const reroutePause=order.routeDiversion&&now>order.routeDiversion.changedAt?
-   Math.min(5000,now-order.routeDiversion.changedAt):0;
- return fraction((now-order.startedAt-reconPause-incidentPause-reroutePause)/total);
+ return fraction((now-order.startedAt-warOuterPausedMillisecondsV115(order,now))/total);
 }
 export function warOuterRouteProgressV140(
  order:WarOuterMissionV115,now:number,rules:WarRulesV6,
