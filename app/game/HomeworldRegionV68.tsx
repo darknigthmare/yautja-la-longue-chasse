@@ -24,6 +24,8 @@ import HomeworldBibleCultureHostV86 from './HomeworldBibleCultureHostV86';
 import BibleSceneCulturalV86 from './BibleSceneCulturalV86';
 import {BIBLE_CULTURAL_BINDING_V86,bibleCulturalContextV86,bibleCulturalNearbyV86,defaultBibleSceneLedgerV86,type BibleSceneActionV86,type BibleSceneResultV86} from './systems/bibleSceneCulturalV86';
 import HomeworldNpcSpriteV84 from './HomeworldNpcSpriteV84';
+import HomeworldClanNpcSpriteV115 from './HomeworldClanNpcSpriteV115';
+import { HOMEWORLD_VILLAGE_SERVICE_NPCS_V115, HOMEWORLD_VILLAGE_SPECIALISTS_V115, homeworldVillageServiceNpcV115, nearestHomeworldVillageSpecialistV115, type VillageServiceNpcV115, type VillageSpecialistV115 } from './systems/homeworldVillageServiceNpcsV115';
 import HomeworldVillageLifeV69 from './HomeworldVillageLifeV69';
 import { HOMEWORLD_VILLAGE_LIFE_V69, nearestHomeworldVillageResidentV69 } from './systems/homeworldVillageLifeV69';
 import { HOMEWORLD_VILLAGE_ACTIVITIES_V70, createVillageActivitySessionV70, nearestVillageActivityV70, stepVillageActivityV70 } from './systems/homeworldVillageActivitiesV70';
@@ -281,16 +283,17 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
               break;
             }
           }
-          const activity = !interaction && before.zone === 'village' && (confirm) ? nearestVillageActivityV70(regionId, before.actor) : null;
-          const villageResident = !interaction && !activity && before.zone === 'village' && (confirm) ? nearestHomeworldVillageResidentV69(regionId, before.tick, before.actor) : null;
-          const next = stepHomeworldRegionV68(before, { x: Number(active('hunt.moveRight') || touch.current.has('right') || sample.movement.right) - Number(active('hunt.moveLeft') || touch.current.has('left') || sample.movement.left), y: Number(active('hunt.moveDown') || touch.current.has('down') || sample.movement.down) - Number(active('hunt.moveUp') || touch.current.has('up') || sample.movement.up), interact: !activity && !villageResident && confirm }, false, visitsAt);
+          const specialist = !interaction && before.zone === 'village' && confirm ? nearestHomeworldVillageSpecialistV115(regionId, before.actor) : null;
+          const activity = !interaction && !specialist && before.zone === 'village' && confirm ? nearestVillageActivityV70(regionId, before.actor) : null;
+          const villageResident = !interaction && !specialist && !activity && before.zone === 'village' && confirm ? nearestHomeworldVillageResidentV69(regionId, before.tick, before.actor) : null;
+          const next = stepHomeworldRegionV68(before, { x: Number(active('hunt.moveRight') || touch.current.has('right') || sample.movement.right) - Number(active('hunt.moveLeft') || touch.current.has('left') || sample.movement.left), y: Number(active('hunt.moveDown') || touch.current.has('down') || sample.movement.down) - Number(active('hunt.moveUp') || touch.current.has('up') || sample.movement.up), interact: !activity && !specialist && !villageResident && confirm }, false, visitsAt);
           current.current = next;
           if (next.tick % 2 === 0 || next.zone !== before.zone || next.pendingFieldEvent) setState(next);
           if (next.pendingFieldEvent) { if (!field(next)) break; }
           if (next.status === 'at-city') { setState(next); leave(next); break; }
           if (next.zone !== before.zone) { setState(next); if (!persist(next)) break; }
-          if (activity || interaction?.kind === 'service') {
-            freeze(); if (persist(current.current ?? next)) { setLocalPanel(activity?.id ?? 'interior'); noticeRef.current = ''; setNotice(''); } break;
+          if (specialist || activity || interaction?.kind === 'service') {
+            freeze(); if (persist(current.current ?? next)) { setLocalPanel(specialist?.activityId ?? activity?.id ?? 'interior'); noticeRef.current = ''; setNotice(''); } break;
           }
           const text = interaction ? regionInteractionDialogueV68(current.current ?? next, interaction) : villageResident?.greeting ?? '';
           if (text && interaction?.kind !== 'fauna') { noticeRef.current = text; setNotice(text); setNoticeFromGuide(interaction?.kind === 'resident' && interaction.id === 'guide'); freeze(); if (!current.current?.pendingFieldEvent && current.current) persist(current.current); break; }
@@ -307,7 +310,10 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const world = state.zone === 'passage' ? { width: 18700, depth: 3300 } : state.zone === 'interior' ? HOMEWORLD_REGION_INTERIOR_V68 : HOMEWORLD_VILLAGE_WORLD_V68;
   const camera = { x: world.width * zoom < size.width ? -(size.width - world.width * zoom) / 2 : Math.max(0, Math.min(world.width * zoom - size.width, position.x * zoom - size.width / 2)), y: state.zone === 'interior' && world.depth * d * zoom < size.height - 240 ? -(size.height - world.depth * d * zoom) / 2 : Math.max(-180, Math.min(world.depth * d * zoom - size.height + 190, position.y * zoom - size.height * .66)) };
   const guests = props.guestsV150?.(state) ?? [];
-  const interaction = homeworldRegionInteractionV68(state, guests), activity = !interaction && state.zone === 'village' ? nearestVillageActivityV70(regionId, state.actor) : null, villageResident = !interaction && !activity && state.zone === 'village' ? nearestHomeworldVillageResidentV69(regionId, state.tick, state.actor) : null, appearance = save.appearance;
+  const interaction = homeworldRegionInteractionV68(state, guests);
+  const specialist = !interaction && state.zone === 'village' ? nearestHomeworldVillageSpecialistV115(regionId, state.actor) : null;
+  const activity = !interaction && !specialist && state.zone === 'village' ? nearestVillageActivityV70(regionId, state.actor) : null;
+  const villageResident = !interaction && !specialist && !activity && state.zone === 'village' ? nearestHomeworldVillageResidentV69(regionId, state.tick, state.actor) : null, appearance = save.appearance;
   const bibleNearby=!!props.onBibleSceneAction&&bibleCulturalNearbyV86(state),b=BIBLE_CULTURAL_BINDING_V86;
   const bibleContext=bibleCulturalContextV86({save,ownerSaveCreatedAt:save.createdAt,region:state,sceneActive:localPanel==='bible-v86'&&ready&&!error,
     focused,suspended,host:regionId===b.regionId&&state.zone==='village'?{id:b.npcId,present:true,alive:true,conscious:true}:null,
@@ -315,6 +321,8 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const selectedActivity = HOMEWORLD_VILLAGE_ACTIVITIES_V70[regionId].find(a => a.id === localPanel), activityProgress = selectedActivity ? activitySession.progress[selectedActivity.id] ?? 0 : 0;
   const destination = navigation && villageDestinationsV70(regionId).find(d => d.id === navigation.id), routeProgress = navigation && state.zone === 'village' ? villageRouteRemainingV70(navigation.points, state.actor) : null;
   const serviceBuilding = definition.buildings.find(b => b.id === state.buildingId);
+  const serviceHost = state.zone === 'interior' ? homeworldVillageServiceNpcV115(regionId, state.buildingId) : null;
+  const activityHost = specialist?.activityId === selectedActivity?.id ? specialist : null;
   const thresholdHouse = interaction?.kind === 'exit-interior' ? houseForBuildingV149(regionId, state.buildingId) : null;
   const residence = save.residenceV149;
   const residenceThreshold = !!thresholdHouse && (residence?.activeResidenceId === thresholdHouse.id ||
@@ -345,6 +353,24 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     const original=<HomeworldNpcSpriteV84 npcId={id} regionId={regionId} height={morph === 'young' ? 82 : 100} moving={moving} preserveNativeMotion={moving||morph!=='classic'}>{modular}</HomeworldNpcSpriteV84>;
     return <span key={id} className={styles.actor} data-region-resident={id} style={{ left: p.x, top: p.y, zIndex: Math.round(y) }}><i className={styles.shadow} />{resident?<HomeworldRegionalWatchV86 query={{regionId,clanName:definition.clan,resident,moving}}>{original}</HomeworldRegionalWatchV86>:original}</span>;
   };
+  const drawSupplementalNpc = (npc: VillageServiceNpcV115 | VillageSpecialistV115) => {
+    const { point } = npc;
+    if (state.zone === 'village' && villagePaintOccludedV70(definition.buildings, point, state.actor, { actorHeight: youthWelcome ? 82 : 100 })) return null;
+    const p = project(point), placement = homeworldModularPlacementV64('classic', 'reference', 100);
+    const modular = <HomeworldModularHunter morphId="classic" dreadStyleId="classic" style={placement ?? { width: 100, height: 100, top: -100 }} speed={0} motionPhase={0} />;
+    const body = <HomeworldNpcSpriteV84 npcId={npc.id} role={npc.role} regionId={regionId} height={100}>{modular}</HomeworldNpcSpriteV84>;
+    return <span key={npc.id} className={styles.actor}
+      data-region-service-host={'buildingId' in npc ? npc.id : undefined}
+      data-region-specialist={'activityId' in npc ? npc.id : undefined}
+      data-region-npc-group={npc.groupId} data-x={point.x} data-y={point.y} data-npc-solid="false"
+      style={{ left: p.x, top: p.y, zIndex: Math.round(point.y) }}>
+      <i className={styles.shadow} />
+      {'buildingId' in npc && npc.buildingId === 'hall'
+        ? <HomeworldClanNpcSpriteV115 npcId={npc.id} regionId={regionId} height={100}>{body}</HomeworldClanNpcSpriteV115>
+        : body}
+      <b className={styles.waypoint} style={{ left: 0, top: 14 }}>{npc.displayName}</b>
+    </span>;
+  };
   return <section className={styles.root} data-homeworld-region-v68={regionId} data-zone={state.zone} data-interior-building={state.buildingId ?? undefined} data-state-tick={state.tick} style={{ '--region-accent': definition.accent, '--region-ground': definition.groundColor } as CSSProperties} inert={suspended}>
     <div className={styles.panorama} aria-hidden="true" style={{ backgroundImage: `url("${definition.panorama}")`, transform: `translateX(${-Math.min(90, state.actor.x / 210)}px)` }} />
     <header className={styles.header} inert={modal}><div><span>{clanLabel}</span><h1>{state.zone === 'passage' ? regionLabel : villageLabel}</h1>{state.zone === 'passage' && <small>{definition.routeTitle}</small>}</div><div>{state.zone === 'village' && <button data-village-open-atlas-v70 onClick={openAtlas}>Plan du village</button>}<button onClick={pause}>Pause</button>{props.onOpenSettings && <button onClick={props.onOpenSettings}>Réglages</button>}</div></header>
@@ -372,6 +398,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
           {definition.props.filter(p => !villagePaintOccludedV70(definition.buildings, p, state.actor, { actorHeight: youthWelcome ? 82 : 100 })).map(p => { const ground = project(p); return <HomeworldNativePropV64 key={p.id} id={`${regionId}-${p.id}`} artId={p.artId} art={HOMEWORLD_PROP_ART_V64[p.artId]} x={ground.x} y={ground.y} depth={p.y} />; })}
           {definition.residents.filter(n => !guests.some(g => g.residentId === n.id)).map(n => { const p = regionResidentPositionV68(n, state.tick); return drawActor(n.id, p.x, p.y, n.morphId, n.dreadStyleId, n.route.length > 1, n); })}
           {guests.filter(g => !g.inside).map(g => { const n = definition.residents.find(r => r.id === g.residentId); return n ? <span key={`guest-${g.residentId}`} data-residence-guest-v150={g.residentId}>{drawActor(`guest-${n.id}`, g.x, g.y, n.morphId, n.dreadStyleId, g.moving, n)}</span> : null; })}
+          {HOMEWORLD_VILLAGE_SPECIALISTS_V115.filter(npc => npc.regionId === regionId).map(drawSupplementalNpc)}
           {props.onBibleSceneAction&&<HomeworldBibleCultureHostV86 regionId={regionId} tick={state.tick} />}
           <HomeworldVillageLifeV69 regionId={regionId} tick={state.tick} actor={state.actor} actorHeight={youthWelcome ? 82 : 100} activityProgress={activitySession.progress} rect={{ left: camera.x / zoom, top: camera.y / zoom, right: (camera.x + size.width) / zoom, bottom: (camera.y + size.height) / zoom }} />
           {HOMEWORLD_REGION_TRACES_V68.map((p, n) => { const v = project(p); return <span key={p.id} className={`${styles.trace} ${state.traces.includes(p.id) ? styles.collected : ''}`} data-region-trace={p.id} style={{ left: v.x, top: v.y }}><i /><b>{p.label}</b><small>{definition.traceNotes[n]}</small></span>; })}
@@ -384,6 +411,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
         {state.zone === 'interior' && <>
           {interiorShell?.groups.map(group => <span key={group.side} className={styles.interiorPanels} data-region-interior-panels={group.side} style={{ ...group.clip, left: group.clip.left + 25, top: group.clip.top + 35 * d }}>{group.panels.map(panel => <HomeworldNativePropV64 key={panel.id} id={panel.id} artId={panel.artId} art={panel.art} x={panel.localPaintPivot.x} y={panel.localPaintPivot.y} depth={group.side === 'north' ? 0 : panel.groundPivot.y} />)}</span>)}
           {homeworldRegionInteriorPropsV68(state.buildingId).map(prop => { const p = project(prop); return <HomeworldNativePropV64 key={prop.id} id={prop.id} artId={prop.artId} art={HOMEWORLD_PROP_ART_V64[prop.artId]} x={p.x} y={p.y} depth={prop.y} />; })}
+          {serviceHost && drawSupplementalNpc(serviceHost)}
           {guests.filter(g => g.inside).map(g => { const n = definition.residents.find(r => r.id === g.residentId); return n ? <span key={`guest-${g.residentId}`} data-residence-guest-v150={g.residentId} data-guest-inside>{drawActor(`guest-${n.id}`, g.x, g.y, n.morphId, n.dreadStyleId, false, n)}</span> : null; })}
           {soloReturn && <>
             {soloReturn.support !== 'empty' && <span className={yardStyles.returnBlades} data-o6-return-blades={soloReturn.support}
@@ -474,12 +502,12 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
           departure.passing ? 'Le novice franchit le seuil.' : departure.line}
       </span>}
       {props.pathMissionV158 && <div style={{ pointerEvents: 'auto' }}>{props.pathMissionV158(!localAllowed)}</div>}
-      <span>{state.zone === 'village' ? `${state.visitedBuildings.length}/12 lieux visités · ${state.greeted.length}/12 témoins rencontrés · ${definition.residents.length + HOMEWORLD_VILLAGE_LIFE_V69[regionId].residents.length} habitants` : state.zone === 'passage' ? `${Math.round(state.walked * .023)} m parcourus · ${state.routeVisited.length}/${definition.route.length} bornes` : serviceBuilding?.label}</span>
+      <span>{state.zone === 'village' ? `${state.visitedBuildings.length}/12 lieux visités · ${state.greeted.length}/12 témoins rencontrés · ${definition.residents.length + HOMEWORLD_VILLAGE_LIFE_V69[regionId].residents.length + HOMEWORLD_VILLAGE_SERVICE_NPCS_V115.filter(npc => npc.regionId === regionId).length + HOMEWORLD_VILLAGE_SPECIALISTS_V115.filter(npc => npc.regionId === regionId).length} habitants` : state.zone === 'passage' ? `${Math.round(state.walked * .023)} m parcourus · ${state.routeVisited.length}/${definition.route.length} bornes` : serviceBuilding?.label}</span>
     </aside>
     <footer className={styles.controls} inert={modal}><div>{axes.map(([id, label]) => <button key={id} aria-label={`Marcher ${id}`} onPointerDown={e => pointer(id, true, e)} onPointerUp={e => pointer(id, false, e)} onPointerCancel={e => pointer(id, false, e)} onLostPointerCapture={() => touch.current.delete(id)}>{label}</button>)}</div><button disabled={(departure?.passing && interaction?.kind === 'exit-interior') ||
-        (!departureMain?.near && !yardAction?.near && !bibleNearby && !interaction && !activity && !villageResident)} data-region-interact onPointerDown={e => { e.preventDefault(); interact.current = true; }}>
+        (!departureMain?.near && !yardAction?.near && !bibleNearby && !interaction && !specialist && !activity && !villageResident)} data-region-interact onPointerDown={e => { e.preventDefault(); interact.current = true; }}>
         {departureMain?.near ? departureMain.label : yardAction?.near && yardAction.post ? yardAction.post.label :
-          bibleNearby ? 'Parler à l’hôte de la halte' : interaction?.label ?? (activity ? `Participer : ${activity.name}` : villageResident ? `Parler : ${villageResident.name}` : 'Approche un lieu ou un habitant')} <small>{controlActionShortcut('hunt.interact', save.settings.controlBindings)}</small></button>
+          bibleNearby ? 'Parler à l’hôte de la halte' : interaction?.label ?? (specialist ? `Parler : ${specialist.displayName}` : activity ? `Participer : ${activity.name}` : villageResident ? `Parler : ${villageResident.name}` : 'Approche un lieu ou un habitant')} <small>{controlActionShortcut('hunt.interact', save.settings.controlBindings)}</small></button>
       {departureAlternative?.near && <button type="button" data-o6-departure-alternative={departureAlternative.order}
         disabled={!localAllowed} onClick={() => commitDeparture(departureAlternative.order)}>{departureAlternative.label}</button>}
       {residenceThreshold && props.residenceV149 && <button type="button" data-residence-open-threshold
@@ -496,6 +524,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
               setBibleMessage("La position au refuge doit être confirmée avant de revoir le trajet.");
             }
           } : undefined} /> : localPanel === 'atlas' ? <HomeworldVillageAtlasV70 regionId={regionId} actor={state.actor} disabled={!localAllowed} onChoose={chooseDestination} /> : selectedActivity ? <div data-village-service-v70={selectedActivity.id} data-service-progress={activityProgress}>
+        {activityHost && <p data-region-specialist-dialogue={activityHost.id}><b>{activityHost.displayName}.</b> {activityHost.greeting}</p>}
         <p>{selectedActivity.description}</p><p className={styles.serviceInstruction}>{activityProgress >= 3 ? selectedActivity.completion : `${activityProgress + 1}/3 · ${selectedActivity.steps[activityProgress]}`}</p>
         {activityProgress < 3 && <div className={styles.serviceChoices}>{selectedActivity.choices.map((choice, i) => <button key={choice} data-village-activity-choice-v70={i} disabled={!localAllowed} onClick={() => setActivitySession(previous => stepVillageActivityV70(previous, current.current ?? state, selectedActivity.id, i, localAllowed))}>{choice}</button>)}</div>}
         {activityProgress < 3 && <p role="status">{activitySession.feedback[selectedActivity.id]}</p>}
@@ -503,6 +532,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
         <small>Geste local pendant cette visite. Les relevés de terrain et les contrats se font séparément auprès du guide.</small>
       </div> : localPanel === 'residence-threshold' && state.buildingId ? props.residenceV149?.(state.buildingId, !localAllowed, true)
         : localPanel === 'interior' ? <div data-village-interior-service-v70={state.buildingId}>
+        {serviceHost && <p data-region-service-dialogue={serviceHost.id}><b>{serviceHost.displayName}</b> · {clanLabel}</p>}
         <p>{serviceBuilding?.role === 'forge' ? 'Les balises et les outils demeurent aux ateliers. Le poste de calibration extérieur permet de comparer les lectures avant une sortie.' : serviceBuilding?.role === 'clinic' ? 'La maison des soins protège les retours. Observe les avertissements du territoire et interromps une sortie lorsque sa lecture devient incertaine.' : serviceBuilding?.role === 'archive' ? 'Les récits gardent leurs auteurs. Une préparation au village ne vaut ni trophée, ni preuve de terrain ; le guide ne confirme que les relevés réellement remis.' : serviceBuilding?.role === 'hall' ? 'La maison commune rassemble les chemins du clan. Les demeures, les ateliers et les soins ont chacun leur approche ; le poste extérieur reste séparé des rues.' : 'Cette demeure reste celle de ses habitants. Les coffrets et les outils ne sont pas des prises à emporter.'}</p>
         <p><b>Danger du territoire : {definition.hazard}.</b> Les avertissements concernent le poste extérieur, pas les services civils.</p>
         {narratives.map(n => <p key={n.id}><b>{n.title}</b><br />{n.instruction}{n.confirmedReport && <><br />{n.confirmedReport}</>}</p>)}
