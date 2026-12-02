@@ -52,9 +52,24 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
   const lane = load('homeworldCity').HOMEWORLD_SPACEPORT_V64?.pedestrian, laneOff = world.HOMEWORLD_PORT_TRANSLATION_V77?.x ?? 0;
   const laneBox = lane ? {left: lane.left + laneOff, right: lane.right + laneOff, top: lane.top, bottom: lane.bottom} : null;
   const exteriorSolids = world.HOMEWORLD_EXTERIOR_V77.filter(e => e.solid);
+  const court = load('homeworldCourtArtV80'), usage = load('homeworldUsageEnvelopesV81'), layout = load('homeworldUrbanLayoutV78');
+  const authoredCourt = load('homeworldAuthoredLotsV81').HOMEWORLD_AUTHORED_COURTS_V81.find(c=>c.id==='lower-maintenance');
   // V76 exterior spacing contracts (see the test file named above).
   const contractsOk = (spec, cand) => {
     const level = cand.levelId;
+    if (spec.layer === 'court-v78') {
+      const polygon=court.homeworldCourtPolygonV80(cand), env=usage.homeworldUsageEnvelopesV81(cand.artId,polygon);
+      const corners=rect(env.physical);
+      if(!corners.every(p=>pointInPolygon(p,authoredCourt.polygon)))return false;
+      const refuse=street.homeworldUrbanPlacementRefusalV78(cand,street.HOMEWORLD_URBAN_PROPS_V78.filter(p=>p.id!==cand.id));
+      if(refuse)return false;
+      const pedestrian=layout.homeworldUrbanCorridorV78(authoredCourt.pedestrian[0],authoredCourt.pedestrian[1],48,38);
+      if(overlap(expand(polygon,12),pedestrian))return false;
+      if(env.usage) {
+        for(const p of rect(env.usage))if(!street.homeworldUrbanTerrainV78(level,p,{halfWidth:24,halfDepth:14}))return false;
+        for(const s of solids)if(s.levelId===level&&s.id!==cand.id&&overlap(rect(env.usage),s.polygon))return false;
+      }
+    }
     if (spec.layer === 'exterior-v76') {
       const poly = exterior.homeworldExteriorPolygonV76(cand);
       if (level === '0' && (overlap(expand(poly, 40), rect(padBox)) || (laneBox && overlap(expand(poly, 30), rect(laneBox))))) return false;
@@ -89,6 +104,9 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
     const e = world.HOMEWORLD_EXTERIOR_V77.find(p => p.id === id);
     if (e) return {layer: 'exterior-v76', table: 'HOMEWORLD_LEGACY_EXTERIOR_PLACEMENTS_V82', item: e, art: courtArt[e.artId], height: () => courtArt[e.artId].heightWorld * e.scale,
       ground: p => exterior.homeworldExteriorFootprintV76(p)};
+    const u = street.HOMEWORLD_URBAN_PROPS_V78.find(p=>p.id===id);
+    if(u)return {layer:'court-v78',table:'HOMEWORLD_AUTHORED_COURTS_V81',item:u,art:courtArt[u.artId],height:()=>courtArt[u.artId].heightWorld*u.scale,
+      ground:p=>{const polygon=court.homeworldCourtPolygonV80(p);return {...boxOf(polygon),polygon};}};
     throw new Error('Unknown movable exterior prop: ' + id);
   };
   const results = [];

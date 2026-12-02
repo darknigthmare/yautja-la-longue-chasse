@@ -1,7 +1,7 @@
-name: Homeworld placement and occlusion qualification
+name: Homeworld maintenance case candidate probes
 on:
   push:
-    branches: [codex/homeworld-placement-20261202]
+    branches: [diagnostic/homeworld-case-probes-20261202]
   pull_request:
     branches: [main]
     paths:
@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: homeworld-placement-20261202
+  group: homeworld-case-probes-20261202
   cancel-in-progress: true
 jobs:
   placement:
@@ -48,22 +48,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Audit unchanged motor placements
+      - name: Solve maintenance court case with native usage and actual alpha
         run: |
           mkdir -p /tmp/homeworld-placement
-          node scripts/audit-homeworld-overlaps-v113.mjs --out /tmp/homeworld-placement/overlaps.json
-          node scripts/audit-homeworld-occlusion-v113.mjs --out /tmp/homeworld-placement/occlusion.json
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          for (const name of ['overlaps','occlusion']) {
-            const data=JSON.parse(fs.readFileSync('/tmp/homeworld-placement/'+name+'.json'));
-            console.log(name, JSON.stringify(name==='overlaps'?{solids:data.solids,total:data.overlaps.length,findings:data.overlaps.slice(0,40)}:data));
-          }
-          NODE
-
-      - name: Check relocated legacy anchors and remaining ritual fittings
-        run: |
-          node scripts/solve-homeworld-visible-placement-v113.mjs exterior-v76-039 exterior-v76-040 connection-furniture-v72:storm-chain:1 --radius 700 --limit 3
+          node scripts/solve-homeworld-visible-placement-v113.mjs urban-v81:lower-maintenance:case --radius 400 --limit 3 | tee /tmp/homeworld-placement/candidates.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
