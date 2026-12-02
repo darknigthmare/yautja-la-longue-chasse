@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { solveEarthField } from "./helpers/earth-field-route.mjs";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 const qa = homeworldSceneSsrV78();
 const { EARTH_FICHE_HUNT_CONTRACTS_V208, EARTH_FICHE_HUNTS_V208 } = qa.load("app/game/systems/earthFieldHuntsFichesV208.ts");
@@ -41,4 +44,70 @@ test("V208 : la lecture des postures permet de gagner chaque chasse", () => {
     }
     assert.ok(["decision", "down", "identified"].includes(s.phase), c.id + " → " + s.phase);
   }
+});
+
+test("Carver's surrender allows only mercy; crates enter the register after extraction", () => {
+  const { earthHuntActions, earthFieldHuntTrophies } = qa.load("app/game/systems/earthFieldHunts.ts");
+  const { createEarthFieldView, advanceEarthField } = qa.load("app/game/systems/earthFieldContracts.ts");
+  const contract = earthFieldContract("T-CT-04A-chasse");
+  const duel = contract.hunt;
+  let state = createEarthHunt(duel);
+  for (const action of ["dodge", "strike", "feint", "strike", "parry", "strike"]) state = advanceEarthHunt(duel, state, action);
+  assert.equal(state.phase, "decision");
+  const ready = { ...createEarthFieldView(contract), ...contract.exits[0], stage: "ready", completed: ["trail", "engage"], hunt: state };
+  assert.deepEqual(earthHuntActions(state, duel), ["spare"]);
+  assert.equal(advanceEarthField(contract, ready, { kind: "hunt-act", action: "finish" }), null);
+  const panel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt: duel, state, blocked: false });
+  assert.match(panel, /Épargner Carver et emporter les caisses/);
+  assert.doesNotMatch(panel, /data-earth-hunt-action="finish"|E conclure|cheffe|gage/);
+  const spared = advanceEarthField(contract, ready, { kind: "hunt-act", action: "spare" });
+  assert.equal(spared.hunt.phase, "honored");
+  const trophies = view => earthFieldHuntTrophies({ [contract.id]: view });
+  assert.deepEqual(trophies(spared), []);
+  const archived = advanceEarthField(contract, spared, { kind: "extract" });
+  assert.deepEqual(trophies(archived).map(t => t.title), ["Caisses d’armes de Carver"]);
+  const { EarthFieldArchive } = qa.load("app/game/EarthFieldPanel.tsx");
+  const report = renderToStaticMarkup(createElement(EarthFieldArchive, { contract, view: archived }));
+  assert.match(report, /Carver repart vivant et désarmé/);
+  assert.doesNotMatch(report, /Honorée|Gage consigné/);
+  const strand = earthFieldContract("T-CT-17A-chasse");
+  assert.deepEqual(earthHuntActions(state, strand.hunt), ["spare", "finish"]);
+  assert.deepEqual(earthFieldHuntTrophies({ [strand.id]: archived }), []);
+  const slain = advanceEarthHunt(strand.hunt, state, "finish");
+  const identified = advanceEarthHunt(strand.hunt, slain, "identify");
+  const secured = advanceEarthHunt(strand.hunt, identified, "harvest");
+  assert.deepEqual(earthFieldHuntTrophies({ [strand.id]: { ...archived, hunt: secured } }).map(t => t.title), ["Crâne de Strand"]);
+});
+
+test("An older Carver journal keeps its history while the next command must honor his surrender", () => {
+  const earth = qa.load("app/game/systems/earthOkavangoV171.ts");
+  const field = qa.load("app/game/systems/earthFieldContracts.ts");
+  const survey = earthFieldContract("T-CT-04A");
+  const hunt = earthFieldContract("T-CT-04A-chasse");
+  const access = { allowed: true, owner: "2026-11-22T18:30:00.000Z", hullInstanceId: "carver-test" };
+  const prepare = contractId => ({ kind: "field-prepare", contractId });
+  const act = command => ({ kind: "field-act", command });
+  const duel = action => act({ kind: "hunt-act", action });
+  const shoreRoute = solveEarthField(field, { ...hunt, hunt: undefined }).orders;
+  const engagement = shoreRoute.findLastIndex(order => order.kind === "interact") + 1;
+  const orders = [prepare(survey.id), ...solveEarthField(field, survey).orders.map(act), prepare(hunt.id),
+    ...shoreRoute.slice(0, engagement).map(act), ...["dodge", "strike", "feint", "strike", "parry", "strike"].map(duel)];
+  const legacy = { version: 7, surveyVersion: 2, owner: access.owner, hullInstanceId: access.hullInstanceId, orders };
+  assert.equal(earth.inspectEarthOkavangoV171(legacy, access.owner).view.field.active.view.hunt.phase, "decision");
+  assert.equal(earth.commitEarthOkavangoV171(legacy, duel("finish"), access).accepted, false);
+  const priorFinish = { ...legacy, orders: [...orders, duel("finish")] };
+  assert.equal(earth.inspectEarthOkavangoV171(priorFinish, access.owner).view.field.active.view.hunt.phase, "down");
+  assert.equal(earth.earthOkavangoSuccessorV171(legacy, priorFinish), false);
+  const ending = [...["identify", "harvest"].map(duel), ...shoreRoute.slice(engagement).map(act)];
+  const priorArchive = { ...legacy, orders: [...priorFinish.orders, ...ending] };
+  assert.equal(earth.inspectEarthOkavangoV171(priorArchive, access.owner).view.field.archives[hunt.id].hunt.phase, "secured");
+  const correctedStart = orders.map(order => order.kind === "field-prepare" && order.contractId === hunt.id ? { ...order, currentHuntRules: true } : order);
+  assert.equal(earth.inspectEarthOkavangoV171({ ...legacy, orders: [...correctedStart, duel("finish")] }, access.owner).status, "invalid");
+  let current = { ...legacy, orders: correctedStart };
+  for (const order of [duel("spare"), ...shoreRoute.slice(engagement).map(act)]) {
+    const result = earth.commitEarthOkavangoV171(current, order, access);
+    assert(result.accepted, JSON.stringify(order));
+    current = result.state;
+  }
+  assert.equal(earth.inspectEarthOkavangoV171(current, access.owner).view.field.archives[hunt.id].hunt.phase, "honored");
 });

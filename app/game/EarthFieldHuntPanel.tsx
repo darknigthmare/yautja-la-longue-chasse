@@ -20,7 +20,7 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (!blocked) heading.current?.focus({ preventScroll: true }); }, [blocked, hunt.sourceId, state.phase]);
   const cue = state.phase === "duel" && !state.opening ? currentHuntCue(hunt, state) : null;
-  const actions = earthHuntActions(state);
+  const actions = earthHuntActions(state, hunt);
   return <section className={styles.objective} aria-labelledby={title} data-earth-hunt-phase={state.phase}
     data-earth-hunt-player={state.playerHealth} data-earth-hunt-target={state.targetHealth}>
     <h3 id={title} ref={heading} tabIndex={-1}>{hunt.target}</h3>
@@ -34,14 +34,15 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
       </label>
     </div>
     <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={state.phase} target={hunt.target} opening={state.opening} actions={actions} blocked={blocked} onAction={action => onAction(action as EarthHuntAction)}
-      cue={cue?.kind ?? null} cueSprite={cue?.sprite} />
+      cue={cue?.kind ?? null} cueSprite={cue?.sprite} spareLabel={hunt.duel?.spareLabel} />
     <p role="status" data-earth-hunt-cue>
       {state.lastEvent} {state.phase === "duel" ? earthHuntCue(hunt, state) : ""}
     </p>
     <div className={styles.actions}>
       {actions.map(action => <button type="button" key={action} className="alien-button"
         disabled={blocked} data-earth-hunt-action={action} onClick={() => onAction(action)}>
-        {action === "harvest" && !hunt.trophy ? "Sceller la preuve du duel" : EARTH_HUNT_ACTIONS[action]}
+        {action === "spare" && hunt.duel?.spareLabel ? hunt.duel.spareLabel
+          : action === "harvest" && !hunt.trophy ? "Sceller la preuve du duel" : EARTH_HUNT_ACTIONS[action]}
       </button>)}
       <button type="button" className="ghost-button" data-earth-field-withdraw disabled={blocked}
         onClick={onWithdraw}>Se replier sans débrief</button>

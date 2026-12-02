@@ -35,7 +35,7 @@ export function EarthFieldArchive({ contract, view }: { contract: EarthFieldCont
     <h3 id={id}>{contract.id} · {contract.title} · Rapport scellé</h3>
     <ul>{contract.goals.map(goal => <li key={goal.id}>{goal.choices?.find(choice => choice.id === view.choices[goal.id])?.report ?? goal.report}</li>)}</ul>
     {view.hunt?.phase === "honored" && <p data-earth-field-honored={contract.id}>
-      {contract.hunt?.target} · Honorée · Gage consigné
+      {view.argosDuel ? contract.hunt?.target + " · Honorée · Gage consigné" : contract.hunt?.duel?.spare}
     </p>}
     {contract.hunt && view.hunt?.phase === "secured" && <p data-earth-field-extracted-hunt={contract.hunt.sourceId}>
       {contract.hunt.trophy ?? "Duel de Thar-Kesh"} · {contract.region} · Extraction confirmée
@@ -173,7 +173,8 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
             onClick={() => send({ kind: "mode", mode })}>{EARTH_FIELD_MODES[mode]}</button>)}
         </div>
         <section className={styles.objective} aria-label="Objectif de terrain" data-earth-field-goal={goal?.id}>
-          <h3>{goal?.label ?? (view.hunt?.phase === "secured" || view.hunt?.phase === "honored" ? "Ramener la preuve au dépôt" : "Rejoindre un dépôt avec le relevé")}</h3>
+          <h3>{goal?.label ?? (contract.hunt?.duel?.surrenderRequired && view.hunt?.phase === "honored" ? "Ramener les caisses au dépôt"
+            : view.hunt?.phase === "secured" || view.hunt?.phase === "honored" ? "Ramener la preuve au dépôt" : "Rejoindre un dépôt avec le relevé")}</h3>
           <p>{goal ? (blocker ?? "Le geste est disponible ici.") : "L’extraction scelle le rapport et ouvre les suites applicables."}</p>
           <div className={styles.actions}>
             {goal?.choices ? goal.choices.map(choice =>

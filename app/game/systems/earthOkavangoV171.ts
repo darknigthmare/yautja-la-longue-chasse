@@ -3,7 +3,7 @@ import type { SaveGame } from "../types";
 import { getChronicleFunctions, getChronicleRank, normalizeClanChronicle } from "./clanChronicle";
 import {
   advanceEarthFieldJournal, BLOODED_FIELD_ADMISSION, createEarthFieldJournal, earthFieldAdmissionBlocker,
-  earthFieldContract, isEarthFieldOrder, readEarthFieldOrder,
+  earthFieldContract, isEarthFieldOrder, readEarthFieldOrder, stampEarthFieldHuntRules, usesCurrentEarthHuntRules,
   type EarthFieldAdmission, type EarthFieldJournal, type EarthFieldOrder,
 } from "./earthFieldJournal";
 import { EARTH_ARGOS_CONTRACT_ID } from "./earthArgosEscape";
@@ -200,11 +200,11 @@ export function canPreparePantanal(view: EarthOkavangoViewV171) {
   return !view.pantanal && !view.field.active && earthFieldAvailableAtRegistry(view);
 }
 
-function advance(view: EarthOkavangoViewV171, order: EarthOkavangoOrderV171, owner: string): EarthOkavangoViewV171 | null {
+function advance(view: EarthOkavangoViewV171, order: EarthOkavangoOrderV171, owner: string, replay = false): EarthOkavangoViewV171 | null {
   if (isEarthFieldOrder(order)) {
     if ((order.kind === "field-prepare" || (order.kind === "field-argos" && order.action.kind === "recover")) &&
         !earthFieldAvailableAtRegistry(view)) return null;
-    const field = advanceEarthFieldJournal(view.field, order, earthPriorSurveyIds(view));
+    const field = advanceEarthFieldJournal(view.field, order, earthPriorSurveyIds(view), replay);
     return field ? { ...view, field } : null;
   }
   if (view.field.active || view.field.argos.operation) return null;
@@ -345,7 +345,7 @@ export function inspectEarthOkavangoV171(value: unknown, owner: string): EarthIn
       && (!startsArgosDuel(order) || journalVersion === 9)
       && (!argosDuelStarted || order.kind !== "field-prepare" || order.contractId !== EARTH_ARGOS_CONTRACT_ID || startsArgosDuel(order))
       && (order.kind !== "field-argos" || argosStarted)
-      && advance(view, order, owner);
+      && advance(view, order, owner, true);
     if (!order || !next) return { status: "invalid", ...invalid };
     orders.push(order);
     argosStarted ||= startsArgosVisit(order);
@@ -372,7 +372,7 @@ export function commitEarthOkavangoV171(value: unknown, order: EarthOkavangoOrde
   }
   const parsedOrder = orderFrom(order);
   const clean = parsedOrder?.kind === "field-prepare" && parsedOrder.contractId === EARTH_ARGOS_CONTRACT_ID
-    ? { ...parsedOrder, argosCapture: true as const, argosDuel: true as const } : parsedOrder;
+    ? { ...parsedOrder, argosCapture: true as const, argosDuel: true as const } : stampEarthFieldHuntRules(parsedOrder);
   if (clean?.kind === "field-prepare") {
     const contract = earthFieldContract(clean.contractId, clean.argosDuel);
     const reason = contract && earthFieldAdmissionBlocker(contract, access.fieldAdmission ?? BLOODED_FIELD_ADMISSION);
@@ -418,6 +418,12 @@ export function earthOkavangoSuccessorV171(before: EarthOkavangoStateV171 | null
     JSON.stringify(order) === JSON.stringify(after.orders[index]))) return false;
   const activeOrder = after.orders.at(-1);
   if (after.version === 7 || after.version === 8 || after.version === 9) {
+    if (activeOrder?.kind === "field-prepare" && usesCurrentEarthHuntRules(activeOrder.contractId) && !activeOrder.currentHuntRules) return false;
+    // A pre-correction journal can be read, but a newly appended order must obey today's surrender rule.
+    if (activeOrder?.kind === "field-act" && activeOrder.command.kind === "hunt-act" && activeOrder.command.action === "finish") {
+      const priorView = inspectEarthOkavangoV171(before, after.owner).view;
+      if (!advance(priorView, activeOrder, after.owner)) return false;
+    }
     const contract = activeOrder?.kind === "field-prepare" ? earthFieldContract(activeOrder.contractId, activeOrder.argosDuel) : null;
     if (activeOrder?.kind === "field-prepare" && (!contract || earthFieldAdmissionBlocker(contract, admission))) return false;
     const surveyVersion = before && "surveyVersion" in before ? before.surveyVersion : before?.version ?? 2;

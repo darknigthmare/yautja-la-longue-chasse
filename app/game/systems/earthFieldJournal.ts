@@ -22,7 +22,7 @@ export const EARTH_FIELD_ROUTES = Array.from(contracts.values(), contract =>
   contract.id === EARTH_ARGOS_CONTRACT_ID ? EARTH_FIELD_ARGOS_DUEL : contract);
 export const earthFieldContract = (id: string, argosDuel = false) =>
   id === EARTH_ARGOS_CONTRACT_ID && argosDuel ? EARTH_FIELD_ARGOS_DUEL : contracts.get(id) ?? null;
-type FieldVisit = { contractId: string; view: EarthFieldView };
+type FieldVisit = { contractId: string; view: EarthFieldView; currentHuntRules?: true };
 export type EarthFieldJournal = {
   active: FieldVisit | null;
   last: FieldVisit | null;
@@ -31,7 +31,7 @@ export type EarthFieldJournal = {
   argos: EarthArgosJournal;
 };
 export type EarthFieldOrder =
-  | { kind: "field-prepare"; contractId: string; argosCapture?: true; argosDuel?: true }
+  | { kind: "field-prepare"; contractId: string; argosCapture?: true; argosDuel?: true; currentHuntRules?: true }
   | EarthArgosOrder
   | { kind: "field-act"; command: EarthFieldCommand };
 export type EarthFieldAdmission = {
@@ -47,14 +47,25 @@ export const createEarthFieldJournal = (): EarthFieldJournal => ({ active: null,
 export const isEarthFieldOrder = (order: { kind: string }): order is EarthFieldOrder =>
   order.kind === "field-prepare" || order.kind === "field-act" || order.kind === "field-argos";
 
+export function usesCurrentEarthHuntRules(contractId: string): boolean {
+  return contractId === "T-CT-04A-chasse" || contractId === "T-CT-17C" || contractId === "T-CT-20B";
+}
+
+export function stampEarthFieldHuntRules<T extends { kind: string; contractId?: string } | null>(order: T): T {
+  if (order?.kind !== "field-prepare" || !order.contractId || !usesCurrentEarthHuntRules(order.contractId)) return order;
+  return { ...order, currentHuntRules: true };
+}
+
 export function readEarthFieldOrder(raw: Record<string, unknown>): EarthFieldOrder | null {
   if (raw.kind === "field-prepare" && typeof raw.contractId === "string" && earthFieldContract(raw.contractId)) {
     if (raw.argosCapture !== undefined && (raw.argosCapture !== true || raw.contractId !== EARTH_ARGOS_CONTRACT_ID)) return null;
     if (raw.argosDuel !== undefined && (raw.argosDuel !== true || raw.argosCapture !== true)) return null;
+    if (raw.currentHuntRules !== undefined && (raw.currentHuntRules !== true || !usesCurrentEarthHuntRules(raw.contractId))) return null;
     return {
       kind: "field-prepare", contractId: raw.contractId,
       ...(raw.argosCapture === true ? { argosCapture: true as const } : {}),
       ...(raw.argosDuel === true ? { argosDuel: true as const } : {}),
+      ...(raw.currentHuntRules === true ? { currentHuntRules: true as const } : {}),
     };
   }
   if (raw.kind === "field-argos") {
@@ -77,7 +88,7 @@ export function earthFieldAdmissionBlocker(contract: EarthFieldContract, admissi
 }
 
 export function earthFieldProgressBlocker(
-  journal: EarthFieldJournal, contract: EarthFieldContract, priorSurveys: readonly string[],
+  journal: EarthFieldJournal, contract: EarthFieldContract, priorSurveys: readonly string[], legacyStrandAdmission = false,
 ): string | null {
   if (journal.active || journal.argos.operation) return "Une autre sortie est déjà engagée.";
   if (contract.id === EARTH_ARGOS_CONTRACT_ID && earthArgosRemainingGear(journal.argos.report).length) {
@@ -89,7 +100,12 @@ export function earthFieldProgressBlocker(
   }
   if (contract.requiresChoice) {
     const { contractId, goalId, choiceIds } = contract.requiresChoice;
-    const choice = journal.archives[contractId]?.choices[goalId];
+    let choice = journal.archives[contractId]?.choices[goalId];
+    if (!legacyStrandAdmission && contractId === "T-CT-17A" && goalId === "strand") {
+      const duel = journal.archives["T-CT-17A-chasse"]?.hunt?.phase;
+      if (duel === "honored") choice = "honore";
+      if (duel === "secured") return "Le crâne de Strand figure au débrief de la chasse.";
+    }
     if (!choice || !choiceIds.includes(choice)) return "Le débrief de " + contractId + " doit porter l’issue requise.";
   }
   if (contract.requiresDiscretion === "counter-hunt" && journal.indice < 80) {
@@ -102,7 +118,7 @@ export function earthFieldProgressBlocker(
 }
 
 export function advanceEarthFieldJournal(
-  journal: EarthFieldJournal, order: EarthFieldOrder, priorSurveys: readonly string[],
+  journal: EarthFieldJournal, order: EarthFieldOrder, priorSurveys: readonly string[], replay = false,
 ): EarthFieldJournal | null {
   if (order.kind === "field-argos") {
     if (journal.active) return null;
@@ -112,17 +128,24 @@ export function advanceEarthFieldJournal(
   if (journal.argos.operation) return null;
   if (order.kind === "field-prepare") {
     const contract = earthFieldContract(order.contractId, order.argosDuel);
-    if (!contract || earthFieldProgressBlocker(journal, contract, priorSurveys)) return null;
-    return { ...journal, active: { contractId: contract.id, view: createEarthFieldView(contract, order.argosCapture) } };
+    if (!contract || earthFieldProgressBlocker(journal, contract, priorSurveys, replay && !order.currentHuntRules)) return null;
+    const active: FieldVisit = { contractId: contract.id, view: createEarthFieldView(contract, order.argosCapture) };
+    if (order.currentHuntRules && contract.id === "T-CT-04A-chasse") active.currentHuntRules = true;
+    return { ...journal, active };
   }
   if (!journal.active) return null;
   const { contractId, view } = journal.active;
-  const contract = earthFieldContract(contractId, view.argosDuel);
+  let contract = earthFieldContract(contractId, view.argosDuel);
   if (!contract) return null;
+  // Earlier Carver journals could close the duel after his surrender.
+  if (replay && !journal.active.currentHuntRules && contract.hunt?.duel?.surrenderRequired &&
+      order.command.kind === "hunt-act" && order.command.action === "finish") {
+    contract = { ...contract, hunt: { ...contract.hunt, duel: { ...contract.hunt.duel, surrenderRequired: false } } };
+  }
   const next = advanceEarthField(contract, view, order.command);
   if (!next) return null;
   const indice = Math.min(100, journal.indice + (next.exposure - view.exposure) * 8);
-  const visit = { contractId, view: next };
+  const visit = { ...journal.active, view: next };
   if (next.stage === "captured") {
     return { ...journal, active: null, last: visit, indice, argos: startEarthArgosEscape(journal.argos, next.turn) };
   }

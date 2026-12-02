@@ -14,10 +14,10 @@ export const EARTH_DUEL_KEYS_V208: Readonly<Record<string, string>> = Object.fre
 });
 const E_ORDER = ["finish", "identify", "harvest"] as const;
 
-export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSprite, opening, actions, blocked, onAction }: {
+export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSprite, opening, actions, blocked, onAction, spareLabel }: {
   sourceId?: string; cueSprite?: EarthCueSprite; phase?: EarthFieldHuntView["phase"];
   target: string; cue: "charge" | "guard" | "danger" | "escape" | null; opening: boolean;
-  actions: readonly string[]; blocked: boolean; onAction: (action: string) => void;
+  actions: readonly string[]; blocked: boolean; onAction: (action: string) => void; spareLabel?: string;
 }) {
   const onGround = phase === "down" || phase === "identified" || phase === "secured";
   const pose = onGround ? "a-terre" : phase === "escaped" ? "fuite" : cueSprite ?? (cue === "guard" ? "garde" : cue === "escape" ? "fuite" : cue ?? "idle");
@@ -48,6 +48,8 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
         {cue === "guard" && <rect x="-30" y="-70" width="10" height="60" className={styles.shield} />}</g>
       {opening && <circle cx="420" cy="110" r="40" className={styles.opening} />}
     </svg>
-    <p className={styles.keys} aria-hidden="true">F frapper · G parer · Espace esquiver · R feinter · T couper la fuite · E conclure/prélever · X épargner</p>
+    <p className={styles.keys} aria-hidden="true">{phase === "decision"
+      ? (actions.includes("finish") ? "E conclure · " : "") + "X " + (spareLabel ?? "épargner")
+      : "F frapper · G parer · Espace esquiver · R feinter · T couper la fuite · E conclure/prélever · X épargner"}</p>
   </div>;
 }
