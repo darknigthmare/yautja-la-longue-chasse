@@ -1,0 +1,919 @@
+{
+  "schema": "yautja.production-http-readings.v1",
+  "recordedOn": "2026-12-02",
+  "releaseCommit": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+  "client": "Vercel connector web_fetch_vercel_url",
+  "canonicalOrigin": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app",
+  "uniqueDeploymentOrigin": "https://yautja-la-longue-chasse-r3inqsnbt-darknigthmares-projects.vercel.app",
+  "exactImageObservationWindowUtc": {
+    "from": "2026-12-02T19:04:33.649Z",
+    "to": "2026-12-02T19:09:02.376Z"
+  },
+  "rootChecks": [
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app",
+      "requestPath": "/",
+      "observedOn": "2026-12-02",
+      "exactCheckedAtUtc": null,
+      "observationOrder": "Before the canonical image batches; exact request timestamp was not retained",
+      "status": 200,
+      "observedContentType": "text/html; charset=utf-8",
+      "observedMatchedPathHeader": "/",
+      "observedBuildBadge": {
+        "dataGameVersion": "1.6.1",
+        "dataGameBuild": "ccef5165"
+      },
+      "evidence": "Both attributes were observed in the server-returned HTML"
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-r3inqsnbt-darknigthmares-projects.vercel.app",
+      "requestPath": "/",
+      "observedOn": "2026-12-02",
+      "exactCheckedAtUtc": null,
+      "observationOrder": "Before the canonical image batches; exact request timestamp was not retained",
+      "status": 200,
+      "observedContentType": "text/html; charset=utf-8",
+      "observedMatchedPathHeader": "/",
+      "observedBuildBadge": {
+        "dataGameVersion": "1.6.1",
+        "dataGameBuild": "ccef5165"
+      },
+      "evidence": "Both attributes were observed in the server-returned HTML"
+    }
+  ],
+  "imageChecks": [
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:04:51.337Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2305451",
+      "expectedSourceBytes": 2305451,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:04:45.028Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2342511",
+      "expectedSourceBytes": 2342511,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:04:39.322Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2485493",
+      "expectedSourceBytes": 2485493,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:04:57.421Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2041481",
+      "expectedSourceBytes": 2041481,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:04:33.649Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2607724",
+      "expectedSourceBytes": 2607724,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:09.610Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2068139",
+      "expectedSourceBytes": 2068139,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:04.204Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2224333",
+      "expectedSourceBytes": 2224333,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:14.991Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2409982",
+      "expectedSourceBytes": 2409982,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:20.791Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2238440",
+      "expectedSourceBytes": 2238440,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:26.324Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2217056",
+      "expectedSourceBytes": 2217056,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:56.289Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2378448",
+      "expectedSourceBytes": 2378448,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/17_war_skiff__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/17_war_skiff__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:50.507Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2336963",
+      "expectedSourceBytes": 2336963,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/17_war_skiff__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/17_war_skiff__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/18_siege_crawler__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/18_siege_crawler__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:39.589Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2576686",
+      "expectedSourceBytes": 2576686,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/18_siege_crawler__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/18_siege_crawler__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:33.452Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2502548",
+      "expectedSourceBytes": 2502548,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:05:45.123Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2677511",
+      "expectedSourceBytes": 2677511,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/22_medivac_scarab__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/22_medivac_scarab__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:10.532Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2679573",
+      "expectedSourceBytes": 2679573,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/22_medivac_scarab__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/22_medivac_scarab__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/23_drop_spear_capsule__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/23_drop_spear_capsule__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:15.911Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "1962630",
+      "expectedSourceBytes": 1962630,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/23_drop_spear_capsule__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/23_drop_spear_capsule__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/24_escape_orb__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/24_escape_orb__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:27.314Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2426877",
+      "expectedSourceBytes": 2426877,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/24_escape_orb__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/24_escape_orb__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:21.852Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2607769",
+      "expectedSourceBytes": 2607769,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:03.581Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2722001",
+      "expectedSourceBytes": 2722001,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:32.991Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2352175",
+      "expectedSourceBytes": 2352175,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:52.520Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2106795",
+      "expectedSourceBytes": 2106795,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:40.128Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2403509",
+      "expectedSourceBytes": 2403509,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/30_enforcer_interceptor__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/30_enforcer_interceptor__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:59.873Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2410736",
+      "expectedSourceBytes": 2410736,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/30_enforcer_interceptor__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/30_enforcer_interceptor__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/31_enforcer_prison_skiff__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/31_enforcer_prison_skiff__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:06:46.758Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2377444",
+      "expectedSourceBytes": 2377444,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/31_enforcer_prison_skiff__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/31_enforcer_prison_skiff__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/32_arbiter_command_chariot__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/32_arbiter_command_chariot__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:07:15.817Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2527212",
+      "expectedSourceBytes": 2527212,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/32_arbiter_command_chariot__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/32_arbiter_command_chariot__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/33_tracker_drone_sled__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/33_tracker_drone_sled__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:07:10.160Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2205505",
+      "expectedSourceBytes": 2205505,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/33_tracker_drone_sled__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/33_tracker_drone_sled__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/mobility/v2/catalogue/34_barrier_carrier__3q_left.png",
+      "requestPath": "/game/mobility/v2/catalogue/34_barrier_carrier__3q_left.png",
+      "checkedAtUtc": "2026-12-02T19:07:05.610Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2547613",
+      "expectedSourceBytes": 2547613,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/mobility/v2/catalogue/34_barrier_carrier__3q_left.png",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "new-mobility-PR246",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/mobility/v2/catalogue/34_barrier_carrier__3q_left.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "method": "GitHub contents metadata size collected after HTTP check"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/clan-ship/interiors/conseil-v1.webp",
+      "requestPath": "/game/clan-ship/interiors/conseil-v1.webp",
+      "checkedAtUtc": "2026-12-02T19:07:20.916Z",
+      "status": 200,
+      "observedContentType": "image/webp",
+      "observedContentLengthHeader": "253562",
+      "expectedSourceBytes": 253562,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/clan-ship/interiors/conseil-v1.webp",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.startsWith('RIFF')",
+        "passed": true
+      },
+      "group": "existing-clan-ship-console-illustration",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/clan-ship/interiors/conseil-v1.webp",
+        "gitBlob": "edf6e600d69527228782825a3dc18d6c22c6bf29",
+        "manifestPath": "app/game/data/clanWarConsoleArt.json",
+        "manifestRef": "dbbfda9f23b55c4ff7d968ed1e2154c55aa73d5c",
+        "manifestBaseCommit": "d6769303a07b81a4012b6baf1f7ef8f1432f94c7"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/clan-ship/props/council-table-v1.webp",
+      "requestPath": "/game/clan-ship/props/council-table-v1.webp",
+      "checkedAtUtc": "2026-12-02T19:07:03.892Z",
+      "status": 200,
+      "observedContentType": "image/webp",
+      "observedContentLengthHeader": "144870",
+      "expectedSourceBytes": 144870,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/clan-ship/props/council-table-v1.webp",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.startsWith('RIFF')",
+        "passed": true
+      },
+      "group": "existing-clan-ship-console-illustration",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/clan-ship/props/council-table-v1.webp",
+        "gitBlob": "7b56f261d66c75c7b478040c2fdb6dc99c08fe1f",
+        "manifestPath": "app/game/data/clanWarConsoleArt.json",
+        "manifestRef": "dbbfda9f23b55c4ff7d968ed1e2154c55aa73d5c",
+        "manifestBaseCommit": "d6769303a07b81a4012b6baf1f7ef8f1432f94c7"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/clan-ship/props/archive-terminal-v1.webp",
+      "requestPath": "/game/clan-ship/props/archive-terminal-v1.webp",
+      "checkedAtUtc": "2026-12-02T19:07:45.738Z",
+      "status": 200,
+      "observedContentType": "image/webp",
+      "observedContentLengthHeader": "144098",
+      "expectedSourceBytes": 144098,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/clan-ship/props/archive-terminal-v1.webp",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.startsWith('RIFF')",
+        "passed": true
+      },
+      "group": "existing-clan-ship-console-illustration",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/clan-ship/props/archive-terminal-v1.webp",
+        "gitBlob": "ae0b6fa29dadfe62134e2c679a661fec31053cb9",
+        "manifestPath": "app/game/data/clanWarConsoleArt.json",
+        "manifestRef": "dbbfda9f23b55c4ff7d968ed1e2154c55aa73d5c",
+        "manifestBaseCommit": "d6769303a07b81a4012b6baf1f7ef8f1432f94c7"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/clan-ship/props/berth-console-v1.webp",
+      "requestPath": "/game/clan-ship/props/berth-console-v1.webp",
+      "checkedAtUtc": "2026-12-02T19:07:25.426Z",
+      "status": 200,
+      "observedContentType": "image/webp",
+      "observedContentLengthHeader": "174630",
+      "expectedSourceBytes": 174630,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/clan-ship/props/berth-console-v1.webp",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.startsWith('RIFF')",
+        "passed": true
+      },
+      "group": "existing-clan-ship-console-illustration",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/clan-ship/props/berth-console-v1.webp",
+        "gitBlob": "998391edfd7afa386c379116fb97f02a46c51e42",
+        "manifestPath": "app/game/data/clanWarConsoleArt.json",
+        "manifestRef": "dbbfda9f23b55c4ff7d968ed1e2154c55aa73d5c",
+        "manifestBaseCommit": "d6769303a07b81a4012b6baf1f7ef8f1432f94c7"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/clan-ship/props/armory-rack-v1.webp",
+      "requestPath": "/game/clan-ship/props/armory-rack-v1.webp",
+      "checkedAtUtc": "2026-12-02T19:07:32.061Z",
+      "status": 200,
+      "observedContentType": "image/webp",
+      "observedContentLengthHeader": "213156",
+      "expectedSourceBytes": 213156,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/clan-ship/props/armory-rack-v1.webp",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.startsWith('RIFF')",
+        "passed": true
+      },
+      "group": "existing-clan-ship-console-illustration",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/clan-ship/props/armory-rack-v1.webp",
+        "gitBlob": "5f645fc544bb266015733e6c889c3bfb8e192b7f",
+        "manifestPath": "app/game/data/clanWarConsoleArt.json",
+        "manifestRef": "dbbfda9f23b55c4ff7d968ed1e2154c55aa73d5c",
+        "manifestBaseCommit": "d6769303a07b81a4012b6baf1f7ef8f1432f94c7"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/clan-ship/props/medical-bed-v1.webp",
+      "requestPath": "/game/clan-ship/props/medical-bed-v1.webp",
+      "checkedAtUtc": "2026-12-02T19:07:41.506Z",
+      "status": 200,
+      "observedContentType": "image/webp",
+      "observedContentLengthHeader": "137336",
+      "expectedSourceBytes": 137336,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": "/game/clan-ship/props/medical-bed-v1.webp",
+      "matchedPathHeaderRecorded": true,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.startsWith('RIFF')",
+        "passed": true
+      },
+      "group": "existing-clan-ship-console-illustration",
+      "delivery": "local path outside the v85 rewrite prefix",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/clan-ship/props/medical-bed-v1.webp",
+        "gitBlob": "878c3513dec0c327367d90f21c501c4813d556eb",
+        "manifestPath": "app/game/data/clanWarConsoleArt.json",
+        "manifestRef": "dbbfda9f23b55c4ff7d968ed1e2154c55aa73d5c",
+        "manifestBaseCommit": "d6769303a07b81a4012b6baf1f7ef8f1432f94c7"
+      }
+    },
+    {
+      "requestUrl": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app/game/imports/v85/library/005dac898a5182fb16ce954723af666e0d2e65a2f7ad82b06878bc105946bcc1.png",
+      "requestPath": "/game/imports/v85/library/005dac898a5182fb16ce954723af666e0d2e65a2f7ad82b06878bc105946bcc1.png",
+      "checkedAtUtc": "2026-12-02T19:09:02.376Z",
+      "status": 200,
+      "observedContentType": "image/png",
+      "observedContentLengthHeader": "2441911",
+      "expectedSourceBytes": 2441911,
+      "contentLengthMatchesSourceRecord": true,
+      "observedMatchedPathHeader": null,
+      "matchedPathHeaderRecorded": false,
+      "prefixCheck": {
+        "input": "UTF-8 text returned by Vercel HTTP tool; not raw response bytes",
+        "expression": "text.slice(1,4) === 'PNG'",
+        "passed": true
+      },
+      "group": "rewritten-v85-sample",
+      "delivery": "SHA-pinned beforeFiles rewrite",
+      "expectedSourceRecord": {
+        "repositoryPath": "public/game/imports/v85/library/005dac898a5182fb16ce954723af666e0d2e65a2f7ad82b06878bc105946bcc1.png",
+        "metadataRef": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "gitBlob": "5259a9f324847117926767885993f4ceaf341c63",
+        "method": "GitHub contents metadata size"
+      }
+    }
+  ],
+  "totals": {
+    "images": 35,
+    "newMobilityPngs": 28,
+    "existingConsoleWebPs": 6,
+    "rewrittenV85Samples": 1,
+    "http200": 35,
+    "httpErrors": 0,
+    "localImagesWithExactMatchedPathHeader": 34,
+    "contentLengthMatchesSourceRecords": 35,
+    "observedContentLengthBytes": 70252168,
+    "local34ContentLengthBytes": 67810257
+  },
+  "limits": [
+    "Only the listed response fields were retained; other headers must not be reconstructed.",
+    "The tool returned image bodies as UTF-8 text. Prefix checks do not constitute raw-byte checksums or browser decoding.",
+    "No SHA of an HTTP response body was computed.",
+    "The v85 sample did not retain an x-matched-path header. Its requested URL, HTTP status, content type, size and text prefix were observed.",
+    "Six console images are pre-existing clan-ship illustrations. PR248's new UI usages were not published in this ccef5165 deployment.",
+    "HTTP checks do not qualify gameplay, accessibility interactions or human art/canonical fidelity."
+  ]
+}

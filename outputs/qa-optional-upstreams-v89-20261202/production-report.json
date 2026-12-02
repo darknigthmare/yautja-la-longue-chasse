@@ -1,0 +1,203 @@
+{
+  "schema": "yautja.production-readings.optional-upstreams-v89.v1",
+  "recordedOn": "2026-12-02",
+  "purpose": "Serialize already collected production observations. No new probe, deployment, ref update or setting change was performed for this receipt.",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "evidenceParentCommit": "a6e535b0c01b5955e31ba0ff61a2a7b1360dfa6b",
+  "release": {
+    "target": "production",
+    "branch": "main",
+    "commit": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+    "rootTree": "6fe1d47ad5fbb79f6cab790dc8765371d1a85aee",
+    "appTree": "6724ce45494194a4908225bb6f2ef0b9d37e39c4",
+    "stateObserved": "READY",
+    "readyObservedAtUtc": "2026-12-02T19:02:34.006Z",
+    "deploymentCompletedLogAtUtc": "2026-12-02T19:02:26.990Z",
+    "canonicalOrigin": "https://yautja-la-longue-chasse-darknigthmares-projects.vercel.app",
+    "uniqueDeploymentOrigin": "https://yautja-la-longue-chasse-r3inqsnbt-darknigthmares-projects.vercel.app",
+    "htmlBuildBadge": {
+      "version": "1.6.1",
+      "build": "ccef5165",
+      "observedOnBothOrigins": true
+    },
+    "uiScope": "This release retains the pre-PR248 app tree. PR248's new command-room UI usages were not published by this deployment."
+  },
+  "sourceQualification": {
+    "runId": 46942229329,
+    "jobId": 143679750106,
+    "artifactId": 15639704328,
+    "workflowCommit": "f52c2533987138b189c245d38510ee9f67203f9c",
+    "qualifiedSourceCommit": "e9606aaa89218936c67ae02452b48d9090fb46da",
+    "tests": {
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0
+    },
+    "lint": "PASS",
+    "nonVercelCliSkip": "PASS",
+    "appTree": "6724ce45494194a4908225bb6f2ef0b9d37e39c4",
+    "originalNativeGuards": {
+      "status": "UNCHANGED",
+      "files": [
+        "scripts/vercel-native-origin-v89.mjs",
+        "scripts/compact-vercel-static-v87.mjs"
+      ]
+    },
+    "scope": "Historical source CI followed by the observed main merge/deployment; not an HTTP-body or browser qualification."
+  },
+  "observedBuildEnvironment": {
+    "vercelCli": "68.0.0",
+    "next": "16.3.5 (webpack)",
+    "nodeSelectionWarning": {
+      "engines": ">=22.13.0",
+      "vercelSelectedLine": "26.x"
+    },
+    "exactNodeVersionCollected": false,
+    "gitVersionCollected": false,
+    "note": "Only Vercel's Node selection warning was retained. No exact production node --version or git --version was collected."
+  },
+  "pipeline": {
+    "clone": {
+      "status": "completed",
+      "startedAtUtc": "2026-12-02T18:46:15.881Z",
+      "completedAtUtc": "2026-12-02T18:54:11.690Z",
+      "reportedDuration": "7:55.809 (m:ss.mmm)"
+    },
+    "nativeGit": {
+      "observedAtUtc": "2026-12-02T18:54:17.802Z",
+      "result": {
+        "status": "already-self-contained",
+        "sha": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "tree": "6fe1d47ad5fbb79f6cab790dc8765371d1a85aee"
+      },
+      "scope": "The normalizer accepted the genuine checkout preflight with no active alternate pointer. This branch did not materialize objects or quarantine an alternate."
+    },
+    "audio": {
+      "status": "PASS",
+      "observedAtUtc": "2026-12-02T18:54:17.901Z",
+      "slots": 56,
+      "supplied": 38,
+      "ignored": 0
+    },
+    "next": {
+      "status": "PASS",
+      "compiledAtUtc": "2026-12-02T18:55:28.967Z",
+      "reportedCompileSeconds": 66,
+      "typeScriptFinishedAtUtc": "2026-12-02T18:56:29.656Z",
+      "reportedTypeScriptSeconds": 61,
+      "staticPages": 12,
+      "staticPagesFinishedAtUtc": "2026-12-02T18:56:36.866Z"
+    },
+    "pitCompiledCss": {
+      "status": "PASS",
+      "checkedAtUtc": "2026-12-02T18:56:47.361Z"
+    },
+    "nativeOrigin": {
+      "observedAtUtc": "2026-12-02T18:56:47.585Z",
+      "result": {
+        "status": "external-native-origin",
+        "files": 0,
+        "bytes": 0,
+        "sha": "ccef5165cb912dc63100bc022006b06a9f2d61ee",
+        "prefix": "/game/imports/v85",
+        "originalSourcesPreserved": true
+      },
+      "scope": "Exact release-pinned beforeFiles rewrite, HEAD and tracked native tree preflight passed. Zero generated v85 files entered this run's per-copy hash/removal plan. This does not attest all remote image responses or mean zero assets were published.",
+      "rewrite": {
+        "source": "/game/imports/v85/:path*",
+        "destination": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/ccef5165cb912dc63100bc022006b06a9f2d61ee/public/game/imports/v85/:path*"
+      },
+      "externalTransportSample": "HTTP.json imageChecks[group=rewritten-v85-sample]"
+    },
+    "staticOutput": {
+      "preflightObservedAtUtc": "2026-12-02T18:56:47.656Z",
+      "preflight": {
+        "status": "static-volume-preflight",
+        "sameVolume": false,
+        "sourceFreeBytes": 29946777600,
+        "destinationFreeBytes": 29946777600
+      },
+      "compactionObservedAtUtc": "2026-12-02T18:59:23.874Z",
+      "result": {
+        "status": "compacted",
+        "outputFiles": 8859,
+        "linkedFiles": 8619,
+        "bytesSaved": 9192258572,
+        "alreadyLinked": 0,
+        "unmatchedFiles": 240,
+        "sizeMismatches": 0,
+        "hashMismatches": 0,
+        "modeMismatches": 0,
+        "filesystemMismatches": 0,
+        "linkFailures": 0,
+        "sameVolume": false,
+        "freeBytesBefore": 29946777600,
+        "freeBytesAfterLinks": 29407084544,
+        "sourceFreeBytesAfter": 29407084544,
+        "finalVolumeFreeBytesBefore": 29946777600,
+        "finalVolumeFreeBytesAfter": 29407084544,
+        "reclamation": {
+          "sameVolume": false,
+          "freeBytesBefore": 29407084544,
+          "freeBytesAfterCache": 29407084544,
+          "freeBytesAfter": 29407084544,
+          "requiredCopyBytes": 9224380216,
+          "reserveBytes": 536870912,
+          "cache": {
+            "files": 0,
+            "bytes": 0
+          },
+          "ephemeralClone": {
+            "files": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "derived": {
+        "nonDeduplicatedLogicalBytes": 32121644,
+        "formula": "requiredCopyBytes - bytesSaved",
+        "requiredCopyPlusReserveBytes": 9761251128,
+        "caveat": "Arithmetic on script-reported logical sizes, not an independent measurement of unique physical filesystem blocks."
+      }
+    },
+    "finalOutput": {
+      "buildCompletedAtUtc": "2026-12-02T19:01:22.170Z",
+      "reportedBuildDuration": "[7m]",
+      "deployingOutputsAtUtc": "2026-12-02T19:01:22.230Z",
+      "deploymentCompletedAtUtc": "2026-12-02T19:02:26.990Z"
+    }
+  },
+  "httpSummary": {
+    "file": "HTTP.json",
+    "csv": "HTTP.csv",
+    "images": 35,
+    "newMobilityPngs": 28,
+    "existingConsoleWebPs": 6,
+    "rewrittenV85Samples": 1,
+    "http200": 35,
+    "httpErrors": 0,
+    "localImagesWithExactMatchedPathHeader": 34,
+    "contentLengthMatchesSourceRecords": 35,
+    "observedContentLengthBytes": 70252168,
+    "local34ContentLengthBytes": 67810257,
+    "observationWindowUtc": {
+      "from": "2026-12-02T19:04:33.649Z",
+      "to": "2026-12-02T19:09:02.376Z"
+    }
+  },
+  "scopeLimits": [
+    "This receipt serializes already completed read-only production inspections; it does not rerun them.",
+    "The original two native-origin/static-compaction guards remained unchanged; no cache, permissions, protection or Vercel setting was changed.",
+    "The READY checkout was already self-contained. No repack, alternate removal or quarantine was needed in this production build.",
+    "The earlier deployment's aggregate metadata refusal did not reveal its exact marker. This successful checkout does not retrospectively prove that marker or a single cause.",
+    "35 listed images returned HTTP 200 with matching source-record Content-Length, expected image Content-Type and the recorded decoded-text prefix checks. Matched-path headers were retained for the 34 local images only.",
+    "No HTTP response-body SHA, raw-byte equality, image browser decoding, interactive browser gameplay or human art/canonical-fidelity approval is claimed.",
+    "PR248 UI behavior and publication are outside this release evidence."
+  ],
+  "evidenceContainerScope": "This receipt is appended to an earlier UI-evidence commit. Its container ancestry is not the deployed source and does not publish or qualify PR248.",
+  "publicReceiptRedactions": [
+    "Vercel internal deployment, account, team and project identifiers are omitted.",
+    "Host location, machine resources, raw filesystem paths and device identifiers are omitted.",
+    "Only requested public origins, Git source identity, aggregate build/check results and aggregate size/capacity figures remain."
+  ]
+}
