@@ -2,6 +2,8 @@
 
 Le dernier plan indique où reprendre une piste. Le chasseur doit encore décider s’il a devant lui une proie digne, une prise qui appartient à un autre, un frère à ramener ou quelqu’un qu’il doit laisser passer. Si le sort du porteur est inconnu, la chronique conserve sa dernière trace. Le joueur peut fermer une piste sans annoncer sa mort.
 
+Pour comparer un verdict à d’autres clans, consulter le [référentiel culturel commun](../culture-yautja/README.md). Les [trois dossiers commentés](../culture-yautja/RELECTURE_DES_CREATIONS.md) reprennent ici les regards 01, 06 et 29.
+
 ## D’où viennent ces choix
 
 - **À l’écran.** Dans le vaisseau accidenté d’*Aliens vs. Predator: Requiem*, Wolf enlève son masque et met celui du Yautja tombé. Les réalisateurs décrivent un enregistrement que Wolf peut revoir. Les plans du jeu restent attachés à la lentille et au micro, même quand la main du porteur lâche le masque. [Commentaire de Colin et Greg Strause avec John Davis, 21 min 16 s](https://secondtrack.org/commentary/aliens-vs-predator-requiem-2007)

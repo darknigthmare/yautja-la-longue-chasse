@@ -1,5 +1,7 @@
 # Bible de campagne
 
+Pour une quête, un personnage, une animation ou un DLC, consulter le [référentiel de culture yautja](culture-yautja/README.md) et sa [fiche de relecture](culture-yautja/RELECTURE_DES_CREATIONS.md). Les sources sont rattachées à une œuvre, un individu ou un clan.
+
 ## Document principal et note de référence
 
 - [BIBLE_DE_CAMPAGNE.md](BIBLE_DE_CAMPAGNE.md) : export du 5 novembre 2026 du document vivant
