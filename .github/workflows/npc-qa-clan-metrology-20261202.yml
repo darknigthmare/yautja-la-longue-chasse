@@ -15,13 +15,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 64
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/*/
             /app/game/data/recentSpriteLibraryV85.json
+            /docs/qa/homeworld-clan-casting-v115-contact.png
+            /docs/qa/homeworld-clan-casting-v115-metrology.json
             /public/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png
             /public/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png
             /public/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png
@@ -97,6 +99,6 @@ jobs:
           git diff --exit-code "$SOURCE_BASE" -- app/game/data/recentSpriteLibraryV85.json public/
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- docs/qa/homeworld-clan-casting-v115-contact.png docs/qa/homeworld-clan-casting-v115-metrology.json
+          git add --sparse -- docs/qa/homeworld-clan-casting-v115-contact.png docs/qa/homeworld-clan-casting-v115-metrology.json
           git commit -m 'Preserve clan chief contact sheet and native alpha measurements [skip ci]'
           git push origin HEAD:refs/heads/codex/npc-qa-clan-metrology-20261202
