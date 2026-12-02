@@ -1,6 +1,8 @@
 import { explorationMapSnapshot } from "./systems/explorationMap";
 import { worldScreensFor } from "./worldScreens";
 import { referenceBiomaskV62 } from "./biomaskCatalogueV62";
+import { findBiomaskEdition } from "./biomaskEditions.ts";
+import editionCells from "./data/fieldBiomaskCellsV214.json";
 import { hunterMaskThumbnailPath } from "./hunterVisuals";
 import type { BiomaskId, MissionId, WeaponId } from "./types";
 import type { AcheronSignalKind } from "./systems/acheronVacuum";
@@ -43,15 +45,33 @@ function FieldMinimap({ missionId, playerX, visits, pin }: {
   </div>;
 }
 
+const fieldEditionCells: Readonly<Record<string, number>> = editionCells;
+
+function FieldBiomask({ maskId }: { maskId: BiomaskId }) {
+  const edition = findBiomaskEdition(maskId);
+  const slot = fieldEditionCells[maskId];
+  if (edition && slot !== undefined) {
+    const page = String(Math.floor(slot / 32)).padStart(2, "0");
+    const label = edition.label + " · " + edition.editionLabel;
+    return <span className={styles.maskPortrait} data-field-mask={maskId} data-field-edition-slot={slot}
+      role="img" aria-label={label} title={label} style={{
+        backgroundImage: `url(/game/interface/v214/biomasks/page-${page}.webp)`,
+        backgroundSize: "800% 400%", backgroundRepeat: "no-repeat",
+        backgroundPosition: `${(slot % 8) * 100 / 7}% ${(Math.floor(slot / 8) % 4) * 100 / 3}%`,
+      }} />;
+  }
+  const reference = referenceBiomaskV62(maskId);
+  return <img className={styles.maskPortrait} alt="" width={32} height={32} data-field-mask={maskId}
+    src={reference ? "/game/interface/v213/biomasks/" + reference.id + ".webp" : hunterMaskThumbnailPath(maskId)} />;
+}
+
 export function HuntFieldReadout({ classic, maskOn, maskId, cloaked, clock, missionId, playerX, visits, pin }: {
   classic: boolean; maskOn: boolean; maskId: BiomaskId | null; cloaked: boolean; clock: string;
   missionId: MissionId; playerX: number; visits: readonly string[]; pin: FieldPin | null;
 }) {
   const visor = maskOn && maskId !== null;
-  const reference = maskId && referenceBiomaskV62(maskId);
   return <div className={styles.field} data-readout={classic ? "classic" : visor ? "biomask" : "wristcomp"}>
-    <span className={styles.instrument}>{visor && maskId ? <img className={styles.maskPortrait} alt="" width={32} height={32}
-      data-field-mask={maskId} src={reference ? "/game/interface/v213/biomasks/" + reference.id + ".webp" : hunterMaskThumbnailPath(maskId)} />
+    <span className={styles.instrument}>{visor && maskId ? <FieldBiomask maskId={maskId} />
       : <HuntGlyph name="mask-off" size={26} />}
       {visor ? "Biomask actif" : maskId ? "Vision directe" : "Sans biomask"}</span>
     <span className={styles.instrument}><HuntGlyph name={cloaked ? "cloak-on" : "cloak-off"} size={24} />

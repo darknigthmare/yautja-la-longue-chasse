@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { NURSERY_ART_MANIFEST } from "./nurseryArtManifest";
+import { trainingNurseryArtV214, trainingYouthArtV214 } from "./trainingActorArtV214";
+import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
 import { drawNurseryScene, loadNurseryArt, loadNurseryContinuityArtV72, type NurseryArtBank } from "./nurseryRendering";
 import { nurseryVictoryDrawingTicksV71 } from "./systems/nurseryVictoryCompositionV71";
 import { controlActionShortcut } from "./controlBindingLabels";
@@ -18,6 +19,7 @@ import YautjaTranslationV67 from "./YautjaTranslationV67";
 import { enableNurseryContinuityV72, nurseryStoryCardV72, skipNurseryContextV72, type NurseryStoryCardV72 } from "./systems/nurseryContinuityV72";
 
 export interface NurseryPrologueScreenProps {
+  trainingKey?: TrainingArchetypeKeyV214;
   checkpoint?: unknown;
   hunterName?: string;
   readyMode?: "hold" | "press";
@@ -150,11 +152,11 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
   }, [props.soundEnabled, props.masterVolume, props.effectsVolume, effectivePaused]);
   useEffect(() => {
     let active = true;
-    Promise.all([loadNurseryArt(NURSERY_ART_MANIFEST), loadNurseryContinuityArtV72()]).then(([result, continuityArt]) => {
+    Promise.all([loadNurseryArt(trainingNurseryArtV214(props.trainingKey)), loadNurseryContinuityArtV72(trainingYouthArtV214(props.trainingKey).actors.player)]).then(([result, continuityArt]) => {
       if (active) { setBank({ ...result, ...continuityArt }); setArtError(""); }
     }).catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Les images de la nurserie n’ont pas pu être chargées."); } });
     return () => { active = false; };
-  }, [loadAttempt]);
+  }, [loadAttempt, props.trainingKey]);
   useEffect(() => {
     if (effectivePaused) {
       clearInput();

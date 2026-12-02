@@ -11,7 +11,7 @@ import sharp from "sharp";
 
 const dir = fileURLToPath(new URL("../app/game", import.meta.url));
 const compiled = await build({
-  stdin: { contents: 'export * from "./HuntFieldHud"; export * from "./systems/huntAccessibilityV112"; export {defaultSave, parseSaveImport} from "./save";', resolveDir: dir },
+  stdin: { contents: 'export * from "./HuntFieldHud"; export {EQUIPPABLE_BIOMASK_EDITIONS} from "./biomaskEditions.ts"; export * from "./systems/huntAccessibilityV112"; export {defaultSave, parseSaveImport} from "./save";', resolveDir: dir },
   bundle: true, write: false, platform: "node", format: "cjs", jsx: "automatic",
   loader: { ".module.css": "empty" }, external: ["react", "react/jsx-runtime"], logLevel: "silent",
 });
@@ -103,4 +103,40 @@ test("pack facing follows the leader, the two flanks look inward, and cover lowe
     const { info } = await pixels.trim({ threshold: 12 }).raw().toBuffer({ resolveWithObject: true });
     assert.equal(info.height < 240, order === "cacher");
   }
+});
+
+
+test("every wearable edition has its own transparent cell in the field HUD", async () => {
+  const editions = box.exports.EQUIPPABLE_BIOMASK_EDITIONS;
+  const slots = new Set();
+  const pages = new Map();
+  for (const edition of editions) {
+    const html = render({ maskId: edition.key });
+    const slot = Number(html.match(/data-field-edition-slot="(\d+)"/)?.[1]);
+    assert.ok(Number.isInteger(slot), edition.key);
+    assert.ok(!slots.has(slot), edition.key);
+    slots.add(slot);
+    const page = String(Math.floor(slot / 32)).padStart(2, "0");
+    assert.ok(html.includes("/v214/biomasks/page-" + page + ".webp"), edition.key);
+    assert.ok(html.includes('role="img"'), edition.key);
+    if (!pages.has(page)) {
+      const path = fileURLToPath(new URL("../public/game/interface/v214/biomasks/page-" + page + ".webp", import.meta.url));
+      const {data, info} = await sharp(path).ensureAlpha().raw().toBuffer({resolveWithObject: true});
+      assert.deepEqual([info.width, info.height, info.channels], [640, 320, 4]);
+      pages.set(page, data);
+    }
+    const pixels = pages.get(page);
+    const x = (slot % 8) * 80, y = (Math.floor(slot / 8) % 4) * 80;
+    let visible = 0;
+    for (let row = y; row < y + 80; row++) {
+      for (let col = x; col < x + 80; col++) {
+        const opacity = pixels[(row * 640 + col) * 4 + 3];
+        if (opacity > 24) visible++;
+        if (row === y || row === y+79 || col === x || col === x+79) assert.equal(opacity, 0, edition.key);
+      }
+    }
+    assert.ok(visible > 100, edition.key);
+  }
+  assert.equal(slots.size, editions.length);
+  assert.doesNotMatch(render({ maskId: editions[0].key, maskOn: false }), /data-field-edition-slot/);
 });
