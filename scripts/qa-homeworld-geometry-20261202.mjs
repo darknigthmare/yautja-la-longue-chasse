@@ -92,12 +92,17 @@ async function scenario(name,point,width=1440,height=1050,run,levelId='0'){
    const physical=await page.locator('[data-homeworld-hub]').evaluate(e=>({level:e.dataset.homeworldLevelV77,elevation:Number(e.dataset.homeworldElevationV77),transit:e.dataset.homeworldTransitV77??null,liftPosition:Number(e.dataset.homeworldLiftPositionV83)}));
    return{camera,rendered,physical,actor:await actor()};
   };
-  const domBeforeScreenshot=await observe();
+  const equalObservation=(a,b)=>{if(Object.is(a,b))return true;if(typeof a==='number'&&typeof b==='number')return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=.01;if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&equalObservation(a[k],b[k]));};
+  const summarize=o=>({physical:o.physical,camera:o.camera,actor:o.actor,cabin:o.rendered.depths.filter(d=>d.cabin),backdrop:o.rendered.backdrop});
+  let prior=await observe(),stableSamples=0;const settlingSamples=[summarize(prior)];
+  for(let n=0;n<60&&stableSamples<3;n++){await new Promise(resolve=>setTimeout(resolve,50));const current=await observe();stableSamples=equalObservation(prior,current)?stableSamples+1:0;prior=current;settlingSamples.push(summarize(current));}
+  check(name+' '+label+' DOM settles within the bounded real-time window',stableSamples>=3,{stableSamples,readings:settlingSamples.length,last:prior.physical});
+  const domBeforeScreenshot=prior;
   const file=name+'-'+label+'.png';await page.screenshot({path:path.join(output,file)});
   await new Promise(resolve=>setTimeout(resolve,100));
   const domAfterScreenshot=await observe(),bytes=await fs.readFile(path.join(output,file));
-  captures.push({file,bytes:bytes.length,sha256:sha(bytes),...domAfterScreenshot,domBeforeScreenshot,domAfterScreenshot});
-  check(name+' '+label+' capture freezes the same DOM before and after screenshot',JSON.stringify(domBeforeScreenshot)===JSON.stringify(domAfterScreenshot),{before:domBeforeScreenshot.physical,after:domAfterScreenshot.physical});
+  captures.push({file,bytes:bytes.length,sha256:sha(bytes),...domAfterScreenshot,domBeforeScreenshot,domAfterScreenshot,settlingSamples});
+  check(name+' '+label+' capture freezes the same DOM before and after screenshot',equalObservation(domBeforeScreenshot,domAfterScreenshot)&&JSON.stringify(domBeforeScreenshot.physical)===JSON.stringify(domAfterScreenshot.physical)&&JSON.stringify(domBeforeScreenshot.actor)===JSON.stringify(domAfterScreenshot.actor),{before:domBeforeScreenshot.physical,after:domAfterScreenshot.physical});
   if(label.startsWith('transit-to-'))check(name+' '+label+' is a real physical mid-ride',domBeforeScreenshot.physical.elevation>100&&domBeforeScreenshot.physical.elevation<400&&domBeforeScreenshot.physical.transit==='clan-lift',domBeforeScreenshot.physical);
  }
  async function steer(target,allowBlocked=false){let held=[],prior=null,stalled=0;await focus();try{for(let i=0;i<1800;i++){
