@@ -1,0 +1,102 @@
+name: NPC clan chief metrology
+on:
+  push:
+    branches: [codex/npc-qa-clan-metrology-20261202]
+    paths: [.github/workflows/npc-qa-clan-metrology-20261202.yml]
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      SOURCE_BASE: ff7db2a16bccde1ac51fb1f90ec80a1eaeed2574
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/game/data/recentSpriteLibraryV85.json
+            /public/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png
+            /public/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png
+            /public/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png
+            /public/game/imports/v85/library/a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22.png
+            /public/game/imports/v85/library/23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74.png
+            /public/game/imports/v85/library/451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a.png
+            /public/game/imports/v85/library/ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564.png
+            /public/game/imports/v85/library/889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf.png
+            /public/game/imports/v85/library/4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4.png
+            /public/game/imports/v85/library/e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3.png
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Measure native bytes and draw the diagnostic contact sheet
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs/promises';
+          import crypto from 'node:crypto';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import sharp from 'sharp';
+          const out='docs/qa';
+          await fs.mkdir(out,{recursive:true});
+          const registry=JSON.parse(await fs.readFile('app/game/data/recentSpriteLibraryV85.json','utf8'));
+          const assets=registry.assets.filter(a=>a.packId==='clans-v5'&&a.role==='Chefs de clan');
+          assert.equal(assets.length,10);
+          const records=[],tiles=[],scale=1/6,colW=240,rowH=320,top=48;
+          const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+          const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
+          for(let i=0;i<assets.length;i++){
+           const a=assets[i],file='public'+a.src,bytes=await fs.readFile(file);
+           assert.equal(digest(bytes),a.sha256,a.identityId+' unchanged source hash');
+           const {data,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+           assert.equal(info.width,a.width);assert.equal(info.height,a.height);
+           const bounds=threshold=>{
+            let left=info.width,top=info.height,right=-1,bottom=-1,count=0;
+            for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*info.channels+3]>=threshold){left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);count++;}
+            assert(count>0);return{x:left,y:top,width:right-left+1,height:bottom-top+1,right,bottom,pixels:count};
+           };
+           const b16=bounds(16),b128=bounds(128),b1=bounds(1);
+           const bottomRows=[];let sx=0,count=0;
+           for(let y=Math.max(b16.y,b16.bottom-15);y<=b16.bottom;y++){
+            let left=info.width,right=-1,run=0;
+            for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*info.channels+3]>=16){left=Math.min(left,x);right=Math.max(right,x);sx+=x;count++;run++;}
+            bottomRows.push({y,left,right,pixels:run});
+           }
+           const pivot={x:sx/count,y:b16.bottom};
+           records.push({identityId:a.identityId,groupId:a.groupId,groupLabel:a.groupLabel,regionId:a.regionId,src:a.src,sourcePath:file,sha256:a.sha256,bytes:bytes.length,width:info.width,height:info.height,alphaBounds1:b1,alphaBounds16:b16,alphaBounds128:b128,automaticSilhouetteHeightPixels:b16.height,automaticLowerBandPivotPixels:pivot,bottomRows,method:'alpha16-lower16rows-estimate-not-anatomical',sourcePixelsModified:false,pose:'single-pose-static',artValidation:'not-promoted',canonicalFidelity:'not-certified-1-to-1'});
+           const x=(i%5)*colW,y=top+Math.floor(i/5)*rowH,ix=x+32,iy=y+34;
+           let grid='';
+           for(let gx=0;gx<=info.width;gx+=128)grid+='<line x1="'+(ix+gx*scale)+'" y1="'+iy+'" x2="'+(ix+gx*scale)+'" y2="'+(iy+256)+'"/>';
+           for(let gy=0;gy<=info.height;gy+=128)grid+='<line x1="'+ix+'" y1="'+(iy+gy*scale)+'" x2="'+(ix+info.width*scale)+'" y2="'+(iy+gy*scale)+'"/>';
+           const image='<image x="'+ix+'" y="'+iy+'" width="'+info.width*scale+'" height="'+info.height*scale+'" href="data:image/png;base64,'+bytes.toString('base64')+'" preserveAspectRatio="xMinYMin meet"/>';
+           tiles.push('<g><rect x="'+(x+3)+'" y="'+(y+3)+'" width="234" height="312" rx="4" fill="#19252d" stroke="#667681"/><text x="'+(x+10)+'" y="'+(y+17)+'" fill="#f3e4bf" font-size="10">'+esc(a.groupId)+'</text><rect x="'+ix+'" y="'+iy+'" width="'+(1024/6)+'" height="256" fill="url(#checker)"/>'+image+'<g stroke="#86a4b9" opacity=".3" stroke-width=".5">'+grid+'</g><rect x="'+(ix+b16.x*scale)+'" y="'+(iy+b16.y*scale)+'" width="'+b16.width*scale+'" height="'+b16.height*scale+'" fill="none" stroke="#e9b64d" stroke-width=".7"/><line x1="'+ix+'" y1="'+(iy+pivot.y*scale)+'" x2="'+(ix+1024/6)+'" y2="'+(iy+pivot.y*scale)+'" stroke="#ef7474" stroke-width=".7"/><circle cx="'+(ix+pivot.x*scale)+'" cy="'+(iy+pivot.y*scale)+'" r="2" fill="#ff4141"/><text x="'+(x+10)+'" y="'+(y+306)+'" fill="#d2e0e7" font-size="9">alpha16 h'+b16.height+' | bottom '+b16.bottom+' | auto x'+pivot.x.toFixed(1)+'</text></g>');
+           assert.equal(digest(await fs.readFile(file)),a.sha256);
+          }
+          const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="724"><defs><pattern id="checker" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#10171d"/><path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#27353f"/></pattern></defs><rect width="1200" height="724" fill="#091117"/><g font-family="DejaVu Sans,sans-serif"><text x="16" y="23" fill="#f8dfa7" font-size="16">V115 · Ten clan chiefs · Native full canvas at uniform 1:6</text><text x="16" y="41" fill="#c2d3de" font-size="10">Grid128 sourcepx · amber alpha16 silhouette · red lower-band estimate · original PNG bytes preserved</text>'+tiles.join('')+'<text x="16" y="711" fill="#c2d3de" font-size="11">Technical contact sheet only. Alpha bounds may include masks, weapons and cloth; anatomy/pivot needs visual judgement. No art/canon approval.</text></g></svg>';
+          const png=out+'/homeworld-clan-casting-v115-contact.png';
+          await sharp(Buffer.from(svg)).png().toFile(png);
+          const report={schemaVersion:1,sourceBase:process.env.SOURCE_BASE,qaSourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),scale,selection:{packId:'clans-v5',role:'Chefs de clan',expected:10},sourcePixelsModified:false,sheet:{path:png,sha256:digest(await fs.readFile(png))},records};
+          await fs.writeFile(out+'/homeworld-clan-casting-v115-metrology.json',JSON.stringify(report,null,2)+'\n');
+          console.log(JSON.stringify({status:'PASS_TECHNICAL_METROLOGY_NOT_ART_APPROVAL',count:records.length,png,sourceHashesPreserved:true}));
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clan-chiefs-native-metrology
+          path: docs/qa/homeworld-clan-casting-v115-*
+      - name: Preserve only the generated evidence on this branch
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$SOURCE_BASE" -- app/game/data/recentSpriteLibraryV85.json public/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/qa/homeworld-clan-casting-v115-contact.png docs/qa/homeworld-clan-casting-v115-metrology.json
+          git commit -m 'Preserve clan chief contact sheet and native alpha measurements [skip ci]'
+          git push origin HEAD:refs/heads/codex/npc-qa-clan-metrology-20261202
