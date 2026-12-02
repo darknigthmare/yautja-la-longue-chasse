@@ -1,0 +1,763 @@
+name: Clan war · Final integration 20261202
+on:
+  push:
+    branches: [codex/clan-war-verify-final-20261202]
+permissions:
+  contents: read
+env:
+  SOURCE_COMMIT: 790a527257482179c157e15f0453bb028dcaacc6
+jobs:
+  verify-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      ASSET_RACCORDS_SOURCE_COMMIT: 790a527257482179c157e15f0453bb028dcaacc6
+      CLAN_WAR_SOURCE_COMMIT: 790a527257482179c157e15f0453bb028dcaacc6
+    steps:
+      - name: Checkout the immutable candidate and bounded inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 790a527257482179c157e15f0453bb028dcaacc6
+          fetch-depth: 64
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /public/game/isles/
+            /public/game/assets/v113/phg/
+            /public/game/imports/v85/drive-latest/
+            /public/game/assets/v125/
+            /public/game/assets/v129/
+            /public/game/assets/v132/
+            /scripts/qa-phg-p0p1-20261109.mjs
+            /scripts/qa-phg-hunt-p0p1-20261109.mjs
+            /public/game/mobility/mounts/35_kha_rha__3q_left.png
+            /public/game/mobility/mounts/36_war_kha_rha__3q_left.png
+            /public/game/companions/actors-v1/silex.png
+            /public/game/companions/actors-v1/rhazor.png
+            /public/game/warp/w01/tour.webp
+            /public/game/warp/w01/champion-ready.webp
+            /public/game/warp/w01/champion-guard.webp
+            /public/game/warp/w01/champion-lunge.webp
+            /public/game/warp/w01/champion-off-balance.webp
+            /public/game/warp/w01/manifest.json
+            /art-source/warp-w01-guet/champion-source.png
+            /art-source/warp-w01-guet/tour-source.png
+            /public/game/prologue/v72/nursery-exit.png
+            /lib/
+            /types/
+            /desktop/
+            /worker/
+            /tests/
+            /scripts/
+            /build/
+            /.openai/
+            /.github/workflows/
+            /docs/
+            /production/INVENTAIRE_BIBLE_20261122.*
+            /production/INVENTAIRE_BIBLE_20261127.*
+            /production/YAUTJA_LOTS_P0_P3_20261121.*
+            /production/YAUTJA_LOTS_P0_P3_LOT2_20261121.*
+            /public/game/xeno-prime/berceau-v1/
+            /public/audio/
+            /public/game/quatza-rij/
+            /public/game/assets/v37/tribes/v2/homeworld-darkjungle-v2--fbc392bc9618642d.webp
+            /public/game/assets/v37/tribes/v2/homeworld-forest-v2--8fdc633789dcd9c0.webp
+            /public/game/assets/v37/tribes/v2/homeworld-lava-v2--ecd85e06796799d2.webp
+            /public/game/backgrounds/ice-depth-v4.webp
+            /public/game/warp-universe/20261109-p1/185_1942_hangar_fond.png
+            /public/game/warp-universe/20261109-p1/197_1942_generatrice.png
+            /public/game/mobility/mounts/41_swamp_strider_mount.webp
+            /public/game/mobility/mounts/42_night_stalker_mount.webp
+            /public/game/mobility/mounts/43_blood_beast.webp
+            /public/game/mobility/mounts/44_elder_great_beast.webp
+            /public/game/mobility/mounts/45_bone_bison_war_mount.webp
+            /public/game/mobility/mounts/46_razorwing.webp
+            /public/game/mobility/mounts/47_cliff_leaper.webp
+            /public/game/mobility/mounts/48_burrow_wyrm_mount.webp
+            /public/game/mobility/mounts/49_ash_horn.webp
+            /public/game/mobility/mounts/50_storm_runner.webp
+            /production/YAUTJA_LOTS_P0_P3_LOT17_20261121.*
+            /production/YAUTJA_LOTS_P0_P3_LOT18_20261121.*
+            /production/YAUTJA_LOTS_P0_P3_LOT19_20261121.*
+            /production/INVENTAIRE_BIBLE_20261127.*
+            /public/game/backgrounds/volcanic-depth-v4.webp
+            /production/YAUTJA_LOTS_P0_P3_LOT16_20261121.*
+            /production/INVENTAIRE_BIBLE_20261127.*
+            /public/game/backgrounds/ocean-depth-v8.png
+            /public/game/backgrounds/ruins-depth-v8.png
+            /public/game/backgrounds/swamp-depth-v8.png
+            /public/game/homeworld/v67/ash-causeway-vista.png
+            /public/game/homeworld/v67/glass-processional-vista.png
+            /public/game/sprites/v8/ecology/cinder-12/basalt-ram-sheet.png
+            /public/game/sprites/v8/ecology/cinder-12/smoke-wyvern-sheet.png
+            /public/game/sprites/v8/ecology/naraka-delta/mire-shell-sheet.png
+            /public/game/sprites/v8/ecology/nivalis-k/snow-prowler-sheet.png
+            /public/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png
+            /public/game/sprites/v8/ecology/pelagos-m/shellback-sheet.png
+            /public/game/sprites/v8/ecology/serekh-9/burrow-snake-sheet.png
+            /public/game/assets/clan-field-20261103/
+            /public/**/*.json
+            /public/game/dialogues/v85/bible-dialogues-index.json
+            /public/game/assets/v139/rig-gauntlets/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v133/concept-masks/
+            /public/game/assets/v133/decals/decal-atlas.webp
+            /public/game/sprites/v62/heads/
+            /public/game/sprites/v62/masks/
+            /public/game/homeworld/v56/
+            /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+            /public/game/assets/v134/
+            /public/game/assets/v135/
+            /public/game/assets/v136/
+            /public/game/p0-sprites-20261113/
+            /production/CLAN_WAR_HERO_GAMECLIENT_20261202.fixture.json
+            /production/CLAN_WAR_SPRITES_20261202.pit-audit.jsonwarp/
+            /public/game/warp-universe/20261109/
+            /public/game/warp/w02/
+            /public/game/prologue/v47/
+            /public/audio/sfx/ceremony-rack/threshold-metal.wav
+            /public/game/assets/v15/trophies/trophy-cryostalker.webp
+            /public/game/assets/v15/trophies/trophy-ruins-ancient-guardian.webp
+            /public/game/assets/v15/trophies/trophy-vey.webp
+            /public/game/assets/v2/environments/jungle/climbables/vine-ladder.webp
+            /public/game/backgrounds/swamp-depth-v8.png
+            /public/game/homeworld/v70/temple-modules.png
+            /public/game/planets/earth/ne_110m_land.geojson
+            /public/game/prologue/v47/detached-blade.png
+            /public/game/props/v4/root-platform.png
+            /public/game/props/v4/ruin-platform.png
+            /public/game/props/v4/tree-trunk.png
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/sprites/v4/rifle-soldier.png
+            /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+            /public/game/xeno-prime/berceau-v1/sprites/props_effets/100_trophee_couronne_socle.png
+            /public/game/xeno-prime/berceau-v1/sprites/ruche/025_oeuf_ferme.png
+            /public/game/youth/v48/camp.png
+            /public/game/youth/v48/dojo.png
+            /public/game/youth/v48/mentor-left.png
+            /public/game/youth/v48/mentor-right.png
+            /public/game/youth/v48/props.png
+            /public/game/youth/v48/quarters.png
+            /public/game/youth/v48/unblooded-left.png
+            /public/game/youth/v48/unblooded-right.png
+            /public/game/youth/v49/desert-clues.png
+            /public/game/youth/v49/desert.png
+            /public/game/youth/v52/grazer-native.png
+            /public/game/youth/v53/cage-background.png
+            /public/game/youth/v53/cage-floor.png
+            /public/game/youth/v53/cage-structure.png
+            /public/game/youth/v53/fosse-insignia.png
+            /public/game/youth/v53/novice-left.png
+            /public/game/youth/v53/novice-right.png
+            /content/the-pit/
+            /public/game/review/the-pit/
+            /art-source/the-pit/
+            /production/qa/evidence/isles-v1-20261123/
+            /public/game/clan-ship/interiors/trophees-v1.webp
+            /public/game/warp-universe/20261109-p1/193_japon_cloche_bonsho.png
+            /public/game/warp-universe/20261109-p1/194_caraibes_chaloupe.png
+            /public/game/homeworld/v77/lava-transit-skiff.png
+            /public/game/homeworld/v77/fauna/yautja-horse-corrected.png
+            /public/game/homeworld/v64/clan-shuttle.png
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/
+            /public/audio/manifest.json
+            /public/audio/sfx/ceremony-cohort-response/cohort-response.wav
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-omoplate-vegetalisee.webp
+            /public/game/homeworld/v72/civilian-roles-atlas.png
+            /public/game/homeworld/v84/npcs/apprentice/11.png
+            /public/game/homeworld/v84/npcs/apprentice/17.png
+            /public/game/homeworld/v84/npcs/instructor/03.png
+            /public/game/imports/v85/library/99d1175afdb9d368692c902b138a462bb6db44908986cfafa8193c610e78594d.png
+            /public/audio/CREDITS.md
+            /public/audio/ambience/ceremony-brazier/embers.wav
+            /public/audio/music/ceremony-m006/mus-06-clan-ceremonie.ogg
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-nucale-ferrique.webp
+            /public/game/homeworld/v64/props-atlas.png
+            /public/game/xeno-prime/berceau-v1/sprites/personnages/059_matriarche_intacte.png
+            /public/game/sprites/v60/pit-arenas/arena-186-snow-hunt/p0-depth.png
+            /public/game/warp-universe/20261109-p1/191_viking_treuil.png
+            /public/game/homeworld/v84/npcs/rite-keeper/10.png
+            /public/game/companions/actors-v1/breche.png
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/mobility/v1/08_sand_skimmer__3q_left.png
+            /public/game/mobility/mounts/37_forest_stalker_mount__3q_left.png
+            /public/game/mobility/mounts/38_sand_mauler__3q_left.png
+            /public/game/mobility/mounts/39_stoneback__3q_left.png
+            /public/game/mobility/mounts/40_ice_fang__3q_left.png
+            /public/game/user-pack/v56/cutouts/companion-01.png
+            /public/game/user-pack/v56/cutouts/companion-02.png
+            /public/game/user-pack/v56/cutouts/companion-03.png
+            /public/game/user-pack/v56/cutouts/companion-04.png
+            /public/game/user-pack/v56/cutouts/companion-05.png
+            /public/game/user-pack/v56/cutouts/companion-06.png
+            /public/game/user-pack/v56/cutouts/companion-07.png
+            /public/game/user-pack/v56/cutouts/companion-08.png
+            /public/game/user-pack/v56/cutouts/companion-09.png
+            /public/game/user-pack/v56/cutouts/companion-10.png
+            /public/game/user-pack/v56/cutouts/preddog.png
+            /public/game/homeworld/v68/
+            /public/game/homeworld/v69/
+            /public/game/homeworld/v84/npcs/apprentice/13.png
+            /public/game/homeworld/v84/npcs/apprentice/14.png
+            /public/game/homeworld/v84/npcs/apprentice/15.png
+            /public/game/homeworld/v84/npcs/apprentice/16.png
+            /public/game/homeworld/v84/npcs/archivist/05.png
+            /public/game/homeworld/v84/npcs/archivist/06.png
+            /public/game/homeworld/v84/npcs/archivist/07.png
+            /public/game/homeworld/v84/npcs/artisan/08.png
+            /public/game/homeworld/v84/npcs/artisan/09.png
+            /public/game/homeworld/v84/npcs/artisan/10.png
+            /public/game/homeworld/v84/npcs/guard/01.png
+            /public/game/homeworld/v84/npcs/guard/02.png
+            /public/game/homeworld/v84/npcs/guard/03.png
+            /public/game/homeworld/v84/npcs/guard/04.png
+            /public/game/homeworld/v84/npcs/guide/18.png
+            /public/game/homeworld/v84/npcs/healer/15.png
+            /public/game/homeworld/v84/npcs/hunter/18.png
+            /public/game/homeworld/v84/npcs/hunter/19.png
+            /public/game/homeworld/v84/npcs/instructor/09.png
+            /public/game/homeworld/v84/npcs/instructor/10.png
+            /public/game/homeworld/v84/npcs/porter/08.png
+            /public/game/homeworld/v84/npcs/porter/09.png
+            /public/game/homeworld/v84/npcs/porter/10.png
+            /public/game/homeworld/v84/npcs/porter/11.png
+            /public/game/homeworld/v84/npcs/resident/08.png
+            /public/game/homeworld/v84/npcs/resident/09.png
+            /public/game/homeworld/v84/npcs/resident/10.png
+            /public/game/homeworld/v84/npcs/resident/11.png
+            /public/game/homeworld/v84/npcs/resident/12.png
+            /public/game/homeworld/v84/npcs/resident/13.png
+            /public/game/homeworld/v109/archive-plaque-atlas-v109.png
+            /public/game/homeworld/v111/archivist-conversation/explain.png
+            /public/game/homeworld/v111/archivist-conversation/indicate.png
+            /public/game/homeworld/v111/archivist-conversation/listen.png
+            /public/game/homeworld/v111/archivist-conversation/return.png
+            /public/game/homeworld/v64/house-c-ribbed.png
+            /public/game/homeworld/v64/interior-panels.png
+            /public/game/homeworld/v64/landing-pad.png
+            /public/game/homeworld/v64/pavement.png
+            /public/game/homeworld/v71/cinder-ground.png
+            /public/game/homeworld/v71/outskirts-kit.png
+            /public/game/homeworld/v72/civic-furniture-kit.png
+            /public/game/homeworld/v72/civic-identity-atlas.png
+            /public/game/homeworld/v72/civic-specialists-spaced-atlas.png
+            /public/game/homeworld/v74/01-chief-artisan-walk-corrected.png
+            /public/game/homeworld/v74/01-chief-artisan-walk-final.png
+            /public/game/homeworld/v74/02-healer-archivist-walk-spaced.png
+            /public/game/homeworld/v74/03-guard-courier-walk-spaced-left-fixed.png
+            /public/game/homeworld/v74/04-instructor-apprentice-walk.png
+            /public/game/homeworld/v74/05-dock-forge-walk-spaced.png
+            /public/game/homeworld/v74/06-witness-herald-walk.png
+            /public/game/homeworld/v74/07-arena-rite-walk.png
+            /public/game/homeworld/v75/architecture/
+            /public/game/homeworld/v76/architecture/convoy-store.png
+            /public/game/homeworld/v76/architecture/convoy-workshop.png
+            /public/game/homeworld/v76/architecture/dock-control.png
+            /public/game/homeworld/v76/architecture/rampart-watch.png
+            /public/game/homeworld/v76/architecture/rite-sanctum.png
+            /public/game/homeworld/v76/architecture/trophy-mausoleum.png
+            /public/game/homeworld/v76/interior/bench-left.png
+            /public/game/homeworld/v76/interior/chest-diagonal.png
+            /public/game/homeworld/v76/interior/rack-lateral.png
+            /public/game/homeworld/v76/interior/worktable-right.png
+            /public/game/homeworld/v76/logistics-container-rack-native.png
+            /public/game/homeworld/v76/merchant-canopy-diagonal-native.png
+            /public/game/homeworld/v76/mineral-planter-left-native.png
+            /public/game/homeworld/v76/terrace-bench-right-native.png
+            /public/game/homeworld/v77/council-stair-native.png
+            /public/game/homeworld/v77/lava-warrior-left.png
+            /public/game/homeworld/v77/lava-warrior-right.png
+            /public/game/homeworld/v78/archive-shelf-right.png
+            /public/game/homeworld/v78/civic-water-cistern-right.png
+            /public/game/homeworld/v78/clan-common-table-left.png
+            /public/game/homeworld/v78/forge-workstation-left.png
+            /public/game/homeworld/v78/market-stall-right.png
+            /public/game/homeworld/v78/port-cargo-sorting-cart.png
+            /public/game/homeworld/v78/terrace-retaining-front.png
+            /public/game/homeworld/v80/amber-lamp-post.png
+            /public/game/homeworld/v80/bench-left.png
+            /public/game/homeworld/v80/clan-banner-standard.png
+            /public/game/homeworld/v80/clan-lectern-right.png
+            /public/game/homeworld/v80/corner-wall-left.png
+            /public/game/homeworld/v80/maintenance-rack.png
+            /public/game/homeworld/v80/mineral-basin-right.png
+            /public/game/homeworld/v80/sealed-cargo-case-left.png
+            /public/game/homeworld/v81/basalt-city-foundation.png
+            /public/game/homeworld/v81/clan-residence-left.png
+            /public/game/homeworld/v81/council-hall-left.png
+            /public/game/homeworld/v81/distant-city-terraces.png
+            /public/game/homeworld/v81/industrial-residence-right.png
+            /public/game/homeworld/v81/paving-civic.png
+            /public/game/homeworld/v81/paving-council.png
+            /public/game/homeworld/v81/paving-undercity.png
+            /public/game/homeworld/v81/prime-sky.png
+            /public/game/homeworld/v81/royal-pyramid-front.png
+            /public/game/homeworld/v81/spaceport-gantry.png
+            /public/game/homeworld/v82/acropolis-stair.png
+            /public/game/homeworld/v82/clan-lift-cabin.png
+            /public/game/homeworld/v82/clan-lift-gantry-adult.png
+            /public/game/homeworld/v82/diagonal-service-ramp.png
+            /public/game/homeworld/v82/industrial-distant-quarter.png
+            /public/game/homeworld/v82/industrial-ramp.png
+            /public/game/homeworld/v82/lower-gallery-stair.png
+            /public/game/homeworld/v82/port-distant-quarter.png
+            /public/game/homeworld/v83/basalt-planter-left.png
+            /public/game/homeworld/v83/cargo-rack-right.png
+            /public/game/homeworld/v83/clan-waymarker-right.png
+            /public/game/homeworld/v83/forge-bench-right.png
+            /public/game/homeworld/v83/merchant-counter-left.png
+            /public/game/homeworld/v84/care-cabinet-left.png
+            /public/game/homeworld/v84/maintenance-console-right.png
+            /public/game/homeworld/v84/npcs/forge-master/19.png
+            /public/game/homeworld/v84/ritual-brazier-right.png
+            /public/game/homeworld/v84/training-rack-left.png
+            /public/game/homeworld/v74/youth/unblooded-n.png
+            /public/game/homeworld/v74/youth/unblooded-ne.png
+            /public/game/homeworld/v74/youth/unblooded-e.png
+            /public/game/homeworld/v74/youth/unblooded-se.png
+            /public/game/homeworld/v74/youth/unblooded-s.png
+            /public/game/homeworld/v74/youth/unblooded-sw.png
+            /public/game/homeworld/v74/youth/unblooded-w.png
+            /public/game/homeworld/v74/youth/unblooded-nw.png
+            /public/game/homeworld/v74/youth/unblooded-n-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-ne-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-e-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-se-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-s-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-sw-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-w-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-nw-opposite.png
+            /public/game/homeworld/v75/architecture/convoy-workshop.png
+            /public/game/homeworld/v75/architecture/dock-control.png
+            /public/game/homeworld/v75/architecture/rite-sanctum.png
+            /public/game/homeworld/v75/architecture/trophy-mausoleum.png
+            /public/game/homeworld/v75/architecture/rampart-watch.png
+            /public/game/homeworld/v75/architecture/convoy-store.png
+            /public/game/warp-universe/20261109-p1/179_viking_halle_fond.png
+            /public/game/homeworld/v84/npcs/chief/16.png
+            /public/game/homeworld/v84/npcs/instructor/18.png
+            /public/game/assets/v19/biome-decor/volcano/orn/orn-fallen-hunter-marker-01-single.webp
+            /public/game/assets/v19/biome-decor/volcano/orn/orn-profaned-trophy-rack-04-fallen.webp
+            /art-source/v19/biome-decor/batches/2026-08-31-volcano-01/manifest.json
+            /public/game/p0-sprites-20261113/
+
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Materialize exact official runtime inputs and install locked dependencies
+        id: install
+        run: |
+          node scripts/materialize-asset-raccords-20261120.mjs runtime
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const rows=JSON.parse(fs.readFileSync('app/game/systems/mobility/source-art-20261202.json','utf8')).entries.filter(entry=>entry.eligible);
+          assert.equal(rows.length,38);
+          const paths=[...new Set(rows.map(entry=>'public'+entry.src))];
+          assert(paths.every(file=>/^public\/game\/[A-Za-z0-9._/-]+$/.test(file)&&!file.split('/').includes('..')));
+          execFileSync('git',['sparse-checkout','add','--stdin'],{input:paths.map(file=>'/'+file).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
+          for(const row of rows){
+            const file='public'+row.src,bytes=fs.readFileSync(file);
+            const blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+            assert.equal(blob,execFileSync('git',['rev-parse','HEAD:'+file],{encoding:'utf8'}).trim(),file);
+            assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256,file);
+          }
+          console.log(JSON.stringify({eligibleMobilitySources:rows.length,files:paths.length,sourceBytesVerified:true,artApproval:false}));
+          NODE
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Read the installed Next client-component guide
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const root='node_modules/next/dist/docs';
+          if(!fs.existsSync(root)){console.log(JSON.stringify({installedNextDocs:false,reason:'Directory absent from installed package'}));process.exit(0);}
+          const files=[];
+          function walk(directory){for(const entry of fs.readdirSync(directory,{withFileTypes:true})){const file=path.join(directory,entry.name);if(entry.isDirectory())walk(file);else files.push(file);}}
+          walk(root);
+          const chosen=files.filter(file=>/use-client\.(?:md|mdx)$/.test(file)).sort()[0]??files.filter(file=>/client-components?\.(?:md|mdx)$/.test(file)).sort()[0];
+          console.log(JSON.stringify({installedNextDocs:true,files:files.length,selectedGuide:chosen??null,candidates:files.filter(file=>/client|server-components/i.test(file)).slice(0,20)}));
+          if(chosen)console.log(fs.readFileSync(chosen,'utf8').slice(0,24000));
+          NODE
+      - name: Record candidate identity and exact native P0 images
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:12*1024*1024}).trim();
+          assert.equal(git(['rev-parse','HEAD']),'790a527257482179c157e15f0453bb028dcaacc6');
+          const entries=git(['ls-tree','-r','-z','HEAD','--','public/game/p0-sprites-20261113/']).split('\0').filter(Boolean).map(line=>{
+            const at=line.indexOf('\t'),header=line.slice(0,at),file=line.slice(at+1);
+            assert.match(header,/^100644 blob [a-f0-9]{40}$/);const bytes=fs.readFileSync(file);
+            const blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+            assert.equal(blob,header.split(' ')[2],file);
+            return {path:file,bytes:bytes.length,gitBlob:blob,sha256:createHash('sha256').update(bytes).digest('hex')};
+          });
+          fs.mkdirSync('outputs/clan-war-baseline',{recursive:true});
+          fs.writeFileSync('outputs/clan-war-baseline/native-p0-inputs.json',JSON.stringify({sourceCommit:'790a527257482179c157e15f0453bb028dcaacc6',sourceAppTree:git(['rev-parse','HEAD:app']),scope:'Existing P0 sprite bytes prepared for future pixel/browser checks; no new art review or browser execution claimed',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),entries},null,2)+'\n');
+          console.log(JSON.stringify({sourceCommit:'790a527257482179c157e15f0453bb028dcaacc6',files:entries.length,bytes:entries.reduce((n,x)=>n+x.bytes,0),nativeBytesVerified:true,browserExecuted:false}));
+          NODE
+      - name: Targeted core baseline, added gameplay and native pixel regressions
+        id: node
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {execFileSync,spawnSync} from 'node:child_process';
+          const selected=["tests/active-hunt-ownership.test.mjs","tests/active-hunt-save.test.mjs","tests/game-client-active-hunt.test.mjs","tests/held-direction-v94.test.mjs","tests/hunt-exploration-save-runtime.test.mjs","tests/hunt-input-runtime.test.mjs","tests/native-image-preload-v94.test.mjs","tests/page-activity-v94.test.mjs","tests/sound-lifecycle.test.mjs","tests/clan-war-assault-replay-v115.test.mjs","tests/clan-war-assault-special-v117.test.mjs","tests/clan-war-assault-v106.test.mjs","tests/clan-war-debrief-v144.test.mjs","tests/clan-war-due-events-v151.test.mjs","tests/clan-war-four-modes-pr55-v144.test.mjs","tests/clan-war-four-modes-pr57-v144.test.mjs","tests/clan-war-four-modes-v135.test.mjs","tests/clan-war-four-modes-v136.test.mjs","tests/clan-war-four-modes-v137.test.mjs","tests/clan-war-four-modes-v138.test.mjs","tests/clan-war-four-modes-v139.test.mjs","tests/clan-war-four-modes-v140.test.mjs","tests/clan-war-four-modes-v141.test.mjs","tests/clan-war-four-modes-v142.test.mjs","tests/clan-war-four-modes-v143.test.mjs","tests/clan-war-four-modes-v144.test.mjs","tests/clan-war-four-modes-v145.test.mjs","tests/clan-war-four-modes-v147.test.mjs","tests/clan-war-medical-v116.test.mjs","tests/clan-war-mission-modes-v114.test.mjs","tests/clan-war-multitab-v144.test.mjs","tests/clan-war-operation-cross-mode-v115.test.mjs","tests/clan-war-operations-archive.test.mjs","tests/clan-war-operations-v115.test.mjs","tests/clan-war-outer-inspection-reconcile.test.mjs","tests/clan-war-outer-pace-reconcile.test.mjs","tests/clan-war-proof-sync-v145.test.mjs","tests/clan-war-provenance-gate-v152.test.mjs","tests/clan-war-recruitment-v115.test.mjs","tests/clan-war-rts-circuit-v120.test.mjs","tests/clan-war-rts-rally-v134.test.mjs","tests/clan-war-rts-report-log-v123.test.mjs","tests/clan-war-rts-source-scenarios-v119.test.mjs","tests/clan-war-rts-squads-v133.test.mjs","tests/clan-war-rts-web-lock-v152.test.mjs","tests/clan-war-rts24-source-v129.test.mjs","tests/clan-war-session-v85.test.mjs","tests/clan-war-source-consolidation-v147.test.mjs","tests/clan-war-source-reconciliation-v147.test.mjs","tests/clan-war-stealth-last-contact.test.mjs","tests/clan-war-stealth-perception.test.mjs","tests/clan-war-stealth-reconciliation.test.mjs","tests/clan-war-summary-keyboard-20261120.test.mjs","tests/clan-war-tactical-nav-v118.test.mjs","tests/clan-war-tactical-runtime-v115.test.mjs","tests/clan-war-terrain-v116.test.mjs","tests/clan-war-turn-gate-v143.test.mjs","tests/clan-war-v115-multitab-v148.test.mjs","tests/clan-war-v115-multitab-v151.test.mjs","tests/clan-field-pack-20261103.test.mjs","tests/clan-war-native-field-art-20261202.test.mjs","tests/clan-war-assault-arrivals-and-contact.test.mjs","tests/clan-war-unit-sprites.test.mjs","tests/clan-war-rts-group-orders.test.mjs","tests/clan-war-outer-causal-briefing-20261202.test.mjs","tests/mobility-source-art-20261202.test.mjs"];
+          const added=execFileSync('git',['diff','--diff-filter=A','--name-only','0a56eb56ed0a59a531c86ce228523ef9488e6b88','HEAD','--','tests'],{encoding:'utf8'}).trim().split('\n').filter(file=>/^tests\/.*\.test\.(mjs|ts)$/.test(file));
+          const files=[...new Set([...selected,...added])].sort();
+          for(const required of ['tests/clan-war-hero-action-v116.test.mjs','tests/export-clan-war-integration-20261202.test.mjs'])if(!files.includes(required))files.push(required);
+          fs.mkdirSync('outputs/qa-clan-war-final-20261202',{recursive:true});
+          const args=['--experimental-strip-types','--test','--test-concurrency=1',...files];
+          fs.writeFileSync('outputs/qa-clan-war-final-20261202/test-selection.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,files,command:[process.execPath,...args]},null,2)+'\n');
+          const result=spawnSync(process.execPath,args,{stdio:'inherit'});
+          fs.writeFileSync('outputs/qa-clan-war-final-20261202/node-result.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,status:result.status===0?'PASS':'FAIL',exitCode:result.status,signal:result.signal,files:files.length,command:[process.execPath,...args]},null,2)+'\n');
+          if(result.error)throw result.error;
+          process.exitCode=result.status??1;
+          NODE
+      - name: Reuse the installed browser or install locked Playwright Chromium
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          candidate_chrome=$(command -v google-chrome || command -v chromium || true)
+          if [ -z "$candidate_chrome" ]; then
+            node node_modules/playwright-core/cli.js install --with-deps chromium
+            candidate_chrome=$(node --input-type=module -e "import {chromium} from 'playwright-core';process.stdout.write(chromium.executablePath())")
+          fi
+          test -x "$candidate_chrome"
+          {
+            echo "AUDIT_CHROME_EXECUTABLE=$candidate_chrome"
+            echo "CHROMIUM_EXECUTABLE=$candidate_chrome"
+            echo "CHROMIUM_PATH=$candidate_chrome"
+          } >> "$GITHUB_ENV"
+      - name: Check changed production and active QA files with ESLint
+        id: lint
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          const files=execFileSync('git',['diff','--name-only','0a56eb56ed0a59a531c86ce228523ef9488e6b88','HEAD','--','app','scripts','tests'],{encoding:'utf8'}).trim().split('\n').filter(file=>/\.(ts|tsx|mjs)$/.test(file));
+          console.log(JSON.stringify({files:files.length}));
+          if(files.length)execFileSync('node_modules/.bin/eslint',files,{stdio:'inherit'});
+          NODE
+      - name: Native integrated components, gallery, actual archive and browser controls
+        id: combined
+        if: always() && steps.install.outcome == 'success'
+        run: node scripts/qa-clan-war-integration-20261202.mjs
+      - name: Original four-mode persistence with native public images
+        id: legacy147
+        if: always() && steps.install.outcome == 'success'
+        run: node scripts/qa-clan-war-four-modes-v147.mjs
+      - name: Original two-tab archive and due events with native public images
+        id: legacy151
+        if: always() && steps.install.outcome == 'success'
+        run: node scripts/qa-clan-war-v115-multitab-v151.mjs
+      - name: Original real-time RTS two-tab lock with native public images
+        id: legacy152
+        if: always() && steps.install.outcome == 'success'
+        run: node scripts/qa-clan-war-rts-two-tabs-v152.mjs
+      - name: Native grouped RTS component on desktop and touch
+        id: rtsgroup
+        if: always() && steps.install.outcome == 'success'
+        run: node scripts/qa-clan-war-rts-group-orders-20261202.mjs
+      - name: Real mobility garage and existing source-art campaign writer fixture
+        id: mobility
+        if: always() && steps.install.outcome == 'success'
+        run: node scripts/qa-mobility-source-art-20261202.mjs
+      - name: Actual native HuntCanvas entry, controls, host pause and same-run resume
+        id: hero
+        if: always() && steps.install.outcome == 'success'
+        run: node scripts/qa-clan-war-hero-v116.mjs
+      - name: Materialize exact native inputs actually requested by the browser recipes
+        id: hydrate
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const source=process.env.SOURCE_COMMIT;
+          const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+          const reports=['outputs/qa-clan-war-integration-20261202/report.json','outputs/qa-clan-war-hero-v116/report.json','outputs/qa-mobility-source-art-20261202/report.json'];
+          const rows=new Map();
+          for(const reportPath of reports){
+            if(!fs.existsSync(reportPath))continue;
+            const report=JSON.parse(fs.readFileSync(reportPath,'utf8'));
+            assert.equal(report.sourceCommit,source,reportPath);
+            for(const row of report.servedNativeAssets??[]){
+              const file=row.path;
+              assert(typeof file==='string'&&/^public\/[A-Za-z0-9._/-]+$/.test(file)&&!file.split('/').includes('..'),String(file));
+              const line=execFileSync('git',['ls-tree','HEAD','--',file],{encoding:'utf8'}).trim();
+              const match=/^100644 blob ([a-f0-9]{40})\t(.+)$/.exec(line);assert(match&&match[2]===file,file);
+              if(!fs.existsSync(file)){
+                const bytes=execFileSync('git',['show','HEAD:'+file],{maxBuffer:96*1024*1024});
+                fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes);
+              }
+              const stat=fs.lstatSync(file);assert(stat.isFile()&&!stat.isSymbolicLink(),file);
+              const bytes=fs.readFileSync(file);
+              const gitBlob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+              assert.equal(gitBlob,match[1],file);assert.equal(sha(bytes),row.sha256,file);
+              if(row.bytes!==undefined)assert.equal(bytes.length,row.bytes,file);
+              rows.set(file,{path:file,bytes:bytes.length,gitBlob,sha256:sha(bytes)});
+            }
+          }
+          fs.mkdirSync('outputs/qa-clan-war-final-20261202',{recursive:true});
+          fs.writeFileSync('outputs/qa-clan-war-final-20261202/native-served-inputs.json',JSON.stringify({sourceCommit:source,sourceAppTree:execFileSync('git',['rev-parse','HEAD:app'],{encoding:'utf8'}).trim(),entries:[...rows.values()].sort((a,b)=>a.path.localeCompare(b.path)),scope:'Exact committed native inputs requested by real browser recipes; no generated substitution.'},null,2)+'\n');
+          console.log(JSON.stringify({nativeInputFiles:rows.size,status:'EXACT_GIT_BYTES_MOUNTED'}));
+          NODE
+      - name: Typecheck the current clan-war integration
+        id: typecheck
+        if: always() && steps.install.outcome == 'success'
+        run: node node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v147.json
+      - name: Production Next build of the immutable candidate
+        id: build
+        if: success() || failure()
+        run: node scripts/build-production-v94.mjs
+      - name: Actual Next production GameClient ownership, native action and durable exit
+        id: gameclient
+        if: always() && steps.build.outcome == 'success' && steps.hydrate.outcome == 'success'
+        run: node scripts/qa-clan-war-hero-gameclient-20261202.mjs
+      - name: Freeze the bounded runtime and all actual qualification recipe inputs
+        id: freeze
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          mkdir -p outputs/qa-clan-war-final-20261202
+          cat > outputs/qa-clan-war-final-20261202/verify-runtime.mjs <<'RUNTIME'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const directory='outputs/qa-clan-war-final-20261202';
+          const target=directory+'/runtime-inputs.json';
+          const sourceCommit=process.env.SOURCE_COMMIT;
+          const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:24*1024*1024}).trim();
+          assert.equal(git(['rev-parse','HEAD']),sourceCommit);
+          const selected=JSON.parse(fs.readFileSync(directory+'/test-selection.json','utf8')).files;
+          const entries=[];
+          function visit(file){
+           if(!fs.existsSync(file))return;
+           const stat=fs.lstatSync(file);assert(!stat.isSymbolicLink(),'No runtime symlink: '+file);
+           if(stat.isDirectory()){for(const name of fs.readdirSync(file).sort())visit(path.posix.join(file,name));return;}
+           assert(stat.isFile(),file);
+           const bytes=fs.readFileSync(file);
+           entries.push({path:file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+          }
+          for(const file of ['app','types','scripts','content','build','.openai','public','package.json','package-lock.json','next.config.ts','next.config.mjs','tsconfig.json','tsconfig.clan-war-v147.json','eslint.config.mjs',...selected])visit(file);
+          const rows=[...new Map(entries.map(row=>[row.path,row])).values()].sort((a,b)=>a.path.localeCompare(b.path));
+          const snapshot={schema:'yautja.clan-war-runtime-freeze.v1',sourceCommit,sourceAppTree:git(['rev-parse','HEAD:app']),scope:'All physically mounted application, public runtime, recipe and selected-test inputs; sparse checkout omissions are not claimed. Original materializer and native Git-byte receipts remain separate.',files:rows.length,bytes:rows.reduce((sum,row)=>sum+row.bytes,0),entries:rows};
+          const encoded=JSON.stringify(snapshot,null,2)+'\n';
+          if(process.argv[2]==='--write')fs.writeFileSync(target,encoded);
+          else{assert.equal(process.argv[2],'--check');assert.equal(fs.readFileSync(target,'utf8'),encoded,'Runtime or recipe bytes changed after freeze');}
+          console.log(JSON.stringify({status:process.argv[2]==='--write'?'SNAPSHOT_WRITTEN':'PASS',files:rows.length,bytes:snapshot.bytes,sha256:createHash('sha256').update(encoded).digest('hex')}));
+          RUNTIME
+          node outputs/qa-clan-war-final-20261202/verify-runtime.mjs --write
+          node outputs/qa-clan-war-final-20261202/verify-runtime.mjs --check
+      - name: Record actual command outcomes and source-pinned evidence manifest
+        id: manifest
+        if: always() && steps.install.outcome == 'success'
+        env:
+          RESULT_node: ${{ steps.node.outcome }}
+          RESULT_lint: ${{ steps.lint.outcome }}
+          RESULT_combined: ${{ steps.combined.outcome }}
+          RESULT_legacy147: ${{ steps.legacy147.outcome }}
+          RESULT_legacy151: ${{ steps.legacy151.outcome }}
+          RESULT_legacy152: ${{ steps.legacy152.outcome }}
+          RESULT_rtsgroup: ${{ steps.rtsgroup.outcome }}
+          RESULT_mobility: ${{ steps.mobility.outcome }}
+          RESULT_hero: ${{ steps.hero.outcome }}
+          RESULT_hydrate: ${{ steps.hydrate.outcome }}
+          RESULT_typecheck: ${{ steps.typecheck.outcome }}
+          RESULT_build: ${{ steps.build.outcome }}
+          RESULT_gameclient: ${{ steps.gameclient.outcome }}
+          RESULT_freeze: ${{ steps.freeze.outcome }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const directory='outputs/qa-clan-war-final-20261202';
+          fs.mkdirSync(directory,{recursive:true});
+          const sourceCommit=process.env.SOURCE_COMMIT;
+          assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceCommit);
+          const sourceAppTree=execFileSync('git',['rev-parse','HEAD:app'],{encoding:'utf8'}).trim();
+          const definitions=[["node","Selected baseline, gameplay, native-input and exporter Node suites","<actual node-result command>"],["lint","Changed production and qualification recipes ESLint","node_modules/.bin/eslint <git diff files in app/scripts/tests>"],["combined","Integrated four-mode UI and native source-art browser","node scripts/qa-clan-war-integration-20261202.mjs"],["legacy147","Original four-mode persistence browser","node scripts/qa-clan-war-four-modes-v147.mjs"],["legacy151","Actual two-tab archive and due-events browser","node scripts/qa-clan-war-v115-multitab-v151.mjs"],["legacy152","Actual RTS two-tab Web Lock browser","node scripts/qa-clan-war-rts-two-tabs-v152.mjs"],["rtsgroup","Grouped native RTS component desktop and touch","node scripts/qa-clan-war-rts-group-orders-20261202.mjs"],["mobility","Mobility source-art browser and existing campaign writer","node scripts/qa-mobility-source-art-20261202.mjs"],["hero","Native HuntCanvas entry, controls, suspension and same-run resume","node scripts/qa-clan-war-hero-v116.mjs"],["hydrate","Real requested native inputs match committed Git bytes","inline hydrate requested native Git blobs, SHA1 and SHA256"],["typecheck","Current clan-war TypeScript project","node node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v147.json"],["build","Actual Next production build and TypeScript","node scripts/build-production-v94.mjs"],["gameclient","Actual Next GameClient input ownership and safe durable exit","node scripts/qa-clan-war-hero-gameclient-20261202.mjs"],["freeze","Mounted source and actual runtime input freeze","node outputs/qa-clan-war-final-20261202/verify-runtime.mjs --write && --check"]];
+          const nodeFile=directory+'/node-result.json';
+          const nodeResult=fs.existsSync(nodeFile)?JSON.parse(fs.readFileSync(nodeFile,'utf8')):null;
+          const checks=definitions.map(([id,name,command])=>{
+            const outcome=process.env['RESULT_'+id];
+            return {id,name,status:outcome==='success'?'PASS':outcome==='failure'?'FAIL':'PENDING',outcome:outcome??'missing',command:id==='node'&&nodeResult?nodeResult.command.join(' '):command};
+          });
+          const errors=checks.filter(check=>check.status!=='PASS').map(check=>check.name+': '+check.outcome);
+          const qualification={schema:'yautja.clan-war-integration-qualification.v1',sourceCommit,sourceAppTree,status:errors.length?'FAIL':'PASS',scope:'Only the listed commands and actual local browser scenarios. Node settlement uses explicitly synthetic results. No native full-mission victory, remote multiplayer, physical controller or human art approval is claimed.',checks,errors,nativeCompletionQualified:false,remoteMultiplayerTested:false};
+          const qualificationPath=directory+'/qualification.json';
+          fs.writeFileSync(qualificationPath,JSON.stringify(qualification,null,2)+'\n');
+          const definitionsReports=[
+            ['combined','combined-browser-v1','outputs/qa-clan-war-integration-20261202/report.json'],
+            ['hero','hero-browser-v116','outputs/qa-clan-war-hero-v116/report.json'],
+            ['mobility','mobility-browser-20261202','outputs/qa-mobility-source-art-20261202/report.json'],
+            ['qualification','qualification-v1',qualificationPath]
+          ];
+          const reports=[],missingReports=[];
+          for(const [id,kind,file] of definitionsReports){
+            if(!fs.existsSync(file)){missingReports.push({id,path:file,status:'PENDING'});continue;}
+            const bytes=fs.readFileSync(file),report=JSON.parse(bytes.toString('utf8'));
+            assert.equal(report.sourceCommit,sourceCommit,file);
+            if(id==='combined'||id==='hero')assert.equal(report.sourceAppTree,sourceAppTree,file);
+            reports.push({id,kind,path:file,sha256:createHash('sha256').update(bytes).digest('hex')});
+          }
+          const manifest={schema:'yautja.clan-war-integration-evidence.v1',sourceCommit,sourceAppTree,reports,missingReports,links:[{label:'Actual final qualification run',url:'https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID}]};
+          fs.writeFileSync('outputs/clan-war-evidence-manifest.json',JSON.stringify(manifest,null,2)+'\n');
+          console.log(JSON.stringify({sourceCommit,qualification:qualification.status,checks:checks.length,reports:reports.length,missingReports:missingReports.length}));
+          NODE
+      - name: Generate the evidence-backed seven-sheet workbook and verify reproducibility
+        id: workbook
+        if: always() && steps.install.outcome == 'success' && steps.manifest.outcome == 'success'
+        run: |
+          python -m pip install --disable-pip-version-check openpyxl==3.1.5
+          node scripts/export-clan-war-integration-20261202.mjs --source-commit "$CLAN_WAR_SOURCE_COMMIT" --evidence outputs/clan-war-evidence-manifest.json --require-mounted
+          python scripts/build-clan-war-workbook-20261202.py --input production/CLAN_WAR_SPRITES_20261202.json
+          node scripts/export-clan-war-integration-20261202.mjs --source-commit "$CLAN_WAR_SOURCE_COMMIT" --evidence outputs/clan-war-evidence-manifest.json --require-mounted --check
+          python scripts/build-clan-war-workbook-20261202.py --input production/CLAN_WAR_SPRITES_20261202.json --check
+          node outputs/qa-clan-war-final-20261202/verify-runtime.mjs --check
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const directory='outputs/qa-clan-war-final-20261202',entries=[];
+          const sources=[
+            ...['json','csv','xlsx'].map(extension=>'production/CLAN_WAR_SPRITES_20261202.'+extension),
+            'app/game/data/clanWarUnitSprites.json','app/game/data/clanWarFieldArt.json',
+            'app/game/systems/mobility/source-art-20261202.json',
+            'production/CLAN_WAR_HERO_GAMECLIENT_20261202.fixture.json'
+          ];
+          if(fs.existsSync('production/CLAN_WAR_SPRITES_20261202.pit-audit.json'))sources.push('production/CLAN_WAR_SPRITES_20261202.pit-audit.json');
+          for(const file of sources){
+            assert(fs.existsSync(file),file);const bytes=fs.readFileSync(file);
+            const destination=directory+'/'+path.basename(file);fs.copyFileSync(file,destination);
+            entries.push({sourcePath:file,path:destination,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+          }
+          fs.mkdirSync(directory+'/recipes',{recursive:true});
+          for(const file of [
+            'scripts/qa-clan-war-integration-20261202.mjs','scripts/qa-clan-war-hero-v116.mjs',
+            'scripts/qa-clan-war-hero-gameclient-20261202.mjs','scripts/qa-clan-war-four-modes-v147.mjs',
+            'scripts/qa-clan-war-v115-multitab-v151.mjs','scripts/qa-clan-war-rts-two-tabs-v152.mjs',
+            'scripts/qa-clan-war-rts-group-orders-20261202.mjs','scripts/qa-mobility-source-art-20261202.mjs',
+            'scripts/export-clan-war-integration-20261202.mjs'
+          ]){
+            const destination=directory+'/recipes/'+path.basename(file),bytes=fs.readFileSync(file);fs.copyFileSync(file,destination);
+            entries.push({sourcePath:file,path:destination,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+          }
+          fs.writeFileSync(directory+'/workbook-result.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,status:'PASS',checks:['Node evidence export --require-mounted','Python seven-sheet build','Node export --check','Python workbook --check','Runtime freeze --check'],entries,scope:'Workbook reproducibility and exact declared source/evidence mapping. Missing gameplay or human review remains open in the workbook.'},null,2)+'\n');
+          console.log(JSON.stringify({workbookChecks:'PASS',copiedEvidenceInputs:entries.length}));
+          NODE
+      - name: Record the bounded final qualification scope
+        if: always()
+        env:
+          QUALIFICATION_OUTCOME: ${{ steps.manifest.outcome }}
+          WORKBOOK_OUTCOME: ${{ steps.workbook.outcome }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const directory='outputs/qa-clan-war-final-20261202';fs.mkdirSync(directory,{recursive:true});
+          const qualificationPath=directory+'/qualification.json';
+          const qualification=fs.existsSync(qualificationPath)?JSON.parse(fs.readFileSync(qualificationPath,'utf8')):null;
+          fs.writeFileSync(directory+'/scope.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,status:qualification?.status??'PENDING',scope:'Consult each real command outcome and each browser report. Reproducible workbook checks are a separate step; human art and unfinished campaign/MP remain open.',manifestOutcome:process.env.QUALIFICATION_OUTCOME,workbookOutcome:process.env.WORKBOOK_OUTCOME,nativeMissionCompletionQualified:false,fullCampaignQualified:false,remoteMultiplayerQualified:false,physicalGamepadQualified:false,artApproved:false,canonicalOneToOneCertified:false},null,2)+'\n');
+          NODE
+      - name: Preserve bounded preparation receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clan-war-final-native-20261202
+          path: |
+            outputs/clan-war-baseline/
+            outputs/qa-clan-war-integration-20261202/
+            outputs/clan-war-four-modes-v147/
+            outputs/clan-war-v115-multitab-v151/
+            outputs/clan-war-v152-rts-lock/
+            outputs/qa-clan-war-rts-groups-20261202/
+            outputs/qa-mobility-source-art-20261202/
+            outputs/qa-clan-war-core-20261202/
+            outputs/qa-clan-war-hero-v116/
+            outputs/qa-clan-war-hero-gameclient-20261202/
+            outputs/qa-clan-war-final-20261202/
+            outputs/clan-war-evidence-manifest.json
+            outputs/qa-asset-raccords-20261120/materialization-runtime.json
+
+  publish-evidence:
+    needs: verify-core
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Download only this run's bounded evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: clan-war-final-native-20261202
+          path: evidence
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Publish readable native evidence in a new branch, without application files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CORE_CONCLUSION: ${{ needs.verify-core.result }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          const base=path.resolve('evidence'),files=[];
+          function walk(directory){for(const entry of fs.readdirSync(directory,{withFileTypes:true})){
+            const file=path.join(directory,entry.name);assert(!entry.isSymbolicLink(),'No evidence symlinks');
+            if(entry.isDirectory())walk(file);else{assert(entry.isFile());files.push(file);}
+          }}
+          walk(base);assert(files.length>0&&files.length<=500);
+          const allowed=new Set(['clan-war-baseline','qa-clan-war-integration-20261202','clan-war-four-modes-v147','clan-war-v115-multitab-v151','clan-war-v152-rts-lock','qa-clan-war-rts-groups-20261202','qa-mobility-source-art-20261202','qa-clan-war-core-20261202','qa-asset-raccords-20261120','qa-clan-war-hero-v116','qa-clan-war-hero-gameclient-20261202','qa-clan-war-final-20261202','clan-war-evidence-manifest.json']);
+          let total=0;
+          const entries=files.map(file=>{
+            const relative=path.relative(base,file).split(path.sep).join('/');
+            assert(!relative.startsWith('../')&&allowed.has(relative.split('/')[0]),relative);
+            assert(/\.(png|json|txt|mjs|log|csv|xlsx)$/.test(relative),relative);
+            const bytes=fs.readFileSync(file);assert(bytes.length<=15*1024*1024);total+=bytes.length;
+            return {path:'outputs/'+relative,bytes};
+          });assert(total<=64*1024*1024);
+          const repository='darknigthmare/yautja-la-longue-chasse';
+          const request=async(endpoint,body)=>{
+            const response=await fetch('https://api.github.com/repos/'+repository+'/'+endpoint,{method:'POST',
+              headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},
+              body:JSON.stringify(body)});
+            const value=await response.json();if(!response.ok)throw new Error(endpoint+' '+response.status+' '+value.message);return value;
+          };
+          const tree=[];
+          for(const entry of entries){
+            const blob=await request('git/blobs',{encoding:'base64',content:entry.bytes.toString('base64')});
+            tree.push({path:entry.path,mode:'100644',type:'blob',sha:blob.sha});
+          }
+          // Keep the new evidence branch excluded from automatic Vercel deployments.
+          const config=await request('git/blobs',{encoding:'utf-8',content:JSON.stringify({git:{deploymentEnabled:{'codex/clan-war-*':false}}})+'\n'});
+          tree.push({path:'vercel.json',mode:'100644',type:'blob',sha:config.sha});
+          const receipt=await request('git/blobs',{encoding:'utf-8',content:JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,qualificationConclusion:process.env.CORE_CONCLUSION,files:entries.length,bytes:total,scope:'Evidence only; each report keeps its actual pass/failure and limitations.'},null,2)+'\n'});
+          tree.push({path:'outputs/qa-clan-war-final-20261202/published-evidence.json',mode:'100644',type:'blob',sha:receipt.sha});
+          const created=await request('git/trees',{tree});
+          const commit=await request('git/commits',{tree:created.sha,parents:['d86e9e3cb0443d98c01d964f3f718c9b3963025e'],message:'Conserver les preuves natives de guerre des clans du run '+process.env.GITHUB_RUN_ID});
+          const branch='codex/clan-war-evidence-'+process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
+          await request('git/refs',{ref:'refs/heads/'+branch,sha:commit.sha});
+          console.log(JSON.stringify({branch,commit:commit.sha,sourceCommit:process.env.SOURCE_COMMIT,files:entries.length,coreConclusion:process.env.CORE_CONCLUSION}));
+          NODE
