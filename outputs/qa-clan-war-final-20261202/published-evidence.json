@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "8c7766159f5dc0adab6284ab5a91597bf0f4612a",
+  "run": "46914747976",
+  "attempt": "1",
+  "qualificationConclusion": "failure",
+  "files": 166,
+  "bytes": 33152175,
+  "scope": "Evidence only; each report keeps its actual pass/failure and limitations."
+}
