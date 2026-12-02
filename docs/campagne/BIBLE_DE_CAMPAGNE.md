@@ -292,6 +292,8 @@ Nouvelle chaîne : Youngling → Unblooded en pack → **Young Blood** par le Qu
 
 ### L-04 — La pyramide des Kainde Amedha
 
+Dans *Alien vs. Predator*, les trois jeunes entrent déjà équipés. Scar marque son masque et son front. Plus tard, il marque Lex avant leur rencontre avec la reine. Les conditions de promotion et d’échec ci-dessous sont celles du clan jouable de *La Longue Chasse*. [Bouvetøya, scènes et portée du rite](culture-yautja/EPREUVE_DE_BOUVETOYA.md)
+
 **Déroulé :** un Ancien emmène le trio sur un monde-terrain de chasse. Sous la glace ou la roche dort une pyramide bâtie par le clan. Une reine captive y est réveillée ; elle pond ; une expédition humaine attirée par un signal sert d'hôtes, comme dans AVP 2004. Les armes à plasma du trio reposent dans la chambre du sarcophage : il faut y aller les reprendre. Les salles se déplacent par cycles. L'Ancien observe depuis le vaisseau.
 
 **Validation :** chaque membre tue au moins un Xénomorphe ; le joueur se marque au front et au masque avec l'acide (doigt brisé), au symbole du clan. **Échec :** un chasseur débordé déclenche son autodestruction ; un trio qui triche ou tue un humain sans honneur devient Bad Blood.
@@ -2040,6 +2042,8 @@ Un outil par fiche (masque, lames, camouflage, combistick, speargun, mines, medi
 
 ### R2-M007 — Le masque et ses lectures
 
+Au moment de dessiner la remise du masque, noter ce que l’élève sait déjà faire, la pièce à régler et l’archétype qui doit rester reconnaissable sous cette pièce. [Tenues d’apprentissage, de Dek aux variantes du jeu](culture-yautja/EQUIPEMENT_D_APPRENTISSAGE.md)
+
 **Entrée :** rang Unblooded, atelier de masque accessible. **Déroulé :** le joueur assemble les attaches du masque d’apprentissage, règle la lecture de cibles et traverse une salle où les surfaces donnent des informations contrastées. L’instructeur demande ce que le masque montre et ce qu’il ne permet pas de conclure.
 
 - **Choix :** contraste confortable ou lecture plus large crée un profil réversible.
@@ -2604,7 +2608,7 @@ Navire de clan, résidence, opérations collectives, conséquences de guerre, me
 
 ### R2-M049 — Former sans remplacer
 
-**Déroulé :** accompagner un novice dans une chasse d’exercice, préparer ses appuis, lui laisser une décision réelle ; un mentor observe. **Choix :** donner un indice ou laisser la tentative complète. **Sauvegarde :** `elder.mentoringObserved`.
+Le joueur prépare les deux appuis et choisit de signaler un bruit ou de laisser le novice lire les traces. Avec l’indice, le novice regarde vers le bruit. En autonomie, il change d’orientation sur place avant de faire son premier pas. Il choisit lui-même sa rive dans les deux cas. Depuis le belvédère, le joueur voit le brouteur se déplacer et le novice se tourner vers lui. Au retour, le témoin attribue le repérage au novice et précise quelle aide il a reçue. [Scène et critères de relecture](culture-yautja/RELECTURE_DES_CREATIONS.md#former-sans-remplacer--le-mérite-du-novice)
 
 Le dossier ouvre le terrain à Elite et 8 000 d’honneur de carrière. Le registre `elderMentoringV168` conserve les appuis, le choix, les observations et la confirmation du mentor.
 

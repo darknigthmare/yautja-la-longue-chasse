@@ -19,6 +19,9 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Donner à trois chasseurs trois raisons de réagir au même imprévu | [Le captif, le Fauconnier et le rappel de la meute dans Predators](GROUPE_ET_RIVALITES.md) |
 | Dessiner un porteur et son compagnon de profil ou de dos, ou jouer une halte à deux | [Les appuis et les regards de Dek et Thia](PORTER_ET_SE_DEPLACER_ENSEMBLE.md) |
 | Écrire une dette, un service ambigu ou le moment où un guide redevient libre | [Ahab et Galgo dans Fire and Stone et Life and Death](DETTE_ET_RECIPROCITE.md) |
+| Distinguer âge, anatomie, rang et équipement prêté à un apprenti | [La tenue de Dek et trois silhouettes pour le jeu](EQUIPEMENT_D_APPRENTISSAGE.md) |
+| Décider qui accomplit le geste, qui en a été témoin et qui le reconnaît | [Le masque de Scar, la joue de Lex et le don de l’Ancien](EPREUVE_DE_BOUVETOYA.md) |
+| Écrire l’indice d’un mentor ou une seconde tentative | [Les trois juges de l’arène et la leçon au bassin](ENSEIGNER_PAR_L_EXEMPLE.md) |
 | Relire une quête, une réaction d’IA, une cinématique ou un crossover | [Fiche de création et cas du jeu](RELECTURE_DES_CREATIONS.md) |
 
 ## Savoir à qui appartient une coutume

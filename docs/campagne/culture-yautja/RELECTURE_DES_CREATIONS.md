@@ -94,6 +94,12 @@ Pour un retour spatial, Suture réagit à l’issue connue. Après un repli, ell
 
 **Dans un groupe en mouvement**, écrire l’événement qui atteint chacun depuis sa position. Qui prend l’initiative ? Qui continue sa tâche ? Qui change d’avis en voyant ce que fait l’autre ? Dans la réserve de *Predators*, les bêtes repartent au rappel alors même que leurs maîtres restent hors de vue. Dans le cas de Dek et Thia, un porteur peut continuer sa marche pendant que sa partenaire regarde derrière eux. Quand l’allié peut refuser son aide, laisser à l’écran le temps de voir s’il revient de son propre chef. [La meute et les chasseurs](GROUPE_ET_RIVALITES.md) · [La marche à deux](PORTER_ET_SE_DEPLACER_ENSEMBLE.md) · [Le demi-tour de Galgo](DETTE_ET_RECIPROCITE.md)
 
+### Former sans remplacer · Le mérite du novice
+
+Dans la mission **R2-M049**, le joueur adulte prépare les deux appuis. Il peut signaler le bruit du brouteur depuis le départ. Le novice regarde dans cette direction puis choisit lui-même l’autre rive. Si le joueur garde le silence, le novice se tourne sur place avant son premier pas. Au belvédère, son dernier mouvement le tourne vers le brouteur. Le joueur a préparé le terrain et vu l’approche. Le mérite du repérage revient au novice. Le témoin reprend ce que le joueur lui a rapporté. [Scène jouable et compte rendu](../../../app/game/ElderMentoring.tsx)
+
+**Test de relecture.** Couper le son et revoir l’instant où le novice hésite. Ses pieds ont-ils changé de place ? Peut-on distinguer la direction du bruit de celle qu’il choisit ? Relire ensuite le dernier échange. S’il fait de l’adulte l’auteur de la découverte ou félicite le novice pour une mise à mort, reprendre le texte. Dans cet exercice du clan, l’action qui compte est d’avoir repéré le brouteur. [Enseignement et point de vue](ENSEIGNER_PAR_L_EXEMPLE.md) · [Reconnaissance d’un acte à Bouvetøya](EPREUVE_DE_BOUVETOYA.md)
+
 ## Décision de relecture
 
 **Garder** quand on peut retrouver le précédent ou l’invention locale, lire la perception du personnage et constater le coût ou la conséquence du choix. **Préciser** quand le résultat convient mais que le personnage sait quelque chose que la scène n’a jamais montré, ou que le clan qui impose l’usage reste indéterminé. **Réécrire** quand une espèce entière se résume à un stéréotype, qu’un rang remplace une motivation, ou que seule une réplique décorative distingue le Yautja d’un donneur de quête interchangeable.

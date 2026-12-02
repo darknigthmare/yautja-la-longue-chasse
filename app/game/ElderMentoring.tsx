@@ -8,7 +8,7 @@ import { samePassagePoint, type PassagePoint } from "./systems/elderPassageJudgm
 import {
   currentMentoringFrame, initialElderMentoring, inspectElderMentoring, isMentoringPath,
   MENTORING_MAP, MENTORING_MENTOR, MENTORING_POST, MENTORING_SIDE_LABEL, MENTORING_START,
-  MENTORING_SUPPORTS, mentoringFrames, mentoringLookout, mentoringNoviceSide,
+  MENTORING_SUPPORTS, mentoringFrames, mentoringLookout, mentoringNoviceSide, mentoringPreySide,
   type MentoringCommand, type MentoringFrame, type MentoringOperation, type MentoringResponse,
 } from "./systems/elderMentoringV168";
 import styles from "./ElderMentoring.module.css";
@@ -68,7 +68,7 @@ export default function ElderMentoring({ save, onCommand, onClose }: {
         setPlayback({ ...playback });
       } else if (playback.index + 1 < playback.frames.length) {
         const nextIndex = playback.index + 1;
-        if (!samePassagePoint(playback.frames[playback.index].novice, playback.frames[nextIndex].novice)) {
+        if (playback.frames[nextIndex].noviceMoving) {
           audioRef.current?.footstep(0.45);
         }
         setPlayback({ ...playback, index: nextIndex });
@@ -96,9 +96,13 @@ export default function ElderMentoring({ save, onCommand, onClose }: {
     const command = { expectedRevision: state.revision, position, operation };
     if (operation.type === "watch" && state.attempt && state.attempt.observed < 2) {
       const stage = state.attempt.observed === 0 ? 0 : 1;
-      void audioRef.current?.unlock();
+      const frames = mentoringFrames(state, stage);
+      const audio = audioRef.current;
+      void audio?.unlock().then(() => {
+        if (frames[0].noviceMoving) audio.footstep(0.45);
+      });
       setMessage("");
-      setPlayback({ command, frames: mentoringFrames(state, stage), index: 0 });
+      setPlayback({ command, frames, index: 0 });
       return;
     }
     const result = onCommand(command);
@@ -119,12 +123,12 @@ export default function ElderMentoring({ save, onCommand, onClose }: {
   const atMentor = samePassagePoint(position, MENTORING_MENTOR);
   const observed = state.attempt?.observed;
   const frame = playback ? playback.frames[playback.index] : currentMentoringFrame(state);
-  const direction = mentoringNoviceSide(state) === "west" ? "left" : "right";
-  const novice = art.actors.player[direction];
-  const noviceClip = novice.clips[playback && playback.index > 0 ? "walk" : "idle"].frames;
+  const preyDirection = mentoringPreySide(state) === "west" ? "right" : "left";
+  const novice = art.actors.player[frame.noviceFacing];
+  const noviceClip = novice.clips[playback && frame.noviceMoving ? "walk" : "idle"].frames;
   const noviceFrame = noviceClip[(playback?.index ?? 0) % noviceClip.length];
   const mentor = art.actors.rival.left;
-  const prey = art.patrolGrazer?.[direction].watch;
+  const prey = art.patrolGrazer?.[preyDirection].watch;
   const step = !playable ? "Ce dossier ne peut pas être lu." :
     state.resolved ? "Le témoin a consigné la décision et la réussite du novice." :
     state.supports.length < 2 ? "Prépare les deux appuis, à l’ouest et à l’est." :
@@ -144,9 +148,12 @@ export default function ElderMentoring({ save, onCommand, onClose }: {
       <button type="button" onClick={onClose}>Fermer le terrain du novice</button>
     </header>
     <p>{step}</p>
-    {state.resolved ? <p className={styles.receipt}>
-      {state.attempt?.choice === "hint" ? "Piste repérée avec un indice." : "Piste repérée en autonomie."}
-    </p> : playable && <>
+    {state.resolved ? <div className={styles.receipt}>
+      <p>{state.attempt?.choice === "hint" ? "Piste repérée avec un indice." : "Piste repérée en autonomie."}</p>
+      <p>Le témoin reprend ton récit. « {state.attempt?.choice === "hint"
+        ? "Tu lui as indiqué le bruit. C’est lui qui a choisi sa rive."
+        : "Tu as attendu. Il a pris le temps de lire les traces lui-même."} C’est depuis l’appui {MENTORING_SIDE_LABEL[mentoringNoviceSide(state)]} qu’il a repéré le brouteur. »</p>
+    </div> : playable && <>
       <div className={styles.board} role="region" tabIndex={0} aria-label="Terrain d’exercice"
         onKeyDown={event => {
           const direction = directions.find(direction => direction.key === event.key);
@@ -199,7 +206,6 @@ export default function ElderMentoring({ save, onCommand, onClose }: {
         </button>}
       </div>
     </>}
-    <p role="status" className={styles.status}>{playback ? playback.frames[0].cue ?? "Le novice avance à couvert." :
-      state.resolved ? "" : message}</p>
+    <p role="status" className={styles.status}>{playback ? frame.cue : state.resolved ? "" : message}</p>
   </section>;
 }
