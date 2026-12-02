@@ -1,0 +1,40 @@
+name: Homeworld · Changed source lint
+on:
+  push:
+    branches: [codex/verify-homeworld-lint-20261202]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6e393bd2a21853c72a60ec63e2414083f687adf2'
+          fetch-depth: 32
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /lib/
+            /types/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Require and lint every modified source
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const changed=execFileSync('git',['diff','--name-only','a33d891e63d66c5b61fa9f9d85beb7fd7d695235','HEAD','--','app','scripts','tests'],{encoding:'utf8'}).trim().split('\n').filter(file=>/\.(ts|tsx|mjs)$/.test(file));
+          assert(changed.length>0,'Expected modified Homeworld sources');
+          console.log(JSON.stringify({commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),files:changed}));
+          execFileSync('node_modules/.bin/eslint',changed,{stdio:'inherit'});
+          NODE
