@@ -362,7 +362,8 @@ jobs:
         run: node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-lift-grounding-20261202.test.mjs tests/homeworld-world-v77.test.mjs tests/homeworld-transitions-v110.test.mjs tests/homeworld-foundation-connections.test.mjs tests/homeworld-native-world-v81.test.mjs tests/homeworld-scene-v78.test.mjs tests/homeworld-foundations-v90.test.mjs tests/homeworld-natural-rock-faces-v112.test.mjs
       - name: Check QA syntax
         run: node --check scripts/qa-homeworld-geometry-20261202.mjs
-      - name: Capture real baseline renderer and play landing roundtrip
+      - name: Capture actual assembled renderer and play landing roundtrip
+        if: always()
         run: node scripts/qa-homeworld-geometry-20261202.mjs
       - name: Preserve all original receipts
         if: always()
