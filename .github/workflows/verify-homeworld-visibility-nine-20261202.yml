@@ -1,0 +1,41 @@
+name: Homeworld visibility nine corrected tests
+on:
+  push:
+    branches: [codex/verify-homeworld-visibility-nine-20261202]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout corrected tests and unchanged application
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fa39e4394e6721cf6086ba359798cb04bc049f02
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /lib/
+            /scripts/
+            /tests/
+            /public/**/*.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Qualify the nine cabin and physical facade regressions
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-lift-visibility-20261202.test.mjs tests/homeworld-transit-occlusion-20261202.test.mjs
+      - name: Check corrected test syntax and lint
+        run: |
+          node --check tests/homeworld-transit-occlusion-20261202.test.mjs
+          node_modules/.bin/eslint tests/homeworld-transit-occlusion-20261202.test.mjs
