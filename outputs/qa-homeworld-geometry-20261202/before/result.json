@@ -1,0 +1,641 @@
+{
+  "schemaVersion": 1,
+  "release": "20261202",
+  "domain": "Homeworld terrace, depth and landing geometry",
+  "completeRecipe": false,
+  "status": "FAIL",
+  "phase": "before",
+  "baseUrl": "http://127.0.0.1:3105",
+  "selectedScenarios": [
+    "clan-lift-upper",
+    "market",
+    "mausoleum"
+  ],
+  "fullSelection": false,
+  "expectedFixtures": 6,
+  "expectedCaptures": 6,
+  "sourceCommit": "aafc074c9badd599728179cd662d8818dfd127da",
+  "production": {
+    "mode": "development",
+    "runtimeCommit": null,
+    "buildId": null,
+    "servedBuilds": [
+      {
+        "scenario": "clan-lift-upper",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "clan-lift-upper",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "clan-lift-upper-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "clan-lift-upper-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "market",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "market",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "market-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "market-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "mausoleum",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "mausoleum",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "mausoleum-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      },
+      {
+        "scenario": "mausoleum-touch",
+        "url": "http://127.0.0.1:3105/",
+        "status": 200,
+        "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+        "expectedBuildId": null,
+        "observedBuildIds": [],
+        "observedBuildId": null,
+        "foundInHtml": false,
+        "buildIdVerified": false
+      }
+    ]
+  },
+  "driver": {
+    "file": "scripts/qa-homeworld-geometry-20261202.mjs",
+    "bytes": 21251,
+    "sha256": "30348d396cb05f438c2f9f1f988b6dbb20fcdafffa18457dbc6b5016bf14c32e",
+    "status": "present"
+  },
+  "invocation": {
+    "command": "node scripts/qa-homeworld-geometry-20261202.mjs",
+    "environment": {
+      "YAUTJA_QA_MODE": "development",
+      "YAUTJA_QA_BASE_URL": "http://127.0.0.1:3105",
+      "YAUTJA_QA_BUILD_ID": null,
+      "YAUTJA_QA_RUNTIME_COMMIT": null,
+      "YAUTJA_GEOMETRY_PHASE": "before",
+      "YAUTJA_GEOMETRY_OUTPUT": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-homeworld-geometry-20261202/before",
+      "YAUTJA_GEOMETRY_SCENARIOS": "clan-lift-upper,market,mausoleum"
+    }
+  },
+  "scope": "Targeted renderer evidence at the explicitly selected named cameras on desktop and touch viewports; the default runs all eleven cameras. When selected, the lift journey plays native boarding, arrival, walking off and back, return, and ordinary Continue on both viewports. The initial completed First Tracks campaign and each camera are explicit fixtures, not a played campaign or travel between cameras. Lift interaction uses actual touchscreen taps on the mobile viewport, and its lower landing also checks a held trusted touch and return. Route steering uses real keyboard controls. Only subsequent real UI movement is measured. PNGs need independent visual inspection; this report cannot certify 1:1 canon fidelity.",
+  "sourceObservationScope": "Targeted local scene/depth/wall/lift sources, model fixture and this driver are fingerprinted before and after. The exact source commit is recorded separately. Native Vite runs remain development evidence; no full production certificate is claimed.",
+  "sourceBefore": [
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "bytes": 26657,
+      "sha256": "a5a67c966aa81947e2275f96c292f963fb216585040b598fc1cdcc93b133164f",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldWorldV77.ts",
+      "bytes": 37071,
+      "sha256": "d86a4790b7d9bcb723f96b7ac0dee614af1f55fbc584a31f48b9265551a6877c",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldVisualLayersV78.ts",
+      "bytes": 1613,
+      "sha256": "105bf2abd131189299676bd770f490c6e7a1d30b026896b4eb53ca59f5a34320",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftCabinV82.ts",
+      "bytes": 2462,
+      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldNaturalRockFacesV112.ts",
+      "bytes": 4188,
+      "sha256": "b1a4fab55394f022a4c5a7b45c69bcb3a7c2e940a0bef5fafce9bb2f1f17f033",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldRetainingAssembliesV82.ts",
+      "bytes": 5620,
+      "sha256": "d8ad6e047c97d49387401613840cffc707f5f24c4ed3fbf88684fcb6752ed9d2",
+      "status": "present"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411",
+      "status": "present"
+    },
+    {
+      "file": "scripts/qa-homeworld-geometry-20261202.mjs",
+      "bytes": 21251,
+      "sha256": "30348d396cb05f438c2f9f1f988b6dbb20fcdafffa18457dbc6b5016bf14c32e",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.tsx",
+      "bytes": 6706,
+      "sha256": "1213e733a517f03c6edd7fc9a6e7be7880baa3b7623454f74b282aa92a388331",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.module.css",
+      "bytes": 457,
+      "sha256": "d2e51b4e27fa1e7408c3c8b3f9d11f32b6600d4177b47b1a3af35f05ce2d355f",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldBackdropV81.ts",
+      "bytes": 4629,
+      "sha256": "0c13ce472f42924453bc95431f558812b8a155af96a8454ed0b8ec9be29949f8",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldFoundationFaces.ts",
+      "status": "absent"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftPaintV82.ts",
+      "status": "absent"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "file": "app/game/HomeworldWorldSceneV77.tsx",
+      "bytes": 26657,
+      "sha256": "a5a67c966aa81947e2275f96c292f963fb216585040b598fc1cdcc93b133164f",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldWorldV77.ts",
+      "bytes": 37071,
+      "sha256": "d86a4790b7d9bcb723f96b7ac0dee614af1f55fbc584a31f48b9265551a6877c",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldVisualLayersV78.ts",
+      "bytes": 1613,
+      "sha256": "105bf2abd131189299676bd770f490c6e7a1d30b026896b4eb53ca59f5a34320",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftCabinV82.ts",
+      "bytes": 2462,
+      "sha256": "262a7b603e3ec794976b28ed7383869326e1db107a7dfd37965843b1fbd3fe0a",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldNaturalRockFacesV112.ts",
+      "bytes": 4188,
+      "sha256": "b1a4fab55394f022a4c5a7b45c69bcb3a7c2e940a0bef5fafce9bb2f1f17f033",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldRetainingAssembliesV82.ts",
+      "bytes": 5620,
+      "sha256": "d8ad6e047c97d49387401613840cffc707f5f24c4ed3fbf88684fcb6752ed9d2",
+      "status": "present"
+    },
+    {
+      "file": "tests/helpers/solo-v67-campaign-route.mjs",
+      "bytes": 1270,
+      "sha256": "50dc9c5ddbd91306cca8fc6bf1eebca9829cd46242cbe78f254c87f738e6c411",
+      "status": "present"
+    },
+    {
+      "file": "scripts/qa-homeworld-geometry-20261202.mjs",
+      "bytes": 21251,
+      "sha256": "30348d396cb05f438c2f9f1f988b6dbb20fcdafffa18457dbc6b5016bf14c32e",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.tsx",
+      "bytes": 6706,
+      "sha256": "1213e733a517f03c6edd7fc9a6e7be7880baa3b7623454f74b282aa92a388331",
+      "status": "present"
+    },
+    {
+      "file": "app/game/HomeworldBackdropV81.module.css",
+      "bytes": 457,
+      "sha256": "d2e51b4e27fa1e7408c3c8b3f9d11f32b6600d4177b47b1a3af35f05ce2d355f",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldBackdropV81.ts",
+      "bytes": 4629,
+      "sha256": "0c13ce472f42924453bc95431f558812b8a155af96a8454ed0b8ec9be29949f8",
+      "status": "present"
+    },
+    {
+      "file": "app/game/systems/homeworldFoundationFaces.ts",
+      "status": "absent"
+    },
+    {
+      "file": "app/game/systems/homeworldLiftPaintV82.ts",
+      "status": "absent"
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "clan-lift-upper",
+      "point": {
+        "x": 3250,
+        "y": 2350
+      },
+      "levelId": "+1",
+      "width": 1440,
+      "height": 1050,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "clan-lift-upper-touch",
+      "point": {
+        "x": 3250,
+        "y": 2350
+      },
+      "levelId": "+1",
+      "width": 390,
+      "height": 844,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "market",
+      "point": {
+        "x": 1750,
+        "y": 3350
+      },
+      "levelId": "0",
+      "width": 1440,
+      "height": 1050,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "market-touch",
+      "point": {
+        "x": 1750,
+        "y": 3350
+      },
+      "levelId": "0",
+      "width": 390,
+      "height": 844,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "mausoleum",
+      "point": {
+        "x": 415,
+        "y": 2120
+      },
+      "levelId": "0",
+      "width": 1440,
+      "height": 1050,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    },
+    {
+      "name": "mausoleum-touch",
+      "point": {
+        "x": 415,
+        "y": 2120
+      },
+      "levelId": "0",
+      "width": 390,
+      "height": 844,
+      "scope": "Declared normalized checkpoint only; not travel between cameras or played First Tracks"
+    }
+  ],
+  "responses": [
+    {
+      "scenario": "clan-lift-upper",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "clan-lift-upper",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "clan-lift-upper-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "clan-lift-upper-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "market",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "market",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "market-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "market-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "mausoleum",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "mausoleum",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "mausoleum-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    },
+    {
+      "scenario": "mausoleum-touch",
+      "url": "http://127.0.0.1:3105/",
+      "status": 200,
+      "htmlSha256": "dacc3dab335b94f0ba4d8f84348b539f2a5e2004a561de9bf92d42971e9f89d5",
+      "expectedBuildId": null,
+      "observedBuildIds": [],
+      "observedBuildId": null,
+      "foundInHtml": false,
+      "buildIdVerified": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "all declared camera checkpoints complete",
+      "status": "FAIL",
+      "detail": [
+        {
+          "scenario": "clan-lift-upper",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        },
+        {
+          "scenario": "clan-lift-upper-touch",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        },
+        {
+          "scenario": "market",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        },
+        {
+          "scenario": "market-touch",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        },
+        {
+          "scenario": "mausoleum",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        },
+        {
+          "scenario": "mausoleum-touch",
+          "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "clan-lift-upper-failed-state.png",
+      "bytes": 1714902,
+      "sha256": "465b4ac751e981b19a75cdd19460ccded1a641f66bf8a0f898b94f2d7bea446b",
+      "failureState": true
+    },
+    {
+      "file": "clan-lift-upper-touch-failed-state.png",
+      "bytes": 354387,
+      "sha256": "b03bd876399aa40ba90a8bd6384a37a525b6332c915ab534ea6d9783d3d1aad2",
+      "failureState": true
+    },
+    {
+      "file": "market-failed-state.png",
+      "bytes": 1715541,
+      "sha256": "3beea1238f58e4914a3c86f6b52c0f71f0627842739f6b6a12183f4aa0da2680",
+      "failureState": true
+    },
+    {
+      "file": "market-touch-failed-state.png",
+      "bytes": 353614,
+      "sha256": "29d55adcfb14696ffac67eaf37ea458c66b93c798dcfd3b0a776580a071e5ea8",
+      "failureState": true
+    },
+    {
+      "file": "mausoleum-failed-state.png",
+      "bytes": 1715535,
+      "sha256": "87687f0c2b926faa34635c0b72dd5132cf99850077f411d4f82611e2c7e8270c",
+      "failureState": true
+    },
+    {
+      "file": "mausoleum-touch-failed-state.png",
+      "bytes": 354072,
+      "sha256": "9d1d4f9ba630823b4958051f785be94f3f3cd63d1317a79f035220709cc107e2",
+      "failureState": true
+    }
+  ],
+  "scenarioFailures": [
+    {
+      "scenario": "clan-lift-upper",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    },
+    {
+      "scenario": "clan-lift-upper-touch",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    },
+    {
+      "scenario": "market",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    },
+    {
+      "scenario": "market-touch",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    },
+    {
+      "scenario": "mausoleum",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    },
+    {
+      "scenario": "mausoleum-touch",
+      "message": "locator.click: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Continuer/ })\n"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [
+    {
+      "scenario": "clan-lift-upper",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "workerErrors": [],
+  "requestsFailed": [],
+  "httpErrors": [],
+  "failure": {
+    "message": "all declared camera checkpoints complete",
+    "stack": "AssertionError [ERR_ASSERTION]: all declared camera checkpoints complete\n    at check (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-homeworld-geometry-20261202.mjs:52:83)\n    at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-homeworld-geometry-20261202.mjs:173:2"
+  }
+}
