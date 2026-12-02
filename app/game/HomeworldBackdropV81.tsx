@@ -17,8 +17,8 @@ const visible=(left:number,top:number,width:number,height:number,c:Camera)=>left
 /** Scenery is assembled behind the unchanged physical streets. No distant
  * district grants a door, discovery, reward or collision. Only background
  * planes parallax; actual foundations and interactive facades do not drift. */
-export default memo(function HomeworldBackdropV81({camera,levelId,paintedLevels,seconds,reducedMotion=false}:{
- camera:Camera;levelId:HomeworldLevelV77;paintedLevels:readonly HomeworldLevelV77[];seconds:number;reducedMotion?:boolean;
+export default memo(function HomeworldBackdropV81({camera,levelId,elevation=homeworldLevelV77(levelId).elevation,paintedLevels,seconds,reducedMotion=false}:{
+ camera:Camera;levelId:HomeworldLevelV77;elevation?:number;paintedLevels:readonly HomeworldLevelV77[];seconds:number;reducedMotion?:boolean;
 }) {
  const uid=useId().replace(/:/g,'-'),sky=native('prime-sky'),city=native('distant-city-terraces'),foundation=native('basalt-city-foundation');
  const below=levelId.startsWith('-'),haze=below?.25:1;
@@ -34,14 +34,14 @@ export default memo(function HomeworldBackdropV81({camera,levelId,paintedLevels,
     backgroundImage:`url('${foundation.src}')`,backgroundSize:'1000px auto',backgroundPosition:`${-camera.x*.2}px top`,opacity:below?.38:.45}}/>
   {HOMEWORLD_DISTANT_BLOCKS_V81.map(item=>{
     const art=homeworldBackdropArtV82(item.id,below)||city;
-    const p=homeworldBackdropPositionV81(item,camera,levelId),height=item.width*art.sourceHeight/art.sourceWidth;
+    const p=homeworldBackdropPositionV81(item,camera,levelId,elevation),height=item.width*art.sourceHeight/art.sourceWidth;
     if(!visible(p.left,p.top,item.width,height,camera))return null;
     return <img key={item.id} aria-hidden="true" alt="" draggable={false} src={art.src} className={styles.distantBlock}
       data-homeworld-depth-layer-v81={item.layer} data-homeworld-background-block-v81={item.id} data-parallax={HOMEWORLD_DEPTH_LAYERS_V81[item.layer].parallax}
       style={{left:p.left,top:p.top,width:item.width,height,opacity:(item.layer===4?.58:.83)*(below?.35:1),zIndex:item.layer===4?-41000:-33000}}/>;
   })}
   {(()=>{
-   const art=native('spaceport-gantry'),p=homeworldBackdropPositionV81({x:5780,y:640,layer:3},camera,levelId),width=640,height=width*art.sourceHeight/art.sourceWidth;
+   const art=native('spaceport-gantry'),p=homeworldBackdropPositionV81({x:5780,y:640,layer:3},camera,levelId,elevation),width=640,height=width*art.sourceHeight/art.sourceWidth;
    if(!visible(p.left,p.top,width,height,camera))return null;
    return <img aria-hidden="true" alt="" draggable={false} src={art.src} className={styles.distantBlock}
     data-homeworld-depth-layer-v81="3" data-homeworld-distant-dock-v81="closed-maintenance-gantry"
