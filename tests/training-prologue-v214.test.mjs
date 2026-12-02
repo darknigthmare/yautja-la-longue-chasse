@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { inflateSync } from 'node:zlib';
+import { decodePng } from '../art-source/v214/training/motion/png.mjs';
 import { build } from 'esbuild';
 
 const entry = [
@@ -23,7 +26,7 @@ function recordingContext() {
   return { context, draws };
 }
 
-test('17 anatomies conservent les vingt entrées par âge et orientation, les mains et les partenaires natifs', () => {
+test('17 anatomies conservent les cadres, les pivots, le rythme et les partenaires natifs', () => {
   for (const { key } of r.TRAINING_ARCHETYPES_V214) {
     for (const [resolve, sources, validate] of [
       [r.trainingNurseryArtV214, r.nurseryArtSources, r.validateNurseryArt],
@@ -37,13 +40,43 @@ test('17 anatomies conservent les vingt entrées par âge et orientation, les ma
         assert.ok(atlas.src.includes('/'+key+'/'));
         const stage = selected.actorKind === 'youngling' ? 'nursery' : 'youth';
         assert.equal(atlas.src, r.trainingSpritePathV214(key, stage, side));
-        assert.equal(atlas.clips, base.actors.player[side].clips);
+        for (const [pose, clip] of Object.entries(atlas.clips)) {
+          const native = base.actors.player[side].clips[pose];
+          assert.equal(clip.loop, native.loop);
+          for (const [index, frame] of clip.frames.entries()) {
+            assert.equal(frame.rect, native.frames[index].rect);
+            assert.equal(frame.pivot, native.frames[index].pivot);
+            assert.equal(frame.durationTicks, native.frames[index].durationTicks);
+          }
+        }
         assert.equal(atlas.bodyHeight, base.actors.player[side].bodyHeight);
         assert.equal(Object.keys(atlas.clips).length, 10);
         assert.equal(Object.values(atlas.clips).reduce((n, clip) => n+clip.frames.length, 0), 20);
         assert.equal(selected.actors.rival[side], base.actors.rival[side]);
       }
       assert.deepEqual(validate(selected, images), []);
+    }
+  }
+});
+
+test('le point de prise touche le dessin de la main sur les deux corpulences extrêmes', () => {
+  for (const key of ['young-lean', 'super-colossal']) {
+    for (const resolve of [r.trainingNurseryArtV214, r.trainingYouthArtV214]) {
+      for (const atlas of Object.values(resolve(key).actors.player)) {
+        const image = decodePng(readFileSync('public' + atlas.src), inflateSync);
+        for (const [pose, clip] of Object.entries(atlas.clips)) {
+          for (const [i, frame] of clip.frames.entries()) {
+            const [left, top, w, h] = frame.rect, [x, y] = frame.handAnchor;
+            let visible = false;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              const xx = x + dx, yy = y + dy;
+              if (xx >= 0 && yy >= 0 && xx < w && yy < h &&
+                image.p[((top + yy) * image.w + left + xx) * 4 + 3] >= 128) visible = true;
+            }
+            assert.ok(visible, atlas.src + ' ' + pose + ' ' + (i + 1));
+          }
+        }
+      }
     }
   }
 });

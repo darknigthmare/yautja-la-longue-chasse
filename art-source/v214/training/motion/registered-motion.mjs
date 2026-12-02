@@ -92,19 +92,46 @@ function applyHead(frame,bounds,mark,source,stage) {
     }
   }
 }
+function bodyProjection(frameWidth,frameHeight,bounds,family,build,prone) {
+  const [x,y,w,h]=bounds;
+  const widths=anatomy[family][0].map((n,i)=>n*breadth[build][i]);
+  const available=prone?frameHeight/h:frameWidth/w;
+  const baseScale=Math.min(.97,(available-.02)/Math.max(1.10,...widths));
+  return {
+    origin: prone?y+h-1:x+w/2,
+    scaleAt(i,j) {
+      const t=Math.max(0,Math.min(1,prone?(i-x)/w:(j-y)/h));
+      return mixProfile(widths,t)*baseScale;
+    },
+  };
+}
+
+function liesAcrossFrame(clip,bounds) {
+  return (clip==='thrown'||clip==='ko')&&bounds[2]>bounds[3]*1.1;
+}
+
+/** Map the authored weapon grip through the very same deformation as its hand. */
+export function registeredHandAnchors(native,actor,family,build) {
+  return Object.fromEntries(Object.entries(actor.clips).map(([clip,animation])=>[
+    clip,animation.frames.map(({rect,handAnchor})=>{
+      const [rx,ry,fw,fh]=rect, [x,y,w,h]=visibleBounds(native,rect);
+      const bounds=[x-rx,y-ry,w,h], prone=liesAcrossFrame(clip,bounds);
+      const projection=bodyProjection(fw,fh,bounds,family,build,prone);
+      const [hx,hy]=handAnchor, scale=projection.scaleAt(hx,hy);
+      const projected=projection.origin+((prone?hy:hx)-projection.origin)*scale;
+      return prone?[hx,Math.round(projected)]:[Math.round(projected),hy];
+    }),
+  ]));
+}
+
 function registerBody(frame,out,rect,bounds,family,build,prone) {
-  const [x,y,w,h]=bounds, [rx,ry]=rect, [shape,tone]=anatomy[family];
-  const widths=shape.map((a,i)=>breadth[build][i]*a);
-  const padX=(frame.w-w)/2, padY=(frame.h-h)/2;
-  const ext=Math.max(...widths), available=prone?(h+2*padY)/h:(w+2*padX)/w;
-  // Tight V48 frame windows share the same dimensions for every body. Reserve
-  // room for shoulder breadth there, retaining the historical contact pivot.
-  const baseScale=Math.min(.97,(available-.02)/Math.max(1.10,ext));
+  const [rx,ry]=rect, tone=anatomy[family][1];
+  const projection=bodyProjection(frame.w,frame.h,bounds,family,build,prone);
+  const origin=projection.origin;
   for(let j=0;j<frame.h;j++)for(let i=0;i<frame.w;i++) {
-    const t=Math.max(0,Math.min(1,prone?(i-x)/w:(j-y)/h));
-    const amount=mixProfile(widths,t)*baseScale;
-    const ix=prone?i:(i-(x+w/2))/amount+x+w/2;
-    const iy=prone?(j-(y+h-1))/amount+y+h-1:j;
+    const amount=projection.scaleAt(i,j);
+    const ix=prone?i:(i-origin)/amount+origin;
+    const iy=prone?(j-origin)/amount+origin:j;
     if(ix<0||ix>=frame.w||iy<0||iy>=frame.h)continue;
     const alpha=sample(frame,ix,iy,3);
     if(alpha<4)continue;
@@ -127,7 +154,7 @@ export function registeredAtlas(native,actor,source,marks,family,build,stage) {
     visited.add(key);
     const part=take(native,rect), bounds=visibleBounds(part,[0,0,part.w,part.h]);
     applyHead(part,bounds,marker,source,stage);
-    const prone=(clip==='thrown'||clip==='ko')&&bounds[2]>bounds[3]*1.1;
+    const prone=liesAcrossFrame(clip,bounds);
     registerBody(part,result,rect,bounds,family,build,prone);
   }
   return result;

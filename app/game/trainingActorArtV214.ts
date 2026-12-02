@@ -1,15 +1,30 @@
 import { NURSERY_ART_MANIFEST } from './nurseryArtManifest';
 import { YOUTH_ART_MANIFEST } from './youthArtManifest';
 import { trainingSpritePathV214, type TrainingArchetypeKeyV214 } from './trainingArchetypesV214';
-import type { NurseryArtManifest } from './nurseryRendering';
+import registeredGrips from './data/trainingHandAnchorsV214.json';
+import type { NurseryActorAtlas, NurseryArtManifest } from './nurseryRendering';
 import type { YouthArtManifest } from './youthTrainingRendering';
 
-/** These registered variants retain each native frame rectangle, contact pivot and weapon hand. */
-function directions<T extends { src: string }>(native: Record<'left' | 'right', T>, stage: 'nursery' | 'youth', key: TrainingArchetypeKeyV214) {
-  return {
-    left: { ...native.left, src: trainingSpritePathV214(key, stage, 'left') },
-    right: { ...native.right, src: trainingSpritePathV214(key, stage, 'right') },
-  };
+type MotionStage = 'nursery' | 'youth';
+type Facing = 'left' | 'right';
+type ActorAtlas<Pose extends string> = Pick<NurseryActorAtlas, 'src' | 'bodyHeight'> & {
+  clips: Record<Pose, NurseryActorAtlas['clips']['idle']>;
+};
+
+function directions<Pose extends string>(native: Record<Facing, ActorAtlas<Pose>>, stage: MotionStage, key: TrainingArchetypeKeyV214) {
+  function registered(side: Facing): ActorAtlas<Pose> {
+    const atlas = native[side], clips = { ...atlas.clips };
+    const grips: Record<string, number[][]> = registeredGrips[key][stage][side];
+    for (const pose of Object.keys(clips) as Pose[]) {
+      const clip = atlas.clips[pose];
+      clips[pose] = { ...clip, frames: clip.frames.map((frame, index) => {
+        const [x, y] = grips[pose][index];
+        return { ...frame, handAnchor: [x, y] as const };
+      }) };
+    }
+    return { ...atlas, src: trainingSpritePathV214(key, stage, side), clips };
+  }
+  return { left: registered('left'), right: registered('right') };
 }
 export function trainingNurseryArtV214(key?: TrainingArchetypeKeyV214): NurseryArtManifest {
   const base = NURSERY_ART_MANIFEST;

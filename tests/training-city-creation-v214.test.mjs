@@ -151,3 +151,29 @@ test('le rendu réel suit le cap et la distance du marcheur pour les 17 silhouet
     }
   }
 });
+test('les deux cartes affichent le portrait sélectionné aux coordonnées du joueur', () => {
+  const scene = homeworldSceneSsrV78();
+  const {createNurseryCampaign} = scene.load('app/game/systems/nurseryCampaign.ts');
+  const save = api.defaultSave('2026-12-02T10:00:00.000Z');
+  const mapProps = {actor:{x:2800,y:1620}, levelId:'0', open:true, onOpenChange(){}};
+  const loop = {version:1, phase:'circuit', reports:[], passage:{
+    route:'high', position:1, gateOpen:false, sample:false, still:0, observation:'none',
+  }};
+  for (const entry of api.TRAINING_ARCHETYPES_V214) {
+    save.prologue = createNurseryCampaign(true);
+    save.appearance = {...save.appearance,bodyMorphId:entry.bodyMorphId,bodyBuildIdV180:entry.buildId};
+    const map = scene.render('app/game/HomeworldWorldMapV77.tsx', {...mapProps,save});
+    assert.ok(map.includes('data-map-training-portrait="'+entry.key+'"'));
+    assert.ok(map.includes('/'+entry.key+'/portrait-right.png'));
+    assert.ok(map.includes('Ta position réelle'));
+    const regional = scene.render('app/game/HomeworldRegionalLoopM014.tsx', {
+      loop, trainingKey:entry.key, suspended:false, notice:'', onCommand(){}, onCity(){}, onSettings(){},
+    });
+    assert.ok(regional.includes('data-regional-training-marker="'+entry.key+'"'));
+    assert.ok(regional.includes('/'+entry.key+'/portrait-right.png'));
+  }
+  delete save.prologue;
+  const legacy = scene.render('app/game/HomeworldWorldMapV77.tsx', {...mapProps,save});
+  assert.ok(!legacy.includes('data-map-training-portrait'));
+  assert.ok(legacy.includes('Ta position réelle'));
+});
