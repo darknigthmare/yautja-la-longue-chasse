@@ -8,12 +8,21 @@ const dlc = new URL('../', import.meta.url);
 const read = name => readFile(new URL(name, dlc), 'utf8');
 const scenicScript = await read('runtime/src/prey-scenery.js');
 const game = await read('v0.6.0/src/prey-game-v06.js');
-const expected = {
-  H12: 'trapper-clearing', F08: 'trapper-clearing', F09: 'trapper-clearing',
-  H08: 'bear-river', F04: 'bear-river', H21: 'mud-pit', F14: 'mud-pit', F15: 'mud-pit',
+const chaptersByLocation = {
+  'great-plains': 'H01 H17 F01 F02 F03 F07 F11',
+  'forest-day': 'H02 H03 H06 H10 H13 H18 F05',
+  'forest-night': 'H04 H09 H20 F06 F12 F13',
+  'comanche-village': 'H05 H22',
+  'day-bog': 'H07',
+  'bear-river': 'H08 F04',
+  'trapper-camp': 'H11 H14 H15 H16 H19 F10',
+  'trapper-clearing': 'H12 F08 F09',
+  'mud-pit': 'H21 F14 F15',
 };
-
-test('both campaigns select only the eight matching chapters and read their bundled plates', async () => {
+const expected = new Map(Object.entries(chaptersByLocation).flatMap(
+  ([scene, chapters]) => chapters.split(' ').map(id => [id, scene])
+));
+test('all 37 chapters select the matching bundled location, including daylight and moonlight', async () => {
   const content = {};
   vm.runInNewContext(await read('v0.6.0/src/prey-content-v06.js'), { window: content });
   const window = { PREY_SPRITE_DATA: {} };
@@ -21,7 +30,7 @@ test('both campaigns select only the eight matching chapters and read their bund
   class TestImage {
     constructor() { this.complete = true; this.naturalWidth = 1280; this.naturalHeight = 720; images.push(this); }
   }
-  for (const scene of new Set(Object.values(expected))) {
+  for (const scene of Object.keys(chaptersByLocation)) {
     const name = 'assets/scenery/' + scene + '.webp';
     const bytes = await readFile(new URL('runtime/' + name, dlc));
     assert.equal(bytes.subarray(0, 4).toString(), 'RIFF');
@@ -33,16 +42,17 @@ test('both campaigns select only the eight matching chapters and read their bund
   const ctx = { canvas: { width: 1280, height: 720 }, drawImage: (...args) => { call = args; } };
   for (const chapter of [...content.PREY_CONTENT.human, ...content.PREY_CONTENT.feral]) {
     call = null;
-    const name = expected[chapter.id];
-    assert.equal(window.PreyScenery.draw(ctx, chapter.id, 0, 4600), Boolean(name), chapter.id);
-    if (name) {
-      assert.equal(call[0].src, window.PREY_SPRITE_DATA['assets/scenery/' + name + '.webp']);
-      window.PreyScenery.draw(ctx, chapter.id, 9999, 4600);
-      const [, x, y, w, h] = call;
-      assert(x <= 0 && x + w >= 1280 && y <= 0 && y + h >= 720);
-    } else assert.equal(call, null);
+    const name = expected.get(chapter.id);
+    assert.ok(name, chapter.id);
+    assert.equal(window.PreyScenery.draw(ctx, chapter.id, 0, 4600), true, chapter.id);
+    assert.equal(call[0].src, window.PREY_SPRITE_DATA['assets/scenery/' + name + '.webp']);
+    window.PreyScenery.draw(ctx, chapter.id, 9999, 4600);
+    const [, x, y, w, h] = call;
+    assert(x <= 0 && x + w >= 1280 && y <= 0 && y + h >= 720);
   }
-  assert.equal(images.length, 3);
+  assert.equal(expected.size, 37);
+  assert.equal(images.length, Object.keys(chaptersByLocation).length);
+  assert.equal(window.PreyScenery.draw(ctx, undefined, 0, 4600), false);
   images.forEach(image => { image.naturalWidth = 0; });
   assert.equal(window.PreyScenery.draw(ctx, 'H08', 20, 4600), false);
 });
@@ -51,22 +61,25 @@ test('the patched engine keeps lanes, props and zone markers when a plate draws,
   const transformed = attachPreyScenery(game);
   new vm.Script(transformed);
   const draw = transformed.slice(transformed.indexOf('function drawBackground()'), transformed.indexOf('function drawSceneProps('));
-  function render(available) {
+  function render(available, location) {
     const calls = [];
     const ctx = new Proxy({}, {
       get: (_, key) => key === 'createLinearGradient' ? () => ({ addColorStop() {} }) :
         (...args) => calls.push([key, ...args]),
     });
     vm.runInNewContext(draw + '\ndrawBackground();', {
-      ctx, chapter: { id: 'H21', location: 'Marécage — piège final' }, state: { camera: 0, worldW: 4600 },
+      ctx, chapter: { id: 'H21', location }, state: { camera: 0, worldW: 4600 },
       window: { PreyScenery: { draw: () => available } }, LANES: [520,585,650],
-      drawTrapperCamp: () => calls.push(['camp']), drawSceneProps: () => calls.push(['props']),
+      drawTrapperCamp: () => calls.push(['camp']), drawVillage: () => calls.push(['village']), drawSceneProps: () => calls.push(['props']),
       drawZoneSeparators: () => calls.push(['zones']),
     });
     return calls;
   }
   for (const available of [false, true]) {
-    const calls = render(available);
+    const calls = render(available, 'Marécage — piège final');
+    assert.equal(calls.some(c => c[0] === 'ellipse'), !available);
+    const village = render(available, 'Village comanche');
+    assert.equal(village.some(c => c[0] === 'village'), !available);
     assert.equal(calls.some(c => c[0] === 'fillRect' && c[2] === 455), !available);
     assert.equal(calls.some(c => c[0] === 'camp'), !available);
     for (const y of [560, 625, 690]) assert(calls.some(c => c[0] === 'lineTo' && c[1] === 1280 && c[2] === y));

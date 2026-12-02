@@ -4,6 +4,7 @@ import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { attachPreySprites } from "./attach-sprites.mjs";
+import { attachPreyProps } from "./attach-props.mjs";
 import { attachPreyScenery } from "./attach-scenery.mjs";
 
 const dlc = fileURLToPath(new URL("../", import.meta.url));
@@ -28,7 +29,7 @@ await collect(join(dlc, "runtime"));
 if (!files.has(join("src", "prey-sprites.js"))) throw new Error("Missing PREY sprite renderer");
 
 const gameName = join("src", "prey-game-v06.js");
-let game = attachPreyScenery(attachPreySprites(files.get(gameName).toString()));
+let game = attachPreyProps(attachPreyScenery(attachPreySprites(files.get(gameName).toString())));
 for (const version of ["06", "05", "04", "03", "02"]) {
   const key = "'yautja.prey.2022.dlc.v" + version + "'";
   game = replaceOnce(game, key, key + " + saveScope");
@@ -66,9 +67,19 @@ addEventListener('prey-1719:pause',event=>{if(event.detail===true)keys.clear()})
 addEventListener('keydown',event=>{if(!document.hidden && !window.PreyInput.paused() && !window.PreyInput.menuKeys(event))keyDown(event)});`);
 files.set(gameName, game);
 const template = await readFile(join(source, "JOUER_PREY_DLC_V0_6.html"), "utf8");
-const html = replaceOnce(template, ">Chronique 1:1<", ">Chronique de 1719<");
+let html = replaceOnce(template, ">Chronique 1:1<", ">Chronique de 1719<");
+function portraits(names) {
+  const images = names.map(name => `<img src="assets/portraits/${name}.webp" alt="" width="230" height="256">`);
+  return '<span class="preyPortraits" aria-hidden="true">' + images.join('') + '</span>';
+}
+for (const [card, names] of [['campaignCard', ['naru', 'taabe']], ['campaignCard pred', ['feral']]]) {
+  const article = `<article class="${card}">`;
+  html = replaceOnce(html, article, article + portraits(names));
+}
+const portraitStyle = '<link rel="stylesheet" href="src/prey-portraits.css">';
+html = replaceOnce(html, '</head>', portraitStyle + '</head>');
 const engine = '<script src="src/prey-game-v06.js"></script>';
-files.set("index.html", replaceOnce(html, engine, '<script src="src/prey-input.js"></script><script src="src/prey-scenery.js"></script><script src="src/prey-sprites.js"></script>' + engine));
+files.set("index.html", replaceOnce(html, engine, '<script src="src/prey-input.js"></script><script src="src/prey-scenery.js"></script><script src="src/prey-sprites.js"></script><script src="src/prey-props.js"></script>' + engine));
 
 // Publish the installation descriptor last; simultaneous identical builds may safely replace individual files.
 files.set("installed.json", JSON.stringify({ id: "prey-1719", version: "0.6.0", entry: "index.html", saveSchema: 6 }) + "\n");

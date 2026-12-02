@@ -8,7 +8,7 @@ const dlc = fileURLToPath(new URL("../", import.meta.url));
 const runtime = resolve(dlc, "../../public/game/dlc/prey-1719");
 const output = join(dlc, ".generated", "PREY_1719_PORTABLE.html");
 const mime = { ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp" };
-const icons = {}, sprites = {};
+const icons = {}, sprites = {}, portraits = {};
 
 async function embedImages(source, relative) {
   const entries = await readdir(join(source, relative), { withFileTypes: true });
@@ -20,6 +20,7 @@ async function embedImages(source, relative) {
       const bytes = await readFile(join(source, name));
       const url = "data:" + mime[extname(name)] + ";base64," + bytes.toString("base64");
       if (relative === "assets/icons") icons[entry.name] = url;
+      else if (relative === "assets/portraits") portraits[name] = url;
       else sprites[name] = url;
     }
   }
@@ -28,10 +29,17 @@ async function embedImages(source, relative) {
 await embedImages(join(dlc, "v0.6.0"), "assets/icons");
 await embedImages(join(dlc, "runtime"), "assets");
 let html = await readFile(join(runtime, "index.html"), "utf8");
-const cssTag = '<link rel="stylesheet" href="src/prey-v06.css">';
-if (!html.includes(cssTag)) throw new Error("Feuille de style PREY introuvable");
-const css = await readFile(join(runtime, "src/prey-v06.css"), "utf8");
-html = html.replace(cssTag, () => "<style>" + css + "</style>");
+for (const path of ["src/prey-v06.css", "src/prey-portraits.css"]) {
+  const tag = `<link rel="stylesheet" href="${path}">`;
+  if (!html.includes(tag)) throw new Error("Feuille de style PREY introuvable " + path);
+  const css = await readFile(join(runtime, path), "utf8");
+  html = html.replace(tag, () => "<style>" + css + "</style>");
+}
+for (const [path, url] of Object.entries(portraits)) {
+  const attribute = `src="${path}"`;
+  if (!html.includes(attribute)) throw new Error("Portrait PREY inutilisé " + path);
+  html = html.replaceAll(attribute, () => `src="${url}"`);
+}
 const tags = [...html.matchAll(/<script src="(src\/[\w.-]+\.js)"><\/script>/g)];
 if (!tags.length || !Object.keys(sprites).length) throw new Error("Scripts ou sprites PREY introuvables");
 const data = "<script>window.PREY_ICON_DATA=" + JSON.stringify(icons) +
