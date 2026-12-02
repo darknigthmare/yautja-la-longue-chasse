@@ -39,7 +39,7 @@ jobs:
           execFileSync('git',['clone','--no-local','--no-hardlinks','--depth','2','file://'+process.cwd(),root],{stdio:'inherit'});
           fs.mkdirSync(path.join(root,'.next/output/static'),{recursive:true});
           fs.cpSync(path.join(root,'public/game'),path.join(root,'.next/output/static/game'),{recursive:true});
-          fs.writeFileSync(path.join(root,'.next/routes-manifest.json'),JSON.stringify({rewrites:{afterFiles:[{source:'/game/:path*',destination:nativeAssetDestinationV1(source)}]}}));
+          fs.writeFileSync(path.join(root,'.next/routes-manifest.json'),JSON.stringify({rewrites:{afterFiles:[{source:'/game/:path*',destination:nativeAssetDestinationV1(source.sourceCommit)}]}}));
           const result=await sourceLightOriginFixtureV89({fixtureRoot:root,sha:'40084b0adfc1fd87ff3c3d1be53b16db8664b8ea'});
           assert.equal(result.retainedFiles,601);assert.equal(result.verifiedOutputFiles,601);
           assert.equal(result.generatedFilesRemoved,0);assert.equal(result.originalSourcesPreserved,true);
