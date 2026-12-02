@@ -1,0 +1,1129 @@
+{
+  "schema": "yautja.clan-war-integration-browser.v1",
+  "sourceCommit": "2b0980a63d357a453e23f8c007bbaeab6be6574d",
+  "sourceAppTree": "5976e0f3525f319c0d961dd93d7a9b5eab5784d7",
+  "status": "PASS",
+  "scope": "Production OperationsV115 components, native W3 images, real reducers, localStorage/IDB fencing and two cooperating Chromium tabs. Explicit component host, no full GameClient or remote multiplayer.",
+  "fixtures": {
+    "assault": "Two explicitly prepared non-terminal checkpoints: occupied arrival before its scheduled wave, and two native formations in contact near the bastion. Exact source HP and native serializer; no MissionResult injected.",
+    "clock": "Playwright browser clock controls Date and actual browser timers. No reducer, archive writer or Web Lock API is replaced. Pauses allow deterministic single-order commit counts and exact Outer Ops boundaries.",
+    "gallery": "Production image components in a separate declared gallery. Gallery coverage is not a claim that all units or structures were used in combat."
+  },
+  "humanArtReview": "not-recorded",
+  "canonicalOneToOne": "not-certified",
+  "remoteMultiplayerTested": false,
+  "checks": [
+    {
+      "name": "desktop: production components decode 12 props, 18 structure cells and 60 authored unit views",
+      "status": "PASS",
+      "detail": {
+        "uniqueNativeFiles": 25,
+        "galleryOnly": true
+      }
+    },
+    {
+      "name": "rts: a real management modal freezes the same field and Escape restores command without spending or ticking",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "tick": 0,
+        "pausedMs": 2100
+      }
+    },
+    {
+      "name": "desktop: 2 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "desktop: 3 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "desktop: 4 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "desktop: another real tab blocks the native tick and the same mission resumes without a second debit",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop: committed group defence survives an actual page reload",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001"
+      }
+    },
+    {
+      "name": "desktop: three Outer Ops preflight focuses are read-only and the selected source team costs one RAV",
+      "status": "PASS",
+      "detail": {
+        "first": "halt"
+      }
+    },
+    {
+      "name": "desktop: Outer Ops halt and second order survive reload; the genuine timed report is emitted once",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "orderFirst": "halt",
+        "pauseAudits": [
+          {
+            "kind": "halt",
+            "orderedAt": 1796223603265,
+            "endsAt": 1796223618265,
+            "pausedThrough": 1796223618264,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 2 % du trajet courant · passage actuel : 2 %"
+          },
+          {
+            "kind": "detour",
+            "orderedAt": 1796223619265,
+            "endsAt": 1796223629265,
+            "pausedThrough": 1796223629264,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 5 % du trajet courant · passage actuel : 5 %"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop: three Outer Ops preflight focuses are read-only and the selected source team costs one RAV",
+      "status": "PASS",
+      "detail": {
+        "first": "detour"
+      }
+    },
+    {
+      "name": "desktop: Outer Ops detour and second order survive reload; the genuine timed report is emitted once",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "orderFirst": "detour",
+        "pauseAudits": [
+          {
+            "kind": "detour",
+            "orderedAt": 1796223603261,
+            "endsAt": 1796223613261,
+            "pausedThrough": 1796223613260,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 2 % du trajet courant · passage actuel : 2 %"
+          },
+          {
+            "kind": "halt",
+            "orderedAt": 1796223614261,
+            "endsAt": 1796223629261,
+            "pausedThrough": 1796223629260,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 5 % du trajet courant · passage actuel : 5 %"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop: a real occupied arrival postpones its authored wave and admits it once after reload",
+      "status": "PASS",
+      "detail": {
+        "sourceTurn": 8,
+        "preparedCheckpoint": true
+      }
+    },
+    {
+      "name": "assault: a real management modal freezes the same field and Escape restores command without spending or ticking",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "tick": 1,
+        "pausedMs": 2100
+      }
+    },
+    {
+      "name": "desktop: actual contact reduces formation HP without a second strike on either bastion",
+      "status": "PASS",
+      "detail": {
+        "preparedCheckpoint": true
+      }
+    },
+    {
+      "name": "touch-390: production components decode 12 props, 18 structure cells and 60 authored unit views",
+      "status": "PASS",
+      "detail": {
+        "uniqueNativeFiles": 25,
+        "galleryOnly": true
+      }
+    },
+    {
+      "name": "rts: a real management modal freezes the same field and Escape restores command without spending or ticking",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "tick": 0,
+        "pausedMs": 2100
+      }
+    },
+    {
+      "name": "touch-390: 2 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "touch-390: 3 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "touch-390: 4 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "touch-390: another real tab blocks the native tick and the same mission resumes without a second debit",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-390: committed group defence survives an actual page reload",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001"
+      }
+    },
+    {
+      "name": "touch-390: three Outer Ops preflight focuses are read-only and the selected source team costs one RAV",
+      "status": "PASS",
+      "detail": {
+        "first": "halt"
+      }
+    },
+    {
+      "name": "touch-390: Outer Ops halt and second order survive reload; the genuine timed report is emitted once",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "orderFirst": "halt",
+        "pauseAudits": [
+          {
+            "kind": "halt",
+            "orderedAt": 1796223603268,
+            "endsAt": 1796223618268,
+            "pausedThrough": 1796223618267,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 2 % du trajet courant · passage actuel : 2 %"
+          },
+          {
+            "kind": "detour",
+            "orderedAt": 1796223619268,
+            "endsAt": 1796223629268,
+            "pausedThrough": 1796223629267,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 5 % du trajet courant · passage actuel : 5 %"
+          }
+        ]
+      }
+    },
+    {
+      "name": "touch-390: three Outer Ops preflight focuses are read-only and the selected source team costs one RAV",
+      "status": "PASS",
+      "detail": {
+        "first": "detour"
+      }
+    },
+    {
+      "name": "touch-390: Outer Ops detour and second order survive reload; the genuine timed report is emitted once",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "orderFirst": "detour",
+        "pauseAudits": [
+          {
+            "kind": "detour",
+            "orderedAt": 1796223603212,
+            "endsAt": 1796223613212,
+            "pausedThrough": 1796223613211,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 2 % du trajet courant · passage actuel : 2 %"
+          },
+          {
+            "kind": "halt",
+            "orderedAt": 1796223614212,
+            "endsAt": 1796223629212,
+            "pausedThrough": 1796223629211,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 5 % du trajet courant · passage actuel : 5 %"
+          }
+        ]
+      }
+    },
+    {
+      "name": "touch-390: a real occupied arrival postpones its authored wave and admits it once after reload",
+      "status": "PASS",
+      "detail": {
+        "sourceTurn": 8,
+        "preparedCheckpoint": true
+      }
+    },
+    {
+      "name": "assault: a real management modal freezes the same field and Escape restores command without spending or ticking",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "tick": 1,
+        "pausedMs": 2100
+      }
+    },
+    {
+      "name": "touch-390: actual contact reduces formation HP without a second strike on either bastion",
+      "status": "PASS",
+      "detail": {
+        "preparedCheckpoint": true
+      }
+    },
+    {
+      "name": "touch-320: production components decode 12 props, 18 structure cells and 60 authored unit views",
+      "status": "PASS",
+      "detail": {
+        "uniqueNativeFiles": 25,
+        "galleryOnly": true
+      }
+    },
+    {
+      "name": "rts: a real management modal freezes the same field and Escape restores command without spending or ticking",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "tick": 0,
+        "pausedMs": 2100
+      }
+    },
+    {
+      "name": "touch-320: 2 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "touch-320: 3 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "touch-320: 4 RTS formations receive distinct orders in one durable commit",
+      "status": "PASS",
+      "detail": {
+        "clock": 0,
+        "rav": 116
+      }
+    },
+    {
+      "name": "touch-320: another real tab blocks the native tick and the same mission resumes without a second debit",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "touch-320: committed group defence survives an actual page reload",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001"
+      }
+    },
+    {
+      "name": "touch-320: three Outer Ops preflight focuses are read-only and the selected source team costs one RAV",
+      "status": "PASS",
+      "detail": {
+        "first": "halt"
+      }
+    },
+    {
+      "name": "touch-320: Outer Ops halt and second order survive reload; the genuine timed report is emitted once",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "orderFirst": "halt",
+        "pauseAudits": [
+          {
+            "kind": "halt",
+            "orderedAt": 1796223603242,
+            "endsAt": 1796223618242,
+            "pausedThrough": 1796223618241,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 2 % du trajet courant · passage actuel : 2 %"
+          },
+          {
+            "kind": "detour",
+            "orderedAt": 1796223619242,
+            "endsAt": 1796223629242,
+            "pausedThrough": 1796223629241,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 5 % du trajet courant · passage actuel : 5 %"
+          }
+        ]
+      }
+    },
+    {
+      "name": "touch-320: three Outer Ops preflight focuses are read-only and the selected source team costs one RAV",
+      "status": "PASS",
+      "detail": {
+        "first": "detour"
+      }
+    },
+    {
+      "name": "touch-320: Outer Ops detour and second order survive reload; the genuine timed report is emitted once",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "orderFirst": "detour",
+        "pauseAudits": [
+          {
+            "kind": "detour",
+            "orderedAt": 1796223603245,
+            "endsAt": 1796223613245,
+            "pausedThrough": 1796223613244,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 2 % du trajet courant · passage actuel : 2 %"
+          },
+          {
+            "kind": "halt",
+            "orderedAt": 1796223614245,
+            "endsAt": 1796223629245,
+            "pausedThrough": 1796223629244,
+            "uiRefreshMs": 1000,
+            "stoppedProgress": "Aller · 5 % du trajet courant · passage actuel : 5 %"
+          }
+        ]
+      }
+    },
+    {
+      "name": "touch-320: a real occupied arrival postpones its authored wave and admits it once after reload",
+      "status": "PASS",
+      "detail": {
+        "sourceTurn": 8,
+        "preparedCheckpoint": true
+      }
+    },
+    {
+      "name": "assault: a real management modal freezes the same field and Escape restores command without spending or ticking",
+      "status": "PASS",
+      "detail": {
+        "missionId": "W115-OPS-0001",
+        "tick": 1,
+        "pausedMs": 2100
+      }
+    },
+    {
+      "name": "touch-320: actual contact reduces formation HP without a second strike on either bastion",
+      "status": "PASS",
+      "detail": {
+        "preparedCheckpoint": true
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "desktop-gallery-props.png",
+      "sha256": "5a17fdd61cca1a5419f239925d38b63d38b82c9ecd59c6f6adbc798895e434e5",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-gallery-structures.png",
+      "sha256": "16b1e54a36b34d177952e17cb09d132c0aa1425cbd73e62b5289df482860c9f4",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-gallery-units.png",
+      "sha256": "18972f6df7db9826123ef5775301717c82dba93b6f5b857fc6f1522fab34b9c6",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-rts-real-lock.png",
+      "sha256": "518d72006ac7a3dc07b3bf123133704576603d3c1596f7d5f37795ec299177a1",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-rts-native-group.png",
+      "sha256": "aaf1c89970206b8c212a143b98a58fc4b62877f308e6ad846e3cfbf09b40d795",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-outer-preflight-halt.png",
+      "sha256": "f601088cdbeb27f77eb4576bd2b386495d0222a13d8b60fa95c92809d1909b1b",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-outer-two-orders-halt.png",
+      "sha256": "f4a98e8b21f2499e36a17f8998fc85ea3514856848f3bfa80296c3f69e5b3dd0",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-outer-native-report-halt.png",
+      "sha256": "4458f2424c433cbbd84c28b10a30c54c84c61e1a7418fd356e145e03c428540f",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-outer-preflight-detour.png",
+      "sha256": "f601088cdbeb27f77eb4576bd2b386495d0222a13d8b60fa95c92809d1909b1b",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-outer-two-orders-detour.png",
+      "sha256": "89ffb0180bc477df21659d2b558a8f87e66ca7666b740bed486de5e60748ce95",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-outer-native-report-detour.png",
+      "sha256": "4458f2424c433cbbd84c28b10a30c54c84c61e1a7418fd356e145e03c428540f",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-assault-arrival-blocked.png",
+      "sha256": "2ae053e0f55508d49417a79d70103ff906d25671e7121c7a613c405d101c5852",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-assault-arrival-admitted.png",
+      "sha256": "4fece5b6d370d93f1a0534a99bb2f36a06e5d9c2311084428fee0a971f772ada",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "desktop-assault-formation-contact.png",
+      "sha256": "630d414e39d68a386d17f2680828fea98fb31155e172e6489703f6be5603fc3f",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "path": "touch-390-gallery-props.png",
+      "sha256": "3da36324b8d96c97670388ca749a7b3b274daa4eabfb6dfe2b52c7ff52a350b1",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-gallery-structures.png",
+      "sha256": "e6d54d61659baa4cabb36502fd49f036cea881cdc7295a75798c444d1da80f0f",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-gallery-units.png",
+      "sha256": "bca66881a9d6e48e583405b06bf0b7dffd052f2c147a116bc81143c9308a4f77",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-rts-real-lock.png",
+      "sha256": "bd819764f200050360bc5e2f226818471a407cadea49204dc6000309482f118a",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-rts-native-group.png",
+      "sha256": "e61b0faa8f2de62eda21ca77a0c51a1fd7a99b6877adc5f485b30d956e63385c",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-outer-preflight-halt.png",
+      "sha256": "4562ea07f4482e82bd486b494162688a58adce058f100d0857dc83ff143218a2",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-outer-two-orders-halt.png",
+      "sha256": "e18a570a8c5f7b39b742292f735118b68bf0684005ecb1d6220c14d6d0e8e896",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-outer-native-report-halt.png",
+      "sha256": "bf55b21b777c2f0af34460e6a3e905d3f80a12cf3fcc435625e9f46408197489",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-outer-preflight-detour.png",
+      "sha256": "4562ea07f4482e82bd486b494162688a58adce058f100d0857dc83ff143218a2",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-outer-two-orders-detour.png",
+      "sha256": "e18a570a8c5f7b39b742292f735118b68bf0684005ecb1d6220c14d6d0e8e896",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-outer-native-report-detour.png",
+      "sha256": "bf55b21b777c2f0af34460e6a3e905d3f80a12cf3fcc435625e9f46408197489",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-assault-arrival-blocked.png",
+      "sha256": "cf25061041a9795255b7fc58d943eccef5a0c7992e771b185551dd1890a8c61a",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-assault-arrival-admitted.png",
+      "sha256": "dae0409610c230ee4aa0e2378e34295b00c7f48d44c9a358341c3e1b5fac30a3",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-390-assault-formation-contact.png",
+      "sha256": "8d4fc41a71f94e1344c5c7903b0c8dea209db60c9508467cbdd2269373b420bb",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "touch-320-gallery-props.png",
+      "sha256": "cce3ea58b04941be7a6e6c0c30d37c60228edf0270882e4f1b0ede82b821eafb",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-gallery-structures.png",
+      "sha256": "88f29fef3212567240048068a5814b46c10cb01287901a8255afa48f56f1881a",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-gallery-units.png",
+      "sha256": "741738505562d7ac07233b7df22ab4bbdb0ab575c588682343f44bd03586081b",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-rts-real-lock.png",
+      "sha256": "d9d9421ecdc004988dc6ebd5b11641c5b4411fe6a81ed6614e934055ed823ec6",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-rts-native-group.png",
+      "sha256": "fb5636dc20cf98d0b4f3bdba056a1b2d5dde5e363bdcba886773f99bae909b18",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-outer-preflight-halt.png",
+      "sha256": "ffacda0dfee15926c6ed5ae8e4cf673957fd335acbb88577824efa6444cf8448",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-outer-two-orders-halt.png",
+      "sha256": "de2999b2dd778f8e795e149148c4e7b055c72c94889099049c2f9e0eca185cab",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-outer-native-report-halt.png",
+      "sha256": "cdd3c2b17de2875647aa9ca55ab4c1ad6ac4237badf44b9f835c0549274ed1ac",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-outer-preflight-detour.png",
+      "sha256": "ffacda0dfee15926c6ed5ae8e4cf673957fd335acbb88577824efa6444cf8448",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-outer-two-orders-detour.png",
+      "sha256": "de2999b2dd778f8e795e149148c4e7b055c72c94889099049c2f9e0eca185cab",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-outer-native-report-detour.png",
+      "sha256": "cdd3c2b17de2875647aa9ca55ab4c1ad6ac4237badf44b9f835c0549274ed1ac",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-assault-arrival-blocked.png",
+      "sha256": "a9e664034f450339a767cc09e93bacb24254baa0808bac6af6f96966c04a3046",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-assault-arrival-admitted.png",
+      "sha256": "696a046acc5ee97d452fc420a3288c086856a78c0ba5f0c736b0b09526ea900d",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    },
+    {
+      "path": "touch-320-assault-formation-contact.png",
+      "sha256": "5718adedfde82a0ba2780022ec1cd28e24c16d16e77990beedfb2871cd6a80f0",
+      "status": "CAPTURED_UNREVIEWED_ART",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      }
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "servedNativeAssets": [
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-empty.png",
+      "bytes": 1026401,
+      "sha256": "debcde50c31a3e5cf3eb5cf4f57de77a3f344651bd8e53f4d744966889869097"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-active.png",
+      "bytes": 698686,
+      "sha256": "2edc08600786ea0abd2c15dacd4ad8d5db2837684cdae9211064d0164b63e06a"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-disabled.png",
+      "bytes": 691214,
+      "sha256": "5ed43ec3c3c5eabf0cc6ca9300ac50180b734aab628be1ea6135df14493702b9"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-disabled.png",
+      "bytes": 527895,
+      "sha256": "3e567489c3ab854bb3725e2be04f67939c731abd91f020aa186f71922e7ef13c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-active.png",
+      "bytes": 566002,
+      "sha256": "eb1ce7b5d03d7c4d3e99be48b2a7c5b011b2d273233a2bc770000cd5acfcf610"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-sealed.png",
+      "bytes": 1029189,
+      "sha256": "2e27cea37721bec79d5a8799dc1848adefcddb36b9010404dd123120f3696819"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-open.png",
+      "bytes": 1346574,
+      "sha256": "4a7606284619e071092b8ffaeb466529be3fceefadbe27725b6afe495e0ffddf"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-intact.png",
+      "bytes": 1206652,
+      "sha256": "bf9ce8dad88b208da09bc1d53a92e38fb4b5456c86163a4c3216dea7a30b5d72"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-damaged.png",
+      "bytes": 1228587,
+      "sha256": "aa9da0217b57f803989cdb2f9f06cec859f10956edfe3863b33c75c29508bf2d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-active.png",
+      "bytes": 805650,
+      "sha256": "366dd0449f3c76b5c0ac1d5a4197b55b2117123b373ff74591749f293c447a6c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-disabled.png",
+      "bytes": 778204,
+      "sha256": "c0b9b6e54c60cfbdd9955aa701c3ea4058d33cf6766a9c0e9819e8e28e363379"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-stocked.png",
+      "bytes": 1104336,
+      "sha256": "5d4972c4adf37f1860f63a4a8ad8945deb142b16dc3f5ecaec707a12d04053a3"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s01-s06.png",
+      "bytes": 2164707,
+      "sha256": "8361836c3d7f6713a41a636a8be3c81af32c600bae55a2e74f02e694f32ea8cc"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s13-s18.png",
+      "bytes": 2490903,
+      "sha256": "7b0bc7d53ffd0b0b836e4726035bcdf5338fe3f3d7358cc84eda863f3cd7402d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s07-s12.png",
+      "bytes": 2272847,
+      "sha256": "0314da26b2b08230b9804e5456c51bbf7f892d6aecd9a5d1922ec1ca6ea6a338"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06.png",
+      "bytes": 2174626,
+      "sha256": "a893fccf7912c25fcc3d876adaacb638a73877cb4fc3a572c98d0ee5f79502de"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06-left.png",
+      "bytes": 2214696,
+      "sha256": "402d04833160683162f42f44baddc7793650c8d7935da4e38fe0ebe0ff5cead4"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12.png",
+      "bytes": 2302401,
+      "sha256": "18441dc7d983b6c152ef1315de21c95ce889593de89631fa298f567d5514557f"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12-left.png",
+      "bytes": 2306932,
+      "sha256": "7f5defd46fd003e318d072f662e15ca45e035713228c9e4aaf7d31f43b48dbfd"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18.png",
+      "bytes": 2392467,
+      "sha256": "85efe6acec114fb8751703b5a75b0bdf9ef420dd08ede4a2b4f1a1b12ea83350"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18-left.png",
+      "bytes": 2381255,
+      "sha256": "e6b0097a2e3c08662dcb63e27ab33988563ff4414e3013dfdac4098d1a62205c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24.png",
+      "bytes": 2300444,
+      "sha256": "7090afba27038be0013b70b92a0eec00bd48c2edfbade7d5e7e57d1894bfb6ba"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24-left.png",
+      "bytes": 2136209,
+      "sha256": "9ec7c9a0db8a449b16742e0eef8f994414cb4aa8d9418d19bf61916d91ad1828"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30-left.png",
+      "bytes": 2111863,
+      "sha256": "417013d552f1fd7dca4fcc674b2848753903eff8baa21cba5a73a96c2c59c7ba"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30.png",
+      "bytes": 2284126,
+      "sha256": "ceb96a95112dc896c4ed77336b939f7111a16bcf0cba4e4df1c940fc59e46f6d"
+    },
+    {
+      "path": "public/game/clan-ship/props/council-table-v1.webp",
+      "bytes": 144870,
+      "sha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a"
+    },
+    {
+      "path": "public/game/clan-ship/props/medical-bed-v1.webp",
+      "bytes": 137336,
+      "sha256": "b291617187af6d05b33fd8740621ede91d1856b9058db85ca0cc17847026de0f"
+    },
+    {
+      "path": "public/game/clan-ship/props/berth-console-v1.webp",
+      "bytes": 174630,
+      "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7"
+    }
+  ],
+  "nativeInputFiles": [
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-damaged.png",
+      "bytes": 1228587,
+      "sha256": "aa9da0217b57f803989cdb2f9f06cec859f10956edfe3863b33c75c29508bf2d",
+      "gitBlob": "b50e5c2c098981491d68dcc24f2f2a7f2d9639a8"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-intact.png",
+      "bytes": 1206652,
+      "sha256": "bf9ce8dad88b208da09bc1d53a92e38fb4b5456c86163a4c3216dea7a30b5d72",
+      "gitBlob": "4e59a2577000c4f44c7eb853ab3f5c8f8daf08c5"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-active.png",
+      "bytes": 566002,
+      "sha256": "eb1ce7b5d03d7c4d3e99be48b2a7c5b011b2d273233a2bc770000cd5acfcf610",
+      "gitBlob": "6617c75c43dc5efb41e5dae599c5ed5193ed2edd"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-disabled.png",
+      "bytes": 527895,
+      "sha256": "3e567489c3ab854bb3725e2be04f67939c731abd91f020aa186f71922e7ef13c",
+      "gitBlob": "24e9658fe5ee0d6356ae260daed881ae53892b44"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-active.png",
+      "bytes": 805650,
+      "sha256": "366dd0449f3c76b5c0ac1d5a4197b55b2117123b373ff74591749f293c447a6c",
+      "gitBlob": "33ae324cb63ac0f43f5fbe0f57a9869b3432e866"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/core-disabled.png",
+      "bytes": 778204,
+      "sha256": "c0b9b6e54c60cfbdd9955aa701c3ea4058d33cf6766a9c0e9819e8e28e363379",
+      "gitBlob": "e96c1374ea49276052d6dccc5f10a50a446ce868"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-empty.png",
+      "bytes": 1026401,
+      "sha256": "debcde50c31a3e5cf3eb5cf4f57de77a3f344651bd8e53f4d744966889869097",
+      "gitBlob": "2689bb6b50adfe9c4e240631242e1c361177a9ba"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-stocked.png",
+      "bytes": 1104336,
+      "sha256": "5d4972c4adf37f1860f63a4a8ad8945deb142b16dc3f5ecaec707a12d04053a3",
+      "gitBlob": "7dfd7656cb0149db0cf3368c4a4c06f5f0dfd25a"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-active.png",
+      "bytes": 698686,
+      "sha256": "2edc08600786ea0abd2c15dacd4ad8d5db2837684cdae9211064d0164b63e06a",
+      "gitBlob": "f3b38616038b7d8e586a7364937c6e98c0922a5a"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-disabled.png",
+      "bytes": 691214,
+      "sha256": "5ed43ec3c3c5eabf0cc6ca9300ac50180b734aab628be1ea6135df14493702b9",
+      "gitBlob": "f0b6ba6cb7c4dc4034c66e9240365938680a97d8"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-open.png",
+      "bytes": 1346574,
+      "sha256": "4a7606284619e071092b8ffaeb466529be3fceefadbe27725b6afe495e0ffddf",
+      "gitBlob": "894b64f1bf0b6019a80936158180eb2e689bf91b"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-sealed.png",
+      "bytes": 1029189,
+      "sha256": "2e27cea37721bec79d5a8799dc1848adefcddb36b9010404dd123120f3696819",
+      "gitBlob": "8341313a70bca309035201fefc441bcaacf1198c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s01-s06.png",
+      "bytes": 2164707,
+      "sha256": "8361836c3d7f6713a41a636a8be3c81af32c600bae55a2e74f02e694f32ea8cc",
+      "gitBlob": "fc9d8fb0c57c429cbe8bf287fd7eea9dc95b668f"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s07-s12.png",
+      "bytes": 2272847,
+      "sha256": "0314da26b2b08230b9804e5456c51bbf7f892d6aecd9a5d1922ec1ca6ea6a338",
+      "gitBlob": "d518dfc44b0bda2141fd6d43b555b382e169a268"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/structures/s13-s18.png",
+      "bytes": 2490903,
+      "sha256": "7b0bc7d53ffd0b0b836e4726035bcdf5338fe3f3d7358cc84eda863f3cd7402d",
+      "gitBlob": "edc72532b1fe996e25ee9cf6bf8225bc1860b36f"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06.png",
+      "bytes": 2174626,
+      "sha256": "a893fccf7912c25fcc3d876adaacb638a73877cb4fc3a572c98d0ee5f79502de",
+      "gitBlob": "9656ebbf1354f356a57c0c676a2a8b5c623a934c"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06-left.png",
+      "bytes": 2214696,
+      "sha256": "402d04833160683162f42f44baddc7793650c8d7935da4e38fe0ebe0ff5cead4",
+      "gitBlob": "43d75149753ed32edb99cd0f27988fae6c0852b0"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12.png",
+      "bytes": 2302401,
+      "sha256": "18441dc7d983b6c152ef1315de21c95ce889593de89631fa298f567d5514557f",
+      "gitBlob": "968d5caad9ae57bf90ffc3833a39c74db29b2a41"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u07-u12-left.png",
+      "bytes": 2306932,
+      "sha256": "7f5defd46fd003e318d072f662e15ca45e035713228c9e4aaf7d31f43b48dbfd",
+      "gitBlob": "1119ca22de9178a8edb8292f0706aa5d2bf535a7"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18.png",
+      "bytes": 2392467,
+      "sha256": "85efe6acec114fb8751703b5a75b0bdf9ef420dd08ede4a2b4f1a1b12ea83350",
+      "gitBlob": "c01259287701e0e7c582152c9137f1338087e409"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u13-u18-left.png",
+      "bytes": 2381255,
+      "sha256": "e6b0097a2e3c08662dcb63e27ab33988563ff4414e3013dfdac4098d1a62205c",
+      "gitBlob": "7a0f19246df8435e68d9b6f0f7f41a18d4fe6df4"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24.png",
+      "bytes": 2300444,
+      "sha256": "7090afba27038be0013b70b92a0eec00bd48c2edfbade7d5e7e57d1894bfb6ba",
+      "gitBlob": "659208c26cf3357d89e97011fbb9413ca8b0b2dd"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u19-u24-left.png",
+      "bytes": 2136209,
+      "sha256": "9ec7c9a0db8a449b16742e0eef8f994414cb4aa8d9418d19bf61916d91ad1828",
+      "gitBlob": "32b9598518469507f1e53dcb1f0de2f3fc108e66"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30.png",
+      "bytes": 2284126,
+      "sha256": "ceb96a95112dc896c4ed77336b939f7111a16bcf0cba4e4df1c940fc59e46f6d",
+      "gitBlob": "a2805b92c382a161c2a93f006af8f8c539a4d96d"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u25-u30-left.png",
+      "bytes": 2111863,
+      "sha256": "417013d552f1fd7dca4fcc674b2848753903eff8baa21cba5a73a96c2c59c7ba",
+      "gitBlob": "41522b87657102727f65717704b3be11f3bbe540"
+    }
+  ],
+  "bundle": {
+    "jsSha256": "7ca2ddc2d1ec79670b9e50e981be6f9b1aff515734a4b17ef5a5a82c9c564069",
+    "cssSha256": "55df23d02ff4b783178d4a33c31195a44abfc724f6815afbab236be243b2f2fb",
+    "fixtureSha256": "2cd6d5d4e4f8779083bea3eeef353f30030847c66eba3ae4d8998183e6462553"
+  },
+  "browserVersion": "158.0.8127.88",
+  "finishedAt": "2026-12-02T19:28:43.780Z"
+}
