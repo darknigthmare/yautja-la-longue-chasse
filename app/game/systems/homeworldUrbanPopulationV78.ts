@@ -5,7 +5,7 @@ import {HOMEWORLD_ACTOR} from './homeworldCity';
 import {HOMEWORLD_URBAN_PROPS_V78,HOMEWORLD_URBAN_RESERVES_V78,homeworldUrbanWalkableV78} from './homeworldStreetModulesV78';
 import {homeworldCourtPolygonV80 as homeworldExteriorPolygonV76} from './homeworldCourtArtV80';
 import {homeworldUrbanCorridorV78,homeworldUrbanOverlapV78,type HomeworldUrbanPointV78} from './homeworldUrbanLayoutV78';
-import {homeworldResidentRoleV72,type HomeworldCivilianRoleV72} from './homeworldIdentityV72';
+import {homeworldResidentRoleV72,homeworldResidentLegacyRoleV72,type HomeworldCivilianRoleV72} from './homeworldIdentityV72';
 import {HOMEWORLD_AUTHORED_COURTS_V81} from './homeworldAuthoredLotsV81';
 import npcAdditionsV84 from '../data/homeworldNpcAdditionsV84.json';
 export interface HomeworldUrbanExtraV78 extends HomeworldResidentV69 {
@@ -17,7 +17,7 @@ const lowerRoles:readonly HomeworldCivilianRoleV72[]=['witness','artisan','forge
 const seeds=HOMEWORLD_AUTHORED_COURTS_V81.map((court,i)=>({id:(i<7?'quay-':'lower-')+(i<7?i:i-7),levelId:court.levelId,districtId:court.districtId,
  path:court.pedestrian,civilianRole:i<7?quayRoles[i]:lowerRoles[i-7]}));
 const originalExtras:readonly HomeworldUrbanExtraV78[]=seeds.map((seed,i)=>{
- const source=HOMEWORLD_RESIDENTS_V77.find(r=>r.morphId!=='young'&&homeworldResidentRoleV72(r)===seed.civilianRole);
+ const source=HOMEWORLD_RESIDENTS_V77.find(r=>r.morphId!=='young'&&homeworldResidentLegacyRoleV72(r)===seed.civilianRole);
  if(!source)throw Error('Missing original persona for measured courtyard costume: '+seed.civilianRole);
  return{...source,id:'urban-v78:extra:'+seed.id,name:undefined,activity:undefined,districtId:seed.districtId,
  levelId:seed.levelId,sourceResidentId:source.id,path:seed.path.map(p=>({...p})),
@@ -25,7 +25,7 @@ const originalExtras:readonly HomeworldUrbanExtraV78[]=seeds.map((seed,i)=>{
 });
 const serviceExtrasV84:readonly HomeworldUrbanExtraV78[]=npcAdditionsV84.urban.map(seed=>{
  const civilianRole=seed.fallbackRole as HomeworldCivilianRoleV72;
- const source=HOMEWORLD_RESIDENTS_V77.find(r=>r.morphId!=='young'&&homeworldResidentRoleV72(r)===civilianRole);
+ const source=HOMEWORLD_RESIDENTS_V77.find(r=>r.morphId!=='young'&&homeworldResidentLegacyRoleV72(r)===civilianRole);
  if(!source)throw Error('Missing native fallback for service attendant: '+seed.id);
  return {...source,id:seed.id,role:seed.label,name:undefined,activity:undefined,districtId:seed.districtId,
   levelId:seed.levelId as HomeworldLevelV77,sourceResidentId:source.id,path:seed.path.map(p=>({...p})),
