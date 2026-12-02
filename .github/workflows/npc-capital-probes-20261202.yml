@@ -1,0 +1,44 @@
+name: NPC capital placement probes
+on:
+  push:
+    branches: [codex/npc-verify-capital-probes-20261202]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /lib/
+            /types/
+            /public/**/*.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/probe-npc-capital-20261202.mjs
+      - name: Preserve geometry probe
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: capital-placement-probe
+          path: outputs/npc-capital-probes-20261202
+      - name: Publish small geometry report
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- outputs/npc-capital-probes-20261202/result.json
+          git commit -m 'Preserve capital NPC placement geometry probe'
+          git push origin HEAD:refs/heads/codex/npc-verify-capital-probes-evidence-20261202
