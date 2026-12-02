@@ -12,7 +12,7 @@ jobs:
       - name: Checkout the exact native wall implementation
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 3f1e73f23e60fa769c2d9567f825fdb50a4e3613
+          ref: dc3ec5cf78dcd48e4c7f7c96145569f99e7c5156
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
