@@ -15,9 +15,11 @@ malformées pour cet affichage. L’interface nomme explicitement ce relevé
 ni valider la reprise native. Un relevé illisible reste indisponible.
 
 L’équipement correspond aux deux armes, aux deux équipements et à l’armure
-réellement importés dans le mandat. Les commandes sont produites par
+réellement importés dans le mandat, avec leurs niveaux d’amélioration acquis. Les commandes sont produites par
 `controlBindingsForContext` et `controlActionShortcut` avec le profil du
-combattant, sans liste de touches supposée par défaut.
+combattant, sans liste de touches supposée par défaut. La rubrique ajoute les
+boutons de manette réellement remappés et distingue la visée/prise en bascule
+du maintien selon les préférences importées.
 
 ## Propriété du terrain et des sauvegardes
 
