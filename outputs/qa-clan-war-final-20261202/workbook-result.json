@@ -1,0 +1,116 @@
+{
+  "sourceCommit": "bdb5d61a62fab20c9e09b012cb0b5953f047b63f",
+  "status": "PASS",
+  "checks": [
+    "Node evidence export --require-mounted",
+    "Python seven-sheet build",
+    "Node export --check",
+    "Python workbook --check",
+    "Runtime freeze --check"
+  ],
+  "entries": [
+    {
+      "sourcePath": "production/CLAN_WAR_SPRITES_20261202.json",
+      "path": "outputs/qa-clan-war-final-20261202/CLAN_WAR_SPRITES_20261202.json",
+      "bytes": 461275,
+      "sha256": "5185c48610d491419d10f6bc478f9ab76d1f391bb73ccf3b781741c89443ae3c"
+    },
+    {
+      "sourcePath": "production/CLAN_WAR_SPRITES_20261202.csv",
+      "path": "outputs/qa-clan-war-final-20261202/CLAN_WAR_SPRITES_20261202.csv",
+      "bytes": 236276,
+      "sha256": "d158a10228dc0db2fbf4c04de7f7ccd33eec6d5bae96faca85578a3170ffaf7e"
+    },
+    {
+      "sourcePath": "production/CLAN_WAR_SPRITES_20261202.xlsx",
+      "path": "outputs/qa-clan-war-final-20261202/CLAN_WAR_SPRITES_20261202.xlsx",
+      "bytes": 67457,
+      "sha256": "db81083c81b837411d73821c4e83b861b04fb92c0ab791d2190da9fd4b2eb52c"
+    },
+    {
+      "sourcePath": "app/game/data/clanWarUnitSprites.json",
+      "path": "outputs/qa-clan-war-final-20261202/clanWarUnitSprites.json",
+      "bytes": 34515,
+      "sha256": "0d1a0da9c5415f4dbb7c67eb66f9f170838a1d88c5519acf1e6c731023c302c2"
+    },
+    {
+      "sourcePath": "app/game/data/clanWarFieldArt.json",
+      "path": "outputs/qa-clan-war-final-20261202/clanWarFieldArt.json",
+      "bytes": 20284,
+      "sha256": "207ddb70d6bba3fc64f57eaa2427f902aea493216c6b8b5b71d5abc0268960cc"
+    },
+    {
+      "sourcePath": "app/game/systems/mobility/source-art-20261202.json",
+      "path": "outputs/qa-clan-war-final-20261202/source-art-20261202.json",
+      "bytes": 34585,
+      "sha256": "21926c93698eef8a4e3fbe7c7a3c4c3a99ea3ac2ecf27f74887db8819f9281bb"
+    },
+    {
+      "sourcePath": "production/CLAN_WAR_HERO_GAMECLIENT_20261202.fixture.json",
+      "path": "outputs/qa-clan-war-final-20261202/CLAN_WAR_HERO_GAMECLIENT_20261202.fixture.json",
+      "bytes": 999,
+      "sha256": "7d2083d2c1dcc85c738b6d27102fe4e0b1a5b225d54bb625b4dbb9251d099e56"
+    },
+    {
+      "sourcePath": "production/CLAN_WAR_SPRITES_20261202.pit-audit.json",
+      "path": "outputs/qa-clan-war-final-20261202/CLAN_WAR_SPRITES_20261202.pit-audit.json",
+      "bytes": 62908,
+      "sha256": "4bb4afede0d1005c55e9b976dea1b3db47da5be5c5bab881b6795231b4827b42"
+    },
+    {
+      "sourcePath": "scripts/qa-clan-war-integration-20261202.mjs",
+      "path": "outputs/qa-clan-war-final-20261202/recipes/qa-clan-war-integration-20261202.mjs",
+      "bytes": 30357,
+      "sha256": "2654f5b71ee500b04d7fa2303746642cb58bd9b4124d1be44464bda2760c639a"
+    },
+    {
+      "sourcePath": "scripts/qa-clan-war-hero-v116.mjs",
+      "path": "outputs/qa-clan-war-final-20261202/recipes/qa-clan-war-hero-v116.mjs",
+      "bytes": 23555,
+      "sha256": "925df4ad223133bc1b6957bf79dc5c75cde89756486b9973f130145149536341"
+    },
+    {
+      "sourcePath": "scripts/qa-clan-war-hero-gameclient-20261202.mjs",
+      "path": "outputs/qa-clan-war-final-20261202/recipes/qa-clan-war-hero-gameclient-20261202.mjs",
+      "bytes": 22229,
+      "sha256": "4d6cb9e48f5e91f4c91ccda03379dcd0f90d4b482bb1c223eb7c09986c638152"
+    },
+    {
+      "sourcePath": "scripts/qa-clan-war-four-modes-v147.mjs",
+      "path": "outputs/qa-clan-war-final-20261202/recipes/qa-clan-war-four-modes-v147.mjs",
+      "bytes": 11909,
+      "sha256": "1140f164bfeb6dfe0f4778fff10941e298905776a5d87f9d652e51ee4c2c7fb4"
+    },
+    {
+      "sourcePath": "scripts/qa-clan-war-v115-multitab-v151.mjs",
+      "path": "outputs/qa-clan-war-final-20261202/recipes/qa-clan-war-v115-multitab-v151.mjs",
+      "bytes": 23305,
+      "sha256": "7cc35e02655de5edf5cb0144712fe64424b23280adebea3ba10282a426e823ea"
+    },
+    {
+      "sourcePath": "scripts/qa-clan-war-rts-two-tabs-v152.mjs",
+      "path": "outputs/qa-clan-war-final-20261202/recipes/qa-clan-war-rts-two-tabs-v152.mjs",
+      "bytes": 12980,
+      "sha256": "979e9209dd1abe14bd10684abf8fd3dc19cb6c2eeb7c73f9ef93bad77464210a"
+    },
+    {
+      "sourcePath": "scripts/qa-clan-war-rts-group-orders-20261202.mjs",
+      "path": "outputs/qa-clan-war-final-20261202/recipes/qa-clan-war-rts-group-orders-20261202.mjs",
+      "bytes": 9049,
+      "sha256": "2f45263543446efd2ac983bd9a7d459b8c586a7dfeb69233771f1bc22354d7f1"
+    },
+    {
+      "sourcePath": "scripts/qa-mobility-source-art-20261202.mjs",
+      "path": "outputs/qa-clan-war-final-20261202/recipes/qa-mobility-source-art-20261202.mjs",
+      "bytes": 7318,
+      "sha256": "5c9a4aab89ae44f70f144f039ef7746aff716b07929992348ee2d90359658df2"
+    },
+    {
+      "sourcePath": "scripts/export-clan-war-integration-20261202.mjs",
+      "path": "outputs/qa-clan-war-final-20261202/recipes/export-clan-war-integration-20261202.mjs",
+      "bytes": 32864,
+      "sha256": "8ae55f37af7973d28339bfcc95f1e956a6d6728ad5f6c9b6db5256ad1dcc11ac"
+    }
+  ],
+  "scope": "Workbook reproducibility and exact declared source/evidence mapping. Missing gameplay or human review remains open in the workbook."
+}

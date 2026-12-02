@@ -1,0 +1,141 @@
+{
+  "schema": 147,
+  "scope": "Four REAL ClanWarOperationsV115 mini-gameplays using source V6 and browser persistence. Not an adapter for 30 V85 planets, not full GameClient menus.",
+  "nativeAssets": [
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-empty.png",
+      "bytes": 1026401,
+      "sha256": "debcde50c31a3e5cf3eb5cf4f57de77a3f344651bd8e53f4d744966889869097"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-intact.png",
+      "bytes": 1206652,
+      "sha256": "bf9ce8dad88b208da09bc1d53a92e38fb4b5456c86163a4c3216dea7a30b5d72"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-sealed.png",
+      "bytes": 1029189,
+      "sha256": "2e27cea37721bec79d5a8799dc1848adefcddb36b9010404dd123120f3696819"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/relay-active.png",
+      "bytes": 698686,
+      "sha256": "2edc08600786ea0abd2c15dacd4ad8d5db2837684cdae9211064d0164b63e06a"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/beacon-active.png",
+      "bytes": 566002,
+      "sha256": "eb1ce7b5d03d7c4d3e99be48b2a7c5b011b2d273233a2bc770000cd5acfcf610"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06.png",
+      "bytes": 2174626,
+      "sha256": "a893fccf7912c25fcc3d876adaacb638a73877cb4fc3a572c98d0ee5f79502de"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06-left.png",
+      "bytes": 2214696,
+      "sha256": "402d04833160683162f42f44baddc7793650c8d7935da4e38fe0ebe0ff5cead4"
+    }
+  ],
+  "nativeHttpErrors": [],
+  "uniqueModes": [
+    "assault",
+    "outer",
+    "stealth",
+    "rts"
+  ],
+  "modeLaunches": 4,
+  "resumes": 4,
+  "unrelatedCampaignWrites": 0,
+  "oneToOneArtValidated": 0,
+  "checks": [
+    {
+      "name": "Real Assaut latéral launches one V6 operation with identified troops and a single RAV debit",
+      "status": "PASS",
+      "detail": {
+        "mode": "assault",
+        "team": "W115-TEAM-01",
+        "target": "W3-K02",
+        "archive": "V115 only"
+      }
+    },
+    {
+      "name": "Real Assaut latéral resumes with correct mission mode and target, not an Assault UI reset",
+      "status": "PASS",
+      "detail": {
+        "mode": "assault",
+        "target": "W3-K02",
+        "serial": 1
+      }
+    },
+    {
+      "name": "Real Opérations déléguées launches one V6 operation with identified troops and a single RAV debit",
+      "status": "PASS",
+      "detail": {
+        "mode": "outer",
+        "team": "W115-TEAM-01",
+        "target": "W3-K02",
+        "archive": "V115 only"
+      }
+    },
+    {
+      "name": "Real Opérations déléguées resumes with correct mission mode and target, not an Assault UI reset",
+      "status": "PASS",
+      "detail": {
+        "mode": "outer",
+        "target": "W3-K02",
+        "serial": 1
+      }
+    },
+    {
+      "name": "Real Infiltration launches one V6 operation with identified troops and a single RAV debit",
+      "status": "PASS",
+      "detail": {
+        "mode": "stealth",
+        "team": "W115-TEAM-01",
+        "target": "W3-K02",
+        "archive": "V115 only"
+      }
+    },
+    {
+      "name": "Real Infiltration resumes with correct mission mode and target, not an Assault UI reset",
+      "status": "PASS",
+      "detail": {
+        "mode": "stealth",
+        "target": "W3-K02",
+        "serial": 1
+      }
+    },
+    {
+      "name": "Real stealth movement after resuming advances exactly the same saved exercise",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "name": "Gauntlet Wolf cosmetic HUD changes WITHOUT any stealth/war archive mutation",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "name": "Real RTS launches one V6 operation with identified troops and a single RAV debit",
+      "status": "PASS",
+      "detail": {
+        "mode": "rts",
+        "team": "W115-TEAM-01",
+        "target": "W3-K02",
+        "archive": "V115 only"
+      }
+    },
+    {
+      "name": "Real RTS resumes with correct mission mode and target, not an Assault UI reset",
+      "status": "PASS",
+      "detail": {
+        "mode": "rts",
+        "target": "W3-K02",
+        "serial": 1
+      }
+    }
+  ],
+  "errors": []
+}
