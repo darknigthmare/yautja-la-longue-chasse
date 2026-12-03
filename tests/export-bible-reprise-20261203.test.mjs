@@ -22,7 +22,8 @@ const IDS = [
   "L20_PERSONNALISATION_180_214", "L20_CAMPAGNES_MAUSOLEE", "L20_BANC_DEV", "L20_ART_FIDELITE",
 ];
 function input() {
-  const inventory = { ...structuredClone(historical), date: "2026-12-03", actualiseLe: "2026-12-03" };
+  const inventory = { ...structuredClone(historical), date: "2026-12-03", actualiseLe: "2026-12-03",
+    reprise20261203: { candidateStatus: "SOURCE_PREPARED_PENDING_EXECUTION", scope: "Synthetic source-composition snapshot." } };
   inventory.transverses.push(...IDS.map(id => ({
     id, titre: id, etat: "PARTIEL_MISSION", observation: "LotXX · Candidat préparé, qualification à exécuter. Exemple synthétique de test.",
     etatDeLivraison: "SOURCE PRÉPARÉE · À QUALIFIER", reste: "Les critères globaux restent ouverts.", preuves: [], preuvesLivraison: [],
@@ -102,6 +103,12 @@ test("l’avenant lie les preuves pertinentes sans modifier les68missions, les a
   assert.equal(JSON.stringify(source), bytes);
   assert.equal(JSON.stringify(historical), historyBytes);
   assert.deepEqual(out.inventory.missions, historical.missions);
+  assert.deepEqual(out.inventory.preparationHistorique20261203, source.inventory.reprise20261203);
+  assert.equal(out.inventory.reprise20261203.candidateStatus, "QUALIFIED_TECHNICAL_ONLY");
+  assert.equal(out.inventory.reprise20261203.sourceCommit, proof.sourceCommit);
+  assert.equal(out.inventory.reprise20261203.sourceAppTree, proof.sourceAppTree);
+  assert.equal(out.inventory.reprise20261203.runURL, proof.runURL);
+  assert.equal(out.inventory.reprise20261203.artQualificationStatus, "PENDING_DEDICATED_ART_AUDIT");
   assert.deepEqual(out.inventory.transverses.slice(0, historical.transverses.length), historical.transverses);
   assert.deepEqual(out.inventory.aventants, historical.aventants);
   assert.equal(out.inventory.missions.filter(row => row.etatSurMain === "PARTIEL_MISSION").length, 1);

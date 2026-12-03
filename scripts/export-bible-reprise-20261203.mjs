@@ -168,6 +168,17 @@ export function qualifyBibleAddendum20261203({ inventory, lots, historical, qual
     historicalMissionCounts: { RACCORDE: 67, PARTIEL_MISSION: 1 },
     artQualificationStatus: "PENDING_DEDICATED_ART_AUDIT",
     limits: Object.fromEntries(FLAGS.map(flag => [flag, false])) };
+  if (result.reprise20261203 !== undefined) {
+    // Preserve the composition snapshot explicitly; only the checked core above
+    // can replace the current candidate state with a bounded technical result.
+    result.preparationHistorique20261203 = structuredClone(result.preparationHistorique20261203 ?? result.reprise20261203);
+    result.reprise20261203 = {
+      ...result.reprise20261203,
+      candidateStatus: "QUALIFIED_TECHNICAL_ONLY",
+      sourceCommit, sourceAppTree, runURL: proof.runURL,
+      artQualificationStatus: "PENDING_DEDICATED_ART_AUDIT",
+    };
+  }
   result.qualification20261203 = metadata;
   priority.qualification20261203 = structuredClone(metadata);
   return { inventory: result, lots: priority, metadata };
