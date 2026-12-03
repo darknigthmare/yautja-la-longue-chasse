@@ -110,6 +110,12 @@ test("l’avenant lie les preuves pertinentes sans modifier les68missions, les a
   assert(orbital.qualification20261203.checks.some(check => check.id === "orbital"));
   assert(!orbital.qualification20261203.checks.some(check => check.id === "dlc"));
   assert(orbital.preuvesLivraison.includes(proof.runURL));
+  const customization = out.inventory.transverses.find(row => row.id === "L20_PERSONNALISATION_180_214");
+  assert(customization.qualification20261203.checks.some(check => check.id === "dev"));
+  assert.match(customization.qualification20261203.scope, /Synthetic dev receipt/);
+  assert(!customization.qualification20261203.checks.some(check => check.id === "orbital" || check.id === "dlc"));
+  assert.equal(customization.etat, "PARTIEL_MISSION");
+  assert.equal(out.inventory.qualification20261203.limits.canonCertified, false);
   const art = out.inventory.transverses.find(row => row.id === "L20_ART_FIDELITE");
   const artEntry = out.lots.lots.find(lot => lot.priority === "P3").entries[0];
   const artDelivery = out.lots.deliveries[6];

@@ -13,8 +13,9 @@
     "dlc": "c3a16e4d85451e2722c9865f9c915e3367a59709",
     "nativeInputFixes": "83f0df73ebf3f9617ef91bdadaad4c856a343048",
     "tracking": "9c67e8972617b048abb214cfbc8d779f5abdd31d",
-    "exporter": "ba2e23171e65758a25bb88aabd916b1758bb4ba2",
-    "devBrowserRecipe": "816064f8e4266f775ada0b73ffdd0344b295123a"
+    "exporter": "d6e38d4ccdeb1b8dbe980cd65f5d88d67113aecf",
+    "devBrowserRecipe": "dc89ed002400016881a9cea9bda8ff745ed1a318",
+    "warpRuntimeAdmissionTest": "29b7ec0aed6cb18802e015a14885e44894dcc52d"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -48,5 +49,26 @@
     "canonCertified": false,
     "windowsExecutableTested": false
   },
-  "scope": "Code and assets are composed on an isolated branch; no prior successful run is inherited as qualification of this new application."
+  "scope": "Code and assets are composed on an isolated branch; no prior successful run is inherited as qualification of this new application.",
+  "preflight": {
+    "run": 47074803692,
+    "sourceCommit": "1f220d8530a24fdec6d4a865193ffa5a74d31211",
+    "sourceAppTree": "db7beb41625268cbe189c01375069a24ef940d2f",
+    "status": "FAIL_PRESERVED",
+    "node": {
+      "passed": 106,
+      "failed": 4,
+      "skipped": 0
+    },
+    "classification": {
+      "testFixtureAdmissionFailures": 2,
+      "intentionallyOmittedBinaryFailures": 2,
+      "typeErrors": [
+        "earthFieldJournal discriminant",
+        "Mausoleum QA readonly SaveGame inference"
+      ],
+      "omittedTypeInput": ".openai/hosting.json"
+    },
+    "scope": "Diagnostic only. Fixes are source changes awaiting the final run; no success is inherited from this preflight."
+  }
 }

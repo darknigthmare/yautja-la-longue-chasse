@@ -73,7 +73,7 @@ const TRANSVERSE_CHECKS = Object.freeze({
   L20_WARP_REJOUABLES: ["source", "node", "warp", "freeze", "final_freeze"],
   L20_ORBITE_DOUZE_SYSTEMES: ["source", "node", "orbital", "freeze", "final_freeze"],
   L20_SPRITES_CHARGEMENT: ["source", "assets", "node", "build"],
-  L20_PERSONNALISATION_180_214: ["source", "node", "lint", "typecheck", "build"],
+  L20_PERSONNALISATION_180_214: ["source", "node", "lint", "typecheck", "build", "dev"],
   L20_CAMPAGNES_MAUSOLEE: ["source", "node", "dlc", "desktop", "build"],
   L20_BANC_DEV: ["source", "node", "dev", "build"],
   L20_ART_FIDELITE: [],

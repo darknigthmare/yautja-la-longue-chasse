@@ -169,7 +169,7 @@ export function advanceEarthFieldJournal(
   let contract = earthFieldContract(contractId, view.argosDuel);
   if (!contract) return null;
   // Earlier Carver journals could close the duel after his surrender.
-  if (replay && !journal.active.currentHuntRules && contract.hunt?.duel?.surrenderRequired &&
+  if (order.kind === "field-act" && replay && !journal.active.currentHuntRules && contract.hunt?.duel?.surrenderRequired &&
       order.command.kind === "hunt-act" && order.command.action === "finish") {
     contract = { ...contract, hunt: { ...contract.hunt, duel: { ...contract.hunt.duel, surrenderRequired: false } } };
   }
