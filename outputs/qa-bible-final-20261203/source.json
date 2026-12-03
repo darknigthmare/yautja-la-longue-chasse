@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "d241fdea80dbc7bc92bf90fadd15693235d4221a",
+  "sourceAppTree": "0fcda0c9eb77d7dd089219937d8760f9767ba57c",
+  "sourceRootTree": "e1ca1b19426d00bced6994c9f94e8a43de43aa9c",
+  "baseCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "workflowRef": "darknigthmare/yautja-la-longue-chasse/.github/workflows/bible-consolidation-20261203.yml@refs/pull/253/merge",
+  "workflowCommit": "f06cde10b52ec52272cf68589f263489539e5728",
+  "runner": {
+    "os": "Linux",
+    "arch": "X64",
+    "imageOS": "ubuntu26",
+    "imageVersion": "20261122.9.1",
+    "osRelease": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n"
+  },
+  "scope": "Exact immutable source; generated Prey runtime and sparse materialization are separately recorded."
+}

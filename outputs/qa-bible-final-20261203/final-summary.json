@@ -1,0 +1,18 @@
+{
+  "schema": "yautja.bible-final-summary.v1",
+  "sourceCommit": "d241fdea80dbc7bc92bf90fadd15693235d4221a",
+  "sourceAppTree": "0fcda0c9eb77d7dd089219937d8760f9767ba57c",
+  "status": "FAIL",
+  "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47087923531",
+  "coreQualification": {
+    "path": "qualification.json",
+    "status": "FAIL",
+    "sha256": "6cf2b278e27980112de06c107b01419d2cd72690776173af644a28808bed3703"
+  },
+  "workbookResult": {
+    "path": "workbook-result.json",
+    "status": "MISSING",
+    "outcome": "skipped"
+  },
+  "scope": "Final result only when the actual core commands and evidence-backed workbook export/readback both pass. Historical partial requirements and all human/canonical limits remain unchanged."
+}
