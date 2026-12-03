@@ -78,12 +78,12 @@ async function check(name, action) {
 async function loadFixtures() {
   const bundle = await build({
     stdin: { resolveDir: root, loader: 'ts', contents: `
-      export { createPlanetArrival, inspectPlanetArrival, planetArrivalAssets, PLANET_ARRIVAL_SHOTS }
+      export { createPlanetArrival, inspectPlanetArrival, planetArrivalAssets, planetArrivalShotAt, PLANET_ARRIVAL_SHOTS }
         from './app/game/systems/planetArrival';
       export { defaultSave } from './app/game/save';
       export { DEFAULT_SHIP_ID, shipProfileAssetPath } from './app/game/shipCatalogue';
-      export { carrierArtForShip } from './app/game/systems/planetArrivalArt';
-      export { arrivalCarrierPose, attachmentToStage } from './app/game/systems/planetArrivalSpatial';
+      export { carrierArtForShip, ARRIVAL_DESCENT_HEADINGS } from './app/game/systems/planetArrivalArt';
+      export { arrivalCarrierPose, arrivalInsertionShipPose, arrivalPlanetLayoutFor, attachmentToStage } from './app/game/systems/planetArrivalSpatial';
       export { arrivalFormationSlots } from './app/game/systems/planetArrivalPresentation';
       export { ARRIVAL_SHIP_MOTION_FAMILIES, arrivalShipMotionAssetPaths, arrivalShipMotionFrame }
         from './app/game/systems/planetArrivalShipMotion';
@@ -322,10 +322,10 @@ async function frame(page) {
       origin: rectangle(engine.querySelector('[data-arrival-engine-origin]')),
       images: images(engine),
     }));
-    const canvasGeometry = layer => {
+    const canvasGeometry = (layer, sourcePath = layer.getAttribute('data-arrival-ship-view-path')) => {
       const style = getComputedStyle(layer), matrix = new DOMMatrixReadOnly(style.transform);
       const image = [...layer.querySelectorAll('img')].find(image =>
-        image.getAttribute('src') === layer.getAttribute('data-arrival-ship-view-path'));
+        image.getAttribute('src') === sourcePath);
       return { sourceCanvas: { width: image?.naturalWidth ?? 0, height: image?.naturalHeight ?? 0 },
         renderedCanvas: { width: Number.parseFloat(style.width), height: Number.parseFloat(style.height) },
         linearTransform: { a: matrix.a, b: matrix.b, c: matrix.c, d: matrix.d } };
@@ -341,7 +341,8 @@ async function frame(page) {
       cloak: Number(attribute(element, 'data-arrival-cloak-strength') ?? 0),
       contact: attribute(element, 'data-arrival-ship-contact'),
       transform: getComputedStyle(element).transform,
-      bounds: rectangle(element), images: images(element), ...optics(element),
+      bounds: rectangle(element), opacity: opacity(element), canvasWidth: Number.parseFloat(getComputedStyle(element).width),
+      images: images(element), ...optics(element),
       anchors: Object.fromEntries(['nose', 'tail'].map(name =>
         [name, rectangle(element.querySelector(`[data-arrival-anchor="carrier-${name}"]`))])),
       engines: engines(element),
@@ -354,6 +355,15 @@ async function frame(page) {
         anchors: Object.fromEntries(['nose', 'tail'].map(name =>
           [name, rectangle(layer.querySelector(`[data-arrival-view-anchor="${name}"]`))])),
       })),
+    } : null;
+    const dorsalElement = root.querySelector('[data-arrival-dorsal-view]');
+    const dorsalImage = dorsalElement?.querySelector('img');
+    const dorsalStyle = dorsalElement ? getComputedStyle(dorsalElement) : null;
+    const dorsal = dorsalElement ? {
+      id: 'dorsal-descent', ship: dorsalElement.getAttribute('data-arrival-dorsal-view'),
+      path: dorsalImage?.getAttribute('src'), bounds: rectangle(dorsalElement), opacity: opacity(dorsalElement),
+      position: { left: Number.parseFloat(dorsalStyle.left), top: Number.parseFloat(dorsalStyle.top) },
+      images: images(dorsalElement), ...canvasGeometry(dorsalElement, dorsalImage?.getAttribute('src')),
     } : null;
     const scene = root.querySelector('[data-arrival-scene]');
     return {
@@ -369,9 +379,10 @@ async function frame(page) {
         } : null },
       shot: root.getAttribute('data-arrival-shot'), status: root.getAttribute('data-arrival-status'),
       method: root.getAttribute('data-arrival-method'), team: root.getAttribute('data-arrival-team'),
+      reducedMotion: root.getAttribute('data-arrival-reduced-motion') === 'true',
       scene: { ...rectangle(scene), ship: attribute(scene, 'data-arrival-ship') },
       stage: rectangle(root.querySelector('[data-arrival-stage]')),
-      carrier: hull(root.querySelector('[data-arrival-carrier]')),
+      carrier: hull(root.querySelector('[data-arrival-carrier]')), dorsal,
       ground: hull(root.querySelector('[data-arrival-ground-ship]')),
       anchors: [...root.querySelectorAll('[data-arrival-anchor]')].map(element => ({
         id: element.getAttribute('data-arrival-anchor'), ...rectangle(element),
@@ -474,6 +485,45 @@ function assertEngines(hull, expected = false) {
   }
 }
 
+function assertDorsalHandover(snapshot, cloak, shipId) {
+  const save = api.defaultSave('2026-11-05T00:00:00.000Z');
+  const state = api.createPlanetArrival({ ownerCreatedAt: save.createdAt, runId: snapshot.run,
+    missionId: 'jungle-vey', encounterRun: 1, personalShipId: shipId, hunterPresetId: save.appearance.presetId,
+    insertion: { version: 1, method: snapshot.method, team: snapshot.team, ...(cloak ? { shipCloak: true } : {}) } });
+  const expectedPath = api.planetArrivalAssets(state)?.shipDescent;
+  const progress = api.planetArrivalShotAt(snapshot.elapsedExactMs).progress;
+  const t = Math.max(0, Math.min(1, (progress - .08) / .14));
+  const mix = snapshot.shot === 'descent' && expectedPath
+    ? snapshot.reducedMotion ? Number(progress >= .15) : t * t * (3 - 2 * t) : 0;
+  if (mix === 0) {
+    assert.equal(snapshot.dorsal, null, 'No dorsal replacement may appear outside its registered native handover.');
+    return false;
+  }
+  const dorsal = snapshot.dorsal;
+  assert.ok(dorsal, 'The registered descent must render its actual dorsal replacement.');
+  assert.equal(dorsal.ship, shipId); assert.equal(dorsal.path, expectedPath);
+  near(dorsal.opacity, mix, .002, 'The dorsal hull must retain its actual handover opacity');
+  near(snapshot.carrier.opacity, 1 - mix, .002, 'The registered carrier and dorsal hull must crossfade together');
+  assert.equal(dorsal.images.length, 1);
+  assert.ok(dorsal.images[0].src === expectedPath && dorsal.images[0].complete &&
+    dorsal.images[0].width > 0 && dorsal.images[0].height > 0,
+  'The dorsal replacement must use its own fully decoded original hull artwork.');
+  assert.ok(dorsal.bounds.width > 0 && dorsal.bounds.height > 0);
+  near(dorsal.renderedCanvas.width, snapshot.carrier.canvasWidth, .01, 'The dorsal view keeps the same authored hull width');
+  near(dorsal.renderedCanvas.height, dorsal.renderedCanvas.width * 2 / 3, .01, 'The dorsal view keeps its original canvas ratio');
+  assertIsotropicSources({ layers: [dorsal] });
+  const pose = api.arrivalInsertionShipPose(snapshot.shot, snapshot.reducedMotion ? .5 : progress,
+    api.arrivalPlanetLayoutFor(snapshot.run));
+  near(dorsal.position.left, pose.x, .01, 'Dorsal hull native path x');
+  near(dorsal.position.top, pose.y, .01, 'Dorsal hull native path y');
+  const angle = (pose.angle - api.ARRIVAL_DESCENT_HEADINGS[shipId]) * Math.PI / 180;
+  const expectedMatrix = { a: Math.cos(angle) * pose.scale, b: Math.sin(angle) * pose.scale,
+    c: -Math.sin(angle) * pose.scale, d: Math.cos(angle) * pose.scale };
+  for (const key of ['a','b','c','d']) near(dorsal.linearTransform[key], expectedMatrix[key], .00002,
+    'The dorsal heading and scale must match the selected source and actual native pose');
+  return dorsal.images[0].opacity > .001;
+}
+
 function assertHull(snapshot, { ground = false, cloak = false, generated = false, engines = false,
   shipId = api.DEFAULT_SHIP_ID } = {}) {
   const hull = ground ? snapshot.ground : snapshot.carrier;
@@ -481,8 +531,12 @@ function assertHull(snapshot, { ground = false, cloak = false, generated = false
   assert.equal(snapshot.scene.ship, shipId, 'The selected hull identity must not change.');
   near(snapshot.stage.width / snapshot.stage.height, 1280 / 720, .00001, 'Isotropic stage');
   assert.ok(hull.bounds.width > 0 && hull.bounds.height > 0, 'The hull must occupy a real rendered box.');
-  assert.ok(hull.images.some(image => image.complete && image.width > 0 && image.opacity > .001),
-    'At least one real, decoded hull image must remain visible.');
+  const dorsalVisible = !ground && assertDorsalHandover(snapshot, cloak, shipId);
+  const carrierVisible = hull.images.some(image => image.complete && image.width > 0 && image.opacity > .001);
+  assert.ok(carrierVisible || dorsalVisible,
+    'At least one real, decoded registered hull image must remain visible.');
+  if (ground || hull.opacity > .001) assert.ok(carrierVisible,
+    'Every visible carrier or grounded hull must retain its own decoded image.');
   if (!ground) {
     assert.ok(hull.view && hull.from && hull.to !== null && hull.path, 'The real renderer must identify its current view.');
     assert.ok(Number(hull.mix) >= 0 && Number(hull.mix) <= 1, 'The reported native view mix must be finite.');
@@ -525,7 +579,7 @@ function assertHull(snapshot, { ground = false, cloak = false, generated = false
         }
       }
     }
-    if (generated) assert.ok(hull.layers.some(layer => layer.opacity > .05 &&
+    if (generated) assert.ok(dorsalVisible || hull.layers.some(layer => layer.opacity > .05 &&
       layer.path !== api.shipProfileAssetPath(shipId)), 'A real authored additional view must be visible.');
   } else {
     assert.equal(hull.engines.length, 0, 'The parked catalogue hull must not retain flight engine effects.');

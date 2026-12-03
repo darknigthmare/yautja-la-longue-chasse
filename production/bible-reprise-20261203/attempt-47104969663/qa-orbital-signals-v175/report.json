@@ -1,0 +1,2180 @@
+{
+  "schema": "yautja.orbital-signals.browser.v2",
+  "commit": "8f255db80498b5278fc1d14c0ce29c1cce6061e4",
+  "sourceAppTree": "e77c12906858798fa5bd50e570bae4c30320449f",
+  "admission": "Les réducteurs M021/M023 préparent la coque. Tous les trajets et gestes orbitaux sont ensuite joués dans le vrai GameClient.",
+  "scope": "Trois contextes Chromium : bureau et tactile émulé390/320. Aucun téléphone physique, combat spatial, abordage ou renouvellement à l’ellipse qualifié.",
+  "checks": [
+    "1440px: system-oseris, tous les gestes et rapports conservés.",
+    "1440px: system-nivalis, tous les gestes et rapports conservés.",
+    "1440px: system-cinder, tous les gestes et rapports conservés.",
+    "1440px: system-naraka, tous les gestes et rapports conservés."
+  ],
+  "contexts": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "touchEmulated": false,
+      "physicalTouchDevice": false,
+      "systems": [
+        {
+          "id": "system-oseris",
+          "encounters": [
+            "oseris-sonde",
+            "oseris-detresse"
+          ]
+        },
+        {
+          "id": "system-nivalis",
+          "encounters": [
+            "nivalis-sonde",
+            "nivalis-detresse"
+          ]
+        },
+        {
+          "id": "system-cinder",
+          "encounters": [
+            "cinder-forge-sonde"
+          ]
+        },
+        {
+          "id": "system-naraka",
+          "encounters": [
+            "naraka-ghar-detresse"
+          ]
+        }
+      ],
+      "gestures": 18,
+      "reloads": 2,
+      "captures": [
+        "1440-system-oseris.png",
+        "1440-system-cinder.png",
+        "1440-layout-failure-serekh-pelerin-sonde.png"
+      ],
+      "profilePreserved": false
+    }
+  ],
+  "layouts": [
+    {
+      "signalId": "oseris-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 317.984375,
+        "y": 937.84375,
+        "width": 520.40625,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 328.578125,
+          "y": 978.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Analyser la télémétrie",
+          "x": 328.578125,
+          "y": 1027.625,
+          "width": 196.5625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 317.984375,
+          "y": 937.84375,
+          "width": 520.40625,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.219px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 317.984375,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 303.390625,
+          "y": 891.25,
+          "width": 1078.015625,
+          "height": 205.5625,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 1487.40625,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "oseris-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 317.984375,
+        "y": 937.84375,
+        "width": 520.40625,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 328.578125,
+          "y": 978.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Aligner le faisceau de récupération",
+          "x": 328.578125,
+          "y": 1027.625,
+          "width": 299.625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 317.984375,
+          "y": 937.84375,
+          "width": 520.40625,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.219px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 317.984375,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 303.390625,
+          "y": 891.25,
+          "width": 1078.015625,
+          "height": 205.5625,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 1487.40625,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "oseris-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 317.984375,
+        "y": 494.84375,
+        "width": 520.40625,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 328.578125,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Ramener le module de mémoire",
+          "x": 328.578125,
+          "y": 584.625,
+          "width": 278.078125,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 317.984375,
+          "y": 494.84375,
+          "width": 520.40625,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.219px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 317.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 303.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 274.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1515.5625,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "oseris-detresse",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 846.390625,
+        "y": 494.84375,
+        "width": 520.421875,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 856.984375,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Isoler la fréquence de détresse",
+          "x": 856.984375,
+          "y": 584.625,
+          "width": 267.390625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 846.390625,
+          "y": 494.84375,
+          "width": 520.421875,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.234px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 317.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 303.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 274.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1515.5625,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "oseris-detresse",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 846.390625,
+        "y": 494.84375,
+        "width": 520.421875,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 856.984375,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Guider la capsule vers le couloir sûr",
+          "x": 856.984375,
+          "y": 584.625,
+          "width": 307,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 846.390625,
+          "y": 494.84375,
+          "width": 520.421875,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.234px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 317.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 303.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 274.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1515.5625,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "oseris-detresse",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 846.390625,
+        "y": 494.84375,
+        "width": 520.421875,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 856.984375,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Transmettre la position au relais",
+          "x": 856.984375,
+          "y": 584.625,
+          "width": 276.9375,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 846.390625,
+          "y": 494.84375,
+          "width": 520.421875,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.234px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 317.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 303.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 274.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1515.5625,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "nivalis-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 134.984375,
+        "y": 937.84375,
+        "width": 520.40625,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 145.578125,
+          "y": 978.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Analyser la télémétrie",
+          "x": 145.578125,
+          "y": 1027.625,
+          "width": 196.5625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 134.984375,
+          "y": 937.84375,
+          "width": 520.40625,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.219px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 134.984375,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 120.390625,
+          "y": 891.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 91.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "nivalis-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 263.984375,
+        "y": 494.84375,
+        "width": 520.40625,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 274.578125,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Aligner le faisceau de récupération",
+          "x": 274.578125,
+          "y": 584.625,
+          "width": 299.625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 520.40625,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.219px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 249.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 220.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "nivalis-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 263.984375,
+        "y": 494.84375,
+        "width": 520.40625,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 274.578125,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Ramener le module de mémoire",
+          "x": 274.578125,
+          "y": 584.625,
+          "width": 278.078125,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 520.40625,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.219px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 249.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 220.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "nivalis-detresse",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 792.390625,
+        "y": 494.84375,
+        "width": 520.421875,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 802.984375,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Isoler la fréquence de détresse",
+          "x": 802.984375,
+          "y": 584.625,
+          "width": 267.390625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 792.390625,
+          "y": 494.84375,
+          "width": 520.421875,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.234px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 249.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 220.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "nivalis-detresse",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 792.390625,
+        "y": 494.84375,
+        "width": 520.421875,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 802.984375,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Guider la capsule vers le couloir sûr",
+          "x": 802.984375,
+          "y": 584.625,
+          "width": 307,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 792.390625,
+          "y": 494.84375,
+          "width": 520.421875,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.234px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 249.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 220.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "nivalis-detresse",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 792.390625,
+        "y": 494.84375,
+        "width": 520.421875,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 802.984375,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Transmettre la position au relais",
+          "x": 802.984375,
+          "y": 584.625,
+          "width": 276.9375,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 792.390625,
+          "y": 494.84375,
+          "width": 520.421875,
+          "height": 144.375,
+          "clientWidth": 518,
+          "scrollWidth": 518,
+          "minWidth": "0px",
+          "gridColumns": "499.234px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "520.406px 520.422px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 249.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 220.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "cinder-forge-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 134.984375,
+        "y": 937.84375,
+        "width": 1048.828125,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 145.578125,
+          "y": 978.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Analyser la télémétrie",
+          "x": 145.578125,
+          "y": 1027.625,
+          "width": 196.5625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 134.984375,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1047,
+          "scrollWidth": 1047,
+          "minWidth": "0px",
+          "gridColumns": "1027.64px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 134.984375,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "1048.83px 0px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 120.390625,
+          "y": 891.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 91.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "cinder-forge-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 317.984375,
+        "y": 937.84375,
+        "width": 1048.828125,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 328.578125,
+          "y": 978.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Aligner le faisceau de récupération",
+          "x": 328.578125,
+          "y": 1027.625,
+          "width": 299.625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 317.984375,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1047,
+          "scrollWidth": 1047,
+          "minWidth": "0px",
+          "gridColumns": "1027.64px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 317.984375,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "1048.83px 0px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 303.390625,
+          "y": 891.25,
+          "width": 1078.015625,
+          "height": 205.5625,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 1519.796875,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "cinder-forge-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 317.984375,
+        "y": 494.84375,
+        "width": 1048.828125,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 328.578125,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Ramener le module de mémoire",
+          "x": 328.578125,
+          "y": 584.625,
+          "width": 278.078125,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 317.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1047,
+          "scrollWidth": 1047,
+          "minWidth": "0px",
+          "gridColumns": "1027.64px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 317.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "1048.83px 0px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 303.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 274.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1547.953125,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "naraka-ghar-detresse",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 32.984375,
+        "y": 937.84375,
+        "width": 1048.828125,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 43.578125,
+          "y": 978.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Isoler la fréquence de détresse",
+          "x": 43.578125,
+          "y": 1027.625,
+          "width": 267.390625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 32.984375,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1047,
+          "scrollWidth": 1047,
+          "minWidth": "0px",
+          "gridColumns": "1027.64px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 32.984375,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "1048.83px 0px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 18.390625,
+          "y": 891.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": -10.40625,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "naraka-ghar-detresse",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 263.984375,
+        "y": 494.84375,
+        "width": 1048.828125,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 274.578125,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Guider la capsule vers le couloir sûr",
+          "x": 274.578125,
+          "y": 584.625,
+          "width": 307,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1047,
+          "scrollWidth": 1047,
+          "minWidth": "0px",
+          "gridColumns": "1027.64px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "1048.83px 0px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 249.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 220.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "naraka-ghar-detresse",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": 263.984375,
+        "y": 494.84375,
+        "width": 1048.828125,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 274.578125,
+          "y": 535.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Transmettre la position au relais",
+          "x": 274.578125,
+          "y": 584.625,
+          "width": 276.9375,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1047,
+          "scrollWidth": 1047,
+          "minWidth": "0px",
+          "gridColumns": "1027.64px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": 263.984375,
+          "y": 494.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "1048.83px 0px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": 249.390625,
+          "y": 448.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": 220.59375,
+          "y": -289.734375,
+          "width": 1135.609375,
+          "height": 1580.34375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0
+    },
+    {
+      "signalId": "serekh-pelerin-sonde",
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "receipt": {
+        "x": -5.015625,
+        "y": 937.84375,
+        "width": 1048.828125,
+        "height": 144.375
+      },
+      "controls": [
+        {
+          "text": "Tracer l’approche",
+          "x": 5.578125,
+          "y": 978.03125,
+          "width": 158.15625,
+          "height": 44
+        },
+        {
+          "text": "Analyser la télémétrie",
+          "x": 5.578125,
+          "y": 1027.625,
+          "width": 196.5625,
+          "height": 44
+        }
+      ],
+      "ancestors": [
+        {
+          "tag": "LI",
+          "className": "",
+          "x": -5.015625,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1047,
+          "scrollWidth": 1047,
+          "minWidth": "0px",
+          "gridColumns": "1027.64px"
+        },
+        {
+          "tag": "UL",
+          "className": "",
+          "x": -5.015625,
+          "y": 937.84375,
+          "width": 1048.828125,
+          "height": 144.375,
+          "clientWidth": 1049,
+          "scrollWidth": 1049,
+          "minWidth": "0px",
+          "gridColumns": "1048.83px 0px 0px 0px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "_log_bag2s_4",
+          "x": -19.609375,
+          "y": 891.25,
+          "width": 1078.015625,
+          "height": 233.71875,
+          "clientWidth": 1076,
+          "scrollWidth": 1076,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "galaxy-v10-shell _shell_bag2s_3",
+          "x": -48.40625,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 1398.03125,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "1078.02px"
+        },
+        {
+          "tag": "SECTION",
+          "className": "screen panel-screen galaxy-v10-screen _frame_bag2s_2",
+          "x": 274.59375,
+          "y": 153.265625,
+          "width": 1135.609375,
+          "height": 807.734375,
+          "clientWidth": 1136,
+          "scrollWidth": 1459,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "className": "ship-station-layer",
+          "x": 273.59375,
+          "y": 86,
+          "width": 1137.609375,
+          "height": 876,
+          "clientWidth": 1136,
+          "scrollWidth": 1136,
+          "minWidth": "0px",
+          "gridColumns": "none"
+        }
+      ],
+      "documentWidth": 1440,
+      "scrollX": 0,
+      "capture": "1440-layout-failure-serekh-pelerin-sonde.png"
+    }
+  ],
+  "assetsRequested": [
+    "/game/prologue/v47/village.png",
+    "/audio/sfx/ui/v54.wav",
+    "/audio/sfx/select/v54.wav",
+    "/audio/sfx/jump/v54.wav",
+    "/audio/sfx/footstep/v54.wav",
+    "/audio/sfx/slash/v54.wav",
+    "/audio/sfx/plasma/v54.wav",
+    "/audio/sfx/scan/v54.wav",
+    "/audio/sfx/cloak-on/v54.wav",
+    "/audio/sfx/cloak-off/v54.wav",
+    "/audio/sfx/mask-on/v54.wav",
+    "/audio/sfx/mask-off/v54.wav",
+    "/audio/sfx/weapon-switch/v54.wav",
+    "/audio/sfx/medicomp/v54.wav",
+    "/audio/sfx/armor-repair/berceau.wav",
+    "/audio/sfx/netgun/v54.wav",
+    "/audio/sfx/snare/v54.wav",
+    "/audio/sfx/enemy-alert/v54.wav",
+    "/audio/sfx/objective/v54.wav",
+    "/audio/sfx/ceremony-rack/threshold-metal.wav",
+    "/audio/sfx/ceremony-cohort-response/cohort-response.wav",
+    "/audio/sfx/hit/v54.wav",
+    "/audio/sfx/trophy/v54.wav",
+    "/audio/sfx/victory/v54.wav",
+    "/audio/sfx/defeat/v54.wav",
+    "/audio/ambience/ship/v54.wav",
+    "/audio/music/ship/MUS-02-veille.mp3",
+    "/game/ship-interior/v23/floor-panel.png",
+    "/game/ship-interior/v23/navigation-console.webp",
+    "/game/ship-interior/v22/archive-terminal.webp",
+    "/game/ship-interior/v21/door-frame.webp",
+    "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+    "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/armor/registered/chest-classic.webp",
+    "/game/assets/v3/actors/yautja/hunter/armor/registered/shoulder-classic.webp",
+    "/game/assets/v3/actors/yautja/hunter/armor/registered/thigh.webp",
+    "/game/assets/v3/actors/yautja/hunter/armor/registered/thigh-lower.webp",
+    "/game/assets/v3/actors/yautja/hunter/armor/registered/shin.webp",
+    "/game/assets/v3/actors/yautja/hunter/armor/registered/knee.webp",
+    "/game/assets/v3/actors/yautja/hunter/armor/registered/bracer.webp",
+    "/game/assets/v3/actors/yautja/hunter/armor/registered/belt.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+    "/game/sprites/v62/masks/jungle.png",
+    "/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp",
+    "/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp",
+    "/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp",
+    "/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp",
+    "/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp",
+    "/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+    "/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+    "/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+    "/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+    "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+    "/game/ship-interior/v21/wall-observatory.webp",
+    "/game/ship-interior/v22/floor-edge.webp",
+    "/game/backgrounds/v10/galaxy-overview-v10.webp",
+    "/game/ships/v13/classic-predator-spaceship-top.webp",
+    "/game/interface/v200/drawer.webp",
+    "/game/backgrounds/v10/sector-nebula-v10.webp",
+    "/game/backgrounds/v11/systems/system-oseris.webp",
+    "/game/planets/v10/planet-oseris-iv.webp",
+    "/game/planets/v10/planet-oseris-ii.webp",
+    "/game/celestial/v10/moon-khepri.webp",
+    "/game/celestial/v10/belt-saal.webp",
+    "/game/backgrounds/v11/systems/system-nivalis.webp",
+    "/game/planets/v10/planet-nivalis-k.webp",
+    "/game/planets/v10/planet-nivalis-c.webp",
+    "/game/celestial/v10/giant-boreal.webp",
+    "/game/celestial/v10/moon-kite.webp",
+    "/game/backgrounds/v11/systems/system-cinder.webp",
+    "/game/planets/v10/planet-cinder-12.webp",
+    "/game/planets/v10/planet-ferrum-6.webp",
+    "/game/celestial/v10/moon-pyre.webp",
+    "/game/celestial/v10/belt-forge-ring.webp",
+    "/game/backgrounds/v11/systems/system-naraka.webp",
+    "/game/planets/v10/planet-naraka-delta.webp",
+    "/game/planets/v10/planet-naraka-theta.webp",
+    "/game/celestial/v10/moon-blackwater.webp",
+    "/game/celestial/v10/belt-ghar-wreck-reef.webp",
+    "/game/backgrounds/v11/systems/system-serekh.webp",
+    "/game/planets/v10/planet-serekh-9.webp",
+    "/game/planets/v10/planet-serekh-prime.webp",
+    "/game/celestial/v10/moon-ossuary.webp",
+    "/game/celestial/v10/station-pilgrim-relay.webp"
+  ],
+  "httpErrors": [],
+  "requestFailures": [],
+  "abortedRequests": [],
+  "errors": [],
+  "passed": false,
+  "status": "FAIL",
+  "error": "AssertionError [ERR_ASSERTION]: serekh-pelerin-sonde: le dossier tient dans la largeur du viewport.\n    at inspectLayout (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-orbital-signals-v175-browser.mjs:141:7)\n    at async playStep (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-orbital-signals-v175-browser.mjs:152:7)\n    at async file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-orbital-signals-v175-browser.mjs:193:27"
+}

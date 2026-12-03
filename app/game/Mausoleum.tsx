@@ -30,6 +30,31 @@ import { createHeldDirectionV94 } from "./systems/heldDirectionV94";
 import { createPhaseClockV94 } from "./systems/phaseClockV94";
 import { pageActivitySnapshotV94, serverPageActivityV94, subscribePageActivityV94 } from "./systems/pageActivityV94";
 
+// Parent and child own separate keyboard event streams. Keep Tab inside this
+// same-origin player without handling the embedded game's other controls.
+function localPlayerDocument(frame: HTMLIFrameElement | null): Document | null {
+  if (!frame) return null;
+  try {
+    const source = new URL(frame.src, window.location.href);
+    if (source.origin !== window.location.origin || source.protocol !== window.location.protocol ||
+        source.host !== window.location.host) return null;
+    return frame.contentDocument;
+  } catch { return null; }
+}
+
+function playerTabStops(doc: Document): HTMLElement[] {
+  return Array.from(doc.querySelectorAll<HTMLElement>(
+    'a[href], area[href], button, input, select, textarea, iframe, [tabindex], [contenteditable="true"]',
+  )).filter(element => element.tabIndex >= 0 && !element.matches(":disabled") &&
+    !element.closest("[hidden], [inert]") && element.getClientRects().length > 0 &&
+    doc.defaultView?.getComputedStyle(element).visibility !== "hidden")
+    .sort((left, right) => {
+      const first = left.tabIndex > 0 ? left.tabIndex : Number.MAX_SAFE_INTEGER;
+      const second = right.tabIndex > 0 ? right.tabIndex : Number.MAX_SAFE_INTEGER;
+      return first - second;
+    });
+}
+
 function CabinetTranscript({ chronicle, paused }: { chronicle: MausoleumChronicle; paused: boolean }) {
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
   const [notice, setNotice] = useState("");
@@ -98,6 +123,39 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
   const [preyInstalled, setPreyInstalled] = useState(false), [preyFinished, setPreyFinished] = useState(false);
   const [playerError, setPlayerError] = useState(false);
   const playerFrame = useRef<HTMLIFrameElement>(null), playerDialog = useRef<HTMLDialogElement>(null);
+  const playerReturn = useRef<HTMLButtonElement>(null);
+  const playerFocusCleanup = useRef<(() => void) | null>(null);
+  const releasePlayerFocus = useCallback(() => {
+    playerFocusCleanup.current?.();
+    playerFocusCleanup.current = null;
+  }, []);
+  useEffect(() => releasePlayerFocus, [releasePlayerFocus]);
+  const focusPlayerBoundary = useCallback((last: boolean) => {
+    const frame = playerFrame.current, doc = localPlayerDocument(frame);
+    const stops = doc ? playerTabStops(doc) : [];
+    const target = last ? stops.at(-1) : stops[0];
+    if (target) target.focus();
+    else frame?.focus();
+  }, []);
+  const installPlayerFocus = useCallback(() => {
+    releasePlayerFocus();
+    const frame = playerFrame.current, doc = localPlayerDocument(frame);
+    if (!doc) return;
+    const onTab = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Tab" || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey ||
+          !playerDialog.current?.open || playerDialog.current.inert || playerFrame.current !== frame ||
+          localPlayerDocument(frame) !== doc) return;
+      const stops = playerTabStops(doc), active = doc.activeElement;
+      if (stops.length === 0 || active === doc.body || active === doc.documentElement ||
+          (event.shiftKey ? active === stops[0] : active === stops.at(-1))) {
+        event.preventDefault();
+        event.stopPropagation();
+        playerReturn.current?.focus();
+      }
+    };
+    doc.addEventListener("keydown", onTab);
+    playerFocusCleanup.current = () => doc.removeEventListener("keydown", onTab);
+  }, [releasePlayerFocus]);
   const launchPending = useRef(false);
   const owner = save?.createdAt;
   useEffect(() => {
@@ -187,9 +245,10 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
     finally { launchPending.current = false; }
   };
   const leavePlayer = useCallback(() => {
+    releasePlayerFocus();
     setPlayerUrl(null);
     close();
-  }, [close]);
+  }, [close, releasePlayerFocus]);
   useEffect(() => {
     if (!playerUrl) return;
     const leave = (event: MessageEvent) => {
@@ -514,15 +573,23 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
       </div>
     </div>}
     {selected && playerUrl && <dialog ref={playerDialog} className={styles.chroniclePlayer} inert={suspended} aria-label={selected.title}
-      onCancel={event => { event.preventDefault(); leavePlayer(); }} onKeyDown={event => event.stopPropagation()}>
+      onCancel={event => { event.preventDefault(); leavePlayer(); }} onKeyDown={event => {
+        event.stopPropagation();
+        if (event.key !== "Tab" || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey ||
+            event.target !== playerReturn.current) return;
+        event.preventDefault();
+        focusPlayerBoundary(event.shiftKey);
+      }}>
       <div className={styles.playerBar}><strong>{selected.title} · {selected.era}</strong>{selected.id === "prey" && <small>LT / L2 · rappeler le tomahawk · RT / R2 · Sarii ou bouclier · Vue / Select · retour</small>}
-        <button type="button" onClick={leavePlayer}>Revenir au piédestal</button></div>
+        <button ref={playerReturn} type="button" onClick={leavePlayer}>Revenir au piédestal</button></div>
       {playerError && <p role="alert">La chronique {selected.title} n’a pas pu démarrer. Tu peux revenir au piédestal.</p>}
       <iframe ref={playerFrame} title={selected.id === "prey" ? "Campagnes de PREY 1719" : selected.title} src={playerUrl}
-        onError={() => setPlayerError(true)} onLoad={() => {
+        onError={() => { releasePlayerFocus(); setPlayerError(true); }} onLoad={() => {
+          releasePlayerFocus();
           const frame = playerFrame.current;
           if (!frame || (selected.id === "prey" && (!frame.contentDocument?.querySelector("#game") ||
               !(frame.contentWindow as (Window & { __PREY_QA__?: unknown }) | null)?.__PREY_QA__))) { setPlayerError(true); return; }
+          installPlayerFocus();
           syncPlayerPause();
           frame.focus();
         }} />

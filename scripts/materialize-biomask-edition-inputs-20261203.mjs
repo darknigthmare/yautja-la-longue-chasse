@@ -12,6 +12,11 @@ export const BIOMASK_EDITION_REGISTRIES_V216 = Object.freeze([
   'app/game/data/biomaskEditionsArchives.json',
   'public/game/customisation/biomasks/archives.json',
 ]);
+const proofFiles = Object.freeze([
+  'production/biomasks-editions/calques-portes.json',
+  'production/biomasks-editions/calques-archives.json',
+  'production/biomasks-editions/archives-115.json',
+]);
 const maxImages = 2_000, maxBytes = 2 * 1024 * 1024 * 1024;
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 function imageFile(value) {
@@ -57,7 +62,7 @@ export async function materializeBiomaskEditionInputsV216(repositoryRoot, expect
   const sourceLists = [];
   for (const file of BIOMASK_EDITION_REGISTRIES_V216) sourceLists.push(JSON.parse(await fs.readFile(path.join(root, file), 'utf8')));
   const images = collectBiomaskEditionImageFilesV216(...sourceLists);
-  const selected = [...BIOMASK_EDITION_REGISTRIES_V216, ...images].sort();
+  const selected = [...BIOMASK_EDITION_REGISTRIES_V216, ...proofFiles, ...images].sort();
   const rawTree = git(['--literal-pathspecs', 'ls-tree', '-r', '-z', commit, '--', ...selected]);
   const tree = new Map(rawTree.split('\0').filter(Boolean).map(line => {
     const at = line.indexOf('\t');
@@ -103,7 +108,7 @@ export async function materializeBiomaskEditionInputsV216(repositoryRoot, expect
   const receipt = {
     schema: 'yautja.biomask-edition-inputs.v1', sourceCommit: commit,
     sourceAppTree: git(['rev-parse', 'HEAD:app']).trim(),
-    sourceRegistries: [...BIOMASK_EDITION_REGISTRIES_V216], files: entries.length,
+    sourceRegistries: [...BIOMASK_EDITION_REGISTRIES_V216], proofFiles: [...proofFiles], files: entries.length,
     imageFiles: images.length, historicalImageFiles: images.filter(file => !file.startsWith('public/game/customisation/')).length,
     bytes: total, entries, substituteAssets: false, pixelsModified: false,
     humanArtValidated: false, canonCertified: false,

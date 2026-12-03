@@ -4,6 +4,7 @@
  * represent a played campaign, the entire GameClient, artwork or real devices.
  */
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createServer} from 'node:http';
@@ -88,9 +89,18 @@ try{
  const capture=async name=>{
   await native.ready(page);
   const original=await page.screenshot({animations:'disabled',fullPage:name==='mapped-workshop-phone'});
-  const png=await sharp(original).resize({width:640,withoutEnlargement:true}).png({palette:true,colours:32,dither:0,compressionLevel:9}).toBuffer();
+  // Keep the full native capture in the artifact. The 100 KB limit applies only
+  // to the inline log preview, whose entropy increases with actual scene artwork.
+  const metadata=await sharp(original).metadata();
+  assert.ok(metadata.format==='png'&&metadata.width>0&&metadata.height>0&&original.length<=8*1024*1024,'Bounded native PNG capture required');
+  const nativeFile=name+'-native.png';await fs.writeFile(path.join(out,nativeFile),original);
+  let png;
+  for(const width of [640,480,320,240]){
+   png=await sharp(original).resize({width,withoutEnlargement:true}).png({palette:true,colours:32,dither:0,compressionLevel:9}).toBuffer();
+   if(png.length<=100000)break;
+  }
   assert.ok(png.length<=100000);await fs.writeFile(path.join(out,name+'.png'),png);
-  captures.push({file:name+'.png',bytes:png.length});console.log('V112_LIFECYCLE_CAPTURE_BEGIN:'+name+':'+png.toString('base64')+':V112_LIFECYCLE_CAPTURE_END');
+  captures.push({file:name+'.png',bytes:png.length,nativeFile,nativeBytes:original.length,nativeWidth:metadata.width,nativeHeight:metadata.height,nativeSha256:createHash('sha256').update(original).digest('hex'),scope:'Original native PNG retained unchanged; bounded inline preview only.'});console.log('V112_LIFECYCLE_CAPTURE_BEGIN:'+name+':'+png.toString('base64')+':V112_LIFECYCLE_CAPTURE_END');
  };
  await page.waitForFunction(()=>window.__huntLifecycleV112?.runtime&&window.__huntLifecycleV112.state(),null,{timeout:45000});
  await page.getByRole('button',{name:'Commencer la chasse',exact:true}).waitFor();

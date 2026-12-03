@@ -3,18 +3,20 @@
  * --bundle-only proves compilation only, never browser interaction or art approval. */
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {mkdir,readFile,writeFile} from "node:fs/promises";
+import {mkdir,writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {build} from "esbuild";
 import {chromium} from "playwright-core";
+import {createPinnedNativePublicServerV94} from "./qa-native-public-server-v94-20261203.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
+const nativePublic=createPinnedNativePublicServerV94({root});
 const out=resolve(root,process.env.CLAN_FIELD_QA_OUTPUT||"outputs/clan-field-20261103");
 const key="yautja.clan-war.v115.operations.fenced.v2";
 const bundle=await build({absWorkingDir:root,
   entryPoints:["tests/browser/clan-field-20261103.fixture.tsx"],bundle:true,
-  platform:"browser",format:"iife",jsx:"automatic",write:false,
+  platform:"browser",format:"iife",jsx:"automatic",write:false,external:["/game/*"],
   outfile:"field-20261103.js",logLevel:"warning"});
 const js=bundle.outputFiles.find(file=>file.path.endsWith(".js"))?.contents;
 const css=bundle.outputFiles.find(file=>file.path.endsWith(".css"))?.contents;
@@ -40,10 +42,7 @@ async function runBrowser(){
     if(path==="/field.js"){res.writeHead(200,{"content-type":"text/javascript;charset=utf-8"});res.end(js);return;}
     if(path==="/field.css"){res.writeHead(200,{"content-type":"text/css;charset=utf-8"});res.end(css);return;}
     if(path==="/favicon.ico"){res.writeHead(204);res.end();return;}
-    if(/^\/game\/assets\/clan-field-20261103\/[a-z-]+\.svg$/.test(path)){
-      try{const bytes=await readFile(resolve(root,"public"+path));res.writeHead(200,{"content-type":"image/svg+xml"});res.end(bytes);return;}
-      catch{/* Missing committed art must remain an HTTP failure. */}
-    }
+    if(await nativePublic.serve(req,res))return;
     res.writeHead(404);res.end("No generated or mocked assets");
   });
   const pass=(name,detail)=>{checks.push({name,status:"PASS",detail});console.log("[FIELD PASS] "+name);};
@@ -57,11 +56,14 @@ async function runBrowser(){
     const context=await browser.newContext({locale:"fr-FR",viewport:{width:1280,height:850}});
     const page=await context.newPage();page.setDefaultTimeout(30000);
     page.on("pageerror",error=>errors.push(error.message));
-    await page.goto(`http://127.0.0.1:${address.port}/`,{waitUntil:"domcontentloaded"});
+    const origin=`http://127.0.0.1:${address.port}`;
+    nativePublic.observe(page,origin);
+    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
     const lab=page.getByTestId("field-20261103-lab");
     const ops=page.getByTestId("clan-operations-v115");
     const rts=page.getByTestId("war-rts-squads-v133");
     await ops.waitFor();await rts.waitFor();
+    await nativePublic.ready(page);
 
     // Launch a real persisted infiltration via its normal preparation controls.
     await ops.getByRole("button",{name:/^Infiltration et sabotage/}).click();
@@ -167,11 +169,12 @@ async function runBrowser(){
     await rts.screenshot({path:resolve(out,"rts-controls-100-percent.png")});
     await ops.screenshot({path:resolve(out,"stealth-controls.png")});
     assert.deepEqual(errors,[]);
-    await writeFile(resolve(out,"report.json"),JSON.stringify({status:"PASS",browserExecuted:true,
+    await nativePublic.ready(page);nativePublic.assertSuccessful();
+    await writeFile(resolve(out,"report.json"),JSON.stringify({status:"PASS",browserExecuted:true,nativePublic:nativePublic.evidence(),
       artisticApproval:false,viewport:{width:1280,height:850},checks,errors},null,2)+"\n");
   }catch(error){
     await writeFile(resolve(out,"report.json"),JSON.stringify({status:"FAIL",checks,errors,
-      error:error instanceof Error?error.message:String(error)},null,2)+"\n");
+      nativePublic:nativePublic.evidence(),error:error instanceof Error?error.message:String(error)},null,2)+"\n");
     throw error;
   }finally{
     if(browser)await browser.close();
