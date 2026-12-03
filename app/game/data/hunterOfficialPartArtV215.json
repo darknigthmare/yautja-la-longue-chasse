@@ -1,0 +1,129 @@
+{
+  "schema": "yautja.official-part-art-studies.v215",
+  "generationTool": "OpenAI built-in image_gen",
+  "sourceReferenceEvidence": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
+  "payloadEvidence": "e33f35c1fec92bd3dc80405e057843b625a371a0",
+  "studies": [
+    {
+      "referenceId": "v183-ahab-dos-ornement-ahab-support-dorsal-pour-engineer-gun",
+      "label": "Ahab — support dorsal pour Engineer Gun",
+      "slot": "dos-ornement",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1",
+      "studyNote": "Assemblage visible de l’arme portée au dos ; la fixation masquée reste à relever."
+    },
+    {
+      "referenceId": "v183-ahab-bras-droit-ahab-gauntlet-droit-ultimate",
+      "label": "Ahab — gauntlet droit Ultimate",
+      "slot": "bras-droit",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 512,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames",
+      "label": "Ahab — gauntlet à 2 lames",
+      "slot": "lames-poignet",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 1024,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
+      "label": "Ahab — gauntlet à 3 lames",
+      "slot": "lames-poignet",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 0,
+        "y": 512,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-ahab-armure-dos-ahab-cape-textile",
+      "label": "Ahab — cape textile",
+      "slot": "armure-dos",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 512,
+        "y": 512,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ]
+}
