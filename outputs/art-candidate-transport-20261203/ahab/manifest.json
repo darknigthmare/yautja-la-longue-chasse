@@ -1,0 +1,363 @@
+{
+  "schema": "yautja.generated-art-base64-transport.v1",
+  "sourceBaseCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "status": "PAYLOAD_ONLY_NOT_RUNTIME",
+  "generationTool": "OpenAI built-in image_gen",
+  "native": {
+    "expectedGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+    "bytes": 1883375,
+    "width": 1536,
+    "height": 1024,
+    "colorType": 6
+  },
+  "chunkSizeCharacters": 48000,
+  "base64Characters": 2511168,
+  "chunks": [
+    {
+      "order": 0,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-000.b64",
+      "gitBlob": "f2ba747caad6d70c7fce3e83b7d7b92d69245e65",
+      "characters": 48000
+    },
+    {
+      "order": 1,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-001.b64",
+      "gitBlob": "1c6dfaf80baf35c3595861ad4a73946680f3163c",
+      "characters": 48000
+    },
+    {
+      "order": 2,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-002.b64",
+      "gitBlob": "64fb5bf109e458696fb3edf4be0888124950d492",
+      "characters": 48000
+    },
+    {
+      "order": 3,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-003.b64",
+      "gitBlob": "fef4789edfaeb9cef2a5cec3da4c39a7d01f3d79",
+      "characters": 48000
+    },
+    {
+      "order": 4,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-004.b64",
+      "gitBlob": "9321dad49240f51c420ea2c088e51d27bda0bbf6",
+      "characters": 48000
+    },
+    {
+      "order": 5,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-005.b64",
+      "gitBlob": "9ffdadd7773a727468388caf95e9b5da8f15238d",
+      "characters": 48000
+    },
+    {
+      "order": 6,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-006.b64",
+      "gitBlob": "15520e6e394f07f16a66ae69728f3c7851ce57f5",
+      "characters": 48000
+    },
+    {
+      "order": 7,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-007.b64",
+      "gitBlob": "cc65168b526f6621d78a771ac1650850fddb61de",
+      "characters": 48000
+    },
+    {
+      "order": 8,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-008.b64",
+      "gitBlob": "4036825ec35e0d27f244984792a11cfed842d224",
+      "characters": 48000
+    },
+    {
+      "order": 9,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-009.b64",
+      "gitBlob": "bad27693290e1788a6d74290a0ed346981a0be89",
+      "characters": 48000
+    },
+    {
+      "order": 10,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-010.b64",
+      "gitBlob": "74031759d4b5bf11d2dea334da48934278353e04",
+      "characters": 48000
+    },
+    {
+      "order": 11,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-011.b64",
+      "gitBlob": "b8645a04348f87624990809176e2af7da6a70f85",
+      "characters": 48000
+    },
+    {
+      "order": 12,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-012.b64",
+      "gitBlob": "458335112822508b6c260324fa3e7bbb840292c6",
+      "characters": 48000
+    },
+    {
+      "order": 13,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-013.b64",
+      "gitBlob": "994df925678420c3885a11f0977edc40abeeeb4d",
+      "characters": 48000
+    },
+    {
+      "order": 14,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-014.b64",
+      "gitBlob": "ff903ba8680908a6bbe3bde2844a0803090f0cb4",
+      "characters": 48000
+    },
+    {
+      "order": 15,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-015.b64",
+      "gitBlob": "c6a56641f6789e05950a68bc090c39e70254b72f",
+      "characters": 48000
+    },
+    {
+      "order": 16,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-016.b64",
+      "gitBlob": "d513aea7d0c56bec5d3ca5c6854df3a7a5f613da",
+      "characters": 48000
+    },
+    {
+      "order": 17,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-017.b64",
+      "gitBlob": "2158a8342e1268bf34e0d9d964a71a1b28c547fa",
+      "characters": 48000
+    },
+    {
+      "order": 18,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-018.b64",
+      "gitBlob": "df0163a0be97d12f4a7d86c607849db5ee3cf12f",
+      "characters": 48000
+    },
+    {
+      "order": 19,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-019.b64",
+      "gitBlob": "9de55e3a039e576535f67b2504107b1bff2d296b",
+      "characters": 48000
+    },
+    {
+      "order": 20,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-020.b64",
+      "gitBlob": "eea70688717bb6ce4794b42bd5100321e644874e",
+      "characters": 48000
+    },
+    {
+      "order": 21,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-021.b64",
+      "gitBlob": "0ce94ff14c274a8bd4e065c084a541efec665721",
+      "characters": 48000
+    },
+    {
+      "order": 22,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-022.b64",
+      "gitBlob": "bb9bc73d1618d60f286bc7e1e723b5461b7e5b87",
+      "characters": 48000
+    },
+    {
+      "order": 23,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-023.b64",
+      "gitBlob": "6867070733b452b7f503f698c297ff80cba2289a",
+      "characters": 48000
+    },
+    {
+      "order": 24,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-024.b64",
+      "gitBlob": "3e1fc5b5ee389c343896b47c838af3df104a369b",
+      "characters": 48000
+    },
+    {
+      "order": 25,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-025.b64",
+      "gitBlob": "859479e6d5707bdfe8d996b5b5d11b1494a032ae",
+      "characters": 48000
+    },
+    {
+      "order": 26,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-026.b64",
+      "gitBlob": "0db29ee381951ab6ad04ef7e638b27c50b84d749",
+      "characters": 48000
+    },
+    {
+      "order": 27,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-027.b64",
+      "gitBlob": "4f29cec182e9146910fa58b7aec9a7f728614a5b",
+      "characters": 48000
+    },
+    {
+      "order": 28,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-028.b64",
+      "gitBlob": "6a43df9ffef3f16fad3a33ddfcc4bf38c139d937",
+      "characters": 48000
+    },
+    {
+      "order": 29,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-029.b64",
+      "gitBlob": "712cc211e71c90be20d5d888eb7ad814900d5470",
+      "characters": 48000
+    },
+    {
+      "order": 30,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-030.b64",
+      "gitBlob": "f4c804f0ca34b59ec6db5fbd2681844647ee947e",
+      "characters": 48000
+    },
+    {
+      "order": 31,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-031.b64",
+      "gitBlob": "7c7f2bbd97666951b651a423d098916980ab0841",
+      "characters": 48000
+    },
+    {
+      "order": 32,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-032.b64",
+      "gitBlob": "874403619d4aa4e32ce99c687c0e6b2873153472",
+      "characters": 48000
+    },
+    {
+      "order": 33,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-033.b64",
+      "gitBlob": "b6f12ada768964d689ba9bedcf8923d3ad8627da",
+      "characters": 48000
+    },
+    {
+      "order": 34,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-034.b64",
+      "gitBlob": "40539837851bed4ced760c4d9ba6fb369431158b",
+      "characters": 48000
+    },
+    {
+      "order": 35,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-035.b64",
+      "gitBlob": "05768bf81e16176bfc8cb9c77abb8434f947aa42",
+      "characters": 48000
+    },
+    {
+      "order": 36,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-036.b64",
+      "gitBlob": "3b2952182516972acc59907e512bb7aa8ffcefff",
+      "characters": 48000
+    },
+    {
+      "order": 37,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-037.b64",
+      "gitBlob": "95995924f29df49169a34712babcb20456c3a738",
+      "characters": 48000
+    },
+    {
+      "order": 38,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-038.b64",
+      "gitBlob": "d2c4b4d0f4680c7112f276290034f286667c3607",
+      "characters": 48000
+    },
+    {
+      "order": 39,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-039.b64",
+      "gitBlob": "e56e770e4dc7ba86cba30d092f13539ca8d7fd9a",
+      "characters": 48000
+    },
+    {
+      "order": 40,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-040.b64",
+      "gitBlob": "971a0ca741685e6fd2cebd9f10d11cbeb5b407d8",
+      "characters": 48000
+    },
+    {
+      "order": 41,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-041.b64",
+      "gitBlob": "f26de30a1652b4b596351cdb76adabf122f82549",
+      "characters": 48000
+    },
+    {
+      "order": 42,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-042.b64",
+      "gitBlob": "acdae68c7501c2cf689130b163be090bac7a20ed",
+      "characters": 48000
+    },
+    {
+      "order": 43,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-043.b64",
+      "gitBlob": "a0dc925f42ab28bb2c519e2ed23758b877f6fbdd",
+      "characters": 48000
+    },
+    {
+      "order": 44,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-044.b64",
+      "gitBlob": "b1798404de844c3c22f9af2fd7948da2087bf07c",
+      "characters": 48000
+    },
+    {
+      "order": 45,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-045.b64",
+      "gitBlob": "64848ba1e45ec6489a2f292263cc3875b8f99c5a",
+      "characters": 48000
+    },
+    {
+      "order": 46,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-046.b64",
+      "gitBlob": "252c7af66d477cb34aabef8ab06f0a66914b5bf6",
+      "characters": 48000
+    },
+    {
+      "order": 47,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-047.b64",
+      "gitBlob": "8d44f05628feaa89c0e681ed90f95003ecc71c20",
+      "characters": 48000
+    },
+    {
+      "order": 48,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-048.b64",
+      "gitBlob": "aba5bf8a2cc522d2d2ae83bfcfa60a34b9d70367",
+      "characters": 48000
+    },
+    {
+      "order": 49,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-049.b64",
+      "gitBlob": "1267f98f3d42e970ae6cd5ed31d4a35c8abac11f",
+      "characters": 48000
+    },
+    {
+      "order": 50,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-050.b64",
+      "gitBlob": "1e9071a522e29785ed043f789ce9e9a0c9b15de9",
+      "characters": 48000
+    },
+    {
+      "order": 51,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-051.b64",
+      "gitBlob": "1eeefdd24c96a37ce90395f452f30bc3ffe5997d",
+      "characters": 48000
+    },
+    {
+      "order": 52,
+      "path": "outputs/art-candidate-transport-20261203/ahab/part-052.b64",
+      "gitBlob": "325e3cdd9d853697088048317c4c5bac0f7f5fcd",
+      "characters": 15168
+    }
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "occupiedCells": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "emptyCells": [
+      5
+    ]
+  },
+  "nativeCopies": [
+    "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+    "art-source/official-parts-v215/ahab-equipment-study-native.png"
+  ],
+  "referenceEvidenceCommit": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
+  "referenceIds": [
+    "ahab-001",
+    "ahab-004",
+    "ahab-006",
+    "ahab-008"
+  ],
+  "canonicalOneToOneCertified": false,
+  "humanArtApproval": false,
+  "scope": "Exact base64 transport of one generated native PNG; concatenation and decoding preserve bytes. Pixel alpha and crop metrology remain unverified. Five equipment studies are not native animation or equippable rig sockets."
+}
