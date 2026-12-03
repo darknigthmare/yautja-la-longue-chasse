@@ -46,3 +46,19 @@ if [[ "$source" == "$archived_commit" ]]; then
 fi
 
 git restore --worktree --source="$source" -- "${selected[@]}"
+
+if [[ "$source" == HEAD ]]; then
+  # Prove exact HEAD restoration and unchanged protection snapshots in this
+  # disposable checkout; never update their pins or certify the art here.
+  protected_paths=(
+    production/p0-sprites-20261113/suivi/source-protection.json
+    production/p0-fidelity-20261113/suivi/source-protection.json
+    production/biomasks-20261113/suivi/source-protection.json
+    production/biomasks-primary-20261113/suivi/source-protection.json
+    production/biomasks-dual-20261113/suivi/source-protection.json
+    production/biomasks-expansion-20261113/suivi/source-protection.json
+    production/biomasks-neutral-20261113/suivi/source-protection.json
+    production/biomasks-lots40-20261113/suivi/source-protection.json
+  )
+  git diff --exit-code HEAD -- "${selected[@]}" "${protected_paths[@]}"
+fi
