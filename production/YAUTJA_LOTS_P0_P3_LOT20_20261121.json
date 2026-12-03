@@ -251,11 +251,28 @@
           "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
           "sourceDetail": "Sprites d’accessoires · lot10",
           "criterion": "Relier chaque nouvelle pièce à une référence, un fichier et un état de production.",
-          "status": "SOURCE PRÉPARÉE · À QUALIFIER",
-          "result": "Génération après références inspectées ; pas de certification automatique.",
+          "status": "EN COURS · DEUX AUDITS HOLD · RIG NON ADMIS",
+          "result": "Cinq études Ahab générées dans un seul atlas ; audits HOLD aux runs47080350751 et47084091194, zéro admission au rig, cinq pièces restantes non produites. Bords alpha restant à réparer. Consultation en lecture seule ; aucune validation artistique humaine ou certification canonique1:1.",
           "evidence": [
-            "app/game/hunterOfficialVariantsV181.ts"
-          ]
+            "app/game/hunterOfficialVariantsV181.ts",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47084091194"
+          ],
+          "artProduction20261203": {
+            "generatedStudies": 5,
+            "nativeAtlases": 1,
+            "rigAdmitted": 0,
+            "remainingUngenerated": 5,
+            "readOnlyPreview": true,
+            "firstAudit": "HOLD",
+            "firstAuditRun": 47080350751,
+            "firstEvidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+            "secondAudit": "HOLD",
+            "secondAuditRun": 47084091194,
+            "secondEvidenceCommit": "692e2c8c90243ca494b8edab009399e15ace0305",
+            "humanArtValidated": false,
+            "canonCertified": false
+          }
         }
       ]
     }
@@ -320,11 +337,14 @@
       "id": "L20-DELIVERY-06",
       "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
       "sourceDetail": "Essais des ajouts récents",
-      "criterion": "Quatre modes de guerre en mémoire et douze systèmes orbitaux avec journal local. Fiches Warp actualisées.",
+      "criterion": "Quatre modes de guerre en mémoire, douze systèmes orbitaux et leurs carnets locaux ; essais natifs d’abordage V216, compagnons O6-M27 et monde ouvert V225/V227 ; études Ahab consultables en lecture seule. Les gestes et refus de chaque parcours doivent être vérifiés selon sa portée.",
       "status": "SOURCE PRÉPARÉE · À QUALIFIER",
-      "result": "Le banc ne remplace ni prérequis, archives ou récompenses de campagne ; périphériques physiques non qualifiés.",
+      "result": "Sources et guides du banc raccordés. Aucun prérequis, résultat ou récompense de campagne n’est accordé par l’essai. La prévisualisation Ahab ne vaut ni admission au rig ni résultat artistique. Qualification navigateur et périphériques physiques gardent leur suivi.",
       "evidence": [
-        "app/dev/strategic-exercise.tsx"
+        "app/dev/strategic-exercise.tsx",
+        "app/dev/campaign-exercise.tsx",
+        "app/dev/reference-parts-exercise.tsx",
+        "app/dev/updates.ts"
       ]
     },
     {
@@ -332,11 +352,28 @@
       "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
       "sourceDetail": "Sprites manquants et références",
       "criterion": "Premier lot de dix pièces manquantes préparé avec références identifiées, provenance et admissibilité séparées.",
-      "status": "SOURCE PRÉPARÉE · À QUALIFIER",
-      "result": "Génération et contrôle technique ne valent pas validation artistique humaine/canon1:1 ; autres références manquantes restent ouvertes.",
+      "status": "EN COURS · DEUX AUDITS HOLD · RIG NON ADMIS",
+      "result": "Cinq études Ahab générées dans un seul atlas ; audits HOLD aux runs47080350751 et47084091194, zéro admission au rig, cinq pièces restantes non produites. Bords alpha restant à réparer. Consultation en lecture seule ; aucune validation artistique humaine ou certification canonique1:1.",
       "evidence": [
-        "app/game/hunterOfficialVariantsV181.ts"
-      ]
+        "app/game/hunterOfficialVariantsV181.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47084091194"
+      ],
+      "artProduction20261203": {
+        "generatedStudies": 5,
+        "nativeAtlases": 1,
+        "rigAdmitted": 0,
+        "remainingUngenerated": 5,
+        "readOnlyPreview": true,
+        "firstAudit": "HOLD",
+        "firstAuditRun": 47080350751,
+        "firstEvidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+        "secondAudit": "HOLD",
+        "secondAuditRun": 47084091194,
+        "secondEvidenceCommit": "692e2c8c90243ca494b8edab009399e15ace0305",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
     }
   ]
 }
