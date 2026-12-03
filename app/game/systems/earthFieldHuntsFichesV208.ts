@@ -7,9 +7,9 @@
  */
 import type { EarthFieldContract } from "./earthFieldContracts";
 import type { EarthCueSprite, EarthFieldHunt } from "./earthFieldHunts";
-import { BLOODED_FIELD_CONTRACTS } from "./earthFieldBlooded";
-import { ADJUTANT_FIELD_CONTRACTS } from "./earthFieldAdjutant";
-import { ELITE_FIELD_CONTRACTS } from "./earthFieldElite";
+import { BLOODED_FIELD_CONTRACTS } from "./earthFieldBlooded.ts";
+import { ADJUTANT_FIELD_CONTRACTS } from "./earthFieldAdjutant.ts";
+import { ELITE_FIELD_CONTRACTS } from "./earthFieldElite.ts";
 
 type K = "charge" | "guard" | "danger" | "escape";
 type CueSpec = [K, string, EarthCueSprite?];
