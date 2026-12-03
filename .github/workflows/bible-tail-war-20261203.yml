@@ -20,15 +20,15 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      SOURCE_COMMIT: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
-      CLAN_WAR_BROWSER_SOURCE_COMMIT: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
+      SOURCE_COMMIT: 7550f835966a9d269388e6a39c432dc607e9fec8
+      CLAN_WAR_BROWSER_SOURCE_COMMIT: 7550f835966a9d269388e6a39c432dc607e9fec8
       CLAN_WAR_BROWSER_OUTPUT: outputs/qa-tail-war-20261203
       AUDIT_CHROME_HEADED: '1'
     steps:
       - name: Checkout the immutable selected integration source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
+          ref: 7550f835966a9d269388e6a39c432dc607e9fec8
           persist-credentials: false
           fetch-depth: 1
           sparse-checkout-cone-mode: false
@@ -59,8 +59,8 @@ jobs:
           import path from 'node:path';
           import {createHash} from 'node:crypto';
           const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim();
-          const sourceCommit='3b195c107905765c573dc6a901ba4aaa2eda3c8a',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866';
-          const pins=[{"path":"scripts/qa-clan-war-browser-v94.mjs","gitBlob":"e3e094c66af2de2ab9a31c55f0445377b951f4e7"},{"path":"scripts/qa-native-public-server-v94-20261203.mjs","gitBlob":"56d86b8deabdc9072ef7065d039c97d84c607e6f"},{"path":"tests/browser/clan-war-v94.fixture.tsx","gitBlob":"8e95665c102e8897f5ae225e01306f5fe9eda6cb"},{"path":"package.json","gitBlob":"b5789accd6653ae29e99de72d4bedf21c06b6c23"},{"path":"package-lock.json","gitBlob":"8f8c0d8c4c6baf7004593dec0536d85f03da6f3e"}];
+          const sourceCommit='7550f835966a9d269388e6a39c432dc607e9fec8',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866';
+          const pins=[{"path":"scripts/qa-clan-war-browser-v94.mjs","gitBlob":"9ff4faece3daf92b940e57adfd373fc9fd2af0f4"},{"path":"scripts/qa-native-public-server-v94-20261203.mjs","gitBlob":"56d86b8deabdc9072ef7065d039c97d84c607e6f"},{"path":"tests/browser/clan-war-v94.fixture.tsx","gitBlob":"8e95665c102e8897f5ae225e01306f5fe9eda6cb"},{"path":"package.json","gitBlob":"b5789accd6653ae29e99de72d4bedf21c06b6c23"},{"path":"package-lock.json","gitBlob":"8f8c0d8c4c6baf7004593dec0536d85f03da6f3e"}];
           assert.equal(git(['rev-parse','HEAD']),sourceCommit,'Checkout must be the immutable QA source');
           assert.equal(git(['rev-parse','HEAD:app']),sourceAppTree,'Product application must match the selected source');
           const inputs=pins.map(pin=>{
@@ -126,7 +126,7 @@ jobs:
           import {execFileSync} from 'node:child_process';
           import fs from 'node:fs';
           import {createHash} from 'node:crypto';
-          const directory='outputs/qa-tail-war-20261203',sourceCommit='3b195c107905765c573dc6a901ba4aaa2eda3c8a',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866';
+          const directory='outputs/qa-tail-war-20261203',sourceCommit='7550f835966a9d269388e6a39c432dc607e9fec8',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866';
           const raw=fs.readFileSync(directory+'/clan-war-browser.json');
           assert(raw.length>0&&raw.length<=64*1024,'Original JSON report exceeds the 64KiB transport bound');
           console.log('WAR8_ORIGINAL_REPORT_BEGIN\n'+raw.toString('utf8')+'\nWAR8_ORIGINAL_REPORT_END');
@@ -186,7 +186,7 @@ jobs:
           import {createHash} from 'node:crypto';
           const identity=JSON.parse(fs.readFileSync('outputs/qa-tail-war-20261203/input-identity.json','utf8'));
           const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
-          assert.equal(git(['rev-parse','HEAD']),'3b195c107905765c573dc6a901ba4aaa2eda3c8a');
+          assert.equal(git(['rev-parse','HEAD']),'7550f835966a9d269388e6a39c432dc607e9fec8');
           assert.equal(git(['rev-parse','HEAD:app']),'b288ee4d1a5a518a14051cedd24914e10f027866');
           for(const pin of identity.inputs){
            const stat=fs.lstatSync(pin.path);assert(stat.isFile()&&!stat.isSymbolicLink());

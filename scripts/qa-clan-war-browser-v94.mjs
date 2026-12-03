@@ -51,16 +51,55 @@ try{
   const page=await ctx.newPage();page.setDefaultTimeout(6000);page.on('pageerror',e=>errors.push(e.message));
   try{await page.goto(origin);await page.waitForFunction(()=>window.__warApiV94&&window.__warUiV94);await page.bringToFront();await ready(page);await run(page,ctx);for(const active of ctx.pages())if(!active.isClosed()){await ready(active);await active.waitForLoadState('networkidle');}native.assertSuccessful();results.push({name,status:'PASS'});console.log('PASS '+name);}
   catch(e){
-   results.push({name,status:'FAIL',error:e.message});console.error('FAIL '+name+': '+e.message);
+   results.push({name,status:'FAIL',error:e.message,navigationAdmission:e.navigationAdmissionV94});console.error('FAIL '+name+': '+e.message);
    const pendingImages=await page.evaluate(()=>[...document.images].filter(image=>!image.complete||image.naturalWidth===0).map(image=>({src:image.currentSrc||image.src,loading:image.loading,complete:image.complete,width:image.naturalWidth,visible:image.getClientRects().length>0}))).catch(error=>({diagnosticFailure:String(error)}));
    console.error('CLAN_WAR_NATIVE_IMAGE_FAILURE '+JSON.stringify({name,pendingImages,nativeAssets:native.evidence()}));
    reportGithubActionsFailure(name,e);
   }
   finally{await ctx.close();}
  }
- async function openCanyon(page){
-  await page.locator('[data-command-open="archives"]').click();
-  await page.getByRole('dialog',{name:'Archives du conseil',exact:true}).getByRole('button',{name:'Exercice V3 · canyon',exact:true}).click();
+ async function openCanyon(page,phase='preparation'){
+  let stage='mounted-panel';
+  try{
+   // Reload completes before createRoot commits the restored interactive panel.
+   // Admit the actual loaded DOM and its original images before issuing a click.
+   await page.locator('[data-clan-war-v85="free-profile"]').waitFor({state:'visible',timeout:15000});
+   stage='native-images';await ready(page);
+   const compact=await page.evaluate(()=>matchMedia('(max-width:760px)').matches);
+   if(compact){
+    // The current CSS hides railSecondary only at this exact viewport threshold.
+    // Its supported route remains the visible command station and native dialogs.
+    stage='command-station';
+    await page.getByRole('button').and(page.locator('[data-command-open="stations"]')).click();
+    const stations=page.getByRole('dialog',{name:'Poste de commandement',exact:true});
+    await stations.getByRole('group',{name:'Postes du commandement',exact:true}).getByRole('button',{name:/Registres$/}).click();
+    stage='station-archives';await stations.getByRole('button',{name:/^Archives du conseil/}).click();
+   }else{
+    stage='rail-archives';
+    const archives=page.getByRole('button').and(page.locator('[data-command-open="archives"]'));
+    await archives.waitFor({state:'visible',timeout:15000});
+    await archives.click();
+   }
+   stage='canyon-entry';
+   await page.getByRole('dialog',{name:'Archives du conseil',exact:true}).getByRole('button',{name:'Exercice V3 · canyon',exact:true}).click();
+  }catch(error){
+   // Diagnostics contain only public UI enums, focus, geometry and style values.
+   const observed=await page.evaluate(()=>{
+    const host=document.querySelector('[data-clan-war-v85]');
+    const button=document.querySelector('[data-command-open="archives"]');
+    const box=element=>{if(!element)return null;const r=element.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};
+    const styles=element=>{if(!element)return null;const s=getComputedStyle(element);return{display:s.display,visibility:s.visibility};};
+    return{viewport:{width:innerWidth,height:innerHeight},compactMedia:matchMedia('(max-width:760px)').matches,
+     hostPhase:host?.getAttribute('data-clan-war-v85')??'absent',hostBox:box(host),hostInert:Boolean(host?.closest('[inert]')),
+     archivesBox:box(button),archivesStyles:styles(button),archivesParentStyles:styles(button?.parentElement),
+     openDialogs:document.querySelectorAll('dialog[open]').length,modalDialogs:document.querySelectorAll('dialog:modal').length,
+     focused:document.hasFocus(),visibility:document.visibilityState};
+   }).catch(()=>({unavailable:true}));
+   const admission={phase,stage,...observed};
+   if(error&&typeof error==='object')error.navigationAdmissionV94=admission;
+   console.error('CLAN_WAR_NAVIGATION_ADMISSION '+JSON.stringify(admission));
+   throw error;
+  }
  }
  async function prepare(page){
   await openCanyon(page);
@@ -71,7 +110,7 @@ try{
  await check('played preparation writes the canyon and survives reload without touching campaign bytes',async page=>{
   await page.evaluate(()=>localStorage.setItem('yautja-long-hunt.save','campaign-sentinel'));await prepare(page);
   await page.getByRole('button',{name:'Avancer d’une seconde',exact:true}).click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem(window.__warApiV94.CANYON_STORAGE_KEY_V85)).seconds===1);
-  await page.reload();await openCanyon(page);assert.equal(await seconds(page),1);assert.equal(await page.evaluate(()=>localStorage.getItem('yautja-long-hunt.save')),'campaign-sentinel');
+  await page.reload();await openCanyon(page,'after-checkpoint-reload');assert.equal(await seconds(page),1);assert.equal(await page.evaluate(()=>localStorage.getItem('yautja-long-hunt.save')),'campaign-sentinel');
  });
  await check('parent suspension and an inert settings overlay stop the actual tactical clock',async page=>{
   await prepare(page);await page.getByRole('button',{name:'Reprendre le temps',exact:true}).click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem(window.__warApiV94.CANYON_STORAGE_KEY_V85)).seconds>=1);
@@ -91,7 +130,7 @@ try{
  });
  await check('a returned formation is replaced by an available selection instead of blocking orders',async page=>{
   await page.evaluate(()=>{const a=window.__warApiV94;let c=a.createCanyonV85();for(const act of ['corniche','maintenance','preserve','poste'])c=a.canyonPreparationV85(c,act);c=a.engageCanyonV85(c,a.CANYON_PRESET_V85);c=a.orderCanyonFormationV85(c,c.formations[0].id,'extract',96,0).state;for(let n=0;n<16;n++)c=a.stepCanyonV85(c);if(!c.formations[0].extraction)throw Error('fixture must have extracted first formation');localStorage.setItem(a.CANYON_STORAGE_KEY_V85,JSON.stringify(c));});
-  await page.reload();await openCanyon(page);assert.equal(await page.getByRole('button',{name:'Transmettre l’ordre',exact:true}).isEnabled(),true);const expected=await page.evaluate(()=>JSON.parse(localStorage.getItem(window.__warApiV94.CANYON_STORAGE_KEY_V85)).formations.find(f=>!f.extraction).id);assert.equal(await page.getByRole('combobox',{name:/^Formation/}).inputValue(),expected);
+  await page.reload();await openCanyon(page,'after-formation-reload');assert.equal(await page.getByRole('button',{name:'Transmettre l’ordre',exact:true}).isEnabled(),true);const expected=await page.evaluate(()=>JSON.parse(localStorage.getItem(window.__warApiV94.CANYON_STORAGE_KEY_V85)).formations.find(f=>!f.extraction).id);assert.equal(await page.getByRole('combobox',{name:/^Formation/}).inputValue(),expected);
  });
  await check('dropped archive writes show an unconfirmed result and retry saves it without duplicate rewards',async page=>{
   await prepare(page);await page.getByRole('button',{name:'Déclarer le repli',exact:true}).click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem(window.__warApiV94.CANYON_STORAGE_KEY_V85)).phase==='debrief');
