@@ -15,13 +15,18 @@ test("native fixture server serves immutable Git bytes and refuses missing, trav
   let server;
   try {
     mkdirSync(join(root, "public/game"), { recursive: true });
+    mkdirSync(join(root, "public/sprites"), { recursive: true });
+    const sprite = Buffer.from("legacy-native-sprite-source");
+    writeFileSync(join(root, "public/sprites/stand.webp"), sprite);
     const original = Buffer.from("protocol-test-source-bytes");
     writeFileSync(join(root, "public/game/real.webp"), original);
     symlinkSync("real.webp", join(root, "public/game/alias.webp"));
     git(["init", "-q"]); git(["add", "."]);
     git(["-c", "user.name=QA", "-c", "user.email=qa@example.invalid", "commit", "-qm", "test"]);
     const commit = git(["rev-parse", "HEAD"]).trim();
-    const native = createPinnedNativePublicServerV94({ root, sourceCommit: commit });
+    const publicPrefixes = ["/game/", "/sprites/"];
+    const native = createPinnedNativePublicServerV94({ root, sourceCommit: commit, publicPrefixes });
+    publicPrefixes.length = 0; // A caller cannot change the validated boundary afterwards.
     // Worktree contents cannot replace the selected source or fabricate sparse leaves.
     writeFileSync(join(root, "public/game/real.webp"), "uncommitted substitute");
     server = createServer(async (req, res) => { if (!await native.serve(req, res)) { res.writeHead(404); res.end(); } });
@@ -38,6 +43,8 @@ test("native fixture server serves immutable Git bytes and refuses missing, trav
     const asset = await fetchRaw("/game/real.webp?cache=off");
     assert.equal(asset.status, 200); assert.equal(asset.headers["content-type"], "image/webp");
     assert.deepEqual(asset.bytes, original);
+    const nativeSprite = await fetchRaw("/sprites/stand.webp");
+    assert.equal(nativeSprite.status, 200); assert.deepEqual(nativeSprite.bytes, sprite);
     assert.equal((await fetchRaw("/game/real.webp", "HEAD")).bytes.length, 0);
     assert.equal((await fetchRaw("/game/%2e%2e/secret.webp")).status, 403);
     assert.equal((await fetchRaw("/game/alias.webp")).status, 403);
@@ -46,13 +53,15 @@ test("native fixture server serves immutable Git bytes and refuses missing, trav
     assert.equal((await fetchRaw("/game/real.webp", "POST")).status, 405);
     assert.equal((await fetchRaw("/favicon.ico")).status, 204);
     const evidence = native.evidence();
-    assert.equal(evidence.sourceCommit, commit); assert.equal(evidence.assets.length, 1);
+    assert.equal(evidence.sourceCommit, commit); assert.equal(evidence.assets.length, 2);
+    assert.ok(evidence.assets.some(asset => asset.path === "public/sprites/stand.webp"));
     assert.equal(evidence.assets[0].transport, "immutable-git-blob");
     native.assertSuccessful();
     const observed = new EventEmitter(); native.observe(observed, origin);
     observed.emit("response", { url: () => origin + "/game/missing.webp", status: () => 404 });
     assert.throws(() => native.assertSuccessful(), /Requested native resources/);
     assert.throws(() => createPinnedNativePublicServerV94({ root, sourceCommit: "0".repeat(40) }), /selected source commit/);
+    assert.throws(() => createPinnedNativePublicServerV94({ root, publicPrefixes: ["/"] }), /allowed native public prefixes/);
   } finally {
     if (server?.listening) await new Promise(resolve => server.close(resolve));
     rmSync(root, { recursive: true, force: true });

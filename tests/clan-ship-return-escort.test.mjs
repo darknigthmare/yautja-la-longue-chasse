@@ -146,3 +146,51 @@ test('separate flanks keep both returnees clear of the leader at the doorway and
     assert.equal(admitted.clanShipReturnEscort.phase, 'at-medical');
   }
 });
+
+
+test('medical arrival places both returnees on separate native floor flanks immediately', () => {
+  let save = started();
+  const marched = walk(save, motion.CLAN_SHIP_INTERIOR_ROOMS.hangar.servicePoint, { x: 128, y: 635 });
+  save = settle(marched.save, marched.leader);
+  save = act(save, { type: 'transfer-room', roomId: 'soins' }, point('hangar', marched.leader));
+  const leader = motion.clanShipInteriorSpawn('soins', 'hangar');
+  const actors = save.clanShipReturnEscort.actors;
+  for (const [index, actor] of actors.entries()) {
+    assert.ok(motion.isClanShipInteriorWalkable('soins', actor));
+    assert.equal(actor.x, leader.x + (index === 0 ? -40 : 40));
+    assert.equal(actor.y, leader.y - 40);
+    assert.ok(Math.hypot(actor.x - leader.x, actor.y - leader.y) > motion.CLAN_SHIP_INTERIOR_METRICS.actorRadius * 2);
+    assert.ok(Math.hypot(actor.x - leader.x, actor.y - leader.y) <= motion.CLAN_SHIP_INTERIOR_METRICS.interactionReach);
+  }
+  assert.ok(Math.hypot(actors[0].x - actors[1].x, actors[0].y - actors[1].y) > motion.CLAN_SHIP_INTERIOR_METRICS.actorRadius * 2);
+});
+
+test('a leader beside the occupied bed cannot pull a returnee into the same footprint when its flank is blocked', () => {
+  const arrived = medicalApproach('medical-bed'), before = clone(arrived.save);
+  const leader = { roomId: 'soins', x: 740, y: 655 };
+  assert.ok(motion.isClanShipInteriorWalkable(leader.roomId, leader));
+  for (const side of [-40, 40]) assert.equal(motion.isClanShipInteriorWalkable('soins', { x: leader.x + side, y: leader.y - 40 }), false);
+  const waiting = act(arrived.save, { type: 'advance', frames: Array.from({ length: 60 }, () =>
+    ({ seconds: 1 / 60, leader })) }, leader);
+  assert.deepEqual(waiting.clanShipReturnEscort.actors, before.clanShipReturnEscort.actors, 'blocked flanks wait; the leader is never a fallback destination');
+  assert.deepEqual(waiting.profile, before.profile); assert.deepEqual(waiting.inventory, before.inventory);
+  const resumed = settle(waiting, arrived.leader);
+  const accepted = act(resumed, { type: 'confirm-medical' }, point('soins', arrived.leader));
+  assert.equal(accepted.clanShipReturnEscort.phase, 'at-medical');
+});
+
+
+test('a legacy pending overlapping group imports unchanged but must walk apart before new medical confirmation', () => {
+  const arrived = medicalApproach('medical-bed'), legacy = clone(arrived.save);
+  // Reproduce the old blocked-flank fallback; this is a compatibility fixture,
+  // not proof that the new controller played or earned a medical arrival.
+  legacy.clanShipReturnEscort.actors = legacy.clanShipReturnEscort.actors.map(actor => ({ ...actor, x: 740, y: 655 }));
+  const imported = saves.parseSaveImport(saves.exportSave(legacy)).save;
+  assert.ok(imported); assert.deepEqual(imported.clanShipReturnEscort, legacy.clanShipReturnEscort);
+  deny(imported, { type: 'confirm-medical' }, { ctx: { observation: point('soins', { x: 740, y: 655 }) } });
+  const separated = settle(imported, arrived.leader);
+  assert.ok(separated.clanShipReturnEscort.actors.every(actor => Math.hypot(actor.x - arrived.leader.x, actor.y - arrived.leader.y) > motion.CLAN_SHIP_INTERIOR_METRICS.actorRadius * 2));
+  const confirmed = act(separated, { type: 'confirm-medical' }, point('soins', arrived.leader));
+  assert.equal(confirmed.clanShipReturnEscort.phase, 'at-medical');
+  assert.deepEqual(confirmed.profile, imported.profile); assert.deepEqual(confirmed.inventory, imported.inventory);
+});
