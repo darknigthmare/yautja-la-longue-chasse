@@ -2,7 +2,7 @@
   "schema": "yautja.bible-reprise.source-plan.v1",
   "date": "2026-12-03",
   "baseline": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
-  "status": "SOURCE_READY_PENDING_FINAL_QUALIFICATION",
+  "status": "CORE_WORKBOOKS_QUALIFIED_CANONICAL_PENDING",
   "components": {
     "customizationAndBible": "c5396751a8643f8acc9d76e39351451381928bc1",
     "warp": "e58dc890e530f585b3c1e9b3fc7e8b95021f3bb9",
@@ -77,7 +77,10 @@
     "c6SnapshotRecipes": "79a419c8d18203ea7e682f61c613e246bf28be91",
     "c6StellarMapReadoutFlow": "8ce89d0f458687b3ab9a74252c4301b48f063d45",
     "c6AppearanceNavigation": "9a676de1049832fc1e3f2884776ea66cbb47ba34",
-    "c6ReferenceViewportAndDevNativeBoarding": "e54d3b621e526c9b23513f456dfc7f69a9ce4027"
+    "c6ReferenceViewportAndDevNativeBoarding": "e54d3b621e526c9b23513f456dfc7f69a9ce4027",
+    "tailWarNavigation": "7550f835966a9d269388e6a39c432dc607e9fec8",
+    "currentAssetCatalogueResolver": "de221c8c9327917024a0ca1f4ba4fad31f2ea0f4",
+    "currentAssetNativeSparseInputs": "b24e49e64f904a98bede2e01b60a0d55152d05d0"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -139,7 +142,7 @@
     "canonCertified": false,
     "windowsExecutableTested": false
   },
-  "scope": "C6 retains the reconciled 800 V19 source/runtime pairs and aligns boarding interactions with the central deck displayed in the interface. The objective and airlock share their model/UI coordinates; native routes must actually play boarding before the durable order is acknowledged. The map selection card follows the flight stage in normal layout, so its real controls cannot cover touch destinations. Reference zooms render at document.body outside the transformed scene; appearance QA uses the real drawers. Current source inputs are hydrated before strict snapshots. Exact prior failures retain their own source attribution; fresh fourteen-group qualification and a genuinely regenerated official snapshot remain mandatory. Historical partial and artistic/canonical/physical/full-campaign limits remain open.",
+  "scope": "Phase E publishes already qualified C6 workbooks, exact originals and selected original proofs on the draft feature branch, plus independently qualified QA-only fixes. The app tree remains unchanged. The committed current canonical still has 3083 entries; the exact 5111-entry C6 candidate is not yet committed at that path or checked on the final delivery source. Historical campaign partials and artistic/canonical/physical/full-victory limits stay open.",
   "preflight": {
     "run": 47074803692,
     "sourceCommit": "1f220d8530a24fdec6d4a865193ffa5a74d31211",
@@ -298,7 +301,7 @@
   },
   "historicalReplay": {
     "scope": "Historical certificates and workbooks remain unchanged. V94 historical replay failures at C2 begin with documentation/dependency pins already present on main843c; faithful isolated historical contexts are handled separately, never presented as current runtime qualification.",
-    "gateCurrentSnapshot": "Generate and read back the actual official snapshot on immutable C5 after all declared current inputs are hydrated. Final packaging may copy only those exact bytes into the current snapshot path, followed by its unchanged strict check; no historical snapshot or certificate is rewritten."
+    "gateCurrentSnapshot": "Copy only exact official generator bytes from qualified C6 source3b195 into current path, then run its unchanged strict check on the delivery source. Historical snapshots/certificates remain untouched."
   },
   "ciPermissions": {
     "repository": "read-only",
@@ -381,7 +384,7 @@
     "masterRuntimePairs": 800,
     "sourcePngBatch": 258,
     "sourceGitInspection": "PASS",
-    "completeDecodeAndPixelAudits": "PENDING_C5_EXECUTION",
+    "completeDecodeAndPixelAudits": "PASS_C6_47148704078",
     "report": "docs/qa/latest-pr236-raccords-20261203.json",
     "sourcePngPins": "docs/qa/biome-decor-source-png-inputs-20261203.json",
     "historicalDecorRowPreserved": true,
@@ -409,7 +412,7 @@
     "nativeRecipeCommit": "af3aa218222a1c18c39de84c738410b6000454d2",
     "plannedNativeGestures": 18,
     "plannedProductTests": 12,
-    "status": "SOURCE_READY_PENDING_C6_EXECUTION",
+    "status": "PASS_C6_PRODUCT_TESTS_AND_NATIVE_JOURNEY",
     "scope": "Reachable wrong-deck pickup/extraction are rejected; true UI input and the actual return callback must precede saved completion. No game state, mission result or reward is injected by the new native boarding journey."
   },
   "devBoardingGuide": {
@@ -421,9 +424,79 @@
     "template": "8d919a2d70786f54c2156f9cf257882bfb886585",
     "sourcePlaceholders": 6,
     "appPlaceholders": 3,
-    "status": "PENDING_ACTUAL_C6_EXECUTION",
+    "status": "PASS_INDEPENDENT_QA_SOURCE_SAME_APP",
     "scope": "Eight existing isolated UI/store scenarios and two resource/JS guards. Fixtures deliberately prepare localStorage and formations; no complete campaign or physical-device claim.",
     "originalReviewedTemplate": "26317cd09e8467e9d1506bed92fa2a582bb2c750",
-    "runner": "ubuntu-latest"
+    "runner": "ubuntu-latest",
+    "sourceCommit": "7550f835966a9d269388e6a39c432dc607e9fec8",
+    "evidenceCommit": "9fa1140c5b642f309214a2ece4ef0019e4ea0cc0",
+    "runId": 47152068048,
+    "scenariosPassed": 8,
+    "guardsPassed": 2,
+    "receipt": "production/bible-reprise-20261203/tail-war8-47152068048/qualification.json"
+  },
+  "currentQualification": {
+    "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+    "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+    "runId": 47148704078,
+    "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+    "status": "PASS",
+    "groups": 14,
+    "node": {
+      "tests": 1065,
+      "passed": 1065,
+      "failed": 0,
+      "skipped": 0
+    },
+    "receipt": "production/bible-reprise-20261203/qualified/qualification.json",
+    "workbooks": "production/bible-reprise-20261203/qualified/workbook-result.json"
+  },
+  "deliverySnapshot": {
+    "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+    "gitBlob": "8a1ad3d6543541dc4295259f013334ece5d7ae42",
+    "sha256": "471346d0225d0d53d58b72362594ffdae2e3d27fa84fd145b59b9007d4d9b1c4",
+    "bytes": 1012327,
+    "entries": 5111,
+    "strictDeliveryCheck": "PENDING_ACTUAL_RUN",
+    "phaseEStatus": "QUALIFIED_GENERATED_CANDIDATE_CANONICAL_COPY_PENDING",
+    "canonicalCopyCommitted": false,
+    "currentCommittedCanonical": {
+      "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+      "gitBlob": "398edafcc7e9e059fd9d60ec981e7c33a619a3d8",
+      "entries": 3083
+    }
+  },
+  "deliveryPhase": {
+    "name": "PHASE_E",
+    "status": "CORE_WORKBOOKS_QUALIFIED_CANONICAL_PENDING",
+    "targetBranch": "codex/bible-consolidation-20261203",
+    "pullRequest": 252,
+    "draft": true,
+    "mainMerged": false,
+    "productionDeploymentQualified": false,
+    "scope": "Publish exact already verified workbooks and proofs for review while canonical persistence and strict delivery-source snapshot verification remain pending."
+  },
+  "currentAssetsQualification": {
+    "status": "PASS_INDEPENDENT_QA_SOURCE_SAME_APP",
+    "sourceCommit": "b24e49e64f904a98bede2e01b60a0d55152d05d0",
+    "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+    "evidenceCommit": "1d3ef4d21fcec1d32464489255dd9d0935091341",
+    "runId": 47186692528,
+    "jobId": 144540509584,
+    "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47186692528",
+    "checks": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativeResources": 186,
+    "captures": 14,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "missingResources": 0,
+    "receipt": "production/bible-reprise-20261203/tail-assets-47186692528/qualification.json",
+    "reportReference": "production/bible-reprise-20261203/tail-assets-47186692528/report-reference.json",
+    "scope": "Two separately seeded original GameClient outings and fresh-document reload with declared owned-equipment admissions. No official snapshot, complete campaign, physical-device or artistic/canonical qualification is inferred."
   }
 }

@@ -5163,69 +5163,309 @@
       "id": "L20_WARP_REJOUABLES",
       "titre": "Contrats W-05 et W-GB",
       "etat": "PARTIEL_MISSION",
-      "observation": "LotXX · Candidat préparé, qualification à exécuter. Six contrats ajoutés après reconnaissance, duel et trophée de cette même époque ; retour réservé, reprise et succession conservés.",
-      "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER",
+      "observation": "LotXX · Tranche technique exécutée. Six contrats ajoutés après reconnaissance, duel et trophée de cette même époque ; retour réservé, reprise et succession conservés.\nQualification technique limitée : source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | warp : Actual WarpEpochsPanel component host, six replay contracts, native reducers and successor guards, keyboard/touch contexts and checkpoint/archive reload; explicit prerequisite fixture, not full GameClient admission. | freeze : SHA256 inventory of physically mounted runtime sources, native resources, generated DLC runtime and actual recipes; sparse omissions are not claimed. | final_freeze : Final mounted-byte inventory and tracked-source comparison after actual browsers; no reattribution of historical proofs.. Aucun critère global de victoire native, appareil physique, multijoueur ou fidélité canonique 1:1 n’est déclaré terminé.",
+      "etatDeLivraison": "QUALIFIÉ TECHNIQUEMENT · PÉRIMÈTRE LIMITÉ",
       "reste": "Chasses natives étendues en six secteurs et appareils physiques restent ouverts.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e58dc890e530f585b3c1e9b3fc7e8b95021f3bb9/app/game/systems/warpContractsR2.ts"
       ],
-      "preuvesLivraison": []
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078"
+      ],
+      "sourcePreparation20261203": {
+        "observation": "LotXX · Candidat préparé, qualification à exécuter. Six contrats ajoutés après reconnaissance, duel et trophée de cette même époque ; retour réservé, reprise et succession conservés.",
+        "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER"
+      },
+      "qualification20261203": {
+        "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+        "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+        "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+        "runId": 47148704078,
+        "attempt": 1,
+        "status": "PASS_TECHNICAL_ONLY",
+        "scope": "source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | warp : Actual WarpEpochsPanel component host, six replay contracts, native reducers and successor guards, keyboard/touch contexts and checkpoint/archive reload; explicit prerequisite fixture, not full GameClient admission. | freeze : SHA256 inventory of physically mounted runtime sources, native resources, generated DLC runtime and actual recipes; sparse omissions are not claimed. | final_freeze : Final mounted-byte inventory and tracked-source comparison after actual browsers; no reattribution of historical proofs.",
+        "checks": [
+          {
+            "id": "source",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Immutable source/app tree, installed Next guide and exact selected test/lint inputs."
+          },
+          {
+            "id": "node",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case."
+          },
+          {
+            "id": "warp",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual WarpEpochsPanel component host, six replay contracts, native reducers and successor guards, keyboard/touch contexts and checkpoint/archive reload; explicit prerequisite fixture, not full GameClient admission."
+          },
+          {
+            "id": "freeze",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "SHA256 inventory of physically mounted runtime sources, native resources, generated DLC runtime and actual recipes; sparse omissions are not claimed."
+          },
+          {
+            "id": "final_freeze",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Final mounted-byte inventory and tracked-source comparison after actual browsers; no reattribution of historical proofs."
+          }
+        ],
+        "criterionStatusPreserved": true
+      }
     },
     {
       "id": "L20_ORBITE_DOUZE_SYSTEMES",
       "titre": "Signaux orbitaux des douze systèmes",
       "etat": "PARTIEL_MISSION",
-      "observation": "LotXX · Candidat préparé, qualification à exécuter. Dix rencontres déclinent les mécaniques sonde/capsule : quatorze signaux et quarante-deux repères, sans nouvelle récompense fictive.",
-      "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER",
+      "observation": "LotXX · Tranche technique exécutée. Dix rencontres déclinent les mécaniques sonde/capsule : quatorze signaux et quarante-deux repères, sans nouvelle récompense fictive.\nQualification technique limitée : source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | orbital : Actual Vite GameClient, fourteen signals in twelve systems, three browser viewports, real route/flight gestures and archive reload; explicit admission fixture, not full campaign victory or performance measurement. | freeze : SHA256 inventory of physically mounted runtime sources, native resources, generated DLC runtime and actual recipes; sparse omissions are not claimed. | final_freeze : Final mounted-byte inventory and tracked-source comparison after actual browsers; no reattribution of historical proofs.. Aucun critère global de victoire native, appareil physique, multijoueur ou fidélité canonique 1:1 n’est déclaré terminé.",
+      "etatDeLivraison": "QUALIFIÉ TECHNIQUEMENT · PÉRIMÈTRE LIMITÉ",
       "reste": "Renouvellement à l’ellipse, abordage, combat spatial et appareils physiques restent ouverts.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/033bebcdfcc62621225332f52f84c87ddece3cb8/app/game/systems/orbitalSignalsV175.ts"
       ],
-      "preuvesLivraison": []
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078"
+      ],
+      "sourcePreparation20261203": {
+        "observation": "LotXX · Candidat préparé, qualification à exécuter. Dix rencontres déclinent les mécaniques sonde/capsule : quatorze signaux et quarante-deux repères, sans nouvelle récompense fictive.",
+        "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER"
+      },
+      "qualification20261203": {
+        "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+        "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+        "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+        "runId": 47148704078,
+        "attempt": 1,
+        "status": "PASS_TECHNICAL_ONLY",
+        "scope": "source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | orbital : Actual Vite GameClient, fourteen signals in twelve systems, three browser viewports, real route/flight gestures and archive reload; explicit admission fixture, not full campaign victory or performance measurement. | freeze : SHA256 inventory of physically mounted runtime sources, native resources, generated DLC runtime and actual recipes; sparse omissions are not claimed. | final_freeze : Final mounted-byte inventory and tracked-source comparison after actual browsers; no reattribution of historical proofs.",
+        "checks": [
+          {
+            "id": "source",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Immutable source/app tree, installed Next guide and exact selected test/lint inputs."
+          },
+          {
+            "id": "node",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case."
+          },
+          {
+            "id": "orbital",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual Vite GameClient, fourteen signals in twelve systems, three browser viewports, real route/flight gestures and archive reload; explicit admission fixture, not full campaign victory or performance measurement."
+          },
+          {
+            "id": "freeze",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "SHA256 inventory of physically mounted runtime sources, native resources, generated DLC runtime and actual recipes; sparse omissions are not claimed."
+          },
+          {
+            "id": "final_freeze",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Final mounted-byte inventory and tracked-source comparison after actual browsers; no reattribution of historical proofs."
+          }
+        ],
+        "criterionStatusPreserved": true
+      }
     },
     {
       "id": "L20_SPRITES_CHARGEMENT",
       "titre": "Sprites natifs : Temple, triade et décors",
       "etat": "PARTIEL_MISSION",
-      "observation": "LotXX · Candidat préparé, qualification à exécuter. Chargeurs V70/V90 via décodeur natif borné ; dimensions, échecs et banque atomique préservent les sources originales. Raccord préparé des 800 paires source/rendu V19 de la PR236 au d9b316b8 : projection native, ressources et inventaire courant vérifiés ensemble avant génération du snapshot. La mise en scène de chaque occurrence et sa validation artistique restent distinctes.",
-      "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER",
+      "observation": "LotXX · Tranche technique exécutée. Chargeurs V70/V90 via décodeur natif borné ; dimensions, échecs et banque atomique préservent les sources originales. Raccord préparé des 800 paires source/rendu V19 de la PR236 au d9b316b8 : projection native, ressources et inventaire courant vérifiés ensemble avant génération du snapshot. La mise en scène de chaque occurrence et sa validation artistique restent distinctes.\nQualification technique limitée : source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | assets : The current V19 catalogue materializer verifies1859literal master/runtime/original-PNG/batch-manifest inputs before the first official snapshot; actual full800-pair image and258-original-PNG batch CLIs then check decoding, alpha/chroma/padding, hashes and source framing, with contact sheets and exact separate receipts retained as technical evidence. Two immutable V110/V111 migration capsule shared sets (1219 exact HEAD files with original historical SHA256/size pins, including four explicit empty logs) are materialized before the first official snapshot; private source preimages stay isolated under the original helpers. Official runtime with833unchanged historical public pins and4explicit youngling replacements independently verified against original and current Git/SHA256 bytes; actual official V113 candidate generation plus strict readbacks before and after the customization and1393-view hydrations; declared scene fixtures and customization public/source-art Git bytes composed from the pinned historical manifest plus19source-tree diffs and27replacements; generated Prey pack, original sprite/prop checks, Badlands roles and1393declared biomask edition source views remain separately identified (technical byte admission only). No human or canonical art approval. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | build : Real Next production build without local visual-QA flags; no completed mission claim.. Aucun critère global de victoire native, appareil physique, multijoueur ou fidélité canonique 1:1 n’est déclaré terminé.",
+      "etatDeLivraison": "QUALIFIÉ TECHNIQUEMENT · PÉRIMÈTRE LIMITÉ",
       "reste": "Les acteurs HuntCanvas, nouvelles animations et validation artistique ne sont pas acquis par un test de chargement.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/328612560ad1ad69b1cb959d7dd4760e875b8589/app/game/youthNativeSupplementArt.ts",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d9b316b8b94c7c4663738113259fa666124c172c/app/game/environmentPropAvailabilityData.ts"
       ],
-      "preuvesLivraison": []
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078"
+      ],
+      "sourcePreparation20261203": {
+        "observation": "LotXX · Candidat préparé, qualification à exécuter. Chargeurs V70/V90 via décodeur natif borné ; dimensions, échecs et banque atomique préservent les sources originales. Raccord préparé des 800 paires source/rendu V19 de la PR236 au d9b316b8 : projection native, ressources et inventaire courant vérifiés ensemble avant génération du snapshot. La mise en scène de chaque occurrence et sa validation artistique restent distinctes.",
+        "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER"
+      },
+      "qualification20261203": {
+        "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+        "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+        "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+        "runId": 47148704078,
+        "attempt": 1,
+        "status": "PASS_TECHNICAL_ONLY",
+        "scope": "source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | assets : The current V19 catalogue materializer verifies1859literal master/runtime/original-PNG/batch-manifest inputs before the first official snapshot; actual full800-pair image and258-original-PNG batch CLIs then check decoding, alpha/chroma/padding, hashes and source framing, with contact sheets and exact separate receipts retained as technical evidence. Two immutable V110/V111 migration capsule shared sets (1219 exact HEAD files with original historical SHA256/size pins, including four explicit empty logs) are materialized before the first official snapshot; private source preimages stay isolated under the original helpers. Official runtime with833unchanged historical public pins and4explicit youngling replacements independently verified against original and current Git/SHA256 bytes; actual official V113 candidate generation plus strict readbacks before and after the customization and1393-view hydrations; declared scene fixtures and customization public/source-art Git bytes composed from the pinned historical manifest plus19source-tree diffs and27replacements; generated Prey pack, original sprite/prop checks, Badlands roles and1393declared biomask edition source views remain separately identified (technical byte admission only). No human or canonical art approval. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | build : Real Next production build without local visual-QA flags; no completed mission claim.",
+        "checks": [
+          {
+            "id": "source",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Immutable source/app tree, installed Next guide and exact selected test/lint inputs."
+          },
+          {
+            "id": "assets",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "The current V19 catalogue materializer verifies1859literal master/runtime/original-PNG/batch-manifest inputs before the first official snapshot; actual full800-pair image and258-original-PNG batch CLIs then check decoding, alpha/chroma/padding, hashes and source framing, with contact sheets and exact separate receipts retained as technical evidence. Two immutable V110/V111 migration capsule shared sets (1219 exact HEAD files with original historical SHA256/size pins, including four explicit empty logs) are materialized before the first official snapshot; private source preimages stay isolated under the original helpers. Official runtime with833unchanged historical public pins and4explicit youngling replacements independently verified against original and current Git/SHA256 bytes; actual official V113 candidate generation plus strict readbacks before and after the customization and1393-view hydrations; declared scene fixtures and customization public/source-art Git bytes composed from the pinned historical manifest plus19source-tree diffs and27replacements; generated Prey pack, original sprite/prop checks, Badlands roles and1393declared biomask edition source views remain separately identified (technical byte admission only). No human or canonical art approval."
+          },
+          {
+            "id": "node",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case."
+          },
+          {
+            "id": "build",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Real Next production build without local visual-QA flags; no completed mission claim."
+          }
+        ],
+        "criterionStatusPreserved": true
+      }
     },
     {
       "id": "L20_PERSONNALISATION_180_214",
       "titre": "Personnalisation et tenues",
       "etat": "PARTIEL_MISSION",
-      "observation": "LotXX · Candidat préparé, qualification à exécuter. Composition V180–V203 et tenues V214 des PR231/234/241 avec les évolutions récentes de main.",
-      "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER",
+      "observation": "LotXX · Tranche technique exécutée. Composition V180–V203 et tenues V214 des PR231/234/241 avec les évolutions récentes de main.\nQualification technique limitée : source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | lint : Existing ESLint rules on changed maintained TypeScript and MJS files; no gameplay claim. | typecheck : Next route generation and whole current application TypeScript; no browser or art claim. | build : Real Next production build without local visual-QA flags; no completed mission claim. | dev : Actual compiled Next /dev in21 independent seeded browser contexts (seven named journeys at1440/390/320): four war modes and dossiers, memory-only orbital journal, two boarding kinds played to the real sas callback, partial/successful O6-M27 agreements, V225 vehicle travel to the actual V227 Cartographers POI and foot travel. Real keyboard/touch controls, true blur pause and held-input cleanup; campaign storage and served build/source bytes are checked. Five generated Ahab studies additionally check exact served PNG bytes/dimensions, real crop transparency and zoom focus/return at three viewports, without rig or canonical/human validation. Four explicitly selected existing exercises also play hunter appearance from workshop into hunt, two-weapon forge progression, Smart Disc/equipment and storage preservation on the same production server. These four cases do not visually certify19morphotypes or406variants. No full campaign/HuntCanvas victory.. Aucun critère global de victoire native, appareil physique, multijoueur ou fidélité canonique 1:1 n’est déclaré terminé.",
+      "etatDeLivraison": "QUALIFIÉ TECHNIQUEMENT · PÉRIMÈTRE LIMITÉ",
       "reste": "Références sans sprite, vues arrière et certification artistique/canonique restent distinctes du raccord technique.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5048a684368fd3f233650124ef5e9bfe50fd3f1e/app/game/HunterLookBasics.tsx"
       ],
-      "preuvesLivraison": []
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078"
+      ],
+      "sourcePreparation20261203": {
+        "observation": "LotXX · Candidat préparé, qualification à exécuter. Composition V180–V203 et tenues V214 des PR231/234/241 avec les évolutions récentes de main.",
+        "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER"
+      },
+      "qualification20261203": {
+        "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+        "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+        "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+        "runId": 47148704078,
+        "attempt": 1,
+        "status": "PASS_TECHNICAL_ONLY",
+        "scope": "source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | lint : Existing ESLint rules on changed maintained TypeScript and MJS files; no gameplay claim. | typecheck : Next route generation and whole current application TypeScript; no browser or art claim. | build : Real Next production build without local visual-QA flags; no completed mission claim. | dev : Actual compiled Next /dev in21 independent seeded browser contexts (seven named journeys at1440/390/320): four war modes and dossiers, memory-only orbital journal, two boarding kinds played to the real sas callback, partial/successful O6-M27 agreements, V225 vehicle travel to the actual V227 Cartographers POI and foot travel. Real keyboard/touch controls, true blur pause and held-input cleanup; campaign storage and served build/source bytes are checked. Five generated Ahab studies additionally check exact served PNG bytes/dimensions, real crop transparency and zoom focus/return at three viewports, without rig or canonical/human validation. Four explicitly selected existing exercises also play hunter appearance from workshop into hunt, two-weapon forge progression, Smart Disc/equipment and storage preservation on the same production server. These four cases do not visually certify19morphotypes or406variants. No full campaign/HuntCanvas victory.",
+        "checks": [
+          {
+            "id": "source",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Immutable source/app tree, installed Next guide and exact selected test/lint inputs."
+          },
+          {
+            "id": "node",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case."
+          },
+          {
+            "id": "lint",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Existing ESLint rules on changed maintained TypeScript and MJS files; no gameplay claim."
+          },
+          {
+            "id": "typecheck",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Next route generation and whole current application TypeScript; no browser or art claim."
+          },
+          {
+            "id": "build",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Real Next production build without local visual-QA flags; no completed mission claim."
+          },
+          {
+            "id": "dev",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual compiled Next /dev in21 independent seeded browser contexts (seven named journeys at1440/390/320): four war modes and dossiers, memory-only orbital journal, two boarding kinds played to the real sas callback, partial/successful O6-M27 agreements, V225 vehicle travel to the actual V227 Cartographers POI and foot travel. Real keyboard/touch controls, true blur pause and held-input cleanup; campaign storage and served build/source bytes are checked. Five generated Ahab studies additionally check exact served PNG bytes/dimensions, real crop transparency and zoom focus/return at three viewports, without rig or canonical/human validation. Four explicitly selected existing exercises also play hunter appearance from workshop into hunt, two-weapon forge progression, Smart Disc/equipment and storage preservation on the same production server. These four cases do not visually certify19morphotypes or406variants. No full campaign/HuntCanvas victory."
+          }
+        ],
+        "criterionStatusPreserved": true
+      }
     },
     {
       "id": "L20_CAMPAGNES_MAUSOLEE",
       "titre": "Badlands et Prey au Mausolée",
       "etat": "PARTIEL_MISSION",
-      "observation": "LotXX · Candidat préparé, qualification à exécuter. Runtimes présents raccordés avec contrat d’installation, retour et protection des archives ; Prey conserve son périmètre local/PC.",
-      "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER",
+      "observation": "LotXX · Tranche technique exécutée. Runtimes présents raccordés avec contrat d’installation, retour et protection des archives ; Prey conserve son périmètre local/PC.\nQualification technique limitée : source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | dlc : Server-opt-in compiled Next Mausoleum component fixture, actual Badlands/local Prey runtime controls, host pause/return and save ownership; private route stays404 without opt-in and on Vercel. No whole GameClient/campaign or Windows claim. | desktop : Actual desktop renderer build only. Adjacent protocol, build-path and image-window functions are exercised by the Node group. qa:desktop requires a packaged Windows EXE and is not run on this Linux runner; no Windows or physical-device approval. | build : Real Next production build without local visual-QA flags; no completed mission claim.. Aucun critère global de victoire native, appareil physique, multijoueur ou fidélité canonique 1:1 n’est déclaré terminé.",
+      "etatDeLivraison": "QUALIFIÉ TECHNIQUEMENT · PÉRIMÈTRE LIMITÉ",
       "reste": "Archives seules Predator2/Killer non installées ; campagnes complètes et certification canonique restent ouvertes.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/c3a16e4d85451e2722c9865f9c915e3367a59709/app/game/Mausoleum.tsx"
       ],
-      "preuvesLivraison": []
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078"
+      ],
+      "sourcePreparation20261203": {
+        "observation": "LotXX · Candidat préparé, qualification à exécuter. Runtimes présents raccordés avec contrat d’installation, retour et protection des archives ; Prey conserve son périmètre local/PC.",
+        "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER"
+      },
+      "qualification20261203": {
+        "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+        "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+        "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+        "runId": 47148704078,
+        "attempt": 1,
+        "status": "PASS_TECHNICAL_ONLY",
+        "scope": "source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | dlc : Server-opt-in compiled Next Mausoleum component fixture, actual Badlands/local Prey runtime controls, host pause/return and save ownership; private route stays404 without opt-in and on Vercel. No whole GameClient/campaign or Windows claim. | desktop : Actual desktop renderer build only. Adjacent protocol, build-path and image-window functions are exercised by the Node group. qa:desktop requires a packaged Windows EXE and is not run on this Linux runner; no Windows or physical-device approval. | build : Real Next production build without local visual-QA flags; no completed mission claim.",
+        "checks": [
+          {
+            "id": "source",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Immutable source/app tree, installed Next guide and exact selected test/lint inputs."
+          },
+          {
+            "id": "node",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case."
+          },
+          {
+            "id": "dlc",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Server-opt-in compiled Next Mausoleum component fixture, actual Badlands/local Prey runtime controls, host pause/return and save ownership; private route stays404 without opt-in and on Vercel. No whole GameClient/campaign or Windows claim."
+          },
+          {
+            "id": "desktop",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual desktop renderer build only. Adjacent protocol, build-path and image-window functions are exercised by the Node group. qa:desktop requires a packaged Windows EXE and is not run on this Linux runner; no Windows or physical-device approval."
+          },
+          {
+            "id": "build",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Real Next production build without local visual-QA flags; no completed mission claim."
+          }
+        ],
+        "criterionStatusPreserved": true
+      }
     },
     {
       "id": "L20_BANC_DEV",
       "titre": "Essais des ajouts récents",
       "etat": "PARTIEL_MISSION",
-      "observation": "LotXX · Candidat préparé, qualification à exécuter. Quatre modes de guerre en mémoire et douze systèmes orbitaux avec journal local. Trois autres essais utilisent leurs scènes natives : dev-space-boarding (abordage V216), dev-origin-companions (choix O6-M27) et dev-homeworld-open (traversée V225 et repère V227). L’entrée dev-reference-parts ouvre les études Ahab en lecture seule, sans équiper ni admettre une pièce sur le corps. Les fiches Warp sont actualisées.",
-      "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER",
+      "observation": "LotXX · Tranche technique exécutée. Quatre modes de guerre en mémoire et douze systèmes orbitaux avec journal local. Trois autres essais utilisent leurs scènes natives : dev-space-boarding (abordage V216), dev-origin-companions (choix O6-M27) et dev-homeworld-open (traversée V225 et repère V227). L’entrée dev-reference-parts ouvre les études Ahab en lecture seule, sans équiper ni admettre une pièce sur le corps. Les fiches Warp sont actualisées.\nQualification technique limitée : source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | dev : Actual compiled Next /dev in21 independent seeded browser contexts (seven named journeys at1440/390/320): four war modes and dossiers, memory-only orbital journal, two boarding kinds played to the real sas callback, partial/successful O6-M27 agreements, V225 vehicle travel to the actual V227 Cartographers POI and foot travel. Real keyboard/touch controls, true blur pause and held-input cleanup; campaign storage and served build/source bytes are checked. Five generated Ahab studies additionally check exact served PNG bytes/dimensions, real crop transparency and zoom focus/return at three viewports, without rig or canonical/human validation. Four explicitly selected existing exercises also play hunter appearance from workshop into hunt, two-weapon forge progression, Smart Disc/equipment and storage preservation on the same production server. These four cases do not visually certify19morphotypes or406variants. No full campaign/HuntCanvas victory. | build : Real Next production build without local visual-QA flags; no completed mission claim.. Aucun critère global de victoire native, appareil physique, multijoueur ou fidélité canonique 1:1 n’est déclaré terminé.",
+      "etatDeLivraison": "QUALIFIÉ TECHNIQUEMENT · PÉRIMÈTRE LIMITÉ",
       "reste": "Le banc ne remplace ni les prérequis, archives ou récompenses de campagne, ni une campagne complète. Les quatre cas apparence, forge, armes et stockage ainsi que les nouveaux parcours gardent leur portée propre. Périphériques physiques non qualifiés ; les études Ahab restent soumises à leur audit artistique distinct.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e7517a0c99e75fcd179d44609af5ca28f1607e9b/app/dev/strategic-exercise.tsx",
@@ -5233,14 +5473,56 @@
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/21f067b767fb754ad7153fd6c7cfb824e1f948db/app/dev/reference-parts-exercise.tsx",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/21f067b767fb754ad7153fd6c7cfb824e1f948db/app/dev/updates.ts"
       ],
-      "preuvesLivraison": []
+      "preuvesLivraison": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078"
+      ],
+      "sourcePreparation20261203": {
+        "observation": "LotXX · Candidat préparé, qualification à exécuter. Quatre modes de guerre en mémoire et douze systèmes orbitaux avec journal local. Trois autres essais utilisent leurs scènes natives : dev-space-boarding (abordage V216), dev-origin-companions (choix O6-M27) et dev-homeworld-open (traversée V225 et repère V227). L’entrée dev-reference-parts ouvre les études Ahab en lecture seule, sans équiper ni admettre une pièce sur le corps. Les fiches Warp sont actualisées.",
+        "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER"
+      },
+      "qualification20261203": {
+        "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+        "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+        "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+        "runId": 47148704078,
+        "attempt": 1,
+        "status": "PASS_TECHNICAL_ONLY",
+        "scope": "source : Immutable source/app tree, installed Next guide and exact selected test/lint inputs. | node : Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case. | dev : Actual compiled Next /dev in21 independent seeded browser contexts (seven named journeys at1440/390/320): four war modes and dossiers, memory-only orbital journal, two boarding kinds played to the real sas callback, partial/successful O6-M27 agreements, V225 vehicle travel to the actual V227 Cartographers POI and foot travel. Real keyboard/touch controls, true blur pause and held-input cleanup; campaign storage and served build/source bytes are checked. Five generated Ahab studies additionally check exact served PNG bytes/dimensions, real crop transparency and zoom focus/return at three viewports, without rig or canonical/human validation. Four explicitly selected existing exercises also play hunter appearance from workshop into hunt, two-weapon forge progression, Smart Disc/equipment and storage preservation on the same production server. These four cases do not visually certify19morphotypes or406variants. No full campaign/HuntCanvas victory. | build : Real Next production build without local visual-QA flags; no completed mission claim.",
+        "checks": [
+          {
+            "id": "source",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Immutable source/app tree, installed Next guide and exact selected test/lint inputs."
+          },
+          {
+            "id": "node",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case."
+          },
+          {
+            "id": "dev",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Actual compiled Next /dev in21 independent seeded browser contexts (seven named journeys at1440/390/320): four war modes and dossiers, memory-only orbital journal, two boarding kinds played to the real sas callback, partial/successful O6-M27 agreements, V225 vehicle travel to the actual V227 Cartographers POI and foot travel. Real keyboard/touch controls, true blur pause and held-input cleanup; campaign storage and served build/source bytes are checked. Five generated Ahab studies additionally check exact served PNG bytes/dimensions, real crop transparency and zoom focus/return at three viewports, without rig or canonical/human validation. Four explicitly selected existing exercises also play hunter appearance from workshop into hunt, two-weapon forge progression, Smart Disc/equipment and storage preservation on the same production server. These four cases do not visually certify19morphotypes or406variants. No full campaign/HuntCanvas victory."
+          },
+          {
+            "id": "build",
+            "status": "PASS",
+            "outcome": "success",
+            "scope": "Real Next production build without local visual-QA flags; no completed mission claim."
+          }
+        ],
+        "criterionStatusPreserved": true
+      }
     },
     {
       "id": "L20_ART_FIDELITE",
       "titre": "Sprites manquants et références",
       "etat": "PARTIEL_MISSION",
-      "observation": "LotXX · Production artistique en cours. Cinq études d’équipement Ahab ont été générées dans un seul atlas natif à partir de références photographiques inspectées. Les deux audits de métrologie ont conclu HOLD : run47080350751 puis run47084091194. Aucune pièce n’est admise sur le rig. Les cinq autres pièces du lot initial ne sont pas produites. La consultation en lecture seule des études conserve ces refus et ne corrige pas les bords alpha restant à réparer.",
-      "etatDeLivraison": "EN COURS · DEUX AUDITS HOLD · RIG NON ADMIS",
+      "observation": "LotXX · Production artistique en cours. Cinq études d’équipement Ahab ont été générées dans un seul atlas natif à partir de références photographiques inspectées. Les deux audits de métrologie ont conclu HOLD : run47080350751 puis run47084091194. Aucune pièce n’est admise sur le rig. Les cinq autres pièces du lot initial ne sont pas produites. La consultation en lecture seule des études conserve ces refus et ne corrige pas les bords alpha restant à réparer.\nLes études et audits artistiques gardent leur statut propre. Les quatorze contrôles de code n’accordent aucune admission au rig ; production et revue des pièces restent ouvertes.",
+      "etatDeLivraison": "EN COURS · GÉNÉRATION/REVUE EN ATTENTE",
       "reste": "Produire les cinq autres pièces et reprendre les défauts documentés, dont les bords alpha restant en HOLD, avant une nouvelle admission artistique. Le raccord au rig, les autres références manquantes et la validation humaine/canonique1:1 restent ouverts.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5048a684368fd3f233650124ef5e9bfe50fd3f1e/app/game/hunterOfficialVariantsV181.ts",
@@ -5265,6 +5547,21 @@
         "secondEvidenceCommit": "692e2c8c90243ca494b8edab009399e15ace0305",
         "humanArtValidated": false,
         "canonCertified": false
+      },
+      "sourcePreparation20261203": {
+        "observation": "LotXX · Production artistique en cours. Cinq études d’équipement Ahab ont été générées dans un seul atlas natif à partir de références photographiques inspectées. Les deux audits de métrologie ont conclu HOLD : run47080350751 puis run47084091194. Aucune pièce n’est admise sur le rig. Les cinq autres pièces du lot initial ne sont pas produites. La consultation en lecture seule des études conserve ces refus et ne corrige pas les bords alpha restant à réparer.",
+        "etatDeLivraison": "EN COURS · DEUX AUDITS HOLD · RIG NON ADMIS"
+      },
+      "qualification20261203": {
+        "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+        "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+        "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+        "runId": 47148704078,
+        "attempt": 1,
+        "status": "NOT_QUALIFIED_ART",
+        "scope": "Les quatorze contrôles de code ne qualifient pas dix nouvelles images, leurs références, leur alpha ou leur admission artistique.",
+        "checks": [],
+        "criterionStatusPreserved": true
       }
     }
   ],
@@ -5527,6 +5824,39 @@
   },
   "reprise20261203": {
     "baseline": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+    "candidateStatus": "QUALIFIED_TECHNICAL_ONLY",
+    "newTransverseIds": [
+      "L20_WARP_REJOUABLES",
+      "L20_ORBITE_DOUZE_SYSTEMES",
+      "L20_SPRITES_CHARGEMENT",
+      "L20_PERSONNALISATION_180_214",
+      "L20_CAMPAGNES_MAUSOLEE",
+      "L20_BANC_DEV",
+      "L20_ART_FIDELITE"
+    ],
+    "preservedMissionCounts": {
+      "RACCORDE": 67,
+      "PARTIEL_MISSION": 1,
+      "VOISIN": 0,
+      "NON_COMMENCE_OBSERVE": 0
+    },
+    "preservedHistoricalInput": "production/INVENTAIRE_BIBLE_20261127.json",
+    "scope": "L’avenant ne ferme aucun critère global restant partiel ; les preuves qualifiées s’attachent à la source exécutée exacte.",
+    "latestDecorSource": {
+      "sourcePR": 236,
+      "sourceCommit": "d9b316b8b94c7c4663738113259fa666124c172c",
+      "historicalDecorRowPreserved": true,
+      "canonCertified": false,
+      "declaredPairs": 800,
+      "executionQualification": "Les résultats d’exécution sont consignés uniquement dans qualification20261203 ; la déclaration source ne constitue pas un résultat."
+    },
+    "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+    "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+    "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+    "artQualificationStatus": "NOT_QUALIFIED_SEPARATE_ART_REVIEW"
+  },
+  "preparationHistorique20261203": {
+    "baseline": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
     "candidateStatus": "SOURCE_PREPARED_PENDING_EXECUTION",
     "newTransverseIds": [
       "L20_WARP_REJOUABLES",
@@ -5552,6 +5882,27 @@
       "canonCertified": false,
       "declaredPairs": 800,
       "executionQualification": "Les résultats d’exécution sont consignés uniquement dans qualification20261203 ; la déclaration source ne constitue pas un résultat."
+    }
+  },
+  "qualification20261203": {
+    "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+    "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+    "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47148704078",
+    "runId": 47148704078,
+    "attempt": 1,
+    "status": "PASS_TECHNICAL_ONLY",
+    "scope": "Recorded source-pinned commands only. Real compiled Next /dev, component-host Warp contracts, real Vite GameClient orbital journeys, local server-opt-in Next Mausoleum fixture, and a distinct desktop build. Explicit fixture admissions are not complete campaign victories. Workbooks are qualified separately after this core receipt.",
+    "historicalMissionCounts": {
+      "RACCORDE": 67,
+      "PARTIEL_MISSION": 1
+    },
+    "artQualificationStatus": "NOT_QUALIFIED_SEPARATE_ART_REVIEW",
+    "limits": {
+      "nativeFullVictoryQualified": false,
+      "remoteMultiplayerQualified": false,
+      "physicalControllerQualified": false,
+      "humanArtValidated": false,
+      "canonCertified": false
     }
   }
 }
