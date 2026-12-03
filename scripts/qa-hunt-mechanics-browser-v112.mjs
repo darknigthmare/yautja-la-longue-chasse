@@ -11,12 +11,14 @@ import {build} from 'esbuild';
 import ts from 'typescript';
 import sharp from 'sharp';
 import {chromium} from 'playwright-core';
+import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
 import {runAccessibilityBrowserV112} from './lib/qa-hunt-accessibility-v112.mjs';
 import {runFieldGuideBrowserV112} from './lib/qa-hunt-field-guide-v112.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),out=path.resolve(root,process.env.YAUTJA_HUNT_CONTROLS_OUTPUT??'outputs/qa-hunt-v112');
 await fs.mkdir(out,{recursive:true});
+const native=createPinnedNativePublicServerV94({root});
 const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-mechanics-v112.fixture.jsx'],
- bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',
+ bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',external:['/game/*'],
  plugins:[{name:'actual-hunt-runtime-test-exports',setup(builder){
   builder.onResolve({filter:/^hunt-runtime-v112$/},()=>({path:'actual-native-runtime',namespace:'v112-native'}));
   builder.onLoad({filter:/.*/,namespace:'v112-native'},async()=>{
@@ -41,7 +43,7 @@ const server=createServer(async(req,res)=>{
   if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);}
   else if(req.url==='/fixture.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(javascript.contents);}
   else if(req.url==='/fixture.css'){res.writeHead(200,{'Content-Type':'text/css'});res.end(css?.contents??'');}
-  else if(/^\/game\/ui\/v112\/[a-z0-9-]+\.svg$/.test(req.url??'')){const bytes=await fs.readFile(path.join(root,'public',req.url.slice(1)));res.writeHead(200,{'Content-Type':'image/svg+xml'});res.end(bytes);}
+  else if(await native.serve(req,res)) return;
   else{res.writeHead(404);res.end();}
  }catch{res.writeHead(404);res.end();}
 });
@@ -54,6 +56,7 @@ try{
  browser=await chromium.launch(executablePath?{executablePath,args:['--no-sandbox','--disable-dev-shm-usage']}:process.env.AUDIT_CHROME_CHANNEL?{channel:process.env.AUDIT_CHROME_CHANNEL}:{});
  const page=await browser.newPage({viewport:{width:1120,height:850}});
  page.setDefaultTimeout(12000);
+ native.observe(page,'http://127.0.0.1:'+address.port);
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:'+address.port+'/');await page.bringToFront();
  await page.waitForFunction(()=>!!window.__huntMechanicsQaV112?.settings());
@@ -61,6 +64,7 @@ try{
  const reset=async()=>{await page.evaluate(()=>window.__huntMechanicsQaV112.reset());await paint();};
  const show=async(name)=>{await page.evaluate(value=>window.__huntMechanicsQaV112.show(value),name);await paint();};
  const capture=async(name)=>{
+  await native.ready(page);
   const original=await page.screenshot({animations:'disabled'});
   let png;
   for(const width of [640,520,420,320]){
@@ -186,7 +190,8 @@ try{
   assert.equal(state.riteMenuCorpseId,null);assert.equal(state.trophyExtracting,false);assert.equal(state.paused,false);
   await page.evaluate(()=>{window.__huntMechanicsQaV112.pad('jump',false);window.__huntMechanicsQaV112.pad('interact',false);window.__huntMechanicsQaV112.nativeTick(1);});await paint();
  });
- const report={schemaVersion:1,release:'V112',runtimeCommit:process.env.GITHUB_SHA??'unrecorded-local',scope:'Actual React components and hunt source functions; fixture keyboard/pointer adapters, actual gamepad polling and stepGame/DOM routing with an emulated pad, localStorage acknowledgement and fallback renderer; no whole-component input lifecycle, full campaign or physical-device qualification',results,errors,captures};
+ try{await native.ready(page);native.assertSuccessful();}catch(error){errors.push(String(error));}
+ const report={schemaVersion:1,release:'V112',nativeAssets:native.evidence(),runtimeCommit:process.env.GITHUB_SHA??'unrecorded-local',scope:'Actual React components and hunt source functions; fixture keyboard/pointer adapters, actual gamepad polling and stepGame/DOM routing with an emulated pad, localStorage acknowledgement and immutable Git resources served without substitutions; no whole-component input lifecycle, full campaign or physical-device qualification',results,errors,captures};
  await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);
  assert.ok(results.length>=8);assert.equal(results.filter(row=>row.status!=='PASS').length,0);
