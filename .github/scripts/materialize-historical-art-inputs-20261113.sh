@@ -6,8 +6,13 @@ set -euo pipefail
 # verifiers run. The campaign Bible and the CI definitions can evolve on main.
 archived_commit=fc4252e3e50535ec1b7e3b7470c42d29dea51568
 archived_paths=(
+  # Closed set of all six campaign documents consumed by the frozen snapshots.
+  docs/campagne/AVENANT_REPRISE_CHASSE_BIBLE_20261109.md
+  docs/campagne/AVENANT_SKINNING_CANOPEE_20261109.md
   docs/campagne/BIBLE_DE_CAMPAGNE.md
+  docs/campagne/QUETES_RETOURS_ET_ACCORDS_20261109.md
   docs/campagne/QUETES_VIVANTES_20261109.md
+  docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md
   .github/workflows/biomask-candidates.yml
   .github/workflows/biomask-lots40-candidates.yml
   .github/workflows/dual-biomask-candidates.yml
