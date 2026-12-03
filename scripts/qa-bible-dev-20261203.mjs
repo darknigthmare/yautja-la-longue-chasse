@@ -43,14 +43,15 @@ const domain = await build({ stdin: { contents: "export { orbitalSignalsInV175 }
   bundle: true, platform: "node", format: "esm", write: false, logLevel: "silent" });
 const { orbitalSignalsInV175, createSpaceBoardingV216, actSpaceBoardingV216, SPACE_BOARDING_ACTIONS_V216, lifePoiPositionV227, HUNTER_OFFICIAL_PART_ART_STUDIES_V215 } = await import("data:text/javascript;base64," + Buffer.from(domain.outputFiles[0].contents).toString("base64"));
 const report = { schema: "yautja.bible-dev-browser.v1", sourceCommit, sourceAppTree, status: "RUNNING",
-  scope: "Actual compiled Next /dev in three browser viewports: native four-mode war, orbital flight/journal, two completed V216 boarding exercises, partial/successful O6-M27 choices and native V225 vehicle/foot travel to a V227 Cartographers living place, plus five generated Ahab studies with measured native crops, zoom focus and unchanged campaign storage. These visual studies remain unequippable and not canonically/human validated. Prerequisites are explicit disposable admissions; every runtime action is actual keyboard/touch and no outcome is injected. No full campaign/HuntCanvas victory, remote multiplayer, physical device or human art/canon approval.",
+  scope: "Twenty-one independent seeded browser contexts (seven named journeys in each of three viewports) preserve every failed assertion, network error and attempted write; no dirty context is reset, and any failure keeps the overall result FAIL. Actual compiled Next /dev in three browser viewports: native four-mode war, orbital flight/journal, two completed V216 boarding exercises, partial/successful O6-M27 choices and native V225 vehicle/foot travel to a V227 Cartographers living place, plus five generated Ahab studies with measured native crops, zoom focus and unchanged campaign storage. These visual studies remain unequippable and not canonically/human validated. Prerequisites are explicit disposable admissions; every runtime action is actual keyboard/touch and no outcome is injected. No full campaign/HuntCanvas victory, remote multiplayer, physical device or human art/canon approval.",
   checks: [], captures: [], errors: [], httpErrors: [], requestFailures: [], navigationCancellations: [],
-  storageOperations: [], databaseOpens: [], referenceStudyChecks: [], servedScripts: [], servedAssets: [], layouts: [], sourceBefore, buildIdBefore,
+  storageOperations: [], databaseOpens: [], referenceStudyChecks: [], servedScripts: [], servedAssets: [], layouts: [], contexts: [], focusObservations: [], sourceBefore, buildIdBefore,
   physicalController: false, physicalTouchDevice: false, nativeFullVictory: false, humanArtValidated: false, canonCertified: false };
-let browser, server, lastPage, currentCase = "setup", usingTouch = false;
+let browser, server, lastPage, currentCase = "setup", currentContextId = null, usingTouch = false;
+const pageContexts = new WeakMap();
 async function activate(locator) { if (usingTouch) await locator.tap(); else await locator.click(); }
 const pending = [], scripts = new Map(), assets = new Map();
-const record = (name, detail = {}) => { report.checks.push({ name, status: "PASS", detail }); console.log("BIBLE_DEV_PASS", name); };
+const record = (name, detail = {}) => { report.checks.push({ name, status: "PASS", contextId: currentContextId, detail }); console.log("BIBLE_DEV_PASS", name); };
 async function startServer() {
   if (process.env.BIBLE_DEV_EXTERNAL_SERVER === "1") return;
   const log = await fs.open(path.join(output, "next.log"), "w");
@@ -72,12 +73,14 @@ async function storage(page) {
 }
 async function unchanged(page, before, label) {
   assert.deepEqual(await storage(page), before, label + ": storage bytes changed");
-  assert.deepEqual(report.storageOperations, [], label + ": persistent storage mutation attempted");
-  assert.deepEqual(report.databaseOpens, [], label + ": persistent IndexedDB opened");
+  const contextId = pageContexts.get(page);
+  assert(contextId, "A storage witness must belong to its own disposable context");
+  assert.deepEqual(report.storageOperations.filter(item => item.contextId === contextId), [], label + ": persistent storage mutation attempted");
+  assert.deepEqual(report.databaseOpens.filter(item => item.contextId === contextId), [], label + ": persistent IndexedDB opened");
 }
-async function observe(context, label) {
+async function observe(context, label, contextId) {
   await context.exposeBinding("__bibleDevStorageObserved", (_source, event) => {
-    const entry = { viewport: label, case: currentCase, ...event };
+    const entry = { viewport: label, contextId, case: currentCase, ...event };
     (event.operation === "indexedDB.open" ? report.databaseOpens : report.storageOperations).push(entry);
   });
   await context.addInitScript(() => {
@@ -96,17 +99,18 @@ async function observe(context, label) {
     };
   });
   context.on("page", page => {
+    pageContexts.set(page, contextId);
     page.setDefaultTimeout(30000);
-    page.on("pageerror", error => report.errors.push({ viewport: label, case: currentCase, message: error.message }));
+    page.on("pageerror", error => report.errors.push({ viewport: label, contextId, case: currentCase, message: error.message }));
     page.on("requestfailed", request => {
       if (!request.url().startsWith(origin.origin)) return;
-      const item = { viewport: label, case: currentCase, url: request.url(), failure: request.failure()?.errorText };
+      const item = { viewport: label, contextId, case: currentCase, url: request.url(), failure: request.failure()?.errorText };
       (item.failure === "net::ERR_ABORTED" ? report.navigationCancellations : report.requestFailures).push(item);
     });
     page.on("response", response => {
       const url = new URL(response.url());
       if (url.origin !== origin.origin || !(/^\/(?:game\/|_next\/|dev(?:\/|$))/.test(url.pathname))) return;
-      const item = { viewport: label, case: currentCase, path: url.pathname, status: response.status() };
+      const item = { viewport: label, contextId, case: currentCase, path: url.pathname, status: response.status() };
       if (response.status() >= 400) report.httpErrors.push(item);
       if (response.status() !== 200 || !["script", "image"].includes(response.request().resourceType())) return;
       if (url.pathname.startsWith("/_next/static/") && response.request().resourceType() === "script") pending.push((async () => {
@@ -114,7 +118,7 @@ async function observe(context, label) {
         const expected = await fs.readFile(file);
         assert.equal(digest(bytes), digest(expected), url.pathname + ": served script differs from compiled file");
         scripts.set(url.pathname, { path: url.pathname, bytes: bytes.length, sha256: digest(bytes) });
-      })().catch(error => report.errors.push({ viewport: label, case: currentCase, message: error.message })));
+      })().catch(error => report.errors.push({ viewport: label, contextId, case: currentCase, message: error.message })));
       if (url.pathname.startsWith("/game/") && response.request().resourceType() === "image") pending.push((async () => {
         const type = response.headers()["content-type"] || "";
         assert(type.startsWith("image/"), url.pathname + ": image served with " + type);
@@ -122,7 +126,7 @@ async function observe(context, label) {
         const expected = await fs.readFile(file);
         assert.equal(digest(bytes), digest(expected), url.pathname + ": served artwork differs from mounted source");
         assets.set(url.pathname, { path: "public" + url.pathname, bytes: bytes.length, sha256: digest(bytes), contentType: type });
-      })().catch(error => report.errors.push({ viewport: label, case: currentCase, message: error.message })));
+      })().catch(error => report.errors.push({ viewport: label, contextId, case: currentCase, message: error.message })));
     });
   });
 }
@@ -298,17 +302,14 @@ async function orbitalJourney(page, before, context, label) {
   record(label + ": twelve real systems and an earned three-step report survive an in-memory system switch", { signal: signal.id });
   const next = orbitalSignalsInV175("system-oseris")[1];
   await activate(scene.locator('[data-orbital-receipt="' + next.id + '"] [data-orbital-course]'));
-  const other = await context.newPage(); await other.goto("about:blank"); await other.bringToFront();
-  await page.waitForFunction(() => document.querySelector("[data-dev-session]")?.getAttribute("data-dev-interactive") === "false", null, { polling: 25 });
-  await page.waitForFunction(() => document.querySelector('[data-suspended="true"]') !== null, null, { polling: 25 });
+  const resume = await hostBlur(page, context, '[data-suspended="true"]');
   assert.equal(await select.isDisabled(), true, "System selection must be disabled while the host is suspended");
   for (const control of await scene.locator("[data-orbital-course], [data-orbital-order]").all()) assert.equal(await control.isDisabled(), true);
   await page.waitForTimeout(150);
   const flight = scene.locator("[data-flight-mode]");
   const position = async () => flight.evaluate(node => ({ x: node.getAttribute("data-flight-x"), y: node.getAttribute("data-flight-y"), mode: node.getAttribute("data-flight-mode") }));
   const paused = await position(); await page.waitForTimeout(400); assert.deepEqual(await position(), paused);
-  await page.bringToFront(); await page.locator('[data-dev-session][data-dev-interactive="true"]').waitFor();
-  await scene.locator('[data-suspended="false"]').waitFor(); await other.close();
+  await resume(); await scene.locator('[data-suspended="false"]').waitFor();
   await receipt.and(page.locator('[data-orbital-progress="3"]')).waitFor();
   record(label + ": genuine focus loss suspends the same flight without losing its memory journal", paused);
   await reset(page); await scene.waitFor();
@@ -339,13 +340,40 @@ function boardingPath(kind) {
   }
   throw new Error("No admissible native boarding route for " + kind);
 }
+async function focusObservation(page, phase) {
+  const sample = await page.evaluate(() => ({
+    visible: document.visibilityState, focused: document.hasFocus(), activeTag: document.activeElement?.tagName ?? null,
+    interactive: document.querySelector("[data-dev-session]")?.getAttribute("data-dev-interactive") ?? null,
+  }));
+  report.focusObservations.push({ contextId: pageContexts.get(page), case: currentCase, phase, ...sample });
+  return sample;
+}
 async function hostBlur(page, context, pausedSelector) {
-  const other = await context.newPage(); await other.goto("about:blank"); await other.bringToFront();
+  // Playwright 1.63 enables focused-page emulation on every target. Remove
+  // that override only; focus changes below still come from real tab activation.
+  // Never replace document.hasFocus/visibilityState or dispatch game events.
+  const ownerSession = await context.newCDPSession(page);
+  await ownerSession.send("Emulation.setFocusEmulationEnabled", { enabled: false });
+  await page.bringToFront();
+  await focusObservation(page, "owner-before-switch");
+  await page.waitForFunction(() => document.visibilityState === "visible" && document.hasFocus(), null, { polling: 25 });
+  const other = await context.newPage(); await other.goto("about:blank");
+  const otherSession = await context.newCDPSession(other);
+  await otherSession.send("Emulation.setFocusEmulationEnabled", { enabled: false });
+  await other.bringToFront();
+  await focusObservation(other, "other-after-switch");
+  await focusObservation(page, "owner-after-switch");
+  await other.waitForFunction(() => document.visibilityState === "visible" && document.hasFocus(), null, { polling: 25 });
+  await page.waitForFunction(() => document.visibilityState !== "visible" || !document.hasFocus(), null, { polling: 25 });
   await page.waitForFunction(() => document.querySelector("[data-dev-session]")?.getAttribute("data-dev-interactive") === "false", null, { polling: 25 });
   await page.waitForFunction(selector => document.querySelector(selector) !== null, pausedSelector, { polling: 25 });
+  await focusObservation(page, "owner-native-suspension");
   return async () => {
-    await page.bringToFront(); await page.waitForFunction(() => document.querySelector("[data-dev-session]")?.getAttribute("data-dev-interactive") === "true", null, { polling: 25 });
-    await other.close();
+    await page.bringToFront();
+    await page.waitForFunction(() => document.visibilityState === "visible" && document.hasFocus(), null, { polling: 25 });
+    await page.waitForFunction(() => document.querySelector("[data-dev-session]")?.getAttribute("data-dev-interactive") === "true", null, { polling: 25 });
+    await focusObservation(page, "owner-native-resume");
+    await ownerSession.detach(); await otherSession.detach(); await other.close();
   };
 }
 async function boardingJourney(page, before, context, label) {
@@ -572,43 +600,99 @@ async function referencePartsJourney(page, before, label) {
   await unchanged(page, before, currentCase + "-exit");
 }
 
+async function catalogueJourney(page, before, _context, label) {
+  currentCase = label + "-catalogue"; await page.goto(origin.href, { waitUntil: "domcontentloaded" }); await page.bringToFront();
+  await page.locator("[data-dev-catalogue]").waitFor({ timeout: 90000 });
+  assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex/);
+  await page.locator('[data-dev-category="exercises"]').click();
+  for (const id of ["dev-war-operations", "dev-orbital-signals", "dev-warp-w05", "dev-warp-wgb", "dev-space-boarding", "dev-origin-companions", "dev-homeworld-open", "dev-reference-parts"]) {
+    await page.locator("[data-dev-search]").fill(id);
+    assert.equal(await page.locator("[data-dev-card]").count(), 1);
+    await page.locator('[data-dev-launch="' + id + '"]').waitFor();
+  }
+  await page.locator("[data-dev-search]").fill("");
+  await page.locator('[data-dev-launch="dev-war-operations"]').focus(); await page.keyboard.press("Enter");
+  await page.locator('[data-dev-session="dev-war-operations"]').waitFor(); await page.keyboard.press("F8"); await page.locator("[data-dev-catalogue]").waitFor();
+  await layout(page, label + "-catalogue"); await capture(page, label + "-catalogue");
+  await unchanged(page, before, currentCase);
+  record(label + ": searchable source IDs, keyboard launch and noindex catalogue");
+}
+function ownContextErrors(contextId) {
+  return [...report.errors, ...report.httpErrors, ...report.requestFailures].filter(item => item.contextId === contextId);
+}
+async function runJourney(viewport, exercise, action) {
+  usingTouch = viewport.touch;
+  const contextId = viewport.name + "-" + exercise;
+  const result = { contextId, viewport: viewport.name, exercise, status: "RUNNING", checksStart: report.checks.length };
+  report.contexts.push(result); currentContextId = contextId; currentCase = contextId;
+  let context, page, before;
+  try {
+    context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height },
+      hasTouch: viewport.touch, isMobile: viewport.touch, reducedMotion: "reduce" });
+    await observe(context, viewport.name, contextId);
+    page = await context.newPage(); lastPage = page;
+    before = await seed(page, context);
+    await action(page, before, context, viewport.name);
+    await Promise.all(pending);
+    await unchanged(page, before, contextId + "-postcondition");
+    assert.deepEqual(ownContextErrors(contextId), [], contextId + ": browser or network errors");
+    result.status = "PASS";
+  } catch (error) {
+    result.status = "FAIL"; result.failure = error.stack ?? String(error);
+    if (page && !page.isClosed()) {
+      await Promise.all(pending);
+      if (before) {
+        try { await unchanged(page, before, contextId + "-failed-postcondition"); }
+        catch (storageError) { result.persistenceFailure = storageError.stack ?? String(storageError); }
+      }
+      result.failureContext = { case: currentCase, url: page.url(),
+        visibleText: (await page.locator("body").innerText({ timeout: 3000 }).catch(() => "")).slice(0, 12000) };
+      const filename = contextId + "-failure.png";
+      await page.screenshot({ path: path.join(output, filename), animations: "disabled", timeout: 5000 }).then(async () => {
+        const bytes = await fs.readFile(path.join(output, filename));
+        report.captures.push({ file: filename, bytes: bytes.length, sha256: digest(bytes), case: currentCase, contextId });
+      }).catch(() => {});
+    }
+    console.error("BIBLE_DEV_CASE_FAIL", JSON.stringify({ contextId, case: currentCase, failure: result.failure }));
+  } finally {
+    if (context) {
+      try { await context.close(); }
+      catch (error) { result.status = "FAIL"; result.cleanupFailure = error.stack ?? String(error); }
+    }
+    await Promise.all(pending);
+    const errors = ownContextErrors(contextId);
+    if (errors.length) { result.status = "FAIL"; result.browserErrors = errors; }
+    result.checksEnd = report.checks.length;
+    result.storageMutationAttempts = report.storageOperations.filter(item => item.contextId === contextId).length;
+    result.databaseOpenAttempts = report.databaseOpens.filter(item => item.contextId === contextId).length;
+    if (result.storageMutationAttempts || result.databaseOpenAttempts) result.status = "FAIL";
+    lastPage = undefined; currentContextId = null;
+  }
+}
 try {
   await startServer();
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, args: ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   report.browserVersion = browser.version();
+  const journeys = [
+    ["catalogue", catalogueJourney], ["war", (page, before, _context, label) => warJourney(page, before, label)],
+    ["orbital", orbitalJourney], ["boarding", boardingJourney], ["companions", companionsJourney],
+    ["world", worldJourney], ["reference-parts", (page, before, _context, label) => referencePartsJourney(page, before, label)],
+  ];
   for (const viewport of [{ name: "desktop-1440", width: 1440, height: 1000, touch: false }, { name: "touch-390", width: 390, height: 844, touch: true }, { name: "touch-320", width: 320, height: 844, touch: true }]) {
-    usingTouch = viewport.touch;
-    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, hasTouch: viewport.touch, isMobile: viewport.touch, reducedMotion: "reduce" });
-    await observe(context, viewport.name); const page = await context.newPage(); lastPage = page; const before = await seed(page, context);
-    currentCase = viewport.name + "-catalogue"; await page.goto(origin.href, { waitUntil: "domcontentloaded" }); await page.bringToFront();
-    await page.locator("[data-dev-catalogue]").waitFor({ timeout: 90000 });
-    assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex/);
-    await page.locator('[data-dev-category="exercises"]').click();
-    for (const id of ["dev-war-operations", "dev-orbital-signals", "dev-warp-w05", "dev-warp-wgb", "dev-space-boarding", "dev-origin-companions", "dev-homeworld-open", "dev-reference-parts"]) {
-      await page.locator("[data-dev-search]").fill(id);
-      assert.equal(await page.locator("[data-dev-card]").count(), 1);
-      await page.locator('[data-dev-launch="' + id + '"]').waitFor();
-    }
-    await page.locator("[data-dev-search]").fill("");
-    await page.locator('[data-dev-launch="dev-war-operations"]').focus(); await page.keyboard.press("Enter");
-    await page.locator('[data-dev-session="dev-war-operations"]').waitFor(); await page.keyboard.press("F8"); await page.locator("[data-dev-catalogue]").waitFor();
-    await layout(page, viewport.name + "-catalogue"); await capture(page, viewport.name + "-catalogue");
-    await unchanged(page, before, currentCase);
-    record(viewport.name + ": searchable source IDs, keyboard launch and noindex catalogue");
-    await warJourney(page, before, viewport.name);
-    await orbitalJourney(page, before, context, viewport.name);
-    await boardingJourney(page, before, context, viewport.name);
-    await companionsJourney(page, before, context, viewport.name);
-    await worldJourney(page, before, context, viewport.name);
-    await referencePartsJourney(page, before, viewport.name);
-    await unchanged(page, before, viewport.name + "-complete"); await context.close(); lastPage = undefined;
+    for (const [exercise, action] of journeys) await runJourney(viewport, exercise, action);
   }
   await Promise.all(pending);
   assert.deepEqual(report.errors, []); assert.deepEqual(report.httpErrors, []); assert.deepEqual(report.requestFailures, []);
+  assert.deepEqual(report.storageOperations, [], "Any attempted persistent storage write in any context invalidates the suite");
+  assert.deepEqual(report.databaseOpens, [], "Any persistent database open in any context invalidates the suite");
   assert(scripts.size > 0, "No actual compiled Next script was verified"); assert(assets.size > 0, "No mounted native image was served");
   assert.deepEqual(await snapshot(), sourceBefore, "Sources changed during browser verification");
   assert.equal((await fs.readFile(path.join(root, ".next/BUILD_ID"), "utf8")).trim(), buildIdBefore);
-  report.sourceAfter = await snapshot(); report.buildIdAfter = buildIdBefore; report.status = "PASS";
+  report.sourceAfter = await snapshot(); report.buildIdAfter = buildIdBefore;
+  assert.equal(report.contexts.length, 21, "All twenty-one independent journeys must be attempted");
+  const failedContexts = report.contexts.filter(item => item.status !== "PASS");
+  assert.deepEqual(failedContexts.map(item => ({ contextId: item.contextId, status: item.status, failure: item.failure ?? item.cleanupFailure ?? "Retained browser or storage errors" })), [], "Every independent journey must pass; partial successes do not qualify the suite");
+  report.status = "PASS";
 } catch (error) {
   report.status = "FAIL"; report.failure = error.stack;
   if (lastPage && !lastPage.isClosed()) {
