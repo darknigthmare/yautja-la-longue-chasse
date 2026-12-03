@@ -1,0 +1,172 @@
+name: Bible · Source-only preflight 20261203
+on:
+  pull_request:
+    branches: [codex/bible-consolidation-20261203]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: bible-preflight-20261203-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+env:
+  SOURCE_COMMIT: 1f220d8530a24fdec6d4a865193ffa5a74d31211
+  SOURCE_APP_TREE: db7beb41625268cbe189c01375069a24ef940d2f
+  NEXT_TELEMETRY_DISABLED: '1'
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+jobs:
+  source-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the exact immutable source with code-only sparse inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1f220d8530a24fdec6d4a865193ffa5a74d31211
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /types/
+            /lib/
+            /db/
+            /build/**/*.mjs
+            /build/**/*.ts
+            /build/**/*.json
+            /desktop/**/*.mjs
+            /desktop/**/*.ts
+            /desktop/**/*.tsx
+            /desktop/**/*.json
+            /content/**/*.json
+            /content/**/*.md
+            /docs/**/*.json
+            /docs/**/*.md
+            /public/**/*.json
+            /production/INVENTAIRE_BIBLE_20261203.json
+            /production/INVENTAIRE_BIBLE_20261127.json
+            /production/YAUTJA_LOTS_P0_P3_LOT20_20261121.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install only the locked dependencies without lifecycle scripts
+        id: install
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Pin source, installed Next guide and explicit test selection
+        id: source
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'; import assert from 'node:assert/strict'; import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const directory='outputs/qa-bible-preflight-20261203';fs.mkdirSync(directory,{recursive:true});
+          const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          assert.equal(git(['rev-parse','HEAD']),process.env.SOURCE_COMMIT);
+          assert.equal(git(['rev-parse','HEAD:app']),process.env.SOURCE_APP_TREE);
+          const guide='node_modules/next/dist/docs/01-app/03-api-reference/01-directives/use-client.md';
+          const next=JSON.parse(fs.readFileSync('node_modules/next/package.json','utf8'));
+          assert(fs.existsSync(guide),'Installed Next guide is required');
+          fs.writeFileSync(directory+'/installed-next-guide.txt',JSON.stringify({version:next.version,guide})+'\n'+fs.readFileSync(guide,'utf8'));
+          const files=[
+           'tests/warp-epochs-v165.test.mjs',
+           'tests/warp-contract-branches-20261203.test.mjs',
+           'tests/warp-contracts-w01-w02-runtime-20261203.test.mjs',
+           'tests/orbital-signals-v175.test.mjs',
+           'tests/orbital-signals-all-systems-20261203.test.mjs',
+           'tests/dev-strategic-exercises-20261203.test.mjs',
+           'tests/dev-travel-destinations.test.mjs',
+           'tests/dev-travel-session.test.mjs',
+           'tests/youth-native-supplement-art-20261203.test.mjs',
+           'tests/scene-image-loader-v94.test.mjs',
+           'tests/native-image-preload-v94.test.mjs',
+           'tests/export-bible-reprise-20261203.test.mjs'
+          ];
+          for(const file of files)assert(fs.existsSync(file),'Missing selected source test '+file);
+          const value={schema:'yautja.bible-source-preflight.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:process.env.SOURCE_APP_TREE,
+           runURL:'https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID,
+           runId:Number(process.env.GITHUB_RUN_ID),attempt:Number(process.env.GITHUB_RUN_ATTEMPT),
+           status:'PENDING_FULL_QUALIFICATION',files,lockSha256:createHash('sha256').update(fs.readFileSync('package-lock.json')).digest('hex'),
+           scope:'Source-only selected model/static checks and TypeScript diagnostics; no native binary hydration, browser, production/desktop build, art admission, Windows or publication qualification.',
+           nativeBinaryAssetsHydrated:false,browserPlayed:false,productionBuildRun:false,desktopBuildRun:false,
+           nativeFullVictoryQualified:false,remoteMultiplayerQualified:false,physicalControllerQualified:false,humanArtValidated:false,canonCertified:false};
+          fs.writeFileSync(directory+'/source.json',JSON.stringify(value,null,2)+'\n');
+          fs.writeFileSync(directory+'/selection.json',JSON.stringify({sourceCommit:value.sourceCommit,files},null,2)+'\n');
+          console.log(JSON.stringify({sourceCommit:value.sourceCommit,sourceAppTree:value.sourceAppTree,files:files.length,next:next.version,scope:value.scope}));
+          NODE
+      - name: Execute only the twelve selected source/model suites
+        id: node
+        if: always() && steps.source.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'; import {spawnSync} from 'node:child_process';
+          const directory='outputs/qa-bible-preflight-20261203';
+          const selection=JSON.parse(fs.readFileSync(directory+'/selection.json','utf8'));
+          const args=['--experimental-strip-types','--test','--test-concurrency=1',...selection.files];
+          const run=spawnSync(process.execPath,args,{encoding:'utf8',maxBuffer:96*1024*1024});
+          const log=(run.stdout||'')+(run.stderr||'');fs.writeFileSync(directory+'/node-tests.log',log);process.stdout.write(log);
+          const count=label=>Number([...log.matchAll(new RegExp('^# '+label+' (\\d+)','gm'))].at(-1)?.[1]??NaN);
+          const receipt={schema:'yautja.bible-preflight-node.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:process.env.SOURCE_APP_TREE,
+           status:run.status===0?'PASS_SELECTED_SOURCE_TESTS':'FAIL',globalQualification:'PENDING_FULL_QUALIFICATION',
+           exitCode:run.status,signal:run.signal,files:selection.files.length,command:['node',...args],tests:count('tests'),passed:count('pass'),failed:count('fail'),skipped:count('skipped'),
+           infrastructureIndicators:log.split('\n').filter(line=>/ENOENT|Cannot find module|ERR_MODULE_NOT_FOUND|asset.*missing/i.test(line)).slice(0,40),
+           scope:'Actual selected Node outcomes. Missing sparse assets/modules are explicit infrastructure diagnostics; failures are not suppressed or promoted to gameplay/art completion.'};
+          fs.writeFileSync(directory+'/node-result.json',JSON.stringify(receipt,null,2)+'\n');
+          if(run.error)throw run.error;process.exitCode=run.status??1;
+          NODE
+      - name: Generate the actual Next route types without a production build
+        id: typegen
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          mkdir -p outputs/qa-bible-preflight-20261203
+          set -o pipefail
+          node node_modules/next/dist/bin/next typegen 2>&1 | tee outputs/qa-bible-preflight-20261203/typegen.log
+      - name: Typecheck the actual application without emitting code
+        id: typecheck
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          mkdir -p outputs/qa-bible-preflight-20261203
+          set -o pipefail
+          node node_modules/typescript/bin/tsc --noEmit 2>&1 | tee outputs/qa-bible-preflight-20261203/typecheck.log
+      - name: Preserve source identity after the diagnostic commands
+        id: unchanged
+        if: always() && steps.source.outcome == 'success'
+        run: |
+          git diff --exit-code -- app scripts tests types package.json package-lock.json tsconfig.json next.config.ts
+      - name: Record diagnostics without certifying final qualification
+        id: summary
+        if: always()
+        env:
+          CHECK_INSTALL: ${{ steps.install.outcome }}
+          CHECK_SOURCE: ${{ steps.source.outcome }}
+          CHECK_NODE: ${{ steps.node.outcome }}
+          CHECK_TYPEGEN: ${{ steps.typegen.outcome }}
+          CHECK_TYPECHECK: ${{ steps.typecheck.outcome }}
+          CHECK_UNCHANGED: ${{ steps.unchanged.outcome }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'; import assert from 'node:assert/strict';
+          const directory='outputs/qa-bible-preflight-20261203';fs.mkdirSync(directory,{recursive:true});
+          const checks=['install','source','node','typegen','typecheck','unchanged'].map(id=>({id,outcome:process.env['CHECK_'+id.toUpperCase()]||'missing'}));
+          const value={schema:'yautja.bible-preflight-summary.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:process.env.SOURCE_APP_TREE,
+           status:checks.every(row=>row.outcome==='success')?'PASS_PREFLIGHT_ONLY':'FAIL_PREFLIGHT',
+           globalQualification:'PENDING_FULL_QUALIFICATION',runURL:'https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID,
+           runId:Number(process.env.GITHUB_RUN_ID),attempt:Number(process.env.GITHUB_RUN_ATTEMPT),checks,
+           scope:'Read-only source diagnostics on the immutable composite. Native binary hydration, browsers, Next production build, desktop/Windows and new art admission are not run. This is not a Bible final qualification and cannot promote workbook/canon criteria.',
+           nativeBinaryAssetsHydrated:false,browserPlayed:false,productionBuildRun:false,desktopBuildRun:false,
+           nativeFullVictoryQualified:false,remoteMultiplayerQualified:false,physicalControllerQualified:false,humanArtValidated:false,canonCertified:false};
+          fs.writeFileSync(directory+'/preflight-summary.json',JSON.stringify(value,null,2)+'\n');console.log(JSON.stringify(value));
+          assert.equal(value.status,'PASS_PREFLIGHT_ONLY','Preflight failed or missing command; inspect retained diagnostics before final qualification');
+          NODE
+      - name: Retain this run and attempt without replacing historical evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bible-source-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outputs/qa-bible-preflight-20261203/
+          if-no-files-found: error
+          retention-days: 30
