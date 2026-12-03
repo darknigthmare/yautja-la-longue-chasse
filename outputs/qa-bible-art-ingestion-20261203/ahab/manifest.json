@@ -1,0 +1,47 @@
+{
+  "schema": "yautja.native-generated-art-ingestion.v1",
+  "status": "HOLD",
+  "sourceBaseCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "workflowHeadCommit": "9e0365e8126f27b210e88e666b5b06f3cdb280dc",
+  "sourcePayloadCommit": "9ef99af8b65a25408cea90e618d96de6d4fc4600",
+  "sourcePayloadManifest": "outputs/art-candidate-transport-20261203/ahab/manifest.json",
+  "nativeGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+  "nativeBytes": 1863733,
+  "generationTool": "OpenAI built-in image_gen",
+  "referenceEvidenceCommit": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
+  "referenceIds": [
+    "ahab-001",
+    "ahab-004",
+    "ahab-006",
+    "ahab-008"
+  ],
+  "generationRevision": 2,
+  "editingInputEvidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+  "editingInputGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+  "nativeSha256": "7f34274e8ab31c940da46db97cbb513cbae36ab2c3418f3af2fb4d7bdb1af795",
+  "nativeCopies": [
+    "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+    "art-source/official-parts-v215/ahab-equipment-study-native.png"
+  ],
+  "analysisPath": "outputs/qa-bible-art-ingestion-20261203/ahab/metrology.json",
+  "analysisGitBlob": "81304666e7c0359486d240a6f3e174e4d054d1a5",
+  "requestedImages": 1,
+  "requestedParts": 5,
+  "requestedEmptyCells": 1,
+  "bytesUnmodified": true,
+  "humanArtApproval": false,
+  "canonicalOneToOneCertified": false,
+  "gameplayIntegrated": false,
+  "runUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47084091194",
+  "runAttempt": 1,
+  "issues": [],
+  "holds": [
+    "Cell 0 touches its frame edge; clipping or overlap requires review",
+    "Cell 1 touches its frame edge; clipping or overlap requires review",
+    "Cell 2 touches its frame edge; clipping or overlap requires review",
+    "Cell 3 touches its frame edge; clipping or overlap requires review",
+    "Reserved empty cell 5 contains native alpha pixels"
+  ],
+  "observedAtUtc": "2026-12-03T10:15:04.186251Z",
+  "scope": "Exact native PNG preserved at two paths sharing one Git blob. HOLD/FAIL preserves source and diagnostics; it is not sprite admission or human artistic validation."
+}
