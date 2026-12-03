@@ -1,0 +1,1 @@
+Qualification technique isolée : téléchargement des dix photographies de référence explicitement listées par le workflow. Aucun code de jeu n’est modifié ; cette branche ne doit pas être fusionnée dans main.
