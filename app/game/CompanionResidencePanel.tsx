@@ -115,6 +115,13 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
   </details>;
 });
 
+type CompanionGlyphId = 'locked' | 'recruit' | 'assign' | 'on-mission' | 'active' | 'reserve';
+
+function CompanionGlyph({ id }: { id: CompanionGlyphId }) {
+  return <img className={styles.statusGlyph} src={`/game/interface/companions/${id}.png`}
+    width={24} height={24} alt="" aria-hidden="true" />;
+}
+
 function ContactCard({ contact, site, stationId, ready, canNavigate, act, navigate }: {
   contact: CompanionContact; site: 'personal' | 'clan'; stationId: string | null; ready: boolean; canNavigate: boolean;
   act: (action: CompanionResidenceCommand) => void; navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
@@ -126,7 +133,7 @@ function ContactCard({ contact, site, stationId, ready, canNavigate, act, naviga
   const stepRoom = step ? site === 'personal' ? step.personalRoom : step.clanRoom : archive;
   return <article className={styles.card} data-companion-contact={contact.id} data-contact-stage={contact.stage}>
     <span className={styles.eyebrow}>{definition.world} · {contact.stage === 'discovered' ? 'APPEL DÉCOUVERT' : contact.stage === 'accepted' ? 'RECONNAISSANCE ACCEPTÉE' : 'RAPPORT REÇU'}</span>
-    <h5>{contact.stage === 'discovered' ? definition.rumour : ally.name}</h5><p>{definition.briefing}</p>
+    <h5>{contact.stage === 'discovered' && <CompanionGlyph id="locked" />}{contact.stage === 'discovered' ? definition.rumour : ally.name}</h5><p>{definition.briefing}</p>
     {contact.stage === 'discovered' && <button type="button" disabled={!ready || stationId !== archive} data-companion-action={`accept-contact:${contact.id}`}
       onClick={() => act({ type: 'accept-contact', id: contact.id })}>Accepter la reconnaissance</button>}
     {contact.stage === 'accepted' && <><p className={styles.requirement}>{contact.encounterRun !== null ? 'Reconnaissance liée à la chasse en cours. Reprends-la depuis le suivi de campagne.' : `Nouvelle extraction réussie · ${definition.minimumScans} scan(s) · score ${definition.minimumScore} minimum.`}</p>
@@ -138,7 +145,7 @@ function ContactCard({ contact, site, stationId, ready, canNavigate, act, naviga
         {step.choices.map(choice => <button type="button" key={choice.id} disabled={!ready || stationId !== stepRoom}
           data-companion-choice={`${contact.id}:${step.id}:${choice.id}`} onClick={() => act({ type: 'prepare-contact', id: contact.id, stepId: step.id, choiceId: choice.id })}>{choice.label}</button>)}
       </div> : <><p className={styles.requirement}>Préparatifs acceptés. Confirme l’alliance aux archives ; l’allié restera en réserve.</p>
-        <button type="button" disabled={!ready || stationId !== archive} data-companion-action={`recruit:${contact.id}`} onClick={() => act({ type: 'recruit', id: contact.id })}>Proposer l’accord à {ally.name}</button></>}
+        <button type="button" disabled={!ready || stationId !== archive} data-companion-action={`recruit:${contact.id}`} onClick={() => act({ type: 'recruit', id: contact.id })}><CompanionGlyph id="recruit" />Proposer l’accord à {ally.name}</button></>}
     </>}
   </article>;
 }
@@ -160,10 +167,12 @@ function ResidentCard({ definition, member, state, controlled, site, ready, atDo
   const artKey = member?.installation?.module;
   const art = artKey && artKey in COMPANION_QUARTER_ART ? COMPANION_QUARTER_ART[artKey as keyof typeof COMPANION_QUARTER_ART] : null;
   const deployment = member?.deployment;
+  const hasPost = !!(member?.assignment || historicClan || oldTriad?.assignedShipId);
+  const statusGlyph = deployment ? 'on-mission' : availability === 'ready' ? (hasPost ? 'active' : 'reserve') : null;
   const ships = [...new Set(ownedShipIds)].filter(shipId => companionBerthCapacity({ kind: 'personal', shipId }, state) > 0);
   const target: CompanionHost = destination === 'clan' ? { kind: 'clan', shipId: 'avp-predator-mothership' } : { kind: 'personal', shipId: destination.slice(9) as ShipId };
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
-    <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
+    <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{statusGlyph && <CompanionGlyph id={statusGlyph} />}{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
     {art && member?.relation === 'active' && <figure className={styles.preview}><img src={art.src} alt={definition.moduleLabel} loading="lazy" decoding="async" width={art.sourceWidth} height={art.sourceHeight} /><figcaption>{definition.moduleLabel} · installation confirmée</figcaption></figure>}
     <p className={styles.hint}>{definition.fieldReady ? 'La triade utilise ses partenaires réellement disponibles et affectés à la coque de départ.' : 'Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.'}</p>
@@ -176,14 +185,14 @@ function ResidentCard({ definition, member, state, controlled, site, ready, atDo
         onClick={() => act({ type: refit.stage === 'funded' ? 'complete-refit' : 'fund-refit', id: definition.id })}>{refit.stage === 'funded' ? 'Confirmer les travaux' : 'Réserver les fournitures'}</button>
         <button type="button" disabled={!ready} data-companion-action={`cancel-refit:${definition.id}`} onClick={() => act({ type: 'cancel-refit', id: definition.id })}>Annuler{refit.reservedMarks ? ' et rembourser' : ''}</button></div>
     </div> : <>
-      <label className={styles.destination} htmlFor={selectId}>Préparer une affectation<select id={selectId} value={destination} disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing'} onChange={event => setDestination(event.target.value)}>
+      <label className={styles.destination} htmlFor={selectId}><span><CompanionGlyph id="assign" />Préparer une affectation</span><select id={selectId} value={destination} disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing'} onChange={event => setDestination(event.target.value)}>
         {ships.map(shipId => <option key={shipId} value={`personal:${shipId}`}>{shipForId(shipId).name} · personnel</option>)}
         <option value="clan" disabled={!save.clanShipOperations?.mandateAccepted}>Clan Ship · vaisseau du clan</option>
       </select></label>
       <button type="button" disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing'} data-companion-action={`plan-refit:${definition.id}`}
         onClick={() => act({ type: 'plan-refit', id: definition.id, host: target })}>Programmer le quartier · {definition.installationCost} marques</button>
       <div className={styles.actions}>
-        {(member?.assignment || historicClan || oldTriad?.assignedShipId) && <button type="button" disabled={!ready || !atDock || !!deployment} onClick={() => act({ type: 'reserve', id: definition.id })}>Placer en réserve</button>}
+        {(member?.assignment || historicClan || oldTriad?.assignedShipId) && <button type="button" disabled={!ready || !atDock || !!deployment} onClick={() => act({ type: 'reserve', id: definition.id })}><CompanionGlyph id="reserve" />Placer en réserve</button>}
         {(member?.assignment || historicClan || member?.relation === 'suspended') && <button type="button" disabled={!ready || !atDock || !!deployment}
           onClick={() => act({ type: member?.relation === 'suspended' ? 'resume' : 'suspend', id: definition.id })}>{member?.relation === 'suspended' ? 'Reprendre l’accord' : 'Suspendre l’affectation'}</button>}
       </div>

@@ -5,21 +5,22 @@
  */
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {readFile,mkdir,writeFile} from "node:fs/promises";
-import {resolve,sep,extname} from "node:path";
+import {mkdir,writeFile} from "node:fs/promises";
+import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {build} from "esbuild";
+import {createPinnedNativePublicServerV94} from "./qa-native-public-server-v94-20261203.mjs";
 import {chromium} from "playwright-core";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
-const publicRoot=resolve(root,"public");
+const nativePublic=createPinnedNativePublicServerV94({root,publicPrefixes:["/game/","/sprites/"]});
 const out=resolve(root,process.env.REAL_WAR_PANEL_OUTPUT||"outputs/clan-war-real-panel-v143");
 const WAR_KEY="yautja.clan-war.v85.free.v1";
 const PRESENTATION_KEY="yautja.clan-war.presentation.v1";
 const SENTINEL="unrelated-campaign-stays-untouched-v143";
 const bundle=await build({
   absWorkingDir:root,entryPoints:["tests/browser/clan-war-v143.fixture.tsx"],
-  bundle:true,platform:"browser",format:"iife",jsx:"automatic",
+  bundle:true,platform:"browser",format:"iife",jsx:"automatic",external:["/game/*"],
   outfile:"clan-war-v143.js",write:false,logLevel:"warning",
   plugins:[{
     name:"qa-static-next-image-only",
@@ -48,17 +49,9 @@ const server=createServer(async(req,res)=>{
     if(p==="/war-v143.js"){res.writeHead(200,{"content-type":"text/javascript;charset=utf-8"});res.end(js);return;}
     if(p==="/war-v143.css"){res.writeHead(200,{"content-type":"text/css;charset=utf-8"});res.end(css);return;}
     if(p==="/favicon.ico"){res.writeHead(204);res.end();return;}
-    if((p.startsWith("/game/assets/")||p.startsWith("/sprites/")) && [".svg",".webp",".png",".jpg",".jpeg"].some(ext=>p.endsWith(ext))){
-      const full=resolve(publicRoot,p.slice(1));
-      if(!full.startsWith(publicRoot+sep)){res.writeHead(403);res.end();return;}
-      try{
-        const file=await readFile(full);
-        const e=extname(full),mime=e===".svg"?"image/svg+xml":e===".webp"?"image/webp":e===".png"?"image/png":"image/jpeg";
-        servedAssets++;res.writeHead(200,{"content-type":mime,"cache-control":"no-store"});res.end(file);
-      }catch{
-        if(unavailable.length<35)unavailable.push(p);
-        res.writeHead(404);res.end("optional static asset unavailable in sparse QA");
-      }
+    if(await nativePublic.serve(req,res)){
+      if(res.statusCode===200)servedAssets++;
+      else if(unavailable.length<35)unavailable.push(p);
       return;
     }
     res.writeHead(404);res.end();
@@ -81,7 +74,9 @@ try{
   page.setDefaultTimeout(25000);
   page.on("pageerror",e=>browserErrors.push(e.message));
   await page.addInitScript(({key,value})=>localStorage.setItem(key,value),{key:SENTINEL,value:"campaign-safe"});
-  await page.goto(`http://127.0.0.1:${address.port}/`,{waitUntil:"domcontentloaded"});
+  const origin=`http://127.0.0.1:${address.port}`;
+  nativePublic.observe(page,origin);
+  await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
   const panel=page.locator('[data-clan-war-v85="free-profile"]');
   await panel.waitFor({timeout:40000});
   const theaters=page.getByRole("dialog",{name:"Théâtres planétaires",exact:true});
@@ -177,10 +172,11 @@ try{
     scope:"Real ClanWarPanelV85 + WarSessionV85 + V95 atlas in a seeded local browser fixture; not full GameClient navigation or 1:1 visual certification",
     checks,checkCount:checks.length,
     actualWarTurn:2,duplicateAdvancePrevented:true,
-    loadedStaticAssets:servedAssets,unavailableOptionalAssets:unavailable.slice(0,20),
+    loadedStaticAssets:servedAssets,unavailableOptionalAssets:unavailable.slice(0,20),nativePublic:nativePublic.evidence(),
     browserErrors,filmOneToOneApproved:0,fullCampaignTested:false,
   };
   await writeFile(resolve(out,"real-war-panel-evidence.json"),JSON.stringify(report,null,2)+"\n");
+  nativePublic.assertSuccessful();
   assert.equal(checks.length,6);
   assert.deepEqual(browserErrors,[]);
   console.log(JSON.stringify(report,null,2));

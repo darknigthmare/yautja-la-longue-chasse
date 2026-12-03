@@ -21,6 +21,8 @@ const fresh=()=>{
  return save;
 };
 const blankAssets={
+ // Match the native renderer's empty effect-bank contract; this fixture intentionally exercises procedural fallbacks.
+ huntEffectsV209:{},
  background:null,farLake:null,hunterBodyFull:null,hunterBodyParts:{},hunterNetParts:{},hunterDreads:null,hunterMask:null,
  // V113 added this slot to HuntAssets; HuntCanvas initializes it the same way before any material loads.
  hunterMaterialsV113:{skin:null,dread:null,outfit:null},

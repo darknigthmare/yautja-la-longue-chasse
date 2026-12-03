@@ -104,7 +104,7 @@ test("aim, targeting and projectiles use the active weapon anchor", async () => 
   const weapon = functionSource(source, "playerWeapon", "playerScan");
   const targeting = functionSource(source, "updateAimState", "updateHunterRig");
 
-  assert.match(aimAssist, /hunterLaserRays\(hunterLaserEmitter\(frame, appearance\.biomaskId\), target\)/);
+  assert.match(aimAssist, /hunterLaserRays\(hunterLaserEmitter\(frame, appearance\.biomaskId, appearance\.bodyMorphId, appearance\.headStyleId\), target\)/);
   assert.match(targeting, /selectedHandWeapon\(\s*loadout,\s*player\.activeWeaponSlot,\s*\)/);
   assert.match(targeting, /frame\.anchors\.handGrip/, "A held weapon's targeting stays attached to its grip");
   assert.match(targeting, /frame\.anchors\.muzzle/, "The caster's targeting stays attached to its muzzle");

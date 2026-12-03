@@ -1,0 +1,397 @@
+{
+  "schema": "yautja.bible-phase-e-integration.v1",
+  "phase": "PHASE_E2",
+  "status": "CORE_WORKBOOKS_QUALIFIED_CANONICAL_PENDING",
+  "baselineSource": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+  "baselineTree": "3a071f8120c36615e558a4bd49447684574bab48",
+  "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+  "targetBranch": "codex/bible-consolidation-20261203",
+  "pullRequest": 252,
+  "draft": true,
+  "mergeIntoMain": false,
+  "mainAtAssembly": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "qualifications": {
+    "core": {
+      "source": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+      "runId": 47148704078,
+      "groups": 14,
+      "nodePassed": 1065,
+      "nodeSkipped": 0,
+      "status": "PASS"
+    },
+    "war8": {
+      "source": "7550f835966a9d269388e6a39c432dc607e9fec8",
+      "evidenceCommit": "9fa1140c5b642f309214a2ece4ef0019e4ea0cc0",
+      "runId": 47152068048,
+      "scenarios": 8,
+      "guards": 2,
+      "status": "PASS"
+    },
+    "assets12": {
+      "source": "b24e49e64f904a98bede2e01b60a0d55152d05d0",
+      "evidenceCommit": "1d3ef4d21fcec1d32464489255dd9d0935091341",
+      "runId": 47186692528,
+      "checks": 12,
+      "resources": 186,
+      "captures": 14,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "missingResources": 0,
+      "status": "PASS"
+    },
+    "ship": {
+      "sourceCommit": "4161e810ba6422b520a1e88e81a630c171ed62eb",
+      "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+      "runId": 47204411716,
+      "status": "PASS",
+      "cases": {
+        "native": 29,
+        "controlled": 8,
+        "services": 10
+      },
+      "nativeReadyTimeoutMs": 15000,
+      "materializedFiles": 63,
+      "qualification": "docs/qa/bible-tail-ship-training-20261203/qualification.json",
+      "evidenceCommit": "ebc9d7e516e076d8811dd45f6b4e6265c122f220",
+      "scope": "Sparse preparation of 61 additional exact native Git leaves; original recipes/helper/assertions/timeout unchanged."
+    },
+    "huntOriginal": {
+      "sourceCommit": "225c2262a71601d43cf3387b537179f6bb40ab1a",
+      "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+      "runId": 47209011706,
+      "status": "PASS",
+      "cases": 12,
+      "nativeResources": 155,
+      "defaultWaitMs": 12000,
+      "observer": false,
+      "copiedRecipe": false,
+      "timeoutExtended": false,
+      "confirmation": "docs/qa/bible-tail-20261203/hunt-original-47209011706.confirmation.stdout.log",
+      "artifactReference": "docs/qa/bible-tail-20261203/hunt-original-47209011706.artifact-reference.json",
+      "evidenceCommit": "8ce80a1a9404ac44842ab7b875971f1ca1ef2be8",
+      "scope": "Original native synthetic fixture exercises finite harvest, extraction, actual storage refusal/recovery and workshop controls; not a full campaign or performance qualification."
+    },
+    "huntDiagnostic": {
+      "sourceCommit": "fbdbc63f451a5778128a4fdf4b821ed426b24c06",
+      "runId": 47207435575,
+      "status": "PASS_DIAGNOSTIC_ONLY",
+      "cases": 12,
+      "harvestWallMs": 9906,
+      "harvestSimulationSeconds": 3.8000000000001197,
+      "additionalBudgetUsed": false,
+      "originalDeadlineObserved": false,
+      "persistedStatus": "UNAVAILABLE_IN_OBSERVER",
+      "summary": "docs/qa/bible-tail-20261203/hunt-diagnostic-47207435575.stdout.log",
+      "scope": "Separate read-only observer experiment. The original source225 run47192284890 remains FAIL with cause unproven. The diagnostic recipe is not installed into the delivered source; immutable source is retained in its ancestry."
+    }
+  },
+  "canonical": {
+    "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+    "committedGitBlob": "398edafcc7e9e059fd9d60ec981e7c33a619a3d8",
+    "committedEntries": 3083,
+    "generatedC6CandidateGitBlob": "8a1ad3d6543541dc4295259f013334ece5d7ae42",
+    "generatedC6CandidateEntries": 5111,
+    "candidateCopiedInThisPhase": false,
+    "strictFinalSourceCheck": "PENDING_ACTUAL_RUN"
+  },
+  "entryCount": 49,
+  "entries": [
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "sha": "957f3839f2de836f3caf2a9dba1ec4c28315ee6a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/ship-training-v94.yml",
+      "sha": "eacdb3963d59eae7032e192c33b8da598f514e9d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/qa/bible-tail-20261203/hunt-diagnostic-47207435575.artifact-reference.json",
+      "sha": "5b62c0f1c8284591b98065c2bade1a9d27811fb6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/qa/bible-tail-20261203/hunt-diagnostic-47207435575.stdout.log",
+      "sha": "b01c159ea2b95e161b2679d7f1eb132ac21d4769",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/qa/bible-tail-20261203/hunt-original-47209011706.artifact-reference.json",
+      "sha": "c14de008179ff2f95cbc6e89cdbe82379369930c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/qa/bible-tail-20261203/hunt-original-47209011706.confirmation.stdout.log",
+      "sha": "f0975ceb120db9d8605738814131529de2f5d780",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/qa/bible-tail-20261203/hunt-original-47209011706.source.stdout.log",
+      "sha": "4bffaf7f9d7ddaf89796a67273396415634c7ca6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/qa/bible-tail-ship-training-20261203/qualification.json",
+      "sha": "ee2bc7ed6a8b080ea9229733a244e8ab31127e35",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/qa/bible-tail-ship-training-20261203/report-reference.json",
+      "sha": "3c1c0ccb837804b99300e202edd8d20572349fc3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/qa/bible-tail-ship-training-20261203/source.json",
+      "sha": "b7ec2f5a19f922b76b5efcc85dcfb11481e8500e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/BIBLE_REPRISE_20261203.source-plan.json",
+      "sha": "583949cacefe854e1f91a5d28a61a993bfd275e7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/original-workbooks.zip",
+      "sha": "076e48f32fa2131393fe32b7a3814681699bd0cf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/publishable/compression-result.json",
+      "sha": "b1f88f22c1743ed97fe3ebf17716c1474e253809",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qa-bible-dev-20261203/desktop-1440-reference-parts-catalogue.png",
+      "sha": "2ddb523341ec7723cacaaa9d145530b0700feee0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qa-bible-dev-20261203/report.json",
+      "sha": "b645d77ad3a2344df334254aaee851e63eb71642",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qa-bible-dev-20261203/touch-320-reference-parts-catalogue.png",
+      "sha": "085d88a8064934d15c9d38c235d2587aff1dc6d2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qa-bible-dev-20261203/touch-390-reference-parts-catalogue.png",
+      "sha": "d8d9a800ceb582010ef3afd7b5964695536c17a6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qa-dev-exercises/report.json",
+      "sha": "db732afaf2078ea01f7397e4ca0344b6291d9c7b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qa-mausoleum-dlc-20261203/report.json",
+      "sha": "b00d0a6aede5b28f7333827ae95f26eae3c46239",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qa-warp-replay-contracts-20261203/report.json",
+      "sha": "ec2fd1037a664a952b17be1ef01ef4b27baf4e55",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/compression-result.json",
+      "sha": "b1f88f22c1743ed97fe3ebf17716c1474e253809",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/final-summary.json",
+      "sha": "811e5977ffb0e06e483f6eb75baf6cda628c69d7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/inputs/INVENTAIRE_BIBLE_20261127.historical.json",
+      "sha": "ec4a2611d7afeaeaea162469cc293ae0198cf7bf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/inputs/INVENTAIRE_BIBLE_20261203.source.json",
+      "sha": "04f9b3b02a1b919c99a7390ccbddeaa9ea2a26dd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/inputs/qualification.source.json",
+      "sha": "de140267ebc9002c3c86727591361da97127dab4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/inputs/YAUTJA_LOTS_P0_P3_LOT20_20261121.source.json",
+      "sha": "b8d355a8154dae5d9ccccfec662b1e9f2ba97b13",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/native-assets.json",
+      "sha": "6f800dddb6e869291679f8623b35270b04ffbbb4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/node-result.json",
+      "sha": "7fcb5c2213ca9f3ce87508b69dd2c68a9dcb2ff9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/opt-in-guards.json",
+      "sha": "b6bff5217d23f5576c49c237ffe6a8129e9e1ee0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/original-workbooks-receipt.json",
+      "sha": "d2193cb9aa12e1809150b92b69a13b4889dd451e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/prey-runtime-manifest.json",
+      "sha": "801acb38407f4db8dfe26fea69d8ecc0a700e5ba",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/proof-transport-index.json",
+      "sha": "146c901be093c8a5f45d66b20ca666b00ae8980f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/qualification.json",
+      "sha": "de140267ebc9002c3c86727591361da97127dab4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/runtime-generator-receipt.json",
+      "sha": "3c7a1b838b7938bf3d5104c86b61a6b34292c287",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/source.json",
+      "sha": "91ee9d88ee5c377f52380dd2ce3591df5482acc2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/qualified/workbook-result.json",
+      "sha": "930ca23cfcc0ebc5124c8844615f84ae9786c57d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/README.md",
+      "sha": "342863bfa80ff3171a2290f084eb2080213d37e5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/tail-assets-47186692528/qualification.json",
+      "sha": "a1c7f251e1bd870e9ee62d7e7b33bba2b358a2a3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/tail-assets-47186692528/report-reference.json",
+      "sha": "2acb07a45b6bd7f9ca27a92f675f010d2ea5c1e4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/tail-assets-47186692528/source.json",
+      "sha": "5b8e64762f54e0d8a3039ce3790ee5d25e824d6b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/tail-war8-47152068048/qualification.json",
+      "sha": "b93e9d3cc8cdb712221cbfc6d120331ce7f55529",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/tail-war8-47152068048/report.json",
+      "sha": "f6b9406cc91611dfbcd59c4d1979ddbb31eedd8e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/bible-reprise-20261203/tail-war8-47152068048/source.json",
+      "sha": "5857a170812cafc46d1a85b2a4a73f98b0bae65c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/INVENTAIRE_BIBLE_20261203.json",
+      "sha": "b3042b0a578620836e40cc89154cf46040432529",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/INVENTAIRE_BIBLE_20261203.xlsx",
+      "sha": "93220182b6c6f8bd96853a4020688d267a7f449c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/YAUTJA_LOTS_P0_P3_LOT20_20261121.json",
+      "sha": "f65437d0901be0ac07cf8d96745cc6938cb31e16",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "production/YAUTJA_LOTS_P0_P3_LOT20_20261121.xlsx",
+      "sha": "5df53ac1309a61b6c31052b30f9cb4d2e37e4b6f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "scripts/qa-asset-raccords-browser-20261120.mjs",
+      "sha": "7901eb72427b463206dd456a8915523cefc52b51",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "scripts/qa-clan-war-browser-v94.mjs",
+      "sha": "9ff4faece3daf92b940e57adfd373fc9fd2af0f4",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "receiptItselfExcludedFromEntries": true,
+  "scope": "Exact qualified workbook/proof publication plus original native follow-up receipts on the unchanged application. Canonical8a1 publication and strict delivery-source check remain pending; no main merge or production deployment claimed.",
+  "sourceFeatureBase": "225c2262a71601d43cf3387b537179f6bb40ab1a"
+}

@@ -1,3 +1,5 @@
+import { charterOf, charterOnDeparture, charterOnReturn, charterDepartureIssue, charterOrder, inspectCharter,
+  CREW_REST_LIMIT, type ClanShipCharter, type CharterOrder } from './clanShipCharterV209';
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
 import { getChronicleRank, type ClanChronicle } from './clanChronicle';
 import { completeNarrativeSeniorRite } from './elderNarrativeRank';
@@ -192,6 +194,7 @@ export interface ClanShipOperationsState {
   completedContracts: ClanShipContractReceipt[];
   recruitedNpcIds: ClanShipNpcId[];
   spaceEncounter: ClanShipSpaceEncounter | null;
+  charter?: ClanShipCharter;
   war?: WarReturnRecord;
   legacy?: OserisReturnRecord;
   successorTrial?: SuccessorTrialRecord;
@@ -220,6 +223,7 @@ export interface ClanShipOperationsContext {
 type SpaceCommand = Parameters<typeof actClanShipSpaceEncounter>[1];
 export type ClanShipOperationsAction = { expectedRevision: number } & (
   | { type: 'onboard-step'; stepId: string }
+  | { type: 'charter-work'; order: CharterOrder }
   | { type: 'accept-mandate' }
   | { type: 'accept-contract'; contractId: ClanShipContractId }
   | { type: 'interior-step'; stepId: string }
@@ -345,6 +349,12 @@ export function inspectClanShipOperations(raw: unknown, ownerCreatedAt: string):
   if (integer(raw.version) && raw.version > CLAN_SHIP_OPERATIONS_VERSION) return { status: 'future-version', state: null, reason: 'unsupported-version' };
   if (raw.version !== 1) return invalid('invalid-version');
   const fields = ['version', 'ownerCreatedAt', 'revision', 'onboardingStep', 'mandateAccepted', 'circleConfirmed', 'activeContract', 'completedContracts', 'recruitedNpcIds', 'spaceEncounter'];
+  if (Object.hasOwn(raw, 'charter')) {
+    fields.push('charter');
+    const status = inspectCharter(raw.charter, Array.isArray(raw.recruitedNpcIds) ? raw.recruitedNpcIds : []);
+    if (status === 'future') return { status: 'future-version', state: null, reason: 'unsupported-charter-version' };
+    if (status !== 'valid' || raw.mandateAccepted !== true) return invalid('invalid-charter');
+  }
   if (Object.hasOwn(raw, 'war')) fields.push('war');
   if (Object.hasOwn(raw, 'legacy')) fields.push('legacy');
   if (Object.hasOwn(raw, 'successorTrial')) fields.push('successorTrial');
@@ -545,6 +555,10 @@ export function evaluateClanShipContract(state: ClanShipOperationsState, id: Cla
     if (!collectiveProjectRecorded(campaign)) return access(false, 'Après remise de ta coque, consigne le projet Veille Partagée au conseil.');
     if (!allRecruited(state)) return access(false, 'Obtiens l’accord des six spécialistes avant de préparer ce départ.');
   }
+  if (definition.spaceKind && id !== CLAN_SHIP_COLLECTIVE_ID) {
+    const refusal = charterDepartureIssue(charterOf(state), id);
+    if (refusal) return access(false, refusal);
+  }
   const missing = definition.prerequisiteIds.find(required => !completed(state, required));
   if (missing) return access(false, `Dossier requis : ${clanShipContract(missing)?.name ?? missing}.`);
   if (definition.missionId) {
@@ -568,6 +582,15 @@ const unchanged = (state: ClanShipOperationsState, message: string): ClanShipOpe
 function changed(state: ClanShipOperationsState, patch: Partial<ClanShipOperationsState>, message: string, clanMarksReward = 0): ClanShipOperationsResult {
   if (state.revision >= Number.MAX_SAFE_INTEGER - 1) return refused(state, 'revision-exhausted', 'Le compteur d’opérations ne peut plus avancer.');
   const next = { ...state, ...patch, revision: state.revision + 1 };
+  // One accepted revision covers the encounter and all charter consequences, including a council withdrawal.
+  const before = state.spaceEncounter, after = next.spaceEncounter;
+  if (before?.status !== 'active' && after?.status === 'active' && next.activeContract) {
+    const crew = CLAN_SHIP_RECRUITS.filter(npc => after.crewRoles.includes(npc.spaceCrewRole)).map(npc => npc.id);
+    next.charter = charterOnDeparture(charterOf(state), next.activeContract.contractId, crew);
+  } else if (before?.status === 'active' && after?.status !== 'active') {
+    const crew = CLAN_SHIP_RECRUITS.filter(npc => before.crewRoles.includes(npc.spaceCrewRole)).map(npc => npc.id);
+    next.charter = charterOnReturn(charterOf(state), after?.status ?? 'withdrawn', after?.turn ?? before.turn, crew);
+  }
   return { accepted: true, changed: true, state: next, reason: null, message, clanMarksReward };
 }
 function receiptFor(state: ClanShipOperationsState, definition: ClanShipContractDefinition, proof: ClanShipContractProof): ClanShipContractReceipt {
@@ -581,6 +604,11 @@ function finishContract(state: ClanShipOperationsState, definition: ClanShipCont
 function validAction(action: unknown): action is ClanShipOperationsAction {
   if (!record(action) || !integer(action.expectedRevision)) return false;
   const base = ['type', 'expectedRevision'];
+  if (action.type === 'charter-work') {
+    if (!exact(action, [...base, 'order']) || !record(action.order)) return false;
+    return action.order.kind === 'relieve' ? exact(action.order, ['kind', 'member']) && !!clanShipRecruit(action.order.member)
+      : exact(action.order, ['kind']) && ['unload', 'repair', 'share'].includes(String(action.order.kind));
+  }
   if (action.type === 'onboard-step' || action.type === 'interior-step') return exact(action, [...base, 'stepId']) && identity(action.stepId);
   if (action.type === 'accept-contract') return exact(action, [...base, 'contractId']) && !!clanShipContract(action.contractId);
   if (action.type === 'recruit' || action.type === 'collective-check') return exact(action, [...base, 'npcId']) && !!clanShipRecruit(action.npcId);
@@ -605,6 +633,10 @@ export function actClanShipOperations(state: ClanShipOperationsState, action: Cl
   const at = (roomId: ClanShipRoomId) => context.docking?.roomId === roomId;
   const wrongRoom = () => refused(state, 'wrong-room', 'Rejoins le poste indiqué avant cette action.');
   switch (action.type) {
+    case 'charter-work': {
+      const work = charterOrder(state, action.order, context.docking.roomId, context.availableCrewIds ?? state.recruitedNpcIds);
+      return 'issue' in work ? refused(state, 'charter-unavailable', work.issue) : changed(state, { charter: work.value }, work.message);
+    }
     case 'war-command-intro': {
       if (!at('conseil')) return wrongRoom();
       if (!state.mandateAccepted) return refused(state, 'mandate-required', 'Reçois le mandat du conseil avant de commander les formations.');
@@ -707,7 +739,9 @@ export function actClanShipOperations(state: ClanShipOperationsState, action: Cl
           missionEncounterRun: null, baselineCompletions: 0, collective: { role: null, capacity, checkedNpcIds: [] } }, spaceEncounter: null },
         'Le conseil ouvre les préparatifs. Choisis ta place puis rejoins les spécialistes à leurs postes.');
       }
-      const roles = state.recruitedNpcIds.filter(id => !context.availableCrewIds || context.availableCrewIds.includes(id))
+      const charter = charterOf(state);
+      const roles = state.recruitedNpcIds.filter(id => (!context.availableCrewIds || context.availableCrewIds.includes(id)) &&
+        (charter.fatigue[id] ?? 0) < CREW_REST_LIMIT)
         .map(id => clanShipRecruit(id)!.spaceCrewRole);
       return changed(state, { activeContract: { contractId: definition.id, acceptedRevision: state.revision + 1, stepIndex: 0,
         missionEncounterRun: null, baselineCompletions: definition.missionId ? context.campaign.missionProgress[definition.missionId]!.completions : 0 },
@@ -761,6 +795,11 @@ export function actClanShipOperations(state: ClanShipOperationsState, action: Cl
           checkedNpcIds: [...briefing.checkedNpcIds, member.id] } } }, `${member.name} confirme son poste pour l’escorte.`);
       }
       if (!at('hangar')) return wrongRoom();
+      const charter = charterOf(state);
+      const refusal = charterDepartureIssue(charter, CLAN_SHIP_COLLECTIVE_ID);
+      if (refusal) return refused(state, 'charter-unavailable', refusal);
+      if (state.recruitedNpcIds.some(id => (charter.fatigue[id] ?? 0) >= CREW_REST_LIMIT))
+        return refused(state, 'crew-fatigued', 'Un spécialiste demande sa relève aux soins avant l’escorte collective.');
       if (briefing.role === null || !completeCollectiveRoster(briefing) || !CLAN_SHIP_RECRUITS.every(member => available(member.id)) ||
           (context.campaign.companionResidence?.clanCapacity ?? 7) < briefing.capacity)
         return refused(state, 'collective-crew-incomplete', 'Il faut choisir ton poste et vérifier les six spécialistes disponibles avant le départ.');

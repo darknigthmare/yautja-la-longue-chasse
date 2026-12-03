@@ -1,0 +1,204 @@
+{
+  "version": "V213",
+  "base": "ac85cafe0c4d1c3dcba3015bf220eb0581d38b8d",
+  "tests": {
+    "fichiers": 34,
+    "total": 200,
+    "reussis": 200,
+    "ignores": 0,
+    "parFichier": {
+      "tests/earth-ancient-register.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      },
+      "tests/earth-archives-v211.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      },
+      "tests/earth-argos-duel.test.mjs": {
+        "tests": 5,
+        "pass": 5,
+        "skipped": 0
+      },
+      "tests/earth-argos-escape.test.mjs": {
+        "tests": 5,
+        "pass": 5,
+        "skipped": 0
+      },
+      "tests/earth-biomask-analysis.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      },
+      "tests/earth-congo-voice.test.mjs": {
+        "tests": 2,
+        "pass": 2,
+        "skipped": 0
+      },
+      "tests/earth-dray-gift.test.mjs": {
+        "tests": 2,
+        "pass": 2,
+        "skipped": 0
+      },
+      "tests/earth-extraction-clock.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      },
+      "tests/earth-field-adjutant.test.mjs": {
+        "tests": 21,
+        "pass": 21,
+        "skipped": 0
+      },
+      "tests/earth-field-elder.test.mjs": {
+        "tests": 9,
+        "pass": 9,
+        "skipped": 0
+      },
+      "tests/earth-field-elite.test.mjs": {
+        "tests": 22,
+        "pass": 22,
+        "skipped": 0
+      },
+      "tests/earth-field-hunts.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      },
+      "tests/earth-field-manual-v211.test.mjs": {
+        "tests": 1,
+        "pass": 1,
+        "skipped": 0
+      },
+      "tests/earth-field-register.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      },
+      "tests/earth-field-thar-kesh.test.mjs": {
+        "tests": 2,
+        "pass": 2,
+        "skipped": 0
+      },
+      "tests/earth-field-traces.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      },
+      "tests/earth-field-v8-cross.test.mjs": {
+        "tests": 1,
+        "pass": 1,
+        "skipped": 0
+      },
+      "tests/earth-hive-containment.test.mjs": {
+        "tests": 5,
+        "pass": 5,
+        "skipped": 0
+      },
+      "tests/earth-human-news-v211.test.mjs": {
+        "tests": 2,
+        "pass": 2,
+        "skipped": 0
+      },
+      "tests/earth-instruments-v210.test.mjs": {
+        "tests": 4,
+        "pass": 4,
+        "skipped": 0
+      },
+      "tests/earth-okavango-v171.test.mjs": {
+        "tests": 13,
+        "pass": 13,
+        "skipped": 0
+      },
+      "tests/earth-pack-outing.test.mjs": {
+        "tests": 4,
+        "pass": 4,
+        "skipped": 0
+      },
+      "tests/earth-patient-dossier.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      },
+      "tests/earth-warrior-gifts.test.mjs": {
+        "tests": 2,
+        "pass": 2,
+        "skipped": 0
+      },
+      "tests/homeworld-adjutant-save-m029.test.mjs": {
+        "tests": 1,
+        "pass": 1,
+        "skipped": 0
+      },
+      "tests/homeworld-pack-trial-m029.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      },
+      "tests/honor-sources-v169.test.mjs": {
+        "tests": 7,
+        "pass": 7,
+        "skipped": 0
+      },
+      "tests/honor-tribunal-v147.test.mjs": {
+        "tests": 16,
+        "pass": 16,
+        "skipped": 0
+      },
+      "tests/hunt-field-hud.test.mjs": {
+        "tests": 6,
+        "pass": 6,
+        "skipped": 0
+      },
+      "tests/hunt-ground-checkpoint-20261129.test.mjs": {
+        "tests": 2,
+        "pass": 2,
+        "skipped": 0
+      },
+      "tests/hunt-systems.test.mjs": {
+        "tests": 22,
+        "pass": 22,
+        "skipped": 0
+      },
+      "tests/hydra-heads-v211.test.mjs": {
+        "tests": 4,
+        "pass": 4,
+        "skipped": 0
+      },
+      "tests/mausoleum.test.mjs": {
+        "tests": 12,
+        "pass": 12,
+        "skipped": 0
+      },
+      "tests/sundarbans-witness-hud.test.mjs": {
+        "tests": 3,
+        "pass": 3,
+        "skipped": 0
+      }
+    }
+  },
+  "typeScript": {
+    "version": "5.9.3",
+    "fichiersModifiesVerifies": 20,
+    "sourcesResolues": 1216,
+    "diagnosticsSurFichiersModifies": 0,
+    "perimetre": "Diagnostics syntaxiques et sémantiques des fichiers modifiés. Le contrôle CLI du graphe complet a atteint la limite mémoire."
+  },
+  "chromium": {
+    "packEtTracker": [
+      390,
+      1280
+    ],
+    "registre": [
+      390,
+      1100
+    ],
+    "gages": [
+      390,
+      1280
+    ],
+    "hydre": "9 poses capturées depuis le moteur de rendu"
+  }
+}

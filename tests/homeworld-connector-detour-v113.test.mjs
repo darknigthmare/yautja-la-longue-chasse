@@ -51,7 +51,7 @@ function carryWalk(point) {
     assert(ticks < 12000, 'bounded native walking');
   }
   f.restore({actor, ledger});
-  return {ticks, walked};
+  return {ticks, walked, routePoints: route.points};
 }
 
 let played;
@@ -145,12 +145,17 @@ function follow(save, origin, destinationId, station = lifts.createHomeworldLift
   return {plan, origin: originAt(actor, levelId, interiorId), station, arrivals, ticks, walked, rideTicks, planMs};
 }
 
-test('current V113 connector obstruction comes from an actual 1,394-step carry and park, with no invented placement', () => {
+test('current V113 connector obstruction comes from an actual 1,421-step carry and park, with no invented placement', () => {
   const fixture = occupiedCouncil();
-  // Thirteen additive physical ground joints change the native route. The
-  // original 1,421-step/>7,100 assertion is replayed on exact 03cf sources by
-  // homeworld-connector-detour-history-v113.test.mjs; no counters are relabelled.
-  assert.equal(fixture.ticks, 1394); assert(fixture.walked > 7000);
+  // PR238's supported, visible rempart bench changes the current native route.
+  // Read-only audit47121213812 isolates exterior-v76-047: reverting only that
+  // placement restores1394 steps; the current full-body route takes1421.
+  // The separate03cf replay certifies its own historical path, not this route.
+  // Source receipt: docs/qa/homeworld-metrology-20261203.json.
+  assert.equal(fixture.ticks, 1421); assert(fixture.walked > 7100);
+  assert.deepEqual(fixture.routePoints.slice(-4),[
+    {x:4032,y:2976},{x:4320,y:2784},{x:4416,y:2784},{x:4500,y:2960},
+  ],'the actual carrying motor follows the measured current approach before parking');
   assert.equal(fixture.parked.ledger.receipt.carrier, null);
   assert.equal(fixture.parked.ledger.receipt.phase, 'interrupted');
   assert.equal(f.api.cargoCaseCollisionV108(fixture.parked.ledger, council.from.point), 'cargo-lot-wide-v108');

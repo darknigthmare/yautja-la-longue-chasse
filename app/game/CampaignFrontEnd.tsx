@@ -87,8 +87,8 @@ export default function CampaignFrontEnd({SessionComponent}:{SessionComponent:Co
   onContinue={id=>{if(!validId(id))return;const slot=catalog?.slots.find(s=>s.id===id);if(!slot?.lastCheckpointId)return;setMenuEntry({section:'campaign',action:'continue'});void run(()=>catalog?.activeSlotId===id?continueCampaignSlot(id,{expectedRevision:slot.revision,location:slot.checkpoints.find(checkpoint=>checkpoint.id===slot.lastCheckpointId)?.resumeLocation}):activateCampaignCheckpoint(id,slot.lastCheckpointId!,{expectedRevision:slot.revision}),true);}}
   onLoad={(id,checkpointId,expectedRevision)=>{if(!validId(id))return;setMenuEntry({section:'campaign',action:'load'});void run(()=>activateCampaignCheckpoint(id,checkpointId as CampaignCheckpointId,{expectedRevision}),true);}}
   onRecover={id=>{if(validId(id))void run(()=>recoverCampaignSlot(id),false);}}
-  onReplace={(id,name,expectedRevision,expectedOwnerCreatedAt,originId)=>{if(validId(id)){setMenuEntry({section:'campaign',action:'new'});void run(()=>replaceCampaignSlot(id,name,{expectedRevision,expectedOwnerCreatedAt,originId}),true);}}}
+  onReplace={(id,name,expectedRevision,expectedOwnerCreatedAt,originId,trainingBody)=>{if(validId(id)){setMenuEntry({section:'campaign',action:'new'});void run(()=>replaceCampaignSlot(id,name,{expectedRevision,expectedOwnerCreatedAt,originId,trainingBody}),true);}}}
   onWorkspaceRecover={(id,checkpointId,expectedRevision)=>{if(validId(id)){setMenuEntry({section:'campaign',action:'load'});void run(()=>recoverCampaignWorkspace(id,checkpointId as CampaignCheckpointId,{expectedRevision}),true);}}}
-  onRecoverNew={(id,name,originId)=>{if(validId(id)){setMenuEntry({section:'campaign',action:'new'});void run(()=>recoverAsNewCampaignSlot(id,name,undefined,originId),true);}}}
+  onRecoverNew={(id,name,originId,trainingBody)=>{if(validId(id)){setMenuEntry({section:'campaign',action:'new'});void run(()=>recoverAsNewCampaignSlot(id,name,undefined,originId,{trainingBody}),true);}}}
  />;
 }

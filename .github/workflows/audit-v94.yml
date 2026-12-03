@@ -471,6 +471,7 @@ jobs:
       - name: Checkout application source and real manifests without multi-gigabyte artwork
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 3
           sparse-checkout-cone-mode: false
@@ -1611,6 +1612,7 @@ jobs:
       - name: Verify the consolidated runtime inventory and every current V113 model
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: |
+          node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -1655,6 +1657,7 @@ jobs:
         if: ${{ matrix.audit_group == 'application' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         env:
           AUDIT_CHROME_HEADED: '1'
+          CLAN_WAR_BROWSER_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: xvfb-run -a node scripts/qa-clan-war-browser-v94.mjs
       - name: Exercise trophy workshop lifecycle and historical ritual rules
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
@@ -1677,6 +1680,7 @@ jobs:
         if: ${{ success() }}
         env:
           AUDIT_GROUP: ${{ matrix.audit_group }}
+          AUDIT_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -1685,15 +1689,16 @@ jobs:
           import {join} from 'node:path';
           const group = process.env.AUDIT_GROUP;
           assert.ok(['application', 'models', 'history'].includes(group));
-          const {GITHUB_RUN_ID: runId, GITHUB_RUN_ATTEMPT: runAttempt, GITHUB_SHA: commit, RUNNER_TEMP: temp} = process.env;
+          const {GITHUB_RUN_ID: runId, GITHUB_RUN_ATTEMPT: runAttempt, GITHUB_SHA: workflowCommit, AUDIT_SOURCE_COMMIT: commit, RUNNER_TEMP: temp} = process.env;
           assert.match(runId ?? '', /^[1-9]\d*$/);
           assert.match(runAttempt ?? '', /^[1-9]\d*$/);
           assert.match(commit ?? '', /^[a-f0-9]{40}$/);
+          assert.match(workflowCommit ?? '', /^[a-f0-9]{40}$/);
           assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(), commit);
           const directory = join(temp, 'application-audit-proof');
           mkdirSync(directory, {recursive: true});
           writeFileSync(join(directory, 'proof.json'), JSON.stringify({
-            schemaVersion: 1, result: 'success', group, runId, runAttempt, commit,
+            schemaVersion: 2, result: 'success', group, runId, runAttempt, commit, workflowCommit,
           }) + '\n', {flag: 'wx'});
           NODE
       - name: Upload this successful application audit group proof
@@ -1737,6 +1742,8 @@ jobs:
           name: application-audit-success-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}-history
           path: ${{ runner.temp }}/application-audit-proofs/history
       - name: Require exactly three current successful group proofs
+        env:
+          AUDIT_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -1750,11 +1757,12 @@ jobs:
             assert.deepEqual(readdirSync(directory), ['proof.json'], 'Each group must produce exactly one proof');
             const proof = JSON.parse(readFileSync(join(directory, 'proof.json'), 'utf8'));
             assert.deepEqual(proof, {
-              schemaVersion: 1, result: 'success', group,
+              schemaVersion: 2, result: 'success', group,
               runId: process.env.GITHUB_RUN_ID,
               runAttempt: process.env.GITHUB_RUN_ATTEMPT,
-              commit: process.env.GITHUB_SHA,
+              commit: process.env.AUDIT_SOURCE_COMMIT,
+              workflowCommit: process.env.GITHUB_SHA,
             }, 'Invalid, stale or duplicate completion proof for ' + group);
           }
-          console.log('All three application audit groups succeeded for this run, attempt and commit.');
+          console.log('All three application audit groups succeeded for this run, attempt, checked-out source and workflow commit.');
           NODE

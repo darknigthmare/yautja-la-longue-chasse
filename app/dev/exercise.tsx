@@ -3,7 +3,7 @@
 import { lazy, Suspense, useCallback, useRef, useState } from "react";
 import type { HunterAppearance, SaveGame } from "../game/types";
 import type { GameAudio, GameSfxId } from "../game/sound";
-import type { SceneAudioPort } from "../game/systems/sceneAudio";
+import type { RecordedSceneAudioPort, SceneAudioPort } from "../game/systems/sceneAudio";
 import { advanceCampaignCoopLobby, type CampaignCoopLobby, type CampaignCoopLobbyCommand } from "../game/systems/campaignCoopLobby";
 import { commitEliteRecognition } from "../game/systems/eliteRecognitionV174";
 import { createSoloV70State } from "../game/systems/firstHuntSoloV70";
@@ -23,10 +23,13 @@ const FirstHuntSoloV68 = lazy(() => import("../game/FirstHuntSoloV68"));
 const FirstHuntSoloV70 = lazy(() => import("../game/FirstHuntSoloV70"));
 const HunterPieceForgeV146 = lazy(() => import("../game/HunterPieceForgeV146"));
 const DevAppearanceExercise = lazy(() => import("./appearance-exercise"));
+const DevCampaignExercise = lazy(() => import("./campaign-exercise"));
 const HunterRigPreview = lazy(() => import("../game/HunterRigPreview"));
 const MobilityGarage = lazy(() => import("../game/MobilityGarage"));
 const WarpEpochsPanelV165 = lazy(() => import("../game/WarpEpochsPanelV165"));
 const DevEarthFieldExercise = lazy(() => import("./earth-field-exercise"));
+const DevStrategicExercise = lazy(() => import("./strategic-exercise"));
+const ReferencePartsExercise = lazy(() => import("./reference-parts-exercise"));
 const QueenDescentScene = lazy(() => import("../game/QueenDescentScene"));
 
 const COOP_ROOM = "d".repeat(32);
@@ -90,7 +93,7 @@ interface Props {
   replaceSave: (next: SaveGame) => void;
   suspended: boolean;
   ensureAudio: () => GameAudio | null;
-  createSceneAudio: () => SceneAudioPort | null;
+  createSceneAudio: () => (SceneAudioPort & RecordedSceneAudioPort) | null;
   onSound: (id: GameSfxId) => void;
   onRecognitionAudio: (state: SoloV68RecognitionAudio) => void;
   onNotify: (message: string) => void;
@@ -121,6 +124,13 @@ export default function DevExerciseScene({
 
   return <section data-dev-exercise={exercise}>
     <Suspense fallback={<p role="status" className={styles.loading}>Ouverture de l’essai…</p>}>
+      {exercise === "reference-parts" && <ReferencePartsExercise />}
+      {(exercise === "clan-war" || exercise === "orbital-signals") && <DevStrategicExercise exercise={exercise}
+        save={save} suspended={suspended} onClose={onClose} onNotify={onNotify} onSound={onSound}
+        createSceneAudio={createSceneAudio} />}
+      {(exercise === "space-boarding" || exercise === "origin-companions" || exercise === "open-world") &&
+        <DevCampaignExercise key={save.createdAt} exercise={exercise} save={save} readSave={readSave}
+          replaceSave={replaceSave} suspended={suspended} onNotify={onNotify} />}
       {exercise === "mobility" && <MobilityGarage save={save} suspended={suspended} onClose={onClose}
         createSceneAudio={createSceneAudio} onSound={onSound}
         onCommand={command => {

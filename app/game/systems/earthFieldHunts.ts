@@ -1,4 +1,5 @@
 import type { EarthFieldContract, EarthFieldPoint, EarthFieldView } from "./earthFieldContracts";
+import { EARTH_FICHE_HUNT_CONTRACTS_V208 } from "./earthFieldHuntsFichesV208.ts";
 
 export const EARTH_HUNT_ACTIONS = {
   strike: "Frapper à la lame",
@@ -6,7 +7,7 @@ export const EARTH_HUNT_ACTIONS = {
   dodge: "Esquiver",
   feint: "Feinter la garde",
   pursue: "Couper la fuite",
-  spare: "Épargner la cheffe et offrir un gage",
+  spare: "Épargner la cheffe",
   finish: "Conclure le duel loyal",
   identify: "Identifier la prise",
   harvest: "Prélever et sceller",
@@ -14,7 +15,8 @@ export const EARTH_HUNT_ACTIONS = {
 
 export type EarthHuntAction = keyof typeof EARTH_HUNT_ACTIONS;
 type CueKind = "charge" | "guard" | "danger" | "escape";
-type Cue = { kind: CueKind; line: string };
+export type EarthCueSprite = "garde" | "danger" | "charge-tronconneuse";
+type Cue = { kind: CueKind; line: string; sprite?: EarthCueSprite };
 export type EarthFieldHunt = {
   sourceId: string;
   target: string;
@@ -22,7 +24,7 @@ export type EarthFieldHunt = {
   rule: string;
   vitality: number;
   cues: readonly Cue[];
-  duel?: { yield: string; spare: string; defeat: string };
+  duel?: { yield: string; spare: string; defeat: string; surrenderRequired?: boolean; spareLabel?: string };
 };
 export type EarthFieldHuntView = {
   phase: "duel" | "decision" | "down" | "identified" | "secured" | "honored" | "escaped" | "defeated";
@@ -48,7 +50,7 @@ export const NORILSK_DUEL_HUNT = {
   ],
   duel: {
     yield: "Mira tombe à genoux et lâche son couteau. Tu peux lui offrir le salut ou conclure le duel.",
-    spare: "Mira repart vivante avec le gage. Ramène le rapport « Honorée » au dépôt.",
+    spare: "Mira repart vivante après le salut. Ramène le rapport « Honorée » au dépôt.",
     defeat: "Mira te désarme. L’équipe ARGOS t’emporte en cellule.",
   },
 } satisfies EarthFieldHunt;
@@ -219,7 +221,12 @@ export function earthHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView): s
   return currentHuntCue(hunt, state).line;
 }
 
-function currentHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView) {
+/** V208 — nature de la posture affichée (pour la scène d'affrontement). */
+export function earthHuntCueKindV208(hunt: EarthFieldHunt, state: EarthFieldHuntView): CueKind {
+  return currentHuntCue(hunt, state).kind;
+}
+
+export function currentHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView) {
   const index = hunt.duel ? hunt.vitality - state.targetHealth : state.exchange;
   return hunt.cues[index % hunt.cues.length];
 }
@@ -232,10 +239,10 @@ const success: Record<CueKind, string> = {
   escape: "Le débouché est fermé. La cible est forcée de se retourner.",
 };
 
-export function earthHuntActions(state: EarthFieldHuntView): readonly EarthHuntAction[] {
+export function earthHuntActions(state: EarthFieldHuntView, hunt?: EarthFieldHunt): readonly EarthHuntAction[] {
   switch (state.phase) {
     case "duel": return ["strike", "parry", "dodge", "feint", "pursue"];
-    case "decision": return ["spare", "finish"];
+    case "decision": return hunt?.duel?.surrenderRequired ? ["spare"] : ["spare", "finish"];
     case "down": return ["identify"];
     case "identified": return ["harvest"];
     default: return [];
@@ -243,7 +250,7 @@ export function earthHuntActions(state: EarthFieldHuntView): readonly EarthHuntA
 }
 
 export function advanceEarthHunt(hunt: EarthFieldHunt, state: EarthFieldHuntView, action: EarthHuntAction): EarthFieldHuntView | null {
-  if (!earthHuntActions(state).includes(action)) return null;
+  if (!earthHuntActions(state, hunt).includes(action)) return null;
   if (action === "spare") return hunt.duel ? { ...state, phase: "honored", lastEvent: hunt.duel.spare } : null;
   if (action === "finish") return hunt.duel ? { ...state, phase: "down", lastEvent: hunt.target + " tombe en combat loyal." } : null;
   if (action === "identify") return { ...state, phase: "identified", lastEvent: "Le biomask authentifie la provenance. " + hunt.target + " · " + hunt.sourceId + "." };
@@ -274,11 +281,16 @@ export function readEarthHuntAction(value: unknown): EarthHuntAction | null {
 }
 
 export function earthFieldHuntTrophies(archives: Readonly<Record<string, EarthFieldView>>) {
-  const contracts = [...EARTH_FIELD_HUNT_CONTRACTS, { id: NORILSK_DUEL_HUNT.sourceId, region: "Norilsk", hunt: NORILSK_DUEL_HUNT }];
+  const contracts: readonly Pick<EarthFieldContract, "id" | "region" | "hunt">[] = [
+    ...EARTH_FIELD_HUNT_CONTRACTS, ...EARTH_FICHE_HUNT_CONTRACTS_V208,
+    { id: NORILSK_DUEL_HUNT.sourceId, region: "Norilsk", hunt: NORILSK_DUEL_HUNT },
+  ];
   return contracts.flatMap(contract => {
     const hunt = contract.hunt;
     const view = archives[contract.id];
-    if (!hunt?.trophy || view?.stage !== "archived" || view.hunt?.phase !== "secured") return [];
+    if (!hunt?.trophy || view?.stage !== "archived") return [];
+    const recovered = hunt.duel?.surrenderRequired ? "honored" : "secured";
+    if (view.hunt?.phase !== recovered) return [];
     if (contract.id === NORILSK_DUEL_HUNT.sourceId && (!view.argosDuel || view.choices["issue-duel"] !== "conclure")) return [];
     return [{ id: contract.id, sourceId: hunt.sourceId, region: contract.region, target: hunt.target, title: hunt.trophy }];
   });

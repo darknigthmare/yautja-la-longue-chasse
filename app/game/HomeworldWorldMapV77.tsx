@@ -1,5 +1,7 @@
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {SaveGame} from './types';
+import {trainingArchetypeV214,trainingSpritePathV214} from './trainingArchetypesV214';
+import {usesHomeworldYouthAppearanceV69} from './systems/homeworldAccessV69';
 import {createHomeworldGamepadState,stepHomeworldGamepad,nextHomeworldDialogChoice} from './systems/homeworldInput';
 import {HOMEWORLD_LEVELS_V77,HOMEWORLD_GROUND_V77,HOMEWORLD_CONNECTOR_PADS_V82,HOMEWORLD_DISTRICTS_V77,HOMEWORLD_CONNECTORS_V77,HOMEWORLD_REGIONAL_DOCKS_V77,HOMEWORLD_WORLD_V77,HOMEWORLD_BUILDINGS_V77,HOMEWORLD_CONNECTIONS_V77,type HomeworldLevelV77} from './systems/homeworldWorldV77';
 import {HOMEWORLD_URBAN_GROUND_V78} from './systems/homeworldUrbanLayoutV78';
@@ -52,6 +54,7 @@ export default function HomeworldWorldMapV77({actor,levelId,interiorId=null,open
  const focusPoints=activePlan&&planCurrent?activePlan.stages.filter(stage=>stage.levelId===selected&&!stage.interiorId).flatMap(stage=>stage.points):[];
  const focusBounds=focusPoints.length>1?(()=>{const left=Math.max(0,Math.min(...focusPoints.map(point=>point.x))-160),top=Math.max(0,Math.min(...focusPoints.map(point=>point.y))-160),right=Math.min(HOMEWORLD_WORLD_V77.width,Math.max(...focusPoints.map(point=>point.x))+160),bottom=Math.min(HOMEWORLD_WORLD_V77.height,Math.max(...focusPoints.map(point=>point.y))+160);return`${left} ${top} ${Math.max(400,right-left)} ${Math.max(300,bottom-top)}`;})():null;
  const markerScale=zoomRoute&&focusBounds?0.22:1;
+ const apprentice=save&&usesHomeworldYouthAppearanceV69(save)?trainingArchetypeV214(save.appearance):null;
  const invalidatePlanning=useCallback(()=>{
   const revision=++planningRevision.current;
   if(planningUiFrame.current!==null)cancelAnimationFrame(planningUiFrame.current);planningUiFrame.current=null;
@@ -177,6 +180,7 @@ export default function HomeworldWorldMapV77({actor,levelId,interiorId=null,open
     {selected==='0'&&cargoLots.length>0&&<g data-map-cargo-fixed-v109="true" pointerEvents="none">{HOMEWORLD_CARGO_SOLIDS_V108.map(solid=><polygon key={solid.id} points={solid.polygon.map(point=>`${point.x},${point.y}`).join(' ')} fill="#68736c" stroke="#bdc7bd" strokeWidth={7*markerScale}><title>Emprise réelle du chariot ou d’un rack</title></polygon>)}</g>}
     {selected==='0'&&cargoLots.length>0&&<g data-map-cargo-lots-v109="true" pointerEvents="none">{cargoLots.map(lot=>lot.place==='carried'?<circle key={lot.id} cx={mapActor.x} cy={mapActor.y} r={44*markerScale} fill="none" stroke="#e7c580" strokeWidth={10*markerScale}><title>{`${lot.label} porté avec toi`}</title></circle>:<polygon key={lot.id} data-map-cargo-lot-v109={lot.id} data-placement={lot.place} points={lot.polygon.map(point=>`${point.x},${point.y}`).join(' ')} fill="#dfb961" stroke="#322719" strokeWidth={7*markerScale}><title>{`${lot.label} · ${lot.place==='ground'?'posé au sol':lot.place==='source'?'au poste de départ':'rangé'} · emplacement confirmé`}</title></polygon>)}</g>}
     {activePlan&&planCurrent&&<g data-homeworld-route-map-v98="true" pointerEvents="none">{activePlan.stages.filter(stage=>stage.levelId===selected&&!stage.interiorId).map((stage,index)=><polyline key={index} points={stage.points.map(point=>`${point.x},${point.y}`).join(' ')} fill="none" stroke="#9cfff0" strokeWidth={24*markerScale} strokeLinecap="round" strokeLinejoin="round"><title>{`Itinéraire à pied : ${stage.instruction}`}</title></polyline>)}</g>}
+    {selected===levelId&&apprentice&&<image data-map-training-portrait={apprentice.key} href={trainingSpritePathV214(apprentice.key,'portrait','right')} x={mapActor.x-210*markerScale} y={mapActor.y-580*markerScale} width={420*markerScale} height={510*markerScale} preserveAspectRatio="xMidYMax meet" pointerEvents="none"><title>{apprentice.label}</title></image>}
     {selected===levelId&&<circle cx={mapActor.x} cy={mapActor.y} r={80*markerScale} fill="#fff2cf"><title>{interiorId?'Ta position : dans le bâtiment':'Ta position réelle'}</title></circle>}
    </svg>
    <p style={{fontSize:12}}>Dallage : passages et cours. Bâtiments clairs : lieux visitables, avec leur véritable emprise. Rouge : porte. Brun sombre : façades fermées de décor. Bleu : raccord entre étages. Orange : route régionale. Turquoise : itinéraire suivi. Ambre : lots posés du quai. Gris : chariot et racks. Blanc : ta position.</p>

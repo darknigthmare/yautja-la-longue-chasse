@@ -30,7 +30,7 @@ try{
  const shot=async(name)=>{await page.screenshot({path:path.join(out,name),fullPage:true});report.screenshots.push(name);};
  await page.locator('[data-mobility-garage]').waitFor();
  check('fifty catalogue models',await page.locator('[role=listitem]').count()===50);
- check('purchase gated before permit',await page.getByRole('button',{name:'Confirmer l’achat · 420 marques',exact:true}).isDisabled());
+ check('purchase gated before permit',await page.getByRole('button',{name:'Confirmer l’échange · 420 marques',exact:true}).isDisabled());
  check('legacy save grants no vehicle',!(await stored()).mobilityV1);await shot('garage-desktop.png');
  await page.setViewportSize({width:390,height:844});await shot('garage-mobile.png');
  check('mobile has no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
@@ -61,9 +61,9 @@ try{
  }
  for(const key of held)await page.keyboard.up(key);
  await click('Pause et enregistrer');const completed=(await stored()).mobilityV1.active.course;report.course=completed;
- check('three ordered gates and real cargo return',completed.checkpoint===3&&completed.cargoDelivered);await shot('yard-completed.png');await click('Remiser au garage');
+ check('three ordered gates and real cargo return',completed.checkpoint===3&&completed.cargoDelivered);await shot('yard-completed.png');await click('Remiser au hangar');
  let save=await stored();check('permit awards no property rank or currency',save.mobilityV1.circulationPermit&&save.mobilityV1.owned.length===0&&save.profile.clanMarks===10000&&save.profile.rankId==='blooded');
- await click('Confirmer l’achat · 420 marques');save=await stored();check('purchase debited exactly once',save.profile.clanMarks===9580&&save.mobilityV1.owned.length===1);
+ await click('Confirmer l’échange · 420 marques');save=await stored();check('purchase debited exactly once',save.profile.clanMarks===9580&&save.mobilityV1.owned.length===1);
  check('four upgrade previews show the seven actual derived statistics',await page.locator('[data-upgrade-preview]').count()===4&&await page.locator('[data-upgrade-preview] dt').count()===28);
  await page.setViewportSize({width:390,height:844});check('owned upgrade view has no mobile overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await shot('garage-upgrades-mobile.png');await page.setViewportSize({width:1440,height:1040});
  await click('Installer · 80 marques');save=await stored();check('drive upgrade persisted',save.profile.clanMarks===9500&&save.mobilityV1.owned[0].upgrades.drive===1);

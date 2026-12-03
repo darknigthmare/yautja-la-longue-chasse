@@ -1,3 +1,4 @@
+import ActionGlyphV200 from "./ActionGlyphV200";
 import { PIT_FINISHER_CHOICES_V80, type PitFinisherChoiceV80, type PitFinisherViewV80 } from './systems/pitFinishersV80';
 import styles from './PitFinishersV80.module.css';
 
@@ -18,7 +19,7 @@ export function PitFinisherHudV80({ view, onChoose, onSkip, taunt }: { view: Pit
         data-pit-finisher-choice={index} disabled={view.options.cpuWinner}
         onClick={() => onChoose(index as PitFinisherChoiceV80)}>{index + 1} · {label}</button>)}
         {taunt && <button type="button" data-pit-taunt="finisher-window" disabled={!taunt.available || taunt.active || view.options.cpuWinner}
-          style={{ minHeight: 44 }} onClick={taunt.onRequest}>{taunt.active ? 'Provocation en cours' : `Provocation${taunt.keyLabel ? ` · ${taunt.keyLabel}` : ''}`}</button>}
+          style={{ minHeight: 44 }} onClick={taunt.onRequest}><ActionGlyphV200 action="menacer" />{taunt.active ? 'Provocation en cours' : `Provocation${taunt.keyLabel ? ` · ${taunt.keyLabel}` : ''}`}</button>}
       </div>
       <small aria-hidden="true">{Math.max(0, Math.ceil((view.durationMs - view.elapsedMs) / 1000))} s</small>
     </> : <small>Conclusion du duel en cours.</small>}

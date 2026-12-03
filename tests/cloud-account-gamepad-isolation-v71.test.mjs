@@ -16,6 +16,8 @@ function run(inert) {
     frameId: 0, tick: () => {}, padIdentity: "0:QA pad", state: { armed: true },
     // The hook's unchanged defaults captured by the extracted tick closure.
     confirmButton: 0, backButton: 1,
+    // The account menu does not register a spatial field with the shared hook.
+    fieldRef: { current: undefined },
     freshMenuPadState: () => { resets++; return { armed: false }; },
     menuPadStep: () => ({ state: { armed: true }, direction: null, confirm: false, back: true }),
     rootRef: { current: { closest: () => inert ? {} : null, querySelectorAll: () => [] } },

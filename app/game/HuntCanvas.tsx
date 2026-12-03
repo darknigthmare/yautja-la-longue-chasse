@@ -1,5 +1,6 @@
 "use client";
 
+import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
@@ -40,6 +41,11 @@ import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
 import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
+import { ADULT_HYDRA_ATLAS, adultHydraBileOrigin, adultHydraCue, drawAdultHydra, hydraAttackMotion, type HydraMotionEvent, type HydraSurfaceEvent } from "./systems/adultHydraSprite";
+import { HydraBossSignature, HydraCombatHeads } from "./HydraHeadArchive";
+import { disabledHydraAttacks, hydraAttackAvailable, initialHydraVitals, strikeHydraHead, validHydraVitals, type HydraHead, type HydraVitals } from "./systems/hydraHeads";
+import { HuntFieldEdge, HuntFieldReadout, HuntGlyph, HuntWeaponIcon } from "./HuntFieldHud";
+import { drawSanctumPulse, type SanctumPulse } from "./sanctumPulse";
 import HuntCanopyHudV112 from "./HuntCanopyHudV112";
 import HuntRitualMeterV112 from "./HuntRitualMeterV112";
 import accessStyles from "./HuntAccessibilityV112.module.css";
@@ -220,7 +226,7 @@ import { canReadHeritageFieldMarkerV152, heritageFieldMarkerV152, type HeritageF
 import type { HeritageFieldReadingV152, HeritageFieldRouteV152 } from "./systems/heritageV152";
 import {
   hazardPhaseAt,
-  isHazardActive,
+  isHazardActive, fieldEdgeAtPlayer, type FieldEdgeHazard,
   resolveNearestSafeGroundX,
   safeObjectiveGroundPositions,
   safeCheckpointPositions,
@@ -540,6 +546,10 @@ interface EnemyState extends Vec2 {
   attackCooldown: number;
   telegraph: number;
   pendingAttackId: string | null;
+  hydraHeads?: HydraVitals;
+  hydraMotion?: HydraMotionEvent;
+  hydraSurface?: HydraSurfaceEvent;
+  hydraHitHead?: HydraHead;
   pendingAttackTargetId?: 'hunter' | ExpeditionMemberId;
   restrainedUntil: number;
   hitFlash: number;
@@ -769,6 +779,9 @@ function selectedHandWeapon(
 }
 
 interface AssetBank {
+  huntEffectsV209: HuntEffectSheetsV209;
+  adultHydra?: HTMLImageElement | null;
+  purgeGlyphAtlas?: HTMLImageElement | null;
   houndPortraitV147?: HTMLImageElement | null;
   houndPortraitEntryV147?: HoundCatalogueEntryV147;
   insertionShip?: HTMLImageElement | null;
@@ -780,6 +793,7 @@ interface AssetBank {
   farLake: HTMLImageElement | null;
   hunterBodyFull: HTMLImageElement | null;
   hunterBodyParts: Record<HunterBodyPartId, HTMLImageElement | null>;
+  hunterCoveredHead: HTMLImageElement | null;
   hunterNetParts: Record<HunterBodyPartId, HTMLImageElement | null>;
   hunterDreads: HTMLImageElement | null;
   hunterMask: HTMLImageElement | null;
@@ -849,6 +863,8 @@ interface InputHub {
 }
 
 interface GameState {
+  /** Cosmetic transient only; an impact is never replayed on checkpoint restore. */
+  lastBossHitAtV209?: number;
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
   houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
@@ -940,6 +956,7 @@ interface GameState {
   trophyVictory: TrophyVictoryState | null;
   dropShip: DropShipState | null;
   scanPulse: number;
+  sanctumPulse?: SanctumPulse;
   wristcomp?: WristcompState;
   wristcompTrackPulse?: number;
   message: string;
@@ -1030,6 +1047,7 @@ interface UiSnapshot {
   plasmaLock: HuntPlasmaLock | null;
   plasmaChargeSeconds: number;
   plasmaJammed: boolean;
+  fieldEdge: FieldEdgeHazard | null;
   plasmaCooldownSeconds: number;
   trophyExtraction: number;
   trophyCue: TrophyRitualAction | null;
@@ -1041,6 +1059,7 @@ interface UiSnapshot {
   dropShipPhase: DropShipState["phase"] | null;
   objective: string;
   objectiveDetail: string;
+  objectiveGlyph: ObjectiveGlyphV202 | null;
   honor: number;
   kills: number;
   scans: number;
@@ -1048,6 +1067,8 @@ interface UiSnapshot {
   bossHealth: number;
   bossMaxHealth: number;
   bossPhase: string;
+  hydraHeads: HydraVitals | null;
+  hydraBileIncoming: boolean;
   message: string;
   trophySeconds: number | null;
   elapsed: number;
@@ -1158,6 +1179,7 @@ const EMPTY_UI: UiSnapshot = {
   plasmaLock: null,
   plasmaChargeSeconds: 0,
   plasmaJammed: false,
+  fieldEdge: null,
   plasmaCooldownSeconds: 0,
   trophyExtraction: 0,
   trophyCue: null,
@@ -1168,6 +1190,7 @@ const EMPTY_UI: UiSnapshot = {
   dropShipPhase: null,
   objective: "Initialisation de la chasse",
   objectiveDetail: "Synchronisation du biomask…",
+  objectiveGlyph: null,
   honor: 0,
   kills: 0,
   scans: 0,
@@ -1175,6 +1198,8 @@ const EMPTY_UI: UiSnapshot = {
   bossHealth: 0,
   bossMaxHealth: 1,
   bossPhase: "",
+  hydraHeads: null,
+  hydraBileIncoming: false,
   message: "",
   trophySeconds: null,
   elapsed: 0,
@@ -2066,6 +2091,7 @@ function clonePlayerState(player: PlayerState): PlayerState {
 function cloneEnemyState(enemy: EnemyState): EnemyState {
   return {
     ...enemy,
+    ...(enemy.hydraHeads ? { hydraHeads: { ...enemy.hydraHeads } } : {}),
     hitStunSeconds:
       Number.isFinite(enemy.hitStunSeconds) && enemy.hitStunSeconds > 0
         ? enemy.hitStunSeconds
@@ -2507,6 +2533,9 @@ function deserializeActiveHuntCheckpoint(
           "energyUses", "observationSeconds", "warningSeconds", "fieldSeconds",
         ]))) ||
     !isValidSerializedHuntActor(checkpoint.boss) ||
+    (checkpoint.boss.hydraHeads !== undefined &&
+      (checkpoint.bossMechanics.missionId !== "swamp-hydra" ||
+        !validHydraVitals(checkpoint.boss.hydraHeads, Number(checkpoint.boss.health), Number(checkpoint.boss.maxHealth)))) ||
     (checkpoint.bossMechanics.guardianArenaSeconds !== undefined &&
       (checkpoint.bossMechanics.missionId !== ACHERON_VACUUM_MISSION ||
         !isFiniteJsonNumber(checkpoint.bossMechanics.guardianArenaSeconds) ||
@@ -2794,6 +2823,7 @@ function restoreCheckpoint(
     scanNodes: checkpoint.scanNodes.map((node) => ({ ...node })),
     wristcomp: checkpoint.wristcomp,
     wristcompTrackPulse: 0,
+    sanctumPulse: undefined,
     recoveryNodes: checkpoint.recoveryNodes.map((node) => ({ ...node })),
     purgeConsoleNodes: checkpoint.purgeConsoleNodes.map((node) => ({
       ...node,
@@ -3162,10 +3192,12 @@ function trophyCueLabel(action: TrophyRitualAction): string {
   return "VALIDER";
 }
 
+type ObjectiveGlyphV202 = "traquer" | "scanner" | "eliminer" | "recuperer" | "extraire" | "duel" | "rite";
+
 function currentObjective(
   state: GameState,
   mission: MissionDefinition,
-): { title: string; detail: string } {
+): { title: string; detail: string; glyph: ObjectiveGlyphV202 | null } {
   const scanObjective = objectiveByKind(mission, "scan");
   const huntObjective = objectiveByKind(mission, "hunt");
   const recoverObjective = objectiveByKind(mission, "recover");
@@ -3174,12 +3206,14 @@ function currentObjective(
 
   if (state.phase === "dead") {
     return {
+      glyph: null,
       title: "Chasseur à terre",
       detail: "Réessaie le rite ou transmets un rapport d’échec.",
     };
   }
   if (state.phase === "finished") {
     return {
+      glyph: "extraire",
       title: "Chasse terminée",
       detail: "Le vaisseau récupère le chasseur et son trophée.",
     };
@@ -3193,6 +3227,7 @@ function currentObjective(
     const cue =
       state.trophyRitual.sequence[state.trophyRitual.cueIndex];
     return {
+      glyph: "rite",
       title: `Prélever : ${regularDrop.name}`,
       detail:
         state.trophyRitual.phase === "ready"
@@ -3211,6 +3246,7 @@ function currentObjective(
       (node) => node.recovered,
     ).length;
     return {
+      glyph: "scanner",
       title: "Interrompre la purge du sanctuaire",
       detail: `${Math.ceil(state.bossMechanics.purgeSeconds)} s — ${disabled}/3 consoles neutralisées avec [E].`,
     };
@@ -3222,18 +3258,21 @@ function currentObjective(
     const adaptation = state.bossMechanics.guardianAdaptation;
     if (adaptation && adaptation.warningSeconds > 0) {
       return {
+        glyph: "duel",
         title: "Contre-mesure en préparation",
         detail: `${adaptation.warningSeconds.toFixed(1)} s : brise la ligne de vue, camoufle-toi ou quitte le cercle pour éviter le champ.`,
       };
     }
     if (adaptation && adaptation.fieldSeconds > 0) {
       return {
+        glyph: "duel",
         title: state.energyWeaponsLocked ? "Champ du Gardien : plasma brouillé" : "À l'abri du champ du Gardien",
         detail: `${adaptation.fieldSeconds.toFixed(1)} s restantes. Les armes cinétiques et les lames restent disponibles ; couvert et distance protègent du brouillage.`,
       };
     }
     if (adaptation && adaptation.energyUses > 0) {
       return {
+        glyph: "duel",
         title: `Le Gardien étudie le plasma : ${adaptation.energyUses}/${GUARDIAN_ADAPTATION.energyUsesBeforeWarning}`,
         detail: "Varie tes tirs ou laisse sa mémoire énergétique se dissiper. Trois tirs observés déclenchent une contre-mesure.",
       };
@@ -3242,6 +3281,7 @@ function currentObjective(
   if (state.phase === "tracking") {
     const done = state.scanNodes.filter((node) => node.scanned).length;
     return {
+      glyph: "scanner",
       title: scanObjective?.label ?? "Analyser la zone",
       detail: `${done}/${state.scanNodes.length} signature${
         state.scanNodes.length > 1 ? "s" : ""
@@ -3257,12 +3297,14 @@ function currentObjective(
         (node) => node.recovered,
       ).length;
       return {
+        glyph: "recuperer",
         title: recoverObjective.label,
         detail: `${done}/${state.recoveryNodes.length} — interaction [E] à proximité.`,
       };
     }
     if (huntObjective && !state.completedObjectives.has(huntObjective.id)) {
       return {
+        glyph: "eliminer",
         title: huntObjective.label,
         detail: `${Math.min(state.supportKills, huntObjective.targetCount)}/${
           huntObjective.targetCount
@@ -3270,6 +3312,7 @@ function currentObjective(
       };
     }
     return {
+      glyph: state.boss.active ? "duel" : "traquer",
       title: bossObjective?.label ?? `Traquer ${mission.targetName}`,
       detail: state.boss.active
         ? `${mission.boss.title} — observe les signaux d’attaque.`
@@ -3280,6 +3323,7 @@ function currentObjective(
     const cue = state.trophyRitual?.sequence[state.trophyRitual.cueIndex];
     const ritualReady = state.trophyRitual?.phase === "ready";
     return {
+      glyph: "rite",
       title: `Réclamer : ${mission.trophy.name}`,
       detail:
         state.trophyExtracting && ritualReady && state.trophyRitual
@@ -3291,29 +3335,34 @@ function currentObjective(
   }
   if (state.trophyVictory && !state.trophyVictory.complete) {
     return {
+      glyph: "recuperer",
       title: "Trophée revendiqué",
       detail: "Le chasseur lève sa prise pendant que le vaisseau se place au-dessus de la balise.",
     };
   }
   if (state.dropShip?.phase === "approach") {
     return {
+      glyph: "extraire",
       title: "Vaisseau en approche",
       detail: "Rejoins la balise et attends que le transport se stabilise au-dessus du faisceau.",
     };
   }
   if (state.dropShip?.phase === "boarding") {
     return {
+      glyph: "extraire",
       title: "Hissage en cours",
       detail: "Le faisceau tracteur remonte le chasseur et son trophée vers la soute.",
     };
   }
   if (state.dropShip?.phase === "departure") {
     return {
+      glyph: "extraire",
       title: "Extraction confirmée",
       detail: "La soute est verrouillée. Le vaisseau quitte la zone de chasse.",
     };
   }
   return {
+    glyph: "extraire",
     title: extractObjective?.label ?? "Rejoindre l’extraction",
     detail: "Rejoins le sol au pied de la balise à l’est puis embarque avec [E] lorsque le vaisseau est en stationnaire.",
   };
@@ -3434,6 +3483,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     plasmaLock: state.plasmaLock,
     plasmaChargeSeconds: state.energyWeaponsLocked ? 0 : state.player.weaponChargeSeconds,
     plasmaJammed: state.energyWeaponsLocked,
+    fieldEdge: fieldEdgeAtPlayer(mission.id, state.player, state.player.maskOn, state.world.hazards, state.elapsed),
     plasmaCooldownSeconds: state.player.weaponCooldown,
     climbing: state.player.climbing,
     gearSlots: state.arsenal.slots.map((slot) => ({
@@ -3463,6 +3513,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     dropShipPhase: state.dropShip?.phase ?? null,
     objective: objective.title,
     objectiveDetail: objective.detail,
+    objectiveGlyph: objective.glyph,
     honor: state.honor,
     kills: state.kills,
     scans: state.scans,
@@ -3470,6 +3521,10 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     bossHealth: Math.max(0, state.boss.health),
     bossMaxHealth: state.boss.maxHealth,
     bossPhase: bossPhase?.label ?? "",
+    hydraHeads: mission.id === "swamp-hydra" && state.boss.active
+      ? state.boss.hydraHeads ?? initialHydraVitals(state.boss.health) : null,
+    hydraBileIncoming: mission.id === "swamp-hydra" && state.boss.active && state.boss.alive &&
+      state.boss.pendingAttackId === "hydra-spit" && state.boss.telegraph > 0,
     message: visibleHuntAnnouncementV78(state),
     trophySeconds,
     elapsed: state.elapsed,
@@ -4108,17 +4163,19 @@ function drawAtomicBodyPart(
   frame: HunterRigFrame,
   appearance: HunterAppearance,
   partId: HunterBodyPartId,
+  coveredHead?: HTMLImageElement | null,
 ): void {
   const boneId = HUNTER_BODY_PART_BONES[partId];
+  const source = coveredHead ?? assets.hunterBodyParts[partId];
   drawRegisteredLayer(
     context,
-    assets.hunterBodyParts[partId],
+    source,
     frame,
     boneId,
     { filter: hunterBodyPartColorV62(appearance.bodyMorphId, partId, bodyFilter(appearance)), placement: hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), clip: hunterBodyPartClipV62(appearance.bodyMorphId, partId), chromatics: { appearance, channel: "skin", piece: "skin" },
       decalZone:partId==="head"?"face":partId==="torso"?"body":undefined },
   );
-  drawSkinPatternV146(context, assets.hunterBodyParts[partId], frame, boneId, appearance,
+  drawSkinPatternV146(context, source, frame, boneId, appearance,
     hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), hunterBodyPartClipV62(appearance.bodyMorphId, partId));
   if (!hunterBodyPartHasNet(appearance.bodyMorphId, partId)) return;
   drawRegisteredLayer(
@@ -4578,7 +4635,8 @@ function drawHunterLayered(
   for (const plate of frontLegPlates) drawRegisteredLayer(context, plate.image, frame, plate.bone, plate.options);
 
   if (atomicBodyReady) {
-    drawAtomicBodyPart(context, assets, frame, appearance, "head");
+    drawAtomicBodyPart(context, assets, frame, appearance, "head",
+      player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
     }
@@ -4700,7 +4758,7 @@ function drawHunterLayered(
       frame,
       "head",
       {
-        placement: hunterMaskRigPlacement(appearance.biomaskId),
+        placement: hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId),
         chromatics: {
           appearance: { ...appearance,
             chromaticsV113: maskChromaticsForAppearanceV131(appearance) },
@@ -4712,14 +4770,14 @@ function drawHunterLayered(
     );
   }
   // V146 earned marks: skin marks always, biomask marks only on the worn mask.
-  drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle"));
+  drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId));
   if (player.maskOn && appearance.biomaskId) {
-    drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId));
+    drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId));
     if (assets.hunterMask) {
       context.save();
       context.fillStyle = hunterLaserHex(appearance);
       context.globalAlpha *= player.aiming ? 0.92 : 0.64;
-      for (const port of hunterLaserEmitter(frame, appearance.biomaskId)) {
+      for (const port of hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId)) {
         context.beginPath();
         context.arc(port.x, port.y, 1.2, 0, Math.PI * 2);
         context.fill();
@@ -4778,7 +4836,7 @@ function drawAimAssist(
   context.save();
   if (player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
     const frame = solvePlayerRigFrame(state, player, activeWeaponId === "yautja-bow" ? player.aimAngle : undefined);
-    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId), target);
+    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId), target);
     context.strokeStyle = color;
     context.fillStyle = color;
     context.lineWidth = 1.25;
@@ -5579,6 +5637,17 @@ function renderGame(
   if (mission.id === PILOT_MISSION_ID) drawPilotBackdrop(context, cameraX);
   if (mission.id === ICE_MISSION_ID) drawIceRegionBackdrop(context, cameraX, assets.iceRegionTextures);
 
+  if (!reducedMotion) {
+    // Keep scattered motes attached to the landscape as the camera travels.
+    const spacing = 380;
+    const first = Math.floor(cameraX / spacing);
+    for (let i = first; i <= Math.ceil((cameraX + VIEW_WIDTH) / spacing); i++) {
+      const cycle = (state.elapsed * 0.55 + i * 0.27) % 1;
+      drawHuntEffectV209(context, assets.huntEffectsV209.ambiance, cycle,
+        (i + 0.5) * spacing, state.world.floorY - 115 - (i % 3) * 48, 210, 0.42);
+    }
+  }
+
   // World geometry and mission markers.
   context.fillStyle = palette.ground;
   context.fillRect(
@@ -5964,11 +6033,10 @@ function renderGame(
     context.restore();
   }
 
-  const purgeActive =
-    state.bossMechanics.missionId === "volcano-bad-blood" &&
-    state.bossMechanics.purgeSeconds !== null &&
-    !state.bossMechanics.purgeResolved;
-  if (purgeActive) {
+  const purgeSeconds = state.bossMechanics.missionId === "volcano-bad-blood" && !state.bossMechanics.purgeResolved
+    ? state.bossMechanics.purgeSeconds
+    : null;
+  if (purgeSeconds !== null) {
     for (const consoleNode of state.purgeConsoleNodes) {
       context.save();
       context.translate(consoleNode.x, consoleNode.y);
@@ -5985,6 +6053,19 @@ function renderGame(
       );
       context.fillStyle = consoleNode.recovered ? "#79c99b" : "#ff594a";
       context.fillRect(-12, -22, 24, 6);
+      if (!consoleNode.recovered) {
+        const seconds = String(Math.max(0, Math.ceil(purgeSeconds))).padStart(2, "0");
+        if (assets.purgeGlyphAtlas) {
+          for (let index = 0; index < seconds.length; index++) {
+            context.drawImage(assets.purgeGlyphAtlas, Number(seconds[index]) * 52, 0, 52, 88,
+              index * 11 - seconds.length * 5.5, -13, 11, 20);
+          }
+        } else {
+          context.font = "700 13px monospace";
+          context.textAlign = "center";
+          context.fillText(seconds, 0, 2);
+        }
+      }
       context.font = "700 11px system-ui, sans-serif";
       context.textAlign = "center";
       context.fillText(
@@ -6019,6 +6100,9 @@ function renderGame(
   }
 
   if (state.phase === "extraction") {
+    drawHuntEffectV209(context, assets.huntEffectsV209.extraction,
+      reducedMotion ? 0.5 : (state.elapsed * 0.8) % 1,
+      state.world.extraction.x, state.world.floorY - 78, 156, reducedMotion ? 0.28 : 0.62);
     drawDropShipExtraction(context, state, mission, palette, assets);
   }
 
@@ -6027,8 +6111,11 @@ function renderGame(
     (state.phase === "trophy" || state.phase === "extraction")
   ) {
     const corpseImage = bossSprite(mission, assets);
-    if (corpseImage) {
-      const corpseAlpha = state.phase === "trophy" ? 0.82 : 0.48;
+    const corpseAlpha = state.phase === "trophy" ? 0.82 : 0.48;
+    if (mission.id === "swamp-hydra" && assets.adultHydra) {
+      drawAdultHydra(context, assets.adultHydra, state.boss, state.elapsed,
+        adultHydraCue(state.boss, state.elapsed, 0, state.bossDefeatedAt), corpseAlpha, reducedMotion);
+    } else if (corpseImage) {
       if (ecologyV8EnemyForId(state.boss.archetype)) {
         drawEnemySheetFrame(
           context,
@@ -6058,6 +6145,15 @@ function renderGame(
         );
         context.restore();
       }
+    }
+  }
+
+  if (!reducedMotion && state.bossDefeatedAt !== null) {
+    const age = state.elapsed - state.bossDefeatedAt;
+    if (age >= 0 && age < 0.85) {
+      drawHuntEffectV209(context, assets.huntEffectsV209["mort-boss"], age / 0.85,
+        state.boss.x + state.boss.width / 2, state.boss.y + state.boss.height / 2,
+        Math.max(120, state.boss.height * 1.7), 0.85);
     }
   }
 
@@ -6180,7 +6276,12 @@ function renderGame(
     const alpha =
       telegraphAlpha *
       (enemy.boss ? Math.max(0.18, state.bossThermalVisibility) : 1);
-    if (image && sheetImage) {
+    if (enemy.boss && mission.id === "swamp-hydra" && assets.adultHydra) {
+      const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
+      const cue = adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt);
+      drawAdultHydra(context, assets.adultHydra, enemy, state.elapsed, cue,
+        Math.max(0.18, state.bossThermalVisibility), reducedMotion);
+    } else if (image && sheetImage) {
       drawEnemySheetFrame(
         context,
         image,
@@ -6214,6 +6315,25 @@ function renderGame(
         enemy.facing,
       );
     }
+    if (enemy.boss && enemy.alive) {
+      const centerX = enemy.x + enemy.width / 2;
+      const centerY = enemy.y + enemy.height / 2;
+      const size = Math.max(95, enemy.height * 1.4);
+      if (enemy.telegraph > 0) {
+        const attack = mission.boss.attacks.find(entry => entry.id === enemy.pendingAttackId);
+        const duration = Math.max(0.12, (attack?.telegraphMs ?? 750) / 1000);
+        drawHuntEffectV209(context, assets.huntEffectsV209["annonce-attaque"],
+          reducedMotion ? 0.65 : 1 - enemy.telegraph / duration, centerX, centerY, size, 0.6 * alpha);
+      }
+      if (!reducedMotion && state.lastBossHitAtV209 !== undefined) {
+        const age = state.elapsed - state.lastBossHitAtV209;
+        if (age >= 0 && age < 0.32) {
+          drawHuntEffectV209(context, assets.huntEffectsV209.impact, age / 0.32,
+            centerX, centerY, size * 0.8, 0.78 * alpha);
+        }
+      }
+    }
+
     const decoy = enemy.boss ? state.bossMechanics.audioDecoy : undefined;
     if (enemy.alive && decoy?.target && decoy.untilSeconds > state.elapsed) {
       context.save();
@@ -6509,6 +6629,7 @@ function renderGame(
     );
     context.stroke();
   }
+  if (state.sanctumPulse) drawSanctumPulse(context, state.sanctumPulse, state.elapsed, reducedMotion);
   if (state.wristcompTrackPulse) {
     const survey = WRISTCOMP_SCAN.tracks;
     const radius = reducedMotion ? survey.range : (1 - state.wristcompTrackPulse / survey.pulseSeconds) * survey.range;
@@ -7525,6 +7646,14 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
   }
 }
 
+function targetHydraHead(state: GameState, mission: MissionDefinition, head: HydraHead): boolean {
+  if (mission.id !== "swamp-hydra" || state.paused || state.player.health <= 0 || !state.boss.active || !state.boss.alive) return false;
+  const heads = state.boss.hydraHeads ?? initialHydraVitals(state.boss.health);
+  if (!heads[head]) return false;
+  state.boss.hydraHeads = { ...heads, target: head };
+  return true;
+}
+
 function damageEnemy(
   state: GameState,
   mission: MissionDefinition,
@@ -7536,7 +7665,20 @@ function damageEnemy(
   const appliedAmount =
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
   enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source);
-  enemy.health -= appliedAmount;
+  if (enemy.boss && mission.id === "swamp-hydra") {
+    const previousHeads = enemy.hydraHeads ?? initialHydraVitals(enemy.health);
+    enemy.hydraHitHead = previousHeads.target;
+    const heads = strikeHydraHead(previousHeads, appliedAmount);
+    enemy.hydraHeads = heads;
+    enemy.health = heads.morsure + heads.feinte + heads.bile;
+    if (enemy.pendingAttackId && !hydraAttackAvailable(heads, enemy.pendingAttackId)) {
+      enemy.pendingAttackId = null;
+      enemy.telegraph = 0;
+    }
+  } else {
+    enemy.health -= appliedAmount;
+  }
+  if (enemy.boss && appliedAmount > 0) state.lastBossHitAtV209 = state.elapsed;
   enemy.hitFlash = 0.12;
   spawnGore(state, enemy, "hit");
 
@@ -8862,6 +9004,7 @@ function updateObjectiveFlow(
   );
   if (supportReady && !waveSpawnsPending && !state.boss.active) {
     state.boss.active = true;
+    if (mission.id === "swamp-hydra") state.boss.hydraSurface = { kind: "emergence", at: state.elapsed };
     announce(
       state,
       `Cible Apex détectée : ${mission.boss.name}.`,
@@ -9705,9 +9848,10 @@ function fireHostileProjectile(
   source: "enemy" | "boss",
   vertical = 0,
   target: Vec2 = { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height * 0.4 },
+  origin?: Vec2,
 ): void {
-  const originX = enemy.x + enemy.width / 2;
-  const originY = enemy.y + enemy.height * 0.35;
+  const originX = origin?.x ?? enemy.x + enemy.width / 2;
+  const originY = origin?.y ?? enemy.y + enemy.height * 0.35;
   const targetX = target.x;
   const targetY = target.y;
   const angle = Math.atan2(targetY - originY, targetX - originX);
@@ -10248,6 +10392,7 @@ function executeBossAttack(
   const player = state.player;
   const attack = mission.boss.attacks.find((entry) => entry.id === attackId);
   if (!attack) return;
+  if (mission.id === "swamp-hydra") boss.hydraMotion = hydraAttackMotion(attackId, state.elapsed);
   const difficultyDef = DIFFICULTY_BY_ID[difficulty];
   const bossCenter = {
     x: boss.x + boss.width / 2,
@@ -10329,7 +10474,7 @@ function executeBossAttack(
       damage,
       attack.behavior === "disc" ? 720 : 650,
       attack.behavior === "plasma" ? "#ff4838" : mission.boss.color,
-      "boss",
+      "boss", 0, undefined, attackId === "hydra-spit" ? adultHydraBileOrigin(boss, state.elapsed) : undefined,
     );
   }
 }
@@ -10513,6 +10658,7 @@ function updateBoss(
     deltaSeconds: delta,
     elapsedSeconds: state.elapsed,
     healthRatio: boss.health / boss.maxHealth,
+    disabledHydraAttacks: boss.hydraHeads ? disabledHydraAttacks(boss.hydraHeads) : undefined,
     distanceToPlayer: distance(bossCenter, playerCenter),
     lineOfSight:
       !guardianContactLost &&
@@ -10605,6 +10751,9 @@ function updateBoss(
         }
         break;
       case "energy-lock":
+        if (mission.id === "volcano-bad-blood" && effect.id === "sanctum-pulse") {
+          state.sanctumPulse = { x: boss.x + boss.width / 2, y: boss.y + boss.height / 2, startedAt: state.elapsed };
+        }
         announce(
           state,
           "Impulsion du sanctuaire : armes énergétiques verrouillées.",
@@ -10671,6 +10820,7 @@ function updateBoss(
         hurtPlayer(state, player.maxHealth * 2, mission);
         break;
       case "hydra-tidal-surge": {
+        boss.hydraSurface = { kind: "maree", at: state.elapsed };
         if (
           Math.abs(playerCenter.y - bossCenter.y) >= 205 ||
           bossCoverOcclusion >= 0.8
@@ -11889,6 +12039,7 @@ export default function HuntCanvas({
   const requestSuspendRef = useRef<() => void>(() => undefined);
   const ritualAssistRefV112 = useRef<(event:RitualAssistEventV112|"abort")=>void>(()=>undefined);
   const fieldPackActionRefV112=useRef<(action:"drop"|"take",id:string)=>void>(()=>undefined);
+  const hydraTargetRef = useRef<(head: HydraHead) => void>(() => undefined);
   const companionCommandRef = useRef<(id: ExpeditionMemberId, command: HuntCompanionCommand) => void>(() => undefined);
   const podCommandRef = useRef<() => void>(() => undefined);
   const wristcompPinRef = useRef<(id: string | null) => void>(() => undefined);
@@ -12157,6 +12308,8 @@ export default function HuntCanvas({
     let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     const assets: AssetBank = {
+      huntEffectsV209: {},
+      hunterCoveredHead: null,
       background: null,
       farLake: null,
       hunterBodyFull: null,
@@ -12275,6 +12428,7 @@ export default function HuntCanvas({
         }),
       );
     };
+    queueHuntEffectsV209(mission.id, assets.huntEffectsV209, queueImage);
     const environmentPropLoads = new Map<string, Promise<void>>();
     const worldScreenLayout = worldScreensFor(mission.id);
     let lastEnvironmentPreloadScreenId = "";
@@ -12309,6 +12463,9 @@ export default function HuntCanvas({
       }
     };
     preloadEnvironmentAroundScreen(game.worldScreenId);
+    if (mission.id === "volcano-bad-blood") {
+      queueImage("/game/interface/v208/campaign-signals/chiffres-purge.webp", image => { assets.purgeGlyphAtlas = image; });
+    }
     if (mission.id === "volcano-bad-blood" && CINDER_FALLEN_HUNTER_MARKER_V19) {
       const { runtimeUrl } = CINDER_FALLEN_HUNTER_MARKER_V19;
       queueImage(runtimeUrl, (image) => { assets.environmentProps[runtimeUrl] = image; });
@@ -12346,6 +12503,13 @@ export default function HuntCanvas({
       );
     }
 
+    function queueCoveredHead(look: HunterAppearance, bank: AssetBank) {
+      if (!look.biomaskId) return;
+      const open = hunterBodyPartPath(look.bodyMorphId, "head", look.headStyleId);
+      const covered = hunterBodyPartPath(look.bodyMorphId, "head", look.headStyleId, look.biomaskId);
+      if (covered !== open) queueImage(covered, image => { bank.hunterCoveredHead = image; });
+    }
+    queueCoveredHead(appearance, assets);
     queueImage(hunterBodyFullPath(appearance.bodyMorphId), (image) => {
       assets.hunterBodyFull = image;
     });
@@ -12392,10 +12556,11 @@ export default function HuntCanvas({
     assets.insertionCompanions = {};
     for (const member of game.insertion.companions) {
       const look = expeditionMemberAppearance(member.id), kit = expeditionMemberLoadout(member.id);
-      const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterMask: null, hunterDreads: null,
+      const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterCoveredHead: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
         hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null } };
       assets.insertionCompanions[member.id] = { appearance: look, loadout: kit, assets: bank };
+      queueCoveredHead(look, bank);
       queueImage(hunterBodyFullPath(look.bodyMorphId), image => { bank.hunterBodyFull = image; });
       for (const partId of HUNTER_BODY_PART_IDS) {
         queueImage(hunterBodyPartPath(look.bodyMorphId, partId, look.headStyleId), image => { bank.hunterBodyParts[partId] = image; });
@@ -12652,6 +12817,9 @@ export default function HuntCanvas({
         .slice(0, plannedRegularSpawns)
         .map((enemy) => enemy.id),
     );
+    if (mission.id === "swamp-hydra") {
+      queueImage(ADULT_HYDRA_ATLAS, image => { assets.adultHydra = image; });
+    }
     const v8BossAssetId = ECOLOGY_V8_BOSS_ENEMY_IDS[mission.id];
     if (v8BossAssetId) ecologyAssetIds.add(v8BossAssetId);
     for (const enemyId of ecologyAssetIds) {
@@ -12786,6 +12954,11 @@ export default function HuntCanvas({
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastObservedPaused = true;
       emitPersistence(suspendHuntRef.current);
+    };
+    hydraTargetRef.current = head => {
+      if (openingActive || !targetHydraHead(game, mission, head)) return;
+      setUi(snapshot(game, mission));
+      canvas.focus({ preventScroll: true });
     };
     companionCommandRef.current = (id, command) => {
       if (openingActive || !commandHuntCompanion(game, id, command)) return;
@@ -13100,6 +13273,7 @@ export default function HuntCanvas({
       reportFailureRef.current = () => undefined;
       requestAbortRef.current = () => undefined;
       requestSuspendRef.current = () => undefined;
+      hydraTargetRef.current = () => undefined;
       pauseForHostRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
       podCommandRef.current = () => undefined;
@@ -13285,6 +13459,7 @@ export default function HuntCanvas({
       data-screen-focus
       tabIndex={-1}
       aria-label={`Mission ${mission.title} sur ${mission.planetName}`}
+      data-hunt-hud={activeAccessibility.hudStyle ?? "biomask"}
       data-hunt-insertion-method={ui.insertion.method}
       data-hunt-insertion-team={ui.insertion.team}
       data-hunt-insertion-run-id={ui.insertion.runId}
@@ -13305,7 +13480,7 @@ export default function HuntCanvas({
       } as CSSProperties}
     >
       {/* Bloc : statut de mission et ressources du biomask. */}
-      <header className="hunt-top-bar" style={styles.topBar}>
+      <header className={`hunt-top-bar ${presentationStyles.fieldHeader}`} style={styles.topBar}>
         <div style={styles.identity}>
           <span style={{ ...styles.phaseTag, color: mission.palette.accent }}>
             {phaseLabel}
@@ -13322,18 +13497,21 @@ export default function HuntCanvas({
         >
           <ResourceMeter
             label="Intégrité"
+            glyph="integrity"
             value={ui.health}
             maximum={ui.maxHealth}
             color={mission.palette.danger}
           />
           <ResourceMeter
             label="Endurance"
+            glyph="endurance"
             value={ui.stamina}
             maximum={ui.maxStamina}
             color="#e4cf84"
           />
           <ResourceMeter
             label="Énergie"
+            glyph="energy"
             value={ui.energy}
             maximum={ui.maxEnergy}
             color={mission.palette.accent}
@@ -13351,11 +13529,15 @@ export default function HuntCanvas({
         </button>
       </header>
 
+      <HuntFieldReadout classic={activeAccessibility.hudStyle === "classic"} maskOn={ui.maskOn}
+        maskId={appearance.biomaskId} cloaked={ui.cloaked} clock={formatTime(ui.elapsed)}
+        missionId={mission.id} playerX={ui.playerX} visits={ui.visitedScreenIds} pin={ui.wristcomp.pin} />
+
       {treatment && <section aria-label="Backpack Medicomp" data-hunt-medicomp-phase={treatment.phase}
         data-hunt-medicomp-interrupted={treatment.interrupted} data-hunt-medicomp-charges={ui.medicomps}
         className={presentationStyles.fieldLoadV112}>
         <div role="status" aria-atomic="true">
-          <strong>{treatment.interrupted ? "Soin interrompu" : treatment.phase === "preparation" ? "Préparation du Medicomp" : "Application du Medicomp"}</strong>
+          <HuntGlyph name="medicomp" /> <strong>{treatment.interrupted ? "Soin interrompu" : treatment.phase === "preparation" ? "Préparation du Medicomp" : "Application du Medicomp"}</strong>
           {" · "}{treatment.phase === "preparation" ? "Charge intacte" : "Dose engagée"}
           {" · "}{ui.medicomps} {ui.medicomps === 1 ? "charge restante" : "charges restantes"}
         </div>
@@ -13417,7 +13599,10 @@ export default function HuntCanvas({
       {/* Bloc : objectif courant annoncé aux lecteurs d’écran. */}
       <div style={styles.objectiveBar}>
         <div aria-live="polite" aria-atomic="true">
-          <span style={styles.objectiveKicker}>OBJECTIF ACTIF</span>
+          <span style={styles.objectiveKicker}>{ui.objectiveGlyph && <span aria-hidden="true" style={{
+            display: "inline-block", width: 22, height: 22, marginRight: 6, verticalAlign: "middle",
+            background: `url(/game/hud/v202/objective-${ui.objectiveGlyph}.webp) center / contain no-repeat`,
+          }} />}OBJECTIF ACTIF</span>
           <strong style={styles.objectiveTitle}>{ui.objective}</strong>
           <span style={styles.objectiveDetail}>{missionActionTextV78(ui.objectiveDetail, {
             scan: `${controlActionShortcut("hunt.scan", activeBindings)} / LB`,
@@ -13425,7 +13610,7 @@ export default function HuntCanvas({
           })}</span>
           {mission.id === ACHERON_VACUUM_MISSION && (
             <span style={styles.objectiveDetail} data-acheron-signal={ui.acheronSignal ?? "clear"}>
-              {ui.acheronSignal ? ACHERON_SIGNAL_LABELS[ui.acheronSignal]
+              <HuntGlyph name={`sentinel-${ui.acheronSignal ?? "clear"}`} /> {ui.acheronSignal ? ACHERON_SIGNAL_LABELS[ui.acheronSignal]
                 : "Vide d’Achéron · le sol transmet les appuis ; le scan et le plasma révèlent ta signature."}
             </span>
           )}
@@ -13469,10 +13654,14 @@ export default function HuntCanvas({
 
       {ui.bossName ? (
         <div style={styles.bossBar} aria-label={`Cible Apex ${ui.bossName}`}>
-          <div style={styles.bossLabels}>
-            <strong>{ui.bossName}</strong>
-            <span>{ui.bossPhase}</span>
-          </div>
+          {mission.id === "swamp-hydra" ? (
+            <HydraBossSignature name={ui.bossName} phase={ui.bossPhase} bileIncoming={ui.hydraBileIncoming} />
+          ) : (
+            <div style={styles.bossLabels}>
+              <strong>{ui.bossName}</strong>
+              <span>{ui.bossPhase}</span>
+            </div>
+          )}
           <meter
             min={0}
             max={ui.bossMaxHealth}
@@ -13480,12 +13669,15 @@ export default function HuntCanvas({
             aria-label={`Santé de ${ui.bossName}`}
             style={{ ...styles.meter, accentColor: mission.palette.danger }}
           />
+          {ui.hydraHeads && <HydraCombatHeads vitals={ui.hydraHeads} maximum={ui.bossMaxHealth}
+            onTarget={head => hydraTargetRef.current(head)} />}
         </div>
       ) : null}
 
       {/* Bloc : scène Canvas. Toute action reste doublée par un bouton DOM. */}
       <div style={styles.canvasFrame}>
         {firstHuntGuideEnabled && assetsReady && !missionOpeningOpen && !ui.paused && openingHint && <FirstHuntGuide hint={openingHint} bindings={activeBindings} collapsed={openingGuideCollapsed} onToggle={() => setOpeningGuideCollapsed(value => !value)} onReturnToPlay={() => canvasRef.current?.focus()} />}
+        <div style={{ position: "relative", width: styles.canvas.width, margin: "0 auto" }}>
         <canvas
           ref={canvasRef}
           className="hunt-canvas"
@@ -13515,6 +13707,7 @@ export default function HuntCanvas({
           onContextMenu={(event) => event.preventDefault()}
           style={{
             ...styles.canvas,
+            width: "100%",
             filter: highContrastVision
               ? "contrast(1.38) saturate(1.26) brightness(1.06)"
               : undefined,
@@ -13526,6 +13719,9 @@ export default function HuntCanvas({
           {" "}{controlActionShortcut("hunt.melee", activeBindings)} pour les lames.
           Les directions et la visée combinées aux lames déclenchent les techniques avancées.
         </canvas>
+        {ui.fieldEdge && assetsReady && !missionOpeningOpen && !huntDialogOpen &&
+          ui.phase !== "dead" && ui.phase !== "finished" && <HuntFieldEdge kind={ui.fieldEdge} highContrast={highContrastVision} />}
+        </div>
 
         {!assetsReady ? (
           <div style={styles.loading} role="status" aria-live="polite">
@@ -13554,7 +13750,7 @@ export default function HuntCanvas({
                   RITE {ui.trophyCueIndex + 1}/{ui.trophyCueCount} · ERREURS {ui.trophyMistakes}/{TROPHY_RITUAL_TIMING.maximumMistakes}
                 </span>
                 <strong className={activeAccessibility.largeGlyphs?accessStyles.glyph:undefined} style={{...styles.trophyCueLabel,fontSize:activeAccessibility.largeGlyphs?"clamp(22px, 4vw, 32px)":18}} aria-live="polite" aria-atomic="true">
-                  {ui.trophyCue==="left"?"← ":ui.trophyCue==="right"?"→ ":ui.trophyCue==="melee"?"✦ ":"◆ "}{trophyCueLabel(ui.trophyCue)}
+                  <HuntGlyph name={`rite-${ui.trophyCue}`} size={activeAccessibility.largeGlyphs ? 32 : 22} /> {trophyCueLabel(ui.trophyCue)}
                 </strong>
                 <span className={accessStyles.ritualHelp}>{activeAccessibility.ritualTiming==="unlimited"?"Sans limite par glyphe":activeAccessibility.ritualTiming==="generous"?"Fenêtre large · 0,36–1,68 s":"Fenêtre · 0,18–0,84 s"}. {activeAccessibility.ritualConfirm==="hold"?"Maintenir 0,35 s pour ce geste.":activeAccessibility.ritualConfirm==="toggle"?"Un appui arme ce geste ; le suivant le désarme.":"Appuyer dans la fenêtre ou utiliser la touche du glyphe."}</span>
                 <button type="button" className={accessStyles.confirm} disabled={ui.paused} aria-pressed={activeAccessibility.ritualConfirm==="toggle"?ui.trophyAssistArmedV112:undefined}
@@ -13726,7 +13922,7 @@ export default function HuntCanvas({
         ui.phase !== "dead" && ui.phase !== "finished" && (
           <div style={styles.plasmaReadout} role="group" aria-label="Visée du Plasmacaster"
             data-plasma-targeting={plasmaTargeting} data-plasma-target={ui.plasmaJammed ? undefined : ui.plasmaLock?.targetId}>
-            <strong role="status">{plasmaTargetingLabel}</strong>
+            <strong role="status"><HuntGlyph name={`target-${plasmaTargeting}`} /> {plasmaTargetingLabel}</strong>
             {!ui.plasmaJammed && <>
               <label>
                 Charge {Math.round(plasmaShot.chargeRatio * 100)} %
@@ -13807,6 +14003,7 @@ export default function HuntCanvas({
             onPress={() => pressAction("melee")}
           />
           <ActionButton
+            weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weapon.id)}
             label={weapon.id === "smart-disc" && ui.smartDiscFlight === "outbound"
               ? "Rappeler le disque" : `${weapon.shortName}${ui.ammo >= 0 ? ` · ${ui.ammo}` : ""}`}
             shortcut={controlActionShortcut("hunt.weaponPrimary", activeBindings)}
@@ -13830,6 +14027,7 @@ export default function HuntCanvas({
           {loadout.weaponIds.map((weaponId, index) => (
             <ActionButton
               key={`${weaponId}-${index}`}
+              weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weaponId)}
               label={`Arme ${index + 1} · ${WEAPON_BY_ID[weaponId].shortName}`}
               shortcut={controlActionShortcut(
                 index === 0
@@ -13961,6 +14159,7 @@ function HuntViewportDialogV79({ children }: { children: ReactNode }) {
 }
 
 function ResourceMeter({
+  glyph,
   label,
   value,
   maximum,
@@ -13970,14 +14169,15 @@ function ResourceMeter({
   value: number;
   maximum: number;
   color: string;
+  glyph: "integrity" | "endurance" | "energy";
 }) {
   return (
     <label style={styles.resource}>
       <span style={styles.resourceLabel}>
-        {label}
+        <span className={presentationStyles.resourceIdentity}><HuntGlyph name={glyph} size={16} />{label}</span>
         <span>{Math.ceil(value)}/{Math.ceil(maximum)}</span>
       </span>
-      <meter
+      <meter className={presentationStyles.fieldMeter}
         min={0}
         max={maximum}
         value={value}
@@ -13988,7 +14188,13 @@ function ResourceMeter({
   );
 }
 
+function sanctuaryWeapon(missionId: MissionDefinition["id"], jammed: boolean, weaponId: WeaponId) {
+  if (missionId !== "volcano-bad-blood") return undefined;
+  return { id: weaponId, shotLocked: jammed && WEAPON_BY_ID[weaponId].energyCost > 0 };
+}
+
 function ActionButton({
+  weaponIcon,
   label,
   shortcut,
   active = false,
@@ -13999,23 +14205,27 @@ function ActionButton({
   shortcut: string;
   active?: boolean;
   disabled?: boolean;
+  weaponIcon?: { id: WeaponId; shotLocked: boolean };
   onPress(): void;
 }) {
   return (
     <button
       type="button"
       className={presentationStyles.actionButton}
+      data-weapon-control={weaponIcon ? true : undefined}
       onClick={onPress}
       disabled={disabled}
       style={{
         ...styles.actionButton,
+        ...(weaponIcon ? { display: "grid", gridTemplateColumns: "auto minmax(0,1fr)", gap: "3px 6px", textAlign: "left" as const } : null),
         ...(active ? styles.actionButtonActive : null),
         ...(disabled ? styles.actionButtonDisabled : null),
       }}
       aria-pressed={active || undefined}
-      aria-label={`${label}, raccourci ${shortcut}`}
+      aria-label={`${label}${weaponIcon?.shotLocked ? ", lancement brouillé" : ""}, raccourci ${shortcut}`}
     >
-      <span>{label}</span>
+      {weaponIcon && <HuntWeaponIcon {...weaponIcon} />}
+      <span>{label}{weaponIcon?.shotLocked && <small className={presentationStyles.shotLocked}>Lancement brouillé</small>}</span>
       <kbd style={styles.kbd}>{shortcut}</kbd>
     </button>
   );
@@ -14146,35 +14356,41 @@ const styles: Record<string, CSSProperties> = {
     fontSize: 18,
     cursor: "pointer",
   },
+  // V202 — lecture du masque : bandeau translucide aux coins taillés, glyphes rouges du tri-laser,
+  // la scène reste visible derrière ; le détail reste lisible mais compact.
   objectiveBar: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
     gap: 20,
-    minHeight: 62,
-    padding: "9px 14px",
-    background: "#08110ff2",
-    borderInline: "1px solid #7ab79e44",
-    borderTop: "1px solid #7ab79e24",
+    minHeight: 54,
+    padding: "7px 16px",
+    background: "linear-gradient(90deg, #050b0ee6, #050b0ea6 60%, #050b0e66)",
+    borderTop: "1px solid #e4472f66",
+    clipPath: "polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px))",
+    boxShadow: "inset 3px 0 0 #e4472f",
   },
   objectiveKicker: {
     display: "block",
     marginBottom: 2,
-    color: "var(--hunt-accent)",
+    color: "#ff8a6a",
     fontSize: 9,
     fontWeight: 900,
-    letterSpacing: "0.18em",
+    letterSpacing: "0.22em",
+    textShadow: "0 0 6px #e4472f88",
   },
   objectiveTitle: {
     display: "block",
-    fontSize: 14,
-    letterSpacing: "0.03em",
+    fontSize: 15,
+    letterSpacing: "0.05em",
+    textTransform: "uppercase",
+    color: "#ffe3cf",
   },
   objectiveDetail: {
     display: "block",
-    maxWidth: 720,
+    maxWidth: 680,
     marginTop: 2,
-    color: "#9eb2aa",
+    color: "#c8b8a6",
     fontSize: 11,
     lineHeight: 1.35,
   },

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs><linearGradient id="trace" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#f6ffdb"/><stop offset=".48" stop-color="#b8d8ca"/><stop offset="1" stop-color="#b8d8ca"/></linearGradient><path id="sign" d="M9 43l16-24 7 10 8-16 16 30Z M18 36l7-10 6 10 M38 28l4-7 7 15 M13 49h39"/></defs>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#sign" stroke="#182524" stroke-width="6"/><use xlink:href="#sign" stroke="#47685d" stroke-width="4.2"/><use xlink:href="#sign" stroke="url(#trace)" stroke-width="2.7"/></g>
+</svg>

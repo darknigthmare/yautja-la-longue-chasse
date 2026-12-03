@@ -43,6 +43,7 @@ jobs:
             /app/
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
             /tests/
             /scripts/
             /build/
@@ -226,6 +227,7 @@ jobs:
             /app/
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
             /tests/
             /scripts/
             /build/
@@ -303,6 +305,7 @@ jobs:
       - name: Checkout bounded source and hunting evidence
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 3
           sparse-checkout-cone-mode: false
@@ -312,6 +315,8 @@ jobs:
             /app/
             /tests/
             /scripts/
+            /production/RUNTIME_REPLACEMENTS_20261203.json
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
             /build/
             /.openai/hosting.json
             /docs/hunt-mechanics-v111.json
@@ -331,6 +336,9 @@ jobs:
       - name: Install locked dependencies without lifecycle scripts
         id: dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Materialize exact current native source bytes before mounted browser controls
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node scripts/materialize-bible-runtime-20261203.mjs
       - name: Existing native React and hunting input browser qualification
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node scripts/qa-hunt-mechanics-browser-v112.mjs

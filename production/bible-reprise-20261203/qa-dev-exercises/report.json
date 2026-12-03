@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "forge-deux-armes-deux-paliers",
+    "smart-disc-et-equipement-de-terrain",
+    "apparence-du-chasseur-en-atelier-et-en-chasse",
+    "campagne-et-stockage-preserves"
+  ],
+  "failures": [],
+  "errors": [],
+  "storageWrites": []
+}

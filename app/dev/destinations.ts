@@ -118,7 +118,12 @@ export const DEV_DESTINATIONS: readonly DevDestination[] = [
   })),
   ...MISSIONS.map((mission): DevDestination => ({
     id: `mission-${mission.id}`, label: mission.planetName, category: 'missions', kind: 'mission', missionId: mission.id,
-    description: `${mission.title} · Tester directement la chasse et son terrain.`,
+    description: `${mission.title} · Tester la chasse et ses décors V19 : passages, appuis, abris et obstacles.`,
+    walkthrough: [
+      "Explore le sol et les appuis, puis repère les abris et les obstacles pendant une vraie rencontre.",
+      "Observe les limites du décor en passant devant et derrière les éléments ; vérifie que le chasseur et les chemins restent lisibles.",
+      "Suspends puis reprends cet essai avant de revenir au catalogue pour comparer un autre terrain.",
+    ],
   })),
   {
     id: 'wolf-approach', label: 'Château Wolf · approche orbitale', category: 'wolf', kind: 'wolf',

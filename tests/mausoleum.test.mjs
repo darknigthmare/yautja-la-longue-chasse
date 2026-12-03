@@ -11,19 +11,28 @@ const interiors = await load("app/game/systems/homeworldInteriorsV64.ts");
 const access = (rank = "blooded", adjutant = false, preview = false) => ({ rank, adjutant, preview });
 const ticket = { ownerCreatedAt: "2026-09-30T09:00:00.000Z", chronicleId: "predator", galleryId: "first", actorX: 450, source: "homeworld" };
 
-test("nine requested DLC have distinct authored records, visible representations and zero fictional installed campaigns", () => {
+test("nine chronicles retain their records; only the Badlands player is installed", () => {
   assert.equal(museum.MAUSOLEUM_CHRONICLES.length, 9);
   assert.equal(new Set(museum.MAUSOLEUM_CHRONICLES.map(item => item.id)).size, 9);
-  assert.equal(museum.MAUSOLEUM_INSTALLED_CAMPAIGNS.length, 0);
+  assert.deepEqual(museum.MAUSOLEUM_INSTALLED_CAMPAIGNS.map(item => item.chronicleId), ["badlands"]);
   for (const item of museum.MAUSOLEUM_CHRONICLES) {
-    assert.equal(item.production, "not-produced");
-    assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
-    assert.match(item.unavailableReason, /non produite et non installée/);
+    if (item.id === "badlands") {
+      assert.equal(item.production, "standalone");
+      assert.equal(museum.mausoleumDlcState(item.id), "ready");
+    } else if (item.id === "prey") {
+      assert.equal(item.production, "prototype");
+      assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
+      assert.match(item.unavailableReason, /locale et PC/);
+    } else {
+      assert.equal(item.production, "not-produced");
+      assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
+      assert.match(item.unavailableReason, /non produite et non installée/);
+    }
     for (const mask of item.masks) if (mask.src) assert(existsSync("public" + mask.src), mask.src);
   }
   const records = Object.fromEntries(museum.MAUSOLEUM_CHRONICLES.map(item => [item.id, item]));
   assert.deepEqual(records.avp.masks.map(item => item.id), ["celtic", "scar", "chopper"]);
-  assert.equal(records.predators.masks.find(item => item.id === "tracker").src, null);
+  assert.equal(records.predators.masks.find(item => item.id === "tracker").src, "/game/interface/v213/mausolee/tracker.webp");
   assert.equal(records["jim-hopper"].masks[0].src, null);
   for (const path of ["/game/homeworld/v56/mausoleum-hall.png", "/game/homeworld/v56/mask-pedestal.png"]) assert(existsSync("public" + path));
 });
@@ -96,6 +105,33 @@ test("unavailable DLC and invalid access cannot even save a launch ticket", asyn
     assert.equal(result.started, false);
   }
   assert.equal(saves, 0);
+});
+
+test("Badlands opens the installed player only after an eligible hunter saves the return pedestal", async () => {
+  const point = { ...ticket, chronicleId: "badlands", galleryId: "great", actorX: 188 };
+  const progress = museum.defaultMausoleumProgress();
+  const persist = value => { progress.lastCampaignReturn = value; return true; };
+  for (const visitor of [museum.mausoleumAccess(null), access("young-blood")]) {
+    assert.equal((await museum.launchMausoleumChronicle(point, visitor, persist)).started, false);
+  }
+  assert.equal(progress.lastCampaignReturn, undefined);
+  assert.equal((await museum.launchMausoleumChronicle(point, access(), () => false)).started, false);
+  const result = await museum.launchMausoleumChronicle(point, access(), persist);
+  assert.equal(result.started, true);
+  const url = new URL(result.playerUrl, "https://game.example");
+  assert.equal(url.pathname, "/game/dlc/predator-badlands/index.html");
+  assert.equal(url.searchParams.get("owner"), point.ownerCreatedAt);
+  assert.ok(existsSync("public" + url.pathname));
+  const restored = museum.normalizeMausoleumProgress(JSON.parse(JSON.stringify(progress)));
+  assert.deepEqual(museum.mausoleumReturnPosition(restored, point.ownerCreatedAt, "homeworld", access()),
+    { gallery: "great", page: 1, x: point.actorX });
+  for (const [owner, source, visitor] of [
+    ["different-owner", "homeworld", access()], [point.ownerCreatedAt, "menu", access()],
+    [point.ownerCreatedAt, "homeworld", access("youngling")],
+  ]) assert.equal(museum.mausoleumReturnPosition(restored, owner, source, visitor), undefined);
+  assert.equal(museum.normalizeMausoleumProgress({
+    ...progress, lastCampaignReturn: { ...point, actorX: Infinity },
+  }).lastCampaignReturn, undefined);
 });
 
 test("future executable adapter starts only after durable return coordinates; storage failure refuses launch", async () => {
@@ -174,4 +210,24 @@ test("the physical Ancient visit at the Wall retains the exact alcove without re
     ...wall, wallPages: [null, { galleryId: "unknown", page: 0 }, { galleryId: "first", page: "1" }],
   }).visited, undefined);
   assert.deepEqual(museum.normalizeMausoleumProgress({ ...wall, wallPages: [...wall.wallPages, ...wall.wallPages] }), wall);
+});
+
+
+test("a throwing return writer cannot start the campaign or lose its refusal reason", async () => {
+  let starts = 0;
+  const adapter = { chronicleId: "predator", installed: true, owned: true, campaignVersion: "fixture", status: "ready",
+    start: async () => { starts++; return { started: true }; } };
+  const result = await museum.launchMausoleumChronicle(ticket, access(), () => { throw Error("quota"); }, [adapter]);
+  assert.equal(result.started, false);
+  assert.match(result.reason, /Point de retour non sauvegardé/);
+  assert.equal(starts, 0);
+});
+
+test("absent Killer and Predator 2 executables cannot be launched by their archive intake", async () => {
+  for (const id of ["predator-2", "killer-of-killers"]) {
+    assert.equal(museum.mausoleumDlcState(id), "unavailable");
+    let writes = 0;
+    assert.equal((await museum.launchMausoleumChronicle({ ...ticket, chronicleId: id }, access(), () => { writes++; return true; })).started, false);
+    assert.equal(writes, 0);
+  }
 });

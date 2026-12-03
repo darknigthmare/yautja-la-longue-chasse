@@ -1,3 +1,5 @@
+import type {TrainingArchetypeKeyV214} from "./trainingArchetypesV214";
+import {trainingCityAtlasV214} from "./systems/trainingCityArtV214";
 import {preloadNativeImagesV94} from './systems/nativeImagePreloadV94';
 import {useNativeImageAssetsV94} from './useNativeImageAssetsV94';
 import {HOMEWORLD_CIVILIAN_MOTION_V74} from './systems/homeworldCivilianMotionV74';
@@ -19,29 +21,30 @@ const allSources=[...civilianSources,...youthSources];
 const noAdditionalSources:readonly HomeworldMotionSourceV74[]=[];
 
 /** Metadata/string references only. No decoded image or GPU resource is cached. */
-export function homeworldMotionSourcesV74(youth:boolean):readonly HomeworldMotionSourceV74[]{
-  return youth?allSources:civilianSources;
+export function homeworldMotionSourcesV74(youth:boolean,trainingKey?:TrainingArchetypeKeyV214):readonly HomeworldMotionSourceV74[]{
+  const atlas = youth ? trainingCityAtlasV214(trainingKey) : null;
+  return atlas ? [...civilianSources,atlas] : youth ? allSources : civilianSources;
 }
-function resources(youth:boolean,additionalSources:readonly HomeworldMotionSourceV74[]){
+function resources(youth:boolean,additionalSources:readonly HomeworldMotionSourceV74[],trainingKey?:TrainingArchetypeKeyV214){
   // Keep every distinct crop contract, regardless of declaration order. A
   // duplicate URL must not hide incompatible dimensions used by another actor.
-  return [...new Map([...homeworldMotionSourcesV74(youth),...additionalSources].map(source=>[
+  return [...new Map([...homeworldMotionSourcesV74(youth,trainingKey),...additionalSources].map(source=>[
     JSON.stringify([source.src,source.sourceWidth,source.sourceHeight,source.kind==='scene'?'scene':'animation']),source,
   ])).values()];
 }
 
 /** Resource loader separated for lifecycle tests. It has no simulation clock,
  * rAF, save access or gameplay action; cancel only abandons pending static PNGs. */
-export function preloadHomeworldMotionAssetsV74({youth,reload=false,additionalSources=noAdditionalSources,onProgress}:{
-  youth:boolean;reload?:boolean;additionalSources?:readonly HomeworldMotionSourceV74[];onProgress:(progress:HomeworldMotionAssetsProgressV74)=>void;
+export function preloadHomeworldMotionAssetsV74({youth,trainingKey,reload=false,additionalSources=noAdditionalSources,onProgress}:{
+  youth:boolean;trainingKey?:TrainingArchetypeKeyV214;reload?:boolean;additionalSources?:readonly HomeworldMotionSourceV74[];onProgress:(progress:HomeworldMotionAssetsProgressV74)=>void;
 }){
-  return preloadNativeImagesV94({sources:resources(youth,additionalSources),reload,onProgress});
+  return preloadNativeImagesV94({sources:resources(youth,additionalSources,trainingKey),reload,onProgress});
 }
 
 /** The owner must block controls while !ready and keep its existing simulation
  * paused. A new source set or retry is synchronously unready before effects run. */
-export function useHomeworldMotionAssetsV74({youth,additionalSources=noAdditionalSources}:{youth:boolean;additionalSources?:readonly HomeworldMotionSourceV74[]}):HomeworldMotionAssetsV74{
-  return useNativeImageAssetsV94(resources(youth,additionalSources));
+export function useHomeworldMotionAssetsV74({youth,trainingKey,additionalSources=noAdditionalSources}:{youth:boolean;trainingKey?:TrainingArchetypeKeyV214;additionalSources?:readonly HomeworldMotionSourceV74[]}):HomeworldMotionAssetsV74{
+  return useNativeImageAssetsV94(resources(youth,additionalSources,trainingKey));
 }
 
 export default useHomeworldMotionAssetsV74;

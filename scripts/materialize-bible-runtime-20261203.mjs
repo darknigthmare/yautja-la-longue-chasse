@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+/**
+ * Compose current runtime inputs from the untouched historical inventory.
+ * Exactly four registered youngling replacements keep both historical and current byte proofs.
+ */
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { execFileSync, spawnSync } from "node:child_process";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const inventoryPath = "docs/qa/current-integration-20261103/runtime-inputs.json";
+const registerPath = "production/RUNTIME_REPLACEMENTS_20261203.json";
+const historicalMain = "843c3e21a7a7f4f7e23facdeff85818a2e623f84";
+const manifestPath = "production/CUSTOMISATION_INTEGRATION_20261203.inputs.json";
+const manifestBlob = "016223d100dd0e9e7194a01764ded00841ad07ec";
+const manifestSource = "5048a684368fd3f233650124ef5e9bfe50fd3f1e";
+const replacementPaths = [
+  "public/game/prologue/v47/youngling-player-left.png",
+  "public/game/prologue/v47/youngling-player-right.png",
+  "public/game/prologue/v47/youngling-rival-left.png",
+  "public/game/prologue/v47/youngling-rival-right.png",
+];
+const git = args => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).trim();
+const hash = (algorithm, bytes) => createHash(algorithm).update(bytes).digest("hex");
+const blob = bytes => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
+const local = file => typeof file === "string" && /^[A-Za-z0-9._/-]+$/.test(file)
+  && !path.isAbsolute(file) && file.split("/").every(part => part && part !== "." && part !== "..");
+function ensureCommit(commit) {
+  assert.match(commit, /^[a-f0-9]{40}$/);
+  if (spawnSync("git", ["cat-file", "-e", commit + "^{commit}"], { cwd: root, stdio: "ignore" }).status !== 0) {
+    execFileSync("git", ["fetch", "--depth=1", "--filter=blob:none", "--no-tags", "origin", commit], { cwd: root, stdio: "inherit" });
+  }
+  assert.equal(git(["rev-parse", commit + "^{commit}"]), commit);
+}
+const sourceCommit = git(["rev-parse", "HEAD"]);
+assert.match(sourceCommit, /^[a-f0-9]{40}$/);
+if (process.env.SOURCE_COMMIT) assert.equal(sourceCommit, process.env.SOURCE_COMMIT);
+if (process.env.ASSET_RACCORDS_SOURCE_COMMIT) assert.equal(sourceCommit, process.env.ASSET_RACCORDS_SOURCE_COMMIT);
+assert.equal(git(["config", "--bool", "--default", "false", "--get", "core.sparseCheckoutCone"]), "false");
+ensureCommit(historicalMain);
+ensureCommit(manifestSource);
+const inventoryBytes = execFileSync("git", ["show", historicalMain + ":" + inventoryPath], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
+const [registerBytes, manifestBytes] = await Promise.all([
+  fs.readFile(path.join(root, registerPath)), fs.readFile(path.join(root, manifestPath)),
+]);
+assert.equal(blob(inventoryBytes), git(["rev-parse", historicalMain + ":" + inventoryPath]), "The historical inventory must be read from its original immutable commit.");
+assert.equal(blob(registerBytes), git(["rev-parse", "HEAD:" + registerPath]), "Replacement register must be the exact source file.");
+assert.equal(blob(manifestBytes), manifestBlob, "Only the immutable integration manifest may declare replacements.");
+const inventory = JSON.parse(inventoryBytes);
+const register = JSON.parse(registerBytes);
+const manifest = JSON.parse(manifestBytes);
+assert.equal(register.schema, "yautja.bible-runtime-replacements.v1");
+assert.equal(register.historicalMain, historicalMain);
+assert.equal(register.inventoryPath, inventoryPath);
+assert.equal(register.historicalInventoryGitBlob, blob(inventoryBytes));
+assert.equal(register.manifest.path, manifestPath);
+assert.equal(register.manifest.gitBlob, manifestBlob);
+assert.equal(register.manifest.sourceCommit, manifestSource);
+assert.equal(register.manifest.sourceAppTree, manifest.sourceAppTree);
+assert.equal(git(["rev-parse", manifestSource + ":app"]), register.manifest.sourceAppTree);
+assert.equal(manifest.schema, "yautja.customisation-integration.inputs.v1");
+assert.equal(manifest.sourceCommit, manifestSource);
+assert.ok(Array.isArray(manifest.files));
+assert.ok(Array.isArray(inventory.entries) && inventory.entries.length === inventory.files && inventory.files > 0 && inventory.files <= 5000);
+assert.ok(inventory.entries.every(row => local(row.path) && Number.isSafeInteger(row.bytes) && row.bytes >= 0 && /^[a-f0-9]{64}$/.test(row.sha256)));
+assert.equal(new Set(inventory.entries.map(row => row.path)).size, inventory.files);
+assert.equal(inventory.entries.reduce((sum, row) => sum + row.bytes, 0), inventory.bytes);
+assert.ok(inventory.bytes <= 2 * 1024 ** 3);
+assert.ok(Array.isArray(register.replacements));
+assert.deepEqual(register.replacements.map(row => row.path).sort(), [...replacementPaths].sort(), "The exception list is closed to exactly four explicit youngling PNGs.");
+const pins = new Map(inventory.entries.filter(row => row.path.startsWith("public/")).map(row => [row.path, row]));
+assert.equal(pins.size, 837);
+assert.deepEqual(register.coverage, { historicalPublicEntriesCompared: 837, replaced: 4, unchanged: 833, removed: 0 });
+const replacements = new Map();
+for (const replacement of register.replacements) {
+  const file = replacement.path;
+  const historical = pins.get(file);
+  assert.ok(historical, "Every explicit replacement must have a historical public pin: " + file);
+  const matches = manifest.files.filter(row => row.path === file);
+  assert.equal(matches.length, 1, file);
+  const current = matches[0];
+  assert.equal(current.mode, "100644");
+  for (const pin of [replacement.previous, replacement.current]) {
+    assert.match(pin.gitBlob, /^[a-f0-9]{40}$/);
+    assert.ok(Number.isSafeInteger(pin.bytes) && pin.bytes > 0);
+    assert.match(pin.sha256, /^[a-f0-9]{64}$/);
+  }
+  assert.equal(replacement.previous.gitBlob, current.previousGitBlob);
+  assert.equal(replacement.previous.bytes, historical.bytes);
+  assert.equal(replacement.previous.sha256, historical.sha256);
+  assert.equal(replacement.current.gitBlob, current.gitBlob);
+  assert.equal(replacement.current.bytes, current.bytes);
+  assert.equal(git(["rev-parse", historicalMain + ":" + file]), replacement.previous.gitBlob, "Replacement must identify the historical main asset: " + file);
+  assert.equal(git(["rev-parse", manifestSource + ":" + file]), replacement.current.gitBlob, "Replacement must identify its original integration source: " + file);
+  const previous = execFileSync("git", ["cat-file", "blob", replacement.previous.gitBlob], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
+  assert.equal(blob(previous), replacement.previous.gitBlob);
+  assert.equal(previous.length, replacement.previous.bytes, "Previous Git blob must retain the historical size: " + file);
+  assert.equal(hash("sha256", previous), replacement.previous.sha256, "Previous Git blob must retain the historical SHA256: " + file);
+  replacements.set(file, replacement);
+}
+const tree = new Map(git(["ls-tree", "-r", "-z", "--full-tree", sourceCommit]).split("\0").filter(Boolean).map(line => {
+  const at = line.indexOf("\t");
+  assert.ok(at > 0);
+  const [mode, type, id] = line.slice(0, at).split(" ");
+  return [line.slice(at + 1), { mode, type, id }];
+}));
+const files = inventory.entries.map(row => row.path).sort();
+for (const file of files) {
+  const entry = tree.get(file);
+  assert.ok(entry?.type === "blob" && ["100644", "100755"].includes(entry.mode), "Missing regular HEAD blob: " + file);
+  if (replacements.has(file)) assert.equal(entry.id, replacements.get(file).current.gitBlob, "Final source must preserve the declared replacement: " + file);
+}
+execFileSync("git", ["sparse-checkout", "add", "--stdin"], {
+  cwd: root, input: files.map(file => "/" + file).join("\n") + "\n", stdio: ["pipe", "inherit", "inherit"],
+});
+const entries = [], replacementReceipts = [];
+let unchangedPublicPinsVerified = 0;
+for (const file of files) {
+  const absolute = path.join(root, file);
+  const stat = await fs.lstat(absolute);
+  assert.ok(stat.isFile() && !stat.isSymbolicLink(), file);
+  assert.equal(await fs.realpath(absolute), absolute, "Runtime input traverses a symlink: " + file);
+  const bytes = await fs.readFile(absolute);
+  const row = { path: file, bytes: bytes.length, gitBlob: blob(bytes), sha256: hash("sha256", bytes) };
+  assert.equal(row.gitBlob, tree.get(file).id, "Working bytes differ from the exact checkout: " + file);
+  const replacement = replacements.get(file);
+  if (replacement) {
+    assert.equal(row.bytes, replacement.current.bytes, "Replacement size differs from the original integration manifest: " + file);
+    assert.equal(row.gitBlob, replacement.current.gitBlob);
+    assert.equal(row.sha256, replacement.current.sha256);
+    replacementReceipts.push({
+      path: file, historical: { ...replacement.previous }, current: { ...replacement.current, sourceCommit: manifestSource },
+      scope: "Explicit technical source replacement; historical pin verified on the original blob and preserved unchanged. No visual or canonical approval.",
+    });
+  } else if (pins.has(file)) {
+    assert.equal(row.bytes, pins.get(file).bytes, "Unlisted public input size changed: " + file);
+    assert.equal(row.sha256, pins.get(file).sha256, "Unlisted public input bytes changed: " + file);
+    unchangedPublicPinsVerified++;
+  }
+  entries.push(row);
+}
+assert.equal(replacementReceipts.length, 4);
+assert.equal(unchangedPublicPinsVerified + replacementReceipts.length, pins.size);
+const report = {
+  schema: "yautja.bible-runtime-materialization.v1", status: "PASS", sourceCommit, sourceAppTree: git(["rev-parse", "HEAD:app"]),
+  scope: "Exact paths from the historical official runtime inventory read directly from its immutable original Git commit. The current inventory file may evolve independently. Every public pin stays unchanged except four explicit youngling replacements from the immutable integration manifest, each verified against both old and new Git blobs. No asset substitutions or human/canonical approval.",
+  historicalInventory: { path: inventoryPath, sourceCommit: historicalMain, gitBlob: blob(inventoryBytes), sha256: hash("sha256", inventoryBytes) },
+  replacementRegister: { path: registerPath, gitBlob: blob(registerBytes), sha256: hash("sha256", registerBytes) },
+  replacementManifest: { path: manifestPath, gitBlob: manifestBlob, sourceCommit: manifestSource },
+  files: entries.length, bytes: entries.reduce((sum, row) => sum + row.bytes, 0),
+  unchangedPublicPinsVerified, historicalReplacementPinsVerified: replacementReceipts.length,
+  replacementReceipts, substituteAssets: false, humanArtReview: false, canonCertified: false, entries,
+};
+const output = path.join(root, "outputs/qa-bible-final-20261203/runtime-materialization.json");
+await fs.mkdir(path.dirname(output), { recursive: true });
+await fs.writeFile(output, JSON.stringify(report, null, 2) + "\n");
+console.log(JSON.stringify({ sourceCommit, files: report.files, bytes: report.bytes, unchangedPublicPinsVerified, explicitReplacementsVerified: replacementReceipts.length }));

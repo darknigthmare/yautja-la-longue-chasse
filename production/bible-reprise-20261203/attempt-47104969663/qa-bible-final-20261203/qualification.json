@@ -1,0 +1,222 @@
+{
+  "schema": "yautja.bible-integration-qualification.v1",
+  "sourceCommit": "8f255db80498b5278fc1d14c0ce29c1cce6061e4",
+  "sourceAppTree": "e77c12906858798fa5bd50e570bae4c30320449f",
+  "status": "FAIL",
+  "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47104969663",
+  "runId": 47104969663,
+  "attempt": 1,
+  "workflowRef": "darknigthmare/yautja-la-longue-chasse/.github/workflows/bible-consolidation-20261203.yml@refs/pull/253/merge",
+  "workflowCommit": "4b3eb907506955a395d5c25beb4136eb4fdd1ba9",
+  "checks": [
+    {
+      "id": "install",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "Locked npm dependency installation without lifecycle scripts; no gameplay or art approval.",
+      "commands": [
+        {
+          "id": "install",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "Official runtime with833unchanged historical public pins and4explicit youngling replacements independently verified against original and current Git/SHA256 bytes; actual official V113 candidate generation plus strict readbacks before and after the customization and1393-view hydrations; declared scene fixtures and customization public/source-art Git bytes composed from the pinned historical manifest plus19source-tree diffs and27replacements; generated Prey pack, original sprite/prop checks, Badlands roles and1393declared biomask edition source views remain separately identified (technical byte admission only). No human or canonical art approval.",
+      "reportPath": "native-assets.json",
+      "commands": [
+        {
+          "id": "assets",
+          "outcome": "success"
+        },
+        {
+          "id": "custom_assets",
+          "outcome": "success"
+        },
+        {
+          "id": "biomask_assets",
+          "outcome": "success"
+        },
+        {
+          "id": "dlc_prepare",
+          "outcome": "success"
+        },
+        {
+          "id": "prey_runtime",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "Immutable source/app tree, installed Next guide and exact selected test/lint inputs.",
+      "reportPath": "source.json",
+      "commands": [
+        {
+          "id": "source",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "node",
+      "outcome": "failure",
+      "status": "FAIL",
+      "scope": "Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case.",
+      "reportPath": "node-result.json",
+      "commands": [
+        {
+          "id": "browser",
+          "outcome": "success"
+        },
+        {
+          "id": "node",
+          "outcome": "failure"
+        }
+      ]
+    },
+    {
+      "id": "lint",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "Existing ESLint rules on changed maintained TypeScript and MJS files; no gameplay claim.",
+      "commands": [
+        {
+          "id": "lint",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "typecheck",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "Next route generation and whole current application TypeScript; no browser or art claim.",
+      "commands": [
+        {
+          "id": "typecheck",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "Real Next production build without local visual-QA flags; no completed mission claim.",
+      "commands": [
+        {
+          "id": "build",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "freeze",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "SHA256 inventory of physically mounted runtime sources, native resources, generated DLC runtime and actual recipes; sparse omissions are not claimed.",
+      "reportPath": "runtime-inputs.json",
+      "commands": [
+        {
+          "id": "freeze",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "outcome": "failure",
+      "status": "FAIL",
+      "scope": "Actual compiled Next /dev in1440/390/320 browser contexts: four war modes and dossiers, memory-only orbital journal, two boarding kinds played to the real sas callback, partial/successful O6-M27 agreements, V225 vehicle travel to the actual V227 Cartographers POI and foot travel. Real keyboard/touch controls, true blur pause and held-input cleanup; campaign storage and served build/source bytes are checked. Five generated Ahab studies additionally check exact served PNG bytes/dimensions, real crop transparency and zoom focus/return at three viewports, without rig or canonical/human validation. Four explicitly selected existing exercises also play hunter appearance from workshop into hunt, two-weapon forge progression, Smart Disc/equipment and storage preservation on the same production server. These four cases do not visually certify19morphotypes or406variants. No full campaign/HuntCanvas victory.",
+      "reportPath": "../qa-bible-dev-20261203/report.json",
+      "commands": [
+        {
+          "id": "dev",
+          "outcome": "failure"
+        }
+      ]
+    },
+    {
+      "id": "warp",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "Actual WarpEpochsPanel component host, six replay contracts, native reducers and successor guards, keyboard/touch contexts and checkpoint/archive reload; explicit prerequisite fixture, not full GameClient admission.",
+      "reportPath": "../qa-warp-replay-contracts-20261203/report.json",
+      "commands": [
+        {
+          "id": "warp",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "orbital",
+      "outcome": "failure",
+      "status": "FAIL",
+      "scope": "Actual Vite GameClient, fourteen signals in twelve systems, three browser viewports, real route/flight gestures and archive reload; explicit admission fixture, not full campaign victory or performance measurement.",
+      "reportPath": "../qa-orbital-signals-v175/report.json",
+      "commands": [
+        {
+          "id": "orbital",
+          "outcome": "failure"
+        }
+      ]
+    },
+    {
+      "id": "dlc",
+      "outcome": "failure",
+      "status": "FAIL",
+      "scope": "Server-opt-in compiled Next Mausoleum component fixture, actual Badlands/local Prey runtime controls, host pause/return and save ownership; private route stays404 without opt-in and on Vercel. No whole GameClient/campaign or Windows claim.",
+      "reportPath": "../qa-mausoleum-dlc-20261203/report.json",
+      "commands": [
+        {
+          "id": "dlc",
+          "outcome": "failure"
+        },
+        {
+          "id": "guards",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "desktop",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "Actual desktop renderer build only. Adjacent protocol, build-path and image-window functions are exercised by the Node group. qa:desktop requires a packaged Windows EXE and is not run on this Linux runner; no Windows or physical-device approval.",
+      "commands": [
+        {
+          "id": "desktop",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "final_freeze",
+      "outcome": "success",
+      "status": "PASS",
+      "scope": "Final mounted-byte inventory and tracked-source comparison after actual browsers; no reattribution of historical proofs.",
+      "reportPath": "runtime-inputs.json",
+      "commands": [
+        {
+          "id": "final_freeze",
+          "outcome": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "Recorded source-pinned commands only. Real compiled Next /dev, component-host Warp contracts, real Vite GameClient orbital journeys, local server-opt-in Next Mausoleum fixture, and a distinct desktop build. Explicit fixture admissions are not complete campaign victories. Workbooks are qualified separately after this core receipt.",
+  "nativeFullVictoryQualified": false,
+  "remoteMultiplayerQualified": false,
+  "physicalControllerQualified": false,
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "windowsExecutableTested": false,
+  "qaDesktopWindows": "NOT_RUN_LINUX_RUNNER"
+}

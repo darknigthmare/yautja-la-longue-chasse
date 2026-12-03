@@ -29,6 +29,16 @@ const LOCAL_PATHS = [
     label: "Vaisseau personnel · Carte et services",
     description: "Utilise les salles du vaisseau pour ouvrir la carte stellaire, examiner l’équipement et essayer les réglages.",
   },
+  {
+    id: "dev-hunter-appearance",
+    label: "Personnalisation · Assemblages, archives et apprentissage",
+    description: "Compare les silhouettes, dreads, bagues et laser ; ouvre les ensembles documentés, l’inspection du dos et les portraits des tenues d’apprentissage.",
+  },
+  {
+    id: "dev-earth-field",
+    label: "Terre · Contrats, instruments et archives",
+    description: "Choisis un contrat dans le panneau natif, inspecte ses informations et joue ses gestes avec les volumes de l’essai.",
+  },
 ] as const;
 
 function NativePath({ label, description, children }: { label: string; description: string; children: ReactNode }) {
@@ -46,6 +56,10 @@ export default function NativePaths({ onSelect }: { onSelect: (id: string) => vo
       {LOCAL_PATHS.map(path => resolveDevDestination(path.id) && <NativePath key={path.id} {...path}>
         <button type="button" onClick={() => onSelect(path.id)}>Ouvrir cet essai</button>
       </NativePath>)}
+      <NativePath label="Conseil du clan · Console de guerre complète"
+        description="Dans ta campagne, rejoins le conseil du vaisseau de clan pour les postes Conduite, Déploiement et Registres. Pour les quatre modes sans archive de campagne, utilise l’essai Guerre des clans du catalogue.">
+        <Link href="/" prefetch={false}>Rejoindre le conseil en campagne</Link>
+      </NativePath>
       <NativePath label="Campagne · Droits de coque M044 et mémoire M055"
         description="Reprends une campagne qui remplit les prérequis. Vérifie le dossier de coque dans le vaisseau du clan, puis les traces de mémoire dans le chapitre Longue Mémoire.">
         <Link href="/" prefetch={false}>Retour au menu du jeu</Link>
@@ -60,7 +74,7 @@ export default function NativePaths({ onSelect }: { onSelect: (id: string) => vo
       </NativePath>
 
       <NativePath label="Campagne · Skimmer des dunes et Porteur de trophées"
-        description="Extrais les mandibules de la Sandmaw pour le Skimmer. Après avoir exposé un trophée à bord, prends le Porteur en prêt ou agrandis la salle pour obtenir le tien.">
+        description="Extrais les mandibules de la Sandmaw pour le Skimmer. Après avoir exposé un trophée à bord, demande au clan de te confier le Porteur ou agrandis la salle pour obtenir le tien.">
         <Link href="/" prefetch={false}>Reprendre une campagne pour les véhicules</Link>
       </NativePath>
       <NativePath label="Campagne · Équipiers de la triade et Brèche"
@@ -74,6 +88,26 @@ export default function NativePaths({ onSelect }: { onSelect: (id: string) => vo
       <NativePath label="Langue yautja · Récits du clan et Chronique"
         description="Dans une campagne prête, ouvre les récits du Bad Blood et du Berceau à bord du Clan Ship. Depuis le vaisseau personnel, relis ensuite les seuils d’honneur de la Chronique. Les termes portent leur source.">
         <Link href="/" prefetch={false}>Ouvrir les récits en campagne</Link>
+      </NativePath>
+      <NativePath label="Badlands · Démo autonome"
+        description="Le lecteur public propose les campagnes de Weyland-Yutani et de Dek dans son propre carnet. Pour un chasseur de campagne, utilise le piédestal Badlands du Mausolée au rang Blooded.">
+        <a href="/game/dlc/predator-badlands/index.html" data-dev-dlc-badlands>Ouvrir la démo autonome de Badlands</a>
+      </NativePath>
+      <NativePath label="PREY 1719 · Local et PC"
+        description="Les campagnes de Naru, Taabe et du Feral se lancent depuis le piédestal Prey après installation locale, au rang Young Blood. Cette édition locale est préparée avec le jeu PC ou son lancement de développement ; le site public ne contient pas ce lecteur.">
+        <p data-dev-dlc-prey-local>Installation locale ou édition PC requise. La démonstration web n’active pas de campagne PREY absente.</p>
+      </NativePath>
+      <NativePath label="Campagne · Formation et nouveaux HUD"
+        description="Depuis le menu Campagne, crée un emplacement, choisis la silhouette et la tenue d’apprentissage, puis joue l’enfance, la formation et la première chasse. Vérifie les portraits et informations de terrain après les changements de scène.">
+        <Link href="/" prefetch={false}>Créer ou reprendre la voie d’apprentissage</Link>
+      </NativePath>
+      <NativePath label="Campagne · Chef de clan, rites et fins de parcours"
+        description="Reprends une partie remplissant les prérequis, rencontre le chef et les mentors, puis vérifie les épreuves, les dernières chasses et leurs bilans dans leur progression normale.">
+        <Link href="/" prefetch={false}>Reprendre les rencontres et rites de campagne</Link>
+      </NativePath>
+      <NativePath label="Coopération · Salon et liaison de campagne"
+        description="Ouvre les réglages coopératifs dans une vraie campagne pour examiner l’invitation, la liaison et la reprise. L’essai Trio du catalogue permet de jouer les gestes locaux ; une session réseau exige ses propres participants.">
+        <Link href="/" prefetch={false}>Rejoindre la coopération en campagne</Link>
       </NativePath>
       <NativePath label="The Pit · Atelier d’animation"
         description="Contrôle les animations et les poses des Masques brisés dans l’atelier. Le menu du jeu donne accès au scénario jouable selon ta progression.">

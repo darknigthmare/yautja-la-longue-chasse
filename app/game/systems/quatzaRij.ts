@@ -33,6 +33,8 @@ export interface QuatzaFrame {
   player: Body & { health: number; cooldown: number; careSpent: boolean };
   companions: Companion[];
   beast: { x: number; health: number; stage: QuatzaCreatureStage; remaining: number; direction: -1 | 1; hit: boolean; allyHit: QuatzaCompanionId | null; exposed: boolean };
+  /** Presentation timestamp reconstructed by replay, only when the blocker first opens the hunt. */
+  partnerOpeningEnds?: number;
   trail: boolean; approachCalled: boolean; blockCalled: boolean;
   hide: boolean; skull: boolean; previous: number;
   returnAid?: { patient: Companion['id']; ticks: number };
@@ -141,7 +143,12 @@ function progressCompanions(frame: QuatzaFrame) {
     approach.contribution = true;
   if (blocker.health > 0 && frame.blockCalled && approach.contribution && near(blocker.x, beast.x - 95, 17)) {
     blocker.contribution = true;
-    if (!beast.exposed) { beast.exposed = true; beast.stage = 'recover'; beast.remaining = 95; }
+    if (!beast.exposed) {
+      beast.exposed = true;
+      beast.stage = 'recover';
+      beast.remaining = 95;
+      frame.partnerOpeningEnds = frame.tick + beast.remaining;
+    }
   }
 }
 

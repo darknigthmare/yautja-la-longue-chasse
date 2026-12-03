@@ -3,9 +3,51 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world" | "reference-parts";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
+  {
+    id: "dev-reference-parts", category: "exercises", kind: "exercise", exercise: "reference-parts",
+    label: "Équipement Ahab · Études visuelles des pièces",
+    description: "Compare cinq études de pièces Ahab aux photographies de référence et examine chaque assemblage en grand.",
+    walkthrough: ["Ouvre une étude, compare les formes et les matières avec sa référence, puis ferme l’agrandissement avec Échap ou le bouton.",
+      "Relis les notes sur les fixations masquées. Les études et les pièces équipables conservent leurs états de production distincts."],
+  },
+  {
+    id: "dev-war-operations", category: "exercises", kind: "exercise", exercise: "clan-war",
+    label: "Guerre des clans · Quatre modes et services",
+    description: "Le poste natif réunit assaut, RTS, Outer Ops et raid classique dans un exercice en mémoire.",
+    walkthrough: ["Choisis un mode, un théâtre et tes détachements. Ouvre les fenêtres de recrutement, de soins et d’archives, puis reviens au terrain.",
+      "En RTS, choisis le rassemblement et la doctrine. En assaut, observe les contacts. Consulte le dossier radio Outer Ops et, dans le raid classique, Objectifs, Équipement et Commandes."],
+  },
+  {
+    id: "dev-orbital-signals", category: "exercises", kind: "exercise", exercise: "orbital-signals",
+    label: "Carte stellaire · Signaux des douze systèmes",
+    description: "La vraie carte de vol et son carnet orbital, avec une coque temporaire et un point de départ au choix.",
+    walkthrough: ["Choisis un système, repère un signal et pilote jusqu’à sa première balise. Effectue les trois gestes à portée pour inscrire le rapport.",
+      "Change de système puis reviens relire ton journal. Ouvre un service pour suspendre le vol ; recommencer crée un carnet vierge sans toucher à ta campagne."],
+  },
+  {
+    id: "dev-space-boarding", category: "exercises", kind: "exercise", exercise: "space-boarding",
+    label: "Abordage · Objectif et retour au sas",
+    description: "La vraie coursive du vaisseau abordé, avec gardes, camouflage et ordres limités. La rencontre est préparée pour cet essai.",
+    walkthrough: ["Choisis la capsule ou les relevés de passerelle. Utilise les autres ponts pour contourner les gardes, puis rejoins la coursive centrale pour prendre l’objectif.",
+      "Reviens au sas de la coursive centrale pour obtenir l’issue jouée. Ouvre un service pour suspendre les commandes ; recommencer crée un nouvel abordage sans récompense de campagne."],
+  },
+  {
+    id: "dev-origin-companions", category: "exercises", kind: "exercise", exercise: "origin-companions",
+    label: "O6 · Les compagnons à leurs places",
+    description: "Yena et Tov dans la scène native de leur atelier. La voie O6 et le rang Elite sont préparés ; les accords restent à jouer.",
+    walkthrough: ["Accompagne Yena et Tov, puis propose une contribution ponctuelle ou une place volontaire dans un projet futur.",
+      "Lis le choix, l’issue et le déverrouillage des préparatifs de Saar. Recommence pour comparer une issue partielle, sans imposer de compagnon à ta campagne."],
+  },
+  {
+    id: "dev-homeworld-open", category: "exercises", kind: "exercise", exercise: "open-world",
+    label: "Monde natal · Traversée libre des dix régions",
+    description: "La vraie carte de conduite, à pied, en skimmer ou sur une monture mise à disposition dans l’essai.",
+    walkthrough: ["Pars des Forges, pilote sur les routes et inspecte les régions. Les commandes du terrain restent les mêmes que dans le jeu.",
+      "Franchis une porte ou rentre à la capitale pour lire le relevé natif : distance, énergie, état et lieux découverts. Un service suspend la sortie ; recommencer remet le trajet à zéro."],
+  },
   {
     id: "dev-isles-world", category: "exercises", kind: "isles",
     label: "The Isles · Carte, transports et trophées",
@@ -14,9 +56,9 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-vehicles", category: "exercises", kind: "exercise", exercise: "mobility",
-    label: "Véhicules · formation et achat",
-    description: "Le vrai garage des convois. Une réserve de 500 marques et un permis de test permettent de prendre le prêt ou d’acheter la moto du clan.",
-    walkthrough: ["Essaie un prêt et rends le véhicule au sas.", "Achète la moto, prends une sortie et vérifie le compteur de distance ainsi que l’état au retour."],
+    label: "Véhicules · apprentissage et échange",
+    description: "Le vrai hangar des convois. Une réserve de 500 marques et une marque de pilote de test permettent de recevoir l’engin d’apprentissage ou d’obtenir le glisseur du clan.",
+    walkthrough: ["Essaie l’engin d’apprentissage confié par le clan et rends-le au sas.", "Obtiens le glisseur du clan, prends une sortie et vérifie le compteur de distance ainsi que l’état au retour."],
   },
   {
     id: "dev-mounts", category: "exercises", kind: "exercise", exercise: "mobility",
@@ -47,8 +89,8 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-trophy-hall", category: "exercises", kind: "ship",
     label: "Porteur personnel · Salle des trophées",
-    description: "Un trophée préparé est exposé à bord et le permis des Forges est disponible pour tester l’agrandissement.",
-    walkthrough: ["Ouvre le plan du vaisseau, suis la galerie des trophées et utilise l’ascenseur. Approche le poste et confirme l’agrandissement.", "Vérifie les six places en quittant le panneau, puis ouvre le garage de l’essai et pilote le porteur personnel avec son coffre de 75 kg."],
+    description: "Un trophée préparé est exposé à bord et la marque de pilote des Forges est disponible pour tester l’agrandissement.",
+    walkthrough: ["Ouvre le plan du vaisseau, suis la galerie des trophées et utilise l’ascenseur. Approche le poste et confirme l’agrandissement.", "Vérifie les six places en quittant le panneau, puis ouvre le hangar de l’essai et pilote le porteur personnel avec son coffre de 75 kg."],
   },
   {
     id: "dev-warp", category: "exercises", kind: "exercise", exercise: "warp",
@@ -80,16 +122,18 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-warp-w05", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · Le carnet des trois feux, 1942",
-    description: "Repérage du hangar et vol de reconnaissance, puis duel aérien dans la trouée.",
+    description: "Repérage du hangar, reconnaissance et duel aérien, puis trois contrats de terrain rejouables après le retour.",
     walkthrough: ["Lis les signaux, alimente la table et règle le carnet.", "Traverse la piste à couvert pendant un battement sombre, relève les trois couloirs en vol et rapporte le carnet à l’ancre.",
-      "Engage un second voyage, pilote le module entre les trois altitudes et rapporte l’insigne après le duel."],
+      "Engage un second voyage, pilote le module entre les trois altitudes et rapporte l’insigne après le duel.",
+      "Après les deux preuves, repars pour les contrats du hangar et de la piste. Termine les gestes à couvert et rapporte chaque relevé à l’ancre."],
   },
   {
     id: "dev-warp-wgb", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · La crique de Greyback",
-    description: "Signal de deux lanternes, sortie d’Inés et duel au ponton de la crique.",
+    description: "Signal de deux lanternes, sortie d’Inés et duel au ponton, puis trois contrats de la crique rejouables.",
     walkthrough: ["Observe la crique. Reste à couvert et reproduis les deux éclats.", "Ouvre l’issue d’Inés, relève le signe et rends le rapport à l’ancre.",
-      "Engage un second voyage. Lis les attaques du champion, riposte dans sa voie ouverte et ramène le trophée à l’ancre."],
+      "Engage un second voyage. Lis les attaques du champion, riposte dans sa voie ouverte et ramène le trophée à l’ancre.",
+      "Une fois revenu avec les deux preuves, engage les contrats de la crique. Rejoins les repères sans te faire voir et termine le retour réservé."],
   },
   {
     id: "dev-warp-tantalus", category: "exercises", kind: "exercise", exercise: "warp",
@@ -133,9 +177,10 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-hunter-appearance", category: "exercises", kind: "exercise", exercise: "appearance",
     label: "Personnalisation · Peau, dreads, biomasque et armure",
-    description: "L’atelier natif réunit les silhouettes, les pigments, les décalques et les matières PHG disponibles.",
+    description: "L’atelier natif réunit silhouettes, dreads, bagues, laser, pigments et pièces composées. Les archives et ensembles documentés sont consultables, avec les portraits des tenues d’apprentissage.",
     walkthrough: ["Choisis la peau, les dreads, le biomasque et l’armure. Compare les teintes et les matières dans l’aperçu. Dans Lumières, règle le laser puis active la visée.",
-      "Essaie les zones du masque et de l’armure, puis applique la parure. Lance une chasse avec la tenue confirmée."],
+      "Inspecte le visage et le dos, les zones du masque, les assemblages, les archives et les ensembles de références. Les pièces non dessinées restent signalées.",
+      "Compare les portraits des tenues d’apprentissage, puis lance une chasse avec la tenue adulte confirmée. Pour jouer la formation, utilise une nouvelle campagne."],
   },
   {
     id: "dev-forge", category: "exercises", kind: "exercise", exercise: "forge",

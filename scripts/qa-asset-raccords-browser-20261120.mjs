@@ -323,6 +323,7 @@ try{
   if(prepareOnly){report.classification='PREPARATION_ONLY';}
   else{
     const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/asset-raccords-20261120.fixture.jsx'],bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',outfile:'fixture.js',metafile:true,logLevel:'silent',external:['/game/*'],define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'existing-production-css-host',setup(builder){
+      builder.onResolve({filter:/^\.\/biomaskEditions$/},args=>args.resolveDir===path.resolve(root,'app/game')?{path:path.resolve(root,'app/game/biomaskEditions.ts')}:undefined);
       builder.onLoad({filter:/\/app\/globals\.css$/},async args=>({loader:'css',resolveDir:path.dirname(args.path),contents:(await postcss([tailwind({base:root})]).process(await readFile(args.path,'utf8'),{from:args.path})).css}));
     }}]});
     const js=bundle.outputFiles.find(file=>file.path.endsWith('.js')),css=bundle.outputFiles.find(file=>file.path.endsWith('.css'));assert.ok(js&&css);

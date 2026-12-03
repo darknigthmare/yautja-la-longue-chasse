@@ -10,19 +10,27 @@ export interface MausoleumMask { id: string; name: string; src: string | null; n
 export interface MausoleumChronicle {
   id: string; title: string; gallery: "first" | "great" | "forbidden" | "temporal";
   era: string; summary: string; masks: readonly MausoleumMask[]; archive: readonly string[];
-  production: "not-produced"; unavailableReason: string;
+  production: "not-produced" | "prototype" | "standalone"; unavailableReason: string;
 }
 const m = (id: string, name: string, src: string | null = mask(id)): MausoleumMask => ({ id, name, src, note: src ? "Bitmap du projet ; fidélité intégrale non certifiée." : "Représentation propre à produire ; aucun autre masque ne lui est substitué." });
 const entry = (value: Omit<MausoleumChronicle, "production" | "unavailableReason">): MausoleumChronicle => ({ ...value, production: "not-produced", unavailableReason: "Campagne DLC non produite et non installée. Les arènes THE PIT ne constituent pas cette campagne." });
 export const MAUSOLEUM_CHRONICLES: readonly MausoleumChronicle[] = [
-  entry({ id: "prey", title: "Prey", gallery: "first", era: "Chasses anciennes", summary: "Dossier de Naru et du Feral Predator. La consultation reste distincte d’une future campagne humaine et Yautja.", masks: [m("feral", "Feral Predator")], archive: ["Biomask osseux", "Reconstitution de la proie à produire", "Journal du chasseur à produire"] }),
+  { id: "prey", title: "Prey", gallery: "first", era: "Grandes Plaines · 1719", production: "prototype",
+    summary: "Retrouve Naru, Taabe et Sarii dans les Grandes Plaines, puis revis la chasse du point de vue du Feral Predator.",
+    masks: [m("feral", "Feral Predator")], archive: ["Biomask osseux", "Naru et Taabe · 22 chapitres", "Feral Predator · 15 chapitres"],
+    unavailableReason: "Le pack PREY 1719 V0.6 est disponible dans les éditions locale et PC du jeu." },
   entry({ id: "predator", title: "Predator", gallery: "first", era: "1987 · jungle", summary: "La chasse de Jungle Hunter et le groupe de Dutch. Le lieu précis et les faits de la campagne devront être documentés lors de sa production.", masks: [m("jungle", "Jungle Hunter")], archive: ["Dutch et son groupe", "Données du biomask", "Traces environnementales à reconstituer"] }),
   entry({ id: "predator-2", title: "Predator 2", gallery: "first", era: "Chasse urbaine", summary: "Le dossier de City Hunter et de Harrigan, séparé de la collection des trophées réellement acquis par ton chasseur.", masks: [m("city", "City Hunter")], archive: ["Harrigan", "Équipement de City Hunter", "Archives du vaisseau à produire"] }),
   entry({ id: "avp", title: "Alien vs. Predator", gallery: "great", era: "Rite antarctique", summary: "Trois niches pour Scar, Celtic et Chopper autour de la même chronique ; aucun des trois n’est réduit à une variante de l’autre.", masks: [m("celtic", "Celtic"), m("scar", "Scar"), m("chopper", "Chopper")], archive: ["Lex", "Épreuve du temple", "Les trois chasseurs"] }),
   entry({ id: "avp-requiem", title: "AVP Requiem", gallery: "great", era: "Intervention de Wolf", summary: "Le dossier de Wolf distingue les traces récupérées d’une reconstitution humaine. Aucun trophée n’est accordé par cette consultation.", masks: [m("wolf", "Wolf")], archive: ["Équipement de nettoyage", "Données du biomask", "Reconstitution de l’incident à produire"] }),
   entry({ id: "the-predator", title: "The Predator", gallery: "great", era: "Fugitive et Upgrade", summary: "Le masque de Fugitive accompagne un dossier séparé sur l’Upgrade Predator. Aucun biomask inconnu n’est inventé pour ce dernier.", masks: [m("fugitive", "Fugitive Predator"), m("upgrade", "Upgrade Predator · dossier sans masque", null)], archive: ["Fugitive Predator", "Upgrade Predator", "Pièces du laboratoire à documenter"] }),
-  entry({ id: "predators", title: "Predators", gallery: "forbidden", era: "Réserve des Super Predators", summary: "Une galerie séparée conserve les traces des Super Predators ; elle ne les présente pas comme des héros honorés du clan.", masks: [m("berserker", "Berserker"), m("falconer", "Falconer"), m("tracker", "Tracker", null)], archive: ["Royce et les captifs", "Berserker, Falconer, Tracker", "Réserve de chasse à produire"] }),
-  entry({ id: "badlands", title: "Badlands", gallery: "great", era: "Chronique de Dek", summary: "Le dossier de Dek possède sa propre alcôve. Sa place sur une chronologie interne n’est pas déduite de l’année de sortie du film.", masks: [m("dek", "Dek")], archive: ["Dek", "Campagne à produire", "Chronologie interne à documenter"] }),
+  entry({ id: "predators", title: "Predators", gallery: "forbidden", era: "Réserve des Super Predators", summary: "Une galerie séparée conserve les traces des Super Predators ; elle ne les présente pas comme des héros honorés du clan.", masks: [m("berserker", "Berserker"), m("falconer", "Falconer"), m("tracker", "Tracker", "/game/interface/v213/mausolee/tracker.webp")], archive: ["Royce et les captifs", "Berserker, Falconer, Tracker", "Réserve de chasse à produire"] }),
+  {
+    id: "badlands", title: "Badlands", gallery: "great", era: "Chronique de Dek",
+    summary: "Sur Genna, suis l’expédition de Weyland-Yutani, puis la chasse de Dek.",
+    masks: [m("dek", "Dek")], archive: ["Weyland-Yutani · point de vue synthétique", "Dek · point de vue Yautja"],
+    production: "standalone", unavailableReason: "Le lecteur Badlands est indisponible.",
+  },
   entry({ id: "jim-hopper", title: "Jim Hopper", gallery: "first", era: "Expédition antérieure", summary: "Projet de reconstitution de l’expédition de Hopper. Le responsable précis et le masque doivent être établis avant une illustration ou un lancement.", masks: [m("hopper-hunter", "Chasseur de l’expédition · attribution à vérifier", null)], archive: ["Jim Hopper et son expédition", "Reconstitution cérémonielle à documenter", "Aucun masque attribué par supposition"] }),
 ];
 export const MAUSOLEUM_GALLERIES = [
@@ -59,6 +67,7 @@ export interface MausoleumProgress {
   consultedIds: string[];
   /** Absent from saves written before the archive cabinet was available. */
   cabinetReadIds?: string[];
+  lastCampaignReturn?: MausoleumReturnTicket;
   visited?: true;
   wallPages?: MausoleumAlcove[];
 }
@@ -89,6 +98,8 @@ export function normalizeMausoleumProgress(value: unknown): MausoleumProgress {
       clean.wallPages = pages;
     }
   }
+  const point = readMausoleumTicket(v.lastCampaignReturn);
+  if (point) clean.lastCampaignReturn = point;
   clean.examinedIds = [...new Set([...clean.examinedIds, ...clean.consultedIds])];
   return clean;
 }
@@ -164,10 +175,35 @@ export function recordMausoleumCabinetReading(
 export interface MausoleumDlcAdapter {
   chronicleId: string; installed: boolean; owned: boolean; campaignVersion: string;
   status: "ready" | "completed" | "mastered";
-  start(ticket: MausoleumReturnTicket): Promise<{ started: boolean; reason?: string }>;
+  start(ticket: MausoleumReturnTicket): Promise<{ started: boolean; reason?: string; playerUrl?: string }>;
 }
 export interface MausoleumReturnTicket { ownerCreatedAt: string; chronicleId: string; galleryId: string; actorX: number; source: "homeworld" | "menu" }
-export const MAUSOLEUM_INSTALLED_CAMPAIGNS: readonly MausoleumDlcAdapter[] = [];
+function readMausoleumTicket(value: unknown): MausoleumReturnTicket | undefined {
+  if (!value || typeof value !== "object") return;
+  const { ownerCreatedAt, chronicleId, galleryId, actorX, source } = value as Partial<MausoleumReturnTicket>;
+  if (typeof ownerCreatedAt !== "string" || !ownerCreatedAt || typeof actorX !== "number" ||
+      !Number.isFinite(actorX) || actorX < 40 || actorX > 860 || (source !== "homeworld" && source !== "menu") ||
+      typeof chronicleId !== "string" || typeof galleryId !== "string" ||
+      !MAUSOLEUM_CHRONICLES.some(item => item.id === chronicleId && item.gallery === galleryId)) return;
+  return { ownerCreatedAt, chronicleId, galleryId, actorX, source };
+}
+
+export function mausoleumReturnPosition(progress: MausoleumProgress, owner: string | undefined,
+  source: MausoleumReturnTicket["source"], access: MausoleumAccess) {
+  const ticket = readMausoleumTicket(progress.lastCampaignReturn);
+  if (!ticket || ticket.ownerCreatedAt !== owner || ticket.source !== source || !canConsultMausoleum(access, ticket.chronicleId)) return;
+  const alcoveIndex = MAUSOLEUM_CHRONICLES.filter(item => item.gallery === ticket.galleryId)
+    .findIndex(item => item.id === ticket.chronicleId);
+  return { gallery: ticket.galleryId, page: Math.floor(alcoveIndex / MAUSOLEUM_ALCOVE_PAGE_SIZE), x: ticket.actorX };
+}
+
+export const MAUSOLEUM_INSTALLED_CAMPAIGNS: readonly MausoleumDlcAdapter[] = [{
+  chronicleId: "badlands", installed: true, owned: true, campaignVersion: "0.2.0", status: "ready",
+  async start(ticket) {
+    const owner = encodeURIComponent(ticket.ownerCreatedAt);
+    return { started: true, playerUrl: `/game/dlc/predator-badlands/index.html?owner=${owner}` };
+  },
+}];
 export const MAUSOLEUM_DLC_LABELS = {
   unavailable: "Campagne non installée",
   ready: "Campagne accessible",
@@ -180,10 +216,12 @@ export function mausoleumDlcState(id: string, adapters: readonly MausoleumDlcAda
 }
 export async function launchMausoleumChronicle(ticket: MausoleumReturnTicket, access: MausoleumAccess, persistReturn: (ticket: MausoleumReturnTicket) => boolean, adapters: readonly MausoleumDlcAdapter[] = MAUSOLEUM_INSTALLED_CAMPAIGNS) {
   const chronicle = MAUSOLEUM_CHRONICLES.find(item => item.id === ticket.chronicleId);
-  if (!chronicle || ticket.galleryId !== chronicle.gallery || !ticket.ownerCreatedAt || !Number.isFinite(ticket.actorX) || ticket.actorX < 40 || ticket.actorX > 860 || !canConsultMausoleum(access, ticket.chronicleId)) return { started: false, reason: "Accès ou point de retour invalide." };
+  if (!chronicle || !readMausoleumTicket(ticket) || !canConsultMausoleum(access, ticket.chronicleId)) return { started: false, reason: "Accès ou point de retour invalide." };
   const adapter = adapters.find(item => item.chronicleId === ticket.chronicleId);
   if (!adapter || mausoleumDlcState(ticket.chronicleId, adapters) === "unavailable") return { started: false, reason: chronicle.unavailableReason };
-  if (!persistReturn({ ...ticket })) return { started: false, reason: "Point de retour non sauvegardé. Aucun DLC lancé." };
+  try {
+    if (!persistReturn({ ...ticket })) return { started: false, reason: "Point de retour non sauvegardé. Aucun DLC lancé." };
+  } catch { return { started: false, reason: "Point de retour non sauvegardé. Aucun DLC lancé." }; }
   try { return await adapter.start({ ...ticket }); } catch { return { started: false, reason: "Démarrage non confirmé. Le retour au piédestal reste conservé." }; }
 }
 export const MAUSOLEUM_RITUAL_PHASES = ["take", "inspect", "wear", "boot", "archive", "remove", "replace"] as const;

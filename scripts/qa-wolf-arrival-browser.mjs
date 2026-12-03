@@ -16,10 +16,10 @@ const assetsRequired = process.env.WOLF_ARRIVAL_REQUIRE_ASSETS !== '0';
 const headed = process.env.WOLF_ARRIVAL_HEADED === '1';
 await fs.mkdir(out, { recursive: true });
 const bundle = await build({
-  stdin: { contents: "export {defaultSave,SAVE_STORAGE_KEY} from './app/game/save.ts'; export {ACTIVE_HUNT_STORAGE_KEY} from './app/game/systems/activeHuntSave.ts'; export {GALAXY_NAVIGATION} from './app/game/galaxyNavigation.ts'; export {shipInsertionCharge,hasShipInsertionDebit} from './app/game/systems/shipInsertionEnergy.ts';", resolveDir: root },
+  stdin: { contents: "export {PLANET_ARRIVAL_DURATION_MS} from './app/game/systems/planetArrival.ts'; export {defaultSave,SAVE_STORAGE_KEY} from './app/game/save.ts'; export {ACTIVE_HUNT_STORAGE_KEY} from './app/game/systems/activeHuntSave.ts'; export {GALAXY_NAVIGATION} from './app/game/galaxyNavigation.ts'; export {shipInsertionCharge,hasShipInsertionDebit} from './app/game/systems/shipInsertionEnergy.ts';", resolveDir: root },
   bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent',
 });
-const { defaultSave, SAVE_STORAGE_KEY, ACTIVE_HUNT_STORAGE_KEY, GALAXY_NAVIGATION, shipInsertionCharge, hasShipInsertionDebit } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+const { PLANET_ARRIVAL_DURATION_MS, defaultSave, SAVE_STORAGE_KEY, ACTIVE_HUNT_STORAGE_KEY, GALAXY_NAVIGATION, shipInsertionCharge, hasShipInsertionDebit } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 const missionRoute = GALAXY_NAVIGATION.sectors.flatMap(sector => sector.systems.flatMap(system =>
   system.bodies.flatMap(body => body.missions.map(mission => ({ sector, system, body, mission }))))).find(route => route.mission.id === 'jungle-vey');
 assert.ok(missionRoute, 'The real navigation registry must expose the initial jungle contract');
@@ -347,6 +347,10 @@ try {
     await page.getByRole('button', { name: 'Préparer la chasse', exact: true }).click();
     if (plan) {
       const panel = page.locator('[data-insertion-plan]');
+      // Follow the player's native briefing disclosure before requiring its controls.
+      const insertionDetails = page.locator('details').filter({ has: panel });
+      await insertionDetails.waitFor({ state: 'attached' });
+      if (await insertionDetails.getAttribute('open') === null) await insertionDetails.locator('summary').click();
       await panel.waitFor();
       if (plan.team === 'triad') {
         await panel.getByRole('button', { name: 'Recruter Ka’rhek', exact: true }).click();
@@ -921,7 +925,7 @@ try {
     assert.equal((await stored()).planetArrival.runId, naturalRun);
     await assertSingleHunt(naturalRun);
     assert.equal((await stored()).planetArrival.completedBy, 'natural');
-    assert.equal((await stored()).planetArrival.elapsedMs, 62_000);
+    assert.equal((await stored()).planetArrival.elapsedMs, PLANET_ARRIVAL_DURATION_MS);
     await screenshot('15-hunt-after-natural-arrival.png');
   });
   await check('The complete route has no browser exception and every requested visual is available', async () => {
