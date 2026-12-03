@@ -35,7 +35,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     let source=await fs.readFile(path.join(resolveDir,'HuntCanvas.tsx'),'utf8');
     const marker='    const fixedStep = 1 / 60;';
     assert.equal(source.split(marker).length,2,'One production lifecycle instrumentation point');
-    source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},mission,encounterRun});\n'+marker);
+    source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},mission,encounterRun});\n'+marker);
     return{loader:'tsx',resolveDir,contents:source+'\nexport const __qaApiV112={makeEnemy,damageEnemy,createDropShipArrival};\n'};
    }
    const source=await fs.readFile(path.join(resolveDir,'GameClient.tsx'),'utf8');
@@ -102,8 +102,21 @@ try{
   assert.ok(png.length<=100000);await fs.writeFile(path.join(out,name+'.png'),png);
   captures.push({file:name+'.png',bytes:png.length,nativeFile,nativeBytes:original.length,nativeWidth:metadata.width,nativeHeight:metadata.height,nativeSha256:createHash('sha256').update(original).digest('hex'),scope:'Original native PNG retained unchanged; bounded inline preview only.'});console.log('V112_LIFECYCLE_CAPTURE_BEGIN:'+name+':'+png.toString('base64')+':V112_LIFECYCLE_CAPTURE_END');
  };
- await page.waitForFunction(()=>window.__huntLifecycleV112?.runtime&&window.__huntLifecycleV112.state(),null,{timeout:45000});
- await page.getByRole('button',{name:'Commencer la chasse',exact:true}).waitFor();
+ try{
+  await page.waitForFunction(()=>window.__huntLifecycleV112?.runtime&&window.__huntLifecycleV112.state(),null,{timeout:45000});
+  // The actual component's briefing is gated by completion of its native image
+  // Promise.all. A mounted motor alone does not mean that its controls exist.
+  await page.waitForFunction(()=>window.__huntLifecycleV112.runtime.assetsReady===true,null,{timeout:60000});
+  await page.getByRole('button',{name:'Commencer la chasse',exact:true}).waitFor();
+ }catch(error){
+  const observed=await page.evaluate(()=>({
+   runtime:!!window.__huntLifecycleV112?.runtime,assetsReady:window.__huntLifecycleV112?.runtime?.assetsReady??null,
+   state:window.__huntLifecycleV112?.state?.()??null,
+   buttons:[...document.querySelectorAll('button')].map(button=>({text:button.textContent,disabled:button.disabled})).slice(0,40),
+  })).catch(failure=>({diagnosticFailure:String(failure)}));
+  console.error('V112_LIFECYCLE_BOOTSTRAP_FAILURE '+JSON.stringify({runtimeCommit:native.evidence().sourceCommit,observed,browserErrors:errors,nativeAssets:native.evidence()}));
+  throw error;
+ }
  await scenario('mounted briefing owns input and freezes the native simulation until consent',async()=>{
   const before=await state();await page.keyboard.down('ArrowRight');await frame();await page.keyboard.up('ArrowRight');
   const after=await state();assert.equal(after.elapsed,before.elapsed);assert.equal(after.player.x,before.player.x);

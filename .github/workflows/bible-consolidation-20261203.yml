@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: 426b04a71e7eeb6f7979cf98bb6865f2e6d79cdd
+  SOURCE_COMMIT: 34395bd51f86641e72c5eed4f36fe81add9d1082
   BASE_COMMIT: 843c3e21a7a7f4f7e23facdeff85818a2e623f84
 jobs:
   verify-native:
@@ -17,12 +17,12 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: 426b04a71e7eeb6f7979cf98bb6865f2e6d79cdd
+      ASSET_RACCORDS_SOURCE_COMMIT: 34395bd51f86641e72c5eed4f36fe81add9d1082
     steps:
       - name: Checkout the immutable candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 426b04a71e7eeb6f7979cf98bb6865f2e6d79cdd
+          ref: 34395bd51f86641e72c5eed4f36fe81add9d1082
           fetch-depth: 96
           filter: blob:none
           persist-credentials: false
@@ -496,8 +496,62 @@ jobs:
         id: assets
         run: |
           node scripts/materialize-bible-runtime-20261203.mjs
+          node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/materialize-asset-raccords-20261120.mjs candidate
           node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
+          mkdir -p outputs/qa-biome-decor-20261203
+          node --experimental-strip-types scripts/audit-biome-decor-v19.mjs --qa-report outputs/qa-biome-decor-20261203/full-audit.json --contact-root outputs/qa-biome-decor-20261203/contact-sheets
+          node --experimental-strip-types scripts/audit-biome-decor-v19-batch.mjs --manifest art-source/v19/biome-decor/batches/2026-12-03-complements/manifest.json > outputs/qa-biome-decor-20261203/batch-audit.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto'; import {execFileSync} from 'node:child_process';
+          const directory='outputs/qa-biome-decor-20261203',source=process.env.SOURCE_COMMIT;
+          const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          assert.equal(git(['rev-parse','HEAD']),source);
+          const app=git(['rev-parse','HEAD:app']);
+          const pin=file=>{
+           const stat=fs.lstatSync(file);assert(stat.isFile()&&!stat.isSymbolicLink()&&stat.size>0&&stat.size<=16*1024*1024);
+           assert.equal(fs.realpathSync(file),path.resolve(file));
+           const bytes=fs.readFileSync(file);
+           return {path:file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),
+            gitBlob:createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')};
+          };
+          const read=file=>({value:JSON.parse(fs.readFileSync(file,'utf8')),pin:pin(file)});
+          const full=read(directory+'/full-audit.json'),batch=read(directory+'/batch-audit.json');
+          assert.equal(full.value.schemaVersion,1);assert.equal(full.value.packId,'biome-decor-v19');assert.equal(full.value.packVersion,19);
+          assert.equal(full.value.valid,true);assert.equal(full.value.complete,true);assert.deepEqual(full.value.errors,[]);
+          assert.equal(full.value.criteria.biomes,8);assert.equal(full.value.criteria.expectedPerBiome,100);assert.equal(full.value.criteria.expectedTotal,800);
+          assert.equal(full.value.summary.inspected,800);assert.equal(full.value.entries.length,800);
+          assert.equal(full.value.summary.uniqueMasterHashes,800);assert.equal(full.value.summary.uniqueRuntimeHashes,800);
+          const fullById=new Map(full.value.entries.map(row=>[row.id,row]));assert.equal(fullById.size,800);
+          assert.equal(batch.value.schemaVersion,1);assert.equal(batch.value.packVersion,19);assert.equal(batch.value.scope,'batch-only');
+          assert.equal(batch.value.manifest,'art-source/v19/biome-decor/batches/2026-12-03-complements/manifest.json');
+          assert.equal(batch.value.complete,true);assert.equal(batch.value.globalCompletenessEvaluated,false);assert.deepEqual(batch.value.errors,[]);
+          assert.equal(batch.value.summary.expected,258);assert.equal(batch.value.summary.inspected,258);assert.equal(batch.value.entries.length,258);
+          for(const name of ['uniqueSourceHashes','uniqueMasterHashes','uniqueRuntimeHashes'])assert.equal(batch.value.summary[name],258);
+          assert.equal(new Set(batch.value.entries.map(row=>row.id)).size,258);
+          for(const row of batch.value.entries){
+           const all=fullById.get(row.id);assert(all);assert.equal(row.available,true);
+           assert.equal(row.master.sha256,all.master.sha256);assert.equal(row.runtime.sha256,all.runtime.sha256);
+          }
+          assert.equal(full.value.contactSheets.length,8);
+          const contactRoot=path.resolve(directory,'contact-sheets')+path.sep;
+          const contacts=full.value.contactSheets.map(sheet=>{
+           assert(path.resolve(sheet.path).startsWith(contactRoot));
+           const actual=pin(sheet.path);assert.equal(actual.bytes,sheet.bytes);assert.equal(actual.sha256,sheet.sha256);
+           return {biome:sheet.biome,width:sheet.width,height:sheet.height,...actual};
+          });
+          const manifest=pin('art-source/v19/biome-decor/batches/2026-12-03-complements/manifest.json');
+          assert.equal(manifest.gitBlob,git(['rev-parse','HEAD:'+manifest.path]));
+          const receipt={schema:'yautja.biome-decor-audit-receipt.v1',status:'PASS',sourceCommit:source,sourceAppTree:app,
+           global:{pairs:800,biomes:8,uniqueMasterHashes:800,uniqueRuntimeHashes:800,report:full.pin},
+           batch:{originalPng:258,uniqueSourceHashes:258,uniqueMasterHashes:258,uniqueRuntimeHashes:258,report:batch.pin,manifest},
+           contactSheets:contacts,humanArtValidated:false,canonCertified:false,
+           scope:'Actual current master/runtime image decoding, alpha/chroma/padding, uniqueness and original-PNG framing checks. Both complete audit CLIs passed. Contact sheets and full reports remain separate CI artifacts; no human, canonical or physical-placement approval is granted.'};
+          assert.equal(git(['rev-parse','HEAD']),source);assert.equal(git(['rev-parse','HEAD:app']),app);
+          fs.writeFileSync(directory+'/audit-receipt.json',JSON.stringify(receipt,null,2)+'\n');
+          console.log(JSON.stringify({status:'PASS',sourceCommit:source,pairs:800,originalPng:258,contactSheets:contacts.length,receipt:directory+'/audit-receipt.json'}));
+          NODE
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
@@ -750,7 +804,42 @@ jobs:
             capsules:value.capsules.map(({file,sha256,sourceCommit,release})=>({file,sha256,sourceCommit,release})),
             scope:'Summary only. Full unchanged historical input rows remain in the standard Actions artifact; they are not appended to the bounded provenance transport.'};
           }
-          fs.writeFileSync('outputs/qa-bible-final-20261203/source.json',JSON.stringify({historicalSharedInputs,sourceCommit:source,sourceAppTree:git(['rev-parse','HEAD:app']),sourceRootTree:git(['rev-parse','HEAD^{tree}']),baseCommit:process.env.BASE_COMMIT,workflowRef:process.env.GITHUB_WORKFLOW_REF,workflowCommit:process.env.GITHUB_WORKFLOW_SHA,runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,imageOS:process.env.ImageOS??null,imageVersion:process.env.ImageVersion??null,osRelease:fs.readFileSync('/etc/os-release','utf8')},scope:'Exact immutable source; generated Prey runtime and sparse materialization are separately recorded.'},null,2)+'\n');
+          const pinDecorProof=file=>{
+           const stat=fs.lstatSync(file);assert(stat.isFile()&&!stat.isSymbolicLink()&&stat.size>0&&stat.size<=8*1024*1024);
+           assert.equal(fs.realpathSync(file),path.resolve(file));
+           const raw=fs.readFileSync(file);
+           return {path:file,bytes:raw.length,sha256:createHash('sha256').update(raw).digest('hex'),
+            gitBlob:createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')};
+          };
+          const currentDecorPath='outputs/qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json';
+          let currentDecorInputs={path:currentDecorPath,status:'MISSING'};
+          if(fs.existsSync(currentDecorPath)){
+           const value=JSON.parse(fs.readFileSync(currentDecorPath,'utf8'));
+           assert.equal(value.schema,'yautja.current-v19-materialization.v1');assert.equal(value.status,'PASS');
+           assert.equal(value.sourceCommit,source);assert.equal(value.sourceAppTree,git(['rev-parse','HEAD:app']));
+           assert.equal(value.declaredPairs,800);assert.equal(value.declaredPairFiles,1600);
+           assert.equal(value.currentCatalogueInputs,1859);assert.equal(value.originalPngFiles,258);
+           assert.deepEqual(value.sourceAfter,value.sourceBefore);
+           currentDecorInputs={receipt:pinDecorProof(currentDecorPath),status:value.status,declaredPairs:800,
+            declaredPairFiles:1600,currentCatalogueInputs:1859,originalPngFiles:258,files:value.files,totalInputBytes:value.bytes,
+            scope:'Summary of current HEAD catalogue materialization. Full regular-Git-leaf entries and immutable PNG/source pins remain only in the standard Actions artifact.'};
+          }
+          const decorAuditPath='outputs/qa-biome-decor-20261203/audit-receipt.json';
+          let biomeDecorAudits={path:decorAuditPath,status:'MISSING'};
+          if(fs.existsSync(decorAuditPath)){
+           const value=JSON.parse(fs.readFileSync(decorAuditPath,'utf8'));
+           assert.equal(value.schema,'yautja.biome-decor-audit-receipt.v1');assert.equal(value.status,'PASS');
+           assert.equal(value.sourceCommit,source);assert.equal(value.sourceAppTree,git(['rev-parse','HEAD:app']));
+           assert.equal(value.global.pairs,800);assert.equal(value.batch.originalPng,258);assert.equal(value.contactSheets.length,8);
+           assert.equal(value.humanArtValidated,false);assert.equal(value.canonCertified,false);
+           for(const [record,expected] of [[value.global.report,'outputs/qa-biome-decor-20261203/full-audit.json'],[value.batch.report,'outputs/qa-biome-decor-20261203/batch-audit.json']]){
+            assert.equal(record.path,expected);assert.deepEqual(pinDecorProof(expected),record);
+           }
+           biomeDecorAudits={receipt:pinDecorProof(decorAuditPath),status:value.status,pairs:800,originalPng:258,contactSheets:8,
+            reports:[value.global.report,value.batch.report],humanArtValidated:false,canonCertified:false,
+            scope:'Executed full image audit and original-PNG framing audit. Complete entries/contact sheets stay in the standard artifact; artistic/canonical certification remains ungranted.'};
+          }
+          fs.writeFileSync('outputs/qa-bible-final-20261203/source.json',JSON.stringify({historicalSharedInputs,currentDecorInputs,biomeDecorAudits,sourceCommit:source,sourceAppTree:git(['rev-parse','HEAD:app']),sourceRootTree:git(['rev-parse','HEAD^{tree}']),baseCommit:process.env.BASE_COMMIT,workflowRef:process.env.GITHUB_WORKFLOW_REF,workflowCommit:process.env.GITHUB_WORKFLOW_SHA,runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,imageOS:process.env.ImageOS??null,imageVersion:process.env.ImageVersion??null,osRelease:fs.readFileSync('/etc/os-release','utf8')},scope:'Exact immutable source; generated Prey runtime and sparse materialization are separately recorded.'},null,2)+'\n');
           const explicit=['tests/dev-travel-destinations.test.mjs','tests/dev-travel-session.test.mjs','tests/dev-strategic-exercises-20261203.test.mjs','tests/hunter-official-part-art-v215.test.mjs','tests/earth-field-gift-replay-discrimination-20261203.test.mjs','tests/runtime-replacements-20261203.test.mjs','tests/warp-epochs-v165.test.mjs','tests/warp-greyback-wgb.test.mjs','tests/warp-module-bay.test.mjs','tests/tantalus-warp-v167.test.mjs','tests/warp-contract-branches-20261203.test.mjs','tests/orbital-signals-v175.test.mjs','tests/orbital-signals-all-systems-20261203.test.mjs','tests/space-routes-v159.test.mjs','tests/mausoleum.test.mjs','tests/campaign-slots.test.mjs','tests/save-storage-status.test.mjs','tests/sound-lifecycle.test.mjs','tests/desktop-protocol.test.mjs','tests/desktop-build-paths.test.mjs','tests/desktop-image-windows.test.mjs','tests/active-hunt-ownership.test.mjs','tests/active-hunt-save.test.mjs','tests/game-client-active-hunt.test.mjs','tests/native-image-preload-v94.test.mjs','tests/page-activity-v94.test.mjs'];
           const changed=git(['diff','--name-only',process.env.BASE_COMMIT,source,'--','tests']).split('\n').filter(file=>/^tests\/.*\.test\.(mjs|ts)$/.test(file));
           const files=[...new Set([...explicit,...changed])].filter(file=>fs.existsSync(file)).sort();
@@ -850,7 +939,7 @@ jobs:
         id: dev
         if: always() && steps.freeze.outcome == 'success'
         env:
-          BIBLE_DEV_SOURCE_COMMIT: 426b04a71e7eeb6f7979cf98bb6865f2e6d79cdd
+          BIBLE_DEV_SOURCE_COMMIT: 34395bd51f86641e72c5eed4f36fe81add9d1082
         run: |
           mkdir -p outputs/qa-bible-dev-20261203
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4196 > outputs/qa-bible-dev-20261203/shared-next.log 2>&1 &
@@ -967,7 +1056,7 @@ jobs:
           const groups={install:['INSTALL'],assets:['HISTORICAL_INPUTS','ASSETS','CUSTOM_ASSETS','BIOMASK_ASSETS','DLC_PREPARE','PREY_RUNTIME'],source:['SOURCE'],node:['BROWSER','NODE'],lint:['LINT'],typecheck:['TYPECHECK'],build:['BUILD'],freeze:['FREEZE'],dev:['DEV'],warp:['WARP'],orbital:['ORBITAL'],dlc:['DLC','GUARDS'],desktop:['DESKTOP'],final_freeze:['FINAL_FREEZE']};
           const scopes={
            install:'Locked npm dependency installation without lifecycle scripts; no gameplay or art approval.',
-           assets:'Two immutable V110/V111 migration capsule shared sets (1219 exact HEAD files with original historical SHA256/size pins, including four explicit empty logs) are materialized before the first official snapshot; private source preimages stay isolated under the original helpers. Official runtime with833unchanged historical public pins and4explicit youngling replacements independently verified against original and current Git/SHA256 bytes; actual official V113 candidate generation plus strict readbacks before and after the customization and1393-view hydrations; declared scene fixtures and customization public/source-art Git bytes composed from the pinned historical manifest plus19source-tree diffs and27replacements; generated Prey pack, original sprite/prop checks, Badlands roles and1393declared biomask edition source views remain separately identified (technical byte admission only). No human or canonical art approval.',
+           assets:'The current V19 catalogue materializer verifies1859literal master/runtime/original-PNG/batch-manifest inputs before the first official snapshot; actual full800-pair image and258-original-PNG batch CLIs then check decoding, alpha/chroma/padding, hashes and source framing, with contact sheets and exact separate receipts retained as technical evidence. Two immutable V110/V111 migration capsule shared sets (1219 exact HEAD files with original historical SHA256/size pins, including four explicit empty logs) are materialized before the first official snapshot; private source preimages stay isolated under the original helpers. Official runtime with833unchanged historical public pins and4explicit youngling replacements independently verified against original and current Git/SHA256 bytes; actual official V113 candidate generation plus strict readbacks before and after the customization and1393-view hydrations; declared scene fixtures and customization public/source-art Git bytes composed from the pinned historical manifest plus19source-tree diffs and27replacements; generated Prey pack, original sprite/prop checks, Badlands roles and1393declared biomask edition source views remain separately identified (technical byte admission only). No human or canonical art approval.',
            source:'Immutable source/app tree, installed Next guide and exact selected test/lint inputs.',
            node:'Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case.',
            lint:'Existing ESLint rules on changed maintained TypeScript and MJS files; no gameplay claim.',
@@ -1238,6 +1327,7 @@ jobs:
             outputs/qa-bible-final-20261203/
             outputs/publishable/
             outputs/qa-biomask-edition-inputs-20261203/
+            outputs/qa-biome-decor-20261203/
             outputs/qa-vm-history-inputs-20261203/
             outputs/qa-bible-dev-20261203/
             outputs/qa-dev-exercises/
@@ -1273,9 +1363,12 @@ jobs:
         with:
           name: bible-native-20261203
           path: evidence
-      - name: Transport selected exact proof bytes as bounded read-only log records
+      - name: Prepare trusted read-only transport source (part 1)
         run: |
-          python3 - '${{ matrix.group }}' <<'PY'
+          umask 077
+          bible_transport_dir=$(mktemp -d "$RUNNER_TEMP/bible-readonly-transport-20261203.XXXXXX")
+          printf 'BIBLE_READONLY_TRANSPORT=%s\n' "$bible_transport_dir/transport.py" >> "$GITHUB_ENV"
+          cat > "$bible_transport_dir/transport.py" <<'PY'
           import base64,binascii,hashlib,io,json,os,re,stat,sys,zipfile
           from pathlib import Path,PurePosixPath
           from xml.etree import ElementTree as ET
@@ -1426,6 +1519,12 @@ jobs:
              raw=archive.read(info)
              assert len(raw)==info.file_size and (binascii.crc32(raw)&0xffffffff)==info.CRC
              pin=pins[info.filename];record=next(row for row in receipt['entries'] if row['archiveMember']==info.filename)
+          PY
+      - name: Finish trusted read-only transport source (part 2)
+        run: |
+          test -f "$BIBLE_READONLY_TRANSPORT"
+          test ! -L "$BIBLE_READONLY_TRANSPORT"
+          cat >> "$BIBLE_READONLY_TRANSPORT" <<'PY'
              exact(raw,pin);exact(raw,record['original'])
              assert format(info.CRC,'08x')==record['crc32']
              assert original_ooxml(raw)==record['ooxml']
@@ -1614,3 +1713,10 @@ jobs:
           print(finish)
           
           PY
+          chmod 0400 "$BIBLE_READONLY_TRANSPORT"
+      - name: Transport selected exact proof bytes as bounded read-only log records
+        run: |
+          test -f "$BIBLE_READONLY_TRANSPORT"
+          test ! -L "$BIBLE_READONLY_TRANSPORT"
+          test "$(git hash-object --no-filters "$BIBLE_READONLY_TRANSPORT")" = "eb3c93bdbee64912a9642c3ef3a7cd1cac831d0c"
+          python3 "$BIBLE_READONLY_TRANSPORT" '${{ matrix.group }}'

@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "sourceCommit": "426b04a71e7eeb6f7979cf98bb6865f2e6d79cdd",
+  "workflowRun": 47127783463,
+  "job": 144328838074,
+  "status": "SOURCE_DEPENDENCIES_VERIFIED_BROWSER_RECHECK_PENDING",
+  "scope": "Source-declared assets for companion residence, the charter meters, optional crew dialogue and berth capacity UI. This fixture hydration does not modify or artistically qualify the images.",
+  "baselineFixture": {
+    "path": "tests/fixtures/clan-ship-browser-assets.json",
+    "gitBlob": "b780f19933583fbc438ee7d46047648c63eab85d",
+    "paths": 198
+  },
+  "resultingPaths": 220,
+  "observedFailure": {
+    "check": 8,
+    "line": "scripts/qa-clan-ship-operations.mjs:381",
+    "reportedMissingAssets": 7,
+    "brokenSceneImages": [
+      "/game/interface/companions/reserve.png",
+      "/game/interface/companions/assign.png"
+    ],
+    "limitation": "The five other missing HTTP paths are not printed by the failed run. The list below is derived from the exact UI source graph, including later states of this same route."
+  },
+  "sourceConsumers": [
+    {
+      "path": "app/game/CompanionResidencePanel.tsx",
+      "gitBlob": "69cbb8ab5d474997dbbbf246b27bdf9d7b1594f6"
+    },
+    {
+      "path": "app/game/ClanShipCharterV209.tsx",
+      "gitBlob": "db1018438df72dc9985da12fcda7559dffd0eebc"
+    },
+    {
+      "path": "app/game/ClanShipCharterV209.module.css",
+      "gitBlob": "61248894f10ffa2e4bd379390a39b692014e65ce"
+    },
+    {
+      "path": "app/game/ClanShipCrewDialogue.tsx",
+      "gitBlob": "da745ff03ca71235cc85787e8bbacb6b0a78d7ec"
+    },
+    {
+      "path": "app/game/InterlocutorFrameV200.tsx",
+      "gitBlob": "66399610c0559dae46efb4aeae7e44c00c28afb8"
+    },
+    {
+      "path": "app/game/InterlocutorFrameV200.module.css",
+      "gitBlob": "0e9ee9e7c963d4b035f1d6ebab3392a2826a0622"
+    },
+    {
+      "path": "app/game/ActionGlyphV200.tsx",
+      "gitBlob": "e0c43c8b3aa665bf7da0e997e2add9edab0c83c4"
+    },
+    {
+      "path": "app/game/ClanShipOperationsPanel.tsx",
+      "gitBlob": "9cebf8ed7f62c5f63ac9a9e8ba4d68d34c462e4d"
+    }
+  ],
+  "dependencyGroups": [
+    {
+      "count": 6,
+      "pathsPrefix": "public/game/interface/companions/",
+      "basis": "CompanionGlyphId union and CompanionGlyph URL in CompanionResidencePanel."
+    },
+    {
+      "count": 5,
+      "pathsPrefix": "public/game/interface/v208/clan-charter/",
+      "basis": "reserves/coque/moral/fatigue Dial IDs and the CSS fill."
+    },
+    {
+      "count": 6,
+      "pathsPrefix": "public/game/portraits/v200/crew-",
+      "basis": "Six crew identities pass through ClanShipCrewDialogue and portraitPathV200, including eager portraits inside closed optional conversations."
+    },
+    {
+      "count": 1,
+      "path": "public/game/interface/v200/frame.webp",
+      "basis": "InterlocutorFrameV200 CSS border image."
+    },
+    {
+      "count": 2,
+      "pathsPrefix": "public/game/interface/v200/actions/",
+      "basis": "The crew-topic buttons use only parler and saluer."
+    },
+    {
+      "count": 2,
+      "pathsPrefix": "public/game/interface/postes/",
+      "basis": "The operation panel renders occupe and vide for berth capacity."
+    }
+  ],
+  "verifiedAssetCount": 22,
+  "verifiedAssetBytes": 1538512,
+  "assets": [
+    {
+      "path": "public/game/interface/companions/active.png",
+      "bytes": 1211,
+      "gitBlob": "e30c805c68d0a7996d14959898d7777e245c2421",
+      "sha256": "ee5213ef468f28397154eb49df52090d77bba7cd5aa29a95960f9627d48cecc0"
+    },
+    {
+      "path": "public/game/interface/companions/assign.png",
+      "bytes": 1369,
+      "gitBlob": "f8644037f82efd018439bc87209f260305822c9f",
+      "sha256": "aaf864dc1124ee98040d3de4eed9fb6f0a6e1d9864ae507a1e9373a374cad977"
+    },
+    {
+      "path": "public/game/interface/companions/locked.png",
+      "bytes": 1184,
+      "gitBlob": "105734d939f20b0ffda98fdca3651e207741b568",
+      "sha256": "e421f70b2def2d5819fe7c9725c540a5d6569108a98456349985ed1526ad331f"
+    },
+    {
+      "path": "public/game/interface/companions/on-mission.png",
+      "bytes": 1415,
+      "gitBlob": "d7c86b5b120dd8bf523f88022639b9e89d532051",
+      "sha256": "1c8b144293bda038e9f0707dec5d2ae359c3cc104efd8b5844df67a4cee03bc3"
+    },
+    {
+      "path": "public/game/interface/companions/recruit.png",
+      "bytes": 1143,
+      "gitBlob": "8bf9a48748b0c8d578b03207fe57f771bd976374",
+      "sha256": "442d723d93b5792f57bead846852c053dde91c3250dc8d68b5ef8b138ce45f5c"
+    },
+    {
+      "path": "public/game/interface/companions/reserve.png",
+      "bytes": 1084,
+      "gitBlob": "1dc4577a95bd8cd57209596454b030d8ea8b1d06",
+      "sha256": "a2a4637fb8f413d823b539a6588fc6bb362fb3fe1977eecf3b116a158342bd4a"
+    },
+    {
+      "path": "public/game/interface/postes/occupe.webp",
+      "bytes": 1126,
+      "gitBlob": "9e0120e99163173d282398dd40fd96f549bf2e8d",
+      "sha256": "d41a10746eef8b596a51c872d2d10c2aed82fec1d185985f5b9f5e8f73db68be"
+    },
+    {
+      "path": "public/game/interface/postes/vide.webp",
+      "bytes": 896,
+      "gitBlob": "de6d56543f0a946f398f608bcfb31a031fff77a1",
+      "sha256": "5f114413558d57f37556480145fc6be3fd357fc342f9c9516354fe19e3f60531"
+    },
+    {
+      "path": "public/game/interface/v200/actions/parler.webp",
+      "bytes": 15938,
+      "gitBlob": "e20360177e6dcb8f3d12b73f5a61ece47b1fac74",
+      "sha256": "23e7e4e3b975ec7c1d20414d19efae4864f42e88bf166da0992c5790cd2eedc8"
+    },
+    {
+      "path": "public/game/interface/v200/actions/saluer.webp",
+      "bytes": 15186,
+      "gitBlob": "b9da8306406dd83b418aaaf0bad26dec5839b4c1",
+      "sha256": "c7d858f2562009be7cea8c45f35e47d6e14f1decf81e24f694ec355fc3a3cd66"
+    },
+    {
+      "path": "public/game/interface/v200/frame.webp",
+      "bytes": 47202,
+      "gitBlob": "f79588457f2bef9129f2c7f6b6a07b8b23b7ccc9",
+      "sha256": "8485a69da66fa96b2a491feef5f5e5eaba1cb3ba055acc970b76bed486d87abc"
+    },
+    {
+      "path": "public/game/interface/v208/clan-charter/coque.webp",
+      "bytes": 7474,
+      "gitBlob": "23a5b2233fcca261b8bca7bd57116ef376bbb66e",
+      "sha256": "8be78df541e9708394cdd22b27934bf4dd0c3a726fc0d3c036601c3908089b71"
+    },
+    {
+      "path": "public/game/interface/v208/clan-charter/fatigue.webp",
+      "bytes": 7014,
+      "gitBlob": "86c29dd472a1bb213c63b57ee002b104d26c1ef9",
+      "sha256": "2513d2304b7b3a11342951d685ad399dff6a551e35a210d6c4354cae23038e7a"
+    },
+    {
+      "path": "public/game/interface/v208/clan-charter/fill.webp",
+      "bytes": 390,
+      "gitBlob": "0cc23595dc1b5dd3aaca0d0e63c7b3b3a5bb62f6",
+      "sha256": "ee6e38c85a7107dd8377cf04ac8d5e9c7de4944f939b2bfaf054fdf1d0290aab"
+    },
+    {
+      "path": "public/game/interface/v208/clan-charter/moral.webp",
+      "bytes": 7372,
+      "gitBlob": "086c19c65e8b0379018b7061d6d88bcfb5e00e6d",
+      "sha256": "decdba3ccd545e166167d5e6649ee8cf01c88800e02d8ff866a85eea91227f63"
+    },
+    {
+      "path": "public/game/interface/v208/clan-charter/reserves.webp",
+      "bytes": 7016,
+      "gitBlob": "06775a61afcac2892aeb4e0e07691df2d8a7b6c9",
+      "sha256": "7f1df519e3bb76ccedef9122b235e0e8177a87f91c062b24cf3208626cdb00bc"
+    },
+    {
+      "path": "public/game/portraits/v200/crew-ash-scar.webp",
+      "bytes": 210374,
+      "gitBlob": "65927d9911cb45dab1373a59495497e04748fc4a",
+      "sha256": "c3c666d03f3b90e327eae16801978153c33c759c5939e13ff2bcab8de4133773"
+    },
+    {
+      "path": "public/game/portraits/v200/crew-black-suture.webp",
+      "bytes": 249422,
+      "gitBlob": "32244069dc9ea8e1b939870fcf3299963de572b9",
+      "sha256": "00f2bb9e9940bd558f3f1e5e1c8466bc85edf39ea460899afcf2ef0b7680b450"
+    },
+    {
+      "path": "public/game/portraits/v200/crew-cold-trace.webp",
+      "bytes": 247834,
+      "gitBlob": "f84b6eec66dfc9330d43dc7c9feeea4a18c991b8",
+      "sha256": "0de4b78cfb2018af77fdf1d6abb8e0050d179173a3183fed7be028e07733b502"
+    },
+    {
+      "path": "public/game/portraits/v200/crew-iron-claw.webp",
+      "bytes": 233384,
+      "gitBlob": "99fb4e4c8c9f54e45be9aa27d0c0fd3f77236a6d",
+      "sha256": "78c0bd845ff7ec9991053a25b21306d9354120e054d1748e8d397252cf7a3854"
+    },
+    {
+      "path": "public/game/portraits/v200/crew-star-watch.webp",
+      "bytes": 232102,
+      "gitBlob": "7ae2cab39ae3fe87eac2a98cb96cfd2a8449b270",
+      "sha256": "9005f6ffad392a1009d20f7677765e6f8a4b5e28bc4282ec7ae89b4a77976b37"
+    },
+    {
+      "path": "public/game/portraits/v200/crew-threshold-guard.webp",
+      "bytes": 248376,
+      "gitBlob": "9dc2a8f86a08a9e5a4c88115d1a22b9a616c735d",
+      "sha256": "0c15083ad72b476371a1ce80d1f3620a6101e6c55c1dfbf9a9afa85a6be89f77"
+    }
+  ],
+  "validation": "Each asset was read as actual GitHub base64 bytes at sourceCommit; decoded byte count and Git blob were matched to repository metadata, and SHA256 was computed from those bytes. The browser recipe and its image, missing-request and save assertions are unchanged."
+}

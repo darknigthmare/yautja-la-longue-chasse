@@ -303,12 +303,14 @@
     {
       "id": "L20-DELIVERY-03",
       "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
-      "sourceDetail": "Sources du Temple et de la triade",
-      "criterion": "Chargeurs V70/V90 via décodeur natif borné ; dimensions, échecs et banque atomique préservent les sources originales.",
+      "sourceDetail": "Sprites natifs : Temple, triade et décors",
+      "criterion": "Chargeurs V70/V90 via décodeur natif borné ; dimensions, échecs et banque atomique préservent les sources originales. Raccorder les 800 paires V19 de la source d9b316b8, la projection native et leurs entrées au snapshot courant, sans modifier les inventaires historiques.",
       "status": "SOURCE PRÉPARÉE · À QUALIFIER",
-      "result": "Les acteurs HuntCanvas, nouvelles animations et validation artistique ne sont pas acquis par un test de chargement.",
+      "result": "Les acteurs HuntCanvas, nouvelles animations et validation artistique ne sont pas acquis par un test de chargement. La disponibilité des paires ne certifie pas la mise en scène de chaque occurrence ni sa fidélité canonique.",
       "evidence": [
-        "app/game/youthNativeSupplementArt.ts"
+        "app/game/youthNativeSupplementArt.ts",
+        "app/game/environmentPropAvailabilityData.ts",
+        "scripts/runtime-v113-inputs.json"
       ]
     },
     {
