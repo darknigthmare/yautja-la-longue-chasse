@@ -581,7 +581,7 @@ function solveContract(start) {
 }
 
 // W-01 et W-02 (V215) s'ouvrent par la chasse complète, sans duel : voir warp-contracts-v215.test.mjs.
-for (const branch of contracts.WARP_CONTRACT_BRANCHES.filter(b => b !== "W-01" && b !== "W-02")) {
+for (const branch of contracts.WARP_CONTRACT_BRANCHES.filter(branch => trials.isWarpEncounterBranch(branch))) {
   test(branch + " ouvre trois variantes et archive leurs traces à l’ancre après le duel", () => {
     const beforeDuel = archiveFieldSurvey(branch);
     assert.equal(warp.departWarpContractV165(beforeDuel, full).accepted, false);
