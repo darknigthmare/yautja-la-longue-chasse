@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-dark-horse-25th",
+  "arenaId": "arena-dlc-user-dark-horse-25th-duel",
+  "runtimeArenaId": "arena-149-dark-horse-new-york",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/69c9bee48e837c1bbb78492e9575269d3818edcd1f5573e37280c14ed1d42ee5.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/69c9bee48e837c1bbb78492e9575269d3818edcd1f5573e37280c14ed1d42ee5.png",
+    "stanceSha256": "69c9bee48e837c1bbb78492e9575269d3818edcd1f5573e37280c14ed1d42ee5",
+    "defaultVariantId": "dark-horse-25th-avec-casque-69c9bee48e"
+  },
+  "variants": [
+    {
+      "id": "dark-horse-25th-avec-casque-69c9bee48e",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/69c9bee48e837c1bbb78492e9575269d3818edcd1f5573e37280c14ed1d42ee5.png",
+      "sha256": "69c9bee48e837c1bbb78492e9575269d3818edcd1f5573e37280c14ed1d42ee5"
+    },
+    {
+      "id": "dark-horse-25th-sans-casque-5e7315e3b6",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/5e7315e3b64202de94917cec19b35335a2ded0edf612617eb07203d6695b16f4.png",
+      "sha256": "5e7315e3b64202de94917cec19b35335a2ded0edf612617eb07203d6695b16f4"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/toy-fair/172397255-toy-fair-day-3-heroes-of-the-storm-1-4-scale-1979-alien-25th-anniversary-dark-horse-predator-figures",
+    "https://titanbooks.com/8986-the-complete-predator-omnibus/",
+    "https://necaonline.com/2015/02/predator-7-scale-action-figure-25th-anniversary-dark-horse-comic-book-predator/"
+  ]
+}

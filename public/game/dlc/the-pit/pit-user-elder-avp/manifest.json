@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-elder-avp",
+  "fighterId": "user-elder-avp",
+  "title": "Elder — AVP — Chambre sacrificielle",
+  "stageIds": [
+    "arena-dlc-user-elder-avp-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1956,
+      "sha256": "da0250558c9d4bf3cfa2ba345ba3c3d6585b81108fd42540453f5a9193172438"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 27488,
+      "sha256": "c6dd0386d6ad1392637763cb3eedffd1e3697899a837ec0327bc1a1fd0ec4d2d"
+    }
+  ],
+  "content": {
+    "id": "pit-user-elder-avp",
+    "fighterId": "user-elder-avp",
+    "title": "Elder — AVP — Chambre sacrificielle",
+    "sourceWork": "AVP — figurines NECA",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/alien-vs-predator",
+      "https://youtu.be/c02eQqMbIBg",
+      "https://necaonline.com/2016/10/predator-7-scale-action-figures-series-17-assortment/",
+      "https://necaonline.com/wp-content/uploads/2016/10/1200x-Elder-.jpg",
+      "https://necaonline.com/wp-content/uploads/2016/10/1200x-Elder4-.jpg"
+    ],
+    "continuityNote": "Cadre commun AVP 2004 ; recommandation liée à l’œuvre, sans présence de chaque membre attestée dans cette salle exacte.",
+    "intro": "Elder — AVP entre en lice sur le terrain « Chambre sacrificielle ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-elder-avp-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-elder-avp-duel",
+        "slug": "duel",
+        "name": "Chambre sacrificielle · Elder — AVP",
+        "setting": "Chambre des hôtes dans la pyramide",
+        "sector": 0,
+        "visualTheme": "Chambre sacrificielle",
+        "landmarks": [],
+        "canonicalStatus": "Cadre commun AVP 2004 ; recommandation liée à l’œuvre, sans présence de chaque membre attestée dans cette salle exacte.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-122-avp-2004-sacrificial-chamber",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-elder-avp-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Elder — AVP dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-elder-avp",
+        "role": "play-fighter",
+        "cosmeticReward": "user-elder-avp-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-elder-avp-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-elder-avp-title-duel",
+        "type": "title",
+        "label": "Elder — AVP · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Chambre sacrificielle.",
+        "exclusiveToPack": "user-elder-avp"
+      }
+    ]
+  }
+}

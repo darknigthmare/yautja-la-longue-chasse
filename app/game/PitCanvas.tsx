@@ -208,6 +208,12 @@ import {
   isPitPersonalFighterLiveV147, pitSlotDisplayNameV147,
 } from "./systems/pitPersonalFighterV147";
 import { usePitCombatViewport } from "./usePitCombatViewport";
+import PitDlcSilhouette from "./PitDlcSilhouette";
+import PitDlcPackPanel from "./PitDlcPackPanel";
+import { usePitDlc } from "./usePitDlc";
+import { getPitDlcBlockReason, getPitDlcSnapshot, isPitDlcFighterAvailable, isPitDlcArenaAvailable, refreshPitDlc } from "./systems/pitDlcRuntime";
+import { PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStage, pitDlcStageArtUrl, type PitDlcPack } from "./systems/pitDlcCatalogue";
+import { createPitDlcChallengeSession, recordPitDlcChallengeFrame, finishPitDlcChallenges, loadPitDlcProgress, savePitDlcProgress, type PitDlcProgress, type PitDlcChallengeSession } from "./systems/pitDlcChallenges";
 import styles from "./PitCanvas.module.css";
 
 type PitMode = "cpu" | "local" | "training" | "arcade" | "circuit" | "descent";
@@ -328,6 +334,7 @@ interface PitCanvasProps {
   onOpenMasksBrokenPrologue?: () => void;
   /** Independent practice entry. It uses the standard training rules and opponent. */
   masksBrokenPractice?: { onRiposteComplete: () => void };
+  ownerSaveCreatedAt?: string;
   controlBindings: ControlBindings;
   highContrast: boolean;
   reducedGore: boolean;
@@ -359,6 +366,7 @@ interface PitDescentResourceFeedback {
 }
 
 const EMPTY_INPUT: PitInput = Object.freeze({});
+const PIT_DLC_REWARD_TYPE_ORDER = ["title", "banner", "profile-frame"] as const;
 const PIT_PLAYER_ONE_ACTION_IDS = PIT_CONTROL_ACTION_IDS.filter(
   (actionId) => actionId.startsWith("pit.p1"),
 );
@@ -790,7 +798,7 @@ function drawArena(
   canvas.dataset.pitStageStoryV61Events = JSON.stringify(backdropReport.stageStoryV61?.events ?? []);
   canvas.dataset.pitStageStoryV61Missing = JSON.stringify(backdropReport.stageStoryV61?.missingPaths ?? []);
   canvas.dataset.pitStageStoryV61Replaced = JSON.stringify(backdropReport.stageStoryV61?.replacedAmbientEventIds ?? []);
-  canvas.dataset.pitArenaArtSource = arenaArt?.unavailable ? "unavailable" : arenaArt?.productionKit ? "openai-v33-independent" : "legacy-bitmap";
+  canvas.dataset.pitArenaArtSource = arenaArt?.unavailable ? "unavailable" : pitDlcStageArtUrl(pitStageSceneArena(state)) ? "openai-pit-dlc-panorama" : arenaArt?.productionKit ? "openai-v33-independent" : "legacy-bitmap";
   canvas.dataset.pitSceneArenaId = pitStageSceneArena(state);
   canvas.dataset.pitStageSector = state.stageJourney?.sector ?? "neutral";
   canvas.dataset.pitStageTransferFrame = String(state.stageJourney?.transferFrame ?? "");
@@ -1101,12 +1109,16 @@ export function FighterCard({
   side,
   paletteOverride = null,
   variantId = null,
+  presentation = [],
 }: {
   fighterId: PitFighterId;
   variantId?: string | null;
   side: "GAUCHE" | "DROITE";
   paletteOverride?: PitArcadeCosmeticDefinition["palette"] | null;
+  presentation?: PitDlcPack["rewardDefinitions"];
 }) {
+  const dlc = usePitDlc();
+  const available = isPitDlcFighterAvailable(fighterId);
   const fighter = getPitCurrentFighterDefinition(fighterId, variantId);
   const profile = getPitFighterProfile(fighterId);
   const palette = paletteOverride ?? fighter.palette;
@@ -1120,9 +1132,9 @@ export function FighterCard({
   const selectedArt = finalDuelArt ? { ...finalDuelArt, nativeFacing: finalDuelArt.facing, kind: 'static-bitmap' as const, alt: 'Jungle Hunter · duel final sans canon · pose fixe native' }
     : keyArt ?? (bitmapArt ? { ...bitmapArt, alt: fighter.name + " en pied, illustration détourée existante en pose fixe." } : null);
   const unavailableTechnique = pitTechniqueUnavailableReason(fighterId, variantId);
-  const [failedArtSrc, setFailedArtSrc] = useState<string | null>(null);
+  const [failedArtSrc, setFailedArtSrc] = useState<{ src: string; revision: number } | null>(null);
   const [loadedArtSrc, setLoadedArtSrc] = useState<string | null>(null);
-  const visibleArt = selectedArt && failedArtSrc !== selectedArt.src ? selectedArt : null;
+  const visibleArt = selectedArt && (failedArtSrc?.src !== selectedArt.src || failedArtSrc.revision !== dlc.revision) ? selectedArt : null;
   const facing = visibleArt?.nativeFacing === "neutral" ? "neutral" : side === "DROITE" ? "left" : "right";
   return (
     <article
@@ -1130,12 +1142,15 @@ export function FighterCard({
       style={{ "--fighter": palette.primary } as React.CSSProperties}
       aria-label={`Profil de ${fighter.name} · côté ${side.toLocaleLowerCase("fr")}`}
       data-fighter-id={fighterId}
-      data-fighter-art={authoredPortrait ? "authored-idle-pose" : visibleArt?.kind ?? "unavailable"}
+      data-fighter-art={!available ? "dlc-silhouette" : authoredPortrait ? "authored-idle-pose" : visibleArt?.kind ?? "unavailable"}
       data-fighter-variant={userVariant?.id ?? "default"}
+      data-pit-dlc-locked={!available || undefined}
+      data-dlc-profile-frame={available ? presentation.find(reward => reward.type === "profile-frame")?.id : undefined}
     >
       <span className={styles.sideLabel}>{side}</span>
+      {available && presentation.some(reward => reward.type === "banner") ? <span className={styles.dlcBanner}>{presentation.find(reward => reward.type === "banner")?.label}</span> : null}
       <div className={styles.fighterMedia} data-pit-fighter-media>
-        {authoredPortrait ? <PitExtensionPortrait key={fighterId + side} fighterId={fighterId} facing={side === "DROITE" ? "left" : "right"}/> : visibleArt ? (
+        {!available ? <PitDlcSilhouette fighterId={fighterId} /> : authoredPortrait ? <PitExtensionPortrait key={fighterId + side} fighterId={fighterId} facing={side === "DROITE" ? "left" : "right"}/> : visibleArt ? (
           <img
             key={visibleArt.src}
             className={styles.fighterKeyArt}
@@ -1148,16 +1163,17 @@ export function FighterCard({
             decoding="async"
             data-art-ready={loadedArtSrc === visibleArt.src}
             onLoad={() => setLoadedArtSrc(visibleArt.src)}
-            onError={() => setFailedArtSrc(visibleArt.src)}
+            onError={() => setFailedArtSrc({ src: visibleArt.src, revision: dlc.revision })}
           />
         ) : (
           <span className={styles.portraitUnavailable} role="status">Portrait indisponible</span>
         )}
-        {!authoredPortrait && visibleArt && loadedArtSrc !== visibleArt.src && <span className={styles.portraitLoading} role="status">Chargement du portrait…</span>}
+        {available && !authoredPortrait && visibleArt && loadedArtSrc !== visibleArt.src && <span className={styles.portraitLoading} role="status">Chargement du portrait…</span>}
       </div>
-      {!authoredPortrait && !visibleArt ? <small className={styles.fighterArtNotice}>{selectedArt ? <><span>Image indisponible</span> <button type="button" onClick={() => setFailedArtSrc(null)}>Réessayer le portrait</button></> : "Image à produire"}</small> : null}
+      {!available ? <small className={styles.fighterArtNotice}>Pack non installé · combattant indisponible</small> : !authoredPortrait && !visibleArt ? <small className={styles.fighterArtNotice}>{selectedArt ? <><span>Image indisponible</span> <button type="button" onClick={() => setFailedArtSrc(null)}>Réessayer le portrait</button></> : "Image à produire"}</small> : null}
       <h3>{fighter.name}</h3>
       {userVariant && <small className={styles.fighterArtNotice}>{userVariant.label} · {finalDuelArt ? 'deux vues natives OpenAI · aucune animation' : userVariant.sourceArchive.startsWith('OpenAI') ? 'illustration OpenAI référencée · pose fixe' : 'image fournie · pose fixe'}</small>}
+      {available && presentation.some(reward => reward.type === "title") ? <span className={styles.dlcTitle}>{presentation.find(reward => reward.type === "title")?.label}</span> : null}
       <p>{fighter.epithet}{paletteOverride ? " · ARMURE DU JUGEMENT" : ""}</p>
       <small className={styles.techniqueName} data-pit-technique-available={!unavailableTechnique}>TECHNIQUE · {unavailableTechnique ? 'INDISPONIBLE · CANON RETIRÉ' : moveset ? fighter.attacks.technique.label : pitMoveLabelV91(fighterId, 'technique', fighter.attacks.technique.label)}</small>
       {unavailableTechnique && <small className={styles.fighterArtNotice}>{unavailableTechnique}</small>}
@@ -1187,7 +1203,7 @@ export function FighterCard({
             <PitFidelityNoticeV91 fighterId={fighterId} variantId={userVariant?.id ?? variantId}/>
           </details>
         </section> : <PitFidelityNoticeV91 fighterId={fighterId} variantId={userVariant?.id ?? variantId}/>}
-        {visibleArt ? (
+        {available && visibleArt ? (
           <small>
             {visibleArt.kind === "static-bitmap" ? "Illustration détourée existante · pose fixe provisoire." : "Illustration de sélection."}
             {paletteOverride ? " La palette Armure du Jugement colore le repère au sol ; l’illustration conserve ses couleurs." : ""}
@@ -1241,6 +1257,7 @@ export default function PitCanvas({
   onOpenCharacterChronicle,
   onOpenMasksBrokenPrologue,
   masksBrokenPractice,
+  ownerSaveCreatedAt,
   controlBindings,
   highContrast,
   reducedGore,
@@ -1249,12 +1266,37 @@ export default function PitCanvas({
   savedCircuitRuns = {},
   savedDescentRuns = {},
   exitLabel = "Retour au vaisseau",
-  onExit,
+  onExit: onExitRequested,
   onMatchComplete,
   onRunTransition,
   lastReplay = null,
   personalFighterV147 = null,
 }: PitCanvasProps) {
+  const dlc = usePitDlc();
+  const [dlcChecking, setDlcChecking] = useState(false);
+  const dlcCheckPendingRef = useRef(false);
+  const dlcActionEpochRef = useRef(0);
+  const dlcChallengeSessionRef = useRef<PitDlcChallengeSession | null>(null);
+  const [dlcProgress, setDlcProgress] = useState<PitDlcProgress | null>(null);
+  const [dlcRewardNotice, setDlcRewardNotice] = useState("");
+  const [dlcRewardSaveFailed, setDlcRewardSaveFailed] = useState(false);
+  const [equippedDlcRewardIds, setEquippedDlcRewardIds] = useState<readonly string[]>([]);
+  useEffect(() => {
+    dlcChallengeSessionRef.current = null;
+    if (!ownerSaveCreatedAt) return;
+    let active = true;
+    const syncProgress = () => {
+      if (!active) return;
+      const loaded = loadPitDlcProgress(ownerSaveCreatedAt);
+      setDlcProgress(loaded.progress);
+      if (loaded.failure) setDlcRewardNotice("La collection de défis est indisponible. Les données existantes sont conservées.");
+    };
+    queueMicrotask(syncProgress);
+    window.addEventListener("storage", syncProgress);
+    return () => { active = false; window.removeEventListener("storage", syncProgress); };
+  }, [ownerSaveCreatedAt]);
+  const onExit = useCallback(() => { dlcActionEpochRef.current += 1; onExitRequested(); }, [onExitRequested]);
+  useEffect(() => () => { dlcActionEpochRef.current += 1; }, []);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1336,6 +1378,11 @@ export default function PitCanvas({
   const [companionArtRetry, setCompanionArtRetry] = useState(0);
   const [falconerArt, setFalconerArt] = useState<PitFalconerDroneArtBank | null>(null);
   const [falconerArtRetry, setFalconerArtRetry] = useState(0);
+  const chooseArenaWithJourney = useCallback((id: PitArenaId) => {
+    if (!isPitDlcArenaAvailable(id)) return;
+    setArenaId(id);
+    setStageJourneyEnabled(Boolean(getPitDlcStage(id) && getPitStageJourneyForArena(id)));
+  }, []);
   const [sceneBanks, setSceneBanks] = useState<ReadonlyMap<PitArenaId, PitArenaArtBank>>(new Map());
   const [sceneRetry, setSceneRetry] = useState(0);
   const renderedArenaId = combat?.arenaId ?? arenaId;
@@ -1354,10 +1401,11 @@ export default function PitCanvas({
   const retrySceneArt = useCallback(() => { setSceneBanks(new Map()); setSceneRetry(value => value + 1); }, []);
   useEffect(() => {
     const controller = new AbortController();
-    void Promise.all(pitStageJourneyArtIds(renderedArenaId, requestedJourney).map(id => loadPitArenaArt(id, { signal: controller.signal })))
+    const availableArenaIds = pitStageJourneyArtIds(renderedArenaId, requestedJourney).filter(isPitDlcArenaAvailable);
+    void Promise.all(availableArenaIds.map(id => loadPitArenaArt(id, { signal: controller.signal })))
       .then(banks => { if (!controller.signal.aborted) setSceneBanks(new Map(banks.map(bank => [bank.arenaId, bank]))); });
     return () => controller.abort();
-  }, [renderedArenaId, requestedJourney, sceneRetry]);
+  }, [renderedArenaId, requestedJourney, sceneRetry, dlc.revision, dlc.phase]);
   const renderedLeftId = combat?.fighters[0].definitionId ?? leftId;
   const renderedRightId = combat?.fighters[1].definitionId ?? rightId;
   const renderedLeftVariant = combat ? combat.fighters[0].variantId ?? null : leftVariantId;
@@ -1371,7 +1419,7 @@ export default function PitCanvas({
     void loadPitCombatBitmapArt([renderedLeftId, renderedRightId], { signal: controller.signal, variants: [renderedLeftVariant, renderedRightVariant], normalMoves: renderedNormalMoves })
       .then((bank) => { if (!controller.signal.aborted) setFighterArt(bank); });
     return () => controller.abort();
-  }, [renderedLeftId, renderedRightId, renderedLeftVariant, renderedRightVariant, renderedNormalMoves, fighterArtRetry]);
+  }, [renderedLeftId, renderedRightId, renderedLeftVariant, renderedRightVariant, renderedNormalMoves, fighterArtRetry, dlc.revision, dlc.phase]);
   useEffect(() => {
     if (!workbookConclusionsEnabledV107 || !ownsPitWorkbookObjectiveV107(renderedLeftId, renderedRightId, renderedLeftVariant, renderedRightVariant)) return;
     const controller = new AbortController();
@@ -1509,6 +1557,74 @@ export default function PitCanvas({
     ? "Le dernier duel enregistré est illisible ou incompatible."
     : "";
   const activeReplayNotice = replayNotice || invalidReplayMessage;
+  const replayDlcBlockReason = availableReplay ? getPitDlcBlockReason(availableReplay.fighters, pitStageJourneyArtIds(availableReplay.arenaId, availableReplay.rules.stageJourney)) : null;
+  const currentDlcBlockReason = combat ? getPitDlcBlockReason(combat.fighters.map(fighter => fighter.definitionId), pitStageJourneyArtIds(combat.arenaId, combat.rules.stageJourney)) : null;
+  const requirePitDlcContent = useCallback(async (fighters: readonly string[], arenas: readonly string[]) => {
+    if (dlcCheckPendingRef.current) return false;
+    const epoch = dlcActionEpochRef.current;
+    dlcCheckPendingRef.current = true;
+    setDlcChecking(true);
+    try {
+      await refreshPitDlc();
+      if (epoch !== dlcActionEpochRef.current) return false;
+      const reason = getPitDlcBlockReason(fighters, arenas);
+      if (reason) {
+        setReplayNotice(reason + " Ta progression et tes replays sont conservés.");
+        setAriaAnnouncement(reason);
+        return false;
+      }
+      setReplayNotice("");
+      return true;
+    } finally { dlcCheckPendingRef.current = false; setDlcChecking(false); }
+  }, []);
+  const beginDlcChallengeTracking = useCallback((state: PitCombatState, nextMode: PitMode) => {
+    const loaded = ownerSaveCreatedAt ? loadPitDlcProgress(ownerSaveCreatedAt) : null;
+    dlcChallengeSessionRef.current = loaded?.progress ? createPitDlcChallengeSession(state, {
+      resultId: matchResultIdRef.current,
+      ownerSaveCreatedAt: loaded.progress.ownerSaveCreatedAt,
+      playerSlot: 0,
+      mode: nextMode,
+      installedPackIds: Object.entries(getPitDlcSnapshot().packs).filter(([, pack]) => pack.status === "installed").map(([id]) => id),
+    }) : null;
+    setDlcRewardSaveFailed(false);
+    if (loaded?.progress) setDlcRewardNotice(dlcChallengeSessionRef.current ? "Les défis de ce pack sont suivis pendant ce duel." : "");
+  }, [ownerSaveCreatedAt]);
+  const settleDlcChallenges = useCallback(() => {
+    const session = dlcChallengeSessionRef.current;
+    const current = combatRef.current;
+    if (!session || !current || current.phase !== "match-over" || !ownerSaveCreatedAt) return;
+    const loaded = loadPitDlcProgress(ownerSaveCreatedAt);
+    if (!loaded.progress) {
+      setDlcRewardSaveFailed(true);
+      setDlcRewardNotice("La collection de défis n’a pas pu être ouverte. Ton résultat reste disponible pour réessayer.");
+      return;
+    }
+    const completion = finishPitDlcChallenges(session, current, loaded.progress);
+    if (!completion.accepted) return;
+    if (!savePitDlcProgress(completion.progress)) {
+      setDlcRewardSaveFailed(true);
+      setDlcRewardNotice("Les défis accomplis n’ont pas pu être enregistrés. Réessaie avant de quitter ce duel.");
+      return;
+    }
+    dlcChallengeSessionRef.current = null;
+    setDlcRewardSaveFailed(false);
+    setDlcProgress(loadPitDlcProgress(ownerSaveCreatedAt).progress ?? completion.progress);
+    setDlcRewardNotice(completion.unlockedCosmeticIds.length
+      ? "Défis accomplis · récompenses enregistrées : " + completion.unlockedCosmeticIds.map(id => PIT_DLC_CATALOGUE.packs.flatMap(pack => pack.rewardDefinitions).find(reward => reward.id === id)?.label ?? id).join(" · ")
+      : "Résultat des défis enregistré. Consulte les objectifs du pack pour poursuivre ta collection.");
+  }, [ownerSaveCreatedAt]);
+  const selectedDlcPresentation = isPitDlcFighterAvailable(leftId) ? PIT_DLC_CATALOGUE.packs
+    .filter(pack => isPitDlcFighterAvailable(pack.fighterId))
+    .flatMap(pack => pack.rewardDefinitions)
+    .filter(reward => equippedDlcRewardIds.includes(reward.id) && dlcProgress?.unlockedCosmeticIds.includes(reward.id))
+    .sort((left, right) => PIT_DLC_REWARD_TYPE_ORDER.indexOf(left.type) - PIT_DLC_REWARD_TYPE_ORDER.indexOf(right.type)) : [];
+  const equipDlcReward = (id: string) => {
+    const pack = PIT_DLC_CATALOGUE.packs.find(entry => entry.rewardDefinitions.some(reward => reward.id === id));
+    const reward = pack?.rewardDefinitions.find(entry => entry.id === id);
+    if (!pack || !reward || !isPitDlcFighterAvailable(pack.fighterId) || !dlcProgress?.unlockedCosmeticIds.includes(id)) return;
+    setEquippedDlcRewardIds(previous => previous.includes(id) ? previous.filter(entry => entry !== id)
+      : [...previous.filter(entry => !PIT_DLC_CATALOGUE.packs.some(owner => owner.rewardDefinitions.some(other => other.id === entry && other.type === reward.type))), id]);
+  };
   const activeAriaAnnouncement = invalidReplayMessage || ariaAnnouncement;
   const runTransitionSelectionLocked =
     runTransitionPersistence.status === "pending" ||
@@ -1584,7 +1700,7 @@ export default function PitCanvas({
   const briefingArenaState: PitTrainingAssetState = !arenaArt || arenaArt.cancelled || arenaArt.arenaId !== sceneArenaId
     ? "loading" : arenaArt.unavailable || arenaArt.failedPaths.size > 0 ? "failed" : "ready";
   const trainingBriefingReadiness = getPitTrainingBriefingReadiness(briefingFighterStates ?? ["loading", "loading"], briefingArenaState, trainingBriefingTimedOut);
-  const canBeginTrainingLesson = trainingBriefingReadiness.canBegin;
+  const canBeginTrainingLesson = trainingBriefingReadiness.canBegin && !currentDlcBlockReason && !dlcChecking;
   const trainingBriefingAssetStatus = trainingBriefingReadiness.status;
 
   useEffect(() => {
@@ -1628,6 +1744,7 @@ export default function PitCanvas({
   }, [workbookConclusionsEnabledV107, workbookConclusionRelationV107, workbookConclusionArtReadyV107, mode, narrativeEncounter]);
 
   const changePitMode = useCallback((nextMode: PitMode) => {
+    if (dlcCheckPendingRef.current) return;
     if (narrativeEncounter || runTransitionSelectionLocked || (masksBrokenPractice && nextMode !== "training")) return;
     if (!canPitFighterEnterMode(leftId, nextMode)) { setReplayNotice("Chronique de ce chasseur non produite : choisissez Duel CPU, Versus local ou Entraînement."); return; }
     if (personalSelectedV147 && leftId === PIT_PERSONAL_FIGHTER_BASE_V147 && !canPitPersonalFighterEnterModeV147(nextMode)) {
@@ -1950,7 +2067,7 @@ export default function PitCanvas({
     return () => cancelAnimationFrame(request);
   }, [bonusTrial?.status, menuOpen, pausedRef, beginBonusTrial, readAssignedGamepads, resetTraining]);
 
-  const startTrainingLesson = useCallback((id: PitTrainingLessonId) => {
+  const startTrainingLesson = useCallback(async (id: PitTrainingLessonId) => {
     const current = combatRef.current;
     if (!current || current.rules.mode !== "training") return;
     if (current.rules.stageJourney) { setTrainingNotice("Les exercices guidés utilisent le duel neutre. Désactive le parcours dans la sélection pour les lancer."); return; }
@@ -1961,6 +2078,9 @@ export default function PitCanvas({
       return;
     }
     const prepared = preparePitTrainingBriefing(current, id);
+    const resultId = matchResultIdRef.current;
+    if (!await requirePitDlcContent(prepared.state.fighters.map(fighter => fighter.definitionId), [prepared.state.arenaId])) return;
+    if (!combatRef.current || combatRef.current.rules.mode !== "training" || resultId !== matchResultIdRef.current) return;
     clearTrainingActivity();
     resetLiveInputs();
     recorderRef.current = null;
@@ -1975,11 +2095,13 @@ export default function PitCanvas({
     setAriaAnnouncement(prepared.lesson.message);
     changeCombat(prepared.state);
     window.requestAnimationFrame(() => trainingBriefingRef.current?.focus({ preventScroll: true }));
-  }, [setAnnouncement, changeCombat, clearTrainingActivity, resetLiveInputs]);
+  }, [setAnnouncement, changeCombat, clearTrainingActivity, resetLiveInputs, requirePitDlcContent]);
 
-  const beginPreparedTrainingLesson = useCallback(() => {
+  const beginPreparedTrainingLesson = useCallback(async () => {
     const current = combatRef.current, lesson = trainingLessonRef.current;
     if (!current || !lesson) return;
+    if (!await requirePitDlcContent(current.fighters.map(fighter => fighter.definitionId), [current.arenaId])) return;
+    if (combatRef.current !== current || trainingLessonRef.current !== lesson) return;
     const started = beginPitTrainingBriefing(current, lesson, {
       status: trainingBriefingAssetStatus, canBegin: canBeginTrainingLesson,
     });
@@ -1993,7 +2115,7 @@ export default function PitCanvas({
     setAnnouncement("EXERCICE GUIDÉ");
     setAriaAnnouncement("Exercice commencé. " + started.lesson.message);
     focusCombatRoot();
-  }, [setAnnouncement, canBeginTrainingLesson, trainingBriefingAssetStatus, focusCombatRoot, resetLiveInputs]);
+  }, [setAnnouncement, canBeginTrainingLesson, trainingBriefingAssetStatus, focusCombatRoot, resetLiveInputs, requirePitDlcContent]);
 
   useEffect(() => {
     if (trainingLesson?.status !== "briefing") return;
@@ -2034,14 +2156,23 @@ export default function PitCanvas({
     }
   }, []);
 
-  const launchLiveMatch = useCallback((
+  const launchLiveMatch = useCallback(async (
     playerId: PitVersusFighterId,
     opponentId: PitFighterId,
     nextArenaId: PitArenaId,
     nextMode: PitMode,
     descentRunState?: PitDescentRun,
     descentNode?: PitDescentNode,
+    useLinkedStage?: boolean,
   ) => {
+    if (playerId === opponentId) {
+      const message = "Choisissez deux combattants différents pour entrer dans l’arène.";
+      setReplayNotice(message);
+      setAriaAnnouncement(message);
+      return;
+    }
+    const nextJourney = (useLinkedStage ?? stageJourneyEnabled) && (nextMode === "cpu" || nextMode === "local" || nextMode === "training") ? getPitStageJourneyForArena(nextArenaId)?.id : undefined;
+    if (!await requirePitDlcContent([playerId, opponentId], pitStageJourneyArtIds(nextArenaId, nextJourney))) return;
     const playerVariant = playerId === leftId ? leftVariantId : null;
     const opponentVariant = opponentId === rightId ? rightVariantId : null;
     const normalMoves = narrativeEncounter?.normalMoves ?? (workbookCombatEnabledV112 && getPitWorkbookBackwardThrowSupportV112(playerId, opponentId, [playerVariant, opponentVariant]).supported && (nextMode === 'cpu' || nextMode === 'local' || nextMode === 'training') ? PIT_WORKBOOK_COMBAT_RECIPE_V112 : workbookCombatEnabledV109 && getPitWorkbookForwardThrowSupportV109(playerId, opponentId, [playerVariant, opponentVariant]).supported && (nextMode === 'cpu' || nextMode === 'local' || nextMode === 'training') ? PIT_WORKBOOK_COMBAT_RECIPE_V109 :
@@ -2067,19 +2198,13 @@ export default function PitCanvas({
           equipment:'source-equipped', armor:'source-intact', mask:'source-default'}).available)));
       if (refused || !workbookDeviceArtV107?.ready) {setAriaAnnouncement(refused ? 'Cette apparence ne possède pas les gestes natifs requis.' : 'Les images des dispositifs sont encore en chargement.'); return;}
     }
-    if (playerId === opponentId) {
-      const message = "Choisissez deux combattants différents pour entrer dans l’arène.";
-      setReplayNotice(message);
-      setAriaAnnouncement(message);
-      return;
-    }
     let next = createPitCombatState(playerId, opponentId, {
       mode: nextMode === "training" ? "training" : "match",
       ...(normalMoves ? {normalMoves} : {}),
       arenaId: nextArenaId,
       variants: [playerId === leftId ? leftVariantId : null, opponentId === rightId ? rightVariantId : null],
       ...([playerId, opponentId].includes('tracker') ? { houndVariantId } : {}),
-      ...(stageJourneyEnabled && getPitStageJourneyForArena(nextArenaId) && (nextMode === "cpu" || nextMode === "local" || nextMode === "training") ? { stageJourney: getPitStageJourneyForArena(nextArenaId)!.id } : {}),
+      ...(nextJourney ? { stageJourney: nextJourney } : {}),
     });
     if (narrativeEncounter?.workbookCarryV108) next = preparePitWorkbookCampaignCombatV108(next,narrativeEncounter.workbookCarryV108);
     if (nextMode === "descent") {
@@ -2103,6 +2228,7 @@ export default function PitCanvas({
     reportedMatchFrameRef.current = null;
     matchResultIdRef.current = createPitResultId();
     setActiveMatchResultId(matchResultIdRef.current);
+    beginDlcChallengeTracking(next, nextMode);
     replayReaderRef.current = null;
     setPlaybackReplay(null);
     setReplayEnded(false);
@@ -2144,7 +2270,7 @@ export default function PitCanvas({
     );
     changeCombat(next);
     launchWorkbookObjectiveV107(next);
-  }, [setAnnouncement, beginRecording, changeCombat, clearTrainingActivity, resetLiveInputs, stageJourneyEnabled, leftId, rightId, leftVariantId, rightVariantId, houndVariantId, workbookNormalsEnabled, workbookCombatEnabledV105, workbookCombatEnabledV106, workbookCombatEnabledV107, workbookCombatEnabledV109, workbookCombatEnabledV112, workbookDeviceArtV107, fighterArt, launchWorkbookObjectiveV107, narrativeEncounter, workbookConclusionsEnabledV107, workbookConclusionArtReadyV107]);
+  }, [setAnnouncement, beginRecording, changeCombat, clearTrainingActivity, resetLiveInputs, stageJourneyEnabled, leftId, rightId, leftVariantId, rightVariantId, houndVariantId, workbookNormalsEnabled, workbookCombatEnabledV105, workbookCombatEnabledV106, workbookCombatEnabledV107, workbookCombatEnabledV109, workbookCombatEnabledV112, workbookDeviceArtV107, fighterArt, launchWorkbookObjectiveV107, narrativeEncounter, workbookConclusionsEnabledV107, workbookConclusionArtReadyV107, requirePitDlcContent, beginDlcChallengeTracking]);
 
   const submitRunTransition = useCallback((settlement: PendingPitRunTransition) => {
     pendingRunTransitionRef.current = settlement;
@@ -2192,7 +2318,7 @@ export default function PitCanvas({
     if (settlement) submitRunTransition(settlement);
   }, [submitRunTransition]);
 
-  const launchCircuitSnapshot = useCallback((
+  const launchCircuitSnapshot = useCallback(async (
     baseRun: PitCircuitRun,
     mutationKind: "circuit-persist" | "circuit-replace",
   ) => {
@@ -2211,6 +2337,7 @@ export default function PitCanvas({
     }
     const fight = PIT_CLAN_CIRCUITS[launchRun.fighterId].fights[launchRun.fightIndex];
     if (!fight) return;
+    if (!await requirePitDlcContent([launchRun.fighterId, fight.opponentId], [fight.arenaId])) return;
     const selectedRun = launchRun.selectedFightId
       ? launchRun
       : selectPitCircuitFight(launchRun, fight.id);
@@ -2238,12 +2365,13 @@ export default function PitCanvas({
       },
       onPersisted: launch,
     });
-  }, [launchLiveMatch, submitRunTransition]);
+  }, [launchLiveMatch, submitRunTransition, requirePitDlcContent]);
 
-  const resolveDescentNonCombat = useCallback((
+  const resolveDescentNonCombat = useCallback(async (
     selectedRun: PitDescentRun,
     node: PitDescentNode,
   ) => {
+    if (!await requirePitDlcContent([selectedRun.fighterId], [node.arenaId])) return;
     const transitionId = createPitResultId();
     const application = applyPitDescentResolution(selectedRun, {
       id: transitionId,
@@ -2267,7 +2395,7 @@ export default function PitCanvas({
         );
       },
     });
-  }, [setAnnouncement, submitRunTransition]);
+  }, [setAnnouncement, submitRunTransition, requirePitDlcContent]);
 
   const enterPersistedDescentRun = useCallback((run: PitDescentRun) => {
     descentRunRef.current = run;
@@ -2286,7 +2414,7 @@ export default function PitCanvas({
     resolveDescentNonCombat(run, node);
   }, [launchLiveMatch, resolveDescentNonCombat]);
 
-  const chooseDescentBranch = useCallback((
+  const chooseDescentBranch = useCallback(async (
     baseRun: PitDescentRun,
     optionIndex: number,
     mutationKind: "descent-persist" | "descent-replace" = "descent-persist",
@@ -2301,6 +2429,7 @@ export default function PitCanvas({
       Math.max(0, Math.min(optionIndex, (floor?.options.length ?? 1) - 1))
     ];
     if (!node) return;
+    if (!await requirePitDlcContent(node.opponentId ? [baseRun.fighterId, node.opponentId] : [baseRun.fighterId], [node.arenaId])) return;
     const selectedRun = selectPitDescentNode(baseRun, node.id);
     submitRunTransition({
       transition: {
@@ -2310,9 +2439,9 @@ export default function PitCanvas({
       },
       onPersisted: () => enterPersistedDescentRun(selectedRun),
     });
-  }, [enterPersistedDescentRun, submitRunTransition]);
+  }, [enterPersistedDescentRun, submitRunTransition, requirePitDlcContent]);
 
-  const startMatch = useCallback(() => {
+  const startMatch = useCallback(async () => {
     if (!canPitFighterEnterMode(leftId, mode)) return;
     if (
       runTransitionPersistence.status === "failed" &&
@@ -2327,6 +2456,7 @@ export default function PitCanvas({
       if (!isPitFirstEditionFighterId(leftId)) return;
       const run = createPitArcadeRun(leftId);
       const encounter = PIT_ARCADE_LADDERS[leftId].encounters[0];
+      if (!await requirePitDlcContent([leftId, encounter.opponentId], [encounter.arenaId])) return;
       circuitRunRef.current = null;
       setCircuitRun(null);
       descentRunRef.current = null;
@@ -2390,6 +2520,7 @@ export default function PitCanvas({
       );
       return;
     }
+    if (!await requirePitDlcContent([leftId, rightId], pitStageJourneyArtIds(arenaId, selectedJourney))) return;
     arcadeRunRef.current = null;
     setArcadeRun(null);
     circuitRunRef.current = null;
@@ -2412,15 +2543,40 @@ export default function PitCanvas({
     runTransitionPersistence.status,
     savedCircuitRuns,
     savedDescentRuns,
+    requirePitDlcContent,
+    selectedJourney,
   ]);
 
   const chooseDisplayedDescentBranch = useCallback((optionIndex: number) => {
-    if (!isPitFirstEditionFighterId(leftId) || runTransitionSelectionLocked) return;
+    if (!isPitFirstEditionFighterId(leftId) || runTransitionSelectionLocked || dlcCheckPendingRef.current) return;
     setDescentOptionIndex(optionIndex);
     selectionFlowRef.current?.reviewOpponent();
   }, [leftId, runTransitionSelectionLocked]);
 
+  const startPackChallenge = useCallback(async (pack: PitDlcPack) => {
+    if (runTransitionSelectionLocked || dlcCheckPendingRef.current) return;
+    const canChallengeBoss = (id: PitVersusFighterId) => isPitDlcFighterAvailable(id) && getPitDlcPack(id)?.role !== "boss";
+    const playerId = pack.role === "fighter" && isPitVersusFighterId(pack.fighterId)
+      ? pack.fighterId : canChallengeBoss(leftId) ? leftId : PIT_VERSUS_FIGHTER_IDS.find(canChallengeBoss);
+    const opponentId = pack.role === "boss" && Object.hasOwn(PIT_FIGHTERS, pack.fighterId)
+      ? pack.fighterId as PitFighterId
+      : rightId !== playerId && isPitDlcFighterAvailable(rightId) ? rightId
+        : PIT_VERSUS_FIGHTER_IDS.find(id => id !== playerId && isPitDlcFighterAvailable(id));
+    const challengeArenaId = pack.stageIds[0];
+    if (!playerId || !opponentId || !challengeArenaId) {
+      setReplayNotice("Installe un combattant et un adversaire pour relever ce défi.");
+      return;
+    }
+    if (!await requirePitDlcContent([playerId, opponentId], [challengeArenaId])) return;
+    setMode("cpu");
+    setLeftId(playerId);
+    if (isPitVersusFighterId(opponentId)) setRightId(opponentId);
+    chooseArenaWithJourney(challengeArenaId);
+    launchLiveMatch(playerId, opponentId, challengeArenaId, "cpu", undefined, undefined, true);
+  }, [leftId, rightId, runTransitionSelectionLocked, requirePitDlcContent, launchLiveMatch, chooseArenaWithJourney]);
+
   const swapSides = useCallback(() => {
+    if (dlcCheckPendingRef.current || !isPitDlcFighterAvailable(leftId) || !isPitDlcFighterAvailable(rightId)) return;
     if (narrativeEncounter) return;
     selectionFlowRef.current?.reset(rightId);
     if (!canPitFighterEnterMode(rightId, mode)) setMode("cpu");
@@ -2432,6 +2588,8 @@ export default function PitCanvas({
   }, [leftId, rightId, leftVariantId, rightVariantId, mode, narrativeEncounter]);
 
   const returnToSelection = useCallback(() => {
+    dlcActionEpochRef.current += 1;
+    dlcChallengeSessionRef.current = null;
     if (narrativeEncounter) { onExit(); return; }
     resume();
     recorderRef.current = null;
@@ -2660,10 +2818,12 @@ export default function PitCanvas({
     chooseDescentBranch(freshRun, 0, "descent-replace");
   }, [chooseDescentBranch, runTransitionPersistence.status]);
 
-  const startReplay = useCallback((candidate: PitReplay) => {
+  const startReplay = useCallback(async (candidate: PitReplay) => {
     try {
       const replay = normalizePitReplay(candidate);
       if (!replay) throw new Error("invalid replay");
+      if (!await requirePitDlcContent(replay.fighters, pitStageJourneyArtIds(replay.arenaId, replay.rules.stageJourney))) return;
+      dlcChallengeSessionRef.current = null;
       const reader = createPitReplayReader(replay);
       if (!canPitFighterEnterMode(replay.fighters[0], mode)) setMode("cpu");
       // A replay carries no presentation data: it shows the recorded fighters.
@@ -2707,18 +2867,21 @@ export default function PitCanvas({
       setReplayNotice("Le dernier duel est illisible ou incompatible.");
       setAriaAnnouncement("Impossible de relire le dernier duel.");
     }
-  }, [setAnnouncement, changeCombat, clearTrainingActivity, resetLiveInputs, mode]);
+  }, [setAnnouncement, changeCombat, clearTrainingActivity, resetLiveInputs, mode, requirePitDlcContent]);
 
-  const startRematch = useCallback(() => {
+  const startRematch = useCallback(async () => {
     if (narrativeEncounter) { onExit(); return; }
     const current = combatRef.current;
     if (!current) return;
+    if (!await requirePitDlcContent(current.fighters.map(fighter => fighter.definitionId), pitStageJourneyArtIds(current.arenaId, current.rules.stageJourney))) return;
+    if (combatRef.current !== current) return;
     const next = rematchPitCombat(current);
     clearTrainingActivity();
     setTrainingNotice("");
     reportedMatchFrameRef.current = null;
     matchResultIdRef.current = createPitResultId();
     setActiveMatchResultId(matchResultIdRef.current);
+    beginDlcChallengeTracking(next, mode);
     replayReaderRef.current = null;
     setPlaybackReplay(null);
     setReplayEnded(false);
@@ -2730,7 +2893,7 @@ export default function PitCanvas({
     setAriaAnnouncement(next.rules.mode === "training" ? "Entraînement libre recommencé." : "Revanche. Manche 1. Combat.");
     changeCombat(next);
     launchWorkbookObjectiveV107(next);
-  }, [setAnnouncement, beginRecording, changeCombat, clearTrainingActivity, resetLiveInputs, narrativeEncounter, onExit, launchWorkbookObjectiveV107]);
+  }, [setAnnouncement, beginRecording, changeCombat, clearTrainingActivity, resetLiveInputs, narrativeEncounter, onExit, launchWorkbookObjectiveV107, requirePitDlcContent, beginDlcChallengeTracking, mode]);
 
   const chooseWorkbookConclusionV107 = useCallback((key: PitWorkbookConclusionKeyV107) => {
     const current = workbookConclusionRefV107.current;
@@ -2885,6 +3048,14 @@ export default function PitCanvas({
     : terminalPresentationReady || replayEnded
       ? "match-over"
       : "combat";
+
+  useEffect(() => {
+    if (viewPhase === "combat") return;
+    void refreshPitDlc();
+    const refreshOnFocus = () => { void refreshPitDlc(); };
+    window.addEventListener("focus", refreshOnFocus);
+    return () => window.removeEventListener("focus", refreshOnFocus);
+  }, [viewPhase]);
 
 
   useEffect(() => {
@@ -3051,7 +3222,7 @@ export default function PitCanvas({
     combat.fighters.some((fighter, index) => !isPitCombatBitmapSelectionRequested(fighterArt, fighter.definitionId, fighter.variantId) ||
       fighterArtStatuses?.[index] === "loading")
   );
-  const simulationRunning = combat !== null && !menuOpen && !matchAssetsPending && !roundPresentation.blocksSimulation && combat.phase !== "match-over" &&
+  const simulationRunning = combat !== null && !currentDlcBlockReason && !menuOpen && !matchAssetsPending && !roundPresentation.blocksSimulation && combat.phase !== "match-over" &&
     (!bonusTrial || bonusTrial.status === "running") &&
     (!playbackReplay || !replayEnded);
   useEffect(() => {
@@ -3408,6 +3579,7 @@ export default function PitCanvas({
         publishRoundPresentation(observePitRoundPresentation(roundPresentationRef.current, current), current);
         const lifecycle = observePitCombatTauntsV93(lifecycleRefV93.current, current, inputs);
         if (lifecycle !== lifecycleRefV93.current) { lifecycleRefV93.current = lifecycle; setLifecycleV93(lifecycle); }
+        dlcChallengeSessionRef.current = recordPitDlcChallengeFrame(dlcChallengeSessionRef.current, current);
         if (mode === "training" && trainingLessonRef.current) {
           const nextLesson = evaluatePitTrainingLesson(trainingLessonRef.current, previousCombat, current);
           trainingLessonRef.current = nextLesson;
@@ -3443,11 +3615,12 @@ export default function PitCanvas({
         combatRef.current = current;
         setCombat(current);
       }
+      if (current?.phase === "match-over" && !playbackReplay) settleDlcChallenges();
       if (shouldContinue) requestId = window.requestAnimationFrame(animate);
     };
     requestId = window.requestAnimationFrame(animate);
     return () => window.cancelAnimationFrame(requestId);
-  }, [setAnnouncement, changeTrainingActivity, controlBindings, finishTrainingRecording, mode, masksBrokenPractice, playbackReplay, readAssignedGamepads, replayEnded, simulationRunning, pausedRef, publishRoundPresentation, resetLiveInputs]);
+  }, [setAnnouncement, changeTrainingActivity, controlBindings, finishTrainingRecording, mode, masksBrokenPractice, playbackReplay, readAssignedGamepads, replayEnded, simulationRunning, pausedRef, publishRoundPresentation, resetLiveInputs, settleDlcChallenges]);
 
   useEffect(() => {
     if (!combat || !canvasRef.current) return;
@@ -3505,8 +3678,8 @@ export default function PitCanvas({
     recorderRef.current = null;
     if (combat.rules.stageJourney) {
       setReplayNotice(replay
-        ? "Parcours de scène terminé. Replay disponible dans cette session ; aucun classement, distinction ou gain de progression."
-        : "Parcours de scène terminé. Replay indisponible ; aucun classement, distinction ou gain de progression.");
+        ? "Parcours de scène terminé. Replay disponible dans cette session."
+        : "Parcours de scène terminé. Replay indisponible.");
       return;
     }
     if (narrativeEncounter) {
@@ -3726,17 +3899,20 @@ export default function PitCanvas({
     pause: firstBinding(controlBindings, "pit.pause"),
   }), [controlBindings]);
 
+  const narrativeDlcBlockReason = narrativeEncounter
+    ? getPitDlcBlockReason([leftId, rightId], [arenaId]) : null;
   // The narrative wrapper has already reviewed and confirmed these exact fighters
   // and this venue. Wait for real scene assets, then use the normal intro/round flow.
   useEffect(() => {
-    if (narrativeEncounter && !combat && !combatRef.current && journeyAssetsReady) startMatch();
-  }, [narrativeEncounter, combat, journeyAssetsReady, startMatch]);
+    if (narrativeEncounter && !narrativeDlcBlockReason && !combat && !combatRef.current && journeyAssetsReady) void startMatch();
+  }, [narrativeEncounter, narrativeDlcBlockReason, combat, journeyAssetsReady, startMatch]);
 
   if (!combat && narrativeEncounter) return <section ref={rootRef} className={["screen", styles.root, styles.selectionRoot].join(" ")} data-pit-narrative-loading={narrativeEncounter.id} tabIndex={-1}
     onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); onExit(); } }}>
     <header className={styles.selectionHeader}><div><span className={styles.eyebrow}>ÉPREUVE NARRATIVE · EXTRAIT</span><h2>THE PIT</h2></div><button type="button" onClick={onExit}>{exitLabel}</button></header>
-    <p className={styles.selectionNotice} role="status">{PIT_FIGHTERS[leftId].name} contre {PIT_FIGHTERS[rightId].name} · {PIT_ARENAS[arenaId].name}. {sceneAssetsFailed ? 'Un décor manque : départ bloqué.' : 'Préparation du décor et des combattants…'}</p>
-    {sceneAssetsFailed ? <button type="button" className={styles.startButton} onClick={retrySceneArt}>Réessayer le décor</button> : null}
+    <p className={styles.selectionNotice} role="status">{PIT_FIGHTERS[leftId].name} contre {PIT_FIGHTERS[rightId].name} · {PIT_ARENAS[arenaId].name}. {narrativeDlcBlockReason ?? (sceneAssetsFailed ? 'Un décor manque : départ bloqué.' : 'Préparation du décor et des combattants…')}</p>
+    {narrativeDlcBlockReason && dlc.phase !== "loading" ? <button type="button" className={styles.startButton} onClick={() => { void refreshPitDlc(); }}>Actualiser les packs</button> : null}
+    {sceneAssetsFailed && !narrativeDlcBlockReason ? <button type="button" className={styles.startButton} onClick={retrySceneArt}>Réessayer le décor</button> : null}
   </section>;
 
   if (!combat) {
@@ -3794,14 +3970,14 @@ export default function PitCanvas({
         <div className={styles.selectionBackdrop} aria-hidden="true" />
         <header className={styles.selectionHeader}>
           <div><span className={styles.eyebrow}>RITUELS DE COMBAT</span><h2 id="pit-title">THE PIT</h2></div>
-          <p className={styles.selectionPopulation}>{PIT_VERSUS_FIGHTER_IDS.length} chasseurs <span>· {PIT_ARENA_IDS.length} arènes</span></p>
+          <p className={styles.selectionPopulation}>{PIT_VERSUS_FIGHTER_IDS.filter(isPitDlcFighterAvailable).length} / {PIT_VERSUS_FIGHTER_IDS.length} chasseurs <span>· {PIT_ARENA_IDS.filter(isPitDlcArenaAvailable).length} / {PIT_ARENA_IDS.length} arènes</span></p>
           <div className={styles.selectionHeaderActions}>
-            {onOpenCharacterChronicle ? <button type="button" className={styles.utilityButton} data-pit-character-chronicle-open onClick={() => onOpenCharacterChronicle(leftId)}>Chronique du chasseur</button> : null}
+            {onOpenCharacterChronicle ? <button type="button" className={styles.utilityButton} data-pit-character-chronicle-open disabled={!isPitDlcFighterAvailable(leftId)} onClick={() => onOpenCharacterChronicle(leftId)}>Chronique du chasseur</button> : null}
             {onOpenMasksBrokenPrologue && (
               <button type="button" className={styles.utilityButton} data-pit-masks-prologue-open onClick={onOpenMasksBrokenPrologue}>Les Masques Brisés</button>
             )}
             {onOpenNarrativeTrials ? <button type="button" className={styles.utilityButton} data-pit-narrative-open onClick={onOpenNarrativeTrials}>Épreuves narratives</button> : null}
-            <button ref={selectionOptionsTriggerRef} type="button" className={styles.utilityButton} data-pit-options-open aria-haspopup="dialog" aria-expanded={selectionOptionsOpen} onClick={openSelectionOptions}>Options & parcours</button>
+            <button ref={selectionOptionsTriggerRef} type="button" className={styles.utilityButton} data-pit-options-open aria-haspopup="dialog" aria-expanded={selectionOptionsOpen} onClick={openSelectionOptions}>Options, packs & parcours</button>
             <button type="button" className={styles.exitButton} onClick={onExit}>{exitLabel}</button>
           </div>
         </header>
@@ -3822,7 +3998,7 @@ export default function PitCanvas({
               aria-checked={mode === id}
               title={description}
               className={[styles.modeCard, mode === id ? styles.modeCardActive : ""].join(" ")}
-              disabled={runTransitionSelectionLocked || (Boolean(masksBrokenPractice) && id !== "training") || !canPitFighterEnterMode(leftId, id)}
+              disabled={dlcChecking || runTransitionSelectionLocked || (Boolean(masksBrokenPractice) && id !== "training") || !canPitFighterEnterMode(leftId, id)}
               onClick={() => changePitMode(id)}
             >
               <strong>{label}</strong><span>{description}</span>
@@ -3840,19 +4016,19 @@ export default function PitCanvas({
           mode={mode} playerId={leftId} opponentId={previewRightId} arenaId={previewArenaId}
           playerVariantId={leftVariantId} opponentVariantId={previewRightId === rightId ? rightVariantId : null}
           onPlayerVariantChange={setLeftVariantId} onOpponentVariantChange={setRightVariantId}
-          locked={runTransitionSelectionLocked} imposed={mode === "arcade" || mode === "circuit" || mode === "descent"}
+          locked={dlcChecking || runTransitionSelectionLocked} imposed={mode === "arcade" || mode === "circuit" || mode === "descent"}
           eventOnly={Boolean(mode === "descent" && previewDescentNode && !previewDescentNode.opponentId)}
-          playerPreview={personalChosenV147 && personalFighterV147 ? <PitPersonalFighterCardV147 personal={personalFighterV147} /> : <FighterCard fighterId={leftId} variantId={leftVariantId} side="GAUCHE" paletteOverride={equippedArcadeCosmetic?.palette} />}
+          playerPreview={personalChosenV147 && personalFighterV147 ? <PitPersonalFighterCardV147 personal={personalFighterV147} /> : <FighterCard fighterId={leftId} variantId={leftVariantId} side="GAUCHE" paletteOverride={equippedArcadeCosmetic?.palette} presentation={selectedDlcPresentation} />}
           personalOption={personalAvailableV147 && personalFighterV147 ? { name: personalFighterV147.name, selected: personalChosenV147, available: canPitPersonalFighterEnterModeV147(mode) } : null}
           onPersonalSelect={choosePersonalFighterV147}
           opponentPreview={mode === "descent" && previewDescentNode && !previewDescentNode.opponentId ? <article className={styles.descentEventCard}><span className={styles.sideLabel}>BRANCHE</span><strong>{previewDescentNode.relicId ? PIT_DESCENT_RELICS[previewDescentNode.relicId].name : "Récupération rituelle"}</strong><p>{previewDescentNode.relicId ? PIT_DESCENT_RELICS[previewDescentNode.relicId].description : "+" + previewDescentNode.recoveryHealth + " santé de Descente"}</p><small>Aucun résultat de combat n’est forgé pour cet étage.</small></article> : <FighterCard fighterId={previewRightId} variantId={previewRightId === rightId ? rightVariantId : null} side="DROITE" />}
-          onPlayerChange={selected => { if (!isPitVersusFighterId(selected)) return; setPersonalSelectedV147(false); setLeftId(selected); setLeftVariantId(null); setReplayNotice(""); if (selected === rightId) { setRightId(PIT_VERSUS_FIGHTER_IDS.find(id => id !== selected) ?? "berserker"); setRightVariantId(null); } }}
-          onOpponentChange={selected => { if (selected !== leftId) { setRightId(selected); setRightVariantId(null); setReplayNotice(""); } }}
-          onArenaChange={selected => { setArenaId(selected); setStageJourneyEnabled(false); }}
+          onPlayerChange={selected => { if (!isPitVersusFighterId(selected) || !isPitDlcFighterAvailable(selected)) return; setPersonalSelectedV147(false); setLeftId(selected); setLeftVariantId(null); setReplayNotice(""); if (selected === rightId) { setRightId(PIT_VERSUS_FIGHTER_IDS.find(id => id !== selected && isPitDlcFighterAvailable(id)) ?? "berserker"); setRightVariantId(null); } }}
+          onOpponentChange={selected => { if (selected !== leftId && isPitDlcFighterAvailable(selected)) { setRightId(selected); setRightVariantId(null); setReplayNotice(""); } }}
+          onArenaChange={chooseArenaWithJourney}
           onImposedNavigate={mode === "descent" && !previewDescentRun?.selectedNodeId ? direction => setDescentOptionIndex(index => Math.max(0, Math.min((previewDescentFloor?.options.length ?? 1) - 1, index + direction))) : undefined}
           onLaunch={(mode === "circuit" || mode === "descent") && runTransitionPersistence.status === "failed" ? retryRunTransition : startMatch}
           onExit={onExit} launchLabel={selectionLaunchLabel}
-          launchDisabled={((renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V109 || renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V112) && workbookThrowArtReadinessV109 !== 'ready') || ((renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V107 || (renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V109 || renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V112)) && !workbookDeviceArtV107?.ready) || Boolean(selectedJourney && !journeyAssetsReady) || runTransitionPersistence.status === "pending" || ((mode === "cpu" || mode === "local" || mode === "training") && leftId === rightId) || (workbookConclusionsEnabledV107 && workbookObjectiveAvailableV107 && !workbookConclusionArtReadyV107)}
+          launchDisabled={dlcChecking || ((renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V109 || renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V112) && workbookThrowArtReadinessV109 !== 'ready') || ((renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V107 || (renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V109 || renderedNormalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V112)) && !workbookDeviceArtV107?.ready) || Boolean(selectedJourney && !journeyAssetsReady) || runTransitionPersistence.status === "pending" || ((mode === "cpu" || mode === "local" || mode === "training") && leftId === rightId) || (workbookConclusionsEnabledV107 && workbookObjectiveAvailableV107 && !workbookConclusionArtReadyV107)}
           reducedMotion={reducedCameraMotion} highContrast={highContrast}
         />
 
@@ -3877,6 +4053,21 @@ export default function PitCanvas({
             <button type="button" className={styles.utilityButton} data-pit-options-close onClick={closeSelectionOptions}>Fermer · Échap / B</button>
           </header>
           <div className={styles.selectionOptionsBody}>
+            <PitDlcPackPanel fighterId={leftId} mode={mode} locked={runTransitionSelectionLocked || dlcChecking}
+              completedChallengeIds={dlcProgress?.completedChallengeIds}
+              unlockedCosmeticIds={dlcProgress?.unlockedCosmeticIds}
+              equippedRewardIds={equippedDlcRewardIds}
+              onEquipReward={equipDlcReward}
+              onChallenge={pack => { closeSelectionOptions(); void startPackChallenge(pack); }}
+              onFighterChange={selected => {
+                if (!isPitDlcFighterAvailable(selected) || !canPitFighterEnterMode(selected, mode)) return;
+                setLeftId(selected); setLeftVariantId(null); setPersonalSelectedV147(false);
+                if (selected === rightId) setRightId(PIT_VERSUS_FIGHTER_IDS.find(id => id !== selected && isPitDlcFighterAvailable(id)) ?? PIT_VERSUS_FIGHTER_IDS.find(id => id !== selected) ?? "berserker");
+                selectionFlowRef.current?.reset(); closeSelectionOptions();
+              }}
+              onStageChange={selected => { if (isPitDlcArenaAvailable(selected)) { chooseArenaWithJourney(selected); selectionFlowRef.current?.reset(); closeSelectionOptions(); } }}
+            />
+            {dlcRewardNotice ? <p className={styles.replayNotice} role="status">{dlcRewardNotice}</p> : null}
             <p className={styles.selectionContext}>Simulation de duels non canonique · aucun gain de campagne. Start ouvre les options ; B ou Échap ferme ce panneau sans quitter THE PIT.</p>
             <aside className={styles.journeyChoice} aria-label="Finitions du duel">
               <label>Conclusion après le dernier KO <select data-pit-finisher-mode value={finisherModeV80} onChange={event => setFinisherModeV80(event.target.value as PitFinisherModeV80)}>
@@ -4218,7 +4409,7 @@ export default function PitCanvas({
           <button
             type="button"
             className={styles.swapButton}
-            disabled={runTransitionSelectionLocked}
+            disabled={runTransitionSelectionLocked || dlcChecking || !isPitDlcFighterAvailable(leftId) || !isPitDlcFighterAvailable(rightId)}
             onClick={swapSides}
           >⇄ Permuter les côtés</button>
         )}
@@ -4226,11 +4417,12 @@ export default function PitCanvas({
         <div className={styles.selectionActions}>
 
           {availableReplay ? (
-            <button type="button" className={styles.replayButton} onClick={() => startReplay(availableReplay)}>
+            <button type="button" className={styles.replayButton} disabled={dlcChecking || Boolean(replayDlcBlockReason)} title={replayDlcBlockReason ?? undefined} onClick={() => startReplay(availableReplay)}>
               REVOIR LE DERNIER DUEL
             </button>
           ) : null}
         </div>
+        {replayDlcBlockReason ? <p className={styles.replayNotice}>Replay conservé. {replayDlcBlockReason}</p> : null}
         <p className={styles.selectionFootnote}>
           {Object.values(PIT_FIGHTERS).filter((fighter) => getPitCombatBitmapArtDefinition(fighter.id) || PIT_SPRITE_SHEET_REGISTRY.some((entry) => entry.fighterId === fighter.id && entry.atlas.status === "validated")).length} combattants illustrés, adversaires compris ; animations OpenAI contrôlées selon le chasseur et l’action. Les séquences encore absentes utilisent un repli signalé.<br />
           Simulation isolée : aucun honneur, trophée de campagne ou progression de chasse n’est attribué.<br />
@@ -4318,9 +4510,16 @@ export default function PitCanvas({
             (descentAppliedResolution?.nodeId ?? terminalDescentRun.selectedNodeId),
         ) ?? null
     : null;
+  const trainingDummyId = left.definitionId === "jungle-hunter" ? "city-hunter" : "jungle-hunter";
+  const trainingDlcBlockReason = getPitDlcBlockReason([left.definitionId, trainingDummyId], [combat.arenaId]);
   const trainingLessonChoices = PIT_TRAINING_LESSONS.map((lesson) => ({
-    ...lesson, ...getPitTrainingLessonAvailability(left.definitionId, lesson.id),
+    ...lesson, ...(trainingDlcBlockReason ? { available: false, reason: trainingDlcBlockReason } : getPitTrainingLessonAvailability(left.definitionId, lesson.id)),
   }));
+  const nextArcadeEncounter = terminalArcadeRun?.phase === "active" ? arcadeLadder?.encounters[terminalArcadeRun.encounterIndex] : null;
+  const nextCircuitFight = terminalCircuitRun?.phase === "active" ? circuitDefinition?.fights[terminalCircuitRun.fightIndex] : null;
+  const nextRouteDlcBlockReason = nextArcadeEncounter && terminalArcadeRun
+    ? getPitDlcBlockReason([terminalArcadeRun.fighterId, nextArcadeEncounter.opponentId], [nextArcadeEncounter.arenaId])
+    : nextCircuitFight && terminalCircuitRun ? getPitDlcBlockReason([terminalCircuitRun.fighterId, nextCircuitFight.opponentId], [nextCircuitFight.arenaId]) : null;
   const frameReadouts = trainingRules && trainingSettings.showFrameData
     ? ([getPitTrainingFrameReadout(combat, 0), getPitTrainingFrameReadout(combat, 1)] as const)
     : null;
@@ -4365,6 +4564,7 @@ export default function PitCanvas({
       <div className={styles.srOnly} role="status" aria-live="polite" aria-atomic="true">
         {activeAriaAnnouncement}
       </div>
+      {selectedDlcPresentation.length ? <div className={styles.dlcMatchPresentation} data-pit-dlc-presentation>{selectedDlcPresentation.map(reward => <span key={reward.id} data-reward-kind={reward.type}>{reward.label}</span>)}</div> : null}
       {matchAssetsPending ? <div className={styles.matchLoading} role="status" aria-live="polite" data-pit-match-loading="true">
         <strong>{houndArtFailed ? "IMAGE DU CHIEN INDISPONIBLE" : falconerArtFailed ? "IMAGE DU CAPTEUR INDISPONIBLE" : feralNativeArtFailed ? "ANIMATIONS DE FERAL INDISPONIBLES" : suppliedFighterArtFailed ? "IMAGE DU CHASSEUR INDISPONIBLE" : "CHARGEMENT DU COMBAT"}</strong>
         <span>{houndArtFailed ? "Une vue du Hellhound manque. Combat suspendu : aucun chien de remplacement ni attaque invisible." : falconerArtFailed ? "Une vue native du drone manque. Le duel reste suspendu, sans capteur invisible ni forme de remplacement." : feralNativeArtFailed ? "Une vue native des actions de Feral manque. Le duel reste suspendu jusqu’au chargement des deux directions." : suppliedFighterArtFailed ? "La variante choisie n’a pas pu être chargée. Le duel reste en pause, sans personnage de remplacement." : "Préparation des combattants et des plans de l’arène. Le chronomètre est en pause."}</span>
@@ -4379,6 +4579,13 @@ export default function PitCanvas({
         {journeyAssetsFailed ? <button type="button" onClick={retrySceneArt}>Réessayer les deux scènes</button> : arenaArt && (arenaArt.unavailable || arenaArt.failedPaths.size > 0) ? <button type="button" onClick={retrySceneArt}>Réessayer le décor</button> : null}
       </div> : null}
       {activeReplayNotice ? <p className={styles.replayNoticeMatch}>{activeReplayNotice}</p> : null}
+      {dlcRewardNotice ? <p className={styles.replayNoticeMatch} role="status" data-pit-dlc-rewards>
+        {dlcRewardNotice}{dlcRewardSaveFailed ? <button type="button" className={styles.replayButton} onClick={settleDlcChallenges}>Réessayer l’enregistrement des défis</button> : null}
+      </p> : null}
+      {(currentDlcBlockReason || nextRouteDlcBlockReason || replayDlcBlockReason) ? <p className={styles.replayNoticeMatch} role="status" data-pit-dlc-match-blocked>
+        {currentDlcBlockReason || nextRouteDlcBlockReason || replayDlcBlockReason} Ta progression et tes replays sont conservés.
+        <button type="button" className={styles.replayButton} disabled={dlcChecking || dlc.phase === "loading"} onClick={() => { void refreshPitDlc(); }}>Actualiser les packs</button>
+      </p> : null}
       {arenaArt?.arenaId === sceneArenaId && !arenaArt.cancelled && (arenaArt.unavailable || arenaArt.failedPaths.size > 0) ? (
         <p className={styles.replayNoticeMatch} role="status" data-pit-arena-warning="unavailable">
           Décor indisponible ou incomplet : certaines images n’ont pas pu être chargées. Le duel reste en pause ; réessayez le chargement du décor.
@@ -4682,13 +4889,13 @@ export default function PitCanvas({
             </p>
             <div className={styles.overlayActions}>
               {playbackReplay && availableReplay ? (
-                <button ref={resultPrimaryRef} type="button" className={styles.startButton} onClick={() => startReplay(availableReplay)}>Revoir</button>
+                <button ref={resultPrimaryRef} type="button" className={styles.startButton} disabled={dlcChecking || Boolean(replayDlcBlockReason)} onClick={() => startReplay(availableReplay)}>Revoir</button>
               ) : mode === "arcade" ? (
                 <button
                   ref={resultPrimaryRef}
                   type="button"
                   className={styles.startButton}
-                  disabled={!arcadePersistenceFailed && !arcadeResolutionReady}
+                  disabled={dlcChecking || (!arcadePersistenceFailed && (!arcadeResolutionReady || Boolean(nextRouteDlcBlockReason)))}
                   onClick={arcadePersistenceFailed ? retryArcadeSettlement : continueArcade}
                 >
                   {arcadePersistenceFailed
@@ -4707,10 +4914,11 @@ export default function PitCanvas({
                   type="button"
                   className={styles.startButton}
                   disabled={
+                    dlcChecking ||
                     circuitRoutePersistencePending ||
                     (!circuitRoutePersistenceFailed &&
                       !circuitPersistenceFailed &&
-                      !circuitResolutionReady)
+                      (!circuitResolutionReady || Boolean(nextRouteDlcBlockReason)))
                   }
                   onClick={
                     circuitRoutePersistenceFailed
@@ -4741,7 +4949,7 @@ export default function PitCanvas({
                   ref={resultPrimaryRef}
                   type="button"
                   className={styles.startButton}
-                  disabled={!descentPersistenceFailed && !descentResolutionReady}
+                  disabled={dlcChecking || (!descentPersistenceFailed && !descentResolutionReady)}
                   onClick={
                     descentPersistenceFailed
                       ? retryRunTransition
@@ -4761,10 +4969,10 @@ export default function PitCanvas({
                         : "Recommencer la Descente"}
                 </button>
               ) : (
-                <button ref={resultPrimaryRef} type="button" className={styles.startButton} onClick={startRematch}>{narrativeEncounter ? 'Lire l’issue de l’épreuve' : 'Revanche'}</button>
+                <button ref={resultPrimaryRef} type="button" className={styles.startButton} disabled={!narrativeEncounter && (dlcChecking || Boolean(currentDlcBlockReason))} onClick={startRematch}>{narrativeEncounter ? 'Lire l’issue de l’épreuve' : 'Revanche'}</button>
               )}
               {!narrativeEncounter && !playbackReplay && mode !== "arcade" && mode !== "circuit" && mode !== "descent" && availableReplay ? (
-                <><button type="button" className={styles.replayButton} onClick={() => startReplay(availableReplay)}>Revoir le duel</button>{(availableReplay.engineVersion === 16 || availableReplay.engineVersion === 17 || availableReplay.fighters.some(id => isPitExpansionFighterId(id) || isPitOriginalFighterIdV56(id))) ? <button type="button" className={styles.replayButton} onClick={downloadAvailableReplay}>Exporter le replay JSON</button> : null}</>
+                <><button type="button" className={styles.replayButton} disabled={dlcChecking || Boolean(replayDlcBlockReason)} onClick={() => startReplay(availableReplay)}>Revoir le duel</button>{availableReplay.fighters.some(isPitExpansionFighterId) ? <button type="button" className={styles.replayButton} onClick={downloadAvailableReplay}>Exporter le replay JSON</button> : null}</>
               ) : null}
               <button type="button" className={styles.exitButton} onClick={onExit}>{exitLabel}</button>
             </div>
@@ -4825,7 +5033,7 @@ export default function PitCanvas({
               <summary>Exercices guidés · {trainingLessonChoices.filter((lesson) => lesson.available).length} disponibles</summary>
               <div className={styles.trainingActions}>
                 {trainingLessonChoices.map((lesson) => <button key={lesson.id} type="button" className={styles.trainingButton}
-                  disabled={!lesson.available} aria-describedby={lesson.available ? undefined : "pit-training-unavailable-" + lesson.id}
+                  disabled={dlcChecking || !lesson.available} aria-describedby={lesson.available ? undefined : "pit-training-unavailable-" + lesson.id}
                   onClick={() => startTrainingLesson(lesson.id)}>{lesson.label}</button>)}
               </div>
               {trainingLessonChoices.filter((lesson) => !lesson.available).map((lesson) => (
@@ -4852,7 +5060,7 @@ export default function PitCanvas({
                   ? `Contrôle retrouvé : ${trainingLesson.progress}/15 ticks`
                   : `Étapes : ${trainingLesson.progress}/${trainingLesson.target}`} · {Math.floor(trainingLesson.elapsedTicks / PIT_TICK_RATE)} s / 30 s</span>
                 <div className={styles.trainingActions}>
-                  <button type="button" className={styles.trainingButton} onClick={() => startTrainingLesson(trainingLesson.id)}>Recommencer l’exercice</button>
+                  <button type="button" className={styles.trainingButton} disabled={dlcChecking || Boolean(trainingDlcBlockReason)} onClick={() => startTrainingLesson(trainingLesson.id)}>Recommencer l’exercice</button>
                   <button type="button" className={styles.trainingButton} onClick={resetTraining}>Retour à l’entraînement libre</button>
                 </div>
               </div> : null}

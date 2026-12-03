@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-classic-2010",
+  "arenaId": "arena-dlc-user-classic-2010-duel",
+  "runtimeArenaId": "arena-107-predators-2010-hunting-camp",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/85d431ce6976078f7fced3e0e883ae65249519f60606c41d545080267acffe09.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/85d431ce6976078f7fced3e0e883ae65249519f60606c41d545080267acffe09.png",
+    "stanceSha256": "85d431ce6976078f7fced3e0e883ae65249519f60606c41d545080267acffe09",
+    "defaultVariantId": "classic-2010-avec-casque-85d431ce69"
+  },
+  "variants": [
+    {
+      "id": "classic-2010-avec-casque-85d431ce69",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/85d431ce6976078f7fced3e0e883ae65249519f60606c41d545080267acffe09.png",
+      "sha256": "85d431ce6976078f7fced3e0e883ae65249519f60606c41d545080267acffe09"
+    },
+    {
+      "id": "classic-2010-sans-casque-0112a9bcf9",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/0112a9bcf946afc857d7ab90a19f75c7d178e437f3f60d687f63f37c6352f969.png",
+      "sha256": "0112a9bcf946afc857d7ab90a19f75c7d178e437f3f60d687f63f37c6352f969"
+    },
+    {
+      "id": "captured-phg-official-mask-v63",
+      "name": "Hunting Grounds · Captured masqué · garde native",
+      "sprite": "/game/sprites/v63/fighters/captured-phg/portrait.png",
+      "sha256": "c3519b5f7612732818638b2b5cb296375640a35cfdb9793f536eb8644b4baf1b"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/predators",
+    "https://youtu.be/uzqYqoVoU74",
+    "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/",
+    "https://necaonline.com/2011/03/predators-7-action-figure-series-1-assortment/",
+    "https://necaonline.com/2011/03/still-ugly-after-all-these-years/",
+    "https://necaonline.com/wp-content/uploads/2011/03/wpid-ClassicPredator.jpg",
+    "https://necaonline.com/wp-content/uploads/imagesFlat/51430_Predators_Assortment.jpg",
+    "https://blog.playstation.com/2021/12/15/predator-hunting-grounds-introduces-the-hunting-party/",
+    "https://store.steampowered.com/app/1847080/Predator_Hunting_Grounds__Hunting_Party_Bundle/",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1847080/ss_4ebbc1badb9563972092231cb1e41b357a7de04e.1920x1080.jpg?t=1764097265"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-last-hunt-super",
+  "arenaId": "arena-dlc-user-last-hunt-super-duel",
+  "runtimeArenaId": "arena-179-last-hunt-preserve",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v79/fighters/last-hunt-super/roster-icon.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v79/fighters/last-hunt-super/stance-right.png",
+    "stanceSha256": "a3a6bae74c1c6609bb4f29ba7a3a46ed5ed0b64b633e6ba4812fe003bc46b603",
+    "defaultVariantId": "last-hunt-super-referenced-stance-v79"
+  },
+  "variants": [
+    {
+      "id": "last-hunt-super-referenced-stance-v79",
+      "name": "Apparence référencée · pose native fixe",
+      "sprite": "/game/sprites/v79/fighters/last-hunt-super/stance-right.png",
+      "sha256": "a3a6bae74c1c6609bb4f29ba7a3a46ed5ed0b64b633e6ba4812fe003bc46b603"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.marvel.com/comics/collection/110461/",
+    "https://aiptcomics.com/2024/04/19/marvel-preview-predator-the-last-hunt-3/"
+  ]
+}

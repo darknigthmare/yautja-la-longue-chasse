@@ -1,5 +1,9 @@
 # DLC conservés — sources et provenance
 
+## THE PIT
+
+Les 201 combattants de la sélection versus disposent chacun de leur dossier installable. Les 18 packs historiques apportent 36 secteurs et les 183 autres packs donnent accès à leur duel sur une arène du jeu. Les lieux, les défis et la procédure d’installation sur PC sont détaillés dans le [guide des packs](the-pit/README.md).
+
 ## Chronique jouable du convoi de Sa’ren
 
 [Le Serment des Trois Cendres](../docs/campagne/LE_SERMENT_DES_TROIS_CENDRES.md) se lance depuis le module Warp du vaisseau ou depuis **Archives & chroniques** au menu principal. La [version autonome](../public/dlc/serment-des-trois-cendres/index.html) fonctionne aussi après téléchargement.

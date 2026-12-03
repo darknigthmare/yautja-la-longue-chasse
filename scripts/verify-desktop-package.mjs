@@ -28,13 +28,21 @@ async function sha256(file) {
 }
 
 const entries = listPackage(asarPath).map((entry) => entry.replaceAll("\\", "/"));
-const allowedRoots = ["/renderer", "/main.mjs", "/protocol.mjs", "/release.mjs", "/package.json"];
+const allowedRoots = ["/renderer", "/main.mjs", "/protocol.mjs", "/pit-dlc.mjs", "/release.mjs", "/package.json"];
 assert.deepEqual(
   entries.filter((entry) => !allowedRoots.includes(entry) && !entry.startsWith("/renderer/")),
   [],
   "The ASAR contains an unexpected top-level entry",
 );
 assert.ok(entries.includes("/renderer/audio/manifest.json"), "The bundled audio manifest is missing");
+assert.ok(entries.includes("/pit-dlc.mjs"), "The native DLC validator is missing");
+assert.ok(entries.includes("/renderer/game/dlc/the-pit/catalogue.json"), "The trusted DLC catalogue is missing");
+assert.deepEqual(extractFile(asarPath, "renderer/game/dlc/the-pit/catalogue.json"),
+  await fs.readFile(path.join(root, "app/game/systems/pitDlcCatalogue.generated.json")), "The PC build and the game disagree on the installed pack catalogue");
+assert.deepEqual(entries.filter((entry) => entry.startsWith("/renderer/game/dlc/the-pit/") &&
+  entry !== "/renderer/game/dlc/the-pit/catalogue.json"), [], "Optional DLC packs must not be bundled in the base ASAR");
+assert.ok((await fs.stat(path.join(directory, "DLC", "ThePIT"))).isDirectory(), "The external DLC install folder is missing");
+assert.deepEqual(await fs.readdir(path.join(directory, "DLC", "ThePIT")), ["INSTALLATION.txt"], "The base edition should ship without preinstalled character packs");
 assert.deepEqual(
   entries.filter((entry) => entry.split("/").some((part) =>
     part === ".git" || part.startsWith(".env") || part === "art-source" || part === "node_modules")),
@@ -63,6 +71,8 @@ const result = {
   asarEntries: entries.length,
   asarTopLevel: entries.filter((entry) => entry.lastIndexOf("/") === 0),
   audioManifestIncluded: true,
+  externalDlcFolderVerified: true,
+  dlcPacksExcludedFromBase: true,
   manifestHashesVerified: true,
 };
 

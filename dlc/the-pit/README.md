@@ -1,0 +1,71 @@
+# THE PIT — Packs de combattants
+
+Les **201 combattants** de la sélection versus ont chacun un pack installable séparément. Dans l’écran de sélection, ouvre **Les packs THE PIT · personnages, lieux et défis**, puis **Explorer un pack**. La fiche donne les lieux, les sources et les conditions à remplir pour gagner la récompense.
+
+| Collection | Packs | Secteurs sélectionnables | Défis | Récompenses |
+| --- | ---: | ---: | ---: | ---: |
+| Collection V43, dont Warlord et Stone Heart | 18 | 36 | 54 | 54 |
+| Combattants ajoutés au roster | 183 | 183 | 183 | 183 |
+| **Total** | **201** | **219** | **237** | **237** |
+
+Chaque pack V43 comprend un panorama partagé par deux secteurs voisins et trois défis propres au personnage. Chacun des 183 autres packs fournit son portrait de sélection, la fiche de ses variantes et techniques, un duel contre le CPU et un titre à gagner. Ces duels utilisent les mouvements et décors du jeu installé. Plusieurs personnages peuvent donc combattre dans le même lieu.
+
+![Les dix-huit panoramas des packs de THE PIT](APERCU_18_DECORS_THE_PIT.jpg)
+
+## Installer un ou plusieurs packs sur PC
+
+1. Utilise une édition PC construite avec **la prise en charge des packs THE PIT**. Dans le menu **Jeu → Dossier des DLC The PIT**, ouvre le dossier d’installation. Les packs sont disponibles dans le [répertoire des packs](../../public/game/dlc/the-pit/).
+2. Copie chaque dossier `pit-…` souhaité, avec son `manifest.json` et son sous-dossier `assets`, dans `DLC/ThePIT/` à côté de l’exécutable. Crée ces deux répertoires si nécessaire. Pour un premier duel, installe par exemple `pit-jungle-hunter` et `pit-city-hunter`.
+3. Dans la sélection de THE PIT, choisis **Actualiser les packs**. Pour jouer un défi de boss, installe le boss et un combattant jouable. Pour retirer un pack, déplace son dossier hors de `DLC/ThePIT/` et actualise la sélection. Si le dossier manque ou échoue au contrôle, le personnage et les secteurs propres au pack apparaissent en silhouette et leur sélection est bloquée. Un lieu d’extension partagé reste accessible tant qu’au moins un pack associé est installé. Les huit arènes de base restent accessibles.
+
+Le chemin complet d’un manifeste installé ressemble à `DLC/ThePIT/pit-wolf/manifest.json`. Si le pack reste verrouillé, vérifie ce chemin et recopie le dossier entier. Le catalogue contrôle la taille et l’empreinte des fichiers.
+
+### Préparer un ZIP depuis Git
+
+Depuis la racine du dépôt, sur le commit qui contient les packs, cette commande crée un ZIP installable avec **deux** dossiers de combattants. Extrais son contenu dans `DLC/ThePIT/`. Pour constituer un pack individuel, conserve un seul nom de dossier en fin de commande.
+
+```sh
+git archive --format=zip --output=the-pit-duel.zip HEAD:public/game/dlc/the-pit pit-jungle-hunter pit-city-hunter
+```
+
+## Les 183 duels associés aux arènes du jeu
+
+La recherche par `fighterId` dans le [catalogue des packs](../../app/game/systems/pitDlcCatalogue.generated.json) donne pour chaque personnage son secteur de duel (`stageIds`), le décor chargé (`runtimeArenaId`), le motif de l’association (`continuityNote`) et les sources disponibles (`sourceUrls`). Par exemple, `user-ahab` mène au terrain « LV-223 — traces de l’expédition ».
+
+| Lien entre le personnage et le terrain | Packs | Exemple |
+| --- | ---: | --- |
+| Cadre partagé issu d’une œuvre | 90 | Ahab sur LV-223, dans le cadre de *Fire and Stone* |
+| Adaptation latérale dédiée | 4 | Bad Blood dans les Pine Barrens du New Jersey |
+| Terrain d’exhibition original | 88 | Arid Ermit Yautja au Cercle Ambre |
+| Tenue associée à un lieu commun de son jeu | 1 | Emissary dans Overgrowth, décor de *Predator: Hunting Grounds* |
+
+Les 183 duels se répartissent sur **61 décors du jeu**. Les sources d’un pack peuvent attester un lieu ou une époque. La fiche précise les éléments recomposés pour le combat de profil. Trois exhibitions utilisent l’arène commune de THE PIT faute de lieu individuel établi.
+
+## Les 18 packs historiques et leurs secteurs
+
+Chaque ligne correspond à un dossier installable. **Warlord et Stone Heart sont jouables** en duel contre le CPU, en versus local et en entraînement lorsque leur pack est installé. Leurs défis demandent de les affronter avec un autre combattant.
+
+| Combattant | Premier secteur | Second secteur | Dossier |
+|---|---|---|---|
+| Jungle Hunter | Sous-bois du bivouac | Ravine du piège | [pit-jungle-hunter](../../public/game/dlc/the-pit/pit-jungle-hunter/) |
+| City Hunter | Toit des antennes | Toit des conduites | [pit-city-hunter](../../public/game/dlc/the-pit/pit-city-hunter/) |
+| Scar | Autel des initiés | Galerie des marques | [pit-scar](../../public/game/dlc/the-pit/pit-scar/) |
+| Celtic | Salle du duel | Seuil des blocs mobiles | [pit-celtic](../../public/game/dlc/the-pit/pit-celtic/) |
+| Wolf | Collecteur de Gunnison | Chambre des vannes | [pit-wolf](../../public/game/dlc/the-pit/pit-wolf/) |
+| Feral | Clairière des trappeurs | Lisière du bourbier | [pit-feral-hunter](../../public/game/dlc/the-pit/pit-feral-hunter/) |
+| Berserker | Camp des trophées | Aire de la navette | [pit-berserker](../../public/game/dlc/the-pit/pit-berserker/) |
+| Falconer | Prairie du duel | Lisière du guetteur | [pit-falconer](../../public/game/dlc/the-pit/pit-falconer/) |
+| Scarface | Toit de Neonopolis | Passerelle Borgia | [pit-scarface](../../public/game/dlc/the-pit/pit-scarface/) |
+| Valkyrie | Grève des drakkars | Parvis du grand hall | [pit-valkyrie](../../public/game/dlc/the-pit/pit-valkyrie/) |
+| Witch | Sentier des mégalithes | Clairière des peaux | [pit-witch](../../public/game/dlc/the-pit/pit-witch/) |
+| Enforcer | Lisière de la traque | Carrière abandonnée | [pit-enforcer](../../public/game/dlc/the-pit/pit-enforcer/) |
+| Tracker | Piste de rabattage | Enclos de la meute | [pit-tracker](../../public/game/dlc/the-pit/pit-tracker/) |
+| Greyback | Galerie des prises | Sas de l’ancien | [pit-greyback](../../public/game/dlc/the-pit/pit-greyback/) |
+| Theta | Rampe du vaisseau | Soute des prélèvements | [pit-theta](../../public/game/dlc/the-pit/pit-theta/) |
+| Machiko Noguchi | Enclos de Ryushi | Quai colonial | [pit-machiko-noguchi](../../public/game/dlc/the-pit/pit-machiko-noguchi/) |
+| Warlord (boss) | Vestibule des captifs | Cercle du Warlord | [pit-kok-warlord](../../public/game/dlc/the-pit/pit-kok-warlord/) |
+| Stone Heart (boss) | Couloir d’augmentation | Chambre de contention | [pit-stone-heart](../../public/game/dlc/the-pit/pit-stone-heart/) |
+
+## Origine du contenu
+
+Les 18 manifestes et leurs 188 fichiers de jeu reprennent les octets de `THE_PIT_DLC_V1_18_PACKS.zip`, livré le 20 septembre 2026. Son empreinte SHA-256 est `8cf818c10bb4049ebcf3546d985a74f080c2dc4eaa5e30a256b58af1a3991241`. La mention V42 dans les notices individuelles désigne les dessins et mouvements historiques de ce lot. La compatibilité du moteur PC dépend de la version du jeu qui intègre le lecteur de packs.

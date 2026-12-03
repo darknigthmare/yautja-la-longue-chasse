@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-hook",
+  "arenaId": "arena-dlc-user-hook-duel",
+  "runtimeArenaId": "arena-158-thicker-blood-charter",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/50b883dffaa79c71fb8af1ec479493cd26bf1cbe4ea5b9e3d7a16e212810dbc5.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/50b883dffaa79c71fb8af1ec479493cd26bf1cbe4ea5b9e3d7a16e212810dbc5.png",
+    "stanceSha256": "50b883dffaa79c71fb8af1ec479493cd26bf1cbe4ea5b9e3d7a16e212810dbc5",
+    "defaultVariantId": "hook-avec-casque-50b883dffa"
+  },
+  "variants": [
+    {
+      "id": "hook-avec-casque-50b883dffa",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/50b883dffaa79c71fb8af1ec479493cd26bf1cbe4ea5b9e3d7a16e212810dbc5.png",
+      "sha256": "50b883dffaa79c71fb8af1ec479493cd26bf1cbe4ea5b9e3d7a16e212810dbc5"
+    },
+    {
+      "id": "hook-sans-casque-e0dccfd6f3",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/e0dccfd6f3bc055cf352c4e991c6721a75406bebf747c9a965dba3c622020c46.png",
+      "sha256": "e0dccfd6f3bc055cf352c4e991c6721a75406bebf747c9a965dba3c622020c46"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://digital.darkhorse.com/books/70ff6216b8ba476bbe8e73de1fd3f627/alien-vs-predator-thicker-than-blood-1",
+    "https://www.avpcentral.com/yaquita-predator"
+  ]
+}

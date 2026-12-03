@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "neonopolis",
+    "name": "Toit de Neonopolis",
+    "setting": "Quartier vertical de Neonopolis ; terrasse de service originale.",
+    "visualTheme": "Ville dense au néon magenta et cyan, béton sale, enseignes industrielles, conduits et verrières distantes.",
+    "landmarks": [
+      "Enseigne verticale sans publicité réelle",
+      "Ventilateurs en retrait",
+      "Tour Borgia au fond",
+      "Porte de maintenance armée de renforts"
+    ],
+    "canonicalStatus": "Ville du jeu source ; toit précis original, non relevé 1:1.",
+    "palette": {
+      "sky": "#201a32",
+      "ground": "#3c3c46",
+      "accent": "#d26fc1"
+    },
+    "id": "arena-dlc-scarface-01",
+    "sector": 0
+  },
+  {
+    "slug": "borgia",
+    "name": "Passerelle Borgia",
+    "setting": "Passerelle industrielle adossée aux installations Borgia.",
+    "visualTheme": "Acier gris, conduites de transfert, voyants rouges et baie technique ; skyline identique à la scène précédente.",
+    "landmarks": [
+      "Portique industriel Borgia",
+      "Câbles regroupés sur le côté",
+      "Conteneur de matériel confisqué fermé",
+      "Accès au toit visible dans le raccord"
+    ],
+    "canonicalStatus": "Installation originale rattachée à Borgia ; pas de salle nommée inventée comme canon.",
+    "palette": {
+      "sky": "#18232d",
+      "ground": "#3a414c",
+      "accent": "#e17856"
+    },
+    "id": "arena-dlc-scarface-02",
+    "sector": 1
+  }
+]

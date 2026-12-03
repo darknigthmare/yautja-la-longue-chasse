@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-cleopatra-phg",
+  "arenaId": "arena-dlc-user-cleopatra-phg-duel",
+  "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/986568e0f250645b7018fe7add8e488d193a81afee96a1f87b1a4faf5393a001.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/986568e0f250645b7018fe7add8e488d193a81afee96a1f87b1a4faf5393a001.png",
+    "stanceSha256": "986568e0f250645b7018fe7add8e488d193a81afee96a1f87b1a4faf5393a001",
+    "defaultVariantId": "cleopatra-phg-avec-casque-986568e0f2"
+  },
+  "variants": [
+    {
+      "id": "cleopatra-phg-avec-casque-986568e0f2",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/986568e0f250645b7018fe7add8e488d193a81afee96a1f87b1a4faf5393a001.png",
+      "sha256": "986568e0f250645b7018fe7add8e488d193a81afee96a1f87b1a4faf5393a001"
+    },
+    {
+      "id": "cleopatra-phg-sans-casque-69a8265f25",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/69a8265f25019f7cf66daa552042fa3ad0c2229d67727864c2f37f97897e994c.png",
+      "sha256": "69a8265f25019f7cf66daa552042fa3ad0c2229d67727864c2f37f97897e994c"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+    "https://predator.illfonic.com/",
+    "https://store.steampowered.com/app/1696000/Predator_Hunting_Grounds__Cleopatra_Predator/",
+    "https://www.avpcentral.com/cleopatra-predator",
+    "https://www.avpcentral.com/images/cleopatra-predator/cleopatra-predator.webp",
+    "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+    "https://store.steampowered.com/app/1696000/"
+  ]
+}

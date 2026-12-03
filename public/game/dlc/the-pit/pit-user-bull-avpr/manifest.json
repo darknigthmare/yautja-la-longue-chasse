@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-bull-avpr",
+  "fighterId": "user-bull-avpr",
+  "title": "Bull — Forêt du crash",
+  "stageIds": [
+    "arena-dlc-user-bull-avpr-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1853,
+      "sha256": "5747473b6781c83e4e257a42c662ad50ef60afa623671e4ddf6d08329f7cb00c"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 28706,
+      "sha256": "00cf916cdf387174ec481e10885b3a43d57f6cda694400f6e36297a2667957d0"
+    }
+  ],
+  "content": {
+    "id": "pit-user-bull-avpr",
+    "fighterId": "user-bull-avpr",
+    "title": "Bull — Forêt du crash",
+    "sourceWork": "Films — compléments",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem",
+      "https://www.20thcenturystudios.jp/movies/avp2",
+      "https://www.avpcentral.com/bull-predator",
+      "https://www.avpgalaxy.net/website/interviews/ian-feuer/"
+    ],
+    "continuityNote": "Cadre AVPR existant ; recommandation d’œuvre, pas lieu personnel propre aux silhouettes d’équipage. Le nom ou l’identité du modèle importé ne sont pas certifiés par la seule source du lieu.",
+    "intro": "Bull entre en lice sur le terrain « Forêt du crash ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-bull-avpr-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-bull-avpr-duel",
+        "slug": "duel",
+        "name": "Forêt du crash · Bull",
+        "setting": "Épave du vaisseau dans les bois",
+        "sector": 0,
+        "visualTheme": "Forêt du crash",
+        "landmarks": [],
+        "canonicalStatus": "Cadre AVPR existant ; recommandation d’œuvre, pas lieu personnel propre aux silhouettes d’équipage. Le nom ou l’identité du modèle importé ne sont pas certifiés par la seule source du lieu.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-127-avpr-2007-forest-crash",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-bull-avpr-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Bull dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-bull-avpr",
+        "role": "play-fighter",
+        "cosmeticReward": "user-bull-avpr-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-bull-avpr-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-bull-avpr-title-duel",
+        "type": "title",
+        "label": "Bull · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Forêt du crash.",
+        "exclusiveToPack": "user-bull-avpr"
+      }
+    ]
+  }
+}

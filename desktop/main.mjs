@@ -3,8 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { readFile } from "node:fs/promises";
 import { Readable } from "node:stream";
+import { fileURLToPath } from "node:url";
 import { DESKTOP_RELEASE_TAG } from "./release.mjs";
 import { APP_ORIGIN, CSP, appWindowPath, isAppUrl, resolveAppFile, parseAudioByteRange, appDownloadKind } from "./protocol.mjs";
+import { createPitDlcService, pitDlcDirectory } from "./pit-dlc.mjs";
 
 app.setName("Yautja La Longue Chasse");
 const qaProfile = process.env.YAUTJA_DESKTOP_QA_PROFILE;
@@ -119,7 +121,22 @@ if (!app.requestSingleInstanceLock()) {
     });
   });
   const rendererRoot = path.join(app.getAppPath(), "renderer");
+  const dlcRoot = pitDlcDirectory({
+    isPackaged: app.isPackaged,
+    appPath: app.isPackaged ? app.getAppPath() : fileURLToPath(new URL("../", import.meta.url)),
+    executablePath: app.getPath("exe"),
+  });
+  let dlcCatalogue = null;
+  try {
+    const catalogueFile = app.isPackaged ? path.join(rendererRoot, "game", "dlc", "the-pit", "catalogue.json") :
+      fileURLToPath(new URL("../app/game/systems/pitDlcCatalogue.generated.json", import.meta.url));
+    dlcCatalogue = JSON.parse(await readFile(catalogueFile, "utf8"));
+  } catch { logError("DLC: core catalogue unavailable"); }
+  const pitDlc = createPitDlcService({ dlcRoot, catalogue: dlcCatalogue });
   await protocol.handle("yautja", async (request) => {
+    // Reserve DLC before the renderer resolver: an absent pack must never fall back to bundled web files.
+    const dlcResponse = await pitDlc.handle(request);
+    if (dlcResponse) return dlcResponse;
     const file = resolveAppFile(rendererRoot, request.url, request.method);
     if (!file) return new Response("Accès refusé", { status: 403 });
     try {
@@ -153,6 +170,20 @@ if (!app.requestSingleInstanceLock()) {
       { label: "Dossier des sauvegardes PC", click: async () => {
         const error = await shell.openPath(app.getPath("userData"));
         if (error) logError("open profile: " + error);
+      } },
+      { label: "Dossier des DLC The PIT", click: async () => {
+        try {
+          await fs.promises.mkdir(dlcRoot, { recursive: true });
+          const error = await shell.openPath(dlcRoot);
+          if (error) throw new Error("open failed");
+        } catch {
+          logError("DLC: cannot open install folder");
+          if (!qaProfile) void dialog.showMessageBox({
+            type: "error", title: "DLC The PIT",
+            message: "Le dossier des DLC est inaccessible.",
+            detail: "Placez les packs dans DLC/ThePIT à côté du programme, puis relancez la détection dans The PIT.",
+          });
+        }
       } },
       { type: "separator" },
       { label: "Quitter", accelerator: "Alt+F4", click: () => mainWindow?.close() },

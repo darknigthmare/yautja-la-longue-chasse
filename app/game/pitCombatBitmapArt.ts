@@ -1,3 +1,4 @@
+import { resolvePitDlcAssetUrl } from './systems/pitDlcRuntime';
 import { PIT_WORKBOOK_NORMAL_AND_LEGACY_REGISTRY_V104 } from './pitWorkbookNormalRegistryV104';
 import { PIT_WORKBOOK_AND_LEGACY_REGISTRY_V105 } from './pitWorkbookRegistryV105';
 import { PIT_WORKBOOK_AND_LEGACY_REGISTRY_V106 } from './pitWorkbookRegistryV106';
@@ -81,7 +82,10 @@ export function getPitCombatBitmapArtDefinition(id: PitFighterId, variantId?: st
   const selected = normalizePitUserVariant(id, variantId);
   const variant = getPitUserVariant(id, selected);
   if (variant) return { ...variant, fighterId: id, variantId: variant.id, kind: 'static-bitmap' };
-  return DEFINITIONS.find(definition => definition.fighterId === id) ?? null;
+  const art = DEFINITIONS.find(definition => definition.fighterId === id);
+  if (!art) return null;
+  const src = resolvePitDlcAssetUrl(id, art.src);
+  return src === art.src ? art : { ...art, src };
 }
 /** Full source rectangle after the same pivot, body scale and facing as draw.
  * Transparent padding is intentionally retained: framing must never cut a plate.

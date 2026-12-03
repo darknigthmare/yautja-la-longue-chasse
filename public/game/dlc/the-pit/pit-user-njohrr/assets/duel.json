@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-njohrr",
+  "arenaId": "arena-dlc-user-njohrr-duel",
+  "runtimeArenaId": "arena-121-badlands-2025-clan-prologue",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/477311f33dfd95713b7835f2a2fb6f0eb43739928109dc8c59209ea8261270bb.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/477311f33dfd95713b7835f2a2fb6f0eb43739928109dc8c59209ea8261270bb.png",
+    "stanceSha256": "477311f33dfd95713b7835f2a2fb6f0eb43739928109dc8c59209ea8261270bb",
+    "defaultVariantId": "njohrr-avec-casque-477311f33d"
+  },
+  "variants": [
+    {
+      "id": "njohrr-avec-casque-477311f33d",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/477311f33dfd95713b7835f2a2fb6f0eb43739928109dc8c59209ea8261270bb.png",
+      "sha256": "477311f33dfd95713b7835f2a2fb6f0eb43739928109dc8c59209ea8261270bb"
+    },
+    {
+      "id": "njohrr-sans-casque-81d2950709",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/81d2950709e1efa74d6f6f39b90f42984d497217b3956224ac9af5176d9f3ce4.png",
+      "sha256": "81d2950709e1efa74d6f6f39b90f42984d497217b3956224ac9af5176d9f3ce4"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/predator-badlands",
+    "https://www.youtube.com/watch?v=LkBqjfg8TGM",
+    "https://www.youtube.com/watch?v=i8dKccr9OiU",
+    "https://www.sideshow.com/collectibles/predator-njohrr-hot-toys-915273",
+    "https://www.avpgalaxy.net/predator/njohrr/"
+  ]
+}

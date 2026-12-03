@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-four-armed",
+  "fighterId": "user-four-armed",
+  "title": "Four-Armed Predator — Fosse du Tonnerre",
+  "stageIds": [
+    "arena-dlc-user-four-armed-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1669,
+      "sha256": "62ed2b31ee235f24356063ac43abcb3987c37f0152007ac8f8ad386f847b7bb7"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 25528,
+      "sha256": "fe384e0b4759ddd190a85af5687f2052262cf83c7633ae9645727d7519156aef"
+    }
+  ],
+  "content": {
+    "id": "pit-user-four-armed",
+    "fighterId": "user-four-armed",
+    "title": "Four-Armed Predator — Fosse du Tonnerre",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.avpcentral.com/incompetent-predators"
+    ],
+    "continuityNote": "Exposition originale dans la Fosse du Tonnerre du projet. Le lien individuel Four-Armed avec Preserve the Game reste insuffisamment attesté ; ses quatre bras ne permettent pas de déduire sa planète ou une scène précise.",
+    "intro": "Four-Armed Predator entre en lice sur le terrain « Fosse du Tonnerre ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-four-armed-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-four-armed-duel",
+        "slug": "duel",
+        "name": "Fosse du Tonnerre · Four-Armed Predator",
+        "setting": "Cratère où des membranes amplifient chaque choc",
+        "sector": 0,
+        "visualTheme": "Fosse du Tonnerre",
+        "landmarks": [],
+        "canonicalStatus": "Exposition originale dans la Fosse du Tonnerre du projet. Le lien individuel Four-Armed avec Preserve the Game reste insuffisamment attesté ; ses quatre bras ne permettent pas de déduire sa planète ou une scène précise.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-077-fosse-du-tonnerre",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-four-armed-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Four-Armed Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-four-armed",
+        "role": "play-fighter",
+        "cosmeticReward": "user-four-armed-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-four-armed-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-four-armed-title-duel",
+        "type": "title",
+        "label": "Four-Armed Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Fosse du Tonnerre.",
+        "exclusiveToPack": "user-four-armed"
+      }
+    ]
+  }
+}

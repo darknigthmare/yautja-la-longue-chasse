@@ -6,7 +6,8 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "prebuild": "npm run audio:manifest && npm run biome-decor:v19:runtime-data",
+    "predev": "node scripts/prepare-pit-dlc-web.mjs",
+    "prebuild": "node scripts/prepare-pit-dlc-web.mjs && npm run audio:manifest && npm run biome-decor:v19:runtime-data",
     "dev": "node scripts/audio-dev.mjs",
     "build": "vinext build",
     "start": "node scripts/start-production.mjs",

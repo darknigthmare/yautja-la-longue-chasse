@@ -90,6 +90,21 @@ export async function directoryBytes(directory, { followLinks = false } = {}, an
   return bytes;
 }
 
+// Electron resolves optional pack bytes exclusively beside the executable. Use
+// the same trusted catalogue as the renderer bundle, even on a clean PC build
+// with an empty public DLC directory or a web scan from an older checkout.
+export async function stageDesktopRenderer(renderer, destination, catalogueFile) {
+  await fs.cp(renderer, destination, { recursive: true, dereference: false, filter: async source => {
+    const relative = path.relative(renderer, source).split(path.sep).join("/");
+    if (relative === "game/dlc/the-pit") return false;
+    if ((await fs.lstat(source)).isSymbolicLink()) throw new Error("Refusing symlink in renderer: " + source);
+    return true;
+  } });
+  const catalogueDirectory = path.join(destination, "game", "dlc", "the-pit");
+  await fs.mkdir(catalogueDirectory, { recursive: true });
+  await fs.copyFile(catalogueFile, path.join(catalogueDirectory, "catalogue.json"));
+}
+
 export async function sha256File(file) {
   const hash = createHash("sha256");
   for await (const chunk of createReadStream(file)) hash.update(chunk);

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-renegade",
+  "arenaId": "arena-dlc-user-renegade-duel",
+  "runtimeArenaId": "arena-091-duel-des-lames",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/00fe8e193517bae8a08faeeb56911e55505d9e6cae29388e95c606bf32762d2f.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/00fe8e193517bae8a08faeeb56911e55505d9e6cae29388e95c606bf32762d2f.png",
+    "stanceSha256": "00fe8e193517bae8a08faeeb56911e55505d9e6cae29388e95c606bf32762d2f",
+    "defaultVariantId": "renegade-avec-casque-00fe8e1935"
+  },
+  "variants": [
+    {
+      "id": "renegade-avec-casque-00fe8e1935",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/00fe8e193517bae8a08faeeb56911e55505d9e6cae29388e95c606bf32762d2f.png",
+      "sha256": "00fe8e193517bae8a08faeeb56911e55505d9e6cae29388e95c606bf32762d2f"
+    },
+    {
+      "id": "renegade-sans-casque-5e2d9d05ef",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/5e2d9d05ef0afccfa5872209cf2ce477c987a48444d5adac399f0c2e0b894601.png",
+      "sha256": "5e2d9d05ef0afccfa5872209cf2ce477c987a48444d5adac399f0c2e0b894601"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://necaonline.com/2014/11/predator-7-scale-action-figures-series-13-assortment/",
+    "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2014/11/590x-predator-s13-group.jpg"
+  ]
+}

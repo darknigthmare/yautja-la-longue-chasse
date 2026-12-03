@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-prince-marvel",
+  "arenaId": "arena-dlc-user-prince-marvel-duel",
+  "runtimeArenaId": "arena-050-porte-de-l-audience",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/188a478f2cd85240a877b336e4f0a26045cf739c1f6c8313c9aa14e91ee92934.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/188a478f2cd85240a877b336e4f0a26045cf739c1f6c8313c9aa14e91ee92934.png",
+    "stanceSha256": "188a478f2cd85240a877b336e4f0a26045cf739c1f6c8313c9aa14e91ee92934",
+    "defaultVariantId": "prince-marvel-avec-casque-188a478f2c"
+  },
+  "variants": [
+    {
+      "id": "prince-marvel-avec-casque-188a478f2c",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/188a478f2cd85240a877b336e4f0a26045cf739c1f6c8313c9aa14e91ee92934.png",
+      "sha256": "188a478f2cd85240a877b336e4f0a26045cf739c1f6c8313c9aa14e91ee92934"
+    },
+    {
+      "id": "prince-marvel-sans-casque-b564718825",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/b56471882548f6ad8035ee4fe66d035ef2873893988fee561439d3b98f49d8e8.png",
+      "sha256": "b56471882548f6ad8035ee4fe66d035ef2873893988fee561439d3b98f49d8e8"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.avpcentral.com/predator-prince"
+  ]
+}
