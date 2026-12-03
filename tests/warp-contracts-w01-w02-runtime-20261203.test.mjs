@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { playShipAcquisitionV161 } from "./helpers/ship-receipt-v161.mjs";
 
 const source = homeworldSceneSsrV78();
 const warp = source.load("app/game/systems/warpEpochsV165.ts");
@@ -10,6 +11,8 @@ const fortress = source.load("app/game/systems/warpFortressW01.ts");
 const cliff = source.load("app/game/systems/warpCliffW01.ts");
 const realtime = source.load("app/game/systems/warpRealtimeV207.ts");
 const saves = source.load("app/game/save.ts");
+const devExercise = source.load("app/dev/exercise-fixtures.ts");
+const menus = source.load("app/game/systems/mainMenuModesV81.ts");
 const { MISSIONS } = source.load("app/game/data.ts");
 const owner = "2026-12-03T08:00:00.000Z";
 const access = { blooded: true, personalShip: true, adjutant: true };
@@ -119,14 +122,23 @@ for (const [branch, archive] of [["W-01", archiveW01], ["W-02", archiveW02]]) {
     assert.equal(warp.warpContractAvailableV165(state, otherBranch), false, "The other epoch is not unlocked.");
     const originalVisit = structuredClone(warp.branchVisitV165(state, branch));
     const disk = memoryDisk();
-    const seeded = saves.replaceSaveWithStatus({ ...saves.defaultSave(owner), warpEpochsV165: state }, disk);
+    // The disk gate derives admission from this save, not the domain's injected access.
+    // Reuse the explicitly synthetic dev eligibility, then play the real V161 ship acquisition.
+    let admission = devExercise.prepareDevExercise(saves.defaultSave(owner), branch === "W-01" ? "dev-warp" : "dev-warp-w02");
+    admission = playShipAcquisitionV161(source, admission);
+    const seeded = saves.replaceSaveWithStatus({ ...admission, warpEpochsV165: state }, disk);
     assert.equal(seeded.persisted, true, seeded.failure);
     let save = saves.loadSave(disk);
     const originalProfile = structuredClone(save.profile);
     const originalInventory = structuredClone(save.inventory);
     const titles = new Set();
+    function diskAccess() {
+      return warp.warpAccessContextFromSaveV165(save, menus.mainMenuShipContextV81(save, disk));
+    }
+    assert.deepEqual(diskAccess(), access, "The same disk-backed admission as writeSaveWithStatus is present.");
     function persist(next) {
-      assert.equal(warp.isWarpContractSuccessorV165(state, next, () => access), true);
+      assert.deepEqual(diskAccess(), access);
+      assert.equal(warp.isWarpContractSuccessorV165(state, next, diskAccess), true);
       const written = saves.writeSaveWithStatus({ ...save, warpEpochsV165: next }, disk);
       assert.equal(written.persisted, true, written.failure);
       save = saves.loadSave(disk);
