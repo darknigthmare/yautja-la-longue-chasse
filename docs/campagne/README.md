@@ -6,8 +6,7 @@ Le [complément transversal](complements-20261203/README.md) développe 36 domai
 et rapproche les 68 missions et 138 sujets transverses de l’inventaire existant.
 Il contient les [spécifications complètes](complements-20261203/BIBLE_COMPLEMENTS.md),
 les [plans des huit chasses](complements-20261203/NIVEAUX.md), les recettes des
-60 contrats Terre, dix scripts de scènes et 336 fiches de décors V19. Sur la
-branche de la PR nº 236, 89 de ces décors figurent au catalogue et 247 en sont encore absents.
+60 contrats Terre, dix scripts de scènes et 336 fiches de décors V19. Les 336 décors de ces fiches figurent désormais au catalogue de la PR.
 Le [dossier interactif autonome](complements-20261203/DOSSIER.html) facilite la
 recherche dans ces contenus et leurs sources.
 

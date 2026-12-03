@@ -17,7 +17,7 @@ ou par la [bible complète en français](BIBLE_COMPLEMENTS.md).
 | 60 contrats Terre rapprochés de leur fiche, dont les cinq issues de Patagonie | [Recettes distinctives](CONTRATS_TERRE.md) | [CONTRATS_TERRE.json](CONTRATS_TERRE.json) |
 | 10 scènes majeures, 40 plans et gestes jouables conditionnels | [Scripts](SCENES.md) | [SCENES.json](SCENES.json) |
 | 40 briefs SFX/VFX avec déclenchement, arrêt, espace, lecture muette et règle sous vide | [Section Son & VFX du dossier](DOSSIER.html) | [AUDIO_VFX.json](AUDIO_VFX.json) |
-| 336 fiches de décors V19, dont 89 identifiants présents dans la PR nº 236 et 247 encore absents de son catalogue | [Atelier du dossier](DOSSIER.html) | [ASSETS_V19_MANQUANTS.json](ASSETS_V19_MANQUANTS.json) |
+| 336 fiches de décors V19 avec leur sprite au catalogue de la PR nº 236 | [Atelier du dossier](DOSSIER.html) | [ASSETS_V19_MANQUANTS.json](ASSETS_V19_MANQUANTS.json) |
 | 14 références attribuées et 14 arbitrages de continuité | [Section Lore du dossier](DOSSIER.html) | [SOURCES_LORE.json](SOURCES_LORE.json), [ARBITRAGES.json](ARBITRAGES.json) |
 
 Les autres domaines comprennent combat, IA, monde natal, origines, rangs,
@@ -34,8 +34,7 @@ raccordées et 1 partielle ; 45 transverses raccordés et 93 partiels**.
 Un raccord peut encore comporter des restes d’assets, d’écoute ou de parcours.
 
 Le relevé des décors au commit `c17724d0` de la PR compte 542 identifiants sur les
-800 prévus. Ce lot ajoute 11 décors et porte le total à 553/800.
-L’onglet **Atelier V19** permet de filtrer les 247 fiches encore absentes du catalogue.
+800 prévus. La PR a reçu onze premières paires au commit `d90c2bad48`, puis les 247 suivantes. Les 800 décors V19 sont désormais disponibles. L’onglet **Atelier V19** conserve les briefs d’origine. [Voir les 258 nouveaux sprites par biome](../../art/qa/decors-v19-20261203/README.md).
 
 La [PR #236](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/236)
 a été examinée au commit `fcf0fe5f01d14b7f1582e804eb3c823b5a102f16`.
@@ -44,7 +43,7 @@ Warp, Terre, origines et monde ouvert qui y figurent restent des travaux existan
 sur cette branche. Leur présence ne constitue pas une fusion ni une nouvelle
 attestation de comportement sur `main`.
 
-Les nouveaux documents sont **des compléments de conception**, pas de nouveaux
+Les documents de l’archive initiale sont **des compléments de conception**, pas de nouveaux
 PNG, clips, pistes musicales, campagnes natives ou services réseau. Les graphes
 décrivent l’accès abstrait avec les clefs obtenues après une action réussie ; ils
 ne simulent ni collision, ni délai de marée, ni combat. Les durées sont des cibles
@@ -97,7 +96,7 @@ Pour écrire un rapport ailleurs sans modifier les documents :
 node scripts/audit-bible-complements-20261203.mjs --report /tmp/yautja-complement-audit.json
 ```
 
-Ce lot ne modifie pas le runtime, les sauvegardes ni les dépendances ; une
+Le lot documentaire initial ne modifie pas le runtime, les sauvegardes ni les dépendances ; une
 compilation du jeu n’est pas une recette de ces documents. Les futures
 intégrations suivent le [guide de développement](https://github.com/darknigthmare/yautja-la-longue-chasse/blob/843c3e21a7a7f4f7e23facdeff85818a2e623f84/docs/GAMEDEV_AGENT_GUIDE.md)
 et leurs essais de jeu, d’art, d’écoute et de matériel propres.

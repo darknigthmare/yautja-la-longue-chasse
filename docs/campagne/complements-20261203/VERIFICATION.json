@@ -189,7 +189,7 @@
     },
     {
       "path": "docs/campagne/complements-20261203/ASSETS_V19_MANQUANTS.json",
-      "sha256": "74cfb433ed98fab9cda3654941a7ca5c784639364b7a71b224c299946e104696",
+      "sha256": "c069a80a5f720dcf9854f34c0c30c247068d5e5b0db2956ecd2cf5228233755a",
       "archiveSha256": "40a131e9cef38760105f43271501cd6950a5331d01bc971b06e818c87a232e3b",
       "beforeArtDeliverySha256": "3885c82061c0b284684886369dd1f7b99011202fb35b7fba4b9941b88e47a536"
     },
@@ -204,7 +204,7 @@
     },
     {
       "path": "docs/campagne/complements-20261203/BIBLE_COMPLEMENTS.md",
-      "sha256": "43bfa7845bce3862256ea2074e6f76260715a9b415852b27ff0306adcb3780ab",
+      "sha256": "5cf9bac63a55f499f616a131c4764b6b97814d84c4b2d3d0157b370831280d7c",
       "archiveSha256": "9454314ae81d62df24abf69786fa7d5ccc819a6da2cb4b8cee91b69030c98794",
       "beforeArtDeliverySha256": "bb1b6d455988719ad7539f6cfa1bc3735441991edf552cb30b93976032e795bc"
     },
@@ -218,7 +218,7 @@
     },
     {
       "path": "docs/campagne/complements-20261203/DOSSIER.html",
-      "sha256": "ff7e0e11effa774ce0bd948d228ebf564ae2d054660c032499f0444467da0f2b",
+      "sha256": "247ad8826036bd24e6b879e45771a98ff2d0b7fe84b7f80f28f72871628cc540",
       "archiveSha256": "72ed1916ffdbef5cc05c77dc0503e6b234155027e12b2a49d0715402f8fa8166",
       "beforeArtDeliverySha256": "217206ce1e969153d3db53f35f57f5ac8148ae2e2e56562f1f87fd3486332e15"
     },
@@ -232,7 +232,7 @@
     },
     {
       "path": "docs/campagne/complements-20261203/README.md",
-      "sha256": "c9deffd8a579aecb535cf486db3288cab9832a5b47329f1309d8cd194d6f57e5",
+      "sha256": "12e744d68a195072b75fa64de6f9bcf1af8712f0fef5f018166a7c6000b41671",
       "archiveSha256": "327560efeb7653d96b6bed9041d379f34d2af3301bece860d8c03a81d0673403",
       "beforeArtDeliverySha256": "56188bc97c2211b6b3d962ac7067962db6a21c7b8de356c4b56a081666cc6ee5"
     },
@@ -415,10 +415,54 @@
     }
   },
   "decorProduction": {
-    "addedCount": 11,
-    "availableCount": 553,
-    "missingCount": 247,
+    "addedCount": 258,
+    "availableCount": 800,
+    "missingCount": 0,
     "scope": "Contrôle des formats, du détourage, de la disponibilité et de la documentation du lot.",
-    "documentTestsPassed": 19
+    "documentTestsPassed": 19,
+    "framedMasterTestsPassed": 3,
+    "provenance": "art-source/v19/biome-decor/batches/2026-12-03-complements/manifest.json",
+    "sourcePngHashesChecked": 258,
+    "runtimeProjectionReproduced": true,
+    "nativeRuntimeTestsPassed": 34,
+    "completePackAuditPassed": true,
+    "allPackPairsAudited": 800,
+    "pipelineTestsPassed": 8,
+    "browser": {
+      "engine": "158.0.8127.0",
+      "newImagesDecodedAndDrawn": 258,
+      "newImagesReturnedBySectorStreaming": 258,
+      "encounterSeedsTried": 9,
+      "errors": [],
+      "scope": "Décodage WebP en HTTP local, recherche des URL par le registre des secteurs et dessin avec le helper Canvas du jeu."
+    },
+    "browserDossier": {
+      "browser": "158.0.8127.0",
+      "viewports": [
+        {
+          "width": 1280,
+          "height": 960,
+          "checksCount": 49
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "checksCount": 49
+        }
+      ],
+      "status": "PASS"
+    },
+    "nativeBatchAudit": {
+      "command": "node scripts/audit-biome-decor-v19-batch.mjs --manifest art-source/v19/biome-decor/batches/2026-12-03-complements/manifest.json",
+      "status": "PASS",
+      "expected": 258,
+      "inspected": 258,
+      "uniqueSourceHashes": 258,
+      "uniqueMasterHashes": 258,
+      "uniqueRuntimeHashes": 258,
+      "totalRuntimeBytes": 22070516
+    },
+    "visuallyReviewedNewSprites": 258,
+    "originality": "Décors originaux de la campagne, rapprochés des sujets et variantes de la bible."
   }
 }

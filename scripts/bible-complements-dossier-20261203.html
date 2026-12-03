@@ -73,7 +73,9 @@ function renderAssets() {
   const items = D.assets.filter(asset => matches(asset) &&
     (filter === 'all' || asset.available === (filter === 'present')));
   sectionHead('Atelier des décors V19', items.length + ' / ' + D.assets.length + ' fiches');
-  note(`Dans la PR nº 236, ${D.decorPresent} de ces décors figurent au catalogue et ${D.decorMissing} en sont encore absents.`);
+  note(D.decorMissing
+    ? `Dans la PR nº 236, ${D.decorPresent} de ces décors figurent au catalogue et ${D.decorMissing} en sont encore absents.`
+    : 'Les 336 décors de ces fiches figurent désormais au catalogue de la PR.');
   const cards = grid();
   for (const asset of items) {
     const card = el('article', undefined, 'card');
