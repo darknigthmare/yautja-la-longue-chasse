@@ -7,6 +7,7 @@ set -euo pipefail
 archived_commit=fc4252e3e50535ec1b7e3b7470c42d29dea51568
 archived_paths=(
   docs/campagne/BIBLE_DE_CAMPAGNE.md
+  docs/campagne/QUETES_VIVANTES_20261109.md
   .github/workflows/biomask-candidates.yml
   .github/workflows/biomask-lots40-candidates.yml
   .github/workflows/dual-biomask-candidates.yml
@@ -45,3 +46,19 @@ if [[ "$source" == "$archived_commit" ]]; then
 fi
 
 git restore --worktree --source="$source" -- "${selected[@]}"
+
+if [[ "$source" == HEAD ]]; then
+  # Prove exact HEAD restoration and unchanged protection snapshots in this
+  # disposable checkout; never update their pins or certify the art here.
+  protected_paths=(
+    production/p0-sprites-20261113/suivi/source-protection.json
+    production/p0-fidelity-20261113/suivi/source-protection.json
+    production/biomasks-20261113/suivi/source-protection.json
+    production/biomasks-primary-20261113/suivi/source-protection.json
+    production/biomasks-dual-20261113/suivi/source-protection.json
+    production/biomasks-expansion-20261113/suivi/source-protection.json
+    production/biomasks-neutral-20261113/suivi/source-protection.json
+    production/biomasks-lots40-20261113/suivi/source-protection.json
+  )
+  git diff --exit-code HEAD -- "${selected[@]}" "${protected_paths[@]}"
+fi

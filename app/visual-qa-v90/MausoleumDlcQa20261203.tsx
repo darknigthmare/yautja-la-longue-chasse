@@ -55,16 +55,18 @@ const audit: Audit = { events: [], failWrites: false, reset: idle, suspend: idle
 export default function MausoleumDlcQa20261203() {
   const [save, setSave] = useState<SaveGame>(fresh), [epoch, setEpoch] = useState(0);
   const [preview, setPreview] = useState(false), [suspended, setSuspended] = useState(false);
-  const [ancient, setAncient] = useState(false);
+  const [ancient, setAncient] = useState(false), [ready, setReady] = useState(false);
   const [, update] = useState(0);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       setSave(loadCampaign());
       setAncient(sessionStorage.getItem(ancientFixtureKey) === 'yes');
+      setReady(true);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
   useLayoutEffect(() => {
+    if (!ready) return;
     window.__mausoleumAuditV94 = audit;
     // Register after commit, before the browser can observe the mounted scene.
     // Each cleanup owns only its callbacks, including StrictMode's replay.
@@ -87,7 +89,7 @@ export default function MausoleumDlcQa20261203() {
         if (audit[name] === controls[name]) audit[name] = idle;
       }
     };
-  }, []);
+  }, [ready]);
   const persist = (progress: MausoleumProgress) => {
     const result = audit.failWrites ? null : writeSaveWithStatus(
       { ...save, homeworld: { ...save.homeworld, mausoleum: progress } }, window.localStorage, auditSaveKey,
@@ -105,6 +107,9 @@ export default function MausoleumDlcQa20261203() {
     setSave(result.save);
     return { ok: true, message: change.message };
   };
+  // Mausoleum captures its return ticket on mount. Restore both the campaign
+  // and its view prerequisites before mounting it or exposing the audit controls.
+  if (!ready) return null;
   const viewSave = ancient ? { ...save, prologue: { ...createNurseryCampaign(), chronicle: ancientChronicle } } : save;
   return <Mausoleum key={epoch} save={preview ? null : viewSave} suspended={suspended} source="menu"
     onProgress={persist} onLineage={recordLineage} onSound={value => audit.events.push({ kind: 'sound', value })}

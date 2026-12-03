@@ -768,7 +768,7 @@ export default function GalaxyMapPanel({
         : previewBody?.name ?? "Analyse orbitale";
 
   return (
-    <section ref={rootRef} className="screen panel-screen galaxy-v10-screen"
+    <section ref={rootRef} className={`screen panel-screen galaxy-v10-screen ${orbitalStyles.frame}`}
       aria-labelledby="galaxy-map-title" inert={suspended}
       aria-hidden={suspended || undefined} data-suspended={suspended}
       onBlur={(event) => {
@@ -776,7 +776,7 @@ export default function GalaxyMapPanel({
           clearFlightInputs();
         }
       }}>
-      <div className="galaxy-v10-shell">
+      <div className={`galaxy-v10-shell ${orbitalStyles.shell}`}>
         <header className={`galaxy-v10-header ${stationStyles.mapHeader}`}>
           <div className="galaxy-v10-title-row">
             <button type="button" className="galaxy-v10-text-button" onClick={navigateBack}>

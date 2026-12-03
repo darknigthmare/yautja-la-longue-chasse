@@ -24,7 +24,7 @@ import sharp from 'sharp';
  * are thresholds: the report records the actual
  * elapsed time and rendered anchors, including the screenshot interval.
  *
- * A final natural 62-second route uses the real production /dev page, with its
+ * A final natural 62.75-second route uses the real production /dev page, with its
  * real HuntCanvas handoff, resize, pause, resume and Skip controls.
  *
  * npm run build:production
@@ -75,7 +75,7 @@ const x11LaunchArgs = ['--ozone-platform=x11', '--disable-gpu', '--disable-gpu-c
 const fixtureBundle = await build({
   stdin: {
     contents: `export { MISSIONS } from './app/game/data';
-      export { PLANET_ARRIVAL_SHOTS, PLANET_ARRIVAL_CONTACT_PROGRESS, createPlanetArrival,
+      export { PLANET_ARRIVAL_SHOTS, PLANET_ARRIVAL_CONTACT_PROGRESS, PLANET_ARRIVAL_DURATION_MS, createPlanetArrival,
         planetArrivalAssets, planetArrivalLanding } from './app/game/systems/planetArrival';
       export { defaultSave } from './app/game/save';
       export { DEFAULT_SHIP_ID, isShipId, shipProfileAssetPath } from './app/game/shipCatalogue';
@@ -1401,7 +1401,7 @@ function observeMoment({ region, schedule, paint }) {
     if (!Number.isFinite(threshold)) return read();
     // Arm before the final interval. Observe the actual React commit locally,
     // rather than returning waitElapsed to Node and resolving another locator
-    // after the 250 ms standing interval has already begun. This observer only
+    // after the final standing interval has already begun. This observer only
     // reads the scene; it neither advances nor pauses its native clock.
     return new Promise((resolve, reject) => {
       const observer = new MutationObserver(inspect);
@@ -1720,7 +1720,7 @@ async function capturePreparedMoment(label, prepared, target = page, attempt = 1
     // Only now wait for the unused auxiliary renderer response, if necessary.
     await auxiliaryComposition;
     startStage('pngMaterialization');
-    const lateCompletion = prepared.region === 'formation-detail' && after.status === 'complete' && after.elapsedMs === 62_000;
+    const lateCompletion = prepared.region === 'formation-detail' && after.status === 'complete' && after.elapsedMs === api.PLANET_ARRIVAL_DURATION_MS;
     const photographLabel = label + (lateCompletion ? `-rejected-attempt-${attempt}` : '');
     const file = photographLabel + '.png';
     let bytes = preparedRoiSource ? null : Buffer.from(screenshot.data, 'base64');
@@ -2462,7 +2462,7 @@ try {
           'The walking PNG must be requested while a real formation member is walking.');
         const finalDetail = variant.plan.team === 'triad';
         // Observe the first real standing commit, with no extra delay that can
-        // discard a whole frame from the trio's 250 ms pre-completion window.
+        // discard a frame from the trio's one-second pre-completion window.
         // readMoment also requires every actual member to be standing/grounded.
         const finalTime = api.ARRIVAL_HUNTER_MOVE_END_MS + Math.max(...api.arrivalFormationSlots(variant.plan.team).map(slot => slot.delayMs));
         const validateFinalFrame = frame => {
@@ -2770,7 +2770,7 @@ try {
     const session = page.locator(`[data-dev-session="arrival-${primaryMission.id}"]`);
     assert.equal(await session.getAttribute('data-dev-arrival-run'), first.run);
     assert.equal(await session.getAttribute('data-dev-arrival-completed-by'), 'natural');
-    assert.equal(await session.getAttribute('data-dev-arrival-elapsed'), '62000');
+    assert.equal(await session.getAttribute('data-dev-arrival-elapsed'), String(api.PLANET_ARRIVAL_DURATION_MS));
     assert.deepEqual(visited, api.PLANET_ARRIVAL_SHOTS.map(shot => shot.id));
     assert.deepEqual(await storageSnapshot(page), protectedStorage, 'Native test travel must preserve browser campaign storage.');
     report.native.shots = visited; report.native.completedBy = 'natural';

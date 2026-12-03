@@ -73,9 +73,10 @@ export default function PitTeamArenaV209({
   const [profile, setProfile] = useState<TeamProfile>("hybrid");
   const [run, setRun] = useState(false),
     [paused, setPaused] = useState(false),
-    [art, setArt] = useState<TeamArt | null>(null),
-    [error, setError] = useState(""),
     [attempt, setAttempt] = useState(0);
+  const [artLoad, setArtLoad] = useState<{ attempt: number; bank: TeamArt | null; error: string } | null>(null);
+  const art = artLoad?.attempt === attempt ? artLoad.bank : null;
+  const error = artLoad?.attempt === attempt ? artLoad.error : "";
   const [snap, setSnap] = useState(() => createPitTeamRound());
   const [bind, setBind] = useState<readonly string[]>(["Digit7", "Digit8"]);
   const reserved = Object.entries(controlBindings).filter(([id]) => id.startsWith("pit.p1")).flatMap(([, codes]) => codes);
@@ -100,19 +101,17 @@ export default function PitTeamArenaV209({
       options = {
         signal: controller.signal
       };
-    setArt(null);
-    setError("");
     Promise.all([loadPitCombatBitmapArt(PIT_TEAM_PAIRS.flat(), options), loadPitArenaArt(PIT_ARENA.id, options), loadPitCompanionArt("tracker-hound", options), loadPitFalconerDroneArt(options)]).then(bank => {
       if (controller.signal.aborted) return;
       const testRound = createPitTeamRound();
       const missing = [...testRound.combat.fighters, ...testRound.sides.map(s => s.reserve)].filter(f => getPitCombatBitmapFighterArtStatus(bank[0], f) === "missing");
       if (missing.length) {
-        setError("Installation nécessaire · " + missing.map(f => PIT_FIGHTERS[f.definitionId].name).join(", "));
+        setArtLoad({ attempt, bank: null, error: "Installation nécessaire · " + missing.map(f => PIT_FIGHTERS[f.definitionId].name).join(", ") });
         return;
       }
-      setArt(bank);
+      setArtLoad({ attempt, bank, error: "" });
     }).catch(() => {
-      if (!controller.signal.aborted) setError("Chargement de l’arène interrompu.");
+      if (!controller.signal.aborted) setArtLoad({ attempt, bank: null, error: "Chargement de l’arène interrompu." });
     });
     return () => controller.abort();
   }, [attempt]);

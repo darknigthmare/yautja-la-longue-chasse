@@ -554,3 +554,33 @@ test('a confirmed hunt sidecar wins after handoff and a departed castle returns 
   assert.equal(returned.ok, true, returned.message); assert.equal(returned.checkpoint.resumeLocation, 'deck');
   assert.deepEqual(returned.save.wolfCastle, departed);
 }));
+
+test('legacy and current natural endpoints cross save, full archive and Continue without rewriting owner or run', async () => withLocks(async () => {
+  for (const elapsedMs of [62_000, 62_750]) for (const status of ['handoff-pending', 'recoverable-error', 'complete']) {
+    const fixture = arrivalFixture(status), { storage, run } = fixture;
+    const state = { ...fixture.state, elapsedMs, completedBy: 'natural' };
+    const save = write({ ...fixture.save, planetArrival: state }, storage);
+    const before = bytes(storage), writes = storage.writes.length;
+    const loaded = saves.loadSaveWithStatus(store(before), MAIN);
+    assert.equal(loaded.loaded, true, loaded.failure);
+    const portable = saves.parseSaveImport(saves.exportSave(save));
+    assert.ok(portable.save, portable.failure);
+    const full = archives.createCompleteArchive(save, storage, OWNER);
+    const parsed = archives.parseCompleteArchive(full.serialized);
+    assert.ok(parsed.archive, parsed.failure);
+    const destination = store();
+    const imported = archives.importCompleteArchive(archives.prepareCompleteArchiveImport(parsed.archive, destination), destination);
+    assert.equal(imported.persisted, true, imported.recovery.message);
+    for (const restored of [loaded.save, portable.save, parsed.archive.campaign, saves.loadSaveWithStatus(destination, MAIN).save]) {
+      assert.deepEqual(restored.planetArrival, state); assert.deepEqual(restored.planetArrivalRun, run);
+      assert.deepEqual(restored.inventory, save.inventory); assert.deepEqual(restored.missionProgress, save.missionProgress);
+    }
+    assert.deepEqual(bytes(storage), before); assert.equal(storage.writes.length, writes);
+    const migrated = await slots.migrateLegacyCampaignSlot(storage);
+    assert.equal(migrated.ok, true, migrated.message);
+    const continued = await slots.continueCampaignSlot(1, { expectedRevision: revision(storage), location: 'deck' }, storage);
+    assert.equal(continued.ok, true, continued.message);
+    assert.deepEqual(continued.save.planetArrival, state); assert.deepEqual(continued.save.planetArrivalRun, run);
+    assert.equal(storage.getItem(hunts.ACTIVE_HUNT_STORAGE_KEY), null);
+  }
+}));

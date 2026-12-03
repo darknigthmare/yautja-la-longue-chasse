@@ -47,7 +47,7 @@ const report = { schema: "yautja.bible-dev-browser.v1", sourceCommit, sourceAppT
   checks: [], captures: [], errors: [], httpErrors: [], requestFailures: [], navigationCancellations: [],
   storageOperations: [], databaseOpens: [], referenceStudyChecks: [], servedScripts: [], servedAssets: [], layouts: [], sourceBefore, buildIdBefore,
   physicalController: false, physicalTouchDevice: false, nativeFullVictory: false, humanArtValidated: false, canonCertified: false };
-let browser, server, currentCase = "setup", usingTouch = false;
+let browser, server, lastPage, currentCase = "setup", usingTouch = false;
 async function activate(locator) { if (usingTouch) await locator.tap(); else await locator.click(); }
 const pending = [], scripts = new Map(), assets = new Map();
 const record = (name, detail = {}) => { report.checks.push({ name, status: "PASS", detail }); console.log("BIBLE_DEV_PASS", name); };
@@ -233,7 +233,10 @@ async function warJourney(page, before, label) {
     }
     if (mode === "stealth") {
       const native = page.locator("[data-war-native-hunt-v116]"); await native.waitFor({ timeout: 90000 });
-      const start = native.getByRole("button", { name: "Commencer la chasse", exact: true }); await start.waitFor({ timeout: 90000 }); await start.click();
+      // HuntCanvas portals its opening dialog to document.body, outside this native host.
+      const opening = page.locator("[data-mission-opening-v78]");
+      const start = opening.getByRole("button", { name: "Commencer la chasse", exact: true }); await start.waitFor({ timeout: 90000 }); await activate(start);
+      await opening.waitFor({ state: "hidden" });
       const screen = native.locator(".hunt-screen"); await screen.waitFor(); await screen.focus();
       const beforeX = Number(await screen.getAttribute("data-hunt-native-x"));
       await page.keyboard.down("ArrowRight");
@@ -569,7 +572,7 @@ try {
   for (const viewport of [{ name: "desktop-1440", width: 1440, height: 1000, touch: false }, { name: "touch-390", width: 390, height: 844, touch: true }, { name: "touch-320", width: 320, height: 844, touch: true }]) {
     usingTouch = viewport.touch;
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, hasTouch: viewport.touch, isMobile: viewport.touch, reducedMotion: "reduce" });
-    await observe(context, viewport.name); const page = await context.newPage(); const before = await seed(page, context);
+    await observe(context, viewport.name); const page = await context.newPage(); lastPage = page; const before = await seed(page, context);
     currentCase = viewport.name + "-catalogue"; await page.goto(origin.href, { waitUntil: "domcontentloaded" }); await page.bringToFront();
     await page.locator("[data-dev-catalogue]").waitFor({ timeout: 90000 });
     assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex/);
@@ -591,7 +594,7 @@ try {
     await companionsJourney(page, before, context, viewport.name);
     await worldJourney(page, before, context, viewport.name);
     await referencePartsJourney(page, before, viewport.name);
-    await unchanged(page, before, viewport.name + "-complete"); await context.close();
+    await unchanged(page, before, viewport.name + "-complete"); await context.close(); lastPage = undefined;
   }
   await Promise.all(pending);
   assert.deepEqual(report.errors, []); assert.deepEqual(report.httpErrors, []); assert.deepEqual(report.requestFailures, []);
@@ -600,7 +603,17 @@ try {
   assert.equal((await fs.readFile(path.join(root, ".next/BUILD_ID"), "utf8")).trim(), buildIdBefore);
   report.sourceAfter = await snapshot(); report.buildIdAfter = buildIdBefore; report.status = "PASS";
 } catch (error) {
-  report.status = "FAIL"; report.failure = error.stack; throw error;
+  report.status = "FAIL"; report.failure = error.stack;
+  if (lastPage && !lastPage.isClosed()) {
+    report.failureContext = { case: currentCase, url: lastPage.url(),
+      visibleText: (await lastPage.locator("body").innerText({ timeout: 3000 }).catch(() => "")).slice(0, 12000) };
+    const file = path.join(output, "failure.png");
+    await lastPage.screenshot({ path: file, animations: "disabled", timeout: 5000 }).then(async () => {
+      const bytes = await fs.readFile(file);
+      report.captures.push({ file: "failure.png", bytes: bytes.length, sha256: digest(bytes), case: currentCase });
+    }).catch(() => {});
+  }
+  throw error;
 } finally {
   await Promise.all(pending);
   report.servedScripts = [...scripts.values()].sort((a, b) => a.path.localeCompare(b.path));

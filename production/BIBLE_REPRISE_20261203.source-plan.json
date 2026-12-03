@@ -22,7 +22,19 @@
     "artPreviewMetadata": "90412ac64b428b0a16e2de0eb6304ceb3c98c7ea",
     "warpBrowserPublicAssets": "754df399a5f534174d153ebf20883248485bd059",
     "gauntletPublicCss": "aaba6419032bb249ca2c79482506d8d950f531b7",
-    "arrivalRigHeadFixtures": "1293ee9b210f10dcd4e19354274be3b3bef297b0"
+    "arrivalRigHeadFixtures": "1293ee9b210f10dcd4e19354274be3b3bef297b0",
+    "c3CustomAndHooks": "2578443b27da595bb153e1f94a98ead7ea114414",
+    "c3ValidWarpAndRuntimeFixtures": "b1a379617a514b2bb2f1e609354ff8e1deac70ea",
+    "c3HistoricalMaskInputs": "2520aaeb8edc9378b2b825eca19262f520f8e62c",
+    "c3RuntimeComposite": "f89fb7bf0d9f4db2f02a4a3164d25db5077978a8",
+    "c3RuntimeRegister": "135810d92ceeed2d90e391c34f9f37ab7bbefbd5",
+    "c3OrbitalLayout": "65e2e87f947d9a984d041fd032ae2ba92209b8e8",
+    "c3MausoleumRestoration": "9623179a4b523256bd7f29d00c73a7751fe9b914",
+    "c3DevPortalAndImages": "bbf2d1d745e1c3b3c05584b42735a6553b84a81b",
+    "c3BiomaskInputs": "1f4828a7e544b14e94f78187d16b313a7f2bd171",
+    "c3WarpRecipe": "87dfcdc827d96c8d47cb50bca9c7508cf5495366",
+    "c3NativeLoaderAudit": "08ddecd1e97f5fbf766c5760401039d9aa0cb7a5",
+    "c3ArrivalReadability": "0db25e85e05317906d7004174db9221188a8be61"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -134,6 +146,37 @@
       "sourceCommit": "950954546e35ceb9db99a65c6fa4cdb46f4bc10f",
       "status": "FAIL_PRESERVED",
       "reason": "Existing arrival spatial sparse assets omitted classic-reference/classic-legacy-clan rig heads; strict image decoding refused them."
+    },
+    {
+      "run": 47087923531,
+      "sourceCommit": "d241fdea80dbc7bc92bf90fadd15693235d4221a",
+      "sourceAppTree": "0fcda0c9eb77d7dd089219937d8760f9767ba57c",
+      "evidenceCommit": "96f585e8a871798d216f60bd86a75a3381db07db",
+      "status": "FAIL_PRESERVED",
+      "node": {
+        "tests": 751,
+        "passed": 739,
+        "failed": 11,
+        "skipped": 1
+      },
+      "skippedCase": "tests/trois-cendres-contracts.test.mjs:57; Chromium unavailable before Node in that attempt.",
+      "scope": "Candidate C2 failed. Actual source, image, typecheck, desktop/Next build, runtime freezes and fixture route guards remain recorded individually; none qualifies C3."
     }
-  ]
+  ],
+  "candidate": "C3",
+  "qualificationTemplateBlob": "f592d4e0cf0ff89a218436af09b1ba4ee0d777f1",
+  "arrivalReadability": {
+    "historicalVisualEndMs": 62000,
+    "finalHoldMs": 750,
+    "currentNaturalCompletionMs": 62750,
+    "livePhotoTargetMs": 61750,
+    "legacyTerminalNatural62000Supported": true,
+    "trajectoriesRescaled": false,
+    "previousRejectedCapturesReattributed": false,
+    "scope": "One readable second with the complete formation; exact legacy terminal receipts remain supported. New active runs cannot complete naturally at the historical endpoint."
+  },
+  "historicalReplay": {
+    "scope": "Historical certificates and workbooks remain unchanged. V94 historical replay failures at C2 begin with documentation/dependency pins already present on main843c; faithful isolated historical contexts are handled separately, never presented as current runtime qualification.",
+    "gateCurrentSnapshot": "Actual C3 candidate snapshot must be generated and read back, then its exact blob may update the current snapshot in packaging C4; the original strict check remains."
+  }
 }

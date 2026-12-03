@@ -1,5 +1,6 @@
 /** Actual free-clan-war panel and stores, isolated localhost storage and native
- * locks. Static art uses a placeholder; this is not the campaign/visual audit. */
+ * locks. Public resources use their exact committed Git bytes; this is not a
+ * campaign victory or artistic-fidelity audit. */
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -8,29 +9,30 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import {chromium} from 'playwright-core';
 import {reportGithubActionsFailure} from './lib/github-actions-annotation.mjs';
+import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
+const native=createPinnedNativePublicServerV94({root,sourceCommit:process.env.CLAN_WAR_BROWSER_SOURCE_COMMIT??process.env.SOURCE_COMMIT});
 const outputDirectory=path.resolve(root,process.env.CLAN_WAR_BROWSER_OUTPUT||'outputs/qa-audit-v94');
-const compiled=await build({entryPoints:[path.join(root,'tests/browser/clan-war-v94.fixture.tsx')],bundle:true,write:false,outdir:path.join(root,'outputs/qa-clan-war-v94-build'),format:'esm',platform:'browser',jsx:'automatic',logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'test-static-next-image',setup(b){
+const compiled=await build({entryPoints:[path.join(root,'tests/browser/clan-war-v94.fixture.tsx')],bundle:true,write:false,outdir:path.join(root,'outputs/qa-clan-war-v94-build'),format:'esm',platform:'browser',jsx:'automatic',logLevel:'silent',external:['/game/*'],define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'test-static-next-image',setup(b){
  b.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'static-test-image'}));
  b.onLoad({filter:/.*/,namespace:'static-test-image'},()=>({contents:`import React from 'react'; export default function Image({unoptimized,priority,fill, ...props}) { return React.createElement('img',props); }`,loader:'js',resolveDir:root}));
 }}]});
 const js=compiled.outputFiles.find(f=>f.path.endsWith('.js')).contents,css=compiled.outputFiles.find(f=>f.path.endsWith('.css'))?.contents??'';
-const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==','base64');
-const server=http.createServer((req,res)=>{
+const server=http.createServer(async(req,res)=>{try{
  if(req.url==='/fixture.js'){res.setHeader('Content-Type','text/javascript; charset=utf-8');res.end(js);}
  else if(req.url==='/fixture.css'){res.setHeader('Content-Type','text/css; charset=utf-8');res.end(css);}
- else if(req.url.startsWith('/game/')){res.setHeader('Content-Type','image/png');res.end(pixel);}
+ else if(await native.serve(req,res)) return;
  else if(req.url==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<!doctype html><title>Clan war QA</title><link rel="stylesheet" href="/fixture.css"><div id="root"></div><script type="module" src="/fixture.js"></script>');}
  else {res.writeHead(404);res.end();}
-});
+}catch{res.writeHead(500);res.end();}});
 await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
 const origin=`http://127.0.0.1:${server.address().port}`,results=[],errors=[];
 let browser;
 try{
  browser=await chromium.launch({headless:process.env.AUDIT_CHROME_HEADED!=='1',...(process.env.AUDIT_CHROME_EXECUTABLE?{executablePath:process.env.AUDIT_CHROME_EXECUTABLE}:process.env.AUDIT_CHROME_CHANNEL?{channel:process.env.AUDIT_CHROME_CHANNEL}:{})});
- async function check(name,run){const ctx=await browser.newContext({viewport:{width:1200,height:900}});await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ async function check(name,run){const ctx=await browser.newContext({viewport:{width:1200,height:900}});ctx.on('page',page=>native.observe(page,origin));await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const page=await ctx.newPage();page.setDefaultTimeout(6000);page.on('pageerror',e=>errors.push(e.message));
-  try{await page.goto(origin);await page.waitForFunction(()=>window.__warApiV94&&window.__warUiV94);await page.bringToFront();await run(page,ctx);results.push({name,status:'PASS'});console.log('PASS '+name);}
+  try{await page.goto(origin);await page.waitForFunction(()=>window.__warApiV94&&window.__warUiV94);await page.bringToFront();await native.ready(page);await run(page,ctx);for(const active of ctx.pages())if(!active.isClosed()){await native.ready(active);await active.waitForLoadState('networkidle');}native.assertSuccessful();results.push({name,status:'PASS'});console.log('PASS '+name);}
   catch(e){
    results.push({name,status:'FAIL',error:e.message});console.error('FAIL '+name+': '+e.message);
    reportGithubActionsFailure(name,e);
@@ -94,7 +96,8 @@ try{
  await check('unmount cancels the tactical timer rather than advancing an invisible battle',async page=>{
   await prepare(page);await page.getByRole('button',{name:'Reprendre le temps',exact:true}).click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem(window.__warApiV94.CANYON_STORAGE_KEY_V85)).seconds>=1);await page.evaluate(()=>window.__warUiV94.unmount());const stopped=await seconds(page);await page.waitForTimeout(1200);assert.equal(await seconds(page),stopped);
  });
+ try{native.assertSuccessful();results.push({name:'Every requested public resource matches the pinned Git source',status:'PASS'});}catch(error){results.push({name:'Every requested public resource matches the pinned Git source',status:'FAIL',error:String(error)});}
  results.push({name:'No uncaught browser exceptions',status:errors.length?'FAIL':'PASS',errors});
- const report={scope:'Actual free exercise panel/stores, native Web Locks and localStorage; fixture profile and placeholder art; not a played campaign',browser:browser.version(),results};
+ const report={sourceCommit:native.evidence().sourceCommit,scope:'Actual free exercise panel/stores, native Web Locks and localStorage; explicit profile fixture and unmodified committed artwork; not a played campaign or artistic-fidelity qualification',browser:browser.version(),nativeAssets:native.evidence(),results};
  await fs.mkdir(outputDirectory,{recursive:true});await fs.writeFile(path.join(outputDirectory,'clan-war-browser.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(results.some(r=>r.status!=='PASS'))process.exitCode=1;
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

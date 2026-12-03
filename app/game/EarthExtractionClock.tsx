@@ -11,29 +11,34 @@ export default function EarthExtractionClock({ zone, seconds, atPickup, blocked,
   zone: EarthExtractionZone; seconds: number; atPickup: boolean; blocked: boolean;
   onOrder(order: EarthOkavangoOrderV171): boolean;
 }) {
-  const [offset, setOffset] = useState(0);
+  const [frame, setFrame] = useState(() => ({ zone, seconds, blocked, offset: 0 }));
+  // Replace only this component's transient state when its source context changes.
+  // Remembering the new context also prevents A → B → A from reviving an old offset.
+  const sameContext = frame.zone === zone && Object.is(frame.seconds, seconds) && frame.blocked === blocked;
+  if (!sameContext) setFrame({ zone, seconds, blocked, offset: 0 });
+  const offset = sameContext ? frame.offset : 0;
   const send = useRef(onOrder);
   useEffect(() => { send.current = onOrder; }, [onOrder]);
   const { limit } = earthExtractionClock(zone, seconds);
   useEffect(() => {
-    setOffset(0);
     if (blocked || seconds >= limit) return;
-    let elapsed = 0;
+    let elapsed = 0, active = true;
     let anchor = performance.now();
     const visibility = () => { anchor = performance.now(); };
     document.addEventListener("visibilitychange", visibility);
     const interval = window.setInterval(() => {
+      if (!active) return;
       const now = performance.now();
       if (!document.hidden) elapsed += now - anchor;
       anchor = now;
       if (elapsed >= EARTH_CLOCK_STEP * 1000) {
         elapsed = 0;
-        setOffset(0);
+        setFrame({ zone, seconds, blocked, offset: 0 });
         send.current({ kind: "window-tick" });
-      } else setOffset(Math.floor(elapsed / 1000));
+      } else setFrame({ zone, seconds, blocked, offset: Math.floor(elapsed / 1000) });
     }, 250);
-    return () => { window.clearInterval(interval); document.removeEventListener("visibilitychange", visibility); };
-  }, [seconds, blocked, limit]);
+    return () => { active = false; window.clearInterval(interval); document.removeEventListener("visibilitychange", visibility); };
+  }, [zone, seconds, blocked, limit]);
   const now = Math.min(limit, seconds + offset);
   const flight = earthExtractionClock(zone, now);
   return <section className={styles.instrument} aria-label="Fenêtres d’extraction" data-earth-extraction-clock>

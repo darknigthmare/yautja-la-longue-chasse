@@ -11,10 +11,12 @@ import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 import ts from 'typescript';
 import {chromium} from 'playwright-core';
+import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const out=path.resolve(root,process.env.HARVEST_PREVIEW_QA_OUTPUT??'outputs/qa-hunt-harvest-preview-20261109');
 const digest=raw=>createHash('sha256').update(raw).digest('hex');
 await fs.mkdir(out,{recursive:true});
+const native=createPinnedNativePublicServerV94({root});
 assert.equal(await fs.access(path.join(out,'browser-verification.json')).then(()=>true,()=>false),false,'Preserve an earlier proof: choose a new HARVEST_PREVIEW_QA_OUTPUT directory.');
 const report={schemaVersion:1,startedAt:new Date().toISOString(),checkoutCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
  workingTreeDirty:execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim().length>0,
@@ -24,7 +26,7 @@ const report={schemaVersion:1,startedAt:new Date().toISOString(),checkoutCommit:
 const fingerprints=async files=>Object.fromEntries(await Promise.all(files.map(async file=>[file,digest(await fs.readFile(path.join(root,file)))])));
 const sourceFiles=['app/game/HuntCanvas.tsx','app/game/HuntRitesMenuV77.tsx','app/game/HuntRitesMenuV77.module.css','app/game/systems/huntRitesRuntimeV77.ts','app/game/systems/ritesOfHuntV77.ts','app/game/systems/anatomyHarvestV112.ts','app/game/systems/harvestInventoryV112.ts','tests/browser/hunt-harvest-preview-20261109.fixture.jsx','scripts/qa-hunt-harvest-preview-browser-20261109.mjs'];
 report.sourceSha256=await fingerprints(sourceFiles);
-const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-harvest-preview-20261109.fixture.jsx'],bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',
+const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-harvest-preview-20261109.fixture.jsx'],bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',external:['/game/*'],
  plugins:[{name:'actual-harvest-preview-runtime',setup(builder){
   builder.onResolve({filter:/^harvest-preview-native-runtime$/},()=>({path:'actual-harvest-native-runtime',namespace:'harvest-native'}));
   builder.onLoad({filter:/.*/,namespace:'harvest-native'},async()=>{
@@ -43,8 +45,7 @@ const server=createServer(async(req,res)=>{
   if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);}
   else if(req.url==='/fixture.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(js.contents);}
   else if(req.url==='/fixture.css'){res.writeHead(200,{'Content-Type':'text/css'});res.end(css?.contents??'');}
-  else if(req.url==='/favicon.ico'){res.writeHead(204);res.end();}
-  else if(req.url==='/game/ui/v112/field-harvest-symbols.svg'){res.writeHead(200,{'Content-Type':'image/svg+xml'});res.end(await fs.readFile(path.join(root,'public/game/ui/v112/field-harvest-symbols.svg')));}
+  else if(await native.serve(req,res)) return;
   else{res.writeHead(404);res.end();}
  }catch{res.writeHead(404);res.end();}
 });
@@ -55,6 +56,7 @@ try{
  const address=server.address();assert.ok(address&&typeof address==='object');
  for(const viewport of [{width:1120,height:1000},{width:390,height:844},{width:320,height:740}]){
   const context=await browser.newContext({viewport,hasTouch:true,reducedMotion:'reduce'}),page=await context.newPage(),id=viewport.width+'x'+viewport.height;
+  native.observe(page,'http://127.0.0.1:'+address.port);
   page.on('pageerror',error=>report.errors.push({context:id,message:error.message}));
   page.on('console',message=>{if(message.type()==='error')report.consoleErrors.push({context:id,message:message.text()});});
   page.on('response',response=>{if(response.status()>=400)report.missingAssets.push({context:id,status:response.status(),url:response.url()});});
@@ -66,7 +68,7 @@ try{
   const click=control=>viewport.width<600?control.tap():control.click();
   const action=name=>page.locator('[data-rite-action-v112="'+name+'"]');
   const check=(name,detail={})=>report.checks.push({context:id,name,passed:true,...detail});
-  const capture=async(name)=>{const file=id+'-'+name+'.png';await page.screenshot({path:path.join(out,file),fullPage:true});const raw=await fs.readFile(path.join(out,file));report.captures.push({file,bytes:raw.length,sha256:digest(raw),nativeFullPage:true});};
+  const capture=async(name)=>{await native.ready(page);const file=id+'-'+name+'.png';await page.screenshot({path:path.join(out,file),fullPage:true});const raw=await fs.readFile(path.join(out,file));report.captures.push({file,bytes:raw.length,sha256:digest(raw),nativeFullPage:true});};
   const open=async(scenario='empty')=>{await invoke('reset',scenario);await click(page.getByRole('button',{name:'Examiner la proie vaincue',exact:true}));await paint();};
   const flay=async()=>{await click(action('flay'));await invoke('tick',1200);assert.equal((await state()).rites.corpses[0].flayed,true);};
   await open();
@@ -95,8 +97,10 @@ try{
    const before=JSON.stringify((await state()).rites.specimensV112);await action('harvest-hide').evaluate(button=>button.click());await paint();assert.equal(JSON.stringify((await state()).rites.specimensV112),before);
    check(scenario+': exact capacity refusal is visible before click and disabled DOM action cannot change stock',{reason:part.reason,load:snapshot.fieldLoad,projection:part.projectedLoad});await capture(scenario+'-refusal');
   }
+  await native.ready(page);
   await context.close();
  }
+ native.assertSuccessful();report.nativeAssets=native.evidence();
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.consoleErrors,[]);assert.deepEqual(report.missingAssets,[]);assert.deepEqual(await fingerprints(sourceFiles),report.sourceSha256,'Evidence sources changed while this recipe was running.');report.passed=true;
 }catch(error){report.failure=error.stack??String(error);process.exitCode=1;}
-finally{await browser?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));await fs.writeFile(path.join(out,'browser-verification.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,browserExecuted:report.browserExecuted,checks:report.checks.length,captures:report.captures.length,failure:report.failure,output:out},null,2));}
+finally{report.nativeAssets=native.evidence();await browser?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));await fs.writeFile(path.join(out,'browser-verification.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,browserExecuted:report.browserExecuted,checks:report.checks.length,captures:report.captures.length,failure:report.failure,output:out},null,2));}

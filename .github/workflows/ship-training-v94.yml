@@ -26,9 +26,11 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       AUDIT_CHROME_CHANNEL: chrome
+      SHIP_TRAINING_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -38,12 +40,16 @@ jobs:
             /tests/
             /scripts/
             /public/**/manifest.json
+            /public/game/interface/v200/frame.webp
+            /public/game/interface/v200/drawer.webp
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Install locked dependencies without lifecycle scripts
         id: dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the exact Git resource server and its rejection paths
+        run: node --test tests/qa-native-public-server-v94-20261203.test.mjs
       - name: New score receipts and runtime regressions
         run: >-
           node --test --test-reporter=spec

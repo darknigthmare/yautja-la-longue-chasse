@@ -1,9 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MASK_OPTIONS } from '../app/game/hunterLookOptions.ts';
-import { EQUIPPABLE_BIOMASK_EDITIONS } from '../app/game/biomaskEditions.ts';
-import { hunterBodyPartPath, hunterMaskRigPlacement } from '../app/game/hunterVisuals.ts';
 import socket from '../app/game/data/biomaskSocket.json' with { type: 'json' };
+import { build } from 'esbuild';
+
+const bundled = await build({
+  stdin: {
+    contents: "export { MASK_OPTIONS } from './app/game/hunterLookOptions.ts'; export { EQUIPPABLE_BIOMASK_EDITIONS } from './app/game/biomaskEditions.ts'; export { hunterBodyPartPath, hunterMaskRigPlacement } from './app/game/hunterVisuals.ts';",
+    resolveDir: process.cwd(), loader: 'ts',
+  },
+  bundle: true, write: false, format: 'esm', platform: 'node', target: 'es2022',
+});
+const { MASK_OPTIONS, EQUIPPABLE_BIOMASK_EDITIONS, hunterBodyPartPath, hunterMaskRigPlacement } =
+  await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 
 test('every wearable and its laser housing use the measured eye socket of both head families', () => {
   const [cx, cy] = socket.reference.classic;

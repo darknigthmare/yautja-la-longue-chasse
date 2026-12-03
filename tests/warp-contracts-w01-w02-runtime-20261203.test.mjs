@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
-import { playShipAcquisitionV161 } from "./helpers/ship-receipt-v161.mjs";
+import { playedWarpContractAdmission20261203 } from "./helpers/warp-contract-admission-20261203.mjs";
 
 const source = homeworldSceneSsrV78();
 const warp = source.load("app/game/systems/warpEpochsV165.ts");
@@ -11,22 +11,19 @@ const fortress = source.load("app/game/systems/warpFortressW01.ts");
 const cliff = source.load("app/game/systems/warpCliffW01.ts");
 const realtime = source.load("app/game/systems/warpRealtimeV207.ts");
 const saves = source.load("app/game/save.ts");
-const devExercise = source.load("app/dev/exercise-fixtures.ts");
 const menus = source.load("app/game/systems/mainMenuModesV81.ts");
 const { MISSIONS } = source.load("app/game/data.ts");
-const owner = "2026-12-03T08:00:00.000Z";
+const admission = playedWarpContractAdmission20261203();
+const owner = admission.save.createdAt;
 const access = { blooded: true, personalShip: true, adjutant: true };
 const ok = result => { assert.equal(result.accepted && result.changed, true, result.message); return result.state; };
 
 function ready(branch) {
-  let state = ok(warp.startWarpCommonQuestV165(warp.createWarpEpochsV165(owner), access, "stabilite"));
-  for (const { id } of warp.WARP_COMPONENTS_V165) state = ok(warp.verifyWarpComponentV165(state, id, "reparer"));
-  state = ok(warp.installWarpModuleV165(state, "marge"));
-  return ok(warp.selectWarpBranchV165(state, branch));
+  return ok(warp.selectWarpBranchV165(structuredClone(admission.save.warpEpochsV165), branch));
 }
 
 function roundtrip(state) {
-  const imported = saves.parseSaveImport(saves.exportSave({ ...saves.defaultSave(owner), warpEpochsV165: state }));
+  const imported = saves.parseSaveImport(saves.exportSave({ ...admission.save, warpEpochsV165: state }));
   assert.ok(imported.save, imported.failure);
   assert.deepEqual(imported.save.warpEpochsV165, state);
   return imported.save.warpEpochsV165;
@@ -122,11 +119,9 @@ for (const [branch, archive] of [["W-01", archiveW01], ["W-02", archiveW02]]) {
     assert.equal(warp.warpContractAvailableV165(state, otherBranch), false, "The other epoch is not unlocked.");
     const originalVisit = structuredClone(warp.branchVisitV165(state, branch));
     const disk = memoryDisk();
-    // The disk gate derives admission from this save, not the domain's injected access.
-    // Reuse the explicitly synthetic dev eligibility, then play the real V161 ship acquisition.
-    let admission = devExercise.prepareDevExercise(saves.defaultSave(owner), branch === "W-01" ? "dev-warp" : "dev-warp-w02");
-    admission = playShipAcquisitionV161(source, admission);
-    const seeded = saves.replaceSaveWithStatus({ ...admission, warpEpochsV165: state }, disk);
+    // The disk gate derives admission from the same portable campaign that
+    // played its temple, hull, appointment and common Warp reducers.
+    const seeded = saves.replaceSaveWithStatus({ ...structuredClone(admission.save), warpEpochsV165: state }, disk);
     assert.equal(seeded.persisted, true, seeded.failure);
     let save = saves.loadSave(disk);
     const originalProfile = structuredClone(save.profile);
