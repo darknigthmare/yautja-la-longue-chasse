@@ -1,0 +1,43 @@
+{
+  "schema": "yautja.native-generated-art-ingestion.v1",
+  "status": "HOLD",
+  "sourceBaseCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "workflowHeadCommit": "c6a432d15a36711b064b34855a1166767d86bdc3",
+  "sourcePayloadCommit": "e33f35c1fec92bd3dc80405e057843b625a371a0",
+  "sourcePayloadManifest": "outputs/art-candidate-transport-20261203/ahab/manifest.json",
+  "nativeGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+  "nativeBytes": 1883375,
+  "generationTool": "OpenAI built-in image_gen",
+  "referenceEvidenceCommit": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
+  "referenceIds": [
+    "ahab-001",
+    "ahab-004",
+    "ahab-006",
+    "ahab-008"
+  ],
+  "nativeSha256": "9cb298754f8306c930f21d6dd43ba2a36d30fbdb3e194b6906804fb9d3fab6ad",
+  "nativeCopies": [
+    "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+    "art-source/official-parts-v215/ahab-equipment-study-native.png"
+  ],
+  "analysisPath": "outputs/qa-bible-art-ingestion-20261203/ahab/metrology.json",
+  "analysisGitBlob": "32910d263464f8868981c9f0459d67ffeb3066d8",
+  "requestedImages": 1,
+  "requestedParts": 5,
+  "requestedEmptyCells": 1,
+  "bytesUnmodified": true,
+  "humanArtApproval": false,
+  "canonicalOneToOneCertified": false,
+  "gameplayIntegrated": false,
+  "runUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751",
+  "runAttempt": 1,
+  "issues": [],
+  "holds": [
+    "Cell 0 touches its frame edge; clipping or overlap requires review",
+    "Cell 1 touches its frame edge; clipping or overlap requires review",
+    "Cell 4 touches its frame edge; clipping or overlap requires review",
+    "Reserved empty cell 5 contains native alpha pixels"
+  ],
+  "observedAtUtc": "2026-12-03T09:53:15.330899Z",
+  "scope": "Exact native PNG preserved at two paths sharing one Git blob. HOLD/FAIL preserves source and diagnostics; it is not sprite admission or human artistic validation."
+}
