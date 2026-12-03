@@ -2,6 +2,8 @@
 
 **Arid Ermit Yautja et Yautja Mutated sont inclus dans le jeu de base.** Tu peux les opposer en duel contre le CPU, en versus local ou en entraînement avec un dossier de DLC vide. Arid Ermit Yautja combat au **Cercle Ambre** et Yautja Mutated au **Cercle Sang**. Chacun a son défi de victoire contre le CPU et son titre à gagner. Leurs ressources sont livrées [avec le jeu](../../public/game/the-pit/base/).
 
+![Sélecteur de The PIT sur un profil neuf avec Arid Ermit Yautja et Yautja Mutated disponibles et aucun DLC installé](roster-jeu-de-base.webp)
+
 Les 199 autres combattants ont chacun un DLC installable séparément. Les fiches de la sélection donnent les lieux, les sources, les défis et les récompenses de chaque personnage.
 
 | Distribution | Combattants | Secteurs sélectionnables | Défis | Récompenses |
@@ -30,7 +32,7 @@ Avec une sauvegarde de campagne, **Ton Yautja** reste une case personnelle suppl
 ## Installer un ou plusieurs packs sur PC
 
 1. Utilise une édition PC construite avec **la prise en charge des packs THE PIT**. Dans le menu **Jeu → Dossier des DLC The PIT**, ouvre le dossier d’installation. Les packs sont disponibles dans le [répertoire des packs](../../public/game/dlc/the-pit/).
-2. Copie chaque dossier `pit-…` souhaité, avec son `manifest.json` et son sous-dossier `assets`, dans `DLC/ThePIT/` à côté de l’exécutable. Crée ces deux répertoires si nécessaire. Pour un premier duel, installe par exemple `pit-jungle-hunter` et `pit-city-hunter`.
+2. Copie chaque dossier `pit-…` souhaité, avec son `manifest.json` et son sous-dossier `assets`, dans `DLC/ThePIT/` à côté de l’exécutable. Crée ces deux répertoires si nécessaire. Pour ajouter City Hunter au roster de base, copie uniquement `pit-city-hunter`.
 3. Dans la sélection de THE PIT, choisis **Actualiser les packs**. Pour jouer un défi de boss, installe le boss et affronte-le avec un combattant du jeu de base ou un autre combattant disponible. Pour retirer un pack, déplace son dossier hors de `DLC/ThePIT/` et actualise la sélection. Si le dossier manque ou échoue au contrôle, le personnage et les secteurs propres au pack apparaissent en silhouette et leur sélection est bloquée. Un lieu d’extension partagé reste accessible tant qu’au moins un pack associé est installé. Les huit arènes de première édition, les deux exhibitions du jeu de base et leurs décors restent accessibles.
 
 Les silhouettes des combattants optionnels sont fournies avec le jeu. Voici la sélection avant et après le retrait du dossier Jungle Hunter.

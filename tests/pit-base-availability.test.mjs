@@ -6,6 +6,7 @@ import { build } from 'esbuild';
 const bundle = await build({
   stdin: { contents: [
     'export * from "./app/game/systems/pitDlcCatalogue";',
+    'export * from "./app/game/systems/pitWebPackInstall";',
     'export * from "./app/game/systems/pitDlcRuntime";',
     'export * from "./app/game/systems/pitRosterExpansion";',
   ].join('\n'), resolveDir: process.cwd() },
@@ -53,8 +54,16 @@ test('base duels and their sectors remain available before a scan, after failure
   }
 });
 
-test('only optional manifests are scanned, even with a legacy status listing base characters as installed', async () => {
-  const pack = optional[0];
+test('the browser rescans an opted-in pack while disregarding legacy status entries for the base roster', async t => {
+  const receipts = new Map();
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: {
+    location: { protocol: 'https:' },
+    localStorage: { getItem: key => receipts.get(key) ?? null, setItem: (key, value) => receipts.set(key, value) },
+  } });
+  t.after(() => previous ? Object.defineProperty(globalThis, 'window', previous) : Reflect.deleteProperty(globalThis, 'window'));
+  const pack = pit.getPitDlcPack('user-ahab');
+  await pit.installPitWebPack(pack, async url => new Response(await readFile('public' + decodeURIComponent(url))));
   const manifest = await readFile('public/game/dlc/the-pit/' + pack.id + '/manifest.json');
   const listed = [...base.map(id => pit.getPitDlcPack(id)), pack].map(entry => ({ id: entry.id, status: 'installed' }));
   const calls = [];
