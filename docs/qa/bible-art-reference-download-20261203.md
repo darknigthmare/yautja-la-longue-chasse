@@ -1,7 +1,9 @@
-# Temporary public-reference downloader — angle review 2
+# Temporary native generated atlas ingestion
 
-This isolated metadata update requests nine exact additional reference photographs after visual inspection of the first batch. Manufacturer-store files cover Feral and Assassin. The three Toyark Series 18 photographs retain the neutral family `series18-must-visually-identify`; none is automatically assigned to Hornhead. The first batch remains preserved on its immutable evidence commit. Ahab's four useful photographs and the useful Assassin view remain available there; mistaken identity labels or unsuitable angles are not promoted to approved references.
+This isolated workflow replaces the completed photograph download on temporary PR251. It reads the immutable payload commit `e33f35c1fec92bd3dc80405e057843b625a371a0` through the GitHub API, with no checkout or npm. It verifies all 53 ordered chunk blobs and strict base64 decoding, then requires exactly 1,883,375 source bytes and Git blob `d740e45f3fafa920458a90342d0a4fbfe5fbc7dc`.
 
-The original download, byte limits, HTTPS allowlist, decoding, publication and failure rules are unchanged. Only the exact URL list and descriptive provenance metadata change. Downloaded images remain unmodified reference photographs, not film frames, generated sprites or human-approved runtime assets.
+The PNG remains byte-for-byte unchanged. The two requested public/art-source paths share its original blob. Pillow only decodes and reads alpha; the job emits measurements and JSON bounds/components, with no image crop, edit, background removal, resized output or repaired frame. The grid has three columns and two rows, five requested part studies and a reserved empty sixth cell. Edge contact, visible pixels in the reserved cell or cross-cell foreground components produce HOLD; source/format/alpha failures produce FAIL. HOLD/FAIL still preserves the exact native PNG and diagnostics, and makes the job fail explicitly.
 
-Root advances the existing trigger branch from `3563e1aa98e77c8a457fc4a8183c337e71e06454` to this child commit and reopens PR251 for one new run. Do not merge this operational workflow into main.
+Evidence is published on `codex/clan-war-art-ingestion-evidence-<run>-<attempt>` using the existing Vercel-disabled prefix. Reports and source mapping appear under `outputs/qa-bible-art-ingestion-20261203/ahab/`. Technical PASS never means human artistic approval, canonical certification, animation or equippable rig sockets. No game candidate or main update occurs in this workflow.
+
+Root advances the existing trigger branch from `a982a30337808480638d49b7a1aabf9b6d18f855` to this child commit and reopens PR251 for one ingestion run. Close it without merging afterward.

@@ -1,4 +1,4 @@
-name: Exact public NECA reference photographs 20261203 angle review 2
+name: Ingest exact native generated Ahab atlas 20261203
 
 on:
   pull_request:
@@ -13,20 +13,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  download-references:
+  ingest-native-generated-atlas:
     if: github.repository == 'darknigthmare/yautja-la-longue-chasse' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
       contents: write
     steps:
-      - name: Python for bounded image validation
+      - name: Python for exact native PNG inspection
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install image decoder only
+      - name: Install decoder only
         run: python -m pip install --disable-pip-version-check --quiet Pillow==12.0.0
-      - name: Download exact references and publish immutable evidence
+      - name: Reassemble exact source and publish native bytes with metrology
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WORKFLOW_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -39,166 +39,304 @@ jobs:
           import json
           import os
           import re
+          import struct
           import sys
           import warnings
+          from collections import deque
           from datetime import datetime, timezone
-          from urllib.error import HTTPError
-          from urllib.parse import urlparse
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import quote
           from urllib.request import HTTPRedirectHandler, Request, build_opener
           import PIL
           from PIL import Image
           
           REPOSITORY = "darknigthmare/yautja-la-longue-chasse"
           BASE_COMMIT = "843c3e21a7a7f4f7e23facdeff85818a2e623f84"
-          REFERENCES = json.loads(r'''[{"id":"feral-overview","url":"https://store.necaonline.com/cdn/shop/files/Prey-FeralPredator1.jpg?v=1722014153&width=1500","family":"feral-ultimate-prey","context":"https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"},{"id":"feral-camo-12","url":"https://store.necaonline.com/cdn/shop/files/51726_UNP_12.jpg?v=1719410594&width=1500","family":"feral-camo-reveal-2024","context":"https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive"},{"id":"feral-camo-09","url":"https://store.necaonline.com/cdn/shop/files/51726_UNP_9.jpg?v=1719410594&width=1500","family":"feral-camo-reveal-2024","context":"https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive"},{"id":"feral-camo-01","url":"https://store.necaonline.com/cdn/shop/files/51726_UNP_1.jpg?v=1719410594&width=1500","family":"feral-camo-reveal-2024","context":"https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive"},{"id":"assassin-15","url":"https://store.necaonline.com/cdn/shop/files/51579_Assassin_Armored_15.jpg?v=1757700027&width=1500","family":"armored-assassin-neca-2018","context":"https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"},{"id":"assassin-overview","url":"https://store.necaonline.com/cdn/shop/files/51579_Assassin_Armored_1_RESIZED.jpg?v=1757701331&width=1500","family":"armored-assassin-neca-2018","context":"https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"},{"id":"series18-16","url":"https://www.toyark.com/wp-content/uploads/2017/06/NECA-Series-18-Predator-Figures-016.jpg","family":"series18-must-visually-identify","context":"https://www.toyark.com/2017/06/07/neca-predator-series-18-full-line-revealed-255267"},{"id":"series18-17","url":"https://www.toyark.com/wp-content/uploads/2017/06/NECA-Series-18-Predator-Figures-017.jpg","family":"series18-must-visually-identify","context":"https://www.toyark.com/2017/06/07/neca-predator-series-18-full-line-revealed-255267"},{"id":"series18-18","url":"https://www.toyark.com/wp-content/uploads/2017/06/NECA-Series-18-Predator-Figures-018.jpg","family":"series18-must-visually-identify","context":"https://www.toyark.com/2017/06/07/neca-predator-series-18-full-line-revealed-255267"}]''')
-          ALLOWED_HOSTS = frozenset(["store.necaonline.com", "www.toyark.com", "cdn.shopify.com"])
-          MAX_BYTES = 10 * 1024 * 1024
-          Image.MAX_IMAGE_PIXELS = 40_000_000
+          PAYLOAD_COMMIT = "e33f35c1fec92bd3dc80405e057843b625a371a0"
+          PAYLOAD_MANIFEST = "outputs/art-candidate-transport-20261203/ahab/manifest.json"
+          PAYLOAD_PREFIX = "outputs/art-candidate-transport-20261203/ahab/"
+          EXPECTED_BLOB = "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc"
+          EXPECTED_BYTES = 1883375
+          EXPECTED_BASE64 = 2511168
+          EXPECTED_CHUNKS = 53
+          EXPECTED_WIDTH, EXPECTED_HEIGHT = 1536, 1024
+          NATIVE_COPIES = [
+              "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+              "art-source/official-parts-v215/ahab-equipment-study-native.png",
+          ]
+          DIRECTORY = "outputs/qa-bible-art-ingestion-20261203/ahab"
+          Image.MAX_IMAGE_PIXELS = 4_000_000
           warnings.simplefilter("error", Image.DecompressionBombWarning)
           
-          def verify_url(url):
-              parsed = urlparse(url)
-              if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS or parsed.port not in (None, 443) or parsed.username or parsed.password:
-                  raise ValueError("Reference URL is outside the explicit HTTPS host allowlist")
-              return url
+          def timestamp():
+              return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
           
-          class ImageRedirects(HTTPRedirectHandler):
-              def redirect_request(self, request, file, code, message, headers, new_url):
-                  verify_url(new_url)
-                  return super().redirect_request(request, file, code, message, headers, new_url)
-          
-          class NoApiRedirects(HTTPRedirectHandler):
+          class NoRedirects(HTTPRedirectHandler):
               def redirect_request(self, request, file, code, message, headers, new_url):
                   raise ValueError("Git API redirects are not accepted")
           
-          images = build_opener(ImageRedirects())
-          api = build_opener(NoApiRedirects())
+          api = build_opener(NoRedirects())
           token = os.environ["GH_TOKEN"]
           if os.environ.get("GITHUB_REPOSITORY") != REPOSITORY:
               raise ValueError("Unexpected repository")
           head = os.environ["WORKFLOW_HEAD"]
-          if not re.fullmatch(r"[a-f0-9]{40}", head):
-              raise ValueError("Unexpected workflow source")
-          run_id = os.environ["GITHUB_RUN_ID"]
-          attempt = os.environ["GITHUB_RUN_ATTEMPT"]
-          if not run_id.isdigit() or not attempt.isdigit():
-              raise ValueError("Unexpected run identity")
+          run_id, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
+          if not re.fullmatch(r"[a-f0-9]{40}", head) or not re.fullmatch(r"[a-f0-9]{40}", PAYLOAD_COMMIT) or not run_id.isdigit() or not attempt.isdigit():
+              raise ValueError("Unexpected immutable source or run identity")
           
-          def git(path, data=None):
+          def git(path, data=None, limit=4 * 1024 * 1024):
               body = None if data is None else json.dumps(data).encode("utf-8")
               request = Request("https://api.github.com/repos/" + REPOSITORY + "/" + path, data=body,
                   headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
                            "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json"},
                   method="GET" if data is None else "POST")
               with api.open(request, timeout=60) as response:
-                  return json.load(response)
+                  raw = response.read(limit + 1)
+                  if len(raw) > limit:
+                      raise ValueError("Git API response exceeds the bounded payload")
+                  return json.loads(raw)
+          
+          def git_sha(data):
+              return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+          
+          def content(path, limit):
+              value = git("contents/" + quote(path, safe="/") + "?ref=" + PAYLOAD_COMMIT, limit=limit)
+              if value.get("type") != "file" or value.get("encoding") != "base64":
+                  raise ValueError("Expected a GitHub file with a base64 transport envelope")
+              raw = base64.b64decode(value["content"])
+              if value.get("size") != len(raw) or value.get("sha") != git_sha(raw):
+                  raise ValueError("Source Git blob integrity mismatch")
+              return raw, value["sha"]
           
           def blob(data):
-              return git("git/blobs", {"content": base64.b64encode(data).decode("ascii"), "encoding": "base64"})["sha"]
-          
-          def timestamp():
-              return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-          
-          records = []
-          payloads = []
-          seen = set()
-          formats = {"JPEG": (".jpg", ("image/jpeg", "image/jpg")), "PNG": (".png", ("image/png",)), "WEBP": (".webp", ("image/webp",))}
-          for reference in REFERENCES:
-              identifier = reference["id"]
-              if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identifier) or identifier in seen:
-                  raise ValueError("Unsafe or duplicate reference identifier")
-              seen.add(identifier)
-              record = {**reference, "requestedFamily": reference["family"], "familyArtisticallyConfirmed": False,
-                  "provenance": "NECA product photograph republished by Toyark" if "toyark.com" in reference["url"] else "NECA manufacturer product photograph",
-                  "classification": "reference-only; product photograph, not a film frame or a generated gameplay sprite"}
+              expected = git_sha(data)
               try:
-                  verify_url(reference["url"])
-                  request = Request(reference["url"], headers={"User-Agent": "Yautja-reference-audit/1.0", "Accept": "image/jpeg,image/png,image/webp"})
-                  with images.open(request, timeout=30) as response:
-                      if response.status != 200:
-                          raise ValueError("Reference response is not HTTP 200")
-                      final_url = verify_url(response.geturl())
-                      content_type = response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
-                      declared = response.headers.get("Content-Length")
-                      if declared is not None and (not declared.isdigit() or int(declared) > MAX_BYTES):
-                          raise ValueError("Declared reference size exceeds the image limit")
-                      chunks = []
-                      count = 0
-                      while True:
-                          chunk = response.read(64 * 1024)
-                          if not chunk:
-                              break
-                          count += len(chunk)
-                          if count > MAX_BYTES:
-                              raise ValueError("Reference exceeds the 10 MiB limit")
-                          chunks.append(chunk)
-                      data = b"".join(chunks)
-                  if not data:
-                      raise ValueError("Empty reference")
-                  with Image.open(io.BytesIO(data)) as picture:
-                      image_format = picture.format
-                      width, height = picture.size
-                      mode = picture.mode
-                      if image_format not in formats or content_type not in formats[image_format][1]:
-                          raise ValueError("HTTP Content-Type and decoded image format do not match")
-                      if min(width, height) < 64 or max(width, height) > 16000 or width * height > 40_000_000:
-                          raise ValueError("Reference dimensions exceed the bounded decode policy")
-                      picture.verify()
-                  with Image.open(io.BytesIO(data)) as picture:
-                      picture.load()
-                  filename = identifier + formats[image_format][0]
-                  record.update({"status": "PASS", "retrievedAtUtc": timestamp(), "finalUrl": final_url,
-                      "httpStatus": 200, "contentType": content_type, "declaredBytes": int(declared) if declared is not None else None,
-                      "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
-                      "format": image_format, "width": width, "height": height, "mode": mode,
-                      "path": "images/" + filename, "bytesUnmodified": True})
-                  if declared is not None and int(declared) != len(data):
-                      raise ValueError("Content-Length mismatch")
-                  payloads.append((record, data))
-              except HTTPError as error:
-                  record.update({"status": "FAIL", "observedAtUtc": timestamp(), "errorCategory": "HTTPError", "httpStatus": error.code})
-              except Exception as error:
-                  record.update({"status": "FAIL", "observedAtUtc": timestamp(), "errorCategory": type(error).__name__})
-              records.append(record)
-              print(json.dumps({key: record[key] for key in ["id", "status", "httpStatus", "width", "height", "bytes", "errorCategory"] if key in record}), flush=True)
+                  result = git("git/blobs", {"content": base64.b64encode(data).decode("ascii"), "encoding": "base64"})
+              except (TimeoutError, URLError):
+                  result = git("git/blobs/" + expected)
+              if result.get("sha") != expected:
+                  raise ValueError("Published Git blob differs from the exact source bytes")
+              return expected
           
-          directory = "outputs/qa-bible-art-reference-download-20261203"
-          entries = []
-          for record, data in payloads:
-              sha = blob(data)
-              record["gitBlob"] = sha
-              entries.append({"path": directory + "/" + record["path"], "mode": "100644", "type": "blob", "sha": sha})
-          manifest = {
-              "schema": "yautja.art-reference-download.v1", "referenceSet": "20261203-angle-review-2", "status": "PASS" if all(item["status"] == "PASS" for item in records) else "PARTIAL",
-              "sourceBaseCommit": BASE_COMMIT, "workflowHeadCommit": head,
-              "runUrl": "https://github.com/" + REPOSITORY + "/actions/runs/" + run_id,
-              "runAttempt": int(attempt), "observedAtUtc": timestamp(), "pythonImageLibrary": "Pillow " + PIL.__version__,
-              "maxBytesPerFile": MAX_BYTES, "allowlistedHosts": sorted(ALLOWED_HOSTS),
-              "counts": {"requested": len(REFERENCES), "downloadedAndDecoded": len(payloads), "failed": len(records) - len(payloads)},
-              "records": records, "gameplayIntegrated": False, "humanArtApproval": False, "canonicalOneToOneCertified": False,
-              "scope": "Exact public manufacturer product photos, including explicitly attributed republication; source references only. No resizing, recoloring, cutout or runtime asset integration. Figure photographs do not certify film geometry."
+          manifest_data, manifest_blob = content(PAYLOAD_MANIFEST, 512 * 1024)
+          source = json.loads(manifest_data)
+          if source.get("schema") != "yautja.generated-art-base64-transport.v1":
+              raise ValueError("Unexpected transport manifest schema")
+          native = source.get("native", {})
+          if (native.get("expectedGitBlob"), native.get("bytes"), native.get("width"), native.get("height"), native.get("colorType")) != (
+                  EXPECTED_BLOB, EXPECTED_BYTES, EXPECTED_WIDTH, EXPECTED_HEIGHT, 6):
+              raise ValueError("Transport manifest does not describe the fixed native PNG")
+          if source.get("base64Characters") != EXPECTED_BASE64 or source.get("chunkSizeCharacters") != 48000:
+              raise ValueError("Unexpected base64 transport dimensions")
+          if source.get("layout") != {"columns": 3, "rows": 2, "occupiedCells": [0, 1, 2, 3, 4], "emptyCells": [5]}:
+              raise ValueError("The requested six-cell layout has changed")
+          if source.get("nativeCopies") != NATIVE_COPIES:
+              raise ValueError("Native destination paths differ from the explicit two-copy mapping")
+          chunks = source.get("chunks")
+          if not isinstance(chunks, list) or len(chunks) != EXPECTED_CHUNKS:
+              raise ValueError("Exactly 53 ordered transport chunks are required")
+          texts = []
+          chunk_receipts = []
+          for index, chunk in enumerate(chunks):
+              path = PAYLOAD_PREFIX + "part-" + str(index).zfill(3) + ".b64"
+              expected_length = 48000 if index < EXPECTED_CHUNKS - 1 else EXPECTED_BASE64 - 48000 * (EXPECTED_CHUNKS - 1)
+              if not isinstance(chunk, dict) or chunk.get("order") != index or chunk.get("path") != path or chunk.get("characters") != expected_length:
+                  raise ValueError("Transport chunk order, path or length is invalid")
+              expected = chunk.get("gitBlob")
+              if not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{40}", expected):
+                  raise ValueError("Transport chunk Git SHA is missing")
+              raw, sha = content(path, 160 * 1024)
+              if sha != expected or len(raw) != expected_length:
+                  raise ValueError("Transport chunk content differs from its manifest")
+              text = raw.decode("ascii")
+              if not re.fullmatch(r"[A-Za-z0-9+/=]+", text):
+                  raise ValueError("Transport chunk contains non-base64 text")
+              texts.append(text)
+              chunk_receipts.append({"order": index, "path": path, "gitBlob": sha, "characters": len(text)})
+              print("SOURCE_CHUNK " + str(index + 1) + "/" + str(EXPECTED_CHUNKS), flush=True)
+          joined = "".join(texts)
+          if len(joined) != EXPECTED_BASE64:
+              raise ValueError("Concatenated base64 length mismatch")
+          data = base64.b64decode(joined, validate=True)
+          if len(data) != EXPECTED_BYTES or git_sha(data) != EXPECTED_BLOB:
+              raise ValueError("Decoded native PNG differs from the fixed byte count or Git blob")
+          if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+              raise ValueError("The exact payload is not a PNG with an IHDR")
+          ihdr = dict(zip(["width", "height", "bitDepth", "colorType", "compression", "filter", "interlace"], struct.unpack(">IIBBBBB", data[16:29])))
+          issues = []
+          holds = []
+          report = {
+              "schema": "yautja.native-ahab-atlas-metrology.v1", "status": "RUNNING", "observedAtUtc": timestamp(),
+              "source": {"payloadCommit": PAYLOAD_COMMIT, "manifestPath": PAYLOAD_MANIFEST, "manifestGitBlob": manifest_blob,
+                         "chunks": chunk_receipts, "base64Characters": len(joined),
+                         "generationTool": source.get("generationTool"), "referenceEvidenceCommit": source.get("referenceEvidenceCommit"),
+                         "referenceIds": source.get("referenceIds", [])},
+              "native": {"bytes": len(data), "gitBlob": git_sha(data), "sha256": hashlib.sha256(data).hexdigest(),
+                         "pngHeader": ihdr, "copies": NATIVE_COPIES, "bytesUnmodified": True},
+              "analysis": {"alphaThreshold": 16, "componentConnectivity": 4, "componentMinimumListedPixels": 16,
+                           "componentMaximumListed": 256, "columns": 3, "rows": 2, "frameWidth": 512, "frameHeight": 512},
+              "humanArtApproval": False, "canonicalOneToOneCertified": False, "gameplayIntegrated": False,
+              "scope": "Native generated study atlas, one image and five requested cells. Pixel analysis only; no resizing, trimming, background removal, recoloring, padding or rewritten frames."
           }
-          manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-          entries.append({"path": directory + "/manifest.json", "mode": "100644", "type": "blob", "sha": blob(manifest_bytes)})
+          if (ihdr["width"], ihdr["height"], ihdr["colorType"]) != (EXPECTED_WIDTH, EXPECTED_HEIGHT, 6):
+              issues.append("PNG header does not match the fixed 1536x1024 RGBA source contract")
+          try:
+              with Image.open(io.BytesIO(data)) as picture:
+                  if picture.format != "PNG":
+                      issues.append("Decoded image format is not PNG")
+                  picture.verify()
+              with Image.open(io.BytesIO(data)) as picture:
+                  picture.load()
+                  report["native"].update({"decodedWidth": picture.width, "decodedHeight": picture.height, "decodedMode": picture.mode, "decoder": "Pillow " + PIL.__version__})
+                  if picture.size != (EXPECTED_WIDTH, EXPECTED_HEIGHT) or picture.mode != "RGBA":
+                      issues.append("Decoded image dimensions or mode differ from 1536x1024 RGBA")
+                  else:
+                      width, height = picture.size
+                      alpha = picture.getchannel("A")
+                      histogram = alpha.histogram()
+                      pixels = alpha.tobytes()
+                      total = width * height
+                      report["alpha"] = {"totalPixels": total, "transparentPixels": histogram[0], "opaquePixels": histogram[255],
+                                         "partialAlphaPixels": sum(histogram[1:255]), "nonZeroAlphaPixels": total - histogram[0],
+                                         "nonZeroAlphaBounds": list(alpha.getbbox()) if alpha.getbbox() else None}
+                      if histogram[0] == 0:
+                          issues.append("No fully transparent pixels exist")
+                      if histogram[0] == total:
+                          issues.append("The native image contains no visible alpha pixels")
+                      cells = [{"index": index, "frame": [(index % 3) * 512, (index // 3) * 512, 512, 512],
+                                "expectedOccupied": index < 5, "nonZeroAlphaPixels": 0, "coreAlphaPixels": 0,
+                                "bounds": None, "coreBounds": None} for index in range(6)]
+                      def extend(bounds, x, y):
+                          if bounds is None:
+                              return [x, y, x + 1, y + 1]
+                          bounds[0] = min(bounds[0], x); bounds[1] = min(bounds[1], y)
+                          bounds[2] = max(bounds[2], x + 1); bounds[3] = max(bounds[3], y + 1)
+                          return bounds
+                      for index, level in enumerate(pixels):
+                          if level == 0:
+                              continue
+                          x, y = index % width, index // width
+                          cell = cells[(y // 512) * 3 + x // 512]
+                          cell["nonZeroAlphaPixels"] += 1
+                          cell["bounds"] = extend(cell["bounds"], x, y)
+                          if level >= 16:
+                              cell["coreAlphaPixels"] += 1
+                              cell["coreBounds"] = extend(cell["coreBounds"], x, y)
+                      for cell in cells:
+                          left, top, cell_width, cell_height = cell["frame"]
+                          for key in ["bounds", "coreBounds"]:
+                              bounds = cell[key]
+                              if bounds is not None:
+                                  cell[key + "Local"] = [bounds[0] - left, bounds[1] - top, bounds[2] - left, bounds[3] - top]
+                          bounds = cell["bounds"]
+                          cell["touchesFrameEdge"] = bool(bounds and (bounds[0] == left or bounds[1] == top or bounds[2] == left + cell_width or bounds[3] == top + cell_height))
+                          if cell["expectedOccupied"] and cell["coreAlphaPixels"] == 0:
+                              issues.append("Requested occupied cell " + str(cell["index"]) + " has no foreground at the declared alpha threshold")
+                          if not cell["expectedOccupied"] and cell["nonZeroAlphaPixels"] > 0:
+                              holds.append("Reserved empty cell " + str(cell["index"]) + " contains native alpha pixels")
+                          if cell["touchesFrameEdge"]:
+                              holds.append("Cell " + str(cell["index"]) + " touches its frame edge; clipping or overlap requires review")
+                      report["cells"] = cells
+                      if sum(cell["nonZeroAlphaPixels"] for cell in cells) != report["alpha"]["nonZeroAlphaPixels"]:
+                          raise ValueError("Per-cell alpha counts do not sum to the native image")
+                      mask = bytes(1 if value >= 16 else 0 for value in pixels)
+                      visited = bytearray(total)
+                      component_count = 0
+                      tiny_count = 0
+                      listed = []
+                      crossing = []
+                      for start in range(total):
+                          if not mask[start] or visited[start]:
+                              continue
+                          visited[start] = 1
+                          queue = deque([start])
+                          bounds = None
+                          area = 0
+                          touched = set()
+                          while queue:
+                              index = queue.popleft()
+                              x, y = index % width, index // width
+                              area += 1
+                              bounds = extend(bounds, x, y)
+                              touched.add((y // 512) * 3 + x // 512)
+                              neighbours = []
+                              if x > 0: neighbours.append(index - 1)
+                              if x + 1 < width: neighbours.append(index + 1)
+                              if y > 0: neighbours.append(index - width)
+                              if y + 1 < height: neighbours.append(index + width)
+                              for neighbour in neighbours:
+                                  if mask[neighbour] and not visited[neighbour]:
+                                      visited[neighbour] = 1
+                                      queue.append(neighbour)
+                          component_count += 1
+                          if area < 16:
+                              tiny_count += 1
+                              continue
+                          item = {"pixels": area, "bounds": bounds, "cells": sorted(touched)}
+                          if len(touched) > 1:
+                              crossing.append(item)
+                          listed.append(item)
+                      listed.sort(key=lambda item: item["pixels"], reverse=True)
+                      report["components"] = {"count": component_count, "belowListedSize": tiny_count,
+                                              "listed": listed[:256], "unlistedLargerComponents": max(0, len(listed) - 256),
+                                              "crossingCellBoundaries": crossing[:256]}
+                      if crossing:
+                          holds.append("A foreground component crosses declared cell boundaries")
+          except Exception as error:
+              issues.append("Native PNG analysis failed: " + type(error).__name__)
+          report["issues"] = issues
+          report["holds"] = holds
+          report["status"] = "FAIL" if issues else "HOLD" if holds else "PASS"
+          report["native"]["shaAfterAnalysis"] = git_sha(data)
+          if report["native"]["shaAfterAnalysis"] != EXPECTED_BLOB:
+              raise ValueError("Native bytes changed during read-only analysis")
+          
+          png_blob = blob(data)
+          entries = [{"path": path, "mode": "100644", "type": "blob", "sha": png_blob} for path in NATIVE_COPIES]
+          report_bytes = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+          report_blob = blob(report_bytes)
+          entries.append({"path": DIRECTORY + "/metrology.json", "mode": "100644", "type": "blob", "sha": report_blob})
+          entries.append({"path": DIRECTORY + "/transport-manifest.json", "mode": "100644", "type": "blob", "sha": manifest_blob})
+          manifest = {
+              "schema": "yautja.native-generated-art-ingestion.v1", "status": report["status"],
+              "sourceBaseCommit": BASE_COMMIT, "workflowHeadCommit": head, "sourcePayloadCommit": PAYLOAD_COMMIT,
+              "sourcePayloadManifest": PAYLOAD_MANIFEST, "nativeGitBlob": png_blob, "nativeBytes": len(data),
+              "generationTool": source.get("generationTool"), "referenceEvidenceCommit": source.get("referenceEvidenceCommit"), "referenceIds": source.get("referenceIds", []),
+              "nativeSha256": hashlib.sha256(data).hexdigest(), "nativeCopies": NATIVE_COPIES,
+              "analysisPath": DIRECTORY + "/metrology.json", "analysisGitBlob": report_blob,
+              "requestedImages": 1, "requestedParts": 5, "requestedEmptyCells": 1, "bytesUnmodified": True,
+              "humanArtApproval": False, "canonicalOneToOneCertified": False, "gameplayIntegrated": False,
+              "runUrl": "https://github.com/" + REPOSITORY + "/actions/runs/" + run_id, "runAttempt": int(attempt),
+              "issues": issues, "holds": holds, "observedAtUtc": timestamp(),
+              "scope": "Exact native PNG preserved at two paths sharing one Git blob. HOLD/FAIL preserves source and diagnostics; it is not sprite admission or human artistic validation."
+          }
+          manifest_blob = blob((json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+          entries.append({"path": DIRECTORY + "/manifest.json", "mode": "100644", "type": "blob", "sha": manifest_blob})
           readme = (
-              "# Public reference photographs — 3 December 2026\n\n"
-              "These files preserve the downloaded reference bytes unchanged. The manifest records each exact URL, context page, HTTP type, decoded dimensions, timestamp, SHA256 and Git blob.\n\n"
-              "The three Series 18 references are NECA figure photographs republished by Toyark and require visual identification; Feral and Assassin references are manufacturer-store photographs. Requested identity labels require visual inspection. These are not film frames, generated sprites or human-approved runtime assets.\n\n"
-              "Run: " + manifest["runUrl"] + "\n\n"
-              "Result: " + manifest["status"] + "; decoded references: " + str(len(payloads)) + "/" + str(len(REFERENCES)) + ". Failures remain explicitly recorded.\n\n"
-              "The job does not check out the game, change main, install npm dependencies or modify project settings. Its evidence branch uses the existing disabled Vercel prefix codex/clan-war-*.\n"
+              "# Native generated Ahab study — read-only ingestion\n\n"
+              "Result: **" + report["status"] + "**. One native PNG, five requested part studies and one reserved empty cell.\n\n"
+              "Both destination paths reference the same exact Git blob " + png_blob + ", " + str(len(data)) + " bytes. Original pixels are unchanged. No cropped or repaired PNG is emitted. Alpha, connected components and six cell bounds are measured in metrology.json; any edge contact or overlap remains explicit.\n\n"
+              "This technical result does not certify canonical fidelity, human art approval or gameplay integration. A HOLD/FAIL result preserves the native PNG for review instead of claiming fabricated success.\n\n"
+              "Run: " + manifest["runUrl"] + "\n"
           ).encode("utf-8")
-          entries.append({"path": directory + "/README.md", "mode": "100644", "type": "blob", "sha": blob(readme)})
+          entries.append({"path": DIRECTORY + "/README.md", "mode": "100644", "type": "blob", "sha": blob(readme)})
           base = git("git/commits/" + BASE_COMMIT)
           tree = git("git/trees", {"base_tree": base["tree"]["sha"], "tree": entries})
-          commit = git("git/commits", {"message": "evidence: preserve exact public NECA reference photographs [skip ci]", "tree": tree["sha"], "parents": [BASE_COMMIT]})
-          branch = "codex/clan-war-art-reference-evidence-" + run_id + "-" + attempt
-          git("git/refs", {"ref": "refs/heads/" + branch, "sha": commit["sha"]})
-          receipt = {"status": manifest["status"], "branch": branch, "commit": commit["sha"], "manifest": directory + "/manifest.json", **manifest["counts"]}
-          print("ART_REFERENCE_EVIDENCE " + json.dumps(receipt), flush=True)
+          commit = git("git/commits", {"message": "evidence: preserve native generated Ahab PNG and measured alpha bounds [skip ci]", "tree": tree["sha"], "parents": [BASE_COMMIT]})
+          branch = "codex/clan-war-art-ingestion-evidence-" + run_id + "-" + attempt
+          try:
+              git("git/refs", {"ref": "refs/heads/" + branch, "sha": commit["sha"]})
+          except (TimeoutError, URLError, HTTPError):
+              existing = git("git/ref/heads/" + quote(branch, safe="/"))
+              if existing.get("object", {}).get("sha") != commit["sha"]:
+                  raise
+          receipt = {"status": report["status"], "branch": branch, "commit": commit["sha"],
+                     "nativeGitBlob": png_blob, "manifest": DIRECTORY + "/manifest.json", "metrology": DIRECTORY + "/metrology.json",
+                     "issues": issues, "holds": holds}
+          print("NATIVE_ART_INGESTION_EVIDENCE " + json.dumps(receipt), flush=True)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-              summary.write("Reference download: **" + manifest["status"] + "** · " + str(len(payloads)) + "/" + str(len(REFERENCES)) + " decoded images\n\n")
-              summary.write("[Immutable evidence](https://github.com/" + REPOSITORY + "/tree/" + commit["sha"] + "/" + directory + ")\n")
-          if manifest["status"] != "PASS":
+              summary.write("Native art ingestion: **" + report["status"] + "**; exact source blob " + png_blob + "\n\n")
+              summary.write("[Immutable source and analysis](https://github.com/" + REPOSITORY + "/tree/" + commit["sha"] + "/" + DIRECTORY + ")\n")
+          if report["status"] != "PASS":
               sys.exit(1)
           PY
