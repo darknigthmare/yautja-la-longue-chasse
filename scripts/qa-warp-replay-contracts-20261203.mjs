@@ -2,8 +2,8 @@
  * Isolated dev preparation; no live GameClient, native six-sector hunt or physical-device claim. */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { extname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -81,33 +81,93 @@ const cases = ["W-05", "W-GB"].flatMap(branch => [1, 2, 3].map(serial => ({
   save: fixture(branch, serial),
 })));
 const bundle = await build({ absWorkingDir: root, entryPoints: ["tests/browser/warp-replay-contracts-20261203.fixture.tsx"],
-  bundle: true, platform: "browser", format: "iife", jsx: "automatic", write: false, outfile: "warp.js", logLevel: "warning" });
+  bundle: true, platform: "browser", format: "iife", jsx: "automatic", external: ["/game/*"], write: false, outfile: "warp.js", logLevel: "warning" });
 const js = bundle.outputFiles.find(file => file.path.endsWith(".js"))?.contents;
 const css = bundle.outputFiles.find(file => file.path.endsWith(".css"))?.contents;
 assert.ok(js && css, "Actual panel CSS and JS must compile.");
-const checks = [], captures = [], errors = [], httpErrors = [];
+const checks = [], captures = [], errors = [], httpErrors = [], serverErrors = [];
+const servedNativeAssets = new Map();
 const pass = (name, detail = {}) => { checks.push({ name, status: "PASS", detail }); console.log("[WARP REPLAY PASS] " + name); };
 const report = {
   sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
   scope: "Real WarpEpochsPanelV165, contract reducer, successor gate, browser localStorage and actual save export/import. Isolated synthetic dev preparation, not GameClient or campaign admission.",
   fixture: "The existing dev constructor supplies synthetic rank/equipment. Reconnaissance, duel and any earlier contract are prepared through the actual reducers before the browser scenario.",
   humanArtApproval: false, canonicalCertification: false, physicalDeviceTested: false,
-  bundleSha256: createHash("sha256").update(js).digest("hex"), checks, captures, errors, httpErrors, status: "RUNNING",
+  bundleSha256: createHash("sha256").update(js).digest("hex"), checks, captures, errors, httpErrors, serverErrors,
+  nativeAssetPolicy: "Only regular, non-symlink public/game files whose bytes match the checked-out Git blob are served; missing resources remain HTTP errors.",
+  status: "RUNNING",
 };
-const server = createServer((request, response) => {
-  const url = new URL(request.url ?? "/", "http://localhost");
-  if (url.pathname === "/") {
-    const item = cases.find(entry => entry.id === url.searchParams.get("case"));
-    if (!item) { response.writeHead(404); response.end("Unknown isolated scenario"); return; }
-    const input = JSON.stringify({ save: item.save, caseId: item.id }).replaceAll("<", "\\u003c");
-    response.writeHead(200, { "content-type": "text/html;charset=utf-8" });
-    response.end('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recette des contrats Warp</title><link rel="stylesheet" href="/warp.css"><style>*{box-sizing:border-box}body{margin:0;padding:8px;background:#0d1419;color:#eef3e7;font:16px system-ui}main{max-width:1120px;margin:auto}.fixture-control{display:block;min-height:44px;padding:8px}</style></head><body><div id="root"></div><script type="application/json" id="warp-fixture-input">' + input + '</script><script src="/warp.js"></script></body></html>');
-    return;
+const publicRoot = resolve(root, "public");
+const publicRealRoot = await realpath(publicRoot);
+const mime = {
+  ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+  ".svg": "image/svg+xml", ".gif": "image/gif", ".avif": "image/avif", ".ico": "image/x-icon",
+  ".json": "application/json;charset=utf-8", ".woff2": "font/woff2",
+  ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav",
+};
+const server = createServer(async (request, response) => {
+  try {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      response.writeHead(405, { allow: "GET, HEAD" }); response.end("Read-only isolated fixture"); return;
+    }
+    const rawPath = (request.url ?? "/").split("?")[0];
+    let decodedPath;
+    try { decodedPath = decodeURIComponent(rawPath); }
+    catch { response.writeHead(400); response.end("Invalid fixture path"); return; }
+    if (decodedPath.includes("\0") || decodedPath.includes("\\") || decodedPath.split("/").some(part => part === "." || part === "..")) {
+      response.writeHead(403); response.end("Invalid fixture path"); return;
+    }
+    const url = new URL(request.url ?? "/", "http://localhost");
+    if (url.pathname === "/") {
+      const item = cases.find(entry => entry.id === url.searchParams.get("case"));
+      if (!item) { response.writeHead(404); response.end("Unknown isolated scenario"); return; }
+      const input = JSON.stringify({ save: item.save, caseId: item.id }).replaceAll("<", "\\u003c");
+      response.writeHead(200, { "content-type": "text/html;charset=utf-8" });
+      response.end('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recette des contrats Warp</title><link rel="stylesheet" href="/warp.css"><style>*{box-sizing:border-box}body{margin:0;padding:8px;background:#0d1419;color:#eef3e7;font:16px system-ui}main{max-width:1120px;margin:auto}.fixture-control{display:block;min-height:44px;padding:8px}</style></head><body><div id="root"></div><script type="application/json" id="warp-fixture-input">' + input + '</script><script src="/warp.js"></script></body></html>');
+      return;
+    }
+    if (url.pathname === "/warp.js") { response.writeHead(200, { "content-type": "text/javascript;charset=utf-8" }); response.end(js); return; }
+    if (url.pathname === "/warp.css") { response.writeHead(200, { "content-type": "text/css;charset=utf-8" }); response.end(css); return; }
+    if (url.pathname === "/favicon.ico") { response.writeHead(204); response.end(); return; }
+    if (decodedPath.startsWith("/game/")) {
+      const file = resolve(publicRoot, "." + decodedPath);
+      const localPath = relative(publicRoot, file);
+      if (!localPath || localPath === ".." || localPath.startsWith(".." + sep) || resolve(publicRoot, localPath) !== file) {
+        response.writeHead(403); response.end("Invalid public resource"); return;
+      }
+      let stat;
+      try { stat = await lstat(file); }
+      catch (error) {
+        if (error?.code === "ENOENT" || error?.code === "ENOTDIR") {
+          response.writeHead(404); response.end("Missing committed public resource"); return;
+        }
+        throw error;
+      }
+      assert.ok(stat.isFile() && !stat.isSymbolicLink(), "Public fixture assets must be regular files.");
+      const actualFile = await realpath(file);
+      const actualRelative = relative(publicRealRoot, actualFile);
+      assert.ok(actualRelative && actualRelative !== ".." && !actualRelative.startsWith(".." + sep), "Public asset real path must stay inside public.");
+      assert.equal(actualFile, resolve(publicRealRoot, localPath), "Symlinked public asset directories are refused.");
+      const gitPath = "public/" + localPath.split(sep).join("/");
+      const entry = execFileSync("git", ["ls-tree", "-z", report.sourceCommit, "--", gitPath], { cwd: root, encoding: "utf8" });
+      const parsed = /^(100644|100755) blob ([a-f0-9]{40})\t([^\0]+)\0$/.exec(entry);
+      assert.ok(parsed && parsed[3] === gitPath, "Public resource must be a regular blob in the exact source commit: " + gitPath);
+      const bytes = await readFile(file);
+      const gitBlob = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
+      assert.equal(gitBlob, parsed[2], "Public resource bytes differ from the checked-out Git blob: " + gitPath);
+      servedNativeAssets.set(gitPath, { path: gitPath, bytes: bytes.length, gitBlob, sha256: createHash("sha256").update(bytes).digest("hex") });
+      response.writeHead(200, {
+        "content-type": mime[extname(file).toLowerCase()] ?? "application/octet-stream",
+        "content-length": bytes.length, "cache-control": "no-store", "x-content-type-options": "nosniff",
+      });
+      response.end(request.method === "HEAD" ? undefined : bytes); return;
+    }
+    response.writeHead(404); response.end("Not an isolated fixture resource");
+  } catch (error) {
+    serverErrors.push({ url: request.url, message: error instanceof Error ? error.message : String(error) });
+    if (!response.headersSent) response.writeHead(500);
+    response.end("Isolated resource verification failed");
   }
-  if (url.pathname === "/warp.js") { response.writeHead(200, { "content-type": "text/javascript;charset=utf-8" }); response.end(js); return; }
-  if (url.pathname === "/warp.css") { response.writeHead(200, { "content-type": "text/css;charset=utf-8" }); response.end(css); return; }
-  if (url.pathname === "/favicon.ico") { response.writeHead(204); response.end(); return; }
-  response.writeHead(404); response.end("Not an isolated fixture resource");
 });
 let browser, page, online = false;
 try {
@@ -190,7 +250,7 @@ try {
     pass(item.id + ": both traces, actual return, same trophy and durable report", { orders: planned.length, checkpointReload: true, archivedReload: true });
     await context.close(); page = undefined;
   }
-  assert.deepEqual(errors, []); assert.deepEqual(httpErrors, []);
+  assert.deepEqual(errors, []); assert.deepEqual(httpErrors, []); assert.deepEqual(serverErrors, []);
   report.status = "PASS";
 } catch (error) {
   report.status = "FAIL"; report.error = error instanceof Error ? error.message : String(error); throw error;
@@ -199,6 +259,7 @@ try {
     report.visibleText = (await page.locator("body").innerText().catch(() => "")).slice(0, 5000);
     await page.screenshot({ path: resolve(output, "failure.png"), animations: "disabled" }).catch(() => {});
   }
+  report.servedNativeAssets = [...servedNativeAssets.values()].sort((a, b) => a.path.localeCompare(b.path));
   await writeFile(resolve(output, "report.json"), JSON.stringify(report, null, 2) + "\n");
   console.log("WARP_REPLAY_REPORT", JSON.stringify({ status: report.status, checks: checks.length, captures: captures.length, error: report.error }));
   await browser?.close();
