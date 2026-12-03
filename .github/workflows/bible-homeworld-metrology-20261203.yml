@@ -1,0 +1,104 @@
+name: Bible · Homeworld metrology 20261203
+
+on:
+  push:
+    branches: ['codex/bible-homeworld-metrology-20261203']
+    paths:
+      - '.github/workflows/bible-homeworld-metrology-20261203.yml'
+      - 'scripts/audit-homeworld-metrology-20261203.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  metrology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      HOMEWORLD_APPLICATION_BASELINE: ab8843a277942df7fcc34bc1365ce30d2b8a0f23
+      HOMEWORLD_SOURCE_APP_TREE: 391b6ca1c9ae403c25624805e3bdcfba53b44427
+      HOMEWORLD_METROLOGY_REPORT: /tmp/homeworld-metrology-20261203/report.json
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /public/**/manifest.json
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /tests/helpers/cargo-v108-route.mjs
+            /tests/helpers/homeworld-scene-ssr-v78.mjs
+            /scripts/audit-homeworld-metrology-20261203.mjs
+            /.github/workflows/bible-homeworld-metrology-20261203.yml
+      - name: Verify the exact C3c app and the two read-only audit additions
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          const baseline=process.env.HOMEWORLD_APPLICATION_BASELINE;
+          const auditCommit=git('rev-parse','HEAD');
+          assert.equal(auditCommit,process.env.GITHUB_SHA);
+          assert.equal(git('rev-parse','HEAD^'),baseline);
+          assert.equal(git('rev-parse','HEAD:app'),process.env.HOMEWORLD_SOURCE_APP_TREE);
+          assert.equal(git('rev-parse',baseline+':app'),process.env.HOMEWORLD_SOURCE_APP_TREE);
+          assert.deepEqual(git('diff','--name-only',baseline,auditCommit).split('\n').sort(),[
+            '.github/workflows/bible-homeworld-metrology-20261203.yml',
+            'scripts/audit-homeworld-metrology-20261203.mjs',
+          ]);
+          assert.equal(git('status','--porcelain'),'');
+          console.log('HOMEWORLD_METROLOGY_IDENTITY '+JSON.stringify({
+            applicationBaseline:baseline,auditCommit,sourceAppTree:process.env.HOMEWORLD_SOURCE_APP_TREE,
+            scope:'Read-only source metrology; no application change or canonical qualification',
+          }));
+          NODE
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Observe actual short edges and native cargo movement
+        run: node scripts/audit-homeworld-metrology-20261203.mjs "$HOMEWORLD_METROLOGY_REPORT"
+      - name: Emit only bounded report data with exact byte provenance
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          if(!fs.existsSync(process.env.HOMEWORLD_METROLOGY_REPORT)){
+            console.log('HOMEWORLD_METROLOGY_MISSING '+JSON.stringify({
+              applicationBaseline:process.env.HOMEWORLD_APPLICATION_BASELINE,
+              auditCommit:process.env.GITHUB_SHA,status:'MISSING_REPORT',
+            }));
+            process.exitCode=1;
+          }else{
+            const bytes=fs.readFileSync(process.env.HOMEWORLD_METROLOGY_REPORT);
+            assert(bytes.length>0&&bytes.length<=512*1024,'bounded JSON only');
+            const report=JSON.parse(bytes.toString('utf8'));
+            assert.equal(report.applicationBaseline,process.env.HOMEWORLD_APPLICATION_BASELINE);
+            assert.equal(report.auditCommit,process.env.GITHUB_SHA);
+            assert.equal(report.sourceAppTree,process.env.HOMEWORLD_SOURCE_APP_TREE);
+            const base64=bytes.toString('base64'),partSize=3072,parts=Math.ceil(base64.length/partSize);
+            const identity={applicationBaseline:report.applicationBaseline,auditCommit:report.auditCommit,
+              sourceAppTree:report.sourceAppTree,auditStatus:report.auditStatus,
+              bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),
+              base64Characters:base64.length,parts};
+            console.log('HOMEWORLD_METROLOGY_BEGIN '+JSON.stringify(identity));
+            for(let part=0;part<parts;part++)console.log('HOMEWORLD_METROLOGY_PART '+JSON.stringify({
+              auditCommit:report.auditCommit,part,parts,data:base64.slice(part*partSize,(part+1)*partSize),
+            }));
+            console.log('HOMEWORLD_METROLOGY_END '+JSON.stringify(identity));
+          }
+          NODE
