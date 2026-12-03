@@ -5,6 +5,7 @@
  * Chaque changement passe par `onApply`, branché sur l'écriture durable de la
  * campagne : rien n'est annoncé tant que la sauvegarde n'est pas confirmée.
  */
+import ActionGlyphV200 from "./ActionGlyphV200";
 import React, { useState } from "react";
 import type { SaveGame, TrophyRecord } from "./types";
 import {
@@ -104,7 +105,7 @@ export function TrophyHallRefitPanel({ save, disabled, onRefit }: {
       <div>
         <h3 id="trophy-hall-refit-title">Agrandissement de la Salle des trophées</h3>
         <p>{mobilityTrophyHallSlots(save.mobilityV1)} places d’exposition à bord.</p>
-        {refitted ? <p>Les deux nouvelles alcôves sont installées. Ton porteur personnel est au garage des Forges.</p> : <>
+        {refitted ? <p>Les deux nouvelles alcôves sont installées. Ton porteur personnel est au hangar des Forges.</p> : <>
           <p>Ajoute deux places d’exposition et reçois un porteur personnel. {TROPHY_HALL_REFIT_MARKS} Marques.</p>
           {offer.reason && <p>{offer.reason}</p>}
           <button type="button" disabled={disabled || offer.trophyId === null} onClick={() => {
@@ -292,14 +293,14 @@ export function TrophyUsageControlsV147({ save, trophy, disabled, station, onApp
           <>
             <button type="button" className={styles.danger} disabled={disabled || !exchangeCheck.ok}
               onClick={() => run(exchange, `Trophée cédé à ${clanName}.`)}>
-              Confirmer : l’original quitte la collection
+              <ActionGlyphV200 action="offrir" />Confirmer : l’original quitte la collection
             </button>
             <button type="button" onClick={() => setConfirming(false)}>Annuler</button>
           </>
         ) : (
           <button type="button" disabled={disabled || !exchangeCheck.ok}
             title={exchangeCheck.ok ? undefined : exchangeCheck.reason}
-            onClick={() => setConfirming(true)}>Échanger…</button>
+            onClick={() => setConfirming(true)}><ActionGlyphV200 action="echanger" />Échanger…</button>
         )}
       </div>
     </div>

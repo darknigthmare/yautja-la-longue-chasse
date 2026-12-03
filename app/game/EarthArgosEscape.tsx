@@ -6,6 +6,7 @@ import {
   earthArgosPatrolAtPassage, earthArgosRemainingGear,
   type EarthArgosAction, type EarthArgosJournal, type EarthArgosOrder,
 } from "./systems/earthArgosEscape";
+import { EarthSign } from "./EarthInstrumentsV210";
 import styles from "./EarthOkavangoV171.module.css";
 
 type Props = {
@@ -29,7 +30,9 @@ export function EarthArgosReportPanel({ journal, blocked, onOrder }: Props) {
     {report.captives.length > 0 && <p>Captifs libérés · {report.captives.map(id => ARGOS_CAPTIVES[id]).join(", ")}</p>}
     {report.recoveredLater.length > 0 && <p>Récupérés lors du retour · {report.recoveredLater.map(id => ARGOS_LOCKERS[id]).join(", ")}</p>}
     {remaining.length > 0 && <>
-      <p>Technologie toujours chez ARGOS · {remaining.map(id => ARGOS_LOCKERS[id]).join(", ")}</p>
+      <details data-earth-traces-technology><summary><EarthSign id="traces" /> Technologie toujours chez ARGOS · {remaining.length}</summary>
+        <ul>{remaining.map(id => <li key={id}><EarthSign id="trace-technologie" size={22} /> {ARGOS_LOCKERS[id]}</li>)}</ul>
+      </details>
       <button type="button" className="alien-button" disabled={blocked}
         onClick={() => onOrder({ kind: "field-argos", action: { kind: "recover" } })} data-earth-argos-recover>
         Repartir récupérer la technologie

@@ -1,0 +1,323 @@
+{
+  "work": "Aliens versus Predator: Extinction (Zono / Electronic Arts, 2003)",
+  "scope": "Les huit unités de la bible V192. Comparaison frontale de leurs seize apparences Xbox de base et améliorées. Inspection séparée des trois modèles de clan concurrents et de l’Ancient.",
+  "sourceRecords": [
+    {
+      "source": "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+      "detail": "Manuel nord-américain PS2 original. Les unités figurent sur les pages 9–11 du PDF numérisé et les huit caractères correspondent au bestiaire."
+    },
+    {
+      "source": "https://avp.fandom.com/wiki/Aliens_versus_Predator:_Extinction_Bestiary",
+      "detail": "Transcription du bestiaire inclus dans le jeu."
+    },
+    {
+      "source": "https://www.avpgalaxy.net/games/avp-extinction/predators/",
+      "detail": "Catalogue contemporain des unités et des améliorations."
+    },
+    {
+      "source": "https://sketchfab.com/ziggertron",
+      "detail": "Archives de modèles Xbox attribuées à Ziggertron. L’auteur indique les avoir extraits du jeu. Chaque fiche renvoie au modèle de référence de la pose frontale."
+    }
+  ],
+  "assumptions": "L’amélioration de certaines unités change la plaque ou son optique tout en conservant la famille de la coque. Les noms « amélioré » et « améliorés » décrivent la présentation de l’unité, indépendamment de la progression demandée dans La Longue Chasse.",
+  "units": [
+    {
+      "unit": "Brawler",
+      "base": {
+        "id": "game-2003-ext-brawler",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Brawler",
+          "link": "https://sketchfab.com/3d-models/none-2c54a01d22504ffd860155be09e0e9e3"
+        }
+      },
+      "improved": {
+        "id": "game-2003-ext-brawler-advanced",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Brawler Ad",
+          "link": "https://sketchfab.com/3d-models/none-c0fbb3dc40954ef48d35455b9dddc785"
+        }
+      }
+    },
+    {
+      "unit": "Hunter",
+      "base": {
+        "id": "game-2003-ext-hunter",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Hunter",
+          "link": "https://sketchfab.com/3d-models/none-cc0413aaf7e44d7ab33bb599b076d547"
+        }
+      },
+      "improved": {
+        "id": "game-2003-ext-hunter-advanced",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Hunter Ad",
+          "link": "https://sketchfab.com/3d-models/none-72d6ad19f1fe4591a2005adaea91bb5d"
+        }
+      }
+    },
+    {
+      "unit": "Disc Master",
+      "base": {
+        "id": "game-2003-ext-disc-master",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Disc Master",
+          "link": "https://sketchfab.com/3d-models/none-8d72231d26f144ebbcca2d146b5dc8e7"
+        }
+      },
+      "improved": {
+        "id": "game-2003-ext-disc-master-advanced",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Disc Master Ad",
+          "link": "https://sketchfab.com/3d-models/none-7e35c98870f140caa7f2e8181e215f7c"
+        }
+      }
+    },
+    {
+      "unit": "Spear Master",
+      "base": {
+        "id": "game-2003-ext-spear-master",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Spear Master",
+          "link": "https://sketchfab.com/3d-models/none-e7e6a1e166c64444862cc05fb573e335"
+        }
+      },
+      "improved": {
+        "id": "game-2003-ext-spear-master-advanced",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Spear MasterAd",
+          "link": "https://sketchfab.com/3d-models/none-673f7302cc3247c0b21bdc2736882544"
+        }
+      }
+    },
+    {
+      "unit": "Stalker",
+      "base": {
+        "id": "game-2003-ext-stalker",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Stalker",
+          "link": "https://sketchfab.com/3d-models/none-b655fa1cdcd447bea54b99a10339bf76"
+        }
+      },
+      "improved": {
+        "id": "game-2003-ext-stalker-advanced",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Stalker Ad",
+          "link": "https://sketchfab.com/3d-models/none-37bf15beefaf437fbc705e5283c993a5"
+        }
+      }
+    },
+    {
+      "unit": "Vanguard",
+      "base": {
+        "id": "game-2003-ext-vanguard",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Vanguard",
+          "link": "https://sketchfab.com/3d-models/none-f52f98ee959f4278a88bb50868a4ed8b"
+        }
+      },
+      "improved": {
+        "id": "game-2003-ext-vanguard",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Vanguard Ad",
+          "link": "https://sketchfab.com/3d-models/none-616aedb41aaa4fbc862fe13d3546aa81"
+        }
+      }
+    },
+    {
+      "unit": "Hydra",
+      "base": {
+        "id": "game-2003-ext-hydra",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Hydra",
+          "link": "https://sketchfab.com/3d-models/none-9b486359469b44bcafb5a3988fdf6880"
+        }
+      },
+      "improved": {
+        "id": "game-2003-ext-hydra-advanced",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Hydra Ad",
+          "link": "https://sketchfab.com/3d-models/none-dbc3dc07e02d447692068e207c2d532d"
+        }
+      }
+    },
+    {
+      "unit": "Blazer",
+      "base": {
+        "id": "game-2003-ext-hydra",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Blazer",
+          "link": "https://sketchfab.com/3d-models/none-21a8cc7f5e2e4949bf2a2e9a9fe33a85"
+        }
+      },
+      "improved": {
+        "id": "game-2003-ext-hydra-advanced",
+        "model": {
+          "name": "AVP: Extinction (Xbox) - Predator Blazer Ad",
+          "link": "https://sketchfab.com/3d-models/none-6f7a94ddc2c442d99c843918baa55958"
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "subject": "Hydra / Blazer",
+      "finding": "Les deux visages à statut égal ont les mêmes détails de moule, yeux et masque inférieur. La grosse arme d’épaule différencie les unités. L’amélioration apporte le respirateur perforé, les pointes et les yeux orange."
+    },
+    {
+      "subject": "Vanguard",
+      "finding": "Les pointes bleues de la version améliorée montent de l’armure extérieure. La petite plaque acier bordée d’orange reste identique dans les deux vues."
+    },
+    {
+      "subject": "Stalker",
+      "finding": "La calotte sombre lisse et la calotte à deux rangées de voyants rouges sont conservées comme deux présentations. Elles partagent la silhouette et le même respirateur. Le changement de façade est visible sur les modèles Xbox."
+    },
+    {
+      "subject": "Modèles RC",
+      "finding": "Brawler RC, Spear Master RC et RC Leader présentent entre eux la même forme polie à teinte irisée bleue-violette. Le nez et les pans de joue reprennent la famille de la coque Brawler. Apparitions documentées comme variantes de couleur, sans nouveau dessin indépendant.",
+      "models": [
+        {
+          "name": "AVP: Extinction (Xbox) - Predator Brawler RC",
+          "link": "https://sketchfab.com/3d-models/none-3430e8a020c94ec7ad3ee99f98e3e975"
+        },
+        {
+          "name": "AVP: Extinction (Xbox) - Predator Spear MasterRC",
+          "link": "https://sketchfab.com/3d-models/none-0c99a977d0a049f19cf46fbf7b6bcd89"
+        },
+        {
+          "name": "AVP: Extinction (Xbox) - Predator RC Leader",
+          "link": "https://sketchfab.com/3d-models/none-6f7d431810d8496ebf194d8a60ab8c4f"
+        }
+      ]
+    },
+    {
+      "subject": "Ancient (Extinction)",
+      "finding": "La vue frontale du personnage montre les yeux et les mandibules. La présence d’un biomask détachable n’est pas confirmée sur ce modèle.",
+      "models": [
+        {
+          "name": "AVP: Extinction (Xbox) - Predator Ancient",
+          "link": "https://sketchfab.com/3d-models/none-f173b2f32add43439a1b03267a8e37ab"
+        }
+      ]
+    }
+  ],
+  "fronts": [
+    {
+      "id": "game-2003-ext-brawler",
+      "name": "Brawler",
+      "evidence": "Coque violette argentée, front poli en heptagone arrondi, sourcil convergent en V, deux yeux framboise, nez-bec trapézoïdal clair, entailles latérales profondes.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Brawler",
+        "link": "https://sketchfab.com/3d-models/none-2c54a01d22504ffd860155be09e0e9e3"
+      }
+    },
+    {
+      "id": "game-2003-ext-brawler-advanced",
+      "name": "Brawler amélioré",
+      "evidence": "Coque argent lavande ; front rectangulaire avec deux reliefs horizontaux en gradins et petit axe décoré central, même museau court gris lavande et yeux rose foncé.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Brawler Ad",
+        "link": "https://sketchfab.com/3d-models/none-c0fbb3dc40954ef48d35455b9dddc785"
+      }
+    },
+    {
+      "id": "game-2003-ext-hunter",
+      "name": "Hunter",
+      "evidence": "Bronze brun, front bifide à quadrillage léger évoquant un grain martelé, yeux rouge sombre, masque inférieur relativement large muni d’une rangée de fentes verticales disposées en deux groupes.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Hunter",
+        "link": "https://sketchfab.com/3d-models/none-cc0413aaf7e44d7ab33bb599b076d547"
+      }
+    },
+    {
+      "id": "game-2003-ext-hunter-advanced",
+      "name": "Hunter amélioré",
+      "evidence": "Visière bronze foncé. Pointe de métal individualisée dressée au centre du front, bandeaux gravés horizontaux sur la calotte, centre orné d’un médaillon vertical, grille inférieure brune à deux groupes de fentes verticales.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Hunter Ad",
+        "link": "https://sketchfab.com/3d-models/none-72d6ad19f1fe4591a2005adaea91bb5d"
+      }
+    },
+    {
+      "id": "game-2003-ext-disc-master",
+      "name": "Disc Master",
+      "evidence": "Titane argenté sombre, dôme arrondi marqué de trois barres horizontales sur le haut et de trois fixations alignées sur l’axe central. Dôme inséré dans un rebord argenté, yeux jaunes avec petit masque nasal argent pâle en bloc évasé sans évent.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Disc Master",
+        "link": "https://sketchfab.com/3d-models/none-8d72231d26f144ebbcca2d146b5dc8e7"
+      }
+    },
+    {
+      "id": "game-2003-ext-disc-master-advanced",
+      "name": "Disc Master amélioré",
+      "evidence": "Grand dôme étagé sombre métallisé à bordure argent, deux lentilles jaunes rapprochées, museau allongé étroit argenté traversé par une succession d’entrées de respirateur sombres sur la ligne médiane. Ne pas ajouter les crânes et trophées de dos.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Disc Master Ad",
+        "link": "https://sketchfab.com/3d-models/none-7e35c98870f140caa7f2e8181e215f7c"
+      }
+    },
+    {
+      "id": "game-2003-ext-spear-master",
+      "name": "Spear Master",
+      "evidence": "Front supérieur de couleur jaune/or incandescente encadré de titane clair avec deux séries de petites fentes noires vers les tempes supérieures et décrochement central au-dessus des yeux. Yeux fuchsia, partie inférieure en argent clair en trapèze court.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Spear Master",
+        "link": "https://sketchfab.com/3d-models/none-e7e6a1e166c64444862cc05fb573e335"
+      }
+    },
+    {
+      "id": "game-2003-ext-spear-master-advanced",
+      "name": "Spear Master amélioré",
+      "evidence": "Plastron frontal du masque de bronze doré formant un grand T, bordure frontale brune avec renforts à gauche et droite et médaillon solaire au sommet. Fines lentilles rouges. Partie basse du masque sombre en pointe tronquée avec quatre nervures diagonales en éventail.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Spear MasterAd",
+        "link": "https://sketchfab.com/3d-models/none-673f7302cc3247c0b21bdc2736882544"
+      }
+    },
+    {
+      "id": "game-2003-ext-stalker",
+      "name": "Stalker",
+      "evidence": "Coque charbon brun extrêmement sombre, calotte presque noire lisse reflets centraux très discrets, rebord en surplomb, yeux rouges minuscules et grille brun noir basse à étroites fentes verticales.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Stalker",
+        "link": "https://sketchfab.com/3d-models/none-b655fa1cdcd447bea54b99a10339bf76"
+      }
+    },
+    {
+      "id": "game-2003-ext-stalker-advanced",
+      "name": "Stalker amélioré",
+      "evidence": "Même profil brun noir, mais la façade du front porte désormais une grille lumineuse rouge cubique à compartiments, en deux rangées distinctes. Reproduire exactement cette plaque et ses séparateurs noirs, ses deux yeux rouges bas et les petites fentes brunes du museau.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Stalker Ad",
+        "link": "https://sketchfab.com/3d-models/none-37bf15beefaf437fbc705e5283c993a5"
+      }
+    },
+    {
+      "id": "game-2003-ext-vanguard",
+      "name": "Vanguard",
+      "evidence": "Plaque nette et sobre bleu acier froid bordée d’orange vif, silhouette haute en trapèze facetté ; large calotte légèrement bombée et carrée, fentes oculaires noires. Sous les yeux la mentonnière bleue est percée de deux petits trous ronds séparés, surface lisse entourée d’une bordure orange. Le lourd col externe bleu aux pans angulaires relève de l’armure et doit être omis.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Vanguard",
+        "link": "https://sketchfab.com/3d-models/none-f52f98ee959f4278a88bb50868a4ed8b"
+      }
+    },
+    {
+      "id": "game-2003-ext-hydra",
+      "name": "Hydra / Blazer",
+      "evidence": "Masque militaire gris-vert olive, front large assez rectangulaire aux angles arrondis avec les trois creux centraux et les deux grappes latérales de trous visibles dans la référence, yeux jaunes étroits pétillants, quatre aplats de joues au-dessus du masque buccal vertical gris clair. Col extérieur séparé à omettre.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Hydra",
+        "link": "https://sketchfab.com/3d-models/none-9b486359469b44bcafb5a3988fdf6880"
+      }
+    },
+    {
+      "id": "game-2003-ext-hydra-advanced",
+      "name": "Hydra / Blazer améliorés",
+      "evidence": "Coque lourde olive gris légèrement brun, deux grands yeux orange ronds, série médiane de pointes et losanges or sur le front ; respirateur inférieur rectangulaire gris clair percé de petites alvéoles noires sur deux colonnes, défenses latérales jaunes dirigées vers le bas et l’extérieur depuis les joues.",
+      "model": {
+        "name": "AVP: Extinction (Xbox) - Predator Hydra Ad",
+        "link": "https://sketchfab.com/3d-models/none-dbc3dc07e02d447692068e207c2d532d"
+      }
+    }
+  ],
+  "fidelity": "Les visuels produits sont des reconstructions guidées pour les deux éditions. Les deux éditions n’ont qu’une vue de face. Aucun profil ni intérieur n’est extrapolé."
+}

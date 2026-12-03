@@ -547,7 +547,9 @@ export function HunterRigPreview({
     y: muzzle.y + Math.sin(resolvedAimAngle) * reticleDistance,
   };
   const laserColor = hunterLaserHex(appearance);
-  const ports = maskWorn && appearance.biomaskId ? hunterLaserEmitter(frame, appearance.biomaskId) : null;
+  const wornMask = maskWorn ? appearance.biomaskId : null;
+  const maskPlacement = hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId);
+  const ports = maskWorn && appearance.biomaskId ? hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId) : null;
   const laserRays = ports && aiming && showsCaster ? hunterLaserRays(ports, reticle) : null;
 
   return (
@@ -652,7 +654,7 @@ export function HunterRigPreview({
         const boneId = HUNTER_BODY_PART_BONES[partId] as HunterRigBoneId;
         const matrix = boneMatrix(boneId);
         const z = 20 + index * 2;
-        const path = hunterBodyPartPath(appearance.bodyMorphId, partId, appearance.headStyleId);
+        const path = hunterBodyPartPath(appearance.bodyMorphId, partId, appearance.headStyleId, wornMask);
         const placement = hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId);
         const clipPath = hunterBodyPartClipCssV62(appearance.bodyMorphId, partId);
         const skinFilter = hunterBodyPartColorV62(appearance.bodyMorphId, partId, HUNTER_SKIN_FILTERS_V114[appearance.skinId]);
@@ -664,13 +666,13 @@ export function HunterRigPreview({
             slot={`body-${partId}`} baseFilter={skinFilter}
             base={registeredLayerBase(path, matrix, z, `body-${partId}`, skinFilter, undefined, placement, clipPath)} />,
           <SkinPatternSurfaceV146 key={`skin-pattern-${partId}`} appearance={appearance}
-            maskPath={hunterBodyPartPath(appearance.bodyMorphId, partId, appearance.headStyleId)}
+            maskPath={hunterBodyPartPath(appearance.bodyMorphId, partId, appearance.headStyleId, wornMask)}
             placement={hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId)}
             style={{ ...fullCanvasImage, zIndex: z, transform: cssMatrix(matrix), clipPath: hunterBodyPartClipCssV62(appearance.bodyMorphId, partId) }} />,
           ...(partId === "head" || partId === "torso" ? [
             <DecalSurfaceV133 key={`decal-${partId}`} appearance={appearance}
               zone={partId === "head" ? "face" : "body"}
-              maskPath={hunterBodyPartPath(appearance.bodyMorphId, partId, appearance.headStyleId)}
+              maskPath={hunterBodyPartPath(appearance.bodyMorphId, partId, appearance.headStyleId, wornMask)}
               placement={hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId)}
               style={{ ...fullCanvasImage, zIndex: z + 1, transform: cssMatrix(matrix),
                 clipPath: hunterBodyPartClipCssV62(appearance.bodyMorphId, partId) }} />,
@@ -761,29 +763,29 @@ export function HunterRigPreview({
         <ChromaticSurfaceV113
           appearance={{ chromaticsV113: maskChromaticsForAppearanceV131(appearance), piecesV146: appearance.piecesV146 }}
           channel="biomask" piece="biomask" maskPath={hunterMaskRigPath(appearance.biomaskId)}
-          placement={hunterMaskRigPlacement(appearance.biomaskId)}
+          placement={maskPlacement}
           style={{ ...fullCanvasImage, zIndex: 71, transform: cssMatrix(boneMatrix("head")) }}
           zoneStyle={{ ...fullCanvasImage, zIndex: 70, transform: cssMatrix(boneMatrix("head")) }}
           slot={`mask-${appearance.biomaskId}`} baseFilter="drop-shadow(0 2px 2px rgb(0 0 0 / .9))"
           base={registeredLayerBase(hunterMaskRigPath(appearance.biomaskId), boneMatrix("head"), 70, `mask-${appearance.biomaskId}`,
-            "drop-shadow(0 2px 2px rgb(0 0 0 / .9))", undefined, hunterMaskRigPlacement(appearance.biomaskId))} />
+            "drop-shadow(0 2px 2px rgb(0 0 0 / .9))", undefined, maskPlacement)} />
         {!!heavyWearV146?.biomask && <HunterArmorWearLayerV172 src={hunterMaskRigPath(appearance.biomaskId)}
-          piece="biomask" level={heavyWearV146.biomask} placement={hunterMaskRigPlacement(appearance.biomaskId)}
+          piece="biomask" level={heavyWearV146.biomask} placement={maskPlacement}
           style={{ ...fullCanvasImage, zIndex: 70, transform: cssMatrix(boneMatrix("head")) }} />}
         <span data-rig-biomask-pigment-v131 aria-hidden="true"
           style={{ ...fullCanvasImage, zIndex: 71, transform: cssMatrix(boneMatrix("head")) }}>
           <DecalSurfaceV133 appearance={appearance} zone="biomask"
             maskPath={hunterMaskRigPath(appearance.biomaskId)}
-            placement={hunterMaskRigPlacement(appearance.biomaskId)} style={fullCanvasImage} />
+            placement={maskPlacement} style={fullCanvasImage} />
           <HunterMarksOverlayV146 appearance={appearance} layer="biomask"
-            anchor={hunterMaskRigPlacement(appearance.biomaskId)} />
+            anchor={maskPlacement} />
         </span>
       </>}
       {/* V146 skin marks (duel scars) follow the head; they show under the mask. */}
       <span data-rig-skin-marks-v146 aria-hidden="true"
         style={{ ...fullCanvasImage, zIndex: 37, transform: cssMatrix(boneMatrix("head")) }}>
         <HunterMarksOverlayV146 appearance={appearance} layer="skin"
-          anchor={hunterMaskRigPlacement(appearance.biomaskId ?? "jungle")} />
+          anchor={maskPlacement} />
       </span>
 
       {showsCaster && (

@@ -7,7 +7,7 @@ import type { BiomeId, HunterPresetId, MissionId } from '../types';
 import { backgroundPathForBiome } from '../worldScreens';
 import { worldBlueprintFor } from './worldBlueprints';
 import { wolfCastleRuntimeAsset } from './wolfCastleRuntimeArt';
-import { ARRIVAL_COMPLETION_ART, arrivalImpactArtForBiome } from './planetArrivalArt';
+import { ARRIVAL_COMPLETION_ART, ARRIVAL_DESCENT_HEADINGS, arrivalImpactArtForBiome } from './planetArrivalArt';
 import { arrivalVfxSourcesForBiome } from './planetArrivalVfxArt';
 import { ARRIVAL_POD_ART } from './planetArrivalPodArt';
 import { normalizePlanetInsertionPlan, shipSupportsSurfaceInsertion, type PlanetInsertionPlan } from './planetInsertion';
@@ -240,10 +240,18 @@ const PLANET_ARRIVAL_RUNTIME_ART = {
 export function planetArrivalAssets(state: PlanetArrivalState) {
   const destination = planetArrivalDestination(state.missionId);
   if (!destination || destination.body.id !== state.destinationId) return null;
+  const descentArt: { podRear?: string; shipDescent?: string } = {};
+  if (state.insertion?.method !== 'ship') {
+    descentArt.podRear = '/game/planet-arrival/pod-flight-rear-v2.webp';
+  } else if (!state.insertion.shipCloak && ARRIVAL_DESCENT_HEADINGS[state.personalShipId] !== undefined) {
+    descentArt.shipDescent = `/game/planet-arrival/v200/descents/${state.personalShipId}.webp`;
+  }
   return {
     ...PLANET_ARRIVAL_RUNTIME_ART,
     ...arrivalVfxSourcesForBiome(state.biomeId),
     impactDust: arrivalImpactArtForBiome(state.biomeId).path,
+    orbitalHorizon: `/game/planet-arrival/v200/horizons/${destination.mission.biome}.webp`,
+    ...descentArt,
     carrier: shipProfileAssetPath(state.personalShipId),
     planet: galaxyBodyVisualPath(destination.body),
     ground: backgroundPathForBiome(destination.mission.biome),

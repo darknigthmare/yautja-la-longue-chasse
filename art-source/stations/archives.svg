@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><linearGradient id="metal" x2=".64" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#feecad"/><stop offset=".28" stop-color="#c69f64"/><stop offset=".52" stop-color="#856239"/><stop offset=".73" stop-color="#e2bf83"/><stop offset="1" stop-color="#7c5437"/></linearGradient></defs>
+<path transform="translate(0 4)" d="M19 47 38 30 62 35 86 24 109 31 106 79 88 96 66 101 41 95 22 101Z M32 50 41 43 56 46 56 82 43 76 31 80Z M72 47 89 37 98 39 94 72 85 82 71 87Z" fill="#32271d" stroke="#221a14" stroke-width="3" stroke-linejoin="bevel"/>
+<path d="M19 47 38 30 62 35 86 24 109 31 106 79 88 96 66 101 41 95 22 101Z M32 50 41 43 56 46 56 82 43 76 31 80Z M72 47 89 37 98 39 94 72 85 82 71 87Z" fill="url(#metal)" fill-rule="evenodd" stroke="#eed3a2" stroke-width="1.5" stroke-linejoin="bevel"/>
+<path d="M37 55 47 53 M37 64 47 63 M77 52 89 46 M77 62 84 59 M77 72 86 66 M63 44 63 87" fill="none" stroke="#50341e" stroke-width="2.6" stroke-linejoin="bevel"/>
+<path d="M26 107 41 103 58 106 64 111 41 109 26 114Z" fill="#f45a3b" stroke="#75281c" stroke-width="1.8"/>
+</svg>

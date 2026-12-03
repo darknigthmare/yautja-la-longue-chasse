@@ -1,3 +1,5 @@
+import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
+import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import {
   HONOR_RANK_THRESHOLDS_V166,
@@ -6,7 +8,7 @@ import {
   resolveAcquiredRankV166,
 } from "./systems/honorProgressionV166";
 import { applyCampaignCoopGuestReward, projectCampaignCoopGuestReward, type CampaignCoopGuestReward, type CommittedCampaignCoopHunt } from "./systems/campaignCoopRewards";
-import { honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
+import { hasEarthGiftHonorReceipt, honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
 import { inspectMobilityLedger } from "./systems/mobility/ledger";
 import { isFutureResidenceV149, normalizeResidenceV149 } from "./systems/residenceV149";
 import { isFutureResidenceLifeV150, normalizeResidenceLifeV150 } from "./systems/residenceLifeV150";
@@ -81,6 +83,7 @@ import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
+import { earthPackInfraction, PACK_SITES } from "./systems/earthPackOuting";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
   inspectEarthOkavangoV171 } from "./systems/earthOkavangoV171";
 import { shipReceiptV161 } from "./systems/shipReceiptV161";
@@ -133,6 +136,7 @@ import {
 import { ENEMY_V7_DEFINITIONS } from "./enemyRosterV7";
 import { normalizeHunterArmorPlateStyles } from "./hunterArmorAppearance";
 import { normalizeHunterExtrasV180 } from "./hunterCustomizationV180";
+import { normalizeAssembliesV188 } from "./hunterAssembliesV188";
 import { normalizeHunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
@@ -252,6 +256,7 @@ const HUNTER_ARMOR_STYLE_IDS = [
   "feral",
 ] as const;
 const BIOMASK_IDS = [
+  ...EQUIPPABLE_BIOMASK_EDITIONS.map(edition => edition.key),
   "jungle",
   "city",
   "elder",
@@ -783,6 +788,9 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if(morphologyProfileV185)appearance.morphologyProfileIdV185=morphologyProfileV185;
   const officialSelectionsV181 = normalizeOfficialSelectionsV181(source.officialSelectionsV181);
   if (officialSelectionsV181) appearance.officialSelectionsV181 = officialSelectionsV181;
+  // V188: structural normalisation only; unlock conditions are checked by the forge.
+  const assembliesV188 = normalizeAssembliesV188(source.assembliesV188);
+  if (assembliesV188) appearance.assembliesV188 = assembliesV188;
   // V146 fields are written only when present, so older appearances keep
   // their exact shape (and their bytes) after normalisation.
   const armorPlateStyles = normalizeHunterArmorPlateStyles(source.armorPlateStyles);
@@ -831,7 +839,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
       appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
       appearance.phgBodyReferenceIdV177 !== undefined ||
-      (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined)) appearance.presetId = "custom";
+      (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }
 
   return appearance;
@@ -2534,6 +2542,9 @@ function persistCampaign(
   if (!replaceExisting) {
     const earth = requested.earthV171;
     const lastEarthOrder = earth?.orders.at(-1);
+    if (previous && earth && lastEarthOrder?.kind === "window-emergency" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1) {
+      snapshot = { ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, previous.profile.honor - EARTH_EMERGENCY_HONOR) } };
+    }
     if (previous && earth && lastEarthOrder?.kind === "field-argos" &&
         (lastEarthOrder.action.kind === "tick" || lastEarthOrder.action.kind === "exit") &&
         earth.orders.length !== previous.earthV171?.orders.length) {
@@ -2544,7 +2555,18 @@ function persistCampaign(
         ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, snapshot.profile.honor - honorLoss) },
       };
     }
+    if (previous && earth && lastEarthOrder?.kind === "field-act" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1) {
+      const lastDeparture = earth.orders.findLast(order => order.kind === "field-prepare");
+      if (lastDeparture?.kind === "field-prepare" && PACK_SITES.some(site => site.id === lastDeparture.contractId)) {
+        const journal = inspectEarthOkavangoV171(earth, requested.createdAt).view.field;
+        const evidence = !journal.active && earthPackInfraction(journal.last, requested.updatedAt);
+        const accusation = evidence && recordInfractionV147(snapshot.tribunalV147, evidence);
+        if (accusation) snapshot = { ...snapshot, tribunalV147: accusation.tribunal };
+      }
+    }
     snapshot = settleHonorSourcesV169(snapshot, previous);
+    if (previous && earth && lastEarthOrder?.kind === "field-gift" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1 &&
+        !hasEarthGiftHonorReceipt(snapshot.honorSourcesV169, lastEarthOrder.gift)) return failed("save-conflict", previous);
   }
   if (coopReward) {
     // Award only against the current, already persisted guest campaign.

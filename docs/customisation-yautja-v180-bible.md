@@ -301,3 +301,51 @@ Voir la [bible V185](customisation-yautja-v185-neca-morphologie.md) : **17 profi
 ## V186 — nouvelles figurines à ne pas transformer en espèces
 
 [Suite V186](customisation-yautja-v186-anatomie-qa.md) : Wasp (fan-film repris par NECA) et Armored Lost (nouvelle armure d'un membre de la Lost Tribe). Avec **19 profils de morphologie**, **406 références de pièces** et **260 tâches d'angles**, aucune de ces nouveautés ne représente un corps 1:1 terminé. Un commutateur de comparaison des corpulences utilise une légère échelle des cutouts V3 existants, sans toucher aux hitboxes ni aux sprites sauvegardés.
+
+## V187 — vues en jeu, interchangeabilité et parité PHG
+
+La [bible V187](customisation-yautja-v187-vues-interchangeabilite.md) fixe **12 vues canoniques** (profils, face, dos réel, trois-quarts avant/arrière, dessus RTS, plongée 2.5D du vaisseau, portraits et gros plans), le **contrat d'interchangeabilité** de chaque pièce (arborescence, manifeste `piece.json`, calques `far/base/near/fx/shadow`, masque de zones RGBA primary/secondary/accent/emissive), l'**ordre des calques par vue** et une **matrice 26 familles V177 × vues** avec les pièces asymétriques G/D. Le suivi est dans [`Yautja_PHG_Personnalisation_Audit_Production_V138.xlsx`](production/Yautja_PHG_Personnalisation_Audit_Production_V138.xlsx). Aucun sprite n'est livré par ce lot.
+
+## V188 — pièces composées et recheck PHG
+
+La [bible V188](customisation-yautja-v188-pieces-composees.md) découpe le plasmacaster (socle, 1–3 articulations, 1–4 segments de canon), les wristblades (boîtier + 1–4 lames animées), le backpack ouvrable et son matériel, les accroches conditionnelles du biomask, l'équipement de ceinture, le tri-laser coloré et les couleurs séparées des dreads et de leurs ornements. Elle contient aussi le recheck du contenu PHG (manques : teintes d'armure et d'arme par DLC, trophées animaux).
+
+## V189 — relevé PHG et contenu hors PHG
+
+La [bible V189](customisation-yautja-v189-hors-phg-paliers.md) ajoute 10 cosmétiques PHG sourcés manquants (teintes Crimson, Sage, Platinum, Golden, shader Obsidian, crânes de lynx, coyote et loup) et 55 personnages hors PHG classés en trois paliers : films, jeux vidéo, comics et figurines NECA/Kenner.
+
+## V190 — Lot 1 films pièce par pièce
+
+La [bible V190](customisation-yautja-v190-films-pieces.md) croise les 35 Yautja des 9 films (principaux, secondaires et tertiaires) avec les 26 familles et liste 64 armes et 38 figurines de référence. 155 cases sont documentées par source ; le reste est à relever sur images ou figurines.
+
+## V191 — Lot 2a jeux vidéo d'avant 2000
+
+La [bible V191](customisation-yautja-v191-jeux-avant-2000.md) couvre les 10 jeux Predator/AvP sortis avant 2000 (15 Yautja, dont 6 jouables), avec pièces, armes, palettes régionales et figurines NECA Arcade.
+
+## V192–V193 — Lot 2b jeux 2000–2009 et relevé par figurines
+
+La [bible V192–V193](customisation-yautja-v192-jeux-2000-2009-et-releve.md) couvre 8 jeux (20 Yautja/unités, dont les 6 costumes officiels de Scarface) et ajoute un relevé des cases à vérifier à partir des fiches produits NECA.
+
+## V194 — Recheck jeux et lot 2c (2010 → aujourd'hui)
+
+La [bible V194](customisation-yautja-v194-recheck-et-jeux-2010.md) ajoute les 4 classes multijoueur d'AvP2, 8 jeux oubliés (mobiles, annulés, web) et couvre les jeux de 2010 à aujourd'hui hors PHG (AvP 2010 et ses 8 skins, Predators mobile, AvP Evolution, CoD, MKX, Wildlands, Fortnite).
+
+## V195 — Lot 3 figurines et comics
+
+La [bible V195](customisation-yautja-v195-figurines-comics.md) recense les figurines NECA (séries 1–18, Ultimates, AVPR, 1/4), la gamme Kenner et 28 comics ; 63 figurines renvoient à des personnages déjà inventoriés, 40 personnages nouveaux sont déclinés sur les 26 familles.
+
+## V196 — Vérifications, comics, autres fabricants et forge
+
+La [bible V196](customisation-yautja-v196-verifications-comics-fabricants-forge.md) réduit les figurines à vérifier de 15 à 2, relève 48 Yautja de comics, ajoute 52 références Hot Toys, Hiya, McFarlane, Prime 1 et Sideshow, et branche les pièces composées V188 dans la sauvegarde et la forge.
+
+## V197 — Vérification, verrous, comics, designs abandonnés
+
+La [bible V197](customisation-yautja-v197-verification-comics-concepts.md) consigne la vérification technique (tsc, build, tests, navigateur), les verrous de la forge liés à la progression, le recheck films/jeux, 46 Yautja de comics pièce par pièce, 14 designs abandonnés et 8 concepts de fans (inspiration uniquement).
+
+## V198 — Comics relus et établi diégétique
+
+La [bible V198](customisation-yautja-v198-comics-relus-etabli-diegetique.md) consigne la relecture des comics (190 cases documentées) et la refonte de l'atelier en « Établi du clan » à tiroirs, bulles d'aide et sous-sections.
+
+## V199 — Lexique lore, clan d’origine et points restants
+
+La [bible V199](customisation-yautja-v199-lore-clan-points-restants.md) consigne le lexique lore, le clan d’origine (plaque/bandeau de crête), la vérification des 12 entrées V189, les catégories PHG hors corps et l’état des tâches artistiques.

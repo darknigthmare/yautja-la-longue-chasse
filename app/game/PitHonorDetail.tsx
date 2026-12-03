@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import type { PitRewardSlotV1 } from "./systems/pitContentAccessV1";
 import { buildPitHonorGalleryDetailV1, type PitHonorRouteRequestV1 } from "./systems/pitHonorGalleryV1";
+import PitHonorStamp from "./PitHonorStamp";
 import styles from "./PitHonorsPanel.module.css";
 
 interface Props {
@@ -54,7 +55,10 @@ export default function PitHonorDetail({ slot, onClose, onOpenPit }: Props) {
       <div><p className={styles.eyebrow}>REGISTRE DES DISTINCTIONS</p><h2 id={titleId} ref={headingRef} tabIndex={-1}>{access.label}</h2></div>
       <button type="button" onClick={onClose} aria-label="Fermer la fiche de distinction">Fermer</button>
     </header>
-    <p id={statusId} className={styles.detailStatus} data-pit-honor-detail-status>{access.statusLabel}</p>
+    <div className={styles.detailMark}>
+      <PitHonorStamp access={access} />
+      <p id={statusId} className={styles.detailStatus} data-pit-honor-detail-status>{access.statusLabel}</p>
+    </div>
     {detail ? <>
       <p>{honor.description}</p>
       <dl className={styles.detailFacts}>

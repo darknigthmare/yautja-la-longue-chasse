@@ -54,7 +54,7 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
           }}>Partir pour le monde-ruche</button></div>
         : <ul data-black-god-locked>{access.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>}
     </>}
-    {!future && !victory && run && <div data-black-god-phase={run.phase}>
+    {!future && !victory && run && <div data-black-god-phase={run.phase} className={run.phase === "arene" ? styles.livingArenaSignal : undefined}>
       <p>{phase ? <strong>{phase.label}</strong> : null} · blessures {run.wounds} / {BLACK_GOD_MAX_WOUNDS_V162} · tentative {run.attempt}</p>
       {phase && <p className={styles.note}>Bible : {phase.bible}</p>}
       {run.phase === "ancienne" && <p data-black-god-attack={blackGodCurrentAttackV162(run)}>{BLACK_GOD_ATTACK_LABELS_V162[blackGodCurrentAttackV162(run)]}.</p>}

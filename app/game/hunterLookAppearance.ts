@@ -15,6 +15,7 @@ export type HunterLookField =
   | "backpackIdV180"
   | "backArmorIdV180"
   | "cyberneticsV180"
+  | "assembliesV188"
   | "dreadStyleId"
   | "dreadTintId"
   | "skinId"

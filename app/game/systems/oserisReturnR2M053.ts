@@ -81,6 +81,20 @@ const FIELDS: Partial<Record<OserisReturnOrder, OserisReturnPlace>> = {
   'place-markers': 'trench', 'cross-river': 'east', 'climb-bank': 'ladder', 'follow-canopy': 'canopy',
   'descend-east': 'east', return: 'east',
 };
+/** Sample only the positions the archived orders actually reached after comparison. */
+export function oserisSurveyTrail(orders: readonly OserisReturnOrder[]) {
+  const first = orders.indexOf('compare');
+  const points: { x: number; y: number }[] = [];
+  if (first < 0) return points;
+  for (const order of orders.slice(first)) {
+    const place = FIELDS[order];
+    if (!place) continue;
+    const point = PLACES[place];
+    const last = points.at(-1);
+    if (point.x !== last?.x || point.y !== last?.y) points.push({ x: point.x, y: point.y });
+  }
+  return points;
+}
 const NOTES: Partial<Record<OserisReturnOrder, string>> = {
   land: 'L’ancien camp de Vey est vide. Depuis les dernières pluies, la tranchée ne se vide plus entre les crues.',
   approach: 'Le trajet bas du premier relevé passe sous l’eau. La couronne est reste au-dessus du courant.',

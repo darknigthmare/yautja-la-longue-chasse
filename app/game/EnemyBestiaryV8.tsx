@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from "react";
 import {
+  ECOLOGY_V8_BOSS_ENEMY_IDS,
   ECOLOGY_V8_CATEGORIES,
   ECOLOGY_V8_PLANETS,
   ecologyV8ForPlanet,
@@ -11,6 +12,7 @@ import {
   type EcologyV8Distribution,
   type EcologyV8PlanetId,
 } from "./ecologyV8";
+import { HydraHeadArchive } from "./HydraHeadArchive";
 import EnemyTrophyPreview from "./EnemyTrophyPreview";
 import YautjaTranslationV67 from "./YautjaTranslationV67";
 import HomeworldFaunaCatalogueV77 from "./HomeworldFaunaCatalogueV77";
@@ -215,6 +217,7 @@ export default function EnemyBestiaryV8({
                   </div>
                   <h3><YautjaTranslationV67 text={enemy.name} /></h3>
                   <p>{enemy.behavior}</p>
+                  {enemy.id === ECOLOGY_V8_BOSS_ENEMY_IDS["swamp-hydra"] && <HydraHeadArchive />}
                   <EnemyTrophyPreview
                     enemyId={enemy.id}
                     consumer="enemy-bestiary-v8"
