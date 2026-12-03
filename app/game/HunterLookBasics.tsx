@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { TrainingPortraitV214 } from "./TrainingBodyChoiceV214";
 import { applyHunterLookChoice, hunterLookToneOverridden, type HunterLookField } from "./hunterLookAppearance";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, MASK_OPTIONS,
@@ -27,6 +28,7 @@ interface LookOption<Id> {
 
 interface HunterLookBasicsProps {
   appearance: HunterAppearance;
+  trainingPreview?: boolean;
   skinOptions: readonly LookOption<HunterAppearance["skinId"]>[];
   onChange: (appearance: HunterAppearance, field: HunterLookField) => void;
   armorName?: string;
@@ -96,7 +98,7 @@ function Hint({ children, label = "Aide" }: { children: ReactNode; label?: strin
 }
 
 export default function HunterLookBasics({
-  appearance, skinOptions, onChange, armorName, disabled = false, assemblyProgressV188,
+  appearance, trainingPreview = false, skinOptions, onChange, armorName, disabled = false, assemblyProgressV188,
   onInspectFace, onInspectRear, editorLinks,
 }: HunterLookBasicsProps) {
   const headingId = useId();
@@ -180,6 +182,7 @@ export default function HunterLookBasics({
       </nav>
       <div className={styles.drawerHost}>
         {panel("body", "Anatomie et corpulence", <>
+          {trainingPreview && <TrainingPortraitV214 appearance={appearance} />}
           <LookSelect label="Gabarit anatomique" value={appearance.bodyMorphId}
             options={HUNTER_LINEAGE_OPTIONS_V180}
             onSelect={value => choose("bodyMorphId", value)} />

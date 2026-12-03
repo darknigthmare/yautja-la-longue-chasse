@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { medicompPhase } from "./campaignInstrumentsV210";
-import { YOUTH_ART_MANIFEST } from "./youthArtManifest";
+import { trainingYouthArtV214 } from "./trainingActorArtV214";
+import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
 import { drawYouthScene, drawYouthDemonstration, getYouthDemonstration, loadYouthArt, youthActorPose, youthActorSupport, type YouthArtBank } from "./youthTrainingRendering";
 import { youthActionUnavailableReason, youthGamepadHelp } from "./youthTrainingHelp";
 import { controlActionShortcut } from "./controlBindingLabels";
@@ -18,6 +19,7 @@ import { isYouthPatrolPhase, YOUTH_PATROL_HOLD_TICKS, youthPatrolAssessment } fr
 import YautjaTranslationV67 from "./YautjaTranslationV67";
 
 export interface YouthTrainingScreenProps {
+  trainingKey?: TrainingArchetypeKeyV214;
   checkpoint?: unknown; bindings: ControlBindings; reducedMotion?: boolean; soundEnabled?: boolean;
   masterVolume?: number; effectsVolume?: number; persistenceError?: string | null; externallyPaused?: boolean;
   onCheckpoint(state: YouthState): boolean;
@@ -94,10 +96,10 @@ export default function YouthTrainingScreen(props: YouthTrainingScreenProps) {
   useEffect(() => { audioRef.current?.setMix({ master: props.masterVolume ?? 1, effects: props.effectsVolume ?? 1, music: 0, muted: props.soundEnabled === false || effectivePaused }); }, [props.masterVolume, props.effectsVolume, props.soundEnabled, effectivePaused]);
   useEffect(() => {
     let active = true;
-    loadYouthArt(YOUTH_ART_MANIFEST).then(result => { if (active) { setBank(result); setArtError(""); requestAnimationFrame(() => { if (mountedRef.current && !pausedRef.current && !latestRef.current.externallyPaused) canvasRef.current?.focus(); }); } })
+    loadYouthArt(trainingYouthArtV214(props.trainingKey)).then(result => { if (active) { setBank(result); setArtError(""); requestAnimationFrame(() => { if (mountedRef.current && !pausedRef.current && !latestRef.current.externallyPaused) canvasRef.current?.focus(); }); } })
       .catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Les images de la formation sont indisponibles."); } });
     return () => { active = false; };
-  }, [loadAttempt]);
+  }, [loadAttempt, props.trainingKey]);
   useEffect(() => { if (effectivePaused) { clearInput(); if (!props.externallyPaused) panelRef.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus(); } }, [effectivePaused, props.externallyPaused, clearInput]);
   useEffect(() => { if (!props.externallyPaused) return; const frame = requestAnimationFrame(() => { clearInput(); if (!pendingRef.current) checkpoint(); }); return () => cancelAnimationFrame(frame); }, [props.externallyPaused, clearInput, checkpoint]);
   useEffect(() => {
