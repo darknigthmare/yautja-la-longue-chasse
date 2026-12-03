@@ -1,13 +1,24 @@
+import { useId } from "react";
 import { getPitDlcPack } from "./systems/pitDlcCatalogue";
+import atlas from "./data/pitDlcSilhouetteAtlas.json";
 import styles from "./PitSelectionFlow.module.css";
 
-/** Core artwork: this placeholder never loads an image belonging to an absent pack. */
+const cells = new Map(atlas.fighters.map((id, index) => [id, index]));
+
+/** The selection can render each locked pose using only core artwork. */
 export default function PitDlcSilhouette({ fighterId, stage = false }: { fighterId?: string; stage?: boolean }) {
   const human = fighterId && getPitDlcPack(fighterId)?.silhouetteKind === "human";
+  const index = !stage && fighterId ? cells.get(fighterId) : undefined;
+  const clipId = useId();
+  const x = index === undefined ? 0 : index % atlas.columns * atlas.cellWidth;
+  const y = index === undefined ? 0 : Math.floor(index / atlas.columns) * atlas.cellHeight;
   return <span className={styles.dlcSilhouette} data-pit-dlc-silhouette={stage ? "stage" : human ? "human" : "yautja"} aria-hidden="true">
     {stage ? <svg viewBox="0 0 240 135" focusable="false">
       <path d="M0 106 31 78 48 90 68 49 91 80 117 47 137 69 161 30 181 77 204 56 240 106V135H0Z" />
       <path d="M40 103V73H58V103M191 102V70H208V102M98 100V65H140V100" />
+    </svg> : index !== undefined ? <svg viewBox={`${x} ${y} ${atlas.cellWidth} ${atlas.cellHeight}`} data-pit-dlc-pose={fighterId} focusable="false">
+      <defs><clipPath id={clipId}><rect x={x} y={y} width={atlas.cellWidth} height={atlas.cellHeight} /></clipPath></defs>
+      <image clipPath={`url(#${clipId})`} href="/game/interface/the-pit/silhouettes.webp" width={atlas.columns * atlas.cellWidth} height={atlas.rows * atlas.cellHeight} />
     </svg> : human ? <svg viewBox="0 0 120 170" focusable="false">
       <path d="M49 18Q61 8 73 21L70 39 64 46 68 52 84 58 89 82 112 79 115 90 89 96 77 82 72 108 85 151 80 162 66 161 55 122 46 144 48 161H29L29 147 40 108 36 79 26 108 14 103 26 63 45 52 52 46 45 38Z" />
       <path d="M101 75H116V81H101Z" />

@@ -18,6 +18,10 @@ Chaque pack V43 comprend un panorama partagé par deux secteurs voisins et trois
 2. Copie chaque dossier `pit-…` souhaité, avec son `manifest.json` et son sous-dossier `assets`, dans `DLC/ThePIT/` à côté de l’exécutable. Crée ces deux répertoires si nécessaire. Pour un premier duel, installe par exemple `pit-jungle-hunter` et `pit-city-hunter`.
 3. Dans la sélection de THE PIT, choisis **Actualiser les packs**. Pour jouer un défi de boss, installe le boss et un combattant jouable. Pour retirer un pack, déplace son dossier hors de `DLC/ThePIT/` et actualise la sélection. Si le dossier manque ou échoue au contrôle, le personnage et les secteurs propres au pack apparaissent en silhouette et leur sélection est bloquée. Un lieu d’extension partagé reste accessible tant qu’au moins un pack associé est installé. Les huit arènes de base restent accessibles.
 
+Les 201 silhouettes sont dérivées des poses de référence des combattants et fournies avec le jeu de base. Voici la même sélection après avoir retiré le seul dossier Jungle Hunter.
+
+![Dans le sélecteur, Jungle Hunter passe du portrait à sa silhouette noire. City Hunter reste disponible.](selection-avec-et-sans-pack.webp)
+
 Le chemin complet d’un manifeste installé ressemble à `DLC/ThePIT/pit-wolf/manifest.json`. Si le pack reste verrouillé, vérifie ce chemin et recopie le dossier entier. Le catalogue contrôle la taille et l’empreinte des fichiers.
 
 Le mode **Chasse coordonnée** reprend l’exhibition en équipe de la branche de personnalisation. Installe les quatre packs Tracker, Falconer, Scar et Celtic. Le jeu vérifie les deux combattants actifs et les deux réserves à l’ouverture du mode et au lancement du combat.
@@ -78,9 +82,10 @@ Depuis un checkout du dépôt qui contient les portraits de sélection, exécute
 
 ```sh
 node scripts/prepare-pit-roster-packs.mjs
+node scripts/prepare-pit-dlc-silhouettes.mjs
 node scripts/prepare-pit-dlc-web.mjs
 node scripts/prepare-pit-roster-packs.mjs --check
 node --test tests/pit-dlc-roster-coverage.test.mjs
 ```
 
-La première commande relit les registres utilisés par le sélecteur. La deuxième contrôle les fichiers installés et publie leur état pour la version web. Sur PC, le jeu contrôle directement les dossiers présents à côté de l’exécutable.
+La première commande relit les registres utilisés par le sélecteur. La deuxième reconstruit les silhouettes depuis les poses de référence. La troisième contrôle les fichiers installés et publie leur état pour la version web. Sur PC, le jeu contrôle directement les dossiers présents à côté de l’exécutable.

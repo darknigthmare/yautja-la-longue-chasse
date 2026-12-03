@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
+import ts from "typescript";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 const q = homeworldSceneSsrV78();
 const {
@@ -155,4 +158,82 @@ test("actual point-blank strikes build the shared meter on hit and on block, cap
     assert.equal(r.sides[1].meter, 50);
     assert.notEqual(r.combat.fighters[0].traque, r.sides[0].meter);
   }
+});
+
+test("the team lobby requires both reserves and scans again before a loaded round starts", async () => {
+  // Run the component's own loader and launch callback, as in the solo UI guard tests.
+  const source = await readFile(new URL("../app/game/PitTeamArenaV209.tsx", import.meta.url), "utf8");
+  const tree = ts.createSourceFile("PitTeamArenaV209.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const functions = new Map();
+  let rosterDeclaration;
+  function visit(node) {
+    if (ts.isFunctionDeclaration(node) && node.name) functions.set(node.name.text, node);
+    if (ts.isVariableDeclaration(node) && node.name.getText(tree) === "teamFighters") rosterDeclaration = node;
+    ts.forEachChild(node, visit);
+  }
+  visit(tree);
+  const model = q.load("app/game/systems/pitTeamV209.ts");
+  const runtime = q.load("app/game/systems/pitDlcRuntime.ts");
+  const { PIT_ARENA } = q.load("app/game/systems/pitCombat.ts");
+  const ids = model.PIT_TEAM_PAIRS.flat().map(id => "pit-" + id);
+  const installation = new Map(ids.map(id => [id, "installed"]));
+  let scans = 0;
+  async function fetchInstalled(url) {
+    if (url.endsWith("/status.json")) {
+      scans++;
+      return Response.json({ schemaVersion: 1, packs: [...installation].map(([id, status]) => ({id, status})) });
+    }
+    const id = url.split("/").at(-2);
+    assert.ok(ids.includes(id) && url.endsWith("/manifest.json"), url);
+    return new Response(await readFile(new URL("../public/game/dlc/the-pit/" + id + "/manifest.json", import.meta.url)));
+  }
+
+  let artLoads = 0;
+  let error, running = false, currentRound;
+  const controller = new AbortController();
+  const env = {
+    PIT_TEAM_PAIRS: model.PIT_TEAM_PAIRS, PIT_ARENA, controller, options: { signal: controller.signal },
+    refreshPitDlc: () => runtime.refreshPitDlc(fetchInstalled), getPitDlcBlockReason: runtime.getPitDlcBlockReason,
+    createPitTeamRound: model.createPitTeamRound, pair: 0, reverse: false, profile: "hybrid",
+    activeLoad: {current: controller}, pendingStart: {current: false}, refs: {current: {}}, art: null,
+    loadPitCombatBitmapArt: async () => { artLoads++; return {}; },
+    loadPitArenaArt: async () => ({}), loadPitCompanionArt: async () => ({}), loadPitFalconerDroneArt: async () => ({}),
+    getPitCombatBitmapFighterArtStatus: () => "sprite-sheet-animation",
+    setArt: value => { env.art = value; }, setError: value => { error = value; },
+    clear() {}, setCheckingStart() {}, setPaused() {}, setSnap: value => { currentRound = value; },
+    setRun: value => { running = value; },
+  };
+  assert.ok(rosterDeclaration, "component declares the fighters for both teams");
+  const declarations = ["checkTeamPacks", "load", "launch"].map(name => {
+    assert.ok(functions.has(name), "missing team callback " + name);
+    return functions.get(name).getText(tree);
+  });
+  const js = ts.transpileModule("const " + rosterDeclaration.getText(tree) + ";\n" + declarations.join("\n"), {
+    compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None},
+  }).outputText;
+  const { load, launch } = runInNewContext(js + "\n;({ load, launch })", env);
+
+  installation.set("pit-falconer", "missing");
+  await load();
+  assert.match(error, /Falconer/);
+  assert.equal(artLoads, 0, "the player's missing reserve blocks art and team selection");
+
+  installation.set("pit-falconer", "installed");
+  await load();
+  assert.ok(env.art);
+  installation.set("pit-celtic", "invalid");
+  await launch();
+  assert.equal(scans, 3, "launch rescan follows both lobby scans");
+  assert.match(error, /Celtic/);
+  assert.equal(env.art, null);
+  assert.equal(running, false, "the opponent's invalid reserve blocks the round");
+  assert.equal(currentRound, undefined);
+
+  installation.set("pit-celtic", "installed");
+  await load();
+  await launch();
+  assert.equal(scans, 5);
+  assert.equal(running, true);
+  assert.equal(currentRound.sides[0].reserve.definitionId, "falconer");
+  assert.equal(currentRound.sides[1].reserve.definitionId, "celtic");
 });
