@@ -20,15 +20,15 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      SOURCE_COMMIT: de221c8c9327917024a0ca1f4ba4fad31f2ea0f4
-      ASSET_RACCORDS_SOURCE_COMMIT: de221c8c9327917024a0ca1f4ba4fad31f2ea0f4
-      ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: de221c8c9327917024a0ca1f4ba4fad31f2ea0f4
+      SOURCE_COMMIT: 65ab55766b7d9a8a1338c8f6a9c1a4f67c196717
+      ASSET_RACCORDS_SOURCE_COMMIT: 65ab55766b7d9a8a1338c8f6a9c1a4f67c196717
+      ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 65ab55766b7d9a8a1338c8f6a9c1a4f67c196717
       ASSET_RACCORDS_QA_OUTPUT: outputs/qa-tail-assets-20261203
     steps:
       - name: Checkout the immutable QA resolver child of C6
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: de221c8c9327917024a0ca1f4ba4fad31f2ea0f4
+          ref: 65ab55766b7d9a8a1338c8f6a9c1a4f67c196717
           persist-credentials: false
           fetch-depth: 3
           filter: blob:none
@@ -46,6 +46,10 @@ jobs:
             /.github/workflows/
             /docs/
             /public/**/manifest.json
+            /public/game/customisation/biomasks/rig-heads/classic-reference.webp
+            /public/game/interface/v200/wheel.webp
+            /public/game/interface/v200/actions/examiner.webp
+            /public/game/interface/v200/actions/suivre.webp
             /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
             /production/RUNTIME_REPLACEMENTS_20261203.json
       - name: Node 22
@@ -63,7 +67,7 @@ jobs:
           import path from 'node:path';
           import {createHash} from 'node:crypto';
           const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim();
-          const sourceCommit='de221c8c9327917024a0ca1f4ba4fad31f2ea0f4',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866',pins=[{"path":"scripts/qa-asset-raccords-browser-20261120.mjs","gitBlob":"7901eb72427b463206dd456a8915523cefc52b51"},{"path":"tests/browser/asset-raccords-20261120.fixture.jsx","gitBlob":"947671caa5720eb5678d0b9d995667e211fab8dd"},{"path":"scripts/materialize-bible-runtime-20261203.mjs","gitBlob":"80c9afec1a620eafa771f88e5c2dbb6be1368f79"},{"path":"scripts/materialize-current-prop-catalogue-20261203.mjs","gitBlob":"4cc20342232aa0ebfc8feeb4bc1459f882724137"},{"path":".github/workflows/assets-raccords-20261120.yml","gitBlob":"0b077623f65d0c6c3b0e66b0bf19848fa1d8b11e"},{"path":"package.json","gitBlob":"b5789accd6653ae29e99de72d4bedf21c06b6c23"},{"path":"package-lock.json","gitBlob":"8f8c0d8c4c6baf7004593dec0536d85f03da6f3e"}];
+          const sourceCommit='65ab55766b7d9a8a1338c8f6a9c1a4f67c196717',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866',pins=[{"path":"scripts/qa-asset-raccords-browser-20261120.mjs","gitBlob":"7901eb72427b463206dd456a8915523cefc52b51"},{"path":"tests/browser/asset-raccords-20261120.fixture.jsx","gitBlob":"947671caa5720eb5678d0b9d995667e211fab8dd"},{"path":"scripts/materialize-bible-runtime-20261203.mjs","gitBlob":"80c9afec1a620eafa771f88e5c2dbb6be1368f79"},{"path":"scripts/materialize-current-prop-catalogue-20261203.mjs","gitBlob":"4cc20342232aa0ebfc8feeb4bc1459f882724137"},{"path":".github/workflows/assets-raccords-20261120.yml","gitBlob":"f8a3ce52cb718fcee01b83eb0390ffda00ec47a4"},{"path":"package.json","gitBlob":"b5789accd6653ae29e99de72d4bedf21c06b6c23"},{"path":"package-lock.json","gitBlob":"8f8c0d8c4c6baf7004593dec0536d85f03da6f3e"}];
           assert.equal(git(['rev-parse','HEAD']),sourceCommit);
           assert.equal(git(['rev-parse','HEAD:app']),sourceAppTree);
           const inputs=pins.map(pin=>{
@@ -138,7 +142,7 @@ jobs:
           import fs from 'node:fs';
           import path from 'node:path';
           import {createHash} from 'node:crypto';
-          const directory='outputs/qa-tail-assets-20261203',sourceCommit='de221c8c9327917024a0ca1f4ba4fad31f2ea0f4',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866';
+          const directory='outputs/qa-tail-assets-20261203',sourceCommit='65ab55766b7d9a8a1338c8f6a9c1a4f67c196717',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866';
           const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
           const raw=fs.readFileSync(directory+'/report.json');
           assert(raw.length>0&&raw.length<=32*1024*1024,'The original report must remain a bounded artifact');
@@ -242,7 +246,7 @@ jobs:
           import {createHash} from 'node:crypto';
           const source=JSON.parse(fs.readFileSync('outputs/qa-tail-assets-20261203/source.json','utf8'));
           const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
-          assert.equal(git(['rev-parse','HEAD']),'de221c8c9327917024a0ca1f4ba4fad31f2ea0f4');
+          assert.equal(git(['rev-parse','HEAD']),'65ab55766b7d9a8a1338c8f6a9c1a4f67c196717');
           assert.equal(git(['rev-parse','HEAD:app']),'b288ee4d1a5a518a14051cedd24914e10f027866');
           for(const pin of source.inputs){
            const stat=fs.lstatSync(pin.path);assert(stat.isFile()&&!stat.isSymbolicLink());
