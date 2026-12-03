@@ -1,0 +1,249 @@
+{
+  "schema": "yautja.historical-art-document-preimages.v1",
+  "currentCommit": "0c0dacd3014fa917122a635607aa65b99505d105",
+  "currentAppTree": "d335cf7515eb835b52b15cd66a17a4440488d7ba",
+  "archivedCommit": "fc4252e3e50535ec1b7e3b7470c42d29dea51568",
+  "snapshots": [
+    {
+      "path": "production/p0-sprites-20261113/suivi/source-protection.json",
+      "gitBlob": "aaa25ba4cd6479d6b460965c049683b6b0e2cd3e"
+    },
+    {
+      "path": "production/p0-fidelity-20261113/suivi/source-protection.json",
+      "gitBlob": "880e8ee714679a827c59017f19b859eafcdc9e96"
+    },
+    {
+      "path": "production/biomasks-20261113/suivi/source-protection.json",
+      "gitBlob": "af93da4c6615f28346649fce21cd621e8eaae6f0"
+    },
+    {
+      "path": "production/biomasks-primary-20261113/suivi/source-protection.json",
+      "gitBlob": "f94f14ee0f3e645756154aa7ee5dbde8aab66689"
+    },
+    {
+      "path": "production/biomasks-dual-20261113/suivi/source-protection.json",
+      "gitBlob": "35338dbeb86f9e33053e6e04254787389aaa0ace"
+    },
+    {
+      "path": "production/biomasks-expansion-20261113/suivi/source-protection.json",
+      "gitBlob": "2f13499a5d8387555b5c2e98b1959674561a1088"
+    },
+    {
+      "path": "production/biomasks-neutral-20261113/suivi/source-protection.json",
+      "gitBlob": "34fa746dfb46b5839f2577c42de0fe3bb1b41219"
+    },
+    {
+      "path": "production/biomasks-lots40-20261113/suivi/source-protection.json",
+      "gitBlob": "ab4d62edd1306169598930cbca2d5438555ecb7a"
+    }
+  ],
+  "protectedPathUnion": 871,
+  "conflictingPins": [],
+  "treeComparison": {
+    "unchanged": 862,
+    "differences": [
+      {
+        "path": ".github/workflows/biomask-candidates.yml",
+        "archivedGitBlob": "9ffe084dfa88bf90ce340ecaa874e2a1f59a90a1",
+        "archivedMode": "100644",
+        "archivedBytes": 3647,
+        "currentGitBlob": "4df937272dce84262005efde1ecf3709975e8c8c",
+        "currentMode": "100644",
+        "currentBytes": 4393
+      },
+      {
+        "path": ".github/workflows/dual-biomask-candidates.yml",
+        "archivedGitBlob": "86803b7098be70ece0116be24b7d36f5cfa67937",
+        "archivedMode": "100644",
+        "archivedBytes": 4510,
+        "currentGitBlob": "d0d5f3584827e8608d0ba0bc6171f25c9fb9ebab",
+        "currentMode": "100644",
+        "currentBytes": 5256
+      },
+      {
+        "path": ".github/workflows/mask-expansion-candidates.yml",
+        "archivedGitBlob": "bf713e8560b2133a9760d4d5f71384fb30c88c06",
+        "archivedMode": "100644",
+        "archivedBytes": 4932,
+        "currentGitBlob": "eb44ef0b45eba64911e786f78b4881a04b02f3ee",
+        "currentMode": "100644",
+        "currentBytes": 5678
+      },
+      {
+        "path": ".github/workflows/neutral-mask-candidates.yml",
+        "archivedGitBlob": "65ceb787c1575c00fc83b5cbf8afb371373147be",
+        "archivedMode": "100644",
+        "archivedBytes": 4325,
+        "currentGitBlob": "a8c4ca1243c060aaf8407406c9c0f9acabfe9305",
+        "currentMode": "100644",
+        "currentBytes": 5069
+      },
+      {
+        "path": ".github/workflows/p0-sprite-candidates.yml",
+        "archivedGitBlob": "f3b2236e24ee9e13057f6f0207d738519cd768c5",
+        "archivedMode": "100644",
+        "archivedBytes": 4272,
+        "currentGitBlob": "f91844c690ed40989d04888ff29dc719290b80bd",
+        "currentMode": "100644",
+        "currentBytes": 5020
+      },
+      {
+        "path": ".github/workflows/primary-biomask-candidates.yml",
+        "archivedGitBlob": "169c0e6af018985cdaaf7b2e53dc56c791604d7d",
+        "archivedMode": "100644",
+        "archivedBytes": 4147,
+        "currentGitBlob": "5ed4813f2fa4696c791980f2e122d94e49caeae5",
+        "currentMode": "100644",
+        "currentBytes": 4893
+      },
+      {
+        "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+        "archivedGitBlob": "48fbc3c321c50dc1bd7bbba4b750f890877b544e",
+        "archivedMode": "100644",
+        "archivedBytes": 297486,
+        "currentGitBlob": "aace5e2966bb20c35b7dc327857aba8698972ed6",
+        "currentMode": "100644",
+        "currentBytes": 408775
+      },
+      {
+        "path": "docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md",
+        "archivedGitBlob": "ef7a83c28abd6a952baa5e4620d730e7f3ac033d",
+        "archivedMode": "100644",
+        "archivedBytes": 11857,
+        "currentGitBlob": "91472b8e08bb840ea98073efde9123aa7948cefe",
+        "currentMode": "100644",
+        "currentBytes": 12150
+      },
+      {
+        "path": "docs/campagne/QUETES_VIVANTES_20261109.md",
+        "archivedGitBlob": "c390fd9dd7e7ad5f95a8c9169c4b36f715dd19e6",
+        "archivedMode": "100644",
+        "archivedBytes": 9079,
+        "currentGitBlob": "90ad101788f12ab20e2c23f5535170dfc6e3fc9f",
+        "currentMode": "100644",
+        "currentBytes": 11557
+      }
+    ]
+  },
+  "documentPreimages": [
+    {
+      "path": "docs/campagne/AVENANT_REPRISE_CHASSE_BIBLE_20261109.md",
+      "archiveCommit": "fc4252e3e50535ec1b7e3b7470c42d29dea51568",
+      "gitBlob": "58e9a2155e5dee9d06270d82db7b1bc5334c1332",
+      "bytes": 10441,
+      "sha256": "6c5168dca908b024bb8addab915fb3e6bcf5aabe4b71375d8728ccc070343c75",
+      "matchingSnapshots": 8
+    },
+    {
+      "path": "docs/campagne/AVENANT_SKINNING_CANOPEE_20261109.md",
+      "archiveCommit": "fc4252e3e50535ec1b7e3b7470c42d29dea51568",
+      "gitBlob": "0a000e3763dd31bbe6fc18599e453e03abac040e",
+      "bytes": 6677,
+      "sha256": "fd45626d95b4f36ec50ee2753be03fa2b349d8f6bdc365a8712ebbe0c6eece80",
+      "matchingSnapshots": 8
+    },
+    {
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "archiveCommit": "fc4252e3e50535ec1b7e3b7470c42d29dea51568",
+      "gitBlob": "48fbc3c321c50dc1bd7bbba4b750f890877b544e",
+      "bytes": 297486,
+      "sha256": "2541ac083c3d72547b72f74613a035d7af22bb2b3899db588610e000b9009c31",
+      "matchingSnapshots": 8
+    },
+    {
+      "path": "docs/campagne/QUETES_RETOURS_ET_ACCORDS_20261109.md",
+      "archiveCommit": "fc4252e3e50535ec1b7e3b7470c42d29dea51568",
+      "gitBlob": "5244874de76e08770d586f6b8b047a7639d5e955",
+      "bytes": 6667,
+      "sha256": "6927ba98ce62167119efd09f4953179490dea0dbb3e03519d8ef1f4ebb2c8dba",
+      "matchingSnapshots": 8
+    },
+    {
+      "path": "docs/campagne/QUETES_VIVANTES_20261109.md",
+      "archiveCommit": "fc4252e3e50535ec1b7e3b7470c42d29dea51568",
+      "gitBlob": "c390fd9dd7e7ad5f95a8c9169c4b36f715dd19e6",
+      "bytes": 9079,
+      "sha256": "eb4e8f25e57fa6cd570f7301d4e7557a69bb378273219497317108f78d830044",
+      "matchingSnapshots": 8
+    },
+    {
+      "path": "docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md",
+      "archiveCommit": "fc4252e3e50535ec1b7e3b7470c42d29dea51568",
+      "gitBlob": "ef7a83c28abd6a952baa5e4620d730e7f3ac033d",
+      "bytes": 11857,
+      "sha256": "2da321b2914d5c0071594d51321800f1fd376d1269413dd3ce9e820fb49f39c4",
+      "matchingSnapshots": 8
+    }
+  ],
+  "observedCI": [
+    {
+      "runId": 47098267861,
+      "jobId": 144224927499,
+      "family": "named",
+      "conclusion": "failure",
+      "firstFailure": "docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md differs from its frozen pin",
+      "currentRestorationStep": "success",
+      "nativePixelChecks": "NOT_RUN"
+    },
+    {
+      "runId": 47098267933,
+      "jobId": 144224927745,
+      "family": "lots40",
+      "conclusion": "failure",
+      "firstFailure": "docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md differs from its frozen pin",
+      "currentRestorationStep": "success",
+      "nativePixelChecks": "NOT_RUN"
+    },
+    {
+      "runId": 47098267472,
+      "jobId": 144224926561,
+      "family": "neutral",
+      "conclusion": "failure",
+      "firstFailure": "docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md differs from its frozen pin",
+      "currentRestorationStep": "success",
+      "nativePixelChecks": "NOT_RUN"
+    },
+    {
+      "runId": 47098267682,
+      "jobId": 144224926296,
+      "family": "primary",
+      "conclusion": "failure",
+      "firstFailure": "docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md differs from its frozen pin",
+      "currentRestorationStep": "success",
+      "nativePixelChecks": "NOT_RUN"
+    },
+    {
+      "runId": 47098267667,
+      "jobId": 144224926268,
+      "family": "dual",
+      "conclusion": "failure",
+      "firstFailure": "docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md differs from its frozen pin",
+      "currentRestorationStep": "success",
+      "nativePixelChecks": "NOT_RUN"
+    },
+    {
+      "runId": 47098267790,
+      "jobId": 144224926553,
+      "family": "expansion",
+      "conclusion": "failure",
+      "firstFailure": "docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md differs from its frozen pin",
+      "currentRestorationStep": "success",
+      "nativePixelChecks": "NOT_RUN"
+    },
+    {
+      "runId": 47098267512,
+      "jobId": 144224927203,
+      "family": "p0",
+      "conclusion": "failure",
+      "firstFailure": "docs/campagne/mobilite/GAMEPLAY_GARAGE_V1.md differs from its frozen pin",
+      "currentRestorationStep": "success",
+      "nativePixelChecks": "NOT_RUN"
+    }
+  ],
+  "hashMethod": "Exact GitHub file base64 decoded to bytes, independently SHA-256 hashed and counted; all six documents match the declared byte count and SHA-256 in each of the eight frozen snapshots. SHA-256 implementation self-checked against empty, abc and million-a vectors.",
+  "pixelsModified": false,
+  "pinsModified": false,
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "scope": "Read-only C3 triage. Union of all eight source-protection snapshots; exact Git tree comparison, source document preimage byte verification and completed CI first-failure classification. No post-patch workflow execution or artistic admission is claimed."
+}

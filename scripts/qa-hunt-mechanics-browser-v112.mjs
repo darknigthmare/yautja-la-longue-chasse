@@ -190,8 +190,8 @@ try{
   assert.equal(state.riteMenuCorpseId,null);assert.equal(state.trophyExtracting,false);assert.equal(state.paused,false);
   await page.evaluate(()=>{window.__huntMechanicsQaV112.pad('jump',false);window.__huntMechanicsQaV112.pad('interact',false);window.__huntMechanicsQaV112.nativeTick(1);});await paint();
  });
- try{await native.ready(page);native.assertSuccessful();}catch(error){errors.push(String(error));}
- const report={schemaVersion:1,release:'V112',nativeAssets:native.evidence(),runtimeCommit:process.env.GITHUB_SHA??'unrecorded-local',scope:'Actual React components and hunt source functions; fixture keyboard/pointer adapters, actual gamepad polling and stepGame/DOM routing with an emulated pad, localStorage acknowledgement and immutable Git resources served without substitutions; no whole-component input lifecycle, full campaign or physical-device qualification',results,errors,captures};
+ try{await native.ready(page);const media=native.evidence();assert.deepEqual(media.serverErrors,[],'Every requested resource must retain its source bytes');assert.deepEqual(media.httpErrors,[],'No requested resource may be missing');}catch(error){errors.push(String(error));}
+ const report={schemaVersion:1,release:'V112',nativeAssets:native.evidence(),runtimeCommit:native.evidence().sourceCommit,scope:'Procedural-fallback canvas with the native empty AssetBank contract, actual React components and hunt source functions; no minimum artwork count or art qualification is claimed by this controls fixture; fixture keyboard/pointer adapters, actual gamepad polling and stepGame/DOM routing with an emulated pad, localStorage acknowledgement and immutable Git resources served without substitutions; no whole-component input lifecycle, full campaign or physical-device qualification',results,errors,captures};
  await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);
  assert.ok(results.length>=8);assert.equal(results.filter(row=>row.status!=='PASS').length,0);

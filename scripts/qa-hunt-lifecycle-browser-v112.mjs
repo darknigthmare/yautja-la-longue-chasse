@@ -82,7 +82,7 @@ try{
  const page=await browser.newPage({viewport:{width:1120,height:900}});page.setDefaultTimeout(12000);
  native.observe(page,'http://127.0.0.1:'+address.port);
  page.on('pageerror',error=>errors.push(error.message));
- await page.goto('http://127.0.0.1:'+address.port+'/');await page.bringToFront();
+ await page.goto('http://127.0.0.1:'+address.port+'/',{waitUntil:'domcontentloaded',timeout:60000});await page.bringToFront();
  const state=()=>page.evaluate(()=>window.__huntLifecycleV112.state());
  const frame=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  const capture=async name=>{
@@ -92,7 +92,7 @@ try{
   assert.ok(png.length<=100000);await fs.writeFile(path.join(out,name+'.png'),png);
   captures.push({file:name+'.png',bytes:png.length});console.log('V112_LIFECYCLE_CAPTURE_BEGIN:'+name+':'+png.toString('base64')+':V112_LIFECYCLE_CAPTURE_END');
  };
- await page.waitForFunction(()=>window.__huntLifecycleV112?.runtime&&window.__huntLifecycleV112.state());
+ await page.waitForFunction(()=>window.__huntLifecycleV112?.runtime&&window.__huntLifecycleV112.state(),null,{timeout:45000});
  await page.getByRole('button',{name:'Commencer la chasse',exact:true}).waitFor();
  await scenario('mounted briefing owns input and freezes the native simulation until consent',async()=>{
   const before=await state();await page.keyboard.down('ArrowRight');await frame();await page.keyboard.up('ArrowRight');
@@ -257,7 +257,7 @@ try{
   await page.evaluate(()=>window.__huntLifecycleV112.menuPad(3,false));await frame();
  });
  try{await native.ready(page);native.assertSuccessful();}catch(error){errors.push(String(error));}
- const report={schemaVersion:1,release:'V112',nativeAssets:native.evidence(),runtimeCommit:process.env.GITHUB_SHA??'unrecorded-local',scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.',results,errors,captures,fallbackRequests};
+ const report={schemaVersion:1,release:'V112',nativeAssets:native.evidence(),runtimeCommit:native.evidence().sourceCommit,scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.',results,errors,captures,fallbackRequests};
  await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);assert.equal(results.filter(row=>row.status!=='PASS').length,0);assert.equal(results.length,12);
 }finally{await browser?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}

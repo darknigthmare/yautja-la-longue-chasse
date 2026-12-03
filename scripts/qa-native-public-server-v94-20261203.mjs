@@ -12,7 +12,11 @@ const mime = {
 };
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 
-export function createPinnedNativePublicServerV94({ root, sourceCommit = process.env.SHIP_TRAINING_SOURCE_COMMIT }) {
+export function createPinnedNativePublicServerV94({ root, sourceCommit = process.env.SHIP_TRAINING_SOURCE_COMMIT, publicPrefixes = ["/game/"] }) {
+  assert.ok(Array.isArray(publicPrefixes) && publicPrefixes.length > 0 && publicPrefixes.length <= 2 &&
+    new Set(publicPrefixes).size === publicPrefixes.length && publicPrefixes.every(prefix => ["/game/", "/sprites/"].includes(prefix)),
+    "Only the allowed native public prefixes can be served");
+  const prefixes = [...publicPrefixes];
   const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
   assert.match(head, /^[a-f0-9]{40}$/);
   if (sourceCommit) assert.equal(head, sourceCommit, "Ship fixture must run the selected source commit");
@@ -27,14 +31,14 @@ export function createPinnedNativePublicServerV94({ root, sourceCommit = process
   async function serve(request, response) {
     const rawPath = (request.url ?? "/").split("?")[0];
     if (rawPath === "/favicon.ico") { response.writeHead(204); response.end(); return true; }
-    if (!rawPath.startsWith("/game/")) return false;
+    if (!prefixes.some(prefix => rawPath.startsWith(prefix))) return false;
     try {
       if (request.method !== "GET" && request.method !== "HEAD") return refuse(response, 405, "Read-only fixture");
       let decoded;
       try { decoded = decodeURIComponent(rawPath); }
       catch { return refuse(response, 400, "Invalid URL encoding"); }
       const parts = decoded.slice(1).split("/");
-      if (!decoded.startsWith("/game/") || decoded.includes("\0") || decoded.includes("\\") ||
+      if (!prefixes.some(prefix => decoded.startsWith(prefix)) || decoded.includes("\0") || decoded.includes("\\") ||
           parts.some(part => !part || part === "." || part === "..")) {
         return refuse(response, 403, "Non-literal public path");
       }
@@ -83,7 +87,7 @@ export function createPinnedNativePublicServerV94({ root, sourceCommit = process
     await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0), null, { timeout: 15000 });
   }
   function evidence() {
-    return { sourceCommit, scope: "Exact committed public bytes served from Git; no visual fidelity or full campaign certification",
+    return { sourceCommit, publicPrefixes: [...prefixes], scope: "Exact committed public bytes served from Git; no visual fidelity or full campaign certification",
       assets: [...assets.values()], serverErrors: [...serverErrors], httpErrors: [...httpErrors] };
   }
   function assertSuccessful() {
