@@ -25,6 +25,26 @@ export const CSP = [
   "form-action 'none'",
 ].join("; ");
 
+/** Only the game shell may frame these two bundled campaign documents. */
+const FRAMED_CAMPAIGN_DOCUMENTS = ["/game/dlc/prey-1719/index.html", "/game/dlc/predator-badlands/index.html"];
+// Exact inline-script bytes of the original Badlands player; no global inline-script permission.
+const BADLANDS_SCRIPT_HASHES = [
+  "'sha256-VllLUyEvq1l4mn78hyvAsZ1qv6SIzvxV0FvN3CrOSjI='",
+  "'sha256-z87Xi2jmTcpvClOg3zNLnarrlX2kyHcv1aYFIZQjzuc='",
+  "'sha256-mDYgBKhi0G9imgAlp3pWEgLPWGtDicngoVEpAlq2ZYA='",
+  "'sha256-sb9C0d9Ws3MO+PwWj7+MWrimIzSOZEJRKLY0ZuMV+Hg='"
+];
+export function documentPolicy(value) {
+  if (!isAppUrl(value)) return CSP;
+  const page = new URL(value).pathname;
+  if (page === FRAMED_CAMPAIGN_DOCUMENTS[0]) return CSP.replace("frame-ancestors 'none'", "frame-ancestors 'self'");
+  if (page === FRAMED_CAMPAIGN_DOCUMENTS[1]) return CSP
+    .replace("frame-ancestors 'none'", "frame-ancestors 'self'")
+    .replace("script-src 'self'", "script-src 'self' " + BADLANDS_SCRIPT_HASHES.join(" "));
+  if (page === "/") return CSP.replace("frame-src 'none'", "frame-src " + FRAMED_CAMPAIGN_DOCUMENTS.map(path => APP_ORIGIN + path).join(" "));
+  return CSP;
+}
+
 export function isAppUrl(value) {
   try {
     const url = new URL(value);

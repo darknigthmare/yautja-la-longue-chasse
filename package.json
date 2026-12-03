@@ -6,7 +6,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "prebuild": "npm run audio:manifest && npm run biome-decor:v19:runtime-data",
+    "prebuild": "node dlc/prey-2022/tools/prepare-runtime.mjs && npm run audio:manifest && npm run biome-decor:v19:runtime-data",
     "dev": "node scripts/audio-dev.mjs",
     "build": "vinext build",
     "start": "node scripts/start-production.mjs",
@@ -59,7 +59,7 @@
     "audio:manifest": "node scripts/build-audio-manifest.mjs",
     "audio:watch": "node scripts/build-audio-manifest.mjs --watch",
     "audio:qa": "node scripts/build-audio-manifest.mjs && node --experimental-strip-types --test tests/sound-lifecycle.test.mjs tests/audio-files.test.mjs tests/audio-manifest.test.mjs",
-    "prebuild:desktop": "npm run audio:manifest && node scripts/stamp-desktop-build.mjs --before",
+    "prebuild:desktop": "npm run audio:manifest && node scripts/stamp-desktop-build.mjs --before && node dlc/prey-2022/tools/prepare-runtime.mjs",
     "postbuild:desktop": "node scripts/stamp-desktop-build.mjs",
     "pit-arenas:v33:runtime-data": "node scripts/build-pit-arena-runtime-v33.mjs",
     "pit-arenas:v33:runtime-check": "node scripts/build-pit-arena-runtime-v33.mjs --check",
@@ -75,7 +75,8 @@
     "start:production": "next start",
     "qa:next-production": "node scripts/qa-next-production-v94.mjs",
     "qa:menu-controls:v94": "node scripts/qa-menu-controls-browser-v94.mjs",
-    "test:menu-controls:v94": "node --experimental-strip-types --test tests/menu-disabled-controls-v94.test.mjs tests/menu-navigation.test.mjs"
+    "test:menu-controls:v94": "node --experimental-strip-types --test tests/menu-disabled-controls-v94.test.mjs tests/menu-navigation.test.mjs",
+    "predev": "node dlc/prey-2022/tools/prepare-runtime.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
