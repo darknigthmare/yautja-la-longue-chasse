@@ -627,11 +627,23 @@ try {
       await control.selectOption(candidate);
       return candidate;
     };
-    await exercise.getByLabel("Coiffure", { exact: true }).selectOption("ringed");
-    await selectNext(exercise.getByLabel("Teinte des dreadlocks", { exact: true }));
-    await selectNext(exercise.getByLabel("Pigmentation de base", { exact: true }));
-    const maskId = await selectNext(exercise.getByLabel("Biomask", { exact: true }));
-    const armorStyle = await selectNext(exercise.getByLabel("Famille d’armure", { exact: true }));
+    const basics = exercise.locator("[data-forge-diegetic]");
+    const openDrawer = async name => {
+      const tabName = new RegExp("^" + name + "(?: modifié)?$");
+      const tab = basics.getByRole("tab", { name: tabName });
+      await tab.click();
+      await basics.getByRole("tabpanel", { name: tabName }).waitFor();
+      assert.equal(await tab.getAttribute("aria-selected"), "true");
+    };
+    await openDrawer("Dreads");
+    await basics.getByLabel("Coiffure", { exact: true }).selectOption("ringed");
+    await selectNext(basics.getByLabel("Teinte des dreadlocks", { exact: true }));
+    await openDrawer("Peau");
+    await selectNext(basics.getByLabel("Pigmentation de base", { exact: true }));
+    await openDrawer("Masque");
+    const maskId = await selectNext(basics.getByLabel("Biomask", { exact: true }));
+    await openDrawer("Armure");
+    const armorStyle = await selectNext(basics.getByLabel("Famille d’armure", { exact: true }));
     await preview.and(page.locator('[data-mask="' + maskId + '"][data-armor-style="' + armorStyle + '"]')).waitFor();
     const maskToggle = exercise.getByRole("button", { name: "Porter le biomasque dans l’aperçu", exact: true });
     await maskToggle.click();
@@ -639,6 +651,7 @@ try {
     await maskToggle.click();
     await preview.and(page.locator('[data-mask="' + maskId + '"]')).waitFor();
 
+    await basics.getByRole("link", { name: "Pigments et décalcomanies", exact: true }).click();
     const pigments = exercise.locator("#dev-hunter-pigments");
     await selectNext(pigments.locator("#chromatic-material-skin"));
     await pigments.locator("#chromatic-mask-color-v131").fill("#5678a4");
@@ -647,7 +660,9 @@ try {
     await selectNext(pigments.locator("#decal-v133-biomask"));
     await pigments.getByRole("button", { name: "Valider les couleurs et matières", exact: true }).click();
 
+    await basics.getByRole("link", { name: "Anneaux et plaques par pièce", exact: true }).click();
     const pieces = exercise.locator("#dev-hunter-pieces");
+    await pieces.getByRole("tab", { name: "Pièces", exact: true }).click();
     await pieces.getByRole("button", { name: "Plastron", exact: true }).click();
     const chestId = await preview.locator('[data-rig-slot="armor-chest-avp"]').count() ? "chest-city" : "chest-avp";
     await pieces.locator('[data-armor-plate="chest"]').selectOption(chestId);
@@ -693,8 +708,9 @@ try {
     await layersDrawn.dispose();
     await session.locator("canvas.hunt-canvas").screenshot({ path: resolve(output, "apparence-chasse.png") });
     await page.locator("[data-dev-reset]").click();
-    await exercise.getByLabel("Coiffure", { exact: true }).waitFor();
-    assert.notEqual(await exercise.getByLabel("Coiffure", { exact: true }).inputValue(), "ringed");
+    await openDrawer("Dreads");
+    await basics.getByLabel("Coiffure", { exact: true }).waitFor();
+    assert.notEqual(await basics.getByLabel("Coiffure", { exact: true }).inputValue(), "ringed");
   });
   await run("queen-hunt-cinquieme-palier", async () => {
     await open("dev-queen-descent");

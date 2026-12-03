@@ -17,8 +17,17 @@ const native=createPinnedNativePublicServerV94({root,sourceCommit:process.env.CL
 // all-image decode and exact Git/HTTP checks. Image-loading performance is outside
 // this fixture's qualification; no pixel or gameplay state is substituted.
 async function ready(page){
- await page.evaluate(()=>{for(const image of document.images)if(image.loading==='lazy')image.loading='eager';});
- await native.ready(page);
+ // The fixture API is published during render, before every hidden child mounts.
+ // Observe late native image nodes for this bounded check, including rerenders.
+ const observer=await page.evaluateHandle(()=>{
+  const request=()=>{for(const image of document.images)if(image.loading==='lazy')image.loading='eager';};
+  const pending=new MutationObserver(request);
+  pending.observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['loading']});
+  request();
+  return pending;
+ });
+ try{await native.ready(page);}
+ finally{try{await observer.evaluate(pending=>pending.disconnect());}finally{await observer.dispose();}}
 }
 const outputDirectory=path.resolve(root,process.env.CLAN_WAR_BROWSER_OUTPUT||'outputs/qa-audit-v94');
 const compiled=await build({entryPoints:[path.join(root,'tests/browser/clan-war-v94.fixture.tsx')],bundle:true,write:false,outdir:path.join(root,'outputs/qa-clan-war-v94-build'),format:'esm',platform:'browser',jsx:'automatic',logLevel:'silent',external:['/game/*'],define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'test-static-next-image',setup(b){

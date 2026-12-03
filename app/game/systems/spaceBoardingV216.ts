@@ -10,8 +10,8 @@ import type { ClanShipSpaceKind } from "./clanShipSpaceEncounter";
 
 export const SPACE_BOARDING_ACTIONS_V216 = ["forward", "back", "up", "down", "cloak", "strike", "take", "wait"] as const;
 export type SpaceBoardingActionV216 = typeof SPACE_BOARDING_ACTIONS_V216[number];
-/** Proposé : longueur de la coursive, ponts, alertes tolérées, ordres maximum. */
-export const SPACE_BOARDING_TUNING_V216 = { length: 8, decks: 3, alarmLimit: 3, turnLimit: 32, sight: 2 } as const;
+/** Proposé : le sas initial et l’objectif visible occupent chacun une cellule du pont central. */
+export const SPACE_BOARDING_TUNING_V216 = { length: 8, decks: 3, alarmLimit: 3, turnLimit: 32, sight: 2, airlockDeck: 1, objectiveDeck: 1 } as const;
 
 export interface SpaceBoardingGuardV216 { id: string; x: number; deck: number; down: boolean }
 export interface SpaceBoardingViewV216 {
@@ -36,7 +36,7 @@ function guards(kind: ClanShipSpaceKind): SpaceBoardingGuardV216[] {
 }
 
 export function createSpaceBoardingV216(kind: ClanShipSpaceKind): SpaceBoardingViewV216 {
-  return { kind, x: 0, deck: 1, turn: 0, cloaked: true, alarms: 0, taken: false, guards: guards(kind), phase: "inside",
+  return { kind, x: 0, deck: SPACE_BOARDING_TUNING_V216.airlockDeck, turn: 0, cloaked: true, alarms: 0, taken: false, guards: guards(kind), phase: "inside",
     log: "Sas forcé. Camouflage actif. Objectif : " + OBJECTIVE[kind] + " au fond de la coursive, puis retour au sas." };
 }
 
@@ -67,14 +67,15 @@ export function actSpaceBoardingV216(view: SpaceBoardingViewV216, action: SpaceB
     if (!target) return { ...view, log: "Aucun garde à portée de lame." };
     target.down = true; next.cloaked = false; next.log = "Garde abattu. Le coup a trahi ta silhouette.";
   } else if (action === "take") {
-    if (view.taken || view.x !== T.length - 1) return { ...view, log: "L'objectif est au fond de la coursive." };
+    if (view.taken || view.x !== T.length - 1 || view.deck !== T.objectiveDeck) return { ...view, log: "L'objectif est au fond de la coursive." };
     next.taken = true; next.log = OBJECTIVE[view.kind] + " en main. Retour au sas.";
   } else next.log = "Tu laisses passer la ronde.";
   const seen = next.guards.some(g => here(g, next.turn) && Math.abs(g.x - next.x) <= T.sight && !next.cloaked);
   if (seen) { next.alarms += 1; next.log += " Repéré : alerte " + next.alarms + " / " + T.alarmLimit + "."; }
-  if (next.taken && next.x === 0) { next.phase = "success"; next.log = "Sas refermé. L'équipe rentre avec l'objectif."; }
+  if (next.taken && next.x === 0 && next.deck === T.airlockDeck) { next.phase = "success"; next.log = "Sas refermé. L'équipe rentre avec l'objectif."; }
   else if (next.alarms >= T.alarmLimit) { next.phase = "failed"; next.log = "Alerte générale : retraite au sas, l'abordage échoue."; }
   else if (next.turn >= T.turnLimit) { next.phase = "failed"; next.log = "Le vaisseau se verrouille : retraite."; }
+  else if (next.taken && next.x === 0) next.log += " Le sas de retour est sur la coursive centrale.";
   return next;
 }
 
