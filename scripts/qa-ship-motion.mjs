@@ -363,6 +363,10 @@ async function frame(page) {
       id: 'dorsal-descent', ship: dorsalElement.getAttribute('data-arrival-dorsal-view'),
       path: dorsalImage?.getAttribute('src'), bounds: rectangle(dorsalElement), opacity: opacity(dorsalElement),
       position: { left: Number.parseFloat(dorsalStyle.left), top: Number.parseFloat(dorsalStyle.top) },
+      // Preserve the actual inline declaration as well as its laid-out CSSOM
+      // value; Blink quantizes layout lengths to 1/64 CSS pixel.
+      authoredStyle: Object.fromEntries(['width', 'height', 'left', 'top'].map(name =>
+        [name, dorsalElement.style.getPropertyValue(name)])),
       images: images(dorsalElement), ...canvasGeometry(dorsalElement, dorsalImage?.getAttribute('src')),
     } : null;
     const scene = root.querySelector('[data-arrival-scene]');
@@ -509,13 +513,29 @@ function assertDorsalHandover(snapshot, cloak, shipId) {
     dorsal.images[0].width > 0 && dorsal.images[0].height > 0,
   'The dorsal replacement must use its own fully decoded original hull artwork.');
   assert.ok(dorsal.bounds.width > 0 && dorsal.bounds.height > 0);
-  near(dorsal.renderedCanvas.width, snapshot.carrier.canvasWidth, .01, 'The dorsal view keeps the same authored hull width');
-  near(dorsal.renderedCanvas.height, dorsal.renderedCanvas.width * 2 / 3, .01, 'The dorsal view keeps its original canvas ratio');
-  assertIsotropicSources({ layers: [dorsal] });
+  const authored = Object.fromEntries(Object.entries(dorsal.authoredStyle).map(([name, value]) => {
+    assert.match(value, /^-?(?:\d+(?:\.\d+)?|\.\d+)px$/, `Dorsal ${name} must remain an explicit native pixel declaration.`);
+    return [name, Number.parseFloat(value)];
+  }));
+  // The pinned Chromium CSSOM serializes these numeric declarations to six
+  // significant figures. Keep this decimal rounding distinct from Blink's
+  // 1/64px layout quantum, rather than weakening a source geometry tolerance.
+  const serializationError = value => value === 0 ? 0 : .5 * 10 ** (Math.floor(Math.log10(Math.abs(value))) - 5);
+  const decimalError = (...values) => values.reduce((sum, value) => sum + serializationError(value), 1e-9);
+  near(authored.width, snapshot.carrier.canvasWidth, decimalError(authored.width, snapshot.carrier.canvasWidth),
+    'The dorsal view keeps the same authored hull width');
+  near(authored.height, authored.width * 2 / 3,
+    decimalError(authored.height) + serializationError(authored.width) * 2 / 3,
+    'The dorsal view keeps its original authored canvas ratio');
   const pose = api.arrivalInsertionShipPose(snapshot.shot, snapshot.reducedMotion ? .5 : progress,
     api.arrivalPlanetLayoutFor(snapshot.run));
-  near(dorsal.position.left, pose.x, .01, 'Dorsal hull native path x');
-  near(dorsal.position.top, pose.y, .01, 'Dorsal hull native path y');
+  near(authored.left, pose.x, decimalError(authored.left), 'Dorsal authored native path x');
+  near(authored.top, pose.y, decimalError(authored.top), 'Dorsal authored native path y');
+  for (const [name, computed] of Object.entries({ ...dorsal.renderedCanvas, ...dorsal.position })) {
+    near(computed, authored[name], 1 / 64 + decimalError(computed, authored[name]),
+      `Dorsal computed ${name} must retain the authored length within one native layout quantum`);
+  }
+  assertIsotropicSources({ layers: [dorsal] });
   const angle = (pose.angle - api.ARRIVAL_DESCENT_HEADINGS[shipId]) * Math.PI / 180;
   const expectedMatrix = { a: Math.cos(angle) * pose.scale, b: Math.sin(angle) * pose.scale,
     c: -Math.sin(angle) * pose.scale, d: Math.cos(angle) * pose.scale };
