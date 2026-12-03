@@ -2,7 +2,7 @@
   "schema": "yautja.official-part-art-studies.v215",
   "generationTool": "OpenAI built-in image_gen",
   "sourceReferenceEvidence": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
-  "payloadEvidence": "e33f35c1fec92bd3dc80405e057843b625a371a0",
+  "payloadEvidence": "9ef99af8b65a25408cea90e618d96de6d4fc4600",
   "studies": [
     {
       "referenceId": "v183-ahab-dos-ornement-ahab-support-dorsal-pour-engineer-gun",
@@ -11,7 +11,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 0,
         "y": 0,
@@ -36,7 +36,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 512,
         "y": 0,
@@ -60,7 +60,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 1024,
         "y": 0,
@@ -84,7 +84,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 0,
         "y": 512,
@@ -108,7 +108,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 512,
         "y": 512,
@@ -124,6 +124,46 @@
       "rigReady": false,
       "humanArtValidated": false,
       "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "revision": 2,
+  "pixelAudit": {
+    "status": "PENDING",
+    "nativeGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+    "expectedBytes": 1863733,
+    "humanArtApproval": false,
+    "canonicalOneToOneCertified": false
+  },
+  "previousPixelAudits": [
+    {
+      "revision": 1,
+      "status": "HOLD",
+      "evidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+      "reportPath": "outputs/qa-bible-art-ingestion-20261203/ahab/metrology.json",
+      "reportGitBlob": "32910d263464f8868981c9f0459d67ffeb3066d8",
+      "payloadCommit": "e33f35c1fec92bd3dc80405e057843b625a371a0",
+      "nativeGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "bytes": 1883375,
+      "alpha": {
+        "totalPixels": 1572864,
+        "transparentPixels": 1193194,
+        "opaquePixels": 0,
+        "partialAlphaPixels": 379670,
+        "nonZeroAlphaPixels": 379670,
+        "nonZeroAlphaBounds": [
+          0,
+          0,
+          1518,
+          1024
+        ]
+      },
+      "holds": [
+        "Cell 0 touches its frame edge; clipping or overlap requires review",
+        "Cell 1 touches its frame edge; clipping or overlap requires review",
+        "Cell 4 touches its frame edge; clipping or overlap requires review",
+        "Reserved empty cell 5 contains native alpha pixels"
+      ],
+      "bytesUnmodified": true
     }
   ]
 }

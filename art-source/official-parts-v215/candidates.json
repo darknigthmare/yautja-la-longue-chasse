@@ -1,23 +1,24 @@
 {
   "schema": "yautja.official-part-art-candidates.v1",
   "date": "2026-12-03",
-  "status": "GENERATED_AWAITING_PIXEL_AUDIT",
+  "status": "REVISION_2_AWAITING_PIXEL_AUDIT",
   "generationTool": "OpenAI built-in image_gen",
   "sourceBaseCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
   "referenceEvidenceCommit": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
   "secondReferenceEvidenceCommit": "d2ca0b586348d2e7a6833664280c8f17c14571ec",
-  "payloadEvidenceCommit": "e33f35c1fec92bd3dc80405e057843b625a371a0",
+  "payloadEvidenceCommit": "9ef99af8b65a25408cea90e618d96de6d4fc4600",
   "nativeCopies": [
     "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
     "art-source/official-parts-v215/ahab-equipment-study-native.png"
   ],
   "native": {
-    "expectedGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
-    "bytes": 1883375,
+    "expectedGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+    "bytes": 1863733,
     "width": 1536,
     "height": 1024,
     "colorType": 6,
-    "pixelAlphaVerified": false
+    "pixelAlphaVerified": false,
+    "status": "PENDING"
   },
   "layout": {
     "columns": 3,
@@ -41,7 +42,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 0,
         "y": 0,
@@ -66,7 +67,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 512,
         "y": 0,
@@ -90,7 +91,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 1024,
         "y": 0,
@@ -114,7 +115,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 0,
         "y": 512,
@@ -138,7 +139,7 @@
       "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
       "crop": {
         "x": 512,
         "y": 512,
@@ -238,5 +239,42 @@
   "rigEquippable": false,
   "humanArtApproval": false,
   "canonicalOneToOneCertified": false,
-  "scope": "Five source-guided Ahab visual studies only. Missing rear views and hidden hardware remain open. No new gameplay item, native motion or official-reference status is granted."
+  "scope": "Five source-guided Ahab visual studies only. Revision 1 remains HOLD; revision 2 awaits the same strict native pixel audit. Hidden hardware, additional identities and unseen angles stay open. No gameplay item, rig socket, native motion or official-reference completion is granted.",
+  "revision": 2,
+  "pixelAuditHistory": [
+    {
+      "revision": 1,
+      "status": "HOLD",
+      "evidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+      "reportPath": "outputs/qa-bible-art-ingestion-20261203/ahab/metrology.json",
+      "reportGitBlob": "32910d263464f8868981c9f0459d67ffeb3066d8",
+      "payloadCommit": "e33f35c1fec92bd3dc80405e057843b625a371a0",
+      "nativeGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "bytes": 1883375,
+      "alpha": {
+        "totalPixels": 1572864,
+        "transparentPixels": 1193194,
+        "opaquePixels": 0,
+        "partialAlphaPixels": 379670,
+        "nonZeroAlphaPixels": 379670,
+        "nonZeroAlphaBounds": [
+          0,
+          0,
+          1518,
+          1024
+        ]
+      },
+      "holds": [
+        "Cell 0 touches its frame edge; clipping or overlap requires review",
+        "Cell 1 touches its frame edge; clipping or overlap requires review",
+        "Cell 4 touches its frame edge; clipping or overlap requires review",
+        "Reserved empty cell 5 contains native alpha pixels"
+      ],
+      "bytesUnmodified": true
+    }
+  ],
+  "editingInput": {
+    "evidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+    "gitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc"
+  }
 }
