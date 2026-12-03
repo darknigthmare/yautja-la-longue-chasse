@@ -38,17 +38,12 @@ assert.deepEqual(
 assert.ok(entries.includes("/renderer/audio/manifest.json"), "The bundled audio manifest is missing");
 assert.ok(entries.includes("/pit-dlc.mjs"), "The native DLC validator is missing");
 assert.ok(entries.includes("/renderer/game/dlc/the-pit/catalogue.json"), "The trusted DLC catalogue is missing");
-const { base, optional } = await readPitDistribution(root);
+const { campaignAssets, optional } = await readPitDistribution(root);
 assert.deepEqual(JSON.parse(extractFile(asarPath, "renderer/game/dlc/the-pit/catalogue.json")), optional,
   "The PC build and the game disagree on the optional pack catalogue");
-for (const pack of base.packs) {
-  const prefix = "renderer/game/the-pit/base/" + pack.id + "/";
-  const manifest = extractFile(asarPath, prefix + "manifest.json");
-  assert.equal(createHash("sha256").update(manifest).digest("hex"), pack.manifestSha256, pack.id);
-  for (const file of JSON.parse(manifest).files) {
-    const bytes = extractFile(asarPath, prefix + file.path);
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256, prefix + file.path);
-  }
+for (const asset of campaignAssets) {
+  const bytes = extractFile(asarPath, "renderer/game/" + asset.path);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), asset.sha256, asset.path);
 }
 assert.deepEqual(entries.filter((entry) => entry.startsWith("/renderer/game/dlc/the-pit/") &&
   entry !== "/renderer/game/dlc/the-pit/catalogue.json"), [], "Optional DLC packs must not be bundled in the base ASAR");

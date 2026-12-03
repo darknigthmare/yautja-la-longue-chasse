@@ -1,3 +1,4 @@
+import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
@@ -1356,6 +1357,7 @@ export function normalizeSave(value: unknown): SaveGame {
       armorUpgrades,
     ),
     appearance: normalizeAppearance(source.appearance),
+    ...(isPitCareerProgress(source.pitCareer, validIsoDate(source.createdAt, fallback.createdAt)) ? { pitCareer: source.pitCareer } : {}),
     ...(source.trophyTutorialV6 === undefined ? {} : {
       trophyTutorialV6: inspectTrophyTutorialV6(source.trophyTutorialV6, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
@@ -1905,6 +1907,10 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
     if (routes.status === "future-version" || routes.status === "invalid-save") return { save: null, failure: routes.status };
   }
   const campaignOwner = typeof value.createdAt === "string" ? value.createdAt : "";
+  if (value.pitCareer !== undefined) {
+    if (isRecord(value.pitCareer) && Number(value.pitCareer.version) > 1) return { save: null, failure: "future-version" };
+    if (!isPitCareerProgress(value.pitCareer, campaignOwner)) return { save: null, failure: "invalid-save" };
+  }
   const firstInterstellar = inspectFirstInterstellarV173(value.firstInterstellarV173, campaignOwner);
   if (firstInterstellar.status === "future-version")
     return { save: null, failure: "future-version" };

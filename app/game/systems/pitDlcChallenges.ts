@@ -3,7 +3,7 @@ import {
   type PitCombatState, type PitFighterId,
 } from './pitCombat';
 import {
-  PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStagePack, isPitBaseFighter,
+  PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStagePack,
   type PitDlcChallenge, type PitDlcPack,
 } from './pitDlcCatalogue';
 
@@ -154,7 +154,7 @@ export function createPitDlcChallengeSession(state: PitCombatState, options: Pit
     || state.rules.mode !== 'match' || state.frame !== 0 || state.phase !== 'round'
     || (options.playerSlot !== 0 && options.playerSlot !== 1)) return null;
   const pack = getPitDlcStagePack(state.arenaId);
-  const available = (owner: PitDlcPack) => isPitBaseFighter(owner.fighterId) || options.installedPackIds.includes(owner.id);
+  const available = (owner: PitDlcPack) => options.installedPackIds.includes(owner.id);
   if (!pack || !available(pack)) return null;
   const player = state.fighters[options.playerSlot];
   const opponent = state.fighters[options.playerSlot === 0 ? 1 : 0];

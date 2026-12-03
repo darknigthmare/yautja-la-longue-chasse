@@ -7,8 +7,8 @@ import { build } from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const cataloguePath = path.join(root, 'app/game/systems/pitDlcCatalogue.generated.json');
-const { fighterIds } = JSON.parse(await readFile(path.join(root, 'app/game/data/pitBaseRoster.json'), 'utf8'));
-const baseIds = new Set(fighterIds);
+const rivals = JSON.parse(await readFile(path.join(root, 'app/game/data/pitCampaignRivals.json'), 'utf8'));
+const baseIds = new Set(rivals.map(rival => rival.id));
 const check = process.argv.includes('--check');
 const jsonBytes = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -101,7 +101,7 @@ async function prepare(fighterId) {
   const manifest = jsonBytes({ schemaVersion: catalogue.schemaVersion, gameId: catalogue.gameId,
     contentVersion: catalogue.contentVersion, id, fighterId, title: content.title,
     stageIds: [stageId], files, content });
-  const folder = path.join(root, baseIds.has(fighterId) ? 'public/game/the-pit/base' : 'public/game/dlc/the-pit', id);
+  const folder = path.join(root, 'public/game/dlc/the-pit', id);
   await output(path.join(folder, files[0].path), binding);
   await output(path.join(folder, files[1].path), iconBytes);
   await output(path.join(folder, 'manifest.json'), manifest);
@@ -109,11 +109,12 @@ async function prepare(fighterId) {
 }
 
 const rosterPacks = [];
-for (const fighterId of game.PIT_VERSUS_FIGHTER_IDS) {
+const optionalIds = game.PIT_VERSUS_FIGHTER_IDS.filter(id => !baseIds.has(id));
+for (const fighterId of optionalIds) {
   if (!historicalIds.has(fighterId)) rosterPacks.push(await prepare(fighterId));
 }
 const packs = [...historical, ...rosterPacks];
-assert.deepEqual(new Set(packs.map(pack => pack.fighterId)), new Set(game.PIT_VERSUS_FIGHTER_IDS));
-assert.equal(packs.length, game.PIT_VERSUS_FIGHTER_IDS.length);
+assert.deepEqual(new Set(packs.map(pack => pack.fighterId)), new Set(optionalIds));
+assert.equal(packs.length, optionalIds.length);
 await output(cataloguePath, jsonBytes({ ...catalogue, packs }));
 console.log('%d roster packs %s alongside %d historical packs.', rosterPacks.length, check ? 'verified' : 'prepared', historical.length);

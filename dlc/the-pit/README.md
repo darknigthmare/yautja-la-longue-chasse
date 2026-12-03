@@ -1,23 +1,20 @@
-# THE PIT — Packs de combattants
+# THE PIT — Combattants de campagne et packs DLC
 
-**Arid Ermit Yautja et Yautja Mutated sont inclus dans le jeu de base.** Tu peux les opposer en duel contre le CPU, en versus local ou en entraînement avec un dossier de DLC vide. Arid Ermit Yautja combat au **Cercle Ambre** et Yautja Mutated au **Cercle Sang**. Chacun a son défi de victoire contre le CPU et son titre à gagner. Leurs ressources sont livrées [avec le jeu](../../public/game/the-pit/base/).
+**Le jeu de base comprend les 30 rivaux du circuit de campagne.** Tu peux les choisir en duel contre le CPU, en versus local et en entraînement avec un dossier de DLC vide. Avec ta sauvegarde, **Ton Yautja** est une case supplémentaire qui reprend le nom et la tenue de ton chasseur. La [bible de la carrière](../../docs/the-pit/CARRIERE_DE_L_ARENE.md) présente les trente adversaires et la montée depuis les slums.
 
-![Sélecteur de The PIT sur un profil neuf avec Arid Ermit Yautja et Yautja Mutated disponibles et aucun DLC installé](roster-jeu-de-base.webp)
+**Arid Ermit Yautja et Yautja Mutated sont deux DLC individuels.** Le premier ouvre le Cercle Ambre et le second le Cercle Sang. Chacun apporte son défi et son titre. Le [catalogue des DLC](../../public/game/dlc/the-pit/catalogue.json) recense les 201 packs disponibles.
 
-Les 199 autres combattants ont chacun un DLC installable séparément. Les fiches de la sélection donnent les lieux, les sources, les défis et les récompenses de chaque personnage.
+![Écran du jeu avec le chasseur de campagne, les rivaux du roster de base et zéro DLC installé](roster-jeu-de-base.webp)
 
-| Distribution | Combattants | Secteurs sélectionnables | Défis | Récompenses |
-| --- | ---: | ---: | ---: | ---: |
-| Jeu de base | 2 | 2 | 2 | 2 |
-| DLC historiques V43, dont Warlord et Stone Heart | 18 | 36 | 54 | 54 |
-| Autres DLC | 181 | 181 | 181 | 181 |
-| **Total** | **201** | **219** | **237** | **237** |
+| Contenu | Combattants | Terrains ou secteurs | Épreuves |
+| --- | ---: | --- | --- |
+| Circuit de campagne, inclus | 30 et ton avatar de sauvegarde | 8 arènes du jeu | 18 épreuves classées |
+| Packs historiques V43 | 18 | 36 secteurs | 54 défis de DLC |
+| Autres packs, dont Arid Ermit et Yautja Mutated | 183 | 183 secteurs de duel | 183 défis de DLC |
 
-Chaque pack V43 contient un panorama partagé par deux secteurs voisins et trois défis propres au personnage. Les 181 autres DLC fournissent chacun un portrait de sélection, la fiche des variantes et techniques, un duel contre le CPU et un titre à gagner. Ces duels utilisent les mouvements et décors du jeu installé. Plusieurs personnages peuvent donc combattre dans le même lieu.
+Chaque pack V43 contient un panorama partagé par deux secteurs voisins et trois défis propres au personnage. Les 183 autres packs fournissent un portrait de sélection, la fiche des variantes et techniques, un duel contre le CPU et un titre à gagner.
 
-### Créations du projet et première édition
-
-Les deux combattants inclus sont les Yautja identifiés comme créations originales de *La Longue Chasse* dans les [fiches de provenance](../../app/game/systems/pitFidelityV91.ts). **Amengi female**, également introduite en V56, figure parmi les DLC en tant qu’invitée. Le [registre du contenu de base](../../app/game/data/pitBaseRoster.json) donne les identifiants distribués avec le jeu.
+### Parcours historiques
 
 La [première édition](../../app/game/systems/pitFirstEdition.ts) désigne les 12 combattants qui ont accès aux parcours Arcade, Circuit et Descente. Le tableau V43 ci-dessous les regroupe avec les quatre extensions Tracker, Greyback, Theta et Machiko Noguchi, puis les deux boss. Les 180 identités au préfixe `user-` proviennent des collections de visuels importées. Elles se retrouvent par identifiant dans le [catalogue des combattants et de leurs lieux](../../app/game/systems/pitDlcCatalogue.generated.json).
 
@@ -25,7 +22,7 @@ La [première édition](../../app/game/systems/pitFirstEdition.ts) désigne les 
 
 ## Installer un combattant dans le navigateur
 
-Une première visite donne accès aux deux combattants de base. Depuis le sélecteur, ouvre **Options, packs & parcours**, puis **Combattants, DLC et défis**. Dans **Explorer un combattant**, choisis un DLC et clique sur **Installer ce DLC**. Le navigateur télécharge et vérifie le manifeste et les ressources avant de débloquer le combattant et ses secteurs. Le choix est conservé dans ce navigateur. **Retirer ce DLC** reverrouille son contenu et conserve les récompenses déjà gagnées.
+Une première visite donne accès aux trente rivaux de campagne. Depuis le sélecteur, ouvre **Options, packs & parcours**, puis **DLC et défis**. Dans **Explorer un DLC**, choisis un DLC et clique sur **Installer ce DLC**. Le navigateur télécharge et vérifie le manifeste et les ressources avant de débloquer le combattant et ses secteurs. Le choix est conservé dans ce navigateur. **Retirer ce DLC** reverrouille son contenu et conserve les récompenses déjà gagnées.
 
 Avec une sauvegarde de campagne, **Ton Yautja** reste une case personnelle supplémentaire pour le duel, le versus local et l’entraînement. L’avatar porte sa tenue de campagne et peut affronter un combattant de base sans installer Jungle Hunter.
 
@@ -33,7 +30,7 @@ Avec une sauvegarde de campagne, **Ton Yautja** reste une case personnelle suppl
 
 1. Utilise une édition PC construite avec **la prise en charge des packs THE PIT**. Dans le menu **Jeu → Dossier des DLC The PIT**, ouvre le dossier d’installation. Les packs sont disponibles dans le [répertoire des packs](../../public/game/dlc/the-pit/).
 2. Copie chaque dossier `pit-…` souhaité, avec son `manifest.json` et son sous-dossier `assets`, dans `DLC/ThePIT/` à côté de l’exécutable. Crée ces deux répertoires si nécessaire. Pour ajouter City Hunter au roster de base, copie uniquement `pit-city-hunter`.
-3. Dans la sélection de THE PIT, choisis **Actualiser les packs**. Pour jouer un défi de boss, installe le boss et affronte-le avec un combattant du jeu de base ou un autre combattant disponible. Pour retirer un pack, déplace son dossier hors de `DLC/ThePIT/` et actualise la sélection. Si le dossier manque ou échoue au contrôle, le personnage et les secteurs propres au pack apparaissent en silhouette et leur sélection est bloquée. Un lieu d’extension partagé reste accessible tant qu’au moins un pack associé est installé. Les huit arènes de première édition, les deux exhibitions du jeu de base et leurs décors restent accessibles.
+3. Dans la sélection de THE PIT, choisis **Actualiser les packs**. Pour jouer un défi de boss, installe le boss et affronte-le avec un combattant du jeu de base ou un autre combattant disponible. Pour retirer un pack, déplace son dossier hors de `DLC/ThePIT/` et actualise la sélection. Si le dossier manque ou échoue au contrôle, le personnage et les secteurs propres au pack apparaissent en silhouette et leur sélection est bloquée. Un lieu d’extension partagé reste accessible tant qu’au moins un pack associé est installé. Les huit arènes de première édition accueillent aussi les combattants de campagne avec un dossier de DLC vide.
 
 Les silhouettes des combattants optionnels sont fournies avec le jeu. Voici la sélection avant et après le retrait du dossier Jungle Hunter.
 
@@ -62,7 +59,7 @@ La recherche par `fighterId` dans le [catalogue des packs](../../app/game/system
 | Terrain d’exhibition original | 88 | Arid Ermit Yautja au Cercle Ambre |
 | Tenue associée à un lieu commun de son jeu | 1 | Emissary dans Overgrowth, décor de *Predator: Hunting Grounds* |
 
-Les deux duels inclus et les 181 duels de cette série de DLC se répartissent sur **61 décors du jeu**. Les sources d’un pack peuvent attester un lieu ou une époque. La fiche précise les éléments recomposés pour le combat de profil. Trois exhibitions utilisent l’arène commune de THE PIT faute de lieu individuel établi.
+Les 183 duels de cette série de DLC se répartissent sur **61 décors du jeu**. Les sources d’un pack peuvent attester un lieu ou une époque. La fiche précise les éléments recomposés pour le combat de profil. Trois exhibitions utilisent l’arène commune de THE PIT faute de lieu individuel établi.
 
 ## Les 18 packs historiques et leurs secteurs
 

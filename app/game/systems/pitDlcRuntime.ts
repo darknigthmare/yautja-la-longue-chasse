@@ -1,5 +1,5 @@
 import { isPitWebPackStorageKey, readInstalledWebPackIds } from "./pitWebPackInstall";
-import { PIT_DLC_CATALOGUE, PIT_OPTIONAL_DLC_PACKS, getPitDlcPack, getPitDlcStagePack, isPitBaseFighter, pitPackAssetRoot } from './pitDlcCatalogue';
+import { PIT_DLC_CATALOGUE, PIT_OPTIONAL_DLC_PACKS, PIT_CAMPAIGN_STAGE_IDS, getPitDlcPack, getPitDlcStagePack, isPitBaseFighter, pitPackAssetRoot } from './pitDlcCatalogue';
 import fighterAssets from './pitDlcFighterAssets.json';
 import { PIT_VERSUS_FIGHTER_IDS, type PitVersusFighterId } from './pitRosterExpansion';
 import { PIT_FIRST_EDITION_ARENA_IDS } from './pitFirstEdition';
@@ -55,22 +55,24 @@ export async function refreshAfterWebPackChange() {
 }
 function publish(next: PitDlcSnapshot) { snapshot = next; subscribers.forEach(listener => listener()); return next; }
 export function isPitDlcFighterAvailable(id: string): boolean {
+  if (isPitBaseFighter(id)) return true;
   const pack = getPitDlcPack(id);
-  return Boolean(pack && (isPitBaseFighter(pack.fighterId) || packInstalled(pack.id)));
+  return Boolean(pack && packInstalled(pack.id));
 }
 export function isPitDlcArenaAvailable(id: string): boolean {
   const pack = getPitDlcStagePack(id);
   if (pack) return isPitDlcFighterAvailable(pack.fighterId);
   if (!baseArenaIds.has(id)) return false;
+  if (PIT_CAMPAIGN_STAGE_IDS.has(id)) return true;
   const owners = nativeOwners.get(id);
   return !owners || owners.some(isPitDlcFighterAvailable);
 }
 export function pitEntriesNeedDlcScan(fighters: readonly string[], arenas: readonly string[]): boolean {
-  return fighters.some(id => Boolean(getPitDlcPack(id)) && !isPitBaseFighter(id)) || arenas.some(id => {
+  return fighters.some(id => Boolean(getPitDlcPack(id))) || arenas.some(id => {
     const pack = getPitDlcStagePack(id);
-    if (pack) return !isPitBaseFighter(pack.fighterId);
-    const owners = nativeOwners.get(id);
-    return Boolean(owners && !owners.some(isPitBaseFighter));
+    if (pack) return true;
+    if (PIT_CAMPAIGN_STAGE_IDS.has(id)) return false;
+    return nativeOwners.has(id);
   });
 }
 export function getPitDlcBlockReason(fighters: readonly string[], arenas: readonly string[]): string | null {

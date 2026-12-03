@@ -2,7 +2,7 @@ import { readFile, mkdir, rename, writeFile } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createPitDlcService, readPitDistribution, verifyPitBasePacks } from '../desktop/pit-dlc.mjs';
+import { createPitDlcService, readPitDistribution, verifyPitCampaignAssets } from '../desktop/pit-dlc.mjs';
 import { gitObjectIdV1, readNativeAssetOriginV1 } from './native-asset-origin-v1.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
@@ -20,7 +20,7 @@ async function writeChanged(file, bytes) {
 
 // A source-light checkout keeps JSON local and serves rasters from a pinned Git
 // tree. Rescanning its filesystem would incorrectly lock every external bitmap.
-async function retainedPackStatus(gameRoot, base, catalogue, origin) {
+async function retainedPackStatus(gameRoot, campaignAssets, catalogue, origin) {
   const entries = new Map(origin.entries.map(entry => [entry.path, entry.blob]));
   async function readRetained(name) {
     const bytes = await readFile(path.join(gameRoot, name));
@@ -36,7 +36,9 @@ async function retainedPackStatus(gameRoot, base, catalogue, origin) {
       throw new Error('The PIT · ressources du personnage absentes de la version source : ' + pack.id);
     }
   }
-  for (const pack of base.packs) await verifyManifest(pack, 'the-pit/base');
+  for (const asset of campaignAssets) {
+    if (!entries.has(asset.path)) throw new Error('The PIT · ressource de campagne absente de la version source : ' + asset.path);
+  }
   const catalogueBytes = Buffer.from(JSON.stringify(catalogue, null, 2) + '\n');
   if (!(await readRetained('dlc/the-pit/catalogue.json')).equals(catalogueBytes)) {
     throw new Error('The PIT · le catalogue publié diffère du catalogue du jeu.');
@@ -60,10 +62,10 @@ async function retainedPackStatus(gameRoot, base, catalogue, origin) {
 export async function preparePitDlcWeb(root = project) {
   const gameRoot = path.join(root, 'public/game');
   const directory = path.join(gameRoot, 'dlc/the-pit');
-  const { base, optional } = await readPitDistribution(root);
+  const { campaignAssets, optional } = await readPitDistribution(root);
   const origin = readNativeAssetOriginV1(root);
-  if (origin) return retainedPackStatus(gameRoot, base, optional, origin);
-  await verifyPitBasePacks(path.join(gameRoot, 'the-pit/base'), base);
+  if (origin) return retainedPackStatus(gameRoot, campaignAssets, optional, origin);
+  await verifyPitCampaignAssets(gameRoot, campaignAssets);
   await mkdir(directory, { recursive: true });
   const { schemaVersion, packs, error } = await createPitDlcService({
     dlcRoot: directory,

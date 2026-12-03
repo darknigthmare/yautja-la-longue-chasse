@@ -98,13 +98,13 @@ test('storage write failures keep the last durable choices; unavailable storage 
   await assert.rejects(pit.removePitWebPack(albino), /indisponible/);
 });
 
-test('a fresh browser retains the two native fighters with every optional pack hosted; an opt-in opens only its fighter and sector', async t => {
+test('a fresh browser retains the native campaign roster with every optional pack hosted; an opt-in opens only its fighter and sector', async t => {
   browser(t);
   const snapshot = await pit.refreshPitDlc(hosted);
   assert.equal(snapshot.phase, 'ready');
   for (const fighter of pit.PIT_BASE_VERSUS_FIGHTER_IDS) assert(pit.isPitDlcFighterAvailable(fighter));
   for (const pack of pit.PIT_OPTIONAL_DLC_PACKS) assert(!pit.isPitDlcFighterAvailable(pack.fighterId));
-  const native = pit.getPitDlcPack(pit.PIT_BASE_VERSUS_FIGHTER_IDS[0]);
+  const native = { id: "pit-" + pit.PIT_BASE_VERSUS_FIGHTER_IDS[0] };
   await assert.rejects(pit.installPitWebPack(native, hosted), /optionnel/);
   await pit.installPitWebPack(ahab, hosted);
   await pit.refreshPitDlc(hosted);

@@ -29,28 +29,41 @@ class PackError extends Error {
   constructor(code) { super(REASONS[code]); this.code = code; }
 }
 
-/** The renderer knows every challenge. Only optional characters belong to the install scanner. */
+/** Campaign opponents belong to the renderer. Only optional packs enter the install scanner. */
 export async function readPitDistribution(root) {
   const readJson = async file => JSON.parse(await fs.readFile(path.join(root, file), "utf8"));
-  const [catalogue, { fighterIds }] = await Promise.all([
+  const [optional, rivals] = await Promise.all([
     readJson("app/game/systems/pitDlcCatalogue.generated.json"),
-    readJson("app/game/data/pitBaseRoster.json"),
+    readJson("app/game/data/pitCampaignRivals.json"),
   ]);
-  const baseIds = new Set(fighterIds);
-  const base = { ...catalogue, packs: catalogue.packs.filter(pack => baseIds.has(pack.fighterId)) };
-  if (!Array.isArray(fighterIds) || baseIds.size !== fighterIds.length || base.packs.length !== baseIds.size) {
-    throw new Error("The PIT · liste des combattants de base incompatible avec le catalogue.");
+  const optionalIds = new Set(optional.packs.map(pack => pack.fighterId));
+  if (!Array.isArray(rivals) || !rivals.length ||
+      rivals.some(rival => typeof rival.id !== "string" || !ID.test(rival.id) || optionalIds.has(rival.id)) ||
+      new Set(rivals.map(rival => rival.id)).size !== rivals.length) {
+    throw new Error("The PIT · les rivaux de campagne doivent être distincts du catalogue des DLC.");
   }
-  const optional = { ...catalogue, packs: catalogue.packs.filter(pack => !baseIds.has(pack.fighterId)) };
-  return { base, optional };
+  const campaignAssets = [];
+  for (const rival of rivals) {
+    const folder = "/game/the-pit/campaign-rivals/" + rival.id + "/";
+    const art = rival.art;
+    for (const [asset, sha256] of [[art?.src, art?.sha256], [art?.portrait, art?.portraitSha256], [art?.motion, art?.motionSha256]]) {
+      if (typeof asset !== "string" || !asset.startsWith(folder) || typeof sha256 !== "string" || !HASH.test(sha256) ||
+          !/^[a-z0-9_-]+\.(png|webp)$/.test(asset.slice(folder.length))) {
+        throw new Error("The PIT · ressource de campagne invalide : " + rival.id);
+      }
+      campaignAssets.push({ path: asset.slice("/game/".length), sha256 });
+    }
+  }
+  return { campaignAssets, optional };
 }
 
-export async function verifyPitBasePacks(directory, catalogue) {
-  if (!catalogue.packs.length) return;
-  const { packs, error } = await createPitDlcService({ dlcRoot: directory, catalogue }).scan();
-  const unavailable = packs.filter(pack => pack.status !== "installed");
-  if (error || unavailable.length) throw new Error("The PIT · contenu du jeu de base incomplet : " +
-    (error || unavailable.map(pack => pack.id).join(", ")));
+export async function verifyPitCampaignAssets(gameRoot, assets) {
+  for (const asset of assets) {
+    const bytes = await fs.readFile(path.join(gameRoot, asset.path));
+    if (!bytes.length || createHash("sha256").update(bytes).digest("hex") !== asset.sha256) {
+      throw new Error("The PIT · empreinte de campagne invalide : " + asset.path);
+    }
+  }
 }
 
 export function pitDlcDirectory({ isPackaged, appPath, executablePath }) {

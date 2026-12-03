@@ -2,7 +2,7 @@
 
 ## THE PIT
 
-Arid Ermit Yautja et Yautja Mutated sont jouables dès l’installation de THE PIT. Les 199 autres combattants ont chacun un DLC optionnel. Les 18 packs historiques proposent 36 secteurs et les 181 packs supplémentaires associent chaque combattant à un duel sur une arène du jeu. Les lieux, les défis, les récompenses et l’installation sur PC sont détaillés dans le [guide de THE PIT](the-pit/README.md).
+Le jeu de base comprend trente rivaux de campagne. Le joueur peut les affronter avec son propre Yautja, depuis les slums jusqu’au titre de champion. Les 201 packs supplémentaires comprennent notamment Arid Ermit Yautja et Yautja Mutated. [Carrière du monde natal](../docs/the-pit/CARRIERE_DE_L_ARENE.md) · [Packs et installation](the-pit/README.md)
 
 ## Chronique jouable du convoi de Sa’ren
 

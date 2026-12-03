@@ -15,26 +15,25 @@ const bundle = await build({
 const pit = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 const base = pit.PIT_BASE_VERSUS_FIGHTER_IDS;
 const optional = pit.PIT_OPTIONAL_DLC_PACKS;
-const all = pit.PIT_DLC_CATALOGUE.packs;
+const rivals = JSON.parse(await readFile('app/game/data/pitCampaignRivals.json', 'utf8'));
 const aStage = pack => pack.stageIds[0];
 
 function assertBasePlayable() {
   for (const id of base) {
-    const pack = pit.getPitDlcPack(id);
+    const stage = rivals.find(rival => rival.id === id).stageId;
+    assert.equal(pit.getPitDlcPack(id), undefined);
     const opponent = pit.defaultPitOpponent(id);
     assert(base.includes(opponent) && opponent !== id);
     assert.equal(pit.isPitDlcFighterAvailable(id), true);
-    assert.equal(pit.isPitDlcArenaAvailable(aStage(pack)), true);
-    if (pack.runtimeArenaId) assert.equal(pit.isPitDlcArenaAvailable(pack.runtimeArenaId), true);
-    assert.equal(pit.pitEntriesNeedDlcScan([id, opponent], [aStage(pack), 'the-pit']), false);
-    assert.equal(pit.getPitDlcBlockReason([id, opponent], [aStage(pack), 'the-pit']), null);
-    assert.equal(pit.pitPackAssetRoot(pack), '/game/the-pit/base/' + pack.id + '/assets');
+    assert.equal(pit.isPitDlcArenaAvailable(stage), true);
+    assert.equal(pit.pitEntriesNeedDlcScan([id, opponent], [stage, 'the-pit']), false);
+    assert.equal(pit.getPitDlcBlockReason([id, opponent], [stage, 'the-pit']), null);
   }
 }
 
 test('base duels and their sectors remain available before a scan, after failure and with zero DLC', async () => {
-  assert(base.length >= 2);
-  assert.equal(new Set([...base, ...optional.map(item => item.fighterId)]).size, all.length);
+  assert.equal(base.length, 30);
+  assert.equal(new Set([...base, ...optional.map(item => item.fighterId)]).size, pit.PIT_VERSUS_FIGHTER_IDS.length);
   assert.deepEqual(pit.PIT_ORDERED_VERSUS_FIGHTER_IDS.slice(0, base.length), base);
   assertBasePlayable();
   const failed = await pit.refreshPitDlc(async () => { throw Error('offline'); });
@@ -65,7 +64,7 @@ test('the browser rescans an opted-in pack while disregarding legacy status entr
   const pack = pit.getPitDlcPack('user-ahab');
   await pit.installPitWebPack(pack, async url => new Response(await readFile('public' + decodeURIComponent(url))));
   const manifest = await readFile('public/game/dlc/the-pit/' + pack.id + '/manifest.json');
-  const listed = [...base.map(id => pit.getPitDlcPack(id)), pack].map(entry => ({ id: entry.id, status: 'installed' }));
+  const listed = [...base.map(id => 'pit-' + id), pack.id].map(id => ({ id, status: 'installed' }));
   const calls = [];
   await pit.refreshPitDlc(async url => {
     calls.push(url);

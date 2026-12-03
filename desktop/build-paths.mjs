@@ -1,4 +1,4 @@
-import { readPitDistribution, verifyPitBasePacks } from "./pit-dlc.mjs";
+import { readPitDistribution, verifyPitCampaignAssets } from "./pit-dlc.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
@@ -103,8 +103,8 @@ export async function stageDesktopRenderer(renderer, destination, projectRoot) {
   } });
   const catalogueDirectory = path.join(destination, "game", "dlc", "the-pit");
   await fs.mkdir(catalogueDirectory, { recursive: true });
-  const { base, optional } = await readPitDistribution(projectRoot);
-  await verifyPitBasePacks(path.join(destination, "game/the-pit/base"), base);
+  const { campaignAssets, optional } = await readPitDistribution(projectRoot);
+  await verifyPitCampaignAssets(path.join(destination, "game"), campaignAssets);
   await fs.writeFile(path.join(catalogueDirectory, "catalogue.json"), JSON.stringify(optional, null, 2) + "\n");
 }
 

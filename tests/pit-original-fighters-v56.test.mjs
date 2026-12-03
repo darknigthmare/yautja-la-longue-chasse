@@ -15,8 +15,8 @@ const p=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFil
 const ids=['original-arid-ermit-yautja','original-mutated-yautja','guest-amengi-female'];
 
 test('three distinct supplied profiles survive the later V62 extension without changing first-edition progression or canon claims',()=>{
-  assert.deepEqual(p.PIT_ORIGINAL_FIGHTER_IDS_V56,ids);assert.equal(p.PIT_VERSUS_FIGHTER_IDS.length,201);
-  assert.equal(new Set(p.PIT_VERSUS_FIGHTER_IDS).size,201);assert.equal(p.PIT_FIRST_EDITION_FIGHTER_IDS.length,12);
+  assert.deepEqual(p.PIT_ORIGINAL_FIGHTER_IDS_V56,ids);assert.equal(p.PIT_VERSUS_FIGHTER_IDS.length,231);
+  assert.equal(new Set(p.PIT_VERSUS_FIGHTER_IDS).size,231);assert.equal(p.PIT_FIRST_EDITION_FIGHTER_IDS.length,12);
   for(const id of ids){const profile=p.getPitFighterProfile(id);assert.equal(profile.id,id);assert.equal(profile.canonicalIdentityVerified,false);
     assert.equal(profile.progressionAvailable,false);assert.equal(profile.nativeAnimationClips,0);assert.equal(profile.visualStatus,'single-static-cutout');
     assert.equal(p.PIT_FIGHTERS[id].canCloak,false);assert(!p.PIT_FIRST_EDITION_FIGHTER_IDS.includes(id));

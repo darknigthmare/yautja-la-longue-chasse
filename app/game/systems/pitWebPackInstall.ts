@@ -1,4 +1,4 @@
-import { getPitDlcPack, isPitBaseFighter, PIT_OPTIONAL_DLC_PACKS, type PitDlcPack } from './pitDlcCatalogue';
+import { getPitDlcPack, PIT_OPTIONAL_DLC_PACKS, type PitDlcPack } from './pitDlcCatalogue';
 
 const prefix = 'yautja.the-pit.web-pack.v1/';
 const manifestLimit = 4 * 1024 * 1024;
@@ -32,7 +32,7 @@ export function readInstalledWebPackIds(): ReadonlySet<string> {
 
 function trustedPack(input: PitDlcPack): PitDlcPack {
   const pack = getPitDlcPack(input.id);
-  if (!pack || pack.id !== input.id || isPitBaseFighter(pack.fighterId)) {
+  if (!pack || pack.id !== input.id) {
     throw new Error('Ce contenu ne correspond pas à un pack optionnel de THE PIT.');
   }
   return pack;

@@ -126,6 +126,7 @@ test('the real result callback never reports a preserved replay when recording f
  for(const scenario of ['success','throws','absent']){
   const notices=[],recorded=[];let forbiddenCalls=0;
   const callback=runInNewContext(`(()=>{${code};return callback;})()`,{
+   careerDuel:undefined, onCareerVerdict:undefined,
    combat:{phase:'match-over',frame:300,fighters:[{definitionId:'jungle-hunter'}],rules:{stageJourney:p.PIT_RESERVE_JOURNEY}},playbackReplay:null,bonusTrialRef:{current:null},reportedMatchFrameRef:{current:null},
    recorderRef:{current:scenario==='absent'?null:{finish:()=>{if(scenario==='throws')throw Error('recording failed');return {id:'actual-replay'};}}},
    setRecordedReplay:value=>recorded.push(value),setReplayNotice:message=>notices.push(message),setAriaAnnouncement:()=>{},isPitFirstEditionFighterId:()=>{forbiddenCalls++;throw Error('progression path must not run');},

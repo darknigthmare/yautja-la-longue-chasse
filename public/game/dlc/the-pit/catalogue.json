@@ -3144,6 +3144,138 @@
       }
     },
     {
+      "id": "pit-original-arid-ermit-yautja",
+      "fighterId": "original-arid-ermit-yautja",
+      "title": "Arid Ermit Yautja — Cercle Ambre",
+      "sourceWork": "Pack utilisateur V56 · Arid Ermit Yautja.png · création originale du projet",
+      "sourceUrls": [],
+      "continuityNote": "Cercle Ambre : cadre d’exposition original déjà jouable, choisi pour ce duel. Ce choix n’affirme ni planète natale, clan, ni biographie pour Arid Ermit Yautja.",
+      "intro": "Arid Ermit Yautja entre en lice sur le terrain « Cercle Ambre ».",
+      "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+      "stageIds": [
+        "arena-dlc-original-arid-ermit-yautja-duel"
+      ],
+      "stages": [
+        {
+          "id": "arena-dlc-original-arid-ermit-yautja-duel",
+          "slug": "duel",
+          "name": "Cercle Ambre · Arid Ermit Yautja",
+          "setting": "Sol translucide et silhouettes lointaines fixes",
+          "sector": 0,
+          "visualTheme": "Cercle Ambre",
+          "landmarks": [],
+          "canonicalStatus": "Cercle Ambre : cadre d’exposition original déjà jouable, choisi pour ce duel. Ce choix n’affirme ni planète natale, clan, ni biographie pour Arid Ermit Yautja.",
+          "palette": {
+            "sky": "#151b20",
+            "ground": "#2c3033",
+            "accent": "#a5b4be"
+          }
+        }
+      ],
+      "runtimeArenaId": "arena-087-cercle-ambre",
+      "stageBindingKind": "original-exhibition",
+      "role": "fighter",
+      "silhouetteKind": "yautja",
+      "artStatus": "not-generated",
+      "selectable": true,
+      "challenges": [
+        {
+          "id": "original-arid-ermit-yautja-exhibition-victory",
+          "title": "Victoire en exhibition",
+          "objective": "Remporter le duel contre le CPU avec Arid Ermit Yautja dans l’arène de son pack.",
+          "kind": "victory",
+          "target": 1,
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "duel"
+          ],
+          "playerFighterId": "original-arid-ermit-yautja",
+          "role": "play-fighter",
+          "cosmeticReward": "original-arid-ermit-yautja-title-duel"
+        }
+      ],
+      "rewards": [
+        "original-arid-ermit-yautja-title-duel"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "original-arid-ermit-yautja-title-duel",
+          "type": "title",
+          "label": "Arid Ermit Yautja · Victoire en exhibition",
+          "description": "Titre de profil gagné sur Cercle Ambre.",
+          "exclusiveToPack": "original-arid-ermit-yautja"
+        }
+      ],
+      "manifestSha256": "863f0b8fb2402b30467ea7220e25aaf542363c972b63fb5ad7cf2ee6c4e85e0b"
+    },
+    {
+      "id": "pit-original-mutated-yautja",
+      "fighterId": "original-mutated-yautja",
+      "title": "Yautja Mutated — Cercle Sang",
+      "sourceWork": "Pack utilisateur V56 · Yautja Mutated.png · création originale du projet",
+      "sourceUrls": [],
+      "continuityNote": "Cercle Sang : lieu d’exposition original du jeu, sans lien canonique ou cause de mutation attribuée à Yautja Mutated. Aucune scène de film réécrite.",
+      "intro": "Yautja Mutated entre en lice sur le terrain « Cercle Sang ».",
+      "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+      "stageIds": [
+        "arena-dlc-original-mutated-yautja-duel"
+      ],
+      "stages": [
+        {
+          "id": "arena-dlc-original-mutated-yautja-duel",
+          "slug": "duel",
+          "name": "Cercle Sang · Yautja Mutated",
+          "setting": "Dalle rouge désaturée, sans gore ni obstacle",
+          "sector": 0,
+          "visualTheme": "Cercle Sang",
+          "landmarks": [],
+          "canonicalStatus": "Cercle Sang : lieu d’exposition original du jeu, sans lien canonique ou cause de mutation attribuée à Yautja Mutated. Aucune scène de film réécrite.",
+          "palette": {
+            "sky": "#151b20",
+            "ground": "#2c3033",
+            "accent": "#a5b4be"
+          }
+        }
+      ],
+      "runtimeArenaId": "arena-085-cercle-sang",
+      "stageBindingKind": "original-exhibition",
+      "role": "fighter",
+      "silhouetteKind": "yautja",
+      "artStatus": "not-generated",
+      "selectable": true,
+      "challenges": [
+        {
+          "id": "original-mutated-yautja-exhibition-victory",
+          "title": "Victoire en exhibition",
+          "objective": "Remporter le duel contre le CPU avec Yautja Mutated dans l’arène de son pack.",
+          "kind": "victory",
+          "target": 1,
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "duel"
+          ],
+          "playerFighterId": "original-mutated-yautja",
+          "role": "play-fighter",
+          "cosmeticReward": "original-mutated-yautja-title-duel"
+        }
+      ],
+      "rewards": [
+        "original-mutated-yautja-title-duel"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "original-mutated-yautja-title-duel",
+          "type": "title",
+          "label": "Yautja Mutated · Victoire en exhibition",
+          "description": "Titre de profil gagné sur Cercle Sang.",
+          "exclusiveToPack": "original-mutated-yautja"
+        }
+      ],
+      "manifestSha256": "5882324ec6d1c2934c886693c9db132a07d5f928b3f29d9962edc8b0044f3fd6"
+    },
+    {
       "id": "pit-guest-amengi-female",
       "fighterId": "guest-amengi-female",
       "title": "Amengi female — Cercle Obsidienne",

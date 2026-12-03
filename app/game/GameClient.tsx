@@ -1,4 +1,5 @@
 "use client";
+import { settlePitCareerWin } from "./systems/pitCampaignCareerSave";
 import { LastLooksContext } from "./LastLooksContext";
 import { advanceLook, type LookChange } from "./systems/lastLooks";
 import { applyResidenceActionV149, emptyResidenceV149, houseForBuildingV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149, type ResidenceActionV149 } from "./systems/residenceV149";
@@ -7857,6 +7858,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             highContrast={save.settings.highContrastVision}
             lastReplay={lastPitReplay}
             personalFighterV147={pitPersonalV147}
+            campaignCareer={{ completed: save.pitCareer?.completedEvents ?? 0,
+              onWin: (index: number) => {
+                if (!sessionAliveRef.current || !reconcileNurseryAttempt()) return false;
+                const next = settlePitCareerWin(saveRef.current, entry.ownerCreatedAt, index);
+                return next !== null && persistNursery(next);
+              } }}
             reducedGore={save.settings.reducedGore}
             screenShake={save.settings.screenShake}
             unlockedCosmeticIds={pitUnlockedCosmeticIds}

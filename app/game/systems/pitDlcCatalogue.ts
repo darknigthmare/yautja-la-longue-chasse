@@ -1,5 +1,5 @@
 import data from './pitDlcCatalogue.generated.json';
-import baseRoster from '../data/pitBaseRoster.json';
+import campaignRivals from '../data/pitCampaignRivals.json';
 import type { PitRuntimeArenaId } from './pitArenaExtensions';
 
 export type PitDlcStageId = `arena-dlc-${string}`;
@@ -38,11 +38,12 @@ export const PIT_DLC_CATALOGUE: PitDlcCatalogue = {
     }),
   }),
 };
-const baseFighterIds = new Set<string>(baseRoster.fighterIds);
+const baseFighterIds = new Set<string>(campaignRivals.map(rival => rival.id));
+export const PIT_CAMPAIGN_STAGE_IDS: ReadonlySet<string> = new Set(campaignRivals.map(rival => rival.stageId));
 export const isPitBaseFighter = (fighterId: string): boolean => baseFighterIds.has(fighterId);
-export const PIT_OPTIONAL_DLC_PACKS = PIT_DLC_CATALOGUE.packs.filter(pack => !isPitBaseFighter(pack.fighterId));
+export const PIT_OPTIONAL_DLC_PACKS = PIT_DLC_CATALOGUE.packs;
 export function pitPackAssetRoot(pack: PitDlcPack): string {
-  return isPitBaseFighter(pack.fighterId) ? `/game/the-pit/base/${pack.id}/assets` : `/game/dlc/the-pit/${pack.id}/assets`;
+  return `/game/dlc/the-pit/${pack.id}/assets`;
 }
 const packById = new Map(PIT_DLC_CATALOGUE.packs.flatMap(pack => [[pack.id, pack], [pack.fighterId, pack]] as const));
 const stageById = new Map(PIT_DLC_CATALOGUE.packs.flatMap(pack => pack.stages.map(stage => [stage.id as string, stage] as const)));

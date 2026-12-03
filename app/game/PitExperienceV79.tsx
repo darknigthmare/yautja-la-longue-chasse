@@ -23,10 +23,11 @@ import {
 } from './systems/pitCharacterChroniclesV79';
 import type { PitNarrativeResultInput } from './systems/pitNarrativeTrialsV57';
 import { useMenuGamepad } from './useMenuGamepad';
+import PitCampaignCareer, { type PitCareerCampaignLink } from './PitCampaignCareer';
 import styles from './PitExperienceV79.module.css';
 
 export interface PitChronicleStorageV81 { getItem(key: string): string | null; setItem(key: string, value: string): void }
-type Props = ComponentProps<typeof PitCanvas> & { ownerSaveCreatedAt: string; chronicleStorage?: PitChronicleStorageV81 };
+type Props = ComponentProps<typeof PitCanvas> & { ownerSaveCreatedAt: string; chronicleStorage?: PitChronicleStorageV81; campaignCareer?: PitCareerCampaignLink };
 function subscribeCompactRoster(notify: () => void) {
   const media = window.matchMedia('(max-width: 760px)');
   media.addEventListener('change', notify); return () => media.removeEventListener('change', notify);
@@ -36,17 +37,20 @@ const desktopRosterSnapshot = () => false;
 
 /** The original versus controller is unmounted while reading. No combat input
  * listener or gamepad loop remains behind these menus or a second duel. */
-export default function PitExperienceV79({ ownerSaveCreatedAt, chronicleStorage, initialHonorRoute, ...pitProps }: Props) {
+export default function PitExperienceV79({ ownerSaveCreatedAt, chronicleStorage, campaignCareer, initialHonorRoute, ...pitProps }: Props) {
   const [selected, setSelected] = useState<PitVersusFighterId | null>(null);
   const [workbookExerciseV107, setWorkbookExerciseV107] = useState(false);
   const [lastFighter, setLastFighter] = useState<PitVersusFighterId | undefined>();
   const [entryHonorRoute, setEntryHonorRoute] = useState(initialHonorRoute);
   const [masksOpen, setMasksOpen] = useState(false);
+  const [careerOpen, setCareerOpen] = useState(false);
   const choose = (id: PitVersusFighterId) => { setEntryHonorRoute(undefined); setWorkbookExerciseV107(false); setLastFighter(id); setSelected(id); };
+  if (careerOpen && campaignCareer && pitProps.personalFighterV147) return <PitCampaignCareer key={ownerSaveCreatedAt} campaign={campaignCareer} personal={pitProps.personalFighterV147} pit={pitProps} onBack={() => setCareerOpen(false)} />;
   if (masksOpen) return <PitMasksBrokenPrologue key={ownerSaveCreatedAt}
     owner={ownerSaveCreatedAt} pit={pitProps} onClose={() => setMasksOpen(false)} />;
   if (workbookExerciseV107 && (selected === 'feral-hunter' || selected === 'scar')) return <PitWorkbookCampaignV107 key={ownerSaveCreatedAt+selected} fighterId={selected} owner={ownerSaveCreatedAt} pitProps={pitProps} storage={chronicleStorage} onBack={() => setWorkbookExerciseV107(false)} />;
   return selected === null ? <PitCanvas {...pitProps} ownerSaveCreatedAt={ownerSaveCreatedAt} initialHonorRoute={entryHonorRoute} initialLeftId={lastFighter ?? pitProps.initialLeftId} onOpenCharacterChronicle={choose}
+      onOpenCampaignCareer={campaignCareer && pitProps.personalFighterV147 ? () => { setEntryHonorRoute(undefined); setCareerOpen(true); } : undefined}
       onOpenMasksBrokenPrologue={() => { setEntryHonorRoute(undefined); setMasksOpen(true); }} />
     : <PitCharacterChronicleControllerV79 key={ownerSaveCreatedAt} ownerSaveCreatedAt={ownerSaveCreatedAt}
       selectedId={selected} onOpenWorkbookExerciseV107={() => setWorkbookExerciseV107(true)} onChoose={choose} onBack={() => setSelected(null)} pitProps={pitProps} chronicleStorage={chronicleStorage} />;

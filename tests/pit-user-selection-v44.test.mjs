@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 
 const bundle = await build({ stdin: { contents: `
 export {default as Selection} from './app/game/PitSelectionFlow';
-export {PIT_VERSUS_FIGHTER_IDS} from './app/game/systems/pitRosterExpansion';
+export {PIT_ORDERED_VERSUS_FIGHTER_IDS} from './app/game/systems/pitDlcRuntime';
 export {PIT_USER_FIGHTER_IDS,getPitFighterVariants} from './app/game/systems/pitUserRoster';
 export {PIT_ARENA_IDS} from './app/game/systems/pitCombat';
 export {createElement} from 'react';
@@ -13,7 +13,7 @@ export {renderToStaticMarkup} from 'react-dom/server';
 `, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', loader: { '.module.css': 'empty' }, logLevel: 'silent' });
 const evaluated = { exports: {} };
 new Function('require', 'module', 'exports', bundle.outputFiles[0].text)(createRequire(import.meta.url), evaluated, evaluated.exports);
-const { Selection, PIT_VERSUS_FIGHTER_IDS, PIT_USER_FIGHTER_IDS, getPitFighterVariants, PIT_ARENA_IDS, createElement, renderToStaticMarkup } = evaluated.exports;
+const { Selection, PIT_ORDERED_VERSUS_FIGHTER_IDS, PIT_USER_FIGHTER_IDS, getPitFighterVariants, PIT_ARENA_IDS, createElement, renderToStaticMarkup } = evaluated.exports;
 const noop = () => {};
 const render = overrides => renderToStaticMarkup(createElement(Selection, {
   playerId: 'jungle-hunter', opponentId: 'city-hunter', arenaId: PIT_ARENA_IDS[0],
@@ -28,14 +28,14 @@ const rosterIds = html => [...html.matchAll(/role="option"[^>]*data-choice-id="(
 const variantSelect = html => html.match(/<select[^>]*data-pit-variant-select[^>]*>(.*?)<\/select>/s)?.[1] ?? '';
 
 test('the live selection mounts one identity per tile and at most 24 portraits', () => {
-  const html = render();
+  const html = render({ playerId: PIT_ORDERED_VERSUS_FIGHTER_IDS[0] });
   const ids = rosterIds(html);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual(ids, PIT_VERSUS_FIGHTER_IDS.slice(0, 24));
-  assert.match(html, new RegExp(`data-pit-roster-total="${PIT_VERSUS_FIGHTER_IDS.length}"`));
+  assert.deepEqual(ids, PIT_ORDERED_VERSUS_FIGHTER_IDS.slice(0, 24));
+  assert.match(html, new RegExp(`data-pit-roster-total="${PIT_ORDERED_VERSUS_FIGHTER_IDS.length}"`));
   assert.match(html, /data-pit-roster-search/);
   assert.match(html, /aria-label="Rechercher un chasseur"/);
-  assert.ok(PIT_VERSUS_FIGHTER_IDS.length > 24, 'the supplied roster requires pagination');
+  assert.ok(PIT_ORDERED_VERSUS_FIGHTER_IDS.length > 24, 'the supplied roster requires pagination');
   assert.match(html, /aria-label="Pages des chasseurs"/);
 });
 
@@ -66,8 +66,8 @@ test('existing fighters retain their current presentation and can select a suppl
   assert.equal(rosterIds(imported).filter(value => value === id).length, 1);
 });
 test('selection remount shows the page of the retained fighter after a duel or mode change', () => {
-  const id = PIT_VERSUS_FIGHTER_IDS.at(-1);
-  const index = PIT_VERSUS_FIGHTER_IDS.indexOf(id);
+  const id = PIT_ORDERED_VERSUS_FIGHTER_IDS.at(-1);
+  const index = PIT_ORDERED_VERSUS_FIGHTER_IDS.indexOf(id);
   const expectedPage = Math.floor(index / 24) + 1;
   assert.ok(expectedPage > 1);
   const html = render({ playerId: id });

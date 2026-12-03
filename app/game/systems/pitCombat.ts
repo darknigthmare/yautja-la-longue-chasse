@@ -1,3 +1,4 @@
+import { PIT_CAMPAIGN_RIVAL_FIGHTERS, type PitCampaignRivalId } from './pitCampaignRivals';
 import { PIT_DLC_ARENAS, PIT_DLC_STAGE_IDS } from "./pitDlcCatalogue";
 import {PIT_WORKBOOK_COMBAT_RECIPE_V112, PIT_WORKBOOK_COMBAT_STATE_VERSION_V112, PIT_WORKBOOK_BACKWARD_THROW_V112, PIT_WORKBOOK_BACKWARD_THROW_LANDING_AGE_V112, isPitWorkbookRecipeV112 as isPitWorkbookRecipe, usesPitWorkbookMechanicsV112 as usesPitWorkbookMechanicsV106, usesPitWorkbookDevicesV112 as usesPitWorkbookDevicesV109, usesPitWorkbookForwardThrowV112, getPitWorkbookCombatMoveV112, getPitWorkbookBackwardThrowPositionV112, getPitWorkbookBackwardThrowActionFrameV112, type PitWorkbookRecipeV112 as PitWorkbookRecipe, type PitWorkbookCombatMoveKeyV112, type PitWorkbookBackwardThrowStateV112} from './pitWorkbookCombatV112';
 import {getPitWorkbookMinePlacementV107, getPitWorkbookShurikenLaunchV107, projectPitWorkbookDeviceAnchorV107} from './pitWorkbookDeviceSourceV107';
@@ -60,7 +61,7 @@ export const PIT_PRESSURE_GAIN_INTERVAL = 12;
 export const PIT_PRESSURE_MIN_DISTANCE = 140;
 export const PIT_PRESSURE_MAX_DISTANCE = 360;
 
-export type PitFighterId = PitFirstEditionCombatantId | PitExpansionFighterId | PitUserFighterId | PitOriginalFighterIdV56;
+export type PitFighterId = PitFirstEditionCombatantId | PitExpansionFighterId | PitUserFighterId | PitOriginalFighterIdV56 | PitCampaignRivalId;
 export type PitPlayableFighterId = PitFirstEditionFighterId;
 export type PitArenaId = PitRuntimeArenaId;
 export const PIT_PLAYABLE_FIGHTER_IDS = PIT_FIRST_EDITION_FIGHTER_IDS;
@@ -344,6 +345,7 @@ const CONTENT_FIGHTERS = {
   ...PIT_EXPANSION_FIGHTERS,
   ...PIT_ORIGINAL_FIGHTERS_V56,
   ...PIT_USER_FIGHTERS,
+  ...PIT_CAMPAIGN_RIVAL_FIGHTERS,
 };
 
 export const PIT_FIGHTERS: Record<PitFighterId, PitFighterDefinition> =

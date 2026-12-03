@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- installed local DLC panoramas */
 import { useState } from "react";
-import { PIT_DLC_CATALOGUE, PIT_OPTIONAL_DLC_PACKS, isPitBaseFighter, getPitDlcPack, getPitDlcStagePack, pitDlcStageArtUrl, type PitDlcChallenge, type PitDlcPack } from "./systems/pitDlcCatalogue";
+import { PIT_DLC_CATALOGUE, PIT_OPTIONAL_DLC_PACKS, getPitDlcPack, getPitDlcStagePack, pitDlcStageArtUrl, type PitDlcChallenge, type PitDlcPack } from "./systems/pitDlcCatalogue";
 import { isPitDlcArenaAvailable, isPitDlcFighterAvailable, refreshAfterWebPackChange } from "./systems/pitDlcRuntime";
 import { isPitVersusFighterId, canPitFighterEnterMode, type PitVersusFighterId } from "./systems/pitRosterExpansion";
 import { type PitArenaId } from "./systems/pitCombat";
@@ -60,15 +60,14 @@ export default function PitDlcPackPanel(props: Props) {
   const canChoose = isPitVersusFighterId(pack.fighterId) && canPitFighterEnterMode(pack.fighterId, props.mode);
   const canChooseStage = props.mode === "cpu" || props.mode === "local" || props.mode === "training";
   return <details className={styles.dlcPackPanel} data-pit-dlc-catalogue>
-    <summary>Combattants, DLC et défis</summary>
+    <summary>DLC et défis</summary>
     <div className={styles.dlcPackHeading}>
-      <label>Explorer un combattant
+      <label>Explorer un DLC
         <select value={pack.id} onChange={event => { setBrowsedPack(event.target.value); setInstallMessage(""); }} disabled={props.locked || busy}>
-          <optgroup label="Jeu de base">{PIT_DLC_CATALOGUE.packs.filter(entry => isPitBaseFighter(entry.fighterId)).map(entry => <option key={entry.id} value={entry.id}>{entry.title} · inclus</option>)}</optgroup>
-          <optgroup label="DLC">{PIT_OPTIONAL_DLC_PACKS.map(entry => <option key={entry.id} value={entry.id}>{entry.title}{isPitDlcFighterAvailable(entry.fighterId) ? " · installé" : " · non installé"}</option>)}</optgroup>
+          {PIT_OPTIONAL_DLC_PACKS.map(entry => <option key={entry.id} value={entry.id}>{entry.title}{isPitDlcFighterAvailable(entry.fighterId) ? " · installé" : " · non installé"}</option>)}
         </select>
       </label>
-      <span>{isPitBaseFighter(pack.fighterId) ? "JEU DE BASE" : available ? "DLC INSTALLÉ" : "DLC NON INSTALLÉ"}</span>
+      <span>{available ? "DLC INSTALLÉ" : "DLC NON INSTALLÉ"}</span>
     </div>
     <h3>{pack.title}</h3>
     {distribution?.webOffered !== undefined && <div className={styles.dlcPackHeading}>

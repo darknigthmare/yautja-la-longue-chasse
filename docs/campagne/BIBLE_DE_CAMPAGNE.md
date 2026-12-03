@@ -2,6 +2,10 @@
 
 Nov 5, 2026 · @darknigthmare
 
+## Du cercle des slums au titre de champion
+
+La carrière de The PIT suit le chasseur de ta sauvegarde au fil de six rangs. Les trente adversaires issus du monde natal sont également jouables en combat libre. La [bible de la carrière](../the-pit/CARRIERE_DE_L_ARENE.md) réunit les affiches, les tenues, les règles du relais et de la mêlée ainsi que les titres gagnés.
+
 ## Le Serment des Trois Cendres
 
 [La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes de Sa’ren, les trois enquêtes et les neuf contrats facultatifs des maisons. Les 27 terrains annexes s’ouvrent dans le journal et prolongent le récit sur Orun-Kel, Néméthis et Varkhess. Les planches des personnages, des armes et des pièces à conviction figurent dans la [bible illustrée](trois-cendres/Bible-illustree.pdf). Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.

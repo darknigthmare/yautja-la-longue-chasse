@@ -15,9 +15,9 @@ const packs = ['jungle-hunter', 'city-hunter', 'scarface', 'kok-warlord'].map(fi
   rewards: kinds.map(kind => `${fighterId}-reward-${kind}`),
 }));
 const shippedCatalogue = JSON.parse(await fs.readFile(new URL('../app/game/systems/pitDlcCatalogue.generated.json', import.meta.url), 'utf8'));
-const shippedBase = JSON.parse(await fs.readFile(new URL('../app/game/data/pitBaseRoster.json', import.meta.url), 'utf8'));
-const [basePlayer, baseOpponent] = shippedBase.fighterIds.map(id => shippedCatalogue.packs.find(pack => pack.fighterId === id));
-const catalogue = { schemaVersion: 1, gameId: 'yautja-the-pit', contentVersion: 'pit-dlc-v1', packs: [...packs, basePlayer, baseOpponent] };
+const campaignRivals = JSON.parse(await fs.readFile(new URL('../app/game/data/pitCampaignRivals.json', import.meta.url), 'utf8'));
+const [arid, mutated] = ['original-arid-ermit-yautja', 'original-mutated-yautja'].map(id => shippedCatalogue.packs.find(pack => pack.fighterId === id));
+const catalogue = { schemaVersion: 1, gameId: 'yautja-the-pit', contentVersion: 'pit-dlc-v1', packs: [...packs, arid, mutated] };
 const bundle = await build({
   stdin: { contents: [
     'export * from "./app/game/systems/pitCombat";',
@@ -155,25 +155,21 @@ test('only installed live solo matches with the pack fighter or an opposing boss
   const bossOpponent = p.createPitCombatState('jungle-hunter', 'kok-warlord', { arenaId: 'arena-dlc-kok-warlord-01' });
   assert(p.createPitDlcChallengeSession(bossOpponent, sessionOptions()));
 });
-test('base exhibitions award and preserve titles without installing packs, while optional opponents still require theirs', () => {
-  const stage = basePlayer.stageIds[0];
-  const state = p.createPitCombatState(basePlayer.fighterId, baseOpponent.fighterId, { arenaId: stage });
-  const won = driveMatch({ initialState: state, installed: [], resultId: 'base-victory' });
-  const challenge = basePlayer.challenges.find(entry => entry.kind === 'victory');
-  assert.ok(won.result.accepted);
+test('existing original-fighter titles survive reclassification, and native campaign rivals need no optional grant', () => {
+  const state = p.createPitCombatState(arid.fighterId, mutated.fighterId, { arenaId: arid.stageIds[0] });
+  assert.equal(p.createPitDlcChallengeSession(state, sessionOptions({ installedPackIds: [] })), null);
+  assert.equal(p.createPitDlcChallengeSession(state, sessionOptions({ installedPackIds: [arid.id] })), null);
+  const won = driveMatch({ initialState: state, installed: [arid.id, mutated.id], resultId: 'base-victory' });
+  const challenge = arid.challenges.find(entry => entry.kind === 'victory');
   assert.ok(won.result.unlockedChallengeIds.includes(challenge.id));
   assert.ok(won.result.unlockedCosmeticIds.includes(challenge.cosmeticReward));
   const storage = new Map();
   const adapter = {getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value)};
   assert.equal(p.savePitDlcProgress(won.result.progress, adapter), true);
   assert.deepEqual(p.loadPitDlcProgress(owner, adapter).progress, won.result.progress);
-
-  const againstDlc = p.createPitCombatState(basePlayer.fighterId, 'city-hunter', { arenaId: stage });
-  assert.equal(p.createPitDlcChallengeSession(againstDlc, sessionOptions({ installedPackIds: [] })), null);
-  assert.ok(p.createPitDlcChallengeSession(againstDlc, sessionOptions({ installedPackIds: ['pit-city-hunter'] })));
-  const onDlcStage = p.createPitCombatState('jungle-hunter', baseOpponent.fighterId, { arenaId: arena });
-  assert.equal(p.createPitDlcChallengeSession(onDlcStage, sessionOptions({ installedPackIds: [] })), null);
-  assert.ok(p.createPitDlcChallengeSession(onDlcStage, sessionOptions({ installedPackIds: ['pit-jungle-hunter'] })));
+  const versusNative = p.createPitCombatState('jungle-hunter', campaignRivals[0].id, { arenaId: arena });
+  assert.equal(p.createPitDlcChallengeSession(versusNative, sessionOptions({ installedPackIds: [] })), null);
+  assert.ok(p.createPitDlcChallengeSession(versusNative, sessionOptions({ installedPackIds: ['pit-jungle-hunter'] })));
 });
 test('real final wins unlock matching cosmetics once; losses and unfinished duels never unlock', () => {
   const win = driveMatch(); assert(win.result.accepted);

@@ -748,6 +748,7 @@ export interface GameSettings {
 }
 
 export interface SaveGame {
+  pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
   /** Optional pedagogical workshop; never a harvested trophy or promotion. */
   trophyTutorialV6?: import("./systems/trophyTutorialV6").TrophyTutorialStateV6 | null;
   /** Physical PLAN08 expedition, with distinct victory, crest and debrief receipts. */
