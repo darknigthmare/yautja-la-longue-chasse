@@ -117,7 +117,7 @@ async function freshPair(url,scenario){
     page.setDefaultTimeout(30000);page.on("pageerror",error=>errors.push(scenario+" "+id+": "+error.message));
     await page.goto(url,{waitUntil:"domcontentloaded"});await op(page).waitFor({timeout:40000});
     await op(page).locator('[data-war-command="briefing"]').waitFor({state:"visible"});
-    await nativePublic.ready(page);
+    await readyMountedNativeArtwork(page);
   }
   await a.evaluate(k=>localStorage.setItem(k,"hunter-campaign-safe"),sentinel);
   assert.equal(await read(a),null);assert.equal(await read(b),null);
@@ -222,7 +222,7 @@ try{
   await op(unsupported).getByRole("button",{name:/^Lancer :/}).click();
   await op(unsupported).getByRole("alert").filter({hasText:/Verrouillage sécurisé indisponible/}).waitFor();
   assert.equal(await readRaw(unsupported),null);
-  await nativePublic.ready(unsupported);
+  await readyMountedNativeArtwork(unsupported);
   await unsupported.close();
   pass("Missing Web Locks leaves persistent archive unchanged",{readOnly:true});
 
@@ -364,7 +364,7 @@ try{
   assert.equal(await a.evaluate(k=>localStorage.getItem(k),sentinel),"hunter-campaign-safe");
   assert.deepEqual(errors,[]);
   assert.deepEqual(nativeHttpErrors,[],"All requested native public resources must be served from committed source bytes");
-  await Promise.all([a,b].map(page=>nativePublic.ready(page)));nativePublic.assertSuccessful();
+  await Promise.all([a,b].map(page=>readyMountedNativeArtwork(page)));nativePublic.assertSuccessful();
   assert.equal(checks.length,14);
   const sourceAfter=await appSnapshot();assert.equal(sourceAfter.sha256,sourceBefore.sha256,"Application source changed during native QA");
   assert.equal(sha(await readFile(fileURLToPath(import.meta.url))),recipeSha256,"QA recipe changed during run");
@@ -373,16 +373,38 @@ try{
     sourceModes:["outer","stealth"],campaignUnchanged:true,oneToOneValidated:0,
     checks,errors,artApproved:false,campaignProbe:"Unrelated sentinel key only; no full SaveGame is mounted",
     clockFixture:"Date.now is advanced only in the disclosed simultaneous-due scenario; the native timers and persisted records are unchanged",
+    artworkPreparation:"All mounted source images, including lazy art in closed dialogs, are explicitly requested and decoded by this isolated QA fixture.",
     contextIsolation:"Each scenario uses a fresh BrowserContext; A/B share storage within that scenario, no localStorage or IDB deletion"};
   await writeFile(resolve(out,"v151-two-tab-operations-proof.json"),JSON.stringify(report,null,2)+"\n");
   console.log(JSON.stringify({checked:report.checked,preventedStaleReset:report.preventedStaleReset,
     modes:report.sourceModes,errors:report.errors.length},null,2));
   await ctx.close();
 }catch(error){
+  console.log("V151_BROWSER_FAILURE "+JSON.stringify({status:"FAIL",checked:checks.length,checks,errors,
+    nativePublic:nativePublic.evidence(),mountedArtwork:await mountedArtworkState(a),message:error.message}));
   await writeFile(resolve(out,"failure.json"),JSON.stringify({passed:false,checked:checks.length,checks,errors,nativePublic:nativePublic.evidence(),message:error.message,stack:error.stack,sourceBefore,sourceAfter:await appSnapshot(),recipeSha256},null,2)+"\n");
   await a?.screenshot({path:resolve(out,"failure.png"),fullPage:false}).catch(()=>{});
   throw error;
 }finally{
   await browser?.close();
   if(online){server.closeAllConnections();await new Promise(done=>server.close(done));}
+}
+
+/** This standalone fixture eagerly requests and decodes every mounted original
+ * image, including lazy artwork inside closed native dialogs. Hidden artwork
+ * admission is a disclosed preload only, never a gameplay or fidelity result. */
+async function readyMountedNativeArtwork(page){
+  await page.evaluate(async()=>{
+    const images=[...document.images];
+    for(const image of images)image.loading="eager";
+    await Promise.all(images.map(image=>image.decode()));
+  });
+  await nativePublic.ready(page);
+}
+async function mountedArtworkState(page){
+  return await page?.evaluate(()=>[...document.images].map(image=>({
+    src:image.getAttribute("src"),currentSrc:image.currentSrc,loading:image.loading,
+    complete:image.complete,naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,
+    closedDialog:Boolean(image.closest("dialog:not([open])")),
+  }))).catch(()=>[])??[];
 }
