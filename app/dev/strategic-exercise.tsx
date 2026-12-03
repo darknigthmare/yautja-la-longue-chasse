@@ -37,7 +37,7 @@ function OrbitalExercise({ save, suspended, onClose, onNotify }: Props) {
   const [systemId, setSystemId] = useState("system-oseris");
   const [routes, setRoutes] = useState(() => devOrbitalRoutes(save.createdAt, "system-oseris"));
   const routesRef = useRef(routes);
-  const ship = useMemo(devOrbitalShip, []);
+  const ship = useMemo(() => devOrbitalShip(), []);
   const initialState = useMemo(() => devOrbitalNavigation(systemId), [systemId]);
   return <section data-dev-orbital-signals data-dev-orbital-system={systemId}>
     <div className={styles.form}>
