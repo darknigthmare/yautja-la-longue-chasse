@@ -1,4 +1,5 @@
 import data from './pitDlcCatalogue.generated.json';
+import baseRoster from '../data/pitBaseRoster.json';
 import type { PitRuntimeArenaId } from './pitArenaExtensions';
 
 export type PitDlcStageId = `arena-dlc-${string}`;
@@ -37,6 +38,12 @@ export const PIT_DLC_CATALOGUE: PitDlcCatalogue = {
     }),
   }),
 };
+const baseFighterIds = new Set<string>(baseRoster.fighterIds);
+export const isPitBaseFighter = (fighterId: string): boolean => baseFighterIds.has(fighterId);
+export const PIT_OPTIONAL_DLC_PACKS = PIT_DLC_CATALOGUE.packs.filter(pack => !isPitBaseFighter(pack.fighterId));
+export function pitPackAssetRoot(pack: PitDlcPack): string {
+  return isPitBaseFighter(pack.fighterId) ? `/game/the-pit/base/${pack.id}/assets` : `/game/dlc/the-pit/${pack.id}/assets`;
+}
 const packById = new Map(PIT_DLC_CATALOGUE.packs.flatMap(pack => [[pack.id, pack], [pack.fighterId, pack]] as const));
 const stageById = new Map(PIT_DLC_CATALOGUE.packs.flatMap(pack => pack.stages.map(stage => [stage.id as string, stage] as const)));
 const stagePackById = new Map(PIT_DLC_CATALOGUE.packs.flatMap(pack => pack.stageIds.map(id => [id as string, pack] as const)));
@@ -59,5 +66,5 @@ export const PIT_DLC_ARENAS = Object.fromEntries(PIT_DLC_CATALOGUE.packs.flatMap
 }])));
 export function pitDlcStageArtUrl(id: string): string | undefined {
   const pack = getPitDlcStagePack(id);
-  return pack?.panorama ? `/game/dlc/the-pit/${pack.id}/assets/stages/panorama.png` : undefined;
+  return pack?.panorama ? `${pitPackAssetRoot(pack)}/stages/panorama.png` : undefined;
 }

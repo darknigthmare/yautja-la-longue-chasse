@@ -261,16 +261,28 @@ test("a missing, malformed or ambiguous core catalogue fails closed", async (t) 
   }
 });
 
+async function writeDistribution(root, catalogue, fighterIds) {
+  const file = path.join(root, "app/game/systems/pitDlcCatalogue.generated.json");
+  const baseFile = path.join(root, "app/game/data/pitBaseRoster.json");
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.mkdir(path.dirname(baseFile), { recursive: true });
+  await fs.writeFile(file, JSON.stringify(catalogue));
+  await fs.writeFile(baseFile, JSON.stringify({ fighterIds }));
+  return file;
+}
+
 test("desktop staging produces an ASAR with the trusted catalogue even when web packs are absent or stale", async t => {
   const { stageDesktopRenderer } = await import("../desktop/build-paths.mjs");
   const { createPackage, listPackage, extractFile } = await import("@electron/asar");
   const f = await fixture(t);
   const renderer = path.join(f.temporary, "renderer");
-  const catalogueFile = path.join(f.temporary, "trusted.json");
-  await fs.writeFile(catalogueFile, JSON.stringify(f.catalogue));
+  const expectedOptional = { ...f.catalogue, packs: f.catalogue.packs.filter(pack => pack.fighterId === "jungle-hunter") };
+  await writeDistribution(f.temporary, f.catalogue, ["city-hunter"]);
   await fs.mkdir(renderer);
   await fs.writeFile(path.join(renderer, "index.html"), "game");
   const publicDlc = path.join(renderer, "game/dlc/the-pit");
+  const baseFolder = path.join(renderer, "game/the-pit/base/pit-city-hunter");
+  await fs.cp(await f.install("pit-city-hunter"), baseFolder, { recursive: true });
   for (const scenario of ["clean", "installed"]) {
     if (scenario === "installed") {
       await f.install();
@@ -278,12 +290,13 @@ test("desktop staging produces an ASAR with the trusted catalogue even when web 
       await fs.writeFile(path.join(publicDlc, "catalogue.json"), "stale web catalogue");
     }
     const stage = path.join(f.temporary, "stage-" + scenario);
-    await stageDesktopRenderer(renderer, stage, catalogueFile);
+    await stageDesktopRenderer(renderer, stage, f.temporary);
     const asar = path.join(f.temporary, scenario + ".asar");
     await createPackage(stage, asar);
     assert.deepEqual(listPackage(asar).map(name => name.replaceAll("\\", "/")).filter(name => name.startsWith("/game/dlc/the-pit/")),
       ["/game/dlc/the-pit/catalogue.json"]);
-    assert.deepEqual(JSON.parse(extractFile(asar, "game/dlc/the-pit/catalogue.json")), f.catalogue);
+    assert.deepEqual(JSON.parse(extractFile(asar, "game/dlc/the-pit/catalogue.json")), expectedOptional);
+    assert.deepEqual(extractFile(asar, "game/the-pit/base/pit-city-hunter/assets/stages/panorama.png"), bytes);
   }
 });
 
@@ -295,12 +308,13 @@ test("full and source-light web delivery keep a partial installation and its pin
   await f.install();
   const root = path.join(f.temporary, "web");
   const publicDlc = path.join(root, "public/game/dlc/the-pit");
-  const source = path.join(root, "app/game/systems/pitDlcCatalogue.generated.json");
+  const source = await writeDistribution(root, f.catalogue, ["city-hunter"]);
   await fs.cp(f.dlcRoot, publicDlc, { recursive: true });
-  await fs.mkdir(path.dirname(source), { recursive: true });
-  await fs.writeFile(source, JSON.stringify(f.catalogue));
+  const core = path.join(root, "public/game/the-pit/base/pit-city-hunter");
+  await assert.rejects(preparePitDlcWeb(root), /jeu de base incomplet/);
+  await fs.cp(await f.install("pit-city-hunter"), core, { recursive: true });
   const initial = await preparePitDlcWeb(root);
-  assert.deepEqual(initial.map(entry => entry.status), ["installed", "missing"]);
+  assert.deepEqual(initial.map(entry => [entry.id, entry.status]), [["pit-jungle-hunter", "installed"]]);
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
   git("init", "-q");
   git("add", "public");
@@ -312,7 +326,8 @@ test("full and source-light web delivery keep a partial installation and its pin
   for (const name of Object.keys(sourceFiles).filter(name => /\.(png|webp)$/.test(name))) {
     await fs.unlink(path.join(publicDlc, "pit-jungle-hunter", name));
   }
+  await fs.unlink(path.join(core, "assets/stages/panorama.png"));
   assert.deepEqual(await preparePitDlcWeb(root), initial);
-  await fs.writeFile(source, JSON.stringify({ ...f.catalogue, packs: f.catalogue.packs.slice(0, 1) }));
+  await fs.writeFile(source, JSON.stringify({ ...f.catalogue, packs: f.catalogue.packs.slice(1) }));
   await assert.rejects(preparePitDlcWeb(root), /catalogue/);
 });

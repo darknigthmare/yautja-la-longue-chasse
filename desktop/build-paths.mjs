@@ -1,3 +1,4 @@
+import { readPitDistribution, verifyPitBasePacks } from "./pit-dlc.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
@@ -93,7 +94,7 @@ export async function directoryBytes(directory, { followLinks = false } = {}, an
 // Electron resolves optional pack bytes exclusively beside the executable. Use
 // the same trusted catalogue as the renderer bundle, even on a clean PC build
 // with an empty public DLC directory or a web scan from an older checkout.
-export async function stageDesktopRenderer(renderer, destination, catalogueFile) {
+export async function stageDesktopRenderer(renderer, destination, projectRoot) {
   await fs.cp(renderer, destination, { recursive: true, dereference: false, filter: async source => {
     const relative = path.relative(renderer, source).split(path.sep).join("/");
     if (relative === "game/dlc/the-pit") return false;
@@ -102,7 +103,9 @@ export async function stageDesktopRenderer(renderer, destination, catalogueFile)
   } });
   const catalogueDirectory = path.join(destination, "game", "dlc", "the-pit");
   await fs.mkdir(catalogueDirectory, { recursive: true });
-  await fs.copyFile(catalogueFile, path.join(catalogueDirectory, "catalogue.json"));
+  const { base, optional } = await readPitDistribution(projectRoot);
+  await verifyPitBasePacks(path.join(destination, "game/the-pit/base"), base);
+  await fs.writeFile(path.join(catalogueDirectory, "catalogue.json"), JSON.stringify(optional, null, 2) + "\n");
 }
 
 export async function sha256File(file) {

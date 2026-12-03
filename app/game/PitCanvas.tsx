@@ -207,13 +207,13 @@ import { drawPitPersonalFighterV147, isPitPersonalFighterArtReadyV147, loadPitPe
 import type { PitFighterArtBank } from "./pitFighterRendering";
 import {
   PIT_PERSONAL_FIGHTER_BASE_V147, canPitPersonalFighterEnterModeV147, cyclePitPersonalModeV147,
-  isPitPersonalFighterLiveV147, pitSlotDisplayNameV147,
+  isPitPersonalFighterLiveV147, pitFightersRequiringPacksV147, pitSlotDisplayNameV147,
 } from "./systems/pitPersonalFighterV147";
 import { usePitCombatViewport } from "./usePitCombatViewport";
 import PitDlcSilhouette from "./PitDlcSilhouette";
 import PitDlcPackPanel from "./PitDlcPackPanel";
 import { usePitDlc } from "./usePitDlc";
-import { getPitDlcBlockReason, getPitDlcSnapshot, isPitDlcFighterAvailable, isPitDlcArenaAvailable, refreshPitDlc } from "./systems/pitDlcRuntime";
+import { getPitDlcBlockReason, getPitDlcSnapshot, pitEntriesNeedDlcScan, PIT_BASE_VERSUS_FIGHTER_IDS, defaultPitOpponent, isPitDlcFighterAvailable, isPitDlcArenaAvailable, refreshPitDlc } from "./systems/pitDlcRuntime";
 import { PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStage, pitDlcStageArtUrl, type PitDlcPack } from "./systems/pitDlcCatalogue";
 import { createPitDlcChallengeSession, recordPitDlcChallengeFrame, finishPitDlcChallenges, loadPitDlcProgress, savePitDlcProgress, type PitDlcProgress, type PitDlcChallengeSession } from "./systems/pitDlcChallenges";
 import styles from "./PitCanvas.module.css";
@@ -1340,8 +1340,8 @@ function PitDuelScreen({
   const [mode, setMode] = useState<PitMode>(() => masksBrokenPractice ? "training" : honorRoute?.mode ?? "cpu");
   const [leftId, setLeftId] = useState<PitVersusFighterId>(() => narrativeEncounter?.leftId ??
     (isPitVersusFighterId(honorRoute?.fighterId) ? honorRoute.fighterId : isPitVersusFighterId(initialLeftId) &&
-      (!honorRoute || canPitFighterEnterMode(initialLeftId, honorRoute.mode)) ? initialLeftId : "jungle-hunter"));
-  const [rightId, setRightId] = useState<PitVersusFighterId>(() => narrativeEncounter?.rightId ?? (leftId === "berserker" ? "jungle-hunter" : "berserker"));
+      (!honorRoute || canPitFighterEnterMode(initialLeftId, honorRoute.mode)) ? initialLeftId : PIT_BASE_VERSUS_FIGHTER_IDS[0]));
+  const [rightId, setRightId] = useState<PitVersusFighterId>(() => narrativeEncounter?.rightId ?? defaultPitOpponent(leftId));
   const [leftVariantId, setLeftVariantId] = useState<string | null>(null);
   const [rightVariantId, setRightVariantId] = useState<string | null>(null);
   // V147: J1 plays the campaign Yautja over the base fighter (presentation only).
@@ -1585,15 +1585,21 @@ function PitDuelScreen({
     ? "Le dernier duel enregistré est illisible ou incompatible."
     : "";
   const activeReplayNotice = replayNotice || invalidReplayMessage;
+  const personalAvailableV147 = Boolean(personalFighterV147) && !narrativeEncounter;
+  const personalChosenV147 = personalSelectedV147 && personalAvailableV147 && leftId === PIT_PERSONAL_FIGHTER_BASE_V147;
+  const personalLiveV147 = Boolean(combat) && isPitPersonalFighterLiveV147({
+    selected: personalChosenV147, available: personalAvailableV147, playback: Boolean(playbackReplay),
+    slotFighterId: combat?.fighters[0]?.definitionId,
+  });
   const replayDlcBlockReason = availableReplay ? getPitDlcBlockReason(availableReplay.fighters, pitStageJourneyArtIds(availableReplay.arenaId, availableReplay.rules.stageJourney)) : null;
-  const currentDlcBlockReason = combat ? getPitDlcBlockReason(combat.fighters.map(fighter => fighter.definitionId), pitStageJourneyArtIds(combat.arenaId, combat.rules.stageJourney)) : null;
+  const currentDlcBlockReason = combat ? getPitDlcBlockReason(pitFightersRequiringPacksV147(combat.fighters.map(fighter => fighter.definitionId), personalLiveV147), pitStageJourneyArtIds(combat.arenaId, combat.rules.stageJourney)) : null;
   const requirePitDlcContent = useCallback(async (fighters: readonly string[], arenas: readonly string[]) => {
     if (dlcCheckPendingRef.current) return false;
     const epoch = dlcActionEpochRef.current;
     dlcCheckPendingRef.current = true;
     setDlcChecking(true);
     try {
-      await refreshPitDlc();
+      if (pitEntriesNeedDlcScan(fighters, arenas)) await refreshPitDlc();
       if (epoch !== dlcActionEpochRef.current) return false;
       const reason = getPitDlcBlockReason(fighters, arenas);
       if (reason) {
@@ -1605,9 +1611,9 @@ function PitDuelScreen({
       return true;
     } finally { dlcCheckPendingRef.current = false; setDlcChecking(false); }
   }, []);
-  const beginDlcChallengeTracking = useCallback((state: PitCombatState, nextMode: PitMode) => {
+  const beginDlcChallengeTracking = useCallback((state: PitCombatState, nextMode: PitMode, campaignAvatar: boolean) => {
     const loaded = ownerSaveCreatedAt ? loadPitDlcProgress(ownerSaveCreatedAt) : null;
-    dlcChallengeSessionRef.current = loaded?.progress ? createPitDlcChallengeSession(state, {
+    dlcChallengeSessionRef.current = loaded?.progress && !campaignAvatar ? createPitDlcChallengeSession(state, {
       resultId: matchResultIdRef.current,
       ownerSaveCreatedAt: loaded.progress.ownerSaveCreatedAt,
       playerSlot: 0,
@@ -1663,12 +1669,6 @@ function PitDuelScreen({
     selectedArcadeCosmetic && selectedCosmeticUnlocked && equippedCosmeticId === selectedArcadeCosmetic.id
       ? selectedArcadeCosmetic
       : null;
-  const personalAvailableV147 = Boolean(personalFighterV147) && !narrativeEncounter;
-  const personalChosenV147 = personalSelectedV147 && personalAvailableV147 && leftId === PIT_PERSONAL_FIGHTER_BASE_V147;
-  const personalLiveV147 = Boolean(combat) && isPitPersonalFighterLiveV147({
-    selected: personalChosenV147, available: personalAvailableV147, playback: Boolean(playbackReplay),
-    slotFighterId: combat?.fighters[0]?.definitionId,
-  });
   const personalNameV147 = personalChosenV147 && !playbackReplay ? personalFighterV147?.name ?? null : null;
   useEffect(() => {
     personalNameRefV147.current = personalNameV147;
@@ -1689,7 +1689,8 @@ function PitDuelScreen({
     setLeftVariantId(null);
     setReplayNotice("");
     if (rightId === PIT_PERSONAL_FIGHTER_BASE_V147) {
-      setRightId(PIT_VERSUS_FIGHTER_IDS.find(id => id !== PIT_PERSONAL_FIGHTER_BASE_V147) ?? "berserker");
+      const opponent = PIT_VERSUS_FIGHTER_IDS.find(id => id !== PIT_PERSONAL_FIGHTER_BASE_V147 && isPitDlcFighterAvailable(id));
+      if (opponent) setRightId(opponent);
       setRightVariantId(null);
     }
   }, [mode, personalAvailableV147, rightId]);
@@ -2107,7 +2108,7 @@ function PitDuelScreen({
     }
     const prepared = preparePitTrainingBriefing(current, id);
     const resultId = matchResultIdRef.current;
-    if (!await requirePitDlcContent(prepared.state.fighters.map(fighter => fighter.definitionId), [prepared.state.arenaId])) return;
+    if (!await requirePitDlcContent(pitFightersRequiringPacksV147(prepared.state.fighters.map(fighter => fighter.definitionId), personalLiveV147), [prepared.state.arenaId])) return;
     if (!combatRef.current || combatRef.current.rules.mode !== "training" || resultId !== matchResultIdRef.current) return;
     clearTrainingActivity();
     resetLiveInputs();
@@ -2123,12 +2124,12 @@ function PitDuelScreen({
     setAriaAnnouncement(prepared.lesson.message);
     changeCombat(prepared.state);
     window.requestAnimationFrame(() => trainingBriefingRef.current?.focus({ preventScroll: true }));
-  }, [setAnnouncement, changeCombat, clearTrainingActivity, resetLiveInputs, requirePitDlcContent]);
+  }, [setAnnouncement, changeCombat, clearTrainingActivity, resetLiveInputs, requirePitDlcContent, personalLiveV147]);
 
   const beginPreparedTrainingLesson = useCallback(async () => {
     const current = combatRef.current, lesson = trainingLessonRef.current;
     if (!current || !lesson) return;
-    if (!await requirePitDlcContent(current.fighters.map(fighter => fighter.definitionId), [current.arenaId])) return;
+    if (!await requirePitDlcContent(pitFightersRequiringPacksV147(current.fighters.map(fighter => fighter.definitionId), personalLiveV147), [current.arenaId])) return;
     if (combatRef.current !== current || trainingLessonRef.current !== lesson) return;
     const started = beginPitTrainingBriefing(current, lesson, {
       status: trainingBriefingAssetStatus, canBegin: canBeginTrainingLesson,
@@ -2143,7 +2144,7 @@ function PitDuelScreen({
     setAnnouncement("EXERCICE GUIDÉ");
     setAriaAnnouncement("Exercice commencé. " + started.lesson.message);
     focusCombatRoot();
-  }, [setAnnouncement, canBeginTrainingLesson, trainingBriefingAssetStatus, focusCombatRoot, resetLiveInputs, requirePitDlcContent]);
+  }, [setAnnouncement, canBeginTrainingLesson, trainingBriefingAssetStatus, focusCombatRoot, resetLiveInputs, requirePitDlcContent, personalLiveV147]);
 
   useEffect(() => {
     if (trainingLesson?.status !== "briefing") return;
@@ -2191,7 +2192,7 @@ function PitDuelScreen({
     nextMode: PitMode,
     descentRunState?: PitDescentRun,
     descentNode?: PitDescentNode,
-    useLinkedStage?: boolean,
+    options: { linkedStage?: boolean; campaignAvatar?: boolean } = {},
   ) => {
     if (playerId === opponentId) {
       const message = "Choisissez deux combattants différents pour entrer dans l’arène.";
@@ -2199,8 +2200,9 @@ function PitDuelScreen({
       setAriaAnnouncement(message);
       return;
     }
-    const nextJourney = (useLinkedStage ?? stageJourneyEnabled) && (nextMode === "cpu" || nextMode === "local" || nextMode === "training") ? getPitStageJourneyForArena(nextArenaId)?.id : undefined;
-    if (!await requirePitDlcContent([playerId, opponentId], pitStageJourneyArtIds(nextArenaId, nextJourney))) return;
+    const nextJourney = (options.linkedStage ?? stageJourneyEnabled) && (nextMode === "cpu" || nextMode === "local" || nextMode === "training") ? getPitStageJourneyForArena(nextArenaId)?.id : undefined;
+    const campaignAvatar = options.campaignAvatar === true && playerId === PIT_PERSONAL_FIGHTER_BASE_V147 && canPitPersonalFighterEnterModeV147(nextMode);
+    if (!await requirePitDlcContent(pitFightersRequiringPacksV147([playerId, opponentId], campaignAvatar), pitStageJourneyArtIds(nextArenaId, nextJourney))) return;
     const playerVariant = playerId === leftId ? leftVariantId : null;
     const opponentVariant = opponentId === rightId ? rightVariantId : null;
     const normalMoves = narrativeEncounter?.normalMoves ?? (workbookCombatEnabledV112 && getPitWorkbookBackwardThrowSupportV112(playerId, opponentId, [playerVariant, opponentVariant]).supported && (nextMode === 'cpu' || nextMode === 'local' || nextMode === 'training') ? PIT_WORKBOOK_COMBAT_RECIPE_V112 : workbookCombatEnabledV109 && getPitWorkbookForwardThrowSupportV109(playerId, opponentId, [playerVariant, opponentVariant]).supported && (nextMode === 'cpu' || nextMode === 'local' || nextMode === 'training') ? PIT_WORKBOOK_COMBAT_RECIPE_V109 :
@@ -2256,7 +2258,8 @@ function PitDuelScreen({
     reportedMatchFrameRef.current = null;
     matchResultIdRef.current = createPitResultId();
     setActiveMatchResultId(matchResultIdRef.current);
-    beginDlcChallengeTracking(next, nextMode);
+    setPersonalSelectedV147(campaignAvatar);
+    beginDlcChallengeTracking(next, nextMode, campaignAvatar);
     replayReaderRef.current = null;
     setPlaybackReplay(null);
     setReplayEnded(false);
@@ -2548,14 +2551,19 @@ function PitDuelScreen({
       );
       return;
     }
-    if (!await requirePitDlcContent([leftId, rightId], pitStageJourneyArtIds(arenaId, selectedJourney))) return;
+    if (personalChosenV147 && !isPitPersonalFighterArtReadyV147(personalArtV147)) {
+      setReplayNotice("La tenue de ton Yautja est en cours de chargement. Réessaie quand elle est prête.");
+      void loadPitPersonalFighterArtV147().then(setPersonalArtV147);
+      return;
+    }
+    if (!await requirePitDlcContent(pitFightersRequiringPacksV147([leftId, rightId], personalChosenV147), pitStageJourneyArtIds(arenaId, selectedJourney))) return;
     arcadeRunRef.current = null;
     setArcadeRun(null);
     circuitRunRef.current = null;
     setCircuitRun(null);
     descentRunRef.current = null;
     setDescentRun(null);
-    launchLiveMatch(leftId, rightId, arenaId, mode);
+    launchLiveMatch(leftId, rightId, arenaId, mode, undefined, undefined, { campaignAvatar: personalChosenV147 });
   }, [
     arenaId,
     chooseDescentBranch,
@@ -2563,6 +2571,8 @@ function PitDuelScreen({
     descentOptionIndex,
     launchCircuitSnapshot,
     launchLiveMatch,
+    personalChosenV147,
+    personalArtV147,
     journeyAssetsReady,
     leftId,
     mode,
@@ -2600,7 +2610,7 @@ function PitDuelScreen({
     setLeftId(playerId);
     if (isPitVersusFighterId(opponentId)) setRightId(opponentId);
     chooseArenaWithJourney(challengeArenaId);
-    launchLiveMatch(playerId, opponentId, challengeArenaId, "cpu", undefined, undefined, true);
+    launchLiveMatch(playerId, opponentId, challengeArenaId, "cpu", undefined, undefined, { linkedStage: true });
   }, [leftId, rightId, runTransitionSelectionLocked, requirePitDlcContent, launchLiveMatch, chooseArenaWithJourney]);
 
   const swapSides = useCallback(() => {
@@ -2901,7 +2911,7 @@ function PitDuelScreen({
     if (narrativeEncounter) { onExit(); return; }
     const current = combatRef.current;
     if (!current) return;
-    if (!await requirePitDlcContent(current.fighters.map(fighter => fighter.definitionId), pitStageJourneyArtIds(current.arenaId, current.rules.stageJourney))) return;
+    if (!await requirePitDlcContent(pitFightersRequiringPacksV147(current.fighters.map(fighter => fighter.definitionId), personalLiveV147), pitStageJourneyArtIds(current.arenaId, current.rules.stageJourney))) return;
     if (combatRef.current !== current) return;
     const next = rematchPitCombat(current);
     clearTrainingActivity();
@@ -2909,7 +2919,7 @@ function PitDuelScreen({
     reportedMatchFrameRef.current = null;
     matchResultIdRef.current = createPitResultId();
     setActiveMatchResultId(matchResultIdRef.current);
-    beginDlcChallengeTracking(next, mode);
+    beginDlcChallengeTracking(next, mode, personalLiveV147);
     replayReaderRef.current = null;
     setPlaybackReplay(null);
     setReplayEnded(false);
@@ -2921,7 +2931,7 @@ function PitDuelScreen({
     setAriaAnnouncement(next.rules.mode === "training" ? "Entraînement libre recommencé." : "Revanche. Manche 1. Combat.");
     changeCombat(next);
     launchWorkbookObjectiveV107(next);
-  }, [setAnnouncement, beginRecording, changeCombat, clearTrainingActivity, resetLiveInputs, narrativeEncounter, onExit, launchWorkbookObjectiveV107, requirePitDlcContent, beginDlcChallengeTracking, mode]);
+  }, [setAnnouncement, beginRecording, changeCombat, clearTrainingActivity, resetLiveInputs, narrativeEncounter, onExit, launchWorkbookObjectiveV107, requirePitDlcContent, beginDlcChallengeTracking, mode, personalLiveV147]);
 
   const chooseWorkbookConclusionV107 = useCallback((key: PitWorkbookConclusionKeyV107) => {
     const current = workbookConclusionRefV107.current;
@@ -4052,7 +4062,7 @@ function PitDuelScreen({
           personalOption={personalAvailableV147 && personalFighterV147 ? { name: personalFighterV147.name, selected: personalChosenV147, available: canPitPersonalFighterEnterModeV147(mode) } : null}
           onPersonalSelect={choosePersonalFighterV147}
           opponentPreview={mode === "descent" && previewDescentNode && !previewDescentNode.opponentId ? <article className={styles.descentEventCard}><span className={styles.sideLabel}>BRANCHE</span><strong>{previewDescentNode.relicId ? PIT_DESCENT_RELICS[previewDescentNode.relicId].name : "Récupération rituelle"}</strong><p>{previewDescentNode.relicId ? PIT_DESCENT_RELICS[previewDescentNode.relicId].description : "+" + previewDescentNode.recoveryHealth + " santé de Descente"}</p><small>Aucun résultat de combat n’est forgé pour cet étage.</small></article> : <FighterCard fighterId={previewRightId} variantId={previewRightId === rightId ? rightVariantId : null} side="DROITE" />}
-          onPlayerChange={selected => { if (!isPitVersusFighterId(selected) || !isPitDlcFighterAvailable(selected)) return; setPersonalSelectedV147(false); setLeftId(selected); setLeftVariantId(null); setReplayNotice(""); if (selected === rightId) { setRightId(PIT_VERSUS_FIGHTER_IDS.find(id => id !== selected && isPitDlcFighterAvailable(id)) ?? "berserker"); setRightVariantId(null); } }}
+          onPlayerChange={selected => { if (!isPitVersusFighterId(selected) || !isPitDlcFighterAvailable(selected)) return; setPersonalSelectedV147(false); setLeftId(selected); setLeftVariantId(null); setReplayNotice(""); if (selected === rightId) { setRightId(defaultPitOpponent(selected)); setRightVariantId(null); } }}
           onOpponentChange={selected => { if (selected !== leftId && isPitDlcFighterAvailable(selected)) { setRightId(selected); setRightVariantId(null); setReplayNotice(""); } }}
           onArenaChange={chooseArenaWithJourney}
           onImposedNavigate={mode === "descent" && !previewDescentRun?.selectedNodeId ? direction => setDescentOptionIndex(index => Math.max(0, Math.min((previewDescentFloor?.options.length ?? 1) - 1, index + direction))) : undefined}
@@ -4092,7 +4102,7 @@ function PitDuelScreen({
               onFighterChange={selected => {
                 if (!isPitDlcFighterAvailable(selected) || !canPitFighterEnterMode(selected, mode)) return;
                 setLeftId(selected); setLeftVariantId(null); setPersonalSelectedV147(false);
-                if (selected === rightId) setRightId(PIT_VERSUS_FIGHTER_IDS.find(id => id !== selected && isPitDlcFighterAvailable(id)) ?? PIT_VERSUS_FIGHTER_IDS.find(id => id !== selected) ?? "berserker");
+                if (selected === rightId) setRightId(defaultPitOpponent(selected));
                 selectionFlowRef.current?.reset(); closeSelectionOptions();
               }}
               onStageChange={selected => { if (isPitDlcArenaAvailable(selected)) { chooseArenaWithJourney(selected); selectionFlowRef.current?.reset(); closeSelectionOptions(); } }}

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
+import { canPitPersonalFighterEnterModeV147, pitFightersRequiringPacksV147, PIT_PERSONAL_FIGHTER_BASE_V147 } from "../app/game/systems/pitPersonalFighterV147.ts";
 
 const source = await readFile(new URL("../app/game/PitCanvas.tsx", import.meta.url), "utf8");
 const tree = ts.createSourceFile("PitCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -19,7 +20,10 @@ function callback(name, environment) {
   const value = initializer(name);
   const expression = ts.isCallExpression(value) ? value.arguments[0] : value;
   const js = ts.transpileModule(`const callback = ${expression.getText(tree)};`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
-  return runInNewContext(`(() => { ${js}; return callback; })()`, environment);
+  return runInNewContext(`(() => { ${js}; return callback; })()`, {
+    pitFightersRequiringPacksV147, PIT_PERSONAL_FIGHTER_BASE_V147,
+    canPitPersonalFighterEnterModeV147, personalLiveV147: false, ...environment,
+  });
 }
 const untouched = () => assert.fail("Missing content must not create combat or mutate saved progression");
 const state = { fighters: [{ definitionId: "jungle-hunter" }, { definitionId: "city-hunter" }], arenaId: "arena-dlc-jungle-hunter-01", rules: { mode: "training" } };
@@ -34,6 +38,22 @@ test("the central match entry checks both fighters and the linked sectors before
   });
   await launch("jungle-hunter", "city-hunter", "arena-dlc-jungle-hunter-01", "cpu");
   assert.deepEqual(JSON.parse(JSON.stringify(checks)), [[["jungle-hunter", "city-hunter"], ["arena-dlc-jungle-hunter-01", "arena-dlc-jungle-hunter-02"]]]);
+});
+
+test("only the live campaign avatar can borrow the underlying fighter without its pack", async () => {
+  const checks = [];
+  const launch = callback("launchLiveMatch", {
+    stageJourneyEnabled: false, pitStageJourneyArtIds: id => [id],
+    requirePitDlcContent: async (fighters, stages) => { checks.push([[...fighters], [...stages]]); return false; },
+  });
+  for (const [mode, options] of [["cpu", { campaignAvatar: true }], ["cpu", {}], ["arcade", { campaignAvatar: true }]]) {
+    await launch("jungle-hunter", "tracker", "the-pit", mode, undefined, undefined, options);
+  }
+  assert.deepEqual(checks, [
+    [["tracker"], ["the-pit"]],
+    [["jungle-hunter", "tracker"], ["the-pit"]],
+    [["jungle-hunter", "tracker"], ["the-pit"]],
+  ]);
 });
 
 test("saved replay and rematch stay untouched when a required pack has been removed", async () => {
@@ -95,7 +115,7 @@ test("availability is refreshed before a launch and exiting cancels a pending ve
   let finish;
   const requireContent = callback("requirePitDlcContent", {
     dlcActionEpochRef: epoch, dlcCheckPendingRef: pending,
-    setDlcChecking: () => {}, refreshPitDlc: () => new Promise(resolve => { finish = resolve; }),
+    pitEntriesNeedDlcScan: () => true, setDlcChecking: () => {}, refreshPitDlc: () => new Promise(resolve => { finish = resolve; }),
     getPitDlcBlockReason: () => null, setReplayNotice: value => notices.push(value), setAriaAnnouncement: value => notices.push(value),
   });
   const attempt = requireContent(["wolf"], ["the-pit"]);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { build } from 'esbuild';
 
@@ -8,6 +8,7 @@ const result = await build({
   stdin: { resolveDir: process.cwd(), contents: `
     export { PIT_VERSUS_FIGHTER_IDS, getPitFighterProfile } from './app/game/systems/pitRosterExpansion';
     export { getPitCharacterStageAssociation } from './app/game/systems/pitCharacterStages';
+    export { getPitFidelityV91 } from './app/game/systems/pitFidelityV91';
     export { getPitRosterIcon } from './app/game/pitRosterIcons';
     export { PIT_FIRST_EDITION_ARENAS } from './app/game/systems/pitFirstEdition';
     export { PIT_EXTENSION_ARENAS } from './app/game/systems/pitArenaExtensions';
@@ -16,10 +17,27 @@ const result = await build({
 });
 const game = await import('data:text/javascript;base64,' + Buffer.from(result.outputFiles[0].contents).toString('base64'));
 const { packs } = JSON.parse(await readFile('app/game/systems/pitDlcCatalogue.generated.json', 'utf8'));
+const { fighterIds: baseIds } = JSON.parse(await readFile('app/game/data/pitBaseRoster.json', 'utf8'));
 const nativeArenas = { ...game.PIT_FIRST_EDITION_ARENAS, ...game.PIT_EXTENSION_ARENAS };
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
-test('every selectable fighter owns one pack and every pack sector has a single owner', () => {
+test('project originals ship in the core and the public installer lists only additional characters', async () => {
+  const originals = game.PIT_VERSUS_FIGHTER_IDS.filter(id => game.getPitFidelityV91(id)?.identity === 'project-original');
+  assert.deepEqual([...baseIds].sort(), originals.sort());
+  const expectedCore = packs.filter(pack => baseIds.includes(pack.fighterId)).map(pack => pack.id).sort();
+  const expectedOptional = packs.filter(pack => !baseIds.includes(pack.fighterId)).map(pack => pack.id).sort();
+  async function directories(root) {
+    return (await readdir(root, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+  }
+  assert.deepEqual(await directories('public/game/the-pit/base'), expectedCore);
+  assert.deepEqual(await directories('public/game/dlc/the-pit'), expectedOptional);
+  for (const file of ['catalogue.json', 'status.json']) {
+    const data = JSON.parse(await readFile('public/game/dlc/the-pit/' + file, 'utf8'));
+    assert.deepEqual(data.packs.map(pack => pack.id).sort(), expectedOptional);
+  }
+});
+
+test('every selectable fighter owns one content definition and every pack sector has a single owner', () => {
   assert.deepEqual(packs.map(p => p.fighterId).sort(), [...game.PIT_VERSUS_FIGHTER_IDS].sort());
   assert.equal(new Set(packs.map(p => p.id)).size, packs.length);
   const stageIds = packs.flatMap(p => p.stageIds);
@@ -44,7 +62,7 @@ test('each modern duel installs its real portrait, verified arena binding, curre
     assert.equal(pack.stages[0].id, pack.stageIds[0]);
     assert(!pack.panorama, fighter);
     assert(pack.sourceUrls.every(url => typeof url === 'string' && /^https?:\/\//.test(url)), fighter);
-    const dir = 'public/game/dlc/the-pit/' + pack.id + '/';
+    const dir = (baseIds.includes(fighter) ? 'public/game/the-pit/base/' : 'public/game/dlc/the-pit/') + pack.id + '/';
     const manifestBytes = await readFile(dir + 'manifest.json');
     assert.equal(digest(manifestBytes), pack.manifestSha256, fighter);
     const manifest = JSON.parse(manifestBytes);

@@ -1,10 +1,12 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- installed local DLC panoramas */
 import { useState } from "react";
-import { PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStagePack, pitDlcStageArtUrl, type PitDlcChallenge, type PitDlcPack } from "./systems/pitDlcCatalogue";
-import { isPitDlcArenaAvailable, isPitDlcFighterAvailable } from "./systems/pitDlcRuntime";
+import { PIT_DLC_CATALOGUE, PIT_OPTIONAL_DLC_PACKS, isPitBaseFighter, getPitDlcPack, getPitDlcStagePack, pitDlcStageArtUrl, type PitDlcChallenge, type PitDlcPack } from "./systems/pitDlcCatalogue";
+import { isPitDlcArenaAvailable, isPitDlcFighterAvailable, refreshAfterWebPackChange } from "./systems/pitDlcRuntime";
 import { isPitVersusFighterId, canPitFighterEnterMode, type PitVersusFighterId } from "./systems/pitRosterExpansion";
 import { type PitArenaId } from "./systems/pitCombat";
+import { installPitWebPack, removePitWebPack } from "./systems/pitWebPackInstall";
+import { usePitDlc } from "./usePitDlc";
 import PitDlcSilhouette from "./PitDlcSilhouette";
 import { resolvePitArenaProductionKit } from "./pitArenaProduction";
 import { PIT_ARENA_ART_DEFINITIONS } from "./pitArenaRendering";
@@ -30,22 +32,53 @@ interface Props {
 
 export default function PitDlcPackPanel(props: Props) {
   const [browsedPack, setBrowsedPack] = useState<string | null>(null);
+  const dlc = usePitDlc();
+  const [busy, setBusy] = useState(false);
+  const [installMessage, setInstallMessage] = useState("");
   const pack = getPitDlcPack(browsedPack ?? props.fighterId) ?? PIT_DLC_CATALOGUE.packs[0];
   if (!pack) return null;
   const available = isPitDlcFighterAvailable(pack.fighterId);
+  const distribution = dlc.packs[pack.id];
+  async function changeInstallation(action: "install" | "remove") {
+    if (busy || props.locked) return;
+    setBusy(true);
+    setInstallMessage(action === "install" ? "Téléchargement et vérification du DLC…" : "Retrait du DLC…");
+    try {
+      if (action === "install") await installPitWebPack(pack);
+      else await removePitWebPack(pack);
+      const refreshed = await refreshAfterWebPackChange();
+      if (action === "install" && refreshed.packs[pack.id]?.status !== "installed") {
+        throw new Error("Installation non confirmée. Actualise les packs pour réessayer.");
+      }
+      setInstallMessage(action === "install" ? "DLC installé sur ce navigateur." : "DLC retiré de ce navigateur.");
+    } catch (error) {
+      setInstallMessage(error instanceof Error ? error.message : "La modification du DLC a échoué.");
+    } finally {
+      setBusy(false);
+    }
+  }
   const canChoose = isPitVersusFighterId(pack.fighterId) && canPitFighterEnterMode(pack.fighterId, props.mode);
   const canChooseStage = props.mode === "cpu" || props.mode === "local" || props.mode === "training";
   return <details className={styles.dlcPackPanel} data-pit-dlc-catalogue>
-    <summary>Les packs THE PIT · personnages, lieux et défis</summary>
+    <summary>Combattants, DLC et défis</summary>
     <div className={styles.dlcPackHeading}>
-      <label>Explorer un pack
-        <select value={pack.id} onChange={event => setBrowsedPack(event.target.value)} disabled={props.locked}>
-          {PIT_DLC_CATALOGUE.packs.map(entry => <option key={entry.id} value={entry.id}>{entry.title}{isPitDlcFighterAvailable(entry.fighterId) ? " · installé" : " · non installé"}</option>)}
+      <label>Explorer un combattant
+        <select value={pack.id} onChange={event => { setBrowsedPack(event.target.value); setInstallMessage(""); }} disabled={props.locked || busy}>
+          <optgroup label="Jeu de base">{PIT_DLC_CATALOGUE.packs.filter(entry => isPitBaseFighter(entry.fighterId)).map(entry => <option key={entry.id} value={entry.id}>{entry.title} · inclus</option>)}</optgroup>
+          <optgroup label="DLC">{PIT_OPTIONAL_DLC_PACKS.map(entry => <option key={entry.id} value={entry.id}>{entry.title}{isPitDlcFighterAvailable(entry.fighterId) ? " · installé" : " · non installé"}</option>)}</optgroup>
         </select>
       </label>
-      <span>{available ? "INSTALLÉ" : "NON INSTALLÉ"}</span>
+      <span>{isPitBaseFighter(pack.fighterId) ? "JEU DE BASE" : available ? "DLC INSTALLÉ" : "DLC NON INSTALLÉ"}</span>
     </div>
     <h3>{pack.title}</h3>
+    {distribution?.webOffered !== undefined && <div className={styles.dlcPackHeading}>
+      {distribution.webOffered && !available && <button type="button" data-pit-install-web-pack={pack.id} disabled={busy || props.locked}
+        onClick={() => void changeInstallation("install")}>{distribution.webSelected ? "Réparer ce DLC" : "Installer ce DLC"}</button>}
+      {distribution.webSelected && <button type="button" data-pit-remove-web-pack={pack.id} disabled={busy || props.locked}
+        onClick={() => void changeInstallation("remove")}>Retirer ce DLC</button>}
+      {!distribution.webOffered && <span>Ce DLC est indisponible sur ce serveur.</span>}
+    </div>}
+    {installMessage && <p role="status" aria-live="polite">{installMessage}</p>}
     <p>{pack.intro}</p>
     <p className={styles.dlcPackSource}>{pack.sourceWork} · {pack.continuityNote}</p>
     {pack.role === "boss" && <p>Jouable en duel, en versus local et en entraînement. Pour ses défis, affronte ce boss avec un autre chasseur.</p>}

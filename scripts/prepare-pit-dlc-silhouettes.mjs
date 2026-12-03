@@ -4,13 +4,15 @@ import sharp from "sharp";
 import { processHunterSpriteTransparency } from "../app/game/hunterSpriteAtlas.ts";
 
 const catalogue = JSON.parse(await readFile("app/game/systems/pitDlcCatalogue.generated.json", "utf8"));
+const { fighterIds } = JSON.parse(await readFile("app/game/data/pitBaseRoster.json", "utf8"));
+const baseIds = new Set(fighterIds);
 const packs = [...catalogue.packs].sort((a, b) => a.fighterId < b.fighterId ? -1 : a.fighterId > b.fighterId ? 1 : 0);
 const cellWidth = 128, cellHeight = 176, columns = 16;
 const rows = Math.ceil(packs.length / columns);
 const layers = [];
 
 async function readPose(pack) {
-  const directory = path.join("public/game/dlc/the-pit", pack.id);
+  const directory = path.join(baseIds.has(pack.fighterId) ? "public/game/the-pit/base" : "public/game/dlc/the-pit", pack.id);
   const manifest = JSON.parse(await readFile(path.join(directory, "manifest.json"), "utf8"));
   const files = manifest.files.map(file => file.path);
   const portrait = files.find(file => file === "assets/roster-icon.webp")

@@ -4,19 +4,20 @@ import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo,
 import dynamic from "next/dynamic";
 import { PIT_ARENAS, PIT_ARENA_IDS, PIT_FIGHTERS, type PitArenaId, type PitFighterId } from "./systems/pitCombat";
 import { getPitFighterVariants, getPitUserVariant } from "./systems/pitUserRoster";
-import { PIT_VERSUS_FIGHTER_IDS, canPitFighterEnterMode, isPitExpansionFighterId, type PitVersusFighterId } from "./systems/pitRosterExpansion";
+import { canPitFighterEnterMode, isPitExpansionFighterId, type PitVersusFighterId } from "./systems/pitRosterExpansion";
 import { createPitSelectionState, movePitSelectionIndex, reducePitSelection } from "./systems/pitSelectionFlow";
 import { createPitSelectionPresentationV1, currentPitSelectionCueV1, pitSelectionCueDurationV1, pitSelectionCueLabelV1, reducePitSelectionPresentationV1,
   type PitPresentationSlotV1, type PitSelectionCueV1, type PitSelectionIdentityV1, type PitSelectionPresentationActionV1, type PitSelectionPresentationPhaseV1 } from "./systems/pitSelectionPresentationV1";
 import { getPitFighterKeyArt } from "./pitVisualAssets";
 import { getPitRosterIcon } from "./pitRosterIcons";
 import { getPitCombatBitmapArtDefinition } from "./pitCombatBitmapArt";
+import { pitFightersRequiringPacksV147 } from "./systems/pitPersonalFighterV147";
 import { pitStageThumbnail } from "./PitDlcPackPanel";
 import { getPitScreenArenaMetadata, PIT_STAGE_REFERENCE_WORKS } from "./systems/pitScreenArenas";
 import { getPitCharacterStageAssociation } from "./systems/pitCharacterStages";
 import { getPitLoreStage } from "./systems/pitLoreStages";
-import { PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStagePack, pitDlcStageArtUrl } from "./systems/pitDlcCatalogue";
-import { getPitDlcBlockReason, isPitDlcArenaAvailable, isPitDlcFighterAvailable, refreshPitDlc } from "./systems/pitDlcRuntime";
+import { PIT_OPTIONAL_DLC_PACKS, isPitBaseFighter, pitPackAssetRoot, getPitDlcPack, getPitDlcStagePack, pitDlcStageArtUrl } from "./systems/pitDlcCatalogue";
+import { PIT_ORDERED_VERSUS_FIGHTER_IDS, PIT_BASE_VERSUS_FIGHTER_IDS, getPitDlcBlockReason, isPitDlcArenaAvailable, isPitDlcFighterAvailable, refreshPitDlc } from "./systems/pitDlcRuntime";
 import { usePitDlc } from "./usePitDlc";
 import PitDlcSilhouette from "./PitDlcSilhouette";
 import PitExtensionPortrait from "./PitExtensionPortrait";
@@ -57,12 +58,12 @@ function useSelectionCueTimer(cue: PitSelectionCueV1, slot: PitPresentationSlotV
 }
 
 
-const ROSTER_SEARCH = new Map(PIT_VERSUS_FIGHTER_IDS.map(id => [id, searchText(`${PIT_FIGHTERS[id].name} ${id} ${getPitFighterVariants(id).map(variant => variant.label).join(" ")}`)]));
+const ROSTER_SEARCH = new Map(PIT_ORDERED_VERSUS_FIGHTER_IDS.map(id => [id, searchText(`${PIT_FIGHTERS[id].name} ${id} ${getPitFighterVariants(id).map(variant => variant.label).join(" ")}`)]));
 
 const RosterPortrait = memo(function RosterPortrait({ id }: { id: PitVersusFighterId }) {
   const icon = getPitRosterIcon(id);
   const pack = getPitDlcPack(id);
-  const packIcon = pack?.runtimeArenaId ? `/game/dlc/the-pit/${pack.id}/assets/roster-icon.webp` : null;
+  const packIcon = pack?.runtimeArenaId ? `${pitPackAssetRoot(pack)}/roster-icon.webp` : null;
   // Grid thumbnails never trigger multi-megabyte supplied-source downloads.
   const art = id.startsWith("user-") ? icon : icon ?? getPitFighterKeyArt(id) ?? getPitCombatBitmapArtDefinition(id) ?? getPitFighterVariants(id)[0];
   const [failed, setFailed] = useState(false);
@@ -90,9 +91,10 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
     present({ type: "present", slot, phase, identity: identity ?? (slot === "player" ? playerIdentity : opponentIdentity) });
   const [preview, setPreview] = useState<{ id: PitArenaId; status: PitStagePreviewStatus } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null), gridRef = useRef<HTMLDivElement>(null), confirmRef = useRef<HTMLButtonElement>(null);
+  const [rosterSource, setRosterSource] = useState<"all" | "base" | "installed" | "missing">("all");
   const [rosterQuery, setRosterQuery] = useState("");
   const [animationViewer, setAnimationViewer] = useState<string | null>(null);
-  const [requestedRosterPage, setRequestedRosterPage] = useState(() => Math.floor(Math.max(0, PIT_VERSUS_FIGHTER_IDS.indexOf(playerId)) / ROSTER_PAGE_SIZE));
+  const [requestedRosterPage, setRequestedRosterPage] = useState(() => Math.floor(Math.max(0, PIT_ORDERED_VERSUS_FIGHTER_IDS.indexOf(playerId)) / ROSTER_PAGE_SIZE));
   const rosterSelected = state.slot === "player" ? playerId : opponentId;
   const personal = props.personalOption ?? null;
   const personalOnPlayer = Boolean(personal?.selected) && state.slot === "player";
@@ -109,7 +111,15 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
     : [{ id: null, label: "Présentation actuelle" }, ...suppliedVariants];
   const variantValue = userIdentity ? (selectedVariant?.id ?? suppliedVariants[0]?.id ?? "") : (selectedVariantId ?? "");
   const query = searchText(rosterQuery.trim());
-  const matchingFighterIds = useMemo(() => PIT_VERSUS_FIGHTER_IDS.filter(id => !query || ROSTER_SEARCH.get(id)?.includes(query)), [query]);
+  const matchingFighterIds = useMemo(() => PIT_ORDERED_VERSUS_FIGHTER_IDS.filter(id => {
+    if (query && !ROSTER_SEARCH.get(id)?.includes(query)) return false;
+    if (rosterSource === "all") return true;
+    if (rosterSource === "base") return isPitBaseFighter(id);
+    if (isPitBaseFighter(id) || dlc.phase !== "ready") return false;
+    const pack = getPitDlcPack(id);
+    const installed = pack && dlc.packs[pack.id]?.status === "installed";
+    return rosterSource === "installed" ? installed : !installed;
+  }), [query, rosterSource, dlc]);
   const rosterPageCount = Math.max(1, Math.ceil(matchingFighterIds.length / ROSTER_PAGE_SIZE));
   const rosterPage = Math.min(requestedRosterPage, rosterPageCount - 1);
   const rosterChoices = matchingFighterIds.slice(rosterPage * ROSTER_PAGE_SIZE, (rosterPage + 1) * ROSTER_PAGE_SIZE);
@@ -151,10 +161,11 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
     ? Math.min(browsedStagePage.page, stagePageCount - 1) : selectedStagePage;
   const stageChoices = stageIds.slice(stagePage * stagePageSize, (stagePage + 1) * stagePageSize);
   const arenaAvailable = isPitDlcArenaAvailable(arenaId);
-  const playerAvailable = isPitDlcFighterAvailable(playerId);
+  const campaignAvatar = Boolean(personal?.selected && personal.available);
+  const playerAvailable = campaignAvatar || isPitDlcFighterAvailable(playerId);
   const opponentAvailable = eventOnly || isPitDlcFighterAvailable(opponentId);
   const stageReady = arenaAvailable && preview?.id === arenaId && preview.status === "ready" && !props.stageAssetsPending;
-  const dlcBlockReason = getPitDlcBlockReason(eventOnly ? [playerId] : [playerId, opponentId], [arenaId]);
+  const dlcBlockReason = getPitDlcBlockReason(pitFightersRequiringPacksV147(eventOnly ? [playerId] : [playerId, opponentId], campaignAvatar), [arenaId]);
   const installedPacks = Object.values(dlc.packs).filter(pack => pack.status === "installed").length;
   const selectedSlotAvailable = state.slot === "player" ? playerAvailable : playerAvailable && opponentAvailable;
   const confirmDisabled = (locked && state.step !== "stage") || props.launchDisabled ||
@@ -184,11 +195,11 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
     dispatch({ type: "pick", slot: state.slot });
   };
   const editSlot = (slot: "player" | "opponent", selectedOverride?: PitVersusFighterId) => {
-    setRosterQuery("");
+    setRosterQuery(""); setRosterSource("all");
     const selected = selectedOverride ?? (slot === "player" ? playerId : opponentId);
     cue(slot, "deselect", { ...(slot === "player" ? playerIdentity : opponentIdentity), fighterId: selected });
     if (slot === "player") cue("opponent", "preview");
-    setRequestedRosterPage(Math.floor(Math.max(0, PIT_VERSUS_FIGHTER_IDS.indexOf(selected as PitVersusFighterId)) / ROSTER_PAGE_SIZE));
+    setRequestedRosterPage(Math.floor(Math.max(0, PIT_ORDERED_VERSUS_FIGHTER_IDS.indexOf(selected as PitVersusFighterId)) / ROSTER_PAGE_SIZE));
     dispatch({ type: "edit", slot });
   };
   const changeVariant = (id: string | null) => {
@@ -227,8 +238,8 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
     if (!eventOnly && playerId === opponentId) return;
     if (state.slot === "player") {
       cue("player", "confirm");
-      setRosterQuery("");
-      setRequestedRosterPage(Math.floor(Math.max(0, PIT_VERSUS_FIGHTER_IDS.indexOf(opponentId as PitVersusFighterId)) / ROSTER_PAGE_SIZE));
+      setRosterQuery(""); setRosterSource("all");
+      setRequestedRosterPage(Math.floor(Math.max(0, PIT_ORDERED_VERSUS_FIGHTER_IDS.indexOf(opponentId as PitVersusFighterId)) / ROSTER_PAGE_SIZE));
     } else if (state.confirmedPlayer === playerId) present({ type: "team", player: playerIdentity, opponent: opponentIdentity });
     else cue("player", "confirm");
     dispatch({ type: "confirm", player: playerId, opponent: opponentId, eventOnly });
@@ -240,8 +251,8 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
       cue("opponent", "deselect");
       if (state.step === "fighters") cue("player", "deselect");
       const selected = state.step === "stage" ? opponentId : playerId;
-      setRosterQuery("");
-      setRequestedRosterPage(Math.floor(Math.max(0, PIT_VERSUS_FIGHTER_IDS.indexOf(selected as PitVersusFighterId)) / ROSTER_PAGE_SIZE));
+      setRosterQuery(""); setRosterSource("all");
+      setRequestedRosterPage(Math.floor(Math.max(0, PIT_ORDERED_VERSUS_FIGHTER_IDS.indexOf(selected as PitVersusFighterId)) / ROSTER_PAGE_SIZE));
       dispatch({ type: "back" });
     }
   };
@@ -298,7 +309,7 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
     }}>
     <ol className={styles.steps} aria-label="Étapes de sélection"><li aria-current={state.step === "fighters" ? "step" : undefined}>01 · Combattants</li><li aria-current={state.step === "stage" ? "step" : undefined}>02 · Stage</li><li>03 · Combat</li></ol>
     <div className={styles.dlcStatus} data-pit-dlc-phase={dlc.phase}>
-      <p role="status">{dlc.phase === "loading" ? "Recherche des packs…" : dlc.phase === "error" ? "Packs indisponibles. Actualise pour réessayer." : <><strong>{installedPacks} / {PIT_DLC_CATALOGUE.packs.length} packs installés</strong><span>Les silhouettes se débloquent avec leur pack.</span></>}</p>
+      <p role="status"><strong>{PIT_BASE_VERSUS_FIGHTER_IDS.length} combattants du jeu de base</strong><span>{dlc.phase === "loading" ? "Recherche des DLC…" : dlc.phase === "error" ? "DLC non vérifiés. Le jeu de base reste disponible." : `${installedPacks} / ${PIT_OPTIONAL_DLC_PACKS.length} DLC installés`}</span></p>
       <button type="button" disabled={dlc.phase === "loading" || locked} onClick={() => { void refreshPitDlc(); }} data-pit-dlc-refresh>{dlc.phase === "loading" ? "Actualisation…" : "Actualiser les packs"}</button>
     </div>
     {state.step === "fighters" ? <>
@@ -317,15 +328,18 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
         </button> : null}
         <div className={styles.rosterTools}>
           <label>Rechercher un chasseur<input type="search" data-pit-roster-search aria-label="Rechercher un chasseur" autoComplete="off" spellCheck={false} placeholder="Nom, masque, variante…" value={rosterQuery} disabled={locked} onChange={event => changeRosterQuery(event.target.value)} /></label>
-          <span role="status">{matchingFighterIds.length} / {PIT_VERSUS_FIGHTER_IDS.length}</span>
+          <label>Contenu<select data-pit-roster-source aria-label="Filtrer les combattants par contenu" value={rosterSource} disabled={locked} onChange={event => {
+            setRosterSource(event.target.value as typeof rosterSource); setRequestedRosterPage(0);
+          }}><option value="all">Tous les combattants</option><option value="base">Jeu de base</option><option value="installed">DLC installés</option><option value="missing">DLC indisponibles</option></select></label>
+          <span role="status">{matchingFighterIds.length} / {PIT_ORDERED_VERSUS_FIGHTER_IDS.length}</span>
           {rosterQuery && <button type="button" disabled={locked} onClick={() => changeRosterQuery("")}>Effacer</button>}
         </div>
         {mode === "arcade" || mode === "circuit" || mode === "descent" ? <p className={styles.referenceNote}>Les chasseurs supplémentaires sont disponibles en duel, versus local et entraînement. Leur parcours individuel n’est pas encore écrit.</p> : null}
-        <div ref={gridRef} className={styles.roster} role="listbox" aria-label={state.slot === "player" ? "Combattant joueur" : "Adversaire"} data-pit-roster-total={PIT_VERSUS_FIGHTER_IDS.length} data-pit-roster-filtered={matchingFighterIds.length} data-pit-roster-page={rosterPage + 1}>
+        <div ref={gridRef} className={styles.roster} role="listbox" aria-label={state.slot === "player" ? "Combattant joueur" : "Adversaire"} data-pit-roster-total={PIT_ORDERED_VERSUS_FIGHTER_IDS.length} data-pit-roster-filtered={matchingFighterIds.length} data-pit-roster-page={rosterPage + 1}>
           {rosterChoices.map(id => {
             const variants = getPitFighterVariants(id);
             const missing = !isPitDlcFighterAvailable(id);
-            return <button type="button" role="option" key={id} data-choice-id={id} data-pit-dlc-locked={missing || undefined} aria-label={PIT_FIGHTERS[id].name + (missing ? " · Pack non installé" : "")} aria-selected={rosterSelected === id && !personalOnPlayer} disabled={isFighterUnavailable(id)} tabIndex={rosterTabStop === id ? 0 : -1} onClick={() => pick(id)} onPointerEnter={() => { if (id === rosterSelected && !isFighterUnavailable(id)) cue(state.slot, "hover"); }} onFocus={() => { if (rosterSelected !== id) pick(id); }}>{missing ? <span className={styles.iconArt}><PitDlcSilhouette fighterId={id} /></span> : <RosterPortrait id={id} />}<strong>{PIT_FIGHTERS[id].name}</strong>{missing ? <small>Pack non installé</small> : state.slot === "opponent" && id === playerId ? <small className={styles.rosterBadge}>{personal?.selected ? "BASE J1" : "J1"}</small> : (id === "kok-warlord" || id === "stone-heart") ? <small className={styles.rosterBadge}>BOSS</small> : !canPitFighterEnterMode(id, mode) ? <small className={styles.rosterBadge}>DUEL</small> : variants.length > 0 ? <small className={styles.rosterBadge} aria-label={`${variants.length} présentations fournies`}>{variants.length}</small> : null}</button>;
+            return <button type="button" role="option" key={id} data-choice-id={id} data-pit-dlc-locked={missing || undefined} aria-label={PIT_FIGHTERS[id].name + (missing ? " · Pack non installé" : isPitBaseFighter(id) ? " · Jeu de base" : "")} aria-selected={rosterSelected === id && !personalOnPlayer} disabled={isFighterUnavailable(id)} tabIndex={rosterTabStop === id ? 0 : -1} onClick={() => pick(id)} onPointerEnter={() => { if (id === rosterSelected && !isFighterUnavailable(id)) cue(state.slot, "hover"); }} onFocus={() => { if (rosterSelected !== id) pick(id); }}>{missing ? <span className={styles.iconArt}><PitDlcSilhouette fighterId={id} /></span> : <RosterPortrait id={id} />}<strong>{PIT_FIGHTERS[id].name}</strong>{missing ? <small>Pack non installé</small> : state.slot === "opponent" && id === playerId ? <small className={styles.rosterBadge}>{personal?.selected ? "BASE J1" : "J1"}</small> : isPitBaseFighter(id) ? <small className={styles.rosterBadge}>BASE</small> : (id === "kok-warlord" || id === "stone-heart") ? <small className={styles.rosterBadge}>BOSS</small> : !canPitFighterEnterMode(id, mode) ? <small className={styles.rosterBadge}>DUEL</small> : variants.length > 0 ? <small className={styles.rosterBadge} aria-label={`${variants.length} présentations fournies`}>{variants.length}</small> : null}</button>;
           })}
         </div>
         {!matchingFighterIds.length && <p className={styles.emptyRoster} role="status">Aucun chasseur trouvé. La sélection actuelle est conservée.</p>}

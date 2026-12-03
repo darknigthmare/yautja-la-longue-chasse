@@ -6,7 +6,7 @@ import { Readable } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { DESKTOP_RELEASE_TAG } from "./release.mjs";
 import { APP_ORIGIN, CSP, appWindowPath, isAppUrl, resolveAppFile, parseAudioByteRange, appDownloadKind } from "./protocol.mjs";
-import { createPitDlcService, pitDlcDirectory } from "./pit-dlc.mjs";
+import { createPitDlcService, pitDlcDirectory, readPitDistribution } from "./pit-dlc.mjs";
 
 app.setName("Yautja La Longue Chasse");
 const qaProfile = process.env.YAUTJA_DESKTOP_QA_PROFILE;
@@ -128,9 +128,9 @@ if (!app.requestSingleInstanceLock()) {
   });
   let dlcCatalogue = null;
   try {
-    const catalogueFile = app.isPackaged ? path.join(rendererRoot, "game", "dlc", "the-pit", "catalogue.json") :
-      fileURLToPath(new URL("../app/game/systems/pitDlcCatalogue.generated.json", import.meta.url));
-    dlcCatalogue = JSON.parse(await readFile(catalogueFile, "utf8"));
+    dlcCatalogue = app.isPackaged
+      ? JSON.parse(await readFile(path.join(rendererRoot, "game/dlc/the-pit/catalogue.json"), "utf8"))
+      : (await readPitDistribution(fileURLToPath(new URL("../", import.meta.url)))).optional;
   } catch { logError("DLC: core catalogue unavailable"); }
   const pitDlc = createPitDlcService({ dlcRoot, catalogue: dlcCatalogue });
   await protocol.handle("yautja", async (request) => {

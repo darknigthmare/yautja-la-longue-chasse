@@ -3,8 +3,8 @@ import {
   type PitCombatState, type PitFighterId,
 } from './pitCombat';
 import {
-  PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStagePack,
-  type PitDlcChallenge,
+  PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStagePack, isPitBaseFighter,
+  type PitDlcChallenge, type PitDlcPack,
 } from './pitDlcCatalogue';
 
 /** This profile sidecar is intentionally independent of the canonical PIT save.
@@ -154,14 +154,15 @@ export function createPitDlcChallengeSession(state: PitCombatState, options: Pit
     || state.rules.mode !== 'match' || state.frame !== 0 || state.phase !== 'round'
     || (options.playerSlot !== 0 && options.playerSlot !== 1)) return null;
   const pack = getPitDlcStagePack(state.arenaId);
-  if (!pack || !options.installedPackIds.includes(pack.id)) return null;
+  const available = (owner: PitDlcPack) => isPitBaseFighter(owner.fighterId) || options.installedPackIds.includes(owner.id);
+  if (!pack || !available(pack)) return null;
   const player = state.fighters[options.playerSlot];
   const opponent = state.fighters[options.playerSlot === 0 ? 1 : 0];
   if (getPitDlcPack(player.definitionId)?.role === 'boss'
     || (pack.role === 'fighter' ? player.definitionId !== pack.fighterId : opponent.definitionId !== pack.fighterId)
     || state.fighters.some(fighter => {
       const ownerPack = getPitDlcPack(fighter.definitionId);
-      return !!ownerPack && !options.installedPackIds.includes(ownerPack.id);
+      return !!ownerPack && !available(ownerPack);
     })) return null;
   return {
     resultId: options.resultId, ownerSaveCreatedAt: options.ownerSaveCreatedAt,

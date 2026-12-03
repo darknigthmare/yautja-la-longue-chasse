@@ -7,7 +7,8 @@ import { build } from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const cataloguePath = path.join(root, 'app/game/systems/pitDlcCatalogue.generated.json');
-const packRoot = path.join(root, 'public/game/dlc/the-pit');
+const { fighterIds } = JSON.parse(await readFile(path.join(root, 'app/game/data/pitBaseRoster.json'), 'utf8'));
+const baseIds = new Set(fighterIds);
 const check = process.argv.includes('--check');
 const jsonBytes = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -100,7 +101,7 @@ async function prepare(fighterId) {
   const manifest = jsonBytes({ schemaVersion: catalogue.schemaVersion, gameId: catalogue.gameId,
     contentVersion: catalogue.contentVersion, id, fighterId, title: content.title,
     stageIds: [stageId], files, content });
-  const folder = path.join(packRoot, id);
+  const folder = path.join(root, baseIds.has(fighterId) ? 'public/game/the-pit/base' : 'public/game/dlc/the-pit', id);
   await output(path.join(folder, files[0].path), binding);
   await output(path.join(folder, files[1].path), iconBytes);
   await output(path.join(folder, 'manifest.json'), manifest);

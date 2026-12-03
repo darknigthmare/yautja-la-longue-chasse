@@ -29,6 +29,30 @@ class PackError extends Error {
   constructor(code) { super(REASONS[code]); this.code = code; }
 }
 
+/** The renderer knows every challenge. Only optional characters belong to the install scanner. */
+export async function readPitDistribution(root) {
+  const readJson = async file => JSON.parse(await fs.readFile(path.join(root, file), "utf8"));
+  const [catalogue, { fighterIds }] = await Promise.all([
+    readJson("app/game/systems/pitDlcCatalogue.generated.json"),
+    readJson("app/game/data/pitBaseRoster.json"),
+  ]);
+  const baseIds = new Set(fighterIds);
+  const base = { ...catalogue, packs: catalogue.packs.filter(pack => baseIds.has(pack.fighterId)) };
+  if (!Array.isArray(fighterIds) || baseIds.size !== fighterIds.length || base.packs.length !== baseIds.size) {
+    throw new Error("The PIT · liste des combattants de base incompatible avec le catalogue.");
+  }
+  const optional = { ...catalogue, packs: catalogue.packs.filter(pack => !baseIds.has(pack.fighterId)) };
+  return { base, optional };
+}
+
+export async function verifyPitBasePacks(directory, catalogue) {
+  if (!catalogue.packs.length) return;
+  const { packs, error } = await createPitDlcService({ dlcRoot: directory, catalogue }).scan();
+  const unavailable = packs.filter(pack => pack.status !== "installed");
+  if (error || unavailable.length) throw new Error("The PIT · contenu du jeu de base incomplet : " +
+    (error || unavailable.map(pack => pack.id).join(", ")));
+}
+
 export function pitDlcDirectory({ isPackaged, appPath, executablePath }) {
   return path.join(isPackaged ? path.dirname(executablePath) : appPath, "DLC", "ThePIT");
 }

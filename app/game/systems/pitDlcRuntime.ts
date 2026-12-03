@@ -1,11 +1,12 @@
-import { PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStagePack } from './pitDlcCatalogue';
+import { isPitWebPackStorageKey, readInstalledWebPackIds } from "./pitWebPackInstall";
+import { PIT_DLC_CATALOGUE, PIT_OPTIONAL_DLC_PACKS, getPitDlcPack, getPitDlcStagePack, isPitBaseFighter, pitPackAssetRoot } from './pitDlcCatalogue';
 import fighterAssets from './pitDlcFighterAssets.json';
-import { isPitVersusFighterId } from './pitRosterExpansion';
+import { PIT_VERSUS_FIGHTER_IDS, type PitVersusFighterId } from './pitRosterExpansion';
 import { PIT_FIRST_EDITION_ARENA_IDS } from './pitFirstEdition';
 import { getPitCharacterStageAssociation } from './pitCharacterStages';
 import { PIT_EXTENSION_ARENA_IDS } from './pitArenaExtensions';
 
-export type PitDlcAvailability = { status: 'installed' | 'missing' | 'invalid'; reason?: string };
+export type PitDlcAvailability = { status: 'installed' | 'missing' | 'invalid'; reason?: string; webOffered?: boolean; webSelected?: boolean };
 export interface PitDlcSnapshot {
   phase: 'loading' | 'ready' | 'error'; packs: Readonly<Record<string, PitDlcAvailability>>; revision: number;
 }
@@ -14,6 +15,11 @@ let snapshot = PIT_DLC_INITIAL_SNAPSHOT;
 let pending: Promise<PitDlcSnapshot> | null = null;
 const subscribers = new Set<() => void>();
 const root = '/game/dlc/the-pit';
+export const PIT_BASE_VERSUS_FIGHTER_IDS = PIT_VERSUS_FIGHTER_IDS.filter(isPitBaseFighter);
+export const PIT_ORDERED_VERSUS_FIGHTER_IDS = [...PIT_BASE_VERSUS_FIGHTER_IDS, ...PIT_VERSUS_FIGHTER_IDS.filter(id => !isPitBaseFighter(id))];
+export function defaultPitOpponent(playerId: PitVersusFighterId): PitVersusFighterId {
+  return PIT_BASE_VERSUS_FIGHTER_IDS.find(id => id !== playerId)!;
+}
 const packAssetPaths = new Map(Object.entries(fighterAssets).map(([id, paths]) => [id, new Set<string>(paths)]));
 const baseArenaIds = new Set<string>([...PIT_FIRST_EDITION_ARENA_IDS, ...PIT_EXTENSION_ARENA_IDS]);
 // The first eight arenas are included with the game. A later shared setting
@@ -23,30 +29,52 @@ for (const pack of PIT_DLC_CATALOGUE.packs) {
   const arena = pack.runtimeArenaId ?? getPitCharacterStageAssociation(pack.fighterId)?.stageId;
   if (!arena || !PIT_EXTENSION_ARENA_IDS.some(id => id === arena)) continue;
   const owners = nativeOwners.get(arena) ?? [];
-  owners.push(pack.id);
+  owners.push(pack.fighterId);
   nativeOwners.set(arena, owners);
 }
 function packInstalled(id: string): boolean {
   return snapshot.phase === 'ready' && snapshot.packs[id]?.status === 'installed';
 }
 export const getPitDlcSnapshot = () => snapshot;
+function onWebPackStorageChange(event: StorageEvent) {
+  if (isPitWebPackStorageKey(event.key)) void refreshAfterWebPackChange();
+}
 export function subscribePitDlc(listener: () => void): () => void {
-  subscribers.add(listener); return () => { subscribers.delete(listener); };
+  if (!subscribers.size && typeof window !== 'undefined' && window.location.protocol !== 'yautja:') {
+    window.addEventListener('storage', onWebPackStorageChange);
+  }
+  subscribers.add(listener);
+  return () => {
+    subscribers.delete(listener);
+    if (!subscribers.size && typeof window !== 'undefined') window.removeEventListener('storage', onWebPackStorageChange);
+  };
+}
+export async function refreshAfterWebPackChange() {
+  if (pending) await pending;
+  return refreshPitDlc();
 }
 function publish(next: PitDlcSnapshot) { snapshot = next; subscribers.forEach(listener => listener()); return next; }
 export function isPitDlcFighterAvailable(id: string): boolean {
   const pack = getPitDlcPack(id);
-  return pack ? packInstalled(pack.id) : isPitVersusFighterId(id);
+  return Boolean(pack && (isPitBaseFighter(pack.fighterId) || packInstalled(pack.id)));
 }
 export function isPitDlcArenaAvailable(id: string): boolean {
   const pack = getPitDlcStagePack(id);
-  if (pack) return packInstalled(pack.id);
+  if (pack) return isPitDlcFighterAvailable(pack.fighterId);
   if (!baseArenaIds.has(id)) return false;
   const owners = nativeOwners.get(id);
-  return !owners || owners.some(packInstalled);
+  return !owners || owners.some(isPitDlcFighterAvailable);
+}
+export function pitEntriesNeedDlcScan(fighters: readonly string[], arenas: readonly string[]): boolean {
+  return fighters.some(id => Boolean(getPitDlcPack(id)) && !isPitBaseFighter(id)) || arenas.some(id => {
+    const pack = getPitDlcStagePack(id);
+    if (pack) return !isPitBaseFighter(pack.fighterId);
+    const owners = nativeOwners.get(id);
+    return Boolean(owners && !owners.some(isPitBaseFighter));
+  });
 }
 export function getPitDlcBlockReason(fighters: readonly string[], arenas: readonly string[]): string | null {
-  const requiresPack = fighters.some(id => getPitDlcPack(id)) || arenas.some(id => getPitDlcStagePack(id) || nativeOwners.has(id));
+  const requiresPack = pitEntriesNeedDlcScan(fighters, arenas);
   if (requiresPack && snapshot.phase === 'loading') return 'Vérification des contenus installés…';
   if (requiresPack && snapshot.phase === 'error') return 'Les contenus installés n’ont pas pu être vérifiés. Actualise les packs.';
   const unavailable = new Set<string>();
@@ -59,13 +87,13 @@ export function resolvePitDlcAssetUrl(fighterId: string, sourcePath: string): st
   // illustrated portraits continue to use the current production registry.
   const pack = getPitDlcPack(fighterId);
   if (!pack || !isPitDlcFighterAvailable(fighterId) || !packAssetPaths.get(fighterId)?.has(sourcePath)) return sourcePath;
-  return `${root}/${pack.id}/assets${sourcePath}`;
+  return `${pitPackAssetRoot(pack)}${sourcePath}`;
 }
 function parseStatus(value: unknown): Record<string, PitDlcAvailability> {
   if (!value || typeof value !== 'object' || !('schemaVersion' in value) || value.schemaVersion !== 1
     || !('packs' in value) || !Array.isArray(value.packs)) throw new Error('Invalid status');
   const result: Record<string, PitDlcAvailability> = {};
-  for (const pack of PIT_DLC_CATALOGUE.packs) {
+  for (const pack of PIT_OPTIONAL_DLC_PACKS) {
     const matches = value.packs.filter(item => item && typeof item === 'object' && item.id === pack.id);
     const entry = matches.length === 1 ? matches[0] : null;
     result[pack.id] = entry && ['installed', 'missing', 'invalid'].includes(entry.status)
@@ -108,14 +136,23 @@ export function refreshPitDlc(fetcher: typeof fetch = fetch): Promise<PitDlcSnap
       if (!response.ok) throw new Error('Status unavailable');
       const packs = parseStatus(await response.json());
       if (typeof location === 'undefined' || location.protocol !== 'yautja:') {
-        const installed = PIT_DLC_CATALOGUE.packs.filter(pack => packs[pack.id].status === 'installed');
+        if (typeof window !== 'undefined') {
+          const selected = readInstalledWebPackIds();
+          for (const { id } of PIT_OPTIONAL_DLC_PACKS) {
+            const hosted = packs[id];
+            const webOffered = hosted.status === 'installed';
+            const webSelected = selected.has(id);
+            packs[id] = { ...hosted, webOffered, webSelected, status: webSelected ? hosted.status : 'missing' };
+          }
+        }
+        const installed = PIT_OPTIONAL_DLC_PACKS.filter(pack => packs[pack.id].status === 'installed');
         // Grant each transfer its timeout once it receives a worker. Starting
-        // 201 timeouts together can expire queued manifests on a slow connection.
+        // all timeouts together can expire queued manifests on a slow connection.
         let index = 0;
         async function verifyNext() {
           while (index < installed.length) {
             const pack = installed[index++];
-            packs[pack.id] = await verifyWebManifest(pack, fetcher);
+            packs[pack.id] = { ...packs[pack.id], ...await verifyWebManifest(pack, fetcher) };
           }
         }
         await Promise.all(Array.from({ length: Math.min(8, installed.length) }, verifyNext));
