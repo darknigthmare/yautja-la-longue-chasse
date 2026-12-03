@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
+import {homeworldSceneSsrV78} from './helpers/homeworld-scene-ssr-v78.mjs';
+const sceneSources = homeworldSceneSsrV78();
+const regionalArt = Object.assign({}, ...['homeworldVillageServiceNpcsV115', 'homeworldNpcCastingV115', 'homeworldClanCastingV115'].map(name => sceneSources.load('app/game/systems/' + name + '.ts')));
 import {DEFAULT_CONTROL_BINDINGS, matchesControlAction} from '../app/game/systems/controlBindings.ts';
 import {preloadSceneImagesV94} from '../app/game/systems/nativeImagePreloadV94.ts';
 
@@ -18,6 +21,7 @@ async function callbacks(kind) {
    if(id===(kind==='region'?'down':'keydown'))found.key=node.initializer;
    if(id==='resume')found.resume=node.initializer.arguments[0];
    if(id==='tab')found.tab=node.initializer;
+   if(id==='ownsFocus')found.ownsFocus=node.initializer;
   }
   if(ts.isCallExpression(node)&&node.expression.getText(tree)==='useEffect'&&node.arguments[0]?.getText(tree).includes('const urls ='))found.images=node.arguments[0];
   ts.forEachChild(node,walk);
@@ -31,7 +35,7 @@ function keyboard(kind) {
  const held={current:new Set()}, paused={current:false}, interacted={current:false};
  const log=[], state={status:kind==='region'?'walking':'travelling',regionId:'ash-marches'};
  const env={
-  document:{hidden:false,hasFocus:()=>true},HTMLElement:class {},
+  document:{hidden:false,hasFocus:()=>true,querySelector:()=>null},HTMLElement:class {},
   latest:{current:{save:{settings:{controlBindings:DEFAULT_CONTROL_BINDINGS}},suspended:false}},
   held,interact:interacted,pausedRef:paused,pauseRef:paused,codexRef:{current:false},
   matchesControlAction,actions:['hunt.moveLeft','hunt.moveRight','hunt.moveUp','hunt.moveDown'],
@@ -68,7 +72,8 @@ for(const kind of ['region','passage']){
 }
 test('region: Shift+Tab from the dialog container targets the final enabled button',()=>{
  const buttons=Array.from({length:3},(_,id)=>({focus(){chosen=id;}}));let chosen=-1;
- const env={latest:{current:{suspended:false}},document:{activeElement:null},HTMLButtonElement:class{},buttons:()=>buttons,dialog:{focus(){chosen=99;}}};
+ const env={latest:{current:{suspended:false}},document:{activeElement:null,querySelector:()=>null},HTMLButtonElement:class{},buttons:()=>buttons,dialog:{focus(){chosen=99;}}};
+ env.ownsFocus=runInNewContext(implementations.region.ownsFocus,env);
  runInNewContext(implementations.region.tab,env)({key:'Tab',shiftKey:true,preventDefault(){}});assert.equal(chosen,2);
 });
 
@@ -85,7 +90,8 @@ async function imageEffect(kind,check,{retry=false}={}) {
  const refreshes=[];globalThis.fetch=async(src,options)=>{refreshes.push({src,...options});return {ok:true,arrayBuffer:async()=>new ArrayBuffer(0)};};
  const asset=src=>({src}),props=Object.fromEntries(Array.from({length:9},(_,i)=>[`p${i}`,asset(`/prop-${i}.png`)]));props.beacon=asset('/beacon.png');
  const readyRef={current:true};let ready=true,error='old error';
- const env={Image:ImageFixture,definition:{panorama:'/panorama.png'},regionId:'ash-marches',artAttempt:retry?1:0,youthWelcome:false,
+ const env={...regionalArt,URL,Image:ImageFixture,definition:{panorama:'/panorama.png'},regionId:'ash-marches',artAttempt:retry?1:0,youthWelcome:false,
+  artZone:'passage',artBuildingId:null,cityAtlasSrc:undefined,
   HOMEWORLD_YOUTH_PLATE_V69:asset('/youth.png'),HOMEWORLD_GROUND_ART_V64:asset('/ground.png'),HOMEWORLD_INTERIOR_ART_V64:{north:asset('/wall.png')},
   HOMEWORLD_PASSAGE_BRIDGE_V67:asset('/bridge.png'),HOMEWORLD_BUILDING_ART_V64:{hall:asset('/hall.png')},HOMEWORLD_PROP_ART_V64:props,REGION_FAUNA_ART_V68:{},
   homeworldFaunaSourceUrlsV77:()=>[],homeworldFaunaDimensionsV77:(_src,w,h)=>w===20&&h===30,
@@ -111,3 +117,14 @@ for(const kind of ['region','passage']){
   await microtasks();assert.equal(f.refreshes.length,6);assert(f.refreshes.every(call=>call.cache==='reload'));assert.deepEqual(f.images.map(i=>i.src),f.refreshes.map(i=>i.src));
  },{retry:true}));
 }
+
+test('region: a native modal retains keyboard and tab ownership', () => {
+ const f=keyboard('region');f.env.document.querySelector=()=>({open:true});
+ f.key('KeyD');f.key('KeyE');f.key('Escape');
+ assert.equal(f.held.current.size,0);assert.equal(f.interacted.current,false);assert.deepEqual(f.log,[]);
+ let focused=false;
+ const env={latest:{current:{suspended:false}},document:{activeElement:null,querySelector:()=>({open:true})},buttons:()=>[{focus(){focused=true;}}],dialog:{focus(){focused=true;}}};
+ env.ownsFocus=runInNewContext(implementations.region.ownsFocus,env);
+ runInNewContext(implementations.region.tab,env)({key:'Tab',shiftKey:true,preventDefault(){throw Error('The region must not consume the native modal Tab');}});
+ assert.equal(focused,false);
+});
