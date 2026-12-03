@@ -1,0 +1,208 @@
+name: Bible tail WAR8 exact source qualification
+
+on:
+  push:
+    branches: [codex/bible-tail-qualification-20261203]
+    paths: ['.github/workflows/bible-tail-war-20261203.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bible-tail-war8-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  war8:
+    name: Eight actual clan-war scenarios on pinned integration source
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      SOURCE_COMMIT: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
+      CLAN_WAR_BROWSER_SOURCE_COMMIT: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
+      CLAN_WAR_BROWSER_OUTPUT: outputs/qa-tail-war-20261203
+      AUDIT_CHROME_HEADED: '1'
+    steps:
+      - name: Checkout the immutable selected integration source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /build/
+            /.openai/hosting.json
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/**/manifest.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Require immutable source, application and reviewed QA inputs
+        id: source
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim();
+          const sourceCommit='3b195c107905765c573dc6a901ba4aaa2eda3c8a',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866';
+          const pins=[{"path":"scripts/qa-clan-war-browser-v94.mjs","gitBlob":"e3e094c66af2de2ab9a31c55f0445377b951f4e7"},{"path":"scripts/qa-native-public-server-v94-20261203.mjs","gitBlob":"56d86b8deabdc9072ef7065d039c97d84c607e6f"},{"path":"tests/browser/clan-war-v94.fixture.tsx","gitBlob":"8e95665c102e8897f5ae225e01306f5fe9eda6cb"},{"path":"package.json","gitBlob":"b5789accd6653ae29e99de72d4bedf21c06b6c23"},{"path":"package-lock.json","gitBlob":"8f8c0d8c4c6baf7004593dec0536d85f03da6f3e"}];
+          assert.equal(git(['rev-parse','HEAD']),sourceCommit,'Checkout must be the immutable QA source');
+          assert.equal(git(['rev-parse','HEAD:app']),sourceAppTree,'Product application must match the selected source');
+          const inputs=pins.map(pin=>{
+           const stat=fs.lstatSync(pin.path);
+           assert(stat.isFile()&&!stat.isSymbolicLink());
+           assert.equal(fs.realpathSync(pin.path),path.resolve(pin.path),'No source path alias');
+           const entry=git(['ls-tree',sourceCommit,'--',pin.path]);
+           assert.equal(entry,'100644 blob '+pin.gitBlob+'\t'+pin.path,'Reviewed source pin differs');
+           const raw=fs.readFileSync(pin.path);
+           assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),pin.gitBlob,'Mounted source differs from Git');
+           return {...pin,mode:'100644',bytes:raw.length,sha256:createHash('sha256').update(raw).digest('hex')};
+          });
+          git(['diff','--exit-code']);git(['diff','--cached','--exit-code']);
+          const receipt={schema:'yautja.bible-tail-war8-source.v1',sourceCommit,sourceAppTree,
+           workflowCommit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,inputs,
+           scope:'Pinned immutable integration source and app tree; no product source or gameplay pixels substituted; disclosed fixture state preparation retained. No official snapshot generation or publisher.'};
+          for(const key of ['workflowCommit','sourceCommit','sourceAppTree'])assert.match(receipt[key]??'',/^[a-f0-9]{40}$/);
+          for(const key of ['runId','attempt'])assert.match(receipt[key]??'',/^[1-9]\d*$/);
+          fs.mkdirSync('outputs/qa-tail-war-20261203',{recursive:true});
+          fs.writeFileSync('outputs/qa-tail-war-20261203/input-identity.json',JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
+          console.log('WAR8_SOURCE_IDENTITY '+JSON.stringify(receipt));
+          NODE
+      - name: Install exact locked dependencies without lifecycle scripts
+        id: dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Locate actual Chromium and Xvfb
+        id: browser
+        run: |
+          war8_chrome=$(command -v google-chrome || command -v chromium || true)
+          if [ -z "$war8_chrome" ]; then
+            node node_modules/playwright-core/cli.js install --with-deps chromium
+            war8_chrome=$(node --input-type=module -e "import {chromium} from 'playwright-core';process.stdout.write(chromium.executablePath())")
+          fi
+          test -x "$war8_chrome"
+          if ! command -v xvfb-run > /dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb
+          fi
+          printf 'executable=%s\n' "$war8_chrome" >> "$GITHUB_OUTPUT"
+          "$war8_chrome" --version
+      - name: Play the original eight scenarios with strict native Git resources
+        id: play
+        env:
+          AUDIT_CHROME_EXECUTABLE: ${{ steps.browser.outputs.executable }}
+        run: |
+          set +e
+          xvfb-run -a node scripts/qa-clan-war-browser-v94.mjs > outputs/qa-tail-war-20261203/run.log 2>&1
+          war8_exit=$?
+          set -e
+          printf '%s\n' "$war8_exit" > outputs/qa-tail-war-20261203/exit-code.txt
+          printf 'WAR8_TEST_EXIT_CODE=%s\n' "$war8_exit"
+          exit "$war8_exit"
+      - name: Require eight PASS scenarios and both strict source/resource checks
+        if: ${{ always() && steps.source.outcome == 'success' && steps.play.outcome != 'skipped' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const file='outputs/qa-tail-war-20261203/run.log';
+          if(fs.existsSync(file)){const log=fs.readFileSync(file);console.log('WAR8_DIAGNOSTIC_LOG_TAIL\n'+log.subarray(Math.max(0,log.length-8192)).toString('utf8'));}
+          NODE
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const directory='outputs/qa-tail-war-20261203',sourceCommit='3b195c107905765c573dc6a901ba4aaa2eda3c8a',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866';
+          const raw=fs.readFileSync(directory+'/clan-war-browser.json');
+          assert(raw.length>0&&raw.length<=64*1024,'Original JSON report exceeds the 64KiB transport bound');
+          console.log('WAR8_ORIGINAL_REPORT_BEGIN\n'+raw.toString('utf8')+'\nWAR8_ORIGINAL_REPORT_END');
+          const report=JSON.parse(raw);
+          assert.equal(fs.readFileSync(directory+'/exit-code.txt','utf8').trim(),'0','All original scenarios must return exit0');
+          const names=["played preparation writes the canyon and survives reload without touching campaign bytes","parent suspension and an inert settings overlay stop the actual tactical clock","focus loss stops the clock before React cleanup; focus return resumes without catch-up","a returned formation is replaced by an available selection instead of blocking orders","dropped archive writes show an unconfirmed result and retry saves it without duplicate rewards","two live stores use native locks and cannot overwrite one another from a stale snapshot","new bytes arriving while a native lock is held are refused before a delayed write","unmount cancels the tactical timer rather than advancing an invisible battle"];
+          assert.equal(report.sourceCommit,sourceCommit);
+          assert.equal(report.nativeAssets.sourceCommit,sourceCommit);
+          assert.equal(report.results.length,10,'Eight scenarios and both strict resource/JS checks are mandatory');
+          assert.deepEqual(report.results.slice(0,8).map(row=>row.name),names,'Original eight scenarios must remain intact');
+          assert.deepEqual(report.results.slice(8).map(row=>row.name),['Every requested public resource matches the pinned Git source','No uncaught browser exceptions']);
+          for(const row of report.results)assert.equal(row.status,'PASS',row.name+': '+(row.error??'non-PASS'));
+          assert.deepEqual(report.results[9].errors,[]);
+          assert.deepEqual(report.nativeAssets.publicPrefixes,['/game/']);
+          assert.deepEqual(report.nativeAssets.serverErrors,[]);
+          assert.deepEqual(report.nativeAssets.httpErrors,[]);
+          const assets=report.nativeAssets.assets;
+          assert(Array.isArray(assets)&&assets.length>=15,'The recipe must exercise the actual native source resources');
+          const seen=new Set();
+          for(const row of assets){
+           assert(/^public\/game\/[A-Za-z0-9._/-]+$/.test(row.path)&&row.path.split('/').every(part=>part&&part!=='.'&&part!=='..'));
+           assert(!seen.has(row.path),'Duplicate resource');seen.add(row.path);
+           assert(['100644','100755'].includes(row.mode)&&/^[a-f0-9]{40}$/.test(row.gitBlob)&&/^[a-f0-9]{64}$/.test(row.sha256));
+           assert(Number.isSafeInteger(row.bytes)&&row.bytes>0&&row.bytes<=32*1024*1024);
+           assert.equal(row.transport,'immutable-git-blob');
+           const entry=execFileSync('git',['ls-tree',sourceCommit,'--',row.path],{encoding:'utf8'}).trim();
+           assert.equal(entry,row.mode+' blob '+row.gitBlob+'\t'+row.path);
+           const bytes=execFileSync('git',['cat-file','blob',row.gitBlob],{maxBuffer:32*1024*1024});
+           assert.equal(bytes.length,row.bytes);
+           assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),row.gitBlob);
+           assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256);
+          }
+          for(const name of ['berth-console','council-table','armory-rack','medical-bed','archive-terminal'])
+           assert(seen.has('public/game/clan-ship/props/'+name+'-v1.webp'),'Hidden native image was never requested: '+name);
+          const identity=JSON.parse(fs.readFileSync(directory+'/input-identity.json','utf8'));
+          assert.equal(identity.sourceCommit,sourceCommit);assert.equal(identity.sourceAppTree,sourceAppTree);
+          assert.equal(identity.workflowCommit,process.env.GITHUB_SHA);
+          assert.equal(identity.runId,process.env.GITHUB_RUN_ID);assert.equal(identity.attempt,process.env.GITHUB_RUN_ATTEMPT);
+          const receipt={schema:'yautja.bible-tail-war8-qualification.v1',status:'PASS',sourceCommit,sourceAppTree,
+           workflowCommit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+           scenarios:{total:8,passed:8,failed:0,skipped:0},strictChecks:{total:2,passed:2},nativeResources:assets.length,
+           report:{path:directory+'/clan-war-browser.json',bytes:raw.length,sha256:createHash('sha256').update(raw).digest('hex')},
+           scope:'Actual eight bounded clan-war fixture scenarios plus strict immutable Git/HTTP/browser-exception checks; eager hidden native images are explicitly requested. No whole-campaign, performance, artistic or physical-device qualification.',
+           imageLoadingPerformanceQualified:false,nativeFullVictoryQualified:false,humanArtValidated:false,canonCertified:false,
+           capturesProduced:0};
+          fs.writeFileSync(directory+'/qualification.json',JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
+          console.log('WAR8_QUALIFICATION '+JSON.stringify(receipt));
+          NODE
+      - name: Require unchanged tracked sources, QA pins and selected application after execution
+        if: ${{ always() && steps.source.outcome == 'success' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const identity=JSON.parse(fs.readFileSync('outputs/qa-tail-war-20261203/input-identity.json','utf8'));
+          const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          assert.equal(git(['rev-parse','HEAD']),'3b195c107905765c573dc6a901ba4aaa2eda3c8a');
+          assert.equal(git(['rev-parse','HEAD:app']),'b288ee4d1a5a518a14051cedd24914e10f027866');
+          for(const pin of identity.inputs){
+           const stat=fs.lstatSync(pin.path);assert(stat.isFile()&&!stat.isSymbolicLink());
+           assert.equal(fs.realpathSync(pin.path),path.resolve(pin.path));
+           const raw=fs.readFileSync(pin.path);assert.equal(raw.length,pin.bytes);
+           assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),pin.gitBlob);
+           assert.equal(createHash('sha256').update(raw).digest('hex'),pin.sha256);
+          }
+          git(['diff','--exit-code']);git(['diff','--cached','--exit-code']);
+          console.log('WAR8_UNCHANGED_SOURCE '+JSON.stringify({sourceCommit:identity.sourceCommit,sourceAppTree:identity.sourceAppTree,pins:identity.inputs.length,trackedDiff:false}));
+          NODE
+      - name: Preserve the original report, source pins, exact exit and qualification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bible-tail-war8-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outputs/qa-tail-war-20261203/
+          if-no-files-found: error
+          retention-days: 14
