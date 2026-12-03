@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "950954546e35ceb9db99a65c6fa4cdb46f4bc10f",
+  "sourceAppTree": "0fcda0c9eb77d7dd089219937d8760f9767ba57c",
+  "sourceRootTree": "b77c5b84e1c9f17ca74d9e43c6542ee397b74bcf",
+  "baseCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "workflowRef": "darknigthmare/yautja-la-longue-chasse/.github/workflows/bible-consolidation-20261203.yml@refs/pull/253/merge",
+  "workflowCommit": "9ff9ff43e253124c86bf354ca49d5930914997af",
+  "scope": "Exact immutable source; generated Prey runtime and sparse materialization are separately recorded."
+}
