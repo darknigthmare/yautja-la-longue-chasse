@@ -6,7 +6,9 @@ Cinq études d’équipement ont été générées avec l’outil OpenAI image_g
 
 La première image, empreinte Git `d740e45f3fafa920458a90342d0a4fbfe5fbc7dc` pour 1 883 375 octets, a reçu un **HOLD** lors de son décodage CI. Le reçu est conservé au commit `db2d3326edb59451803703e3cc0a5eb267095a78`, dans `outputs/qa-bible-art-ingestion-20261203/ahab/metrology.json`. Des pixels de faible alpha atteignent le bord des cases 0, 1 et 4 ; 1 172 pixels non nuls occupent la sixième case réservée vide. Cette image et ce verdict restent conservés.
 
-Une seconde édition imagegen, référencée sur les vrais octets de cette première image, demande de retirer les halos et de dégager les marges tout en conservant les cinq formes, les matériaux et les couleurs. Son transport sans modification est publié au commit `9ef99af8b65a25408cea90e618d96de6d4fc4600` : 52 fragments base64, 2 484 980 caractères au total. L’empreinte native attendue est `095d9d544c483a4eaaf851df08a14fb02947d459`, pour 1 863 733 octets. **Son audit de pixels reste en attente.** Le manifeste de prévisualisation vise cette révision ; les deux copies PNG doivent être matérialisées depuis son reçu d’ingestion avant de lancer les tests de cohérence.
+Une seconde édition imagegen, référencée sur les vrais octets de cette première image, demande de retirer les halos et de dégager les marges tout en conservant les cinq formes, les matériaux et les couleurs. Son transport sans modification est publié au commit `9ef99af8b65a25408cea90e618d96de6d4fc4600` : 52 fragments base64, 2 484 980 caractères au total. L’empreinte native vérifiée est `095d9d544c483a4eaaf851df08a14fb02947d459`, pour 1 863 733 octets ; son SHA-256 est `7f34274e8ab31c940da46db97cbb513cbae36ab2c3418f3af2fb4d7bdb1af795`. **Le second audit conclut également HOLD.** Le reçu du run `47084091194`, job `144175384717`, est conservé au commit `692e2c8c90243ca494b8edab009399e15ace0305`, au même chemin de rapport. Le PNG reste strictement inchangé aux deux chemins natifs demandés.
+
+La seconde image contient 1 233 224 pixels d’alpha nul et 339 640 pixels d’alpha partiel. Des pixels de faible alpha touchent le bord des cases 0, 1, 2 et 3 ; 137 pixels non nuls subsistent dans la case vide, sans noyau d’alpha supérieur ou égal à 16 dans cette case. Les cinq composantes principales restent dans leurs propres cases, sans composante de noyau traversant deux cellules. Ces observations permettent de conserver une étude en lecture seule ; elles ne lèvent aucun motif du HOLD.
 
 La présence du canal RGBA et le rendu de l’outil ne valent pas une validation de transparence. Les critères CI restent inchangés. Aucun rééchantillonnage, détourage de pixels, seuillage d’alpha, recadrage de fichier ou changement de couleur n’est appliqué par le transport. Le registre conserve `rigReady: false`, `humanArtValidated: false` et une fidélité 1:1 non certifiée.
 
@@ -25,10 +27,10 @@ Le manifeste `art-source/official-parts-v215/candidates.json` conserve les verdi
 
 La validation artistique humaine et la fidélité canonique 1:1 restent fausses. Les photos sont des références de figurines, non des captures filmiques. Les autres entrées ne sont pas considérées terminées par cet ajout ; leur comptage est conservé dans les suivis globaux.
 
-## Recette fournie
+## Vérification technique de la prévisualisation
 
 ```sh
 node --experimental-strip-types --test --test-concurrency=1 tests/hunter-official-part-art-v215.test.mjs
 ```
 
-Le test vérifie les vrais octets, les dimensions, l’alpha non vide et transparent, les cinq cellules non superposées, les identifiants et slots du catalogue et le refus d’une promotion automatique. Il ne remplace pas l’audit d’ingestion strict sur les bordures et la case vide. Un parcours réel de la page dev et de ses fenêtres doit compléter cette vérification technique. Aucun PASS local n’a été exécuté dans l’executor indisponible.
+Le test vérifie les vrais octets, les dimensions, l’alpha non vide et transparent, les cinq cellules non superposées, les identifiants et slots du catalogue et le refus d’une promotion automatique. Un succès de ce test confirme le fonctionnement technique de la prévisualisation. **Il ne constitue pas une admission artistique : les deux audits d’ingestion restent HOLD**, notamment sur les bordures et la case vide. Un parcours réel de la page dev et de ses fenêtres doit compléter cette vérification technique. Aucun PASS local n’a été exécuté dans l’executor indisponible.
