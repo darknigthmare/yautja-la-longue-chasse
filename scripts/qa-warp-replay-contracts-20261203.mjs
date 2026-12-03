@@ -181,10 +181,10 @@ try {
     assert.deepEqual(done.profile, original.profile);
     assert.deepEqual(done.inventory, original.inventory);
     const registry = panel.locator('[data-warp-contract-reports="' + item.branch + '"]');
-    await registry.locator("summary").click();
+    if (!await registry.evaluate(element => element.open)) await registry.locator("summary").click();
     await registry.locator('[data-warp-contract-archived="' + engaged.activeWarpTripId + '"]').waitFor();
     await page.reload(); await panel.waitFor();
-    await registry.locator("summary").click();
+    if (!await registry.evaluate(element => element.open)) await registry.locator("summary").click();
     await registry.locator('[data-warp-contract-archived="' + engaged.activeWarpTripId + '"]').waitFor();
     assert.deepEqual((await read()).warpEpochsV165, done.warpEpochsV165);
     pass(item.id + ": both traces, actual return, same trophy and durable report", { orders: planned.length, checkpointReload: true, archivedReload: true });
