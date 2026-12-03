@@ -184,7 +184,7 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
         </article>)}
       </div> : <p>Aucune suite de deux ordres sans interruption de l’opération n’est disponible. Consulte les ordres individuels et le repli.</p>}
     </details>}
-    {active && boarding ? <SpaceBoardingV216 kind={encounter.kind} onDone={success => { setBoarding(false); if (success) issue('board', true); }} />
+    {active && boarding ? <SpaceBoardingV216 kind={encounter.kind} suspended={suspended} onDone={success => { setBoarding(false); if (success) issue('board', true); }} />
     : active ? <fieldset className={styles.commands} disabled={suspended}>
       <legend>Ordres tactiques</legend>
       {CLAN_SHIP_SPACE_ORDERS.filter(order => !allowedOrders || allowedOrders.includes(order)).map(order => {
