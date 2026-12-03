@@ -43,7 +43,8 @@ const report = { schema: "yautja.bible-dev-browser.v1", sourceCommit, sourceAppT
   checks: [], captures: [], errors: [], httpErrors: [], requestFailures: [], navigationCancellations: [],
   storageOperations: [], databaseOpens: [], servedScripts: [], servedAssets: [], layouts: [], sourceBefore, buildIdBefore,
   physicalController: false, physicalTouchDevice: false, nativeFullVictory: false, humanArtValidated: false, canonCertified: false };
-let browser, server, currentCase = "setup";
+let browser, server, currentCase = "setup", usingTouch = false;
+async function activate(locator) { if (usingTouch) await locator.tap(); else await locator.click(); }
 const pending = [], scripts = new Map(), assets = new Map();
 const record = (name, detail = {}) => { report.checks.push({ name, status: "PASS", detail }); console.log("BIBLE_DEV_PASS", name); };
 async function startServer() {
@@ -170,7 +171,7 @@ async function reset(page) {
 }
 async function modalServices(page, ops, label) {
   for (const command of ["recruitment", "medical", "reports", "archive", "outer"]) {
-    await ops.locator('[data-war-command="' + command + '"]').click();
+    await activate(ops.locator('[data-war-command="' + command + '"]'));
     const modal = page.locator("dialog[data-command-overlay][open]"); await modal.waitFor();
     await layout(page, label + "-" + command, modal);
     await page.keyboard.press("Escape"); await modal.waitFor({ state: "hidden" });
@@ -179,7 +180,7 @@ async function modalServices(page, ops, label) {
   record(label + ": five native service dossiers open, fit and restore focus");
 }
 async function launchWar(page, ops, mode, native = false) {
-  await ops.locator('[data-war-mode-card="' + mode + '"]').click();
+  await activate(ops.locator('[data-war-mode-card="' + mode + '"]'));
   const dialog = page.getByRole("dialog", { name: "Préparer un mandat", exact: true }); await dialog.waitFor();
   if (native) {
     await dialog.locator('[data-war-briefing-step-button="mode"]').click();
@@ -193,7 +194,7 @@ async function launchWar(page, ops, mode, native = false) {
   const available = [];
   for (const choice of await choices.all()) if (await choice.isEnabled()) available.push(choice);
   assert(available.length > 0); await available[0].check();
-  const launch = dialog.getByRole("button", { name: /^Lancer :/ }); assert.equal(await launch.isEnabled(), true); await launch.click();
+  const launch = dialog.getByRole("button", { name: /^Lancer :/ }); assert.equal(await launch.isEnabled(), true); await activate(launch);
   await dialog.waitFor({ state: "hidden" });
 }
 async function combatFreeze(page, ops, mode, label) {
@@ -265,10 +266,10 @@ async function orbitalJourney(page, before, context, label) {
   for (let index = 0; index < signal.steps.length; index++) {
     const action = receipt.locator('[data-orbital-order="' + signal.steps[index].order + '"]');
     assert.equal(await action.isDisabled(), true, "Orbital gesture must require actual flight into range");
-    await receipt.locator("[data-orbital-course]").click();
+    await activate(receipt.locator("[data-orbital-course]"));
     await page.waitForFunction(({ id, order }) => document.querySelector('[data-orbital-receipt="' + id + '"] [data-orbital-order="' + order + '"]')?.disabled === false,
       { id: signal.id, order: signal.steps[index].order });
-    await action.click();
+    await activate(action);
     await receipt.and(page.locator('[data-orbital-progress="' + (index + 1) + '"]')).waitFor();
     if (index === 0) {
       await select.selectOption("system-nivalis"); await select.selectOption("system-oseris");
@@ -282,7 +283,7 @@ async function orbitalJourney(page, before, context, label) {
   await receipt.and(page.locator('[data-orbital-progress="3"]')).waitFor();
   record(label + ": twelve real systems and an earned three-step report survive an in-memory system switch", { signal: signal.id });
   const next = orbitalSignalsInV175("system-oseris")[1];
-  await scene.locator('[data-orbital-receipt="' + next.id + '"] [data-orbital-course]').click();
+  await activate(scene.locator('[data-orbital-receipt="' + next.id + '"] [data-orbital-course]'));
   const other = await context.newPage(); await other.goto("about:blank"); await other.bringToFront();
   await page.locator('[data-dev-session][data-dev-interactive="false"]').waitFor();
   await scene.locator('[data-suspended="true"]').waitFor();
@@ -313,6 +314,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, args: ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   report.browserVersion = browser.version();
   for (const viewport of [{ name: "desktop-1440", width: 1440, height: 1000, touch: false }, { name: "touch-390", width: 390, height: 844, touch: true }, { name: "touch-320", width: 320, height: 844, touch: true }]) {
+    usingTouch = viewport.touch;
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, hasTouch: viewport.touch, isMobile: viewport.touch, reducedMotion: "reduce" });
     await observe(context, viewport.name); const page = await context.newPage(); const before = await seed(page, context);
     currentCase = viewport.name + "-catalogue"; await page.goto(origin.href, { waitUntil: "domcontentloaded" }); await page.bringToFront();
