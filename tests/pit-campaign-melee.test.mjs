@@ -30,6 +30,18 @@ test('a single frontal attack connects with two nearby rivals but leaves the rea
   assert.equal(game.rivals[2].fighter.health, game.rivals[2].maxHealth);
 });
 
+test('three real KOs are required, and a held attack cannot repeatedly win by itself', () => {
+  const held = fight();
+  for (let tick = 0; tick < 500 && !held.outcome; tick++) stepCampaignMelee(held, { attack: 'heavy' });
+  assert.ok(held.rivals.some(rival => rival.fighter.health > 0));
+  const game = fight();
+  for (let tick = 0; tick < 7500 && !game.outcome; tick++)
+    stepCampaignMelee(game, tick % 10 === 0 ? { attack: 'heavy' } : {});
+  assert.equal(game.outcome, 'victory');
+  assert.ok(game.rivals.every(rival => rival.fighter.health === 0));
+  assert.ok(game.player.fighter.health > 0 && game.player.fighter.health < game.player.maxHealth);
+});
+
 test('group can defeat a stationary player and a terminal result cannot advance twice', () => {
   const game = fight();
   for (let i = 0; i < 9000 && !game.outcome; i++) stepCampaignMelee(game, {});

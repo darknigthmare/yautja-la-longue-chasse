@@ -1651,8 +1651,8 @@ function PitDuelScreen({
     ? { appearance: personalFighterV147.appearance, bank: personalArtV147 } : null,
   [personalLiveV147, personalFighterV147, personalArtV147]);
   useEffect(() => {
-    if (!personalChosenV147 || isPitPersonalFighterArtReadyV147(personalArtV147) ||
-        personalArtV147?.failedIds.has(PIT_PERSONAL_FIGHTER_BASE_V147)) return;
+    if (!personalChosenV147 || personalArtV147?.failedIds.has(PIT_PERSONAL_FIGHTER_BASE_V147) ||
+        isPitPersonalFighterArtReadyV147(personalArtV147)) return;
     let cancelled = false;
     void loadPitPersonalFighterArtV147().then(bank => { if (!cancelled) setPersonalArtV147(bank); });
     return () => { cancelled = true; };

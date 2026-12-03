@@ -92,10 +92,11 @@ export function stepCampaignMelee(state: CampaignMelee, input: PitInput) {
         f.velocityY = PIT_FIGHTERS[f.definitionId].jumpSpeed;
         f.grounded = false;
       }
-      if (input.attack) startStrike(f, input.attack);
+      if (input.attack && f.inputLatch.attack !== input.attack) startStrike(f, input.attack);
     }
   }
   f.inputLatch.jump = !!input.jump;
+  f.inputLatch.attack = input.attack ?? null;
   if (!f.grounded) {
     f.y = Math.max(0, f.y + f.velocityY);
     f.velocityY -= 0.65;

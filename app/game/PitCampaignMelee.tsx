@@ -107,6 +107,15 @@ export default function PitCampaignMelee({ rivals, personal, controlBindings, hi
           const top = arena.groundY - f.y - PIT_FIGHTERS[f.definitionId].bodyHeight;
           if (i === 0) drawPitPersonalFighterV147(ctx, avatar, f, state.scene.frame, arena.groundY, personal.appearance, { highContrast });
           else drawPitCombatBitmapFighter(ctx, opponents, f, arena.groundY, { highContrast, simulationFrame: state.scene.frame, reducedMotion });
+          if (i === 0 && f.phase === "active" && f.action?.attack === "technique") {
+            const emitterY = top + 37;
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "#a3eaff";
+            ctx.beginPath();
+            ctx.moveTo(f.x + 18 * f.facing, emitterY);
+            ctx.lineTo(f.x + 290 * f.facing, emitterY);
+            ctx.stroke();
+          }
           ctx.textAlign = "center";
           ctx.font = "bold 16px sans-serif";
           ctx.fillStyle = "#101616";
