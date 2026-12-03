@@ -94,6 +94,8 @@ jobs:
             /public/game/assets/v136/gauntlets/
             /public/game/assets/v139/rig-gauntlets/
             /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/interface/v209/climat/givre-peripherique.webp
+            /public/game/interface/v209/hydre/remplissage.webp
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

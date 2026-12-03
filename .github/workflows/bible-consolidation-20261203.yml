@@ -6,21 +6,21 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: 950954546e35ceb9db99a65c6fa4cdb46f4bc10f
+  SOURCE_COMMIT: d241fdea80dbc7bc92bf90fadd15693235d4221a
   BASE_COMMIT: 843c3e21a7a7f4f7e23facdeff85818a2e623f84
 jobs:
   verify-native:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: 950954546e35ceb9db99a65c6fa4cdb46f4bc10f
+      ASSET_RACCORDS_SOURCE_COMMIT: d241fdea80dbc7bc92bf90fadd15693235d4221a
     steps:
       - name: Checkout the immutable candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 950954546e35ceb9db99a65c6fa4cdb46f4bc10f
+          ref: d241fdea80dbc7bc92bf90fadd15693235d4221a
           fetch-depth: 96
           filter: blob:none
           persist-credentials: false
@@ -644,7 +644,7 @@ jobs:
           const text=fs.readFileSync(guide,'utf8');
           console.log(JSON.stringify({version:next.version,guide})); console.log(text);
           fs.writeFileSync('outputs/qa-bible-final-20261203/installed-next-guide.txt',JSON.stringify({version:next.version,guide})+'\n'+text);
-          fs.writeFileSync('outputs/qa-bible-final-20261203/source.json',JSON.stringify({sourceCommit:source,sourceAppTree:git(['rev-parse','HEAD:app']),sourceRootTree:git(['rev-parse','HEAD^{tree}']),baseCommit:process.env.BASE_COMMIT,workflowRef:process.env.GITHUB_WORKFLOW_REF,workflowCommit:process.env.GITHUB_WORKFLOW_SHA,scope:'Exact immutable source; generated Prey runtime and sparse materialization are separately recorded.'},null,2)+'\n');
+          fs.writeFileSync('outputs/qa-bible-final-20261203/source.json',JSON.stringify({sourceCommit:source,sourceAppTree:git(['rev-parse','HEAD:app']),sourceRootTree:git(['rev-parse','HEAD^{tree}']),baseCommit:process.env.BASE_COMMIT,workflowRef:process.env.GITHUB_WORKFLOW_REF,workflowCommit:process.env.GITHUB_WORKFLOW_SHA,runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,imageOS:process.env.ImageOS??null,imageVersion:process.env.ImageVersion??null,osRelease:fs.readFileSync('/etc/os-release','utf8')},scope:'Exact immutable source; generated Prey runtime and sparse materialization are separately recorded.'},null,2)+'\n');
           const explicit=['tests/dev-travel-destinations.test.mjs','tests/dev-travel-session.test.mjs','tests/dev-strategic-exercises-20261203.test.mjs','tests/hunter-official-part-art-v215.test.mjs','tests/earth-field-gift-replay-discrimination-20261203.test.mjs','tests/warp-epochs-v165.test.mjs','tests/warp-greyback-wgb.test.mjs','tests/warp-module-bay.test.mjs','tests/tantalus-warp-v167.test.mjs','tests/warp-contract-branches-20261203.test.mjs','tests/orbital-signals-v175.test.mjs','tests/orbital-signals-all-systems-20261203.test.mjs','tests/space-routes-v159.test.mjs','tests/mausoleum.test.mjs','tests/campaign-slots.test.mjs','tests/save-storage-status.test.mjs','tests/sound-lifecycle.test.mjs','tests/desktop-protocol.test.mjs','tests/desktop-build-paths.test.mjs','tests/desktop-image-windows.test.mjs','tests/active-hunt-ownership.test.mjs','tests/active-hunt-save.test.mjs','tests/game-client-active-hunt.test.mjs','tests/native-image-preload-v94.test.mjs','tests/page-activity-v94.test.mjs'];
           const changed=git(['diff','--name-only',process.env.BASE_COMMIT,source,'--','tests']).split('\n').filter(file=>/^tests\/.*\.test\.(mjs|ts)$/.test(file));
           const files=[...new Set([...explicit,...changed])].filter(file=>fs.existsSync(file)).sort();
@@ -743,7 +743,7 @@ jobs:
         id: dev
         if: always() && steps.freeze.outcome == 'success'
         env:
-          BIBLE_DEV_SOURCE_COMMIT: 950954546e35ceb9db99a65c6fa4cdb46f4bc10f
+          BIBLE_DEV_SOURCE_COMMIT: d241fdea80dbc7bc92bf90fadd15693235d4221a
         run: |
           mkdir -p outputs/qa-bible-dev-20261203
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4196 > outputs/qa-bible-dev-20261203/shared-next.log 2>&1 &
@@ -771,6 +771,8 @@ jobs:
       - name: Play actual Badlands and local Prey through the compiled opt-in Next fixture
         id: dlc
         if: always() && steps.freeze.outcome == 'success'
+        env:
+          QUALIFICATION_SOURCE_SHA: ${{ env.SOURCE_COMMIT }}
         run: |
           mkdir -p outputs/qa-mausoleum-dlc-20261203
           YAUTJA_LOCAL_VISUAL_QA_V90=1 YAUTJA_LOCAL_MAUSOLEUM_DLC_QA_20261203=1 node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4174 > outputs/qa-mausoleum-dlc-20261203/next-server.log 2>&1 &
@@ -911,7 +913,7 @@ jobs:
   publish-evidence:
     needs: verify-native
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write

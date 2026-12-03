@@ -19,13 +19,18 @@
     "artPreview": "91304933d4d27061bb54ae0285648213f34d7a51",
     "referenceAngleAudit": "487973527a9f4a5b1f45e0ad8ba0d5adca3991d8",
     "trackingAudit": "65ee0f7470ba90df19216eaac0420a4e98fe2e3b",
-    "artPreviewMetadata": "90412ac64b428b0a16e2de0eb6304ceb3c98c7ea"
+    "artPreviewMetadata": "90412ac64b428b0a16e2de0eb6304ceb3c98c7ea",
+    "warpBrowserPublicAssets": "754df399a5f534174d153ebf20883248485bd059",
+    "gauntletPublicCss": "aaba6419032bb249ca2c79482506d8d950f531b7",
+    "arrivalRigHeadFixtures": "1293ee9b210f10dcd4e19354274be3b3bef297b0"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
     "nativeRenderers": "Main and common ancestor are byte-identical; preserve V214 renderers and apply bounded native decoder from328.",
     "mausoleum": "DLC adapter plus the V213 Tracker artwork and composed Prey instructions.",
-    "historicalWorkbook": "Restore the main20261127 XLSX unchanged; new20261203 workbook generated from the exact qualified source."
+    "historicalWorkbook": "Restore the main20261127 XLSX unchanged; new20261203 workbook generated from the exact qualified source.",
+    "browserPublicUrls": "Keep authored public /game URLs and serve exact Git bytes in isolated browser harnesses. Declare the two actual CSS WebP and two rig-head input leaves; preserve strict decode, image-missing and all scenario assertions.",
+    "dlcEvidenceIdentity": "QUALIFICATION_SOURCE_SHA is explicitly bound to the immutable source checkout, distinct from the temporary CI head."
   },
   "art": {
     "references": [
@@ -109,5 +114,26 @@
       "sourceCommit": "c5396751a8643f8acc9d76e39351451381928bc1"
     },
     "scope": "Only public/art-source entries are matched to the current checkout; current app is pinned separately."
-  }
+  },
+  "diagnosticAttempts": [
+    {
+      "run": 47085139210,
+      "workflowCommit": "c4c530be37793e0c096d7b49ccb13fcfc1250597",
+      "sourceCommit": "950954546e35ceb9db99a65c6fa4cdb46f4bc10f",
+      "observedStatus": "QUEUED_WITHOUT_EXECUTION_AT_2026_12_03T10_29Z",
+      "scope": "No success or failure of core commands inferred from the queued attempt."
+    },
+    {
+      "run": 47085011926,
+      "sourceCommit": "950954546e35ceb9db99a65c6fa4cdb46f4bc10f",
+      "status": "FAIL_PRESERVED",
+      "reason": "Existing V142 esbuild harness treated two new public CSS image URLs as unresolved modules and did not declare their sparse inputs; whole application typecheck had passed."
+    },
+    {
+      "run": 47085011884,
+      "sourceCommit": "950954546e35ceb9db99a65c6fa4cdb46f4bc10f",
+      "status": "FAIL_PRESERVED",
+      "reason": "Existing arrival spatial sparse assets omitted classic-reference/classic-legacy-clan rig heads; strict image decoding refused them."
+    }
+  ]
 }
