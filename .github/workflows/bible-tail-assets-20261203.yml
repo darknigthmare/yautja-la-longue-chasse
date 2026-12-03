@@ -143,6 +143,33 @@ jobs:
           const raw=fs.readFileSync(directory+'/report.json');
           assert(raw.length>0&&raw.length<=32*1024*1024,'The original report must remain a bounded artifact');
           const report=JSON.parse(raw),checks=Array.isArray(report.checks)?report.checks:[],assets=Array.isArray(report.assets)?report.assets:[];
+          const safePublicPath=row=>{
+           try{
+            let value;
+            if(typeof row.path==='string')value=row.path;
+            else if(typeof row.url==='string')value='public'+decodeURIComponent(new URL(row.url,'http://127.0.0.1').pathname);
+            else return null;
+            if(value.length>1024||!/^public\/[A-Za-z0-9._/-]+$/.test(value)||!value.split('/').every(part=>part&&part!=='.'&&part!=='..'))return null;
+            return value;
+           }catch{return null;}
+          };
+          const category=value=>/Build failed/.test(value)?'build':/Timeout|timeout/.test(value)?'timeout':/AssertionError/.test(value)?'assertion':/ENOENT/.test(value)?'missing-input':'other';
+          const knownNames=["passage: original GameClient resolves City Hunter and worn Scout kit in the real city","passage: native city entry preserves both gauntlet SVGs, armor modules and blade housing","passage: real keyboard movement advances the native scene and returns near its city threshold","passage: native Pause durably writes a nonnull checkpoint after real movement","passage: native return acknowledges its checkpoint and keeps the same equipped archive","region: original GameClient resolves City Hunter and worn Scout kit in the real city","region: native city entry preserves both gauntlet SVGs, armor modules and blade housing","region: real keyboard movement advances the native scene and returns near its city threshold","region: native Pause durably writes a nonnull checkpoint after real movement","region: native return acknowledges its checkpoint and keeps the same equipped archive","a fresh document rehydrates the same native campaign equipment","every served asset matches a tracked HEAD blob, with no missing image or page exception"];
+          console.log('TAIL_ASSETS_PUBLIC_DIAGNOSTIC '+JSON.stringify({
+           schema:'yautja.bible-tail-assets-public-diagnostic.v1',sourceCommit,sourceAppTree,
+           failedChecks:checks.filter(row=>row.status!=='PASS').map(row=>({name:knownNames.includes(row.name)?row.name:'unknown-check',
+            category:category(String(row.error??'')),locations:[...new Set(String(row.error??'').match(/scripts\/qa-asset-raccords-browser-20261120\.mjs:\d+:\d+/g)??[])]})),
+           failureCategory:report.failure?category(String(report.failure)):null,
+           failureLocations:[...new Set(String(report.failure??'').match(/scripts\/qa-asset-raccords-browser-20261120\.mjs:\d+:\d+/g)??[])],
+           failedResourceCount:assets.filter(row=>row.status!==200).length,
+           failedResources:assets.filter(row=>row.status!==200).slice(0,32).map(row=>({path:safePublicPath(row),status:Number.isInteger(row.status)?row.status:null,
+            notTracked:/Only tracked public files/.test(String(row.error??'')),
+            missingLocalBlob:/Not a valid object|could not fetch|could not get object info|missing blob|bad object|invalid object/i.test(String(row.error??'')),
+            missingWorkspace:/ENOENT/.test(String(row.error??'')),redactedPath:safePublicPath(row)===null})),
+           resourceListTruncated:assets.filter(row=>row.status!==200).length>32,
+           consoleErrorCount:report.consoleErrors?.length??0,
+           scope:'Only committed-public-path candidates, numeric statuses, known source check names and fixed recipe locations. No failure body, DOM text, save, cookie, storage value or arbitrary error string is emitted.'
+          }));
           const observed={schema:'yautja.bible-tail-assets-observed.v1',sourceCommit:report.sourceCommit,classification:report.classification,
            browserExecuted:report.browserExecuted,passed:report.passed,checks:checks.length,failedChecks:checks.filter(row=>row.status!=='PASS').length,
            captures:report.captures?.length??0,nativeAssets:assets.length,assetFailures:report.assetFailures?.length??null,
