@@ -229,7 +229,9 @@ export async function auditComplement(root) {
   for (const source of data.bible.metadata.sourceFiles) {
     try {
       const actual = digest(await readFile(resolve(root, source.path)));
-      if (actual !== (source.prSha256 ?? source.sha256)) result.issues.push(`source différente du relevé : ${source.path}`);
+      const currentHash = source.path === data.assets.prProjection.sourcePath
+        ? data.assets.productionUpdate?.availabilitySha256 : undefined;
+      if (actual !== (currentHash ?? source.prSha256 ?? source.sha256)) result.issues.push(`source différente du relevé : ${source.path}`);
     } catch { result.issues.push(`source absente : ${source.path}`); }
   }
   const availability = await readFile(resolve(root, 'app/game/environmentPropAvailabilityData.ts'), 'utf8');
@@ -260,9 +262,15 @@ export async function auditComplement(root) {
 
 export function comparePrAvailability(assets, admittedIds) {
   const issues = [];
-  if (admittedIds.size !== assets.prProjection?.availableCount) issues.push('V19 : taille du manifeste de PR différente du relevé');
+  const produced = new Set(assets.productionUpdate?.addedIds ?? []);
+  const expectedNew = new Set(assets.assets.filter(asset => !asset.presentInPrProjection).map(asset => asset.id));
+  if (produced.size !== (assets.productionUpdate?.addedIds.length ?? 0)) issues.push('V19 : ID produit en double');
+  for (const id of produced) {
+    if (!expectedNew.has(id)) issues.push(id + ' : ID hors des briefs manquants du relevé initial');
+  }
+  if (admittedIds.size !== assets.prProjection?.availableCount + produced.size) issues.push('V19 : taille du manifeste de PR différente du relevé');
   for (const asset of assets.assets) {
-    if (admittedIds.has(asset.id) !== asset.presentInPrProjection) {
+    if (admittedIds.has(asset.id) !== (asset.presentInPrProjection || produced.has(asset.id))) {
       issues.push(`${asset.id} : statut différent du manifeste de PR`);
     }
   }

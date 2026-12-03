@@ -7,7 +7,7 @@ et rapproche les 68 missions et 138 sujets transverses de l’inventaire existan
 Il contient les [spécifications complètes](complements-20261203/BIBLE_COMPLEMENTS.md),
 les [plans des huit chasses](complements-20261203/NIVEAUX.md), les recettes des
 60 contrats Terre, dix scripts de scènes et 336 fiches de décors V19. Sur la
-branche de la PR nº 236, 78 de ces décors figurent au catalogue et 258 en sont encore absents.
+branche de la PR nº 236, 89 de ces décors figurent au catalogue et 247 en sont encore absents.
 Le [dossier interactif autonome](complements-20261203/DOSSIER.html) facilite la
 recherche dans ces contenus et leurs sources.
 

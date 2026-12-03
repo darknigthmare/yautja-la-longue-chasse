@@ -17,7 +17,7 @@ ou par la [bible complète en français](BIBLE_COMPLEMENTS.md).
 | 60 contrats Terre rapprochés de leur fiche, dont les cinq issues de Patagonie | [Recettes distinctives](CONTRATS_TERRE.md) | [CONTRATS_TERRE.json](CONTRATS_TERRE.json) |
 | 10 scènes majeures, 40 plans et gestes jouables conditionnels | [Scripts](SCENES.md) | [SCENES.json](SCENES.json) |
 | 40 briefs SFX/VFX avec déclenchement, arrêt, espace, lecture muette et règle sous vide | [Section Son & VFX du dossier](DOSSIER.html) | [AUDIO_VFX.json](AUDIO_VFX.json) |
-| 336 fiches de décors V19, dont 78 identifiants présents dans la PR nº 236 et 258 encore absents de son catalogue | [Atelier du dossier](DOSSIER.html) | [ASSETS_V19_MANQUANTS.json](ASSETS_V19_MANQUANTS.json) |
+| 336 fiches de décors V19, dont 89 identifiants présents dans la PR nº 236 et 247 encore absents de son catalogue | [Atelier du dossier](DOSSIER.html) | [ASSETS_V19_MANQUANTS.json](ASSETS_V19_MANQUANTS.json) |
 | 14 références attribuées et 14 arbitrages de continuité | [Section Lore du dossier](DOSSIER.html) | [SOURCES_LORE.json](SOURCES_LORE.json), [ARBITRAGES.json](ARBITRAGES.json) |
 
 Les autres domaines comprennent combat, IA, monde natal, origines, rangs,
@@ -34,8 +34,8 @@ raccordées et 1 partielle ; 45 transverses raccordés et 93 partiels**.
 Un raccord peut encore comporter des restes d’assets, d’écoute ou de parcours.
 
 Le relevé des décors au commit `c17724d0` de la PR compte 542 identifiants sur les
-800 prévus. Dans l’onglet **Atelier V19**, le filtre de disponibilité permet de
-retrouver les 258 décors encore absents et de consulter leur prompt d’origine.
+800 prévus. Ce lot ajoute 11 décors et porte le total à 553/800.
+L’onglet **Atelier V19** permet de filtrer les 247 fiches encore absentes du catalogue.
 
 La [PR #236](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/236)
 a été examinée au commit `fcf0fe5f01d14b7f1582e804eb3c823b5a102f16`.
@@ -110,6 +110,6 @@ scripts et l’accès aux briefs. Il ne lance pas le jeu et ne qualifie pas un
 téléphone physique.
 
 Le [relevé de vérification de cette livraison](VERIFICATION.json) consigne les
-18 tests réussis du contrôleur, les 98 contrôles de navigation du dossier et la
+18 tests réussis lors de l’intégration initiale, les 98 contrôles de navigation du dossier et la
 portée exacte des validations. Les captures temporaires ont été examinées ;
 elles ne sont pas comptées comme des ressources du jeu.

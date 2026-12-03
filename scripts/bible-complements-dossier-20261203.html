@@ -71,13 +71,13 @@ function renderAudio(){const items=D.audio.filter(matches);sectionHead('Donner u
 function renderAssets() {
   const filter = assetFilter.value;
   const items = D.assets.filter(asset => matches(asset) &&
-    (filter === 'all' || asset.presentInPrProjection === (filter === 'present')));
+    (filter === 'all' || asset.available === (filter === 'present')));
   sectionHead('Atelier des décors V19', items.length + ' / ' + D.assets.length + ' fiches');
-  note(`Au commit ${D.prProjection.commit.slice(0, 8)} de la PR nº 236, ${D.prProjection.admittedBriefCount} de ces décors figurent au catalogue et ${D.prProjection.missingCount} en sont encore absents.`);
+  note(`Dans la PR nº 236, ${D.decorPresent} de ces décors figurent au catalogue et ${D.decorMissing} en sont encore absents.`);
   const cards = grid();
   for (const asset of items) {
     const card = el('article', undefined, 'card');
-    const status = asset.presentInPrProjection ? 'Présent au catalogue' : 'Absent du catalogue';
+    const status = asset.available ? 'Présent au catalogue' : 'Absent du catalogue';
     card.append(badge(asset.biomeId), badge(asset.role, true), el('h3', asset.label));
     para(card, status, 'small');
     para(card, asset.subject);

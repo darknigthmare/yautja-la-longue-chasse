@@ -101,6 +101,18 @@ test('les totaux de PR restent liés aux 336 briefs de la base', () => {
   assert.ok(validateComplementData(data).issues.includes('V19 : totaux de la projection de PR incohérents'));
 });
 
+test('une livraison enrichit le relevé sans promouvoir un ID absent du manifeste', () => {
+  const assets = {
+    prProjection: { availableCount: 1 },
+    assets: [{ id: 'conservé', presentInPrProjection: true }, { id: 'nouveau', presentInPrProjection: false }],
+    productionUpdate: { addedIds: ['nouveau'] },
+  };
+  assert.deepEqual(comparePrAvailability(assets, new Set(['conservé', 'nouveau'])), []);
+  assert.ok(comparePrAvailability(assets, new Set(['conservé', 'intrus'])).some(issue => issue.includes('nouveau')));
+  assets.productionUpdate.addedIds = ['conservé'];
+  assert.ok(comparePrAvailability(assets, new Set(['conservé', 'nouveau'])).some(issue => issue.includes('hors des briefs')));
+});
+
 test('la clef placée derrière sa propre porte est inaccessible', () => {
   const g = graph([['start'], ['key', ['red']], ['goal']], [['start', 'key', ['red']], ['key', 'goal']]);
   assert.ok(validateDesignGraph(g).issues.some(issue => issue.includes('objectif inaccessible')));

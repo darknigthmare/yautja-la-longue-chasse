@@ -7,6 +7,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const directory = resolve(root, BIBLE_COMPLEMENT_DIRECTORY);
 const data = await loadComplementData(root);
 const baseUrl = `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${data.bible.metadata.referenceMain}/`;
+const newDecorIds = new Set(data.assets.productionUpdate?.addedIds ?? []);
+const decorPresent = data.assets.prProjection.admittedBriefCount + newDecorIds.size;
+const decorMissing = data.assets.assets.length - decorPresent;
 const checkOnly = process.argv.includes('--check');
 
 const labels = {
@@ -48,7 +51,7 @@ function sourceLink(path, line) {
   return `[${path}${line ? ':' + line : ''}](${baseUrl}${path}${line ? '#L' + line : ''})`;
 }
 
-const introduction = `# Yautja — La Longue Chasse\n\n## Compléments de conception · 3 décembre 2026\n\nCette annexe développe les concepts et les critères encore incomplets de la bible du jeu, à partir de la base \`${data.bible.metadata.referenceMain}\`. Elle couvre **36 domaines**, rapproche **68 missions et 138 sujets transverses**, détaille **8 topologies de chasse**, **60 contrats terrestres**, **10 scènes** et **40 événements audio/visuels**. Les **${data.assets.assets.length} fiches de décors V19** conservent les identifiants et prompts d’origine. Dans la PR nº 236, ${data.assets.prProjection.admittedBriefCount} de ces décors figurent au catalogue et ${data.assets.prProjection.missingCount} en sont encore absents.\n\nLes motifs de conception sont synthétiques. Les propositions décrivent le résultat à produire ; elles ne constituent ni des nouveaux assets, ni une implémentation jouable, ni une attestation générale de fidélité 1:1. Les états historiques du dépôt sont conservés. Les travaux de la PR [#236](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/236) ont été inspectés au commit \`${data.bible.metadata.inspectedOpenBranch.commit}\` et restent distingués de main.\n\nLe [dossier interactif](DOSSIER.html) permet de chercher les domaines, restes et briefs. Le [registre des 206 entrées](REGISTRE.md), les [plans de chasse](NIVEAUX.md), les [contrats Terre](CONTRATS_TERRE.md) et les [scripts](SCENES.md) donnent les détails de production. Le JSON [BIBLE_COMPLEMENTS.json](BIBLE_COMPLEMENTS.json) constitue la source structurée de ce document.\n\n`;
+const introduction = `# Yautja — La Longue Chasse\n\n## Compléments de conception · 3 décembre 2026\n\nCette annexe développe les concepts et les critères encore incomplets de la bible du jeu, à partir de la base \`${data.bible.metadata.referenceMain}\`. Elle couvre **36 domaines**, rapproche **68 missions et 138 sujets transverses**, détaille **8 topologies de chasse**, **60 contrats terrestres**, **10 scènes** et **40 événements audio/visuels**. Les **${data.assets.assets.length} fiches de décors V19** conservent les identifiants et prompts d’origine. Dans la PR nº 236, ${decorPresent} de ces décors figurent au catalogue et ${decorMissing} en sont encore absents.\n\nLes motifs de conception sont synthétiques. Les propositions décrivent le résultat à produire ; elles ne constituent ni des nouveaux assets, ni une implémentation jouable, ni une attestation générale de fidélité 1:1. Les états historiques du dépôt sont conservés. Les travaux de la PR [#236](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/236) ont été inspectés au commit \`${data.bible.metadata.inspectedOpenBranch.commit}\` et restent distingués de main.\n\nLe [dossier interactif](DOSSIER.html) permet de chercher les domaines, restes et briefs. Le [registre des 206 entrées](REGISTRE.md), les [plans de chasse](NIVEAUX.md), les [contrats Terre](CONTRATS_TERRE.md) et les [scripts](SCENES.md) donnent les détails de production. Le JSON [BIBLE_COMPLEMENTS.json](BIBLE_COMPLEMENTS.json) constitue la source structurée de ce document.\n\n`;
 const contents = '## Lecture par domaine\n\n' + REQUIRED_DOMAINS.map((key, i) => `${i + 1}. [${data.bible[key].title}](#domaine-${key.toLowerCase()})`).join('\n') + '\n\n';
 const body = REQUIRED_DOMAINS.map((key, i) => {
   const domain = data.bible[key];
@@ -73,8 +76,8 @@ const dossierData = {
   entries: data.register.entries.map(({ id, title, category, domain, historicalState, sourceRemaining, specificRecipe, acceptance, package: pack }) => ({ id, title, category, domain, historicalState, sourceRemaining, specificRecipe, acceptance, package: pack })),
   levels: data.levels, scenes: data.scenes.scenes, audio: data.audio.events,
   sources: data.sources.sources, arbitrations: data.arbitrations.arbitrations,
-  prProjection: data.assets.prProjection,
-  assets: data.assets.assets.map(({ id, label, biomeId, role, subject, silhouette, prompt, gameplayAcceptance, presentInPrProjection }) => ({ id, label, biomeId, role, subject, silhouette, prompt, gameplayAcceptance, presentInPrProjection })),
+  decorPresent, decorMissing,
+  assets: data.assets.assets.map(({ id, label, biomeId, role, subject, silhouette, prompt, gameplayAcceptance, presentInPrProjection }) => ({ id, label, biomeId, role, subject, silhouette, prompt, gameplayAcceptance, available: presentInPrProjection || newDecorIds.has(id) })),
   domainKeys: REQUIRED_DOMAINS,
 };
 const payload = JSON.stringify(dossierData).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');

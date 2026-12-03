@@ -85,7 +85,8 @@ def run(path: Path, output: Path) -> dict:
             check(page.locator('#content article.card').count() == 336, '336 briefs V19')
             asset_filter = page.get_by_label('Disponibilité des décors dans la PR')
             cards = page.locator('#content article.card')
-            for status, total, label in [('missing', 258, 'Absent du catalogue'), ('present', 78, 'Présent au catalogue')]:
+            present = page.evaluate('D.assets.filter(asset => asset.available).length')
+            for status, total, label in [('missing', 336 - present, 'Absent du catalogue'), ('present', present, 'Présent au catalogue')]:
                 asset_filter.select_option(status)
                 check(cards.count() == total and cards.filter(has_text=label).count() == total,
                       f'{total} décors avec le statut « {label} »')

@@ -12453,5 +12453,22 @@
       ],
       "presentInPrProjection": false
     }
-  ]
+  ],
+  "productionUpdate": {
+    "parentCommit": "39f69f705be422c19f47a964c0ef404cf4e2efc8",
+    "availabilitySha256": "1e9b05901a4bb4f102f277227ec59d7f04a9547ff06a3b55124c3a128e9aabd8",
+    "addedIds": [
+      "environment-prop-v19-swamp-srf-shallow-water-01-patch",
+      "environment-prop-v19-swamp-srf-shallow-water-02-trail",
+      "environment-prop-v19-swamp-srf-shallow-water-03-ridge",
+      "environment-prop-v19-desert-cov-buried-cargo-05-destructible",
+      "environment-prop-v19-desert-cov-ruin-pillar-01-narrow",
+      "environment-prop-v19-ocean-cov-pressure-module-02-broad",
+      "environment-prop-v19-ocean-cov-pressure-module-03-pierced",
+      "environment-prop-v19-fungal-cov-puffball-barricade-01-narrow",
+      "environment-prop-v19-fungal-cov-puffball-barricade-02-broad",
+      "environment-prop-v19-ruins-cov-sentinel-shield-wreck-03-pierced",
+      "environment-prop-v19-ruins-cov-sentinel-shield-wreck-04-fallen"
+    ]
+  }
 }

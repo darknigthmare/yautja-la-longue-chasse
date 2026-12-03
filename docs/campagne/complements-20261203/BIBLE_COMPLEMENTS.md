@@ -2,7 +2,7 @@
 
 ## Compléments de conception · 3 décembre 2026
 
-Cette annexe développe les concepts et les critères encore incomplets de la bible du jeu, à partir de la base `843c3e21a7a7f4f7e23facdeff85818a2e623f84`. Elle couvre **36 domaines**, rapproche **68 missions et 138 sujets transverses**, détaille **8 topologies de chasse**, **60 contrats terrestres**, **10 scènes** et **40 événements audio/visuels**. Les **336 fiches de décors V19** conservent les identifiants et prompts d’origine. Dans la PR nº 236, 78 de ces décors figurent au catalogue et 258 en sont encore absents.
+Cette annexe développe les concepts et les critères encore incomplets de la bible du jeu, à partir de la base `843c3e21a7a7f4f7e23facdeff85818a2e623f84`. Elle couvre **36 domaines**, rapproche **68 missions et 138 sujets transverses**, détaille **8 topologies de chasse**, **60 contrats terrestres**, **10 scènes** et **40 événements audio/visuels**. Les **336 fiches de décors V19** conservent les identifiants et prompts d’origine. Dans la PR nº 236, 89 de ces décors figurent au catalogue et 247 en sont encore absents.
 
 Les motifs de conception sont synthétiques. Les propositions décrivent le résultat à produire ; elles ne constituent ni des nouveaux assets, ni une implémentation jouable, ni une attestation générale de fidélité 1:1. Les états historiques du dépôt sont conservés. Les travaux de la PR [#236](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/236) ont été inspectés au commit `fcf0fe5f01d14b7f1582e804eb3c823b5a102f16` et restent distingués de main.
 
