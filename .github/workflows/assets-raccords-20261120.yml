@@ -129,6 +129,10 @@ jobs:
             /.github/workflows/
             /docs/
             /public/**/manifest.json
+            /public/game/customisation/biomasks/rig-heads/classic-reference.webp
+            /public/game/interface/v200/wheel.webp
+            /public/game/interface/v200/actions/examiner.webp
+            /public/game/interface/v200/actions/suivre.webp
             /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
             /production/RUNTIME_REPLACEMENTS_20261203.json
       - name: Node 22
