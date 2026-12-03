@@ -83,7 +83,7 @@ const fixtureBundle = await build({
       export { ARRIVAL_CONTACT_MS, ARRIVAL_HUNTER_MOVE_START_MS, ARRIVAL_HUNTER_MOVE_END_MS, ARRIVAL_HUNTER_THRESHOLD_LEAVE_MS,
         ARRIVAL_HUNTER_GROUND_CONTACT_MS, arrivalFormationSlots,
         arrivalShipCloakFrame } from './app/game/systems/planetArrivalPresentation';
-      export { arrivalSurfaceShipGeometry } from './app/game/systems/planetArrivalSpatial';
+      export { arrivalSurfaceShipGeometry, arrivalPlanetLayoutFor } from './app/game/systems/planetArrivalSpatial';
       export { arrivalShipMotionFrame, arrivalShipMotionAssetPaths } from './app/game/systems/planetArrivalShipMotion';
       export { arrivalPodEntryFrame, arrivalPodPanelAngle, ARRIVAL_POD_FLIGHT_PANELS,
         ARRIVAL_POD_SHUTTERS_OPEN_START_MS, ARRIVAL_POD_SHUTTERS_OPEN_END_MS } from './app/game/systems/planetArrivalPodFlight';
@@ -546,6 +546,13 @@ async function readFrame(target = page, contactObservation) {
       planet: root.querySelector('[data-arrival-scene]')?.getAttribute('data-arrival-planet'),
       ship: root.querySelector('[data-arrival-scene]')?.getAttribute('data-arrival-ship'),
       planetImage: root.querySelector('[data-arrival-planet-image]')?.getAttribute('data-arrival-planet-image') ?? null,
+      planetRepresentations: [...root.querySelectorAll('[data-arrival-planet-layout]')].map(element => ({
+        layout: element.getAttribute('data-arrival-planet-layout'), opacity: opacity(element), ...rect(element),
+        images: [...element.querySelectorAll('img')].map(image => ({
+          path: image.getAttribute('src'), complete: image.complete,
+          naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight, opacity: opacity(image), ...rect(image),
+        })),
+      })),
       groundFrame: root.querySelector('[data-arrival-ground-frame]')?.getAttribute('data-arrival-ground-frame'),
       images: [...root.querySelectorAll('img')].map(image => ({
         path: image.getAttribute('src'), complete: image.complete, width: image.naturalWidth, height: image.naturalHeight,
@@ -593,6 +600,36 @@ const groundPoint = (frame, id) => ({
   x: (frame.anchors[id].x - frame.anchors['ground-reference'].x) / frame.groundScale,
   y: (frame.anchors[id].y - frame.anchors['ground-reference'].y) / frame.groundScale,
 });
+
+function assertPlanetArtwork(frame, assets, label) {
+  // The actual run selects either a calibrated globe or its biome's authored
+  // horizon. The fixture's synthetic "expected" run does not select this layout.
+  assert.ok(frame.run, `${label}: native arrival run identity is required.`);
+  const layout = api.arrivalPlanetLayoutFor(frame.run);
+  assert.equal(frame.planetRepresentations.length, 1, `${label}: exactly one native planet representation is required.`);
+  const representation = frame.planetRepresentations[0];
+  assert.equal(representation.layout, layout, `${label}: orbital framing must follow the actual native run.`);
+  if (layout === 'horizon') {
+    assert.ok(assets.orbitalHorizon, `${label}: horizon must have registered destination artwork.`);
+    assert.equal(frame.planetImage, null, `${label}: horizon must replace the calibrated globe, not overlay another planet.`);
+    assert.equal(representation.images.length, 1, `${label}: horizon must render exactly one registered image.`);
+    const image = representation.images[0];
+    assert.equal(image.path, assets.orbitalHorizon, `${label}: horizon must retain its registered biome source.`);
+    assert.ok(image.complete && image.naturalWidth > 0 && image.naturalHeight > 0,
+      `${label}: horizon must be a fully decoded real image.`);
+    assert.ok(representation.opacity > .99 && image.opacity > .99,
+      `${label}: destination horizon must be visibly opaque.`);
+    for (const box of [representation, image]) {
+      assert.ok(box.width > 0 && box.height > 0 && box.right > frame.stage.x && box.x < frame.stage.right &&
+        box.bottom > frame.stage.y && box.y < frame.stage.bottom,
+      `${label}: destination horizon must occupy the visible native stage.`);
+    }
+  } else {
+    assert.equal(frame.planetImage, assets.planet, 'Planet calibration must retain the registered source path.');
+    assert.ok([...frame.images, ...frame.svgImages].some(image => image.path === assets.planet),
+      'Destination must render its registered planet artwork.');
+  }
+}
 
 function assertSpatial(frame, label) {
   assert.ok(frame.scene && frame.stage && frame.stageLayout, `${label}: missing canonical stage.`);
@@ -2545,11 +2582,7 @@ try {
           const label = `${viewport.id}-${mission.id}-${shotId}`;
           const frame = prepared ? (await captureMoment(label, prepared)).frame : await capture(label);
           assert.equal(frame.planet, expected.destinationId);
-          if (shotId === 'carrier') {
-            assert.equal(frame.planetImage, assets.planet, 'Planet calibration must retain the registered source path.');
-            assert.ok([...frame.images, ...frame.svgImages].some(image => image.path === assets.planet),
-              'Destination must render its registered planet artwork.');
-          }
+          if (shotId === 'carrier') assertPlanetArtwork(frame, assets, label);
           else {
             assert.ok(frame.groundFrame, 'Destination must use the native biome crop.');
             assert.equal(await page.locator('[data-arrival-ground-frame] image').getAttribute('href'), assets.ground);
