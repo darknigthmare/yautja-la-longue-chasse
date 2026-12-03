@@ -74,6 +74,12 @@ export function clanShipReturnEscortInReach(observation: ClanShipReturnEscortObs
 const allAtPost = (state: ClanShipReturnEscortState) => !!state.post && state.actors.every(actor =>
   actor.roomId === 'soins' && distance(actor, CLAN_SHIP_RETURN_ESCORT_POSTS[state.post!]) <= METRICS.interactionReach);
 
+// Version 1 confirmations also used the earlier bed centre. Preserve their
+// whole historical envelope when reading earned phases; never use it to grant new care.
+const confirmedAtKnownPost = (state: ClanShipReturnEscortState) => allAtPost(state) ||
+  state.post === 'medical-bed' && state.actors.every(actor =>
+    actor.roomId === 'soins' && distance(actor, { x: 740, y: 655 }) <= METRICS.interactionReach);
+
 export function inspectClanShipReturnEscort(raw: unknown, ownerCreatedAt: string): {
   status: 'absent' | 'valid' | 'invalid-save' | 'future-version'; state: ClanShipReturnEscortState | null;
 } {
@@ -108,7 +114,7 @@ export function inspectClanShipReturnEscort(raw: unknown, ownerCreatedAt: string
   if (Number(raw.simulatedSeconds) + 1e-6 < minimumSeconds) return invalid;
   const state = { ...raw, actors } as unknown as ClanShipReturnEscortState;
   if (['accepted', 'prepared'].includes(state.phase) && (state.simulatedSeconds !== 0 || actors.some((actor, index) => Object.entries(initialActors()[index]).some(([key, value]) => actor[key as keyof ClanShipReturnEscortActor] !== value)))) return invalid;
-  if (['at-medical', 'reported'].includes(state.phase) && !allAtPost(state)) return invalid;
+  if (['at-medical', 'reported'].includes(state.phase) && !confirmedAtKnownPost(state)) return invalid;
   return { status: 'valid', state };
 }
 function recovery(save: ClanShipReturnEscortCampaign) {

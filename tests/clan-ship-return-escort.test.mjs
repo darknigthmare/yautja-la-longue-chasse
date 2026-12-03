@@ -194,3 +194,36 @@ test('a legacy pending overlapping group imports unchanged but must walk apart b
   assert.equal(confirmed.clanShipReturnEscort.phase, 'at-medical');
   assert.deepEqual(confirmed.profile, imported.profile); assert.deepEqual(confirmed.inventory, imported.inventory);
 });
+
+
+for (const phase of ['at-medical', 'reported']) test(`version 1 ${phase} records keep the complete old medical envelope without changing earned phases`, () => {
+  const treated = medical('medical-bed');
+  const played = phase === 'reported' ? act(treated, { type: 'report' }) : treated;
+  assert.equal(played.clanShipReturnEscort.phase, phase);
+  const legacy = clone(played);
+  // Explicit compatibility fixture: old confirmed positions on the original
+  // inclusive radius, not a played-arrival claim for the new controller.
+  legacy.clanShipReturnEscort.actors = legacy.clanShipReturnEscort.actors.map((actor, index) =>
+    ({ ...actor, x: index === 0 ? 676 : 804, y: 655 }));
+  for (const actor of legacy.clanShipReturnEscort.actors) {
+    assert.ok(motion.isClanShipInteriorWalkable('soins', actor));
+    assert.equal(Math.hypot(actor.x - 740, actor.y - 655), motion.CLAN_SHIP_INTERIOR_METRICS.interactionReach);
+    assert.ok(Math.hypot(actor.x - escort.CLAN_SHIP_RETURN_ESCORT_POSTS['medical-bed'].x,
+      actor.y - escort.CLAN_SHIP_RETURN_ESCORT_POSTS['medical-bed'].y) > motion.CLAN_SHIP_INTERIOR_METRICS.interactionReach);
+  }
+  const bytes = JSON.stringify(legacy);
+  assert.equal(escort.inspectClanShipReturnEscort(legacy.clanShipReturnEscort, legacy.createdAt).status, 'valid');
+  const imported = saves.parseSaveImport(saves.exportSave(legacy)).save;
+  assert.ok(imported); assert.deepEqual(imported.clanShipReturnEscort, legacy.clanShipReturnEscort);
+  assert.equal(imported.clanShipReturnEscort.phase, phase);
+  assert.deepEqual(imported.profile, legacy.profile); assert.deepEqual(imported.inventory, legacy.inventory);
+  assert.equal(JSON.stringify(legacy), bytes, 'reading the old envelope cannot migrate, revoke or award care');
+});
+
+test('the legacy confirmed envelope cannot admit a new pending medical confirmation', () => {
+  const arrived = medicalApproach('medical-bed'), pending = clone(arrived.save);
+  pending.clanShipReturnEscort.actors = pending.clanShipReturnEscort.actors.map((actor, index) =>
+    ({ ...actor, x: index === 0 ? 676 : 804, y: 655 }));
+  assert.equal(escort.inspectClanShipReturnEscort(pending.clanShipReturnEscort, pending.createdAt).status, 'valid');
+  deny(pending, { type: 'confirm-medical' }, { ctx: { observation: point('soins', arrived.leader) } });
+});
