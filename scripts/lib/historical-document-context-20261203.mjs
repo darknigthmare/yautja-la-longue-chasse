@@ -42,7 +42,7 @@ export async function initializePrivateHistoricalGit20261203({root,repository,so
  git(root,['config','remote.origin.partialclonefilter','blob:none']);
  const env=historicalGitEnvironment();
  if(spawnSync('git',['-C',root,'cat-file','-e',sourceCommit+'^{commit}'],{env,stdio:'ignore'}).status!==0)
-  git(root,['-c','protocol.file.allow=never','fetch','--no-tags','--depth=1','--filter=blob:none',ORIGIN,sourceCommit]);
+  git(root,['-c','protocol.file.allow=never','fetch','--no-tags','--depth=1','--filter=blob:none','origin',sourceCommit]);
  assert.equal(git(root,['cat-file','-t',sourceCommit]),'commit');
  git(root,['read-tree',sourceCommit]);
  await fs.writeFile(path.join(root,'.git/HEAD'),sourceCommit+'\n');
@@ -98,7 +98,7 @@ export async function materializeHistoricalDocuments20261203({root,repository,so
   const bytes=await fs.readFile(path.join(repository,row.path)),fingerprint={path:row.path,bytes:bytes.length,sha256:sha(bytes),gitBlob:objectSha(bytes)};
   current.push(fingerprint);if(fingerprint.gitBlob!==row.gitBlob)changed.push(row);
  }
- const fetched=fetchHistoricalGitBlobs({root,origin:ORIGIN,blobShas:[...new Set(changed.map(row=>row.gitBlob))],
+ const fetched=fetchHistoricalGitBlobs({root,origin:'origin',blobShas:[...new Set(changed.map(row=>row.gitBlob))],
   env:historicalGitEnvironment(),timeout:120000,label:'Historical document preimages'});
  const currentMap=new Map(current.map(row=>[row.path,row])),expected=[];
  let total=0,copied=0,restored=0;
@@ -175,14 +175,14 @@ export async function primeHistoricalSourceFiles20261203({sourceGit,sourceCommit
  const wanted=[...new Set(paths)];assert(wanted.every(local),'Unsafe historical source selection');
  const env=historicalGitEnvironment(),root=sourceGit.root;
  if(spawnSync('git',['-C',root,'cat-file','-e',sourceCommit+'^{commit}'],{env,stdio:'ignore'}).status!==0)
-  git(root,['-c','protocol.file.allow=never','fetch','--no-tags','--depth=1','--filter=blob:none',ORIGIN,sourceCommit]);
+  git(root,['-c','protocol.file.allow=never','fetch','--no-tags','--depth=1','--filter=blob:none','origin',sourceCommit]);
  const rows=git(root,['--literal-pathspecs','ls-tree','-r','-z',sourceCommit,'--',...wanted],{buffer:true}).toString('utf8')
   .split('\0').filter(Boolean).map(line=>{
    const match=/^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/.exec(line);assert(match,'Historical source must be a regular Git blob');
    assert(wanted.includes(match[3]),'Unexpected historical source path');return{path:match[3],gitBlob:match[2]};
   });
  assert.equal(new Set(rows.map(row=>row.path)).size,wanted.length,'Historical source selection is incomplete');
- const fetched=fetchHistoricalGitBlobs({root,origin:ORIGIN,blobShas:rows.map(row=>row.gitBlob),env,timeout:120000,label:'Historical source preimages'});
+ const fetched=fetchHistoricalGitBlobs({root,origin:'origin',blobShas:rows.map(row=>row.gitBlob),env,timeout:120000,label:'Historical source preimages'});
  await verifyPrivateHistoricalGit20261203(sourceGit);
  return{sourceCommit,files:rows.length,...fetched,currentRuntimeCovered:false};
 }

@@ -9,6 +9,7 @@ import { homeworldInteriorPointFixture } from './helpers/homeworld-interior-poin
 const bundle = await build({ stdin: { contents: `
 export * from './app/game/systems/homeworld';
 export * from './app/game/systems/homeworldWorldV77';
+export * from './app/game/systems/homeworldSkiffProofW3S09';
 export * from './app/game/systems/homeworldInteriorsV64';
 export * from './app/game/systems/homeworldContractsV68';
 export * from './app/game/systems/minorArcsV160';
@@ -22,6 +23,26 @@ export {createNurseryCampaign} from './app/game/systems/nurseryCampaign';
 export * from './app/game/save';
 `, resolveDir: process.cwd() }, bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent' });
 const api = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+const REGION_RUN = '00000000-0000-4000-8000-000000000068';
+// Declared dock-start unit fixture: run the unchanged twelve-second vessel motor.
+// This produces its one-use identity proof; it does not claim a walked approach.
+function completedSkiffArrival(save) {
+  const dock = api.HOMEWORLD_REGIONAL_DOCKS_V77.find(value => value.kind === 'skiff');
+  assert(dock); let actor = { ...api.createHomeworldWorldActorV77(), ...dock.point };
+  const access = api.canEnterHomeworldRegionV68(save, 'thermal-caves');assert.equal(access.allowed,true);
+  let ride = api.beginHomeworldSkiffV77(dock.levelId, actor, access.allowed), arrival;
+  assert(ride, 'The fixture feet must stand on the real walkable skiff deck');
+  for (let frame = 0; frame < Math.ceil(dock.duration * 60) + 2 && ride; frame++) {
+    const next = api.stepHomeworldSkiffV77(ride, actor, 1 / 60);
+    actor = next.actor; ride = next.ride;
+    if (next.done) arrival = next.arrival;
+    else assert.equal(next.arrival, undefined, 'An unfinished ride cannot issue an arrival proof');
+  }
+  assert.equal(ride, null); assert(arrival);
+  assert.deepEqual(arrival.shore, api.HOMEWORLD_SKIFF_W3_S09.shore);
+  assert.equal(arrival.seconds, dock.duration);
+  return arrival;
+}
 const trees = await Promise.all(['HomeworldHub.tsx', 'GameClient.tsx'].map(async file => {
   const source = await readFile(new URL('../app/game/' + file, import.meta.url), 'utf8');
   return ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -50,7 +71,7 @@ function fixture(initialOverrides = {}) {
   const storage = { getItem(name) { if (name === key && failNextRead) { failNextRead = false; throw new Error('QA readback failure after committed primary'); } return values.get(name) ?? null; }, removeItem: name => values.delete(name),
     setItem(name, value) { if (reject && name === key) throw new DOMException('QA refusal', 'QuotaExceededError'); values.set(name, value); if (rejectReadback && name === key) { rejectReadback = false; failNextRead = true; } } };
   const initial = api.writeSaveWithStatus({ ...api.defaultSave('2026-10-01T00:00:00.000Z'), ...initialOverrides }, storage, key).save;
-  const environment = { ...api, structuredClone, crypto: { randomUUID: () => 'v68-new-run' },
+  const environment = { ...api, structuredClone, crypto: { randomUUID: () => REGION_RUN },
     save: initial, saveRef: { current: initial }, entry: { ownerCreatedAt: initial.createdAt }, progressRef: { current: initial.homeworld },
     sessionAliveRef: { current: true }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null }, activeHuntSessionRef: { current: null },
     actorRef: { current: api.createHomeworldWorldActorV77() }, interiorRef: { current: null }, dialogStateRef: { current: null }, levelRefV77: { current: '0' },
@@ -78,7 +99,7 @@ function fixture(initialOverrides = {}) {
     environment.dialogStateRef.current = dialog = { point: actualPoint };
   };
   const installTrackCheckpoint = () => {
-    const state = api.createHomeworldRegionV68('ash-marches', 'v68-new-run', true);
+    const state = api.createHomeworldRegionV68('ash-marches', REGION_RUN, true);
     // Declared valid mid-route unit fixture. The separate browser recipe walks
     // the entire connector and all traces; no browser coordinates are injected.
     state.tick = 12000; state.walked = 24000; state.actor = { ...state.actor, x: 7140, y: 2050 };
@@ -110,14 +131,15 @@ function fixture(initialOverrides = {}) {
   const prepareCircuitDelivery = () => {
     select('market-service'); environment.submitContractV68({ kind: 'accept', contractId: 'v69-return-1' });
     for (const regionId of ['ash-marches', 'thermal-caves']) {
-      assert(environment.openHomeworldRegionV68(regionId));
+      const arrival = regionId === 'thermal-caves' ? completedSkiffArrival(environment.saveRef.current) : undefined;
+      assert(environment.openHomeworldRegionV68(regionId, arrival));
       const runId = environment.saveRef.current.homeworldRegionV68.runId;
       // Declared valid mid-route callback fixture; the separate V69 browser
       // recipe walks both connectors and the traces without injected positions.
       let pending;
       if (regionId === 'ash-marches') pending = installTrackCheckpoint();
       else {
-        const state = api.createHomeworldRegionV68(regionId, runId, true), trace = api.HOMEWORLD_REGION_TRACES_V68[2];
+        const state = api.createHomeworldRegionV68(regionId, runId, true, environment.saveRef.current.homeworldRegionV68.skiffArrivalW3S09), trace = api.HOMEWORLD_REGION_TRACES_V68[2];
         state.tick = 12000; state.walked = 24000; state.actor = { ...state.actor, x: trace.x, y: trace.y };
         state.greeted = ['guide']; state.traces = ['trail-1', 'trail-2'];
         assert(api.normalizeHomeworldRegionV68(state)); assert(environment.persistSocialProgress({ homeworldRegionV68: state }));
@@ -315,4 +337,17 @@ test('a V9 save preserves the exact V68 ledger during migration, while a future 
   assert.equal(api.parseSaveImport(JSON.stringify(future)).failure, 'future-version');
   const spoofed = structuredClone(chain.current); spoofed.homeworld.contractsV68.version = 1;
   assert.equal(api.parseSaveImport(JSON.stringify(spoofed)).failure, 'invalid-save');
+});
+
+test('thermal cave admission requires the completed native skiff identity and consumes it once', () => {
+  const f = fixture(), before = [...f.values];
+  assert.equal(f.environment.openHomeworldRegionV68('thermal-caves'), false);
+  assert.deepEqual([...f.values], before);assert.equal(f.writes.length,0);
+  const arrival = completedSkiffArrival(f.current);
+  assert.equal(f.environment.openHomeworldRegionV68('thermal-caves', structuredClone(arrival)), false, 'A shape-compatible copy cannot replace the motor-owned proof');
+  assert.deepEqual([...f.values], before);assert.equal(f.writes.length,0);
+  assert.equal(f.environment.openHomeworldRegionV68('thermal-caves', arrival), true);
+  assert(api.normalizeSkiffReceiptW3S09(f.current.homeworldRegionV68.skiffArrivalW3S09, REGION_RUN));
+  const other = fixture();assert.equal(other.environment.openHomeworldRegionV68('thermal-caves', arrival), false, 'A confirmed crossing cannot admit a second departure');
+  assert.equal(other.writes.length,0);
 });

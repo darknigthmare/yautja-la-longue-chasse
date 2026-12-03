@@ -7,6 +7,8 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
+import {pathToFileURL} from 'node:url';
+import {fetchHistoricalGitBlobs,historicalGitEnvironment} from '../scripts/lib/historical-git.mjs';
 import {initializePrivateHistoricalGit20261203,verifyPrivateHistoricalGit20261203,materializeHistoricalDocuments20261203,
  verifyHistoricalDocuments20261203,primeHistoricalSourceFiles20261203,executeHistoricalNodeCommand20261203} from '../scripts/lib/historical-document-context-20261203.mjs';
 import {createHistoricalExcelContext} from '../scripts/lib/historical-excel-context.mjs';
@@ -144,4 +146,49 @@ test('the actual historical command boundary retains stdout and stderr on succes
  await assert.rejects(executeHistoricalNodeCommand20261203({root:f.root,
   args:['--eval','process.stdout.write("stdout-failure\\n");process.stderr.write("stderr-failure\\n");process.exitCode=7;'],timeout:10000}),
   error=>{assert.equal(error.status,7);assert.equal(error.stdout,'stdout-failure\n');assert.equal(error.stderr,'stderr-failure\n');return true;});
+});
+
+test('real filtered Git fetches preserve protected origin configuration only when using its configured alias',async t=>{
+ const base=await fs.mkdtemp(path.join(os.tmpdir(),'historical-origin-alias-20261203-'));
+ t.after(()=>fs.rm(base,{recursive:true,force:true}));
+ const source=path.join(base,'source');await fs.mkdir(source);git(source,['init','-q']);
+ git(source,['config','uploadpack.allowFilter','true']);
+ git(source,['config','uploadpack.allowAnySHA1InWant','true']);
+ const bytes=Buffer.from('real historical document blob fetched through the local Git transport\n');
+ const object=execFileSync('git',['-C',source,'hash-object','-w','--stdin'],{input:bytes,encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();
+ assert.equal(object,blob(bytes));
+ const origin=pathToFileURL(source).href;
+ assert.match(origin,/^file:\/\//,'This regression must use only a local transport');
+ const env=historicalGitEnvironment();
+ t.diagnostic('Real Git transport semantics: '+git(source,['--version'])+'; no remote GitHub replay is claimed.');
+ for(const [name,remote]of [['url',origin],['alias','origin']]){
+  const root=path.join(base,name);await fs.mkdir(root);git(root,['init','-q']);
+  git(root,['remote','add','origin',origin]);
+  git(root,['config','remote.origin.promisor','true']);
+  git(root,['config','remote.origin.partialclonefilter','blob:none']);
+  // Local fixture transport only. Production helpers keep their existing remote/protocol policy.
+  git(root,['config','protocol.file.allow','always']);
+  const config=path.join(root,'.git/config');await fs.chmod(config,0o444);
+  const before=await fs.readFile(config),beforeStat=await fs.lstat(config);
+  assert(beforeStat.isFile()&&!beforeStat.isSymbolicLink());
+  assert.equal(beforeStat.mode&0o777,0o444);
+  const missing=execFileSync('git',['-C',root,'cat-file','--batch-check=%(objectname) %(objecttype)'],
+   {input:object+'\n',encoding:'utf8',env,stdio:['pipe','pipe','pipe']}).trim();
+  assert.equal(missing,object+' missing','Each target must begin with the requested blob genuinely absent');
+  const received=fetchHistoricalGitBlobs({root,origin:remote,blobShas:[object],env,timeout:15000,label:'Local filtered origin-alias regression'});
+  assert.deepEqual(received,{requestedBlobs:1,fetchedBlobs:1});
+  const actual=execFileSync('git',['-C',root,'cat-file','blob',object],{env,stdio:['ignore','pipe','pipe']});
+  assert.deepEqual(actual,bytes,'The real requested Git blob must have arrived without lazy fetching');
+  const after=await fs.readFile(config),afterStat=await fs.lstat(config);
+  assert(afterStat.isFile()&&!afterStat.isSymbolicLink());
+  if(name==='url'){
+   assert(!after.equals(before),'The URL case must reproduce Git partial_clone_register changing protected config');
+  }else{
+   assert.deepEqual(after,before,'The configured promisor alias must preserve every config byte');
+   assert.equal(afterStat.mode&0o777,beforeStat.mode&0o777,'The configured promisor alias must preserve read-only mode');
+   assert.equal(git(root,['config','--get','remote.origin.url']),origin);
+   assert.equal(git(root,['config','--get','remote.origin.promisor']),'true');
+   assert.equal(git(root,['config','--get','remote.origin.partialclonefilter']),'blob:none');
+  }
+ }
 });
