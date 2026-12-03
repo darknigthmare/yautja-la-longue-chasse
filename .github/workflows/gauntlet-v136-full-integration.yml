@@ -97,6 +97,16 @@ jobs:
             /public/game/interface/v209/climat/givre-peripherique.webp
             /public/game/interface/v209/hydre/remplissage.webp
             /public/game/interface/v213/biomasks/jungle.webp
+            # Exact prepare-runtime.mjs inputs: 93 native files, 4,449,018 bytes at ab8843a.
+            # Excludes historical ZIPs, distribution copies, art-source and QA tools.
+            /dlc/prey-2022/tools/prepare-runtime.mjs
+            /dlc/prey-2022/tools/attach-sprites.mjs
+            /dlc/prey-2022/tools/attach-props.mjs
+            /dlc/prey-2022/tools/attach-scenery.mjs
+            /dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html
+            /dlc/prey-2022/v0.6.0/assets/icons/
+            /dlc/prey-2022/v0.6.0/src/
+            /dlc/prey-2022/runtime/
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
