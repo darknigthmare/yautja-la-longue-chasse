@@ -1,0 +1,242 @@
+{
+  "schema": "yautja.official-part-art-candidates.v1",
+  "date": "2026-12-03",
+  "status": "GENERATED_AWAITING_PIXEL_AUDIT",
+  "generationTool": "OpenAI built-in image_gen",
+  "sourceBaseCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "referenceEvidenceCommit": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
+  "secondReferenceEvidenceCommit": "d2ca0b586348d2e7a6833664280c8f17c14571ec",
+  "payloadEvidenceCommit": "e33f35c1fec92bd3dc80405e057843b625a371a0",
+  "nativeCopies": [
+    "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+    "art-source/official-parts-v215/ahab-equipment-study-native.png"
+  ],
+  "native": {
+    "expectedGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+    "bytes": 1883375,
+    "width": 1536,
+    "height": 1024,
+    "colorType": 6,
+    "pixelAlphaVerified": false
+  },
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "occupiedCells": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "emptyCells": [
+      5
+    ]
+  },
+  "studies": [
+    {
+      "referenceId": "v183-ahab-dos-ornement-ahab-support-dorsal-pour-engineer-gun",
+      "label": "Ahab — support dorsal pour Engineer Gun",
+      "slot": "dos-ornement",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1",
+      "studyNote": "Assemblage visible de l’arme portée au dos ; la fixation masquée reste à relever."
+    },
+    {
+      "referenceId": "v183-ahab-bras-droit-ahab-gauntlet-droit-ultimate",
+      "label": "Ahab — gauntlet droit Ultimate",
+      "slot": "bras-droit",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 512,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames",
+      "label": "Ahab — gauntlet à 2 lames",
+      "slot": "lames-poignet",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 1024,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
+      "label": "Ahab — gauntlet à 3 lames",
+      "slot": "lames-poignet",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 0,
+        "y": 512,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-ahab-armure-dos-ahab-cape-textile",
+      "label": "Ahab — cape textile",
+      "slot": "armure-dos",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "crop": {
+        "x": 512,
+        "y": 512,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "referenceVisualVerdicts": [
+    {
+      "id": "ahab-001",
+      "verdict": "matched",
+      "observation": "Same Ultimate Ahab figure; forearm housing and crimson cape visible."
+    },
+    {
+      "id": "ahab-004",
+      "verdict": "matched-visible-assembly",
+      "observation": "Visible rear-mounted Engineer Gun and cape; internal bracket obscured, no hidden socket geometry certified."
+    },
+    {
+      "id": "ahab-006",
+      "verdict": "matched",
+      "observation": "Ahab three thin wrist blades and forearm housing visible."
+    },
+    {
+      "id": "ahab-008",
+      "verdict": "matched",
+      "observation": "Same Ahab, rear cape shape and uneven red hem visible."
+    },
+    {
+      "id": "feral-mandibles",
+      "verdict": "obscured",
+      "observation": "Bone biomask hides mandibles, not adequate for interchangeable jaw anatomy."
+    },
+    {
+      "id": "feral-camo-backpack",
+      "verdict": "obscured",
+      "observation": "Frontal Camo Reveal figure; backpack not shown."
+    },
+    {
+      "id": "assassin-06",
+      "verdict": "obscured",
+      "observation": "Frontal close-up; not a dorsal armor reference."
+    },
+    {
+      "id": "assassin-12",
+      "verdict": "matched-visible-blade",
+      "observation": "Assassin wristblade visible, rear carapace obscured."
+    },
+    {
+      "id": "hornhead-02",
+      "verdict": "group-only-obscured",
+      "observation": "Series18 group includes Hornhead at right; no clear sheath or rear view."
+    },
+    {
+      "id": "hornhead-05",
+      "verdict": "wrong-identity",
+      "observation": "Broken Tusk green armor and yellow mask, excluded from Hornhead generation."
+    },
+    {
+      "id": "feral-overview",
+      "verdict": "matched-mandibles-only",
+      "observation": "Unmasked head and two detached jaw expressions visible; no new generation included in this delivery."
+    },
+    {
+      "id": "feral-camo-12/09/01",
+      "verdict": "obscured-backpack",
+      "observation": "Frontal or front three-quarter only; no rack or socket shown."
+    },
+    {
+      "id": "assassin-15/overview",
+      "verdict": "obscured-back",
+      "observation": "Front and front three-quarter armor, no rear carapace view."
+    },
+    {
+      "id": "series18-16/17/18",
+      "verdict": "matched-frontal-scope",
+      "observation": "Hornhead identity consistent with horned silver/red mask, elongated diagonal item visible from front; rear fittings not shown."
+    }
+  ],
+  "notGenerated": [
+    "Feral interchangeable mandibles",
+    "Feral Camo Reveal backpack",
+    "Assassin removable wristblade",
+    "Assassin rear carapace",
+    "Hornhead rear sheath"
+  ],
+  "rigEquippable": false,
+  "humanArtApproval": false,
+  "canonicalOneToOneCertified": false,
+  "scope": "Five source-guided Ahab visual studies only. Missing rear views and hidden hardware remain open. No new gameplay item, native motion or official-reference status is granted."
+}

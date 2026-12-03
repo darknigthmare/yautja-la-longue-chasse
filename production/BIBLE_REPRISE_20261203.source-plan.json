@@ -15,7 +15,8 @@
     "tracking": "9c67e8972617b048abb214cfbc8d779f5abdd31d",
     "exporter": "d6e38d4ccdeb1b8dbe980cd65f5d88d67113aecf",
     "devBrowserRecipe": "dc89ed002400016881a9cea9bda8ff745ed1a318",
-    "warpRuntimeAdmissionTest": "29b7ec0aed6cb18802e015a14885e44894dcc52d"
+    "warpRuntimeAdmissionTest": "29b7ec0aed6cb18802e015a14885e44894dcc52d",
+    "artPreview": "91304933d4d27061bb54ae0285648213f34d7a51"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -37,7 +38,16 @@
       }
     ],
     "scope": "Photographs of NECA figures, including attributed republications. Image decoding does not certify identity, hidden geometry, canon or runtime admission.",
-    "generatedBatch": "PENDING_VISUAL_AND_ALPHA_REVIEW"
+    "generatedBatch": {
+      "candidateParts": 5,
+      "transport": "e33f35c1fec92bd3dc80405e057843b625a371a0",
+      "firstNativeBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "firstMetrologyEvidence": "db2d3326edb59451803703e3cc0a5eb267095a78",
+      "firstMetrologyStatus": "HOLD",
+      "layoutOrHaloRepair": "IN_PROGRESS",
+      "rigAdmission": false,
+      "humanValidation": false
+    }
   },
   "limits": {
     "historicalCampaignMissions": 68,
@@ -70,5 +80,16 @@
       "omittedTypeInput": ".openai/hosting.json"
     },
     "scope": "Diagnostic only. Fixes are source changes awaiting the final run; no success is inherited from this preflight."
+  },
+  "assetInputs": {
+    "base": {
+      "blob": "016223d100dd0e9e7194a01764ded00841ad07ec",
+      "sourceCommit": "5048a684368fd3f233650124ef5e9bfe50fd3f1e"
+    },
+    "delta": {
+      "blob": "a49cd9340f3fc8ea53535dedf1517a2ecc72dc66",
+      "sourceCommit": "c5396751a8643f8acc9d76e39351451381928bc1"
+    },
+    "scope": "Only public/art-source entries are matched to the current checkout; current app is pinned separately."
   }
 }

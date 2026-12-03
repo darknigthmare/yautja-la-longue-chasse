@@ -29,6 +29,7 @@ const MobilityGarage = lazy(() => import("../game/MobilityGarage"));
 const WarpEpochsPanelV165 = lazy(() => import("../game/WarpEpochsPanelV165"));
 const DevEarthFieldExercise = lazy(() => import("./earth-field-exercise"));
 const DevStrategicExercise = lazy(() => import("./strategic-exercise"));
+const ReferencePartsExercise = lazy(() => import("./reference-parts-exercise"));
 const QueenDescentScene = lazy(() => import("../game/QueenDescentScene"));
 
 const COOP_ROOM = "d".repeat(32);
@@ -123,6 +124,7 @@ export default function DevExerciseScene({
 
   return <section data-dev-exercise={exercise}>
     <Suspense fallback={<p role="status" className={styles.loading}>Ouverture de l’essai…</p>}>
+      {exercise === "reference-parts" && <ReferencePartsExercise />}
       {(exercise === "clan-war" || exercise === "orbital-signals") && <DevStrategicExercise exercise={exercise}
         save={save} suspended={suspended} onClose={onClose} onNotify={onNotify} onSound={onSound}
         createSceneAudio={createSceneAudio} />}
