@@ -1,0 +1,181 @@
+name: Bible tail — original Hunt lifecycle confirmation
+
+on:
+  push:
+    branches: [codex/bible-tail-qualification-20261203]
+    paths:
+      - '.github/workflows/bible-tail-hunt-original-20261203.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bible-tail-hunt-original-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  hunt-original:
+    name: Unmodified mounted Hunt lifecycle and original deadlines
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      AUDIT_CHROME_CHANNEL: chrome
+      HUNT_LIFECYCLE_ORIGINAL_SOURCE: '225c2262a71601d43cf3387b537179f6bb40ab1a'
+      HUNT_LIFECYCLE_ORIGINAL_APP: 'b288ee4d1a5a518a14051cedd24914e10f027866'
+      YAUTJA_HUNT_LIFECYCLE_OUTPUT: outputs/qa-hunt-lifecycle-original-20261203
+    steps:
+      - name: Checkout bounded source and hunting evidence
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '225c2262a71601d43cf3387b537179f6bb40ab1a'
+          persist-credentials: false
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /.github/workflows/hunt-closure-v112.yml
+            /tests/
+            /scripts/
+            /production/RUNTIME_REPLACEMENTS_20261203.json
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /build/
+            /.openai/hosting.json
+            /docs/hunt-mechanics-v111.json
+            /docs/YAUTJA_V111_MECANIQUES_CHASSE.xlsx
+            /docs/hunt-mechanics-v112.json
+            /docs/hunt-mechanics-v112.md
+            /docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
+            /docs/qa/v112-hunt-closure/
+            /public/game/ui/v112/
+            /public/game/assets/v112/discovery/
+            /public/**/manifest.json
+            /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Require immutable source and unmodified original observed recipe
+        id: inputs
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+          const pins={"scripts/qa-hunt-lifecycle-browser-v112.mjs":"f98eb4936d33a0cd1183c13e432b8768313ae2cb","tests/browser/hunt-lifecycle-v112.fixture.jsx":"affe87052cbcedf3bf0446f157a740c5bea411c7",".github/workflows/hunt-closure-v112.yml":"d4b1f25490eb7ccb35a2ac7099de1cf44a52a3b6","scripts/qa-native-public-server-v94-20261203.mjs":"56d86b8deabdc9072ef7065d039c97d84c607e6f","scripts/materialize-bible-runtime-20261203.mjs":"80c9afec1a620eafa771f88e5c2dbb6be1368f79"};
+          assert.equal(git('rev-parse','HEAD'),process.env.HUNT_LIFECYCLE_ORIGINAL_SOURCE);
+          assert.equal(git('rev-parse','HEAD:app'),process.env.HUNT_LIFECYCLE_ORIGINAL_APP);
+          assert.equal(git('rev-parse','HEAD:public'),'9b24ab675a04095ea66800b4bbc93ca5988a3fa5');
+          for(const [path,pin]of Object.entries(pins)){
+           assert.equal(git('rev-parse','HEAD:'+path),pin);
+           const raw=readFileSync(path);
+           assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),pin);
+          }
+          const recipe=readFileSync('scripts/qa-hunt-lifecycle-browser-v112.mjs','utf8');
+          assert.equal((recipe.match(/await scenario\('/g)||[]).length,12);
+          assert.ok(recipe.includes('page.setDefaultTimeout(12000)'));
+          assert.equal(recipe.split('  await page.waitForFunction(()=>window.__huntLifecycleV112.state().harvested?.length===1);').length,2);
+          git('diff','--exit-code','HEAD','--');
+          assert.equal(git('status','--porcelain=v1','--untracked-files=no'),'');
+          const out=process.env.YAUTJA_HUNT_LIFECYCLE_OUTPUT;
+          mkdirSync(out,{recursive:true});
+          const identity={schema:'yautja.hunt-lifecycle-original-source.v1',sourceCommit:process.env.HUNT_LIFECYCLE_ORIGINAL_SOURCE,sourceAppTree:process.env.HUNT_LIFECYCLE_ORIGINAL_APP,pins,qualificationWorkflowCommit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,runAttempt:Number(process.env.GITHUB_RUN_ATTEMPT),originalScenarios:12,defaultWaitMs:12000,originalRecipe:true,observer:false,copiedRecipe:false,hostTimeoutExtended:false,trackedCleanBefore:true,productMutation:false,performanceQualified:false,originalObservedRunId:47192284890,originalObservedRunConclusion:'FAIL'};
+          writeFileSync(out+'/source.json',JSON.stringify(identity,null,2)+'\n');
+          console.log('HUNT_ORIGINAL_SOURCE '+JSON.stringify(identity));
+          NODE
+      - name: Install locked dependencies without lifecycle scripts
+        id: dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Materialize exact current native source bytes as in the original mounted job
+        id: materialization
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.inputs.outcome == 'success' }}
+        run: node scripts/materialize-bible-runtime-20261203.mjs
+      - name: Run unmodified original lifecycle recipe with original 12 second waits
+        id: original
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.inputs.outcome == 'success' && steps.materialization.outcome == 'success' }}
+        run: |
+          set +e
+          node scripts/qa-hunt-lifecycle-browser-v112.mjs > "$RUNNER_TEMP/hunt-lifecycle-original-20261203.log" 2>&1
+          hunt_original_exit=$?
+          printf '%s\n' "$hunt_original_exit" > outputs/qa-hunt-lifecycle-original-20261203/exit-code
+          printf 'HUNT_ORIGINAL_EXIT {"exitCode":%s}\n' "$hunt_original_exit"
+          exit "$hunt_original_exit"
+      - name: Curate original report results and require clean pinned source after execution
+        if: always()
+        env:
+          HUNT_INPUTS_OUTCOME: ${{ steps.inputs.outcome }}
+          HUNT_DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          HUNT_MATERIALIZATION_OUTCOME: ${{ steps.materialization.outcome }}
+          HUNT_ORIGINAL_OUTCOME: ${{ steps.original.outcome }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync,existsSync,mkdirSync,writeFileSync,readdirSync,copyFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          import path from 'node:path';
+          const out=process.env.YAUTJA_HUNT_LIFECYCLE_OUTPUT;
+          mkdirSync(out,{recursive:true});
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe'],maxBuffer:32*1024*1024}).trim();
+          const pins={"scripts/qa-hunt-lifecycle-browser-v112.mjs":"f98eb4936d33a0cd1183c13e432b8768313ae2cb","tests/browser/hunt-lifecycle-v112.fixture.jsx":"affe87052cbcedf3bf0446f157a740c5bea411c7",".github/workflows/hunt-closure-v112.yml":"d4b1f25490eb7ccb35a2ac7099de1cf44a52a3b6","scripts/qa-native-public-server-v94-20261203.mjs":"56d86b8deabdc9072ef7065d039c97d84c607e6f","scripts/materialize-bible-runtime-20261203.mjs":"80c9afec1a620eafa771f88e5c2dbb6be1368f79"};
+          const expectedNames=["mounted briefing owns input and freezes the native simulation until consent","actual window keyboard handlers and rAF move, then release the hunter","actual pointer capture controls, release and pointer cancellation clear held touch","mounted polling handles an emulated controller and native disconnection without stale held input","injected blur event reaches the actual listener, pauses, emits its checkpoint callback and clears keyboard state until explicit resume","actual unmount cancels the frame and removes old native listeners","mounted native menu analyzes, flays and harvests one finite physical source during rAF simulation","native extraction segment boards through actual input and settles the harvested identity through the unmodified GameClient callback","real storage refusal and readback recovery drive the actual station callbacks without double debit","native station completes remaining manual phases and survives a fresh document load from production save bytes","native workshop remains usable at 390 px and its exit button supports Tab and Enter","actual menu hook navigates and confirms with standard bindings, then uses saved workshop remaps"];
+          const number=value=>Number.isFinite(value)?value:null;
+          const enumValue=(value,allowed)=>allowed.includes(value)?value:null;
+          let report=null,identity=null,materialization=null,exitCode=null;
+          try{report=JSON.parse(readFileSync(out+'/report.json','utf8'));}catch{}
+          try{identity=JSON.parse(readFileSync(out+'/source.json','utf8'));}catch{}
+          try{materialization=JSON.parse(readFileSync('outputs/qa-bible-final-20261203/runtime-materialization.json','utf8'));}catch{}
+          try{exitCode=Number(readFileSync(out+'/exit-code','utf8').trim());}catch{}
+          const rawLog=path.join(process.env.RUNNER_TEMP,'hunt-lifecycle-original-20261203.log');
+          if(existsSync(rawLog))copyFileSync(rawLog,out+'/execution.log');
+          const rows=Array.isArray(report?.results)?report.results:[];
+          const cases=expectedNames.map((name,index)=>({case:index+1,status:enumValue(rows[index]?.status,['PASS','FAIL'])??'MISSING',nameExact:rows[index]?.name===name}));
+          const assets=Array.isArray(report?.nativeAssets?.assets)?report.nativeAssets.assets:[];
+          let resourcesExact=assets.length===155,sourceExact=false,trackedClean=false,pinsExact=false,temporaryRecipeAbsent=false;
+          try{
+           sourceExact=git('rev-parse','HEAD')===process.env.HUNT_LIFECYCLE_ORIGINAL_SOURCE&&git('rev-parse','HEAD:app')===process.env.HUNT_LIFECYCLE_ORIGINAL_APP&&git('rev-parse','HEAD:public')==='9b24ab675a04095ea66800b4bbc93ca5988a3fa5';
+           pinsExact=Object.entries(pins).every(([file,pin])=>{
+            const raw=readFileSync(file);
+            return git('rev-parse','HEAD:'+file)===pin&&createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')===pin;
+           });
+           git('diff','--exit-code','HEAD','--');
+           git('diff','--cached','--exit-code','--');
+           trackedClean=git('status','--porcelain=v1','--untracked-files=no')==='';
+           temporaryRecipeAbsent=!readdirSync('scripts').some(file=>/^\.hunt-lifecycle-wall-clock-\d+\.mjs$/.test(file));
+          }catch{}
+          for(const asset of assets){
+           try{
+            if(typeof asset.path!=='string'||!/^public\/game\/[A-Za-z0-9._/-]+$/.test(asset.path)||asset.path.split('/').some(part=>!part||part==='.'||part==='..'))throw new Error();
+            const pin=git('ls-tree','HEAD','--',asset.path).match(/^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/);
+            if(!pin||pin[3]!==asset.path||pin[1]!==asset.mode||pin[2]!==asset.gitBlob)throw new Error();
+            const bytes=execFileSync('git',['cat-file','blob',pin[2]],{maxBuffer:32*1024*1024,stdio:['ignore','pipe','pipe']});
+            if(bytes.length!==asset.bytes||createHash('sha256').update(bytes).digest('hex')!==asset.sha256)throw new Error();
+           }catch{resourcesExact=false;}
+          }
+          const prerequisiteOutcomes={inputs:enumValue(process.env.HUNT_INPUTS_OUTCOME,['success','failure','skipped','cancelled']),dependencies:enumValue(process.env.HUNT_DEPENDENCIES_OUTCOME,['success','failure','skipped','cancelled']),materialization:enumValue(process.env.HUNT_MATERIALIZATION_OUTCOME,['success','failure','skipped','cancelled']),original:enumValue(process.env.HUNT_ORIGINAL_OUTCOME,['success','failure','skipped','cancelled'])};
+          const errorCount=Array.isArray(report?.errors)?report.errors.length:null;
+          const serverErrorCount=Array.isArray(report?.nativeAssets?.serverErrors)?report.nativeAssets.serverErrors.length:null;
+          const httpErrorCount=Array.isArray(report?.nativeAssets?.httpErrors)?report.nativeAssets.httpErrors.length:null;
+          const reportSourceExact=report?.runtimeCommit===process.env.HUNT_LIFECYCLE_ORIGINAL_SOURCE&&report?.nativeAssets?.sourceCommit===process.env.HUNT_LIFECYCLE_ORIGINAL_SOURCE;
+          const materializationExact=materialization?.status==='PASS'&&materialization?.sourceCommit===process.env.HUNT_LIFECYCLE_ORIGINAL_SOURCE&&materialization?.sourceAppTree===process.env.HUNT_LIFECYCLE_ORIGINAL_APP;
+          const allCasesPassed=rows.length===12&&cases.every(row=>row.status==='PASS'&&row.nameExact);
+          const passed=Object.values(prerequisiteOutcomes).every(value=>value==='success')&&Boolean(identity)&&exitCode===0&&allCasesPassed&&errorCount===0&&serverErrorCount===0&&httpErrorCount===0&&report?.fallbackRequests===0&&sourceExact&&pinsExact&&trackedClean&&temporaryRecipeAbsent&&resourcesExact&&reportSourceExact&&materializationExact;
+          const result={schema:'yautja.hunt-lifecycle-original-confirmation.v1',status:passed?'PASS':'FAIL',qualificationStatus:'ORIGINAL_FIXTURE_ONLY',sourceCommit:process.env.HUNT_LIFECYCLE_ORIGINAL_SOURCE,sourceAppTree:process.env.HUNT_LIFECYCLE_ORIGINAL_APP,qualificationWorkflowCommit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,runAttempt:Number(process.env.GITHUB_RUN_ATTEMPT),prerequisiteOutcomes,exitCode,expectedCases:12,actualCases:rows.length,passedCases:cases.filter(row=>row.status==='PASS'&&row.nameExact).length,cases,errorCount,serverErrorCount,httpErrorCount,fallbackRequests:number(report?.fallbackRequests),expectedNativeResources:155,actualNativeResources:assets.length,resourcesExact,reportSourceExact,materializationExact,sourceExact,pinsExact,trackedCleanAfter:trackedClean,temporaryRecipeAbsent,originalRecipe:true,observer:false,copiedRecipe:false,hostTimeoutExtended:false,defaultWaitMs:12000,originalObservedRunId:47192284890,originalObservedRunConclusion:'FAIL',originalFailureCauseProven:false,performanceQualified:false,canonicalInventoryChecked:false,productMutation:false};
+          writeFileSync(out+'/confirmation.json',JSON.stringify(result,null,2)+'\n');
+          console.log('HUNT_ORIGINAL_CONFIRMATION '+JSON.stringify(result));
+          if(!passed)process.exitCode=1;
+          NODE
+      - name: Preserve original report, original captures, raw execution log and source identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hunt-lifecycle-original-confirmation-${{ github.sha }}
+          path: |
+            outputs/qa-hunt-lifecycle-original-20261203/
+            outputs/qa-bible-final-20261203/runtime-materialization.json
+          if-no-files-found: error
+          retention-days: 30
