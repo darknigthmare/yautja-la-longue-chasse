@@ -64,6 +64,7 @@ jobs:
             "schema": "yautja.vm-targeted-inputs.v1",
             "baseCommit": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
             "compositionCommit": "660d73dcac503188ceca411e4d5622905e6f60e7",
+            "workflowParentCommit": "63d286ee1d54009dc1cdd5ac25e2e6cbe16bffda",
             "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
             "entries": [
               {
@@ -109,7 +110,7 @@ jobs:
           assert.equal(git(['rev-parse','HEAD']),process.env.GITHUB_SHA);
           assert.equal(git(['rev-parse','HEAD:app']),expected.sourceAppTree);
           const parents=git(['cat-file','-p','HEAD']).split('\n').filter(row=>row.startsWith('parent ')).map(row=>row.slice(7));
-          assert.deepEqual(parents,[expected.compositionCommit],'Only the reviewed workflow is added above the composed source');
+          assert.deepEqual(parents,[expected.workflowParentCommit],'Only the reviewed QA workflow changes above the preceding targeted head');
           assert.equal(expected.entries.length,7);assert.equal(new Set(expected.entries.map(row=>row.path)).size,7);
           const observed=expected.entries.map(row=>{
             const mode=git(['ls-tree','HEAD','--',row.path]).split(' ')[0];assert.equal(mode,row.mode,row.path);
@@ -122,6 +123,62 @@ jobs:
             return {...row,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
           });
           console.log(JSON.stringify({...expected,sourceCommit:process.env.GITHUB_SHA,workflowBlob:git(['rev-parse','HEAD:.github/workflows/bible-vm-regressions-20261203.yml']),entries:observed,status:'INPUTS_VERIFIED'},null,2));
+          NODE
+      - name: Materialize both complete immutable migration capsule input sets
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const git=(args,options={})=>execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024,...options});
+          const head=git(['rev-parse','HEAD']).trim(),expected=process.env.SOURCE_COMMIT||process.env.GITHUB_SHA;
+          assert.match(expected,/^[a-f0-9]{40}$/);assert.equal(head,expected);
+          const capsules=[
+           {file:'tests/fixtures/excel-history-v110-homeworld-v111.json',sha256:'59837fbfdfb6f6e64ef00a1e07d4676bddd1090fc8106718ed16f698200b5bdf',sourceCommit:'59bcc32929b1d3f6ee6e967da8cab8c561ca6f1d',release:'V110',privatePreimages:['docs/v108-clan-logistics-contract.md']},
+           {file:'tests/fixtures/excel-history-v111-homeworld-v112.json',sha256:'d4bf56b2e785959bc2c0217bfd308d321707a9ecb5bc52b22dd70a1b6154572a',sourceCommit:'def899ad07fea582053c5c204e4e578d8e0d7f9b',release:'V111',privatePreimages:['public/audio/manifest.json','docs/v108-clan-logistics-contract.md']},
+          ];
+          const digest=bytes=>createHash('sha256').update(bytes).digest('hex'),selected=new Map();
+          function add(row){
+           assert(/^(?:art-source|docs|public|tests)\/[A-Za-z0-9._/-]+$/.test(row.path)&&row.path.split('/').every(part=>part&&part!=='.'&&part!=='..'));
+           assert(Number.isSafeInteger(row.bytes)&&row.bytes>0&&row.bytes<=16*1024*1024,row.path+' declared byte bound');
+           assert.match(row.sha256,/^[a-f0-9]{64}$/);
+           const value={path:row.path,bytes:row.bytes,sha256:row.sha256},previous=selected.get(row.path);
+           if(previous)assert.deepEqual(previous,value,'Conflicting historical declarations: '+row.path);
+           selected.set(row.path,value);
+          }
+          for(const capsule of capsules){
+           const raw=fs.readFileSync(capsule.file);assert.equal(digest(raw),capsule.sha256,capsule.file);
+           const manifest=JSON.parse(raw);
+           assert.equal(manifest.schemaVersion,1);assert.equal(manifest.sourceCommit,capsule.sourceCommit);assert.equal(manifest.release,capsule.release);
+           assert(Array.isArray(manifest.shared)&&manifest.shared.length>0&&manifest.shared.length<=1300);
+           for(const file of capsule.privatePreimages)assert(manifest.shared.some(row=>row.path===file),'The private restored input must remain declared');
+           add({path:capsule.file,bytes:raw.length,sha256:capsule.sha256});add(manifest.archive);
+           for(const row of manifest.shared)if(!capsule.privatePreimages.includes(row.path))add(row);
+          }
+          const rows=[...selected.values()].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0),bytes=rows.reduce((sum,row)=>sum+row.bytes,0);
+          assert.equal(rows.length,1219,'Exactly the reviewed two capsule input sets are selected');
+          assert(bytes<=1300*1024*1024,'The declared capsule inputs exceed their 1.3 GiB budget');
+          const encoded=git(['--literal-pathspecs','ls-tree','-r','-z','HEAD','--',...rows.map(row=>row.path)]),tree=new Map();
+          for(const line of encoded.split('\0').filter(Boolean)){const match=/^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/.exec(line);assert(match,'Expected a regular exact HEAD input');tree.set(match[3],{mode:match[1],gitBlob:match[2]});}
+          assert.equal(tree.size,rows.length,'Every literal capsule input must exist at the tested HEAD');
+          git(['sparse-checkout','add','--stdin'],{input:rows.map(row=>'/'+row.path).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
+          const entries=[];
+          for(const row of rows){
+           const stat=fs.lstatSync(row.path);assert(stat.isFile()&&!stat.isSymbolicLink(),row.path);
+           assert.equal(fs.realpathSync(row.path),path.resolve(row.path),'A capsule input must not cross a symlink');
+           const raw=fs.readFileSync(row.path);assert.equal(raw.length,row.bytes,row.path+' historical byte count');assert.equal(digest(raw),row.sha256,row.path+' unchanged historical SHA256');
+           const current=tree.get(row.path),gitBlob=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');assert.equal(gitBlob,current.gitBlob,row.path+' exact tested HEAD');
+           entries.push({...row,...current});
+          }
+          git(['diff','--exit-code','HEAD','--',...rows.map(row=>row.path)]);
+          const result={schema:'yautja.vm-history-inputs.v1',sourceCommit:head,sourceAppTree:git(['rev-parse','HEAD:app']).trim(),status:'PASS',files:entries.length,bytes,capsules,entries,
+           scope:'Literal, bounded unchanged shared evidence and archives required by two immutable migration capsules. Their reviewed private preimages remain restored only by the original helper. No original pin is rewritten and no historical PASS is reused.',
+           historicalAssertionsExecuted:false,substituteAssets:false,pixelsModified:false,humanArtValidated:false,canonCertified:false};
+          const output='outputs/qa-vm-history-inputs-20261203/manifest.json',value=JSON.stringify(result,null,2)+'\n';
+          fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,value);
+          console.log('HISTORY_INPUTS_VERIFIED '+JSON.stringify({sourceCommit:head,files:entries.length,bytes,manifest:output,manifestSha256:digest(Buffer.from(value)),historicalPinsRewritten:false}));
           NODE
       - name: Install unchanged locked dependencies without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -138,6 +195,69 @@ jobs:
           vm_test_exit=$?
           printf 'VM_TEST_EXIT_CODE=%s\n' "$vm_test_exit"
           exit "$vm_test_exit"
+      - name: Probe native headless focus without running game code
+        if: always()
+        run: |
+          bible_focus_chrome=$(command -v google-chrome || command -v chromium || true)
+          if [ -z "$bible_focus_chrome" ]; then
+            node node_modules/playwright-core/cli.js install --with-deps chromium
+            bible_focus_chrome=$(node --input-type=module -e "import {chromium} from 'playwright-core';process.stdout.write(chromium.executablePath())")
+          fi
+          test -x "$bible_focus_chrome"
+          BIBLE_FOCUS_CHROMIUM="$bible_focus_chrome" node --input-type=module <<'NODE'
+          import {chromium} from 'playwright-core';
+          const report={schema:'yautja.native-headless-focus-probe.v1',status:'FAIL',
+           sourceCommit:process.env.GITHUB_SHA??null,deadlineMs:10000,observations:[],
+           scope:'Browser capability on two about:blank pages only. Remove Playwright focus emulation, activate actual tabs and read native focus/visibility. No game, storage, injected event/state, physical device, gameplay or artistic/canonical qualification.'};
+          let browser;
+          const until=Date.now()+report.deadlineMs;
+          const remaining=()=>Math.max(1,until-Date.now());
+          const observe=async(page,phase)=>{
+           const state=await page.evaluate(()=>({url:location.href,visible:document.visibilityState,focused:document.hasFocus()}));
+           report.observations.push({phase,...state});
+           console.log('NATIVE_FOCUS_OBSERVATION '+JSON.stringify({phase,...state}));
+           return state;
+          };
+          const active=page=>page.waitForFunction(()=>document.visibilityState==='visible'&&document.hasFocus(),null,{timeout:remaining(),polling:25});
+          const inactive=page=>page.waitForFunction(()=>document.visibilityState!=='visible'||!document.hasFocus(),null,{timeout:remaining(),polling:25});
+          const run=async()=>{
+           browser=await chromium.launch({executablePath:process.env.BIBLE_FOCUS_CHROMIUM,headless:true,
+            timeout:Math.min(5000,remaining()),args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+           report.browserVersion=browser.version();
+           console.log('NATIVE_FOCUS_BROWSER '+JSON.stringify({version:report.browserVersion,headless:true}));
+           const context=await browser.newContext(),owner=await context.newPage();
+           await owner.goto('about:blank',{timeout:remaining()});
+           await observe(owner,'owner-playwright-default');
+           const ownerSession=await context.newCDPSession(owner);
+           await ownerSession.send('Emulation.setFocusEmulationEnabled',{enabled:false});
+           await owner.bringToFront();await active(owner);
+           await observe(owner,'owner-native-before-switch');
+           const other=await context.newPage();await other.goto('about:blank',{timeout:remaining()});
+           const otherSession=await context.newCDPSession(other);
+           await otherSession.send('Emulation.setFocusEmulationEnabled',{enabled:false});
+           await other.bringToFront();
+           await observe(owner,'owner-immediately-after-switch');await observe(other,'other-immediately-after-switch');
+           await active(other);await inactive(owner);
+           await observe(owner,'owner-native-inactive');await observe(other,'other-native-active');
+           await owner.bringToFront();await active(owner);await inactive(other);
+           await observe(owner,'owner-native-resumed');await observe(other,'other-native-inactive');
+           await ownerSession.detach();await otherSession.detach();
+           await context.close();
+           report.status='PASS';
+          };
+          let timer;
+          try{
+           await Promise.race([run(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Native headless focus did not complete inside the 10000ms deadline')),report.deadlineMs);})]);
+          }catch(error){
+           report.status='FAIL';report.failure=String(error?.message??error).slice(0,1200);process.exitCode=1;
+          }finally{
+           clearTimeout(timer);
+           let closeTimer;
+           try{await Promise.race([browser?.close(),new Promise(resolve=>{closeTimer=setTimeout(resolve,2000);})]);}
+           finally{clearTimeout(closeTimer);}
+           console.log('NATIVE_FOCUS_RESULT '+JSON.stringify(report));
+          }
+          NODE
       - name: Reject tracked source mutations even when a test fails
         if: always() && !cancelled()
         run: git diff --exit-code -- app scripts tests
