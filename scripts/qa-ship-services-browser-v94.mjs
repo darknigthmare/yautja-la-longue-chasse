@@ -6,15 +6,16 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {build} from 'esbuild';
+import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
 import {chromium} from 'playwright-core';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/ship-training-ack-v94.fixture.tsx'],bundle:true,write:false,outdir:'outputs/ship-training-build',jsx:'automatic',platform:'browser',format:'esm',logLevel:'silent',plugins:[{name:'image-fixture',setup(b){b.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'fixture'}));b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"import React from 'react';export default function Image({unoptimized,priority,fill,...props}){return React.createElement('img',props)}",loader:'js',resolveDir:root}));}}]});
+const nativePublic=createPinnedNativePublicServerV94({root});
+const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/ship-training-ack-v94.fixture.tsx'],bundle:true,write:false,outdir:'outputs/ship-training-build',jsx:'automatic',platform:'browser',format:'esm',external:['/game/*'],logLevel:'warning',plugins:[{name:'image-fixture',setup(b){b.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'fixture'}));b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"import React from 'react';export default function Image({unoptimized,priority,fill,...props}){return React.createElement('img',props)}",loader:'js',resolveDir:root}));}}]});
 const js=bundle.outputFiles.find(f=>f.path.endsWith('.js')).contents,css=bundle.outputFiles.find(f=>f.path.endsWith('.css'))?.contents??'';
-const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==','base64');
-const server=createServer((req,res)=>{
+const server=createServer(async(req,res)=>{
  if(req.url==='/fixture.js'){res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'});res.end(js);}
  else if(req.url==='/fixture.css'){res.writeHead(200,{'Content-Type':'text/css; charset=utf-8'});res.end(css);}
- else if(req.url.startsWith('/game/')){res.writeHead(200,{'Content-Type':'image/png'});res.end(pixel);}
+ else if(await nativePublic.serve(req,res)){}
  else if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end('<!doctype html><html lang="fr"><meta charset="utf-8"><title>Ship training QA</title><link rel="stylesheet" href="/fixture.css"><body><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>');}
  else{res.writeHead(404);res.end();}
 });
@@ -22,8 +23,8 @@ let browser;const results=[],errors=[];
 try{
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});const origin=`http://127.0.0.1:${server.address().port}`;
  browser=await chromium.launch({...process.env.AUDIT_CHROME_EXECUTABLE?{executablePath:process.env.AUDIT_CHROME_EXECUTABLE}:process.env.AUDIT_CHROME_CHANNEL?{channel:process.env.AUDIT_CHROME_CHANNEL}:{},headless:true});
- async function scenario(name,run){const context=await browser.newContext({viewport:{width:1100,height:1000}});await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());const page=await context.newPage();page.setDefaultTimeout(7000);page.on('pageerror',e=>errors.push(e.message));
-  try{await page.goto(origin);await page.bringToFront();await page.waitForFunction(()=>window.__ackQa?.ready);await page.getByRole('button',{name:/Ciblage/}).waitFor();await page.waitForFunction(()=>![...document.querySelectorAll("button")].find(b=>b.textContent.includes("Ciblage"))?.disabled);await run(page);results.push({name,status:'PASS'});console.log('PASS '+name);}
+ async function scenario(name,run){const context=await browser.newContext({viewport:{width:1100,height:1000}});await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());const page=await context.newPage();page.setDefaultTimeout(7000);page.on('pageerror',e=>errors.push(e.message));nativePublic.observe(page,origin);
+  try{await page.goto(origin);await nativePublic.ready(page);await page.bringToFront();await page.waitForFunction(()=>window.__ackQa?.ready);await page.getByRole('button',{name:/Ciblage/}).waitFor();await page.waitForFunction(()=>![...document.querySelectorAll("button")].find(b=>b.textContent.includes("Ciblage"))?.disabled);await run(page);results.push({name,status:'PASS'});console.log('PASS '+name);}
   catch(e){results.push({name,status:'FAIL',error:String(e)});console.error('FAIL '+name+': '+e);}
   finally{await context.close();}}
  const paint=page=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
@@ -77,7 +78,9 @@ try{
   await page.evaluate(()=>window.__ackQa.reply('confirm'));await paint(page);assert.equal(await writes(page),1);
   assert.equal(await page.locator('[data-ship-service-issue]').count(),0);
  });
- const report={scope:'Actual ShipHub non-training services and native host writer; synthetic profile/art, not full campaign or live remote backend QA',results,errors};
+ nativePublic.assertSuccessful();
+ const nativePublicEvidence=nativePublic.evidence();
+ const report={nativePublic:nativePublicEvidence,scope:'Actual ShipHub non-training services and native host writer; synthetic profile and committed native artwork, not full campaign or live remote backend QA',results,errors};
  await mkdir(path.join(root,'outputs/qa-v94'),{recursive:true});await writeFile(path.join(root,'outputs/qa-v94/ship-services.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
  assert.equal(results.filter(r=>r.status==='FAIL').length,0);assert.deepEqual(errors,[]);
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

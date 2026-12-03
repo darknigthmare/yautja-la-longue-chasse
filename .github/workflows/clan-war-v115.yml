@@ -46,13 +46,7 @@ jobs:
             /package-lock.json
             /eslint.config.mjs
             /tsconfig.json
-            /app/game/clanWarBibleV6Source.json
-            /app/game/clanWarV85Source.json
-            /app/game/ClanWarOperationsV115.tsx
-            /app/game/ClanWarOperationsV115.module.css
-            /app/game/ClanWarMissionDossiersV117.tsx
-            /app/game/ClanWarMissionDossiersV117.module.css
-            /app/game/systems/
+            /app/game/
             /tests/clan-war-operations-v115.test.mjs
             /tests/clan-war-operation-cross-mode-v115.test.mjs
             /tests/clan-war-tactical-runtime-v115.test.mjs

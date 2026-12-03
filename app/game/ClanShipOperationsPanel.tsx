@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { SaveGame } from './types';
 import type { ClanShipRoomId } from './systems/clanShipDocking';
@@ -178,7 +179,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
           const member = index > 0 ? CLAN_SHIP_RECRUITS[index - 1] : undefined;
           const occupied = index === 0 ? !!collective.role : !!(member && collectivePosts?.[member.id]);
           const label = index === 0 ? 'Ton poste' : member?.name ?? `Poste ${index + 1}`;
-          return <img key={index} width={24} height={22} src={`/game/interface/postes/${occupied ? 'occupe' : 'vide'}.webp`}
+          return <Image unoptimized key={index} width={24} height={22} src={`/game/interface/postes/${occupied ? 'occupe' : 'vide'}.webp`}
             alt={`${label} · ${occupied ? 'occupé' : 'vide'}`} title={`${label} · ${occupied ? 'occupé' : 'vide'}`} />;
         })}
       </div>
