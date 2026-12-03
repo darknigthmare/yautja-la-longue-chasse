@@ -14,7 +14,10 @@ import { normalizePlanetInsertionPlan, shipSupportsSurfaceInsertion, type Planet
 
 /** The montage has no gameplay clock, resource cost or reward of its own. */
 export const PLANET_ARRIVAL_VERSION = 1 as const;
-export const PLANET_ARRIVAL_DURATION_MS = 62_000;
+/** Keep the authored montage and its motion curves unchanged, then hold the grounded formation. */
+export const PLANET_ARRIVAL_PRESENTATION_END_MS = 62_000;
+export const PLANET_ARRIVAL_FINAL_HOLD_MS = 750;
+export const PLANET_ARRIVAL_DURATION_MS = PLANET_ARRIVAL_PRESENTATION_END_MS + PLANET_ARRIVAL_FINAL_HOLD_MS;
 export const PLANET_ARRIVAL_MAX_STEP_MS = 100;
 export const PLANET_ARRIVAL_SUSPEND_GAP_MS = 1_500;
 /** The surface shot reaches the ground at this fraction; sound shares this event. */
@@ -28,7 +31,7 @@ export const PLANET_ARRIVAL_SHOTS = [
   { id: 'descent', label: 'Descente vers la planète', startMs: 31_000, endMs: 41_000 },
   { id: 'atmosphere', label: 'Entrée atmosphérique', startMs: 41_000, endMs: 49_000 },
   { id: 'landing', label: 'Contact avec la surface', startMs: 49_000, endMs: 57_000 },
-  { id: 'egress', label: 'La chasse commence', startMs: 57_000, endMs: 62_000 },
+  { id: 'egress', label: 'La chasse commence', startMs: 57_000, endMs: PLANET_ARRIVAL_DURATION_MS },
 ] as const;
 
 export type PlanetArrivalShotId = (typeof PLANET_ARRIVAL_SHOTS)[number]['id'];
@@ -160,7 +163,10 @@ export function inspectPlanetArrival(value: unknown, expectedOwnerCreatedAt?: st
   const terminal = value.status === 'handoff-pending' || value.status === 'complete' || value.status === 'recoverable-error';
   if (terminal ? value.completedBy !== 'natural' && value.completedBy !== 'skipped' : value.completedBy !== null) return invalid('handoff');
   if (value.status === 'prepared' && value.elapsedMs !== 0) return invalid('prepared');
-  if (value.completedBy === 'natural' && value.elapsedMs !== PLANET_ARRIVAL_DURATION_MS) return invalid('natural-end');
+  // Published V1 terminal receipts ended at 62 s. Preserve their exact owner,
+  // run and time; they must never replay or be rewritten as a newly longer run.
+  if (value.completedBy === 'natural' && value.elapsedMs !== PLANET_ARRIVAL_DURATION_MS &&
+      value.elapsedMs !== PLANET_ARRIVAL_PRESENTATION_END_MS) return invalid('natural-end');
   // A playing save at the exact end cannot resume into an inert final frame.
   if ((value.status === 'playing' || value.status === 'paused') && value.elapsedMs === PLANET_ARRIVAL_DURATION_MS) return invalid('uncommitted-end');
   return { status: 'valid', state: { ...value } as unknown as PlanetArrivalState, reason: null };
@@ -175,7 +181,9 @@ export function planetArrivalShotAt(elapsedMs: number) {
   const index = PLANET_ARRIVAL_SHOTS.findIndex(shot => milliseconds < shot.endMs);
   const shotIndex = index < 0 ? PLANET_ARRIVAL_SHOTS.length - 1 : index;
   const shot = PLANET_ARRIVAL_SHOTS[shotIndex];
-  return { ...shot, index: shotIndex, progress: Math.min(1, (milliseconds - shot.startMs) / (shot.endMs - shot.startMs)) };
+  // The added final hold must not rescale the existing door, camera or visual curves.
+  const presentationEndMs = Math.min(shot.endMs, PLANET_ARRIVAL_PRESENTATION_END_MS);
+  return { ...shot, index: shotIndex, progress: Math.min(1, (milliseconds - shot.startMs) / (presentationEndMs - shot.startMs)) };
 }
 
 export function startPlanetArrival(state: PlanetArrivalState): PlanetArrivalState {

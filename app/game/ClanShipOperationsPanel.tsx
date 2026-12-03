@@ -178,6 +178,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
           const member = index > 0 ? CLAN_SHIP_RECRUITS[index - 1] : undefined;
           const occupied = index === 0 ? !!collective.role : !!(member && collectivePosts?.[member.id]);
           const label = index === 0 ? 'Ton poste' : member?.name ?? `Poste ${index + 1}`;
+          // eslint-disable-next-line @next/next/no-img-element -- Native 24×22 occupancy plates retain exact pixels across the game, Vite and SSR renderers.
           return <img key={index} width={24} height={22} src={`/game/interface/postes/${occupied ? 'occupe' : 'vide'}.webp`}
             alt={`${label} · ${occupied ? 'occupé' : 'vide'}`} title={`${label} · ${occupied ? 'occupé' : 'vide'}`} />;
         })}

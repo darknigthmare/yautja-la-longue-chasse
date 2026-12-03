@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
 import { homeworldSceneSsrV78 } from "../tests/helpers/homeworld-scene-ssr-v78.mjs";
+import { playedWarpContractAdmission20261203, WARP_CONTRACT_ADMISSION_DISCLOSURE_20261203 } from "../tests/helpers/warp-contract-admission-20261203.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = resolve(process.env.WARP_CONTRACT_OUTPUT ?? resolve(root, "outputs/qa-warp-replay-contracts-20261203"));
@@ -18,8 +19,6 @@ const warp = source.load("app/game/systems/warpEpochsV165.ts");
 const contracts = source.load("app/game/systems/warpContractsR2.ts");
 const trials = source.load("app/game/systems/warpBranchEncounterV165.ts");
 const saves = source.load("app/game/save.ts");
-const destinations = source.load("app/dev/destinations.ts");
-const exercise = source.load("app/dev/exercise-fixtures.ts");
 const full = { blooded: true, personalShip: true, adjutant: true };
 const ok = result => { assert.equal(result.accepted, true, result.message); return result.state; };
 
@@ -38,10 +37,9 @@ function solve(start) {
 }
 
 function fixture(branch, serial) {
-  const destinationId = branch === "W-05" ? "dev-warp-w05" : "dev-warp-wgb";
-  const destination = destinations.resolveDevDestination(destinationId);
-  assert.ok(destination);
-  let save = exercise.prepareDevExercise(destinations.createDevSave(destination), destinationId);
+  const admission = playedWarpContractAdmission20261203();
+  let save = admission.save;
+  save = { ...save, warpEpochsV165: ok(warp.selectWarpBranchV165(save.warpEpochsV165, branch)) };
   assert.deepEqual(warp.warpAccessContextFromSaveV165(save, { personalShipAvailable: true }), full);
   let state = ok(warp.departWarpV165(save.warpEpochsV165, full));
   const survey = source.load(branch === "W-05" ? "app/game/systems/warpAirfieldW05.ts" : "app/game/systems/warpGreybackWGB.ts");
@@ -90,8 +88,9 @@ const servedNativeAssets = new Map();
 const pass = (name, detail = {}) => { checks.push({ name, status: "PASS", detail }); console.log("[WARP REPLAY PASS] " + name); };
 const report = {
   sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
-  scope: "Real WarpEpochsPanelV165, contract reducer, successor gate, browser localStorage and actual save export/import. Isolated synthetic dev preparation, not GameClient or campaign admission.",
-  fixture: "The existing dev constructor supplies synthetic rank/equipment. Reconnaissance, duel and any earlier contract are prepared through the actual reducers before the browser scenario.",
+  scope: "Real WarpEpochsPanelV165, contract reducer, successor gate, browser localStorage and actual save export/import. Explicit prerequisite fixture with replayed domain admission; not native main-mission/queen victories or a complete GameClient campaign.",
+  fixture: "Historical career/catalogue prerequisites remain explicitly admitted. Temple, V161 ship acquisition, empty Cradle return/report, coordination, pack, M029 appointment and common Warp route are replayed through their actual reducers. Reconnaissance, duel and earlier contracts also use actual reducers before the browser scenario.",
+  prerequisiteAdmission: WARP_CONTRACT_ADMISSION_DISCLOSURE_20261203,
   humanArtApproval: false, canonicalCertification: false, physicalDeviceTested: false,
   bundleSha256: createHash("sha256").update(js).digest("hex"), checks, captures, errors, httpErrors, serverErrors,
   nativeAssetPolicy: "Only regular, non-symlink public/game files whose bytes match the checked-out Git blob are served; missing resources remain HTTP errors.",

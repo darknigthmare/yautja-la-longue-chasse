@@ -59,6 +59,8 @@ test("holding Escape sends only one selection back command", async () => {
   class EditableElement { closest() { return this; } }
   const handler = runInNewContext(`(() => { ${js}; return handler; })()`, {
     HTMLElement: EditableElement,
+    // The mounted selection menu has no modal consuming this key event.
+    menuRef: { current: { querySelector: () => null } },
     selectionOptionsRef: options, closeSelectionOptions: () => calls.push("close-options"),
     matchesControlAction: () => true, controlBindings: {}, combatRef: { current: null },
     selectionFlowRef: { current: { command: (command: string) => calls.push(command) } },

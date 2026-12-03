@@ -4,19 +4,20 @@
  * Not complete GameClient navigation, remote-cloud sync, or film 1:1 QA. */
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {readFile,mkdir,writeFile} from "node:fs/promises";
-import {resolve,sep,extname} from "node:path";
+import {mkdir,writeFile} from "node:fs/promises";
+import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {build} from "esbuild";
+import {createPinnedNativePublicServerV94} from "./qa-native-public-server-v94-20261203.mjs";
 import {chromium} from "playwright-core";
 const root=fileURLToPath(new URL("../",import.meta.url));
-const publicRoot=resolve(root,"public");
+const nativePublic=createPinnedNativePublicServerV94({root,publicPrefixes:["/game/","/sprites/"]});
 const output=resolve(root,process.env.GAUNTLET_CAMPAIGN_OUTPUT||"outputs/gauntlet-campaign-v144");
 const SAVE_KEY="yautja-long-hunt.save";
 const WAR_KEY="yautja.clan-war.v85.free.v1";
 const bundle=await build({absWorkingDir:root,
   entryPoints:["tests/browser/gauntlet-campaign-v144.fixture.tsx"],
-  bundle:true,platform:"browser",format:"iife",jsx:"automatic",
+  bundle:true,platform:"browser",format:"iife",jsx:"automatic",external:["/game/*"],
   outfile:"campaign-v144.js",write:false,logLevel:"warning",
   plugins:[{name:"static-next-image-for-local-qa",setup(compilation){
     compilation.onResolve({filter:new RegExp("^next/image$")},()=>({path:"qa-image",namespace:"qa-image"}));
@@ -40,15 +41,7 @@ const server=createServer(async(req,res)=>{
     if(p==="/gauntlet-v144.js"){res.writeHead(200,{"content-type":"application/javascript;charset=utf-8"});res.end(js);return;}
     if(p==="/gauntlet-v144.css"){res.writeHead(200,{"content-type":"text/css;charset=utf-8"});res.end(css);return;}
     if(p==="/favicon.ico"){res.writeHead(204);res.end();return;}
-    if((p.startsWith("/game/assets/")||p.startsWith("/sprites/"))&&[".svg",".webp",".png",".jpeg",".jpg"].some(e=>p.endsWith(e))){
-      const full=resolve(publicRoot,p.slice(1));
-      if(!full.startsWith(publicRoot+sep)){res.writeHead(403);res.end();return;}
-      try{const data=await readFile(full),ext=extname(full);
-        const mime=ext===".svg"?"image/svg+xml":ext===".webp"?"image/webp":ext===".png"?"image/png":"image/jpeg";
-        res.writeHead(200,{"content-type":mime});served++;res.end(data);
-      }catch{res.writeHead(404);res.end("optional graphic missing in sparse test");}
-      return;
-    }
+    if(await nativePublic.serve(req,res)){if(res.statusCode===200)served++;return;}
     res.writeHead(404);res.end();
   }catch(e){res.writeHead(404);res.end(String(e));}
 });
@@ -66,6 +59,7 @@ try{
   const page=await ctx.newPage();page.setDefaultTimeout(25000);
   page.on("pageerror",e=>errors.push(e.message));
   const url=`http://127.0.0.1:${address.port}/`;
+  nativePublic.observe(page,new URL(url).origin);
   await page.goto(url,{waitUntil:"domcontentloaded"});
   const state=page.locator('[data-testid="v144-fixture-state"]');
   await state.waitFor({timeout:40000});
@@ -166,6 +160,8 @@ try{
   // Another tab manipulates ONLY its non-authoritative preference, not the
   // official campaign. Such an attempt cannot grant a second study.
   const second=await ctx.newPage();
+  second.on("pageerror",e=>errors.push(e.message));
+  nativePublic.observe(second,new URL(url).origin);
   await second.goto(url,{waitUntil:"domcontentloaded"});
   await second.locator('[data-testid="v144-fixture-state"]').waitFor();
   const owner=await state.getAttribute("data-qa-owner");
@@ -184,10 +180,11 @@ try{
     scope:"Production ClanWarPanelV85 + V13 SaveGame writer with artificially seeded trophy QA facts; not complete GameClient navigation or actual earned player rewards",
     studyClaimed:study,unearnedStudy:other,warTurnPreserved:initialWar,
     warAtlasCopies:1,passes,passCount:passes.length,
-    servedStaticAssets:served,errors,
+    servedStaticAssets:served,nativePublic:nativePublic.evidence(),errors,
     liveWarGameRulesModified:false,certifiedFilmOneToOne:0,
   };
   await writeFile(resolve(output,"real-campaign-gauntlet-evidence.json"),JSON.stringify(result,null,2)+"\n");
+  nativePublic.assertSuccessful();
   assert.equal(passes.length,7);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify(result,null,2));

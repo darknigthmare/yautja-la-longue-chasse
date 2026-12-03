@@ -1,56 +1,66 @@
 "use client";
 
-import {useEffect, useRef, useState} from "react";
+import {useEffect, useRef, useState, useSyncExternalStore} from "react";
 import {EarthSign} from "./EarthInstrumentsV210";
 import {interceptedEarthNews, NEWS_MEDIA} from "./systems/earthNewsV211";
 import type {EarthFieldAdmission, EarthFieldJournal} from "./systems/earthFieldJournal";
 import styles from "./EarthHumanNewsV211.module.css";
 
+const subscribeSpeechCapability = () => () => {};
+const speechCapability = () => typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+const serverSpeechCapability = () => false;
+
 export default function EarthHumanNewsV211({journal, era}: {journal: EarthFieldJournal; era: EarthFieldAdmission["era"]}) {
   const items = interceptedEarthNews(journal, era);
   const [id, setId] = useState("");
-  const [speaking, setSpeaking] = useState(false);
-  const [speechAvailable, setSpeechAvailable] = useState(false);
-  const [voiceError, setVoiceError] = useState("");
-  const utterance = useRef<SpeechSynthesisUtterance | null>(null);
   const item = items.find(row => row.id === id) ?? items[0];
+  const voiceKey = era + ":" + (item?.id ?? "");
+  const [voice, setVoice] = useState(() => ({ key: voiceKey, speaking: false, error: "" }));
+  if (voice.key !== voiceKey) setVoice({ key: voiceKey, speaking: false, error: "" });
+  const speaking = voice.key === voiceKey && voice.speaking;
+  const voiceError = voice.key === voiceKey ? voice.error : "";
+  const speechAvailable = useSyncExternalStore(subscribeSpeechCapability, speechCapability, serverSpeechCapability);
+  const utterance = useRef<SpeechSynthesisUtterance | null>(null);
+  const utteranceOwner = useRef("");
 
   function stop() {
     if (utterance.current) {
       utterance.current = null;
       window.speechSynthesis.cancel();
     }
-    setSpeaking(false);
-    setVoiceError("");
+    setVoice({ key: voiceKey, speaking: false, error: "" });
   }
   useEffect(() => {
-    setSpeaking(false);
-    setVoiceError("");
-    setSpeechAvailable("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined");
     return () => {
-      if (utterance.current) {
+      if (utterance.current && utteranceOwner.current === voiceKey) {
         utterance.current = null;
         window.speechSynthesis.cancel();
       }
     };
-  }, [item?.id, era]);
+  }, [voiceKey]);
 
   function listen() {
     stop();
-    if (speaking || !item) return;
+    if (speaking || !item || !speechAvailable) return;
     const speech = new SpeechSynthesisUtterance(item.text);
     speech.lang = "fr-FR";
+    utteranceOwner.current = voiceKey;
     utterance.current = speech;
-    speech.onend = () => { if (utterance.current === speech) { utterance.current = null; setSpeaking(false); } };
+    speech.onend = () => { if (utterance.current === speech) { utterance.current = null; setVoice({ key: voiceKey, speaking: false, error: "" }); } };
     speech.onerror = () => {
       if (utterance.current === speech) {
         utterance.current = null;
-        setSpeaking(false);
-        setVoiceError("La voix de lecture est indisponible sur cet appareil.");
+        setVoice({ key: voiceKey, speaking: false, error: "La voix de lecture est indisponible sur cet appareil." });
       }
     };
-    setSpeaking(true);
-    window.speechSynthesis.speak(speech);
+    setVoice({ key: voiceKey, speaking: true, error: "" });
+    try { window.speechSynthesis.speak(speech); }
+    catch {
+      if (utterance.current === speech) {
+        utterance.current = null;
+        setVoice({ key: voiceKey, speaking: false, error: "La voix de lecture est indisponible sur cet appareil." });
+      }
+    }
   }
 
   return <details className={styles.receiver} data-earth-human-news onToggle={event => { if (!event.currentTarget.open) stop(); }}>

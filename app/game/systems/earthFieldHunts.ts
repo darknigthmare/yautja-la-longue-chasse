@@ -1,5 +1,5 @@
 import type { EarthFieldContract, EarthFieldPoint, EarthFieldView } from "./earthFieldContracts";
-import { EARTH_FICHE_HUNT_CONTRACTS_V208 } from "./earthFieldHuntsFichesV208";
+import { EARTH_FICHE_HUNT_CONTRACTS_V208 } from "./earthFieldHuntsFichesV208.ts";
 
 export const EARTH_HUNT_ACTIONS = {
   strike: "Frapper à la lame",

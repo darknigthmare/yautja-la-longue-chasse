@@ -6,21 +6,23 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: d241fdea80dbc7bc92bf90fadd15693235d4221a
+  SOURCE_COMMIT: 8f255db80498b5278fc1d14c0ce29c1cce6061e4
   BASE_COMMIT: 843c3e21a7a7f4f7e23facdeff85818a2e623f84
 jobs:
   verify-native:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: d241fdea80dbc7bc92bf90fadd15693235d4221a
+      ASSET_RACCORDS_SOURCE_COMMIT: 8f255db80498b5278fc1d14c0ce29c1cce6061e4
     steps:
       - name: Checkout the immutable candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: d241fdea80dbc7bc92bf90fadd15693235d4221a
+          ref: 8f255db80498b5278fc1d14c0ce29c1cce6061e4
           fetch-depth: 96
           filter: blob:none
           persist-credentials: false
@@ -35,6 +37,9 @@ jobs:
             /content/
             /dlc/prey-2022/
             /dlc/predator-badlands/runtime/
+            /dlc/predator-badlands/v0.1.0/src/badlands-data.js
+            /dlc/predator-badlands/v0.2.0/src/data.js
+            /dlc/predator-badlands/v0.2.0/src/core.js
             /public/game/dlc/predator-badlands/
             /public/dlc/
             /public/game/customisation/
@@ -53,6 +58,7 @@ jobs:
             /public/game/ui/
             /production/INVENTAIRE_BIBLE_20261203.json
             /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
             /production/CUSTOMISATION_INTEGRATION_20261203.inputs.delta.json
             /production/YAUTJA_LOTS_P0_P3_LOT20_20261121.json
             /public/game/isles/
@@ -431,24 +437,45 @@ jobs:
       - name: Materialize exact current runtime and declared native scene art
         id: assets
         run: |
-          node scripts/materialize-asset-raccords-20261120.mjs runtime
+          node scripts/materialize-bible-runtime-20261203.mjs
+          node scripts/materialize-asset-raccords-20261120.mjs candidate
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           import {execFileSync} from 'node:child_process';
           import {createHash} from 'node:crypto';
-          const manifests=['tests/fixtures/clan-ship-browser-assets.json','tests/fixtures/wolf-arrival-browser-assets.json'];
-          const paths=new Set(manifests.flatMap(file=>JSON.parse(fs.readFileSync(file,'utf8')).paths));
+          const manifests=['tests/fixtures/clan-ship-browser-assets.json','tests/fixtures/wolf-arrival-browser-assets.json','tests/fixtures/bible-dev-browser-assets-20261203.json'];
+          const inputs=manifests.map(file=>({file,value:JSON.parse(fs.readFileSync(file,'utf8'))}));
+          const paths=new Set(inputs.flatMap(input=>input.value.paths));
+          const declared=new Map();
+          for(const input of inputs){
+           if(!input.value.entries)continue;
+           assert.equal(input.value.schema,'yautja.bible-dev-runtime-assets.v1');
+           assert(/^[a-f0-9]{40}$/.test(input.value.sourceCommit));
+           try{execFileSync('git',['cat-file','-e',input.value.sourceCommit+'^{commit}'],{stdio:'ignore'});}
+           catch{execFileSync('git',['fetch','--depth=1','--filter=blob:none','--no-tags','origin',input.value.sourceCommit],{stdio:'inherit'});}
+           assert.equal(input.value.entries.length,input.value.paths.length);
+           for(const row of input.value.entries){
+            assert(input.value.paths.includes(row.path)&&/^public\/[A-Za-z0-9._/-]+$/.test(row.path)&&!row.path.split('/').includes('..'));
+            assert.equal(row.mode,'100644');assert(/^[a-f0-9]{40}$/.test(row.gitBlob));assert(Number.isSafeInteger(row.bytes)&&row.bytes>0);
+            assert.equal(execFileSync('git',['rev-parse',input.value.sourceCommit+':'+row.path],{encoding:'utf8'}).trim(),row.gitBlob,row.path+' observed source');
+            assert.equal(execFileSync('git',['rev-parse','HEAD:'+row.path],{encoding:'utf8'}).trim(),row.gitBlob,row.path+' final source');
+            assert.equal(execFileSync('git',['ls-tree','HEAD','--',row.path],{encoding:'utf8'}).split(' ')[0],row.mode,row.path+' final mode');
+            assert(!declared.has(row.path),'Duplicate declared native pin');declared.set(row.path,row);
+           }
+          }
           for(const file of paths){assert(/^public\/[A-Za-z0-9._/-]+$/.test(file)&&!file.split('/').includes('..'),file);}
           execFileSync('git',['sparse-checkout','add','--stdin'],{input:[...paths].map(file=>'/'+file).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
           const rows=[];
           for(const file of [...paths].sort()){
            const bytes=fs.readFileSync(file),blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
            assert.equal(blob,execFileSync('git',['rev-parse','HEAD:'+file],{encoding:'utf8'}).trim(),file);
+           if(declared.has(file)){assert.equal(blob,declared.get(file).gitBlob);assert.equal(bytes.length,declared.get(file).bytes);}
            rows.push({path:file,bytes:bytes.length,gitBlob:blob,sha256:createHash('sha256').update(bytes).digest('hex')});
           }
           fs.mkdirSync('outputs/qa-bible-final-20261203',{recursive:true});
-          fs.writeFileSync('outputs/qa-bible-final-20261203/native-assets.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,scope:'Exact committed fixture paths, no substitute images.',entries:rows},null,2)+'\n');
+          fs.writeFileSync('outputs/qa-bible-final-20261203/native-assets.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,scope:'Exact committed fixture paths, no substitute images; prior strict dev HTTP omissions are checked against both their observed source and final Git blobs.',declaredSources:inputs.filter(input=>input.value.entries).map(input=>({path:input.file,sourceCommit:input.value.sourceCommit,evidence:input.value.evidence,paths:input.value.entries.length})),entries:rows},null,2)+'\n');
           console.log(JSON.stringify({exactNativeFixturePaths:rows.length}));
           NODE
       - name: Compose immutable customization asset deltas and verify exact final leaf bytes
@@ -592,6 +619,12 @@ jobs:
           fs.writeFileSync('outputs/qa-bible-final-20261203/customization-inputs.json',JSON.stringify(receipt,null,2)+'\n');
           console.log(JSON.stringify({customizationInputsVerified:checked.length,bytes:total,sourceDeltaTrees:delta.subtreeDeltas.length,changedLeaves:changes.length,removedLeaves:removed.length,publicAndArtSourceOnly:true,wholeAssetTreeMounted:false,artApproval:false}));
           NODE
+      - name: Materialize every declared biomask edition view from exact current Git blobs
+        id: biomask_assets
+        if: always() && steps.custom_assets.outcome == 'success'
+        run: |
+          node scripts/materialize-biomask-edition-inputs-20261203.mjs
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
       - name: Prepare the local Prey pack and verify original sprites, props and Badlands roles
         id: dlc_prepare
         if: always() && steps.install.outcome == 'success'
@@ -645,13 +678,28 @@ jobs:
           console.log(JSON.stringify({version:next.version,guide})); console.log(text);
           fs.writeFileSync('outputs/qa-bible-final-20261203/installed-next-guide.txt',JSON.stringify({version:next.version,guide})+'\n'+text);
           fs.writeFileSync('outputs/qa-bible-final-20261203/source.json',JSON.stringify({sourceCommit:source,sourceAppTree:git(['rev-parse','HEAD:app']),sourceRootTree:git(['rev-parse','HEAD^{tree}']),baseCommit:process.env.BASE_COMMIT,workflowRef:process.env.GITHUB_WORKFLOW_REF,workflowCommit:process.env.GITHUB_WORKFLOW_SHA,runner:{os:process.env.RUNNER_OS,arch:process.env.RUNNER_ARCH,imageOS:process.env.ImageOS??null,imageVersion:process.env.ImageVersion??null,osRelease:fs.readFileSync('/etc/os-release','utf8')},scope:'Exact immutable source; generated Prey runtime and sparse materialization are separately recorded.'},null,2)+'\n');
-          const explicit=['tests/dev-travel-destinations.test.mjs','tests/dev-travel-session.test.mjs','tests/dev-strategic-exercises-20261203.test.mjs','tests/hunter-official-part-art-v215.test.mjs','tests/earth-field-gift-replay-discrimination-20261203.test.mjs','tests/warp-epochs-v165.test.mjs','tests/warp-greyback-wgb.test.mjs','tests/warp-module-bay.test.mjs','tests/tantalus-warp-v167.test.mjs','tests/warp-contract-branches-20261203.test.mjs','tests/orbital-signals-v175.test.mjs','tests/orbital-signals-all-systems-20261203.test.mjs','tests/space-routes-v159.test.mjs','tests/mausoleum.test.mjs','tests/campaign-slots.test.mjs','tests/save-storage-status.test.mjs','tests/sound-lifecycle.test.mjs','tests/desktop-protocol.test.mjs','tests/desktop-build-paths.test.mjs','tests/desktop-image-windows.test.mjs','tests/active-hunt-ownership.test.mjs','tests/active-hunt-save.test.mjs','tests/game-client-active-hunt.test.mjs','tests/native-image-preload-v94.test.mjs','tests/page-activity-v94.test.mjs'];
+          const explicit=['tests/dev-travel-destinations.test.mjs','tests/dev-travel-session.test.mjs','tests/dev-strategic-exercises-20261203.test.mjs','tests/hunter-official-part-art-v215.test.mjs','tests/earth-field-gift-replay-discrimination-20261203.test.mjs','tests/runtime-replacements-20261203.test.mjs','tests/warp-epochs-v165.test.mjs','tests/warp-greyback-wgb.test.mjs','tests/warp-module-bay.test.mjs','tests/tantalus-warp-v167.test.mjs','tests/warp-contract-branches-20261203.test.mjs','tests/orbital-signals-v175.test.mjs','tests/orbital-signals-all-systems-20261203.test.mjs','tests/space-routes-v159.test.mjs','tests/mausoleum.test.mjs','tests/campaign-slots.test.mjs','tests/save-storage-status.test.mjs','tests/sound-lifecycle.test.mjs','tests/desktop-protocol.test.mjs','tests/desktop-build-paths.test.mjs','tests/desktop-image-windows.test.mjs','tests/active-hunt-ownership.test.mjs','tests/active-hunt-save.test.mjs','tests/game-client-active-hunt.test.mjs','tests/native-image-preload-v94.test.mjs','tests/page-activity-v94.test.mjs'];
           const changed=git(['diff','--name-only',process.env.BASE_COMMIT,source,'--','tests']).split('\n').filter(file=>/^tests\/.*\.test\.(mjs|ts)$/.test(file));
           const files=[...new Set([...explicit,...changed])].filter(file=>fs.existsSync(file)).sort();
           for(const file of explicit)assert(files.includes(file),'Missing required test '+file);
           const lint=git(['diff','--name-only',process.env.BASE_COMMIT,source,'--','app','scripts','tests','desktop']).split('\n').filter(file=>/\.(ts|tsx|mjs)$/.test(file)&&fs.existsSync(file));
           fs.writeFileSync('outputs/qa-bible-final-20261203/selection.json',JSON.stringify({sourceCommit:source,files,lint,scope:'Explicit adjacent suites plus every added or changed test and changed maintained TypeScript/MJS source.'},null,2)+'\n');
           NODE
+      - name: Reuse the installed browser or install locked Playwright Chromium
+        id: browser
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          candidate_chrome=$(command -v google-chrome || command -v chromium || true)
+          if [ -z "$candidate_chrome" ]; then
+            node node_modules/playwright-core/cli.js install --with-deps chromium
+            candidate_chrome=$(node --input-type=module -e "import {chromium} from 'playwright-core';process.stdout.write(chromium.executablePath())")
+          fi
+          test -x "$candidate_chrome"
+          {
+            echo "AUDIT_CHROME_EXECUTABLE=$candidate_chrome"
+            echo "CHROMIUM_EXECUTABLE=$candidate_chrome"
+            echo "CHROMIUM_PATH=$candidate_chrome"
+          } >> "$GITHUB_ENV"
       - name: Execute current gameplay, saves, new branches and adjacent suites
         id: node
         if: always() && steps.source.outcome == 'success'
@@ -669,20 +717,6 @@ jobs:
           fs.writeFileSync(directory+'/node-result.json',JSON.stringify(receipt,null,2)+'\n');
           if(result.error)throw result.error; process.exitCode=result.status??1;
           NODE
-      - name: Reuse the installed browser or install locked Playwright Chromium
-        if: always() && steps.install.outcome == 'success'
-        run: |
-          candidate_chrome=$(command -v google-chrome || command -v chromium || true)
-          if [ -z "$candidate_chrome" ]; then
-            node node_modules/playwright-core/cli.js install --with-deps chromium
-            candidate_chrome=$(node --input-type=module -e "import {chromium} from 'playwright-core';process.stdout.write(chromium.executablePath())")
-          fi
-          test -x "$candidate_chrome"
-          {
-            echo "AUDIT_CHROME_EXECUTABLE=$candidate_chrome"
-            echo "CHROMIUM_EXECUTABLE=$candidate_chrome"
-            echo "CHROMIUM_PATH=$candidate_chrome"
-          } >> "$GITHUB_ENV"
       - name: Lint the actual changed maintained sources without lowering rules
         id: lint
         if: always() && steps.source.outcome == 'success'
@@ -725,7 +759,7 @@ jobs:
           const script=String.raw`
           import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert/strict';
           import {execFileSync} from 'node:child_process'; import {createHash} from 'node:crypto';
-          const entries=[],roots=['app','scripts','public','content','desktop','types','build','.openai','art-source/official-parts-v215','docs/customisation-yautja-v181-source-inventory.csv','package.json','package-lock.json','next.config.ts','tsconfig.json'];
+          const entries=[],roots=['app','scripts','public','content','desktop','types','build','.openai','art-source/official-parts-v215','docs/customisation-yautja-v181-source-inventory.csv','docs/qa/current-integration-20261103/runtime-inputs.json','production/RUNTIME_REPLACEMENTS_20261203.json','production/CUSTOMISATION_INTEGRATION_20261203.inputs.json','production/CUSTOMISATION_INTEGRATION_20261203.inputs.delta.json','package.json','package-lock.json','next.config.ts','tsconfig.json'];
           function visit(file){if(!fs.existsSync(file))return;const stat=fs.lstatSync(file);assert(!stat.isSymbolicLink(),'Unexpected runtime symlink: '+file);if(stat.isDirectory()){for(const name of fs.readdirSync(file).sort())visit(path.posix.join(file,name));}else{assert(stat.isFile());const bytes=fs.readFileSync(file);entries.push({path:file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});}}
           for(const root of roots)visit(root);
           const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();assert.equal(git(['rev-parse','HEAD']),process.env.SOURCE_COMMIT);
@@ -743,7 +777,7 @@ jobs:
         id: dev
         if: always() && steps.freeze.outcome == 'success'
         env:
-          BIBLE_DEV_SOURCE_COMMIT: d241fdea80dbc7bc92bf90fadd15693235d4221a
+          BIBLE_DEV_SOURCE_COMMIT: 8f255db80498b5278fc1d14c0ce29c1cce6061e4
         run: |
           mkdir -p outputs/qa-bible-dev-20261203
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4196 > outputs/qa-bible-dev-20261203/shared-next.log 2>&1 &
@@ -822,6 +856,8 @@ jobs:
           CHECK_PREY_RUNTIME: ${{ steps.prey_runtime.outcome }}
           CHECK_SOURCE: ${{ steps.source.outcome }}
           CHECK_NODE: ${{ steps.node.outcome }}
+          CHECK_BROWSER: ${{ steps.browser.outcome }}
+          CHECK_BIOMASK_ASSETS: ${{ steps.biomask_assets.outcome }}
           CHECK_LINT: ${{ steps.lint.outcome }}
           CHECK_TYPECHECK: ${{ steps.typecheck.outcome }}
           CHECK_BUILD: ${{ steps.build.outcome }}
@@ -837,12 +873,12 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs'; import assert from 'node:assert/strict'; import {execFileSync} from 'node:child_process';
           const directory='outputs/qa-bible-final-20261203';fs.mkdirSync(directory,{recursive:true});
-          const groups={install:['INSTALL'],assets:['ASSETS','CUSTOM_ASSETS','DLC_PREPARE','PREY_RUNTIME'],source:['SOURCE'],node:['NODE'],lint:['LINT'],typecheck:['TYPECHECK'],build:['BUILD'],freeze:['FREEZE'],dev:['DEV'],warp:['WARP'],orbital:['ORBITAL'],dlc:['DLC','GUARDS'],desktop:['DESKTOP'],final_freeze:['FINAL_FREEZE']};
+          const groups={install:['INSTALL'],assets:['ASSETS','CUSTOM_ASSETS','BIOMASK_ASSETS','DLC_PREPARE','PREY_RUNTIME'],source:['SOURCE'],node:['BROWSER','NODE'],lint:['LINT'],typecheck:['TYPECHECK'],build:['BUILD'],freeze:['FREEZE'],dev:['DEV'],warp:['WARP'],orbital:['ORBITAL'],dlc:['DLC','GUARDS'],desktop:['DESKTOP'],final_freeze:['FINAL_FREEZE']};
           const scopes={
            install:'Locked npm dependency installation without lifecycle scripts; no gameplay or art approval.',
-           assets:'Exact official runtime, declared scene fixtures and customization public/source-art Git bytes composed from the pinned historical manifest plus19source-tree diffs and27replacements; generated Prey pack, original sprite/prop checks and Badlands roles remain separately identified. No human or canonical art approval.',
+           assets:'Official runtime with833unchanged historical public pins and4explicit youngling replacements independently verified against original and current Git/SHA256 bytes; actual official V113 candidate generation plus strict readbacks before and after the customization and1393-view hydrations; declared scene fixtures and customization public/source-art Git bytes composed from the pinned historical manifest plus19source-tree diffs and27replacements; generated Prey pack, original sprite/prop checks, Badlands roles and1393declared biomask edition source views remain separately identified (technical byte admission only). No human or canonical art approval.',
            source:'Immutable source/app tree, installed Next guide and exact selected test/lint inputs.',
-           node:'Actual selected Node suites for rules, save compatibility and added/changed assertions; source/static assertions are not browser interactions.',
+           node:'Actual selected Node suites for rules, save compatibility and added/changed assertions, including the Trois Cendres chronicle contract replay browser case with Chrome installed before Node. Source/static assertions remain distinct from that actual browser case.',
            lint:'Existing ESLint rules on changed maintained TypeScript and MJS files; no gameplay claim.',
            typecheck:'Next route generation and whole current application TypeScript; no browser or art claim.',
            build:'Real Next production build without local visual-QA flags; no completed mission claim.',
@@ -872,19 +908,112 @@ jobs:
           execFileSync(process.execPath,args,{stdio:'inherit'});
           execFileSync(process.execPath,[...args,'--check'],{stdio:'inherit'});
           NODE
+      - name: Create lossless DEFLATE copies without changing original generated workbooks
+        id: publishable_workbooks
+        if: always() && steps.workbooks.outcome == 'success'
+        run: |
+          python3 - <<'PY'
+          import binascii,hashlib,json,os,re,stat,zipfile
+          from pathlib import Path,PurePosixPath
+          from xml.etree import ElementTree as ET
+          base=Path('outputs/qa-bible-final-20261203')
+          out=Path('outputs/publishable')
+          out.mkdir(parents=True,exist_ok=True)
+          assert out.is_dir() and not out.is_symlink() and out.resolve()==out.absolute()
+          source=os.environ['SOURCE_COMMIT']
+          assert re.fullmatch('[a-f0-9]{40}',source)
+          core=json.loads((base/'qualification.json').read_text())
+          result=json.loads((base/'workbook-result.json').read_text())
+          assert core['status']=='PASS' and result['status']=='PASS'
+          assert core['sourceCommit']==result['sourceCommit']==source
+          assert core['sourceAppTree']==result['sourceAppTree']
+          def digest(raw):
+           return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'gitBlob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()}
+          def safe_name(name):
+           p=PurePosixPath(name)
+           return bool(name) and not p.is_absolute() and '\\' not in name and '\0' not in name and all(x not in ('','.','..') for x in name.split('/'))
+          def regular(path):
+           assert path.is_file() and not path.is_symlink(),'Nonregular generated workbook input'
+           assert path.resolve()==path.absolute(),'Symlinked generated workbook input'
+           return path.read_bytes()
+          rows=[]
+          for filename in ('INVENTAIRE_BIBLE_20261203.xlsx','YAUTJA_LOTS_P0_P3_LOT20_20261121.xlsx'):
+           original=base/filename
+           target=out/filename
+           before=regular(original)
+           assert 0<len(before)<=16*1024*1024
+           pin=next(row for row in result['entries'] if row['path']==filename)
+           assert digest(before)=={key:pin[key] for key in ('bytes','sha256','gitBlob')}
+           entries=[]
+           with zipfile.ZipFile(original) as old:
+            infos=old.infolist()
+            names=old.namelist()
+            assert 0<len(infos)<=256 and len(names)==len(set(names))
+            assert sum(info.file_size for info in infos)<=64*1024*1024
+            assert all(info.file_size<=16*1024*1024 and info.compress_type==zipfile.ZIP_STORED and not(info.flag_bits&1) for info in infos)
+            assert old.testzip() is None
+            with zipfile.ZipFile(target,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as new:
+             new.comment=old.comment
+             for info in infos:
+              assert safe_name(info.filename) and not info.is_dir()
+              assert info.compress_type==zipfile.ZIP_STORED and not(info.flag_bits&1)
+              assert info.file_size<=16*1024*1024
+              mode=info.external_attr>>16
+              assert stat.S_IFMT(mode) in (0,stat.S_IFREG)
+              raw=old.read(info)
+              assert len(raw)==info.file_size
+              assert (binascii.crc32(raw)&0xffffffff)==info.CRC
+              xml=info.filename.endswith(('.xml','.rels'))
+              assert xml,'Unexpected non-XML OOXML entry'
+              if xml:
+               text=raw.decode('utf-8')
+               assert '<!DOCTYPE' not in text.upper() and '<!ENTITY' not in text.upper()
+               ET.fromstring(text)
+              copied=zipfile.ZipInfo(info.filename,info.date_time)
+              copied.create_system=info.create_system
+              copied.external_attr=info.external_attr
+              copied.internal_attr=info.internal_attr
+              copied.extra=info.extra
+              copied.comment=info.comment
+              new.writestr(copied,raw,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+              entries.append({'name':info.filename,'bytes':len(raw),'crc32':format(info.CRC,'08x'),'sha256':hashlib.sha256(raw).hexdigest(),'xmlParsed':xml})
+            with zipfile.ZipFile(target) as copied:
+             assert copied.namelist()==names and copied.testzip() is None
+             for info in infos:
+              actual=copied.getinfo(info.filename)
+              assert actual.compress_type==zipfile.ZIP_DEFLATED
+              assert actual.file_size==info.file_size and actual.CRC==info.CRC
+              assert copied.read(info.filename)==old.read(info.filename)
+           after=regular(target)
+           assert 0<len(after)<=2*1024*1024
+           assert regular(original)==before,'Original generated workbook changed'
+           rows.append({'original':{'path':original.as_posix(),**digest(before)},'copy':{'path':target.as_posix(),**digest(after)},'entries':entries,'entryNamesAndOrderEqual':True,'allEntryPayloadsAndCRCEqual':True,'originalContainerUnchanged':True})
+          prey=Path('outputs/qa-bible-prey-runtime-20261203/manifest.json')
+          prey_bytes=regular(prey)
+          prey_data=json.loads(prey_bytes)
+          assert prey_data['sourceCommit']==source
+          prey_copy=out/'prey-runtime-manifest.json'
+          with prey_copy.open('xb') as handle: handle.write(prey_bytes)
+          assert regular(prey_copy)==prey_bytes
+          receipt={'schema':'yautja.bible-publishable-workbooks.v1','status':'PASS','sourceCommit':source,'sourceAppTree':core['sourceAppTree'],'entries':rows,'preyRuntimeMetadata':{'originalPath':prey.as_posix(),'copyPath':prey_copy.as_posix(),**digest(prey_bytes)},'scope':'Lossless OOXML container recompression only. Original CI-generated ZIP_STORED XLSX files and original qualification/readback receipts remain unchanged. DEFLATED copies have their own distinct container digests; every member name, payload, CRC and XML parse is checked. No desktop Office, human art or canonical approval.'}
+          with (out/'compression-result.json').open('x',encoding='utf-8') as handle: handle.write(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n')
+          print(json.dumps({'status':'PASS','sourceCommit':source,'copies':len(rows),'originalBytes':sum(row['original']['bytes'] for row in rows),'deflatedBytes':sum(row['copy']['bytes'] for row in rows),'scope':'Equal OOXML entries, distinct container hashes; originals preserved.'}))
+          PY
       - name: Require actual core and workbook success together
         id: final_summary
         if: always()
         env:
           WORKBOOK_OUTCOME: ${{ steps.workbooks.outcome }}
+          COMPRESSION_OUTCOME: ${{ steps.publishable_workbooks.outcome }}
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs'; import assert from 'node:assert/strict'; import {createHash} from 'node:crypto';
           const directory='outputs/qa-bible-final-20261203';
           const read=name=>{try{return JSON.parse(fs.readFileSync(directory+'/'+name,'utf8'));}catch{return null;}};
           const core=read('qualification.json'),workbooks=read('workbook-result.json');
-          const status=core?.status==='PASS'&&workbooks?.status==='PASS'&&process.env.WORKBOOK_OUTCOME==='success'?'PASS':'FAIL';
-          const value={schema:'yautja.bible-final-summary.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:core?.sourceAppTree??null,status,runURL:'https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID,coreQualification:{path:'qualification.json',status:core?.status??'MISSING',sha256:core?createHash('sha256').update(fs.readFileSync(directory+'/qualification.json')).digest('hex'):null},workbookResult:{path:'workbook-result.json',status:workbooks?.status??'MISSING',outcome:process.env.WORKBOOK_OUTCOME},scope:'Final result only when the actual core commands and evidence-backed workbook export/readback both pass. Historical partial requirements and all human/canonical limits remain unchanged.'};
+          const compression=(()=>{try{return JSON.parse(fs.readFileSync('outputs/publishable/compression-result.json','utf8'));}catch{return null;}})();
+          const status=core?.status==='PASS'&&workbooks?.status==='PASS'&&process.env.WORKBOOK_OUTCOME==='success'&&compression?.status==='PASS'&&compression?.sourceCommit===process.env.SOURCE_COMMIT&&compression?.sourceAppTree===core?.sourceAppTree&&process.env.COMPRESSION_OUTCOME==='success'?'PASS':'FAIL';
+          const value={schema:'yautja.bible-final-summary.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:core?.sourceAppTree??null,status,runURL:'https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID,coreQualification:{path:'qualification.json',status:core?.status??'MISSING',sha256:core?createHash('sha256').update(fs.readFileSync(directory+'/qualification.json')).digest('hex'):null},workbookResult:{path:'workbook-result.json',status:workbooks?.status??'MISSING',outcome:process.env.WORKBOOK_OUTCOME},publishableWorkbooks:{path:'../publishable/compression-result.json',status:compression?.status??'MISSING',outcome:process.env.COMPRESSION_OUTCOME,scope:'Verified equal OOXML payloads; distinct container hashes; original generated containers preserved.'},scope:'Final result only when the actual core commands and evidence-backed workbook export/readback both pass and lossless DEFLATED delivery copies are verified. Historical partial requirements and all human/canonical limits remain unchanged.'};
           fs.mkdirSync(directory,{recursive:true});fs.writeFileSync(directory+'/final-summary.json',JSON.stringify(value,null,2)+'\n');console.log(JSON.stringify(value));assert.equal(status,'PASS');
           NODE
       - name: Preserve reports and captures even on failure
@@ -894,6 +1023,8 @@ jobs:
           name: bible-native-20261203
           path: |
             outputs/qa-bible-final-20261203/
+            outputs/publishable/
+            outputs/qa-biomask-edition-inputs-20261203/
             outputs/qa-bible-dev-20261203/
             outputs/qa-dev-exercises/
             outputs/qa-warp-replay-contracts-20261203/
@@ -910,66 +1041,175 @@ jobs:
           path: outputs/qa-bible-prey-runtime-20261203/
           if-no-files-found: error
           retention-days: 30
-  publish-evidence:
+  transport-proofs:
     needs: verify-native
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     permissions:
-      contents: write
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [core, workbooks, provenance, gameplay]
     steps:
-      - name: Download only this run's bounded evidence
+      - name: Download only the standard artifact from this run
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: bible-native-20261203
           path: evidence
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - name: Publish readable native evidence in a new branch, without application files
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CORE_CONCLUSION: ${{ needs.verify-native.result }}
+      - name: Transport selected exact proof bytes as bounded read-only log records
         run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          import path from 'node:path';
-          import assert from 'node:assert/strict';
-          const base=path.resolve('evidence'),files=[];
-          function walk(directory){for(const entry of fs.readdirSync(directory,{withFileTypes:true})){
-            const file=path.join(directory,entry.name);assert(!entry.isSymbolicLink(),'No evidence symlinks');
-            if(entry.isDirectory())walk(file);else{assert(entry.isFile());files.push(file);}
-          }}
-          walk(base);assert(files.length>0&&files.length<=500);
-          const allowed=new Set(['qa-bible-final-20261203','qa-bible-dev-20261203','qa-warp-replay-contracts-20261203','qa-orbital-signals-v175','qa-mausoleum-dlc-20261203','qa-dev-exercises','qa-dev-travel','qa-asset-raccords-20261120']);
-          let total=0;
-          const entries=files.map(file=>{
-            const relative=path.relative(base,file).split(path.sep).join('/');
-            assert(!relative.startsWith('../')&&allowed.has(relative.split('/')[0]),relative);
-            assert(/\.(png|json|txt|mjs|log|csv|xlsx)$/.test(relative),relative);
-            const bytes=fs.readFileSync(file);assert(bytes.length<=15*1024*1024);total+=bytes.length;
-            return {path:'outputs/'+relative,bytes};
-          });assert(total<=128*1024*1024);
-          const repository='darknigthmare/yautja-la-longue-chasse';
-          const request=async(endpoint,body)=>{
-            const response=await fetch('https://api.github.com/repos/'+repository+'/'+endpoint,{method:'POST',
-              headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},
-              body:JSON.stringify(body)});
-            const value=await response.json();if(!response.ok)throw new Error(endpoint+' '+response.status+' '+value.message);return value;
-          };
-          const tree=[];
-          for(const entry of entries){
-            const blob=await request('git/blobs',{encoding:'base64',content:entry.bytes.toString('base64')});
-            tree.push({path:entry.path,mode:'100644',type:'blob',sha:blob.sha});
-          }
-          // Keep the new evidence branch excluded from automatic Vercel deployments.
-          const config=await request('git/blobs',{encoding:'utf-8',content:JSON.stringify({git:{deploymentEnabled:{'codex/bible-evidence-*':false}}})+'\n'});
-          tree.push({path:'vercel.json',mode:'100644',type:'blob',sha:config.sha});
-          const receipt=await request('git/blobs',{encoding:'utf-8',content:JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,qualificationConclusion:process.env.CORE_CONCLUSION,files:entries.length,bytes:total,scope:'Evidence only; each report keeps its actual pass/failure and limitations.'},null,2)+'\n'});
-          tree.push({path:'outputs/qa-bible-final-20261203/published-evidence.json',mode:'100644',type:'blob',sha:receipt.sha});
-          const created=await request('git/trees',{tree});
-          const commit=await request('git/commits',{tree:created.sha,parents:['d86e9e3cb0443d98c01d964f3f718c9b3963025e'],message:'Conserver les preuves de reprise de Bible du run '+process.env.GITHUB_RUN_ID});
-          const branch='codex/bible-evidence-'+process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
-          await request('git/refs',{ref:'refs/heads/'+branch,sha:commit.sha});
-          console.log(JSON.stringify({branch,commit:commit.sha,sourceCommit:process.env.SOURCE_COMMIT,files:entries.length,coreConclusion:process.env.CORE_CONCLUSION}));
-          NODE
+          python3 - '${{ matrix.group }}' <<'PY'
+          import base64,binascii,hashlib,io,json,os,re,stat,sys,zipfile
+          from pathlib import Path,PurePosixPath
+          from xml.etree import ElementTree as ET
+          GROUPS={"core":["qa-bible-final-20261203/qualification.json","qa-bible-final-20261203/final-summary.json","qa-bible-final-20261203/source.json","qa-bible-final-20261203/node-result.json","qa-bible-final-20261203/workbook-result.json","qa-bible-final-20261203/opt-in-guards.json","publishable/compression-result.json","publishable/prey-runtime-manifest.json"],"workbooks":["publishable/INVENTAIRE_BIBLE_20261203.xlsx","publishable/YAUTJA_LOTS_P0_P3_LOT20_20261121.xlsx","qa-bible-final-20261203/INVENTAIRE_BIBLE_20261203.json","qa-bible-final-20261203/YAUTJA_LOTS_P0_P3_LOT20_20261121.json","qa-bible-final-20261203/inputs/INVENTAIRE_BIBLE_20261203.source.json","qa-bible-final-20261203/inputs/YAUTJA_LOTS_P0_P3_LOT20_20261121.source.json","qa-bible-final-20261203/inputs/INVENTAIRE_BIBLE_20261127.historical.json","qa-bible-final-20261203/inputs/qualification.source.json"],"provenance":["qa-asset-raccords-20261120/runtime-inputs.candidate.json","qa-asset-raccords-20261120/runtime-generator-receipt.json","qa-bible-final-20261203/runtime-materialization.json","qa-bible-final-20261203/runtime-inputs.json","qa-bible-final-20261203/native-assets.json","qa-bible-final-20261203/customization-inputs.json","qa-biomask-edition-inputs-20261203/manifest.json"],"gameplay":["qa-bible-dev-20261203/report.json","qa-warp-replay-contracts-20261203/report.json","qa-orbital-signals-v175/report.json","qa-mausoleum-dlc-20261203/report.json","qa-dev-exercises/report.json","qa-bible-dev-20261203/desktop-1440-reference-parts-catalogue.png","qa-bible-dev-20261203/touch-390-reference-parts-catalogue.png","qa-bible-dev-20261203/touch-320-reference-parts-catalogue.png"]}
+          group=sys.argv[1]
+          assert group in GROUPS
+          download=Path('evidence')
+          assert download.is_dir() and not download.is_symlink()
+          root=download.resolve(strict=True)
+          source=os.environ['SOURCE_COMMIT']
+          assert re.fullmatch('[a-f0-9]{40}',source)
+          B64_CHUNK=32768
+          MAX_FILE=3*1024*1024
+          MAX_RAW=5*1024*1024
+          MAX_PAYLOAD=7*1024*1024
+          # Fixed file names only. No shell, subprocess, import, eval, or code from the artifact is executed.
+          SENSITIVE_KEYS={'token','session','storagestate','authorization','cookie','setcookie','accesstoken','refreshtoken','idtoken','password','passwd','clientsecret','apikey','privatekey','credentials'}
+          SECRET=re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:ghp_|github_pat_)[A-Za-z0-9_]{20,}|\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}|\bBearer\s+[A-Za-z0-9_.-]{24,}|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}')
+          def safe_json(value,depth=0):
+           assert depth<=48,'Metadata nesting limit'
+           if isinstance(value,dict):
+            for key,child in value.items():
+             normalized=re.sub('[^a-z0-9]','',key.lower())
+             assert normalized not in SENSITIVE_KEYS,'Authentication metadata is outside this transport'
+             assert not('auth' in normalized and any(word in normalized for word in ('token','storage','session','cookie','secret','credential'))),'Authentication storage is outside this transport'
+             safe_json(child,depth+1)
+           elif isinstance(value,list):
+            for child in value: safe_json(child,depth+1)
+           elif isinstance(value,str):
+            assert not SECRET.search(value),'Credential-shaped metadata is outside this transport'
+          def read_fixed(relative):
+           assert isinstance(relative,str) and re.fullmatch('[A-Za-z0-9._/-]+',relative)
+           assert not PurePosixPath(relative).is_absolute() and all(part not in ('','.','..') for part in relative.split('/'))
+           current=root
+           for part in relative.split('/'):
+            current=current/part
+            if current.is_symlink(): raise AssertionError('Artifact symlinks are refused')
+           try: info=current.lstat()
+           except FileNotFoundError: return None
+           assert stat.S_ISREG(info.st_mode) and info.st_size<=MAX_FILE,'Artifact file size/type limit'
+           assert current.resolve().is_relative_to(root),'Artifact path escapes download root'
+           raw=current.read_bytes()
+           assert len(raw)==info.st_size
+           return raw
+          def validate(relative,raw):
+           if relative.endswith('.json'):
+            safe_json(json.loads(raw.decode('utf-8')))
+           elif relative.endswith('.png'):
+            assert raw[:8]==b'\x89PNG\r\n\x1a\n' and raw[12:16]==b'IHDR' and len(raw)>=33,'Expected native PNG'
+            width=int.from_bytes(raw[16:20],'big');height=int.from_bytes(raw[20:24],'big')
+            assert 0<width<=16384 and 0<height<=32768 and width*height<=100000000,'PNG bounds'
+            offset=8;types=[];ended=False
+            allowed={b'IHDR':13,b'IEND':0,b'sRGB':1,b'gAMA':4,b'cHRM':32,b'pHYs':9}
+            while offset<len(raw):
+             assert offset+12<=len(raw)
+             length=int.from_bytes(raw[offset:offset+4],'big')
+             kind=raw[offset+4:offset+8]
+             assert kind==b'IDAT' or kind in allowed,'Unexpected PNG metadata chunk'
+             if kind in allowed: assert length==allowed[kind]
+             assert offset+12+length<=len(raw)
+             payload=raw[offset+8:offset+8+length]
+             assert (binascii.crc32(kind+payload)&0xffffffff)==int.from_bytes(raw[offset+8+length:offset+12+length],'big')
+             types.append(kind);offset+=12+length
+             if kind==b'IEND':
+              assert offset==len(raw),'Bytes after PNG IEND are refused'
+              ended=True;break
+            assert ended and types[0]==b'IHDR' and types.count(b'IHDR')==1 and b'IDAT' in types
+           elif relative.endswith('.xlsx'):
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+             infos=z.infolist()
+             assert 0<len(infos)<=256 and len(z.namelist())==len(set(z.namelist()))
+             assert sum(info.file_size for info in infos)<=64*1024*1024
+             assert all(info.file_size<=16*1024*1024 and not(info.flag_bits&1) and info.compress_type==zipfile.ZIP_DEFLATED for info in infos)
+             assert z.testzip() is None
+             for info in infos:
+              assert not(info.flag_bits&1) and info.compress_type==zipfile.ZIP_DEFLATED
+              assert info.file_size<=16*1024*1024 and info.filename.endswith(('.xml','.rels'))
+              assert not PurePosixPath(info.filename).is_absolute() and '\\' not in info.filename and all(part not in ('','.','..') for part in info.filename.split('/'))
+              assert stat.S_IFMT(info.external_attr>>16) in (0,stat.S_IFREG)
+              member=z.read(info)
+              text=member.decode('utf-8')
+              assert '<!DOCTYPE' not in text.upper() and '<!ENTITY' not in text.upper()
+              assert not SECRET.search(text),'Credential-shaped workbook data is outside this transport'
+              ET.fromstring(text)
+           else: raise AssertionError('Only selected JSON, PNG and recompressed XLSX can be transported')
+          # Qualification identity is inspected as data. It is not executed and FAIL reports remain FAIL.
+          core_raw=read_fixed('qa-bible-final-20261203/qualification.json')
+          assert core_raw is not None,'No core qualification receipt'
+          core=json.loads(core_raw.decode('utf-8'));safe_json(core)
+          assert core['schema']=='yautja.bible-integration-qualification.v1'
+          assert core['status'] in ('PASS','FAIL')
+          assert core['sourceCommit']==source
+          assert core['runId']==int(os.environ['GITHUB_RUN_ID']) and 1<=core['attempt']<=int(os.environ['GITHUB_RUN_ATTEMPT'])
+          assert re.fullmatch('[a-f0-9]{40}',core['sourceAppTree'])
+          final_raw=read_fixed('qa-bible-final-20261203/final-summary.json')
+          final=json.loads(final_raw.decode('utf-8')) if final_raw is not None else None
+          if final is not None:
+           safe_json(final)
+           assert final['sourceCommit']==source and final['sourceAppTree']==core['sourceAppTree']
+          final_status=final.get('status','MISSING') if final else 'MISSING'
+          expected={}
+          workbook_raw=read_fixed('qa-bible-final-20261203/workbook-result.json')
+          if workbook_raw is not None:
+           workbook=json.loads(workbook_raw.decode('utf-8'));safe_json(workbook)
+           assert workbook['sourceCommit']==source and workbook['sourceAppTree']==core['sourceAppTree']
+           for pin in workbook.get('entries',[]):
+            expected['qa-bible-final-20261203/'+pin['path']]=pin
+          compression_raw=read_fixed('publishable/compression-result.json')
+          if compression_raw is not None:
+           compression=json.loads(compression_raw.decode('utf-8'));safe_json(compression)
+           assert compression['sourceCommit']==source and compression['sourceAppTree']==core['sourceAppTree']
+           for pin in compression.get('entries',[]):
+            expected[pin['copy']['path'].removeprefix('outputs/')]=pin['copy']
+          generator_raw=read_fixed('qa-asset-raccords-20261120/runtime-generator-receipt.json')
+          if generator_raw is not None:
+           generator=json.loads(generator_raw.decode('utf-8'));safe_json(generator)
+           assert generator['sourceCommit']==source
+           expected[generator['path'].removeprefix('outputs/')]=generator
+          rows=[];missing=[];raw_total=0
+          for relative in GROUPS[group]:
+           raw=read_fixed(relative)
+           if raw is None:
+            missing.append('outputs/'+relative);continue
+           validate(relative,raw)
+           raw_total+=len(raw)
+           assert raw_total<=MAX_RAW,'Transport group raw-data budget exceeded; use the retained Actions artifact'
+           encoded=base64.b64encode(raw).decode('ascii')
+           row={'path':'outputs/'+relative,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'gitBlob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),'base64Characters':len(encoded),'parts':(len(encoded)+B64_CHUNK-1)//B64_CHUNK}
+           if relative in expected:
+            assert all(row[key]==expected[relative][key] for key in ('bytes','sha256','gitBlob')),'Transport bytes differ from their verification receipt'
+           rows.append((row,encoded))
+          assert rows,'No selected proof files exist'
+          if final_status=='PASS': assert not missing,'Qualified delivery is missing selected proofs'
+          manifest={'schema':'yautja.bible-readonly-log-transport.v1','group':group,'sourceCommit':source,'sourceAppTree':core['sourceAppTree'],'qualificationStatus':core['status'],'finalSummaryStatus':final_status,'runId':os.environ['GITHUB_RUN_ID'],'qualificationAttempt':core['attempt'],'transportAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'status':'COMPLETE' if not missing else 'DIAGNOSTIC_INCOMPLETE','rawBytes':raw_total,'base64ChunkCharacters':B64_CHUNK,'missing':missing,'files':[row for row,_ in rows],'scope':'Read-only exact-byte transport of the explicit selected generated proof files. This is not a new qualification, repository publication, or execution of downloaded content. All other files remain only in the standard Actions artifact.'}
+          def line(prefix,value): return prefix+' '+json.dumps(value,separators=(',',':'),ensure_ascii=True)
+          begin=line('BIBLE_TRANSFER_BEGIN',manifest)
+          finish=line('BIBLE_TRANSFER_END',{'group':group,'files':len(rows),'rawBytes':raw_total,'missing':len(missing)})
+          # Compute the complete output length before printing any file body.
+          payload=len(begin.encode())+len(finish.encode())+2
+          for row,encoded in rows:
+           for index,start in enumerate(range(0,len(encoded),B64_CHUNK),1):
+            value={**row,'part':index,'data':encoded[start:start+B64_CHUNK]}
+            payload+=len(line('BIBLE_TRANSFER_PART',value).encode())+1
+          assert payload<=MAX_PAYLOAD,'Log payload budget exceeded; no file bodies emitted'
+          print(begin)
+          for row,encoded in rows:
+           for index,start in enumerate(range(0,len(encoded),B64_CHUNK),1):
+            print(line('BIBLE_TRANSFER_PART',{**row,'part':index,'data':encoded[start:start+B64_CHUNK]}))
+          print(finish)
+          
+          PY

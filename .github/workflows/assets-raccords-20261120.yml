@@ -6,6 +6,9 @@ on:
     paths:
       - 'app/game/**'
       - 'scripts/materialize-asset-raccords-20261120.mjs'
+      - 'scripts/materialize-bible-runtime-20261203.mjs'
+      - 'production/RUNTIME_REPLACEMENTS_20261203.json'
+      - 'tests/runtime-replacements-20261203.test.mjs'
       - 'scripts/qa-asset-raccords-browser-20261120.mjs'
       - 'scripts/qa-environment-prop-raccords-20261120.mjs'
       - 'tests/*raccords*20261120*'
@@ -57,12 +60,14 @@ jobs:
             /.github/workflows/
             /docs/
             /public/**/manifest.json
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Materialize exact official paths and preserve historical public bytes
-        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
+        run: node scripts/materialize-bible-runtime-20261203.mjs
       - name: Install the unchanged dependency lock without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Generate the candidate only through the official V113 program
@@ -78,7 +83,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: asset-raccords-runtime-${{ github.event.pull_request.head.sha || github.sha }}
-          path: outputs/qa-asset-raccords-20261120/
+          path: |
+            outputs/qa-asset-raccords-20261120/
+            outputs/qa-bible-final-20261203/runtime-materialization.json
           if-no-files-found: error
           retention-days: 30
       - name: Require the committed current inventory to match the official generator
@@ -115,12 +122,14 @@ jobs:
             /.github/workflows/
             /docs/
             /public/**/manifest.json
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Materialize exact official current inputs
-        run: node scripts/materialize-asset-raccords-20261120.mjs runtime
+        run: node scripts/materialize-bible-runtime-20261203.mjs
       - name: Install the unchanged dependency lock without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Materialize only available V19 pairs and native adjacent-suite imagery
@@ -157,6 +166,7 @@ jobs:
         run: |
           set -o pipefail
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/runtime-replacements-20261203.test.mjs \
             tests/homeworld-player-equipment-raccords-20261120.test.mjs \
             tests/environment-prop-raccords-20261120.test.mjs \
             tests/environment-prop-registry-v19.test.mjs \
@@ -196,5 +206,6 @@ jobs:
           path: |
             outputs/qa-asset-raccords-20261120/
             outputs/qa-environment-prop-raccords-20261120/
+            outputs/qa-bible-final-20261203/runtime-materialization.json
           if-no-files-found: error
           retention-days: 30

@@ -34,6 +34,7 @@ jobs:
             /*
             !/*/
             /app/
+            /content/the-pit/les-masques-brises/
             /lib/
             /types/
             /scripts/
@@ -53,8 +54,10 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Verify pinned assets and regenerate the current audio inventory in memory
-        run: node scripts/include-p0p1-ci-inputs-20261109.mjs --include --current-audio
+      - name: Verify current input evidence remains distinct from historical pins
+        run: node --test tests/p0p1-current-inputs-20261203.test.mjs
+      - name: Verify exact current Git inputs and regenerate the current audio inventory in memory
+        run: node scripts/include-p0p1-ci-inputs-20261109.mjs --include --current-audio --current-inputs
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run actual domain, SSR, save and compatibility cases

@@ -22,7 +22,24 @@
     "artPreviewMetadata": "90412ac64b428b0a16e2de0eb6304ceb3c98c7ea",
     "warpBrowserPublicAssets": "754df399a5f534174d153ebf20883248485bd059",
     "gauntletPublicCss": "aaba6419032bb249ca2c79482506d8d950f531b7",
-    "arrivalRigHeadFixtures": "1293ee9b210f10dcd4e19354274be3b3bef297b0"
+    "arrivalRigHeadFixtures": "1293ee9b210f10dcd4e19354274be3b3bef297b0",
+    "c3CustomAndHooks": "2578443b27da595bb153e1f94a98ead7ea114414",
+    "c3ValidWarpAndRuntimeFixtures": "b1a379617a514b2bb2f1e609354ff8e1deac70ea",
+    "c3HistoricalMaskInputs": "2520aaeb8edc9378b2b825eca19262f520f8e62c",
+    "c3RuntimeComposite": "f89fb7bf0d9f4db2f02a4a3164d25db5077978a8",
+    "c3RuntimeRegister": "135810d92ceeed2d90e391c34f9f37ab7bbefbd5",
+    "c3OrbitalLayout": "65e2e87f947d9a984d041fd032ae2ba92209b8e8",
+    "c3MausoleumRestoration": "9623179a4b523256bd7f29d00c73a7751fe9b914",
+    "c3DevPortalAndImages": "bbf2d1d745e1c3b3c05584b42735a6553b84a81b",
+    "c3BiomaskInputs": "1f4828a7e544b14e94f78187d16b313a7f2bd171",
+    "c3WarpRecipe": "87dfcdc827d96c8d47cb50bca9c7508cf5495366",
+    "c3NativeLoaderAudit": "08ddecd1e97f5fbf766c5760401039d9aa0cb7a5",
+    "c3ArrivalReadability": "0db25e85e05317906d7004174db9221188a8be61",
+    "c3bMedicalAndBrowserInputs": "db25446d9aea79279d2c0d9f0fa969a8a5da6858",
+    "c3bHistoricalArtDocuments": "59dd9b869aa71ab1f10826315ff7de3f3c2e0076",
+    "c3bHatchContract": "472d8c605abfc39df32ab71987c9667045b22b01",
+    "c3bHistoricalContexts": "2543bac41b54c4f0ab86fe70e76f87f6bfb07c24",
+    "c3bHuntFixtureScopes": "df7ee0e0a0b528c79c98a32ce24eb7132e880635"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -30,7 +47,9 @@
     "mausoleum": "DLC adapter plus the V213 Tracker artwork and composed Prey instructions.",
     "historicalWorkbook": "Restore the main20261127 XLSX unchanged; new20261203 workbook generated from the exact qualified source.",
     "browserPublicUrls": "Keep authored public /game URLs and serve exact Git bytes in isolated browser harnesses. Declare the two actual CSS WebP and two rig-head input leaves; preserve strict decode, image-missing and all scenario assertions.",
-    "dlcEvidenceIdentity": "QUALIFICATION_SOURCE_SHA is explicitly bound to the immutable source checkout, distinct from the temporary CI head."
+    "dlcEvidenceIdentity": "QUALIFICATION_SOURCE_SHA is explicitly bound to the immutable source checkout, distinct from the temporary CI head.",
+    "medicalFormation": "Move the medical return-control point into the clear foreground lane, retain separated flank arrivals, and do not collapse blocked followers onto the leader. Exact earlier at-medical/reported coordinate envelopes remain valid on read only; a new confirmation uses the current point and separated feet.",
+    "fixtureAssetScope": "The procedural V112 controls fixture has the native empty effect bank contract and verifies any resource errors, but does not impose or claim artwork presence. Mounted native lifecycle controls preload the exact registered source bytes and wait on their own runtime readiness rather than the entire page-load network."
   },
   "art": {
     "references": [
@@ -82,7 +101,7 @@
     "canonCertified": false,
     "windowsExecutableTested": false
   },
-  "scope": "All sources and native study bytes are composed on an isolated branch. The final candidate requires its own fourteen actual qualification groups; no prior successful execution is inherited.",
+  "scope": "C3b is a new immutable candidate awaiting its own executed read-only qualification. Earlier individual successes, historical certificates, screenshots rejected at completion, and alpha HOLD receipts are preserved with their original attribution.",
   "preflight": {
     "run": 47074803692,
     "sourceCommit": "1f220d8530a24fdec6d4a865193ffa5a74d31211",
@@ -134,6 +153,48 @@
       "sourceCommit": "950954546e35ceb9db99a65c6fa4cdb46f4bc10f",
       "status": "FAIL_PRESERVED",
       "reason": "Existing arrival spatial sparse assets omitted classic-reference/classic-legacy-clan rig heads; strict image decoding refused them."
+    },
+    {
+      "run": 47087923531,
+      "sourceCommit": "d241fdea80dbc7bc92bf90fadd15693235d4221a",
+      "sourceAppTree": "0fcda0c9eb77d7dd089219937d8760f9767ba57c",
+      "evidenceCommit": "96f585e8a871798d216f60bd86a75a3381db07db",
+      "status": "FAIL_PRESERVED",
+      "node": {
+        "tests": 751,
+        "passed": 739,
+        "failed": 11,
+        "skipped": 1
+      },
+      "skippedCase": "tests/trois-cendres-contracts.test.mjs:57; Chromium unavailable before Node in that attempt.",
+      "scope": "Candidate C2 failed. Actual source, image, typecheck, desktop/Next build, runtime freezes and fixture route guards remain recorded individually; none qualifies C3."
     }
-  ]
+  ],
+  "candidate": "C3b",
+  "qualificationTemplateBlob": "1e6b1c2f6cb785e5231acd010ab410b5f6fccd8b",
+  "arrivalReadability": {
+    "historicalVisualEndMs": 62000,
+    "finalHoldMs": 750,
+    "currentNaturalCompletionMs": 62750,
+    "livePhotoTargetMs": 61750,
+    "legacyTerminalNatural62000Supported": true,
+    "trajectoriesRescaled": false,
+    "previousRejectedCapturesReattributed": false,
+    "scope": "One readable second with the complete formation; exact legacy terminal receipts remain supported. New active runs cannot complete naturally at the historical endpoint."
+  },
+  "historicalReplay": {
+    "scope": "Historical certificates and workbooks remain unchanged. V94 historical replay failures at C2 begin with documentation/dependency pins already present on main843c; faithful isolated historical contexts are handled separately, never presented as current runtime qualification.",
+    "gateCurrentSnapshot": "Actual C3 candidate snapshot must be generated and read back, then its exact blob may update the current snapshot in packaging C4; the original strict check remains."
+  },
+  "ciPermissions": {
+    "repository": "read-only",
+    "artifactDestination": "Standard GitHub Actions artifacts and bounded selected read-only log records",
+    "gitIntegration": "Reviewed deliverables are committed through the user's GitHub connector, not a workflow repository-write token.",
+    "previousPublisherProposal": {
+      "templateBlob": "f592d4e0cf0ff89a218436af09b1ba4ee0d777f1",
+      "status": "REJECTED_BEFORE_INSTALLATION",
+      "reason": "Automatic approval review required removing the repository-write PR publisher."
+    },
+    "workbookTransport": "Original qualified ZIP_STORED files remain unchanged. DEFLATED delivery copies require equality of every OOXML payload, entry name and CRC, plus a separate digest receipt; they are not relabeled as original container bytes."
+  }
 }

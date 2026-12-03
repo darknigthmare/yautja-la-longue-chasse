@@ -202,7 +202,7 @@ test("le rendu de la mission et le passage au trophée consomment l’atlas adul
   game.enemies = [];
   game.cameraX = boss.x - 500;
   const adultHydra = {}, juvenile = {}, cells = [];
-  const assets = { adultHydra, enemyV8: { [boss.archetype]: juvenile }, enemyV4: {}, enemyV7: {}, enemyTrophies: {}, environmentProps: {}, hunterBodyParts: {}, hunterNetParts: {}, hunterArmor: {}, hunterWeapons: {}, hunterGear: {}, hunterGauntlet: {}, hunterPlasma: {}, hunterWristblades: {}, hunterTrophies: {}, iceRegionTextures: {}, expansionDeviceTextures: {} };
+  const assets = { huntEffectsV209: {}, campaignTrophies: {}, adultHydra, enemyV8: { [boss.archetype]: juvenile }, enemyV4: {}, enemyV7: {}, enemyTrophies: {}, environmentProps: {}, hunterBodyParts: {}, hunterNetParts: {}, hunterArmor: {}, hunterWeapons: {}, hunterGear: {}, hunterGauntlet: {}, hunterPlasma: {}, hunterWristblades: {}, hunterTrophies: {}, iceRegionTextures: {}, expansionDeviceTextures: {} };
   const surface = new Proxy({ globalAlpha: 1,
     createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }),
     measureText: () => ({ width: 20 }), drawImage(image, sx, sy) {

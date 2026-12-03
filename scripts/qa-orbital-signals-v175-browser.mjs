@@ -14,7 +14,7 @@ const report = {
   sourceAppTree: execFileSync("git", ["rev-parse", "HEAD:app"], { encoding: "utf8" }).trim(),
   admission: "Les réducteurs M021/M023 préparent la coque. Tous les trajets et gestes orbitaux sont ensuite joués dans le vrai GameClient.",
   scope: "Trois contextes Chromium : bureau et tactile émulé390/320. Aucun téléphone physique, combat spatial, abordage ou renouvellement à l’ellipse qualifié.",
-  checks: [], contexts: [], assetsRequested: [], httpErrors: [], requestFailures: [], abortedRequests: [], errors: [], passed: false, status: "PENDING",
+  checks: [], contexts: [], layouts: [], assetsRequested: [], httpErrors: [], requestFailures: [], abortedRequests: [], errors: [], passed: false, status: "PENDING",
 };
 const { GALAXY_NAVIGATION } = qa.load("app/game/galaxyNavigation.ts");
 const { GALAXY_SYSTEM_REGISTRY } = qa.load("app/game/galaxyRegistry.ts");
@@ -116,6 +116,26 @@ try {
       assert.equal((await read()).spaceRoutesV159?.currentSystemId ?? "system-oseris", systemId);
     }
     async function inspectLayout(signal) {
+      const geometry = await receipt(signal.id).evaluate(element => {
+        const rect = node => { const { x, y, width, height } = node.getBoundingClientRect(); return { x, y, width, height }; };
+        const ancestors = [];
+        for (let node = element; node && ancestors.length < 6; node = node.parentElement) {
+          const style = getComputedStyle(node);
+          ancestors.push({ tag: node.tagName, className: node.className, ...rect(node),
+            clientWidth: node.clientWidth, scrollWidth: node.scrollWidth, minWidth: style.minWidth, gridColumns: style.gridTemplateColumns });
+        }
+        return { receipt: rect(element), controls: [...element.querySelectorAll("button")].map(node => ({ text: node.textContent, ...rect(node) })),
+          ancestors, documentWidth: document.documentElement.scrollWidth, scrollX: window.scrollX };
+      });
+      const measured = { signalId: signal.id, viewport, ...geometry };
+      report.layouts.push(measured);
+      const inside = box => box.x >= -1 && box.x + box.width <= viewport.width + 1;
+      if (!inside(geometry.receipt) || geometry.controls.some(box => !inside(box) || box.height < 43)) {
+        const filename = viewport.width + "-layout-failure-" + signal.id + ".png";
+        await page.screenshot({ path: resolve(output, filename), animations: "disabled" });
+        measured.capture = filename;
+        trace.captures.push(filename);
+      }
       const box = await receipt(signal.id).boundingBox();
       assert.ok(box);
       assert(box.x >= -1 && box.x + box.width <= viewport.width + 1, signal.id + ": le dossier tient dans la largeur du viewport.");

@@ -15,16 +15,18 @@ const fresh = (overrides = {}) => arrival.createPlanetArrival({ ...input, ...ove
 const playing = (elapsedMs = 0) => ({ ...arrival.startPlanetArrival(fresh()), elapsedMs });
 const inspect = value => arrival.inspectPlanetArrival(value, ownerCreatedAt, input.runId);
 
-test('the eight continuous shots last exactly 62 seconds with no gap or overlap', () => {
+test('the eight continuous shots last 62.75 seconds with an unchanged montage and final hold', () => {
   assert.equal(arrival.PLANET_ARRIVAL_SHOTS.length, 8);
   assert.equal(arrival.PLANET_ARRIVAL_SHOTS[0].startMs, 0);
-  assert.equal(arrival.PLANET_ARRIVAL_SHOTS.at(-1).endMs, 62_000);
+  assert.equal(arrival.PLANET_ARRIVAL_SHOTS.at(-1).endMs, 62_750);
   let total = 0;
   for (const [index, shot] of arrival.PLANET_ARRIVAL_SHOTS.entries()) {
     if (index > 0) assert.equal(shot.startMs, arrival.PLANET_ARRIVAL_SHOTS[index - 1].endMs);
     total += shot.endMs - shot.startMs;
   }
-  assert.equal(total, 62_000);
+  assert.equal(total, 62_750);
+  assert.equal(arrival.PLANET_ARRIVAL_PRESENTATION_END_MS, 62_000);
+  assert.equal(arrival.PLANET_ARRIVAL_FINAL_HOLD_MS, 750);
 });
 
 test('each shot starts inclusively and yields to the next at its exact end', () => {
@@ -119,8 +121,8 @@ test('inspection rejects executable properties, custom prototypes and extra payl
 
 test('inspection bounds timeline and enforces consistent handoff receipts', () => {
   for (const changes of [
-    { elapsedMs: -1 }, { elapsedMs: NaN }, { elapsedMs: Infinity }, { elapsedMs: 62_001 },
-    { elapsedMs: 1 }, { status: 'playing', elapsedMs: 62_000 }, { status: 'paused', elapsedMs: 62_000 },
+    { elapsedMs: -1 }, { elapsedMs: NaN }, { elapsedMs: Infinity }, { elapsedMs: 62_751 },
+    { elapsedMs: 1 }, { status: 'playing', elapsedMs: 62_750 }, { status: 'paused', elapsedMs: 62_750 },
     { status: 'complete', completedBy: null }, { completedBy: 'skipped' },
     { status: 'handoff-pending', completedBy: 'natural', elapsedMs: 61_999 }, { status: 'other' },
   ]) assert.equal(inspect({ ...fresh(), ...changes }).status, 'invalid-save', JSON.stringify(changes));
@@ -172,9 +174,9 @@ test('reload restarts each current shot paused while retaining the exact run and
 });
 
 test('natural ending and skipping converge on one handoff state without a gameplay effect', () => {
-  const natural = arrival.advancePlanetArrival(playing(61_990), 16);
+  const natural = arrival.advancePlanetArrival(playing(62_740), 16);
   assert.equal(natural.status, 'handoff-pending');
-  assert.equal(natural.elapsedMs, 62_000);
+  assert.equal(natural.elapsedMs, 62_750);
   assert.equal(natural.completedBy, 'natural');
   const skipped = arrival.requestPlanetArrivalHandoff(playing(12_000));
   assert.equal(skipped.status, natural.status);
@@ -210,14 +212,14 @@ test('early natural completion is refused and completed arrivals never replay', 
 });
 
 test('failed durable handoff can retry the same run, reason and presentation time', () => {
-  const pending = arrival.advancePlanetArrival(playing(61_999), 2);
+  const pending = arrival.advancePlanetArrival(playing(62_749), 2);
   const failed = arrival.failPlanetArrivalHandoff(pending);
   assert.equal(failed.status, 'recoverable-error');
   assert.equal(inspect(failed).status, 'valid');
   const retry = arrival.requestPlanetArrivalHandoff(failed);
   assert.equal(retry.status, 'handoff-pending');
   assert.equal(retry.completedBy, 'natural');
-  assert.equal(retry.elapsedMs, 62_000);
+  assert.equal(retry.elapsedMs, 62_750);
   assert.equal(retry.runId, input.runId);
   const acknowledged = arrival.completePlanetArrivalHandoff(retry);
   assert.equal(acknowledged.status, 'complete');
@@ -259,4 +261,59 @@ test('reduced-motion view keeps the same elapsed time and mission contract', () 
   assert.match(html, /data-arrival-shot="atmosphere"/);
   assert.match(html, /data-arrival-elapsed="41000"/);
   assert.equal(JSON.stringify(state), before);
+});
+
+test('the authored door and camera progress is unchanged through 62 seconds and held afterwards', () => {
+  for (let time = 57_000; time <= arrival.PLANET_ARRIVAL_DURATION_MS; time += 25) {
+    const shot = arrival.planetArrivalShotAt(time);
+    assert.equal(shot.id, 'egress');
+    assert.equal(shot.progress, Math.min(1, (time - 57_000) / 5_000));
+  }
+});
+
+test('the added final hold stays active, can pause and reload, and cannot finish at the old endpoint', () => {
+  let state = arrival.advancePlanetArrival(playing(61_999), 1);
+  assert.equal(state.elapsedMs, 62_000);
+  assert.equal(state.status, 'playing');
+  assert.equal(arrival.requestPlanetArrivalHandoff(state, 'natural'), state);
+  const paused = arrival.pausePlanetArrival(state);
+  assert.equal(inspect(paused).status, 'valid');
+  assert.equal(arrival.advancePlanetArrival(paused, 100), paused);
+  const reloaded = arrival.resumePlanetArrival(paused);
+  assert.equal(reloaded.status, 'paused');
+  assert.equal(reloaded.elapsedMs, 57_000, 'Reload keeps the existing current-shot restart policy.');
+  assert.equal(reloaded.ownerCreatedAt, ownerCreatedAt);
+  assert.equal(reloaded.runId, input.runId);
+  state = arrival.startPlanetArrival(paused);
+  while (state.elapsedMs < 62_749) {
+    state = arrival.advancePlanetArrival(state, Math.min(100, 62_749 - state.elapsedMs));
+    assert.equal(state.status, 'playing');
+    assert.equal(arrival.requestPlanetArrivalHandoff(state, 'natural'), state);
+  }
+  const skipped = arrival.requestPlanetArrivalHandoff(state);
+  assert.equal(skipped.completedBy, 'skipped'); assert.equal(skipped.elapsedMs, 62_749);
+  const pending = arrival.advancePlanetArrival(state, 1);
+  assert.equal(pending.status, 'handoff-pending'); assert.equal(pending.completedBy, 'natural');
+  assert.equal(pending.elapsedMs, 62_750);
+  const complete = arrival.completePlanetArrivalHandoff(pending);
+  assert.equal(arrival.advancePlanetArrival(complete, 100), complete);
+  assert.equal(arrival.requestPlanetArrivalHandoff(complete), complete);
+});
+
+test('legacy natural V1 terminal receipts retain exact bytes and owner identity without replay', () => {
+  for (const status of ['handoff-pending', 'recoverable-error', 'complete']) {
+    const legacy = { ...playing(62_000), status, completedBy: 'natural' };
+    const before = JSON.stringify(legacy);
+    assert.deepEqual(inspect(legacy).state, legacy);
+    assert.equal(JSON.stringify(legacy), before);
+    assert.equal(arrival.inspectPlanetArrival(legacy, 'foreign-owner', input.runId).status, 'invalid-save');
+    assert.equal(arrival.inspectPlanetArrival(legacy, ownerCreatedAt, 'foreign-run').status, 'invalid-save');
+    assert.equal(arrival.resumePlanetArrival(legacy), legacy);
+    assert.equal(arrival.startPlanetArrival(legacy), legacy);
+    assert.equal(arrival.advancePlanetArrival(legacy, 100), legacy);
+    const retry = arrival.requestPlanetArrivalHandoff(legacy);
+    assert.equal(retry.elapsedMs, 62_000); assert.equal(retry.completedBy, 'natural');
+    assert.equal(retry.ownerCreatedAt, ownerCreatedAt); assert.equal(retry.runId, input.runId);
+    assert.equal(arrival.completePlanetArrivalHandoff(retry).status, 'complete');
+  }
 });

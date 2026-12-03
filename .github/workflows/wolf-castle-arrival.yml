@@ -77,6 +77,7 @@ jobs:
             /.openai/hosting.json
             /public/**/manifest.json
             /public/game/ship-interior/
+            /public/game/interface/v200/drawer.webp
             /public/game/planet-arrival/
             /public/game/cinematics/batch-01-20261105/
             /production/wolf-castle-arrival-20261104/art-manifest*.json

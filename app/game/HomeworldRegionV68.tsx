@@ -98,6 +98,11 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const cityAtlasSrc = cityAtlas?.src;
   const [state, setState] = useState(() => props.checkpoint == null ? createHomeworldRegionV68(regionId, `${regionId}-${Date.now()}`, props.startAtVillage) : normalizeHomeworldRegionV68(props.checkpoint));
   const youthTravel = useRef<{ distance: number; direction: HomeworldYouthDirectionV74 }>({ distance: 0, direction: state?.actor.facing === -1 ? "w" : "e" });
+  const [youthMotion, setYouthMotion] = useState<{ distance: number; direction: HomeworldYouthDirectionV74 }>(() => ({ distance: 0, direction: state?.actor.facing === -1 ? "w" : "e" }));
+  const publishState = useCallback((next: HomeworldRegionStateV68) => {
+    setYouthMotion({ ...youthTravel.current });
+    setState(next);
+  }, []);
   const artZone = state?.zone, artBuildingId = state?.buildingId;
   const current = useRef(state), latest = useRef(props), held = useRef(new Set<string>()), touch = useRef(new Set<Move>()), interact = useRef(false), gamepad = useRef(createHomeworldGamepadState());
   const [paused, setPaused] = useState(true), pauseRef = useRef(true), [ready, setReady] = useState(false), readyRef = useRef(false);
@@ -133,8 +138,8 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     let success = false;
     try { success = latest.current.onFieldEvent ? latest.current.onFieldEvent(structuredClone(next.pendingFieldEvent), structuredClone(next)) : latest.current.onCheckpoint(acknowledged); } catch { success = false; }
     if (!success) { freeze(); setError('Le relevé est conservé ici, mais sa remise n’a pas été enregistrée. Réessaie la même remise.'); return null; }
-    setError(''); current.current = acknowledged; setState(acknowledged); return acknowledged;
-  }, [freeze, persist]);
+    setError(''); current.current = acknowledged; publishState(acknowledged); return acknowledged;
+  }, [freeze, persist, publishState]);
   const bibleAction=useCallback((action:BibleSceneActionV86):BibleSceneResultV86=>{
     const s=current.current,p=latest.current;
     const result=s&&p.onBibleSceneAction?p.onBibleSceneAction(action,structuredClone(s)):
@@ -172,10 +177,10 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     const stopped = { ...live, actor: { ...live.actor, vx: 0, vy: 0 } };
     clear();
     current.current = stopped;
-    setState(stopped);
+    publishState(stopped);
     setDepartureWriteFailed(!host.onTrainingYardO6(order, stopped));
     return true;
-  }, [clear]);
+  }, [clear, publishState]);
   const openResidenceThreshold = useCallback(() => {
     const live = current.current;
     if (!live || live.status !== 'walking' || live.pendingFieldEvent || latest.current.suspended ||
@@ -198,9 +203,9 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     if(!s||!bibleCulturalNearbyV86(s)||!latest.current.onBibleSceneAction||latest.current.suspended||!readyRef.current||s.pendingFieldEvent)return;
     // Freeze both input and physical velocity before taking a durable snapshot.
     freeze();const stopped={...s,actor:{...s.actor,vx:0,vy:0}};
-    current.current=stopped;setState(stopped);
+    current.current=stopped;publishState(stopped);
     if(persist(stopped)){bibleOpenRef.current=true;noticeRef.current='';setNotice('');setBibleMessage('');setLocalPanel('bible-v86');}
-  },[freeze,persist]);
+  },[freeze,persist,publishState]);
   useEffect(() => {
     const el = viewport.current; if (!el) return;
     const resize = new ResizeObserver(() => { const b = el.getBoundingClientRect(); if (b.width && b.height) setSize({ width: b.width, height: b.height }); });
@@ -303,7 +308,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
               const stopped = { ...before, actor: { ...before.actor, vx: 0, vy: 0 } };
               clear();
               current.current = stopped;
-              setState(stopped);
+              publishState(stopped);
               const done = latest.current.onTrainingYardO6(active.next, stopped);
               setYardMessage(done ? (hall ?? continuation?.post ?? practice?.post)?.report ??
                 (active.next === 'threshold' ? 'Le circuit d’exercice est prêt dans cette demeure.'
@@ -322,10 +327,10 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             youthTravel.current.direction = homeworldYouthDirectionV74({x: next.actor.vx, y: next.actor.vy}, youthTravel.current.direction);
           }
           current.current = next;
-          if (next.tick % 2 === 0 || next.zone !== before.zone || next.pendingFieldEvent) setState(next);
+          if (next.tick % 2 === 0 || next.zone !== before.zone || next.pendingFieldEvent) publishState(next);
           if (next.pendingFieldEvent) { if (!field(next)) break; }
-          if (next.status === 'at-city') { setState(next); leave(next); break; }
-          if (next.zone !== before.zone) { setState(next); if (!persist(next)) break; }
+          if (next.status === 'at-city') { publishState(next); leave(next); break; }
+          if (next.zone !== before.zone) { publishState(next); if (!persist(next)) break; }
           if (specialist || activity || interaction?.kind === 'service') {
             freeze(); if (persist(current.current ?? next)) { setLocalPanel(specialist?.activityId ?? activity?.id ?? 'interior'); noticeRef.current = ''; setNotice(''); } break;
           }
@@ -337,7 +342,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop); return () => cancelAnimationFrame(frame);
-  }, [regionId, freeze, field, leave, persist, pause, resume, openBible, clear, commitDeparture]);
+  }, [regionId, freeze, field, leave, persist, pause, resume, openBible, clear, commitDeparture, publishState]);
 
   if (!state || state.regionId !== regionId) return <section className={styles.root}><div className={styles.dialog}><h2>Ce point de reprise ne correspond pas à cette route</h2><p>La sauvegarde est conservée. Reviens à la cité pour choisir ton trajet.</p><button onClick={() => props.onReachCity()}>Retour à la cité</button></div></section>;
   const d = HOMEWORLD_GEOMETRY_V64.depthScale, position = project(state.actor), zoom = Math.min(.98, Math.max(.6, size.height / 720));
@@ -508,7 +513,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             width={38} height={38} alt="" draggable={false} style={{ display: 'block', margin: '0 auto', objectFit: 'contain' }} />
           <b>Signal de biomasque</b><small>Approcher pour examiner</small>
         </span>}
-        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{cityAtlas ? <HomeworldYouthMotionV74 trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthTravel.current.direction} distanceWorld={youthTravel.current.distance} /> : (youthWelcome || hero.exactPreset) && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
+        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{cityAtlas ? <HomeworldYouthMotionV74 trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthMotion.direction} distanceWorld={youthMotion.distance} /> : (youthWelcome || hero.exactPreset) && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
       </div>
     </div>
     <aside className={styles.objective} inert={modal}>

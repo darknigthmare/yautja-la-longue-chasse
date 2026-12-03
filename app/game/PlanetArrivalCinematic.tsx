@@ -402,6 +402,8 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
     : arrivalShotLabel(shot.id, shot.label, insertion.method);
   const p = shot.progress;
   const progress = timeline.elapsedMs / PLANET_ARRIVAL_DURATION_MS;
+  const durationSeconds = PLANET_ARRIVAL_DURATION_MS / 1_000;
+  const elapsedSeconds = timeline.elapsedMs === PLANET_ARRIVAL_DURATION_MS ? durationSeconds : Math.floor(timeline.elapsedMs / 1_000);
   const landed = shot.id === 'landing' || shot.id === 'egress';
   const atmospheric = shot.id === 'atmosphere';
   const carrierVisible = shot.id === 'carrier' || shot.id === 'release' || shipInsertion && (shot.id === 'descent' || atmospheric);
@@ -1034,8 +1036,8 @@ export default function PlanetArrivalCinematic({ state, appearance, loadout, gau
       </div>
 
       <footer className={styles.footer}>
-        <div className={styles.progressGroup}><div className={styles.progressLabels}><span>{shotLabel}</span><span>{Math.floor(timeline.elapsedMs / 1_000)} / 62 s</span></div>
-          <div className={styles.progressTrack} role="progressbar" aria-label="Progression de l’arrivée" aria-valuemin={0} aria-valuemax={62} aria-valuenow={Math.floor(timeline.elapsedMs / 1_000)}><span style={{ width: percent(progress * 100) }} />
+        <div className={styles.progressGroup}><div className={styles.progressLabels}><span>{shotLabel}</span><span>{elapsedSeconds.toLocaleString('fr-FR')} / {durationSeconds.toLocaleString('fr-FR')} s</span></div>
+          <div className={styles.progressTrack} role="progressbar" aria-label="Progression de l’arrivée" aria-valuemin={0} aria-valuemax={durationSeconds} aria-valuenow={elapsedSeconds}><span style={{ width: percent(progress * 100) }} />
             {PLANET_ARRIVAL_SHOTS.slice(1).map(item => <i key={item.id} style={{ left: percent(item.startMs / PLANET_ARRIVAL_DURATION_MS * 100) }} />)}</div>
           <p className={styles.assistiveNote} role="status" aria-live="polite">{error || (failedAssets.length ? 'Certains visuels sont indisponibles. Tu peux passer l’arrivée et rejoindre ta mission.' : motionReduced ? 'Mouvements réduits : tableaux fixes, durée et destination conservées.' : 'Échap : pause · Manette : naviguer et confirmer')}</p>
         </div>
