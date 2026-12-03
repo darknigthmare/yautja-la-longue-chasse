@@ -4,7 +4,7 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 
 const qa = homeworldSceneSsrV78();
 const { MISSIONS } = qa.load('app/game/data.ts');
-const { planetArrivalLanding, PLANET_ARRIVAL_SHOTS, PLANET_ARRIVAL_DURATION_MS, PLANET_ARRIVAL_PRESENTATION_END_MS } = qa.load('app/game/systems/planetArrival.ts');
+const { planetArrivalLanding, planetArrivalShotAt, PLANET_ARRIVAL_SHOTS, PLANET_ARRIVAL_DURATION_MS, PLANET_ARRIVAL_PRESENTATION_END_MS } = qa.load('app/game/systems/planetArrival.ts');
 const { ARRIVAL_SPRITES } = qa.load('app/game/systems/planetArrivalArt.ts');
 const { arrivalGroundCamera, attachmentToStage } = qa.load('app/game/systems/planetArrivalSpatial.ts');
 const {
@@ -53,8 +53,11 @@ test('all eight destinations use the raised physical threshold before reaching t
 
 test('the hunter clears the opening after the hatch and drops continuously before walking', () => {
   const egress = PLANET_ARRIVAL_SHOTS.find(shot => shot.id === 'egress');
-  const hatchClearedMs = egress.startMs + (egress.endMs - egress.startMs) * .28;
+  // The final hold extends handoff, while the actual hatch keeps its authored visual clock.
+  const hatchClearedMs = egress.startMs + (PLANET_ARRIVAL_PRESENTATION_END_MS - egress.startMs) * .28;
+  near(planetArrivalShotAt(hatchClearedMs).progress, .28);
   assert.ok(ARRIVAL_HUNTER_MOVE_START_MS > hatchClearedMs);
+  near(ARRIVAL_HUNTER_MOVE_START_MS - hatchClearedMs, 100);
   for (const mission of MISSIONS) {
     const geometry = geometryFor(mission.id);
     let previous = arrivalHunterEgress(ARRIVAL_HUNTER_MOVE_START_MS, geometry);
