@@ -53,3 +53,6 @@ tests
 
 # Archive-only The Predator 2018 sources.
 /dlc/the-predator-2018
+
+# Archives et contrôles du DLC. Les campagnes jouables sont servies depuis public/game.
+/dlc/killer-of-killers

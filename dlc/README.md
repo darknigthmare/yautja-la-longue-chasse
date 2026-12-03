@@ -4,6 +4,7 @@ Les sous-dossiers conservent les prototypes et livraisons historiques retrouvés
 
 | Dossier | Version conservée | État de cette récupération |
 | --- | --- | --- |
+| [`killer-of-killers/`](killer-of-killers/) | Archives V0.1 à V0.5 et édition jouable | Menu principal → Archives & chroniques → Predator · Killer of Killers. Le piédestal des Grandes Chasses ouvre aussi les campagnes depuis la cité et conserve le point de retour. |
 | [`predator-1987/`](predator-1987/) | V0.3 et archives V0.1–V0.3 | Import antérieur conservé. |
 | [`prey-2022/`](prey-2022/) | V0.6 | Import antérieur conservé, avec ses limites documentées. |
 | [`predator-badlands/`](predator-badlands/RECOVERY_20261117.md) | V0.1 et V0.2 reconstruite | 28 compléments restaurés ; 79 fichiers de la livraison source conservés, dont son ancien statut archivé à un chemin historique. |

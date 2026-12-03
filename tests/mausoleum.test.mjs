@@ -11,14 +11,22 @@ const interiors = await load("app/game/systems/homeworldInteriorsV64.ts");
 const access = (rank = "blooded", adjutant = false, preview = false) => ({ rank, adjutant, preview });
 const ticket = { ownerCreatedAt: "2026-09-30T09:00:00.000Z", chronicleId: "predator", galleryId: "first", actorX: 450, source: "homeworld" };
 
-test("nine requested DLC have distinct authored records, visible representations and zero fictional installed campaigns", () => {
-  assert.equal(museum.MAUSOLEUM_CHRONICLES.length, 9);
-  assert.equal(new Set(museum.MAUSOLEUM_CHRONICLES.map(item => item.id)).size, 9);
-  assert.equal(museum.MAUSOLEUM_INSTALLED_CAMPAIGNS.length, 0);
+test("film records have distinct representations and only installed campaigns advertise a launch", () => {
+  const ids = new Set(museum.MAUSOLEUM_CHRONICLES.map(item => item.id));
+  assert.equal(ids.size, museum.MAUSOLEUM_CHRONICLES.length);
+  for (const id of ["prey", "predator", "predator-2", "avp", "avp-requiem", "the-predator", "predators", "badlands", "jim-hopper", "killer-of-killers"]) assert.ok(ids.has(id), id);
+  assert.ok(museum.MAUSOLEUM_INSTALLED_CAMPAIGNS.some(item => item.chronicleId === "killer-of-killers"));
   for (const item of museum.MAUSOLEUM_CHRONICLES) {
-    assert.equal(item.production, "not-produced");
-    assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
-    assert.match(item.unavailableReason, /non produite et non installée/);
+    if (item.id === "killer-of-killers") {
+      assert.equal(item.production, "prototype");
+      assert.equal(museum.mausoleumDlcState(item.id), "ready");
+      assert.ok(existsSync("public" + item.portrait.src));
+      continue;
+    }
+    if (item.production === "not-produced") {
+      assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
+      assert.match(item.unavailableReason, /non produite et non installée/);
+    }
     for (const mask of item.masks) if (mask.src) assert(existsSync("public" + mask.src), mask.src);
   }
   const records = Object.fromEntries(museum.MAUSOLEUM_CHRONICLES.map(item => [item.id, item]));
@@ -174,4 +182,18 @@ test("the physical Ancient visit at the Wall retains the exact alcove without re
     ...wall, wallPages: [null, { galleryId: "unknown", page: 0 }, { galleryId: "first", page: "1" }],
   }).visited, undefined);
   assert.deepEqual(museum.normalizeMausoleumProgress({ ...wall, wallPages: [...wall.wallPages, ...wall.wallPages] }), wall);
+});
+
+test("Killer of Killers opens an owner-scoped campaign after committing a valid museum ticket", async () => {
+  const visit = { ...ticket, chronicleId: "killer-of-killers", galleryId: "great", actorX: 450 };
+  assert.equal((await museum.launchMausoleumChronicle(visit, access(), () => false)).started, false);
+  assert.equal((await museum.launchMausoleumChronicle(visit, access("young-blood"), () => true)).started, false);
+  let stored;
+  const result = await museum.launchMausoleumChronicle(visit, access(), value => { stored = value; return true; });
+  assert.deepEqual(stored, visit);
+  assert.equal(result.started, true);
+  const url = new URL(result.playerUrl, "https://example.test");
+  assert.equal(url.pathname, "/game/dlc/killer-of-killers/index.html");
+  assert.equal(url.searchParams.get("host"), "mausoleum");
+  assert.equal(url.searchParams.get("owner"), visit.ownerCreatedAt);
 });
