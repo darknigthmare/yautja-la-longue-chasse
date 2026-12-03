@@ -73,7 +73,7 @@ const TRANSVERSE_CHECKS = Object.freeze({
   L20_WARP_REJOUABLES: ["source", "node", "warp", "freeze", "final_freeze"],
   L20_ORBITE_DOUZE_SYSTEMES: ["source", "node", "orbital", "freeze", "final_freeze"],
   L20_SPRITES_CHARGEMENT: ["source", "assets", "node", "build"],
-  L20_PERSONNALISATION_180_214: ["source", "node", "lint", "typecheck", "build"],
+  L20_PERSONNALISATION_180_214: ["source", "node", "lint", "typecheck", "build", "dev"],
   L20_CAMPAGNES_MAUSOLEE: ["source", "node", "dlc", "desktop", "build"],
   L20_BANC_DEV: ["source", "node", "dev", "build"],
   L20_ART_FIDELITE: [],
@@ -130,7 +130,7 @@ export function qualifyBibleAddendum20261203({ inventory, lots, historical, qual
   });
   const limitations = " Aucun critère global de victoire native, appareil physique, multijoueur ou fidélité canonique 1:1 n’est déclaré terminé.";
   const technicalText = ids => "Qualification technique limitée : " + scopeFor(ids) + "." + limitations;
-  const artText = "Audit dédié des dix images, des références, de l’alpha et de l’admission absent de cette qualification de code ; génération/revue maintenues ouvertes.";
+  const artText = "Les études et audits artistiques gardent leur statut propre. Les quatorze contrôles de code n’accordent aucune admission au rig ; production et revue des pièces restent ouvertes.";
   const result = structuredClone(inventory);
   result.transverses = result.transverses.map(row => {
     if (oldIds.has(row.id)) return row;
@@ -166,8 +166,19 @@ export function qualifyBibleAddendum20261203({ inventory, lots, historical, qual
   const metadata = { sourceCommit, sourceAppTree, runURL: proof.runURL, runId: proof.runId, attempt: proof.attempt,
     status: "PASS_TECHNICAL_ONLY", scope: proof.scope,
     historicalMissionCounts: { RACCORDE: 67, PARTIEL_MISSION: 1 },
-    artQualificationStatus: "PENDING_DEDICATED_ART_AUDIT",
+    artQualificationStatus: "NOT_QUALIFIED_SEPARATE_ART_REVIEW",
     limits: Object.fromEntries(FLAGS.map(flag => [flag, false])) };
+  if (result.reprise20261203 !== undefined) {
+    // Preserve the composition snapshot explicitly; only the checked core above
+    // can replace the current candidate state with a bounded technical result.
+    result.preparationHistorique20261203 = structuredClone(result.preparationHistorique20261203 ?? result.reprise20261203);
+    result.reprise20261203 = {
+      ...result.reprise20261203,
+      candidateStatus: "QUALIFIED_TECHNICAL_ONLY",
+      sourceCommit, sourceAppTree, runURL: proof.runURL,
+      artQualificationStatus: "NOT_QUALIFIED_SEPARATE_ART_REVIEW",
+    };
+  }
   result.qualification20261203 = metadata;
   priority.qualification20261203 = structuredClone(metadata);
   return { inventory: result, lots: priority, metadata };

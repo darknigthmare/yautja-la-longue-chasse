@@ -74,7 +74,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     window.addEventListener('blur', clear); document.addEventListener('visibilitychange', visibility);
     let raf = 0, last = performance.now(), acc = 0, frame = 0;
     const loop = (now: number) => {
-      if (!pageActivitySnapshotV94()) { controls.current.clear(); return; }
+      if (!pageActivitySnapshotV94()) { controls.current.clear(); last = now; acc = 0; raf = requestAnimationFrame(loop); return; }
       acc = Math.min(.25, acc + (now - last) / 1000); last = now;
       const events: OpenEventV225[] = [];
       while (acc >= OPEN_WORLD_V225.step) {

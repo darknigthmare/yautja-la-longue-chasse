@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useState } from 'react';
 import Mausoleum from '../game/Mausoleum';
+import type { SaveGame } from '../game/types';
 import { advanceHeritageLineageV152, receiveHeritageV152, sealHeritageTestamentV152, type HeritageLineageAttemptV152 } from '../game/systems/heritageV152';
 import { defaultSave, loadSaveWithStatus, replaceSaveWithStatus, writeSaveWithStatus } from '../game/save';
 import { CHRONICLE_EVIDENCE, CHRONICLE_RITES, normalizeClanChronicle } from "../game/systems/clanChronicle";
@@ -16,7 +17,7 @@ type Audit = {
   rerender(): void;
 };
 declare global { interface Window { __mausoleumAuditV94: Audit } }
-const fresh = () => {
+const fresh = (): SaveGame => {
   const save = defaultSave('2026-10-16T00:00:00.000Z');
   return { ...save, settings: { ...save.settings, controlBindings: {
     ...save.settings.controlBindings,
@@ -52,7 +53,7 @@ const loadCampaign = () => {
 const idle = () => {};
 const audit: Audit = { events: [], failWrites: false, reset: idle, suspend: idle, rerender: idle };
 export default function MausoleumDlcQa20261203() {
-  const [save, setSave] = useState(fresh), [epoch, setEpoch] = useState(0);
+  const [save, setSave] = useState<SaveGame>(fresh), [epoch, setEpoch] = useState(0);
   const [preview, setPreview] = useState(false), [suspended, setSuspended] = useState(false);
   const [ancient, setAncient] = useState(false);
   const [, update] = useState(0);

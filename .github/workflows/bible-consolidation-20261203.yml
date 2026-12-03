@@ -1,28 +1,27 @@
-name: Bible · Source-only preflight 20261203
+name: Bible · Current integration and real developer journeys 20261203
 on:
   pull_request:
-    branches: [codex/bible-consolidation-20261203]
     types: [opened, synchronize, reopened, ready_for_review]
+    branches: [codex/bible-consolidation-20261203]
 permissions:
   contents: read
-concurrency:
-  group: bible-preflight-20261203-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
 env:
-  SOURCE_COMMIT: 1f220d8530a24fdec6d4a865193ffa5a74d31211
-  SOURCE_APP_TREE: db7beb41625268cbe189c01375069a24ef940d2f
-  NEXT_TELEMETRY_DISABLED: '1'
-  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  SOURCE_COMMIT: 950954546e35ceb9db99a65c6fa4cdb46f4bc10f
+  BASE_COMMIT: 843c3e21a7a7f4f7e23facdeff85818a2e623f84
 jobs:
-  source-preflight:
+  verify-native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      ASSET_RACCORDS_SOURCE_COMMIT: 950954546e35ceb9db99a65c6fa4cdb46f4bc10f
     steps:
-      - name: Checkout the exact immutable source with code-only sparse inputs
+      - name: Checkout the immutable candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 1f220d8530a24fdec6d4a865193ffa5a74d31211
-          fetch-depth: 1
+          ref: 950954546e35ceb9db99a65c6fa4cdb46f4bc10f
+          fetch-depth: 96
           filter: blob:none
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -30,143 +29,945 @@ jobs:
             /*
             !/*/
             /app/
-            /scripts/
-            /tests/
-            /types/
-            /lib/
-            /db/
-            /build/**/*.mjs
-            /build/**/*.ts
-            /build/**/*.json
-            /desktop/**/*.mjs
-            /desktop/**/*.ts
-            /desktop/**/*.tsx
-            /desktop/**/*.json
-            /content/**/*.json
-            /content/**/*.md
-            /docs/**/*.json
-            /docs/**/*.md
-            /public/**/*.json
+            /docs/customisation-yautja-v181-source-inventory.csv
+            /art-source/official-parts-v215/
+            /public/game/customisation/parts/v215/ahab-equipment-study-native.png
+            /content/
+            /dlc/prey-2022/
+            /dlc/predator-badlands/runtime/
+            /public/game/dlc/predator-badlands/
+            /public/dlc/
+            /public/game/customisation/
+            /public/game/training/
+            /public/game/hud/
+            /public/game/portraits/
+            /public/game/interface/
+            /public/game/bosses/
+            /public/game/planet-arrival/
+            /public/game/backgrounds/v10/
+            /public/game/backgrounds/v11/
+            /public/game/planets/v10/
+            /public/game/celestial/v10/
+            /public/game/clan-ship/
+            /public/game/ships/v12/
+            /public/game/ui/
             /production/INVENTAIRE_BIBLE_20261203.json
-            /production/INVENTAIRE_BIBLE_20261127.json
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.delta.json
             /production/YAUTJA_LOTS_P0_P3_LOT20_20261121.json
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+            /public/game/isles/
+            /public/game/assets/v113/phg/
+            /public/game/imports/v85/drive-latest/
+            /public/game/assets/v125/
+            /public/game/assets/v129/
+            /public/game/assets/v132/
+            /scripts/qa-phg-p0p1-20261109.mjs
+            /scripts/qa-phg-hunt-p0p1-20261109.mjs
+            /public/game/mobility/mounts/35_kha_rha__3q_left.png
+            /public/game/mobility/mounts/36_war_kha_rha__3q_left.png
+            /public/game/companions/actors-v1/silex.png
+            /public/game/companions/actors-v1/rhazor.png
+            /public/game/warp/w01/tour.webp
+            /public/game/warp/w01/champion-ready.webp
+            /public/game/warp/w01/champion-guard.webp
+            /public/game/warp/w01/champion-lunge.webp
+            /public/game/warp/w01/champion-off-balance.webp
+            /public/game/warp/w01/manifest.json
+            /art-source/warp-w01-guet/champion-source.png
+            /art-source/warp-w01-guet/tour-source.png
+            /public/game/prologue/v72/nursery-exit.png
+            /lib/
+            /types/
+            /desktop/
+            /worker/
+            /tests/
+            /scripts/
+            /build/
+            /.openai/
+            /.github/workflows/
+            /docs/
+            /production/INVENTAIRE_BIBLE_20261122.*
+            /production/INVENTAIRE_BIBLE_20261127.*
+            /production/YAUTJA_LOTS_P0_P3_20261121.*
+            /production/YAUTJA_LOTS_P0_P3_LOT2_20261121.*
+            /public/game/xeno-prime/berceau-v1/
+            /public/audio/
+            /public/game/quatza-rij/
+            /public/game/assets/v37/tribes/v2/homeworld-darkjungle-v2--fbc392bc9618642d.webp
+            /public/game/assets/v37/tribes/v2/homeworld-forest-v2--8fdc633789dcd9c0.webp
+            /public/game/assets/v37/tribes/v2/homeworld-lava-v2--ecd85e06796799d2.webp
+            /public/game/backgrounds/ice-depth-v4.webp
+            /public/game/warp-universe/20261109-p1/185_1942_hangar_fond.png
+            /public/game/warp-universe/20261109-p1/197_1942_generatrice.png
+            /public/game/mobility/mounts/41_swamp_strider_mount.webp
+            /public/game/mobility/mounts/42_night_stalker_mount.webp
+            /public/game/mobility/mounts/43_blood_beast.webp
+            /public/game/mobility/mounts/44_elder_great_beast.webp
+            /public/game/mobility/mounts/45_bone_bison_war_mount.webp
+            /public/game/mobility/mounts/46_razorwing.webp
+            /public/game/mobility/mounts/47_cliff_leaper.webp
+            /public/game/mobility/mounts/48_burrow_wyrm_mount.webp
+            /public/game/mobility/mounts/49_ash_horn.webp
+            /public/game/mobility/mounts/50_storm_runner.webp
+            /production/YAUTJA_LOTS_P0_P3_LOT17_20261121.*
+            /production/YAUTJA_LOTS_P0_P3_LOT18_20261121.*
+            /production/YAUTJA_LOTS_P0_P3_LOT19_20261121.*
+            /production/INVENTAIRE_BIBLE_20261127.*
+            /public/game/backgrounds/volcanic-depth-v4.webp
+            /production/YAUTJA_LOTS_P0_P3_LOT16_20261121.*
+            /production/INVENTAIRE_BIBLE_20261127.*
+            /public/game/backgrounds/ocean-depth-v8.png
+            /public/game/backgrounds/ruins-depth-v8.png
+            /public/game/backgrounds/swamp-depth-v8.png
+            /public/game/homeworld/v67/ash-causeway-vista.png
+            /public/game/homeworld/v67/glass-processional-vista.png
+            /public/game/sprites/v8/ecology/cinder-12/basalt-ram-sheet.png
+            /public/game/sprites/v8/ecology/cinder-12/smoke-wyvern-sheet.png
+            /public/game/sprites/v8/ecology/naraka-delta/mire-shell-sheet.png
+            /public/game/sprites/v8/ecology/nivalis-k/snow-prowler-sheet.png
+            /public/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png
+            /public/game/sprites/v8/ecology/pelagos-m/shellback-sheet.png
+            /public/game/sprites/v8/ecology/serekh-9/burrow-snake-sheet.png
+            /public/game/assets/clan-field-20261103/
+            /public/**/*.json
+            /public/game/dialogues/v85/bible-dialogues-index.json
+            /public/game/assets/v139/rig-gauntlets/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v133/concept-masks/
+            /public/game/assets/v133/decals/decal-atlas.webp
+            /public/game/sprites/v62/heads/
+            /public/game/sprites/v62/masks/
+            /public/game/homeworld/v56/
+            /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+            /public/game/assets/v134/
+            /public/game/assets/v135/
+            /public/game/assets/v136/
+            /public/game/p0-sprites-20261113/
+            /production/CLAN_WAR_HERO_GAMECLIENT_20261202.fixture.json
+            /production/CLAN_WAR_SPRITES_20261202.pit-audit.json
+            /public/game/warp-universe/20261109/
+            /public/game/warp/w02/
+            /public/game/prologue/v47/
+            /public/audio/sfx/ceremony-rack/threshold-metal.wav
+            /public/game/assets/v15/trophies/trophy-cryostalker.webp
+            /public/game/assets/v15/trophies/trophy-ruins-ancient-guardian.webp
+            /public/game/assets/v15/trophies/trophy-vey.webp
+            /public/game/assets/v2/environments/jungle/climbables/vine-ladder.webp
+            /public/game/backgrounds/swamp-depth-v8.png
+            /public/game/homeworld/v70/temple-modules.png
+            /public/game/planets/earth/ne_110m_land.geojson
+            /public/game/planets/v101/runtime/land-temperate.webp
+            /public/game/planets/v101/runtime/surface-water.webp
+            /public/game/planets/v101/runtime/clouds-cirrus.webp
+            /public/game/planets/v101/runtime/clouds-low.webp
+            /public/game/assets/v15/trophies/trophy-bad-blood.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-aiguille-d-obsidienne.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-bobine-monofilament.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-collier-de-prises-volees.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-corne-de-basalte.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-vitrifies.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-intact.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-nageoire-basaltique.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-mnesique-vitrifie.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-affectation.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-catalytique.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-de-magma.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-parasitaire.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-basalt-column-01-straight.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-basalt-column-03-forked.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-basalt-column-04-interrupted.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-ritual-ladder-01-straight.webp
+            /public/game/assets/v19/biome-decor/volcano/clm/clm-ritual-ladder-05-paired.webp
+            /public/game/assets/v19/biome-decor/volcano/cov/cov-obsidian-pylon-02-broad.webp
+            /public/game/assets/v19/biome-decor/volcano/haz/haz-lava-seam-02-linear.webp
+            /public/game/assets/v19/biome-decor/volcano/orn/orn-ember-brazier-01-single.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-02-high-narrow.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-03-forked.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-04-broken.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-05-tiered.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-chain-bridge-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-chain-bridge-02-high-narrow.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-chain-bridge-05-tiered.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-obsidian-altar-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-obsidian-altar-03-forked.webp
+            /public/game/assets/v19/biome-decor/volcano/plt/plt-obsidian-altar-05-tiered.webp
+            /public/game/assets/v19/biome-decor/volcano/srf/srf-ash-track-02-trail.webp
+            /public/game/assets/v19/biome-decor/volcano/srf/srf-cooled-lava-crust-05-transition.webp
+            /public/game/prologue/v47/detached-blade.png
+            /public/game/props/v4/root-platform.png
+            /public/game/props/v4/ruin-platform.png
+            /public/game/props/v4/tree-trunk.png
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/sprites/v4/rifle-soldier.png
+            /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+            /public/game/xeno-prime/berceau-v1/sprites/props_effets/100_trophee_couronne_socle.png
+            /public/game/xeno-prime/berceau-v1/sprites/ruche/025_oeuf_ferme.png
+            /public/game/youth/v48/camp.png
+            /public/game/youth/v48/dojo.png
+            /public/game/youth/v48/mentor-left.png
+            /public/game/youth/v48/mentor-right.png
+            /public/game/youth/v48/props.png
+            /public/game/youth/v48/quarters.png
+            /public/game/youth/v48/unblooded-left.png
+            /public/game/youth/v48/unblooded-right.png
+            /public/game/youth/v49/desert-clues.png
+            /public/game/youth/v49/desert.png
+            /public/game/youth/v52/grazer-native.png
+            /public/game/youth/v53/cage-background.png
+            /public/game/youth/v53/cage-floor.png
+            /public/game/youth/v53/cage-structure.png
+            /public/game/youth/v53/fosse-insignia.png
+            /public/game/youth/v53/novice-left.png
+            /public/game/youth/v53/novice-right.png
+            /content/the-pit/
+            /public/game/review/the-pit/
+            /art-source/the-pit/
+            /production/qa/evidence/isles-v1-20261123/
+            /public/game/clan-ship/interiors/trophees-v1.webp
+            /public/game/warp-universe/20261109-p1/193_japon_cloche_bonsho.png
+            /public/game/warp-universe/20261109-p1/194_caraibes_chaloupe.png
+            /public/game/homeworld/v77/lava-transit-skiff.png
+            /public/game/homeworld/v77/fauna/yautja-horse-corrected.png
+            /public/game/homeworld/v64/clan-shuttle.png
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/
+            /public/audio/manifest.json
+            /public/audio/sfx/ceremony-cohort-response/cohort-response.wav
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-omoplate-vegetalisee.webp
+            /public/game/homeworld/v72/civilian-roles-atlas.png
+            /public/game/homeworld/v84/npcs/apprentice/11.png
+            /public/game/homeworld/v84/npcs/apprentice/17.png
+            /public/game/homeworld/v84/npcs/instructor/03.png
+            /public/game/imports/v85/library/99d1175afdb9d368692c902b138a462bb6db44908986cfafa8193c610e78594d.png
+            /public/audio/CREDITS.md
+            /public/audio/ambience/ceremony-brazier/embers.wav
+            /public/audio/music/ceremony-m006/mus-06-clan-ceremonie.ogg
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-nucale-ferrique.webp
+            /public/game/homeworld/v64/props-atlas.png
+            /public/game/xeno-prime/berceau-v1/sprites/personnages/059_matriarche_intacte.png
+            /public/game/sprites/v60/pit-arenas/arena-186-snow-hunt/p0-depth.png
+            /public/game/warp-universe/20261109-p1/191_viking_treuil.png
+            /public/game/homeworld/v84/npcs/rite-keeper/10.png
+            /public/game/companions/actors-v1/breche.png
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/mobility/v1/08_sand_skimmer__3q_left.png
+            /public/game/mobility/mounts/37_forest_stalker_mount__3q_left.png
+            /public/game/mobility/mounts/38_sand_mauler__3q_left.png
+            /public/game/mobility/mounts/39_stoneback__3q_left.png
+            /public/game/mobility/mounts/40_ice_fang__3q_left.png
+            /public/game/user-pack/v56/cutouts/companion-01.png
+            /public/game/user-pack/v56/cutouts/companion-02.png
+            /public/game/user-pack/v56/cutouts/companion-03.png
+            /public/game/user-pack/v56/cutouts/companion-04.png
+            /public/game/user-pack/v56/cutouts/companion-05.png
+            /public/game/user-pack/v56/cutouts/companion-06.png
+            /public/game/user-pack/v56/cutouts/companion-07.png
+            /public/game/user-pack/v56/cutouts/companion-08.png
+            /public/game/user-pack/v56/cutouts/companion-09.png
+            /public/game/user-pack/v56/cutouts/companion-10.png
+            /public/game/user-pack/v56/cutouts/preddog.png
+            /public/game/homeworld/v68/
+            /public/game/homeworld/v69/
+            /public/game/homeworld/v84/npcs/apprentice/13.png
+            /public/game/homeworld/v84/npcs/apprentice/14.png
+            /public/game/homeworld/v84/npcs/apprentice/15.png
+            /public/game/homeworld/v84/npcs/apprentice/16.png
+            /public/game/homeworld/v84/npcs/archivist/05.png
+            /public/game/homeworld/v84/npcs/archivist/06.png
+            /public/game/homeworld/v84/npcs/archivist/07.png
+            /public/game/homeworld/v84/npcs/artisan/08.png
+            /public/game/homeworld/v84/npcs/artisan/09.png
+            /public/game/homeworld/v84/npcs/artisan/10.png
+            /public/game/homeworld/v84/npcs/guard/01.png
+            /public/game/homeworld/v84/npcs/guard/02.png
+            /public/game/homeworld/v84/npcs/guard/03.png
+            /public/game/homeworld/v84/npcs/guard/04.png
+            /public/game/homeworld/v84/npcs/guide/18.png
+            /public/game/homeworld/v84/npcs/healer/15.png
+            /public/game/homeworld/v84/npcs/hunter/18.png
+            /public/game/homeworld/v84/npcs/hunter/19.png
+            /public/game/homeworld/v84/npcs/instructor/09.png
+            /public/game/homeworld/v84/npcs/instructor/10.png
+            /public/game/homeworld/v84/npcs/porter/08.png
+            /public/game/homeworld/v84/npcs/porter/09.png
+            /public/game/homeworld/v84/npcs/porter/10.png
+            /public/game/homeworld/v84/npcs/porter/11.png
+            /public/game/homeworld/v84/npcs/resident/08.png
+            /public/game/homeworld/v84/npcs/resident/09.png
+            /public/game/homeworld/v84/npcs/resident/10.png
+            /public/game/homeworld/v84/npcs/resident/11.png
+            /public/game/homeworld/v84/npcs/resident/12.png
+            /public/game/homeworld/v84/npcs/resident/13.png
+            /public/game/homeworld/v109/archive-plaque-atlas-v109.png
+            /public/game/homeworld/v111/archivist-conversation/explain.png
+            /public/game/homeworld/v111/archivist-conversation/indicate.png
+            /public/game/homeworld/v111/archivist-conversation/listen.png
+            /public/game/homeworld/v111/archivist-conversation/return.png
+            /public/game/homeworld/v64/house-c-ribbed.png
+            /public/game/homeworld/v64/interior-panels.png
+            /public/game/homeworld/v64/landing-pad.png
+            /public/game/homeworld/v64/pavement.png
+            /public/game/homeworld/v71/cinder-ground.png
+            /public/game/homeworld/v71/outskirts-kit.png
+            /public/game/homeworld/v72/civic-furniture-kit.png
+            /public/game/homeworld/v72/civic-identity-atlas.png
+            /public/game/homeworld/v72/civic-specialists-spaced-atlas.png
+            /public/game/homeworld/v74/01-chief-artisan-walk-corrected.png
+            /public/game/homeworld/v74/01-chief-artisan-walk-final.png
+            /public/game/homeworld/v74/02-healer-archivist-walk-spaced.png
+            /public/game/homeworld/v74/03-guard-courier-walk-spaced-left-fixed.png
+            /public/game/homeworld/v74/04-instructor-apprentice-walk.png
+            /public/game/homeworld/v74/05-dock-forge-walk-spaced.png
+            /public/game/homeworld/v74/06-witness-herald-walk.png
+            /public/game/homeworld/v74/07-arena-rite-walk.png
+            /public/game/homeworld/v75/architecture/
+            /public/game/homeworld/v76/architecture/convoy-store.png
+            /public/game/homeworld/v76/architecture/convoy-workshop.png
+            /public/game/homeworld/v76/architecture/dock-control.png
+            /public/game/homeworld/v76/architecture/rampart-watch.png
+            /public/game/homeworld/v76/architecture/rite-sanctum.png
+            /public/game/homeworld/v76/architecture/trophy-mausoleum.png
+            /public/game/homeworld/v76/interior/bench-left.png
+            /public/game/homeworld/v76/interior/chest-diagonal.png
+            /public/game/homeworld/v76/interior/rack-lateral.png
+            /public/game/homeworld/v76/interior/worktable-right.png
+            /public/game/homeworld/v76/logistics-container-rack-native.png
+            /public/game/homeworld/v76/merchant-canopy-diagonal-native.png
+            /public/game/homeworld/v76/mineral-planter-left-native.png
+            /public/game/homeworld/v76/terrace-bench-right-native.png
+            /public/game/homeworld/v77/council-stair-native.png
+            /public/game/homeworld/v77/lava-warrior-left.png
+            /public/game/homeworld/v77/lava-warrior-right.png
+            /public/game/homeworld/v78/archive-shelf-right.png
+            /public/game/homeworld/v78/civic-water-cistern-right.png
+            /public/game/homeworld/v78/clan-common-table-left.png
+            /public/game/homeworld/v78/forge-workstation-left.png
+            /public/game/homeworld/v78/market-stall-right.png
+            /public/game/homeworld/v78/port-cargo-sorting-cart.png
+            /public/game/homeworld/v78/terrace-retaining-front.png
+            /public/game/homeworld/v80/amber-lamp-post.png
+            /public/game/homeworld/v80/bench-left.png
+            /public/game/homeworld/v80/clan-banner-standard.png
+            /public/game/homeworld/v80/clan-lectern-right.png
+            /public/game/homeworld/v80/corner-wall-left.png
+            /public/game/homeworld/v80/maintenance-rack.png
+            /public/game/homeworld/v80/mineral-basin-right.png
+            /public/game/homeworld/v80/sealed-cargo-case-left.png
+            /public/game/homeworld/v81/basalt-city-foundation.png
+            /public/game/homeworld/v81/clan-residence-left.png
+            /public/game/homeworld/v81/council-hall-left.png
+            /public/game/homeworld/v81/distant-city-terraces.png
+            /public/game/homeworld/v81/industrial-residence-right.png
+            /public/game/homeworld/v81/paving-civic.png
+            /public/game/homeworld/v81/paving-council.png
+            /public/game/homeworld/v81/paving-undercity.png
+            /public/game/homeworld/v81/prime-sky.png
+            /public/game/homeworld/v81/royal-pyramid-front.png
+            /public/game/homeworld/v81/spaceport-gantry.png
+            /public/game/homeworld/v82/acropolis-stair.png
+            /public/game/homeworld/v82/clan-lift-cabin.png
+            /public/game/homeworld/v82/clan-lift-gantry-adult.png
+            /public/game/homeworld/v82/diagonal-service-ramp.png
+            /public/game/homeworld/v82/industrial-distant-quarter.png
+            /public/game/homeworld/v82/industrial-ramp.png
+            /public/game/homeworld/v82/lower-gallery-stair.png
+            /public/game/homeworld/v82/port-distant-quarter.png
+            /public/game/homeworld/v83/basalt-planter-left.png
+            /public/game/homeworld/v83/cargo-rack-right.png
+            /public/game/homeworld/v83/clan-waymarker-right.png
+            /public/game/homeworld/v83/forge-bench-right.png
+            /public/game/homeworld/v83/merchant-counter-left.png
+            /public/game/homeworld/v84/care-cabinet-left.png
+            /public/game/homeworld/v84/maintenance-console-right.png
+            /public/game/homeworld/v84/npcs/forge-master/19.png
+            /public/game/homeworld/v84/ritual-brazier-right.png
+            /public/game/homeworld/v84/training-rack-left.png
+            /public/game/homeworld/v74/youth/unblooded-n.png
+            /public/game/homeworld/v74/youth/unblooded-ne.png
+            /public/game/homeworld/v74/youth/unblooded-e.png
+            /public/game/homeworld/v74/youth/unblooded-se.png
+            /public/game/homeworld/v74/youth/unblooded-s.png
+            /public/game/homeworld/v74/youth/unblooded-sw.png
+            /public/game/homeworld/v74/youth/unblooded-w.png
+            /public/game/homeworld/v74/youth/unblooded-nw.png
+            /public/game/homeworld/v74/youth/unblooded-n-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-ne-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-e-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-se-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-s-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-sw-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-w-opposite.png
+            /public/game/homeworld/v74/youth/unblooded-nw-opposite.png
+            /public/game/homeworld/v75/architecture/convoy-workshop.png
+            /public/game/homeworld/v75/architecture/dock-control.png
+            /public/game/homeworld/v75/architecture/rite-sanctum.png
+            /public/game/homeworld/v75/architecture/trophy-mausoleum.png
+            /public/game/homeworld/v75/architecture/rampart-watch.png
+            /public/game/homeworld/v75/architecture/convoy-store.png
+            /public/game/warp-universe/20261109-p1/179_viking_halle_fond.png
+            /public/game/homeworld/v84/npcs/chief/16.png
+            /public/game/homeworld/v84/npcs/instructor/18.png
+            /public/game/assets/v19/biome-decor/volcano/orn/orn-fallen-hunter-marker-01-single.webp
+            /public/game/assets/v19/biome-decor/volcano/orn/orn-profaned-trophy-rack-04-fallen.webp
+            /art-source/v19/biome-decor/batches/2026-08-31-volcano-01/manifest.json
+            /public/game/p0-sprites-20261113/
+            /public/game/clan-ship/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/clan-ship/interiors/conseil-v1.webp
+            /public/game/clan-ship/props/council-table-v1.webp
+            /public/game/clan-ship/props/archive-terminal-v1.webp
+            /public/game/clan-ship/props/berth-console-v1.webp
+            /public/game/clan-ship/props/armory-rack-v1.webp
+            /public/game/clan-ship/props/medical-bed-v1.webp
+
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Install only the locked dependencies without lifecycle scripts
+      - name: Install the unchanged dependency lock without lifecycle scripts
         id: install
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-      - name: Pin source, installed Next guide and explicit test selection
+      - name: Materialize exact current runtime and declared native scene art
+        id: assets
+        run: |
+          node scripts/materialize-asset-raccords-20261120.mjs runtime
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const manifests=['tests/fixtures/clan-ship-browser-assets.json','tests/fixtures/wolf-arrival-browser-assets.json'];
+          const paths=new Set(manifests.flatMap(file=>JSON.parse(fs.readFileSync(file,'utf8')).paths));
+          for(const file of paths){assert(/^public\/[A-Za-z0-9._/-]+$/.test(file)&&!file.split('/').includes('..'),file);}
+          execFileSync('git',['sparse-checkout','add','--stdin'],{input:[...paths].map(file=>'/'+file).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
+          const rows=[];
+          for(const file of [...paths].sort()){
+           const bytes=fs.readFileSync(file),blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+           assert.equal(blob,execFileSync('git',['rev-parse','HEAD:'+file],{encoding:'utf8'}).trim(),file);
+           rows.push({path:file,bytes:bytes.length,gitBlob:blob,sha256:createHash('sha256').update(bytes).digest('hex')});
+          }
+          fs.mkdirSync('outputs/qa-bible-final-20261203',{recursive:true});
+          fs.writeFileSync('outputs/qa-bible-final-20261203/native-assets.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,scope:'Exact committed fixture paths, no substitute images.',entries:rows},null,2)+'\n');
+          console.log(JSON.stringify({exactNativeFixturePaths:rows.length}));
+          NODE
+      - name: Compose immutable customization asset deltas and verify exact final leaf bytes
+        id: custom_assets
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {execFileSync,spawnSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const file='production/CUSTOMISATION_INTEGRATION_20261203.inputs.json';
+          const deltaFile='production/CUSTOMISATION_INTEGRATION_20261203.inputs.delta.json';
+          const bytes=fs.readFileSync(file),deltaBytes=fs.readFileSync(deltaFile);
+          const value=JSON.parse(bytes),delta=JSON.parse(deltaBytes);
+          const sha256=data=>createHash('sha256').update(data).digest('hex');
+          const blob=data=>createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex');
+          const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:64*1024*1024});
+          const trimmed=args=>git(args).trim();
+          const regular=mode=>mode==='100644'||mode==='100755';
+          const assetPath=file=>typeof file==='string'&&/^(?:public|art-source)\//.test(file)&&!/[\\\u0000-\u001f\u007f]/.test(file)&&file.split('/').every(part=>part&&part!=='.'&&part!=='..');
+          const token=id=>typeof id==='string'&&/^[a-f0-9]{40}$/.test(id);
+          assert.equal(delta.schema,'yautja.customisation-integration.inputs.delta.v1');
+          assert(token(delta.sourceCommit)&&token(delta.sourceAppTree));
+          assert.equal(value.sourceCommit,delta.baseManifest.sourceCommit);
+          assert.equal(delta.baseManifest.path,file);
+          assert.equal(blob(bytes),delta.baseManifest.gitBlob,'Historical base manifest bytes differ');
+          assert.equal(trimmed(['rev-parse','HEAD:'+file]),delta.baseManifest.gitBlob,'Final checkout changed the pinned historical manifest');
+          assert.equal(trimmed(['rev-parse','HEAD:'+deltaFile]),blob(deltaBytes));
+          function ensureCommit(id){
+           assert(token(id));
+           if(spawnSync('git',['cat-file','-e',id+'^{commit}'],{stdio:'ignore'}).status!==0)
+            execFileSync('git',['fetch','--no-tags','--depth=1','--filter=blob:none','origin',id],{stdio:['ignore','inherit','inherit']});
+           assert.equal(trimmed(['cat-file','-t',id]),'commit');
+          }
+          ensureCommit(value.sourceCommit);
+          ensureCommit(delta.sourceCommit);
+          assert.equal(trimmed(['rev-parse',delta.sourceCommit+':app']),delta.sourceAppTree,'Delta app tree does not identify its original source');
+          const baseRows=value.entries??value.files;assert(Array.isArray(baseRows));
+          const current=new Map(baseRows.filter(row=>assetPath(row.path)).map(row=>[row.path,{path:row.path,gitBlob:row.gitBlob??row.sha,bytes:row.bytes??row.size,mode:row.mode,provenance:'historical-base-manifest'}]));
+          assert.equal(current.size,delta.baseManifest.assetFileCount);
+          for(const row of current.values()){assert(assetPath(row.path)&&token(row.gitBlob)&&regular(row.mode),row.path);assert(Number.isSafeInteger(row.bytes)&&row.bytes>=0,row.path);}
+          function parseTree(encoded,prefix){
+           const rows=[];
+           for(const line of encoded.split('\0').filter(Boolean)){
+            const at=line.indexOf('\t');assert(at>0);
+            const fields=line.slice(0,at).split(' '),file=prefix+'/'+line.slice(at+1);
+            assert.equal(fields.length,3);assert.equal(fields[1],'blob',file);
+            assert(regular(fields[0])&&token(fields[2])&&assetPath(file),file);
+            rows.push({path:file,mode:fields[0],gitBlob:fields[2]});
+           }
+           return rows;
+          }
+          const changes=[],removed=[];
+          function apply(row,source){
+           assert(assetPath(row.path)&&regular(row.mode)&&token(row.gitBlob),row.path);
+           current.set(row.path,{...row,provenance:source});
+          }
+          assert.equal(delta.subtreeDeltas.length,19);
+          for(const subtree of delta.subtreeDeltas){
+           assert(assetPath(subtree.path)&&token(subtree.gitTree)&&subtree.sourceCommit===delta.sourceCommit,subtree.path);
+           assert.equal(trimmed(['rev-parse',delta.sourceCommit+':'+subtree.path]),subtree.gitTree,subtree.path+' source tree');
+           assert.equal(trimmed(['cat-file','-t',subtree.gitTree]),'tree');
+           if(subtree.baseGitTree===null){
+            assert.notEqual(spawnSync('git',['cat-file','-e',value.sourceCommit+':'+subtree.path],{stdio:'ignore'}).status,0,subtree.path+' unexpectedly exists in the declared base');
+            for(const row of parseTree(git(['ls-tree','-r','-z',subtree.gitTree]),subtree.path)){apply(row,'new-source-subtree:'+subtree.path);changes.push({status:'A',...row,subtree:subtree.path});}
+           }else{
+            assert(token(subtree.baseGitTree));
+            assert.equal(trimmed(['rev-parse',value.sourceCommit+':'+subtree.path]),subtree.baseGitTree,subtree.path+' base tree');
+            const fields=git(['diff-tree','--no-commit-id','--no-renames','--raw','--no-abbrev','-r','-z',subtree.baseGitTree,subtree.gitTree]).split('\0');
+            if(fields.at(-1)==='')fields.pop();assert.equal(fields.length%2,0);
+            for(let index=0;index<fields.length;index+=2){
+             const header=/^:(\d{6}) (\d{6}) ([a-f0-9]{40}) ([a-f0-9]{40}) ([AMDT])$/.exec(fields[index]);assert(header,'Unexpected source subtree diff header: '+fields[index]);
+             const [,oldMode,mode,oldBlob,gitBlob,status]=header,file=subtree.path+'/'+fields[index+1];assert(assetPath(file),file);
+             if(current.has(file))assert.equal(current.get(file).gitBlob,oldBlob,file+' previous source identity');
+             if(status==='D'){current.delete(file);removed.push({path:file,oldMode,oldBlob,sourceSubtree:subtree.path,scope:'Removed from the customization source inventory only; no filesystem deletion.'});continue;}
+             const row={path:file,mode,gitBlob};apply(row,'source-subtree-diff:'+subtree.path);changes.push({status,...row,oldMode,oldBlob,subtree:subtree.path});
+            }
+           }
+          }
+          assert.equal(delta.replacementFiles.length,27);
+          for(const row of delta.replacementFiles){
+           assert(assetPath(row.path)&&regular(row.mode)&&token(row.gitBlob),row.path);
+           assert.equal(trimmed(['rev-parse',delta.sourceCommit+':'+row.path]),row.gitBlob,row.path+' replacement source');
+           if(row.previousGitBlob&&current.has(row.path))assert.equal(current.get(row.path).gitBlob,row.previousGitBlob,row.path+' previous identity');
+           assert(Number.isSafeInteger(row.bytes)&&row.bytes>=0);
+           apply({path:row.path,mode:row.mode,gitBlob:row.gitBlob,bytes:row.bytes},'exact-source-replacement');
+          }
+          const rows=[...current.values()].sort((a,b)=>a.path.localeCompare(b.path));
+          assert(rows.length>0&&rows.length<8000,'Unexpected customization asset inventory size');
+          const head=new Map();
+          for(const line of git(['ls-tree','-r','-z','HEAD','--','public','art-source']).split('\0').filter(Boolean)){
+           const at=line.indexOf('\t'),parts=line.slice(0,at).split(' ');
+           head.set(line.slice(at+1),{mode:parts[0],type:parts[1],gitBlob:parts[2]});
+          }
+          for(const row of rows){
+           const final=head.get(row.path);
+           assert(final&&final.type==='blob',row.path+' missing final regular blob');
+           assert.equal(final.mode,row.mode,row.path+' final Git mode');
+           assert.equal(final.gitBlob,row.gitBlob,row.path+' final source identity');
+          }
+          // Explicit leaf patterns fetch a single bounded Git pack. Enumerating diffs
+          // never asks for blob sizes or recursively mounts the 8GB unchanged asset tree.
+          const pattern=file=>'/'+file.replace(/[\\*?\[\]]/g,'\\$&');
+          execFileSync('git',['sparse-checkout','add','--stdin'],{input:rows.map(row=>pattern(row.path)).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
+          const sizeLines=execFileSync('git',['cat-file','--batch-check=%(objectname) %(objecttype) %(objectsize)'],{input:rows.map(row=>row.gitBlob).join('\n')+'\n',encoding:'utf8',maxBuffer:8*1024*1024}).trim().split('\n');
+          assert.equal(sizeLines.length,rows.length);
+          const root=fs.realpathSync('.'),checked=[];
+          let total=0;
+          for(let index=0;index<rows.length;index++){
+           const row=rows[index],stat=fs.lstatSync(row.path);
+           assert(stat.isFile()&&!stat.isSymbolicLink(),row.path);
+           assert.equal(fs.realpathSync(row.path),path.join(root,row.path),row.path+' traverses a symlink');
+           const data=fs.readFileSync(row.path),actual=blob(data);
+           assert.equal(actual,row.gitBlob,row.path+' working bytes');
+           const size=/^([a-f0-9]{40}) blob (\d+)$/.exec(sizeLines[index]);assert(size,row.path+' blob metadata');
+           assert.equal(size[1],row.gitBlob);assert.equal(Number(size[2]),data.length,row.path+' source object size');
+           if(row.bytes!==undefined)assert.equal(data.length,row.bytes,row.path+' declared bytes');
+           assert.equal(Boolean(stat.mode&0o111),row.mode==='100755',row.path+' executable mode');
+           total+=data.length;assert(total<=2*1024*1024*1024,'Declared customization assets exceed the bounded two-gigabyte scope');
+           checked.push({path:row.path,gitBlob:row.gitBlob,mode:row.mode,bytes:data.length,sha256:sha256(data),provenance:row.provenance});
+          }
+          let contactSheet=null;
+          if(delta.contactSheet){
+           const sheet=delta.contactSheet;
+           assert(/^docs\/[A-Za-z0-9._/-]+$/.test(sheet.path)&&!sheet.path.split('/').includes('..')&&token(sheet.gitBlob));
+           assert.equal(trimmed(['rev-parse',delta.sourceCommit+':'+sheet.path]),sheet.gitBlob,'Declared contact-sheet source');
+           assert.equal(trimmed(['rev-parse','HEAD:'+sheet.path]),sheet.gitBlob,'Final contact-sheet identity');
+           if(!fs.existsSync(sheet.path))execFileSync('git',['sparse-checkout','add','--stdin'],{input:'/'+sheet.path+'\n',stdio:['pipe','inherit','inherit']});
+           const stat=fs.lstatSync(sheet.path);assert(stat.isFile()&&!stat.isSymbolicLink());
+           const data=fs.readFileSync(sheet.path);assert.equal(blob(data),sheet.gitBlob);assert.equal(data.length,sheet.bytes);
+           contactSheet={path:sheet.path,gitBlob:sheet.gitBlob,bytes:data.length,sha256:sha256(data),scope:'Exact contact-sheet bytes outside the runtime/source-art inventory; no human review implied.'};
+          }
+          fs.mkdirSync('outputs/qa-bible-final-20261203',{recursive:true});
+          const receipt={schema:'yautja.customisation-integration.inputs.composed.v1',sourceCommit:process.env.SOURCE_COMMIT,
+           sourceAppTree:trimmed(['rev-parse','HEAD:app']),historicalManifest:{path:file,gitBlob:blob(bytes),sha256:sha256(bytes),sourceCommit:value.sourceCommit,assetRows:delta.baseManifest.assetFileCount},
+           sourceDelta:{path:deltaFile,gitBlob:blob(deltaBytes),sha256:sha256(deltaBytes),sourceCommit:delta.sourceCommit,sourceAppTree:delta.sourceAppTree,subtrees:delta.subtreeDeltas.length,replacementFiles:delta.replacementFiles.length},
+           composition:{changedLeaves:changes,removedFromInventory:removed},files:checked.length,bytes:total,entries:checked,contactSheet,
+           humanArtValidated:false,canonCertified:false,scope:'Exact final HEAD blobs, modes and sizes for the historical asset-only manifest composed with nineteen immutable source-tree diffs and twenty-seven pinned replacements. Application entries are not certified. Diff enumeration never mounts unchanged asset trees; generated DLC runtime and future art candidates are separate.'};
+          fs.writeFileSync('outputs/qa-bible-final-20261203/customization-inputs.json',JSON.stringify(receipt,null,2)+'\n');
+          console.log(JSON.stringify({customizationInputsVerified:checked.length,bytes:total,sourceDeltaTrees:delta.subtreeDeltas.length,changedLeaves:changes.length,removedLeaves:removed.length,publicAndArtSourceOnly:true,wholeAssetTreeMounted:false,artApproval:false}));
+          NODE
+      - name: Prepare the local Prey pack and verify original sprites, props and Badlands roles
+        id: dlc_prepare
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          node dlc/prey-2022/tools/prepare-runtime.mjs
+          node --experimental-strip-types dlc/prey-2022/tools/test-sprites.mjs
+          node --experimental-strip-types dlc/prey-2022/tools/test-props.mjs
+          node --experimental-strip-types dlc/predator-badlands/runtime/tests/roles.test.mjs
+      - name: Preserve the exact generated local Prey runtime as a separate bounded artifact
+        id: prey_runtime
+        if: always() && steps.dlc_prepare.outcome == 'success'
+        run: |
+          python3 - <<'PY'
+          import os,json,hashlib,zipfile
+          from pathlib import Path
+          root=Path('public/game/dlc/prey-1719')
+          assert root.is_dir()
+          files=sorted(file for file in root.rglob('*') if file.is_file())
+          assert files and len(files)<1000
+          assert all(not file.is_symlink() for file in root.rglob('*'))
+          out=Path('outputs/qa-bible-prey-runtime-20261203');out.mkdir(parents=True,exist_ok=True)
+          target=out/'prey-1719-runtime.zip'
+          entries=[]
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+              for file in files:
+                  data=file.read_bytes()
+                  entries.append({'path':file.as_posix(),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+                  z.write(file,'prey-1719/'+file.relative_to(root).as_posix())
+          assert target.stat().st_size<128*1024*1024
+          receipt={'schema':'yautja.local-prey-runtime-artifact.v1','sourceCommit':os.environ['SOURCE_COMMIT'],'runId':os.environ['GITHUB_RUN_ID'],'files':len(entries),'bytes':sum(row['bytes'] for row in entries),'zipBytes':target.stat().st_size,'zipSha256':hashlib.sha256(target.read_bytes()).hexdigest(),'entries':entries,'scope':'Generated locally from the committed Prey pack, retained only as a CI artifact. Not admitted to Git or Vercel; no art or full campaign approval.'}
+          (out/'manifest.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps({key:value for key,value in receipt.items() if key!='entries'}))
+          PY
+      - name: Read the installed Next client guide and pin exact source and tests
         id: source
         if: always() && steps.install.outcome == 'success'
         run: |
           node --input-type=module <<'NODE'
-          import fs from 'node:fs'; import assert from 'node:assert/strict'; import {execFileSync} from 'node:child_process';
-          import {createHash} from 'node:crypto';
-          const directory='outputs/qa-bible-preflight-20261203';fs.mkdirSync(directory,{recursive:true});
-          const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
-          assert.equal(git(['rev-parse','HEAD']),process.env.SOURCE_COMMIT);
-          assert.equal(git(['rev-parse','HEAD:app']),process.env.SOURCE_APP_TREE);
-          const guide='node_modules/next/dist/docs/01-app/03-api-reference/01-directives/use-client.md';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const source=process.env.SOURCE_COMMIT;
+          const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:24*1024*1024}).trim();
+          assert.equal(git(['rev-parse','HEAD']),source);
+          fs.mkdirSync('outputs/qa-bible-final-20261203',{recursive:true});
           const next=JSON.parse(fs.readFileSync('node_modules/next/package.json','utf8'));
-          assert(fs.existsSync(guide),'Installed Next guide is required');
-          fs.writeFileSync(directory+'/installed-next-guide.txt',JSON.stringify({version:next.version,guide})+'\n'+fs.readFileSync(guide,'utf8'));
-          const files=[
-           'tests/warp-epochs-v165.test.mjs',
-           'tests/warp-contract-branches-20261203.test.mjs',
-           'tests/warp-contracts-w01-w02-runtime-20261203.test.mjs',
-           'tests/orbital-signals-v175.test.mjs',
-           'tests/orbital-signals-all-systems-20261203.test.mjs',
-           'tests/dev-strategic-exercises-20261203.test.mjs',
-           'tests/dev-travel-destinations.test.mjs',
-           'tests/dev-travel-session.test.mjs',
-           'tests/youth-native-supplement-art-20261203.test.mjs',
-           'tests/scene-image-loader-v94.test.mjs',
-           'tests/native-image-preload-v94.test.mjs',
-           'tests/export-bible-reprise-20261203.test.mjs'
-          ];
-          for(const file of files)assert(fs.existsSync(file),'Missing selected source test '+file);
-          const value={schema:'yautja.bible-source-preflight.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:process.env.SOURCE_APP_TREE,
-           runURL:'https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID,
-           runId:Number(process.env.GITHUB_RUN_ID),attempt:Number(process.env.GITHUB_RUN_ATTEMPT),
-           status:'PENDING_FULL_QUALIFICATION',files,lockSha256:createHash('sha256').update(fs.readFileSync('package-lock.json')).digest('hex'),
-           scope:'Source-only selected model/static checks and TypeScript diagnostics; no native binary hydration, browser, production/desktop build, art admission, Windows or publication qualification.',
-           nativeBinaryAssetsHydrated:false,browserPlayed:false,productionBuildRun:false,desktopBuildRun:false,
-           nativeFullVictoryQualified:false,remoteMultiplayerQualified:false,physicalControllerQualified:false,humanArtValidated:false,canonCertified:false};
-          fs.writeFileSync(directory+'/source.json',JSON.stringify(value,null,2)+'\n');
-          fs.writeFileSync(directory+'/selection.json',JSON.stringify({sourceCommit:value.sourceCommit,files},null,2)+'\n');
-          console.log(JSON.stringify({sourceCommit:value.sourceCommit,sourceAppTree:value.sourceAppTree,files:files.length,next:next.version,scope:value.scope}));
+          const guide='node_modules/next/dist/docs/01-app/03-api-reference/01-directives/use-client.md';
+          assert(fs.existsSync(guide),'Installed Next client guide is required');
+          const text=fs.readFileSync(guide,'utf8');
+          console.log(JSON.stringify({version:next.version,guide})); console.log(text);
+          fs.writeFileSync('outputs/qa-bible-final-20261203/installed-next-guide.txt',JSON.stringify({version:next.version,guide})+'\n'+text);
+          fs.writeFileSync('outputs/qa-bible-final-20261203/source.json',JSON.stringify({sourceCommit:source,sourceAppTree:git(['rev-parse','HEAD:app']),sourceRootTree:git(['rev-parse','HEAD^{tree}']),baseCommit:process.env.BASE_COMMIT,workflowRef:process.env.GITHUB_WORKFLOW_REF,workflowCommit:process.env.GITHUB_WORKFLOW_SHA,scope:'Exact immutable source; generated Prey runtime and sparse materialization are separately recorded.'},null,2)+'\n');
+          const explicit=['tests/dev-travel-destinations.test.mjs','tests/dev-travel-session.test.mjs','tests/dev-strategic-exercises-20261203.test.mjs','tests/hunter-official-part-art-v215.test.mjs','tests/earth-field-gift-replay-discrimination-20261203.test.mjs','tests/warp-epochs-v165.test.mjs','tests/warp-greyback-wgb.test.mjs','tests/warp-module-bay.test.mjs','tests/tantalus-warp-v167.test.mjs','tests/warp-contract-branches-20261203.test.mjs','tests/orbital-signals-v175.test.mjs','tests/orbital-signals-all-systems-20261203.test.mjs','tests/space-routes-v159.test.mjs','tests/mausoleum.test.mjs','tests/campaign-slots.test.mjs','tests/save-storage-status.test.mjs','tests/sound-lifecycle.test.mjs','tests/desktop-protocol.test.mjs','tests/desktop-build-paths.test.mjs','tests/desktop-image-windows.test.mjs','tests/active-hunt-ownership.test.mjs','tests/active-hunt-save.test.mjs','tests/game-client-active-hunt.test.mjs','tests/native-image-preload-v94.test.mjs','tests/page-activity-v94.test.mjs'];
+          const changed=git(['diff','--name-only',process.env.BASE_COMMIT,source,'--','tests']).split('\n').filter(file=>/^tests\/.*\.test\.(mjs|ts)$/.test(file));
+          const files=[...new Set([...explicit,...changed])].filter(file=>fs.existsSync(file)).sort();
+          for(const file of explicit)assert(files.includes(file),'Missing required test '+file);
+          const lint=git(['diff','--name-only',process.env.BASE_COMMIT,source,'--','app','scripts','tests','desktop']).split('\n').filter(file=>/\.(ts|tsx|mjs)$/.test(file)&&fs.existsSync(file));
+          fs.writeFileSync('outputs/qa-bible-final-20261203/selection.json',JSON.stringify({sourceCommit:source,files,lint,scope:'Explicit adjacent suites plus every added or changed test and changed maintained TypeScript/MJS source.'},null,2)+'\n');
           NODE
-      - name: Execute only the twelve selected source/model suites
+      - name: Execute current gameplay, saves, new branches and adjacent suites
         id: node
         if: always() && steps.source.outcome == 'success'
         run: |
           node --input-type=module <<'NODE'
-          import fs from 'node:fs'; import {spawnSync} from 'node:child_process';
-          const directory='outputs/qa-bible-preflight-20261203';
-          const selection=JSON.parse(fs.readFileSync(directory+'/selection.json','utf8'));
+          import fs from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const directory='outputs/qa-bible-final-20261203',selection=JSON.parse(fs.readFileSync(directory+'/selection.json','utf8'));
           const args=['--experimental-strip-types','--test','--test-concurrency=1',...selection.files];
-          const run=spawnSync(process.execPath,args,{encoding:'utf8',maxBuffer:96*1024*1024});
-          const log=(run.stdout||'')+(run.stderr||'');fs.writeFileSync(directory+'/node-tests.log',log);process.stdout.write(log);
-          const count=label=>Number([...log.matchAll(new RegExp('^# '+label+' (\\d+)','gm'))].at(-1)?.[1]??NaN);
-          const receipt={schema:'yautja.bible-preflight-node.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:process.env.SOURCE_APP_TREE,
-           status:run.status===0?'PASS_SELECTED_SOURCE_TESTS':'FAIL',globalQualification:'PENDING_FULL_QUALIFICATION',
-           exitCode:run.status,signal:run.signal,files:selection.files.length,command:['node',...args],tests:count('tests'),passed:count('pass'),failed:count('fail'),skipped:count('skipped'),
-           infrastructureIndicators:log.split('\n').filter(line=>/ENOENT|Cannot find module|ERR_MODULE_NOT_FOUND|asset.*missing/i.test(line)).slice(0,40),
-           scope:'Actual selected Node outcomes. Missing sparse assets/modules are explicit infrastructure diagnostics; failures are not suppressed or promoted to gameplay/art completion.'};
+          const result=spawnSync(process.execPath,args,{encoding:'utf8',maxBuffer:96*1024*1024});
+          const log=(result.stdout||'')+(result.stderr||''); fs.writeFileSync(directory+'/node-tests.log',log);
+          process.stdout.write(log);
+          const count=name=>Number([...log.matchAll(new RegExp('^# '+name+' (\\d+)','gm'))].at(-1)?.[1]??NaN);
+          const receipt={sourceCommit:process.env.SOURCE_COMMIT,status:result.status===0?'PASS':'FAIL',exitCode:result.status,signal:result.signal,files:selection.files.length,command:[process.execPath,...args],tests:count('tests'),passed:count('pass'),failed:count('fail'),skipped:count('skipped')};
           fs.writeFileSync(directory+'/node-result.json',JSON.stringify(receipt,null,2)+'\n');
-          if(run.error)throw run.error;process.exitCode=run.status??1;
+          if(result.error)throw result.error; process.exitCode=result.status??1;
           NODE
-      - name: Generate the actual Next route types without a production build
-        id: typegen
+      - name: Reuse the installed browser or install locked Playwright Chromium
         if: always() && steps.install.outcome == 'success'
         run: |
-          mkdir -p outputs/qa-bible-preflight-20261203
-          set -o pipefail
-          node node_modules/next/dist/bin/next typegen 2>&1 | tee outputs/qa-bible-preflight-20261203/typegen.log
-      - name: Typecheck the actual application without emitting code
+          candidate_chrome=$(command -v google-chrome || command -v chromium || true)
+          if [ -z "$candidate_chrome" ]; then
+            node node_modules/playwright-core/cli.js install --with-deps chromium
+            candidate_chrome=$(node --input-type=module -e "import {chromium} from 'playwright-core';process.stdout.write(chromium.executablePath())")
+          fi
+          test -x "$candidate_chrome"
+          {
+            echo "AUDIT_CHROME_EXECUTABLE=$candidate_chrome"
+            echo "CHROMIUM_EXECUTABLE=$candidate_chrome"
+            echo "CHROMIUM_PATH=$candidate_chrome"
+          } >> "$GITHUB_ENV"
+      - name: Lint the actual changed maintained sources without lowering rules
+        id: lint
+        if: always() && steps.source.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const selection=JSON.parse(fs.readFileSync('outputs/qa-bible-final-20261203/selection.json','utf8'));
+          if(!selection.lint.length)throw Error('No changed maintained sources were selected');
+          const result=spawnSync(process.execPath,['node_modules/eslint/bin/eslint.js',...selection.lint],{stdio:'inherit'});
+          if(result.error)throw result.error;process.exitCode=result.status??1;
+          NODE
+      - name: Typecheck the actual application including current routes
         id: typecheck
         if: always() && steps.install.outcome == 'success'
         run: |
-          mkdir -p outputs/qa-bible-preflight-20261203
-          set -o pipefail
-          node node_modules/typescript/bin/tsc --noEmit 2>&1 | tee outputs/qa-bible-preflight-20261203/typecheck.log
-      - name: Preserve source identity after the diagnostic commands
-        id: unchanged
-        if: always() && steps.source.outcome == 'success'
+          node node_modules/next/dist/bin/next typegen
+          npm run typecheck
+      - name: Build the desktop renderer and preserve Windows QA as a distinct unexecuted target
+        id: desktop
+        if: always() && steps.install.outcome == 'success'
         run: |
-          git diff --exit-code -- app scripts tests types package.json package-lock.json tsconfig.json next.config.ts
-      - name: Record diagnostics without certifying final qualification
-        id: summary
+          npm run build:desktop
+      - name: Build the real Next production application without private fixture flags
+        id: build
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          npm run build:production
+      - name: Freeze actual mounted runtime after the successful Next build
+        id: freeze
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const directory='outputs/qa-bible-final-20261203',target=directory+'/runtime-inputs.json';
+          const script=String.raw`
+          import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process'; import {createHash} from 'node:crypto';
+          const entries=[],roots=['app','scripts','public','content','desktop','types','build','.openai','art-source/official-parts-v215','docs/customisation-yautja-v181-source-inventory.csv','package.json','package-lock.json','next.config.ts','tsconfig.json'];
+          function visit(file){if(!fs.existsSync(file))return;const stat=fs.lstatSync(file);assert(!stat.isSymbolicLink(),'Unexpected runtime symlink: '+file);if(stat.isDirectory()){for(const name of fs.readdirSync(file).sort())visit(path.posix.join(file,name));}else{assert(stat.isFile());const bytes=fs.readFileSync(file);entries.push({path:file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});}}
+          for(const root of roots)visit(root);
+          const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();assert.equal(git(['rev-parse','HEAD']),process.env.SOURCE_COMMIT);
+          const value={schema:'yautja.bible-runtime-freeze.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:git(['rev-parse','HEAD:app']),scope:'All physically mounted runtime sources, native art, generated DLC runtime and actual recipes. Generated Prey resources are separately prepared from their committed source pack. Sparse omissions are not claimed.',files:entries.length,bytes:entries.reduce((sum,row)=>sum+row.bytes,0),entries};
+          const encoded=JSON.stringify(value,null,2)+'\n',file='outputs/qa-bible-final-20261203/runtime-inputs.json';
+          if(process.argv[2]==='--write')fs.writeFileSync(file,encoded);else{assert.equal(process.argv[2],'--check');assert.equal(fs.readFileSync(file,'utf8'),encoded,'Runtime bytes changed during browser verification');}
+          console.log(JSON.stringify({status:process.argv[2]==='--write'?'SNAPSHOT_WRITTEN':'PASS',files:entries.length,sha256:createHash('sha256').update(encoded).digest('hex')}));
+          `;
+          fs.mkdirSync(directory,{recursive:true});
+          fs.writeFileSync(directory+'/verify-runtime.mjs',script);
+          execFileSync(process.execPath,[directory+'/verify-runtime.mjs','--write'],{stdio:'inherit'});
+          execFileSync(process.execPath,[directory+'/verify-runtime.mjs','--check'],{stdio:'inherit'});
+          NODE
+      - name: Play real compiled dev route, four war modes and memory-only orbital controls
+        id: dev
+        if: always() && steps.freeze.outcome == 'success'
+        env:
+          BIBLE_DEV_SOURCE_COMMIT: 950954546e35ceb9db99a65c6fa4cdb46f4bc10f
+        run: |
+          mkdir -p outputs/qa-bible-dev-20261203
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4196 > outputs/qa-bible-dev-20261203/shared-next.log 2>&1 &
+          bible_dev_server_pid=$!
+          trap 'kill "$bible_dev_server_pid" 2>/dev/null || true' EXIT
+          node --input-type=module <<'NODE'
+          for(let attempt=0;attempt<180;attempt++){
+           try{const response=await fetch('http://127.0.0.1:4196/dev');if(response.status===200)process.exit(0);}catch{}
+           await new Promise(resolve=>setTimeout(resolve,500));
+          }
+          throw Error('Shared production Next /dev did not become ready');
+          NODE
+          BIBLE_DEV_EXTERNAL_SERVER=1 BIBLE_DEV_QA_URL=http://127.0.0.1:4196/dev node scripts/qa-bible-dev-20261203.mjs
+          DEV_EXERCISES_EXTERNAL_SERVER=1 DEV_EXERCISES_ORIGIN=http://127.0.0.1:4196 DEV_EXERCISES_CASES=apparence-du-chasseur-en-atelier-et-en-chasse,forge-deux-armes-deux-paliers,smart-disc-et-equipement-de-terrain,campagne-et-stockage-preserves node scripts/qa-dev-exercises-browser.mjs
+      - name: Play all six replayable Warp contracts with native reducers and controls
+        id: warp
+        if: always() && steps.freeze.outcome == 'success'
+        run: |
+          node scripts/qa-warp-replay-contracts-20261203.mjs
+      - name: Fly the actual GameClient through fourteen signals and twelve systems
+        id: orbital
+        if: always() && steps.freeze.outcome == 'success'
+        run: |
+          node scripts/qa-orbital-signals-v175-browser.mjs
+      - name: Play actual Badlands and local Prey through the compiled opt-in Next fixture
+        id: dlc
+        if: always() && steps.freeze.outcome == 'success'
+        run: |
+          mkdir -p outputs/qa-mausoleum-dlc-20261203
+          YAUTJA_LOCAL_VISUAL_QA_V90=1 YAUTJA_LOCAL_MAUSOLEUM_DLC_QA_20261203=1 node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4174 > outputs/qa-mausoleum-dlc-20261203/next-server.log 2>&1 &
+          bible_dlc_server_pid=$!
+          trap 'kill "$bible_dlc_server_pid" 2>/dev/null || true' EXIT
+          node --input-type=module <<'NODE'
+          for(let attempt=0;attempt<180;attempt++){
+           try{const response=await fetch('http://127.0.0.1:4174/visual-qa-v90');if(response.status===200)process.exit(0);}catch{}
+           await new Promise(resolve=>setTimeout(resolve,500));
+          }
+          throw Error('Local opt-in Next fixture did not become ready');
+          NODE
+          MAUSOLEUM_DLC_QA_URL=http://127.0.0.1:4174/visual-qa-v90 node scripts/qa-mausoleum-dlc-20261203.mjs
+      - name: Keep the local fixture unavailable without opt-in and on Vercel
+        id: guards
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'; import assert from 'node:assert/strict'; import {spawn} from 'node:child_process';
+          const rows=[];
+          async function check(port,extra,label){
+           const log=fs.openSync('outputs/qa-bible-final-20261203/guard-'+label+'.log','w');
+           const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port',String(port)],{env:{...process.env,...extra},stdio:['ignore',log,log]});fs.closeSync(log);
+           try{
+            let status=null;for(let attempt=0;attempt<120;attempt++){if(server.exitCode!==null)throw Error('Guard server exited '+label);try{const response=await fetch('http://127.0.0.1:'+port+'/visual-qa-v90');status=response.status;break;}catch{}await new Promise(resolve=>setTimeout(resolve,250));}
+            assert.equal(status,404,label+' must stay unavailable');rows.push({label,status});
+           }finally{server.kill('SIGTERM');await new Promise(resolve=>{const timer=setTimeout(()=>{server.kill('SIGKILL');resolve();},5000);server.once('exit',()=>{clearTimeout(timer);resolve();});});}
+          }
+          await check(4181,{YAUTJA_LOCAL_VISUAL_QA_V90:'0',YAUTJA_LOCAL_MAUSOLEUM_DLC_QA_20261203:'0'},'no-opt-in');
+          await check(4182,{VERCEL:'1',YAUTJA_LOCAL_VISUAL_QA_V90:'1',YAUTJA_LOCAL_MAUSOLEUM_DLC_QA_20261203:'1'},'vercel-rejected');
+          fs.writeFileSync('outputs/qa-bible-final-20261203/opt-in-guards.json',JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,status:'PASS',entries:rows},null,2)+'\n');
+          NODE
+      - name: Reject any mounted runtime change after the actual browsers
+        id: final_freeze
+        if: always() && steps.freeze.outcome == 'success'
+        run: |
+          node outputs/qa-bible-final-20261203/verify-runtime.mjs --check
+          git diff --exit-code -- app scripts tests public
+      - name: Record every actual core outcome before evidence-backed workbook export
+        id: qualification
         if: always()
         env:
           CHECK_INSTALL: ${{ steps.install.outcome }}
+          CHECK_ASSETS: ${{ steps.assets.outcome }}
+          CHECK_CUSTOM_ASSETS: ${{ steps.custom_assets.outcome }}
+          CHECK_DLC_PREPARE: ${{ steps.dlc_prepare.outcome }}
+          CHECK_PREY_RUNTIME: ${{ steps.prey_runtime.outcome }}
           CHECK_SOURCE: ${{ steps.source.outcome }}
           CHECK_NODE: ${{ steps.node.outcome }}
-          CHECK_TYPEGEN: ${{ steps.typegen.outcome }}
+          CHECK_LINT: ${{ steps.lint.outcome }}
           CHECK_TYPECHECK: ${{ steps.typecheck.outcome }}
-          CHECK_UNCHANGED: ${{ steps.unchanged.outcome }}
+          CHECK_BUILD: ${{ steps.build.outcome }}
+          CHECK_FREEZE: ${{ steps.freeze.outcome }}
+          CHECK_DEV: ${{ steps.dev.outcome }}
+          CHECK_WARP: ${{ steps.warp.outcome }}
+          CHECK_ORBITAL: ${{ steps.orbital.outcome }}
+          CHECK_DLC: ${{ steps.dlc.outcome }}
+          CHECK_GUARDS: ${{ steps.guards.outcome }}
+          CHECK_DESKTOP: ${{ steps.desktop.outcome }}
+          CHECK_FINAL_FREEZE: ${{ steps.final_freeze.outcome }}
         run: |
           node --input-type=module <<'NODE'
-          import fs from 'node:fs'; import assert from 'node:assert/strict';
-          const directory='outputs/qa-bible-preflight-20261203';fs.mkdirSync(directory,{recursive:true});
-          const checks=['install','source','node','typegen','typecheck','unchanged'].map(id=>({id,outcome:process.env['CHECK_'+id.toUpperCase()]||'missing'}));
-          const value={schema:'yautja.bible-preflight-summary.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:process.env.SOURCE_APP_TREE,
-           status:checks.every(row=>row.outcome==='success')?'PASS_PREFLIGHT_ONLY':'FAIL_PREFLIGHT',
-           globalQualification:'PENDING_FULL_QUALIFICATION',runURL:'https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID,
-           runId:Number(process.env.GITHUB_RUN_ID),attempt:Number(process.env.GITHUB_RUN_ATTEMPT),checks,
-           scope:'Read-only source diagnostics on the immutable composite. Native binary hydration, browsers, Next production build, desktop/Windows and new art admission are not run. This is not a Bible final qualification and cannot promote workbook/canon criteria.',
-           nativeBinaryAssetsHydrated:false,browserPlayed:false,productionBuildRun:false,desktopBuildRun:false,
-           nativeFullVictoryQualified:false,remoteMultiplayerQualified:false,physicalControllerQualified:false,humanArtValidated:false,canonCertified:false};
-          fs.writeFileSync(directory+'/preflight-summary.json',JSON.stringify(value,null,2)+'\n');console.log(JSON.stringify(value));
-          assert.equal(value.status,'PASS_PREFLIGHT_ONLY','Preflight failed or missing command; inspect retained diagnostics before final qualification');
+          import fs from 'node:fs'; import assert from 'node:assert/strict'; import {execFileSync} from 'node:child_process';
+          const directory='outputs/qa-bible-final-20261203';fs.mkdirSync(directory,{recursive:true});
+          const groups={install:['INSTALL'],assets:['ASSETS','CUSTOM_ASSETS','DLC_PREPARE','PREY_RUNTIME'],source:['SOURCE'],node:['NODE'],lint:['LINT'],typecheck:['TYPECHECK'],build:['BUILD'],freeze:['FREEZE'],dev:['DEV'],warp:['WARP'],orbital:['ORBITAL'],dlc:['DLC','GUARDS'],desktop:['DESKTOP'],final_freeze:['FINAL_FREEZE']};
+          const scopes={
+           install:'Locked npm dependency installation without lifecycle scripts; no gameplay or art approval.',
+           assets:'Exact official runtime, declared scene fixtures and customization public/source-art Git bytes composed from the pinned historical manifest plus19source-tree diffs and27replacements; generated Prey pack, original sprite/prop checks and Badlands roles remain separately identified. No human or canonical art approval.',
+           source:'Immutable source/app tree, installed Next guide and exact selected test/lint inputs.',
+           node:'Actual selected Node suites for rules, save compatibility and added/changed assertions; source/static assertions are not browser interactions.',
+           lint:'Existing ESLint rules on changed maintained TypeScript and MJS files; no gameplay claim.',
+           typecheck:'Next route generation and whole current application TypeScript; no browser or art claim.',
+           build:'Real Next production build without local visual-QA flags; no completed mission claim.',
+           freeze:'SHA256 inventory of physically mounted runtime sources, native resources, generated DLC runtime and actual recipes; sparse omissions are not claimed.',
+           dev:'Actual compiled Next /dev in1440/390/320 browser contexts: four war modes and dossiers, memory-only orbital journal, two boarding kinds played to the real sas callback, partial/successful O6-M27 agreements, V225 vehicle travel to the actual V227 Cartographers POI and foot travel. Real keyboard/touch controls, true blur pause and held-input cleanup; campaign storage and served build/source bytes are checked. Five generated Ahab studies additionally check exact served PNG bytes/dimensions, real crop transparency and zoom focus/return at three viewports, without rig or canonical/human validation. Four explicitly selected existing exercises also play hunter appearance from workshop into hunt, two-weapon forge progression, Smart Disc/equipment and storage preservation on the same production server. These four cases do not visually certify19morphotypes or406variants. No full campaign/HuntCanvas victory.',
+           warp:'Actual WarpEpochsPanel component host, six replay contracts, native reducers and successor guards, keyboard/touch contexts and checkpoint/archive reload; explicit prerequisite fixture, not full GameClient admission.',
+           orbital:'Actual Vite GameClient, fourteen signals in twelve systems, three browser viewports, real route/flight gestures and archive reload; explicit admission fixture, not full campaign victory or performance measurement.',
+           dlc:'Server-opt-in compiled Next Mausoleum component fixture, actual Badlands/local Prey runtime controls, host pause/return and save ownership; private route stays404 without opt-in and on Vercel. No whole GameClient/campaign or Windows claim.',
+           desktop:'Actual desktop renderer build only. Adjacent protocol, build-path and image-window functions are exercised by the Node group. qa:desktop requires a packaged Windows EXE and is not run on this Linux runner; no Windows or physical-device approval.',
+           final_freeze:'Final mounted-byte inventory and tracked-source comparison after actual browsers; no reattribution of historical proofs.'
+          };
+          const reports={assets:'native-assets.json',source:'source.json',node:'node-result.json',freeze:'runtime-inputs.json',dev:'../qa-bible-dev-20261203/report.json',warp:'../qa-warp-replay-contracts-20261203/report.json',orbital:'../qa-orbital-signals-v175/report.json',dlc:'../qa-mausoleum-dlc-20261203/report.json',final_freeze:'runtime-inputs.json'};
+          const checks=Object.entries(groups).map(([id,ids])=>{const commands=ids.map(name=>({id:name.toLowerCase(),outcome:process.env['CHECK_'+name]||'missing'}));const outcome=commands.every(row=>row.outcome==='success')?'success':'failure';return {id,outcome,status:outcome==='success'?'PASS':'FAIL',scope:scopes[id],...(reports[id]?{reportPath:reports[id]}:{}),commands};});
+          const value={schema:'yautja.bible-integration-qualification.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:execFileSync('git',['rev-parse','HEAD:app'],{encoding:'utf8'}).trim(),status:checks.length===14&&checks.every(row=>row.status==='PASS')?'PASS':'FAIL',runURL:'https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID,runId:Number(process.env.GITHUB_RUN_ID),attempt:Number(process.env.GITHUB_RUN_ATTEMPT),workflowRef:process.env.GITHUB_WORKFLOW_REF,workflowCommit:process.env.GITHUB_WORKFLOW_SHA,checks,scope:'Recorded source-pinned commands only. Real compiled Next /dev, component-host Warp contracts, real Vite GameClient orbital journeys, local server-opt-in Next Mausoleum fixture, and a distinct desktop build. Explicit fixture admissions are not complete campaign victories. Workbooks are qualified separately after this core receipt.',nativeFullVictoryQualified:false,remoteMultiplayerQualified:false,physicalControllerQualified:false,humanArtValidated:false,canonCertified:false,windowsExecutableTested:false,qaDesktopWindows:'NOT_RUN_LINUX_RUNNER'};
+          fs.writeFileSync(directory+'/qualification.json',JSON.stringify(value,null,2)+'\n');
+          console.log(JSON.stringify({status:value.status,sourceCommit:value.sourceCommit,checks:checks.length}));
+          assert.equal(value.status,'PASS','At least one required qualification command failed or did not run');
           NODE
-      - name: Retain this run and attempt without replacing historical evidence
+      - name: Export both workbooks from actual core proofs and independently read back XML
+        id: workbooks
+        if: always() && steps.qualification.outcome == 'success'
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          const tree=execFileSync('git',['rev-parse','HEAD:app'],{encoding:'utf8'}).trim();
+          const args=['scripts/export-bible-reprise-20261203.mjs','--source-commit='+process.env.SOURCE_COMMIT,'--source-app-tree='+tree];
+          execFileSync(process.execPath,args,{stdio:'inherit'});
+          execFileSync(process.execPath,[...args,'--check'],{stdio:'inherit'});
+          NODE
+      - name: Require actual core and workbook success together
+        id: final_summary
+        if: always()
+        env:
+          WORKBOOK_OUTCOME: ${{ steps.workbooks.outcome }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'; import assert from 'node:assert/strict'; import {createHash} from 'node:crypto';
+          const directory='outputs/qa-bible-final-20261203';
+          const read=name=>{try{return JSON.parse(fs.readFileSync(directory+'/'+name,'utf8'));}catch{return null;}};
+          const core=read('qualification.json'),workbooks=read('workbook-result.json');
+          const status=core?.status==='PASS'&&workbooks?.status==='PASS'&&process.env.WORKBOOK_OUTCOME==='success'?'PASS':'FAIL';
+          const value={schema:'yautja.bible-final-summary.v1',sourceCommit:process.env.SOURCE_COMMIT,sourceAppTree:core?.sourceAppTree??null,status,runURL:'https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID,coreQualification:{path:'qualification.json',status:core?.status??'MISSING',sha256:core?createHash('sha256').update(fs.readFileSync(directory+'/qualification.json')).digest('hex'):null},workbookResult:{path:'workbook-result.json',status:workbooks?.status??'MISSING',outcome:process.env.WORKBOOK_OUTCOME},scope:'Final result only when the actual core commands and evidence-backed workbook export/readback both pass. Historical partial requirements and all human/canonical limits remain unchanged.'};
+          fs.mkdirSync(directory,{recursive:true});fs.writeFileSync(directory+'/final-summary.json',JSON.stringify(value,null,2)+'\n');console.log(JSON.stringify(value));assert.equal(status,'PASS');
+          NODE
+      - name: Preserve reports and captures even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: bible-source-preflight-${{ github.run_id }}-${{ github.run_attempt }}
-          path: outputs/qa-bible-preflight-20261203/
+          name: bible-native-20261203
+          path: |
+            outputs/qa-bible-final-20261203/
+            outputs/qa-bible-dev-20261203/
+            outputs/qa-dev-exercises/
+            outputs/qa-warp-replay-contracts-20261203/
+            outputs/qa-orbital-signals-v175/
+            outputs/qa-mausoleum-dlc-20261203/
+            outputs/qa-asset-raccords-20261120/
           if-no-files-found: error
           retention-days: 30
+      - name: Retain the generated local Prey pack separately from public evidence
+        if: always() && steps.prey_runtime.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bible-local-prey-runtime-20261203
+          path: outputs/qa-bible-prey-runtime-20261203/
+          if-no-files-found: error
+          retention-days: 30
+  publish-evidence:
+    needs: verify-native
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Download only this run's bounded evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bible-native-20261203
+          path: evidence
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Publish readable native evidence in a new branch, without application files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CORE_CONCLUSION: ${{ needs.verify-native.result }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          const base=path.resolve('evidence'),files=[];
+          function walk(directory){for(const entry of fs.readdirSync(directory,{withFileTypes:true})){
+            const file=path.join(directory,entry.name);assert(!entry.isSymbolicLink(),'No evidence symlinks');
+            if(entry.isDirectory())walk(file);else{assert(entry.isFile());files.push(file);}
+          }}
+          walk(base);assert(files.length>0&&files.length<=500);
+          const allowed=new Set(['qa-bible-final-20261203','qa-bible-dev-20261203','qa-warp-replay-contracts-20261203','qa-orbital-signals-v175','qa-mausoleum-dlc-20261203','qa-dev-exercises','qa-dev-travel','qa-asset-raccords-20261120']);
+          let total=0;
+          const entries=files.map(file=>{
+            const relative=path.relative(base,file).split(path.sep).join('/');
+            assert(!relative.startsWith('../')&&allowed.has(relative.split('/')[0]),relative);
+            assert(/\.(png|json|txt|mjs|log|csv|xlsx)$/.test(relative),relative);
+            const bytes=fs.readFileSync(file);assert(bytes.length<=15*1024*1024);total+=bytes.length;
+            return {path:'outputs/'+relative,bytes};
+          });assert(total<=128*1024*1024);
+          const repository='darknigthmare/yautja-la-longue-chasse';
+          const request=async(endpoint,body)=>{
+            const response=await fetch('https://api.github.com/repos/'+repository+'/'+endpoint,{method:'POST',
+              headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},
+              body:JSON.stringify(body)});
+            const value=await response.json();if(!response.ok)throw new Error(endpoint+' '+response.status+' '+value.message);return value;
+          };
+          const tree=[];
+          for(const entry of entries){
+            const blob=await request('git/blobs',{encoding:'base64',content:entry.bytes.toString('base64')});
+            tree.push({path:entry.path,mode:'100644',type:'blob',sha:blob.sha});
+          }
+          // Keep the new evidence branch excluded from automatic Vercel deployments.
+          const config=await request('git/blobs',{encoding:'utf-8',content:JSON.stringify({git:{deploymentEnabled:{'codex/bible-evidence-*':false}}})+'\n'});
+          tree.push({path:'vercel.json',mode:'100644',type:'blob',sha:config.sha});
+          const receipt=await request('git/blobs',{encoding:'utf-8',content:JSON.stringify({sourceCommit:process.env.SOURCE_COMMIT,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,qualificationConclusion:process.env.CORE_CONCLUSION,files:entries.length,bytes:total,scope:'Evidence only; each report keeps its actual pass/failure and limitations.'},null,2)+'\n'});
+          tree.push({path:'outputs/qa-bible-final-20261203/published-evidence.json',mode:'100644',type:'blob',sha:receipt.sha});
+          const created=await request('git/trees',{tree});
+          const commit=await request('git/commits',{tree:created.sha,parents:['d86e9e3cb0443d98c01d964f3f718c9b3963025e'],message:'Conserver les preuves de reprise de Bible du run '+process.env.GITHUB_RUN_ID});
+          const branch='codex/bible-evidence-'+process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
+          await request('git/refs',{ref:'refs/heads/'+branch,sha:commit.sha});
+          console.log(JSON.stringify({branch,commit:commit.sha,sourceCommit:process.env.SOURCE_COMMIT,files:entries.length,coreConclusion:process.env.CORE_CONCLUSION}));
+          NODE

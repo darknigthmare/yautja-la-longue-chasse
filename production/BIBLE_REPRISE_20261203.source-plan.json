@@ -2,7 +2,7 @@
   "schema": "yautja.bible-reprise.source-plan.v1",
   "date": "2026-12-03",
   "baseline": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
-  "status": "SOURCE_COMPOSED_PENDING_EXECUTION",
+  "status": "SOURCE_READY_PENDING_FINAL_QUALIFICATION",
   "components": {
     "customizationAndBible": "c5396751a8643f8acc9d76e39351451381928bc1",
     "warp": "e58dc890e530f585b3c1e9b3fc7e8b95021f3bb9",
@@ -11,9 +11,15 @@
     "devBase": "cdc302a8fa94158cfe261e33c755b2c6d87413ed",
     "devExtensions": "bd8117507c10de661bd68d40385a3c2e2f17e15e",
     "dlc": "c3a16e4d85451e2722c9865f9c915e3367a59709",
-    "nativeInputFixes": "87f93884d03c76738c6c13dc319e9f807114e7bf",
+    "nativeInputFixes": "83f0df73ebf3f9617ef91bdadaad4c856a343048",
     "tracking": "9c67e8972617b048abb214cfbc8d779f5abdd31d",
-    "exporter": "ba2e23171e65758a25bb88aabd916b1758bb4ba2"
+    "exporter": "65ee0f7470ba90df19216eaac0420a4e98fe2e3b",
+    "devBrowserRecipe": "51be6d74c031fdff1ead017dbdb1321f2b3baf9b",
+    "warpRuntimeAdmissionTest": "29b7ec0aed6cb18802e015a14885e44894dcc52d",
+    "artPreview": "91304933d4d27061bb54ae0285648213f34d7a51",
+    "referenceAngleAudit": "487973527a9f4a5b1f45e0ad8ba0d5adca3991d8",
+    "trackingAudit": "65ee0f7470ba90df19216eaac0420a4e98fe2e3b",
+    "artPreviewMetadata": "90412ac64b428b0a16e2de0eb6304ceb3c98c7ea"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -32,10 +38,34 @@
         "run": 47068595852,
         "evidenceCommit": "d2ca0b586348d2e7a6833664280c8f17c14571ec",
         "decoded": 9
+      },
+      {
+        "run": 47082366939,
+        "evidenceCommit": "487973527a9f4a5b1f45e0ad8ba0d5adca3991d8",
+        "decoded": 3,
+        "provenance": "Third-party figure reviews; pixel inspection documented separately."
       }
     ],
-    "scope": "Photographs of NECA figures, including attributed republications. Image decoding does not certify identity, hidden geometry, canon or runtime admission.",
-    "generatedBatch": "PENDING_VISUAL_AND_ALPHA_REVIEW"
+    "scope": "Figure photographs from NECA and attributed republications, plus explicitly separate third-party reviews. Image decoding alone certifies neither identity, hidden geometry, canon nor runtime rig admission.",
+    "generatedBatch": {
+      "candidateParts": 5,
+      "transport": "9ef99af8b65a25408cea90e618d96de6d4fc4600",
+      "firstNativeBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "firstMetrologyEvidence": "db2d3326edb59451803703e3cc0a5eb267095a78",
+      "firstMetrologyStatus": "HOLD",
+      "layoutOrHaloRepair": "HOLD_RETAINED_READ_ONLY_STUDY",
+      "rigAdmission": false,
+      "humanValidation": false,
+      "revision": 2,
+      "secondNativeBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+      "secondMetrologyEvidence": "692e2c8c90243ca494b8edab009399e15ace0305",
+      "secondMetrologyRun": 47084091194,
+      "secondMetrologyStatus": "HOLD",
+      "previewScope": "Five separate read-only equipment studies in the archive and /dev. No equipment, rig socket or canonical approval.",
+      "remainingInPlannedTenPartBatch": 5,
+      "unillustratedDedicatedReferences": 357,
+      "firstTransport": "e33f35c1fec92bd3dc80405e057843b625a371a0"
+    }
   },
   "limits": {
     "historicalCampaignMissions": 68,
@@ -47,5 +77,37 @@
     "canonCertified": false,
     "windowsExecutableTested": false
   },
-  "scope": "Code and assets are composed on an isolated branch; no prior successful run is inherited as qualification of this new application."
+  "scope": "All sources and native study bytes are composed on an isolated branch. The final candidate requires its own fourteen actual qualification groups; no prior successful execution is inherited.",
+  "preflight": {
+    "run": 47074803692,
+    "sourceCommit": "1f220d8530a24fdec6d4a865193ffa5a74d31211",
+    "sourceAppTree": "db7beb41625268cbe189c01375069a24ef940d2f",
+    "status": "FAIL_PRESERVED",
+    "node": {
+      "passed": 106,
+      "failed": 4,
+      "skipped": 0
+    },
+    "classification": {
+      "testFixtureAdmissionFailures": 2,
+      "intentionallyOmittedBinaryFailures": 2,
+      "typeErrors": [
+        "earthFieldJournal discriminant",
+        "Mausoleum QA readonly SaveGame inference"
+      ],
+      "omittedTypeInput": ".openai/hosting.json"
+    },
+    "scope": "Diagnostic only. Fixes are source changes awaiting the final run; no success is inherited from this preflight."
+  },
+  "assetInputs": {
+    "base": {
+      "blob": "016223d100dd0e9e7194a01764ded00841ad07ec",
+      "sourceCommit": "5048a684368fd3f233650124ef5e9bfe50fd3f1e"
+    },
+    "delta": {
+      "blob": "a49cd9340f3fc8ea53535dedf1517a2ecc72dc66",
+      "sourceCommit": "c5396751a8643f8acc9d76e39351451381928bc1"
+    },
+    "scope": "Only public/art-source entries are matched to the current checkout; current app is pinned separately."
+  }
 }

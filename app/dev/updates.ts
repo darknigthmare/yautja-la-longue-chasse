@@ -3,9 +3,16 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world" | "reference-parts";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
+  {
+    id: "dev-reference-parts", category: "exercises", kind: "exercise", exercise: "reference-parts",
+    label: "Équipement Ahab · Études visuelles des pièces",
+    description: "Compare cinq études de pièces Ahab aux photographies de référence et examine chaque assemblage en grand.",
+    walkthrough: ["Ouvre une étude, compare les formes et les matières avec sa référence, puis ferme l’agrandissement avec Échap ou le bouton.",
+      "Relis les notes sur les fixations masquées. Les études et les pièces équipables conservent leurs états de production distincts."],
+  },
   {
     id: "dev-war-operations", category: "exercises", kind: "exercise", exercise: "clan-war",
     label: "Guerre des clans · Quatre modes et services",
