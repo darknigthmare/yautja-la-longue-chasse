@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3083,
-  "bytes": 1350427215,
+  "bytes": 1350363983,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -11810,23 +11810,23 @@
     },
     {
       "path": "public/game/prologue/v47/youngling-player-left.png",
-      "bytes": 1190430,
-      "sha256": "6a8c93ecf5f602361ca410600c9b0a4bc068c676e6a8639d1ba7060b01350bef"
+      "bytes": 1171160,
+      "sha256": "cff860feed8d4bc15fae11e2c5c22bad3d2cd90f053e80fe3e5da71987aa7587"
     },
     {
       "path": "public/game/prologue/v47/youngling-player-right.png",
-      "bytes": 1052786,
-      "sha256": "1544d86ca88e82c035ac501fb564ca13015dce6d6ea6c14c7a6b050a725da104"
+      "bytes": 1036766,
+      "sha256": "75b41b42d93cd8737ff4a6cdd6f3169e683123218666004d2cbab4a4f02ee116"
     },
     {
       "path": "public/game/prologue/v47/youngling-rival-left.png",
-      "bytes": 1255628,
-      "sha256": "ebc832b7edb6a13ffb0a1ad6500ca7b71cf9b90db55db40fd0681f74c5d72a3e"
+      "bytes": 1240579,
+      "sha256": "ebc5f634ad393ac2daba6e8b5eee57b83dc83a74aa2aa4075b8b1b6a5472852a"
     },
     {
       "path": "public/game/prologue/v47/youngling-rival-right.png",
-      "bytes": 1391510,
-      "sha256": "d8b5b55b042780d9680a09c0b57330cc23ad3cb3d3e8b19099f477a1fa906860"
+      "bytes": 1378617,
+      "sha256": "43ea48978aa485ad51277c16f5d49c009e0e958605168dc48465a23e6d98c4f2"
     },
     {
       "path": "public/game/props/v4/expedition-platform.png",
