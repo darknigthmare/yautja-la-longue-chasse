@@ -270,6 +270,11 @@ async function orbitalJourney(page, before, context, label) {
       { id: signal.id, order: signal.steps[index].order });
     await action.click();
     await receipt.and(page.locator('[data-orbital-progress="' + (index + 1) + '"]')).waitFor();
+    if (index === 0) {
+      await select.selectOption("system-nivalis"); await select.selectOption("system-oseris");
+      await receipt.and(page.locator('[data-orbital-progress="1"]')).waitFor();
+      record(label + ": partial orbital observation survives a system switch before the second real gesture");
+    }
   }
   await receipt.getByText(signal.report, { exact: true }).waitFor();
   await capture(page, label + "-orbital-report");
@@ -281,6 +286,8 @@ async function orbitalJourney(page, before, context, label) {
   const other = await context.newPage(); await other.goto("about:blank"); await other.bringToFront();
   await page.locator('[data-dev-session][data-dev-interactive="false"]').waitFor();
   await scene.locator('[data-suspended="true"]').waitFor();
+  assert.equal(await select.isDisabled(), true, "System selection must be disabled while the host is suspended");
+  for (const control of await scene.locator("[data-orbital-course], [data-orbital-order]").all()) assert.equal(await control.isDisabled(), true);
   await page.waitForTimeout(150);
   const flight = scene.locator("[data-flight-mode]");
   const position = async () => flight.evaluate(node => ({ x: node.getAttribute("data-flight-x"), y: node.getAttribute("data-flight-y"), mode: node.getAttribute("data-flight-mode") }));
