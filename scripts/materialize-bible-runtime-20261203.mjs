@@ -42,11 +42,11 @@ if (process.env.ASSET_RACCORDS_SOURCE_COMMIT) assert.equal(sourceCommit, process
 assert.equal(git(["config", "--bool", "--default", "false", "--get", "core.sparseCheckoutCone"]), "false");
 ensureCommit(historicalMain);
 ensureCommit(manifestSource);
-const [inventoryBytes, registerBytes, manifestBytes] = await Promise.all([
-  fs.readFile(path.join(root, inventoryPath)), fs.readFile(path.join(root, registerPath)), fs.readFile(path.join(root, manifestPath)),
+const inventoryBytes = execFileSync("git", ["show", historicalMain + ":" + inventoryPath], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
+const [registerBytes, manifestBytes] = await Promise.all([
+  fs.readFile(path.join(root, registerPath)), fs.readFile(path.join(root, manifestPath)),
 ]);
-assert.equal(blob(inventoryBytes), git(["rev-parse", "HEAD:" + inventoryPath]));
-assert.equal(blob(inventoryBytes), git(["rev-parse", historicalMain + ":" + inventoryPath]), "The historical official runtime inventory must remain unchanged.");
+assert.equal(blob(inventoryBytes), git(["rev-parse", historicalMain + ":" + inventoryPath]), "The historical inventory must be read from its original immutable commit.");
 assert.equal(blob(registerBytes), git(["rev-parse", "HEAD:" + registerPath]), "Replacement register must be the exact source file.");
 assert.equal(blob(manifestBytes), manifestBlob, "Only the immutable integration manifest may declare replacements.");
 const inventory = JSON.parse(inventoryBytes);
@@ -146,8 +146,8 @@ assert.equal(replacementReceipts.length, 4);
 assert.equal(unchangedPublicPinsVerified + replacementReceipts.length, pins.size);
 const report = {
   schema: "yautja.bible-runtime-materialization.v1", status: "PASS", sourceCommit, sourceAppTree: git(["rev-parse", "HEAD:app"]),
-  scope: "Exact paths from the unchanged official runtime inventory. Every public pin stays unchanged except four explicit youngling replacements from the immutable integration manifest, each verified against both old and new Git blobs. No asset substitutions or human/canonical approval.",
-  historicalInventory: { path: inventoryPath, gitBlob: blob(inventoryBytes), sha256: hash("sha256", inventoryBytes), baseline: historicalMain },
+  scope: "Exact paths from the historical official runtime inventory read directly from its immutable original Git commit. The current inventory file may evolve independently. Every public pin stays unchanged except four explicit youngling replacements from the immutable integration manifest, each verified against both old and new Git blobs. No asset substitutions or human/canonical approval.",
+  historicalInventory: { path: inventoryPath, sourceCommit: historicalMain, gitBlob: blob(inventoryBytes), sha256: hash("sha256", inventoryBytes) },
   replacementRegister: { path: registerPath, gitBlob: blob(registerBytes), sha256: hash("sha256", registerBytes) },
   replacementManifest: { path: manifestPath, gitBlob: manifestBlob, sourceCommit: manifestSource },
   files: entries.length, bytes: entries.reduce((sum, row) => sum + row.bytes, 0),
