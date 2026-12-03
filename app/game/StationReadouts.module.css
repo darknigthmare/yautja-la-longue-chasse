@@ -21,7 +21,15 @@
   min-width: 0;
 }
 
-:global(.galaxy-v10-selection-card).mapDrawer { pointer-events: auto; }
+/* Keep the map reachable through the decorative surface. Only actual drawer
+   controls own pointer input; keyboard focus and the complete readout remain. */
+:global(.galaxy-v10-selection-card).mapDrawer { pointer-events: none; }
+:global(.galaxy-v10-selection-card).mapDrawer :is(button, summary, a, input, select, textarea) {
+  pointer-events: auto;
+}
+
+/* An opened readout owns its own text selection and native scroll gesture. */
+.mapDrawer .readout[open] { pointer-events: auto; }
 
 .readout {
   margin-block: .45rem;
