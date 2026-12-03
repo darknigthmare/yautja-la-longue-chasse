@@ -8,8 +8,9 @@ import {constants, createReadStream} from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {prepareHistoricalLockedDependencies20261203, verifyHistoricalLockedDependencies20261203, recordHistoricalLockedDependencyCommand20261203} from './lib/historical-locked-dependencies-20261203.mjs';
 import {attachHistoricalGitObjects, historicalGitFailure, assertNoExternalGitPathOverrides, historicalGitEnvironment as gitEnvironment} from './lib/historical-git.mjs';
 
 export const V113_PRODUCTION_PUBLICATION_COMMIT = '837684333b42ee1a5e3a0be9ce1967e2486a2fd3';
@@ -162,8 +163,10 @@ export async function prepareProductionHistoryV113({repository = ROOT, objectRep
       await fs.chmod(target, 0o444);
     }
     const lock = state.rows.find(row => row.path === 'package-lock.json');
-    assert.ok(matches(state.observedCurrent.find(row => row.path === lock.path).current, lock), 'Historical V113 execution requires the exact installed package lockfile');
-    state.nodeModules = await fs.realpath(path.join(repository, 'node_modules'));
+    state.dependencies = await prepareHistoricalLockedDependencies20261203({sourceRoot: root, sourceCommit: V113_PRODUCTION_RUNTIME_COMMIT});
+    const installed = await verifyHistoricalLockedDependencies20261203(state.dependencies);
+    assert.ok(matches(await fingerprint(installed.root, lock.path), lock), 'Historical V113 execution requires the exact installed package lockfile');
+    state.nodeModules = installed.nodeModules;
     await fs.symlink(state.nodeModules, path.join(root, 'node_modules'), 'dir');
     const context = {root, repository, sourceCommit: V113_PRODUCTION_PUBLICATION_COMMIT, runtimeCommit: V113_PRODUCTION_RUNTIME_COMMIT,
       dispose: () => fs.rm(root, {recursive: true, force: true})};
@@ -198,12 +201,15 @@ export async function verifyProductionHistoryV113(context) {
     }
   }
   await walk(); for (const row of state.rows) await verifyRow(state.root, row);
+  const installed = await verifyHistoricalLockedDependencies20261203(state.dependencies);
+  assert.equal(installed.nodeModules, state.nodeModules, 'V113 installed dependencies changed');
   assert.equal(await fs.realpath(path.join(state.root, 'node_modules')), state.nodeModules, 'V113 historical dependencies changed');
   return {sourceCommit: V113_PRODUCTION_PUBLICATION_COMMIT, sourceTree: V113_PRODUCTION_PUBLICATION_TREE,
     runtimeCommit: V113_PRODUCTION_RUNTIME_COMMIT, buildId: V113_PRODUCTION_BUILD_ID, frozenInputs: 1964,
     privateRegularFiles: state.rows.length, certificateFiles: state.certificatePaths.size, captures: 78,
     copiedMatchingCurrentFiles: state.copiedCurrent, restoredPinnedGitFiles: state.restoredGit,
-    fetchedCanonicalCommits: [...state.fetchedCommits], inheritedShallowCommits: [...state.inheritedShallowCommits], currentRuntimeCovered: false};
+    fetchedCanonicalCommits: [...state.fetchedCommits], inheritedShallowCommits: [...state.inheritedShallowCommits],
+    historicalDependencyInstallation: {key: installed.key, packageBlob: installed.receipt.packageBlob, lockBlob: installed.receipt.lockBlob, evidence: installed.evidence, currentModulesReused: false}, currentRuntimeCovered: false};
 }
 export async function verifyProductionCurrentInputsUnchangedV113(context) {
   const state = contextState(context);
@@ -225,8 +231,15 @@ export async function runProductionHistoryV113(context) {
   const outputs = [];
   for (const args of commands) {
     const timeout = Math.min(300000, state.deadline - Date.now()); assert.ok(timeout > 0, 'V113 historical execution time bound exceeded');
-    try {outputs.push(execFileSync(process.execPath, args, {cwd: state.root, env, encoding: 'utf8', timeout, maxBuffer: 16 * 1024 * 1024}));}
-    catch (error) {const failure = new Error('Original V113 command failed: ' + args.join(' ')); failure.stdout = error.stdout; failure.stderr = error.stderr; throw failure;}
+    const run = spawnSync(process.execPath, args, {cwd: state.root, env, encoding: 'utf8', timeout, maxBuffer: 16 * 1024 * 1024});
+    const stdout = run.stdout ?? '', stderr = run.stderr ?? '';
+    const captured = await recordHistoricalLockedDependencyCommand20261203(state.dependencies,
+      {args, stdout, stderr, exitCode: run.status, signal: run.signal ?? null});
+    if (run.error || run.signal || run.status !== 0) {
+      const failure = new Error('Original V113 command failed: ' + args.join(' ') + '; complete logs: ' + captured);
+      failure.stdout = stdout; failure.stderr = stderr; failure.cause = run.error; failure.status = run.status; failure.signal = run.signal; throw failure;
+    }
+    outputs.push(stdout);
   }
   assert.equal(JSON.parse(outputs[0].trim().split(/\r?\n/).at(-1)).status, 'PASS');
   for (const [name, count] of [['tests', 1], ['pass', 1], ['fail', 0], ['skipped', 0], ['cancelled', 0]]) assert.match(outputs[1], new RegExp('^# ' + name + ' ' + count + '(?:\\r?$)', 'm'));
