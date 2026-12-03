@@ -42,6 +42,67 @@ jobs:
             /public/**/manifest.json
             /public/game/interface/v200/frame.webp
             /public/game/interface/v200/drawer.webp
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/belt.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/bracer.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/chest-classic.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/knee.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/shin.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/shoulder-classic.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/thigh-lower.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/thigh.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp
+            /public/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp
+            /public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp
+            /public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp
+            /public/game/backgrounds/ship-hub-v4.webp
+            /public/game/customisation/biomasks/rig-heads/classic-reference.webp
+            /public/game/interface/stations/archives.png
+            /public/game/interface/stations/armory.png
+            /public/game/interface/stations/bridge-map.png
+            /public/game/interface/stations/hangar.png
+            /public/game/interface/stations/medbay.png
+            /public/game/interface/stations/training.png
+            /public/game/interface/stations/trophy-hall.png
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/sprites/v62/masks/jungle.png
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
