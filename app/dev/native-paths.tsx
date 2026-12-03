@@ -46,6 +46,10 @@ export default function NativePaths({ onSelect }: { onSelect: (id: string) => vo
       {LOCAL_PATHS.map(path => resolveDevDestination(path.id) && <NativePath key={path.id} {...path}>
         <button type="button" onClick={() => onSelect(path.id)}>Ouvrir cet essai</button>
       </NativePath>)}
+      <NativePath label="Conseil du clan · Console de guerre complète"
+        description="Dans ta campagne, rejoins le conseil du vaisseau de clan pour les postes Conduite, Déploiement et Registres. Pour les quatre modes sans archive de campagne, utilise l’essai Guerre des clans du catalogue.">
+        <Link href="/" prefetch={false}>Rejoindre le conseil en campagne</Link>
+      </NativePath>
       <NativePath label="Campagne · Droits de coque M044 et mémoire M055"
         description="Reprends une campagne qui remplit les prérequis. Vérifie le dossier de coque dans le vaisseau du clan, puis les traces de mémoire dans le chapitre Longue Mémoire.">
         <Link href="/" prefetch={false}>Retour au menu du jeu</Link>

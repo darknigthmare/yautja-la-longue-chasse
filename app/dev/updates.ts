@@ -3,9 +3,23 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
+  {
+    id: "dev-war-operations", category: "exercises", kind: "exercise", exercise: "clan-war",
+    label: "Guerre des clans · Quatre modes et services",
+    description: "Le poste natif réunit assaut, RTS, Outer Ops et raid classique dans un exercice en mémoire.",
+    walkthrough: ["Choisis un mode, un théâtre et tes détachements. Ouvre les fenêtres de recrutement, de soins et d’archives, puis reviens au terrain.",
+      "En RTS, choisis le rassemblement et la doctrine. En assaut, observe les contacts. Consulte le dossier radio Outer Ops et, dans le raid classique, Objectifs, Équipement et Commandes."],
+  },
+  {
+    id: "dev-orbital-signals", category: "exercises", kind: "exercise", exercise: "orbital-signals",
+    label: "Carte stellaire · Signaux des douze systèmes",
+    description: "La vraie carte de vol et son carnet orbital, avec une coque temporaire et un point de départ au choix.",
+    walkthrough: ["Choisis un système, repère un signal et pilote jusqu’à sa première balise. Effectue les trois gestes à portée pour inscrire le rapport.",
+      "Change de système puis reviens relire ton journal. Ouvre un service pour suspendre le vol ; recommencer crée un carnet vierge sans toucher à ta campagne."],
+  },
   {
     id: "dev-isles-world", category: "exercises", kind: "isles",
     label: "The Isles · Carte, transports et trophées",
@@ -80,16 +94,18 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-warp-w05", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · Le carnet des trois feux, 1942",
-    description: "Repérage du hangar et vol de reconnaissance, puis duel aérien dans la trouée.",
+    description: "Repérage du hangar, reconnaissance et duel aérien, puis trois contrats de terrain rejouables après le retour.",
     walkthrough: ["Lis les signaux, alimente la table et règle le carnet.", "Traverse la piste à couvert pendant un battement sombre, relève les trois couloirs en vol et rapporte le carnet à l’ancre.",
-      "Engage un second voyage, pilote le module entre les trois altitudes et rapporte l’insigne après le duel."],
+      "Engage un second voyage, pilote le module entre les trois altitudes et rapporte l’insigne après le duel.",
+      "Après les deux preuves, repars pour les contrats du hangar et de la piste. Termine les gestes à couvert et rapporte chaque relevé à l’ancre."],
   },
   {
     id: "dev-warp-wgb", category: "exercises", kind: "exercise", exercise: "warp",
     label: "Warp · La crique de Greyback",
-    description: "Signal de deux lanternes, sortie d’Inés et duel au ponton de la crique.",
+    description: "Signal de deux lanternes, sortie d’Inés et duel au ponton, puis trois contrats de la crique rejouables.",
     walkthrough: ["Observe la crique. Reste à couvert et reproduis les deux éclats.", "Ouvre l’issue d’Inés, relève le signe et rends le rapport à l’ancre.",
-      "Engage un second voyage. Lis les attaques du champion, riposte dans sa voie ouverte et ramène le trophée à l’ancre."],
+      "Engage un second voyage. Lis les attaques du champion, riposte dans sa voie ouverte et ramène le trophée à l’ancre.",
+      "Une fois revenu avec les deux preuves, engage les contrats de la crique. Rejoins les repères sans te faire voir et termine le retour réservé."],
   },
   {
     id: "dev-warp-tantalus", category: "exercises", kind: "exercise", exercise: "warp",
