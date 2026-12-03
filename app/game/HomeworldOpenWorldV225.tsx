@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { pageActivitySnapshotV94, serverPageActivityV94, subscribePageActivityV94 } from './systems/pageActivityV94';
 import { mobilityDefinition, type MobilityLevels } from './systems/mobility/catalogue';
 import { MobilityHeldControls } from './systems/mobility/controls';
 import {
@@ -36,6 +37,9 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   initialState?: OpenWorldStateV225;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const host = useRef<HTMLElement>(null);
+  const pageActive = useSyncExternalStore(subscribePageActivityV94, pageActivitySnapshotV94, serverPageActivityV94);
+  const paused = suspended || !pageActive;
   const [initial] = useState<OpenWorldStateV225>(() => initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond }));
   const stateRef = useRef<OpenWorldStateV225>(initial);
   const controls = useRef(new MobilityHeldControls());
@@ -50,15 +54,27 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const push = (line: string) => setFeed(f => [line, ...f].slice(0, 5));
 
   useEffect(() => {
-    if (suspended) return;
+    controls.current.clear();
+    if (paused) { drawOpenWorldV225(canvasRef.current, stateRef.current); return; }
+    if (document.activeElement === document.body) canvasRef.current?.focus({ preventScroll: true });
     const down = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !pageActivitySnapshotV94()) return;
+      const target = e.target;
+      if (!(target instanceof Element) || !host.current?.contains(target)) return;
+      if (target.closest('input,textarea,select,button,a,[contenteditable="true"]')) return;
+      const modal = target.closest('dialog,[role="dialog"]');
+      if (modal && !modal.contains(host.current)) return;
       if (HOUND_KEYS[e.code]) { stateRef.current = orderHoundV225(stateRef.current, HOUND_KEYS[e.code]); push(stateRef.current.log); return; }
       const c = KEYMAP[e.code]; if (!c) return; e.preventDefault(); controls.current.press('k:' + e.code, c);
     };
     const up = (e: KeyboardEvent) => controls.current.release('k:' + e.code);
+    const clear = () => controls.current.clear();
+    const visibility = () => { if (!pageActivitySnapshotV94()) clear(); };
     window.addEventListener('keydown', down); window.addEventListener('keyup', up);
+    window.addEventListener('blur', clear); document.addEventListener('visibilitychange', visibility);
     let raf = 0, last = performance.now(), acc = 0, frame = 0;
     const loop = (now: number) => {
+      if (!pageActivitySnapshotV94()) { controls.current.clear(); return; }
       acc = Math.min(.25, acc + (now - last) / 1000); last = now;
       const events: OpenEventV225[] = [];
       while (acc >= OPEN_WORLD_V225.step) {
@@ -85,22 +101,52 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     };
     raf = requestAnimationFrame(loop);
     const held = controls.current;
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); held.clear(); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', down); window.removeEventListener('keyup', up);
+      window.removeEventListener('blur', clear); document.removeEventListener('visibilitychange', visibility); held.clear(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [suspended]);
+  }, [paused]);
+
+  const pointerDown = (event: ReactPointerEvent<HTMLButtonElement>, control: 'forward' | 'reverse' | 'left' | 'right' | 'brake' | 'boost' | 'interact') => {
+    if (paused || !pageActivitySnapshotV94()) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    controls.current.press('p:' + event.pointerId, [control]);
+    canvasRef.current?.focus({ preventScroll: true });
+  };
+  const pointerUp = (event: ReactPointerEvent<HTMLButtonElement>) => controls.current.release('p:' + event.pointerId);
+  const controlKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, control: 'forward' | 'reverse' | 'left' | 'right' | 'brake' | 'boost' | 'interact') => {
+    if (paused || (event.key !== 'Enter' && event.key !== ' ') || !pageActivitySnapshotV94()) return;
+    event.preventDefault();
+    controls.current.press('b:' + control, [control]);
+  };
+  const controlKeyUp = (event: ReactKeyboardEvent<HTMLButtonElement>, control: string) => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); controls.current.release('b:' + control); }
+  };
+  const buttons = [['forward', 'Avancer'], ['reverse', 'Reculer'], ['left', 'Tourner à gauche'], ['right', 'Tourner à droite'],
+    ['brake', 'Freiner'], ['boost', 'Poussée'], ['interact', 'Interagir']] as const;
 
   const region = regionAtV225(hud);
   const conv = hud.convoy ? OPEN_CONVOYS_V225.find(c => c.id === hud.convoy!.id) : null;
-  return <section data-homeworld-open-world-v225={modelId} aria-label="Traversée du monde natal">
+  return <section ref={host} data-homeworld-open-world-v225={modelId} aria-label="Traversée du monde natal"
+    data-open-world-paused={paused} data-open-world-x={hud.x} data-open-world-y={hud.y} data-open-world-tick={hud.tick}
+    data-open-world-distance={hud.distance} data-open-world-speed={hud.speed}>
     <header><strong>{modelId === OPEN_FOOT_ID_V227 ? 'À pied' : def?.name ?? modelId}</strong> · {region ? region.name : 'Capitale'} · {Math.round(Math.abs(hud.speed))} u/s ·
       {hud.mode === 'foot' ? <> santé {Math.round(hud.health)} · souffle {Math.round(hud.energy)}</> : <>{isMount ? ' endurance ' : ' énergie '}{Math.round(hud.energy)} · état {Math.round(hud.condition)} · chaleur {Math.round(hud.heat)}</>}
       {' · prises '}{hud.kills} · lieux {hud.discovered.length}{hud.raid === 'active' ? ' · PILLARDS' : ''}
       {conv && <> · convoi : {conv.label} ({hud.convoy!.delivered ? 'livré' : hud.convoy!.loaded ? conv.kg + ' kg à bord' : 'à charger'})</>}</header>
-    <canvas ref={canvasRef} width={960} height={540} style={{ width: '100%', maxWidth: 960, background: '#11161a' }}
+    {paused && <p role="status">Traversée suspendue. Les commandes et le temps de terrain reprendront avec cette scène.</p>}
+    <canvas ref={canvasRef} tabIndex={paused ? -1 : 0} onBlur={() => controls.current.clear()} width={960} height={540} style={{ width: '100%', maxWidth: 960, background: '#11161a' }}
       aria-label="Monde natal : capitale au centre, routes vers les dix régions, sentiers de frontière" />
+    <div role="group" aria-label="Commandes de traversée" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      {buttons.map(([control, label]) => <button type="button" key={control} disabled={paused}
+        data-open-world-control={control} style={{ touchAction: 'none', minHeight: 44 }}
+        onPointerDown={event => pointerDown(event, control)} onPointerUp={pointerUp} onPointerCancel={pointerUp} onLostPointerCapture={pointerUp}
+        onKeyDown={event => controlKeyDown(event, control)} onKeyUp={event => controlKeyUp(event, control)}
+        onBlur={() => controls.current.release('b:' + control)}>{label}</button>)}
+    </div>
     <p>Diriger : flèches / ZQSD · frein : Espace · poussée : Maj · E : porte, chargement, repos au village, parler, fouiller une cache, honorer un sanctuaire, frapper (à pied), filet sur une bête blessée qui fuit{hud.hound ? ' · chien : 1 revenir, 2 pister, 3 rabattre, 4 attaquer' : ''}</p>
     <ul aria-live="polite">{feed.map((l, i) => <li key={i}>{l}</li>)}</ul>
-    <button type="button" onClick={() => onExit(summary(stateRef.current))}>Rentrer à la capitale</button>
+    <button type="button" disabled={paused} onClick={() => { if (!paused) onExit(summary(stateRef.current)); }}>Rentrer à la capitale</button>
   </section>;
 }
 
