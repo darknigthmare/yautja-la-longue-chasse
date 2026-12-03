@@ -14,7 +14,7 @@ const report = {
   sourceAppTree: execFileSync("git", ["rev-parse", "HEAD:app"], { encoding: "utf8" }).trim(),
   admission: "Les réducteurs M021/M023 préparent la coque. Tous les trajets et gestes orbitaux sont ensuite joués dans le vrai GameClient.",
   scope: "Trois contextes Chromium : bureau et tactile émulé390/320. Aucun téléphone physique, combat spatial, abordage ou renouvellement à l’ellipse qualifié.",
-  checks: [], contexts: [], layouts: [], assetsRequested: [], httpErrors: [], requestFailures: [], abortedRequests: [], errors: [], passed: false, status: "PENDING",
+  checks: [], contexts: [], layouts: [], navigationHits: [], readoutControls: [], assetsRequested: [], httpErrors: [], requestFailures: [], abortedRequests: [], errors: [], passed: false, status: "PENDING",
 };
 const { GALAXY_NAVIGATION } = qa.load("app/game/galaxyNavigation.ts");
 const { GALAXY_SYSTEM_REGISTRY } = qa.load("app/game/galaxyRegistry.ts");
@@ -22,7 +22,7 @@ const { orbitalSignalsInV175, ORBITAL_SIGNALS_V175 } = qa.load("app/game/systems
 const { planSpaceRouteV159 } = qa.load("app/game/systems/spaceRoutesV159.ts");
 const storageKey = saves.SAVE_STORAGE_KEY;
 const port = Number(process.env.QA_ORBITAL_PORT ?? 4279);
-let server, browser;
+let server, browser, activePage;
 try {
   assert.equal(ORBITAL_SIGNALS_V175.length, 14);
   assert.equal(GALAXY_SYSTEM_REGISTRY.length, 12);
@@ -43,6 +43,7 @@ try {
       localStorage.setItem(fleetKey, JSON.stringify(fleet));
     }, { ...fixture, storageKey });
     const page = await context.newPage();
+    activePage = page;
     page.setDefaultTimeout(45000);
     page.on("pageerror", error => report.errors.push({ width: viewport.width, message: error.message }));
     page.on("response", response => {
@@ -82,7 +83,16 @@ try {
       await stage().waitFor();
     }
     async function selectDestination(name, nextLevel) {
-      await stage().locator(".galaxy-v10-node").filter({ has: page.getByText(name, { exact: true }) }).click();
+      const target = stage().locator(".galaxy-v10-node").filter({ has: page.getByText(name, { exact: true }) });
+      await target.scrollIntoViewIfNeeded();
+      report.navigationHits.push({ viewport, name, nextLevel, ...await target.evaluate(element => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+        const drawer = document.querySelector(".galaxy-v10-selection-card");
+        return { target: { x, y, width, height }, hit: hit ? { tag: hit.tagName, className: hit.className, text: hit.textContent?.slice(0, 120) } : null,
+          drawer: drawer ? { pointerEvents: getComputedStyle(drawer).pointerEvents } : null };
+      }) });
+      await target.click();
       await stage().locator(".galaxy-v10-travel-button").filter({ hasText: "Entrer dans la destination" }).click();
       await page.locator('[data-galaxy-v10-level="' + nextLevel + '"]').waitFor();
     }
@@ -204,6 +214,15 @@ try {
       }
       await travelTo(system.id);
       await openSystem(system.id);
+      if (trace.systems.length === 0) {
+        const readout = stage().locator(".galaxy-v10-selection-card details");
+        const summary = readout.locator("summary");
+        await summary.click();
+        assert.equal(await readout.getAttribute("open"), "", "Le relevé garde sa vraie commande d’ouverture.");
+        await summary.click();
+        assert.equal(await readout.getAttribute("open"), null, "Le relevé se referme sans bloquer la carte.");
+        report.readoutControls.push({ viewport, opened: true, closed: true, input: "Native summary click", orbitalGesturesAdded: 0 });
+      }
       for (const signal of local) {
         for (let index = 0; index < signal.steps.length; index += 1) {
           const partial = await playStep(signal, index);
@@ -240,6 +259,14 @@ try {
 } catch (error) {
   report.status = "FAIL";
   report.error = error.stack;
+  if (activePage && !activePage.isClosed()) {
+    const trace = report.contexts.at(-1);
+    const filename = (trace?.viewport.width ?? "unknown") + "-journey-failure.png";
+    try {
+      await activePage.screenshot({ path: resolve(output, filename), animations: "disabled" });
+      trace?.captures.push(filename);
+    } catch { /* The original journey failure remains the verdict. */ }
+  }
   throw error;
 } finally {
   await writeFile(resolve(output, "report.json"), JSON.stringify(report, null, 2) + "\n");
