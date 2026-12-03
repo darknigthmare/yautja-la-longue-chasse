@@ -431,7 +431,7 @@ async function worldJourney(page, before, context, label) {
   assert(Math.abs(initial.x - village.x) < 160, "The declared real Forge departure must align with the existing Cartographers approach");
   await held("forward", () => page.waitForFunction(y => Number(document.querySelector("[data-homeworld-open-world-v225]")?.getAttribute("data-open-world-y")) >= y - 70,
     village.y, { timeout: 30000 }));
-  await held("brake", () => page.waitForFunction(() => Math.abs(Number(document.querySelector("[data-homeworld-open-world-v225]")?.getAttribute("data-open-world-speed"))) < 1));
+  await held("brake", () => page.waitForFunction(() => Math.abs(Number(document.querySelector("[data-homeworld-open-world-v225]")?.getAttribute("data-open-world-speed"))) < 0.000001));
   assert(Number(await field.getAttribute("data-open-world-distance")) > 100);
   assert.notEqual(await canvas.evaluate(node => node.toDataURL()), initialPixels, "The real travel Canvas did not render its played displacement");
   await held("interact", () => page.waitForTimeout(80));
@@ -456,7 +456,7 @@ async function worldJourney(page, before, context, label) {
     await resume(); await field.and(page.locator('[data-open-world-paused="false"]')).waitFor();
     // Keep the original physical key/finger down across focus loss. Neutral
     // input after resume must come from the production cleanup, not QA release.
-    await page.waitForFunction(() => Math.abs(Number(document.querySelector("[data-homeworld-open-world-v225]")?.getAttribute("data-open-world-speed"))) < 1, null, { timeout: 5000 });
+    await page.waitForFunction(() => Math.abs(Number(document.querySelector("[data-homeworld-open-world-v225]")?.getAttribute("data-open-world-speed"))) < 0.000001, null, { timeout: 5000 });
     record(label + ": genuine blur clears held native keyboard/touch input before QA sends keyup/touchEnd", paused);
   });
   await activate(exit); const receipt = wrapper.locator('[data-dev-open-world-receipt][data-region="capital"]'); await receipt.waitFor();
@@ -468,7 +468,7 @@ async function worldJourney(page, before, context, label) {
   assert.equal(await field.getAttribute("data-open-world-distance"), "0");
   await select.selectOption("foot"); await field.and(page.locator('[data-homeworld-open-world-v225="foot"]')).waitFor();
   await held("forward", () => page.waitForFunction(() => Number(document.querySelector("[data-homeworld-open-world-v225]")?.getAttribute("data-open-world-distance")) > 2));
-  await held("brake", () => page.waitForFunction(() => Math.abs(Number(document.querySelector("[data-homeworld-open-world-v225]")?.getAttribute("data-open-world-speed"))) < 1));
+  await held("brake", () => page.waitForFunction(() => Math.abs(Number(document.querySelector("[data-homeworld-open-world-v225]")?.getAttribute("data-open-world-speed"))) < 0.000001));
   await capture(page, label + "-open-world-foot"); await unchanged(page, before, currentCase + "-foot");
   record(label + ": the same real world also accepts foot controls and resets to a fresh native departure");
   await page.keyboard.press("F8"); await page.locator("[data-dev-catalogue]").waitFor();
