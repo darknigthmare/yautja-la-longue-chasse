@@ -1,0 +1,242 @@
+name: Bible tail native asset browser qualification
+
+on:
+  push:
+    branches: [codex/bible-tail-qualification-20261203]
+    paths: ['.github/workflows/bible-tail-assets-20261203.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bible-tail-assets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-assets:
+    name: Actual GameClient equipment continuity on pinned C6 application
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      SOURCE_COMMIT: de221c8c9327917024a0ca1f4ba4fad31f2ea0f4
+      ASSET_RACCORDS_SOURCE_COMMIT: de221c8c9327917024a0ca1f4ba4fad31f2ea0f4
+      ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: de221c8c9327917024a0ca1f4ba4fad31f2ea0f4
+      ASSET_RACCORDS_QA_OUTPUT: outputs/qa-tail-assets-20261203
+    steps:
+      - name: Checkout the immutable QA resolver child of C6
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: de221c8c9327917024a0ca1f4ba4fad31f2ea0f4
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /tests/
+            /scripts/
+            /build/
+            /worker/
+            /.openai/
+            /.github/workflows/
+            /docs/
+            /public/**/manifest.json
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Require immutable source, product tree and seven reviewed inputs
+        id: source
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const git=args=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim();
+          const sourceCommit='de221c8c9327917024a0ca1f4ba4fad31f2ea0f4',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866',pins=[{"path":"scripts/qa-asset-raccords-browser-20261120.mjs","gitBlob":"7901eb72427b463206dd456a8915523cefc52b51"},{"path":"tests/browser/asset-raccords-20261120.fixture.jsx","gitBlob":"947671caa5720eb5678d0b9d995667e211fab8dd"},{"path":"scripts/materialize-bible-runtime-20261203.mjs","gitBlob":"80c9afec1a620eafa771f88e5c2dbb6be1368f79"},{"path":"scripts/materialize-current-prop-catalogue-20261203.mjs","gitBlob":"4cc20342232aa0ebfc8feeb4bc1459f882724137"},{"path":".github/workflows/assets-raccords-20261120.yml","gitBlob":"0b077623f65d0c6c3b0e66b0bf19848fa1d8b11e"},{"path":"package.json","gitBlob":"b5789accd6653ae29e99de72d4bedf21c06b6c23"},{"path":"package-lock.json","gitBlob":"8f8c0d8c4c6baf7004593dec0536d85f03da6f3e"}];
+          assert.equal(git(['rev-parse','HEAD']),sourceCommit);
+          assert.equal(git(['rev-parse','HEAD:app']),sourceAppTree);
+          const inputs=pins.map(pin=>{
+           const stat=fs.lstatSync(pin.path);assert(stat.isFile()&&!stat.isSymbolicLink());
+           assert.equal(fs.realpathSync(pin.path),path.resolve(pin.path));
+           const match=/^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/.exec(git(['ls-tree',sourceCommit,'--',pin.path]));
+           assert(match);assert.equal(match[2],pin.gitBlob);assert.equal(match[3],pin.path);
+           const raw=fs.readFileSync(pin.path);
+           assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),pin.gitBlob);
+           return{...pin,mode:match[1],bytes:raw.length,sha256:createHash('sha256').update(raw).digest('hex')};
+          });
+          git(['diff','--exit-code']);git(['diff','--cached','--exit-code']);
+          const receipt={schema:'yautja.bible-tail-assets-source.v1',sourceCommit,sourceAppTree,workflowCommit:process.env.GITHUB_SHA,
+           runId:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,inputs,
+           scope:'Pinned QA-only esbuild resolver child of the C6 product; original GameClient and disclosed owned-equipment fixtures remain unchanged. No official snapshot, Next build, Node-suite or artistic qualification is repeated here.'};
+          for(const key of ['workflowCommit','sourceCommit','sourceAppTree'])assert.match(receipt[key]??'',/^[a-f0-9]{40}$/);
+          for(const key of ['runId','attempt'])assert.match(receipt[key]??'',/^[1-9]\d*$/);
+          fs.mkdirSync('outputs/qa-tail-assets-20261203',{recursive:true});
+          fs.writeFileSync('outputs/qa-tail-assets-20261203/source.json',JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
+          console.log('TAIL_ASSETS_SOURCE '+JSON.stringify(receipt));
+          NODE
+      - name: Materialize exact original current inputs as in the equipment job
+        run: node scripts/materialize-bible-runtime-20261203.mjs
+      - name: Install unchanged locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Hydrate the 800 real V19 pairs and original batch with strict pins
+        run: node scripts/materialize-current-prop-catalogue-20261203.mjs
+      - name: Prepare exact GameClient resources without a browser PASS claim
+        env:
+          ASSET_RACCORDS_PREPARE_ONLY: '1'
+        run: |
+          set +e
+          node scripts/qa-asset-raccords-browser-20261120.mjs > outputs/qa-tail-assets-20261203/preparation.log 2>&1
+          tail_assets_prepare_exit=$?
+          set -e
+          printf 'TAIL_ASSETS_PREPARE_EXIT_CODE=%s\n' "$tail_assets_prepare_exit"
+          exit "$tail_assets_prepare_exit"
+      - name: Locate actual Chromium and Xvfb
+        id: browser
+        run: |
+          tail_assets_chrome=$(command -v google-chrome || command -v chromium || true)
+          if [ -z "$tail_assets_chrome" ]; then
+            node node_modules/playwright-core/cli.js install --with-deps chromium
+            tail_assets_chrome=$(node --input-type=module -e "import {chromium} from 'playwright-core';process.stdout.write(chromium.executablePath())")
+          fi
+          test -x "$tail_assets_chrome"
+          if ! command -v xvfb-run > /dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb
+          fi
+          printf 'executable=%s\n' "$tail_assets_chrome" >> "$GITHUB_OUTPUT"
+          "$tail_assets_chrome" --version
+      - name: Play both original GameClient outings and fresh-document reload
+        id: play
+        env:
+          CHROMIUM_EXECUTABLE: ${{ steps.browser.outputs.executable }}
+          ASSET_RACCORDS_PREPARE_ONLY: '0'
+        run: |
+          set +e
+          xvfb-run -a node scripts/qa-asset-raccords-browser-20261120.mjs > outputs/qa-tail-assets-20261203/run.log 2>&1
+          tail_assets_exit=$?
+          set -e
+          printf '%s\n' "$tail_assets_exit" > outputs/qa-tail-assets-20261203/exit-code.txt
+          printf 'TAIL_ASSETS_TEST_EXIT_CODE=%s\n' "$tail_assets_exit"
+          exit "$tail_assets_exit"
+      - name: Require actual browser PASS, all twelve original checks and original resources
+        if: ${{ always() && steps.source.outcome == 'success' && steps.play.outcome != 'skipped' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const directory='outputs/qa-tail-assets-20261203',sourceCommit='de221c8c9327917024a0ca1f4ba4fad31f2ea0f4',sourceAppTree='b288ee4d1a5a518a14051cedd24914e10f027866';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          const raw=fs.readFileSync(directory+'/report.json');
+          assert(raw.length>0&&raw.length<=32*1024*1024,'The original report must remain a bounded artifact');
+          const report=JSON.parse(raw),checks=Array.isArray(report.checks)?report.checks:[],assets=Array.isArray(report.assets)?report.assets:[];
+          const observed={schema:'yautja.bible-tail-assets-observed.v1',sourceCommit:report.sourceCommit,classification:report.classification,
+           browserExecuted:report.browserExecuted,passed:report.passed,checks:checks.length,failedChecks:checks.filter(row=>row.status!=='PASS').length,
+           captures:report.captures?.length??0,nativeAssets:assets.length,assetFailures:report.assetFailures?.length??null,
+           pageErrors:report.errors?.length??null,consoleErrors:report.consoleErrors?.length??null,failurePresent:Boolean(report.failure),
+           reportBytes:raw.length,reportSha256:hash(raw)};
+          console.log('TAIL_ASSETS_OBSERVED '+JSON.stringify(observed));
+          assert.equal(fs.readFileSync(directory+'/exit-code.txt','utf8').trim(),'0');
+          assert.equal(report.sourceCommit,sourceCommit);
+          assert.equal(report.browserExecuted,true);assert.equal(report.passed,true);
+          assert.equal(report.classification,'BOUNDED_NATIVE_GAMECLIENT_ASSET_RACCORDS_PASS');
+          assert(!report.failure);assert.deepEqual(report.errors,[]);assert.deepEqual(report.consoleErrors,[]);
+          assert.deepEqual(report.assetFailures,[]);assert.equal(report.trackedWorkingTreeStatus,'');
+          assert.equal(report.preparationCompleted,true);assert.equal(report.preparation.substituteAssets,false);
+          const expected=["passage: original GameClient resolves City Hunter and worn Scout kit in the real city","passage: native city entry preserves both gauntlet SVGs, armor modules and blade housing","passage: real keyboard movement advances the native scene and returns near its city threshold","passage: native Pause durably writes a nonnull checkpoint after real movement","passage: native return acknowledges its checkpoint and keeps the same equipped archive","region: original GameClient resolves City Hunter and worn Scout kit in the real city","region: native city entry preserves both gauntlet SVGs, armor modules and blade housing","region: real keyboard movement advances the native scene and returns near its city threshold","region: native Pause durably writes a nonnull checkpoint after real movement","region: native return acknowledges its checkpoint and keeps the same equipped archive","a fresh document rehydrates the same native campaign equipment","every served asset matches a tracked HEAD blob, with no missing image or page exception"];
+          assert.equal(checks.length,12,'Both original outings, fresh reload and exact-resource check must execute');
+          assert.deepEqual(checks.map(row=>row.name),expected);
+          for(const check of checks)assert.equal(check.status,'PASS',check.name);
+          assert.deepEqual(report.journeys.map(row=>row.kind),['passage','region']);
+          assert(assets.length>0,'The browser must consume real committed resources');
+          const publicTree=new Map(execFileSync('git',['ls-tree','-r',sourceCommit,'--','public'],{encoding:'utf8',maxBuffer:64*1024*1024}).trim().split('\n').filter(Boolean).map(line=>{
+           const match=/^100644 blob ([a-f0-9]{40})\t(.+)$/.exec(line);return match?[match[2],match[1]]:[null,null];
+          }));
+          const seen=new Set();
+          for(const row of assets){
+           assert(/^public\/[A-Za-z0-9._/-]+$/.test(row.path)&&row.path.split('/').every(part=>part&&part!=='.'&&part!=='..'));
+           assert(!seen.has(row.path));seen.add(row.path);
+           assert.equal(row.status,200);assert.equal(row.matchesHead,true);assert.equal(publicTree.get(row.path),row.gitBlob);
+           assert(Number.isSafeInteger(row.bytes)&&row.bytes>0&&/^[a-f0-9]{64}$/.test(row.sha256));
+           assert(['workspace','already-local-exact-git-blob'].includes(row.origin));
+          }
+          assert(Object.hasOwn(report.sourceHashes,'app/game/GameClient.tsx'));
+          for(const [file,digest]of Object.entries(report.sourceHashes)){
+           assert(/^[A-Za-z0-9._/-]+$/.test(file)&&file.split('/').every(part=>part&&part!=='.'&&part!=='..'));
+           assert.equal(hash(fs.readFileSync(file)),digest,'Observed production source changed: '+file);
+          }
+          const captures=report.captures;
+          assert(Array.isArray(captures)&&captures.length>0,'Original rendered captures must be preserved');
+          for(const row of captures){
+           assert(/^[A-Za-z0-9._/-]+$/.test(row.file)&&row.file.split('/').every(part=>part&&part!=='.'&&part!=='..'));
+           const absolute=path.resolve(directory,row.file),stat=fs.lstatSync(absolute);
+           assert(absolute.startsWith(path.resolve(directory)+path.sep)&&stat.isFile()&&!stat.isSymbolicLink());
+           assert.equal(fs.realpathSync(absolute),absolute);
+           const bytes=fs.readFileSync(absolute);
+           assert.equal(bytes.length,row.bytes);assert.equal(hash(bytes),row.sha256);
+          }
+          const source=JSON.parse(fs.readFileSync(directory+'/source.json','utf8'));
+          assert.equal(source.sourceCommit,sourceCommit);assert.equal(source.sourceAppTree,sourceAppTree);
+          assert.equal(source.workflowCommit,process.env.GITHUB_SHA);assert.equal(source.runId,process.env.GITHUB_RUN_ID);assert.equal(source.attempt,process.env.GITHUB_RUN_ATTEMPT);
+          const receipt={schema:'yautja.bible-tail-assets-qualification.v1',status:'PASS',sourceCommit,sourceAppTree,
+           workflowCommit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,
+           browserExecuted:true,checks:{total:12,passed:12,failed:0,skipped:0},outings:['passage','region'],nativeResources:assets.length,
+           nativeResourceManifestSha256:hash(JSON.stringify(assets.map(({path,gitBlob,bytes,sha256})=>({path,gitBlob,bytes,sha256})).sort((a,b)=>a.path.localeCompare(b.path)))),
+           captureFiles:captures.length,captureManifestSha256:hash(JSON.stringify(captures.map(({file,bytes,sha256})=>({file,bytes,sha256})))),
+           report:{path:directory+'/report.json',bytes:raw.length,sha256:hash(raw)},
+           pageErrors:0,consoleErrors:0,missingResources:0,
+           scope:'Actual GameClient equipment continuity through two separately seeded native outings and fresh-document reload; real source bytes, keyboard input, image and save handlers. Initial Blooded rank, owned Scout armor, City Hunter archive and safe portal approaches are disclosed fixtures, not played acquisition. No continuous V67-to-V68 journey, complete campaign, performance, physical-device, artistic or canonical qualification.',
+           nativeFullVictoryQualified:false,humanArtValidated:false,canonCertified:false,physicalDeviceQualified:false};
+          const receiptRaw=JSON.stringify(receipt,null,2)+'\n';assert(Buffer.byteLength(receiptRaw)<=64*1024);
+          fs.writeFileSync(directory+'/qualification.json',receiptRaw,{flag:'wx'});
+          console.log('TAIL_ASSETS_QUALIFICATION '+JSON.stringify(receipt));
+          NODE
+      - name: Require unchanged product, tracked files and all seven source pins
+        if: ${{ always() && steps.source.outcome == 'success' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const source=JSON.parse(fs.readFileSync('outputs/qa-tail-assets-20261203/source.json','utf8'));
+          const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          assert.equal(git(['rev-parse','HEAD']),'de221c8c9327917024a0ca1f4ba4fad31f2ea0f4');
+          assert.equal(git(['rev-parse','HEAD:app']),'b288ee4d1a5a518a14051cedd24914e10f027866');
+          for(const pin of source.inputs){
+           const stat=fs.lstatSync(pin.path);assert(stat.isFile()&&!stat.isSymbolicLink());
+           assert.equal(fs.realpathSync(pin.path),path.resolve(pin.path));
+           assert.equal(git(['ls-tree',source.sourceCommit,'--',pin.path]),pin.mode+' blob '+pin.gitBlob+'\t'+pin.path);
+           const raw=fs.readFileSync(pin.path);assert.equal(raw.length,pin.bytes);
+           assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),pin.gitBlob);
+           assert.equal(createHash('sha256').update(raw).digest('hex'),pin.sha256);
+          }
+          git(['diff','--exit-code']);git(['diff','--cached','--exit-code']);
+          console.log('TAIL_ASSETS_UNCHANGED_SOURCE '+JSON.stringify({sourceCommit:source.sourceCommit,sourceAppTree:source.sourceAppTree,pins:source.inputs.length,trackedDiff:false}));
+          NODE
+      - name: Preserve original browser report, PNG captures and compact source qualification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bible-tail-assets-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            outputs/qa-tail-assets-20261203/
+            outputs/qa-bible-final-20261203/runtime-materialization.json
+            outputs/qa-asset-raccords-20261120/catalogue-presence.json
+            outputs/qa-asset-raccords-20261120/materialization-catalogue.json
+          if-no-files-found: error
+          retention-days: 14
