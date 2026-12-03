@@ -211,7 +211,14 @@ async function combatFreeze(page, ops, mode, label) {
   record(label + ": " + mode + " stays on the same tick during its medical dossier", { tick: before });
 }
 async function warJourney(page, before, label) {
-  await open(page, "dev-war-operations");
+  // Exercise an actual catalogue launch so F8 has a real invoking control to restore.
+  const catalogueUrl = new URL(origin); catalogueUrl.search = ""; catalogueUrl.hash = "";
+  await page.goto(catalogueUrl.href, { waitUntil: "domcontentloaded" });
+  await page.locator("[data-dev-catalogue]").waitFor();
+  await page.getByRole("searchbox", { name: "Rechercher un lieu ou un essai", exact: true }).fill("dev-war-operations");
+  const launch = page.locator('[data-dev-launch="dev-war-operations"]');
+  await launch.waitFor(); await activate(launch);
+  await page.locator('[data-dev-session="dev-war-operations"][data-dev-interactive="true"]').waitFor({ timeout: 90000 });
   const ops = page.getByTestId("clan-operations-v115"); await ops.waitFor();
   assert.equal(await page.locator("[data-dev-war-operations]").count(), 1);
   assert.equal(await ops.getAttribute("data-war-campaign-write"), "none");
