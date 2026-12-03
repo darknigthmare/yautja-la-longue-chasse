@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {execFileSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {initializePrivateHistoricalGit20261203,materializeHistoricalDocuments20261203,verifyHistoricalDocuments20261203,installHistoricalContextDependencies20261203,primeHistoricalSourceFiles20261203} from './lib/historical-document-context-20261203.mjs';
+import {assertNoExternalGitPathOverrides} from './lib/historical-git.mjs';
 import {EXCEL_HOMEWORLD_HISTORY_COMMIT_V112, getHistoricalHomeworldExcelContextV112, verifyHistoricalHomeworldExcelContextV112} from './historical-excel-context-homeworld-v112.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,6 +18,7 @@ const SOURCE_DIRS = ['app', 'scripts', 'tests', 'desktop', 'db', 'drizzle', 'bui
  * Its original single-commit shallow-fetch behavior remains available in CI.
  */
 export async function checkIndependentExcelHistoryV112({tests = false} = {}) {
+  assertNoExternalGitPathOverrides();
   const historical = await getHistoricalHomeworldExcelContextV112();
   await verifyHistoricalHomeworldExcelContextV112();
   const base = await fs.mkdtemp(path.join(os.tmpdir(), 'yautja-v111-independent-base-v112-'));
@@ -29,23 +31,29 @@ export async function checkIndependentExcelHistoryV112({tests = false} = {}) {
         await fs.cp(source, path.join(base, directory), {recursive: true});
     }
     for (const entry of await fs.readdir(historical.root, {withFileTypes: true})) {
-      if (entry.isFile()) await fs.copyFile(path.join(historical.root, entry.name), path.join(base, entry.name));
+      if (entry.isFile() && entry.name !== '.git') await fs.copyFile(path.join(historical.root, entry.name), path.join(base, entry.name));
     }
-    for (const directory of ['public', 'art-source', 'docs', '.openai', 'node_modules'])
+    for (const directory of ['public', 'art-source', '.openai'])
       await fs.symlink(path.join(ROOT, directory), path.join(base, directory), 'dir');
-    // Git is used only by the unchanged checker to read its exact V110 blobs.
-    // Its historical art census is not run here. The normal V111 regeneration
-    // keeps the independent real def899ad tree stored inside its own capsule.
-    const gitDirectory = execFileSync('git', ['rev-parse', '--absolute-git-dir'], {cwd: ROOT, encoding: 'utf8'}).trim();
-    await fs.symlink(gitDirectory, path.join(base, '.git'), 'dir');
+    const sourceGit=await initializePrivateHistoricalGit20261203({root:base,repository:ROOT,sourceCommit:EXCEL_HOMEWORLD_HISTORY_COMMIT_V112});
+    const historicalDocuments=await materializeHistoricalDocuments20261203({root:base,repository:ROOT,sourceCommit:EXCEL_HOMEWORLD_HISTORY_COMMIT_V112,sourceGit});
+    const dependencies=await installHistoricalContextDependencies20261203({root:base,sourceCommit:EXCEL_HOMEWORLD_HISTORY_COMMIT_V112});
+    await fs.symlink(dependencies.nodeModules,path.join(base,'node_modules'),'dir');
     const original = await import(pathToFileURL(path.join(base, 'scripts/check-excel-history-v111.mjs')).href);
     assert.equal(original.SOURCE_COMMIT_V111, 'dff1f6734284891b5a24238f890070616a8325cc');
     assert.equal(original.V110_PREIMAGES_V111.length, 14);
     assert.equal(original.V110_ORIGINAL_TESTS_V111.length, 8);
-    const result = await original.checkExcelHistoryV111({tests, repository: base});
+    await primeHistoricalSourceFiles20261203({sourceGit,sourceCommit:original.SOURCE_COMMIT_V111,
+      paths:[...original.V110_PREIMAGES_V111,...original.V110_ORIGINAL_TESTS_V111].map(row=>typeof row==='string'?row:row.path)});
+    let result;try{result=await original.checkExcelHistoryV111({tests, repository: base});}
+    catch(error){
+      await dependencies.recordCommand({args:['API:checkExcelHistoryV111','tests='+String(tests)],stdout:String(error.stdout??''),stderr:String(error.stderr??''),exitCode:error.status??null,signal:error.signal??null});
+      process.stdout.write(String(error.stdout??''));process.stderr.write(String(error.stderr??''));throw error;
+    }
     assert.equal(result.frozenInputsVerified, 1386); assert.equal(result.originalTestFiles, 8);
     assert.equal(result.sha256, '0b7d7890c8d235a9cda0f6d61c62001efe150f2c4022924c20d88196afcdbd7c');
     await verifyHistoricalHomeworldExcelContextV112();
+    await verifyHistoricalDocuments20261203(historicalDocuments);await dependencies.verify();
     return {...result, sourceBaseCommit: EXCEL_HOMEWORLD_HISTORY_COMMIT_V112,
       originalCheckerUnmodified: true, currentRuntimeCovered: false};
   } finally {await fs.rm(base, {recursive: true, force: true});}
