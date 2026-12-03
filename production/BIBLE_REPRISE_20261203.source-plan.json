@@ -11,9 +11,10 @@
     "devBase": "cdc302a8fa94158cfe261e33c755b2c6d87413ed",
     "devExtensions": "bd8117507c10de661bd68d40385a3c2e2f17e15e",
     "dlc": "c3a16e4d85451e2722c9865f9c915e3367a59709",
-    "nativeInputFixes": "87f93884d03c76738c6c13dc319e9f807114e7bf",
+    "nativeInputFixes": "83f0df73ebf3f9617ef91bdadaad4c856a343048",
     "tracking": "9c67e8972617b048abb214cfbc8d779f5abdd31d",
-    "exporter": "ba2e23171e65758a25bb88aabd916b1758bb4ba2"
+    "exporter": "ba2e23171e65758a25bb88aabd916b1758bb4ba2",
+    "devBrowserRecipe": "816064f8e4266f775ada0b73ffdd0344b295123a"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
