@@ -61,3 +61,12 @@
 }
 .appearancePreview { gap: 8px; padding-bottom: 12px; }
 .appearanceEditors { display: grid; min-width: 0; gap: 16px; }
+
+.studySection, .campaignLab { min-width: 0; padding: 16px; border: 1px solid #3b5548; background: #101c16; }
+.studySection > h3, .campaignLab > h3 { margin-top: 0; }
+.studySection p, .campaignLab p { line-height: 1.7; color: #b5c8ba; }
+.campaignLab { display: grid; gap: 14px; }
+.campaignLab label { display: grid; gap: 8px; }
+.campaignLab select, .campaignLab > button { min-height: 44px; max-width: 100%; padding: 10px 12px; color: #e0eee6; background: #192c23; border: 1px solid #638573; }
+.campaignLab dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.campaignLab dd { margin: 0; overflow-wrap: anywhere; }

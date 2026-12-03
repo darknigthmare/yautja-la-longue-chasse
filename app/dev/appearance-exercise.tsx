@@ -5,6 +5,14 @@ import HunterChromaticForgeV113 from "../game/HunterChromaticForgeV113";
 import HunterLookBasics from "../game/HunterLookBasics";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "../game/HunterPieceForgeV146";
 import HunterRigPreview from "../game/HunterRigPreview";
+import HunterRearInspectionV180 from "../game/HunterRearInspectionV180";
+import HunterOfficialAssemblyPickerV183 from "../game/HunterOfficialAssemblyPickerV183";
+import HunterOfficialVariantArchiveV181 from "../game/HunterOfficialVariantArchiveV181";
+import { applyHunterOfficialAssemblyV183, officialAssemblyByIdV183 } from "../game/hunterOfficialAssembliesV183";
+import { applyHunterOfficialVariantV181, officialVariantByIdV181 } from "../game/hunterOfficialVariantsV181";
+import { progressFromSaveV196 } from "../game/hunterAssembliesV188";
+import TrainingBodyChoiceV214 from "../game/TrainingBodyChoiceV214";
+import { trainingArchetypeV214, type TrainingArchetypeKeyV214 } from "../game/trainingArchetypesV214";
 import type { HunterChromaticsV113 } from "../game/hunterChromaticsV113";
 import { HUNTER_SKIN_TONES } from "../game/hunterSkinTones";
 import { normalizeHunterAppearanceV146 } from "../game/save";
@@ -25,6 +33,8 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
   const [draftChromatics, setDraftChromatics] = useState<HunterChromaticsV113 | null>(null);
   const [showMask, setShowMask] = useState(true);
   const [aiming, setAiming] = useState(false);
+  const [view, setView] = useState<"right" | "left" | "rear">("right");
+  const [trainingKey, setTrainingKey] = useState<TrainingArchetypeKeyV214>(() => trainingArchetypeV214(save.appearance).key);
   const appearance = {
     ...(draftPieces ?? save.appearance),
     ...(draftChromatics ? { chromaticsV113: draftChromatics } : {}),
@@ -55,14 +65,29 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
     onNotify("Teintes et matières appliquées dans cet essai.");
     return true;
   };
+  const applyReference = (id: string, ensemble: boolean) => {
+    if (disabled) return;
+    if (ensemble ? !officialAssemblyByIdV183(id) : !officialVariantByIdV181(id)) return;
+    const current = readSave();
+    const next = ensemble ? applyHunterOfficialAssemblyV183(current.appearance, id) : applyHunterOfficialVariantV181(current.appearance, id);
+    replaceSave({ ...current, appearance: normalizeHunterAppearanceV146(next) });
+    setDraftPieces(null); setDraftChromatics(null);
+    onNotify("Références appliquées dans cet essai. Les sprites absents ne sont pas créés et aucun équipement de combat n’est accordé.");
+  };
   const maskWorn = showMask && appearance.biomaskId !== null;
   const canAim = maskWorn && save.loadout.weaponIds.includes("plasma-caster");
 
   return <div className={styles.forgeLab} data-dev-appearance-exercise>
     <div className={`${styles.forgePreview} ${styles.appearancePreview}`} data-dev-appearance-preview>
-      <HunterRigPreview appearance={appearance} armorId={save.loadout.armorId}
-        weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds}
-        maskWorn={maskWorn} aiming={aiming && canAim} size={280} />
+      <div className={styles.actions} role="group" aria-label="Angle de l’aperçu">
+        <button type="button" disabled={disabled} aria-pressed={view === "right"} onClick={() => setView("right")}>Profil droit</button>
+        <button type="button" disabled={disabled} aria-pressed={view === "left"} onClick={() => setView("left")}>Profil opposé</button>
+        <button type="button" disabled={disabled} aria-pressed={view === "rear"} onClick={() => setView("rear")}>Dos · inspection</button>
+      </div>
+      {view === "rear" ? <HunterRearInspectionV180 appearance={appearance} weaponIds={save.loadout.weaponIds} size={280} /> :
+        <HunterRigPreview appearance={appearance} armorId={save.loadout.armorId}
+          weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds}
+          maskWorn={maskWorn} aiming={aiming && canAim} facing={view === "left" ? -1 : 1} size={280} />}
       <button type="button" aria-pressed={maskWorn} disabled={disabled || !appearance.biomaskId}
         onClick={() => { setShowMask(value => !value); setAiming(false); }}>Porter le biomasque dans l’aperçu</button>
       <button type="button" aria-pressed={aiming && canAim} disabled={disabled || !canAim}
@@ -70,11 +95,23 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
     </div>
     <div className={styles.appearanceEditors}>
       <HunterLookBasics appearance={save.appearance} skinOptions={HUNTER_SKIN_TONES} disabled={disabled}
+        assemblyProgressV188={progressFromSaveV196(save)}
+        onInspectFace={() => { setShowMask(false); setView("right"); }} onInspectRear={() => setView("rear")}
         editorLinks={{ chromatics: "#dev-hunter-pigments", pieces: "#dev-hunter-pieces" }}
         onChange={next => {
           if (disabled) return;
           replaceSave({ ...readSave(), appearance: normalizeHunterAppearanceV146(next) });
         }} />
+      <section className={styles.studySection} data-dev-official-appearance>
+        <h3>Pièces et ensembles documentés</h3>
+        <HunterOfficialAssemblyPickerV183 appearance={save.appearance} disabled={disabled} onApply={id => applyReference(id, true)} />
+        <HunterOfficialVariantArchiveV181 appearance={save.appearance} disabled={disabled} onApply={id => applyReference(id, false)} />
+      </section>
+      <section className={styles.studySection} data-dev-training-portraits>
+        <h3>Tenues d’apprentissage · portraits natifs</h3>
+        <TrainingBodyChoiceV214 value={trainingKey} disabled={disabled} onChange={setTrainingKey} />
+        <p>Cette sélection compare les portraits des gabarits d’apprentissage. Elle ne modifie ni ta tenue adulte ni une progression. Pour jouer l’enfance et la formation avec ce choix, crée une campagne depuis le menu du jeu.</p>
+      </section>
       <div id="dev-hunter-pigments">
         <HunterChromaticForgeV113
           key={JSON.stringify(save.appearance.chromaticsV113 ?? null)}
