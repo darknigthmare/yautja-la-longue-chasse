@@ -63,7 +63,14 @@
     "c4HistoricalOrigin": "0c86f460445144a10dbaf3faf0debd40650a5979",
     "c4RegionalVM": "7ffce0f3d8d31fcaf60cc7760f8c832719719c06",
     "c4CampaignVM": "91075f07b89c97e0013280f9cd601430f0c6f79a",
-    "c4HomeworldExpectations": "5638c9f7e3c6be2161d2c6cf95c5dcdd0b3d9f57"
+    "c4HomeworldExpectations": "5638c9f7e3c6be2161d2c6cf95c5dcdd0b3d9f57",
+    "c5Decor800": "c13f36e0d4f6e5f8a34ee830a18721d5cc0eae6f",
+    "c5ClanfieldAudio": "eac0989f5e0df3cdcb8c76c0232a1eb97a8b1669",
+    "c5LifecycleReadiness": "4c6a53d1220d9cc62640311d74ca5eb552c3f2ad",
+    "c5ClanShipCompanionAssets": "276d1d9ca743a425f94f97e2f6737924f2c43e97",
+    "c5CurrentCatalogueInputs": "9e533cc453fc28f4afbef4a9b5cc228e0f979ac2",
+    "c5ClanWarHiddenNativeImages": "6f755c806b2aeff6e701f1f9617a83246fceb057",
+    "c5V94ReceiptIdentity": "50e1a582b481d389d0cdf9010b6c506232d357e6"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -125,7 +132,7 @@
     "canonCertified": false,
     "windowsExecutableTested": false
   },
-  "scope": "C4 is an immutable corrective candidate awaiting fresh fourteen-group qualification and a genuinely regenerated official snapshot. Native map drawer pointer ownership is repaired; QA uses independent /dev contexts, native focus with Playwright's artificial override removed, complete literal scene/capsule inputs, preserved VM contracts and observed Homeworld expectations. Previous failures and exact receipts remain attributed to their original commits. All historical partial and art/physical/canonical limits remain open.",
+  "scope": "C5 reconciles the latest 800 V19 source/runtime pairs with current availability and the existing /dev mission guides. It hydrates current inputs before the first official snapshot, preserves historical pins and adds real complete/batch pixel audits. Native lifecycle waits on its actual image readiness; source-declared audio and companion UI assets complete isolated browser inputs. The fourteen-group qualification and freshly generated current snapshot are still required. Historical partial and artistic, canonical, physical and full-campaign limits remain open.",
   "preflight": {
     "run": 47074803692,
     "sourceCommit": "1f220d8530a24fdec6d4a865193ffa5a74d31211",
@@ -236,10 +243,20 @@
       "workbooks": "SKIPPED_NOT_QUALIFIED",
       "receipt": "production/bible-reprise-20261203/attempt-47112038437/attempt-summary.json",
       "scope": "Actual previous source only. Warp and DLC PASS; Dev focus emulation and tactile drawer failed. No Excel output or later-source qualification."
+    },
+    {
+      "sourceCommit": "426b04a71e7eeb6f7979cf98bb6865f2e6d79cdd",
+      "sourceAppTree": "b2559e1c271e17c2b244fa8b38524981e0c73689",
+      "workflowCommit": "ef62867b10a2bd2e054946f5cbee0efec7c88c9c",
+      "runId": 47127860729,
+      "status": "WORKFLOW_STARTUP_REJECTED",
+      "executedJobs": 0,
+      "reason": "A trusted inline transport run exceeded the GitHub single-command 21000-character limit. The byte-identical Python was split into two private preparation steps and hash-checked execution, with all read-only permissions and data limits unchanged.",
+      "scope": "No core, Excel or source verdict is inferred from this zero-job attempt."
     }
   ],
-  "candidate": "C4",
-  "qualificationTemplateBlob": "43e19e0354aa2a7824d80688b9a98613f045516b",
+  "candidate": "C5",
+  "qualificationTemplateBlob": "f281248753143a0b71dff4a856a05ebe0fd61915",
   "arrivalReadability": {
     "historicalVisualEndMs": 62000,
     "finalHoldMs": 750,
@@ -252,7 +269,7 @@
   },
   "historicalReplay": {
     "scope": "Historical certificates and workbooks remain unchanged. V94 historical replay failures at C2 begin with documentation/dependency pins already present on main843c; faithful isolated historical contexts are handled separately, never presented as current runtime qualification.",
-    "gateCurrentSnapshot": "Actual C3 candidate snapshot must be generated and read back, then its exact blob may update the current snapshot in packaging C4; the original strict check remains."
+    "gateCurrentSnapshot": "Generate and read back the actual official snapshot on immutable C5 after all declared current inputs are hydrated. Final packaging may copy only those exact bytes into the current snapshot path, followed by its unchanged strict check; no historical snapshot or certificate is rewritten."
   },
   "ciPermissions": {
     "repository": "read-only",
@@ -286,7 +303,10 @@
       "different": 24,
       "identical": 2
     },
-    "nativeQualificationTransferred": false
+    "nativeQualificationTransferred": false,
+    "originalDocumentaryPin": "39f69f705be422c19f47a964c0ef404cf4e2efc8",
+    "latestReviewedSourceCommit": "d9b316b8b94c7c4663738113259fa666124c172c",
+    "latestDecorReconciliation": "docs/qa/latest-pr236-raccords-20261203.json"
   },
   "targetedPreflight": {
     "runId": 47126240423,
@@ -320,5 +340,35 @@
     "nativeCargoTicks": 1421,
     "soleCausalPlacement": "exterior-v76-047",
     "scope": "Read-only source-pinned model audit. PR238 retains two real short edges and its supported visible bench changes the valid carry detour. Tests follow these observed authored data; no application geometry or historical certificate changes."
-  }
+  },
+  "decor800": {
+    "sourcePR": 236,
+    "sourceCommit": "d9b316b8b94c7c4663738113259fa666124c172c",
+    "componentCommit": "c13f36e0d4f6e5f8a34ee830a18721d5cc0eae6f",
+    "priorAvailable": 542,
+    "available": 800,
+    "newVariants": 258,
+    "biomes": 8,
+    "masterRuntimePairs": 800,
+    "sourcePngBatch": 258,
+    "sourceGitInspection": "PASS",
+    "completeDecodeAndPixelAudits": "PENDING_C5_EXECUTION",
+    "report": "docs/qa/latest-pr236-raccords-20261203.json",
+    "sourcePngPins": "docs/qa/biome-decor-source-png-inputs-20261203.json",
+    "historicalDecorRowPreserved": true,
+    "allScenePlacementsValidated": false,
+    "humanArtValidated": false,
+    "canonCertified": false,
+    "currentMaterializer": "scripts/materialize-current-prop-catalogue-20261203.mjs",
+    "currentDeclaredInputFiles": 1859,
+    "oldCustomLeavesPreserved": 1110,
+    "newCustomSubtreeLeaves": 778,
+    "legacyManifestsReplaced": 0
+  },
+  "devMissionGuides": {
+    "path": "app/dev/destinations.ts",
+    "sourceBlob": "f9dcc68cfc3e279891baa420c2e138ff0e3eddf3",
+    "scope": "Existing native mission cards gain V19 traversal, occlusion and pause/resume instructions. No new route, campaign award or runtime engine."
+  },
+  "expectedSourceAppTree": "3f7b7ec5dd8f4a78a643141e8136bbb78b9bb0cf"
 }

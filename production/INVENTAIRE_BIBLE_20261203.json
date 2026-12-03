@@ -5185,13 +5185,14 @@
     },
     {
       "id": "L20_SPRITES_CHARGEMENT",
-      "titre": "Sources du Temple et de la triade",
+      "titre": "Sprites natifs : Temple, triade et décors",
       "etat": "PARTIEL_MISSION",
-      "observation": "LotXX · Candidat préparé, qualification à exécuter. Chargeurs V70/V90 via décodeur natif borné ; dimensions, échecs et banque atomique préservent les sources originales.",
+      "observation": "LotXX · Candidat préparé, qualification à exécuter. Chargeurs V70/V90 via décodeur natif borné ; dimensions, échecs et banque atomique préservent les sources originales. Raccord préparé des 800 paires source/rendu V19 de la PR236 au d9b316b8 : projection native, ressources et inventaire courant vérifiés ensemble avant génération du snapshot. La mise en scène de chaque occurrence et sa validation artistique restent distinctes.",
       "etatDeLivraison": "SOURCE PRÉPARÉE · À QUALIFIER",
       "reste": "Les acteurs HuntCanvas, nouvelles animations et validation artistique ne sont pas acquis par un test de chargement.",
       "preuves": [
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/328612560ad1ad69b1cb959d7dd4760e875b8589/app/game/youthNativeSupplementArt.ts"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/328612560ad1ad69b1cb959d7dd4760e875b8589/app/game/youthNativeSupplementArt.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d9b316b8b94c7c4663738113259fa666124c172c/app/game/environmentPropAvailabilityData.ts"
       ],
       "preuvesLivraison": []
     },
@@ -5543,6 +5544,14 @@
       "NON_COMMENCE_OBSERVE": 0
     },
     "preservedHistoricalInput": "production/INVENTAIRE_BIBLE_20261127.json",
-    "scope": "L’avenant ne ferme aucun critère global restant partiel ; les preuves qualifiées s’attachent à la source exécutée exacte."
+    "scope": "L’avenant ne ferme aucun critère global restant partiel ; les preuves qualifiées s’attachent à la source exécutée exacte.",
+    "latestDecorSource": {
+      "sourcePR": 236,
+      "sourceCommit": "d9b316b8b94c7c4663738113259fa666124c172c",
+      "historicalDecorRowPreserved": true,
+      "canonCertified": false,
+      "declaredPairs": 800,
+      "executionQualification": "Les résultats d’exécution sont consignés uniquement dans qualification20261203 ; la déclaration source ne constitue pas un résultat."
+    }
   }
 }

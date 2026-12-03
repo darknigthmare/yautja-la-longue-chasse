@@ -12,6 +12,14 @@ import {reportGithubActionsFailure} from './lib/github-actions-annotation.mjs';
 import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const native=createPinnedNativePublicServerV94({root,sourceCommit:process.env.CLAN_WAR_BROWSER_SOURCE_COMMIT??process.env.SOURCE_COMMIT});
+// Native lazy images in the mounted-but-hidden doctrine stay deferred in Chrome.
+// Request those same source URLs eagerly in this harness, then keep the shared
+// all-image decode and exact Git/HTTP checks. Image-loading performance is outside
+// this fixture's qualification; no pixel or gameplay state is substituted.
+async function ready(page){
+ await page.evaluate(()=>{for(const image of document.images)if(image.loading==='lazy')image.loading='eager';});
+ await native.ready(page);
+}
 const outputDirectory=path.resolve(root,process.env.CLAN_WAR_BROWSER_OUTPUT||'outputs/qa-audit-v94');
 const compiled=await build({entryPoints:[path.join(root,'tests/browser/clan-war-v94.fixture.tsx')],bundle:true,write:false,outdir:path.join(root,'outputs/qa-clan-war-v94-build'),format:'esm',platform:'browser',jsx:'automatic',logLevel:'silent',external:['/game/*'],define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'test-static-next-image',setup(b){
  b.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'static-test-image'}));
@@ -32,9 +40,11 @@ try{
  browser=await chromium.launch({headless:process.env.AUDIT_CHROME_HEADED!=='1',...(process.env.AUDIT_CHROME_EXECUTABLE?{executablePath:process.env.AUDIT_CHROME_EXECUTABLE}:process.env.AUDIT_CHROME_CHANNEL?{channel:process.env.AUDIT_CHROME_CHANNEL}:{})});
  async function check(name,run){const ctx=await browser.newContext({viewport:{width:1200,height:900}});ctx.on('page',page=>native.observe(page,origin));await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const page=await ctx.newPage();page.setDefaultTimeout(6000);page.on('pageerror',e=>errors.push(e.message));
-  try{await page.goto(origin);await page.waitForFunction(()=>window.__warApiV94&&window.__warUiV94);await page.bringToFront();await native.ready(page);await run(page,ctx);for(const active of ctx.pages())if(!active.isClosed()){await native.ready(active);await active.waitForLoadState('networkidle');}native.assertSuccessful();results.push({name,status:'PASS'});console.log('PASS '+name);}
+  try{await page.goto(origin);await page.waitForFunction(()=>window.__warApiV94&&window.__warUiV94);await page.bringToFront();await ready(page);await run(page,ctx);for(const active of ctx.pages())if(!active.isClosed()){await ready(active);await active.waitForLoadState('networkidle');}native.assertSuccessful();results.push({name,status:'PASS'});console.log('PASS '+name);}
   catch(e){
    results.push({name,status:'FAIL',error:e.message});console.error('FAIL '+name+': '+e.message);
+   const pendingImages=await page.evaluate(()=>[...document.images].filter(image=>!image.complete||image.naturalWidth===0).map(image=>({src:image.currentSrc||image.src,loading:image.loading,complete:image.complete,width:image.naturalWidth,visible:image.getClientRects().length>0}))).catch(error=>({diagnosticFailure:String(error)}));
+   console.error('CLAN_WAR_NATIVE_IMAGE_FAILURE '+JSON.stringify({name,pendingImages,nativeAssets:native.evidence()}));
    reportGithubActionsFailure(name,e);
   }
   finally{await ctx.close();}
@@ -98,6 +108,6 @@ try{
  });
  try{native.assertSuccessful();results.push({name:'Every requested public resource matches the pinned Git source',status:'PASS'});}catch(error){results.push({name:'Every requested public resource matches the pinned Git source',status:'FAIL',error:String(error)});}
  results.push({name:'No uncaught browser exceptions',status:errors.length?'FAIL':'PASS',errors});
- const report={sourceCommit:native.evidence().sourceCommit,scope:'Actual free exercise panel/stores, native Web Locks and localStorage; explicit profile fixture and unmodified committed artwork; not a played campaign or artistic-fidelity qualification',browser:browser.version(),nativeAssets:native.evidence(),results};
+ const report={sourceCommit:native.evidence().sourceCommit,scope:'Actual free exercise panel/stores, native Web Locks and localStorage; explicit profile fixture and unmodified committed artwork; not a played campaign or artistic-fidelity qualification',browser:browser.version(),nativeAssets:native.evidence(),lazyImagePolicy:'The harness eagerly requests declared native lazy images, including hidden doctrine art; no pixels or game state are replaced and image-loading performance is not qualified.',results};
  await fs.mkdir(outputDirectory,{recursive:true});await fs.writeFile(path.join(outputDirectory,'clan-war-browser.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(results.some(r=>r.status!=='PASS'))process.exitCode=1;
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
