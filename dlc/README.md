@@ -5,7 +5,7 @@ Les sous-dossiers conservent les prototypes et livraisons historiques retrouvés
 | Dossier | Version conservée | État de cette récupération |
 | --- | --- | --- |
 | [`predator-1987/`](predator-1987/) | V0.3 et archives V0.1–V0.3 | Import antérieur conservé. |
-| [`prey-2022/`](prey-2022/) | V0.6 | Import antérieur conservé, avec ses limites documentées. |
+| [PREY — La Chasse de 1719](prey-2022/) | V0.1–V0.6 | Six ZIP originaux. La V0.6 est jouable depuis le Mausolée dans les éditions locales et sur PC. |
 | [`predator-badlands/`](predator-badlands/RECOVERY_20261117.md) | V0.1 et V0.2 reconstruite | 28 compléments restaurés ; 79 fichiers de la livraison source conservés, dont son ancien statut archivé à un chemin historique. |
 | [`avp-2004-predator/`](avp-2004-predator/) | V0.5 | 108 originaux inchangés, provenant du prototype Tantalus. |
 | [`avpr-wolf/`](avpr-wolf/) | V0.7.0-candidate.1 | 139 originaux inchangés, provenant du prototype Tantalus. |
