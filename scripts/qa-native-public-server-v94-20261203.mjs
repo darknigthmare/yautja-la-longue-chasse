@@ -43,7 +43,7 @@ export function createPinnedNativePublicServerV94({ root, sourceCommit = process
       if (!asset) {
         const entry = execFileSync("git", ["ls-tree", "-z", sourceCommit, "--", gitPath], { cwd: root, encoding: "utf8" });
         if (!entry) return refuse(response, 404, "Missing committed public resource");
-        const pin = /^(100644|100755) blob ([a-f0-9]{40})\t([^\0]+)\0$/.exec(entry);
+        const pin = /^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/.exec(entry.endsWith("\0") ? entry.slice(0, -1) : "");
         if (!pin || pin[3] !== gitPath) return refuse(response, 403, "Public resource must be a regular Git blob");
         const bytes = execFileSync("git", ["cat-file", "blob", pin[2]], { cwd: root, maxBuffer: 32 * 1024 * 1024 });
         const gitBlob = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
