@@ -19,6 +19,8 @@ interface ImageBatchOptionsV94 {
   onProgress: (progress: NativeImageProgressV94) => void;
   concurrency?: number;
   timeoutMs?: number;
+  /** Optional consumer receives the same verified image, without a second load. */
+  onDecoded?: (src: string, image: HTMLImageElement) => void;
 }
 
 /** Native animation/scene atlases require their exact declared dimensions. */
@@ -47,7 +49,7 @@ export function preloadSceneImagesV94({ urls, validateDimensions, ...options }: 
 
 /** Bounded, cancellable native image verification, shared by both contracts. */
 function preloadImageBatchV94<T extends { src: string; kind?: 'scene' }>({
-  sources, reload = false, onProgress,
+  sources, reload = false, onProgress, onDecoded,
   concurrency = NATIVE_IMAGE_CONCURRENCY_V94,
   timeoutMs = NATIVE_IMAGE_TIMEOUT_MS_V94,
 }: ImageBatchOptionsV94 & { sources: readonly T[] }, validate: (source: T, width: number, height: number) => void) {
@@ -84,6 +86,7 @@ function preloadImageBatchV94<T extends { src: string; kind?: 'scene' }>({
         await image.decode();
         if (!alive || controller.signal.aborted || settled || !image) return;
         validate(source, image.naturalWidth, image.naturalHeight);
+        onDecoded?.(source.src, image);
       })();
       await Promise.race([work, stop]);
       if (alive && !controller.signal.aborted) { loaded++; report(); }
