@@ -331,6 +331,9 @@ function boardingPath(kind) {
   while (frontier.length) {
     const next = [];
     for (const [view, route] of frontier) for (const action of SPACE_BOARDING_ACTIONS_V216) {
+      // Follow the visible central-deck objective and the initial airlock.
+      if (action === "take" && view.deck !== 1) continue;
+      if (action === "back" && view.taken && view.x === 1 && view.deck !== 1) continue;
       const after = actSpaceBoardingV216(view, action);
       if (after.phase === "success") return [...route, action];
       if (after.phase !== "inside" || after === view) continue;
@@ -383,6 +386,8 @@ async function boardingJourney(page, before, context, label) {
   for (const kind of ["recovery", "interception"]) {
     await select.selectOption(kind);
     const field = wrapper.locator('[data-space-boarding="' + kind + '"]'); await field.waitFor();
+    assert.equal(await field.getAttribute("data-space-boarding-x"), "0");
+    assert.equal(await field.getAttribute("data-space-boarding-deck"), "1", "Boarding starts at the central-deck airlock");
     await layout(page, currentCase + "-" + kind + "-native-commands");
     await field.locator('[data-space-boarding-action="take"]').click();
     assert.equal(await field.getAttribute("data-space-boarding-turn"), "0", "Taking the remote objective must not advance boarding");
@@ -403,6 +408,10 @@ async function boardingJourney(page, before, context, label) {
     const route = boardingPath(kind), keys = { forward: "ArrowRight", back: "ArrowLeft", up: "ArrowUp", down: "ArrowDown", cloak: "c", strike: "e", take: "f", wait: "Space" };
     let expected = createSpaceBoardingV216(kind);
     for (const action of route) {
+      if (action === "take") {
+        assert.equal(await field.getAttribute("data-space-boarding-x"), "7");
+        assert.equal(await field.getAttribute("data-space-boarding-deck"), "1", "Take the objective on its visible central deck");
+      }
       if (usingTouch) await activate(field.locator('[data-space-boarding-action="' + action + '"]'));
       else { await field.focus(); await page.keyboard.press(keys[action]); }
       expected = actSpaceBoardingV216(expected, action);
@@ -411,6 +420,9 @@ async function boardingJourney(page, before, context, label) {
       assert.equal(await field.getAttribute("data-space-boarding-deck"), String(expected.deck));
     }
     await field.and(page.locator('[data-space-boarding-phase="success"]')).waitFor();
+    assert.equal(expected.taken, true);
+    assert.equal(await field.getAttribute("data-space-boarding-x"), "0");
+    assert.equal(await field.getAttribute("data-space-boarding-deck"), "1", "Completion requires the initial airlock deck");
     await layout(page, currentCase + "-" + kind); await capture(page, label + "-boarding-" + kind);
     await activate(field.getByRole("button", { name: "Retour à la passerelle", exact: true }));
     await wrapper.locator('[data-dev-boarding-result="success"]').waitFor();
@@ -571,7 +583,8 @@ async function referencePartsJourney(page, before, label) {
     await layout(page, currentCase + "-card-" + index);
     const originalOverflow = await page.evaluate(() => document.body.style.overflow);
     await activate(opener);
-    const dialog = wrapper.locator('[data-reference-part-dialog="' + study.referenceId + '"]'); await dialog.waitFor();
+    const dialog = page.locator('[data-reference-part-dialog="' + study.referenceId + '"]'); await dialog.waitFor();
+    assert.equal(await dialog.evaluate(node => node.parentElement?.parentElement === document.body), true, "The modal overlay must use the viewport outside the transformed dev scene");
     assert.equal(await dialog.getAttribute("aria-modal"), "true");
     assert.equal(await catalogue.evaluate(node => node.inert), true);
     const close = dialog.getByRole("button", { name: "Fermer l’agrandissement", exact: true });
