@@ -347,6 +347,10 @@ try {
     await page.getByRole('button', { name: 'Préparer la chasse', exact: true }).click();
     if (plan) {
       const panel = page.locator('[data-insertion-plan]');
+      // Follow the player's native briefing disclosure before requiring its controls.
+      const insertionDetails = page.locator('details').filter({ has: panel });
+      await insertionDetails.waitFor({ state: 'attached' });
+      if (await insertionDetails.getAttribute('open') === null) await insertionDetails.locator('summary').click();
       await panel.waitFor();
       if (plan.team === 'triad') {
         await panel.getByRole('button', { name: 'Recruter Ka’rhek', exact: true }).click();
