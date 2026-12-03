@@ -133,6 +133,47 @@ export type HunterBodyMorphId =
   | "huntress"
   | "young";
 
+/** V180: corpulence indépendante de la silhouette/référence canonique. */
+/** V181: references from official franchise media. A selected reference is not a validated sprite. */
+export type HunterOfficialSlotV181 =
+  | "biomask" | "masque-teinte" | "predlocks" | "dreads-teinte"
+  | "peau-motif" | "peau-teinte" | "armure-teinte" | "armure-piece"
+  | "visage" | "peinture" | "prosthetique" | "gauntlet"
+  | "plasmacaster" | "dos" | "trophee" | "arme"
+  | "faceplates" | "masque-accessoire" | "main-alternative"
+  | "arme-secondaire" | "gadget" | "bouclier"
+  | "mandibules" | "tete-alternative" | "plastron" | "armure-dos"
+  | "lames-poignet" | "anatomie" | "bras-gauche" | "bras-droit"
+  | "epaule-gauche" | "epaule-droite" | "dos-ornement" | "projectile";
+export type HunterOfficialSelectionsV181 = Partial<Record<HunterOfficialSlotV181, string>>;
+
+/** V185: sourced morphological individuals/families, never 17 proven biological species. */
+export type HunterMorphologyProfileIdV185 =
+  | "classic-jungle-screen" | "super-berserker-screen" | "feral-prey-screen"
+  | "alpha-neca-founder" | "spiked-tail-kenner" | "hornhead-life-and-death"
+  | "stalker-kenner-glow" | "ghost-kenner-series16" | "nightstorm-kenner"
+  | "clan-leader-kenner" | "viper-serpent-clan" | "bionic-phg"
+  | "stone-heart-borgia" | "broken-tusk-dachande" | "hive-wars-kenner"
+  | "lava-planet-kenner" | "cracked-tusk-kenner"
+  | "wasp-neca-dead-end" | "armored-lost-neca-variant";
+
+export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
+export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";
+export type HunterFaceMandiblesIdV180 = "natural" | "scarred" | "broken-tusk" | "asymmetric";
+export type HunterFaceEyesIdV180 = "natural" | "clouded" | "scarred";
+export type HunterBackpackIdV180 = "none" | "field-pack" | "trophy-frame" | "caster-rack" | "survival-pack";
+export type HunterBackArmorIdV180 = "none" | "spine-plates" | "ceremonial" | "reinforced" | "bone";
+export type HunterCyberLimbIdV180 = "none" | "clan-forged" | "bionic-hunter" | "field-repair" | "relic";
+export type HunterCyberEyeIdV180 = "none" | "optic-replacement" | "clan-sensor";
+export interface HunterCyberneticsV180 {
+  leftArm?: HunterCyberLimbIdV180;
+  rightArm?: HunterCyberLimbIdV180;
+  leftLeg?: HunterCyberLimbIdV180;
+  rightLeg?: HunterCyberLimbIdV180;
+  leftEye?: HunterCyberEyeIdV180;
+  rightEye?: HunterCyberEyeIdV180;
+}
+
 export type HunterArmorStyleId =
   | "classic"
   | "city"
@@ -279,6 +320,18 @@ export interface HunterAppearance {
   dreadStyleId: DreadStyleId;
   dreadTintId: DreadTintId;
   armorStyleId: HunterArmorStyleId;
+  /** V181: franchise reference ids per slot, saved separately from real rendered parts. */
+  officialSelectionsV181?: HunterOfficialSelectionsV181;
+  /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */
+  /** V185 source profile for existing rig; not a claim of a new Yautja race or 1:1 sprite. */
+  morphologyProfileIdV185?: HunterMorphologyProfileIdV185;
+  bodyBuildIdV180?: HunterBodyBuildIdV180;
+  dreadAdornmentIdV180?: HunterDreadAdornmentIdV180;
+  faceMandiblesIdV180?: HunterFaceMandiblesIdV180;
+  faceEyesIdV180?: HunterFaceEyesIdV180;
+  backpackIdV180?: HunterBackpackIdV180;
+  backArmorIdV180?: HunterBackArmorIdV180;
+  cyberneticsV180?: HunterCyberneticsV180;
   /** Optional silhouette overrides; the actual equipped armor lives in Loadout. */
   armorPlateStyles?: HunterArmorPlateStyles;
   armorTintId: ArmorTintId;
