@@ -12,6 +12,57 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* This map also lives beside the playable deck. Wrap to its own available
+   width: viewport breakpoints alone leave the desktop tool row wider than
+   that station, causing focus to scroll the entire receipt column sideways. */
+.frame .shell > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.frame .shell :global(.galaxy-v10-header) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.frame .shell :global(.galaxy-v10-title-row) {
+  flex: 1 1 18rem;
+  max-width: 100%;
+}
+
+.frame .shell :global(.galaxy-v10-title-row) > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.frame .shell :global(.galaxy-v10-title-row) h1 {
+  max-width: none;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.frame .shell :global(.galaxy-v10-header-tools) {
+  flex: 1 1 34rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.frame .shell :global(.galaxy-v10-header-tools) > * {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .marker {
   position: absolute;
   z-index: 12;

@@ -124,13 +124,26 @@ try {
           ancestors.push({ tag: node.tagName, className: node.className, ...rect(node),
             clientWidth: node.clientWidth, scrollWidth: node.scrollWidth, minWidth: style.minWidth, gridColumns: style.gridTemplateColumns });
         }
+        const frame = element.closest(".galaxy-v10-screen");
+        const shell = frame?.querySelector(".galaxy-v10-shell");
+        const box = node => {
+          const style = getComputedStyle(node);
+          return { tag: node.tagName, className: node.className, ...rect(node),
+            clientWidth: node.clientWidth, scrollWidth: node.scrollWidth, scrollLeft: node.scrollLeft,
+            display: style.display, flexWrap: style.flexWrap, flexBasis: style.flexBasis,
+            minWidth: style.minWidth, maxWidth: style.maxWidth, overflowX: style.overflowX };
+        };
         return { receipt: rect(element), controls: [...element.querySelectorAll("button")].map(node => ({ text: node.textContent, ...rect(node) })),
-          ancestors, documentWidth: document.documentElement.scrollWidth, scrollX: window.scrollX };
+          ancestors, frame: frame ? box(frame) : null,
+          shellChildren: shell ? [...shell.children].map(box) : [],
+          headerChildren: shell ? [...shell.querySelectorAll(".galaxy-v10-header > *, .galaxy-v10-header-tools > *")].map(box) : [],
+          documentWidth: document.documentElement.scrollWidth, scrollX: window.scrollX };
       });
       const measured = { signalId: signal.id, viewport, ...geometry };
       report.layouts.push(measured);
       const inside = box => box.x >= -1 && box.x + box.width <= viewport.width + 1;
-      if (!inside(geometry.receipt) || geometry.controls.some(box => !inside(box) || box.height < 43)) {
+      if (!inside(geometry.receipt) || geometry.controls.some(box => !inside(box) || box.height < 43) ||
+          !geometry.frame || geometry.frame.scrollWidth > geometry.frame.clientWidth + 1 || Math.abs(geometry.frame.scrollLeft) > 1) {
         const filename = viewport.width + "-layout-failure-" + signal.id + ".png";
         await page.screenshot({ path: resolve(output, filename), animations: "disabled" });
         measured.capture = filename;
@@ -139,6 +152,9 @@ try {
       const box = await receipt(signal.id).boundingBox();
       assert.ok(box);
       assert(box.x >= -1 && box.x + box.width <= viewport.width + 1, signal.id + ": le dossier tient dans la largeur du viewport.");
+      assert.ok(geometry.frame, signal.id + ": la station galactique reste identifiée.");
+      assert(geometry.frame.scrollWidth <= geometry.frame.clientWidth + 1, signal.id + ": la station complète reste dans sa largeur disponible.");
+      assert(Math.abs(geometry.frame.scrollLeft) <= 1, signal.id + ": le focus ne décale pas horizontalement les dossiers.");
       for (const button of await receipt(signal.id).locator("button").all()) {
         const control = await button.boundingBox();
         assert.ok(control);
