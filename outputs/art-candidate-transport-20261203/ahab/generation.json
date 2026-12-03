@@ -1,0 +1,18 @@
+{
+  "tool": "OpenAI built-in image_gen",
+  "revision": 2,
+  "prompt": "Edit the supplied equipment atlas. This is a STRICT GAME SPRITE CLEANUP of the SAME five existing objects, not a redesign and not a new composition. Preserve exactly the visible silhouettes, shapes, mechanical details, materials, surface wear, gray metal colors, the two distinct blade counts (TWO broad blades upper right; THREE thin blades lower left), and the CRIMSON RED woven fabric cape. Preserve the 1536 by 1024 canvas and the 3 columns by 2 rows of 512px square cells. Five objects occupy cells 0,1,2,3,4 in reading order; cell 5 bottom-right is completely EMPTY.\n\nREMOVE ALL of the gray fog, colored glow, halo, gradient, atmospheric haze, bloom, vignette and cast shadow around every object. There must be NO shadow or glow outside the physical silhouette. No neutral backdrop, no black backdrop, no checkerboard drawn into the image. Every pixel outside the five physical objects must have alpha EXACTLY ZERO. The interior of each solid physical object must be fully opaque alpha255, except tiny antialiased edge pixels and genuine holes in the object. Preserve actual interior holes and the red textile opacity; don't make the entire metal or cape semitransparent.\n\nFit each object comfortably inside its own existing 512x512 cell with at least 24px of entirely transparent margin on ALL FOUR sides. Reduce its size uniformly slightly and re-centre it in the SAME CELL if necessary. Preserve its aspect ratio and shape. Keep each complete blade tip and the complete cape hem inside its cell. Leave the ENTIRE bottom-right 512x512 cell with zero alpha, including no faint red halo or stray pixels.\n\nDesired result: five clean standalone 2D game equipment cutouts with crisp native edges on a genuinely empty transparent background, ready for technical alpha and crop inspection. No extra object, text, label, border, divider, particle, lighting effect, floor, shadow, sparkle, or other new pixels.",
+  "transparentBackgroundRequested": true,
+  "referenceMechanism": "num_last_images_to_include:1",
+  "editingInputEvidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+  "editingInputGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+  "referenceIds": [
+    "ahab-001",
+    "ahab-004",
+    "ahab-006",
+    "ahab-008"
+  ],
+  "referenceEvidenceCommit": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
+  "bytesUnmodified": true,
+  "expectedNativeGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459"
+}
