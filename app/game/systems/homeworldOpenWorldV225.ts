@@ -1,0 +1,501 @@
+/**
+ * V225 · Traversée du monde natal en monde ouvert (véhicules, montures, chiens et recrues).
+ *
+ * Source : docs/campagne/BIBLE_DE_CAMPAGNE.md
+ * - « Carte du monde natal et cités de départ » : la capitale au centre relie tout ; ses portes mènent à
+ *   chaque région ; régions placées par climat (froid au nord, eau à l'ouest, chaleur au sud, montagnes et
+ *   Réserve à l'est) ; « un anneau de sentiers de frontière relie les régions voisines entre elles, sans
+ *   repasser par la capitale (proposé : ouverts par mission) » ; schéma des dix régions (PLAN01).
+ * - « Montures » : traverser le monde natal et les sentiers de frontière.
+ * - « Chiens de chasse : commandes » : Revenir (0), Pister (25), Rabattre (50), Attaquer (75) ; une mise à
+ *   mort faite par le chien compte comme faite par le joueur (proposé).
+ * Remplace, pour la conduite libre, l'aire fermée des convois : on sort de la capitale et on roule dans les
+ * vraies régions. Échelle, terrains, obstacles, dangers, hardes et convois : « proposé ». Simulation
+ * déterministe à pas fixe (même physique que la cour des convois, mêmes statistiques du catalogue).
+ */
+import { mobilityDefinition, mobilityStats, emptyMobilityLevels, type MobilityLevels } from "./mobility/catalogue";
+import type { MobilityInput } from "./mobility/course";
+import { HOMEWORLD_REGION_IDS_V68, REGION_FAUNA_ART_V68, type HomeworldRegionIdV68 } from "./homeworldRegionsV68";
+import { isOrderUnlockedV147, type HoundOrderIdV147 } from "./huntingHoundsV147";
+import { CLAN_PATROLS_V229, LIFE_ENEMIES_V227, LIFE_POIS_V227, LIFE_TRAVELLERS_V227, SPAWN_CAMPS_V229, type LifeEnemyV227 } from "./openWorldLifeV227";
+/** V229 : menaces écrites (V227) et camps du bestiaire (V229), recalés dans leur propre région (sinon écartés). */
+let allEnemiesCache: readonly LifeEnemyV227[] | null = null;
+export const allEnemiesV229 = (): readonly LifeEnemyV227[] => allEnemiesCache ??= [...LIFE_ENEMIES_V227, ...SPAWN_CAMPS_V229.flatMap(e => {
+  for (const k of [1, .75, .55, .4]) for (const df of [0, .05, -.03]) {
+    const at = { f: Math.max(.02, e.at.f + df), side: e.at.side * k };
+    if (regionAtV225(lifeAnchorV227(e.region, at))?.id === e.region) return [{ ...e, at }];
+  }
+  return [];
+})];
+
+export const OPEN_WORLD_V225 = { width: 12000, height: 9000, step: 1 / 60, capital: { x: 6000, y: 3900, radius: 650 }, cell: 300 } as const;
+export interface Vec { x: number; y: number }
+
+export interface OpenRegionV225 {
+  id: HomeworldRegionIdV68; name: string; gate: Vec;
+  /** Terrain : adhérence hors route, densité d'obstacles, glisse (glace), danger. */
+  traction: number; density: number; slide: number;
+  hazard: { kind: string; label: string; period: number; active: number; wear: number } | null;
+  /** Mots du catalogue (champ biomes) qui donnent l'aisance d'un engin ou d'une monture sur ce terrain. */
+  affinity: string[]; color: string;
+}
+const R = (id: HomeworldRegionIdV68, name: string, gate: Vec, traction: number, density: number, slide: number,
+  hazard: OpenRegionV225["hazard"], affinity: string[], color: string): OpenRegionV225 => ({ id, name, gate, traction, density, slide, hazard, affinity, color });
+/** Disposition par climat d'après le schéma de la bible (positions proposées). */
+export const OPEN_REGIONS_V225: readonly OpenRegionV225[] = Object.freeze([
+  R("cold-crown", "Couronne Froide", { x: 3000, y: 900 }, .8, .18, .55, { kind: "blizzard", label: "Blizzard : visibilité réduite, givre", period: 1500, active: 360, wear: .004 }, ["glacier", "toundra", "océan gelé", "grotte de glace"], "#9fb4c4"),
+  R("storm-chain", "Chaîne des Orages", { x: 9000, y: 900 }, .7, .3, 0, { kind: "foudre", label: "Foudre sur les crêtes", period: 900, active: 120, wear: .03 }, ["montagne", "plaine orageuse", "montagne sacrée", "plateau"], "#5d6472"),
+  R("leviathan-coast", "Côte des Léviathans", { x: 900, y: 3900 }, .85, .12, 0, null, ["côte", "fleuve", "mangrove", "océan gelé"], "#4f7d86"),
+  R("forbidden-reserve", "Réserve Interdite", { x: 11100, y: 3900 }, .8, .22, 0, null, ["plaine", "forêt", "tous biomes"], "#5c6b45"),
+  R("luminous-marshes", "Marais Luminescents", { x: 1200, y: 6600 }, .45, .15, 0, { kind: "tourbière", label: "Tourbière : l’engin s’enlise", period: 700, active: 240, wear: .002 }, ["marais", "marais peu profond", "mangrove", "delta toxique"], "#3f6b55"),
+  R("pillar-jungle", "Jungle des Piliers", { x: 4300, y: 6800 }, .65, .42, 0, null, ["jungle", "jungle ouverte", "forêt tropicale", "canopée"], "#2f5a33"),
+  R("glass-desert", "Désert de Verre", { x: 8700, y: 6800 }, .6, .1, 0, { kind: "verre", label: "Tempête de verre : la coque s’use", period: 1200, active: 300, wear: .02 }, ["désert", "désert rocheux", "désert magnétique", "sol meuble", "salines"], "#c9b37a"),
+  R("thermal-caves", "Grottes Thermiques", { x: 3200, y: 8300 }, .75, .28, 0, { kind: "vapeur", label: "Geysers de vapeur", period: 600, active: 150, wear: .015 }, ["caverne", "forge naturelle", "souterrain", "mine"], "#7a4a3a"),
+  R("ash-marches", "Marches de Cendre", { x: 8800, y: 8300 }, .7, .24, 0, { kind: "coulée", label: "Coulées de lave", period: 800, active: 200, wear: .05 }, ["volcan", "plaine volcanique", "mer de cendres"], "#4a3430"),
+  R("first-city-ruins", "Ruines de la Première Cité", { x: 6000, y: 5600 }, .8, .35, 0, null, ["ruines", "ruines monumentales", "ruines envahies", "ruine verticale"], "#6f6a5f"),
+]);
+export const openRegionV225 = (id: HomeworldRegionIdV68) => OPEN_REGIONS_V225.find(r => r.id === id)!;
+
+/** Anneau des sentiers de frontière (voisins du schéma), plus les liaisons de la Jungle des Piliers. */
+export const FRONTIER_TRAILS_V225: readonly [HomeworldRegionIdV68, HomeworldRegionIdV68][] = Object.freeze([
+  ["cold-crown", "storm-chain"], ["storm-chain", "forbidden-reserve"], ["forbidden-reserve", "glass-desert"], ["glass-desert", "ash-marches"],
+  ["ash-marches", "thermal-caves"], ["thermal-caves", "luminous-marshes"], ["luminous-marshes", "leviathan-coast"], ["leviathan-coast", "cold-crown"],
+  ["pillar-jungle", "luminous-marshes"], ["pillar-jungle", "thermal-caves"],
+] as [HomeworldRegionIdV68, HomeworldRegionIdV68][]);
+
+/** Lieux de la capitale reliés aux convois (V6 CITY-xx ; positions proposées autour de la capitale). */
+export const CAPITAL_PLACES_V225 = Object.freeze({
+  forges: { x: 5650, y: 4250, label: "Forges (sortie des convois)" },
+  trophies: { x: 6350, y: 3550, label: "Salle des trophées" },
+  kennel: { x: 5700, y: 3550, label: "Chenil des Pisteurs (CITY-28)" },
+});
+/** Convois de la cour reportés dans le monde ouvert : même charge, de vrais départs et de vraies arrivées. */
+export const OPEN_CONVOYS_V225 = Object.freeze([
+  { id: "forge-delivery", label: "Livraison des Forges aux Grottes Thermiques", from: CAPITAL_PLACES_V225.forges, to: { x: 3350, y: 8050 }, kg: 25 },
+  { id: "dunes-crossing", label: "Traversée du Désert de Verre", from: CAPITAL_PLACES_V225.forges, to: { x: 8550, y: 6550 }, kg: 25 },
+  { id: "trophy-convoy", label: "Convoi des Ruines à la Salle des trophées", from: { x: 6000, y: 5450 }, to: CAPITAL_PLACES_V225.trophies, kg: 75 },
+] as const);
+export type OpenConvoyIdV225 = typeof OPEN_CONVOYS_V225[number]["id"];
+
+// ——— Géométrie ———
+const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
+function segDist(p: Vec, a: Vec, b: Vec) {
+  const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(p.x - a.x - dx * t, p.y - a.y - dy * t);
+}
+export const openRoadsV225 = (): [Vec, Vec][] => OPEN_REGIONS_V225.map(r => [OPEN_WORLD_V225.capital, r.gate]);
+export const openTrailV225 = ([a, b]: [HomeworldRegionIdV68, HomeworldRegionIdV68]): [Vec, Vec] => [openRegionV225(a).gate, openRegionV225(b).gate];
+/** Un sentier est ouvert quand les deux régions ont un rapport d'expédition (proposé : « ouverts par mission »). */
+export function frontierTrailOpenV225(trail: [HomeworldRegionIdV68, HomeworldRegionIdV68], expeditions: Readonly<Record<string, unknown>>): boolean {
+  return !!expeditions[trail[0]] && !!expeditions[trail[1]];
+}
+export function onRoadV225(p: Vec, openTrails: readonly [HomeworldRegionIdV68, HomeworldRegionIdV68][]): "route" | "sentier" | null {
+  if (openRoadsV225().some(([a, b]) => segDist(p, a, b) < 90)) return "route";
+  if (openTrails.some(t => { const [a, b] = openTrailV225(t); return segDist(p, a, b) < 60; })) return "sentier";
+  return null;
+}
+/** Région du point : la porte la plus proche (Voronoï) ; la capitale au centre. */
+export function regionAtV225(p: Vec): OpenRegionV225 | null {
+  if (dist(p, OPEN_WORLD_V225.capital) < OPEN_WORLD_V225.capital.radius) return null;
+  let best = OPEN_REGIONS_V225[0], bd = Infinity;
+  for (const r of OPEN_REGIONS_V225) { const d = dist(p, r.gate); if (d < bd) { bd = d; best = r; } }
+  return best;
+}
+const hash = (x: number, y: number) => {
+  let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+/** Obstacles (rochers, piliers, troncs, éboulis) d'une case, déterministes, jamais sur les routes ni aux portes. */
+export function obstaclesInCellV225(cx: number, cy: number): (Vec & { r: number })[] {
+  const c = OPEN_WORLD_V225.cell, center = { x: cx * c + c / 2, y: cy * c + c / 2 };
+  const region = regionAtV225(center);
+  if (!region) return [];
+  const out: (Vec & { r: number })[] = [];
+  for (let k = 0; k < 3; k++) {
+    if (hash(cx * 7 + k, cy * 13 - k) > region.density) continue;
+    const p = { x: cx * c + 40 + hash(cx + k, cy) * (c - 80), y: cy * c + 40 + hash(cx, cy + k * 3) * (c - 80), r: 26 + hash(cx - k, cy + 5) * 40 };
+    if (openRoadsV225().some(([a, b]) => segDist(p, a, b) < 140) || OPEN_REGIONS_V225.some(g => dist(p, g.gate) < 260) ||
+      Object.values(CAPITAL_PLACES_V225).some(q => dist(p, q) < 200) || OPEN_CONVOYS_V225.some(v => dist(p, v.to) < 220 || dist(p, v.from) < 220)) continue;
+    out.push(p);
+  }
+  return out;
+}
+export function openCollisionV225(p: Vec, radius = 20): boolean {
+  const W = OPEN_WORLD_V225;
+  if (p.x < radius || p.y < radius || p.x > W.width - radius || p.y > W.height - radius) return true;
+  const cx = Math.floor(p.x / W.cell), cy = Math.floor(p.y / W.cell);
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+    if (obstaclesInCellV225(cx + dx, cy + dy).some(o => dist(p, o) < o.r + radius)) return true;
+  return false;
+}
+export function hazardActiveV225(region: OpenRegionV225 | null, tick: number): boolean {
+  return !!region?.hazard && (tick + region.gate.x) % region.hazard.period < region.hazard.active;
+}
+/** Aisance de l'engin ou de la monture sur ce terrain : 1 si l'un de ses biomes y correspond. */
+export function affinityV225(modelId: string, region: OpenRegionV225 | null): number {
+  const d = mobilityDefinition(modelId);
+  if (!d || !region) return 1;
+  if (d.biomes.some(b => b.startsWith("tous biomes"))) return 1;
+  return d.biomes.some(b => region.affinity.includes(b)) ? 1 : 0;
+}
+
+// ——— Hardes du monde natal (faune des régions, V68) ———
+export interface HerdV225 { id: string; region: HomeworldRegionIdV68; name: string; anchor: Vec; count: number }
+export const OPEN_HERDS_V225: readonly HerdV225[] = Object.freeze(OPEN_REGIONS_V225.flatMap((r, i) => {
+  const fauna = REGION_FAUNA_ART_V68[r.id];
+  if (!fauna) return [];
+  const toward = (f: number) => ({ x: r.gate.x + (OPEN_WORLD_V225.capital.x - r.gate.x) * f, y: r.gate.y + (OPEN_WORLD_V225.capital.y - r.gate.y) * f });
+  const off = (p: Vec, k: number) => ({ x: p.x + (k ? 520 : -520), y: p.y + (k ? -380 : 380) });
+  return [0, 1].map(k => ({ id: r.id + "-herd-" + k, region: r.id, name: fauna.name, anchor: off(toward(.3 + .12 * k), (k + i) % 2), count: 3 + ((i + k) % 3) }));
+}));
+export function herdPositionV225(h: HerdV225, tick: number, driven: Vec | null): Vec {
+  if (driven) return driven;
+  const a = tick / 600 + h.anchor.x / 997;
+  return { x: h.anchor.x + Math.cos(a) * 260, y: h.anchor.y + Math.sin(a * 1.3) * 180 };
+}
+
+// ——— État de la traversée ———
+export interface OpenCompanionV225 { kind: "hound" | "recruit"; id: string; name: string; bond: number; aptitude?: Parameters<typeof isOrderUnlockedV147>[2] }
+export interface OpenWorldStateV225 {
+  modelId: string; isMount: boolean;
+  x: number; y: number; heading: number; speed: number; tick: number;
+  energy: number; heat: number; condition: number; distance: number; impacts: number; hitCooldown: number; overheated: boolean;
+  convoy: { id: OpenConvoyIdV225; loaded: boolean; delivered: boolean } | null;
+  visited: HomeworldRegionIdV68[];
+  /** Sentiers de frontière ouverts au départ (rapports d'expédition des deux régions). */
+  openTrails: [HomeworldRegionIdV68, HomeworldRegionIdV68][];
+  companions: (OpenCompanionV225 & Vec)[];
+  hound: { order: HoundOrderIdV147; marked: string | null; driven: Record<string, Vec>; down: string[] } | null;
+  log: string;
+  /** V227 : à pied (même carte, mêmes routes) — santé du chasseur au lieu de l'état de coque. */
+  mode: "vehicle" | "mount" | "foot";
+  health: number;
+  /** V227 : zones vivantes. */
+  enemies: Record<string, EnemyRuntimeV227>;
+  discovered: string[];
+  kills: number;
+  /** Convoi chargé : une attaque de pillards peut survenir une fois (Bad Bloods des ruines). */
+  raid: "none" | "active" | "repelled" | "lost";
+  hitCooldownLife: number;
+  /** V229 : prises (qui a abattu quoi), captures au filet, caches fouillées, sanctuaires honorés, chien blessé. */
+  takes: TakeV229[]; captured: string[]; looted: string[]; prayed: string[]; houndWounded: boolean;
+  /** V229 : options de la sortie (filet possédé, lien de la monture). */
+  net: boolean; mountBond: number;
+  patrols: Record<string, Vec>;
+}
+export interface TakeV229 { enemy: string; label: string; region: HomeworldRegionIdV68 | null; by: "player" | "hound" | "recruit" | "patrol"; tier: string; level: number; materials: string[]; raider: boolean; tick: number }
+export interface EnemyRuntimeV227 { x: number; y: number; hp: number; phase: "dormant" | "warning" | "attack" | "retreat" | "down"; t: number; cool: number }
+export type OpenEventV225 =
+  | { type: "gate"; regionId: HomeworldRegionIdV68 } | { type: "capital" } | { type: "convoy-loaded" | "convoy-delivered"; convoy: OpenConvoyIdV225 }
+  | { type: "region"; regionId: HomeworldRegionIdV68 } | { type: "hazard"; label: string } | { type: "spotted"; herd: string; by: string }
+  | { type: "hound"; text: string }
+  | { type: "threat"; enemy: string; text: string } | { type: "enemy-down"; enemy: string; label: string; by: string }
+  | { type: "hit"; enemy: string; damage: number } | { type: "poi"; poi: string; text: string } | { type: "npc"; text: string }
+  | { type: "raid"; text: string } | { type: "rest"; text: string } | { type: "down" };
+
+export const OPEN_FOOT_ID_V227 = "foot";
+/** Position d'ancrage d'un élément de vie : de la porte vers la capitale (f), décalé latéralement (side). */
+export function lifeAnchorV227(region: HomeworldRegionIdV68, at: { f: number; side: number }): Vec {
+  const g = openRegionV225(region).gate, c = OPEN_WORLD_V225.capital;
+  const dx = c.x - g.x, dy = c.y - g.y, len = Math.hypot(dx, dy) || 1;
+  return { x: g.x + dx * at.f - dy / len * at.side, y: g.y + dy * at.f + dx / len * at.side };
+}
+export const lifePoiPositionV227 = (id: string) => { const p = LIFE_POIS_V227.find(x => x.id === id)!; return lifeAnchorV227(p.region, p.at); };
+function initialEnemies(): Record<string, EnemyRuntimeV227> {
+  const out: Record<string, EnemyRuntimeV227> = {};
+  for (const e of allEnemiesV229()) for (let k = 0; k < e.count; k++) {
+    const a = lifeAnchorV227(e.region, e.at);
+    out[e.count > 1 ? e.id + "#" + k : e.id] = { x: a.x + k * 40, y: a.y + (k % 2) * 30, hp: e.hp, phase: "dormant", t: 0, cool: 0 };
+  }
+  return out;
+}
+export const enemyDefV227 = (key: string): LifeEnemyV227 => allEnemiesV229().find(e => e.id === key.split("#")[0])!;
+/** Voyageur d'une route : va et vient entre la capitale et la porte de sa région. */
+export function travellerPositionV227(id: string, tick: number): Vec {
+  const t = LIFE_TRAVELLERS_V227.find(x => x.id === id)!, g = openRegionV225(t.region).gate, c = OPEN_WORLD_V225.capital;
+  const period = 9000 + (g.x % 7) * 400, u = ((tick + g.y) % period) / period, k = u < .5 ? u * 2 : 2 - u * 2;
+  return { x: c.x + (g.x - c.x) * (.15 + .7 * k) + 40, y: c.y + (g.y - c.y) * (.15 + .7 * k) };
+}
+const FOOT_STATS = { speed: 130, acceleration: 420, turn: 4.2, collisionResistance: 0, capacity: 30, cooling: 12, energyUse: .05 };
+export function createOpenWorldV225(modelId: string, opts: { isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number } = {}): OpenWorldStateV225 {
+  const start = CAPITAL_PLACES_V225.forges;
+  const companions = (opts.companions ?? []).slice(0, 3).map((c, i) => ({ ...c, x: start.x - 60 - 50 * i, y: start.y + 40 }));
+  return { modelId, isMount: !!opts.isMount, x: start.x, y: start.y + 120, heading: Math.PI / 2, speed: 0, tick: 0,
+    energy: opts.energy ?? 100, heat: 0, condition: opts.condition ?? 100, distance: 0, impacts: 0, hitCooldown: 0, overheated: false,
+    convoy: opts.convoy ? { id: opts.convoy, loaded: false, delivered: false } : null, visited: [], companions,
+    openTrails: FRONTIER_TRAILS_V225.filter(t => frontierTrailOpenV225(t, opts.expeditions ?? {})).map(t => [...t] as [HomeworldRegionIdV68, HomeworldRegionIdV68]),
+    hound: companions.some(c => c.kind === "hound") ? { order: "recall", marked: null, driven: {}, down: [] } : null,
+    log: "Sortie par la porte des Forges. Les routes mènent aux dix régions.",
+    mode: modelId === OPEN_FOOT_ID_V227 ? "foot" : opts.isMount ? "mount" : "vehicle", health: 100,
+    enemies: initialEnemies(), discovered: [], kills: 0, raid: "none", hitCooldownLife: 0,
+    takes: [], captured: [], looted: [], prayed: [], houndWounded: false, net: !!opts.net, mountBond: opts.mountBond ?? 0,
+    patrols: Object.fromEntries(CLAN_PATROLS_V229.map(p => [p.id, lifeAnchorV227(p.region, { f: .25, side: 0 })])) };
+}
+const towards = (n: number, t: number, d: number) => n < t ? Math.min(n + d, t) : Math.max(n - d, t);
+const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
+
+/** Ordre au chien actif ; refusé si le lien ne l'a pas débloqué. */
+export function orderHoundV225(s: OpenWorldStateV225, order: HoundOrderIdV147): OpenWorldStateV225 {
+  const hound = s.companions.find(c => c.kind === "hound");
+  if (!hound || !s.hound) return { ...s, log: "Aucun chien ne t’accompagne." };
+  if (!isOrderUnlockedV147(order, hound.bond, hound.aptitude)) return { ...s, log: hound.name + " ne connaît pas encore cet ordre (lien " + hound.bond + ")." };
+  let marked = s.hound.marked;
+  if (order === "track") {
+    const near = OPEN_HERDS_V225.filter(h => !s.hound!.down.includes(h.id)).map(h => ({ h, d: dist(herdPositionV225(h, s.tick, s.hound!.driven[h.id] ?? null), s) }))
+      .filter(x => x.d < 2600).sort((a, b) => a.d - b.d)[0];
+    if (!near) return { ...s, hound: { ...s.hound, order }, log: hound.name + " flaire, mais aucune trace fraîche à portée." };
+    marked = near.h.id;
+  }
+  if ((order === "drive" || order === "attack") && !marked) return { ...s, log: "Fais d’abord pister une harde." };
+  return { ...s, hound: { ...s.hound, order, marked }, log: hound.name + " : " + ({ recall: "revient au pied", track: "piste et marque la harde", drive: "rabat la harde vers toi", attack: "attaque la bête marquée", signature: "ordre signature" } as const)[order] + "." };
+}
+
+export function stepOpenWorldV225(prev: OpenWorldStateV225, input: MobilityInput, levels: MobilityLevels = emptyMobilityLevels()):
+  { state: OpenWorldStateV225; events: OpenEventV225[] } {
+  const s: OpenWorldStateV225 = { ...prev, companions: prev.companions.map(c => ({ ...c })), visited: [...prev.visited], openTrails: prev.openTrails,
+    hound: prev.hound ? { ...prev.hound, driven: { ...prev.hound.driven }, down: [...prev.hound.down] } : null,
+    enemies: Object.fromEntries(Object.entries(prev.enemies).map(([k, v]) => [k, { ...v }])), discovered: [...prev.discovered],
+    takes: [...prev.takes], captured: [...prev.captured], looted: [...prev.looted], prayed: [...prev.prayed], patrols: { ...prev.patrols } };
+  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) return { state: { ...s, speed: 0 }, events: [] };
+  const events: OpenEventV225[] = [], dt = OPEN_WORLD_V225.step;
+  const convoy = s.convoy ? OPEN_CONVOYS_V225.find(c => c.id === s.convoy!.id)! : null;
+  const cargo = s.convoy?.loaded && !s.convoy.delivered ? convoy!.kg : 0;
+  const stats = s.mode === "foot" ? FOOT_STATS : mobilityStats(s.modelId, levels, s.condition, cargo);
+  const region = regionAtV225(s), road = onRoadV225(s, s.openTrails);
+  const affinity = s.mode === "foot" ? 1 : affinityV225(s.modelId, region);
+  const traction = road ? 1 : region ? Math.min(1, region.traction + .3 * affinity) : 1;
+  const powered = s.mode === "foot" ? s.health > 0 : s.energy > 0 && s.condition > 0;
+  s.overheated = s.heat >= 98 || (s.overheated && s.heat > 40);
+  const boost = input.boost && input.throttle > 0 && powered && !s.overheated;
+  const inHazard = hazardActiveV225(region, s.tick);
+  const bog = inHazard && region?.hazard?.kind === "tourbière" && !road;
+  const target = powered && !input.brake ? input.throttle * stats.speed * (input.throttle < 0 ? .35 : boost ? 1.35 : 1) * traction * (bog ? .4 : 1) : 0;
+  s.speed = towards(s.speed, target, (input.brake ? 240 : input.throttle === 0 ? 45 : stats.acceleration) * dt);
+  const grip = region && !road ? 1 - region.slide * (1 - affinity) : 1;
+  const turn = powered ? input.steer * stats.turn * dt * grip * (Math.abs(s.speed) > 3 ? Math.sign(s.speed) : .35) : 0;
+  s.heading = Math.atan2(Math.sin(s.heading + turn), Math.cos(s.heading + turn));
+  const nx = s.x + Math.cos(s.heading) * s.speed * dt, ny = s.y + Math.sin(s.heading) * s.speed * dt;
+  s.hitCooldown = Math.max(0, s.hitCooldown - dt);
+  if (openCollisionV225({ x: nx, y: ny }, s.mode === "foot" ? 10 : 20)) {
+    if (Math.abs(s.speed) > 12 && s.hitCooldown === 0) {
+      if (s.mode !== "foot") s.condition = clamp(s.condition - Math.abs(s.speed) * .12 * (1 - stats.collisionResistance), 0, 100);
+      s.impacts++; s.hitCooldown = .7;
+    }
+    s.speed = 0;
+  } else { s.distance += Math.hypot(nx - s.x, ny - s.y); s.x = nx; s.y = ny; }
+  const effort = Math.abs(s.speed) > 1;
+  // Une monture se fatigue sans consommer d'énergie de noyau ; elle récupère à l'arrêt (proposé).
+  s.energy = clamp(s.energy - (effort ? stats.energyUse * (boost ? 4 : 1) * dt : s.mode !== "vehicle" ? -.5 * dt : 0), 0, 100);
+  s.heat = clamp(s.heat + (boost ? 16 : -stats.cooling) * dt, 0, 100);
+  if (inHazard && region?.hazard && !road) {
+    if (s.mode === "foot") s.health = clamp(s.health - region.hazard.wear * 1.5, 0, 100);
+    else s.condition = clamp(s.condition - region.hazard.wear * (1 - .5 * affinity), 0, 100);
+    if ((s.tick + region.gate.x) % region.hazard.period === 0) events.push({ type: "hazard", label: region.hazard.label });
+  }
+  // Régions traversées.
+  const here = regionAtV225(s);
+  if (here && !s.visited.includes(here.id)) { s.visited.push(here.id); events.push({ type: "region", regionId: here.id }); }
+  // Compagnons : suivent en formation ; recrues et chien repèrent les hardes.
+  s.companions.forEach((c, i) => {
+    const back = { x: s.x - Math.cos(s.heading) * (90 + 60 * i) + Math.sin(s.heading) * (i % 2 ? 50 : -50), y: s.y - Math.sin(s.heading) * (90 + 60 * i) - Math.cos(s.heading) * (i % 2 ? 50 : -50) };
+    let goal = back;
+    if (c.kind === "hound" && s.hound?.marked && s.hound.order !== "recall") {
+      const herd = OPEN_HERDS_V225.find(h => h.id === s.hound!.marked)!;
+      const hp = herdPositionV225(herd, s.tick, s.hound.driven[herd.id] ?? null);
+      goal = s.hound.order === "drive" ? { x: hp.x + (hp.x - s.x) * .1, y: hp.y + (hp.y - s.y) * .1 } : hp;
+      if (s.hound.order === "drive") {
+        const dp = { x: hp.x + (s.x - hp.x) * .004, y: hp.y + (s.y - hp.y) * .004 };
+        s.hound.driven[herd.id] = dp;
+      }
+      if (s.hound.order === "attack" && dist(c, hp) < 70 && !s.hound.down.includes(herd.id)) {
+        s.hound.down.push(herd.id); s.hound.order = "recall"; s.hound.marked = null;
+        events.push({ type: "hound", text: c.name + " abat une bête de la harde (" + herd.name + "). Elle compte comme ta prise." });
+      }
+    }
+    const sp = c.kind === "hound" ? 9 : 6;
+    const d = dist(c, goal);
+    if (d > 1) { const k = Math.min(1, sp * dt * 60 / d); c.x += (goal.x - c.x) * k; c.y += (goal.y - c.y) * k; }
+    if (d > 1500) { c.x = back.x; c.y = back.y; }
+    if (s.tick % 120 === 0) {
+      const spot = OPEN_HERDS_V225.find(h => !s.hound?.down.includes(h.id) && dist(herdPositionV225(h, s.tick, s.hound?.driven[h.id] ?? null), c) < (c.kind === "recruit" ? 900 : 600));
+      if (spot) events.push({ type: "spotted", herd: spot.id, by: c.name });
+    }
+  });
+  stepLifeV227(s, input, stats.collisionResistance, events);
+  // Interaction : portes, capitale, convois (la frappe à pied prime, voir stepLifeV227).
+  if (input.interact && Math.abs(s.speed) < 8 && !events.some(e => e.type === "hit" || e.type === "enemy-down")) {
+    const gate = OPEN_REGIONS_V225.find(r => dist(s, r.gate) < 180);
+    if (convoy && s.convoy && !s.convoy.loaded && dist(s, convoy.from) < 160) {
+      if (stats.capacity < convoy.kg) s.log = "Charge de " + convoy.kg + " kg trop lourde pour cet engin.";
+      else { s.convoy.loaded = true; s.convoy = { ...s.convoy }; events.push({ type: "convoy-loaded", convoy: convoy.id }); s.log = "Chargement arrimé : " + convoy.kg + " kg."; }
+    } else if (convoy && s.convoy?.loaded && !s.convoy.delivered && dist(s, convoy.to) < 160) {
+      s.convoy = { ...s.convoy, delivered: true }; events.push({ type: "convoy-delivered", convoy: convoy.id }); s.log = "Convoi livré.";
+    } else if (gate) events.push({ type: "gate", regionId: gate.id });
+    else if (shrineOrCache(s)) {
+      const p = shrineOrCache(s)!;
+      if (p.kind === "cache") { s.looted.push(p.id); events.push({ type: "poi", poi: p.id, text: p.label + " : fouillée. " + p.line }); }
+      else { s.prayed.push(p.id); events.push({ type: "poi", poi: p.id, text: p.label + " : tu honores les morts. " + p.line }); }
+    }
+    else if (restPoi(s)) { const p = restPoi(s)!; s.energy = 100; s.health = 100; events.push({ type: "rest", text: p.label + " : repos. " + (s.mode === "vehicle" ? "Le noyau refroidit, la réserve est refaite." : "Tu reprends ton souffle.") }); }
+    else if (dist(s, OPEN_WORLD_V225.capital) < OPEN_WORLD_V225.capital.radius) events.push({ type: "capital" });
+    else { const t = LIFE_TRAVELLERS_V227.find(t => dist(s, travellerPositionV227(t.id, s.tick)) < 140); if (t) events.push({ type: "npc", text: t.label + " : « " + t.line + " »" }); }
+  }
+  s.tick++;
+  return { state: s, events };
+}
+export const OPEN_REGION_IDS_V225 = HOMEWORLD_REGION_IDS_V68;
+
+// ——— V227 · Zones vivantes ———
+function shrineOrCache(s: OpenWorldStateV225) {
+  return LIFE_POIS_V227.find(p => ((p.kind === "cache" && !s.looted.includes(p.id)) || (p.kind === "sanctuaire" && !s.prayed.includes(p.id))) &&
+    dist(s, lifeAnchorV227(p.region, p.at)) < 160);
+}
+function restPoi(s: OpenWorldStateV225) {
+  return LIFE_POIS_V227.find(p => (p.kind === "village" || p.kind === "camp") && dist(s, lifeAnchorV227(p.region, p.at)) < 160);
+}
+/** Prédateurs et menaces (comportements par région), lieux découverts, pillards du convoi, recrues au combat. */
+function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number, events: OpenEventV225[]) {
+  const dt = OPEN_WORLD_V225.step;
+  s.hitCooldownLife = Math.max(0, s.hitCooldownLife - dt);
+  // Lieux.
+  for (const p of LIFE_POIS_V227) if (!s.discovered.includes(p.id) && dist(s, lifeAnchorV227(p.region, p.at)) < 220) {
+    s.discovered.push(p.id); events.push({ type: "poi", poi: p.id, text: p.label + " — " + p.line });
+  }
+  // Pillards : une fois par convoi chargé, sur la route des Ruines ou loin de la capitale (proposé).
+  if (s.convoy?.loaded && !s.convoy.delivered && s.raid === "none" && dist(s, OPEN_WORLD_V225.capital) > 1800) {
+    s.raid = "active";
+    const back = { x: s.x - Math.cos(s.heading) * 700, y: s.y - Math.sin(s.heading) * 700 };
+    for (let k = 0; k < 2; k++) s.enemies["pillard#" + k] = { x: back.x + k * 60, y: back.y, hp: 110, phase: "attack", t: 0, cool: 0 };
+    events.push({ type: "raid", text: "Des Bad Bloods pillards prennent ton convoi en chasse." });
+  }
+  const recruits = s.companions.filter(c => c.kind === "recruit");
+  // Patrouilles de clan : vont et viennent sur la bande centrale de leur région.
+  for (const p of CLAN_PATROLS_V229) {
+    const a = lifeAnchorV227(p.region, { f: .1 + .3 * (0.5 + 0.5 * Math.sin(s.tick / 1800 + p.region.length)), side: 400 * Math.cos(s.tick / 2400 + p.region.length) });
+    s.patrols[p.id] = a;
+  }
+  const hound = s.companions.find(c => c.kind === "hound");
+  for (const [key, e] of Object.entries(s.enemies)) {
+    if (e.phase === "down") {
+      const rd = key.startsWith("pillard#") ? undefined : enemyDefV227(key).respawn;
+      if (rd && e.t > 0 && s.tick >= e.t && dist(s, e) > 1600) {
+        const def0 = enemyDefV227(key), home = lifeAnchorV227(def0.region, def0.at);
+        Object.assign(e, { x: home.x, y: home.y, hp: def0.hp, phase: "dormant", t: 0, cool: 0 });
+      }
+      continue;
+    }
+    const raider = key.startsWith("pillard#");
+    const def = raider ? { id: key, label: "Pillard Bad Blood", behavior: "pack" as const, hp: 110, damage: 12, speed: 200, aggro: 9999, warning: "", tell: 0 } : enemyDefV227(key);
+    const d = dist(s, e);
+    e.cool = Math.max(0, e.cool - dt);
+    if (e.phase === "dormant") {
+      // Chaque prédateur reste sur son territoire (même région que le joueur).
+      const sameRegion = raider || regionAtV225(s)?.id === enemyDefV227(key).region;
+      // Les routes du clan sont patrouillées : les bêtes y chassent peu (portée d'alerte réduite, proposé).
+      const aggro = !raider && onRoadV225(s, s.openTrails) === "route" ? def.aggro * .3 : def.aggro;
+      if (sameRegion && (def.behavior === "herd-guard" ? d < aggro && Math.abs(s.speed) > 60 : d < aggro)) {
+        e.phase = "warning"; e.t = def.tell; events.push({ type: "threat", enemy: key, text: def.warning });
+      }
+      continue;
+    }
+    if (e.phase === "warning") { if (--e.t <= 0) e.phase = "attack"; continue; }
+    // Capture au filet (à pied, filet possédé) : bête capturable blessée qui rompt.
+    if (e.phase === "retreat" && s.mode === "foot" && input.interact && s.net && dist(s, e) < 90 && !raider && enemyDefV227(key).capturable !== false &&
+      e.hp < def.hp * .3 && enemyDefV227(key).tier !== "nommé") {
+      s.captured.push(key.split("#")[0]); e.phase = "down"; e.t = s.tick + (enemyDefV227(key).respawn ?? 0);
+      events.push({ type: "enemy-down", enemy: key, label: def.label + " (capturé au filet)", by: "toi" });
+      continue;
+    }
+    if (e.phase === "retreat") {
+      const home = raider ? { x: e.x + 1, y: e.y } : lifeAnchorV227(enemyDefV227(key).region, enemyDefV227(key).at);
+      const hd = dist(e, home);
+      if (hd < 20) { e.phase = "dormant"; e.hp = Math.min(def.hp, e.hp + def.hp * .5); } else { e.x += (home.x - e.x) / hd * def.speed * dt; e.y += (home.y - e.y) / hd * def.speed * dt; }
+      continue;
+    }
+    // Laisse : au-delà de 900 de son repaire (ou si le joueur distance la bête), elle rompt et rentre.
+    if (!raider) {
+      const home = lifeAnchorV227(enemyDefV227(key).region, enemyDefV227(key).at);
+      if (dist(e, home) > 900 || d > def.aggro * 2.5 || (onRoadV225(s, s.openTrails) === "route" && d > 220)) { e.phase = "retreat"; continue; }
+    } else if (d > 2500) { e.phase = "down"; s.raid = s.raid === "lost" ? "lost" : "repelled"; continue; }
+    // Attaque : la houle frappe sur place, les autres chargent.
+    if (def.behavior !== "surge" && d > 1) { e.x += (s.x - e.x) / d * def.speed * dt; e.y += (s.y - e.y) / d * def.speed * dt; }
+    if (def.behavior === "surge" && d > def.aggro * 1.2) { e.phase = "dormant"; continue; }
+    if (dist(s, e) < (def.behavior === "surge" ? def.aggro : 55) && e.cool === 0) {
+      e.cool = def.behavior === "surge" ? 4 : 1.2;
+      const dmg = def.damage * (1 - armor);
+      if (s.mode === "foot") s.health = clamp(s.health - dmg, 0, 100); else s.condition = clamp(s.condition - dmg * .35, 0, 100);
+      if (raider && s.convoy?.loaded && !s.convoy.delivered && s.mode !== "foot" && Math.abs(s.speed) < 30) {
+        s.convoy = { ...s.convoy, loaded: false }; s.raid = "lost";
+        events.push({ type: "raid", text: "Les pillards arrachent le chargement. Reprends-le au départ du convoi." });
+      }
+      if (hound && dist(hound, e) < 120 && !s.houndWounded && def.damage >= 15) { s.houndWounded = true; events.push({ type: "hound", text: hound.name + " est blessé : soins au Chenil des Pisteurs." }); }
+      if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) events.push({ type: "down" });
+    }
+    // Dégâts reçus : percussion à vitesse, frappe à pied (Agir), recrues et chien en soutien.
+    let taken = 0, by = "toi", byKind: TakeV229["by"] = "player";
+    // Monture : au lien 75, la charge montée double l'impact (bible, « Montures » : charge au seuil 75).
+    const charge = s.mode === "mount" && s.mountBond >= 75 && input.boost ? 2 : 1;
+    if (s.mode !== "foot" && Math.abs(s.speed) > 60 && dist(s, e) < 60 && s.hitCooldownLife === 0) { taken += Math.abs(s.speed) * .35 * charge; s.hitCooldownLife = .6; }
+    if (s.mode === "foot" && input.interact && dist(s, e) < 75 && s.hitCooldownLife === 0) { taken += 34; s.hitCooldownLife = .45; }
+    // Le chien défend : il mord la bête qui t'attaque, sauf rappel (sa prise compte comme la tienne).
+    if (hound && s.hound && s.hound.order !== "recall" && e.phase === "attack" && dist(hound, e) < 260) { taken += 10 * dt; if (taken < 1) { by = hound.name; byKind = "hound"; } }
+    for (const r of recruits) if (dist(r, e) < 520) { taken += 14 * dt; if (byKind !== "player" || taken < 1) { by = r.name; byKind = "recruit"; } }
+    for (const p of Object.values(s.patrols)) if (dist(p, e) < 450 && e.phase === "attack") { taken += 12 * dt; if (taken < 1) { by = "Patrouille du clan"; byKind = "patrol"; } }
+    if (taken > 0) {
+      e.hp -= taken;
+      if (taken >= 1) events.push({ type: "hit", enemy: key, damage: Math.round(taken) });
+      if (e.hp <= 0) {
+        e.phase = "down"; s.kills++;
+        const ed = raider ? null : enemyDefV227(key);
+        e.t = ed?.respawn ? s.tick + ed.respawn : 0;
+        s.takes.push({ enemy: key, label: def.label, region: ed?.region ?? regionAtV225(s)?.id ?? null, by: byKind, tier: ed?.tier ?? (raider ? "meute" : "commun"),
+          level: ed?.level ?? 6, materials: ed?.materials ?? (raider ? ["armes volées"] : []), raider, tick: s.tick });
+        events.push({ type: "enemy-down", enemy: key, label: def.label, by });
+        if (raider && Object.entries(s.enemies).filter(([k]) => k.startsWith("pillard#")).every(([, v]) => v.phase === "down")) {
+          s.raid = s.raid === "lost" ? "lost" : "repelled"; events.push({ type: "raid", text: "Les pillards sont repoussés." });
+        }
+      } else if (!raider && def.behavior !== "pack" && e.hp < def.hp * .3) e.phase = "retreat";
+    }
+  }
+}
+
+// ——— V227 · Sauvegarde de la traversée : ordres compressés, rejoués par le registre ———
+export interface OpenTravelSetupV227 { companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number }
+/** [throttle, steer, flags (1 frein, 2 poussée, 4 agir), nombre de pas]. */
+export type OpenTravelSegmentV227 = [number, number, number, number];
+export const OPEN_TRAVEL_MAX_TICKS_V227 = 60 * 60 * 30;
+export function encodeTravelInputV227(segments: OpenTravelSegmentV227[], input: MobilityInput): OpenTravelSegmentV227[] {
+  const flags = (input.brake ? 1 : 0) | (input.boost ? 2 : 0) | (input.interact ? 4 : 0);
+  const last = segments.at(-1);
+  if (last && last[0] === input.throttle && last[1] === input.steer && last[2] === flags && last[3] < 1_000_000) { last[3]++; return segments; }
+  segments.push([input.throttle, input.steer, flags, 1]);
+  return segments;
+}
+export function validTravelSegmentsV227(v: unknown): v is OpenTravelSegmentV227[] {
+  if (!Array.isArray(v) || v.length < 1 || v.length > 20000) return false;
+  let total = 0;
+  for (const seg of v) {
+    if (!Array.isArray(seg) || seg.length !== 4 || ![-1, 0, 1].includes(seg[0]) || ![-1, 0, 1].includes(seg[1]) ||
+      !Number.isInteger(seg[2]) || seg[2] < 0 || seg[2] > 7 || !Number.isInteger(seg[3]) || seg[3] < 1) return false;
+    total += seg[3];
+  }
+  return total <= OPEN_TRAVEL_MAX_TICKS_V227;
+}
+/** Rejoue une traversée depuis son départ : seule source de l'usure, de l'énergie et de la distance inscrites. */
+export function replayOpenTravelV227(modelId: string, start: { isMount?: boolean; energy: number; condition: number }, setup: OpenTravelSetupV227,
+  segments: OpenTravelSegmentV227[], levels?: MobilityLevels): OpenWorldStateV225 {
+  let s = createOpenWorldV225(modelId, { isMount: start.isMount, energy: start.energy, condition: start.condition, companions: setup.companions,
+    convoy: setup.convoy ?? undefined, expeditions: Object.fromEntries(setup.expeditions.map(k => [k, true])), net: !!setup.net, mountBond: setup.mountBond ?? 0 });
+  for (const [throttle, steer, flags, n] of segments) for (let i = 0; i < n; i++)
+    s = stepOpenWorldV225(s, { throttle: throttle as -1 | 0 | 1, steer: steer as -1 | 0 | 1, brake: !!(flags & 1), boost: !!(flags & 2), interact: !!(flags & 4) }, levels).state;
+  return s;
+}
+export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
+  if (!v || typeof v !== "object") return false;
+  const o = v as OpenTravelSetupV227;
+  return Array.isArray(o.companions) && o.companions.length <= 3 && o.companions.every(c => c && (c.kind === "hound" || c.kind === "recruit") &&
+    typeof c.id === "string" && typeof c.name === "string" && Number.isInteger(c.bond) && c.bond >= 0 && c.bond <= 100) &&
+    (o.convoy === null || OPEN_CONVOYS_V225.some(c => c.id === o.convoy)) && Array.isArray(o.expeditions) && o.expeditions.every(e => typeof e === "string") && o.expeditions.length <= 10 &&
+    (o.net === undefined || typeof o.net === "boolean") && (o.mountBond === undefined || (Number.isInteger(o.mountBond) && o.mountBond >= 0 && o.mountBond <= 100));
+}

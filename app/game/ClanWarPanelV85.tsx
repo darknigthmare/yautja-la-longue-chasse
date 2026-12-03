@@ -1,5 +1,6 @@
 "use client";
-import type {WarHeroHunterV116} from "./systems/clanWarHeroContractV116";
+
+import { LastLooksPanel } from "./LastLooksPanel";import type {WarHeroHunterV116} from "./systems/clanWarHeroContractV116";
 import type {GameSfxId,GameMusicContext} from "./sound";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -585,6 +586,7 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
     </div>}
 
     {tab === "canyon" && <div>
+      {canyon.phase === "debrief" && <LastLooksPanel sector="clan" site="CON-T09" />}
       {running && !pageActive && <p role="status">Temps tactique suspendu hors de la fenêtre de jeu.</p>}
       <div className={styles.sectionHeader}><div><h3>Canyon des Deux Balises</h3><p>CON-T09 · territoire F03 · opération de convoyage sans annexion.</p></div><button type="button" onClick={() => { if (!window.confirm("Recommencer uniquement l’exercice libre du canyon ?")) return;
     setCanyon(createCanyonV85(`free-canyon-${Date.now()}`)); sessionStore.unlockCanyonAfterExplicitReset(); setRunning(false); setSelectedFormation(""); setMessage("Reconnaissance du canyon recommencée."); }}>Nouvel exercice</button></div>
@@ -669,6 +671,7 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
             <p>Réservation locale <Budget {...selectedCost}/></p><ClanWarOrderPreviewV98 simulation={simulation} draft={draft}/>{orderKind === "attack" ? <ClanWarAssaultV106 key={planet.id} simulation={simulation} draft={draft} disabled={pendingWrites > 0 || suspended || !pageActive || strategic.staleWar} onReserve={plan => queue(false, plan)} onRecon={() => prepareSite(territoryId, targetId, "recon")}/> : <button type="button" data-war-reserve-order-v100 disabled={!!orderIssue || pendingWrites > 0 || suspended || !pageActive || strategic.staleWar} onClick={() => queue()}>Réserver l’ordre</button>}
             {orderKind === "evacuate" && evacuationConfirmation === evacuationConfirmationKey && <div className={styles.confirm} role="group" aria-label="Confirmer une évacuation sans garde" data-testid="war-evacuation-warning-v100"><p>Cette évacuation engage le dernier garde apte du départ. Si le déplacement aboutit, le site reste contrôlé mais perd sa production jusqu’à une nouvelle garde. Réserver n’avance pas le tour.</p><div className={styles.actions}><button type="button" disabled={pendingWrites > 0 || suspended || !pageActive} onClick={() => queue(true)}>Confirmer l’évacuation sans garde</button><button type="button" onClick={() => { setEvacuationConfirmation(null); setMessage("Évacuation non réservée ; les personnes conservent leurs affectations."); restoreOrderFocus(); }}>Conserver la garde</button></div></div>}
           </div> : <p>{warAtlasIntelV95(simulation, territoryId).label}. Envoyez une reconnaissance depuis un territoire voisin pour actualiser le renseignement.</p>}
+          {planet.id === "korthas" && <LastLooksPanel sector="clan" site={territoryId} />}
           <details><summary>Sites, capture et risques</summary><p>{territory.sites}</p><p>{territory.capture}</p><p>{territory.effect}</p><p>{territory.risk}</p></details>
         </aside>
       </ClanWarCommandOverlay>

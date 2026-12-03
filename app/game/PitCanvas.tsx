@@ -2,6 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element -- local selection illustrations use the delivered WebP directly */
 
+import { LastLooksPanel, useLastLooksAvailable } from "./LastLooksPanel";
+import { hasLastLooksFieldSite } from "./systems/lastLooksFieldSites";
 import {
   type PointerEvent as ReactPointerEvent,
   useCallback,
@@ -1481,6 +1483,7 @@ function PitDuelScreen({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cameraRef = useRef<PitPresentationCamera | null>(null);
   const rootRef = useRef<HTMLElement>(null);
+  const lastLooksAvailable = useLastLooksAvailable();
   const selectionFlowRef = useRef<PitSelectionFlowHandle>(null);
   const selectionOptionsRef = useRef<HTMLDialogElement>(null);
   const selectionOptionsTriggerRef = useRef<HTMLButtonElement>(null);
@@ -2804,6 +2807,7 @@ function PitDuelScreen({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (menuRef.current?.querySelector("dialog:modal")) return;
       if (event.defaultPrevented) return;
       if (selectionOptionsRef.current?.open) {
         // Keep Tab in the active game menu; native modal inertness alone can
@@ -4955,6 +4959,7 @@ function PitDuelScreen({
             <button type="button" className={styles.utilityButton} data-pit-fullscreen onClick={() => void toggleFullscreen()}>{nativeFullscreen ? "Quitter le plein écran" : "Plein écran natif"}</button>
           </div>
           {fullscreenNotice && <p role="status">{fullscreenNotice}</p>}
+          {menuOpen && !playbackReplay && <LastLooksPanel sector="pit" site={sceneArenaId} />}
       <header className={styles.matchHeader}>
         <button type="button" className={styles.utilityButton} aria-expanded={showHelp} onClick={toggleHelp}>
           {showHelp ? "Masquer les commandes" : "Commandes"}
@@ -4974,6 +4979,7 @@ function PitDuelScreen({
                       ? "DESCENTE · SURVIE"
                       : "ENTRAÎNEMENT"}
           {" · "}{arenaDefinition.name}
+          {lastLooksAvailable && !playbackReplay && hasLastLooksFieldSite(sceneArenaId) && " · Signal de biomasque (pause)"}
           {reducedCameraMotion ? " · CAMÉRA FIXE" : " · CAMÉRA DYNAMIQUE"}
         </span>
         <button type="button" className={styles.utilityButton}

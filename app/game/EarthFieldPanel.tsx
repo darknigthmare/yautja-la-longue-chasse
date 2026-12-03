@@ -1,5 +1,7 @@
 "use client";
 
+import { LastLooksPanel, useLastLooksAvailable } from "./LastLooksPanel";
+import { lastLooksEarthMarker } from "./systems/lastLooksFieldSites";
 import { useEffect, useId, useRef, type CSSProperties, type KeyboardEvent } from "react";
 import HomeworldModularHunter from "./HomeworldModularHunter";
 import EarthHiveGauge from "./EarthHiveGauge";
@@ -40,16 +42,18 @@ for (const contract of EARTH_FIELD_ROUTES) {
 
 export function EarthFieldArchive({ contract, view }: { contract: EarthFieldContract; view: EarthFieldView }) {
   const id = useId();
+  const mask = lastLooksEarthMarker(contract);
   return <section className={styles.archive} aria-labelledby={id} data-earth-field-archive={contract.id}>
     <h3 id={id}><EarthSign id="debrief" /> {contract.id} · {contract.title} · Rapport scellé</h3>
     <ul>{contract.goals.map(goal => <li key={goal.id}>{goal.choices?.find(choice => choice.id === view.choices[goal.id])?.report ?? goal.report}</li>)}</ul>
     {contract.id === "T-CT-15B" && view.choices.copies === "accept-notebook" && <p>Hanne Lund a confié son carnet au chasseur.</p>}
     {view.hunt?.phase === "honored" && <p data-earth-field-honored={contract.id}>
-      {contract.hunt?.target} · Honorée{view.giftToMira && " · " + EARTH_WARRIOR_GIFTS[view.giftToMira].name + " · Honneur +40"}
+      {view.argosDuel ? contract.hunt?.target + " · Honorée · Gage consigné" : contract.hunt?.duel?.spare ?? contract.hunt?.target + " · Honorée"}{view.giftToMira && " · " + EARTH_WARRIOR_GIFTS[view.giftToMira].name + " · Honneur +40"}
     </p>}
     {contract.hunt && view.hunt?.phase === "secured" && <p data-earth-field-extracted-hunt={contract.hunt.sourceId}>
       {contract.hunt.trophy ?? "Duel de Thar-Kesh"} · {contract.region} · Extraction confirmée
     </p>}
+    {mask && <LastLooksPanel sector="earth" site={mask.site} />}
     {view.hivePressure !== undefined && <EarthHiveGauge view={view} />}
     <EarthTraceList contract={contract} view={view} />
     {contract.pack && view.pack && <p data-earth-pack-return>{view.pack.members.length} Unblooded rentrés · {view.pack.members.filter(member => member.trophy).length} trophées de faune</p>}
@@ -116,6 +120,8 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
 }) {
   const transmitButton = useRef<HTMLButtonElement>(null);
   const board = useRef<HTMLDivElement>(null);
+  const mask = useLastLooksAvailable() ? lastLooksEarthMarker(contract) : null;
+  const nearMask = mask && view.lane === mask.lane && view.x === mask.x;
   const huntPending = earthFieldHuntPending(view);
   useEffect(() => { if (!blocked && !huntPending) board.current?.focus({ preventScroll: true }); }, [blocked, contract.id, huntPending]);
   const goal = earthFieldGoal(contract, view);
@@ -181,6 +187,7 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
           return <div className={styles.tile} key={x + ":" + lane} aria-hidden
             style={{ gridRow: lane + 1, gridColumn: x + 1 }}
             data-blocked={!reachable} data-cover={tile === "+"} data-target={target} data-exit={exit} data-danger={danger}>
+            {mask && lane === mask.lane && x === mask.x && <span title="Signal de biomasque">◎</span>}
             {target && <span title={goal.label}>{view.mode === "em" && (goal.id === "radios-a" || goal.id === "radios-b")
               ? <EarthSign id="voix" size={24} /> : "◆"}</span>}{exit && <span title="Dépôt">⌂</span>}{danger && <span title="Danger au prochain tour">!</span>}
             {scanContact && (reading.stored || view.mode === "analysis") && <span className={styles.scanContact} data-earth-contact-mark={reading.stored ?? "signal"}>
@@ -199,6 +206,8 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
     <p className={styles.legend}>{view.mode === "em" && (goal?.id === "radios-a" || goal?.id === "radios-b") ? "Signal vocal" : "◆ Objectif"} · ⌂ Dépôt · ! Danger au prochain tour{witness && " · T Thar-Kesh · réticule rouge Proie"}</p>
     <EarthTraceList contract={contract} view={view} blocked={blocked || huntPending}
       onClean={residue => send({ kind: "dissolve", residue })} />
+    {mask && <p className={styles.legend}>◎ Signal de biomasque · {contract.lanes[mask.lane]}, case {mask.x + 1}.</p>}
+    {nearMask && !blocked && !huntPending && <LastLooksPanel sector="earth" site={mask.site} />}
     {witness && <p role="status" className={styles.legend}>{witness.cue}</p>}
     {huntPending && contract.hunt && view.hunt
       ? <EarthFieldHuntPanel hunt={contract.hunt} state={view.hunt} blocked={blocked} journal={journal}
@@ -222,7 +231,8 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
         {view.mode === "analysis" && <EarthBiomaskAnalysis goal={goal} view={view} blocked={blocked}
           onScan={() => send({ kind: "scan-target" })} />}
         <section className={styles.objective} aria-label="Objectif de terrain" data-earth-field-goal={goal?.id}>
-          <h3>{goal?.label ?? (view.hunt?.phase === "secured" || view.hunt?.phase === "honored" ? "Ramener la preuve au dépôt" : "Rejoindre un dépôt avec le relevé")}</h3>
+          <h3>{goal?.label ?? (contract.hunt?.duel?.surrenderRequired && view.hunt?.phase === "honored" ? "Ramener les caisses au dépôt"
+            : view.hunt?.phase === "secured" || view.hunt?.phase === "honored" ? "Ramener la preuve au dépôt" : "Rejoindre un dépôt avec le relevé")}</h3>
           {congo && <EarthCongoVoiceBank view={view} blocked={blocked} canTransmit={imitates && !blocker}
             volume={voiceVolume} transmitButton={transmitButton} onTransmit={choice => send({ kind: "interact", choice })} />}
           {contract.id === "T-CT-19A" && goal?.choices?.some(choice => choice.id === "honorer") && <EarthGiftIndexV211 />}

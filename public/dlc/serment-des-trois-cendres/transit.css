@@ -1,0 +1,10 @@
+#transit-frame{width:min(890px,96vw);max-width:96vw;max-height:94dvh;margin:auto;border:1px solid #788477;background:#14201c;color:#f2e7cf;padding:clamp(10px,2.5vw,25px)}
+#transit-frame::backdrop{background:#080d0bef}
+#transit-frame article{display:grid;gap:.5rem}
+#transit-frame h2{font-size:clamp(1.3rem,3vw,2.2rem);margin:0}
+#transit-frame canvas{width:100%;max-height:46dvh;aspect-ratio:820 / 455;object-fit:fill;display:block;touch-action:none;border:1px solid #516557;background:#24322b}
+.transit-helm,.transit-cross{display:flex;flex-wrap:wrap;gap:.45rem}
+.transit-cross button{min-width:44px;min-height:42px;touch-action:none}
+.transit-hud{font:600 .82rem monospace;color:#a2d6c1}
+.transit-notice{min-height:2.6em}
+@media(pointer:fine){.transit-cross{display:none}}

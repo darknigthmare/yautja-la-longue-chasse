@@ -1,0 +1,34 @@
+.field { min-inline-size: 0; margin: .85rem 0; padding: .8rem; border: 1px solid #747957; }
+.field legend { color: #ecd49e; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.actions button { min-height: 2.65rem; }
+.canopy, .ford { height: 6rem; overflow: hidden; position: relative; border: 1px solid #5b655a; isolation: isolate; }
+.canopy { background: linear-gradient(15deg, #26352c, #3f4e3b 65%, #7b8570); }
+.canopy i, .canopy b { position: absolute; inset-block-start: -.2rem; height: 92%; width: 28%; background: repeating-linear-gradient(70deg, #aa9e76 0 3%, #bfb291 4% 16%); clip-path: polygon(12% 0, 91% 0, 100% 74%, 55% 100%, 0 58%); transform-origin: top center; }
+.canopy i { background-color: #a79772; left: 16%; transform: rotate(-29deg); }
+.canopy b { left: 56%; transform: rotate(-34deg); }
+.canopy[data-wind="0"] i { transform: rotate(-50deg) translateX(14%); }
+.canopy[data-wind="2"] b { transform: rotate(15deg) translateY(-5%); }
+.canopy[data-wind="3"] i { transform: rotate(12deg); }
+.canopy[data-wind="3"] b { transform: rotate(-10deg); }
+.canopy span { position: absolute; width: 52%; height: 1.2rem; right: 0; bottom: 16%; background: #493d30; clip-path: polygon(0 35%, 28% 24%, 14% 0, 40% 19%, 100% 0, 100% 100%, 42% 60%, 0 48%); }
+.ford { background: linear-gradient(#4c5952, #293d36 55%, #192e30); }
+.ford i { position: absolute; width: 18%; height: 50%; bottom: -10%; border-radius: 45% 40% 5% 4%; background: #8f8973; border-top: 3px solid #b8b197; }
+.ford i:nth-child(1) { left: -5%; width: 28%; height: 70%; }
+.ford i:nth-child(2) { left: 35%; height: 57%; }
+.ford i:nth-child(3) { left: 65%; }
+.ford span { position: absolute; inset: 55% 0 0; background: repeating-linear-gradient(174deg, #5e8b86b0 0 12%, #b1c5ada6 13% 15%, #476b6aa8 16% 35%); border-top: 2px solid #c5d5b9; }
+.ford[data-tide="0"] span { top: 80%; }
+.ford[data-tide="1"] span { top: 57%; }
+.ford[data-tide="2"] span { top: 40%; }
+.ford[data-tide="3"] span { top: 54%; }
+.ford b { position: absolute; left: 11%; bottom: 59%; height: .75rem; width: .65rem; border-radius: 45% 45% 12% 12%; background: #ffce80; border: 1px solid #2b2119; }
+.ford[data-stone="1"] b { left: 43%; bottom: 46%; }
+.ford[data-stone="2"] b { left: 73%; bottom: 38%; }
+.ford em { position: absolute; right: 2%; top: 25%; width: 2.4rem; height: 2rem; background: #dedbbc; clip-path: polygon(8% 100%, 46% 68%, 83% 12%, 76% 52%, 100% 6%, 96% 51%, 65% 99%); }
+.ford[data-beast="turning"] em { top: 54%; opacity: .25; }
+.ford[data-beast="charging"] em { right: 19%; top: 35%; }
+.ford[data-beast="down"] em { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .canopy i, .canopy b, .ford b, .ford span, .ford em { transition: all .24s ease-out; }
+}

@@ -1,0 +1,2122 @@
+{
+ "source": "classeur V6 · dialogues D6-Ox-M01..M06",
+ "scenes": {
+  "O1-M01": {
+   "title": "La marche trop haute",
+   "participants": "Joueur ; Dhera ; Ruun ; Varek",
+   "situation": "Dans la cour d’entraînement, Varek place l’anneau à une hauteur que le jeune ne peut atteindre. Le joueur teste un rebord, prend appui sur une racine et se balance vers la plateforme. Dhera observe aussi les tentatives avortées ; Ruun tient une corde mais attend un signe.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Varek",
+     "text": "L’anneau ne descendra pas pour toi."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Tu as atteint l’anneau. J’ai vu comment tu t’y es pris."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Le filet t’a retenu. Attends que tes mains cessent de trembler."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Change ton appui avant de recommencer. Le premier n’a pas tenu."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Ruun, tiens ta corde."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Ruun",
+     "text": "Prends-la. Je ne la lâcherai pas."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "La racine porte mon poids."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Dhera",
+     "text": "Vérifie jusqu’où elle tient avant de te lancer."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Tu as demandé l’appui dont tu avais besoin. Ruun a tenu sa part."
+    },
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Le mur a d’autres prises. Regarde aussi derrière ton épaule."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Tu as trouvé une prise que personne ne t’avait montrée."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Appeler Ruun, saisir la corde tendue et atteindre physiquement l’anneau.",
+     "consequence": "Appliquer seulement le résultat de cette action : Demander la corde reconnaît l’aide de Ruun ; utiliser la racine crée un trajet personnel visible. Enregistrer O1-M01.resolved séparément de .success, puis O1-M01.choice, les observations et les transferts réellement accomplis. Le raccourci reste praticable et Dhera décrit la décision précise, même si Varek la méprise."
+    },
+    {
+     "id": "B",
+     "action": "Tester la racine, déplacer l’appui et emprunter le trajet individuel.",
+     "consequence": "Appliquer seulement le résultat de cette action : Demander la corde reconnaît l’aide de Ruun ; utiliser la racine crée un trajet personnel visible. Enregistrer O1-M01.resolved séparément de .success, puis O1-M01.choice, les observations et les transferts réellement accomplis. Le raccourci reste praticable et Dhera décrit la décision précise, même si Varek la méprise."
+    }
+   ]
+  },
+  "O1-M02": {
+   "title": "La gamelle renversée",
+   "participants": "Joueur ; Voisine du four",
+   "situation": "Au retour de la cohorte, Varek chasse le joueur du foyer. Une petite proie vole la ration tombée dans la cour. Il faut la suivre entre trois tas de jarres, apprendre son arrêt avant le bond et récupérer le paquet sans renverser le four de la voisine.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Voisine du four",
+     "text": "Ta ration est sous ses pattes. Et mes jarres, sous sa queue."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Voisine du four",
+     "text": "Le paquet est entier. Tu peux t’asseoir le temps de reprendre souffle."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Voisine du four",
+     "text": "Il a gagné le second perchoir. Ne grimpe pas sur la jarre chaude."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Voisine du four",
+     "text": "La poussière montre où il s’est posé. Reprends depuis cette trace."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je reprends mon paquet."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Voisine du four",
+     "text": "Alors attends son arrêt. Il bondit quand tu cours."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je l’éloigne de ton four."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Voisine du four",
+     "text": "J’ouvre la cour de côté. Amène-le jusque-là."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Voisine du four",
+     "text": "Tu as récupéré ton repas et protégé ma cuisson. Prends place sur ce banc."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Voisine du four",
+     "text": "Ton paquet est là. Je dois encore éloigner cette bête du four."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Suivre les arrêts de la petite proie et récupérer uniquement la ration.",
+     "consequence": "Appliquer seulement le résultat de cette action : Récupérer seulement la ration ou détourner aussi l’animal du four change la réaction de la voisine. Enregistrer O1-M02.resolved séparément de .success, puis O1-M02.choice, les observations et les transferts réellement accomplis. Un premier abri chez Dhera peut être proposé ; aucune maison permanente n’est offerte sans ses conditions."
+    },
+    {
+     "id": "B",
+     "action": "Détourner la proie par la cour latérale, protéger le four puis récupérer la ration.",
+     "consequence": "Appliquer seulement le résultat de cette action : Récupérer seulement la ration ou détourner aussi l’animal du four change la réaction de la voisine. Enregistrer O1-M02.resolved séparément de .success, puis O1-M02.choice, les observations et les transferts réellement accomplis. Un premier abri chez Dhera peut être proposé ; aucune maison permanente n’est offerte sans ses conditions."
+    }
+   ]
+  },
+  "O1-M03": {
+   "title": "Le nom sur la pierre",
+   "participants": "Joueur ; Ruun",
+   "situation": "Ruun a gravé les noms de la fratrie sur un muret ; celui du joueur a été barré. Les outils de gravure et les éclats permettent d’identifier une intervention récente. Le joueur rejoint son frère par la corniche où ils jouaient avant l’entraînement.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "C’est moi qui ai barré ton nom. Il regardait. J’ai eu peur."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "Je ne peux plus faire comme si ma main n’avait rien fait."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "Tu peux partir. Je ne te suivrai pas sur la corniche."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "Je suis prêt à répondre. Même si tu ne veux toujours pas rester."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je laisse la marque comme elle est."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Ruun",
+     "text": "Tu veux garder ce que j’ai fait... Je comprends."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je grave quelque chose à côté."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Ruun",
+     "text": "L’outil est là. Je ne choisirai pas le signe pour toi."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "J’avais peur qu’il retourne sa colère contre moi. Ça ne change pas ce que je t’ai fait."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Examiner et conserver la pierre barrée sans l’altérer.",
+     "consequence": "Appliquer seulement le résultat de cette action : Conserver la marque barrée ou graver un signe voisin prépare une mémoire différente de l’enfance. Enregistrer O1-M03.resolved séparément de .success, puis O1-M03.choice, les observations et les transferts réellement accomplis. Ruun avoue avoir obéi par peur ; sa confiance progresse si le joueur le laisse parler sans menace."
+    },
+    {
+     "id": "B",
+     "action": "Graver un signe personnel sur l’espace voisin disponible.",
+     "consequence": "Appliquer seulement le résultat de cette action : Conserver la marque barrée ou graver un signe voisin prépare une mémoire différente de l’enfance. Enregistrer O1-M03.resolved séparément de .success, puis O1-M03.choice, les observations et les transferts réellement accomplis. Ruun avoue avoir obéi par peur ; sa confiance progresse si le joueur le laisse parler sans menace."
+    }
+   ]
+  },
+  "O1-M04": {
+   "title": "Sous les jarres chaudes",
+   "participants": "Joueur ; Dhera",
+   "situation": "Un exercice de course devient une fuite quand un gardien de Varek bloque la sortie. Le joueur distingue les tuyaux froids des jarres brûlantes, rampe sous le treillis puis ouvre une grille pour Dhera qui arrive de l’autre côté du décor.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "La sortie est barrée. Regarde les tuyaux sombres, sous les jarres."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "La grille est ouverte. Maintenant, il me répondra à moi."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Recule derrière moi. Il ne te ramènera pas entre ces jarres."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "La sortie de côté est surveillée par les miens. Nous passerons ensemble."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je passe sans attirer son regard."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Dhera",
+     "text": "Reste bas. Je t’attends derrière la grille."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Tout le monde va voir ce qu’il fait."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Dhera",
+     "text": "Les paniers sont légers. Évite le four derrière."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Ramper par les zones froides et ouvrir discrètement la grille.",
+     "consequence": "Appliquer seulement le résultat de cette action : Passer par l’ombre sans bruit ou provoquer une chute de paniers change ce que les témoins voient. Enregistrer O1-M04.resolved séparément de .success, puis O1-M04.choice, les observations et les transferts réellement accomplis. L’intimidation devient un fait racontable ; le gardien ne peut prétendre que la sortie était libre."
+    },
+    {
+     "id": "B",
+     "action": "Faire tomber les paniers comme diversion puis rejoindre la sortie visible des témoins.",
+     "consequence": "Appliquer seulement le résultat de cette action : Passer par l’ombre sans bruit ou provoquer une chute de paniers change ce que les témoins voient. Enregistrer O1-M04.resolved séparément de .success, puis O1-M04.choice, les observations et les transferts réellement accomplis. L’intimidation devient un fait racontable ; le gardien ne peut prétendre que la sortie était libre."
+    }
+   ]
+  },
+  "O1-M05": {
+   "title": "Ce que voit l’instructrice",
+   "participants": "Joueur ; Dhera",
+   "situation": "Dhera organise un exercice avec une proie factice à ressort, deux hauteurs et une corde de rappel. Varek parie publiquement sur un échec. Le joueur doit lire le ressort détendu, déplacer un appât et atteindre le fanion après le passage de la cible.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Le ressort est détendu. La cible va changer de vitesse avant ton saut."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Cette fois, ton saut a suivi ce que tu avais observé."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Tu as quitté l’appui trop tôt. La cible passait encore."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Dhera",
+     "text": "Réarme le ressort. Garde la correction, même si Varek recommence à parler."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je vais trouver son rythme."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Dhera",
+     "text": "Alors garde tes yeux sur la charnière, pas sur le fanion."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je veux un signal au passage."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Dhera",
+     "text": "Convenez-en avant de commencer. Aucun cri improvisé au milieu."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Observer le ressort, déplacer l’appât et réussir seul la séquence.",
+     "consequence": "Appliquer seulement le résultat de cette action : Gagner seul ou utiliser un signal convenu avec un camarade donne deux démonstrations réellement différentes. Enregistrer O1-M05.resolved séparément de .success, puis O1-M05.choice, les observations et les transferts réellement accomplis. Dhera conserve une observation de compétence, distincte du jugement familial et de la promotion commune."
+    },
+    {
+     "id": "B",
+     "action": "Établir le signal avec un camarade présent puis coordonner l’appât et le saut.",
+     "consequence": "Appliquer seulement le résultat de cette action : Gagner seul ou utiliser un signal convenu avec un camarade donne deux démonstrations réellement différentes. Enregistrer O1-M05.resolved séparément de .success, puis O1-M05.choice, les observations et les transferts réellement accomplis. Dhera conserve une observation de compétence, distincte du jugement familial et de la promotion commune."
+    }
+   ]
+  },
+  "O1-M06": {
+   "title": "Une porte qui ferme",
+   "participants": "Joueur ; Ruun",
+   "situation": "Varek ordonne de retirer la couche du joueur de la maison. La nuit, le personnage doit reprendre trois effets dans la cour pendant une ronde et choisir la sortie vers Dhera ou vers un refuge de cohorte. Ruun peut détourner la lampe s’il fait confiance au joueur.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "Il a retiré ta couche. Tes affaires sont encore dans la cour."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "Tu as quitté la cour. Les effets laissés sont encore repérés."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "Le garde t’a vu. Le toit reste libre, au-dessus du linge."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "Le paquet laissé est toujours derrière les pots. Nous attendrons une autre ronde."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je te laisse un signe pour me retrouver."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Ruun",
+     "text": "Je le chercherai quand la ronde sera passée."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je pars sans laisser d’adresse."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Ruun",
+     "text": "Je ne demanderai pas à Dhera où tu dors."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Ruun",
+     "text": "La lampe regardait l’autre mur. J’ai tenu aussi longtemps que je pouvais."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Récupérer les effets accessibles et laisser au lieu convenu un signe réservé à Ruun.",
+     "consequence": "Appliquer seulement le résultat de cette action : Quitter un signe destiné au frère ou partir sans adresse règle la possibilité du prochain contact. Enregistrer O1-M06.resolved séparément de .success, puis O1-M06.choice, les observations et les transferts réellement accomplis. Le lieu de couchage change physiquement ; la formation commune reste ouverte malgré la rupture domestique."
+    },
+    {
+     "id": "B",
+     "action": "Récupérer les effets puis sortir sans marque de contact.",
+     "consequence": "Appliquer seulement le résultat de cette action : Quitter un signe destiné au frère ou partir sans adresse règle la possibilité du prochain contact. Enregistrer O1-M06.resolved séparément de .success, puis O1-M06.choice, les observations et les transferts réellement accomplis. Le lieu de couchage change physiquement ; la formation commune reste ouverte malgré la rupture domestique."
+    }
+   ]
+  },
+  "O2-M01": {
+   "title": "Le masque trop grand",
+   "participants": "Joueur ; Sael",
+   "situation": "Dans le foyer, Sael place le masque ancestral sur un support à hauteur d’enfant. Le joueur peut en examiner les attaches, son poids et une encoche latérale avant d’essayer une réplique d’exercice. Un récit oral accompagne chaque détail réellement observé.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Celui-ci appartenait à ton ancêtre. Pour tes mains, nous avons préparé cette réplique."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Tu as senti son poids sans mettre l’ancien masque en danger."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "L’attache a glissé. Le coussin est là pour cela ; regarde comment je la ferme."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Reprends la réplique. L’original reste sur son support."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Pourquoi cette encoche sur le côté ?"
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Sael",
+     "text": "Regarde son bord. Quelque chose l’a touché ; je ne sais pas encore quoi."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Raconte-moi d’abord sa chasse."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Sael",
+     "text": "Il a attendu que la proie tourne. C’est alors qu’il a porté le coup décisif."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Examiner l’encoche de l’original sans le porter, puis régler la réplique d’exercice.",
+     "consequence": "Appliquer seulement le résultat de cette action : Demander le sens de l’encoche ou s’intéresser d’abord à la chasse ouvre une curiosité différente. Enregistrer O2-M01.resolved séparément de .success, puis O2-M01.choice, les observations et les transferts réellement accomplis. Le masque demeure au foyer ; seule la réplique peut être portée pendant la formation."
+    },
+    {
+     "id": "B",
+     "action": "Observer les traces montrées pendant le récit puis essayer uniquement la réplique.",
+     "consequence": "Appliquer seulement le résultat de cette action : Demander le sens de l’encoche ou s’intéresser d’abord à la chasse ouvre une curiosité différente. Enregistrer O2-M01.resolved séparément de .success, puis O2-M01.choice, les observations et les transferts réellement accomplis. Le masque demeure au foyer ; seule la réplique peut être portée pendant la formation."
+    }
+   ]
+  },
+  "O2-M02": {
+   "title": "Deux pas dans la poussière",
+   "participants": "Joueur ; Sael",
+   "situation": "Une fresque représente l’ancêtre seul, mais son socle comporte deux séries d’empreintes gravées. Le joueur nettoie la poussière d’un panneau d’exercice puis compare son relief avec celui du monument. Sael connaît le nom du héros mais pas le second trajet.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "La fresque le montre seul. Pourtant, deux trajets sont gravés sous ses pieds."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Nous avons une question de plus. Elle ne nous donne pas encore une réponse."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Ta copie s’arrête avant le second virage. Le monument peut encore te le montrer."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Compare ce qui manque au relief. Garde les traits déjà relevés."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je veux copier les deux."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Sael",
+     "text": "Nettoie d’abord le panneau d’exercice. La poussière ajoute de fausses lignes."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je retiendrai ce motif pour le comparer."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Sael",
+     "text": "Alors regarde aussi l’écart entre les pas."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Cette seconde suite est nette. Je connais le nom du héros, pas encore celui de cet autre trajet."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Nettoyer le panneau puis relever les deux pistes sur une tablette.",
+     "consequence": "Appliquer seulement le résultat de cette action : Reproduire les deux pistes sur une tablette ou mémoriser seulement le motif change l’indice conservé. Enregistrer O2-M02.resolved séparément de .success, puis O2-M02.choice, les observations et les transferts réellement accomplis. Une question est ouverte sans conclure qu’une personne a volontairement menti."
+    },
+    {
+     "id": "B",
+     "action": "Examiner et mémoriser le motif sans créer une tablette inexistante.",
+     "consequence": "Appliquer seulement le résultat de cette action : Reproduire les deux pistes sur une tablette ou mémoriser seulement le motif change l’indice conservé. Enregistrer O2-M02.resolved séparément de .success, puis O2-M02.choice, les observations et les transferts réellement accomplis. Une question est ouverte sans conclure qu’une personne a volontairement menti."
+    }
+   ]
+  },
+  "O2-M03": {
+   "title": "Le jeu du porteur",
+   "participants": "Joueur ; Khor",
+   "situation": "La cohorte joue une scène de chasse avec une lance factice et un contrepoids. Le joueur découvre que déplacer le support compte autant que toucher la cible. Khor, descendant d’un pisteur, reconnaît dans le dispositif une histoire racontée chez lui.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Khor",
+     "text": "Chez nous, on raconte celui qui a ouvert le passage. Ce poids me fait penser à lui."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Khor",
+     "text": "La cible est touchée. Et le passage était prêt avant le coup."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Khor",
+     "text": "Le poids est parti trop tôt. La lance ne pouvait plus atteindre l’angle."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Khor",
+     "text": "Nous pouvons inverser les places cette fois, si tu veux sentir la différence."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Prends la lance. Je tiens le support."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Khor",
+     "text": "Tu verras pourquoi j’attends avant de tirer."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je garde la lance. Raconte pendant que nous préparons."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Khor",
+     "text": "Mon ascendant connaissait le détour. Sans lui, ils arrivaient par le mauvais côté."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Échanger les rôles avec Khor, stabiliser le support puis coordonner l’exercice.",
+     "consequence": "Appliquer seulement le résultat de cette action : Échanger les rôles avec Khor ou garder la lance en écoutant son récit modifie leur premier lien. Enregistrer O2-M03.resolved séparément de .success, puis O2-M03.choice, les observations et les transferts réellement accomplis. L’apprentissage montre plusieurs contributions concrètes sans transformer l’ancêtre en simple figurant."
+    },
+    {
+     "id": "B",
+     "action": "Garder le rôle final, écouter le récit puis réussir la séquence avec le porteur.",
+     "consequence": "Appliquer seulement le résultat de cette action : Échanger les rôles avec Khor ou garder la lance en écoutant son récit modifie leur premier lien. Enregistrer O2-M03.resolved séparément de .success, puis O2-M03.choice, les observations et les transferts réellement accomplis. L’apprentissage montre plusieurs contributions concrètes sans transformer l’ancêtre en simple figurant."
+    }
+   ]
+  },
+  "O2-M04": {
+   "title": "La voix derrière le chant",
+   "participants": "Joueur ; Musicien de la célébration",
+   "situation": "Pendant une célébration locale, un musicien s’arrête avant le dernier vers. Le joueur traverse la foule par une passerelle, récupère un anneau sonore tombé et lui permet de reprendre. Une ancienne version du chant nomme un éclaireur oublié.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Musicien de la célébration",
+     "text": "Mon anneau a roulé sous la passerelle. Sans lui, la fin du chant tombe à plat."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Musicien de la célébration",
+     "text": "Voilà le vers que j’ai appris. Garde aussi le nom de celui qui te l’a chanté."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Musicien de la célébration",
+     "text": "La foule bloque le bas. Ne force pas entre les porteurs."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Musicien de la célébration",
+     "text": "L’escalier arrière reste libre. Mon anneau est toujours sous la même poutre."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je te le rapporte. Puis je veux entendre l’autre version seul."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Musicien de la célébration",
+     "text": "Attends derrière les toiles quand la foule sera passée."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Sael devrait entendre ce nom avec moi."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Musicien de la célébration",
+     "text": "Si elle vient écouter, je chanterai ce dont je me souviens."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Récupérer l’anneau, permettre la reprise puis écouter en privé la version orale ancienne.",
+     "consequence": "Appliquer seulement le résultat de cette action : Demander cette version en privé ou la faire écouter à Sael change son entrée dans les archives familiales. Enregistrer O2-M04.resolved séparément de .success, puis O2-M04.choice, les observations et les transferts réellement accomplis. Le chant est conservé comme témoignage oral avec son origine, sans devenir automatiquement preuve absolue."
+    },
+    {
+     "id": "B",
+     "action": "Récupérer l’anneau puis inviter Sael présente à entendre la version, avec la réserve de mémoire du musicien.",
+     "consequence": "Appliquer seulement le résultat de cette action : Demander cette version en privé ou la faire écouter à Sael change son entrée dans les archives familiales. Enregistrer O2-M04.resolved séparément de .success, puis O2-M04.choice, les observations et les transferts réellement accomplis. Le chant est conservé comme témoignage oral avec son origine, sans devenir automatiquement preuve absolue."
+    }
+   ]
+  },
+  "O2-M05": {
+   "title": "L’ombre sur la toile",
+   "participants": "Joueur ; Orha",
+   "situation": "Dans l’atelier d’Orha, la lumière révèle sous une toile de présentation une silhouette effacée par une réparation ancienne. Le joueur règle un volet, place une règle et compare les bords recousus. L’artisane explique ce qu’une restauration peut cacher involontairement.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Orha",
+     "text": "Ferme un peu le volet. La couture a mangé un contour, regarde."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Orha",
+     "text": "La silhouette est visible. Une réparation suffit parfois à faire disparaître un détail."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Orha",
+     "text": "Trop de lumière. Tu éclaires la toile, mais tu perds la trace."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Orha",
+     "text": "Referme doucement le volet jusqu’au retour du bord sombre."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je garde la toile ainsi, avec ce que nous avons vu."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Orha",
+     "text": "Alors indique où la réparation passe, sans inventer qui elle cachait."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je voudrais un relevé séparé."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Orha",
+     "text": "Place la règle sans tirer sur le tissu."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Orha",
+     "text": "La réparation a recouvert ce contour. Elle ne me dit pas pourquoi personne ne l’a raconté ensuite."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Régler la lumière, relever la couture et conserver la toile avec une annotation prudente.",
+     "consequence": "Appliquer seulement le résultat de cette action : Conserver la toile telle quelle avec une note ou commander un relevé prépare une exposition différente. Enregistrer O2-M05.resolved séparément de .success, puis O2-M05.choice, les observations et les transferts réellement accomplis. La silhouette devient un indice documenté ; aucune accusation de fraude n’est tirée de la seule couture."
+    },
+    {
+     "id": "B",
+     "action": "Mesurer le contour et commander un relevé documenté sans modifier l’original.",
+     "consequence": "Appliquer seulement le résultat de cette action : Conserver la toile telle quelle avec une note ou commander un relevé prépare une exposition différente. Enregistrer O2-M05.resolved séparément de .success, puis O2-M05.choice, les observations et les transferts réellement accomplis. La silhouette devient un indice documenté ; aucune accusation de fraude n’est tirée de la seule couture."
+    }
+   ]
+  },
+  "O2-M06": {
+   "title": "Porter sans posséder",
+   "participants": "Joueur ; Sael",
+   "situation": "Sael autorise une courte procession avec la réplique, pas avec l’original fragile. Le joueur monte les marches, maintient le masque pendant un passage venteux et s’arrête devant le trophée ancestral. Khor observe depuis les côtés du cercle.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "La réplique voyagera avec toi. L’ancien masque restera dans son berceau."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Tu as porté une histoire devant les autres, sans emporter son original."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Le palier est stable. Repose la réplique avant de reprendre la marche."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Sael",
+     "text": "Ajuste l’attache qui a bougé. Le vent attendra ton équilibre."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Khor peut tenir l’autre côté ?"
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Sael",
+     "text": "Demande-lui. S’il accepte, vous réglerez ensemble votre pas."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je garde ce passage en famille aujourd’hui."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Sael",
+     "text": "Alors laisse les autres regarder sans leur demander de se retirer."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Inviter Khor sans contrainte puis porter la réplique avec lui s’il consent.",
+     "consequence": "Appliquer seulement le résultat de cette action : Inviter Khor à rejoindre le support ou garder une cérémonie familiale règle la proximité entre les lignées. Enregistrer O2-M06.resolved séparément de .success, puis O2-M06.choice, les observations et les transferts réellement accomplis. Le geste prépare le thème du partage ; la propriété de l’original reste clairement enregistrée."
+    },
+    {
+     "id": "B",
+     "action": "Porter la réplique dans la procession familiale et respecter les spectateurs présents.",
+     "consequence": "Appliquer seulement le résultat de cette action : Inviter Khor à rejoindre le support ou garder une cérémonie familiale règle la proximité entre les lignées. Enregistrer O2-M06.resolved séparément de .success, puis O2-M06.choice, les observations et les transferts réellement accomplis. Le geste prépare le thème du partage ; la propriété de l’original reste clairement enregistrée."
+    }
+   ]
+  },
+  "O3-M01": {
+   "title": "Le grondement sous la cour",
+   "participants": "Joueur ; Orem",
+   "situation": "Un grondement naturel coupe l’exercice de cohorte. Des fissures progressent sous une rangée de dalles ; le joueur rejoint une plateforme stable, appelle Orem et pousse un petit contrepoids qui libère l’escalier. La caméra montre la montagne avant les visages inquiets.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "La dalle bouge sous moi. Celle près du mur tient encore !"
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "Je suis passé. Le sol gronde encore derrière nous."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "Je te vois sur le palier. Reste où la roche tient."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "L’escalier libéré n’a pas bougé. Nous pouvons le rejoindre par le côté."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Prends ma route par le haut."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Orem",
+     "text": "Je te suis dès que le poids libère l’escalier."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "L’instructeur ouvre au sol. Suivons-le."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Orem",
+     "text": "Attends que je quitte cette fissure."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "Je n’avais pas vu cette prise. J’ai pu te suivre quand l’escalier s’est libéré."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Rejoindre la plateforme stable, pousser le contrepoids puis guider Orem par les hauteurs.",
+     "consequence": "Appliquer seulement le résultat de cette action : Guider Orem par les hauteurs ou suivre l’instructeur au sol détermine le trajet de secours vécu. Enregistrer O3-M01.resolved séparément de .success, puis O3-M01.choice, les observations et les transferts réellement accomplis. La catastrophe est présentée comme phénomène naturel ; le combat du prologue conserve sa motivation commune."
+    },
+    {
+     "id": "B",
+     "action": "Dégager l’escalier et rejoindre avec Orem la route au sol tenue par l’instructeur.",
+     "consequence": "Appliquer seulement le résultat de cette action : Guider Orem par les hauteurs ou suivre l’instructeur au sol détermine le trajet de secours vécu. Enregistrer O3-M01.resolved séparément de .success, puis O3-M01.choice, les observations et les transferts réellement accomplis. La catastrophe est présentée comme phénomène naturel ; le combat du prologue conserve sa motivation commune."
+    }
+   ]
+  },
+  "O3-M02": {
+   "title": "La fumée des sources",
+   "participants": "Joueur ; Tava",
+   "situation": "La vapeur ferme le passage vers le foyer. Le joueur observe les jets intermittents, attend leur retrait et actionne deux volets de dérivation avec Tava. Les bruits de la cohorte sont localisables derrière les murs ; on traverse plusieurs espaces réellement reliés.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Les jets s’arrêtent ensemble, puis celui de gauche repart plus tôt. Regarde avant de courir."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Le passage respire. Appelons ceux qu’on entend derrière le mur."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Sous l’auvent ! Ce jet est reparti."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Nous avons vu son rythme. Attends l’arrêt du second jet pour reprendre."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "J’ouvre le grand corridor."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Tava",
+     "text": "Je tiens ce volet pendant que tu traverses."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je dégage d’abord l’alcôve."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Tava",
+     "text": "Ceux qui y attendent pourront nous aider à ouvrir le reste."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Attendre la fenêtre de vapeur puis régler les volets pour ouvrir d’abord le corridor large.",
+     "consequence": "Appliquer seulement le résultat de cette action : Ouvrir le corridor large ou dégager d’abord une alcôve protège des groupes différents, ensuite tous évacuables. Enregistrer O3-M02.resolved séparément de .success, puis O3-M02.choice, les observations et les transferts réellement accomplis. La carte locale garde le passage endommagé et les rencontres faites pendant l’évacuation."
+    },
+    {
+     "id": "B",
+     "action": "Traverser à la bonne fenêtre et ouvrir d’abord l’alcôve avant l’évacuation générale.",
+     "consequence": "Appliquer seulement le résultat de cette action : Ouvrir le corridor large ou dégager d’abord une alcôve protège des groupes différents, ensuite tous évacuables. Enregistrer O3-M02.resolved séparément de .success, puis O3-M02.choice, les observations et les transferts réellement accomplis. La carte locale garde le passage endommagé et les rencontres faites pendant l’évacuation."
+    }
+   ]
+  },
+  "O3-M03": {
+   "title": "Les trois voix du pont",
+   "participants": "Joueur ; Tava",
+   "situation": "Un pont suspendu s’incline sous les secousses. Trois personnes appellent depuis des niveaux différents. Le joueur fixe une corde, déplace une caisse pour créer un appui et aide Tava à faire passer les plus proches pendant que l’instructeur sécurise l’autre bord.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Trois appels, trois niveaux. Nous commençons par ceux que cette corde peut atteindre."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Ceux-là sont sur l’autre bord. Regarde qui reste avant de repartir."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Le filet t’a retenu. Les personnes déjà passées restent en sûreté."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "La corde est toujours ancrée. Reprends au niveau encore occupé."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je descends au niveau bas."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Tava",
+     "text": "Fixe la caisse avant de mettre ton poids sur la corde."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Le palier central peut nous aider à tenir."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Tava",
+     "text": "Alors donne-leur la prise avant de poursuivre plus bas."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Nous avons fait passer ceux-ci. Il reste un appel que je n’ai pas rejoint."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Créer l’appui et secourir d’abord les personnes du niveau inférieur.",
+     "consequence": "Appliquer seulement le résultat de cette action : Commencer par le niveau bas ou le palier central change qui aide ensuite à tenir la corde. Enregistrer O3-M03.resolved séparément de .success, puis O3-M03.choice, les observations et les transferts réellement accomplis. Les sauvés sont identifiés individuellement ; le monde ne remplit pas le registre avec des survivants supposés."
+    },
+    {
+     "id": "B",
+     "action": "Atteindre et faire passer d’abord le palier central pour obtenir une aide réelle à la corde.",
+     "consequence": "Appliquer seulement le résultat de cette action : Commencer par le niveau bas ou le palier central change qui aide ensuite à tenir la corde. Enregistrer O3-M03.resolved séparément de .success, puis O3-M03.choice, les observations et les transferts réellement accomplis. Les sauvés sont identifiés individuellement ; le monde ne remplit pas le registre avec des survivants supposés."
+    }
+   ]
+  },
+  "O3-M04": {
+   "title": "Ce qu’on peut emporter",
+   "participants": "Joueur ; Orem",
+   "situation": "Au refuge temporaire, chaque rescapé dispose d’un petit contenant. Le joueur revient jusqu’au bord accessible du foyer et choisit entre un outil familial, une plaque de noms et un objet demandé par Orem ; les autres restent localisés dans les décombres.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "Je ne peux plus atteindre mon objet. Si tu repasses près du foyer, regarde sous la petite étagère."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "Tu as ramené ce que ce passage permettait. Nous savons aussi où chercher plus tard."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "La secousse recommence. Sors avec ce qui est déjà dans tes mains."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "Le refuge est atteint. Le prochain retour attendra que la roche se calme."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je prends d’abord un objet de ma famille."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Orem",
+     "text": "D’accord. Dis-moi seulement ce que tu as pu voir du reste."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je cherche ce que tu m’as demandé."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Orem",
+     "text": "Il est près du mur, pas dans le grand coffre."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "C",
+     "speaker": "Joueur",
+     "text": "Je prends la plaque des noms plutôt que l’outil."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "C",
+     "speaker": "Orem",
+     "text": "Protège son bord dans le contenant. Nous noterons où l’outil reste."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Orem",
+     "text": "C’est bien celui que j’avais laissé. Je reconnais le bord que j’avais repris."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Revenir par les appuis sûrs et prioriser l’outil familial ou la plaque de noms dans la capacité du contenant.",
+     "consequence": "Appliquer seulement le résultat de cette action : Prioriser un objet personnel ou celui d’un compagnon ouvre une conséquence émotionnelle et une récupération ultérieure. Enregistrer O3-M04.resolved séparément de .success, puis O3-M04.choice, les observations et les transferts réellement accomplis. Le choix raconte la perte par des objets transportés ; les biens laissés ne sont pas déclarés détruits sans observation."
+    },
+    {
+     "id": "B",
+     "action": "Atteindre la zone accessible et récupérer d’abord l’objet d’Orem, en localisant les biens laissés.",
+     "consequence": "Appliquer seulement le résultat de cette action : Prioriser un objet personnel ou celui d’un compagnon ouvre une conséquence émotionnelle et une récupération ultérieure. Enregistrer O3-M04.resolved séparément de .success, puis O3-M04.choice, les observations et les transferts réellement accomplis. Le choix raconte la perte par des objets transportés ; les biens laissés ne sont pas déclarés détruits sans observation."
+    },
+    {
+     "id": "C",
+     "action": "Prioriser la plaque de noms dans la capacité de transport et localiser les objets laissés.",
+     "consequence": "Cette troisième option reste distincte des deux autres. Prioriser un objet personnel ou celui d’un compagnon ouvre une conséquence émotionnelle et une récupération ultérieure. Enregistrer O3-M04.resolved séparément de .success, puis O3-M04.choice, les observations et les transferts réellement accomplis. Le choix raconte la perte par des objets transportés ; les biens laissés ne sont pas déclarés détruits sans observation."
+    }
+   ]
+  },
+  "O3-M05": {
+   "title": "Le repas du premier soir",
+   "participants": "Joueur ; Tava",
+   "situation": "Le joueur aide à installer une table basse dans le refuge, apporte de l’eau par un trajet balisé et rejoint un cercle où certains parlent et d’autres se taisent. Une place vide reste visible pour une personne dont le sort est encore inconnu.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "L’eau est là. La place vide reste libre ; personne ne sait encore s’il reviendra."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "La table tient et chacun a de l’eau. Le silence peut rester un moment."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Tu peux sortir respirer. Je garderai ta place."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Tava",
+     "text": "Reviens quand tu veux. Nous n’attendons pas un récit de toi."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je vais m’asseoir près d’Orem."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Tava",
+     "text": "Il n’a pas beaucoup parlé. Tu peux simplement rester à côté."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je t’aide à servir avant de m’asseoir."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Tava",
+     "text": "Prends le contenant léger. Nous ferons le tour ensemble."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Installer la table, apporter l’eau puis s’asseoir près d’Orem sans exiger de confession.",
+     "consequence": "Appliquer seulement le résultat de cette action : S’asseoir près d’Orem ou aider Tava à servir crée deux premières formes de soutien. Enregistrer O3-M05.resolved séparément de .success, puis O3-M05.choice, les observations et les transferts réellement accomplis. Les absences confirmées et les personnes recherchées restent distinguées dans le récit."
+    },
+    {
+     "id": "B",
+     "action": "Après les préparatifs, aider Tava à servir les personnes présentes.",
+     "consequence": "Appliquer seulement le résultat de cette action : S’asseoir près d’Orem ou aider Tava à servir crée deux premières formes de soutien. Enregistrer O3-M05.resolved séparément de .success, puis O3-M05.choice, les observations et les transferts réellement accomplis. Les absences confirmées et les personnes recherchées restent distinguées dans le récit."
+    }
+   ]
+  },
+  "O3-M06": {
+   "title": "Un nom retrouvé",
+   "participants": "Joueur ; Messager de la halte",
+   "situation": "Un messager arrive avec un objet appartenant à Vesha, dont la survie est confirmée dans une autre halte. Le joueur reconnaît une réparation, porte la nouvelle aux personnes concernées et accroche un repère de route sur la carte du refuge.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Messager de la halte",
+     "text": "J’ai vu Vesha travailler près des forges. Elle m’a confié cette pièce pour que vous reconnaissiez sa main."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Messager de la halte",
+     "text": "Sa halte est maintenant sur la carte. Les autres absents gardent leurs propres questions."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Messager de la halte",
+     "text": "Ce motif seul ne suffit pas. Compare aussi l’attache qu’elle a réparée."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Messager de la halte",
+     "text": "La pièce est ici. Vérifions-la avant de porter une parole trop vite."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je porte la nouvelle au cercle."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Messager de la halte",
+     "text": "Montre la réparation avec la nouvelle. Ils sauront d’où elle vient."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je préviens d’abord son proche."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Messager de la halte",
+     "text": "Il est près des contenants. Donne-lui le temps de regarder."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Messager de la halte",
+     "text": "Je l’ai vue à son établi. La réparation aide à reconnaître son message ; elle n’est pas ma seule preuve."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Vérifier la marque, annoncer immédiatement la survie confirmée de Vesha puis poser son repère de route.",
+     "consequence": "Appliquer seulement le résultat de cette action : Annoncer immédiatement la nouvelle ou prévenir d’abord un proche change la scène de retrouvailles préparée. Enregistrer O3-M06.resolved séparément de .success, puis O3-M06.choice, les observations et les transferts réellement accomplis. Une personne précise est retrouvée ; les autres noms absents conservent leur statut inconnu ou confirmé."
+    },
+    {
+     "id": "B",
+     "action": "Vérifier la marque et informer d’abord le proche identifié avant l’annonce au reste du groupe.",
+     "consequence": "Appliquer seulement le résultat de cette action : Annoncer immédiatement la nouvelle ou prévenir d’abord un proche change la scène de retrouvailles préparée. Enregistrer O3-M06.resolved séparément de .success, puis O3-M06.choice, les observations et les transferts réellement accomplis. Une personne précise est retrouvée ; les autres noms absents conservent leur statut inconnu ou confirmé."
+    }
+   ]
+  },
+  "O4-M01": {
+   "title": "Le nom interrompu",
+   "participants": "Joueur ; Instructeur de la cour",
+   "situation": "Dans la cour, un adulte cesse de saluer après avoir entendu le nom du joueur. L’enfant rejoint l’instructeur par un parcours de barres et de sacs, puis demande pourquoi le salut a changé. L’instructeur distingue un enfant présent d’une histoire ancienne.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Instructeur de la cour",
+     "text": "Il s’est arrêté en entendant ton nom. Ce qu’il pense de tes ancêtres ne décrit pas ton exercice."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Instructeur de la cour",
+     "text": "Ton passage est terminé. La formation ne t’est pas retirée avec un salut."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Instructeur de la cour",
+     "text": "La conversation peut attendre. Nous n’avons pas à l’arracher au milieu de la cour."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Instructeur de la cour",
+     "text": "Je serai près des barres au retour. Tu pourras demander sans recommencer l’exercice."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je veux demander à Drek."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Instructeur de la cour",
+     "text": "Pose-lui une question précise. Tu pourras revenir me parler."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Raconte-moi ce que tu sais."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Instructeur de la cour",
+     "text": "Je sais qu’une chasse ancienne a laissé des griefs. Je ne connais pas tous ses gestes."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Instructeur de la cour",
+     "text": "Il réagit à une histoire que tu n’as pas vécue. Moi, je peux regarder ce que tu fais ici."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Terminer le parcours puis rejoindre Drek pour entendre sa version familiale sans l’ériger en fait établi.",
+     "consequence": "Appliquer seulement le résultat de cette action : Interroger le parent Drek ou demander à l’instructeur de raconter ce qu’il sait ouvre deux points de vue. Enregistrer O4-M01.resolved séparément de .success, puis O4-M01.choice, les observations et les transferts réellement accomplis. La réputation familiale existe mais ne retire ni formation ni droit d’être entendu."
+    },
+    {
+     "id": "B",
+     "action": "Achever le parcours puis écouter l’instructeur dans les limites de son savoir.",
+     "consequence": "Appliquer seulement le résultat de cette action : Interroger le parent Drek ou demander à l’instructeur de raconter ce qu’il sait ouvre deux points de vue. Enregistrer O4-M01.resolved séparément de .success, puis O4-M01.choice, les observations et les transferts réellement accomplis. La réputation familiale existe mais ne retire ni formation ni droit d’être entendu."
+    }
+   ]
+  },
+  "O4-M02": {
+   "title": "La pierre retournée",
+   "participants": "Joueur ; Drek",
+   "situation": "Drek cache une petite plaque portant le nom de l’ancêtre. Le joueur la retrouve derrière un support et peut comparer ses marques à celles d’un monument public. Une partie du récit est masquée, sans qu’on sache encore précisément laquelle.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Drek",
+     "text": "Tu as trouvé la plaque. Je l’avais rangée hors des regards."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Drek",
+     "text": "La plaque a retrouvé une place connue. Les signes mal lus restent visibles."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Drek",
+     "text": "Cette partie n’est pas lisible ainsi. Ne complète pas le nom avec ce que tu crains."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Drek",
+     "text": "Reprends la lumière sur le bord intact. Nous garderons les manques comme des manques."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je te la rends. Mais je veux comprendre ses marques."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Drek",
+     "text": "Je te dirai ce que je peux en lire."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je demande une lecture aux archives."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Drek",
+     "text": "Alors qu’on sache où elle va. Ne la laisse pas passer de main en main."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Examiner la plaque puis la remettre physiquement à Drek en conservant les observations acquises.",
+     "consequence": "Appliquer seulement le résultat de cette action : Remettre la plaque à Drek ou demander une lecture à l’archive règle la première démarche. Enregistrer O4-M02.resolved séparément de .success, puis O4-M02.choice, les observations et les transferts réellement accomplis. L’objet reste dans une garde claire ; l’enquête commence sans déclarer le joueur coupable."
+    },
+    {
+     "id": "B",
+     "action": "Comparer au monument et transférer la plaque dans une garde d’archive identifiée pour examen.",
+     "consequence": "Appliquer seulement le résultat de cette action : Remettre la plaque à Drek ou demander une lecture à l’archive règle la première démarche. Enregistrer O4-M02.resolved séparément de .success, puis O4-M02.choice, les observations et les transferts réellement accomplis. L’objet reste dans une garde claire ; l’enquête commence sans déclarer le joueur coupable."
+    }
+   ]
+  },
+  "O4-M03": {
+   "title": "Le jeu des cibles liées",
+   "participants": "Joueur ; Camarade de cohorte ; Instructeur de la cour",
+   "situation": "Un exercice distingue des cibles mobiles de mannequins retenus par des attaches. Le joueur doit arrêter son geste lorsque le signal montre qu’une cible n’a plus la capacité de riposter. Un camarade évoque maladroitement l’histoire familiale.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Camarade de cohorte",
+     "text": "On dit que ta famille frappait même quand l’autre ne pouvait plus bouger."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Instructeur de la cour",
+     "text": "Ton geste s’est arrêté au signal. C’est cet essai que nous venons de voir."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Instructeur de la cour",
+     "text": "Le dispositif s’arrête. Regarde l’attache fermée avant de reprendre."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Instructeur de la cour",
+     "text": "Réessaie avec ce signal. Personne n’a besoin de te montrer du doigt."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Regarde le signal. Je vais te montrer mon arrêt."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Camarade de cohorte",
+     "text": "Je regarderai ton geste, alors."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je veux en parler avec l’instructeur."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Instructeur de la cour",
+     "text": "Terminez en sécurité. Nous prendrons le temps après."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Jouer l’exercice et expliquer ensuite au camarade l’arrêt exécuté quand la cible ne peut plus riposter.",
+     "consequence": "Appliquer seulement le résultat de cette action : Expliquer le geste au camarade ou demander une médiation transforme l’incident de cohorte. Enregistrer O4-M03.resolved séparément de .success, puis O4-M03.choice, les observations et les transferts réellement accomplis. Le joueur apprend une règle locale d’exercice par l’action, sans que l’ancêtre soit encore entièrement jugé dans la scène."
+    },
+    {
+     "id": "B",
+     "action": "Arrêter correctement l’exercice puis demander une médiation sur la remarque familiale.",
+     "consequence": "Appliquer seulement le résultat de cette action : Expliquer le geste au camarade ou demander une médiation transforme l’incident de cohorte. Enregistrer O4-M03.resolved séparément de .success, puis O4-M03.choice, les observations et les transferts réellement accomplis. Le joueur apprend une règle locale d’exercice par l’action, sans que l’ancêtre soit encore entièrement jugé dans la scène."
+    }
+   ]
+  },
+  "O4-M04": {
+   "title": "La question d’Isha",
+   "participants": "Joueur ; Isha",
+   "situation": "Isha, issue d’une famille lésée, refuse une partie avec le joueur puis accepte de partager un passage d’escalade. Elle précise que sa colère vise une histoire réelle, pas les gestes encore inconnus de l’enfant. Les deux doivent tenir un appui à tour de rôle.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Isha",
+     "text": "Je ne veux pas jouer à tout oublier. Mais je peux tenir cet appui avec toi."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Isha",
+     "text": "Tu as tenu l’appui quand j’en avais besoin. Je peux reconnaître ce geste."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Isha",
+     "text": "Nous pouvons finir la traversée sans parler de la famille."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Isha",
+     "text": "Reprends la prise du milieu. Pour la conversation, je te dirai quand je serai prête."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je veux écouter ce que tu souhaites me dire."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Isha",
+     "text": "Après mon passage, je te raconterai ce qu’on m’a transmis."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Finissons le passage. Nous parlerons ensuite, si tu veux."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Isha",
+     "text": "Cela me convient. Tiens pendant que je monte."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Alterner l’appui pendant l’escalade puis écouter le récit qu’Isha accepte de partager.",
+     "consequence": "Appliquer seulement le résultat de cette action : Écouter son récit ou proposer de reparler après l’exercice change le rythme du premier lien. Enregistrer O4-M04.resolved séparément de .success, puis O4-M04.choice, les observations et les transferts réellement accomplis. Une relation possible existe sans pardon demandé d’avance ni hostilité obligatoire pour toujours."
+    },
+    {
+     "id": "B",
+     "action": "Jouer l’exercice coopératif puis différer la discussion avec accord des deux personnes.",
+     "consequence": "Appliquer seulement le résultat de cette action : Écouter son récit ou proposer de reparler après l’exercice change le rythme du premier lien. Enregistrer O4-M04.resolved séparément de .success, puis O4-M04.choice, les observations et les transferts réellement accomplis. Une relation possible existe sans pardon demandé d’avance ni hostilité obligatoire pour toujours."
+    }
+   ]
+  },
+  "O4-M05": {
+   "title": "Le récit qui ne tient pas",
+   "participants": "Joueur ; Drek ; Saer",
+   "situation": "Drek raconte que l’ancêtre a seulement vaincu des ennemis dangereux. Sur une maquette d’exercice, le joueur constate qu’une image ancienne montre des attaches encore fermées. Il ne peut pas résoudre l’affaire mais sait désormais poser une question précise.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Drek",
+     "text": "L’ancêtre affrontait des ennemis dangereux. C’est ce qu’on m’a raconté."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Saer",
+     "text": "Le détail mérite un examen. Il ne suffit pas encore à raconter toute l’attaque."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Saer",
+     "text": "Cette partie est trop abîmée. Nous la comparerons à une autre copie."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Saer",
+     "text": "Le manque doit rester indiqué. Reprenons par les attaches encore lisibles."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Pourquoi les attaches semblent-elles encore fermées ?"
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Drek",
+     "text": "Montre-moi l’image. Je n’avais pas regardé ce détail."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je voudrais que Saer examine cette image."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Drek",
+     "text": "Il devra dire aussi ce qu’elle ne permet plus de voir."
+    },
+    {
+     "phase": "VARIANTE",
+     "choice": "-",
+     "speaker": "Saer",
+     "text": "Son récit ne répond pas à cette attache. Nous allons garder la question devant la pièce."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Reproduire la disposition de la maquette et confronter Drek aux attaches visibles sans conclure au-delà.",
+     "consequence": "Appliquer seulement le résultat de cette action : Montrer le détail à Drek ou le faire examiner par Saer, archiviste local, déclenche deux réactions. Enregistrer O4-M05.resolved séparément de .success, puis O4-M05.choice, les observations et les transferts réellement accomplis. Le doute porte sur un élément matériel et non sur une intuition magique."
+    },
+    {
+     "id": "B",
+     "action": "Porter la copie à Saer et demander une lecture matérielle limitée à son état.",
+     "consequence": "Appliquer seulement le résultat de cette action : Montrer le détail à Drek ou le faire examiner par Saer, archiviste local, déclenche deux réactions. Enregistrer O4-M05.resolved séparément de .success, puis O4-M05.choice, les observations et les transferts réellement accomplis. Le doute porte sur un élément matériel et non sur une intuition magique."
+    }
+   ]
+  },
+  "O4-M06": {
+   "title": "Mon geste aujourd’hui",
+   "participants": "Joueur ; Propriétaire de l’animal de charge",
+   "situation": "Un petit animal de charge s’échappe près du marché. Le joueur ferme une barrière, détourne sa course et aide la propriétaire à le calmer. Elle reconnaît le service sans faire du jeune le porte-parole de tous ses ancêtres.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Propriétaire de l’animal de charge",
+     "text": "Ferme la barrière avant qu’il atteigne les étals ! Je vais lui parler depuis l’autre côté."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Propriétaire de l’animal de charge",
+     "text": "Il est revenu sans renverser les autres charges. Tu m’as aidée aujourd’hui."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Propriétaire de l’animal de charge",
+     "text": "Il a passé la première barrière. La seconde boucle le ramène près de nous."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Propriétaire de l’animal de charge",
+     "text": "Je le rejoins de côté. Garde l’ouverture vers sa cour."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je tiens la barrière. Ton remerciement me suffit."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Propriétaire de l’animal de charge",
+     "text": "Alors restons sur ce que tu viens de faire."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je veux aussi te donner mon nom."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Propriétaire de l’animal de charge",
+     "text": "Donne-le-moi quand il sera calme. J’ai vu qui m’a aidée."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Fermer et détourner l’animal, aider à le calmer puis accepter simplement le remerciement.",
+     "consequence": "Appliquer seulement le résultat de cette action : Accepter le remerciement simplement ou expliquer son nom prépare la manière de se présenter. Enregistrer O4-M06.resolved séparément de .success, puis O4-M06.choice, les observations et les transferts réellement accomplis. Une première réputation personnelle est enregistrée sur un acte observé."
+    },
+    {
+     "id": "B",
+     "action": "Sécuriser l’animal puis se présenter volontairement après le service réellement accompli.",
+     "consequence": "Appliquer seulement le résultat de cette action : Accepter le remerciement simplement ou expliquer son nom prépare la manière de se présenter. Enregistrer O4-M06.resolved séparément de .success, puis O4-M06.choice, les observations et les transferts réellement accomplis. Une première réputation personnelle est enregistrée sur un acte observé."
+    }
+   ]
+  },
+  "O5-M01": {
+   "title": "Le signal d’un autre",
+   "participants": "Joueur ; Partenaire de poutre",
+   "situation": "Dans la cour de cohorte, deux jeunes utilisent des signes différents pour franchir une poutre mobile. Le joueur doit regarder leur geste avant de déplacer le contrepoids. L’exercice introduit la compréhension d’autrui sans montrer Mara ni un contact humain personnel.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Partenaire de poutre",
+     "text": "Pour moi, la main basse veut dire attendre. Tu as poussé quand je te demandais d’arrêter."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Partenaire de poutre",
+     "text": "La poutre a bougé quand nous étions prêts tous les deux."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Partenaire de poutre",
+     "text": "Nous n’avons pas compris le même geste. La poutre s’arrête au palier."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Partenaire de poutre",
+     "text": "Montre ton signe une fois sans bouger le poids. Je te dirai ce que j’attends."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je vais reprendre ton signe."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Partenaire de poutre",
+     "text": "Regarde. Je le refais avant que tu touches le poids."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Choisissons un signe neuf pour nous deux."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Partenaire de poutre",
+     "text": "Montre-le, puis laisse-moi te le rendre."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Observer puis imiter le signal du partenaire et déplacer le contrepoids au moment compris.",
+     "consequence": "Appliquer seulement le résultat de cette action : Imiter le signal du partenaire ou convenir d’un nouveau signe change la coordination. Enregistrer O5-M01.resolved séparément de .success, puis O5-M01.choice, les observations et les transferts réellement accomplis. Un premier vocabulaire de coopération est acquis dans une scène entièrement située sur le Homeworld."
+    },
+    {
+     "id": "B",
+     "action": "Convenir d’un signal commun nouveau, le vérifier par démonstration et franchir la poutre.",
+     "consequence": "Appliquer seulement le résultat de cette action : Imiter le signal du partenaire ou convenir d’un nouveau signe change la coordination. Enregistrer O5-M01.resolved séparément de .success, puis O5-M01.choice, les observations et les transferts réellement accomplis. Un premier vocabulaire de coopération est acquis dans une scène entièrement située sur le Homeworld."
+    }
+   ]
+  },
+  "O5-M02": {
+   "title": "La proie qui ouvre le passage",
+   "participants": "Joueur ; Instructeur de l’enclos",
+   "situation": "Une petite bête déplace une branche et révèle par hasard la sortie d’un enclos d’exercice. Le joueur peut observer son trajet, ouvrir ensuite la grille ou essayer de la rattraper. L’instructeur demande ce qui a réellement aidé à sortir.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Instructeur de l’enclos",
+     "text": "La branche a bougé avec la bête. Qu’est-ce qui t’a montré la sortie ?"
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Instructeur de l’enclos",
+     "text": "La grille est ouverte. Nous pouvons nommer tes gestes sans donner nos intentions à l’animal."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Instructeur de l’enclos",
+     "text": "La bête t’a échappé. La sortie reste là, derrière la branche."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Instructeur de l’enclos",
+     "text": "Tu peux finir le passage sans capturer celui qui l’a révélé."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Son passage a dégagé l’ouverture."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Instructeur de l’enclos",
+     "text": "Tu as su regarder ce qu’elle laissait voir, même sans vouloir t’aider."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "C’est moi qui ai ouvert la grille."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Instructeur de l’enclos",
+     "text": "Oui. Et qu’est-ce qui t’a permis de la trouver ?"
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Observer la route ouverte par la bête puis atteindre et ouvrir la grille.",
+     "consequence": "Appliquer seulement le résultat de cette action : Reconnaître l’occasion fournie par la bête ou insister sur sa propre action prépare la manière de raconter une aide. Enregistrer O5-M02.resolved séparément de .success, puis O5-M02.choice, les observations et les transferts réellement accomplis. Le jeu établit un thème de dette sans attribuer une intention humaine à l’animal."
+    },
+    {
+     "id": "B",
+     "action": "Jouer la sortie puis raconter son propre geste sans supprimer l’occasion fournie par la bête.",
+     "consequence": "Appliquer seulement le résultat de cette action : Reconnaître l’occasion fournie par la bête ou insister sur sa propre action prépare la manière de raconter une aide. Enregistrer O5-M02.resolved séparément de .success, puis O5-M02.choice, les observations et les transferts réellement accomplis. Le jeu établit un thème de dette sans attribuer une intention humaine à l’animal."
+    }
+   ]
+  },
+  "O5-M03": {
+   "title": "Deux mains sur la corde",
+   "participants": "Joueur ; Camarade de corde",
+   "situation": "Un camarade de cohorte se retrouve de l’autre côté d’une fosse d’entraînement. Le joueur ne peut pas tendre la corde et verrouiller le tambour seul. Il doit demander une aide visible, attendre la prise et franchir à son tour.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Camarade de corde",
+     "text": "Je peux tenir le tambour. Je ne peux pas aussi tendre la corde depuis ici."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Camarade de corde",
+     "text": "Nous sommes passés. Aucun de nous ne tenait tout le dispositif seul."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Camarade de corde",
+     "text": "La corde est dans le filet. Remontons-la avant de réessayer."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Camarade de corde",
+     "text": "Le tambour tient encore. Il faut reprendre la tension ensemble."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Passe d’abord, je demande une autre main."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Camarade de corde",
+     "text": "Je te montre le verrou avant de partir."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je traverse le premier quand vous aurez la prise."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Camarade de corde",
+     "text": "Attends mon signe de tenue."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Obtenir l’aide nécessaire, tendre et verrouiller la corde puis laisser le partenaire traverser d’abord.",
+     "consequence": "Appliquer seulement le résultat de cette action : Laisser le partenaire passer d’abord ou prendre la première traversée répartit le risque d’exercice. Enregistrer O5-M03.resolved séparément de .success, puis O5-M03.choice, les observations et les transferts réellement accomplis. Le partenaire se souvient de la coordination ; aucun compagnon permanent n’est recruté."
+    },
+    {
+     "id": "B",
+     "action": "Répartir les deux postes puis traverser le premier seulement après confirmation de prise.",
+     "consequence": "Appliquer seulement le résultat de cette action : Laisser le partenaire passer d’abord ou prendre la première traversée répartit le risque d’exercice. Enregistrer O5-M03.resolved séparément de .success, puis O5-M03.choice, les observations et les transferts réellement accomplis. Le partenaire se souvient de la coordination ; aucun compagnon permanent n’est recruté."
+    }
+   ]
+  },
+  "O5-M04": {
+   "title": "L’objet que l’on rend",
+   "participants": "Joueur ; Propriétaire de l’outil",
+   "situation": "Après un exercice, le joueur trouve un outil portant le signe d’une autre famille. Le marché permet de suivre les marques d’atelier, rencontrer la propriétaire et l’aider à retrouver le support où l’objet se fixe. Elle remercie sans promettre une dette infinie.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Propriétaire de l’outil",
+     "text": "Cette marque vient de mon établi. Je cherchais l’outil depuis le dernier exercice."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Propriétaire de l’outil",
+     "text": "L’objet est revenu dans mes mains. Ce service a la taille de ce que tu as fait."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Propriétaire de l’outil",
+     "text": "Je dois quitter l’étal. Le dépôt voisin peut recevoir le paquet jusqu’à mon retour."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Propriétaire de l’outil",
+     "text": "Vérifions ma remise réelle avant de dire que j’ai récupéré l’outil."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Je te rapporte ce que j’ai trouvé."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Propriétaire de l’outil",
+     "text": "Merci. Je reprendrai moi-même la recherche du support."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Je cherche aussi le support où il se fixe."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Propriétaire de l’outil",
+     "text": "Il portait la même torsion que cette attache."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Suivre les marques d’atelier et rendre directement l’outil à sa propriétaire ou à un dépôt convenu.",
+     "consequence": "Appliquer seulement le résultat de cette action : Rendre l’outil directement ou l’apporter avec son support retrouvé change le service réellement accompli. Enregistrer O5-M04.resolved séparément de .success, puis O5-M04.choice, les observations et les transferts réellement accomplis. Le prêt et le don sont distingués ; l’objet quitte l’inventaire quand il est rendu."
+    },
+    {
+     "id": "B",
+     "action": "Retrouver le support puis rendre l’ensemble effectivement récupéré à la propriétaire.",
+     "consequence": "Appliquer seulement le résultat de cette action : Rendre l’outil directement ou l’apporter avec son support retrouvé change le service réellement accompli. Enregistrer O5-M04.resolved séparément de .success, puis O5-M04.choice, les observations et les transferts réellement accomplis. Le prêt et le don sont distingués ; l’objet quitte l’inventaire quand il est rendu."
+    }
+   ]
+  },
+  "O5-M05": {
+   "title": "Une histoire de visiteurs",
+   "participants": "Joueur ; Conteur du foyer",
+   "situation": "Un conteur évoque des rencontres anciennes avec des espèces étrangères. Le joueur manipule des figurines de démonstration, compare tailles et outils puis choisit une question. Aucun personnage humain actuel n’est présent et aucune rencontre future n’est prophétisée.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Conteur du foyer",
+     "text": "Ces figurines viennent de récits de voyageurs. Certaines tailles ont changé avec ceux qui racontaient."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Conteur du foyer",
+     "text": "Tu as posé une question aux histoires, sans croire qu’elles nomment tout ce qui existe."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Conteur du foyer",
+     "text": "Cette figurine n’est pas identifiée avec certitude. Gardons-la parmi les récits incomplets."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Conteur du foyer",
+     "text": "Reprenons les outils réellement montrés, avant d’attribuer un nom au visage."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "Comment pouvaient-ils se comprendre ?"
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Conteur du foyer",
+     "text": "Parfois par un geste répété. Parfois ils ne se comprenaient pas."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Comment reconnaissaient-ils un adversaire ?"
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Conteur du foyer",
+     "text": "Ils regardaient ses armes et ses actes. Le récit pouvait encore se tromper."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Manipuler les figurines et interroger les moyens de communication situés, sans acquérir de langue étrangère automatiquement.",
+     "consequence": "Appliquer seulement le résultat de cette action : Demander comment communiquer ou comment reconnaître un adversaire ouvre deux explications situées. Enregistrer O5-M05.resolved séparément de .success, puis O5-M05.choice, les observations et les transferts réellement accomplis. L’enfant reçoit des récits locaux avec leurs incertitudes, pas un savoir universel sur tous les humains."
+    },
+    {
+     "id": "B",
+     "action": "Comparer outils et situations des figurines sans transformer un conte en règle universelle sur une espèce.",
+     "consequence": "Appliquer seulement le résultat de cette action : Demander comment communiquer ou comment reconnaître un adversaire ouvre deux explications situées. Enregistrer O5-M05.resolved séparément de .success, puis O5-M05.choice, les observations et les transferts réellement accomplis. L’enfant reçoit des récits locaux avec leurs incertitudes, pas un savoir universel sur tous les humains."
+    }
+   ]
+  },
+  "O5-M06": {
+   "title": "Le pas laissé libre",
+   "participants": "Joueur ; Ami de cohorte",
+   "situation": "Un ami de cohorte préfère rejoindre un autre groupe après une activité partagée. Le joueur l’accompagne jusqu’au croisement et récupère le matériel prêté. La scène laisse un temps de salut et la possibilité de proposer une rencontre future.",
+   "lines": [
+    {
+     "phase": "OUV",
+     "choice": "-",
+     "speaker": "Ami de cohorte",
+     "text": "Je rejoins l’autre groupe après le croisement. Voici le matériel que tu m’avais prêté."
+    },
+    {
+     "phase": "SUCCES",
+     "choice": "-",
+     "speaker": "Ami de cohorte",
+     "text": "Nous avons chacun notre passage. Je te salue avant de prendre le mien."
+    },
+    {
+     "phase": "ECHEC",
+     "choice": "-",
+     "speaker": "Ami de cohorte",
+     "text": "Notre rendez-vous n’a pas eu lieu. Je ne pouvais pas quitter mon groupe."
+    },
+    {
+     "phase": "REPRISE",
+     "choice": "-",
+     "speaker": "Ami de cohorte",
+     "text": "Nous pouvons choisir un autre moment si nos deux routes le permettent."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "A",
+     "speaker": "Joueur",
+     "text": "On peut se retrouver après le prochain exercice."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "A",
+     "speaker": "Ami de cohorte",
+     "text": "Je regarderai quand notre groupe revient."
+    },
+    {
+     "phase": "CHOIX",
+     "choice": "B",
+     "speaker": "Joueur",
+     "text": "Bonne route pour ton exercice."
+    },
+    {
+     "phase": "REPONSE",
+     "choice": "B",
+     "speaker": "Ami de cohorte",
+     "text": "À toi aussi. Garde la corde bien roulée."
+    }
+   ],
+   "choices": [
+    {
+     "id": "A",
+     "action": "Accompagner l’ami au croisement, récupérer le prêt et proposer un rendez-vous accepté et daté.",
+     "consequence": "Appliquer seulement le résultat de cette action : Proposer un rendez-vous ou simplement saluer établit une relation qui accepte la séparation. Enregistrer O5-M06.resolved séparément de .success, puis O5-M06.choice, les observations et les transferts réellement accomplis. Le départ de l’ami devient réel dans la cour ; sa liberté n’est pas présentée comme une trahison."
+    },
+    {
+     "id": "B",
+     "action": "Récupérer le matériel puis saluer sans promesse ni rendez-vous automatique.",
+     "consequence": "Appliquer seulement le résultat de cette action : Proposer un rendez-vous ou simplement saluer établit une relation qui accepte la séparation. Enregistrer O5-M06.resolved séparément de .success, puis O5-M06.choice, les observations et les transferts réellement accomplis. Le départ de l’ami devient réel dans la cour ; sa liberté n’est pas présentée comme une trahison."
+    }
+   ]
+  }
+ }
+}

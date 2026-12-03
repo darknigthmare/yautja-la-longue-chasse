@@ -7,8 +7,7 @@ import { build } from "esbuild";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = relative => readFileSync(root + relative, "utf8");
 
-// Verbatim extract of the campaign bible (branch claude/bible-de-campagne,
-// commit 723c97b): the bible is not part of this branch.
+// Historical snapshot from claude/bible-de-campagne at commit 723c97b.
 const FIXTURE = "tests/fixtures/bible-langue-yautja-723c97b.md";
 const extract = read(FIXTURE);
 
@@ -17,28 +16,62 @@ const bundle = build({
   bundle: true, format: "esm", platform: "node", target: "es2022", write: false, logLevel: "silent",
 }).then(result => import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64")));
 
-/** Rows of the "Extrait du vocabulaire canon à utiliser" table, as written. */
-function bibleTableRows(markdown) {
-  const start = markdown.indexOf("**Extrait du vocabulaire canon à utiliser :**");
-  assert.ok(start >= 0, "canon vocabulary table not found");
-  const lines = markdown.slice(start).split("\n");
-  const header = lines.findIndex(line => line.startsWith("| Mot | Sens | Usage dans le jeu |"));
+const legacyTitle = "**Extrait du vocabulaire canon à utiliser :**";
+const legacyHeader = "| Mot | Sens | Usage dans le jeu |";
+const archiveTitle = "#### Repères historiques du registre V147";
+const archiveHeader = "| Forme recensée | Sens attribué | Contexte prévu |";
+
+function linesAfterTitle(lines, title, nextHeading) {
+  const index = lines.indexOf(title);
+  assert.notEqual(index, -1, `section manquante : ${title}`);
+  const following = lines.slice(index + 1);
+  const end = following.findIndex(line => nextHeading.test(line));
+  return end === -1 ? following : following.slice(0, end);
+}
+
+function tableRows(lines, expectedHeader) {
+  const index = lines.findIndex(line => line.startsWith("|"));
+  assert.equal(lines[index], expectedHeader, "en-tête du tableau V147");
+  assert.equal(lines[index + 1], "| --- | --- | --- |", "séparateur du tableau V147");
   const rows = [];
-  for (const line of lines.slice(header + 2)) {
+  for (const line of lines.slice(index + 2)) {
     if (!line.startsWith("|")) break;
-    rows.push(line.slice(1, -1).split(" | ").map(cell => cell.trim()));
+    assert.ok(line.endsWith("|"), "ligne du tableau V147 incomplète");
+    const cells = line.slice(1, -1).split("|").map(cell => cell.trim());
+    assert.equal(cells.length, 3, "trois cellules par ligne V147");
+    rows.push(cells);
   }
   return rows;
 }
 
+function bibleTableRows(markdown) {
+  const lines = markdown.split(/\r?\n/);
+  return tableRows(linesAfterTitle(lines, legacyTitle, /^(?:#|\*\*)/), legacyHeader);
+}
+
 test("V147 the extract still matches the bible when the bible is available", t => {
-  const candidates = [process.env.YAUTJA_BIBLE_PATH, root + "docs/campagne/BIBLE_DE_CAMPAGNE.md"].filter(Boolean);
-  const bible = candidates.find(path => existsSync(path));
-  if (!bible) { t.skip("bible absente de cette extraction : définir YAUTJA_BIBLE_PATH"); return; }
-  const text = readFileSync(bible, "utf8");
-  for (const line of extract.split("\n").slice(1).filter(Boolean)) {
-    assert.ok(text.includes(line), `ligne absente de la bible : ${line.slice(0, 80)}`);
+  const override = process.env.YAUTJA_BIBLE_PATH;
+  const bible = override || root + "docs/campagne/BIBLE_DE_CAMPAGNE.md";
+  if (!override && !existsSync(bible)) {
+    t.skip("bible absente de cette extraction : définir YAUTJA_BIBLE_PATH");
+    return;
   }
+
+  const lines = readFileSync(bible, "utf8").split(/\r?\n/);
+  const language = linesAfterTitle(lines, "### Langue yautja", /^#{1,3}\s/);
+  const expected = bibleTableRows(extract);
+  assert.equal(expected.length, 14);
+
+  if (override && !language.includes(archiveTitle) && language.includes(legacyTitle)) {
+    const legacy = linesAfterTitle(language, legacyTitle, /^(?:#|\*\*)/);
+    assert.deepEqual(tableRows(legacy, legacyHeader), expected);
+    return;
+  }
+
+  const history = linesAfterTitle(language, archiveTitle, /^#{1,4}\s/);
+  const introduction = language.slice(0, language.indexOf(archiveTitle)).join("\n");
+  assert.match(introduction, /\[[^\]\n]+\]\(LANGUE_YAUTJA\.md\)/, "renvoi au registre de langue courant");
+  assert.deepEqual(tableRows(history, archiveHeader), expected);
 });
 
 test("V147 every table row is in the module word for word, in order, nothing added", async () => {

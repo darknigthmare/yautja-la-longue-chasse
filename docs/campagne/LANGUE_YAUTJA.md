@@ -16,4 +16,10 @@ Britton Watkins décrit la langue des films et ses distinctions d’adresse dans
 
 Les transcriptions de répliques restent entières. Les annotations classiques s’attachent à des notions précises. Une phrase inconnue reste en français. Dans le codex, l’archive V147 conserve le tableau de la Bible et ses usages de rédaction. Les noms d’auteur relèvent du registre des personnages et les signes visuels restent des éléments de décor. [Archive de glossaire](../../app/game/yautjaLanguageV147.ts) · [Noms du projet](NOMS_YAUTJA.md)
 
+## Deux entrées de l’archive à relire avant de les employer
+
+**Kaail.** Le feuillet de l’Alpha Predator nomme le Premier Chasseur et donne le sens de « rage ». Citer NECA pour ce nom et pour le souvenir de la révolte amengi. Le système stellaire du jeu en reprend le nom. Une traduction d’une nouvelle phrase en yautja de *Badlands* demanderait une autre source. [Notice et repères pour la réserve](culture-yautja/ALPHA_ET_AMENGI.md)
+
+**Cetanu.** L’ancienne archive associait le nom au Black Warrior. L’équivalence est lisible dans une présentation commerciale espagnole de *Partida de Caza*. L’édition, la scène ou le passage des romans qui confirmeraient l’étendue de cette association restent à identifier. Quand un personnage de notre clan évoque le sacrifice final, le français peut porter sa croyance sans lui prêter une traduction certaine. [Croyances, témoins et références](culture-yautja/RITES_ET_MEMOIRE.md)
+
 Vocabulaire français des institutions du clan : [Lexique lore Yautja](LEXIQUE_LORE_YAUTJA.md).

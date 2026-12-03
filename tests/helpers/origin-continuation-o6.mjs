@@ -7,6 +7,7 @@ export const continuation = qa.load('app/game/systems/originContinuationO6.ts');
 export const practice = qa.load('app/game/systems/originPracticeO6.ts');
 const endings = qa.load('app/game/systems/originEndingsV170.ts');
 const horizonRules = qa.load('app/game/systems/originHorizonsO6.ts');
+const companions = qa.load('app/game/systems/originCompanionsO6M27.ts');
 const { createHomeworldCheckpointV77 } = qa.load('app/game/systems/homeworldLocationV77.ts');
 const clan = qa.load('app/game/systems/clanChronicle.ts');
 const ceremony = qa.load('app/game/systems/eliteRecognitionV174.ts');
@@ -101,7 +102,16 @@ export function walkO6(save, target) {
   return { ...save, homeworldRegionV68: next };
 }
 
+/** V217 : O6-M27 joué avant les préparatifs de Saar (entrée « O6-M27 résolue »). */
+export function playCompanionsO6M27(save) {
+  if (companions.o6M28UnlockedV217(save.originV151)) return save;
+  let origin = save.originV151;
+  for (const step of companions.O6_M27_STEPS) origin = companions.o6M27StepV217(origin, step, true).state;
+  return { ...save, originV151: companions.o6M27ChooseV217(origin, 'A', true).state };
+}
+
 export function playHorizonSelectionsO6(save, recommendation = 'teaching') {
+  save = playCompanionsO6M27(save);
   const orders = [{ kind: 'listen' }, ...horizonRules.HORIZON_IDS_O6.map(horizon => ({ kind: 'prepare', horizon })),
     { kind: 'choose', horizon: recommendation }];
   for (const order of orders) {

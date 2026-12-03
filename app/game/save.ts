@@ -1,3 +1,4 @@
+import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
@@ -110,11 +111,14 @@ import { expeditionTrioReady, inspectExpeditionRoster } from "./systems/planetIn
 import { hasShipInsertionDebit, inspectShipInsertionEnergy } from "./systems/shipInsertionEnergy";
 import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipAppearance";
 import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
+import { normalizeClanLeaderV212 } from "./systems/clanLeaderV212";
+import { normalizeEndgameV213 } from "./systems/endgameV213";
+import { normalizeWildsV229 } from "./systems/homeworldWildsV229";
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
 import { mainMenuShipContextV81 } from "./systems/mainMenuModesV81";
-import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
+import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpConditionsV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
@@ -1501,6 +1505,9 @@ export function normalizeSave(value: unknown): SaveGame {
     }),
     ...(source.shipAppearance === undefined ? {} : { shipAppearance: normalizeShipAppearance(source.shipAppearance) }),
     ...(source.playerAnchorage === undefined ? {} : { playerAnchorage: normalizePlayerAnchorage(source.playerAnchorage) }),
+    ...(normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldWildsV229: normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) ? { endgameV213: normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) ? { clanLeaderV212: normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     codex: { unlockedEntryIds, scanCounts, discoveredEnemyIds },
     exploration: normalizeExplorationProgress(source.exploration),
     statistics: {
@@ -1589,6 +1596,7 @@ export function normalizeSave(value: unknown): SaveGame {
     homeworldRegionV68: normalizeHomeworldRegionV68(source.homeworldRegionV68),
     homeworldPassageV67: normalizeHomeworldPassageV67(source.homeworldPassageV67),
     gameReserveV66: normalizeGameReserveV66(source.gameReserveV66),
+    ...(isLastLooksLedger(source.lastLooks) ? { lastLooks: source.lastLooks } : {}),
     ...(source.reserveSurvey === undefined ? {} : {
       reserveSurvey: normalizeReserveSurvey(source.reserveSurvey, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -2145,6 +2153,8 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   }
   if (isRecord(value.gameReserveV66) && Number(value.gameReserveV66.version) > 6) return { save: null, failure: "future-version" };
   if (!gameReserveV66Supported(value.gameReserveV66) || value.gameReserveV66 && isRecord(value.prologue)) return { save: null, failure: "invalid-save" };
+  if (isRecord(value.lastLooks) && Number(value.lastLooks.version) > 1) return { save: null, failure: "future-version" };
+  if (value.lastLooks !== undefined && !isLastLooksLedger(value.lastLooks)) return { save: null, failure: "invalid-save" };
   if (isRecord(value.reserveSurvey) && Number(value.reserveSurvey.version) > 1) return { save: null, failure: "future-version" };
   if (value.reserveSurvey != null && !normalizeReserveSurvey(value.reserveSurvey, campaignOwner)) {
     return { save: null, failure: "invalid-save" };
@@ -2404,6 +2414,18 @@ function persistCampaign(
           !keepsHeritageLineageV152(previous.heritageV152, requested.heritageV152)) {
         return failed("save-conflict", previous);
       }
+      const previousVerdict = previous.warpEpochsV165?.cinderVerdict;
+      const requestedVerdict = requested.warpEpochsV165?.cinderVerdict;
+      const previousChapter = previous.warpEpochsV165?.cinderChapter ?? 0;
+      const requestedChapter = requested.warpEpochsV165?.cinderChapter ?? 0;
+      if ((previousVerdict && requestedVerdict !== previousVerdict) || requestedChapter < previousChapter) {
+        return failed("save-conflict", previous);
+      }
+      if ((previousVerdict !== requestedVerdict || requestedChapter > previousChapter) && (
+          previous.warpEpochsV165?.activeWarpTripId || warpConditionsV165(previous.warpEpochsV165 ?? null,
+            warpAccessContextFromSaveV165(previous, mainMenuShipContextV81(previous, storage))).length > 0)) {
+        return failed("save-conflict", previous);
+      }
       const previousWarp = previous.warpEpochsV165?.commonRouteR2;
       const nextWarp = requested.warpEpochsV165?.commonRouteR2;
       if (JSON.stringify(previousWarp ?? null) !== JSON.stringify(nextWarp ?? null) &&
@@ -2456,6 +2478,7 @@ function persistCampaign(
         if (!requestedEarth || !access?.allowed ||
             !earthOkavangoSuccessorV171(previousEarth, requestedEarth, access.fieldAdmission)) return failed("save-conflict", previous);
       }
+      if (!lastLooksSuccessor(previous.lastLooks, requested.lastLooks)) return failed("save-conflict", previous);
       if (!reserveSurveySuccessor(previous.reserveSurvey, requested.reserveSurvey, previous.createdAt)) {
         return failed("save-conflict", previous);
       }
