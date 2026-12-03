@@ -5238,16 +5238,33 @@
       "id": "L20_ART_FIDELITE",
       "titre": "Sprites manquants et références",
       "etat": "PARTIEL_MISSION",
-      "observation": "LotXX · Production artistique en cours. Cinq études d’équipement Ahab ont été générées dans un seul atlas natif à partir de références photographiques inspectées. Le premier audit de métrologie a conclu HOLD (run47080350751) ; aucune pièce n’est admise sur le rig. Les cinq autres pièces du lot initial ne sont pas produites. Le second audit reste en attente ; la présence d’une prévisualisation en lecture seule ne le remplace pas.",
-      "etatDeLivraison": "EN COURS · SECOND AUDIT EN ATTENTE",
-      "reste": "Produire les cinq autres pièces, reprendre les défauts du premier atlas, exécuter le second audit spécifique des références, de l’alpha, des cellules et de l’admission. Le raccord au rig, les autres références manquantes et la validation artistique humaine/canonique1:1 restent ouverts.",
+      "observation": "LotXX · Production artistique en cours. Cinq études d’équipement Ahab ont été générées dans un seul atlas natif à partir de références photographiques inspectées. Les deux audits de métrologie ont conclu HOLD : run47080350751 puis run47084091194. Aucune pièce n’est admise sur le rig. Les cinq autres pièces du lot initial ne sont pas produites. La consultation en lecture seule des études conserve ces refus et ne corrige pas les bords alpha restant à réparer.",
+      "etatDeLivraison": "EN COURS · DEUX AUDITS HOLD · RIG NON ADMIS",
+      "reste": "Produire les cinq autres pièces et reprendre les défauts documentés, dont les bords alpha restant en HOLD, avant une nouvelle admission artistique. Le raccord au rig, les autres références manquantes et la validation humaine/canonique1:1 restent ouverts.",
       "preuves": [
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5048a684368fd3f233650124ef5e9bfe50fd3f1e/app/game/hunterOfficialVariantsV181.ts",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/21f067b767fb754ad7153fd6c7cfb824e1f948db/app/game/data/hunterOfficialPartArtV215.json",
         "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/db2d3326edb59451803703e3cc0a5eb267095a78/outputs"
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/db2d3326edb59451803703e3cc0a5eb267095a78/outputs",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47084091194",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/692e2c8c90243ca494b8edab009399e15ace0305/outputs"
       ],
-      "preuvesLivraison": []
+      "preuvesLivraison": [],
+      "artProduction20261203": {
+        "generatedStudies": 5,
+        "nativeAtlases": 1,
+        "rigAdmitted": 0,
+        "remainingUngenerated": 5,
+        "readOnlyPreview": true,
+        "firstAudit": "HOLD",
+        "firstAuditRun": 47080350751,
+        "firstEvidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+        "secondAudit": "HOLD",
+        "secondAuditRun": 47084091194,
+        "secondEvidenceCommit": "692e2c8c90243ca494b8edab009399e15ace0305",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
     }
   ],
   "limites": [

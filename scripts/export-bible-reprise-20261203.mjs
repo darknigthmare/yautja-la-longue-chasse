@@ -130,7 +130,7 @@ export function qualifyBibleAddendum20261203({ inventory, lots, historical, qual
   });
   const limitations = " Aucun critère global de victoire native, appareil physique, multijoueur ou fidélité canonique 1:1 n’est déclaré terminé.";
   const technicalText = ids => "Qualification technique limitée : " + scopeFor(ids) + "." + limitations;
-  const artText = "Audit dédié des dix images, des références, de l’alpha et de l’admission absent de cette qualification de code ; génération/revue maintenues ouvertes.";
+  const artText = "Les études et audits artistiques gardent leur statut propre. Les quatorze contrôles de code n’accordent aucune admission au rig ; production et revue des pièces restent ouvertes.";
   const result = structuredClone(inventory);
   result.transverses = result.transverses.map(row => {
     if (oldIds.has(row.id)) return row;
@@ -166,7 +166,7 @@ export function qualifyBibleAddendum20261203({ inventory, lots, historical, qual
   const metadata = { sourceCommit, sourceAppTree, runURL: proof.runURL, runId: proof.runId, attempt: proof.attempt,
     status: "PASS_TECHNICAL_ONLY", scope: proof.scope,
     historicalMissionCounts: { RACCORDE: 67, PARTIEL_MISSION: 1 },
-    artQualificationStatus: "PENDING_DEDICATED_ART_AUDIT",
+    artQualificationStatus: "NOT_QUALIFIED_SEPARATE_ART_REVIEW",
     limits: Object.fromEntries(FLAGS.map(flag => [flag, false])) };
   if (result.reprise20261203 !== undefined) {
     // Preserve the composition snapshot explicitly; only the checked core above
@@ -176,7 +176,7 @@ export function qualifyBibleAddendum20261203({ inventory, lots, historical, qual
       ...result.reprise20261203,
       candidateStatus: "QUALIFIED_TECHNICAL_ONLY",
       sourceCommit, sourceAppTree, runURL: proof.runURL,
-      artQualificationStatus: "PENDING_DEDICATED_ART_AUDIT",
+      artQualificationStatus: "NOT_QUALIFIED_SEPARATE_ART_REVIEW",
     };
   }
   result.qualification20261203 = metadata;

@@ -251,12 +251,28 @@
           "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
           "sourceDetail": "Sprites d’accessoires · lot10",
           "criterion": "Relier chaque nouvelle pièce à une référence, un fichier et un état de production.",
-          "status": "EN COURS · SECOND AUDIT EN ATTENTE",
-          "result": "Cinq études Ahab générées dans un seul atlas ; premier audit HOLD (run47080350751), zéro admission au rig, cinq pièces restantes non produites. Second audit en attente. Lecture seule dans le banc ; aucune validation artistique humaine ou certification canonique1:1.",
+          "status": "EN COURS · DEUX AUDITS HOLD · RIG NON ADMIS",
+          "result": "Cinq études Ahab générées dans un seul atlas ; audits HOLD aux runs47080350751 et47084091194, zéro admission au rig, cinq pièces restantes non produites. Bords alpha restant à réparer. Consultation en lecture seule ; aucune validation artistique humaine ou certification canonique1:1.",
           "evidence": [
             "app/game/hunterOfficialVariantsV181.ts",
-            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751"
-          ]
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47084091194"
+          ],
+          "artProduction20261203": {
+            "generatedStudies": 5,
+            "nativeAtlases": 1,
+            "rigAdmitted": 0,
+            "remainingUngenerated": 5,
+            "readOnlyPreview": true,
+            "firstAudit": "HOLD",
+            "firstAuditRun": 47080350751,
+            "firstEvidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+            "secondAudit": "HOLD",
+            "secondAuditRun": 47084091194,
+            "secondEvidenceCommit": "692e2c8c90243ca494b8edab009399e15ace0305",
+            "humanArtValidated": false,
+            "canonCertified": false
+          }
         }
       ]
     }
@@ -336,12 +352,28 @@
       "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
       "sourceDetail": "Sprites manquants et références",
       "criterion": "Premier lot de dix pièces manquantes préparé avec références identifiées, provenance et admissibilité séparées.",
-      "status": "EN COURS · SECOND AUDIT EN ATTENTE",
-      "result": "Cinq études Ahab générées dans un seul atlas ; premier audit HOLD (run47080350751), zéro admission au rig, cinq pièces restantes non produites. Second audit en attente. Lecture seule dans le banc ; aucune validation artistique humaine ou certification canonique1:1.",
+      "status": "EN COURS · DEUX AUDITS HOLD · RIG NON ADMIS",
+      "result": "Cinq études Ahab générées dans un seul atlas ; audits HOLD aux runs47080350751 et47084091194, zéro admission au rig, cinq pièces restantes non produites. Bords alpha restant à réparer. Consultation en lecture seule ; aucune validation artistique humaine ou certification canonique1:1.",
       "evidence": [
         "app/game/hunterOfficialVariantsV181.ts",
-        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751"
-      ]
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47084091194"
+      ],
+      "artProduction20261203": {
+        "generatedStudies": 5,
+        "nativeAtlases": 1,
+        "rigAdmitted": 0,
+        "remainingUngenerated": 5,
+        "readOnlyPreview": true,
+        "firstAudit": "HOLD",
+        "firstAuditRun": 47080350751,
+        "firstEvidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+        "secondAudit": "HOLD",
+        "secondAuditRun": 47084091194,
+        "secondEvidenceCommit": "692e2c8c90243ca494b8edab009399e15ace0305",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
     }
   ]
 }

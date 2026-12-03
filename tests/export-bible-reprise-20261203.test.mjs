@@ -108,7 +108,7 @@ test("l’avenant lie les preuves pertinentes sans modifier les68missions, les a
   assert.equal(out.inventory.reprise20261203.sourceCommit, proof.sourceCommit);
   assert.equal(out.inventory.reprise20261203.sourceAppTree, proof.sourceAppTree);
   assert.equal(out.inventory.reprise20261203.runURL, proof.runURL);
-  assert.equal(out.inventory.reprise20261203.artQualificationStatus, "PENDING_DEDICATED_ART_AUDIT");
+  assert.equal(out.inventory.reprise20261203.artQualificationStatus, "NOT_QUALIFIED_SEPARATE_ART_REVIEW");
   assert.deepEqual(out.inventory.transverses.slice(0, historical.transverses.length), historical.transverses);
   assert.deepEqual(out.inventory.aventants, historical.aventants);
   assert.equal(out.inventory.missions.filter(row => row.etatSurMain === "PARTIEL_MISSION").length, 1);
