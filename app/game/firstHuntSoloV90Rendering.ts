@@ -1,3 +1,4 @@
+import { loadYouthNativeSupplementArt } from './youthNativeSupplementArt';
 import { TRIAD_SIGNALS } from "./triadRoleSignals";
 import { trainingYouthArtV214 } from './trainingActorArtV214';
 import type { TrainingArchetypeKeyV214 } from './trainingArchetypesV214';
@@ -7,18 +8,11 @@ import { getSpriteContact, drawActorContactShadow } from './spriteContact';
 import { SOLO_V90_POSTS, SOLO_V90_WORLD_WIDTH, SOLO_V92_EVASION, soloV90Objective, soloV90ObservationPostReady, soloV90CompanionTarget, soloV90AcceptedPlan, soloV90PartnerActivity, soloV90PartnerActivities, soloV90SupportIndex, soloV90RehearsalPending, SOLO_V90_ACTIVITY_TICKS, SOLO_V90_REHEARSAL, type SoloV90State } from './systems/firstHuntSoloV90';
 export const TRAINING_DRONE_V90 = '/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png';
 export async function loadTrainingArtV90(trainingKey?: TrainingArchetypeKeyV214): Promise<YouthArtBank> {
-  const bank = await loadYouthArt(trainingYouthArtV214(trainingKey)), images = new Map(bank.images);
-  await Promise.all([TEMPLE_MODULAR_ATLAS_V70.src, TRAINING_DRONE_V90].map(src => new Promise<void>((resolve, reject) => {
-    const image = new Image(); image.onload = () => { images.set(src, image); resolve(); };
-    image.onerror = () => reject(new Error('Image native de l’entraînement indisponible : ' + src)); image.src = src;
-  })));
-  await Promise.all(TRIAD_SIGNALS.map(({ src }) => new Promise<void>(resolve => {
-    const image = new Image();
-    image.onload = () => { images.set(src, image); resolve(); };
-    image.onerror = () => resolve();
-    image.src = src;
-  })));
-  return { ...bank, images };
+  const bank = await loadYouthArt(trainingYouthArtV214(trainingKey));
+  return loadYouthNativeSupplementArt(bank, [
+    { src: TEMPLE_MODULAR_ATLAS_V70.src, sourceWidth: TEMPLE_MODULAR_ATLAS_V70.sourceWidth, sourceHeight: TEMPLE_MODULAR_ATLAS_V70.sourceHeight },
+    { src: TRAINING_DRONE_V90 },
+  ], { optionalSources: TRIAD_SIGNALS.map(({ src }) => ({ src })) });
 }
 /** Portrait keeps native scale and shows the distant demonstration directly.
  * This changes framing only: no actor, physics, receipt or progress is moved. */

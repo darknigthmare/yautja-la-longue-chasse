@@ -6,116 +6,203 @@ import { chromium } from "playwright-core";
 import { createServer } from "vite";
 import { okavangoAdmissionV171, qa, saves } from "../tests/helpers/earth-okavango-fixture-v171.mjs";
 
-const output = resolve("outputs/qa-orbital-signals-v175");
+const output = resolve(process.env.QA_ORBITAL_OUTPUT ?? "outputs/qa-orbital-signals-v175");
 await mkdir(output, { recursive: true });
-const report = { commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
-  admission: "Les réducteurs M021/M023 préparent la coque. Tous les trajets et gestes orbitaux sont joués au navigateur.",
-  checks: [], errors: [], passed: false };
+const report = {
+  schema: "yautja.orbital-signals.browser.v2",
+  commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+  sourceAppTree: execFileSync("git", ["rev-parse", "HEAD:app"], { encoding: "utf8" }).trim(),
+  admission: "Les réducteurs M021/M023 préparent la coque. Tous les trajets et gestes orbitaux sont ensuite joués dans le vrai GameClient.",
+  scope: "Trois contextes Chromium : bureau et tactile émulé390/320. Aucun téléphone physique, combat spatial, abordage ou renouvellement à l’ellipse qualifié.",
+  checks: [], contexts: [], assetsRequested: [], httpErrors: [], requestFailures: [], abortedRequests: [], errors: [], passed: false, status: "PENDING",
+};
 const { GALAXY_NAVIGATION } = qa.load("app/game/galaxyNavigation.ts");
-const { orbitalSignalsInV175 } = qa.load("app/game/systems/orbitalSignalsV175.ts");
+const { GALAXY_SYSTEM_REGISTRY } = qa.load("app/game/galaxyRegistry.ts");
+const { orbitalSignalsInV175, ORBITAL_SIGNALS_V175 } = qa.load("app/game/systems/orbitalSignalsV175.ts");
+const { planSpaceRouteV159 } = qa.load("app/game/systems/spaceRoutesV159.ts");
 const storageKey = saves.SAVE_STORAGE_KEY;
+const port = Number(process.env.QA_ORBITAL_PORT ?? 4279);
 let server, browser;
 try {
+  assert.equal(ORBITAL_SIGNALS_V175.length, 14);
+  assert.equal(GALAXY_SYSTEM_REGISTRY.length, 12);
   server = await createServer({ configFile: resolve("desktop/vite.config.ts"),
-    server: { host: "127.0.0.1", port: 4279, strictPort: true } });
+    server: { host: "127.0.0.1", port, strictPort: true } });
   await server.listen();
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE, args: ["--no-sandbox"] });
-  const context = await browser.newContext({ viewport: { width: 1390, height: 980 }, reducedMotion: "reduce" });
-  await context.addInitScript(({ save, fleet, fleetKey, storageKey }) => {
-    if (sessionStorage.getItem("qaOrbitalV175")) return;
-    sessionStorage.setItem("qaOrbitalV175", "1");
-    localStorage.setItem(storageKey, JSON.stringify(save));
-    localStorage.setItem(fleetKey, JSON.stringify(fleet));
-  }, { ...okavangoAdmissionV171(), storageKey });
-  const page = await context.newPage();
-  await page.bringToFront();
-  page.setDefaultTimeout(35000);
-  page.on("pageerror", error => report.errors.push(error.message));
-  await page.goto("http://127.0.0.1:4279");
-  const deck = () => page.locator(".physical-deck-screen").filter({ visible: true });
-  const stage = () => page.locator("[data-galaxy-v10-level]");
-  const routes = () => page.locator("[data-space-routes-v159]");
-  const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey);
+  for (const viewport of [{ width: 1440, height: 980 }, { width: 390, height: 844 }, { width: 320, height: 844 }]) {
+    const mobile = viewport.width < 600;
+    const context = await browser.newContext({ viewport, hasTouch: mobile, isMobile: mobile, reducedMotion: "reduce" });
+    const trace = { viewport, touchEmulated: mobile, physicalTouchDevice: false, systems: [], gestures: 0, reloads: 0, captures: [], profilePreserved: false };
+    report.contexts.push(trace);
+    const fixture = okavangoAdmissionV171();
+    await context.addInitScript(({ save, fleet, fleetKey, storageKey }) => {
+      if (sessionStorage.getItem("qaOrbitalV175")) return;
+      sessionStorage.setItem("qaOrbitalV175", "1");
+      localStorage.setItem(storageKey, JSON.stringify(save));
+      localStorage.setItem(fleetKey, JSON.stringify(fleet));
+    }, { ...fixture, storageKey });
+    const page = await context.newPage();
+    page.setDefaultTimeout(45000);
+    page.on("pageerror", error => report.errors.push({ width: viewport.width, message: error.message }));
+    page.on("response", response => {
+      const url = new URL(response.url());
+      if (url.origin !== "http://127.0.0.1:" + port) return;
+      if (/\.(?:png|webp|jpe?g|svg|ogg|mp3|wav)$/i.test(url.pathname) && !report.assetsRequested.includes(url.pathname)) {
+        report.assetsRequested.push(url.pathname);
+      }
+      if (response.status() >= 400) report.httpErrors.push({ width: viewport.width, path: url.pathname, status: response.status() });
+    });
+    page.on("requestfailed", request => {
+      const error = request.failure()?.errorText ?? "unknown";
+      const entry = { width: viewport.width, path: new URL(request.url()).pathname, error };
+      // Reload cancels pending requests by design; keep those disclosed separately.
+      if (error === "net::ERR_ABORTED") report.abortedRequests.push(entry);
+      else report.requestFailures.push(entry);
+    });
+    await page.goto("http://127.0.0.1:" + port);
+    const deck = () => page.locator(".physical-deck-screen").filter({ visible: true });
+    const stage = () => page.locator("[data-galaxy-v10-level]");
+    const routes = () => page.locator("[data-space-routes-v159]");
+    const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey);
+    const receipt = id => page.locator('[data-orbital-receipt="' + id + '"]');
+    const marker = id => page.locator('[data-orbital-marker="' + id + '"]');
 
-  async function continueToMap() {
-    await page.locator("[data-campaign-menu]").waitFor({ timeout: 90000 });
-    const menu = page.locator('[data-menu-section="campaign"]');
-    if (await menu.isVisible()) await menu.click();
-    await page.locator('[data-menu-action="continue"]').click();
-    await deck().locator("[data-ship-interior]").waitFor({ timeout: 45000 });
-    const quick = deck().getByRole("button", { name: "Accès rapide aux installations", exact: true });
-    if (await quick.getAttribute("aria-expanded") !== "true") await quick.click();
-    const shortcuts = deck().locator("[data-ship-shortcuts]");
-    if (await shortcuts.getAttribute("open") === null) await shortcuts.locator("summary").click();
-    await shortcuts.locator('[data-ship-shortcut="galaxy-map"]').click();
-    await stage().waitFor();
-  }
-  async function selectDestination(name, nextLevel) {
-    await stage().locator(".galaxy-v10-node").filter({ has: page.getByText(name, { exact: true }) }).click();
-    await stage().locator(".galaxy-v10-travel-button").filter({ hasText: "Entrer dans la destination" }).click();
-    await page.locator('[data-galaxy-v10-level="' + nextLevel + '"]').waitFor();
-  }
-  async function openSystem(id) {
-    const sector = GALAXY_NAVIGATION.sectors.find(entry => entry.systems.some(system => system.id === id));
-    const system = sector.systems.find(entry => entry.id === id);
-    const level = await stage().getAttribute("data-galaxy-v10-level");
-    if (level === "system") await page.getByRole("button", { name: sector.name, exact: true }).click();
-    if (level === "galaxy") await selectDestination(sector.name, "sector");
-    await selectDestination(system.name, "system");
-  }
-  const receipt = id => page.locator('[data-orbital-receipt="' + id + '"]');
-  const marker = id => page.locator('[data-orbital-marker="' + id + '"]');
-  async function playStep(signal, step) {
-    const action = receipt(signal.id).locator('[data-orbital-order="' + signal.steps[step].order + '"]');
-    assert(await action.isDisabled(), "Le geste est refusé depuis le repère précédent.");
-    if (signal.id === "oseris-sonde" && step === 0) await marker(signal.id).click();
-    else await receipt(signal.id).locator("[data-orbital-course]").click();
-    assert(await stage().evaluate(element => element === document.activeElement), "Le pilote conserve le focus de la carte.");
-    await stage().locator('[data-flight-mode="manual"]').waitFor();
-    await page.waitForFunction(({ id, order }) =>
-      document.querySelector('[data-orbital-receipt="' + id + '"] [data-orbital-order="' + order + '"]')?.disabled === false,
-    { id: signal.id, order: signal.steps[step].order });
-    await action.click();
-    await page.locator('[data-orbital-receipt="' + signal.id + '"][data-orbital-progress="' + (step + 1) + '"]').waitFor();
-    const durable = (await read()).spaceRoutesV159.orbitalSignals.find(entry => entry.signalId === signal.id);
-    assert.equal(durable.observations.length, step + 1);
-    return durable;
-  }
-  await continueToMap();
-  await openSystem("system-oseris");
-  const [probe, distress] = orbitalSignalsInV175("system-oseris");
-  const first = await playStep(probe, 0);
-  await page.reload();
-  await continueToMap();
-  await openSystem("system-oseris");
-  assert.deepEqual((await read()).spaceRoutesV159.orbitalSignals[0], first);
-  await playStep(probe, 1);
-  await playStep(probe, 2);
-  await receipt(probe.id).getByText(probe.report, { exact: true }).waitFor();
-  assert.equal(await marker(probe.id).count(), 0);
-  report.checks.push("Sonde d’Oseris rejointe, relevé repris après rechargement et module ramené à bord.");
-  for (let i = 0; i < distress.steps.length; i += 1) await playStep(distress, i);
-  await page.getByRole("region", { name: "Signaux orbitaux" }).screenshot({ path: resolve(output, "01-releves-oseris.png") });
-  report.checks.push("Capsule d’Oseris guidée et position transmise depuis trois vrais repères de vol.");
+    async function continueToMap() {
+      await page.locator("[data-campaign-menu]").waitFor({ timeout: 90000 });
+      const menu = page.locator('[data-menu-section="campaign"]');
+      if (await menu.isVisible()) await menu.click();
+      await page.locator('[data-menu-action="continue"]').click();
+      await deck().locator("[data-ship-interior]").waitFor({ timeout: 45000 });
+      const quick = deck().getByRole("button", { name: "Accès rapide aux installations", exact: true });
+      if (await quick.getAttribute("aria-expanded") !== "true") await quick.click();
+      const shortcuts = deck().locator("[data-ship-shortcuts]");
+      if (await shortcuts.getAttribute("open") === null) await shortcuts.locator("summary").click();
+      await shortcuts.locator('[data-ship-shortcut="galaxy-map"]').click();
+      await stage().waitFor();
+    }
+    async function selectDestination(name, nextLevel) {
+      await stage().locator(".galaxy-v10-node").filter({ has: page.getByText(name, { exact: true }) }).click();
+      await stage().locator(".galaxy-v10-travel-button").filter({ hasText: "Entrer dans la destination" }).click();
+      await page.locator('[data-galaxy-v10-level="' + nextLevel + '"]').waitFor();
+    }
+    async function openSystem(id) {
+      const sector = GALAXY_NAVIGATION.sectors.find(entry => entry.systems.some(system => system.id === id));
+      assert.ok(sector, id);
+      const system = sector.systems.find(entry => entry.id === id);
+      if (await stage().getAttribute("data-galaxy-v10-level") !== "galaxy") {
+        await page.getByRole("button", { name: /^Vue galaxie/ }).click();
+        await page.locator('[data-galaxy-v10-level="galaxy"]').waitFor();
+      }
+      await selectDestination(sector.name, "sector");
+      await selectDestination(system.name, "system");
+    }
+    async function travelTo(systemId) {
+      const before = (await read()).spaceRoutesV159;
+      const origin = before?.currentSystemId ?? "system-oseris";
+      const plan = planSpaceRouteV159(origin, systemId);
+      assert.ok(plan, systemId);
+      for (const { route } of plan.segments) {
+        const row = routes().locator('[data-route-id="' + route.id + '"]');
+        await row.getByRole("button", { name: "Engager la route", exact: true }).click();
+        await page.locator('[data-space-routes-v159][data-location="route"]').waitFor();
+        for (let count = 0; count < 12 && (await read()).spaceRoutesV159.trip; count += 1) {
+          const incident = routes().locator('[data-incident-id] button[data-choice="0"]');
+          if (await incident.count()) await incident.click();
+          else await routes().getByRole("button", { name: /Parcourir l’étape suivante|Achever le trajet/ }).click();
+        }
+        assert.equal((await read()).spaceRoutesV159.trip, null, route.id);
+      }
+      assert.equal((await read()).spaceRoutesV159?.currentSystemId ?? "system-oseris", systemId);
+    }
+    async function inspectLayout(signal) {
+      const box = await receipt(signal.id).boundingBox();
+      assert.ok(box);
+      assert(box.x >= -1 && box.x + box.width <= viewport.width + 1, signal.id + ": le dossier tient dans la largeur du viewport.");
+      for (const button of await receipt(signal.id).locator("button").all()) {
+        const control = await button.boundingBox();
+        assert.ok(control);
+        assert(control.height >= 43, signal.id + ": commande tactile d’au moins44px.");
+        assert(control.x >= -1 && control.x + control.width <= viewport.width + 1, signal.id + ": commande entière visible horizontalement.");
+      }
+    }
+    async function playStep(signal, index) {
+      const action = receipt(signal.id).locator('[data-orbital-order="' + signal.steps[index].order + '"]');
+      assert(await action.isDisabled(), signal.id + ": geste impossible avant de rejoindre le repère.");
+      await inspectLayout(signal);
+      if (index === 0) await marker(signal.id).click();
+      else await receipt(signal.id).locator("[data-orbital-course]").click();
+      assert(await stage().evaluate(element => element === document.activeElement), "Le pilote conserve le focus de la carte.");
+      await stage().locator('[data-flight-mode="manual"]').waitFor();
+      await page.waitForFunction(({ id, order }) =>
+        document.querySelector('[data-orbital-receipt="' + id + '"] [data-orbital-order="' + order + '"]')?.disabled === false,
+      { id: signal.id, order: signal.steps[index].order });
+      await action.click();
+      await page.locator('[data-orbital-receipt="' + signal.id + '"][data-orbital-progress="' + (index + 1) + '"]').waitFor();
+      const durable = (await read()).spaceRoutesV159.orbitalSignals.find(entry => entry.signalId === signal.id);
+      assert.equal(durable.observations.length, index + 1);
+      assert.equal(durable.observations[index].order, signal.steps[index].order);
+      assert.equal(durable.shipId, fixture.fleet.selectedShipId);
+      trace.gestures += 1;
+      return durable;
+    }
+    async function reloadMap(systemId) {
+      const before = (await read()).spaceRoutesV159;
+      await page.reload();
+      trace.reloads += 1;
+      await continueToMap();
+      await openSystem(systemId);
+      assert.deepEqual((await read()).spaceRoutesV159, before);
+    }
 
-  const next = routes().locator('[data-route-id="route-oseris-nivalis"]');
-  await next.getByRole("button", { name: "Engager la route", exact: true }).click();
-  for (let index = 0; index < 10; index += 1) {
-    if ((await read()).spaceRoutesV159.currentSystemId === "system-nivalis") break;
-    const incident = routes().locator('[data-incident-id] button[data-choice="0"]');
-    if (await incident.count()) await incident.click();
-    else await routes().getByRole("button", { name: /Parcourir l’étape suivante|Achever le trajet/ }).click();
+    await continueToMap();
+    const profileBefore = (await read()).profile;
+    for (const system of GALAXY_SYSTEM_REGISTRY) {
+      const local = orbitalSignalsInV175(system.id);
+      const before = (await read()).spaceRoutesV159;
+      if ((before?.currentSystemId ?? "system-oseris") !== system.id) {
+        await openSystem(system.id);
+        assert.equal(await page.locator("[data-orbital-marker]").count(), 0, "Inspection distante sans geste de vol.");
+        await page.getByText("Rejoins ce système avec le registre des routes.", { exact: true }).waitFor();
+        assert.deepEqual((await read()).spaceRoutesV159, before, "Inspecter une carte distante n’écrit pas de rencontre.");
+      }
+      await travelTo(system.id);
+      await openSystem(system.id);
+      for (const signal of local) {
+        for (let index = 0; index < signal.steps.length; index += 1) {
+          const partial = await playStep(signal, index);
+          if (index === 0 && ["oseris-sonde", "cinder-forge-sonde"].includes(signal.id)) {
+            await reloadMap(system.id);
+            assert.deepEqual((await read()).spaceRoutesV159.orbitalSignals.find(entry => entry.signalId === signal.id), partial);
+          }
+        }
+        await receipt(signal.id).getByText(signal.report, { exact: true }).waitFor();
+        assert.equal(await marker(signal.id).count(), 0, "Le signal achevé ne laisse pas un marqueur réutilisable.");
+      }
+      trace.systems.push({ id: system.id, encounters: local.map(signal => signal.id) });
+      report.checks.push(viewport.width + "px: " + system.id + ", tous les gestes et rapports conservés.");
+      if (["system-oseris", "system-cinder", "system-tempest"].includes(system.id)) {
+        const filename = viewport.width + "-" + system.id + ".png";
+        await page.getByRole("region", { name: "Signaux orbitaux", exact: true }).screenshot({ path: resolve(output, filename) });
+        trace.captures.push(filename);
+      }
+    }
+    const final = (await read()).spaceRoutesV159;
+    assert.equal(final.orbitalSignals.length, 14);
+    assert(final.orbitalSignals.every(entry => entry.observations.length === 3));
+    assert.equal(trace.gestures, 42);
+    await reloadMap("system-tempest");
+    assert.deepEqual((await read()).profile, profileBefore, "Les relevés ne donnent ni rang ni récompense de campagne.");
+    trace.profilePreserved = true;
+    await context.close();
   }
-  await page.locator('[data-space-routes-v159][data-current-system="system-nivalis"]').waitFor();
-  await openSystem("system-nivalis");
-  const [winterProbe] = orbitalSignalsInV175("system-nivalis");
-  await playStep(winterProbe, 0);
-  await stage().screenshot({ path: resolve(output, "02-signal-nivalis.png") });
-  assert.equal((await read()).spaceRoutesV159.orbitalSignals.length, 3);
-  report.checks.push("Le trajet normal mène à Nivalis et expose sa propre sonde avec les rapports d’Oseris conservés.");
   assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.httpErrors, []);
+  assert.deepEqual(report.requestFailures, []);
   report.passed = true;
+  report.status = "PASS";
 } catch (error) {
+  report.status = "FAIL";
   report.error = error.stack;
   throw error;
 } finally {
