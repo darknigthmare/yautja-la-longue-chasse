@@ -1,6 +1,6 @@
 # Reprise de la Bible — 3 décembre 2026
 
-## Livraison intermédiaire PHASE E
+## Livraison intermédiaire PHASE E2
 
 Les deux Excel vérifiés, l’archive de leurs originaux et les preuves ci-dessous sont ajoutés à la branche de la PR252 pour revue. Le statut est **CORE_WORKBOOKS_QUALIFIED_CANONICAL_PENDING**. La PR reste un brouillon ; aucune fusion dans main ni publication de production n’est attestée ici.
 
@@ -13,7 +13,7 @@ Le [candidat C6](https://github.com/darknigthmare/yautja-la-longue-chasse/commit
 - [Compression](qualified/compression-result.json), [originaux](qualified/original-workbooks-receipt.json) et [résultat des classeurs](qualified/workbook-result.json) : preuves exactes de génération et de lecture des 5 + 6 feuilles.
 - [Entrées préparatoires](qualified/inputs/) : utiliser ces entrées et les dépendances verrouillées sur le commit source C6 avec `scripts/export-bible-reprise-20261203.mjs`, puis `--check`. Ne pas réexporter les JSON déjà qualifiés : l’exporteur n’est pas idempotent. Les builders historiques comparent les originaux ZIP_STORED, pas les copies DEFLATE.
 
-Les rapports conservés sont les octets originaux des sorties CI ; leurs chemins internes décrivent l’arborescence d’artefacts du run. L’[index de transport](qualified/proof-transport-index.json) préserve les identités des sorties C6 et les preuves restées dans Actions. Le [reçu d’intégration](delivery-integration-receipt.json) énumère les entrées ajoutées à PHASE E. Le contrôle XML ne constitue pas une ouverture dans Excel ou LibreOffice natif.
+Les rapports conservés sont les octets originaux des sorties CI ; leurs chemins internes décrivent l’arborescence d’artefacts du run. L’[index de transport](qualified/proof-transport-index.json) préserve les identités des sorties C6 et les preuves restées dans Actions. Le [reçu d’intégration](delivery-integration-receipt.json) énumère les entrées ajoutées à PHASE E2. Le contrôle XML ne constitue pas une ouverture dans Excel ou LibreOffice natif.
 
 ## Raccordements et recettes
 
@@ -25,7 +25,7 @@ Le fichier courant `docs/qa/current-integration-20261103/runtime-inputs.json` re
 
 Le générateur officiel a réellement produit sur C6 un candidat de **5 111 entrées**, 1 012 327 octets, Git calculé `8a1ad3d6543541dc4295259f013334ece5d7ae42`, SHA256 `471346d0225d0d53d58b72362594ffdae2e3d27fa84fd145b59b9007d4d9b1c4`. Son [reçu original](qualified/runtime-generator-receipt.json) est conservé ; les octets du candidat restent dans l’artefact C6 et ne sont pas copiés dans le canonical par cette phase.
 
-Il reste à persister ce candidat exact dans le package final, puis à exécuter la commande officielle inchangée `node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json` sur la source exacte de ce package. Aucun succès de cette future vérification n’est attribué à PHASE E. Les snapshots et certificats historiques restent inchangés.
+Il reste à persister ce candidat exact dans le package final, puis à exécuter la commande officielle inchangée `node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json` sur la source exacte de ce package. Aucun succès de cette future vérification n’est attribué à PHASE E2. Les snapshots et certificats historiques restent inchangés.
 
 ## Parcours et recettes réellement qualifiés
 
@@ -34,6 +34,12 @@ La page `/dev` contient les parcours de personnalisation, forge, guerre, orbite,
 La [recette guerre complémentaire](tail-war8-47152068048/qualification.json) a réussi 8 scénarios et 2 gardes sur sa propre source QA, avec le même arbre applicatif. Les fixtures d’admission et les limites sont décrites dans les preuves ; elles ne certifient pas une campagne complète.
 
 La [recette de raccords GameClient](tail-assets-47186692528/qualification.json) a réussi les 12 contrôles sur sa source QA `b24e49e64f904a98bede2e01b60a0d55152d05d0` : 186 ressources originales HEAD, 14 captures, aucune ressource manquante ni erreur page ou console. Son [reçu de référence](tail-assets-47186692528/report-reference.json) pointe le vrai rapport de 717 645 octets et l’artefact contenant rapport et captures ; le rapport complet n’est pas prétendu copié ici. Les deux sorties et le rechargement sont des parcours bornés avec admissions d’équipement déclarées.
+
+Les [recettes d’entraînement et de services du vaisseau](../../docs/qa/bible-tail-ship-training-20261203/qualification.json) réussissent respectivement **29/29**, **8/8** et **10/10** cas sur la source `4161e810ba6422b520a1e88e81a630c171ed62eb`. Le checkout prépare 61 feuilles natives supplémentaires avant Chromium : 63 fichiers sont matérialisés et contrôlés. Les recettes, les assertions et le délai d’attente natif de 15 secondes restent inchangés. Les JSON stdout originaux sont conservés ; [leur référence](../../docs/qa/bible-tail-ship-training-20261203/report-reference.json) précise que les rapports détaillés de ce run n’ont pas été archivés.
+
+La [recette originale du cycle de chasse](../../docs/qa/bible-tail-20261203/hunt-original-47209011706.confirmation.stdout.log) réussit **12/12** scénarios sur la source `225c2262a71601d43cf3387b537179f6bb40ab1a`, avec ses délais de 12 secondes, sans copie modifiée ni observateur. Elle vérifie 155 ressources natives et les parcours de récolte, extraction, stockage réel, refus puis récupération et atelier. Les [rapports et captures](../../docs/qa/bible-tail-20261203/hunt-original-47209011706.artifact-reference.json) restent liés à leur artefact exact.
+
+Le premier run `47192284890` garde son échec de délai et sa cause non déterminée. Un [diagnostic distinct](../../docs/qa/bible-tail-20261203/hunt-diagnostic-47207435575.artifact-reference.json) a également réussi ; sa récolte a duré 9 906 ms réelles pour 3,8 s simulées et n’a utilisé aucun budget supplémentaire. Il ne constitue pas une qualification de performance. Sa recette temporaire est conservée dans son commit source, en dehors de l’arbre livré.
 
 ## Points restant ouverts
 

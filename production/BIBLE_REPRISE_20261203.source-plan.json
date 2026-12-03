@@ -80,7 +80,8 @@
     "c6ReferenceViewportAndDevNativeBoarding": "e54d3b621e526c9b23513f456dfc7f69a9ce4027",
     "tailWarNavigation": "7550f835966a9d269388e6a39c432dc607e9fec8",
     "currentAssetCatalogueResolver": "de221c8c9327917024a0ca1f4ba4fad31f2ea0f4",
-    "currentAssetNativeSparseInputs": "b24e49e64f904a98bede2e01b60a0d55152d05d0"
+    "currentAssetNativeSparseInputs": "b24e49e64f904a98bede2e01b60a0d55152d05d0",
+    "shipNativeInputPreparation": "4161e810ba6422b520a1e88e81a630c171ed62eb"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -142,7 +143,7 @@
     "canonCertified": false,
     "windowsExecutableTested": false
   },
-  "scope": "Phase E publishes already qualified C6 workbooks, exact originals and selected original proofs on the draft feature branch, plus independently qualified QA-only fixes. The app tree remains unchanged. The committed current canonical still has 3083 entries; the exact 5111-entry C6 candidate is not yet committed at that path or checked on the final delivery source. Historical campaign partials and artistic/canonical/physical/full-victory limits stay open.",
+  "scope": "Phase E publishes already qualified C6 workbooks, exact originals and selected original proofs on the draft feature branch, plus independently qualified QA-only fixes. The app tree remains unchanged. The committed current canonical still has 3083 entries; the exact 5111-entry C6 candidate is not yet committed at that path or checked on the final delivery source. Historical campaign partials and artistic/canonical/physical/full-victory limits stay open. Phase E2 additionally preserves the actual Ship native/control/services confirmations and an unmodified original Hunt lifecycle confirmation on the same application tree. No original Hunt recipe, fixture or observed workflow changes.",
   "preflight": {
     "run": 47074803692,
     "sourceCommit": "1f220d8530a24fdec6d4a865193ffa5a74d31211",
@@ -467,14 +468,14 @@
     }
   },
   "deliveryPhase": {
-    "name": "PHASE_E",
+    "name": "PHASE_E2",
     "status": "CORE_WORKBOOKS_QUALIFIED_CANONICAL_PENDING",
     "targetBranch": "codex/bible-consolidation-20261203",
     "pullRequest": 252,
     "draft": true,
     "mainMerged": false,
     "productionDeploymentQualified": false,
-    "scope": "Publish exact already verified workbooks and proofs for review while canonical persistence and strict delivery-source snapshot verification remain pending."
+    "scope": "Publish exact qualified workbooks and source-pinned native follow-ups on the unchanged application; current canonical persistence and strict delivery-source verification remain pending."
   },
   "currentAssetsQualification": {
     "status": "PASS_INDEPENDENT_QA_SOURCE_SAME_APP",
@@ -498,5 +499,52 @@
     "receipt": "production/bible-reprise-20261203/tail-assets-47186692528/qualification.json",
     "reportReference": "production/bible-reprise-20261203/tail-assets-47186692528/report-reference.json",
     "scope": "Two separately seeded original GameClient outings and fresh-document reload with declared owned-equipment admissions. No official snapshot, complete campaign, physical-device or artistic/canonical qualification is inferred."
+  },
+  "nativeRecipeFollowups": {
+    "ship": {
+      "sourceCommit": "4161e810ba6422b520a1e88e81a630c171ed62eb",
+      "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+      "runId": 47204411716,
+      "status": "PASS",
+      "cases": {
+        "native": 29,
+        "controlled": 8,
+        "services": 10
+      },
+      "nativeReadyTimeoutMs": 15000,
+      "materializedFiles": 63,
+      "qualification": "docs/qa/bible-tail-ship-training-20261203/qualification.json",
+      "evidenceCommit": "ebc9d7e516e076d8811dd45f6b4e6265c122f220",
+      "scope": "Sparse preparation of 61 additional exact native Git leaves; original recipes/helper/assertions/timeout unchanged."
+    },
+    "huntOriginal": {
+      "sourceCommit": "225c2262a71601d43cf3387b537179f6bb40ab1a",
+      "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+      "runId": 47209011706,
+      "status": "PASS",
+      "cases": 12,
+      "nativeResources": 155,
+      "defaultWaitMs": 12000,
+      "observer": false,
+      "copiedRecipe": false,
+      "timeoutExtended": false,
+      "confirmation": "docs/qa/bible-tail-20261203/hunt-original-47209011706.confirmation.stdout.log",
+      "artifactReference": "docs/qa/bible-tail-20261203/hunt-original-47209011706.artifact-reference.json",
+      "evidenceCommit": "8ce80a1a9404ac44842ab7b875971f1ca1ef2be8",
+      "scope": "Original native synthetic fixture exercises finite harvest, extraction, actual storage refusal/recovery and workshop controls; not a full campaign or performance qualification."
+    },
+    "huntDiagnostic": {
+      "sourceCommit": "fbdbc63f451a5778128a4fdf4b821ed426b24c06",
+      "runId": 47207435575,
+      "status": "PASS_DIAGNOSTIC_ONLY",
+      "cases": 12,
+      "harvestWallMs": 9906,
+      "harvestSimulationSeconds": 3.8000000000001197,
+      "additionalBudgetUsed": false,
+      "originalDeadlineObserved": false,
+      "persistedStatus": "UNAVAILABLE_IN_OBSERVER",
+      "summary": "docs/qa/bible-tail-20261203/hunt-diagnostic-47207435575.stdout.log",
+      "scope": "Separate read-only observer experiment. The original source225 run47192284890 remains FAIL with cause unproven. The diagnostic recipe is not installed into the delivered source; immutable source is retained in its ancestry."
+    }
   }
 }
