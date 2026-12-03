@@ -34,7 +34,7 @@ if(process.argv.includes("--bundle-only")){
 
 async function runBrowser(){
   const checks=[],errors=[];
-  let browser,online=false;
+  let browser,page,online=false;
   const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Field controls QA</title><style>body{margin:0;background:#0d1f24;color:#eef6e9;font-family:system-ui}*{box-sizing:border-box}</style><link rel="stylesheet" href="/field.css"></head><body><div id="root"></div><script src="/field.js"></script></body></html>`;
   const server=createServer(async(req,res)=>{
     const path=new URL(req.url??"/","http://127.0.0.1").pathname;
@@ -54,7 +54,7 @@ async function runBrowser(){
       {executablePath:process.env.AUDIT_CHROME_EXECUTABLE,headless:true}:
       {channel:process.env.AUDIT_CHROME_CHANNEL||"chrome",headless:true});
     const context=await browser.newContext({locale:"fr-FR",viewport:{width:1280,height:850}});
-    const page=await context.newPage();page.setDefaultTimeout(30000);
+    page=await context.newPage();page.setDefaultTimeout(30000);
     page.on("pageerror",error=>errors.push(error.message));
     const origin=`http://127.0.0.1:${address.port}`;
     nativePublic.observe(page,origin);
@@ -63,12 +63,16 @@ async function runBrowser(){
     const ops=page.getByTestId("clan-operations-v115");
     const rts=page.getByTestId("war-rts-squads-v133");
     await ops.waitFor();await rts.waitFor();
-    await nativePublic.ready(page);
+    await readyMountedNativeArtwork(page);
 
     // Launch a real persisted infiltration via its normal preparation controls.
-    await ops.getByRole("button",{name:/^Infiltration et sabotage/}).click();
+    await ops.locator('[data-war-command="briefing"]').click();
     const briefing=page.getByRole("dialog",{name:"Préparer un mandat",exact:true});
     await briefing.waitFor({state:"visible"});
+    await briefing.locator('[data-war-briefing-step-button="mode"]').click();
+    await briefing.getByRole("button",{name:/^Infiltration et sabotage/}).click();
+    await briefing.locator('[data-war-hero-choice="grid"]').check();
+    await briefing.locator('[data-war-briefing-step-button="target"]').click();
     await briefing.getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(await lab.getAttribute("data-legal-target"));
     await briefing.locator('[data-war-briefing-step-button="teams"]').click();
     const teams=briefing.locator('[data-war-briefing-panel="teams"] input[type="checkbox"]');
@@ -169,12 +173,17 @@ async function runBrowser(){
     await rts.screenshot({path:resolve(out,"rts-controls-100-percent.png")});
     await ops.screenshot({path:resolve(out,"stealth-controls.png")});
     assert.deepEqual(errors,[]);
-    await nativePublic.ready(page);nativePublic.assertSuccessful();
-    await writeFile(resolve(out,"report.json"),JSON.stringify({status:"PASS",browserExecuted:true,nativePublic:nativePublic.evidence(),
-      artisticApproval:false,viewport:{width:1280,height:850},checks,errors},null,2)+"\n");
+    await readyMountedNativeArtwork(page);nativePublic.assertSuccessful();
+    const report={status:"PASS",browserExecuted:true,nativePublic:nativePublic.evidence(),
+      artworkPreparation:"All mounted source images, including lazy art in closed dialogs, are explicitly requested and decoded by this isolated QA fixture.",
+      artisticApproval:false,viewport:{width:1280,height:850},checks,errors};
+    await writeFile(resolve(out,"report.json"),JSON.stringify(report,null,2)+"\n");
+    console.log("CLAN_FIELD_BROWSER "+JSON.stringify(report));
   }catch(error){
-    await writeFile(resolve(out,"report.json"),JSON.stringify({status:"FAIL",checks,errors,
-      nativePublic:nativePublic.evidence(),error:error instanceof Error?error.message:String(error)},null,2)+"\n");
+    const report={status:"FAIL",checks,errors,nativePublic:nativePublic.evidence(),
+      mountedArtwork:await mountedArtworkState(page),error:error instanceof Error?error.message:String(error)};
+    await writeFile(resolve(out,"report.json"),JSON.stringify(report,null,2)+"\n");
+    console.log("CLAN_FIELD_BROWSER "+JSON.stringify(report));
     throw error;
   }finally{
     if(browser)await browser.close();
@@ -182,3 +191,22 @@ async function runBrowser(){
   }
 }
 function keyAndTick(tick){return {key,tick};}
+
+/** This standalone fixture eagerly requests and decodes every mounted original
+ * image, including lazy artwork inside closed native dialogs. Hidden artwork
+ * admission is a disclosed preload only, never a gameplay or fidelity result. */
+async function readyMountedNativeArtwork(page){
+  await page.evaluate(async()=>{
+    const images=[...document.images];
+    for(const image of images)image.loading="eager";
+    await Promise.all(images.map(image=>image.decode()));
+  });
+  await nativePublic.ready(page);
+}
+async function mountedArtworkState(page){
+  return await page?.evaluate(()=>[...document.images].map(image=>({
+    src:image.getAttribute("src"),currentSrc:image.currentSrc,loading:image.loading,
+    complete:image.complete,naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,
+    closedDialog:Boolean(image.closest("dialog:not([open])")),
+  }))).catch(()=>[])??[];
+}

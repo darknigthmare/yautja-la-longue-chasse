@@ -50,7 +50,20 @@
     "c3cOrbitalStationWrapping": "757a538a15921ff3d63f177863df1c9604c746f5",
     "c3cShipMotionAudit": "c697e6197ca81e954ba2b09208ce4e45d1df9908",
     "c3cPlanetFramingAudit": "55e026b871269c5df73e4dac445db3d2a3d55b9e",
-    "c3cMausoleumKeyboardBoundary": "61d31c08bd016e9672ad647959ccb91507950994"
+    "c3cMausoleumKeyboardBoundary": "61d31c08bd016e9672ad647959ccb91507950994",
+    "c4Clanfield": "2ddd50c0d4238e1f71dfbb4fd382518b7c9b7135",
+    "c4V136": "edbfae46e8700fae512aa99854c32224a0e4dfd0",
+    "c4Shipmotion": "23b958754c425144a317eb4726c3835fc34b2d97",
+    "c4ClanShip": "aac7e642d295f18061871262747d5270a890b416",
+    "c4Wolf": "b4c863878b6b0b0aeab73c8b2b6d93d7bd42ae6b",
+    "c4Spatial": "0eb60768a5ca9ea2c49b407950b5c2e498270b85",
+    "c4V94Fixture": "ce2f2d7c9c5cac6fa18d6dab5981503d9dbff126",
+    "c4DevJourneys": "a3b23d42f19da0a96fc904ae01c6727ef6c370ac",
+    "c4OrbitalPointer": "9c8a7499f8303b47200f4de63e46ad1657085cce",
+    "c4HistoricalOrigin": "0c86f460445144a10dbaf3faf0debd40650a5979",
+    "c4RegionalVM": "7ffce0f3d8d31fcaf60cc7760f8c832719719c06",
+    "c4CampaignVM": "91075f07b89c97e0013280f9cd601430f0c6f79a",
+    "c4HomeworldExpectations": "5638c9f7e3c6be2161d2c6cf95c5dcdd0b3d9f57"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -112,7 +125,7 @@
     "canonCertified": false,
     "windowsExecutableTested": false
   },
-  "scope": "C3c includes the exact C3b failure receipts and reviewed corrective code. Its actual app tree and tracked inputs require a new fourteen-group qualification and a newly generated official runtime snapshot. New upstream Bible supplements are documentary copies only; their gameplay, 258 source-projection decor absences, 357 dedicated equipment references and all human/canonical limits remain open.",
+  "scope": "C4 is an immutable corrective candidate awaiting fresh fourteen-group qualification and a genuinely regenerated official snapshot. Native map drawer pointer ownership is repaired; QA uses independent /dev contexts, native focus with Playwright's artificial override removed, complete literal scene/capsule inputs, preserved VM contracts and observed Homeworld expectations. Previous failures and exact receipts remain attributed to their original commits. All historical partial and art/physical/canonical limits remain open.",
   "preflight": {
     "run": 47074803692,
     "sourceCommit": "1f220d8530a24fdec6d4a865193ffa5a74d31211",
@@ -202,10 +215,31 @@
       "workbooks": "SKIPPED_NOT_QUALIFIED",
       "receipt": "production/bible-reprise-20261203/attempt-47104969663/attempt-summary.json",
       "scope": "Exact failed source retained; no success or generated workbook attributed to this attempt."
+    },
+    {
+      "sourceCommit": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
+      "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
+      "runId": 47112038437,
+      "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47112038437",
+      "status": "FAIL",
+      "corePassed": 12,
+      "coreFailed": [
+        "dev",
+        "orbital"
+      ],
+      "node": {
+        "tests": 967,
+        "passed": 967,
+        "failed": 0,
+        "skipped": 0
+      },
+      "workbooks": "SKIPPED_NOT_QUALIFIED",
+      "receipt": "production/bible-reprise-20261203/attempt-47112038437/attempt-summary.json",
+      "scope": "Actual previous source only. Warp and DLC PASS; Dev focus emulation and tactile drawer failed. No Excel output or later-source qualification."
     }
   ],
-  "candidate": "C3c",
-  "qualificationTemplateBlob": "c3a597b75db47b427ef9ff4fcdffecc85b6d7f9a",
+  "candidate": "C4",
+  "qualificationTemplateBlob": "43e19e0354aa2a7824d80688b9a98613f045516b",
   "arrivalReadability": {
     "historicalVisualEndMs": 62000,
     "finalHoldMs": 750,
@@ -229,7 +263,16 @@
       "status": "REJECTED_BEFORE_INSTALLATION",
       "reason": "Automatic approval review required removing the repository-write PR publisher."
     },
-    "workbookTransport": "Original qualified ZIP_STORED files remain unchanged. DEFLATED delivery copies require equality of every OOXML payload, entry name and CRC, plus a separate digest receipt; they are not relabeled as original container bytes."
+    "workbookTransport": "Original qualified ZIP_STORED files remain unchanged. DEFLATED delivery copies require equality of every OOXML payload, entry name and CRC, plus a separate digest receipt; they are not relabeled as original container bytes.",
+    "transport": {
+      "groups": 5,
+      "files": 33,
+      "maxFileBytes": 3145728,
+      "maxGroupRawBytes": 5242880,
+      "maxLogBytes": 7340032,
+      "maxAggregateRawBytes": 20971520,
+      "expandedPermission": false
+    }
   },
   "latestUpstreamDocumentaryReconciliation": {
     "sourcePR": 236,
@@ -244,5 +287,38 @@
       "identical": 2
     },
     "nativeQualificationTransferred": false
+  },
+  "targetedPreflight": {
+    "runId": 47126240423,
+    "sourceCommit": "2889f2c9d49dbf78a691f99032de81d63165c773",
+    "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
+    "tests": 75,
+    "passed": 75,
+    "failed": 0,
+    "skipped": 0,
+    "inputs": {
+      "files": 1219,
+      "bytes": 1170161908,
+      "historicalPinsRewritten": false
+    },
+    "nativeHeadlessFocus": "PASS_CHROME_158.0.8127.36",
+    "receipt": "production/bible-reprise-20261203/targeted-vm-focus-20261203.json",
+    "scope": "Exact seven source blobs and app of the independent preflight; C4 remains pending its own complete qualification."
+  },
+  "homeworldMetrology": {
+    "runId": 47121213812,
+    "auditCommit": "ca3b66e68dd5eee380ce3cba720f067ff01a405e",
+    "applicationBaseline": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
+    "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
+    "receipt": "docs/qa/homeworld-metrology-20261203.json",
+    "gitBlob": "51e474c857dae05ba83ccc1be6d5010cac16e30a",
+    "faces": {
+      "withoutMausoleumJoints": 156,
+      "withMausoleumJoints": 154,
+      "additionalTrueEdges": 2
+    },
+    "nativeCargoTicks": 1421,
+    "soleCausalPlacement": "exterior-v76-047",
+    "scope": "Read-only source-pinned model audit. PR238 retains two real short edges and its supported visible bench changes the valid carry detour. Tests follow these observed authored data; no application geometry or historical certificate changes."
   }
 }
