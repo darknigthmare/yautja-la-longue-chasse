@@ -44,3 +44,5 @@ Ces terrains sont des adaptations des lieux écrits dans le jeu, sans nouvelle
 affirmation canonique. Les chasses natives étendues en six secteurs, la chasse
 aérienne complète et les assets nouveaux gardent leur suivi ; ce lot ne les clôt
 pas et ne crée aucun binaire ou personnage.
+
+La recette `node scripts/qa-warp-replay-contracts-20261203.mjs` ouvre le vrai panneau Warp dans une fixture isolée. Elle prépare les prérequis par le constructeur du banc puis joue les vrais réducteurs de reconnaissance et de duel. Les six contrats sont ensuite joués dans le navigateur, au clavier en 1440 px et en contextes tactiles émulés 390/320 px, avec refus d’écriture, reprise du checkpoint et relecture du rapport. Elle utilise `AUDIT_CHROME_EXECUTABLE` ou `CHROMIUM_EXECUTABLE` et écrit sous `outputs/qa-warp-replay-contracts-20261203`. Cette recette est ajoutée pour la qualification du candidat commun ; elle n’a pas été exécutée dans l’environnement local indisponible.
