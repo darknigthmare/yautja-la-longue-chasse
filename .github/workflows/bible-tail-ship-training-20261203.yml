@@ -1,0 +1,178 @@
+name: Bible tail — native ship training input qualification
+
+on:
+  push:
+    branches: [codex/bible-tail-qualification-20261203]
+    paths:
+      - '.github/workflows/bible-tail-ship-training-20261203.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bible-tail-ship-inputs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ship-inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      AUDIT_CHROME_CHANNEL: chrome
+      SHIP_TRAINING_SOURCE_COMMIT: '4161e810ba6422b520a1e88e81a630c171ed62eb'
+      SHIP_INPUT_BASELINE: '225c2262a71601d43cf3387b537179f6bb40ab1a'
+      SHIP_EXPECTED_APP: 'b288ee4d1a5a518a14051cedd24914e10f027866'
+      SHIP_EXPECTED_WORKFLOW: 'eacdb3963d59eae7032e192c33b8da598f514e9d'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4161e810ba6422b520a1e88e81a630c171ed62eb'
+          persist-credentials: false
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /public/**/manifest.json
+            /public/game/interface/v200/frame.webp
+            /public/game/interface/v200/drawer.webp
+      - name: Verify source and hydrate only the exact component workflow inputs
+        id: inputs
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync, existsSync, mkdirSync, writeFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          assert.equal(git('rev-parse','HEAD'),process.env.SHIP_TRAINING_SOURCE_COMMIT);
+          assert.equal(git('rev-parse','HEAD^'),process.env.SHIP_INPUT_BASELINE);
+          assert.equal(git('rev-parse','HEAD:app'),process.env.SHIP_EXPECTED_APP);
+          assert.equal(git('rev-parse','HEAD:public'),'9b24ab675a04095ea66800b4bbc93ca5988a3fa5');
+          assert.equal(git('rev-parse','HEAD:.github/workflows/ship-training-v94.yml'),process.env.SHIP_EXPECTED_WORKFLOW);
+          const sourceWorkflow=git('show','HEAD:.github/workflows/ship-training-v94.yml');
+          const paths=[...sourceWorkflow.matchAll(/^ {12}(\/public\/game\/[A-Za-z0-9._/-]+)\s*$/gm)].map(match=>match[1].slice(1));
+          assert.equal(paths.length,63);
+          assert.equal(new Set(paths).size,63);
+          for(const path of paths)assert.ok(path.split('/').every(part=>part&&part!=='.'&&part!=='..'));
+          assert.ok(paths.includes('public/game/interface/v200/frame.webp'));
+          assert.ok(paths.includes('public/game/interface/v200/drawer.webp'));
+          execFileSync('git',['sparse-checkout','add','--stdin'],{input:paths.map(path=>'/'+path).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
+          const materialized=[];
+          for(const path of paths){
+           assert.ok(existsSync(path),'Declared sparse input must be present: '+path);
+           const pin=git('ls-tree','HEAD','--',path);
+           const match=/^100644 blob ([a-f0-9]{40})\t(.+)$/.exec(pin);
+           assert.ok(match&&match[2]===path,'Exact input must be a regular Git file');
+           const bytes=readFileSync(path);
+           assert.equal(git('hash-object','--',path),match[1]);
+           materialized.push({path,bytes:bytes.length,gitBlob:match[1],sha256:createHash('sha256').update(bytes).digest('hex')});
+          }
+          const pins={
+           'scripts/qa-ship-training-browser-v94.mjs':'653213e857bd4e1ca2590bbbec7e9ee32bca15ee',
+           'scripts/qa-controlled-training-browser-v94.mjs':'d4197791c79e67fd2eac7185a720137ea9fdb71e',
+           'scripts/qa-ship-services-browser-v94.mjs':'ac1ee49eeaa2e0b05df3a911f11ecd46358d5634',
+           'scripts/qa-native-public-server-v94-20261203.mjs':'56d86b8deabdc9072ef7065d039c97d84c607e6f'
+          };
+          for(const [path,pin]of Object.entries(pins))assert.equal(git('rev-parse','HEAD:'+path),pin);
+          assert.ok(readFileSync('scripts/qa-native-public-server-v94-20261203.mjs','utf8').includes('timeout: 15000'));
+          git('diff','--exit-code','HEAD','--');
+          assert.equal(git('status','--porcelain=v1','--untracked-files=no'),'');
+          mkdirSync('outputs/qa-tail-ship-training-20261203',{recursive:true});
+          const identity={schema:'yautja.bible-tail-ship-inputs-source.v1',sourceCommit:git('rev-parse','HEAD'),sourceAppTree:git('rev-parse','HEAD:app'),baseline:process.env.SHIP_INPUT_BASELINE,qualifiedProductSource:'3b195c107905765c573dc6a901ba4aaa2eda3c8a',sourceWorkflowGitBlob:process.env.SHIP_EXPECTED_WORKFLOW,qualificationWorkflowCommit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,runAttempt:Number(process.env.GITHUB_RUN_ATTEMPT),sourceWorkflowPublicFiles:63,addedObservedPublicFiles:61,materializedBytes:materialized.reduce((sum,row)=>sum+row.bytes,0),nativeReadyTimeoutMs:15000,originalRecipePins:pins,trackedCleanBefore:true,scope:'Exact fixture input hydration only; original 29/8/10 native scenarios, no campaign or physical-device qualification'};
+          writeFileSync('outputs/qa-tail-ship-training-20261203/source.json',JSON.stringify(identity,null,2)+'\n');
+          writeFileSync('outputs/qa-tail-ship-training-20261203/materialized.json',JSON.stringify(materialized,null,2)+'\n');
+          console.log('SHIP_TRAINING_SOURCE '+JSON.stringify(identity));
+          NODE
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install locked dependencies without lifecycle scripts
+        id: dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the exact Git resource server and its rejection paths
+        id: server
+        run: node --test tests/qa-native-public-server-v94-20261203.test.mjs
+      - name: Play unchanged native-training recipe
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.inputs.outcome == 'success' }}
+        run: |
+          set +e
+          node scripts/qa-ship-training-browser-v94.mjs > "$RUNNER_TEMP/tail-native-training.log" 2>&1
+          ship_recipe_exit=$?
+          printf '%s\n' "$ship_recipe_exit" > outputs/qa-tail-ship-training-20261203/native-training.exit-code
+          printf 'SHIP_TRAINING_RECIPE_EXIT {"recipe":"native-training","exitCode":%s}\n' "$ship_recipe_exit"
+          exit "$ship_recipe_exit"
+      - name: Play unchanged controlled-training recipe
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.inputs.outcome == 'success' }}
+        run: |
+          set +e
+          node scripts/qa-controlled-training-browser-v94.mjs > "$RUNNER_TEMP/tail-controlled-training.log" 2>&1
+          ship_recipe_exit=$?
+          printf '%s\n' "$ship_recipe_exit" > outputs/qa-tail-ship-training-20261203/controlled-training.exit-code
+          printf 'SHIP_TRAINING_RECIPE_EXIT {"recipe":"controlled-training","exitCode":%s}\n' "$ship_recipe_exit"
+          exit "$ship_recipe_exit"
+      - name: Play unchanged ship-services recipe
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.inputs.outcome == 'success' }}
+        run: |
+          set +e
+          node scripts/qa-ship-services-browser-v94.mjs > "$RUNNER_TEMP/tail-ship-services.log" 2>&1
+          ship_recipe_exit=$?
+          printf '%s\n' "$ship_recipe_exit" > outputs/qa-tail-ship-training-20261203/ship-services.exit-code
+          printf 'SHIP_TRAINING_RECIPE_EXIT {"recipe":"ship-services","exitCode":%s}\n' "$ship_recipe_exit"
+          exit "$ship_recipe_exit"
+      - name: Require all original cases and unchanged source before qualifying
+        if: always()
+        env:
+          SHIP_INPUTS_OUTCOME: ${{ steps.inputs.outcome }}
+          SHIP_DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          SHIP_SERVER_OUTCOME: ${{ steps.server.outcome }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync,existsSync,writeFileSync,mkdirSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const out='outputs/qa-tail-ship-training-20261203/';
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+          const cases=[
+           {recipe:'native-training',report:'outputs/qa-audit-v94/ship-training-browser.json',expected:29,exit:'native-training.exit-code'},
+           {recipe:'controlled-training',report:'outputs/qa-v94/controlled-training.json',expected:8,exit:'controlled-training.exit-code'},
+           {recipe:'ship-services',report:'outputs/qa-v94/ship-services.json',expected:10,exit:'ship-services.exit-code'}
+          ];
+          let identity=null,materialized=[],trackedClean=false,sourceExact=false;
+          try{identity=JSON.parse(readFileSync(out+'source.json','utf8'));materialized=JSON.parse(readFileSync(out+'materialized.json','utf8'));}catch{}
+          const materializedByPath=new Map(materialized.map(row=>[row.path,row]));
+          const recipes=cases.map(test=>{
+           let report=null,exitCode=null;
+           try{report=JSON.parse(readFileSync(test.report,'utf8'));}catch{}
+           try{exitCode=Number(readFileSync(out+test.exit,'utf8').trim());}catch{}
+           const rows=Array.isArray(report?.results)?report.results:[];
+           const assets=Array.isArray(report?.nativePublic?.assets)?report.nativePublic.assets:[];
+           const failures=rows.filter(row=>row.status!=='PASS').map(row=>({name:String(row.name),status:String(row.status)}));
+           const resourcePinsMatch=assets.length>0&&assets.every(asset=>{
+            const pin=materializedByPath.get(asset.path);
+            return pin&&existsSync(asset.path)&&asset.mode==='100644'&&asset.gitBlob===pin.gitBlob&&asset.bytes===pin.bytes&&asset.sha256===pin.sha256;
+           });
+           const errorCount=Array.isArray(report?.errors)?report.errors.length:null;
+           const serverErrorCount=Array.isArray(report?.nativePublic?.serverErrors)?report.nativePublic.serverErrors.length:null;
+           const httpErrorCount=Array.isArray(report?.nativePublic?.httpErrors)?report.nativePublic.httpErrors.length:null;
+           const pass=exitCode===0&&rows.length===test.expected&&failures.length===0&&errorCount===0&&serverErrorCount===0&&httpErrorCount===0&&resourcePinsMatch&&report.nativePublic.sourceCommit===process.env.SHIP_TRAINING_SOURCE_COMMIT;
+           return {recipe:test.recipe,status:pass?'PASS':'FAIL',expectedCases:test.expected,actualCases:rows.length,passedCases:rows.filter(row=>row.status==='PASS').length,exitCode,errorCount,serverErrorCount,httpErrorCount,actualNativeResources:assets.length,resourcePinsMatch,failures};
+          });
+          try{
+           git('diff','--exit-code','HEAD','--');
+           trackedClean=git('status','--porcelain=v1','--untracked-files=no')==='';
+           sourceExact=git('rev-parse','HEAD')===process.env.SHIP_TRAINING_SOURCE_COMMIT&&git('rev-parse','HEAD:app')===process.env.SHIP_EXPECTED_APP&&git('rev-parse','HEAD:.github/workflows/ship-training-v94.yml')===process.env.SHIP_EXPECTED_WORKFLOW;
+          }catch{}
+          const prerequisiteOutcomes={inputs:process.env.SHIP_INPUTS_OUTCOME,dependencies:process.env.SHIP_DEPENDENCIES_OUTCOME,server:process.env.SHIP_SERVER_OUTCOME};
+          const prerequisitesPassed=Object.values(prerequisiteOutcomes).every(outcome=>outcome==='success');
+          const passed=prerequisitesPassed&&Boolean(identity)&&materialized.length===63&&trackedClean&&sourceExact&&recipes.every(recipe=>recipe.status==='PASS');
+          const result={schema:'yautja.bible-tail-ship-inputs-qualification.v1',status:passed?'PASS':'FAIL',sourceCommit:process.env.SHIP_TRAINING_SOURCE_COMMIT,sourceAppTree:process.env.SHIP_EXPECTED_APP,sourceWorkflowGitBlob:process.env.SHIP_EXPECTED_WORKFLOW,qualificationWorkflowCommit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,runAttempt:Number(process.env.GITHUB_RUN_ATTEMPT),prerequisiteOutcomes,nativeReadyTimeoutMs:15000,materializedFiles:materialized.length,trackedCleanAfter:trackedClean,sourceExact,recipes,scope:'Original public synthetic fixture scenarios with native resources; no canonical inventory check or application change'};
+          mkdirSync(out,{recursive:true});
+          writeFileSync(out+'qualification.json',JSON.stringify(result,null,2)+'\n');
+          console.log('SHIP_TRAINING_QUALIFICATION '+JSON.stringify(result));
+          if(!passed)process.exitCode=1;
+          NODE
