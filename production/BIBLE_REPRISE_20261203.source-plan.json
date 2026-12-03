@@ -1,0 +1,51 @@
+{
+  "schema": "yautja.bible-reprise.source-plan.v1",
+  "date": "2026-12-03",
+  "baseline": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "status": "SOURCE_COMPOSED_PENDING_EXECUTION",
+  "components": {
+    "customizationAndBible": "c5396751a8643f8acc9d76e39351451381928bc1",
+    "warp": "e58dc890e530f585b3c1e9b3fc7e8b95021f3bb9",
+    "orbital": "033bebcdfcc62621225332f52f84c87ddece3cb8",
+    "nativeArtLoaders": "328612560ad1ad69b1cb959d7dd4760e875b8589",
+    "devBase": "cdc302a8fa94158cfe261e33c755b2c6d87413ed",
+    "devExtensions": "bd8117507c10de661bd68d40385a3c2e2f17e15e",
+    "dlc": "c3a16e4d85451e2722c9865f9c915e3367a59709",
+    "nativeInputFixes": "87f93884d03c76738c6c13dc319e9f807114e7bf",
+    "tracking": "9c67e8972617b048abb214cfbc8d779f5abdd31d",
+    "exporter": "ba2e23171e65758a25bb88aabd916b1758bb4ba2"
+  },
+  "resolutions": {
+    "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
+    "nativeRenderers": "Main and common ancestor are byte-identical; preserve V214 renderers and apply bounded native decoder from328.",
+    "mausoleum": "DLC adapter plus the V213 Tracker artwork and composed Prey instructions.",
+    "historicalWorkbook": "Restore the main20261127 XLSX unchanged; new20261203 workbook generated from the exact qualified source."
+  },
+  "art": {
+    "references": [
+      {
+        "run": 47067312767,
+        "evidenceCommit": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
+        "decoded": 10
+      },
+      {
+        "run": 47068595852,
+        "evidenceCommit": "d2ca0b586348d2e7a6833664280c8f17c14571ec",
+        "decoded": 9
+      }
+    ],
+    "scope": "Photographs of NECA figures, including attributed republications. Image decoding does not certify identity, hidden geometry, canon or runtime admission.",
+    "generatedBatch": "PENDING_VISUAL_AND_ALPHA_REVIEW"
+  },
+  "limits": {
+    "historicalCampaignMissions": 68,
+    "historicalPartialMissions": 1,
+    "nativeFullVictoryQualified": false,
+    "remoteMultiplayerQualified": false,
+    "physicalControllerQualified": false,
+    "humanArtValidated": false,
+    "canonCertified": false,
+    "windowsExecutableTested": false
+  },
+  "scope": "Code and assets are composed on an isolated branch; no prior successful run is inherited as qualification of this new application."
+}

@@ -3,7 +3,7 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
   {
@@ -21,6 +21,27 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
       "Change de système puis reviens relire ton journal. Ouvre un service pour suspendre le vol ; recommencer crée un carnet vierge sans toucher à ta campagne."],
   },
   {
+    id: "dev-space-boarding", category: "exercises", kind: "exercise", exercise: "space-boarding",
+    label: "Abordage · Objectif et retour au sas",
+    description: "La vraie coursive du vaisseau abordé, avec gardes, camouflage et ordres limités. La rencontre est préparée pour cet essai.",
+    walkthrough: ["Choisis la capsule ou les relevés de passerelle. Change de pont, observe les gardes et récupère l’objectif.",
+      "Reviens au sas pour obtenir l’issue jouée. Ouvre un service pour suspendre les commandes ; recommencer crée un nouvel abordage sans récompense de campagne."],
+  },
+  {
+    id: "dev-origin-companions", category: "exercises", kind: "exercise", exercise: "origin-companions",
+    label: "O6 · Les compagnons à leurs places",
+    description: "Yena et Tov dans la scène native de leur atelier. La voie O6 et le rang Elite sont préparés ; les accords restent à jouer.",
+    walkthrough: ["Accompagne Yena et Tov, puis propose une contribution ponctuelle ou une place volontaire dans un projet futur.",
+      "Lis le choix, l’issue et le déverrouillage des préparatifs de Saar. Recommence pour comparer une issue partielle, sans imposer de compagnon à ta campagne."],
+  },
+  {
+    id: "dev-homeworld-open", category: "exercises", kind: "exercise", exercise: "open-world",
+    label: "Monde natal · Traversée libre des dix régions",
+    description: "La vraie carte de conduite, à pied, en skimmer ou sur une monture mise à disposition dans l’essai.",
+    walkthrough: ["Pars des Forges, pilote sur les routes et inspecte les régions. Les commandes du terrain restent les mêmes que dans le jeu.",
+      "Franchis une porte ou rentre à la capitale pour lire le relevé natif : distance, énergie, état et lieux découverts. Un service suspend la sortie ; recommencer remet le trajet à zéro."],
+  },
+  {
     id: "dev-isles-world", category: "exercises", kind: "isles",
     label: "The Isles · Carte, transports et trophées",
     description: "Lance l’archipel ou Verdant dans une session temporaire. La graine de départ reste la même à chaque reprise de cet essai.",
@@ -28,9 +49,9 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-vehicles", category: "exercises", kind: "exercise", exercise: "mobility",
-    label: "Véhicules · formation et achat",
-    description: "Le vrai garage des convois. Une réserve de 500 marques et un permis de test permettent de prendre le prêt ou d’acheter la moto du clan.",
-    walkthrough: ["Essaie un prêt et rends le véhicule au sas.", "Achète la moto, prends une sortie et vérifie le compteur de distance ainsi que l’état au retour."],
+    label: "Véhicules · apprentissage et échange",
+    description: "Le vrai hangar des convois. Une réserve de 500 marques et une marque de pilote de test permettent de recevoir l’engin d’apprentissage ou d’obtenir le glisseur du clan.",
+    walkthrough: ["Essaie l’engin d’apprentissage confié par le clan et rends-le au sas.", "Obtiens le glisseur du clan, prends une sortie et vérifie le compteur de distance ainsi que l’état au retour."],
   },
   {
     id: "dev-mounts", category: "exercises", kind: "exercise", exercise: "mobility",
@@ -61,8 +82,8 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-trophy-hall", category: "exercises", kind: "ship",
     label: "Porteur personnel · Salle des trophées",
-    description: "Un trophée préparé est exposé à bord et le permis des Forges est disponible pour tester l’agrandissement.",
-    walkthrough: ["Ouvre le plan du vaisseau, suis la galerie des trophées et utilise l’ascenseur. Approche le poste et confirme l’agrandissement.", "Vérifie les six places en quittant le panneau, puis ouvre le garage de l’essai et pilote le porteur personnel avec son coffre de 75 kg."],
+    description: "Un trophée préparé est exposé à bord et la marque de pilote des Forges est disponible pour tester l’agrandissement.",
+    walkthrough: ["Ouvre le plan du vaisseau, suis la galerie des trophées et utilise l’ascenseur. Approche le poste et confirme l’agrandissement.", "Vérifie les six places en quittant le panneau, puis ouvre le hangar de l’essai et pilote le porteur personnel avec son coffre de 75 kg."],
   },
   {
     id: "dev-warp", category: "exercises", kind: "exercise", exercise: "warp",
@@ -149,9 +170,10 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-hunter-appearance", category: "exercises", kind: "exercise", exercise: "appearance",
     label: "Personnalisation · Peau, dreads, biomasque et armure",
-    description: "L’atelier natif réunit les silhouettes, les pigments, les décalques et les matières PHG disponibles.",
+    description: "L’atelier natif réunit silhouettes, dreads, bagues, laser, pigments et pièces composées. Les archives et ensembles documentés sont consultables, avec les portraits des tenues d’apprentissage.",
     walkthrough: ["Choisis la peau, les dreads, le biomasque et l’armure. Compare les teintes et les matières dans l’aperçu. Dans Lumières, règle le laser puis active la visée.",
-      "Essaie les zones du masque et de l’armure, puis applique la parure. Lance une chasse avec la tenue confirmée."],
+      "Inspecte le visage et le dos, les zones du masque, les assemblages, les archives et les ensembles de références. Les pièces non dessinées restent signalées.",
+      "Compare les portraits des tenues d’apprentissage, puis lance une chasse avec la tenue adulte confirmée. Pour jouer la formation, utilise une nouvelle campagne."],
   },
   {
     id: "dev-forge", category: "exercises", kind: "exercise", exercise: "forge",

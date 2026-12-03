@@ -23,6 +23,7 @@ const FirstHuntSoloV68 = lazy(() => import("../game/FirstHuntSoloV68"));
 const FirstHuntSoloV70 = lazy(() => import("../game/FirstHuntSoloV70"));
 const HunterPieceForgeV146 = lazy(() => import("../game/HunterPieceForgeV146"));
 const DevAppearanceExercise = lazy(() => import("./appearance-exercise"));
+const DevCampaignExercise = lazy(() => import("./campaign-exercise"));
 const HunterRigPreview = lazy(() => import("../game/HunterRigPreview"));
 const MobilityGarage = lazy(() => import("../game/MobilityGarage"));
 const WarpEpochsPanelV165 = lazy(() => import("../game/WarpEpochsPanelV165"));
@@ -125,6 +126,9 @@ export default function DevExerciseScene({
       {(exercise === "clan-war" || exercise === "orbital-signals") && <DevStrategicExercise exercise={exercise}
         save={save} suspended={suspended} onClose={onClose} onNotify={onNotify} onSound={onSound}
         createSceneAudio={createSceneAudio} />}
+      {(exercise === "space-boarding" || exercise === "origin-companions" || exercise === "open-world") &&
+        <DevCampaignExercise key={save.createdAt} exercise={exercise} save={save} readSave={readSave}
+          replaceSave={replaceSave} suspended={suspended} onNotify={onNotify} />}
       {exercise === "mobility" && <MobilityGarage save={save} suspended={suspended} onClose={onClose}
         createSceneAudio={createSceneAudio} onSound={onSound}
         onCommand={command => {
