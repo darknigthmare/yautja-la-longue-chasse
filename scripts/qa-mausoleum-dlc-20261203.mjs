@@ -119,7 +119,7 @@ try {
   check("prey-physical-pedestal-durable-owner-slot-and-native-modal");
 
   await page.evaluate(() => window.__mausoleumAuditV94.suspend(true));
-  await frame.waitForFunction(() => window.PreyInput.paused() && document.body.inert);
+  await frame.waitForFunction(() => window.PreyInput.paused() && document.body.inert, null, { polling: 25 });
   const frozen = await frame.evaluate(() => JSON.stringify(window.__PREY_QA__.get()));
   await page.waitForTimeout(300);
   assert.equal(await frame.evaluate(() => JSON.stringify(window.__PREY_QA__.get())), frozen);
@@ -159,7 +159,7 @@ try {
   assert.equal(new URL(frame.url()).searchParams.get("owner"), ticket.ownerCreatedAt);
   await capture("02-badlands-real-player");
   await page.evaluate(() => window.__mausoleumAuditV94.suspend(true));
-  await frame.waitForFunction(() => document.querySelector("#eventTitle").textContent === "Partie en pause");
+  await frame.waitForFunction(() => document.querySelector("#eventTitle").textContent === "Partie en pause", null, { polling: 25 });
   const canvas = await frame.evaluate(() => document.querySelector("#game").toDataURL());
   await page.waitForTimeout(300);
   assert.equal(await frame.evaluate(() => document.querySelector("#game").toDataURL()), canvas);
