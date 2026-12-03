@@ -22,7 +22,7 @@ test('external URLs, sparse patterns, traversal and missing views cannot enlarge
   for (const unsafe of ['https://example.test/mask.png', '/game/customisation/biomasks/../mask.png',
     '/game/customisation/biomasks/*/rig.png', '/game/customisation/biomasks/rig.png?alternate=true',
     '/game/customisation/biomasks//rig.png', '/game/private/mask.png', '/game/customisation/biomasks/rig.exe']) {
-    assert.throws(() => collectBiomaskEditionImageFilesV216([{ views: [{ file: unsafe }] }], base, archive), unsafe);
+    assert.throws(() => collectBiomaskEditionImageFilesV216([{ views: [{ file: unsafe }] }], base, archive), { name: 'AssertionError' }, 'Reject unsafe view: ' + unsafe);
   }
   assert.throws(() => collectBiomaskEditionImageFilesV216([{ views: [] }], base, archive));
   assert.throws(() => collectBiomaskEditionImageFilesV216(base, base, [{ editions: [] }]));
