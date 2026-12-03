@@ -251,10 +251,11 @@
           "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
           "sourceDetail": "Sprites d’accessoires · lot10",
           "criterion": "Relier chaque nouvelle pièce à une référence, un fichier et un état de production.",
-          "status": "SOURCE PRÉPARÉE · À QUALIFIER",
-          "result": "Génération après références inspectées ; pas de certification automatique.",
+          "status": "EN COURS · SECOND AUDIT EN ATTENTE",
+          "result": "Cinq études Ahab générées dans un seul atlas ; premier audit HOLD (run47080350751), zéro admission au rig, cinq pièces restantes non produites. Second audit en attente. Lecture seule dans le banc ; aucune validation artistique humaine ou certification canonique1:1.",
           "evidence": [
-            "app/game/hunterOfficialVariantsV181.ts"
+            "app/game/hunterOfficialVariantsV181.ts",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751"
           ]
         }
       ]
@@ -320,11 +321,14 @@
       "id": "L20-DELIVERY-06",
       "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
       "sourceDetail": "Essais des ajouts récents",
-      "criterion": "Quatre modes de guerre en mémoire et douze systèmes orbitaux avec journal local. Fiches Warp actualisées.",
+      "criterion": "Quatre modes de guerre en mémoire, douze systèmes orbitaux et leurs carnets locaux ; essais natifs d’abordage V216, compagnons O6-M27 et monde ouvert V225/V227 ; études Ahab consultables en lecture seule. Les gestes et refus de chaque parcours doivent être vérifiés selon sa portée.",
       "status": "SOURCE PRÉPARÉE · À QUALIFIER",
-      "result": "Le banc ne remplace ni prérequis, archives ou récompenses de campagne ; périphériques physiques non qualifiés.",
+      "result": "Sources et guides du banc raccordés. Aucun prérequis, résultat ou récompense de campagne n’est accordé par l’essai. La prévisualisation Ahab ne vaut ni admission au rig ni résultat artistique. Qualification navigateur et périphériques physiques gardent leur suivi.",
       "evidence": [
-        "app/dev/strategic-exercise.tsx"
+        "app/dev/strategic-exercise.tsx",
+        "app/dev/campaign-exercise.tsx",
+        "app/dev/reference-parts-exercise.tsx",
+        "app/dev/updates.ts"
       ]
     },
     {
@@ -332,10 +336,11 @@
       "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
       "sourceDetail": "Sprites manquants et références",
       "criterion": "Premier lot de dix pièces manquantes préparé avec références identifiées, provenance et admissibilité séparées.",
-      "status": "SOURCE PRÉPARÉE · À QUALIFIER",
-      "result": "Génération et contrôle technique ne valent pas validation artistique humaine/canon1:1 ; autres références manquantes restent ouvertes.",
+      "status": "EN COURS · SECOND AUDIT EN ATTENTE",
+      "result": "Cinq études Ahab générées dans un seul atlas ; premier audit HOLD (run47080350751), zéro admission au rig, cinq pièces restantes non produites. Second audit en attente. Lecture seule dans le banc ; aucune validation artistique humaine ou certification canonique1:1.",
       "evidence": [
-        "app/game/hunterOfficialVariantsV181.ts"
+        "app/game/hunterOfficialVariantsV181.ts",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47080350751"
       ]
     }
   ]
