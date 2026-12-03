@@ -1612,6 +1612,7 @@ jobs:
       - name: Verify the consolidated runtime inventory and every current V113 model
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: |
+          node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import HunterOfficialPartArtPreviewV215 from '../game/HunterOfficialPartArtPreviewV215';
 import { HUNTER_OFFICIAL_PART_ART_STUDIES_V215 } from '../game/hunterOfficialPartArtV215';
 import styles from './reference-parts-exercise.module.css';
@@ -31,7 +32,7 @@ export default function ReferencePartsExercise() {
           data-reference-part-open={entry.referenceId} onClick={() => setSelectedId(entry.referenceId)}>Agrandir l’étude</button>
       </article>)}</div>
     </section>
-    {selected && <div className={styles.overlay} onClick={event => {
+    {selected && createPortal(<div className={`${styles.exercise} ${styles.overlay}`} onClick={event => {
       if (event.currentTarget === event.target) setSelectedId(null);
     }}><section id={titleId + '-dialog'} className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby={titleId}
       data-reference-part-dialog={selected.referenceId} onKeyDown={event => {
@@ -46,6 +47,6 @@ export default function ReferencePartsExercise() {
       <header className={styles.dialogHeader}><h3 id={titleId}>{selected.label}</h3>
         <button ref={closeButton} type="button" onClick={() => setSelectedId(null)} aria-label="Fermer l’agrandissement">Fermer</button></header>
       <div className={styles.zoom}><HunterOfficialPartArtPreviewV215 referenceId={selected.referenceId} /></div>
-    </section></div>}
+    </section></div>, document.body)}
   </div>;
 }

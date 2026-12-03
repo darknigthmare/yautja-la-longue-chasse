@@ -21,15 +21,16 @@
   min-width: 0;
 }
 
-/* Keep the map reachable through the decorative surface. Only actual drawer
-   controls own pointer input; keyboard focus and the complete readout remain. */
-:global(.galaxy-v10-selection-card).mapDrawer { pointer-events: none; }
-:global(.galaxy-v10-selection-card).mapDrawer :is(button, summary, a, input, select, textarea) {
+/* Keep the selection text and controls in their own row after the flight
+   surface. The complete readout remains reachable without covering targets. */
+:global(.galaxy-v10-selection-card).mapDrawer {
+  position: static;
+  inset: auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
   pointer-events: auto;
 }
-
-/* An opened readout owns its own text selection and native scroll gesture. */
-.mapDrawer .readout[open] { pointer-events: auto; }
 
 .readout {
   margin-block: .45rem;

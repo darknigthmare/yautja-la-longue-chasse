@@ -60,12 +60,17 @@ export default function SpaceBoardingV216({ kind, suspended = false, onDone }: {
       {[2, 1, 0].flatMap(deck => Array.from({ length: T.length }, (_, x) => {
         const me = view.x === x && view.deck === deck;
         const guard = view.guards.find(g => !g.down && g.x === x && spaceBoardingGuardDeckV216(g, view.turn) === deck);
-        const goal = x === T.length - 1 && deck === 1 && !view.taken;
+        const goal = x === T.length - 1 && deck === T.objectiveDeck && !view.taken;
+        const airlock = x === 0 && deck === T.airlockDeck;
         return <span key={deck + '-' + x} role="gridcell" title={spaceBoardingDeckLabelV216(deck)}
-          style={{ height: '2.2rem', display: 'grid', placeItems: 'center', background: x === 0 ? '#23313a' : '#1a1f22', border: '1px solid #3a4a52' }}>
-          {me ? (view.cloaked ? '◌' : '◉') : guard ? '☗' : goal ? '◆' : ''}</span>;
+          data-space-boarding-cell-x={x} data-space-boarding-cell-deck={deck}
+          data-space-boarding-goal={goal ? 'true' : 'false'} data-space-boarding-airlock={airlock ? 'true' : 'false'}
+          aria-label={`${spaceBoardingDeckLabelV216(deck)}, section ${x + 1}${airlock ? ', sas de retour' : goal ? ', objectif' : ''}${me ? ', position du chasseur' : ''}`}
+          style={{ height: '2.2rem', display: 'grid', placeItems: 'center', background: airlock ? '#23313a' : '#1a1f22', border: '1px solid #3a4a52' }}>
+          {me ? (view.cloaked ? '◌' : '◉') : guard ? '☗' : goal ? '◆' : airlock ? '▣' : ''}</span>;
       }))}
     </div>
+    <p>◆ Objectif · ▣ Sas de retour · rejoins la coursive centrale pour prendre l’objectif et rentrer.</p>
     <p aria-live="polite">{view.log}</p>
     {view.phase === 'inside' ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{LABELS.map(([a, l]) =>
       <button type="button" key={a} data-space-boarding-action={a} disabled={paused} onClick={() => act(a)}>{l}</button>)}</div>

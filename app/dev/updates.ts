@@ -31,8 +31,8 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     id: "dev-space-boarding", category: "exercises", kind: "exercise", exercise: "space-boarding",
     label: "Abordage · Objectif et retour au sas",
     description: "La vraie coursive du vaisseau abordé, avec gardes, camouflage et ordres limités. La rencontre est préparée pour cet essai.",
-    walkthrough: ["Choisis la capsule ou les relevés de passerelle. Change de pont, observe les gardes et récupère l’objectif.",
-      "Reviens au sas pour obtenir l’issue jouée. Ouvre un service pour suspendre les commandes ; recommencer crée un nouvel abordage sans récompense de campagne."],
+    walkthrough: ["Choisis la capsule ou les relevés de passerelle. Utilise les autres ponts pour contourner les gardes, puis rejoins la coursive centrale pour prendre l’objectif.",
+      "Reviens au sas de la coursive centrale pour obtenir l’issue jouée. Ouvre un service pour suspendre les commandes ; recommencer crée un nouvel abordage sans récompense de campagne."],
   },
   {
     id: "dev-origin-companions", category: "exercises", kind: "exercise", exercise: "origin-companions",

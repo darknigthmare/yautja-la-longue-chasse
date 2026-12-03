@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: 34395bd51f86641e72c5eed4f36fe81add9d1082
+  SOURCE_COMMIT: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
   BASE_COMMIT: 843c3e21a7a7f4f7e23facdeff85818a2e623f84
 jobs:
   verify-native:
@@ -17,12 +17,12 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: 34395bd51f86641e72c5eed4f36fe81add9d1082
+      ASSET_RACCORDS_SOURCE_COMMIT: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
     steps:
       - name: Checkout the immutable candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 34395bd51f86641e72c5eed4f36fe81add9d1082
+          ref: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
           fetch-depth: 96
           filter: blob:none
           persist-credentials: false
@@ -939,7 +939,7 @@ jobs:
         id: dev
         if: always() && steps.freeze.outcome == 'success'
         env:
-          BIBLE_DEV_SOURCE_COMMIT: 34395bd51f86641e72c5eed4f36fe81add9d1082
+          BIBLE_DEV_SOURCE_COMMIT: 3b195c107905765c573dc6a901ba4aaa2eda3c8a
         run: |
           mkdir -p outputs/qa-bible-dev-20261203
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4196 > outputs/qa-bible-dev-20261203/shared-next.log 2>&1 &

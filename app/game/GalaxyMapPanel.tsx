@@ -915,15 +915,6 @@ export default function GalaxyMapPanel({
                 <span aria-hidden="true" />
               </div>
 
-              <MapSelectionCard
-                sector={previewSector}
-                system={previewSystem}
-                body={previewBody}
-                item={activeItem}
-                onTravel={launchActive}
-                canEnter={canEnterActive}
-              />
-
               <div className="galaxy-v10-flight-controls" aria-label="Commandes du vaisseau">
                 <p aria-live="polite">{flightMessage}</p>
                 <div className="galaxy-v10-dpad">
@@ -945,6 +936,16 @@ export default function GalaxyMapPanel({
             </p>
           ) : null}
         </div>
+        {supportsFlight && (
+          <MapSelectionCard
+            sector={previewSector}
+            system={previewSystem}
+            body={previewBody}
+            item={activeItem}
+            onTravel={launchActive}
+            canEnter={canEnterActive}
+          />
+        )}
         {orbitalLog && orbitalEntries.length > 0 && (
           <section className={orbitalStyles.log} aria-label="Signaux orbitaux">
             <h2>Signaux orbitaux</h2>

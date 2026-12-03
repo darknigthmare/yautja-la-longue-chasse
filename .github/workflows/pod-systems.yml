@@ -124,6 +124,7 @@ jobs:
       - name: Check the reviewed current inventory and preserve an official candidate
         run: |
           mkdir -p outputs/qa-pod-systems
+          node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
           node scripts/snapshot-runtime-v113.mjs --write outputs/qa-pod-systems/runtime-inputs.candidate.json
           git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json

@@ -215,13 +215,24 @@ try {
       await travelTo(system.id);
       await openSystem(system.id);
       if (trace.systems.length === 0) {
-        const readout = stage().locator(".galaxy-v10-selection-card details");
+        const frame = page.locator(".galaxy-v10-screen");
+        const selection = frame.locator(".galaxy-v10-selection-card");
+        const readout = selection.locator("details");
         const summary = readout.locator("summary");
+        const separation = await selection.evaluate(element => {
+          const map = element.closest(".galaxy-v10-shell")?.querySelector("[data-galaxy-v10-level]");
+          if (!map) throw new Error("Missing actual flight surface");
+          const bounds = node => { const { x, y, width, height } = node.getBoundingClientRect(); return { x, y, width, height }; };
+          return { card: bounds(element), map: bounds(map), insideFlightSurface: map.contains(element) };
+        });
+        assert.equal(separation.insideFlightSurface, false, "Le relevé garde ses commandes hors du plan de vol.");
+        assert(separation.card.y >= separation.map.y + separation.map.height - 1, "Le relevé n’empiète pas sur les points de la carte.");
+        assert(separation.card.x >= -1 && separation.card.x + separation.card.width <= viewport.width + 1, "Le relevé entier tient dans sa station.");
         await summary.click();
         assert.equal(await readout.getAttribute("open"), "", "Le relevé garde sa vraie commande d’ouverture.");
         await summary.click();
         assert.equal(await readout.getAttribute("open"), null, "Le relevé se referme sans bloquer la carte.");
-        report.readoutControls.push({ viewport, opened: true, closed: true, input: "Native summary click", orbitalGesturesAdded: 0 });
+        report.readoutControls.push({ viewport, separation, opened: true, closed: true, input: "Native summary click", orbitalGesturesAdded: 0 });
       }
       for (const signal of local) {
         for (let index = 0; index < signal.steps.length; index += 1) {

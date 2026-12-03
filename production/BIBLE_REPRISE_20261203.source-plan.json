@@ -70,7 +70,14 @@
     "c5ClanShipCompanionAssets": "276d1d9ca743a425f94f97e2f6737924f2c43e97",
     "c5CurrentCatalogueInputs": "9e533cc453fc28f4afbef4a9b5cc228e0f979ac2",
     "c5ClanWarHiddenNativeImages": "6f755c806b2aeff6e701f1f9617a83246fceb057",
-    "c5V94ReceiptIdentity": "50e1a582b481d389d0cdf9010b6c506232d357e6"
+    "c5V94ReceiptIdentity": "50e1a582b481d389d0cdf9010b6c506232d357e6",
+    "c6BoardingDecks": "2aee35f326404f4ded3e441f8b495eb8ff8cd5b1",
+    "c6ActualClanShipBoarding": "af3aa218222a1c18c39de84c738410b6000454d2",
+    "c6LateNativeImages": "43f74f9e897bdcfb72229cbd47afe509d2cf350b",
+    "c6SnapshotRecipes": "79a419c8d18203ea7e682f61c613e246bf28be91",
+    "c6StellarMapReadoutFlow": "8ce89d0f458687b3ab9a74252c4301b48f063d45",
+    "c6AppearanceNavigation": "9a676de1049832fc1e3f2884776ea66cbb47ba34",
+    "c6ReferenceViewportAndDevNativeBoarding": "e54d3b621e526c9b23513f456dfc7f69a9ce4027"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -132,7 +139,7 @@
     "canonCertified": false,
     "windowsExecutableTested": false
   },
-  "scope": "C5 reconciles the latest 800 V19 source/runtime pairs with current availability and the existing /dev mission guides. It hydrates current inputs before the first official snapshot, preserves historical pins and adds real complete/batch pixel audits. Native lifecycle waits on its actual image readiness; source-declared audio and companion UI assets complete isolated browser inputs. The fourteen-group qualification and freshly generated current snapshot are still required. Historical partial and artistic, canonical, physical and full-campaign limits remain open.",
+  "scope": "C6 retains the reconciled 800 V19 source/runtime pairs and aligns boarding interactions with the central deck displayed in the interface. The objective and airlock share their model/UI coordinates; native routes must actually play boarding before the durable order is acknowledged. The map selection card follows the flight stage in normal layout, so its real controls cannot cover touch destinations. Reference zooms render at document.body outside the transformed scene; appearance QA uses the real drawers. Current source inputs are hydrated before strict snapshots. Exact prior failures retain their own source attribution; fresh fourteen-group qualification and a genuinely regenerated official snapshot remain mandatory. Historical partial and artistic/canonical/physical/full-campaign limits remain open.",
   "preflight": {
     "run": 47074803692,
     "sourceCommit": "1f220d8530a24fdec6d4a865193ffa5a74d31211",
@@ -253,9 +260,31 @@
       "executedJobs": 0,
       "reason": "A trusted inline transport run exceeded the GitHub single-command 21000-character limit. The byte-identical Python was split into two private preparation steps and hash-checked execution, with all read-only permissions and data limits unchanged.",
       "scope": "No core, Excel or source verdict is inferred from this zero-job attempt."
+    },
+    {
+      "sourceCommit": "34395bd51f86641e72c5eed4f36fe81add9d1082",
+      "sourceAppTree": "3f7b7ec5dd8f4a78a643141e8136bbb78b9bb0cf",
+      "runId": 47135552046,
+      "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47135552046",
+      "status": "FAIL",
+      "corePassed": 12,
+      "coreFailed": [
+        "dev",
+        "orbital"
+      ],
+      "node": {
+        "tests": 1056,
+        "passed": 1056,
+        "failed": 0,
+        "skipped": 0
+      },
+      "workbooks": "SKIPPED_NOT_QUALIFIED",
+      "receipt": "production/bible-reprise-20261203/attempt-47135552046/attempt-summary.json",
+      "scope": "C5 actual results only. Both real V19 audits, Warp and DLC PASS. Reference zoom viewport, legacy drawer navigation and a 320px interactive map obstruction failed; no qualified Excel produced.",
+      "summaryGitBlob": "e4b45082ce4cee6eede4021153ce712bb7bc4435"
     }
   ],
-  "candidate": "C5",
+  "candidate": "C6",
   "qualificationTemplateBlob": "f281248753143a0b71dff4a856a05ebe0fd61915",
   "arrivalReadability": {
     "historicalVisualEndMs": 62000,
@@ -370,5 +399,31 @@
     "sourceBlob": "f9dcc68cfc3e279891baa420c2e138ff0e3eddf3",
     "scope": "Existing native mission cards gain V19 traversal, occlusion and pause/resume instructions. No new route, campaign award or runtime engine."
   },
-  "expectedSourceAppTree": "3f7b7ec5dd8f4a78a643141e8136bbb78b9bb0cf"
+  "expectedSourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+  "boardingDeckRaccord": {
+    "sourceBaseline": "34395bd51f86641e72c5eed4f36fe81add9d1082",
+    "productCommit": "2aee35f326404f4ded3e441f8b495eb8ff8cd5b1",
+    "report": "docs/qa/boarding-deck-raccord-20261203.json",
+    "objectiveDeck": 1,
+    "airlockDeck": 1,
+    "nativeRecipeCommit": "af3aa218222a1c18c39de84c738410b6000454d2",
+    "plannedNativeGestures": 18,
+    "plannedProductTests": 12,
+    "status": "SOURCE_READY_PENDING_C6_EXECUTION",
+    "scope": "Reachable wrong-deck pickup/extraction are rejected; true UI input and the actual return callback must precede saved completion. No game state, mission result or reward is injected by the new native boarding journey."
+  },
+  "devBoardingGuide": {
+    "path": "app/dev/updates.ts",
+    "sourceBlob": "6ef017423880172ca132dd354d013ce34e580885",
+    "scope": "Existing instructions identify the central passage for objective and airlock; the other decks remain valid paths around guards."
+  },
+  "tailWarQualification": {
+    "template": "8d919a2d70786f54c2156f9cf257882bfb886585",
+    "sourcePlaceholders": 6,
+    "appPlaceholders": 3,
+    "status": "PENDING_ACTUAL_C6_EXECUTION",
+    "scope": "Eight existing isolated UI/store scenarios and two resource/JS guards. Fixtures deliberately prepare localStorage and formations; no complete campaign or physical-device claim.",
+    "originalReviewedTemplate": "26317cd09e8467e9d1506bed92fa2a582bb2c750",
+    "runner": "ubuntu-latest"
+  }
 }
