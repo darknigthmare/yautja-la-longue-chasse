@@ -20,6 +20,8 @@ Chaque pack V43 comprend un panorama partagé par deux secteurs voisins et trois
 
 Le chemin complet d’un manifeste installé ressemble à `DLC/ThePIT/pit-wolf/manifest.json`. Si le pack reste verrouillé, vérifie ce chemin et recopie le dossier entier. Le catalogue contrôle la taille et l’empreinte des fichiers.
 
+Le mode **Chasse coordonnée** reprend l’exhibition en équipe de la branche de personnalisation. Installe les quatre packs Tracker, Falconer, Scar et Celtic. Le jeu vérifie les deux combattants actifs et les deux réserves à l’ouverture du mode et au lancement du combat.
+
 ### Préparer un ZIP depuis Git
 
 Depuis la racine du dépôt, sur le commit qui contient les packs, cette commande crée un ZIP installable avec **deux** dossiers de combattants. Extrais son contenu dans `DLC/ThePIT/`. Pour constituer un pack individuel, conserve un seul nom de dossier en fin de commande.
@@ -69,3 +71,16 @@ Chaque ligne correspond à un dossier installable. **Warlord et Stone Heart sont
 ## Origine du contenu
 
 Les 18 manifestes et leurs 188 fichiers de jeu reprennent les octets de `THE_PIT_DLC_V1_18_PACKS.zip`, livré le 20 septembre 2026. Son empreinte SHA-256 est `8cf818c10bb4049ebcf3546d985a74f080c2dc4eaa5e30a256b58af1a3991241`. La mention V42 dans les notices individuelles désigne les dessins et mouvements historiques de ce lot. La compatibilité du moteur PC dépend de la version du jeu qui intègre le lecteur de packs.
+
+## Mettre les packs à jour après un changement du roster
+
+Depuis un checkout du dépôt qui contient les portraits de sélection, exécute ces commandes après avoir modifié un combattant, ses variantes ou son arène associée.
+
+```sh
+node scripts/prepare-pit-roster-packs.mjs
+node scripts/prepare-pit-dlc-web.mjs
+node scripts/prepare-pit-roster-packs.mjs --check
+node --test tests/pit-dlc-roster-coverage.test.mjs
+```
+
+La première commande relit les registres utilisés par le sélecteur. La deuxième contrôle les fichiers installés et publie leur état pour la version web. Sur PC, le jeu contrôle directement les dossiers présents à côté de l’exécutable.
