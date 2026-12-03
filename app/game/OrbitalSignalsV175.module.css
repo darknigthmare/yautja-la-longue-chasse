@@ -1,3 +1,17 @@
+/* Keep the map column within its host even when a system title or receipt has a long intrinsic width. */
+.frame,
+.shell,
+.log,
+.log ul,
+.log li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .marker {
   position: absolute;
   z-index: 12;
@@ -56,6 +70,7 @@
 
 .log li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   align-content: start;
   gap: 0.35rem;
@@ -67,8 +82,19 @@
   font-size: 0.84rem;
 }
 
+.log li > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .log button {
   min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
   border: 1px solid #9dc7b8;
   border-radius: 0.2rem;
   padding: 0.35rem 0.55rem;
