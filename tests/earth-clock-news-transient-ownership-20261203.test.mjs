@@ -9,8 +9,9 @@ import { build } from "esbuild";
 const compiled = await build({ stdin: { contents: [
   'export {default as Clock} from "./app/game/EarthExtractionClock";',
   'export {default as News} from "./app/game/EarthHumanNewsV211";',
-  'export {createEarthFieldJournal,createEarthFieldView} from "./app/game/systems/earthFieldJournal";',
-  'export {EARTH_FIELD_ROUTES} from "./app/game/systems/earthFieldContracts";',
+  'export {createEarthFieldJournal,EARTH_FIELD_ROUTES} from "./app/game/systems/earthFieldJournal";',
+  'export {createEarthFieldView} from "./app/game/systems/earthFieldContracts";',
+  'export {interceptedEarthNews} from "./app/game/systems/earthNewsV211";',
 ].join("\n"), loader: "ts", resolveDir: process.cwd() },
   bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic",
   external: ["react", "react/jsx-runtime"], loader: { ".module.css": "empty" }, logLevel: "warning" });
@@ -115,10 +116,16 @@ test("extraction clock discards old transient frames immediately and stale timer
 });
 
 function newsProps(api, era = "E1") {
+  assert.ok(Array.isArray(api.EARTH_FIELD_ROUTES) && api.EARTH_FIELD_ROUTES.length >= 3, "Use the canonical field journal routes");
   const journal = api.createEarthFieldJournal();
+  // Canonical contracts/views seed already-debriefed reports for the speech UI.
+  // This fixture does not claim that a field hunt was played here.
   for (const [i, route] of api.EARTH_FIELD_ROUTES.slice(0, 3).entries()) {
     journal.archives[route.id] = { ...api.createEarthFieldView(route), stage: "archived", exitIndice: i ? 82 : 19 };
   }
+  const bulletins = api.interceptedEarthNews(journal, era);
+  assert.ok(bulletins.length > 0, "The fixture must expose real delayed bulletin data");
+  assert.ok(bulletins.every(item => typeof item.text === "string" && item.text.length > 0), "Every displayed bulletin uses its authored edition");
   return { journal, era };
 }
 test("a previous news item cannot cancel or update a newly owned utterance, including delayed cleanup", () => {

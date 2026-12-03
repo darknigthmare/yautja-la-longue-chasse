@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_COMMIT: 8f255db80498b5278fc1d14c0ce29c1cce6061e4
+  SOURCE_COMMIT: ab8843a277942df7fcc34bc1365ce30d2b8a0f23
   BASE_COMMIT: 843c3e21a7a7f4f7e23facdeff85818a2e623f84
 jobs:
   verify-native:
@@ -17,12 +17,12 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
-      ASSET_RACCORDS_SOURCE_COMMIT: 8f255db80498b5278fc1d14c0ce29c1cce6061e4
+      ASSET_RACCORDS_SOURCE_COMMIT: ab8843a277942df7fcc34bc1365ce30d2b8a0f23
     steps:
       - name: Checkout the immutable candidate and bounded inputs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 8f255db80498b5278fc1d14c0ce29c1cce6061e4
+          ref: ab8843a277942df7fcc34bc1365ce30d2b8a0f23
           fetch-depth: 96
           filter: blob:none
           persist-credentials: false
@@ -777,7 +777,7 @@ jobs:
         id: dev
         if: always() && steps.freeze.outcome == 'success'
         env:
-          BIBLE_DEV_SOURCE_COMMIT: 8f255db80498b5278fc1d14c0ce29c1cce6061e4
+          BIBLE_DEV_SOURCE_COMMIT: ab8843a277942df7fcc34bc1365ce30d2b8a0f23
         run: |
           mkdir -p outputs/qa-bible-dev-20261203
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4196 > outputs/qa-bible-dev-20261203/shared-next.log 2>&1 &
@@ -1193,8 +1193,13 @@ jobs:
            if relative in expected:
             assert all(row[key]==expected[relative][key] for key in ('bytes','sha256','gitBlob')),'Transport bytes differ from their verification receipt'
            rows.append((row,encoded))
-          assert rows,'No selected proof files exist'
-          if final_status=='PASS': assert not missing,'Qualified delivery is missing selected proofs'
+          if final_status=='PASS':
+           assert rows,'Qualified delivery has no selected proof files'
+           assert not missing,'Qualified delivery is missing selected proofs'
+          else:
+           assert final_status in ('FAIL','MISSING'),'Unexpected final summary status'
+           # Failed qualification may legitimately produce no workbook files. Emit only
+           # the explicit diagnostic manifest; never fabricate or qualify a workbook.
           manifest={'schema':'yautja.bible-readonly-log-transport.v1','group':group,'sourceCommit':source,'sourceAppTree':core['sourceAppTree'],'qualificationStatus':core['status'],'finalSummaryStatus':final_status,'runId':os.environ['GITHUB_RUN_ID'],'qualificationAttempt':core['attempt'],'transportAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'status':'COMPLETE' if not missing else 'DIAGNOSTIC_INCOMPLETE','rawBytes':raw_total,'base64ChunkCharacters':B64_CHUNK,'missing':missing,'files':[row for row,_ in rows],'scope':'Read-only exact-byte transport of the explicit selected generated proof files. This is not a new qualification, repository publication, or execution of downloaded content. All other files remain only in the standard Actions artifact.'}
           def line(prefix,value): return prefix+' '+json.dumps(value,separators=(',',':'),ensure_ascii=True)
           begin=line('BIBLE_TRANSFER_BEGIN',manifest)

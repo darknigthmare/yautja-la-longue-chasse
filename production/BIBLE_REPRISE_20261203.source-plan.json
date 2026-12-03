@@ -39,7 +39,18 @@
     "c3bHistoricalArtDocuments": "59dd9b869aa71ab1f10826315ff7de3f3c2e0076",
     "c3bHatchContract": "472d8c605abfc39df32ab71987c9667045b22b01",
     "c3bHistoricalContexts": "2543bac41b54c4f0ab86fe70e76f87f6bfb07c24",
-    "c3bHuntFixtureScopes": "df7ee0e0a0b528c79c98a32ce24eb7132e880635"
+    "c3bHuntFixtureScopes": "df7ee0e0a0b528c79c98a32ce24eb7132e880635",
+    "c3cClanField": "04d712d9dac092d696b0bd24e17ad50a82c7ffc4",
+    "c3cV143ClanShip": "cc0462378b567c905f12beaf451b18c4c171eaf1",
+    "c3cNewsFixtures": "0fdb7c3914bc171bc0faba497de3895fe9ea8299",
+    "c3cMaskProvenanceAndWarp": "62c91e54ae2451ffe1edf1f98b2a30c36840540f",
+    "c3cNativeCaptures": "91332854f8d1eecab20fcaa1d03cc6bd60ee8958",
+    "c3cDevTravel": "1d34ae59ce99029885fd3d2dea33e75d617a7bfc",
+    "c3cDevCatalogueFocus": "a6fb0381e26d6d1e7bf15ee2576a0578701e18b8",
+    "c3cOrbitalStationWrapping": "757a538a15921ff3d63f177863df1c9604c746f5",
+    "c3cShipMotionAudit": "c697e6197ca81e954ba2b09208ce4e45d1df9908",
+    "c3cPlanetFramingAudit": "55e026b871269c5df73e4dac445db3d2a3d55b9e",
+    "c3cMausoleumKeyboardBoundary": "61d31c08bd016e9672ad647959ccb91507950994"
   },
   "resolutions": {
     "warp": "Keep reconciled six-branch implementation from c539, including W05/Greyback source and W01/W02 additions; keep model/synthetic-victory scope explicit.",
@@ -101,7 +112,7 @@
     "canonCertified": false,
     "windowsExecutableTested": false
   },
-  "scope": "C3b is a new immutable candidate awaiting its own executed read-only qualification. Earlier individual successes, historical certificates, screenshots rejected at completion, and alpha HOLD receipts are preserved with their original attribution.",
+  "scope": "C3c includes the exact C3b failure receipts and reviewed corrective code. Its actual app tree and tracked inputs require a new fourteen-group qualification and a newly generated official runtime snapshot. New upstream Bible supplements are documentary copies only; their gameplay, 258 source-projection decor absences, 357 dedicated equipment references and all human/canonical limits remain open.",
   "preflight": {
     "run": 47074803692,
     "sourceCommit": "1f220d8530a24fdec6d4a865193ffa5a74d31211",
@@ -168,10 +179,33 @@
       },
       "skippedCase": "tests/trois-cendres-contracts.test.mjs:57; Chromium unavailable before Node in that attempt.",
       "scope": "Candidate C2 failed. Actual source, image, typecheck, desktop/Next build, runtime freezes and fixture route guards remain recorded individually; none qualifies C3."
+    },
+    {
+      "sourceCommit": "8f255db80498b5278fc1d14c0ce29c1cce6061e4",
+      "sourceAppTree": "e77c12906858798fa5bd50e570bae4c30320449f",
+      "runId": 47104969663,
+      "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47104969663",
+      "status": "FAIL",
+      "corePassed": 10,
+      "coreFailed": [
+        "node",
+        "dev",
+        "orbital",
+        "dlc"
+      ],
+      "node": {
+        "tests": 967,
+        "passed": 959,
+        "failed": 8,
+        "skipped": 0
+      },
+      "workbooks": "SKIPPED_NOT_QUALIFIED",
+      "receipt": "production/bible-reprise-20261203/attempt-47104969663/attempt-summary.json",
+      "scope": "Exact failed source retained; no success or generated workbook attributed to this attempt."
     }
   ],
-  "candidate": "C3b",
-  "qualificationTemplateBlob": "1e6b1c2f6cb785e5231acd010ab410b5f6fccd8b",
+  "candidate": "C3c",
+  "qualificationTemplateBlob": "c3a597b75db47b427ef9ff4fcdffecc85b6d7f9a",
   "arrivalReadability": {
     "historicalVisualEndMs": 62000,
     "finalHoldMs": 750,
@@ -196,5 +230,19 @@
       "reason": "Automatic approval review required removing the repository-write PR publisher."
     },
     "workbookTransport": "Original qualified ZIP_STORED files remain unchanged. DEFLATED delivery copies require equality of every OOXML payload, entry name and CRC, plus a separate digest receipt; they are not relabeled as original container bytes."
+  },
+  "latestUpstreamDocumentaryReconciliation": {
+    "sourcePR": 236,
+    "sourceCommit": "39f69f705be422c19f47a964c0ef404cf4e2efc8",
+    "manifest": "docs/campagne/complements-20261203/RAPPROCHEMENT_20261203.json",
+    "currentBiblePreserved": "aace5e2966bb20c35b7dc327857aba8698972ed6",
+    "toolsActivation": false,
+    "newPitApplicationIntegration": "OPEN_SEPARATE_TRANCHE",
+    "newPitApplicationPaths": {
+      "absent": 21,
+      "different": 24,
+      "identical": 2
+    },
+    "nativeQualificationTransferred": false
   }
 }
