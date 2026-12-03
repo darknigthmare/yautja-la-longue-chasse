@@ -1,0 +1,143 @@
+name: Targeted VM and historical Git regressions 20261203
+on:
+  push:
+    branches: [codex/bible-vm-regressions-20261203]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-six-test-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: --max-old-space-size=6144
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout the exact workflow head and source-only dependencies
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next-env.d.ts
+            /next.config.ts
+            /proxy.ts
+            /vite.config.ts
+            /postcss.config.mjs
+            /eslint.config.mjs
+            /app/
+            /scripts/
+            /tests/
+            /types/
+            /desktop/
+            /db/
+            /worker/
+            /drizzle/
+            /build/
+            /.openai/hosting.json
+            /.github/workflows/bible-vm-regressions-20261203.yml
+            /content/the-pit/les-masques-brises/
+            /public/**/*.json
+            /docs/**/*.json
+            /docs/**/*.md
+            /art-source/**/*.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify the unchanged app and all seven literal source blobs
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const expected = {
+            "schema": "yautja.vm-targeted-inputs.v1",
+            "baseCommit": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
+            "compositionCommit": "660d73dcac503188ceca411e4d5622905e6f60e7",
+            "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
+            "entries": [
+              {
+                "path": "scripts/lib/historical-document-context-20261203.mjs",
+                "mode": "100644",
+                "gitBlob": "8f01de76328fa190cccc28b77daf5143e5e8e9c9"
+              },
+              {
+                "path": "tests/campaign-menu-ui.test.mjs",
+                "mode": "100644",
+                "gitBlob": "25e75ab3c5a005c20b4ed19a3208efa75868299b"
+              },
+              {
+                "path": "tests/historical-document-context-20261203.test.mjs",
+                "mode": "100644",
+                "gitBlob": "648e9efa6ab92b5a815d20e28043c1cd19534b58"
+              },
+              {
+                "path": "tests/homeworld-continuation-integration-v111.test.mjs",
+                "mode": "100644",
+                "gitBlob": "c1a50af4489f05485f8dcd6418a1acc36130aa46"
+              },
+              {
+                "path": "tests/homeworld-contracts-v68-integration.test.mjs",
+                "mode": "100644",
+                "gitBlob": "e0bf7897d36b9d4725d7c82f2b3c771ecd7877b5"
+              },
+              {
+                "path": "tests/regional-input-edges-v94.test.mjs",
+                "mode": "100644",
+                "gitBlob": "23d184748f0eee73da5cc6c3f2568b22ef979e77"
+              },
+              {
+                "path": "tests/regional-lifecycle-v94.test.mjs",
+                "mode": "100644",
+                "gitBlob": "c11b2297329554c0b7aadd27c87420af7c59dbbc"
+              }
+            ],
+            "scope": "Six explicit Node test files only; current VM ports, additive save migration and private historical Git guards. No geometry-count or journey-length test, browser victory, artwork certification, publisher or code artifact."
+          };
+          const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          assert.match(process.env.GITHUB_SHA,/^[a-f0-9]{40}$/);
+          assert.equal(git(['rev-parse','HEAD']),process.env.GITHUB_SHA);
+          assert.equal(git(['rev-parse','HEAD:app']),expected.sourceAppTree);
+          const parents=git(['cat-file','-p','HEAD']).split('\n').filter(row=>row.startsWith('parent ')).map(row=>row.slice(7));
+          assert.deepEqual(parents,[expected.compositionCommit],'Only the reviewed workflow is added above the composed source');
+          assert.equal(expected.entries.length,7);assert.equal(new Set(expected.entries.map(row=>row.path)).size,7);
+          const observed=expected.entries.map(row=>{
+            const mode=git(['ls-tree','HEAD','--',row.path]).split(' ')[0];assert.equal(mode,row.mode,row.path);
+            const stat=fs.lstatSync(row.path);assert(stat.isFile()&&!stat.isSymbolicLink(),row.path);
+            assert.equal(fs.realpathSync(row.path),process.cwd()+'/'+row.path);
+            const bytes=fs.readFileSync(row.path);assert(bytes.length>0);
+            const blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+            assert.equal(git(['rev-parse','HEAD:'+row.path]),row.gitBlob,row.path+' tracked identity');
+            assert.equal(blob,row.gitBlob,row.path+' physical bytes');
+            return {...row,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+          });
+          console.log(JSON.stringify({...expected,sourceCommit:process.env.GITHUB_SHA,workflowBlob:git(['rev-parse','HEAD:.github/workflows/bible-vm-regressions-20261203.yml']),entries:observed,status:'INPUTS_VERIFIED'},null,2));
+          NODE
+      - name: Install unchanged locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Execute exactly six current regression files and preserve the real exit status
+        run: |
+          set +e
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/regional-input-edges-v94.test.mjs \
+            tests/regional-lifecycle-v94.test.mjs \
+            tests/campaign-menu-ui.test.mjs \
+            tests/homeworld-contracts-v68-integration.test.mjs \
+            tests/homeworld-continuation-integration-v111.test.mjs \
+            tests/historical-document-context-20261203.test.mjs
+          vm_test_exit=$?
+          printf 'VM_TEST_EXIT_CODE=%s\n' "$vm_test_exit"
+          exit "$vm_test_exit"
+      - name: Reject tracked source mutations even when a test fails
+        if: always() && !cancelled()
+        run: git diff --exit-code -- app scripts tests
