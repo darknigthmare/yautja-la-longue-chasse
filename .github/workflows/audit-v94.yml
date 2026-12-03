@@ -471,6 +471,7 @@ jobs:
       - name: Checkout application source and real manifests without multi-gigabyte artwork
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 3
           sparse-checkout-cone-mode: false
@@ -1655,6 +1656,7 @@ jobs:
         if: ${{ matrix.audit_group == 'application' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         env:
           AUDIT_CHROME_HEADED: '1'
+          CLAN_WAR_BROWSER_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: xvfb-run -a node scripts/qa-clan-war-browser-v94.mjs
       - name: Exercise trophy workshop lifecycle and historical ritual rules
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
