@@ -303,7 +303,7 @@ jobs:
               "sourceBaseCommit": BASE_COMMIT, "workflowHeadCommit": head, "sourcePayloadCommit": PAYLOAD_COMMIT,
               "sourcePayloadManifest": PAYLOAD_MANIFEST, "nativeGitBlob": png_blob, "nativeBytes": len(data),
               "generationTool": source.get("generationTool"), "referenceEvidenceCommit": source.get("referenceEvidenceCommit"), "referenceIds": source.get("referenceIds", []),
-    "generationRevision": source.get("revision"), "editingInputEvidenceCommit": source.get("editingInputEvidenceCommit"), "editingInputGitBlob": source.get("editingInputGitBlob"),
+              "generationRevision": source.get("revision"), "editingInputEvidenceCommit": source.get("editingInputEvidenceCommit"), "editingInputGitBlob": source.get("editingInputGitBlob"),
               "nativeSha256": hashlib.sha256(data).hexdigest(), "nativeCopies": NATIVE_COPIES,
               "analysisPath": DIRECTORY + "/metrology.json", "analysisGitBlob": report_blob,
               "requestedImages": 1, "requestedParts": 5, "requestedEmptyCells": 1, "bytesUnmodified": True,
