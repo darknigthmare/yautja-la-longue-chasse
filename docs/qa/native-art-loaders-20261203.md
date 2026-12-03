@@ -6,6 +6,8 @@ Les deux scènes utilisaient le chargeur vérifié pour leur banque jeunesse, pu
 
 Les ressources additionnelles utilisent désormais le décodeur partagé V94 : six requêtes simultanées au maximum, délai de vingt secondes par ressource, vérification de dimensions non vides et vérification exacte du module architectural mesuré. Le consommateur reçoit la même instance Image après vérification, sans second chargement. Un échec ne publie aucune banque partielle ; les écrans existants conservent leur erreur et leur commande de rechargement.
 
+La signature de sélection des dix-sept tenues V214 est préservée, ainsi que les glyphes V208 et les signaux de triade. Les trois images de signaux restent facultatives comme dans leur branche d’origine ; leur délai est désormais borné et elles partagent le même budget de chargement.
+
 Les sept sources supplémentaires du temple (module, drone, garde, œuf fermé/ouvert, facehugger, matriarche) et les deux sources de la triade conservent URL, octets, cadrage, poses, pivots, échelle et identités. Le module et le drone sont communs aux deux scènes : sept fichiers uniques, pas neuf nouveaux sprites. Aucun changement de simulation, sauvegarde ou règle de progression.
 
 ## Inventaire de fidélité
@@ -24,4 +26,4 @@ Recette fournie :
 node --experimental-strip-types --test --test-concurrency=1 tests/youth-native-supplement-art-20261203.test.mjs tests/scene-image-loader-v94.test.mjs tests/native-image-preload-v94.test.mjs
 ```
 
-Neuf tests comportementaux nouveaux couvrent la transmission de la même image décodée, la banque propriétaire inchangée, les dimensions mesurées, l’échec de décodage, les pixels vides, le délai, l’annulation tardive, la reprise et les véritables chargeurs V70/V90. Les audits binaires et parcours navigateur existants doivent rester exécutés séparément. Aucun test ni build n’a été exécuté dans l’executor arrêté ; le résultat CI sera relié au SHA d’intégration par le parent. Cette note n’attribue aucun PASS ni clôture artistique à R2-M017.
+Dix tests comportementaux nouveaux couvrent la transmission de la même image décodée, la banque propriétaire inchangée, les dimensions mesurées, l’échec de décodage, les pixels vides, le délai, l’annulation tardive, la reprise et les véritables chargeurs V70/V90. Les audits binaires et parcours navigateur existants doivent rester exécutés séparément. Aucun test ni build n’a été exécuté dans l’executor arrêté ; le résultat CI sera relié au SHA d’intégration par le parent. Cette note n’attribue aucun PASS ni clôture artistique à R2-M017.

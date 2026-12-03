@@ -115,3 +115,13 @@ test('actual temple and triad callers share verified additional images without r
 test('the actual temple loader refuses a native drone that cannot be decoded', () => fixture(async () => {
   await assert.rejects(api.loadTempleArtV70(), /xeno-drone-sheet/);
 }, async image => { if (image.src.endsWith('xeno-drone-sheet.png')) throw new Error('invalid native pixels'); }));
+
+test('optional signal art remains optional while sharing the bounded decoder', () => fixture(async () => {
+  const original = bank();
+  const output = await api.loadYouthNativeSupplementArt(original, [{ src: '/game/required.png' }], {
+    optionalSources: [{ src: '/game/optional.png' }], timeoutMs: 15,
+  });
+  assert.ok(output.images.has('/game/required.png'));
+  assert.equal(output.images.has('/game/optional.png'), false);
+  assert.equal(original.images.size, 1);
+}, image => image.src.endsWith('/optional.png') ? new Promise(() => {}) : Promise.resolve()));
