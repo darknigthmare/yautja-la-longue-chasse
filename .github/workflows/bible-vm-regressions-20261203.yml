@@ -64,7 +64,7 @@ jobs:
             "schema": "yautja.vm-targeted-inputs.v1",
             "baseCommit": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
             "compositionCommit": "660d73dcac503188ceca411e4d5622905e6f60e7",
-            "workflowParentCommit": "63d286ee1d54009dc1cdd5ac25e2e6cbe16bffda",
+            "workflowParentCommit": "10286cbfd4de7cba3cc8778eedb255384776b8b9",
             "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
             "entries": [
               {
@@ -124,6 +124,8 @@ jobs:
           });
           console.log(JSON.stringify({...expected,sourceCommit:process.env.GITHUB_SHA,workflowBlob:git(['rev-parse','HEAD:.github/workflows/bible-vm-regressions-20261203.yml']),entries:observed,status:'INPUTS_VERIFIED'},null,2));
           NODE
+      - name: Install unchanged locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Materialize both complete immutable migration capsule input sets
         run: |
           node --input-type=module <<'NODE'
@@ -142,7 +144,8 @@ jobs:
           const digest=bytes=>createHash('sha256').update(bytes).digest('hex'),selected=new Map();
           function add(row){
            assert(/^(?:art-source|docs|public|tests)\/[A-Za-z0-9._/-]+$/.test(row.path)&&row.path.split('/').every(part=>part&&part!=='.'&&part!=='..'));
-           assert(Number.isSafeInteger(row.bytes)&&row.bytes>0&&row.bytes<=16*1024*1024,row.path+' declared byte bound');
+           assert(Number.isSafeInteger(row.bytes)&&row.bytes>=0&&row.bytes<=16*1024*1024,row.path+' declared byte bound');
+           if(row.bytes===0)assert.equal(row.sha256,'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855','An original empty evidence file must retain the exact empty digest');
            assert.match(row.sha256,/^[a-f0-9]{64}$/);
            const value={path:row.path,bytes:row.bytes,sha256:row.sha256},previous=selected.get(row.path);
            if(previous)assert.deepEqual(previous,value,'Conflicting historical declarations: '+row.path);
@@ -180,8 +183,6 @@ jobs:
           fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,value);
           console.log('HISTORY_INPUTS_VERIFIED '+JSON.stringify({sourceCommit:head,files:entries.length,bytes,manifest:output,manifestSha256:digest(Buffer.from(value)),historicalPinsRewritten:false}));
           NODE
-      - name: Install unchanged locked dependencies without lifecycle scripts
-        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Execute exactly six current regression files and preserve the real exit status
         run: |
           set +e
